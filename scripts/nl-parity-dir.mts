@@ -12,7 +12,9 @@ const dir = path.resolve(process.argv[2] ?? "content-nl");
 const site = loadSite();
 const dutch = loadDutch(site, dir);
 let errors = 0;
-for (const p of dutch.problems) {
+// A draft folder is not content-nl/, so the "must be at content-nl/…" place check does not apply to it.
+const outside = path.relative(process.cwd(), dir) !== "content-nl";
+for (const p of dutch.problems.filter((q) => !(outside && q.message.startsWith("must be at ")))) {
   console.log(`${p.level === "error" ? "✖" : "⚠"} ${p.file}: ${p.message}`);
   if (p.level === "error") errors++;
 }
