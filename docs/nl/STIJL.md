@@ -38,6 +38,7 @@ Written 2026-11-30 by Account B (DUTCH-PLAN.md §5). **Every translator and revi
 - In the prose, write Dutch notation: decimal comma ("3,14"), thousands with a space ("20 000", never "20.000" or "20,000"). The parity check reads both.
 - A space between number and unit, as in English: "3,0 km", "2,7 K", "70 km/s per Mpc". Unit names in words are Dutch: meter, seconde, kilogram, kelvin, lichtjaar, parsec, elektronvolt, jaar, miljard jaar.
 - **"Billion" is "miljard"** (10⁹), "trillion" is "biljoen" (10¹²). Check every "billion" twice: this is the most dangerous word in the whole translation.
+- A list of numbers with decimal commas is separated by semicolons ("3,0; 5,0; 7,0"), never by commas. A moment in time is "bij t = 14 s" or "na 14 s", never "op 14 s".
 - Dates: "30 november 2026", "in 1929". Percentages: "68 procent" in running text where the English writes "percent", "68 %" where it writes "%".
 - In formulas nothing changes by hand (§3 above).
 
@@ -66,6 +67,17 @@ Written 2026-11-30 by Account B (DUTCH-PLAN.md §5). **Every translator and revi
 
 - Brackets that the English page uses for a lecturer's slip ("Guth says Laplace here; he means Poisson") are translated as they are, in brackets.
 - Claims keep their attribution and their date, exactly as in English (Writing rule 5 in AGENTS.md).
+
+## 5a. Mistakes the pilot reviews found more than once
+
+- No abbreviations in prose: "vergelijking" (not "vgl." or "Eq."), "paragraaf" (not "Sec."), "pagina" (not "p.").
+- "evenveel" or "hetzelfde", never "hetzelfde bedrag" ("bedrag" is a sum of money).
+- Separable verbs written correctly in subordinate clauses ("die een helling afrolt").
+- Calques of English phrasing: "wint 0,75 m/s" is "neemt 0,75 m/s toe"; "leest een raaklijn af" is "bepaalt met een raaklijn"; "de constante auto" is "de auto met constante snelheid".
+- A distance along a slope is "de helling op" or "langs de helling", never "hoog" (which is vertical height).
+- A galaxy's recession speed is "snelheid", never "baansnelheid" (decision 8).
+- "rise over run" is always "het verticale verschil gedeeld door het horizontale verschil", also in titles.
+- The gender of the noun the pronoun refers to: "het trapezium ... zijn oppervlakte", "de grafiek ... haar helling".
 
 ## 6. Quiz, flashcards and problem sets
 
