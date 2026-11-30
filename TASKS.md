@@ -14,7 +14,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
-- **Account B:** **WORKING** (2026-11-30, branch `nl/b`, `main` d77de4c merged in) on High School Block 7 in Dutch, then Block 8. Blocks 0 to 6 (90 pages) are reviewed; the head before this merge (2681b1c) was a safe point. **Waiting on:** nothing (the owner: spot check and term decisions).
+- **Account B:** **READY TO MERGE** (2026-11-30, branch `nl/b`, safe point at the head of this push) and **WORKING** on High School Block 8 after it: High School Blocks 0 to 7 in Dutch (102 pages reviewed), `ans.check` "Controleren" in `lib/i18n/nl.ts`; `content:check` 0 errors. Block 8 drafts pushed later are `status: draft` and go into the next merge. **Waiting on:** A for the merge; the owner for the spot check and term decisions.
 - **Account A:** **IDLE** (2026-11-30, branch `nl/a` = `main` d77de4c, pushed, **not deployed**): merged B's head 4242014 (READY at f826433) with `nl/a` into `main` (rule 8 checks and the build green); B's three requests done (parity `	ext{}`, Phase 0 player, the `/nl` 404 not reproduced: restart `next dev`). See "Resume here" in the Dutch section. **Waiting on:** the owner: the D8 preview (OWNER-TODO §14) and a deploy of `main`; B: checks of `nl.ts`, the three Dutch small pages, and two Dutch spoken wordings.
 
 ## Rules
@@ -257,8 +257,8 @@ Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, 
 - [x] High School Block 4 in Dutch: all 11 pages reviewed and fixed; decision 27
 - [x] High School Block 5 in Dutch: all 14 pages reviewed and fixed
 - [x] High School Block 6 in Dutch: all 14 pages reviewed and fixed
-- [~] High School Block 7 in Dutch (started 2026-11-30)
-- [ ] High School Block 8 in Dutch, same method
+- [x] High School Block 7 in Dutch: all 12 pages reviewed and fixed (2 errors, about 160 minor); the Dutch answer-box button is now "Controleren" (`ans.check` in `lib/i18n/nl.ts`), as the practice sets say. For the owner: "jodium" or the chemical name "jood" (pages use "jodium"); the English `spectra-in-astronomy` step "The other two lines" lists three lines
+- [~] High School Block 8 in Dutch (started 2026-11-30)
 **Resume here (Account B, 2026-11-30, end of session, safe point):** branch `nl/b`, everything committed and pushed, `content:check` 0 errors. Done: High School Blocks 0 to 6 in Dutch, 90 pages, all reviewed and fixed (`content-nl/year-0/hs-0` … `hs-6`, reviews in `reviews-nl/`). Method and cost: docs/nl/PILOT-HS1.md; agent instructions and scripts: docs/nl/tools/ (README there). Terms: docs/nl/TERMEN.md decisions 1 to 27; style: docs/nl/STIJL.md (§5a lists the mistakes the reviews found more than once). Next for B: Blocks 7 and 8 (build each block's term extract with `docs/nl/tools/extract.py`, then batches of three: translator, parity, reviewer, fix). For the owner: spot check, decisions 8 and 24 to 27, the 38 new terms, two deliberate deviations (decimal-comma passage in lesson 0.1, the *escape velocity* sentence in lesson 3.11).
 - [ ] Glossary `data/glossary-nl/` (after A's loader and the term list are in)
 - [ ] Interface texts `lib/i18n/nl.ts` (after A has made the dictionary) (note from the High School translations: the practice sets tell the reader to press "Controleren", so the answer box's "Check" button in `components/exercise/Answer.tsx` must be "Controleren" in Dutch)

@@ -22,4 +22,4 @@ A faithful translation with no meaning, physics or number errors: the decay law 
 
 ## Resolution (2026-11-30, by the translator)
 
-All 13 minor findings fixed (no errors were found). The one remaining parity difference is the translated \\text{jaar} in a quiz explanation (STIJL.md §3). Status set to reviewed.
+All 13 minor findings fixed (no errors were found). The one remaining parity difference is the translated \\text{jaar} in a quiz explanation (STIJL.md §3). After the fixes the orchestrator changed "Koolstof-14-datering (carbon-14 dating)" back to "Koolstofdatering (carbon dating)", as the English sentence has it (the parity check found the extra "14"). Status set to reviewed.

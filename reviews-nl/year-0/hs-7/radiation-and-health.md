@@ -1,0 +1,27 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-7/radiation-and-health.mdx / content-nl/year-0/hs-7/radiation-and-health.mdx.
+
+Review of 2026-11-30 (language and meaning; formulas, components and numbers were checked by script). Checked with care: geabsorbeerde dosis, equivalente dosis, effectieve dosis, (stralings)weegfactor, gray, sievert, dosistempo, achtergrondstraling, besmetting against bestraling (correct Dutch school pair), afscherming, dracht, alfastraler, every quiz choice (still right or wrong as in English), every number in prose and the table, the EU/US limits with their attribution, NASA's range, `\text{jaar}` in the formulas (correctly translated), the Plot labels and caption (Dutch number notation). Translator's question: the Callout title "Straling uit de Melkweg" is right: the English "the galaxy" means our own galaxy (the text says "in our own galaxy"), and "de Melkweg" is how earlier Dutch titles name it ("de Zon en de Melkweg wegen met banen").
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Straling overal om ons heen, "ieder van ons draagt genoeg kalium-40 voor ongeveer 4400 vervalsprocessen per seconde" | minor | "vervalsprocessen" has a tussen-s that reads as "vervalsen" (to forge); the same page writes "vervalproducten" and the practice set "vervalprocessen". | "… voor ongeveer 4400 vervalprocessen per seconde" (or "… genoeg kalium-40 dat er ongeveer 4400 kernen per seconde vervallen") |
+| 2 | Every "röntgenfoto van de borst" (worked example "In gray", table, "Een lange vlucht", "Straling in de geneeskunde", last worked example) | minor | "de borst" can be read as the breast (a mammogram is a different examination); a chest X-ray is a picture of the chest. | "een röntgenfoto van de borstkas" (or "een thoraxfoto") throughout |
+| 3 | Summary (frontmatter), "de equivalente dosis in sievert telt ook mee hoe schadelijk elke soort straling is"; Samenvatting, third bullet "telt mee hoe schadelijk elke straling is" | minor | "meetellen hoe …" is not idiomatic Dutch for "counts how harmful". | "houdt ook rekening met hoe schadelijk elke soort straling is"; "houdt rekening met hoe schadelijk elke soort straling is" |
+| 4 | Why ionising radiation harms cells, "Cellen die vaak delen"; Straling in de geneeskunde, "Kankercellen delen snel" | minor | Cells divide is reflexive in Dutch: "cellen delen zich". | "Cellen die zich vaak delen"; "Kankercellen delen zich snel" |
+| 5 | Geen kwestie van warmte, "De schade komt van waar de energie heen gaat, naar gebroken moleculen, niet van hoeveel het is." | minor | Clumsy, word-for-word structure. | "De schade komt door waar de energie terechtkomt, in gebroken moleculen, niet door hoeveel het is." |
+| 6 | Geen kwestie van warmte, problem, "als ze helemaal warmte werd" | minor | Calque of "if it all became heat". | "als ze helemaal in warmte werd omgezet" |
+| 7 | Hoe schadelijk is een dosis?, "De stralingsbescherming speelt op veilig: … en legt de limieten ver onder de doses" | minor | "speelt op veilig" is a calque; limits are "gesteld", not "gelegd". | "De stralingsbescherming neemt het zekere voor het onzekere: … en stelt de limieten ver onder de doses …" |
+| 8 | Bescherming, Afstand, "dus voor hen helpt afstand nog meer" | minor | "hen" is for people only. | "dus voor die deeltjes helpt afstand nog meer" |
+| 9 | Plot caption, "berekend met de omgekeerde-kwadratenwet" | minor | The term appears only here and in the curve label; the English term in brackets is missing on this page (earlier pages, hs-5 sound and hs-6, give it). | "berekend met de omgekeerde-kwadratenwet (inverse-square law)" |
+| 10 | Callout, "Op de grond beschermen het magnetisch veld … tegen de meeste straling in de ruimte" | minor | The object "us" is dropped. | "Op de grond schermen het magnetisch veld (magnetic field) van de Aarde en de dikke laag lucht boven ons ons af van de meeste straling in de ruimte." |
+| 11 | Last worked example, "in overeenstemming met de vergelijking van NASA" | minor | "vergelijking" can be read as "equation". | "in overeenstemming met NASA's vuistregel van ongeveer tien röntgenfoto's van de borstkas per millisievert" |
+| 12 | Table, "limiet voor het publiek per jaar, zonder achtergrond en geneeskunde" | minor | Dutch radiation protection speaks of "de bevolking"; "zonder" reads as if background were absent. | "limiet voor de bevolking per jaar, achtergrond en medische doses niet meegerekend" |
+| 13 | Quiz 4, explanation, "dat er radioactief materiaal op of in ze zit" | minor | "op of in ze" is ungrammatical. | "dat er radioactief materiaal op of in de aardbeien zit" |
+| 14 | Straling in de geneeskunde, "geval per geval" | minor | Belgian usage; in the Netherlands "per geval". | "Die afweging maken de patiënt en de arts per geval." |
+| 15 | Straling in de geneeskunde, "**CT-scans**." and "**Tracers**." | minor | Full stop outside the bold, unlike "**Röntgenfoto's.**" and the English. | "**CT-scans.**", "**Tracers.**" |
+
+The translation is complete and accurate: every sentence of the English is there, no physics or number is changed, and the key distinctions (absorbed against equivalent dose, irradiated against contaminated, time/distance/shielding) are rendered with the standard Dutch school terms. The findings are all language points; the most useful fixes are "vervalprocessen" (1) and "borstkas" (2).
+
+## Resolution (2026-11-30, by the translator)
+
+All 15 minor findings fixed (no errors were found). Status set to reviewed.
