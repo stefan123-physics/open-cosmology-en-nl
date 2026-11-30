@@ -1,0 +1,155 @@
+---
+translatedFrom: "0b3795a1584f"
+status: reviewed
+title: De geodetische vergelijking
+summary: "Hoe je in elke metriek de paden met stationaire lengte vindt: indexnotatie, een gevarieerd pad, één keer partieel integreren, en de vergelijking die eruit komt."
+quiz:
+  - question: "Wat is een geodeet?"
+    choices: ["Altijd het kortste pad tussen twee punten", "Een pad waarvan de lengte stationair is: ze verandert in eerste orde niet als je het pad varieert met vaste eindpunten", "Elke rechte lijn in de coördinaten", "Een pad bij constante $\\lambda$"]
+    explanation: "Stationair betekent dat de eerste afgeleide nul is. In de ruimte is dat meestal een minimum, maar in de ruimtetijd kunnen geodeten ook maxima of zadelpunten zijn."
+  - question: "Wat betekent de uitdrukking $ds^2 = g_{ij}\\,dx^i dx^j$ met de conventie van Einstein?"
+    choices: ["Eén enkele term met $i = j$", "Een som over alle waarden van $i$ en $j$, omdat elk één keer boven en één keer onder staat", "Het product $g \\cdot dx \\cdot dx$ met machten $i$ en $j$", "Alleen de diagonaaltermen"]
+    explanation: "Over een herhaalde index, één keer als bovenindex en één keer als onderindex, wordt automatisch gesommeerd. De bovenindices van $x^i$ zijn labels, geen machten."
+  - question: "Waarom voldoen de gevarieerde paden aan $w^i(0) = w^i(\\lambda_f) = 0$?"
+    choices: ["Om de algebra kort te houden", "Zodat elk gevarieerd pad nog steeds van A naar B loopt; als je de eindpunten verschuift, zijn er altijd kortere paden", "Omdat $\\alpha$ klein is", "Omdat de metriek in de eindpunten nul is"]
+    explanation: "Je vergelijkt paden met dezelfde eindpunten. Dezelfde voorwaarde zorgt later dat de randterm van de partiële integratie nul is."
+  - question: "In het vlakke vlak lopen de paden $y = x + \\alpha\\,x(1-x)$ van $(0,0)$ naar $(1,1)$. Wat is de lengte bij $\\alpha = 0$, en wat is $dS/d\\alpha$ daar?"
+    choices: ["$\\sqrt 2$ en $0$", "$1$ en $0$", "$\\sqrt 2$ en $1$", "$1.479$ en $0$"]
+    explanation: "$\\alpha = 0$ is de rechte lijn, met lengte $\\sqrt 2 \\approx 1.414$. Dat is de geodeet, dus daar is de lengte stationair: $dS/d\\alpha = 0$."
+  - question: "Waarom mag je de uitdrukking tussen accolades nul stellen zodra haar integraal tegen $w^i$ voor elke $w^i$ nul is?"
+    choices: ["Omdat integralen van functies die niet nul zijn nooit nul zijn", "Als ze niet nul was, zou de keuze $w^i$ gelijk aan haar de integraal van een kwadraat geven, en die is positief", "Omdat $\\lambda$ willekeurig is", "Omdat $A$ positief is"]
+    explanation: "Eén integraal kan nul zijn doordat stukken tegen elkaar wegvallen, maar niet voor elke keuze van $w^i$. Kies je $w^i$ gelijk aan de uitdrukking tussen de haken zelf, dan is de integrand een volkomen kwadraat."
+flashcards:
+  - front: "Geodeet"
+    back: "Een pad tussen twee vaste punten waarvan de lengte stationair is bij kleine variaties van het pad."
+  - front: "Sommatieconventie van Einstein"
+    back: "Over een herhaalde index, één keer boven en één keer onder, wordt gesommeerd: $g_{ij}\\,dx^i dx^j = \\sum_{i,j} g_{ij}\\,dx^i dx^j$."
+  - front: "Lengte van een geparametriseerd pad"
+    back: "$S = \\int_0^{\\lambda_f} \\sqrt{g_{ij}\\,\\frac{dx^i}{d\\lambda}\\frac{dx^j}{d\\lambda}}\\,d\\lambda$"
+  - front: "De belangrijkste truc in de afleiding"
+    back: "Integreer de term met $dw^i/d\\lambda$ partieel; de randterm is nul omdat $w^i = 0$ in beide eindpunten."
+  - front: "Geodetische vergelijking"
+    back: "$\\frac{d}{d\\lambda}\\left[\\frac{1}{\\sqrt A}\\,g_{ij}\\frac{dx^j}{d\\lambda}\\right] = \\frac{1}{2\\sqrt A}\\,\\frac{\\partial g_{jk}}{\\partial x^i}\\frac{dx^j}{d\\lambda}\\frac{dx^k}{d\\lambda}$"
+leadsTo: ["De geodetische vergelijking vereenvoudigd en toegepast op de Schwarzschildmetriek van een zwart gat."]
+---
+
+Nu de metriek van het heelal bekend is, vraagt de tweede helft van college 13 hoe dingen **bewegen** in een gegeven metriek (metric). Het gereedschap is de geodeet (geodesic): het pad met stationaire lengte. (Dat vrije deeltjes langs geodeten bewegen, komt in college 14 aan bod.) De methode is algemeen: ze werkt voor elke metriek, ook voor de Schwarzschildmetriek (Schwarzschild metric) van sterren en zwarte gaten (black holes), die Guth als later voorbeeld noemt. In het college liet hij de lange vergelijkingen uit zijn collegeaantekeningen op het scherm zien in plaats van ze op het bord te schrijven; dezelfde vergelijkingen staan op dia 2–5 van college 14, en die worden hier geciteerd.
+
+## Geodeten: stationaire paden
+
+Guth begint met het eenvoudigste geval: een tweedimensionale ruimte met coördinaten $x$ en $y$ en een of andere metriek, het soort ruimte dat Gauss, Bolyai en Lobachevsky bestudeerden. Alles gaat ongewijzigd over naar de ruimtetijd (spacetime).
+
+Een **geodeet** tussen twee punten is een pad waarvan de lengte **stationair** (stationary) is: verander je het pad een beetje en houd je de eindpunten vast, dan verandert de lengte in eerste orde niet. In een gewone ruimte is een geodeet meestal het kortste pad. In de ruimtetijd, waar de metriek niet positief definiet (positive definite) is, kunnen geodeten ook maxima of zadelpunten (saddle points) zijn. De afleiding gebruikt alleen "de verandering in eerste orde is nul", dus ze dekt al deze gevallen tegelijk.
+
+[Guth suggereert dat in tweedimensionale ruimten de stationaire paden altijd minima zijn. Dat klopt niet helemaal: op een bol is de lange weg om een grootcirkel (great circle) tussen twee punten ook stationair, maar het is niet het kortste pad: het is een zadelpunt.]
+
+## Een betere notatie
+
+Twee verbeteringen maken de metriek makkelijker te hanteren.
+
+**Nummer de coördinaten.** Schrijf $x^1, x^2$ in plaats van $x, y$. De bovenindices zijn labels, geen machten. Dat is een ongelukkige dubbele betekenis, die je op de koop toe neemt omdat de algemene relativiteitstheorie (general relativity) zowel bovenindices (upper indices) als onderindices (lower indices) nodig heeft.
+
+**Sommeer met indices.** De metriek wordt $\sum_{i=1}^{2}\sum_{j=1}^{2} g_{ij}\,dx^i dx^j$. De termen $(1,1)$ en $(2,2)$ zijn de oude termen met $dx^2$ en $dy^2$; $g_{12}$ en $g_{21}$ zijn gelijk en zijn allebei de coëfficiënt van $dx\,dy$. Dan komt de **sommatieconventie van Einstein** (Einstein's summation convention): over een index die twee keer voorkomt, één keer boven en één keer onder, wordt automatisch gesommeerd, zodat je de sommatietekens kunt weglaten.
+
+<Formula label="Metriek in indexnotatie" tex="ds^2 = g_{ij}(x^k)\,dx^i\,dx^j" cite="reading2" at="slide 3" />
+
+In vier dimensies staat deze ene regel voor 16 termen (10 verschillende, omdat $g_{ij} = g_{ji}$).
+
+## De lengte van een pad
+
+Beschrijf een pad van $A$ naar $B$ met twee functies $x^i(\lambda)$ van een parameter $\lambda$, die loopt van $0$ tot $\lambda_f$:
+
+<Formula label="Een pad van A naar B" tex="x^i(\lambda), \qquad x^i(0) = x^i_A, \qquad x^i(\lambda_f) = x^i_B" cite="reading2" at="slide 3" />
+
+Knip het pad in kleine stukjes van $\lambda$ tot $\lambda + d\lambda$. Over één stukje veranderen de coördinaten met $dx^i = (dx^i/d\lambda)\,d\lambda$; invullen in de metriek geeft
+
+<Formula label="Eén klein stukje" tex="ds^2 = g_{ij}\big(x^k(\lambda)\big)\,\frac{dx^i}{d\lambda}\frac{dx^j}{d\lambda}\,d\lambda^2" cite="reading2" at="slide 3" />
+
+Voor een ruimte is $ds^2$ positief, dus de wortel is de lengte van het stukje. Tel je alle stukjes op, dan krijg je:
+
+<Formula label="Lengte van het pad" tex="S\big[x^i(\lambda)\big] = \int_0^{\lambda_f} \sqrt{g_{ij}\big(x^k(\lambda)\big)\,\frac{dx^i}{d\lambda}\frac{dx^j}{d\lambda}}\;d\lambda" cite="reading2" at="slide 3; transcript pp. 21–22" />
+
+## Het pad variëren
+
+Om te testen of een pad een geodeet is, vergelijk je het met elk naburig pad tussen dezelfde eindpunten. Dat is de variatierekening (calculus of variations), die volgens dia 4 teruggaat tot 1696. Schrijf een naburig pad als
+
+<Formula label="Een gevarieerd pad" tex="\tilde x^i(\lambda) = x^i(\lambda) + \alpha\,w^i(\lambda), \qquad w^i(0) = 0, \quad w^i(\lambda_f) = 0" cite="reading2" at="slide 4" />
+
+Hier is $w^i(\lambda)$ een willekeurige gewone functie (met waarden zoals 2 of 5) en is $\alpha$ een klein getal dat bepaalt hoe ver het nieuwe pad afwijkt. De voorwaarden op $w^i$ houden de eindpunten vast; anders zou je altijd een korter pad kunnen vinden door ze te verschuiven. Het pad $x^i(\lambda)$ is een geodeet als
+
+<Formula label="Voorwaarde voor een geodeet" tex="\left.\frac{d S\big[\tilde x^i(\lambda)\big]}{d\alpha}\right|_{\alpha = 0} = 0 \quad \text{voor alle } w^i(\lambda)" cite="reading2" at="slide 4" />
+
+<Plot
+  variable="x"
+  domain={[-2, 2]}
+  range={[1.3, 1.8]}
+  xLabel="α"
+  yLabel="lengte S(α)"
+  curves={[
+    { expr: "((1+x+1e-9)*sqrt(1+(1+x+1e-9)^2) + asinh(1+x+1e-9) - (1-x-1e-9)*sqrt(1+(1-x-1e-9)^2) - asinh(1-x-1e-9)) / (4*(x+1e-9))", label: "lengte van y = x + α x(1 − x)" },
+    { expr: "sqrt(2)", label: "rechte lijn: √2", dash: true }
+  ]}
+  points={[{ x: 0, y: 1.4142, label: "α = 0: stationair" }, { x: 1, y: 1.4789, label: "α = 1: y = 2x − x²" }]}
+  caption="Paden van (0, 0) naar (1, 1) in het vlakke vlak, gevarieerd met $w = x(1 - x)$, dat in beide eindpunten nul is. De lengte, exact berekend uit de integraal hierboven, is $S(\alpha) = [F(1 + \alpha) - F(1 - \alpha)]/(2\alpha)$ met $F(u) = \tfrac{1}{2}(u\sqrt{1 + u^2} + \sinh^{-1} u)$. Bij $\alpha = 0$, de rechte lijn ($\sqrt{2} \approx 1.414$), loopt ze vlak (helling nul), en aan beide kanten neemt ze toe: 1,429 bij $\alpha = \tfrac{1}{2}$; 1,479 bij $\alpha = \pm 1$; 1,700 bij $\alpha = \pm 2$."
+/>
+
+## De lengte differentiëren
+
+Geef de integrand van de lengte van het gevarieerde pad een naam:
+
+<Formula label="De integrand A" tex="S\big[\tilde x^i(\lambda)\big] = \int_0^{\lambda_f} \sqrt{A(\lambda, \alpha)}\;d\lambda, \qquad A(\lambda, \alpha) = g_{ij}\big(\tilde x^k(\lambda)\big)\,\frac{d\tilde x^i}{d\lambda}\frac{d\tilde x^j}{d\lambda}" cite="reading2" at="slide 4" />
+
+$\alpha$ komt op drie plaatsen voor. De metriek hangt niet direct van $\alpha$ af, maar ze wordt geëvalueerd in $\tilde x$, en dat hangt er wel van af; volgens de kettingregel (chain rule) is
+
+<Formula label="Kettingregel voor de metriek" tex="\frac{\partial g_{ij}}{\partial\alpha} = \frac{\partial g_{ij}}{\partial x^k}\,\frac{\partial\tilde x^k}{\partial\alpha} = \frac{\partial g_{ij}}{\partial x^k}\,w^k" cite="reading1" at="pp. 23–24 (on screen from the lecture notes)" />
+
+en elke $d\tilde x^i/d\lambda$ geeft $dw^i/d\lambda$. De afgeleide van een wortel levert $1/(2\sqrt A)$ op. Na het differentiëren neem je al het andere bij $\alpha = 0$, zodat de tildes verdwijnen. De twee termen met $dw/d\lambda$ zijn gelijk zodra je de gesommeerde indices ("dummy-indices") $i$ en $j$ een andere naam geeft, met $g_{ij} = g_{ji}$; dat geeft een factor 2:
+
+<Formula label="Afgeleide van de lengte" tex="\left.\frac{dS}{d\alpha}\right|_{\alpha = 0} = \frac12\int_0^{\lambda_f}\frac{1}{\sqrt{A(\lambda, 0)}}\left[\frac{\partial g_{ij}}{\partial x^k}\,w^k\,\frac{dx^i}{d\lambda}\frac{dx^j}{d\lambda} + 2\,g_{ij}\,\frac{dw^i}{d\lambda}\frac{dx^j}{d\lambda}\right]d\lambda" cite="reading2" at="slide 5" />
+
+## De belangrijkste stap: partiële integratie
+
+De eerste term is evenredig met $w$, de tweede met zijn afgeleide, dus het is nog niet duidelijk wanneer de som voor elke $w$ nul is. Guth noemt dit de enige echte moeilijkheid in de afleiding; de oplossing is partiële integratie (integration by parts) van de tweede term, $\int u\,dv = -\int v\,du + [uv]$, met
+
+- $u = \dfrac{1}{\sqrt A}\,g_{ij}\,\dfrac{dx^j}{d\lambda}$ en $dv = \dfrac{dw^i}{d\lambda}\,d\lambda$, dus $v = w^i$.
+
+De randterm (boundary term) $[uv]$ bevat $w^i$ in de twee eindpunten, waar die nul is: er blijft geen randterm over. Nu staat $w$ in beide termen ongedifferentieerd. Geef je de dummy-indices een andere naam, zodat hij in elke term dezelfde index $i$ draagt, dan kun je hem buiten haakjes halen:
+
+<Formula label="Na partiële integratie" tex="\left.\frac{dS}{d\alpha}\right|_{\alpha = 0} = \int_0^{\lambda_f}\left\{\frac{1}{2\sqrt A}\,\frac{\partial g_{jk}}{\partial x^i}\frac{dx^j}{d\lambda}\frac{dx^k}{d\lambda} - \frac{d}{d\lambda}\left[\frac{1}{\sqrt A}\,g_{ij}\,\frac{dx^j}{d\lambda}\right]\right\} w^i(\lambda)\,d\lambda" cite="reading2" at="slide 5" />
+
+## De geodetische vergelijking
+
+Dit moet nul zijn voor **elke** $w^i$. Eén integraal kan bij toeval nul zijn, op sommige plaatsen positief en op andere negatief. Maar als de uitdrukking tussen accolades niet nul was, konden we $w^i$ gelijk aan die uitdrukking kiezen; de integrand zou dan een volkomen kwadraat zijn en de integraal kon niet nul zijn. Dus moet de uitdrukking tussen accolades overal nul zijn:
+
+<Formula label="De geodetische vergelijking" tex="\frac{d}{d\lambda}\left[\frac{1}{\sqrt A}\,g_{ij}\,\frac{dx^j}{d\lambda}\right] = \frac{1}{2\sqrt A}\,\frac{\partial g_{jk}}{\partial x^i}\,\frac{dx^j}{d\lambda}\frac{dx^k}{d\lambda}" cite="reading2" at="slide 5; transcript p. 27" />
+
+Er is één vergelijking voor elke waarde van $i$. Beide kanten hangen af van de metriek en van het pad, via $dx/d\lambda$. Een continu pad is een geodeet **dan en slechts dan als** het aan deze vergelijking, de geodetische vergelijking (geodesic equation), voldoet. College 14 vereenvoudigt haar en probeert haar uit op voorbeelden.
+
+<WorkedExample title="Rechte lijnen in het vlakke vlak">
+<Problem>
+Voor het vlakke vlak in cartesische coördinaten (Cartesian coordinates) is $g_{11} = g_{22} = 1$ en $g_{12} = g_{21} = 0$. Wat zegt de geodetische vergelijking? Vergelijk daarna het rechte pad van $(0,0)$ naar $(1,1)$ met de parabool $x = \lambda$, $y = \lambda^2$, $0 \le \lambda \le 1$.
+</Problem>
+<Step title="Rechterkant">
+De metriek is constant, dus $\partial g_{jk}/\partial x^i = 0$ en de rechterkant is nul.
+</Step>
+<Step title="Linkerkant">
+$g_{ij}\,dx^j/d\lambda = dx^i/d\lambda$, dus de vergelijking zegt $\dfrac{d}{d\lambda}\left[\dfrac{1}{\sqrt A}\dfrac{dx^i}{d\lambda}\right] = 0$. Omdat $\sqrt A\,d\lambda = ds$, is dit $d^2x^i/ds^2 = 0$: de coördinaten veranderen in een constant tempo met de afstand. De geodeten zijn rechte lijnen, zoals het hoort.
+</Step>
+<Step title="De parabool is er geen">
+Langs de parabool is $A = 1 + 4\lambda^2$. Voor $i = 1$: $\dfrac{d}{d\lambda}\left[(1+4\lambda^2)^{-1/2}\right] = -4\lambda\,(1+4\lambda^2)^{-3/2}$, en dat is niet nul voor $\lambda > 0$. De parabool voldoet dus niet aan de vergelijking.
+</Step>
+<Step title="Lengten">
+Rechte lijn: $\sqrt 2 \approx 1.414$. Parabool: $\int_0^1\sqrt{1+4\lambda^2}\,d\lambda \approx 1.479$, langer. Het is precies het pad met $\alpha = -1$ uit de familie in de grafiek; zijn spiegelbeeld, $y = 2x - x^2$ bij $\alpha = +1$, heeft dezelfde lengte.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Waar dit naartoe leidt">
+In de ruimtetijd van Robertson en Walker (Robertson–Walker spacetime) volgen vrije deeltjes geodeten. (Licht volgt *lichtachtige* geodeten (null geodesics), met $ds^2 = 0$; deze vorm van de vergelijking, die door $\sqrt A$ deelt, kun je daarvoor niet direct gebruiken.) College 14 vereenvoudigt deze vergelijking en probeert haar uit op de Schwarzschildmetriek van een zwart gat; Guth zegt daar dat de toepassing op het uitdijende heelal voor het huiswerk is; die laat zien hoe bewegende deeltjes afremmen terwijl het heelal uitdijt.
+</Callout>
+
+## Samenvatting
+
+- Een geodeet is een pad met **stationaire** lengte tussen vaste eindpunten: in de ruimte meestal een minimum, in de ruimtetijd mogelijk een maximum of zadelpunt.
+- Indexnotatie: $ds^2 = g_{ij}\,dx^i dx^j$, gesommeerd over herhaalde indices boven en onder (conventie van Einstein).
+- Een pad $x^i(\lambda)$ heeft lengte $S = \int\sqrt{g_{ij}\,\frac{dx^i}{d\lambda}\frac{dx^j}{d\lambda}}\,d\lambda$. Vergelijk het met $x^i + \alpha w^i$, met $w^i = 0$ in de eindpunten, en eis $dS/d\alpha = 0$ bij $\alpha = 0$ voor alle $w^i$.
+- Partiële integratie, zonder randterm, laat $\int\{\cdots\}\,w^i\,d\lambda = 0$ voor alle $w^i$ over, dus $\{\cdots\} = 0$: de geodetische vergelijking $\frac{d}{d\lambda}\left[\frac{1}{\sqrt A}g_{ij}\frac{dx^j}{d\lambda}\right] = \frac{1}{2\sqrt A}\,\partial_i g_{jk}\,\frac{dx^j}{d\lambda}\frac{dx^k}{d\lambda}$.

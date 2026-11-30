@@ -2549,6 +2549,10 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | separation (of events) | de scheiding | | spacetime-interval |
 | primed coordinates | de geaccentueerde coördinaten | | robertson-walker-spacetime |
 | Newtonian | newtoniaans | lower case | |
+| affine connection | de affiene connectie | decision 14; the main list's "affiene samenhang" (?) should follow | christoffel-symbols |
+| number density | de getalsdichtheid | | mass-energy-and-radiation |
+| Schwarzschild time | de Schwarzschildtijd | | falling-into-a-black-hole |
+| upper / lower indices | de bovenindices / onderindices | | geodesic-equation |
 
 ## Account B additions
 
