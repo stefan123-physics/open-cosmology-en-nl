@@ -76,6 +76,7 @@ Written 2026-11-30 by Account B (DUTCH-PLAN.md §5). **Every translator and revi
 - Calques of English phrasing: "wint 0,75 m/s" is "neemt 0,75 m/s toe"; "leest een raaklijn af" is "bepaalt met een raaklijn"; "de constante auto" is "de auto met constante snelheid".
 - A distance along a slope is "de helling op" or "langs de helling", never "hoog" (which is vertical height).
 - A galaxy's recession speed is "snelheid", never "baansnelheid" (decision 8).
+- A negative quantity that grows in size "neemt in grootte toe"; "wordt groter" means it moves towards zero (a physics error in the pilot).
 - "rise over run" is always "het verticale verschil gedeeld door het horizontale verschil", also in titles.
 - The gender of the noun the pronoun refers to: "het trapezium ... zijn oppervlakte", "de grafiek ... haar helling".
 
