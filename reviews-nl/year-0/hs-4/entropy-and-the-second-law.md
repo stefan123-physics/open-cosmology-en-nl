@@ -28,3 +28,7 @@ Term questions:
 | 17 | Summary (frontmatter), "in termen van entropie" | minor | Calque of "in terms of". | "uitgedrukt in entropie, …" |
 
 Overall: a careful, complete translation with correct thermodynamics: both forms of the second law, the conditions on ΔS = Q/T, the entropy book-keeping of the engine, the Carnot limit and the fridge are all rendered right, and the quiz keeps its right and wrong choices. One sentence changes meaning (finding 1, "vanzelf verbiedt"); the rest are the term "warmtemotor" and a set of calques and pronoun slips.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (entropy: "en dat verbiedt de tweede hoofdwet als het vanzelf gebeurt"), plus decision 27 ("de warmtemachine" everywhere). Not applied: an explanation of the radiator wordplay (orchestrator: faithful translation, no addition). Status set to reviewed.

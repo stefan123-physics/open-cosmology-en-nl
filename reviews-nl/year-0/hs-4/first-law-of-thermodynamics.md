@@ -21,3 +21,7 @@ Term question: heat engine as "de warmtemotor" (page, orchestrator's list) or "d
 | 13 | Drie manieren om het volume te verdubbelen, step (b), "en evenveel warmte stroomt in vanuit het bad" | minor | Word order. | "en er stroomt evenveel warmte in vanuit het bad" |
 
 Overall: an accurate and complete translation; the sign convention of the first law, the isochoric/isobaric/isothermal/adiabatic cases and every worked-example sign are rendered correctly, and no sentence changes meaning. The main points are the term "warmtemotor" (better "warmtemachine"), two ambiguities (quiz 5, "de arbeid alleen") and a handful of calques.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (entropy: "en dat verbiedt de tweede hoofdwet als het vanzelf gebeurt"), plus decision 27 ("de warmtemachine" everywhere). Not applied: an explanation of the radiator wordplay (orchestrator: faithful translation, no addition). Status set to reviewed.

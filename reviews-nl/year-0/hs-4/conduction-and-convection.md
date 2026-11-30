@@ -21,3 +21,7 @@ Term question (orchestrator's list against the term extract): thermal conductivi
 | 13 | Convectie in de Zon, "wordt de energie de rest van de weg door convectie gedragen" | minor | "gedragen" is a calque of "carried". | "wordt de energie het laatste stuk door convectie vervoerd" |
 
 Overall: a faithful, complete and correct translation; every sentence, quiz choice and explanation says what the English says, and the physics is right throughout (including decision 24 for weight). The findings are all style: a few calques ("nemen", "oversteken", "zit over"), one pronoun gender, and the radiator pun that does not carry over into Dutch.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (entropy: "en dat verbiedt de tweede hoofdwet als het vanzelf gebeurt"), plus decision 27 ("de warmtemachine" everywhere). Not applied: an explanation of the radiator wordplay (orchestrator: faithful translation, no addition). Status set to reviewed.
