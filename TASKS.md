@@ -228,7 +228,8 @@ Phase 1a (foundation):
   - [x] Links in lesson text go to /nl (28fa5fb); `<html lang="nl">` before the first paint and `useLang()` (f75ca7b).
   - [x] `/nl`, `/nl/courses`, `/nl/highschool` and the course pages `/nl/courses/<course>`, `/nl/highschool/<block>` (prerendered, noindex while their text is English, marked `lang="en"`); shared views `components/pages/*View.tsx` and `components/course/CoursePage.tsx`. Dutch lesson titles and summaries shown where a translation exists.
   - [ ] Still English on /nl: the header, phone menu and footer links (27 per page; they come with the language button), the interface labels (dictionaries), the small pages (about, accessibility, privacy, glossary, symbols, review, offline), `hreflang` and the sitemap.
-- [ ] Parity check in `content:check` (§3.4, prose numbers included) and the decimal-comma step for Dutch TeX (§3.5).
+- [x] Parity check in `content:check` (§3.4, prose numbers included): `lib/nl-parity.ts`, `npm run test:parity` (26 cases), every English page passes against itself.
+- [ ] The decimal-comma step for Dutch TeX (§3.5).
 - [ ] `lib/i18n/en.ts` and `nl.ts` structure with a typed key check; interface text moved into them (B translates `nl.ts`).
 - [ ] Language button (header, phone menu, slim bar), `site-language` key on the Privacy page first, the "Liever in het Nederlands?" bar.
 - [ ] `data/symbols-nl.json` loader (`lib/symbols-nl.ts`, stale check), first file with Greek letters and the 50 most used symbols' `spoken` names; `pageSpoken(page, lang)`.

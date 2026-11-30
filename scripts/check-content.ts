@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { comparePages, HIGHSCHOOL_YEAR, loadSite, type Problem } from "../lib/content";
 import { loadDutch } from "../lib/content-nl";
+import { checkParity } from "../lib/nl-parity";
 import { resolveCiteKeys } from "./cite-keys";
 import { loadSymbols, meaningFor, pageSpoken, usesSymbol } from "../lib/symbols";
 import { buildMatcher, loadGlossary, proseOf, termMeaningFor } from "../lib/glossary";
@@ -388,7 +389,14 @@ const exercisesChecked = Promise.all(
   }),
 );
 
-Promise.all([checkAllPlots(site.pages), exercisesChecked]).then(([{ errors: plotErrors, plots }]) => {
+// Dutch pages: same components, sections, maths and numbers as their English page (docs/DUTCH-PLAN.md §3.4).
+const parityChecked = Promise.all(
+  [...dutch.bySlug.values()].map(async (nl) => {
+    for (const m of await checkParity(site.pageBySlug.get(nl.slug)!, nl)) err(nl.file, m);
+  }),
+);
+
+Promise.all([checkAllPlots(site.pages), exercisesChecked, parityChecked]).then(([{ errors: plotErrors, plots }]) => {
   for (const m of plotErrors) {
     const page = site.pages.find((p) => m.startsWith(p.slug + ":"));
     err(page?.file ?? "plots", m.slice((page?.slug.length ?? -2) + 2));

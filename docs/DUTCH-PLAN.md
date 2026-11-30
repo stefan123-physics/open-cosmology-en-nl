@@ -97,6 +97,8 @@ A new part of `content:check` compares every Dutch page with its English page an
 - inline maths `$…$` differs from the English page in content (order may differ, because Dutch word order differs);
 - **the numbers in the prose** (outside `$…$` and components) differ from the English page's, compared as a set of values: thousands separators are removed first (English `20,000`, Dutch `20 000` or `20.000`), then a decimal comma counts as a point. So a translator cannot change a number written in plain text either. Numbers written as Dutch words ("twee", "drie") are allowed for small counts and listed in STIJL.md.
 
+**As built (Account A, 2026-11-30; `lib/nl-parity.ts`, run by `content:check`, tested by `npm run test:parity`).** Both files are parsed with the site's own MDX parser. Every component (not only the ones listed above: `<Step>`, `<Hint>`, `<Callout>` too) must appear in the same order with the same attributes; only the values of `label`, `caption`, `title`, `xLabel`, `yLabel`, `hint`, `note`, `kicker`, `alt`, `unit` and `why` may differ, and a `choices` list keeps its length. Maths inside those texts and in the quiz, flashcards, title and summary counts with the inline maths. Numbers are compared in the body and in the translated frontmatter; a number written as a word where English has digits fails (STIJL.md §4). About 14 ms per page.
+
 With this check, a translator can change words but cannot change physics. It also means `calcs/` needs no Dutch copy: the numbers are the English page's numbers.
 
 ### 3.5 Numbers

@@ -58,6 +58,7 @@ npm run scan -- --values                # every quoted H0, age, T_CMB, Ω, n_s, 
 npm run calc:test      # recompute every number stored in calcs/, plus harness regression tests (Python: python -m venv .venv, then .venv/Scripts/pip install -r requirements-dev.txt)
 npm run calc:crosscheck # independent NumPy/SciPy recomputation of a sample (not part of calc:test)
 npm run test:answers   # the answer checker of problem sets (lib/answers.ts): numbers, equivalent formulas, listed mistakes, refused input
+npm run test:parity    # the Dutch parity check (lib/nl-parity.ts): a faithful translation passes, changed physics fails
 npm run test:shortcuts  # every shortcut in the "?" list, focus mode on and off, plus read-aloud on every lesson (needs a running site: BASE_URL, default http://localhost:3000; uses a local Chrome/Edge, no extra packages)
 npm run test:labels     # every label on every graph, measured in a real browser on a 375 px phone and a 1400 px screen at normal and largest text size: inside its graph, clear of caption, lines and other labels, no stray borders (running site; SHOTS=folder saves screenshots, PAGES=slug,… and ONLY=1,3 narrow it down)
 npm run test:terms      # glossary marks and the word panel on 7 lessons, phone and wide screen, normal and largest text: tap, Space, More, Escape and focus return (running site, BASE_URL; PAGES=slug,… and ONLY=1,3 narrow it down)
