@@ -2576,6 +2576,14 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | to coast (expansion) | zonder aandrijving uitdijen | | inflation-solutions |
 | surface of last scattering | het oppervlak van de laatste verstrooiing | | inflation-solutions |
 | spatial coherence | de ruimtelijke coherentie | | false-vacuum |
+| How to answer (problem sets) | Zo geef je antwoord | the button is "Controleer"; typing examples with a decimal comma (the boxes accept both) | 8-286-problem-set-1 |
+| line of sight | de gezichtslijn | | 8-286-problem-set-1 |
+| closest approach | de dichtste nadering | the closest point: het dichtstbijzijnde punt | 8-286-problem-set-1 |
+| transverse Doppler shift | de transversale Dopplerverschuiving | | 8-286-problem-set-1 |
+| blueshift | de blauwverschuiving | | 8-286-problem-set-1 |
+| crest (of a wave) | de golftop | | doppler-effect |
+| angular size | de hoekgrootte | | 8-286-problem-set-2 |
+| second of arc | de boogseconde | | 8-286-problem-set-2 |
 | gravitational repulsion, repulsive gravity | de afstotende zwaartekracht | the main row is under "repulsive gravity"; not "gravitationele afstoting" | radiation-dominated-universe |
 | Bose–Einstein / Fermi–Dirac (distribution, occupation numbers) | van Bose en Einstein / van Fermi en Dirac | decision 2; the main list's hyphenated forms should follow | neutrinos-and-particle-counting |
 
