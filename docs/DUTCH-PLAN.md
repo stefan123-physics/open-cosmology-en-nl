@@ -46,7 +46,17 @@ The rule behind every choice: **the English site must stay exactly as it is, and
 ### 3.1a Route design (Account A decides, before Phase 1a)
 How `/nl` is made (a copy of the `app/` tree, a shared language segment such as `app/[lang]/…`, or a rewrite) is Account A's decision as owner of the code. **A writes the chosen design here before starting Phase 1a**, with what it means for the English addresses (which must not change) and for `generateStaticParams`/`dynamicParams` (§3.10).
 
-*Not written yet.*
+**Decided by Account A (2026-11-30): one root layout, a mirror of thin route files under `app/nl/`, the language taken from the address.**
+
+1. **English routes do not move.** Every file under `app/` stays where it is, so no English address, file or build output changes. Each English `page.tsx` keeps its default export, which becomes a one-line call of a shared function with `lang: "en"` (for example `renderLesson(params, "en")`, `lessonMetadata(params, "en")`).
+2. **`app/nl/` holds only thin route files** that call the same functions with `lang: "nl"`, the pattern the High School already uses (`app/highschool/[course]/[slug]/page.tsx` re-exports the lesson page). Planned: `nl/page.tsx`, `nl/courses/…` (three levels), `nl/highschool/…` (three levels), `nl/about`, `nl/accessibility`, `nl/privacy`, `nl/glossary` and `nl/glossary/[letter]`, `nl/symbols` and `nl/symbols/[year]`, `nl/review`, `nl/offline`, and `nl/glossary-more/[letter]` (route handler). `/wonder` gets no Dutch route (D13); the language button there goes to `/nl`.
+3. **Which pages are built when (§3.10).** The Dutch lesson routes (`nl/courses/[course]/[slug]`, `nl/highschool/[course]/[slug]`) have `dynamicParams = true` and an empty `generateStaticParams` (or only the pilot pages), and no dynamic API (no cookies, headers or search params), so Next builds each page on its first request and keeps it until the next deployment. An unknown slug still gives a 404: the shared function calls `notFound()` as today. Every other `/nl` page is prerendered like its English page. The English lesson routes keep `dynamicParams = false`.
+4. **The language inside components.** Server components get `lang` as an argument from the route. Client components (the header, search, reading options, dialogs, toasts, read-aloud; 48 of the 63 components are client components, and `SiteHeader` already reads the address) use one hook, `useLang()` in `lib/i18n/`, which returns `"nl"` when the address starts with `/nl`. That works in prerendered pages too, because the address is known when the page is built. The server-rendered parts of the root layout (top band, footer) move into a small client component that uses the same hook.
+5. **`<html lang>`.** The root layout stays one file with `<html lang="en">`. On `/nl` addresses an inline head script sets `lang="nl"` before the first paint, the same way `lib/site-section.ts` sets `data-site` for the High School, and a client component keeps it right on client-side navigation. The server HTML is also correct without scripts: each `/nl` page wraps its content in `<div lang="nl">`, and a fallback page (§3.3) in `<div lang="en">`.
+6. **Links.** `pageHref`, `courseHref` and `yearHref` take `lang` (default `"en"`), so English call sites stay as they are, and every Dutch link goes through them. The language button uses one helper, `otherLanguageHref(path)`, which adds or removes `/nl`.
+
+**Rejected: a route group with two root layouts** (`app/(en)/layout.tsx` with `<html lang="en">`, `app/nl/layout.tsx` with `<html lang="nl">`). It gives a correct `<html lang>` without a script, but it moves every English route into a group, and with no top-level root layout the site-wide 404 page needs Next's `globalNotFound`, which is still experimental in Next 16.4 (`experimental.globalNotFound: false` by default). It would also bring little: most of the site's interface is in client components, which need `useLang()` either way.
+**Rejected: middleware or a rewrite that reads a cookie or header.** Reading either one makes every page dynamic, which undoes static generation and the deployment-size plan.
 
 ### 3.2 The language button
 - A button "NL / EN" in the header link row, the phone menu and the slim bar. It goes to the same page in the other language.
@@ -180,6 +190,15 @@ Models (D10): in the 8.286 pilot, Account A compares **a cheaper translator mode
 | Full `npm run build` | yes: A runs every full build, every merge build and the browser tests (`test:labels`, `test:terms`, `test:shortcuts`). **Condition (D15):** before relying on 3 agents plus full builds, A measures the peak memory and time of one full `npm run build` with the dev server and browser closed, and writes the result here | **no.** On 2026-11-30 a single build here used all 7.6 GB and pages hit the 180-second timeout. B runs `npm run content:check` and the dev server only, never both while agents work |
 | Commit check | per batch, and **at most one commit check or full `content:check` at a time** | per batch, and only one at a time (three agents made every commit check take 18 to 25 minutes, 2026-11-27) |
 | Share of the work | about 60 % | about 40 % |
+
+**D15 measured (Account A, 2026-11-30, `nl/a` at 7996860, dev server stopped, Chrome and the Claude app open):**
+
+| Full `npm run build` | Time | Peak memory of the build (all node processes) | Memory in use: before → peak (of 15.7 GB) | Lowest free |
+|---|---|---|---|---|
+| Next's default: 11 page workers | 3.5 min | 11.2 GB | 9.3 → 15.7 GB | **0.01 GB** |
+| 4 page workers (`experimental.cpus: 4`) | 4.0 min | 6.5 GB | 4.8 → 12.5 GB | 3.2 GB |
+
+Both passed (0 errors, 949 pages). With the default, the build alone filled the memory, so 3 agents beside it would have slowed the PC to a crawl. Since this measurement, `next.config.ts` builds with 4 workers locally (Vercel keeps its default), at the cost of about 30 seconds. **D15 holds with that setting**, as long as A runs one full build or commit check at a time and closes the dev server during full builds.
 
 **Why the split is uneven:** on B, memory and CPU are the bottleneck, not the usage limit. On A, the usage limit is. A also carries all the heavy checks, which take most CPU but few tokens. On both computers the agents themselves use little memory: the checks (`content:check`, the commit check, full builds) are what is heavy, hence the one-at-a-time rule on both.
 

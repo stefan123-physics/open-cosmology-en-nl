@@ -38,6 +38,9 @@ const nextConfig: NextConfig = {
   // Some lesson pages (many formulas and graphs) take over 60 s to prerender on a busy local machine (owner
   // decision 2026-11-20); 180 s stops the build from failing there.
   staticPageGenerationTimeout: 180,
+  // Local builds generate pages with 4 workers, not one per CPU thread: on Account A's 16 GB PC, 11 workers took
+  // free memory to 0.01 GB, 4 workers leave about 3 GB for about 30 s more (docs/DUTCH-PLAN.md §7.1). Vercel keeps its default.
+  experimental: { cpus: process.env.VERCEL ? undefined : 4 },
   env: { NEXT_PUBLIC_BUILD_VERSION: buildVersion },
   async headers() {
     return [
