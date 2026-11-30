@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { singleKeysOn } from "@/lib/reading-options";
-import { useT } from "@/lib/i18n/use-lang";
+import { useLang, useT } from "@/lib/i18n/use-lang";
 import type { DictKey } from "@/lib/i18n/en";
 
 /** The keys and what they do (the text from lib/i18n, in the page's language). */
@@ -50,6 +50,7 @@ function moveToTerm(dir: 1 | -1): boolean {
 /** Global keyboard shortcuts ("n"/"p" for next/previous lesson) and a "?" help panel. */
 export function Shortcuts() {
   const t = useT();
+  const lang = useLang();
   const [open, setOpen] = useState(false);
   const closeBtn = useRef<HTMLButtonElement>(null);
 
@@ -106,7 +107,7 @@ export function Shortcuts() {
             {SHORTCUTS.map(([k, v]) => (
               <tr key={k}>
                 <th scope="row">
-                  <kbd>{t["lang.other"] === "EN" ? k.replace(" or ", " of ") : k}</kbd>
+                  <kbd>{lang === "nl" ? k.replace(" or ", " of ") : k}</kbd>
                 </th>
                 <td>{t[v]}</td>
               </tr>
