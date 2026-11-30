@@ -1,4 +1,6 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import katex from "katex";
 import { noTranslate } from "@/lib/katex-html";
@@ -64,6 +66,7 @@ export function Plot({
   samples = 400,
 }: PlotProps) {
   const el = useRef<HTMLDivElement>(null);
+  const t = useT();
   const [values, setValues] = useState<Record<string, number>>(() =>
     Object.fromEntries(Object.entries(params).map(([k, p]) => [k, p.value]))
   );
@@ -289,8 +292,8 @@ export function Plot({
   const xName = xLabel ?? variable;
   const named = curves.map((c) => c.label).filter((l): l is string => !!l);
   const shortLabel =
-    `${title ? `${title}: g` : "G"}raph of ${yLabel ?? "y"} against ${xName}, ${xName} from ${fmt(domain[0])} to ${fmt(domain[1])}` +
-    (named.length ? `; curves: ${named.join(", ")}` : "");
+    fill(t[title ? "plot.labelTitled" : "plot.label"], { title: title ?? "", y: yLabel ?? "y", x: xName, from: fmt(domain[0]), to: fmt(domain[1]) }) +
+    (named.length ? fill(t["plot.curves"], { names: named.join(", ") }) : "");
 
   const evalCurve = (i: number, t: number) => {
     const c = compiled?.[i];
@@ -309,23 +312,23 @@ export function Plot({
     const ys = Array.from({ length: n + 1 }, (_, k) => evalCurve(listenCurve, xr[0] + ((xr[1] - xr[0]) * k) / n));
     const finite = ys.filter(Number.isFinite);
     if (!finite.length) {
-      setStatus("This curve has no values in the visible range.");
+      setStatus(t["plot.noValues"]);
       return;
     }
     const yr: [number, number] = view.y ?? range ?? [Math.min(...finite), Math.max(...finite)];
     const s = playCurve(ys, yr);
     if (!s) {
-      setStatus("Sound is not available in this browser.");
+      setStatus(t["plot.noSound"]);
       return;
     }
     sound.current = s;
     setPlaying(true);
-    const name = curves[listenCurve].label ?? `curve ${listenCurve + 1}`;
-    setStatus(`Playing ${name} from ${xName} = ${fmt(xr[0])} to ${fmt(xr[1])}, for 3 seconds. Higher pitch means a larger value; silence means no value.`);
+    const name = curves[listenCurve].label ?? fill(t["plot.curveN"], { n: listenCurve + 1 });
+    setStatus(fill(t["plot.playing"], { name, x: xName, from: fmt(xr[0]), to: fmt(xr[1]) }));
     s.done.then(() => {
       if (sound.current === s) sound.current = null;
       setPlaying(false);
-      setStatus("Finished.");
+      setStatus(t["plot.finished"]);
     });
   };
 
@@ -340,11 +343,11 @@ export function Plot({
         aria-label={shortLabel}
         aria-describedby={caption ? captionId : undefined}
       >
-        {!libs && !error && <div className="plot-loading">Loading graph…</div>}
-        {error && <div className="plot-error">Could not draw this graph: {error}</div>}
+        {!libs && !error && <div className="plot-loading">{t["plot.loading"]}</div>}
+        {error && <div className="plot-error">{fill(t["plot.error"], { error })}</div>}
       </div>
       {pointKey.length > 0 && (
-        <ul className="plot-point-key" aria-label="Marked points">
+        <ul className="plot-point-key" aria-label={t["plot.marked"]}>
           {pointKey.map((k) => (
             <li key={k}>{k}</li>
           ))}
@@ -374,13 +377,13 @@ export function Plot({
       {caption && <figcaption id={captionId}><MathText text={caption} html={captionHtml} /></figcaption>}
       <div className="plot-tools">
         <button type="button" className="secondary small plot-table-toggle" aria-expanded={showTable} onClick={() => setShowTable(!showTable)}>
-          {showTable ? "Hide the table of values" : "Show values as a table"}
+          {showTable ? t["plot.hideTable"] : t["plot.showTable"]}
         </button>
         {fnCurves.length > 0 && (
           <span className="plot-listen">
             {fnCurves.length > 1 && (
               <label className="plot-listen-pick">
-                <span className="sr-only">Curve to listen to</span>
+                <span className="sr-only">{t["plot.whichCurve"]}</span>
                 <select value={listenCurve} onChange={(e) => setListenCurve(Number(e.target.value))} disabled={playing}>
                   {fnCurves.map((i) => (
                     <option key={i} value={i}>
@@ -391,7 +394,7 @@ export function Plot({
               </label>
             )}
             <button type="button" className="secondary small" onClick={listen} disabled={!libs || !compiled} aria-pressed={playing}>
-              {playing ? "Stop" : "Listen to this graph"}
+              {playing ? t["plot.stop"] : t["plot.listen"]}
             </button>
           </span>
         )}
@@ -435,6 +438,7 @@ function ValueTable({
   yLabel?: string;
   caption?: string;
 }) {
+  const t = useT();
   const fnIdx = curves.map((c, i) => ("expr" in c ? i : -1)).filter((i) => i >= 0);
   const xs = Array.from({ length: 11 }, (_, k) => domain[0] + ((domain[1] - domain[0]) * k) / 10);
   const evalAt = (i: number, t: number) => {
@@ -449,12 +453,12 @@ function ValueTable({
     <div className="plot-table">
       {fnIdx.length > 0 && (
         <table>
-          <caption>{caption ? `Values for: ${caption}` : "Values of the graph"}{yLabel ? ` (${yLabel})` : ""}</caption>
+          <caption>{caption ? fill(t["plot.valuesFor"], { caption }) : t["plot.values"]}{yLabel ? ` (${yLabel})` : ""}</caption>
           <thead>
             <tr>
               <th scope="col">{xLabel ?? variable}</th>
               {fnIdx.map((i) => (
-                <th scope="col" key={i}>{curves[i].label ?? `curve ${i + 1}`}</th>
+                <th scope="col" key={i}>{curves[i].label ?? fill(t["plot.curveN"], { n: i + 1 })}</th>
               ))}
             </tr>
           </thead>
@@ -477,7 +481,7 @@ function ValueTable({
         const ss = Array.from({ length: 11 }, (_, k) => c.range[0] + ((c.range[1] - c.range[0]) * k) / 10);
         return (
           <table key={i}>
-            <caption>{`Points on: ${c.label ?? "curve"}`}</caption>
+            <caption>{fill(t["plot.pointsOn"], { curve: c.label ?? t["plot.curve"] })}</caption>
             <thead>
               <tr>
                 <th scope="col">{xLabel ?? "x"}</th>
@@ -495,7 +499,7 @@ function ValueTable({
           </table>
         );
       })}
-      <p className="muted small">Values are computed from the same formulas as the graph, with the current slider settings.</p>
+      <p className="muted small">{t["plot.valuesNote"]}</p>
     </div>
   );
 }
