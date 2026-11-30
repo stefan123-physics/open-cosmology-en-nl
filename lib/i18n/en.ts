@@ -61,6 +61,43 @@ export const en = {
   "footer.betaLink": "How pages are checked",
   "footer.version": "Version",
   "footer.versionLocal": "Version: local build",
+
+  // Lesson page (components/lesson/LessonPage.tsx). {placeholders} are filled by fill() in lib/i18n/dict.ts.
+  "lesson.breadcrumb": "Breadcrumb",
+  "lesson.sourceHighSchool": "Main source of lesson {n}",
+  "lesson.sourceTextbook": "Follows {book}, {unit} {n}",
+  "lesson.sourceMit": "Follows MIT {course} {unit} {n}",
+  "lesson.sourceSubHighSchool": "Every source is listed at the end of the page",
+  "lesson.sourceSubTextbook": "Open textbook by {authors} ({publisher}, {year}), free to read",
+  "lesson.sourceSubMit": "On MIT OpenCourseWare: the lecture and its readings",
+  "lesson.draft": "Draft · awaiting review",
+  "lesson.draftTitle": "Not yet confirmed by the review against its source",
+  "lesson.prereqs": "You need this first",
+  "lesson.planned": "{where} · coming, not written yet",
+  "lesson.fullPath": "Full reading path ({n} pages)",
+  "lesson.leadsTo": "Where this leads",
+  "lesson.inCosmology": "In cosmology",
+  "lesson.moreCosmology": "{n} more cosmology pages that build on this",
+  "lesson.pagePlannedWhy": "Page planned · {why}",
+  "lesson.pagePlanned": "Page planned: goes to the course overview",
+  "lesson.buildOn": "Pages that build on this",
+  "lesson.practise": "Practise",
+  "lesson.practiseSet": "Practise: {set}",
+  "lesson.prevNext": "Previous and next page",
+  "lesson.prev": "Previous lesson",
+  "lesson.prevSet": "Previous: problem set",
+  "lesson.next": "Next lesson",
+  "lesson.nextSet": "Next: problem set",
+  "lesson.report": "Report a mistake on this page",
+  "lesson.reportSub": "Opens a new issue on GitHub with this page already named (needs a GitHub account; issues are public)",
+  "set.name": "Problem Set {n}",
+
+  // Course units (_course.json "unit"), as a word in running text
+  "unit.Lecture": "Lecture",
+  "unit.Lesson": "Lesson",
+  "unit.Section": "Section",
+  "unit.Chapter": "Chapter",
+  "unit.Session": "Session",
 } as const;
 
 export type DictKey = keyof typeof en;

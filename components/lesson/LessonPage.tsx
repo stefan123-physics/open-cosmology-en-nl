@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { cosmologyDestinations, courseOf, getSite, isLesson, orderedPages, practiceFor, readingPath, setName, yearHref } from "@/lib/content";
+import { cosmologyDestinations, courseOf, getSite, isLesson, orderedPages, practiceFor, readingPath, yearHref, type Page } from "@/lib/content";
 import { renderPage } from "@/lib/mdx";
 import { renderInlineTex } from "@/lib/tex";
 import { shareMetadata } from "@/lib/share";
@@ -15,7 +15,6 @@ import { FocusToggle } from "@/components/a11y/FocusToggle";
 import { ReadPageControls } from "@/components/speech/ReadButtons";
 import { OnThisPage } from "@/components/OnThisPage";
 import { extractHeadings } from "@/lib/headings";
-import { yearName } from "@/lib/roman";
 import { PageProgress } from "@/components/progress/PageProgress";
 import { SetProgress } from "@/components/progress/SetProgress";
 import { PageSymbols } from "@/components/PageSymbols";
@@ -27,6 +26,7 @@ import { PageTerms } from "@/components/PageTerms";
 import { SITE_URL } from "@/lib/site-url";
 import { getDutch, localPage } from "@/lib/content-nl";
 import { localHref, type Lang } from "@/lib/i18n/lang";
+import { dictionary, fill, localUnit, localYearName } from "@/lib/i18n/dict";
 
 /** The lesson page in either language (docs/DUTCH-PLAN.md §3.1a): app/courses/…, app/highschool/… and app/nl/… call it. */
 
@@ -69,6 +69,10 @@ export async function renderLesson(params: Params, lang: Lang) {
   const dutch = lang === "nl" ? getDutch(site) : null;
   const titleOf = (p: { slug: string; title: string }) => dutch?.bySlug.get(p.slug)?.fm.title ?? p.title;
   const englishHref = found.page.href;
+  const t = dictionary(lang);
+  /** The course's unit as a word: "Lecture" in English, "college" in Dutch. */
+  const unit = (u: string) => localUnit(u, lang);
+  const setLabel = (p: Page) => (p.kind === "problems" && p.set !== undefined ? fill(t["set.name"], { n: p.set }) : titleOf(p));
 
   const fullPath = readingPath(site, page.slug);
   const directDependents = (site.dependents.get(page.slug) ?? []).map((s) => site.pageBySlug.get(s)!);
@@ -92,7 +96,7 @@ What is wrong (and, if you know, what it should be):
 
   /** "8.286 · Lecture 3": where a linked page sits in the programme. */
   const where = (p: { course: string; lecture: number }) =>
-    `${p.course} · ${site.courseById.get(p.course)?.unit ?? "Lecture"} ${p.lecture}`;
+    `${p.course} · ${unit(site.courseById.get(p.course)?.unit ?? "Lecture")} ${p.lecture}`;
 
   // Written prerequisites link to their page; a planned one (named in a lesson list, not written yet: possible while
   // two people write different blocks, docs/TWO-PC-WORKFLOW.md) links to its row on the block page, marked "coming".
@@ -102,7 +106,7 @@ What is wrong (and, if you know, what it should be):
     const pl = site.planned.get(s);
     if (!pl) return [];
     const label = pl.course.kind === "highschool" ? `${pl.course.block}.${pl.entry.lecture}` : `${pl.entry.lecture}`;
-    return [{ slug: s, href: href(`${pl.course.href}#sec-${String(pl.entry.lecture).replace(".", "-")}`), title: pl.entry.title, sub: `${pl.course.ocwNumber} · ${pl.course.unit} ${label} · coming, not written yet` }];
+    return [{ slug: s, href: href(`${pl.course.href}#sec-${String(pl.entry.lecture).replace(".", "-")}`), title: pl.entry.title, sub: fill(t["lesson.planned"], { where: `${pl.course.ocwNumber} · ${unit(pl.course.unit)} ${label}` }) }];
   });
 
   const nlTex = { dutch: local.lang === "nl" };
@@ -131,10 +135,10 @@ What is wrong (and, if you know, what it should be):
       </aside>
 
       <article className="topic" data-read-root data-path={page.href} data-next-href={next && href(next.href)} data-spoken={spokenJson}>
-        <nav className="breadcrumbs" aria-label="Breadcrumb" data-noread>
-          <Link href={href("/courses")}>Programme</Link> › <Link href={yearHref(course.year, lang)}>{yearName(course.year)}</Link> › <Link href={href(course.href)}>{course.ocwNumber} {course.title}</Link> ›{" "}
+        <nav className="breadcrumbs" aria-label={t["lesson.breadcrumb"]} data-noread>
+          <Link href={href("/courses")}>{t["nav.programme"]}</Link> › <Link href={yearHref(course.year, lang)}>{localYearName(course.year, lang)}</Link> › <Link href={href(course.href)}>{course.ocwNumber} {course.title}</Link> ›{" "}
           <span>
-            {course.unit} {course.kind === "highschool" ? `${course.block}.${page.lecture}` : page.lecture}
+            {lang === "en" ? course.unit : localUnit(course.unit, lang).replace(/^./, (c) => c.toUpperCase())} {course.kind === "highschool" ? `${course.block}.${page.lecture}` : page.lecture}
           </span>
         </nav>
 
@@ -162,23 +166,23 @@ What is wrong (and, if you know, what it should be):
               external
               kicker={
                 course.kind === "highschool"
-                  ? `Main source of lesson ${course.block}.${page.lecture}`
+                  ? fill(t["lesson.sourceHighSchool"], { n: `${course.block}.${page.lecture}` })
                   : course.kind === "textbook"
-                    ? `Follows ${course.title}, ${course.unit.toLowerCase()} ${page.lecture}`
-                    : `Follows MIT ${course.ocwNumber} ${course.unit.toLowerCase()} ${page.lecture}`
+                    ? fill(t["lesson.sourceTextbook"], { book: course.title, unit: unit(course.unit).toLowerCase(), n: page.lecture })
+                    : fill(t["lesson.sourceMit"], { course: course.ocwNumber, unit: unit(course.unit).toLowerCase(), n: page.lecture })
               }
               title={page.source.title}
               sub={
                 course.kind === "highschool"
-                  ? "Every source is listed at the end of the page"
+                  ? t["lesson.sourceSubHighSchool"]
                   : course.kind === "textbook"
-                    ? `Open textbook by ${course.instructors.join(", ")} (${course.publisher}, ${course.term}), free to read`
-                    : "On MIT OpenCourseWare: the lecture and its readings"
+                    ? fill(t["lesson.sourceSubTextbook"], { authors: course.instructors.join(", "), publisher: course.publisher ?? "", year: course.term })
+                    : t["lesson.sourceSubMit"]
               }
             />
             {page.status === "draft" && (
-              <span className="badge" lang="en" title="Not yet confirmed by the review against its source">
-                Draft · awaiting review
+              <span className="badge" title={t["lesson.draftTitle"]}>
+                {t["lesson.draft"]}
               </span>
             )}
             {local.lang === "nl" && local.status === "draft" && (
@@ -200,7 +204,7 @@ What is wrong (and, if you know, what it should be):
 
         {prerequisites.length > 0 && (
           <section className="prereqs" aria-labelledby="prereq-title" data-noread>
-            <h2 id="prereq-title">You need this first</h2>
+            <h2 id="prereq-title">{t["lesson.prereqs"]}</h2>
             <LinkBars>
               {prerequisites.map((p) => (
                 <li key={p.slug}>
@@ -210,7 +214,7 @@ What is wrong (and, if you know, what it should be):
             </LinkBars>
             {fullPath.length > prerequisites.length && (
               <details>
-                <summary>Full reading path ({fullPath.length} pages)</summary>
+                <summary>{fill(t["lesson.fullPath"], { n: fullPath.length })}</summary>
                 <ol>
                   {fullPath.map((p) => (
                     <li key={p.slug}>
@@ -236,10 +240,10 @@ What is wrong (and, if you know, what it should be):
 
         {(directDependents.length > 0 || cosmology.length > 0) && (
           <section className="leads-to" aria-labelledby="leads-title" data-noread>
-            <h2 id="leads-title">Where this leads</h2>
+            <h2 id="leads-title">{t["lesson.leadsTo"]}</h2>
             {cosmology.length > 0 && (
               <>
-                <h3>In cosmology</h3>
+                <h3>{t["lesson.inCosmology"]}</h3>
                 {(() => {
                   // Foundation pages can feed dozens of cosmology pages: show the first few, the rest on request.
                   const SHOWN = 5;
@@ -252,8 +256,8 @@ What is wrong (and, if you know, what it should be):
                       <li key={i}>
                         <LinkBar
                           href={href(l.course.href)}
-                          title={`${l.course.id} ${l.course.unit} ${l.entry.lecture}: ${l.entry.title}`}
-                          sub={l.why ? `Page planned · ${l.why}` : "Page planned: goes to the course overview"}
+                          title={`${l.course.id} ${unit(l.course.unit)} ${l.entry.lecture}: ${l.entry.title}`}
+                          sub={l.why ? fill(t["lesson.pagePlannedWhy"], { why: l.why }) : t["lesson.pagePlanned"]}
                         />
                       </li>
                     );
@@ -262,7 +266,7 @@ What is wrong (and, if you know, what it should be):
                       <LinkBars>{cosmology.slice(0, SHOWN).map(bar)}</LinkBars>
                       {cosmology.length > SHOWN && (
                         <details className="more-bars">
-                          <summary>{cosmology.length - SHOWN} more cosmology pages that build on this</summary>
+                          <summary>{fill(t["lesson.moreCosmology"], { n: cosmology.length - SHOWN })}</summary>
                           <LinkBars>{cosmology.slice(SHOWN).map((l, i) => bar(l, i + SHOWN))}</LinkBars>
                         </details>
                       )}
@@ -273,7 +277,7 @@ What is wrong (and, if you know, what it should be):
             )}
             {directDependents.length > 0 && (
               <>
-                <h3>Pages that build on this</h3>
+                <h3>{t["lesson.buildOn"]}</h3>
                 <LinkBars>
                   {directDependents.map((p) => (
                     <li key={p.slug}>
@@ -288,11 +292,11 @@ What is wrong (and, if you know, what it should be):
 
         {practice.length > 0 && (
           <section className="practice" aria-labelledby="practice-title" data-noread>
-            <h2 id="practice-title">Practise</h2>
+            <h2 id="practice-title">{t["lesson.practise"]}</h2>
             <LinkBars>
               {practice.map((p) => (
                 <li key={p.slug}>
-                  <LinkBar href={href(p.href)} title={`Practise: ${setName(p)}`} sub={p.summary} />
+                  <LinkBar href={href(p.href)} title={fill(t["lesson.practiseSet"], { set: setLabel(p) })} sub={dutch?.bySlug.get(p.slug)?.fm.summary ?? p.summary} />
                 </li>
               ))}
             </LinkBars>
@@ -302,17 +306,17 @@ What is wrong (and, if you know, what it should be):
         {quiz.length > 0 && <Quiz questions={quiz} slug={page.slug} />}
         {cards.length > 0 && <Flashcards cards={cards} />}
 
-        <nav className="prev-next" aria-label="Previous and next page" data-noread>
-          {prev && <LinkBar href={href(prev.href)} back className="pn-prev" kicker={isLesson(prev) ? "Previous lesson" : "Previous: problem set"} title={titleOf(prev)} sub={where(prev)} />}
-          {next && <LinkBar href={href(next.href)} className="pn-next" kicker={isLesson(next) ? "Next lesson" : "Next: problem set"} title={titleOf(next)} sub={where(next)} />}
+        <nav className="prev-next" aria-label={t["lesson.prevNext"]} data-noread>
+          {prev && <LinkBar href={href(prev.href)} back className="pn-prev" kicker={isLesson(prev) ? t["lesson.prev"] : t["lesson.prevSet"]} title={titleOf(prev)} sub={where(prev)} />}
+          {next && <LinkBar href={href(next.href)} className="pn-next" kicker={isLesson(next) ? t["lesson.next"] : t["lesson.nextSet"]} title={titleOf(next)} sub={where(next)} />}
         </nav>
 
         <div className="report-mistake" data-noread>
           <LinkBar
             href={reportUrl}
             external
-            title="Report a mistake on this page"
-            sub="Opens a new issue on GitHub with this page already named (needs a GitHub account; issues are public)"
+            title={t["lesson.report"]}
+            sub={t["lesson.reportSub"]}
           />
         </div>
 
