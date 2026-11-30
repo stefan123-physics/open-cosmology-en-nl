@@ -15,3 +15,7 @@ Every statement was checked against its answer box: each Dutch question asks for
 | 9 | Opgave 1, "vormen een rij van 1,0 cm lang"; Opgave 7, "een strak touw van 50 m lang" | minor | "van … lang" doubles the length; Dutch says "van 1,0 cm" or "die 1,0 cm lang is". | "… vormen een rij van 1,0 cm?"; "… aan een strak touw van 50 m …" |
 
 Overall: a careful translation; every statement still asks exactly what its answer box checks, the hints and the "mistakes" hints of the formula box say the same as the English, and the terms (debiet, omrekenfactor, schuine zijde, maak $v$ vrij, omschrijven, natuurkundig zinvol) follow the term list. The findings are language points; the most noticeable is "rustig joggen" for "a steady jog".
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (towards-the-universe-scales: the Hubble-distance sentence split; "ongeveer even groot"). "bij tijdstip 0" instead of the suggested inline maths, to keep parity with the English. Status set to reviewed.

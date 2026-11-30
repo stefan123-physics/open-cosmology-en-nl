@@ -11,3 +11,7 @@ Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-0/exponentials-and-logs.mdx /
 | 7 | Plot caption, "elk is het spiegelbeeld van de ander in de gestippelde lijn" | minor | "de ander" is for persons; and the other Block 0 and Block 1 captions call a dashed line "gestreept" ("gestippeld" is dotted). | "… elke grafiek is het spiegelbeeld van de andere in de gestreepte lijn $y = x$." |
 
 Overall: a faithful, complete and readable translation; meaning, numbers, terms (grondtal, halveringstijd, verdubbelingstijd, machtswet, inflatie) and the English terms in brackets are in order, and the quiz choices keep their truth values. Only language points remain, the most visible being the separable verb "bijkomt" and the ambiguous "dat je schrijft als gewoon log".
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (towards-the-universe-scales: the Hubble-distance sentence split; "ongeveer even groot"). "bij tijdstip 0" instead of the suggested inline maths, to keep parity with the English. Status set to reviewed.

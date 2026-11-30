@@ -14,3 +14,7 @@ Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-0/towards-the-universe-scales
 | 10 | Schaalmodel, Controle, "en $2.9 \times 10^{7}/107 \approx 2.7 \times 10^{5}$ ook" | minor | Awkward; "in the model as well" is meant. | "… keer zo ver weg als de Zon, en in het model ook: $2.9 \times 10^{7}/107 \approx 2.7 \times 10^{5}$." |
 
 Overall: complete and with all numbers, "miljard" and "miljoen" right; the capitals for Aarde, Maan, Zon and Melkweg are correct, and the Callout title "Waar dit naartoe leidt" correctly follows this page's English title ("Where this leads", not "Towards cosmology"). Two sentences in the Hubble-time paragraph change the meaning (the strengthened "even groot" and the colon that equates the speed of light with the Hubble distance) and must be fixed; the rest are calques.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (towards-the-universe-scales: the Hubble-distance sentence split; "ongeveer even groot"). "bij tijdstip 0" instead of the suggested inline maths, to keep parity with the English. Status set to reviewed.

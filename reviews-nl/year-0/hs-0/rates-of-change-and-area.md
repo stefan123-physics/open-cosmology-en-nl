@@ -12,3 +12,7 @@ Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-0/rates-of-change-and-area.md
 | 8 | Callout, "uit les 0.4 en 0.5" | minor | Two lessons: plural. | "uit de lessen 0.4 en 0.5" |
 
 Overall: the translation is complete and correct in meaning and physics: rate versus amount, the signed area below the axis, displacement versus distance and the limit argument all come through, and the `\text{}` words in both formulas are translated. The findings are small calques, two missing English terms in brackets and one plural.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (towards-the-universe-scales: the Hubble-distance sentence split; "ongeveer even groot"). "bij tijdstip 0" instead of the suggested inline maths, to keep parity with the English. Status set to reviewed.
