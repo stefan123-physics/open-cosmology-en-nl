@@ -76,6 +76,7 @@ Written 2026-11-30 by Account B (DUTCH-PLAN.md §5). **Every translator and revi
 - Calques of English phrasing: "wint 0,75 m/s" is "neemt 0,75 m/s toe"; "leest een raaklijn af" is "bepaalt met een raaklijn"; "de constante auto" is "de auto met constante snelheid".
 - A distance along a slope is "de helling op" or "langs de helling", never "hoog" (which is vertical height).
 - A galaxy's recession speed is "snelheid", never "baansnelheid" (decision 8).
+- A vehicle turning "maakt een bocht" or "verandert van richting", never "draait". Something pressing on a surface "drukt tegen" it, not "drukt het in". "Blijvend" is never "blijft blijvend" ("voorgoed").
 - Celestial bodies as bodies: "de Aarde", "de Maan", "de Zon", "de Melkweg" with a capital; lower case only in everyday phrases ("op aarde", "in de zon zitten").
 - Period: "de omlooptijd" for circular motion and orbits, "de periode" for waves and oscillations.
 - A negative quantity that grows in size "neemt in grootte toe"; "wordt groter" means it moves towards zero (a physics error in the pilot).
