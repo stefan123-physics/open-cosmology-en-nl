@@ -25,9 +25,9 @@ export function GET() {
   const glossaryMore = [...entriesByLetter().keys()].sort().map((l) => `/glossary-more/${l}`);
   const shell = ["/", "/courses", "/highschool", "/symbols", ...symbolYears, "/symbols-usage.json", "/glossary", ...glossaryLetters, "/glossary-usage.json", ...glossaryMore, "/review", "/about", "/accessibility", "/wonder", "/offline", "/search-index.json", "/flashcards.json", "/set-units.json", "/manifest.webmanifest"];
   // The same shell for a Dutch reader: every page that has a /nl address there, the data files as they are, and the
-  // Dutch title search. /wonder has no Dutch page (D13), /offline is the service worker's own fallback.
+  // Dutch title search. /wonder has no Dutch page (D13); /offline becomes /nl/offline, the fallback for /nl addresses.
   const shellNl = [
-    ...shell.map((u) => (u === "/wonder" || u === "/offline" || /\.(json|webmanifest)$/.test(u) || u.startsWith("/glossary-more/") ? u : localHref(u, "nl"))),
+    ...shell.map((u) => (u === "/wonder" || /\.(json|webmanifest)$/.test(u) || u.startsWith("/glossary-more/") ? u : localHref(u, "nl"))),
     "/nl/search-index.json",
   ];
   const courses = site.courses.map((c) => {

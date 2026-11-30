@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "About & license" };
+export const metadata: Metadata = { title: "About & license", alternates: { languages: { en: "/about", nl: "/nl/about" } } };
 
+/** The Dutch page app/nl/about/page.tsx says the same, section by section with the same ids: change both. */
 export default function About() {
   return (
     <div className="page-narrow prose">

@@ -5,7 +5,7 @@
  *   oc-saved    pages the reader saved on request (components/offline/*): kept until the reader removes them
  *   oc-visited  copies of pages the reader opened (they were downloaded anyway); the newest 60 are kept
  *   oc-assets   scripts, styles, fonts, icons, PhET simulations — content-hashed or versioned, so cache-first is safe
- *   oc-core     the offline page
+ *   oc-core     the offline pages (/offline, and /nl/offline for addresses under /nl)
  *
  * The full-text search index (/pagefind/) is network first like the search index: pagefind.js keeps its name from
  * build to build, so a cached copy could otherwise outlive the index it belongs to.
@@ -14,7 +14,7 @@
  * Requests for React Server Component data are never cached: if one fails offline, Next.js falls back to a normal
  * page load, which this worker can answer from the cache.
  */
-const VERSION = "5"; // bump when this file's logic changes
+const VERSION = "6"; // bump when this file's logic changes
 const SAVED = "oc-saved-v1";
 const VISITED = "oc-visited-v1";
 const ASSETS = "oc-assets-v1";
@@ -26,10 +26,12 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const core = await caches.open(CORE);
-      try {
-        await core.add(new Request("/offline", { cache: "reload" }));
-      } catch {
-        /* offline at install: try again next time */
+      for (const page of ["/offline", "/nl/offline"]) {
+        try {
+          await core.add(new Request(page, { cache: "reload" }));
+        } catch {
+          /* offline at install: try again next time */
+        }
       }
       await self.skipWaiting();
     })(),
@@ -97,8 +99,10 @@ async function page(request, url) {
   } catch {
     const cached = (await (await caches.open(SAVED)).match(key)) || (await (await caches.open(VISITED)).match(key));
     if (cached) return cached;
-    const offline = await (await caches.open(CORE)).match("/offline");
-    return offline || new Response("You are offline and this page has not been saved.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    const dutch = /^\/nl(\/|$)/.test(url.pathname);
+    const core = await caches.open(CORE);
+    const offline = (dutch && (await core.match("/nl/offline"))) || (await core.match("/offline"));
+    return offline || new Response(dutch ? "Je bent offline en deze pagina is niet opgeslagen." : "You are offline and this page has not been saved.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
 }
 

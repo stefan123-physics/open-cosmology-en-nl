@@ -8,11 +8,13 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "Accessibility",
   description: DESCRIPTION,
+  alternates: { languages: { en: "/accessibility", nl: "/nl/accessibility" } },
   ...shareMetadata("Accessibility", DESCRIPTION, "website"),
 };
 
 /** Keep in step with components/a11y/*, components/Plot.tsx, components/plot/sonify.ts, lib/speech.ts,
- *  components/SymbolPopups.tsx, components/Flashcards.tsx and docs/SCREEN_READER_TESTS.md. */
+ *  components/SymbolPopups.tsx, components/Flashcards.tsx and docs/SCREEN_READER_TESTS.md. The Dutch page
+ *  app/nl/accessibility/page.tsx says the same: change both. */
 export default function Accessibility() {
   return (
     <div className="page-narrow prose">
