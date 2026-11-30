@@ -1,0 +1,21 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-6/electric-charge.mdx / content-nl/year-0/hs-6/electric-charge.mdx.
+
+Review of 2026-11-30 (language and meaning; formulas, components and numbers were checked by script). Checked with care: lading, elektrische lading (electric charge), elektrostatica (electrostatics), positief/negatief, gelijke/ongelijke ladingen, elektrostatische kracht, neutraal/geladen, tribo-elektrische reeks, behoud van lading (Callout, prose and flashcard), behoudswet, geleider/isolator, buitenoppervlak, coulomb, microcoulomb/nanocoulomb, elementaire lading, gequantiseerd/quantisatie (decision 3), aarden (earthing, grounding), bliksemafleider, opladen door influentie (charging by induction, Block 6 choice), elektroscoop, polarisatie, the Cosmology callout (zwaartekracht for gravity), every quiz choice and explanation, flashcards and leadsTo. Every "billion": "een miljard" (10⁹), "zes miljard miljard" (6,25 × 10¹⁸), "vijfentwintig miljard" (2,5 × 10¹⁰), "vele miljarden", "miljarden atomen": all correct.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Twee soorten lading, "Hoeveel sterker, is het onderwerp van de volgende les." | minor | The comma between subject and verb is wrong in Dutch; the sentence reads clumsily. | "Hoeveel sterker precies, dat is het onderwerp van de volgende les." |
+| 2 | De elementaire lading en de coulomb, "Ingewreven voorwerpen dragen maar piepkleine fracties van een coulomb" | minor | "fracties" is a calque of "fractions"; Dutch says "een piepklein deel". Same in "verandert zijn lading met een piepkleine fractie" further on. | "Ingewreven voorwerpen dragen maar een piepklein deel van een coulomb"; "… verandert zijn lading maar een heel klein beetje" |
+| 3 | Summary (frontmatter) "ze komt altijd in hele aantallen van de elementaire lading" and quiz 4 explanation "Lading komt in hele aantallen van $e$" | minor | Calque of "comes in whole numbers of"; Dutch school usage is "een geheel veelvoud van". | "… en ze is altijd een geheel veelvoud van de elementaire lading e = 1,6 × 10⁻¹⁹ C"; "Lading is altijd een geheel veelvoud van $e = …$" |
+| 4 | Quiz 3 explanation "Gelijke geleiders verdelen haar eerlijk"; worked example step "Verdeel haar eerlijk"; Summary "verdelen hun totale lading eerlijk" | minor | "eerlijk" (fairly) is colloquial for "equally"; "gelijk" is the physics word. | "verdelen haar gelijk"; "Verdeel haar gelijk"; "verdelen hun totale lading gelijk" |
+| 5 | Quiz 5 explanation "worden de elektronen een beetje van de ballon weg geduwd" | minor | Spelling: the separable verb is one word, or use "van … af". | "… een beetje van de ballon af geduwd" (or "weggeduwd van de ballon") |
+| 6 | Polarisatie, "een licht negatieve kant ervan af" | minor | "ervan af" without a verb is unclear Dutch. | "… en een licht negatieve kant die van de ballon af wijst" |
+| 7 | Aarden, second paragraph "een puntige metalen **bliksemafleider** (lightning rod)" | minor | The English does not set "lightning rod" in bold; the Dutch adds emphasis (and a bracket, which is fine). | "een puntige metalen bliksemafleider (lightning rod)" |
+| 8 | Behoud van lading Callout / prose "De totale lading van een geïsoleerd systeem" | minor | "geïsoleerd systeem" is a listed subject term (TERMEN `isolated-system`) and has no English bracket at its first use on the page. | "De totale lading van een geïsoleerd systeem (isolated system) verandert nooit." (first prose use, in the Callout) |
+| 9 | Cosmology callout, "terwijl de zwaartekracht altijd alleen aantrekt" | minor | "altijd alleen" is awkward for "only ever attracts". | "terwijl de zwaartekracht alleen maar aantrekt" |
+
+A careful, accurate translation: meaning, physics and every "miljard" are right, the electrostatics terms follow the Block 6 choices (influentie, behoud van lading, aarden, elementaire lading, geleider/isolator), and English terms are bracketed at first use. Only small calques and style points remain.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), except where a suggestion would add words the English does not have (the bracket for "de wet van Coulomb" stays at its first mention in running text). Status set to reviewed.
