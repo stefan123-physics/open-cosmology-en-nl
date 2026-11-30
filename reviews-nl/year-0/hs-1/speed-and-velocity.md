@@ -20,3 +20,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 Checked and fine: decision 8 is applied consistently (velocity "snelheid", speed "baansnelheid" wherever they are contrasted; loose "speed" as "snelheid" in quiz 2 and "Snelheden in het dagelijks leven"; "snelheidsmeter" and "lichtsnelheid" kept); all five quiz items keep the English right and wrong answers (index 1, 1, 2, 1, 1), including choice 3 ("De snelheid heeft een richting; de baansnelheid is alleen een grootte"); decimal commas in prose and quiz choices; "2,3%" keeps the English "%"; "haar" for "snelheid" (a -heid word) is correct Dutch; no em dashes or abbreviations ("dat wil zeggen" written out).
 
 Overall: accurate and readable, with no meaning, physics or number errors; the speed/velocity distinction, the point of the lesson, survives in every quiz item and summary line. The main open point is not the translator's: English words inside the TeX of the first formula, which needs a rule.
+
+## Resolution (2026-11-30, by the translator)
+
+11 of 12 findings fixed. The formula's stand-alone \text{} words are translated (STIJL.md §3, new rule). Not applied: finding 4, second half ("het kan negatief zijn"): "het" refers to "een getal", which is neuter, so the Dutch is correct. The cosmology callout's "a velocity, not only a speed" is "een snelheid met een richting, niet alleen een grootte". Status set to reviewed.

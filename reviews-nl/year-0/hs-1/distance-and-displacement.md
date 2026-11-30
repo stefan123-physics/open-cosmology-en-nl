@@ -17,3 +17,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 Checked and fine: all quiz questions, choices and explanations keep the English right and wrong answers (index 0, 0, 2, 0, 1); flashcards, summary and leadsTo match; decimal commas in prose ("35,0 m", "0,98 km", "70,0 m"); "de stelling van Pythagoras", "de koorde", "het kwadrant", "de resultante" follow the term list; no em dashes or abbreviations.
 
 Overall: a faithful and natural translation with no meaning, physics or number errors. The findings are small style points; only finding 1 touches the meaning, and it comes from the new speed/velocity convention (decision 8) rather than from the translator.
+
+## Resolution (2026-11-30, by the translator)
+
+All 9 findings fixed. "De baansnelheid (speed), die je waarschijnlijk al kent als 'snelheid'" follows the reviewer's wording (decision 8). Also applied: the English term in brackets at first use for every subject term (STIJL.md §2). Status set to reviewed.

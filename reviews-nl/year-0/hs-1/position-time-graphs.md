@@ -18,3 +18,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 Checked and fine: all five quiz items keep the English right and wrong answers (index 1 each); "koorde (secant)", "raaklijn (tangent)", "afstand-tijdgrafiek (distance–time graph)" and "middelwaardestelling" follow the term list; decision 8 holds ("de grootte ervan geeft de baansnelheid", "de richting … en niet alleen de baansnelheid" where speed is contrasted; loose "speed" as "snelheid" in quiz 1 and the cyclist check); plot labels and captions are translated, maths left alone; decimal commas in prose; "begane grond", "fasen", "in één oogopslag" are good Dutch.
 
 Overall: a good, natural translation. One sentence is wrong in its physics (finding 1: "de mate waarin" makes acceleration an amount instead of a rate) and must be fixed; the rest are small meaning slips and style points.
+
+## Resolution (2026-11-30, by the translator)
+
+All 10 findings fixed, including the error ("Hoe snel de snelheid verandert, heet de versnelling"). Rise over run is "het verticale verschil gedeeld door het horizontale verschil" throughout; English terms in brackets added at first use. Status set to reviewed.
