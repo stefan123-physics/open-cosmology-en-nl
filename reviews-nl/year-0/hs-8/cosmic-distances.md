@@ -1,0 +1,24 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-8/cosmic-distances.mdx / content-nl/year-0/hs-8/cosmic-distances.mdx.
+
+Review of 2026-11-30 (language and meaning; formulas, components and numbers were checked by script). Checked with care: every quiz question, choice and explanation (1/p = 20 pc; 1/25 of the flux; the factor 10 for 100 times fainter; the 30-day Cepheid farther away; supernovae far more luminous), the flashcards, both leadsTo texts, the five worked examples, the plot (labels "kaars A", "fellere kaars", "F (relatief)"; caption "gestreepte", as decided), "miljarden lichtjaren", "2,6 miljard keer", "41 miljoen kilometer", "670 miljoen jaar" (every "billion" is "miljard"), "149 597 870,7 km" in prose, `\text{radialen}` translated while `\text{arcsec}`, `\text{AU}`, `\text{pc}` stay (unit symbols), "de omgekeerde-kwadratenwet", "de standaardkaars", "de lichtkracht", "het uitdijingstempo" (decision 26), "de periode" for the Cepheid's period (orchestrator decision), "de Kleine Magelhaense Wolk", "de Aarde/de Zon" with capitals, "In een latere ontwikkeling, in 2014" kept as in English.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Type Ia supernovae, "Een witte dwerg in een paar sterren kan gas ..." | minor | "een paar sterren" is read first as "a few stars"; "a pair of stars" here is a binary star (the term the Dutch pages already use, "dubbelster"). | "Een witte dwerg in een dubbelster kan gas van haar begeleider wegtrekken, of met hem samensmelten." |
+| 2 | Cepheid variables, "In 1912 vond Henrietta Leavitt, die veranderlijke sterren ... bestudeerde (een klein sterrenstelsel naast het onze), dat ..." | minor | Long sentence with the verb split far from its object, and the bracket about the galaxy now follows "bestudeerde" instead of the Cloud it explains. | "In 1912 bestudeerde Henrietta Leavitt veranderlijke sterren (variable stars) in de Kleine Magelhaense Wolk (Small Magellanic Cloud), een klein sterrenstelsel naast het onze. Ze vond dat de helderdere cepheïden langere perioden hebben." |
+| 3 | Parsec, "In een latere ontwikkeling, in 2014, mat de Hubble Space Telescope de parallax van cepheïden ..." | minor | First prose use of "cepheïden": the English term in brackets comes only in the Cepheid section (STIJL §2: at first use). | "... de parallax van cepheïden (Cepheid stars) op ongeveer 7500 lichtjaar afstand." (and keep the bold "(Cepheid variables)" in its section, or drop it there) |
+| 4 | Opening, "met een reeks methoden die de **kosmische afstandsladder** ... heet" | minor | "reeks" is kept for named series and compounds (Block 7 note); "a set of methods" is not a series. | "met een aantal methoden die samen de **kosmische afstandsladder** (cosmic distance ladder) heten" |
+| 5 | Opening, "een zwak lichtpuntje kan een zwakke ster dichtbij zijn" | minor | "zwak ... zwakke" repeats; the English has "faint ... dim". | "een zwak lichtpuntje kan een lichtzwakke ster dichtbij zijn" |
+| 6 | Parallax, "Een nabije ster die met zes maanden ertussen wordt gefotografeerd" (also the worked example "die met zes maanden ertussen is gefotografeerd") | minor | "met zes maanden ertussen" is a calque of "six months apart". | "Een nabije ster die je met een tussenpoos van zes maanden fotografeert, ..."; "Een ster die met een tussenpoos van zes maanden is gefotografeerd, ..." |
+| 7 | Radar, "De AU is de maatstok voor de volgende sport." | minor | "maatstok" is a folding rule; for a figurative measuring rod Dutch says "meetlat". | "De AU is de meetlat voor de volgende sport." |
+| 8 | Radar, "Radiogolven (radio waves) bewegen met de lichtsnelheid" | minor | Waves "planten zich voort"; "bewegen met" reads like objects. | "Radiogolven (radio waves) planten zich voort met de lichtsnelheid $c$ (les 1.11)" |
+| 9 | Top rung, "De universitaire cursus pakt dat op" | minor | "oppakken" in this sense is an anglicism ("takes that up"). | "De universitaire cursus gaat daarop in (zie "Waar dit naartoe leidt")." |
+| 10 | leadsTo 2, "de formule die de supernovateams in 1998 aan hun metingen pasten" | minor | "aan iets passen" is not Dutch for "fit to"; "aanpassen" would mean they changed the measurements. | "de formule die de supernovateams in 1998 op hun metingen fitten" |
+
+Overall: an accurate translation with no meaning, physics or number errors; the ladder logic, the inverse square law reasoning and every quiz choice keep exactly their English truth value, and "miljard" is right everywhere. The findings are style points, the binary-star wording (1) and the long Leavitt sentence (2) being the ones worth fixing first.
+
+Translator's questions: none for this page.
+
+## Resolution (2026-11-30, by the translator)
+
+All 10 minor findings fixed (no errors were found). Status set to reviewed.
