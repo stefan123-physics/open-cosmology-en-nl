@@ -1,0 +1,242 @@
+---
+translatedFrom: "52f86d09f177"
+status: draft
+title: "Projectielbeweging"
+summary: "Een gegooide bal beweegt opzij met een constante snelheid en op en neer met de constante versnelling van de vrije val: als je de lanceersnelheid splitst in componenten, vind je de vliegtijd, het hoogste punt, het bereik en een baan in de vorm van een parabool."
+quiz:
+  - question: "Een bal wordt schuin weggegooid en vliegt zonder luchtweerstand door de lucht. Wat is zijn versnelling in het hoogste punt van de baan?"
+    choices: ["Nul, omdat hij even stilstaat", "9,81 m/s² recht omlaag", "9,81 m/s² langs de baan", "Verticaal nul, maar horizontaal niet"]
+    explanation: "Alleen het verticale deel van de snelheid is bovenaan nul; de bal beweegt nog steeds opzij. De versnelling is de hele vlucht de valversnelling: 9,81 m/s² recht omlaag, ook bovenaan."
+  - question: "Twee knikkers rollen van hetzelfde tafelblad, 0,80 m boven de vloer, de ene met 2,0 m/s en de andere met 4,0 m/s. Hoe verhouden hun valtijden zich zonder luchtweerstand?"
+    choices: ["De snelste doet er half zo lang over", "De snelste doet er twee keer zo lang over", "Ze doen er even lang over", "De snelste doet er vier keer zo lang over"]
+    explanation: "De verticale beweging trekt zich niets aan van de horizontale snelheid. Beide beginnen zonder verticale snelheid en vallen 0,80 m met dezelfde versnelling, dus beide doen er $\\sqrt{2 \\times 0.80 / 9.81} \\approx 0.40$ s over. De snelste knikker komt twee keer zo ver van de tafel neer."
+  - question: "Een bal wordt weggetrapt met 25 m/s onder 30° boven de horizontaal. Wat is de horizontale component van zijn snelheid?"
+    choices: ["12,5 m/s", "21,7 m/s", "25 m/s", "43,3 m/s"]
+    explanation: "De horizontale component is de zijde die aan de hoek grenst: $25 \\cos 30^{\\circ} \\approx 21.7$ m/s. De verticale component is $25 \\sin 30^{\\circ} = 12.5$ m/s."
+  - question: "Welke lanceerhoek geeft zonder luchtweerstand en op vlak terrein hetzelfde bereik als 25°, bij dezelfde snelheid?"
+    choices: ["45°", "50°", "65°", "155°"]
+    explanation: "Het bereik hangt af van $\\sin 2\\theta$, en twee hoeken die samen 90° zijn, hebben dezelfde waarde van $\\sin 2\\theta$: $\\sin 50^{\\circ} = \\sin 130^{\\circ}$. Dus 25° en 65° geven hetzelfde bereik."
+  - question: "Op vlak terrein en zonder luchtweerstand wordt een bal met twee keer zo grote snelheid weggeschoten, onder dezelfde hoek. Zijn bereik wordt…"
+    choices: ["even groot", "twee keer zo groot", "vier keer zo groot", "acht keer zo groot"]
+    explanation: "Het bereik $R = v_0^{2} \\sin 2\\theta / g$ groeit met het kwadraat van de lanceersnelheid: twee keer zo snel blijft twee keer zo lang in de lucht en beweegt twee keer zo snel opzij, dus hij komt vier keer zo ver weg neer."
+flashcards:
+  - front: "Waarom mag je de horizontale en de verticale beweging van een projectiel apart behandelen?"
+    back: "De zwaartekracht trekt alleen omlaag. Zonder luchtweerstand verandert niets de horizontale snelheid, en de verticale beweging is een vrije val, wat de horizontale snelheid ook is. De twee zijn alleen verbonden door de tijd $t$."
+  - front: "Componenten van een lanceersnelheid $v_0$ onder een hoek $\\theta$ boven de horizontaal"
+    back: "Horizontaal: $v_x = v_0 \\cos\\theta$ (blijft gelijk). Verticaal bij de lancering: $v_0 \\sin\\theta$ (verandert elke seconde met $-g$)."
+  - front: "Tijd tot het hoogste punt, maximale hoogte en vliegtijd (vlak terrein, geen luchtweerstand)"
+    back: "Bovenaan is de verticale snelheid nul: $t_{\\text{top}} = v_0 \\sin\\theta / g$ en $y_{\\text{max}} = v_0^{2}\\sin^{2}\\theta / (2g)$. Op vlak terrein duurt de vlucht twee keer zo lang als de weg omhoog: $t_{\\text{flight}} = 2 v_0 \\sin\\theta / g$."
+  - front: "Bereik van een projectiel op vlak terrein"
+    back: "$R = v_0^{2} \\sin 2\\theta / g$. Het is zonder luchtweerstand het grootst bij 45°, en hoeken die samen 90° zijn, geven hetzelfde bereik. Luchtweerstand maakt het kleiner en verlaagt de beste hoek."
+  - front: "Waarom is de baan van een projectiel een parabool?"
+    back: "De plaats langs de horizontaal groeit gelijkmatig met de tijd, de hoogte is kwadratisch in de tijd. Als je $t$ wegwerkt, houd je een hoogte over die kwadratisch is in $x$: een parabool. Elke constante versnelling die niet evenwijdig is aan de beginsnelheid doet dit, ook voor een lading in een uniform elektrisch veld."
+leadsTo:
+  - "De les op de universiteit schrijft plaats, snelheid en versnelling als vectoren en vindt dezelfde parabool door de versnelling te integreren."
+---
+
+Trap een voetbal weg, gooi een steen over een vijver of spuit water uit een tuinslang: elk ervan vliegt langs een gekromde baan en komt weer omlaag. Een voorwerp dat na het wegschieten alleen door de zwaartekracht (gravity) wordt bewogen, heet een **projectiel** (projectile), en zijn weg door de lucht is zijn **baan** (trajectory). Les 1.7 behandelde voorwerpen die recht omhoog of omlaag bewegen. Deze les voegt een beweging opzij toe, en ontdekt dat de twee gewoon naast elkaar bestaan. We verwaarlozen de duw van de lucht (de **luchtweerstand**, air resistance) tot het eind van de les: voor een zwaar, compact voorwerp dat niet te snel gaat, maakt ze nauwelijks uit.
+
+## Twee bewegingen tegelijk
+
+Kies assen zoals in les 0.8: $x$ langs de grond in de richting van de worp, en $y$ recht omhoog, met de oorsprong (origin) waar het voorwerp je hand verlaat. De zwaartekracht trekt alleen omlaag. Dus:
+
+- **horizontaal** duwt of trekt er niets: de horizontale snelheid (velocity) $v_x$ blijft de hele vlucht gelijk, zoals bij de eenparige beweging van les 1.2;
+- **verticaal** is het voorwerp in vrije val (free fall, les 1.7): zijn verticale snelheid $v_y$ verandert elke seconde evenveel, met een versnelling (acceleration) $g = 9.81$ m/s² omlaag.
+
+<Formula label="De versnelling van een projectiel" tex="a_x = 0, \qquad a_y = -g" cite="mit" at="Sec. 5.2, Eqs. (5.1.14) and (5.1.15)" />
+
+Het minteken zegt dat de versnelling omlaag wijst, omdat we omhoog als positief hebben gekozen. Vlak bij het aardoppervlak is $g$ voor elk voorwerp gelijk, licht of zwaar (aantekeningen van MIT, paragraaf 5.2, direct na vergelijkingen (5.1.14) en (5.1.15)). Ze is ook gelijk, wat de richting of de grootte van de snelheid ook is (leestekst 1, "Motion in a gravitational field").
+
+Het kernidee van deze les is dat de twee bewegingen **onafhankelijk** (independent) zijn: de beweging opzij verandert het vallen niet, en het vallen verandert de beweging opzij niet. Ze delen alleen de klok. Een eenvoudige proef laat het zien. Duw een muntje over de rand van een tafel, zodat het opzij wegvliegt, en laat op hetzelfde moment een tweede muntje recht omlaag vallen van de rand. Je hoort ze op hetzelfde moment neerkomen: de snelheid opzij van het eerste muntje deed niets aan zijn val.
+
+## De lanceersnelheid splitsen
+
+Een projectiel wordt meestal weggeschoten met een **baansnelheid** (speed) $v_0$ onder een hoek $\theta$ boven de horizontaal. Les 0.8 liet zien hoe je zo'n vector splitst in componenten (components) met de sinus (sine) en de cosinus (cosine) van les 0.7: de horizontale zijde ligt aan de hoek, de verticale zijde ertegenover.
+
+<Formula label="Componenten van de lanceersnelheid" tex="v_x = v_0\cos\theta, \qquad v_y = v_0\sin\theta \ \ \text{(bij de lancering)}" cite="mit" at="Sec. 5.2, Eqs. (5.1.5) and (5.1.6)" />
+
+Een steile worp stopt het grootste deel van de baansnelheid in de verticale component en laat het projectiel hoog komen; een vlakke worp stopt het meeste in de horizontale component.
+
+## Plaats en snelheid op elk moment
+
+Behandel nu elke richting met het gereedschap dat je al hebt. Horizontaal is de snelheid constant, dus de afstand (distance) groeit gelijkmatig met de tijd. Verticaal is de versnelling de constante $-g$, dus de vergelijkingen van les 1.6 gelden met $a = -g$ en de beginsnelheid (initial velocity) $v_0 \sin\theta$. Met de klok gestart bij de lancering (launch):
+
+<Formula label="Plaats van een projectiel" tex="x = v_0\cos\theta\;t, \qquad y = v_0\sin\theta\;t - \tfrac{1}{2}\,g\,t^{2}" cite="mit" at="Sec. 5.2, Eq. (5.1.16), with the launch point as origin" />
+
+<Formula label="Snelheid van een projectiel" tex="v_x = v_0\cos\theta, \qquad v_y = v_0\sin\theta - g\,t" cite="mit" at="Sec. 5.2, Eq. (5.1.17)" />
+
+Op elk moment is de snelheid de vector met deze twee componenten. Haar grootte, de baansnelheid, volgt uit de stelling van Pythagoras, $v = \sqrt{v_x^{2} + v_y^{2}}$ (les 0.8), en ze wijst altijd langs de baan.
+
+## Het hoogste punt
+
+Op de weg omhoog wordt $v_y$ kleiner; op de weg omlaag wordt ze weer groter, nu negatief. Bovenaan gaat ze even door nul. De horizontale snelheid doet dat niet: bovenaan beweegt het projectiel nog steeds opzij met $v_x$, dus zijn snelheid is daar horizontaal, nooit nul (tenzij het recht omhoog werd gegooid). Als je $v_y = 0$ stelt, vind je de tijd tot het hoogste punt:
+
+<Formula label="Tijd tot het hoogste punt" tex="t_{\text{top}} = \frac{v_0\sin\theta}{g}" cite="mit" at="Sec. 5.2, Example 5.1, Eqs. (5.1.21) and (5.1.22)" />
+
+Als je deze tijd invult in $y$, vind je de grootste hoogte boven het lanceerpunt. Gebruik $v_f^{2} = v_i^{2} + 2a\,\Delta x$ uit les 1.6 voor de verticale beweging, met de verticale verplaatsing (displacement) $\Delta y$ in plaats van $\Delta x$, $v_f = 0$, $v_i = v_0 \sin\theta$ en $a = -g$, en je krijgt hetzelfde resultaat sneller:
+
+<Formula label="Maximale hoogte boven het lanceerpunt" tex="y_{\text{max}} = \frac{v_0^{2}\sin^{2}\theta}{2g}" cite="mit" at="Sec. 5.2, Example 5.1, Eq. (5.1.23) (there with a launch height d added)" />
+
+Hier betekent $\sin^{2}\theta$ hetzelfde als $(\sin\theta)^{2}$.
+
+## Vliegtijd en bereik op vlak terrein
+
+Als het projectiel neerkomt op de hoogte waarop het werd weggeschoten, is $y = 0$ weer. Als je $y = 0$ stelt in de formule voor de plaats (position), krijg je $t\,(v_0\sin\theta - \tfrac{1}{2} g t) = 0$. Eén oplossing is $t = 0$, de lancering; de andere is de **vliegtijd** (time of flight):
+
+<Formula label="Vliegtijd op vlak terrein" tex="t_{\text{flight}} = \frac{2\,v_0\sin\theta}{g}" cite="mit" at="Sec. 5.2, Eq. (5.1.16) with y = 0 (derived here)" />
+
+Dat is precies twee keer de tijd tot het hoogste punt: op vlak terrein duurt de weg omlaag net zo lang als de weg omhoog, en het projectiel komt neer met dezelfde baansnelheid als waarmee het werd weggeschoten, onder dezelfde hoek onder de horizontaal.
+
+Het **bereik** (range) $R$ is de horizontale afstand tot het punt waar het neerkomt: de constante horizontale snelheid maal de vliegtijd, $R = v_0\cos\theta \times 2 v_0\sin\theta / g$. Een regel uit de goniometrie (trigonometry), $2\sin\theta\cos\theta = \sin 2\theta$ (leestekst 2 laat zien waar ze vandaan komt), maakt dit korter:
+
+<Formula label="Bereik op vlak terrein" tex="R = \frac{v_0^{2}\sin 2\theta}{g}" cite="mit" at="Sec. 5.2, Eq. (5.1.16) with y = 0, combined with sin 2θ = 2 sin θ cos θ (reading 2, Sec. 4.3, Derivation of sin 2α); the range formula is derived here" />
+
+Hieruit volgen twee dingen:
+
+- $\sin 2\theta$ is het grootst, gelijk aan 1, als $2\theta = 90^{\circ}$. Dus **zonder luchtweerstand is het bereik het grootst bij 45°**, en dan is $R = v_0^{2}/g$.
+- Twee hoeken die samen 90° zijn, zoals 30° en 60°, geven **hetzelfde bereik**: hun waarden van $2\theta$, 60° en 120°, hebben dezelfde sinus. De reden is de eenheidscirkel (unit circle) van les 0.7: de punten bij een hoek $\alpha$ en bij $180^{\circ} - \alpha$ zijn elkaars spiegelbeeld in de $y$-as, dus ze liggen even hoog en hebben dezelfde sinus, $\sin(180^{\circ} - \alpha) = \sin\alpha$. De steilere worp komt hoger en blijft langer in de lucht, maar beweegt langzamer opzij.
+
+Het bereik groeit met het **kwadraat** van de lanceersnelheid: twee keer zo snel komt vier keer zo ver weg neer, net zoals de remweg (braking distance) van les 1.6 groeide met het kwadraat van de snelheid.
+
+<WorkedExample title="Een vrije trap">
+<Problem>
+Een voetballer trapt een bal vanaf de grond weg met 18 m/s, 35° boven de horizontaal. Verwaarloos de luchtweerstand. Hoe lang is de bal in de lucht, hoe hoog komt hij, en waar komt hij neer?
+</Problem>
+<Step title="Componenten">
+$v_x = 18\cos 35^{\circ} = 14.7$ m/s en, bij de lancering, $v_y = 18\sin 35^{\circ} = 10.3$ m/s. Omhoog is positief, $g = 9.81$ m/s².
+</Step>
+<Step title="Het hoogste punt">
+$t_{\text{top}} = 10.3 / 9.81 = 1.05$ s. De hoogte is $y_{\text{max}} = \dfrac{10.32^{2}}{2 \times 9.81} = 5.43$ m.
+</Step>
+<Step title="Vliegtijd en bereik">
+Op vlak terrein duurt de vlucht twee keer zo lang: $t_{\text{flight}} = 2 \times 1.052 = 2.10$ s. In die tijd beweegt de bal $R = 14.74 \times 2.105 = 31.0$ m opzij.
+</Step>
+<Step title="Controle met de formule voor het bereik">
+$R = \dfrac{18^{2} \times \sin 70^{\circ}}{9.81} = \dfrac{324 \times 0.940}{9.81} = 31.0$ m, hetzelfde. Eenheden: (m/s)² gedeeld door m/s² geeft m. De grootte is redelijk voor een lange trap.
+</Step>
+</WorkedExample>
+
+Dezelfde getallen vertellen je waar de bal op elk moment is. Na 1,5 s is hij voorbij het hoogste punt: $v_y = 10.32 - 9.81 \times 1.5 = -4.39$ m/s (hij valt), op een hoogte $y = 10.32 \times 1.5 - \tfrac{1}{2} \times 9.81 \times 1.5^{2} = 4.45$ m en op $x = 14.74 \times 1.5 = 22.1$ m van de trap.
+
+## De baan is een parabool
+
+De formules voor de plaats geven $x$ en $y$ apart, allebei uitgedrukt in $t$. Om de vorm van de baan te vinden, werk je $t$ weg. Uit de horizontale beweging volgt $t = x / (v_0\cos\theta)$. Vul dat in in $y$:
+
+<Formula label="De baan" tex="y = x\tan\theta - \frac{g}{2\,v_0^{2}\cos^{2}\theta}\,x^{2}" cite="mit" at="Sec. 5.2.1, Orbit equation, Eq. (5.1.33), with Eqs. (5.1.5) and (5.1.6) put in" />
+
+Hier gebruikten we $\sin\theta / \cos\theta = \tan\theta$ (les 0.7). De hoogte is een kwadratische functie (quadratic function) van de horizontale afstand, met een negatief getal voor $x^{2}$: de grafiek (graph) is een **parabool** (parabola) die naar beneden opent (les 0.6). Vlak na de lancering wint de term $x\tan\theta$ en stijgt de baan in de lanceerrichting; verderop neemt de term met $x^{2}$ het over en trekt haar omlaag.
+
+Waarom een parabool? Langs $x$ is de beweging eenparig, dus $x$ is gewoon evenredig (proportional) met $t$: de horizontale as is niets anders dan een uitgerekte klok. Langs $y$ is de versnelling constant, en les 1.6 liet zien dat een constante versnelling de plaats kwadratisch maakt in de tijd. Dus het plaatje van $y$ tegen $x$ heeft dezelfde vorm als de parabool van $y$ tegen $t$. **Elke constante versnelling** geeft op deze manier een parabool, zolang de beginsnelheid er niet evenwijdig aan is. In Blok 6 kom je een elektron tegen dat de ruimte tussen twee geladen platen binnengaat: daar geeft het elektrisch veld (electric field) het een constante versnelling opzij, en het buigt af langs een parabool, om precies dezelfde reden als een gegooide bal.
+
+Probeer het: verander de lanceersnelheid en de hoek.
+
+<Plot variable="x" domain={[0, 65]} range={[0, 35]} xLabel="horizontale afstand (m)" yLabel="hoogte (m)"
+  curves={[
+    { x: "2*v^2*sin(th*pi/180)*cos(th*pi/180)*s/9.81", y: "2*v^2*sin(th*pi/180)^2*(s - s^2)/9.81", range: [0, 1], label: "baan" }
+  ]}
+  params={{
+    v: { value: 18, min: 5, max: 25, step: 0.5, label: "v_0" },
+    th: { value: 35, min: 5, max: 85, step: 1, label: "\\theta" }
+  }}
+  caption="Baan van een projectiel op vlak terrein zonder luchtweerstand, berekend uit $x = v_0\cos\theta\,t$ en $y = v_0\sin\theta\,t - \tfrac12 g\,t^2$ met $g = 9.81$ m/s², van lancering tot landing. Ze begint bij de vrije trap van het uitgewerkte voorbeeld (18 m/s onder 35°), die 31,0 m verderop neerkomt. Probeer hoeken die samen 90° zijn: ze komen op dezelfde plek neer."
+/>
+
+<Plot variable="x" domain={[0, 25]} range={[0, 10]} xLabel="horizontale afstand (m)" yLabel="hoogte (m)"
+  curves={[
+    { x: "22.9358*sin(60*pi/180)*s", y: "45.8716*sin(30*pi/180)^2*(s - s^2)", range: [0, 1], label: "30°" },
+    { x: "22.9358*s", y: "45.8716*sin(45*pi/180)^2*(s - s^2)", range: [0, 1], label: "45°" },
+    { x: "22.9358*sin(120*pi/180)*s", y: "45.8716*sin(60*pi/180)^2*(s - s^2)", range: [0, 1], label: "60°" }
+  ]}
+  caption="Drie worpen met dezelfde snelheid, 15 m/s, berekend uit dezelfde formules. De worpen onder 30° en 60° komen allebei 19,9 m verderop neer; de worp onder 60° komt drie keer zo hoog (8,6 m tegen 2,9 m). De worp onder 45° komt het verst, 22,9 m."
+/>
+
+## Horizontaal weggeschoten
+
+Een speciaal geval: het projectiel vertrekt van een hoogte $h$ met een horizontale beweging, zoals een bal die van een tafel rolt of een steen die vlak van een klif wordt gegooid. Dan is $\theta = 0$: de horizontale snelheid is de lanceersnelheid, en de verticale snelheid begint bij nul. De val is dezelfde als die van een voorwerp dat gewoon van die hoogte wordt losgelaten (les 1.7): $h = \tfrac{1}{2} g t^{2}$. Dus:
+
+<Formula label="Horizontale lancering vanaf een hoogte h" tex="t = \sqrt{\frac{2h}{g}}, \qquad x = v_0\,t" cite="mit" at="Sec. 5.2, Eq. (5.1.16) with θ = 0 and a launch height (the notes' y₀)" />
+
+De tijd tot de landing hangt alleen af van de hoogte, nooit van de lanceersnelheid; een snellere worp komt alleen verder weg neer.
+
+<WorkedExample title="Een steen van een klif">
+<Problem>
+Je gooit een steen horizontaal weg met 12 m/s vanaf de top van een klif 20 m boven zee. Verwaarloos de luchtweerstand. Hoe lang duurt het voordat hij het water bereikt, hoe ver van de voet van de klif komt hij neer, en hoe snel beweegt hij dan?
+</Problem>
+<Step title="Valtijd">
+Voor de tijd telt alleen de verticale beweging: $t = \sqrt{2 \times 20 / 9.81} = 2.02$ s.
+</Step>
+<Step title="Afstand tot de klif">
+De horizontale snelheid blijft 12 m/s, dus $x = 12 \times 2.019 = 24.2$ m.
+</Step>
+<Step title="Snelheid bij de landing">
+Horizontaal nog steeds 12 m/s; verticaal $9.81 \times 2.019 = 19.8$ m/s omlaag. De baansnelheid is $\sqrt{12^{2} + 19.81^{2}} = 23.2$ m/s, en de steen raakt het water onder $\tan^{-1}(19.81 / 12) = 58.8^{\circ}$ onder de horizontaal (les 0.8, richting uit componenten).
+</Step>
+<Step title="Controle langs een andere weg">
+De regel $v_f^{2} = v_i^{2} + 2a\,\Delta x$ van les 1.6 voor alleen de verticale beweging, met $\Delta y$ in plaats van $\Delta x$, geeft $v_y = \sqrt{2 \times 9.81 \times 20} = 19.8$ m/s, hetzelfde. Eenheden: $\sqrt{\text{m}/(\text{m/s}^2)}$ is s. Een losgelaten steen zou er dezelfde 2,02 s over doen.
+</Step>
+</WorkedExample>
+
+<Plot variable="x" domain={[0, 26]} range={[0, 22]} xLabel="afstand tot de klif (m)" yLabel="hoogte boven zee (m)"
+  curves={[
+    { expr: "20 - 9.81*x^2/(2*144)", label: "steen" }
+  ]}
+  points={[
+    { x: 6, y: 18.7738, label: "0,5 s" },
+    { x: 12, y: 15.095, label: "1,0 s" },
+    { x: 18, y: 8.9638, label: "1,5 s" },
+    { x: 24, y: 0.38, label: "2,0 s" }
+  ]}
+  caption="De steen van de klif, berekend uit $x = 12\,t$ en $y = 20 - \tfrac12 \times 9.81\,t^2$. De stippen liggen een halve seconde uit elkaar. Opzij liggen ze op gelijke afstanden (elk 6,0 m), omdat de horizontale snelheid constant is, maar elke halve seconde zakt de steen verder dan de vorige, omdat zijn verticale snelheid groeit."
+/>
+
+## Schuin weggeschoten vanaf een hoogte
+
+Vaak wordt een projectiel schuin weggeschoten van boven de plek waar het neerkomt: een kogel bij het kogelstoten verlaat de hand op ongeveer 2 m hoogte, een steen wordt omhoog gegooid vanaf een dak. Dan is de vlucht niet meer symmetrisch, omdat de weg omlaag langer is dan de weg omhoog. De methode blijft dezelfde: schrijf de hoogte $y$ als functie van de tijd, stel haar gelijk aan de hoogte van het landingspunt, en los $t$ op. Dat geeft een kwadratische vergelijking (quadratic equation), die de abc-formule (quadratic formula) van les 0.6 oplost. Van haar twee oplossingen is alleen de positieve de landing; de negatieve is een moment vóór de worp, toen de steen nog niet vloog.
+
+<WorkedExample title="Een steen van een dak">
+<Problem>
+Je gooit een steen vanaf een plat dak 12 m boven de grond weg met 15 m/s, 40° boven de horizontaal. Verwaarloos de luchtweerstand. Hoe lang is de steen in de lucht, en hoe ver van de muur komt hij neer?
+</Problem>
+<Step title="Componenten">
+$v_x = 15\cos 40^{\circ} = 11.5$ m/s en, bij de lancering, $v_y = 15\sin 40^{\circ} = 9.64$ m/s. Omhoog is positief en de oorsprong ligt waar de steen je hand verlaat, dus de grond ligt bij $y = -12$ m.
+</Step>
+<Step title="De vergelijking voor de landing">
+Stel de hoogte gelijk aan die van de grond: $9.64\,t - \tfrac{1}{2} \times 9.81\,t^{2} = -12$, of $4.905\,t^{2} - 9.64\,t - 12 = 0$.
+</Step>
+<Step title="Los haar op">
+De abc-formule geeft $t = \dfrac{9.64 \pm \sqrt{9.64^{2} + 4 \times 4.905 \times 12}}{2 \times 4.905} = \dfrac{9.64 \pm 18.1}{9.81}$. De positieve oplossing is $t = 2.83$ s; de andere, $-0.86$ s, ligt vóór de worp. In 2,83 s beweegt de steen $x = 11.49 \times 2.830 = 32.5$ m opzij, weg van de muur.
+</Step>
+<Step title="Controle">
+Bij de landing is de verticale snelheid $9.64 - 9.81 \times 2.830 = -18.1$ m/s. De regel van les 1.6 met $\Delta y = -12$ m geeft langs een andere weg dezelfde grootte: $\sqrt{9.64^{2} + 2 \times 9.81 \times 12} = 18.1$ m/s. De vlucht duurt ook langer dan de 1,97 s die ze op vlak terrein zou duren ($2 \times 9.64 / 9.81$), zoals het hoort, omdat de steen 12 m verder valt.
+</Step>
+</WorkedExample>
+
+## Luchtweerstand
+
+Echte projectielen duwen lucht opzij, en de lucht duwt terug, tegen de beweging in. Deze **luchtweerstand** wordt groter met de snelheid. Ze remt de horizontale beweging af, net als de verticale, dus een echte bal:
+
+- komt niet zo ver of zo hoog als de formules zeggen;
+- heeft een **onsymmetrische** baan: hij stijgt langs een lange helling en komt steiler omlaag, dichter bij de verticaal;
+- bereikt zijn grootste bereik bij een hoek een beetje **onder** 45°.
+
+Voor een zware kogel bij het kogelstoten is het verschil klein; voor een tafeltennisbal of een shuttle is het enorm. Door een draaiing (spin) kan de lucht een bal ook optillen of laten afbuigen, zoals bij een vrije trap met effect. De aantekeningen van MIT laten een berekend voorbeeld zien van hoeveel korter de echte baan is (paragraaf 5.2, figuur 5.1). Om de luchtweerstand mee te nemen heb je krachten nodig (Blok 2) en, in het algemeen, een computer.
+
+## Probeer het in een simulatie
+
+In de simulatie hieronder kun je voorwerpen afvuren met een kanon. Stel de hoek en de snelheid in, zet dan de luchtweerstand aan en uit, en vergelijk de banen. Controleer de twee regels van deze les: het grootste bereik ligt zonder lucht bij 45°, en hoeken die samen 90° zijn, komen op dezelfde plek neer.
+
+<PhET title="Projectile Motion" />
+
+<Callout kind="cosmology" title="Op weg naar de kosmologie">
+De parabool is een benadering (approximation): ze neemt aan dat de zwaartekracht overal even sterk is en altijd dezelfde kant op wijst. Dat klopt over een voetbalveld, niet over een hele planeet. Newton stelde zich een kanon op een hoge berg voor dat steeds sneller vuurt: elke kogel komt verder weg neer, omdat de gekromde grond onder hem wegzakt, tot hij bij ongeveer 8 km/s (de lucht verwaarloosd) nooit meer neerkomt en rond de Aarde cirkelt. Een projectiel en een Maan in een baan zijn dezelfde soort beweging; de omloopbaan (orbit) is wat je krijgt als de baan lang genoeg is om de richting van de zwaartekracht te laten veranderen. Blok 2 introduceert de gravitatiewet van Newton (Newton's law of gravitation) en eindigt met het wegen van de Zon en het Melkwegstelsel met behulp van banen (les 2.13), en Blok 8 laat zien hoe de banen van sterren en gas in sterrenstelsels wijzen op donkere materie (dark matter, les 8.16).
+</Callout>
+
+## Samenvatting
+
+- Een projectiel beweegt onder invloed van alleen de zwaartekracht. Zijn horizontale en verticale bewegingen zijn onafhankelijk en delen alleen de tijd.
+- Horizontaal is de snelheid constant, $v_x = v_0\cos\theta$. Verticaal is de versnelling $g = 9.81$ m/s² omlaag, met $v_y = v_0\sin\theta$ bij de lancering.
+- Bovenaan is $v_y = 0$: $t_{\text{top}} = v_0\sin\theta / g$ en $y_{\text{max}} = v_0^{2}\sin^{2}\theta / (2g)$. De snelheid is daar horizontaal; de versnelling is nog steeds $g$ omlaag.
+- Op vlak terrein is $t_{\text{flight}} = 2v_0\sin\theta / g$ en het bereik $R = v_0^{2}\sin 2\theta / g$: het grootst bij 45° zonder luchtweerstand, en gelijk voor hoeken die samen 90° zijn.
+- Horizontaal weggeschoten vanaf een hoogte $h$ is de valtijd $\sqrt{2h/g}$, wat de lanceersnelheid ook is.
+- Als je $t$ wegwerkt, krijg je een hoogte die kwadratisch is in $x$: de baan is een parabool. Elke constante versnelling geeft er een, ook voor een lading in een uniform elektrisch veld (Blok 6).
+- Luchtweerstand maakt de baan korter en lager, maakt haar steiler op de weg omlaag en verschuift de beste hoek tot onder 45°.
