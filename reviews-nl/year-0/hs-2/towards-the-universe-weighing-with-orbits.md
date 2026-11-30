@@ -21,3 +21,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 15 | Formula label "De derde wet van Kepler voor een cirkelbaan"; Samenvatting "In een cirkelbaan" | minor | "cirkelbaan" (circular orbit, TERMEN.md) has no English term in brackets at first use; "omloopsnelheid" first appears in the formula label "Massa uit de omloopsnelheid en de straal" while the bracket "(orbital speed)" comes only in the rotation-curve section. | First prose use: "een cirkelbaan (circular orbit)"; move "(orbital speed)" to the first prose use or keep as is if labels do not count |
 
 Overall: the translation is accurate and complete; every quiz choice keeps its truth value, and the cosmology terms are right (de zonsmassa, de rotatiekromme (rotation curve), donkere materie (dark matter), de Comacluster, sterrenstelsel, spiraalstelsel, clusters van sterrenstelsels, het kosmische web, de gewijzigde newtoniaanse dynamica). No physics errors were found. The findings are style: the calque "ver buiten", the double name Melkweg / Melkwegstelsel, and a few precision phrases ("in vijf cijfers", "grootte-orde").
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "de Melkweg" for our galaxy (also aligned in lessons 1.8 and 2.12), "de duwbak", "de orde van grootte". Not applied: the "Controleren" note, which waits for the Dutch interface texts. Status set to reviewed.

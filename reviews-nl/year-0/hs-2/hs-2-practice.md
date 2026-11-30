@@ -20,3 +20,7 @@ Review of 2026-11-30 (language and meaning; formulas, components, answer values 
 | 14 | "Zo geef je antwoord": "druk op Controleren" | minor (check) | The button name must match the Dutch label of the answer box button; no Dutch UI string was found in components/ or lib/, so this could not be confirmed. | Use exactly the Dutch button text once the interface is translated |
 
 Overall: a faithful and complete translation; every problem asks what its box checks, box labels and the listed-mistake hints are correct, and decision 24 is applied consistently (zwaartekracht for the Earth's pull, "de opwaartse kracht (lift force)" for the balloon). No meaning, physics or number errors were found. The findings are wording: "het touw draagt elke massa", the separable verb "afglijdt", "vrachtschip" for a barge and a few calques.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "de Melkweg" for our galaxy (also aligned in lessons 1.8 and 2.12), "de duwbak", "de orde van grootte". Not applied: the "Controleren" note, which waits for the Dutch interface texts. Status set to reviewed.
