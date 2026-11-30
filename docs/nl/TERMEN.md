@@ -44,6 +44,9 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 21. Kept in English, in italics, with a short Dutch explanation at first use on a page: *slow roll*, *free-streaming*, *feedback*, *bias*, *assembly bias*, *fuzzy dark matter*, *too big to fail*, *splashback*, *downsizing*, *chirp*, *firewall*, *reheating*, *boost*. Translated: fine-tuning "de fijnafstemming".
 22. Strang's and MIT's own names with no Dutch standard (row picture, column picture, special solution, exponential input theorem, cover-up method, vertically simple): the drafted Dutch term, with the English name in brackets at first use (STIJL.md §2).
 
+**Added during the High School translation (Claude, owner to review)**
+24. **weight** (2026-11-30, after two physics errors in the review of lessons 2.1 and 2.3): English "weight" meaning the Earth's pull on an object (W = mg) is "de zwaartekracht"; in Dutch physics "het gewicht" is the force on a support or what a scale reads (zero in free fall), so "het gewicht" is used only where the English means that ("het schijnbare gewicht", "de gewichtloosheid") or in everyday phrases ("massa is geen gewicht").
+
 **Abbreviations**
 23. "OCW" is written "OpenCourseWare" in full (in the Netherlands OCW is the education ministry); "Eq." is "vergelijking" in full, never "vgl."; ODE is "GDV (gewone differentiaalvergelijking)"; rms is "de effectieve waarde (rms)".
 
@@ -192,7 +195,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | nonlinear | niet-lineair |  | `nonlinear` |
 | perpendicular | loodrecht |  | `perpendicular` |
 | uniform | uniform | ook: homogeen (ruimte), eenparig (beweging) | `uniform` |
-| weight | het gewicht | VWO: de zwaartekracht F_z; weegfactor: het gewicht | `weight` |
+| weight | de zwaartekracht | besluit 24 (Claude, eigenaar controleert): "het gewicht" alleen voor de kracht op een ondersteuning of wat een weegschaal aangeeft | `weight` |
 | dark energy | de donkere energie |  | `dark-energy` |
 | dark matter | de donkere materie |  | `dark-matter` |
 | critical density | de kritieke dichtheid |  | `critical-density` |
@@ -2205,7 +2208,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | angular diameter distance | de hoekdiameterafstand | besluit 13 (Claude, eigenaar controleert) | `angular-diameter-distance` |
 | proper-motion distance | de eigenbewegingsafstand |  | `proper-motion-distance` |
 | Einstein synchronisation | de Einsteinsynchronisatie |  | `einstein-synchronisation` |
-| weight | het gewicht |  | `weight` |
+| weight | de zwaartekracht | besluit 24 (Claude, eigenaar controleert): "het gewicht" alleen voor de kracht op een ondersteuning of wat een weegschaal aangeeft | `weight` |
 | radiation-dominated | stralingsgedomineerd |  | `radiation-dominated` |
 | causal structure | de causale structuur |  | `causal-structure` |
 | tensor product | het tensorproduct |  | `tensor-product` |
