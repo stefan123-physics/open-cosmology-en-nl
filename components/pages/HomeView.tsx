@@ -6,11 +6,16 @@ import { LinkBar } from "@/components/LinkBar";
 import { HeroImage } from "@/components/HeroImage";
 import { ContinueCard } from "@/components/progress/ContinueCard";
 import { pathSets } from "@/lib/path-sets";
-import { yearName } from "@/lib/roman";
+import { dictionary, fill, localYearName } from "@/lib/i18n/dict";
+import type { DictKey } from "@/lib/i18n/en";
 
 /** The page in one language: app/page.tsx passes "en", app/nl/page.tsx passes "nl" (docs/DUTCH-PLAN.md §3.1a). */
 export function HomeView({ lang }: { lang: Lang }) {
   const href = (h: string) => localHref(h, lang);
+  const t = dictionary(lang);
+  // The page's own texts follow the language; the course texts inside it are still English, marked so on /nl.
+  const en = lang === "en" ? undefined : "en";
+  const unitsWord = (u: string) => (`units.${u}` in t ? t[`units.${u}` as DictKey] : `${u.toLowerCase()}s`);
   const site = getSite();
   const cosmologyCourses = site.courses.filter((c) => c.role === "cosmology");
   // One card per theme title: a later course's theme with a title already shown (8.902's
@@ -28,30 +33,23 @@ export function HomeView({ lang }: { lang: Lang }) {
       {lang === "en" && <DutchSuggestion />}
       <section className="hero">
         <div className="hero-text">
-          <p className="eyebrow">Free · Open · Based on MIT OpenCourseWare</p>
-          <h1>Learn how the universe began, expanded, and came to look the way it does.</h1>
-          <p className="lead">
-            Open Cosmology is a free, complete programme in physics: four undergraduate years from classical mechanics and
-            electromagnetism through relativity, quantum and statistical physics to the early universe, with the calculus,
-            differential equations and linear algebra they rest on, and a fifth, graduate year for dark matter, the growth of
-            structure and general relativity. A High School course comes first, for anyone starting from scratch. The university years are rewritten from MIT lectures as clear
-            explanations, interactive graphs and worked examples. Cosmology is the destination: the expanding universe, the Big
-            Bang, the cosmic microwave background, inflation, dark matter and dark energy.
-          </p>
+          <p className="eyebrow">{t["home.eyebrow"]}</p>
+          <h1>{t["home.title"]}</h1>
+          <p className="lead">{t["home.lead"]}</p>
           <div className="hero-cta">
             <a href="#cosmology" className="button">
-              Explore cosmology
+              {t["home.explore"]}
             </a>
             {first && (
               <Link href={href(first.href)} className="button secondary">
-                Begin with Year I
+                {t["home.beginYear1"]}
               </Link>
             )}
           </div>
         </div>
         <HeroImage
           name="deep-field"
-          alt="The Hubble eXtreme Deep Field: thousands of distant galaxies, spirals and faint red smudges, scattered across a black sky"
+          alt={t["home.heroAlt"]}
           title="The Hubble eXtreme Deep Field"
           source="https://esahubble.org/images/heic1214a/"
           credit="NASA, ESA, G. Illingworth, D. Magee, and P. Oesch (University of California, Santa Cruz), R. Bouwens (Leiden University), and the HUDF09 Team"
@@ -59,12 +57,12 @@ export function HomeView({ lang }: { lang: Lang }) {
       </section>
 
       {highSchool && (
-        <section className="home-section home-highschool" aria-label="High School">
+        <section className="home-section home-highschool" aria-label={t["year.highSchool"]}>
           <LinkBar
             href={href(yearHref(HIGHSCHOOL_YEAR))}
-            kicker="New to physics?"
-            title="Start with the High School"
-            sub="Nine blocks of pre-university physics and maths, from a maths toolkit to the Big Bang, that lead into Year I"
+            kicker={t["home.newToPhysics"]}
+            title={t["course.startHs"]}
+            sub={t["home.startHsSub"]}
           />
         </section>
       )}
@@ -75,10 +73,18 @@ export function HomeView({ lang }: { lang: Lang }) {
       />
 
       <section id="cosmology" className="home-section">
-        <h2>The destination: cosmology</h2>
+        <h2>{t["home.destination"]}</h2>
         <p className="muted">
-          Year IV of the path. Each theme follows MIT 8.286 <em>The Early Universe</em>, with extra pages where a topic needs more
-          room; the dark matter and structure formation pages come from the graduate course 8.902 in Year V.
+          {(() => {
+            const [before, after] = t["home.destinationNote"].split("{course}");
+            return (
+              <>
+                {before}
+                <em lang={en}>The Early Universe</em>
+                {after}
+              </>
+            );
+          })()}
         </p>
         <div className="theme-grid">
           {themes.map(({ course, theme }) => {
@@ -99,10 +105,10 @@ export function HomeView({ lang }: { lang: Lang }) {
             const targetName = target.kind === "textbook" ? target.title : target.id;
             return (
               <div key={course.id + theme.title} className="theme-card cosmology">
-                <h3>{theme.title}</h3>
-                <p>{theme.blurb}</p>
+                <h3 lang={en}>{theme.title}</h3>
+                <p lang={en}>{theme.blurb}</p>
                 {pages.length > 0 ? (
-                  <ul>
+                  <ul lang={en}>
                     {pages.slice(0, 4).map((p) => (
                       <li key={p.slug}>
                         <Link href={href(p.href)}>{p.title}</Link>
@@ -112,12 +118,12 @@ export function HomeView({ lang }: { lang: Lang }) {
                 ) : (
                   <p className="muted small">
                     {lectures.length > 0
-                      ? `${course.id} ${course.unit.toLowerCase()}s ${lectures.map((l) => l.lecture).join(", ")} · pages coming`
-                      : "Pages coming"}
+                      ? fill(t["home.pagesComingLectures"], { course: course.id, units: unitsWord(course.unit), list: lectures.map((l) => l.lecture).join(", ") })
+                      : t["home.pagesComing"]}
                   </p>
                 )}
                 <Link className="small" href={href(target.href)}>
-                  {targetName} overview →
+                  {fill(t["home.overview"], { name: targetName })}
                 </Link>
               </div>
             );
@@ -126,19 +132,18 @@ export function HomeView({ lang }: { lang: Lang }) {
       </section>
 
       <section className="home-section">
-        <h2>The programme, read backwards</h2>
+        <h2>{t["home.backwards"]}</h2>
         <p className="muted">
-          Cosmology stands on the rest of physics. Read the path backwards to see what each step needs, or start at Year 1 and walk
-          forward.
+          {t["home.backwardsNote"]}
         </p>
         <ol className="path-back">
           {yearsBack.map((y) => (
             <li key={y.number} className={`path-year y${y.number}`}>
               <div className="py-label">
-                <span className="year-num">{yearName(y.number)}</span>
-                <strong>{y.title}</strong>
+                <span className="year-num">{localYearName(y.number, lang)}</span>
+                <strong lang={en}>{y.title}</strong>
               </div>
-              <div className="py-courses">
+              <div className="py-courses" lang={en}>
                 {y.courses.map((c) => (
                   <Link key={c.id} href={href(c.href)} className={`chip ${c.role}`}>
                     {c.ocwNumber} {c.title}
@@ -147,7 +152,7 @@ export function HomeView({ lang }: { lang: Lang }) {
                 ))}
               </div>
               {y.courses.some((c) => c.cosmologyNeeds) && (
-                <p className="py-needs muted small">
+                <p className="py-needs muted small" lang={en}>
                   {y.courses
                     .filter((c) => c.cosmologyNeeds)
                     .map((c) => c.cosmologyNeeds)
@@ -160,23 +165,13 @@ export function HomeView({ lang }: { lang: Lang }) {
       </section>
 
       <section className="home-section how">
-        <h2>How each page works</h2>
+        <h2>{t["home.how"]}</h2>
         <ul className="feature-list">
-          <li>
-            <strong>Prerequisites first.</strong> Every page lists what you need before it, and where it leads in cosmology.
-          </li>
-          <li>
-            <strong>Live graphs.</strong> Plots are computed from the formulas, with sliders to change the parameters.
-          </li>
-          <li>
-            <strong>Every formula cited.</strong> Each equation links to the MIT lecture or notes it comes from.
-          </li>
-          <li>
-            <strong>Practice.</strong> Step-by-step worked examples, a quiz and flashcards on every page.
-          </li>
-          <li>
-            <strong>Listen.</strong> A read-aloud button speaks the page, maths included.
-          </li>
+          {([1, 2, 3, 4, 5] as const).map((n) => (
+            <li key={n}>
+              <strong>{t[`home.f${n}Title`]}</strong> {t[`home.f${n}`]}
+            </li>
+          ))}
         </ul>
       </section>
     </div>
