@@ -222,7 +222,7 @@ Phase 1a (foundation):
 - [x] D15: full build measured (§7.1): default 11 workers 3.5 min, free memory down to 0.01 GB; 4 workers 4.0 min, 3.2 GB free. Local builds now use 4 workers (`next.config.ts`).
 - [x] `vercel.json`: no Git-triggered deployments for `main`, `nl/**`, `run/**`, `ps-*` (the new project https://open-cosmology-en-nl.vercel.app shares the account's 10 GB); deploy by hand.
 - [ ] D8 test (§3.10): one Dutch lesson built on first visit on a Vercel preview (a `d8/…` branch, which still builds a preview); function size, first-render time, ISR limits. The project exists (owner, 2026-11-30).
-- [ ] `lib/content.ts`: language in `pageHref`, `courseHref`, `yearHref`; Dutch file loader for `content-nl/` with English fallback; `translatedFrom` hash and the "English changed" warning.
+- [x] `lib/content.ts`: language in `pageHref`, `courseHref`, `yearHref` (`lib/i18n/lang.ts`); Dutch file loader for `content-nl/` with English fallback (`lib/content-nl.ts`, `localPage`); `translatedFrom` hash (`npm run nl:hash`) and the "English changed" warning in `content:check`; `content-nl/` bundled on Vercel. The note on the page itself comes with the `/nl` routes.
 - [ ] `/nl` routes (per §3.1a), `<html lang>`, fallback bar "Deze les is nog niet vertaald", noindex on fallback pages, `hreflang` and sitemap for translated pages.
 - [ ] Parity check in `content:check` (§3.4, prose numbers included) and the decimal-comma step for Dutch TeX (§3.5).
 - [ ] `lib/i18n/en.ts` and `nl.ts` structure with a typed key check; interface text moved into them (B translates `nl.ts`).

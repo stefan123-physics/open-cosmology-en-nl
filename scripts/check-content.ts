@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { comparePages, HIGHSCHOOL_YEAR, loadSite, type Problem } from "../lib/content";
+import { loadDutch } from "../lib/content-nl";
 import { resolveCiteKeys } from "./cite-keys";
 import { loadSymbols, meaningFor, pageSpoken, usesSymbol } from "../lib/symbols";
 import { buildMatcher, loadGlossary, proseOf, termMeaningFor } from "../lib/glossary";
@@ -20,7 +21,9 @@ import { allLocalSims, localSim } from "../lib/phet";
 import { createHash } from "node:crypto";
 
 const site = loadSite();
-const problems: Problem[] = [...site.problems];
+// Dutch files (docs/DUTCH-PLAN.md §3.3): place, allowed fields, quiz/flashcard/leadsTo counts, translatedFrom.
+const dutch = loadDutch(site);
+const problems: Problem[] = [...site.problems, ...dutch.problems];
 const err = (file: string, message: string) => problems.push({ level: "error", file, message });
 const warn = (file: string, message: string) => problems.push({ level: "warning", file, message });
 
@@ -394,7 +397,7 @@ Promise.all([checkAllPlots(site.pages), exercisesChecked]).then(([{ errors: plot
   const warnings = problems.filter((p) => p.level === "warning");
   for (const p of [...errors, ...warnings]) console.log(`${p.level === "error" ? "✖" : "⚠"} ${p.file}: ${p.message}`);
   console.log(
-    `\n${site.pages.length} pages in ${site.courses.length} courses, ${plots} graphs, ${valueFindings.length} quoted values · ${errors.length} error(s), ${warnings.length} warning(s)`
+    `\n${site.pages.length} pages (${dutch.bySlug.size} in Dutch) in ${site.courses.length} courses, ${plots} graphs, ${valueFindings.length} quoted values · ${errors.length} error(s), ${warnings.length} warning(s)`
   );
   process.exit(errors.length ? 1 : 0);
 });
