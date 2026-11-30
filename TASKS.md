@@ -15,7 +15,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 The plan is [docs/DUTCH-PLAN.md](docs/DUTCH-PLAN.md); setup and the switch of opencosmology.eu: [docs/EN-NL-SETUP.md](docs/EN-NL-SETUP.md). Branches: Account A `nl/a`, Account B `nl/b`; only Account A merges into `main`. Agents and checks per computer: DUTCH-PLAN.md §7.1 and §7.3 (A at most 3 agents, B at most 2; at most one commit check or full `content:check` at a time on each). The rules below (pull first, own area only, mark `- [~]` and `- [x]`, push after every commit, stop at 85 %) apply as before. Each account edits only its own list here.
 
 ### Account B (`nl/b`)
-- [~] Phase 1b: style guide `docs/nl/STIJL.md`
+- [x] Phase 1b: style guide `docs/nl/STIJL.md` (open questions for the owner at its end)
 - [~] Phase 1b: term list `docs/nl/TERMEN.md` from the 2,349 glossary entries (`data/glossary/*.json`), for the owner to check
 - [ ] Phase 0: Dutch voice when the page turns Dutch, Dutch formula speech (`lib/speech-nl.ts`), `translate="no"` on maths and symbols. **Waits for** Account A's confirmation of the speech interface (§3.7)
 - [ ] Phase 1b: read-aloud wired to the page language, Dutch spoken names
