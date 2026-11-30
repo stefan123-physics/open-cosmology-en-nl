@@ -201,6 +201,22 @@ test("audit: an answer that is not finite in its ranges is reported", auditFormu
   test("score: nothing tried", scoreSet(units).earned === 0 && !scoreSet(units).done);
 }
 
+// Dutch messages (docs/DUTCH-PLAN.md §3.6): the checker's own texts follow spec.lang; marking is unchanged.
+{
+  const nlNum = (input: string, extra: object = {}) => checkNumber(input, { value: "9.7", tolerance: "1%", lang: "nl", ...extra });
+  const v1 = nlNum("abc");
+  test("nl: an unreadable number gets the Dutch message", v1.status === "invalid" && v1.message.startsWith("Dat getal kan ik niet lezen"), v1);
+  test("nl: a decimal comma is still read", nlNum("9,7").status === "correct", nlNum("9,7"));
+  const v2 = checkNumber("5.54e-11", { value: "5.54", tolerance: "1%", scale: "1e-11", lang: "nl" });
+  test("nl: the full number of a scaled box gets the Dutch note", v2.status === "correct" && !!v2.note?.startsWith("Het vak vroeg om"), v2);
+  const v3 = checkNumber("554", { value: "5.54", tolerance: "1%", lang: "nl" });
+  test("nl: the power-of-ten hint is Dutch", v3.status === "wrong" && !!v3.hint?.startsWith("De cijfers kloppen"), v3);
+  const v4 = checkFormula("q*", { expr: "q", vars: { q: [1, 2] }, lang: "nl" }, seeded(7));
+  test("nl: an unreadable formula gets a Dutch message", v4.status === "invalid" && /formule|haakjes/.test(v4.message), v4);
+  const v5 = checkFormula("2*q", { expr: "2*q", vars: { q: [1, 2] }, lang: "nl" }, seeded(7));
+  test("nl: marking does not change with the language", v5.status === "correct", v5);
+}
+
 if (failed) {
   console.error(`\n${failed} of ${count} answer tests failed`);
   process.exit(1);
