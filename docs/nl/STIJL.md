@@ -39,7 +39,7 @@ Written 2026-11-30 by Account B (DUTCH-PLAN.md §5). **Every translator and revi
 - A space between number and unit, as in English: "3,0 km", "2,7 K", "70 km/s per Mpc". Unit names in words are Dutch: meter, seconde, kilogram, kelvin, lichtjaar, parsec, elektronvolt, jaar, miljard jaar.
 - **"Billion" is "miljard"** (10⁹), "trillion" is "biljoen" (10¹²). Check every "billion" twice: this is the most dangerous word in the whole translation.
 - A list of numbers with decimal commas is separated by semicolons ("3,0; 5,0; 7,0"), never by commas. A moment in time is "bij t = 14 s" or "na 14 s", never "op 14 s".
-- Dates: "30 november 2026", "in 1929". Decades keep their digits: "the 1970s" is "de jaren 1970", not "de jaren zeventig". Percentages: "68 procent" in running text where the English writes "percent", "68 %" where it writes "%".
+- Dates: "30 november 2026", "in 1929". Decades keep their digits: "the 1970s" is "de jaren 1970", not "de jaren zeventig". Percentages: "68 procent" in running text where the English writes "percent", "68%" (no space, as the pages are written) where it writes "%".
 - In formulas nothing changes by hand (§3 above).
 
 ## 5. Text style

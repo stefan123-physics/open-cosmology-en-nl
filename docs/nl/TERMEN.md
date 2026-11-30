@@ -47,6 +47,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 **Added during the High School translation (Claude, owner to review)**
 24. **weight** (2026-11-30, after two physics errors in the review of lessons 2.1 and 2.3): English "weight" meaning the Earth's pull on an object (W = mg) is "de zwaartekracht"; in Dutch physics "het gewicht" is the force on a support or what a scale reads (zero in free fall), so "het gewicht" is used only where the English means that ("het schijnbare gewicht", "de gewichtloosheid") or in everyday phrases ("massa is geen gewicht").
 25. **gravitational potential energy** (2026-11-30, High School Block 3): "de zwaarte-energie" for m g h near the Earth (Dutch school usage), "de gravitatie-energie" for the general form −GMm/r. Elastic potential energy is "de veerenergie"; the work–energy theorem "de wet van arbeid en energie"; net work "de nettoarbeid".
+26. **expansion rate** (2026-11-30, High School Block 3): H as the rate of expansion is "het uitdijingstempo" (not "de uitdijingssnelheid": H has unit 1/s, and the same pages use v for a real speed). Newton's shell results: "de schilstellingen van Newton".
 
 **Abbreviations**
 23. "OCW" is written "OpenCourseWare" in full (in the Netherlands OCW is the education ministry); "Eq." is "vergelijking" in full, never "vgl."; ODE is "GDV (gewone differentiaalvergelijking)"; rms is "de effectieve waarde (rms)".
