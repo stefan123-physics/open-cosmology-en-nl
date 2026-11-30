@@ -79,7 +79,7 @@ Written 2026-11-30 by Account B (DUTCH-PLAN.md §5). **Every translator and revi
 - "de oppervlakte" (plural "oppervlakten") is an area, "het oppervlak" a surface: Kepler's second law is "in gelijke tijden gelijke oppervlakten". A body in mechanics is "het voorwerp" (or "het lichaam"); "het hemellichaam" only for a body in the sky.
 - A vehicle turning "maakt een bocht" or "verandert van richting", never "draait". Something pressing on a surface "drukt tegen" it, not "drukt het in". "Blijvend" is never "blijft blijvend" ("voorgoed").
 - Celestial bodies as bodies: "de Aarde", "de Maan", "de Zon", "de Melkweg" with a capital; lower case only in everyday phrases ("op aarde", "in de zon zitten").
-- Period: "de omlooptijd" for circular motion and orbits, "de periode" for waves and oscillations.
+- Period: "de omlooptijd" for circular motion and orbits, "de trillingstijd" for oscillations and waves (Dutch school usage).
 - A negative quantity that grows in size "neemt in grootte toe"; "wordt groter" means it moves towards zero (a physics error in the pilot).
 - "rise over run" is always "het verticale verschil gedeeld door het horizontale verschil", also in titles.
 - The gender of the noun the pronoun refers to: "het trapezium ... zijn oppervlakte", "de grafiek ... haar helling".
