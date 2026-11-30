@@ -1,0 +1,145 @@
+---
+translatedFrom: "08ee6e1a9aeb"
+status: reviewed
+title: "Exponentiële functies en logaritmen"
+summary: "Groei en afname met een vaste factor per stap, de verdubbelingstijd en de halveringstijd, de logaritme als de vraag \"welke macht?\", de rekenregels ervan, en hoe je met logaritmen een exponent oplost."
+quiz:
+  - question: "Een populatie van 200 groeit elk jaar met 50%. Hoe groot is ze na 3 jaar?"
+    choices: ["300", "500", "675", "1800"]
+    explanation: "Elk jaar vermenigvuldig je met 1,5: $200 \\times 1.5^{3} = 200 \\times 3.375 = 675$. Als je elk jaar 50% van de oorspronkelijke waarde optelt (lineaire groei), krijg je maar 500."
+  - question: "Wat is $\\log_{10} 0.001$?"
+    choices: ["$-3$", "$-2$", "$0.001$", "3"]
+    explanation: "$0.001 = 10^{-3}$, dus de macht van tien is $-3$."
+  - question: "Wat is gelijk aan $\\log 50 + \\log 2$?"
+    choices: ["$\\log 52$", "$\\log 25$", "2", "$\\log 48$"]
+    explanation: "Logaritmen optellen betekent de getallen vermenigvuldigen: $\\log(50 \\times 2) = \\log 100 = 2$."
+  - question: "Een stof heeft een halveringstijd van 6 uur. Welk deel is er na 24 uur nog over?"
+    choices: ["$\\tfrac14$", "$\\tfrac18$", "$\\tfrac{1}{16}$", "$\\tfrac{1}{24}$"]
+    explanation: "24 uur is 4 halveringstijden, dus er is nog $(\\tfrac12)^{4} = \\tfrac{1}{16}$ over."
+  - question: "Los op: $3^{x} = 50$."
+    choices: ["$x \\approx 1.7$", "$x \\approx 3.6$", "$x \\approx 16.7$", "$x \\approx 47$"]
+    explanation: "Neem van beide kanten de logaritme: $x \\log 3 = \\log 50$, dus $x = \\log 50 / \\log 3 \\approx 1.699/0.477 \\approx 3.56$. Controle: $3^{3.56} \\approx 50$."
+flashcards:
+  - front: "Exponentiële groei of afname"
+    back: "$y = a\\,b^{x}$: elke stap vermenigvuldigt met dezelfde factor $b$ (groei als $b > 1$, afname als $0 < b < 1$); $a$ is de beginwaarde."
+  - front: "Definitie van de logaritme"
+    back: "$y = \\log_{b} x$ betekent $x = b^{y}$: de logaritme is de macht waartoe je $b$ moet verheffen om $x$ te krijgen."
+  - front: "Rekenregels voor logaritmen"
+    back: "$\\log(xy) = \\log x + \\log y$, $\\log(x/y) = \\log x - \\log y$, $\\log(x^{n}) = n \\log x$."
+  - front: "Halveringstijd"
+    back: "De tijd waarin een afnemende hoeveelheid halveert. Na $n$ halveringstijden is er nog $(\\tfrac12)^{n}$ van over."
+  - front: "$\\ln x$ en $e$"
+    back: "$\\ln x = \\log_{e} x$, de natuurlijke logaritme, met $e \\approx 2.718$."
+leadsTo:
+  - "De analyse legt uit waarom het getal e bijzonder is: eˣ is de enige exponentiële functie die haar eigen veranderingssnelheid is, en ln x is haar inverse."
+---
+
+Sommige grootheden groeien doordat er elke stap dezelfde hoeveelheid **bijkomt**: een auto met constante snelheid legt elke seconde dezelfde afstand af. Andere groeien doordat ze elke stap met dezelfde factor **vermenigvuldigd** worden: een populatie cellen die elk uur verdubbelt, of geld dat rente op zijn rente krijgt. De tweede soort is **exponentiële groei** (exponential growth), en die streeft elke gelijkmatige toename al snel voorbij. Het omgekeerde, **exponentiële afname** (exponential decay), beschrijft radioactieve atomen en nog veel meer. **Logaritmen** (logarithms) zijn het gereedschap om te vragen hoeveel stappen zo'n groei of afname kost.
+
+## Groei en afname met een factor
+
+Als een grootheid begint bij $a$ en elke stap met een factor $b$ vermenigvuldigd wordt, dan is ze na $x$ stappen
+
+<Formula label="Exponentiële functie" tex="y = a\,b^{x}" cite="reading1" at="Sec. 6.5, Functions of the form y = ab^x + q (with q = 0)" />
+
+Als $b > 1$, groeit de grootheid; als $b$ tussen 0 en 1 ligt, neemt ze af. Een groei van 30% per stap betekent een factor $b = 1.30$; een verlies van 20% per stap betekent $b = 0.80$. Dit is hetzelfde idee als de groeiformule van Siyavula: eindwaarde = beginwaarde × (1 + groeipercentage)^(aantal perioden).
+
+<WorkedExample title="Algen op een vijver">
+<Problem>
+Een plek algen bedekt 50 m² van een vijver en groeit elke week met 30%. Hoe groot is de plek na 6 weken?
+</Problem>
+<Step title="De factor">
+Groeien met 30% betekent elke week vermenigvuldigen met 1,30.
+</Step>
+<Step title="Zes stappen">
+$50 \times 1.30^{6} = 50 \times 4.83 = 241$ m². De oppervlakte is bijna vervijfvoudigd.
+</Step>
+<Step title="Vergelijk met gelijkmatige groei">
+Als de plek in plaats daarvan elke week met vast 15 m² zou groeien (30% van de 50 m² aan het begin), zou ze maar $50 + 6 \times 15 = 140$ m² bedekken. Exponentiële groei loopt elke week verder uit.
+</Step>
+</WorkedExample>
+
+<Plot variable="t" domain={[0, 12]} range={[0, 1200]} xLabel="tijd (weken)" yLabel="oppervlakte (m²)"
+  curves={[
+    { expr: "50*1.3^t", label: "×1,30 per week" },
+    { expr: "50 + 15*t", label: "+15 m² per week", dash: true }
+  ]}
+  caption="Exponentiële groei (factor 1,30 per week) en lineaire groei (15 m² per week), allebei vanaf 50 m², berekend uit hun formules. Ze beginnen samen; na 12 weken bereikt de exponentiële groei ongeveer 1160 m² tegen 230 m²."
+/>
+
+**Verdubbelingstijd en halveringstijd.** Bij exponentiële groei is de tijd om te verdubbelen, de **verdubbelingstijd** (doubling time), altijd dezelfde, waar je ook begint: dat is een snelle test op exponentieel gedrag. Bij afname is de tijd om te halveren de **halveringstijd** (half-life). Na één halveringstijd is de helft over, na twee een kwart, na $n$ halveringstijden $(\tfrac12)^{n}$.
+
+## Logaritmen
+
+Exponentiële groei roept de vraag op: hoeveel stappen duurt het tot de algen 1000 m² bedekken? Dan moet je $1.30^{x} = 20$ oplossen naar een **exponent**, en dat kan niet met de regels van eerdere lessen. De **logaritme** is precies hiervoor gedefinieerd:
+
+<Formula label="Definitie van de logaritme" tex="y = \log_{b} x \quad\Longleftrightarrow\quad x = b^{y} \qquad (b > 0,\ b \ne 1,\ x > 0)" cite="mit" at="Sec. 2.6, Logarithms" />
+
+In woorden: $\log_{b} x$ is de macht waartoe je $b$ moet verheffen om $x$ te krijgen. Dus $\log_{2} 8 = 3$, omdat $2^{3} = 8$. De logaritme maakt de exponentiële functie ongedaan, zoals een wortel het kwadrateren ongedaan maakt.
+
+Het meest gebruikte **grondtal** (base) is 10; de logaritme met grondtal 10 schrijf je gewoon als $\log$. Die logaritme van een getal is zijn macht van tien uit les 0.1: $\log 1000 = 3$, $\log 1 = 0$, $\log 0.01 = -2$. Voor getallen tussen de machten in geeft hij een decimaal getal: $\log 2 \approx 0.301$, omdat $10^{0.301} \approx 2$. Exponenten hoeven geen gehele getallen te zijn: je zag $10^{1/2} = \sqrt{10} \approx 3.16$ in les 0.6, en een rekenmachine geeft op dezelfde manier elke decimale macht, zoals $10^{0.301}$. Een macht met een decimale exponent ligt tussen de gehele machten aan weerszijden ervan. Alleen positieve getallen hebben een logaritme, want geen enkele macht van een positief grondtal is nul of negatief.
+
+## De rekenregels voor logaritmen
+
+Omdat logaritmen machten zijn, worden de rekenregels voor exponenten rekenregels voor logaritmen. Getallen vermenigvuldigen telt hun machten op, dus:
+
+<Formula label="Rekenregels voor logaritmen" tex="\log(xy) = \log x + \log y, \qquad \log\frac{x}{y} = \log x - \log y, \qquad \log\left(x^{n}\right) = n \log x" cite="reading3" at="Sec. 2.8, Laws of logarithms (the power law is in Sec. 2.6)" />
+
+Ze gelden voor elk grondtal, zolang alle logaritmen hetzelfde grondtal gebruiken. (Siyavula behandelt de eerste twee als verdieping; ze volgen uit $b^{p}\,b^{q} = b^{p+q}$ en $b^{p}/b^{q} = b^{p-q}$.) De derde regel is degene waarmee je een exponent oplost: hij haalt de exponent naar voren.
+
+<WorkedExample title="Wanneer bedekken de algen 1000 m²?">
+<Problem>
+De algen beginnen bij 50 m² en groeien met 30% per week. Wanneer bedekken ze 1000 m²?
+</Problem>
+<Step title="Stel de vergelijking op">
+$50 \times 1.30^{x} = 1000$, dus $1.30^{x} = 20$.
+</Step>
+<Step title="Neem van beide kanten de logaritme">
+$\log(1.30^{x}) = \log 20$, en volgens de derde regel $x \log 1.30 = \log 20$.
+</Step>
+<Step title="Deel">
+$x = \dfrac{\log 20}{\log 1.30} = \dfrac{1.301}{0.1139} = 11.4$ weken.
+</Step>
+<Step title="Controle">
+$1.30^{11.4} \approx 20$, en de grafiek hierboven komt tussen week 11 en 12 boven 1000 m². (Met dezelfde methode vind je een halveringstijd: bij een afname van 20% per uur geeft $0.80^{x} = 0.5$ de uitkomst $x = \log 0.5 / \log 0.80 \approx 3.1$ uur.)
+</Step>
+</WorkedExample>
+
+Het delen in de laatste stap van dat voorbeeld, $\log 20 / \log 1.30$, is een geval van de **regel voor het wisselen van grondtal** (change-of-base rule): een logaritme met elk grondtal kun je berekenen uit logaritmen met grondtal 10.
+
+<Formula label="Wisselen van grondtal" tex="\log_{b} x = \frac{\log x}{\log b}" cite="mit" at="Sec. 2.6, Laws of logarithms (change of base)" />
+
+## De grafiek van de logaritme
+
+Omdat de logaritme de exponentiële functie ongedaan maakt, is zijn grafiek de grafiek van $10^{x}$ gespiegeld in de lijn $y = x$: elk punt $(p, q)$ op de ene wordt $(q, p)$ op de andere. De logaritme stijgt steeds langzamer, gaat door $(1, 0)$ omdat $\log 1 = 0$, en bestaat niet voor $x \le 0$.
+
+<Plot variable="x" domain={[-1.5, 2.5]} range={[-1.5, 2.5]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "10^x", label: "y = 10ˣ" },
+    { expr: "x > 0 ? log10(x) : NaN", label: "y = log x" },
+    { expr: "x", label: "y = x", dash: true }
+  ]}
+  caption="$y = 10^x$ en $y = \log x$, berekend uit de functies: elke grafiek is het spiegelbeeld van de andere in de gestreepte lijn $y = x$. De logaritme snijdt de $x$-as bij $x = 1$ en bestaat alleen voor positieve $x$."
+/>
+
+## Het getal e en natuurlijke logaritmen
+
+Eén grondtal komt overal in de wetenschap voor: het getal $e \approx 2.718$. De logaritme met grondtal $e$ is de **natuurlijke logaritme** (natural logarithm), geschreven als $\ln x$, dus $\ln x = \log_{e} x$. Rekenmachines hebben zowel een LOG-toets (grondtal 10) als een LN-toets (grondtal $e$); met allebei kun je vergelijkingen zoals die hierboven oplossen, zolang je aan beide kanten dezelfde gebruikt.
+
+Waarom $e$? Groei die de hele tijd vloeiend doorgaat, in plaats van in stappen, schrijf je het eenvoudigst als een macht van $e$. In de analyse (calculus) zul je zien waarom $e$ de natuurlijke keuze is: de kromme $y = e^{x}$ stijgt in elk punt met een snelheid die gelijk is aan haar eigen hoogte.
+
+## Logaritmische schalen
+
+Als grootheden over veel machten van tien lopen, zetten wetenschappers vaak hun logaritmen uit. Op een **logaritmische schaal** (logarithmic scale) vermenigvuldigen gelijke stappen langs de as de waarde met dezelfde factor: elke stap van het ene streepje naar het volgende kan bijvoorbeeld een factor 10 zijn. Een exponentiële kromme wordt een rechte lijn als je de logaritme van $y$ uitzet tegen $x$, omdat $\log(a\,b^{x}) = \log a + x \log b$ lineair is in $x$, met helling (slope) $\log b$. En een machtswet (power law) $y = kx^{n}$ (les 0.6) wordt een rechte lijn als je $\log y$ uitzet tegen $\log x$, met helling $n$. Zo vinden natuurkundigen uit metingen de macht in een machtswet.
+
+<Callout kind="cosmology" title="Op weg naar de kosmologie">
+In de theorie van de **inflatie** (inflation) groeide het zeer jonge heelal exponentieel: het verdubbelde steeds opnieuw in grootte, in een piepklein deel van een seconde. In zijn eerste college van de kosmologiecursus illustreert Guth dit met een stukje van ongeveer $10^{-28}$ cm dat uitgroeit tot de grootte van een knikker, ongeveer 1 cm: een factor $10^{28}$. Hoeveel verdubbelingen zijn dat? Los $2^{x} = 10^{28}$ op: $x = 28/\log 2 = 28/0.301 \approx 93$ verdubbelingen. Logaritmen maken van een duizelingwekkende factor een bescheiden aantal.
+</Callout>
+
+## Samenvatting
+
+- Bij een exponentiële verandering vermenigvuldig je elke stap met dezelfde factor: $y = a\,b^{x}$, groei voor $b > 1$ en afname voor $0 < b < 1$. De verdubbelingstijd en de halveringstijd blijven de hele tijd gelijk.
+- $\log_{b} x$ is de macht die van $b$ het getal $x$ maakt: $y = \log_{b} x$ betekent $x = b^{y}$. $\log$ heeft grondtal 10, $\ln$ heeft grondtal $e \approx 2.718$.
+- $\log(xy) = \log x + \log y$, $\log(x/y) = \log x - \log y$, $\log(x^{n}) = n\log x$.
+- Om een exponent op te lossen, neem je van beide kanten de logaritme en haal je de exponent naar voren.
+- Op logaritmische assen worden exponentiële functies en machtswetten rechte lijnen.

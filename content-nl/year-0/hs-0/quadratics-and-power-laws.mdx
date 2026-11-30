@@ -1,0 +1,157 @@
+---
+translatedFrom: "7d3685c90beb"
+status: reviewed
+title: "Kwadratische functies en machtswetten"
+summary: "De parabool y = ax² + q, kwadratische vergelijkingen oplossen met wortels, door ontbinden in factoren en met de abc-formule, en machtswetten y = kxⁿ, waaronder de omgekeerde-kwadratenwet."
+quiz:
+  - question: "Los op: $x^{2} - 5x + 6 = 0$."
+    choices: ["$x = 2$ of $x = 3$", "$x = -2$ of $x = -3$", "$x = 1$ of $x = 6$", "$x = 5$ of $x = 6$"]
+    explanation: "Ontbonden in factoren is het $(x - 2)(x - 3) = 0$, dus een van de factoren is nul: $x = 2$ of $x = 3$. Controle: $4 - 10 + 6 = 0$ en $9 - 15 + 6 = 0$."
+  - question: "Hoeveel reële oplossingen heeft $x^{2} + 4x + 5 = 0$?"
+    choices: ["Geen", "Eén", "Twee", "Oneindig veel"]
+    explanation: "De discriminant is $b^{2} - 4ac = 16 - 20 = -4$, en die is negatief, dus er zijn geen reële oplossingen: de parabool bereikt de $x$-as nooit."
+  - question: "De grafiek van $y = -2x^{2} + 3$ is een parabool die…"
+    choices: ["naar boven opent, met haar top in $(0, 3)$", "naar beneden opent, met haar top in $(0, 3)$", "naar beneden opent, met haar top in $(0, -2)$", "een rechte lijn is met helling $-2$"]
+    explanation: "Een negatieve $a$ laat de parabool naar beneden openen, en $q = 3$ verschuift de top naar $(0, 3)$."
+  - question: "Wat gebeurt er in een machtswet $y = k x^{3}$ met $y$ als $x$ twee keer zo groot wordt?"
+    choices: ["Twee keer zo groot", "Met 6 vermenigvuldigd", "Met 8 vermenigvuldigd", "Met 9 vermenigvuldigd"]
+    explanation: "$k(2x)^{3} = 2^{3} \\cdot k x^{3} = 8y$."
+  - question: "Het licht van een lamp volgt een omgekeerde-kwadratenwet. Hoe helder is het op 3 m van de lamp vergeleken met op 1 m?"
+    choices: ["Een derde zo helder", "Een zesde zo helder", "Een negende zo helder", "Drie keer zo helder"]
+    explanation: "De helderheid is evenredig met $1/r^{2}$. Drie keer zo ver geeft $1/3^{2} = 1/9$ van de helderheid."
+flashcards:
+  - front: "De abc-formule"
+    back: "Voor $ax^{2} + bx + c = 0$ met $a \\ne 0$: $x = \\dfrac{-b \\pm \\sqrt{b^{2} - 4ac}}{2a}$."
+  - front: "Wat vertelt de discriminant $b^{2} - 4ac$ je?"
+    back: "Positief: twee reële oplossingen. Nul: één. Negatief: geen (de parabool heeft geen punt gemeen met de $x$-as)."
+  - front: "De nulproductregel"
+    back: "Als een product nul is, is minstens één van de factoren nul: $AB = 0$ betekent $A = 0$ of $B = 0$."
+  - front: "Machtswet en schalen"
+    back: "$y = k x^{n}$: als je $x$ met een factor $f$ vermenigvuldigt, wordt $y$ met $f^{n}$ vermenigvuldigd."
+  - front: "De omgekeerde-kwadratenwet"
+    back: "Een grootheid die evenredig is met $1/r^{2}$: twee keer de afstand geeft een kwart, drie keer geeft een negende."
+leadsTo:
+  - "De gravitatiewet van Newton is een omgekeerde-kwadratenwet: de kracht neemt af als één gedeeld door het kwadraat van de afstand."
+---
+
+Rechte lijnen beschrijven dingen die in een gelijkmatig tempo veranderen. Veel dingen in de natuurkunde doen dat niet. Een vallende steen legt elke seconde meer afstand af dan de seconde ervoor; de aantrekking van de zwaartekracht (gravity) wordt snel zwakker als je van een planeet weggaat. Deze les gaat over de soorten verband die daarna het eenvoudigst zijn: **kwadratische functies** (quadratics), waarin een grootheid gekwadrateerd wordt, en **machtswetten** (power laws), waarin ze tot een andere macht verheven wordt.
+
+## De parabool
+
+De eenvoudigste kwadratische functie is $y = x^{2}$. Haar grafiek is een U-vormige kromme die een **parabool** (parabola) heet. Vermenigvuldigen met een getal $a$ en een getal $q$ optellen geeft de familie
+
+<Formula label="Parabool" tex="y = a\,x^{2} + q" cite="mit" at="Sec. 6.3, Functions of the form y = ax² + q" />
+
+Elk van de twee constanten verandert de grafiek op één manier:
+
+- $a$ bepaalt de vorm. Als $a$ positief is, opent de parabool naar boven (een dalparabool); als $a$ negatief is, opent ze naar beneden (een bergparabool). Hoe groter $a$ zonder het minteken, hoe smaller de kromme.
+- $q$ verschuift de kromme omhoog of omlaag. De **top** (turning point), het laagste of hoogste punt, ligt in $(0, q)$.
+
+De parabool is symmetrisch (symmetric) ten opzichte van de verticale lijn door haar top: $x$ en $-x$ geven dezelfde $y$, omdat $(-x)^{2} = x^{2}$.
+
+<Plot variable="x" domain={[-4, 4]} range={[-8, 8]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "a*x^2 + q", label: "y = ax² + q" },
+    { expr: "x^2", label: "y = x²", dash: true }
+  ]}
+  params={{
+    a: { value: 0.5, min: -2, max: 2, step: 0.1, label: "a" },
+    q: { value: -2, min: -5, max: 5, step: 0.5, label: "q" }
+  }}
+  caption="De parabool $y = ax^2 + q$, berekend uit haar vergelijking, met $y = x^2$ gestreept ter vergelijking. Een negatieve $a$ zet haar op haar kop; $q$ verschuift de top $(0, q)$ omhoog of omlaag."
+/>
+
+## Kwadratische vergelijkingen oplossen
+
+Een **kwadratische vergelijking** (quadratic equation) is een vergelijking die je kunt schrijven als
+
+<Formula label="Kwadratische vergelijking" tex="a\,x^{2} + b\,x + c = 0, \qquad a \ne 0" cite="reading1" at="Sec. 0.7, Definition 0.15, p. 83" />
+
+Haar oplossen betekent vinden waar de parabool $y = ax^{2} + bx + c$ de $x$-as snijdt (de horizontale as, waar $y = 0$). Anders dan een lineaire vergelijking kan ze twee oplossingen hebben, één of geen. Er zijn drie methoden; gebruik de eenvoudigste die werkt.
+
+**1. Worteltrekken.** Als er geen term met $x$ is ($b = 0$), maak je $x^{2}$ vrij en trek je de wortel; denk aan beide tekens. Uit $3x^{2} - 48 = 0$ volgt $x^{2} = 16$, dus $x = 4$ of $x = -4$, geschreven als $x = \pm 4$. Als er voor $x^{2}$ een negatief getal uitkomt, is er geen reële oplossing. Een **reëel getal** (real number) is elk getal op de getallenlijn: positief, negatief of nul, geheel of niet, ook wortels zoals $\sqrt{2}$. Het kwadraat van een reëel getal is nooit negatief. (Wiskundigen gebruiken ook "complexe" getallen, waarvan het kwadraat negatief kan zijn; die kom je op de universiteit tegen.)
+
+**2. Ontbinden in factoren** (factoring)**.** Als je de linkerkant kunt schrijven als een product van twee haakjes, gebruik je de **nulproductregel** (zero product property): een product is alleen nul als minstens één van de factoren nul is.
+
+<Formula label="De nulproductregel" tex="A\,B = 0 \quad\Longleftrightarrow\quad A = 0 \ \text{ of } \ B = 0" cite="reading1" at="Sec. 0.6.1, The Zero Product Property of Real Numbers, p. 77" />
+
+Om $x^{2} + bx + c$ te ontbinden, zoek je twee getallen met product $c$ en som $b$. Voor $x^{2} + 2x - 15$ zijn dat 5 en $-3$ (want $5 \times -3 = -15$ en $5 + (-3) = 2$), dus $x^{2} + 2x - 15 = (x + 5)(x - 3)$, en $x^{2} + 2x - 15 = 0$ als $x = -5$ of $x = 3$. Je kunt een ontbinding (factorisation) controleren door de haakjes weer uit te werken.
+
+**3. De abc-formule** (quadratic formula)**.** Die werkt altijd, ook als de vergelijking niet mooi te ontbinden is:
+
+<Formula label="De abc-formule" tex="x = \frac{-b \pm \sqrt{b^{2} - 4ac}}{2a}" cite="reading1" at="Sec. 0.7, Theorem 0.9, p. 86" />
+
+De $\pm$ geeft de twee oplossingen: één met het plusteken, één met het minteken. De uitdrukking onder de wortel, $b^{2} - 4ac$, heet de **discriminant**, en die vertelt je hoeveel reële oplossingen er zijn voordat je ze uitrekent:
+
+- positief: twee oplossingen (de parabool snijdt de $x$-as twee keer);
+- nul: één oplossing (ze raakt de as net);
+- negatief: geen reële oplossing (ze mist de as).
+
+<WorkedExample title="Een bal die omhoog gegooid wordt">
+<Problem>
+Een bal wordt vanaf een balkon omhoog gegooid. Zijn hoogte boven de grond, in meter, $t$ seconden later is $h = 1.5 + 14t - 4.9t^{2}$. (Waar zo'n formule vandaan komt, zie je in blok 1.) Wanneer raakt hij de grond?
+</Problem>
+<Step title="Schrijf het als een kwadratische vergelijking">
+De bal is op de grond als $h = 0$: $-4.9t^{2} + 14t + 1.5 = 0$. Dus $a = -4.9$, $b = 14$, $c = 1.5$.
+</Step>
+<Step title="De discriminant">
+$b^{2} - 4ac = 196 - 4(-4.9)(1.5) = 196 + 29.4 = 225.4$. Die is positief, dus er zijn twee oplossingen.
+</Step>
+<Step title="De formule">
+$\sqrt{225.4} \approx 15.01$, dus $t = \dfrac{-14 \pm 15.01}{-9.8}$. Het minteken geeft $t = 29.01/9.8 \approx 2.96$ s; het plusteken geeft $t = 1.01/(-9.8) \approx -0.10$ s.
+</Step>
+<Step title="Welke oplossing is natuurkundig zinvol?">
+De bal werd gegooid bij $t = 0$, dus een negatieve tijd heeft hier geen betekenis: de bal raakt de grond na ongeveer 2,96 s. (De negatieve oplossing is waar de parabool, terug in de tijd doorgetrokken, de grond vóór de worp zou hebben gesneden.)
+</Step>
+<Step title="Controle">
+Bij $t = 2.96$ s: $1.5 + 14(2.96) - 4.9(2.96)^{2} = 1.5 + 41.44 - 42.93 \approx 0$. Het klopt, binnen de nauwkeurigheid van de afgeronde tijd.
+</Step>
+</WorkedExample>
+
+## Probeer het
+
+In de simulatie kun je $a$, $b$ en $c$ veranderen en zien hoe de parabool, haar top en haar snijpunten met de $x$-as bewegen.
+
+<PhET title="Graphing Quadratics" />
+
+## Machtswetten
+
+Een kwadratische functie $y = kx^{2}$ is één voorbeeld van een **machtswet**, $y = k\,x^{n}$, waarin $k$ een constante is en de macht $n$ elk getal kan zijn. Een paar die je vaak zult tegenkomen:
+
+| Macht $n$ | Voorbeeld |
+|---|---|
+| 1 | recht evenredig (direct proportion): de afstand bij een constante snelheid |
+| 2 | de oppervlakte van een vierkant of een cirkel |
+| 3 | het volume van een kubus of een bol |
+| $-1$ | omgekeerd evenredig (inverse proportion), $y = k/x$ |
+| $-2$ | de omgekeerde-kwadratenwet van de zwaartekracht en van licht |
+| $\tfrac{1}{2}$ | een wortel: $x^{1/2} = \sqrt{x}$ |
+
+Een macht $-1$ betekent "één gedeeld door", net als bij machten van tien: $x^{-1} = 1/x$. De grafiek ervan, $y = k/x$, is een **hyperbool** (hyperbola), een kromme die steeds dichter bij beide assen komt zonder ze ooit te raken. Een macht $1/n$ is een wortel: $x^{1/2} = \sqrt{x}$, omdat $(x^{1/2})^{2} = x^{1} = x$ volgens de rekenregels voor machten (laws of exponents) uit les 0.1.
+
+Het nuttigste feit over machtswetten is hoe ze **schalen** (scale). Als je $x$ met een factor $f$ vermenigvuldigt, wordt $y$ met $f^{n}$ vermenigvuldigd:
+
+$k\,(f x)^{n} = f^{n} \cdot k\,x^{n}$.
+
+Als je de ribbe van een kubus twee keer zo lang maakt, wordt zijn volume dus met $2^{3} = 8$ vermenigvuldigd, en als je de afstand tot een lamp verdubbelt, wordt de helderheid door $2^{2} = 4$ gedeeld. Je hoeft $k$ niet te kennen om dit te gebruiken.
+
+**De omgekeerde-kwadratenwet** (inverse square law)**.** Licht van een kleine lamp verspreidt zich gelijkmatig in alle richtingen. Op een afstand $r$ is het verdeeld over het oppervlak van een bol met straal $r$, waarvan de oppervlakte $4\pi r^{2}$ is. Hetzelfde licht over een grotere oppervlakte betekent minder licht per vierkante meter: de helderheid is evenredig met $1/r^{2}$. De zwaartekracht volgt dezelfde wet, zoals je in blok 2 zult zien.
+
+<Plot variable="r" domain={[0.5, 5]} range={[0, 4]} xLabel="afstand r" yLabel="helderheid"
+  curves={[
+    { expr: "1/r^2", label: "1/r²" },
+    { expr: "1/r", label: "1/r", dash: true }
+  ]}
+  caption="De omgekeerde-kwadratenwet $1/r^2$, berekend uit haar formule, vergeleken met $1/r$ (gestreept). Beide nemen af als $r$ toeneemt, maar $1/r^2$ neemt veel sneller af: bij $r = 2$ is ze een kwart van haar waarde bij $r = 1$, waar $1/r$ de helft is."
+/>
+
+<Callout kind="cosmology" title="Op weg naar de kosmologie">
+Machtswetten komen overal in de kosmologie voor. Als het heelal (universe) uitdijt, wordt de materie (matter) erin over een groter volume verspreid. Het volume groeit als de grootte tot de derde macht, dus als elke afstand in het heelal twee keer zo groot wordt, daalt de dichtheid (density) van de materie met een factor $2^{3} = 8$: een machtswet met $n = -3$. De energiedichtheid (energy density) van licht daalt nog sneller, als de grootte tot de macht $-4$, omdat elk beetje licht ook wordt uitgerekt tot langere golflengten (wavelengths). Dat verschil bepaalt welke van de twee het jonge heelal domineerde.
+</Callout>
+
+## Samenvatting
+
+- De parabool $y = ax^{2} + q$ opent naar boven bij een positieve $a$ en naar beneden bij een negatieve $a$; haar top is $(0, q)$.
+- Een kwadratische vergelijking $ax^{2} + bx + c = 0$ los je op met worteltrekken ($b = 0$), door ontbinden in factoren met de nulproductregel, of met de abc-formule $x = (-b \pm \sqrt{b^{2} - 4ac})/2a$.
+- De discriminant $b^{2} - 4ac$ geeft twee, één of geen reële oplossingen; houd in de natuurkunde alleen de oplossingen die zinvol zijn.
+- Een machtswet $y = kx^{n}$ schaalt als $f^{n}$ als $x$ met $f$ wordt vermenigvuldigd. De omgekeerde-kwadratenwet ($n = -2$) beschrijft licht en zwaartekracht.

@@ -6,11 +6,16 @@
  *   - the same number of `##` sections;
  *   - the same inline maths, as a multiset (Dutch word order may move it), counting maths inside captions and labels;
  *   - the same numbers in the prose and in the translated frontmatter, as a multiset, after removing thousands
- *     separators (English 20,000; Dutch 20 000) and reading a Dutch decimal comma as a point.
+ *     separators (English 20,000 or 20 000; Dutch 20 000) and reading a Dutch decimal comma as a point; an English
+ *     century ("the 1800s") counts as its Dutch ordinal ("de 19e eeuw").
+ * Words in a `\text{}` that stands on its own may be translated (STIJL.md §3: "\text{time}" → "\text{tijd}"), so maths
+ * is compared with those words left out (`maskWords`). Unit symbols (`\text{km/s}`) and labels after `_` or `^`
+ * (`T_\text{CMB}`, symbol names) are still compared; written-out unit words (year, light-year) may be translated.
  * Run by `content:check` only (scripts/check-content.ts), so the site's server code never loads it.
  */
 import type { Page } from "./content";
 import type { DutchPage } from "./content-nl";
+import { unitWord } from "./speech";
 
 /** Attribute and object keys whose string value is text for the reader, translated freely. */
 const TEXT_KEYS = new Set(["label", "caption", "title", "xLabel", "yLabel", "hint", "note", "kicker", "alt", "unit", "why"]);
@@ -30,15 +35,40 @@ type Shape = {
   numbers: string[];
 };
 
-const maths = (s: string) => [...s.matchAll(/\$([^$]+)\$/g)].map((m) => m[1].trim());
+/** Unit words written out, which a translator may translate (only unit symbols are fixed). */
+const WRITTEN_UNITS = new Set(["year", "years", "light-year", "light-years"]);
+const OTHER_UNITS = new Set(["°C", "°", "%"]);
+/** Is the content of a `\text{}` a unit (or units), such as "m", "km/s", "kg m^2", "kWh"? */
+function isUnitText(x: string): boolean {
+  const tokens = x.split(/[\s/·⋅.^()\-\d{}\\,~]+/).filter(Boolean);
+  return tokens.length > 0 && tokens.every((t) => OTHER_UNITS.has(t) || (unitWord(t) !== undefined && !WRITTEN_UNITS.has(t)));
+}
+
+/**
+ * TeX with the words of every free-standing `\text{…}` left out, so a translated word compares equal (STIJL.md §3).
+ * Kept: units, labels after `_` or `^` (symbol names), and contents without letters.
+ */
+export function maskWords(tex: string): string {
+  return tex.replace(/\\text\s*\{([^{}]*)\}/g, (whole: string, inner: string, at: number) => {
+    if (/[_^]\s*\{?\s*$/.test(tex.slice(0, at)) || !/\p{L}/u.test(inner) || isUnitText(inner.trim())) return whole;
+    return "\\text{…}";
+  });
+}
+
+const maths = (s: string) => [...s.matchAll(/\$([^$]+)\$/g)].map((m) => maskWords(m[1].trim()));
 
 /** Numbers in a piece of prose, normalised: no thousands separators, a point for decimals. */
 export function proseNumbers(text: string, lang: "en" | "nl"): string[] {
   let t = text.replace(/\$[^$]+\$/g, " ");
   t =
     lang === "en"
-      ? t.replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
-      : t.replace(/(\d)[    ](?=\d{3}(?!\d))/g, "$1").replace(/(\d),(?=\d)/g, "$1.");
+      ? t
+          .replace(/(\d)[,    ](?=\d{3}(?!\d))/g, "$1")
+          // a decimal comma in English text (a page about notation: "3,24 rather than 3.24")
+          .replace(/(\d),(?=\d{1,2}(?!\d))/g, "$1.")
+          // "the 1800s" is "de 19e eeuw" in Dutch
+          .replace(/\b(\d{1,2})00s\b/g, (_, c: string) => `${Number(c) + 1}e`)
+      :t.replace(/(\d)[    ](?=\d{3}(?!\d))/g, "$1").replace(/(\d),(?=\d)/g, "$1.");
   return [...t.matchAll(/\d+(?:\.\d+)?/g)].map((m) => m[0]);
 }
 
@@ -82,7 +112,7 @@ function attrSig(a: Attr, out: Shape): unknown {
       out.maths.push(...maths(v));
       return [name, "<text>"];
     }
-    return [name, v];
+    return [name, name === "tex" ? maskWords(v) : v];
   }
   if (v && typeof v === "object") {
     const program = v.data?.estree as { body?: { expression?: unknown }[] } | undefined;
@@ -99,7 +129,7 @@ function shapeOf(tree: Node, lang: "en" | "nl"): Shape {
       const attrs = (n.attributes ?? []).map((a) => attrSig(a, out)).sort((x, y) => JSON.stringify(x).localeCompare(JSON.stringify(y)));
       out.components.push({ name: n.name ?? "<>", sig: JSON.stringify(attrs) });
     } else if (n.type === "heading" && n.depth === 2) out.sections++;
-    else if (n.type === "inlineMath" || n.type === "math") out.maths.push(String(n.value).trim());
+    else if (n.type === "inlineMath" || n.type === "math") out.maths.push(maskWords(String(n.value).trim()));
     else if (n.type === "text") out.numbers.push(...proseNumbers(String(n.value), lang));
     n.children?.forEach(walk);
   };

@@ -4,7 +4,7 @@
  */
 import type { Page } from "../lib/content";
 import type { DutchPage } from "../lib/content-nl";
-import { checkParity, proseNumbers } from "../lib/nl-parity";
+import { checkParity, maskWords, proseNumbers } from "../lib/nl-parity";
 
 const EN = `The light left at $t = 0$ and is now 29 billion light-years away, about 20,000 Mpc or 9.7 units.
 
@@ -120,7 +120,26 @@ const report = (ok: boolean, name: string, detail: string) => {
     ["20 000 en 3,14", "nl", ["20000", "3.14"]],
     ["1, 2 en 3", "nl", ["1", "2", "3"]],
     ["in 1929 en $x = 2,5$", "nl", ["1929"]],
+    ["384 400 km", "en", ["384400"]],
+    ["3,24 rather than 3.24", "en", ["3.24", "3.24"]],
+    ["in the early 1800s", "en", ["19"]],
+    ["aan het begin van de 19e eeuw", "nl", ["19"]],
   ];
+  // Words in a free-standing \text{} may be translated; units, labels after _ or ^ and numbers may not.
+  const masks: [string, string, boolean][] = [
+    ["v = \\frac{\\text{distance}}{\\text{time}}", "v = \\frac{\\text{afstand}}{\\text{tijd}}", true],
+    ["a \\quad\\text{so}\\quad b", "a \\quad\\text{dus}\\quad b", true],
+    ["6.0\\ \\text{m/s}", "6.0\\ \\text{m/sec}", false],
+    ["20\\ \\text{km}", "20\\ \\text{m}", false],
+    ["T_\\text{CMB}", "T_\\text{KAS}", false],
+    ["E^{\\text{kin}}", "E^{\\text{kinetisch}}", false],
+    ["t = 5\\ \\text{years}", "t = 5\\ \\text{jaar}", true],
+    ["\\text{2 m}", "\\text{3 m}", false],
+  ];
+  for (const [en, nl, same] of masks) {
+    const eq = maskWords(en) === maskWords(nl);
+    report(eq === same, `\\text{} words: ${en} vs ${nl}`, `${maskWords(en)} | ${maskWords(nl)}`);
+  }
   for (const [text, lang, want] of nums) {
     const got = proseNumbers(text, lang);
     report(JSON.stringify(got) === JSON.stringify(want), `numbers in "${text}"`, `got ${JSON.stringify(got)}`);

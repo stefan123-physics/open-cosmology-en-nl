@@ -1,0 +1,19 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-0/significant-figures-and-estimates.mdx / content-nl/year-0/hs-0/significant-figures-and-estimates.mdx.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Worked example "Een tafelblad", Controle, "… hoort een oppervlakte van bijna 1 m² en een omtrek van bijna 4 m te hebben, zoals gevonden." | error | "near" became "bijna" (almost, so a bit less). The perimeter found is 4,10 m, which is more than 4 m, so "bijna 4 m … zoals gevonden" is not true. | "… hoort een oppervlakte van ongeveer 1 m² en een omtrek van ongeveer 4 m te hebben, en dat is wat we vonden." |
+| 2 | Schattingen, last paragraph, "… een jaar is bijna $\pi \times 10^{7}$ seconden." | error | "close to" became "bijna". A year (about $3.156 \times 10^{7}$ s) is a little more than $\pi \times 10^{7}$ s, so "bijna" gives the wrong direction. | "… een jaar is ongeveer $\pi \times 10^{7}$ seconden." |
+| 3 | Throughout: intro "een nauwkeurigheid claimen", quiz 4 "met de juiste nauwkeurigheid", flashcard "Nauwkeurigheid van een som of verschil", Zeg het eerlijk "claimt een nauwkeurigheid" | minor | The English says "precision"; TERMEN.md has precision "de precisie" and accuracy "de nauwkeurigheid". In Dutch school physics "nauwkeurigheid" is the usual word for this sense, so I recommend keeping it and adding a note to the term list (see report) rather than changing the page; if the list stays as it is, use "precisie" in these four places. | (if the list is followed) "een precisie claimen", "met de juiste precisie", "Precisie van een som of verschil", "claimt een precisie" |
+| 4 | Intro, "Als je een potlood meet als 17,3 cm, dan zou je met 17,300 cm …" | minor | "meet als" is a calque. | "Meet je voor een potlood 17,3 cm, dan claim je met 17,300 cm een nauwkeurigheid die je niet hebt." |
+| 5 | Afronden, "Als je bij elke stap afrondt, tellen de kleine fouten op." | minor | "tellen … op" can be read as "add up the errors" (an action); the idiom is "oplopen". Also "dat rondt af op 8,5" twice is a calque. | "… lopen de kleine fouten op. Bijvoorbeeld: $2.46 \times 3.46 = 8.5116$, afgerond op één decimaal 8,5. Rond je eerst elke factor af, dan krijg je $2.5 \times 3.5 = 8.75$, afgerond 8,8: …" |
+| 6 | Rekenen met gemeten getallen, "… geven elke meting een onzekerheid …, en rekenen uit hoe de onzekerheden samengaan." | minor | "samengaan" means "go together, coexist", not "combine". | "… en rekenen uit hoe de onzekerheden doorwerken in de uitkomst." (or "hoe je de onzekerheden combineert") |
+| 7 | Schattingen, "Rond de getallen vooraan gedurfd af." | minor | "gedurfd" is an odd choice for "boldly". | "Rond de getallen vooraan flink af." |
+| 8 | Worked example, problem "Ongeveer hoe vaak klopt een menselijk hart …" | minor | Word order is English. | "Hoe vaak klopt een menselijk hart ongeveer in een mensenleven?" |
+| 9 | Callout, "… de zwakke gloed die over is van het vroege heelal" | minor | "die over is van" is clumsy. | "… de zwakke gloed die is overgebleven van het vroege heelal" |
+
+Overall: faithful and complete; the rules for significant figures, all numbers, "drie miljard" and the CMB passage are correct, and the terms (significante cijfers, orde-van-grootteschatting, kosmische achtergrondstraling, donkere materie) follow the extract with English in brackets. Two small meaning errors come from translating "near/close to" as "bijna", which here gives the wrong direction; the precision/nauwkeurigheid question needs a decision in the term list.
+
+## Resolution (2026-11-30, by the translator)
+
+Both errors fixed ("ongeveer", not "bijna"); findings 4 to 9 fixed. Not applied: finding 3 (orchestrator decision: "de nauwkeurigheid" for precision with significant figures and measured values). Status set to reviewed.

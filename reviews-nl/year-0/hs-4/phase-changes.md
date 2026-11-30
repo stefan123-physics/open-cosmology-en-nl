@@ -1,0 +1,26 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-4/phase-changes.mdx / content-nl/year-0/hs-4/phase-changes.mdx.
+
+Review of 2026-11-30 (language and meaning; formulas, components and numbers were checked by script). Checked with care: de toestand/fase, de faseovergang, smelten, stollen, verdampen, koken, condenseren, sublimeren, rijpen (all standard Dutch school terms), het smeltpunt, het stolpunt, het kookpunt, de opwarmkromme and afkoelkromme, de latente warmte, de smeltwarmte ($L_\text{f}$) and de verdampingswarmte ($L_\text{v}$), de dampdruk, de snelkookpan, "the 1700s" as "de 18e eeuw" (correct), every quiz choice and explanation, the flashcards, plot labels and caption, and the Callout title ("Op weg naar de kosmologie: …", correct).
+
+On "de soortelijke latente warmte": the page uses it once, for the general $L$, with "(vaak gewoon "latente warmte")", which follows the English exactly and parallels "soortelijke warmte". Dutch school usage (Binas) gives the values per kilogram simply as "smeltwarmte" and "verdampingswarmte" (in J/kg), and the page already uses exactly those words for $L_\text{f}$ and $L_\text{v}$. "Soortelijke smeltwarmte / soortelijke verdampingswarmte" would be unusual for a VWO pupil. So the page's choice is right; see finding 9 for an optional extra clause.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Body, first use of "faseovergang" (heading "De faseovergangen" and "Elke overgang heeft een naam …") | minor | The central term of the page never gets its English term in brackets in the body. | "Elke faseovergang (change of state) heeft een naam …" |
+| 2 | Van ijs tot stoom, paragraph under the plot, "De helling (slope) van elk schuin stuk … dus het ijsstuk is ongeveer twee keer zo steil als het waterstuk" | minor | "het ijsstuk" reads as "a piece of ice", not "the ice part of the curve". | "… dus het schuine stuk van het ijs is ongeveer twee keer zo steil als dat van het water" |
+| 3 | De opwarmkromme, "… en dat verhoogt hun energie door hun ligging, niet hun snelheid" | minor | "energie door hun ligging" is unusual; "energy of position" is potential energy, a term the pupil knows from Block 3. | "… en dat verhoogt hun potentiële energie, niet hun snelheid" |
+| 4 | Heading "Vast, vloeibaar en gas" and "… drie toestanden (states), of fasen (phases): vast, vloeibaar en gas" | minor | Two adjectives and a noun in one list; the summary already says "gasvormig". | "Vast, vloeibaar en gasvormig"; "… vast, vloeibaar en gasvormig" |
+| 5 | De faseovergangen, "… bij dezelfde temperatuur (temperature; het stolpunt, freezing point)" | minor | The bracket for the everyday word "temperatuur" crowds the term that matters (stolpunt). | "… bij dezelfde temperatuur (het **stolpunt**, freezing point)" |
+| 6 | Quiz 5, explanation, "Hoger op is de luchtdruk lager" | minor | Spelling: "hogerop" is one word. | "Hogerop is de luchtdruk lager" |
+| 7 | Latente warmte, "… maar veel langer voor hij droog gekookt is" | minor | Spelling: the participle of "droogkoken" is one word. | "… maar veel langer voor hij drooggekookt is" |
+| 8 | Faseovergangen in de ruimte, "Water is ook op Aarde bijzonder." | minor | STIJL §5a: lower case in the everyday phrase "op aarde". | "Water is ook op aarde bijzonder." |
+| 9 | Latente warmte: Q = mL, "De warmte per kilogram heet de soortelijke latente warmte (specific latent heat) $L$ (vaak gewoon "latente warmte"):" | minor (optional) | Correct as it stands; a pupil who later opens Binas will look for "smeltwarmte" and "verdampingswarmte", which the next paragraph introduces. No change needed; if wanted, tie them together here. | Keep, or: "… (vaak gewoon "latente warmte"). Voor smelten heet ze de smeltwarmte, voor verdampen de verdampingswarmte." Only if the owner accepts an added clause; otherwise keep. |
+| 10 | Summary (frontmatter), "Verdampen voert de snelste moleculen af, en daarom koelt zweten je af, en het kookpunt daalt …" | minor | Three clauses chained with "en"; the second "en" joins an unrelated fact. | "Verdampen voert de snelste moleculen af; daarom koelt zweten je af. Het kookpunt daalt als de luchtdruk daalt." |
+| 11 | Quiz 2, choice 2, "… niet naar het sneller laten bewegen ervan" | minor | "ervan" at the end is stiff. | "… niet naar het sneller laten bewegen van de moleculen" |
+| 12 | Summary, "Van vast naar gas toe gaan neemt warmte op; terug gaan geeft haar af." | minor | Spelling: "teruggaan" is one word; "haar" for warmte is fine but "die" reads easier. | "… ; teruggaan geeft die weer af." |
+
+Overall: a faithful and readable translation with no meaning, physics or number errors; all six (seven) changes of state use the standard Dutch school words, including "rijpen" for deposition, and $L_\text{f}$ / $L_\text{v}$ are "smeltwarmte" / "verdampingswarmte" as in Binas. The findings are the missing "(change of state)" bracket, the ambiguous "ijsstuk", three spelling points and small idiom fixes.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), except the optional clause after "de soortelijke latente warmte" (orchestrator: no addition). Status set to reviewed.

@@ -1,4 +1,5 @@
 import symbols from "../data/symbols.json";
+import { NL_WORDS } from "./speech-nl";
 
 /**
  * Turns a TeX string into something a speech synthesizer can say.
@@ -7,8 +8,9 @@ import symbols from "../data/symbols.json";
  */
 /** Capital Greek letters: always said "capital omega", so Ω and ω never sound the same. */
 const GREEK_CAPITALS = new Set(["Gamma", "Delta", "Theta", "Lambda", "Xi", "Pi", "Sigma", "Upsilon", "Phi", "Psi", "Omega"]);
-const capitalGreek = (name: string, said: string) =>
-  GREEK_CAPITALS.has(name) && !/^capital\b/.test(said) ? `capital ${said}` : said;
+// Without a table (the registry, read at load, before the tables exist) the words are English.
+const capitalGreek = (name: string, said: string, W?: SpeechWords) =>
+  GREEK_CAPITALS.has(name) && !(W ? W.capitalRe : /^capital\b/).test(said) ? `${W ? W.capital : "capital"} ${said}` : said;
 
 const SPOKEN: Record<string, string> = {};
 /** Spoken names of symbols with a subscript, primes or an accent of their own, from the registry: "H_0" → "H nought". */
@@ -39,24 +41,30 @@ const MATRIX_ELEMENT = new RegExp(String.raw`\\langle\s*${PART}\s*${BAR}\s*${PAR
 const INNER_PRODUCT = new RegExp(String.raw`\\langle\s*${PART}\s*${BAR}\s*${PART}\s*\\rangle`, "g");
 const KET = new RegExp(String.raw`${BAR}\s*${PART}\s*\\rangle`, "g");
 const BRA = new RegExp(String.raw`\\langle\s*${PART}\s*${BAR}`, "g");
-function braKets(tex: string): string {
+function braKets(tex: string, W: SpeechWords): string {
   const w = (s: string) => ` \\text{ ${s} } `;
+  const t = W.w;
   const out = tex
     // Letter styles and operators with a subscript, also before the symbol names are put in (E_0 in \mathcal E_0)
-    .replace(/\\mathcal\s*\{?([A-Za-z])\}?/g, (_, l) => `${w("script")} ${l}`)
-    .replace(/\\(min|max)\s*_(\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)/g, (_, op, v) => `${w(`the ${op === "min" ? "minimum" : "maximum"} over`)} ${v.replace(/^\{|\}$/g, "")} ${w("of")}`)
-    .replace(/\^\s*(?:\{\\dagger\}|\\dagger(?![A-Za-z]))/g, w("dagger"))
-    .replace(/\\binom\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (_, n, k) => ` ${n} ${w("choose")} ${k} `);
+    .replace(/\\mathcal\s*\{?([A-Za-z])\}?/g, (_, l) => `${w(t.script)} ${l}`)
+    .replace(/\\(min|max)\s*_(\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)/g, (_, op, v) => `${w(op === "min" ? t.minOver : t.maxOver)} ${v.replace(/^\{|\}$/g, "")} ${w(t.of)}`)
+    .replace(/\^\s*(?:\{\\dagger\}|\\dagger(?![A-Za-z]))/g, w(t.dagger))
+    .replace(/\\binom\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (_, n, k) => ` ${n} ${w(t.choose)} ${k} `);
   // Only formulas with an angle bracket can hold a bra or a ket.
   if (!out.includes("\\langle") && !out.includes("\\rangle")) return out;
   return out
-    .replace(MATRIX_ELEMENT, (_, a, t, b) => `${w("the matrix element of")} ${t} ${w("between")} ${a} ${w("and")} ${b} `)
-    .replace(INNER_PRODUCT, (_, a, b) => `${w("the inner product of")} ${a} ${w("and")} ${b} `)
-    .replace(KET, (_, a) => `${w("ket")} ${a} `)
-    .replace(BRA, (_, a) => `${w("bra")} ${a} `);
+    .replace(MATRIX_ELEMENT, (_, a, op, b) => `${w(t.matrixElement)} ${op} ${w(t.between)} ${a} ${w(t.and)} ${b} `)
+    .replace(INNER_PRODUCT, (_, a, b) => `${w(t.innerProduct)} ${a} ${w(t.and)} ${b} `)
+    .replace(KET, (_, a) => `${w(t.ket)} ${a} `)
+    .replace(BRA, (_, a) => `${w(t.bra)} ${a} `);
 }
 
+/** The language read-aloud speaks: English, or Dutch (docs/DUTCH-PLAN.md §3.7; the Dutch words are in lib/speech-nl.ts). */
+export type SpeechLang = "en" | "nl";
+
 export type SpeechOptions = {
+  /** The language to speak; default "en". Dutch pages, and pages a browser translated into Dutch, pass "nl". */
+  lang?: SpeechLang;
   /** Called for a TeX command with no spoken name (content:check reports these) */
   unknown?: (command: string) => void;
   /**
@@ -97,7 +105,7 @@ const PREFIXES: Record<string, string> = {
   T: "tera", G: "giga", M: "mega", k: "kilo", c: "centi", m: "milli", "μ": "micro", n: "nano", p: "pico", f: "femto",
 };
 /** The words for one unit abbreviation, or undefined when it is not one. */
-function unitWord(t: string): string | undefined {
+export function unitWord(t: string): string | undefined {
   if (Object.hasOwn(UNIT_WORDS, t)) return UNIT_WORDS[t];
   const base = t.slice(1);
   if (Object.hasOwn(PREFIXES, t[0]) && PREFIXED.has(base)) return PREFIXES[t[0]] + UNIT_WORDS[base];
@@ -112,19 +120,19 @@ const singular = (words: string) => (SAME_IN_SINGULAR.test(words) ? words : word
  * the last always is ("newton metres"); a unit after "per" is singular too. `product` = another unit follows
  * (\text{Ω}\,\text{m} "ohm metres"). Never in an exponent or index (h^{\text{TT}}, x_\text{s} are labels).
  */
-function unitText(text: string, before: string, product = false): string | null {
+function unitText(text: string, before: string, product = false, W: SpeechWords = EN_WORDS): string | null {
   if (/[_^]\s*\{?\s*$/.test(before)) return null;
   const tokens = text.trim().split(/(\s+|\/|·|\\,|\\;)/).filter((t) => t.trim() !== "" && !/^(·|\\,|\\;)$/.test(t));
-  if (!tokens.some((t) => t !== "/") || !tokens.every((t) => t === "/" || unitWord(t) !== undefined)) return null;
+  if (!tokens.some((t) => t !== "/") || !tokens.every((t) => t === "/" || W.unit(t) !== undefined)) return null;
   const one = /(?:^|[^\w.\\])1\s*(?:(?:\\[ ,;:!]|~)\s*)*$/.test(before);
   const slash = tokens.indexOf("/");
   const top = slash < 0 ? tokens.length : slash;
   return tokens
     .map((t, k) => {
-      if (t === "/") return "per";
-      const w = unitWord(t)!;
-      if (slash >= 0 && k > slash) return tokens[k - 1] === "/" ? singular(w) : w;
-      return k < top - 1 || one || (product && slash < 0) ? singular(w) : w;
+      if (t === "/") return W.w.per;
+      const u = W.unit(t)!;
+      if (slash >= 0 && k > slash) return tokens[k - 1] === "/" ? u.one : u.many;
+      return k < top - 1 || one || (product && slash < 0) ? u.one : u.many;
     })
     .join(" ");
 }
@@ -164,20 +172,20 @@ export function pageCapitals(texs: Iterable<string>): string[] {
 }
 
 /** "R sub s" → "capital R sub s" when R is one of the page's capitals; capital Greek always ("capital omega m"). */
-function capitalise(base: string, words: string, capitals: Set<string>): string {
-  if (/^[A-Z]$/.test(base) && capitals.has(base) && (words === base || words.startsWith(base + " ")) && !/^capital\b/.test(words))
-    return `capital ${words}`;
+function capitalise(base: string, words: string, capitals: Set<string>, W: SpeechWords = EN_WORDS): string {
+  if (/^[A-Z]$/.test(base) && capitals.has(base) && (words === base || words.startsWith(base + " ")) && !W.capitalRe.test(words))
+    return `${W.capital} ${words}`;
   const g = /^\\([A-Za-z]+)$/.exec(base);
-  return g ? capitalGreek(g[1], words) : words;
+  return g ? capitalGreek(g[1], words, W) : words;
 }
 
 /**
  * The "Say it" name of a glossary symbol on a page, as read-aloud says it: the registry's spoken name, with
  * "capital" where the page also uses the small letter (lib/symbols.ts symbolsOnPage, the popups).
  */
-export function spokenOnPage(spoken: string, key: string, capitals: Iterable<string>): string {
+export function spokenOnPage(spoken: string, key: string, capitals: Iterable<string>, lang?: SpeechLang): string {
   const base = /^(?:\\(?:hat|dot|ddot) ?)?(?:\\(?:hat|vec|tilde|bar) ?)?(\\[A-Za-z]+|[A-Za-z])/.exec(key)?.[1] ?? "";
-  return capitalise(base, spoken, new Set(capitals));
+  return capitalise(base, spoken, new Set(capitals), speechWords(lang));
 }
 
 /**
@@ -186,9 +194,11 @@ export function spokenOnPage(spoken: string, key: string, capitals: Iterable<str
  * of a letter, letters spaced apart (kc is k times c, not a word), and units inside \text{} written out.
  * Each name becomes a mark (\sayNN) that is spoken as is at the end.
  */
-function nameSymbols(tex: string, names: string[], capitals: Set<string>, onPage: Record<string, string> = {}): string {
-  // A meaning's own spoken name on this page ("v initial") before the registry's general one ("v sub i").
-  const spokenFor = (key: string): string | undefined => (Object.hasOwn(onPage, key) ? onPage[key] : FORM_SPOKEN[key]);
+function nameSymbols(tex: string, names: string[], capitals: Set<string>, onPage: Record<string, string> = {}, W: SpeechWords = EN_WORDS): string {
+  // A meaning's own spoken name on this page ("v initial") before the registry's general one ("v sub i"). The page's
+  // names come in the page's language; the registry's are English, put into the language here.
+  const spokenFor = (key: string): string | undefined =>
+    Object.hasOwn(onPage, key) ? onPage[key] : Object.hasOwn(FORM_SPOKEN, key) ? W.name(FORM_SPOKEN[key]) : undefined;
   const mark = (words: string, unit = false) => {
     // Hyphens in names (light-years) are not minus signs.
     names.push(words.replace(/-/g, "‐"));
@@ -196,7 +206,7 @@ function nameSymbols(tex: string, names: string[], capitals: Set<string>, onPage
     // "40 seconds" (one factor) from "3 H nought" (two).
     return ` \\say${unit ? "u" : "q"}${names.length - 1}`.replace(/\d/g, (d) => "abcdefghij"[+d]) + " ";
   };
-  const withCapital = (base: string, words: string) => capitalise(base, words, capitals);
+  const withCapital = (base: string, words: string) => capitalise(base, words, capitals, W);
   let out = "";
   let i = 0;
   const n = tex.length;
@@ -227,7 +237,7 @@ function nameSymbols(tex: string, names: string[], capitals: Set<string>, onPage
     // Text: units are written out (5\ \text{km/s} → "5 kilometres per second" → engines need no guessing). A \mu
     // just before the text is its prefix (4.7\ \mu\text{F} → "4.7 microfarads").
     let m = /^\\mu\s*\\text\s*\{([^{}]*)\}/.exec(rest);
-    const micro = m && unitText("μ" + m[1].trim(), out);
+    const micro = m && unitText("μ" + m[1].trim(), out, false, W);
     if (m && micro) {
       out += mark(micro, true);
       i += m[0].length;
@@ -237,8 +247,8 @@ function nameSymbols(tex: string, names: string[], capitals: Set<string>, onPage
     if (m) {
       // \mathrm{d} is a differential, never "days": only \text{…} holds units.
       const next = /^(?:\s|\\[ ,;:!])*\\text\s*\{([^{}]*)\}/.exec(tex.slice(i + m[0].length));
-      const product = !!next && !next[1].trim().startsWith("/") && unitText(next[1], "") !== null;
-      const words = m[1] !== "mathrm" ? unitText(m[2], out, product) : null;
+      const product = !!next && !next[1].trim().startsWith("/") && unitText(next[1], "", false, W) !== null;
+      const words = m[1] !== "mathrm" ? unitText(m[2], out, product, W) : null;
       out += words ? mark(words, true) : m[0];
       i += m[0].length;
       continue;
@@ -294,14 +304,14 @@ function nameSymbols(tex: string, names: string[], capitals: Set<string>, onPage
       if (said && (primes || end !== j)) {
         // One entry often holds a quantity and its value today (\Omega_m and \Omega_{m,0}) under one spoken name:
         // say the ", 0" of the second as "nought", or the two would sound the same.
-        const today = /,0$/.test(key) && !/\bnought\b|\btoday\b/.test(said);
-        out += mark(withCapital(base, said + (today ? " nought" : "")));
+        const today = /,0$/.test(key) && !W.todayRe.test(said);
+        out += mark(withCapital(base, said + (today ? ` ${W.nought}` : "")));
         i = end;
         continue;
       }
       if (!base.startsWith("\\")) {
         // A single letter: "capital R" where the page also uses r; letters side by side are separate symbols.
-        const letter = capitals.has(base) ? mark(`capital ${base}`) : base;
+        const letter = capitals.has(base) ? mark(`${W.capital} ${base}`) : base;
         out += letter + primes + (/[A-Za-z]/.test(tex[i + 1] ?? "") && !primes ? " " : "");
         i += 1 + primes.length;
         continue;
@@ -340,6 +350,8 @@ const MARKS: Record<string, string> = {
   grpPow: " to the power ",
   grpPowEnd: " , end of power , ",
   grpRoot: " the square root of ",
+  grpNth: " the ",
+  grpNthEnd: " th ",
   grpRootN: " root of ",
   grpRootEnd: " , end of root , ",
   grpTimes: " , times ",
@@ -438,11 +450,10 @@ function saysOver(tex: string): boolean {
 /** A simple number fraction in words ("two thirds", "one half", "five quarters"), or null: numerator 1–9, denominator 2–10. */
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const PARTS = ["", "", "half", "third", "quarter", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
-function fractionWords(num: string, den: string): string | null {
+function fractionWords(num: string, den: string, W: SpeechWords = EN_WORDS): string | null {
   const n = Number(num), d = Number(den);
   if (!(n >= 1 && n <= 9 && d >= 2 && d <= 10)) return null;
-  const part = n === 1 ? PARTS[d] : d === 2 ? "halves" : `${PARTS[d]}s`;
-  return ` ${NUMBER_WORDS[n]} ${part} `;
+  return ` ${W.fraction(n, d)} `;
 }
 /**
  * The number of factors in a product at its top level: 3t has two, r^2 one, (a + b) one, 40\ \text{s} one (a number
@@ -606,7 +617,7 @@ export function groupTex(s: string, whole = s): string {
     if (m) {
       const [arg, a] = readArg(s, i + m[0].length);
       if (isCompound(arg))
-        out += m[1] ? ` the ${m[1].slice(1, -1)} th \\grpRootN ${groupTex(arg, whole)} \\grpRootEnd ` : ` \\grpRoot ${groupTex(arg, whole)} \\grpRootEnd `;
+        out += m[1] ? ` \\grpNth ${m[1].slice(1, -1)} \\grpNthEnd \\grpRootN ${groupTex(arg, whole)} \\grpRootEnd ` : ` \\grpRoot ${groupTex(arg, whole)} \\grpRootEnd `;
       else out += /[{}]/.test(s.slice(i, a)) ? `\\sqrt${m[1] ?? ""}{${groupTex(arg, whole)}}` : s.slice(i, a);
       i = a;
       continue;
@@ -654,9 +665,10 @@ export function groupTex(s: string, whole = s): string {
  * operator inside), counted directly from the TeX. content:check compares this with the spoken text, so a change
  * to the rules above cannot silently lose a bracket again.
  */
-export function groupingLost(tex: string): number {
-  const said = texToSpeech(tex);
-  const marks = (said.match(/\bthe quantity\b|\bend of power\b|\bend of root\b/g) ?? []).length;
+export function groupingLost(tex: string, lang?: SpeechLang): number {
+  const W = speechWords(lang);
+  const said = texToSpeech(tex, { lang });
+  const marks = (said.match(W.groupMarks) ?? []).length;
   let expected = 0;
   const walk = (s: string) => {
     for (let i = 0; i < s.length; i++) {
@@ -711,6 +723,84 @@ export function groupingLost(tex: string): number {
   return Math.max(0, expected - marks);
 }
 
+/**
+ * The words of one language. English is the table below, made of the same strings the rules always used; Dutch is in
+ * lib/speech-nl.ts. Every rule above and below takes its words from here, so a language is a table, not a copy of the
+ * rules.
+ */
+export type SpeechWords = {
+  lang: SpeechLang;
+  /** The grouping marks of groupTex, spoken. */
+  marks: Record<string, string>;
+  /** What groupingLost counts in the spoken text: the words that open or close a group. */
+  groupMarks: RegExp;
+  /** Commands that are not in the registry but still worth saying. */
+  extra: Record<string, string>;
+  /** What a TeX thousands separator {,} becomes; and whether a decimal point is said as a comma (Dutch). */
+  thousands: string;
+  decimalComma: boolean;
+  /** A registry name (English, from data/symbols.json) in this language. */
+  name: (english: string) => string;
+  capital: string;
+  capitalRe: RegExp;
+  /** Said after a quantity's "value today" form (Ω_{m,0}), unless its name already says so (todayRe). */
+  nought: string;
+  todayRe: RegExp;
+  /** A unit abbreviation's words after 1 and after other numbers, or undefined when it is not a unit. */
+  unit: (abbr: string) => { one: string; many: string } | undefined;
+  /** Lone letters spelled in the engine text (see texToSpeech). */
+  spelled: Record<string, string>;
+  /** A number fraction in words, numerator 1–9 and denominator 2–10 ("two thirds"). */
+  fraction: (n: number, d: number) => string;
+  w: Record<
+    | "script" | "minOver" | "maxOver" | "of" | "dagger" | "choose" | "matrixElement" | "between" | "and" | "innerProduct"
+    | "ket" | "bra" | "to" | "or" | "when" | "evaluatedAt" | "absOf" | "normOf" | "fromRight" | "fromLeft" | "plus" | "minus"
+    | "star" | "over" | "given" | "doubleFactorial" | "factorial" | "reals" | "complexes" | "blackboard" | "scriptLetter"
+    | "sqrtOf" | "intOp" | "prodOp" | "sumOp" | "from" | "upTo" | "overRegion" | "inverse" | "degrees" | "dotProduct"
+    | "cross" | "superscript" | "prime" | "sub" | "oneHalf" | "limitAs" | "vector" | "hat" | "doubleDot" | "dot" | "bar"
+    | "tilde" | "squared" | "cubed" | "toPower" | "equals" | "lessThan" | "greaterThan" | "per",
+    string
+  >;
+};
+
+const EN_WORDS: SpeechWords = {
+  lang: "en",
+  marks: MARKS,
+  groupMarks: /\bthe quantity\b|\bend of power\b|\bend of root\b/g,
+  extra: EXTRA,
+  name: (english) => english,
+  thousands: ",",
+  decimalComma: false,
+  capital: "capital",
+  capitalRe: /^capital\b/,
+  nought: "nought",
+  todayRe: /\bnought\b|\btoday\b/,
+  unit: (abbr) => {
+    const many = unitWord(abbr);
+    return many === undefined ? undefined : { one: singular(many), many };
+  },
+  spelled: SPELLED,
+  fraction: (n, d) => `${NUMBER_WORDS[n]} ${n === 1 ? PARTS[d] : d === 2 ? "halves" : `${PARTS[d]}s`}`,
+  w: {
+    script: "script", minOver: "the minimum over", maxOver: "the maximum over", of: "of", dagger: "dagger", choose: "choose",
+    matrixElement: "the matrix element of", between: "between", and: "and", innerProduct: "the inner product of", ket: "ket",
+    bra: "bra", to: "to", or: "or", when: "when", evaluatedAt: "evaluated at", absOf: "the absolute value of",
+    normOf: "the norm of", fromRight: "from the right", fromLeft: "from the left", plus: "plus", minus: "minus", star: "star",
+    over: "over", given: "given", doubleFactorial: "double factorial", factorial: "factorial", reals: "the real numbers",
+    complexes: "the complex numbers", blackboard: "blackboard", scriptLetter: "script", sqrtOf: "the square root of",
+    intOp: "the integral", prodOp: "the product", sumOp: "the sum", from: "from", upTo: "up to", overRegion: "over",
+    inverse: "inverse", degrees: "degrees", dotProduct: "dot", cross: "cross", superscript: "superscript", prime: "prime",
+    sub: "sub", oneHalf: "one half", limitAs: "the limit as", vector: "vector", hat: "hat", doubleDot: "double dot",
+    dot: "dot", bar: "bar", tilde: "tilde", squared: "squared", cubed: "cubed", toPower: "to the power", equals: "equals",
+    lessThan: "less than", greaterThan: "greater than", per: "per",
+  },
+};
+
+/** The word table of a language (English when none is given). */
+export function speechWords(lang?: SpeechLang): SpeechWords {
+  return lang === "nl" ? NL_WORDS : EN_WORDS;
+}
+
 /** Commands that only lay out maths: say nothing for them. */
 const SILENT = /\\(?:left|right|big|Big|bigg|Bigg|bigl|bigr|Bigl|Bigr|middle|displaystyle|textstyle|limits|nolimits|quad|qquad)(?![A-Za-z])/g;
 
@@ -718,9 +808,9 @@ const SILENT = /\\(?:left|right|big|Big|bigg|Bigg|bigl|bigr|Bigl|Bigr|middle|dis
  * What the converter could not put into words: TeX commands with no spoken name, and characters left
  * over after conversion (^ _ | ! and so on). Used by content:check; empty means the formula is fully spoken.
  */
-export function speechGaps(tex: string): string[] {
+export function speechGaps(tex: string, lang?: SpeechLang): string[] {
   const gaps: string[] = [];
-  const out = texToSpeech(tex, (name) => gaps.push(`\\${name}`));
+  const out = texToSpeech(tex, { lang, unknown: (name) => gaps.push(`\\${name}`) });
   // A symbol name that was never put back (the accent rules once dropped its backslash)
   if (/say[qu]/.test(out)) gaps.push("symbol name");
   for (const ch of out.match(/[\^_|!\[\]~@#$%]/g) ?? []) gaps.push(ch);
@@ -730,144 +820,146 @@ export function speechGaps(tex: string): string[] {
 export function texToSpeech(tex: string, options: SpeechOptions | ((command: string) => void) = {}): string {
   const opts: SpeechOptions = typeof options === "function" ? { unknown: options } : options;
   const unknown = opts.unknown;
+  const W = speechWords(opts.lang);
+  const t = W.w;
   const names: string[] = [];
   // For the engine, lone symbol letters are spelled at the end ("eigh", "aitch": see SPELLED); a one-letter word in
   // \text{} ("n a whole number") is marked until then, so it stays a word.
   const source = opts.engine
-    ? braKets(tex).replace(/(?<![_^]\s*\{?\s*)\\text\s*\{([^{}]*)\}/g, (t, inner: string) =>
+    ? braKets(tex, W).replace(/(?<![_^]\s*\{?\s*)\\text\s*\{([^{}]*)\}/g, (m, inner: string) =>
         // A unit (\text{A}, \text{km/s}) is written out in words later (unitText), and a subscript or exponent
         // (L_\text{f} "L final") is a label the registry names: both are left as they are.
-        unitText(inner, "") !== null ? t : t.replace(/(^|[^A-Za-z\\])([A-Za-z])(?![A-Za-z])/g, `$1${KEEP}$2`)
+        unitText(inner, "", false, W) !== null ? m : m.replace(/(^|[^A-Za-z\\])([A-Za-z])(?![A-Za-z])/g, `$1${KEEP}$2`)
       )
-    : braKets(tex);
+    : braKets(tex, W);
   // Ranges: 0.5–5 is "0.5 to 5"
-  const named = nameSymbols(source.replace(/(\d)\s*(?:\\text\{\s*–\s*\}|–|--)\s*(?=\d)/g, "$1 \\text{to} "), names, new Set(opts.capitals ?? []), opts.spoken);
+  const named = nameSymbols(source.replace(/(\d)\s*(?:\\text\{\s*–\s*\}|–|--)\s*(?=\d)/g, `$1 \\text{${t.to}} `), names, new Set(opts.capitals ?? []), opts.spoken, W);
   // Hyphens in text (\text{e-fold}) are words, not minus signs: keep them apart until the end.
-  let s = groupTex(named.replace(/\\text\{[^{}]*\}/g, (t) => t.replace(/-/g, "‐")))
+  let s = groupTex(named.replace(/\\text\{[^{}]*\}/g, (x) => x.replace(/-/g, "‐")))
     // Simple number fractions in words ("two thirds", "minus one third"), so "2 over 3 t" can only be 2/(3t): after
     // groupTex, which still saw them as fractions when it decided the groups.
     // In braces, so a root or power takes the words as one group (\sqrt\tfrac34 is "the square root of three quarters").
     // A slash only between two lone numbers (t^{2/3}, 1/2), never after a power or a group (Q^2/2C, x^3/6).
     .replace(/\\[dt]?frac\s*(?:\{\s*(\d)\s*\}|(\d))\s*(?:\{\s*(\d{1,2})\s*\}|(\d))(?!\d)/g, (m, a, b, c, d) => {
-      const w = fractionWords(a ?? b, c ?? d);
+      const w = fractionWords(a ?? b, c ?? d, W);
       return w ? ` {${w}} ` : m;
     })
     .replace(/(\d)\s*\/\s*(\d{1,2})(?![\d.^_A-Za-z\\{(])/g, (m, a, b, at: number, all: string) => {
       const before = all.slice(0, at);
       // A grouping mark (\grpPow) may stand before it; any other letter, number, power or group may not.
       if (!/\\grp[A-Za-z]+\s*$/.test(before) && /[\d.\\A-Za-z^_})\]]\s*$/.test(before)) return m;
-      const w = fractionWords(a, b);
+      const w = fractionWords(a, b, W);
       return w ? ` {${w}} ` : m;
     })
     // Case-by-case formulas: "a & condition \\ b & condition" → "a when condition; or b when condition"
     .replace(/\\begin\{(?:cases|dcases)\}([\s\S]*?)\\end\{(?:cases|dcases)\}/g, (_, body: string) =>
-      " " + body.replace(/\\\\(\[[^\]]*\])?/g, " ; or ").replace(/&/g, " when ") + " "
+      " " + body.replace(/\\\\(\[[^\]]*\])?/g, ` ; ${t.or} `).replace(/&/g, ` ${t.when} `) + " "
     )
     .replace(/\\(?:begin|end)\{[^{}]*\}/g, " ")
     .replace(/\\\\(\[[^\]]*\])?/g, " ; ")
-    .replace(/\{,\}/g, ",") // 50{,}000
+    .replace(/\{,\}/g, W.thousands) // 50{,}000
     // \left. … \right|_{t_0} is "evaluated at t nought"; before the absolute-value rules, which would pair its bar
     // with another one.
     .replace(/\\left\.\s*/g, " ")
-    .replace(/\\right\|_(\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)/g, (_, at: string) => ` evaluated at ${at.replace(/^\{|\}$/g, "")} `)
+    .replace(/\\right\|_(\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)/g, (_, at: string) => ` ${t.evaluatedAt} ${at.replace(/^\{|\}$/g, "")} `)
     // Absolute values and norms: |x|, \left| … \right|, \|v\|
-    .replace(/\\left\|([^|]*?)\\right\|/g, " the absolute value of $1 ")
-    .replace(/\\\|([^|]*?)\\\|/g, " the norm of $1 ")
-    .replace(/\|([^|]+?)\|/g, " the absolute value of $1 ")
+    .replace(/\\left\|([^|]*?)\\right\|/g, ` ${t.absOf} $1 `)
+    .replace(/\\\|([^|]*?)\\\|/g, ` ${t.normOf} $1 `)
+    .replace(/\|([^|]+?)\|/g, ` ${t.absOf} $1 `)
     // One-sided limits: x \to x_0^+ is "x tends to x nought from the right"
-    .replace(/(\\to\s*[^\s,}]+?)\^(?:\{\+\}|\+)/g, "$1 from the right ")
-    .replace(/(\\to\s*[^\s,}]+?)\^(?:\{-\}|-(?![0-9A-Za-z\\{]))/g, "$1 from the left ")
-    .replace(/\^(?:\{\+\}|\+)/g, " plus ")
-    .replace(/\^(?:\{-\}|-(?![0-9A-Za-z{])(?!\\(?!(?:right|bigr|Bigr|biggr)(?![A-Za-z]))))/g, " minus ")
-    .replace(/_(?:\{\*\}|\*)/g, " star ")
-    .replace(/_\{\*/g, " star _{")
-    .replace(/_(?:\{\+\}|\+)/g, " plus ")
-    .replace(/_(?:\{-\}|-)/g, " minus ")
-    .replace(/\\(?:d|t)?frac\s*(\w)\s*\\([A-Za-z]+)/g, " $1 over \\$2 ")
+    .replace(/(\\to\s*[^\s,}]+?)\^(?:\{\+\}|\+)/g, `$1 ${t.fromRight} `)
+    .replace(/(\\to\s*[^\s,}]+?)\^(?:\{-\}|-(?![0-9A-Za-z\\{]))/g, `$1 ${t.fromLeft} `)
+    .replace(/\^(?:\{\+\}|\+)/g, ` ${t.plus} `)
+    .replace(/\^(?:\{-\}|-(?![0-9A-Za-z{])(?!\\(?!(?:right|bigr|Bigr|biggr)(?![A-Za-z]))))/g, ` ${t.minus} `)
+    .replace(/_(?:\{\*\}|\*)/g, ` ${t.star} `)
+    .replace(/_\{\*/g, ` ${t.star} _{`)
+    .replace(/_(?:\{\+\}|\+)/g, ` ${t.plus} `)
+    .replace(/_(?:\{-\}|-)/g, ` ${t.minus} `)
+    .replace(/\\(?:d|t)?frac\s*(\w)\s*\\([A-Za-z]+)/g, ` $1 ${t.over} \\$2 `)
     // A single bar left over is "given", as in P(N | M)
-    .replace(/\\,?\|\\,?/g, " given ")
+    .replace(/\\,?\|\\,?/g, ` ${t.given} `)
     // Double factorials first (5!!, (2l+1)!!), then single ones; after a spoken group the bracket is already ", ".
-    .replace(/(\d+|[A-Za-z]|\))\s*!!/g, "$1 double factorial ")
-    .replace(/,\s*!!/g, ", double factorial ")
-    .replace(/(\d+|[A-Za-z])!/g, " $1 factorial ")
-    .replace(/\)\s*!/g, " ) factorial ")
-    .replace(/,\s*!/g, ", factorial ")
-    .replace(/(\\grpClose(?:All)?\s*)!/g, "$1 factorial ")
-    .replace(/\\mathbb\{R\}/g, " the real numbers ")
-    .replace(/\\mathbb\{C\}/g, " the complex numbers ")
-    .replace(/\\mathbb\{([A-Za-z])\}/g, " blackboard $1 ")
-    .replace(/\\mathcal\{([A-Za-z])\}/g, " script $1 ")
+    .replace(/(\d+|[A-Za-z]|\))\s*!!/g, `$1 ${t.doubleFactorial} `)
+    .replace(/,\s*!!/g, `, ${t.doubleFactorial} `)
+    .replace(/(\d+|[A-Za-z])!/g, ` $1 ${t.factorial} `)
+    .replace(/\)\s*!/g, ` ) ${t.factorial} `)
+    .replace(/,\s*!/g, `, ${t.factorial} `)
+    .replace(/(\\grpClose(?:All)?\s*)!/g, `$1 ${t.factorial} `)
+    .replace(/\\mathbb\{R\}/g, ` ${t.reals} `)
+    .replace(/\\mathbb\{C\}/g, ` ${t.complexes} `)
+    .replace(/\\mathbb\{([A-Za-z])\}/g, ` ${t.blackboard} $1 `)
+    .replace(/\\mathcal\{([A-Za-z])\}/g, ` ${t.scriptLetter} $1 `)
     // The same without braces: \mathbb R, \mathcal E
-    .replace(/\\mathbb\s*R(?![A-Za-z])/g, " the real numbers ")
-    .replace(/\\mathbb\s*C(?![A-Za-z])/g, " the complex numbers ")
-    .replace(/\\mathbb\s*([A-Za-z])(?![A-Za-z])/g, " blackboard $1 ")
-    .replace(/\\mathcal\s*([A-Za-z])(?![A-Za-z])/g, " script $1 ")
-    .replace(/\\sqrt\s*\\([A-Za-z]+)/g, " the square root of \\$1 ")
-    .replace(/\\(?:d|t)?frac\{([^{}]*)\}\s*(\w)/g, " $1 over $2 ")
-    .replace(/\\(?:d|t)?frac\s*(\w)\s*\{([^{}]*)\}/g, " $1 over $2 ")
-    .replace(/\\(?:d|t)?frac\s*(\w)\s*(\w)/g, (m, a: string, b: string) => (a === "1" && b === "2" ? m : ` ${a} over ${b} `))
+    .replace(/\\mathbb\s*R(?![A-Za-z])/g, ` ${t.reals} `)
+    .replace(/\\mathbb\s*C(?![A-Za-z])/g, ` ${t.complexes} `)
+    .replace(/\\mathbb\s*([A-Za-z])(?![A-Za-z])/g, ` ${t.blackboard} $1 `)
+    .replace(/\\mathcal\s*([A-Za-z])(?![A-Za-z])/g, ` ${t.scriptLetter} $1 `)
+    .replace(/\\sqrt\s*\\([A-Za-z]+)/g, ` ${t.sqrtOf} \\$1 `)
+    .replace(/\\(?:d|t)?frac\{([^{}]*)\}\s*(\w)/g, ` $1 ${t.over} $2 `)
+    .replace(/\\(?:d|t)?frac\s*(\w)\s*\{([^{}]*)\}/g, ` $1 ${t.over} $2 `)
+    .replace(/\\(?:d|t)?frac\s*(\w)\s*(\w)/g, (m, a: string, b: string) => (a === "1" && b === "2" ? m : ` ${a} ${t.over} ${b} `))
     .replace(/\\left\[|\\right\]|\[|\]/g, (b) => (b.includes("[") ? " ( " : " ) "))
-    .replace(/\\right\|_\{([^{}]*)\}/g, " evaluated at $1 ")
+    .replace(/\\right\|_\{([^{}]*)\}/g, ` ${t.evaluatedAt} $1 `)
     .replace(/\\(?:left|right)[.|]/g, " ")
     // Integrals and sums with limits
     .replace(
       /\\(int|sum|prod)\s*(?:\\limits)?_(\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)\s*\^(\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)/g,
       (_, op: string, lo: string, hi: string) =>
-        ` the ${op === "int" ? "integral" : op === "prod" ? "product" : "sum"} from ${lo.replace(/^\{|\}$/g, "")} to ${hi.replace(/^\{|\}$/g, "")} of `
+        ` ${op === "int" ? t.intOp : op === "prod" ? t.prodOp : t.sumOp} ${t.from} ${lo.replace(/^\{|\}$/g, "")} ${t.to} ${hi.replace(/^\{|\}$/g, "")} ${t.of} `
     )
     // Only one limit: \int^r is "the integral up to r of", \int_V "the integral over V of"
-    .replace(/\\int\s*\^(\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)/g, (_, hi: string) => ` the integral up to ${hi.replace(/^\{|\}$/g, "")} of `)
+    .replace(/\\int\s*\^(\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)/g, (_, hi: string) => ` ${t.intOp} ${t.upTo} ${hi.replace(/^\{|\}$/g, "")} ${t.of} `)
     .replace(/\\(int|sum|prod)\s*_(\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)(?!\s*\^)/g, (_, op: string, lo: string) =>
-      ` the ${op === "int" ? "integral" : op === "prod" ? "product" : "sum"} over ${lo.replace(/^\{|\}$/g, "")} of `
+      ` ${op === "int" ? t.intOp : op === "prod" ? t.prodOp : t.sumOp} ${t.overRegion} ${lo.replace(/^\{|\}$/g, "")} ${t.of} `
     )
-    .replace(/\\(sinh|cosh|tanh|sin|cos|tan)\s*\^\{-1\}/g, " inverse \\$1 ")
+    .replace(/\\(sinh|cosh|tanh|sin|cos|tan)\s*\^\{-1\}/g, ` ${t.inverse} \\$1 `)
     // Degrees before the general superscript rule, or 45° is read "45 superscript degrees"
-    .replace(/\^\{\\circ\}|\^\\circ/g, " degrees ")
+    .replace(/\^\{\\circ\}|\^\\circ/g, ` ${t.degrees} `)
     // Between vectors (or after nabla) · is the dot product and × the cross product
-    .replace(/(\\nabla|\\vec\s*\{?\\?[A-Za-z]+\}?)\s*\\cdot/g, "$1 dot ")
-    .replace(/\\cdot\s*(?=\\vec|\\nabla)/g, " dot ")
-    .replace(/(\\nabla|\\vec\s*\{?\\?[A-Za-z]+\}?)\s*\\times(?!\s*\d)/g, "$1 cross ")
-    .replace(/\^\*/g, " star ")
+    .replace(/(\\nabla|\\vec\s*\{?\\?[A-Za-z]+\}?)\s*\\cdot/g, `$1 ${t.dotProduct} `)
+    .replace(/\\cdot\s*(?=\\vec|\\nabla)/g, ` ${t.dotProduct} `)
+    .replace(/(\\nabla|\\vec\s*\{?\\?[A-Za-z]+\}?)\s*\\times(?!\s*\d)/g, `$1 ${t.cross} `)
+    .replace(/\^\*/g, ` ${t.star} `)
     .replace(/\^\\(pm|mp)/g, " \\$1 ")
-    .replace(/\^\\([A-Za-z]+)/g, " superscript \\$1 ")
-    .replace(/'/g, " prime ")
+    .replace(/\^\\([A-Za-z]+)/g, ` ${t.superscript} \\$1 `)
+    .replace(/'/g, ` ${t.prime} `)
     .replace(SILENT, " ")
     .replace(/\\rangle(?![A-Za-z])/g, " ")
     // Subscripts that are words or symbols: n_\text{eq}, M_\odot
-    .replace(/_\\(?:text|mathrm)\{([^{}]*)\}/g, " sub $1 ")
-    .replace(/_\\([A-Za-z]+)/g, " sub \\$1")
+    .replace(/_\\(?:text|mathrm)\{([^{}]*)\}/g, ` ${t.sub} $1 `)
+    .replace(/_\\([A-Za-z]+)/g, ` ${t.sub} \\$1`)
     .replace(/\\[,;:! ]/g, " ")
-    .replace(/\\(?:d|t)?frac\s*1\s*2(?![0-9])/g, " one half ")
-    .replace(/\\(?:d|t)?frac\s*(\d)\s*(\d)/g, " $1 over $2 ")
-    .replace(/\\lim_\{([^{}]*)\}/g, " the limit as $1 of ")
-    .replace(/\\vec\s*([A-Za-z])/g, " vector $1 ")
-    .replace(/\\hat\s*(\\?[A-Za-z]+)/g, " $1 hat ")
+    .replace(/\\(?:d|t)?frac\s*1\s*2(?![0-9])/g, ` ${t.oneHalf} `)
+    .replace(/\\(?:d|t)?frac\s*(\d)\s*(\d)/g, ` $1 ${t.over} $2 `)
+    .replace(/\\lim_\{([^{}]*)\}/g, ` ${t.limitAs} $1 ${t.of} `)
+    .replace(/\\vec\s*([A-Za-z])/g, ` ${t.vector} $1 `)
+    .replace(/\\hat\s*(\\?[A-Za-z]+)/g, ` $1 ${t.hat} `)
     // (?![A-Za-z]): \dots and \ddots are commands of their own, not accents on "s".
-    .replace(/\\ddot(?![A-Za-z])\s*(\\?[A-Za-z]+)/g, " $1 double dot ")
-    .replace(/\\dot(?![A-Za-z])\s*(\\?[A-Za-z]+)/g, " $1 dot ")
-    .replace(/\\bar\s*(\\?[A-Za-z]+)/g, " $1 bar ")
-    .replace(/\\tilde\s*(\\?[A-Za-z]+)/g, " $1 tilde ");
+    .replace(/\\ddot(?![A-Za-z])\s*(\\?[A-Za-z]+)/g, ` $1 ${t.doubleDot} `)
+    .replace(/\\dot(?![A-Za-z])\s*(\\?[A-Za-z]+)/g, ` $1 ${t.dot} `)
+    .replace(/\\bar\s*(\\?[A-Za-z]+)/g, ` $1 ${t.bar} `)
+    .replace(/\\tilde\s*(\\?[A-Za-z]+)/g, ` $1 ${t.tilde} `);
   // Repeat structural rewrites until stable so nested groups work.
   for (let i = 0; i < 6; i++) {
     const before = s;
     s = s
-      .replace(/\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}/g, " $1 over $2 ")
-      .replace(/\\sqrt\{([^{}]*)\}/g, " the square root of $1 ")
-      .replace(/\\sqrt\s*(\w)/g, " the square root of $1 ")
-      .replace(/\\vec\{([^{}]*)\}/g, " vector $1 ")
-      .replace(/\\hat\{([^{}]*)\}/g, " $1 hat ")
-      .replace(/\\ddot\{([^{}]*)\}/g, " $1 double dot ")
-      .replace(/\\dot\{([^{}]*)\}/g, " $1 dot ")
-      .replace(/\\tilde\{([^{}]*)\}/g, " $1 tilde ")
-      .replace(/\\bar\{([^{}]*)\}|\\overline\{([^{}]*)\}/g, " $1$2 bar ")
+      .replace(/\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}/g, ` $1 ${t.over} $2 `)
+      .replace(/\\sqrt\{([^{}]*)\}/g, ` ${t.sqrtOf} $1 `)
+      .replace(/\\sqrt\s*(\w)/g, ` ${t.sqrtOf} $1 `)
+      .replace(/\\vec\{([^{}]*)\}/g, ` ${t.vector} $1 `)
+      .replace(/\\hat\{([^{}]*)\}/g, ` $1 ${t.hat} `)
+      .replace(/\\ddot\{([^{}]*)\}/g, ` $1 ${t.doubleDot} `)
+      .replace(/\\dot\{([^{}]*)\}/g, ` $1 ${t.dot} `)
+      .replace(/\\tilde\{([^{}]*)\}/g, ` $1 ${t.tilde} `)
+      .replace(/\\bar\{([^{}]*)\}|\\overline\{([^{}]*)\}/g, ` $1$2 ${t.bar} `)
       .replace(/\\(?:text|mathrm|mathbf|mathit|operatorname)\{([^{}]*)\}/g, " $1 ")
-      .replace(/\^\{2\}|\^2(?![0-9])/g, " squared ")
-      .replace(/\^\{3\}|\^3(?![0-9])/g, " cubed ")
-      .replace(/\^\{\\circ\}|\^\\circ/g, " degrees ")
-      .replace(/\^\{([^{}]*)\}/g, " to the power $1 ")
-      .replace(/\^(\w)/g, " to the power $1 ")
-      .replace(/_\{([^{}]*)\}/g, " sub $1 ")
-      .replace(/_(\w)/g, " sub $1 ");
+      .replace(/\^\{2\}|\^2(?![0-9])/g, ` ${t.squared} `)
+      .replace(/\^\{3\}|\^3(?![0-9])/g, ` ${t.cubed} `)
+      .replace(/\^\{\\circ\}|\^\\circ/g, ` ${t.degrees} `)
+      .replace(/\^\{([^{}]*)\}/g, ` ${t.toPower} $1 `)
+      .replace(/\^(\w)/g, ` ${t.toPower} $1 `)
+      .replace(/_\{([^{}]*)\}/g, ` ${t.sub} $1 `)
+      .replace(/_(\w)/g, ` ${t.sub} $1 `);
     // A brace pair left that groups nothing (a base such as {v^\theta} once its scripts are read): drop the braces,
     // so the fraction or root around it can be read on the next round. Only when nothing else changed this round,
     // and never right after a command, ^ or _, or another group (those braces are arguments).
@@ -876,21 +968,21 @@ export function texToSpeech(tex: string, options: SpeechOptions | ((command: str
   }
   s = s
     .replace(/\\([A-Za-z]+)/g, (_, name: string) => {
-      if (name in MARKS) return MARKS[name];
+      if (name in W.marks) return W.marks[name];
       // A symbol name from the registry (nameSymbols): \sayqbc → names[12]
       if (name.startsWith("sayq") || name.startsWith("sayu")) return ` ${names[+name.slice(4).replace(/[a-j]/g, (c) => String(c.charCodeAt(0) - 97))] ?? ""} `;
-      const said = SPOKEN[name] ?? EXTRA[name];
+      const said = Object.hasOwn(SPOKEN, name) ? W.name(SPOKEN[name]) : W.extra[name];
       if (said === undefined) unknown?.(name);
       return ` ${said ?? ""} `;
     })
-    .replace(/\//g, " over ")
+    .replace(/\//g, ` ${t.over} `)
     // A minus written without spaces, 3k-1 or 2-n
-    .replace(/([0-9A-Za-z)])\s*-\s*(?=[0-9A-Za-z(])/g, "$1 minus ")
-    .replace(/=/g, " equals ")
-    .replace(/\+/g, " plus ")
-    .replace(/(\s)-|^-/g, "$1 minus ")
-    .replace(/</g, " less than ")
-    .replace(/>/g, " greater than ")
+    .replace(/([0-9A-Za-z)])\s*-\s*(?=[0-9A-Za-z(])/g, `$1 ${t.minus} `)
+    .replace(/=/g, ` ${t.equals} `)
+    .replace(/\+/g, ` ${t.plus} `)
+    .replace(/(\s)-|^-/g, `$1 ${t.minus} `)
+    .replace(/</g, ` ${t.lessThan} `)
+    .replace(/>/g, ` ${t.greaterThan} `)
     .replace(/[{}\\&]/g, " ")
     .replace(/\s+/g, " ")
     // Tidy the pauses the grouping marks leave: ", ," and a pause before "," ";" or the end.
@@ -900,6 +992,8 @@ export function texToSpeech(tex: string, options: SpeechOptions | ((command: str
     .replace(/[,\s]+$/, "")
     .replace(/‐/g, "-")
     .trim();
+  // Dutch: 2.725 is "2,725" ("twee komma zeven twee vijf"); only a point between digits.
+  if (W.decimalComma) s = s.replace(/(\d)\.(?=\d)/g, "$1,");
   // For the engine: every lone letter that engines misread is spelled as it sounds (SPELLED), the same in every
   // place, so a symbol never changes its sound within a formula or a page. a and A are "eigh" (as in "weigh"): a bare
   // "a" is read as the article, "ay" as "eye" and "A" mid-sentence as the article ("to A less"); H is "aitch", so
@@ -908,7 +1002,7 @@ export function texToSpeech(tex: string, options: SpeechOptions | ((command: str
   if (opts.engine)
     s = s
       .replace(new RegExp(`(^|[^A-Za-z'${KEEP}-])([A-Za-z])(?![A-Za-z'-])`, "g"), (m, before: string, letter: string) =>
-        Object.hasOwn(SPELLED, letter) ? before + SPELLED[letter] : m
+        Object.hasOwn(W.spelled, letter) ? before + W.spelled[letter] : m
       )
       .replaceAll(KEEP, opts.keepMarks ? KEEP : "");
   return s;
@@ -918,17 +1012,18 @@ export function texToSpeech(tex: string, options: SpeechOptions | ((command: str
  * Formula words for the engine: part of an "In words" line ("H equals a dot over a") with its lone letters spelled
  * as texToSpeech({ engine: true }) spells them ("aitch equals eigh dot over eigh"). For a selection inside that line.
  */
-export function spellLetters(words: string): string {
+export function spellLetters(words: string, lang?: SpeechLang): string {
+  const spelled = speechWords(lang).spelled;
   return words.replace(/(^|[^A-Za-z'-])([A-Za-z])(?![A-Za-z'-])/g, (m, before: string, letter: string) =>
-    Object.hasOwn(SPELLED, letter) ? before + SPELLED[letter] : m
+    Object.hasOwn(spelled, letter) ? before + spelled[letter] : m
   );
 }
 
 /** content:check: does the engine text still read a symbol as a unit ("1 m" after "m sub 1")? */
-export function symbolReadAsUnit(tex: string, capitals: Iterable<string> = [], spoken?: Record<string, string>): string | null {
+export function symbolReadAsUnit(tex: string, capitals: Iterable<string> = [], spoken?: Record<string, string>, lang?: SpeechLang): string | null {
   // A letter from \text{} (a unit the converter cannot write out, such as W/(m K)) is meant as a unit: only symbol
   // letters count, so the marks stay on the text letters here.
-  const out = texToSpeech(tex, { capitals, engine: true, spoken, keepMarks: true });
+  const out = texToSpeech(tex, { capitals, engine: true, spoken, keepMarks: true, lang });
   const m = UNIT_AFTER_NUMBER.exec(out);
   return m ? m[0].trim() : null;
 }

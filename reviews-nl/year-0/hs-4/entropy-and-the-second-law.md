@@ -1,0 +1,34 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-4/entropy-and-the-second-law.mdx / content-nl/year-0/hs-4/entropy-and-the-second-law.mdx.
+
+Review of 2026-11-30 (language and meaning; formulas, components and numbers were checked by script). Checked with care: de tweede hoofdwet (Clausius and Kelvin forms), de entropie, de macrotoestand en microtoestand, het geïsoleerde systeem, ΔS = Q/T with its two conditions, het reservoir, de werkstof, de kringloop, het rendement and "het rendement van Carnot", de koelkast and de warmtepomp, the cosmology Callout (attribution and date kept), all quiz choices and explanations, the flashcards, the plot label and caption, and leadsTo ("de Carnotkringloop", "druk-volumediagram", "temperatuur-entropiediagram").
+
+Term questions:
+- heat engine "de warmtemotor" (page) or "de warmtemachine" (TERMEN.md): "warmtemachine" is better (the usual Dutch physics term; "motor" makes a pupil think of a car or electric motor). Change throughout this page (title of a section, summary, quiz 3, flashcards, plot caption) and in lesson 4.8.
+- "omkeerbaar/onomkeerbaar" (page) or "reversibel/irreversibel" (TERMEN.md): for a VWO pupil "omkeerbaar/onomkeerbaar" is clearly better; "reversibel/irreversibel" is university register. I recommend TERMEN.md note "omkeerbaar/onomkeerbaar" for the High School and keep "reversibel/irreversibel" as the university term.
+- Carnot limit "het rendement van Carnot" (page) and Carnot cycle "de Carnotkringloop" (leadsTo): both are good and do not clash, since they are different things. "Het rendement van Carnot" (also "het Carnotrendement") is the usual Dutch school name for $1 - T_c/T_h$; "de Carnotkringloop" follows decision 1 (one word, a cycle is not a law). TERMEN.md should add "Carnot limit / Carnot efficiency: het rendement van Carnot".
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Koelkasten en warmtepompen, "Beide verplaatsen warmte van koud naar heet, wat de tweede hoofdwet **vanzelf** verbiedt." | error | "vanzelf" now attaches to "verbiedt" ("which the second law automatically forbids"). The English means the second law forbids heat going from cold to hot *by itself*; the point of the sentence (work makes it allowed) is lost. | "Beide verplaatsen warmte van koud naar heet, en dat verbiedt de tweede hoofdwet als het **vanzelf** gebeurt." |
+| 2 | Whole page (summary, quiz 3, flashcards 5 and 6, "Warmtemotoren", caption, Samenvatting) | minor | Term "warmtemotor": TERMEN.md has "de warmtemachine" (see above). | "de warmtemachine", plural "warmtemachines"; heading "Warmtemachines" |
+| 3 | Processen die maar één kant op gaan, "twee voorwerpen met dezelfde temperatuur die uit elkaar drijven tot een heet en een koud voorwerp" | minor | "uit elkaar drijven" means floating apart in space; the English means the temperatures drift apart. | "twee voorwerpen met dezelfde temperatuur waarvan er vanzelf een heet en een koud wordt" |
+| 4 | Same section, "Ze sorteren zichzelf nooit terug"; Probeer het zelf, "sorteren de twee soorten zich ooit terug in hun eigen helft?" | minor | Calque of "sort themselves back". | "Ze scheiden zich nooit meer vanzelf"; "gaan de twee soorten ooit weer elk in hun eigen helft zitten?" |
+| 5 | Same section, "zou energie prima behouden, en toch wordt het nooit gezien" | minor | Calque. | "zou prima kloppen met de wet van behoud van energie, en toch wordt het nooit waargenomen" |
+| 6 | Rangschikkingen tellen, "Voor hen is "alle in één helft" …" | minor | "hen" for molecules (Block 4 rule: not for particles); "alle in één helft" is not Dutch. | "Voor zoveel moleculen is "allemaal in één helft" zo onwaarschijnlijk …" |
+| 7 | Entropie en warmte, "meer energie kan op meer manieren over hen worden verdeeld" | minor | Same rule: no "hen" for particles. | "over de deeltjes worden verdeeld" |
+| 8 | Entropie en warmte, "een **reservoir** (reservoir) genoemd" | minor | Bracket repeats an identical word. | "(een **reservoir** genoemd)" |
+| 9 | Flashcard 2, "het aantal manieren $\Omega$ waarop de deeltjes gerangschikt kunnen zijn die er van buiten hetzelfde uitzien" | minor | "die" seems to refer to the particles, not the arrangements. | "het aantal manieren $\Omega$ om de deeltjes te rangschikken zonder dat het er van buiten anders uitziet" |
+| 10 | Entropie, "Elk molecuul heeft nu twee keer zoveel plaatsen om te zijn" | minor | Calque. | "twee keer zoveel plaatsen waar het kan zijn" |
+| 11 | Entropie, "De logaritme zorgt er ook voor dat entropie optelt" | minor | Entropy does not "add up" by itself; the meaning is that entropies of systems add. | "De logaritme zorgt er ook voor dat je de entropieën van twee systemen kunt optellen" |
+| 12 | Entropie en warmte, "dus dezelfde extra joule opent veel nieuwe rangschikkingen" | minor | Calque of "opens up". | "maakt veel nieuwe rangschikkingen mogelijk" |
+| 13 | De tweede hoofdwet in woorden, "omdat een motor er arbeid (work) voor verricht" | minor | The bracket comes at the second use; "arbeid" already appears in the Callout just above. | Move "(work)" to the Callout: "Als er geen arbeid (work) wordt verricht, …" |
+| 14 | Warmtemotoren, "zodat die elke kringloop eindigt in dezelfde toestand als waarin hij begon" | minor | Mixed pronouns for "de werkstof" in one clause. | "zodat die elke kringloop eindigt in dezelfde toestand als waarin die begon" |
+| 15 | Koelkast worked example, "Wat is de minste arbeid …", step title "(b) De minste arbeid"; step "In de praktijk", "heeft een aantal keer dit minimum nodig" | minor | "de minimale arbeid" is the usual phrase; "een aantal keer dit minimum" is a calque of "several times". | "Wat is de minimale arbeid …"; "(b) De minimale arbeid"; "heeft een veelvoud van dit minimum nodig" |
+| 16 | Een elektriciteitscentrale, "en haar koelwater is ongeveer 300 K" | minor | Water "is" no temperature in Dutch; it has one. | "en haar koelwater heeft een temperatuur van ongeveer $300\ \text{K}$" |
+| 17 | Summary (frontmatter), "in termen van entropie" | minor | Calque of "in terms of". | "uitgedrukt in entropie, …" |
+
+Overall: a careful, complete translation with correct thermodynamics: both forms of the second law, the conditions on ΔS = Q/T, the entropy book-keeping of the engine, the Carnot limit and the fridge are all rendered right, and the quiz keeps its right and wrong choices. One sentence changes meaning (finding 1, "vanzelf verbiedt"); the rest are the term "warmtemotor" and a set of calques and pronoun slips.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (entropy: "en dat verbiedt de tweede hoofdwet als het vanzelf gebeurt"), plus decision 27 ("de warmtemachine" everywhere). Not applied: an explanation of the radiator wordplay (orchestrator: faithful translation, no addition). Status set to reviewed.

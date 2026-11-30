@@ -49,6 +49,9 @@ export function guessGender(v: SpeechSynthesisVoice): Gender {
   return "unknown";
 }
 
+/** Regional variants preferred when none matches the page exactly: American or British English; Dutch from the Netherlands before Belgian Dutch. */
+const PREFERRED: Record<string, string[]> = { en: ["en-us", "en-gb"], nl: ["nl-nl"] };
+
 /** Higher is better: natural/neural voices first, then the user's regional variant, then local voices. */
 function quality(v: SpeechSynthesisVoice, lang: string): number {
   const n = v.name.toLowerCase();
@@ -56,7 +59,7 @@ function quality(v: SpeechSynthesisVoice, lang: string): number {
   if (/natural|neural|premium|enhanced|siri/.test(n)) q += 40;
   if (/google/.test(n)) q += 15;
   if (v.lang.toLowerCase() === lang.toLowerCase()) q += 20;
-  else if (v.lang.toLowerCase().startsWith("en-us") || v.lang.toLowerCase().startsWith("en-gb")) q += 10;
+  else if ((PREFERRED[lang.split("-")[0].toLowerCase()] ?? PREFERRED.en).some((p) => v.lang.toLowerCase().replace("_", "-").startsWith(p))) q += 10;
   if (v.default) q += 5;
   if (v.localService) q += 3; // works offline and starts faster
   // Novelty voices on Apple devices
@@ -92,7 +95,10 @@ export function chooseVoice(
 ): VoiceChoice {
   const list = languageVoices(voices, lang);
   if (exactURI) {
-    const v = voices.find((x) => x.voiceURI === exactURI);
+    // A voice the reader chose is kept only in its own language: on a Dutch page an English voice chosen earlier would
+    // read Dutch text with an English accent, so the best Dutch voice is used instead (the choice is kept for English).
+    const base = lang.split("-")[0].toLowerCase();
+    const v = voices.find((x) => x.voiceURI === exactURI && x.lang.toLowerCase().replace("_", "-").startsWith(base));
     if (v) return { voice: v, pitch: 1, genderMatched: true };
   }
   const want: Gender = style === "a" ? "female" : "male";
