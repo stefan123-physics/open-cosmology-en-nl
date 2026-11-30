@@ -17,3 +17,7 @@ Review of 2026-11-30 (language and meaning; formulas, components, answer-box val
 | 11 | Terms without English at first use: "Plaatsen worden gemeten" (position), "Koorde van begin tot eind" (secant), "abc-formule" (quadratic formula) | minor | STIJL §2. | "Plaatsen (positions) worden gemeten ..."; "Koorde (secant) van begin tot eind"; "abc-formule (quadratic formula)" |
 
 Every statement still asks exactly what its answer box checks: speed and velocity are kept apart with "baansnelheid" and "snelheid" in Problems 2, 3 and 7(c), the signs and directions (towards the wall, up the slope, north) are the same as in English, and hints and solutions say the same as the English ones. The "How to answer" text is complete and the typing example in 11(b) is in Dutch notation. The findings are small: one misleading title (Problem 8), the body capitals, and a few missing English terms.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (two in a different way: no sentence added for "bereik (range)", which the English page does not have; "op aarde" kept lower case in everyday phrases). Celestial bodies capitalised as bodies (STIJL.md §5a) here and in the other Block 1 pages. Status set to reviewed.

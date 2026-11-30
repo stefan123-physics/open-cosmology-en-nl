@@ -2511,3 +2511,41 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
+| position | de plaats | High School pilot | hs-1 |
+| distance | de afstand / de afgelegde afstand | High School pilot | hs-1 |
+| origin | de oorsprong | High School pilot | hs-1 |
+| reference point | het referentiepunt | High School pilot | hs-1 |
+| frame of reference | het referentiestelsel | High School pilot | hs-1 |
+| slope | de helling | High School pilot | hs-1 |
+| position-time graph | de plaats-tijdgrafiek | High School pilot | hs-1 |
+| distance-time graph | de afstand-tijdgrafiek | High School pilot | hs-1 |
+| uniform motion | de eenparige beweging | High School pilot | hs-1 |
+| speedometer | de snelheidsmeter | High School pilot | hs-1 |
+| average velocity | de gemiddelde snelheid | High School pilot | hs-1 |
+| average speed | de gemiddelde baansnelheid | High School pilot | hs-1 |
+| instantaneous velocity | de momentane snelheid | High School pilot | hs-1 |
+| instantaneous speed | de momentane baansnelheid | High School pilot | hs-1 |
+| quadrant | het kwadrant | High School pilot | hs-1 |
+| resultant | de resultante | High School pilot | hs-1 |
+| as the crow flies | hemelsbreed | High School pilot | hs-1 |
+| Pythagoras | de stelling van Pythagoras | High School pilot | hs-1 |
+| Callout "Towards cosmology" | "Op weg naar de kosmologie" | High School pilot | hs-1 |
+| secant | de koorde | High School pilot | hs-1 |
+| velocity-time graph | de snelheid-tijdgrafiek | High School pilot | hs-1 |
+| acceleration-time graph | de versnelling-tijdgrafiek | High School pilot | hs-1 |
+| instantaneous acceleration | de momentane versnelling | High School pilot | hs-1 |
+| average acceleration | de gemiddelde versnelling | High School pilot | hs-1 |
+| deceleration | de vertraging | High School pilot | hs-1 |
+| uniformly accelerated motion | de eenparig versnelde beweging | High School pilot | hs-1 |
+| initial / final velocity | de beginsnelheid / de eindsnelheid | High School pilot | hs-1 |
+| equations of motion | de bewegingsvergelijkingen | High School pilot | hs-1 |
+| quadratic formula | de abc-formule | High School pilot | hs-1 |
+| braking distance | de remweg | High School pilot | hs-1 |
+| reaction distance | de reactieafstand | High School pilot | hs-1 |
+| stopping distance | de stopafstand | High School pilot | hs-1 |
+| reaction time | de reactietijd | High School pilot | hs-1 |
+| acceleration of free fall | de valversnelling | High School pilot | hs-1 |
+| rise over run | het verticale verschil gedeeld door het horizontale verschil | High School pilot | hs-1 |
+| hypotenuse | de schuine zijde | High School pilot | hs-1 |
+| lecture notes | collegeaantekeningen | High School pilot | hs-1 |
+| Galileo | Galilei. In formulas, stand-alone English words in \text{} are translated (STIJL §3) | High School pilot | hs-1 |

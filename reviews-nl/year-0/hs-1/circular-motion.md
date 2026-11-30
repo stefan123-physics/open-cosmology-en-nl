@@ -18,3 +18,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 12 | Steady speed: "versnelling (acceleration)", "middelpunt" first used in the first VectorDiagram caption but bracketed "(centre)" only in "Richting" | minor | English term in brackets belongs at the first use on the page (STIJL §2). | Put "(centre)" at the first "middelpunt" in the prose, or drop it from the later place |
 
 The translation is faithful: every sentence is there, the quiz choices keep their truth values, and the physics (velocity along the tangent, centripetal acceleration to the centre, "omlooptijd" for the period, "baansnelheid" for speed where it is contrasted with velocity) is right. The main fix is the capitalisation of the Aarde, Maan and Zon throughout; the rest is polish.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (two in a different way: no sentence added for "bereik (range)", which the English page does not have; "op aarde" kept lower case in everyday phrases). Celestial bodies capitalised as bodies (STIJL.md §5a) here and in the other Block 1 pages. Status set to reviewed.

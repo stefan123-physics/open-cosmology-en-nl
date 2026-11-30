@@ -18,3 +18,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 12 | Towards cosmology: "lagen te ver uit elkaar om licht tussen hen te laten reizen" | minor | Reads as "to let light travel"; the English says light could not have travelled between them in the time available. | "lagen te ver uit elkaar: in de beschikbare tijd kan licht niet van het ene naar het andere gebied zijn gereisd" |
 
 The translation keeps the meaning, the numbers (including "tienduizend miljard kilometer" and every "miljard") and the physics: the light-year is presented as a distance, the look-back time and its breakdown for distant galaxies are stated with the same care as in English, and the horizon caveat is intact. Unit words in the light-year formula are translated correctly. Apart from the capitalisation of the bodies, the findings are small matters of idiom.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (two in a different way: no sentence added for "bereik (range)", which the English page does not have; "op aarde" kept lower case in everyday phrases). Celestial bodies capitalised as bodies (STIJL.md §5a) here and in the other Block 1 pages. Status set to reviewed.
