@@ -1,5 +1,6 @@
 "use client";
 import { useLang } from "@/lib/i18n/use-lang";
+import { dictionary, fill } from "@/lib/i18n/dict";
 import type { Lang } from "@/lib/i18n/lang";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -49,7 +50,6 @@ function loadPagefind(lang: Lang): Promise<Pagefind> {
 }
 
 const TEXT_RESULTS = 8;
-const OFFLINE_NOTE = "Full-text search needs a connection, or save the site for offline use.";
 
 export function Search() {
   const [open, setOpen] = useState(false);
@@ -65,6 +65,8 @@ export function Search() {
 
   // The search follows the page's language (docs/DUTCH-PLAN.md §3.9): its titles, its text index, its addresses.
   const lang = useLang();
+  const t = dictionary(lang);
+  const OFFLINE_NOTE = t["search.offline"];
   const [docsLang, setDocsLang] = useState<Lang | null>(null);
   const [textLang, setTextLang] = useState<Lang | null>(null);
 
@@ -166,7 +168,7 @@ export function Search() {
       : [];
   const titles: Item[] =
     docs && query
-      ? titleHits(docs.filter((d) => d.kind !== "term"), query).map((d) => ({ key: `title:${d.href}`, group: "title", href: d.href, title: d.title, meta: d.kind === "course" ? "Course" : d.meta, role: d.role }))
+      ? titleHits(docs.filter((d) => d.kind !== "term"), query).map((d) => ({ key: `title:${d.href}`, group: "title", href: d.href, title: d.title, meta: d.kind === "course" ? t["search.course"] : d.meta, role: d.role }))
       : [];
   const titleHrefs = new Set(titles.map((t) => t.href));
   // A glossary word already shown as a Definition row is not repeated among the text results.
@@ -213,7 +215,7 @@ export function Search() {
     >
       <span className="sh-meta">
         {h.meta}
-        {h.role === "cosmology" && <span className="sh-tag">Cosmology</span>}
+        {h.role === "cosmology" && <span className="sh-tag">{t["search.cosmology"]}</span>}
       </span>
       <span className="sh-title">
         {h.title}
@@ -227,12 +229,12 @@ export function Search() {
   const searchingText = query && textState === "ready" && (!text || text.q !== query);
   return (
     <>
-      <button className="search-btn" onClick={show} aria-label="Search the site" title={`Search (${mac ? "⌘" : "Ctrl"}+K or /)`}>
+      <button className="search-btn" onClick={show} aria-label={t["search.label"]} title={fill(t["search.title"], { keys: mac ? "⌘" : "Ctrl" })}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
         </svg>
-        <span className="hide-sm">Search</span>
+        <span className="hide-sm">{t["search.button"]}</span>
         <kbd className="hide-sm">{mac ? "⌘K" : "Ctrl K"}</kbd>
       </button>
 
@@ -240,7 +242,7 @@ export function Search() {
       {open &&
         createPortal(
           <div className="search-overlay" onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)} data-noread>
-            <div className="search-panel" role="dialog" aria-modal="true" aria-label="Search the site">
+            <div className="search-panel" role="dialog" aria-modal="true" aria-label={t["search.label"]}>
               <div className="search-field">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="7" />
@@ -250,8 +252,8 @@ export function Search() {
                   ref={input}
                   type="search"
                   value={q}
-                  placeholder="Search lessons, topics, formulas…"
-                  aria-label="Search"
+                  placeholder={t["search.placeholder"]}
+                  aria-label={t["search.input"]}
                   aria-controls="search-results"
                   aria-activedescendant={items[sel] ? `hit-${sel}` : undefined}
                   onChange={(e) => setQ(e.target.value)}
@@ -266,29 +268,29 @@ export function Search() {
                     } else if (e.key === "Enter" && items[sel]) go(items[sel]);
                   }}
                 />
-                <button className="secondary small" onClick={() => setOpen(false)} aria-label="Close search">
+                <button className="secondary small" onClick={() => setOpen(false)} aria-label={t["search.close"]}>
                   Esc
                 </button>
               </div>
 
-              <div className="search-results" id="search-results" role="listbox" aria-label="Search results">
-                {error && <p className="search-empty">The search index could not be loaded.</p>}
-                {!error && !docs && <p className="search-empty">Loading…</p>}
+              <div className="search-results" id="search-results" role="listbox" aria-label={t["search.results"]}>
+                {error && <p className="search-empty">{t["search.error"]}</p>}
+                {!error && !docs && <p className="search-empty">{t["search.loading"]}</p>}
                 {docs && !query && (
                   <div className="search-empty">
-                    <p>Try “Hubble”, “associative”, “Jeans length” or “third law”.</p>
+                    <p>{t["search.try"]}</p>
                     <p className="muted small">
                       {textState === "unavailable"
-                        ? `Lesson titles only: ${OFFLINE_NOTE}`
-                        : `The text of all ${docs.filter((d) => d.kind === "page").length} lessons is searched, and the glossary`}{" "}
-                      · ↑↓ to move · Enter to open
+                        ? fill(t["search.titlesOnly"], { note: OFFLINE_NOTE })
+                        : fill(t["search.allText"], { n: docs.filter((d) => d.kind === "page").length })}{" "}
+                      {t["search.keys"]}
                     </p>
                   </div>
                 )}
                 {terms.length > 0 && (
                   <div role="group" aria-labelledby="sr-terms">
                     <p className="search-group" id="sr-terms">
-                      Definitions
+                      {t["search.definitions"]}
                     </p>
                     {terms.map((h, i) => row(h, i))}
                   </div>
@@ -296,7 +298,7 @@ export function Search() {
                 {titles.length > 0 && (
                   <div role="group" aria-labelledby="sr-titles">
                     <p className="search-group" id="sr-titles">
-                      Titles
+                      {t["search.titles"]}
                     </p>
                     {titles.map((h, i) => row(h, terms.length + i))}
                   </div>
@@ -304,14 +306,14 @@ export function Search() {
                 {textItems.length > 0 && (
                   <div role="group" aria-labelledby="sr-text">
                     <p className="search-group" id="sr-text">
-                      In the lessons
+                      {t["search.inLessons"]}
                     </p>
                     {textItems.map((h, i) => row(h, terms.length + titles.length + i))}
                   </div>
                 )}
                 {docs && query && textState === "unavailable" && <p className="search-note muted small">{OFFLINE_NOTE}</p>}
-                {docs && query && searchingText && !items.length && <p className="search-empty">Searching…</p>}
-                {docs && query && !searchingText && !items.length && <p className="search-empty">No results for “{q}”.</p>}
+                {docs && query && searchingText && !items.length && <p className="search-empty">{t["search.searching"]}</p>}
+                {docs && query && !searchingText && !items.length && <p className="search-empty">{fill(t["search.none"], { q })}</p>}
               </div>
               {/* Announces the number of results to screen readers as they change. */}
               <p className="sr-only" role="status" aria-live="polite">
