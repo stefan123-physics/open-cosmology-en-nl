@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Probeer het zelf, "Lees met de spanningsmeter de potentiaal af" | minor | First use of "spanningsmeter" on this page, no English bracket. | "Lees met de spanningsmeter (voltmeter) de potentiaal af" |
 
 A faithful and correct translation. The physics wording is right throughout: potentiaal, potentiaalverschil and spanning are used as the term list says, the signs (potential falls along the field, a negative charge "falls" against it) are kept, and the electronvolt passage and the proton/electron comparison read well. The findings are a few calques and missing first-use brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "ohmse geleider", "de stroomsterkte" for I = Q/t, and "de achttiende eeuw" in words as the English writes it. Status set to reviewed.

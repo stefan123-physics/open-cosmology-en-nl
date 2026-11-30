@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Probeer het zelf, "de weerstand $R$ van de weerstand" | minor | Quantity and component share the word; here it reads as a tautology. | "de waarde $R$ van de weerstand" |
 
 A correct translation with careful physics wording: stroomsterkte, technische stroomrichting, driftsnelheid, soortelijke weerstand ("ohm maal meter") and the meter connections are all right, and the large numbers are correct. The main point is the predicate "ohms"/"niet-ohms", which is better written as "ohmse geleider"/"niet-ohmse geleider"; the rest are an ambiguous relative clause, "Twee meters" and small calques.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "ohmse geleider", "de stroomsterkte" for I = Q/t, and "de achttiende eeuw" in words as the English writes it. Status set to reviewed.

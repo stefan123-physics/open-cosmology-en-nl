@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Samenvatting, last bullet, "voelen aanrakingen" | minor | "voelen" is odd for a sensor. | "registreren aanrakingen" |
 
 A correct translation that keeps every physics point: condensator, capaciteit, plaatcondensator and opladen/ontladen are used as the term list says, the dielectric explanation and the energy argument are faithful, and the quiz logic is unchanged. The findings are missing brackets for opladen/ontladen and schakelschema, and a handful of calques ("de duw", "gratis", "Omschrijven").
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "ohmse geleider", "de stroomsterkte" for I = Q/t, and "de achttiende eeuw" in words as the English writes it. Status set to reviewed.
