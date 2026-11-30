@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Worked example "Hoeveel vermogen een radio bereikt", "maar 40 miljoenste watt" | minor | Missing plural and "van een". | "maar 40 miljoensten van een watt" |
 
 The translation is complete and physically correct: E and B perpendicular to each other and to the direction of travel and in phase, c from μ₀ and ε₀, E = cB, the verschuivingsstroom and accelerating charges are all stated exactly as in English. The findings are only small points of idiom and grammar.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found); "de grijpregel van de rechterhand" kept for the owner to confirm. Status set to reviewed.

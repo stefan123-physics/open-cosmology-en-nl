@@ -20,3 +20,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Heading "Waarom hoogspanningslijnen hoge spanning gebruiken" (also the summary "Hoogspanningslijnen gebruiken hoge spanning omdat") | minor | Tautological in Dutch: a hoogspanningslijn uses high voltage by definition. | "Waarom elektriciteit onder hoge spanning wordt getransporteerd" / summary: "Elektriciteit wordt onder hoge spanning getransporteerd omdat een kleinere stroom veel minder verliest als warmte, $I^2R$." |
 
 A complete and accurate translation: flux, Faraday's law, Lenz's law and its energy argument, the generator and the transformer turns ratio are all physically correct, and the terms follow the Block 6 choices (inductiespanning, inductiestroom, wisselspanning, primaire/secundaire spoel). The findings are style and idiom, plus one late and one missing English bracket.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found); "de grijpregel van de rechterhand" kept for the owner to confirm. Status set to reviewed.

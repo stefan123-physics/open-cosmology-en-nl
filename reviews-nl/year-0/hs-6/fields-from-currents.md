@@ -18,3 +18,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | leadsTo 1, "opgeteld geeft die B = μ₀I/(2πa) ... en ze laat zien" | minor | "die" and "ze" both seem to refer to the law; in English "it" is the field added up. | "...opgebouwd met de wet van Biot en Savart; alles opgeteld geeft dat B = μ₀I/(2πa) voor een lange rechte draad en het veld op de as van een ring, en het laat zien waarom evenwijdige stromen elkaar aantrekken." |
 
 The translation is complete and the physics is right throughout: the grip rule, both loop rules, the solenoid field and the attraction/repulsion of parallel currents all say exactly what the English says. The findings are small matters of wording and one missing bracket, and none changes the meaning.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found); "de grijpregel van de rechterhand" kept for the owner to confirm. Status set to reviewed.
