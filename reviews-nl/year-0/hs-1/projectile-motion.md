@@ -24,3 +24,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 Checked and fine: quiz choices keep their right/wrong sense; "snelheid" for velocity and "baansnelheid" for speed (v₀ as "baansnelheid (speed)", the size of the velocity, the landing speed) follow decision 8; "bereik (range)", "vliegtijd (time of flight)", "abc-formule", "remweg", "eenheidscirkel", "goniometrie", "omloopbaan (orbit)" consistent with earlier lessons; `\text{(bij de lancering)}` translated, subscripts `top`, `max`, `flight` correctly left; plot point labels in Dutch notation ("0,5 s"); "kogelstoten" and "vrije trap met effect" are good Dutch choices.
 
 Overall: accurate, no meaning, physics or number errors. The main point is terminology: the title and headings should use "de worp" as decided for this batch, and "lanceer-" words should give way to "werp-" words so the page matches lesson 1.7. The rest are small grammar and wording fixes.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any marked error, plus the orchestrator's term choices ("de worp", "de werpsnelheid", "het relativiteitsprincipe van Galilei") and STIJL.md §5a. Status set to reviewed.

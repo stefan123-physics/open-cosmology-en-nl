@@ -19,3 +19,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 Checked and fine: every relative velocity uses "ten opzichte van"; signs and directions ("ten oosten van het noorden", "ten westen van het noorden", stroomopwaarts/stroomafwaarts) are right; quiz choices keep their right/wrong sense; "baansnelheid" appears exactly where the English contrasts speed with velocity (speedometer, adding speeds, ground speed); "referentiestelsel (frame of reference)", "terugslag", "zwemster", "bestuurster" fit the term list and STIJL; `v_{\text{sound}}` is a subscript label and correctly left; the Galileo book title is kept as a source title; numbers in Dutch notation ("14\,000" in maths, "7000" in prose as in English).
 
 Overall: an accurate, natural translation with no meaning, physics or number errors. The one systematic change is the term for Galilean relativity, which must follow the batch decision; the rest are small idiom fixes.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any marked error, plus the orchestrator's term choices ("de worp", "de werpsnelheid", "het relativiteitsprincipe van Galilei") and STIJL.md §5a. Status set to reviewed.

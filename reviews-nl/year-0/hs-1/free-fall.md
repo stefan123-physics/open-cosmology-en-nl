@@ -17,3 +17,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 Checked and fine: quiz choices keep their right/wrong sense; "snelheid" and "baansnelheid" follow decision 8 (table "Baansnelheid", symmetry "dezelfde baansnelheid", check "de baansnelheid is √554,5"); "valversnelling", "vrije val (free fall)", "luchtweerstand (air resistance)", "projectiel (projectile)", "abc-formule (quadratic formula)" and "Galilei" as in the term list; numbers in Dutch notation; `\text{Moon}` is a subscript label and correctly left; no em dashes or abbreviations.
 
 Overall: a faithful and readable translation. One real error: the dropped "in size" turns the falling ball's growing speed into a velocity that "gets bigger" while negative, which a pupil would read as slowing down. The rest are small style points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any marked error, plus the orchestrator's term choices ("de worp", "de werpsnelheid", "het relativiteitsprincipe van Galilei") and STIJL.md §5a. Status set to reviewed.
