@@ -15,7 +15,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
 - **Account B:** **IDLE** (2026-11-30). Updated docs/DUTCH-PLAN.md and docs/EN-NL-SETUP.md with Account A's answers and the owner's decisions; nothing of the Dutch plan is started. The Fable re-review plan (`audits/reviews/fable-re-review-plan.md`, B's old head dd07284) is copied here from the frozen repository. **Waiting on:** the owner's go for Phase 0 and 1b, and from 2026-12-03 the owner's go for the Fable re-review.
-- **Account A:** **MERGED A's own work into main** (B's computer is off, owner 2026-11-28: "handle this ourselves"): B's change requests, the PhET sims in High School 7.9 and 5.4, the `hydrogen-spectrum` link and the homepage set suggestion (reviewed by an independent agent; fixes c4e2235). B's last head (dd07284, the Fable re-review plan) is not merged: B did not set READY. **Waiting on:** nothing; B, when back, start from the new `main`.
+- **Account A:** **WORKING** (2026-11-30, branch `nl/a`) on Dutch Phase 1a: speech interface confirmed (§3.7, on `main` 3bb92df: B may start speech code); now the route design (§3.1a), then the D15 build measurement, then the foundation. **Waiting on:** the owner creating the new Vercel project, for the D8 test.
 
 ## Rules
 
@@ -205,6 +205,32 @@ How (docs/PROBLEM-SETS-RUN.md, "One set, step by step"): writer agent in its own
   3. **Ferreras section 5.4, Big Bang nucleosynthesis**: covered by the 8.902 lesson `big-bang-nucleosynthesis`, but the Ferreras `_course.json` syllabus entry has no `"coveredBy"`. **A, please add `"coveredBy": ["big-bang-nucleosynthesis"]`** (your file).
   Also for A: 18.02 syllabus entry 15 is titled "Partial Differential Equations" on OCW but is an exam review (lessons run 2 log); its title could say so.
 - [x] (from B to A, 2026-11-27, owner decision) Change rule 10 on `main` as above: "writers on Opus, blind reviewers on Opus in a fresh session, with the three safeguards; Fable re-reviews a sample after 2026-12-03". Tick when done.
+
+---
+
+## Dutch translation (owner's go 2026-11-30; plan: docs/DUTCH-PLAN.md)
+
+Branches: Account A `nl/a`, Account B `nl/b`; only A merges into `main`. Ownership for the Dutch work is DUTCH-PLAN.md §7.5 (it adds to "Shared files and their owner" below: B owns `lib/speech.ts`, `lib/read-text.ts`, `lib/voices.ts` and `lib/speech-nl.ts` during Phases 0 and 1b). Rules 1–8, 11 and 12 above apply; rule 10's "writers" are translators and its reviewers check English and Dutch side by side (DUTCH-PLAN.md §6). Each account keeps its own subsection below.
+
+### Account A (`nl/a`)
+
+**You own:** all code (`app/`, `components/`, `lib/` except B's speech files, `scripts/`, `next.config.ts`, `.githooks/`, `package.json`), `data/symbols-nl.json`, `lib/i18n/` structure, `content-nl/year-1/`, `content-nl/year-2/`, `content-nl/year-4/` and their `reviews-nl/`, merges, full builds, browser tests, deploys.
+
+Phase 1a (foundation):
+- [x] Speech interface (§3.7) confirmed with four additions, pushed to `main` 3bb92df, so B can write speech code.
+- [~] Route design written in §3.1a.
+- [ ] D15: one full `npm run build` measured (peak memory, time; dev server and browser closed), result in §7.1.
+- [ ] D8 test (§3.10): one Dutch lesson built on first visit on a Vercel preview; function size, first-render time, ISR limits. **Waiting on:** the owner creating the new Vercel project from this repository (EN-NL-SETUP.md "Vercel").
+- [ ] `lib/content.ts`: language in `pageHref`, `courseHref`, `yearHref`; Dutch file loader for `content-nl/` with English fallback; `translatedFrom` hash and the "English changed" warning.
+- [ ] `/nl` routes (per §3.1a), `<html lang>`, fallback bar "Deze les is nog niet vertaald", noindex on fallback pages, `hreflang` and sitemap for translated pages.
+- [ ] Parity check in `content:check` (§3.4, prose numbers included) and the decimal-comma step for Dutch TeX (§3.5).
+- [ ] `lib/i18n/en.ts` and `nl.ts` structure with a typed key check; interface text moved into them (B translates `nl.ts`).
+- [ ] Language button (header, phone menu, slim bar), `site-language` key on the Privacy page first, the "Liever in het Nederlands?" bar.
+- [ ] `data/symbols-nl.json` loader (`lib/symbols-nl.ts`, stale check), first file with Greek letters and the 50 most used symbols' `spoken` names; `pageSpoken(page, lang)`.
+- [ ] Dutch search (Pagefind second language, search only the current language), offline manifest per language, flashcard ids from the English cards.
+- [ ] Accessibility page: Dutch voices; Privacy page: new key.
+
+Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, comparing a cheaper translator with an Opus reviewer against Opus for both (§6, D10).
 
 ---
 
