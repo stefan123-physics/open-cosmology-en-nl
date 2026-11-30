@@ -26,7 +26,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 5. **notch** (owner): "de notch", explained at its first use on a page as Guth's own unit of comoving distance.
 6. **momentum and impulse** (owner): momentum "de impuls", impulse "de stoot" ("krachtstoot" where it helps). Never "impuls" for impulse.
 7. **concave and convex**: translate by meaning, never word for word: "concave up" is "convex" (valley-shaped), "concave down" is "concaaf".
-8. **velocity and speed**: both "de snelheid"; "de snelheidsvector" only where the direction matters and the English stresses it.
+8. **velocity and speed** (revised 2026-11-30 in the High School pilot, owner to review): velocity is "de snelheid" (it has a sign or a direction: "de snelheid is negatief", "de gemiddelde snelheid is de verplaatsing gedeeld door de tijd"); speed is "de baansnelheid" wherever the English contrasts it with velocity or means distance over time ("de gemiddelde baansnelheid is de afgelegde afstand gedeeld door de tijd", "de baansnelheid is nooit negatief"). Where the English says "speed" loosely and no contrast is meant, "de snelheid" is fine. Fixed compounds stay: "de lichtsnelheid", "de geluidssnelheid", "de snelheidsmeter". The first version ("both de snelheid") could not carry lesson 1.2, which is about the difference.
 9. **action**: "de werking" ("het principe van de kleinste werking", "de werkingsvariabele", "de werking van Einstein en Hilbert").
 10. **partition function**: "de toestandssom".
 11. **event horizon**: "de waarnemingshorizon".
@@ -58,7 +58,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | English | Nederlands | Note | id |
 |---|---|---|---|
 | acceleration | de versnelling |  | `acceleration` |
-| velocity | de snelheid | besluit 8: velocity en speed allebei "de snelheid"; "de snelheidsvector" alleen waar de richting ertoe doet | `velocity` |
+| velocity | de snelheid | besluit 8: velocity "de snelheid" (met teken of richting); speed "de baansnelheid" waar het Engels die twee onderscheidt | `velocity` |
 | average velocity | de gemiddelde snelheid |  | `average-velocity` |
 | instantaneous velocity | de momentane snelheid | ook: de ogenblikkelijke snelheid | `instantaneous-velocity` |
 | displacement | de verplaatsing |  | `displacement` |
@@ -486,7 +486,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | Lorentz transformation | de Lorentztransformatie | ook: de transformatie van Lorentz | `lorentz-transformation` |
 | parametric curve | de geparametriseerde kromme | ook: de parameterkromme | `parametric-curve` |
 | cusp | de spits | ook: het keerpunt; donkere-materiehalo: de cusp (Engels gebruikt) | `cusp` |
-| velocity | de snelheid | besluit 8: velocity en speed allebei "de snelheid"; "de snelheidsvector" alleen waar de richting ertoe doet | `velocity` |
+| velocity | de snelheid | besluit 8: velocity "de snelheid" (met teken of richting); speed "de baansnelheid" waar het Engels die twee onderscheidt | `velocity` |
 | unit tangent vector | de eenheidsraakvector |  | `unit-tangent-vector` |
 | central force | de centrale kracht |  | `central-force` |
 | Kepler's second law | de tweede wet van Kepler | ook: de perkenwet | `keplers-second-law` |
