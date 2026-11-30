@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { OfflinePanel } from "@/components/offline/OfflinePanel";
 import { focusKind, type FocusKind } from "@/components/a11y/FocusMode";
@@ -18,6 +19,7 @@ import {
  * narrower lines and highlighted links. Shortcuts: Alt + "+" / Alt + "-" change text size.
  */
 export function ReadingOptions() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [o, setO] = useState<Options>(DEFAULT_OPTIONS);
   const panel = useRef<HTMLDivElement>(null);
@@ -149,33 +151,33 @@ export function ReadingOptions() {
           anchor.current = null;
           setOpen(!open);
         }}
-        title="Reading options: text size, spacing, font, contrast (Alt + / Alt −)"
+        title={t["ro.title"]}
       >
         <span aria-hidden="true" className="ro-glyph">
           A<small>a</small>
         </span>
-        <span className="hide-sm">Reading</span>
-        <span className="sr-only">options</span>
+        <span className="hide-sm">{t["ro.button"]}</span>
+        <span className="sr-only">{t["ro.buttonSr"]}</span>
       </button>
       {/* On <body>, so it also opens when its own button is hidden (phone menu closed, focus mode). */}
       {open &&
         createPortal(
-        <div ref={panel} id="reading-options" className="ro-panel" role="dialog" aria-label="Reading options" data-noread>
+        <div ref={panel} id="reading-options" className="ro-panel" role="dialog" aria-label={t["ro.heading"]} data-noread>
           <div className="ro-head">
-            <h2>Reading options</h2>
+            <h2>{t["ro.heading"]}</h2>
             <button type="button" className="secondary small" onClick={() => setOpen(false)}>
-              Close
+              {t["ro.close"]}
             </button>
           </div>
 
           <fieldset>
-            <legend>Text size</legend>
+            <legend>{t["ro.textSize"]}</legend>
             <div className="ro-size">
-              <button type="button" className="secondary" onClick={() => step(-1)} aria-label="Smaller text" disabled={o.scale <= SCALES[0]}>
+              <button type="button" className="secondary" onClick={() => step(-1)} aria-label={t["ro.smaller"]} disabled={o.scale <= SCALES[0]}>
                 A−
               </button>
               <output aria-live="polite">{Math.round(o.scale * 100)}%</output>
-              <button type="button" className="secondary" onClick={() => step(1)} aria-label="Larger text" disabled={o.scale >= SCALES[SCALES.length - 1]}>
+              <button type="button" className="secondary" onClick={() => step(1)} aria-label={t["ro.larger"]} disabled={o.scale >= SCALES[SCALES.length - 1]}>
                 A+
               </button>
             </div>
@@ -186,74 +188,74 @@ export function ReadingOptions() {
               step={1}
               value={Math.max(0, SCALES.findIndex((v) => Math.abs(v - o.scale) < 0.001))}
               onChange={(e) => update({ scale: SCALES[Number(e.target.value)] })}
-              aria-label="Text size"
+              aria-label={t["ro.textSize"]}
               aria-valuetext={`${Math.round(o.scale * 100)} percent`}
             />
           </fieldset>
 
           <fieldset>
-            <legend>Line and letter spacing</legend>
+            <legend>{t["ro.spacing"]}</legend>
             <div className="ro-row">
-              {choice("spacing", "normal", "Normal")}
-              {choice("spacing", "relaxed", "Relaxed")}
-              {choice("spacing", "wide", "Wide")}
+              {choice("spacing", "normal", t["ro.normal"])}
+              {choice("spacing", "relaxed", t["ro.relaxed"])}
+              {choice("spacing", "wide", t["ro.wide"])}
             </div>
           </fieldset>
 
           <fieldset>
-            <legend>Font</legend>
+            <legend>{t["ro.font"]}</legend>
             <div className="ro-row">
-              {choice("font", "classic", "Classic")}
-              {choice("font", "hyperlegible", "Easy to read")}
-              {choice("font", "dyslexia", "Dyslexia friendly")}
+              {choice("font", "classic", t["ro.classic"])}
+              {choice("font", "hyperlegible", t["ro.easy"])}
+              {choice("font", "dyslexia", t["ro.dyslexia"])}
             </div>
           </fieldset>
 
           <fieldset>
-            <legend>Contrast</legend>
+            <legend>{t["ro.contrast"]}</legend>
             <div className="ro-row">
-              {choice("contrast", "normal", "Normal")}
-              {choice("contrast", "high", "High contrast")}
+              {choice("contrast", "normal", t["ro.normal"])}
+              {choice("contrast", "high", t["ro.high"])}
             </div>
           </fieldset>
 
           <fieldset>
-            <legend>Explain difficult words</legend>
+            <legend>{t["ro.terms"]}</legend>
             <div className="ro-row">
-              {choice("terms", "first", "First use")}
-              {choice("terms", "every", "Every use")}
-              {choice("terms", "academic", "Academic words")}
-              {choice("terms", "off", "Off")}
+              {choice("terms", "first", t["ro.termsFirst"])}
+              {choice("terms", "every", t["ro.termsEvery"])}
+              {choice("terms", "academic", t["ro.termsAcademic"])}
+              {choice("terms", "off", t["ro.termsOff"])}
             </div>
             <p className="ro-hint ro-hint-flush">
               {o.terms === "off"
-                ? "Off: no words are marked in lessons. “Words on this page” at the end of each lesson still explains them."
+                ? t["ro.termsOffHint"]
                 : o.terms === "academic"
-                  ? "Only words of academic English (such as isotropic or a priori) are marked, at their first use. Tap one for its meaning here."
+                  ? t["ro.termsAcademicHint"]
                   : o.terms === "every"
-                    ? "Every use of a difficult word has a dotted underline. Tap or click one for its meaning in this lesson."
-                    : "The first use of a difficult word on each page has a dotted underline. Tap or click it for its meaning in this lesson."}
+                    ? t["ro.termsEveryHint"]
+                    : t["ro.termsFirstHint"]}
             </p>
           </fieldset>
 
           <fieldset>
-            <legend>More</legend>
+            <legend>{t["ro.more"]}</legend>
             <label className="ro-check">
               <input type="checkbox" checked={o.motion === "reduce"} onChange={(e) => update({ motion: e.target.checked ? "reduce" : "normal" })} />
-              Stop animations
+              {t["ro.motion"]}
             </label>
             <label className="ro-check">
               <input type="checkbox" checked={o.width === "narrow"} onChange={(e) => update({ width: e.target.checked ? "narrow" : "normal" })} />
-              Shorter lines of text
+              {t["ro.narrow"]}
             </label>
             <label className="ro-check">
               <input type="checkbox" checked={o.links === "highlight"} onChange={(e) => update({ links: e.target.checked ? "highlight" : "normal" })} />
-              Highlight links
+              {t["ro.links"]}
             </label>
           </fieldset>
 
           <fieldset>
-            <legend>Focus and keyboard</legend>
+            <legend>{t["ro.focusKeys"]}</legend>
             <label className="ro-check">
               <input
                 type="checkbox"
@@ -269,34 +271,34 @@ export function ReadingOptions() {
                   }
                 }}
               />
-              Focus mode: menus hidden, nothing moving, long pages one section at a time
+              {t["ro.focus"]}
             </label>
             <p className="ro-hint" id="ro-focus-hint">
               {focusHere === "calm"
-                ? "On this page: the menus disappear and nothing moves. On lessons and reading pages (such as About) it also shows one section at a time. “Exit focus” in the bar at the bottom switches it off."
-                : "On this page: the menus disappear and a bar at the bottom moves between sections, one at a time. “Exit focus” in that bar switches it off."}
+                ? t["ro.focusCalm"]
+                : t["ro.focusPaged"]}
             </p>
             <label className="ro-check">
               <input type="checkbox" checked={o.keys === "on"} aria-describedby="ro-keys-hint" onChange={(e) => update({ keys: e.target.checked ? "on" : "off" })} />
-              Single-key shortcuts (<kbd>?</kbd> <kbd>/</kbd> <kbd>n</kbd> <kbd>p</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>w</kbd>)
+              {t["ro.keys"]} (<kbd>?</kbd> <kbd>/</kbd> <kbd>n</kbd> <kbd>p</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>w</kbd>)
             </label>
             <p className="ro-hint" id="ro-keys-hint">
               {o.keys === "on"
-                ? "On: pressing one of these keys (outside a text field) opens help, search, the next or previous lesson or section, or the next marked word. Switch off if they clash with your screen reader or speech input."
-                : "Off: single keys do nothing. Ctrl K (⌘ K) still opens search and Esc still closes panels."}
+                ? t["ro.keysOn"]
+                : t["ro.keysOff"]}
             </p>
           </fieldset>
 
           <fieldset>
-            <legend>Offline</legend>
+            <legend>{t["ro.offline"]}</legend>
             <OfflinePanel />
           </fieldset>
 
           <div className="ro-foot">
             <button type="button" className="secondary small" onClick={() => update(DEFAULT_OPTIONS)}>
-              Reset all
+              {t["ro.reset"]}
             </button>
-            <span className="muted small">Saved in this browser · Alt + / Alt − change text size</span>
+            <span className="muted small">{t["ro.saved"]}</span>
           </div>
         </div>,
           document.body
