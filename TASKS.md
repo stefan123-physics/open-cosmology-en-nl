@@ -14,7 +14,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
-- **Account B:** **WORKING** (2026-11-30, branch `nl/b`) on High School Block 2 in Dutch; Blocks 0 and 1 done (24 pages reviewed; method and cost in docs/nl/PILOT-HS1.md). **Waiting on:** A for the `/nl` 404 (pages not yet seen rendered), the parity-check `\text{}` exception and the Phase 0 change request; the owner for a spot check (suggested: lessons 0.1 and 1.2, the Block 1 practice set) and the new terms in TERMEN.md.
+- **Account B:** **WORKING** (2026-11-30, branch `nl/b`) on High School Block 3 in Dutch; Blocks 0, 1 and 2 done (38 pages reviewed; docs/nl/PILOT-HS1.md). **Waiting on:** A for the `/nl` 404 (pages not yet seen rendered), the parity-check `\text{}` exception and the Phase 0 change request; the owner for a spot check (suggested: lessons 0.1, 1.2 and 2.5, one practice set) and TERMEN.md decisions 8 and 24 and the new terms.
 - **Account A:** **WORKING** (2026-11-30, resumed after PC restart, branch `nl/a`) on Dutch Phase 1a: the lesson page as `renderLesson(params, lang)` and the `/nl` lesson routes, then the D8 test. Seen: B's Phase 0 change request (read-aloud follows the page language) on `nl/b`, A does it after the lesson routes. **Waiting on:** nothing.
 
 ## Rules
@@ -244,7 +244,8 @@ Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, 
 - [x] Phase 0, B's part: `lang` in `lib/speech.ts` (English unchanged: 0 of 89,978 formulas differ), Dutch words `lib/speech-nl.ts`, `lib/read-text.ts` `pageSpeechLang()`, `lib/voices.ts` Dutch voices. A's part (player follows the page language, `translate="no"`, In words): Change requests
 - [ ] Phase 1b: read-aloud wired to the page language, Dutch spoken names
 - [x] High School Block 0 in Dutch: all 12 pages reviewed and fixed (6 errors, 114 minor); one deliberate deviation for the owner in powers-of-ten (the Dutch pages use the decimal comma)
-- [~] High School Block 2 in Dutch (started 2026-11-30)
+- [x] High School Block 2 in Dutch: all 14 pages reviewed and fixed (6 errors, about 180 minor); TERMEN.md decision 24 (weight is "de zwaartekracht") came out of it
+- [~] High School Block 3 in Dutch (started 2026-11-30)
 - [ ] Glossary `data/glossary-nl/` (after A's loader and the term list are in)
 - [ ] Interface texts `lib/i18n/nl.ts` (after A has made the dictionary) (note from the High School translations: the practice sets tell the reader to press "Controleren", so the answer box's "Check" button in `components/exercise/Answer.tsx` must be "Controleren" in Dutch)
 - [x] Phase 2 pilot: High School Block 1, all 12 pages translated, reviewed and fixed (`content-nl/year-0/hs-1/`, `reviews-nl/year-0/hs-1/`); measurements and lessons in docs/nl/PILOT-HS1.md. Not yet seen rendered (the `/nl` 404 change request) and not yet spot-checked by the owner
