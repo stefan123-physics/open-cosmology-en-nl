@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { localHref, type Lang } from "@/lib/i18n/lang";
+import { getDutch } from "@/lib/content-nl";
 import { DutchSuggestion } from "@/components/DutchSuggestion";
 import { getSite, HIGHSCHOOL_YEAR, isLesson, orderedPages, yearHref } from "@/lib/content";
 import { LinkBar } from "@/components/LinkBar";
@@ -17,6 +18,7 @@ export function HomeView({ lang }: { lang: Lang }) {
   const en = lang === "en" ? undefined : "en";
   const unitsWord = (u: string) => (`units.${u}` in t ? t[`units.${u}` as DictKey] : `${u.toLowerCase()}s`);
   const site = getSite();
+  const dutch = lang === "nl" ? getDutch(site) : null;
   const cosmologyCourses = site.courses.filter((c) => c.role === "cosmology");
   // One card per theme title: a later course's theme with a title already shown (8.902's
   // "Structure formation" after 8.286's) would repeat the same pages.
@@ -68,7 +70,7 @@ export function HomeView({ lang }: { lang: Lang }) {
       )}
 
       <ContinueCard
-        pages={orderedPages(site).filter(isLesson).map((p) => ({ slug: p.slug, title: p.title, href: href(p.href), course: p.course, prerequisites: p.prerequisites.filter((s) => site.pageBySlug.has(s)) }))}
+        pages={orderedPages(site).filter(isLesson).map((p) => ({ slug: p.slug, title: dutch?.bySlug.get(p.slug)?.fm.title ?? p.title, href: href(p.href), course: p.course, prerequisites: p.prerequisites.filter((s) => site.pageBySlug.has(s)) }))}
         sets={pathSets(site, orderedPages(site)).map((s) => ({ ...s, href: href(s.href) }))}
       />
 

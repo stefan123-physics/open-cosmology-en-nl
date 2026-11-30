@@ -1,4 +1,7 @@
 "use client";
+import { useLang } from "@/lib/i18n/use-lang";
+import { dictionary, fill } from "@/lib/i18n/dict";
+import { localHref } from "@/lib/i18n/lang";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { resetProgress, scoreSet, type Progress, type ScoreUnit } from "@/lib/progress";
@@ -54,39 +57,49 @@ function useSetScore(slug: string | undefined, p: Progress | null) {
 export function ContinueCard({ pages, sets = [] }: { pages: PathPage[]; sets?: PathSet[] }) {
   const p = useProgress();
   const [ask, dialog] = useConfirm();
+  const lang = useLang();
+  const t = dictionary(lang);
   const practise = p ? suggestSet(sets, p) : undefined;
   const score = useSetScore(practise?.started ? practise.set.slug : undefined, p);
   if (!p) return null;
   const clear = async () => {
     const ok = await ask({
-      title: "Clear study progress",
+      title: t["cc.clearTitle"],
       message: (
-        <p>
-          Clear your studied lessons, quiz scores, problem-set answers and scores, and where you left off in this browser? Your
-          flashcard progress stays.
-        </p>
+        <p>{t["cc.clearText"]}</p>
       ),
-      confirmLabel: "Clear progress",
+      confirmLabel: t["cc.clearConfirm"],
       destructive: true,
       // The button goes away with the progress; focus the card's heading instead.
       fallbackFocus: () => document.getElementById("continue-title"),
     });
     if (!ok) return;
     resetProgress();
-    showToast("Study progress cleared.");
+    showToast(t["cc.cleared"]);
   };
   const doneCount = pages.filter((pg) => p.done[pg.slug]).length;
   const started = doneCount > 0 || !!p.last;
   const next =
     pages.find((pg) => !p.done[pg.slug] && pg.prerequisites.every((s) => p.done[s])) ?? pages.find((pg) => !p.done[pg.slug]);
-  const last = p.last && pages.some((pg) => pg.slug === p.last!.slug) ? p.last : undefined;
+  // The last lesson opened, shown in this page's language: its address and title come from `pages` (the same lesson may
+  // have been read at /nl, which stored the Dutch address and title).
+  const last = p.last ? pages.find((pg) => pg.slug === p.last!.slug) : undefined;
   return (
     <section className="continue-card" aria-labelledby="continue-title">
-      <h2 id="continue-title" tabIndex={-1}>{started ? "Your studies" : "Where to begin"}</h2>
+      <h2 id="continue-title" tabIndex={-1}>{started ? t["cc.yourStudies"] : t["cc.whereToBegin"]}</h2>
       {started ? (
         <>
           <p>
-            You have studied <strong>{doneCount}</strong> of {pages.length} lessons.
+            {(() => {
+              const [before, after] = fill(t["cc.studied"], { total: pages.length }).split("{done}");
+              return (
+                <>
+                  {before}
+                  <strong>{doneCount}</strong>
+                  {after}
+                </>
+              );
+            })()}
           </p>
           <div className="cp-bar big" aria-hidden="true">
             <span style={{ width: `${(doneCount / Math.max(1, pages.length)) * 100}%` }} />
@@ -94,33 +107,40 @@ export function ContinueCard({ pages, sets = [] }: { pages: PathPage[]; sets?: P
           <ul>
             {last && (
               <li>
-                Continue where you left off: <Link href={last.href}>{last.title}</Link>
+                {t["cc.continue"]} <Link href={last.href}>{last.title}</Link>
               </li>
             )}
             {next && next.slug !== last?.slug && (
               <li>
-                Suggested next: <Link href={next.href}>{next.title}</Link> <span className="muted">({next.course})</span>
+                {t["cc.suggested"]} <Link href={next.href}>{next.title}</Link> <span className="muted">({next.course})</span>
               </li>
             )}
             {practise && (
               <li>
-                {practise.started ? "Finish the problem set" : "Practise"}: <Link href={practise.set.href}>{practise.set.title}</Link>{" "}
+                {practise.started ? t["cc.finishSet"] : t["cc.practise"]}: <Link href={practise.set.href}>{practise.set.title}</Link>{" "}
                 <span className="muted">
                   ({practise.set.course}
-                  {score && score.total > 0 && `, ${fmt(score.earned - score.extra)} of ${fmt(score.total)} points so far`})
+                  {score && score.total > 0 && fill(t["cc.points"], { earned: fmt(score.earned - score.extra), total: fmt(score.total) })})
                 </span>
               </li>
             )}
           </ul>
           <button type="button" className="secondary small" onClick={clear}>
-            Clear my progress
+            {t["cc.clearButton"]}
           </button>
         </>
       ) : (
         <p>
-          Start with <Link href={pages[0]?.href ?? "/courses"}>{pages[0]?.title ?? "the programme"}</Link>, or explore the cosmology
-          themes below. Mark lessons as studied (or pass their quiz) and this card will track your progress and suggest what
-          to read next. Your progress is saved only in this browser.
+          {(() => {
+            const [before, after] = t["cc.startWith"].split("{link}");
+            return (
+              <>
+                {before}
+                <Link href={pages[0]?.href ?? localHref("/courses", lang)}>{pages[0]?.title ?? t["cc.theProgramme"]}</Link>
+                {after}
+              </>
+            );
+          })()}
         </p>
       )}
       {dialog}

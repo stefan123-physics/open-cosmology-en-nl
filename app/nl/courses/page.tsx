@@ -5,9 +5,5 @@ import { ProgrammeView } from "@/components/pages/ProgrammeView";
 export const metadata: Metadata = { title: "The Programme", robots: { index: false } };
 
 export default function DutchProgramme() {
-  return (
-    <div className="lang-wrap" lang="en">
-      <ProgrammeView lang="nl" />
-    </div>
-  );
+  return <ProgrammeView lang="nl" />;
 }

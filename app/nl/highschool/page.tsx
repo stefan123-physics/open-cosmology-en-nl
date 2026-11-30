@@ -6,9 +6,5 @@ import { HighSchoolView, highSchoolDescription as description, highSchoolTitle a
 export const metadata: Metadata = { title, description, ...shareMetadata(title, description), robots: { index: false } };
 
 export default function DutchHighSchool() {
-  return (
-    <div className="lang-wrap" lang="en">
-      <HighSchoolView lang="nl" />
-    </div>
-  );
+  return <HighSchoolView lang="nl" />;
 }
