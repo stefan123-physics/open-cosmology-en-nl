@@ -22,3 +22,7 @@ Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-0/quadratics-and-power-laws.m
 | 18 | Callout, "Machtswetten lopen door de hele kosmologie." | minor | Calque of "run through". Also "dichtheid" lacks its English term at first use in the callout. | "Machtswetten komen overal in de kosmologie voor."; "daalt de dichtheid (density) van de materie met een factor $2^{3} = 8$" |
 
 Overall: meaning, maths and numbers match the English throughout, and the school words are right (abc-formule, ontbinden in factoren, discriminant, reëel getal, product-som search, ribbe, oppervlak/oppervlakte). The one systematic point is "keerpunt" for the vertex (seven places), to be replaced by "de top" as decided after the translation; the rest is small style.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error ("goniometrie" means "hoekmeting"; the English word means "driehoeksmeting"); "de top" for a parabola's turning point, "een hoek beslaan", and the Block 0 choices applied. Wording differs from the suggestion where adding inline maths would break parity with the English, or where the suggestion strayed from the English ("denk aan beide tekens"). Status set to reviewed.

@@ -9,3 +9,7 @@ Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-0/introducing-vectors.mdx / c
 | 5 | Worked example, step "Grootte en richting", "in twee significante cijfers" | minor | First use of the subject term without the English in brackets. | "in twee significante cijfers (significant figures)" |
 
 Overall: a clean, faithful translation. Terms match TERMEN and the Block 0 choices (scalar, grootte, resultante, kop-staartmethode, tegengestelde vector, kwadrant, ontbinden in componenten, gezichtslijn), capitals for the Aarde and the Zon are right, and the quiz choices keep their meaning. Only small style points remain.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error ("goniometrie" means "hoekmeting"; the English word means "driehoeksmeting"); "de top" for a parabola's turning point, "een hoek beslaan", and the Block 0 choices applied. Wording differs from the suggestion where adding inline maths would break parity with the English, or where the suggestion strayed from the English ("denk aan beide tekens"). Status set to reviewed.

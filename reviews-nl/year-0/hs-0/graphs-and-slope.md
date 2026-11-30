@@ -14,3 +14,7 @@ Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-0/graphs-and-slope.mdx / cont
 | 10 | Same paragraph, "Zo is de massa van water evenredig met haar volume." | minor | Gender: the volume is the water's ("het water", so "zijn"), not the mass's. | "Zo is de massa van water evenredig met zijn volume." |
 
 Overall: a faithful and readable translation; meaning, numbers and quiz logic all match the English, and the terms follow TERMEN (helling, richtingscoëfficiënt as the alternative name, snijpunt, recht evenredig, plaats-tijdgrafiek, het verticale/horizontale verschil). Only small style, gender and bracket points remain.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error ("goniometrie" means "hoekmeting"; the English word means "driehoeksmeting"); "de top" for a parabola's turning point, "een hoek beslaan", and the Block 0 choices applied. Wording differs from the suggestion where adding inline maths would break parity with the English, or where the suggestion strayed from the English ("denk aan beide tekens"). Status set to reviewed.

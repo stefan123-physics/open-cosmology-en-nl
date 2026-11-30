@@ -12,3 +12,7 @@ Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-0/angles-and-trigonometry.mdx
 | 8 | Callout, "kunnen de afstand tot een sterrenstelsel (galaxy) niet afstappen" | minor | "afstappen" means getting off (a bike); "to pace out" is "afpassen" or "met stappen afmeten". | "kunnen de afstand tot een sterrenstelsel (galaxy) niet met stappen afmeten" |
 
 Overall: an accurate translation with the right Dutch school words (goniometrie, schuine zijde, overstaande/aanliggende rechthoekszijde, gelijkvormig, eenheidscirkel, tegen de wijzers van de klok in), and the stand-alone `\text{}` words in the ratio formula and the small-angle formula are correctly translated. One factual slip about the meaning of "goniometrie" and a recurring calque "een hoek vullen" need fixing.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error ("goniometrie" means "hoekmeting"; the English word means "driehoeksmeting"); "de top" for a parabola's turning point, "een hoek beslaan", and the Block 0 choices applied. Wording differs from the suggestion where adding inline maths would break parity with the English, or where the suggestion strayed from the English ("denk aan beide tekens"). Status set to reviewed.
