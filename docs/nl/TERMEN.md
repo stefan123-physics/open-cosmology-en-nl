@@ -2512,6 +2512,21 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
+| recession velocity | de terugwijksnelheid | | horizon-distance |
+| figure of merit | de maatstaf | | horizon-distance |
+| coordinate velocity of light | de coördinatensnelheid van het licht | | horizon-distance |
+| Hubble expansion rate | de Hubbleparameter | decision 16; not "uitdijingstempo van Hubble" | anthropic-multiverse |
+| spectral tilt | de kanteling (tilt) | not "helling" (= slope) | inflation-overview |
+| dashed / dotted (curve in a caption) | gestreept / gestippeld | | eternal-inflation |
+| top quark | de topquark | | anthropic-multiverse |
+| quantum gravity | de quantumzwaartekracht | decision 3 | eternal-inflation |
+| prequel | de voorgeschiedenis | | inflation-overview |
+| inflating, to inflate | inflerend, infleren | | eternal-inflation |
+| Doppler shift | de Dopplerverschuiving | decision 1; also "Dopplerroodverschuiving" | doppler-effect |
+| explanation of last resort | de verklaring als laatste redmiddel | | anthropic-multiverse |
+| half-life | de halveringstijd | | eternal-inflation |
+| doubling time | de verdubbelingstijd | | eternal-inflation |
+| frame (of reference) | het stelsel (frame) | | doppler-effect |
 
 ## Account B additions
 
