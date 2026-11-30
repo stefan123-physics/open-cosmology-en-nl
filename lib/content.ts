@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { CourseMeta, PageFrontmatter, YearMeta, type SyllabusEntry } from "./schema";
+import { localHref, type Lang } from "./i18n/lang";
 
 /**
  * Reads /content and builds the whole site model: years → courses → pages,
@@ -51,10 +52,13 @@ export type Problem = { level: "error" | "warning"; file: string; message: strin
 export const HIGHSCHOOL_YEAR = 0;
 export const HIGHSCHOOL_PATH = "/highschool";
 const coursesRoot = (year: number) => (year === HIGHSCHOOL_YEAR ? HIGHSCHOOL_PATH : "/courses");
-export const pageHref = (courseSlug: string, slug: string, year = 1) => `${coursesRoot(year)}/${courseSlug}/${slug}`;
-export const courseHref = (courseSlug: string, year = 1) => `${coursesRoot(year)}/${courseSlug}`;
+/** Addresses are built only here (docs/DUTCH-PLAN.md §3.1): `lang` "nl" puts them under /nl with the same slugs. */
+export const pageHref = (courseSlug: string, slug: string, year = 1, lang: Lang = "en") =>
+  localHref(`${coursesRoot(year)}/${courseSlug}/${slug}`, lang);
+export const courseHref = (courseSlug: string, year = 1, lang: Lang = "en") => localHref(`${coursesRoot(year)}/${courseSlug}`, lang);
 /** Where a year's overview is: the High School has its own page, the university years are sections of /courses. */
-export const yearHref = (year: number) => (year === HIGHSCHOOL_YEAR ? HIGHSCHOOL_PATH : `/courses#year-${year}`);
+export const yearHref = (year: number, lang: Lang = "en") =>
+  localHref(year === HIGHSCHOOL_YEAR ? HIGHSCHOOL_PATH : `/courses#year-${year}`, lang);
 export const isHighSchool = (c: { year: number } | { yearNumber: number }) =>
   ("year" in c ? c.year : c.yearNumber) === HIGHSCHOOL_YEAR;
 

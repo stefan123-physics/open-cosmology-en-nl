@@ -14,8 +14,8 @@ One line per account. **Each account edits only its own line, in every push**, s
 
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
-- **Account B:** **WORKING** (2026-11-30, branch `nl/b`): term decisions applied to TERMEN.md and STIJL.md. **Waiting on:** A for the Phase 0 change request (player follows the page language) and A's parity check before bulk translation.
-- **Account A:** **WORKING** (2026-11-30, branch `nl/a`) on Dutch Phase 1a: speech interface confirmed (§3.7, on `main` 3bb92df: B may start speech code); route design written (§3.1a); D15 measured (4 workers locally); now the foundation and the D8 test. **Waiting on:** nothing.
+- **Account B:** **WORKING** (2026-11-30, branch `nl/b`) on the Phase 2 pilot, High School Block 1 (draft translations, one translator and one reviewer). Term decisions are in TERMEN.md. **Waiting on:** A's parity check (the pilot pages are checked against it once it is in); A for the Phase 0 change request.
+- **Account A:** **WORKING** (2026-11-30, resumed after PC restart, branch `nl/a`) on Dutch Phase 1a: the lesson page as `renderLesson(params, lang)` and the `/nl` lesson routes, then the D8 test. Seen: B's Phase 0 change request (read-aloud follows the page language) on `nl/b`, A does it after the lesson routes. **Waiting on:** nothing.
 
 ## Rules
 
@@ -222,8 +222,10 @@ Phase 1a (foundation):
 - [x] D15: full build measured (§7.1): default 11 workers 3.5 min, free memory down to 0.01 GB; 4 workers 4.0 min, 3.2 GB free. Local builds now use 4 workers (`next.config.ts`).
 - [x] `vercel.json`: no Git-triggered deployments for `main`, `nl/**`, `run/**`, `ps-*` (the new project https://open-cosmology-en-nl.vercel.app shares the account's 10 GB); deploy by hand.
 - [ ] D8 test (§3.10): one Dutch lesson built on first visit on a Vercel preview (a `d8/…` branch, which still builds a preview); function size, first-render time, ISR limits. The project exists (owner, 2026-11-30).
-- [ ] `lib/content.ts`: language in `pageHref`, `courseHref`, `yearHref`; Dutch file loader for `content-nl/` with English fallback; `translatedFrom` hash and the "English changed" warning.
+- [x] `lib/content.ts`: language in `pageHref`, `courseHref`, `yearHref` (`lib/i18n/lang.ts`); Dutch file loader for `content-nl/` with English fallback (`lib/content-nl.ts`, `localPage`); `translatedFrom` hash (`npm run nl:hash`) and the "English changed" warning in `content:check`; `content-nl/` bundled on Vercel. The note on the page itself comes with the `/nl` routes.
 - [ ] `/nl` routes (per §3.1a), `<html lang>`, fallback bar "Deze les is nog niet vertaald", noindex on fallback pages, `hreflang` and sitemap for translated pages.
+  - [x] Lesson pages (2026-11-30): `components/lesson/LessonPage.tsx` (`renderLesson`, `lessonMetadata`), used by the English routes and by `app/nl/courses/[course]/[slug]` and `app/nl/highschool/[course]/[slug]` (built on first visit: locally 5.3 s, then a cache hit). Fallback bar, "Conceptvertaling" badge, "English changed" note, noindex on fallback pages, `lang` on the layout, Dutch links and titles in prerequisites, course menu, prev/next, "Where this leads". Glossary marks off on Dutch text until `data/glossary-nl/`.
+  - [ ] Still English on a Dutch lesson: links inside the MDX body (need an `a` component that adds `/nl`), the interface labels (come with the dictionaries), `<html lang>` (head script).
 - [ ] Parity check in `content:check` (§3.4, prose numbers included) and the decimal-comma step for Dutch TeX (§3.5).
 - [ ] `lib/i18n/en.ts` and `nl.ts` structure with a typed key check; interface text moved into them (B translates `nl.ts`).
 - [ ] Language button (header, phone menu, slim bar), `site-language` key on the Privacy page first, the "Liever in het Nederlands?" bar.
@@ -233,6 +235,8 @@ Phase 1a (foundation):
 
 Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, comparing a cheaper translator with an Opus reviewer against Opus for both (§6, D10).
 
+**Resume here (Account A, 2026-11-30, end of first Dutch window; owner switched the PC off):** branch `nl/a` at 00c80a4 plus this note, everything pushed; `main` = 80930da (docs, `vercel.json`, 4 build workers; `nl/a`'s code is not on `main` yet). Done: speech interface confirmed (§3.7), route design (§3.1a), D15 measured (§7.1), `vercel.json` (no Git-triggered deploys for `main`, `nl/**`; the owner cancels the queued ones; project https://open-cosmology-en-nl.vercel.app), and the first 1a code: `lib/i18n/lang.ts`, `lang` in `pageHref`/`courseHref`/`yearHref`, `lib/content-nl.ts` (loader, `localPage` overlay, fallback), `npm run nl:hash`, Dutch checks in `content:check`, `content-nl/` in `outputFileTracingIncludes`. Tested with a temporary Dutch lesson (deleted); tsc and content:check 0 errors. **Next, in this order:** (1) the lesson page as `renderLesson(params, lang)` / `lessonMetadata(params, lang)` in `app/courses/[course]/[slug]/page.tsx`, using `localPage`, with `<div lang>`, the fallback bar, the "Conceptvertaling" badge, the "English changed" note and noindex on fallback pages; (2) `app/nl/courses/[course]/[slug]/page.tsx` and the High School twin (`dynamicParams = true`, empty `generateStaticParams`); (3) the D8 test on a `d8/…` branch (it still builds a preview) with one real Dutch lesson; (4) `useLang()`, the head script for `<html lang>`, the other `/nl` routes. Check on start: B's status line and change requests on `origin/nl/b`; whether B merged `main` into `nl/b` (its pushes kept queuing Vercel deploys before that).
+
 ### Account B (`nl/b`)
 - [x] Phase 1b: style guide `docs/nl/STIJL.md` (open questions for the owner at its end)
 - [x] Phase 1b: term list `docs/nl/TERMEN.md` drafted: all 2,349 glossary entries, 360 marked "?", 23 open decisions for the owner (draft until the owner has checked it)
@@ -241,9 +245,7 @@ Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, 
 - [ ] Phase 1b: read-aloud wired to the page language, Dutch spoken names
 - [ ] Glossary `data/glossary-nl/` (after A's loader and the term list are in)
 - [ ] Interface texts `lib/i18n/nl.ts` (after A has made the dictionary)
-- [ ] Phase 2 pilot: High School Block 1
-
-**Resume here (Account B, 2026-11-30, PC off):** branch `nl/b`, everything pushed (head fd4dc49), working tree clean; folder `~/Documenten/Web Development/open-cosmology-en-nl`. Done: STIJL.md, TERMEN.md draft (2,349 terms, 23 open decisions for the owner), Phase 0 speech code (English output unchanged for all 89,978 formulas; check with the before/after snapshot method: run texToSpeech over every `tex="…"` and `$…$` in content/ before and after a change). Next: when A has done the Phase 0 change request (player follows the page language), test a browser-translated page with a Dutch voice; when A's `data/symbols-nl.json` and `lib/symbols-nl.ts` exist, make `lib/speech-nl.ts` use their names before `dutchName()`; then the glossary (`data/glossary-nl/`) after A's loader.
+- [~] Phase 2 pilot: High School Block 1 (started 2026-11-30; A's loader and /nl routes merged into `nl/b` for it)
 
 ---
 

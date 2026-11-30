@@ -68,6 +68,24 @@ How `/nl` is made (a copy of the `app/` tree, a shared language segment such as 
 - A Dutch file holds **only what is translated**: `title`, `summary`, quiz questions, choices and explanations, flashcards, `why` lines of `leadsTo`, and the body. Everything else (slug, lecture, order, prerequisites, source, readings, references, licence, answers) comes from the English page, so it cannot drift.
 - Each Dutch file records the English version it was translated from: `translatedFrom: <hash of the English file>`. When the English page changes later, `content:check` warns "the English page changed since this translation" and the page shows a small note. This is how the Dutch site stays correct for years, not only on the day it is finished.
 - `status: draft | reviewed`, as for English pages. A draft shows a "Conceptvertaling" badge.
+- **The format, as built (Account A, 2026-11-30; `lib/content-nl.ts`).** `npm run nl:hash -- <slug>` prints the `translatedFrom` line and where the file goes. A Dutch file's frontmatter may hold only these fields; any other field (slug, course, prerequisites, answer, …) fails `content:check`:
+  ```yaml
+  ---
+  translatedFrom: "60bd2f92ce02"   # quoted, from npm run nl:hash
+  status: draft
+  title: "…"
+  summary: "…"                     # optional; the English one is used without it
+  quiz:                            # same number and order as English, same number of choices; no answer field
+    - question: "…"
+      choices: ["…", "…"]
+      explanation: "…"
+  flashcards:                      # only if the English page has its own flashcards: same number and order
+    - front: "…"
+      back: "…"
+  leadsTo: ["…", null]             # the "why" of each English leadsTo entry, in order; null where English has none
+  ---
+  ```
+  `content:check` reports a Dutch file in the wrong place, one with no English page, wrong counts, and (as a warning) one whose English page changed since `translatedFrom`.
 - **Fallback:** an English page without a Dutch file is shown at its `/nl` address in English, marked `lang="en"`, with a bar "Deze les is nog niet vertaald". So the button can go live long before everything is translated.
 - **Search engines:** such a fallback page duplicates its English page, so it gets `<meta name="robots" content="noindex">` (or a canonical link to the English page) and no `hreflang` alternates. A page loses this as soon as its translation is in.
 

@@ -93,10 +93,11 @@ function componentsFor(page: Page) {
   };
 }
 
-export async function renderPage(page: Page) {
+export async function renderPage(page: Page, { terms = true }: { terms?: boolean } = {}) {
   // Glossary words with a meaning on this page are marked in the prose (lib/rehype-terms.ts, docs/GLOSSARY-PLAN.md).
+  // `terms: false` for a Dutch text, until the Dutch glossary exists (docs/DUTCH-PLAN.md).
   const site = getSite();
-  const entries = pageEntries(pageTerms(site, page).map((t) => t.id));
+  const entries = terms ? pageEntries(pageTerms(site, page).map((t) => t.id)) : [];
   const { default: Content } = await evaluate(page.body, {
     ...(runtime as any),
     remarkPlugins: [remarkGfm, remarkMath],
