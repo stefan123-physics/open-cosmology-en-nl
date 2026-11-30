@@ -14,3 +14,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 8 | Opgave 5b hint, "... Vermenigvuldig dan." | minor | Bare imperative reads clipped; the English "Then multiply" means multiply the two factors. | "Vermenigvuldig de twee uitkomsten daarna met elkaar." |
 
 Every statement still asks exactly what its answer box checks, every label and choice matches the English, and every mistake hint gives the same diagnosis; the physics wording (breken, totale reflectie, sign rules of the Doppler formula, trillingstijd, baansnelheid only where speed is contrasted) is correct. The only rule violation is the one "los ... op naar r" in 4c; the rest are small style points and missing English brackets. No errors.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), including "maak r vrij" in Opgave 4c. Status set to reviewed.

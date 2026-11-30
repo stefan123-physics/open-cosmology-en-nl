@@ -13,3 +13,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 7 | Flashcard "De roodverschuiving $z$", "Hetzelfde is $1 + z = ...$" | minor | "Equivalently" rendered as "Hetzelfde is", which reads oddly before a formula. | "Gelijkwaardig daarmee: $1 + z = \lambda_\text{obs}/\lambda_\text{em}$." or "Anders geschreven: ..." |
 
 The translation is faithful and the cosmology is right throughout: the Doppler reading (motion, small z) and the cosmological reading (space stretching, 1 + z as growth factor) are kept apart exactly as in the English, and every sign, quiz choice and number word ("miljoen", "miljarden") is correct. The findings are all small matters of style and bracket placement; no errors.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), including "maak r vrij" in Opgave 4c. Status set to reviewed.
