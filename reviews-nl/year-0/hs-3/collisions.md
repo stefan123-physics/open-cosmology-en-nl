@@ -20,3 +20,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 14 | Callout, "om het elektron merkbaar terug te laten stoten" and "heel erg zoals een lichte bal" | minor | Recoil is "de terugslag" (orchestrator choice); "heel erg zoals" is a calque of "very like". | "om het elektron een merkbare terugslag te geven"; "net als een lichte bal die ..." |
 
 Overall: an accurate translation; the collision types, the relative-velocity rule, the special cases and the explosion are stated correctly and every quiz choice keeps its truth value. What remains is the use of "baansnelheid" (several places without contrast, and the open question of "relatieve baansnelheid"), two missing English brackets and small style points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (rockets: gravity takes the amount off the speed gain); "baansnelheid" kept only where speed is contrasted with velocity, otherwise "snelheid" or "de grootte van de snelheid" (decision 8, extended); recoil "de terugslag"; PhET button glosses dropped. Open: the point label "ontsnappen" in rockets may be long for a phone (to check once pages render). Status set to reviewed.

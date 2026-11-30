@@ -13,3 +13,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 7 | Plot caption, "De snelheid die een raket kan winnen tegen haar massaverhouding" | minor | "tegen" reads as "in spite of"; the English means plotted against. | "De snelheid die een raket kan winnen, uitgezet tegen haar massaverhouding, ..." |
 
 Overall: a clear and faithful translation; the momentum bookkeeping of the burn step, thrust, the rocket equation and staging are all worded correctly, with the right conditions. The two errors are one wording problem ("afnemen" for "take away") in the gravity-loss passage, which makes gravity seem to decrease; the rest are small term and style points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (rockets: gravity takes the amount off the speed gain); "baansnelheid" kept only where speed is contrasted with velocity, otherwise "snelheid" or "de grootte van de snelheid" (decision 8, extended); recoil "de terugslag"; PhET button glosses dropped. Open: the point label "ontsnappen" in rockets may be long for a phone (to check once pages render). Status set to reviewed.

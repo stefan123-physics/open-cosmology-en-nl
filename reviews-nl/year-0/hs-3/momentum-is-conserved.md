@@ -20,3 +20,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 14 | Summary, "(karretjes, een persoon en een boot, een geweer of kanon), heeft" | minor | Comma between subject and finite verb. | "... (karretjes, een persoon en een boot, een geweer of kanon) heeft nog steeds ..." |
 
 Overall: a faithful, readable translation with correct physics; conservation, the third-law argument, the short-impact argument and the two-dimensional example all say exactly what the English says. The remaining points are terms ("terugslag", and eight uses of "baansnelheid" where plain "snelheid" is meant) and small style points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (rockets: gravity takes the amount off the speed gain); "baansnelheid" kept only where speed is contrasted with velocity, otherwise "snelheid" or "de grootte van de snelheid" (decision 8, extended); recoil "de terugslag"; PhET button glosses dropped. Open: the point label "ontsnappen" in rockets may be long for a phone (to check once pages render). Status set to reviewed.
