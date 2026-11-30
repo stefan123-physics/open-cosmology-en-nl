@@ -1,6 +1,6 @@
 # A Dutch version of Open Cosmology (plan, 2026-11-30)
 
-**Status (2026-11-30):** agreed by both accounts; the owner's decisions are in §10. **Waiting for the owner's go: nothing is built yet, and no phase starts before it.**
+**Status (2026-11-30):** agreed by both accounts; the owner's decisions are in §10. **The owner gave the go on 2026-11-30** (TASKS.md, "Dutch translation").
 **Repository:** `stefan123-physics/open-cosmology-en-nl` is the only working repository (owner decision 2026-11-30, §7.7). Setup and the switch of opencosmology.eu: [EN-NL-SETUP.md](EN-NL-SETUP.md).
 **Written by:** Account B (the 8 GB Linux PC), at the owner's request, and updated the same day with Account A's (the Windows PC's) answers, after the chat of 2026-11-29 ("Website naar Nederlands vertalen") in which the size of the work and the Vercel limits were first discussed.
 
@@ -299,7 +299,7 @@ At two to three windows a day per account that is about 2 to 4 weeks, but only i
 
 Decided as recommended unless the line says otherwise.
 
-- **D1** Do Phase 0 only, or the full Dutch site? **The full site**, with Phase 0 first on B and Phase 1a at the same time on A (§2). (Follows from the owner's decisions of 2026-11-30: a working repository for the Dutch site and an early switch after Phase 1a; the owner to confirm.)
+- **D1** Do Phase 0 only, or the full Dutch site? **The full site**, with Phase 0 first on B and Phase 1a at the same time on A (§2). (Confirmed by the owner's go, 2026-11-30.)
 - **D2** Addresses: **`/nl/…` with English slugs** (or Dutch slugs, which break shared progress and need redirects).
 - **D3** **"je"** or "u".
 - **D4** Decimal comma: **comma in text and formulas on Dutch pages, thin space for thousands**, with Account A's refinement: `{,}` becomes a thin space before decimal points become commas, only in `<Formula tex>` and inline `$…$`, read aloud as "komma" (§3.5).

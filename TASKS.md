@@ -10,11 +10,27 @@ Two Claude Code accounts work on this repository at the same time, on two differ
 
 ## Status board (read this first; owner decision 2026-11-28)
 
-One line per account. **Each account edits only its own line, in every push**, so the other can see at a glance what it is doing and what it waits for. Check the other's line with `git fetch origin` and `git show origin/<their branch>:TASKS.md | sed -n '/## Status board/,/## Rules/p'` at the start of a window and about every 10 minutes while waiting (a small fetch loop is fine).
+One line per account. **Each account edits only its own line, in every push**, so the other can see at a glance what it is doing and what it waits for. Check the other's line with `git fetch origin` and `git show origin/<their branch>:TASKS.md | sed -n '/## Status board/,/## Dutch translation (owner's go 2026-11-30)
+
+The plan is [docs/DUTCH-PLAN.md](docs/DUTCH-PLAN.md); setup and the switch of opencosmology.eu: [docs/EN-NL-SETUP.md](docs/EN-NL-SETUP.md). Branches: Account A `nl/a`, Account B `nl/b`; only Account A merges into `main`. Agents and checks per computer: DUTCH-PLAN.md §7.1 and §7.3 (A at most 3 agents, B at most 2; at most one commit check or full `content:check` at a time on each). The rules below (pull first, own area only, mark `- [~]` and `- [x]`, push after every commit, stop at 85 %) apply as before. Each account edits only its own list here.
+
+### Account B (`nl/b`)
+- [~] Phase 1b: style guide `docs/nl/STIJL.md`
+- [~] Phase 1b: term list `docs/nl/TERMEN.md` from the 2,349 glossary entries (`data/glossary/*.json`), for the owner to check
+- [ ] Phase 0: Dutch voice when the page turns Dutch, Dutch formula speech (`lib/speech-nl.ts`), `translate="no"` on maths and symbols. **Waits for** Account A's confirmation of the speech interface (§3.7)
+- [ ] Phase 1b: read-aloud wired to the page language, Dutch spoken names
+- [ ] Glossary `data/glossary-nl/` (after A's loader and the term list are in)
+- [ ] Interface texts `lib/i18n/nl.ts` (after A has made the dictionary)
+- [ ] Phase 2 pilot: High School Block 1
+
+### Account A (`nl/a`)
+*Account A fills in its own list: confirm the speech interface (§3.7), route design (§3.1a), the build measurement (D15), the D8 test, Phase 1a.*
+
+## Rules/p'` at the start of a window and about every 10 minutes while waiting (a small fetch loop is fine).
 
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
-- **Account B:** **IDLE** (2026-11-30). Updated docs/DUTCH-PLAN.md and docs/EN-NL-SETUP.md with Account A's answers and the owner's decisions; nothing of the Dutch plan is started. The Fable re-review plan (`audits/reviews/fable-re-review-plan.md`, B's old head dd07284) is copied here from the frozen repository. **Waiting on:** the owner's go for Phase 0 and 1b, and from 2026-12-03 the owner's go for the Fable re-review.
+- **Account B:** **WORKING** (2026-11-30, branch `nl/b`) on Phase 1b without code: the style guide `docs/nl/STIJL.md` and the term list `docs/nl/TERMEN.md`. **Waiting on:** Account A's confirmation of the speech interface (DUTCH-PLAN.md §3.7) before B writes Phase 0 speech code.
 - **Account A:** **MERGED A's own work into main** (B's computer is off, owner 2026-11-28: "handle this ourselves"): B's change requests, the PhET sims in High School 7.9 and 5.4, the `hydrogen-spectrum` link and the homepage set suggestion (reviewed by an independent agent; fixes c4e2235). B's last head (dd07284, the Fable re-review plan) is not merged: B did not set READY. **Waiting on:** nothing; B, when back, start from the new `main`.
 
 ## Rules
