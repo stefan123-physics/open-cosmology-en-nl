@@ -4,6 +4,7 @@ import { getSite } from "@/lib/content";
 import { localSim } from "@/lib/phet";
 import { glossary, symbolYearPath } from "@/lib/symbols";
 import { entriesByLetter } from "@/lib/glossary-site";
+import { localHref } from "@/lib/i18n/lang";
 
 /**
  * What the reader can save for offline use (docs/PLAN.md §5), built once at build time as a static file.
@@ -32,6 +33,8 @@ export function GET() {
       title: `${c.ocwNumber} ${c.title}`,
       href: c.href,
       urls: [c.href, ...pages],
+      // The same pages at /nl (docs/DUTCH-PLAN.md §3.9): "Save this course" on a Dutch course page saves these.
+      urlsNl: [c.href, ...pages].map((u) => localHref(u, "nl")),
       phet: phet.map((s) => s!.file),
       mb: Math.round(mb * 10) / 10,
     };

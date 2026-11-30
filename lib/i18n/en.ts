@@ -276,6 +276,16 @@ export const en = {
   "search.inLessons": "In the lessons",
   "search.searching": "Searching…",
   "search.none": "No results for “{q}”.",
+  "offline.failed": "{n} item(s) could not be saved. Check the connection and try again.",
+  "offline.saved": "Saved. This course now works without an internet connection on this device.",
+  "offline.removed": "Offline copy removed.",
+  "offline.update": "Update copy",
+  "offline.remove": "Remove",
+  "offline.saveWithSims": "Save this course for offline (about {mb} MB, simulations included)",
+  "offline.save": "Save this course for offline (about {mb} MB)",
+  "offline.keepOpen": "Keep this page open while saving.",
+  "offline.savedStatus": "✓ Saved for offline on this device",
+  "offline.saving": "Saving… {done} of {total}",
   "plot.valuesNote": "Values are computed from the same formulas as the graph, with the current slider settings.",
 } as const;
 
