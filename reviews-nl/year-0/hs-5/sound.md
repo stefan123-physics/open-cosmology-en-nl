@@ -19,3 +19,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 13 | Quiz 5, "Met v = 343 m/s, wat is de frequentie van haar grondtoon?" and its explanation "(202 Hz zou dezelfde pijp zijn, maar dan aan beide uiteinden open.)" | minor | English word order in the question; in the explanation a frequency "is" a pipe. | "Wat is de frequentie van haar grondtoon als v = 343 m/s?"; "(202 Hz zou de grondtoon zijn van dezelfde pijp met beide uiteinden open.)" |
 
 No meaning or physics errors: the node of the air's movement at a closed end with the largest pressure change there, the antinode at an open end, the odd harmonics of a pipe closed at one end, the inverse-square law and the decibel rules are all rendered exactly. The findings are style points, a few calques and two missing or misplaced English brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (Doppler: "komt $v + v_s$ in de plaats van $v - v_s$"); one suggested explanatory bracket left out as an addition. Status set to reviewed.

@@ -13,3 +13,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 7 | Staande golven, "De MIT-aantekeningen laten zien" | minor | Acceptable, but elsewhere "lecture notes" is "collegeaantekeningen" (term list, hs-1). | "De collegeaantekeningen van MIT laten zien" |
 
 The translation is faithful and the wave physics is worded correctly throughout: displacements add, nodes never move, antinodes have twice the single-wave amplitude, λₙ = 2L/n and the effect of tension are all stated as in English, and the terms follow the list. The findings are only about readability (nested brackets, two calques) and one caption that drops the second wave's speed.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (Doppler: "komt $v + v_s$ in de plaats van $v - v_s$"); one suggested explanatory bracket left out as an addition. Status set to reviewed.

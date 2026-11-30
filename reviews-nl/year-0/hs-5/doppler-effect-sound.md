@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Licht doet het ook, "de golflengte verandert met een fractie die gelijk is aan …" | minor | "met een fractie" is unclear in Dutch; the English means the relative change of the wavelength. | "de relatieve verandering van de golflengte (de verandering gedeeld door de golflengte zelf) is gelijk aan de snelheid van de bron naar ons toe of van ons af, gedeeld door de lichtsnelheid" |
 
 The Doppler physics survives translation well: the signs in every formula and worked example, the reason a moving source and a moving listener differ, and decision 8 ("baansnelheden" only where the page contrasts speeds with signed velocities) are handled correctly. One sentence turns "becomes" into a false equation and must be fixed; the rest are pronoun ambiguities in the first quiz question and small readability points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (Doppler: "komt $v + v_s$ in de plaats van $v - v_s$"); one suggested explanatory bracket left out as an addition. Status set to reviewed.
