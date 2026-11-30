@@ -15,8 +15,9 @@ Written 2026-11-30 by Account B (DUTCH-PLAN.md §5). **Every translator and revi
 
 - **TERMEN.md is binding.** Use its Dutch term for every term it lists, in every page, also when another word seems nicer in a single sentence. A term that is not listed yet: choose one, use it consistently on the page, and add it to your account's section of TERMEN.md in the same commit.
 - **English term in brackets at its first use on a page** (D6): "de roodverschuiving (redshift)", "de schaalfactor (scale factor)". Only for terms of the subject, not for ordinary words, and only once per page. Not when the Dutch and English words are the same ("energie").
-- **Named laws and quantities:** prefer the "van" form: "de wet van Hubble", "de vergelijkingen van Friedmann", "de constante van Planck", "de metriek van Robertson en Walker". Where Dutch physics uses a compound, write it with a hyphen after the capital: "het Hubble-diagram", "de Fermi-energie" (TERMEN.md decides per term).
-- **Compounds** are one word ("horizonafstand", "deeltjeshorizon", "dichtheidsparameter"), with a hyphen only where Dutch spelling requires one: a clash of vowels ("zee-egel"), a symbol, letter or number ("x-as", "H₀-waarde", "3D-figuur"), or a proper name as above.
+- **Named laws and quantities:** prefer the "van" form where Dutch has one: "de wet van Hubble", "de vergelijkingen van Friedmann", "de constante van Planck", "de metriek van Robertson en Walker".
+- **Compounds with a name** ("dopplereffect" or "Doppler-effect", "taylorreeks" or "Taylor-reeks") are an open decision for the owner (TERMEN.md, Open decisions 1 and 2): until it is made, copy the spelling in TERMEN.md's main list exactly and never invent another one. (This line first said "a hyphen after the capital"; the official Dutch spelling usually joins such compounds, so the rule waits for the owner.)
+- **Other compounds** are one word ("horizonafstand", "deeltjeshorizon", "dichtheidsparameter"), with a hyphen only where Dutch spelling requires one: a clash of vowels ("zee-egel") or a symbol, letter or number ("x-as", "H₀-waarde", "3D-figuur").
 - Keep a word English only when Dutch physicists really use the English word, and TERMEN.md says so (for example "spin" and "quark"). "Dark energy" is not one of these: it is "donkere energie".
 
 ## 3. What is never translated
