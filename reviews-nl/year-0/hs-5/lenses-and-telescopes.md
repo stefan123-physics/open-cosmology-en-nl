@@ -19,3 +19,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 13 | Vergrootglas example and elsewhere, "vergrootglas" | minor | Subject term without the English term at first use (Opgave 3 explanation / section "Grootte" first mention). | First use in the body: "een vergrootglas (magnifying glass)". |
 
 The translation is accurate and faithful: every optics statement, sign and case (real/virtual, upright/upside down, larger/smaller) agrees with the English, and the v/b remark about Dutch books is correct. The findings are language and terminology only; the most useful changes are "sterkte" instead of "vermogen" for lens power and "opening"/"diafragma" instead of "apertuur".
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "de sterkte" for lens power, "de opening"/"het diafragma" for aperture, "de buiging" for diffraction. Status set to reviewed.

@@ -15,3 +15,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 9 | Toepassingen, "Platte schermen van het vloeibare-kristaltype (lcd)" | minor | Stiff construction. | "Platte schermen met vloeibare kristallen (lcd-schermen), op laptops, horloges en rekenmachines, ..." |
 
 The translation is complete and correct: every statement about which direction passes, the factor one half, Malus's law and the angle questions keeps its meaning, and quiz choices stay right or wrong as in English. The findings are minor: two ambiguous pronouns, a few stiff phrases and two missing English brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "de sterkte" for lens power, "de opening"/"het diafragma" for aperture, "de buiging" for diffraction. Status set to reviewed.

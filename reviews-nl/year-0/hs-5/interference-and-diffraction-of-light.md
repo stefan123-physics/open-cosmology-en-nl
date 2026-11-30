@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Interferentie, "elk zendt een warboel van korte uitbarstingen" | minor | Acceptable, but "uitbarstingen" sounds explosive for wave trains. | "elk zendt een warboel van korte golftreintjes met veel golflengten uit" |
 
 A careful, faithful translation: no meaning or physics errors were found, and "buiging" is reserved for diffraction throughout as the block's term choice requires. The findings are small language points and two missing English brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "de sterkte" for lens power, "de opening"/"het diafragma" for aperture, "de buiging" for diffraction. Status set to reviewed.
