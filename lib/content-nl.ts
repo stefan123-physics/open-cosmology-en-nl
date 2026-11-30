@@ -57,7 +57,7 @@ const englishRel = (p: Page) => p.file.split(path.sep).join("/");
 export function loadDutch(site: Site, dir = CONTENT_NL_DIR): DutchSite {
   const bySlug = new Map<string, DutchPage>();
   const problems: Problem[] = [];
-  if (!fs.existsSync(dir)) return { bySlug, problems };
+  if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) return { bySlug, problems };
 
   const walk = (d: string): string[] =>
     fs.readdirSync(/*turbopackIgnore: true*/ d, { withFileTypes: true }).flatMap((e) => {
@@ -77,7 +77,7 @@ export function loadDutch(site: Site, dir = CONTENT_NL_DIR): DutchSite {
     const expected = englishRel(en).replace(/^content\//, "content-nl/");
     if (file !== expected) problems.push({ level: "error", file, message: `must be at ${expected}, next to its English page's place` });
 
-    const { data, content } = matter(fs.readFileSync(full, "utf8"));
+    const { data, content } = matter(fs.readFileSync(/*turbopackIgnore: true*/ full, "utf8"));
     const fm = DutchFrontmatter.safeParse(data);
     if (!fm.success) {
       problems.push({ level: "error", file, message: fm.error.issues.map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`).join("; ") });

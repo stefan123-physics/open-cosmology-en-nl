@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { Course, Site } from "@/lib/content";
+import { localHref, type Lang } from "@/lib/i18n/lang";
 import { CollapseOnMobile } from "./CollapseOnMobile";
 import { yearName } from "@/lib/roman";
 import { ProgressTick } from "./progress/ProgressTick";
 
 /** Sidebar generated from the content folder: every page in the course, grouped by lecture. */
-export function CourseNav({ site, course, current }: { site: Site; course: Course; current?: string }) {
+export function CourseNav({ site, course, current, lang = "en" }: { site: Site; course: Course; current?: string; lang?: Lang }) {
+  const href = (h: string) => localHref(h, lang);
   const groups = new Map<number, typeof course.pages>();
   for (const p of course.pages) groups.set(p.lecture, [...(groups.get(p.lecture) ?? []), p]);
   const year = site.years.find((y) => y.number === course.year);
@@ -28,7 +30,7 @@ export function CourseNav({ site, course, current }: { site: Site; course: Cours
                 <ul>
                   {pages.map((p) => (
                     <li key={p.slug}>
-                      <Link href={p.href} aria-current={p.slug === current ? "page" : undefined}>
+                      <Link href={href(p.href)} aria-current={p.slug === current ? "page" : undefined}>
                         {p.title}
                         <ProgressTick slug={p.slug} />
                       </Link>
@@ -39,7 +41,7 @@ export function CourseNav({ site, course, current }: { site: Site; course: Cours
             );
           })}
         </ol>
-        <Link className="cn-index" href={course.href}>
+        <Link className="cn-index" href={href(course.href)}>
           Course overview →
         </Link>
       </details>
@@ -50,7 +52,7 @@ export function CourseNav({ site, course, current }: { site: Site; course: Cours
           <ul>
             {year.courses.map((c) => (
               <li key={c.id}>
-                <Link href={c.href} aria-current={c.id === course.id ? "true" : undefined}>
+                <Link href={href(c.href)} aria-current={c.id === course.id ? "true" : undefined}>
                   {c.ocwNumber} {c.title}
                 </Link>
               </li>
