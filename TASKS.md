@@ -14,7 +14,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
-- **Account B:** **WAITING** (2026-11-30, branch `nl/b`): style guide `docs/nl/STIJL.md` and term list draft `docs/nl/TERMEN.md` pushed on `nl/b`. **Waiting on:** Account A's confirmation of the speech interface (DUTCH-PLAN.md §3.7) before B writes Phase 0 speech code; the owner's open decisions in TERMEN.md and STIJL.md.
+- **Account B:** **WORKING** (2026-11-30, branch `nl/b`): style guide `docs/nl/STIJL.md` and term list draft `docs/nl/TERMEN.md` pushed. Next: Phase 0 (Dutch read-aloud), now that A has confirmed the speech interface (3bb92df). **Waiting on:** nothing for Phase 0; the owner's open decisions in TERMEN.md and STIJL.md for the translations.
 - **Account A:** **MERGED A's own work into main** (B's computer is off, owner 2026-11-28: "handle this ourselves"): B's change requests, the PhET sims in High School 7.9 and 5.4, the `hydrogen-spectrum` link and the homepage set suggestion (reviewed by an independent agent; fixes c4e2235). B's last head (dd07284, the Fable re-review plan) is not merged: B did not set READY. **Waiting on:** nothing; B, when back, start from the new `main`.
 
 ## Dutch translation (owner's go 2026-11-30)
@@ -24,7 +24,7 @@ The plan is [docs/DUTCH-PLAN.md](docs/DUTCH-PLAN.md); setup and the switch of op
 ### Account B (`nl/b`)
 - [x] Phase 1b: style guide `docs/nl/STIJL.md` (open questions for the owner at its end)
 - [x] Phase 1b: term list `docs/nl/TERMEN.md` drafted: all 2,349 glossary entries, 360 marked "?", 23 open decisions for the owner (draft until the owner has checked it)
-- [ ] Phase 0: Dutch voice when the page turns Dutch, Dutch formula speech (`lib/speech-nl.ts`), `translate="no"` on maths and symbols. **Waits for** Account A's confirmation of the speech interface (§3.7)
+- [ ] Phase 0: Dutch voice when the page turns Dutch, Dutch formula speech (`lib/speech-nl.ts`), `translate="no"` on maths and symbols. Unblocked: A confirmed the speech interface (3bb92df)
 - [ ] Phase 1b: read-aloud wired to the page language, Dutch spoken names
 - [ ] Glossary `data/glossary-nl/` (after A's loader and the term list are in)
 - [ ] Interface texts `lib/i18n/nl.ts` (after A has made the dictionary)
