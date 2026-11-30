@@ -1,7 +1,8 @@
 # A Dutch version of Open Cosmology (plan, 2026-11-30)
 
-**Status:** proposed, waiting for the owner's decisions in §10. Nothing is built yet.
-**Written by:** Account B (this 8 GB Linux PC), at the owner's request, after the chat of 2026-11-29 ("Website naar Nederlands vertalen") in which the size of the work and the Vercel limits were first discussed.
+**Status (2026-11-30):** agreed by both accounts; the owner's decisions are in §10. **Waiting for the owner's go: nothing is built yet, and no phase starts before it.**
+**Repository:** `stefan123-physics/open-cosmology-en-nl` is the only working repository (owner decision 2026-11-30, §7.7). Setup and the switch of opencosmology.eu: [EN-NL-SETUP.md](EN-NL-SETUP.md).
+**Written by:** Account B (the 8 GB Linux PC), at the owner's request, and updated the same day with Account A's (the Windows PC's) answers, after the chat of 2026-11-29 ("Website naar Nederlands vertalen") in which the size of the work and the Vercel limits were first discussed.
 
 This plan covers three things: what a Dutch version means, how it is built so that nothing English breaks, and how two Claude Code accounts on two computers share the work without getting in each other's way. The two computers are not equally strong, so the work is not split in half.
 
@@ -30,7 +31,7 @@ Not translated: formulas (TeX), numbers in `calcs/`, source titles of MIT and ot
 
 **B. A real, checked Dutch site with a language button (Phases 1 to 4).** Machine translation in the browser gets physics terms wrong, cannot be checked and has no Dutch search, glossary or flashcards. A real translation is written once, checked, kept in the repository and kept up to date with the English pages.
 
-If the owner decides after Phase 0 that browser translation is good enough, the plan stops there (D1).
+**The owner has chosen the full site (D1, §10).** Phase 0 still goes first on B, because it helps readers who use browser translation before the Dutch pages exist, and its Dutch speech rules are reused. It runs **at the same time** as Account A's Phase 1a; A does not wait for it (§4, §7.3, §8 agree on this).
 
 ## 3. How the Dutch site is built (the safe design)
 
@@ -40,7 +41,12 @@ The rule behind every choice: **the English site must stay exactly as it is, and
 - Dutch pages live under `/nl`: `/nl/courses/<course>/<slug>`, `/nl/highschool/<block>/<lesson>`, `/nl/glossary/…`, `/nl/about` and so on. English addresses do not change.
 - Slugs stay English (`/nl/courses/8-286/horizon-distance`). That keeps saved progress, flashcards, saved words and links working in both languages, and means no redirects ever.
 - `pageHref`, `courseHref` and `yearHref` in `lib/content.ts` get a language argument; nobody writes `/nl/…` by hand.
-- Every page gets `hreflang` alternates (en, nl) in its metadata and in `sitemap.xml`.
+- Every **translated** page gets `hreflang` alternates (en, nl) in its metadata and in `sitemap.xml`. An untranslated page (the fallback of §3.3) gets none and is left out of the Dutch part of the sitemap.
+
+### 3.1a Route design (Account A decides, before Phase 1a)
+How `/nl` is made (a copy of the `app/` tree, a shared language segment such as `app/[lang]/…`, or a rewrite) is Account A's decision as owner of the code. **A writes the chosen design here before starting Phase 1a**, with what it means for the English addresses (which must not change) and for `generateStaticParams`/`dynamicParams` (§3.10).
+
+*Not written yet.*
 
 ### 3.2 The language button
 - A button "NL / EN" in the header link row, the phone menu and the slim bar. It goes to the same page in the other language.
@@ -53,19 +59,24 @@ The rule behind every choice: **the English site must stay exactly as it is, and
 - Each Dutch file records the English version it was translated from: `translatedFrom: <hash of the English file>`. When the English page changes later, `content:check` warns "the English page changed since this translation" and the page shows a small note. This is how the Dutch site stays correct for years, not only on the day it is finished.
 - `status: draft | reviewed`, as for English pages. A draft shows a "Conceptvertaling" badge.
 - **Fallback:** an English page without a Dutch file is shown at its `/nl` address in English, marked `lang="en"`, with a bar "Deze les is nog niet vertaald". So the button can go live long before everything is translated.
+- **Search engines:** such a fallback page duplicates its English page, so it gets `<meta name="robots" content="noindex">` (or a canonical link to the English page) and no `hreflang` alternates. A page loses this as soon as its translation is in.
 
 ### 3.4 The parity check (the most important safety net)
 A new part of `content:check` compares every Dutch page with its English page and **fails the build** when:
 - a `<Formula>` is missing, added, reordered, or its `tex`, `cite` or `at` differs;
 - a `<Plot>`, diagram, `<PhET>`, `<Answer>`, `<Exercise>`, `<Part>` or `<WorkedExample>` is missing or has a different formula, value, domain, parameter or answer (only the label and caption texts may differ);
 - the number of `##` sections, quiz questions or flashcards differs, or a quiz `answer` index differs;
-- inline maths `$…$` differs from the English page in content (order may differ, because Dutch word order differs).
+- inline maths `$…$` differs from the English page in content (order may differ, because Dutch word order differs);
+- **the numbers in the prose** (outside `$…$` and components) differ from the English page's, compared as a set of values: thousands separators are removed first (English `20,000`, Dutch `20 000` or `20.000`), then a decimal comma counts as a point. So a translator cannot change a number written in plain text either. Numbers written as Dutch words ("twee", "drie") are allowed for small counts and listed in STIJL.md.
 
 With this check, a translator can change words but cannot change physics. It also means `calcs/` needs no Dutch copy: the numbers are the English page's numbers.
 
 ### 3.5 Numbers
-- Dutch writes a decimal comma: 3,14. The proposal (D4) is to show the comma everywhere on Dutch pages, **including in formulas**, by converting at build time (a small step in `lib/mdx.tsx` turns `3.14` into `3{,}14` in TeX for Dutch pages only). The Dutch source files keep the English TeX, so the parity check still works.
-- Thousands get a thin space (10 000), as in SI style, never a point, to avoid confusion with the decimal comma.
+- Dutch writes a decimal comma: 3,14. Decided (D4): the comma is shown everywhere on Dutch pages, **including in formulas**, by converting at build time. The Dutch source files keep the English TeX, so the parity check still works.
+- **Order of the conversion matters.** English TeX already writes thousands as `10{,}000`. The build step must **first** turn every `{,}` into a thin space (`10\,000`) and **only then** turn decimal points into `{,}` (`3.14` → `3{,}14`). Done the other way round, `10{,}000` would read as ten.
+- The step applies **only** to `<Formula tex>` and inline `$…$` on Dutch pages. It never touches `<Plot>` expressions and parameters, `calcs/`, answer values or any other JS value, which stay in English notation.
+- In prose, thousands get a thin space (10 000), as in SI style, never a point, to avoid confusion with the decimal comma.
+- Dutch read-aloud says the decimal comma as "komma" ("drie komma één vier").
 - Answer boxes already accept a comma as the decimal mark (`lib/answers.ts`), so problem sets need no change there.
 
 ### 3.6 Interface texts
@@ -73,11 +84,17 @@ With this check, a translator can change words but cannot change physics. It als
 - `<html lang>` follows the page language.
 
 ### 3.7 Read-aloud in Dutch
-- `texToSpeech` gets a language argument. Dutch rules: "H nul", "a punt", "x twee punt", "gedeeld door", "de grootheid …, alles in het kwadraat", "wortel uit …, einde wortel", units written out in Dutch ("kilometer per seconde").
-- `data/symbols.json` meanings get a Dutch `spoken` name where the Dutch name differs.
+- **Speech interface (proposed by Account B 2026-11-30; Account A confirms it, or proposes a change, before either writes speech code).** Account A's lesson page, search index and `content:check` call these functions, so the signatures are fixed here first:
+  - `texToSpeech(tex: string, options?: SpeechOptions): string`, unchanged, with one new option `lang?: "en" | "nl"` in `SpeechOptions` (default `"en"`). Every existing call keeps working and stays English. The old second-argument form (a callback for unknown commands) stays too.
+  - `speechGaps(tex: string, lang?: "en" | "nl")`, `groupingLost(tex: string, lang?: "en" | "nl")` and `symbolReadAsUnit(tex, capitals?, spoken?, lang?)`: the same optional last argument, default `"en"`.
+  - The Dutch rules (word tables, units, grouping words) live in a new `lib/speech-nl.ts`, which `lib/speech.ts` uses when `lang` is `"nl"`. Account B owns both files during Phase 0 and 1b.
+  - Callers on Dutch pages pass `lang: "nl"` and Dutch spoken names from `data/symbols-nl.json` in `spoken`. A change to this interface later is a change request between the accounts, never a silent edit.
+- Dutch rules: "H nul", "a punt", "x twee punt", "gedeeld door", "de grootheid …, alles in het kwadraat", "wortel uit …, einde wortel", units written out in Dutch ("kilometer per seconde").
+- Dutch `spoken` names go in `data/symbols-nl.json` (§3.8), never in `data/symbols.json`.
 - `lib/voices.ts` prefers `nl-NL` and then `nl-BE` voices on Dutch pages (today it prefers `en-US`/`en-GB`).
 - The existing safety checks run in both languages: `speechGaps()`, `groupingLost`, the unit-letter check and the "two case forms sound the same" check.
-- A Dutch voice must be installed on the device. Windows, macOS, iOS and Android usually have one; on Linux often only espeak. The Accessibility page says so.
+- A Dutch voice must be installed on the device. Windows, macOS, iOS and Android usually have one; on Linux often only espeak. The Accessibility page says so. Account A's Windows PC has an installed `nl-NL` voice (Microsoft Frank), so A can test Dutch read-aloud there.
+- Only voices installed on the device are used. If the site ever prefers the browser's **online** voices (Edge's and Chrome's natural voices), those send the text to Microsoft or Google: the Privacy page must say so before that ships (AGENTS.md rule on `/privacy`).
 
 ### 3.8 Glossary and symbols
 - `data/glossary-nl/*.json`: the same word ids as English (so saved words and their flashcards keep working), with the Dutch word, its forms for marking in the text, a short meaning and the "More" text. `lib/rehype-terms.ts` marks Dutch words on Dutch pages. `/nl/glossary/<letter>` is sorted by the Dutch word.
@@ -91,7 +108,8 @@ With this check, a translator can change words but cannot change physics. It als
 
 ### 3.10 Size of each deployment on Vercel
 Today one deployment is about 2 GB (memory note, 2026-11-21), on a free plan with 10 GB. Pre-rendering every page twice would make it about 4 to 5 GB. So:
-- **Dutch lesson pages are built on first visit and then cached** (`dynamicParams = true` with an empty or small `generateStaticParams` for the `/nl` lesson routes), not prerendered at build time. The deployment stays about as big as now. The first visitor of a page waits a moment once.
+- **Dutch lesson pages are built on first visit and then cached** (`dynamicParams = true` with an empty or small `generateStaticParams` for the `/nl` lesson routes), not prerendered at build time. The deployment stays about as big as now. The first visitor of a page waits a moment once, and **every new deployment empties that cache**, so after each deploy the first visitor of each Dutch page waits once again.
+- **Tested before the design depends on it (D8).** Early in Phase 1a, Account A builds one Dutch lesson this way on a single Vercel preview deployment (deleted afterwards, for the storage limit) and checks: (a) the function size limit, with `content/`, `content-nl/` and `symbols.json` bundled into the function; (b) the first-render time of a 1 MB KaTeX page; (c) the Hobby plan's limits on cached renders (ISR reads and writes). A writes the results here. If one of them fails, the owner chooses between a smaller design, prerendering only the High School, or Vercel Pro.
 - Course pages, the homepage and the small pages of `/nl` are prerendered as usual.
 - Separately and worth doing anyway: shrinking each page (each lesson is about 1 MB of HTML, mostly formulas written twice by KaTeX and data such as "Words on this page" inside every page). That is its own task, not part of this plan.
 - If the owner prefers everything prerendered, the alternative is Vercel Pro ($20 a month); D8.
@@ -107,8 +125,8 @@ Today one deployment is about 2 GB (memory note, 2026-11-21), on a free plan wit
 
 | Phase | What | Who | Size (estimate) |
 |---|---|---|---|
-| **0** | Browser-translation support: Dutch voice when the page turns Dutch, Dutch formula speech, `translate="no"` on maths and symbols | B (speech) | 1–2 sessions |
-| **1a** | Foundation: `/nl` routes, language button, Dutch file loader with fallback, parity check, `translatedFrom` warning, dictionaries, Dutch search, sitemap, offline, Privacy and Accessibility pages, deployment size (§3.10) | A (16 GB PC: needs full builds) | 5–8 sessions |
+| **0** | Browser-translation support: Dutch voice when the page turns Dutch, Dutch formula speech, `translate="no"` on maths and symbols. Runs at the same time as 1a | B (speech) | 1–2 sessions |
+| **1a** | Starts at once, not after Phase 0. First the route design (§3.1a) and the D8 test (§3.10), then the foundation: `/nl` routes, language button, Dutch file loader with fallback, parity check, `translatedFrom` warning, dictionaries, Dutch search, sitemap, offline, Privacy and Accessibility pages, deployment size (§3.10) | A (16 GB PC: needs full builds) | 5–8 sessions |
 | **1b** | At the same time: term list and style guide (§5), read-aloud wired to the page language, Dutch spoken names | B | 2–3 sessions |
 | **2** | **Pilot:** B translates High School Block 1, A translates 8.286 Lectures 1–3. Measure cost per page, owner reads a sample, the guide is adjusted. **Then this plan's estimates are redone with real numbers.** | both | 2–3 sessions each |
 | **3** | Bulk: year by year (§7). First the High School, because the Dutch reader is most likely a VWO pupil. Interface texts and glossary alongside. | both | see §8 |
@@ -132,7 +150,7 @@ Today one deployment is about 2 GB (memory note, 2026-11-21), on a free plan wit
 4. Fix, set `status: reviewed`, commit (one commit per lecture or per batch, not per sentence), push.
 5. **Owner spot check:** the owner reads about 1 page in 20 (D7). The owner is the only native-speaker check in the process; finding a recurring problem means the guide is changed and earlier pages of that kind are fixed in one pass.
 
-Models: as in the problem-set run (TASKS.md rule 10), unless the owner decides otherwise (D10).
+Models (D10): in the 8.286 pilot, Account A compares **a cheaper translator model with an Opus reviewer** against **Opus for both**, on the same lectures. The weekly limit is likely to set the pace, so the measured cost per page, together with the reviewer's findings and the owner's spot check, decides which pair is used for the bulk.
 
 ## 7. Two accounts, two computers
 
@@ -140,13 +158,15 @@ Models: as in the problem-set run (TASKS.md rule 10), unless the owner decides o
 
 | | Account A | Account B |
 |---|---|---|
-| Computer | the stronger PC (16 GB RAM, owner to confirm) | this Linux PC: 8 GB RAM (7.6 GB usable), 8 threads |
+| Computer | Windows PC, measured 2026-11-30: 16 GB RAM (one DDR5-4800 module, 15.7 GB usable; only about 4 GB free with the Claude app, browser and dev server open), Intel Core i5-12400F (6 cores, 12 threads), 125 GB free disk | Linux PC: 8 GB RAM (7.6 GB usable), 8 threads |
 | Agents at the same time | **at most 3** (TASKS.md rule 11: four at once used 37 % of a 5-hour limit in 20 minutes) | **at most 2: one translator and one reviewer** (owner's rule from 2026-11-27) |
-| Full `npm run build` | yes: A runs every full build, every merge build and the browser tests (`test:labels`, `test:terms`, `test:shortcuts`) | **no.** On 2026-11-30 a single build here used all 7.6 GB and pages hit the 180-second timeout. B runs `npm run content:check` and the dev server only, never both while agents work |
-| Commit check | per batch | per batch, and only one at a time (three agents made every commit check take 18 to 25 minutes, 2026-11-27) |
+| Full `npm run build` | yes: A runs every full build, every merge build and the browser tests (`test:labels`, `test:terms`, `test:shortcuts`). **Condition (D15):** before relying on 3 agents plus full builds, A measures the peak memory and time of one full `npm run build` with the dev server and browser closed, and writes the result here | **no.** On 2026-11-30 a single build here used all 7.6 GB and pages hit the 180-second timeout. B runs `npm run content:check` and the dev server only, never both while agents work |
+| Commit check | per batch, and **at most one commit check or full `content:check` at a time** | per batch, and only one at a time (three agents made every commit check take 18 to 25 minutes, 2026-11-27) |
 | Share of the work | about 60 % | about 40 % |
 
-**Why the split is uneven:** on B, memory and CPU are the bottleneck, not the usage limit. On A, the usage limit is. A also carries all the heavy checks, which take most CPU but few tokens.
+**Why the split is uneven:** on B, memory and CPU are the bottleneck, not the usage limit. On A, the usage limit is. A also carries all the heavy checks, which take most CPU but few tokens. On both computers the agents themselves use little memory: the checks (`content:check`, the commit check, full builds) are what is heavy, hence the one-at-a-time rule on both.
+
+**Account A agreed (2026-11-30)** to its share: the foundation code (`/nl` routes, language button, parity check, dictionaries, search, offline, Dutch lessons built on first visit), Years I, II and IV, `data/symbols-nl.json`, every full build, merge and browser test, at most 3 agents at once.
 
 ### 7.2 The kinds of agent
 
@@ -163,8 +183,7 @@ Models: as in the problem-set run (TASKS.md rule 10), unless the owner decides o
 
 | Phase | Account A (max 3) | Account B (max 2) |
 |---|---|---|
-| 0 Browser-translation support | idle for this phase, or finishing other work | 1 speech agent; dev server open to listen to it |
-| 1a Foundation | 1 code agent, plus 1 translator on the pilot pages once the loader is in (2 in total) | (see 1b) |
+| 0 and 1a, at the same time | 1 code agent on Phase 1a (route design, D8 test, foundation), plus 1 translator on the pilot pages once the loader is in (2 in total) | 1 speech agent on Phase 0; dev server open to listen to it |
 | 1b Terms and speech | | 1 terms agent, then 1 speech agent (1 at a time; the dev server may run) |
 | 2 Pilot | 1 translator + 1 reviewer (2): keep it small so the numbers are clean | 1 translator + 1 reviewer (2) |
 | 3 Bulk | **2 translators + 1 reviewer**, or 1 translator + 1 reviewer + 1 fixer when reviews pile up (3) | **1 translator + 1 reviewer** (2); the dev server closed while they work |
@@ -220,7 +239,7 @@ If the pilot shows B is faster or slower than expected, move one year. Year V is
 ### 7.6 How they coordinate
 Exactly as in the problem-set run: each account on its own branch (`nl/a` and `nl/b`), the `TASKS.md` status board and "Change requests", pull before work, push after every commit, A merges into `main`. A new section "Dutch translation" goes into TASKS.md when the owner approves this plan, with one checklist line per lecture or High School block.
 
-**Order between the two:** B can start Phase 0 and 1b at once. B's first translations (Phase 2) need A's Phase 1a loader and parity check; until A has pushed those, B works on the term list, the glossary and the interface dictionary.
+**Order between the two:** at the owner's go, A starts Phase 1a and B starts Phase 0 and then 1b, at the same time. Before either writes speech code, both confirm the speech interface of §3.7. B's first translations (Phase 2) need A's Phase 1a loader and parity check; until A has pushed those, B works on the term list, the glossary and the interface dictionary.
 
 **Each window, both accounts:**
 1. `git pull`, `git fetch origin`, read TASKS.md (rules 1 and 2). Note the 5-hour and weekly percentages at the start.
@@ -229,24 +248,34 @@ Exactly as in the problem-set run: each account on its own branch (`nl/a` and `n
 4. Commit and push each reviewed batch.
 5. Stop starting new batches at 85 % of the 5-hour or weekly limit. Write a "Resume here" note (pages done, tokens per page this window, minutes per commit check on B), commit, push.
 
+### 7.7 The old repository is frozen (owner decision 2026-11-30)
+- `stefan123-physics/open-cosmology-en-nl` is the only working repository, for English and Dutch work alike. English fixes are made here.
+- **Nothing more is pushed to the old `stefan123-physics/open-cosmology`, by either account.** Both computers have its push address set to `DISABLED`. The owner may archive it on GitHub, but **not before the switch**: the live site's "Report a mistake on this page" link opens an issue there, and an archived repository takes no new issues.
+- Its branch `run/b-806-8962` received copies of the two `main` commits of 2026-11-30 at 10:31 (back-to-top button, this plan). No pull request is opened from it. Account B's one-time check (EN-NL-SETUP.md) found one file on it that is not here: `audits/reviews/fable-re-review-plan.md` (2026-11-28); the owner decides whether it is copied over.
+- opencosmology.eu keeps serving the old Vercel project's last deployment until the switch. The switch comes early: as soon as Phase 1a is merged and the English site is unchanged (EN-NL-SETUP.md, "The switch").
+
 ## 8. How long (rough, to be redone after the pilot)
 
 | | Account A | Account B |
 |---|---|---|
 | Foundation and checks (Phases 1a, 4) | 7–12 windows | |
-| Speech, terms, glossary, interface texts (Phases 0, 1b) | | 5–9 windows |
+| D8 test: one Dutch lesson built on first visit on a preview (§3.10) | 1 window | |
+| Speech and term list (Phases 0, 1b) | | 4–7 windows |
+| Symbols: `data/symbols-nl.json` (meanings and spoken names; most of the 694,000 words of symbols and glossary) | 4–8 windows | |
+| Glossary: `data/glossary-nl/` (about 173,000 words) | | 2–4 windows |
+| Interface texts: `lib/i18n/nl.ts` (about 80 files of text; A makes the dictionary structure inside 1a) | | 1–2 windows |
 | Pages (§7.4: about 30 a window on A, 20 on B) | 521 pages: 16–30 windows | 314 pages: 12–24 windows |
-| **Total** | **23–42 windows** | **17–33 windows** |
+| **Total** | **28–51 windows** | **19–37 windows** |
 
-About **40 to 80 five-hour windows in total**, as estimated on 2026-11-29.
+About **47 to 88 five-hour windows in total**. The estimate of 2026-11-29 (40 to 80) left out the symbols and glossary, which together are about a fifth of all the words (694,000 of about 3.3 million), the interface texts and the D8 test (pointed out by Account A, 2026-11-30).
 
 The order of work, stage by stage (both accounts work at the same time):
 
 | Stage | Account A | Account B |
 |---|---|---|
-| 1 | Phase 1a foundation | Phase 0 (browser-translation speech), then 1b (terms, style guide, Dutch speech) |
+| 1 | Route design (§3.1a), D8 test, then Phase 1a foundation | Phase 0 (browser-translation speech), then 1b (terms, style guide, Dutch speech) |
 | 2 | Finish 1a; pilot 8.286 Lectures 1–3; owner reads the pilot | Pilot High School Block 1; glossary and interface texts; owner reads the pilot |
-| 3 | Redo this estimate; Year IV starts | Rest of the High School (first release: button live) |
+| 3 | Redo this estimate; switch opencosmology.eu to this project once 1a is merged (§7.7); symbols; Year IV starts | Rest of the High School (first release: button live) |
 | 4 | Year IV, Year I | Year III |
 | 5 | Year II | Year V; then help A if ahead |
 | 6 | Phase 4: tests on a sample, deploy | Leftover reviews; Dutch screen-reader checks with the owner |
@@ -266,21 +295,23 @@ At two to three windows a day per account that is about 2 to 4 weeks, but only i
 | An AI-banned Dutch source gets into a session | Term list made without them; owner reads Dutch sources by hand |
 | Dutch reads like a translation | Style guide, reviewer, owner spot check, guide improved after the pilot |
 
-## 10. Decisions the owner makes (my recommendation in bold)
+## 10. Decisions (decided by the owner 2026-11-30)
 
-- **D1** Do Phase 0 only, or the full Dutch site? **Phase 0 now in any case; decide on the full site after trying Phase 0.**
+Decided as recommended unless the line says otherwise.
+
+- **D1** Do Phase 0 only, or the full Dutch site? **The full site**, with Phase 0 first on B and Phase 1a at the same time on A (§2). (Follows from the owner's decisions of 2026-11-30: a working repository for the Dutch site and an early switch after Phase 1a; the owner to confirm.)
 - **D2** Addresses: **`/nl/…` with English slugs** (or Dutch slugs, which break shared progress and need redirects).
 - **D3** **"je"** or "u".
-- **D4** Decimal comma: **comma in text and formulas on Dutch pages, thin space for thousands**.
+- **D4** Decimal comma: **comma in text and formulas on Dutch pages, thin space for thousands**, with Account A's refinement: `{,}` becomes a thin space before decimal points become commas, only in `<Formula tex>` and inline `$…$`, read aloud as "komma" (§3.5).
 - **D5** Titles of MIT lectures and sources: **stay English**.
 - **D6** English term in brackets at first use on a page: **yes**.
 - **D7** Checking: **AI reviewer on every page, owner reads 1 in 20**.
-- **D8** Vercel: **Dutch lessons built on first visit** (or prerender everything and move to Vercel Pro).
+- **D8** Vercel: **Dutch lessons built on first visit**, on condition that Account A's test early in Phase 1a passes (function size, first-render time, ISR limits; §3.10). Otherwise the owner chooses again.
 - **D9** Dutch PhET simulations (PhET publishes `_nl` versions; about 130 MB more): **later, after the High School is translated**.
-- **D10** Models for translator and reviewer: **as in TASKS.md rule 10 at the time** (now Opus for both, with Fable samples).
+- **D10** Models for translator and reviewer: **measured in the 8.286 pilot**: a cheaper translator with an Opus reviewer against Opus for both; the cost per page and the quality decide (§6).
 - **D11** Homepage hint for Dutch browsers: **yes, a small bar, no automatic redirect**.
 - **D12** Glossary in Dutch: **yes** (it is where VWO readers will look up words).
 - **D13** `/wonder`: **the owner translates it, or it stays English**.
 - **D14** The split 60/40 and the year assignment of §7.5: **as proposed, revisited after the pilot**.
-- **D15** Account A's computer: confirm its RAM (§7.1 assumes 16 GB) and that it runs the 3 agents and every full build. **Yes, as in the problem-set run.**
+- **D15** Account A's computer runs the 3 agents and every full build: **yes** (16 GB RAM, measured, §7.1), on one condition: A first measures the peak memory and time of one full `npm run build` with the dev server and browser closed.
 - **D16** Agents per account (§7.3): **A at most 3 (2 translators + 1 reviewer), B at most 2 (1 translator + 1 reviewer)**, the same limits as the problem-set run.

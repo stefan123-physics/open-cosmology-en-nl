@@ -1,21 +1,28 @@
 # Setting up the English + Dutch project (2026-11-30)
 
-This repository, `stefan123-physics/open-cosmology-en-nl`, is where the Dutch version is built (plan: [DUTCH-PLAN.md](DUTCH-PLAN.md)). It started as a clone of `stefan123-physics/open-cosmology` at commit 38c3c47, with its full history. The live site (opencosmology.eu) still deploys from the old repository until the owner decides to switch.
+This repository, `stefan123-physics/open-cosmology-en-nl`, is where the Dutch version is built (plan: [DUTCH-PLAN.md](DUTCH-PLAN.md)). It started as a clone of `stefan123-physics/open-cosmology` at commit 38c3c47, with its full history.
+
+**Owner decision 2026-11-30: this is the only working repository.** The old `stefan123-physics/open-cosmology` is frozen: no more commits or pushes there, by either account. The owner may archive it on GitHub, but only after the switch: until then the live site's "Report a mistake on this page" link opens issues there, and an archived repository takes no new issues. English fixes are made here too. The live site (opencosmology.eu) keeps serving the old Vercel project's last deployment until the switch (see "The switch" below).
 
 ## Remotes
 
 | Remote | Repository | Use |
 |---|---|---|
-| `origin` | `stefan123-physics/open-cosmology-en-nl` | all Dutch work: pull and push here |
-| `upstream` | `stefan123-physics/open-cosmology` | fetch only, to bring in English fixes. Its push address is set to `DISABLED`, so nothing from here can be pushed to the live site's repository by mistake |
+| `origin` | `stefan123-physics/open-cosmology-en-nl` | all work, English and Dutch: pull and push here |
+| `upstream` | `stefan123-physics/open-cosmology` (frozen) | read only, for the one-time check below. Its push address is set to `DISABLED`, so nothing can be pushed there by mistake |
 
-## Account B (this Linux PC): done
+## Account B (the Linux PC): done 2026-11-30
 
 Folder `~/Documenten/Web Development/open-cosmology-en-nl`, remotes as above, `npm ci` run.
 
-## Account A (the other PC): to do once
+## Account A (the Windows PC): done 2026-11-30
 
-In the folder where the projects live:
+- Folder `Web Development\open-cosmology-en-nl`.
+- Remote `upstream` = `stefan123-physics/open-cosmology`, push address set to `DISABLED`.
+- `npm install` run (`package-lock.json` unchanged, so the same as `npm ci`).
+- `.venv` created from `requirements-dev.txt`; `npm run calc:test` passes (25,197 tests).
+
+For a later new computer, the steps were:
 
 ```bash
 git clone https://github.com/stefan123-physics/open-cosmology-en-nl.git
@@ -25,33 +32,31 @@ git remote set-url --push upstream DISABLED
 npm ci
 ```
 
-Then the Python tests: `python -m venv .venv`, then `.venv/Scripts/pip install -r requirements-dev.txt` on Windows or `.venv/bin/pip install -r requirements-dev.txt` on Linux and macOS.
-
-Do not copy the old folder: that would carry `node_modules`, `.next`, `.venv` and local settings (several GB) and the old remote.
+Then `python -m venv .venv` and `.venv/Scripts/pip install -r requirements-dev.txt` on Windows or `.venv/bin/pip install -r requirements-dev.txt` on Linux and macOS. Never copy an old project folder: that carries `node_modules`, `.next`, `.venv`, local settings and the old remote.
 
 ## Branches
 
 As in DUTCH-PLAN.md §7.6: Account A works on `nl/a`, Account B on `nl/b`, and only Account A merges into `main`.
 
-## Bringing in English changes
+## One-time check of the old repository (no longer a routine)
 
-When the old repository gets a fix that the Dutch project needs (Account A, before a merge):
+Since the old repository is frozen, nothing has to be brought in from it regularly. Checked once by Account B on 2026-11-30 (`git fetch upstream`, then every `upstream/*` branch compared with `main`):
 
-```bash
-git fetch upstream
-git merge upstream/main
-```
+- `upstream/main` has nothing that `main` here lacks.
+- `upstream/run/b-806-8962` holds copies of the two commits that went to `main` on 2026-11-30 (back-to-top button, Dutch plan) and **one file that is not here: `audits/reviews/fable-re-review-plan.md`** (commit dd07284, 2026-11-28, Account B's plan for a Fable re-review of a sample of the Opus-on-Opus pages, from 2026-12-03). It is waiting for the owner's decision whether to bring it here.
+- All other old branches (`ps-*`, `les-*`, `hs-block-*` …) only hold older versions of files that are on `main`.
 
-Fix conflicts, run the checks of TASKS.md rule 8, then push to `origin`.
+If anyone ever needs something from the old repository after all: `git fetch upstream`, then `git checkout upstream/<branch> -- <file>` (or `git cherry-pick`) on a branch here, never a push there.
 
 ## Vercel
 
 Create a new Vercel project from this repository in the Vercel dashboard (owner). Watch out:
 
-- **Storage is counted per Vercel account (team), not per project.** A new project on the same Hobby account shares the same 10 GB as the live site. Set it up like the old project: Git auto-deployments off, preview deployments off, deploy by hand, keep at most the live deployment and one backup.
-- Do not add the opencosmology.eu domain to it; it gets its own `*.vercel.app` address until the owner decides to switch.
-- Build Dutch lessons on first visit (DUTCH-PLAN.md §3.10), so each deployment stays about as small as now.
+- **Storage is counted per Vercel account (team), not per project.** The new project shares the same 10 GB as the old one. Set it up like the old project: Git auto-deployments off, preview deployments off, deploy by hand, keep at most the live deployment and one backup. The one exception is Account A's test of Dutch lessons built on first visit (DUTCH-PLAN.md §3.10), on one preview deployment that is deleted afterwards.
+- Until the switch it has only its own `*.vercel.app` address.
 
-## Still pointing at the old repository
+## The switch (owner decision 2026-11-30)
 
-AGENTS.md (section "Git"), TASKS.md and the "Report a mistake on this page" link still name `stefan123-physics/open-cosmology`. Change them when this project becomes the live site, not before: mistake reports should keep going to the live site's repository.
+- **When:** early, as soon as Phase 1a (DUTCH-PLAN.md §4) is merged and the English site is unchanged, so English fixes are not held back for weeks.
+- **How:** the owner removes opencosmology.eu (no hyphen) from the old Vercel project and adds it to the new one. Both projects are on the same Vercel account, so DNS does not change.
+- **Changed at the switch, not before:** AGENTS.md (section "Git"), TASKS.md and the "Report a mistake on this page" link still name `stefan123-physics/open-cosmology`. They move to `open-cosmology-en-nl` in the same deploy as the domain, so mistake reports always go to the repository that serves the live site.

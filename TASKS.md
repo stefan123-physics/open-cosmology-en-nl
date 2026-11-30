@@ -4,6 +4,8 @@ Two Claude Code accounts work on this repository at the same time, on two differ
 
 **Not the earlier two-PC work.** Account A and Account B are not "PC 1" and "PC 2" of docs/TWO-PC-WORKFLOW.md: that High School work is finished and its file is only a record. Old branches on GitHub (`hs-block-*`, `ps-*`, `problem-sets*`, `pc1/*`) are finished history: never check them out, build on them or push to them. Start only from the latest `main`. If this computer still has old local branches or uncommitted changes from earlier work, leave them alone and tell the owner.
 
+**Moved to a new repository (owner decision 2026-11-30).** All work now happens in `stefan123-physics/open-cosmology-en-nl`, English and Dutch. The old `stefan123-physics/open-cosmology` is frozen: no commits or pushes there by either account. Branch names below that live on the old repository (`run/a-8044-805`, `run/b-806-8962`) are history; the Dutch work uses `nl/a` and `nl/b` (docs/DUTCH-PLAN.md §7.6, §7.7; setup and the switch of opencosmology.eu: docs/EN-NL-SETUP.md). A "Dutch translation" section is added here at the owner's go.
+
 **Committing in this run.** AGENTS.md says "commit only when asked": for this run the owner asks both accounts to commit and push as rule 4 says.
 
 ## Status board (read this first; owner decision 2026-11-28)
@@ -12,7 +14,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
-- **Account B:** **READY TO MERGE**, nothing in progress. New since `main` fdcaa24: the lesson `rydberg-atoms-virial-theorem` (8.04 Lecture 23) and the link to it from `hydrogen-orbits-turning-points`; TASKS.md notes for A (Change requests: lectures without a page and the Ferreras 5.4 `coveredBy`; homepage set suggestion; OpenStax closed; sources research; UCL Press). **Waiting on:** A's merge. After that B is IDLE: no task is assigned to B.
+- **Account B:** **IDLE** (2026-11-30). Updated docs/DUTCH-PLAN.md and docs/EN-NL-SETUP.md with Account A's answers and the owner's decisions; nothing of the Dutch plan is started. B's old head dd07284 (the Fable re-review plan, `audits/reviews/fable-re-review-plan.md`) exists only on the frozen repository. **Waiting on:** the owner's go for Phase 0 and 1b, and the owner's decision whether to copy the Fable re-review plan here.
 - **Account A:** **MERGED A's own work into main** (B's computer is off, owner 2026-11-28: "handle this ourselves"): B's change requests, the PhET sims in High School 7.9 and 5.4, the `hydrogen-spectrum` link and the homepage set suggestion (reviewed by an independent agent; fixes c4e2235). B's last head (dd07284, the Fable re-review plan) is not merged: B did not set READY. **Waiting on:** nothing; B, when back, start from the new `main`.
 
 ## Rules
