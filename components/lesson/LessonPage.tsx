@@ -129,7 +129,7 @@ What is wrong (and, if you know, what it should be):
   // Glossary words with a meaning here (docs/GLOSSARY-PLAN.md): marked in the prose by lib/rehype-terms.ts.
   const terms = local.lang === "en" ? pageTerms(site, page) : [];
   // Spoken names that differ on this page ("v initial"): read-aloud reads them from data-spoken (lib/read-text.ts).
-  const spokenNames = pageSpoken(page);
+  const spokenNames = pageSpoken(page, local.lang);
   const spokenJson = Object.keys(spokenNames).length ? JSON.stringify(spokenNames) : undefined;
 
   return (
