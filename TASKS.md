@@ -15,7 +15,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
 - **Account B:** **IDLE** (2026-11-30). Updated docs/DUTCH-PLAN.md and docs/EN-NL-SETUP.md with Account A's answers and the owner's decisions; nothing of the Dutch plan is started. The Fable re-review plan (`audits/reviews/fable-re-review-plan.md`, B's old head dd07284) is copied here from the frozen repository. **Waiting on:** the owner's go for Phase 0 and 1b, and from 2026-12-03 the owner's go for the Fable re-review.
-- **Account A:** **WORKING** (2026-11-30, branch `nl/a`) on Dutch Phase 1a: speech interface confirmed (§3.7, on `main` 3bb92df: B may start speech code); now the route design (§3.1a), then the D15 build measurement, then the foundation. **Waiting on:** the owner creating the new Vercel project, for the D8 test.
+- **Account A:** **WORKING** (2026-11-30, branch `nl/a`) on Dutch Phase 1a: speech interface confirmed (§3.7, on `main` 3bb92df: B may start speech code); route design written (§3.1a); D15 measured (4 workers locally); now the foundation and the D8 test. **Waiting on:** nothing.
 
 ## Rules
 
@@ -219,8 +219,9 @@ Branches: Account A `nl/a`, Account B `nl/b`; only A merges into `main`. Ownersh
 Phase 1a (foundation):
 - [x] Speech interface (§3.7) confirmed with four additions, pushed to `main` 3bb92df, so B can write speech code.
 - [x] Route design written in §3.1a (one root layout, thin `app/nl/` routes, `useLang()` from the address).
-- [~] D15: one full `npm run build` measured (peak memory, time; dev server and browser closed), result in §7.1.
-- [ ] D8 test (§3.10): one Dutch lesson built on first visit on a Vercel preview; function size, first-render time, ISR limits. **Waiting on:** the owner creating the new Vercel project from this repository (EN-NL-SETUP.md "Vercel").
+- [x] D15: full build measured (§7.1): default 11 workers 3.5 min, free memory down to 0.01 GB; 4 workers 4.0 min, 3.2 GB free. Local builds now use 4 workers (`next.config.ts`).
+- [x] `vercel.json`: no Git-triggered deployments for `main`, `nl/**`, `run/**`, `ps-*` (the new project https://open-cosmology-en-nl.vercel.app shares the account's 10 GB); deploy by hand.
+- [ ] D8 test (§3.10): one Dutch lesson built on first visit on a Vercel preview (a `d8/…` branch, which still builds a preview); function size, first-render time, ISR limits. The project exists (owner, 2026-11-30).
 - [ ] `lib/content.ts`: language in `pageHref`, `courseHref`, `yearHref`; Dutch file loader for `content-nl/` with English fallback; `translatedFrom` hash and the "English changed" warning.
 - [ ] `/nl` routes (per §3.1a), `<html lang>`, fallback bar "Deze les is nog niet vertaald", noindex on fallback pages, `hreflang` and sitemap for translated pages.
 - [ ] Parity check in `content:check` (§3.4, prose numbers included) and the decimal-comma step for Dutch TeX (§3.5).

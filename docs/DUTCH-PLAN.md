@@ -191,6 +191,15 @@ Models (D10): in the 8.286 pilot, Account A compares **a cheaper translator mode
 | Commit check | per batch, and **at most one commit check or full `content:check` at a time** | per batch, and only one at a time (three agents made every commit check take 18 to 25 minutes, 2026-11-27) |
 | Share of the work | about 60 % | about 40 % |
 
+**D15 measured (Account A, 2026-11-30, `nl/a` at 7996860, dev server stopped, Chrome and the Claude app open):**
+
+| Full `npm run build` | Time | Peak memory of the build (all node processes) | Memory in use: before → peak (of 15.7 GB) | Lowest free |
+|---|---|---|---|---|
+| Next's default: 11 page workers | 3.5 min | 11.2 GB | 9.3 → 15.7 GB | **0.01 GB** |
+| 4 page workers (`experimental.cpus: 4`) | 4.0 min | 6.5 GB | 4.8 → 12.5 GB | 3.2 GB |
+
+Both passed (0 errors, 949 pages). With the default, the build alone filled the memory, so 3 agents beside it would have slowed the PC to a crawl. Since this measurement, `next.config.ts` builds with 4 workers locally (Vercel keeps its default), at the cost of about 30 seconds. **D15 holds with that setting**, as long as A runs one full build or commit check at a time and closes the dev server during full builds.
+
 **Why the split is uneven:** on B, memory and CPU are the bottleneck, not the usage limit. On A, the usage limit is. A also carries all the heavy checks, which take most CPU but few tokens. On both computers the agents themselves use little memory: the checks (`content:check`, the commit check, full builds) are what is heavy, hence the one-at-a-time rule on both.
 
 **Account A agreed (2026-11-30)** to its share: the foundation code (`/nl` routes, language button, parity check, dictionaries, search, offline, Dutch lessons built on first visit), Years I, II and IV, `data/symbols-nl.json`, every full build, merge and browser test, at most 3 agents at once.
