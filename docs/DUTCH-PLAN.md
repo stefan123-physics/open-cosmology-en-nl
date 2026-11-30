@@ -89,6 +89,23 @@ With this check, a translator can change words but cannot change physics. It als
   - `speechGaps(tex: string, lang?: "en" | "nl")`, `groupingLost(tex: string, lang?: "en" | "nl")` and `symbolReadAsUnit(tex, capitals?, spoken?, lang?)`: the same optional last argument, default `"en"`.
   - The Dutch rules (word tables, units, grouping words) live in a new `lib/speech-nl.ts`, which `lib/speech.ts` uses when `lang` is `"nl"`. Account B owns both files during Phase 0 and 1b.
   - Callers on Dutch pages pass `lang: "nl"` and Dutch spoken names from `data/symbols-nl.json` in `spoken`. A change to this interface later is a change request between the accounts, never a silent edit.
+  - **Confirmed by Account A (2026-11-30), checked against `lib/speech.ts` at 2ad58e2, with these additions:**
+    1. **General Dutch names come from inside the speech code, not only from `spoken`.** `lib/speech.ts` imports `data/symbols.json` itself for every symbol's name; `spoken` only carries the names that differ on one page (`pageSpoken` in `lib/symbols.ts`). So with `lang: "nl"`, `lib/speech-nl.ts` imports `data/symbols-nl.json` and uses its `spoken` names in place of the English ones (falling back to the English name where a Dutch one is missing, which `speechGaps(tex, "nl")` reports). Callers pass in `spoken` only the page's own Dutch names, from `pageSpoken(page, lang)`: Account A adds the `lang` argument to `pageSpoken` (A owns `lib/symbols.ts`).
+    2. **Two more functions get the same optional last argument:** `spokenOnPage(spoken, key, capitals, lang?)` ("capital R" becomes "hoofdletter R"; used by the symbol popups in `lib/symbols.ts`) and `spellLetters(words, lang?)` (the English spellings "eigh", "aitch" have Dutch counterparts; used by `lib/read-text.ts`). Default `"en"` for both.
+    3. **Language-neutral, no argument:** `pageCapitals`, `isCompound`, `groupTex` (they work on TeX, not on words).
+    4. **The shape of `data/symbols-nl.json` is fixed now**, so B can code against it before A fills it. `symbols.json` meanings have no ids, so a Dutch meaning is keyed by a short hash of its English text, the same idea as `translatedFrom`: when the English meaning changes, the Dutch one is reported as stale instead of silently pointing at the wrong meaning.
+       ```json
+       {
+         "<entry id>": {
+           "name": "<Dutch name, optional>",
+           "spoken": "<Dutch spoken name, optional>",
+           "meanings": {
+             "<first 8 hex of sha1 of the English meaning text>": { "text": "<Dutch meaning>", "spoken": "<optional>", "name": "<optional>" }
+           }
+         }
+       }
+       ```
+       Account A writes the loader (`lib/symbols-nl.ts`: lookup by id and English meaning, and the stale check in `content:check`) and a first file with the `spoken` names of the Greek letters and the 50 most used symbols, so B has real data to test with. Until then B may test with a local copy of that shape.
 - Dutch rules: "H nul", "a punt", "x twee punt", "gedeeld door", "de grootheid …, alles in het kwadraat", "wortel uit …, einde wortel", units written out in Dutch ("kilometer per seconde").
 - Dutch `spoken` names go in `data/symbols-nl.json` (§3.8), never in `data/symbols.json`.
 - `lib/voices.ts` prefers `nl-NL` and then `nl-BE` voices on Dutch pages (today it prefers `en-US`/`en-GB`).
