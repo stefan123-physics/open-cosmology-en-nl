@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import katex from "katex";
+import { noTranslate } from "@/lib/katex-html";
 import { MathText } from "./MathText";
 import { playCurve, type Sonification } from "./plot/sonify";
 import { plotPointLabels, PLOT_MARGIN, POINT_FONT } from "../lib/plot-labels";
@@ -355,7 +356,7 @@ export function Plot({
             <label key={k}>
               <span
                 className="plot-param"
-                dangerouslySetInnerHTML={{ __html: katex.renderToString(p.label ?? k, { throwOnError: false }) }}
+                dangerouslySetInnerHTML={{ __html: noTranslate(katex.renderToString(p.label ?? k, { throwOnError: false })) }}
               />
               <input
                 type="range"

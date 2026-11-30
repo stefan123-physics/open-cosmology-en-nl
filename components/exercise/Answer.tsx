@@ -4,6 +4,7 @@ import type { Ranges, Verdict } from "@/lib/answers";
 import { recordAnswer } from "@/lib/progress";
 import { useProgress } from "@/components/progress/useProgress";
 import { usePageSlug } from "./usePageSlug";
+import { noTranslate } from "@/lib/katex-html";
 
 /**
  * An answer box (docs/PROBLEM-SETS-DESIGN.md §4). Three types, chosen by the attribute present:
@@ -74,7 +75,7 @@ export function Answer(props: AnswerProps & Rendered) {
         if (!parsed.ok) return setPreview({ error: parsed.message });
         const tex = parsed.formula.tex(names);
         const render = (katex as any).default?.renderToString ?? katex.renderToString;
-        setPreview({ html: render(`\\displaystyle ${tex}`, { throwOnError: false, output: "htmlAndMathml" }), words: speech.texToSpeech(tex) });
+        setPreview({ html: noTranslate(render(`\\displaystyle ${tex}`, { throwOnError: false, output: "htmlAndMathml" })), words: speech.texToSpeech(tex) });
       });
     }, 250);
     return () => {

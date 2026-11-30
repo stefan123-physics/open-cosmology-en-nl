@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { usePathname, useRouter } from "next/navigation";
 import { chooseVoice, guessGender, hasBothGenders, languageVoices, loadVoices, type VoiceStyle } from "@/lib/voices";
 import { collectChunks, regionLabel, selectionChunks, type Chunk } from "@/lib/read-text";
+import { useDocumentLang } from "@/lib/i18n/use-document-lang";
 
 /**
  * Site-wide read-aloud engine (Web Speech API).
@@ -75,7 +76,8 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
   const autoReadPath = useRef<string | null>(null);
   const router = useRouter();
   const pathname = usePathname();
-  const lang = typeof document !== "undefined" ? document.documentElement.lang || "en-US" : "en-US";
+  // Follows <html lang> when it changes (browser translation, /nl pages), so the utterance language and voice do too.
+  const lang = useDocumentLang();
 
   // ---------- setup ----------
   useEffect(() => {

@@ -1,4 +1,5 @@
 import katex from "katex";
+import { noTranslate } from "./katex-html";
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -13,7 +14,7 @@ export function renderInlineTex(text: string): string {
   return parts
     .map((part) => {
       if (part.length > 2 && part.startsWith("$") && part.endsWith("$")) {
-        return katex.renderToString(part.slice(1, -1), { throwOnError: false, output: "htmlAndMathml" });
+        return noTranslate(katex.renderToString(part.slice(1, -1), { throwOnError: false, output: "htmlAndMathml" }));
       }
       return escapeHtml(part).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     })
@@ -21,5 +22,5 @@ export function renderInlineTex(text: string): string {
 }
 
 export function renderDisplayTex(tex: string): string {
-  return katex.renderToString(tex, { displayMode: true, throwOnError: false, output: "htmlAndMathml" });
+  return noTranslate(katex.renderToString(tex, { displayMode: true, throwOnError: false, output: "htmlAndMathml" }));
 }

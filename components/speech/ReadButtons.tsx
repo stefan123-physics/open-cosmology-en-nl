@@ -1,11 +1,13 @@
 "use client";
 import { useRef, useState } from "react";
 import { SpeakerIcon, useSpeech, VoicePanel } from "./SpeechProvider";
+import { useDocumentLang } from "@/lib/i18n/use-document-lang";
 
 /** "Listen to this page" with a quick voice switch and a settings popover. Used in page headers. */
 export function ReadPageControls() {
   const s = useSpeech();
   const [open, setOpen] = useState(false);
+  const lang = useDocumentLang();
   if (!s?.supported) return null;
   const reading = s.session?.scope === "page";
   const [a, b] = s.bothGenders ? ["Female", "Male"] : ["Higher", "Lower"];
@@ -29,7 +31,7 @@ export function ReadPageControls() {
       <button className="secondary small" aria-expanded={open} onClick={() => setOpen(!open)}>
         ⚙ Voice &amp; speed
       </button>
-      {open && <VoicePanel ctx={s} lang={document.documentElement.lang || "en-US"} />}
+      {open && <VoicePanel ctx={s} lang={lang} />}
       <span className="read-hint muted small">Tip: select any text to hear just that part.</span>
     </div>
   );

@@ -1,4 +1,5 @@
 import katex from "katex";
+import { noTranslate } from "@/lib/katex-html";
 import type { Page } from "@/lib/content";
 import { meaningsInYear, symbolHref, type GlossaryEntry, type SymbolEntry, type SymbolMeaning } from "@/lib/symbols";
 import { yearName } from "@/lib/roman";
@@ -18,7 +19,7 @@ export const KIND_LABEL: Record<SymbolEntry["kind"], string> = {
 };
 
 // The glyph is decorative (aria-hidden; the card's heading names the symbol), so it is rendered without MathML.
-const glyph = (s: string) => katex.renderToString(s, { throwOnError: false, output: "html" });
+const glyph = (s: string) => noTranslate(katex.renderToString(s, { throwOnError: false, output: "html" }));
 
 function Scope({ meaning, pages, pageBySlug }: { meaning: SymbolMeaning; pages: Page[]; pageBySlug: Map<string, Page> }) {
   if (meaning.pages?.length) {

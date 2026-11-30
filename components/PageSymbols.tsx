@@ -1,4 +1,5 @@
 import katex from "katex";
+import { noTranslate } from "@/lib/katex-html";
 import type { PageSymbol } from "@/lib/symbols";
 import { ReadSymbolsButton } from "@/components/speech/ReadButtons";
 
@@ -27,7 +28,7 @@ export function PageSymbols({ symbols }: { symbols: PageSymbol[] }) {
                 <span
                   className="ps-glyph"
                   data-noread
-                  dangerouslySetInnerHTML={{ __html: katex.renderToString(s.display, { throwOnError: false }) }}
+                  dangerouslySetInnerHTML={{ __html: noTranslate(katex.renderToString(s.display, { throwOnError: false })) }}
                 />{" "}
                 <a href={s.href}>{s.name}</a>
                 <span className="sr-only">.</span>

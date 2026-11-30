@@ -4,6 +4,7 @@ import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeSections from "./rehype-sections";
+import rehypeNoTranslate from "./rehype-no-translate";
 import rehypeTerms from "./rehype-terms";
 import { getSite } from "./content";
 import { pageTerms } from "./glossary";
@@ -103,6 +104,7 @@ export async function renderPage(page: Page, { terms = true }: { terms?: boolean
     remarkPlugins: [remarkGfm, remarkMath],
     rehypePlugins: [
       [rehypeKatex, { throwOnError: false, output: "htmlAndMathml" }],
+      rehypeNoTranslate,
       rehypeSections,
       [rehypeTerms, { entries, rank: (e: (typeof entries)[number]) => termRank(site, e) }],
     ],

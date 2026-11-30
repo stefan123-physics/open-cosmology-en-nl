@@ -1,4 +1,5 @@
 import katex from "katex";
+import { noTranslate } from "./katex-html";
 import { z } from "zod";
 import rawSymbols from "../data/symbols.json";
 import type { Page, Site } from "./content";
@@ -89,7 +90,7 @@ export type SymbolEntry = RawSymbol & {
 };
 
 function glyphsOf(tex: string): string {
-  const html = katex.renderToString(tex, { output: "html", throwOnError: false });
+  const html = noTranslate(katex.renderToString(tex, { output: "html", throwOnError: false }));
   return html
     .replace(/<[^>]*>/g, "")
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
@@ -244,7 +245,7 @@ export function symbolsOnPage(page: Page, hrefOf: (id: string) => string = (id) 
       out.push({
         id: s.id,
         display: s.display,
-        displayHtml: katex.renderToString(s.display, { output: "html", throwOnError: false }),
+        displayHtml: noTranslate(katex.renderToString(s.display, { output: "html", throwOnError: false })),
         glyphs: s.glyphs,
         compounds: s.compounds,
         kind: s.kind,

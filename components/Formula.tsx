@@ -27,7 +27,11 @@ export function Formula({ tex, cite, at, label, labelHtml, children, resolved, c
       <details className="formula-words" data-noread>
         <summary>In words</summary>
         {/* data-maths-words: read-aloud reads a selection here with its letters spelled, or from data-tex (lib/read-text.ts) */}
-        <p data-maths-words="" data-tex={tex}>{texToSpeech(tex, { capitals, spoken })}</p>
+        {/* translate="no": a browser translator would make mixed Dutch of it; the Dutch wording comes from texToSpeech
+            with lang "nl" once Dutch pages show it (docs/DUTCH-PLAN.md §3.7). */}
+        <p data-maths-words="" data-tex={tex} translate="no">
+          {texToSpeech(tex, { capitals, spoken })}
+        </p>
       </details>
       <div className="formula-cite" data-noread>
         Source:{" "}
