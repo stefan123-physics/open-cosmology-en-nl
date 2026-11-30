@@ -2553,6 +2553,15 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | number density | de deeltjesdichtheid | not "getalsdichtheid" | mass-energy-and-radiation |
 | Schwarzschild time | de Schwarzschildtijd | | falling-into-a-black-hole |
 | upper / lower indices | de bovenindices / onderindices | | geodesic-equation |
+| Planck team, Planck value, Planck measurements | het Planckteam, de Planckwaarde, de Planckmetingen | decision 1: no hyphen | cosmological-constant |
+| tension (negative pressure) | de trekspanning | not "spankracht" (a force) | cosmological-constant |
+| error bar | de foutbalk | | cmb-spectrum |
+| in the first place (= to begin with) | überhaupt, oorspronkelijk | never "in de eerste plaats" (= first and foremost) | cosmological-constant |
+| supernova (plural) | de supernovae | not "supernova's" | supernova-evidence |
+| galaxy survey | het overzicht van sterrenstelsels | | supernova-evidence |
+| fit, to fit, fitter | de fit, fitten, het fitprogramma | | supernova-evidence |
+| sample (statistics) | de steekproef | | supernova-evidence |
+| astronomical object | het object | not "voorwerp" (a physical object stays "voorwerp") | horizon-problem |
 | gravitational repulsion, repulsive gravity | de afstotende zwaartekracht | the main row is under "repulsive gravity"; not "gravitationele afstoting" | radiation-dominated-universe |
 | Bose–Einstein / Fermi–Dirac (distribution, occupation numbers) | van Bose en Einstein / van Fermi en Dirac | decision 2; the main list's hyphenated forms should follow | neutrinos-and-particle-counting |
 
