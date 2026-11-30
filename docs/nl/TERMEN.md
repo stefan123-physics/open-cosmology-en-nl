@@ -2569,6 +2569,13 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | relic monopoles | de overgebleven monopolen | | magnetic-monopoles |
 | partial lifetime | de partiële levensduur | | grand-unified-theories |
 | Higgs field, Higgs boson, Higgs doublet | het higgsveld, het higgsboson, het higgsdoublet | small letters as the main list ("?"); owner to confirm against decision 1 | higgs-field |
+| graceful exit problem | het "graceful exit"-probleem (het probleem van een soepele afloop van inflatie) | the gloss at first use on a page | false-vacuum |
+| reheating | *reheating* (het opnieuw verhitten van het heelal) | decision 21; the main list's "herverhitting" should follow | false-vacuum |
+| cosmological no-hair conjecture | het kosmologische no-hairvermoeden | next to the main list's "no-hairtheorema" | exponential-expansion |
+| patch (of space) | het gebiedje | | exponential-expansion |
+| to coast (expansion) | zonder aandrijving uitdijen | | inflation-solutions |
+| surface of last scattering | het oppervlak van de laatste verstrooiing | | inflation-solutions |
+| spatial coherence | de ruimtelijke coherentie | | false-vacuum |
 | gravitational repulsion, repulsive gravity | de afstotende zwaartekracht | the main row is under "repulsive gravity"; not "gravitationele afstoting" | radiation-dominated-universe |
 | Bose–Einstein / Fermi–Dirac (distribution, occupation numbers) | van Bose en Einstein / van Fermi en Dirac | decision 2; the main list's hyphenated forms should follow | neutrinos-and-particle-counting |
 

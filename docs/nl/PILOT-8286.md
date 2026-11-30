@@ -36,3 +36,9 @@ Added to Account A's section of TERMEN.md: de Hubbleparameter for "Hubble expans
 
 - **The owner's spot check** (D7). Suggested: `inflation-overview` (the longest, with Guth's two "wonders" and the later developments).
 - Problem Set 1 (Lecture 3) and the pages' Dutch read-aloud.
+
+## The bulk run that followed (2026-11-30, same day)
+
+With the owner's go, Account A translated the other 39 lessons of 8.286 (Lectures 4 to 23) the same way: Opus translators in batches of three or four lessons, up to three agents at a time, a blind Opus reviewer per batch, the translator applying the review, one commit per batch. **All 44 lessons of 8.286 are now in Dutch and reviewed.** The reviews found **6 errors** in the 39 lessons (a quiz choice that said the opposite, a right answer made stronger, "no single" made absolute, "fun to talk about" turned into "entertaining", a standing-wave condition garbled, "in the first place" read as "first and foremost"), all fixed, and about 200 minor findings (missing English brackets, calques, pronouns, bracket chains, "met" for a factor), all fixed or declined with a reason. Terms decided along the way are in Account A's section of TERMEN.md. Cost: the weekly limit went from 90 % to 94 % for the 39 lessons, about 0.1 % per page with Opus for both; the 5-hour window from 17 % to 48 %, about 0.8 % per page.
+
+Lessons for the next courses: give every batch the decisions of the earlier batches (TERMEN.md, Account A additions); the reviewer must check that a sentence reworded to pass the parity check kept its meaning; the parity check now accepts an English bracket term with a digit ("(3-sphere)").
