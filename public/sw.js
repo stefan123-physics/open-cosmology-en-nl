@@ -14,7 +14,7 @@
  * Requests for React Server Component data are never cached: if one fails offline, Next.js falls back to a normal
  * page load, which this worker can answer from the cache.
  */
-const VERSION = "6"; // bump when this file's logic changes
+const VERSION = "8"; // bump when this file's logic changes
 const SAVED = "oc-saved-v1";
 const VISITED = "oc-visited-v1";
 const ASSETS = "oc-assets-v1";
@@ -29,6 +29,9 @@ self.addEventListener("install", (event) => {
       for (const page of ["/offline", "/nl/offline"]) {
         try {
           await core.add(new Request(page, { cache: "reload" }));
+          // The offline page's own scripts, styles and fonts, so it works (styled, with its list of saved pages) even
+          // when the reader never saved anything: otherwise only the files of pages already visited are cached.
+          await cacheFilesOf(await (await core.match(page)).text());
         } catch {
           /* offline at install: try again next time */
         }
@@ -37,6 +40,32 @@ self.addEventListener("install", (event) => {
     })(),
   );
 });
+
+/** Cache the /_next/static/ files a page's HTML names (scripts, styles) and the fonts its styles name. */
+async function cacheFilesOf(html) {
+  const assets = await caches.open(ASSETS);
+  const files = new Set([...html.matchAll(/(?:src|href)="(\/_next\/static\/[^"?#]+)"/g)].map((m) => m[1]));
+  for (const file of files) {
+    try {
+      const cached = await assets.match(file);
+      if (cached && !file.endsWith(".css")) continue;
+      // A stylesheet already cached (the page loaded it) is still read for its fonts.
+      const response = cached || (await fetch(file));
+      if (!response.ok) continue;
+      if (file.endsWith(".css")) {
+        const css = await response.clone().text();
+        // Fonts are named relative to the stylesheet (url(../media/….woff2)).
+        for (const m of css.matchAll(/url\(["']?([^"')?#]+\.(?:woff2?|ttf))/g)) {
+          const font = new URL(m[1], self.location.origin + file).pathname;
+          if (font.startsWith("/_next/static/")) files.add(font);
+        }
+      }
+      await assets.put(file, response);
+    } catch {
+      /* skip this file */
+    }
+  }
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
