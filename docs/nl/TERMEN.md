@@ -2550,7 +2550,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | primed coordinates | de geaccentueerde coördinaten | | robertson-walker-spacetime |
 | Newtonian | newtoniaans | lower case | |
 | affine connection | de affiene connectie | decision 14; the main list's "affiene samenhang" (?) should follow | christoffel-symbols |
-| number density | de getalsdichtheid | | mass-energy-and-radiation |
+| number density | de deeltjesdichtheid | not "getalsdichtheid" | mass-energy-and-radiation |
 | Schwarzschild time | de Schwarzschildtijd | | falling-into-a-black-hole |
 | upper / lower indices | de bovenindices / onderindices | | geodesic-equation |
 
@@ -2596,3 +2596,5 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | hypotenuse | de schuine zijde | High School pilot | hs-1 |
 | lecture notes | collegeaantekeningen | High School pilot | hs-1 |
 | Galileo | Galilei. In formulas, stand-alone English words in \text{} are translated (STIJL §3) | High School pilot | hs-1 |
+| gravitational repulsion, repulsive gravity | de afstotende zwaartekracht | the main row is under "repulsive gravity"; not "gravitationele afstoting" | radiation-dominated-universe |
+| Bose–Einstein / Fermi–Dirac (distribution, occupation numbers) | van Bose en Einstein / van Fermi en Dirac | decision 2; the main list's hyphenated forms should follow | neutrinos-and-particle-counting |
