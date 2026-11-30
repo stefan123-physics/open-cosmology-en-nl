@@ -15,3 +15,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 9 | Cosmology callout, "terwijl de zwaartekracht altijd alleen aantrekt" | minor | "altijd alleen" is awkward for "only ever attracts". | "terwijl de zwaartekracht alleen maar aantrekt" |
 
 A careful, accurate translation: meaning, physics and every "miljard" are right, the electrostatics terms follow the Block 6 choices (influentie, behoud van lading, aarden, elementaire lading, geleider/isolator), and English terms are bracketed at first use. Only small calques and style points remain.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), except where a suggestion would add words the English does not have (the bracket for "de wet van Coulomb" stays at its first mention in running text). Status set to reviewed.

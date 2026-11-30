@@ -13,3 +13,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 7 | Same paragraph, "hun bundels elektronen" | minor | Dutch compound. | "hun elektronenbundels" |
 
 A precise translation: the field definitions, the direction of field lines (+ to −), the homogeneous field, decision 24 and the gravity comparison are all correct, and the Block 6 terms are used consistently with English brackets at first use. Only "spleet" for the plate gap and a few small phrasings need attention.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), except where a suggestion would add words the English does not have (the bracket for "de wet van Coulomb" stays at its first mention in running text). Status set to reviewed.

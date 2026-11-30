@@ -15,3 +15,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 9 | Probeer het zelf, "Controleer dat de afstand halveren de kracht vier keer zo groot maakt, dat een lading verdubbelen …" | minor | Infinitive as subject reads awkwardly. | "Ga na dat het halveren van de afstand de kracht vier keer zo groot maakt, dat het verdubbelen van één lading de kracht verdubbelt, …" |
 
 A correct and readable translation: physics, signs, quiz logic, decision 24 and the large number (10³⁹ as "duizend miljard miljard miljard miljard") are all right, and the terms (wet van Coulomb, constante van Coulomb, puntlading, omgekeerde-kwadratenwet, resulterende kracht) are as listed. The findings are an ambiguous "alleen", a wrong verb ("uitzwaaien") and small style points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), except where a suggestion would add words the English does not have (the bracket for "de wet van Coulomb" stays at its first mention in running text). Status set to reviewed.
