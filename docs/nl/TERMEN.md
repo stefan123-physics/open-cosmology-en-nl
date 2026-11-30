@@ -49,6 +49,9 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 25. **gravitational potential energy** (2026-11-30, High School Block 3): "de zwaarte-energie" for m g h near the Earth (Dutch school usage), "de gravitatie-energie" for the general form −GMm/r. Elastic potential energy is "de veerenergie"; the work–energy theorem "de wet van arbeid en energie"; net work "de nettoarbeid".
 26. **expansion rate** (2026-11-30, High School Block 3): H as the rate of expansion is "het uitdijingstempo" (not "de uitdijingssnelheid": H has unit 1/s, and the same pages use v for a real speed). Newton's shell results: "de schilstellingen van Newton".
 27. **thermodynamics words** (2026-11-30, High School Block 4): heat engine "de warmtemachine"; thermal conductivity "de warmtegeleidingscoëfficiënt" (λ, as Dutch school tables name it; "het warmtegeleidingsvermogen" as alternative); reversible/irreversible "omkeerbaar/onomkeerbaar" on High School pages ("reversibel/irreversibel" may stay on university pages); Carnot limit "het rendement van Carnot", Carnot cycle "de Carnotkringloop".
+28. **iodine** (2026-11-30, Claude at the owner's request, High School Block 7): "het jodium" (jodium-131, de jodiumtracer). Both "jood" (the chemistry name) and "jodium" are correct Dutch; "jodium" is the everyday and medical word (jodiumtabletten) and cannot be misread as "Jood" (a Jewish person).
+29. **uncertainty principle** (2026-11-30, Claude at the owner's request, High School Block 8): "de onbepaaldheidsrelatie (van Heisenberg)", the Dutch school and textbook term, on every page; in a quantum sense "uncertainty" is "de onbepaaldheid" (Δx, Δp), while a measurement uncertainty stays "de onzekerheid".
+30. **De Broglie wavelength** (2026-11-30, Claude at the owner's request): "de golflengte van De Broglie", as the main list has it (it avoids "de De Broglie-golflengte"); the hyphen example of decision 1 does not apply to this term. The thermal version on university pages keeps "de thermische De Broglie-golflengte".
 
 **Abbreviations**
 23. "OCW" is written "OpenCourseWare" in full (in the Netherlands OCW is the education ministry); "Eq." is "vergelijking" in full, never "vgl."; ODE is "GDV (gewone differentiaalvergelijking)"; rms is "de effectieve waarde (rms)".
@@ -576,7 +579,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | equation of motion | de bewegingsvergelijking |  | `equation-of-motion` |
 | Fourier transform | de Fouriertransformatie | het resultaat: de Fourier-getransformeerde | `fourier-transform` |
 | gravitational wave | de zwaartekrachtgolf | ? ook: de gravitatiegolf | `gravitational-wave` |
-| uncertainty principle | het onzekerheidsprincipe | ? ook: de onbepaaldheidsrelatie van Heisenberg | `uncertainty-principle` |
+| uncertainty principle | de onbepaaldheidsrelatie van Heisenberg | besluit 29 | `uncertainty-principle` |
 | hidden variable | de verborgen variabele |  | `hidden-variable` |
 | Huygens's principle | het principe van Huygens |  | `huygens-principle` |
 | longitudinal wave | de longitudinale golf |  | `longitudinal-wave` |
@@ -930,7 +933,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | threshold frequency | de grensfrequentie | ook: de drempelfrequentie | `threshold-frequency` |
 | Planck's constant | de constante van Planck |  | `plancks-constant` |
 | de Broglie relations | de betrekkingen van De Broglie | ook: de De Broglie-relaties | `de-broglie-relations` |
-| de Broglie wavelength | de golflengte van De Broglie | ? ook: de De Broglie-golflengte | `de-broglie-wavelength` |
+| de Broglie wavelength | de golflengte van De Broglie | besluit 30 | `de-broglie-wavelength` |
 | matter wave | de materiegolf |  | `matter-wave` |
 | entanglement | de verstrengeling |  | `entanglement` |
 | collapse of the wavefunction | de ineenstorting van de golffunctie | ? ook: de collaps van de golffunctie | `collapse-of-the-wavefunction` |
