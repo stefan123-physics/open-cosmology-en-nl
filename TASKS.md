@@ -245,7 +245,9 @@ Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, 
 - [ ] Phase 1b: read-aloud wired to the page language, Dutch spoken names
 - [x] High School Block 0 in Dutch: all 12 pages reviewed and fixed (6 errors, 114 minor); one deliberate deviation for the owner in powers-of-ten (the Dutch pages use the decimal comma)
 - [x] High School Block 2 in Dutch: all 14 pages reviewed and fixed (6 errors, about 180 minor); TERMEN.md decision 24 (weight is "de zwaartekracht") came out of it
-- [~] High School Block 3 in Dutch (started 2026-11-30)
+- [x] High School Block 3 in Dutch: all 13 pages reviewed and fixed; decisions 25 and 26
+- [~] High School Block 4 in Dutch: 9 of 11 pages reviewed; decision 27
+**Resume here (Account B, 2026-11-30, afternoon):** branch `nl/b`, everything pushed. Method (docs/nl/PILOT-HS1.md): per batch of three pages one translator agent, my parity script, `content:check`, one fresh reviewer agent writing `reviews-nl/…`, the translator applies the review, parity and `content:check` again, `status: reviewed`, commit, push; never more than two agents. The agent instructions and per-block term extracts live outside the repo (scratchpad), so a new session rebuilds them from docs/nl/STIJL.md, docs/nl/TERMEN.md (decisions 1 to 27) and the pages already done. Done: High School Blocks 0 to 3 and Block 4 pages 4.1 to 4.9 (60 pages reviewed). Next: review Block 4's "Towards the universe" and practice set, then Blocks 5 to 8.
 - [ ] Glossary `data/glossary-nl/` (after A's loader and the term list are in)
 - [ ] Interface texts `lib/i18n/nl.ts` (after A has made the dictionary) (note from the High School translations: the practice sets tell the reader to press "Controleren", so the answer box's "Check" button in `components/exercise/Answer.tsx` must be "Controleren" in Dutch)
 - [x] Phase 2 pilot: High School Block 1, all 12 pages translated, reviewed and fixed (`content-nl/year-0/hs-1/`, `reviews-nl/year-0/hs-1/`); measurements and lessons in docs/nl/PILOT-HS1.md. Not yet seen rendered (the `/nl` 404 change request) and not yet spot-checked by the owner
