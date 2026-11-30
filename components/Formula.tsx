@@ -30,10 +30,10 @@ export function Formula({ tex, cite, at, label, labelHtml, children, resolved, c
       <details className="formula-words" data-noread>
         <summary>{t["formula.inWords"]}</summary>
         {/* data-maths-words: read-aloud reads a selection here with its letters spelled, or from data-tex (lib/read-text.ts) */}
-        {/* translate="no": a browser translator would make mixed Dutch of it; the Dutch wording comes from texToSpeech
-            with lang "nl" once Dutch pages show it (docs/DUTCH-PLAN.md §3.7). */}
+        {/* translate="no": a browser translator would make mixed Dutch of it. A translated Dutch page shows the Dutch
+            wording from texToSpeech with lang "nl" (lib/speech-nl.ts, docs/DUTCH-PLAN.md §3.7). */}
         <p data-maths-words="" data-tex={tex} translate="no">
-          {texToSpeech(tex, { capitals, spoken })}
+          {texToSpeech(tex, { capitals, spoken, lang: dutch ? "nl" : "en" })}
         </p>
       </details>
       <div className="formula-cite" data-noread>
