@@ -23,3 +23,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 15 | Compare with mgh, "ongeveer 16% te veel" | minor | STIJL §4 writes "68 %" with a space where the English writes "%". (Most Dutch pages so far write "%" without a space; the owner may prefer to change STIJL instead.) | "ongeveer 16 % te veel" |
 
 Overall: an accurate and complete translation; the physics of the sign, the zero level and bound/unbound motion comes through correctly, and the escape-velocity addition is a sound fix for a contrast Dutch cannot make. The findings are two or three ambiguous pronouns, a few calques and spelling points, and missing brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error, plus decision 26 ("het uitdijingstempo") and the orchestrator's choices. Not applied: percent signs with a space (STIJL.md now keeps "16%"). **Deliberate addition for the owner (escape-speed):** a sentence explains the English *escape velocity*, since Dutch has one word for speed and velocity. Status set to reviewed.

@@ -24,3 +24,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 16 | Introduction "de gravitatiewet van Newton"; Only the mass inside pulls, "puntmassa"; The escape-speed question again, "gebonden" | minor | English term in brackets missing at first use (STIJL §2). | "de gravitatiewet van Newton (Newton's law of gravitation)", "één puntmassa (point mass)", "**gebonden** (bound)" |
 
 Overall: the cosmology wording is right throughout (uitdijing, kritieke dichtheid, Hubbleparameter versus constante van Hubble, Big Crunch and oerknal, the dated Guth claims and the later 1998 result), and nothing was added or dropped. The findings are one misleading "net als", the "them" rendering, an open term choice for "expansion rate", and a set of small language, spelling and citation-format points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error, plus decision 26 ("het uitdijingstempo") and the orchestrator's choices. Not applied: percent signs with a space (STIJL.md now keeps "16%"). **Deliberate addition for the owner (escape-speed):** a sentence explains the English *escape velocity*, since Dutch has one word for speed and velocity. Status set to reviewed.

@@ -19,3 +19,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 13 | After the Callout, "Les 3.11 komt met energie terug op banen" | minor | Awkward word order. | "Les 3.11 komt terug op banen, nu met energie: ..." |
 
 Overall: a faithful, complete and physically correct translation with the right binding terms throughout. One wording in the Callout ("tot rust kwam") says something the physics contradicts and should be changed; the rest are small calques, a pronoun slip and brackets placed after rather than at the first use.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error, plus decision 26 ("het uitdijingstempo") and the orchestrator's choices. Not applied: percent signs with a space (STIJL.md now keeps "16%"). **Deliberate addition for the owner (escape-speed):** a sentence explains the English *escape velocity*, since Dutch has one word for speed and velocity. Status set to reviewed.

@@ -29,3 +29,7 @@ Review of 2026-11-30 (language and meaning; formulas, components, answer-box val
 | 23 | Problem 4(c), 5(b) and elsewhere, "12%", "70%", "100%", "30%" | minor | STIJL §4 writes "68 %" with a space where the English writes "%" (most Dutch pages so far write it without a space; the owner may prefer to change STIJL). | "12 %", "70 %", "100 %", "30 %" |
 
 Overall: the set is complete and every statement still asks exactly what its answer box checks, with the right units and sign instructions and correct Dutch typing examples. Two sentences need fixing for physics or meaning (gravity's work in 1(b), and "zwaartekracht" given in m/s² in 11(b)); the rest are pronoun slips, calques and term consistency (centrale botsing, vrijmaken, expansion rate).
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error, plus decision 26 ("het uitdijingstempo") and the orchestrator's choices. Not applied: percent signs with a space (STIJL.md now keeps "16%"). **Deliberate addition for the owner (escape-speed):** a sentence explains the English *escape velocity*, since Dutch has one word for speed and velocity. Status set to reviewed.
