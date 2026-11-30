@@ -18,3 +18,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 12 | Het heelal, first paragraph, "Het heelal dijt uit" | minor | "uitdijen (expand)" is a subject term at its first use and has no English bracket (STIJL §2). Optional. | "Het heelal dijt uit (expands)" or "de uitdijing (expansion) van het heelal" at first use. |
 
 The translation is faithful and reads well; the cosmology terms are those of TERMEN.md and are used consistently, and every quiz choice is right or wrong in the same way as in English. The one error is the relative clause in the first section, which makes the piston push the gas; the rest are style and word-order points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (the gas pushes the piston), plus "de stap" for stages and decision 24 in the solutions; one finding reworded to keep the inline maths identical to the English. "Teller en noemer zijn verwisseld:" replaces "Omgekeerd:" in the mistake hints of this and the Block 3 practice set. Status set to reviewed.

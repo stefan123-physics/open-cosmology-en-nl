@@ -19,3 +19,7 @@ Review of 2026-11-30 (language and meaning; formulas, components, answer-box val
 | 13 | Opgave 8 (b), check, "en $1.2 \times 10^{5} \times 2.08 \times 10^{-3} = 249\ \text{J}$ weer" | minor | Word order. | "en $1.2 \times 10^{5} \times 2.08 \times 10^{-3}$ geeft weer $249\ \text{J}$" |
 
 Every statement still asks exactly what its answer box checks, the labels match the units and signs the boxes expect, and every choice and mistake hint keeps its English sense, so there are no meaning or physics errors. The Dutch is clear and natural for a VWO pupil; the findings are word choice ("fasen" for stages being the one most likely to confuse), word order and decision 24 in two solution sentences.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (the gas pushes the piston), plus "de stap" for stages and decision 24 in the solutions; one finding reworded to keep the inline maths identical to the English. "Teller en noemer zijn verwisseld:" replaces "Omgekeerd:" in the mistake hints of this and the Block 3 practice set. Status set to reviewed.
