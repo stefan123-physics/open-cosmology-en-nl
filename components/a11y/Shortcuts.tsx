@@ -1,18 +1,21 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { singleKeysOn } from "@/lib/reading-options";
+import { useT } from "@/lib/i18n/use-lang";
+import type { DictKey } from "@/lib/i18n/en";
 
-const SHORTCUTS: [string, string][] = [
-  ["?", "Show or hide this list"],
-  ["/  or  Ctrl K (⌘ K)", "Search the site"],
-  ["n", "Next lesson"],
-  ["p", "Previous lesson"],
-  ["j  /  k", "Next / previous section (in focus mode)"],
-  ["w  /  Shift W", "Next / previous marked word in a lesson (Enter explains it)"],
-  ["Alt +  /  Alt −", "Larger / smaller text"],
-  ["Alt 0", "Normal text size"],
-  ["Esc", "Close a panel, or stop reading aloud"],
-  ["Tab  /  Shift Tab", "Move between links and buttons"],
+/** The keys and what they do (the text from lib/i18n, in the page's language). */
+const SHORTCUTS: [string, DictKey][] = [
+  ["?", "sc.help"],
+  ["/  or  Ctrl K (⌘ K)", "sc.search"],
+  ["n", "sc.next"],
+  ["p", "sc.prev"],
+  ["j  /  k", "sc.section"],
+  ["w  /  Shift W", "sc.word"],
+  ["Alt +  /  Alt −", "sc.size"],
+  ["Alt 0", "sc.normal"],
+  ["Esc", "sc.esc"],
+  ["Tab  /  Shift Tab", "sc.tab"],
 ];
 
 /** The glossary marks that are shown as marked (the reading option decides, through CSS) and on screen. */
@@ -46,6 +49,7 @@ function moveToTerm(dir: 1 | -1): boolean {
 
 /** Global keyboard shortcuts ("n"/"p" for next/previous lesson) and a "?" help panel. */
 export function Shortcuts() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const closeBtn = useRef<HTMLButtonElement>(null);
 
@@ -90,28 +94,27 @@ export function Shortcuts() {
     <div className="search-overlay" onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}>
       <div className="search-panel shortcuts-panel" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" data-noread>
         <div className="ro-head">
-          <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+          <h2 id="shortcuts-title">{t["sc.title"]}</h2>
           <button ref={closeBtn} type="button" className="secondary small" onClick={() => setOpen(false)}>
-            Close
+            {t["ro.close"]}
           </button>
         </div>
         {/* Scrolls on its own when the list is taller than the window; focusable so arrow keys can scroll it. */}
-        <div className="shortcuts-body" tabIndex={0} role="region" aria-label="List of shortcuts">
+        <div className="shortcuts-body" tabIndex={0} role="region" aria-label={t["sc.list"]}>
         <table className="shortcuts-table">
           <tbody>
             {SHORTCUTS.map(([k, v]) => (
               <tr key={k}>
                 <th scope="row">
-                  <kbd>{k}</kbd>
+                  <kbd>{t["lang.other"] === "EN" ? k.replace(" or ", " of ") : k}</kbd>
                 </th>
-                <td>{v}</td>
+                <td>{t[v]}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="muted small">
-          The one-key shortcuts (<kbd>?</kbd> <kbd>/</kbd> <kbd>n</kbd> <kbd>p</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>w</kbd>) can be switched off
-          in Reading options (the &ldquo;Aa&rdquo; button), for example if they clash with a screen reader.
+          {t["sc.noteBefore"]} (<kbd>?</kbd> <kbd>/</kbd> <kbd>n</kbd> <kbd>p</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>w</kbd>) {t["sc.noteAfter"]}
         </p>
         </div>
       </div>
@@ -121,9 +124,10 @@ export function Shortcuts() {
 
 /** Footer button that opens the shortcuts panel. */
 export function ShortcutsButton() {
+  const t = useT();
   return (
     <button type="button" className="linklike" onClick={() => window.dispatchEvent(new Event("open-shortcuts"))}>
-      Keyboard shortcuts (?)
+      {t["sc.button"]}
     </button>
   );
 }
