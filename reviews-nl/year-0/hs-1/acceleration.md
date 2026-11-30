@@ -18,3 +18,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 Checked and fine: quiz choices keep their right/wrong sense; the speed/velocity split follows decision 8 ("baansnelheid" in the train check and for the car in a bend, "snelheid" elsewhere); "vertraging (deceleration)" matches the term list; "miljard" does not occur; no em dashes; no English words in `\text{}` (only `\text{ave}` in a subscript and units).
 
 Overall: a faithful, readable translation with no meaning, physics or number errors. The findings are style points, mostly "hetzelfde bedrag", one inconsistency with lesson 1.3 ("rise over run"), and the missing English terms in brackets, which should be added before review status.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any marked error, plus STIJL.md §2, §3, §4 and §5a applied throughout (English terms in brackets at first use, translated stand-alone \text{} words, semicolons in number lists, "bij t = ... s"). Status set to reviewed.

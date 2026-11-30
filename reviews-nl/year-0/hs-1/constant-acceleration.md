@@ -21,3 +21,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 Checked and fine: the method for choosing an equation, the table, the sign discussion and the braking example say exactly what the English says; "vertraging (deceleration)" and its reconciliation with lesson 1.4 are rendered correctly; quiz choices keep their sense; no `\text{}` words; no em dashes.
 
 Overall: a careful and natural translation with one meaning error ("5,0 m hoog op de helling" turns a distance along the ramp into a height). The rest are language points: Galilei, "Eq."/"Sec." written out, the gender of "trapezium", and missing English terms in brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any marked error, plus STIJL.md §2, §3, §4 and §5a applied throughout (English terms in brackets at first use, translated stand-alone \text{} words, semicolons in number lists, "bij t = ... s"). Status set to reviewed.

@@ -20,3 +20,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 Checked and fine: quiz choices and explanations keep their sense; "baansnelheid" in "Van de as af groeit de baansnelheid" is right (speed contrasted with velocity); "acht miljard jaar" and "miljarden jaren" are correct for billion; signs and areas below the axis are rendered correctly; no em dashes.
 
 Overall: accurate and complete, no meaning, physics or number errors. One formula still shows English in `\text{}`, the "rise over run" wording is not consistent with lesson 1.3, and several calques ("wint 0,75 m/s", "leest een raaklijn af aan", "op 14 s") and the missing English terms in brackets should be fixed.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any marked error, plus STIJL.md §2, §3, §4 and §5a applied throughout (English terms in brackets at first use, translated stand-alone \text{} words, semicolons in number lists, "bij t = ... s"). Status set to reviewed.
