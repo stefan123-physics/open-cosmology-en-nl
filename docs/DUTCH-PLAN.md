@@ -251,7 +251,7 @@ Exactly as in the problem-set run: each account on its own branch (`nl/a` and `n
 ### 7.7 The old repository is frozen (owner decision 2026-11-30)
 - `stefan123-physics/open-cosmology-en-nl` is the only working repository, for English and Dutch work alike. English fixes are made here.
 - **Nothing more is pushed to the old `stefan123-physics/open-cosmology`, by either account.** Both computers have its push address set to `DISABLED`. The owner may archive it on GitHub, but **not before the switch**: the live site's "Report a mistake on this page" link opens an issue there, and an archived repository takes no new issues.
-- Its branch `run/b-806-8962` received copies of the two `main` commits of 2026-11-30 at 10:31 (back-to-top button, this plan). No pull request is opened from it. Account B's one-time check (EN-NL-SETUP.md) found one file on it that is not here: `audits/reviews/fable-re-review-plan.md` (2026-11-28); the owner decides whether it is copied over.
+- Its branch `run/b-806-8962` received copies of the two `main` commits of 2026-11-30 at 10:31 (back-to-top button, this plan). No pull request is opened from it. Account B's one-time check (EN-NL-SETUP.md) found one file on it that is not here: `audits/reviews/fable-re-review-plan.md` (2026-11-28); at the owner's request it was copied here the same day, so nothing on the old repository is missing here.
 - opencosmology.eu keeps serving the old Vercel project's last deployment until the switch. The switch comes early: as soon as Phase 1a is merged and the English site is unchanged (EN-NL-SETUP.md, "The switch").
 
 ## 8. How long (rough, to be redone after the pilot)

@@ -43,7 +43,7 @@ As in DUTCH-PLAN.md §7.6: Account A works on `nl/a`, Account B on `nl/b`, and o
 Since the old repository is frozen, nothing has to be brought in from it regularly. Checked once by Account B on 2026-11-30 (`git fetch upstream`, then every `upstream/*` branch compared with `main`):
 
 - `upstream/main` has nothing that `main` here lacks.
-- `upstream/run/b-806-8962` holds copies of the two commits that went to `main` on 2026-11-30 (back-to-top button, Dutch plan) and **one file that is not here: `audits/reviews/fable-re-review-plan.md`** (commit dd07284, 2026-11-28, Account B's plan for a Fable re-review of a sample of the Opus-on-Opus pages, from 2026-12-03). It is waiting for the owner's decision whether to bring it here.
+- `upstream/run/b-806-8962` holds copies of the two commits that went to `main` on 2026-11-30 (back-to-top button, Dutch plan) and **one file that is not here: `audits/reviews/fable-re-review-plan.md`** (commit dd07284, 2026-11-28, Account B's plan for a Fable re-review of a sample of the Opus-on-Opus pages, from 2026-12-03). Copied here on 2026-11-30 at the owner's request (`git checkout upstream/run/b-806-8962 -- <file>`), so nothing on the old repository is missing here any more.
 - All other old branches (`ps-*`, `les-*`, `hs-block-*` …) only hold older versions of files that are on `main`.
 
 If anyone ever needs something from the old repository after all: `git fetch upstream`, then `git checkout upstream/<branch> -- <file>` (or `git cherry-pick`) on a branch here, never a push there.
