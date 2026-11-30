@@ -245,7 +245,7 @@ Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, 
 - [ ] Phase 1b: read-aloud wired to the page language, Dutch spoken names
 - [~] High School Block 0 in Dutch (started 2026-11-30, same method as the pilot, batches of four)
 - [ ] Glossary `data/glossary-nl/` (after A's loader and the term list are in)
-- [ ] Interface texts `lib/i18n/nl.ts` (after A has made the dictionary)
+- [ ] Interface texts `lib/i18n/nl.ts` (after A has made the dictionary) (note from the High School translations: the practice sets tell the reader to press "Controleren", so the answer box's "Check" button in `components/exercise/Answer.tsx` must be "Controleren" in Dutch)
 - [x] Phase 2 pilot: High School Block 1, all 12 pages translated, reviewed and fixed (`content-nl/year-0/hs-1/`, `reviews-nl/year-0/hs-1/`); measurements and lessons in docs/nl/PILOT-HS1.md. Not yet seen rendered (the `/nl` 404 change request) and not yet spot-checked by the owner
 
 ---
