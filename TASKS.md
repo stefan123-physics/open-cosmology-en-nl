@@ -14,7 +14,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
-- **Account B:** **IDLE** (2026-11-30, PC off; resume note in B's Dutch list). Phase 0 speech code, STIJL.md and the TERMEN.md draft are pushed on `nl/b`. **Waiting on:** A for the Phase 0 change request; the owner for the open decisions in TERMEN.md and STIJL.md.
+- **Account B:** **WORKING** (2026-11-30, branch `nl/b`): term decisions applied to TERMEN.md and STIJL.md. **Waiting on:** A for the Phase 0 change request (player follows the page language) and A's parity check before bulk translation.
 - **Account A:** **WORKING** (2026-11-30, branch `nl/a`) on Dutch Phase 1a: speech interface confirmed (§3.7, on `main` 3bb92df: B may start speech code); route design written (§3.1a); D15 measured (4 workers locally); now the foundation and the D8 test. **Waiting on:** nothing.
 
 ## Rules
@@ -236,6 +236,7 @@ Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, 
 ### Account B (`nl/b`)
 - [x] Phase 1b: style guide `docs/nl/STIJL.md` (open questions for the owner at its end)
 - [x] Phase 1b: term list `docs/nl/TERMEN.md` drafted: all 2,349 glossary entries, 360 marked "?", 23 open decisions for the owner (draft until the owner has checked it)
+- [x] Term decisions (2026-11-30): owner decided 1 to 6 and 17 (name compounds: "van" form or official joined spelling; quantum; English forms of Russian names; "notch" stays; impuls/stoot; oerknal/Big Crunch), Claude the other 16 for the owner to review; applied to 243 rows of TERMEN.md, STIJL.md updated
 - [x] Phase 0, B's part: `lang` in `lib/speech.ts` (English unchanged: 0 of 89,978 formulas differ), Dutch words `lib/speech-nl.ts`, `lib/read-text.ts` `pageSpeechLang()`, `lib/voices.ts` Dutch voices. A's part (player follows the page language, `translate="no"`, In words): Change requests
 - [ ] Phase 1b: read-aloud wired to the page language, Dutch spoken names
 - [ ] Glossary `data/glossary-nl/` (after A's loader and the term list are in)

@@ -16,9 +16,11 @@ Written 2026-11-30 by Account B (DUTCH-PLAN.md §5). **Every translator and revi
 - **TERMEN.md is binding.** Use its Dutch term for every term it lists, in every page, also when another word seems nicer in a single sentence. A term that is not listed yet: choose one, use it consistently on the page, and add it to your account's section of TERMEN.md in the same commit.
 - **English term in brackets at its first use on a page** (D6): "de roodverschuiving (redshift)", "de schaalfactor (scale factor)". Only for terms of the subject, not for ordinary words, and only once per page. Not when the Dutch and English words are the same ("energie").
 - **Named laws and quantities:** prefer the "van" form where Dutch has one: "de wet van Hubble", "de vergelijkingen van Friedmann", "de constante van Planck", "de metriek van Robertson en Walker".
-- **Compounds with a name** ("dopplereffect" or "Doppler-effect", "taylorreeks" or "Taylor-reeks") are an open decision for the owner (TERMEN.md, Open decisions 1 and 2): until it is made, copy the spelling in TERMEN.md's main list exactly and never invent another one. (This line first said "a hyphen after the capital"; the official Dutch spelling usually joins such compounds, so the rule waits for the owner.)
+- **Compounds with a name** (owner's decisions 1 and 2, TERMEN.md): the "van" form for laws, equations, constants, series, theorems and the like ("de vergelijking van Schrödinger", "de reeks van Taylor"), and for two names ("de benadering van Born en Oppenheimer"); otherwise one word with the name's capital ("het Dopplereffect", "de Lorentzkracht"), with a hyphen only where Dutch spelling needs one. Copy the spelling in TERMEN.md's main list exactly.
 - **Other compounds** are one word ("horizonafstand", "deeltjeshorizon", "dichtheidsparameter"), with a hyphen only where Dutch spelling requires one: a clash of vowels ("zee-egel") or a symbol, letter or number ("x-as", "H₀-waarde", "3D-figuur").
 - Keep a word English only when Dutch physicists really use the English word, and TERMEN.md says so (for example "spin" and "quark"). "Dark energy" is not one of these: it is "donkere energie".
+- **English jargon kept as it is** (TERMEN.md decision 21: *slow roll*, *free-streaming*, *feedback*, *reheating* and the others listed there) is written in italics, with a short Dutch explanation at its first use on a page.
+- **"quantum"**, not "kwantum", in compounds (decision 3). Russian names in their English form, as in the sources ("Zel'dovich", decision 4).
 
 ## 3. What is never translated
 
@@ -84,4 +86,4 @@ Check, in this order: meaning (every sentence there, nothing added or changed), 
 
 - **"High School"** in Dutch interface texts and headings: "Middelbare school", "Bovenbouw" or keep "High School" as the section's name?
 - **Year names:** "Jaar I" … "Jaar V", or "Eerste jaar" …?
-- **Guth's "notch"** and the other open terms: TERMEN.md, "Open decisions".
+- ~~Guth's "notch" and the other term questions~~: decided 2026-11-30, TERMEN.md "Decisions" ("notch" stays, explained at first use).

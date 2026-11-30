@@ -2,7 +2,7 @@
 
 Started 2026-11-30 by Account B (DUTCH-PLAN.md §5). **Binding for every translator and reviewer**, together with [STIJL.md](STIJL.md).
 
-**Status: draft, not yet checked by the owner.** The main list below gives a Dutch term for each of the 2349 entries of the site's glossary (`data/glossary/*.json`), drafted by two agents from the model's own knowledge, without any Dutch source (STIJL.md §7). 360 of them are marked "?" in the Note column: Dutch usage is split or the agent was not sure. The owner checks the list against Dutch sources by hand, starting with "Open decisions" and the "?" rows.
+**Status: draft; the decisions below are made (2026-11-30), the rows are not yet checked one by one by the owner.** The main list below gives a Dutch term for each of the 2349 entries of the site's glossary (`data/glossary/*.json`), drafted by two agents from the model's own knowledge, without any Dutch source (STIJL.md §7). 360 of them are marked "?" in the Note column: Dutch usage is split or the agent was not sure. The owner checks the list against Dutch sources by hand, starting with the "?" rows.
 
 ## How to use it
 
@@ -12,40 +12,40 @@ Started 2026-11-30 by Account B (DUTCH-PLAN.md §5). **Binding for every transla
 - The owner checks additions and moves them into the main list. A row the owner has checked is marked ✓ in its Note.
 - Symbols (meanings and spoken names) are not here: they go in `data/symbols-nl.json` (Account A), using these terms.
 
-## Open decisions (owner)
+## Decisions (2026-11-30)
 
-Each one covers many rows of the main list. Until the owner decides, translators use the term in the main list as it stands, and nobody changes these rows on their own.
+The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the rest at the owner's request ("my suggestions, you review"): they are binding for translators now, and the owner may change any of them; a change is made in the main list and noted here. Rows that follow a decision say so in their Note ("besluit N").
 
-**Spelling (affects dozens of rows)**
-1. **Compounds with a name.** The draft mixes "het Doppler-effect", "de Taylor-reeks" and "de Hubble-lengte" (a hyphen after the name) with the official Dutch spelling, which usually joins them ("dopplereffect", "taylorreeks"). Options: the official spelling everywhere; a hyphen everywhere; or the "van" form where it exists ("de reeks van Taylor", "de constante van Hubble") and the official spelling for the rest. STIJL.md §2 waits for this decision.
-2. **Two names in one compound:** "Born-Oppenheimerbenadering", "Navier-Stokesvergelijking", "Tully-Fisherrelatie" (as drafted), or a hyphen before the last part too, or the "van" form.
-3. **quantum or kwantum** in compounds (quantumteleportatie, fluxquantum, tweede quantisatie). The draft uses "quantum".
-4. **Russian names:** Dutch transliteration ("Zeldovitsj", "Ljapoenov", "Tsjerenkov") or the English forms ("Zel'dovich", "Lyapunov", "Cherenkov").
+**Spelling**
+1. **Compounds with one name** (owner): the "van" form for laws, equations, constants, series, theorems, principles, rules, relations, sums, limits, methods and criteria ("de wet van Hubble", "de constante van Hubble", "de vergelijking van Schrödinger", "de reeks van Taylor"); otherwise one word with the name's capital kept, the official rule ("het Dopplereffect", "de Lorentzkracht", "de Fouriertransformatie", "de Plancklengte"). A hyphen only where Dutch spelling needs one: vowels meeting ("de Hubble-expansie"), a name of several words ("de De Broglie-golflengte"), a letter or abbreviation ("de G-dwerg", "de RC-kring"), or for readability with three equal letters ("de Riemann-normaalcoördinaten"). Some eponyms are written in small letters in the Woordenlijst (for example "dopplereffect", "röntgenstraling"); the owner checks those by hand and corrects the main list where the Woordenlijst differs. Applied to 201 rows on 2026-11-30.
+2. **Two names** (owner): the "van" form with "en" ("de benadering van Born en Oppenheimer", "het effect van Sachs en Wolfe", "het heelal van Einstein en De Sitter"). One person with a double name stays one name ("het Levi-Civitasymbool").
+3. **quantum** (owner): "quantum" in compounds ("de quantummechanica", "het quantumgetal", "gequantiseerd"). Words that only look similar keep their spelling ("kwantitatief", "kwantificeren").
+4. **Russian names** (owner): the English forms of the sources ("Zel'dovich", "Sunyaev", "Lyapunov", "Cherenkov", "Bogoliubov").
 
-**Single terms with real alternatives**
-5. **notch** (Guth's unit of comoving distance, 8.286): keep "de notch" with an explanation, or a Dutch word ("de kerf", "het streepje").
-6. **impulse and momentum:** "impuls" is momentum in Dutch, so the draft has momentum "de impuls" and impulse "de stoot" (or "de krachtstoot"). The riskiest pair in the list.
-7. **concave and convex:** Dutch school usage often reverses the English sense ("concave up" is "convex"). Translators must not map these word for word; the owner fixes the wording once.
-8. **velocity and speed:** both "de snelheid", with "de snelheidsvector" where the vector matters?
-9. **action** (Lagrangian mechanics): "de werking" or "de actie" (also in "Einstein-Hilbert-werking", action-angle variables).
-10. **partition function:** "de toestandssom" or "de partitiefunctie".
-11. **event horizon:** "de gebeurtenissenhorizon" or "de waarnemingshorizon".
-12. **galaxy and galaxy cluster:** "het sterrenstelsel" (or "het melkwegstelsel"); "de cluster van sterrenstelsels", "de sterrenstelselcluster" or "de clusterhoop"; and short compounds like "spiraalstelsel".
-13. **Distances:** angular diameter distance "de hoekdiameterafstand" or "de hoekafstand"; luminosity distance "de lichtkrachtafstand" or "de helderheidsafstand"; proper distance "de eigenafstand" or "de fysische afstand".
-14. **Spacetime words:** timelike "tijdachtig" or "tijdsachtig"; null "lichtachtig"; connection "de samenhang" or "de connectie"; one-form "de 1-vorm", "de één-vorm" or "de covector".
-15. **degenerate:** "ontaard / de ontaarding" or "gedegenereerd / de degeneratie".
-16. **Hubble rate:** "de Hubble-parameter" for H(t) (as drafted) or "de expansiesnelheid"; H₀ "de Hubble-constante" or "de constante van Hubble".
-17. **Big Bang and Big Crunch:** "de oerknal" (as drafted) or "de big bang"; "de Big Crunch" or "de grote implosie".
-18. **Mechanics:** torque "het krachtmoment", "het moment" or "het draaimoment"; net force "de resulterende kracht" or "de nettokracht"; cross section "de werkzame doorsnede" (please confirm); Fermi's golden rule "de gulden regel" or "de gouden regel van Fermi".
-19. **Maths:** critical point "het kritieke punt" or "het stationaire punt" (f′ = 0); span "het opspansel", "de lineaire omhulling" or "het voortgebrachte deel"; similar matrices "gelijkvormig" or "gelijksoortig"; phase-plane sinks and sources "stabiele/instabiele spiraal en knoop" or "focus", "put", "bron".
-20. **e-fold:** "de e-voudiging", "een factor e", or keep "e-fold".
+**Single terms**
+5. **notch** (owner): "de notch", explained at its first use on a page as Guth's own unit of comoving distance.
+6. **momentum and impulse** (owner): momentum "de impuls", impulse "de stoot" ("krachtstoot" where it helps). Never "impuls" for impulse.
+7. **concave and convex**: translate by meaning, never word for word: "concave up" is "convex" (valley-shaped), "concave down" is "concaaf".
+8. **velocity and speed**: both "de snelheid"; "de snelheidsvector" only where the direction matters and the English stresses it.
+9. **action**: "de werking" ("het principe van de kleinste werking", "de werkingsvariabele", "de werking van Einstein en Hilbert").
+10. **partition function**: "de toestandssom".
+11. **event horizon**: "de waarnemingshorizon".
+12. **galaxy**: "het sterrenstelsel"; galaxy cluster "de cluster van sterrenstelsels".
+13. **distances**: angular diameter distance "de hoekdiameterafstand", luminosity distance "de lichtkrachtafstand", proper distance "de eigenafstand".
+14. **spacetime words**: timelike "tijdachtig", null "lichtachtig", connection "de connectie", one-form "de 1-vorm".
+15. **degenerate**: "ontaard", "de ontaarding".
+16. **Hubble rate**: "de Hubbleparameter" for H(t); H₀ "de constante van Hubble" (decision 1).
+17. **Big Bang and Big Crunch** (owner): "de oerknal"; "de Big Crunch" stays English.
+18. **mechanics**: torque "het krachtmoment", net force "de resulterende kracht", cross section "de werkzame doorsnede", Fermi's golden rule "de gulden regel van Fermi".
+19. **maths**: critical point "het kritieke punt" ("het stationaire punt" where f′ = 0), span "het opspansel", similar matrices "gelijkvormig", phase-plane sinks and sources "stabiele/instabiele spiraal" and "stabiele/instabiele knoop".
+20. **e-fold**: "de e-voudiging".
 
-**English jargon: keep or translate?**
-21. slow roll, free-streaming, feedback, bias, assembly bias, fuzzy dark matter, too big to fail, splashback, downsizing, chirp, firewall, reheating, fine-tuning, boost. The draft keeps most of them, marked "?".
-22. Strang and MIT names with no Dutch standard: row picture, column picture, special solution, exponential input theorem, cover-up method, vertically simple.
+**English jargon**
+21. Kept in English, in italics, with a short Dutch explanation at first use on a page: *slow roll*, *free-streaming*, *feedback*, *bias*, *assembly bias*, *fuzzy dark matter*, *too big to fail*, *splashback*, *downsizing*, *chirp*, *firewall*, *reheating*, *boost*. Translated: fine-tuning "de fijnafstemming".
+22. Strang's and MIT's own names with no Dutch standard (row picture, column picture, special solution, exponential input theorem, cover-up method, vertically simple): the drafted Dutch term, with the English name in brackets at first use (STIJL.md §2).
 
 **Abbreviations**
-23. "OCW" is also the Dutch education ministry: write "OpenCourseWare" in full? "Eq." as "vgl." (which also means "vergelijk") or "vergelijking" in full? "ODE" as "GDV" or "ODE"? "rms" as "de effectieve waarde"?
+23. "OCW" is written "OpenCourseWare" in full (in the Netherlands OCW is the education ministry); "Eq." is "vergelijking" in full, never "vgl."; ODE is "GDV (gewone differentiaalvergelijking)"; rms is "de effectieve waarde (rms)".
 
 **Notes on the data**
 - 48 ids appear in more than one glossary file (another meaning in another course). They have the same Dutch term everywhere, except `argument`, which is "de redenering" in the general list and "het argument" in 18.03 (a complex number's angle): two meanings, both right.
@@ -58,7 +58,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | English | Nederlands | Note | id |
 |---|---|---|---|
 | acceleration | de versnelling |  | `acceleration` |
-| velocity | de snelheid | ? vectorgrootheid; "speed" is ook snelheid (de grootte); owner: wel of niet "snelheidsvector" | `velocity` |
+| velocity | de snelheid | besluit 8: velocity en speed allebei "de snelheid"; "de snelheidsvector" alleen waar de richting ertoe doet | `velocity` |
 | average velocity | de gemiddelde snelheid |  | `average-velocity` |
 | instantaneous velocity | de momentane snelheid | ook: de ogenblikkelijke snelheid | `instantaneous-velocity` |
 | displacement | de verplaatsing |  | `displacement` |
@@ -99,7 +99,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | inertia | de traagheid | ook: de inertie | `inertia` |
 | inertial mass | de trage massa |  | `inertial-mass` |
 | gravitational mass | de zware massa |  | `gravitational-mass` |
-| net force | de resulterende kracht | ook: de nettokracht (VWO: F_res) | `net-force` |
+| net force | de resulterende kracht | besluit 18 (Claude, eigenaar controleert) | `net-force` |
 | Newton's first law | de eerste wet van Newton |  | `newtons-first-law` |
 | Newton's second law | de tweede wet van Newton |  | `newtons-second-law` |
 | Newton's third law | de derde wet van Newton |  | `newtons-third-law` |
@@ -120,9 +120,9 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | spring constant | de veerconstante |  | `spring-constant` |
 | restoring force | de terugdrijvende kracht |  | `restoring-force` |
 | virtual displacement | de virtuele verplaatsing |  | `virtual-displacement` |
-| impulse | de stoot | ? let op: "impuls" is in het Nederlands momentum; ook: de krachtstoot | `impulse` |
+| impulse | de stoot | besluit 6 (eigenaar) | `impulse` |
 | angular impulse | de impulsmomentstoot | ? geen vaste term; ook: de draaistoot | `angular-impulse` |
-| momentum | de impuls | ook: de hoeveelheid van beweging | `momentum` |
+| momentum | de impuls | besluit 6 (eigenaar) | `momentum` |
 | isolated system | het geïsoleerde systeem |  | `isolated-system` |
 | external force | de uitwendige kracht | ook: de externe kracht | `external-force` |
 | internal force | de inwendige kracht | ook: de interne kracht | `internal-force` |
@@ -163,7 +163,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | frequency | de frequentie |  | `frequency` |
 | hertz | de hertz |  | `hertz` |
 | period | de periode | ook: de trillingstijd, de omlooptijd | `period` |
-| torque | het krachtmoment | ? ook: het moment, het draaimoment | `torque` |
+| torque | het krachtmoment | besluit 18 (Claude, eigenaar controleert) | `torque` |
 | moment arm | de arm | ook: de momentarm | `moment-arm` |
 | angular momentum | het impulsmoment | ook: het draai-impulsmoment | `angular-momentum` |
 | rigid body | het starre lichaam |  | `rigid-body` |
@@ -228,10 +228,10 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | inverse function | de inverse functie | ook: de omgekeerde functie | `inverse-function` |
 | radian | de radiaal |  | `radian` |
 | unit circle | de eenheidscirkel |  | `unit-circle` |
-| critical point | het kritieke punt | ? ook: het stationaire punt (f′ = 0); het evenwichtspunt (dy/dt = f(y)); thermodynamica: het kritieke punt | `critical-point` |
+| critical point | het kritieke punt | besluit 19: "het kritieke punt"; in de analyse (f′ = 0) "het stationaire punt" | `critical-point` |
 | critical value | de kritieke waarde | ? ook: de stationaire waarde | `critical-value` |
 | inflection point | het buigpunt |  | `inflection-point` |
-| concave | concaaf | ? let op: "concave up" is in het Nederlands meestal "convex", "concave down" is "concaaf"; ook: hol, bol | `concave` |
+| concave | concaaf | besluit 7: vertaal naar betekenis, niet woord voor woord: "concave up" is "convex" (dalvormig), "concave down" is "concaaf" | `concave` |
 | asymptote | de asymptoot |  | `asymptote` |
 | second derivative test | de tweede-afgeleidetest | ? ook: het criterium van de tweede afgeleide; geen vaste Nederlandse term | `second-derivative-test` |
 | related rates | de gekoppelde veranderingssnelheden | ? geen vaste Nederlandse term; vaak omschreven | `related-rates` |
@@ -242,8 +242,8 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | induction | de inductie | natuurkunde: de elektromagnetische inductie; wiskunde: de volledige inductie | `induction` |
 | operator | de operator |  | `operator` |
 | annihilation operator | de annihilatieoperator | ? ook: de vernietigingsoperator | `annihilation-operator` |
-| Hubble rate | de Hubble-parameter | ? ook: de expansiesnelheid; H(t) heet in het Nederlands meestal Hubble-parameter, H₀ de Hubble-constante | `hubble-rate` |
-| e-fold | de e-voudiging | ? geen vaste term; ook: "een factor e"; in onderzoek vaak Engels "e-fold" | `e-fold` |
+| Hubble rate | de Hubbleparameter | besluit 16 (Claude, eigenaar controleert) | `hubble-rate` |
+| e-fold | de e-voudiging | besluit 20 (Claude, eigenaar controleert) | `e-fold` |
 | metric | de metriek |  | `metric` |
 | logarithm | de logaritme |  | `logarithm` |
 | natural logarithm | de natuurlijke logaritme |  | `natural-logarithm` |
@@ -252,7 +252,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | indefinite integral | de onbepaalde integraal |  | `indefinite-integral` |
 | definite integral | de bepaalde integraal |  | `definite-integral` |
 | integrand | de integrand |  | `integrand` |
-| Riemann sum | de Riemann-som | ook: de som van Riemann; Groene Boekje: Riemannsom | `riemann-sum` |
+| Riemann sum | de som van Riemann | ook: de som van Riemann; Groene Boekje: Riemannsom | `riemann-sum` |
 | fundamental theorem of calculus | de hoofdstelling van de integraalrekening | ? ook: de hoofdstelling van de analyse | `fundamental-theorem-of-calculus` |
 | dummy variable | de integratievariabele | ? ook: de gebonden variabele, de dummyvariabele (bij sommen: de sommatie-index) | `dummy-variable` |
 | integration | het integreren | ook: de integratie | `integration` |
@@ -286,7 +286,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | limit comparison | de limietvergelijkingstest | ? ook: het limietvergelijkingscriterium | `limit-comparison` |
 | power series | de machtreeks |  | `power-series` |
 | radius of convergence | de convergentiestraal |  | `radius-of-convergence` |
-| Taylor series | de Taylor-reeks | ook: de reeks van Taylor; Groene Boekje: Taylorreeks | `taylor-series` |
+| Taylor series | de reeks van Taylor | ook: de reeks van Taylor; Groene Boekje: Taylorreeks | `taylor-series` |
 | L'Hôpital's rule | de regel van l'Hôpital |  | `lhopital-rule` |
 | indeterminate form | de onbepaalde vorm |  | `indeterminate-form` |
 | trapezoidal rule | de trapeziumregel |  | `trapezoidal-rule` |
@@ -315,7 +315,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 |---|---|---|---|
 | field | het veld | algebra: het lichaam (België ook: veld) | `field` |
 | field theory | de veldentheorie | ook: de veldtheorie | `field-theory` |
-| quantum field theory | de kwantumveldentheorie |  | `quantum-field-theory` |
+| quantum field theory | de quantumveldentheorie |  | `quantum-field-theory` |
 | action at a distance | de werking op afstand |  | `action-at-a-distance` |
 | scalar field | het scalaire veld |  | `scalar-field` |
 | vector field | het vectorveld |  | `vector-field` |
@@ -323,7 +323,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | gravitational field | het gravitatieveld | ook: het zwaartekrachtveld | `gravitational-field` |
 | electric field | het elektrisch veld |  | `electric-field` |
 | magnetic field | het magnetisch veld |  | `magnetic-field` |
-| quantized | gekwantiseerd |  | `quantized` |
+| quantized | gequantiseerd |  | `quantized` |
 | energy | de energie |  | `energy` |
 | pressure | de druk |  | `pressure` |
 | energy density | de energiedichtheid |  | `energy-density` |
@@ -358,7 +358,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | circulation | de circulatie |  | `circulation` |
 | solid angle | de ruimtehoek |  | `solid-angle` |
 | Gauss's law | de wet van Gauss |  | `gauss-law` |
-| Gaussian surface | het Gauss-oppervlak | ? ook: het gaussoppervlak | `gaussian-surface` |
+| Gaussian surface | het Gaussoppervlak | ? ook: het gaussoppervlak | `gaussian-surface` |
 | electric potential | de elektrische potentiaal |  | `electric-potential` |
 | gravitational potential | de gravitatiepotentiaal |  | `gravitational-potential` |
 | equipotential | het equipotentiaalvlak | ook: de equipotentiaallijn | `equipotential` |
@@ -393,7 +393,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | voltmeter | de spanningsmeter | ook: de voltmeter | `voltmeter` |
 | ohmmeter | de ohmmeter |  | `ohmmeter` |
 | galvanometer | de galvanometer |  | `galvanometer` |
-| Lorentz force | de Lorentz-kracht | ? gangbare spelling: lorentzkracht | `lorentz-force` |
+| Lorentz force | de Lorentzkracht | ? gangbare spelling: lorentzkracht | `lorentz-force` |
 | tesla | de tesla |  | `tesla` |
 | gauss | de gauss |  | `gauss-unit` |
 | magnetic pole | de magnetische pool |  | `magnetic-pole` |
@@ -402,12 +402,12 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | Biot–Savart law | de wet van Biot en Savart | ook: de wet van Biot-Savart | `biot-savart-law` |
 | permeability of free space | de permeabiliteit van het vacuüm | ook: de magnetische veldconstante | `permeability-of-free-space` |
 | Ampère's law | de wet van Ampère |  | `amperes-law` |
-| Amperian loop | de Ampère-lus | ? geen vaste term; ook: de integratiekring | `amperian-loop` |
+| Amperian loop | de Ampèrelus | ? geen vaste term; ook: de integratiekring | `amperian-loop` |
 | Ampère–Maxwell law | de wet van Ampère-Maxwell |  | `ampere-maxwell-law` |
 | displacement current | de verschuivingsstroom |  | `displacement-current` |
 | solenoid | de solenoïde | ook: de (lange) spoel | `solenoid` |
 | toroid | de toroïde | ook: de ringspoel | `toroid` |
-| Helmholtz coil | de Helmholtz-spoel | ook: het spoelenpaar van Helmholtz | `helmholtz-coil` |
+| Helmholtz coil | de Helmholtzspoel | ook: het spoelenpaar van Helmholtz | `helmholtz-coil` |
 | velocity selector | het snelheidsfilter |  | `velocity-selector` |
 | mass spectrometer | de massaspectrometer |  | `mass-spectrometer` |
 | magnetization | de magnetisatie |  | `magnetization` |
@@ -441,7 +441,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | capacitive reactance | de capacitieve reactantie |  | `capacitive-reactance` |
 | inductive reactance | de inductieve reactantie |  | `inductive-reactance` |
 | power factor | de arbeidsfactor | ook: cos φ | `power-factor` |
-| rms | rms (effectieve waarde) | ? Nederlands: de effectieve waarde; de wortel uit het gemiddelde kwadraat | `rms` |
+| rms | de effectieve waarde (rms) | besluit 23 (Claude, eigenaar controleert) | `rms` |
 | quarter-wave antenna | de kwartgolfantenne |  | `quarter-wave-antenna` |
 
 ### 18.02
@@ -454,7 +454,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | tangent plane | het raakvlak |  | `tangent-plane` |
 | linear approximation | de lineaire benadering |  | `linear-approximation` |
 | quadratic approximation | de kwadratische benadering |  | `quadratic-approximation` |
-| taylor series | de Taylor-reeks | ook: de reeks van Taylor; Groene Boekje: Taylorreeks | `taylor-series` |
+| taylor series | de reeks van Taylor | ook: de reeks van Taylor; Groene Boekje: Taylorreeks | `taylor-series` |
 | total differential | de totale differentiaal |  | `total-differential` |
 | exact differential | de exacte differentiaal |  | `exact-differential` |
 | gradient | de gradiënt |  | `gradient` |
@@ -463,7 +463,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | local maximum | het lokale maximum |  | `local-maximum` |
 | global maximum or minimum | het globale maximum of minimum | ook: het absolute maximum of minimum | `global-extremum` |
 | saddle point | het zadelpunt |  | `saddle-point` |
-| degenerate | ontaard | ? ook: gedegenereerd (beide in gebruik) | `degenerate` |
+| degenerate | ontaard | besluit 15 (Claude, eigenaar controleert) | `degenerate` |
 | second derivative test | de tweede-afgeleidetest | ? ook: het criterium van de tweede afgeleide | `second-derivative-test` |
 | least squares | de kleinstekwadratenmethode | ook: de methode van de kleinste kwadraten | `least-squares` |
 | best-fit line | de best passende lijn | ook: de regressielijn | `best-fit-line` |
@@ -483,10 +483,10 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | adjoint matrix | de geadjugeerde matrix | ? ook: de adjunctmatrix | `adjoint-matrix` |
 | transpose | de getransponeerde | werkwoord: transponeren | `transpose` |
 | trivial solution | de triviale oplossing |  | `trivial-solution` |
-| Lorentz transformation | de Lorentz-transformatie | ook: de transformatie van Lorentz | `lorentz-transformation` |
+| Lorentz transformation | de Lorentztransformatie | ook: de transformatie van Lorentz | `lorentz-transformation` |
 | parametric curve | de geparametriseerde kromme | ook: de parameterkromme | `parametric-curve` |
 | cusp | de spits | ook: het keerpunt; donkere-materiehalo: de cusp (Engels gebruikt) | `cusp` |
-| velocity | de snelheid | vectorgrootheid; ? ook: de snelheidsvector | `velocity` |
+| velocity | de snelheid | besluit 8: velocity en speed allebei "de snelheid"; "de snelheidsvector" alleen waar de richting ertoe doet | `velocity` |
 | unit tangent vector | de eenheidsraakvector |  | `unit-tangent-vector` |
 | central force | de centrale kracht |  | `central-force` |
 | Kepler's second law | de tweede wet van Kepler | ook: de perkenwet | `keplers-second-law` |
@@ -514,7 +514,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | simply connected | enkelvoudig samenhangend |  | `simply-connected` |
 | topology | de topologie |  | `topology` |
 | torus | de torus |  | `torus` |
-| Möbius strip | de Möbius-band | ? ook: de möbiusband (gangbare spelling) | `mobius-strip` |
+| Möbius strip | de Möbiusband | ? ook: de möbiusband (gangbare spelling) | `mobius-strip` |
 | non-orientable | niet-oriënteerbaar |  | `non-orientable` |
 | diffusion | de diffusie |  | `diffusion` |
 | diffusion equation | de diffusievergelijking |  | `diffusion-equation` |
@@ -568,7 +568,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | electric displacement | de diëlektrische verschuiving | ook: de elektrische verschuiving | `electric-displacement` |
 | electromagnetic wave | de elektromagnetische golf |  | `electromagnetic-wave` |
 | equation of motion | de bewegingsvergelijking |  | `equation-of-motion` |
-| Fourier transform | de Fourier-transformatie | het resultaat: de Fourier-getransformeerde | `fourier-transform` |
+| Fourier transform | de Fouriertransformatie | het resultaat: de Fourier-getransformeerde | `fourier-transform` |
 | gravitational wave | de zwaartekrachtgolf | ? ook: de gravitatiegolf | `gravitational-wave` |
 | uncertainty principle | het onzekerheidsprincipe | ? ook: de onbepaaldheidsrelatie van Heisenberg | `uncertainty-principle` |
 | hidden variable | de verborgen variabele |  | `hidden-variable` |
@@ -583,7 +583,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | phased radar | de fasegestuurde radar | ? ook: de phased-arrayradar | `phased-radar` |
 | photoelectric effect | het foto-elektrisch effect |  | `photoelectric-effect` |
 | plane wave | de vlakke golf |  | `plane-wave` |
-| Poynting vector | de Poynting-vector | ook: de vector van Poynting | `poynting-vector` |
+| Poynting vector | de Poyntingvector | ook: de vector van Poynting | `poynting-vector` |
 | principal maximum | het hoofdmaximum |  | `principal-maximum` |
 | secondary maxima | de nevenmaxima |  | `secondary-maxima` |
 | probability wave | de waarschijnlijkheidsgolf |  | `probability-wave` |
@@ -593,7 +593,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | fast axis | de snelle as |  | `fast-axis` |
 | slow axis | de langzame as |  | `slow-axis` |
 | easy axis | de doorlaatrichting | ? ook: de transmissieas | `easy-axis` |
-| Schrödinger equation | de Schrödinger-vergelijking | ook: de vergelijking van Schrödinger; gangbare spelling: schrödingervergelijking | `schrodinger-equation` |
+| Schrödinger equation | de vergelijking van Schrödinger | ook: de vergelijking van Schrödinger; gangbare spelling: schrödingervergelijking | `schrodinger-equation` |
 | small angle approximation | de kleinehoekbenadering | ? ook: de benadering voor kleine hoeken | `small-angle-approximation` |
 | Snell's law | de wet van Snellius | Nederlandse naam (Willebrord Snel van Royen) | `snells-law` |
 | stiffness | de stijfheid |  | `stiffness` |
@@ -634,7 +634,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | direction field | het richtingsveld |  | `direction-field` |
 | existence and uniqueness theorem | de existentie- en uniciteitsstelling | ook: de stelling van Picard-Lindelöf | `existence-and-uniqueness-theorem` |
 | integral curve | de integraalkromme |  | `integral-curve` |
-| Jacobian matrix | de Jacobi-matrix | ? ook: de jacobiaan, de functionaalmatrix | `jacobian-matrix` |
+| Jacobian matrix | de Jacobimatrix | ? ook: de jacobiaan, de functionaalmatrix | `jacobian-matrix` |
 | linear combination | de lineaire combinatie |  | `linear-combination` |
 | linear operator | de lineaire operator |  | `linear-operator` |
 | linearly independent | lineair onafhankelijk |  | `linearly-independent` |
@@ -654,8 +654,8 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | particular solution | de particuliere oplossing |  | `particular-solution` |
 | complex conjugate | de complex geconjugeerde | ? ook: het complex toegevoegde | `complex-conjugate` |
 | complexify | complexificeren | ? geen vaste term; ook: complex maken | `complexify` |
-| concave | concaaf | ? ook: hol | `concave` |
-| convex | convex | ook: bol | `convex` |
+| concave | concaaf | besluit 7: vertaal naar betekenis, niet woord voor woord: "concave up" is "convex" (dalvormig), "concave down" is "concaaf" | `concave` |
+| convex | convex | besluit 7: vertaal naar betekenis, niet woord voor woord: "concave up" is "convex" (dalvormig), "concave down" is "concaaf" | `convex` |
 | constant coefficients | de constante coëfficiënten |  | `constant-coefficients` |
 | critically damped | kritisch gedempt |  | `critically-damped` |
 | overdamped | overgedempt | ook: overkritisch gedempt | `overdamped` |
@@ -672,7 +672,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | matrix exponential | de matrixexponentiaal | ? ook: de exponentiële van een matrix | `matrix-exponential` |
 | Euler's method | de methode van Euler |  | `eulers-method` |
 | Heun's method | de methode van Heun |  | `heuns-method` |
-| Runge–Kutta method | de Runge-Kutta-methode | ook: de methode van Runge-Kutta | `runge-kutta-method` |
+| Runge–Kutta method | de methode van Runge en Kutta | ook: de methode van Runge-Kutta | `runge-kutta-method` |
 | identically zero | identiek nul |  | `identically-zero` |
 | isocline | de isocline | ? ook: de isokline | `isocline` |
 | line element | het lijnelement |  | `line-element` |
@@ -690,9 +690,9 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | unit box | de eenheidsblokfunctie | ? ook: de rechthoekpuls | `unit-box` |
 | Volterra's principle | het principe van Volterra |  | `volterras-principle` |
 | weight function | de gewichtsfunctie | ? ook: de impulsresponsie | `weight-function` |
-| Laplace transform | de Laplace-transformatie | ook: de Laplace-getransformeerde (het resultaat) | `laplace-transform` |
+| Laplace transform | de Laplacetransformatie | ook: de Laplace-getransformeerde (het resultaat) | `laplace-transform` |
 | integrating factor | de integrerende factor |  | `integrating-factor` |
-| ODE | GDV (gewone differentiaalvergelijking) | ? ook de Engelse afkorting ODE wordt gebruikt | `ode` |
+| ODE | GDV (gewone differentiaalvergelijking) | besluit 23 (Claude, eigenaar controleert) | `ode` |
 | separable | separabel | ook: met scheidbare variabelen | `separable` |
 | variation of parameters | de variatie van constanten |  | `variation-of-parameters` |
 | characteristic equation | de karakteristieke vergelijking |  | `characteristic-equation` |
@@ -704,40 +704,40 @@ Each one covers many rows of the main list. Until the owner decides, translators
 
 | English | Nederlands | Note | id |
 |---|---|---|---|
-| timelike | tijdachtig | ? ook: tijdsachtig | `timelike` |
+| timelike | tijdachtig | besluit 14 (Claude, eigenaar controleert) | `timelike` |
 | spacelike | ruimteachtig |  | `spacelike` |
-| null | lichtachtig | ? ook: nul-; in het Engels "null" of "lightlike" | `null` |
+| null | lichtachtig | besluit 14 (Claude, eigenaar controleert) | `null` |
 | event | de gebeurtenis |  | `event` |
 | invariant | invariant |  | `invariant` |
-| Doppler effect | het Doppler-effect | ? gangbare spelling: dopplereffect | `doppler-effect` |
-| transverse Doppler effect | het transversale Doppler-effect |  | `transverse-doppler-effect` |
+| Doppler effect | het Dopplereffect | ? gangbare spelling: dopplereffect | `doppler-effect` |
+| transverse Doppler effect | het transversale Dopplereffect |  | `transverse-doppler-effect` |
 | aberration | de aberratie |  | `aberration` |
 | Friedmann equation | de vergelijking van Friedmann | ook: de Friedmann-vergelijking | `friedmann-equation` |
 | second Friedmann equation | de tweede vergelijking van Friedmann |  | `second-friedmann-equation` |
-| Galilean transformation | de Galilei-transformatie | ook: de transformatie van Galilei | `galilean-transformation` |
+| Galilean transformation | de Galileitransformatie | ook: de transformatie van Galilei | `galilean-transformation` |
 | Galilean invariance | de Galilei-invariantie |  | `galilean-invariance` |
 | inflation | de inflatie |  | `inflation` |
 | interval | het interval |  | `interval` |
 | spacetime interval | het ruimtetijdinterval |  | `spacetime-interval` |
 | kinetic energy | de kinetische energie |  | `kinetic-energy` |
-| Lorentz–FitzGerald contraction | de Lorentz-FitzGerald-contractie | ook: de contractie van Lorentz en FitzGerald | `lorentz-fitzgerald-contraction` |
+| Lorentz–FitzGerald contraction | de contractie van Lorentz en FitzGerald | ook: de contractie van Lorentz en FitzGerald | `lorentz-fitzgerald-contraction` |
 | length contraction | de lengtecontractie |  | `length-contraction` |
-| proper distance | de eigenafstand | ? ook: de fysische afstand | `proper-distance` |
+| proper distance | de eigenafstand | besluit 13 (Claude, eigenaar controleert) | `proper-distance` |
 | rapidity | de rapiditeit |  | `rapidity` |
 | strong equivalence principle | het sterke equivalentieprincipe |  | `strong-equivalence-principle` |
 | weak equivalence principle | het zwakke equivalentieprincipe |  | `weak-equivalence-principle` |
 | wavelength | de golflengte |  | `wavelength` |
 | 4-potential | de vierpotentiaal | ook: de 4-potentiaal | `four-potential` |
 | current 4-vector | de vierstroom | ? ook: de 4-stroomvector, de stroomviervector | `four-current` |
-| Lorentz matrix | de Lorentz-matrix |  | `lorentz-matrix` |
+| Lorentz matrix | de Lorentzmatrix |  | `lorentz-matrix` |
 | boost | de boost | ? Engels gebruikt; ook: de Lorentz-boost | `boost` |
 | aether drag | het meeslepen van de ether | ? ook: de ethermeesleping | `aether-drag` |
 | emission theory | de emissietheorie |  | `emission-theory` |
 | antimatter | de antimaterie |  | `antimatter` |
 | annihilation | de annihilatie |  | `annihilation` |
-| Compton scattering | de Compton-verstrooiing |  | `compton-scattering` |
+| Compton scattering | de Comptonverstrooiing |  | `compton-scattering` |
 | Coulomb's law | de wet van Coulomb |  | `coulombs-law` |
-| Lorentz force law | de wet van de Lorentz-kracht | ? ook: de formule voor de Lorentz-kracht | `lorentz-force-law` |
+| Lorentz force law | de wet van de Lorentzkracht | ? ook: de formule voor de Lorentz-kracht | `lorentz-force-law` |
 | fine tuning | de fijnafstemming | ? Engels "fine-tuning" ook gebruikt | `fine-tuning` |
 | fission | de splijting | ook: de kernsplijting | `fission` |
 | fusion | de fusie | ook: de kernfusie; smelten: het smelten | `fusion` |
@@ -757,10 +757,10 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | light cone | de lichtkegel |  | `light-cone` |
 | world line | de wereldlijn |  | `world-line` |
 | twin paradox | de tweelingparadox |  | `twin-paradox` |
-| Lorentz factor | de Lorentz-factor | ook: de gammafactor | `lorentz-factor` |
+| Lorentz factor | de Lorentzfactor | ook: de gammafactor | `lorentz-factor` |
 | muon | het muon |  | `muon` |
 | perihelion | het perihelium |  | `perihelion` |
-| Big Bang | de oerknal | ? ook: de big bang | `big-bang` |
+| Big Bang | de oerknal | besluit 17 (eigenaar) | `big-bang` |
 | gauge freedom | de ijkvrijheid |  | `gauge-freedom` |
 | proper length | de eigenlengte | ook: de rustlengte | `proper-length` |
 | Michelson–Morley experiment | het experiment van Michelson en Morley | ook: het Michelson-Morley-experiment | `michelson-morley-experiment` |
@@ -791,7 +791,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | row space | de rijruimte |  | `row-space` |
 | left nullspace | de linkernulruimte |  | `left-nullspace` |
 | four fundamental subspaces | de vier fundamentele deelruimten |  | `four-fundamental-subspaces` |
-| similar | gelijkvormig | ? ook: gelijksoortig | `similar` |
+| similar | gelijkvormig | besluit 19: "het kritieke punt"; in de analyse (f′ = 0) "het stationaire punt" | `similar` |
 | augmented matrix | de aangevulde matrix | ? ook: de uitgebreide matrix | `augmented-matrix` |
 | edge | de kant | ? ook: de tak (netwerken), de lijn, de boog | `edge` |
 | elimination | de eliminatie | ook: het vegen (Gauss-eliminatie) | `elimination` |
@@ -806,7 +806,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | rank | de rang |  | `rank` |
 | full rank | van volle rang |  | `full-rank` |
 | rank one | van rang één |  | `rank-one` |
-| span | het opspansel | ? ook: de lineaire omhulling, het voortgebrachte deel; werkwoord: opspannen | `span` |
+| span | het opspansel | besluit 19: "het kritieke punt"; in de analyse (f′ = 0) "het stationaire punt" | `span` |
 | special solution | de speciale oplossing | ? Strang-term, geen vaste Nederlandse term | `special-solution` |
 | stability | de stabiliteit |  | `stability` |
 | subspace | de deelruimte | ook: de lineaire deelruimte | `subspace` |
@@ -829,16 +829,16 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | empty set | de lege verzameling |  | `empty-set` |
 | Euler's formula | de formule van Euler |  | `eulers-formula` |
 | factorization | de factorisatie | ook: de ontbinding (in factoren) | `factorization` |
-| fast Fourier transform | de snelle Fourier-transformatie |  | `fast-fourier-transform` |
+| fast Fourier transform | de snelle Fouriertransformatie |  | `fast-fourier-transform` |
 | FFT | FFT (snelle Fourier-transformatie) |  | `fft` |
-| Fourier matrix | de Fourier-matrix |  | `fourier-matrix` |
-| Fourier series | de Fourier-reeks | ook: de reeks van Fourier; Groene Boekje: Fourierreeks | `fourier-series` |
-| Gauss–Jordan | de Gauss-Jordan-eliminatie | ook: de methode van Gauss-Jordan | `gauss-jordan` |
+| Fourier matrix | de Fouriermatrix |  | `fourier-matrix` |
+| Fourier series | de reeks van Fourier | ook: de reeks van Fourier; Groene Boekje: Fourierreeks | `fourier-series` |
+| Gauss–Jordan | de eliminatie van Gauss en Jordan | ook: de methode van Gauss-Jordan | `gauss-jordan` |
 | grounded | geaard |  | `grounded` |
-| Hadamard matrix | de Hadamard-matrix |  | `hadamard-matrix` |
+| Hadamard matrix | de Hadamardmatrix |  | `hadamard-matrix` |
 | incidence matrix | de incidentiematrix |  | `incidence-matrix` |
-| Jordan block | het Jordan-blok |  | `jordan-block` |
-| Jordan form | de Jordan-normaalvorm | ook: de normaalvorm van Jordan | `jordan-form` |
+| Jordan block | het Jordanblok |  | `jordan-block` |
+| Jordan form | de Jordannormaalvorm | ook: de normaalvorm van Jordan | `jordan-form` |
 | Kirchhoff's current law | de stroomwet van Kirchhoff | ook: de eerste wet van Kirchhoff, de knooppuntsregel | `kirchhoffs-current-law` |
 | linear combination | de lineaire combinatie |  | `linear-combination` |
 | linear regression | de lineaire regressie |  | `linear-regression` |
@@ -849,7 +849,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | sparse | ijl | ? ook: dunbezet; Engels "sparse" vaak gebruikt | `sparse` |
 | lossless | verliesvrij |  | `lossless` |
 | lossy | met verlies | ? ook: Engels "lossy" | `lossy` |
-| Markov matrix | de Markov-matrix | ook: de stochastische matrix | `markov-matrix` |
+| Markov matrix | de Markovmatrix | ook: de stochastische matrix | `markov-matrix` |
 | orthogonal matrix | de orthogonale matrix |  | `orthogonal-matrix` |
 | Gram–Schmidt | de methode van Gram-Schmidt | ook: het orthogonalisatieproces van Gram-Schmidt | `gram-schmidt` |
 | outlier | de uitschieter |  | `outlier` |
@@ -888,10 +888,10 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | standard deviation | de standaardafwijking | ook: de standaarddeviatie | `standard-deviation` |
 | uncertainty | de onzekerheid | ? ook: de onbepaaldheid | `uncertainty` |
 | spherical harmonics | de bolfuncties | ? ook: de sferische harmonischen | `spherical-harmonics` |
-| Legendre polynomials | de Legendre-polynomen | ook: de polynomen van Legendre | `legendre-polynomials` |
-| associated Legendre functions | de geassocieerde Legendre-functies |  | `associated-legendre-functions` |
+| Legendre polynomials | de Legendrepolynomen | ook: de polynomen van Legendre | `legendre-polynomials` |
+| associated Legendre functions | de geassocieerde Legendrefuncties |  | `associated-legendre-functions` |
 | Legendre's equation | de vergelijking van Legendre |  | `legendres-equation` |
-| Hermite polynomials | de Hermite-polynomen | ook: de polynomen van Hermite | `hermite-polynomials` |
+| Hermite polynomials | de Hermitepolynomen | ook: de polynomen van Hermite | `hermite-polynomials` |
 | central potential | de centrale potentiaal |  | `central-potential` |
 | effective potential | de effectieve potentiaal |  | `effective-potential` |
 | radial equation | de radiale vergelijking |  | `radial-equation` |
@@ -900,26 +900,26 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | scattering amplitude | de verstrooiingsamplitude |  | `scattering-amplitude` |
 | stationary phase | de stationaire fase |  | `stationary-phase` |
 | stationary state | de stationaire toestand |  | `stationary-state` |
-| time-independent Schrödinger equation | de tijdonafhankelijke Schrödinger-vergelijking | ? ook: tijdsonafhankelijke | `time-independent-schrodinger-equation` |
+| time-independent Schrödinger equation | de tijdonafhankelijke vergelijking van Schrödinger | ? ook: tijdsonafhankelijke | `time-independent-schrodinger-equation` |
 | probability density | de kansdichtheid | ook: de waarschijnlijkheidsdichtheid | `probability-density` |
 | probability current | de kansstroom | ook: de waarschijnlijkheidsstroom(dichtheid) | `probability-current` |
 | normalizable | normeerbaar |  | `normalizable` |
 | conservation of probability | het behoud van waarschijnlijkheid | ook: het kansbehoud | `conservation-of-probability` |
 | creation operator | de creatieoperator |  | `creation-operator` |
 | number operator | de aantaloperator | ? ook: de getaloperator | `number-operator` |
-| Pauli matrices | de Pauli-matrices | ook: de spinmatrices van Pauli | `pauli-matrices` |
+| Pauli matrices | de Paulimatrices | ook: de spinmatrices van Pauli | `pauli-matrices` |
 | momentum operator | de impulsoperator |  | `momentum-operator` |
 | position operator | de plaatsoperator |  | `position-operator` |
 | Hamiltonian | de hamiltoniaan | ? ook: de Hamilton-operator, de hamiltonfunctie (klassiek) | `hamiltonian` |
 | eigenstate | de eigentoestand |  | `eigenstate` |
 | eigenfunction | de eigenfunctie |  | `eigenfunction` |
-| quantum number | het kwantumgetal |  | `quantum-number` |
-| principal quantum number | het hoofdkwantumgetal |  | `principal-quantum-number` |
-| Bohr radius | de Bohr-straal | ook: de straal van Bohr | `bohr-radius` |
+| quantum number | het quantumgetal |  | `quantum-number` |
+| principal quantum number | het hoofdquantumgetal |  | `principal-quantum-number` |
+| Bohr radius | de Bohrstraal | ook: de straal van Bohr | `bohr-radius` |
 | fine-structure constant | de fijnstructuurconstante |  | `fine-structure-constant` |
-| Compton wavelength | de Compton-golflengte |  | `compton-wavelength` |
+| Compton wavelength | de Comptongolflengte |  | `compton-wavelength` |
 | classical electron radius | de klassieke elektronstraal |  | `classical-electron-radius` |
-| Thomson scattering | de Thomson-verstrooiing |  | `thomson-scattering` |
+| Thomson scattering | de Thomsonverstrooiing |  | `thomson-scattering` |
 | work function | de uittree-energie | ook: de uittreearbeid | `work-function` |
 | threshold frequency | de grensfrequentie | ook: de drempelfrequentie | `threshold-frequency` |
 | Planck's constant | de constante van Planck |  | `plancks-constant` |
@@ -931,8 +931,8 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | measurement postulate | het meetpostulaat |  | `measurement-postulate` |
 | interaction-free measurement | de interactievrije meting |  | `interaction-free-measurement` |
 | beam splitter | de bundelsplitser |  | `beam-splitter` |
-| Mach–Zehnder interferometer | de Mach-Zehnder-interferometer |  | `mach-zehnder-interferometer` |
-| Breit–Wigner distribution | de Breit-Wigner-verdeling |  | `breit-wigner-distribution` |
+| Mach–Zehnder interferometer | de interferometer van Mach en Zehnder |  | `mach-zehnder-interferometer` |
+| Breit–Wigner distribution | de verdeling van Breit en Wigner |  | `breit-wigner-distribution` |
 | Levinson's theorem | de stelling van Levinson |  | `levinsons-theorem` |
 | resonant transmission | de resonante transmissie |  | `resonant-transmission` |
 | width at half maximum | de halfwaardebreedte | ook: FWHM | `width-at-half-maximum` |
@@ -949,11 +949,11 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | square well | de rechthoekige put | ? ook: de vierkante put, de rechthoekige potentiaalput | `square-well` |
 | degeneracy | de ontaarding | ? ook: de degeneratie, de ontaardingsgraad | `degeneracy` |
 | parity | de pariteit |  | `parity` |
-| Casimir operator | de Casimir-operator |  | `casimir-operator` |
+| Casimir operator | de Casimiroperator |  | `casimir-operator` |
 | Parseval's theorem | de stelling van Parseval |  | `parsevals-theorem` |
 | momentum space | de impulsruimte |  | `momentum-space` |
-| Gaussian | de Gauss-functie | ? ook: de gaussiaan, de klokkromme | `gaussian` |
-| Gaussian units | de Gauss-eenheden | ook: het Gauss-stelsel, het cgs-stelsel | `gaussian-units` |
+| Gaussian | de Gaussfunctie | ? ook: de gaussiaan, de klokkromme | `gaussian` |
+| Gaussian units | de Gausseenheden | ook: het Gauss-stelsel, het cgs-stelsel | `gaussian-units` |
 | polarizer | het polarisatiefilter | ook: de polarisator | `polarizer` |
 | photon | het foton |  | `photon` |
 | regulator | de regulator | ? ook: de regularisatie | `regulator` |
@@ -980,9 +980,9 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | extensive | extensief |  | `extensive` |
 | intensive | intensief |  | `intensive` |
 | Fermi energy | de Fermi-energie |  | `fermi-energy` |
-| Fermi sea | de Fermi-zee |  | `fermi-sea` |
+| Fermi sea | de Fermizee |  | `fermi-sea` |
 | Fermi surface | het Fermi-oppervlak |  | `fermi-surface` |
-| Fermi wave vector | de Fermi-golfvector |  | `fermi-wave-vector` |
+| Fermi wave vector | de Fermigolfvector |  | `fermi-wave-vector` |
 | phonon | het fonon |  | `phonon` |
 | correlation function | de correlatiefunctie |  | `correlation-function` |
 | correlation coefficient | de correlatiecoëfficiënt |  | `correlation-coefficient` |
@@ -990,9 +990,9 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | critical opalescence | de kritische opalescentie |  | `critical-opalescence` |
 | Curie's law | de wet van Curie |  | `curies-law` |
 | energy gap | de energiekloof | ? ook: de energiespleet, de bandafstand (bij vaste stoffen), Engels "gap" vaak gebruikt | `energy-gap` |
-| partition function | de toestandssom | ? ook: de partitiefunctie (veel gebruikt in colleges) | `partition-function` |
+| partition function | de toestandssom | besluit 10 (Claude, eigenaar controleert) | `partition-function` |
 | grand partition function | de grootkanonieke toestandssom | ? ook: de grootkanonieke partitiefunctie | `grand-partition-function` |
-| Boltzmann factor | de Boltzmann-factor |  | `boltzmann-factor` |
+| Boltzmann factor | de Boltzmannfactor |  | `boltzmann-factor` |
 | random variable | de stochastische variabele | ? ook: de stochast, de toevalsvariabele | `random-variable` |
 | cumulative distribution | de cumulatieve verdeling | ook: de verdelingsfunctie | `cumulative-distribution` |
 | conditional density | de voorwaardelijke kansdichtheid |  | `conditional-density` |
@@ -1000,15 +1000,15 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | statistically independent | statistisch onafhankelijk |  | `statistically-independent` |
 | convolution | de convolutie |  | `convolution` |
 | central limit theorem | de centrale limietstelling |  | `central-limit-theorem` |
-| Lorentzian | de Lorentz-kromme | ? ook: de lorentziaan, het Lorentz-profiel | `lorentzian` |
-| Johnson noise | de Johnson-ruis | ook: thermische ruis | `johnson-noise` |
+| Lorentzian | de Lorentzkromme | ? ook: de lorentziaan, het Lorentz-profiel | `lorentzian` |
+| Johnson noise | de Johnsonruis | ook: thermische ruis | `johnson-noise` |
 | shot noise | de hagelruis | ? ook: "shot noise" (Engels, vaak gebruikt) | `shot-noise` |
 | random process | het stochastische proces |  | `random-process` |
 | state function | de toestandsfunctie |  | `state-function` |
 | white dwarf | de witte dwerg |  | `white-dwarf` |
 | neutron star | de neutronenster |  | `neutron-star` |
 | degeneracy pressure | de ontaardingsdruk |  | `degeneracy-pressure` |
-| Chandrasekhar limit | de Chandrasekhar-limiet | ? ook: de limiet van Chandrasekhar | `chandrasekhar-limit` |
+| Chandrasekhar limit | de limiet van Chandrasekhar | ? ook: de limiet van Chandrasekhar | `chandrasekhar-limit` |
 | Sackur–Tetrode formula | de formule van Sackur en Tetrode | ? ook: de Sackur-Tetrode-vergelijking | `sackur-tetrode-formula` |
 | thermal de Broglie wavelength | de thermische De Broglie-golflengte |  | `thermal-de-broglie-wavelength` |
 | quasi-static | quasistatisch |  | `quasi-static` |
@@ -1023,7 +1023,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | heat capacity | de warmtecapaciteit |  | `heat-capacity` |
 | response function | de responsfunctie |  | `response-function` |
 | heat engine | de warmtemachine | ? ook: de warmtekrachtmachine | `heat-engine` |
-| Carnot cycle | de Carnot-kringloop | ? ook: het Carnot-proces, de Carnot-cyclus | `carnot-cycle` |
+| Carnot cycle | de Carnotkringloop | ? ook: het Carnot-proces, de Carnot-cyclus | `carnot-cycle` |
 | thermodynamic potential | de thermodynamische potentiaal |  | `thermodynamic-potential` |
 | Helmholtz free energy | de vrije energie van Helmholtz | ook: de Helmholtz-vrije energie | `helmholtz-free-energy` |
 | Gibbs free energy | de vrije enthalpie van Gibbs | ? ook: de vrije energie van Gibbs, de Gibbs-energie | `gibbs-free-energy` |
@@ -1038,8 +1038,8 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | superconductivity | de supergeleiding |  | `superconductivity` |
 | evaporative cooling | de verdampingskoeling |  | `evaporative-cooling` |
 | Pauli principle | het uitsluitingsprincipe van Pauli | ook: het Pauli-principe | `pauli-principle` |
-| Brillouin function | de Brillouin-functie |  | `brillouin-function` |
-| Pauli paramagnetism | het Pauli-paramagnetisme |  | `pauli-paramagnetism` |
+| Brillouin function | de Brillouinfunctie |  | `brillouin-function` |
+| Pauli paramagnetism | het Pauliparamagnetisme |  | `pauli-paramagnetism` |
 | rotational temperature | de rotatietemperatuur |  | `rotational-temperature` |
 | black body | het zwarte lichaam |  | `black-body` |
 | Kirchhoff's law | de stralingswet van Kirchhoff |  | `kirchhoffs-law` |
@@ -1065,22 +1065,22 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | anti-Hermitian | anti-hermitisch |  | `anti-hermitian` |
 | anticommutator | de anticommutator |  | `anticommutator` |
 | anticommute | anticommuteren |  | `anticommute` |
-| Bell basis | de Bell-basis |  | `bell-basis` |
+| Bell basis | de Bellbasis |  | `bell-basis` |
 | Bell's inequality | de ongelijkheid van Bell |  | `bells-inequality` |
 | block diagonal | blokdiagonaal |  | `block-diagonal` |
-| Bogoliubov transformation | de Bogoljoebov-transformatie | ? spelling ook: Bogoliubov-transformatie (Engelse transcriptie, vaak gebruikt) | `bogoliubov-transformation` |
+| Bogoliubov transformation | de Bogoliubovtransformatie | ? spelling ook: Bogoliubov-transformatie (Engelse transcriptie, vaak gebruikt) | `bogoliubov-transformation` |
 | Bohr magneton | het magneton van Bohr | ook: het Bohr-magneton | `bohr-magneton` |
 | bra | de bra | Engels woord, ook in het Nederlands gebruikt | `bra` |
 | brachistochrone | de brachistochroon |  | `brachistochrone` |
 | calculus of variations | de variatierekening |  | `calculus-of-variations` |
-| Casimir energy | de Casimir-energie |  | `casimir-energy` |
+| Casimir energy | de Casimirenergie |  | `casimir-energy` |
 | centrifugal barrier | de centrifugaalbarrière |  | `centrifugal-barrier` |
 | characteristic polynomial | de karakteristieke veelterm | ook: het karakteristiek polynoom | `characteristic-polynomial` |
-| Clebsch–Gordan coefficients | de Clebsch-Gordan-coëfficiënten |  | `clebsch-gordan-coefficients` |
+| Clebsch–Gordan coefficients | de coëfficiënten van Clebsch en Gordan |  | `clebsch-gordan-coefficients` |
 | coherent state | de coherente toestand |  | `coherent-state` |
 | completeness relation | de volledigheidsrelatie |  | `completeness-relation` |
 | coupled basis | de gekoppelde basis |  | `coupled-basis` |
-| Dirac notation | de Dirac-notatie | ook: de bra-ketnotatie | `dirac-notation` |
+| Dirac notation | de Diracnotatie | ook: de bra-ketnotatie | `dirac-notation` |
 | direct sum | de directe som |  | `direct-sum` |
 | dual space | de duale ruimte |  | `dual-space` |
 | eccentricity | de excentriciteit |  | `eccentricity` |
@@ -1090,8 +1090,8 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | finite-dimensional | eindigdimensionaal |  | `finite-dimensional` |
 | functional | de functionaal |  | `functional` |
 | g-factor | de g-factor |  | `g-factor` |
-| Heisenberg operator | de Heisenberg-operator |  | `heisenberg-operator` |
-| Heisenberg picture | het Heisenberg-beeld |  | `heisenberg-picture` |
+| Heisenberg operator | de Heisenbergoperator |  | `heisenberg-operator` |
+| Heisenberg picture | het Heisenbergbeeld |  | `heisenberg-picture` |
 | hidden symmetry | de verborgen symmetrie |  | `hidden-symmetry` |
 | Hilbert space | de Hilbertruimte | ? ook: de Hilbert-ruimte (koppelteken) | `hilbert-space` |
 | hyperfine structure | de hyperfijnstructuur |  | `hyperfine-structure` |
@@ -1103,7 +1103,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | inner product | het inproduct | ook: het inwendig product | `inner-product` |
 | invariant subspace | de invariante deelruimte |  | `invariant-subspace` |
 | ket | de ket | Engels woord, ook in het Nederlands gebruikt | `ket` |
-| Larmor frequency | de Larmor-frequentie |  | `larmor-frequency` |
+| Larmor frequency | de Larmorfrequentie |  | `larmor-frequency` |
 | left inverse | de linkerinverse |  | `left-inverse` |
 | linear functional | de lineaire functionaal |  | `linear-functional` |
 | local realism | het lokaal realisme |  | `local-realism` |
@@ -1117,7 +1117,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | normal | normaal |  | `normal` |
 | nuclear magnetic resonance | de kernspinresonantie | ook: NMR | `nuclear-magnetic-resonance` |
 | observable | de observabele | ? ook: de waarneembare grootheid | `observable` |
-| Poisson distribution | de Poisson-verdeling |  | `poisson-distribution` |
+| Poisson distribution | de Poissonverdeling |  | `poisson-distribution` |
 | polarisation identity | de polarisatie-identiteit |  | `polarisation-identity` |
 | position representation | de plaatsrepresentatie |  | `position-representation` |
 | position state | de plaatstoestand | ? ook: de positie-eigentoestand | `position-state` |
@@ -1128,16 +1128,16 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | realism | het realisme |  | `realism` |
 | right inverse | de rechterinverse |  | `right-inverse` |
 | Runge–Lenz vector | de Runge-Lenzvector | ? ook: de vector van Runge en Lenz | `runge-lenz-vector` |
-| Schrödinger picture | het Schrödinger-beeld |  | `schrodinger-picture` |
+| Schrödinger picture | het Schrödingerbeeld |  | `schrodinger-picture` |
 | Schwarz inequality | de ongelijkheid van Cauchy-Schwarz | ? ook: de ongelijkheid van Schwarz (zoals in het Engels) | `schwarz-inequality` |
 | singlet | het singlet | ook: de singlettoestand | `singlet` |
-| spherical Bessel function | de sferische Bessel-functie |  | `spherical-bessel-function` |
+| spherical Bessel function | de sferische Besselfunctie |  | `spherical-bessel-function` |
 | spin-½ | spin-½ |  | `spin-half` |
 | squeezed state | de geknepen toestand | ? ook: "squeezed state" (Engels, vaak gebruikt) | `squeezed-state` |
 | Stern–Gerlach experiment | het experiment van Stern en Gerlach | ook: het Stern-Gerlach-experiment | `stern-gerlach-experiment` |
 | surjective | surjectief |  | `surjective` |
 | tensor product | het tensorproduct |  | `tensor-product` |
-| Thomas precession | de Thomas-precessie |  | `thomas-precession` |
+| Thomas precession | de Thomasprecessie |  | `thomas-precession` |
 | time-ordered exponential | de tijdgeordende exponentiële functie | ? ook: de tijdgeordende exponent | `time-ordered-exponential` |
 | trial wavefunction | de proefgolffunctie | ? ook: de testgolffunctie | `trial-wavefunction` |
 | triangle inequality | de driehoeksongelijkheid |  | `triangle-inequality` |
@@ -1154,44 +1154,44 @@ Each one covers many rows of the main list. Until the owner decides, translators
 |---|---|---|---|
 | adiabatic approximation | de adiabatische benadering |  | `adiabatic-approximation` |
 | adiabatic theorem | de adiabatische stelling | ? ook: het adiabatisch theorema | `adiabatic-theorem` |
-| Airy function | de Airy-functie |  | `airy-function` |
+| Airy function | de Airyfunctie |  | `airy-function` |
 | anharmonic | anharmonisch |  | `anharmonic` |
 | antisymmetrizer | de antisymmetrisator | ? ook: de antisymmetrisatieoperator | `antisymmetrizer` |
 | anyon | het anyon | Engels woord, ook in het Nederlands gebruikt | `anyon` |
 | asymptotic expansion | de asymptotische ontwikkeling | ook: de asymptotische reeks | `asymptotic-expansion` |
-| Auger effect | het Auger-effect |  | `auger-effect` |
-| Berry connection | de Berry-connectie | ? ook: de connectie van Berry | `berry-connection` |
-| Berry curvature | de Berry-kromming |  | `berry-curvature` |
-| Berry phase | de Berry-fase |  | `berry-phase` |
-| Born approximation | de Born-benadering | ook: de benadering van Born | `born-approximation` |
-| Born series | de Born-reeks |  | `born-series` |
+| Auger effect | het Augereffect |  | `auger-effect` |
+| Berry connection | de Berryconnectie | ? ook: de connectie van Berry | `berry-connection` |
+| Berry curvature | de Berrykromming |  | `berry-curvature` |
+| Berry phase | de Berryfase |  | `berry-phase` |
+| Born approximation | de Bornbenadering | ook: de benadering van Born | `born-approximation` |
+| Born series | de reeks van Born |  | `born-series` |
 | Born–Oppenheimer approximation | de Born-Oppenheimerbenadering | ? spelling ook: Born-Oppenheimer-benadering, de benadering van Born en Oppenheimer | `born-oppenheimer-approximation` |
 | canonical momentum | de canonieke impuls | ook: de gegeneraliseerde impuls | `canonical-momentum` |
 | configuration space | de configuratieruimte |  | `configuration-space` |
 | connection formula | de aansluitformule | ? ook: de verbindingsformule, de overgangsformule | `connection-formula` |
 | continuum | het continuüm |  | `continuum` |
-| Coulomb gauge | de Coulomb-ijk |  | `coulomb-gauge` |
-| cross section | de werkzame doorsnede |  | `cross-section` |
+| Coulomb gauge | de Coulombijk |  | `coulomb-gauge` |
+| cross section | de werkzame doorsnede | besluit 18 (Claude, eigenaar controleert) | `cross-section` |
 | cyclotron frequency | de cyclotronfrequentie |  | `cyclotron-frequency` |
-| Darwin term | de Darwin-term |  | `darwin-term` |
+| Darwin term | de Darwinterm |  | `darwin-term` |
 | decay channel | het vervalkanaal |  | `decay-channel` |
-| degenerate perturbation theory | de ontaarde storingstheorie | ? ook: storingsrekening voor ontaarde niveaus | `degenerate-perturbation-theory` |
+| degenerate perturbation theory | de ontaarde storingstheorie | besluit 15 (Claude, eigenaar controleert) | `degenerate-perturbation-theory` |
 | differential cross section | de differentiële werkzame doorsnede |  | `differential-cross-section` |
 | dipole | de dipool |  | `dipole` |
-| Dirac equation | de Dirac-vergelijking | ook: de vergelijking van Dirac | `dirac-equation` |
+| Dirac equation | de vergelijking van Dirac | ook: de vergelijking van Dirac | `dirac-equation` |
 | dynamical phase | de dynamische fase |  | `dynamical-phase` |
 | effective Hamiltonian | de effectieve hamiltoniaan |  | `effective-hamiltonian` |
 | equivalence class | de equivalentieklasse |  | `equivalence-class` |
 | exchange degeneracy | de uitwisselingsontaarding |  | `exchange-degeneracy` |
-| Fermi's golden rule | de gulden regel van Fermi | ? ook: de gouden regel van Fermi | `fermis-golden-rule` |
-| Feynman diagram | het Feynman-diagram |  | `feynman-diagram` |
+| Fermi's golden rule | de gulden regel van Fermi | besluit 18 (Claude, eigenaar controleert) | `fermis-golden-rule` |
+| Feynman diagram | het Feynmandiagram |  | `feynman-diagram` |
 | flux quantum | het fluxquantum | ? ook: het fluxkwantum | `flux-quantum` |
 | forbidden | verboden |  | `forbidden` |
 | gauge covariant derivative | de ijkcovariante afgeleide |  | `gauge-covariant-derivative` |
 | gauge transformation | de ijktransformatie |  | `gauge-transformation` |
 | geometric phase | de geometrische fase |  | `geometric-phase` |
 | good basis | de goede basis |  | `good-basis` |
-| Green's function | de Green-functie | ? ook: de functie van Green, de greense functie | `greens-function` |
+| Green's function | de Greenfunctie | ? ook: de functie van Green, de greense functie | `greens-function` |
 | Hamilton's equations | de vergelijkingen van Hamilton |  | `hamiltons-equations` |
 | identical particles | de identieke deeltjes |  | `identical-particles` |
 | impact parameter | de botsingsparameter | ? ook: de impactparameter | `impact-parameter` |
@@ -1201,9 +1201,9 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | interaction picture | het interactiebeeld | ook: het Dirac-beeld | `interaction-picture` |
 | ionization | de ionisatie |  | `ionization` |
 | isospin | de isospin |  | `isospin` |
-| Lamb shift | de Lamb-verschuiving |  | `lamb-shift` |
+| Lamb shift | de Lambverschuiving |  | `lamb-shift` |
 | Landau gauge | de Landau-ijk |  | `landau-gauge` |
-| Landau levels | de Landau-niveaus |  | `landau-levels` |
+| Landau levels | de Landauniveaus |  | `landau-levels` |
 | Landau–Zener transition | de Landau-Zenerovergang | ? spelling ook: Landau-Zener-overgang | `landau-zener-transition` |
 | Landé g-factor | de Landé-g-factor |  | `lande-g-factor` |
 | laser | de laser | afkorting blijft; voluit Engels (light amplification by stimulated emission of radiation) | `laser` |
@@ -1232,7 +1232,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | scattering | de verstrooiing |  | `scattering` |
 | selection rule | de selectieregel |  | `selection-rule` |
 | self-interacting dark matter | de zelfwisselwerkende donkere materie | ? ook: de zelfinteragerende donkere materie; Engelse afkorting SIDM blijft | `self-interacting-dark-matter` |
-| spherical Neumann function | de sferische Neumann-functie |  | `spherical-neumann-function` |
+| spherical Neumann function | de sferische Neumannfunctie |  | `spherical-neumann-function` |
 | spinor | de spinor |  | `spinor` |
 | spin–orbit coupling | de spin-baankoppeling |  | `spin-orbit-coupling` |
 | spin–statistics theorem | het spin-statistiektheorema | ? ook: de spin-statistiekstelling | `spin-statistics-theorem` |
@@ -1248,11 +1248,11 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | van der Waals | vanderwaals- | ? als in "de vanderwaalskracht", "de vanderwaalswisselwerking"; ook: Van der Waals-kracht | `van-der-waals` |
 | vector operator | de vectoroperator |  | `vector-operator` |
 | vector potential | de vectorpotentiaal |  | `vector-potential` |
-| Wilson loop | de Wilson-lus |  | `wilson-loop` |
+| Wilson loop | de Wilsonlus |  | `wilson-loop` |
 | WKB approximation | de WKB-benadering | afkorting blijft (Wentzel, Kramers, Brillouin) | `wkb-approximation` |
-| Young tableau | het Young-tableau |  | `young-tableau` |
-| Yukawa potential | de Yukawa-potentiaal |  | `yukawa-potential` |
-| Zeeman effect | het Zeeman-effect |  | `zeeman-effect` |
+| Young tableau | het Youngtableau |  | `young-tableau` |
+| Yukawa potential | de Yukawapotentiaal |  | `yukawa-potential` |
+| Zeeman effect | het Zeemaneffect |  | `zeeman-effect` |
 | adiabatic invariant | de adiabatische invariant |  | `adiabatic-invariant` |
 
 ### 8.286
@@ -1264,11 +1264,11 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | affine connection | de affiene samenhang | ? ook: de affiene connectie | `affine-connection` |
 | antineutrino | het antineutrino |  | `antineutrino` |
 | apparent brightness | de schijnbare helderheid |  | `apparent-brightness` |
-| Big Bang | de oerknal | "Big Bang" ook gebruikt, maar "oerknal" is gangbaar | `big-bang` |
-| Big Crunch | de Big Crunch | ? ook: de grote implosie, de oerkrak; Engels woord vaak gebruikt | `big-crunch` |
+| Big Bang | de oerknal | besluit 17 (eigenaar) | `big-bang` |
+| Big Crunch | de Big Crunch | besluit 17 (eigenaar) | `big-crunch` |
 | black-body radiation | de zwartelichaamsstraling |  | `black-body-radiation` |
 | causal contact | het causaal contact |  | `causal-contact` |
-| Christoffel symbol | het Christoffel-symbool |  | `christoffel-symbol` |
+| Christoffel symbol | het Christoffelsymbool |  | `christoffel-symbol` |
 | circumferential radius | de omtrekstraal | ? geen vaste term; ook: de straal volgens de omtrek | `circumferential-radius` |
 | classical | klassiek |  | `classical` |
 | closed universe | het gesloten heelal |  | `closed-universe` |
@@ -1289,8 +1289,8 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | cosmological no-hair theorem | het kosmologische no-hairtheorema | ? ook: de kosmologische "geen haar"-stelling | `cosmological-no-hair` |
 | de Sitter space | de De Sitter-ruimte | ? spelling ook: de-Sitterruimte, de ruimte van De Sitter | `de-sitter-space` |
 | development angle | de ontwikkelingshoek | ? Guths eigen term; geen Nederlandse traditie; ook: de parameterhoek | `development-angle` |
-| Dirac mass | de Dirac-massa |  | `dirac-mass` |
-| Dirac sea | de Dirac-zee |  | `dirac-sea` |
+| Dirac mass | de Diracmassa |  | `dirac-mass` |
+| Dirac sea | de Diraczee |  | `dirac-sea` |
 | distance modulus | de afstandsmodulus |  | `distance-modulus` |
 | domain wall | de domeinwand |  | `domain-walls` |
 | dust | het stof | in de kosmologie: drukloze materie | `dust` |
@@ -1301,7 +1301,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | eternal inflation | de eeuwige inflatie |  | `eternal-inflation` |
 | ether | de ether |  | `ether` |
 | Euclidean | euclidisch |  | `euclidean` |
-| event horizon | de gebeurtenissenhorizon | ? ook: de waarnemingshorizon | `event-horizon` |
+| event horizon | de waarnemingshorizon | besluit 11 (Claude, eigenaar controleert) | `event-horizon` |
 | exponential expansion | de exponentiële uitdijing |  | `exponential-expansion` |
 | fine tuning | de fijnafstemming | ? ook: de fine-tuning (Engels, veel gebruikt) | `fine-tuning` |
 | firewall | de firewall | ? ook: de vuurmuur; Engels woord gebruikelijk | `firewall` |
@@ -1334,19 +1334,19 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | horizon distance | de horizonafstand |  | `horizon-distance` |
 | horizon problem | het horizonprobleem |  | `horizon-problem` |
 | host galaxy | het moederstelsel | ? ook: de gastheermelkweg, het gaststelsel | `host-galaxy` |
-| Hubble constant | de constante van Hubble | ook: de Hubble-constante | `hubble-constant` |
-| Hubble rate | de Hubble-parameter | ? ook: de uitdijingssnelheid van Hubble | `hubble-rate` |
-| Hubble flow | de Hubble-stroming |  | `hubble-flow` |
-| Hubble length | de Hubble-lengte |  | `hubble-length` |
-| Hubble tension | de Hubble-spanning |  | `hubble-tension` |
-| Hubble time | de Hubble-tijd |  | `hubble-time` |
+| Hubble constant | de constante van Hubble | besluit 16 (Claude, eigenaar controleert) | `hubble-constant` |
+| Hubble rate | de Hubbleparameter | besluit 16 (Claude, eigenaar controleert) | `hubble-rate` |
+| Hubble flow | de Hubblestroming |  | `hubble-flow` |
+| Hubble length | de Hubblelengte |  | `hubble-length` |
+| Hubble tension | de Hubblespanning |  | `hubble-tension` |
+| Hubble time | de Hubbletijd |  | `hubble-time` |
 | Hubble's law | de wet van Hubble | ook: de wet van Hubble en Lemaître | `hubbles-law` |
 | hyperbolic | hyperbolisch |  | `hyperbolic` |
 | ideal clock | de ideale klok |  | `ideal-clock` |
 | inflationary universe | het inflatoire heelal | ook: de inflatietheorie | `inflationary-universe` |
 | inflaton | het inflaton |  | `inflaton` |
 | Jeans's paradox | de paradox van Jeans |  | `jeans-paradox` |
-| Kruskal coordinates | de Kruskal-coördinaten |  | `kruskal-coordinates` |
+| Kruskal coordinates | de Kruskalcoördinaten |  | `kruskal-coordinates` |
 | landscape | het landschap | ook: het snaartheorielandschap | `landscape` |
 | left-handed | linkshandig |  | `left-handed` |
 | lepton | het lepton |  | `lepton` |
@@ -1356,16 +1356,16 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | locally Euclidean | lokaal euclidisch |  | `locally-euclidean` |
 | Lorentz invariant | lorentzinvariant | ? ook: Lorentz-invariant | `lorentz-invariant` |
 | lower bound | de ondergrens |  | `lower-bound` |
-| luminosity distance | de lichtkrachtafstand | ? ook: de helderheidsafstand | `luminosity-distance` |
+| luminosity distance | de lichtkrachtafstand | besluit 13 (Claude, eigenaar controleert) | `luminosity-distance` |
 | magnetic charge | de magnetische lading |  | `magnetic-charge` |
 | magnetic monopole | de magnetische monopool |  | `magnetic-monopole` |
 | magnetic monopole problem | het monopoolprobleem | ook: het probleem van de magnetische monopolen | `magnetic-monopole-problem` |
-| Majorana mass | de Majorana-massa |  | `majorana-mass` |
+| Majorana mass | de Majoranamassa |  | `majorana-mass` |
 | matter | de materie |  | `matter` |
 | matter-dominated | materiegedomineerd |  | `matter-dominated` |
 | megaparsec | de megaparsec |  | `megaparsec` |
 | metastable | metastabiel |  | `metastable` |
-| Minkowski metric | de Minkowski-metriek | ook: de metriek van Minkowski | `minkowski-metric` |
+| Minkowski metric | de Minkowskimetriek | ook: de metriek van Minkowski | `minkowski-metric` |
 | MLCS | MLCS | afkorting blijft (multicolour light-curve shape: vorm van de lichtkromme in meerdere kleuren) | `mlcs` |
 | multiverse | het multiversum |  | `multiverse` |
 | negative pressure | de negatieve druk |  | `negative-pressure` |
@@ -1373,7 +1373,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | new inflation | de nieuwe inflatie |  | `new-inflation` |
 | non-Abelian | niet-abels |  | `non-abelian` |
 | non-Euclidean | niet-euclidisch |  | `non-euclidean` |
-| notch | de notch | ? Guths eigen eenheid van meebewegende afstand. Opties: "notch" houden met uitleg ("notch", een willekeurige eenheid), of een Nederlands woord: "de kerf" of "het streepje" | `notch` |
+| notch | de notch | besluit 5 (eigenaar): "notch" blijft, met uitleg bij het eerste gebruik op een pagina: Guths eigen eenheid van meebewegende afstand | `notch` |
 | nucleosynthesis | de nucleosynthese |  | `nucleosynthesis` |
 | open universe | het open heelal |  | `open-universe` |
 | original inflation | de oorspronkelijke inflatie |  | `original-inflation` |
@@ -1384,7 +1384,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | phenomenology | de fenomenologie |  | `phenomenology` |
 | photino | het fotino |  | `photino` |
 | physical distance | de fysische afstand | ook: de eigenlijke afstand (proper distance) | `physical-distance` |
-| Planck length | de Planck-lengte |  | `planck-length` |
+| Planck length | de Plancklengte |  | `planck-length` |
 | pocket universe | het zakuniversum | ? ook: het zakheelal, het bubbelheelal | `pocket-universe` |
 | Poisson's equation | de vergelijking van Poisson |  | `poissons-equation` |
 | proper time | de eigentijd |  | `proper-time` |
@@ -1402,7 +1402,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | rest mass | de rustmassa |  | `rest-mass` |
 | Riemannian | riemanns | ? ook: Riemann- | `riemannian` |
 | Robertson–Walker metric | de metriek van Robertson en Walker | ook: de Robertson-Walker-metriek | `robertson-walker-metric` |
-| Schwarzschild radius | de Schwarzschild-straal |  | `schwarzschild-radius` |
+| Schwarzschild radius | de Schwarzschildstraal |  | `schwarzschild-radius` |
 | selection effect | het selectie-effect |  | `selection-effect` |
 | selectron | het selektron | ? ook: het selectron | `selectron` |
 | spacetime | de ruimtetijd |  | `spacetime` |
@@ -1441,9 +1441,9 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | active rotation | de actieve rotatie | ook: de actieve draaiing | `active-rotation` |
 | scatter | verstrooien |  | `scatter` |
 | Abraham–Lorentz force | de Abraham-Lorentzkracht | ? spelling ook: Abraham-Lorentz-kracht | `abraham-lorentz-force` |
-| Levi-Civita symbol | het Levi-Civita-symbool |  | `levi-civita-symbol` |
-| Kronecker delta | de Kronecker-delta |  | `kronecker-delta` |
-| Lorenz gauge | de Lorenz-ijk |  | `lorenz-gauge` |
+| Levi-Civita symbol | het Levi-Civitasymbool |  | `levi-civita-symbol` |
+| Kronecker delta | de Kroneckerdelta |  | `kronecker-delta` |
+| Lorenz gauge | de Lorenzijk |  | `lorenz-gauge` |
 | multipole expansion | de multipoolontwikkeling |  | `multipole-expansion` |
 | monopole | de monopool |  | `monopole` |
 | quadrupole | de quadrupool |  | `quadrupole` |
@@ -1461,7 +1461,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | bound current | de gebonden stroom |  | `bound-current` |
 | capacitance matrix | de capaciteitsmatrix |  | `capacitance-matrix` |
 | elastance matrix | de elastantiematrix | ? weinig gebruikt; ook: de inverse capaciteitsmatrix | `elastance-matrix` |
-| Cherenkov radiation | de Tsjerenkovstraling | ? ook: Cherenkov-straling, Čerenkovstraling | `cherenkov-radiation` |
+| Cherenkov radiation | de Cherenkovstraling | ? ook: Cherenkov-straling, Čerenkovstraling | `cherenkov-radiation` |
 | cyclic permutation | de cyclische permutatie |  | `cyclic-permutation` |
 | d'Alembertian | de d'alembertiaan | ? ook: de d'Alembert-operator | `dalembertian` |
 | damping | de demping |  | `damping` |
@@ -1486,7 +1486,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | rotational invariance | de rotatie-invariantie |  | `rotational-invariance` |
 | self-energy | de zelfenergie |  | `self-energy` |
 | sinusoidal | sinusvormig | ook: sinusoïdaal | `sinusoidal` |
-| Thomson cross-section | de Thomson-doorsnede | ook: de werkzame doorsnede van Thomson | `thomson-cross-section` |
+| Thomson cross-section | de Thomsondoorsnede | ook: de werkzame doorsnede van Thomson | `thomson-cross-section` |
 | uniqueness theorem | de eenduidigheidsstelling | ? ook: de uniciteitsstelling | `uniqueness-theorem` |
 
 ### 8.08
@@ -1494,14 +1494,14 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | English | Nederlands | Note | id |
 |---|---|---|---|
 | order parameter | de ordeparameter |  | `order-parameter` |
-| Saha equation | de Saha-vergelijking | ook: de vergelijking van Saha | `saha-equation` |
+| Saha equation | de vergelijking van Saha | ook: de vergelijking van Saha | `saha-equation` |
 | collisionless | botsingsloos |  | `collisionless` |
 | fluctuation | de fluctuatie |  | `fluctuation` |
 | fugacity | de fugaciteit |  | `fugacity` |
 | power spectrum | het vermogensspectrum |  | `power-spectrum` |
-| Boltzmann equation | de Boltzmann-vergelijking | ook: de transportvergelijking van Boltzmann | `boltzmann-equation` |
-| collisionless Boltzmann equation | de botsingsloze Boltzmann-vergelijking | ook: de Vlasov-vergelijking | `collisionless-boltzmann-equation` |
-| Fermi temperature | de Fermi-temperatuur |  | `fermi-temperature` |
+| Boltzmann equation | de vergelijking van Boltzmann | ook: de transportvergelijking van Boltzmann | `boltzmann-equation` |
+| collisionless Boltzmann equation | de botsingsloze vergelijking van Boltzmann | ook: de Vlasov-vergelijking | `collisionless-boltzmann-equation` |
+| Fermi temperature | de Fermitemperatuur |  | `fermi-temperature` |
 | Ginzburg–Landau theory | de Ginzburg-Landautheorie | ? spelling ook: Ginzburg-Landau-theorie | `ginzburg-landau-theory` |
 | latent heat | de latente warmte | ook: de omzettingswarmte | `latent-heat` |
 | law of mass action | de massawerkingswet |  | `law-of-mass-action` |
@@ -1517,7 +1517,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | additive | additief |  | `additive` |
 | antiferromagnet | de antiferromagneet |  | `antiferromagnet` |
 | band | de energieband | ook: de band | `energy-band` |
-| Brillouin zone | de Brillouin-zone |  | `brillouin-zone` |
+| Brillouin zone | de Brillouinzone |  | `brillouin-zone` |
 | conduction band | de geleidingsband |  | `conduction-band` |
 | valence band | de valentieband |  | `valence-band` |
 | diode | de diode |  | `diode` |
@@ -1531,11 +1531,11 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | independent random variables | de onafhankelijke stochastische variabelen | ? ook: onafhankelijke stochasten | `independent-random-variables` |
 | correlation | de correlatie |  | `correlation` |
 | moment | het moment |  | `moment-statistics` |
-| Boltzmann distribution | de Boltzmann-verdeling |  | `boltzmann-distribution` |
-| Bose distribution | de Bose-verdeling | ook: de Bose-Einsteinverdeling | `bose-distribution` |
+| Boltzmann distribution | de Boltzmannverdeling |  | `boltzmann-distribution` |
+| Bose distribution | de Boseverdeling | ook: de Bose-Einsteinverdeling | `bose-distribution` |
 | Fermi–Dirac distribution | de Fermi-Diracverdeling | ? spelling ook: Fermi-Dirac-verdeling | `fermi-dirac-distribution` |
-| Maxwell distribution | de Maxwell-verdeling | ook: de snelheidsverdeling van Maxwell | `maxwell-distribution` |
-| Boyle temperature | de Boyle-temperatuur |  | `boyle-temperature` |
+| Maxwell distribution | de Maxwellverdeling | ook: de snelheidsverdeling van Maxwell | `maxwell-distribution` |
+| Boyle temperature | de Boyletemperatuur |  | `boyle-temperature` |
 | charge density wave | de ladingsdichtheidsgolf |  | `charge-density-wave` |
 | Clapeyron equation | de vergelijking van Clapeyron |  | `clapeyron-equation` |
 | classical field theory | de klassieke veldentheorie | ook: de klassieke veldtheorie | `classical-field-theory` |
@@ -1546,44 +1546,44 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | critical exponent | de kritische exponent |  | `critical-exponent` |
 | critical velocity | de kritische snelheid |  | `critical-velocity` |
 | cut-off | de afsnijding | ? ook: de cutoff (Engels, veel gebruikt), de afsnijwaarde | `cut-off` |
-| Debye model | het Debye-model |  | `debye-model` |
-| Debye temperature | de Debye-temperatuur |  | `debye-temperature` |
-| Einstein model | het Einstein-model |  | `einstein-model` |
+| Debye model | het Debyemodel |  | `debye-model` |
+| Debye temperature | de Debyetemperatuur |  | `debye-temperature` |
+| Einstein model | het Einsteinmodel |  | `einstein-model` |
 | diffusion constant | de diffusieconstante | ook: de diffusiecoëfficiënt | `diffusion-constant` |
 | drift | de drift |  | `drift` |
-| Drude model | het Drude-model |  | `drude-model` |
+| Drude model | het Drudemodel |  | `drude-model` |
 | edge dislocation | de randdislocatie |  | `edge-dislocation` |
 | effective field | het effectieve veld |  | `effective-field` |
 | effusion | de effusie |  | `effusion` |
-| Einstein relation | de Einstein-relatie |  | `einstein-relation` |
+| Einstein relation | de relatie van Einstein |  | `einstein-relation` |
 | equipartition | de equipartitie |  | `equipartition` |
 | ergodic | ergodisch |  | `ergodic` |
 | Euler's equation | de vergelijking van Euler | ook: de Euler-vergelijking | `eulers-equation-fluid` |
 | excluded volume | het uitgesloten volume |  | `excluded-volume` |
-| Fermi gas | het Fermi-gas |  | `fermi-gas` |
+| Fermi gas | het Fermigas |  | `fermi-gas` |
 | fluctuation–dissipation theorem | het fluctuatie-dissipatietheorema | ? ook: de fluctuatie-dissipatiestelling | `fluctuation-dissipation-theorem` |
 | Fourier's law | de wet van Fourier |  | `fouriers-law` |
 | fractional statistics | de fractionele statistiek |  | `fractional-statistics` |
 | free energy | de vrije energie |  | `free-energy` |
 | gapless | zonder energiekloof | ? ook: "gapless" (Engels, vaak gebruikt), kloofloos | `gapless` |
 | Gross–Pitaevskii equation | de Gross-Pitaevskiivergelijking | ? spelling ook: Gross-Pitaevskii-vergelijking | `gross-pitaevskii-equation` |
-| Hall effect | het Hall-effect |  | `hall-effect` |
-| Hall resistivity | de Hall-weerstand | ? precies: de Hall-soortelijke weerstand | `hall-resistivity` |
+| Hall effect | het Halleffect |  | `hall-effect` |
+| Hall resistivity | de Hallweerstand | ? precies: de Hall-soortelijke weerstand | `hall-resistivity` |
 | heat conduction | de warmtegeleiding |  | `heat-conduction` |
 | heat conductivity | het warmtegeleidingsvermogen | ook: de warmtegeleidingscoëfficiënt | `heat-conductivity` |
 | helium-4 | helium-4 |  | `helium-4` |
 | hydrodynamic | hydrodynamisch |  | `hydrodynamic` |
-| Ising model | het Ising-model |  | `ising-model` |
+| Ising model | het Isingmodel |  | `ising-model` |
 | lambda point | het lambdapunt |  | `lambda-point` |
 | Landauer's principle | het principe van Landauer |  | `landauers-principle` |
-| Langevin equation | de Langevin-vergelijking |  | `langevin-equation` |
+| Langevin equation | de vergelijking van Langevin |  | `langevin-equation` |
 | mean-field theory | de gemiddeldeveldtheorie | ? ook: de mean-field-theorie (Engels, veel gebruikt), de molecuulveldbenadering | `mean-field-theory` |
 | mean free path | de gemiddelde vrije weglengte |  | `mean-free-path` |
 | mobility | de beweeglijkheid | ook: de mobiliteit | `mobility` |
 | Nambu–Goldstone mode | de Nambu-Goldstonemode | ? ook: het Nambu-Goldstoneboson | `nambu-goldstone-mode` |
 | noise | de ruis |  | `noise` |
 | normal ordering | de normaalordening |  | `normal-ordering` |
-| Pauli susceptibility | de Pauli-susceptibiliteit |  | `pauli-susceptibility` |
+| Pauli susceptibility | de Paulisusceptibiliteit |  | `pauli-susceptibility` |
 | phase transition | de faseovergang |  | `phase-transition` |
 | pressure tensor | de druktensor |  | `pressure-tensor` |
 | relaxation-time approximation | de relaxatietijdbenadering |  | `relaxation-time-approximation` |
@@ -1600,7 +1600,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | effective mass | de effectieve massa |  | `effective-mass` |
 | winding number | het windingsgetal | ? ook: het omloopgetal | `winding-number` |
 | roton | het roton |  | `roton` |
-| Bose gas | het Bose-gas |  | `bose-gas` |
+| Bose gas | het Bosegas |  | `bose-gas` |
 | conjugate pair | het geconjugeerde paar |  | `conjugate-pair` |
 
 ### 8.09
@@ -1608,7 +1608,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | English | Nederlands | Note | id |
 |---|---|---|---|
 | Hamilton's principle | het principe van Hamilton |  | `hamiltons-principle` |
-| action | de werking | ook: de actie | `action` |
+| action | de werking | besluit 9 (Claude, eigenaar controleert) | `action` |
 | Lagrangian | de lagrangiaan | ook: de Lagrange-functie | `lagrangian` |
 | Lagrangian density | de lagrangiaandichtheid | ? ook: de Lagrange-dichtheid | `lagrangian-density` |
 | Euler–Lagrange equation | de Euler-Lagrangevergelijking | ? spelling ook: Euler-Lagrange-vergelijking, de vergelijking van Euler en Lagrange | `euler-lagrange-equation` |
@@ -1624,12 +1624,12 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | Noether's theorem | de stelling van Noether | ook: het theorema van Noether | `noethers-theorem` |
 | canonical momentum | de canonieke impuls | ook: de gegeneraliseerde impuls | `canonical-momentum` |
 | Hamiltonian | de hamiltoniaan | ook: de Hamilton-functie; in de quantummechanica ook: de hamiltonoperator | `hamiltonian` |
-| Legendre transformation | de Legendre-transformatie |  | `legendre-transformation` |
+| Legendre transformation | de Legendretransformatie |  | `legendre-transformation` |
 | Hamilton's equations | de vergelijkingen van Hamilton | ook: de canonieke vergelijkingen | `hamiltons-equations` |
 | phase space | de faseruimte |  | `phase-space` |
 | configuration space | de configuratieruimte |  | `configuration-space` |
 | degree of freedom | de vrijheidsgraad |  | `degree-of-freedom` |
-| Poisson bracket | het Poisson-haakje | ? ook: de Poisson-haak | `poisson-bracket` |
+| Poisson bracket | het Poissonhaakje | ? ook: de Poisson-haak | `poisson-bracket` |
 | symplectic | symplectisch |  | `symplectic` |
 | canonical transformation | de canonieke transformatie |  | `canonical-transformation` |
 | generating function | de genererende functie | ook: de voortbrengende functie | `generating-function` |
@@ -1639,7 +1639,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | Hamilton's principal function | de hoofdfunctie van Hamilton | ? ook: de principale functie van Hamilton | `hamiltons-principal-function` |
 | Hamilton's characteristic function | de karakteristieke functie van Hamilton |  | `hamiltons-characteristic-function` |
 | action-angle variables | de werking-hoekvariabelen | ? ook: de actie-hoekvariabelen | `action-angle-variables` |
-| action variable | de werkingsvariabele | ? ook: de actievariabele | `action-variable` |
+| action variable | de werkingsvariabele | besluit 9 (Claude, eigenaar controleert) | `action-variable` |
 | angle variable | de hoekvariabele |  | `angle-variable` |
 | libration | de libratie |  | `libration` |
 | separatrix | de separatrix |  | `separatrix` |
@@ -1652,7 +1652,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | eccentricity | de excentriciteit |  | `eccentricity` |
 | perturbation theory | de storingstheorie | ook: de storingsrekening | `perturbation-theory` |
 | secular | seculier |  | `secular` |
-| Kepler problem | het Kepler-probleem |  | `kepler-problem` |
+| Kepler problem | het Keplerprobleem |  | `kepler-problem` |
 | effective potential | de effectieve potentiaal |  | `effective-potential` |
 | perihelion precession | de periheliumprecessie |  | `perihelion-precession` |
 | Euler's theorem | de stelling van Euler | ook: de rotatiestelling van Euler | `eulers-theorem` |
@@ -1666,7 +1666,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | parallel axis theorem | de verschuivingsstelling van Steiner | ook: de stelling van Steiner | `parallel-axis-theorem` |
 | special orthogonal group | de speciale orthogonale groep |  | `special-orthogonal-group` |
 | Euler's equations | de vergelijkingen van Euler | bedoeld zijn de bewegingsvergelijkingen van een star lichaam | `eulers-equations` |
-| Euler equation | de Euler-vergelijking | voor een vloeistof; ook: de vergelijking van Euler | `euler-equation` |
+| Euler equation | de vergelijking van Euler | voor een vloeistof; ook: de vergelijking van Euler | `euler-equation` |
 | symmetric top | de symmetrische tol |  | `symmetric-top` |
 | precession | de precessie |  | `precession` |
 | nutation | de nutatie |  | `nutation` |
@@ -1680,7 +1680,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | normal coordinates | de normaalcoördinaten |  | `normal-coordinates` |
 | fixed point | het vaste punt | ook: het evenwichtspunt, het dekpunt | `fixed-point` |
 | linearization | de linearisering | ook: de linearisatie | `linearization` |
-| Lyapunov stable | Ljapoenov-stabiel | ? spelling ook: Lyapunov-stabiel, stabiel in de zin van Ljapoenov | `lyapunov-stable` |
+| Lyapunov stable | Lyapunov-stabiel | ? spelling ook: Lyapunov-stabiel, stabiel in de zin van Ljapoenov | `lyapunov-stable` |
 | stable manifold | de stabiele variëteit |  | `stable-manifold` |
 | unstable manifold | de instabiele variëteit |  | `unstable-manifold` |
 | stable spiral | de stabiele spiraal | ook: het stabiele focuspunt | `stable-spiral` |
@@ -1692,7 +1692,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | pitchfork bifurcation | de hooivorkbifurcatie | ? ook: de pitchforkbifurcatie | `pitchfork-bifurcation` |
 | supercritical bifurcation | de superkritische bifurcatie |  | `supercritical-bifurcation` |
 | subcritical bifurcation | de subkritische bifurcatie |  | `subcritical-bifurcation` |
-| Hopf bifurcation | de Hopf-bifurcatie |  | `hopf-bifurcation` |
+| Hopf bifurcation | de Hopfbifurcatie |  | `hopf-bifurcation` |
 | homoclinic bifurcation | de homokliene bifurcatie |  | `homoclinic-bifurcation` |
 | infinite-period bifurcation | de bifurcatie met oneindige periode | ? geen vaste Nederlandse term | `infinite-period-bifurcation` |
 | Poincaré–Bendixson theorem | de stelling van Poincaré en Bendixson | ook: de stelling van Poincaré-Bendixson | `poincare-bendixson-theorem` |
@@ -1706,17 +1706,17 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | basin of attraction | het attractiebekken | ? ook: het aantrekkingsgebied | `basin-of-attraction` |
 | strange attractor | de vreemde attractor |  | `strange-attractor` |
 | dissipative | dissipatief |  | `dissipative` |
-| Poincaré section | de Poincaré-doorsnede |  | `poincare-section` |
-| Lyapunov exponent | de Ljapoenov-exponent | ? spelling ook: Lyapunov-exponent | `lyapunov-exponent` |
+| Poincaré section | de Poincarédoorsnede |  | `poincare-section` |
+| Lyapunov exponent | de Lyapunovexponent | ? spelling ook: Lyapunov-exponent | `lyapunov-exponent` |
 | logistic map | de logistische afbeelding |  | `logistic-map` |
 | period doubling | de periodeverdubbeling |  | `period-doubling` |
 | Feigenbaum's number | het getal van Feigenbaum | ook: de Feigenbaum-constante | `feigenbaum-number` |
 | self-similar | zelfgelijkend |  | `self-similar` |
 | fractal | de fractal | bijvoeglijk: fractaal | `fractal` |
 | fractal dimension | de fractale dimensie |  | `fractal-dimension` |
-| Cantor set | de Cantor-verzameling | ook: de verzameling van Cantor | `cantor-set` |
-| Koch curve | de Koch-kromme | ook: de sneeuwvlok van Koch | `koch-curve` |
-| Lorenz equations | de Lorenz-vergelijkingen | ook: de vergelijkingen van Lorenz | `lorenz-equations` |
+| Cantor set | de Cantorverzameling | ook: de verzameling van Cantor | `cantor-set` |
+| Koch curve | de Kochkromme | ook: de sneeuwvlok van Koch | `koch-curve` |
+| Lorenz equations | de vergelijkingen van Lorenz | ook: de vergelijkingen van Lorenz | `lorenz-equations` |
 | Kaplan–Yorke relation | de relatie van Kaplan en Yorke | ook: het vermoeden van Kaplan-Yorke | `kaplan-yorke-relation` |
 | turbulence | de turbulentie |  | `turbulence` |
 | Kolmogorov's law | de wet van Kolmogorov |  | `kolmogorovs-law` |
@@ -1766,11 +1766,11 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | bulk viscosity | de volumeviscositeit |  | `bulk-viscosity` |
 | kinematic viscosity | de kinematische viscositeit |  | `kinematic-viscosity` |
 | no-slip condition | de no-slipvoorwaarde | ? ook: de randvoorwaarde zonder slip, de hechtvoorwaarde | `no-slip-condition` |
-| Poiseuille flow | de Poiseuille-stroming | ook: de stroming van Poiseuille | `poiseuille-flow` |
+| Poiseuille flow | de Poiseuillestroming | ook: de stroming van Poiseuille | `poiseuille-flow` |
 | discharge rate | het debiet |  | `discharge-rate` |
 | Reynolds number | het getal van Reynolds | ook: het reynoldsgetal | `reynolds-number` |
 | laminar | laminair |  | `laminar` |
-| Stokes flow | de Stokes-stroming | ook: de kruipstroming | `stokes-flow` |
+| Stokes flow | de Stokesstroming | ook: de kruipstroming | `stokes-flow` |
 | Stokes' equation | de vergelijking van Stokes |  | `stokes-equation` |
 | Stokes' theorem | de stelling van Stokes |  | `stokes-theorem` |
 | Young's modulus | de elasticiteitsmodulus | ook: de modulus van Young | `youngs-modulus` |
@@ -1791,38 +1791,38 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | comoving | meebewegend | ook: comovend | `comoving` |
 | Birkhoff's theorem | de stelling van Birkhoff |  | `birkhoffs-theorem` |
 | curvature | de kromming |  | `curvature` |
-| Einstein–de Sitter universe | het Einstein-de Sitter-heelal | ? spelling ook: het Einstein-De Sitterheelal | `einstein-de-sitter` |
+| Einstein–de Sitter universe | het heelal van Einstein en De Sitter | ? spelling ook: het Einstein-De Sitterheelal | `einstein-de-sitter` |
 | empty universe | het lege heelal | ook: het Milne-heelal | `empty-universe` |
-| Einstein tensor | de Einstein-tensor |  | `einstein-tensor` |
+| Einstein tensor | de Einsteintensor |  | `einstein-tensor` |
 | stress–energy tensor | de energie-impulstensor |  | `stress-energy-tensor` |
 | perfect fluid | de perfecte vloeistof | ook: de ideale vloeistof | `perfect-fluid` |
 | density parameter | de dichtheidsparameter |  | `density-parameter` |
 | matter–radiation equality | de gelijkheid van materie en straling | ? ook: het moment van gelijke dichtheid van materie en straling | `matter-radiation-equality` |
 | matter–Λ equality | de gelijkheid van materie en Λ | ? ook: het moment van gelijke dichtheid van materie en donkere energie | `matter-lambda-equality` |
 | radiation era | het stralingstijdperk |  | `radiation-era` |
-| Hubble drag | de Hubble-wrijving | ? ook: de Hubble-demping | `hubble-drag` |
+| Hubble drag | de Hubblewrijving | ? ook: de Hubble-demping | `hubble-drag` |
 | slow roll | de slow roll | ? ook: het langzaam rollen; Engelse term gebruikelijk | `slow-roll` |
 | slow-roll parameters | de slow-rollparameters | ? ook: de parameters van het langzaam rollen | `slow-roll-parameters` |
 | accelerated expansion | de versnelde uitdijing |  | `accelerated-expansion` |
 | seeds of structure | de kiemen van structuur | ook: de structuurkiemen | `seeds-of-structure` |
-| angular diameter distance | de hoekdiameterafstand | ? ook: de hoekafstand | `angular-diameter-distance` |
+| angular diameter distance | de hoekdiameterafstand | besluit 13 (Claude, eigenaar controleert) | `angular-diameter-distance` |
 | comoving distance | de meebewegende afstand |  | `comoving-distance` |
 | comoving volume | het meebewegende volume |  | `comoving-volume` |
 | absolute magnitude | de absolute magnitude | ook: de absolute helderheid (in magnituden) | `absolute-magnitude` |
 | apparent magnitude | de schijnbare magnitude | ook: de schijnbare helderheid (in magnituden) | `apparent-magnitude` |
-| Vega system | het Vega-systeem |  | `vega-system` |
+| Vega system | het Vegasysteem |  | `vega-system` |
 | AB system | het AB-systeem |  | `ab-system` |
 | band magnitude | de bandmagnitude | ? ook: de magnitude in een filterband | `band-magnitude` |
 | monochromatic magnitude | de monochromatische magnitude |  | `monochromatic-magnitude` |
 | colour | de kleur | kleurlading van quarks | `colour` |
 | surface brightness | de oppervlaktehelderheid |  | `surface-brightness` |
 | specific intensity | de specifieke intensiteit |  | `specific-intensity` |
-| Sérsic profile | het Sérsic-profiel |  | `sersic-profile` |
+| Sérsic profile | het Sérsicprofiel |  | `sersic-profile` |
 | de Vaucouleurs profile | het De Vaucouleurs-profiel | ? ook: het profiel van De Vaucouleurs | `de-vaucouleurs-profile` |
 | spiral galaxy | het spiraalstelsel |  | `spiral-galaxy` |
 | elliptical galaxy | het elliptische stelsel | ook: het elliptische sterrenstelsel | `elliptical-galaxy` |
 | lenticular galaxy | het lensvormige stelsel |  | `lenticular-galaxy` |
-| Schechter function | de Schechter-functie |  | `schechter-function` |
+| Schechter function | de Schechterfunctie |  | `schechter-function` |
 | luminosity function | de lichtkrachtfunctie |  | `luminosity-function` |
 | spectral energy distribution | de spectrale energieverdeling | ook: SED | `spectral-energy-distribution` |
 | stellar population synthesis | de sterpopulatiesynthese | ? ook: de synthese van sterpopulaties | `stellar-population-synthesis` |
@@ -1850,7 +1850,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | coarse-grained | grofkorrelig | ? ook: grof gemiddeld, "coarse-grained" | `coarse-grained` |
 | phase mixing | de fasemenging |  | `phase-mixing` |
 | violent relaxation | de heftige relaxatie | ? ook: "violent relaxation" (Engels, vaak gebruikt) | `violent-relaxation` |
-| Coulomb logarithm | de Coulomb-logaritme |  | `coulomb-logarithm` |
+| Coulomb logarithm | de Coulomblogaritme |  | `coulomb-logarithm` |
 | strong encounter | de sterke ontmoeting | ? ook: de nauwe ontmoeting | `strong-encounter` |
 | globular cluster | de bolhoop |  | `globular-cluster` |
 | axisymmetric | axiaal symmetrisch | ook: rotatiesymmetrisch | `axisymmetric` |
@@ -1864,7 +1864,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | Tully–Fisher relation | de Tully-Fisherrelatie | ? spelling ook: Tully-Fisher-relatie | `tully-fisher-relation` |
 | Faber–Jackson relation | de Faber-Jacksonrelatie | ? spelling ook: Faber-Jackson-relatie | `faber-jackson-relation` |
 | potential–density pair | het potentiaal-dichtheidspaar |  | `potential-density-pair` |
-| Mestel disc | de Mestel-schijf |  | `mestel-disc` |
+| Mestel disc | de Mestelschijf |  | `mestel-disc` |
 | surface density | de oppervlaktedichtheid |  | `surface-density` |
 | Gauss's theorem | de stelling van Gauss | ook: de divergentiestelling | `gauss-theorem` |
 | NFW profile | het NFW-profiel | afkorting blijft (Navarro, Frenk, White) | `nfw-profile` |
@@ -1901,16 +1901,16 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | linear perturbation theory | de lineaire storingstheorie |  | `linear-perturbation-theory` |
 | growing mode | de groeiende mode |  | `growing-mode` |
 | growth factor | de groeifactor |  | `growth-factor` |
-| Jeans instability | de Jeans-instabiliteit |  | `jeans-instability` |
-| Jeans length | de Jeans-lengte |  | `jeans-length` |
-| Jeans mass | de Jeans-massa |  | `jeans-mass` |
-| Jeans swindle | de Jeans-zwendel | ? ook: "Jeans swindle" (Engels, vaak onvertaald) | `jeans-swindle` |
-| Jeans equations | de Jeans-vergelijkingen |  | `jeans-equations` |
+| Jeans instability | de Jeansinstabiliteit |  | `jeans-instability` |
+| Jeans length | de Jeanslengte |  | `jeans-length` |
+| Jeans mass | de Jeansmassa |  | `jeans-mass` |
+| Jeans swindle | de Jeanszwendel | ? ook: "Jeans swindle" (Engels, vaak onvertaald) | `jeans-swindle` |
+| Jeans equations | de vergelijkingen van Jeans |  | `jeans-equations` |
 | phase-space distribution function | de faseruimteverdelingsfunctie | ook: de verdelingsfunctie in de faseruimte | `phase-space-distribution-function` |
 | anisotropy parameter | de anisotropieparameter |  | `anisotropy-parameter` |
 | mass–anisotropy degeneracy | de massa-anisotropieontaarding | ? ook: de massa-anisotropiedegeneratie | `mass-anisotropy-degeneracy` |
 | speed of sound | de geluidssnelheid |  | `speed-of-sound` |
-| Toomre criterion | het Toomre-criterium |  | `toomre-criterion` |
+| Toomre criterion | het criterium van Toomre |  | `toomre-criterion` |
 | Press–Schechter | Press-Schechter | als in "de Press-Schechtermethode" | `press-schechter` |
 | extended Press–Schechter | het uitgebreide Press-Schechterformalisme | ? ook: extended Press-Schechter (Engels) | `extended-press-schechter` |
 | cloud-in-cloud problem | het wolk-in-wolkprobleem |  | `cloud-in-cloud-problem` |
@@ -1918,18 +1918,18 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | Gaussian random field | het gaussische stochastische veld | ? ook: het gaussisch toevalsveld | `gaussian-random-field` |
 | two-point correlation function | de tweepuntscorrelatiefunctie |  | `two-point-correlation-function` |
 | bias | de bias | ? ook: de voorkeur, de vertekening; Engels "bias" vaak gebruikt | `galaxy-bias` |
-| Harrison–Zel'dovich spectrum | het Harrison-Zeldovitsjspectrum | ? spelling ook: Harrison-Zel'dovich-spectrum | `harrison-zeldovich-spectrum` |
+| Harrison–Zel'dovich spectrum | het Harrison-Zel'dovichspectrum | ? spelling ook: Harrison-Zel'dovich-spectrum | `harrison-zeldovich-spectrum` |
 | primordial | primordiaal | ook: oorspronkelijk, oer- | `primordial` |
 | angular power spectrum | het hoekvermogensspectrum |  | `angular-power-spectrum` |
 | anisotropy | de anisotropie |  | `anisotropy` |
 | primary anisotropies | de primaire anisotropieën |  | `primary-anisotropies` |
 | secondary anisotropies | de secundaire anisotropieën |  | `secondary-anisotropies` |
-| Sachs–Wolfe effect | het Sachs-Wolfe-effect |  | `sachs-wolfe-effect` |
-| Sachs–Wolfe plateau | het Sachs-Wolfe-plateau |  | `sachs-wolfe-plateau` |
-| integrated Sachs–Wolfe effect | het geïntegreerde Sachs-Wolfe-effect |  | `integrated-sachs-wolfe-effect` |
-| Sunyaev–Zel'dovich effect | het Sunjajev-Zeldovitsj-effect | ? spelling ook: Sunyaev-Zel'dovich-effect | `sunyaev-zeldovich-effect` |
-| Silk damping | de Silk-demping |  | `silk-damping` |
-| Mészáros effect | het Mészáros-effect |  | `meszaros-effect` |
+| Sachs–Wolfe effect | het effect van Sachs en Wolfe |  | `sachs-wolfe-effect` |
+| Sachs–Wolfe plateau | het plateau van Sachs en Wolfe |  | `sachs-wolfe-plateau` |
+| integrated Sachs–Wolfe effect | het geïntegreerde effect van Sachs en Wolfe |  | `integrated-sachs-wolfe-effect` |
+| Sunyaev–Zel'dovich effect | het effect van Sunyaev en Zel'dovich | ? spelling ook: Sunyaev-Zel'dovich-effect | `sunyaev-zeldovich-effect` |
+| Silk damping | de Silkdemping |  | `silk-damping` |
+| Mészáros effect | het Mészároseffect |  | `meszaros-effect` |
 | baryon acoustic oscillations | de baryonische akoestische oscillaties | ook: BAO | `baryon-acoustic-oscillations` |
 | acoustic peak | de akoestische piek |  | `acoustic-peak` |
 | sound horizon | de geluidshorizon |  | `sound-horizon` |
@@ -1942,7 +1942,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | intergalactic medium | het intergalactisch medium |  | `intergalactic-medium` |
 | Lyman-α | Lyman-α |  | `lyman-alpha` |
 | Lyman-α forest | het Lyman-α-woud |  | `lyman-alpha-forest` |
-| Lyman-limit system | het Lyman-limietsysteem |  | `lyman-limit-system` |
+| Lyman-limit system | het Lymanlimietsysteem |  | `lyman-limit-system` |
 | column density | de kolomdichtheid |  | `column-density` |
 | optical depth | de optische diepte |  | `optical-depth` |
 | oscillator strength | de oscillatorsterkte |  | `oscillator-strength` |
@@ -1958,8 +1958,8 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | accretion | de accretie |  | `accretion` |
 | accretion disc | de accretieschijf |  | `accretion-disc` |
 | innermost stable circular orbit | de binnenste stabiele cirkelbaan | ook: ISCO | `innermost-stable-circular-orbit` |
-| Eddington luminosity | de Eddington-lichtkracht |  | `eddington-luminosity` |
-| Eddington accretion rate | de Eddington-accretiesnelheid |  | `eddington-accretion-rate` |
+| Eddington luminosity | de Eddingtonlichtkracht |  | `eddington-luminosity` |
+| Eddington accretion rate | de Eddingtonaccretiesnelheid |  | `eddington-accretion-rate` |
 | unified model | het eenheidsmodel | ? ook: het geünificeerde model | `unified-model` |
 | dusty torus | de stoftorus |  | `dusty-torus` |
 | broad-line region | het brede-lijnengebied | ? ook: "broad-line region" (Engels) | `broad-line-region` |
@@ -1974,7 +1974,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | helium mass fraction | de heliummassafractie |  | `helium-mass-fraction` |
 | mean lifetime | de gemiddelde levensduur |  | `mean-lifetime` |
 | high-energy tail | de hoogenergetische staart |  | `high-energy-tail` |
-| galaxy | het sterrenstelsel | ook: het melkwegstelsel | `galaxy` |
+| galaxy | het sterrenstelsel | besluit 12 (Claude, eigenaar controleert) | `galaxy` |
 | supernova | de supernova |  | `supernova` |
 | modified Newtonian dynamics | de gewijzigde newtoniaanse dynamica | afkorting MOND blijft | `mond` |
 | short-ward | kortgolvig | ? ook: aan de kortegolflengtekant | `short-ward` |
@@ -1983,7 +1983,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 
 | English | Nederlands | Note | id |
 |---|---|---|---|
-| galaxy cluster | de cluster van sterrenstelsels | ? ook: de melkwegcluster, de sterrenstelselcluster, de clusterhoop | `galaxy-cluster` |
+| galaxy cluster | de cluster van sterrenstelsels | besluit 12 (Claude, eigenaar controleert) | `galaxy-cluster` |
 | intracluster medium | het intraclustermedium |  | `intracluster-medium` |
 | bremsstrahlung | de remstraling | ook: bremsstrahlung (Duits) | `bremsstrahlung` |
 | X-ray | de röntgenstraling | ook: de röntgenstraal | `x-ray` |
@@ -1995,9 +1995,9 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | Keplerian | kepleriaans | ? ook: volgens Kepler | `keplerian` |
 | isothermal sphere | de isotherme bol |  | `isothermal-sphere` |
 | pseudo-isothermal sphere | de pseudo-isotherme bol |  | `pseudo-isothermal-sphere` |
-| Burkert profile | het Burkert-profiel |  | `burkert-profile` |
-| Einasto profile | het Einasto-profiel |  | `einasto-profile` |
-| Hernquist profile | het Hernquist-profiel |  | `hernquist-profile` |
+| Burkert profile | het Burkertprofiel |  | `burkert-profile` |
+| Einasto profile | het Einastoprofiel |  | `einasto-profile` |
+| Hernquist profile | het Hernquistprofiel |  | `hernquist-profile` |
 | logarithmic slope | de logaritmische helling |  | `logarithmic-slope` |
 | scale radius | de schaalstraal |  | `scale-radius` |
 | effective radius | de effectieve straal |  | `effective-radius` |
@@ -2033,7 +2033,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | hydrodynamic | hydrodynamisch |  | `hydrodynamic` |
 | N-body simulation | de N-deeltjessimulatie | ? ook: de N-lichamensimulatie | `n-body-simulation` |
 | softening length | de verzachtingslengte |  | `softening-length` |
-| Plummer sphere | de Plummer-bol |  | `plummer-sphere` |
+| Plummer sphere | de Plummerbol |  | `plummer-sphere` |
 | tree code | de boomcode | ? ook: de tree-code (Engels) | `tree-code` |
 | periodic boundaries | de periodieke randvoorwaarden |  | `periodic-boundaries` |
 | zoom-in simulation | de zoomsimulatie | ? ook: de inzoomsimulatie | `zoom-in-simulation` |
@@ -2047,8 +2047,8 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | strong lensing | de sterke lenswerking |  | `strong-lensing` |
 | weak lensing | de zwakke lenswerking |  | `weak-lensing` |
 | microlensing | de microlenswerking |  | `microlensing` |
-| Einstein ring | de Einstein-ring |  | `einstein-ring` |
-| Einstein radius | de Einstein-straal |  | `einstein-radius` |
+| Einstein ring | de Einsteinring |  | `einstein-ring` |
+| Einstein radius | de Einsteinstraal |  | `einstein-radius` |
 | lens equation | de lensvergelijking |  | `lens-equation` |
 | lensing potential | de lenspotentiaal |  | `lensing-potential` |
 | convergence | de convergentie |  | `convergence-lensing` |
@@ -2086,7 +2086,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | annual modulation | de jaarlijkse modulatie |  | `annual-modulation` |
 | scintillation | de scintillatie |  | `scintillation` |
 | neutrino floor | de neutrinovloer | ? ook: "neutrino floor" (Engels) | `neutrino-floor` |
-| Cherenkov telescope | de Tsjerenkovtelescoop | ? ook: Cherenkov-telescoop | `cherenkov-telescope` |
+| Cherenkov telescope | de Cherenkovtelescoop | ? ook: Cherenkov-telescoop | `cherenkov-telescope` |
 | missing energy | de ontbrekende energie |  | `missing-energy` |
 | luminosity | de lichtkracht |  | `luminosity` |
 | polytrope | de polytroop |  | `polytrope` |
@@ -2106,7 +2106,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | English | Nederlands | Note | id |
 |---|---|---|---|
 | tensor | de tensor |  | `tensor` |
-| one-form | de één-vorm | ? ook: de 1-vorm, de covector, de duale vector | `one-form` |
+| one-form | de 1-vorm | besluit 14 (Claude, eigenaar controleert) | `one-form` |
 | gradient one-form | de gradiënt-één-vorm | ? ook: de gradiënt als 1-vorm | `gradient-one-form` |
 | manifold | de variëteit |  | `manifold` |
 | four-velocity | de viersnelheid |  | `four-velocity` |
@@ -2125,40 +2125,40 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | stress–energy tensor | de energie-impulstensor |  | `stress-energy-tensor` |
 | perfect fluid | de perfecte vloeistof | ook: de ideale vloeistof | `perfect-fluid` |
 | equation of state | de toestandsvergelijking |  | `equation-of-state` |
-| local Lorentz frame | het lokale Lorentz-stelsel |  | `local-lorentz-frame` |
+| local Lorentz frame | het lokale Lorentzstelsel |  | `local-lorentz-frame` |
 | freely falling frame | het vrij vallende stelsel |  | `freely-falling-frame` |
 | Einstein equivalence principle | het equivalentieprincipe van Einstein |  | `einstein-equivalence-principle` |
 | minimal coupling principle | het principe van minimale koppeling |  | `minimal-coupling-principle` |
 | covariant derivative | de covariante afgeleide |  | `covariant-derivative` |
-| connection | de samenhang | ? ook: de connectie | `connection` |
+| connection | de connectie | besluit 14 (Claude, eigenaar controleert) | `connection` |
 | metric compatible | metriekcompatibel | ? ook: verenigbaar met de metriek | `metric-compatible` |
 | tensor density | de tensordichtheid |  | `tensor-density` |
-| Levi-Civita symbol | het Levi-Civita-symbool |  | `levi-civita-symbol` |
-| Levi-Civita tensor | de Levi-Civita-tensor |  | `levi-civita-tensor` |
+| Levi-Civita symbol | het Levi-Civitasymbool |  | `levi-civita-symbol` |
+| Levi-Civita tensor | de Levi-Civitatensor |  | `levi-civita-tensor` |
 | parallel transport | het parallel transport | ook: de parallelverplaatsing | `parallel-transport` |
 | affine parameter | de affiene parameter |  | `affine-parameter` |
 | Lie derivative | de Lie-afgeleide |  | `lie-derivative` |
-| Killing vector | de Killing-vector |  | `killing-vector` |
-| Killing's equation | de Killing-vergelijking |  | `killings-equation` |
-| Killing tensor | de Killing-tensor |  | `killing-tensor` |
-| Riemann tensor | de Riemann-tensor | ook: de krommingstensor | `riemann-tensor` |
+| Killing vector | de Killingvector |  | `killing-vector` |
+| Killing's equation | de vergelijking van Killing |  | `killings-equation` |
+| Killing tensor | de Killingtensor |  | `killing-tensor` |
+| Riemann tensor | de Riemanntensor | ook: de krommingstensor | `riemann-tensor` |
 | holonomy | de holonomie |  | `holonomy` |
-| Ricci tensor | de Ricci-tensor |  | `ricci-tensor` |
-| Ricci scalar | de Ricci-scalar | ook: de scalaire kromming | `ricci-scalar` |
-| Einstein tensor | de Einstein-tensor |  | `einstein-tensor` |
-| Weyl tensor | de Weyl-tensor |  | `weyl-tensor` |
+| Ricci tensor | de Riccitensor |  | `ricci-tensor` |
+| Ricci scalar | de Ricciscalar | ook: de scalaire kromming | `ricci-scalar` |
+| Einstein tensor | de Einsteintensor |  | `einstein-tensor` |
+| Weyl tensor | de Weyltensor |  | `weyl-tensor` |
 | Bianchi identity | de Bianchi-identiteit |  | `bianchi-identity` |
 | geodesic deviation | de geodetische deviatie | ? ook: de geodetische afwijking | `geodesic-deviation` |
 | trace-reversed | spoor-omgekeerd | ? geen vaste term; ook: met omgekeerd spoor | `trace-reversed` |
 | Riemann normal coordinates | de Riemann-normaalcoördinaten |  | `riemann-normal-coordinates` |
-| Fermi normal coordinates | de Fermi-normaalcoördinaten |  | `fermi-normal-coordinates` |
+| Fermi normal coordinates | de Ferminormaalcoördinaten |  | `fermi-normal-coordinates` |
 | Einstein–Hilbert action | de Einstein-Hilbertwerking | ? spelling ook: Einstein-Hilbert-actie, de werking van Einstein en Hilbert | `einstein-hilbert-action` |
-| Palatini variation | de Palatini-variatie |  | `palatini-variation` |
+| Palatini variation | de Palatinivariatie |  | `palatini-variation` |
 | scalar-tensor theory | de scalair-tensortheorie |  | `scalar-tensor-theory` |
 | Klein–Gordon equation | de Klein-Gordonvergelijking | ? spelling ook: Klein-Gordon-vergelijking | `klein-gordon-equation` |
 | asymptotically flat | asymptotisch vlak |  | `asymptotically-flat` |
-| Schwarzschild metric | de Schwarzschild-metriek | ook: de metriek van Schwarzschild | `schwarzschild-metric` |
-| Schwarzschild coordinates | de Schwarzschild-coördinaten |  | `schwarzschild-coordinates` |
+| Schwarzschild metric | de Schwarzschildmetriek | ook: de metriek van Schwarzschild | `schwarzschild-metric` |
+| Schwarzschild coordinates | de Schwarzschildcoördinaten |  | `schwarzschild-coordinates` |
 | isotropic coordinates | de isotrope coördinaten |  | `isotropic-coordinates` |
 | areal radius | de oppervlaktestraal | ? geen vaste term | `areal-radius` |
 | Birkhoff's theorem | de stelling van Birkhoff |  | `birkhoffs-theorem` |
@@ -2166,15 +2166,15 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | mass function | de massafunctie |  | `mass-function` |
 | polytrope | de polytroop |  | `polytrope` |
 | Buchdahl's theorem | de stelling van Buchdahl |  | `buchdahls-theorem` |
-| Kretschmann scalar | de Kretschmann-scalar |  | `kretschmann-scalar` |
+| Kretschmann scalar | de Kretschmannscalar |  | `kretschmann-scalar` |
 | coordinate singularity | de coördinaatsingulariteit |  | `coordinate-singularity` |
 | black hole | het zwarte gat |  | `black-hole` |
-| event horizon | de gebeurtenissenhorizon | ? ook: de waarnemingshorizon | `event-horizon` |
+| event horizon | de waarnemingshorizon | besluit 11 (Claude, eigenaar controleert) | `event-horizon` |
 | neutron star | de neutronenster |  | `neutron-star` |
 | tortoise coordinate | de schildpadcoördinaat | ? ook: "tortoise coordinate" (Engels) | `tortoise-coordinate` |
 | Eddington–Finkelstein coordinates | de Eddington-Finkelsteincoördinaten | ? spelling ook: Eddington-Finkelstein-coördinaten | `eddington-finkelstein-coordinates` |
-| Penrose diagram | het Penrose-diagram |  | `penrose-diagram` |
-| Kerr metric | de Kerr-metriek |  | `kerr-metric` |
+| Penrose diagram | het Penrosediagram |  | `penrose-diagram` |
+| Kerr metric | de Kerrmetriek |  | `kerr-metric` |
 | Kerr–Newman metric | de Kerr-Newmanmetriek | ? spelling ook: Kerr-Newman-metriek | `kerr-newman-metric` |
 | Reissner–Nordström metric | de Reissner-Nordströmmetriek | ? spelling ook: Reissner-Nordström-metriek | `reissner-nordstrom-metric` |
 | naked singularity | de naakte singulariteit |  | `naked-singularity` |
@@ -2193,7 +2193,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | quadrupole formula | de quadrupoolformule |  | `quadrupole-formula` |
 | projection tensor | de projectietensor |  | `projection-tensor` |
 | tensor virial theorem | de tensorviriaalstelling |  | `tensor-virial-theorem` |
-| Isaacson tensor | de Isaacson-tensor |  | `isaacson-tensor` |
+| Isaacson tensor | de Isaacsontensor |  | `isaacson-tensor` |
 | chirp | de chirp | ? Engels woord gebruikelijk; ook: het tsjilpsignaal | `chirp` |
 | standard siren | de standaardsirene |  | `standard-siren` |
 | test body | het testdeeltje | ook: het proefdeeltje | `test-body` |
@@ -2202,9 +2202,9 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | dipole | de dipool |  | `dipole` |
 | curvature density | de krommingsdichtheid |  | `curvature-density` |
 | standard ruler | de standaardmaatlat | ? ook: de standaardliniaal | `standard-ruler` |
-| angular diameter distance | de hoekdiameterafstand | ? ook: de hoekafstand | `angular-diameter-distance` |
+| angular diameter distance | de hoekdiameterafstand | besluit 13 (Claude, eigenaar controleert) | `angular-diameter-distance` |
 | proper-motion distance | de eigenbewegingsafstand |  | `proper-motion-distance` |
-| Einstein synchronisation | de Einstein-synchronisatie |  | `einstein-synchronisation` |
+| Einstein synchronisation | de Einsteinsynchronisatie |  | `einstein-synchronisation` |
 | weight | het gewicht |  | `weight` |
 | radiation-dominated | stralingsgedomineerd |  | `radiation-dominated` |
 | causal structure | de causale structuur |  | `causal-structure` |
@@ -2389,7 +2389,7 @@ Each one covers many rows of the main list. Until the owner decides, translators
 | notion | het begrip | ook: de notie | `notion` |
 | numerically | numeriek |  | `numerically` |
 | objection | het bezwaar | ook: de tegenwerping | `objection` |
-| OCW | OCW (OpenCourseWare) | ? in Nederland is OCW ook het ministerie van Onderwijs, Cultuur en Wetenschap; liever voluit "OpenCourseWare" | `ocw` |
+| OCW | OpenCourseWare | besluit 23 (Claude, eigenaar controleert) | `ocw` |
 | of order | van de orde van |  | `of-order` |
 | on paper | op papier |  | `on-paper` |
 | on the nose | precies | ook: exact goed | `on-the-nose` |
