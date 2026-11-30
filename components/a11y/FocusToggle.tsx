@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
 import { useEffect, useState } from "react";
 import { applyOptions, loadOptions, saveOptions } from "@/lib/reading-options";
 
@@ -8,6 +9,7 @@ import { applyOptions, loadOptions, saveOptions } from "@/lib/reading-options";
  */
 export function FocusToggle() {
   const [on, setOn] = useState(false);
+  const t = useT();
   useEffect(() => {
     const html = document.documentElement;
     const read = () => setOn(html.dataset.focus === "on");
@@ -21,7 +23,7 @@ export function FocusToggle() {
       type="button"
       className="secondary focus-toggle"
       aria-pressed={on}
-      title="Focus mode: menus hidden, one section at a time (also in Reading options)"
+      title={t["focus.title"]}
       onClick={() => {
         const o = { ...loadOptions(), focus: on ? ("off" as const) : ("on" as const) };
         applyOptions(o);
@@ -32,7 +34,7 @@ export function FocusToggle() {
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
         <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
       </svg>
-      {on ? "Exit focus" : "Focus"}
+      {on ? t["focus.off"] : t["focus.on"]}
     </button>
   );
 }

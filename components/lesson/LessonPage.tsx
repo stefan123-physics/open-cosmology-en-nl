@@ -164,6 +164,7 @@ What is wrong (and, if you know, what it should be):
             <LinkBar
               href={page.source.url}
               external
+              newTabText={t["link.newTab"]}
               kicker={
                 course.kind === "highschool"
                   ? fill(t["lesson.sourceHighSchool"], { n: `${course.block}.${page.lecture}` })
@@ -233,7 +234,7 @@ What is wrong (and, if you know, what it should be):
           {content}
         </div>
 
-        <PageSymbols symbols={symbols} indexHref={href("/symbols")} />
+        <PageSymbols symbols={symbols} indexHref={href("/symbols")} lang={lang} />
         <PageTerms terms={terms} />
         <SymbolPopups symbols={symbols} />
         {terms.length > 0 && <TermPanel terms={panelTerms(terms)} />}
@@ -315,12 +316,29 @@ What is wrong (and, if you know, what it should be):
           <LinkBar
             href={reportUrl}
             external
+            newTabText={t["link.newTab"]}
             title={t["lesson.report"]}
             sub={t["lesson.reportSub"]}
           />
         </div>
 
-        <Credit page={page} course={course} />
+        {local.lang === "nl" ? (
+          <>
+            {/* The credits are the English page's, word for word (licences, sources); docs/nl/STIJL.md §7 adds one line. */}
+            <div className="lang-wrap" lang="en">
+              <Credit page={page} course={course} />
+            </div>
+            <p className="credit-translation muted small" data-noread>
+              {t["credit.translated"]}{" "}
+              <Link href={englishHref} hrefLang="en">
+                {t["credit.englishPage"]}
+              </Link>
+              .
+            </p>
+          </>
+        ) : (
+          <Credit page={page} course={course} />
+        )}
       </article>
 
       <aside className="topic-toc">

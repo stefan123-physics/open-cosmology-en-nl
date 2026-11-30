@@ -76,7 +76,7 @@ function componentsFor(page: Page, lang: Lang, dutch: boolean) {
   return {
     Formula: (props: FormulaProps) => {
       const m = math(props.label);
-      return <Formula {...props} label={m?.words ?? props.label} labelHtml={m?.html} resolved={resolveCite(page, props.cite)} capitals={capitals} spoken={spoken} dutch={dutch} />;
+      return <Formula {...props} label={m?.words ?? props.label} labelHtml={m?.html} resolved={resolveCite(page, props.cite)} capitals={capitals} spoken={spoken} dutch={dutch} lang={dutch ? "nl" : "en"} />;
     },
     Plot: (props: PlotProps) => <Plot {...caption(props)} />,
     PhET: (props: { id?: string; title?: string; height?: number }) => {
@@ -88,7 +88,7 @@ function componentsFor(page: Page, lang: Lang, dutch: boolean) {
     Step: (props: React.ComponentProps<typeof Step>) => <Step {...titled(props)} />,
     Problem,
     VectorDiagram: (props: VectorDiagramProps) => <VectorDiagram {...caption(props)} />,
-    Callout: (props: React.ComponentProps<typeof Callout>) => <Callout {...titled(props)} />,
+    Callout: (props: React.ComponentProps<typeof Callout>) => <Callout {...titled(props)} lang={dutch ? "nl" : "en"} />,
     ExpansionDiagram: (props: { caption?: string }) => <ExpansionDiagram {...caption(props)} />,
     ParallaxDiagram: (props: { caption?: string }) => <ParallaxDiagram {...caption(props)} />,
     // Problem sets (docs/PROBLEM-SETS-DESIGN.md). Text that holds maths is rendered here, on the server.

@@ -14,6 +14,7 @@ export function LinkBar({
   external = false,
   back = false,
   className = "",
+  newTabText,
 }: {
   href: string;
   title: ReactNode;
@@ -25,6 +26,8 @@ export function LinkBar({
   /** A link back (previous lesson): the arrow points left and comes first. */
   back?: boolean;
   className?: string;
+  /** Screen-reader note on an external link, in the page's language (lib/i18n "link.newTab"). */
+  newTabText?: string;
 }) {
   const arrow = (
     <span className="link-bar-arrow" aria-hidden="true">
@@ -40,7 +43,7 @@ export function LinkBar({
         {sub && <span className="link-bar-sub">{sub}</span>}
       </span>
       {!back && arrow}
-      {external && <span className="sr-only"> (opens in a new tab)</span>}
+      {external && <span className="sr-only">{newTabText ?? " (opens in a new tab)"}</span>}
     </>
   );
   const cls = `link-bar ${back ? "link-bar-back" : ""} ${className}`.replace(/\s+/g, " ").trim();

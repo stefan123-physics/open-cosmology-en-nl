@@ -1,4 +1,6 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
 import { MathText } from "./MathText";
 import { useEffect, useRef, useState } from "react";
 import { ReadSectionButton } from "./speech/ReadButtons";
@@ -19,6 +21,7 @@ export function WorkedExample({
   problem?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const [total, setTotal] = useState(0);
   const [shown, setShown] = useState(Number.POSITIVE_INFINITY);
@@ -46,13 +49,13 @@ export function WorkedExample({
 
   const done = shown >= total;
   return (
-    <section className="worked-example" ref={ref} aria-label={`Worked example: ${title}`}>
+    <section className="worked-example" ref={ref} aria-label={fill(t["we.label"], { title })}>
       <div className="we-head">
         <div>
-          <span className="we-tag">Worked example</span>
+          <span className="we-tag">{t["we.tag"]}</span>
           <h3><MathText text={title} html={titleHtml} /></h3>
         </div>
-        <ReadSectionButton scope=".worked-example" label={`Worked example: ${title}`} />
+        <ReadSectionButton scope=".worked-example" label={fill(t["we.label"], { title })} />
       </div>
       {problem && <div className="we-problem">{problem}</div>}
       <div className="steps">{children}</div>
@@ -65,17 +68,17 @@ export function WorkedExample({
                 setShown((s) => s + 1);
               }}
             >
-              {shown === 0 ? "Show first step" : `Show step ${shown + 1} of ${total}`}
+              {shown === 0 ? t["we.firstStep"] : fill(t["we.nextStep"], { n: shown + 1, total })}
             </button>
           )}
           {!done && (
             <button className="secondary" onClick={() => setShown(total)}>
-              Show full solution
+              {t["we.full"]}
             </button>
           )}
           {done && (
             <button className="secondary" onClick={() => setShown(0)}>
-              Hide solution
+              {t["we.hide"]}
             </button>
           )}
         </div>

@@ -1,4 +1,6 @@
 import katex from "katex";
+import { dictionary, fill } from "@/lib/i18n/dict";
+import type { Lang } from "@/lib/i18n/lang";
 import { noTranslate } from "@/lib/katex-html";
 import type { PageSymbol } from "@/lib/symbols";
 import { ReadSymbolsButton } from "@/components/speech/ReadButtons";
@@ -9,19 +11,22 @@ import { ReadSymbolsButton } from "@/components/speech/ReadButtons";
  * Its own speaker button reads each row as "name. meaning. Unit: …" (lib/read-text.ts reads .ps-row as one block);
  * the glyph and the "Say it" line are skipped there, since read-aloud already says the name.
  */
-export function PageSymbols({ symbols, indexHref = "/symbols" }: { symbols: PageSymbol[]; indexHref?: string }) {
+export function PageSymbols({ symbols, indexHref = "/symbols", lang = "en" }: { symbols: PageSymbol[]; indexHref?: string; lang?: Lang }) {
   if (!symbols.length) return null;
+  const t = dictionary(lang);
+  // The meanings are English until data/symbols-nl.json exists (docs/DUTCH-PLAN.md): marked so for screen readers.
+  const rowsLang = lang === "en" ? undefined : "en";
   return (
     <section className="page-symbols" aria-labelledby="page-symbols-title" data-noread>
       <div className="section-head">
-        <h2 id="page-symbols-title">Symbols on this page</h2>
+        <h2 id="page-symbols-title">{t["symbols.title"]}</h2>
         <ReadSymbolsButton />
       </div>
       <details>
         <summary>
-          Show the {symbols.length} {symbols.length === 1 ? "symbol" : "symbols"} used here
+          {symbols.length === 1 ? t["symbols.showOne"] : fill(t["symbols.show"], { n: symbols.length })}
         </summary>
-        <dl>
+        <dl lang={rowsLang}>
           {symbols.map((s) => (
             <div key={s.id} className="ps-row">
               <dt>
@@ -34,16 +39,16 @@ export function PageSymbols({ symbols, indexHref = "/symbols" }: { symbols: Page
                 <span className="sr-only">.</span>
               </dt>
               <dd>
-                {s.meaning} {s.unit && <span className="ps-unit">Unit: {s.unit}.</span>}{" "}
+                {s.meaning} {s.unit && <span className="ps-unit">{fill(t["symbols.unit"], { unit: s.unit })}</span>}{" "}
                 <span className="muted" data-noread>
-                  Say it: “<span data-maths-words="">{s.spoken}</span>”{s.sounds && <> (sounds like “{s.sounds}”)</>}.
+                  {t["symbols.sayIt"]} “<span data-maths-words="">{s.spoken}</span>”{s.sounds && <> ({t["symbols.soundsLike"]} “{s.sounds}”)</>}.
                 </span>
               </dd>
             </div>
           ))}
         </dl>
         <p className="muted" data-noread>
-          Tap or click a symbol in a formula to see the same explanation. All symbols: <a href={indexHref}>symbols and notation</a>.
+          {t["symbols.tapBefore"]} <a href={indexHref}>{t["symbols.tapLink"]}</a>.
         </p>
       </details>
     </section>
