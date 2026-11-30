@@ -18,3 +18,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 12 | Samenvatting, last bullet | minor | "ruilt kracht tegen afstand" is a calque; Dutch says "inruilen voor". | "Een hefboom ruilt kracht in voor afstand: ..." |
 
 The torque terms are right and consistent throughout: krachtmoment, arm (with momentarm for MIT), werklijn, draaipunt, momentenwet, hefboom, steunpunt, zwaartepunt, steunvlak, and weight is rendered as "zwaartekracht" per decision 24 (the everyday "gewicht voor de boekenkast" is fine). Meaning, signs and the quiz choices match the English exactly; no errors found. The Plot labels are no longer than the English. The findings are small wording points and two brackets placed after first use.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "het Internationale Ruimtestation (ISS)", "in gelijke tijden gelijke oppervlakten" and "voorwerp" for bodies in mechanics. Wording differs from a suggestion only where it would have added inline maths. Status set to reviewed.

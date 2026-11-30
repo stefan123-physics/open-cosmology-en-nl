@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | De tweede wet, "Niets verdraait de beweging van de planeet om de Zon" | minor | "verdraait" is a calque of "twists" (same sentence as in torque-and-balance). | "Niets geeft de draaiing van de planeet om de Zon een zetje of remt haar af" |
 
 The Kepler terms are right and used consistently: ellips, brandpunt/brandpunten, halve lange as, halve korte as, lange as, excentriciteit, perihelium/aphelium, omlooptijd, astronomische eenheid (au), siderische dag, geostationair, with "snelheid (velocity)" versus "baansnelheid (speed)" for v⊥ following decision 8. Meaning, the history and the quiz choices match the English, and the Plot labels ("baan", "cirkel", "Zon", "halve lange as a (au)", "omlooptijd T (jaar)") are no longer than the English. No errors; the main points are the ISS name and "oppervlakten" in the second law.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "het Internationale Ruimtestation (ISS)", "in gelijke tijden gelijke oppervlakten" and "voorwerp" for bodies in mechanics. Wording differs from a suggestion only where it would have added inline maths. Status set to reviewed.

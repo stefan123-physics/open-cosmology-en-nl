@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Samenvatting, bullet 5, "op twee keer de afstand tot het middelpunt is ze vier keer zo zwak" | minor | "ze" for g; the body text calls g "het" ("We noemen het de gravitatieveldsterkte"). | "is $g$ vier keer zo zwak." |
 
 The gravitation terms are right: gravitatiewet (with "universele gravitatiewet" for the full name), gravitatieconstante, gravitatieveldsterkte, omgekeerde-kwadratenwet, puntmassa, and weight as "zwaartekracht" per decision 24 (quiz 2 choice "G is de zwaartekracht op 1 kg" keeps the wrong-answer sense). "zwaartekracht (gravity)" and "zwaartekracht (weight)" in the opening each carry their bracket once, as the Block 2 choice allows. Meaning, the Cavendish history and every quiz choice match the English; no errors, only the ISS name and small wording points. The Plot labels ("afstand tot middelpunt (aardstralen)", "oppervlak") are about as long as the English.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "het Internationale Ruimtestation (ISS)", "in gelijke tijden gelijke oppervlakten" and "voorwerp" for bodies in mechanics. Wording differs from a suggestion only where it would have added inline maths. Status set to reviewed.
