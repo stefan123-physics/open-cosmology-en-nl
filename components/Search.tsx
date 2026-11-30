@@ -1,4 +1,6 @@
 "use client";
+import { useLang } from "@/lib/i18n/use-lang";
+import type { Lang } from "@/lib/i18n/lang";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
@@ -27,20 +29,23 @@ type Item = { key: string; group: "term" | "title" | "text"; href: string; title
 
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-let pagefind: Promise<Pagefind> | null = null;
-function loadPagefind(): Promise<Pagefind> {
-  if (!pagefind)
-    pagefind = (async () => {
-      const url = "/pagefind/pagefind.js";
-      const pf = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ url)) as Pagefind;
-      await pf.options({ excerptLength: 26 });
-      pf.init();
-      return pf;
-    })().catch((e) => {
-      pagefind = null; // try again next time (the connection may be back)
-      throw e;
-    });
-  return pagefind;
+/** One full-text index per language (scripts/build-search.mts): /pagefind and /pagefind-nl, each its own module. */
+const pagefinds: Partial<Record<Lang, Promise<Pagefind>>> = {};
+function loadPagefind(lang: Lang): Promise<Pagefind> {
+  const loaded = pagefinds[lang];
+  if (loaded) return loaded;
+  const p = (async () => {
+    const url = lang === "nl" ? "/pagefind-nl/pagefind.js" : "/pagefind/pagefind.js";
+    const pf = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ url)) as Pagefind;
+    await pf.options({ excerptLength: 26 });
+    pf.init();
+    return pf;
+  })().catch((e) => {
+    delete pagefinds[lang]; // try again next time (the connection may be back)
+    throw e;
+  });
+  pagefinds[lang] = p;
+  return p;
 }
 
 const TEXT_RESULTS = 8;
@@ -58,21 +63,29 @@ export function Search() {
   const router = useRouter();
   const [mac, setMac] = useState(false);
 
+  // The search follows the page's language (docs/DUTCH-PLAN.md §3.9): its titles, its text index, its addresses.
+  const lang = useLang();
+  const [docsLang, setDocsLang] = useState<Lang | null>(null);
+  const [textLang, setTextLang] = useState<Lang | null>(null);
+
   const show = useCallback(() => {
     setOpen(true);
-    if (!docs)
-      fetch("/search-index.json")
+    if (!docs || docsLang !== lang) {
+      setDocsLang(lang);
+      fetch(lang === "nl" ? "/nl/search-index.json" : "/search-index.json")
         .then((r) => r.json())
         .then(setDocs)
         .catch(() => setError(true));
+    }
     // Start loading the full-text engine while the reader types.
-    if (textState === "idle") {
+    if (textState === "idle" || textLang !== lang) {
+      setTextLang(lang);
       setTextState("loading");
-      loadPagefind()
+      loadPagefind(lang)
         .then(() => setTextState("ready"))
         .catch(() => setTextState("unavailable"));
     }
-  }, [docs, textState]);
+  }, [docs, docsLang, textState, textLang, lang]);
 
   useEffect(() => {
     setMac(/Mac|iPhone|iPad/.test(navigator.platform));
@@ -108,7 +121,7 @@ export function Search() {
     if (!query || textState !== "ready") return;
     let live = true;
     (async () => {
-      const pf = await loadPagefind();
+      const pf = await loadPagefind(lang);
       const r = await pf.debouncedSearch(query, {}, 180);
       if (!r || !live) return;
       const data = await Promise.all(r.results.slice(0, TEXT_RESULTS).map((x) => x.data()));
@@ -136,7 +149,7 @@ export function Search() {
     return () => {
       live = false;
     };
-  }, [q, textState]);
+  }, [q, textState, lang]);
 
   const query = q.trim();
   // Glossary words first ("Definition" rows, opening the word's entry), then page and course titles, then the text.

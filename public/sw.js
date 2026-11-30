@@ -14,7 +14,7 @@
  * Requests for React Server Component data are never cached: if one fails offline, Next.js falls back to a normal
  * page load, which this worker can answer from the cache.
  */
-const VERSION = "4"; // bump when this file's logic changes
+const VERSION = "5"; // bump when this file's logic changes
 const SAVED = "oc-saved-v1";
 const VISITED = "oc-visited-v1";
 const ASSETS = "oc-assets-v1";
@@ -47,6 +47,7 @@ self.addEventListener("activate", (event) => {
 
 const isAsset = (url) =>
   !url.pathname.startsWith("/pagefind/") &&
+  !url.pathname.startsWith("/pagefind-nl/") &&
   (url.pathname.startsWith("/_next/static/") ||
   url.pathname.startsWith("/phet/") ||
   url.pathname.startsWith("/icons/") ||

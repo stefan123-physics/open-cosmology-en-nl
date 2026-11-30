@@ -150,6 +150,7 @@ With this check, a translator can change words but cannot change physics. It als
 
 ### 3.9 Search, offline, flashcards, progress
 - Search: `scripts/build-search.mts` already indexes the MDX sources; it indexes `content-nl/` as a second language, and the search dialog searches only the current language.
+  **As built (Account A, 2026-11-30):** two Pagefind bundles, `public/pagefind` and `public/pagefind-nl` (Dutch stemming), each loaded as its own module by `components/Search.tsx` according to the address (not `<html lang>`, which browser translators change), plus `/nl/search-index.json` for the title search (`lib/search-docs.ts`). The Dutch bundle has **every** lesson at its `/nl` address, with the Dutch text where a translation exists and the English text otherwise, so a search on `/nl` keeps the reader on `/nl` while most lessons are untranslated. About 9.4 MB, like the English bundle. Saving the Dutch bundle for offline use comes with the offline work.
 - Offline: `/offline-manifest.json` lists the pages of the language being saved.
 - Flashcards: a card's id is the page slug plus a hash of the front text. A Dutch card must use **the English card's id** (same position on the same page), or saved schedules would be lost when switching language. The parity check makes the positions match.
 - Progress (`study-progress`) is keyed by slug, so it is shared between languages automatically.

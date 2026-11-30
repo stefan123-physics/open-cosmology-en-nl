@@ -14,6 +14,11 @@
  * opening the word's entry on its letter page, so a search for a phrase in a meaning finds the word.
  *
  * Also writes public/pagefind/files.json: every file of the index with the total size, for "save for offline use".
+ *
+ * Two bundles (docs/DUTCH-PLAN.md §3.9): public/pagefind (English) and public/pagefind-nl (Dutch), each loaded as its
+ * own module by the search dialog, which picks the one of the page's address. The Dutch bundle has every lesson at
+ * its /nl address: the Dutch text where a translation exists, else the English text (the page the reader would get),
+ * so a search on /nl stays on /nl while most lessons are not translated yet.
  * Run by `npm run build` after `next build` (npm run search:index).
  */
 import fs from "node:fs";
@@ -21,14 +26,17 @@ import path from "node:path";
 import { createProcessor } from "@mdx-js/mdx";
 import remarkMath from "remark-math";
 import * as pagefind from "pagefind";
-import { loadSite, type Page } from "../lib/content";
+import { loadSite, type Page, type Site } from "../lib/content";
+import { localPage } from "../lib/content-nl";
+import { localHref, type Lang } from "../lib/i18n/lang";
+import { localUnit } from "../lib/i18n/dict";
 import { extractHeadings } from "../lib/headings";
 import { pageCapitals, texToSpeech } from "../lib/speech";
 import { pageSpoken, symbolsOnPage } from "../lib/symbols";
 import { glossaryHref, loadGlossary } from "../lib/glossary";
 import { pageTex } from "../lib/tex-scan";
 
-const OUT = path.join("public", "pagefind");
+const OUT: Record<Lang, string> = { en: path.join("public", "pagefind"), nl: path.join("public", "pagefind-nl") };
 
 type Node = {
   type: string;
@@ -46,9 +54,9 @@ const attr = (n: Node, name: string) => {
 };
 
 /** One lesson as HTML for the indexer. */
-function lessonHtml(page: Page, parse: (s: string) => Node): string {
+function lessonHtml(page: Page, parse: (s: string) => Node, lang: Lang = "en"): string {
   const capitals = pageCapitals(pageTex(page));
-  const spoken = pageSpoken(page);
+  const spoken = pageSpoken(page, lang);
   const say = (tex: string) => esc(texToSpeech(tex, { capitals, spoken }));
   const ids = extractHeadings(page.body).map((h) => h.id);
   let h2 = 0;
@@ -115,7 +123,7 @@ function lessonHtml(page: Page, parse: (s: string) => Node): string {
   const tree = parse(page.body);
   const body = (tree.children ?? []).map(block).join("\n");
   const names = symbolsOnPage(page).map((s) => esc(s.name));
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(page.title)}</title></head><body>
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(page.title)}</title></head><body>
 <main data-pagefind-body data-pagefind-meta="where:${esc(page.course)} · ${esc(String(page.lecture))}">
 <h1 data-pagefind-meta="title">${esc(page.title)}</h1>
 ${page.summary ? `<p>${esc(page.summary)}</p>` : ""}
@@ -124,18 +132,22 @@ ${names.length ? `<p data-pagefind-weight="0.5">Symbols: ${names.join(", ")}.</p
 </main></body></html>`;
 }
 
-async function main() {
-  const site = loadSite();
+async function buildIndex(site: Site, lang: Lang) {
   const processor = createProcessor({ remarkPlugins: [remarkMath] });
   const parse = (s: string) => processor.parse(s) as unknown as Node;
+  const out = OUT[lang];
 
-  const { index, errors } = await pagefind.createIndex({ forceLanguage: "en" });
+  const { index, errors } = await pagefind.createIndex({ forceLanguage: lang });
   if (!index) throw new Error(`pagefind: ${errors.join("; ")}`);
-  for (const page of site.pages) {
+  for (const english of site.pages) {
+    // On /nl: the Dutch text where a translation exists, else the English one, always at the /nl address.
+    const local = localPage(site, english, lang);
+    const page = local.page;
     const course = site.courseById.get(page.course)!;
-    const html = lessonHtml(page, parse).replace(
+    const unit = lang === "en" ? course.unit : localUnit(course.unit, lang);
+    const html = lessonHtml(page, parse, local.lang).replace(
       /data-pagefind-meta="where:[^"]*"/,
-      `data-pagefind-meta="where:${esc(`${course.ocwNumber} · ${course.unit} ${page.lecture}`)}"`
+      `data-pagefind-meta="where:${esc(`${course.ocwNumber} · ${unit} ${page.lecture}`)}"`
     );
     const r = await index.addHTMLFile({ url: page.href, content: html });
     if (r.errors.length) throw new Error(`pagefind ${page.href}: ${r.errors.join("; ")}`);
@@ -147,18 +159,18 @@ async function main() {
     // Meanings first, so the excerpt under the result starts with what the word means; the word and its forms last.
     const forms = e.allForms.join(", ");
     const content = [...meanings, e.everyday, `${forms}.`].filter(Boolean).join(" ");
-    const r = await index.addCustomRecord({ url: glossaryHref(e), content, language: "en", meta: { title: e.term, where: `Glossary · ${KIND[e.kind]}` } });
+    // The glossary is English until data/glossary-nl/ exists; on /nl its entries open at their /nl address.
+    const r = await index.addCustomRecord({ url: localHref(glossaryHref(e), lang), content, language: lang, meta: { title: e.term, where: `Glossary · ${KIND[e.kind]}` } });
     if (r.errors.length) throw new Error(`pagefind glossary ${e.id}: ${r.errors.join("; ")}`);
   }
-  fs.rmSync(OUT, { recursive: true, force: true });
-  const w = await index.writeFiles({ outputPath: OUT });
+  fs.rmSync(out, { recursive: true, force: true });
+  const w = await index.writeFiles({ outputPath: out });
   if (w.errors.length) throw new Error(`pagefind: ${w.errors.join("; ")}`);
-  await pagefind.close();
 
   // The site has its own search panel (components/Search.tsx): Pagefind's ready-made interface is not used, and
   // every page is English, so the language-neutral engine is not needed either.
-  for (const f of fs.readdirSync(OUT))
-    if (/^pagefind-(?:component-|modular-)?ui\.|^pagefind-highlight\.js$|^wasm\.unknown\.pagefind$/.test(f)) fs.rmSync(path.join(OUT, f));
+  for (const f of fs.readdirSync(out))
+    if (/^pagefind-(?:component-|modular-)?ui\.|^pagefind-highlight\.js$|^wasm\.unknown\.pagefind$/.test(f)) fs.rmSync(path.join(out, f));
 
   const files: { url: string; bytes: number }[] = [];
   const walk = (dir: string) => {
@@ -168,14 +180,22 @@ async function main() {
       else if (d.name !== "files.json") files.push({ url: "/" + path.relative("public", p).split(path.sep).join("/"), bytes: fs.statSync(p).size });
     }
   };
-  walk(OUT);
+  walk(out);
   const total = files.reduce((s, f) => s + f.bytes, 0);
   const pages = site.pages.length;
-  fs.writeFileSync(path.join(OUT, "files.json"), JSON.stringify({ pages, bytes: total, files: files.map((f) => f.url) }));
+  fs.writeFileSync(path.join(out, "files.json"), JSON.stringify({ pages, bytes: total, files: files.map((f) => f.url) }));
   // An empty index must never be deployed silently (that is how the first version failed on Vercel).
-  if (!files.some((f) => /\/fragment\//.test(f.url))) throw new Error("search index: no lesson was indexed");
+  if (!files.some((f) => /\/fragment\//.test(f.url))) throw new Error(`search index (${lang}): no lesson was indexed`);
   const kb = (b: number) => `${(b / 1024).toFixed(0)} kB`;
-  console.log(`search index: ${pages} lessons, ${words.length} glossary words, ${files.length} files, ${kb(total)} in all`);
+  console.log(`search index (${lang}): ${pages} lessons, ${words.length} glossary words, ${files.length} files, ${kb(total)} in all`);
+}
+
+async function main() {
+  const site = loadSite();
+  // One after the other: Pagefind's service is shared, and close() ends it.
+  await buildIndex(site, "en");
+  await buildIndex(site, "nl");
+  await pagefind.close();
 }
 
 main().catch((e) => {
