@@ -21,3 +21,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 15 | En het magnetisme?, "De ruimte is vol magnetische velden" | minor | Calque of "is full of". | "De ruimte zit vol magnetische velden" |
 
 Overall: a faithful translation. The physics of why charges cancel and mass does not is rendered correctly, every large number written in words matches the English power of ten, and the cosmology part (statisch heelal, structuurvorming, the 8.286 callout) is accurate. The findings are all minor: mainly "hemellichamen" used for bodies in general, two added brackets/bold, and a few missing English brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found): "voorwerpen" for bodies in general, "de onbalans", "evenredig met", added clause and bold removed. Status set to reviewed.

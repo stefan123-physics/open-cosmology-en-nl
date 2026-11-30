@@ -13,3 +13,7 @@ Review of 2026-11-30 (language and meaning; formulas, components, answer-box val
 | 7 | Opgave 8 (d), first hint, "welke energie krijgt een lading $q$ in een spanning $V$?" | minor | "in een spanning" is unusual; Dutch says a charge "doorloopt" a voltage (as Opgave 3 does). | "welke energie krijgt een lading $q$ die een spanning $V$ doorloopt?" |
 
 Overall: a careful and faithful translation. Every statement still asks exactly what its answer box checks, all choices and mistake hints keep their meaning, decision 24 is applied correctly, and every "miljard"/"miljoen" matches the English power of ten. Only minor language and bracket findings remain.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found): "voorwerpen" for bodies in general, "de onbalans", "evenredig met", added clause and bold removed. Status set to reviewed.
