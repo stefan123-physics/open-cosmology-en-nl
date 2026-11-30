@@ -15,7 +15,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
 - **Account B:** **IDLE** (2026-11-30). Updated docs/DUTCH-PLAN.md and docs/EN-NL-SETUP.md with Account A's answers and the owner's decisions; nothing of the Dutch plan is started. The Fable re-review plan (`audits/reviews/fable-re-review-plan.md`, B's old head dd07284) is copied here from the frozen repository. **Waiting on:** the owner's go for Phase 0 and 1b, and from 2026-12-03 the owner's go for the Fable re-review.
-- **Account A:** **IDLE (paused, PC off)** (2026-11-30, branch `nl/a`) on Dutch Phase 1a: speech interface confirmed (§3.7, on `main` 3bb92df: B may start speech code); route design written (§3.1a); D15 measured (4 workers locally); first 1a code pushed (00c80a4: addresses with language, content-nl loader); **paused** (PC off), see "Resume here" in the Dutch section. **Waiting on:** nothing.
+- **Account A:** **WORKING** (2026-11-30, resumed after PC restart, branch `nl/a`) on Dutch Phase 1a: the lesson page as `renderLesson(params, lang)` and the `/nl` lesson routes, then the D8 test. Seen: B's Phase 0 change request (read-aloud follows the page language) on `nl/b`, A does it after the lesson routes. **Waiting on:** nothing.
 
 ## Rules
 
