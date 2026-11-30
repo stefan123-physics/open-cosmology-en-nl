@@ -5,7 +5,7 @@
  *   oc-saved    pages the reader saved on request (components/offline/*): kept until the reader removes them
  *   oc-visited  copies of pages the reader opened (they were downloaded anyway); the newest 60 are kept
  *   oc-assets   scripts, styles, fonts, icons, PhET simulations — content-hashed or versioned, so cache-first is safe
- *   oc-core     the offline page
+ *   oc-core     the offline pages (/offline, and /nl/offline for addresses under /nl)
  *
  * The full-text search index (/pagefind/) is network first like the search index: pagefind.js keeps its name from
  * build to build, so a cached copy could otherwise outlive the index it belongs to.
@@ -14,7 +14,7 @@
  * Requests for React Server Component data are never cached: if one fails offline, Next.js falls back to a normal
  * page load, which this worker can answer from the cache.
  */
-const VERSION = "4"; // bump when this file's logic changes
+const VERSION = "8"; // bump when this file's logic changes
 const SAVED = "oc-saved-v1";
 const VISITED = "oc-visited-v1";
 const ASSETS = "oc-assets-v1";
@@ -26,15 +26,46 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const core = await caches.open(CORE);
-      try {
-        await core.add(new Request("/offline", { cache: "reload" }));
-      } catch {
-        /* offline at install: try again next time */
+      for (const page of ["/offline", "/nl/offline"]) {
+        try {
+          await core.add(new Request(page, { cache: "reload" }));
+          // The offline page's own scripts, styles and fonts, so it works (styled, with its list of saved pages) even
+          // when the reader never saved anything: otherwise only the files of pages already visited are cached.
+          await cacheFilesOf(await (await core.match(page)).text());
+        } catch {
+          /* offline at install: try again next time */
+        }
       }
       await self.skipWaiting();
     })(),
   );
 });
+
+/** Cache the /_next/static/ files a page's HTML names (scripts, styles) and the fonts its styles name. */
+async function cacheFilesOf(html) {
+  const assets = await caches.open(ASSETS);
+  const files = new Set([...html.matchAll(/(?:src|href)="(\/_next\/static\/[^"?#]+)"/g)].map((m) => m[1]));
+  for (const file of files) {
+    try {
+      const cached = await assets.match(file);
+      if (cached && !file.endsWith(".css")) continue;
+      // A stylesheet already cached (the page loaded it) is still read for its fonts.
+      const response = cached || (await fetch(file));
+      if (!response.ok) continue;
+      if (file.endsWith(".css")) {
+        const css = await response.clone().text();
+        // Fonts are named relative to the stylesheet (url(../media/….woff2)).
+        for (const m of css.matchAll(/url\(["']?([^"')?#]+\.(?:woff2?|ttf))/g)) {
+          const font = new URL(m[1], self.location.origin + file).pathname;
+          if (font.startsWith("/_next/static/")) files.add(font);
+        }
+      }
+      await assets.put(file, response);
+    } catch {
+      /* skip this file */
+    }
+  }
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -47,6 +78,7 @@ self.addEventListener("activate", (event) => {
 
 const isAsset = (url) =>
   !url.pathname.startsWith("/pagefind/") &&
+  !url.pathname.startsWith("/pagefind-nl/") &&
   (url.pathname.startsWith("/_next/static/") ||
   url.pathname.startsWith("/phet/") ||
   url.pathname.startsWith("/icons/") ||
@@ -96,8 +128,10 @@ async function page(request, url) {
   } catch {
     const cached = (await (await caches.open(SAVED)).match(key)) || (await (await caches.open(VISITED)).match(key));
     if (cached) return cached;
-    const offline = await (await caches.open(CORE)).match("/offline");
-    return offline || new Response("You are offline and this page has not been saved.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    const dutch = /^\/nl(\/|$)/.test(url.pathname);
+    const core = await caches.open(CORE);
+    const offline = (dutch && (await core.match("/nl/offline"))) || (await core.match("/offline"));
+    return offline || new Response(dutch ? "Je bent offline en deze pagina is niet opgeslagen." : "You are offline and this page has not been saved.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
 }
 

@@ -22,7 +22,8 @@ export function slugify(s: string) {
     .replace(/^-|-$/g, "");
 }
 
-export default function rehypeSections() {
+/** `introLabel`: the name of the part before the first heading, in the text's language ("Inleiding" for Dutch text). */
+export default function rehypeSections({ introLabel = "Introduction" }: { introLabel?: string } = {}) {
   return (tree: Node) => {
     const kids = tree.children ?? [];
     const out: Node[] = [];
@@ -40,7 +41,7 @@ export default function rehypeSections() {
         continue;
       }
       if (!current) {
-        current = { type: "element", tagName: "section", properties: { className: ["md-section", "md-intro"], dataLabel: "Introduction" }, children: [] };
+        current = { type: "element", tagName: "section", properties: { className: ["md-section", "md-intro"], dataLabel: introLabel }, children: [] };
         out.push(current);
       }
       current.children!.push(node);

@@ -8,11 +8,13 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "Accessibility",
   description: DESCRIPTION,
+  alternates: { languages: { en: "/accessibility", nl: "/nl/accessibility" } },
   ...shareMetadata("Accessibility", DESCRIPTION, "website"),
 };
 
 /** Keep in step with components/a11y/*, components/Plot.tsx, components/plot/sonify.ts, lib/speech.ts,
- *  components/SymbolPopups.tsx, components/Flashcards.tsx and docs/SCREEN_READER_TESTS.md. */
+ *  components/SymbolPopups.tsx, components/Flashcards.tsx and docs/SCREEN_READER_TESTS.md. The Dutch page
+ *  app/nl/accessibility/page.tsx says the same: change both. */
 export default function Accessibility() {
   return (
     <div className="page-narrow prose">
@@ -101,6 +103,12 @@ export default function Accessibility() {
         <li>
           The site checks itself: any part of a formula that read-aloud cannot yet put into words is reported when the site is
           built, so it can be fixed.
+        </li>
+        <li>
+          <strong>In Dutch</strong>: on the Dutch pages (the NL button), and on a page your browser has translated, read-aloud
+          follows the page&apos;s language: it picks a Dutch voice and says formulas in Dutch. Your device needs a Dutch voice
+          for this (most phones and computers have one; otherwise add it in the device&apos;s speech settings). Formulas are
+          never changed by a browser translation.
         </li>
       </ul>
 

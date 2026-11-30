@@ -4,6 +4,7 @@ import { getSite } from "@/lib/content";
 import { localSim } from "@/lib/phet";
 import { glossary, symbolYearPath } from "@/lib/symbols";
 import { entriesByLetter } from "@/lib/glossary-site";
+import { localHref } from "@/lib/i18n/lang";
 
 /**
  * What the reader can save for offline use (docs/PLAN.md §5), built once at build time as a static file.
@@ -23,6 +24,12 @@ export function GET() {
   // The panel's "More" text, one file per letter (app/glossary-more/[letter]/route.ts).
   const glossaryMore = [...entriesByLetter().keys()].sort().map((l) => `/glossary-more/${l}`);
   const shell = ["/", "/courses", "/highschool", "/symbols", ...symbolYears, "/symbols-usage.json", "/glossary", ...glossaryLetters, "/glossary-usage.json", ...glossaryMore, "/review", "/about", "/accessibility", "/wonder", "/offline", "/search-index.json", "/flashcards.json", "/set-units.json", "/manifest.webmanifest"];
+  // The same shell for a Dutch reader: every page that has a /nl address there, the data files as they are, and the
+  // Dutch title search. /wonder has no Dutch page (D13); /offline becomes /nl/offline, the fallback for /nl addresses.
+  const shellNl = [
+    ...shell.map((u) => (u === "/wonder" || /\.(json|webmanifest)$/.test(u) || u.startsWith("/glossary-more/") ? u : localHref(u, "nl"))),
+    "/nl/search-index.json",
+  ];
   const courses = site.courses.map((c) => {
     const pages = c.pages.map((p) => p.href);
     const phet = [...new Set(c.pages.map((p) => (p.phet ? localSim(p.phet) : undefined)).filter((s) => !!s))];
@@ -32,6 +39,8 @@ export function GET() {
       title: `${c.ocwNumber} ${c.title}`,
       href: c.href,
       urls: [c.href, ...pages],
+      // The same pages at /nl (docs/DUTCH-PLAN.md §3.9): "Save this course" on a Dutch course page saves these.
+      urlsNl: [c.href, ...pages].map((u) => localHref(u, "nl")),
       phet: phet.map((s) => s!.file),
       mb: Math.round(mb * 10) / 10,
     };
@@ -42,7 +51,7 @@ export function GET() {
   const sharedMb = Math.round((assets.reduce((s, a) => s + a.bytes, 0) / 1e6 + 1.5) * 10) / 10; // + fonts used
   const version = process.env.NEXT_PUBLIC_BUILD_VERSION ?? "unknown"; // set once per build in next.config.ts
   const totalMb = Math.round((shell.length * PAGE_MB + courses.reduce((s, c) => s + c.mb, 0) + sharedMb) * 10) / 10;
-  return Response.json({ version, shell, courses: courses.filter((c) => c.urls.length > 1), assets: assets.map((a) => a.url), sharedMb, totalMb });
+  return Response.json({ version, shell, shellNl, courses: courses.filter((c) => c.urls.length > 1), assets: assets.map((a) => a.url), sharedMb, totalMb });
 }
 
 function staticFiles(): { url: string; bytes: number }[] {

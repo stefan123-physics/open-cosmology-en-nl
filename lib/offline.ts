@@ -7,8 +7,8 @@ export const SAVED = "oc-saved-v1";
 export const VISITED = "oc-visited-v1";
 export const ASSETS = "oc-assets-v1";
 
-export type OfflineCourse = { id: string; title: string; href: string; urls: string[]; phet: string[]; mb: number };
-export type OfflineManifest = { version: string; shell: string[]; courses: OfflineCourse[]; assets: string[]; sharedMb: number; totalMb: number };
+export type OfflineCourse = { id: string; title: string; href: string; urls: string[]; urlsNl?: string[]; phet: string[]; mb: number };
+export type OfflineManifest = { version: string; shell: string[]; shellNl?: string[]; courses: OfflineCourse[]; assets: string[]; sharedMb: number; totalMb: number };
 
 /** Offline saving works only where a service worker controls the page (production builds, supporting browsers). */
 export function offlineSupported(): boolean {
@@ -210,7 +210,9 @@ export async function savePages(
     }
   }
   onProgress(++done, total);
-  for (const extra of ["/search-index.json", "/offline-manifest.json", "/manifest.webmanifest"]) {
+  // Dutch pages bring the Dutch title index and search bundle along (docs/DUTCH-PLAN.md §3.9).
+  const dutch = urls.some((u) => u === "/nl" || u.startsWith("/nl/"));
+  for (const extra of ["/search-index.json", "/offline-manifest.json", "/manifest.webmanifest", ...(dutch ? ["/nl/search-index.json"] : [])]) {
     try {
       const r = await fetch(extra);
       if (r.ok) await assets.put(extra, r);
@@ -219,6 +221,7 @@ export async function savePages(
     }
   }
   await saveSearchIndex(assets);
+  if (dutch) await saveSearchIndex(assets, "/pagefind-nl");
   return { saved: urls.length - failed.filter((f) => urls.includes(f)).length, failed };
 }
 
@@ -226,12 +229,12 @@ export async function savePages(
  * The full-text search index (public/pagefind, about 1 MB; scripts/build-search.mts lists its files in files.json),
  * so search finds lesson text offline too. Without it, offline search falls back to titles (components/Search.tsx).
  */
-export async function saveSearchIndex(assets?: Cache): Promise<boolean> {
+export async function saveSearchIndex(assets?: Cache, base: "/pagefind" | "/pagefind-nl" = "/pagefind"): Promise<boolean> {
   try {
     const cache = assets ?? (await caches.open(ASSETS));
-    const list = await fetch("/pagefind/files.json", { cache: "no-store" });
+    const list = await fetch(`${base}/files.json`, { cache: "no-store" });
     if (!list.ok) return false;
-    await cache.put("/pagefind/files.json", list.clone());
+    await cache.put(`${base}/files.json`, list.clone());
     const { files } = (await list.json()) as { files: string[] };
     for (const f of files) {
       if (await cache.match(f)) continue; // index files are named by their content

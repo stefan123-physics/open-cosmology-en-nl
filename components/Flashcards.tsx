@@ -1,14 +1,17 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { isDue, loadSchedule, nextInWords, rate, saveSchedule, type Rating, type Schedule } from "@/lib/flashcards";
+import { isDue, loadSchedule, rate, saveSchedule, type CardState, type Rating, type Schedule } from "@/lib/flashcards";
+import { useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
+import type { DictKey } from "@/lib/i18n/en";
 
 export type Card = { id: string; front: string; back: string; source?: { title: string; href: string } };
 
-const RATINGS: { r: Rating; label: string }[] = [
-  { r: "again", label: "Again" },
-  { r: "hard", label: "Hard" },
-  { r: "good", label: "Good" },
-  { r: "easy", label: "Easy" },
+const RATINGS: { r: Rating; label: DictKey }[] = [
+  { r: "again", label: "fc.again" },
+  { r: "hard", label: "fc.hard" },
+  { r: "good", label: "fc.good" },
+  { r: "easy", label: "fc.easy" },
 ];
 
 /**
@@ -18,7 +21,7 @@ const RATINGS: { r: Rating; label: string }[] = [
  */
 export function Flashcards({
   cards,
-  title = "Flashcards",
+  title,
   emptyText,
 }: {
   cards: Card[];
@@ -30,6 +33,13 @@ export function Flashcards({
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [note, setNote] = useState("");
+  const t = useT();
+  const heading = title ?? t["fc.title"];
+  /** When a card comes back after this rating: "tomorrow", "in 4 days" (lib/flashcards.ts nextInWords, in either language). */
+  const when = (s: CardState | undefined, r: Rating) => {
+    const n = rate(s, r).interval;
+    return n === 0 ? t["fc.today"] : n === 1 ? t["fc.tomorrow"] : fill(t["fc.inDays"], { n });
+  };
 
   // Load the schedule in the browser, and put due cards first (keeping the page's order otherwise).
   useEffect(() => {
@@ -51,7 +61,7 @@ export function Flashcards({
   if (!queue.length)
     return emptyText ? (
       <section className="flashcards" data-noread aria-labelledby="fc-title">
-        <h2 id="fc-title">{title}</h2>
+        <h2 id="fc-title">{heading}</h2>
         <p>{emptyText}</p>
       </section>
     ) : null;
@@ -68,7 +78,7 @@ export function Flashcards({
     s.cards[card.id] = rate(s.cards[card.id], r);
     saveSchedule(s);
     setSchedule(s);
-    setNote(`Rated ${r}: back ${nextInWords(state, r)}.`);
+    setNote(fill(t["fc.rated"], { rating: t[RATINGS.find((x) => x.r === r)!.label].toLowerCase(), when: when(state, r) }));
     setFlipped(false);
     if (r === "again") {
       // Show it again at the end of this session.
@@ -80,43 +90,43 @@ export function Flashcards({
 
   return (
     <section className="flashcards" data-noread aria-labelledby="fc-title">
-      <h2 id="fc-title">{title}</h2>
+      <h2 id="fc-title">{heading}</h2>
       <p className="fc-status" aria-live="polite">
-        {due === null ? "" : due > 0 ? `${due} of ${queue.length} ${queue.length === 1 ? "card is" : "cards are"} due` : "Nothing due here today. Browse, or come back later."}
+        {due === null ? "" : due > 0 ? fill(t[queue.length === 1 ? "fc.dueOne" : "fc.dueMany"], { due, total: queue.length }) : t["fc.nothingDue"]}
         {note && <span className="fc-note"> · {note}</span>}
       </p>
       <button
         className={`flashcard ${flipped ? "flipped" : ""}`}
         onClick={() => setFlipped((f) => !f)}
-        aria-label={flipped ? "Show question" : "Show answer"}
+        aria-label={flipped ? t["fc.showQuestion"] : t["fc.showAnswer"]}
       >
-        <span className="fc-side">{flipped ? "Answer" : "Question"}</span>
+        <span className="fc-side">{flipped ? t["fc.answer"] : t["fc.question"]}</span>
         <span className="fc-text" aria-live="polite" dangerouslySetInnerHTML={{ __html: flipped ? card.back : card.front }} />
-        <span className="fc-hint">Click to {flipped ? "see the question" : "reveal the answer"}</span>
+        <span className="fc-hint">{flipped ? t["fc.clickQuestion"] : t["fc.clickAnswer"]}</span>
       </button>
       {card.source && (
         <p className="fc-source">
-          From <a href={card.source.href}>{card.source.title}</a>
+          {t["fc.from"]} <a href={card.source.href}>{card.source.title}</a>
         </p>
       )}
       {flipped && (
-        <div className="fc-rate" role="group" aria-label="How well did you know it?">
+        <div className="fc-rate" role="group" aria-label={t["fc.howWell"]}>
           {RATINGS.map(({ r, label }) => (
             <button key={r} type="button" className={`secondary fc-${r}`} onClick={() => onRate(r)}>
-              <span className="fc-rate-label">{label}</span>
-              <span className="fc-rate-when">{nextInWords(state, r)}</span>
+              <span className="fc-rate-label">{t[label]}</span>
+              <span className="fc-rate-when">{when(state, r)}</span>
             </button>
           ))}
         </div>
       )}
       <div className="fc-nav">
-        <button className="secondary" onClick={() => go(-1)} aria-label="Previous card">
+        <button className="secondary" onClick={() => go(-1)} aria-label={t["fc.prev"]}>
           ←
         </button>
         <span>
           {Math.min(i, queue.length - 1) + 1} / {queue.length}
         </span>
-        <button className="secondary" onClick={() => go(1)} aria-label="Next card">
+        <button className="secondary" onClick={() => go(1)} aria-label={t["fc.next"]}>
           →
         </button>
       </div>

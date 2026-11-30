@@ -4,7 +4,9 @@ import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
 import rehypeSections from "./rehype-sections";
+import rehypeNoTranslate from "./rehype-no-translate";
 import rehypeTerms from "./rehype-terms";
+import { remarkDutchNumbers, rehypeRestoreTex } from "./remark-dutch-numbers";
 import { getSite } from "./content";
 import { pageTerms } from "./glossary";
 import { pageEntries, termRank } from "./glossary-site";
@@ -28,6 +30,7 @@ import { Exercise, Part, Hint, type ExerciseProps } from "@/components/exercise/
 import { Solution } from "@/components/exercise/Solution";
 import { Answer, type AnswerProps } from "@/components/exercise/Answer";
 import { renderInlineTex } from "./tex";
+import { localHref, type Lang } from "./i18n/lang";
 
 /** Resolve a citation key used by <Formula cite="…" />. */
 export function resolveCite(page: Page, key: string): Reference | undefined {
@@ -37,8 +40,20 @@ export function resolveCite(page: Page, key: string): Reference | undefined {
   return page.references[key];
 }
 
+/**
+ * A link written in a lesson ("[coordinate speed](/courses/8-286/cosmological-redshift)") on a page shown at a /nl
+ * address goes to the /nl page too (docs/DUTCH-PLAN.md §3.1a, point 6). Files (anything with an extension) and
+ * /wonder, which has no Dutch page (D13), keep their address; so do links to other sites and to #sections.
+ */
+export function lessonLink(href: string | undefined, lang: Lang): string | undefined {
+  if (!href || lang === "en" || !href.startsWith("/") || href.startsWith("//")) return href;
+  const path = href.split(/[?#]/)[0];
+  if (/\.[a-z0-9]+$/i.test(path) || path === "/wonder" || path.startsWith("/wonder/")) return href;
+  return localHref(href, lang);
+}
+
 /** Components available inside every MDX page, bound to that page's frontmatter. */
-function componentsFor(page: Page) {
+function componentsFor(page: Page, lang: Lang, dutch: boolean) {
   // Capitals said "capital R" on this page, the same as read-aloud and the symbol popups (lib/speech.ts).
   const capitals = pageCapitals(pageTex(page));
   // Spoken names that differ on this page ("v initial"), the same as read-aloud (lib/symbols.ts pageSpoken).
@@ -48,7 +63,7 @@ function componentsFor(page: Page) {
   // in words, for places that take plain text only (aria labels, the "Read" buttons, the table of values).
   const math = (text?: string) =>
     text?.includes("$")
-      ? { html: renderInlineTex(text), words: text.replace(/\$([^$]+)\$/g, (_, tex: string) => texToSpeech(tex, { capitals, spoken })) }
+      ? { html: renderInlineTex(text, { dutch }), words: text.replace(/\$([^$]+)\$/g, (_, tex: string) => texToSpeech(tex, { capitals, spoken })) }
       : undefined;
   const caption = <P extends { caption?: string }>(props: P) => {
     const m = math(props.caption);
@@ -61,7 +76,7 @@ function componentsFor(page: Page) {
   return {
     Formula: (props: FormulaProps) => {
       const m = math(props.label);
-      return <Formula {...props} label={m?.words ?? props.label} labelHtml={m?.html} resolved={resolveCite(page, props.cite)} capitals={capitals} spoken={spoken} />;
+      return <Formula {...props} label={m?.words ?? props.label} labelHtml={m?.html} resolved={resolveCite(page, props.cite)} capitals={capitals} spoken={spoken} dutch={dutch} lang={dutch ? "nl" : "en"} />;
     },
     Plot: (props: PlotProps) => <Plot {...caption(props)} />,
     PhET: (props: { id?: string; title?: string; height?: number }) => {
@@ -73,40 +88,45 @@ function componentsFor(page: Page) {
     Step: (props: React.ComponentProps<typeof Step>) => <Step {...titled(props)} />,
     Problem,
     VectorDiagram: (props: VectorDiagramProps) => <VectorDiagram {...caption(props)} />,
-    Callout: (props: React.ComponentProps<typeof Callout>) => <Callout {...titled(props)} />,
+    Callout: (props: React.ComponentProps<typeof Callout>) => <Callout {...titled(props)} lang={dutch ? "nl" : "en"} />,
     ExpansionDiagram: (props: { caption?: string }) => <ExpansionDiagram {...caption(props)} />,
     ParallaxDiagram: (props: { caption?: string }) => <ParallaxDiagram {...caption(props)} />,
     // Problem sets (docs/PROBLEM-SETS-DESIGN.md). Text that holds maths is rendered here, on the server.
-    Exercise: (props: ExerciseProps) => <Exercise {...props} source={{ title: page.source.title, url: page.source.url }} />,
-    Part,
-    Hint,
+    Exercise: (props: ExerciseProps) => <Exercise {...props} source={{ title: page.source.title, url: page.source.url }} lang={dutch ? "nl" : "en"} />,
+    Part: (props: React.ComponentProps<typeof Part>) => <Part {...props} lang={dutch ? "nl" : "en"} />,
+    Hint: (props: React.ComponentProps<typeof Hint>) => <Hint {...props} lang={dutch ? "nl" : "en"} />,
     Solution,
     Answer: (props: AnswerProps) => (
       <Answer
         {...props}
-        labelHtml={props.label ? renderInlineTex(props.label) : undefined}
-        choicesHtml={props.choices?.map(renderInlineTex)}
-        namesHtml={props.names && Object.fromEntries(Object.entries(props.names).map(([k, tex]) => [k, renderInlineTex(`$${tex}$`)]))}
+        labelHtml={props.label ? renderInlineTex(props.label, { dutch }) : undefined}
+        choicesHtml={props.choices?.map((c) => renderInlineTex(c, { dutch }))}
+        namesHtml={props.names && Object.fromEntries(Object.entries(props.names).map(([k, tex]) => [k, renderInlineTex(`$${tex}$`, { dutch })]))}
       />
     ),
     h2: SectionHeading,
+    ...(lang === "en" ? {} : { a: (props: React.ComponentProps<"a">) => <a {...props} href={lessonLink(props.href, lang)} /> }),
   };
 }
 
-export async function renderPage(page: Page, { terms = true }: { terms?: boolean } = {}) {
+export async function renderPage(page: Page, { terms = true, lang = "en", dutch = false }: { terms?: boolean; lang?: Lang; dutch?: boolean } = {}) {
   // Glossary words with a meaning on this page are marked in the prose (lib/rehype-terms.ts, docs/GLOSSARY-PLAN.md).
-  // `terms: false` for a Dutch text, until the Dutch glossary exists (docs/DUTCH-PLAN.md).
+  // `terms: false` for a Dutch text, until the Dutch glossary exists (docs/DUTCH-PLAN.md). `lang` is the language of
+  // the address (an untranslated lesson at /nl is English text whose links still go to /nl pages). `dutch`: the text is
+  // Dutch, so its maths is drawn with decimal commas (lib/tex.ts dutchNumbers, docs/DUTCH-PLAN.md §3.5).
   const site = getSite();
   const entries = terms ? pageEntries(pageTerms(site, page).map((t) => t.id)) : [];
   const { default: Content } = await evaluate(page.body, {
     ...(runtime as any),
-    remarkPlugins: [remarkGfm, remarkMath],
+    remarkPlugins: [remarkGfm, remarkMath, ...(dutch ? [remarkDutchNumbers] : [])],
     rehypePlugins: [
       [rehypeKatex, { throwOnError: false, output: "htmlAndMathml" }],
-      rehypeSections,
+      ...(dutch ? [rehypeRestoreTex] : []),
+      rehypeNoTranslate,
+      [rehypeSections, { introLabel: dutch ? "Inleiding" : "Introduction" }],
       [rehypeTerms, { entries, rank: (e: (typeof entries)[number]) => termRank(site, e) }],
     ],
     development: false,
   });
-  return <Content components={componentsFor(page)} />;
+  return <Content components={componentsFor(page, lang, dutch)} />;
 }

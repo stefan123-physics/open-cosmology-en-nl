@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BUILD_VERSION, loadManifest, noteRefreshTried, offlineSupported, pruneAssets, readMeta, refreshSaved } from "@/lib/offline";
 import { markStale } from "@/lib/stale";
@@ -27,6 +28,7 @@ function meteredOrSlow(): boolean {
 }
 
 export function UpdateNotice() {
+  const t = useT();
   const [newer, setNewer] = useState<string | null>(null);
   const refreshing = useRef(false);
 
@@ -99,13 +101,13 @@ export function UpdateNotice() {
   };
   return (
     <div className="update-notice" role="status" data-noread>
-      <span>A new version of Open Cosmology is available.</span>
+      <span>{t["update.available"]}</span>
       <span className="update-notice-buttons">
         <button type="button" className="small" onClick={() => window.location.reload()}>
-          Reload
+          {t["update.reload"]}
         </button>
         <button type="button" className="secondary small" onClick={later}>
-          Later
+          {t["update.later"]}
         </button>
       </span>
     </div>

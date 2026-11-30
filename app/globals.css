@@ -370,6 +370,8 @@ main { min-height: 70vh; }
 .step { counter-increment: step; border-left: 2px solid var(--good); padding: 2px 0 2px 14px; margin: 12px 0; }
 .step h4 { margin: 0 0 4px; font-family: var(--font-sans); font-size: 0.95rem; }
 .step h4::before { content: "Step " counter(step) ". "; color: var(--good); }
+/* "Step" is drawn here, so a Dutch text (lang="nl" on the lesson, docs/DUTCH-PLAN.md §3.1a) gets "Stap". */
+.step h4:lang(nl)::before { content: "Stap " counter(step) ". "; }
 .step > :last-child { margin-bottom: 0; }
 .we-controls { display: flex; gap: 8px; padding: 0 16px 14px; flex-wrap: wrap; }
 
@@ -1053,6 +1055,22 @@ ul.link-bars, .prev-next, .topic-source { border-top: 1px solid var(--border); }
 .topic-source { margin: 12px 0 4px; }
 .topic-source .badge { display: inline-block; margin: 8px 0 0; }
 /* Dutch addresses (docs/DUTCH-PLAN.md §3.3): "not translated yet" and "the English page changed" above the title. */
+/* A part of a /nl page that is still English text: marks the language for screen readers, leaves the layout alone. */
+.lang-wrap { display: contents; }
+/* "Liever in het Nederlands?" on the English homepage (components/DutchSuggestion.tsx). */
+.lang-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--bg-soft); font-size: 1rem; }
+.lang-suggest > span { font-family: var(--font-display); }
+/* The language button (components/LanguageButton.tsx): the other language's code, framed so it reads as a switch. */
+.masthead-lang { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; box-sizing: border-box; border: 1px solid var(--control); border-radius: var(--radius); font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.08em; color: var(--fg-soft); text-decoration: none; background: var(--card); }
+.masthead-lang:visited { color: var(--fg-soft); }
+.masthead-lang:hover { color: var(--accent); border-color: var(--accent); }
+/* With the language button the tools need about 45 px more: below 1200 px the search button drops its "Ctrl K" hint
+   (still in its tooltip and the "?" list), so the tools stay on one line (measured: 473 px needed, 472 free at 1024 px). */
+@media (max-width: 1200px) { .masthead-tools .search-btn kbd { display: none; } }
+/* Below 1100 px (and above the phone menu at 700 px) the Listen button shows only its icon; its name stays in aria-label. */
+@media (max-width: 1100px) { .masthead-tools .header-listen .hide-sm { display: none; } }
+.slim-lang { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.06em; text-decoration: none; }
+.menu-item.menu-lang { font-family: var(--font-display); letter-spacing: 0.06em; }
 .lang-note { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--gold); background: var(--bg-soft); color: var(--fg-soft); font-size: 0.95rem; }
 html[data-links="highlight"] .link-bar-title { background: color-mix(in srgb, #ffe14d 45%, transparent); text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) {

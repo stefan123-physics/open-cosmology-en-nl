@@ -1,4 +1,6 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
 import { useEffect, useState } from "react";
 import { recordQuiz } from "@/lib/progress";
 
@@ -10,6 +12,7 @@ export function Quiz({ questions, slug }: { questions: RenderedQuestion[]; slug?
   const answered = picked.filter((p) => p !== null).length;
   const correct = picked.filter((p, i) => p === questions[i].answer).length;
   const [studiedNow, setStudiedNow] = useState(false);
+  const t = useT();
   useEffect(() => {
     if (slug && answered === questions.length && questions.length > 0) setStudiedNow(recordQuiz(slug, correct, questions.length));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -17,14 +20,14 @@ export function Quiz({ questions, slug }: { questions: RenderedQuestion[]; slug?
 
   return (
     <section className="quiz" data-noread aria-labelledby="quiz-title">
-      <h2 id="quiz-title">Check your understanding</h2>
+      <h2 id="quiz-title">{t["quiz.title"]}</h2>
       <ol>
         {questions.map((q, qi) => {
           const p = picked[qi];
           return (
             <li key={qi} className="quiz-q">
               <div className="quiz-question" dangerouslySetInnerHTML={{ __html: q.question }} />
-              <div className="quiz-choices" role="group" aria-label={`Answers to question ${qi + 1}`}>
+              <div className="quiz-choices" role="group" aria-label={fill(t["quiz.answersTo"], { n: qi + 1 })}>
                 {q.choices.map((c, ci) => {
                   const state = p === null ? "" : ci === q.answer ? "correct" : ci === p ? "wrong" : "";
                   return (
@@ -45,14 +48,14 @@ export function Quiz({ questions, slug }: { questions: RenderedQuestion[]; slug?
                           {state === "correct" ? "✓" : "✗"}
                         </span>
                       )}
-                      {state && <span className="sr-only">{state === "correct" ? " (correct answer)" : " (your answer, not correct)"}</span>}
+                      {state && <span className="sr-only">{state === "correct" ? t["quiz.correctAnswer"] : t["quiz.wrongAnswer"]}</span>}
                     </button>
                   );
                 })}
               </div>
               {p !== null && (
                 <div className={`quiz-feedback ${p === q.answer ? "correct" : "wrong"}`} aria-live="polite">
-                  <strong>{p === q.answer ? "Correct." : "Not quite."}</strong>{" "}
+                  <strong>{p === q.answer ? t["quiz.correct"] : t["quiz.notQuite"]}</strong>{" "}
                   {q.explanation && <span dangerouslySetInnerHTML={{ __html: q.explanation }} />}
                 </div>
               )}
@@ -63,15 +66,15 @@ export function Quiz({ questions, slug }: { questions: RenderedQuestion[]; slug?
       <div className="quiz-score">
         {answered === questions.length ? (
           <>
-            Score: {correct} / {questions.length}{" "}
-            {studiedNow && <span className="quiz-studied">✓ Lesson marked as studied</span>}{" "}
+            {fill(t["quiz.score"], { correct, total: questions.length })}{" "}
+            {studiedNow && <span className="quiz-studied">{t["quiz.studied"]}</span>}{" "}
             <button className="secondary" onClick={() => setPicked(questions.map(() => null))}>
-              Try again
+              {t["quiz.again"]}
             </button>
           </>
         ) : (
           <>
-            {answered} of {questions.length} answered
+            {fill(t["quiz.answered"], { n: answered, total: questions.length })}
           </>
         )}
       </div>

@@ -57,17 +57,70 @@ export type NumberSpec = {
    */
   scale?: string;
   mistakes?: NumberMistake[];
+  /** The language of the checker's own messages (default English). */
+  lang?: AnswerLang;
+};
+
+/**
+ * The language of the checker's own messages (docs/DUTCH-PLAN.md §3.6). English unless a spec says "nl"; a box's
+ * listed mistakes and second readings bring their own text, translated with the page.
+ */
+export type AnswerLang = "en" | "nl";
+
+const MSG = {
+  en: {
+    percentage: "a percentage",
+    big: { 3: "thousands", 6: "millions", 9: "billions", 12: "trillions" } as Record<number, string>,
+    inFront: (p: string) => `the number in front of 10${p}`,
+    unitsOf: (s: number) => `units of ${s}`,
+    notNumber: "That is not a number I can read. Type it like 9.7 or 1.2e5.",
+    fullNumber: (w: string) => `The box asked for ${w}; the full number is right too.`,
+    powerOfTen: (p: string, larger: boolean) =>
+      `The digits are right, but your number is 10${p} times too ${larger ? "large" : "small"}. Check the power of ten: if the box asks for the value "in units of" a power of ten, type only the number in front of it.`,
+    typeFormula: "Type a formula first.",
+    tooLong: "That formula is too long.",
+    cannotRead: "I cannot read that formula. Check the brackets and the signs.",
+    numbersSymbols: "Use numbers and symbols only.",
+    brackets: (f: string) => `Write ${f}( ) with brackets after it.`,
+    unknownSymbol: (s: string, list: string) => `I don't know the symbol ${s}. Use: ${list}.`,
+    sign: (op: string) => `The sign ${op} cannot be used here.`,
+    timesSign: (n: string) => `Write a * sign between ${n} and the bracket: ${n}*( ).`,
+    unknownFunction: (f: string | undefined) => `I don't know the function ${f ?? "written there"}.`,
+    onlyThese: "Use numbers, symbols, + - * / ^ and brackets only.",
+    cannotCheck: "This answer cannot be checked. Please report the mistake.",
+  },
+  nl: {
+    percentage: "een percentage",
+    big: { 3: "duizendtallen", 6: "miljoenen", 9: "miljarden", 12: "biljoenen" } as Record<number, string>,
+    inFront: (p: string) => `het getal voor 10${p}`,
+    unitsOf: (s: number) => `eenheden van ${String(s).replace(".", ",")}`,
+    notNumber: "Dat getal kan ik niet lezen. Typ het zoals 9,7 of 1,2e5.",
+    fullNumber: (w: string) => `Het vak vroeg om ${w}; het hele getal is ook goed.`,
+    powerOfTen: (p: string, larger: boolean) =>
+      `De cijfers kloppen, maar je getal is 10${p} keer te ${larger ? "groot" : "klein"}. Controleer de macht van tien: vraagt het vak om de waarde "in eenheden van" een macht van tien, typ dan alleen het getal ervoor.`,
+    typeFormula: "Typ eerst een formule.",
+    tooLong: "Die formule is te lang.",
+    cannotRead: "Die formule kan ik niet lezen. Controleer de haakjes en de tekens.",
+    numbersSymbols: "Gebruik alleen getallen en symbolen.",
+    brackets: (f: string) => `Schrijf ${f}( ) met haakjes erachter.`,
+    unknownSymbol: (s: string, list: string) => `Het symbool ${s} ken ik niet. Gebruik: ${list}.`,
+    sign: (op: string) => `Het teken ${op} kun je hier niet gebruiken.`,
+    timesSign: (n: string) => `Zet een *-teken tussen ${n} en het haakje: ${n}*( ).`,
+    unknownFunction: (f: string | undefined) => `De functie ${f ?? "die daar staat"} ken ik niet.`,
+    onlyThese: "Gebruik alleen getallen, symbolen, + - * / ^ en haakjes.",
+    cannotCheck: "Dit antwoord kan niet worden gecontroleerd. Meld de fout alsjeblieft.",
+  },
 };
 
 /** How a box's scale is said in the note shown when the reader typed the full number. */
-export function scaleWords(scale: number): string {
-  if (scale === 0.01) return "a percentage";
+export function scaleWords(scale: number, lang: AnswerLang = "en"): string {
+  const m = MSG[lang];
+  if (scale === 0.01) return m.percentage;
   const k = Math.log10(scale);
   if (Number.isInteger(Math.round(k * 1e9) / 1e9) && Math.abs(k - Math.round(k)) < 1e-9) {
-    const words: Record<number, string> = { 3: "thousands", 6: "millions", 9: "billions", 12: "trillions" };
-    return words[Math.round(k)] ?? `the number in front of 10${sup(Math.round(k))}`;
+    return m.big[Math.round(k)] ?? m.inFront(sup(Math.round(k)));
   }
-  return `units of ${scale}`;
+  return m.unitsOf(scale);
 }
 export type Verdict =
   | { status: "correct"; note?: string }
@@ -77,7 +130,8 @@ export type Verdict =
 
 export function checkNumber(input: string, spec: NumberSpec): Verdict {
   const typed = parseNumber(input);
-  if (typed === null) return { status: "invalid", message: "That is not a number I can read. Type it like 9.7 or 1.2e5." };
+  const lang = spec.lang ?? "en";
+  if (typed === null) return { status: "invalid", message: MSG[lang].notNumber };
   const value = parseNumber(spec.value) ?? NaN;
   // A hair of slack so a value exactly on the edge is not lost to rounding.
   const within = (v: number, t: number) => Math.abs(typed - v) <= t * (1 + 1e-9);
@@ -91,7 +145,7 @@ export function checkNumber(input: string, spec: NumberSpec): Verdict {
   if (scale) {
     const t = numberTolerance(spec.value, spec.tolerance);
     if (Math.abs(typed / scale - value) <= t * (1 + 1e-9))
-      return { status: "correct", note: `The box asked for ${scaleWords(scale)}; the full number is right too.` };
+      return { status: "correct", note: MSG[lang].fullNumber(scaleWords(scale, lang)) };
     // A second valid reading typed in full is right too, with its own note.
     for (const a of spec.alsoAccept ?? []) {
       const v = parseNumber(a.value);
@@ -108,14 +162,14 @@ export function checkNumber(input: string, spec: NumberSpec): Verdict {
     const k = Math.round(Math.log10(Math.abs(typed / value)));
     const t = numberTolerance(spec.value, spec.tolerance);
     if (Math.abs(k) >= 2 && Math.sign(typed) === Math.sign(value) && Math.abs(typed / 10 ** k - value) <= t * (1 + 1e-9))
-      return { status: "wrong", hint: powerOfTenHint(k) };
+      return { status: "wrong", hint: powerOfTenHint(k, lang) };
   }
   return { status: "wrong" };
 }
 
 /** What to say when the typed number is the answer times 10^k. */
-export function powerOfTenHint(k: number): string {
-  return `The digits are right, but your number is 10${sup(Math.abs(k))} times too ${k > 0 ? "large" : "small"}. Check the power of ten: if the box asks for the value "in units of" a power of ten, type only the number in front of it.`;
+export function powerOfTenHint(k: number, lang: AnswerLang = "en"): string {
+  return MSG[lang].powerOfTen(sup(Math.abs(k)), k > 0);
 }
 const SUPER: Record<string, string> = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
 const sup = (n: number) => String(n).replace(/./g, (c) => SUPER[c] ?? c);
@@ -224,40 +278,41 @@ export function bareBraces(tex: string): string {
 }
 
 /** Reads a typed formula that may use only the symbols in `allowed`. Never throws. */
-export function parseFormula(text: string, allowed: string[]): Parsed {
+export function parseFormula(text: string, allowed: string[], lang: AnswerLang = "en"): Parsed {
+  const m = MSG[lang];
   const source = normalise(text).trim();
-  if (!source) return { ok: false, message: "Type a formula first." };
-  if (source.length > 300) return { ok: false, message: "That formula is too long." };
+  if (!source) return { ok: false, message: m.typeFormula };
+  if (source.length > 300) return { ok: false, message: m.tooLong };
   let root: MathNode;
   try {
     root = parse(source);
   } catch {
-    return { ok: false, message: "I cannot read that formula. Check the brackets and the signs." };
+    return { ok: false, message: m.cannotRead };
   }
   const symbols = new Set<string>();
   const list = allowed.join(", ");
   const problem = (node: any): string | null => {
     switch (node.type) {
       case "ConstantNode":
-        return typeof node.value === "number" ? null : "Use numbers and symbols only.";
+        return typeof node.value === "number" ? null : m.numbersSymbols;
       case "SymbolNode":
         if (allowed.includes(node.name)) return symbols.add(node.name), null;
         if (node.name in CONSTANTS) return null;
-        if (node.name in FUNCTIONS) return `Write ${node.name}( ) with brackets after it.`;
-        return `I don't know the symbol ${node.name}. Use: ${list}.`;
+        if (node.name in FUNCTIONS) return m.brackets(node.name);
+        return m.unknownSymbol(node.name, list);
       case "ParenthesisNode":
         return problem(node.content);
       case "OperatorNode":
-        if (!OPERATORS.has(node.fn)) return `The sign ${node.op} cannot be used here.`;
+        if (!OPERATORS.has(node.fn)) return m.sign(node.op);
         return node.args.map(problem).find(Boolean) ?? null;
       case "FunctionNode": {
         const name = node.fn?.name as string | undefined;
-        if (name && allowed.includes(name)) return `Write a * sign between ${name} and the bracket: ${name}*( ).`;
-        if (!name || !(name in FUNCTIONS)) return `I don't know the function ${name ?? "written there"}.`;
+        if (name && allowed.includes(name)) return m.timesSign(name);
+        if (!name || !(name in FUNCTIONS)) return m.unknownFunction(name);
         return node.args.map(problem).find(Boolean) ?? null;
       }
       default:
-        return "Use numbers, symbols, + - * / ^ and brackets only.";
+        return m.onlyThese;
     }
   };
   const message = problem(root);
@@ -301,6 +356,8 @@ export type FormulaSpec = {
   mistakes?: { expr: string; hint: string }[];
   /** Second valid readings (docs/ANSWER-BOX-FIX-PLAN.md Step 4): correct too, with their note. */
   alsoAccept?: { expr: string; note?: string }[];
+  /** The language of the checker's own messages (default English). */
+  lang?: AnswerLang;
 };
 
 /** A small seeded generator (mulberry32), so content:check samples the same points on every run. */
@@ -332,10 +389,11 @@ export function sameFormula(a: Formula, b: Formula, points: Record<string, numbe
 /** Marks a typed formula against the answer: right, a listed mistake (with its hint), wrong, or unreadable. */
 export function checkFormula(input: string, spec: FormulaSpec, random: () => number = Math.random, n = 5): Verdict {
   const allowed = Object.keys(spec.vars);
-  const typed = parseFormula(input, allowed);
+  const lang = spec.lang ?? "en";
+  const typed = parseFormula(input, allowed, lang);
   if (!typed.ok) return { status: "invalid", message: typed.message };
   const answer = parseFormula(spec.expr, allowed);
-  if (!answer.ok) return { status: "invalid", message: "This answer cannot be checked. Please report the mistake." };
+  if (!answer.ok) return { status: "invalid", message: MSG[lang].cannotCheck };
   const points = samplePoints(spec.vars, n, random);
   if (sameFormula(typed.formula, answer.formula, points)) return { status: "correct" };
   for (const a of spec.alsoAccept ?? []) {

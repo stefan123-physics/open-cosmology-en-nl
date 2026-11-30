@@ -2,10 +2,12 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SAVED, VISITED } from "@/lib/offline";
+import { useT } from "@/lib/i18n/use-lang";
 
 /** On the offline page: the pages this device has copies of, with their titles. */
 export function OfflineLibrary() {
   const [pages, setPages] = useState<{ href: string; title: string; saved: boolean }[] | null>(null);
+  const t = useT();
 
   useEffect(() => {
     if (!("caches" in window)) {
@@ -18,7 +20,7 @@ export function OfflineLibrary() {
         const cache = await caches.open(name);
         for (const req of await cache.keys()) {
           const href = new URL(req.url).pathname;
-          if (href === "/offline" || href === "/__offline-meta" || out.some((p) => p.href === href)) continue;
+          if (href === "/offline" || href === "/nl/offline" || href === "/__offline-meta" || out.some((p) => p.href === href)) continue;
           const html = await (await cache.match(req))?.text();
           // The browser's own parser decodes entities such as &#x27; in titles.
           const parsed = html ? new DOMParser().parseFromString(html, "text/html").title : "";
@@ -31,16 +33,16 @@ export function OfflineLibrary() {
     })().catch(() => setPages([]));
   }, []);
 
-  if (pages === null) return <p className="muted">Looking for saved pages…</p>;
-  if (!pages.length) return <p>No pages are saved on this device yet. Once you are online, open a course page and choose “Save this course for offline”.</p>;
+  if (pages === null) return <p className="muted">{t["offline.looking"]}</p>;
+  if (!pages.length) return <p>{t["offline.none"]}</p>;
   return (
     <>
-      <p>These pages are on this device and work without a connection:</p>
+      <p>{t["offline.listIntro"]}</p>
       <ul>
         {pages.map((p) => (
           <li key={p.href}>
             <Link href={p.href}>{p.title}</Link>
-            {!p.saved && <span className="muted small"> (recently visited)</span>}
+            {!p.saved && <span className="muted small"> {t["offline.recent"]}</span>}
           </li>
         ))}
       </ul>

@@ -1,4 +1,8 @@
 "use client";
+import { LanguageButton } from "./LanguageButton";
+import { usePathname } from "next/navigation";
+import { langOfPath, localHref } from "@/lib/i18n/lang";
+import { dictionary } from "@/lib/i18n/dict";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Crest } from "@/components/Crest";
@@ -12,6 +16,8 @@ import { Crest } from "@/components/Crest";
  */
 export function SlimBar() {
   const [shown, setShown] = useState(false);
+  const lang = langOfPath(usePathname() ?? "/");
+  const t = dictionary(lang);
   const aa = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -43,7 +49,7 @@ export function SlimBar() {
   // While hidden the bar is inert: out of the tab order and invisible to screen readers.
   return (
     <div className="slim-bar" data-shown={shown ? "" : undefined} data-noread inert={!shown}>
-      <Link href="/" className="slim-home" aria-label="Open Cosmology, home">
+      <Link href={localHref("/", lang)} className="slim-home" aria-label={t["brand.home"]}>
         <Crest size={28} />
       </Link>
       <span className="slim-title" aria-hidden="true">
@@ -73,6 +79,7 @@ export function SlimBar() {
           A<small>a</small>
         </span>
       </button>
+      <LanguageButton className="slim-btn slim-lang" />
     </div>
   );
 }

@@ -59,7 +59,7 @@ How `/nl` is made (a copy of the `app/` tree, a shared language segment such as 
 **Rejected: middleware or a rewrite that reads a cookie or header.** Reading either one makes every page dynamic, which undoes static generation and the deployment-size plan.
 
 ### 3.2 The language button
-- A button "NL / EN" in the header link row, the phone menu and the slim bar. It goes to the same page in the other language.
+- A button "NL / EN" with the tools at the top right (Reading, Search; as built, because the Dutch link row has no room left), in the phone menu and in the slim bar. It goes to the same page in the other language.
 - The choice is remembered in `localStorage` (key `site-language`), which goes on the Privacy page first (AGENTS.md rule).
 - No automatic redirect on the browser's language. The homepage shows a small "Liever in het Nederlands?" bar when the browser's language is Dutch and nothing is chosen yet (D11).
 
@@ -97,6 +97,8 @@ A new part of `content:check` compares every Dutch page with its English page an
 - inline maths `$…$` differs from the English page in content (order may differ, because Dutch word order differs);
 - **the numbers in the prose** (outside `$…$` and components) differ from the English page's, compared as a set of values: thousands separators are removed first (English `20,000`, Dutch `20 000` or `20.000`), then a decimal comma counts as a point. So a translator cannot change a number written in plain text either. Numbers written as Dutch words ("twee", "drie") are allowed for small counts and listed in STIJL.md.
 
+**As built (Account A, 2026-11-30; `lib/nl-parity.ts`, run by `content:check`, tested by `npm run test:parity`).** Both files are parsed with the site's own MDX parser. Every component (not only the ones listed above: `<Step>`, `<Hint>`, `<Callout>` too) must appear in the same order with the same attributes; only the values of `label`, `caption`, `title`, `xLabel`, `yLabel`, `hint`, `note`, `kicker`, `alt`, `unit` and `why` may differ, and a `choices` list keeps its length. Maths inside those texts and in the quiz, flashcards, title and summary counts with the inline maths. Numbers are compared in the body and in the translated frontmatter; a number written as a word where English has digits fails (STIJL.md §4). About 14 ms per page.
+
 With this check, a translator can change words but cannot change physics. It also means `calcs/` needs no Dutch copy: the numbers are the English page's numbers.
 
 ### 3.5 Numbers
@@ -106,6 +108,7 @@ With this check, a translator can change words but cannot change physics. It als
 - In prose, thousands get a thin space (10 000), as in SI style, never a point, to avoid confusion with the decimal comma.
 - Dutch read-aloud says the decimal comma as "komma" ("drie komma één vier").
 - Answer boxes already accept a comma as the decimal mark (`lib/answers.ts`), so problem sets need no change there.
+- **As built (Account A, 2026-11-30):** `dutchNumbers()` in `lib/tex.ts` changes only what is drawn (KaTeX's HTML and MathML, so screen readers hear the Dutch number too) in Formula, inline maths, captions, labels, answer boxes, quiz and flashcards of a translated page. The TeX itself stays English everywhere a program reads it: KaTeX's annotation (read-aloud reads it), `data-tex`, "In words" and the parity check. In the lesson text, remark-math keeps a second copy of each formula in `data.hChildren`; `lib/remark-dutch-numbers.ts` changes both. Plot point labels and diagram labels are not converted yet (they rarely hold decimals).
 
 ### 3.6 Interface texts
 - All interface text moves into two typed dictionaries, `lib/i18n/en.ts` and `lib/i18n/nl.ts`; a type check fails when a key is missing in one of them.
@@ -147,6 +150,7 @@ With this check, a translator can change words but cannot change physics. It als
 
 ### 3.9 Search, offline, flashcards, progress
 - Search: `scripts/build-search.mts` already indexes the MDX sources; it indexes `content-nl/` as a second language, and the search dialog searches only the current language.
+  **As built (Account A, 2026-11-30):** two Pagefind bundles, `public/pagefind` and `public/pagefind-nl` (Dutch stemming), each loaded as its own module by `components/Search.tsx` according to the address (not `<html lang>`, which browser translators change), plus `/nl/search-index.json` for the title search (`lib/search-docs.ts`). The Dutch bundle has **every** lesson at its `/nl` address, with the Dutch text where a translation exists and the English text otherwise, so a search on `/nl` keeps the reader on `/nl` while most lessons are untranslated. About 9.4 MB, like the English bundle. Saving the Dutch bundle for offline use comes with the offline work.
 - Offline: `/offline-manifest.json` lists the pages of the language being saved.
 - Flashcards: a card's id is the page slug plus a hash of the front text. A Dutch card must use **the English card's id** (same position on the same page), or saved schedules would be lost when switching language. The parity check makes the positions match.
 - Progress (`study-progress`) is keyed by slug, so it is shared between languages automatically.
@@ -155,7 +159,8 @@ With this check, a translator can change words but cannot change physics. It als
 Today one deployment is about 2 GB (memory note, 2026-11-21), on a free plan with 10 GB. Pre-rendering every page twice would make it about 4 to 5 GB. So:
 - **Dutch lesson pages are built on first visit and then cached** (`dynamicParams = true` with an empty or small `generateStaticParams` for the `/nl` lesson routes), not prerendered at build time. The deployment stays about as big as now. The first visitor of a page waits a moment once, and **every new deployment empties that cache**, so after each deploy the first visitor of each Dutch page waits once again.
 - **Tested before the design depends on it (D8).** Early in Phase 1a, Account A builds one Dutch lesson this way on a single Vercel preview deployment (deleted afterwards, for the storage limit) and checks: (a) the function size limit, with `content/`, `content-nl/` and `symbols.json` bundled into the function; (b) the first-render time of a 1 MB KaTeX page; (c) the Hobby plan's limits on cached renders (ISR reads and writes). A writes the results here. If one of them fails, the owner chooses between a smaller design, prerendering only the High School, or Vercel Pro.
-- Course pages, the homepage and the small pages of `/nl` are prerendered as usual.
+- Course pages, the homepage and the small pages of `/nl` are prerendered as usual, **except the symbol pages per year and the glossary letters** (as built, 2026-11-30): until they are translated they are copies of the English pages, and prerendered they added 141 MB to every deployment (`/nl` 153 MB → 14 MB), so they are built on first visit too.
+- **Measured locally (Account A, 2026-11-30, `npm run build` + `next start` on the Windows PC; not yet the Vercel numbers of D8):** first visit of `/nl/courses/8-286/horizon-distance` 5.3 s, of the heaviest page (`/nl/courses/8-962/8-962-problem-set-3`, 7.3 MB of HTML) 5.6 s, of `/nl/symbols/year-4` 3.2 s; every second visit a cache hit in 4 to 80 ms; an unknown slug, year or letter still 404.
 - Separately and worth doing anyway: shrinking each page (each lesson is about 1 MB of HTML, mostly formulas written twice by KaTeX and data such as "Words on this page" inside every page). That is its own task, not part of this plan.
 - If the owner prefers everything prerendered, the alternative is Vercel Pro ($20 a month); D8.
 

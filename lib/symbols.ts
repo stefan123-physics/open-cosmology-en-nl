@@ -1,9 +1,12 @@
 import katex from "katex";
+import { noTranslate } from "./katex-html";
 import { z } from "zod";
 import rawSymbols from "../data/symbols.json";
 import type { Page, Site } from "./content";
 import { pageNotation, pageTex } from "./tex-scan";
 import { pageCapitals, spokenOnPage } from "./speech";
+import { dutchMeaning } from "./symbols-nl-meanings";
+import type { Lang } from "./i18n/lang";
 
 /**
  * The symbols glossary (docs/SYMBOLS_PLAN.md). One entry per symbol in data/symbols.json.
@@ -89,7 +92,7 @@ export type SymbolEntry = RawSymbol & {
 };
 
 function glyphsOf(tex: string): string {
-  const html = katex.renderToString(tex, { output: "html", throwOnError: false });
+  const html = noTranslate(katex.renderToString(tex, { output: "html", throwOnError: false }));
   return html
     .replace(/<[^>]*>/g, "")
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
@@ -222,10 +225,13 @@ export function meaningsInYear(s: GlossaryEntry, year: number): { meanings: Symb
  * Spoken names that differ on this page from the registry's general ones (a meaning's own `spoken`), keyed by form
  * ("v_i" → "v initial"). Read-aloud, the "In words" panels, search and content:check all pass it to texToSpeech.
  */
-export function pageSpoken(page: Pick<Page, "slug" | "course">): Record<string, string> {
+export function pageSpoken(page: Pick<Page, "slug" | "course">, lang: Lang = "en"): Record<string, string> {
   const out: Record<string, string> = {};
   for (const s of loadSymbols()) {
-    const spoken = meaningFor(s, page)?.spoken;
+    const m = meaningFor(s, page);
+    // Dutch (docs/DUTCH-PLAN.md §3.7 point 4): only a Dutch meaning's own spoken name; the general Dutch names come
+    // from data/symbols-nl.json inside the speech code (lib/speech-nl.ts).
+    const spoken = lang === "en" ? m?.spoken : m && dutchMeaning(s.id, m.text)?.spoken;
     if (spoken) for (const f of s.forms ?? []) out[f] = spoken;
   }
   return out;
@@ -244,7 +250,7 @@ export function symbolsOnPage(page: Page, hrefOf: (id: string) => string = (id) 
       out.push({
         id: s.id,
         display: s.display,
-        displayHtml: katex.renderToString(s.display, { output: "html", throwOnError: false }),
+        displayHtml: noTranslate(katex.renderToString(s.display, { output: "html", throwOnError: false })),
         glyphs: s.glyphs,
         compounds: s.compounds,
         kind: s.kind,

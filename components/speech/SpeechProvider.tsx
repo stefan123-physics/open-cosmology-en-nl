@@ -1,9 +1,12 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
 import { go } from "@/lib/stale";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { chooseVoice, guessGender, hasBothGenders, languageVoices, loadVoices, type VoiceStyle } from "@/lib/voices";
 import { collectChunks, regionLabel, selectionChunks, type Chunk } from "@/lib/read-text";
+import { useDocumentLang } from "@/lib/i18n/use-document-lang";
 
 /**
  * Site-wide read-aloud engine (Web Speech API).
@@ -75,7 +78,10 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
   const autoReadPath = useRef<string | null>(null);
   const router = useRouter();
   const pathname = usePathname();
-  const lang = typeof document !== "undefined" ? document.documentElement.lang || "en-US" : "en-US";
+  // Follows <html lang> when it changes (browser translation, /nl pages), so the utterance language and voice do too.
+  const lang = useDocumentLang();
+  // Labels shown in the player follow the address; the voice follows <html lang> (useDocumentLang above).
+  const t = useT();
 
   // ---------- setup ----------
   useEffect(() => {
@@ -155,12 +161,16 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
       const c = chunks[i];
       highlight(c.el);
       const st = settingsRef.current;
-      const choice = chooseVoice(voicesRef.current, lang, st.style, st.voiceURI);
+      // The language of the text being read: English text on a Dutch page (an untranslated lesson at /nl, credits,
+      // symbol meanings) sits inside lang="en" and gets an English voice. A browser translation changes <html lang>
+      // only, which is what closest() finds on pages without an inner lang.
+      const chunkLang = c.el.closest("[lang]")?.getAttribute("lang") || lang;
+      const choice = chooseVoice(voicesRef.current, chunkLang, st.style, st.voiceURI);
       const u = new SpeechSynthesisUtterance(c.text);
       if (choice.voice) {
         u.voice = choice.voice;
         u.lang = choice.voice.lang;
-      } else u.lang = lang;
+      } else u.lang = chunkLang;
       u.pitch = choice.pitch;
       u.rate = st.rate;
       u.onend = () => {
@@ -232,14 +242,14 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
   }, [start]);
 
   const readRegion = useCallback(
-    (root: Element, label?: string) => start(collectChunks(root), label || regionLabel(root) || "Section", "section"),
+    (root: Element, label?: string) => start(collectChunks(root), label || regionLabel(root) || t["tts.section"], "section"),
     [start]
   );
 
   const readSelection = useCallback(() => {
     const chunks = selectionChunks();
     if (!chunks) return false;
-    start(chunks, "Selected text", "selection");
+    start(chunks, t["tts.selection"], "selection");
     return true;
   }, [start]);
 
@@ -303,7 +313,7 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
     synth.cancel();
     const st = settingsRef.current;
     const choice = chooseVoice(voicesRef.current, lang, st.style, st.voiceURI);
-    const u = new SpeechSynthesisUtterance("This is how the read-aloud voice sounds.");
+    const u = new SpeechSynthesisUtterance(t["tts.sample"]);
     if (choice.voice) {
       u.voice = choice.voice;
       u.lang = choice.voice.lang;
@@ -379,7 +389,7 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
   const bothGenders = useMemo(() => hasBothGenders(voices, lang), [voices, lang]);
   const current = useMemo(() => {
     const c = chooseVoice(voices, lang, settings.style, settings.voiceURI);
-    return { name: c.voice?.name ?? "Default voice", genderMatched: c.genderMatched };
+    return { name: c.voice?.name ?? t["tts.defaultVoice"], genderMatched: c.genderMatched };
   }, [voices, lang, settings.style, settings.voiceURI]);
 
   const ctx: Ctx = {
@@ -436,42 +446,43 @@ function PlayerBar({
   lang: string;
 }) {
   const { session, playing, index } = ctx;
+  const t = useT();
   if (!session) return null;
   const pct = Math.round(((index + (playing ? 0.5 : 0)) / session.total) * 100);
   return (
-    <div className="tts-bar" role="region" aria-label="Read-aloud player" data-noread>
+    <div className="tts-bar" role="region" aria-label={t["tts.player"]} data-noread>
       <div className="tts-progress" style={{ width: `${pct}%` }} />
       {panelOpen && <VoicePanel ctx={ctx} lang={lang} inBar />}
       <div className="tts-row">
         <div className="tts-info">
-          <span className="tts-now">{playing ? "Reading" : "Paused"}</span>
+          <span className="tts-now">{playing ? t["tts.reading"] : t["tts.paused"]}</span>
           <span className="tts-label">{session.label}</span>
         </div>
         <div className="tts-controls">
-          <button className="icon" onClick={() => ctx.skip(-1)} aria-label="Previous paragraph" title="Previous paragraph">
+          <button className="icon" onClick={() => ctx.skip(-1)} aria-label={t["tts.prev"]} title={t["tts.prev"]}>
             ⏮
           </button>
           {playing ? (
-            <button className="icon primary" onClick={ctx.pause} aria-label="Pause" title="Pause">
+            <button className="icon primary" onClick={ctx.pause} aria-label={t["tts.pause"]} title={t["tts.pause"]}>
               ❚❚
             </button>
           ) : (
-            <button className="icon primary" onClick={ctx.resume} aria-label="Play" title="Play">
+            <button className="icon primary" onClick={ctx.resume} aria-label={t["tts.play"]} title={t["tts.play"]}>
               ▶
             </button>
           )}
-          <button className="icon" onClick={() => ctx.skip(1)} aria-label="Next paragraph" title="Next paragraph">
+          <button className="icon" onClick={() => ctx.skip(1)} aria-label={t["tts.next"]} title={t["tts.next"]}>
             ⏭
           </button>
-          <button className="icon" onClick={ctx.stop} aria-label="Stop reading" title="Stop (Esc)">
+          <button className="icon" onClick={ctx.stop} aria-label={t["tts.stop"]} title={t["tts.stopTitle"]}>
             ■
           </button>
           <button
             className={`icon ${panelOpen ? "on" : ""}`}
             onClick={() => setPanelOpen(!panelOpen)}
             aria-expanded={panelOpen}
-            aria-label="Voice and speed settings"
-            title="Voice and speed"
+            aria-label={t["tts.settings"]}
+            title={t["tts.settingsTitle"]}
           >
             ⚙
           </button>
@@ -485,12 +496,13 @@ export function VoicePanel({ ctx, lang, inBar = false }: { ctx: Ctx; lang: strin
   const { settings, setSettings, voices, bothGenders, current } = ctx;
   const list = languageVoices(voices, lang);
   const hasNext = typeof document !== "undefined" && !!document.querySelector("[data-next-href]");
-  const [a, b] = bothGenders ? ["Female", "Male"] : ["Higher", "Lower"];
+  const t = useT();
+  const [a, b] = bothGenders ? [t["read.female"], t["read.male"]] : [t["read.higher"], t["read.lower"]];
   return (
     <div className={`tts-panel ${inBar ? "in-bar" : ""}`}>
       <div className="tts-field">
-        <span className="tts-field-label">Voice</span>
-        <div className="seg" role="radiogroup" aria-label="Voice">
+        <span className="tts-field-label">{t["read.voice"]}</span>
+        <div className="seg" role="radiogroup" aria-label={t["read.voice"]}>
           <button role="radio" aria-checked={settings.style === "a" && !settings.voiceURI} className={settings.style === "a" && !settings.voiceURI ? "on" : ""} onClick={() => setSettings({ style: "a" })}>
             {a}
           </button>
@@ -501,14 +513,14 @@ export function VoicePanel({ ctx, lang, inBar = false }: { ctx: Ctx; lang: strin
       </div>
       {!bothGenders && (
         <p className="tts-hint">
-          This device has no separate female and male voices, so the same voice is used at a higher or lower pitch.
+          {t["tts.oneVoice"]}
         </p>
       )}
       {list.length > 1 && (
         <label className="tts-field">
-          <span className="tts-field-label">Exact voice</span>
+          <span className="tts-field-label">{t["tts.exact"]}</span>
           <select value={settings.voiceURI ?? ""} onChange={(e) => setSettings({ voiceURI: e.target.value || null })}>
-            <option value="">Automatic ({current.name})</option>
+            <option value="">{fill(t["tts.automatic"], { name: current.name })}</option>
             {list.map((v) => {
               const g = guessGender(v);
               return (
@@ -522,7 +534,7 @@ export function VoicePanel({ ctx, lang, inBar = false }: { ctx: Ctx; lang: strin
         </label>
       )}
       <label className="tts-field">
-        <span className="tts-field-label">Speed</span>
+        <span className="tts-field-label">{t["tts.speed"]}</span>
         <select value={settings.rate} onChange={(e) => setSettings({ rate: Number(e.target.value) })}>
           {[0.75, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2].map((r) => (
             <option key={r} value={r}>
@@ -534,12 +546,12 @@ export function VoicePanel({ ctx, lang, inBar = false }: { ctx: Ctx; lang: strin
       {hasNext && (
         <label className="tts-check">
           <input type="checkbox" checked={settings.continueNext} onChange={(e) => setSettings({ continueNext: e.target.checked })} />
-          Keep reading: go on to the next page when this one ends
+          {t["tts.continue"]}
         </label>
       )}
       {!ctx.session && (
         <button className="secondary small" onClick={ctx.preview}>
-          Test voice
+          {t["tts.test"]}
         </button>
       )}
     </div>

@@ -1,4 +1,6 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
 import { useEffect, useState } from "react";
 import type { Heading } from "@/lib/headings";
 import { SpeakerIcon, useSpeech } from "./speech/SpeechProvider";
@@ -10,6 +12,7 @@ import { SpeakerIcon, useSpeech } from "./speech/SpeechProvider";
  *  - variant "inline": collapsible box above the article (phones and tablets)
  */
 export function OnThisPage({ headings, variant }: { headings: Heading[]; variant: "aside" | "inline" }) {
+  const t = useT();
   const [active, setActive] = useState<string | null>(null);
   const speech = useSpeech();
 
@@ -56,8 +59,8 @@ export function OnThisPage({ headings, variant }: { headings: Heading[]; variant
             <button
               type="button"
               className="otp-read"
-              aria-label={`Read aloud: ${h.label}`}
-              title="Read this section aloud"
+              aria-label={fill(t["otp.readAloud"], { label: h.label })}
+              title={t["otp.readTitle"]}
               onClick={() => {
                 const sec = document.getElementById(h.id)?.closest("section");
                 if (sec) speech.readRegion(sec, h.label);
@@ -74,13 +77,13 @@ export function OnThisPage({ headings, variant }: { headings: Heading[]; variant
   if (variant === "inline")
     return (
       <details className="otp otp-inline" data-noread>
-        <summary>On this page · {headings.length} sections</summary>
+        <summary>{fill(t["otp.summary"], { n: headings.length })}</summary>
         {list}
       </details>
     );
   return (
-    <nav className="otp otp-aside" aria-label="On this page" data-noread>
-      <div className="otp-title">On this page</div>
+    <nav className="otp otp-aside" aria-label={t["otp.title"]} data-noread>
+      <div className="otp-title">{t["otp.title"]}</div>
       {list}
     </nav>
   );

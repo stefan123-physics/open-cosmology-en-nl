@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { loadManifest, noteSaved, offlineSupported, removePages, savedPaths, savePages, type OfflineCourse } from "@/lib/offline";
+import { useLang } from "@/lib/i18n/use-lang";
+import { dictionary, fill } from "@/lib/i18n/dict";
 
 /** "Save this course for offline" on a course page. Hidden where offline saving is not available. */
 export function SaveCourse({ courseId }: { courseId: string }) {
@@ -9,6 +11,12 @@ export function SaveCourse({ courseId }: { courseId: string }) {
   const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [progress, setProgress] = useState<[number, number]>([0, 0]);
   const [message, setMessage] = useState("");
+  // On a Dutch course page the Dutch addresses are saved (docs/DUTCH-PLAN.md §3.9).
+  const lang = useLang();
+  const t = dictionary(lang);
+  /** 37.6 in English, 37,6 in Dutch. */
+  const decimal = (x: number) => (lang === "nl" ? String(x).replace(".", ",") : String(x));
+  const urlsOf = (c: OfflineCourse) => (lang === "nl" && c.urlsNl ? c.urlsNl : c.urls);
 
   // On a first visit the service worker takes control a moment after the page loads: check again then.
   const [ready, setReady] = useState(false);
@@ -30,7 +38,7 @@ export function SaveCourse({ courseId }: { courseId: string }) {
         setCourse(c);
         setShared({ files: m.assets, mb: m.sharedMb, version: m.version });
         const saved = await savedPaths();
-        if (alive && c.urls.every((u) => saved.has(u))) setState("saved");
+        if (alive && urlsOf(c).every((u) => saved.has(u))) setState("saved");
       } catch {
         /* stay hidden */
       }
@@ -38,50 +46,51 @@ export function SaveCourse({ courseId }: { courseId: string }) {
     return () => {
       alive = false;
     };
-  }, [courseId, ready]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [courseId, ready, lang]);
 
   if (!course) return null;
 
   const save = async () => {
     setState("saving");
     setMessage("");
-    const { failed } = await savePages(course.urls, course.phet, shared.files, (d, t) => setProgress([d, t]));
+    const { failed } = await savePages(urlsOf(course), course.phet, shared.files, (d, n) => setProgress([d, n]));
     if (failed.length) {
       setState("error");
-      setMessage(`${failed.length} item(s) could not be saved. Check the connection and try again.`);
+      setMessage(fill(t["offline.failed"], { n: failed.length }));
     } else {
       await noteSaved(shared.version);
       setState("saved");
-      setMessage("Saved. This course now works without an internet connection on this device.");
+      setMessage(t["offline.saved"]);
     }
   };
   const remove = async () => {
-    await removePages(course.urls);
+    await removePages(urlsOf(course));
     setState("idle");
-    setMessage("Offline copy removed.");
+    setMessage(t["offline.removed"]);
   };
 
   return (
     <div className="offline-save" data-noread>
       {state === "saved" ? (
         <>
-          <span className="offline-status">✓ Saved for offline on this device</span>
+          <span className="offline-status">{t["offline.savedStatus"]}</span>
           <button type="button" className="secondary small" onClick={save}>
-            Update copy
+            {t["offline.update"]}
           </button>
           <button type="button" className="secondary small" onClick={remove}>
-            Remove
+            {t["offline.remove"]}
           </button>
         </>
       ) : (
         <button type="button" className="secondary small" onClick={save} disabled={state === "saving"}>
           {state === "saving"
-            ? `Saving… ${progress[0]} of ${progress[1]}`
-            : `Save this course for offline (about ${Math.round((course.mb + shared.mb) * 10) / 10} MB${course.phet.length ? ", simulations included" : ""})`}
+            ? fill(t["offline.saving"], { done: progress[0], total: progress[1] })
+            : fill(t[course.phet.length ? "offline.saveWithSims" : "offline.save"], { mb: decimal(Math.round((course.mb + shared.mb) * 10) / 10) })}
         </button>
       )}
       <span className="offline-message" role="status" aria-live="polite">
-        {state === "saving" ? "Keep this page open while saving." : message}
+        {state === "saving" ? t["offline.keepOpen"] : message}
       </span>
     </div>
   );

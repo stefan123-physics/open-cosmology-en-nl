@@ -8,11 +8,12 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "Privacy",
   description: DESCRIPTION,
+  alternates: { languages: { en: "/privacy", nl: "/nl/privacy" } },
   ...shareMetadata("Privacy", DESCRIPTION, "website"),
 };
 
 /** Keep this page in step with the code: lib/progress.ts, lib/flashcards.ts, lib/saved-words.ts, lib/backup.ts, lib/reading-options.ts, components/speech/SpeechProvider.tsx,
- *  components/ThemeToggle.tsx, components/offline/*, public/sw.js. */
+ *  components/ThemeToggle.tsx, components/offline/*, public/sw.js. The Dutch page app/nl/privacy/page.tsx says the same: change both. */
 export default function Privacy() {
   return (
     <div className="page-narrow prose">
@@ -49,6 +50,12 @@ export default function Privacy() {
         </li>
         <li>
           <strong>Light or dark mode</strong>, if you chose one with the theme button.
+        </li>
+        <li>
+          <strong>Your language</strong> (English or Dutch), if you chose one with the NL / EN button (key{" "}
+          <code>site-language</code>). The address of the page already says which language you read; this only remembers your
+          choice. If your browser is set to Dutch and you have not chosen yet, the homepage asks once whether you prefer
+          Dutch; answering stores the same key.
         </li>
         <li>
           <strong>Offline copies</strong>: courses you saved for offline use, and copies of the last 60 pages you opened (they

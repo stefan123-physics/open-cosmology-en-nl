@@ -4,6 +4,10 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { Crest } from "./Crest";
+import { LanguageButton } from "./LanguageButton";
+import { englishPath, langOfPath, localHref } from "@/lib/i18n/lang";
+import { dictionary, localYearName } from "@/lib/i18n/dict";
+import type { DictKey } from "@/lib/i18n/en";
 
 /**
  * The site header: masthead (brand + tools), the main navigation row, and on phones (≤ 700px) a one-row header
@@ -13,9 +17,11 @@ import { Crest } from "./Crest";
  * of the menu on phones. Two copies would mean two search shortcuts and two reading-option panels.
  */
 
-/** `label`: "Year II", or "High School" for year 0. `href`: the phone menu's target; `rowHref`: the link row's. */
-export type NavYear = { number: number; label: string; short: string; href: string; rowHref: string };
-export type Tool = { label: string; node: ReactNode };
+/** `short`: the year's one-line subtitle (English content). `href`: the phone menu's target; `rowHref`: the link
+ *  row's. Both are English addresses; the header puts them under /nl on Dutch pages. */
+export type NavYear = { number: number; short: string; href: string; rowHref: string };
+/** `id`: the tool's dictionary key ("tool.reading"), for its label in the phone menu. */
+export type Tool = { id: DictKey; node: ReactNode };
 
 const PHONE = "(max-width: 700px)";
 const subscribe = (cb: () => void) => {
@@ -29,26 +35,35 @@ function useIsPhone() {
   return useSyncExternalStore(subscribe, () => window.matchMedia(PHONE).matches, () => false);
 }
 
-const ROW_BEFORE = [
-  { href: "/", label: "Home" },
-  { href: "/courses", label: "Programme" },
+type NavLink = { href: string; key: DictKey };
+const ROW_BEFORE: NavLink[] = [
+  { href: "/", key: "nav.home" },
+  { href: "/courses", key: "nav.programme" },
 ];
-const ROW_AFTER = [
-  { href: "/courses/8-286", label: "Cosmology" },
-  { href: "/symbols", label: "Symbols" },
-  { href: "/glossary", label: "Glossary" },
-  { href: "/review", label: "Review" },
-  { href: "/about", label: "About" },
-  { href: "/wonder", label: "Wonder" },
+const ROW_AFTER: NavLink[] = [
+  { href: "/courses/8-286", key: "nav.cosmology" },
+  { href: "/symbols", key: "nav.symbols" },
+  { href: "/glossary", key: "nav.glossary" },
+  { href: "/review", key: "nav.review" },
+  { href: "/about", key: "nav.about" },
+  { href: "/wonder", key: "nav.wonder" },
 ];
 // The phone menu has no separate "Cosmology" item: Year IV is the cosmology course and links straight to it.
 // Accessibility is in the phone menu and the footer; the desktop link row has no room left for it on one line.
-const MENU_AFTER = [...ROW_AFTER.filter((l) => l.href !== "/courses/8-286"), { href: "/accessibility", label: "Accessibility" }];
+const MENU_AFTER = [...ROW_AFTER.filter((l) => l.href !== "/courses/8-286"), { href: "/accessibility", key: "nav.accessibility" as DictKey }];
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, [tabindex]:not([tabindex="-1"])';
 
 export function SiteHeader({ years, tools }: { years: NavYear[]; tools: Tool[] }) {
   const pathname = usePathname();
+  // The page's language comes from its address (docs/DUTCH-PLAN.md §3.1a): links and labels follow it. /wonder has
+  // no Dutch page (D13), so its link keeps the English address.
+  const lang = langOfPath(pathname);
+  const t = dictionary(lang);
+  const here = (href: string) => (href === "/wonder" ? href : localHref(href, lang));
+  const yearLabel = (n: number) => localYearName(n, lang);
+  // The year's subtitle is English content; on a Dutch page it is marked as English for screen readers.
+  const enLang = lang === "en" ? undefined : "en";
   const isPhone = useIsPhone();
   const [open, setOpen] = useState(false);
   const [top, setTop] = useState(0);
@@ -139,24 +154,26 @@ export function SiteHeader({ years, tools }: { years: NavYear[]; tools: Tool[] }
   return (
     <>
       <header className="masthead" ref={header}>
-        <Link href="/" className="brand" aria-label="Open Cosmology, home">
+        <Link href={here("/")} className="brand" aria-label={t["brand.home"]}>
           <Crest />
           <span className="brand-words">
             <span className="brand-text">Open Cosmology</span>
             <span className="brand-motto">
-              {pathname.startsWith("/highschool")
-                ? "The High School: physics from the very first step"
-                : "Physics & cosmology, from high school to a graduate year"}
+              {englishPath(pathname).startsWith("/highschool") ? t["brand.mottoHighSchool"] : t["brand.motto"]}
             </span>
           </span>
         </Link>
         {!isPhone && (
           <div className="masthead-tools">
-            {tools.map((t) => (
-              <span key={t.label} className="tool-slot">
-                {t.node}
+            {tools.map((tool) => (
+              <span key={tool.id} className="tool-slot">
+                {tool.node}
               </span>
             ))}
+            {/* The language button sits with the tools: the link row is full in Dutch (docs/DUTCH-PLAN.md §3.2). */}
+            <span className="tool-slot">
+              <LanguageButton className="masthead-lang" />
+            </span>
           </div>
         )}
         <button
@@ -165,33 +182,33 @@ export function SiteHeader({ years, tools }: { years: NavYear[]; tools: Tool[] }
           className="nav-toggle"
           aria-expanded={open}
           aria-controls="site-menu"
-          aria-label="Menu"
+          aria-label={t["nav.menu"]}
           onClick={() => setOpen((o) => !o)}
         >
           {open ? <X aria-hidden="true" focusable="false" strokeWidth={1.75} /> : <Menu aria-hidden="true" focusable="false" strokeWidth={1.75} />}
         </button>
       </header>
 
-      <nav className="main-nav" aria-label="Main">
+      <nav className="main-nav" aria-label={t["nav.main"]}>
         {/* Two groups: on wide screens they flow as one line (display: contents); on tablets each becomes its own
             centred row (the programme, then the extras), instead of a long line with two stray links below. */}
         <div className="nav-row">
           <span className="nav-group">
             {ROW_BEFORE.map((l) => (
-              <Link key={l.href} href={l.href} aria-current={current(l.href)}>
-                {l.label}
+              <Link key={l.href} href={here(l.href)} aria-current={current(here(l.href))}>
+                {t[l.key]}
               </Link>
             ))}
             {years.map((y) => (
-              <Link key={y.number} href={y.rowHref} className="nav-year" aria-current={y.number === 0 ? current(y.rowHref) : undefined}>
-                {y.label}
+              <Link key={y.number} href={here(y.rowHref)} className="nav-year" aria-current={y.number === 0 ? current(here(y.rowHref)) : undefined}>
+                {yearLabel(y.number)}
               </Link>
             ))}
           </span>
           <span className="nav-group">
             {ROW_AFTER.map((l) => (
-              <Link key={l.href} href={l.href} aria-current={current(l.href)}>
-                {l.label}
+              <Link key={l.href} href={here(l.href)} aria-current={current(here(l.href))} lang={l.href === "/wonder" ? enLang : undefined}>
+                {t[l.key]}
               </Link>
             ))}
           </span>
@@ -203,40 +220,45 @@ export function SiteHeader({ years, tools }: { years: NavYear[]; tools: Tool[] }
       <div id="site-menu" ref={panel} className="site-menu" data-open={open ? "true" : "false"} style={{ top }}>
         {isPhone && (
           <div className="menu-tools">
-            {tools.map((t) => (
-              <div key={t.label} className="menu-tool">
-                {t.node}
+            {tools.map((tool) => (
+              <div key={tool.id} className="menu-tool">
+                {tool.node}
                 <span className="menu-tool-label" aria-hidden="true">
-                  {t.label}
+                  {t[tool.id]}
                 </span>
               </div>
             ))}
           </div>
         )}
-        <nav aria-label="Main">
+        <nav aria-label={t["nav.main"]}>
           <ul className="menu-list">
             {ROW_BEFORE.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="menu-item" aria-current={current(l.href)} onClick={onLink}>
-                  {l.label}
+                <Link href={here(l.href)} className="menu-item" aria-current={current(here(l.href))} onClick={onLink}>
+                  {t[l.key]}
                 </Link>
               </li>
             ))}
             {years.map((y) => (
               <li key={y.number}>
-                <Link href={y.href} className="menu-item menu-year" aria-current={current(y.href)} onClick={onLink}>
-                  <span>{y.label}</span>
-                  <span className="menu-sub">{y.short}</span>
+                <Link href={here(y.href)} className="menu-item menu-year" aria-current={current(here(y.href))} onClick={onLink}>
+                  <span>{yearLabel(y.number)}</span>
+                  <span className="menu-sub" lang={enLang}>
+                    {y.short}
+                  </span>
                 </Link>
               </li>
             ))}
             {MENU_AFTER.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="menu-item" aria-current={current(l.href)} onClick={onLink}>
-                  {l.label}
+                <Link href={here(l.href)} className="menu-item" aria-current={current(here(l.href))} onClick={onLink} lang={l.href === "/wonder" ? enLang : undefined}>
+                  {t[l.key]}
                 </Link>
               </li>
             ))}
+            <li>
+              <LanguageButton className="menu-item menu-lang" />
+            </li>
           </ul>
         </nav>
       </div>

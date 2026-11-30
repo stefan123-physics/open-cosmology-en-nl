@@ -4,6 +4,9 @@ import type { Ranges, Verdict } from "@/lib/answers";
 import { recordAnswer } from "@/lib/progress";
 import { useProgress } from "@/components/progress/useProgress";
 import { usePageSlug } from "./usePageSlug";
+import { noTranslate } from "@/lib/katex-html";
+import { useLang } from "@/lib/i18n/use-lang";
+import { dictionary, fill } from "@/lib/i18n/dict";
 
 /**
  * An answer box (docs/PROBLEM-SETS-DESIGN.md §4). Three types, chosen by the attribute present:
@@ -50,6 +53,9 @@ const loadLibs = () => (libs ??= Promise.all([import("@/lib/answers"), import("k
 export function Answer(props: AnswerProps & Rendered) {
   const { id, expr, vars, names, mistakes, value, unit, tolerance, choices, answer, alsoAccept, scale } = props;
   const type = expr !== undefined ? "formula" : choices ? "choice" : "number";
+  // The box's own texts and the checker's messages follow the page's language; marking does not change.
+  const lang = useLang();
+  const t = dictionary(lang);
   const uid = useId();
   const root = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -70,11 +76,11 @@ export function Answer(props: AnswerProps & Rendered) {
     const timer = setTimeout(() => {
       loadLibs().then(([lib, katex, speech]) => {
         if (!alive) return;
-        const parsed = lib.parseFormula(text, Object.keys(vars ?? {}));
+        const parsed = lib.parseFormula(text, Object.keys(vars ?? {}), lang);
         if (!parsed.ok) return setPreview({ error: parsed.message });
         const tex = parsed.formula.tex(names);
         const render = (katex as any).default?.renderToString ?? katex.renderToString;
-        setPreview({ html: render(`\\displaystyle ${tex}`, { throwOnError: false, output: "htmlAndMathml" }), words: speech.texToSpeech(tex) });
+        setPreview({ html: noTranslate(render(`\\displaystyle ${tex}`, { throwOnError: false, output: "htmlAndMathml" })), words: speech.texToSpeech(tex) });
       });
     }, 250);
     return () => {
@@ -96,7 +102,7 @@ export function Answer(props: AnswerProps & Rendered) {
     e.preventDefault();
     let v: Verdict;
     if (type === "choice") {
-      if (picked === null) v = { status: "invalid", message: "Pick an answer first." };
+      if (picked === null) v = { status: "invalid", message: t["ans.pick"] };
       else v = picked === answer ? { status: "correct" } : { status: "wrong" };
     } else {
       const [lib] = await loadLibs();
@@ -107,6 +113,7 @@ export function Answer(props: AnswerProps & Rendered) {
               vars: vars ?? {},
               mistakes: (mistakes ?? []).filter((m) => m.expr).map((m) => ({ expr: m.expr!, hint: m.hint })),
               alsoAccept: (alsoAccept ?? []).filter((a) => a.expr).map((a) => ({ expr: a.expr!, note: a.note })),
+              lang,
             })
           : lib.checkNumber(text, {
               value: value!,
@@ -114,6 +121,7 @@ export function Answer(props: AnswerProps & Rendered) {
               scale,
               alsoAccept: (alsoAccept ?? []).filter((a) => a.value).map((a) => ({ value: a.value!, tolerance: a.tolerance, note: a.note })),
               mistakes: (mistakes ?? []).filter((m) => m.value).map((m) => ({ value: m.value!, tolerance: m.tolerance, hint: m.hint })),
+              lang,
             });
     }
     setVerdict(v);
@@ -137,13 +145,13 @@ export function Answer(props: AnswerProps & Rendered) {
   const edit = () => verdict && verdict.status !== "correct" && setVerdict(null);
   const inputId = `${uid}-in`;
   const helpId = `${uid}-help`;
-  const label = props.labelHtml ? <span dangerouslySetInnerHTML={{ __html: props.labelHtml }} /> : "Your answer";
+  const label = props.labelHtml ? <span dangerouslySetInnerHTML={{ __html: props.labelHtml }} /> : t["ans.yours"];
   const symbolNames = Object.keys(vars ?? {});
 
   return (
     <div className={`answer answer-${type}`} id={id} ref={root} data-noread>
       <noscript>
-        <p className="answer-nojs">Check your answer in the solution below.</p>
+        <p className="answer-nojs">{t["ans.nojs"]}</p>
       </noscript>
       <form onSubmit={check} hidden={!mounted} noValidate>
         {type === "choice" ? (
@@ -189,25 +197,29 @@ export function Answer(props: AnswerProps & Rendered) {
         )}
         {type === "formula" && (
           <p className="answer-help" id={helpId}>
-            Type a formula with{" "}
+            {t["ans.formulaWith"]}{" "}
             {symbolNames.map((n, i) => (
               <span key={n}>
-                {i > 0 && (i === symbolNames.length - 1 ? " and " : ", ")}
+                {i > 0 && (i === symbolNames.length - 1 ? t["ans.and"] : ", ")}
                 <code>{n}</code>
                 {props.namesHtml?.[n] && (
                   <>
                     {" "}
-                    (for <span dangerouslySetInnerHTML={{ __html: props.namesHtml[n] }} />)
+                    ({t["ans.for"]} <span dangerouslySetInnerHTML={{ __html: props.namesHtml[n] }} />)
                   </>
                 )}
               </span>
             ))}
-            . Use <code>*</code> to multiply, <code>/</code> to divide, <code>^</code> for a power and <code>sqrt( )</code> for a root.
+            {(() => {
+              // The sentence with its four <code> signs, in the page's language.
+              const codes: Record<string, React.ReactNode> = { times: <code>*</code>, div: <code>/</code>, pow: <code>^</code>, sqrt: <code>sqrt( )</code> };
+              return t["ans.formulaUse"].split(/\{(times|div|pow|sqrt)\}/).map((part, i) => (i % 2 ? <span key={i}>{codes[part]}</span> : part));
+            })()}
           </p>
         )}
         {type === "number" && (
           <p className="answer-help" id={helpId}>
-            Type a number, for example 9.7 or 1.2e5.
+            {t["ans.number"]}
           </p>
         )}
         {type === "formula" && preview && (
@@ -216,35 +228,35 @@ export function Answer(props: AnswerProps & Rendered) {
               <span className="answer-preview-error">{preview.error}</span>
             ) : (
               <>
-                <span className="answer-preview-tag">You typed</span> <span dangerouslySetInnerHTML={{ __html: preview.html }} />
+                <span className="answer-preview-tag">{t["ans.typed"]}</span> <span dangerouslySetInnerHTML={{ __html: preview.html }} />
                 <span className="answer-words">
-                  In words: <span data-maths-words="">{preview.words}</span>
+                  {t["ans.inWords"]} <span data-maths-words="">{preview.words}</span>
                 </span>
               </>
             )}
           </div>
         )}
         <div className="answer-actions">
-          <button type="submit">Check</button>
+          <button type="submit">{t["ans.check"]}</button>
         </div>
         <div className={`answer-feedback ${verdict?.status ?? ""}`} role="status" aria-live="polite">
           {verdict?.status === "correct" && (
             <p>
-              <span className="answer-icon" aria-hidden="true">✓</span> <strong>Correct.</strong>
+              <span className="answer-icon" aria-hidden="true">✓</span> <strong>{t["ans.correct"]}</strong>
               {verdict.note && ` ${verdict.note}`}
-              {saved?.revealed && " The solution was opened first, so this answer earns no points."}
+              {saved?.revealed && t["ans.revealed"]}
             </p>
           )}
           {verdict?.status === "wrong" && (
             <>
               <p>
-                <span className="answer-icon" aria-hidden="true">✗</span> <strong>Not yet.</strong> {verdict.hint}
+                <span className="answer-icon" aria-hidden="true">✗</span> <strong>{t["ans.notYet"]}</strong> {verdict.hint}
               </p>
               {nextHint > 0 && (
                 <p>
-                  Hint {nextHint} may help.{" "}
+                  {fill(t["ans.hintHelps"], { n: nextHint })}{" "}
                   <button type="button" className="secondary small" onClick={openHint}>
-                    Open hint {nextHint}
+                    {fill(t["ans.openHint"], { n: nextHint })}
                   </button>
                 </p>
               )}
@@ -258,8 +270,8 @@ export function Answer(props: AnswerProps & Rendered) {
         </div>
         {!verdict && saved?.ok && (
           <p className="answer-saved">
-            <span className="answer-icon" aria-hidden="true">✓</span> You answered this correctly before
-            {saved.revealed ? " (after opening the solution, so without points)." : "."}
+            <span className="answer-icon" aria-hidden="true">✓</span> {t["ans.before"]}
+            {saved.revealed ? t["ans.beforeRevealed"] : "."}
           </p>
         )}
       </form>

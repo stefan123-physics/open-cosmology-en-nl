@@ -1,6 +1,7 @@
 "use client";
 import { MathText } from "./MathText";
 import katex from "katex";
+import { noTranslate } from "@/lib/katex-html";
 import { useEffect, useRef, useState } from "react";
 import { vectorLayout, vdEm, type VectorDiagramProps } from "../lib/vector-layout";
 import { leaderEnd } from "../lib/label-layout";
@@ -86,7 +87,7 @@ export function VectorDiagram(props: VectorDiagramProps & { captionHtml?: string
               key={i}
               className="vd-label"
               style={{ left: pct(l.placed.box.cx, L.width), top: pct(l.placed.box.cy, L.height), color: color(l.color) }}
-              dangerouslySetInnerHTML={{ __html: katex.renderToString(l.tex, { throwOnError: false }) }}
+              dangerouslySetInnerHTML={{ __html: noTranslate(katex.renderToString(l.tex, { throwOnError: false })) }}
             />
           ))}
         </div>
