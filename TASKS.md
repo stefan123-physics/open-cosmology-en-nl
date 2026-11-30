@@ -15,7 +15,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
 - **Account B:** **IDLE** (2026-11-30). Updated docs/DUTCH-PLAN.md and docs/EN-NL-SETUP.md with Account A's answers and the owner's decisions; nothing of the Dutch plan is started. The Fable re-review plan (`audits/reviews/fable-re-review-plan.md`, B's old head dd07284) is copied here from the frozen repository. **Waiting on:** the owner's go for Phase 0 and 1b, and from 2026-12-03 the owner's go for the Fable re-review.
-- **Account A:** **WORKING** (2026-11-30, branch `nl/a`) on Dutch Phase 1a: speech interface confirmed (§3.7, on `main` 3bb92df: B may start speech code); route design written (§3.1a); D15 measured (4 workers locally); now the foundation and the D8 test. **Waiting on:** nothing.
+- **Account A:** **WORKING** (2026-11-30, branch `nl/a`) on Dutch Phase 1a: speech interface confirmed (§3.7, on `main` 3bb92df: B may start speech code); route design written (§3.1a); D15 measured (4 workers locally); first 1a code pushed (00c80a4: addresses with language, content-nl loader); **paused** (PC off), see "Resume here" in the Dutch section. **Waiting on:** nothing.
 
 ## Rules
 
@@ -232,6 +232,8 @@ Phase 1a (foundation):
 - [ ] Accessibility page: Dutch voices; Privacy page: new key.
 
 Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, comparing a cheaper translator with an Opus reviewer against Opus for both (§6, D10).
+
+**Resume here (Account A, 2026-11-30, end of first Dutch window; owner switched the PC off):** branch `nl/a` at 00c80a4 plus this note, everything pushed; `main` = 80930da (docs, `vercel.json`, 4 build workers; `nl/a`'s code is not on `main` yet). Done: speech interface confirmed (§3.7), route design (§3.1a), D15 measured (§7.1), `vercel.json` (no Git-triggered deploys for `main`, `nl/**`; the owner cancels the queued ones; project https://open-cosmology-en-nl.vercel.app), and the first 1a code: `lib/i18n/lang.ts`, `lang` in `pageHref`/`courseHref`/`yearHref`, `lib/content-nl.ts` (loader, `localPage` overlay, fallback), `npm run nl:hash`, Dutch checks in `content:check`, `content-nl/` in `outputFileTracingIncludes`. Tested with a temporary Dutch lesson (deleted); tsc and content:check 0 errors. **Next, in this order:** (1) the lesson page as `renderLesson(params, lang)` / `lessonMetadata(params, lang)` in `app/courses/[course]/[slug]/page.tsx`, using `localPage`, with `<div lang>`, the fallback bar, the "Conceptvertaling" badge, the "English changed" note and noindex on fallback pages; (2) `app/nl/courses/[course]/[slug]/page.tsx` and the High School twin (`dynamicParams = true`, empty `generateStaticParams`); (3) the D8 test on a `d8/…` branch (it still builds a preview) with one real Dutch lesson; (4) `useLang()`, the head script for `<html lang>`, the other `/nl` routes. Check on start: B's status line and change requests on `origin/nl/b`; whether B merged `main` into `nl/b` (its pushes kept queuing Vercel deploys before that).
 
 ---
 
