@@ -507,7 +507,7 @@ export const nl: Dict = {
   "ans.number": "Typ een getal, bijvoorbeeld 9,7 of 1,2e5.",
   "ans.typed": "Je typte",
   "ans.inWords": "In woorden:",
-  "ans.check": "Controleer",
+  "ans.check": "Controleren",
   "ans.correct": "Goed.",
   "ans.revealed": " De uitwerking was eerst geopend, dus dit antwoord levert geen punten op.",
   "ans.notYet": "Nog niet.",
