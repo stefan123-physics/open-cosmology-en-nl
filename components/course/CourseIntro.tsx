@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
 import { useId, useState, type ReactNode } from "react";
 
 /**
@@ -8,6 +9,7 @@ import { useId, useState, type ReactNode } from "react";
  */
 export function CourseIntro({ lead, more }: { lead: ReactNode; more: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const t = useT();
   const id = useId();
   return (
     <div className="course-intro" data-open={open ? "" : undefined}>
@@ -16,7 +18,7 @@ export function CourseIntro({ lead, more }: { lead: ReactNode; more: ReactNode }
         {more}
       </div>
       <button type="button" className="course-intro-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        {open ? "Less about this course" : "More about this course"}
+        {open ? t["course.less"] : t["course.more"]}
       </button>
     </div>
   );

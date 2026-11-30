@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
 import { useEffect, useRef, useState } from "react";
 
 export type ChapterLink = { id: string; label: string; title: string; empty: boolean };
@@ -10,6 +11,7 @@ export type ChapterLink = { id: string; label: string; title: string; empty: boo
  * without JavaScript and offline.
  */
 export function ChapterNav({ chapters }: { chapters: ChapterLink[] }) {
+  const t = useT();
   const [active, setActive] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
@@ -55,7 +57,7 @@ export function ChapterNav({ chapters }: { chapters: ChapterLink[] }) {
   }, []);
 
   return (
-    <nav className="chapter-nav" aria-label="Chapters" data-hidden={hidden ? "" : undefined}>
+    <nav className="chapter-nav" aria-label={t["course.chapters"]} data-hidden={hidden ? "" : undefined}>
       <ol ref={listRef}>
         {chapters.map((c) => (
           <li key={c.id} data-empty={c.empty ? "" : undefined}>

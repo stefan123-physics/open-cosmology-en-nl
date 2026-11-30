@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { getSite, HIGHSCHOOL_YEAR, isLesson, yearHref, type Page } from "@/lib/content";
 import { LinkBar } from "@/components/LinkBar";
 import { shareMetadata } from "@/lib/share";
-import { yearName } from "@/lib/roman";
 import { ProgressTick, CourseProgress, CourseTotals } from "@/components/progress/ProgressTick";
 import { SaveCourse } from "@/components/offline/SaveCourse";
 import { CourseIntro } from "@/components/course/CourseIntro";
@@ -12,6 +11,8 @@ import { ChapterNav, type ChapterLink } from "@/components/course/ChapterNav";
 import { WrittenOnlyToggle } from "@/components/course/WrittenOnlyToggle";
 import { getDutch } from "@/lib/content-nl";
 import { localHref, type Lang } from "@/lib/i18n/lang";
+import { dictionary, fill, localUnit, localYearName } from "@/lib/i18n/dict";
+import type { DictKey } from "@/lib/i18n/en";
 
 
 /** Metadata of a course page in one language (the course texts themselves are English until they are translated). */
@@ -43,6 +44,14 @@ export function renderCourse(slug: string, lang: Lang) {
   if (!course) notFound();
   /** Links stay in the reader's language; a lesson with a Dutch file shows its Dutch title and summary. */
   const href = (h: string) => localHref(h, lang);
+  const t = dictionary(lang);
+  /** The course's unit in running text, singular and plural: "lecture" / "lectures", "college" / "colleges". */
+  const unitWord = (u: string) => localUnit(u, lang).toLowerCase();
+  const unitsWord = (u: string) => (`units.${u}` in t ? t[`units.${u}` as DictKey] : `${u.toLowerCase()}s`);
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  // On /nl the labels are Dutch but the course texts (titles, description, syllabus) are still English: marked so.
+  const en = lang === "en" ? undefined : "en";
+  const nlTag = lang === "en" ? undefined : "nl";
   const dutch = lang === "nl" ? getDutch(site) : null;
   const nl = (p: Page) => dutch?.bySlug.get(p.slug)?.fm;
   const titleOf = (p: Page) => {
@@ -119,8 +128,16 @@ export function renderCourse(slug: string, lang: Lang) {
 
   const credit = highschool ? (
     <p className="muted">
-      Block {course.block} of the <Link href={yearHref(course.year, lang)}>High School</Link>, the pre-university course before Year I.
-      Each lesson lists the sources it is based on.
+      {(() => {
+        const [before, after] = fill(t["course.hsCredit"], { block: course.block ?? "" }).split("{link}");
+        return (
+          <>
+            {before}
+            <Link href={yearHref(course.year, lang)}>{t["year.highSchool"]}</Link>
+            {after}
+          </>
+        );
+      })()}
     </p>
   ) : textbook ? (
     <p className="muted">
@@ -130,51 +147,50 @@ export function renderCourse(slug: string, lang: Lang) {
       </a>{" "}
       ·{" "}
       <a href={course.url} target="_blank" rel="noopener noreferrer">
-        Read the book
+        {t["course.readBook"]}
       </a>
     </p>
   ) : (
     <p className="muted">
-      Based on MIT OpenCourseWare, {course.term} · {course.instructors.join(", ")} ·{" "}
+      {fill(t["course.basedOn"], { term: course.term, instructors: course.instructors.join(", ") })}{" "}
       <a href={course.url} target="_blank" rel="noopener noreferrer">
-        Course on OCW
+        {t["course.onOcw"]}
       </a>
     </p>
   );
 
   return (
-    <div className="page-narrow course-page" lang={lang === "en" ? undefined : "en"}>
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link href={href("/courses")}>Programme</Link> › <Link href={yearHref(course.year, lang)}>{yearName(course.year)}</Link>
+    <div className="page-narrow course-page">
+      <nav className="breadcrumbs" aria-label={t["lesson.breadcrumb"]}>
+        <Link href={href("/courses")}>{t["nav.programme"]}</Link> › <Link href={yearHref(course.year, lang)}>{localYearName(course.year, lang)}</Link>
       </nav>
       <header className="course-header">
         <div className={`role-tag ${course.role}`}>
-          {highschool ? course.ocwNumber : course.role === "cosmology" ? "Cosmology" : course.role === "mathematics" ? "Mathematics" : "Physics"} ·{" "}
-          {yearName(course.year)}
-          {course.level === "graduate" && " · Graduate"}
+          {highschool ? course.ocwNumber : course.role === "cosmology" ? t["course.roleCosmology"] : course.role === "mathematics" ? t["course.roleMathematics"] : t["course.rolePhysics"]} ·{" "}
+          {localYearName(course.year, lang)}
+          {course.level === "graduate" && t["course.graduate"]}
         </div>
-        <h1>{course.kind === "mit" ? `${course.ocwNumber} ${course.title}` : course.title}</h1>
+        <h1 lang={en}>{course.kind === "mit" ? `${course.ocwNumber} ${course.title}` : course.title}</h1>
         <CourseIntro
-          lead={<p className="lead">{course.description}</p>}
+          lead={<p className="lead" lang={en}>{course.description}</p>}
           more={
             <>
               {textbook && (
                 <p className="course-level-note">
-                  An open textbook, not an MIT course. It adds the dark matter that the MIT courses leave out; sections that
-                  8.286 or 8.902 already cover link to those pages instead of repeating them.
+                  {t["course.textbookNote"]}
                 </p>
               )}
               {!textbook && course.level === "graduate" && (
                 <p className="course-level-note">
-                  {course.ocwNumber} is a graduate-level course at MIT, usually taken after the bachelor&apos;s core (Years I–IV).
+                  {fill(t["course.graduateNote"], { course: course.ocwNumber })}
                 </p>
               )}
               {credit}
               <SaveCourse courseId={course.id} />
               {course.cosmologyNeeds && (
                 <aside className="callout callout-cosmology">
-                  <div className="callout-title">{highschool ? "What the university programme needs from this block" : "What cosmology needs from this course"}</div>
-                  <div className="callout-body">{course.cosmologyNeeds}</div>
+                  <div className="callout-title">{highschool ? t["course.needsBlock"] : t["course.needsCourse"]}</div>
+                  <div className="callout-body" lang={en}>{course.cosmologyNeeds}</div>
                 </aside>
               )}
             </>
@@ -186,34 +202,34 @@ export function renderCourse(slug: string, lang: Lang) {
         <LinkBar
           className="course-highschool"
           href={yearHref(HIGHSCHOOL_YEAR, lang)}
-          kicker="Not ready yet?"
-          title="Start with the High School"
-          sub="Pre-university physics and maths in nine blocks, leading into Year I"
+          kicker={t["course.notReady"]}
+          title={t["course.startHs"]}
+          sub={t["course.startHsSub"]}
         />
       )}
       {highschool && course.order === lastBlockOrder && (
-        <LinkBar className="course-highschool" href={yearHref(1, lang)} kicker="After this block" title="Go on to Year I" sub="The university programme, from MIT's first-year physics and calculus" />
+        <LinkBar className="course-highschool" href={yearHref(1, lang)} kicker={t["course.afterBlock"]} title={t["course.goYear1"]} sub={t["course.goYear1Sub"]} />
       )}
 
-      <nav className="course-contents" aria-label="Contents">
-        <span className="course-contents-label">Contents</span>
+      <nav className="course-contents" aria-label={t["course.contents"]}>
+        <span className="course-contents-label">{t["course.contents"]}</span>
         <ul>
           {course.themes.length > 0 && (
             <li>
-              <a href="#themes">Themes</a>
+              <a href="#themes">{t["course.themes"]}</a>
             </li>
           )}
           <li>
-            <a href="#sections">All {course.unit.toLowerCase()}s</a>
+            <a href="#sections">{fill(t["course.all"], { units: unitsWord(course.unit) })}</a>
           </li>
           {sets.length > 0 && (
             <li>
-              <a href="#problem-sets">Problem sets</a>
+              <a href="#problem-sets">{t["course.problemSets"]}</a>
             </li>
           )}
         </ul>
         {chapterLinks.length > 0 && (
-          <ul aria-label={prefix ? `${prefix}s` : "Chapters"}>
+          <ul aria-label={prefix ? `${prefix}s` : t["course.chapters"]}>
             {prefix && (
               <li className="course-contents-group" aria-hidden="true">
                 {prefix}s
@@ -235,8 +251,8 @@ export function renderCourse(slug: string, lang: Lang) {
 
       {course.themes.length > 0 && (
         <section id="themes" aria-labelledby="themes-h">
-          <h2 id="themes-h">Themes</h2>
-          <ul className="theme-links">
+          <h2 id="themes-h">{t["course.themes"]}</h2>
+          <ul className="theme-links" lang={en}>
             {course.themes.map((t) => {
               const target = themeTarget(t.lectures, t.pages);
               const body = (
@@ -274,13 +290,13 @@ export function renderCourse(slug: string, lang: Lang) {
       <section id="sections" className="course-sections" aria-labelledby="sections-h">
         <div className="course-sections-head">
           <h2 id="sections-h">
-            {course.unit}s{" "}
+            {lang === "en" ? `${course.unit}s` : cap(unitsWord(course.unit))}{" "}
             <span className="course-sections-count">
               {rows.length === 0
-                ? `MIT's list of ${course.unit.toLowerCase()}s is still to be added`
+                ? fill(t["course.listMissing"], { units: unitsWord(course.unit) })
                 : highschool && written === 0
-                  ? `${rows.length} planned, none written yet`
-                  : `${written} of ${rows.length} ${textbook ? "covered" : "with pages"} so far`}
+                  ? fill(t["course.plannedNone"], { n: rows.length })
+                  : fill(t[textbook ? "course.covered" : "course.withPages"], { written, total: rows.length })}
             </span>
           </h2>
           {written < rows.length && written > 0 && <WrittenOnlyToggle target="sections" />}
@@ -299,11 +315,11 @@ export function renderCourse(slug: string, lang: Lang) {
               >
                 {g.id && (
                   <header className="chapter-head">
-                    <span className="chapter-label">{g.label}</span>
-                    <h3 id={`${g.id}-h`}>{g.title}</h3>
+                    <span className="chapter-label" lang={en}>{g.label}</span>
+                    <h3 id={`${g.id}-h`} lang={en}>{g.title}</h3>
                     <p className="chapter-meta">
-                      {g.rows.length} {g.rows.length === 1 ? course.unit.toLowerCase() : `${course.unit.toLowerCase()}s`}
-                      {g.items.length > 0 && ` · ${g.items.length} ${g.items.length === 1 ? "page" : "pages"}`}
+                      {g.rows.length === 1 ? fill(t["course.oneUnit"], { n: 1, unit: unitWord(course.unit) }) : fill(t["course.manyUnits"], { n: g.rows.length, units: unitsWord(course.unit) })}
+                      {g.items.length > 0 && (g.items.length === 1 ? t["course.onePage"] : fill(t["course.manyPages"], { n: g.items.length }))}
                       <CourseProgress slugs={g.items.map((it) => it.page.slug)} />
                     </p>
                   </header>
@@ -316,7 +332,7 @@ export function renderCourse(slug: string, lang: Lang) {
                         <li key={it.page.slug} className="lesson-item">
                           {anchorsFor(it.rows)}
                           <Link href={href(it.page.href)} className="lesson-link">
-                            <span className="lesson-title">
+                            <span className="lesson-title" lang={en}>
                               {titleOf(it.page)}
                               <ProgressTick slug={it.page.slug} />
                             </span>
@@ -326,11 +342,11 @@ export function renderCourse(slug: string, lang: Lang) {
                           </Link>
                           {!it.own && (
                             <span className="lesson-elsewhere">
-                              In {pc?.ocwNumber ?? it.page.course} · {pc?.unit ?? "Lecture"} {it.page.lecture}
+                              {fill(t["course.inOther"], { course: pc?.ocwNumber ?? it.page.course, unit: lang === "en" ? (pc?.unit ?? "Lecture") : unitWord(pc?.unit ?? "Lecture"), n: it.page.lecture })}
                             </span>
                           )}
-                          <p className="lesson-summary">{summaryOf(it.page)}</p>
-                          <ul className="lesson-covers" aria-label="Covers">
+                          <p className="lesson-summary" lang={en}>{summaryOf(it.page)}</p>
+                          <ul className="lesson-covers" aria-label={t["course.covers"]} lang={en}>
                             {it.rows.map((r) => (
                               <li key={r.n}>
                                 <span className="sec-num">{rowLabel(r)}</span> {r.title ?? titleOf(it.page)}
@@ -338,7 +354,7 @@ export function renderCourse(slug: string, lang: Lang) {
                                   <>
                                     {" "}
                                     <a className="sec-src" href={r.url} target="_blank" rel="noopener noreferrer">
-                                      {textbook ? "Source" : "MIT"} ↗<span className="sr-only"> (opens in a new tab)</span>
+                                      {textbook ? t["course.source"] : "MIT"} ↗<span className="sr-only">{t["link.newTab"]}</span>
                                     </a>
                                   </>
                                 )}
@@ -351,23 +367,24 @@ export function renderCourse(slug: string, lang: Lang) {
                   </ul>
                 )}
                 {g.sets.length > 0 && (
-                  <ul className="lesson-list set-list" aria-label="Problem sets">
+                  <ul className="lesson-list set-list" aria-label={t["course.problemSets"]}>
                     {g.sets.map((p) => (
                       <li key={p.slug} className="lesson-item set-item" id={p === sets[0] ? "problem-sets" : undefined}>
                         <Link href={href(p.href)} className="lesson-link">
-                          <span className="lesson-title">
-                            <span className="set-tag">{p.kind === "exam" ? "Practice exam" : "Problem set"}</span> {titleOf(p)}
+                          <span className="lesson-title" lang={en}>
+                            <span className="set-tag" lang={nlTag}>{p.kind === "exam" ? t["course.practiceExam"] : t["course.problemSet"]}</span> {titleOf(p)}
                             <ProgressTick slug={p.slug} label="done" />
                           </span>
                           <span className="link-bar-arrow" aria-hidden="true">
                             →
                           </span>
                         </Link>
-                        <p className="lesson-summary">{summaryOf(p)}</p>
+                        <p className="lesson-summary" lang={en}>{summaryOf(p)}</p>
                         {p.covers.length > 0 && (
                           <p className="lesson-covers">
-                            Practises {course.unit.toLowerCase()}
-                            {p.covers.length === 1 ? "" : "s"} {p.covers.join(", ")}
+                            {p.covers.length === 1
+                              ? fill(t["course.practisesOne"], { unit: unitWord(course.unit), list: p.covers.join(", ") })
+                              : fill(t["course.practises"], { units: unitsWord(course.unit), list: p.covers.join(", ") })}
                           </p>
                         )}
                       </li>
@@ -377,9 +394,9 @@ export function renderCourse(slug: string, lang: Lang) {
                 {g.unwritten.length > 0 && (
                   <div className="unwritten">
                     <p className="unwritten-label">
-                      {g.items.length > 0 ? "Not written yet" : `Not written yet (${g.unwritten.length})`}
+                      {g.items.length > 0 ? t["course.notWritten"] : fill(t["course.notWrittenN"], { n: g.unwritten.length })}
                     </p>
-                    <ul>
+                    <ul lang={en}>
                       {g.unwritten.map((r) => (
                         <li key={r.n}>
                           {anchorsFor([r])}
@@ -388,7 +405,7 @@ export function renderCourse(slug: string, lang: Lang) {
                             <>
                               {" "}
                               <a className="sec-src" href={r.url} target="_blank" rel="noopener noreferrer">
-                                {textbook ? "Source" : "MIT"} ↗<span className="sr-only"> (opens in a new tab)</span>
+                                {textbook ? t["course.source"] : "MIT"} ↗<span className="sr-only">{t["link.newTab"]}</span>
                               </a>
                             </>
                           )}
@@ -401,7 +418,7 @@ export function renderCourse(slug: string, lang: Lang) {
             ))}
           </div>
         </div>
-        {course.notes && <p className="muted small">Note: {course.notes}</p>}
+        {course.notes && <p className="muted small">{fill(t["course.note"], { note: course.notes })}</p>}
       </section>
     </div>
   );

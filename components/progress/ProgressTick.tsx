@@ -1,10 +1,13 @@
 "use client";
 import { useProgress } from "./useProgress";
+import { useT } from "@/lib/i18n/use-lang";
 
 /** A small ✓ next to a page link once that page has been studied. */
-export function ProgressTick({ slug, label = "studied" }: { slug: string; label?: string }) {
+export function ProgressTick({ slug, label: given = "studied" }: { slug: string; label?: "studied" | "done" }) {
   const p = useProgress();
+  const t = useT();
   if (!p?.done[slug]) return null;
+  const label = given === "done" ? t["tick.done"] : t["tick.studied"];
   return (
     <span className="progress-tick" title={label[0].toUpperCase() + label.slice(1)}>
       <span aria-hidden="true">✓</span>
