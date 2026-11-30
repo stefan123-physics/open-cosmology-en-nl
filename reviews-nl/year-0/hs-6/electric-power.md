@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Introduction, "hoeveel energie elke coulomb lading meedraagt" | minor | "lading" (charge) gets no English bracket on the page. | "hoeveel energie elke coulomb lading (charge) meedraagt" |
 
 A careful, readable translation with good choices for the household terms (groep, installatieautomaat, accu, energierekening). One sentence about the MIT notes reads as a comparison instead of a route to the same result; the rest are style points and first-use brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (electric-power: "vinden hetzelfde resultaat via de energie die …"); the English right-hand rule kept exactly. Status set to reviewed.

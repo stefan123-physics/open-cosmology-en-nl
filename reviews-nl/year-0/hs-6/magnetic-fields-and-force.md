@@ -22,3 +22,7 @@ The hand rule is exactly the English page's rule: the **right** hand (rechterhan
 | 14 | Quiz 1, "Geen, omdat een magneet breken hem vernietigt" | minor | Awkward infinitive subject. | "Geen, omdat een magneet kapotgaat als je hem breekt" |
 
 The physics is correct throughout, including the field-line directions, the Earth's south pole in the Arctic and the right-hand rule, which matches the English hand, fingers and roles exactly. The findings are idiom, first-use brackets and one ambiguous "draad". Note for the owner: Dutch VWO books mostly teach a linkerhandregel (F, B, I) for this force; the page keeps the English right-hand rule, and its own sentence about other books using the left hand covers that.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (electric-power: "vinden hetzelfde resultaat via de energie die …"); the English right-hand rule kept exactly. Status set to reviewed.

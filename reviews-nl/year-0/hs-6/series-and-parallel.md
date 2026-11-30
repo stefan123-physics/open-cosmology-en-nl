@@ -16,3 +16,7 @@ Folded-in terms: "als een **schakelschema** (circuit diagram)" in the first sent
 | 8 | Summary (frontmatter), "Weerstanden in serie voeren dezelfde stroom …" | minor | "stroom voeren" for resistors is unusual; Dutch says the current runs through them. | "Door weerstanden in serie loopt dezelfde stroom en ze verdelen de spanning, dus hun weerstanden tellen op; …" |
 
 A faithful and correct translation: every rule, worked example and quiz item says exactly what the English says, and the Block 6 terms (serieschakeling, vervangingsweerstand, knooppuntsregel, lusregel, emk, klemspanning) are used consistently. The findings are small matters of Dutch idiom and two missing first-use brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (electric-power: "vinden hetzelfde resultaat via de energie die …"); the English right-hand rule kept exactly. Status set to reviewed.
