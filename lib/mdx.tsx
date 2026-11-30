@@ -29,6 +29,7 @@ import { Exercise, Part, Hint, type ExerciseProps } from "@/components/exercise/
 import { Solution } from "@/components/exercise/Solution";
 import { Answer, type AnswerProps } from "@/components/exercise/Answer";
 import { renderInlineTex } from "./tex";
+import { localHref, type Lang } from "./i18n/lang";
 
 /** Resolve a citation key used by <Formula cite="…" />. */
 export function resolveCite(page: Page, key: string): Reference | undefined {
@@ -38,8 +39,20 @@ export function resolveCite(page: Page, key: string): Reference | undefined {
   return page.references[key];
 }
 
+/**
+ * A link written in a lesson ("[coordinate speed](/courses/8-286/cosmological-redshift)") on a page shown at a /nl
+ * address goes to the /nl page too (docs/DUTCH-PLAN.md §3.1a, point 6). Files (anything with an extension) and
+ * /wonder, which has no Dutch page (D13), keep their address; so do links to other sites and to #sections.
+ */
+export function lessonLink(href: string | undefined, lang: Lang): string | undefined {
+  if (!href || lang === "en" || !href.startsWith("/") || href.startsWith("//")) return href;
+  const path = href.split(/[?#]/)[0];
+  if (/\.[a-z0-9]+$/i.test(path) || path === "/wonder" || path.startsWith("/wonder/")) return href;
+  return localHref(href, lang);
+}
+
 /** Components available inside every MDX page, bound to that page's frontmatter. */
-function componentsFor(page: Page) {
+function componentsFor(page: Page, lang: Lang) {
   // Capitals said "capital R" on this page, the same as read-aloud and the symbol popups (lib/speech.ts).
   const capitals = pageCapitals(pageTex(page));
   // Spoken names that differ on this page ("v initial"), the same as read-aloud (lib/symbols.ts pageSpoken).
@@ -91,12 +104,14 @@ function componentsFor(page: Page) {
       />
     ),
     h2: SectionHeading,
+    ...(lang === "en" ? {} : { a: (props: React.ComponentProps<"a">) => <a {...props} href={lessonLink(props.href, lang)} /> }),
   };
 }
 
-export async function renderPage(page: Page, { terms = true }: { terms?: boolean } = {}) {
+export async function renderPage(page: Page, { terms = true, lang = "en" }: { terms?: boolean; lang?: Lang } = {}) {
   // Glossary words with a meaning on this page are marked in the prose (lib/rehype-terms.ts, docs/GLOSSARY-PLAN.md).
-  // `terms: false` for a Dutch text, until the Dutch glossary exists (docs/DUTCH-PLAN.md).
+  // `terms: false` for a Dutch text, until the Dutch glossary exists (docs/DUTCH-PLAN.md). `lang` is the language of
+  // the address (an untranslated lesson at /nl is English text whose links still go to /nl pages).
   const site = getSite();
   const entries = terms ? pageEntries(pageTerms(site, page).map((t) => t.id)) : [];
   const { default: Content } = await evaluate(page.body, {
@@ -110,5 +125,5 @@ export async function renderPage(page: Page, { terms = true }: { terms?: boolean
     ],
     development: false,
   });
-  return <Content components={componentsFor(page)} />;
+  return <Content components={componentsFor(page, lang)} />;
 }
