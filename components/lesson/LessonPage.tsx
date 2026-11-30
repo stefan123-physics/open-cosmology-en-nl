@@ -49,10 +49,14 @@ export function lessonMetadata(params: Params, lang: Lang): Metadata {
   if (!found) return {};
   const { page, translated } = localPage(found.site, found.page, lang);
   const title = `${page.title} (${found.course.id})`;
+  // hreflang: a lesson with a Dutch translation names both versions, from either address.
+  const hasDutch = getDutch(found.site).bySlug.has(found.page.slug);
+  const alternates = hasDutch ? { alternates: { languages: { en: found.page.href, nl: localHref(found.page.href, "nl") } } } : {};
   return {
     title,
     description: page.summary,
     ...shareMetadata(title, page.summary, "article"),
+    ...alternates,
     ...(translated ? {} : { robots: { index: false } }),
   };
 }

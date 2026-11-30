@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { localHref, type Lang } from "@/lib/i18n/lang";
+import { DutchSuggestion } from "@/components/DutchSuggestion";
 import { getSite, HIGHSCHOOL_YEAR, isLesson, orderedPages, yearHref } from "@/lib/content";
 import { LinkBar } from "@/components/LinkBar";
 import { HeroImage } from "@/components/HeroImage";
@@ -24,6 +25,7 @@ export function HomeView({ lang }: { lang: Lang }) {
 
   return (
     <div className="home">
+      {lang === "en" && <DutchSuggestion />}
       <section className="hero">
         <div className="hero-text">
           <p className="eyebrow">Free · Open · Based on MIT OpenCourseWare</p>
