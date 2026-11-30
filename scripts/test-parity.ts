@@ -124,6 +124,7 @@ const report = (ok: boolean, name: string, detail: string) => {
     ["3,24 rather than 3.24", "en", ["3.24", "3.24"]],
     ["in the early 1800s", "en", ["19"]],
     ["aan het begin van de 19e eeuw", "nl", ["19"]],
+    ["de 3-sfeer (3-sphere) en de 2-sfeer", "nl", ["3", "2"]],
   ];
   // Words in a free-standing \text{} may be translated; units, labels after _ or ^ and numbers may not.
   const masks: [string, string, boolean][] = [

@@ -1,0 +1,155 @@
+---
+translatedFrom: "96a68998fa12"
+status: reviewed
+title: Open, gesloten en vlakke heelallen
+summary: Het teken van k bepaalt het lot van een heelal dat met materie gevuld is. De scheidslijn is de kritieke dichtheid, ongeveer vijf protonen per kubieke meter, en een vlak heelal groeit als t tot de macht 2/3.
+quiz:
+  - question: "Een heelal met alleen materie heeft $E < 0$ (dus $k > 0$). Wat gebeurt er?"
+    choices: ["Het dijt eeuwig uit", "Het dijt uit tot een maximale grootte en stort dan weer ineen", "Het is statisch", "Het dijt uit met een constant tempo"]
+    explanation: "Met $E < 0$ is het heelal door de zwaartekracht gebonden: $\\dot a$ wordt nul bij $a_{\\max}$ en de uitdijing keert om, op weg naar een Big Crunch. Dit is een gesloten heelal."
+  - question: "De kritieke dichtheid is…"
+    choices: ["$\\rho_c = 8\\pi G/(3H^2)$", "$\\rho_c = 3H^2/(8\\pi G)$", "$\\rho_c = H^2/G$", "$\\rho_c = 3H/(8\\pi G)$"]
+    explanation: "Met $k = 0$ in de vergelijking van Friedmann krijg je $H^2 = \\tfrac{8\\pi}{3}G\\rho$, dus $\\rho_c = 3H^2/(8\\pi G)$."
+  - question: "Als $\\Omega = \\rho/\\rho_c$ kleiner is dan 1, is het heelal…"
+    choices: ["gesloten", "open", "vlak", "statisch"]
+    explanation: "Minder dan de kritieke dichtheid betekent $k < 0$, $E > 0$: een open heelal dat eeuwig uitdijt."
+  - question: "Hoe groeit $a$ met de tijd in een vlak heelal met alleen materie?"
+    choices: ["$a \\propto t$", "$a \\propto t^{1/2}$", "$a \\propto t^{2/3}$", "$a \\propto e^{Ht}$"]
+    explanation: "Met $E = 0$ is $\\dot a^2 \\propto 1/a$; integreren geeft $a^{3/2} \\propto t$, dus $a \\propto t^{2/3}$."
+  - question: "Hoe groot is de kritieke dichtheid ongeveer?"
+    choices: ["Ongeveer 5 protonen per kubieke meter", "Ongeveer 5 protonen per kubieke centimeter", "Ongeveer de dichtheid van lucht", "Ongeveer 1 gram per kubieke meter"]
+    explanation: "$\\rho_c \\approx 8.4\\times10^{-30}\\ \\text{g/cm}^3$ voor $h_0 = 0.67$: ongeveer 5 protonmassa's per kubieke meter."
+flashcards:
+  - front: "Open, gesloten, vlak"
+    back: "$E > 0$ ($k < 0$): open, dijt eeuwig uit. $E < 0$ ($k > 0$): gesloten, stort weer ineen. $E = 0$ ($k = 0$): vlak, het grensgeval."
+  - front: "Kritieke dichtheid"
+    back: "$\\rho_c = \\dfrac{3H^2}{8\\pi G} \\approx 1.88\\,h_0^2\\times10^{-29}\\ \\text{g/cm}^3$"
+  - front: "Dichtheidsparameter"
+    back: "$\\Omega = \\rho/\\rho_c$: $\\Omega > 1$ gesloten, $= 1$ vlak, $< 1$ open (alleen materie)"
+  - front: "Vlak materiegedomineerd heelal"
+    back: "$a(t) \\propto t^{2/3}$"
+leadsTo:
+  - "De leeftijd van een vlak heelal, het raadsel van sterren die ouder lijken, en het begin van de oplossing voor het gesloten heelal."
+---
+
+De [vergelijking van Friedmann](/courses/8-286/friedmann-equation) bevat één constante, $k$, of, wat op hetzelfde neerkomt, de behouden grootheid (conserved quantity) $E = -kc^2/2$. In de tweede helft van college 7 laat Guth zien dat haar teken de hele toekomst bepaalt van een heelal dat gevuld is met gewone materie (zonder druk, pressureless).
+
+## Drie soorten heelal
+
+Schrijf de behouden grootheid als een vergelijking voor de uitdijingssnelheid:
+
+<Formula label="Uitdijingssnelheid" tex="\dot a^2 = 2E + \frac{8\pi}{3}\,\frac{G\rho_i}{a}" cite="reading1" />
+
+De tweede term is altijd positief en wordt kleiner naarmate het heelal groeit. Alles hangt af van $E$:
+
+- **$E > 0$ ($k < 0$), open heelal (open universe).** $\dot a^2$ zakt nooit onder $2E$, dus het heelal dijt eeuwig uit, nooit langzamer dan een minimaal tempo.
+- **$E < 0$ ($k > 0$), gesloten heelal (closed universe).** Het systeem is door de zwaartekracht *gebonden* (bound). $\dot a$ daalt tot nul wanneer het heelal zijn maximale grootte bereikt; daarna keert de uitdijing om en stort het heelal ineen richting $a = 0$, de **Big Crunch**.
+- **$E = 0$ ($k = 0$), kritiek of vlak heelal (flat universe).** Het grensgeval: het heelal dijt eeuwig uit, maar steeds langzamer, met $\dot a \to 0$.
+
+<Formula label="Maximale grootte van een gesloten heelal" tex="a_{\max} = -\frac{4\pi G\rho_i}{3E} \qquad (E < 0)" cite="reading1" />
+
+De namen *open*, *gesloten* en *vlak* beschrijven meetkunde, en die komt later in de cursus. Voorlopig geven ze aan hoe het heelal zich in de tijd ontwikkelt.
+
+<Plot
+  variable="a"
+  domain={[0.2, 8]}
+  range={[-0.5, 3]}
+  xLabel="schaalfactor a (ten opzichte van a_i)"
+  yLabel="ȧ² (geschaalde eenheden)"
+  curves={[
+    { expr: "0.3 + 1/a", label: "open (E > 0)" },
+    { expr: "1/a", label: "vlak (E = 0)" },
+    { expr: "(-0.2 + 1/a) >= 0 ? (-0.2 + 1/a) : NaN", label: "gesloten (E < 0)" },
+    { expr: "0*a", label: "ȧ = 0", dash: true }
+  ]}
+  caption="$\dot a^2 = 2E + 1/a$ voor de drie gevallen (eenheden waarin $8\pi G\rho_i/3 = 1$), berekend. De kromme van het gesloten heelal bereikt nul bij $a_{\max} = 5$, waar het heelal omkeert (groter wordt het nooit); die van het vlakke heelal nadert nul pas als $a \to \infty$."
+/>
+
+## De kritieke dichtheid
+
+Het vlakke geval hoort bij een bepaalde dichtheid. Neem $k = 0$ in de vergelijking van Friedmann, $H^2 = \tfrac{8\pi}{3}G\rho$, en los op naar $\rho$:
+
+<Formula label="Kritieke dichtheid" tex="\rho_c = \frac{3H^2}{8\pi G}" cite="reading1" />
+
+Een heelal met een grotere dichtheid is gesloten, een heelal met een kleinere dichtheid open. Het is handig om dichtheid te meten in eenheden van $\rho_c$:
+
+<Formula label="Dichtheidsparameter" tex="\Omega \equiv \frac{\rho}{\rho_c}: \qquad \Omega > 1\ \text{gesloten}, \quad \Omega = 1\ \text{vlak}, \quad \Omega < 1\ \text{open}" cite="reading1" />
+
+Als je de huidige constante van Hubble (Hubble constant) schrijft als $H_0 = 100\,h_0$ km/s/Mpc, is de kritieke dichtheid (critical density)
+
+<Formula label="Kritieke dichtheid in getallen" tex="\rho_c = 1.88\,h_0^2 \times 10^{-29}\ \text{g/cm}^3" cite="reading1" />
+
+Met $h_0 = 0.67$ (de waarde van het Planckteam die Guth gebruikt) is dat $8.4 \times 10^{-30}$ g/cm³, ongeveer **vijf protonen per kubieke meter**, zo'n $10^{-29}$ keer de dichtheid van water: een veel beter vacuüm dan ooit in een laboratorium is gemaakt.
+
+<WorkedExample title="Hoe groot wordt een gesloten heelal?">
+<Problem>
+Op een zeker begintijdstip heeft een heelal met alleen materie $\Omega_i = 2$. Neem $a_i = 1$. Hoe groot wordt het voordat het weer ineenstort? En als $\Omega_i = 1.01$?
+</Problem>
+<Step title="Schrijf E met Ω">
+Met $a_i = 1$ en $\dot a_i = H_i$: $E = \tfrac12 H_i^2 - \tfrac{4\pi}{3}G\rho_i$. Omdat $\tfrac{4\pi}{3}G\rho_c = \tfrac12 H_i^2$, is dit $E = \tfrac12 H_i^2(1 - \Omega_i)$, negatief voor $\Omega_i > 1$.
+</Step>
+<Step title="Maximale grootte">
+$a_{\max} = -\dfrac{4\pi G\rho_i}{3E} = \dfrac{\tfrac12 H_i^2\,\Omega_i}{\tfrac12 H_i^2(\Omega_i - 1)} = \dfrac{\Omega_i}{\Omega_i - 1}$.
+</Step>
+<Step title="Getallen">
+$\Omega_i = 2$ geeft $a_{\max} = 2$: het heelal wordt maar twee keer zo groot. $\Omega_i = 1.01$ geeft $a_{\max} = 101$. Hoe dichter $\Omega$ aanvankelijk bij 1 ligt, hoe langer het heelal zich vrijwel precies gedraagt als in het vlakke geval.
+</Step>
+</WorkedExample>
+
+## Ons heelal
+
+Wat doet het echte heelal? In 2013 vatte Guth de metingen zo samen:
+
+- de **totale** dichtheid ligt binnen ongeveer een half procent van de kritieke, $\Omega_\text{total} \approx 1$;
+- **materie** (gewone en donkere) maakt daar maar ongeveer 30% van uit, $\Omega_\text{matter} \approx 0.3$;
+- de rest, ongeveer 70%, is **donkere energie** (dark energy), ontdekt in 1998.
+
+De vergelijkingen zonder druk op deze pagina beschrijven ons heelal vandaag dus niet goed. Ze gelden voor het lange tijdperk waarin materie domineerde (matter domination), van ruwweg 50 000 jaar na de oerknal (Big Bang) tot een paar miljard jaar geleden, toen de donkere energie het overnam. Vóór 1998 verwachtten theoretici van de inflatie $\Omega = 1$, terwijl waarnemers steeds 0,2–0,3 aan materie vonden; beide groepen bleken gedeeltelijk gelijk te hebben.
+
+## Het vlakke heelal groeit als t^(2/3)
+
+Het vlakke geval is eenvoudig genoeg om meteen op te lossen. Met $E = 0$ is $\dot a^2 = \text{const}/a$, dus
+
+<Formula label="De variabelen scheiden" tex="\frac{da}{dt} = \frac{\text{const}}{a^{1/2}} \;\Longrightarrow\; a^{1/2}\,da = \text{const}\;dt \;\Longrightarrow\; \tfrac23\,a^{3/2} = \text{const}\cdot t + c'" cite="reading1" />
+
+Het nulpunt van de kosmische tijd (cosmic time) mogen we zelf kiezen. Kiezen we $t = 0$ op het moment dat $a = 0$, de oerknal, dan is $c' = 0$, en
+
+<Formula label="Vlak, materiegedomineerd heelal" tex="a(t) \propto t^{2/3}" cite="reading1" />
+
+<Plot
+  variable="t"
+  domain={[0, 2]}
+  range={[0, 2]}
+  xLabel="tijd t (in eenheden van 1/H₀)"
+  yLabel="schaalfactor a (1 vandaag)"
+  curves={[
+    { expr: "(1.5*t)^(2/3)", label: "vlak, alleen materie: a ∝ t^(2/3)" },
+    { expr: "t", label: "geen zwaartekracht: a ∝ t", dash: true }
+  ]}
+  points={[{ x: 0.6667, y: 1, label: "vandaag (vlak)" }, { x: 1, y: 1, label: "vandaag (geen zwaartekracht)" }]}
+  caption="Berekende groei van de schaalfactor (scale factor), voor twee heelallen met dezelfde grootte en hetzelfde uitdijingstempo (expansion rate) vandaag. De zwaartekracht remt het vlakke heelal af, dus dat bereikte de huidige grootte eerder: zijn leeftijd is 2/3 van 1/H₀."
+/>
+
+Guth werkt het gevolg voor de leeftijd van het heelal uit in college 8:
+
+<WorkedExample title="De leeftijd van een vlak heelal met alleen materie">
+<Problem>
+Bepaal voor $a \propto t^{2/3}$ de Hubbleparameter (Hubble rate) als functie van de tijd. Als vandaag $H_0 = 67.4$ km/s/Mpc, hoe oud zou zo'n heelal dan zijn?
+</Problem>
+<Step title="Hubbleparameter">
+$H = \dot a/a = \dfrac{\tfrac23 t^{-1/3}}{t^{2/3}} = \dfrac{2}{3t}$, dus de leeftijd is $t_0 = \dfrac{2}{3H_0}$.
+</Step>
+<Step title="Getallen">
+$1/H_0 = (97.8/67.4)\times10^{10}$ jaar $= 14.5$ miljard jaar, dus $t_0 = \tfrac23 \times 14.5 = 9.7$ miljard jaar.
+</Step>
+<Step title="Een probleem">
+Sommige sterren lijken ouder dan dat. Een vlak heelal met alleen materie is te jong: een van de aanwijzingen dat er nog iets anders in het heelal zit, de donkere energie. Latere colleges komen terug op deze spanning tussen de leeftijd van het heelal en de leeftijden van de oudste sterren.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Voor materie zonder druk betekent $E > 0$ een open heelal (dat eeuwig uitdijt), $E < 0$ een gesloten heelal (maximale grootte, dan de Big Crunch) en $E = 0$ het vlakke grensgeval.
+- De grensdichtheid is $\rho_c = 3H^2/(8\pi G) \approx 1.88\,h_0^2\times10^{-29}$ g/cm³, ongeveer vijf protonen per kubieke meter; $\Omega = \rho/\rho_c$.
+- Vandaag is $\Omega_\text{total} \approx 1$, maar slechts ongeveer 30% daarvan is materie; ongeveer 70% is donkere energie.
+- Een vlak materiegedomineerd heelal groeit als $a \propto t^{2/3}$ en is $2/(3H_0)$ oud.

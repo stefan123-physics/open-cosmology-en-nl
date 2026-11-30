@@ -2527,6 +2527,21 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | half-life | de halveringstijd | | eternal-inflation |
 | doubling time | de verdubbelingstijd | | eternal-inflation |
 | frame (of reference) | het stelsel (frame) | | doppler-effect |
+| peculiar motion / velocity | de pekuliaire beweging / snelheid | not "eigenbeweging" (= proper motion) | cosmological-redshift |
+| steady-state theory | de steady-statetheorie | not "stationaire toestand" (a state) | homogeneous-expansion |
+| extra-credit problem | de bonusopgave | | cosmological-redshift |
+| curvature constant | de krommingsconstante | | friedmann-equation |
+| stellar evolution | de sterevolutie | | age-of-the-universe |
+| expansion speed (ȧ) | de uitdijingssnelheid | a speed; H is "het uitdijingstempo" (decision 26) | friedmann-equation |
+| critical universe | het kritieke heelal | | open-closed-flat |
+| dividing density | de grensdichtheid | | open-closed-flat |
+| Riemannian / pseudo-Riemannian space | de riemannse / pseudo-riemannse ruimte | as a noun; the adjective cannot stand alone | non-euclidean-geometry |
+| embedding space | de omringende ruimte | | sphere-metrics |
+| inner / outer properties | de inwendige / uitwendige eigenschappen | Guth's "inner"; intrinsic stays "intrinsiek" | non-euclidean-geometry |
+| great circle | de grootcirkel | | sphere-metrics |
+| circle of latitude | de breedtecirkel | | sphere-metrics |
+| branch, principal value (of the inverse sine) | de tak, de hoofdwaarde | | age-closed-universe |
+| dot product | het inproduct | | sphere-metrics |
 
 ## Account B additions
 

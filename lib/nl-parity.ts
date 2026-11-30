@@ -60,6 +60,8 @@ const maths = (s: string) => [...s.matchAll(/\$([^$]+)\$/g)].map((m) => maskWord
 /** Numbers in a piece of prose, normalised: no thousands separators, a point for decimals. */
 export function proseNumbers(text: string, lang: "en" | "nl"): string[] {
   let t = text.replace(/\$[^$]+\$/g, " ");
+  // The English term in brackets at its first use (STIJL.md §2) repeats a number of the Dutch term: "3-sfeer (3-sphere)".
+  if (lang === "nl") t = t.replace(/\(\d+-[A-Za-z][A-Za-z-]*\)/g, " ");
   t =
     lang === "en"
       ? t
