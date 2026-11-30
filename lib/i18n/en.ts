@@ -1,0 +1,67 @@
+/**
+ * The site's interface texts in English (docs/DUTCH-PLAN.md §3.6). The Dutch file (nl.ts) must have exactly these
+ * keys: its type is `Dict`, so a missing or extra key fails the type check. Lesson text is not here (content-nl/).
+ * Keys are grouped by where the text appears. No imports: server and client code both use this file.
+ */
+export const en = {
+  // Root layout
+  "skip.content": "Skip to content",
+  "band.beta": "Beta",
+  "band.betaTitle": "The site is new: mistakes can remain. Corrections are welcome.",
+  "band.free": "Free courseware",
+  "band.rewritten": "Rewritten from MIT OpenCourseWare",
+
+  // Header and phone menu (components/SiteHeader.tsx)
+  "brand.home": "Open Cosmology, home",
+  "brand.motto": "Physics & cosmology, from high school to a graduate year",
+  "brand.mottoHighSchool": "The High School: physics from the very first step",
+  "nav.main": "Main",
+  "nav.menu": "Menu",
+  "nav.home": "Home",
+  "nav.programme": "Programme",
+  "nav.cosmology": "Cosmology",
+  "nav.symbols": "Symbols",
+  "nav.glossary": "Glossary",
+  "nav.review": "Review",
+  "nav.about": "About",
+  "nav.wonder": "Wonder",
+  "nav.accessibility": "Accessibility",
+  "tool.reading": "Reading",
+  "tool.search": "Search",
+  "tool.listen": "Listen",
+  "tool.theme": "Theme",
+
+  // Years (lib/roman.ts yearName). "High School" and the year names in Dutch wait for the owner (STIJL.md, open questions).
+  "year.highSchool": "High School",
+  "year.prefix": "Year",
+
+  // The language button (docs/DUTCH-PLAN.md §3.2): it names the *other* language, in that language.
+  "lang.other": "NL",
+  "lang.otherName": "Nederlands",
+  "lang.otherLabel": "Deze pagina in het Nederlands",
+
+  // Footer
+  "footer.about":
+    "A free, non-commercial programme in physics leading to cosmology: a High School course for beginners, four undergraduate years and a graduate year, the university years rewritten from the lectures of MIT OpenCourseWare.",
+  "footer.programme": "The Programme",
+  "footer.information": "Information",
+  "footer.aboutProgramme": "About the programme",
+  "footer.symbols": "Symbols and notation",
+  "footer.glossary": "Glossary of difficult words",
+  "footer.wonder": "Wonder",
+  "footer.sources": "Sources & review",
+  "footer.licence": "Licence",
+  "footer.privacy": "Privacy",
+  "footer.accessibility": "Accessibility",
+  "footer.colophonBefore": "Site content licensed",
+  "footer.colophonMiddle": ". Course material rewritten from",
+  "footer.colophonAfter": "; MIT does not endorse this site.",
+  "footer.beta":
+    "Open Cosmology is in beta. Every page is checked against its source and its numbers are recomputed, but mistakes can remain. If you find one, please use “Report a mistake” at the end of the lesson.",
+  "footer.betaLink": "How pages are checked",
+  "footer.version": "Version",
+  "footer.versionLocal": "Version: local build",
+} as const;
+
+export type DictKey = keyof typeof en;
+export type Dict = Record<DictKey, string>;

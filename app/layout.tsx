@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, EB_Garamond, Lexend, Source_Serif_4 } from "next/font/google";
 import localFont from "next/font/local";
-import Link from "next/link";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 // The High School's colours, only under html[data-site="highschool"] (/highschool pages); after globals.css on purpose.
@@ -13,16 +12,14 @@ import { SpeechProvider } from "@/components/speech/SpeechProvider";
 import { HeaderListenButton } from "@/components/speech/ReadButtons";
 import { Search } from "@/components/Search";
 import { SITE_URL } from "@/lib/site-url";
-import { Crest } from "@/components/Crest";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter, SiteTopBand } from "@/components/SiteChrome";
 import { RegisterSW } from "@/components/offline/RegisterSW";
 import { UpdateNotice } from "@/components/offline/UpdateNotice";
-import { BUILD_VERSION } from "@/lib/offline";
 import { getSite, yearHref } from "@/lib/content";
-import { yearName } from "@/lib/roman";
 import { ReadingOptions } from "@/components/a11y/ReadingOptions";
 import { READING_OPTIONS_SCRIPT } from "@/lib/reading-options";
-import { Shortcuts, ShortcutsButton } from "@/components/a11y/Shortcuts";
+import { Shortcuts } from "@/components/a11y/Shortcuts";
 import { ScrollReset } from "@/components/ScrollReset";
 import { FocusMode } from "@/components/a11y/FocusMode";
 import { SlimBar } from "@/components/SlimBar";
@@ -90,33 +87,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <SpeechProvider>
-          <a className="skip" href="#main">
-            Skip to content
-          </a>
-          <div className="top-band">
-            <span>
-              <Link className="top-band-beta" href="/about#review" title="The site is new: mistakes can remain. Corrections are welcome.">
-                Beta
-              </Link>
-            </span>
-            <span>Free courseware</span>
-            <span className="hide-sm">Rewritten from MIT OpenCourseWare</span>
-            <span>CC BY-NC-SA 4.0</span>
-          </div>
+          <SiteTopBand />
           <SiteHeader
             years={site.years.map((y) => ({
               number: y.number,
-              label: yearName(y.number),
               short: y.short ?? y.title,
               // A year with a single course (Year IV: 8.286) links straight to that course.
               href: y.courses.length === 1 ? y.courses[0].href : yearHref(y.number),
               rowHref: yearHref(y.number),
             }))}
             tools={[
-              { label: "Reading", node: <ReadingOptions /> },
-              { label: "Search", node: <Search /> },
-              { label: "Listen", node: <HeaderListenButton /> },
-              { label: "Theme", node: <ThemeToggle /> },
+              { id: "tool.reading", node: <ReadingOptions /> },
+              { id: "tool.search", node: <Search /> },
+              { id: "tool.listen", node: <HeaderListenButton /> },
+              { id: "tool.theme", node: <ThemeToggle /> },
             ]}
           />
           <main id="main">{children}</main>
@@ -129,90 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Shortcuts />
           <RegisterSW />
           <UpdateNotice />
-          <footer className="site-footer">
-            <div className="footer-grid">
-              <div className="footer-col footer-about">
-                <div className="footer-brand">
-                  <Crest size={34} />
-                  <span>Open Cosmology</span>
-                </div>
-                <p>
-                  A free, non-commercial programme in physics leading to cosmology: a High School course for beginners, four
-                  undergraduate years and a graduate year, the university years rewritten from the lectures of MIT OpenCourseWare.
-                </p>
-              </div>
-              <div className="footer-col">
-                <h2>The Programme</h2>
-                <ul>
-                  {site.years.map((y) => (
-                    <li key={y.number}>
-                      <Link href={yearHref(y.number)}>
-                        {yearName(y.number)} · {y.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="footer-col">
-                <h2>Information</h2>
-                <ul>
-                  <li>
-                    <Link href="/about">About the programme</Link>
-                  </li>
-                  <li>
-                    <Link href="/symbols">Symbols and notation</Link>
-                  </li>
-                  <li>
-                    <Link href="/glossary">Glossary of difficult words</Link>
-                  </li>
-                  <li>
-                    <Link href="/wonder">Wonder</Link>
-                  </li>
-                  <li>
-                    <Link href="/about#sources">Sources &amp; review</Link>
-                  </li>
-                  <li>
-                    <Link href="/about#licence">Licence</Link>
-                  </li>
-                  <li>
-                    <Link href="/privacy">Privacy</Link>
-                  </li>
-                  <li>
-                    <Link href="/accessibility">Accessibility</Link>
-                  </li>
-                  <li>
-                    <ShortcutsButton />
-                  </li>
-                  <li>
-                    <a href="https://ocw.mit.edu">MIT OpenCourseWare</a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <p className="footer-colophon">
-              Site content licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Course
-              material rewritten from <a href="https://ocw.mit.edu">MIT OpenCourseWare</a>; MIT does not endorse this site.
-            </p>
-            <p className="footer-beta">
-              Open Cosmology is in beta. Every page is checked against its source and its numbers are recomputed, but mistakes
-              can remain. If you find one, please use “Report a mistake” at the end of the lesson.{" "}
-              <Link href="/about#review">How pages are checked</Link>
-            </p>
-            {/* The version this page was built from (next.config.ts): the root layout does not re-render on client
-                navigation, so it is also the version of the code this tab or installed app is running. */}
-            <p className="footer-version">
-              {BUILD_VERSION.startsWith("local-") ? (
-                "Version: local build"
-              ) : (
-                <>
-                  Version{" "}
-                  <a href={`https://github.com/stefan123-physics/open-cosmology/commit/${BUILD_VERSION}`}>
-                    <code>{BUILD_VERSION.slice(0, 7)}</code>
-                  </a>
-                </>
-              )}
-            </p>
-          </footer>
+          <SiteFooter years={site.years.map((y) => ({ number: y.number, title: y.title, href: yearHref(y.number) }))} />
         </SpeechProvider>
       </body>
     </html>

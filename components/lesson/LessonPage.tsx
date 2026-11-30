@@ -117,7 +117,7 @@ What is wrong (and, if you know, what it should be):
   // Glossary marks only where the text is English: the Dutch glossary (data/glossary-nl/) is not there yet.
   const content = await renderPage(page, { terms: local.lang === "en", lang, dutch: local.lang === "nl" });
   const headings = extractHeadings(page.body);
-  const symbols = symbolsOnPage(page, (id) => symbolHref(id, page.yearNumber));
+  const symbols = symbolsOnPage(page, (id) => href(symbolHref(id, page.yearNumber)));
   // Glossary words with a meaning here (docs/GLOSSARY-PLAN.md): marked in the prose by lib/rehype-terms.ts.
   const terms = local.lang === "en" ? pageTerms(site, page) : [];
   // Spoken names that differ on this page ("v initial"): read-aloud reads them from data-spoken (lib/read-text.ts).
@@ -229,7 +229,7 @@ What is wrong (and, if you know, what it should be):
           {content}
         </div>
 
-        <PageSymbols symbols={symbols} />
+        <PageSymbols symbols={symbols} indexHref={href("/symbols")} />
         <PageTerms terms={terms} />
         <SymbolPopups symbols={symbols} />
         {terms.length > 0 && <TermPanel terms={panelTerms(terms)} />}

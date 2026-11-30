@@ -9,7 +9,7 @@ import { ReadSymbolsButton } from "@/components/speech/ReadButtons";
  * Its own speaker button reads each row as "name. meaning. Unit: …" (lib/read-text.ts reads .ps-row as one block);
  * the glyph and the "Say it" line are skipped there, since read-aloud already says the name.
  */
-export function PageSymbols({ symbols }: { symbols: PageSymbol[] }) {
+export function PageSymbols({ symbols, indexHref = "/symbols" }: { symbols: PageSymbol[]; indexHref?: string }) {
   if (!symbols.length) return null;
   return (
     <section className="page-symbols" aria-labelledby="page-symbols-title" data-noread>
@@ -43,7 +43,7 @@ export function PageSymbols({ symbols }: { symbols: PageSymbol[] }) {
           ))}
         </dl>
         <p className="muted" data-noread>
-          Tap or click a symbol in a formula to see the same explanation. All symbols: <a href="/symbols">symbols and notation</a>.
+          Tap or click a symbol in a formula to see the same explanation. All symbols: <a href={indexHref}>symbols and notation</a>.
         </p>
       </details>
     </section>

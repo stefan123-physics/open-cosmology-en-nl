@@ -51,6 +51,11 @@ export default function Privacy() {
           <strong>Light or dark mode</strong>, if you chose one with the theme button.
         </li>
         <li>
+          <strong>Your language</strong> (English or Dutch), if you chose one with the NL / EN button (key{" "}
+          <code>site-language</code>). The address of the page already says which language you read; this only remembers your
+          choice.
+        </li>
+        <li>
           <strong>Offline copies</strong>: courses you saved for offline use, and copies of the last 60 pages you opened (they
           were downloaded anyway, and let you reread them without a connection). A small background script (a service worker)
           serves these when you are offline and keeps saved copies up to date.

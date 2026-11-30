@@ -59,7 +59,7 @@ How `/nl` is made (a copy of the `app/` tree, a shared language segment such as 
 **Rejected: middleware or a rewrite that reads a cookie or header.** Reading either one makes every page dynamic, which undoes static generation and the deployment-size plan.
 
 ### 3.2 The language button
-- A button "NL / EN" in the header link row, the phone menu and the slim bar. It goes to the same page in the other language.
+- A button "NL / EN" with the tools at the top right (Reading, Search; as built, because the Dutch link row has no room left), in the phone menu and in the slim bar. It goes to the same page in the other language.
 - The choice is remembered in `localStorage` (key `site-language`), which goes on the Privacy page first (AGENTS.md rule).
 - No automatic redirect on the browser's language. The homepage shows a small "Liever in het Nederlands?" bar when the browser's language is Dutch and nothing is chosen yet (D11).
 

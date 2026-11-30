@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { langOfPath, type Lang } from "./lang";
+import { dictionary } from "./dict";
 
 /**
  * The language of the page the reader is on, from its address (docs/DUTCH-PLAN.md §3.1a, point 4): "nl" under /nl,
@@ -10,4 +11,9 @@ import { langOfPath, type Lang } from "./lang";
  */
 export function useLang(): Lang {
   return langOfPath(usePathname() ?? "/");
+}
+
+/** The interface texts of the page's language: `const t = useT(); t["nav.home"]`. */
+export function useT() {
+  return dictionary(useLang());
 }
