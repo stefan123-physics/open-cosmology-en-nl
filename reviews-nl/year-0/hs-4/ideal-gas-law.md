@@ -17,3 +17,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 11 | Plot label "T van de schuif" vs text "de schuifregelaar"; and "tussen hen" (quiz 4 explanation, flashcard 6, bullet "Bij lage temperatuur") | minor | Two words for the slider on one page; "hen" for molecules is unidiomatic. | "T van de schuifregelaar" (if the label fits); "de aantrekkende krachten ertussen" / "tussen de moleculen" |
 
 A good translation with the standard Dutch gas-law terms. The one error is the century: "de jaren 1800" must be "de 19e eeuw". The "algemene gasvergelijking" sentence next to "de algemene gaswet" is the most likely source of confusion for a Dutch pupil and should be reworded as suggested.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error ("het begin van de 19e eeuw"; Archimedes in the passive). Siyavula's *general gas equation* keeps its English name only. In ideal-gas-law a short clause names the wet van Boyle and the wet van Charles in the text, since the English names them only in headings (a small addition for the owner). Parity note: "the early 1800s" / "de 19e eeuw" is the one accepted number difference. Status set to reviewed.

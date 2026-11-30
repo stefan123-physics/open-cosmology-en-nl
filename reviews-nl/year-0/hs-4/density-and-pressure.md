@@ -19,3 +19,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 13 | leadsTo, "met een paar grootheden op grote schaal" | minor | "large-scale variables" are macroscopic quantities; "grootheden op grote schaal" is a calque. | "met een paar macroscopische grootheden, zoals druk, volume en temperatuur" |
 
 The translation is faithful and clear, with consistent terms (dichtheid, druk, pascal, opwaartse kracht, wet van Archimedes) and correct use of decision 24. The one error is the ambiguous relative clause in Archimedes' principle, which a pupil would naturally read the wrong way round; the rest is polish.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error ("het begin van de 19e eeuw"; Archimedes in the passive). Siyavula's *general gas equation* keeps its English name only. In ideal-gas-law a short clause names the wet van Boyle and the wet van Charles in the text, since the English names them only in headings (a small addition for the owner). Parity note: "the early 1800s" / "de 19e eeuw" is the one accepted number difference. Status set to reviewed.

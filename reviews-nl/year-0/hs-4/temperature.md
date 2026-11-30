@@ -14,3 +14,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 8 | Wat temperatuur meet, "(Siyavula Grade 10, 3.1, dat dit inkort tot de stuifmeelkorrels zelf ...)" | minor | "dat" after a source reference reads awkwardly; a new clause is clearer. | "(Siyavula Grade 10, 3.1; die bron vereenvoudigt dit tot de stuifmeelkorrels zelf; hele korrels zijn te groot ...)" |
 
 A careful translation: the physics wording is right throughout (temperature as a measure of average kinetic energy, the direction of energy flow set by temperature alone, ratios only in kelvin), and the thermal terms are the standard Dutch ones. Only small idiom points remain; no meaning or physics errors.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error ("het begin van de 19e eeuw"; Archimedes in the passive). Siyavula's *general gas equation* keeps its English name only. In ideal-gas-law a short clause names the wet van Boyle and the wet van Charles in the text, since the English names them only in headings (a small addition for the owner). Parity note: "the early 1800s" / "de 19e eeuw" is the one accepted number difference. Status set to reviewed.
