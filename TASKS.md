@@ -218,8 +218,8 @@ Branches: Account A `nl/a`, Account B `nl/b`; only A merges into `main`. Ownersh
 
 Phase 1a (foundation):
 - [x] Speech interface (§3.7) confirmed with four additions, pushed to `main` 3bb92df, so B can write speech code.
-- [~] Route design written in §3.1a.
-- [ ] D15: one full `npm run build` measured (peak memory, time; dev server and browser closed), result in §7.1.
+- [x] Route design written in §3.1a (one root layout, thin `app/nl/` routes, `useLang()` from the address).
+- [~] D15: one full `npm run build` measured (peak memory, time; dev server and browser closed), result in §7.1.
 - [ ] D8 test (§3.10): one Dutch lesson built on first visit on a Vercel preview; function size, first-render time, ISR limits. **Waiting on:** the owner creating the new Vercel project from this repository (EN-NL-SETUP.md "Vercel").
 - [ ] `lib/content.ts`: language in `pageHref`, `courseHref`, `yearHref`; Dutch file loader for `content-nl/` with English fallback; `translatedFrom` hash and the "English changed" warning.
 - [ ] `/nl` routes (per §3.1a), `<html lang>`, fallback bar "Deze les is nog niet vertaald", noindex on fallback pages, `hreflang` and sitemap for translated pages.
