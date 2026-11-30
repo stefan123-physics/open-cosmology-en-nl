@@ -17,3 +17,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 11 | Towards cosmology, "dat er geen zwaartekracht tussen hen was" | minor | "hen" is for people; for galaxies Dutch uses "ertussen". | "dat er geen zwaartekracht tussen de sterrenstelsels werkte" |
 
 Overall: the meaning is complete and correct throughout: the first law, "traagheid", "traagheidsprincipe", "trage massa", "inertiaalstelsel", "evenwicht" and "resulterende kracht" are all used as the term list asks, and the speed/velocity contrast ("dezelfde baansnelheid en dezelfde richting") is handled well. Newton's old English quotation is kept with the page's own explanation, as the Block 2 choice allows. Only minor phrasing and one missing bracket remain.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed. The errors ("gewicht" for the Earth's pull) are fixed by TERMEN.md decision 24: "de zwaartekracht" for W = mg; "het gewicht" kept only where the English means what a scale reads or in the Callout "Massa is geen gewicht". Status set to reviewed.

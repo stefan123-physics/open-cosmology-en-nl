@@ -19,3 +19,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 13 | Towards cosmology, "hoe snel de uitdijing afremt" | minor | "afremmen" needs an object in standard Dutch. | "hoe snel de uitdijing vertraagt" |
 
 Overall: complete and correct in meaning: "resulterende kracht", "recht/omgekeerd evenredig", "bewegingsvergelijking", "spankracht" and "valversnelling aan het oppervlak" are well chosen, and the vector form of the law and its component form are rendered precisely. The weight/zwaartekracht question from lesson 2.1 matters most here, because the page states that weight is the only force in free fall; the rest is the "mastervak" choice and minor phrasing.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed. The errors ("gewicht" for the Earth's pull) are fixed by TERMEN.md decision 24: "de zwaartekracht" for W = mg; "het gewicht" kept only where the English means what a scale reads or in the Callout "Massa is geen gewicht". Status set to reviewed.

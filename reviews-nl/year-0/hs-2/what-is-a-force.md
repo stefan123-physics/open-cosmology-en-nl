@@ -20,3 +20,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 14 | Summary, "elke kracht erop als een pijl met een naam die bij de stip begint" | minor | The relative clause attaches to "naam" (a name that starts at the dot). | "elke kracht erop als een pijl die bij de stip begint en een naam heeft" |
 
 Overall: a careful and complete translation: every sentence is there, the quiz choices keep their meaning, and "resulterende kracht", "normaalkracht", "spankracht", "wrijvingskracht", "krachten (niet) in evenwicht" and the Block 2 choices (veerunster, krachtmeter, uitgeoefende kracht, kracht op afstand) are used consistently, with the vector nature of force rendered correctly ("een kracht ... haar grootte ... nooit negatief"). The one real problem is "gewicht" for the pull of the Earth, which follows the term list but conflicts with Dutch school usage; the rest is minor phrasing.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed. The errors ("gewicht" for the Earth's pull) are fixed by TERMEN.md decision 24: "de zwaartekracht" for W = mg; "het gewicht" kept only where the English means what a scale reads or in the Callout "Massa is geen gewicht". Status set to reviewed.
