@@ -15,3 +15,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 9 | With air resistance, "dus ze verricht op beide delen negatieve arbeid" | minor | "delen" for "legs" is vague. | "dus ze verricht zowel heen als terug negatieve arbeid" |
 
 Overall: the translation is complete and accurate, with the derivation, signs, quiz explanations and the frame-of-reference passage all correct. One real physics slip: three times "de snelheid" is said to stay unchanged under zero net work, which under decision 8 contradicts the circular-motion example in the same bullet; the rest are small style and bracket points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (zero net work keeps "de baansnelheid" unchanged); everyday "werk", brackets that repeated a word dropped, "de wrijvingsarbeid" removed where the English does not name it. Status set to reviewed.

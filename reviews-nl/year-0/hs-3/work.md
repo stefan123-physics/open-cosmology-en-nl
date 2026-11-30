@@ -14,3 +14,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 8 | Stretching a spring, "Een veer is de belangrijkste kracht ..." | minor | First use of "veer" (spring) on the page without the English in brackets. | "Een veer (spring) is ..." |
 
 Overall: a faithful and physically correct translation; every sentence is there, signs and the decision-24/25 terms are used correctly, and the "zero work" passage keeps the speed/velocity distinction (baansnelheid constant, richting van de snelheid verandert). The findings are all small style and bracket points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (zero net work keeps "de baansnelheid" unchanged); everyday "werk", brackets that repeated a word dropped, "de wrijvingsarbeid" removed where the English does not name it. Status set to reviewed.

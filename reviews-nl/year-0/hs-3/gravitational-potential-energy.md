@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | A first look, formula label "Veerenergie van een veer" | minor | Tautological. | "Veerenergie" |
 
 Overall: a complete, accurate translation; every sentence and quiz option keeps its meaning, the signs and the zero-level discussion are right, and decisions 24 and 25 are applied consistently (zwaarte-energie for mgh, gravitatie-energie for −GMm/r and in the cosmology callout). No errors; the minor points are about smoother Dutch and one missing bracket.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (zero net work keeps "de baansnelheid" unchanged); everyday "werk", brackets that repeated a word dropped, "de wrijvingsarbeid" removed where the English does not name it. Status set to reviewed.
