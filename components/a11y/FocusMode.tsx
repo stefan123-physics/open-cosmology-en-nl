@@ -1,4 +1,6 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { loadOptions, saveOptions, applyOptions, singleKeysOn } from "@/lib/reading-options";
@@ -19,13 +21,14 @@ export function focusKind(): FocusKind {
   return "calm";
 }
 
-function collectUnits(kind: FocusKind): Unit[] {
+/** `intro` and `section`: names for parts that have no heading, in the page's language. */
+function collectUnits(kind: FocusKind, intro = "Introduction", section = "Section"): Unit[] {
   if (kind === "lesson") {
     const article = document.querySelector("article.topic");
     if (!article) return [];
     return [...article.querySelectorAll<HTMLElement>(LESSON_UNITS)].map((el) => {
       const h = el.querySelector("h2");
-      return { els: [el], label: (el.dataset.label || h?.textContent || "Introduction").replace(/#$/, "").trim() };
+      return { els: [el], label: (el.dataset.label || h?.textContent || intro).replace(/#$/, "").trim() };
     });
   }
   if (kind === "reading") {
@@ -38,11 +41,11 @@ function collectUnits(kind: FocusKind): Unit[] {
     for (const el of [...prose.children] as HTMLElement[]) {
       if (el.tagName === "H1") continue;
       if (el.tagName === "H2") {
-        current = { els: [el], label: el.textContent?.replace(/#$/, "").trim() || "Section" };
+        current = { els: [el], label: el.textContent?.replace(/#$/, "").trim() || section };
         units.push(current);
       } else if (current) current.els.push(el);
       else {
-        if (!units.length || units[0].label !== "Introduction") units.unshift({ els: [], label: "Introduction" });
+        if (!units.length || units[0].label !== intro) units.unshift({ els: [], label: intro });
         units[0].els.push(el);
       }
     }
@@ -63,6 +66,7 @@ const contains = (u: Unit, node: Node) => u.els.some((e) => e === node || e.cont
  * to the next section, and printing (everything is printed) all show the right part.
  */
 export function FocusMode() {
+  const t = useT();
   const pathname = usePathname();
   const [on, setOn] = useState(false);
   const [kind, setKind] = useState<FocusKind>("calm");
@@ -97,7 +101,7 @@ export function FocusMode() {
     // After the new page has rendered (setTimeout, not requestAnimationFrame, which pauses in background tabs).
     const frame = window.setTimeout(() => {
       const k = focusKind();
-      list = collectUnits(k);
+      list = collectUnits(k, t["focus.intro"], t["tts.section"]);
       setKind(k);
       setUnits(list);
       html.dataset.focusActive = "true";
@@ -119,7 +123,7 @@ export function FocusMode() {
     const i = Math.min(index, units.length - 1);
     units.forEach((u, j) => u.els.forEach((e) => (j === i ? e.removeAttribute("hidden") : e.setAttribute("hidden", "until-found"))));
     document.documentElement.dataset.focusLast = i === units.length - 1 ? "true" : "false";
-    setAnnounce(`Part ${i + 1} of ${units.length}: ${units[i].label}`);
+    setAnnounce(fill(t["focus.part"], { n: i + 1, total: units.length, label: units[i].label }));
     if (moveFocus.current) {
       moveFocus.current = false;
       const first = units[i].els[0];
@@ -221,37 +225,37 @@ export function FocusMode() {
   const paged = units.length > 0;
   const i = Math.min(index, Math.max(0, units.length - 1));
   return (
-    <nav className="focus-bar" aria-label="Focus mode" data-noread data-kind={kind}>
+    <nav className="focus-bar" aria-label={t["focus.bar"]} data-noread data-kind={kind}>
       {paged ? (
         <>
           <button type="button" className="secondary" onClick={() => go(i - 1)} disabled={i === 0}>
-            <span aria-hidden="true">←</span> Previous
+            <span aria-hidden="true">←</span> {t["focus.prev"]}
           </button>
           <label className="focus-pick">
-            <span className="sr-only">Part of the page</span>
+            <span className="sr-only">{t["focus.pick"]}</span>
             <select value={i} onChange={(e) => go(Number(e.target.value))}>
               {units.map((u, j) => (
                 <option key={j} value={j}>
-                  {j + 1} of {units.length}: {u.label}
+                  {fill(t["focus.option"], { n: j + 1, total: units.length, label: u.label })}
                 </option>
               ))}
             </select>
           </label>
           <button type="button" className="secondary" onClick={() => go(i + 1)} disabled={i === units.length - 1}>
-            Next <span aria-hidden="true">→</span>
+            {t["focus.next"]} <span aria-hidden="true">→</span>
           </button>
         </>
       ) : (
-        <span className="focus-label">Focus mode: menus hidden</span>
+        <span className="focus-label">{t["focus.menusHidden"]}</span>
       )}
       <button type="button" className="secondary focus-leave" onClick={leave}>
-        Exit focus
+        {t["focus.off"]}
       </button>
       <span className="sr-only" role="status" aria-live="polite">
         {announce}
       </span>
       {paged && !findWorks && (
-        <span className="focus-find-note">Find in page searches only this part here; exit focus mode to search the whole page.</span>
+        <span className="focus-find-note">{t["focus.find"]}</span>
       )}
     </nav>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/use-lang";
 import { useEffect, useRef, useState } from "react";
 import type { PageSymbol } from "@/lib/symbols";
 
@@ -17,6 +18,7 @@ const SKIP = "button, label, a, summary, .flashcard, [data-nosym]";
 type Open = { sym: PageSymbol; top: number; left: number; width: number };
 
 export function SymbolPopups({ symbols }: { symbols: PageSymbol[] }) {
+  const t = useT();
   const [open, setOpen] = useState<Open | null>(null);
   const popRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<Element | null>(null);
@@ -145,9 +147,9 @@ export function SymbolPopups({ symbols }: { symbols: PageSymbol[] }) {
         {sym.sounds && <> (sounds like “{sym.sounds}”)</>}
       </p>
       <p className="sym-pop-links">
-        <a href={sym.href}>All meanings in the symbols list</a>
+        <a href={sym.href}>{t["popup.all"]}</a>
         <button type="button" className="linklike" onClick={() => setOpen(null)}>
-          Close
+          {t["ro.close"]}
         </button>
       </p>
     </div>

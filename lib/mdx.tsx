@@ -123,7 +123,7 @@ export async function renderPage(page: Page, { terms = true, lang = "en", dutch 
       [rehypeKatex, { throwOnError: false, output: "htmlAndMathml" }],
       ...(dutch ? [rehypeRestoreTex] : []),
       rehypeNoTranslate,
-      rehypeSections,
+      [rehypeSections, { introLabel: dutch ? "Inleiding" : "Introduction" }],
       [rehypeTerms, { entries, rank: (e: (typeof entries)[number]) => termRank(site, e) }],
     ],
     development: false,

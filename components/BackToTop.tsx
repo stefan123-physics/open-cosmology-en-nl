@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
 import { useEffect, useState } from "react";
 
 /**
@@ -10,6 +11,7 @@ import { useEffect, useState } from "react";
  * from the top instead of from the bottom of the page.
  */
 export function BackToTop() {
+  const t = useT();
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -51,8 +53,8 @@ export function BackToTop() {
       data-shown={shown ? "" : undefined}
       data-noread
       inert={!shown}
-      aria-label="Back to top"
-      title="Back to top"
+      aria-label={t["top.back"]}
+      title={t["top.back"]}
       onClick={toTop}
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

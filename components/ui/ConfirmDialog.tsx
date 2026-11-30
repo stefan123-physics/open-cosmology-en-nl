@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
@@ -53,7 +54,9 @@ export function useConfirm(): [(options: ConfirmOptions) => Promise<boolean>, Re
   return [ask, open ? <Dialog {...open} onClose={close} /> : null];
 }
 
-function Dialog({ title, message, confirmLabel, cancelLabel = "Cancel", destructive, onClose }: Open & { onClose: (ok: boolean) => void }) {
+function Dialog({ title, message, confirmLabel, cancelLabel: givenCancel, destructive, onClose }: Open & { onClose: (ok: boolean) => void }) {
+  const t = useT();
+  const cancelLabel = givenCancel ?? t["dialog.cancel"];
   const ref = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
