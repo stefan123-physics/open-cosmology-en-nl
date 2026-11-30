@@ -1,4 +1,14 @@
-import { pageCapitals, spellLetters, texToSpeech } from "./speech";
+import { pageCapitals, spellLetters, speechWords, texToSpeech, type SpeechLang } from "./speech";
+import { dutchName } from "./speech-nl";
+
+/**
+ * The language read-aloud speaks on this page: Dutch when the page is in Dutch, either a Dutch page of the site or a
+ * page the browser translated (Google Translate and the browsers' own translators set <html lang="nl">), else English
+ * (docs/DUTCH-PLAN.md §2, Phase 0). Asked at the moment of reading, so a translation made after loading counts.
+ */
+export function pageSpeechLang(): SpeechLang {
+  return typeof document !== "undefined" && /^nl\b/i.test(document.documentElement.lang) ? "nl" : "en";
+}
 
 /** One piece of speech, tied to the element on screen it comes from (for highlighting). */
 export type Chunk = { el: HTMLElement; text: string };
@@ -9,25 +19,34 @@ const SKIP = "[data-noread],script,style,button,iframe,svg,select,input,.js-plot
 /** Text of one element: maths read from its TeX source, controls and citations removed. */
 export function speakableText(el: Element): string {
   const clone = el.cloneNode(true) as HTMLElement;
+  const lang = pageSpeechLang();
   const capitals = documentCapitals();
-  const spoken = documentSpoken();
+  const spoken = documentSpoken(lang);
   clone.querySelectorAll(".katex").forEach((k) => {
     const tex = k.querySelector('annotation[encoding="application/x-tex"]')?.textContent ?? "";
     // engine: spell symbol letters an engine would read as units after a number ("m sub 1 em sub 2")
-    k.replaceWith(document.createTextNode(" " + texToSpeech(tex, { capitals, engine: true, spoken }) + " "));
+    k.replaceWith(document.createTextNode(" " + texToSpeech(tex, { capitals, engine: true, spoken, lang }) + " "));
   });
   clone.querySelectorAll(SKIP).forEach((n) => n.remove());
   // Maths already in words ("In words" lines, "Say it" names): their lone letters are symbols, spelled as the engine
   // text spells them ("a dot" is "eigh dot", not the article).
   const mathsWords = [...clone.querySelectorAll<HTMLElement>("[data-maths-words]")];
   if (clone.matches("[data-maths-words]")) mathsWords.push(clone);
-  mathsWords.forEach((w) => (w.textContent = spellLetters(w.textContent ?? "")));
+  // In Dutch, a line that has its TeX is read from it in Dutch: its text is English, or a browser's translation of it.
+  mathsWords.forEach(
+    (w) =>
+      (w.textContent =
+        lang === "nl" && w.dataset.tex
+          ? texToSpeech(w.dataset.tex, { capitals, engine: true, spoken, lang })
+          : spellLetters(w.textContent ?? "", lang))
+  );
   // A formula's name ends before the formula, with a pause (a selection can hold both).
   clone.querySelectorAll(".formula-label").forEach((l) => l.append(". "));
+  const words = speechWords(lang).w;
   return (clone.textContent ?? "")
-    .replace(SUPERSCRIPTS, superscriptWords) // typed powers in text: m/s², 10⁻¹⁸, 10ⁿ
-    .replace(/(\d)\s*[–—]\s*(?=\d)/g, "$1 to ") // ranges in text: 3–5 Mpc is "3 to 5 Mpc"
-    .replace(/(^|[\s(])−\s*(?=\d)/g, "$1minus ") // a typeset minus sign before a number
+    .replace(SUPERSCRIPTS, (run) => superscriptWords(run, lang)) // typed powers in text: m/s², 10⁻¹⁸, 10ⁿ
+    .replace(/(\d)\s*[–—]\s*(?=\d)/g, `$1 ${words.to} `) // ranges in text: 3–5 Mpc is "3 to 5 Mpc"
+    .replace(/(^|[\s(])−\s*(?=\d)/g, `$1${words.minus} `) // a typeset minus sign before a number
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -41,9 +60,15 @@ const SUPERSCRIPT_CHARS: Record<string, string> = {
   "⁺": " plus ", "⁻": " minus ", "⁼": " equals ", "⁽": " ( ", "⁾": " ) ", "ⁿ": "n", "ⁱ": "i",
 };
 const SUPERSCRIPTS = new RegExp(`[${Object.keys(SUPERSCRIPT_CHARS).join("")}]+`, "g");
-function superscriptWords(run: string): string {
-  const power = [...run].map((c) => SUPERSCRIPT_CHARS[c]).join("").replace(/\s+/g, " ").trim();
-  return power === "2" ? " squared " : power === "3" ? " cubed " : ` to the power ${power} `;
+function superscriptWords(run: string, lang: SpeechLang = "en"): string {
+  const w = speechWords(lang).w;
+  const power = [...run]
+    .map((c) => SUPERSCRIPT_CHARS[c])
+    .join("")
+    .replace(/ (plus|minus|equals) /g, (_, op: "plus" | "minus" | "equals") => ` ${w[op]} `)
+    .replace(/\s+/g, " ")
+    .trim();
+  return power === "2" ? ` ${w.squared} ` : power === "3" ? ` ${w.cubed} ` : ` ${w.toPower} ${power} `;
 }
 
 /**
@@ -64,16 +89,21 @@ function documentCapitals(): string[] {
  * Spoken names that differ on this page ("v_i" -> "v initial", lib/symbols.ts pageSpoken), which the lesson page puts
  * on its read root as data-spoken. Pages without any have none, and the registry's general names apply.
  */
-let spokenCache: { path: string; spoken: Record<string, string> } | null = null;
-function documentSpoken(): Record<string, string> {
+let spokenCache: { path: string; lang: SpeechLang; spoken: Record<string, string> } | null = null;
+function documentSpoken(lang: SpeechLang = pageSpeechLang()): Record<string, string> {
   const path = location.pathname;
-  if (spokenCache?.path === path) return spokenCache.spoken;
+  if (spokenCache?.path === path && spokenCache.lang === lang) return spokenCache.spoken;
   let spoken: Record<string, string> = {};
   try {
-    const raw = document.querySelector<HTMLElement>("[data-read-root]")?.dataset.spoken;
+    const root = document.querySelector<HTMLElement>("[data-read-root]");
+    const raw = root?.dataset.spoken;
     if (raw) spoken = JSON.parse(raw);
+    // A page the browser translated still carries the English names: put them into Dutch. A Dutch page of the site
+    // marks its content lang="nl" itself (DUTCH-PLAN.md §3.1a) and already has Dutch names.
+    if (lang === "nl" && !root?.closest("[lang]:not(html)")?.getAttribute("lang")?.startsWith("nl"))
+      spoken = Object.fromEntries(Object.entries(spoken).map(([k, v]) => [k, dutchName(v)]));
   } catch {}
-  spokenCache = { path, spoken };
+  spokenCache = { path, lang, spoken };
   return spoken;
 }
 
@@ -153,8 +183,11 @@ export function selectionChunks(): Chunk[] | null {
     const selected = sel.toString().replace(/\s+/g, " ").trim();
     const whole = (words.textContent ?? "").replace(/\s+/g, " ").trim();
     const tex = words.dataset.tex;
+    const lang = pageSpeechLang();
     const text =
-      tex && selected === whole ? texToSpeech(tex, { capitals: documentCapitals(), engine: true, spoken: documentSpoken() }) : spellLetters(selected);
+      tex && selected === whole
+        ? texToSpeech(tex, { capitals: documentCapitals(), engine: true, spoken: documentSpoken(lang), lang })
+        : spellLetters(selected, lang);
     if (text.length < 2) return null;
     return splitSentences(text).map((t) => ({ el: words, text: t }));
   }

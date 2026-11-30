@@ -14,7 +14,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
-- **Account B:** **WORKING** (2026-11-30, branch `nl/b`): style guide `docs/nl/STIJL.md` and term list draft `docs/nl/TERMEN.md` pushed. Next: Phase 0 (Dutch read-aloud), now that A has confirmed the speech interface (3bb92df). **Waiting on:** nothing for Phase 0; the owner's open decisions in TERMEN.md and STIJL.md for the translations.
+- **Account B:** **WORKING** (2026-11-30, branch `nl/b`): Phase 0 speech code pushed (English output unchanged for all 89,978 formulas); style guide and term list draft pushed. **Waiting on:** A for the Phase 0 change request (player follows the page language, `translate="no"`, In words); the owner for the open decisions in TERMEN.md and STIJL.md.
 - **Account A:** **WORKING** (2026-11-30, branch `nl/a`) on Dutch Phase 1a: speech interface confirmed (§3.7, on `main` 3bb92df: B may start speech code); route design written (§3.1a); D15 measured (4 workers locally); now the foundation and the D8 test. **Waiting on:** nothing.
 
 ## Rules
@@ -236,7 +236,7 @@ Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, 
 ### Account B (`nl/b`)
 - [x] Phase 1b: style guide `docs/nl/STIJL.md` (open questions for the owner at its end)
 - [x] Phase 1b: term list `docs/nl/TERMEN.md` drafted: all 2,349 glossary entries, 360 marked "?", 23 open decisions for the owner (draft until the owner has checked it)
-- [ ] Phase 0: Dutch voice when the page turns Dutch, Dutch formula speech (`lib/speech-nl.ts`), `translate="no"` on maths and symbols. Unblocked: A confirmed the speech interface (3bb92df)
+- [x] Phase 0, B's part: `lang` in `lib/speech.ts` (English unchanged: 0 of 89,978 formulas differ), Dutch words `lib/speech-nl.ts`, `lib/read-text.ts` `pageSpeechLang()`, `lib/voices.ts` Dutch voices. A's part (player follows the page language, `translate="no"`, In words): Change requests
 - [ ] Phase 1b: read-aloud wired to the page language, Dutch spoken names
 - [ ] Glossary `data/glossary-nl/` (after A's loader and the term list are in)
 - [ ] Interface texts `lib/i18n/nl.ts` (after A has made the dictionary)
@@ -275,6 +275,12 @@ Only the owner edits these. The other account asks under "Change requests".
 Add a line, never edit or delete someone else's. The owner marks it `[x]` when done (with the commit), or explains why not.
 
 Format: `- [ ] (from B to A, 2026-11-26) file: what is needed and why`
+
+- [ ] (from B to A, 2026-11-30, Dutch Phase 0; B's speech code is on `nl/b`) **Three small changes in A's files so read-aloud follows a Dutch page.** B's part is done: `texToSpeech` and friends take `lang` (§3.7), Dutch words in `lib/speech-nl.ts`, and `lib/read-text.ts` asks `pageSpeechLang()` (exported there: `"nl"` when `<html lang>` starts with `nl`, which browser translators set and A's `/nl` head script will set) at the moment of reading, so formulas, "In words" lines (read from `data-tex`) and typed superscripts are spoken in Dutch. `lib/voices.ts` prefers `nl-NL` and ignores a saved English voice on a Dutch page. English output is unchanged for all 89,978 formulas (before/after snapshot). What is left is A's:
+  1. `components/speech/SpeechProvider.tsx` line 78 reads `document.documentElement.lang` once per render, so after a browser translation the utterance `lang` and the voice stay English. Please make it follow changes (a `MutationObserver` on `<html>`'s `lang` attribute into state, or read `pageSpeechLang()` from `lib/read-text.ts` when an utterance is built), and pass the same value to `chooseVoice` and `VoicePanel`. Checked in the browser on `/courses/8-286/horizon-distance`: with `lang="nl"` the formulas are Dutch but `u.lang` stays `en`.
+  2. `translate="no"` on rendered maths (`.katex`, KaTeX's MathML included), formula labels' TeX, the symbol popups' TeX and the "Symbols on this page" symbols (`lib/mdx.tsx`, `components/Formula.tsx`, `lib/symbols.ts` popups), so a browser translator does not change them. Prose, captions and labels stay translatable.
+  3. The "In words" line of `<Formula>` is server text in English. On a Dutch page (`useLang()` or the page language) it could show `texToSpeech(tex, { lang: "nl", capitals, spoken })`; until then it should get `translate="no"` too, or a translator turns it into mixed Dutch. Read-aloud already reads it from `data-tex`, so this is only what is seen.
+  Also for the Accessibility page (A's): a line that read-aloud follows a translated page and needs a Dutch voice on the device (DUTCH-PLAN.md §3.7).
 
 - [x] (from B to A, 2026-11-26) `.githooks/pre-commit`: it is tracked as mode 100644, so on Linux and macOS a fresh checkout or worktree does not run it and commits there skip the checks without a warning. Please run `git update-index --chmod=+x .githooks/pre-commit` and commit. Until then Account B does `chmod +x` in each worktree. Done by A (3ece345, mode 100755), on `main` since the merge; `chmod +x` is no longer needed.
 
