@@ -13,3 +13,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 7 | When mechanical energy is conserved, "een loodrechte val over dezelfde hoogte" | minor | "sheer drop": "loodrecht" here can be read as "perpendicular (to something)"; "verticaal" is clearer. | "een verticale val over dezelfde hoogte" |
 
 Overall: a faithful and readable translation. Every sentence has its counterpart, the physics (signs of work, where friction's energy goes, the spring example with h = −x) is right, and the terms follow decisions 6, 8, 24 and 25. The findings are small style points; the flagged "gravitatie-energie" is in fact correct.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found); "per seconde" / "per tijdseenheid" for the rate of doing work; brackets placed where the English uses the word; repeated brackets dropped. Status set to reviewed.

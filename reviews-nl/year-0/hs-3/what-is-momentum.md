@@ -15,3 +15,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 9 | Airbag worked example, Check, "geconcentreerd op een kleine oppervlakte" | minor | A small patch of the body is a surface: "het oppervlak" (STIJL §5a). | "geconcentreerd op een klein oppervlak" |
 
 Overall: a careful, faithful translation. The momentum/impulse terms of decision 6 and all signs are right, and every sentence, quiz choice and explanation matches the English. Only small style points remain.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found); "per seconde" / "per tijdseenheid" for the rate of doing work; brackets placed where the English uses the word; repeated brackets dropped. Status set to reviewed.

@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Callout, "Als sterrenkundigen de lichtkracht van een ster kennen, vertelt meten hoe helder ze eruitziet hun dus haar afstand." | minor | Hard to parse (infinitive subject, "hun" and "haar" in a row). | "Kennen sterrenkundigen de lichtkracht van een ster, dan volgt uit de gemeten helderheid dus haar afstand." |
 
 Overall: accurate and complete; no meaning, physics or number errors. Rendement, vermogen, kilowattuur and the sign of power are all handled correctly. The main point for the owner is how to render "rate" (finding 1), which matters for this page because "snelheid" also stands for v.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found); "per seconde" / "per tijdseenheid" for the rate of doing work; brackets placed where the English uses the word; repeated brackets dropped. Status set to reviewed.
