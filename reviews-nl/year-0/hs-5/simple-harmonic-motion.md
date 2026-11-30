@@ -14,3 +14,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 8 | Quiz 3, choices "Twee keer de massa", "Twee keer de veerconstante", "Vier keer de veerconstante", "De helft van de amplitude" | minor | Calques of "Twice the mass" etc. | "Een twee keer zo grote massa", "Een twee keer zo grote veerconstante", "Een vier keer zo grote veerconstante", "Een half zo grote amplitude" |
 
 Overall: a faithful and accurate translation with no meaning or physics errors; the oscillation terms follow the term list exactly, the English brackets are present at first use, and decision 8 is applied correctly. The findings are all small wording points, the most visible being the intransitive "uitwijken" in finding 1.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus the orchestrator's choices (slingering/trilling, de component, de uitwijking). Status set to reviewed.

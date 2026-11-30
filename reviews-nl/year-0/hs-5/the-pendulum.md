@@ -21,3 +21,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 15 | Uitgewerkt voorbeeld "Een klokslinger", "Kwadrateer … tot $T^2 = …$" | minor | Calque of "square … to get". | "Kwadrateer $T = 2\pi\sqrt{\ell/g}$: dat geeft $T^2 = 4\pi^2\ell/g$, dus …" |
 
 Overall: the translation is complete and the physics is right throughout; decisions 24 and 25 are applied correctly and the oscillation terms match the term list. The findings are wording points, the most relevant being "uitslag" used for a single swing (finding 2) and the "schommel" in the callout (finding 1), which both shift the meaning slightly.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus the orchestrator's choices (slingering/trilling, de component, de uitwijking). Status set to reviewed.

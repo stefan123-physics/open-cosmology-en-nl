@@ -14,3 +14,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 8 | Quiz 4 explanation, "dus die blijft hetzelfde" | minor | "gelijk" is the natural word for a quantity. | "dus die blijft gelijk" |
 
 Overall: a clear, accurate translation with no meaning or physics errors; the wave terms (berg/dal, verdichting/verdunning, golflengte, golfsnelheid, trillingstijd, uitwijking) follow the term list and the English brackets are in place. The findings are small idiom points, of which findings 1 and 3 are the most noticeable for a reader.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus the orchestrator's choices (slingering/trilling, de component, de uitwijking). Status set to reviewed.
