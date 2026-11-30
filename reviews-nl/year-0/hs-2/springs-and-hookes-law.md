@@ -19,3 +19,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 13 | Quiz 4 explanation, "Vergeten van $g$ geeft 0,50 cm." | minor | Stiff nominal phrase. | "Als je $g$ vergeet, krijg je 0,50 cm." |
 
 The translation is complete and faithful: every sentence, quiz choice, caption and worked example says what the English says, and DECISION 24 is applied correctly ("de zwaartekracht (weight)" for $mg$, "gewichtjes" only for the objects hung on the spring). The findings are all style and term-bracket points; there are no meaning, physics or number errors.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error ("de jaren 1970"); "(de omlooptijd)" removed as an addition; ": de hellingshoek (slope angle)" kept because the English uses the term later; STIJL.md §5a (bocht maken, drukt tegen, voorgoed) applied. Status set to reviewed.

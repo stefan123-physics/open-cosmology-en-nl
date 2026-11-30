@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Same section, "van **binnen** de draaiende auto uit" | minor | Unusual word order. | "**vanuit** de draaiende auto" (bold on "vanuit", or "van binnenuit, vanuit de draaiende auto") |
 
 The translation is complete and the physics is right: forces, directions, the "taak" wording for the centripetal job, the speed/velocity contrast ("baansnelheid (speed)", "snelheid (velocity)") and DECISION 24 ("de zwaartekracht op haar" for the rider's and child's weight, "het schijnbare gewicht" for the apparent weight) are all handled well. The added "(daarom heet ze ook wel de middelpuntzoekende kracht)" follows the Block 2 choice to explain "middelpuntzoekend" once. Fix the decade (finding 1) and remove the added "(de omlooptijd)" (finding 2); the rest are style points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error ("de jaren 1970"); "(de omlooptijd)" removed as an addition; ": de hellingshoek (slope angle)" kept because the English uses the term later; STIJL.md §5a (bocht maken, drukt tegen, voorgoed) applied. Status set to reviewed.

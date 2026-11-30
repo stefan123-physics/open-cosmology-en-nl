@@ -14,3 +14,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 8 | Worked example "Een blok dat door een vallende massa …", Check, "Een uiterst geval klopt ook" | minor | "uiterst geval" is not idiomatic. | "Een grensgeval klopt ook" |
 
 The translation is faithful and careful: the direction of friction, the signs, "langs de helling omlaag" against vertical height and every quiz choice all keep their English meaning, and DECISION 24 is applied throughout ("de zwaartekracht" for the weight and its components). The translator's ": de hellingshoek" may stay because the English names the slope angle later on the page; it only needs its bracket. The remaining findings are minor style and bracket points.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error ("de jaren 1970"); "(de omlooptijd)" removed as an addition; ": de hellingshoek (slope angle)" kept because the English uses the term later; STIJL.md §5a (bocht maken, drukt tegen, voorgoed) applied. Status set to reviewed.
