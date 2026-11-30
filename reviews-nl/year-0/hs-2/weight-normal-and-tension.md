@@ -22,3 +22,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 Decision 24 check: every "weight" meaning W = mg is "de zwaartekracht", and "het gewicht" appears only in "het schijnbare gewicht", "gewichtloos(heid)", "het gevoel van gewicht" and "minder te wegen". Every such sentence I checked stays physically true in Dutch school physics: the scales "meten niet de zwaartekracht op jou" but the normal force, the quiz choices "meer/minder dan de zwaartekracht op jou" keep the same right answer, and "gewichtloos, niet zonder zwaartekracht" says exactly what the English says.
 
 Overall: a careful, complete translation in good Dutch, with decision 24 applied consistently and correctly. One physics wording error (the pulley "reverses" the string) needs fixing. The rest are idiom and missing English terms in brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (the pulley "verandert" the direction; "Die vergelijking met een parachutist is een beeld"), plus the orchestrator's term choices (glijwrijving, vloeistof of gas, stroperigheid (viscositeit), remvertraging, vrijmaken). Status set to reviewed.

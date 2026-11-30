@@ -25,3 +25,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 Decision 24 check: every "weight" (W = mg) is "de zwaartekracht" ("de weerstandskracht even groot als de zwaartekracht", "twee keer de zwaartekracht op haar", "een duw die kleiner is dan de zwaartekracht op het krat"), all physically true; "het gewicht" does not occur.
 
 Overall: complete and accurate, with friction and drag terms used as the term list says (de statische/dynamische wrijving, de weerstandskracht, de luchtweerstand, de frontale oppervlakte, de eindsnelheid, *slow roll* in italics with a Dutch gloss). One sentence in the callout changes its meaning through the word "vergelijking". The other findings are idiom, "het fluïdum", and missing English terms in brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (the pulley "verandert" the direction; "Die vergelijking met een parachutist is een beeld"), plus the orchestrator's term choices (glijwrijving, vloeistof of gas, stroperigheid (viscositeit), remvertraging, vrijmaken). Status set to reviewed.

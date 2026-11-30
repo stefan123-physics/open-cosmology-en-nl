@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Callout, "dit kleine gewiebel (wobble) van de ster" | minor | "gewiebel" is very informal, and "wobble" is not a subject term that needs brackets. | "door deze kleine schommelbeweging van de ster te meten" |
 
 Overall: a faithful and readable translation; every sentence is present, quiz choices keep their right and wrong answers, and decision 24 is applied correctly (the book's "weight" is "de zwaartekracht", and the lift sentence stays physically true). The findings are all small points of idiom and missing English terms in brackets.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including any error (the pulley "verandert" the direction; "Die vergelijking met een parachutist is een beeld"), plus the orchestrator's term choices (glijwrijving, vloeistof of gas, stroperigheid (viscositeit), remvertraging, vrijmaken). Status set to reviewed.
