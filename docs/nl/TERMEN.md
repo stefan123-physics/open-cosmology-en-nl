@@ -2542,6 +2542,13 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | circle of latitude | de breedtecirkel | | sphere-metrics |
 | branch, principal value (of the inverse sine) | de tak, de hoofdwaarde | | age-closed-universe |
 | dot product | het inproduct | | sphere-metrics |
+| gravitational field | het gravitatieveld | the main list's first form, used in all 8.286 pages (not "zwaartekrachtveld") | robertson-walker-spacetime |
+| proper radius | de eigenstraal | | open-universe-geometry |
+| free-falling observer | de vrij vallende waarnemer | | robertson-walker-spacetime |
+| inertial observer | de inertiaalwaarnemer | | doppler-effect |
+| separation (of events) | de scheiding | | spacetime-interval |
+| primed coordinates | de geaccentueerde coördinaten | | robertson-walker-spacetime |
+| Newtonian | newtoniaans | lower case | |
 
 ## Account B additions
 
