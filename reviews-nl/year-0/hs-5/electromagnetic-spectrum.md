@@ -16,3 +16,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 10 | Flashcard 4 back, "genoeg om te verbranden in de zon" | minor | Reads as "enough to burn in the Sun"; English "enough for sunburn". | "(genoeg voor zonnebrand)" |
 
 No meaning, physics or number errors: the order of the bands, every "miljard" and every rounded value match the English, and the quiz choices stay right or wrong in the same way. The Dutch reads naturally for a VWO pupil; the findings are a handful of calques and one wording ("afbuigt") that would be better as "breekt" in Dutch optics.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "breken" for refraction everywhere and the other orchestrator choices. Status set to reviewed.

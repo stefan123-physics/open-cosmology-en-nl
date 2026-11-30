@@ -17,3 +17,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 11 | Introduction, "Alle drie zijn hetzelfde effect" | minor | Slightly literal; three examples "are" one effect. | "Alle drie zijn voorbeelden van hetzelfde effect:" |
 
 The translation is faithful and physically correct throughout: the steady motion at the driving frequency, the quarter-period lag of the uitwijking behind the force, the effect of damping (lower and wider peak) and every quiz answer keep their meaning, and resonantie, eigenfrequentie, gedwongen trilling and demping are used consistently with their English terms at first use. The findings are small: one term inconsistent with lesson 5.1 (keerpunt), a pronoun gender slip for "de schommel", and a few phrasings to smooth.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "breken" for refraction everywhere and the other orchestrator choices. Status set to reviewed.

@@ -14,3 +14,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 8 | Light rays, "In één uniform materiaal" | minor | TERMEN "uniform" allows "homogeen" for a medium, which is the usual Dutch for a material with the same properties everywhere. Optional. | "In één homogeen materiaal plant licht zich voort langs rechte lijnen" |
 
 No meaning or physics errors: every angle is measured from the normaal, the direction of refraction is right everywhere, terugkaatsing and totale reflectie are never mixed up, and the grenshoek and its conditions are stated exactly as in English. The main point is a term choice: "(af)buigen" for refraction, which Dutch optics would normally write as "breken"; the rest are small style fixes.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), plus "breken" for refraction everywhere and the other orchestrator choices. Status set to reviewed.
