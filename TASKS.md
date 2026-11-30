@@ -235,7 +235,7 @@ Phase 1a (foundation):
 - [x] `data/symbols-nl.json` (the 40 Greek entries and the 50 most used other symbols: names and spoken names, no meanings yet), `lib/symbols-nl.ts` (JSON import, browser-safe: `symbolsNl`, `dutchSymbol`), `lib/symbols-nl-meanings.ts` (server: `meaningKey`, `dutchMeaning`, `checkSymbolsNl` in `content:check`), `pageSpoken(page, lang)`.
 - [x] Dutch search: `public/pagefind-nl` and `/nl/search-index.json`, chosen by the address (tested on the production server: Dutch title found, every result under /nl; English unchanged). Flashcard ids from the English cards: done (667396a).
 - [x] Offline per language: the manifest lists each course's `/nl` addresses (`urlsNl`), "Save this course" on a Dutch course page saves them with `/nl/search-index.json` and the whole `public/pagefind-nl` (tested on the production server: 13 Dutch pages, 3273 index files). Search dialog texts in the dictionaries. Not done: "save everything" in Reading options still saves English only; `/nl/offline`.
-- [ ] Accessibility page: Dutch voices; Privacy page: new key.
+- [x] Accessibility page: Dutch voices line ("In Dutch" under Maths you can hear; true once B's speech code from `nl/b` is merged with `nl/a`, so merge both before this reaches `main`); Privacy page: `site-language` key.
 
 Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, comparing a cheaper translator with an Opus reviewer against Opus for both (§6, D10).
 

@@ -102,6 +102,12 @@ export default function Accessibility() {
           The site checks itself: any part of a formula that read-aloud cannot yet put into words is reported when the site is
           built, so it can be fixed.
         </li>
+        <li>
+          <strong>In Dutch</strong>: on the Dutch pages (the NL button), and on a page your browser has translated, read-aloud
+          follows the page&apos;s language: it picks a Dutch voice and says formulas in Dutch. Your device needs a Dutch voice
+          for this (most phones and computers have one; otherwise add it in the device&apos;s speech settings). Formulas are
+          never changed by a browser translation.
+        </li>
       </ul>
 
       <h2 id="graphs">Graphs</h2>
