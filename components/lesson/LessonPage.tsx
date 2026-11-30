@@ -105,16 +105,17 @@ What is wrong (and, if you know, what it should be):
     return [{ slug: s, href: href(`${pl.course.href}#sec-${String(pl.entry.lecture).replace(".", "-")}`), title: pl.entry.title, sub: `${pl.course.ocwNumber} · ${pl.course.unit} ${label} · coming, not written yet` }];
   });
 
+  const nlTex = { dutch: local.lang === "nl" };
   const quiz = page.quiz.map((q) => ({
-    question: renderInlineTex(q.question),
-    choices: q.choices.map(renderInlineTex),
+    question: renderInlineTex(q.question, nlTex),
+    choices: q.choices.map((c) => renderInlineTex(c, nlTex)),
     answer: q.answer,
-    explanation: q.explanation ? renderInlineTex(q.explanation) : undefined,
+    explanation: q.explanation ? renderInlineTex(q.explanation, nlTex) : undefined,
   }));
-  const cards = pageCards(page);
+  const cards = pageCards(page, local.lang === "nl" ? { english: found.page } : undefined);
 
   // Glossary marks only where the text is English: the Dutch glossary (data/glossary-nl/) is not there yet.
-  const content = await renderPage(page, { terms: local.lang === "en", lang });
+  const content = await renderPage(page, { terms: local.lang === "en", lang, dutch: local.lang === "nl" });
   const headings = extractHeadings(page.body);
   const symbols = symbolsOnPage(page, (id) => symbolHref(id, page.yearNumber));
   // Glossary words with a meaning here (docs/GLOSSARY-PLAN.md): marked in the prose by lib/rehype-terms.ts.

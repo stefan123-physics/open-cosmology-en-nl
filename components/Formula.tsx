@@ -16,12 +16,12 @@ export type FormulaProps = {
 };
 
 /** Display equation rendered with KaTeX at build time, always with a visible source citation. */
-export function Formula({ tex, cite, at, label, labelHtml, children, resolved, capitals, spoken }: FormulaProps & { labelHtml?: string; resolved?: Reference; capitals?: string[]; spoken?: Record<string, string> }) {
+export function Formula({ tex, cite, at, label, labelHtml, children, resolved, capitals, spoken, dutch }: FormulaProps & { labelHtml?: string; resolved?: Reference; capitals?: string[]; spoken?: Record<string, string>; dutch?: boolean }) {
   const where = [resolved?.location, at].filter(Boolean).join(", ");
   return (
     <figure className="formula" data-tex={tex}>
       {label && <div className="formula-label"><MathText text={label} html={labelHtml} /></div>}
-      <div className="formula-body" dangerouslySetInnerHTML={{ __html: renderDisplayTex(tex) }} />
+      <div className="formula-body" dangerouslySetInnerHTML={{ __html: renderDisplayTex(tex, { dutch }) }} />
       {children && <figcaption className="formula-note">{children}</figcaption>}
       {/* The formula in words, from the same converter read-aloud uses (docs/SYMBOLS_PLAN.md, item 8). */}
       <details className="formula-words" data-noread>

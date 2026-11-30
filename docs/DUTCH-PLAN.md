@@ -108,6 +108,7 @@ With this check, a translator can change words but cannot change physics. It als
 - In prose, thousands get a thin space (10 000), as in SI style, never a point, to avoid confusion with the decimal comma.
 - Dutch read-aloud says the decimal comma as "komma" ("drie komma één vier").
 - Answer boxes already accept a comma as the decimal mark (`lib/answers.ts`), so problem sets need no change there.
+- **As built (Account A, 2026-11-30):** `dutchNumbers()` in `lib/tex.ts` changes only what is drawn (KaTeX's HTML and MathML, so screen readers hear the Dutch number too) in Formula, inline maths, captions, labels, answer boxes, quiz and flashcards of a translated page. The TeX itself stays English everywhere a program reads it: KaTeX's annotation (read-aloud reads it), `data-tex`, "In words" and the parity check. In the lesson text, remark-math keeps a second copy of each formula in `data.hChildren`; `lib/remark-dutch-numbers.ts` changes both. Plot point labels and diagram labels are not converted yet (they rarely hold decimals).
 
 ### 3.6 Interface texts
 - All interface text moves into two typed dictionaries, `lib/i18n/en.ts` and `lib/i18n/nl.ts`; a type check fails when a key is missing in one of them.

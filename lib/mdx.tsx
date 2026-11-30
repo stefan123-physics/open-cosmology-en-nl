@@ -6,6 +6,7 @@ import rehypeKatex from "rehype-katex";
 import rehypeSections from "./rehype-sections";
 import rehypeNoTranslate from "./rehype-no-translate";
 import rehypeTerms from "./rehype-terms";
+import { remarkDutchNumbers, rehypeRestoreTex } from "./remark-dutch-numbers";
 import { getSite } from "./content";
 import { pageTerms } from "./glossary";
 import { pageEntries, termRank } from "./glossary-site";
@@ -52,7 +53,7 @@ export function lessonLink(href: string | undefined, lang: Lang): string | undef
 }
 
 /** Components available inside every MDX page, bound to that page's frontmatter. */
-function componentsFor(page: Page, lang: Lang) {
+function componentsFor(page: Page, lang: Lang, dutch: boolean) {
   // Capitals said "capital R" on this page, the same as read-aloud and the symbol popups (lib/speech.ts).
   const capitals = pageCapitals(pageTex(page));
   // Spoken names that differ on this page ("v initial"), the same as read-aloud (lib/symbols.ts pageSpoken).
@@ -62,7 +63,7 @@ function componentsFor(page: Page, lang: Lang) {
   // in words, for places that take plain text only (aria labels, the "Read" buttons, the table of values).
   const math = (text?: string) =>
     text?.includes("$")
-      ? { html: renderInlineTex(text), words: text.replace(/\$([^$]+)\$/g, (_, tex: string) => texToSpeech(tex, { capitals, spoken })) }
+      ? { html: renderInlineTex(text, { dutch }), words: text.replace(/\$([^$]+)\$/g, (_, tex: string) => texToSpeech(tex, { capitals, spoken })) }
       : undefined;
   const caption = <P extends { caption?: string }>(props: P) => {
     const m = math(props.caption);
@@ -75,7 +76,7 @@ function componentsFor(page: Page, lang: Lang) {
   return {
     Formula: (props: FormulaProps) => {
       const m = math(props.label);
-      return <Formula {...props} label={m?.words ?? props.label} labelHtml={m?.html} resolved={resolveCite(page, props.cite)} capitals={capitals} spoken={spoken} />;
+      return <Formula {...props} label={m?.words ?? props.label} labelHtml={m?.html} resolved={resolveCite(page, props.cite)} capitals={capitals} spoken={spoken} dutch={dutch} />;
     },
     Plot: (props: PlotProps) => <Plot {...caption(props)} />,
     PhET: (props: { id?: string; title?: string; height?: number }) => {
@@ -98,9 +99,9 @@ function componentsFor(page: Page, lang: Lang) {
     Answer: (props: AnswerProps) => (
       <Answer
         {...props}
-        labelHtml={props.label ? renderInlineTex(props.label) : undefined}
-        choicesHtml={props.choices?.map(renderInlineTex)}
-        namesHtml={props.names && Object.fromEntries(Object.entries(props.names).map(([k, tex]) => [k, renderInlineTex(`$${tex}$`)]))}
+        labelHtml={props.label ? renderInlineTex(props.label, { dutch }) : undefined}
+        choicesHtml={props.choices?.map((c) => renderInlineTex(c, { dutch }))}
+        namesHtml={props.names && Object.fromEntries(Object.entries(props.names).map(([k, tex]) => [k, renderInlineTex(`$${tex}$`, { dutch })]))}
       />
     ),
     h2: SectionHeading,
@@ -108,22 +109,24 @@ function componentsFor(page: Page, lang: Lang) {
   };
 }
 
-export async function renderPage(page: Page, { terms = true, lang = "en" }: { terms?: boolean; lang?: Lang } = {}) {
+export async function renderPage(page: Page, { terms = true, lang = "en", dutch = false }: { terms?: boolean; lang?: Lang; dutch?: boolean } = {}) {
   // Glossary words with a meaning on this page are marked in the prose (lib/rehype-terms.ts, docs/GLOSSARY-PLAN.md).
   // `terms: false` for a Dutch text, until the Dutch glossary exists (docs/DUTCH-PLAN.md). `lang` is the language of
-  // the address (an untranslated lesson at /nl is English text whose links still go to /nl pages).
+  // the address (an untranslated lesson at /nl is English text whose links still go to /nl pages). `dutch`: the text is
+  // Dutch, so its maths is drawn with decimal commas (lib/tex.ts dutchNumbers, docs/DUTCH-PLAN.md §3.5).
   const site = getSite();
   const entries = terms ? pageEntries(pageTerms(site, page).map((t) => t.id)) : [];
   const { default: Content } = await evaluate(page.body, {
     ...(runtime as any),
-    remarkPlugins: [remarkGfm, remarkMath],
+    remarkPlugins: [remarkGfm, remarkMath, ...(dutch ? [remarkDutchNumbers] : [])],
     rehypePlugins: [
       [rehypeKatex, { throwOnError: false, output: "htmlAndMathml" }],
+      ...(dutch ? [rehypeRestoreTex] : []),
       rehypeNoTranslate,
       rehypeSections,
       [rehypeTerms, { entries, rank: (e: (typeof entries)[number]) => termRank(site, e) }],
     ],
     development: false,
   });
-  return <Content components={componentsFor(page, lang)} />;
+  return <Content components={componentsFor(page, lang, dutch)} />;
 }
