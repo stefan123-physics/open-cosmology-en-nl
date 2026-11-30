@@ -14,7 +14,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
-- **Account B:** **READY TO MERGE** (2026-11-30, branch `nl/b`, safe point): High School Blocks 0 to 5 in Dutch (76 pages reviewed), docs/nl/ (STIJL, TERMEN decisions 1 to 27, PILOT-HS1, tools), Phase 0 speech code; `content:check` 0 errors. A may merge the current head of `origin/nl/b` into `main` (it already contains A's `nl/a` up to 094798e). **Waiting on:** A for the merge, the `/nl` 404 fix and the change requests (Phase 0 player, parity `\text{}` exception); the owner for the spot check and term decisions.
+- **Account B:** **READY TO MERGE at f826433, and WORKING** on High School Block 6 after it (2026-11-30, branch `nl/b`; commits after f826433 go into the next merge; A may also merge the newest head whenever B's last commit says a batch is reviewed): High School Blocks 0 to 5 in Dutch (76 pages reviewed), docs/nl/ (STIJL, TERMEN decisions 1 to 27, PILOT-HS1, tools), Phase 0 speech code; `content:check` 0 errors. A may merge the current head of `origin/nl/b` into `main` (it already contains A's `nl/a` up to 094798e). **Waiting on:** A for the merge, the `/nl` 404 fix and the change requests (Phase 0 player, parity `\text{}` exception); the owner for the spot check and term decisions.
 - **Account A:** **WORKING** (2026-11-30, resumed after PC restart, branch `nl/a`) on Dutch Phase 1a: the lesson page as `renderLesson(params, lang)` and the `/nl` lesson routes, then the D8 test. Seen: B's Phase 0 change request (read-aloud follows the page language) on `nl/b`, A does it after the lesson routes. **Waiting on:** nothing.
 
 ## Rules
@@ -248,7 +248,8 @@ Phase 2 (after the loader and parity check are in): pilot 8.286 Lectures 1–3, 
 - [x] High School Block 3 in Dutch: all 13 pages reviewed and fixed; decisions 25 and 26
 - [x] High School Block 4 in Dutch: all 11 pages reviewed and fixed; decision 27
 - [x] High School Block 5 in Dutch: all 14 pages reviewed and fixed
-- [ ] High School Blocks 6, 7 and 8 in Dutch (about 47 pages), same method
+- [~] High School Block 6 in Dutch (started 2026-11-30)
+- [ ] High School Blocks 7 and 8 in Dutch, same method
 **Resume here (Account B, 2026-11-30, end of session, safe point):** branch `nl/b`, everything committed and pushed, `content:check` 0 errors. Done: High School Blocks 0 to 5 in Dutch, 76 pages, all reviewed and fixed (`content-nl/year-0/hs-0` … `hs-5`, reviews in `reviews-nl/`). Method and cost: docs/nl/PILOT-HS1.md; agent instructions and scripts: docs/nl/tools/ (README there). Terms: docs/nl/TERMEN.md decisions 1 to 27; style: docs/nl/STIJL.md (§5a lists the mistakes the reviews found more than once). Next for B: Blocks 6, 7 and 8 (build each block's term extract with `docs/nl/tools/extract.py`, then batches of three: translator, parity, reviewer, fix). For the owner: spot check, decisions 8 and 24 to 27, the 38 new terms, two deliberate deviations (decimal-comma passage in lesson 0.1, the *escape velocity* sentence in lesson 3.11).
 - [ ] Glossary `data/glossary-nl/` (after A's loader and the term list are in)
 - [ ] Interface texts `lib/i18n/nl.ts` (after A has made the dictionary) (note from the High School translations: the practice sets tell the reader to press "Controleren", so the answer box's "Check" button in `components/exercise/Answer.tsx` must be "Controleren" in Dutch)
