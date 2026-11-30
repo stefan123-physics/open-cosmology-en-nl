@@ -92,9 +92,9 @@ function componentsFor(page: Page, lang: Lang, dutch: boolean) {
     ExpansionDiagram: (props: { caption?: string }) => <ExpansionDiagram {...caption(props)} />,
     ParallaxDiagram: (props: { caption?: string }) => <ParallaxDiagram {...caption(props)} />,
     // Problem sets (docs/PROBLEM-SETS-DESIGN.md). Text that holds maths is rendered here, on the server.
-    Exercise: (props: ExerciseProps) => <Exercise {...props} source={{ title: page.source.title, url: page.source.url }} />,
-    Part,
-    Hint,
+    Exercise: (props: ExerciseProps) => <Exercise {...props} source={{ title: page.source.title, url: page.source.url }} lang={dutch ? "nl" : "en"} />,
+    Part: (props: React.ComponentProps<typeof Part>) => <Part {...props} lang={dutch ? "nl" : "en"} />,
+    Hint: (props: React.ComponentProps<typeof Hint>) => <Hint {...props} lang={dutch ? "nl" : "en"} />,
     Solution,
     Answer: (props: AnswerProps) => (
       <Answer

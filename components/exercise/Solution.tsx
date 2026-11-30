@@ -4,11 +4,13 @@ import { recordReveal, recordSelf, type SelfMark } from "@/lib/progress";
 import { useProgress } from "@/components/progress/useProgress";
 import { unitsOf } from "./units";
 import { usePageSlug } from "./usePageSlug";
+import { useT } from "@/lib/i18n/use-lang";
+import type { DictKey } from "@/lib/i18n/en";
 
-const MARKS: [SelfMark, string][] = [
-  ["got", "Got it"],
-  ["partly", "Partly"],
-  ["not", "Not yet"],
+const MARKS: [SelfMark, DictKey][] = [
+  ["got", "sol.got"],
+  ["partly", "sol.partly"],
+  ["not", "sol.not"],
 ];
 
 /**
@@ -21,6 +23,7 @@ export function Solution({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const slug = usePageSlug();
   const progress = useProgress();
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [selfIds, setSelfIds] = useState<string[]>([]);
 
@@ -49,23 +52,23 @@ export function Solution({ children }: { children: React.ReactNode }) {
   const mark = progress?.problems[slug]?.[selfIds[0]]?.self;
   return (
     <details className="ex-solution" ref={ref} onToggle={onToggle}>
-      <summary>Solution</summary>
+      <summary>{t["sol.title"]}</summary>
       <div className="ex-solution-body">
         {children}
         {open && selfIds.length > 0 && (
           <div className="ex-self" data-noread>
             <fieldset>
-              <legend>How did your own work compare?</legend>
+              <legend>{t["sol.compare"]}</legend>
               {MARKS.map(([value, label]) => (
                 <button key={value} type="button" className="secondary" aria-pressed={mark === value} onClick={() => selfIds.forEach((id) => recordSelf(slug, id, value))}>
-                  {label}
+                  {t[label]}
                 </button>
               ))}
             </fieldset>
             <p className="ex-self-note" role="status" aria-live="polite">
-              {mark === "got" && "Marked: full points."}
-              {mark === "partly" && "Marked: half the points."}
-              {mark === "not" && "Marked: no points yet. You can change this after another try."}
+              {mark === "got" && t["sol.markedGot"]}
+              {mark === "partly" && t["sol.markedPartly"]}
+              {mark === "not" && t["sol.markedNot"]}
             </p>
           </div>
         )}

@@ -1,4 +1,6 @@
 "use client";
+import { useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
 import { useEffect, useState } from "react";
 import { recordVisit, resetProblems, scoreSet, setDone, type ScoreUnit } from "@/lib/progress";
 import { unitsOnPage } from "@/components/exercise/units";
@@ -12,6 +14,7 @@ const fmt = (n: number) => String(Math.round(n * 10) / 10);
  * of the non-optional problems, the same rule as the lesson quiz). The points come from the page's own exercises.
  */
 export function SetProgress({ slug, href, title }: { slug: string; href: string; title: string }) {
+  const t = useT();
   const p = useProgress();
   const [units, setUnits] = useState<ScoreUnit[] | null>(null);
   const [ask, dialog] = useConfirm();
@@ -32,20 +35,20 @@ export function SetProgress({ slug, href, title }: { slug: string; href: string;
   return (
     <div className="set-progress" data-noread>
       <span className="set-score" role="status" aria-live="polite">
-        Score: {fmt(score.earned - score.extra)} of {fmt(score.total)} points
-        {score.extra > 0 && `, plus ${fmt(score.extra)} extra credit`}
+        {fill(t["set.score"], { earned: fmt(score.earned - score.extra), total: fmt(score.total) })}
+        {score.extra > 0 && fill(t["set.extra"], { n: fmt(score.extra) })}
       </span>
-      {score.done ? <span className="set-done">✓ Done</span> : <span className="muted small">Done at 75%</span>}
+      {score.done ? <span className="set-done">{t["set.done"]}</span> : <span className="muted small">{t["set.doneAt"]}</span>}
       {started && (
         <button
           type="button"
           className="secondary small"
           onClick={async () => {
-            if (await ask({ title: "Start this set again", message: "This forgets your answers, your marks and the score for this problem set.", confirmLabel: "Start again", destructive: true }))
+            if (await ask({ title: t["set.againTitle"], message: t["set.againText"], confirmLabel: t["set.again"], destructive: true }))
               resetProblems(slug);
           }}
         >
-          Start again
+          {t["set.again"]}
         </button>
       )}
       {dialog}
