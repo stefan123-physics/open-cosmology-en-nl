@@ -21,3 +21,7 @@ Findings 1 to 8 apply the orchestrator's Block 0 choice: "make t the subject" is
 | 15 | Veelgemaakte fouten, "… controleer dan dat die in het probleem niet nul kan zijn." | minor | "het probleem" for a school exercise is a calque. | "… controleer dan dat die in de opgave niet nul kan zijn." |
 
 Overall: the maths, every step and every number match the English, `\text{}` words in the formula are translated, and "de wet van Hubble" and "de constante van Hubble" follow decisions 1 and 16. The main change is the term "vrijmaken", which must replace "het onderwerp" in eight places; the other findings are style and one term question (baansnelheid) for the owner.
+
+## Resolution (2026-11-30, by the translator)
+
+Findings 1 to 8: "t vrijmaken" everywhere (orchestrator decision). Findings 10 to 15 fixed (gender-neutral wording for "they"). Not applied: finding 9 (orchestrator decision: plain "snelheid" in Block 0, before lesson 1.2 introduces the speed/velocity contrast). Status set to reviewed.

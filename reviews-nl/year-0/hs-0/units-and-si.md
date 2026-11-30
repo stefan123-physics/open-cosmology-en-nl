@@ -15,3 +15,7 @@ Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-0/units-and-si.mdx / content-
 | 11 | Quiz 1, "Welke van deze is een grondeenheid van het SI?" | minor | "deze" without a noun. | "Welke van deze eenheden is een grondeenheid van het SI?" |
 
 Overall: complete and accurate. Units, the "billion"-free numbers, the base-unit table (stroomsterkte, hoeveelheid stof, lichtsterkte) and the temperature formula (with `\text{temperatuur in K}` translated) are right, and the terms follow the extract. Only style points: a few calques, a missing English term for speed and area, and one ungrammatical phrase ("zo om dat").
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed. Status set to reviewed.

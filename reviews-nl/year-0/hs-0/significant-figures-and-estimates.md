@@ -13,3 +13,7 @@ Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-0/significant-figures-and-est
 | 9 | Callout, "… de zwakke gloed die over is van het vroege heelal" | minor | "die over is van" is clumsy. | "… de zwakke gloed die is overgebleven van het vroege heelal" |
 
 Overall: faithful and complete; the rules for significant figures, all numbers, "drie miljard" and the CMB passage are correct, and the terms (significante cijfers, orde-van-grootteschatting, kosmische achtergrondstraling, donkere materie) follow the extract with English in brackets. Two small meaning errors come from translating "near/close to" as "bijna", which here gives the wrong direction; the precision/nauwkeurigheid question needs a decision in the term list.
+
+## Resolution (2026-11-30, by the translator)
+
+Both errors fixed ("ongeveer", not "bijna"); findings 4 to 9 fixed. Not applied: finding 3 (orchestrator decision: "de nauwkeurigheid" for precision with significant figures and measured values). Status set to reviewed.

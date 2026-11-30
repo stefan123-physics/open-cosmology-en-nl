@@ -14,3 +14,7 @@ Reviewer: Claude Opus 5.5. Pair: content/year-0/hs-0/powers-of-ten.mdx / content
 | 10 | Quiz 1, question "Welke van deze is …" | minor | "deze" without a noun is clumsy. | "Welke van deze getallen is $0.000\,36$ in de wetenschappelijke notatie?" (or "Hoe schrijf je $0.000\,36$ in de wetenschappelijke notatie?") |
 
 Overall: the translation is faithful, complete and correct in its maths; terms follow the extract (wetenschappelijke notatie, macht van tien, grondtal, voorvoegsel, orde van grootte), with English terms in brackets at first use. The one real problem is the passage about how the site writes numbers, which is false on a Dutch page and must be adapted; the rest are small calques.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed, including the error. **Deliberate deviation from the English, for the owner:** the passage on how this site writes numbers now says the Dutch pages use the decimal comma (as Siyavula and Dutch schools do) and only the English version uses the point; the English text says the site uses the point, which is not true on the Dutch pages. Status set to reviewed.
