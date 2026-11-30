@@ -15,7 +15,7 @@ One line per account. **Each account edits only its own line, in every push**, s
 States: **WORKING** (on what) · **READY TO MERGE** (B only: A may merge the current head of `origin/run/b-806-8962`; anything B pushes later goes into the next merge, and B sets READY again) · **MERGED** (A only: which head of B went into which `main` commit, and whether it is live) · **IDLE** (nothing to do). Always add **waiting on:** (what, from whom) or "nothing".
 
 - **Account B:** **IDLE** (2026-11-30). Updated docs/DUTCH-PLAN.md and docs/EN-NL-SETUP.md with Account A's answers and the owner's decisions; nothing of the Dutch plan is started. The Fable re-review plan (`audits/reviews/fable-re-review-plan.md`, B's old head dd07284) is copied here from the frozen repository. **Waiting on:** the owner's go for Phase 0 and 1b, and from 2026-12-03 the owner's go for the Fable re-review.
-- **Account A:** **WORKING** (2026-11-30, branch `nl/a`, owner: work until 85% of the 5-hour window, the weekly limit does not stop it) on Dutch Phase 1a: the D8 preview test on `d8/test`, then B's Phase 0 change request. **Waiting on:** nothing.
+- **Account A:** **WORKING** (2026-11-30, branch `nl/a`, owner: work until 85% of the 5-hour window) on Dutch Phase 1a: B's Phase 0 change request done on `nl/a` (086ecb0; B's request line is only on `nl/b`, tick it at the merge); D8 waits for the owner (OWNER-TODO §14: the new Vercel project builds no previews); now the `<html lang>` head script and `useLang()`. **Waiting on:** the owner, one preview deployment of `d8/test`.
 
 ## Rules
 
