@@ -21,3 +21,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 15 | Callout, "De regel … is hoe kosmologen een temperatuur omzetten in een energie per deeltje (… ongeveer $3k_BT$, van dezelfde grootte)." | minor | "is hoe" is a calque of "is how"; "van dezelfde grootte" can be read as "equal", while 3kT and 1.5kT are only the same order of magnitude. | "Met de regel … zetten kosmologen een temperatuur om in een energie per deeltje (… ongeveer $3k_BT$, van dezelfde orde van grootte)." |
 
 Overall: a faithful, careful translation with no meaning, physics or number errors; every quiz choice keeps its truth value, and the thermal terms (rms-snelheid, Maxwellverdeling, constante van Boltzmann, algemene gaswet, impuls) are used correctly and consistently. The findings are language polish, the missing "(ideal gas law)" bracket, and the "tussen hen" pattern that the Block 4 choices already rule out.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), except the optional clause after "de soortelijke latente warmte" (orchestrator: no addition). Status set to reviewed.

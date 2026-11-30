@@ -20,3 +20,7 @@ On "de soortelijke latente warmte": the page uses it once, for the general $L$, 
 | 12 | Summary, "Van vast naar gas toe gaan neemt warmte op; terug gaan geeft haar af." | minor | Spelling: "teruggaan" is one word; "haar" for warmte is fine but "die" reads easier. | "… ; teruggaan geeft die weer af." |
 
 Overall: a faithful and readable translation with no meaning, physics or number errors; all six (seven) changes of state use the standard Dutch school words, including "rijpen" for deposition, and $L_\text{f}$ / $L_\text{v}$ are "smeltwarmte" / "verdampingswarmte" as in Binas. The findings are the missing "(change of state)" bracket, the ambiguous "ijsstuk", three spelling points and small idiom fixes.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), except the optional clause after "de soortelijke latente warmte" (orchestrator: no addition). Status set to reviewed.

@@ -14,3 +14,7 @@ Review of 2026-11-30 (language and meaning; formulas, components and numbers wer
 | 8 | Heet en koud mengen, the boxed rule and summary "afgestane warmte = opgenomen warmte" | minor | A rule pupils will name; the English name could be given once in brackets at its first use in the body (optional, STIJL §2). | "… dat de warmte die het hete voorwerp afstaat (heat lost) precies gelijk is aan de warmte die het koude opneemt (heat gained)" |
 
 Overall: a clear, natural and faithful translation with no meaning, physics or number errors. The heat / temperature / thermal energy distinction, which is the point of the lesson, is kept exactly, and "soortelijke warmte" and "warmtecapaciteit" are used as a Dutch VWO pupil knows them. The findings are small points of idiom.
+
+## Resolution (2026-11-30, by the translator)
+
+All findings fixed (no errors were found), except the optional clause after "de soortelijke latente warmte" (orchestrator: no addition). Status set to reviewed.
