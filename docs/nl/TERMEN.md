@@ -2562,6 +2562,13 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | fit, to fit, fitter | de fit, fitten, het fitprogramma | | supernova-evidence |
 | sample (statistics) | de steekproef | | supernova-evidence |
 | astronomical object | het object | not "voorwerp" (a physical object stays "voorwerp") | horizon-problem |
+| strong force | de sterke kracht | accepted next to the main list's "sterke kernkracht" in particle physics | grand-unified-theories |
+| hypercharge | de hyperlading | | higgs-field |
+| double cover | de dubbele overdekking | | higgs-field |
+| seed crystal | het kiemkristal | | magnetic-monopoles |
+| relic monopoles | de overgebleven monopolen | | magnetic-monopoles |
+| partial lifetime | de partiële levensduur | | grand-unified-theories |
+| Higgs field, Higgs boson, Higgs doublet | het higgsveld, het higgsboson, het higgsdoublet | small letters as the main list ("?"); owner to confirm against decision 1 | higgs-field |
 | gravitational repulsion, repulsive gravity | de afstotende zwaartekracht | the main row is under "repulsive gravity"; not "gravitationele afstoting" | radiation-dominated-universe |
 | Bose–Einstein / Fermi–Dirac (distribution, occupation numbers) | van Bose en Einstein / van Fermi en Dirac | decision 2; the main list's hyphenated forms should follow | neutrinos-and-particle-counting |
 
