@@ -2636,6 +2636,26 @@ Terms settled in the 2026-12-01 runs (review files in `reviews-nl/8.01/`, `revie
 | concave down (where English avoids the term) | buigt naar beneden, naar beneden gekromd | | 18-01-problem-set-1 |
 | ratio test / root test | het quotiëntenkenmerk / het wortelkenmerk | TU Delft *Wiskundige structuren* VI.2 | |
 | to gain (speed, height, momentum) | de snelheid neemt toe, de snelheidstoename; stijgen; erbij krijgen | never "snelheid winnen" or "hoogte winnen" (STIJL §5a); "X wint" for "X dominates" is fine | rocket-equation, rockets |
+| root-mean-square voltage | de effectieve spanning (root-mean-square voltage, afgekort rms) | rms in small letters inside the English bracket, as $V_{\text{rms}}$ | 18-01-problem-set-6 |
+| peak voltage | de topspanning | | 18-01-problem-set-6 |
+| unit square | het eenheidsvierkant | | 18-01-problem-set-6 |
+| step size (numerical methods) | de stapgrootte | | 18-01-problem-set-6 |
+| half-angle formula | de halvehoekformule | | trig-integrals |
+| before (a time) | vóór tijdstip $T$ | accent wherever "voor" could read as "for" | 18-01-problem-set-6 |
+| to take a factor out | buiten haakjes halen | | 18-01-problem-set-6 |
+| "is in volt" | heeft de eenheid volt | | 18-01-problem-set-6 |
+| ratio (of a geometric series) | de reden (ratio) | | 18-01-problem-set-4 |
+| lower / upper (Riemann) sum | de ondersom / de bovensom (van Riemann) | | 18-01-problem-set-5 |
+| end point of an interval | het linkereindpunt / het rechtereindpunt | never "linkeruiteinde" | 18-01-problem-set-5 |
+| cooling degree days | de koelgraaddagen | | 18-01-problem-set-5 |
+| to shade (an area) | arceren | | 18-01-problem-set-5 |
+| intercepts | de snijpunten met de assen | | 18-01-problem-set-4 |
+| to factor | ontbinden (in factoren) | | 18-01-problem-set-4 |
+| pure number | een zuiver getal | | 18-01-problem-set-4 |
+| do not expand | werk de haakjes niet uit | | 18-01-problem-set-4 |
+| take a square root | worteltrekken, trek de wortel | never "neem de wortel" | 18-01-problem-set-4 |
+| tangent at a point | de raaklijn in $x = 0$ | "raaklijn aan" a curve | 18-01-problem-set-4 |
+| "ours" (added by this site) | die wij hebben toegevoegd | never "die van ons zijn" | 18-01-problem-set-4 |
 
 ## Account B additions
 

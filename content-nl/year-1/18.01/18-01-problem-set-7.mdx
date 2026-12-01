@@ -1,0 +1,555 @@
+---
+translatedFrom: "982eb231988b"
+status: reviewed
+title: "Opgavenset 7: het volume van een torus, machten van de tangens en de integraal van de secans"
+summary: "Vijf opgaven over integratietechnieken. Je bepaalt de spanning die een meter aangeeft voor de stroom in huis, het volume van een ringvormig lichaam met schillen en een goniometrische substitutie, een reductieformule voor de machten van de tangens, de integraal van de secans met breuksplitsing, en een volume waarvoor je partieel moet integreren."
+---
+
+Deze set oefent vier lessen over integratietechnieken (techniques of integration): [goniometrische integralen (trigonometric integrals)](/courses/18-01/trig-integrals), [inverse substitutie (inverse substitution)](/courses/18-01/inverse-substitution), [breuksplitsing (partial fractions)](/courses/18-01/partial-fractions) en [partieel integreren (integration by parts)](/courses/18-01/integration-by-parts). Twee van de opgaven gaan over volumes, dus ze steunt ook op [volumes met schijven en schillen (volumes by disks and shells)](/courses/18-01/volumes). Ze volgt Problem Set 7 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel II bevat de langere opgaven van MIT, waarvoor MIT geen uitwerkingen publiceert. De vijf opgaven daarvan staan hieronder uitgeschreven, met hints en uitwerkingen van onszelf (19 punten). Deel I is een lijst korte oefeningen uit de reader van het vak, die MIT zelf heeft uitgewerkt. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+Eén onderdeel van deel II van MIT is weggelaten: Opgave 0 (3 punten) vraagt studenten de mensen te noemen met wie ze hebben samengewerkt, en dat is administratie van het vak. Met die opgave erbij is deel II van MIT 22 punten waard. Opgave 1 is de opgave over de stroom in huis uit [Opgavenset 6](/courses/18-01/18-01-problem-set-6) (daar Opgave 2): MIT gaf haar hier opnieuw op (het opgavenblad zegt "from PS6"); het college over goniometrische integralen, eerst gepland vóór de inleverdatum van Problem Set 6, werd naar na die datum verschoven. Heb je haar daar opgelost, probeer haar dan nog eens zonder te kijken.
+
+Het opgavenblad van MIT nummert de colleges zoals in de kalender van MIT van Fall 2006. Deze site volgt de collegelijst van OpenCourseWare, waarin deze colleges één nummer hoger zijn: "Lec 27" van het blad (inverse substitutie) is hier college 28, zijn "Lec 28" (breuksplitsing) is college 29, en zijn "Lec 29" (partieel integreren) is college 30. Zijn "Lecture 25" (goniometrische integralen), die alleen in de tabel aan het eind voorkomt, is hier college 27.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `C/sqrt(2)` of `2*pi^2*a^2*b`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `pi` voor $\pi$, `tan(x)^3` voor $\tan^3 x$, `ln(...)` of `log(...)` voor de natuurlijke logaritme (natural logarithm) en `1/cos(x)` voor $\sec x$ (het vak kent de naam sec niet). Het antwoord van Opgave 3(b) en 4(a) is een primitieve (antiderivative), die maar op een constante na vastligt. Geef, zodat het vak haar kan controleren, de primitieve die nul is in $x = 0$: die voorwaarde is van ons. Een getalvak wil een decimaal getal, en zijn vraag zegt hoe nauwkeurig je waarde moet zijn. Tenzij een vak om meer cijfers vraagt, geef je 3 significante cijfers (significant figures) en houd je er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. De punten per opgave zijn die van MIT, en de verdeling van Opgave 3 en 4 ook. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je iets moet laten zien, hebben geen antwoordvak: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 1
+
+<Exercise id="p1" title="De spanning die een meter aangeeft" points={4} mit="Part II, Problem 1">
+
+De spanning van het elektriciteitsnet in een huis schommelt heen en weer. MIT beschrijft haar met
+
+<Formula label="Spanning van de stroom in huis" tex="V(t) = C\,\sin(120\pi t)" cite="mit" at="Part II, Problem 1, p. 1" />
+
+Hier is $t$ de tijd in seconden en $C$ een constante, de amplitude: de topspanning (peak voltage) is $\pm C$. Een periode (period) of cyclus is de tijd waarna $V(t)$ zich herhaalt.
+
+Neem de gemiddelde waarde (average value) van $V^2$ over één periode, en daarna de wortel uit dat gemiddelde. Het resultaat heet de **effectieve spanning** (root-mean-square voltage, afgekort rms). Het is de spanning die een meter in het huis aangeeft. ($V^2$ heeft de eenheid volt kwadraat. De wortel na het middelen brengt het resultaat terug naar volt.)
+
+Bepaal de effectieve spanning, uitgedrukt in $C$.
+
+<Hint>
+
+Bepaal eerst de periode. De sinus herhaalt zich als zijn hoek met $2\pi$ is toegenomen: hoeveel tijd kost dat hier?
+
+</Hint>
+
+<Hint>
+
+Het gemiddelde van een functie over een interval is haar integraal gedeeld door de lengte van het interval. Pas dat toe op $V^2$ over één periode.
+
+</Hint>
+
+<Hint>
+
+Het kwadraat van een sinus is een even macht (even power), dus gebruik de halvehoekformule (half-angle formula) van de les voor $\sin^2\theta$ om het kwadraat weg te werken voordat je integreert.
+
+</Hint>
+
+<Answer id="p1-rms" label="Effectieve spanning $=$" expr="C/sqrt(2)"
+  vars={{ C: [50, 400] }}
+  mistakes={[
+    { expr: "C^2/2", hint: "Dat is het gemiddelde van V² zelf, in volt kwadraat. De effectieve spanning is de wortel daaruit." },
+    { expr: "C/2", hint: "Je hebt C gehalveerd. De helft hoort bij het gemiddelde van V², dat C²/2 is, dus de wortel moet ook uit de 2 worden getrokken." },
+    { expr: "2*C/pi", hint: "Dat is het gemiddelde van de grootte van V, zonder zijn teken. De effectieve spanning kwadrateert V eerst, middelt, en trekt pas dan de wortel." },
+    { expr: "C", hint: "Dat is de topspanning. De spanning ligt bijna altijd onder haar top, dus de effectieve spanning moet kleiner zijn." },
+    { expr: "0", hint: "Dat is het gemiddelde van V zelf: zijn positieve en negatieve helften heffen elkaar op. Kwadrateer V voordat je middelt, zodat niets wegvalt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Middel $V^2$ over één periode: integreer en deel door de lengte van de periode. De integrand is een even macht van een sinus; de halvehoekformule verandert die in een constante en een cosinus.
+
+<Step title="De periode">
+
+De sinus herhaalt zich als zijn hoek $120\pi t$ met $2\pi$ toeneemt. Dat duurt $2\pi/(120\pi) = 1/60$ seconde, dus één periode loopt van $t = 0$ tot $t = 1/60$.
+
+</Step>
+
+<Step title="Werk het kwadraat weg">
+
+De halvehoekformule van de les is
+
+<Formula label="Halvehoekformule voor de sinus" tex="\sin^2\theta = \frac{1 - \cos 2\theta}{2}" cite="reading1" at="p. 2" />
+
+Met $\theta = 120\pi t$ wordt de gekwadrateerde spanning
+
+<Formula label="De gekwadrateerde spanning zonder kwadraat" tex="V^2 = C^2\sin^2(120\pi t) = \frac{C^2}{2}\left(1 - \cos(240\pi t)\right)" cite="mit" at="Part II, Problem 1 (our own solution)" />
+
+</Step>
+
+<Step title="Middel over één periode">
+
+Delen door de lengte $1/60$ van de periode is vermenigvuldigen met 60:
+
+<Formula label="Gemiddelde van de gekwadrateerde spanning" tex="\text{gemiddelde van } V^2 = 60\int_0^{1/60} \frac{C^2}{2}\left(1 - \cos(240\pi t)\right)dt = 30\,C^2\left[t - \frac{\sin(240\pi t)}{240\pi}\right]_0^{1/60} = 30\,C^2 \cdot \frac{1}{60} = \frac{C^2}{2}" cite="mit" at="Part II, Problem 1 (our own solution)" />
+
+De sinusterm is aan beide uiteinden nul, omdat $240\pi/60 = 4\pi$: de cosinus doorloopt twee volledige cycli en is gemiddeld nul.
+
+</Step>
+
+<Step title="Trek de wortel">
+
+<Formula label="Effectieve spanning" tex="V_{\text{rms}} = \sqrt{\frac{C^2}{2}} = \frac{C}{\sqrt2} \approx 0.7071\,C" cite="mit" at="Part II, Problem 1 (our own solution)" />
+
+(De naam $V_{\text{rms}}$ is van ons.)
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$C$ heeft de eenheid volt, en $C/\sqrt2$ ook. Het resultaat ligt tussen $0$ en de top $C$, zoals bij een gemiddelde van deze soort hoort. Een voorbeeld met een getal van onszelf: een topspanning van $C = 170$ volt betekent dat de meter $170/\sqrt2 = 120.2$ volt aangeeft.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Het volume van een torus" points={4} mit="Part II, Problem 2">
+
+Een schijf met straal (radius) $a$ heeft haar middelpunt op de $x$-as, op afstand $b$ van de oorsprong (origin):
+
+<Formula label="De schijf die wordt gewenteld" tex="(x - b)^2 + y^2 \le a^2" cite="mit" at="Part II, Problem 2, p. 1" />
+
+Als je deze schijf om de $y$-as wentelt, beschrijft ze een massieve ring, met de vorm van een donut. Die heet een massieve torus (solid torus). Neem $b \ge a$, zodat de schijf niet over de as heen reikt (die voorwaarde is onze toevoeging).
+
+Bepaal het volume $V$ van de torus met de schillenmethode (method of shells), uitgedrukt in $a$ en $b$.
+
+De hint van MIT is om $x - b$ door een nieuwe variabele te vervangen. MIT merkt ook iets op over het resultaat: het is toevallig gelijk aan de oppervlakte van de schijf maal de afstand die het middelpunt van de schijf in één omwenteling aflegt. Gebruik dat alleen achteraf als controle. (Het opgavenblad van MIT verwijst voor deze opmerking naar een pagina van het leerboek van het vak. Dat boek wordt op deze site niet gebruikt.)
+
+<Hint>
+
+Een schil op afstand $x$ van de as heeft omtrek (circumference) $2\pi x$ en dikte $dx$. Haar hoogte is de lengte van de verticale lijn door de schijf op die afstand $x$: de schijf reikt even ver onder de $x$-as als erboven.
+
+</Hint>
+
+<Hint>
+
+Stel $u = x - b$. De integratiegrenzen (limits of integration) worden symmetrisch rond nul, en de integrand valt uiteen in twee termen. Een daarvan is een oneven functie (odd function) van $u$.
+
+</Hint>
+
+<Hint>
+
+Wat overblijft, is de integraal van $\sqrt{a^2 - u^2}$. De les over inverse substitutie werkt die wortel weg met $u = a\sin\theta$. Of lees de integraal als een oppervlakte.
+
+</Hint>
+
+<Answer id="p2-volume" label="$V =$" expr="2*pi^2*a^2*b"
+  vars={{ a: [0.5, 2], b: [3, 6] }}
+  mistakes={[
+    { expr: "pi^2*a^2*b", hint: "Dat is het halve volume. Controleer de hoogte van een schil: die loopt van de onderkant van de schijf tot de bovenkant, twee keer de wortel. Controleer ook de integraal van de wortel van −a tot a: dat is de oppervlakte van een halve schijf." },
+    { expr: "4*pi^2*a^2*b", hint: "Dat is twee keer het volume. De integraal van de wortel van −a tot a is de oppervlakte van een halve schijf met straal a, niet van een hele." },
+    { expr: "2*pi^2*a*b^2", hint: "Hier hebben a en b van plaats gewisseld. Bij een dikkere ring (grotere a, dezelfde b) moet het volume toenemen zoals de oppervlakte van de schijf, en die is evenredig met a²." },
+    { expr: "4*pi*a^2*b", hint: "Er ontbreekt een factor π. Eén π komt van de omtrek van de schillen, en een tweede van de integraal van de wortel, die een deel van de oppervlakte van een cirkel is." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Snijd de torus in dunne cilindrische schillen om de $y$-as. Als je de variabele naar het middelpunt van de schijf verschuift, wordt de integraal symmetrisch, en wat overblijft is de oppervlakte van een halve schijf.
+
+<Step title="Eén schil">
+
+De les over volumes bouwt een schil op uit haar hoogte, haar omtrek $2\pi x$ en haar dikte $dx$:
+
+<Formula label="Volume van een dunne schil" tex="dV = (\text{hoogte})\,(2\pi x)\,dx" cite="reading5" at="p. 3" />
+
+De verticale lijn op afstand $x$ snijdt de schijf tussen $y = -\sqrt{a^2 - (x - b)^2}$ en $y = +\sqrt{a^2 - (x - b)^2}$, dus de hoogte is twee keer de wortel. De schijf beslaat de waarden van $x$ van $b - a$ tot $b + a$:
+
+<Formula label="De torus met schillen" tex="V = \int_{b-a}^{b+a} 2\pi x \cdot 2\sqrt{a^2 - (x - b)^2}\,dx" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+</Step>
+
+<Step title="Verschuif naar het middelpunt van de schijf">
+
+Stel $u = x - b$, dus $x = u + b$ en $dx = du$. De grenzen worden $-a$ en $a$:
+
+<Formula label="Na de verschuiving" tex="V = 4\pi\int_{-a}^{a} (u + b)\sqrt{a^2 - u^2}\,du = 4\pi\int_{-a}^{a} u\sqrt{a^2 - u^2}\,du + 4\pi b\int_{-a}^{a} \sqrt{a^2 - u^2}\,du" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+De eerste integrand, $u\sqrt{a^2 - u^2}$, is een oneven functie van $u$: haar waarden in $u$ en $-u$ zijn tegengesteld. Over een interval dat symmetrisch is rond nul, is haar integraal nul.
+
+</Step>
+
+<Step title="De overgebleven integraal">
+
+Gebruik de goniometrische substitutie (trigonometric substitution) van de les, $u = a\sin\theta$ met $du = a\cos\theta\,d\theta$, die de wortel verandert in $a\cos\theta$ (aantekeningen bij college 28, pagina 1). Als $u$ van $-a$ tot $a$ loopt, loopt $\theta$ van $-\pi/2$ tot $\pi/2$, waar $\cos\theta \ge 0$:
+
+<Formula label="De oppervlakte van een halve schijf" tex="\int_{-a}^{a} \sqrt{a^2 - u^2}\,du = a^2\int_{-\pi/2}^{\pi/2} \cos^2\theta\,d\theta = a^2\left[\frac{\theta}{2} + \frac{\sin 2\theta}{4}\right]_{-\pi/2}^{\pi/2} = \frac{\pi a^2}{2}" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+Dit is de oppervlakte onder de bovenste helft van een cirkel met straal $a$, dus $\pi a^2/2$ was te verwachten.
+
+</Step>
+
+<Step title="Het volume">
+
+<Formula label="Volume van de torus" tex="V = 4\pi b \cdot \frac{\pi a^2}{2} = 2\pi^2 a^2 b" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De oppervlakte van de schijf is $\pi a^2$, en in één omwenteling beweegt haar middelpunt langs een cirkel met straal $b$, over een afstand $2\pi b$. Hun product is $(\pi a^2)(2\pi b) = 2\pi^2a^2b$, zoals de opmerking van MIT zegt. De eenheden kloppen: $a^2 b$ is een lengte tot de derde macht. Een tweede weg geeft hetzelfde (onze eigen controle): snijd de torus in platte ringen op hoogte $y$, met buitenstraal $b + \sqrt{a^2 - y^2}$ en binnenstraal $b - \sqrt{a^2 - y^2}$. De oppervlakte van een ring is $\pi$ maal het verschil van de kwadraten van de stralen, $4\pi b\sqrt{a^2 - y^2}$, en dat integreren van $y = -a$ tot $a$ geeft weer $4\pi b \cdot \pi a^2/2$. Met onze eigen getallen $a = 1$ en $b = 3$ is het volume $6\pi^2 = 59.22$.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een reductieformule voor machten van de tangens" points={4} mit="Part II, Problem 3">
+
+Een reductieformule (reduction formula) drukt een integraal met een macht uit in dezelfde integraal met een lagere macht. De les over partieel integreren heeft er twee. Voor deze heb je alleen een goniometrische identiteit (trigonometric identity) en een substitutie nodig.
+
+<Part label="a" points={2}>
+
+Neem voor $n$ een geheel getal, $n \ge 0$. Gebruik de identiteit $\tan^2 x = \sec^2 x - 1$ om te laten zien dat
+
+<Formula label="Reductieformule voor de tangens" tex="\int \tan^{n+2}x\,dx = \frac{1}{n+1}\tan^{n+1}x - \int \tan^n x\,dx" cite="mit" at="Part II, Problem 3(a), p. 1" />
+
+<Hint>
+
+Splits twee van de $n + 2$ factoren af: $\tan^{n+2}x = \tan^n x \cdot \tan^2 x$. Pas de identiteit alleen toe op de $\tan^2 x$.
+
+</Hint>
+
+<Hint>
+
+Een van de twee integralen die je krijgt, bevat $\sec^2 x\,dx$. Van welke functie is $\sec^2 x$ de afgeleide (derivative)?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Ruil twee factoren van de tangens in voor $\sec^2 x - 1$. Het stuk met $\sec^2 x$ kun je met een substitutie integreren, omdat $\sec^2 x$ de afgeleide is van $\tan x$. Het andere stuk is de integraal met de lagere macht.
+
+<Step title="Pas de identiteit toe op twee factoren">
+
+<Formula label="De macht splitsen" tex="\int \tan^{n+2}x\,dx = \int \tan^n x\left(\sec^2 x - 1\right)dx = \int \tan^n x\,\sec^2 x\,dx - \int \tan^n x\,dx" cite="mit" at="Part II, Problem 3(a) (our own solution)" />
+
+De identiteit is $\sec^2 x = 1 + \tan^2 x$ uit de les (aantekeningen bij college 26, pagina 2), met de $1$ naar de andere kant gebracht.
+
+</Step>
+
+<Step title="Substitueer in de eerste integraal">
+
+Stel $u = \tan x$, dus $du = \sec^2 x\,dx$:
+
+<Formula label="De integraal met de gekwadrateerde secans" tex="\int \tan^n x\,\sec^2 x\,dx = \int u^n\,du = \frac{u^{n+1}}{n+1} + c = \frac{\tan^{n+1}x}{n+1} + c" cite="mit" at="Part II, Problem 3(a) (our own solution)" />
+
+De machtsregel (power rule) vereist $n + 1 \ne 0$, en dat geldt omdat $n \ge 0$. Dit invullen in de eerste stap geeft de formule. (De constante $c$ staat niet in de formule: ze wordt opgenomen in de integraal die overblijft.)
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Differentieer beide kanten. Links is de afgeleide $\tan^{n+2}x$. Rechts geeft de kettingregel (chain rule) $\tan^n x\,\sec^2 x - \tan^n x = \tan^n x\,(\sec^2 x - 1) = \tan^{n+2}x$. Voor $n = 0$ zegt de formule $\int \tan^2 x\,dx = \tan x - x + c$, en inderdaad is de afgeleide van $\tan x - x$ gelijk aan $\sec^2 x - 1 = \tan^2 x$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Gebruik de formule van onderdeel (a) om $\int \tan^4 x\,dx$ te bepalen. Geef in het vak de primitieve die nul is in $x = 0$.
+
+<Hint>
+
+Bij welke $n$ staat $\tan^4 x$ links in de formule? Welke integraal blijft er dan rechts over?
+
+</Hint>
+
+<Hint>
+
+Pas de formule nog een keer toe op de integraal die overblijft, tot de macht van de tangens nul is.
+
+</Hint>
+
+<Answer id="p3-b" label="$\int \tan^4 x\,dx =$" expr="tan(x)^3/3 - tan(x) + x"
+  vars={{ x: [0.2, 1.3] }}
+  mistakes={[
+    { expr: "tan(x)^3/3 - tan(x) - x", hint: "Let op de haakjes. De integraal van tan² x is tan x − x, en die wordt helemaal afgetrokken, dus de x komt terug met een plusteken." },
+    { expr: "tan(x)^3/3 - tan(x)", hint: "Hier stop je een stap te vroeg. Met n = 0 laat de formule nog de integraal van de nulde macht van tan x over, en dat is de integraal van 1." },
+    { expr: "tan(x)^3/3 + tan(x) + x", hint: "De formule van onderdeel (a) heeft een minteken vóór de integraal die overblijft. Houd dat teken bij in beide toepassingen van de formule." },
+    { expr: "tan(x)^5/5", hint: "De machtsregel geldt voor machten van x zelf. Volgens de kettingregel is de afgeleide hiervan tan⁴ x maal sec² x, niet tan⁴ x." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Gebruik de formule twee keer: met $n = 2$ om van de vierde macht naar de tweede te gaan, en met $n = 0$ om van de tweede macht naar de integraal van $1$ te gaan.
+
+<Step title="Van de vierde macht naar de tweede">
+
+Met $n = 2$:
+
+<Formula label="De formule met $n = 2$" tex="\int \tan^4 x\,dx = \frac13\tan^3 x - \int \tan^2 x\,dx" cite="mit" at="Part II, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Van de tweede macht naar een constante">
+
+Met $n = 0$, waarbij $\tan^0 x = 1$:
+
+<Formula label="De formule met $n = 0$" tex="\int \tan^2 x\,dx = \tan x - \int 1\,dx = \tan x - x + c" cite="mit" at="Part II, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Combineer ze">
+
+<Formula label="Integraal van de vierde macht van de tangens" tex="\int \tan^4 x\,dx = \frac13\tan^3 x - \tan x + x + c" cite="mit" at="Part II, Problem 3(b) (our own solution)" />
+
+In $x = 0$ zijn de drie termen nul, dus de primitieve waar het vak om vraagt, heeft $c = 0$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Differentieer: $\tan^2 x\,\sec^2 x - \sec^2 x + 1 = \tan^2 x\,\sec^2 x - \tan^2 x = \tan^2 x\,(\sec^2 x - 1) = \tan^4 x$. Een getal als tweede controle (van onszelf): van $x = 0$ tot $\pi/4$, waar $\tan x$ stijgt van $0$ tot $1$, geeft de formule $\tfrac13 - 1 + \tfrac{\pi}{4} = 0.1187$. Dat is positief en ruim onder $\pi/4 = 0.785$, zoals het moet: op dit interval ligt $\tan^4 x$ tussen $0$ en $1$, en het interval heeft lengte $\pi/4$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De integraal van de secans met breuksplitsing" points={4} mit="Part II, Problem 4">
+
+De lessen vinden $\int \sec x\,dx$ met een truc: vermenigvuldig en deel door $\sec x + \tan x$. Hier vind je haar langs een weg die geen truc nodig heeft, alleen een substitutie en breuksplitsing.
+
+<Part label="a" points={3}>
+
+Controleer dat
+
+<Formula label="De secans herschreven" tex="\sec x = \frac{\cos x}{1 - \sin^2 x}" cite="mit" at="Part II, Problem 4(a), p. 2" />
+
+Bepaal daarna $\int \sec x\,dx$ met een substitutie voor $\sin x$ en breuksplitsing. Het resultaat moet in $x$ worden uitgedrukt.
+
+Geef in het vak de primitieve die nul is in $x = 0$, voor $-\pi/2 < x < \pi/2$. Het vak accepteert elke juiste vorm, dus het kan niet zien of je deze weg hebt gevolgd: beoordeel dat zelf met de uitwerking.
+
+<Hint>
+
+Voor de controle: wat is $1 - \sin^2 x$?
+
+</Hint>
+
+<Hint>
+
+Stel $u = \sin x$. De $\cos x$ in de teller (numerator) is precies wat $du$ nodig heeft, en wat overblijft is een breuk in $u$ zonder goniometrie.
+
+</Hint>
+
+<Hint>
+
+Ontbind de noemer (denominator) $1 - u^2$ in factoren en splits de breuk in tweeën, met de afdekmethode (cover-up method). Let op het teken als je een breuk met $1 - u$ in de noemer integreert.
+
+</Hint>
+
+<Answer id="p4-a" label="$\int \sec x\,dx =$" expr="(1/2)*log((1 + sin(x))/(1 - sin(x)))"
+  vars={{ x: [0.2, 1.3] }}
+  mistakes={[
+    { expr: "(1/2)*log((1 - sin(x))/(1 + sin(x)))", hint: "De breuk staat op zijn kop, en daardoor is dit het tegengestelde van het juiste antwoord. De integraal van 1/(1 − u) is −ln|1 − u|: de kettingregel brengt een minteken mee." },
+    { expr: "log((1 + sin(x))/(1 - sin(x)))", hint: "Dat is twee keer het juiste antwoord. Elk van de twee partiële breuken heeft een coëfficiënt: bepaal die met de afdekmethode." },
+    { expr: "(1/2)*log(1 - sin(x)^2)", hint: "Dit is gelijk aan ln cos x, met afgeleide −tan x. De twee logaritmen moeten tegengestelde tekens hebben, omdat de integraal van 1/(1 − u) gelijk is aan −ln|1 − u|." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Met $u = \sin x$ wordt de integraal van de secans de integraal van $1/(1 - u^2)$, een rationale functie (rational function). Breuksplitsing verdeelt haar in twee breuken die elk integreren tot een logaritme.
+
+<Step title="Controleer het herschrijven">
+
+Omdat $1 - \sin^2 x = \cos^2 x$, geldt
+
+<Formula label="Controle van de herschreven secans" tex="\frac{\cos x}{1 - \sin^2 x} = \frac{\cos x}{\cos^2 x} = \frac{1}{\cos x} = \sec x" cite="mit" at="Part II, Problem 4(a) (our own solution)" />
+
+</Step>
+
+<Step title="Substitueer voor de sinus">
+
+Stel $u = \sin x$, dus $du = \cos x\,dx$:
+
+<Formula label="De integraal van de secans als rationale integraal" tex="\int \sec x\,dx = \int \frac{\cos x\,dx}{1 - \sin^2 x} = \int \frac{du}{1 - u^2}" cite="mit" at="Part II, Problem 4(a) (our own solution)" />
+
+</Step>
+
+<Step title="Breuksplitsing">
+
+De noemer ontbindt in $(1 - u)(1 + u)$, dus stel op:
+
+<Formula label="Opzet van de breuksplitsing" tex="\frac{1}{(1 - u)(1 + u)} = \frac{A}{1 - u} + \frac{B}{1 + u}" cite="mit" at="Part II, Problem 4(a) (our own solution)" />
+
+De afdekmethode van de les (aantekeningen bij college 29, pagina's 1–2) geeft de coëfficiënten. Voor $A$ dek je de factor $1 - u$ af en vul je $u = 1$ in in wat overblijft: $A = 1/(1 + 1) = \tfrac12$. Voor $B$ dek je $1 + u$ af en vul je $u = -1$ in: $B = 1/(1 - (-1)) = \tfrac12$.
+
+</Step>
+
+<Step title="Integreer">
+
+<Formula label="De twee breuken integreren" tex="\int \frac{du}{1 - u^2} = \frac12\int \frac{du}{1 - u} + \frac12\int \frac{du}{1 + u} = -\frac12\ln|1 - u| + \frac12\ln|1 + u| + c" cite="mit" at="Part II, Problem 4(a) (our own solution)" />
+
+Het minteken van de eerste logaritme komt van de kettingregel: de afgeleide van $\ln|1 - u|$ is $-1/(1 - u)$.
+
+</Step>
+
+<Step title="Terug naar $x$">
+
+Voeg de logaritmen samen en vul $u = \sin x$ in:
+
+<Formula label="Integraal van de secans, eerste vorm" tex="\int \sec x\,dx = \frac12\ln\left|\frac{1 + \sin x}{1 - \sin x}\right| + c" cite="mit" at="Part II, Problem 4(a) (our own solution)" />
+
+Voor $-\pi/2 < x < \pi/2$ zijn $1 + \sin x$ en $1 - \sin x$ allebei positief, dus daar mogen de absolutewaardestrepen weg. In $x = 0$ is de breuk $1$ en haar logaritme $0$: de primitieve voor het vak heeft $c = 0$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Differentieer $\tfrac12\ln(1 + \sin x) - \tfrac12\ln(1 - \sin x)$:
+
+<Formula label="De eerste vorm differentiëren" tex="\frac12\cdot\frac{\cos x}{1 + \sin x} + \frac12\cdot\frac{\cos x}{1 - \sin x} = \frac{\cos x}{2}\cdot\frac{(1 - \sin x) + (1 + \sin x)}{1 - \sin^2 x} = \frac{\cos x}{\cos^2 x} = \sec x" cite="mit" at="Part II, Problem 4(a) (our own solution)" />
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={1}>
+
+De lessen geven de integraal van de secans in een andere vorm:
+
+<Formula label="Integraal van de secans, bekende vorm" tex="\int \sec x\,dx = \ln|\sec x + \tan x| + c" cite="reading1" at="pp. 3–4" />
+
+(De aantekeningen drukken haar af zonder de absolutewaardestrepen.) Laat zien dat je resultaat van onderdeel (a) dezelfde formule is. De hint van MIT: vermenigvuldig de breuk binnen de logaritme in teller en noemer met $1 + \sin x$, en onthoud dat $\tfrac12\ln u = \ln\sqrt{u}$.
+
+<Hint>
+
+Na het vermenigvuldigen is de noemer $(1 - \sin x)(1 + \sin x)$. Welk kwadraat is dat?
+
+</Hint>
+
+<Hint>
+
+Teller en noemer zijn nu allebei kwadraten. De factor $\tfrac12$ vóór de logaritme trekt de wortel uit de breuk.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Vermenigvuldigen met $1 + \sin x$ maakt van de teller en de noemer kwadraten. De factor $\tfrac12$ haalt de kwadraten dan weg.
+
+<Step title="Maak kwadraten">
+
+<Formula label="De breuk als kwadraat" tex="\frac{1 + \sin x}{1 - \sin x} = \frac{(1 + \sin x)^2}{(1 - \sin x)(1 + \sin x)} = \frac{(1 + \sin x)^2}{1 - \sin^2 x} = \left(\frac{1 + \sin x}{\cos x}\right)^2" cite="mit" at="Part II, Problem 4(b) (our own solution)" />
+
+</Step>
+
+<Step title="Trek de wortel">
+
+De halve logaritme van een kwadraat is de logaritme van de absolute waarde van wat gekwadrateerd werd:
+
+<Formula label="Van de eerste vorm naar de bekende vorm" tex="\frac12\ln\left(\frac{1 + \sin x}{\cos x}\right)^2 = \ln\left|\frac{1 + \sin x}{\cos x}\right| = \ln\left|\frac{1}{\cos x} + \frac{\sin x}{\cos x}\right| = \ln|\sec x + \tan x|" cite="mit" at="Part II, Problem 4(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Probeer een getal (van onszelf): in $x = \pi/6$, waar $\sin x = \tfrac12$, geeft de eerste vorm $\tfrac12\ln(1.5/0.5) = \tfrac12\ln 3 = 0.5493$. Daar is $\sec x = 2/\sqrt3$ en $\tan x = 1/\sqrt3$, dus de bekende vorm geeft eveneens $\ln(3/\sqrt3) = \ln\sqrt3 = 0.5493$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="De eerste bult van de cosinus, gewenteld" points={3} mit="Part II, Problem 5">
+
+De grafiek van $y = \cos x$ begint in haar top, $y = 1$ in $x = 0$, en daalt tot de $x$-as in $x = \pi/2$. Neem het gebied onder deze eerste bult: onder de grafiek, boven de $x$-as, voor $0 \le x \le \pi/2$. (Het opgavenblad van MIT zegt alleen "the first hump", de eerste bult. Dat het dit gebied bedoelt, is onze interpretatie: als je het om de $y$-as wentelt, beschrijft het ook de helft van de bult links van de as.)
+
+Wentel het gebied om de $y$-as. Bepaal het volume $V$ van het lichaam met de schillenmethode. Geef het als decimaal getal, in drie decimalen nauwkeurig.
+
+<Hint>
+
+Een schil op afstand $x$ van de as heeft omtrek $2\pi x$, dikte $dx$ en als hoogte de hoogte van de grafiek op die afstand $x$.
+
+</Hint>
+
+<Hint>
+
+De integrand is een product van $x$ en een goniometrische functie (trigonometric function). Integreer partieel, en kies voor $u$ de factor die eenvoudiger wordt als je hem differentieert.
+
+</Hint>
+
+<Answer id="p5-volume" label="$V =$ (3 decimalen)" value="3.586" tolerance="0.002" calc="p5-volume" />
+
+<Solution>
+
+**Het idee.** Elke schil heeft volume $2\pi x\cos x\,dx$. Het product $x\cos x$ wordt partieel geïntegreerd, met $x$ als de factor die gedifferentieerd wordt.
+
+<Step title="Stel de schillen op">
+
+Een schil op afstand $x$ heeft hoogte $\cos x$, omtrek $2\pi x$ en dikte $dx$ (aantekeningen bij college 22, pagina 3):
+
+<Formula label="De bult met schillen" tex="V = \int_0^{\pi/2} 2\pi x\cos x\,dx" cite="mit" at="Part II, Problem 5 (our own solution)" />
+
+</Step>
+
+<Step title="Integreer partieel">
+
+De formule van de les is
+
+<Formula label="Partieel integreren" tex="\int u\,v'\,dx = u\,v - \int u'\,v\,dx" cite="reading4" at="p. 1" />
+
+Neem $u = x$ en $v' = \cos x$. Dan is $u' = 1$ en $v = \sin x$:
+
+<Formula label="Het product van $x$ en de cosinus" tex="\int x\cos x\,dx = x\sin x - \int \sin x\,dx = x\sin x + \cos x + c" cite="mit" at="Part II, Problem 5 (our own solution)" />
+
+</Step>
+
+<Step title="Vul de grenzen in">
+
+<Formula label="Volume onder de bult" tex="V = 2\pi\Big[x\sin x + \cos x\Big]_0^{\pi/2} = 2\pi\left(\frac{\pi}{2} - 1\right) = \pi^2 - 2\pi = 3.586" cite="mit" at="Part II, Problem 5 (our own solution)" />
+
+In $x = \pi/2$ is de uitdrukking tussen de haken $\tfrac{\pi}{2}\cdot 1 + 0$, en in $x = 0$ is ze $0 + 1$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De afgeleide van $x\sin x + \cos x$ is $\sin x + x\cos x - \sin x = x\cos x$, zoals het moet. De grootte is ook redelijk. Het lichaam past binnen een cilinder (cylinder) met straal $\pi/2$ en hoogte $1$, met volume $\pi(\pi/2)^2 = 7.752$. Het bevat de kegel (cone) met hetzelfde grondvlak en dezelfde hoogte, omdat de grafiek van de cosinus boven de rechte lijn van $(0, 1)$ naar $(\pi/2, 0)$ ligt; de kegel heeft een derde van het volume van de cilinder, $2.584$. En $3.586$ ligt tussen die twee.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel I van Problem Set 7 van MIT (20 punten bij MIT, hier zonder score) is een lijst korte oefeningen uit sectie E van de Supplementary Notes van het vak. David Jerison, die ze schreef, werkte ze ook uit, in sectie S. Beide staan op MIT OpenCourseWare onder dezelfde licentie als de rest van het vak, dus ze zijn hier niet herschreven: open [de oefeningen (sectie E)](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/e_exrcs_scsn_1_7/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT (sectie S)](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/s_solutns_exrcis/).
+
+Een oefeningnummer zoals 5D-7 betekent sectie 5, groep D, oefening 7; een letter erachter is een van de onderdelen. MIT gaf deze op, college voor college (de collegenummers zijn die van deze site):
+
+| Voor | Oefeningen in sectie E |
+|---|---|
+| College 27: [goniometrische integralen](/courses/18-01/trig-integrals), en directe substitutie | 5B-9, 5B-11, 5B-13, 5B-16; 5C-5, 5C-7, 5C-9, 5C-11 |
+| College 28: [inverse substitutie](/courses/18-01/inverse-substitution) en kwadraatafsplitsen (completing the square) | 5D-1, 5D-2, 5D-7, 5D-10 |
+| College 29: [breuksplitsing](/courses/18-01/partial-fractions) | 5E-2, 5E-3, 5E-5, 5E-6, 5E-10h |
+| College 30: [partieel integreren](/courses/18-01/integration-by-parts) en reductieformules | 5F-1a, 5F-2d en daarna 5F-2b, 5F-3 |
+
+De eerste rij is dezelfde lijst als de laatste rij van [Opgavenset 6](/courses/18-01/18-01-problem-set-6): MIT verplaatste die oefeningen van die set naar deze. Bij 5E-10h merkt MIT op dat je het kwadraat moet afsplitsen. Het opgavenblad noemt ook het volgende college, over parametervergelijkingen (parametric equations), booglengte (arc length) en oppervlakte (surface area), maar geeft de oefeningen daarvan op bij Problem Set 8. De lijst van MIT noemt ook paragrafen uit het leerboek van Simmons om te lezen. Die horen niet bij deze pagina. Op het opgavenblad van MIT hebben de vier rijen de koppen Lecture 25, 27, 28 en 29, de nummers in de kalender van Fall 2006.
