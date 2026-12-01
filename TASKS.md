@@ -1,4 +1,31 @@
-# Two accounts, two computers: who does what (2026-11-26)
+# Tasks
+
+## One account from 2026-12-01 (owner decision)
+
+**The two-account setup has ended.** From 2026-12-01 the owner works with **one Claude Code account only** (the former Account A, on the Windows PC). Everything below "Two accounts, two computers" is kept as a record: the status board, change requests, ownership table and the rules about the other account no longer apply. At the switch, everything was merged: `nl/b` (head 6f2a783) and `d8/test` are fully contained in `nl/a` = `origin/main` (ef850e7). Do not push to `nl/b` again.
+
+How to work now:
+- Branch `nl/a` (or a short-lived branch from `main`); merge into `main` when a batch is reviewed and `npm run build` shows `0 error(s)`. No status board, no change requests: this account owns every file.
+- Still in force from the old rules: run the checks before every commit (never `--no-verify`); at most 3 agents at once; stop at 85% of the 5-hour window and write a "Resume here" note below; no em dashes, no OpenStax, nothing marked "All rights reserved"; MIT PDFs stay outside the repository. Model choice for translators and reviewers: Opus for both (D10, docs/nl/PILOT-8286.md); the Fable re-review sample of Opus-on-Opus problem sets after 2026-12-03 (old rule 10) still stands.
+- Commit and push only when the owner asks (AGENTS.md), unless the owner starts a run that says otherwise.
+
+### Open work (taken over from both accounts)
+
+Dutch translation (docs/DUTCH-PLAN.md):
+- [ ] High School Block 8, the last 8 pages: the-big-bang, the-first-elements, cosmic-microwave-background, dark-matter, dark-energy, inflation, towards-the-universe-open-questions, hs-8-practice (former B; method: `python3 -I docs/nl/tools/extract.py hs-8 <out.md>` plus `docs/nl/tools/NOTES-HS7-HS8.md`; translator, `parity.py`, reviewer, fix).
+- [ ] Dutch step title in `content-nl/year-0/hs-7/spectra-in-astronomy.mdx` after the English fix ("The other lines"), and its `translatedFrom`.
+- [ ] 8.286 Problem Sets 3 to 10 in Dutch (after the weekly reset of 2026-12-03), then Years I, II and IV as DUTCH-PLAN.md orders them, then Years III and V (former B's share).
+- [ ] Check and finish the interface texts in `lib/i18n/nl.ts` (A's first drafts) and the Dutch About, Privacy, Accessibility and offline texts.
+- [ ] Read-aloud in Dutch (Phase 1b): `pageSpeechLang()` from the element's own `lang`; check the Dutch spoken names in `data/symbols-nl.json` against STIJL.md and TERMEN.md; Δt as one factor in `lib/speech-nl.ts` ("gedeeld door de grootheid hoofdletter delta t"); "x index i" against "x f".
+- [ ] Glossary in Dutch (`data/glossary-nl/`), then Dutch Glossary, Symbols and Review pages, then the glossary panel texts.
+- [ ] TERMEN.md: three rows should follow A's additions (affiene connectie, reheating, Bose–Einstein forms).
+- [ ] D8 on Vercel (OWNER-TODO §14), if still wanted after the production measurement.
+
+Waiting on the owner: a deploy of `main`; the first-visit decision (OWNER-TODO §14); spot checks (`inflation-overview`, High School lesson 1.2 and a practice set); the Higgs spelling; STIJL.md open questions ("High School", "Jaar I"); TERMEN.md decisions 8, 24 to 30 to look over.
+
+---
+
+# Two accounts, two computers: who does what (2026-11-26, ended 2026-12-01; record only)
 
 Two Claude Code accounts work on this repository at the same time, on two different computers: **Account A** and **Account B**. They cannot see or talk to each other; they coordinate only through Git and this file.
 

@@ -1,5 +1,7 @@
 # A Dutch version of Open Cosmology (plan, 2026-11-30)
 
+**One account from 2026-12-01 (owner decision):** the split over Account A and Account B below is history. One account now does all the work, Account B's share included (the rest of High School Block 8, Years III and V, the glossary, the interface texts and Dutch read-aloud); open tasks are at the top of TASKS.md. At most 3 agents at once.
+
 **Status (2026-11-30):** agreed by both accounts; the owner's decisions are in §10. **The owner gave the go on 2026-11-30** (TASKS.md, "Dutch translation").
 **Repository:** `stefan123-physics/open-cosmology-en-nl` is the only working repository (owner decision 2026-11-30, §7.7). Setup and the switch of opencosmology.eu: [EN-NL-SETUP.md](EN-NL-SETUP.md).
 **Written by:** Account B (the 8 GB Linux PC), at the owner's request, and updated the same day with Account A's (the Windows PC's) answers, after the chat of 2026-11-29 ("Website naar Nederlands vertalen") in which the size of the work and the Vercel limits were first discussed.
