@@ -1041,7 +1041,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | Maxwell relations | de relaties van Maxwell | ook: de Maxwell-relaties | `maxwell-relations` |
 | chemical potential | de chemische potentiaal |  | `chemical-potential` |
 | grand potential | de grootkanonieke potentiaal | ? ook: de grote potentiaal | `grand-potential` |
-| Bose–Einstein condensation | de Bose-Einsteincondensatie | ? spelling ook: Bose-Einstein-condensatie | `bose-einstein-condensation` |
+| Bose–Einstein condensation | de condensatie van Bose en Einstein | besluit 2 (2026-12-01, follows the additions) | `bose-einstein-condensation` |
 | critical temperature | de kritische temperatuur | ook: de kritieke temperatuur | `critical-temperature` |
 | superfluid | de supervloeistof | bijvoeglijk: superfluïde | `superfluid` |
 | superconductivity | de supergeleiding |  | `superconductivity` |
@@ -1270,7 +1270,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 |---|---|---|---|
 | 3-sphere | de 3-sfeer | ook: de driedimensionale bol(oppervlak) | `3-sphere` |
 | Abelian | abels | ook: abelse groep, commutatief | `abelian` |
-| affine connection | de affiene samenhang | ? ook: de affiene connectie | `affine-connection` |
+| affine connection | de affiene connectie | besluit 14 (2026-12-01, follows the additions) | `affine-connection` |
 | antineutrino | het antineutrino |  | `antineutrino` |
 | apparent brightness | de schijnbare helderheid |  | `apparent-brightness` |
 | Big Bang | de oerknal | besluit 17 (eigenaar) | `big-bang` |
@@ -1404,7 +1404,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | radius of curvature | de kromtestraal |  | `radius-of-curvature` |
 | recombination | de recombinatie |  | `recombination` |
 | redshift | de roodverschuiving |  | `redshift` |
-| reheating | de herverhitting | ? ook: de heropwarming, "reheating" (Engels) | `reheating` |
+| reheating | *reheating* (het opnieuw verhitten van het heelal) | besluit 21 (2026-12-01, follows the additions) | `reheating` |
 | relativistic mass | de relativistische massa |  | `relativistic-mass` |
 | relativity of simultaneity | de relativiteit van gelijktijdigheid |  | `relativity-of-simultaneity` |
 | repulsive gravity | de afstotende zwaartekracht |  | `gravitational-repulsion` |
@@ -1541,8 +1541,8 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | correlation | de correlatie |  | `correlation` |
 | moment | het moment |  | `moment-statistics` |
 | Boltzmann distribution | de Boltzmannverdeling |  | `boltzmann-distribution` |
-| Bose distribution | de Boseverdeling | ook: de Bose-Einsteinverdeling | `bose-distribution` |
-| Fermi–Dirac distribution | de Fermi-Diracverdeling | ? spelling ook: Fermi-Dirac-verdeling | `fermi-dirac-distribution` |
+| Bose distribution | de Boseverdeling | ook: de verdeling van Bose en Einstein (besluit 2) | `bose-distribution` |
+| Fermi–Dirac distribution | de verdeling van Fermi en Dirac | besluit 2 (2026-12-01, follows the additions) | `fermi-dirac-distribution` |
 | Maxwell distribution | de Maxwellverdeling | ook: de snelheidsverdeling van Maxwell | `maxwell-distribution` |
 | Boyle temperature | de Boyletemperatuur |  | `boyle-temperature` |
 | charge density wave | de ladingsdichtheidsgolf |  | `charge-density-wave` |
@@ -2589,6 +2589,51 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | second of arc | de boogseconde | | 8-286-problem-set-2 |
 | gravitational repulsion, repulsive gravity | de afstotende zwaartekracht | the main row is under "repulsive gravity"; not "gravitationele afstoting" | radiation-dominated-universe |
 | Bose–Einstein / Fermi–Dirac (distribution, occupation numbers) | van Bose en Einstein / van Fermi en Dirac | decision 2; the main list's hyphenated forms should follow | neutrinos-and-particle-counting |
+
+## Additions of 2026-12-01 (single account)
+
+Terms settled in the 2026-12-01 runs (review files in `reviews-nl/8.01/`, `reviews-nl/8.286/`, `reviews-nl/year-0/hs-8/`, `reviews-nl/18.01/`).
+
+| English | Nederlands | Note | Page |
+|---|---|---|---|
+| tip (of an arrow) | de kop | | vectors |
+| rate of change | de veranderingssnelheid | | position-and-velocity-1d |
+| position coordinate | de plaatscoördinaat | | position-and-velocity-1d |
+| uniform circular motion | de eenparige cirkelbeweging | never shortened | uniform-circular-motion |
+| banked curve | de verkante bocht | | 8-01-problem-set-3 |
+| Newton's shell theorem | de schilstelling van Newton | decision 26 | expanding-sphere |
+| capstan | de kaapstander | | 8-01-problem-set-4 |
+| rope friction | de touwwrijving | | massive-rope |
+| impulse–momentum theorem | het impulsprincipe | | elastic-collisions |
+| coordinate time | de coördinatentijd | "-en-" compounds | falling-into-a-black-hole |
+| reddening (dust) | de verroding | | supernova-evidence |
+| ä (spoken) | a twee punt | | dark-energy |
+| a bare ratio | 1 : 6 | spaces around the colon | 8-286-problem-set-* |
+| fit (of data) | de fit | | inflation-solutions |
+| momentum, impulse (pronoun) | de impuls, de stoot: hij/zijn | decided 2026-12-01 | what-is-momentum |
+| right-hand side (of an equation) | het rechterlid | never "de limiet rechts" for the limit there | lhopital-rule |
+| right-hand limit (one-sided) | de rechterlimiet | | lhopital-rule |
+| l'Hôpital's rule | de regel van l'Hôpital | capital L only at the start of a sentence | lhopital-rule |
+| ray | de halfrechte | | polar-coordinates |
+| polar equation | de poolvergelijking | | polar-coordinates |
+| wedge (polar area) | de (smalle) sector | | polar-coordinates |
+| moving exponent | de veranderlijke exponent | | lhopital-rule |
+| rate of growth / rate of decay | de groeisnelheid / de afnamesnelheid | | improper-integrals |
+| tail (of an integral or series) | de staart | | infinite-series |
+| iff | precies dan als | | improper-integrals |
+| borderline case, crossover | het grensgeval | never "het omslagpunt" | infinite-series |
+| comparison (test) | gewoon vergelijken (comparison) | never "gewone vergelijking" (reads as an equation) | improper-integrals |
+| limit comparison | de limietvergelijkingstest | | improper-integrals |
+| integral comparison | de vergelijking met een integraal | owner may prefer "de integraaltest" | improper-integrals |
+| to overhang (block stack) | uitsteken | never "overhellen" (= tilt) | taylor-series |
+| harmonic sum | de harmonische som | | infinite-series |
+| binomial series | de binomiaalreeks | | taylor-series |
+| spherical cap / spherical section | de bolkap / de bolzone | | 18-01-problem-set-2 |
+| rate of outflow (litres per minute) | de uitstroom | never "uitstroomsnelheid" (= exhaust speed in 8.01) | 18-01-problem-set-1 |
+| extra credit | de bonusopgave (extra credit) | | 18-01-problem-set-2 |
+| interval of uncertainty | het onzekerheidsinterval | | 18-01-problem-set-3 |
+| to sweep out (a curve / an area) | beschrijven / bestrijken | | 18-01-problem-set-3 |
+| concave down (where English avoids the term) | buigt naar beneden, naar beneden gekromd | | 18-01-problem-set-1 |
 
 ## Account B additions
 
