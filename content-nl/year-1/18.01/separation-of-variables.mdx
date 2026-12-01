@@ -1,0 +1,136 @@
+---
+translatedFrom: "4d7fe7243284"
+status: reviewed
+title: Differentiaalvergelijkingen en het scheiden van variabelen
+summary: "Een differentiaalvergelijking verbindt een functie met haar veranderingssnelheid. Als dy/dx een functie van x keer een functie van y is, breng je alle y's naar de ene kant en alle x'en naar de andere, neem je primitieven, en krijg je een impliciete formule voor de oplossing. De willekeurige constante geeft een hele familie oplossingen; een beginwaarde kiest er één uit. Let op oplossingen die je verliest door te delen, en op plaatsen waar de vergelijking niet gedefinieerd is."
+quiz:
+  - question: "Welke vergelijking kun je oplossen door de variabelen te scheiden?"
+    choices: ["$dy/dx = x + y$", "$dy/dx = x^2 y^3$", "$dy/dx = \\sin(xy)$", "$dy/dx = x - y^2$"]
+    explanation: "$x^2y^3$ is een functie van $x$ keer een functie van $y$, dus $dy/y^3 = x^2\\,dx$. De andere laten zich niet zo splitsen."
+  - question: "De algemene oplossing van $dy/dx = -xy$ is $y = a e^{-x^2/2}$. Welke $a$ geeft $y(0) = 3$?"
+    choices: ["$a = 1$", "$a = 3$", "$a = e^3$", "$a = \\ln 3$"]
+    explanation: "$y(0) = a e^0 = a$, dus $a = 3$ en $y = 3e^{-x^2/2}$."
+  - question: "Welke oplossing mis je als je $dy/dx = -xy$ oplost door te delen door $y$?"
+    choices: ["$y = e^{-x^2/2}$", "$y = -e^{-x^2/2}$", "$y = 0$", "geen"]
+    explanation: "Delen door $y$ veronderstelt $y \\ne 0$; de constante $y = 0$ is ook een oplossing van de vergelijking en moet er weer bij."
+  - question: "De hoeveelheid van een isotoop voldoet aan $dN/dt = -\\lambda N$ en halveert elke 8,0 dagen. Welk deel is er na 24 dagen nog over?"
+    choices: ["1/3", "1/4", "1/8", "1/24"]
+    explanation: "$N = N_0 e^{-\\lambda t}$ halveert elke 8,0 dagen; 24 dagen is drie halveringstijden: $(1/2)^3 = 1/8$."
+flashcards:
+  - front: "Het scheiden van variabelen voor $dy/dx = f(x)\\,g(y)$"
+    back: "$\\dfrac{dy}{g(y)} = f(x)\\,dx$; integreer: $H(y) = F(x) + c$ met $H' = 1/g$, $F' = f$; dan $y = H^{-1}(F(x) + c)$ als je kunt inverteren."
+  - front: "Algemene oplossing tegenover particuliere oplossing"
+    back: "De algemene oplossing is de hele familie (een parameter, bijvoorbeeld $y = ae^{-x^2/2}$); een beginwaarde zoals $y(0) = 3$ kiest één lid uit."
+  - front: "Twee waarschuwingen bij het scheiden van variabelen"
+    back: "Door te delen door $g(y)$ kun je oplossingen verliezen (bijvoorbeeld $y = 0$); en de vergelijking kan ergens niet gedefinieerd zijn (bijvoorbeeld in $x = 0$ of bij $y = 0$), waar oplossingen kunnen ophouden of zich vertakken."
+leadsTo:
+  - "Bepaalde integralen: oppervlakten, en de tweede helft van de cursus."
+  - "Exponentiële uitdijing: met een constante Hubbleparameter geeft da/a = H dt dat a ∝ e^(Ht)."
+  - "De kosmologische constante: vacuümenergie maakt de uitdijing exponentieel."
+---
+
+Het college verbetert eerst een teken van de vorige keer: de twee constanten in het voorbeeld met $\sin x\cos x$ voldoen aan $c_2 - c_1 = \tfrac12$, zoals op de [pagina over primitieven](/courses/18-01/antiderivatives) (transcript, pagina 1). Daarna sluit het het deel over toepassingen van het differentiëren (differentiation) af met een eerste kennismaking met **differentiaalvergelijkingen** (differential equations), een hele cursus op zich (18.03), en één methode die precies past bij de differentialen (differentials) van het vorige college.
+
+## De eenvoudigste soort
+
+De eenvoudigste differentiaalvergelijking is $dy/dx = f(x)$. De oplossing ervan is de primitieve (antiderivative), $y = \int f(x)\,dx$, en voor dit college geldt de vergelijking daarmee als opgelost (transcript, pagina 1; aantekeningen, pagina 1). Met differentialen geschreven luidt ze $dy = f(x)\,dx$, en beide kanten integreren geeft hetzelfde (pagina 5).
+
+## Een eerste echt voorbeeld
+
+Nu hangt de veranderingssnelheid (rate of change) af van $y$ en van $x$ (transcript, pagina's 1–3; aantekeningen, pagina's 1–2):
+
+<Formula label="Voorbeeld 2" tex="\frac{dy}{dx} + xy = 0, \quad\text{dat wil zeggen}\quad \frac{dy}{dx} = -xy" cite="reading2" at="pp. 1–2" />
+
+In de quantummechanica (quantum mechanics) heet de operator $\frac{d}{dx} + x$ de **annihilatieoperator** (annihilation operator); daar beschrijft deze vergelijking de grondtoestand (ground state) van de harmonische oscillator (harmonic oscillator), zie pagina's 1–2. De truc is om de **variabelen te scheiden** (separate the variables): deel door $y$ en vermenigvuldig met $dx$, zodat alle $y$'s links staan en alle $x$'en rechts. Neem dan van beide kanten een primitieve (pagina 2; aantekeningen, pagina 1):
+
+<Formula label="Scheiden en integreren" tex="\frac{dy}{y} = -x\,dx \;\Rightarrow\; \ln|y| = -\frac{x^2}{2} + c \;\Rightarrow\; y = a\,e^{-x^2/2}" cite="reading1" at="p. 1" />
+
+De e-macht nemen (exponentiating) geeft $|y| = e^c e^{-x^2/2}$, dus $y = \pm e^c e^{-x^2/2}$; samen met $y = 0$ (hieronder) is dat elke constante $a$, positief, negatief of nul (transcript, pagina's 2–4). Controleer door te differentiëren: $\frac{d}{dx}\big(ae^{-x^2/2}\big) = a(-x)e^{-x^2/2} = -xy$ (pagina 3). Deze klokvormige functie is ook de **normale verdeling** (normal distribution) uit de kansrekening (pagina 3).
+
+<Plot variable="x" domain={[-3, 3]} range={[-1.5, 2.5]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "2*exp(-x^2/2)", label: "a = 2" },
+    { expr: "exp(-x^2/2)", label: "a = 1" },
+    { expr: "0*x", label: "a = 0", dash: true },
+    { expr: "-exp(-x^2/2)", label: "a = −1" }
+  ]}
+  caption="Vier leden van de familie (family) $y = a e^{-x^2/2}$, de oplossingen van $dy/dx = -xy$, getekend uit de formule. Een beginwaarde (starting value) $y(0)$ kiest het lid uit: $y(0) = a$." />
+
+## De algemene methode
+
+De methode werkt altijd als de vergelijking deze vorm heeft (transcript, pagina 3; aantekeningen, pagina 2)
+
+<Formula label="Separabele vergelijking" tex="\frac{dy}{dx} = f(x)\,g(y) \;\Rightarrow\; \frac{dy}{g(y)} = f(x)\,dx \;\Rightarrow\; H(y) = F(x) + c" cite="reading1" at="p. 2" />
+
+waarin $H(y) = \int dy/g(y)$ en $F(x) = \int f(x)\,dx$, functies van verschillende variabelen. De stap van het scheiden is de enige slimme, en hij werkt omdat je met de notatie van Leibniz differentialen kunt behandelen als gewone getallen (pagina 3). $H(y) = F(x) + c$ is een **impliciete** (implicit) vergelijking voor $y$. Om haar **expliciet** (explicit) te maken, inverteer je: $y = H^{-1}(F(x) + c)$. De inverse is vaak rommelig, dus de impliciete vorm laat je soms zoals ze is (pagina 3). In voorbeeld 2 is $f(x) = -x$, $g(y) = y$, $H(y) = \ln|y|$ en $F(x) = -x^2/2$ (transcript, pagina 3; de aantekeningen, pagina 2, drukken $f(x) = x$ af en laten het minteken weg).
+
+## Opmerkingen over constanten en verloren oplossingen
+
+Het college maakt drie opmerkingen en doet daarna $dy/dx = f(x)$ opnieuw met scheiden, zoals in de eerste paragraaf (transcript, pagina's 4–6):
+
+- **Verloren oplossingen.** Delen door $y$ veronderstelde $y \ne 0$, dus de methode mist de saaie maar echte oplossing $y = 0$. Kijk elke keer dat je door iets deelt wat er gebeurt als het nul is.
+- **Eén constante is genoeg.** $\ln|y| + c_1 = -x^2/2 + c_2$ schrijven levert niets nieuws op: $c_2 - c_1$ is gewoon één constante.
+- **De constante verandert van vorm.** Vlak na het integreren wordt ze opgeteld, maar na een niet-lineaire (nonlinear) stap zoals de e-macht nemen wordt ze een vermenigvuldigende constante, en in het algemeen kan ze overal in de formule terechtkomen.
+
+De familie $y = ae^{-x^2/2}$ is de **algemene oplossing** (general solution). Extra informatie over de waarden, niet over de veranderingssnelheid, kiest één lid uit: als $y(0) = 3$, dan is $a e^0 = 3$, dus $y = 3e^{-x^2/2}$ (pagina's 5–6). Differentiaalvergelijkingen in toepassingen drukken meestal een evenwicht uit, bijvoorbeeld tussen de versnelling (acceleration) en de luchtweerstand (air resistance) van een vallend voorwerp (pagina 6).
+
+<WorkedExample title="Halveringstijden">
+<Problem>
+De hoeveelheid $N$ van een radioactief isotoop (isotope) voldoet aan $dN/dt = -\lambda N$, en halveert elke 8,0 dagen. Bepaal $N(t)$, $\lambda$ en het deel dat na 24 dagen over is.
+</Problem>
+<Step title="Scheiden">
+$dN/N = -\lambda\,dt$, dus $\ln N = -\lambda t + c$ en $N = N_0 e^{-\lambda t}$, met $N_0 = N(0)$.
+</Step>
+<Step title="Vervaltempo">
+$e^{-\lambda \cdot 8.0} = \tfrac12$ geeft $\lambda = \ln 2/8.0 \approx 0.0866$ per dag.
+</Step>
+<Step title="Na 24 dagen">
+24 dagen is drie halveringstijden (half-lives): $N/N_0 = e^{-3\ln 2} = (\tfrac12)^3 = \tfrac18$.
+</Step>
+</WorkedExample>
+
+## Een meetkundig voorbeeld
+
+Zoek krommen (curves) waarvan de raaklijn (tangent line) in elk punt **twee keer zo steil** is als de halfrechte (ray) van de oorsprong (origin) naar dat punt (transcript, pagina's 7–8; aantekeningen, pagina 3). De halfrechte naar $(x, y)$ heeft helling (slope) $y/x$, dus
+
+<Formula label="Voorbeeld 3" tex="\frac{dy}{dx} = \frac{2y}{x} \;\Rightarrow\; \frac{dy}{y} = \frac{2\,dx}{x} \;\Rightarrow\; \ln|y| = 2\ln|x| + c \;\Rightarrow\; y = a x^2" cite="reading2" at="pp. 7–8" />
+
+De oplossingen zijn parabolen (parabolas), naar boven of naar beneden geopend, plus $y = 0$. Controle: $dy/dx = 2ax = 2ax^2/x = 2y/x$ voor elke $a$ (pagina 8). (De lijst van voorbeelden in de aantekeningen bevat "$y = -2y^2$" waar $y = -2x^2$ bedoeld is, aantekeningen, pagina 3.)
+
+Een subtiliteit: de vergelijking is **niet gedefinieerd in $x = 0$** (we hebben door $x$ gedeeld). De vergelijking geeft daar geen helling, dus de waarde in $x = 0$ legt de oplossing niet vast: een kromme kan binnenkomen langs de ene halve parabool en vertrekken langs een andere. Zie de oplossingen als halve parabolen die vanuit de oorsprong vertrekken (pagina's 8–9).
+
+## Krommen die loodrecht snijden
+
+Zoek nu de krommen die al die parabolen **loodrecht** (at right angles) snijden (transcript, pagina's 9–10; aantekeningen, pagina 4). Hun helling is min het omgekeerde (negative reciprocal) van de helling $2y/x$ van de parabool:
+
+<Formula label="Voorbeeld 4" tex="\frac{dy}{dx} = -\frac{x}{2y} \;\Rightarrow\; 2y\,dy = -x\,dx \;\Rightarrow\; y^2 = -\frac{x^2}{2} + c \;\Rightarrow\; \frac{x^2}{2} + y^2 = a^2" cite="reading2" at="p. 9" />
+
+Deze keer **werkt niet elke constante**: $c$ moet positief zijn, dus schrijf haar als $a^2$. De krommen zijn ellipsen (ellipses), met horizontale halve as (semi-axis) $\sqrt2\,a$ en verticale halve as $a$: iets breder dan ze hoog zijn (pagina 9). (De aantekeningen zeggen dat de verhouding van de assen 2 is; ze is $\sqrt2$, aantekeningen, pagina 4.)
+
+Expliciet opgelost is $y = \pm\sqrt{a^2 - x^2/2}$: een ellips is geen functie, dus elke oplossing is een bovenste of een onderste helft. Elke oplossing **houdt op** bij $y = 0$, waar $x = \pm\sqrt2\,a$ en de helling $-x/(2y)$ oneindig is: de vergelijking zelf voorspelt daar een verticale raaklijn (pagina 10). Eerder moesten we oplossingen toevoegen; hier geven sommige constanten er helemaal geen.
+
+<WorkedExample title="Een oplossing die ophoudt">
+<Problem>
+Los $dy/dx = y^2$ op met $y(0) = 1$. Voor welke $x$ heeft de oplossing zin?
+</Problem>
+<Step title="Scheiden">
+$dy/y^2 = dx$, dus $-1/y = x + c$. In $x = 0$ geeft $y = 1$ dat $c = -1$, dus $y = \dfrac{1}{1 - x}$.
+</Step>
+<Step title="Controleren en interpreteren">
+$dy/dx = \dfrac{1}{(1 - x)^2} = y^2$. De oplossing groeit steeds sneller en wordt oneindig in $x = 1$, hoewel de vergelijking zelf er overal onschuldig uitziet. De oplossing heeft dus alleen zin voor $x < 1$, het interval rond het beginpunt waarop ze eindig blijft. Scheiden vindt zulke oplossingen, maar je moet zelf aflezen waar ze bestaan.
+</Step>
+</WorkedExample>
+
+Het college eindigt met een korte herhaling voor het tweede tentamen, van zes onderwerpen: lineaire en kwadratische benaderingen (linear and quadratic approximations), het schetsen van $y = f(x)$, maximum- en minimumproblemen, gekoppelde veranderingssnelheden (related rates), primitieven en het scheiden van variabelen, en de middelwaardestelling (mean value theorem) (transcript, pagina 10; aantekeningen, pagina 4). Het vat het deel samen met zijn hoofdthema: informatie over de afgeleide (derivative), en soms de tweede afgeleide (second derivative), vertelt je iets over de functie zelf, van benaderingen aan het begin van het deel tot differentiaalvergelijkingen aan het eind (transcript, pagina 10).
+
+<Callout kind="cosmology" title="Exponentiële uitdijing">
+De Hubbleparameter (Hubble rate) is $H = \dot a/a$. In een heelal dat door vacuümenergie (vacuum energy) wordt beheerst, blijft $H$ constant, dus $da/dt = Ha$: dezelfde soort vergelijking als radioactief verval (radioactive decay), met het tegengestelde teken. Scheid: $da/a = H\,dt$, dus $\ln a = Ht + c$ en $a(t) = a_0 e^{Ht}$. Afstanden verdubbelen elke $\ln 2/H$. Dit is de uitdijing (expansion) van de inflatie (inflation) in het vroege heelal; en als donkere energie (dark energy) een kosmologische constante (cosmological constant) is, is het ook waar ons heelal naartoe gaat naarmate donkere energie de overhand krijgt. Een constante $H$ geldt dan exact voor een vlak heelal (flat universe).
+</Callout>
+
+## Samenvatting
+
+- $dy/dx = f(x)$ los je op met een primitieve. Voor $dy/dx = f(x)\,g(y)$ scheid je: $dy/g(y) = f(x)\,dx$, integreer tot $H(y) = F(x) + c$, en inverteer als dat lukt.
+- Voorbeeld: $dy/dx = -xy$ geeft $y = ae^{-x^2/2}$ voor elke constante $a$; $y(0)$ legt $a$ vast.
+- Eén constante is genoeg, en na de e-macht nemen vermenigvuldigt ze in plaats van dat ze wordt opgeteld.
+- Door te delen kun je oplossingen verliezen ($y = 0$); punten waar de vergelijking niet gedefinieerd is ($x = 0$, $y = 0$) kunnen oplossingen laten vertakken of ophouden; en soms geeft niet elke constante een oplossing.
+- Meetkunde: krommen waarvan de raaklijn twee keer zo steil is als de halfrechte vanuit de oorsprong, zijn de parabolen $y = ax^2$; de krommen die daar loodrecht op staan, zijn de ellipsen $x^2/2 + y^2 = a^2$.
