@@ -1,0 +1,221 @@
+---
+translatedFrom: "28d9beef8f1d"
+status: reviewed
+title: Afgeleiden van sinus en cosinus, en de product- en quotiëntregel
+summary: "De afgeleide van sin x is cos x, en de afgeleide van cos x is −sin x. Beide volgen uit de somformules en twee limieten in nul, die een tekening van de eenheidscirkel verklaart: korte stukken kromme zijn bijna recht. Een tweede, zuiver meetkundig argument geeft hetzelfde resultaat, en werkt alleen met hoeken in radialen. Twee algemene regels, voor producten en quotiënten, vergroten sterk wat we kunnen differentiëren."
+quiz:
+  - question: "Wat is de afgeleide van $\\cos x$?"
+    choices: ["$\\sin x$", "$-\\sin x$", "$\\cos x$", "$-\\cos x$"]
+    explanation: "De somformule $\\cos(x + \\Delta x) = \\cos x\\cos\\Delta x - \\sin x\\sin\\Delta x$ en de twee limieten A en B geven $-\\sin x$."
+  - question: "Op welke twee limieten steunt het bewijs?"
+    choices: ["$\\dfrac{\\sin\\theta}{\\theta} \\to 0$ en $\\dfrac{1 - \\cos\\theta}{\\theta} \\to 1$", "$\\dfrac{\\sin\\theta}{\\theta} \\to 1$ en $\\dfrac{\\cos\\theta - 1}{\\theta} \\to 0$", "$\\sin\\theta \\to 1$ en $\\cos\\theta \\to 0$", "$\\dfrac{\\theta}{\\sin\\theta} \\to 0$ en $\\cos\\theta \\to 1$"]
+    explanation: "Eigenschap B: $\\sin\\theta/\\theta \\to 1$ (de pees en de boog zijn bijna even lang). Eigenschap A: $(\\cos\\theta - 1)/\\theta \\to 0$ (de tussenruimte tussen die twee krimpt sneller dan θ)."
+  - question: "Waarom moet de hoek in radialen gemeten worden om $\\dfrac{d}{dx}\\sin x = \\cos x$ te laten gelden?"
+    choices: ["Rekenmachines werken alleen in radialen", "Omdat het bewijs de lengte van een koorde vergelijkt met de lengte van een boog, en alleen radialen de hoek meten met die booglengte", "Omdat de sinus periodiek is", "Het maakt niet uit"]
+    explanation: "De stap $\\sin\\theta/\\theta \\to 1$ vergelijkt de verticale koorde (de pees) met de boog met lengte θ. Dat werkt alleen als θ de booglengte op de eenheidscirkel is, en dat is precies wat een radiaal is. In graden zou de helling van de sinus in 0 gelijk zijn aan $\\pi/180$."
+  - question: "Wat is volgens de productregel de afgeleide van $x^2\\sin x$?"
+    choices: ["$2x\\cos x$", "$2x\\sin x + x^2\\cos x$", "$2x\\sin x - x^2\\cos x$", "$x^2\\cos x$"]
+    explanation: "$(uv)' = u'v + uv'$ met $u = x^2$, $v = \\sin x$: $2x\\sin x + x^2\\cos x$."
+  - question: "Voor welke $x$ geeft de quotiëntregel geen $(u/v)'$?"
+    choices: ["Waar $u = 0$", "Waar $v = 0$", "Waar $u' = 0$", "Nooit"]
+    explanation: "$(u/v)' = (u'v - uv')/v^2$ heeft alleen betekenis waar $v \\neq 0$; waar $v = 0$ is het quotiënt $u/v$ zelf niet gedefinieerd."
+flashcards:
+  - front: "Afgeleiden van sinus en cosinus (x in radialen)"
+    back: "$\\dfrac{d}{dx}\\sin x = \\cos x$, $\\dfrac{d}{dx}\\cos x = -\\sin x$"
+  - front: "Waarom de afgeleiden in 0 alles bepalen"
+    back: "De afgeleiden van cos en sin in $x = 0$ zijn de limieten A (= 0) en B (= 1); de somformules brengen ze naar elke $x$"
+  - front: "Meetkundig bewijs dat (sin θ)′ = cos θ"
+    back: "Een punt dat op de eenheidscirkel van hoek θ naar θ + Δθ beweegt, stijgt met $\\Delta y \\approx \\Delta\\theta\\cos\\theta$"
+  - front: "Somformules"
+    back: "$\\sin(a + b) = \\sin a\\cos b + \\cos a\\sin b$, $\\cos(a + b) = \\cos a\\cos b - \\sin a\\sin b$"
+  - front: "Productregel"
+    back: "$(uv)' = u'v + uv'$: verander één factor tegelijk"
+  - front: "Quotiëntregel"
+    back: "$\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$, waar $v \\neq 0$"
+leadsTo:
+  - "De bewijzen van de product- en quotiëntregel, en de kettingregel voor functies van functies."
+  - "De versnelling van een cirkelbeweging volgt uit het differentiëren van cos θ(t) en sin θ(t), samen met de kettingregel."
+  - "Een gesloten heelal groeit als een cycloïde, a/√k = α(1 − cos θ); voor zijn uitdijingssnelheid zijn precies deze afgeleiden nodig."
+---
+
+Het doel van het eerste deel van 18.01 is dat je elke functie die we tegenkomen kunt differentiëren (differentiate). College 3 voegt de goniometrische functies (trigonometric functions) toe, en twee krachtige algemene regels. (OpenCourseWare noemt David Jerison als docent van de opgenomen colleges; volgens de geschreven aantekeningen bij dit college werd het in 2006 gegeven door Kobi Kremnizer.)
+
+## Twee soorten formules voor afgeleiden
+
+Er zijn twee soorten formules voor afgeleiden (derivative formulas). **Specifieke** formules geven de afgeleide van één bepaalde functie, zoals $x^n$ of $1/x$ uit college 1. **Algemene** formules zeggen hoe je afgeleiden combineert, wat de functies ook zijn: de afgeleide van een som is de som van de afgeleiden, en een constante factor (constant factor) gaat onveranderd mee.
+
+<Formula label="Som- en constanteregel" tex="(u + v)' = u' + v', \qquad (cu)' = cu' \quad (c \text{ constant})" cite="reading2" at="p. 1" />
+
+Beide volgen meteen uit de definitie: het differentiequotiënt (difference quotient) van $u + v$ valt uiteen in het differentiequotiënt van $u$ plus dat van $v$, en elk daarvan gaat naar zijn afgeleide.
+
+<Formula label="Bewijs van de somregel" tex="\frac{(u+v)(x+\Delta x) - (u+v)(x)}{\Delta x} = \frac{u(x+\Delta x) - u(x)}{\Delta x} + \frac{v(x+\Delta x) - v(x)}{\Delta x} \;\to\; u'(x) + v'(x)" cite="reading1" at="PDF p. 2" />
+
+Met een paar specifieke formules en deze algemene regels kunnen we al elke polynoom (polynomial) differentiëren. Dit college voegt de sinus (sine) en de cosinus (cosine) toe.
+
+## De afgeleide van sin x
+
+Begin, zoals altijd, met het differentiequotiënt, en gebruik de somformule (addition formula) voor de sinus:
+
+<Formula label="Somformule voor de sinus" tex="\sin(a + b) = \sin a\cos b + \cos a\sin b" cite="reading2" at="p. 2" />
+
+met $a = x$ en $b = \Delta x$:
+
+<Formula label="Differentiequotiënt van de sinus" tex="\frac{\sin(x + \Delta x) - \sin x}{\Delta x} = \frac{\sin x\cos\Delta x + \cos x\sin\Delta x - \sin x}{\Delta x}" cite="reading2" at="pp. 1–2" />
+
+$\Delta x = 0$ invullen geeft $0/0$, zoals bij elke afgeleide. De truc is **de termen zo te groeperen dat elke nul boven een nul blijft staan**. Omdat $\cos 0 = 1$, valt de term $\sin x\cos\Delta x$ alleen weg tegen $-\sin x$, dus die twee horen bij elkaar:
+
+<Formula label="De termen groeperen" tex="\frac{\sin(x + \Delta x) - \sin x}{\Delta x} = \sin x\,\frac{\cos\Delta x - 1}{\Delta x} + \cos x\,\frac{\sin\Delta x}{\Delta x}" cite="reading2" at="p. 2" />
+
+Twee limieten (limits) uit college 2 maken het af. Noem ze A en B:
+
+<Formula label="De limieten A en B" tex="\text{A:}\ \lim_{\Delta x\to 0}\frac{\cos\Delta x - 1}{\Delta x} = 0, \qquad \text{B:}\ \lim_{\Delta x\to 0}\frac{\sin\Delta x}{\Delta x} = 1" cite="reading2" at="pp. 2–3" />
+
+De eerste term gaat naar $\sin x \cdot 0$, de tweede naar $\cos x \cdot 1$:
+
+<Formula label="Afgeleide van de sinus" tex="\frac{d}{dx}\sin x = \cos x" cite="reading2" at="p. 3" />
+
+## De afgeleide van cos x
+
+Dezelfde stappen werken voor de cosinus, met zijn eigen somformule:
+
+<Formula label="Somformule voor de cosinus" tex="\cos(a + b) = \cos a\cos b - \sin a\sin b" cite="reading2" at="p. 3" />
+
+<Formula label="Differentiequotiënt van de cosinus, opnieuw gegroepeerd" tex="\frac{\cos(x + \Delta x) - \cos x}{\Delta x} = \cos x\,\frac{\cos\Delta x - 1}{\Delta x} - \sin x\,\frac{\sin\Delta x}{\Delta x}" cite="reading2" at="p. 3" />
+
+Door A verdwijnt de eerste term, door B gaat de tweede naar $-\sin x$:
+
+<Formula label="Afgeleide van de cosinus" tex="\frac{d}{dx}\cos x = -\sin x" cite="reading2" at="p. 3" />
+
+Het minteken is het cruciale verschil.
+
+<Plot variable="x" domain={[0, 6.2832]} range={[-1.4, 1.4]} xLabel="x (radialen)" yLabel="waarde"
+  curves={[
+    { expr: "sin(x)", label: "sin x" },
+    { expr: "cos(x)", label: "cos x (de helling van sin x)", dash: true },
+    { tangentOf: 0, at: "a" }
+  ]}
+  params={{ a: { value: 1, min: 0, max: 6.28, step: 0.02, label: "a" } }}
+  points={[{ curve: 0, at: "a" }]}
+  caption="$\sin x$ en $\cos x$, berekend uit hun formules. De rechte lijn is de raaklijn (tangent) aan $\sin x$ in $x = a$ (verschuif de schuifregelaar): haar helling (slope) is altijd gelijk aan de hoogte van de gestreepte kromme (curve) van $\cos x$ bij dezelfde $a$. Waar $\sin x$ een top heeft ($a \approx 1.57$), is de raaklijn horizontaal en gaat $\cos x$ door nul."
+/>
+
+## Alles komt van één plek
+
+Kijk naar de afgeleiden **in nul**. Volgens de definitie, en omdat $\cos 0 = 1$ en $\sin 0 = 0$, geldt
+
+<Formula label="Afgeleiden in nul" tex="\frac{d}{dx}\cos x\,\Big|_{x=0} = \lim_{\Delta x\to 0}\frac{\cos\Delta x - 1}{\Delta x}, \qquad \frac{d}{dx}\sin x\,\Big|_{x=0} = \lim_{\Delta x\to 0}\frac{\sin\Delta x}{\Delta x}" cite="reading2" at="pp. 3–4" />
+
+Dat zijn precies A en B. Het bewijs laat dus iets opvallends zien: de veranderingssnelheid (rate of change) van sinus en cosinus in **één** punt, $x = 0$, legt haar overal vast. De somformules brengen haar de cirkel rond.
+
+## Waarom A en B gelden: korte stukken kromme zijn bijna recht
+
+Sinus en cosinus zijn meetkundig gedefinieerd, dus de bewijzen zijn meetkundig. Noem $\Delta x$ voortaan een hoek $\theta$, en teken die in het middelpunt van de **eenheidscirkel** (unit circle). Dan is $\sin\theta$ de verticale afstand van de cirkel tot de horizontale as, en, gemeten in radialen (radians), is $\theta$ ook de **lengte van de boog** (arc length) die de hoek afsnijdt.
+
+**B.** Verdubbel de tekening, met een kopie van de hoek onder de as. Het lijkt op een boog met zijn pees: de pees is de verticale koorde (chord), met lengte $2\sin\theta$, en de boog is de cirkelboog, met lengte $2\theta$. Dus
+
+<Formula label="Pees gedeeld door boog" tex="\frac{\sin\theta}{\theta} = \frac{2\sin\theta}{2\theta} = \frac{\text{lengte van de pees}}{\text{lengte van de boog}}" cite="reading2" at="p. 5" />
+
+Als $\theta$ krimpt, wordt de boog recht en worden de twee lengten bijna gelijk, dus de verhouding gaat naar 1. Het principe: **korte stukken kromme zijn bijna recht**.
+
+**A.** Schrijf de limiet met een positieve teller (numerator), $(1 - \cos\theta)/\theta$. In dezelfde boog is de afstand van het middelpunt tot de pees $\cos\theta$, dus $1 - \cos\theta$ is de kleine **tussenruimte** tussen de pees en het midden van de boog. Zoom in terwijl $\theta$ krimpt, zodat de tekening groot genoeg blijft om te zien: de boog wordt plat tegen de pees en de tussenruimte verdwijnt. Zowel de tussenruimte als $\theta$ gaat naar 0, maar de tussenruimte veel sneller, dus
+
+<Formula label="De tussenruimte gaat sneller naar nul" tex="\lim_{\theta\to 0}\frac{1 - \cos\theta}{\theta} = 0" cite="reading2" at="pp. 5–6 and 9" />
+
+<Plot variable="x" domain={[-0.1, 1.2]} range={[-1.05, 1.05]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "cos(th * s)", y: "sin(th * s)", range: [-1, 1], label: "de boog: een cirkelboog met lengte 2θ" },
+    { x: "cos(th)", y: "sin(th) * s", range: [-1, 1], label: "de pees: een koorde met lengte 2 sin θ", dash: true },
+    { x: "cos(th) + (1 - cos(th)) * s", y: "0", range: [0, 1], label: "de tussenruimte 1 − cos θ" }
+  ]}
+  params={{ th: { value: 0.8, min: 0.05, max: 1.5, step: 0.05, label: "\\theta\\ (\\text{rad})" } }}
+  caption="De boog en zijn pees op de eenheidscirkel (middelpunt in de oorsprong), getekend uit $x = \cos s$, $y = \sin s$ voor $-\theta \le s \le \theta$. Maak $\theta$ kleiner met de schuifregelaar: de lengte $2\sin\theta$ van de pees en de lengte $2\theta$ van de boog worden bijna gelijk (limiet B), terwijl de tussenruimte $1 - \cos\theta$ ertussen veel sneller krimpt dan $\theta$ (limiet A)."
+/>
+
+## Radialen, geen graden
+
+Het bewijs van B vergelijkt een **rechte lengte** met een **booglengte** op de eenheidscirkel. Het werkt alleen als de hoek gemeten wordt met die booglengte, en dat is precies wat een radiaal is. (Voor A maakt de eenheid nauwelijks uit: een andere eenheid verandert alleen de schaal van een grootheid die naar 0 gaat.) In graden (degrees), die de cirkel in 360 willekeurige delen verdelen, gaat B mis, en daarmee beide formules:
+
+<Formula label="Alleen in radialen" tex="\frac{d}{dx}\sin x = \cos x, \qquad \frac{d}{dx}\cos x = -\sin x \qquad (x \text{ in radialen})" cite="reading2" at="p. 8" />
+
+Zoals [college 2](/courses/18-01/limits-and-continuity) liet zien: als $x$ in graden gemeten werd, zou de sinus in 0 maar $\pi/180 \approx 0.01745$ per graad stijgen, niet met 1. De formules zouden deze extra factor dan overal meedragen.
+
+## Een tweede, zuiver meetkundig bewijs
+
+Het college leidt daarna $d(\sin\theta)/d\theta = \cos\theta$ voor alle $\theta$ tegelijk af, rechtstreeks uit een tekening. Een punt $P$ beweegt rond de eenheidscirkel; zijn hoogte is $y = \sin\theta$. Schuif het een klein stukje verder, over een hoek $\Delta\theta$, naar een punt $Q$, en laat $R$ het hoekpunt zijn van de rechthoekige driehoek (right-angled triangle) met $PR$ verticaal en $RQ$ horizontaal. Dan is de verandering van de hoogte $\Delta y = PR$.
+
+- De boog van $P$ naar $Q$ heeft lengte $\Delta\theta$, en omdat korte stukken kromme bijna recht zijn, heeft het rechte lijnstuk (segment) $PQ$ bijna dezelfde lengte: $PQ \approx \Delta\theta$.
+- Het lijnstuk $PQ$ staat bijna loodrecht (perpendicular) op de straal (radius) $OP$ (in de limiet is het de raaklijn). De straal maakt de hoek $\theta$ met de horizontaal; draai beide lijnen over 90° en de horizontaal wordt de verticale $PR$, terwijl $OP$ overgaat in $PQ$. De hoek tussen $PQ$ en $PR$ is dus ook ongeveer $\theta$.
+
+In de rechthoekige driehoek $PQR$ is de verticale zijde de schuine zijde (hypotenuse) maal de cosinus van die hoek:
+
+<Formula label="Het meetkundige bewijs" tex="\Delta y = PR \approx PQ\cos\theta \approx \Delta\theta\cos\theta \quad\Longrightarrow\quad \frac{dy}{d\theta} = \lim_{\Delta\theta\to 0}\frac{\Delta y}{\Delta\theta} = \cos\theta" cite="reading2" at="pp. 9–12" />
+
+<Plot variable="x" domain={[-0.1, 1.1]} range={[-0.05, 1.1]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "cos(s)", y: "sin(s)", range: [0, 1.5708], label: "de eenheidscirkel" },
+    { x: "cos(th)", y: "sin(th) + (sin(th + dth) - sin(th)) * s", range: [0, 1], label: "PR = Δy (verticaal)" },
+    { x: "cos(th) + (cos(th + dth) - cos(th)) * s", y: "sin(th + dth)", range: [0, 1], label: "RQ (horizontaal)", dash: true },
+    { x: "cos(th) + (cos(th + dth) - cos(th)) * s", y: "sin(th) + (sin(th + dth) - sin(th)) * s", range: [0, 1], label: "PQ ≈ Δθ" },
+    { x: "cos(th) * s", y: "sin(th) * s", range: [0, 1], label: "de straal OP", dash: true }
+  ]}
+  params={{
+    th: { value: 0.6, min: 0.1, max: 1.3, step: 0.05, label: "\\theta" },
+    dth: { value: 0.3, min: 0.02, max: 0.5, step: 0.02, label: "\\Delta\\theta" }
+  }}
+  caption="De driehoek PQR van het meetkundige bewijs, berekend uit $P = (\cos\theta, \sin\theta)$ en $Q = (\cos(\theta + \Delta\theta), \sin(\theta + \Delta\theta))$, met $R$ recht boven $P$ op de hoogte van $Q$. Als $\Delta\theta$ krimpt, sluit de koorde $PQ$ dicht aan bij de boog, komt ze loodrecht op de straal $OP$ te staan en maakt ze de hoek $\theta$ met de verticale $PR$, dus $PR \approx \Delta\theta\cos\theta$."
+/>
+
+Op elke zichtbare schaal is het resultaat een benadering (approximation); in de limiet is het exact. Zo redeneren, met kleine $\Delta x$'en en $\Delta y$'s, is ook de manier waarop later de booglengte wordt opgebouwd, in 18.02, de analyse in meer variabelen (multivariable calculus).
+
+<WorkedExample title="De afgeleide van de sinus, in getallen gecontroleerd">
+<Problem>
+Schat de helling van $\sin x$ in $x = 1$ met een differentiequotiënt, $\Delta x = 0.001$, en vergelijk die met $\cos 1$.
+</Problem>
+<Step title="Differentiequotiënt">
+$(\sin 1.001 - \sin 1)/0.001 \approx 0.53988$.
+</Step>
+<Step title="De formule">
+$\cos 1 \approx 0.54030$. De twee verschillen minder dan 0,0005, en de overeenkomst wordt beter naarmate $\Delta x$ krimpt.
+</Step>
+</WorkedExample>
+
+## De product- en quotiëntregel
+
+Nog twee algemene regels, aan het eind van het college gegeven en de volgende keer bewezen, laten ons producten en quotiënten differentiëren van functies die we al kennen.
+
+<Formula label="Productregel" tex="(uv)' = u'v + uv'" cite="reading2" at="p. 12" />
+
+Je onthoudt de productregel (product rule), en je bewijst hem, door **één factor tegelijk te veranderen**: verander $u$ terwijl $v$ vast blijft, verander dan $v$ terwijl $u$ vast blijft, en tel de twee effecten op.
+
+<Formula label="Quotiëntregel" tex="\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2} \qquad (v \neq 0)" cite="reading2" at="p. 12" />
+
+De collegeaantekeningen geven het bewijs van de productregel al. Tel $u(x + \Delta x)\,v(x)$ op bij de teller van het differentiequotiënt en trek het er weer van af:
+
+<Formula label="Bewijs van de productregel" tex="\frac{(uv)(x+\Delta x) - (uv)(x)}{\Delta x} = \frac{u(x+\Delta x) - u(x)}{\Delta x}\,v(x) + u(x+\Delta x)\,\frac{v(x+\Delta x) - v(x)}{\Delta x} \;\to\; u'(x)v(x) + u(x)v'(x)" cite="reading1" at="PDF p. 3" />
+
+Daarbij is $u(x + \Delta x) \to u(x)$ gebruikt, wat volgens college 2 geldt omdat $u$ differentieerbaar (differentiable) en dus continu (continuous) is. De aantekeningen (PDF-pagina 4) beelden dit af als een rechthoek (rectangle) met zijden $u$ en $v$: $v$ met $\Delta v$ vergroten voegt een strook met oppervlakte (area) $u\,\Delta v$ toe, $u$ vergroten voegt $v\,\Delta u$ toe, en het kleine rechthoekje in de hoek, $\Delta u\,\Delta v$, is te verwaarlozen, dus de oppervlakte verandert met ongeveer $u\,\Delta v + v\,\Delta u$. Ze beginnen ook aan het bewijs van de quotiëntregel (quotient rule), op PDF-pagina 5, door $u(x + \Delta x)/v(x + \Delta x) - u(x)/v(x)$ op een gemeenschappelijke noemer (common denominator) te schrijven; het volgende college maakt beide bewijzen af.
+
+<WorkedExample title="De nieuwe regels gebruiken">
+<Problem>
+Differentieer (a) $x^2\sin x$, en bereken de waarde in $x = \pi/2$; (b) $\tan x = \sin x/\cos x$.
+</Problem>
+<Step title="(a) Productregel">
+$(x^2\sin x)' = 2x\sin x + x^2\cos x$. In $x = \pi/2$: $2 \cdot \frac{\pi}{2} \cdot 1 + \frac{\pi^2}{4} \cdot 0 = \pi \approx 3.14$.
+</Step>
+<Step title="(b) Quotiëntregel">
+Met $u = \sin x$, $v = \cos x$: $(\tan x)' = \dfrac{\cos x\cdot\cos x - \sin x\cdot(-\sin x)}{\cos^2 x} = \dfrac{1}{\cos^2 x}$, waarbij $\cos^2 x + \sin^2 x = 1$ gebruikt is. In $x = \pi/4$ is dit $1/(1/2) = 2$.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology">
+In het kosmologievak van MIT groeit en krimpt een gesloten heelal (closed universe), een heelal met genoeg materie om zijn eigen uitdijing te stoppen, als een cycloïde (cycloid): zijn schaalfactor (scale factor) $a$ en de tijd $t$ worden geschreven als $a/\sqrt k = \alpha(1 - \cos\theta)$ en $ct = \alpha(\theta - \sin\theta)$, met $\theta$ een parameter. Hoe snel het op elk moment uitdijt, $da/dt$, begint bij de twee afgeleiden van deze pagina, samen met de kettingregel (chain rule) van het volgende college, die ze combineert: $d(a/\sqrt k)/d\theta = \alpha\sin\theta$ en $c\,dt/d\theta = \alpha(1 - \cos\theta)$.
+</Callout>
+
+## Samenvatting
+
+- Formules voor afgeleiden zijn specifiek (één functie) of algemeen (hoe je afgeleiden combineert): $(u + v)' = u' + v'$, $(cu)' = cu'$.
+- Met de somformules en de limieten A, $(\cos\Delta x - 1)/\Delta x \to 0$, en B, $\sin\Delta x/\Delta x \to 1$: $\dfrac{d}{dx}\sin x = \cos x$ en $\dfrac{d}{dx}\cos x = -\sin x$.
+- A en B zijn de afgeleiden van cosinus en sinus in 0; ze leggen de afgeleiden overal vast.
+- Meetkundig: korte stukken kromme zijn bijna recht (de boog en zijn pees). De formules gelden alleen voor hoeken in radialen.
+- Een tweede tekening, een punt dat rond de eenheidscirkel beweegt, geeft rechtstreeks $\Delta y \approx \Delta\theta\cos\theta$.
+- Productregel $(uv)' = u'v + uv'$ (verander één factor tegelijk); quotiëntregel $(u/v)' = (u'v - uv')/v^2$ waar $v \neq 0$.

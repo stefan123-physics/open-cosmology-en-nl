@@ -1,0 +1,190 @@
+---
+translatedFrom: "0fc7ba0b26d9"
+status: reviewed
+title: De kettingregel en hogere afgeleiden
+summary: "Bewijzen van de product- en quotiëntregel, waarmee de machtsregel ook voor negatieve machten gaat gelden; de kettingregel, die een functie van een functie differentieert door de twee afgeleiden te vermenigvuldigen; en hogere afgeleiden, met hun notaties, van u″ tot dⁿu/dxⁿ, en het feit dat de n-de afgeleide van xⁿ gelijk is aan n!."
+quiz:
+  - question: "Wat is $\\dfrac{d}{dt}\\sin(10t)$?"
+    choices: ["$\\cos(10t)$", "$10\\cos t$", "$10\\cos(10t)$", "$\\cos 10$"]
+    explanation: "Buitenste functie de sinus, binnenste $10t$: de afgeleide van de buitenste, $\\cos(10t)$, maal de afgeleide van de binnenste, 10."
+  - question: "Wat is volgens de quotiëntregel met $u = 1$ de afgeleide van $1/v$?"
+    choices: ["$1/v'$", "$-v'/v^2$", "$v'/v^2$", "$-1/v^2$"]
+    explanation: "$(u'v - uv')/v^2$ met $u' = 0$ en $u = 1$ geeft $-v'/v^2$."
+  - question: "Wat is $\\dfrac{d}{dx}x^{-3}$?"
+    choices: ["$-3x^{-2}$", "$-3x^{-4}$", "$3x^{-4}$", "$-x^{-4}$"]
+    explanation: "De machtsregel geldt ook voor negatieve machten: $-3x^{-3-1} = -3x^{-4}$."
+  - question: "Wat is de vierde afgeleide van $\\sin x$?"
+    choices: ["$\\cos x$", "$-\\sin x$", "$-\\cos x$", "$\\sin x$"]
+    explanation: "$\\sin \\to \\cos \\to -\\sin \\to -\\cos \\to \\sin$: na vier keer differentiëren komt de sinus terug."
+  - question: "Wat is $D^5 x^5$, de vijfde afgeleide van $x^5$?"
+    choices: ["0", "5", "25", "120"]
+    explanation: "$D^n x^n = n!$, en $5! = 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120$. Nog één keer differentiëren geeft 0."
+flashcards:
+  - front: "Kettingregel"
+    back: "Als $y = f(x)$ en $x = g(t)$: $\\dfrac{dy}{dt} = \\dfrac{dy}{dx}\\,\\dfrac{dx}{dt}$, of $\\dfrac{d}{dt}f(g(t)) = f'(g(t))\\,g'(t)$"
+  - front: "Afgeleide van het omgekeerde"
+    back: "$\\left(\\dfrac{1}{v}\\right)' = -\\dfrac{v'}{v^2}$; voor $v = x^n$ geeft dit $\\dfrac{d}{dx}x^{-n} = -nx^{-n-1}$"
+  - front: "Notaties voor de tweede afgeleide"
+    back: "$u'' = \\dfrac{d}{dx}\\dfrac{du}{dx} = \\left(\\dfrac{d}{dx}\\right)^2 u = \\dfrac{d^2u}{dx^2} = D^2u$ (de noemer is $(dx)^2$, niet $d(x^2)$)"
+  - front: "n-de afgeleide van xⁿ"
+    back: "$D^n x^n = n! = n(n-1)\\cdots 2\\cdot 1$, en $D^{n+1}x^n = 0$"
+leadsTo:
+  - "Impliciet differentiëren: de kettingregel toegepast op vergelijkingen die y alleen indirect vastleggen."
+  - "Een gesloten heelal wordt beschreven met een parameter θ, met a en t allebei functies van θ; de kettingregel maakt daar de uitdijingssnelheid da/dt van."
+---
+
+College 4 maakt de gereedschapskist voor het differentiëren (differentiating) van combinaties van functies compleet. (Het opgenomen college werd gegeven door Haynes Miller, die David Jerison verving.) Het bewijst de productregel (product rule) en de quotiëntregel (quotient rule) die aan het eind van [college 3](/courses/18-01/derivatives-of-sine-and-cosine) gegeven werden, voegt de krachtigste regel van allemaal toe, de **kettingregel** (chain rule) voor een functie van een functie, en eindigt met afgeleiden (derivatives) van afgeleiden.
+
+## De productregel, nog een keer
+
+De regel uit college 3, $(uv)' = u'v + uv'$, geeft al afgeleiden die eerder buiten bereik lagen, zoals
+
+<Formula label="Een product" tex="\frac{d}{dx}\bigl(x^n\sin x\bigr) = nx^{n-1}\sin x + x^n\cos x" cite="reading2" at="p. 1" />
+
+Langere producten kun je factor voor factor aanpakken. Om te zien waarom de regel geldt, kijk je hoeveel het product verandert als $x$ verandert met $\Delta x$. Door $u(x)\,v(x + \Delta x)$ op te tellen en weer af te trekken, splits je de verandering in een verandering van $u$ en een verandering van $v$:
+
+<Formula label="Verandering van een product" tex="\Delta(uv) = u(x+\Delta x)\,v(x+\Delta x) - u(x)\,v(x) = (\Delta u)\,v(x+\Delta x) + u(x)\,(\Delta v)" cite="reading2" at="p. 2" />
+
+Deel door $\Delta x$ en laat $\Delta x \to 0$ gaan. Omdat $v$ differentieerbaar (differentiable) is, is ze continu (continuous), dus $v(x + \Delta x) \to v(x)$:
+
+<Formula label="Productregel" tex="\frac{\Delta(uv)}{\Delta x} = \frac{\Delta u}{\Delta x}\,v(x+\Delta x) + u\,\frac{\Delta v}{\Delta x} \;\to\; \frac{du}{dx}\,v + u\,\frac{dv}{dx}" cite="reading2" at="pp. 2–3" />
+
+(De [pagina van college 3](/courses/18-01/derivatives-of-sine-and-cosine) geeft de versie van de aantekeningen, die dezelfde verandering andersom splitst, met $u(x + \Delta x)$ in de tweede term, en het beeld van de rechthoek; beide werken.)
+
+## De quotiëntregel en negatieve machten
+
+Schrijf voor een quotiënt de nieuwe waarden als $u + \Delta u$ en $v + \Delta v$ en breng het verschil op een gemeenschappelijke noemer (common denominator). De termen $uv$ vallen tegen elkaar weg:
+
+<Formula label="Verandering van een quotiënt" tex="\Delta\left(\frac{u}{v}\right) = \frac{u + \Delta u}{v + \Delta v} - \frac{u}{v} = \frac{(\Delta u)\,v - u\,(\Delta v)}{(v + \Delta v)\,v}" cite="reading2" at="pp. 3–4" />
+
+Deel door $\Delta x$ en laat $\Delta x \to 0$ gaan, met $\Delta v \to 0$ omdat $v$ continu is:
+
+<Formula label="Quotiëntregel" tex="\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2} \qquad (v \neq 0)" cite="reading2" at="pp. 3–4" />
+
+Een eerste toepassing: neem $u = 1$, dus $u' = 0$. De afgeleide van het omgekeerde (reciprocal) is
+
+<Formula label="Afgeleide van het omgekeerde" tex="\left(\frac{1}{v}\right)' = -\frac{v'}{v^2} = -v^{-2}\,v'" cite="reading2" at="p. 4" />
+
+en met $v = x^n$ geeft dit de afgeleide van een **negatieve macht** (negative power):
+
+<Formula label="Negatieve machten" tex="\frac{d}{dx}\,x^{-n} = -x^{-2n}\cdot nx^{n-1} = -n\,x^{-n-1}" cite="reading2" at="p. 5" />
+
+Dit is precies de oude machtsregel (power rule), $\frac{d}{dx}x^m = mx^{m-1}$, met $m = -n$: de regel geldt voor negatieve exponenten net zo goed als voor positieve. De aantekeningen komen op twee manieren tot hetzelfde resultaat (aantekeningen, pagina 2): door $x^{-n} = (1/x)^n$ te schrijven en de kettingregel hieronder te gebruiken met de afgeleide van $1/x$ uit college 1, en door het te schrijven als $1/u$ met $u = x^n$, zoals hier.
+
+<WorkedExample title="Een quotiënt">
+<Problem>
+Differentieer $f(x) = \dfrac{x}{x^2 + 1}$ en bepaal de helling (slope) in $x = 2$.
+</Problem>
+<Step title="Quotiëntregel">
+$u = x$, $v = x^2 + 1$, dus $u' = 1$, $v' = 2x$, en $f'(x) = \dfrac{(x^2 + 1) - x\cdot 2x}{(x^2 + 1)^2} = \dfrac{1 - x^2}{(x^2 + 1)^2}$.
+</Step>
+<Step title="In $x = 2$">
+$f'(2) = \dfrac{1 - 4}{25} = -0.12$: de grafiek daalt daar.
+</Step>
+</WorkedExample>
+
+## De kettingregel
+
+Veel functies ontstaan door eerst de ene functie toe te passen en dan een andere: een **samenstelling** (composition). Zo betekent $y = (\sin t)^{10}$, ook geschreven als $\sin^{10} t$, "neem de sinus van $t$, en dan de tiende macht". De truc is het tussenresultaat een naam te geven:
+
+<Formula label="De binnenste functie een naam geven" tex="x = \sin t, \qquad y = x^{10}" cite="reading2" at="p. 6" />
+
+Nu hangt $y$ af van $x$, en $x$ van $t$. Bij een kleine verandering $\Delta t$ valt de verandering van de tussenvariabele (intermediate variable) algebraïsch weg:
+
+<Formula label="Bewijs van de kettingregel" tex="\frac{\Delta y}{\Delta t} = \frac{\Delta y}{\Delta x}\,\frac{\Delta x}{\Delta t} \;\to\; \frac{dy}{dt} = \frac{dy}{dx}\,\frac{dx}{dt}" cite="reading2" at="p. 6" />
+
+Als $\Delta t \to 0$, gaat ook $\Delta x \to 0$, omdat $x$ een continue functie van $t$ is (aantekeningen, pagina 1). [Dit korte argument deelt door $\Delta x$, dus het neemt aan dat $\Delta x \neq 0$ voor kleine $\Delta t$; een zorgvuldig bewijs behandelt ook het geval $\Delta x = 0$, en de regel geldt in het algemeen.] De afgeleide van een samenstelling is dus het **product** van de twee afgeleiden: de "dx'en vallen tegen elkaar weg". In functienotatie, met $y = f(x)$ en $x = g(t)$:
+
+<Formula label="Kettingregel in functienotatie" tex="\frac{d}{dt}\,f(g(t)) = f'(g(t))\,g'(t)" cite="reading1" at="p. 1" />
+
+In een samenstelling doet de volgorde ertoe: met $f(x) = \sin x$ en $g(x) = x^2$ is $f(g(x)) = \sin(x^2)$ maar $g(f(x)) = \sin^2 x$, twee verschillende functies (aantekeningen, pagina 1).
+
+Terug naar het voorbeeld: de buitenste functie (outside function) is de tiende macht, de binnenste functie (inside function) de sinus. Differentieer de buitenste en laat de binnenste zoals ze is, vermenigvuldig dan met de afgeleide van de binnenste, en vul ten slotte $x = \sin t$ weer in:
+
+<Formula label="Eerste voorbeeld" tex="\frac{d}{dt}(\sin t)^{10} = 10x^9\cdot\cos t = 10\sin^9 t\,\cos t" cite="reading2" at="pp. 6–7" />
+
+Met wat oefening kan de naam voor het tussenresultaat in je hoofd blijven. Bij $\sin(10t)$ is de buitenste functie de sinus en de binnenste $10t$:
+
+<Formula label="Tweede voorbeeld" tex="\frac{d}{dt}\sin(10t) = \cos(10t)\cdot 10 = 10\cos(10t)" cite="reading2" at="p. 7" />
+
+De aantekeningen voegen een voorbeeld toe met de binnenste functie $u = 1/x$:
+
+<Formula label="Derde voorbeeld" tex="\frac{d}{dx}\cos\frac{1}{x} = \Bigl(-\sin\frac{1}{x}\Bigr)\Bigl(-\frac{1}{x^2}\Bigr) = \frac{1}{x^2}\sin\frac{1}{x}" cite="reading1" at="p. 2" />
+
+<Plot variable="x" domain={[0, 3]} range={[-6, 6]} xLabel="x" yLabel="waarde"
+  curves={[
+    { expr: "sin(x^2)", label: "sin(x²)" },
+    { expr: "2*x*cos(x^2)", label: "de afgeleide 2x cos(x²)", dash: true },
+    { tangentOf: 0, at: "a" }
+  ]}
+  params={{ a: { value: 1.5, min: 0, max: 3, step: 0.02, label: "a" } }}
+  points={[{ curve: 0, at: "a" }]}
+  caption="$\sin(x^2)$ en haar afgeleide volgens de kettingregel, $2x\cos(x^2)$, beide berekend uit hun formules. De rechte lijn is de raaklijn (tangent) in $x = a$ (schuifregelaar); haar helling is gelijk aan de hoogte van de gestreepte kromme (curve) daar (in $a = 1.5$ ongeveer −1,88). De binnenste functie $x^2$ laat $\sin(x^2)$ steeds sneller heen en weer gaan, en de factor $2x$ laat de hellingen groeien."
+/>
+
+<WorkedExample title="Een macht van een polynoom">
+<Problem>
+Differentieer $y = (3x^2 + 1)^5$ en bereken de afgeleide in $x = 1$.
+</Problem>
+<Step title="Buitenste en binnenste functie">
+Binnenste: $u = 3x^2 + 1$, met $du/dx = 6x$. Buitenste: $y = u^5$, met $dy/du = 5u^4$.
+</Step>
+<Step title="Vermenigvuldigen">
+$dy/dx = 5(3x^2 + 1)^4 \cdot 6x = 30x\,(3x^2 + 1)^4$.
+</Step>
+<Step title="In $x = 1$">
+$30 \cdot 1 \cdot 4^4 = 30 \cdot 256 = 7680$. Eerst $(3x^2 + 1)^5$ uitvermenigvuldigen en dan term voor term differentiëren geeft hetzelfde, met veel meer werk.
+</Step>
+</WorkedExample>
+
+## Hogere afgeleiden
+
+De afgeleide van een functie is een nieuwe functie, dus die kun je opnieuw differentiëren. Als je dat steeds weer doet, krijg je de **hogere afgeleiden** (higher derivatives): $u''$ is de tweede afgeleide (second derivative), de derde heeft drie accenten (primes), ook geschreven als $u^{(3)}$, en na een tijdje schrijf je $u^{(4)}$ in plaats van vier accenten. Voor de sinus:
+
+<Formula label="Afgeleiden van de sinus" tex="u = \sin x,\quad u' = \cos x,\quad u'' = -\sin x,\quad u^{(3)} = -\cos x,\quad u^{(4)} = \sin x" cite="reading2" at="p. 8" />
+
+Na vier keer differentiëren komt de sinus terug. Dat is typisch voor sinussen en cosinussen; de meeste functies herhalen zich niet.
+
+## Notaties
+
+Je kunt de afgeleide zien als een **operator**: iets wat je op een functie toepast om een nieuwe functie te maken. Ze wordt geschreven als $\frac{d}{dx}$, of gewoon $D$. De tweede afgeleide is die operator twee keer toegepast, en de notaties laten dat zien:
+
+<Formula label="Notaties voor de tweede afgeleide" tex="u'' = \frac{d}{dx}\frac{du}{dx} = \Bigl(\frac{d}{dx}\Bigr)^2 u = \frac{d^2}{dx^2}\,u = \frac{d^2u}{dx^2} = D^2u" cite="reading2" at="pp. 8–9" />
+
+De laatste notatie is de vreemdste. Haar noemer (denominator) is $(dx)^2$, een deel van het symbool voor de tweede afgeleide; hij betekent **niet** $d(x^2)$. De derde afgeleide is $d^3u/dx^3 = D^3u$, en de $n$-de wordt geschreven als $u^{(n)}$, $D^n u$ of $d^nu/dx^n$ (aantekeningen, pagina 3).
+
+## De n-de afgeleide van xⁿ
+
+Differentieer $x^n$ steeds opnieuw, voor $n = 1, 2, 3, \ldots$ Elke keer komt de exponent als factor naar voren en wordt hij één kleiner:
+
+<Formula label="Herhaalde afgeleiden van een macht" tex="Dx^n = nx^{n-1},\quad D^2x^n = n(n-1)x^{n-2},\quad D^3x^n = n(n-1)(n-2)x^{n-3},\ \ldots" cite="reading2" at="p. 9" />
+
+Na $n - 1$ stappen is alleen $x^1$ over, met de factor $n(n-1)\cdots 2$ ervoor, en nog één keer differentiëren laat een constante over:
+
+<Formula label="De n-de afgeleide van xⁿ" tex="D^n x^n = n(n-1)\cdots 2\cdot 1 = n!" cite="reading2" at="p. 10" />
+
+het getal dat **n-faculteit** (n factorial) heet. De aantekeningen bewijzen dit met **volledige inductie** (induction): het klopt voor $n = 1$, want $Dx = 1$; en als het geldt voor $n$, dan is $D^{n+1}x^{n+1} = D^n\bigl((n+1)x^n\bigr) = (n+1)\,D^n x^n = (n+1)\cdot n!$, en dat is de faculteit van $n + 1$ (aantekeningen, pagina 3). Eén afgeleide verder, $D^{n+1}x^n$, is de afgeleide van een constante: 0.
+
+<WorkedExample title="Hogere afgeleiden van x⁵">
+<Problem>
+Bepaal de derde afgeleide van $x^5$ in $x = 1$, en de vijfde afgeleide.
+</Problem>
+<Step title="Derde afgeleide">
+$D x^5 = 5x^4$, $D^2 x^5 = 20x^3$, $D^3 x^5 = 60x^2$; in $x = 1$ is dit 60.
+</Step>
+<Step title="Vijfde afgeleide">
+$D^5 x^5 = 5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$, een constante; de zesde afgeleide is 0.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology">
+In het kosmologievak van MIT wordt de grootte van een gesloten heelal (closed universe) gegeven met een parameter $\theta$: $a/\sqrt k = \alpha(1 - \cos\theta)$ en $ct = \alpha(\theta - \sin\theta)$. Zowel $a$ als $t$ is bekend als functie van $\theta$, niet $a$ als functie van $t$. De kettingregel geeft toch de uitdijingssnelheid (expansion rate): $da/dt = (da/d\theta)\,(d\theta/dt) = (da/d\theta)/(dt/d\theta)$, en met de afgeleiden van college 3 is dat $c\sqrt k\,\sin\theta/(1 - \cos\theta)$. Nog een keer differentiëren, een tweede afgeleide, vertelt of de uitdijing vertraagt.
+</Callout>
+
+## Samenvatting
+
+- Productregel: $\Delta(uv) = (\Delta u)\,v(x + \Delta x) + u\,\Delta v$ geeft $(uv)' = u'v + uv'$; in de limiet wordt de continuïteit van $v$ gebruikt.
+- Quotiëntregel: $(u/v)' = (u'v - uv')/v^2$; met $u = 1$ is $(1/v)' = -v'/v^2$, dus $\frac{d}{dx}x^{-n} = -nx^{-n-1}$: de machtsregel geldt ook voor negatieve machten.
+- Kettingregel: voor $y = f(x)$, $x = g(t)$ is $\dfrac{dy}{dt} = \dfrac{dy}{dx}\,\dfrac{dx}{dt}$, of $(f(g(t)))' = f'(g(t))\,g'(t)$; differentieer de buitenste functie, laat de binnenste staan, en vermenigvuldig met de afgeleide van de binnenste.
+- Hogere afgeleiden: $u''$, $u^{(3)}$, $u^{(n)} = D^nu = d^nu/dx^n$; de sinus herhaalt zich na vier keer differentiëren.
+- $D^nx^n = n!$ (met volledige inductie), en $D^{n+1}x^n = 0$.
