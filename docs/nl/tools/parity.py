@@ -47,7 +47,7 @@ def prose_numbers(body, english):
 
 bad = 0
 for slug in sys.argv[2:]:
-    en_f = next(repo.glob(f"content/**/{slug}.mdx")); nl_f = repo / str(en_f.relative_to(repo)).replace("content/", "content-nl/", 1)
+    en_f = next(repo.glob(f"content/**/{slug}.mdx")); nl_f = repo / en_f.relative_to(repo).as_posix().replace("content/", "content-nl/", 1)
     if not nl_f.exists():
         print(f"{slug}: no Dutch file"); bad += 1; continue
     (efm, eb), (nfm, nb) = split(en_f.read_text(encoding="utf-8")), split(nl_f.read_text(encoding="utf-8"))

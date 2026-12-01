@@ -1,0 +1,20 @@
+Reviewer: Opus. Pair: content/year-0/hs-8/the-big-bang.mdx / content-nl/year-0/hs-8/the-big-bang.mdx.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Intro, "Deze les vraagt wat er bij dat begin was, wat de naam "oerknal" …" | minor | First prose use of "oerknal" has no English bracket; the bracket "(Big Bang)" comes only at the second use ("De oerknal (Big Bang) gebeurde dus niet …"). | "wat de naam "oerknal" (Big Bang) eigenlijk betekent"; drop the bracket in the later sentence. |
+| 2 | Afkoelen terwijl de ruimte uitdijt, "… de temperatuur (temperature) van een zwart lichaam altijd …" | minor | First use of "zwart lichaam" has no English bracket; the bracket "(black body)" is put at a later use (Drie bewijsstukken, item 3). | "van een zwart lichaam (black body)"; in item 3 just "een zwart lichaam van $2.725\ \text{K}$". |
+| 3 | Several places: "zwartelichaamsstraling (black-body radiation) (les 7.2)"; "vergelijking van Friedmann (Friedmann equation) (8.286 college 7)"; "positronen (electron–positron pairs) (college 17, pagina 17)"; "verstrooien (scattering) (les 7.11)" | minor | Adjacent brackets; Block 8 rule: merge them with a semicolon. | "(black-body radiation; les 7.2)", "(Friedmann equation; 8.286 college 7)", "(electron–positron pairs; college 17, pagina 17)", "(scattering; les 7.11)". |
+| 4 | De schaalfactor, "In het algemeen gaat de dichtheid (density) van materie als $1/a^3$"; Samenvatting, "Dichtheden van materie gaan als $1/a^3$"; Afkoelen, "Als $\lambda_{\max}$ groeit zoals $a$, moet de temperatuur dalen zoals $1/a$" | minor | Calques of "goes as" / "grows like". | "is de dichtheid van materie evenredig met $1/a^3$"; "Dichtheden van materie zijn evenredig met $1/a^3$"; "Als $\lambda_{\max}$ evenredig met $a$ groeit, moet de temperatuur evenredig met $1/a$ dalen". |
+| 5 | De schaalfactor, "… komt aan met een uitrekking met de factor $1 + z = 1/a$." | minor | Awkward nominal phrasing with two "met". | "komt aan, uitgerekt met de factor $1 + z = 1/a$." |
+| 6 | Wat de theorie niet zegt, "Ze zegt niet wat het deed uitdijen" | minor | "deed uitdijen" is stilted/old-fashioned. | "Ze zegt niet waardoor het ging uitdijen" (or "wat de uitdijing veroorzaakte"). |
+| 7 | Een temperatuurklok, "Guth berekent het getal ervoor …"; "dan klopt het getal ervoor niet meer" | minor | "the number in front" as "het getal ervoor" is vague in Dutch. | "Guth berekent de factor ervoor …"; "dan klopt die factor niet meer". |
+| 8 | Uitgewerkt voorbeeld 2, stap (c), "Het echte heelal bereikte ongeveer $10^{9}\ \text{K}$ ongeveer drie minuten na het begin" | minor | Two "ongeveer" in a row without the comma the English has; reads as one run-on. | "bereikte ongeveer $10^{9}\ \text{K}$, zo'n drie minuten na het begin". |
+| 9 | Korte geschiedenis, "Alles daarvoor kennen we door berekening, gecontroleerd aan wat het heeft achtergelaten." | minor | "gecontroleerd aan" is unidiomatic for "checked by/against". | "getoetst aan wat het heeft achtergelaten". |
+| 10 | Drie bewijsstukken, item 3, "Guth noemt het een beeld … Les 8.15 bekijkt het van dichtbij." | minor | "het" has no clear neuter antecedent; the thing meant is de kosmische achtergrondstraling. | "Guth noemt die straling een beeld … Les 8.15 bekijkt haar van dichtbij." |
+
+The translation is faithful: every English sentence has its counterpart, the quiz choices and explanations keep their right/wrong sense, and the numbers and "miljard"/"biljoen" (billion/trillion) are all correct, including "tien miljard kelvin", "bijna vier miljard keer" and "één tot een paar biljoen K". Terms follow the extract (oerknal, schaalfactor, kosmische achtergrondstraling, verschuivingswet van Wien, vergelijking van Friedmann), and `\text{constant}` was rightly translated. The findings are all minor: bracket placement and merging, and a few calques.
+
+## Resolution (2026-12-01, by the translator)
+
+All 10 minor findings fixed (no errors were found). Status set to reviewed.
