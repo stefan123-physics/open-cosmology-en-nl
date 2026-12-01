@@ -1,0 +1,175 @@
+---
+translatedFrom: "35955172db9d"
+status: reviewed
+title: Impliciet differentiëren en de afgeleiden van inverse functies
+summary: "Impliciet differentiëren vindt dy/dx uit een vergelijking die y alleen indirect vastlegt: differentieer de hele vergelijking, met de kettingregel op elke y, en los dan op naar y′. Zo geldt de machtsregel ook voor gebroken machten, vind je hellingen op krommen zoals een cirkel zonder naar y op te lossen, en krijg je de afgeleiden van inverse functies: d/dx arctan x = 1/(1 + x²) en d/dx arcsin x = 1/√(1 − x²)."
+quiz:
+  - question: "Wat is de afgeleide van $x^{2/3}$?"
+    choices: ["$\\tfrac23 x^{1/3}$", "$\\tfrac23 x^{-1/3}$", "$\\tfrac32 x^{1/2}$", "$x^{-1/3}$"]
+    explanation: "De machtsregel geldt voor rationale machten: $a x^{a-1}$ met $a = \\tfrac23$ geeft $\\tfrac23 x^{-1/3}$."
+  - question: "Welke helling geeft impliciet differentiëren op de cirkel $x^2 + y^2 = 1$?"
+    choices: ["$x/y$", "$-x/y$", "$-y/x$", "$2x + 2y$"]
+    explanation: "$2x + 2yy' = 0$, dus $y' = -x/y$, geldig op zowel de bovenste als de onderste helft."
+  - question: "Wat is $\\dfrac{d}{dx}\\arctan x$ in $x = 1$?"
+    choices: ["0", "$1/2$", "1", "$\\pi/4$"]
+    explanation: "$\\dfrac{1}{1 + x^2} = \\dfrac{1}{2}$ in $x = 1$."
+  - question: "Waarom heeft impliciet differentiëren de expliciete formule voor $y$ niet nodig?"
+    choices: ["Het heeft die formule wel nodig", "Omdat de kettingregel elke $y$ verandert in $y\\,'$ maal een bekende factor, en je de vergelijking dan kunt oplossen naar $y\\,'$ in termen van $x$ en $y$", "Omdat $y$ constant is", "Omdat de afgeleide van een vergelijking altijd nul is"]
+    explanation: "De vergelijking differentiëren geeft een lineaire vergelijking in $y'$. De oplossing bevat $x$ en $y$; om de helling te krijgen heb je nog steeds het punt $(x, y)$ nodig, maar geen formule voor $y$."
+  - question: "Hoe hangt de grafiek van een inverse functie $f^{-1}$ samen met de grafiek van $f$?"
+    choices: ["Het is dezelfde grafiek", "Het is de spiegeling van de grafiek van $f$ in de lijn $y = x$", "Het is de spiegeling in de $x$-as", "Het is $1/f$"]
+    explanation: "Als je $x$ en $y$ verwisselt, gaat elk punt $(a, b)$ naar $(b, a)$: een spiegeling in de diagonaal $y = x$."
+flashcards:
+  - front: "Impliciet differentiëren, de methode"
+    back: "Differentieer beide kanten van de vergelijking naar $x$, met de kettingregel op elke $y$ (bijvoorbeeld $\\frac{d}{dx}y^2 = 2yy'$), en los dan op naar $y'$"
+  - front: "Machtsregel voor rationale machten"
+    back: "$\\dfrac{d}{dx}x^{m/n} = \\dfrac{m}{n}x^{m/n - 1}$, uit $y^n = x^m$"
+  - front: "Afgeleide van een inverse functie"
+    back: "Als $y = f(x)$, dan is $\\dfrac{d}{dy}f^{-1}(y) = \\dfrac{1}{dy/dx}$"
+  - front: "Afgeleiden van arctan en arcsin"
+    back: "$\\dfrac{d}{dx}\\arctan x = \\dfrac{1}{1 + x^2}$, $\\dfrac{d}{dx}\\arcsin x = \\dfrac{1}{\\sqrt{1 - x^2}}$"
+leadsTo:
+  - "Exponentiële functies en logaritmen: de logaritme is de inverse van de exponentiële functie, en zijn afgeleide volgt op dezelfde manier."
+  - "De leeftijd van het heelal: je vindt de tijd door dt = dx/(dx/dt) te integreren, de afgeleide van een inverse functie."
+---
+
+Met de kettingregel (chain rule) uit [college 4](/courses/18-01/chain-rule-and-higher-derivatives) op zak gebruikt college 5 hem op een slimme algebraïsche manier. Veel functies zijn gemakkelijker te beschrijven met een vergelijking waaraan ze voldoen dan met een formule. **Impliciet differentiëren** (implicit differentiation) haalt hun afgeleiden (derivatives) rechtstreeks uit die vergelijking.
+
+## Gebroken machten
+
+Tot nu toe is de machtsregel (power rule) $\frac{d}{dx}x^a = ax^{a-1}$ bewezen voor gehele getallen (whole numbers) $a$, positief en negatief. Het eerste voorbeeld breidt hem uit naar **rationale** (rational) exponenten $a = m/n$, met $m$ en $n$ geheel; met $m = 1$ zijn dit de $n$-de machtswortels (n-th roots). Begin bij
+
+<Formula label="Een rationale macht" tex="y = x^{m/n} \quad\Longleftrightarrow\quad y^n = x^m" cite="reading2" at="p. 1" />
+
+De eerste vorm kunnen we nog niet differentiëren, maar in de tweede komen alleen machten met een geheel getal als exponent voor. Differentieer beide kanten naar $x$. Links is $y$ een functie van $x$, dus is de kettingregel nodig:
+
+<Formula label="De vergelijking differentiëren" tex="\frac{d}{dx}\,y^n = \frac{d}{dy}\bigl(y^n\bigr)\,\frac{dy}{dx} = n\,y^{n-1}\,\frac{dy}{dx} = m\,x^{m-1}" cite="reading2" at="p. 2" />
+
+Eén factor, $dy/dx$, is onbekend; al het andere is bekend. Los hem op en vul $y = x^{m/n}$ weer in:
+
+<Formula label="Oplossen naar dy/dx" tex="\frac{dy}{dx} = \frac{m}{n}\,\frac{x^{m-1}}{y^{n-1}} = \frac{m}{n}\,\frac{x^{m-1}}{x^{(m/n)(n-1)}} = \frac{m}{n}\,x^{\,m - 1 - m + m/n}" cite="reading2" at="p. 2" />
+
+De exponent vereenvoudigt tot $m/n - 1 = a - 1$:
+
+<Formula label="Machtsregel voor rationale exponenten" tex="\frac{d}{dx}\,x^{a} = a\,x^{a-1}, \qquad a = \frac{m}{n}" cite="reading1" at="p. 1" />
+
+precies wat we hoopten. [Aan het eind van deze stap staat in het transcript "$a\,x^{n-1}$"; de exponent is $a - 1$, zoals in de aantekeningen.] Alles na de substitutie is rekenen met exponenten; de analyse (calculus) zit in die ene stap met de kettingregel.
+
+## Een cirkel, op twee manieren
+
+De vergelijking $x^2 + y^2 = 1$ is een cirkel. Ze geeft $y$ niet als één functie van $x$, maar je kunt haar oplossen, $y = \pm\sqrt{1 - x^2}$; neem de bovenste helft. De **expliciete** (explicit) route schrijft de wortel (square root) als een macht en gebruikt de kettingregel met $a = \tfrac12$ (het geval dat net bewezen is):
+
+<Formula label="Expliciete afgeleide" tex="y = (1 - x^2)^{1/2}, \qquad y' = \tfrac12(1 - x^2)^{-1/2}(-2x) = \frac{-x}{\sqrt{1 - x^2}}" cite="reading2" at="pp. 3–5" />
+
+De **impliciete** (implicit) route laat de vergelijking in haar eenvoudigste vorm staan en differentieert haar zoals ze er staat, met de kettingregel op $y^2$:
+
+<Formula label="Impliciete afgeleide" tex="2x + 2y\,y' = 0 \quad\Longrightarrow\quad y' = -\frac{x}{y}" cite="reading2" at="p. 4" />
+
+De twee komen overeen, want $y = \sqrt{1 - x^2}$. Het impliciete antwoord is zelfs beter: het geldt ook op de onderste helft, waar $y$ negatief is. Voor $x > 0$ is de helling (slope) negatief aan de bovenkant (de cirkel loopt naar beneden) en positief aan de onderkant (hij loopt omhoog), precies zoals $-x/y$ zegt.
+
+## Als y niet gemakkelijk te vinden is
+
+Impliciet differentiëren komt tot zijn recht als oplossen naar $y$ moeilijk is. Het voorbeeld uit het college is een vergelijking van de vierde graad (fourth-degree equation):
+
+<Formula label="Een kromme van de vierde graad" tex="y^4 + x\,y^2 - 2 = 0" cite="reading2" at="p. 5" />
+
+Ze is toevallig kwadratisch (quadratic) in $y^2$, dus ze is op te lossen, maar het resultaat is een wirwar van tot vier takken (branches):
+
+<Formula label="Expliciete oplossing" tex="y^2 = \frac{-x \pm\sqrt{x^2 + 8}}{2}, \qquad y = \pm\sqrt{\frac{-x \pm\sqrt{x^2 + 8}}{2}}" cite="reading2" at="p. 6" />
+
+Als je in plaats daarvan de oorspronkelijke vergelijking differentieert, heb je de kettingregel nodig voor $y^4$ en de productregel (product rule) voor $x\,y^2$:
+
+<Formula label="Impliciet differentiëren" tex="4y^3\,y' + y^2 + x\,(2y\,y') = 0 \quad\Longrightarrow\quad y' = \frac{-y^2}{4y^3 + 2xy}" cite="reading2" at="p. 6" />
+
+Dit geeft de helling in termen van $x$ **en** $y$, dus je hebt nog steeds het punt op de kromme (curve) nodig. In $x = 1$ voldoet $y = 1$ ($1 + 1 - 2 = 0$), en daar is
+
+<Formula label="Helling in (1, 1)" tex="y' = \frac{-1^2}{4 \cdot 1^3 + 2 \cdot 1 \cdot 1} = -\frac16" cite="reading2" at="pp. 6–7" />
+
+Voor een andere $x$, zoals $x = 2$, zou je eerst $y$ moeten vinden (uit de expliciete formule, of numeriek), maar die formule hoef je nooit te differentiëren: als het punt bekend is, volgt de helling uit eenvoudige algebra. Zoals de docent het zegt: we kunnen elke functie differentiëren die we kunnen beschrijven, maar geen functie die we helemaal niet kunnen vinden. (De aantekeningen werken een vergelijkbaar voorbeeld uit, $y^3 + xy^2 + 1 = 0$, dat $y' = -y^2/(3y^2 + 2xy)$ geeft; aantekeningen, pagina 2.)
+
+<WorkedExample title="Een helling op een ellips">
+<Problem>
+Bepaal de helling van de ellips (ellipse) $\dfrac{x^2}{4} + y^2 = 1$ in het punt $\bigl(\sqrt2, \tfrac{\sqrt2}{2}\bigr)$.
+</Problem>
+<Step title="Controleer het punt">
+$\tfrac{2}{4} + \tfrac{2}{4} = 1$: het ligt op de ellips.
+</Step>
+<Step title="Differentieer impliciet">
+$\dfrac{2x}{4} + 2y\,y' = 0$, dus $y' = -\dfrac{x}{4y}$.
+</Step>
+<Step title="Vul in">
+$y' = -\dfrac{\sqrt2}{4 \cdot \sqrt2/2} = -\dfrac{1}{2} = -0.5$.
+</Step>
+</WorkedExample>
+
+## Inverse functies
+
+De belangrijkste toepassing van impliciet differentiëren is die op **inverse functies** (inverse functions). Als $y = \sqrt x$ (voor $x > 0$), geeft kwadrateren (squaring) $y^2 = x$; de functie $g(y) = y^2$ maakt $f(x) = \sqrt x$ ongedaan. In het algemeen: als $y = f(x)$ en $g(y) = x$, dan is $g(f(x)) = x$, en heet $g$ de inverse van $f$, geschreven als $f^{-1}$:
+
+<Formula label="Inverse functie" tex="y = f(x), \qquad g(y) = x, \qquad g(f(x)) = x, \qquad g = f^{-1}" cite="reading2" at="p. 8" />
+
+Om beide in één assenstelsel te tekenen, schrijf je de inverse weer met $x$ als variabele. Dat verwisselt de rollen van $x$ en $y$: elk punt $(a, b)$ op de grafiek van $f$ wordt $(b, a)$, dus de grafiek van $f^{-1}$ is de grafiek van $f$ **gespiegeld** (reflected) **in de lijn** $y = x$ (aantekeningen, pagina 4). De wortel en het kwadraat zijn zo'n paar.
+
+Als je $f^{-1}(y) = x$ differentieert naar $x$, met de kettingregel links, krijg je de afgeleide van elke inverse functie uit de afgeleide van de functie zelf:
+
+<Formula label="Afgeleide van een inverse functie" tex="\frac{d}{dy}\bigl(f^{-1}(y)\bigr)\,\frac{dy}{dx} = 1 \quad\Longrightarrow\quad \frac{d}{dy}f^{-1}(y) = \frac{1}{dy/dx}" cite="reading1" at="p. 2" />
+
+## De afgeleide van arctan
+
+De arctangens (inverse tangent), ook geschreven als $\tan^{-1}$, is gedefinieerd door
+
+<Formula label="Arctangens" tex="y = \arctan x \quad\Longleftrightarrow\quad \tan y = x, \qquad -\frac{\pi}{2} < y < \frac{\pi}{2}" cite="reading2" at="p. 9" />
+
+Zijn grafiek is de grafiek van de tangens (tangent), tussen $-\pi/2$ en $\pi/2$, gespiegeld in de diagonaal: gedefinieerd voor elke $x$, stijgend van de horizontale asymptoot (horizontal asymptote) $y = -\pi/2$ tot $y = \pi/2$. Het enige ingrediënt dat nodig is, is de afgeleide van de tangens, die je krijgt met de quotiëntregel (quotient rule), zoals op de [pagina van college 3](/courses/18-01/derivatives-of-sine-and-cosine):
+
+<Formula label="Afgeleide van de tangens" tex="\frac{d}{dy}\tan y = \frac{1}{\cos^2 y} = \sec^2 y" cite="reading2" at="p. 10" />
+
+Differentieer $\tan y = x$ impliciet en los op:
+
+<Formula label="Impliciete stap" tex="\frac{1}{\cos^2 y}\,y' = 1 \quad\Longrightarrow\quad y' = \cos^2 y = \cos^2(\arctan x)" cite="reading2" at="p. 10" />
+
+Dat klopt, maar het is onhandig. Een rechthoekige driehoek (right triangle) maakt het eenvoudiger: $\tan y = x$ betekent een hoek $y$ met overstaande zijde (opposite side) $x$ en aanliggende zijde (adjacent side) 1, dus de schuine zijde (hypotenuse) is $\sqrt{1 + x^2}$ en $\cos y = 1/\sqrt{1 + x^2}$. Daarom is
+
+<Formula label="Afgeleide van arctan" tex="\frac{d}{dx}\arctan x = \frac{1}{1 + x^2}" cite="reading2" at="p. 11" />
+
+<Plot variable="x" domain={[-4, 4]} range={[-2, 2]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "atan(x)", label: "y = arctan x" },
+    { expr: "abs(x) < 1.45 ? tan(x) : NaN", label: "y = tan x (de kromme die gespiegeld wordt)", dash: true },
+    { expr: "1 / (1 + x^2)", label: "zijn helling 1/(1 + x²)" },
+    { expr: "x", label: "de spiegellijn y = x", dash: true }
+  ]}
+  caption="De arctangens, berekend met atan, is de tangens (tussen $-\pi/2$ en $\pi/2$, gestreept) gespiegeld in de lijn $y = x$. Zijn helling $1/(1 + x^2)$ is 1 in $x = 0$ en daalt ver van de oorsprong naar 0, waar $\arctan x$ afvlakt naar $\pm\pi/2 \approx \pm 1.57$."
+/>
+
+## De afgeleide van arcsin
+
+De arcsinus (inverse sine) gaat nog sneller, omdat zijn goniometrische identiteit (trigonometric identity) eenvoudiger is. Uit $\sin y = x$:
+
+<Formula label="Afgeleide van arcsin" tex="(\cos y)\,y' = 1 \quad\Longrightarrow\quad y' = \frac{1}{\cos y} = \frac{1}{\sqrt{1 - x^2}}" cite="reading2" at="p. 11" />
+
+met $\cos y = \sqrt{1 - \sin^2 y} = \sqrt{1 - x^2}$. Een waarschuwing: deze formules vragen om de keuze van een **tak**. Voor de arcsinus neem je $y$ tussen $-\pi/2$ en $\pi/2$, waar $\cos y \ge 0$; als je de grafiek tekent, zie je waar de formule zin heeft.
+
+<WorkedExample title="De nieuwe afgeleiden gebruiken">
+<Problem>
+Bepaal (a) de helling van $y = x^{2/3}$ in $x = 8$; (b) de hellingen van $\arctan x$ in $x = 1$ en van $\arcsin x$ in $x = 0.5$.
+</Problem>
+<Step title="(a) Rationale macht">
+$y' = \tfrac23 x^{-1/3} = \tfrac23 \cdot \tfrac12 = \tfrac13 \approx 0.333$, want $8^{1/3} = 2$.
+</Step>
+<Step title="(b) Inverse functies">
+$\dfrac{1}{1 + 1^2} = 0.5$ en $\dfrac{1}{\sqrt{1 - 0.25}} = \dfrac{1}{\sqrt{0.75}} \approx 1.155$.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology">
+De kosmologie kent dingen vaak "andersom": hoe snel de grootte van het heelal $x = a/a(t_0)$ bij elke grootte groeit, $dx/dt$, in plaats van de grootte bij elk tijdstip. De afgeleide van een inverse functie draait dit om: $dt/dx = 1/(dx/dt)$. Als je dat integreert (integrate) over alle groottes van 0 tot vandaag, krijg je de **leeftijd van het heelal** (age of the universe), de methode van het kosmologievak van MIT voor een heelal met materie, straling en vacuümenergie (vacuum energy).
+</Callout>
+
+## Samenvatting
+
+- Impliciet differentiëren: differentieer beide kanten van een vergelijking naar $x$, met de kettingregel op elke $y$, en los de lineaire vergelijking (linear equation) die je krijgt op naar $y'$.
+- Uit $y^n = x^m$ bewijst het de machtsregel voor rationale exponenten, $\frac{d}{dx}x^{m/n} = \frac{m}{n}x^{m/n - 1}$.
+- Op de cirkel $x^2 + y^2 = 1$: $y' = -x/y$, geldig op beide helften; op $y^4 + xy^2 - 2 = 0$: $y' = -y^2/(4y^3 + 2xy)$, en dat is $-1/6$ in $(1, 1)$. Voor de helling heb je het punt nodig, geen formule voor $y$.
+- De inverse $f^{-1}$ maakt $f$ ongedaan; haar grafiek is de spiegeling in $y = x$, en $\dfrac{d}{dy}f^{-1}(y) = \dfrac{1}{dy/dx}$.
+- $\dfrac{d}{dx}\arctan x = \dfrac{1}{1 + x^2}$ en $\dfrac{d}{dx}\arcsin x = \dfrac{1}{\sqrt{1 - x^2}}$; kies de tak zorgvuldig.

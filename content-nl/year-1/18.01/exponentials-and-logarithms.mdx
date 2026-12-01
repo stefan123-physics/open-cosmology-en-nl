@@ -1,0 +1,147 @@
+---
+translatedFrom: "4890d593add0"
+status: reviewed
+title: "Exponentiële functies en logaritmen: het getal e en de afgeleiden"
+summary: "De afgeleide van aˣ is aˣ maal een mysteriegetal M(a), de helling van aˣ in 0. Als je het grondtal e zo kiest dat M(e) = 1, is eˣ zijn eigen afgeleide; zijn inverse, de natuurlijke logaritme, heeft afgeleide 1/x. Als je aˣ = e^(x ln a) schrijft, zie je dat M(a) = ln a. Logaritmisch differentiëren, (ln u)′ = u′/u, werkt voor veranderlijke exponenten zoals xˣ, en geeft e = lim (1 + 1/n)ⁿ."
+quiz:
+  - question: "Wat is $\\dfrac{d}{dx}e^{5x}$?"
+    choices: ["$e^{5x}$", "$5e^{5x}$", "$5xe^{5x-1}$", "$e^{5}$"]
+    explanation: "Volgens de kettingregel wordt $e^{5x}$ vermenigvuldigd met de afgeleide van de binnenste functie, 5."
+  - question: "Wat is $\\dfrac{d}{dx}\\ln x$?"
+    choices: ["$\\ln x$", "$1/x$", "$e^x$", "$x$"]
+    explanation: "Uit $e^w = x$: $e^w\\,w' = 1$, dus $w' = 1/e^w = 1/x$."
+  - question: "Het mysteriegetal $M(a)$, de helling van $a^x$ in $x = 0$, blijkt te zijn…"
+    choices: ["$a$", "$1/a$", "$\\ln a$", "$e^a$"]
+    explanation: "$a^x = e^{x\\ln a}$, dus $\\frac{d}{dx}a^x = (\\ln a)\\,a^x$: $M(a) = \\ln a$. Bijvoorbeeld $M(2) \\approx 0.693$."
+  - question: "Wat is de afgeleide van $x^x$?"
+    choices: ["$x\\cdot x^{x-1}$", "$x^x\\ln x$", "$x^x(1 + \\ln x)$", "$x^x$"]
+    explanation: "$\\ln(x^x) = x\\ln x$, met afgeleide $\\ln x + 1$; dus $(x^x)' = x^x(1 + \\ln x)$."
+  - question: "Wat is $\\lim_{n\\to\\infty}(1 + 1/n)^n$?"
+    choices: ["1", "2", "$e$", "$\\infty$"]
+    explanation: "De logaritme ervan, $\\ln(1 + 1/n)/(1/n)$, is een differentiequotiënt van $\\ln x$ in $x = 1$, dat naar $1/1 = 1$ gaat; de limiet is dus $e^1 = e$."
+flashcards:
+  - front: "Afgeleide van aˣ"
+    back: "$\\dfrac{d}{dx}a^x = M(a)\\,a^x$ met $M(a) = \\lim_{\\Delta x\\to 0}\\dfrac{a^{\\Delta x} - 1}{\\Delta x} = \\ln a$"
+  - front: "Het getal e"
+    back: "Het grondtal met $M(e) = 1$, zodat $\\dfrac{d}{dx}e^x = e^x$; ook $e = \\lim_{n\\to\\infty}(1 + 1/n)^n \\approx 2.718$"
+  - front: "Natuurlijke logaritme"
+    back: "De inverse van $e^x$; $\\ln(x_1x_2) = \\ln x_1 + \\ln x_2$, $\\ln 1 = 0$, $\\ln e = 1$, $\\dfrac{d}{dx}\\ln x = \\dfrac1x$"
+  - front: "Logaritmisch differentiëren"
+    back: "$(\\ln u)' = \\dfrac{u'}{u}$: differentieer de logaritme en vermenigvuldig dan met $u$"
+leadsTo:
+  - "Tijdens inflatie groeit het heelal exponentieel, a(t) ∝ e^(Ht): zijn uitdijingssnelheid is de afgeleide van eˣ."
+---
+
+College 6 introduceert de laatste standaardfuncties, de exponentiële functies (exponentials) en de logaritmen (logarithms), die even fundamenteel zijn als de goniometrische functies (trigonometric functions). De afleiding volgt hetzelfde plan als voor sinus en cosinus: vind de helling (slope) in één punt, en laat een rekenregel uit de algebra haar overal naartoe brengen. Het nieuwe is dat de helling in dat ene punt eerst onbekend is, en om daaromheen te komen "ontwijkt het college bewust de vraag" (begs the question).
+
+## Exponentiële functies
+
+Begin met een positief getal $a$, het **grondtal** (base). De exponentiële functie volgt deze regels (het college leidt de laatste af uit de eerste drie):
+
+<Formula label="Rekenregels voor exponenten" tex="a^0 = 1, \quad a^1 = a, \quad a^{x_1 + x_2} = a^{x_1}\,a^{x_2}, \quad \bigl(a^{x_1}\bigr)^{x_2} = a^{x_1 x_2}" cite="reading2" at="p. 1" />
+
+Een rationale macht (rational power) $a^{m/n}$ is de $n$-de machtswortel (n-th root) van $a^m$; elke andere macht, zoals $a^{\sqrt2}$ of $a^\pi$, wordt "ingevuld" door continuïteit (continuity), en dat doet een rekenmachine met een lang decimaal getal. De grafiek van $2^x$ gaat door $(-1, \tfrac12)$, $(0, 1)$ en $(1, 2)$, en stijgt naar rechts heel snel.
+
+## De afgeleide van aˣ, op één getal na
+
+Vul de regel $a^{x + \Delta x} = a^x a^{\Delta x}$ in in het differentiequotiënt (difference quotient). De factor $a^x$ verandert niet als $\Delta x \to 0$ (hier ligt $x$ vast en beweegt $\Delta x$), dus je kunt hem buiten de limiet (limit) halen:
+
+<Formula label="Afgeleide van een exponentiële functie" tex="\frac{d}{dx}a^x = \lim_{\Delta x\to 0}\frac{a^{x+\Delta x} - a^x}{\Delta x} = a^x \lim_{\Delta x\to 0}\frac{a^{\Delta x} - 1}{\Delta x}" cite="reading2" at="p. 2" />
+
+Noem de limiet die overblijft het **mysteriegetal** (mystery number) $M(a)$:
+
+<Formula label="Het mysteriegetal" tex="M(a) = \lim_{\Delta x\to 0}\frac{a^{\Delta x} - 1}{\Delta x}, \qquad \frac{d}{dx}a^x = M(a)\,a^x" cite="reading2" at="p. 3" />
+
+Met $x = 0$ zie je wat het betekent: $M(a)$ is de **helling van de grafiek van $a^x$ in $x = 0$**. Ken je die ene helling, dan volgt de helling overal. Maar anders dan bij de sinus, waar radialen (radians) de helling 1 in 0 gaven, is er nog geen voor de hand liggende manier om $M(2)$ te vinden.
+
+## De vraag ontwijken: het getal e
+
+In plaats van $M(a)$ te berekenen, definieer je een grondtal $e$ door de eigenschap die je wilt:
+
+<Formula label="Definitie van e" tex="M(e) = 1 \qquad\Longrightarrow\qquad \frac{d}{dx}e^x = e^x" cite="reading2" at="p. 4" />
+
+$e^x$ is zijn eigen afgeleide (derivative), met helling 1 in $x = 0$. Waarom zou zo'n grondtal bestaan? Rek de grafiek van $f(x) = 2^x$ horizontaal uit: $f(kx) = 2^{kx} = (2^k)^x = b^x$ met $b = 2^k$. Volgens de kettingregel (chain rule) is de helling daarvan in 0 gelijk aan $k\,M(2)$, dus met $k = 1/M(2)$ wordt de helling precies 1, en dat grondtal $b$ is $e$ (pagina's 4–5). De aantekeningen voegen een meetkundige controle toe dat $e$ tussen 2 en 4 ligt (aantekeningen, pagina 2): de grafiek van $2^x$ buigt omhoog, dus haar helling in 0 is kleiner dan die van de koorde (secant) van $(0, 1)$ naar $(1, 2)$, en die is 1; en de helling van $4^x$ in 0 is groter dan die van de koorde van $(-\tfrac12, \tfrac12)$ naar $(0, 1)$, ook 1. [De aantekeningen drukken dat tweede punt af als $(1, 0)$; het is $(0, 1)$.]
+
+<Plot variable="x" domain={[-1.5, 1.5]} range={[0, 4]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "2^(k*x)", label: "y = 2^(kx) = (2^k)^x" },
+    { tangentOf: 0, at: "c" },
+    { expr: "e^x", label: "y = eˣ", dash: true }
+  ]}
+  params={{
+    k: { value: 1, min: 0.5, max: 2, step: 0.01, label: "k" },
+    c: { value: 0, min: -1, max: 1, step: 0.05, label: "c" }
+  }}
+  points={[{ curve: 0, at: "c" }]}
+  caption="$2^x$ uitrekken: de kromme (curve) $2^{kx}$ is de exponentiële functie met grondtal $2^k$, berekend uit haar formule, met haar raaklijn (tangent) in $x = c$ (schuifregelaar). In $c = 0$ is de helling van de raaklijn $k\ln 2$. Bij $k \approx 1.443 = 1/\ln 2$ is die helling precies 1 en valt de kromme samen met de gestreepte $e^x$: het grondtal $2^{1.443}$ is $e$."
+/>
+
+## De natuurlijke logaritme
+
+De **natuurlijke logaritme** (natural logarithm) $\ln x$ is de inverse van $e^x$: als $y = e^x$, dan is $\ln y = x$. Hij erft de rekenregels voor exponenten:
+
+<Formula label="Eigenschappen van de logaritme" tex="\ln(x_1 x_2) = \ln x_1 + \ln x_2, \qquad \ln 1 = 0, \qquad \ln e = 1" cite="reading2" at="p. 6" />
+
+Zijn grafiek is die van $e^x$ gespiegeld (reflected) in de lijn $y = x$; hij gaat door $(1, 0)$ met helling 1, en is alleen gedefinieerd voor $x > 0$, omdat $e^x$ altijd positief is. Zijn afgeleide volgt uit impliciet differentiëren (implicit differentiation), zoals voor elke inverse functie (inverse function) in [college 5](/courses/18-01/implicit-differentiation). Schrijf $w = \ln x$ als $e^w = x$ en differentieer:
+
+<Formula label="Afgeleide van ln x" tex="e^w\,\frac{dw}{dx} = 1 \quad\Longrightarrow\quad \frac{dw}{dx} = \frac{1}{e^w} = \frac{1}{x}, \qquad \frac{d}{dx}\ln x = \frac1x" cite="reading2" at="pp. 6–7" />
+
+## Elk grondtal: M(a) = ln a
+
+Nu is het mysteriegetal te vinden. **Methode 1** gaat over op grondtal $e$: omdat $a = e^{\ln a}$, is $a^x = e^{x\ln a}$. Hier is $\ln a$ gewoon een constante, zoals de 3 in $e^{3x}$, dus de kettingregel geeft
+
+<Formula label="Afgeleide van aˣ" tex="\frac{d}{dx}a^x = \frac{d}{dx}e^{x\ln a} = (\ln a)\,e^{x\ln a} = (\ln a)\,a^x" cite="reading2" at="p. 7" />
+
+Het mysteriegetal was al die tijd de natuurlijke logaritme: $M(a) = \ln a$. Dus ook wie per se grondtal 2 of grondtal 10 wil gebruiken, komt natuurlijke logaritmen tegen, $\frac{d}{dx}2^x = (\ln 2)\,2^x$ en $\frac{d}{dx}10^x = (\ln 10)\,10^x$ (pagina 8). In die zin zijn ze "natuurlijk": ze hangen niet af van onze keuze van het grondtal.
+
+**Methode 2**, **logaritmisch differentiëren** (logarithmic differentiation), differentieert de logaritme van een functie in plaats van de functie zelf. Met de kettingregel en $\dfrac{d}{du}\ln u = \dfrac1u$:
+
+<Formula label="Logaritmische afgeleide" tex="\frac{d}{dx}\ln u = \frac{1}{u}\,\frac{du}{dx}, \qquad (\ln u)' = \frac{u'}{u}" cite="reading2" at="p. 8" />
+
+Voor $u = a^x$ heeft $\ln u = x\ln a$ de afgeleide $\ln a$, dus $u' = u\ln a$: hetzelfde antwoord, zonder over te gaan op grondtal $e$ (pagina's 8–9).
+
+## Veranderlijke exponenten: xˣ
+
+Logaritmisch differentiëren komt tot zijn recht als zowel het grondtal als de exponent verandert. Voor $v = x^x$ is $\ln v = x\ln x$; de productregel (product rule) geeft de afgeleide daarvan, en dan vermenigvuldig je terug met $v$:
+
+<Formula label="Afgeleide van xˣ" tex="\ln v = x\ln x, \qquad \frac{v'}{v} = \ln x + x\cdot\frac1x = 1 + \ln x, \qquad \frac{d}{dx}x^x = x^x(1 + \ln x)" cite="reading2" at="p. 9" />
+
+<WorkedExample title="Drie afgeleiden met de nieuwe regels">
+<Problem>
+Bepaal (a) de helling van $3^x$ in $x = 2$; (b) de helling van $x^x$ in $x = 2$; (c) de afgeleide van $\ln(x^2 + 1)$ in $x = 1$.
+</Problem>
+<Step title="(a) Elk grondtal">
+$(\ln 3)\,3^2 \approx 1.0986 \times 9 \approx 9.89$.
+</Step>
+<Step title="(b) Veranderlijke exponent">
+$2^2(1 + \ln 2) \approx 4 \times 1.693 \approx 6.77$.
+</Step>
+<Step title="(c) Logaritmische afgeleide">
+$(\ln u)' = u'/u$ met $u = x^2 + 1$: $\dfrac{2x}{x^2 + 1} = \dfrac{2}{2} = 1$ in $x = 1$.
+</Step>
+</WorkedExample>
+
+## De cirkel is rond: e als limiet
+
+We hebben nog steeds niet gezegd wat $e$ numeriek **is**. Neem de limiet $\lim_{n\to\infty}(1 + 1/n)^n$, die een veranderlijke exponent (moving exponent) heeft, en werk met de logaritme ervan. Met $\Delta x = 1/n$, en met $\ln 1 = 0$ erbij afgetrokken:
+
+<Formula label="De logaritme van (1 + 1/n)ⁿ" tex="\ln\Bigl(1 + \frac1n\Bigr)^n = n\ln\Bigl(1 + \frac1n\Bigr) = \frac{\ln(1 + \Delta x) - \ln 1}{\Delta x} \;\to\; \left.\frac{d}{dx}\ln x\right|_{x=1} = 1" cite="reading2" at="p. 10" />
+
+De logaritme gaat naar 1, dus de uitdrukking zelf gaat naar $e^1$:
+
+<Formula label="e als limiet" tex="\lim_{n\to\infty}\Bigl(1 + \frac1n\Bigr)^n = e" cite="reading2" at="pp. 10–11" />
+
+Zo kun je $e$ echt uitrekenen: $n = 100$ geeft $1.01^{100} \approx 2.705$, $n = 1000$ geeft ongeveer $2.717$, steeds dichter bij $e \approx 2.71828$. De aantekeningen eindigen met een opmerking over waarom logaritmen in elke wetenschap van belang zijn: een verandering $f'$ zegt weinig zonder de grootte $f$ die verandert, en de **relatieve veranderingssnelheid** (relative rate) $f'/f$ is precies $(\ln f)'$ (aantekeningen, pagina 7).
+
+<Callout kind="cosmology">
+In het kosmologievak van MIT groeit een heelal **exponentieel** als het gedomineerd wordt door vacuümenergie (vacuum energy): door het valse vacuüm (false vacuum) van inflatie (inflation), of ver in de toekomst door de donkere energie (dark energy) van nu. De schaalfactor (scale factor) is $a(t) \propto e^{Ht}$ met een constante $H$. Omdat $e^{Ht}$ op de factor $H$ na zijn eigen afgeleide is, blijft het relatieve uitdijingstempo $\dot a/a = (\ln a)^{\cdot} = H$ voor altijd hetzelfde. Inflatie wordt gemeten in **e-voudigingen** (e-folds), het aantal keren dat $a$ met een factor $e$ groeit: $\ln$ van de totale groei.
+</Callout>
+
+## Samenvatting
+
+- $\dfrac{d}{dx}a^x = M(a)\,a^x$, waarin $M(a) = \lim\,(a^{\Delta x} - 1)/\Delta x$ de helling van $a^x$ in 0 is.
+- $e$ is gedefinieerd door $M(e) = 1$, zodat $\dfrac{d}{dx}e^x = e^x$; als je $2^x$ uitrekt, zie je dat zo'n grondtal bestaat, tussen 2 en 4.
+- $\ln x$ is de inverse van $e^x$: $\ln(x_1x_2) = \ln x_1 + \ln x_2$, $\ln 1 = 0$, $\ln e = 1$, en $\dfrac{d}{dx}\ln x = \dfrac1x$.
+- $a^x = e^{x\ln a}$ geeft $\dfrac{d}{dx}a^x = (\ln a)\,a^x$: $M(a) = \ln a$.
+- Logaritmisch differentiëren: $(\ln u)' = u'/u$; bijvoorbeeld $(x^x)' = x^x(1 + \ln x)$.
+- $e = \lim_{n\to\infty}(1 + 1/n)^n \approx 2.718$.
