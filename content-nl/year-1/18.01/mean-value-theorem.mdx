@@ -1,0 +1,183 @@
+---
+translatedFrom: "d9e8483b0d85"
+status: reviewed
+title: De middelwaardestelling en ongelijkheden
+summary: "De methode van Newton kwadrateert de fout bij elke stap, als het begin dichtbij ligt en de helling niet te klein is. Dan de middelwaardestelling: op elk interval is de gemiddelde veranderingssnelheid gelijk aan de afgeleide in een punt daartussen. Het echte nut zit in drie gevolgen: een positieve afgeleide betekent stijgend, een negatieve dalend, en een afgeleide nul constant. Daaruit volgen ongelijkheden zoals eˣ > 1 + x."
+quiz:
+  - question: "De methode van Newton heeft na één stap een fout van $10^{-3}$. Welke fout verwacht je ongeveer na de volgende stap?"
+    choices: ["$10^{-4}$", "$10^{-6}$", "$10^{-9}$", "$5\\times 10^{-4}$"]
+    explanation: "Dicht bij het nulpunt is de nieuwe fout ongeveer het kwadraat van de oude: $(10^{-3})^2 = 10^{-6}$. Het aantal juiste cijfers verdubbelt."
+  - question: "Welke voorwaarden heeft de middelwaardestelling nodig op $[a, b]$?"
+    choices: ["$f$ differentieerbaar voor $a < x < b$ en continu voor $a \\le x \\le b$", "$f$ stijgend", "$f'(a) = f'(b)$", "$f$ heeft een maximum binnen het interval"]
+    explanation: "In elk punt binnen het interval moet een afgeleide bestaan (één knik, zoals in $|x|$, bederft het), en continuïteit verbindt de eindwaarden met de rest."
+  - question: "Voor $f(x) = x^3$ op $[0, 2]$ is het punt $c$ van de middelwaardestelling…"
+    choices: ["$c = 1$", "$c = 2/\\sqrt3 \\approx 1.15$", "$c = \\sqrt2 \\approx 1.41$", "$c = 4/3$"]
+    explanation: "De helling van de koorde is $(8 - 0)/2 = 4$, en $f'(c) = 3c^2 = 4$ geeft $c = 2/\\sqrt3 \\approx 1.15$, binnen het interval."
+  - question: "Twee camera's op 12 km van elkaar meten dat een auto er 6 minuten over doet om van de ene naar de andere te komen. Wat volgt daaruit?"
+    choices: ["De auto reed nooit harder dan 120 km/h", "Op een bepaald moment reed de auto precies 120 km/h", "De auto reed de hele weg 120 km/h", "Over zijn baansnelheid valt niets te zeggen"]
+    explanation: "De gemiddelde baansnelheid is $12/0.1 = 120$ km/h, en de middelwaardestelling zegt dat de baansnelheid op een moment daartussen gelijk was aan het gemiddelde."
+  - question: "Welke functie kun je het best bekijken om $\\ln(1 + x) < x$ voor $x > 0$ te bewijzen?"
+    choices: ["$f(x) = x - \\ln(1 + x)$, met $f(0) = 0$ en $f'(x) = x/(1 + x) > 0$", "$f(x) = \\ln(1 + x)$, met $f'(x) > 0$", "$f(x) = e^x$", "$f(x) = 1/(1 + x)$"]
+    explanation: "Het verschil begint bij 0 en heeft een positieve afgeleide voor $x > 0$, dus het is stijgend en blijft boven 0."
+flashcards:
+  - front: "De middelwaardestelling"
+    back: "Als $f$ differentieerbaar is op $a < x < b$ en continu op $a \\le x \\le b$, dan is $\\frac{f(b) - f(a)}{b - a} = f'(c)$ voor minstens één $c$ met $a < c < b$."
+  - front: "Middelwaardestelling tegenover lineaire benadering"
+    back: "Lineaire benadering: $f(x) \\approx f(a) + f'(a)(x - a)$, een bepaalde helling, bij benadering. Middelwaardestelling: $f(x) = f(a) + f'(c)(x - a)$ exact, voor een onbekende $c$ tussen $a$ en $x$."
+  - front: "Drie gevolgen van de middelwaardestelling"
+    back: "$f' > 0$: $f$ stijgend. $f' < 0$: $f$ dalend. $f' = 0$ overal: $f$ constant."
+  - front: "Hoe je bewijst dat de ene functie voor $x > 0$ boven de andere blijft"
+    back: "Neem voor $f$ hun verschil (de grotere min de kleinere). Controleer $f(0) = 0$ en $f'(x) > 0$ voor $x > 0$; dan is $f$ stijgend, dus $f(x) > 0$."
+leadsTo:
+  - "Primitieven: omdat een afgeleide nul een constante betekent, verschillen twee primitieven van dezelfde functie alleen een constante van elkaar."
+  - "De leeftijd van het heelal: een vlak heelal met alleen materie is twee derde van een Hubbletijd oud, zoals het argument met de middelwaardestelling voorspelt (minder dan 1/H)."
+---
+
+Het college maakt de methode van Newton (Newton's method) af met de vraag hoe nauwkeurig ze is, en gaat dan over op een theoretisch resultaat, de **middelwaardestelling** (mean value theorem), die de afgeleide (derivative) in losse punten verbindt met hoe een functie verandert over een heel interval. Ze bereidt de tweede helft van de cursus voor: het integreren (integration).
+
+## Hoe nauwkeurig is de methode van Newton?
+
+Herinner je de methode uit het [vorige college](/courses/18-01/newtons-method): volg vanaf een schatting $x_n$ de raaklijn (tangent line) omlaag naar de as, $x_{n+1} = x_n - f(x_n)/f'(x_n)$, en herhaal (transcript, pagina 1). Noem de afstand van de $n$-de schatting tot het nulpunt (root) $x$ de **fout** (error), $E_n = |x - x_n|$ (pagina 2).
+
+Dicht bij het nulpunt wijken een kromme (curve) en haar raaklijn **kwadratisch** (quadratically) van elkaar af, dus de volgende fout is ongeveer het kwadraat van de vorige (pagina 2):
+
+<Formula label="Fout van de methode van Newton" tex="E_{n+1} \approx E_n^{\,2}" cite="reading2" at="p. 2" />
+
+Begin bij $E_0 \approx 10^{-1}$, en de fouten worden $10^{-2}$, $10^{-4}$, $10^{-8}$, $10^{-16}$: het aantal juiste cijfers **verdubbelt** bij elke stap, en dat streeft een rekenmachine al snel voorbij (pagina 2). (Het teken "≈" verbergt een constante factor, hier en in het college.)
+
+<WorkedExample title="De fout zien kwadrateren">
+<Problem>
+Bepaal $\sqrt7$ met de methode van Newton op $f(x) = x^2 - 7$, met beginwaarde $x_0 = 3$, en volg de fouten.
+</Problem>
+<Step title="Itereren">
+$x_{n+1} = x_n - (x_n^2 - 7)/(2x_n)$ geeft $x_1 \approx 2.6667$, $x_2 \approx 2.645833$, $x_3 \approx 2.6457513$, terwijl $\sqrt7 \approx 2.6457513$.
+</Step>
+<Step title="Fouten">
+$E_0 \approx 0.35$, $E_1 \approx 0.021$, $E_2 \approx 8.2\times10^{-5}$, $E_3 \approx 1.3\times10^{-9}$. Elke fout is ongeveer een vast deel van het kwadraat van de vorige: $0.17$ bij de eerste stap, daarna ongeveer $0.19$ keer het kwadraat, tot de factor zich instelt op de constante $1/(2\sqrt7)$.
+</Step>
+</WorkedExample>
+
+Dit werkt als $f'$ **niet te klein** is, $f''$ **niet te groot** is (de kromme buigt niet ver weg van haar raaklijn) en $x_0$ **dicht bij** het nulpunt begint (pagina's 2–3). Zo gaat het mis (pagina's 3–4):
+
+- **Het verkeerde nulpunt.** Voor $y = x^2 - 5$ leidt een begin links van de as naar $-\sqrt5$ in plaats van $\sqrt5$. De methode weet alleen waar je begonnen bent. En als de eerste fout groot is, werkt het kwadratische gedrag tegen je.
+- **Een horizontale raaklijn.** Als $f'(x_0) = 0$, snijdt de raaklijn de as nooit en is $x_1$ niet gedefinieerd: $f'$ staat in de noemer (denominator). (Het transcript heeft "$f(x_0) = 0$"; de voorwaarde gaat over $f'$.)
+- **Een kringloop.** Bij een golvende kromme kan $x_0$ naar $x_1$ leiden en $x_1$ meteen terug naar $x_0$, eindeloos: "het gras is altijd groener bij de buren".
+
+Bijvoorbeeld: $f(x) = x^3 - 2x + 2$ met beginwaarde $x_0 = 0$ geeft $x_1 = 0 - 2/(-2) = 1$, en dan weer $x_2 = 1 - 1/1 = 0$. Toch lost de methode van Newton bijna elke vergelijking numeriek op (pagina 4).
+
+## De middelwaardestelling
+
+In woorden: rijd 3000 mijl van Boston naar Los Angeles in 6 uur, en je **gemiddelde** baansnelheid (average speed) is $3000/6 = 500$ mijl per uur. Een deel van de tijd ging je harder, een deel langzamer, dus op **een bepaald moment** reed je precies 500 mijl per uur (transcript, pagina's 4–5). (Het transcript zegt "3000 mijl maal 6 uur"; er wordt gedeeld.) De "middelwaarde" is het gemiddelde. De aantekeningen maken hetzelfde punt met een rit van 1000 mijl in 3 uur van Boston naar Chicago: op een bepaald moment was de baansnelheid precies $1000/3$ mijl per uur (aantekeningen, pagina 2).
+
+In symbolen (aantekeningen, pagina 1; transcript, pagina 5):
+
+<Formula label="Middelwaardestelling" tex="\frac{f(b) - f(a)}{b - a} = f'(c) \quad \text{voor minstens één } c,\ a < c < b" cite="reading1" at="p. 1" />
+
+Het linkerlid is de helling (slope) van de **koorde** (secant line) van $(a, f(a))$ naar $(b, f(b))$, de gemiddelde veranderingssnelheid (average rate of change); het rechterlid is de helling van een **raaklijn**. De stelling (theorem) heeft twee voorwaarden (hypotheses) (transcript, pagina 5): $f$ is **differentieerbaar** (differentiable) voor $a < x < b$, zodat er in elk punt daartussen een veranderingssnelheid is, en **continu** (continuous) voor $a \le x \le b$, zodat de eindwaarden vastzitten aan wat er daartussen gebeurt.
+
+<Plot variable="x" domain={[-0.2, 2.2]} range={[-1, 9]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "x^3", label: "f(x) = x³" },
+    { expr: "4*x", label: "koorde", dash: true },
+    { expr: "4*(x - 1.1547) + 1.5396", label: "raaklijn in c" }
+  ]}
+  points={[{ x: 0, y: 0, label: "a" }, { x: 2, y: 8, label: "b" }, { x: 1.1547, y: 1.5396, label: "c" }]}
+  caption="De grafiek van $f(x) = x^3$ op $[0, 2]$, met de koorde van $a = 0$ naar $b = 2$ (helling 4) en de raaklijn in $c = 2/\sqrt{3} \approx 1.15$, waar $f'(c) = 3c^2 = 4$. Alle drie zijn berekend uit de formules; de raaklijn is evenwijdig aan de koorde." />
+
+## Waarom ze waar is
+
+Het bewijs (proof) is een plaatje (transcript, pagina's 5–6; aantekeningen, pagina 1). Teken de koorde. Neem een lijn **evenwijdig** (parallel) daaraan, onder de grafiek, en schuif haar omhoog, steeds evenwijdig, tot ze de grafiek tussen $a$ en $b$ voor het eerst raakt (negeer de grafiek daarbuiten). Waar ze raakt, is ze een raaklijn, dus haar helling $f'(c)$ is gelijk aan de helling van de koorde. Als de grafiek helemaal boven de koorde ligt, zodat er van onderaf niets geraakt wordt, laat je de evenwijdige lijn in plaats daarvan **van bovenaf zakken** (pagina 6).
+
+De lijn kan in meerdere punten raken; dan zijn er meerdere geschikte waarden van $c$, en elk ervan volstaat (pagina 8). Dat er altijd een raakpunt bestaat, is een meetkundig feit waarvan het volledige bewijs meer analyse vraagt dan de cursus behandelt (pagina 8).
+
+**Elke voorwaarde doet ertoe.** Neem een grafiek uit twee rechte stukken die in een knik (corner) samenkomen, zoals $y = |x|$. De schuivende lijn raakt in de knik, waar geen raaklijn en geen afgeleide is (transcript, pagina 6). De aantekeningen voegen toe dat voor $|x|$ de lijn eerst in $x = 0$ raakt, wat haar helling ook is, en dat $f'(0)$ niet bestaat (aantekeningen, pagina 1). Eén slecht punt is genoeg om de stelling onderuit te halen. Continuïteit doet er ook toe: neem $f(x) = 0$ voor $0 \le x < 1$ maar $f(1) = 1$. De koorde van $x = 0$ naar $x = 1$ heeft helling 1, maar $f' = 0$ overal daartussen, omdat de eindwaarde niets met de rest van de grafiek te maken heeft.
+
+## Andere schrijfwijzen
+
+Vermenigvuldig met $b - a$ (transcript, pagina 7; aantekeningen, pagina 2):
+
+<Formula label="Tweede vorm" tex="f(b) = f(a) + f'(c)\,(b - a) \quad \text{voor minstens één } c,\ a < c < b" cite="reading2" at="p. 7" />
+
+Als je $b$ hernoemt tot $x$, krijg je een derde vorm, $f(x) = f(a) + f'(c)(x - a)$ voor minstens één $c$ tussen $a$ en $x$; $c$ hangt af van $f$, $a$ en $x$ (aantekeningen, pagina 2). Vergelijk haar met de [lineaire benadering](/courses/18-01/linear-and-quadratic-approximations) (linear approximation) (aantekeningen, pagina's 2–3; transcript, pagina's 8–9):
+
+<Formula label="Lineaire benadering, ter vergelijking" tex="f(x) \approx f(a) + f'(a)\,(x - a) \quad (x \text{ dicht bij } a)" cite="reading1" at="p. 2" />
+
+De benadering gebruikt een bepaalde helling, $f'(a)$, en is alleen bij benadering juist. De middelwaardestelling is **exact**, maar verstopt wat ze niet weet in $c$, dat elk punt tussen $a$ en $x$ kan zijn.
+
+Wat je altijd kunt zeggen, is dat $f'(c)$ ligt tussen de kleinste waarde $m$ en de grootste waarde $M$ van $f'$ op het hele interval $a \le x \le b$, eindpunten inbegrepen (transcript, pagina 9):
+
+<Formula label="Gemiddelde veranderingssnelheid tussen minimum en maximum" tex="m \;\le\; \frac{f(b) - f(a)}{b - a} \;\le\; M" cite="reading2" at="p. 9" />
+
+De gemiddelde baansnelheid ligt tussen de kleinste en de grootste baansnelheid. Niemand twijfelde daaraan, al werd het in de tijd van Newton en Leibniz niet goed bewezen (pagina 9). De lineaire benadering gebruikt in plaats daarvan de baansnelheid aan één uiteinde, en die ligt op een kort interval dicht bij het gemiddelde, omdat het maximum en het minimum dan dicht bij elkaar liggen.
+
+<WorkedExample title="√101 insluiten">
+<Problem>
+Hoe groot is $\sqrt{101} - 10$, zonder rekenmachine?
+</Problem>
+<Step title="De stelling toepassen">
+Voor $f(x) = \sqrt x$ op $[100, 101]$: $\sqrt{101} - \sqrt{100} = f'(c) \times 1 = \dfrac{1}{2\sqrt c}$ voor minstens één $c$ tussen 100 en 101.
+</Step>
+<Step title="f′(c) begrenzen">
+$10 < \sqrt c < 11$ (omdat $11^2 = 121$), dus $\dfrac{1}{22} < \dfrac{1}{2\sqrt c} < \dfrac{1}{20}$, dat wil zeggen $0.045 < \sqrt{101} - 10 < 0.05$. (In werkelijkheid is het $0.04988$.)
+</Step>
+</WorkedExample>
+
+<WorkedExample title="Trajectcontrole">
+<Problem>
+Twee camera's die 12 km van elkaar op een snelweg staan, meten dat een auto er precies 6 minuten over doet van de ene naar de andere. De maximumsnelheid is 100 km/h. Kan de bestuurder beweren nooit te hard te hebben gereden?
+</Problem>
+<Step title="Gemiddelde baansnelheid">
+$12\ \text{km} / 0.1\ \text{h} = 120$ km/h.
+</Step>
+<Step title="Middelwaardestelling">
+De plaats is een differentieerbare functie van de tijd, dus op een bepaald moment was de baansnelheid precies 120 km/h, boven de maximumsnelheid, ook al zag geen camera het.
+</Step>
+</WorkedExample>
+
+## De drie gevolgen
+
+Het hoofdpunt van het college is niet $c$ vinden (opgaven die vragen om zo'n punt te vinden, staan er alleen om je de stelling te laten lezen, pagina 10), maar drie gevolgen, die je veel vaker zult gebruiken dan de stelling zelf (transcript, pagina's 6, 10–11; aantekeningen, pagina 3):
+
+1. Als $f' > 0$ op een interval, is $f$ **stijgend** (increasing).
+2. Als $f' < 0$, is $f$ **dalend** (decreasing).
+3. Als overal $f' = 0$, is $f$ **constant**.
+
+**Bewijs.** Neem $a < b$, dus $b - a > 0$, en gebruik de tweede vorm $f(b) = f(a) + f'(c)(b - a)$ (transcript, pagina 7; aantekeningen, pagina 3). Als $f' > 0$, is de laatste term positief, dus $f(b) > f(a)$. Als $f' < 0$, is hij negatief, dus $f(b) < f(a)$. Als $f' = 0$, is hij nul, dus $f(b) = f(a)$; dat geldt voor elk paar punten, dus $f$ verandert nooit van waarde. (De definitie van dalend in de aantekeningen bevat een vergissing: er hoort $a < b \Rightarrow f(a) > f(b)$ te staan.)
+
+Dit lijkt vanzelfsprekend, maar is het niet: de afgeleide is gedefinieerd met een limiet (limit), een uitspraak over oneindig kleine veranderingen, en het is niet vanzelf zo dat ze bepaalt hoe de functie over een eindig interval verandert (aantekeningen, pagina 3). De middelwaardestelling is die verbinding: het differentiequotiënt (difference quotient) is niet alleen ongeveer een afgeleide, het **is gelijk aan** een afgeleide, in een punt daartussen (transcript, pagina 7).
+
+## Ongelijkheden bewijzen
+
+De gevolgen geven een methode voor ongelijkheden (inequalities) tussen functies (transcript, pagina 11; aantekeningen, pagina 4). Om te laten zien dat $e^x > 1 + x$ voor $x > 0$, bekijk je het verschil:
+
+<Formula label="eˣ > 1 + x bewijzen" tex="f(x) = e^x - (1 + x), \quad f(0) = 0, \quad f'(x) = e^x - 1 > 0 \ \ (x > 0)" cite="reading2" at="p. 11" />
+
+De stap $e^x - 1 > 0$ voor $x > 0$ wordt zelf op dezelfde manier bewezen vanuit $e^x > 0$ (aantekeningen, pagina 4). Dus $f$ is stijgend, $f(x) > f(0) = 0$, en dat betekent $e^x > 1 + x$. Herhaal met $g(x) = e^x - (1 + x + x^2/2)$: $g(0) = 0$ en $g'(x) = e^x - (1 + x)$, positief volgens de vorige stap, dus $e^x > 1 + x + x^2/2$ (pagina 11). Ga zo door, en
+
+<Formula label="Steeds betere ondergrenzen" tex="e^x > 1 + x + \frac{x^2}{2} + \frac{x^3}{3\cdot 2} + \frac{x^4}{4\cdot 3\cdot 2} \quad (x > 0)" cite="reading2" at="p. 11" />
+
+Net als de schildpad in de fabel van de haas en de schildpad blijft $e^x$ elke eindige som voor, maar de oneindige som haalt haar precies in: dit is de reeks van Taylor (Taylor series), tegen het eind van de cursus (pagina 11; aantekeningen, pagina 4). Bij $x = 0.5$: $e^{0.5} \approx 1.6487$, tegen $1.5$ en $1.625$ voor de eerste twee grenzen.
+
+<WorkedExample title="ln(1 + x) < x">
+<Problem>
+Laat zien dat $\ln(1 + x) < x$ voor $x > 0$.
+</Problem>
+<Step title="Het verschil">
+Neem $f(x) = x - \ln(1 + x)$. Dan is $f(0) = 0 - \ln 1 = 0$.
+</Step>
+<Step title="De afgeleide ervan">
+$f'(x) = 1 - \dfrac{1}{1 + x} = \dfrac{x}{1 + x} > 0$ voor $x > 0$. Dus $f$ is stijgend, $f(x) > 0$, en $\ln(1 + x) < x$. Controle: $\ln 1.5 \approx 0.405 < 0.5$.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Waarom een vertragend heelal jonger is dan 1/H">
+Stel dat $a(t)$ de schaalfactor (scale factor) is, met $a = 0$ bij de oerknal (big bang) en $a_0$ nu, bij tijdstip $t_0$. De middelwaardestelling zegt dat $a_0 - 0 = \dot a(c)\,t_0$ voor een eerder tijdstip $c$. Als de uitdijing (expansion) steeds langzamer is gegaan, was $\dot a$ in het verleden groter, dus $\dot a(c) > \dot a_0$ en $a_0 > \dot a_0 t_0$. Deel door $\dot a_0$: $t_0 < a_0/\dot a_0 = 1/H_0$. Zonder de details van de uitdijing te kennen, weet je dat de leeftijd kleiner is dan één Hubbletijd (Hubble time). Voor een vlak heelal met alleen materie is ze precies $\tfrac23$ daarvan. (Het argument vereist vertraging over de hele periode: sinds het eind van de jaren 1990 weten we dat het echte heelal de laatste paar miljard jaar versneld uitdijt, en daarom komt zijn gemeten leeftijd in plaats daarvan dicht bij $1/H_0$ uit.)
+</Callout>
+
+## Samenvatting
+
+- De methode van Newton: dicht bij het nulpunt is $E_{n+1} \approx E_n^2$, dus het aantal juiste cijfers verdubbelt. Ze heeft een begin dicht bij het nulpunt nodig, $f'$ niet te klein en $f''$ niet te groot; ze kan het verkeerde nulpunt vinden, vastlopen op een horizontale raaklijn, of in een kringloop raken.
+- Middelwaardestelling: als $f$ differentieerbaar is op $a < x < b$ en continu op $a \le x \le b$, dan is $\frac{f(b) - f(a)}{b - a} = f'(c)$ voor minstens één $c$ tussen $a$ en $b$. Bewijs: schuif een lijn evenwijdig aan de koorde tot ze de grafiek raakt. Eén knik maakt haar ongeldig.
+- Vormen: $f(b) = f(a) + f'(c)(b - a)$, exact, anders dan de lineaire benadering met $f'(a)$. De gemiddelde veranderingssnelheid ligt tussen het minimum en het maximum van $f'$.
+- Gevolgen: $f' > 0$ stijgend, $f' < 0$ dalend, $f' = 0$ constant.
+- Ongelijkheden: om te laten zien dat de ene functie voor $x > 0$ boven de andere blijft, controleer je dat hun verschil bij 0 begint en een positieve afgeleide heeft. Daaruit volgen $e^x > 1 + x$, $e^x > 1 + x + x^2/2$, enzovoort, en $\ln(1 + x) < x$.

@@ -1,0 +1,156 @@
+---
+translatedFrom: "4d49928a4aea"
+status: reviewed
+title: "Een ring aan een touw, en de methode van Newton"
+summary: "Een ring die over een touw glijdt, hangt in het laagste punt van de kromme die zijn nevenvoorwaarde vastlegt; impliciet differentiëren laat zien dat de twee helften van het touw gelijke hoeken maken, zodat ze dezelfde spankracht dragen. Dan de methode van Newton: vervang de kromme door haar raaklijn, zoek waar die nul wordt, en herhaal. Elke stap verdubbelt ongeveer het aantal juiste cijfers."
+quiz:
+  - question: "De methode van Newton vervangt $x_n$ door…"
+    choices: ["$x_n - f'(x_n)/f(x_n)$", "$x_n - f(x_n)/f'(x_n)$", "$x_n + f(x_n)\\,f'(x_n)$", "$f(x_n)/f'(x_n)$"]
+    explanation: "De raaklijn in $x_n$ wordt nul in $x_n - f(x_n)/f'(x_n)$."
+  - question: "Voor $f(x) = x^2 - 5$ met $x_0 = 2$ geeft de eerste stap van Newton…"
+    choices: ["$2.5$", "$9/4$", "$161/72$", "$\\sqrt5$"]
+    explanation: "$x_1 = \\tfrac12 x_0 + \\tfrac{5}{2x_0} = 1 + \\tfrac54 = \\tfrac94$."
+  - question: "Hoe verandert de fout ongeveer van de ene stap van Newton naar de volgende, als ze eenmaal klein is?"
+    choices: ["Ze halveert", "Ze daalt met een factor 10", "Het aantal juiste cijfers verdubbelt ongeveer", "Ze blijft gelijk"]
+    explanation: "De nieuwe fout is ongeveer evenredig met het kwadraat van de oude: fouten van $10^{-2}$, dan $10^{-4}$ of $10^{-5}$, dan $10^{-9}$ of $10^{-10}$."
+  - question: "Een ring hangt aan een touw dat op twee punten van verschillende hoogte is vastgemaakt. In het laagste punt geldt voor de twee helften van het touw:"
+    choices: ["ze zijn even lang", "ze maken gelijke hoeken met de verticaal", "ze hangen allebei verticaal", "ze maken een rechte hoek"]
+    explanation: "Als je $y' = 0$ invult in de gedifferentieerde nevenvoorwaarde, krijg je $\\sin\\alpha = \\sin\\beta$: gelijke hoeken, en dus dezelfde spankracht in de twee helften."
+flashcards:
+  - front: "De methode van Newton"
+    back: "$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$: volg de raaklijn in $x_n$ tot waar die nul wordt."
+  - front: "Twee manieren waarop de methode van Newton mis kan gaan"
+    back: "Ze kan naar een ander nulpunt convergeren dan verwacht (bijvoorbeeld $-\\sqrt3$ vanaf $x_0 = -1$), of helemaal falen, doordat ze in een kringloop tussen punten blijft springen."
+  - front: "Ring aan een touw: de evenwichtsvoorwaarde"
+    back: "In het laagste punt maken de twee helften gelijke hoeken met de verticaal ($\\alpha = \\beta$), dus ze dragen dezelfde spankracht."
+leadsTo:
+  - "De middelwaardestelling: wat de afgeleide garandeert over een functie."
+  - "Om te vinden hoe een gesloten heelal van de tijd afhangt, is een vergelijking als θ − sin θ = c nodig, die numeriek moet worden opgelost."
+---
+
+College 13 begint met het afmaken van de twee voorbeelden van gekoppelde veranderingssnelheden (related rates) die het vorige college begon, de radarcontrole (radar trap) ($\dot x = -100$ ft/s) en de kegel die volloopt ($\dot h = 1/(2\pi)$ ft/min), die de vorige pagina al uitwerkt (transcript, pagina's 1–5). [Op het bord staat het antwoord voor de kegel eerst "per seconde"; een student wijst erop dat het per minuut is, omdat de instroom in kubieke voet per minuut wordt gegeven (pagina 4).] Daarna volgen twee nieuwe onderwerpen: een maximum- of minimumprobleem (max–min problem) met een nevenvoorwaarde (constraint), en de methode van Newton (Newton's method).
+
+## Een snelheid is geen volume
+
+Eén vraag van een student is het onthouden waard: als er water instroomt met 2 ft³/min, waarom stijgt het niveau dan niet met 2? Omdat de snelheid waarmee **volume** wordt toegevoegd een andere grootheid is dan de snelheid waarmee de **hoogte** stijgt; hoe ze samenhangen, hangt af van hoe breed het oppervlak op die hoogte is. Bij gekoppelde veranderingssnelheden gaat het erom één veranderende grootheid bij te houden, uitgedrukt in een andere, en het verband is altijd de kettingregel (chain rule), $dV/dt = (dV/dh)(dh/dt)$ (transcript, pagina's 4–5).
+
+## Een ring aan een touw
+
+Span een touw tussen twee punten op verschillende hoogte en laat er een ring vrij over glijden. Waar komt de ring tot rust (transcript, pagina's 5–6)? Jerison laat twee studenten de uiteinden tegen het bord houden en tekent de mogelijke posities. Als beide uiteinden even hoog waren, zou de ring in het midden blijven hangen; de vraag is wat er gebeurt als één uiteinde hoger is. Hij merkt op dat zulke problemen voorkomen bij het ontwerpen van hangbruggen (suspension bridges) (pagina 6).
+
+Leg het ene uiteinde in $(0, 0)$ en het andere in $(a, b)$, en noem de positie van de ring $(x, y)$, met $y < 0$. De ring komt tot rust in het **laagste** punt, waar zijn potentiële energie (potential energy) het kleinst is, dus de opgave is $y$ te minimaliseren. De **nevenvoorwaarde** is dat het touw een vaste lengte $L$ heeft; met de stelling van Pythagoras, toegepast op de twee stukken (pagina's 6–7; aantekeningen, pagina 5):
+
+<Formula label="Nevenvoorwaarde: vaste lengte van het touw" tex="\sqrt{x^2 + y^2} + \sqrt{(a - x)^2 + (b - y)^2} = L" cite="reading2" at="p. 7" />
+
+Dit legt $y$ impliciet (implicitly) vast als functie van $x$. De uiteinden van de kromme (curve) liggen hoger dan het midden (je ziet het in het experiment), dus het laagste punt is een stationair punt (critical point), waar de raaklijn (tangent) horizontaal is: $y' = 0$ (pagina's 7–8). [De kromme is een deel van een ellips (ellipse) met de brandpunten (foci) in de twee uiteinden, maar Jerison benadrukt dat je daar niets aan hebt: de ellips uitschrijven maakt het probleem moeilijker (pagina 8).]
+
+Differentieer de nevenvoorwaarde impliciet naar $x$ (pagina's 8–9; aantekeningen, pagina 5):
+
+<Formula label="Nevenvoorwaarde gedifferentieerd" tex="\frac{x + y\,y'}{\sqrt{x^2 + y^2}} - \frac{(a - x) + (b - y)\,y'}{\sqrt{(a - x)^2 + (b - y)^2}} = 0" cite="reading1" at="p. 5" />
+
+In het stationaire punt is $y' = 0$, dus
+
+<Formula label="Evenwicht in het laagste punt" tex="\frac{x}{\sqrt{x^2 + y^2}} = \frac{a - x}{\sqrt{(a - x)^2 + (b - y)^2}}, \qquad \sin\alpha = \sin\beta" cite="reading2" at="p. 9" />
+
+waarin $\alpha$ en $\beta$ de hoeken zijn die het linker- en het rechterstuk van het touw met de verticaal maken: elke breuk is de overstaande zijde (opposite side) gedeeld door de schuine zijde (hypotenuse) van een rechthoekige driehoek (right triangle) (pagina 9). Dus $\alpha = \beta$, een verborgen symmetrie: hoe scheef het touw ook hangt, de twee stukken hangen onder gelijke hoeken.
+
+**Wat het betekent.** Een krachtendiagram (force diagram) voor de ring laat zien dat gelijke hoeken **dezelfde spankracht** (tension) in de twee helften betekenen: de last wordt gelijk verdeeld, de evenwichtige verdeling waar een minimumprobleem meestal op uitkomt (pagina's 9–10; aantekeningen, pagina 6). En lees je het als optica, dan zeggen de gelijke hoeken dat een lichtstraal uit het ene brandpunt van een elliptische spiegel naar het andere brandpunt weerkaatst. Jerison vertelt over een minigolfkunstwerk dat hierop gebouwd is: de afslag in het ene brandpunt, de hole in het andere, elke keer een hole-in-one (pagina 10).
+
+De aantekeningen vullen aan wat het college wegliet: de formules voor de positie (aantekeningen, pagina 6). Optellen van de horizontale rechthoekszijden (legs) van de twee driehoeken geeft $a = L\sin\alpha$; optellen van de verticale rechthoekszijden geeft $b - 2y = L\cos\alpha$; gelijkvormige driehoeken (similar triangles) geven $x$:
+
+<Formula label="Waar de ring hangt" tex="\sin\alpha = \frac{a}{L}, \qquad y = \frac12\left(b - \sqrt{L^2 - a^2}\right), \qquad x = \frac{a}{2}\left(1 - \frac{b}{\sqrt{L^2 - a^2}}\right)" cite="reading1" at="p. 6" />
+
+De aantekeningen voegen eraan toe dat in 18.02 problemen met nevenvoorwaarden in een willekeurig aantal variabelen worden opgelost met de **multiplicatoren van Lagrange** (Lagrange multipliers) (pagina 6).
+
+<WorkedExample title="Een ring aan een touw van 6 m">
+<Problem>
+Een touw van 6,0 m is vastgemaakt in $(0, 0)$ en in $(4.0, 1.0)$ m. Waar komt een ring eraan tot rust, en onder welke hoek hangen de twee stukken?
+</Problem>
+<Step title="Hoek">
+$\sin\alpha = a/L = 4.0/6.0 = 2/3$, dus $\alpha = \beta \approx 41.8°$ ten opzichte van de verticaal.
+</Step>
+<Step title="Hoogte">
+$\sqrt{L^2 - a^2} = \sqrt{36 - 16} \approx 4.472$ m, dus $y = \tfrac12(1.0 - 4.472) \approx -1.74$ m.
+</Step>
+<Step title="Horizontale positie en controle">
+$x = \tfrac{4.0}{2}(1 - 1.0/4.472) \approx 1.55$ m: links van het midden, naar het lagere uiteinde toe. Controle: de twee stukken zijn $\sqrt{1.55^2 + 1.74^2} \approx 2.33$ m en $\sqrt{2.45^2 + 2.74^2} \approx 3.67$ m lang, samen 6,0 m.
+</Step>
+</WorkedExample>
+
+## De methode van Newton
+
+De methode van Newton is "een van de grootste toepassingen van de analyse (calculus)": een manier om bijna elke vergelijking $f(x) = 0$ numeriek op te lossen, en de kern van veel manieren waarop rekenmachines werken (transcript, pagina 11). Het voorbeeld van het college is $x^2 = 5$, geschreven als $f(x) = x^2 - 5 = 0$; de aantekeningen gebruiken $x^2 - 3$ (aantekeningen, pagina 1).
+
+**Het idee.** Begin met een schatting (guess) $x_0$; hier $x_0 = 2$, omdat $\sqrt5$ dicht bij $\sqrt4$ ligt. Doe alsof de functie lineair is: teken de raaklijn in $(x_0, f(x_0))$ en neem als volgende schatting $x_1$ het punt waar die lijn de $x$-as snijdt (pagina 11). De raaklijn is $y - y_0 = m(x - x_0)$; $y = 0$ invullen voor $x = x_1$ geeft $x_1 = x_0 - y_0/m$, met $y_0 = f(x_0)$ en $m = f'(x_0)$ (pagina's 11–12). Als je dit herhaalt:
+
+<Formula label="Methode van Newton" tex="x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}" cite="reading2" at="p. 12" />
+
+Voor $f(x) = x^2 - 5$ is $f'(x) = 2x$ en wordt de stap eenvoudiger (pagina 12):
+
+<Formula label="Methode van Newton voor de wortel uit 5" tex="x_{n+1} = x_n - \frac{x_n^2 - 5}{2x_n} = \frac12\,x_n + \frac{5}{2x_n}" cite="reading2" at="p. 12" />
+
+Vanaf $x_0 = 2$: $x_1 = 1 + \tfrac54 = \tfrac94$, $x_2 = \tfrac12\cdot\tfrac94 + \tfrac52\cdot\tfrac49 = \tfrac{161}{72}$, enzovoort (pagina 12). De fouten (errors) $|\sqrt5 - x_n|$ worden verbazend snel kleiner (pagina's 12–13):
+
+| $n$ | $x_n$ | fout |
+|---|---|---|
+| 0 | 2 | ongeveer $2 \times 10^{-1}$ |
+| 1 | 9/4 = 2,25 | ongeveer $10^{-2}$ |
+| 2 | 161/72 ≈ 2,236111 | ongeveer $4 \times 10^{-5}$ |
+| 3 | ≈ 2,2360680 | ongeveer $10^{-10}$ |
+
+Al $x_2$ is "een even goede benadering van $\sqrt5$ als je ooit nodig zult hebben", en $x_3$ bereikt de grens van de precisie van een rekenmachine (pagina 13). Het voorbeeld van de aantekeningen, $\sqrt3$ vanaf $x_0 = 1$, gedraagt zich net zo, en ze vatten het samen in één zin: het **aantal juiste cijfers verdubbelt ongeveer** bij elke stap (aantekeningen, pagina 3).
+
+<Plot variable="x" domain={[0.5, 4]} range={[-6, 12]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "x^2 - 5", label: "f(x) = x² − 5" },
+    { tangentOf: 0, at: "x0" }
+  ]}
+  params={{ x0: { value: 3, min: 1, max: 3.8, step: 0.05, label: "x_0" } }}
+  points={[{ curve: 0, at: "x0", label: "(x₀, f(x₀))" }]}
+  caption="$f(x) = x^2 - 5$ en haar raaklijn in de huidige schatting $x_0$, berekend uit de formules. De raaklijn snijdt de $x$-as in de volgende schatting, $x_0/2 + 5/(2x_0)$. Vanaf $x_0 = 3$ is dat 2,333, al dicht bij $\sqrt{5} \approx 2.236$; verschuif de schuifregelaar om te zien hoe het snijpunt van de raaklijn het nulpunt (root) nadert."
+/>
+
+**Waar het eindigt.** Als de iteraties (iterates) naar een limiet (limit) $x_\infty$ convergeren (converge), neem dan $n \to \infty$ in de recursie (recursion): $x_\infty = \tfrac12 x_\infty + \tfrac{3}{2x_\infty}$ (voor $\sqrt3$), dus $x_\infty^2 = 3$, zoals gehoopt (aantekeningen, pagina's 3–4).
+
+**Twee waarschuwingen** (aantekeningen, pagina 4):
+
+1. De methode van Newton kan een **onverwacht nulpunt** vinden: vanaf $x_0 = -1$ gaan de iteraties voor $x^2 - 3$ naar $-\sqrt3$, niet naar $+\sqrt3$.
+2. Ze kan **volledig falen**: voor sommige functies en beginpunten draaien de iteraties in een kringloop, $x_2 = x_0$, $x_3 = x_1$, …, en convergeren ze nooit.
+
+<WorkedExample title="Waar $\cos x = x$">
+<Problem>
+Los $\cos x = x$ op met de methode van Newton, met beginwaarde $x_0 = 1$.
+</Problem>
+<Step title="Opstellen">
+$f(x) = x - \cos x$, $f'(x) = 1 + \sin x$, dus $x_{n+1} = x_n - \dfrac{x_n - \cos x_n}{1 + \sin x_n}$.
+</Step>
+<Step title="Itereren">
+$x_1 = 1 - (1 - 0.5403)/(1 + 0.8415) \approx 0.7504$; $x_2 \approx 0.7391$; $x_3 \approx 0.739085$, en verdere stappen veranderen alleen cijfers voorbij het zesde.
+</Step>
+<Step title="Waarom de methode nodig is">
+Geen enkele bekende formule lost $\cos x = x$ op; een numerieke methode is de enige manier, en die van Newton bereikt zes decimalen in drie stappen.
+</Step>
+</WorkedExample>
+
+<WorkedExample title="Een derdemachtswortel">
+<Problem>
+Bepaal $2^{1/3}$ met de methode van Newton vanaf $x_0 = 1$.
+</Problem>
+<Step title="Recursie">
+$f(x) = x^3 - 2$, $f'(x) = 3x^2$, dus $x_{n+1} = x_n - \dfrac{x_n^3 - 2}{3x_n^2} = \dfrac23 x_n + \dfrac{2}{3x_n^2}$.
+</Step>
+<Step title="Iteraties">
+$x_1 = \tfrac23 + \tfrac23 \approx 1.3333$, $x_2 \approx 1.2639$, $x_3 \approx 1.25993$; de werkelijke waarde is $1.259921\ldots$
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="De leeftijd van een gesloten heelal berekenen">
+In 8.286 wordt het gesloten heelal (closed universe) beschreven met een parameter $\theta$: de schaalfactor (scale factor) en de tijd zijn $a \propto 1 - \cos\theta$ en $t \propto \theta - \sin\theta$. Om de grootte van het heelal bij een gegeven tijdstip te vinden, moet je $\theta - \sin\theta = c$ oplossen naar $\theta$, en die vergelijking heeft geen oplossing in gesloten vorm (closed form); het is de vergelijking van Kepler (Kepler's equation) voor banen, in het grensgeval met excentriciteit (eccentricity) 1. Een paar stappen van de methode van Newton lossen haar op tot elke gewenste nauwkeurigheid, vanaf een verstandige eerste schatting, niet $\theta = 0$, waar de afgeleide (derivative) nul is: $\theta_{n+1} = \theta_n - (\theta_n - \sin\theta_n - c)/(1 - \cos\theta_n)$.
+</Callout>
+
+## Samenvatting
+
+- Gekoppelde veranderingssnelheden: de veranderingssnelheid (rate of change) van de ene grootheid bepaalt die van een andere via de kettingregel; de snelheid waarmee het volume toeneemt en de snelheid waarmee de hoogte stijgt, zijn verschillende dingen.
+- Ring aan een touw: minimaliseer $y$ met een vaste lengte van het touw als nevenvoorwaarde; impliciet differentiëren met $y' = 0$ geeft $\sin\alpha = \sin\beta$, dus de twee helften hangen onder gelijke hoeken en dragen dezelfde spankracht.
+- De methode van Newton: $x_{n+1} = x_n - f(x_n)/f'(x_n)$, door de raaklijn te volgen naar haar nulpunt. Voor $\sqrt5$ vanaf 2: $\tfrac94$, $\tfrac{161}{72}$, … Het aantal juiste cijfers verdubbelt ongeveer bij elke stap.
+- Ze kan naar een onverwacht nulpunt convergeren, of helemaal niet convergeren.
