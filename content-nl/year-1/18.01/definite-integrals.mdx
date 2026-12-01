@@ -1,0 +1,140 @@
+---
+translatedFrom: "ef2c5b811d19"
+status: reviewed
+title: Bepaalde integralen en sommen van Riemann
+summary: "De bepaalde integraal van f van a tot b is de oppervlakte onder de grafiek: verdeel het interval in n smalle stroken, tel de oppervlakten van rechthoeken op en neem de limiet als de stroken smal worden. Met de hand uitgewerkt voor x², met een trappiramide om 1² + 2² + ⋯ + n² te schatten, geeft dat b³/3, en het patroon b, b²/2, b³/3 wijst op een veel snellere manier. Integralen zijn ook cumulatieve sommen: totalen van alles wat zich in een wisselend tempo ophoopt."
+quiz:
+  - question: "Welke hiervan is de bepaalde integraal $\\int_a^b f(x)\\,dx$, voor $f \\ge 0$?"
+    choices: ["De helling (slope) van $f$ tussen $a$ en $b$", "De oppervlakte onder de grafiek van $f$ boven het interval $[a, b]$", "Een familie functies die onderling een constante verschillen", "Het gemiddelde van $f(a)$ en $f(b)$"]
+    explanation: "Het is een getal, de oppervlakte onder de kromme, gedefinieerd als de limiet van sommen van Riemann. De onbepaalde integraal is de familie van primitieven (antiderivatives)."
+  - question: "Met rechtereindpunten en $n = 4$ is de som van Riemann voor $\\int_0^1 x^2\\,dx$…"
+    choices: ["0,21875", "0,328125", "0,33333", "0,46875"]
+    explanation: "$\\tfrac14\\left[(\\tfrac14)^2 + (\\tfrac24)^2 + (\\tfrac34)^2 + 1^2\\right] = \\tfrac{30}{64} = 0.46875$, een overschatting van de echte $\\tfrac13$."
+  - question: "Volgens het patroon $\\int_0^b 1\\,dx = b$, $\\int_0^b x\\,dx = b^2/2$, $\\int_0^b x^2\\,dx = b^3/3$, wat is $\\int_0^2 x^3\\,dx$?"
+    choices: ["2", "8/3", "4", "16"]
+    explanation: "De gok $b^4/4$ geeft $2^4/4 = 4$; het volgende college laat zien waarom het patroon klopt."
+  - question: "Water stroomt een tank in met $f(t) = 2 + t$ liter per minuut. Hoeveel stroomt erin tijdens de eerste 4 minuten?"
+    choices: ["6 liter", "14 liter", "16 liter", "18 liter"]
+    explanation: "$\\int_0^4 (2 + t)\\,dt$ is een trapezium onder een rechte lijn: $\\tfrac12(2 + 6)\\times 4 = 16$ liter. Linker- en rechtersommen met stappen van 1 minuut geven 14 en 18."
+flashcards:
+  - front: "Som van Riemann voor $\\int_a^b f(x)\\,dx$"
+    back: "Verdeel $[a, b]$ in $n$ stukken met breedte $\\Delta x = (b - a)/n$, kies in elk stuk een willekeurige $c_i$, en tel op: $\\sum_{i=1}^{n} f(c_i)\\,\\Delta x$. De integraal is de limiet als $n \\to \\infty$."
+  - front: "$\\int_0^b x^2\\,dx$ met rechthoeken"
+    back: "Rechthoeken met de hoogte in hun rechtereindpunt geven $\\frac{b^3}{n^3}(1^2 + 2^2 + \\cdots + n^2)$; een trappiramide sluit de som in tussen $\\tfrac13 n^3$ en $\\tfrac13(n+1)^3$, dus de limiet is $b^3/3$."
+  - front: "Integralen als cumulatieve sommen"
+    back: "Als iets zich ophoopt in het tempo $f(t)$ (per tijdseenheid), is het totaal van $t = a$ tot $b$ gelijk aan $\\int_a^b f(t)\\,dt$: de eenheden van $f$ keer de eenheden van $dt$."
+leadsTo:
+  - "De eerste hoofdstelling: bepaalde integralen uit primitieven, zonder rechthoeken."
+  - "De horizonafstand: de weg die het licht aflegt, opgeteld over de geschiedenis van een uitdijend heelal."
+---
+
+Volgens het transcript (pagina 1) is het derde deel van de cursus, en de tweede helft van de analyse (calculus), het **integreren** (integration). Dit college definieert de bepaalde integraal (definite integral) op twee manieren (pagina 1; aantekeningen, pagina 1): als de **oppervlakte onder een kromme** (area under a curve), de meetkundige blik die de cursus de hele tijd heeft gebruikt, en als een **cumulatieve som** (cumulative sum).
+
+## Oppervlakte onder een kromme
+
+Neem een kromme (curve) $y = f(x)$ boven de $x$-as, tussen $x = a$ en $x = b$. De oppervlakte van het gebied tussen de kromme en de as heeft een eigen notatie (transcript, pagina 1):
+
+<Formula label="Bepaalde integraal" tex="\text{oppervlakte} = \int_a^b f(x)\,dx" cite="reading2" at="p. 1" />
+
+Het is de **bepaalde integraal**: anders dan de onbepaalde integraal (indefinite integral) van de [vorige colleges](/courses/18-01/antiderivatives) heeft ze integratiegrenzen (limits), waar ze begint ($a$) en waar ze eindigt ($b$), en haar waarde is een getal. Om haar te berekenen zijn er drie stappen (pagina's 1–2; aantekeningen, pagina 1):
+
+1. **Verdeel** het gebied in smalle stroken (strips) en vervang elke strook door een rechthoek (rectangle). Dat zijn niet precies de stroken: sommige rechthoeken schieten boven de kromme uit, andere blijven eronder.
+2. **Tel** de oppervlakten van de rechthoeken **op**: eenvoudig, basis keer hoogte.
+3. **Neem de limiet** (limit) als de rechthoeken smaller worden. De kleine stukjes die gemist of te veel geteld worden, krimpen tot niets, en de som komt precies op de oppervlakte uit.
+
+## De parabool, met de hand
+
+Het college werkt één voorbeeld volledig uit, $f(x) = x^2$ van $a = 0$ tot een willekeurige $b$, zodat het patroon zichtbaar wordt (transcript, pagina's 2–5; aantekeningen, pagina's 1–3). Verdeel $[0, b]$ in $n$ gelijke stukken met breedte $b/n$, en geef elke rechthoek de hoogte van de kromme in zijn **rechtereindpunt** (right end): $(b/n)^2$, $(2b/n)^2$, …, $(nb/n)^2$. Elke rechthoek schiet erboven uit. Haal de gemeenschappelijke factor $(b/n)^3$ buiten haakjes:
+
+<Formula label="Som van de rechthoeken" tex="\frac{b}{n}\Big(\frac{b}{n}\Big)^2 + \frac{b}{n}\Big(\frac{2b}{n}\Big)^2 + \cdots + \frac{b}{n}\Big(\frac{nb}{n}\Big)^2 = \frac{b^3}{n^3}\left(1^2 + 2^2 + \cdots + n^2\right)" cite="reading2" at="p. 3" />
+
+Hoe groot is $1^2 + 2^2 + \cdots + n^2$? Bouw een **trappiramide** (staircase pyramid) van lagen die één eenheid dik zijn: een laag van $n \times n$ onderaan, $(n-1)\times(n-1)$ daarbovenop, tot één enkel blokje (transcript, pagina's 4–5; aantekeningen, pagina's 2–3). Haar volume is precies de som. Een gewone piramide met grondvlak $n^2$ en hoogte $n$ past erin, en een met grondvlak $(n+1)^2$ en hoogte $n + 1$ past eromheen. Met volume $\tfrac13$ grondvlak × hoogte:
+
+<Formula label="De som insluiten" tex="\tfrac13 n^3 \;<\; 1^2 + 2^2 + \cdots + n^2 \;<\; \tfrac13 (n+1)^3" cite="reading1" at="pp. 2–3" />
+
+Deel door $n^3$: de middelste term ligt tussen $\tfrac13$ en $\tfrac13(1 + 1/n)^3$, en dat gaat naar $\tfrac13$ als $n \to \infty$. (Het transcript heeft hier "$\tfrac13 + (1 + 1/n)^3$"; het is een product, pagina 5.) Dus
+
+<Formula label="De oppervlakte onder x²" tex="\int_0^b x^2\,dx = \lim_{n\to\infty}\frac{b^3}{n^3}\left(1^2 + 2^2 + \cdots + n^2\right) = \frac{b^3}{3}" cite="reading2" at="p. 5" />
+
+Het eenvoudige deel, $b^3/n^3$, buiten haakjes halen en de moeilijke som apart analyseren: dat doe je altijd met zulke sommen (pagina's 5–6).
+
+<Plot variable="x" domain={[0, 1]} range={[0, 1.1]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "x^2", label: "y = x²" },
+    { expr: "(ceil(4*x)/4)^2", label: "rechthoeken rechts, n = 4", dash: true }
+  ]}
+  caption="De parabool (parabola) $y = x^2$ op $[0, 1]$ en de bovenkanten van de vier rechthoeken met de hoogte in hun rechtereindpunt, hoogte $(k/4)^2$ op de $k$-de strook, alles uit de formules. De rechthoeken schieten erboven uit: hun totale oppervlakte is 30/64 ≈ 0,469, tegen de echte oppervlakte 1/3." />
+
+## Sommatienotatie
+
+Lange sommen als deze worden afgekort met een hoofdletter sigma (transcript, pagina 6):
+
+<Formula label="Sommatienotatie" tex="\sum_{i=1}^{n} a_i = a_1 + a_2 + \cdots + a_n, \qquad \frac{1}{n^3}\sum_{i=1}^{n} i^2 \;\to\; \frac13 \ (n \to \infty)" cite="reading2" at="p. 6" />
+
+De som van de parabool is $\sum_{i=1}^{n}\frac{b}{n}\left(\frac{ib}{n}\right)^2$ (pagina 6), en de factor $(b/n)^3$ buiten haakjes halen is gewoon de distributieve eigenschap (distributive law). Door de eerste term als $1^2$ te schrijven, zie je dat hij hetzelfde patroon volgt als de rest.
+
+## Een patroon
+
+Nog twee voorbeelden hebben helemaal geen sommen nodig, omdat hun oppervlakten bekende vormen zijn (transcript, pagina's 6–7; de aantekeningen, pagina 3, doen $f(x) = x$ met een som): onder $f(x) = x$ is het gebied een driehoek (triangle), oppervlakte $\tfrac12 b^2$; onder $f(x) = 1$ is het een rechthoek, oppervlakte $b$. Zet ze op een rij:
+
+<Formula label="Het patroon" tex="\int_0^b 1\,dx = b, \qquad \int_0^b x\,dx = \frac{b^2}{2}, \qquad \int_0^b x^2\,dx = \frac{b^3}{3}" cite="reading2" at="p. 7" />
+
+dus een goede gok is $\int_0^b x^3\,dx = b^4/4$ (pagina 7). De aantekeningen wijzen op de sleutel: de afgeleide (derivative) van elke oppervlakte naar $b$ is de functie zelf, $\frac{d}{db}\frac{b^3}{3} = b^2$ (aantekeningen, pagina 3). Het volgende college maakt hiervan de **hoofdstelling van de integraalrekening** (fundamental theorem of calculus), en dan worden integralen even snel als afgeleiden. De docent maakt een historische opmerking: Archimedes vond de oppervlakte onder een parabool met een methode die zo briljant en moeilijk was dat ze volgens de docent de wiskunde misschien heeft afgeremd, omdat anderen het eenvoudige patroon niet konden zien (pagina 7). (Historici zouden eraan toevoegen dat Cavalieri en Fermat de regel voor $x^n$ in de jaren 1630 vonden, vóór Newton en Leibniz.)
+
+## Sommen van Riemann
+
+De algemene werkwijze (transcript, pagina 8; aantekeningen, pagina 4): verdeel $[a, b]$ in $n$ gelijke stukken met breedte $\Delta x = (b - a)/n$; kies in het $i$-de stuk een **willekeurig** punt $c_i$ en gebruik $f(c_i)$ als hoogte. De parabool gebruikte rechtereindpunten; linkereindpunten (left ends) of middens (midpoints) werken ook. De som van de oppervlakten is een **som van Riemann** (Riemann sum), naar de negentiende-eeuwse wiskundige Bernhard Riemann, en haar limiet is de bepaalde integraal:
+
+<Formula label="Som van Riemann en bepaalde integraal" tex="\lim_{n\to\infty}\sum_{i=1}^{n} f(c_i)\,\Delta x = \int_a^b f(x)\,dx" cite="reading1" at="p. 4" />
+
+In de limiet wordt $\Delta x$ de $dx$ van Leibniz (pagina 8).
+
+<WorkedExample title="Drie sommen van Riemann voor x²">
+<Problem>
+Schat $\int_0^1 x^2\,dx$ met $n = 4$ stroken, met rechtereindpunten, linkereindpunten en middens.
+</Problem>
+<Step title="Rechtereindpunten">
+$\tfrac14\left[(\tfrac14)^2 + (\tfrac24)^2 + (\tfrac34)^2 + 1^2\right] = \tfrac{30}{64} \approx 0.469$.
+</Step>
+<Step title="Linkereindpunten en middens">
+Links: $\tfrac14\left[0 + \tfrac1{16} + \tfrac4{16} + \tfrac9{16}\right] = \tfrac{14}{64} \approx 0.219$. Middens ($\tfrac18, \tfrac38, \tfrac58, \tfrac78$): $\approx 0.328$.
+</Step>
+<Step title="Vergelijken">
+De echte waarde is $\tfrac13 \approx 0.333$. De rechtersom schiet erboven uit en de linkersom blijft eronder, omdat $x^2$ stijgend is; de som met middens ligt veel dichterbij. Alle drie gaan naar $\tfrac13$ als $n$ groeit.
+</Step>
+</WorkedExample>
+
+## Integralen als cumulatieve sommen
+
+De andere interpretatie (transcript, pagina's 9–10; aantekeningen, pagina's 4–5): een integraal telt iets op dat zich in een wisselend tempo (rate) ophoopt. Stel dat je geld leent in een tempo $f(t)$ in **dollar per jaar**, dat in de loop van het jaar wisselt, met $t$ in jaren. In een korte tijd $\Delta t$ (een dag, $1/365$ jaar) leen je $f(t)\,\Delta t$ dollar: de eenheden kloppen. Het totaal voor het jaar is een som van Riemann, die heel dicht bij een integraal ligt:
+
+<Formula label="Totaal geleend" tex="\sum_{i=1}^{365} f\!\left(\tfrac{i}{365}\right)\Delta t \;\approx\; \int_0^1 f(t)\,dt" cite="reading2" at="p. 9" />
+
+De $dt$ is geen versiering: hij houdt de eenheden consistent (pagina 9). Wat je aan het eind van het jaar **schuldig bent**, hangt ook af van hoe lang elk bedrag geleend was. Met continu samengestelde rente (interest compounded continuously) tegen rentevoet $r$ groeit een bedrag dat bij tijdstip $t$ is geleend, tot het eind van het jaar met een factor $e^{r(1 - t)}$, dus het totale schuldbedrag is $\int_0^1 f(t)\,e^{r(1-t)}\,dt$ (pagina 10). De aantekeningen nemen in plaats daarvan maandelijkse stappen ($\Delta t = 1/12$) en enkelvoudige rente (simple interest), $\int_0^1 f(t)\,\big(1 + r(1 - t)\big)\,dt$ (aantekeningen, pagina 5, die als eenheid van het totale geleende bedrag "dollar per jaar" geven; het is in dollar).
+
+<WorkedExample title="Een tank vullen en een lening terugbetalen">
+<Problem>
+(a) Water stroomt een tank in met $f(t) = 2 + t$ liter per minuut. Hoeveel stroomt erin tijdens de eerste 4 minuten? (b) Je leent gelijkmatig \$9000 per jaar. Hoeveel ben je aan het eind van het jaar schuldig, bij 4% enkelvoudige rente, en bij 4% continu samengestelde rente?
+</Problem>
+<Step title="(a) De tank">
+Linker- en rechtersommen met stappen van 1 minuut geven $2 + 3 + 4 + 5 = 14$ en $3 + 4 + 5 + 6 = 18$ liter. De exacte oppervlakte onder de rechte lijn is een trapezium (trapezoid): $\tfrac12(2 + 6) \times 4 = 16$ liter.
+</Step>
+<Step title="(b) Enkelvoudige rente">
+$\int_0^1 9000\,\big(1 + 0.04(1 - t)\big)\,dt = 9000 \times (1 + 0.02) = 9180$ dollar: gemiddeld is elke dollar een half jaar geleend.
+</Step>
+<Step title="(b) Continu samengestelde rente">
+$\int_0^1 9000\,e^{0.04(1 - t)}\,dt = 9000 \times \dfrac{e^{0.04} - 1}{0.04} \approx 9182$ dollar, iets meer.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="De horizon als cumulatieve som">
+Hoe ver heeft licht sinds de oerknal (big bang) kunnen reizen? In elk kort interval $dt$ legt licht $c\,dt$ af, maar het heelal blijft daarna uitdijen, en dat rekt dit stuk tot vandaag met een factor $a(t_0)/a(t)$ op. Alle stukken optellen geeft de horizonafstand (horizon distance), $\ell = a(t_0)\int_0^{t_0} \frac{c\,dt}{a(t)}$: een cumulatieve som, net als het geld dat in de loop van het jaar geleend is. Voor een vlak heelal (flat universe) met materie, $a \propto t^{2/3}$, komt dat uit op $3ct_0$, drie keer de naïeve afstand die licht in die tijd aflegt.
+</Callout>
+
+## Samenvatting
+
+- De bepaalde integraal $\int_a^b f(x)\,dx$ is de oppervlakte onder $y = f(x)$ boven $[a, b]$: een getal.
+- Bereken haar met rechthoeken: verdeel, tel op, neem de limiet. Voor $x^2$ sluit een trappiramide $1^2 + \cdots + n^2$ in tussen $\tfrac13 n^3$ en $\tfrac13(n+1)^3$, en dat geeft $\int_0^b x^2\,dx = b^3/3$.
+- Som van Riemann: $\sum f(c_i)\,\Delta x$ met $\Delta x = (b - a)/n$ en een willekeurige $c_i$ in elk stuk; haar limiet is de integraal.
+- Het patroon $b$, $b^2/2$, $b^3/3$ (de afgeleide naar $b$ van elke oppervlakte is de functie) leidt tot de hoofdstelling.
+- Integralen zijn cumulatieve sommen: een tempo in eenheden per tijd, keer $dt$, opgeteld, geeft een totaal.
