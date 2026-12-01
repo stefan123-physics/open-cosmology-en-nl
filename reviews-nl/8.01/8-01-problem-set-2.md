@@ -1,0 +1,23 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-1/8.01/8-01-problem-set-2.mdx / content-nl/year-1/8.01/8-01-problem-set-2.mdx.
+
+What I checked first for this problem set. Every statement asks what its answer box checks. 1(a) is "uitgedrukt in $m_1$, $m_2$, $\mu_s$ en $g$". 1(b) asks "in newton", with unit N. 2(a) to 2(d) list $a$, $g$, $M$, $\alpha$ as in English. 3(a) and 3(b) say "uitgedrukt in $\theta$, $m$ en $g$". Opgave 4 lists $\mu$, $m_1$, $m_2$, $g$. 5(a) says "uitgedrukt in $d$". 5(b) lists $h$, $M$, $g$, $k_1$, $k_2$. The typing instructions match the English: `atan( )`, radians, the 1% tolerance, three significant figures and $g = 9.8$. All 33 listed-mistake hints say the same as in English. The Dutch rewrites the 1(a) hint "is the weight of the upper block" as "komt alleen van de zwaartekracht op het bovenste blok", which rightly avoids calling a normal force "de zwaartekracht". Hints and solutions keep their meaning. Apart from labels and hint text, every `<Answer>` attribute is unchanged.
+
+Terms match the extract and the reviewed 8.01 lessons. "Weight" is "de zwaartekracht" throughout (decision 24). Also as in those lessons: normaalkracht, statische/dynamische wrijving, wrijvingscoëfficiënt, spankracht, veerconstante, ontspannen lengte, uitrekking, vrijlichaamsdiagram, katrol, resulterende kracht. Prose numbers are in Dutch notation ("49,0 N", "17,0°", "48,7 N", "51,2 N"). No em dashes, no nested brackets.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Opgave 2: "na een tijdje komt hij tot rust"; 2(a) "de hoek $\theta$ waarbij het touw tot rust komt"; first hint "Zodra de emmer tot rust is gekomen, beweegt hij precies zoals de vrachtwagen"; Uitwerking "Een emmer die tot rust is gekomen, heeft de versnelling van de vrachtwagen"; 2(c) "Het touw komt opnieuw tot rust" | error | In physics Dutch, "tot rust komen" means coming to rest (zero velocity). The settled bucket accelerates with the truck, so "een emmer die tot rust is gekomen, heeft de versnelling $a$" reads as a contradiction. The English "settles" means it stops swinging. | "na een tijdje hangt hij stil ten opzichte van de vrachtwagen: hij hangt dan …"; "de hoek $\theta$ waaronder het touw uiteindelijk blijft hangen"; "Zodra de emmer niet meer slingert, beweegt hij …"; "Een emmer die niet meer slingert, heeft …"; "Het touw komt opnieuw in een vaste stand" |
+| 2 | Opgave 1(a), mistake hint of `mu*m2*g*(m1 + m2)/m1`: "… komt alleen van de zwaartekracht op het bovenste blok" | minor | This is the first use of "zwaartekracht" outside link text, so the bracket "(weight)" belongs here. It now first appears in the Uitwerking. | "… van de zwaartekracht (weight) op het bovenste blok"; and in the Uitwerking "werken de zwaartekracht $m_1 g$" |
+| 3 | Opgave 2(a), third hint: "De spankracht valt weg." | minor | First use of "spankracht" (the asin mistake hint of 2(a) follows). The bracket "(tension)" now first appears in 2(b). | "De spankracht (tension) valt weg."; in 2(b) "Bepaal de spankracht $T$ …" |
+| 4 | Opgave 1, statement: "geen wrijving is tussen de tafel en het blok" | minor | "wrijving" never gets "(friction)" outside the link text. Only the compounds are bracketed. | "dat er geen wrijving (friction) is tussen de tafel en het blok" |
+| 5 | Opgave 5(a), mistake hint of `0`: "heffen elkaar als resulterende kracht op de veer wel op" | minor | First use of "resulterende kracht" on the page, with no bracket. | "… als resulterende kracht (net force) op de veer wel op" |
+| 6 | Opgave 4, mistake hint of `mu*g*(m1 + 2*m2)`: "en op blok 1, waar ze bij de spankracht in het koord komt" | minor | This calques "adds to". | "en op blok 1, waar ze bijdraagt aan de spankracht in het koord" |
+| 7 | Opgave 1(a), Stap "De grens van de statische wrijving": "Statische wrijving kan elke waarde aannemen tot een grootste:" | minor | "grootste" is left hanging without its noun. | "Statische wrijving kan elke waarde aannemen tot een grootste waarde:" |
+
+Overall: the translation is careful and faithful, and it handles "weight" well: it never says that a normal force or a tension "is" the zwaartekracht. Every box, choice of variables and listed mistake matches the English. The one error is "tot rust komen" for "settles" in Opgave 2: it suggests that a bucket which accelerates with the truck is at rest. The rest are four brackets that are not at the first use and two small calques.
+
+English page: no slips found.
+
+## Resolution (2026-12-01, by the translator)
+
+The error (Opgave 2: settles rendered as tot rust komen; now niet meer slingert / hangt stil ten opzichte van de vrachtwagen) and all 6 minor findings fixed. Status set to reviewed. Parity check: OK.

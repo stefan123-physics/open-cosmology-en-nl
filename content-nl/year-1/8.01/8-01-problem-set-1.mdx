@@ -1,0 +1,592 @@
+---
+translatedFrom: "a6fc0471e0c8"
+status: reviewed
+title: "Opgavenset 1: beweging in één en twee dimensies"
+summary: Vijf opgaven over kinematica. Een remmende auto en een fiets, een lift tussen twee verdiepingen, een raket die een vallende steen ontmoet, een hardloper die een gegooide bal vangt, en twee blikjes die in de lucht botsen.
+---
+
+Deze set oefent de lessen over [plaats en snelheid](/courses/8-01/position-and-velocity-1d) (position and velocity), over [versnelling](/courses/8-01/acceleration-1d) (acceleration) en over [beweging in twee dimensies](/courses/8-01/kinematics-2d). De vijf opgaven volgen Problem Set 1 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij zijn opgavensets, dus de hints en de uitwerkingen hier zijn van ons. (De collegeaantekeningen van MIT werken de auto en de fiets van Opgave 1 wel uit, als voorbeeld 4.6 van hoofdstuk 4. Onze uitwerking is daar los van geschreven en komt op dezelfde resultaten uit.) Alle vijf opgaven tellen mee voor de score (100 punten).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `v0*t - g*t^2/2` of `sqrt(2*h/g)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ een hoek als `th` en gebruik `sin(th)` en `cos(th)`. Een getalvak neemt een kaal getal aan, in de eenheid (unit) die naast het vak staat. Tenzij een vak om meer cijfers vraagt, geef je 3 significante cijfers (significant figures) en reken je in tussenstappen met 4; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. De set van MIT geeft geen punten, dus de punten per opgave en per onderdeel zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je uit de lessen nodig hebt
+
+In drie van de vijf opgaven verandert de versnelling met de tijd. De formules voor constante versnelling (constant acceleration) gelden daar niet. Gebruik in plaats daarvan de integralen (integrals) van de les over versnelling:
+
+<Formula label="Snelheid en plaats door integreren" tex="v(t) = v(t_i) + \int_{t_i}^{t} a(t')\,dt', \qquad x(t) = x(t_i) + \int_{t_i}^{t} v(t')\,dt'" cite="reading1" at="Sec. 4.6, Eqs. (4.5.19) and (4.5.21)" />
+
+Hier is $t_i$ elk tijdstip waarop je de snelheid en de plaats al kent. Waar de versnelling constant is, geven deze integralen de twee bekende resultaten:
+
+<Formula label="Constante versnelling" tex="v(t) = v_0 + a\,t, \qquad x(t) = x_0 + v_0\,t + \tfrac12\,a\,t^2" cite="reading1" at="Sec. 4.5, Eqs. (4.4.2) and (4.4.9)" />
+
+Luchtweerstand (air resistance) laten we overal weg, en $g$ is de grootte van de versnelling van een vallend voorwerp.
+
+## Opgave 1
+
+<Exercise id="p1" title="Een auto en een fietser" points={20} mit="Problem 1">
+
+Een auto rijdt langs een rechte weg, de $x$-as, met de constante snelheid $v_0$. Bij $t = 0$ passeert hij de oorsprong (origin). Op het tijdstip $t_1$ begint de bestuurder te remmen, steeds harder, tot de auto stilstaat op het tijdstip $t_2$. De $x$-component van de versnelling van de auto is
+
+<Formula label="Versnelling van de auto" tex="a_c(t) = \begin{cases} 0 & 0 < t < t_1 \\ -c\,(t - t_1) & t_1 < t < t_2 \end{cases}" cite="mit" at="Problem 1, p. 1" />
+
+waarin $c$ een positieve constante is, een versnelling per tijdseenheid (in deze opgave is $c$ niet de lichtsnelheid).
+
+<Part label="a" points={12}>
+
+Bepaal de $x$-component van de snelheid van de auto, $v_c(t)$, en zijn plaats, $x_c(t)$, als functies van de tijd. Gebruik enkele of alle van $v_0$, $c$, $t$, $t_1$ en $t_2$. Voordat het remmen begint, zijn de antwoorden eenvoudig; schrijf die ook op. De twee vakken vragen naar de remfase, $t_1 < t < t_2$.
+
+<Hint>
+
+Tijdens het remmen is de versnelling niet constant, dus $v = v_0 + at$ kun je niet gebruiken. Welke bewerking maakt van een versnelling een verandering van snelheid?
+
+</Hint>
+
+<Hint>
+
+Integreer de versnelling vanaf het moment waarop het remmen begint, $t_1$, tot het tijdstip $t$. Wat is de snelheid bij $t_1$?
+
+</Hint>
+
+<Hint>
+
+Integreer voor de plaats de snelheid van $t_1$ tot $t$, en vergeet niet waar de auto bij $t_1$ al is.
+
+</Hint>
+
+<Answer id="p1-a-v" label="$v_c(t) =$" expr="v0 - c*(t - t1)^2/2"
+  vars={{ v0: [10, 20], c: [1, 3], t: [2, 3], t1: [0.5, 1.5] }}
+  names={{ v0: "v_0", t1: "t_1" }}
+  mistakes={[
+    { expr: "v0 - c*(t - t1)*t", hint: "Dat vermenigvuldigt de versnelling op het tijdstip t met de tijd, alsof ze al die tijd zo groot was. De versnelling neemt tijdens het remmen toe, dus tel haar op met een integraal." },
+    { expr: "v0 - c*(t - t1)*(t - t1)", hint: "Dat vermenigvuldigt de versnelling op het tijdstip t met de remtijd tot dan toe, alsof ze al die tijd zo groot was. De versnelling groeide vanaf nul, dus tel haar op met een integraal." },
+    { expr: "v0 - c*t^2/2 + c*t1*t", hint: "Vul t = t1 in je formule in: daar moet de snelheid nog v0 zijn. Het remmen begint bij t1, dus de integraal begint bij t1, niet bij nul." },
+    { expr: "v0 + c*(t - t1)^2/2", hint: "Deze auto gaat sneller rijden. Tijdens het remmen is de versnelling negatief." },
+    { expr: "-c*(t - t1)^2/2", hint: "Dat is alleen de verandering van de snelheid sinds t1. Tel de snelheid op die de auto bij t1 had." }
+  ]} />
+
+<Answer id="p1-a-x" label="$x_c(t) =$" expr="v0*t - c*(t - t1)^3/6"
+  vars={{ v0: [10, 20], c: [1, 3], t: [2, 3], t1: [0.5, 1.5] }}
+  names={{ v0: "v_0", t1: "t_1" }}
+  mistakes={[
+    { expr: "v0*(t - t1) - c*(t - t1)^3/6", hint: "Dat is de afstand die sinds t1 is afgelegd. De auto was bij t1 niet in de oorsprong: tel de afstand op die hij aflegde voordat het remmen begon." },
+    { expr: "v0*t - c*(t - t1)^3/3", hint: "De remterm van de snelheid heeft een factor een half. Het integreren van het kwadraat van (t − t1) voegt daar een factor een derde aan toe." },
+    { expr: "v0*t - c*(t - t1)^3/2", hint: "De integraal van het kwadraat van (t − t1) is de derde macht ervan gedeeld door 3, en de snelheid heeft al een factor een half." },
+    { expr: "v0*t + c*(t - t1)^3/6", hint: "Deze auto komt verder dan een auto die nooit remt. Controleer het teken van de remterm." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Behandel de twee fasen na elkaar. Integreer in elke fase de versnelling om de snelheid te krijgen en de snelheid om de plaats te krijgen, en begin bij wat aan het begin van die fase bekend is.
+
+<Step title="Vóór het remmen">
+
+Voor $0 < t < t_1$ is de versnelling nul, dus de snelheid blijft wat ze was en de plaats neemt gelijkmatig toe vanaf de oorsprong:
+
+<Formula label="De auto voordat hij remt" tex="v_c(t) = v_0, \qquad x_c(t) = v_0\,t \qquad (0 < t \le t_1)" cite="mit" at="Problem 1(a) (our own solution)" />
+
+Aan het eind van deze fase heeft de auto de snelheid $v_0$ en is hij bij $x_c(t_1) = v_0 t_1$. Dat zijn de beginwaarden van de volgende fase.
+
+</Step>
+
+<Step title="Snelheid tijdens het remmen">
+
+Integreer de versnelling van $t_1$ tot $t$:
+
+<Formula label="Snelheid van de remmende auto" tex="v_c(t) = v_0 + \int_{t_1}^{t} \big(-c\,(t' - t_1)\big)\,dt' = v_0 - \tfrac12\,c\,(t - t_1)^2 \qquad (t_1 \le t \le t_2)" cite="mit" at="Problem 1(a) (our own solution)" />
+
+</Step>
+
+<Step title="Plaats tijdens het remmen">
+
+Integreer die snelheid van $t_1$ tot $t$ en tel de plaats bij $t_1$ erbij op:
+
+<Formula label="Plaats van de remmende auto" tex="x_c(t) = v_0\,t_1 + \int_{t_1}^{t} \Big(v_0 - \tfrac12\,c\,(t' - t_1)^2\Big)\,dt' = v_0\,t - \tfrac16\,c\,(t - t_1)^3 \qquad (t_1 \le t \le t_2)" cite="mit" at="Problem 1(a) (our own solution)" />
+
+De termen $v_0 t_1$ en $v_0 (t - t_1)$ vormen samen $v_0 t$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Eenheden: $c$ heeft de eenheid m/s³, dus $c\,(t - t_1)^2$ is een snelheid en $c\,(t - t_1)^3$ is een lengte.
+
+Bij $t = t_1$ geven beide formules van de remfase de waarden van de eerste fase, $v_0$ en $v_0 t_1$: de snelheid en de plaats maken geen sprong.
+
+Differentieer terug: de afgeleide (derivative) van $x_c$ is $v_0 - \tfrac12 c\,(t - t_1)^2 = v_c$, en de afgeleide van $v_c$ is $-c\,(t - t_1) = a_c$.
+
+De antwoorden hebben $t_2$ niet nodig. Het markeert alleen het eind van het interval, en het volgt uit de andere constanten, zoals onderdeel (b) laat zien.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Een fietser rijdt langs dezelfde weg met de constante snelheid $v_b$. Bij $t = 0$ is de fietser 17 m achter de auto. De fietser bereikt de auto op het moment dat de auto tot stilstand komt. Voor de auto geldt $v_0 = 12$ m/s, $t_1 = 1$ s en $c = 6$ m/s³. Bepaal de snelheid van de fiets, in meter per seconde, in twee significante cijfers.
+
+<Hint>
+
+Bepaal eerst wanneer de auto stilstaat. Wat is zijn snelheid op dat moment?
+
+</Hint>
+
+<Hint>
+
+Bepaal daarna waar de auto op dat moment is, met je resultaat van onderdeel (a).
+
+</Hint>
+
+<Hint>
+
+De fietser start bij $x = -17$ m en moet op het tijdstip $t_2$ op dezelfde plaats zijn als de auto.
+
+</Hint>
+
+<Answer id="p1-b" label="$v_b =$" value="15" unit="m/s" tolerance="1%" calc="p1-bicycle-speed" />
+
+<Solution>
+
+**Het idee.** De snelheid van de auto is nul bij $t_2$: dat geeft $t_2$. De formule voor de plaats zegt dan waar de auto stopt, en de fietser moet die afstand plus de 17 m afleggen in de tijd $t_2$.
+
+<Step title="Wanneer de auto stopt">
+
+Stel de snelheid van de remfase gelijk aan nul bij $t = t_2$:
+
+<Formula label="Het tijdstip waarop de auto stopt" tex="0 = v_0 - \tfrac12\,c\,(t_2 - t_1)^2 \quad\Longrightarrow\quad t_2 = t_1 + \sqrt{\frac{2 v_0}{c}}" cite="mit" at="Problem 1(b) (our own solution)" />
+
+De positieve wortel is de juiste, omdat $t_2$ na $t_1$ komt. Met de getallen is $\sqrt{2 \times 12/6} = 2$ s, dus $t_2 = 3$ s.
+
+</Step>
+
+<Step title="Waar de auto stopt">
+
+$x_c(t_2) = v_0 t_2 - \tfrac16 c\,(t_2 - t_1)^3 = 12 \times 3 - \tfrac16 \times 6 \times 2^3 = 36 - 8 = 28$ m.
+
+</Step>
+
+<Step title="De fiets">
+
+De fietser beweegt met constante snelheid vanaf $x = -17$ m, dus $x_b(t) = -17\ \text{m} + v_b t$. De auto ontmoeten bij $t_2$ betekent $x_b(t_2) = x_c(t_2)$:
+
+<Formula label="Snelheid van de fiets" tex="v_b = \frac{x_c(t_2) + 17\ \text{m}}{t_2} = \frac{45\ \text{m}}{3\ \text{s}} = 15\ \text{m/s}" cite="mit" at="Problem 1(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De fietser is sneller dan de auto ooit was, 15 m/s tegen 12 m/s. Dat is nodig: de fietser moet 17 m inhalen in 3 s, terwijl de auto in zijn eerste seconde 12 m aflegt en in de twee seconden van het remmen nog maar 16 m.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Een tocht in een lift" points={15} mit="Problem 2">
+
+Iemand staat in een lift (elevator) die stilstaat op de eerste verdieping van een hoog gebouw. De lift gaat omhoog naar de zesde verdieping, een bekende hoogte $h$ boven het begin. Eerst versnelt hij gedurende een tijd $T$ met een constante versnelling van onbekende grootte $a$. Daarna beweegt hij met constante snelheid gedurende een tijd $4T$. Ten slotte remt hij gedurende een tijd $T$ met een versnelling van dezelfde grootte $a$, en stopt hij op de zesde verdieping.
+
+<Part label="a" points={5}>
+
+Schets de snelheid $v(t)$ van de lift tijdens de tocht. De vorm moet kloppen; de verticale schaal doet er niet toe. (De tip van MIT: de grafiek van $v(t)$ maakt onderdeel (b) veel makkelijker.)
+
+<Hint>
+
+Is de versnelling in elk van de drie fasen nul, positief of negatief? Hoe ziet een constante versnelling eruit in een grafiek van snelheid tegen tijd?
+
+</Hint>
+
+<Hint>
+
+Wat is de snelheid aan het eind van de eerste fase, uitgedrukt in $a$ en $T$? De snelheid kan van de ene fase naar de volgende niet verspringen.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De helling (slope) van een grafiek van snelheid tegen tijd is de versnelling. Een constante versnelling geeft een rechte, schuine lijn, en versnelling nul geeft een horizontale lijn.
+
+<Step title="De drie fasen">
+
+Van $t = 0$ tot $T$ stijgt de snelheid langs een rechte lijn van nul tot $aT$. Van $T$ tot $5T$ blijft ze $aT$. Van $5T$ tot $6T$ daalt ze langs een rechte lijn, even steil als de eerste, terug naar nul. De grafiek is een trapezium (trapezoid):
+
+<Plot variable="t" domain={[0, 6.5]} range={[0, 1.4]} xLabel="t / T" yLabel="v / (aT)"
+  curves={[
+    { expr: "t < 1 ? t : (t < 5 ? 1 : (t < 6 ? 6 - t : 0))", label: "v(t)" }
+  ]}
+  caption="De snelheid van de lift, berekend uit de drie fasen: de tijd in eenheden van T, de snelheid in eenheden van aT. De oppervlakte onder de lijn is de hoogte h." />
+
+</Step>
+
+<Step title="Controleer je schets">
+
+Je schets is goed als ze bij nul begint en eindigt, twee schuine rechte stukken van gelijke steilheid en gelijke duur heeft, en daartussen een horizontaal stuk dat vier keer zo lang is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={10}>
+
+Bepaal $a$, de grootte van de versnelling, uitgedrukt in $h$ en $T$.
+
+<Hint>
+
+Wat betekent in een grafiek van snelheid tegen tijd de oppervlakte onder de lijn?
+
+</Hint>
+
+<Hint>
+
+Verdeel de oppervlakte in twee driehoeken en een rechthoek. Hun zijden ken je, uitgedrukt in $a$ en $T$, en de hele oppervlakte is $h$.
+
+</Hint>
+
+<Answer id="p2-b" label="$a =$" expr="h/(5*T^2)"
+  vars={{ h: [10, 30], T: [1, 3] }}
+  mistakes={[
+    { expr: "h/(18*T^2)", hint: "Dat behandelt de hele tocht van 6T als één fase met constante versnelling. De lift versnelt alleen tijdens de eerste T." },
+    { expr: "h/(4*T^2)", hint: "Dat telt alleen de fase met constante snelheid. De lift wint ook hoogte terwijl hij versnelt en terwijl hij remt." },
+    { expr: "h/(6*T^2)", hint: "Dat telt de twee schuine stukken alsof de lift daar zijn volle snelheid had. Onder een schuine lijn is de oppervlakte een driehoek, de helft van de rechthoek." },
+    { expr: "h/(9*T^2/2)", hint: "De lift wint ook hoogte terwijl hij remt: onder de grafiek liggen twee driehoeken, niet één." },
+    { expr: "2*h/T^2", hint: "Dan zou de lift in de eerste fase alleen al de zesde verdieping bereiken. Terwijl hij versnelt, legt hij maar een deel van h af." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De verplaatsing (displacement) is de oppervlakte onder de grafiek van snelheid tegen tijd. De hele oppervlakte moet $h$ zijn.
+
+<Step title="De oppervlakte onder de grafiek">
+
+De hoogste snelheid is $aT$. Elk schuin stuk is een driehoek met breedte $T$ en hoogte $aT$, en het horizontale stuk is een rechthoek met breedte $4T$ en hoogte $aT$:
+
+<Formula label="Hoogte die de lift wint" tex="h = \tfrac12\,(aT)\,T + (aT)(4T) + \tfrac12\,(aT)\,T = 5\,a\,T^2" cite="mit" at="Problem 2(b) (our own solution)" />
+
+</Step>
+
+<Step title="Los de versnelling op">
+
+<Formula label="Versnelling van de lift" tex="a = \frac{h}{5\,T^2}" cite="mit" at="Problem 2(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Eenheden: een lengte gedeeld door een tijd in het kwadraat is een versnelling.
+
+Hetzelfde volgt zonder de grafiek. De eerste fase legt $\tfrac12 aT^2$ af en eindigt met de snelheid $aT$. De tweede legt $aT \times 4T = 4aT^2$ af. De derde legt $aT \times T - \tfrac12 aT^2 = \tfrac12 aT^2$ af. De som is weer $5aT^2$.
+
+Een getal van onszelf: voor $h = 20$ m en $T = 2$ s is de versnelling $20/(5 \times 4) = 1$ m/s², de hoogste snelheid 2 m/s en duurt de tocht 12 s.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een raket en een vallende steen" points={20} mit="Problem 3">
+
+Een modelraket staat aan de voet van een verticale rotswand (cliff). Neem de $y$-as omhoog, met de eenheidsvector (unit vector) $\hat j$ en met de oorsprong aan de voet van de rotswand. Bij $t = 0$ wordt de raket vanuit rust recht omhoog gelanceerd. De $y$-component van zijn versnelling verandert met de tijd:
+
+<Formula label="Versnelling van de raket" tex="a_y(t) = A - B\,t" cite="mit" at="Problem 3, p. 3" />
+
+waarin $A$ en $B$ positieve constanten zijn. Ook bij $t = 0$ wordt een kleine steen vanuit rust losgelaten boven op de rotswand, op een hoogte $h$ recht boven de raket. Deze hoogte is groter dan de grootste hoogte die de raket bereikt. De steen valt met de valversnelling (acceleration of gravity), met grootte $g$, omlaag. De steen raakt de raket precies op het moment dat de raket op zijn grootste hoogte is.
+
+Bepaal de hoogte $h$, uitgedrukt in $A$, $B$ en $g$.
+
+<Hint>
+
+Wat geldt er voor de snelheid van de raket op het moment dat hij het hoogst is?
+
+</Hint>
+
+<Hint>
+
+Integreer de versnelling van de raket om zijn snelheid te krijgen, en bepaal het tijdstip waarop de snelheid weer nul is. Integreer nog een keer voor de hoogte van de raket op dat tijdstip.
+
+</Hint>
+
+<Hint>
+
+Op datzelfde tijdstip is de steen, die bij $y = h$ begon, op de hoogte van de raket. Schrijf de hoogte van de steen als functie van de tijd.
+
+</Hint>
+
+<Answer id="p3-h" label="$h =$" expr="2*A^2*(A + 3*g)/(3*B^2)"
+  vars={{ A: [5, 30], B: [1, 6], g: [9, 10] }}
+  mistakes={[
+    { expr: "2*A^3/(3*B^2)", hint: "Dat is de grootste hoogte van de raket. De steen begon hoger en is tot daar gevallen." },
+    { expr: "2*g*A^2/B^2", hint: "Dat is hoe ver de steen gevallen is. Tel de hoogte op waarop hij de raket ontmoet." },
+    { expr: "A^2*(2*A + 3*g)/(6*B^2)", hint: "Je hebt het moment gebruikt waarop de versnelling nul is. De raket gaat dan het snelst. Hij is het hoogst wanneer zijn snelheid nul is." },
+    { expr: "2*A^2*(A - 3*g)/(3*B^2)", hint: "De steen begint boven het ontmoetingspunt, dus h is de hoogte van de raket plus de afstand die de steen gevallen is." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De raket is het hoogst wanneer zijn snelheid nul is. Dat legt het tijdstip van de botsing vast. Op dat tijdstip zijn de raket en de steen op dezelfde hoogte, en dat legt $h$ vast.
+
+<Step title="Snelheid en hoogte van de raket">
+
+De raket start vanuit rust bij $y = 0$. Integreer de versnelling één keer voor de snelheid en nog een keer voor de hoogte:
+
+<Formula label="Snelheid en hoogte van de raket" tex="v_r(t) = \int_0^t (A - B\,t')\,dt' = A\,t - \tfrac12\,B\,t^2, \qquad y_r(t) = \int_0^t v_r(t')\,dt' = \tfrac12\,A\,t^2 - \tfrac16\,B\,t^3" cite="mit" at="Problem 3 (our own solution)" />
+
+</Step>
+
+<Step title="Het tijdstip van de grootste hoogte">
+
+De snelheid is nul bij $t = 0$, de lancering, en nog een keer op het tijdstip dat we $t_m$ noemen:
+
+<Formula label="Tijdstip waarop de raket het hoogst is" tex="A\,t_m - \tfrac12\,B\,t_m^2 = 0 \quad\Longrightarrow\quad t_m = \frac{2A}{B}" cite="mit" at="Problem 3 (our own solution)" />
+
+Vóór $t_m$ is de snelheid positief en erna negatief, dus dit is het hoogste punt. De hoogte daar is
+
+<Formula label="Grootste hoogte van de raket" tex="y_r(t_m) = \tfrac12\,A\left(\frac{2A}{B}\right)^2 - \tfrac16\,B\left(\frac{2A}{B}\right)^3 = \frac{2A^3}{B^2} - \frac{4A^3}{3B^2} = \frac{2A^3}{3B^2}" cite="mit" at="Problem 3 (our own solution)" />
+
+</Step>
+
+<Step title="De steen">
+
+De steen start vanuit rust bij $y = h$ en heeft de constante versnelling $-g$:
+
+<Formula label="Hoogte van de steen" tex="y_s(t) = h - \tfrac12\,g\,t^2" cite="mit" at="Problem 3 (our own solution)" />
+
+</Step>
+
+<Step title="De botsing">
+
+Bij $t_m$ zijn de twee hoogten gelijk, $y_s(t_m) = y_r(t_m)$:
+
+<Formula label="Hoogte van de rotswand" tex="h = \frac{2A^3}{3B^2} + \tfrac12\,g\left(\frac{2A}{B}\right)^2 = \frac{2A^3}{3B^2} + \frac{2gA^2}{B^2} = \frac{2A^2\,(A + 3g)}{3B^2}" cite="mit" at="Problem 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Eenheden: $A$ en $g$ hebben de eenheid m/s² en $B$ heeft de eenheid m/s³, dus $A^3/B^2$ heeft de eenheid m³/s⁶ gedeeld door m²/s⁶, een lengte.
+
+Grensgevallen (limits): een grotere $B$ maakt de vlucht van de raket korter, en $h$ wordt kleiner. Zonder zwaartekracht ($g = 0$) zou de steen blijven hangen waar hij werd losgelaten, en zou $h$ de grootste hoogte van de raket zijn.
+
+Een getal van onszelf: voor $A = 30$ m/s², $B = 6$ m/s³ en $g = 9.81$ m/s² is de raket het hoogst bij $t_m = 10$ s, op 500 m. In die 10 s valt de steen 490,5 m, dus $h = 990.5$ m.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Een worp en een vangst" points={25} mit="Problem 4">
+
+Een bal wordt gegooid met snelheid $v_0$ onder een hoek $\theta$ boven de vlakke grond. Neem de $x$-as langs de grond in de richting van de worp (eenheidsvector $\hat i$) en de $y$-as omhoog (eenheidsvector $\hat j$), met de oorsprong in het punt van waaruit de bal wordt gegooid. Iemand staat op een horizontale afstand $d$ van dat punt, en de bal gaat over het hoofd van deze persoon heen. Op het moment dat de bal wordt gegooid, begint de persoon langs de $x$-as te rennen, vanuit rust, met een versnelling die met de tijd toeneemt: haar $x$-component is $B\,t$, waarin $B$ een positieve constante is. De persoon vangt de bal precies op de hoogte van waaruit hij werd gegooid. De valversnelling wijst omlaag en heeft grootte $g$.
+
+Bepaal de constante $B$, uitgedrukt in enkele of alle van $\theta$, $g$, $d$ en $v_0$.
+
+<Hint>
+
+De bal trekt zich niets aan van de hardloper. Wanneer is hij terug op de hoogte van waaruit hij werd gegooid, en waar is hij dan?
+
+</Hint>
+
+<Hint>
+
+De versnelling van de hardloper is niet constant. Integreer $B\,t$ twee keer om de plaats van de hardloper te vinden; hij start vanuit rust bij $x = d$.
+
+</Hint>
+
+<Hint>
+
+Op het tijdstip van de vangst hebben de hardloper en de bal dezelfde $x$. Dat is één vergelijking voor de ene onbekende $B$.
+
+</Hint>
+
+<Answer id="p4-b" label="$B =$" expr="3*g^2*(v0^2*sin(2*th) - g*d)/(4*v0^3*sin(th)^3)"
+  vars={{ v0: [20, 30], th: [0.5, 1.0], g: [9, 10], d: [1, 10] }}
+  names={{ v0: "v_0", th: "\\theta" }}
+  mistakes={[
+    { expr: "3*g^2*cos(th)/(2*v0*sin(th)^2)", hint: "Dat geldt voor een hardloper die start in het punt van de worp. Deze hardloper start een afstand d verder en hoeft minder af te leggen." },
+    { expr: "3*g^2*(v0^2*sin(2*th) + g*d)/(4*v0^3*sin(th)^3)", hint: "De hardloper start voor de werper uit, aan de kant waar de bal neerkomt. De hardloper legt het bereik (range) van de bal min d af." },
+    { expr: "g*(v0^2*sin(2*th) - g*d)/(2*v0^2*sin(th)^2)", hint: "Controleer de eenheden: dit is een versnelling, en B is een versnelling per tijdseenheid. De afgelegde afstand is niet de helft van de versnelling keer de tijd in het kwadraat, want de versnelling neemt toe." },
+    { expr: "3*g^2*(v0^2*sin(2*th) - g*d)/(8*v0^3*sin(th)^3)", hint: "Integreer B t twee keer. De snelheid is B maal t in het kwadraat gedeeld door 2, en die factor een half blijft staan als je nog een keer integreert." },
+    { expr: "g^2*(v0^2*sin(2*th) - g*d)/(4*v0^3*sin(th)^3)", hint: "Integreer B t twee keer. De snelheid is B maal t in het kwadraat gedeeld door 2, en het integreren van het kwadraat van t voegt een factor een derde toe." },
+    { expr: "6*g^2*(v0^2*sin(2*th) - g*d)/(v0^3*sin(th)^3)", hint: "Controleer de vliegtijd (time of flight). De bal is terug op zijn beginhoogte na twee keer de tijd die hij nodig heeft om de top te bereiken." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De bal legt het tijdstip en de plaats van de vangst vast. De hardloper moet in die tijd de afstand van $x = d$ tot die plaats afleggen, en de afgelegde afstand hangt af van $B$.
+
+<Step title="De bal">
+
+De les over projectielen (projectiles) geeft de plaats van de bal, hier met de oorsprong in het punt van de worp:
+
+<Formula label="Plaats van de bal" tex="x(t) = v_0\cos\theta\;t, \qquad y(t) = v_0\sin\theta\;t - \tfrac12\,g\,t^2" cite="reading2" at="Sec. 5.2, Eqs. (5.1.5), (5.1.6) and (5.1.16) with a_y = −g" />
+
+De bal is terug bij $y = 0$ wanneer $t\,(v_0\sin\theta - \tfrac12 g t) = 0$. De oplossing (root) $t = 0$ is de worp. De andere oplossing is het tijdstip van de vangst, dat we $t_f$ noemen, en de bal is dan op de afstand die we $R$ noemen:
+
+<Formula label="Tijdstip en plaats van de vangst" tex="t_f = \frac{2 v_0\sin\theta}{g}, \qquad R = v_0\cos\theta\;t_f = \frac{2 v_0^2\sin\theta\cos\theta}{g} = \frac{v_0^2\sin 2\theta}{g}" cite="mit" at="Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="De hardloper">
+
+De hardloper start vanuit rust bij $x = d$ met de versnelling $B\,t$. Integreer twee keer:
+
+<Formula label="Snelheid en plaats van de hardloper" tex="v_p(t) = \int_0^t B\,t'\,dt' = \tfrac12\,B\,t^2, \qquad x_p(t) = d + \int_0^t \tfrac12\,B\,t'^{\,2}\,dt' = d + \tfrac16\,B\,t^3" cite="mit" at="Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="De vangst">
+
+Bij $t_f$ is de hardloper waar de bal is, $x_p(t_f) = R$:
+
+<Formula label="De constante B" tex="B = \frac{6\,(R - d)}{t_f^{\,3}} = \frac{3 g^3}{4 v_0^3\sin^3\theta}\left(\frac{v_0^2\sin 2\theta}{g} - d\right) = \frac{3 g^2\left(v_0^2\sin 2\theta - g\,d\right)}{4 v_0^3\sin^3\theta}" cite="mit" at="Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Eenheden: $g^2 v_0^2/v_0^3$ is (m/s²)² gedeeld door m/s, en dat is m/s³, een versnelling per tijdseenheid. De term met $g\,d$ heeft dezelfde eenheden.
+
+Grensgevallen: als de persoon al staat waar de bal neerkomt, $d = R$, dan is $B = 0$ en hoeft er niet gerend te worden. De bal gaat alleen over het hoofd van de persoon als $d$ kleiner is dan $R$, en dan is $B$ positief, zoals de opgave zegt.
+
+Een getal van onszelf: voor $v_0 = 12$ m/s, $\theta = 60^\circ$, $d = 8$ m en $g = 9.81$ m/s² vliegt de bal gedurende $t_f = 2.12$ s en komt hij neer bij $R = 12.7$ m. De hardloper moet 4,71 m afleggen, daarvoor is $B = 2.97$ m/s³ nodig, en hij vangt de bal terwijl hij rent met $\tfrac12 B t_f^2 = 6.67$ m/s.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Twee blikjes die in de lucht botsen" points={20} mit="Problem 5">
+
+Mary gooit een blikje recht omhoog. Daarna gooit ze een tweede blikje recht omhoog, vanaf hetzelfde punt en met dezelfde snelheid, zodat het het eerste raakt. Ze wil dat de blikjes botsen op de hoogte $h = 5.0$ m boven het punt van de worp, en ze heeft $t_1 = 4.0$ s nodig tussen de twee worpen. Neem $g = 9.81$ m/s².
+
+<Part label="a" points={10}>
+
+Hoe lang na de eerste worp botsen de blikjes? Geef de tijd in seconden, in vier significante cijfers.
+
+<Hint>
+
+Neem de $y$-as omhoog met de oorsprong in het punt van de worp, en noem de onbekende snelheid $v_0$. Schrijf de hoogte van elk blikje als functie van de tijd. Het tweede blikje is een tijd $t_1$ korter in de lucht dan het eerste.
+
+</Hint>
+
+<Hint>
+
+Bij de botsing zijn beide blikjes op de hoogte $h$. Dat geeft twee vergelijkingen voor twee onbekenden: de snelheid $v_0$ en het tijdstip van de botsing.
+
+</Hint>
+
+<Hint>
+
+Trek de ene vergelijking van de andere af. Het resultaat verbindt $v_0$ en het tijdstip van de botsing zonder $h$. Gebruik het om $v_0$ te elimineren.
+
+</Hint>
+
+<Answer id="p5-a" label="$t_c =$" value="4.240" unit="s" tolerance="0.05%" calc="p5-collision-time" />
+
+<Solution>
+
+**Het idee.** Beide blikjes maken dezelfde beweging, het tweede $t_1$ later. Bij de botsing zijn beide op de hoogte $h$: het eerste op weg naar beneden, het tweede op weg naar boven. Twee vergelijkingen, twee onbekenden.
+
+<Step title="De hoogten van de twee blikjes">
+
+Met de eerste worp bij $t = 0$, de snelheid $v_0$ en de constante versnelling $-g$:
+
+<Formula label="Hoogten van de twee blikjes" tex="y_1(t) = v_0\,t - \tfrac12\,g\,t^2, \qquad y_2(t) = v_0\,(t - t_1) - \tfrac12\,g\,(t - t_1)^2 \quad (t \ge t_1)" cite="mit" at="Problem 5 (our own solution)" />
+
+</Step>
+
+<Step title="Gelijke hoogten">
+
+Noem het tijdstip van de botsing $t_c$. Stel $y_1(t_c) = y_2(t_c)$ en werk de haakjes uit; er blijft $0 = -v_0 t_1 + g\,t_c t_1 - \tfrac12 g\,t_1^2$ over. Deel door $t_1$:
+
+<Formula label="Snelheid en tijdstip van de botsing" tex="v_0 = g\left(t_c - \tfrac12\,t_1\right)" cite="mit" at="Problem 5 (our own solution)" />
+
+In woorden: het eerste blikje is op zijn hoogste punt op het tijdstip $v_0/g$, en de botsing komt een halve wachttijd, $\tfrac12 t_1$, daarna.
+
+</Step>
+
+<Step title="De hoogte van de botsing">
+
+Vul deze $v_0$ in in $y_1(t_c) = h$:
+
+<Formula label="Vergelijking voor het tijdstip van de botsing" tex="h = g\left(t_c - \tfrac12\,t_1\right)t_c - \tfrac12\,g\,t_c^2 \quad\Longrightarrow\quad t_c^2 - t_1\,t_c - \frac{2h}{g} = 0" cite="mit" at="Problem 5 (our own solution)" />
+
+De botsing komt na de tweede worp, dus neem de positieve oplossing:
+
+<Formula label="Tijdstip van de botsing" tex="t_c = \tfrac12\left(t_1 + \sqrt{t_1^2 + \frac{8h}{g}}\right)" cite="mit" at="Problem 5 (our own solution)" />
+
+</Step>
+
+<Step title="Vul de getallen in">
+
+$8h/g = 40/9.81 = 4.077$ s², dus $t_c = \tfrac12\left(4.0 + \sqrt{16 + 4.077}\right) = \tfrac12\,(4.0 + 4.4808) = 4.240$ s.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Als de botsing op de hoogte van de worp zou zijn, $h = 0$, dan zou de formule $t_c = t_1$ geven: het eerste blikje zou terugkomen precies als het tweede vertrekt, en dat klopt: een omhoog gegooid blikje komt na $2v_0/g$ terug in het punt van de worp, en hier is die tijd gelijk aan $t_1$. Voor $h = 5.0$ m komt de botsing maar 0,240 s na de tweede worp, omdat het tweede blikje dan nog snel en laag is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={10}>
+
+Bepaal de snelheid waarmee Mary de blikjes gooit, in meter per seconde, in vier significante cijfers.
+
+<Hint>
+
+Onderdeel (a) geeft een verband tussen de snelheid en het tijdstip van de botsing.
+
+</Hint>
+
+<Answer id="p5-b" label="$v_0 =$ (4 significante cijfers)" value="21.98" unit="m/s" tolerance="0.05%" calc="p5-throw-speed" />
+
+<Solution>
+
+**Het idee.** De gelijke hoogten van onderdeel (a) koppelen de snelheid aan het tijdstip van de botsing.
+
+<Step title="De snelheid">
+
+<Formula label="Snelheid van de worp" tex="v_0 = g\left(t_c - \tfrac12\,t_1\right) = \tfrac12\,g\,\sqrt{t_1^2 + \frac{8h}{g}} = 9.81 \times 2.2404 = 21.98\ \text{m/s}" cite="mit" at="Problem 5 (our own solution)" />
+
+Gebruik hier de niet-afgeronde tijd, of direct de wortel: met de afgeronde 2,240 s kan het laatste cijfer één te laag uitkomen.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Met deze snelheid is een blikje op zijn hoogste punt na $v_0/g = 2.240$ s, op de hoogte $v_0^2/(2g) = 24.62$ m. Het eerste blikje valt daarna nog $\tfrac12 t_1 = 2.000$ s lang, dat is $\tfrac12 \times 9.81 \times 2.000^2 = 19.62$ m, en $24.62 - 19.62 = 5.00$ m: de hoogte die Mary wilde.
+
+De hele vlucht van een blikje terug naar haar hand duurt $2 v_0/g = 4.481$ s, langer dan de 4,0 s tussen de worpen, dus het eerste blikje is inderdaad nog in de lucht.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
