@@ -4,6 +4,7 @@ import { localHref, type Lang } from "@/lib/i18n/lang";
 import { CollapseOnMobile } from "./CollapseOnMobile";
 import { yearName } from "@/lib/roman";
 import { ProgressTick } from "./progress/ProgressTick";
+import { localPage } from "@/lib/content-nl";
 
 /** Sidebar generated from the content folder: every page in the course, grouped by lecture. */
 export function CourseNav({ site, course, current, lang = "en" }: { site: Site; course: Course; current?: string; lang?: Lang }) {
@@ -28,14 +29,23 @@ export function CourseNav({ site, course, current, lang = "en" }: { site: Site; 
                   {entry ? `: ${entry.title}` : ""}
                 </div>
                 <ul>
-                  {pages.map((p) => (
-                    <li key={p.slug}>
-                      <Link href={href(p.href)} aria-current={p.slug === current ? "page" : undefined}>
-                        {p.title}
-                        <ProgressTick slug={p.slug} />
-                      </Link>
-                    </li>
-                  ))}
+                  {pages.map((p) => {
+                    // On a Dutch page, a translated lesson shows its Dutch title; an untranslated one keeps the English.
+                    const local = lang === "en" ? null : localPage(site, p, lang);
+                    const title = local?.translated ? local.page.title : p.title;
+                    return (
+                      <li key={p.slug}>
+                        <Link
+                          href={href(p.href)}
+                          aria-current={p.slug === current ? "page" : undefined}
+                          lang={local && !local.translated ? "en" : undefined}
+                        >
+                          {title}
+                          <ProgressTick slug={p.slug} />
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </li>
             );
