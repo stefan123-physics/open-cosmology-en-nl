@@ -1,0 +1,1085 @@
+---
+translatedFrom: "8c85677831a6"
+status: reviewed
+title: "Opgavenset 5: cirkels, volumes en afstanden in een gekromde ruimte"
+summary: Vijf opgaven over de meetkunde van gesloten en open heelallen. Je meet een cirkel en een volume met de metriek, bepaalt hoe helder en hoe groot een ver sterrenstelsel eruitziet, vergelijkt drie soorten afstand en laat (als extra) zien dat het model van Klein een open heelal in twee dimensies is.
+---
+
+Deze set oefent de lessen over [niet-euclidische meetkunde](/courses/8-286/non-euclidean-geometry) (non-Euclidean geometry), over [de metriek van een bol en van een gesloten heelal](/courses/8-286/sphere-metrics), over [de metriek van Robertson en Walker](/courses/8-286/robertson-walker-closed) (Robertson–Walker metric) en over [de meetkunde van open heelallen](/courses/8-286/open-universe-geometry). De vijf opgaven volgen Problem Set 5 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij zijn opgavensets, dus de hints en de uitwerkingen hier zijn van ons. Opgaven 1 tot en met 4 tellen mee voor de score (85 punten). Opgave 5 is bij MIT een bonusopgave (extra-credit problem), goed voor 15 punten, en is hier optioneel.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ dan je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `2*pi*R*r0` of `R*asin(r0)`, en accepteert elke juiste schrijfwijze van het antwoord. Onder elk vak zie je welke namen het kent, bijvoorbeeld `psi` voor $\psi_G$, `a0` voor $a(t_0)$ en `aG` voor $a(t_G)$. De functies typ je als `sin`, `sinh`, `asin` (voor $\sin^{-1}$) en `asinh` (voor $\sinh^{-1}$). De punten per opgave en per onderdeel zijn die van MIT. Een onderdeel dat vraagt om een vergelijking op te schrijven of iets te laten zien, heeft geen vak: open de uitwerking, vergelijk en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat een metriek je vertelt
+
+Elke opgave van deze set gebruikt een metriek (metric) op dezelfde manier, dus hier staat de methode één keer. Een metriek geeft de lengte $ds$ van een heel korte stap, uitgedrukt in de veranderingen van de coördinaten langs die stap. Zo vind je de lengte van een kromme (curve):
+
+1. kijk welke coördinaten langs de kromme veranderen en welke vast blijven, en zet de veranderingen van de vaste op nul;
+2. neem de wortel van wat er van $ds^2$ overblijft: dat is de lengte van één kort stukje;
+3. tel de stukjes op met een integraal.
+
+Coördinaten zelf zijn alleen labels. Een verschil van coördinaten is pas een lengte als de metriek er een lengte van heeft gemaakt.
+
+In Opgaven 3 en 4 heeft de metriek ook een tijdterm, $-c^2\,dt^2$. De les over [het ruimtetijdinterval](/courses/8-286/spacetime-interval) (spacetime interval) legt het minteken uit, en de les na deze set, over [de ruimtetijdmetriek van het heelal](/courses/8-286/robertson-walker-spacetime), laat zien waarom de metriek van een uitdijend heelal deze vorm heeft. Voor deze set is de metriek gegeven, en je hebt er twee feiten over nodig. Op één moment van de kosmische tijd (cosmic time), dus bij $dt = 0$, meet ze lengtes in de ruimte. En langs een lichtstraal is $ds^2 = 0$: licht beweegt langs een lichtachtige (lightlike) baan, die de set van MIT een nulbaan (null trajectory) noemt.
+
+## Opgave 1
+
+<Exercise id="p1" title="Een cirkel in een niet-euclidische meetkunde" points={15} mit="Problem 1">
+
+Een driedimensionale ruimte heeft de metriek
+
+<Formula label="De metriek van Opgave 1" tex="ds^2 = R^2\left[\frac{dr^2}{1 - k r^2} + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)\right]" cite="mit" at="Problem 1, p. 1" />
+
+Hier is $R$ een constante lengte, en $k$ een constante die $+1$, $-1$ of $0$ is. De hoeken zijn de gewone: $\theta$ loopt van $0$ tot $\pi$, en $\phi$ van $0$ tot $2\pi$, waarbij $\phi = 2\pi$ dezelfde plek is als $\phi = 0$. De radiale coördinaat (radial coordinate) $r$ is een zuiver getal. Die loopt van $0$ tot $1$ als $k = 1$, en anders van $0$ zonder grens.
+
+Dit is de [metriek van Robertson en Walker](/courses/8-286/robertson-walker-closed) uit de lessen op één moment, waarbij $R$ staat voor de schaalfactor (scale factor) $a(t)$ op dat moment en de eenheden zo gekozen zijn dat $k$ gelijk is aan $\pm 1$ of $0$. Dat heb je niet nodig om de opgave op te lossen: het is genoeg om te weten wat een metriek betekent.
+
+Bekijk de cirkel rond de oorsprong (origin) die gegeven wordt door
+
+<Formula label="De cirkel" tex="r = r_0, \qquad \theta = \frac{\pi}{2}" cite="mit" at="Problem 1, p. 2" />
+
+<Part label="a" points={5}>
+
+Bepaal de omtrek (circumference) $S$ van deze cirkel, uitgedrukt in $R$ en $r_0$.
+
+<Hint>
+
+Welke van de drie coördinaten verandert als je langs de cirkel loopt?
+
+</Hint>
+
+<Hint>
+
+Snijd de cirkel in korte stukjes, die elk een kleine hoek $d\phi$ beslaan. Bepaal de lengte van één stukje met de metriek, met $dr = 0$ en $d\theta = 0$, en tel de stukjes op.
+
+</Hint>
+
+<Answer id="p1-a" label="$S =$" expr="2*pi*R*r0"
+  vars={{ R: [0.5, 3], r0: [0.1, 0.9] }}
+  names={{ r0: "r_0" }}
+  mistakes={[
+    { expr: "2*pi*r0", hint: "Dit is een zuiver getal, geen lengte. De coördinaat r heeft geen eenheid: de metriek vermenigvuldigt elke stap met R." },
+    { expr: "2*pi*R*r0/sqrt(1 - r0^2)", hint: "De factor met de wortel hoort bij stappen in r. Langs de cirkel verandert r niet." },
+    { expr: "2*pi*R*asin(r0)", hint: "Dat is 2π maal de straal uit onderdeel (b), de regel van de vlakke ruimte (flat space). Ga langs de cirkel zelf: alleen φ verandert." },
+    { expr: "2*pi*R*asinh(r0)", hint: "Dat is 2π maal de straal uit onderdeel (b), de regel van de vlakke ruimte (flat space). Ga langs de cirkel zelf: alleen φ verandert." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Langs de cirkel verandert alleen $\phi$. De metriek geeft dan direct de lengte van een kort stukje.
+
+<Step title="De lengte van een kort stukje">
+
+Op de cirkel is $dr = 0$ en $d\theta = 0$, met $r = r_0$ en $\sin\theta = 1$. Van de metriek blijft over
+
+<Formula label="Een kort stukje van de cirkel" tex="ds^2 = R^2\,r_0^2\,d\phi^2 \quad\Longrightarrow\quad ds = R\,r_0\,d\phi" cite="mit" at="Problem 1(a) (our own solution)" />
+
+</Step>
+
+<Step title="Tel de stukjes op">
+
+<Formula label="Omtrek van de cirkel" tex="S = \int_0^{2\pi} R\,r_0\,d\phi = 2\pi R\,r_0" cite="mit" at="Problem 1(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$R$ is een lengte en $r_0$ een zuiver getal, dus $S$ is een lengte. In het resultaat staat geen $k$: de kromming (curvature) is niet te zien in de omtrek als je die schrijft met de coördinaat $r_0$. Daarvoor is de coördinaat $r$ juist gemaakt: $R\,r$ is de omtrek gedeeld door $2\pi$. Of $R\,r_0$ ook de straal is, is de vraag van onderdeel (b).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal de straal (radius) $\rho$ van de cirkel: de lengte van de rechte lijn van de oorsprong naar de cirkel, waarlangs $\theta = \pi/2$ en $\phi$ constant blijft. Doe het voor een gesloten heelal (closed universe), met $k = 1$, en voor een open heelal (open universe), met $k = -1$. Je mag deze twee integralen gebruiken, die de set van MIT geeft:
+
+<Formula label="Twee integralen" tex="\int \frac{dr}{\sqrt{1 - r^2}} = \sin^{-1} r, \qquad \int \frac{dr}{\sqrt{1 + r^2}} = \sinh^{-1} r" cite="mit" at="Problem 1(b), p. 2" />
+
+<Hint>
+
+Langs deze lijn verandert alleen $r$. Wat geeft de metriek voor de lengte van een korte stap $dr$?
+
+</Hint>
+
+<Hint>
+
+De lengte van een stap is $R\,dr/\sqrt{1 - k r^2}$. Tel de stappen op van $r = 0$ tot $r = r_0$, één keer met $k = 1$ en één keer met $k = -1$.
+
+</Hint>
+
+<Answer id="p1-b-closed" label="Gesloten ($k = 1$): $\rho =$" expr="R*asin(r0)"
+  vars={{ R: [0.5, 3], r0: [0.1, 0.9] }}
+  names={{ r0: "r_0" }}
+  mistakes={[
+    { expr: "R*r0", hint: "Dat zou de straal zijn in de vlakke ruimte (k = 0). Voor k = 1 is elke stap dr langer dan R dr." },
+    { expr: "asin(r0)", hint: "Dit is een zuiver getal, geen lengte: de factor R van de metriek ontbreekt." },
+    { expr: "R*asinh(r0)", hint: "Dat is de straal in het open geval, k = −1." }
+  ]} />
+
+<Answer id="p1-b-open" label="Open ($k = -1$): $\rho =$" expr="R*asinh(r0)"
+  vars={{ R: [0.5, 3], r0: [0.1, 3] }}
+  names={{ r0: "r_0" }}
+  mistakes={[
+    { expr: "R*r0", hint: "Dat zou de straal zijn in de vlakke ruimte (k = 0). Voor k = −1 is elke stap dr korter dan R dr." },
+    { expr: "asinh(r0)", hint: "Dit is een zuiver getal, geen lengte: de factor R van de metriek ontbreekt." },
+    { expr: "R*asin(r0)", hint: "Dat is de straal in het gesloten geval, k = 1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Langs de radiale lijn verandert alleen $r$, dus de metriek geeft de lengte van elke korte stap $dr$. De straal is de som van de stappen.
+
+<Step title="De lengte van een korte stap">
+
+Met $d\theta = 0$ en $d\phi = 0$:
+
+<Formula label="Een korte radiale stap" tex="ds = \frac{R\,dr}{\sqrt{1 - k r^2}}" cite="mit" at="Problem 1(b) (our own solution)" />
+
+</Step>
+
+<Step title="Gesloten heelal">
+
+Voor $k = 1$:
+
+<Formula label="Straal van de cirkel, gesloten heelal" tex="\rho = R\int_0^{r_0} \frac{dr}{\sqrt{1 - r^2}} = R\,\sin^{-1} r_0" cite="mit" at="Problem 1(b) (our own solution)" />
+
+</Step>
+
+<Step title="Open heelal">
+
+Voor $k = -1$:
+
+<Formula label="Straal van de cirkel, open heelal" tex="\rho = R\int_0^{r_0} \frac{dr}{\sqrt{1 + r^2}} = R\,\sinh^{-1} r_0" cite="mit" at="Problem 1(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Beide resultaten zijn een lengte ($R$) vermenigvuldigd met een zuiver getal. Voor een kleine cirkel, $r_0 \ll 1$, liggen zowel $\sin^{-1} r_0$ als $\sinh^{-1} r_0$ dicht bij $r_0$, dus $\rho \approx R\,r_0$, zoals in de vlakke ruimte: een klein genoeg gebied van een gekromde ruimte (curved space) ziet er euclidisch (Euclidean) uit.
+
+Voor een grotere cirkel lopen de twee gevallen uiteen. Met $r_0 = 0.5$ geeft het gesloten heelal $\rho = 0.5236\,R$, meer dan $0.5\,R$, en het open heelal $\rho = 0.4812\,R$, minder dan $0.5\,R$. Het open resultaat is de eigenstraal (proper radius) uit de [les over open heelallen](/courses/8-286/open-universe-geometry), met $R$ in plaats van $a(t)$ en $k = -1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Schrijf de omtrek $S$ uitgedrukt in de straal $\rho$ (en $R$), voor het gesloten en voor het open heelal. Zeg daarna voor elk van de twee of $S$ groter of kleiner is dan de omtrek $2\pi\rho$ van een euclidische cirkel met dezelfde straal.
+
+Zowel $S$ als $\rho$ zijn lengtes die je kunt meten, dus dit verband hangt niet af van de coördinaten waarmee je het gevonden hebt. En omdat de ruimte homogeen (homogeneous) en isotroop (isotropic) is, geldt het voor een cirkel rond elk punt en in elke oriëntatie.
+
+<Hint>
+
+Keer elk resultaat van onderdeel (b) om, zodat het $r_0$ geeft bij een bekende $\rho$. Vul die $r_0$ dan in het resultaat van onderdeel (a) in.
+
+</Hint>
+
+<Answer id="p1-c-closed" label="Gesloten ($k = 1$): $S =$" expr="2*pi*R*sin(rho/R)"
+  vars={{ R: [1, 3], rho: [0.1, 0.9] }}
+  names={{ rho: "\\rho" }}
+  mistakes={[
+    { expr: "2*pi*rho", hint: "Dat is de euclidische regel. In deze ruimte is R r₀ niet gelijk aan ρ: gebruik onderdeel (b) om r₀ te vervangen." },
+    { expr: "2*pi*R*sinh(rho/R)", hint: "Dat is het open geval, k = −1." },
+    { expr: "2*pi*R*sin(rho)", hint: "Een sinus heeft een zuiver getal nodig, en ρ is een lengte. Keer onderdeel (b) zorgvuldig om: wat is r₀ uitgedrukt in ρ en R?" },
+    { expr: "2*pi*R*asin(rho/R)", hint: "Keer onderdeel (b) om: als ρ = R sin⁻¹ r₀, dan is r₀ de sinus van ρ/R, niet de inverse sinus (inverse sine)." }
+  ]} />
+
+<Answer id="p1-c-open" label="Open ($k = -1$): $S =$" expr="2*pi*R*sinh(rho/R)"
+  vars={{ R: [0.5, 3], rho: [0.1, 3] }}
+  names={{ rho: "\\rho" }}
+  mistakes={[
+    { expr: "2*pi*rho", hint: "Dat is de euclidische regel. In deze ruimte is R r₀ niet gelijk aan ρ: gebruik onderdeel (b) om r₀ te vervangen." },
+    { expr: "2*pi*R*sin(rho/R)", hint: "Dat is het gesloten geval, k = 1." },
+    { expr: "2*pi*R*sinh(rho)", hint: "Een hyperbolische sinus (hyperbolic sine) heeft een zuiver getal nodig, en ρ is een lengte. Keer onderdeel (b) zorgvuldig om: wat is r₀ uitgedrukt in ρ en R?" },
+    { expr: "2*pi*R*asinh(rho/R)", hint: "Keer onderdeel (b) om: als ρ = R sinh⁻¹ r₀, dan is r₀ de hyperbolische sinus van ρ/R, niet de inverse ervan." }
+  ]} />
+
+<Answer id="p1-c-compare" label="Vergeleken met de euclidische waarde $2\pi\rho$:"
+  choices={[
+    "$S$ is kleiner in het gesloten heelal en groter in het open heelal",
+    "$S$ is groter in het gesloten heelal en kleiner in het open heelal",
+    "$S$ is in beide kleiner",
+    "$S$ is in beide groter"
+  ]}
+  answer={0} />
+
+<Solution>
+
+**Het idee.** De coördinaat $r_0$ is alleen een label. Werk die coördinaat uit de twee resultaten weg, en er blijft een verband tussen twee meetbare lengtes over.
+
+<Step title="Gesloten heelal">
+
+Onderdeel (b) gaf $\rho = R\sin^{-1} r_0$, dus $r_0 = \sin(\rho/R)$. In $S = 2\pi R\,r_0$:
+
+<Formula label="Omtrek en straal, gesloten heelal" tex="S = 2\pi R\,\sin\frac{\rho}{R}" cite="mit" at="Problem 1(c) (our own solution)" />
+
+</Step>
+
+<Step title="Open heelal">
+
+Onderdeel (b) gaf $\rho = R\sinh^{-1} r_0$, dus $r_0 = \sinh(\rho/R)$:
+
+<Formula label="Omtrek en straal, open heelal" tex="S = 2\pi R\,\sinh\frac{\rho}{R}" cite="mit" at="Problem 1(c) (our own solution)" />
+
+</Step>
+
+<Step title="Groter of kleiner dan in de vlakke ruimte?">
+
+Voor elk positief getal $x$ geldt $\sin x < x < \sinh x$. Met $x = \rho/R$ geeft dit
+
+<Formula label="Vergeleken met een euclidische cirkel" tex="2\pi R\,\sin\frac{\rho}{R} \;<\; 2\pi\rho \;<\; 2\pi R\,\sinh\frac{\rho}{R}" cite="mit" at="Problem 1(c) (our own solution)" />
+
+In een gesloten heelal heeft een cirkel een **kleinere** omtrek dan een euclidische cirkel met dezelfde straal. In een open heelal is die omtrek **groter**.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het gesloten resultaat is dat voor een cirkel die rond de pool getekend is op een bol met straal $R$; de [les over de metriek van een bol](/courses/8-286/sphere-metrics) vindt daarvoor $2\pi R\sin(r/R)$ bij een loopafstand $r$. Voor $\rho \ll R$ worden beide resultaten $2\pi\rho$.
+
+Een getal: voor de cirkel met $r_0 = 0.5$ uit onderdeel (b) is de verhouding $S/(2\pi\rho)$ gelijk aan $0.5/0.5236 = 0.955$ in het gesloten heelal en $0.5/0.4812 = 1.039$ in het open heelal.
+
+(In het gesloten heelal reikt de coördinaat $r$ maar tot de evenaar, bij $r = 1$ en $\rho = \pi R/2$. Het verband tussen $S$ en $\rho$ gaat voorbij de evenaar verder: een grotere $\rho$ geeft een cirkel op de verre helft van de ruimte, die weer kleiner wordt en bij $\rho = \pi R$ tot een punt samenkomt.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Het volume van een gesloten heelal" points={15} mit="Problem 2">
+
+Een gesloten heelal heeft op één moment de metriek van een 3-sfeer (3-sphere) met straal $R$:
+
+<Formula label="De metriek van een gesloten heelal" tex="ds^2 = R^2\left[d\psi^2 + \sin^2\psi\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)\right]" cite="mit" at="Problem 2, p. 2" />
+
+De hoek $\psi$ loopt van $0$ tot $\pi$. Bepaal het totale volume $V$ van deze ruimte.
+
+De set van MIT geeft het plan. Snijd de ruimte in dunne bolschillen (spherical shells), die elk lopen van $\psi$ tot $\psi + d\psi$. Bij een vaste $\psi$ is de rest van de metriek die van [een gewoon boloppervlak](/courses/8-286/sphere-metrics) (spherical surface),
+
+<Formula label="De metriek van een boloppervlak" tex="ds^2 = R^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)" cite="mit" at="Problem 2, p. 3" />
+
+maar met de straal $R\sin\psi$ in plaats van $R$. De schil is dus een boloppervlak met oppervlakte $4\pi R^2\sin^2\psi$. Bepaal de dikte van de schil met de metriek, vermenigvuldig, en tel alle schillen op.
+
+<Hint>
+
+De dikte van een schil is de lengte van een stap waarin alleen $\psi$ verandert. Wat geeft de metriek daarvoor?
+
+</Hint>
+
+<Hint>
+
+Het volume van een schil is haar oppervlakte vermenigvuldigd met haar dikte $R\,d\psi$. Schrijf $\sin^2\psi$ als $\tfrac12(1 - \cos 2\psi)$ om het te integreren.
+
+</Hint>
+
+<Answer id="p2-v" label="$V =$" expr="2*pi^2*R^3"
+  vars={{ R: [0.5, 3] }}
+  mistakes={[
+    { expr: "(4/3)*pi*R^3", hint: "Dat is het volume van een bol met straal R in de vlakke ruimte. Hier is de ruimte het gekromde driedimensionale oppervlak zelf: tel de schillen van de metriek op." },
+    { expr: "pi^2*R^3", hint: "Dat is de helft van de ruimte, tot aan de evenaar (equator). De hoek ψ loopt van 0 tot π." },
+    { expr: "4*pi^2*R^3", hint: "Controleer de integraal van sin²ψ van 0 tot π. De gemiddelde waarde van sin²ψ is een half." },
+    { expr: "8*pi*R^3", hint: "Controleer de macht van sin ψ in de oppervlakte van een schil: de straal van de schil is R sin ψ, en de oppervlakte is evenredig met het kwadraat van de straal." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een schil is dun, dus haar volume is haar oppervlakte vermenigvuldigd met haar dikte. Beide komen uit de metriek.
+
+<Step title="De dikte van een schil">
+
+Dwars door de schil verandert alleen $\psi$. Met $d\theta = d\phi = 0$ geeft de metriek $ds = R\,d\psi$. Dat is de dikte.
+
+</Step>
+
+<Step title="Het volume van een schil">
+
+<Formula label="Volume van één schil" tex="dV = 4\pi R^2\sin^2\psi \times R\,d\psi = 4\pi R^3\sin^2\psi\,d\psi" cite="mit" at="Problem 2 (our own solution)" />
+
+</Step>
+
+<Step title="Tel de schillen op">
+
+Met $\sin^2\psi = \tfrac12(1 - \cos 2\psi)$ is de integraal van $\sin^2\psi$ van $0$ tot $\pi$ gelijk aan $\pi/2$:
+
+<Formula label="Volume van een gesloten heelal" tex="V = 4\pi R^3\int_0^{\pi}\sin^2\psi\,d\psi = 4\pi R^3\cdot\frac{\pi}{2} = 2\pi^2 R^3" cite="mit" at="Problem 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het resultaat is een lengte tot de derde macht, en het is eindig: een gesloten heelal heeft geen rand en toch maar een beperkte hoeveelheid ruimte. In getallen is $2\pi^2 = 19.74$, dus het volume is $19.74\,R^3$. Dat is niet de $\tfrac43\pi R^3 = 4.19\,R^3$ van een bol met straal $R$, en dat hoeft ook niet: die bol is het binnenste van een gewone sfeer in de vlakke ruimte, terwijl deze ruimte het driedimensionale "oppervlak" van een sfeer in vier dimensies is.
+
+Dicht bij de oorsprong zijn de schillen die van de vlakke ruimte. Voor kleine $\psi$ is $\sin\psi \approx \psi$, en het volume tot $\psi$ is $\tfrac43\pi (R\psi)^3$: een gewone bol met straal $R\psi$.
+
+De schillen groeien tot aan de evenaar, $\psi = \pi/2$, en worden daarna weer kleiner. De twee helften zijn gelijk, elk met volume $\pi^2 R^3$.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Oppervlaktehelderheid in een gesloten heelal" points={25} mit="Problem 3">
+
+De ruimtetijd (spacetime) van een homogeen, isotroop, gesloten heelal heeft de metriek van Robertson en Walker, hier met $k = 1$:
+
+<Formula label="Metriek van Robertson en Walker, gesloten heelal" tex="ds^2 = -c^2\,d\tau^2 = -c^2\,dt^2 + a^2(t)\left[\frac{dr^2}{1 - r^2} + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)\right]" cite="mit" at="Problem 3, p. 3" />
+
+Voor beweging langs een radiale lijn is een andere radiale coördinaat handiger: de hoek $\psi$ met $r = \sin\psi$. Dan is $dr/\sqrt{1 - r^2} = d\psi$, en wordt de metriek
+
+<Formula label="Dezelfde metriek met de hoek ψ" tex="ds^2 = -c^2\,d\tau^2 = -c^2\,dt^2 + a^2(t)\left[d\psi^2 + \sin^2\psi\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)\right]" cite="mit" at="Problem 3, p. 3" />
+
+Wat $a(t)$ is, hangt af van wat het heelal bevat. In deze opgave is het een onbekende functie: vereenvoudig je antwoorden zo ver als je kunt zonder haar te kennen.
+
+Wij bevinden ons in de oorsprong van de coördinaten. We kijken naar een bolvormig sterrenstelsel (galaxy) bij $\psi = \psi_G$. Het licht dat we vandaag ontvangen, op tijdstip $t_0$, verliet het sterrenstelsel op tijdstip $t_G$.
+
+<Part label="a" points={10}>
+
+Toen het licht vertrok, had het sterrenstelsel het vermogen (power) $P$: de energie die het per tijdseenheid uitzond, als fotonen (photons), in alle richtingen even sterk. Bepaal de energieflux (energy flux) $J$ die we vandaag van het sterrenstelsel ontvangen, uitgedrukt in $P$, $\psi_G$, $a(t_0)$ en $a(t_G)$. De energieflux is de energie die per tijdseenheid en per oppervlakte-eenheid aankomt, op een oppervlak dat loodrecht naar het invallende licht gericht is.
+
+<Hint>
+
+Gebruik coördinaten van dezelfde soort met het sterrenstelsel in de oorsprong. De ruimte is homogeen, dus de metriek ziet er hetzelfde uit, en wij bevinden ons dan bij $\psi = \psi_G$.
+
+</Hint>
+
+<Hint>
+
+Het licht dat het sterrenstelsel bij $t_G$ verliet, is vandaag verspreid over een bol rond het sterrenstelsel die door ons heen gaat. Bepaal de oppervlakte van die bol met de metriek op het tijdstip $t_0$.
+
+</Hint>
+
+<Hint>
+
+De roodverschuiving (redshift) verlaagt het ontvangen vermogen twee keer. Elk foton komt aan met minder energie, en de fotonen komen minder vaak aan dan ze werden uitgezonden. De les over de kosmologische roodverschuiving (cosmological redshift) geeft het uitrekken van de tijden tussen aankomsten. De lagere energie van elk foton volgt omdat de energie van een foton evenredig is met zijn frequentie (frequency), zoals in Opgave 6 van Opgavenset 2.
+
+</Hint>
+
+<Answer id="p3-a" label="$J =$" expr="P*aG^2/(4*pi*a0^4*sin(psi)^2)"
+  vars={{ P: [1, 5], a0: [1, 3], aG: [0.1, 0.9], psi: [0.2, 2.8] }}
+  names={{ a0: "a(t_0)", aG: "a(t_G)", psi: "\\psi_G" }}
+  mistakes={[
+    { expr: "P/(4*pi*a0^2*sin(psi)^2)", hint: "Hier ontbreekt de roodverschuiving. Elk foton komt aan met minder energie dan het had, en de fotonen komen minder vaak aan dan ze werden uitgezonden." },
+    { expr: "P*aG/(4*pi*a0^3*sin(psi)^2)", hint: "Hier staat maar één factor van de roodverschuiving. Er zijn twee effecten: minder energie per foton, en minder fotonen per seconde." },
+    { expr: "P*aG^2/(4*pi*a0^4*psi^2)", hint: "De oppervlakte van een bol bij de coördinaat ψ wordt bepaald door sin ψ, niet door ψ: kijk naar het hoekdeel van de metriek." },
+    { expr: "P/(4*pi*aG^2*sin(psi)^2)", hint: "Hier is het licht verspreid over een bol die gemeten is op het moment van uitzending, en ontbreekt de roodverschuiving. Het licht bereikt ons vandaag: gebruik de oppervlakte van de bol op het tijdstip t₀." },
+    { expr: "P*a0^2/(4*pi*aG^4*sin(psi)^2)", hint: "De twee schaalfactoren zijn van plaats gewisseld. De bol wordt vandaag gemeten, en de roodverschuiving maakt de flux kleiner, niet groter." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bekijk de fotonen vanuit het sterrenstelsel. Vandaag zijn ze gelijkmatig verspreid over een bol rond het sterrenstelsel. Bepaal de oppervlakte van die bol, en hoeveel energie hem per tijdseenheid bereikt.
+
+<Step title="Zet het sterrenstelsel in de oorsprong">
+
+De ruimte is homogeen: coördinaten van dezelfde vorm kun je rond elk punt centreren. Centreer ze op het sterrenstelsel. Een radiale lijn van ons naar het sterrenstelsel is dezelfde lijn als die van het sterrenstelsel naar ons, en langs die lijn geeft de metriek op een vast tijdstip de lengte $a(t)\,d\psi$ voor elke stap. De coördinaatafstand (coordinate distance) tussen het sterrenstelsel en ons is dus in beide gevallen $\psi_G$: in de nieuwe coördinaten zitten wij bij $\psi = \psi_G$.
+
+</Step>
+
+<Step title="De bol die het licht heeft bereikt">
+
+Het sterrenstelsel zendt fotonen in alle richtingen even sterk uit, en ze bewegen allemaal radiaal naar buiten. De fotonen die bij $t_G$ vertrokken, liggen vandaag op de bol $\psi = \psi_G$ rond het sterrenstelsel. Op die bol is $d\psi = 0$, en op het vaste tijdstip $t_0$ is de metriek die van een boloppervlak met straal $a(t_0)\sin\psi_G$. De oppervlakte ervan is
+
+<Formula label="Oppervlakte van de bol door ons heen" tex="A = 4\pi\,a^2(t_0)\,\sin^2\psi_G" cite="mit" at="Problem 3(a) (our own solution)" />
+
+</Step>
+
+<Step title="Twee factoren van de roodverschuiving">
+
+De les over de kosmologische roodverschuiving laat zien dat tijden tussen signalen onderweg worden uitgerekt, met de factor
+
+<Formula label="Kosmologische roodverschuiving" tex="1 + z = \frac{a(t_0)}{a(t_G)}" cite="reading1" at="p. 6" />
+
+Dit werkt twee keer. De fotonen die gedurende een korte tijd vertrekken, komen aan verspreid over een tijd die $1 + z$ keer zo lang is, dus er komen er minder per seconde aan. En de frequentie van elk foton is een factor $1 + z$ lager, dus elk foton heeft met die factor minder energie. De energie die vandaag per tijdseenheid door de hele bol gaat, is daarom $P/(1+z)^2$.
+
+</Step>
+
+<Step title="De flux">
+
+Een detector van ons is naar het sterrenstelsel gericht, dus hij ligt in het oppervlak van de bol. Deel het vermogen dat door de bol gaat door de oppervlakte van de bol:
+
+<Formula label="Energieflux van het sterrenstelsel" tex="J = \frac{P}{4\pi\,a^2(t_0)\sin^2\psi_G\,(1+z)^2} = \frac{P\,a^2(t_G)}{4\pi\,a^4(t_0)\,\sin^2\psi_G}" cite="mit" at="Problem 3(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$P$ is een vermogen en $a^2(t_0)\sin^2\psi_G$ een oppervlakte (de verhouding van de schaalfactoren is een zuiver getal), dus $J$ is een vermogen per oppervlakte.
+
+Voor een sterrenstelsel dichtbij is $\sin\psi_G \approx \psi_G$ en $a(t_G) \approx a(t_0)$, en wordt het resultaat $P/(4\pi\ell^2)$ met $\ell = a(t_0)\,\psi_G$, de afstand tot het sterrenstelsel: de omgekeerde-kwadratenwet (inverse-square law) van de vlakke, statische ruimte.
+
+Dezelfde redenering gaf in de vlakke ruimte de flux in Opgave 6 van [Opgavenset 2](/courses/8-286/8-286-problem-set-2). Het enige verschil is de oppervlakte van de bol, die de gekromde ruimte bepaalt met $\sin\psi_G$ waar de vlakke ruimte de coördinaatafstand zelf heeft.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={10}>
+
+Toen het licht vertrok, had het sterrenstelsel de fysische diameter $w$. Bepaal de hoek $\Delta\theta$ die het sterrenstelsel vandaag aan onze hemel beslaat, van de ene rand tot de tegenoverliggende rand, uitgedrukt in $w$, $\psi_G$, $a(t_0)$ en $a(t_G)$. (Ze hoeven niet allemaal voor te komen.) Neem aan dat de hoek klein is.
+
+<Hint>
+
+Ga terug naar de coördinaten met ons in de oorsprong. Het licht van elke rand van het sterrenstelsel komt naar ons langs een radiale lijn, waarop $\theta$ en $\phi$ niet veranderen.
+
+</Hint>
+
+<Hint>
+
+De twee randen liggen bij dezelfde $\psi_G$ en verschillen $\Delta\theta$ in hoek. Gebruik de metriek op het tijdstip waarop het licht vertrok om de afstand ertussen op te schrijven; die afstand is $w$.
+
+</Hint>
+
+<Answer id="p3-b" label="$\Delta\theta =$" expr="w/(aG*sin(psi))"
+  vars={{ w: [0.01, 0.1], a0: [1, 3], aG: [0.1, 0.9], psi: [0.2, 2.8] }}
+  names={{ a0: "a(t_0)", aG: "a(t_G)", psi: "\\psi_G" }}
+  mistakes={[
+    { expr: "w/(a0*sin(psi))", hint: "Hier staat de schaalfactor van vandaag. Het sterrenstelsel had de diameter w toen het licht vertrok, en de richtingen van de twee stralen lagen op dat moment vast." },
+    { expr: "w/(aG*psi)", hint: "De afstand dwars op de gezichtslijn (line of sight) wordt bepaald door sin ψ, niet door ψ: kijk naar het hoekdeel van de metriek." },
+    { expr: "w/(a0*psi)", hint: "Dat is de diameter gedeeld door de afstand tot het sterrenstelsel vandaag, de regel van de vlakke, statische ruimte. Gebruik de metriek op het tijdstip waarop het licht vertrok, en haar hoekdeel." },
+    { expr: "w/(2*aG*sin(psi))", hint: "Dat is de hoek van het middelpunt van het sterrenstelsel tot één rand. De vraag is naar de hoek van rand tot rand." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Licht bereikt de oorsprong langs radiale lijnen. De hoek tussen de twee stralen aan onze hemel is dus het verschil van de hoekcoördinaten van de twee randen, en de metriek op het moment van uitzending maakt van dat verschil de lengte $w$.
+
+<Step title="Stralen naar de oorsprong zijn radiaal">
+
+Met ons in de oorsprong ziet de ruimte er rond ons in elke richting hetzelfde uit. Een straal die in de oorsprong aankomt, heeft dus geen reden om naar één kant af te wijken: hij komt binnen langs een lijn met constante $\theta$ en $\phi$. Kies de hoeken zo dat de twee randen van het sterrenstelsel alleen in $\theta$ verschillen, en wel $\Delta\theta$. Dan komen de twee stralen aan uit richtingen die $\Delta\theta$ verschillen, en dat is de hoek die we zien.
+
+</Step>
+
+<Step title="De diameter uit de metriek">
+
+De twee randen liggen bij dezelfde $\psi_G$, en het licht verliet beide op het tijdstip $t_G$. Met $dt = 0$, $d\psi = 0$ en $d\phi = 0$ geeft de metriek voor hun afstand
+
+<Formula label="De diameter van het sterrenstelsel" tex="w = a(t_G)\,\sin\psi_G\,\Delta\theta" cite="mit" at="Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="De hoek">
+
+<Formula label="Schijnbare hoekgrootte van het sterrenstelsel" tex="\Delta\theta = \frac{w}{a(t_G)\,\sin\psi_G}" cite="mit" at="Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$w$ en $a(t_G)\sin\psi_G$ zijn allebei lengtes, dus $\Delta\theta$ is een zuiver getal: een hoek in radialen.
+
+Voor een sterrenstelsel dichtbij wordt dit $w/\ell$ met $\ell = a(t_0)\,\psi_G$, zoals in de vlakke, statische ruimte. Ver weg niet: de schaalfactor is die van het moment van uitzending, toen alles dichter bij elkaar lag, dus een ver sterrenstelsel lijkt groter dan zijn huidige afstand doet vermoeden. Opgave 5 van [Opgavenset 2](/courses/8-286/8-286-problem-set-2) vond hetzelfde in de vlakke ruimte.
+
+De gesloten ruimte voegt er een eigen effect aan toe. Voorbij de evenaar ($\psi_G > \pi/2$) wordt de factor $\sin\psi_G$ weer kleiner, dus de hoek groeit met de afstand: de gekromde ruimte werkt als een lens.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+De oppervlaktehelderheid (surface brightness) $\sigma$ van het sterrenstelsel is de energieflux $J$ gedeeld door de ruimtehoek (solid angle) die het sterrenstelsel aan onze hemel beslaat. Bepaal $\sigma$ voor het sterrenstelsel van onderdelen (a) en (b). Als je resultaat klopt, kun je het schrijven met alleen $P$, $w$ en de roodverschuiving $z$, zonder $\psi_G$.
+
+De ruimtehoek is als volgt gedefinieerd. Zet een kleine bol met straal $r$ rond de waarnemer, zo klein dat binnenin de euclidische meetkunde geldt. Schilder het sterrenstelsel op de bol, zodat de afbeelding het echte beeld precies bedekt. De ruimtehoek, in steradialen (steradians), is de oppervlakte van de afbeelding gedeeld door $r^2$.
+
+<Hint>
+
+Een bolvormig sterrenstelsel ziet eruit als een ronde schijf met hoekdiameter $\Delta\theta$. Wat is de oppervlakte van zijn afbeelding op de kleine bol?
+
+</Hint>
+
+<Hint>
+
+De afbeelding is een schijf met straal $r\,\Delta\theta/2$. Deel $J$ uit onderdeel (a) door de ruimtehoek, vul $\Delta\theta$ uit onderdeel (b) in, en neem de schaalfactoren samen tot $1 + z$.
+
+</Hint>
+
+<Answer id="p3-c" label="$\sigma =$" expr="P/(pi^2*w^2*(1 + z)^4)"
+  vars={{ P: [1, 5], w: [0.5, 2], z: [0.1, 9] }}
+  mistakes={[
+    { expr: "P/(4*pi*w^2*(1 + z)^4)", hint: "Hier is de ruimtehoek genomen als Δθ², een vierkant. Het sterrenstelsel ziet eruit als een ronde schijf met hoekdiameter Δθ." },
+    { expr: "P/(4*pi^2*w^2*(1 + z)^4)", hint: "Hier is Δθ genomen als de hoekstraal van de schijf. Het is de hoek van rand tot rand, de diameter." },
+    { expr: "P/(pi^2*w^2*(1 + z)^2)", hint: "Tel de machten van 1 + z opnieuw: twee komen van de flux, en nog twee van de ruimtehoek." },
+    { expr: "P/(pi^2*w^2)", hint: "Dat is de oppervlaktehelderheid zonder roodverschuiving. De flux uit onderdeel (a) en de hoek uit onderdeel (b) bevatten verschillende schaalfactoren, die niet tegen elkaar wegvallen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Deel de flux door de ruimtehoek van een kleine ronde schijf. De factor $\sin\psi_G$, die de afstand bevat, staat in beide en valt weg.
+
+<Step title="De ruimtehoek van het sterrenstelsel">
+
+Op de kleine bol met straal $r$ is de afbeelding van het sterrenstelsel een schijf met diameter $r\,\Delta\theta$. De oppervlakte ervan is $\pi (r\,\Delta\theta/2)^2$, dus
+
+<Formula label="Ruimtehoek van een kleine schijf" tex="\text{ruimtehoek} = \frac{\pi}{4}\,\Delta\theta^2 = \frac{\pi\,w^2}{4\,a^2(t_G)\,\sin^2\psi_G}" cite="mit" at="Problem 3(c) (our own solution)" />
+
+</Step>
+
+<Step title="De oppervlaktehelderheid">
+
+<Formula label="Oppervlaktehelderheid van het sterrenstelsel" tex="\sigma = \frac{J}{\text{ruimtehoek}} = \frac{P\,a^2(t_G)}{4\pi\,a^4(t_0)\,\sin^2\psi_G}\cdot\frac{4\,a^2(t_G)\,\sin^2\psi_G}{\pi\,w^2} = \frac{P}{\pi^2 w^2}\,\frac{a^4(t_G)}{a^4(t_0)} = \frac{P}{\pi^2 w^2\,(1+z)^4}" cite="mit" at="Problem 3(c) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De coördinaat $\psi_G$ is verdwenen, zoals de hint van MIT beloofde. Zonder roodverschuiving is het resultaat $P/(\pi^2 w^2)$, en dat hangt helemaal niet van de afstand af. Dit is een bekend feit van de vlakke, statische ruimte: een muur ziet er van dichtbij en van ver even helder uit, omdat de flux en de ruimtehoek allebei omgekeerd evenredig zijn met het kwadraat van de afstand.
+
+De uitdijing verandert dit sterk. Bij $z = 1$ is de oppervlaktehelderheid een factor $2^4 = 16$ lager. Bij $z = 8.55$, de roodverschuiving uit Opgavenset 2, is ze een factor $9.55^4 \approx 8320$ lager. Daarom zijn sterrenstelsels met een hoge roodverschuiving moeilijk te onderscheiden van de nachthemel, zoals Guth in de set opmerkt. Niets in het resultaat verwijst naar het gesloten heelal, en Opgave 4 zal laten zien dat dezelfde stappen ook in een open heelal werken.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Banen en afstanden in een open heelal" points={30} mit="Problem 4">
+
+De ruimtetijd van een homogeen, isotroop, open heelal heeft de metriek van Robertson en Walker met $k = -1$:
+
+<Formula label="Metriek van Robertson en Walker, open heelal" tex="ds^2 = -c^2\,d\tau^2 = -c^2\,dt^2 + a^2(t)\left[\frac{dr^2}{1 + r^2} + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)\right]" cite="mit" at="Problem 4, p. 5" />
+
+Net als in Opgave 3 is radiale beweging eenvoudiger met een andere radiale coördinaat $\psi$, hier met $r = \sinh\psi$. (De set van MIT zegt hier "zoals in Opgave 1"; de coördinaat $\psi$ werd ingevoerd in Opgave 3.) Dan is $dr/\sqrt{1 + r^2} = d\psi$, en
+
+<Formula label="Dezelfde metriek met de coördinaat ψ" tex="ds^2 = -c^2\,d\tau^2 = -c^2\,dt^2 + a^2(t)\left[d\psi^2 + \sinh^2\psi\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)\right]" cite="mit" at="Problem 4, p. 5" />
+
+(De [les over open heelallen](/courses/8-286/open-universe-geometry) noemt deze coördinaat $\chi$.) Behandel $a(t)$ als een gegeven functie, en vereenvoudig je antwoorden zo ver als je kunt zonder haar te kennen.
+
+Wij bevinden ons in de oorsprong, $\psi = 0$. Vandaag, op tijdstip $t_0$, ontvangen we een lichtpuls (pulse of light) van een ver sterrenstelsel G bij $\psi = \psi_G$.
+
+<Part label="a" points={5}>
+
+Schrijf een vergelijking op die het tijdstip $t_G$ vastlegt waarop de puls het sterrenstelsel verliet. De puls beweegt langs een nulbaan: $d\tau = 0$ voor elk stukje ervan. Je kunt de vergelijking niet oplossen zonder $a(t)$ te kennen, dus probeer dat niet.
+
+<Hint>
+
+De puls komt naar ons langs een radiale lijn. Zet $d\theta = d\phi = 0$ en $ds^2 = 0$ in de metriek. Wat zegt dat over $d\psi/dt$?
+
+</Hint>
+
+<Hint>
+
+De puls moet tussen $t_G$ en $t_0$ de coördinaatafstand $\psi_G$ afleggen. Tel zijn stappen $d\psi$ over die tijd op.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Op een nulbaan heffen de tijdterm en de ruimteterm van de metriek elkaar op. Dat geeft de coördinatensnelheid (coordinate speed) van de puls, en de puls moet in totaal $\psi_G$ afleggen.
+
+<Step title="De coördinatensnelheid van het licht">
+
+Voor de radiale puls is $0 = -c^2\,dt^2 + a^2(t)\,d\psi^2$. De puls beweegt naar ons toe, dus $\psi$ neemt af met de tijd:
+
+<Formula label="Een radiale lichtpuls" tex="\frac{d\psi}{dt} = -\frac{c}{a(t)}" cite="mit" at="Problem 4(a) (our own solution)" />
+
+Op het teken na is dit de regel $dx/dt = c/a(t)$ uit de eerdere lessen, met $\psi$ als meebewegende coördinaat (comoving coordinate).
+
+</Step>
+
+<Step title="De vergelijking voor het moment van uitzending">
+
+De puls gaat van $\psi_G$ bij $t_G$ naar $0$ bij $t_0$:
+
+<Formula label="De vergelijking die het moment van uitzending vastlegt" tex="\int_{t_G}^{t_0} \frac{c\,dt}{a(t)} = \psi_G" cite="mit" at="Problem 4(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Beide kanten zijn zuivere getallen: $\psi$ heeft geen eenheid, en $a(t)$ is een lengte (per eenheid van de coördinaat), net als $c\,dt$. De integraal groeit als je $t_G$ terugschuift, dus een grotere $\psi_G$ betekent een vroegere $t_G$: licht van verder weg vertrok eerder. Beoordeel je eigen antwoord als goed als het hetzelfde zegt als deze vergelijking, bijvoorbeeld in de vorm met $d\psi/dt$ en de twee eindpunten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Wat is de roodverschuiving $z_G$ van het licht van sterrenstelsel G? Je antwoord mag $t_G$, $\psi_G$, $t_0$ en de functie $a(t)$ bevatten.
+
+<Hint>
+
+De les over de kosmologische roodverschuiving verbindt de roodverschuiving met de schaalfactor op twee momenten. Haar redenering gebruikte alleen de coördinatensnelheid van het licht, en onderdeel (a) laat zien dat die hier dezelfde is.
+
+</Hint>
+
+<Answer id="p4-b" label="$z_G =$" expr="a0/aG - 1"
+  vars={{ a0: [1, 3], aG: [0.1, 0.9] }}
+  names={{ a0: "a(t_0)", aG: "a(t_G)" }}
+  mistakes={[
+    { expr: "a0/aG", hint: "Dat is 1 + z, de factor waarmee het heelal gegroeid is. Trek er 1 van af om z te krijgen." },
+    { expr: "aG/a0 - 1", hint: "Dit is negatief, een blauwverschuiving (blueshift). Welke van de twee schaalfactoren hoort boven de streep?" },
+    { expr: "1 - aG/a0", hint: "Dat is de groei van het heelal gedeeld door zijn grootte vandaag. De roodverschuiving vergelijkt die groei met de grootte bij de uitzending." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De roodverschuiving komt van het uitrekken van de tijd tussen twee golftoppen (wave crests), en dat volgt alleen uit de vergelijking van onderdeel (a).
+
+<Step title="Twee golftoppen">
+
+Laat één golftop vertrekken bij $t_G$ en de volgende bij $t_G + \Delta t_G$, en laat ze aankomen bij $t_0$ en $t_0 + \Delta t_0$. Beide leggen dezelfde $\psi_G$ af, dus de integraal van onderdeel (a) is voor beide dezelfde. Als je beide grenzen een korte tijd verschuift, verandert de integraal met $c\,\Delta t_0/a(t_0) - c\,\Delta t_G/a(t_G)$, en dat moet nul zijn. Dus $\Delta t_0/\Delta t_G = a(t_0)/a(t_G)$. Dit is de redenering uit de les over de kosmologische roodverschuiving, en de kromming van de ruimte speelt er geen rol in.
+
+</Step>
+
+<Step title="De roodverschuiving">
+
+<Formula label="Roodverschuiving van sterrenstelsel G" tex="1 + z_G = \frac{a(t_0)}{a(t_G)} \quad\Longrightarrow\quad z_G = \frac{a(t_0)}{a(t_G)} - 1" cite="reading1" at="p. 6" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het resultaat is een zuiver getal. Het is nul voor licht dat net vertrokken is en groeit naarmate $t_G$ verder terug ligt, in een kleiner heelal. Het bevat $\psi_G$ alleen via $t_G$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Om te schatten hoeveel sterrenstelsels je in een bepaald bereik van roodverschuivingen zou moeten zien, heb je het volume nodig van het deel van de ruimte dat bij dat bereik hoort. Bepaal het huidige volume $V$ van het gebied met roodverschuivingen die kleiner zijn dan die van sterrenstelsel G, uitgedrukt in $a(t_0)$ en $\psi_G$. De set van MIT staat toe dat je een bepaalde integraal (definite integral) laat staan. Werk de integraal voor het antwoordvak uit.
+
+<Hint>
+
+Een kleinere roodverschuiving betekent een kleinere $\psi$. Het gebied is de bol $\psi < \psi_G$ rond ons, gemeten op het tijdstip $t_0$. Snijd hem in schillen, zoals in Opgave 2.
+
+</Hint>
+
+<Hint>
+
+Een schil bij $\psi$ heeft de oppervlakte $4\pi a^2(t_0)\sinh^2\psi$ en de dikte $a(t_0)\,d\psi$. Gebruik voor het integreren $\sinh^2\psi = \tfrac12(\cosh 2\psi - 1)$.
+
+</Hint>
+
+<Answer id="p4-c" label="$V =$" expr="pi*a0^3*(sinh(2*psi) - 2*psi)"
+  vars={{ a0: [1, 3], psi: [0.2, 3] }}
+  names={{ a0: "a(t_0)", psi: "\\psi_G" }}
+  mistakes={[
+    { expr: "(4/3)*pi*a0^3*psi^3", hint: "Dat is een euclidische bol met de eigenafstand (proper distance) als straal. In deze ruimte heeft een schil bij ψ de oppervlakte 4π a² sinh²ψ, en die is groter." },
+    { expr: "(4/3)*pi*a0^3*sinh(psi)^3", hint: "Hier is r = sinh ψ behandeld als een gewone straal. De dikte van een schil is a dψ, en dat is minder dan a dr." },
+    { expr: "pi*a0^3*(sinh(2*psi) + 2*psi)", hint: "Controleer het teken in de identiteit voor sinh²ψ: het is de helft van cosh 2ψ min 1. Het volume moet voor kleine ψ als ψ³ naar nul gaan." },
+    { expr: "4*pi*a0^3*(sinh(2*psi) - 2*psi)", hint: "Controleer de getallen in de integraal van sinh²ψ: die is sinh 2ψ gedeeld door 4, min ψ gedeeld door 2." },
+    { expr: "pi*a0^2*(sinh(2*psi) - 2*psi)", hint: "Dit is een oppervlakte, geen volume: de dikte a(t₀) dψ van elke schil levert een derde factor van de schaalfactor." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Later licht komt van dichterbij, dus kleinere roodverschuivingen vullen de bol $\psi < \psi_G$. Zijn volume vandaag is een som van schillen, zoals in Opgave 2, met $\sinh$ in plaats van $\sin$.
+
+<Step title="Het gebied">
+
+Volgens onderdeel (a) zond een sterrenstelsel bij een kleinere $\psi$ het licht dat we vandaag zien later uit, toen $a$ groter was (het heelal dijt uit), dus zijn roodverschuiving is kleiner. Het gebied is $0 \le \psi < \psi_G$.
+
+</Step>
+
+<Step title="Een schil vandaag">
+
+Op het vaste tijdstip $t_0$ is de metriek bij vaste $\psi$ die van een boloppervlak met straal $a(t_0)\sinh\psi$, en een stap dwars door de schil heeft de lengte $a(t_0)\,d\psi$:
+
+<Formula label="Volume van één schil" tex="dV = 4\pi\,a^2(t_0)\,\sinh^2\psi \times a(t_0)\,d\psi" cite="mit" at="Problem 4(c) (our own solution)" />
+
+</Step>
+
+<Step title="Tel de schillen op">
+
+<Formula label="Huidig volume tot sterrenstelsel G" tex="V = 4\pi\,a^3(t_0)\int_0^{\psi_G}\sinh^2\psi\,d\psi = 4\pi\,a^3(t_0)\left[\frac{\sinh 2\psi_G}{4} - \frac{\psi_G}{2}\right] = \pi\,a^3(t_0)\left(\sinh 2\psi_G - 2\psi_G\right)" cite="mit" at="Problem 4(c) (our own solution)" />
+
+De vorm met de integraal is het antwoord waar MIT om vraagt. Ben je daar gestopt, beoordeel het onderdeel dan door je integraal met deze te vergelijken.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het resultaat is een lengte tot de derde macht. Voor kleine $\psi_G$ is $\sinh 2\psi_G \approx 2\psi_G + \tfrac43\psi_G^3$, dus $V \approx \tfrac43\pi\,(a(t_0)\,\psi_G)^3$: een euclidische bol met als straal de eigenafstand uit onderdeel (d).
+
+Verder weg is er meer ruimte dan in de vlakke ruimte. Voor $\psi_G = 1$ is het resultaat $5.11\,a^3(t_0)$, terwijl een euclidische bol met straal $a(t_0)$ maar $4.19\,a^3(t_0)$ heeft. Voor grote $\psi_G$ groeit het volume exponentieel met de eigenafstand.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Afstand kan in de kosmologie op verschillende manieren gedefinieerd worden, en de definities komen in het algemeen niet overeen. De eigenafstand is de afstand die meetlatten zouden meten, in elk geval in principe. Stel je een ketting van meetlatten (rulers) voor, die met de uiteinden tegen elkaar van hier tot het sterrenstelsel liggen. Elke meetlat is in rust ten opzichte van de materie eromheen, dus de meetlatten bewegen ten opzichte van elkaar. Ze zijn zo neergelegd dat elke meetlat op het huidige moment net de twee naastliggende raakt. De eigenafstand $\ell_\text{prop}$ is de totale lengte van de ketting. Bepaal $\ell_\text{prop}$ voor sterrenstelsel G.
+
+<Hint>
+
+Alle meetlatten worden afgelezen op hetzelfde moment van de kosmische tijd, $t_0$, en ze liggen langs de radiale lijn. Welke termen van de metriek zijn dan nul?
+
+</Hint>
+
+<Answer id="p4-d" label="$\ell_\text{prop} =$" expr="a0*psi"
+  vars={{ a0: [1, 3], aG: [0.1, 0.9], psi: [0.2, 3] }}
+  names={{ a0: "a(t_0)", aG: "a(t_G)", psi: "\\psi_G" }}
+  mistakes={[
+    { expr: "aG*psi", hint: "Dat is de afstand op het moment dat het licht vertrok. De meetlatten raken elkaar op het huidige moment." },
+    { expr: "a0*sinh(psi)", hint: "Dat is a(t₀) r. De coördinaat r bepaalt de grootte van cirkels rond ons, niet lengtes langs de radiale lijn: die zijn a dψ." },
+    { expr: "aG*sinh(psi)", hint: "Dat is de hoekdiameterafstand (angular size distance) uit onderdeel (e). De meetlatten liggen langs de radiale lijn en raken elkaar op het huidige moment." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Elke meetlat meet een korte radiale stap op het ene tijdstip $t_0$. De metriek met $dt = 0$ geeft de lengte ervan.
+
+<Step title="Eén meetlat">
+
+Een meetlat in rust ten opzichte van de materie eromheen ligt tussen twee naburige meebewegende punten, die $d\psi$ uit elkaar liggen. Op het huidige moment, dus met $dt = 0$ en met $d\theta = d\phi = 0$ langs de lijn, is de lengte van de meetlat $ds = a(t_0)\,d\psi$.
+
+</Step>
+
+<Step title="De ketting">
+
+<Formula label="Eigenafstand van sterrenstelsel G" tex="\ell_\text{prop} = \int_0^{\psi_G} a(t_0)\,d\psi = a(t_0)\,\psi_G" cite="mit" at="Problem 4(d) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Dit is de fysische afstand (physical distance) uit de eerdere lessen: de schaalfactor van vandaag vermenigvuldigd met de meebewegende coördinaatafstand. In de coördinaat $r$ is het $a(t_0)\sinh^{-1} r_G$, de eigenstraal uit de les over open heelallen en uit Opgave 1(b). Met onderdeel (a) kun je het ook schrijven als $a(t_0)$ vermenigvuldigd met de integraal van $c\,dt/a(t)$ van $t_G$ tot $t_0$, de vorm die in Opgavenset 2 gebruikt werd.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={5}>
+
+De hoekdiameterafstand (angular size distance) volgt uit de schijnbare grootte van een object waarvan de fysische grootte bekend is. In een statische euclidische ruimte beslaat een kleine bol met diameter $w$ op afstand $\ell$ de hoek $\Delta\theta = w/\ell$. Kosmologen definiëren daarom
+
+<Formula label="Hoekdiameterafstand (definitie)" tex="\ell_\text{ang} \equiv \frac{w}{\Delta\theta}" cite="mit" at="Problem 4(e), p. 6" />
+
+Wat is $\ell_\text{ang}$ voor sterrenstelsel G?
+
+<Hint>
+
+Herhaal Opgave 3(b) met de open metriek. Alleen het hoekdeel van de metriek is anders.
+
+</Hint>
+
+<Answer id="p4-e" label="$\ell_\text{ang} =$" expr="aG*sinh(psi)"
+  vars={{ a0: [1, 3], aG: [0.1, 0.9], psi: [0.2, 3] }}
+  names={{ a0: "a(t_0)", aG: "a(t_G)", psi: "\\psi_G" }}
+  mistakes={[
+    { expr: "a0*sinh(psi)", hint: "Hier staat de schaalfactor van vandaag. Het sterrenstelsel had de diameter w toen het licht vertrok, en de richtingen van de twee stralen lagen op dat moment vast." },
+    { expr: "aG*psi", hint: "Dat is de eigenafstand op het moment van uitzending. Lengtes dwars op de gezichtslijn worden bepaald door sinh ψ: kijk naar het hoekdeel van de metriek." },
+    { expr: "a0*psi", hint: "Dat is de eigenafstand uit onderdeel (d). De hoek ligt vast als het licht vertrekt, en wel door het hoekdeel van de metriek." },
+    { expr: "a0^2*sinh(psi)/aG", hint: "Dat is de lichtkrachtafstand (luminosity distance) uit onderdeel (f). De hoekdiameterafstand is kleiner dan a(t₀) sinh ψ, niet groter." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Zoals in Opgave 3(b): stralen naar de oorsprong zijn radiaal, dus de hoek die we zien is het verschil in $\theta$ tussen de twee randen, en de metriek op het moment van uitzending maakt er $w$ van.
+
+<Step title="De diameter uit de metriek">
+
+De twee randen liggen bij dezelfde $\psi_G$ en verschillen $\Delta\theta$. Op het tijdstip $t_G$:
+
+<Formula label="De diameter van sterrenstelsel G" tex="w = a(t_G)\,\sinh\psi_G\,\Delta\theta" cite="mit" at="Problem 4(e) (our own solution)" />
+
+</Step>
+
+<Step title="De hoekdiameterafstand">
+
+<Formula label="Hoekdiameterafstand van sterrenstelsel G" tex="\ell_\text{ang} = \frac{w}{\Delta\theta} = a(t_G)\,\sinh\psi_G = \frac{a(t_0)\,\sinh\psi_G}{1 + z_G}" cite="mit" at="Problem 4(e) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het resultaat is een lengte. Voor een sterrenstelsel dichtbij is $\sinh\psi_G \approx \psi_G$ en $a(t_G) \approx a(t_0)$, dus $\ell_\text{ang} \approx \ell_\text{prop}$. Ver weg verschillen de twee om twee redenen: de open meetkunde, waarin $\sinh\psi_G > \psi_G$ de dingen kleiner doet lijken, en de uitdijing, waarin de factor $1/(1+z_G)$ ze groter doet lijken.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={5}>
+
+De lichtkrachtafstand (luminosity distance) volgt uit de schijnbare helderheid (apparent brightness) van een object waarvan het totale vermogen bekend is. In een statische euclidische ruimte geeft een bron met vermogen $P$ op afstand $\ell$ de energieflux $J = P/(4\pi\ell^2)$. Kosmologen definiëren daarom
+
+<Formula label="Lichtkrachtafstand (definitie)" tex="\ell_\text{lum} \equiv \sqrt{\frac{P}{4\pi J}}" cite="mit" at="Problem 4(f), p. 7" />
+
+Bepaal $\ell_\text{lum}$ voor sterrenstelsel G.
+
+<Hint>
+
+Herhaal Opgave 3(a) met de open metriek: verschuif de coördinaten zodat het sterrenstelsel in de oorsprong ligt, en bepaal eerst de flux $J$.
+
+</Hint>
+
+<Hint>
+
+De bol rond het sterrenstelsel die door ons heen gaat, heeft vandaag de oppervlakte $4\pi a^2(t_0)\sinh^2\psi_G$, en de roodverschuiving verlaagt het ontvangen vermogen met een factor $(1+z_G)^2$.
+
+</Hint>
+
+<Answer id="p4-f" label="$\ell_\text{lum} =$" expr="a0^2*sinh(psi)/aG"
+  vars={{ a0: [1, 3], aG: [0.1, 0.9], psi: [0.2, 3] }}
+  names={{ a0: "a(t_0)", aG: "a(t_G)", psi: "\\psi_G" }}
+  mistakes={[
+    { expr: "a0*sinh(psi)", hint: "Hier ontbreekt de roodverschuiving. Fotonen komen aan met minder energie en minder vaak, en dat verlaagt J en maakt de lichtkrachtafstand dus groter." },
+    { expr: "aG*sinh(psi)", hint: "Dat is de hoekdiameterafstand uit onderdeel (e). De lichtkrachtafstand is groter dan a(t₀) sinh ψ, niet kleiner." },
+    { expr: "a0^3*sinh(psi)/aG^2", hint: "De flux daalt met een factor (1 + z)², maar de definitie neemt een wortel: maar één factor 1 + z komt in de afstand terecht." },
+    { expr: "a0^2*psi/aG", hint: "De oppervlakte van de bol rond het sterrenstelsel wordt bepaald door sinh ψ, niet door ψ: kijk naar het hoekdeel van de metriek." },
+    { expr: "a0*psi", hint: "Dat is de eigenafstand uit onderdeel (d). De oppervlakte van de bol wordt bepaald door sinh ψ, en de roodverschuiving verlaagt ook de flux." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bepaal de flux zoals in Opgave 3(a), en lees dan de lichtkrachtafstand af uit de definitie.
+
+<Step title="De flux">
+
+Centreer de coördinaten op het sterrenstelsel; wij zitten dan bij $\psi_G$. De fotonen die bij $t_G$ werden uitgezonden, zijn vandaag verspreid over de bol $\psi = \psi_G$, waarvan de oppervlakte op het tijdstip $t_0$ gelijk is aan $4\pi a^2(t_0)\sinh^2\psi_G$. De roodverschuiving verlaagt de energie van elk foton en het tempo waarin fotonen aankomen, elk met een factor $1 + z_G$:
+
+<Formula label="Energieflux van sterrenstelsel G" tex="J = \frac{P}{4\pi\,a^2(t_0)\,\sinh^2\psi_G\,(1+z_G)^2}" cite="mit" at="Problem 4(f) (our own solution)" />
+
+</Step>
+
+<Step title="De lichtkrachtafstand">
+
+<Formula label="Lichtkrachtafstand van sterrenstelsel G" tex="\ell_\text{lum} = \sqrt{\frac{P}{4\pi J}} = a(t_0)\,\sinh\psi_G\,(1+z_G) = \frac{a^2(t_0)}{a(t_G)}\,\sinh\psi_G" cite="mit" at="Problem 4(f) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het resultaat is een lengte, en voor een sterrenstelsel dichtbij wordt het weer $\ell_\text{prop}$. Ver weg verschillen de drie afstanden. Twee ervan zijn alleen door de roodverschuiving met elkaar verbonden:
+
+<Formula label="Lichtkrachtafstand en hoekdiameterafstand" tex="\ell_\text{lum} = (1 + z_G)^2\,\ell_\text{ang}" cite="mit" at="Problem 4 (our own solution)" />
+
+In dit verband zit geen spoor van de meetkunde, en het is een andere manier om het resultaat van Opgave 3(c) te schrijven: de oppervlaktehelderheid is evenredig met $(\ell_\text{ang}/\ell_\text{lum})^2 = (1+z_G)^{-4}$.
+
+Een getal: voor $\psi_G = 1$ en $z_G = 1$, in eenheden van $a(t_0)$, zijn de drie afstanden $\ell_\text{ang} = 0.588$, $\ell_\text{prop} = 1$ en $\ell_\text{lum} = 2.35$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5 (optioneel)
+
+<Exercise id="p5" title="De beschrijving van Klein van de meetkunde van Gauss, Bolyai en Lobachevsky" points={15} mit="Problem 5" optional>
+
+De les over [niet-euclidische meetkunde](/courses/8-286/non-euclidean-geometry) liet het model zien waarmee Felix Klein aantoonde dat de meetkunde van Gauss, Bolyai en Lobachevsky consistent is. Zijn punten zijn paren $(x, y)$ met $x^2 + y^2 < 1$, en de afstand $d(1,2)$ tussen twee punten is gedefinieerd door
+
+<Formula label="De afstandsfunctie van Klein" tex="\cosh\frac{d(1,2)}{a} = \frac{1 - x_1x_2 - y_1y_2}{\sqrt{1 - x_1^2 - y_1^2}\,\sqrt{1 - x_2^2 - y_2^2}}" cite="mit" at="Problem 5, p. 7" />
+
+In deze opgave is $a$ een constante lengte, geen functie van de tijd. Guth stelt dat dit een tweedimensionale ruimte met constante negatieve kromming is: een tweedimensionaal open heelal, met de metriek
+
+<Formula label="Metriek van Robertson en Walker in twee dimensies, $k = -1$" tex="ds^2 = a^2\left[\frac{dr^2}{1 + r^2} + r^2\,d\theta^2\right]" cite="mit" at="Problem 5, p. 7" />
+
+De opgave is te bewijzen dat de twee dezelfde ruimte zijn.
+
+<Part label="a" points={5}>
+
+Vervang $x$ en $y$ door poolcoördinaten (polar coordinates), $x = u\cos\theta$ en $y = u\sin\theta$. Laat zien dat de afstandsfunctie (distance function) wordt
+
+<Formula label="De afstandsfunctie van Klein in poolcoördinaten" tex="\cosh\frac{d(1,2)}{a} = \frac{1 - u_1u_2\cos(\theta_1 - \theta_2)}{\sqrt{1 - u_1^2}\,\sqrt{1 - u_2^2}}" cite="mit" at="Problem 5(a), p. 8" />
+
+<Hint>
+
+Werk $x_1x_2 + y_1y_2$ en $x^2 + y^2$ uit in de nieuwe coördinaten. Eén formule voor de cosinus van een verschil van twee hoeken is alles wat je nodig hebt.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Vul de poolcoördinaten in en gebruik twee goniometrische identiteiten.
+
+<Step title="De teller">
+
+<Formula label="De productterm" tex="x_1x_2 + y_1y_2 = u_1u_2\left(\cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2\right) = u_1u_2\cos(\theta_1 - \theta_2)" cite="mit" at="Problem 5(a) (our own solution)" />
+
+</Step>
+
+<Step title="De noemer">
+
+Voor elk punt is $x^2 + y^2 = u^2(\cos^2\theta + \sin^2\theta) = u^2$, dus de twee wortels in de noemer (denominator) worden $\sqrt{1 - u_1^2}$ en $\sqrt{1 - u_2^2}$. Samen met de teller (numerator) is dit de vorm die je moest laten zien.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor twee punten die samenvallen, $u_1 = u_2$ en $\theta_1 = \theta_2$, is het rechterlid $(1 - u^2)/(1 - u^2) = 1$, dus $\cosh(d/a) = 1$ en $d = 0$, zoals het moet. De voorwaarde $x^2 + y^2 < 1$ is nu gewoon $u < 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Leid nu de metriek af uit de afstandsfunctie. Neem twee punten die heel dicht bij elkaar liggen,
+
+<Formula label="Twee naburige punten" tex="u_1 = u, \quad \theta_1 = \theta, \qquad u_2 = u + du, \quad \theta_2 = \theta + d\theta, \qquad d(1,2) = ds" cite="mit" at="Problem 5(b), p. 8" />
+
+Vul deze in de afstandsfunctie van onderdeel (a) in, ontwikkel alles tot de tweede orde (second order) in de kleine grootheden, en laat zien dat
+
+<Formula label="De metriek van het model van Klein" tex="ds^2 = a^2\left[\frac{du^2}{\left(1 - u^2\right)^2} + \frac{u^2\,d\theta^2}{1 - u^2}\right]" cite="mit" at="Problem 5(b), p. 8" />
+
+De set van MIT waarschuwt dat dit onderdeel nogal rommelig is.
+
+<Hint>
+
+Links is $\cosh x \approx 1 + \tfrac12 x^2$ voor kleine $x$. Je hebt het rechterlid dus nodig tot de tweede orde, en de termen van de eerste orde moeten wegvallen.
+
+</Hint>
+
+<Hint>
+
+Rechts is $\cos d\theta \approx 1 - \tfrac12 d\theta^2$. Haal de factor $1 - u^2$ uit de wortel en ontwikkel wat overblijft met $(1 - \varepsilon)^{-1/2} \approx 1 + \tfrac12\varepsilon + \tfrac38\varepsilon^2$. De term met $\varepsilon^2$ doet ertoe.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Voor naburige punten liggen beide kanten dicht bij 1. De linkerkant verschilt $ds^2/(2a^2)$ van 1, dus ontwikkel de rechterkant tot de tweede orde en vergelijk.
+
+<Step title="De linkerkant">
+
+<Formula label="De hyperbolische cosinus bij een korte afstand" tex="\cosh\frac{ds}{a} \approx 1 + \frac{ds^2}{2a^2}" cite="mit" at="Problem 5(b) (our own solution)" />
+
+</Step>
+
+<Step title="De teller">
+
+Schrijf $A = 1 - u^2$. Met $\cos d\theta \approx 1 - \tfrac12 d\theta^2$, en zonder termen van de derde orde:
+
+<Formula label="De teller tot de tweede orde" tex="1 - u\,(u + du)\cos d\theta \approx A - u\,du + \tfrac12 u^2\,d\theta^2" cite="mit" at="Problem 5(b) (our own solution)" />
+
+</Step>
+
+<Step title="De noemer">
+
+De tweede wortel bevat $1 - (u + du)^2 = A - 2u\,du - du^2$. Het product van de twee wortels is dus $A\sqrt{1 - \varepsilon}$, met de kleine grootheid
+
+<Formula label="De kleine grootheid in de noemer" tex="\varepsilon = \frac{2u\,du + du^2}{A}" cite="mit" at="Problem 5(b) (our own solution)" />
+
+Tot de tweede orde is $\varepsilon^2 \approx 4u^2\,du^2/A^2$, en dus
+
+<Formula label="Eén gedeeld door de noemer, tot de tweede orde" tex="\frac{1}{A\sqrt{1 - \varepsilon}} \approx \frac{1}{A}\left[1 + \frac{u\,du}{A} + \frac{du^2}{2A} + \frac{3u^2\,du^2}{2A^2}\right]" cite="mit" at="Problem 5(b) (our own solution)" />
+
+</Step>
+
+<Step title="Vermenigvuldig">
+
+Vermenigvuldig de teller, gedeeld door $A$, met de uitdrukking tussen haken, en neem de termen tot en met de tweede orde mee:
+
+<Formula label="De rechterkant tot de tweede orde" tex="\left[1 - \frac{u\,du}{A} + \frac{u^2\,d\theta^2}{2A}\right]\left[1 + \frac{u\,du}{A} + \frac{du^2}{2A} + \frac{3u^2\,du^2}{2A^2}\right] \approx 1 + \frac{du^2}{2A} + \frac{u^2\,du^2}{2A^2} + \frac{u^2\,d\theta^2}{2A}" cite="mit" at="Problem 5(b) (our own solution)" />
+
+De termen van de eerste orde, $\pm u\,du/A$, zijn weggevallen. Bij de termen met $du^2$ gaf het product van de twee termen van de eerste orde $-u^2du^2/A^2$, en dat nam een deel van $3u^2du^2/(2A^2)$ weg. De twee termen met $du^2$ die overblijven, kun je samennemen omdat $A + u^2 = 1$:
+
+<Formula label="De du²-termen samengenomen" tex="\frac{du^2}{2A} + \frac{u^2\,du^2}{2A^2} = \frac{\left(A + u^2\right)du^2}{2A^2} = \frac{du^2}{2A^2}" cite="mit" at="Problem 5(b) (our own solution)" />
+
+</Step>
+
+<Step title="Vergelijk de twee kanten">
+
+<Formula label="De metriek uit de afstandsfunctie" tex="1 + \frac{ds^2}{2a^2} = 1 + \frac{du^2}{2\left(1-u^2\right)^2} + \frac{u^2\,d\theta^2}{2\left(1-u^2\right)} \quad\Longrightarrow\quad ds^2 = a^2\left[\frac{du^2}{\left(1 - u^2\right)^2} + \frac{u^2\,d\theta^2}{1 - u^2}\right]" cite="mit" at="Problem 5(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Dicht bij het middelpunt van de schijf, $u \ll 1$, wordt de metriek $a^2(du^2 + u^2 d\theta^2)$: het euclidische vlak in poolcoördinaten, met $a\,u$ als straal. Een getal als test van de ontwikkeling: neem $u = 0.5$ en een stap $du = 0.01$ met $d\theta = 0$. De metriek geeft $ds/a = 0.01/0.75 = 0.01333$. De exacte afstandsfunctie geeft $ds/a = 0.01342$, en dat verschilt minder dan 1%, zoals het hoort bij een stap die klein is maar niet oneindig klein.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Bepaal het verband tussen $r$ en $u$ dat de metriek van onderdeel (b) omzet in de metriek van Robertson en Walker hierboven, en laat zien dat de twee metrieken dan gelijk zijn. Begin bij de coëfficiënten van $d\theta^2$, die gelijk moeten zijn. Zie je nu waarom Klein de voorwaarde $x^2 + y^2 < 1$ nodig had?
+
+<Hint>
+
+Als je de coëfficiënten van $d\theta^2$ aan elkaar gelijkstelt, krijg je $r^2$ uitgedrukt in $u$. Werk dan $dr$ en $1 + r^2$ uit in $u$, en controleer de andere term van de metriek.
+
+</Hint>
+
+<Answer id="p5-c" label="$r =$" expr="u/sqrt(1 - u^2)"
+  vars={{ u: [0.05, 0.9] }}
+  mistakes={[
+    { expr: "u", hint: "Dan zouden de coëfficiënten van dθ² in de ene metriek r² = u² zijn en in de andere u²/(1 − u²). Ze moeten gelijk zijn." },
+    { expr: "u/(1 - u^2)", hint: "De coëfficiënten van dθ² geven r², niet r. Neem de wortel." },
+    { expr: "u^2/(1 - u^2)", hint: "Dat is r². Neem de wortel." },
+    { expr: "u/sqrt(1 + u^2)", hint: "Dit heeft de vorm van het omgekeerde verband, u = r/√(1 + r²), met de letters verwisseld. Los r² = u²/(1 − u²) op naar r." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De hoek $\theta$ is in beide beschrijvingen dezelfde, dus de coëfficiënten van $d\theta^2$ leggen het verband tussen $r$ en $u$ vast. De term met $dr^2$ is dan een test zonder enige vrijheid.
+
+<Step title="Het verband tussen r en u">
+
+<Formula label="De hoektermen gelijkstellen" tex="r^2 = \frac{u^2}{1 - u^2} \quad\Longrightarrow\quad r = \frac{u}{\sqrt{1 - u^2}}" cite="mit" at="Problem 5(c) (our own solution)" />
+
+</Step>
+
+<Step title="De radiale term">
+
+Differentieer, en werk $1 + r^2$ uit:
+
+<Formula label="De stukken van de radiale term" tex="dr = \frac{du}{\left(1 - u^2\right)^{3/2}}, \qquad 1 + r^2 = \frac{1}{1 - u^2}" cite="mit" at="Problem 5(c) (our own solution)" />
+
+<Formula label="De radiale termen zijn gelijk" tex="\frac{dr^2}{1 + r^2} = \frac{du^2}{\left(1 - u^2\right)^3}\left(1 - u^2\right) = \frac{du^2}{\left(1 - u^2\right)^2}" cite="mit" at="Problem 5(c) (our own solution)" />
+
+Dit is de eerste term van de metriek van onderdeel (b). Beide termen zijn gelijk, dus het model van Klein is de tweedimensionale open ruimte van Robertson en Walker, getekend in andere coördinaten.
+
+</Step>
+
+<Step title="Waarom de schijf bij 1 ophoudt">
+
+Als $u$ van $0$ naar $1$ gaat, gaat $r = u/\sqrt{1 - u^2}$ van $0$ naar oneindig. Het binnenste van de eenheidsschijf (unit disc) is dus de hele oneindige open ruimte, elk punt één keer. De rand $u = 1$ hoort niet bij de ruimte: die rand staat voor $r \to \infty$ en ligt oneindig ver van elk punt. Buiten de schijf zouden de wortels in de afstandsfunctie imaginair zijn, en er is van de ruimte niets meer over om daar te plaatsen.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Omgekeerd is het verband $u = r/\sqrt{1 + r^2}$, en dat is voor elke $r$ kleiner dan 1. In de coördinaat $\psi$ van Opgave 4, met $r = \sinh\psi$, is het $u = \tanh\psi$. Een punt op de eigenafstand $a\,\psi$ van het middelpunt met $\psi = 3$ zit al bij $u = 0.995$: de verre gebieden van de oneindige ruimte zijn tegen de rand van de schijf samengedrukt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
