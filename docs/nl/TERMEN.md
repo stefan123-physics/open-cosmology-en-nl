@@ -2622,9 +2622,9 @@ Terms settled in the 2026-12-01 runs (review files in `reviews-nl/8.01/`, `revie
 | tail (of an integral or series) | de staart | | infinite-series |
 | iff | precies dan als | | improper-integrals |
 | borderline case, crossover | het grensgeval | never "het omslagpunt" | infinite-series |
-| comparison (test) | gewoon vergelijken (comparison) | never "gewone vergelijking" (reads as an equation) | improper-integrals |
-| limit comparison | de limietvergelijkingstest | | improper-integrals |
-| integral comparison | de vergelijking met een integraal | owner may prefer "de integraaltest" | improper-integrals |
+| comparison test | het vergelijkingskenmerk | Dutch university usage (Leiden "Continue wiskunde 2"; TU Delft also "het majorantenkenmerk"); never "gewone vergelijking" | improper-integrals |
+| limit comparison (test) | het limietkenmerk | TU Delft *Wiskundige structuren* VI.2; never "limietvergelijkingstest" | improper-integrals |
+| integral comparison, integral test | het integraalkenmerk | Leiden, TU Delft (Koekoek); "integraaltest" is a translation of the English | infinite-series |
 | to overhang (block stack) | uitsteken | never "overhellen" (= tilt) | taylor-series |
 | harmonic sum | de harmonische som | | infinite-series |
 | binomial series | de binomiaalreeks | | taylor-series |
@@ -2634,6 +2634,8 @@ Terms settled in the 2026-12-01 runs (review files in `reviews-nl/8.01/`, `revie
 | interval of uncertainty | het onzekerheidsinterval | | 18-01-problem-set-3 |
 | to sweep out (a curve / an area) | beschrijven / bestrijken | | 18-01-problem-set-3 |
 | concave down (where English avoids the term) | buigt naar beneden, naar beneden gekromd | | 18-01-problem-set-1 |
+| ratio test / root test | het quotiëntenkenmerk / het wortelkenmerk | TU Delft *Wiskundige structuren* VI.2 | |
+| to gain (speed, height, momentum) | de snelheid neemt toe, de snelheidstoename; stijgen; erbij krijgen | never "snelheid winnen" or "hoogte winnen" (STIJL §5a); "X wint" for "X dominates" is fine | rocket-equation, rockets |
 
 ## Account B additions
 

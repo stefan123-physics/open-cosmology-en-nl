@@ -73,7 +73,7 @@ Written 2026-11-30 by Account B (DUTCH-PLAN.md §5). **Every translator and revi
 - No abbreviations in prose: "vergelijking" (not "vgl." or "Eq."), "paragraaf" (not "Sec."), "pagina" (not "p.").
 - "evenveel" or "hetzelfde", never "hetzelfde bedrag" ("bedrag" is a sum of money).
 - Separable verbs written correctly in subordinate clauses ("die een helling afrolt").
-- Calques of English phrasing: "wint 0,75 m/s" is "neemt 0,75 m/s toe"; "leest een raaklijn af" is "bepaalt met een raaklijn"; "de constante auto" is "de auto met constante snelheid".
+- Calques of English phrasing: "wint 0,75 m/s" is "neemt 0,75 m/s toe" (also "Hoeveel snelheid wint ze?" is "Hoeveel neemt haar snelheid toe?", "de snelheid die ze wint" is "haar snelheidstoename", "wint hoogte" is "stijgt"; "X wint" meaning "X dominates" is fine); "leest een raaklijn af" is "bepaalt met een raaklijn"; "de constante auto" is "de auto met constante snelheid".
 - A distance along a slope is "de helling op" or "langs de helling", never "hoog" (which is vertical height).
 - A galaxy's recession speed is "snelheid", never "baansnelheid" (decision 8).
 - Light that refracts "breekt" ("de breking"); "buigen"/"de buiging" is only diffraction. "de lichtsnelheid" is c; in a material it is "de snelheid van het licht in het materiaal".
