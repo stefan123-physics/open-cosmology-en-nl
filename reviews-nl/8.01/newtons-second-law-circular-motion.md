@@ -1,0 +1,17 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-1/8.01/newtons-second-law-circular-motion.mdx / content-nl/year-1/8.01/newtons-second-law-circular-motion.mdx.
+
+Checked in particular: quiz choices in the English order and right or wrong in the same way (Q1 "Hun som wijst naar het middelpunt en is gelijk aan m v²/r", Q3 "Hij glijdt de helling op naar een grotere straal", Q5 "Omdat de massa wegvalt …"); the ball's weight in the bucket is "de zwaartekracht op de bal" (decision 24), "gewichtloos" only for "weightless"; period is "de omlooptijd"; "evenredig met" in Q5 and for Kepler's third law; "verkant (banked)" and "wrijvingsloze verkante bocht" as in the High School page `hs-2/centripetal-force`; "de helling op / af" for sliding along the slope (STIJL §5a); "om überhaupt een bocht te maken" (a vehicle "maakt een bocht"); numbers in Dutch notation (0,80 m, 27,2 and 29,53 dagen, "17,8 m/s" in the point label); the Moon period, the galaxy mass $2.0 \times 10^{41}$ kg and "ruwweg $10^{11}$ zonsmassa's" match.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | "De tweede wet in polaire componenten", last paragraph: "Iets, een touw, een weg, de zwaartekracht, moet …" | minor | First use of "zwaartekracht" in the prose; the bracket "(gravity)" is given only later, in the banked-turn section. | "Iets, een touw, een weg, de zwaartekracht (gravity), moet …"; later "en de zwaartekracht, $m\vec g$, recht naar beneden." |
+| 2 | "Een auto in een verkante bocht": "zonder de helling op of af te glijden" and "zoals bij een blok op een vast hellend vlak" | minor | First uses of "helling" (slope) and "hellend vlak" (incline) without the English term. | "zonder de helling (slope) op of af te glijden"; "zoals bij een blok op een vast hellend vlak (incline)" |
+| 3 | "De ronddraaiende emmer": "te langzaam, of de emmer gewoon omgekeerd, en ze vallen eruit"; "nog langzamer en de zwaartekracht trekt ze …"; worked example: "Nog langzamer en de ballen vallen." | minor | English "X, and Y" construction copied; in Dutch it reads as a calque, and "nog langzamer" ("even slower") does not render "any slower" (the slightest bit slower than the limit). | "Gaat het te langzaam, of keer je de emmer gewoon om, dan vallen ze eruit."; "Gaat de emmer ook maar iets langzamer, dan trekt de zwaartekracht ze sneller naar binnen dan de cirkel afbuigt, zodat ze eruit vallen."; "Gaat hij ook maar iets langzamer, dan vallen de ballen eruit." |
+| 4 | leadsTo 1: "Meer problemen waarin de beweging gebonden is, nu met katrollen en touwen." | minor | "problemen" is a calque of "problems" (exercises); Dutch physics says "vraagstukken" or "opgaven". | "Meer vraagstukken waarin de beweging aan voorwaarden gebonden is, nu met katrollen en touwen." |
+| 5 | leadsTo 2: "weegt een sterrenstelsel uit de snelheden van zijn sterren" | minor | "uit de snelheden" is a calque of "from the speeds". | "weegt een sterrenstelsel aan de hand van de snelheden van zijn sterren: de rotatiekromme." |
+
+The translation is complete and the physics is exact: the radial and tangential second law, the banked-turn derivation, the overshoot and oscillation, the bucket's minimum speed and the Moon's period all say what the English says. The findings are brackets and a few calques, mainly in the bucket section.
+
+## Resolution (2026-12-01, by the translator)
+
+All 5 minor findings fixed (no errors were found). Status set to reviewed. Parity check: OK.
