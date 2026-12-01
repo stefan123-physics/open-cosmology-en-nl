@@ -1,0 +1,29 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-4/8.286/8-286-problem-set-4.mdx / content-nl/year-4/8.286/8-286-problem-set-4.mdx.
+
+Checked for this problem set first: every statement asks what its answer box checks (the "uitgedrukt in" lists of 1(a)–(c), 2(a)–(f) and "alleen in $H_0$ en $\Omega_0$" of Opgave 3 match the boxes' variables; 2(e) asks for $a$ itself and the box keeps $\sqrt\kappa$; the $t_*$ choice box keeps the English order and meaning); every listed-mistake hint says the same as in English and is right or wrong in the same way; hints and solutions keep their meaning; "Zo geef je antwoord" agrees with the boxes (typed examples and function list unchanged). Every `<Answer>` attribute other than label and hint text is unchanged. Terms match the term extract and the reviewed 8.286 pages (Hubbleparameter, ontwikkelingshoek, oerknal, Big Crunch, blauwverschuiving, keerpunt, machtreeks, krommingsterm, cycloïde, notch with its explanation). "terugkijktijd" (lookback time) is not in TERMEN.md yet.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Wat de lessen je geven, "(De integratievariabele (integration variable) heet $t'$, …)" | minor | Nested brackets. | Drop the outer brackets: "De integratievariabele (integration variable) heet $t'$, zodat ze niet dezelfde naam heeft als de bovengrens." |
+| 2 | Opgave 5, Uitwerking, Het idee, "("Bol" (sphere) betekent in twee dimensies een cirkel.)"; second hint, "Een bol rond $A$ en een bol rond $B$ …" | minor | Nested brackets, and the English term comes later than the first use of "bol" (the second hint). | Hint: "Een bol (sphere) rond $A$ en een bol rond $B$ ontmoeten elkaar niet altijd."; Uitwerking: "("Bol" betekent in twee dimensies een cirkel.)" |
+| 3 | Opgave 3(b), statement, "Wat is de meest negatieve roodverschuiving (redshift) $z$ (de sterkste blauwverschuiving) die hij kan zien?" | minor | Two bracket groups in a row read clumsily (as in Problem Set 2, finding 2). | "Wat is de meest negatieve roodverschuiving (redshift) $z$, dus de sterkste blauwverschuiving, die hij kan zien?" |
+| 4 | "rechte haak" in Opgave 1(b) Stap 2, 2(b) Stap 2, 3(a) Controleer, 3(c) Controleer, Opgave 4 (eerste hint, Het idee, Stap title "Ontwikkel de rechte haak", Formula label "De rechte haak voor kleine x") | minor | "de rechte haak" names the bracket sign, not the expression in it (English "the bracket"); Problem Set 2 was changed to "de uitdrukking tussen vierkante haken" for the same reason. | "de uitdrukking tussen (vierkante) haken", or after its first use "die uitdrukking"; label "De uitdrukking tussen haken voor kleine x". |
+| 5 | Opgave 3(a), first hint, "Opgave 1(a) en 1(c) geven allebei." | minor | Missing object: reads as "both give", not "give both [α and θ₀]". | "Opgave 1(a) en 1(c) geven ze samen." |
+| 6 | Opgave 3, statement, "De Big Crunch komt op" + formula | minor | STIJL §4: a moment in time is never "op". | "De Big Crunch valt op het tijdstip" or "De Big Crunch komt bij" |
+| 7 | Opgave 2(e), Wanneer geldt het?, "De weggelaten termen zijn kleiner dan de gehouden termen met factoren van ongeveer …"; third hint "de term die je hebt gehouden" | minor | Calques of "smaller … by factors of" and "kept". | "De weggelaten termen zijn ongeveer een factor $\theta^2/20$ (voor $t$) en $\theta^2/12$ (voor $a$) kleiner dan de termen die je laat staan."; hint: "de term die je hebt laten staan" |
+| 8 | Opgave 2(e), first listed mistake, "… het enige antwoord in deze set dat √κ houdt." | minor | "houdt" is unidiomatic for "keeps". | "… dat √κ bevat." |
+| 9 | Opgave 2(e), choice "α/c, op een factor van een paar na" | minor | Awkward rendering of "give or take a factor of a few". | "α/c, op een factor van enkele na" or "α/c, op een factor 2 à 3 na" (the first keeps the English vagueness) |
+| 10 | Opgave 2(b), listed mistake "Controleer het teken van de krommingsterm." / Stap 1 "de krommingsterm (curvature term)" | minor | The English term in brackets comes after the first use of the subject term (the listed-mistake hint precedes it in the page). | "Controleer het teken van de krommingsterm (curvature term)." and drop the bracket in Stap 1. |
+| 11 | Opgave 1(c) Controleer, "Ze is nooit kleiner dan 1"; Opgave 2(c) Controleer, "Ze begint bij 1 … Ze is nooit groter dan 1" | minor | $\Omega$ is "de dichtheidsparameter", a masculine noun: "hij", not "ze". | "Hij is nooit kleiner dan 1"; "Hij begint bij 1 … Hij is nooit groter dan 1" |
+| 12 | Wat de lessen je geven, "dus zijn massadichtheid (mass density) $\rho$ daalt met …" | minor | After "dus" written Dutch inverts. | "dus daalt zijn massadichtheid (mass density) $\rho$ met …" |
+| 13 | Opgave 5, statement, "in elke twee punten die even ver van $A$ af liggen" | minor | "elke twee punten" is a calque of "any two points". | "in twee willekeurige punten die even ver van $A$ af liggen" |
+| 14 | Opgave 5, Controle, "Geen enkele stap heeft nodig dat twee gekozen cirkels elkaar snijden" | minor | Calque of "No step needs". | "Geen enkele stap vereist dat twee gekozen cirkels elkaar snijden" |
+| 15 | Opgave 2(d), listed mistake, "de ruimte die het licht heeft doorkruist, blijft uitrekken" | minor | Intransitive "uitrekken" is colloquial. | "… rekt steeds verder uit" |
+
+Overall: a faithful translation with no errors of meaning, physics or numbers. Every answer box, "uitgedrukt in" list and listed mistake corresponds exactly to the English, and the terms agree with the term list and the reviewed 8.286 pages. The findings are two nested brackets, the "rechte haak" wording already corrected in Problem Set 2, and small points of idiom and pronouns.
+
+English page: no slips found.
+
+## Resolution (2026-12-01, by the translator)
+
+All 15 minor findings fixed (no errors were found). Status set to reviewed. Parity check: OK.
