@@ -1,0 +1,17 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-1/8.01/rigid-body-kinematics.mdx / content-nl/year-1/8.01/rigid-body-kinematics.mdx.
+
+Checked in particular: the quiz choices are in the English order and right or wrong in the same way (Q1 "De hoeksnelheid", with "De baansnelheid" for "The speed"; Q2 "gaat langzamer draaien"; Q3 "2,0 m/s en 20 m/s²"; Q4 "6,0 rad"); terms as in the extract: "het starre lichaam", "het massamiddelpunt", "het massamiddelpuntsstelsel", "de hoeksnelheid", "de hoekversnelling", "het krachtmoment", "de rechterhandregel", "rechtshandig", "tangentieel/radiaal", "de rotatiekromme" (leadsTo); "evenredig met" twice; "45 rpm" as "45 toeren per minuut"; prose and label numbers in Dutch notation ("0,25 m", "2,5 omwentelingen", "ω_z = 0,75 t²"); the Rubin callout keeps "no faster than $1/r$" and "at least in proportion to $r$" exactly; "de Aarde" with a capital.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Starre lichamen, "… waar een kracht aangrijpt, zal ertoe blijken te doen." | minor | Stiff, calqued phrasing of "will turn out to matter". | "… ; het zal belangrijk blijken waar een kracht aangrijpt." |
+| 2 | Callout "Sterrenstelsels zijn niet star", "… zouden sterren ver naar buiten langzamer bewegen …" and "… de baansnelheden ver naar buiten …" | minor | "ver naar buiten" describes a movement outwards, not a position far out. | "… zouden sterren ver van het centrum langzamer bewegen …" / "… de baansnelheden ver van het centrum …" |
+| 3 | Translatie en rotatie, "… in het massamiddelpuntsstelsel is er alleen rotatie, waarbij … er een rotatie-energie (rotational kinetic energy) is" | minor | The English names the kinetic energy; "rotatie-energie" is fine in Dutch school usage, but "kinetische rotatie-energie" matches the bracket and the next lesson's topic exactly. Optional. | "… en er een kinetische rotatie-energie (rotational kinetic energy) is (de volgende lessen)." |
+| 4 | Translatie en rotatie, "… de langzame verandering van richting van de as van de Aarde" | minor | "de aardas" is the normal Dutch word; the chain of "van" reads heavily. | "… en de langzame richtingsverandering van de aardas;" |
+| 5 | Hoeksnelheid en hoekversnelling, "… gebruik een rechtshandig (right-handed) coördinatenstelsel (coordinate system) …" and Translatie en rotatie, "… de rechterhandregel (right-hand rule) (transcript 28.2, …" | minor | Two brackets in a row read clumsily; "coördinatenstelsel" is a basic term already used on earlier 8.01 pages, and the second case puts a term bracket straight against a citation bracket. Optional. | "… gebruik een rechtshandig (right-handed) coördinatenstelsel, zodat …"; "… waarvan de richting volgt uit de rechterhandregel (right-hand rule); zie transcript 28.2, pagina 1, en de aantekeningen, pagina 16-2." (or keep the citation bracket and accept the pair) |
+
+No meaning, physics or number errors: the rigid-body definition, the split into translation and rotation, the sign rule for speeding up and slowing down, the integration of $\alpha_z$ and both worked examples match the English. Only phrasing points remain.
+
+## Resolution (2026-12-01, by the translator)
+
+4 of 5 minor findings fixed; the optional one (coordinate system bracket) declined, since basic terms get their bracket at first use (no errors were found). Status set to reviewed. Parity check: OK.
