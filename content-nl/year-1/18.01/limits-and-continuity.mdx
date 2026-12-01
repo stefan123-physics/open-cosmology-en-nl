@@ -1,0 +1,168 @@
+---
+translatedFrom: "7be468e7fcf6"
+status: reviewed
+title: Limieten en continuïteit
+summary: "Een afgeleide is een veranderingssnelheid: gemiddeld over een interval, momentaan in de limiet. Er zijn gemakkelijke en moeilijke limieten, en limieten van links of van rechts. Een functie is continu waar haar limiet gelijk is aan haar waarde; overal elders heeft ze een sprongdiscontinuïteit, een ophefbare, een oneindige of een ergere discontinuïteit. Twee goniometrische limieten en de stelling \"differentieerbaar impliceert continu\" bereiden de regels voor het differentiëren voor."
+quiz:
+  - question: "Wat is $\\displaystyle\\lim_{x \\to 1} \\frac{x^2 + 2x}{x + 4}$?"
+    choices: ["0,6", "0", "1", "Die bestaat niet"]
+    explanation: "Een gemakkelijke limiet: vul gewoon $x = 1$ in, dat geeft $3/5 = 0.6$."
+  - question: "$f(x) = x^2$ voor $x < 1$ en $f(x) = 3 - x$ voor $x \\ge 1$. Wat voor discontinuïteit heeft $f$ in $x = 1$?"
+    choices: ["Geen: ze is continu", "Een ophefbare discontinuïteit", "Een sprongdiscontinuïteit", "Een oneindige discontinuïteit"]
+    explanation: "De linkerlimiet is $1^2 = 1$ en de rechterlimiet is $3 - 1 = 2$. Beide bestaan maar verschillen: een sprong. (Omdat $f(1) = 2$, is ze continu van rechts.)"
+  - question: "Welke uitspraak over $1/x$ in de buurt van $x = 0$ is juist?"
+    choices: ["$\\lim_{x\\to 0} 1/x = \\infty$", "$\\lim_{x\\to 0^+} 1/x = +\\infty$ en $\\lim_{x\\to 0^-} 1/x = -\\infty$", "Beide eenzijdige limieten zijn $+\\infty$", "$\\lim_{x\\to 0} 1/x = 0$"]
+    explanation: "Van rechts gaat de functie onbegrensd omhoog, van links omlaag. Eén tweezijdige limiet gelijk aan ∞ opschrijven is fout."
+  - question: "Wat is $\\displaystyle\\lim_{\\theta \\to 0} \\frac{\\sin\\theta}{\\theta}$, met θ in radialen?"
+    choices: ["0", "1", "Die bestaat niet", "π/180"]
+    explanation: "De boog en de halve koorde (half-chord) worden gelijk als θ → 0, dus de verhouding gaat naar 1. (In graden zou het antwoord π/180 zijn, een van de redenen waarom de analyse radialen gebruikt.)"
+flashcards:
+  - front: "Gemiddelde en momentane veranderingssnelheid"
+    back: "$\\Delta y/\\Delta x$ over een interval; $dy/dx$, de limiet daarvan als $\\Delta x \\to 0$"
+  - front: "Continuïteit in $x_0$"
+    back: "$\\lim_{x\\to x_0} f(x) = f(x_0)$: de limiet bestaat (linker- en rechterlimiet gelijk) en is gelijk aan de waarde, die gedefinieerd moet zijn"
+  - front: "Soorten discontinuïteit"
+    back: "Sprong (de eenzijdige limieten verschillen), ophefbaar (de limieten zijn gelijk maar verschillen van f(x₀), of f(x₀) is niet gedefinieerd), oneindig (een eenzijdige limiet is ±∞), en andere, bijvoorbeeld sin(1/x)"
+  - front: "Twee goniometrische limieten (θ in radialen)"
+    back: "$\\lim_{\\theta\\to0} \\dfrac{\\sin\\theta}{\\theta} = 1$, $\\lim_{\\theta\\to0} \\dfrac{1 - \\cos\\theta}{\\theta} = 0$"
+  - front: "Differentieerbaar impliceert continu"
+    back: "$f(x) - f(x_0) = \\dfrac{f(x) - f(x_0)}{x - x_0}(x - x_0) \\to f'(x_0)\\cdot 0 = 0$"
+leadsTo:
+  - "De goniometrische limieten en \"differentieerbaar impliceert continu\" geven de afgeleiden van sinus en cosinus en de product- en quotiëntregel."
+  - "De singulariteit van de oerknal is een eenzijdige limiet: de schaalfactor gaat naar 0 en de dichtheid naar oneindig als t → 0⁺."
+---
+
+College 1 liet de afgeleide (derivative) zien als een helling (slope). In college 2 maakt 18.01 van MIT het beeld af met een tweede betekenis, een **veranderingssnelheid** (rate of change), en gaat het dan "terug naar wat strenge details", zoals professor Jerison het zegt: de limieten (limits) en de continuïteit (continuity) waarop elke formule voor het differentiëren (differentiation) rust.
+
+## De afgeleide als veranderingssnelheid
+
+Op de grafiek van $y = f(x)$ hoort bij een stap $\Delta x$ een verandering $\Delta y$. Hun verhouding is de **gemiddelde veranderingssnelheid** (average rate of change) over die stap; de limiet ervan is de **momentane veranderingssnelheid** (instantaneous rate of change):
+
+<Formula label="Gemiddelde en momentane veranderingssnelheid" tex="\frac{\Delta y}{\Delta x} \;\to\; \frac{dy}{dx} \quad \text{als } \Delta x \to 0" cite="reading1" at="p. 1" />
+
+Voorbeelden uit het college:
+
+1. **Lading en stroom.** Als $q$ elektrische lading (electric charge) is, is $dq/dt$ de stroomsterkte (current).
+2. **Afstand en baansnelheid.** Als $s$ afstand is, is $ds/dt$ de baansnelheid (speed). Jerison illustreert het met de pompoenval die MIT elk jaar met Halloween houdt. Het gebouw is ongeveer 300 voet hoog; hij gebruikt 80 m "omdat de getallen dan eenvoudig uitkomen", met de hoogte $h = 80 - 5t^2$. De pompoen komt neer bij $t = 4$ s; zijn gemiddelde snelheid (average velocity) is $(0 - 80)/(4 - 0) = -20$ m/s, maar zijn snelheid bij de inslag is $h'(4) = -40$ m/s, twee keer zo snel en ongeveer 90 mijl per uur. Gevraagd waar de formule vandaan komt, verwijst hij naar het natuurkundevak, 8.01: twee keer differentiëren geeft de valversnelling (acceleration of gravity), 10 m/s² in dit afgeronde model. (Hij zegt "10 meter per seconde", een verspreking voor meter per seconde kwadraat.)
+3. **Temperatuurgradiënt.** Als $T$ de temperatuur is en $x$ de plaats, is $dT/dx$ de temperatuurgradiënt (temperature gradient); temperatuurverschillen drijven de wind aan, dus voor de weersvoorspelling is die gradiënt van belang.
+4. **Gevoeligheid van metingen.** In een vereenvoudigd model van gps met een "platte Aarde" (in de eerste opgavenset van 18.01) wordt je afstand $L$ over de grond berekend uit de gemeten afstand $h$ tot een satelliet. Elke meting heeft een fout (error) $\Delta h$; de fout in de plaats die daaruit volgt, schat je met $\Delta L \approx (dL/dh)\,\Delta h$. De afgeleide vertelt je hoe gevoelig het antwoord is voor de fout, en dat is van belang als gps helpt om vliegtuigen te laten landen.
+
+Variabelen hoeven niet de tijd te zijn: hetzelfde idee meet hoe iets reageert op iets anders.
+
+## Gemakkelijke limieten, en waarom afgeleiden nooit gemakkelijk zijn
+
+Sommige limieten zijn **gemakkelijk**: je vult gewoon de limietwaarde in. Het voorbeeld van Jerison is $\lim_{x\to4}(x + 3)/(x^2 + 1) = 7/17$; de aantekeningen gebruiken een ander:
+
+<Formula label="Een gemakkelijke limiet" tex="\lim_{x \to 3} \frac{x^2 + x}{x + 1} = \frac{3^2 + 3}{3 + 1} = \frac{12}{4} = 3" cite="reading1" at="p. 3" />
+
+De limiet in een afgeleide is **nooit** gemakkelijk. In $\lim_{x\to x_0} \bigl(f(x) - f(x_0)\bigr)/(x - x_0)$ geeft $x = x_0$ invullen altijd $0/0$, dus er moet altijd iets wegvallen. Let op wat een limiet $x \to x_0$ betekent: $x$ komt zo dicht bij $x_0$ als je wilt, maar de waarde $x = x_0$ zelf wordt **nooit gebruikt**.
+
+## Linker- en rechterlimieten
+
+Het helpt om een punt maar van één kant te naderen:
+
+<Formula label="Eenzijdige limieten" tex="\lim_{x \to x_0^+} f(x) \;\;(x > x_0,\ \text{rechterlimiet}), \qquad \lim_{x \to x_0^-} f(x) \;\;(x < x_0,\ \text{linkerlimiet})" cite="reading1" at="p. 4" />
+
+Op de getallenlijn (number line) komt $x \to x_0^+$ van rechts (de pluskant), $x \to x_0^-$ van links. (Jerison schrijft ze aan weerszijden van het bord en waarschuwt dat hij "links" en "rechts" kan verwisselen; dat doet hij één keer hardop, voordat hij zichzelf verbetert. De definities hierboven zijn de juiste.)
+
+Zijn voorbeeld is een functie die door twee formules gegeven wordt, $f(x) = x + 1$ voor $x > 0$ en $f(x) = -x + 2$ voor $x < 0$. Als je van rechts komt, gebruik je de eerste formule: de rechterlimiet (right-hand limit) is $\lim_{x\to0^+} f(x) = 1$. Kom je van links, dan gebruik je de tweede: de linkerlimiet (left-hand limit) is $\lim_{x\to0^-} f(x) = 2$. Geen van beide limieten heeft $f(0)$ nodig, dat nog niet eens gedefinieerd is. Als we nu besluiten dat $f(0) = 1$, getekend als een dicht rondje op de rechtertak (branch) en een open rondje op de linkertak, dan klopt de waarde met de rechterlimiet maar niet met de linker.
+
+## Continuïteit
+
+Een functie $f$ is **continu** (continuous) **in $x_0$** als
+
+<Formula label="Continuïteit in een punt" tex="\lim_{x \to x_0} f(x) = f(x_0)" cite="reading1" at="p. 3" />
+
+Hierin zitten drie voorwaarden: de limiet bestaat (de linker- en rechterlimiet bestaan en zijn gelijk), $f(x_0)$ is gedefinieerd, en die twee zijn gelijk. De linkerkant wordt berekend zonder ooit het punt $x_0$ te gebruiken; de rechterkant gebruikt alleen dat punt. Continue functies zijn precies de functies waarvan de limieten gemakkelijk zijn: je mag gewoon de waarde invullen.
+
+## Een dierentuin van discontinuïteiten
+
+Waar een functie niet continu is, kan dat op verschillende manieren misgaan.
+
+**Sprongdiscontinuïteit** (jump discontinuity). De linker- en rechterlimiet bestaan allebei maar zijn verschillend, zoals in het voorbeeld hierboven (1 en 2). Jerison vermeldt dat zulke vragen niet alleen technisch zijn: in het werk van Robert Merton over de prijsvorming in de financiële wereld, bekroond met de Nobelprijs, deed het ertoe of prijzen continu zijn van links (het verleden) of van rechts (de toekomst).
+
+**Ophefbare discontinuïteit** (removable discontinuity). De linker- en rechterlimiet zijn gelijk, maar $f(x_0)$ is niet gedefinieerd of heeft een andere waarde: één enkel gat in de grafiek. Door $f(x_0)$ opnieuw te definiëren als de limiet "hef" je het op. Twee belangrijke voorbeelden, hieronder uitgelegd, zijn $\sin x/x$ en $(1 - \cos x)/x$, die in $x = 0$ niet gedefinieerd zijn maar daar wel limieten hebben.
+
+**Oneindige discontinuïteit** (infinite discontinuity). Voor $y = 1/x$ is de rechterlimiet in 0 gelijk aan $+\infty$ en de linkerlimiet gelijk aan $-\infty$:
+
+<Formula label="Een oneindige discontinuïteit" tex="\lim_{x \to 0^+} \frac{1}{x} = +\infty, \qquad \lim_{x \to 0^-} \frac{1}{x} = -\infty" cite="reading1" at="p. 5" />
+
+Jerison houdt vol dat het de moeite waard is deze eenzijdige limieten (one-sided limits) te noemen, omdat ze een duidelijke richting op gaan: een oneindig fortuin en een oneindige schuld zijn niet hetzelfde. $\lim_{x\to0} 1/x = \infty$ schrijven is gewoon **fout**.
+
+**Andere ("lelijke") discontinuïteiten.** $\sin(1/x)$ schommelt oneindig vaak heen en weer als $x \to 0$ en nadert geen enkele waarde, zelfs niet $\pm\infty$: de limiet ervan **bestaat niet**.
+
+<WorkedExample title="Welke soort discontinuïteit?">
+<Problem>
+Bepaal welke soort discontinuïteit de functie in het gegeven punt heeft. (a) $f(x) = x^2$ voor $x < 1$, $f(x) = 3 - x$ voor $x \ge 1$, in $x = 1$. (b) $g(x) = (x^2 - 4)/(x - 2)$ bij $x = 2$.
+</Problem>
+<Step title="(a) Eenzijdige limieten">
+Van links gaat $x^2 \to 1$; van rechts gaat $3 - x \to 2$. Beide bestaan maar verschillen: een **sprong**. Omdat $f(1) = 3 - 1 = 2$, is $f$ in 1 continu van rechts, niet van links.
+</Step>
+<Step title="(b) Eerst wegdelen">
+$g(2)$ is $0/0$, niet gedefinieerd. Voor $x \ne 2$ geldt $(x^2 - 4)/(x - 2) = x + 2$, dus $\lim_{x\to2} g(x) = 4$ van beide kanten: een **ophefbare** discontinuïteit. Met $g(2) = 4$ wordt $g$ continu.
+</Step>
+</WorkedExample>
+
+## De grafiek van de afgeleide hoeft niet op die van de functie te lijken
+
+Teken onder de grafiek van $1/x$ de grafiek van haar afgeleide, $-1/x^2$. Ze lijken in niets op elkaar: $1/x$ schiet net rechts van 0 omhoog naar $+\infty$ en net links ervan omlaag naar $-\infty$, terwijl $-1/x^2$ overal negatief is en van **beide** kanten naar $-\infty$ gaat. De afgeleide legt de **helling** vast, niet de hoogte: op beide takken loopt de hyperbool (hyperbola) naar beneden, steeds steiler naarmate je dichter bij 0 komt. Zoals de aantekeningen eraan toevoegen, is $1/x$ een oneven functie (odd function) en haar afgeleide een even functie; de afgeleide van een oneven functie is altijd even, en omgekeerd.
+
+De aantekeningen geven een tweede beeld van hetzelfde punt ("Pumpkin Drop, Part II", pagina 8): een pompoen die omhoog en over het gebouw wordt gegooid, met hoogte $y = 400 - 16t^2$ (in voet) voor $-5 \le t \le 5$. De grafiek van $y$ is een boogvormige kromme; de grafiek van de afgeleide daarvan, $y' = -32t$, is een dalende rechte lijn, positief zolang de pompoen stijgt, nul in het hoogste punt, negatief op weg naar beneden.
+
+## Twee goniometrische limieten
+
+Meet $\theta$ in **radialen** (radians), niet in graden (degrees)! Dan bewijzen de aantekeningen twee goniometrische limieten (trigonometric limits) die het volgende college nodig heeft:
+
+<Formula label="Twee goniometrische limieten" tex="\lim_{\theta \to 0} \frac{\sin\theta}{\theta} = 1, \qquad \lim_{\theta \to 0} \frac{1 - \cos\theta}{\theta} = 0" cite="reading1" at="p. 9" />
+
+De meetkundige reden. Op een cirkel met straal 1 snijdt een hoek $\theta$ een boog (arc) met lengte $\theta$ af; de verticale afstand van het eind van de boog tot de horizontale as is $\sin\theta$. Als $\theta$ krimpt, wordt de boog recht en is hij niet meer te onderscheiden van dat verticale lijnstuk, dus $\sin\theta/\theta \to 1$. De horizontale afstand tussen het eind van de boog en het meest rechtse punt van de cirkel is $1 - \cos\theta$, en als $\theta \to 0$ wordt die veel kleiner dan de boog $\theta$, dus $(1 - \cos\theta)/\theta \to 0$. In het college noemt Jerison beide limieten en laat hij de bewijzen voor later; de aantekeningen geven ze aan het eind van college 2.
+
+<Plot variable="x" domain={[-3, 3]} range={[-0.8, 1.2]} xLabel="θ (radialen)" yLabel="waarde"
+  curves={[
+    { expr: "x == 0 ? NaN : sin(x) / x", label: "sin θ / θ" },
+    { expr: "x == 0 ? NaN : (1 - cos(x)) / x", label: "(1 − cos θ) / θ", dash: true }
+  ]}
+  caption="Beide quotiënten, berekend uit hun formules. Geen van beide is gedefinieerd in $\theta = 0$ (een ophefbare discontinuïteit), maar als $\theta \to 0$ van welke kant ook, nadert $\sin\theta / \theta$ tot 1 en $(1 - \cos\theta) / \theta$ tot 0." />
+
+<WorkedExample title="De limieten in getallen, en waarom radialen">
+<Problem>
+Bereken $\sin\theta/\theta$ en $(1 - \cos\theta)/\theta$ voor $\theta = 0.1$ en $0.01$, en $\sin\theta/\theta$ als θ in graden gemeten zou worden, met θ = 1°.
+</Problem>
+<Step title="$\theta = 0.1$">
+$\sin 0.1/0.1 = 0.99833$ en $(1 - \cos 0.1)/0.1 = 0.04996$.
+</Step>
+<Step title="$\theta = 0.01$">
+$\sin 0.01/0.01 = 0.99998$ en $(1 - \cos 0.01)/0.01 = 0.00500$: nog dichter bij 1 en 0. Voor kleine θ geldt zelfs $(1 - \cos\theta)/\theta \approx \theta/2$.
+</Step>
+<Step title="Graden">
+$\sin(1°) = 0.017452$, dus $\sin\theta/\theta$ met θ = 1 (graad) geeft 0,017452, en dat is $\approx \pi/180 = 0.017453$, niet 1. De limiet is alleen 1 als θ in radialen is.
+</Step>
+</WorkedExample>
+
+## Differentieerbaar impliceert continu
+
+Nog één hulpmiddel voor de regels van het differentiëren, met een bewijs dat op één regel past.
+
+**Stelling (theorem).** Als $f$ differentieerbaar (differentiable) is in $x_0$, dan is $f$ continu in $x_0$.
+
+**Bewijs (proof).** Continuïteit betekent $\lim_{x\to x_0}\bigl(f(x) - f(x_0)\bigr) = 0$. Vermenigvuldig en deel door $x - x_0$:
+
+<Formula label="Differentieerbaar impliceert continu" tex="\lim_{x \to x_0} \bigl(f(x) - f(x_0)\bigr) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}\,(x - x_0) = f'(x_0)\cdot 0 = 0" cite="reading1" at="p. 11" />
+
+De eerste factor gaat naar $f'(x_0)$, die volgens de aanname bestaat; de tweede gaat naar 0. Vermenigvuldigen en delen door $x - x_0$ lijkt op delen door nul, maar dat is het niet: een limiet als $x \to x_0$ gebruikt nooit $x = x_0$ zelf, dus geldt steeds $x - x_0 \ne 0$.
+
+De omkering (converse) is onjuist: $|x|$ is continu in 0 maar heeft daar een knik (corner), zonder helling van een raaklijn. (Dit voorbeeld staat niet in het college; het is hier toegevoegd.)
+
+<Callout kind="cosmology">
+In de kosmologie verschijnen eenzijdige limieten bij het allereerste begin van de tijd. De oerknalmodellen van 8.286 beschrijven een heelal waarvan de schaalfactor (scale factor) $a(t)$ naar 0 gaat als $t \to 0^+$, terwijl de dichtheid naar $+\infty$ gaat: een eenzijdige oneindige limiet, alleen van rechts benaderd, omdat het model niets zegt over negatieve $t$. Dit is de **singulariteit van de oerknal** (Big Bang singularity): het punt waar de vergelijkingen geen eindige antwoorden meer geven. Zoals de pagina van 8.286 uitlegt, markeert ze waar het model niet langer betrouwbaar is, niet noodzakelijk een werkelijk moment van oneindige dichtheid.
+</Callout>
+
+## Samenvatting
+
+- Een afgeleide is een veranderingssnelheid: $\Delta y/\Delta x$ is de gemiddelde veranderingssnelheid, $dy/dx$ de momentane (stroomsterkte, baansnelheid, temperatuurgradiënt, de gevoeligheid van een meting).
+- Gemakkelijke limieten vind je door de waarde in te vullen; bij limieten van afgeleiden gaat dat nooit ($0/0$). Een limiet als $x \to x_0$ gebruikt nooit $x = x_0$.
+- Eenzijdige limieten: $x \to x_0^+$ van rechts, $x \to x_0^-$ van links.
+- $f$ is continu in $x_0$ als $\lim_{x\to x_0} f(x) = f(x_0)$. Discontinuïteiten: sprong, ophefbaar, oneindig ($1/x$ in 0: $+\infty$ van rechts, $-\infty$ van links), en andere, zoals $\sin(1/x)$.
+- De grafiek van $f'$ kan in niets op de grafiek van $f$ lijken.
+- Met θ in radialen geldt $\sin\theta/\theta \to 1$ en $(1 - \cos\theta)/\theta \to 0$.
+- Differentieerbaar impliceert continu, maar niet omgekeerd ($|x|$ in 0).

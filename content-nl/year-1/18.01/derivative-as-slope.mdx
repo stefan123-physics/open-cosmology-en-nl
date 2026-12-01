@@ -1,0 +1,187 @@
+---
+translatedFrom: "2dfdba578e22"
+status: reviewed
+title: "De afgeleide: helling van de raaklijn en veranderingssnelheid"
+summary: De afgeleide van een functie in een punt is de helling van haar raaklijn daar, gevonden als de limiet van de hellingen van koorden. Uitgewerkt vanuit deze definitie heeft 1/x de afgeleide −1/x² en xⁿ de afgeleide nxⁿ⁻¹; natuurkundig gelezen is de afgeleide een veranderingssnelheid, zoals een snelheid.
+quiz:
+  - question: "Wat is volgens de definitie de afgeleide van $f(x) = x^2$ in $x_0 = 3$?"
+    choices: ["9", "6", "3", "0"]
+    explanation: "$\\dfrac{(3 + \\Delta x)^2 - 9}{\\Delta x} = 6 + \\Delta x$, en dat gaat naar 6 als $\\Delta x \\to 0$. In het algemeen geldt $\\frac{d}{dx}x^2 = 2x$."
+  - question: "Wat is de helling van de raaklijn aan $y = 1/x$ in $x_0 = 2$?"
+    choices: ["$-1/2$", "$-1/4$", "$1/4$", "$-4$"]
+    explanation: "$f'(x_0) = -1/x_0^2 = -1/4$. Ze is negatief, want de grafiek loopt naar beneden."
+  - question: "Waarom kun je niet meteen $\\Delta x = 0$ invullen in het differentiequotiënt?"
+    choices: ["Omdat het antwoord dan negatief zou zijn", "Omdat je dan $0/0$ krijgt; je moet eerst vereenvoudigen en wegdelen", "Omdat $\\Delta x$ minstens 1 moet zijn", "Dat kan wel; dat is de definitie"]
+    explanation: "Zowel de teller $f(x_0 + \\Delta x) - f(x_0)$ als de noemer $\\Delta x$ wordt nul. De algebra deelt eerst een factor $\\Delta x$ weg; pas daarna kun je de limiet nemen."
+  - question: "Wat is $\\dfrac{d}{dx}\\left(2x^5 + x^2\\right)$?"
+    choices: ["$10x^4 + 2x$", "$2x^4 + x$", "$10x^5 + 2x^2$", "$5x^4 + 2x$"]
+    explanation: "Pas $\\frac{d}{dx}x^n = nx^{n-1}$ toe op elke term: $2 \\times 5x^4 + 2x$."
+flashcards:
+  - front: "Definitie van de afgeleide"
+    back: "$f'(x_0) = \\displaystyle\\lim_{\\Delta x \\to 0} \\frac{f(x_0 + \\Delta x) - f(x_0)}{\\Delta x}$: de limiet van de hellingen van koorden, en dat is de helling van de raaklijn"
+  - front: "Raaklijn aan $y = f(x)$ in $x_0$"
+    back: "$y - y_0 = f'(x_0)(x - x_0)$, met $y_0 = f(x_0)$"
+  - front: "Afgeleide van $1/x$"
+    back: "$-1/x^2$"
+  - front: "Afgeleide van $x^n$ ($n = 1, 2, 3, \\ldots$)"
+    back: "$nx^{n-1}$, uit het binomium van Newton: $(x + \\Delta x)^n = x^n + nx^{n-1}\\Delta x + O\\bigl((\\Delta x)^2\\bigr)$"
+  - front: "Notaties voor de afgeleide"
+    back: "$f'$ (Newton), $\\dfrac{df}{dx}$, $\\dfrac{dy}{dx}$, $\\dfrac{d}{dx}f$ (Leibniz), $Df$"
+leadsTo:
+  - "Wat een limiet precies is, en wanneer een functie continu is."
+  - "Regels voor het differentiëren van sommen, producten, quotiënten, en van de sinus en de cosinus."
+  - "Het uitdijingstempo van het heelal is een afgeleide: de Hubbleparameter H = ȧ/a."
+---
+
+De analyse (calculus) begint met één vraag: hoe snel verandert iets? Het vak 18.01 van MIT opent zijn eerste deel, over het **differentiëren** (differentiation), met twee doelen. Het eerste, voor dit college, is begrijpen wat een afgeleide (derivative) *is*, vanuit een meetkundig en een natuurkundig gezichtspunt. Het tweede, voor de komende weken, is elke functie kunnen differentiëren die je kunt opschrijven, zelfs iets zo rommeligs als $e^x \arctan x$. Professor Jerison benadrukt waarom dit zo breed van belang is: afgeleiden staan centraal in vrijwel elke soort meting, in de wetenschap, de techniek, de economie en de opiniepeilingen.
+
+## Het meetkundige probleem: een raaklijn
+
+Teken de grafiek van een functie $y = f(x)$ en kies een punt $P$ erop, boven $x = x_0$. De raaklijn (tangent line) in $P$ op het oog tekenen is gemakkelijk. De opgave is het **analytisch** (analytically) te doen: met een berekening die een machine net zo goed kan volgen als een mens.
+
+Uit de algebra van school weet je dat elke lijn door het punt $(x_0, y_0)$ deze vergelijking heeft:
+
+<Formula label="Een lijn door een punt" tex="y - y_0 = m\,(x - x_0)" cite="reading2" at="transcript p. 2" />
+
+Om de raaklijn vast te leggen, hebben we twee dingen nodig. Het punt is geen probleem: $y_0 = f(x_0)$. De helling (slope) $m$ is het deel dat analyse vraagt. Ze krijgt een eigen naam, de **afgeleide van $f$ in $x_0$**, geschreven als $f'(x_0)$: per definitie de helling van de raaklijn aan $y = f(x)$ in $P$.
+
+Maar wat *is* een raaklijn? Het is **niet** gewoon een lijn die maar één punt met de grafiek gemeen heeft: een golvende kromme (curve) kan haar eigen raaklijn meermaals snijden, en een verticale lijn snijdt de parabool (parabola) $y = x^2$ maar één keer zonder er de raaklijn van te zijn. Het juiste idee is een limiet (limit). Neem een tweede punt $Q$ op de grafiek en teken de lijn door $P$ en $Q$, een **koorde** (secant line). Schuif $Q$ nu langs de kromme naar $P$, terwijl $P$ op zijn plaats blijft. De koorden draaien en komen tot rust op één lijn: de raaklijn is de **limiet van de koorden $PQ$ als $Q \to P$**.
+
+<Plot variable="x" domain={[0.2, 5]} range={[0, 4]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "1/x", label: "y = 1/x" },
+    { tangentOf: 0, at: "x0", label: "raaklijn in P" },
+    { secantOf: 0, from: "x0", to: "xq", label: "koorde PQ" }
+  ]}
+  params={{
+    x0: { value: 1, min: 0.5, max: 3, step: 0.1, label: "x_0\\ (P)" },
+    xq: { value: 2.5, min: 0.3, max: 4.5, step: 0.05, label: "x_0 + \\Delta x\\ (Q)" }
+  }}
+  points={[{ curve: 0, at: "x0", label: "P" }, { curve: 0, at: "xq", label: "Q" }]}
+  caption="De grafiek van $y = 1/x$ met de koorde door $P$ en $Q$ en de raaklijn in $P$, alle drie berekend uit de formule. Schuif $Q$ naar $P$: de koorde draait tot ze op de raaklijn ligt." />
+
+## Van koorde naar afgeleide: het differentiequotiënt
+
+Zet dit in symbolen. Laat $Q$ een horizontale afstand $\Delta x$ rechts van $P$ liggen: de **verandering van $x$** (change in x). Dan is $P = (x_0, f(x_0))$ en $Q = (x_0 + \Delta x,\, f(x_0 + \Delta x))$, en de stijging van $P$ naar $Q$ is $\Delta f = f(x_0 + \Delta x) - f(x_0)$, de **verandering van $f$**. De helling van de koorde is $\Delta f/\Delta x$; $Q \to P$ laten gaan betekent $\Delta x \to 0$ laten gaan. Dat geeft de formule die Jerison als de belangrijkste van de dag in een kader zet:
+
+<Formula label="Definitie van de afgeleide" tex="f'(x_0) = \lim_{\Delta x \to 0} \frac{\Delta f}{\Delta x} = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}" cite="reading1" at="p. 2; boxed on the board, transcript p. 4" />
+
+De breuk heet het **differentiequotiënt** (difference quotient): de teller (numerator) is een verschil van twee waarden van $f$, en de noemer (denominator), $\Delta x = (x_0 + \Delta x) - x_0$, is een vermomd verschil.
+
+Een waarschuwing uit de aantekeningen: $\Delta x = 0$ meteen invullen geeft altijd $0/0$, en dat betekent niets. De methode is altijd **eerst vereenvoudigen**, de factor $\Delta x$ wegdelen die in de teller verborgen zit, en pas daarna $\Delta x \to 0$ laten gaan.
+
+<WorkedExample title="De afgeleide van $x^2$ in $x = 3$, uit de definitie">
+<Problem>
+Bepaal $f'(3)$ voor $f(x) = x^2$, alleen met de definitie.
+</Problem>
+<Step title="Differentiequotiënt">
+$\dfrac{f(3 + \Delta x) - f(3)}{\Delta x} = \dfrac{9 + 6\Delta x + (\Delta x)^2 - 9}{\Delta x} = \dfrac{6\Delta x + (\Delta x)^2}{\Delta x}$.
+</Step>
+<Step title="Wegdelen, dan de limiet nemen">
+Delen door $\Delta x$ laat $6 + \Delta x$ over, en als $\Delta x \to 0$ gaat dit naar $f'(3) = 6$.
+</Step>
+<Step title="Bekijk het in getallen">
+Met $\Delta x = 0.1$ is de helling van de koorde 6,1; met $\Delta x = 0.01$ is ze 6,01; met $\Delta x = 0.001$ is ze 6,001. De hellingen van de koorden naderen de helling van de raaklijn, 6.
+</Step>
+</WorkedExample>
+
+## Voorbeeld: de afgeleide van 1/x
+
+Het eerste voorbeeld van MIT is $f(x) = 1/x$, met als grafiek een hyperbool (hyperbola). Het differentiequotiënt is
+
+<Formula label="Differentiequotiënt van $1/x$" tex="\frac{\Delta f}{\Delta x} = \frac{1}{\Delta x}\left[\frac{1}{x_0 + \Delta x} - \frac{1}{x_0}\right] = \frac{1}{\Delta x}\left[\frac{x_0 - (x_0 + \Delta x)}{(x_0 + \Delta x)\,x_0}\right] = \frac{-1}{(x_0 + \Delta x)\,x_0}" cite="reading1" at="p. 2" />
+
+Als je de twee breuken onder één noemer brengt, vallen de $x_0$'s in de teller tegen elkaar weg en blijft $-\Delta x$ over, en die $\Delta x$ valt weg tegen die buiten de haken. Nu is de limiet gemakkelijk: vul $\Delta x = 0$ in.
+
+<Formula label="Afgeleide van $1/x$" tex="f'(x_0) = -\frac{1}{x_0^2}" cite="reading1" at="pp. 2–3" />
+
+Twee snelle controles met de grafiek: het antwoord is **negatief**, en de hyperbool loopt inderdaad naar beneden; en als $x_0$ groeit, neemt het in grootte af, omdat de kromme naar rechts vlakker wordt. Op een vraag van een student vulde Jerison ook een getal in: in $x_0 = 3$ gaat de uitdrukking $-1/((3 + \Delta x)\cdot 3)$ naar $-1/9$.
+
+## Een vraagstuk: driehoeken onder de hyperbool
+
+Echte problemen mengen een beetje analyse met veel andere wiskunde. Het voorbeeld van Jerison: bepaal de oppervlakte van de driehoek die de twee assen vormen met een raaklijn aan $y = 1/x$, in het eerste kwadrant (quadrant).
+
+Noem het raakpunt (point of tangency) $(x_0, y_0)$, met $y_0 = 1/x_0$. De enige stap die analyse vraagt, is de raaklijn zelf:
+
+<Formula label="Raaklijn aan $y = 1/x$" tex="y - y_0 = -\frac{1}{x_0^2}\,(x - x_0)" cite="reading1" at="p. 3" />
+
+De rest is algebra. De raaklijn snijdt de $x$-as waar $y = 0$: dan is $-1/x_0 = -(x - x_0)/x_0^2$, en dat geeft $x = 2x_0$. Voor het snijpunt met de $y$-as (y-intercept) is er een kortere weg via **symmetrie** (symmetry): $y = 1/x$ is dezelfde vergelijking als $xy = 1$ en als $x = 1/y$, dus als je de rollen van $x$ en $y$ verwisselt, wordt elke ware uitspraak over de grafiek een andere ware uitspraak, en het snijpunt met de $y$-as is $2y_0$. ($x = 0$ invullen in de vergelijking van de raaklijn geeft hetzelfde.) De oppervlakte is
+
+<Formula label="Oppervlakte van de driehoek" tex="\text{Oppervlakte} = \tfrac12\,(2x_0)(2y_0) = 2x_0y_0 = 2" cite="reading1" at="p. 4" />
+
+welk punt je ook kiest: een merkwaardige eigenschap van juist deze kromme.
+
+Jerison maakt twee opmerkingen. De eerste gaat over wat hij het moeilijkste deel van analyse "in één variabele" noemt: die jongleert graag met veel variabelen tegelijk, en dit kleine probleem heeft er al vier, $x$, $y$, $x_0$ en $y_0$.
+
+De tweede is subtieler: de letter $y$ zelf werd in twee rollen gebruikt. In de vergelijking van de kromme, $y = 1/x$, is ze de hoogte van een punt op de hyperbool; daar kwam $y_0 = 1/x_0$ vandaan. In de vergelijking van de raaklijn is ze de hoogte van een punt op de *raaklijn*, en $y = 0$ daar invullen gaf waar die lijn de as snijdt. $y = 0$ in plaats daarvan invullen in $y = 1/x$ zou een fout zijn. Zulk hergebruik van letters komt overal voor, omdat het handig is; houd dus altijd bij welke kromme of lijn een vergelijking beschrijft.
+
+<WorkedExample title="De driehoek in $x_0 = 4$">
+<Problem>
+Bepaal de raaklijn aan $y = 1/x$ in $x_0 = 4$, waar ze de assen snijdt, en de oppervlakte van de driehoek die ze met de assen vormt.
+</Problem>
+<Step title="Punt en helling">
+$y_0 = 1/4$ en $f'(4) = -1/16$, dus de raaklijn is $y - \tfrac14 = -\tfrac{1}{16}(x - 4)$.
+</Step>
+<Step title="Snijpunten met de assen">
+Met $y = 0$: $x = 4 + 16 \times \tfrac14 = 8 = 2x_0$. Met $x = 0$: $y = \tfrac14 + \tfrac{4}{16} = \tfrac12 = 2y_0$.
+</Step>
+<Step title="Oppervlakte">
+$\tfrac12 \times 8 \times \tfrac12 = 2$, zoals beloofd.
+</Step>
+</WorkedExample>
+
+## Notaties
+
+De analyse is door meerdere mensen ontwikkeld, en hun notaties bestaan allemaal nog. Met $y = f(x)$ betekent de verandering $\Delta y$ hetzelfde als $\Delta f$, en in de limiet $\Delta x \to 0$ geldt
+
+<Formula label="Notaties voor de afgeleide" tex="\frac{\Delta y}{\Delta x} \to \frac{dy}{dx} \;\;\text{(Leibniz)}, \qquad \frac{\Delta f}{\Delta x} \to f'(x_0) \;\;\text{(Newton)}" cite="reading1" at="p. 5" />
+
+Andere vormen die gebruikt worden, zijn $\dfrac{df}{dx}$, $\dfrac{d}{dx}f$, $\dfrac{d}{dx}y$ en $Df$. Ze worden door elkaar gebruikt. De $dy/dx$ van Leibniz heeft één nadeel: ze laat het punt $x_0$ waar de afgeleide genomen wordt niet zien, dus dat moet je uit de context aanvullen.
+
+## Voorbeeld: de afgeleide van xⁿ
+
+Neem nu $f(x) = x^n$ voor $n = 1, 2, 3, \ldots$ Om schrijfwerk te besparen, laten we het subscript weg: $x$ is het vaste punt en $\Delta x$ de verandering. Het differentiequotiënt heeft $(x + \Delta x)^n$ nodig, het product van $n$ gelijke factoren $(x + \Delta x)$. Bij het uitvermenigvuldigen ontstaat de term $x^n$ door in elke factor $x$ te kiezen, en een term $x^{n-1}\Delta x$ door in precies één factor $\Delta x$ te kiezen, wat op $n$ manieren kan. Al het andere bevat $\Delta x$ minstens twee keer. Dit is het begin van het **binomium van Newton** (binomial theorem):
+
+<Formula label="Binomiale ontwikkeling, eerste termen" tex="(x + \Delta x)^n = x^n + n\,x^{n-1}\,\Delta x + O\bigl((\Delta x)^2\bigr)" cite="reading1" at="p. 6" />
+
+waarbij $O((\Delta x)^2)$ staat voor alle termen met $(\Delta x)^2$, $(\Delta x)^3$ enzovoort: "rommel", zoals Jerison het noemt, omdat het zal verdwijnen. Trek $x^n$ af en deel door $\Delta x$:
+
+<Formula label="Differentiequotiënt van xⁿ" tex="\frac{\Delta f}{\Delta x} = \frac{(x + \Delta x)^n - x^n}{\Delta x} = n\,x^{n-1} + O(\Delta x)" cite="reading1" at="p. 6" />
+
+Als $\Delta x \to 0$, verdwijnt de rommel:
+
+<Formula label="Machtsregel" tex="\frac{d}{dx}\,x^n = n\,x^{n-1}" cite="reading1" at="p. 6" />
+
+Deze machtsregel (power rule) geldt meteen ook voor polynomen (polynomials): je past hem term voor term toe. Bijvoorbeeld: $\dfrac{d}{dx}\left(4x^3 + x^6\right) = 12x^2 + 6x^5$. (Waarom je een som term voor term mag differentiëren, en constante factoren naar voren mag halen, komt in de volgende colleges.) Voor $n = 2$ geeft de regel $2x$, en dat is in $x = 3$ de 6 die we hierboven vonden.
+
+## Veranderingssnelheden: de natuurkundige betekenis
+
+Dezelfde limiet heeft een tweede betekenis: de afgeleide is een **veranderingssnelheid** (rate of change). De collegeaantekeningen illustreren het met de Halloweentraditie van MIT om pompoenen van het dak van een hoog gebouw te laten vallen. Als $y(t)$ de hoogte van een vallend voorwerp is op tijdstip $t$, dan is het differentiequotiënt $\Delta y/\Delta t$ zijn **gemiddelde snelheid** (average velocity) over het interval $\Delta t$; haar grootte, de afgelegde afstand gedeeld door de verstreken tijd, is de gemiddelde baansnelheid (average speed). De afgeleide $dy/dt$ is zijn **momentane snelheid** (instantaneous velocity): hoe snel het gaat op één enkel moment. De aantekeningen nemen de bewegingsvergelijking (equation of motion) vlak bij het aardoppervlak voorlopig als gegeven aan; het natuurkundevak leidt haar af.
+
+<WorkedExample title="Een losgelaten steen">
+<Problem>
+Een steen wordt losgelaten vanaf een klif van 44,1 m hoog. Zijn hoogte boven de grond is $y = 44.1 - 4.9t^2$ (in meter, met $t$ in seconden). Hoe lang duurt het tot hij neerkomt, wat is zijn gemiddelde baansnelheid op weg naar beneden, en hoe snel gaat hij als hij neerkomt?
+</Problem>
+<Step title="Tijd tot het neerkomen">
+De steen komt neer als $y = 0$: $4.9t^2 = 44.1$, dus $t^2 = 9$ en $t = 3$ s.
+</Step>
+<Step title="Gemiddelde baansnelheid">
+Hij valt 44,1 m in 3 s: gemiddeld $44.1/3 = 14.7$ m/s.
+</Step>
+<Step title="Snelheid bij het neerkomen">
+Volgens de machtsregel is $y'(t) = -9.8\,t$, dus bij $t = 3$ s is $y' = -29.4$ m/s. Het minteken zegt dat de hoogte afneemt: de steen beweegt naar beneden, met 29,4 m/s, twee keer zijn gemiddelde baansnelheid, omdat hij uit stilstand begon en gelijkmatig sneller ging.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology">
+De kosmologie zit vol veranderingssnelheden. De grootte van het heelal wordt beschreven door een schaalfactor (scale factor) $a(t)$, en hoe snel het heelal vandaag uitdijt, wordt bepaald door zijn afgeleide: de **Hubbleparameter** (Hubble rate) is $H = \dot a/a$, waarin de punt nog een notatie voor een afgeleide is, naar de tijd ($\dot a = da/dt$). De uitdijing van het heelal meten betekent een afgeleide meten.
+</Callout>
+
+## Samenvatting
+
+- De afgeleide $f'(x_0)$ is de helling van de raaklijn aan $y = f(x)$ in $x_0$. De raaklijn is de limiet van de koorden $PQ$ als $Q \to P$, dus $f'(x_0) = \lim_{\Delta x \to 0} \bigl(f(x_0 + \Delta x) - f(x_0)\bigr)/\Delta x$, de limiet van het differentiequotiënt.
+- Vul nooit direct $\Delta x = 0$ in (dat geeft $0/0$): vereenvoudig en deel eerst weg, en neem dan de limiet.
+- Uit de definitie volgt: $\dfrac{d}{dx}\dfrac1x = -\dfrac{1}{x^2}$, en $\dfrac{d}{dx}x^n = nx^{n-1}$ (uit het binomium van Newton), en dat geldt ook voor polynomen.
+- De raaklijn in $x_0$ is $y - y_0 = f'(x_0)(x - x_0)$. Raaklijnen aan $y = 1/x$ snijden met de assen altijd een driehoek met oppervlakte 2 af.
+- Notaties: $f'$ (Newton), $df/dx$ en $dy/dx$ (Leibniz), $Df$.
+- Natuurkundig is een afgeleide een veranderingssnelheid: $\Delta y/\Delta t$ is een gemiddelde snelheid, $dy/dt$ de momentane snelheid.
