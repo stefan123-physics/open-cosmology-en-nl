@@ -1,0 +1,943 @@
+---
+translatedFrom: "a06985cf8aa6"
+status: reviewed
+title: "Opgavenset 4: ongelijkheden voor de logaritme, luchtdruk en een som van Riemann"
+summary: Vijf opgaven over de middelwaardestelling, primitieven, differentiaalvergelijkingen en de bepaalde integraal. Je sluit de logaritme in tussen polynomen, verklaart twee antwoorden op één integraal die er verschillend uitzien, volgt de luchtdruk een berg op, telt een som van Riemann voor de exponentiële functie op en vindt de kromme waarvan alle raaklijnen een stuk met dezelfde lengte afsnijden.
+---
+
+Deze set oefent vier lessen: [de middelwaardestelling (mean value theorem) en ongelijkheden (inequalities)](/courses/18-01/mean-value-theorem), [differentialen (differentials) en primitieven (antiderivatives)](/courses/18-01/antiderivatives), [differentiaalvergelijkingen (differential equations) en het scheiden van variabelen (separation of variables)](/courses/18-01/separation-of-variables) en [bepaalde integralen (definite integrals) en sommen van Riemann (Riemann sums)](/courses/18-01/definite-integrals). Ze volgt Problem Set 4 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel II bevat de langere opgaven van MIT, waarvoor MIT geen uitwerkingen publiceert. Vijf daarvan staan hieronder uitgeschreven, met hints en uitwerkingen van onszelf. Vier tellen mee voor de score (25 punten), en de vijfde, de bonusopgave (extra credit) van MIT, is facultatief (10 punten). Deel I is een lijst korte oefeningen uit de reader van het vak, waarvan MIT de meeste zelf heeft uitgewerkt. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+Drie onderdelen van deel II van MIT zijn weggelaten, dus in de opgavennummers hieronder zit een gat. Opgave 0 van MIT vraagt studenten de mensen te noemen met wie ze hebben samengewerkt, en dat is administratie van het vak. Opgave 2(a) en beide onderdelen van Opgave 3 zijn oefeningen uit het leerboek van het vak (Simmons, *Calculus with Analytic Geometry*). Dat boek heeft geen open licentie en wordt op deze site niet gebruikt. MIT zet Opgave 3 bij college 16, over differentiaalvergelijkingen, die Opgave 4 en 6 ook oefenen. Met die onderdelen erbij is deel II van MIT 36 punten waard, plus 10 voor de bonusopgave.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `x - x^2/2` of `(x - y)^2`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `exp(x)` voor $e^x$, dus `exp(1)` voor het getal $e$ zelf, en `ln(x)` voor de natuurlijke logaritme (natural logarithm). Een getalvak zegt ernaast, of in zijn vraag, hoe nauwkeurig je waarde moet zijn. Tenzij een vak om meer cijfers vraagt, geef je 3 significante cijfers (significant figures) en houd je er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. De punten per opgave zijn die van MIT, en ook de verdeling over de onderdelen van Opgave 1, 4 en 6. Opgave 2 is hier alleen onderdeel (b) van MIT, en de drie onderdelen van Opgave 5 en hun punten zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je iets moet laten zien of uitleggen, hebben geen antwoordvak: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 1
+
+<Exercise id="p1" title="De logaritme ingesloten tussen polynomen" points={10} mit="Part II, Problem 1">
+
+De les over de middelwaardestelling bewees ongelijkheden voor $e^x$. Hier doe je hetzelfde voor de logaritme (logarithm). Het gereedschap is de stelling in de vorm die een functie in $x$ vergelijkt met dezelfde functie in een vast punt $a$:
+
+<Formula label="Middelwaardestelling, derde vorm" tex="f(x) = f(a) + f'(c)\,(x - a) \quad \text{voor minstens één } c,\ a < c < x" cite="reading1" at="p. 2" />
+
+Ze geldt als $f$ continu (continuous) is van $a$ tot $x$, met beide uiteinden erbij, en overal daartussen een afgeleide (derivative) heeft.
+
+<Part label="a" points={2}>
+
+Stel dat $f(0) = 0$ en dat $f'(x) \ge 0$ voor elke $x \ge 0$. Gebruik de middelwaardestelling om te laten zien dat $f(x) \ge 0$ voor alle $x \ge 0$.
+
+<Hint>
+
+Neem $a = 0$ in de derde vorm van de stelling. Wat blijft er over van het rechterlid?
+
+</Hint>
+
+<Hint>
+
+Je weet niet waar $c$ ligt, alleen dat het tussen $0$ en $x$ ligt. Wat weet je toch over $f'(c)$?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De stelling schrijft $f(x)$ als $f(0)$ plus een helling (slope) vermenigvuldigd met een afstand. Geen van beide factoren kan negatief zijn.
+
+<Step title="Pas de stelling toe tussen 0 en x">
+
+Voor $x = 0$ valt er niets te bewijzen, want $f(0) = 0$. Neem een willekeurige $x > 0$. De stelling met $a = 0$ zegt dat er een getal $c$ tussen $0$ en $x$ is met
+
+<Formula label="De stelling tussen 0 en x" tex="f(x) = f(0) + f'(c)\,(x - 0) = f'(c)\,x" cite="mit" at="Part II, Problem 1(a) (our own solution)" />
+
+</Step>
+
+<Step title="Bepaal het teken">
+
+Het getal $c$ is positief, dus $f'(c) \ge 0$ volgens het gegeven. De factor $x$ is ook positief. Het product $f'(c)\,x$ is dus niet negatief, en $f(x) \ge 0$.
+
+</Step>
+
+<Step title="Controleer de redenering">
+
+De stelling zegt niet waar $c$ ligt, en het bewijs hoeft dat ook nooit te weten: het teken van $f'$ is gegeven in elk punt waar $c$ zou kunnen liggen. Dezelfde redenering werkt op een korter stuk. Als $f'(x) \ge 0$ alleen bekend is voor $0 \le x < b$, dan is $f(x) \ge 0$ voor $0 \le x < b$, omdat $c$ tussen $0$ en $x$ ligt. Onderdeel (e) gebruikt dit. (Deze opmerking is van ons.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Leid uit onderdeel (a) af dat
+
+<Formula label="Eerste ongelijkheid voor de logaritme" tex="\ln(1 + x) \le x \quad \text{voor } x \ge 0" cite="mit" at="Part II, Problem 1(b), p. 1" />
+
+De hint van MIT: gebruik de functie $f(x) = x - \ln(1 + x)$.
+
+<Hint>
+
+Onderdeel (a) heeft twee dingen van $f$ nodig: de waarde in $0$ en het teken van de afgeleide. Werk ze allebei uit.
+
+</Hint>
+
+<Hint>
+
+Breng $f'(x)$ onder één noemer. Dan is het teken voor $x \ge 0$ direct te zien.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een ongelijkheid zegt dat de ene kant min de andere niet negatief is. Onderdeel (a) bewijst precies dat voor een verschil dat bij nul begint en nooit afneemt.
+
+<Step title="Controleer de twee voorwaarden van onderdeel (a)">
+
+Met $f(x) = x - \ln(1 + x)$:
+
+<Formula label="Waarde in 0 en afgeleide" tex="f(0) = 0 - \ln 1 = 0, \qquad f'(x) = 1 - \frac{1}{1 + x} = \frac{x}{1 + x}" cite="mit" at="Part II, Problem 1(b) (our own solution)" />
+
+Voor $x \ge 0$ is de teller van de breuk niet negatief en de noemer positief, dus $f'(x) \ge 0$.
+
+</Step>
+
+<Step title="Pas onderdeel (a) toe">
+
+Onderdeel (a) geeft $f(x) \ge 0$ voor alle $x \ge 0$, dat wil zeggen $x - \ln(1 + x) \ge 0$, en dat is de ongelijkheid.
+
+</Step>
+
+<Step title="Controleer met een getal">
+
+Bij $x = 1$: $\ln 2 = 0.693$, en dat is kleiner dan $1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Laat met dezelfde methode deze twee ongelijkheden zien voor $x \ge 0$:
+
+<Formula label="Tweede en derde ongelijkheid" tex="\ln(1 + x) \ge x - \frac{x^2}{2}, \qquad \ln(1 + x) \le x - \frac{x^2}{2} + \frac{x^3}{3}" cite="mit" at="Part II, Problem 1(c), p. 1" />
+
+<Hint>
+
+Kies voor elke ongelijkheid $f$ als de grotere kant min de kleinere kant, zodat de bewering luidt: $f(x) \ge 0$.
+
+</Hint>
+
+<Hint>
+
+Breng elke afgeleide onder de noemer $1 + x$. De tellers worden een stuk eenvoudiger.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Zoals in onderdeel (b): het verschil van de twee kanten is $0$ bij $x = 0$, en de afgeleide ervan blijkt een macht van $x$ gedeeld door $1 + x$ te zijn.
+
+<Step title="De tweede ongelijkheid">
+
+Neem $f(x) = \ln(1 + x) - x + \dfrac{x^2}{2}$. Dan is $f(0) = 0$ en
+
+<Formula label="Afgeleide voor de tweede ongelijkheid" tex="f'(x) = \frac{1}{1 + x} - 1 + x = \frac{1 - (1 - x)(1 + x)}{1 + x} = \frac{x^2}{1 + x}" cite="mit" at="Part II, Problem 1(c) (our own solution)" />
+
+Dit is niet negatief voor $x \ge 0$, dus onderdeel (a) geeft $f(x) \ge 0$: de logaritme is minstens $x - x^2/2$.
+
+</Step>
+
+<Step title="De derde ongelijkheid">
+
+Nu is de polynoom (polynomial) de grotere kant. Neem $f(x) = x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \ln(1 + x)$. Dan is $f(0) = 0$ en
+
+<Formula label="Afgeleide voor de derde ongelijkheid" tex="f'(x) = 1 - x + x^2 - \frac{1}{1 + x} = \frac{(1 - x + x^2)(1 + x) - 1}{1 + x} = \frac{x^3}{1 + x}" cite="mit" at="Part II, Problem 1(c) (our own solution)" />
+
+Hier is $(1 - x + x^2)(1 + x) = 1 + x^3$. Weer is $f'(x) \ge 0$ voor $x \ge 0$, dus $f(x) \ge 0$: de logaritme is hoogstens $x - x^2/2 + x^3/3$.
+
+</Step>
+
+<Step title="Controleer met een getal">
+
+Bij $x = 0.5$ zijn de drie waarden $0.375$, $\ln 1.5 = 0.4055$ en $0.4167$, in de goede volgorde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Zoek het patroon in onderdeel (b) en (c) en formuleer een algemeen vermoeden (conjecture). (Een vermoeden is een bewering waarvan je verwacht dat ze waar is, maar die je niet hebt bewezen.) Beantwoord daarna de twee vakken, die wij hebben toegevoegd: de volgende polynoom in het patroon na $x - x^2/2 + x^3/3$, en aan welke kant van $\ln(1 + x)$ hij ligt voor $x \ge 0$.
+
+<Hint>
+
+Schrijf de drie polynomen onder elkaar. Wat is de volgende term, en wat is zijn teken?
+
+</Hint>
+
+<Hint>
+
+Het ongelijkheidsteken draaide om bij elke term die erbij kwam. Welke polynomen liggen boven de logaritme: die met een plusterm aan het eind of die met een minterm aan het eind?
+
+</Hint>
+
+<Answer id="p1-d-poly" label="Volgende polynoom $=$" expr="x - x^2/2 + x^3/3 - x^4/4"
+  vars={{ x: [0.2, 2] }}
+  mistakes={[
+    { expr: "x - x^2/2 + x^3/3 + x^4/4", hint: "De tekens wisselen af: op een plusterm volgt een minterm." },
+    { expr: "x - x^2/2 + x^3/3 - x^4/24", hint: "De getallen onder de machten in onderdeel (b) en (c) zijn 1, 2, 3: de gehele getallen zelf. Een faculteit zoals 24 hoort bij de exponentiële functie." },
+    { expr: "x - x^2/2 + x^3/3", hint: "Dat is de polynoom van onderdeel (c). De vraag is naar de volgende, met één term meer." },
+    { expr: "x - x^2/2 + x^3/3 - x^4/4 + x^5/5", hint: "Dat is twee stappen verder. De vraag is naar de polynoom met één term meer dan in onderdeel (c)." }
+  ]} />
+
+<Answer id="p1-d-side" label="Voor $x \ge 0$ is $\ln(1 + x)$" choices={["groter dan of gelijk aan die polynoom", "kleiner dan of gelijk aan die polynoom", "groter voor kleine $x$ en kleiner voor grote $x$"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Elke nieuwe term is de volgende macht van $x$ gedeeld door zijn eigen exponent, met afwisselend teken, en elke nieuwe term draait de ongelijkheid om.
+
+<Step title="Het vermoeden">
+
+Noem de polynoom met $n$ termen $P_n(x)$ (de naam is van ons):
+
+<Formula label="De polynomen van het patroon" tex="P_n(x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots + (-1)^{n+1}\,\frac{x^n}{n}" cite="mit" at="Part II, Problem 1(d) (our own solution)" />
+
+Het vermoeden: voor $x \ge 0$ geldt
+
+<Formula label="Vermoeden" tex="\ln(1 + x) \le P_n(x) \ \text{ voor oneven } n, \qquad \ln(1 + x) \ge P_n(x) \ \text{ voor even } n" cite="mit" at="Part II, Problem 1(d) (our own solution)" />
+
+De volgende polynoom is dus die met vier termen, $x - x^2/2 + x^3/3 - x^4/4$, en hij ligt onder de logaritme.
+
+</Step>
+
+<Step title="Waarom het vermoeden waar is (onze toevoeging, niet gevraagd door MIT)">
+
+De afgeleiden in onderdeel (b) en (c) waren $x/(1 + x)$, $x^2/(1 + x)$ en $x^3/(1 + x)$. Dat gaat zo door. De afgeleide van $P_n$ is een meetkundige som (geometric sum) met reden (ratio) $-x$:
+
+<Formula label="Afgeleide van de polynoom" tex="P_n'(x) = 1 - x + x^2 - \cdots + (-x)^{n-1} = \frac{1 - (-x)^n}{1 + x}" cite="mit" at="Part II, Problem 1(d) (our own solution)" />
+
+<Formula label="Afgeleide van het verschil" tex="\frac{d}{dx}\Big[P_n(x) - \ln(1 + x)\Big] = \frac{1 - (-x)^n}{1 + x} - \frac{1}{1 + x} = -\frac{(-x)^n}{1 + x}" cite="mit" at="Part II, Problem 1(d) (our own solution)" />
+
+Voor oneven $n$ is dit $x^n/(1 + x) \ge 0$, dus onderdeel (a) geeft $P_n(x) \ge \ln(1 + x)$. Voor even $n$ is het $-x^n/(1 + x)$, dus onderdeel (a), toegepast op $\ln(1 + x) - P_n(x)$, geeft de omgekeerde ongelijkheid.
+
+</Step>
+
+<Step title="Controleer met een getal">
+
+Bij $x = 0.5$ is de polynoom met vier termen $0.4010$, onder $\ln 1.5 = 0.4055$, dat onder de $0.4167$ van de polynoom met drie termen ligt. De logaritme zit ingesloten tussen twee polynomen die op elkaar volgen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={2}>
+
+Laat zien dat de eerste ongelijkheid ook links van nul geldt:
+
+<Formula label="De eerste ongelijkheid voor negatieve x" tex="\ln(1 + x) \le x \quad \text{voor } -1 < x \le 0" cite="mit" at="Part II, Problem 1(e), p. 2" />
+
+De hint van MIT: ga over op de variabele $u = -x$.
+
+<Hint>
+
+Onderdeel (a) gaat alleen over getallen rechts van nul. Voor welke waarden van $u$ moet je iets bewijzen, en wat zegt de ongelijkheid in termen van $u$?
+
+</Hint>
+
+<Hint>
+
+Maak een functie van $u$ die $0$ is bij $u = 0$ en die precies dan niet negatief is als de ongelijkheid geldt. Controleer daarna het teken van haar afgeleide voor $0 \le u < 1$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Met $u = -x$ wordt het stuk $-1 < x \le 0$ het stuk $0 \le u < 1$, rechts van nul, waar onderdeel (a) te gebruiken is.
+
+<Step title="Herschrijf de bewering">
+
+Stel $x = -u$. De bewering $\ln(1 + x) \le x$ wordt $\ln(1 - u) \le -u$ voor $0 \le u < 1$, of
+
+<Formula label="De bewering in de nieuwe variabele" tex="g(u) = -u - \ln(1 - u) \ge 0 \quad \text{voor } 0 \le u < 1" cite="mit" at="Part II, Problem 1(e) (our own solution)" />
+
+(De naam $g$ is van ons.)
+
+</Step>
+
+<Step title="Controleer de twee voorwaarden">
+
+<Formula label="Waarde in 0 en afgeleide in de nieuwe variabele" tex="g(0) = 0 - \ln 1 = 0, \qquad g'(u) = -1 + \frac{1}{1 - u} = \frac{u}{1 - u}" cite="mit" at="Part II, Problem 1(e) (our own solution)" />
+
+De kettingregel (chain rule) geeft het plusteken: de afgeleide van $\ln(1 - u)$ is $-1/(1 - u)$. Voor $0 \le u < 1$ is de teller niet negatief en de noemer positief, dus $g'(u) \ge 0$.
+
+</Step>
+
+<Step title="Pas onderdeel (a) toe">
+
+Volgens onderdeel (a), gebruikt op het stuk $0 \le u < 1$ (zie de opmerking aan het eind van de uitwerking ervan), is daar $g(u) \ge 0$. Dat is de bewering.
+
+</Step>
+
+<Step title="Controleer met een getal">
+
+Bij $x = -0.5$: $\ln 0.5 = -0.693$, en dat is kleiner dan $-0.5$. Samen met onderdeel (b) geldt $\ln(1 + x) \le x$ voor elke $x > -1$: de grafiek van de logaritme komt nooit boven haar raaklijn (tangent line) in $x = 0$ uit.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Twee antwoorden op één integraal" points={2} mit="Part II, Problem 2(b)">
+
+Twee studenten bepalen dezelfde primitieve en vinden
+
+<Formula label="Twee antwoorden" tex="\int \tan x\,\sec^2 x\,dx = \tfrac12 \tan^2 x \qquad \text{en} \qquad \int \tan x\,\sec^2 x\,dx = \tfrac12 \sec^2 x" cite="mit" at="Part II, Problem 2(b), p. 2" />
+
+Laat zien dat beide juist zijn, en leg uit hoe dat kan. (De twee studenten zijn onze manier om het te zeggen. Hier is $\sec x = 1/\cos x$. MIT schrijft beide antwoorden zonder integratieconstante, en wij ook.) Typ daarna de exacte waarde van $\tfrac12\sec^2 x - \tfrac12\tan^2 x$ in het vak, dat wij hebben toegevoegd.
+
+<Hint>
+
+Een primitieve controleer je door haar te differentiëren. Doe dat voor beide antwoorden.
+
+</Hint>
+
+<Hint>
+
+De les over primitieven zegt hoeveel twee primitieven van één functie kunnen verschillen. Welke identiteit (identity) verbindt $\sec^2 x$ en $\tan^2 x$?
+
+</Hint>
+
+<Answer id="p2-const" label="$\tfrac12\sec^2 x - \tfrac12\tan^2 x =$" value="0.5" tolerance="0.001" calc="p2-difference" />
+
+<Solution>
+
+**Het idee.** Beide functies hebben de afgeleide $\tan x\,\sec^2 x$. Twee primitieven van één functie verschillen een constante, en hier is die constante een half.
+
+<Step title="Differentieer beide antwoorden">
+
+De afgeleide van $\tan x$ is $\sec^2 x$, en de afgeleide van $\sec x$ is $\sec x\,\tan x$. Met de kettingregel:
+
+<Formula label="Beide afgeleiden" tex="\frac{d}{dx}\Big(\tfrac12 \tan^2 x\Big) = \tan x\,\sec^2 x, \qquad \frac{d}{dx}\Big(\tfrac12 \sec^2 x\Big) = \sec x \cdot \sec x\,\tan x = \tan x\,\sec^2 x" cite="mit" at="Part II, Problem 2(b) (our own solution)" />
+
+Beide zijn dus primitieven van $\tan x\,\sec^2 x$.
+
+</Step>
+
+<Step title="Leg uit">
+
+Het college bewijst dat een primitieve alleen vastligt op een constante na:
+
+<Formula label="Uniek op een constante na" tex="F'(x) = f(x) \ \text{ en } \ G'(x) = f(x) \quad\Longrightarrow\quad G(x) = F(x) + c" cite="reading2" at="p. 3" />
+
+De twee antwoorden moeten dus een constante verschillen. Dat doen ze ook, want $\sec^2 x = 1 + \tan^2 x$:
+
+<Formula label="Het verschil van de twee antwoorden" tex="\tfrac12 \sec^2 x - \tfrac12 \tan^2 x = \tfrac12\left(1 + \tan^2 x\right) - \tfrac12 \tan^2 x = \tfrac12" cite="mit" at="Part II, Problem 2(b) (our own solution)" />
+
+Volledig uitgeschreven zijn de antwoorden $\tfrac12\tan^2 x + c$ en $\tfrac12\sec^2 x + c$. Ze beschrijven dezelfde familie (family) van functies: de constante van de ene is de constante van de andere, verschoven met $\tfrac12$. Het college laat hetzelfde zien voor $\sin x\cos x$, waarvan de primitieve te schrijven is als $\tfrac12\sin^2 x + c$ of als $-\tfrac12\cos^2 x + c$ (aantekeningen bij college 15, pagina 4).
+
+</Step>
+
+<Step title="Controleer: waar de twee antwoorden vandaan komen">
+
+Elk antwoord is wat één substitutie (substitution) geeft. Met $u = \tan x$ is $du = \sec^2 x\,dx$ en is de integraal $\int u\,du = \tfrac12 u^2$. Met $u = \sec x$ is $du = \sec x\tan x\,dx$ en is de integraal weer $\int u\,du$, nu met een andere $u$. Bij $x = 0$ zijn de antwoorden $0$ en $\tfrac12$: een half uit elkaar, zoals het moet.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Luchtdruk op een berg en op een toren" points={7} mit="Part II, Problem 4 (exercise 3F-5 of the course reader)">
+
+Opgave 4 van MIT is oefening 3F-5, onderdeel (a) tot en met (c), van de reader van het vak. De reader heeft er geen uitwerking van. De oefening modelleert hoe de luchtdruk (air pressure) $p$ afneemt met de hoogte $h$ boven zeeniveau, gemeten in kilometer:
+
+<Formula label="Luchtdruk en hoogte" tex="\frac{dp}{dh} = -0.13\,p" cite="exercisesE" at="Exercise 3F-5" />
+
+Op zeeniveau is de druk $1$ kg/cm². (Dat is de eenheid van de reader: de zwaartekracht op één kilogram, per vierkante centimeter. Dat ligt dicht bij de normale luchtdruk op zeeniveau. De opmerking is van ons.)
+
+<Part label="a" points={2}>
+
+Los de differentiaalvergelijking op. Bepaal daarna de druk op de top van de Mount Everest, waarvan de reader de hoogte afrondt op $10$ km. Geef de druk in kg/cm², binnen 1%.
+
+<Hint>
+
+Het rechterlid is alleen een functie van $p$. Welke methode uit de les over differentiaalvergelijkingen past?
+
+</Hint>
+
+<Hint>
+
+Na het integreren heb je een constante. De druk op zeeniveau, $h = 0$, legt haar vast.
+
+</Hint>
+
+<Answer id="p4-a-formula" label="$p(h) =$" expr="exp(-0.13*h)"
+  vars={{ h: [0.5, 10] }}
+  mistakes={[
+    { expr: "exp(0.13*h)", hint: "Deze druk neemt toe als je klimt. Controleer het teken in de exponent." },
+    { expr: "1 - 0.13*h", hint: "Dat is een rechte lijn, de lineaire benadering (linear approximation) van onderdeel (c). Die daalt in een vast tempo, maar de vergelijking zegt dat het tempo waarin de druk daalt kleiner wordt naarmate de druk kleiner wordt." },
+    { expr: "-0.13*exp(-0.13*h)", hint: "Dat is de veranderingssnelheid (rate of change) dp/dh, niet de druk zelf. Op zeeniveau moet de druk 1 zijn." },
+    { expr: "exp(-0.13*h) + 1", hint: "Op zeeniveau geeft dit 2, niet 1. De integratieconstante vermenigvuldigt de e-macht: ze wordt er niet bij opgeteld." }
+  ]} />
+
+<Answer id="p4-a-everest" label="$p(10) =$" value="0.2725" unit="kg/cm²" tolerance="1%" calc="p4-a-everest" />
+
+<Solution>
+
+**Het idee.** De veranderingssnelheid van $p$ is evenredig (proportional) met $p$ zelf. Het scheiden van de variabelen geeft een e-macht.
+
+<Step title="Scheid de variabelen en integreer">
+
+Breng $p$ naar links en $h$ naar rechts, zoals het college doet met $dy/dx = -xy$ (aantekeningen bij college 16, pagina 1):
+
+<Formula label="Scheiden van variabelen voor de druk" tex="\frac{dp}{p} = -0.13\,dh \quad\Longrightarrow\quad \ln p = -0.13\,h + c \quad\Longrightarrow\quad p = A\,e^{-0.13h}" cite="mit" at="Part II, Problem 4(a) (our own solution)" />
+
+Hier is $A = e^c$. Een absolute waarde is niet nodig, want een druk is positief.
+
+</Step>
+
+<Step title="Gebruik de druk op zeeniveau">
+
+Bij $h = 0$ is de e-macht $1$, dus $A = p(0) = 1$ kg/cm²:
+
+<Formula label="Druk op hoogte h" tex="p(h) = e^{-0.13h} \ \text{kg/cm}^2 \qquad (h \text{ in km})" cite="mit" at="Part II, Problem 4(a) (our own solution)" />
+
+</Step>
+
+<Step title="De top van de Mount Everest">
+
+Bij $h = 10$ km is de exponent $-1.3$, en $p(10) = e^{-1.3} = 0.2725$ kg/cm², iets meer dan een kwart van de druk op zeeniveau.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Differentieer: $dp/dh = -0.13\,e^{-0.13h} = -0.13\,p$, en $p(0) = 1$. Het getal $0.13$ heeft de eenheid 1/km, dus de exponent $0.13 \times 10$ is een zuiver getal, zoals het moet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Het Green Building van MIT is een toren. Doe net als de reader alsof hij $100$ meter hoog is en op zeeniveau staat. Bepaal eerst met je oplossing en een rekenmachine het drukverschil tussen de onderkant en de bovenkant, in kg/cm², nauwkeurig tot op vier significante cijfers. Gebruik daarna de lineaire benadering van $e^x$ dicht bij $x = 0$ om te schatten met hoeveel procent de druk van onder naar boven daalt. Typ de schatting zelf, niet de exacte daling.
+
+<Hint>
+
+De hoogte in de vergelijking is in kilometer. Wat is $h$ bovenaan de toren?
+
+</Hint>
+
+<Hint>
+
+Vervang voor de schatting $e^x$ door de eerste twee termen die de les over lineaire benaderingen ervoor geeft dicht bij $x = 0$.
+
+</Hint>
+
+<Answer id="p4-b-diff" label="$p(0) - p(0.1) =$" value="0.01292" unit="kg/cm²" tolerance="0.3%" calc="p4-b-diff" />
+
+<Answer id="p4-b-percent" scale="0.01" label="Geschatte daling, uit de lineaire benadering:" value="1.3" unit="%" tolerance="0.3%" calc="p4-b-percent" />
+
+<Solution>
+
+**Het idee.** De bovenkant van de toren ligt bij $h = 0.1$ km. De exponent is dan zo klein dat $e^x$ heel dicht bij $1 + x$ ligt.
+
+<Step title="Het exacte verschil">
+
+<Formula label="Drukverschil over de toren" tex="p(0) - p(0.1) = 1 - e^{-0.013} = 1 - 0.98708 = 0.01292 \ \text{kg/cm}^2" cite="mit" at="Part II, Problem 4(b) (our own solution)" />
+
+</Step>
+
+<Step title="De lineaire benadering">
+
+Dicht bij $x = 0$:
+
+<Formula label="Lineaire benadering van de e-macht" tex="e^x \approx 1 + x \qquad (x \text{ dicht bij } 0)" cite="reading5" at="p. 2" />
+
+Met $x = -0.013$ geeft dit $p(0.1) \approx 1 - 0.013$. De druk daalt met ongeveer $0.013$ van zijn waarde onderaan, dat wil zeggen met ongeveer 1,3%.
+
+</Step>
+
+<Step title="Controleer: vergelijk de twee">
+
+De exacte daling is 1,292% van de druk onderaan, dus de schatting van 1,3% zit er minder dan één honderdste van zichzelf naast. Ze is iets te groot: de grafiek van $e^x$ buigt naar boven en ligt boven haar raaklijn in $x = 0$, dus de echte druk bovenaan is iets hoger dan $1 - 0.013$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Vergeet nu de oplossing van onderdeel (a). Gebruik de lineaire benadering $\Delta p \approx p'(0)\,\Delta h$, en haal $p'(0)$ rechtstreeks uit de differentiaalvergelijking, om de drukdaling van de onderkant tot de bovenkant van het Green Building te bepalen (in kg/cm², als positief getal). Typ de lineaire schatting, niet de exacte waarde van onderdeel (b). Vergelijk met onderdeel (b). Bepaal daarna wat dezelfde benadering geeft voor de druk op de top van de Mount Everest, in kg/cm² (het vak wil hem binnen 1%), en zeg wat je ervan vindt.
+
+<Hint>
+
+De differentiaalvergelijking geeft de helling $p'$ op elke hoogte waar je de druk kent. Je kent de druk bij $h = 0$.
+
+</Hint>
+
+<Hint>
+
+Voor de Mount Everest luidt de benadering $p(10) \approx p(0) + p'(0) \times 10$. Reken haar uit voordat je erover oordeelt.
+
+</Hint>
+
+<Answer id="p4-c-drop" label="Daling over de toren $\approx$" value="0.013" unit="kg/cm²" tolerance="0.3%" calc="p4-c-drop" />
+
+<Answer id="p4-c-everest" label="Lineaire benadering van $p(10)$:" value="-0.3" unit="kg/cm²" tolerance="1%" calc="p4-c-everest" />
+
+<Solution>
+
+**Het idee.** Een differentiaalvergelijking geeft je de helling in het beginpunt zonder dat je haar oplost. Helling vermenigvuldigd met een kleine stap is de lineaire benadering.
+
+<Step title="De helling op zeeniveau">
+
+Vul $h = 0$ en $p(0) = 1$ in de vergelijking in:
+
+<Formula label="Helling van de druk op zeeniveau" tex="p'(0) = -0.13\,p(0) = -0.13 \ \text{kg/cm}^2 \text{ per km}" cite="mit" at="Part II, Problem 4(c) (our own solution)" />
+
+</Step>
+
+<Step title="Het Green Building">
+
+Met $\Delta h = 0.1$ km:
+
+<Formula label="Lineaire schatting over de toren" tex="\Delta p \approx p'(0)\,\Delta h = -0.13 \times 0.1 = -0.013 \ \text{kg/cm}^2" cite="mit" at="Part II, Problem 4(c) (our own solution)" />
+
+De druk daalt met ongeveer $0.013$ kg/cm². Dat is dezelfde schatting als in onderdeel (b), 1,3% van $1$ kg/cm², daar gevonden uit de oplossing en hier zonder. Ze ligt dicht bij de exacte $0.01292$.
+
+</Step>
+
+<Step title="De Mount Everest">
+
+Met $\Delta h = 10$ km geeft dezelfde regel
+
+<Formula label="Lineaire schatting op de top van de Mount Everest" tex="p(10) \approx p(0) + p'(0) \times 10 = 1 - 1.3 = -0.3 \ \text{kg/cm}^2" cite="mit" at="Part II, Problem 4(c) (our own solution)" />
+
+Een negatieve druk heeft hier geen betekenis, en de echte waarde uit onderdeel (a) is $0.2725$. De lineaire benadering geldt alleen zolang de stap klein genoeg is om de helling bijna gelijk te laten blijven. Over $10$ km daalt de druk, en daarmee de helling, tot ongeveer een kwart. In de taal van onderdeel (b): $e^x \approx 1 + x$ vraagt om $x$ dicht bij $0$, en hier is $x = -1.3$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="De oppervlakte onder de exponentiële functie, met rechthoeken" points={6} mit="Part II, Problem 5">
+
+Bereken
+
+<Formula label="De integraal van Opgave 5" tex="\int_0^1 e^x\,dx" cite="mit" at="Part II, Problem 5, p. 2" />
+
+uit ondersommen (lower sums) van Riemann, zonder primitieve. Een ondersom is een som van Riemann waarin elke rechthoek (rectangle) zo hoog is als het laagste punt van de grafiek boven zijn strook (strip), zodat de rechthoeken onder de grafiek blijven. Verdeel het interval van $0$ tot $1$ in $n$ stroken van gelijke breedte.
+
+<Part label="a" points={3}>
+
+Schrijf de ondersom met $n$ stroken op, en tel hem op tot een formule zonder lange som erin. De hint van MIT: je hebt de som van een meetkundige reeks (geometric series) nodig.
+
+<Hint>
+
+De functie $e^x$ is stijgend. Aan welk uiteinde van elke strook is ze het laagst?
+
+</Hint>
+
+<Hint>
+
+Schrijf de hoogten van de eerste drie rechthoeken op. Elke hoogte is de vorige vermenigvuldigd met hetzelfde getal $r$. Wat is $r$?
+
+</Hint>
+
+<Hint>
+
+De meetkundige som is $1 + r + r^2 + \cdots + r^{n-1} = \dfrac{r^n - 1}{r - 1}$. Wat is $r^n$ hier?
+
+</Hint>
+
+<Answer id="p5-a" label="Ondersom $=$" expr="(exp(1) - 1)/(n*(exp(1/n) - 1))"
+  vars={{ n: [2, 40] }}
+  mistakes={[
+    { expr: "exp(1/n)*(exp(1) - 1)/(n*(exp(1/n) - 1))", hint: "Dat is de bovensom (upper sum): de hoogten worden genomen in het rechtereindpunt van elke strook. De exponentiële functie is het laagst in het linkereindpunt." },
+    { expr: "(exp(1) - 1)/(exp(1/n) - 1)", hint: "Dat is de som van alleen de hoogten, en die groeit onbegrensd als n groeit. Elke rechthoek heeft ook een breedte." },
+    { expr: "(exp(1) - 1)/(n*(1 - exp(1/n)))", hint: "Dit is negatief, maar elke rechthoek heeft een positieve oppervlakte. Controleer de volgorde van de aftrekkingen in de meetkundige som." },
+    { expr: "(exp(1 + 1/n) - 1)/(n*(exp(1/n) - 1))", hint: "Dit telt n + 1 rechthoeken op, met linkereindpunten van 0 tot en met 1 zelf. Er zijn maar n stroken: de laatste begint bij 1 - 1/n." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Omdat $e^x$ stijgt, ligt het laagste punt boven elke strook in het linkereindpunt. De hoogten vormen dan een meetkundige reeks.
+
+<Step title="Stel de ondersom op">
+
+Elke strook heeft breedte $\Delta x = 1/n$. De stroken beginnen bij $x = 0, \tfrac1n, \tfrac2n, \ldots, \tfrac{n-1}{n}$, en de rechthoek op de strook die bij $i/n$ begint, heeft hoogte $e^{i/n}$. In de definitie van een som van Riemann uit het college (aantekeningen bij college 18, pagina 4), die elk punt van elke strook toelaat, is dit de keuze van het linkereindpunt. Noem de som $S_n$ (de naam is van ons):
+
+<Formula label="Ondersom van Riemann" tex="S_n = \frac1n\left(1 + e^{1/n} + e^{2/n} + \cdots + e^{(n-1)/n}\right)" cite="mit" at="Part II, Problem 5 (our own solution)" />
+
+</Step>
+
+<Step title="Tel de meetkundige reeks op">
+
+Met $r = e^{1/n}$ is de uitdrukking tussen haakjes $1 + r + r^2 + \cdots + r^{n-1}$, en $r^n = e$:
+
+<Formula label="Ondersom in gesloten vorm" tex="S_n = \frac1n \cdot \frac{r^n - 1}{r - 1} = \frac{e - 1}{n\left(e^{1/n} - 1\right)}" cite="mit" at="Part II, Problem 5 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer met getallen">
+
+Voor $n = 4$ hebben de vier rechthoeken de hoogten $1$, $1.2840$, $1.6487$ en $2.1170$, en een kwart van hun som is $1.5124$. De formule geeft ook $(e - 1)/(4 \times 0.28403) = 1.5124$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={1}>
+
+Om de limiet van de ondersommen te nemen heb je de limiet van $n\left(e^{1/n} - 1\right)$ nodig als $n$ naar oneindig gaat. Bepaal die (het vak wil de exacte waarde). De hint van MIT: gebruik de standaard lineaire benadering van de exponentiële functie.
+
+<Hint>
+
+Voor grote $n$ ligt het getal $1/n$ dicht bij $0$. Wat is $e^x$ ongeveer voor $x$ dicht bij $0$?
+
+</Hint>
+
+<Answer id="p5-b" label="$\lim_{n\to\infty} n\left(e^{1/n} - 1\right) =$" value="1" tolerance="0.001" calc="p5-b-limit" />
+
+<Solution>
+
+**Het idee.** Voor grote $n$ ligt $e^{1/n}$ dicht bij $1 + 1/n$.
+
+<Step title="Gebruik de lineaire benadering">
+
+Met $e^x \approx 1 + x$ voor $x$ dicht bij $0$ (aantekeningen bij college 9, pagina 2) en $x = 1/n$:
+
+<Formula label="De limiet die de som van Riemann nodig heeft" tex="n\left(e^{1/n} - 1\right) \approx n \cdot \frac1n = 1, \qquad \lim_{n\to\infty} n\left(e^{1/n} - 1\right) = 1" cite="mit" at="Part II, Problem 5 (our own solution)" />
+
+</Step>
+
+<Step title="Waarom de benadering in de limiet exact wordt (onze opmerking)">
+
+Schrijf $x = 1/n$. Dan is $n\left(e^{1/n} - 1\right) = \dfrac{e^x - e^0}{x}$, het differentiequotiënt (difference quotient) van de exponentiële functie in $0$. Als $n$ groeit, gaat $x$ naar $0$ en gaat het quotiënt naar de afgeleide van $e^x$ in $0$, en die is $1$.
+
+</Step>
+
+<Step title="Controleer met getallen">
+
+Voor $n = 10$, $100$ en $1000$ is de uitdrukking $1.0517$, $1.0050$ en $1.0005$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Neem de limiet van de ondersommen en geef de waarde van de integraal, in drie decimalen nauwkeurig.
+
+<Hint>
+
+In je formule uit onderdeel (a) hangt alleen de noemer van $n$ af, en onderdeel (b) geeft de limiet ervan.
+
+</Hint>
+
+<Answer id="p5-c" label="$\int_0^1 e^x\,dx =$ (3 decimalen)" value="1.718" tolerance="0.001" calc="p5-c-integral" />
+
+<Solution>
+
+**Het idee.** De bepaalde integraal is de limiet van de sommen van Riemann als de stroken smal worden.
+
+<Step title="Neem de limiet">
+
+<Formula label="De integraal als limiet van ondersommen" tex="\int_0^1 e^x\,dx = \lim_{n\to\infty} S_n = \lim_{n\to\infty} \frac{e - 1}{n\left(e^{1/n} - 1\right)} = \frac{e - 1}{1} = e - 1" cite="mit" at="Part II, Problem 5 (our own solution)" />
+
+Als decimaal getal is $e - 1 = 1.718$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De ondersommen stijgen naar deze waarde: voor $n = 4$, $100$ en $1000$ zijn ze $1.5124$, $1.7097$ en $1.7174$. De bovensom met vier stroken (hoogten in de rechtereindpunten) is $1.9420$, dus de oppervlakte zit ingesloten tussen $1.5124$ en $1.9420$, en $1.718$ ligt daartussen. De volgende les, over de eerste hoofdstelling (first fundamental theorem), vindt hetzelfde getal meteen als $e^1 - e^0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="De kromme waarvan alle raaklijnen dezelfde lengte hebben" points={10} mit="Part II, Problem 6" optional>
+
+Dit is de bonusopgave van MIT. Problem Set 3 van MIT vroeg om een bewijs dat de kromme $x^{2/3} + y^{2/3} = 1$, een hypocycloïde (hypocycloid), een opvallende eigenschap heeft: neem de raaklijn in een willekeurig punt van de kromme in het eerste kwadrant (quadrant), en het stuk van die lijn tussen de twee assen heeft lengte $1$. Hier ga je de andere kant op. Je begint bij de eigenschap en gebruikt een differentiaalvergelijking om de kromme te vinden. (Het eerste kwadrant is het deel van het vlak met $x \ge 0$ en $y \ge 0$.)
+
+<Part label="a" points={2}>
+
+Een lijn gaat door het punt $(x_0, y_0)$ in het eerste kwadrant en heeft helling $m_0$. Laat $L$ de lengte zijn van het stuk van de lijn dat in het eerste kwadrant ligt. Bepaal $L^2$ in termen van $x_0$, $y_0$ en $m_0$. Werk de haakjes niet uit en vereenvoudig niet. (Om dit stuk twee uiteinden te geven, moet de lijn dalen: $m_0 < 0$. Die voorwaarde is onze toevoeging.)
+
+<Hint>
+
+Het stuk loopt van het punt waar de lijn de $y$-as snijdt naar het punt waar ze de $x$-as snijdt. Bepaal die twee punten uit de vergelijking van de lijn.
+
+</Hint>
+
+<Hint>
+
+De twee punten en de oorsprong vormen een rechthoekige driehoek, en het stuk van de lijn is de langste zijde ervan.
+
+</Hint>
+
+<Answer id="p6-a" label="$L^2 =$" expr="(x0 - y0/m0)^2 + (y0 - m0*x0)^2"
+  vars={{ x0: [1, 3], y0: [1, 3], m0: [-2, -0.5] }}
+  names={{ x0: "x_0", y0: "y_0", m0: "m_0" }}
+  mistakes={[
+    { expr: "(x0 + y0/m0)^2 + (y0 + m0*x0)^2", hint: "Controleer de tekens van de twee snijpunten met de assen (intercepts). Op de lijn is y = 0 waar x - x0 = -y0/m0, en x = 0 geeft y - y0 = -m0*x0." },
+    { expr: "sqrt((x0 - y0/m0)^2 + (y0 - m0*x0)^2)", hint: "Dat is de lengte L zelf. De vraag is naar haar kwadraat, waarmee je in de volgende onderdelen makkelijker werkt." },
+    { expr: "(x0 - y0*m0)^2 + (y0 - x0/m0)^2", hint: "De helling staat in beide snijpunten op de verkeerde plaats. Een daling van y0 tot aan de x-as vraagt een stap y0/m0 in x, en een stap x0 terug naar de y-as verandert y met m0*x0." },
+    { expr: "x0^2 + y0^2", hint: "Dat is het kwadraat van de afstand van de oorsprong tot het punt. Het stuk van de lijn loopt van de ene as naar de andere, en zijn lengte hangt af van de helling." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het stuk van de lijn in het eerste kwadrant eindigt op de twee assen. Bepaal de twee snijpunten met de assen en gebruik de stelling van Pythagoras.
+
+<Step title="De twee snijpunten met de assen">
+
+De lijn is $y - y_0 = m_0\,(x - x_0)$. Met $y = 0$ krijg je het punt op de $x$-as, en met $x = 0$ het punt op de $y$-as:
+
+<Formula label="Snijpunten van de lijn met de assen" tex="x = x_0 - \frac{y_0}{m_0} \quad (\text{op de } x\text{-as}), \qquad y = y_0 - m_0\,x_0 \quad (\text{op de } y\text{-as})" cite="mit" at="Part II, Problem 6(a) (our own solution)" />
+
+Met $m_0 < 0$ zijn ze allebei positief, dus beide uiteinden liggen op de randen van het eerste kwadrant.
+
+</Step>
+
+<Step title="Pythagoras">
+
+<Formula label="Kwadraat van de lengte van het stuk in het eerste kwadrant" tex="L^2 = \left(x_0 - \frac{y_0}{m_0}\right)^2 + \left(y_0 - m_0\,x_0\right)^2" cite="mit" at="Part II, Problem 6(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer met getallen">
+
+De lijn door $(1, 1)$ met helling $-1$ snijdt de assen in $(2, 0)$ en $(0, 2)$. De formule geeft $L^2 = 2^2 + 2^2 = 8$, het kwadraat van de afstand tussen die twee punten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Stel dat $y = f(x)$ een grafiek is op $0 \le x \le L$ met $f(0) = L$ en $f(L) = 0$, en dat het stuk in het eerste kwadrant van elke raaklijn aan de grafiek dezelfde lengte $L$ heeft. Bepaal de differentiaalvergelijking waaraan $f$ voldoet, in termen van $L$, $x$, $y$ en $y' = dy/dx$. De hints van MIT: hiervoor is alleen nadenken nodig, geen rekenwerk; houd $L^2$ aan en trek geen wortel; werk de haakjes niet uit en vereenvoudig niet. Typ de kant van je vergelijking die gelijk is aan $L^2$, met `yp` voor $y'$.
+
+<Hint>
+
+Een raaklijn is een lijn door een punt met een helling. Welk punt, en welke helling, horen bij de raaklijn in het punt van de grafiek boven $x$?
+
+</Hint>
+
+<Answer id="p6-b" label="$L^2 =$" expr="(x - y/yp)^2 + (y - x*yp)^2"
+  vars={{ x: [1, 3], y: [1, 3], yp: [-2, -0.5] }}
+  names={{ yp: "y'" }}
+  mistakes={[
+    { expr: "(x + y/yp)^2 + (y + x*yp)^2", hint: "De tekens van beide snijpunten met de assen kloppen niet. Neem je resultaat van onderdeel (a) en geef alleen de drie letters een andere naam." },
+    { expr: "sqrt((x - y/yp)^2 + (y - x*yp)^2)", hint: "Dat is L, niet haar kwadraat. MIT raadt de wortel af: die maakt het volgende onderdeel veel moeilijker." },
+    { expr: "(x - y*yp)^2 + (y - x/yp)^2", hint: "De helling staat in beide uitdrukkingen tussen haakjes op de verkeerde plaats. Vergelijk met onderdeel (a): y wordt gedeeld door de helling, en x wordt ermee vermenigvuldigd." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De raaklijn in het punt $(x, y)$ van de grafiek is de lijn van onderdeel (a) met $x_0 = x$, $y_0 = y = f(x)$ en $m_0 = y' = f'(x)$.
+
+<Step title="Geef de letters van onderdeel (a) een andere naam">
+
+De lengte van elk zo'n stuk is $L$, dus in elk punt van de grafiek geldt
+
+<Formula label="Differentiaalvergelijking van de kromme" tex="\left(x - \frac{y}{y'}\right)^2 + \left(y - x\,y'\right)^2 = L^2" cite="mit" at="Part II, Problem 6(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer: het is een differentiaalvergelijking">
+
+De vergelijking verbindt $x$, de onbekende functie $y$ en haar afgeleide $y'$, en $L$ is een vast getal. Ze is bedoeld voor $0 < x < L$. (In de twee uiteinden van de kromme die in onderdeel (d) gevonden wordt, zijn de raaklijnen de assen zelf, en is $y'$ daar oneindig of nul. Deze opmerking is van ons.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Differentieer de vergelijking van onderdeel (b) naar $x$. Vereenvoudig, en breng het resultaat in de vorm $(\text{iets})\,(x\,y' - y)\,y'' = 0$. De opmerking van MIT: het ziet er eerst afschuwelijk uit, maar het wordt een stuk eenvoudiger. Schrijf je resultaat, om het controleerbaar te maken, als
+
+<Formula label="De vorm waar je naartoe werkt" tex="2\,(x + G)\,(x\,y' - y)\,y'' = 0" cite="mit" at="Part II, Problem 6(c), p. 2 (the factor 2 and the name G are ours)" />
+
+en typ $G$ in het vak, met `yp` voor $y'$.
+
+<Hint>
+
+Differentieer eerst elk van de twee uitdrukkingen tussen haakjes apart. In elk ervan vallen de meeste termen weg.
+
+</Hint>
+
+<Hint>
+
+Beide uitdrukkingen tussen haakjes van onderdeel (b) bevatten de factor $x\,y' - y$: schrijf $x - y/y'$ als één breuk, en vergelijk $y - x\,y'$ met $x\,y' - y$.
+
+</Hint>
+
+<Answer id="p6-c" label="$G =$" expr="y/yp^3"
+  vars={{ y: [1, 3], yp: [-2, -0.5] }}
+  names={{ yp: "y'" }}
+  mistakes={[
+    { expr: "y/yp^2", hint: "Er is een macht van y' zoekgeraakt. De afgeleide van de eerste uitdrukking tussen haakjes heeft y'^2 in de noemer, en de uitdrukking zelf, geschreven als (x*y' - y)/y', brengt er nog een." },
+    { expr: "-y/yp^3", hint: "Controleer het teken. De tweede uitdrukking tussen haakjes, y - x*y', is min (x*y' - y), en haar afgeleide, -x*y'', heeft ook een minteken." },
+    { expr: "y*yp^3", hint: "De machten van y' horen in de noemer: ze komen van het delen door y' in de eerste uitdrukking tussen haakjes." },
+    { expr: "y/yp", hint: "Dat is de term van de eerste uitdrukking tussen haakjes vóór het differentiëren. De afgeleide ervan is y*y''/y'^2, en er komt nog een y' bij door de uitdrukking te schrijven als (x*y' - y)/y'." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Differentieer de twee kwadraten met de kettingregel. De afgeleiden van de uitdrukkingen tussen haakjes zijn kort, en beide producten hebben de factoren $x\,y' - y$ en $y''$ gemeen.
+
+<Step title="Differentieer de twee uitdrukkingen tussen haakjes">
+
+Met de quotiëntregel (quotient rule) voor $y/y'$ en de productregel (product rule) voor $x\,y'$:
+
+<Formula label="Afgeleiden van de twee uitdrukkingen tussen haakjes" tex="\frac{d}{dx}\left(x - \frac{y}{y'}\right) = 1 - \frac{y'\,y' - y\,y''}{y'^2} = \frac{y\,y''}{y'^2}, \qquad \frac{d}{dx}\left(y - x\,y'\right) = y' - y' - x\,y'' = -x\,y''" cite="mit" at="Part II, Problem 6(c) (our own solution)" />
+
+</Step>
+
+<Step title="Differentieer de vergelijking">
+
+Het rechterlid $L^2$ is een constante. Dus
+
+<Formula label="De gedifferentieerde vergelijking" tex="2\left(x - \frac{y}{y'}\right)\frac{y\,y''}{y'^2} - 2\left(y - x\,y'\right)x\,y'' = 0" cite="mit" at="Part II, Problem 6(c) (our own solution)" />
+
+</Step>
+
+<Step title="Haal de gemeenschappelijke factoren buiten haakjes">
+
+Gebruik $x - \dfrac{y}{y'} = \dfrac{x\,y' - y}{y'}$ en $y - x\,y' = -(x\,y' - y)$:
+
+<Formula label="De ontbonden vergelijking" tex="2\,\frac{(x\,y' - y)\,y\,y''}{y'^3} + 2\,(x\,y' - y)\,x\,y'' = 2\left(x + \frac{y}{y'^3}\right)(x\,y' - y)\,y'' = 0" cite="mit" at="Part II, Problem 6(c) (our own solution)" />
+
+Dus $G = y/y'^3$.
+
+</Step>
+
+<Step title="Controleer met een functie">
+
+Probeer $y = x^2$ bij $x = 1$, waar $y = 1$, $y' = 2$ en $y'' = 2$. Het linkerlid van onderdeel (b) is $\left(x - x/2\right)^2 + \left(x^2 - 2x^2\right)^2 = x^2/4 + x^4$, met afgeleide $x/2 + 4x^3 = 4.5$ bij $x = 1$. De ontbonden vorm geeft ook $2 \times \left(1 + \tfrac18\right) \times (2 - 1) \times 2 = 4.5$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Laat zien dat $x^{2/3} + y^{2/3} = L^{2/3}$ een oplossing is van de vergelijking van onderdeel (c). Zeg daarna wat de twee andere mogelijkheden geven: de krommen met $y'' = 0$ en de krommen met $x\,y' - y = 0$.
+
+<Hint>
+
+Een product is nul als een van de factoren nul is. Welke factor zou de hypocycloïde nul maken? Bepaal haar $y'$ door impliciet te differentiëren (implicit differentiation).
+
+</Hint>
+
+<Hint>
+
+Los voor de twee andere factoren $y'' = 0$ en $x\,y' = y$ op (de tweede door de variabelen te scheiden). Vul daarna elke familie van krommen weer in de vergelijking van onderdeel (b) in.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De vergelijking van onderdeel (c) is een product van drie factoren. Elke factor die je gelijk aan nul stelt, geeft een familie van krommen. De hypocycloïde maakt de eerste factor nul.
+
+<Step title="De helling van de hypocycloïde">
+
+Differentieer $x^{2/3} + y^{2/3} = L^{2/3}$ impliciet:
+
+<Formula label="Helling van de hypocycloïde" tex="\tfrac23\,x^{-1/3} + \tfrac23\,y^{-1/3}\,y' = 0 \quad\Longrightarrow\quad y' = -\left(\frac{y}{x}\right)^{1/3}, \qquad y'^3 = -\frac{y}{x}" cite="mit" at="Part II, Problem 6(d) (our own solution)" />
+
+</Step>
+
+<Step title="De eerste factor is nul">
+
+<Formula label="De eerste factor op de hypocycloïde" tex="x + \frac{y}{y'^3} = x + y \cdot \left(-\frac{x}{y}\right) = 0" cite="mit" at="Part II, Problem 6(d) (our own solution)" />
+
+De hypocycloïde is dus een oplossing van de vergelijking van onderdeel (c). Omdat onderdeel (c) door differentiëren is ontstaan, zegt dit alleen dat het linkerlid van onderdeel (b) langs de kromme een constante is. Dat die constante $L^2$ is, vraagt een aparte controle (deze controle is van ons). Met de helling die hierboven is gevonden, is $x - y/y' = x^{1/3}\left(x^{2/3} + y^{2/3}\right) = x^{1/3}L^{2/3}$ en $y - x\,y' = y^{1/3}L^{2/3}$, dus
+
+<Formula label="De hypocycloïde voldoet aan de vergelijking van onderdeel (b)" tex="\left(x - \frac{y}{y'}\right)^2 + \left(y - x\,y'\right)^2 = L^{4/3}\left(x^{2/3} + y^{2/3}\right) = L^{4/3} \cdot L^{2/3} = L^2" cite="mit" at="Part II, Problem 6(d) (our own solution)" />
+
+Ze gaat ook door $(0, L)$ en $(L, 0)$, zoals onderdeel (b) vroeg. Dit is de kromme van Problem Set 3, vergroot met de factor $L$.
+
+</Step>
+
+<Step title="De krommen met $y'' = 0$">
+
+Dit zijn de rechte lijnen $y = m\,x + b$. Een rechte lijn is in elk punt haar eigen raaklijn, dus het stuk dat de assen eruit snijden, is voor al haar punten hetzelfde. Een lijn voldoet dus aan de vergelijking van onderdeel (b) precies dan als haar eigen stuk in het eerste kwadrant lengte $L$ heeft. Die lijnen zijn de raaklijnen aan de hypocycloïde (denk aan een ladder met lengte $L$ die langs een muur naar beneden schuift: elke stand van de ladder is er een van). Ze zijn oplossingen van de differentiaalvergelijking, maar geen ervan is de kromme die we zoeken: een rechte lijn kan niet door zowel $(0, L)$ als $(L, 0)$ gaan en tussen de assen lengte $L$ hebben, want die twee punten liggen $\sqrt2\,L$ uit elkaar.
+
+</Step>
+
+<Step title="De krommen met $x\,y' - y = 0$">
+
+Het scheiden van de variabelen, $dy/y = dx/x$, geeft $y = C\,x$: de rechte lijnen door de oorsprong. Voor die lijnen zijn beide uitdrukkingen tussen haakjes van onderdeel (b) nul, $x - y/y' = x - x = 0$ en $y - x\,y' = 0$, dus het linkerlid is $0$ en niet $L^2$. Beide snijpunten met de assen van zo'n lijn zijn de oorsprong zelf, dus de formule van onderdeel (a) meet een stuk met lengte nul. Deze lijnen zijn oplossingen van de gedifferentieerde vergelijking van onderdeel (c), maar niet van de vergelijking van onderdeel (b), tenzij $L = 0$. Het zijn geen oplossingen van het probleem.
+
+</Step>
+
+<Step title="Controleer met getallen">
+
+Neem $L = 1$ en het punt van de hypocycloïde met $x = \tfrac18$. Dan is $y^{2/3} = 1 - \tfrac14 = \tfrac34$, dus $y = 0.6495$, en de helling is $y' = -(y/x)^{1/3} = -1.732$. De raaklijn snijdt de assen bij $x = 0.5$ en $y = 0.8660$, en $0.5^2 + 0.8660^2 = 1$: een stuk met lengte $1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel I van Problem Set 4 van MIT (20 punten bij MIT, hier zonder score) is een lijst korte oefeningen uit sectie E van de Supplementary Notes van het vak. David Jerison, die ze schreef, schreef ook de uitwerkingen, in sectie S. Beide staan op MIT OpenCourseWare onder dezelfde licentie als de rest van het vak, dus ze zijn hier niet herschreven: open [de oefeningen (sectie E)](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/e_exrcs_scsn_1_7/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT (sectie S)](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/s_solutns_exrcis/).
+
+Een oefeningnummer zoals 3F-4 betekent sectie 3, groep F, oefening 4; de letters erachter zijn de onderdelen ervan. MIT gaf deze op, college voor college:
+
+| Voor | Oefeningen in sectie E |
+|---|---|
+| College 14: [de middelwaardestelling en ongelijkheden](/courses/18-01/mean-value-theorem) | 2G-1b, 2G-2b, 2G-5, 2G-6 |
+| College 15: [differentialen en primitieven](/courses/18-01/antiderivatives) | 3A-1d, e, 3A-2a, c, e, g, i, k, 3A-3a, c, e, g |
+| College 16: [differentiaalvergelijkingen en het scheiden van variabelen](/courses/18-01/separation-of-variables) | 3F-1c, d, 3F-2a, e, 3F-4b, c, d, 3F-8b |
+| College 18: [bepaalde integralen en sommen van Riemann](/courses/18-01/definite-integrals) | 3B-2a, b, 3B-3b, 3B-4a, 3B-5; 4J-1 (stel de integraal op, bereken hem niet) |
+
+College 17 was een tentamen. De lijst van MIT noemt ook college 19, over de eerste hoofdstelling, maar geeft de oefeningen daarvan met Problem Set 5.

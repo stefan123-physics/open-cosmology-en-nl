@@ -1,0 +1,811 @@
+---
+translatedFrom: "67c01d021d80"
+status: reviewed
+title: "Opgavenset 5: de hoofdstellingen, een integraal van Fresnel en een volume uit plakken"
+summary: De opgaven van deel II van Problem Set 5 van MIT. Je telt een zomer met stijgende temperaturen op met de eerste hoofdstelling, en nog een keer, op de omslachtige manier, met een som van Riemann. Je bestudeert een functie die alleen als integraal bestaat, de integraal van Fresnel van de cosinus van t kwadraat, met de tweede hoofdstelling en variabelentransformaties. En je bepaalt een volume uit de oppervlakten van zijn horizontale plakken.
+---
+
+Deze set oefent de lessen over [de eerste hoofdstelling (first fundamental theorem)](/courses/18-01/fundamental-theorem-1), [de tweede hoofdstelling (second fundamental theorem)](/courses/18-01/fundamental-theorem-2), [oppervlakten tussen krommen (areas between curves)](/courses/18-01/logarithm-and-areas) en [volumes](/courses/18-01/volumes). De eerste opgave gebruikt ook [het scheiden van variabelen (separation of variables)](/courses/18-01/separation-of-variables) en [sommen van Riemann (Riemann sums)](/courses/18-01/definite-integrals).
+
+Problem Set 5 van MIT heeft een deel I en een deel II. De opgaven hieronder zijn deel II, in onze eigen woorden. MIT publiceert geen uitwerkingen bij deel II, dus de hints en de uitwerkingen hier zijn van onszelf. Drie dingen zijn weggelaten: Opgave 0 (een notitie over met wie je hebt samengewerkt, 3 punten), Opgave 3(a) (een oefening uit het leerboek van het vak, 2 punten, die we niet mogen overnemen), en deel I, dat aan het eind van deze pagina wordt beschreven. Er blijven 25 punten over die meetellen voor de score. Onderdeel (c) van Opgave 1 was bij MIT een bonusopgave (extra credit) van 5 punten; hier staat het als een eigen, optionele opgave. Opgave 2 is lang, dus ze is hier in twee blokken gesplitst: de onderdelen (a) tot en met (d), en onderdeel (e).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `65*exp(t/100)` of `z^2/2 - z^4/8`, en accepteert elke juiste schrijfwijze van het antwoord. De vakken kennen `exp`, `sqrt`, `sin`, `cos` en `pi`. Een getalvak neemt een decimaal getal aan. Waar een getalvak een bepaalde nauwkeurigheid nodig heeft, zegt de opgave dat; de andere getalvakken accepteren elke waarde die hoogstens 1% van de onze afwijkt. Geef 3 significante cijfers (significant figures) en houd er 4 aan in tussenstappen, tenzij een vak om meer cijfers vraagt; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. MIT geeft punten per opgave en per onderdeel; waar wij een onderdeel verder opsplitsen of een eigen controle toevoegen, zeggen we dat. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Een aantal onderdelen vraagt naast een uitkomst ook om een schets of een redenering. Vergelijk je schets zelf met de uitwerking. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 1
+
+<Exercise id="p1" title="Een warmer wordende zomer en koelgraaddagen" points={6} mit="Problem Set 5, Part II, Problem 1(a) and (b)">
+
+Aan het begin van dag 0, ergens in een voorbije zomer, is de temperatuur in Boston 65 graden Fahrenheit. In de volgende 50 dagen stijgt de temperatuur $y(t)$ volgens de regel
+
+<Formula label="De regel voor de temperatuur" tex="y'(t) = \frac{y(t)}{100}, \qquad y(0) = 65" cite="mit" at="Part II, Problem 1(a), p. 1" />
+
+met de tijd $t$ in dagen. Dag 0 loopt van $t = 0$ tot $t = 1$, dag 1 van $t = 1$ tot $t = 2$, enzovoort.
+
+De set van MIT herinnert je eraan wat het gemiddelde (average) van een functie over een interval is (het vak behandelt dat in een later college):
+
+<Formula label="Continu gemiddelde" tex="\text{gemiddelde van } f \text{ op } a \le x \le b \;=\; \frac{1}{b-a}\int_a^b f(x)\,dx" cite="mit" at="Part II, footnote 2, p. 1" />
+
+Voor één dag is $b - a = 1$, dus de gemiddelde temperatuur van een dag is gewoon de integraal van $y$ over die dag.
+
+<Part label="a" points={3}>
+
+Bepaal de formule voor $y(t)$. Teken de grafiek van de temperatuur voor $3 \le t \le 5$, dat wil zeggen voor de dagen 3 en 4. Geef elk van de twee dagen aan en arceer de twee gebieden waarvan de oppervlakten de gemiddelde temperaturen van die dagen zijn.
+
+Het tweede vak is onze eigen controle van je arcering: bereken de gemiddelde temperatuur van dag 3, in graden Fahrenheit, op twee decimalen.
+
+<Hint>
+
+De regel zegt dat de veranderingssnelheid (rate of change) van $y$ evenredig (proportional) is met $y$ zelf. Scheid de variabelen: breng alles met $y$ naar de ene kant en alles met $t$ naar de andere.
+
+</Hint>
+
+<Hint>
+
+Na het integreren heb je $\ln y$ uitgedrukt in $t$, met een constante. De beginwaarde $y(0) = 65$ legt de constante vast.
+
+</Hint>
+
+<Hint>
+
+Voor de arcering: een integraal van $y$ is de oppervlakte tussen de grafiek en de $t$-as. Welke waarden van $t$ horen bij dag 3?
+
+</Hint>
+
+<Answer id="p1-a" label="$y(t) =$" expr="65*exp(t/100)"
+  vars={{ t: [1, 50] }}
+  mistakes={[
+    { expr: "65*exp(t)", hint: "Deze functie voldoet aan y′ = y: ze groeit 100 keer te snel. De regel heeft een factor 1/100, en die moet in de exponent terechtkomen." },
+    { expr: "exp(t/100)", hint: "Deze voldoet aan de regel y′ = y/100, maar begint bij 1 en niet bij 65. Gebruik de beginwaarde om de constante vast te leggen." },
+    { expr: "65 + t/100", hint: "Deze functie heeft de constante helling 1/100. De regel vraagt om de helling y/100, die groeit naarmate y groeit." },
+    { expr: "65*(1 + t/100)", hint: "Dit is een rechte lijn met de constante helling 0,65. Dat klopt alleen bij t = 0: de helling moet op elk moment y/100 zijn, dus ze groeit met y." }
+  ]} />
+
+<Answer id="p1-a2" label="Gemiddelde temperatuur van dag 3:" value="67.32" unit="°F" tolerance="0.05" calc="p1-day3-average" />
+
+<Solution>
+
+**Het idee.** De regel is een differentiaalvergelijking (differential equation) waarin de variabelen te scheiden zijn. Haar oplossing is een exponentiële functie (exponential), en het gemiddelde over een dag is de oppervlakte onder de grafiek voor die dag.
+
+<Step title="Los de differentiaalvergelijking op">
+
+Schrijf de regel als $dy/dt = y/100$ en scheid de variabelen, zoals in de les over het scheiden van variabelen:
+
+<Formula label="Separabele vergelijking" tex="\frac{dy}{dx} = f(x)\,g(y) \;\Rightarrow\; \frac{dy}{g(y)} = f(x)\,dx" cite="reading7" at="p. 2" />
+
+Hier is de variabele $t$, en $dy/y = dt/100$. Beide kanten integreren geeft $\ln y = t/100 + c$, dus $y = A\,e^{t/100}$ met $A = e^c$. Bij $t = 0$ moet dit 65 zijn, dus $A = 65$:
+
+<Formula label="De temperatuur" tex="y(t) = 65\,e^{t/100}" cite="mit" at="Part II, Problem 1(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De grafiek voor de dagen 3 en 4">
+
+Op $3 \le t \le 5$ stijgt de grafiek rustig van $y(3) = 67.0$ via $y(4) = 67.7$ naar $y(5) = 68.3$ graden. Ze buigt naar boven, maar zo weinig dat ze eruitziet als een rechte lijn.
+
+Dag 3 is het interval $3 \le t \le 4$ en dag 4 is $4 \le t \le 5$. Trek verticale lijnen bij $t = 3$, $t = 4$ en $t = 5$. Het gebied voor dag 3 ligt tussen de lijnen bij 3 en 4, onder de grafiek en boven de $t$-as. Het gebied voor dag 4 ligt ernaast, tussen de lijnen bij 4 en 5. Elk gebied is één dag breed, dus zijn oppervlakte is de gemiddelde temperatuur van zijn dag. De gebieden lopen helemaal door tot de as bij $y = 0$, niet alleen tot 65 graden.
+
+<Plot variable="t" domain={[3, 5]} range={[0, 80]} xLabel="t (dagen)" yLabel="y (°F)"
+  curves={[
+    { expr: "65*exp(t/100)", label: "y" }
+  ]}
+  caption="De temperatuur op de dagen 3 en 4, berekend uit de formule. De oppervlakte onder de kromme van $t = 3$ tot $t = 4$, tot aan de $t$-as, is de gemiddelde temperatuur van dag 3. De oppervlakte van $t = 4$ tot $t = 5$ is het gemiddelde van dag 4." />
+
+</Step>
+
+<Step title="Het gemiddelde van dag 3">
+
+Een primitieve (antiderivative) van $65\,e^{t/100}$ is $6500\,e^{t/100}$. Volgens de eerste hoofdstelling:
+
+<Formula label="Eerste hoofdstelling van de integraalrekening (hoofdstelling 1)" tex="F'(x) = f(x) \;\Rightarrow\; \int_a^b f(x)\,dx = F(b) - F(a)" cite="reading1" at="p. 1" />
+
+<Formula label="Gemiddelde temperatuur van dag 3" tex="\int_3^4 65\,e^{t/100}\,dt = 6500\left(e^{0.04} - e^{0.03}\right) = 67.32" cite="mit" at="Part II, Problem 1(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Differentieer: $y' = 65\cdot\tfrac{1}{100}e^{t/100} = y/100$, en $y(0) = 65$. Het gemiddelde 67,32 ligt tussen de temperaturen aan het begin en aan het eind van dag 3, 67,0 en 67,7, en dicht bij het midden, zoals het hoort bij een grafiek die bijna recht is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Het aantal **koelgraaddagen** (cooling degree days) vind je zo: neem voor elke dag de gemiddelde temperatuur van die dag min 65 graden, en tel deze verschillen voor alle dagen op. De set van MIT merkt op dat het getal wordt gebruikt om te schatten hoeveel elektriciteit airconditioning nodig zal hebben.
+
+Teken een tweede grafiek van $y$, nu voor alle 50 dagen, en arceer het gebied waarvan de oppervlakte het totale aantal graaddagen is. Schrijf dit totaal als een bepaalde integraal (definite integral) min $65 \cdot 50$, en bereken de integraal met de hoofdstelling. (MIT voegt eraan toe dat je de hele grootheid ook als één integraal kunt schrijven, de oppervlakte tussen twee krommen.)
+
+Typ de waarde van de bepaalde integraal en het aantal graaddagen, elk afgerond op een geheel getal of nauwkeuriger.
+
+<Hint>
+
+Dag nummer $i$ draagt de integraal van $y$ van $i$ tot $i + 1$ bij, min 65. Waartoe tellen de 50 integralen samen op?
+
+</Hint>
+
+<Hint>
+
+In de grafiek is 65 maal 50 de oppervlakte van een rechthoek. Waar ligt die onder de kromme?
+
+</Hint>
+
+<Answer id="p1-b1" label="$\int_0^{50} y\,dt =$ (4 significante cijfers)" value="4216.69" tolerance="0.6" calc="p1-integral" />
+
+<Answer id="p1-b2" label="Graaddagen:" value="966.69" tolerance="0.6" calc="p1-degree-days" />
+
+<Solution>
+
+**Het idee.** Integralen over aangrenzende intervallen tellen op tot één integraal over het hele interval. De 50 daggemiddelden samen zijn de oppervlakte onder de hele kromme.
+
+<Step title="Van een som over dagen naar één integraal">
+
+Dag $i$ heeft de gemiddelde temperatuur $\int_i^{i+1} y\,dt$. De 50 verschillen optellen geeft:
+
+<Formula label="Koelgraaddagen" tex="\sum_{i=0}^{49}\left(\int_i^{i+1} y(t)\,dt - 65\right) = \int_0^{50} 65\,e^{t/100}\,dt - 65\cdot 50" cite="mit" at="Part II, Problem 1(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De grafiek">
+
+In de 50 dagen stijgt de kromme van 65 naar $65\,e^{0.5} = 107.2$ graden. De rechthoek met hoogte 65 en breedte 50 ligt eronder. De graaddagen zijn de oppervlakte van wat overblijft: het gebied tussen de horizontale lijn $y = 65$ en de kromme, van $t = 0$ tot $t = 50$. Het ziet eruit als een driehoek met een licht doorhangende bovenzijde.
+
+<Plot variable="t" domain={[0, 50]} range={[0, 115]} xLabel="t (dagen)" yLabel="y (°F)"
+  curves={[
+    { expr: "65*exp(t/100)", label: "y" },
+    { expr: "65", label: "65", dash: true }
+  ]}
+  caption="De temperatuur over de 50 dagen (doorgetrokken) en het niveau van 65 graden (gestreept), berekend uit de formule. De oppervlakte tussen de twee is het aantal koelgraaddagen." />
+
+</Step>
+
+<Step title="Bereken de integraal">
+
+Met de primitieve $6500\,e^{t/100}$ en de eerste hoofdstelling:
+
+<Formula label="De integraal over 50 dagen" tex="\int_0^{50} 65\,e^{t/100}\,dt = \Big[6500\,e^{t/100}\Big]_0^{50} = 6500\left(e^{1/2} - 1\right) = 4216.69" cite="mit" at="Part II, Problem 1(b), p. 2 (our own solution)" />
+
+De rechthoek heeft de oppervlakte $65 \cdot 50 = 3250$. Het aantal koelgraaddagen is dus $4216.69 - 3250 = 966.69$.
+
+</Step>
+
+<Step title="Hetzelfde als een oppervlakte tussen krommen">
+
+De les over oppervlakten geeft de oppervlakte tussen een bovenste kromme $f$ en een onderste kromme $g$:
+
+<Formula label="Oppervlakte tussen twee krommen" tex="A = \int_a^b \big(f(x) - g(x)\big)\,dx" cite="reading3" at="p. 3" />
+
+Met de temperatuurkromme bovenaan en de lijn bij 65 eronder zijn de graaddagen $\int_0^{50}\left(65\,e^{t/100} - 65\right)dt$, en dat is hetzelfde getal.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Als de bovenzijde recht was, zou het gebied een driehoek zijn met basis 50 en hoogte $107.2 - 65 = 42.2$, met oppervlakte $\tfrac12\cdot 50\cdot 42.2 = 1055$. De kromme hangt onder die rechte zijde door, dus de echte oppervlakte moet wat kleiner zijn: 967 past daarbij. De eenheid is graden Fahrenheit maal dagen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 1(c) (optioneel)
+
+<Exercise id="p1c" title="Dezelfde integraal uit een som van Riemann" points={5} mit="Problem Set 5, Part II, Problem 1(c)" optional>
+
+Bereken de integraal van onderdeel (b), $\int_0^{50} 65\,e^{t/100}\,dt$, rechtstreeks: als de limiet van ondersommen van Riemann (lower Riemann sums), zonder de hoofdstelling.
+
+MIT vraagt je de werkwijze te volgen van Opgave 5 van zijn Problem Set 4, die $\int_0^1 e^x\,dx$ op deze manier bepaalt. De werkwijze is: verdeel het interval in $n$ gelijke stukken; bouw op elk stuk een rechthoek waarvan de hoogte de kleinste waarde van de functie op dat stuk is; tel de oppervlakten van de rechthoeken op, wat een meetkundige reeks (geometric series) geeft, en schrijf die som in gesloten vorm (closed form); laat dan $n$ onbegrensd groeien, en gebruik de lineaire benadering (linear approximation) van de exponentiële functie voor de ene limiet die nodig is. Hier zijn de schaalfactoren anders dan in Problem Set 4.
+
+Typ de ondersom $L_n$ voor $n$ stukken in gesloten vorm (zonder een lange som of puntjes). Bepaal daarna haar limiet en vergelijk met onderdeel (b).
+
+<Hint>
+
+De stukken hebben de breedte $50/n$. De functie stijgt, dus haar kleinste waarde op elk stuk ligt in het linkereindpunt. Schrijf de linkereindpunten op en de hoogten daar.
+
+</Hint>
+
+<Hint>
+
+Elke hoogte is de vorige maal hetzelfde getal $r$. Een meetkundige reeks heeft de som $1 + r + r^2 + \cdots + r^{n-1} = \dfrac{r^n - 1}{r - 1}$.
+
+</Hint>
+
+<Hint>
+
+Voor de limiet moet je weten wat $n\left(e^{1/(2n)} - 1\right)$ doet als $n$ groot is. De exponent $1/(2n)$ is dan klein: gebruik $e^x \approx 1 + x$.
+
+</Hint>
+
+<Answer id="p1c-sum" label="$L_n =$" expr="3250*(exp(1/2) - 1)/(n*(exp(1/(2*n)) - 1))"
+  vars={{ n: [4, 40] }}
+  mistakes={[
+    { expr: "3250*exp(1/(2*n))*(exp(1/2) - 1)/(n*(exp(1/(2*n)) - 1))", hint: "Dat is de bovensom (upper sum): die neemt de temperatuur in het rechtereindpunt van elk stuk. De functie stijgt, dus haar kleinste waarde op een stuk ligt in het linkereindpunt." },
+    { expr: "65*(exp(1/2) - 1)/(exp(1/(2*n)) - 1)", hint: "Je hebt de hoogten opgeteld. Elke rechthoek heeft ook een breedte, 50/n." },
+    { expr: "6500*(exp(1/2) - 1)", hint: "Dat is de limiet, de waarde van de integraal. Dit vak vraagt om de som vóór de limiet, die nog van n afhangt." },
+    { expr: "3250*(exp(1/2) - 1)/(n*(exp(1/n) - 1))", hint: "Controleer de reden (ratio) van de reeks. Van het ene stuk naar het volgende groeit t met 50/n, dus t/100 groeit met 1/(2n), niet met 1/n." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bij een exponentiële functie vormen de hoogten van de rechthoeken een meetkundige reeks, en die kun je exact optellen.
+
+<Step title="De rechthoeken">
+
+Een som van Riemann, in de woorden van de les over bepaalde integralen:
+
+<Formula label="Som van Riemann en bepaalde integraal" tex="\lim_{n\to\infty}\sum_{i=1}^{n} f(c_i)\,\Delta x = \int_a^b f(x)\,dx" cite="reading5" at="p. 4" />
+
+Hier hebben de stukken de breedte $\Delta t = 50/n$, en de linkereindpunten zijn $t_i = 50\,i/n$ voor $i = 0, 1, \ldots, n-1$. Omdat $y$ stijgt, ligt haar kleinste waarde op een stuk in het linkereindpunt: $y(t_i) = 65\,e^{i/(2n)}$. De ondersom is
+
+<Formula label="De ondersom" tex="L_n = \frac{50}{n}\cdot 65\left(1 + r + r^2 + \cdots + r^{n-1}\right), \qquad r = e^{1/(2n)}" cite="mit" at="Part II, Problem 1(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Tel de meetkundige reeks op">
+
+De som tussen haakjes is $(r^n - 1)/(r - 1)$, en $r^n = e^{1/2}$. Dus
+
+<Formula label="De ondersom in gesloten vorm" tex="L_n = \frac{3250}{n}\cdot\frac{e^{1/2} - 1}{e^{1/(2n)} - 1}" cite="mit" at="Part II, Problem 1(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De limiet">
+
+Alleen het product $n\left(e^{1/(2n)} - 1\right)$ hangt van $n$ af. De [les over benaderingen](/courses/18-01/linear-and-quadratic-approximations) geeft
+
+<Formula label="Lineaire benadering van de exponentiële functie" tex="e^x \approx 1 + x \quad (x \approx 0)" cite="reading6" at="p. 2" />
+
+Met $x = 1/(2n)$, dat naar 0 gaat als $n$ groeit, is $e^{1/(2n)} - 1 \approx 1/(2n)$, dus $n\left(e^{1/(2n)} - 1\right)$ gaat naar $\tfrac12$. (Deze limiet is de afgeleide van $e^{x/2}$ in $x = 0$, geschreven met $\Delta x = 1/n$.) Dan
+
+<Formula label="De limiet van de ondersommen" tex="\lim_{n\to\infty} L_n = \frac{3250\left(e^{1/2} - 1\right)}{1/2} = 6500\left(e^{1/2} - 1\right)" cite="mit" at="Part II, Problem 1(c), p. 2 (our own solution)" />
+
+Dit is de waarde die onderdeel (b) in één regel vond. Zoals de set van MIT opmerkt, laat de lange berekening zien hoeveel werk de hoofdstelling bespaart.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een paar getallen van onszelf: de ondersom is 4112,1 voor $n = 10$, 4206,2 voor $n = 100$ en 4215,6 voor $n = 1000$. Ze stijgen naar 4216,69 en blijven eronder, zoals het bij ondersommen hoort. Voor $n = 50$, één rechthoek per dag, is de som 4195,6: dat krijg je als je van elke dag de temperatuur aan het begin van de dag neemt.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 2, onderdelen (a) tot en met (d)
+
+<Exercise id="p2" title="Een functie die alleen als integraal bekend is" points={10} mit="Problem Set 5, Part II, Problem 2(a) to (d)">
+
+Bekijk de functie
+
+<Formula label="De integraal van Fresnel met de cosinus" tex="f(x) = \int_0^x \cos(t^2)\,dt" cite="mit" at="Part II, Problem 2, p. 2" />
+
+Ze kan niet worden geschreven met de standaardfuncties (machten, wortels, exponentiële functies, logaritmen, sinussen en cosinussen). Ze heet een **integraal van Fresnel** (Fresnel integral); er is een bijpassende met de sinus. De collegeaantekeningen noemen haar $C(x)$ en zeggen dat ze in de optica voorkomt.
+
+<Part label="a" points={2}>
+
+Maak een ruwe schets van de grafiek van $\cos(t^2)$ die haar eerste positieve nulpunt (zero) en haar eerste negatieve nulpunt laat zien. Hoe ziet de kromme eruit bij $t = 0$? Is de functie even of oneven (odd)?
+
+<Hint>
+
+De cosinus is nul als zijn argument gelijk is aan $\pi/2$ plus een geheel aantal keer $\pi$. Hier is het argument $t^2$.
+
+</Hint>
+
+<Hint>
+
+Denk voor de vorm bij $t = 0$ aan $\cos u \approx 1 - \tfrac12 u^2$ met $u = t^2$.
+
+</Hint>
+
+<Answer id="p2-a1" label="Eerste positieve nulpunt: $t =$" value="1.2533" tolerance="1%" calc="p2-first-zero" />
+
+<Answer id="p2-a2" label="De functie $\cos(t^2)$ is" choices={["even", "oneven", "even noch oneven"]} answer={0} />
+
+<Solution>
+
+<Step title="Nulpunten">
+
+Voor het eerst geldt $\cos(t^2) = 0$ als $t^2 = \pi/2$:
+
+<Formula label="Eerste nulpunten van de integrand" tex="t = \pm\sqrt{\pi/2} \approx \pm 1.2533" cite="mit" at="Part II, Problem 2(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Vorm bij $t = 0$ en symmetrie">
+
+Bij $t = 0$ is de waarde $\cos 0 = 1$, de grootste waarde die een cosinus kan hebben: een maximum, met een horizontale raaklijn (horizontal tangent). De kromme is daar heel vlak. Met de kwadratische benadering (quadratic approximation) van de cosinus uit de [les over benaderingen](/courses/18-01/linear-and-quadratic-approximations),
+
+<Formula label="Kwadratische benadering van de cosinus" tex="\cos x \approx 1 - \frac{x^2}{2} \quad (x \approx 0)" cite="reading6" at="p. 5" />
+
+gebruikt met $t^2$ in plaats van $x$, ligt de functie dicht bij $1 - \tfrac12 t^4$: vlakker dan een parabool (parabola).
+
+Als je $t$ vervangt door $-t$, verandert $t^2$ niet, dus $\cos\big((-t)^2\big) = \cos(t^2)$: de functie is even.
+
+</Step>
+
+<Step title="De schets">
+
+De kromme begint vlak op hoogte 1, gaat door nul bij $t = 1.2533$, bereikt $-1$ waar $t^2 = \pi$, en schommelt daarna steeds sneller tussen $-1$ en 1, omdat $t^2$ steeds sneller groeit. De linkerhelft is het spiegelbeeld van de rechterhelft.
+
+<Plot variable="t" domain={[-3, 3]} range={[-1.3, 1.3]} xLabel="t" yLabel="cos(t²)"
+  curves={[
+    { expr: "cos(t^2)" }
+  ]}
+  points={[{ x: 1.2533, y: 0, label: "1,2533" }, { x: -1.2533, y: 0, label: "−1,2533" }]}
+  caption="De grafiek van $\cos(t^2)$, berekend uit de formule: vlak op hoogte 1 bij $t = 0$, eerste nulpunten bij $t = \pm 1.2533$, en verder naar buiten steeds snellere schommelingen." />
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Noem de stationaire punten (critical points) van $f$ op de hele lijn $-\infty < x < \infty$. Welke daarvan zijn lokale maxima (local maxima) en welke lokale minima?
+
+Typ als onze eigen controle het op één na kleinste positieve stationaire punt, en kies de beschrijving die past.
+
+<Hint>
+
+Je kunt $f$ niet als formule schrijven, maar haar afgeleide (derivative) wel. Wat zegt de tweede hoofdstelling over de afgeleide van een integraal naar zijn bovengrens (upper limit)?
+
+</Hint>
+
+<Hint>
+
+Om een maximum van een minimum te onderscheiden, volg je het teken van $f'$ van links naar rechts door elk stationair punt. Let op aan de negatieve kant: daar passeer je de stationaire punten in de omgekeerde volgorde.
+
+</Hint>
+
+<Answer id="p2-b1" label="Tweede positieve stationaire punt: $x =$" value="2.1708" tolerance="1%" calc="p2-second-critical" />
+
+<Answer id="p2-b2" label="De stationaire punten:" choices={["Voor x > 0 wisselen ze elkaar af, te beginnen met een maximum in het kleinste; bij elk maximum in x hoort een minimum in −x", "Voor x > 0 wisselen ze elkaar af, te beginnen met een maximum in het kleinste; bij elk maximum in x hoort een maximum in −x", "Elk stationair punt met x > 0 is een maximum, en elk met x < 0 is een minimum", "Voor x > 0 wisselen ze elkaar af, te beginnen met een minimum in het kleinste; bij elk minimum in x hoort een maximum in −x"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De tweede hoofdstelling geeft meteen $f'$, en het teken van $f'$ zegt waar $f$ stijgt en daalt.
+
+<Step title="De afgeleide">
+
+De collegeaantekeningen geven haar voor precies deze functie, die ze $C$ noemen:
+
+<Formula label="Afgeleide van de integraal van Fresnel" tex="C'(x) = \cos(x^2)" cite="reading2" at="p. 4 (the second fundamental theorem itself is on p. 1)" />
+
+Dus $f'(x) = \cos(x^2)$.
+
+</Step>
+
+<Step title="De stationaire punten">
+
+$f'(x) = 0$ als $x^2 = \pi/2 + k\pi$ voor $k = 0, 1, 2, \ldots$:
+
+<Formula label="Stationaire punten van de integraal van Fresnel" tex="x = \pm\sqrt{\left(k + \tfrac12\right)\pi}, \qquad k = 0, 1, 2, \ldots" cite="mit" at="Part II, Problem 2(b), p. 2 (our own solution)" />
+
+De eerste zijn $\pm 1.2533$ ($k = 0$) en $\pm 2.1708$ ($k = 1$). Er zijn er oneindig veel, en ze liggen steeds dichter bij elkaar.
+
+</Step>
+
+<Step title="Maxima en minima">
+
+Voor $x > 0$: $f' = \cos(x^2)$ is positief van 0 tot het eerste stationaire punt, dus $f$ stijgt; daarna negatief tot het tweede, dus $f$ daalt; daarna weer positief. Dus $f$ heeft een lokaal maximum in de stationaire punten met $k = 0, 2, 4, \ldots$ en een lokaal minimum in die met $k = 1, 3, 5, \ldots$
+
+Voor $x < 0$: $f'$ is even, dus ze heeft in $-x$ dezelfde tekens als in $x$. Maar van links naar rechts kom je de tekenwisselingen nu in de omgekeerde volgorde tegen. In $x = -\sqrt{\pi/2}$ gaat de afgeleide van negatief naar positief: een lokaal minimum. In het algemeen is er een lokaal minimum in $-\sqrt{(k + \frac12)\pi}$ voor even $k$ en een lokaal maximum voor oneven $k$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De integrand is even, dus $f$ is oneven: $f(-x) = \int_0^{-x}\cos(t^2)\,dt = -\int_0^{x}\cos(s^2)\,ds = -f(x)$, met de variabelentransformatie (change of variable) $t = -s$. De grafiek van een oneven functie verandert niet bij een halve draai om de oorsprong, en een halve draai brengt elke heuveltop naar een dalbodem. Dat klopt met het resultaat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Schets de grafiek van $f$ op het interval $-2 \le x \le 2$ en geef haar stationaire punten en haar buigpunten (inflection points) aan. De tekening moet de juiste vorm hebben; de hoogten van de aangegeven punten hoef je alleen te schatten.
+
+De twee vakken zijn onze eigen controle. Typ de $x$-coördinaat van het buigpunt met $x > 0$ in dit interval. Typ daarna je schatting van de waarde van $f$ in haar maximum in het interval: het vak accepteert elke waarde die hoogstens 10% afwijkt van de waarde die een computer vindt.
+
+<Hint>
+
+Buigpunten liggen waar $f''$ nul is en van teken wisselt. Differentieer $f'(x) = \cos(x^2)$ nog een keer.
+
+</Hint>
+
+<Hint>
+
+Voor de hoogten: $f(x)$ is de oppervlakte onder de grafiek van $\cos(t^2)$ van 0 tot $x$. Kijk naar je schets van onderdeel (a). Hoe verhoudt de oppervlakte tot het eerste nulpunt zich tot een rechthoek met hoogte 1?
+
+</Hint>
+
+<Hint>
+
+Nuttige gegevens voor de schets: de waarde $f(0)$, de helling (slope) $f'(0)$, en de symmetrie van $f$.
+
+</Hint>
+
+<Answer id="p2-c1" label="Buigpunt: $x =$" value="1.7725" tolerance="1%" calc="p2-inflection" />
+
+<Answer id="p2-c2" label="Schatting van de maximale waarde:" value="0.977" tolerance="10%" calc="p2-maximum-value" />
+
+<Solution>
+
+**Het idee.** Schets $f$ uit haar afgeleiden, zoals in de [les over het schetsen van grafieken](/courses/18-01/curve-sketching): $f'$ geeft stijgen en dalen, $f''$ geeft de buigrichting. Oppervlakten onder de grafiek van onderdeel (a) geven de hoogten.
+
+<Step title="Stationaire punten in het interval">
+
+Van de stationaire punten van onderdeel (b) liggen alleen $x = \pm\sqrt{\pi/2} = \pm 1.2533$ tussen $-2$ en 2 (de volgende liggen bij $\pm 2.1708$). Er is een maximum in $1.2533$ en een minimum in $-1.2533$.
+
+</Step>
+
+<Step title="Buigpunten">
+
+Volgens de kettingregel (chain rule) is
+
+<Formula label="Tweede afgeleide van de integraal van Fresnel" tex="f''(x) = -2x\,\sin(x^2)" cite="mit" at="Part II, Problem 2(c), p. 2 (our own solution)" />
+
+Dit is nul in $x = 0$ en waar $x^2 = \pi$, dat wil zeggen in $x = \pm\sqrt\pi = \pm 1.7725$ (de volgende nulpunten, bij $\pm\sqrt{2\pi}$, liggen buiten het interval). Voor $0 < x < \sqrt\pi$ is de sinus positief, dus $f'' < 0$: concaaf (concave down). Voor $\sqrt\pi < x < 2$ is de sinus negatief, dus $f'' > 0$: convex (concave up). Aan de negatieve kant zijn de tekens omgekeerd, door de factor $x$. De buigrichting verandert dus in alle drie de punten: $0$ en $\pm 1.7725$ zijn buigpunten.
+
+</Step>
+
+<Step title="Hoogten">
+
+$f(0) = 0$ en $f'(0) = \cos 0 = 1$: de grafiek gaat door de oorsprong met helling 1.
+
+De maximale waarde $f(1.2533)$ is de oppervlakte onder de eerste boog van $\cos(t^2)$, van 0 tot zijn eerste nulpunt. Die boog past in een rechthoek met breedte 1,2533 en hoogte 1 en vult het grootste deel ervan, omdat de kromme lang dicht bij 1 blijft. De waarde ligt dus wat onder 1,25, ongeveer 1. Een computer geeft 0,977.
+
+Tussen $1.2533$ en 2 is de integrand negatief, dus $f$ daalt weer: tot ongeveer 0,66 in het buigpunt $x = 1.7725$, waar de helling $\cos\pi = -1$ is, en tot ongeveer 0,46 in $x = 2$. Daar daalt ze nog steeds, omdat het volgende stationaire punt pas bij 2,1708 komt.
+
+</Step>
+
+<Step title="De schets">
+
+$f$ is oneven (zie de controle in onderdeel b), dus de linkerhelft volgt uit de rechterhelft door een halve draai om de oorsprong.
+
+<Plot variable="x" domain={[-2, 2]} range={[-1.3, 1.3]} xLabel="x" yLabel="f(x)"
+  curves={[
+    { expr: "x - x^5/10 + x^9/216 - x^13/9360 + x^17/685440 - x^21/76204800 + x^25/11975040000 - x^29/2528170444800 + x^33/690452066304000 - x^37/236887827111936000 + x^41/99748982335242240000" }
+  ]}
+  points={[{ x: 1.2533, y: 0.977, label: "max" }, { x: -1.2533, y: -0.977, label: "min" }, { x: 0, y: 0 }, { x: 1.7725, y: 0.663, label: "buigpunt" }, { x: -1.7725, y: -0.663, label: "buigpunt" }]}
+  caption="De integraal van Fresnel $f(x)$ op $-2 \le x \le 2$. De kromme is berekend uit een formule: de eerste elf termen van de machtreeks (power series) van $f$. Op dit interval is hun som niet van $f$ zelf te onderscheiden. Maximum in (1,2533; 0,977), minimum in (−1,2533; −0,977), buigpunten in de oorsprong en in (±1,7725; ±0,663)." />
+
+(De machtreeks achter de grafiek komt uit een later deel van het vak en is niet nodig voor de schets.)
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+In het maximum is $f''(1.2533) = -2(1.2533)\sin(\pi/2)$ negatief, zoals de tweede-afgeleidetest (second derivative test) van een maximum vraagt. En de grafiek is het steilst waar $f''$ nul is: helling 1 in de oorsprong en helling $-1$ in $x = \pm 1.7725$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Schat $f(0.1)$. Geef je antwoord afgerond op zes decimalen.
+
+<Hint>
+
+Voor $0 \le t \le 0.1$ is het argument $t^2$ hoogstens 0,01, en dat is heel klein. Vervang de cosinus door een benadering die je kunt integreren.
+
+</Hint>
+
+<Hint>
+
+De lineaire benadering $\cos u \approx 1$ geeft 0,1. Is dat goed tot op zes decimalen? Gebruik de kwadratische benadering om daarachter te komen.
+
+</Hint>
+
+<Answer id="p2-d" label="$f(0.1) \approx$ (6 decimalen)" value="0.099999" tolerance="0.0000004" calc="p2-f-at-tenth" />
+
+<Solution>
+
+**Het idee.** In de buurt van $t = 0$ ligt de integrand heel dicht bij een polynoom (polynomial), en een polynoom kun je integreren.
+
+<Step title="Benader de integrand">
+
+De kwadratische benadering $\cos u \approx 1 - \tfrac12 u^2$ (zie onderdeel a), met $u = t^2$, geeft $\cos(t^2) \approx 1 - \tfrac12 t^4$. Dan
+
+<Formula label="Benadering van de integraal van Fresnel dicht bij nul" tex="f(x) \approx \int_0^x \left(1 - \frac{t^4}{2}\right)dt = x - \frac{x^5}{10}" cite="mit" at="Part II, Problem 2(d), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Vul het getal in">
+
+Voor $x = 0.1$: $x^5/10 = 10^{-5}/10 = 0.000001$, dus
+
+<Formula label="De schatting" tex="f(0.1) \approx 0.1 - 0.000001 = 0.099999" cite="mit" at="Part II, Problem 2(d), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Is de zesde decimaal betrouwbaar? De volgende term in de benadering van de cosinus is $+u^4/24$; het vak komt die later tegen, bij de reeksen van Taylor (Taylor series). Hij voegt $x^9/216$ toe aan $f(x)$, en dat is ongeveer $5 \times 10^{-12}$ voor $x = 0.1$: veel te klein om ertoe te doen. De lineaire benadering alleen had 0,100000 gegeven, en dat is fout in de zesde decimaal.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2(e)
+
+<Exercise id="p2e" title="Drie andere manieren om de integraal van Fresnel te schrijven" points={6} mit="Problem Set 5, Part II, Problem 2(e)">
+
+Integralen van Fresnel worden soms geschreven met anders geschaalde variabelen. Net als hiervoor is $f(x) = \int_0^x \cos(t^2)\,dt$. MIT geeft 6 punten voor dit onderdeel; de verdeling in 2 punten voor elk van (i), (ii) en (iii) is van ons.
+
+<Part label="i" points={2}>
+
+Neem
+
+<Formula label="Een herschaalde integraal van Fresnel" tex="g(x) = \int_0^x \cos\left(\frac{\pi}{2}u^2\right)du" cite="mit" at="Part II, Problem 2(e)(i), p. 2" />
+
+Gebruik een variabelentransformatie om te laten zien dat $f(x) = c_1\,g(c_2\,x)$ voor zekere constanten $c_1$ en $c_2$. Typ de twee constanten als decimale getallen; neem ze allebei positief. Waarom zou iemand de factor $\pi/2$ kiezen?
+
+<Hint>
+
+Je wilt dat $\cos(t^2)$ verandert in $\cos\left(\tfrac{\pi}{2}u^2\right)$. Dus $t^2 = \tfrac{\pi}{2}u^2$: wat is $t$ uitgedrukt in $u$?
+
+</Hint>
+
+<Hint>
+
+Een variabelentransformatie in een bepaalde integraal verandert drie dingen: de integrand, de $dt$ en de grenzen.
+
+</Hint>
+
+<Hint>
+
+Voor de laatste vraag: waar liggen de nulpunten van $\cos\left(\tfrac{\pi}{2}u^2\right)$? Wat betekent dat voor de stationaire punten van $g$?
+
+</Hint>
+
+<Answer id="p2e-i1" label="$c_1 =$" value="1.2533" tolerance="1%" calc="p2e-c1" mistakes={[{ value: "-1.2533", tolerance: "1%", calc: "p2e-c1-negative", hint: "Het paar −c₁, −c₂ werkt ook, omdat g oneven is, maar de opgave vraagt om twee positieve constanten." }]} />
+
+<Answer id="p2e-i2" label="$c_2 =$" value="0.7979" tolerance="1%" calc="p2e-c2" mistakes={[{ value: "-0.7979", tolerance: "1%", calc: "p2e-c2-negative", hint: "Het paar −c₁, −c₂ werkt ook, omdat g oneven is, maar de opgave vraagt om twee positieve constanten." }]} />
+
+<Solution>
+
+<Step title="De variabelentransformatie">
+
+De regel van de les voor een bepaalde integraal:
+
+<Formula label="Variabelentransformatie" tex="\int_{x_1}^{x_2} g\big(u(x)\big)\,u'(x)\,dx = \int_{u_1}^{u_2} g(u)\,du, \qquad u_1 = u(x_1),\; u_2 = u(x_2)" cite="reading1" at="p. 4 (in this formula g stands for any function, not for the g of this problem)" />
+
+Neem $t = \sqrt{\pi/2}\;u$. Dan is $t^2 = \tfrac{\pi}{2}u^2$ en $dt = \sqrt{\pi/2}\;du$. Als $t$ van 0 tot $x$ loopt, loopt $u$ van 0 tot $\sqrt{2/\pi}\;x$:
+
+<Formula label="De integraal van Fresnel uitgedrukt in g" tex="f(x) = \int_0^x \cos(t^2)\,dt = \sqrt{\frac{\pi}{2}}\int_0^{\sqrt{2/\pi}\,x} \cos\left(\frac{\pi}{2}u^2\right)du = \sqrt{\frac{\pi}{2}}\;g\!\left(\sqrt{\frac{2}{\pi}}\,x\right)" cite="mit" at="Part II, Problem 2(e)(i), p. 2 (our own solution)" />
+
+Dus $c_1 = \sqrt{\pi/2} \approx 1.2533$ en $c_2 = \sqrt{2/\pi} \approx 0.7979$. (Het paar $-c_1$, $-c_2$ werkt ook, omdat $g$ oneven is.)
+
+</Step>
+
+<Step title="Waarom de factor π/2?">
+
+De set van MIT geeft zijn antwoord niet; dit is onze interpretatie. Met de factor $\pi/2$ is de integrand $\cos\left(\tfrac{\pi}{2}u^2\right)$ precies nul waar $u^2 = 1, 3, 5, \ldots$ De stationaire punten van $g$ liggen dus op de nette plaatsen $x = \pm 1, \pm\sqrt3, \pm\sqrt5, \ldots$, met het eerste maximum in $x = 1$. Op dezelfde manier liggen haar buigpunten in $x = 0, \pm\sqrt2, \pm 2, \ldots$ Voor $f$ liggen deze punten bij onhandige getallen zoals 1,2533. (Een feit van buiten dit vak: met deze schaling vlakt de functie $g$ voor grote $x$ ook af naar precies een half.)
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Differentieer $c_1\,g(c_2 x)$ met de kettingregel en de tweede hoofdstelling: $c_1 c_2\cos\left(\tfrac{\pi}{2}c_2^2x^2\right)$. Met $c_1c_2 = 1$ en $\tfrac{\pi}{2}c_2^2 = 1$ is dit $\cos(x^2) = f'(x)$. Beide kanten zijn 0 in $x = 0$, dus ze zijn gelijk voor alle $x$. Het eerste maximum van $g$ in 1 komt voor $f$ overeen met $x = 1/c_2 = 1.2533$, zoals gevonden in Opgave 2(b).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="ii" points={2}>
+
+Neem
+
+<Formula label="Een integraal van Fresnel met een wortel" tex="h(x) = \int_0^x \frac{\cos v}{\sqrt v}\,dv" cite="mit" at="Part II, Problem 2(e)(ii), p. 2" />
+
+Deze integraal heet **oneigenlijk** (improper), omdat $1/\sqrt v$ oneindig is in $v = 0$. De set van MIT merkt op dat de oppervlakte onder de kromme toch eindig is, en dat $h$ continu (continuous) is met $h(0) = 0$, hoewel haar grafiek begint met een oneindige helling.
+
+Gebruik een andere variabelentransformatie om te laten zien dat $f(x) = c\,h(x^2)$ voor een zekere constante $c$, voor $x > 0$. Typ de constante.
+
+<Hint>
+
+Het argument van de cosinus is in $f$ gelijk aan $t^2$, en in $h$ gelijk aan $v$.
+
+</Hint>
+
+<Hint>
+
+Met $v = t^2$: wat zijn $dv$ en $\sqrt v$ uitgedrukt in $t$ (voor positieve $t$)?
+
+</Hint>
+
+<Answer id="p2e-ii" label="$c =$" value="0.5" tolerance="1%" calc="p2e-c" />
+
+<Solution>
+
+<Step title="De variabelentransformatie">
+
+Begin bij $h(x^2)$ en neem $v = t^2$ met $t > 0$. Dan is $dv = 2t\,dt$ en $\sqrt v = t$. Als $v$ van 0 tot $x^2$ loopt, loopt $t$ van 0 tot $x$ (hier wordt $x > 0$ gebruikt):
+
+<Formula label="De vorm met de wortel uitgedrukt in f" tex="h(x^2) = \int_0^{x^2} \frac{\cos v}{\sqrt v}\,dv = \int_0^x \frac{\cos(t^2)}{t}\,2t\,dt = 2\int_0^x \cos(t^2)\,dt = 2\,f(x)" cite="mit" at="Part II, Problem 2(e)(ii), p. 2 (our own solution)" />
+
+Dus $f(x) = \tfrac12\,h(x^2)$: de constante is $c = \tfrac12$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De factor $t$ uit $dv$ valt weg tegen de $t$ uit $\sqrt v$: de variabelentransformatie haalt het oneindige in 0 weg, en dat laat opnieuw zien dat de oppervlakte eindig is. Voor kleine $x$ is $f(x) \approx x$, dus $h(x^2) \approx 2x$ en $h(x) \approx 2\sqrt x$: een grafiek door de oorsprong met daar een oneindige helling, zoals de opmerking van MIT zegt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="iii" points={2}>
+
+Neem
+
+<Formula label="Een integraal van Fresnel met een parameter" tex="k(x) = \sqrt{x}\int_0^1 \cos(x\,t^2)\,dt, \qquad x > 0" cite="mit" at="Part II, Problem 2(e)(iii), p. 2" />
+
+Gebruik de variabelentransformatie $z = x\,t^2$ en onderdeel (ii) om te bepalen hoe de functies $k$ en $f$ met elkaar samenhangen. De hint van MIT: vraag je af welke grootheden variabel zijn en welke constant.
+
+<Hint>
+
+Je integreert over $t$. Tijdens het integreren is $x$ een vast getal, zoals de 2 in $\int_0^1 \cos(2t^2)\,dt$.
+
+</Hint>
+
+<Hint>
+
+Met $z = x\,t^2$: $dz = 2x\,t\,dt$, en $t = \sqrt{z/x}$. Wat zijn de grenzen voor $z$?
+
+</Hint>
+
+<Answer id="p2e-iii" label="Het verband:" choices={["k(x) = f(√x)", "k(x) = f(x²)", "k(x) = ½ f(√x)", "k(x) = √x · f(x)", "k(x) = 2 f(√x)"]} answer={0} />
+
+<Solution>
+
+<Step title="De variabelentransformatie">
+
+Houd $x$ vast en neem $z = x\,t^2$. Dan is $dz = 2x\,t\,dt$ en $t = \sqrt{z/x}$, dus $dt = dz/(2x\,t) = dz/\big(2\sqrt{x}\sqrt{z}\big)$. Als $t$ van 0 tot 1 loopt, loopt $z$ van 0 tot $x$:
+
+<Formula label="De vorm met de parameter uitgedrukt in h" tex="k(x) = \sqrt{x}\int_0^x \frac{\cos z}{2\sqrt{x}\,\sqrt{z}}\,dz = \frac12\int_0^x \frac{\cos z}{\sqrt z}\,dz = \frac12\,h(x)" cite="mit" at="Part II, Problem 2(e)(iii), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Gebruik onderdeel (ii)">
+
+Onderdeel (ii) zegt dat $f(x) = \tfrac12 h(x^2)$ voor $x > 0$. Zet $\sqrt x$ in plaats van $x$: $f(\sqrt x) = \tfrac12 h(x)$. Dus
+
+<Formula label="Verband tussen k en f" tex="k(x) = f\left(\sqrt{x}\right), \qquad\text{of}\qquad f(x) = k(x^2) \quad (x > 0)" cite="mit" at="Part II, Problem 2(e)(iii), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De set van MIT noemt een tweede route (niet opgegeven), een schaling zoals die in onderdeel (i). Neem $s = \sqrt{x}\,t$: dan is $x\,t^2 = s^2$, $dt = ds/\sqrt{x}$ en loopt $s$ van 0 tot $\sqrt x$, dus $k(x) = \int_0^{\sqrt x}\cos(s^2)\,ds = f(\sqrt x)$ rechtstreeks. Bovendien ligt de cosinus voor kleine $x$ dicht bij 1, dus $k(x) \approx \sqrt x$, en dat klopt met $f(\sqrt x) \approx \sqrt x$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3(b)
+
+<Exercise id="p3" title="Een volume uit horizontale plakken" points={3} mit="Problem Set 5, Part II, Problem 3(b)">
+
+Bepaal het volume van het gebied in de ruimte dat bestaat uit de punten met $x > 0$, $y > 0$ en $z > 0$ waarvoor
+
+<Formula label="Het gebied" tex="\frac{z^2}{2} < x + y < z" cite="mit" at="Part II, Problem 3(b), p. 2" />
+
+De hint van MIT: bepaal eerst de oppervlakte van de horizontale doorsneden (cross-sections).
+
+Typ de oppervlakte $A(z)$ van de doorsnede op hoogte $z$, en daarna het volume als decimaal getal.
+
+<Hint>
+
+Kies een vaste hoogte $z$. De doorsnede is dan een gebied in het vlak van $x$ en $y$. Teken de lijnen $x + y = z$ en $x + y = z^2/2$ in het eerste kwadrant (quadrant).
+
+</Hint>
+
+<Hint>
+
+Elke lijn snijdt een rechthoekige driehoek (right triangle) af van de hoek bij de oorsprong. De doorsnede is wat tussen de twee lijnen ligt.
+
+</Hint>
+
+<Hint>
+
+Voor welke hoogten $z$ is er überhaupt een doorsnede? Je hebt $z^2/2 < z$ nodig.
+
+</Hint>
+
+<Answer id="p3-area" label="$A(z) =$" expr="z^2/2 - z^4/8"
+  vars={{ z: [0.5, 1.8] }}
+  mistakes={[
+    { expr: "z - z^2/2", hint: "Dat is het verschil van de twee grenzen voor x + y, en dat is een lengte. De doorsnede is een vlak gebied: bepaal haar oppervlakte." },
+    { expr: "z^2 - z^4/4", hint: "Je nam vierkanten met zijden z en z²/2. Elke lijn snijdt een driehoek af van de hoek, en dat is de helft van zo'n vierkant." },
+    { expr: "z^2/2 + z^4/8", hint: "Het gebied ligt tussen de twee lijnen. De kleine driehoek onder de lijn x + y = z²/2 moet je eraf halen, niet erbij optellen." },
+    { expr: "z^2/2", hint: "Dat is de hele driehoek onder de lijn x + y = z. De punten met x + y onder z²/2 horen niet bij het gebied." }
+  ]} />
+
+<Answer id="p3-volume" label="$V =$" value="0.5333" tolerance="1%" calc="p3-volume" />
+
+<Solution>
+
+**Het idee.** Snijd het gebied in horizontale plakken. Elke plak is een vlakke figuur waarvan je de oppervlakte met gewone meetkunde kunt bepalen, en het volume is de integraal van die oppervlakte over de hoogte.
+
+<Step title="Eén doorsnede">
+
+Op een vaste hoogte $z$ vullen de punten met $x > 0$, $y > 0$ en $x + y < z$ een rechthoekige driehoek met de rechte hoek in de oorsprong en twee zijden met lengte $z$ langs de assen: oppervlakte $\tfrac12 z^2$. De punten met $x + y \le z^2/2$ vullen een kleinere driehoek met dezelfde vorm, met zijden $z^2/2$: oppervlakte $\tfrac12\left(z^2/2\right)^2 = z^4/8$. De doorsnede is de grote driehoek zonder de kleine, een strook tussen twee evenwijdige lijnen:
+
+<Formula label="Oppervlakte van een horizontale doorsnede" tex="A(z) = \frac{z^2}{2} - \frac{z^4}{8}" cite="mit" at="Part II, Problem 3(b), p. 2 (our own solution)" />
+
+<Plot variable="x" domain={[0, 1.1]} range={[0, 1.1]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "1 - x >= 0 ? 1 - x : NaN", label: "x + y = 1" },
+    { expr: "0.5 - x >= 0 ? 0.5 - x : NaN", label: "x + y = ½", dash: true }
+  ]}
+  caption="De doorsnede op hoogte $z = 1$, berekend uit de twee grenzen: de strook in het eerste kwadrant tussen de gestreepte lijn $x + y = \tfrac12$ en de doorgetrokken lijn $x + y = 1$." />
+
+</Step>
+
+<Step title="Het bereik van de hoogten">
+
+Er liggen alleen punten tussen de lijnen als $z^2/2 < z$, dat wil zeggen voor $0 < z < 2$. Bij $z = 2$ vallen de twee lijnen samen en is $A = 0$.
+
+</Step>
+
+<Step title="Tel de plakken op">
+
+Een plak met dikte $dz$ heeft het volume $A(z)\,dz$. De les over volumes schrijft dit met $x$ als de richting dwars op de plakken:
+
+<Formula label="Volume door in plakken te snijden" tex="dV = A(x)\,dx, \qquad V = \int A(x)\,dx" cite="reading4" at="p. 1" />
+
+Hier zijn de plakken gestapeld langs $z$:
+
+<Formula label="Het volume" tex="V = \int_0^2 \left(\frac{z^2}{2} - \frac{z^4}{8}\right)dz = \left[\frac{z^3}{6} - \frac{z^5}{40}\right]_0^2 = \frac{8}{6} - \frac{32}{40} = \frac{4}{3} - \frac{4}{5} = \frac{8}{15} \approx 0.5333" cite="mit" at="Part II, Problem 3(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De oppervlakte $A(z)$ is nul bij $z = 0$ en bij $z = 2$ en daartussen positief, zoals het hoort. Haar grootste waarde ligt bij $z = \sqrt2$, waar $A = 1 - \tfrac12 = \tfrac12$. Het volume moet dus kleiner zijn dan dat van een balk met een grondvlak met oppervlakte $\tfrac12$ en hoogte 2, en dat is 1; $8/15$ is ongeveer de helft daarvan: redelijk voor een figuur die aan beide uiteinden tot niets versmalt.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Deel I: oefeningen uit de reader van MIT
+
+Deel I is een lijst korte oefeningen uit de reader van 18.01 (de Supplementary Notes van Arthur Mattuck, met oefeningen en uitwerkingen van David Jerison). Ze zijn bij MIT 20 punten waard en tellen op deze pagina niet mee. We herschrijven ze niet: MIT publiceert de oefeningen en hun uitgewerkte oplossingen, dus maak ze met de eigen bestanden van MIT. De oefeningen staan in [sectie E van de reader](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/e_exrcs_scsn_1_7/) en de uitwerkingen in [sectie S](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/s_solutns_exrcis/). De oefeningen die voor deze opgavenset zijn opgegeven, per college, zoals de lijst van MIT ze noemt:
+
+- **College 19** (eerste hoofdstelling, eigenschappen van integralen): 3C-1, 3C-2a, 3C-3a, 3C-5a; 3E-6b, c; 4J-2.
+- **College 20** (tweede hoofdstelling, de definitie van $\ln x$): 3E-1, 3E-3a; 3D-1, 3D-4b, c, 3D-5, 3D-8a; 3E-2a, c.
+- **College 21** (oppervlakten tussen krommen, volumes door in plakken te snijden): 4A-1b, 4A-2, 4A-4; 4B-1d, e, 4B-6, 4B-7.
+
+Voor college 22 (volumes met schijven en schillen) geeft de lijst van MIT hier geen oefeningen op; die komen met de volgende opgavenset. De lijst noemt ook paragrafen uit het leerboek van het vak en uit de reader om te lezen. Die horen niet bij deze pagina.

@@ -1,0 +1,682 @@
+---
+translatedFrom: "36de8ce73331"
+status: reviewed
+title: "Opgavenset 6: effectieve spanning, radioactief verval en de regel van Simpson"
+summary: "Vier opgaven over gemiddelde waarde, kansen en numeriek integreren. Je bepaalt de spanning die een meter aangeeft voor de stroom in huis, maakt van oppervlakten kansen voor een punt in een vierkant en voor het verval van een radioactief deeltje, bewijst de formule voor de oppervlakte onder een parabool waarop de regel van Simpson steunt, en past de regel toe op een integraal die geen formule heeft."
+---
+
+Deze set oefent twee lessen: [gemiddelde waarde, gewogen gemiddelden en kansen (average value, weighted averages and probability)](/courses/18-01/average-value-and-probability) en [numeriek integreren (numerical integration)](/courses/18-01/numerical-integration). Ze volgt Problem Set 6 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel II bevat de langere opgaven van MIT, waarvoor MIT geen uitwerkingen publiceert. Vier daarvan staan hieronder uitgeschreven, met hints en uitwerkingen van onszelf (20 punten). Deel I is een lijst korte oefeningen uit de reader van het vak, die MIT grotendeels zelf heeft uitgewerkt. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+Twee onderdelen van deel II van MIT zijn weggelaten, dus de opgavennummers hieronder beginnen bij 2. Opgave 0 van MIT (3 punten) vraagt studenten de mensen te noemen met wie ze hebben samengewerkt, en dat is administratie van het vak. Opgave 1 (7 punten) bestaat uit twee oefeningen over volumes uit het leerboek van het vak (Simmons, *Calculus with Analytic Geometry*). Dat boek heeft geen open licentie en wordt op deze site niet gebruikt. Het was de enige opgave van deel II over [volumes met schijven en schillen (volumes by disks and shells)](/courses/18-01/volumes); de oefeningen over volumes uit de reader staan in de lijst aan het eind. Met die twee erbij is deel II van MIT 30 punten waard.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `C/sqrt(2)` of `y0 + 4*y1`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `sqrt(2)` voor $\sqrt2$ en `pi` voor $\pi$. Een getalvak wil een decimaal getal, geen breuk, en zijn vraag zegt hoe nauwkeurig je waarde moet zijn: houd tijdens het rekenen alle cijfers aan die je rekenmachine laat zien. Tenzij een vak om meer cijfers vraagt, geef je in het vak 3 significante cijfers (significant figures); een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Zet de rekenmachine voor Opgave 5 op radialen (radians). De punten per opgave zijn die van MIT, en de verdeling van Opgave 3 ook. De onderdelen van Opgave 4 en 5, hun letters en hun punten zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je iets moet laten zien, hebben geen antwoordvak: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 2
+
+<Exercise id="p2" title="De spanning die een meter aangeeft" points={4} mit="Part II, Problem 2">
+
+De spanning van het elektriciteitsnet in een huis schommelt heen en weer. MIT beschrijft haar met
+
+<Formula label="Spanning van de stroom in huis" tex="V(t) = C\,\sin(120\pi t)" cite="mit" at="Part II, Problem 2, p. 1" />
+
+Hier is $t$ de tijd in seconden en $C$ een constante, de amplitude: de spanning schommelt tussen $+C$ en $-C$. Een periode (period) of cyclus is de tijd waarna $V(t)$ zich herhaalt.
+
+Neem de gemiddelde waarde van $V^2$ over één periode, en daarna de wortel uit dat gemiddelde. Het resultaat heet de **effectieve spanning** (root-mean-square voltage, afgekort rms). Het is de spanning die een meter in het huis aangeeft. ($V^2$ heeft de eenheid volt kwadraat. De wortel na het middelen brengt het resultaat terug naar volt.)
+
+Bepaal de effectieve spanning, uitgedrukt in $C$.
+
+<Hint>
+
+Bepaal eerst de periode. De sinus herhaalt zich als zijn hoek met $2\pi$ is toegenomen: hoeveel tijd kost dat hier?
+
+</Hint>
+
+<Hint>
+
+De les geeft het gemiddelde van een functie over een interval als haar integraal gedeeld door de lengte van het interval. Pas dat toe op $V^2$ over één periode.
+
+</Hint>
+
+<Hint>
+
+Om $\sin^2$ te integreren, schrijf je het met de cosinus van de dubbele hoek: $\sin^2\theta = \tfrac12(1 - \cos 2\theta)$.
+
+</Hint>
+
+<Answer id="p2-rms" label="Effectieve spanning $=$" expr="C/sqrt(2)"
+  vars={{ C: [50, 400] }}
+  mistakes={[
+    { expr: "C^2/2", hint: "Dat is het gemiddelde van V² zelf, in volt kwadraat. De effectieve spanning is de wortel daaruit." },
+    { expr: "C/2", hint: "Je hebt C gehalveerd. De helft hoort bij het gemiddelde van V², dat C²/2 is, dus de wortel moet ook uit de 2 worden getrokken." },
+    { expr: "2*C/pi", hint: "Dat is het gemiddelde van de grootte van V, zonder zijn teken. De effectieve spanning kwadrateert V eerst, middelt, en trekt pas dan de wortel." },
+    { expr: "C", hint: "Dat is de topspanning (peak voltage). De spanning ligt bijna altijd onder haar top, dus de effectieve spanning moet kleiner zijn." },
+    { expr: "0", hint: "Dat is het gemiddelde van V zelf: zijn positieve en negatieve helften heffen elkaar op. Kwadrateer V voordat je middelt, zodat niets wegvalt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het gemiddelde van een functie over een interval is haar integraal gedeeld door de lengte van het interval. Hier is de functie $V^2$ en het interval één periode.
+
+<Step title="De periode">
+
+De sinus herhaalt zich als zijn hoek $120\pi t$ met $2\pi$ toeneemt. Dat duurt $2\pi/(120\pi) = 1/60$ seconde, dus één periode loopt van $t = 0$ tot $t = 1/60$. (De stroom doorloopt elke seconde 60 cycli.)
+
+</Step>
+
+<Step title="Stel het gemiddelde van V² op">
+
+De les definieert het gemiddelde van $f$ over $a \le x \le b$ als
+
+<Formula label="Gemiddelde waarde" tex="\frac{1}{b - a}\int_a^b f(x)\,dx" cite="reading1" at="p. 1" />
+
+Voor $V^2$ over één periode is $b - a = 1/60$, dus delen daardoor is vermenigvuldigen met 60:
+
+<Formula label="Gemiddelde van de gekwadrateerde spanning, opgesteld" tex="\text{gemiddelde van } V^2 = 60\int_0^{1/60} C^2\sin^2(120\pi t)\,dt" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+</Step>
+
+<Step title="Integreer">
+
+Gebruik $\sin^2\theta = \tfrac12(1 - \cos 2\theta)$, een halvehoekformule (half-angle formula) uit de goniometrie, waar de les over [goniometrische integralen (trigonometric integrals)](/courses/18-01/trig-integrals) op terugkomt, met $\theta = 120\pi t$:
+
+<Formula label="Integraal van de gekwadrateerde sinus over één periode" tex="\int_0^{1/60} \sin^2(120\pi t)\,dt = \left[\frac{t}{2} - \frac{\sin(240\pi t)}{480\pi}\right]_0^{1/60} = \frac{1}{120}" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+De sinusterm is aan beide uiteinden nul, omdat $240\pi/60 = 4\pi$. Dus
+
+<Formula label="Gemiddelde van de gekwadrateerde spanning" tex="\text{gemiddelde van } V^2 = 60\,C^2 \cdot \frac{1}{120} = \frac{C^2}{2}" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+</Step>
+
+<Step title="Trek de wortel">
+
+<Formula label="Effectieve spanning" tex="V_{\text{rms}} = \sqrt{\frac{C^2}{2}} = \frac{C}{\sqrt2} \approx 0.7071\,C" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+(De naam $V_{\text{rms}}$ is van ons.) De meter geeft ongeveer 71% van de topspanning aan.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het gemiddelde van $\sin^2$ over een volledige periode kun je vinden zonder te integreren. De grafiek van $\cos^2$ is de grafiek van $\sin^2$, opzij verschoven, dus over een volledige periode hebben de twee hetzelfde gemiddelde. Ze tellen op elk moment op tot $1$, dus elk heeft gemiddeld $\tfrac12$. Dat geeft weer $C^2/2$. De eenheden kloppen ook: $C$ heeft de eenheid volt, en $C/\sqrt2$ ook. Een voorbeeld met een getal van onszelf: een meter die $120$ volt aangeeft, betekent een topspanning van $C = 120\sqrt2 = 169.7$ volt.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Kansen uit oppervlakten, en het verval van een deeltje" points={6} mit="Part II, Problem 3">
+
+De les over kansen werkt met één regel:
+
+<Formula label="Kans als verhouding" tex="\text{kans} = \frac{\text{deel}}{\text{geheel}}" cite="reading1" at="p. 4" />
+
+<Part label="a" points={1}>
+
+Een punt $(x, y)$ wordt willekeurig gekozen uit het eenheidsvierkant (unit square) $0 \le x \le 1$, $0 \le y \le 1$. De kans om in een gebied terecht te komen is de oppervlakte van dat gebied. Wat is de kans dat $x^2 < y$? Geef haar als decimaal getal, in drie decimalen nauwkeurig.
+
+<Hint>
+
+Teken het vierkant en de kromme $y = x^2$. Aan welke kant van de kromme is $x^2 < y$?
+
+</Hint>
+
+<Hint>
+
+De oppervlakte onder de kromme is een integraal die je kent. De oppervlakte die je zoekt, is wat er van het vierkant overblijft.
+
+</Hint>
+
+<Answer id="p3-a" label="Kans dat $x^2 < y$:" value="0.667" tolerance="0.001" calc="p3-a-probability" />
+
+<Solution>
+
+**Het idee.** De punten met $x^2 < y$ zijn de punten van het vierkant boven de parabool (parabola) $y = x^2$. Het vierkant heeft oppervlakte $1$, dus de kans is de oppervlakte van dat gebied.
+
+<Step title="De oppervlakte boven de parabool">
+
+Boven elke $x$ tussen $0$ en $1$ loopt het gebied van $y = x^2$ tot $y = 1$:
+
+<Formula label="Oppervlakte boven de parabool in het eenheidsvierkant" tex="\int_0^1 \left(1 - x^2\right)dx = \left[x - \frac{x^3}{3}\right]_0^1 = \frac23" cite="mit" at="Part II, Problem 3(a) (our own solution)" />
+
+Het geheel is de oppervlakte van het vierkant, $1$, dus de kans is $\tfrac23 = 0.667$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het gebied onder de parabool heeft oppervlakte $\int_0^1 x^2\,dx = \tfrac13$. Samen met $\tfrac23$ vult dat het vierkant. Meer dan de helft is redelijk: binnen het eenheidsvierkant blijft de parabool onder de diagonaal $y = x$, die het vierkant middendoor snijdt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Nu wordt het punt gekozen uit het grotere vierkant $0 \le x \le 2$, $0 \le y \le 2$, met een kans evenredig (proportional) met de oppervlakte. Wat is de kans dat $x^2 < y$? Geef haar als decimaal getal, in drie decimalen nauwkeurig.
+
+<Hint>
+
+Het geheel is niet langer $1$. Wat is het wel?
+
+</Hint>
+
+<Hint>
+
+Teken de kromme $y = x^2$ in dit vierkant. Ze verlaat het vierkant door de bovenrand, niet door de hoek. Bij welke $x$?
+
+</Hint>
+
+<Answer id="p3-b" label="Kans dat $x^2 < y$:" value="0.471" tolerance="0.001" calc="p3-b-probability" />
+
+<Solution>
+
+**Het idee.** Deel gedeeld door geheel. Het geheel is de oppervlakte van het vierkant, $4$. Het deel is het gebied boven de parabool, en de parabool bereikt nu de bovenkant van het vierkant voordat ze de rechterkant bereikt.
+
+<Step title="Waar de parabool het vierkant verlaat">
+
+De parabool snijdt de bovenrand $y = 2$ waar $x^2 = 2$, bij $x = \sqrt2 = 1.414$. Rechts daarvan is $x^2$ groter dan $2$, dus daar heeft geen punt van het vierkant $x^2 < y$.
+
+</Step>
+
+<Step title="Het deel">
+
+<Formula label="Oppervlakte boven de parabool in het grotere vierkant" tex="\int_0^{\sqrt2} \left(2 - x^2\right)dx = \left[2x - \frac{x^3}{3}\right]_0^{\sqrt2} = 2\sqrt2 - \frac{2\sqrt2}{3} = \frac{4\sqrt2}{3} = 1.886" cite="mit" at="Part II, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Deel gedeeld door geheel">
+
+<Formula label="Kans in het grotere vierkant" tex="P = \frac{4\sqrt2/3}{4} = \frac{\sqrt2}{3} = 0.471" cite="mit" at="Part II, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een veelgemaakte vergissing is $2 - x^2$ helemaal tot $x = 2$ te integreren. Dat geeft $\tfrac43$, en een kans van $\tfrac13$, maar het telt het stuk van $\sqrt2$ tot $2$, waar $2 - x^2$ negatief is, als negatieve oppervlakte. De kans is kleiner dan in onderdeel (a), en dat klopt: in het grotere vierkant stijgt de parabool steil en snijdt ze rechts een strook af waarin geen enkel punt voldoet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={1}>
+
+Bereken
+
+<Formula label="Het geheel voor het verval" tex="W = \int_0^\infty e^{-at}\,dt = \lim_{N\to\infty}\int_0^N e^{-at}\,dt" cite="mit" at="Part II, Problem 3(c), p. 2" />
+
+voor een constante $a > 0$. (Dat $a$ positief moet zijn, is onze toevoeging.) Dit heet een oneigenlijke integraal (improper integral): ze staat voor de oppervlakte van een gebied dat eindeloos doorloopt. De letter $W$ staat voor het Engelse "whole", het geheel.
+
+<Hint>
+
+Integreer eerst van $0$ tot $N$. Laat pas daarna $N$ groeien.
+
+</Hint>
+
+<Hint>
+
+Wat gebeurt er met $e^{-aN}$ als $N$ groeit, wanneer $a$ positief is?
+
+</Hint>
+
+<Answer id="p3-c" label="$W =$" expr="1/a"
+  vars={{ a: [0.5, 3] }}
+  mistakes={[
+    { expr: "a", hint: "Dit groeit als a groeit. Maar een grotere a laat de exponentiële functie sneller dalen, dus de oppervlakte eronder moet kleiner worden." },
+    { expr: "-1/a", hint: "De oppervlakte onder een positieve functie kan niet negatief zijn. De primitieve (antiderivative) heeft een minteken, en de ondergrens ook wanneer je haar aftrekt." },
+    { expr: "1", hint: "Dat is de hoogte van de kromme bij t = 0. De primitieve van de exponentiële functie brengt een factor mee die van a afhangt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Integreer tot een eindige tijd $N$, en kijk dan wat er overblijft als $N$ naar oneindig gaat.
+
+<Step title="Integreer tot N">
+
+<Formula label="De oppervlakte tot N" tex="\int_0^N e^{-at}\,dt = \left[-\frac{e^{-at}}{a}\right]_0^N = \frac{1 - e^{-aN}}{a}" cite="mit" at="Part II, Problem 3(c) (our own solution)" />
+
+</Step>
+
+<Step title="Neem de limiet">
+
+Voor $a > 0$ gaat de exponentiële functie $e^{-aN}$ naar $0$ als $N$ groeit. Dus
+
+<Formula label="Het geheel" tex="W = \lim_{N\to\infty}\frac{1 - e^{-aN}}{a} = \frac1a" cite="mit" at="Part II, Problem 3(c) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Als $t$ in seconden wordt uitgedrukt, heeft $a$ de eenheid 1/seconde, omdat de exponent $at$ een zuiver getal moet zijn. Dan heeft $1/a$ de eenheid seconde, zoals het hoort voor een integraal over de tijd van een zuiver getal. Met $a = 2$ en $N = 5$ is de oppervlakte tot $N$ al $0.49998$, dicht bij $1/a = 0.5$: het gebied is eindeloos, maar zijn oppervlakte is eindig.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Een radioactief deeltje vervalt (decays) op een moment dat niet te voorspellen is. De kans dat het ergens in het interval $0 \le t \le T$ vervalt, is
+
+<Formula label="Kans op verval vóór tijdstip T" tex="P([0, T]) = \frac{\text{deel}}{\text{geheel}} = \frac1W\int_0^T e^{-at}\,dt" cite="mit" at="Part II, Problem 3, p. 2" />
+
+zodat $P([0, \infty)) = 1$: het deeltje vervalt zeker op een of ander moment. De **halveringstijd** (half-life) is de tijd $T$ waarvoor $P([0, T]) = \tfrac12$.
+
+Bepaal de waarden van $a$ en $W$ waarvoor de halveringstijd $T = 1$ seconde is, elk tot op 0,5%. Bepaal daarna, voor een deeltje met die halveringstijd, de kans dat het tot $t = 1$ overleeft maar ergens in het interval $1 \le t \le 2$ vervalt: schrijf haar als integraal, en geef haar waarde (het vak wil haar tot op $0.001$).
+
+<Hint>
+
+Werk $P([0, T])$ uit met de $W$ van onderdeel (c). Er blijft geen breuk in het resultaat over.
+
+</Hint>
+
+<Hint>
+
+Een deeltje dat tussen $t = 1$ en $t = 2$ vervalt, heeft tot $t = 1$ overleefd. Het deel is dus de oppervlakte onder $e^{-at}$ van $1$ tot $2$.
+
+</Hint>
+
+<Answer id="p3-d-a" label="$a =$" value="0.6931" unit="per seconde" tolerance="0.5%" calc="p3-d-a" />
+
+<Answer id="p3-d-w" label="$W =$" value="1.4427" unit="seconden" tolerance="0.5%" calc="p3-d-w" />
+
+<Answer id="p3-d-p" label="Kans op verval tussen $t = 1$ en $t = 2$:" value="0.25" tolerance="0.001" calc="p3-d-probability" />
+
+<Solution>
+
+**Het idee.** Met $W = 1/a$ is de kans op verval vóór tijdstip $T$ gelijk aan $1 - e^{-aT}$. De halveringstijd legt $a$ vast, en de kans voor elk ander interval is weer deel gedeeld door geheel.
+
+<Step title="De kans op verval vóór T">
+
+<Formula label="Verval vóór tijdstip T, uitgewerkt" tex="P([0, T]) = a\int_0^T e^{-at}\,dt = a \cdot \frac{1 - e^{-aT}}{a} = 1 - e^{-aT}" cite="mit" at="Part II, Problem 3(d) (our own solution)" />
+
+</Step>
+
+<Step title="De halveringstijd legt a en W vast">
+
+Vul $T = 1$ en $P = \tfrac12$ in:
+
+<Formula label="De constanten voor een halveringstijd van één seconde" tex="1 - e^{-a} = \frac12 \quad\Longrightarrow\quad e^{-a} = \frac12 \quad\Longrightarrow\quad a = \ln 2 = 0.6931, \qquad W = \frac1a = \frac{1}{\ln 2} = 1.4427" cite="mit" at="Part II, Problem 3(d) (our own solution)" />
+
+Hier heeft $a$ de eenheid 1/seconde en $W$ de eenheid seconde.
+
+</Step>
+
+<Step title="Verval tussen $t = 1$ en $t = 2$">
+
+Het deeltje vervalt in dit interval precies dan als zijn moment van verval tussen $1$ en $2$ ligt. Dat is de oppervlakte onder $e^{-at}$ van $1$ tot $2$, gedeeld door het geheel:
+
+<Formula label="Kans op verval in de tweede halveringstijd" tex="P([1, 2]) = \frac1W\int_1^2 e^{-at}\,dt = e^{-a} - e^{-2a} = \frac12 - \frac14 = \frac14" cite="mit" at="Part II, Problem 3(d) (our own solution)" />
+
+Met een rekenmachine: $\ln 2 \times \int_1^2 e^{-0.6931t}\,dt = 0.25$, een kans van 25%.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De kans om de eerste seconde te overleven is $\tfrac12$. Voor een deeltje dat heeft overleefd, is de volgende seconde nog een halveringstijd, dus het vervalt daarin weer met kans $\tfrac12$: $\tfrac12 \times \tfrac12 = \tfrac14$. De drie mogelijkheden tellen ook op tot zekerheid: $\tfrac12$ voor verval vóór $t = 1$, $\tfrac14$ tussen $1$ en $2$, en $e^{-2a} = \tfrac14$ voor overleven na $t = 2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Waarom de regel van Simpson werkt: de oppervlakte onder een parabool" points={6} mit="Part II, Problem 4">
+
+De les over numeriek integreren geeft de formule achter de regel van Simpson (Simpson's rule) zonder bewijs. Hier bewijs je haar.
+
+Neem een interval van $x_0$ tot $x_2$ met lengte $2h$, met zijn middelpunt (midpoint) $x_1$, en drie willekeurige punten $(x_0, y_0)$, $(x_1, y_1)$, $(x_2, y_2)$ daarboven. Precies één kwadratische functie (quadratic function)
+
+<Formula label="De parabool door drie punten" tex="y = Ax^2 + Bx + C" cite="mit" at="Part II, Problem 4, p. 2" />
+
+heeft een grafiek door alle drie de punten. De regel van Simpson steunt op de bewering dat de oppervlakte onder deze parabool, boven het interval van $x_0$ tot $x_2$, gelijk is aan
+
+<Formula label="Oppervlakte onder de parabool" tex="\frac{h}{3}\left(y_0 + 4y_1 + y_2\right)" cite="mit" at="Part II, Problem 4, p. 2" />
+
+Dit is de formule van de les met $h$ voor $\Delta x$ (aantekeningen bij college 24, pagina 3). MIT wijst op wat het bewijs leert: een berekening wordt kort als je symmetrie (symmetry) gebruikt en vooruitkijkt om te zien wat je echt nodig hebt.
+
+De parabool naar links of naar rechts schuiven verandert de oppervlakte eronder niet. Je mag het middelpunt dus in nul leggen: $x_0 = -h$, $x_1 = 0$, $x_2 = h$. Alles hieronder moet worden uitgedrukt in $h$, $y_0$, $y_1$ en $y_2$.
+
+<Part label="a" points={1}>
+
+Maak een schets van de drie punten en de parabool, en bepaal $C$.
+
+<Hint>
+
+Een van de drie punten heeft $x = 0$. Vul het in in de vergelijking van de parabool.
+
+</Hint>
+
+<Answer id="p4-a" label="$C =$" expr="y1"
+  vars={{ y0: [1, 3], y1: [10, 12], y2: [7, 9] }}
+  names={{ y0: "y_0", y1: "y_1", y2: "y_2" }}
+  mistakes={[
+    { expr: "(y0 + y2)/2", hint: "Dat is de hoogte, in het midden, van de rechte lijn die de twee buitenste punten verbindt. De parabool hoeft daar niet door te gaan: ze gaat door het middelste punt zelf." },
+    { expr: "y0", hint: "Dat is de hoogte aan het linkeruiteinde, x = -h. C is de waarde van de kwadratische functie in x = 0." },
+    { expr: "y2", hint: "Dat is de hoogte aan het rechteruiteinde, x = h. C is de waarde van de kwadratische functie in x = 0." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In $x = 0$ vallen de termen $Ax^2$ en $Bx$ weg, dus daar heeft de kwadratische functie de waarde $C$.
+
+<Step title="De schets">
+
+Zet $-h$, $0$ en $h$ op de $x$-as, met de punten $(-h, y_0)$, $(0, y_1)$ en $(h, y_2)$ erboven, en teken een parabool door de drie punten. De oppervlakte waar het om gaat, ligt tussen de parabool en de $x$-as, van $-h$ tot $h$.
+
+</Step>
+
+<Step title="Gebruik het middelste punt">
+
+De parabool gaat door $(0, y_1)$:
+
+<Formula label="De constante term" tex="y_1 = A \cdot 0^2 + B \cdot 0 + C = C" cite="mit" at="Part II, Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$C$ is een hoogte, net als $y_1$. Het hangt niet af van de andere twee punten: die leggen $A$ en $B$ vast.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Laat door te integreren zien dat je de oppervlakte kunt vinden zodra je alleen $A$ kent (naast $C$), of beter nog de combinatie $2Ah^2$.
+
+<Hint>
+
+Integreer $Ax^2 + Bx + C$ van $-h$ tot $h$, term voor term. Eén term geeft niets. Waarom?
+
+</Hint>
+
+<Hint>
+
+Haal een factor $h/3$ buiten haakjes, zodat het lijkt op de formule waar je naartoe werkt.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Het interval van $-h$ tot $h$ is symmetrisch rond nul, dus de oneven term $Bx$ integreert tot nul. $B$ hoeft nooit te worden bepaald.
+
+<Step title="Integreer term voor term">
+
+<Formula label="Oppervlakte uitgedrukt in A en C" tex="\int_{-h}^{h}\left(Ax^2 + Bx + C\right)dx = \left[\frac{Ax^3}{3} + \frac{Bx^2}{2} + Cx\right]_{-h}^{h} = \frac{2Ah^3}{3} + 2Ch" cite="mit" at="Part II, Problem 4 (our own solution)" />
+
+De middelste term is aan beide uiteinden gelijk, $Bh^2/2$, en valt weg.
+
+</Step>
+
+<Step title="Haal de factor h/3 buiten haakjes">
+
+<Formula label="Oppervlakte uitgedrukt in 2Ah² en C" tex="\frac{2Ah^3}{3} + 2Ch = \frac{h}{3}\left(2Ah^2 + 6C\right)" cite="mit" at="Part II, Problem 4 (our own solution)" />
+
+$C$ is bekend uit onderdeel (a). Het enige wat je nog moet vinden, is dus $2Ah^2$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor de horizontale lijn $y = C$ (met $A = 0$ en $B = 0$) geeft dit $2Ch$: breedte $2h$ maal hoogte $C$, de oppervlakte van een rechthoek. Met onze eigen getallen $A = 3$, $B = 5$, $C = 2$ en $h = 1$ geeft de formule $\tfrac13(6 + 12) = 6$, en de integraal van $3x^2 + 5x + 2$ van $-1$ tot $1$ is $\left[x^3 + \tfrac52 x^2 + 2x\right]_{-1}^{1} = 5.5 - (-0.5) = 6$ eveneens, wat $B$ ook is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Bepaal $2Ah^2$, uitgedrukt in $y_0$, $y_1$ en $y_2$.
+
+<Hint>
+
+Schrijf op wat het betekent dat de parabool door de twee buitenste punten gaat. Dat geeft twee vergelijkingen.
+
+</Hint>
+
+<Hint>
+
+Je hebt $B$ niet nodig. Combineer de twee vergelijkingen zo dat hij verdwijnt.
+
+</Hint>
+
+<Answer id="p4-c" label="$2Ah^2 =$" expr="y0 + y2 - 2*y1"
+  vars={{ y0: [1, 3], y1: [10, 12], y2: [7, 9] }}
+  names={{ y0: "y_0", y1: "y_1", y2: "y_2" }}
+  mistakes={[
+    { expr: "y0 + y2", hint: "De som van de twee buitenste hoogten is 2Ah² + 2C. De 2C moet er nog af." },
+    { expr: "(y0 + y2 - 2*y1)/2", hint: "Dat is Ah². De vraag is naar het dubbele daarvan." },
+    { expr: "y2 - y0", hint: "Het verschil van de twee buitenste vergelijkingen haalt A weg en laat 2Bh over. Tel ze in plaats daarvan op." },
+    { expr: "y0 + y2 - y1", hint: "De som van de twee buitenste hoogten bevat C twee keer, dus C = y1 moet er twee keer af." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De twee buitenste punten geven twee vergelijkingen waarin $B$ met tegengestelde tekens voorkomt. Ze optellen haalt $B$ weg en laat precies de combinatie $2Ah^2$ over.
+
+<Step title="De twee buitenste punten">
+
+<Formula label="De parabool aan de twee uiteinden" tex="y_0 = Ah^2 - Bh + C, \qquad y_2 = Ah^2 + Bh + C" cite="mit" at="Part II, Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="Tel ze op">
+
+<Formula label="De combinatie die nodig is" tex="y_0 + y_2 = 2Ah^2 + 2C \quad\Longrightarrow\quad 2Ah^2 = y_0 + y_2 - 2y_1" cite="mit" at="Part II, Problem 4 (our own solution)" />
+
+met $C = y_1$ uit onderdeel (a).
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Als de drie punten op een rechte lijn liggen, is $y_1$ het gemiddelde van $y_0$ en $y_2$, en is het resultaat $0$: er is geen $x^2$-term nodig, zoals het hoort. Voor de parabool $y = x^2$ met $h = 1$ zijn de hoogten $1$, $0$ en $1$, en is het resultaat $2$, wat $2Ah^2$ is met $A = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={1}>
+
+Combineer de resultaten van onderdeel (a) tot en met (c) om de formule voor de oppervlakte te bewijzen.
+
+<Hint>
+
+Onderdeel (b) gaf de oppervlakte uitgedrukt in $2Ah^2$ en $C$. Onderdeel (a) en (c) geven die twee uitgedrukt in de drie hoogten.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Invullen.
+
+<Step title="Vul in in de oppervlakte">
+
+<Formula label="De oppervlakte onder de parabool, bewezen" tex="\frac{h}{3}\left(2Ah^2 + 6C\right) = \frac{h}{3}\left(y_0 + y_2 - 2y_1 + 6y_1\right) = \frac{h}{3}\left(y_0 + 4y_1 + y_2\right)" cite="mit" at="Part II, Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="Waarom het verschuiven mocht (onze opmerking)">
+
+De parabool opzij schuiven behoudt de drie hoogten, de breedte $2h$ en de oppervlakte. De verschoven kromme is nog steeds de grafiek van een kwadratische functie. De formule, waarin alleen $h$ en de drie hoogten staan, geldt dus waar het interval ook ligt.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor de constante functie $y = 1$ geeft de formule $\tfrac{h}{3}(1 + 4 + 1) = 2h$, de oppervlakte van een rechthoek met breedte $2h$ en hoogte $1$. Voor $y = x^2$ van $-1$ tot $1$ geeft ze $\tfrac13(1 + 0 + 1) = \tfrac23$, en inderdaad is $\int_{-1}^{1} x^2\,dx = \tfrac23$. De middelste hoogte telt vier keer zo zwaar als elke buitenste hoogte: de gewichten (weights) $1$, $4$, $1$ van de les.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="De regel van Simpson toegepast op een integraal van Fresnel" points={4} mit="Part II, Problem 5">
+
+De functie $\cos(t^2)$ heeft geen primitieve die met de gewone functies kan worden geschreven, dus haar integralen moeten numeriek worden berekend. Ze heten integralen van Fresnel (Fresnel integrals). Deze opgave gaat over
+
+<Formula label="De integraal van Fresnel van Opgave 5" tex="\int_0^a \cos(t^2)\,dt \qquad \text{met } a = \sqrt{\pi/2}" cite="mit" at="Part II, Problem 5, p. 2" />
+
+Maak met een rekenmachine, ingesteld op radialen, een tabel met waarden van $\cos(t^2)$, en benader de integraal met de regel van Simpson:
+
+<Formula label="Regel van Simpson" tex="\int_a^b f(x)\,dx \approx \frac{\Delta x}{3}\left(y_0 + 4y_1 + 2y_2 + 4y_3 + \cdots + 2y_{n-2} + 4y_{n-1} + y_n\right)" cite="reading2" at="p. 4" />
+
+Schrijf je benaderingen in zes decimalen. Elk vak accepteert een waarde die hoogstens $0.000005$ van de onze afwijkt, dus rond $a$ en de waarden in je tabel tijdens het rekenen niet af.
+
+Ter vergelijking: in vijf decimalen is de integraal $0.97745$. (Het opgavenblad van MIT geeft $1.22505$ als de exacte waarde. Dat getal is $\sqrt{\pi/2}$ maal de integraal, $1.253314 \times 0.977451$, dus het is niet de waarde om mee te vergelijken. De correctie is van ons.)
+
+<Part label="a" points={2}>
+
+Gebruik vier intervallen.
+
+<Hint>
+
+Vier intervallen van gelijke breedte van $0$ tot $a$ hebben vijf waarden van $t$ nodig. Wat is $t^2$ in elk ervan, als veelvoud van $\pi$?
+
+</Hint>
+
+<Hint>
+
+De gewichten voor vier intervallen zijn $1, 4, 2, 4, 1$, en de som wordt vermenigvuldigd met $\Delta x/3$, met $\Delta x = a/4$.
+
+</Hint>
+
+<Answer id="p5-a" label="Regel van Simpson, vier intervallen (6 decimalen):" value="0.978219" tolerance="0.000005" calc="p5-a-simpson-4" />
+
+<Solution>
+
+**Het idee.** Verdeel het interval in vier gelijke stukken, zet de integrand in de vijf punten in een tabel, en tel de waarden op met de gewichten $1, 4, 2, 4, 1$.
+
+<Step title="De tabel">
+
+Hier is $a = \sqrt{\pi/2} = 1.253314$ en $\Delta x = a/4 = 0.313329$. De punten zijn $t = i\,a/4$ met $i$ van 0 tot 4, dus daar is $t^2 = i^2\pi/32$:
+
+| $i$ | $t$ | $t^2$ | $\cos(t^2)$ | gewicht |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 1 |
+| 1 | 0,313329 | $\pi/32$ | 0,995185 | 4 |
+| 2 | 0,626657 | $\pi/8$ | 0,923880 | 2 |
+| 3 | 0,939986 | $9\pi/32$ | 0,634393 | 4 |
+| 4 | 1,253314 | $\pi/2$ | 0 | 1 |
+
+</Step>
+
+<Step title="Tel op met de gewichten">
+
+<Formula label="Regel van Simpson met vier intervallen" tex="\frac{0.313329}{3}\left(1 + 4 \times 0.995185 + 2 \times 0.923880 + 4 \times 0.634393 + 0\right) = 0.1044428 \times 9.366071 = 0.978219" cite="mit" at="Part II, Problem 5 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De waarde ligt $0.000768$ boven de integraal, $0.977451$: nauwkeurig tot op ongeveer drie decimalen, uit maar vijf waarden van de functie. De laatste waarde in de tabel is precies $0$, omdat $a$ zo gekozen is dat $a^2 = \pi/2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Gebruik acht intervallen.
+
+<Hint>
+
+De vijf punten van onderdeel (a) zijn om het andere punt in de nieuwe tabel terug te vinden, dus er zijn maar vier nieuwe waarden.
+
+</Hint>
+
+<Hint>
+
+De gewichten zijn nu $1, 4, 2, 4, 2, 4, 2, 4, 1$, en $\Delta x = a/8$.
+
+</Hint>
+
+<Answer id="p5-b" label="Regel van Simpson, acht intervallen (6 decimalen):" value="0.977503" tolerance="0.000005" calc="p5-b-simpson-8" />
+
+<Solution>
+
+**Het idee.** Hetzelfde, met de halve stapgrootte. De oude punten houden hun waarden, maar de meeste krijgen een nieuw gewicht.
+
+<Step title="De tabel">
+
+Nu is $\Delta x = a/8 = 0.156664$, de punten zijn $t = i\,a/8$ met $i$ van 0 tot 8, en daar is $t^2 = i^2\pi/128$:
+
+| $i$ | $t$ | $\cos(t^2)$ | gewicht |
+|---|---|---|---|
+| 0 | 0 | 1 | 1 |
+| 1 | 0,156664 | 0,999699 | 4 |
+| 2 | 0,313329 | 0,995185 | 2 |
+| 3 | 0,469993 | 0,975702 | 4 |
+| 4 | 0,626657 | 0,923880 | 2 |
+| 5 | 0,783321 | 0,817585 | 4 |
+| 6 | 0,939986 | 0,634393 | 2 |
+| 7 | 1,096650 | 0,359895 | 4 |
+| 8 | 1,253314 | 0 | 1 |
+
+</Step>
+
+<Step title="Tel op met de gewichten">
+
+De waarden met gewicht 4 zijn samen $3.152881$ en die met gewicht 2 samen $2.553458$:
+
+<Formula label="Regel van Simpson met acht intervallen" tex="\frac{0.156664}{3}\left(1 + 4 \times 3.152881 + 2 \times 2.553458 + 0\right) = 0.0522214 \times 18.718438 = 0.977503" cite="mit" at="Part II, Problem 5 (our own solution)" />
+
+</Step>
+
+<Step title="Controle: vergelijk de twee benaderingen">
+
+Met acht intervallen ligt de waarde maar $0.000052$ boven de integraal, tegen $0.000768$ met vier. Het halveren van de stapgrootte maakte de fout ongeveer 15 keer kleiner. Dat past bij de ruwe uitspraak in het college dat de fout van de regel van Simpson van de orde $(\Delta x)^4$ is (aantekeningen bij college 24, pagina 5): de halve stapgrootte zou ongeveer $\tfrac{1}{16}$ van de fout moeten geven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel I van Problem Set 6 van MIT (22 punten bij MIT, hier zonder score) is een lijst korte oefeningen uit sectie E van de Supplementary Notes van het vak. David Jerison, die ze schreef, werkte ze ook uit, in sectie S. Beide staan op MIT OpenCourseWare onder dezelfde licentie als de rest van het vak, dus ze zijn hier niet herschreven: open [de oefeningen (sectie E)](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/e_exrcs_scsn_1_7/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT (sectie S)](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/s_solutns_exrcis/).
+
+Een oefeningnummer zoals 4C-2 betekent sectie 4, groep C, oefening 2; de letters erna zijn de onderdelen. MIT gaf deze op, college voor college:
+
+| Voor | Oefeningen in sectie E |
+|---|---|
+| College 22: [volumes met schijven en schillen](/courses/18-01/volumes) | 4B-2e, g, 4B-5; 4C-1a, 4C-2, 4C-3; 4J-3 |
+| College 23: [gemiddelde waarde en kansen](/courses/18-01/average-value-and-probability) | 4D-2, 4D-3, 4D-5 |
+| College 24: [numeriek integreren](/courses/18-01/numerical-integration) | 3G-1a, d, 3G-4 |
+| College 27: [goniometrische integralen](/courses/18-01/trig-integrals), en directe substitutie | 5B-9, 5B-11, 5B-13, 5B-16; 5C-5, 5C-7, 5C-9, 5C-11 |
+
+Het opgavenblad van MIT noemt de laatste hiervan college 25, het nummer in de kalender van Fall 2006. In de collegelijst van OpenCourseWare, en op deze site, zijn goniometrische integralen college 27, na de herhaling voor het derde tentamen en het tentamen zelf. De lijst van MIT heeft ook drie oefeningen bij college 23 uit het leerboek van Simmons, en paragrafen van dat boek om te lezen. Die horen niet bij deze pagina.
