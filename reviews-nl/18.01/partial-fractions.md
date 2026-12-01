@@ -1,0 +1,19 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-1/18.01/partial-fractions.mdx / content-nl/year-1/18.01/partial-fractions.mdx.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Opening paragraph, "Dit college gaat over het integreren van **rationale functies**" | minor | Subject term without its English bracket at first use (the English bolds it as the lesson's topic). | "… van **rationale functies** (rational functions), quotiënten $P(x)/Q(x)$ van twee polynomen (polynomials). Zie transcript, pagina 1." (split so the two brackets do not stand side by side with the reference) |
+| 2 | "Ontbinden, opzetten, afdekken", step 3 "**Los** de coëfficiënten **op**"; also Summary "los de coëfficiënten op" | minor | Calque of "solve for the coefficients": in Dutch you solve an equation, you determine coefficients. The frontmatter summary and flashcard already say "bepaal". | "3. **Bepaal** de coëfficiënten (pagina 2)."; Summary: "… per kwadratische factor; bepaal de coëfficiënten." |
+| 3 | "De vermomming", "De opgave is de vermomming ongedaan te maken" | minor | "De opgave" reads as "the exercise"; English "The job" means the task. | "Het is de taak de vermomming ongedaan te maken (transcript, pagina 2)." |
+| 4 | "Herhaalde factoren", "Het lijkt op een getal schrijven in het tweetallig stelsel" | minor | Bare infinitive phrase after "lijkt op" reads awkwardly. | "Het lijkt op het schrijven van een getal in het tweetallig stelsel (base 2): …" |
+| 5 | "Herhaalde factoren", "Eigenlijk lossen de drie onbekenden een vermomd 3-bij-3-stelsel op" | minor | Literal: unknowns do not solve a system, they are its solution (the English is loose too, see report). | "Eigenlijk zijn de drie onbekenden de oplossing van een vermomd 3-bij-3-stelsel, en hoe groter de noemer, hoe meer rekenwerk (pagina 7):" |
+| 6 | "Kwadratische factoren", "Boven een kwadratische factor (quadratic factor) is de teller (numerator)" | minor | "teller" is first used without bracket in the slip note just above ("De aantekeningen schrijven de teller …"); a bracket there would be nested, so the bracket here is acceptable, but "de noemer (denominator)" never gets one: "noemer" first appears with "(common denominator)" only. Acceptable as is; optional: give "noemer" its own bracket in step 1. | "1. **Ontbind** de noemer (denominator) in factoren: …" (optional) |
+| 7 | "Kwadratische factoren", "Daarna integreert elk stuk (pagina 11)" | minor | Intransitive "integreert" is an anglicism ("each piece integrates"). | "Daarna kun je elk stuk integreren (pagina 11):" |
+| 8 | "Kwadratische factoren", "De aantekeningen doen het vergelijkbare …" | minor | "doen" for "do (an example)" is a calque. | "De aantekeningen werken het vergelijkbare voorbeeld $\frac{1}{(x^2 + 1)(x - 1)}$ uit (aantekeningen, pagina's 2–3)." |
+| 9 | "Als de teller te groot is", "… $\int\frac{dx}{(x^2 + 1)^{10}}$, dat $x = \tan u$ verandert in $\int\cos^{18}u\,du$" | minor | Who does what is unclear: it can be read as "which changes into $x = \tan u$". | "… en $\int\frac{dx}{(x^2 + 1)^{10}}$, dat de substitutie $x = \tan u$ omzet in $\int\cos^{18}u\,du$, een goniometrische integraal (trigonometric integral). Zie aantekeningen, pagina 3." |
+
+Overall: a faithful and complete translation; every sentence, quiz choice, worked example and the cosmology callout say what the English says, and the decided terms (de breuksplitsing, de afdekmethode, de staartdeling, de polynoom) are used consistently. The findings are calques and a few bracket placements; no meaning, maths or number errors.
+
+## Resolution (2026-12-01, by the translator)
+
+8 of 9 minor findings fixed; the optional second bracket on noemer declined (already bracketed in another form). Status set to reviewed. Parity check: OK.

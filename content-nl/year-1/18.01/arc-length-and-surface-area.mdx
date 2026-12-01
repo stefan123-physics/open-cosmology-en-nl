@@ -1,0 +1,118 @@
+---
+translatedFrom: "b3e984740587"
+status: reviewed
+title: Booglengte, oppervlakte en geparametriseerde krommen
+summary: "Verdeel een kromme in piepkleine rechte stukjes: elk stukje heeft lengte ds = √(dx² + dy²) = √(1 + (dy/dx)²) dx, en als je ze optelt, krijg je de booglengte. Voor de cirkel geeft dat de arcsinus, en daarmee een echte definitie van radialen. Als je een kromme om de x-as wentelt, beschrijft elk stukje een band met oppervlakte 2πy ds; voor een bol geeft dat 2πa maal de breedte van de plak, hetzelfde voor elke plak van dezelfde breedte. Ten slotte beschrijven geparametriseerde krommen x(t), y(t) banen, zoals een cirkel die tegen de klok in wordt doorlopen."
+quiz:
+  - question: "Het booglengte-element voor een grafiek $y = f(x)$ is…"
+    choices: ["$ds = \\sqrt{1 + f'(x)^2}\\,dx$", "$ds = \\sqrt{1 + f''(x)}\\,dx$", "$ds = (1 + f'(x))\\,dx$", "$ds = f'(x)\\,dx$"]
+    explanation: "Haal uit $(ds)^2 = (dx)^2 + (dy)^2$ de factor $dx$ naar buiten: $ds = \\sqrt{1 + (dy/dx)^2}\\,dx$. Let op: $f'(x)^2$ is niet $f''(x)$."
+  - question: "De lengte van de lijn $y = 3x$ van $x = 0$ tot $x = 2$ is…"
+    choices: ["$6$", "$2\\sqrt{10} \\approx 6.32$", "$8$", "$\\sqrt{10}$"]
+    explanation: "$\\int_0^2\\sqrt{1 + 9}\\,dx = 2\\sqrt{10}$, de schuine zijde van een driehoek met zijden 2 en 6."
+  - question: "Een bol met straal $a$ wordt gesneden door twee evenwijdige vlakken op afstand $h$ van elkaar (die allebei de bol snijden). De oppervlakte van de band ertussen is…"
+    choices: ["$2\\pi ah$", "$\\pi a^2 h$", "dat hangt af van waar de band ligt", "$4\\pi a^2 h$"]
+    explanation: "$\\int_{x_1}^{x_2}2\\pi y\\,ds = \\int_{x_1}^{x_2}2\\pi a\\,dx = 2\\pi a(x_2 - x_1)$, overal op de bol hetzelfde."
+  - question: "De kromme $x = 2\\cos t$, $y = 3\\sin t$ is…"
+    choices: ["een cirkel met straal 2", "een ellips $\\frac{x^2}{4} + \\frac{y^2}{9} = 1$, tegen de klok in doorlopen", "een ellips, met de klok mee doorlopen", "een parabool"]
+    explanation: "$\\frac{x^2}{4} + \\frac{y^2}{9} = \\cos^2 t + \\sin^2 t = 1$; ze begint in $(2, 0)$ en bereikt $(0, 3)$ bij $t = \\pi/2$, dus ze loopt tegen de klok in."
+flashcards:
+  - front: "Booglengte"
+    back: "$ds = \\sqrt{dx^2 + dy^2} = \\sqrt{1 + (dy/dx)^2}\\,dx$, en de lengte van $x = a$ tot $b$ is $\\int_a^b\\sqrt{1 + f'(x)^2}\\,dx$."
+  - front: "Oppervlakte van een omwentelingsoppervlak (om de x-as)"
+    back: "Elk stukje kromme beschrijft een band met oppervlakte $2\\pi y\\,ds$, dus de oppervlakte is $\\int 2\\pi y\\,ds$."
+  - front: "Oppervlakte van een plak van een bol met straal $a$"
+    back: "$2\\pi a(x_2 - x_1)$: ze hangt alleen af van de breedte van de plak. Halve bol $2\\pi a^2$, bol $4\\pi a^2$."
+  - front: "Geparametriseerde kromme"
+    back: "$x = x(t)$, $y = y(t)$: een baan; $t$ is de parameter (denk aan de tijd). Elimineer $t$ om de vorm te vinden; vul waarden van $t$ in om de richting te vinden."
+leadsTo:
+  - "Poolcoördinaten, een andere manier om krommen te beschrijven."
+  - "Niet-euclidische meetkunde: een gekromde ruimte wordt beschreven door haar regel voor ds², de metriek."
+---
+
+Na de integratietechnieken (techniques of integration) keert de cursus terug naar de meetkunde (geometry), als voorbereiding op de analyse in meer variabelen (multivariable calculus), zie transcript, pagina 1. De aantekeningen bij dit college zijn verdeeld: de booglengte begint in de aantekeningen bij college 30, en de oppervlakte (surface area) staat in de aantekeningen bij college 31.
+
+## Booglengte
+
+Denk aan kilometerpaaltjes (mileage markers) langs een kronkelende weg: de afstand $s$ langs de weg is de **booglengte** (arc length), zie transcript, pagina 1. Zet, net als bij sommen van Riemann (Riemann sums), punten boven $x_1, x_2, \ldots$ en verbind ze door rechte lijnstukken (segments). Elk lijnstuk heeft een horizontale zijde $\Delta x$ en een verticale zijde $\Delta y$, dus zijn lengte ligt dicht bij de lengte $\Delta s$ van de kromme tussen de punten, en in de limiet (limit) is dat exact (pagina 1):
+
+<Formula label="Booglengte-element" tex="(ds)^2 = (dx)^2 + (dy)^2, \qquad ds = \sqrt{dx^2 + dy^2} = \sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx" cite="reading3" at="pp. 1–2" />
+
+Hier is $ds$ één symbool, en $ds^2$ betekent $(ds)^2$; dit is de eerste keer dat kwadraten van oneindig kleine grootheden (infinitesimals) voorkomen (pagina's 1–2; aantekeningen bij college 30, pagina's 4–5). De lengte van de grafiek van $y = f(x)$ van $x = a$ tot $x = b$ is (transcript, pagina 2):
+
+<Formula label="Booglengte" tex="s = \int_a^b \sqrt{1 + f'(x)^2}\,dx" cite="reading3" at="p. 2" />
+
+Let op: $f'(x)^2$, het kwadraat van de helling (slope), is niet $f''(x)$ (pagina 2). En de grenzen $a$, $b$ zijn plaatsen op de $x$-as, geen kilometerpaaltjes $s_0$, $s_n$ (pagina 3).
+
+**Met een rechte lijn** kun je de formule controleren: voor $y = mx$ is $ds = \sqrt{1 + m^2}\,dx$, en de lengte van 0 tot 10 is $10\sqrt{1 + m^2}$, de schuine zijde (hypotenuse) volgens de stelling van Pythagoras (pagina 3). Waar het om gaat: zodra het geval van de rechte lijn klopt, kan de analyse elke kromme aan door haar in piepkleine rechte stukjes te verdelen (pagina 3).
+
+## De cirkel en de betekenis van radialen
+
+Neem de halve cirkel (semicircle) $y = \sqrt{1 - x^2}$ en meet de boog van $x = 0$ tot $x = a$; noem zijn lengte $\alpha$ (transcript, pagina 4). Dan is $y' = -x/\sqrt{1 - x^2}$ en $1 + (y')^2 = \frac{1}{1 - x^2}$ (pagina 4; aantekeningen bij college 30, pagina 6):
+
+<Formula label="Boog van een cirkel" tex="\alpha = \int_0^a \frac{dx}{\sqrt{1 - x^2}} = \sin^{-1}a, \qquad\text{dat wil zeggen,}\qquad \sin\alpha = a" cite="reading3" at="p. 4" />
+
+Dit is meer dan een berekening (pagina's 4–5). Het zegt dat de booglengte langs de eenheidscirkel (unit circle), de hoek in radialen (radians), de arcsinus (arcsine) van de horizontale afstand is. Radialen werden altijd al beschreven als booglengte; nu worden ze zo **gedefinieerd**, en de sinus wordt gedefinieerd als de inverse van de arcsinus, net zoals eerst de logaritme als integraal werd gedefinieerd en daarna de exponentiële functie (pagina 5).
+
+## Een parabool
+
+Voor $y = x^2$ is $ds = \sqrt{1 + 4x^2}\,dx$, dus de lengte van 0 tot $a$ is $\int_0^a\sqrt{1 + 4x^2}\,dx$ (transcript, pagina 5). Die integraal is al een antwoord, maar je kunt haar uitrekenen met de substitutie $x = \frac{1}{2}\tan u$, een lange berekening (pagina's 5–6):
+
+<Formula label="Lengte van een parabool" tex="\int_0^a \sqrt{1 + 4x^2}\,dx = \left[\frac{1}{4}\ln\left(2x + \sqrt{1 + 4x^2}\right) + \frac{1}{2}x\sqrt{1 + 4x^2}\right]_0^a" cite="reading3" at="p. 6" />
+
+De factor $\frac{1}{2}$ in de substitutie maakt $4x^2 = \tan^2 u$ (pagina 6). Terug in de variabele $x$ zijn de grenzen de oorspronkelijke (pagina's 6–7). Het voorbeeld van de aantekeningen is de geparametriseerde kromme (parametric curve) $x = t^2$, $y = t^3$ (zie de laatste paragraaf), waarvan de lengte van $t = 0$ tot 1 gelijk is aan $\frac{1}{27}\left(13^{3/2} - 4^{3/2}\right)$ (aantekeningen bij college 31, pagina 1).
+
+## Oppervlakte van een omwentelingsoppervlak
+
+Wentel $y = x^2$ om de $x$-as: dat geeft een trompet, en we willen de oppervlakte van het metaal, niet de inhoud (transcript, pagina 7). Een klein stukje kromme met lengte $ds$ op hoogte $y$ beschrijft een band. De oppervlakte daarvan is de lengte van het stukje maal de omtrek (circumference): een schuin stukje geeft meer oppervlakte dan een horizontaal stukje, evenredig met zijn lengte (pagina 7; aantekeningen bij college 31, pagina 2):
+
+<Formula label="Oppervlakte-element" tex="dA = 2\pi y\,ds" cite="reading3" at="p. 7" />
+
+Voor de trompet van 0 tot $a$ is de oppervlakte $\int_0^a 2\pi x^2\sqrt{1 + 4x^2}\,dx$, die met dezelfde substitutie uit te rekenen is, met veel werk (pagina's 7–8). (De aantekeningen wentelen in plaats daarvan de kromme $x = t^2$, $y = t^3$, met een vergelijkbare substitutie: aantekeningen bij college 31, pagina's 2–3.) Het gaat erom dat je zulke integralen opzet; een programma kan ze uitrekenen (pagina 8).
+
+Voor een **bol** (sphere) met straal (radius) $a$ is $y = \sqrt{a^2 - x^2}$, en dezelfde algebra als bij de cirkel geeft $ds = \frac{a}{\sqrt{a^2 - x^2}}\,dx$ (pagina's 8–9). Het deel tussen $x_1$ en $x_2$ heeft de oppervlakte (pagina's 8–9; aantekeningen bij college 31, pagina's 3–4):
+
+<Formula label="Een plak van een bol" tex="A = \int_{x_1}^{x_2} 2\pi\sqrt{a^2 - x^2}\cdot\frac{a}{\sqrt{a^2 - x^2}}\,dx = \int_{x_1}^{x_2} 2\pi a\,dx = 2\pi a\,(x_2 - x_1)" cite="reading3" at="p. 9" />
+
+De wortels vallen tegen elkaar weg. Een halve bol (hemisphere), met $x_1 = 0$ en $x_2 = a$, heeft oppervlakte $2\pi a^2$, en de hele bol, met $x_1 = -a$ en $x_2 = a$, heeft $4\pi a^2$ (pagina 9). Elke plak van dezelfde breedte heeft dus dezelfde oppervlakte, bij de evenaar of bij een pool. (Het transcript heeft "$x_1 = a$" voor de hele bol, waar het $-a$ bedoelt, pagina 9.) Wentelen om de $y$-as gaat op dezelfde manier (pagina 9).
+
+## Geparametriseerde krommen
+
+Het laatste onderwerp begint de overstap naar denken in meer variabelen (transcript, pagina 10). Een **geparametriseerde kromme** geeft $x = x(t)$ en $y = y(t)$. Zie de parameter $t$ als de tijd, en de kromme als een **baan** (trajectory) die door $(x(0), y(0))$ gaat, dan door $(x(1), y(1))$, enzovoort (pagina 10). Voorbeeld (pagina 10; aantekeningen bij college 30, pagina 7):
+
+<Formula label="Een cirkel, geparametriseerd" tex="x = a\cos t, \quad y = a\sin t \quad\Rightarrow\quad x^2 + y^2 = a^2(\cos^2 t + \sin^2 t) = a^2" cite="reading3" at="p. 10" />
+
+De baan is dus een cirkel met straal $a$. Vul waarden in om de richting te vinden: $t = 0$ geeft $(a, 0)$, $t = \pi/2$ geeft $(0, a)$, dus de baan loopt **tegen de klok in** (counterclockwise) en is bij $t = 2\pi$ na een hele ronde terug bij het begin, zoals een planeet in haar baan (pagina's 10–11). Het booglengte-element is $ds = \sqrt{(dx)^2 + (dy)^2} = a\,dt$ (aantekeningen bij college 30, pagina 8). De aantekeningen werken ook $x = 2\sin t$, $y = \cos t$ uit, een ellips $\frac{x^2}{4} + y^2 = 1$ die met de klok mee (clockwise) wordt doorlopen (aantekeningen bij college 30, pagina 8).
+
+<WorkedExample title="Een kromme, een planeet en een ellips">
+<Problem>
+(a) Bepaal de lengte van $y = x^{3/2}$ van $x = 0$ tot $x = 4$. (b) Welk deel van het aardoppervlak (straal 6371 km, opgevat als een bol) ligt binnen 1000 km van het equatorvlak (equatorial plane), gemeten langs de as? (c) Beschrijf de kromme $x = 2\cos t$, $y = 3\sin t$.
+</Problem>
+<Step title="(a) Booglengte">
+$y' = \frac{3}{2}x^{1/2}$, dus $ds = \sqrt{1 + \frac{9x}{4}}\,dx$ en de lengte is $\frac{8}{27}\Big[\left(1 + \frac{9x}{4}\right)^{3/2}\Big]_0^4 = \frac{8}{27}\left(10^{3/2} - 1\right) \approx 9.07$.
+</Step>
+<Step title="(b) Een band van de bol">
+De band heeft breedte $x_2 - x_1 = 2000$ km langs de as, dus zijn oppervlakte is $2\pi a \times 2000$, en de hele bol is $2\pi a \times 2a$. Het deel is $\frac{2000}{2 \times 6371} \approx 0.157$, ongeveer 16%. Omdat de oppervlakte van een plak alleen van haar breedte afhangt, hoef je verder niets te weten over de vorm van de band.
+</Step>
+<Step title="(c) Een ellips">
+$\frac{x^2}{4} + \frac{y^2}{9} = \cos^2 t + \sin^2 t = 1$: een ellips met halve assen (semi-axes) 2 en 3. Bij $t = 0$ is ze in $(2, 0)$, bij $t = \pi/2$ in $(0, 3)$: tegen de klok in.
+</Step>
+</WorkedExample>
+
+<Plot variable="s" domain={[-3.5, 3.5]} range={[-3.5, 3.5]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "2*cos(s)", y: "3*sin(s)", range: [0, 6.2832], label: "x = 2 cos t, y = 3 sin t" }
+  ]}
+  points={[{ x: 2, y: 0, label: "t = 0" }, { x: 0, y: 3, label: "t = π/2" }]}
+  caption="De ellips van uitgewerkt voorbeeld (c), $x = 2\cos t$, $y = 3\sin t$, getekend uit de parameterformules. Ze begint in $(2, 0)$ bij $t = 0$, bereikt $(0, 3)$ bij $t = \pi/2$ en loopt tegen de klok in. (De twee assen kunnen op verschillende schalen getekend zijn.)" />
+
+<Callout kind="cosmology" title="Afstand meten in een gekromde ruimte">
+De regel $(ds)^2 = (dx)^2 + (dy)^2$ is de stelling van Pythagoras voor een oneindig kleine stap, en hij beschrijft een plat vlak. Gauss zag in dat een gekromd oppervlak (curved surface) vastligt door zijn eigen regel voor $ds^2$, zijn **metriek** (metric), en de kosmologie beschrijft de meetkunde van het hele heelal op dezelfde manier: in een gesloten of open heelal is de afstand langs een pad de integraal van $ds$ met een metriek die niet euclidisch is.
+</Callout>
+
+## Samenvatting
+
+- Booglengte: $ds = \sqrt{dx^2 + dy^2} = \sqrt{1 + (dy/dx)^2}\,dx$; lengte $= \int_a^b\sqrt{1 + f'(x)^2}\,dx$.
+- Voor de eenheidscirkel is de booglengte de arcsinus: dat definieert radialen, en daarna de sinus.
+- Omwentelingsoppervlak (surface of revolution) om de $x$-as: $dA = 2\pi y\,ds$; een plak van een bol heeft oppervlakte $2\pi a$ maal haar breedte.
+- Geparametriseerde kromme $x(t)$, $y(t)$: elimineer $t$ voor de vorm, vul waarden van $t$ in voor de richting; $x = a\cos t$, $y = a\sin t$ is een cirkel die tegen de klok in wordt doorlopen.

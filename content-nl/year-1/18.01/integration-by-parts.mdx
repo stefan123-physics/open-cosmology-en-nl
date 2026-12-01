@@ -1,0 +1,112 @@
+---
+translatedFrom: "5054a6af263c"
+status: reviewed
+title: Partieel integreren en reductieformules
+summary: "Breuksplitsing werkt altijd, al kan het algemene geval een machine nodig hebben. Dan de laatste techniek: partieel integreren, ∫uv′ dx = uv − ∫u′v dx, de productregel achterstevoren gelezen. Kies u zo dat ze eenvoudiger wordt als je haar differentieert, en v′ zo dat ze niet lastiger wordt als je haar integreert. Herhaald toegepast geeft het reductieformules, zoals voor ∫(ln x)ⁿ dx en ∫xⁿeˣ dx, en het berekent het volume van een exponentieel wijnglas op twee manieren."
+quiz:
+  - question: "Om $\\int x\\cos x\\,dx$ partieel te integreren, is de betere keuze…"
+    choices: ["$u = x$, $v' = \\cos x$", "$u = \\cos x$, $v' = x$", "$u = x\\cos x$, $v' = 1$", "geen van beide werkt"]
+    explanation: "Differentiëren maakt $x$ eenvoudiger (1), en integreren van $\\cos x$ geeft $\\sin x$, niet lastiger. De andere keuze verhoogt de macht van $x$."
+  - question: "$\\int \\ln x\\,dx = $"
+    choices: ["$\\frac{1}{x} + c$", "$x\\ln x - x + c$", "$x\\ln x + c$", "$\\frac{(\\ln x)^2}{2} + c$"]
+    explanation: "Met $u = \\ln x$, $v' = 1$: $x\\ln x - \\int x \\cdot \\frac{1}{x}\\,dx = x\\ln x - x + c$."
+  - question: "Met $G_n(x) = \\int x^n e^x\\,dx$ is de reductieformule…"
+    choices: ["$G_n = x^n e^x - nG_{n-1}$", "$G_n = x^n e^x + nG_{n-1}$", "$G_n = nG_{n-1}$", "$G_n = x^n e^x - G_{n-1}$"]
+    explanation: "Neem $u = x^n$, $v' = e^x$: $\\int x^n e^x\\,dx = x^n e^x - \\int nx^{n-1}e^x\\,dx$."
+  - question: "$\\int_0^1 x e^x\\,dx = $"
+    choices: ["$1$", "$e - 1$", "$e$", "$\\frac{e}{2}$"]
+    explanation: "$\\big[xe^x - e^x\\big]_0^1 = (e - e) - (0 - 1) = 1$."
+flashcards:
+  - front: "Partieel integreren"
+    back: "$\\int uv'\\,dx = uv - \\int u'v\\,dx$, of $\\int_a^b uv'\\,dx = \\Big[uv\\Big]_a^b - \\int_a^b u'v\\,dx$: de productregel $(uv)' = u'v + uv'$, geïntegreerd."
+  - front: "u en v′ kiezen"
+    back: "Kies een $u$ die eenvoudiger wordt als je haar differentieert (een macht van $x$, een logaritme) en een $v'$ die niet lastiger wordt als je haar integreert ($e^x$, $\\sin x$, $\\cos x$, 1)."
+  - front: "Twee reductieformules"
+    back: "$F_n = \\int(\\ln x)^n dx = x(\\ln x)^n - nF_{n-1}$; $G_n = \\int x^n e^x dx = x^n e^x - nG_{n-1}$."
+leadsTo:
+  - "Geparametriseerde krommen en booglengte."
+  - "In het aantal fotonen in zwartelichaamsstraling komt de integraal van x²/(eˣ − 1) voor, die je kunt berekenen door partieel te integreren."
+---
+
+Het college maakt eerst de breuksplitsing (partial fractions) in het algemeen af en gaat dan naar de laatste integratietechniek (technique of integration) van de cursus (transcript, pagina's 1 en 5).
+
+## Breuksplitsing in het algemeen
+
+De volledige methode is: **stap 0**, een staartdeling (long division), zodat de rest (remainder) een lagere graad (degree) heeft dan de noemer (denominator); **stap 1**, ontbind de noemer in factoren; **stap 2**, zet op (set up); **stap 3**, los op (transcript, pagina 1; stappen 1–3 zijn die van het vorige college). De opzet volgt een patroon. Een lineaire factor tot de vierde macht krijgt vier termen met constante tellers (numerators), één per macht. Elke macht van een kwadratische factor (quadratic factor) krijgt een term met een **lineaire** teller, en die teller blijft lineair als de macht stijgt (pagina 2). Voor een noemer van graad 12 zoals $(x + 2)^4(x^2 + 2x + 3)(x^2 + 4)^3$ (zoals het voorbeeld van het college hier is gereconstrueerd) is de opzet
+
+<Formula label="Een algemene opzet" tex="\frac{A_1}{x + 2} + \frac{A_2}{(x + 2)^2} + \frac{A_3}{(x + 2)^3} + \frac{A_4}{(x + 2)^4} + \frac{B_0x + C_0}{x^2 + 2x + 3} + \frac{B_1x + C_1}{x^2 + 4} + \frac{B_2x + C_2}{(x^2 + 4)^2} + \frac{B_3x + C_3}{(x^2 + 4)^3}" cite="reading2" at="p. 2" />
+
+met 12 onbekenden, evenveel als het aantal coëfficiënten van een teller van graad hoogstens 11 (pagina 2). Dat zijn twaalf vergelijkingen met twaalf onbekenden; afdekken (cover-up) vindt alleen $A_4$, en de rest is werk voor een machine (pagina's 2–3). Nog twee tegenvallers: een grote polynoom (polynomial) ontbinden is in de praktijk zelf al moeilijk (pagina 1), en elk stuk moet daarna nog geïntegreerd worden (pagina 3). Zo is $\int\frac{x\,dx}{(x^2 + 4)^3} = -\frac{1}{4}(x^2 + 4)^{-2} + c$ met slim raden (advanced guessing), terwijl $\int\frac{dx}{(x^2 + 4)^3}$ de substitutie $x = 2\tan u$ nodig heeft. Die geeft $\frac{1}{32}\int\cos^4u\,du$, en dan de verdubbelingsformule (double-angle formula), enzovoort (pagina 4). De kwadratische uitdrukking $x^2 + 2x + 3$ vraagt om kwadraatafsplitsen (completing the square), zie pagina 5. De methode **werkt altijd**, misschien langzaam; de antwoorden zijn echt zo ingewikkeld, en computerprogramma's doen het routinematig (pagina 5).
+
+## Partieel integreren
+
+Partieel integreren (integration by parts) is de productregel (product rule), achterstevoren gelezen (transcript, pagina 5; aantekeningen, pagina 1). Schrijf $(uv)' = u'v + uv'$ als $uv' = (uv)' - u'v$ en integreer; als je een afgeleide (derivative) integreert, krijg je de functie terug (pagina's 5–6):
+
+<Formula label="Partieel integreren" tex="\int u\,v'\,dx = u\,v - \int u'\,v\,dx" cite="reading2" at="pp. 5–6" />
+
+en voor een bepaalde integraal (definite integral) volgens de hoofdstelling (fundamental theorem), zie pagina 6 en aantekeningen, pagina 2:
+
+<Formula label="Partieel integreren, bepaalde integraal" tex="\int_a^b u\,v'\,dx = \Big[u\,v\Big]_a^b - \int_a^b u'\,v\,dx" cite="reading1" at="p. 2" />
+
+Een andere notatie is $\int u\,dv = uv - \int v\,du$ (aantekeningen, pagina 2). Ondanks de naam heeft partieel integreren niets te maken met het splitsen in partiële breuken, de breuksplitsing (transcript, pagina 5).
+
+**Voorbeeld: $\int\ln x\,dx$.** Het ziet er hopeloos uit, maar neem $u = \ln x$, die mooier wordt als je haar differentieert, $u' = 1/x$; en $v' = 1$, dus $v = x$ (pagina 6). Dan (pagina 6; aantekeningen, voorbeeld 2, pagina 2):
+
+<Formula label="Integraal van de logaritme" tex="\int \ln x\,dx = x\ln x - \int x\cdot\frac{1}{x}\,dx = x\ln x - x + c" cite="reading2" at="p. 6" />
+
+De aantekeningen controleren dit met slim raden: $(x\ln x)' = \ln x + 1$, dus trek je $x$ af (aantekeningen, pagina 2). Ze werken ook $\int\tan^{-1}x\,dx = x\tan^{-1}x - \frac{1}{2}\ln(1 + x^2) + c$ uit, met $u = \tan^{-1}x$, $v' = 1$ (aantekeningen, voorbeeld 1, pagina 1).
+
+## Reductieformules
+
+Neem voor $\int(\ln x)^2\,dx$ de keuze $u = (\ln x)^2$ en $v = x$. Dan is $u' = 2\ln x\cdot\frac{1}{x}$, de $x$ en de $\frac{1}{x}$ vallen tegen elkaar weg, en wat overblijft is de vorige integraal (transcript, pagina's 6–7). Dezelfde stap werkt voor elke macht. Met $F_n(x) = \int(\ln x)^n\,dx$ (zonder de constante) geeft die stap een **reductieformule** (reduction formula), zie pagina 7 en aantekeningen, voorbeeld 3, pagina 2:
+
+<Formula label="Reductieformule voor machten van de logaritme" tex="F_n(x) = x(\ln x)^n - n\,F_{n-1}(x)" cite="reading2" at="p. 7" />
+
+Vanaf $F_0(x) = \int dx = x$ geeft ze $F_1 = x\ln x - x$ en $F_2 = x(\ln x)^2 - 2(x\ln x - x)$ (pagina 8). Elke stap verlaagt $n$ met één, tot je de bodem bereikt (pagina 7).
+
+Voor $\int x^n e^x\,dx$ doet de keuze ertoe: neem $u = x^n$, die een graad lager wordt als je haar differentieert, en $v' = e^x$, die hetzelfde blijft als je haar integreert; andersom kom je niet verder (pagina 8). Met $G_n(x) = \int x^n e^x\,dx$ (pagina's 8–9; aantekeningen, voorbeeld 4, pagina's 2–3):
+
+<Formula label="Reductieformule voor machten maal de exponentiële functie" tex="G_n(x) = x^n e^x - n\,G_{n-1}(x), \qquad G_0 = e^x, \qquad G_1 = x e^x - e^x" cite="reading2" at="p. 9" />
+
+(Op pagina 9 schrijft de docent eerst $xe^x - x$, en hij verbetert dat op pagina 10.) De methode maakt kans als de ene factor eenvoudiger wordt door te differentiëren en de andere niet lastiger door te integreren, zoals bij $x^n e^x$, $x^n\cos x$, $x^n\sin x$ en machten van de logaritme; alleen oefening leert het je (pagina 9). Slim raden werkt ook voor veel van deze integralen (pagina 10).
+
+De aantekeningen voegen een waarschuwing toe: verander deze integralen een beetje en er is helemaal geen formule meer voor, bijvoorbeeld voor $\int(\tan^{-1}x)^2\,dx$ of $\int\frac{e^x}{x}\,dx$. Dan is de integraal zelf het antwoord; het gaat erom dat je haar opzet, en een computer kan haar uitrekenen (aantekeningen, pagina 3).
+
+## Het exponentiële wijnglas
+
+Wentel de kromme $y = e^x$ om de $y$-as, tussen de hoogten $y = 1$ en $y = e$ (dus $0 \le x \le 1$), zodat je een wijnglas krijgt, en bepaal hoeveel erin past (transcript, pagina 10). Met **schijven** (disks): horizontale plakken met straal (radius) $x = \ln y$ (pagina's 10–11):
+
+<Formula label="Wijnglas met schijven" tex="V = \int_1^e \pi(\ln y)^2\,dy = \pi\Big[y(\ln y)^2 - 2(y\ln y - y)\Big]_1^e = \pi(e - 2)" cite="reading2" at="pp. 10–11" />
+
+met $F_2$. Met **schillen** (shells): verticale stroken (strips) bij $x$, van de hoogte $e^x$ tot $e$ (pagina 11):
+
+<Formula label="Wijnglas met schillen" tex="V = \int_0^1 (e - e^x)\,2\pi x\,dx = 2\pi e\int_0^1 x\,dx - 2\pi\int_0^1 x e^x\,dx = \pi e - 2\pi \cdot 1" cite="reading2" at="pp. 11–12" />
+
+met $G_1$: $\int_0^1 xe^x\,dx = \big[xe^x - e^x\big]_0^1 = 1$. Beide geven $\pi(e - 2) \approx 2.26$. (Het college zegt hiervoor "$\pi e - 2$", en verbetert de volgende keer een ontbrekend minteken in de berekening, pagina's 11 en 12.)
+
+<WorkedExample title="Drie integralen, partieel geïntegreerd">
+<Problem>
+Bereken (a) $\int_0^{\pi/2}x\cos x\,dx$, (b) $\int_0^1 x^2e^x\,dx$, (c) $\int_1^e x\ln x\,dx$.
+</Problem>
+<Step title="(a) $u = x$, $v' = \cos x$">
+$\int x\cos x\,dx = x\sin x - \int\sin x\,dx = x\sin x + \cos x + c$. Van 0 tot $\pi/2$: $\left(\frac{\pi}{2} + 0\right) - (0 + 1) = \frac{\pi}{2} - 1 \approx 0.571$.
+</Step>
+<Step title="(b) De reductieformule">
+$G_2 = x^2e^x - 2G_1 = x^2e^x - 2(xe^x - e^x)$. Bij 1 is dit $e - 2(e - e) = e$; bij 0 is het $0 - 2(0 - 1) = 2$. De integraal is dus $e - 2 \approx 0.718$.
+</Step>
+<Step title="(c) $u = \ln x$, $v' = x$">
+$\int x\ln x\,dx = \frac{x^2}{2}\ln x - \int\frac{x^2}{2}\cdot\frac{1}{x}\,dx = \frac{x^2}{2}\ln x - \frac{x^2}{4} + c$. Van 1 tot $e$: $\left(\frac{e^2}{2} - \frac{e^2}{4}\right) - \left(0 - \frac{1}{4}\right) = \frac{e^2 + 1}{4} \approx 2.097$.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Fotonen tellen">
+Het aantal fotonen (photons) per volume-eenheid in zwartelichaamsstraling (black-body radiation) is evenredig met $\int_0^\infty\frac{x^2\,dx}{e^x - 1}$. Schrijf $\frac{1}{e^x - 1} = e^{-x} + e^{-2x} + e^{-3x} + \cdots$; twee keer partieel integreren geeft $\int_0^\infty x^2e^{-kx}\,dx = \frac{2}{k^3}$, dus de integraal is $2\left(1 + \frac{1}{2^3} + \frac{1}{3^3} + \cdots\right) = 2\zeta(3) \approx 2.404$. Die $\zeta(3)$ is dezelfde als in de formule voor het aantal fotonen in de kosmische achtergrondstraling.
+</Callout>
+
+## Samenvatting
+
+- Breuksplitsing werkt altijd, maar grote gevallen vragen om een staartdeling, moeilijk ontbinden, veel onbekenden en verschillende technieken voor de stukken.
+- Partieel integreren: $\int uv'\,dx = uv - \int u'v\,dx$, de productregel, geïntegreerd.
+- Kies $u$ zo dat ze eenvoudiger wordt door te differentiëren, en $v'$ zo dat ze niet lastiger wordt door te integreren.
+- Reductieformules: $F_n = x(\ln x)^n - nF_{n-1}$, $G_n = x^ne^x - nG_{n-1}$.
+- Schijven en schillen geven hetzelfde volume van het wijnglas, $\pi(e - 2)$.
