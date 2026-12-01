@@ -1,0 +1,20 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-1/8.01/8-01-problem-set-10.mdx / content-nl/year-1/8.01/8-01-problem-set-10.mdx.
+
+What I checked first for this problem set. Every statement asks what its answer box checks, with the same lists as in English: 1(a) $M$, $R$; 1(b) the number "in eenheden van $10^{-5}\ \text{kg}\,\text{m}^2$" with the typing example "zou je 2,5 typen" (the box accepts a decimal comma); 2(a) $R$, $M_1$, $M_2$; 2(b) adds $M_b$, $g$; 2(c) adds $d$; 3(a) and 3(c) "in newton"; 3(b) "in graden" (the box's `unit="graden"` is display text, as in the reviewed Set 6); 4(a) $m$, $\alpha$, $h$, $d$, $g$ with $N_1$ the larger force; 4(b) $m$, $\alpha$, $h$, $g$; 5(a) and 5(b) $m$, $g$, $R$, $\mu$ with the counterclockwise rotation; 6(a) $R$, $m$, $g$, $m_p$, $\beta$; 6(b) adds $d$. The typing instructions match (`alpha`, `beta`, `mu`, `M1`, `Mb`, `mp`, three significant figures, $g = 9.8$). Every `<Answer>` attribute apart from labels, unit text and hint text is unchanged (checked by script). All 45 listed-mistake hints say the same as in English (ring versus disc, the radius R/2 used once or twice, d/a versus 2d/a, uphill versus downhill foot, the friction forces with opposite signs, one contact with the full weight). Hints and solutions keep their meaning, and the physics directions are right throughout (counterclockwise rotation, surface moving down the left wall and up the right wall, friction along axis 2 and against axis 1).
+
+Terms match the extract and the reviewed 8.01 lessons: traagheidsmoment, verschuivingsstelling van Steiner, krachtmoment, het uitproduct, de arm (moment arm), hoekversnelling, hoeksnelheid, bewegingsvergelijking voor rotatie, spankracht, scharnier and scharnierkracht, werklijn, statisch evenwicht, normaalkracht, statische en dynamische wrijvingscoëfficiënt, katrol, hellend vlak, homogeen, massamiddelpunt. Weight is "de zwaartekracht" everywhere (decision 24), including "een zwaartekracht maal een onbenoemd getal" and "de helft van de zwaartekracht erop". The lesson section is quoted with its Dutch heading "Dezelfde opgave met energie", which exists in the Dutch lesson. "the bracket" is "de uitdrukking tussen haken". Prose numbers are Dutch ("19%", "76 gram", "2,5"); no em dashes; no stand-alone English in `\text{}`.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Opgave 1(a), mistake hint for `M*R^2` in box (ii): "Dat is alleen de term M d² van de verschuivingsstelling van Steiner, met d = R." | minor | First use of the term on the page (listed-mistake hints count, and the "Het idee" paragraph also comes before the Step), but the English bracket only comes in Step "(ii) De as door de rand". | "… van de verschuivingsstelling van Steiner (parallel axis theorem), met d = R."; drop the bracket in the Step. |
+| 2 | Opgave 2(b), mistake hint for `g`: "Dat is een vrije val." | minor | First use of "vrije val"; its bracket (free fall) only comes later, in the Check of 2(b). | "Dat is een vrije val (free fall)."; drop the later bracket. |
+| 3 | Opgave 2, statement: "en hangt van daar recht omlaag" | minor | Spelling: "from there" is "vandaar" (one word). | "en hangt vandaar recht omlaag" |
+| 4 | Opgave 2(b), third hint: "de snelheid van het blok is gelijk aan de snelheid van de rand van de schijf die het touw verlaat" | minor | "die het touw verlaat" reads as "the disc that leaves the rope"; the English means the disc that the rope leaves. | "… gelijk aan de snelheid van de rand van de schijf waar het touw vanaf loopt" |
+
+Overall: a faithful, precise translation of a long set. Every statement, box, listed-mistake hint and solution matches the English, the torque directions and the friction directions in the groove are rendered correctly, and decision 24 is applied consistently. The four findings are small (two bracket positions, one spelling, one ambiguous relative clause); none changes an answer.
+
+English page: no slips found.
+
+## Resolution (2026-12-01, by the translator)
+
+All 4 minor findings fixed (no errors were found). Status set to reviewed. Parity check: OK.

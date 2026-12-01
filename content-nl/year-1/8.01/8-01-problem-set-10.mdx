@@ -1,0 +1,905 @@
+---
+translatedFrom: "544b756f2377"
+status: reviewed
+title: "Opgavenset 10: traagheidsmomenten, krachtmoment en statisch evenwicht"
+summary: Zes opgaven over rotatie om een vaste as. Het traagheidsmoment van een schijf en van een stalen sluitring, een wiel van twee schijven dat door een vallend blok wordt rondgedraaid, een staaf die door een kabel tegen een muur wordt gehouden, iemand die op een heuvelhelling staat, een cilinder die in een V-vormige groef draait, en een blok dat langs een hellend vlak omlaag glijdt terwijl het een touwtje van een katrol afwikkelt.
+---
+
+Deze set oefent de vier lessen van de week van MIT over rotatiebeweging (rotational motion): [starre lichamen en rotatiekinematica](/courses/8-01/rigid-body-kinematics) (rigid bodies and rotational kinematics), het [traagheidsmoment](/courses/8-01/moment-of-inertia) (moment of inertia), [het krachtmoment en het uitproduct](/courses/8-01/torque-and-cross-product) (torque and the cross product), en [krachtmoment en hoekversnelling](/courses/8-01/torque-and-angular-acceleration) (torque and angular acceleration). De zes opgaven volgen Problem Set 10 van MIT, in onze eigen woorden. De set van MIT heeft bij elke opgave een tekening. Hier wordt elke tekening in woorden beschreven, dus maak eerst zelf een schets.
+
+Opgaven 3, 4 en 5 gaan over lichamen die niet versnellen: een staaf en een persoon in rust, en een cilinder die met een constant tempo draait. Opgaven 3 en 4 hebben de twee voorwaarden voor statisch evenwicht (static equilibrium) nodig, die de collegeaantekeningen (course notes) van MIT in hoofdstuk 18 behandelen en die op deze site geen eigen les hebben. De voorwaarden staan in Opgave 3, waar ze voor het eerst worden gebruikt.
+
+MIT publiceert geen uitwerkingen bij deze set, dus de hints en de uitwerkingen hier zijn van ons. Eén opmerking: de collegeaantekeningen van MIT werken Opgave 3 uit als voorbeeld 18.2, met dezelfde getallen, en Opgave 4 als voorbeeld 18.3. Probeer de opgaven voordat je daar kijkt. Alle zes opgaven tellen mee voor de score (46 punten).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier: schets de situatie, teken elke kracht in het punt waar ze aangrijpt, en kies het punt of de as waarom je de krachtmomenten neemt. Typ daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Een getalvak accepteert elke waarde die hoogstens 1% van de onze afwijkt. Houd dus minstens drie significante cijfers (significant figures) aan, en typ het getal in de eenheid (unit) die naast het vak staat. Neem $g = 9.8\ \text{m/s}^2$ waar een getal nodig is. Een formulevak neemt gewone tekst aan, bijvoorbeeld `3*M*R^2/2`, `sqrt(2*d/a)` of `m*g*sin(beta)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ Griekse letters met hun naam (`alpha`, `beta`, `mu`), $M_1$ als `M1`, $M_b$ als `Mb` en $m_p$ als `mp`.
+
+De set van MIT geeft geen punten. De punten hier, en hun verdeling over de onderdelen, zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 1
+
+<Exercise id="p1" title="Traagheidsmoment: een schijf en een sluitring" points={8} mit="Problem 1">
+
+<Part label="a" points={4}>
+
+Een dunne homogene (uniform) schijf (disc) heeft de massa $M$ en de straal $R$. Bepaal haar traagheidsmoment om twee assen, die allebei loodrecht op het vlak van de schijf staan: (i) de as door het massamiddelpunt (centre of mass) van de schijf, en (ii) een evenwijdige as door een punt op de rand (rim), op de afstand $R$ van het middelpunt. Gebruik $M$ en $R$. (De tekening van MIT bij dit onderdeel is een cirkel met de straal $R$ erin aangegeven.)
+
+<Hint>
+
+Voor (i): verdeel de schijf in dunne ringen rond het middelpunt. Elk stukje van één ring ligt op dezelfde afstand van de as. Wat is de massa van een ring met straal $r$ en breedte $dr$?
+
+</Hint>
+
+<Hint>
+
+Voor (ii) is geen nieuwe integraal nodig. De twee assen zijn evenwijdig, en een ervan gaat door het massamiddelpunt. De les over het traagheidsmoment heeft een stelling voor precies dit geval.
+
+</Hint>
+
+<Answer id="p1-a1" label="(i) $I_{\text{cm}} =$" expr="M*R^2/2"
+  vars={{ M: [1, 5], R: [0.2, 2] }}
+  mistakes={[
+    { expr: "M*R^2", hint: "Dat is het traagheidsmoment van een dunne ring, met al zijn massa op de afstand R. Bij een schijf ligt het grootste deel van de massa dichter bij de as." },
+    { expr: "3*M*R^2/2", hint: "Dat is de waarde voor de as door de rand, onderdeel (ii)." },
+    { expr: "M*R^2/4", hint: "Dit is maar de helft van de juiste waarde. De integraal van r³ van 0 tot R is R⁴/4, en de factor ervoor is 2M/R²." }
+  ]} />
+
+<Answer id="p1-a2" label="(ii) $I_{\text{rim}} =$" expr="3*M*R^2/2"
+  vars={{ M: [1, 5], R: [0.2, 2] }}
+  mistakes={[
+    { expr: "M*R^2/2", hint: "Dat is de waarde voor de as door het middelpunt. Bij een as door de rand ligt meer van de massa er ver vandaan." },
+    { expr: "M*R^2", hint: "Dat is alleen de term M d² van de verschuivingsstelling van Steiner (parallel axis theorem), met d = R. Tel het traagheidsmoment om het massamiddelpunt erbij op." },
+    { expr: "5*M*R^2/2", hint: "Dit is te groot. De afstand tussen de twee assen is R, dus de stelling telt M R² op bij de waarde van (i)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het traagheidsmoment is de som van massa maal het kwadraat van de afstand tot de as. Voor de as door het middelpunt maken ringen die som. Voor de as door de rand maakt de verschuivingsstelling van Steiner van het eerste resultaat het tweede.
+
+<Step title="(i) De as door het middelpunt">
+
+De schijf heeft de massa per oppervlakte-eenheid (mass per unit area) $M/(\pi R^2)$. Een ring met straal $r$ en breedte $dr$ heeft de oppervlakte $2\pi r\,dr$, dus zijn massa is $dm = (2M/R^2)\,r\,dr$. Die ligt helemaal op de afstand $r$ van de as. Dit is de berekening van de les over het [traagheidsmoment](/courses/8-01/moment-of-inertia), en van de aantekeningen:
+
+<Formula label="Homogene schijf om de as door haar middelpunt" tex="I_{\text{cm}} = \int r^2\,dm = \frac{2M}{R^2}\int_0^R r^3\,dr = \frac{2M}{R^2}\,\frac{R^4}{4} = \frac12\,M R^2" cite="reading1" at="Example 16.2, Eqs. (16.2.11) and (16.2.15), pp. 16-9 and 16-10" />
+
+</Step>
+
+<Step title="(ii) De as door de rand">
+
+De verschuivingsstelling van Steiner verbindt het traagheidsmoment om een as door het massamiddelpunt met dat om een evenwijdige as op de afstand $d$ ervan:
+
+<Formula label="Verschuivingsstelling van Steiner" tex="I_S = I_{\text{cm}} + m\,d^2" cite="reading1" at="Eq. (16.2.16), p. 16-10" />
+
+Hier is de massa $M$ en de afstand tussen de assen $d = R$:
+
+<Formula label="Homogene schijf om een as door haar rand" tex="I_{\text{rim}} = \tfrac12\,M R^2 + M R^2 = \tfrac32\,M R^2" cite="reading1" at="Example 16.3, Eqs. (16.2.19) and (16.2.20), p. 16-11" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Beide resultaten zijn een massa maal een lengte in het kwadraat, $\text{kg}\,\text{m}^2$. Het eerste is kleiner dan $M R^2$, de waarde voor een ring met al zijn massa op de afstand $R$: bij een schijf ligt het grootste deel van de massa dichter bij de as. Het tweede is drie keer zo groot als het eerste, en dus groter, zoals de stelling zegt dat het moet: van alle evenwijdige assen geeft die door het massamiddelpunt het kleinste traagheidsmoment, omdat $m\,d^2$ nooit negatief is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Een stalen sluitring (washer), een platte ring, heeft de binnenstraal $r_i = 13.5$ mm, de buitenstraal $r_o = 31.0$ mm en de dikte $d = 4.0$ mm. MIT noemt hem een Amerikaanse standaardsluitring van 1 inch en geeft de dikte maar bij benadering. De dichtheid (density) van de sluitring is $\rho = 7.8 \times 10^3\ \text{kg/m}^3$. Bereken het traagheidsmoment van de sluitring om de as door zijn massamiddelpunt, loodrecht op zijn vlak. Geef het in eenheden van $10^{-5}\ \text{kg}\,\text{m}^2$: voor $2.5 \times 10^{-5}\ \text{kg}\,\text{m}^2$ zou je 2,5 typen. (De tekening van MIT toont de sluitring van voren: twee cirkels om één middelpunt, met de binnen- en de buitenstraal aangegeven.)
+
+<Hint>
+
+De sluitring is een schijf met een gat. De methode met ringen van onderdeel (a) werkt nog steeds: alleen de grenzen van de integraal veranderen.
+
+</Hint>
+
+<Hint>
+
+De massa van een ring met straal $r$ en breedte $dr$ is de dichtheid maal zijn volume, en het volume is $2\pi r\,dr$ maal de dikte. Reken de millimeters om in meters voordat je getallen invult.
+
+</Hint>
+
+<Answer id="p1-b" scale="1e-5" label="$I_{\text{cm}}$, in eenheden van $10^{-5}\ \text{kg}\,\text{m}^2$:" value="4.36" tolerance="1%" calc="p1-washer-inertia" />
+
+<Solution>
+
+**Het idee.** Verdeel de sluitring in dunne ringen, zoals bij de schijf. Het enige verschil is dat de massa nu uit de dichtheid volgt, en dat de ringen bij de binnenstraal beginnen.
+
+<Step title="De integraal">
+
+Een ring met straal $r$ en breedte $dr$ heeft het volume $2\pi r\,dr\,d$ en de massa $dm = \rho\,d\,2\pi r\,dr$. Hij ligt op de afstand $r$ van de as:
+
+<Formula label="Sluitring om de as door zijn middelpunt" tex="I_{\text{cm}} = \int_{r_i}^{r_o} r^2\,\rho\,d\,2\pi r\,dr = \tfrac12\,\pi\,\rho\,d\,\bigl(r_o^4 - r_i^4\bigr)" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Getallen">
+
+In meters: $r_i = 0.0135$ m, $r_o = 0.0310$ m en $d = 0.0040$ m. Dan is $r_o^4 = 9.235 \times 10^{-7}\ \text{m}^4$ en $r_i^4 = 0.332 \times 10^{-7}\ \text{m}^4$, met het verschil $8.903 \times 10^{-7}\ \text{m}^4$. De factor ervoor is $\tfrac12 \pi \times 7.8 \times 10^3 \times 0.0040 = 49.0\ \text{kg/m}^2$. Dus
+
+<Formula label="Sluitring: het getal" tex="I_{\text{cm}} = 49.0 \times 8.903 \times 10^{-7} = 4.36 \times 10^{-5}\ \text{kg}\,\text{m}^2" cite="mit" at="Problem 1(b), p. 1 (MIT's numbers, our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Eenheden: $\text{kg/m}^3$ maal een lengte maal $\text{m}^4$ is $\text{kg}\,\text{m}^2$.
+
+Een tweede route: de sluitring is een volle schijf met straal $r_o$ waaruit een schijf met straal $r_i$ is weggenomen, en traagheidsmomenten om dezelfde as tellen op. De volle schijf zou de massa $\rho\,\pi r_o^2 d = 0.0942$ kg hebben en, volgens onderdeel (a), het traagheidsmoment $\tfrac12 \times 0.0942 \times 0.0310^2 = 4.526 \times 10^{-5}\ \text{kg}\,\text{m}^2$. De ontbrekende schijf heeft de massa $0.0179$ kg en $\tfrac12 \times 0.0179 \times 0.0135^2 = 0.163 \times 10^{-5}\ \text{kg}\,\text{m}^2$. Het verschil is $4.36 \times 10^{-5}\ \text{kg}\,\text{m}^2$, hetzelfde. Het gat neemt 19% van de massa van de volle schijf weg, maar minder dan 4% van haar traagheidsmoment, omdat de ontbrekende massa dicht bij de as lag.
+
+De massa van de sluitring is $0.0942 - 0.0179 = 0.0763$ kg, ongeveer 76 gram. Omdat $r_o^4 - r_i^4 = (r_o^2 - r_i^2)(r_o^2 + r_i^2)$, kun je het resultaat ook schrijven als $I_{\text{cm}} = \tfrac12\,m\,(r_o^2 + r_i^2)$, met $m$ de massa van de sluitring. Voor $r_i = 0$ is dit de schijf van onderdeel (a).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Een samengestelde katrol" points={8} mit="Problem 2">
+
+Een wiel bestaat uit twee homogene schijven die aan elkaar vastzitten, met hun middelpunten op één as: een grote schijf met straal $R$ en massa $M_1$, en een kleine schijf met straal $R/2$ en massa $M_2$. Het wiel kan vrij draaien om een wrijvingsloos (frictionless) draaipunt (pivot) in zijn middelpunt, en het draaipunt beweegt niet. Om de kleine schijf is een touw (rope) gewikkeld. Het verlaat de kleine schijf, loopt over een klein wrijvingsloos paaltje opzij van het wiel, en hangt vandaar recht omlaag. Aan het uiteinde hangt een blok met massa $M_b$. Terwijl het blok valt, wikkelt het touw af en draaien de twee schijven samen. De valversnelling (acceleration of gravity) wijst omlaag en heeft grootte $g$. Het blok wordt vanuit rust losgelaten.
+
+MIT tekent het wiel twee keer, in tekeningen die het "side view" en "top view" noemt: van voren (twee cirkels met straal $R$ en $R/2$, met het touw dat horizontaal van de kleine schijf naar het paaltje loopt en dan omlaag naar het blok), en schuin, om te laten zien dat de kleine schijf op het vlak van de grote zit. MIT vraagt alleen naar de tijd van onderdeel (c). Onderdelen (a) en (b) zijn onze eigen stappen daarheen. Neem aan dat het touw massaloos (massless) is, en dat het afwikkelt zonder te slippen of uit te rekken (de set van MIT zegt dit niet. De aanname is van ons).
+
+<Part label="a" points={2}>
+
+Wat is het traagheidsmoment van het wiel om zijn as? Gebruik de grootheden uit $R$, $M_1$ en $M_2$ die je nodig hebt.
+
+<Hint>
+
+Beide schijven draaien om dezelfde as, en elk is een homogene schijf om haar eigen middelpunt. Traagheidsmomenten om één as tellen op.
+
+</Hint>
+
+<Answer id="p2-a" label="$I =$" expr="M1*R^2/2 + M2*R^2/8"
+  vars={{ M1: [1, 5], M2: [1, 5], R: [0.2, 1] }}
+  names={{ M1: "M_1", M2: "M_2" }}
+  mistakes={[
+    { expr: "(M1 + M2)*R^2/2", hint: "Dit geeft beide schijven de straal R. De kleine schijf heeft de straal R/2." },
+    { expr: "M1*R^2/2 + M2*R^2/4", hint: "Bij de kleine schijf moet de straal R/2 gekwadrateerd worden: (R/2)² is R²/4, en de helft daarvan is R²/8." },
+    { expr: "M1*R^2 + M2*R^2/4", hint: "Dit zijn de waarden voor twee dunne ringen. Een homogene schijf heeft half zo'n groot traagheidsmoment als een ring met dezelfde massa en straal." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het traagheidsmoment is een som over alle massa van het lichaam, dus voor twee lichamen op één as is het de som van hun twee traagheidsmomenten.
+
+<Step title="De som">
+
+Elke schijf is een homogene schijf om de as door haar middelpunt, met $I = \tfrac12 M R^2$ uit Opgave 1(a):
+
+<Formula label="Traagheidsmoment van het wiel" tex="I = \tfrac12\,M_1 R^2 + \tfrac12\,M_2 \left(\frac{R}{2}\right)^2 = \tfrac12\,M_1 R^2 + \tfrac18\,M_2 R^2" cite="mit" at="Problem 2, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Beide termen zijn een massa maal een lengte in het kwadraat. Bij gelijke massa's draagt de kleine schijf maar een kwart bij van wat de grote bijdraagt: de halve straal, een kwart van het traagheidsmoment.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Wat is de versnelling (acceleration) van het blok terwijl het valt? Gebruik de grootheden uit $R$, $M_1$, $M_2$, $M_b$ en $g$ die je nodig hebt.
+
+<Hint>
+
+Behandel het blok en het wiel elk apart. Het blok: de tweede wet van Newton (Newton's second law), met de zwaartekracht (weight) en de spankracht (tension) van het touw. Het wiel: de bewegingsvergelijking voor rotatie (rotational equation of motion) om de as. Welke krachten op het wiel hebben een krachtmoment om zijn as?
+
+</Hint>
+
+<Hint>
+
+Het paaltje is wrijvingsloos, dus de spankracht is aan beide kanten ervan hetzelfde. Het touw trekt aan het wiel bij de rand van de kleine schijf: wat is de arm (moment arm) van die trekkracht?
+
+</Hint>
+
+<Hint>
+
+Het touw slipt niet, dus de snelheid van het blok is gelijk aan de snelheid van de rand van de schijf waar het touw vanaf loopt. Dat verbindt de versnelling van het blok met de hoekversnelling van het wiel.
+
+</Hint>
+
+<Answer id="p2-b" label="$a =$" expr="Mb*g/(Mb + 2*M1 + M2/2)"
+  vars={{ M1: [1, 5], M2: [1, 5], Mb: [0.5, 3], g: [9, 10] }}
+  names={{ M1: "M_1", M2: "M_2", Mb: "M_b" }}
+  mistakes={[
+    { expr: "Mb*g/(Mb + M1/2 + M2/8)", hint: "Hier verlaat het touw het wiel bij de rand van de grote schijf, op de afstand R. Het is om de kleine schijf gewikkeld, op R/2." },
+    { expr: "Mb*g/(Mb + M1 + M2/4)", hint: "De straal R/2 komt twee keer voor: als de arm van de spankracht, en in het verband tussen de versnelling van het blok en de hoekversnelling. Jij hebt hem één keer gebruikt." },
+    { expr: "g", hint: "Dat is een vrije val (free fall). Het touw houdt het blok tegen, omdat het blok het wiel aan het draaien moet brengen." },
+    { expr: "Mb*g/(2*M1 + M2/2)", hint: "De zwaartekracht op het blok moet ook het blok zelf versnellen. Zijn massa hoort ook in de noemer." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Drie vergelijkingen: de tweede wet van Newton voor het blok, de bewegingsvergelijking voor rotatie voor het wiel, en de voorwaarde dat het touw niet slipt. De les over [krachtmoment en hoekversnelling](/courses/8-01/torque-and-angular-acceleration) behandelt een wiel met een massa die valt aan een touwtje dat om het wiel is gewikkeld, met dezelfde drie vergelijkingen.
+
+<Step title="Het blok">
+
+Neem omlaag als positief. De zwaartekracht $M_b g$ trekt het blok omlaag en het touw trekt het omhoog met de spankracht $T$:
+
+<Formula label="Samengestelde katrol: het blok" tex="M_b\,g - T = M_b\,a" cite="mit" at="Problem 2, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Het wiel">
+
+Voor een star lichaam op een vaste as is het krachtmoment om de as gelijk aan het traagheidsmoment maal de hoekversnelling:
+
+<Formula label="Bewegingsvergelijking voor rotatie" tex="\bigl(\tau^{\text{ext}}_S\bigr)_z = I_S\,\alpha_z" cite="reading2" at="Eq. (17.3.23), p. 17-19" />
+
+Op het wiel werken drie krachten: de zwaartekracht erop, de kracht van het draaipunt, en de trekkracht van het touw. De eerste twee grijpen aan in de as en hebben er geen krachtmoment om. Het paaltje is wrijvingsloos, dus het touw heeft aan beide kanten ervan dezelfde spankracht $T$. Het touw verlaat de kleine schijf langs een raaklijn (tangent), dus de arm van zijn trekkracht is de straal $R/2$. Met $\alpha$ voor de grootte van de hoekversnelling:
+
+<Formula label="Samengestelde katrol: het wiel" tex="T\,\frac{R}{2} = I\,\alpha" cite="mit" at="Problem 2, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Het touw slipt niet">
+
+Het touw beweegt met de rand van de kleine schijf mee, en het blok beweegt met het touw mee. De aantekeningen schrijven deze voorwaarde voor een touwtje om een katrol (pulley) met straal $R$ als $a = R\,\alpha_z$ (vergelijking (17.3.40), pagina 17-22). Hier is de straal $R/2$:
+
+<Formula label="Samengestelde katrol: niet slippen" tex="a = \frac{R}{2}\,\alpha" cite="mit" at="Problem 2, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Oplossen">
+
+De laatste twee vergelijkingen geven de spankracht: $T = I\alpha/(R/2) = I a/(R/2)^2 = 4 I a/R^2$. Met $I$ uit onderdeel (a) is $T = \bigl(2 M_1 + \tfrac12 M_2\bigr)\,a$. Vul dit in de vergelijking van het blok in:
+
+<Formula label="Samengestelde katrol: versnelling van het blok" tex="a = \frac{M_b\,g}{M_b + 2 M_1 + \tfrac12 M_2}" cite="mit" at="Problem 2, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De breuk is een massa gedeeld door een massa, dus $a$ heeft de eenheid van $g$, en is kleiner dan $g$. De straal $R$ is weggevallen: een groter wiel is moeilijker rond te draaien, maar het touw trekt ook aan een langere arm. Met een wiel zonder massa is het blok in vrije val, $a = g$. Voor een heel zwaar wiel gaat $a$ naar nul.
+
+Het wiel werkt als een extra massa $I/(R/2)^2 = 2M_1 + \tfrac12 M_2$ die het blok moet meetrekken. De grote schijf telt voor twee keer haar eigen massa, omdat het touw op de halve straal trekt: veel van haar massa beweegt sneller dan het touw.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Hoe lang doet het blok erover om de afstand $d$ te vallen? Gebruik de grootheden uit $R$, $M_1$, $M_2$, $M_b$, $g$ en $d$ die je nodig hebt.
+
+<Hint>
+
+De versnelling van onderdeel (b) verandert tijdens de val niet, en het blok begint in rust.
+
+</Hint>
+
+<Answer id="p2-c" label="$t =$" expr="sqrt(d*(2*Mb + 4*M1 + M2)/(Mb*g))"
+  vars={{ M1: [1, 5], M2: [1, 5], Mb: [0.5, 3], g: [9, 10], d: [0.5, 3] }}
+  names={{ M1: "M_1", M2: "M_2", Mb: "M_b" }}
+  mistakes={[
+    { expr: "sqrt(d*(2*Mb + 4*M1 + M2)/(2*Mb*g))", hint: "Vanuit rust is d = ½ a t², dus t² is 2d/a. Jij hebt d/a." },
+    { expr: "sqrt(2*d/g)", hint: "Dat is de tijd van een vrije val. Het wiel houdt het blok tegen: gebruik de versnelling van onderdeel (b)." },
+    { expr: "sqrt(2*d*(Mb + M1/2 + M2/8)/(Mb*g))", hint: "Hier verlaat het touw het wiel bij de rand van de grote schijf, op de afstand R. Het is om de kleine schijf gewikkeld, op R/2." },
+    { expr: "d*(2*Mb + 4*M1 + M2)/(Mb*g)", hint: "Controleer de eenheden: dit heeft de eenheid s². Neem de wortel." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een beweging vanuit rust met een constante versnelling.
+
+<Step title="De tijd">
+
+Vanuit rust neemt de afstand toe volgens $d = \tfrac12 a t^2$. Met $a$ uit onderdeel (b):
+
+<Formula label="Samengestelde katrol: tijd om de afstand d te vallen" tex="t = \sqrt{\frac{2d}{a}} = \sqrt{\frac{2d\,\bigl(M_b + 2M_1 + \tfrac12 M_2\bigr)}{M_b\,g}} = \sqrt{\frac{d\,(2M_b + 4M_1 + M_2)}{M_b\,g}}" cite="mit" at="Problem 2, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een lengte gedeeld door een versnelling heeft de eenheid $\text{s}^2$, dus de wortel is een tijd. Met een wiel zonder massa is het resultaat de tijd van een vrije val, $\sqrt{2d/g}$. Een zwaarder wiel maakt hem langer.
+
+Een voorbeeld met onze eigen getallen: $M_1 = 4.0$ kg, $M_2 = 2.0$ kg, $M_b = 1.0$ kg en $d = 1.0$ m. De versnelling is $9.8/(1.0 + 8.0 + 1.0) = 0.98\ \text{m/s}^2$, een tiende van $g$, en $t = \sqrt{2 \times 1.0/0.98} = 1.43$ s. In vrije val zou het blok er $0.45$ s over doen.
+
+Hetzelfde voorbeeld met energie, de methode van de paragraaf "Dezelfde opgave met energie" in de les over [krachtmoment en hoekversnelling](/courses/8-01/torque-and-angular-acceleration). Het blok eindigt met $v^2 = 2 a d = 1.96\ \text{m}^2/\text{s}^2$, dus zijn kinetische energie (kinetic energy) is $0.5 \times 1.0 \times 1.96 = 0.98$ J. Het wiel draait met $\omega = v/(R/2)$, dus zijn kinetische energie $\tfrac12 I \omega^2$ is $\tfrac12 \bigl(2M_1 + \tfrac12 M_2\bigr) v^2 = 0.5 \times 9.0 \times 1.96 = 8.82$ J. Samen is dat $9.8$ J, en dat is de potentiële energie (potential energy) $M_b\,g\,d = 1.0 \times 9.8 \times 1.0$ J die het blok heeft verloren. Negen tiende van de energie ging naar het wiel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een opgehangen staaf" points={8} mit="Problem 3">
+
+Een homogene staaf (rod) met lengte $L = 2.0$ m en massa $m = 4.0$ kg steekt horizontaal uit een muur. Zijn linkeruiteinde zit met een scharnier (hinge) aan de muur vast. Zijn rechteruiteinde wordt omhooggehouden door een kabel (cable) die terugloopt naar een punt van de muur boven het scharnier. De kabel maakt de hoek (angle) $\beta = 30°$ met de staaf, en zijn massa is te verwaarlozen. De tekening van MIT toont dit van opzij: de muur links, de horizontale staaf, en de kabel als de schuine zijde van de driehoek.
+
+Het scharnier (het draaipunt) duwt op de staaf met een contactkracht (contact force) waarvan de grootte en de richting vooraf niet bekend zijn. Noem haar grootte $F$ en de hoek die ze met de staaf maakt $\alpha$.
+
+De staaf is in rust en blijft in rust. Een star lichaam in deze toestand is in statisch evenwicht, en de aantekeningen geven er twee voorwaarden voor:
+
+<Formula label="Statisch evenwicht: de twee voorwaarden" tex="\vec F_1 + \vec F_2 + \cdots = \vec 0, \qquad \vec\tau_{S,1} + \vec\tau_{S,2} + \cdots = \vec 0" cite="reading3" at="Eqs. (18.1.1) and (18.1.2), p. 18-2" />
+
+De krachten op het lichaam tellen op tot nul, en hun krachtmomenten om een punt S ook. De aantekeningen geven de tweede voorwaarde voor elk punt S, dus je mag zelf het punt kiezen dat het werk het makkelijkst maakt.
+
+<Part label="a" points={3}>
+
+Wat is de grootte van de spankracht in de kabel, in newton?
+
+<Hint>
+
+Twee van de drie onbekenden horen bij de scharnierkracht (pivot force). Neem de krachtmomenten om een punt waar de scharnierkracht helemaal geen krachtmoment heeft.
+
+</Hint>
+
+<Hint>
+
+Om het scharnier hebben twee krachten een krachtmoment: de zwaartekracht en de spankracht. De zwaartekracht op een homogene staaf grijpt aan in zijn midden. Van de spankracht draait alleen het deel loodrecht op de staaf de staaf rond.
+
+</Hint>
+
+<Answer id="p3-a" label="$T =$" value="39.2" unit="N" tolerance="1%" calc="p3-tension" />
+
+<Solution>
+
+**Het idee.** Neem de krachtmomenten om het scharnier. De onbekende scharnierkracht grijpt daar aan, dus ze valt weg, en de spankracht is de enige onbekende die overblijft.
+
+<Step title="De krachten">
+
+Op de staaf werken drie krachten. De zwaartekracht $m g$ wijst omlaag en grijpt aan in het massamiddelpunt, het midden van de staaf (de les over [het krachtmoment en het uitproduct](/courses/8-01/torque-and-cross-product) laat zien dat voor krachtmomenten de hele zwaartekracht daar aangrijpt). De spankracht $T$ grijpt aan in het rechteruiteinde en wijst langs de kabel, terug naar de muur en omhoog, onder de hoek $\beta$ met de staaf. De scharnierkracht grijpt aan in het linkeruiteinde.
+
+</Step>
+
+<Step title="Krachtmomenten om het scharnier">
+
+Tel een krachtmoment positief als het de staaf tegen de klok in (counterclockwise) zou draaien. De zwaartekracht heeft de arm $L/2$ en zou de staaf met de klok mee (clockwise) draaien. Van de spankracht staat het deel $T\sin\beta$ loodrecht op de staaf, op de afstand $L$, en dat zou de staaf tegen de klok in draaien:
+
+<Formula label="Staaf: krachtmomenten om het scharnier" tex="T L\sin\beta - m g\,\frac{L}{2} = 0 \quad\Longrightarrow\quad T = \frac{m g}{2\sin\beta}" cite="reading3" at="Example 18.2, Eq. (18.4.2), p. 18-8" />
+
+</Step>
+
+<Step title="Getallen">
+
+<Formula label="Staaf: de spankracht" tex="T = \frac{4.0 \times 9.8}{2 \sin 30°} = 39.2\ \text{N}" cite="reading3" at="Example 18.2, Eq. (18.4.3), p. 18-9" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De lengte van de staaf is weggevallen: beide armen groeien met $L$. Het deel van de spankracht omhoog is $T\sin\beta = 19.6$ N, de helft van de zwaartekracht $4.0 \times 9.8 = 39.2$ N. Dat klopt voor een homogene staaf die horizontaal aan zijn twee uiteinden wordt gehouden: om het scharnier heeft een kracht omhoog aan het verre uiteinde twee keer de arm van de zwaartekracht. Een kabel onder een vlakkere hoek heeft meer spankracht nodig voor dezelfde kracht omhoog, en de formule groeit onbegrensd als $\beta$ naar nul gaat. Dat de spankracht hier gelijk is aan de zwaartekracht, is speciaal voor $30°$, waar $2\sin\beta = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Welke hoek maakt de scharnierkracht met de staaf, in graden?
+
+<Hint>
+
+Gebruik nu de eerste voorwaarde: de krachten tellen op tot nul, langs de staaf en loodrecht erop. Dat geeft de twee componenten van de scharnierkracht.
+
+</Hint>
+
+<Hint>
+
+De tangens van de hoek is de component van de scharnierkracht omhoog gedeeld door haar component langs de staaf.
+
+</Hint>
+
+<Answer id="p3-b" label="$\alpha =$" value="30" unit="graden" tolerance="1%" calc="p3-pivot-angle" />
+
+<Solution>
+
+**Het idee.** Nu de spankracht bekend is, geven de twee componenten van de krachtvoorwaarde de twee componenten van de scharnierkracht.
+
+<Step title="De krachtvoorwaarde">
+
+Neem $x$ langs de staaf, van de muur af, en $y$ omhoog. De spankracht heeft de componenten $(-T\cos\beta,\ T\sin\beta)$, de zwaartekracht $(0,\ -m g)$ en de scharnierkracht $(F\cos\alpha,\ F\sin\alpha)$:
+
+<Formula label="Staaf: de krachten tellen op tot nul" tex="-T\cos\beta + F\cos\alpha = 0, \qquad -m g + T\sin\beta + F\sin\alpha = 0" cite="reading3" at="Example 18.2, Eq. (18.4.1), p. 18-8" />
+
+</Step>
+
+<Step title="De componenten van de scharnierkracht">
+
+Met $T = m g/(2\sin\beta)$ uit onderdeel (a):
+
+<Formula label="Staaf: componenten van de scharnierkracht" tex="F\cos\alpha = T\cos\beta = \frac{m g}{2}\cot\beta, \qquad F\sin\alpha = m g - T\sin\beta = \frac{m g}{2}" cite="reading3" at="Example 18.2, Eq. (18.4.4), p. 18-9" />
+
+In getallen: $F\cos\alpha = 39.2 \times \cos 30° = 33.9$ N, van de muur af, en $F\sin\alpha = 39.2 - 19.6 = 19.6$ N, omhoog.
+
+</Step>
+
+<Step title="De hoek">
+
+Deel de tweede door de eerste: $\tan\alpha = \tan\beta$, dus
+
+<Formula label="Staaf: richting van de scharnierkracht" tex="\alpha = \beta = 30°" cite="reading3" at="Example 18.2, p. 18-9" />
+
+De scharnierkracht wijst van de muur af en omhoog, $30°$ boven de staaf.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Beide componenten zijn positief: het scharnier duwt de staaf van de muur af (de kabel trekt hem naar de muur toe) en draagt de helft van de zwaartekracht erop.
+
+Er is een meetkundige reden voor $\alpha = \beta$. Als precies drie krachten die niet evenwijdig zijn een lichaam in evenwicht houden, gaan hun werklijnen (lines of action) door één punt: om het punt waar twee van de lijnen elkaar snijden, hebben die twee krachten geen krachtmoment, dus de derde mag er ook geen hebben. Hier is de werklijn van de zwaartekracht de verticaal door het midden van de staaf. De kabel snijdt die lijn boven het midden van de staaf, en de werklijn van de scharnierkracht moet van het scharnier door hetzelfde punt gaan. Het scharnier en het verre uiteinde liggen even ver van het midden, dus de twee lijnen stijgen onder dezelfde hoek.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Wat is de grootte van de scharnierkracht, in newton?
+
+<Hint>
+
+Je hebt beide componenten van de scharnierkracht uit onderdeel (b).
+
+</Hint>
+
+<Answer id="p3-c" label="$F =$" value="39.2" unit="N" tolerance="1%" calc="p3-pivot-force" />
+
+<Solution>
+
+**Het idee.** De grootte van een kracht volgt uit haar twee componenten.
+
+<Step title="De grootte">
+
+<Formula label="Staaf: grootte van de scharnierkracht" tex="F = \sqrt{(F\cos\alpha)^2 + (F\sin\alpha)^2} = \sqrt{33.9^2 + 19.6^2} = 39.2\ \text{N}" cite="mit" at="Problem 3(c), p. 3 (our own route; the notes find F = T in Eq. (18.4.5), p. 18-9)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De scharnierkracht is even groot als de spankracht. De aantekeningen leggen uit waarom: de twee krachten maken dezelfde hoek met de staaf, en hun delen langs de staaf moeten elkaar opheffen, dus hun grootten zijn gelijk.
+
+Een tweede controle, met krachtmomenten om het rechteruiteinde van de staaf. Daar heeft de spankracht geen krachtmoment. De zwaartekracht heeft de arm $L/2$ en het deel van de scharnierkracht omhoog de arm $L$, dus $F\sin\alpha\,L = m g\,L/2$ en $F\sin\alpha = 19.6$ N, zoals in onderdeel (b) gevonden. Dan is $F = 19.6/\sin 30° = 39.2$ N.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Iemand die op een heuvel staat" points={8} mit="Problem 4">
+
+Een persoon met massa $m$ staat stil op een heuvelhelling die de hoek $\alpha$ maakt met de horizontaal. De voeten staan op een afstand $d$ van elkaar, gemeten langs de helling (slope), met één voet hoger op de helling en één lager. Het massamiddelpunt van de persoon ligt op de afstand $h$ van de grond, loodrecht op de heuvelhelling gemeten, boven het punt midden tussen de voeten. De wrijving (friction) tussen de voeten en de heuvel is sterk genoeg om de persoon niet te laten wegglijden. De valversnelling wijst omlaag en heeft grootte $g$.
+
+De tekening van MIT toont een poppetje van opzij, dat met gestrekte, gespreide benen op de schuine lijn van de heuvel staat, met $d$ aangegeven langs de helling en $h$ loodrecht erop.
+
+<Part label="a" points={5}>
+
+Bepaal de grootte van de normaalkracht (normal force) op elke voet: $N_1$ op de voet met de grootste normaalkracht en $N_2$ op de andere. Gebruik de grootheden uit $m$, $\alpha$, $h$, $d$ en $g$ die je nodig hebt.
+
+<Hint>
+
+De persoon is in statisch evenwicht. Op de voeten werken vier contactkrachten (op elke voet een normaalkracht en een wrijvingskracht), en de zwaartekracht grijpt aan in het massamiddelpunt. Gebruik assen langs de heuvelhelling en loodrecht erop.
+
+</Hint>
+
+<Hint>
+
+De krachten loodrecht op de heuvelhelling geven de som $N_1 + N_2$. Voor een tweede vergelijking heb je krachtmomenten nodig.
+
+</Hint>
+
+<Hint>
+
+Neem de krachtmomenten om het punt waar één voet de grond raakt. Beide wrijvingskrachten liggen langs de heuvelhelling en gaan door dat punt, dus ze hebben er geen krachtmoment om, en de normaalkracht op die voet ook niet. Splits de zwaartekracht in haar deel langs de heuvelhelling (arm $h$) en haar deel loodrecht erop (arm $d/2$).
+
+</Hint>
+
+<Answer id="p4-a1" label="$N_1 =$" expr="m*g*(cos(alpha)/2 + h*sin(alpha)/d)"
+  vars={{ m: [50, 90], g: [9, 10], alpha: [0.1, 0.4], h: [0.8, 1.1], d: [1.0, 1.5] }}
+  names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "m*g*(cos(alpha)/2 - h*sin(alpha)/d)", hint: "Dit is de kleinste van de twee normaalkrachten, die op de bovenste voet." },
+    { expr: "m*g*cos(alpha)/2", hint: "De voeten dragen de last alleen op vlakke grond gelijk. Op een helling heeft de zwaartekracht een deel langs de heuvelhelling, dat op de hoogte h aangrijpt en de ene voet zwaarder belast dan de andere." },
+    { expr: "m*g*(cos(alpha)/2 + h*sin(alpha)/(2*d))", hint: "Controleer de armen: om de ene voet heeft de normaalkracht op de andere voet de arm d, en het deel van de zwaartekracht loodrecht op de helling de arm d/2." },
+    { expr: "m*g*(1/2 + h*sin(alpha)/d)", hint: "Het deel van de zwaartekracht dat de persoon tegen de heuvelhelling drukt, is m g cos α, niet de hele zwaartekracht." }
+  ]} />
+
+<Answer id="p4-a2" label="$N_2 =$" expr="m*g*(cos(alpha)/2 - h*sin(alpha)/d)"
+  vars={{ m: [50, 90], g: [9, 10], alpha: [0.1, 0.4], h: [0.8, 1.1], d: [1.0, 1.5] }}
+  names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "m*g*(cos(alpha)/2 + h*sin(alpha)/d)", hint: "Dit is de grootste van de twee normaalkrachten, die op de onderste voet." },
+    { expr: "m*g*cos(alpha)/2", hint: "De voeten dragen de last alleen op vlakke grond gelijk. Op een helling heeft de zwaartekracht een deel langs de heuvelhelling, dat op de hoogte h aangrijpt en de ene voet zwaarder belast dan de andere." },
+    { expr: "m*g*(cos(alpha)/2 - h*sin(alpha)/(2*d))", hint: "Controleer de armen: om de ene voet heeft de normaalkracht op de andere voet de arm d, en het deel van de zwaartekracht loodrecht op de helling de arm d/2." },
+    { expr: "m*g*(1/2 - h*sin(alpha)/d)", hint: "Het deel van de zwaartekracht dat de persoon tegen de heuvelhelling drukt, is m g cos α, niet de hele zwaartekracht." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De krachtvoorwaarde loodrecht op de heuvelhelling geeft de som van de twee normaalkrachten. De voorwaarde voor de krachtmomenten, genomen om één voet, geeft meteen de normaalkracht op de andere voet. De aantekeningen lossen dezelfde opgave op met krachtmomenten om het massamiddelpunt (voorbeeld 18.3). De route hier is van onszelf, en ze leidt tot hetzelfde resultaat.
+
+<Step title="De krachten">
+
+Neem $x$ langs de heuvelhelling, naar beneden wijzend, en $y$ loodrecht op de heuvelhelling, van de grond af. Leg de oorsprong waar de bovenste voet de grond raakt. Dan staat de onderste voet bij $(d,\ 0)$ en ligt het massamiddelpunt bij $(d/2,\ h)$.
+
+De zwaartekracht heeft de componenten $(m g\sin\alpha,\ -m g\cos\alpha)$. Op elke voet oefent de heuvel een normaalkracht langs $y$ uit en een wrijvingskracht langs $x$. Noem de normaalkracht op de onderste voet $N_1$ en die op de bovenste voet $N_2$.
+
+</Step>
+
+<Step title="De krachten loodrecht op de heuvelhelling">
+
+<Formula label="Heuvel: som van de normaalkrachten" tex="N_1 + N_2 = m g\cos\alpha" cite="reading3" at="Example 18.3, Eq. (18.4.8), p. 18-10" />
+
+</Step>
+
+<Step title="Krachtmomenten om de bovenste voet">
+
+Beide wrijvingskrachten werken langs de $x$-as, die door de oorsprong gaat, dus ze hebben er geen krachtmoment om. $N_2$ ook niet, want die grijpt aan in de oorsprong. De normaalkracht $N_1$ grijpt aan op de afstand $d$ en zou de persoon de ene kant op draaien. De zwaartekracht grijpt aan bij $(d/2,\ h)$: haar deel $m g\cos\alpha$ loodrecht op de heuvelhelling heeft de arm $d/2$, haar deel $m g\sin\alpha$ langs de heuvelhelling heeft de arm $h$, en beide zouden de persoon de andere kant op draaien, naar beneden:
+
+<Formula label="Heuvel: krachtmomenten om de bovenste voet" tex="N_1\,d - m g\cos\alpha\,\frac{d}{2} - m g\sin\alpha\,h = 0" cite="mit" at="Problem 4(a), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De twee normaalkrachten">
+
+Los op naar $N_1$, en gebruik dan de som voor $N_2$:
+
+<Formula label="Heuvel: de twee normaalkrachten" tex="N_1 = m g\left(\tfrac12\cos\alpha + \frac{h}{d}\sin\alpha\right), \qquad N_2 = m g\left(\tfrac12\cos\alpha - \frac{h}{d}\sin\alpha\right)" cite="reading3" at="Example 18.3, Eqs. (18.4.13) and (18.4.14), p. 18-11" />
+
+De grootste kracht, $N_1$, werkt op de onderste voet.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Beide zijn een zwaartekracht maal een onbenoemd getal. Op vlakke grond ($\alpha = 0$) draagt elke voet de helft van de zwaartekracht. Op een helling draagt de onderste voet meer, en het verschil groeit met de hoogte $h$ van het massamiddelpunt en wordt kleiner bij een bredere stand van de voeten. De wrijvingskrachten komen niet elk apart voor: de krachten langs de heuvelhelling leggen alleen hun som vast, $m g\sin\alpha$, en de aantekeningen merken op dat de statische wrijvingscoëfficiënt (coefficient of static friction) nergens voorkomt.
+
+Een voorbeeld met onze eigen getallen: $m = 70$ kg, $\alpha = 20°$, $h = 1.0$ m en $d = 0.80$ m. De zwaartekracht is $686$ N, en $N_1 = 686 \times (0.470 + 0.428) = 616$ N, $N_2 = 686 \times (0.470 - 0.428) = 29$ N. Hun som, $645$ N, is $686 \times \cos 20°$. De bovenste voet draagt bijna niets.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Hoe ver moeten de voeten uit elkaar staan om de normaalkracht op de bovenste voet precies nul te maken? Met de voeten nog dichter bij elkaar begint de persoon om de onderste voet te draaien en valt hij om. Gebruik de grootheden uit $m$, $\alpha$, $h$ en $g$ die je nodig hebt.
+
+<Hint>
+
+Stel de kleinste normaalkracht van onderdeel (a) gelijk aan nul en los op naar $d$.
+
+</Hint>
+
+<Answer id="p4-b" label="$d =$" expr="2*h*tan(alpha)"
+  vars={{ alpha: [0.1, 1.2], h: [0.8, 1.1] }}
+  names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "h*tan(alpha)", hint: "Dit is de afstand van het punt midden tussen de voeten tot de onderste voet. De vraag is naar de afstand tussen de twee voeten." },
+    { expr: "2*h/tan(alpha)", hint: "Controleer vlakke grond: daar kan de persoon niet omvallen, hoe dicht de voeten ook bij elkaar staan, dus d zou met α naar nul moeten gaan. Die van jou groeit onbegrensd." },
+    { expr: "2*h*sin(alpha)", hint: "N₂ gelijk aan nul stellen geeft ½ cos α = (h/d) sin α. Als je oplost naar d, blijft de cosinus onder de sinus staan." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De grond kan tegen een voet duwen, maar er niet aan trekken, dus een normaalkracht kan niet negatief zijn. De stand van de voeten is op haar grens als $N_2$ nul wordt.
+
+<Step title="De voorwaarde">
+
+<Formula label="Heuvel: de smalste stand van de voeten" tex="\tfrac12\cos\alpha = \frac{h}{d}\sin\alpha \quad\Longrightarrow\quad d = 2h\tan\alpha" cite="reading3" at="Example 18.3, Eqs. (18.4.15) and (18.4.16), p. 18-11" />
+
+De massa en $g$ zijn weggevallen.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een lengte maal een onbenoemd getal is een lengte. Op vlakke grond is het resultaat nul: elke stand van de voeten is goed. Een steilere heuvel of een hoger massamiddelpunt vraagt een bredere stand.
+
+Het resultaat heeft een eenvoudig beeld. Trek vanuit het massamiddelpunt een verticale lijn omlaag. Die snijdt de heuvelhelling op de afstand $h\tan\alpha$ onder het punt midden tussen de voeten. Bij $d = 2h\tan\alpha$ staat de onderste voet precies daar. Om die voet heeft de zwaartekracht dan geen krachtmoment, en met een smallere stand zou de zwaartekracht de persoon om die voet naar beneden draaien, zonder andere kracht die de persoon kan terugdraaien. In het voorbeeld van onderdeel (a) is $d = 2 \times 1.0 \times \tan 20° = 0.73$ m, net onder de $0.80$ m die daar werd gebruikt. Daarom was $N_2$ zo klein.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Een cilinder die in een V-vormige groef draait" points={8} mit="Problem 5">
+
+Een cilinder met massa $m$ en straal $R$ ligt in een V-vormige groef en draait om zijn eigen as met de constante hoeksnelheid (angular velocity) $\omega_0$. Zijn as is horizontaal en blijft op haar plaats. Elke wand van de groef maakt de hoek $45°$ met de horizontaal, dus de twee wanden staan loodrecht op elkaar, en de cilinder raakt ze allebei. Tussen de cilinder en elke wand is de wrijvingscoëfficiënt (coefficient of friction) $\mu$. De valversnelling wijst omlaag en heeft grootte $g$.
+
+De tekening van MIT toont de groef vanaf het uiteinde, langs de as gezien, met de ronde cilinder in de V en een gebogen pijl voor de rotatie, die tegen de klok in is. De titel van MIT spreekt van een rollende cilinder, maar de cilinder blijft waar hij is en zijn oppervlak glijdt over beide wanden. Dus $\mu$ is een dynamische wrijvingscoëfficiënt (coefficient of kinetic friction). Neem $\mu < 1$, en neem aan dat het massamiddelpunt van de cilinder op zijn as ligt (allebei onze lezing, niet de woorden van MIT). MIT vraagt alleen naar het krachtmoment van onderdeel (b). Onderdeel (a) is onze eigen stap daarheen.
+
+<Part label="a" points={5}>
+
+Bepaal de grootte van de normaalkracht die elke wand op de cilinder uitoefent: $N_1$ van de linkerwand en $N_2$ van de rechterwand, terwijl de cilinder tegen de klok in draait, zoals in de tekening. Gebruik de grootheden uit $m$, $g$, $R$ en $\mu$ die je nodig hebt.
+
+<Hint>
+
+De as van de cilinder beweegt niet, dus de krachten op de cilinder tellen op tot nul. Er werken vijf krachten: de zwaartekracht, een normaalkracht van elke wand en een wrijvingskracht van elke wand.
+
+</Hint>
+
+<Hint>
+
+Elke wrijvingskracht werkt langs haar wand, tegen het glijden van het oppervlak van de cilinder over die wand in. Bij de linkerwand beweegt het oppervlak van de cilinder langs de wand omlaag, bij de rechterwand omhoog. Dus de ene wrijvingskracht wijst langs haar wand omhoog en de andere langs haar wand omlaag.
+
+</Hint>
+
+<Hint>
+
+Gebruik assen langs de twee wanden in plaats van horizontale en verticale. De wanden staan loodrecht op elkaar, dus de normaalkracht van de ene wand is evenwijdig aan de andere wand. De zwaartekracht heeft langs beide assen dezelfde component, $m g/\sqrt 2$.
+
+</Hint>
+
+<Answer id="p5-a1" label="$N_1 =$" expr="m*g*(1 + mu)/(sqrt(2)*(1 + mu^2))"
+  vars={{ m: [1, 5], g: [9, 10], mu: [0.1, 0.8] }}
+  names={{ mu: "\\mu" }}
+  mistakes={[
+    { expr: "m*g*(1 - mu)/(sqrt(2)*(1 + mu^2))", hint: "Dit is de kracht van de rechterwand. De wrijving bij de rechterwand duwt de cilinder tegen de linkerwand, dus de linkerwand draagt meer." },
+    { expr: "m*g/sqrt(2)", hint: "Dat is de normaalkracht op een cilinder die stilligt in een groef zonder wrijving. De wrijvingskrachten op de draaiende cilinder duwen hem ook tegen de ene wand en van de andere af." },
+    { expr: "m*g/(sqrt(2)*(1 - mu))", hint: "De twee wrijvingskrachten komen met tegengestelde tekens in de twee krachtvergelijkingen: de ene helpt de andere wand de cilinder te dragen, de andere drukt de cilinder tegen de andere wand." }
+  ]} />
+
+<Answer id="p5-a2" label="$N_2 =$" expr="m*g*(1 - mu)/(sqrt(2)*(1 + mu^2))"
+  vars={{ m: [1, 5], g: [9, 10], mu: [0.1, 0.8] }}
+  names={{ mu: "\\mu" }}
+  mistakes={[
+    { expr: "m*g*(1 + mu)/(sqrt(2)*(1 + mu^2))", hint: "Dit is de kracht van de linkerwand. De wrijving bij de linkerwand wijst langs die wand omhoog en helpt de cilinder te dragen, dus de rechterwand draagt minder." },
+    { expr: "m*g/sqrt(2)", hint: "Dat is de normaalkracht op een cilinder die stilligt in een groef zonder wrijving. De wrijvingskrachten op de draaiende cilinder duwen hem ook tegen de ene wand en van de andere af." },
+    { expr: "m*g/(sqrt(2)*(1 - mu))", hint: "De twee wrijvingskrachten komen met tegengestelde tekens in de twee krachtvergelijkingen: de ene helpt de andere wand de cilinder te dragen, de andere drukt de cilinder tegen de andere wand." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het massamiddelpunt van de cilinder is in rust, dus de krachten tellen op tot nul. Elke wrijvingskracht is $\mu$ maal de normaalkracht van dezelfde wand. Dat laat twee onbekenden over voor de twee componenten van de krachtvoorwaarde.
+
+<Step title="De richtingen">
+
+Gebruik twee assen die loodrecht op elkaar staan: as 1 wijst van de linkerwand af, loodrecht erop (omhoog en naar rechts, evenwijdig aan de rechterwand), en as 2 wijst van de rechterwand af (omhoog en naar links, evenwijdig aan de linkerwand).
+
+De normaalkracht $N_1$ van de linkerwand wijst langs as 1, en $N_2$ van de rechterwand langs as 2. De cilinder draait tegen de klok in, dus onderaan beweegt zijn oppervlak naar rechts. Waar hij de linkerwand raakt, beweegt zijn oppervlak langs die wand omlaag, en de wrijvingskracht $f_1$ op de cilinder wijst langs de linkerwand omhoog: langs as 2. Waar hij de rechterwand raakt, beweegt zijn oppervlak langs die wand omhoog, en de wrijvingskracht $f_2$ wijst langs de rechterwand omlaag: tegen as 1 in. De zwaartekracht wijst recht omlaag, onder $45°$ met beide assen, dus ze heeft langs elke as de component $-m g/\sqrt 2$.
+
+</Step>
+
+<Step title="De krachtvoorwaarde">
+
+<Formula label="Groef: de krachten tellen op tot nul" tex="N_1 - f_2 - \frac{m g}{\sqrt 2} = 0, \qquad N_2 + f_1 - \frac{m g}{\sqrt 2} = 0" cite="mit" at="Problem 5, p. 5 (our own solution)" />
+
+De oppervlakken glijden, dus de wrijving is dynamische wrijving, de coëfficiënt maal de normaalkracht (de les over [contactkrachten](/courses/8-01/contact-forces)): $f_1 = \mu N_1$ en $f_2 = \mu N_2$. Dan
+
+<Formula label="Groef: twee vergelijkingen voor de normaalkrachten" tex="N_1 - \mu N_2 = \frac{m g}{\sqrt 2}, \qquad N_2 + \mu N_1 = \frac{m g}{\sqrt 2}" cite="mit" at="Problem 5, p. 5 (our own solution)" />
+
+</Step>
+
+<Step title="Oplossen">
+
+Tel $\mu$ maal de tweede vergelijking op bij de eerste om $N_1$ te krijgen. Trek $\mu$ maal de eerste af van de tweede om $N_2$ te krijgen:
+
+<Formula label="Groef: de twee normaalkrachten" tex="N_1 = \frac{m g\,(1 + \mu)}{\sqrt 2\,(1 + \mu^2)}, \qquad N_2 = \frac{m g\,(1 - \mu)}{\sqrt 2\,(1 + \mu^2)}" cite="mit" at="Problem 5, p. 5 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Beide zijn een zwaartekracht maal een onbenoemd getal, en geen van beide hangt af van $R$ of van $\omega_0$. Zonder wrijving ($\mu = 0$) zijn beide $m g/\sqrt 2$. Met wrijving draagt de linkerwand meer dan de rechter. De kracht van de rechterwand daalt tot nul bij $\mu = 1$. Een wand kan niet trekken, dus bij een grotere $\mu$ zou de cilinder niet tegen beide wanden kunnen blijven liggen, en daarom neemt de opgave $\mu < 1$.
+
+Een controle met horizontale en verticale assen. Elke kracht behalve $f_2$ en de zwaartekracht heeft een deel omhoog, elk met de factor $1/\sqrt 2$, en $f_2$ heeft een deel omlaag met dezelfde factor. De contactkrachten duwen dus omhoog met $(N_1 + N_2 + \mu N_1 - \mu N_2)/\sqrt 2$. Met de resultaten is de uitdrukking tussen haken $m g\,(2 + 2\mu^2)/\bigl(\sqrt 2\,(1 + \mu^2)\bigr) = \sqrt 2\,m g$, dus de contactkrachten duwen omhoog met $m g$ en houden de zwaartekracht in evenwicht.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Welk uitwendig krachtmoment (external torque) moet er om zijn as op de cilinder worden uitgeoefend om hem met de constante hoeksnelheid te laten blijven draaien? Geef de grootte ervan, met de grootheden uit $m$, $g$, $R$ en $\mu$ die je nodig hebt.
+
+<Hint>
+
+Een constante hoeksnelheid betekent geen hoekversnelling. Wat zegt de bewegingsvergelijking voor rotatie dan over de krachtmomenten om de as?
+
+</Hint>
+
+<Hint>
+
+Welke van de vijf krachten van onderdeel (a) hebben een krachtmoment om de as? Kijk waar elke kracht aangrijpt en in welke richting ze wijst. De wrijvingskrachten werken langs het oppervlak van de cilinder, op de afstand $R$ van de as.
+
+</Hint>
+
+<Answer id="p5-b" label="$\tau =$" expr="sqrt(2)*mu*m*g*R/(1 + mu^2)"
+  vars={{ m: [1, 5], g: [9, 10], mu: [0.1, 0.8], R: [0.05, 0.5] }}
+  names={{ mu: "\\mu" }}
+  mistakes={[
+    { expr: "sqrt(2)*mu*m*g*R", hint: "Dit gebruikt de normaalkrachten van een groef zonder wrijving, m g/√2 van elke wand. Bij de draaiende cilinder veranderen de wrijvingskrachten de normaalkrachten: zie onderdeel (a)." },
+    { expr: "mu*m*g*R", hint: "Dat zou het wrijvingskrachtmoment zijn bij één contactpunt en een normaalkracht gelijk aan de zwaartekracht. In de groef zijn er twee contactpunten, met normaalkrachten onder 45° met de verticaal." },
+    { expr: "sqrt(2)*mu*m*g*R/(1 - mu)", hint: "De twee wrijvingskrachten komen met tegengestelde tekens in de twee krachtvergelijkingen van onderdeel (a): de ene helpt de andere wand de cilinder te dragen, de andere drukt de cilinder tegen de andere wand." },
+    { expr: "sqrt(2)*mu*m*g/(1 + mu^2)", hint: "Controleer de eenheden: dit is een kracht. Een krachtmoment is een kracht maal een arm, hier de straal." },
+    { expr: "mu*m*g*R*(1 + mu)/(sqrt(2)*(1 + mu^2))", hint: "Dit is het krachtmoment van de wrijving bij de linkerwand alleen. De wrijving bij de rechterwand remt de cilinder ook af." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bij een constante hoeksnelheid is de hoekversnelling nul, dus volgens de bewegingsvergelijking voor rotatie (zie Opgave 2) tellen de krachtmomenten om de as op tot nul. Het uitgeoefende krachtmoment moet het krachtmoment van de twee wrijvingskrachten opheffen.
+
+<Step title="De krachtmomenten om de as">
+
+De zwaartekracht grijpt aan in het massamiddelpunt, op de as. De twee normaalkrachten wijzen vanaf de wanden recht naar de as. Geen van deze drie heeft er een krachtmoment om. Elke wrijvingskracht werkt langs het oppervlak van de cilinder, op de afstand $R$ van de as en loodrecht op de straal, en beide werken de rotatie tegen:
+
+<Formula label="Groef: krachtmoment van de wrijvingskrachten" tex="\tau_f = R\,(f_1 + f_2) = \mu R\,(N_1 + N_2)" cite="mit" at="Problem 5, p. 5 (our own solution)" />
+
+</Step>
+
+<Step title="Het uitgeoefende krachtmoment">
+
+Uit onderdeel (a) volgt $N_1 + N_2 = \sqrt 2\,m g/(1 + \mu^2)$. Het uitgeoefende krachtmoment moet even groot zijn als het wrijvingskrachtmoment en in de richting van de rotatie werken:
+
+<Formula label="Groef: krachtmoment nodig om de cilinder te laten draaien" tex="\tau = \frac{\sqrt 2\,\mu\,m g R}{1 + \mu^2}" cite="mit" at="Problem 5, p. 5 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een kracht $m g$ maal een lengte $R$ is een krachtmoment, in N m. Zonder wrijving is er geen krachtmoment nodig. De hoeksnelheid $\omega_0$ komt er niet in voor, omdat in het model $f = \mu N$ de dynamische wrijving niet afhangt van de glijsnelheid. Het traagheidsmoment komt er ook niet in voor: dat doet er alleen toe als de hoeksnelheid verandert.
+
+Een voorbeeld met onze eigen getallen: $m = 2.0$ kg, $R = 0.10$ m en $\mu = 0.30$. Dan is $m g/\sqrt 2 = 13.86$ N, en de normaalkrachten zijn $N_1 = 13.86 \times 1.30/1.09 = 16.53$ N en $N_2 = 13.86 \times 0.70/1.09 = 8.90$ N. De wrijvingskrachten zijn $4.96$ N en $2.67$ N, en hun krachtmoment is $0.10 \times (4.96 + 2.67) = 0.763$ N m. De formule geeft hetzelfde: $\sqrt 2 \times 0.30 \times 2.0 \times 9.8 \times 0.10/1.09 = 0.763$ N m.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Een katrol met massa en een blok op een hellend vlak" points={6} mit="Problem 6">
+
+Een katrol met massa $m_p$ en straal $R$ heeft om zijn as het traagheidsmoment $\tfrac12 m_p R^2$. Hij kan vrij draaien om een wrijvingsloos draaipunt in zijn middelpunt. Om de katrol is een massaloos touwtje gewikkeld. Het vrije uiteinde is vastgemaakt aan een blok met massa $m$, dat op een wrijvingsloos hellend vlak (inclined plane) ligt dat de hoek $\beta$ maakt met de horizontaal. De valversnelling wijst omlaag en heeft grootte $g$. Het blok wordt in rust gehouden en dan losgelaten.
+
+De tekening van MIT toont de katrol vast bovenaan het hellende vlak, met het touwtje dat van de katrol langs het vlak omlaag naar het blok loopt, en de afstand $d$ aangegeven langs het vlak. MIT vraagt alleen naar de tijd van onderdeel (b). Onderdeel (a) is onze eigen stap daarheen. Neem aan dat het touwtje evenwijdig aan het vlak loopt en afwikkelt zonder te slippen of uit te rekken (het tweede is onze aanname. De set van MIT zegt het niet).
+
+<Part label="a" points={4}>
+
+Wat is de versnelling van het blok langs het vlak omlaag? Gebruik de grootheden uit $R$, $m$, $g$, $m_p$ en $\beta$ die je nodig hebt.
+
+<Hint>
+
+Dit is Opgave 2 met het blok op een helling. Schrijf de tweede wet van Newton op voor het blok langs het vlak, en de bewegingsvergelijking voor rotatie voor de katrol.
+
+</Hint>
+
+<Hint>
+
+Langs het vlak werken twee krachten op het blok: een deel van de zwaartekracht erop, en de spankracht van het touwtje. Het touwtje verlaat de katrol bij zijn rand, dus de arm van de spankracht is $R$, en het blok heeft de versnelling van de rand.
+
+</Hint>
+
+<Answer id="p6-a" label="$a =$" expr="m*g*sin(beta)/(m + mp/2)"
+  vars={{ m: [0.5, 3], mp: [1, 5], g: [9, 10], beta: [0.2, 1.2] }}
+  names={{ mp: "m_p", beta: "\\beta" }}
+  mistakes={[
+    { expr: "g*sin(beta)", hint: "Dat is de versnelling van een blok dat vrij glijdt. Hier houdt het touwtje het blok tegen, omdat het blok de katrol aan het draaien moet brengen." },
+    { expr: "m*g*sin(beta)/(m + mp)", hint: "Hier is het traagheidsmoment van de katrol m_p R² genomen, de waarde voor een ring. De opgave geeft ½ m_p R²." },
+    { expr: "m*g/(m + mp/2)", hint: "Dit is het resultaat voor een blok dat recht omlaag hangt. Op het vlak drijft alleen het deel van de zwaartekracht langs het vlak, m g sin β, de beweging aan." },
+    { expr: "m*g*cos(beta)/(m + mp/2)", hint: "Controleer een horizontaal vlak, β = 0: daar zou het blok helemaal niet moeten gaan bewegen. Het deel van de zwaartekracht langs het vlak heeft de sinus." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Dezelfde drie vergelijkingen als in Opgave 2: de tweede wet van Newton voor het blok, de bewegingsvergelijking voor rotatie voor de katrol, en de voorwaarde dat het touwtje niet slipt.
+
+<Step title="Het blok">
+
+Neem de richting langs het vlak omlaag als positief. Het vlak is wrijvingsloos, dus langs het vlak werken alleen het deel $m g\sin\beta$ van de zwaartekracht en de spankracht $T$ van het touwtje:
+
+<Formula label="Hellend vlak: het blok" tex="m g\sin\beta - T = m\,a" cite="mit" at="Problem 6, p. 6 (our own solution)" />
+
+</Step>
+
+<Step title="De katrol">
+
+De zwaartekracht op de katrol en de kracht van het draaipunt grijpen aan in de as. Alleen het touwtje heeft er een krachtmoment om, met de arm $R$. Met $\alpha$ voor de grootte van de hoekversnelling, en een touwtje dat niet slipt:
+
+<Formula label="Hellend vlak: de katrol" tex="T R = \tfrac12\,m_p R^2\,\alpha, \qquad a = R\,\alpha" cite="mit" at="Problem 6, p. 6 (our own solution; the second equation is Eq. (17.3.40) of the notes, p. 17-22)" />
+
+Samen geven ze $T = \tfrac12 m_p\,a$.
+
+</Step>
+
+<Step title="Oplossen">
+
+<Formula label="Hellend vlak: versnelling van het blok" tex="m g\sin\beta = \bigl(m + \tfrac12 m_p\bigr)\,a \quad\Longrightarrow\quad a = \frac{m g\sin\beta}{m + \tfrac12 m_p}" cite="mit" at="Problem 6, p. 6 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een massa gedeeld door een massa, maal $g$, is een versnelling. De straal is weggevallen. Met een katrol zonder massa glijdt het blok vrij, $a = g\sin\beta$. Op een horizontaal vlak beweegt het niet. Voor $\beta = 90°$ hangt het blok recht omlaag, en is het resultaat dat van een massa die valt aan een touwtje dat om een wiel is gewikkeld, $a = m g/(m + I/R^2)$ met $I/R^2 = \tfrac12 m_p$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Hoe lang doet het blok erover om de afstand $d$ langs het vlak omlaag af te leggen? Gebruik de grootheden uit $R$, $m$, $g$, $d$, $m_p$ en $\beta$ die je nodig hebt.
+
+<Hint>
+
+De versnelling van onderdeel (a) is constant, en het blok begint in rust.
+
+</Hint>
+
+<Answer id="p6-b" label="$t =$" expr="sqrt(d*(2*m + mp)/(m*g*sin(beta)))"
+  vars={{ m: [0.5, 3], mp: [1, 5], g: [9, 10], beta: [0.2, 1.2], d: [0.5, 3] }}
+  names={{ mp: "m_p", beta: "\\beta" }}
+  mistakes={[
+    { expr: "sqrt(d*(2*m + mp)/(2*m*g*sin(beta)))", hint: "Vanuit rust is d = ½ a t², dus t² is 2d/a. Jij hebt d/a." },
+    { expr: "sqrt(2*d/(g*sin(beta)))", hint: "Dat is de tijd voor een blok dat vrij glijdt. De katrol houdt het blok tegen: gebruik de versnelling van onderdeel (a)." },
+    { expr: "sqrt(2*d*(m + mp)/(m*g*sin(beta)))", hint: "Hier is het traagheidsmoment van de katrol m_p R² genomen, de waarde voor een ring. De opgave geeft ½ m_p R²." },
+    { expr: "d*(2*m + mp)/(m*g*sin(beta))", hint: "Controleer de eenheden: dit heeft de eenheid s². Neem de wortel." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een beweging vanuit rust met een constante versnelling, zoals in Opgave 2(c).
+
+<Step title="De tijd">
+
+<Formula label="Hellend vlak: tijd om de afstand d te glijden" tex="t = \sqrt{\frac{2d}{a}} = \sqrt{\frac{2d\,\bigl(m + \tfrac12 m_p\bigr)}{m g\sin\beta}} = \sqrt{\frac{d\,(2m + m_p)}{m g\sin\beta}}" cite="mit" at="Problem 6, p. 6 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een lengte gedeeld door een versnelling heeft de eenheid $\text{s}^2$. Een zwaardere katrol of een vlakker hellend vlak maakt de tijd langer.
+
+De aantekeningen lossen met energie een groter systeem op: dezelfde katrol en hetzelfde blok, met een tweede blok met massa $m_1$ dat aan het andere uiteinde van het koord hangt (voorbeeld 16.4). Hun resultaat voor de snelheid na de afstand $d$, met $m_2$ het blok op het vlak, is
+
+<Formula label="Aantekeningen: snelheid van het blok uit de energie" tex="v = \sqrt{\frac{2 g d\,(-m_1 + m_2\sin\beta)}{m_1 + m_2 + \tfrac12 m_p}}" cite="reading1" at="Example 16.4, Eq. (16.3.15), p. 16-14" />
+
+Zonder het hangende blok ($m_1 = 0$, $m_2 = m$) is dit $v^2 = 2 a d$ met de versnelling van onderdeel (a), het verband tussen snelheid en afstand bij een constante versnelling vanuit rust. De twee methoden komen overeen.
+
+Een voorbeeld met onze eigen getallen: $m = 2.0$ kg, $m_p = 4.0$ kg, $\beta = 30°$ en $d = 1.0$ m. Dan is $a = 2.0 \times 9.8 \times 0.5/(2.0 + 2.0) = 2.45\ \text{m/s}^2$ en $t = \sqrt{2 \times 1.0/2.45} = 0.90$ s. Als het vrij gleed, zou het blok $a = 4.9\ \text{m/s}^2$ hebben en er $0.64$ s over doen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
