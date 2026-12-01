@@ -1,0 +1,20 @@
+Reviewer: Opus. Pair: content/year-0/hs-8/dark-energy.mdx / content-nl/year-0/hs-8/dark-energy.mdx.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Pulling and pushing, "Hier is $\ddot a$ ("a met twee puntjes")" | minor | The spoken name of ä should match the site's Dutch symbol names: `lib/speech-nl.ts` turns "double dot" into "twee punt" ("a double dot" is "a twee punt"), and `data/symbols-nl.json` has "delta twee punt", "fi twee punt", "rho twee punt", "lambda twee punt" (single dot: "rho punt"). Read-aloud will say "a twee punt", so the prose should say the same. No Dutch 8.286 lesson writes the name in prose. | Hier is $\ddot a$ ("a twee punt") de versnelling (acceleration) van de schaalfactor: … |
+| 2 | Summary (frontmatter), "…dus de uitdijing is versneld"; flashcard 1 "de uitdijing is versneld"; Summary bullet 1 "de uitdijing is **versneld**" | minor | "has been speeding up" is an ongoing process; "is versneld" reads as finished ("has been sped up", now done). | "…dus de uitdijing versnelt al een tijd" (or simply "de uitdijing versnelt"); in the bullet "de uitdijing **versnelt**" |
+| 3 | Why fainter means speeding up, para 2, "…dat de zwaartekracht haar zou afremmen" | minor | "haar" has no fitting antecedent: the nearest noun is "het heelal" (neuter), and "de uitdijing" is in the previous sentence. | "…want iedereen had verwacht dat de zwaartekracht de uitdijing zou afremmen" |
+| 4 | Why fainter means speeding up, para 3, "zo'n roodkleuring (reddening)" | minor | The Dutch astronomy term for reddening by dust is "verroding", and the Dutch 8.286 page supernova-evidence uses it (5 times). | "…en de verre supernova's vertoonden zo'n verroding (reddening) niet" |
+| 5 | The cosmic budget and the age, para 2, "…het uitdijingstempo van vandaag te bereiken" | minor | First prose use of "uitdijingstempo" (decision 26) without the English bracket; earlier High School pages write "het uitdijingstempo (expansion rate)". | "…om het uitdijingstempo (expansion rate) van vandaag te bereiken" |
+| 6 | Pulling and pushing, "We nemen deze vergelijking zoals ze is" | minor | "take as given" means "accept without proof"; "zoals ze is" ("as it is") does not say that. | "We nemen deze vergelijking hier als gegeven aan; de universitaire cursus leidt haar af." |
+| 7 | Quiz 3 explanation, "elke nieuwe kubieke meter ruimte komt met dezelfde vacuümenergie" | minor | Calque of "comes with". | "…maar elke nieuwe kubieke meter ruimte heeft dezelfde vacuümenergie" (or "brengt dezelfde vacuümenergie mee") |
+| 8 | Flashcard 3 back, "De naam voor wat het ook is dat de uitdijing … laat versnellen" | minor | Calque of "whatever"; clumsy Dutch. | "De naam voor datgene wat de uitdijing van het heelal laat versnellen, wat het ook is." |
+| 9 | Supernovae that were too faint, para 2, "ongeveer 20% tot 30% vergeleken met modellen zonder donkere energie" | minor | "by about 20% to 30%" lost its "met"; as written it reads like a list item rather than an amount of dimming. | "…waren de verre supernova's **zwakker** dan verwacht (…), met ongeveer 20% tot 30% vergeleken met modellen zonder donkere energie" |
+| 10 | Open questions, bullet 3, "op de allergrootste schalen" | minor | "allergrootste" is stronger than the English "the largest scales". | "Is de zwaartekracht anders op de grootste schalen?" |
+
+Overall: a faithful and readable translation; every sentence has its counterpart, the physics is right (signs, the factor 2, "evenredig met", densities against scale factor), the numbers use Dutch notation in prose, `\text{constante}` is translated, and the quiz choices keep their meaning and order. The block's decisions are applied ("de beste fit", "evenredig met", merged brackets with a semicolon). The findings are small: the spoken name of ä should be "a twee punt" as in the Dutch symbol names and read-aloud, plus a few calques, one missing bracket and one astronomy term ("verroding").
+
+## Resolution (2026-12-01, by the translator)
+
+All 10 minor findings fixed (no errors were found); ä is "a twee punt", reddening "de verroding". Status set to reviewed.
