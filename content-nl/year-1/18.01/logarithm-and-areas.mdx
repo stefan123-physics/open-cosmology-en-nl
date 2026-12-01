@@ -1,0 +1,132 @@
+---
+translatedFrom: "a14ec1275555"
+status: reviewed
+title: De logaritme uit een integraal, en oppervlakten tussen krommen
+summary: "Definieer L(x) = ∫₁ˣ dt/t. Uit alleen L′ = 1/x en L(1) = 0 volgen de hele grafiek van de natuurlijke logaritme, het getal e (waar L = 1) en de regel L(ab) = L(a) + L(b), bewezen met een variabelentransformatie. Dezelfde aanpak schetst de oppervlaktefunctie van e^(−t²), die afvlakt bij √π/2. Daarna integralen als antwoorden op meetkundige vragen: de oppervlakte tussen twee krommen, in verticale of, vaak makkelijker, in horizontale stroken gesneden."
+quiz:
+  - question: "Welk paar feiten volgt direct uit alleen de definitie $L(x) = \\int_1^x dt/t$?"
+    choices: ["$L'(x) = 1/x$ en $L(1) = 0$", "$L'(x) = e^x$ en $L(0) = 1$", "$L(x) = x - 1$", "$L'(x) = \\ln x$"]
+    explanation: "Hoofdstelling 2 geeft $L' = 1/x$, en een integraal van 1 tot 1 is 0."
+  - question: "Waarom is $L(x) < 0$ voor $0 < x < 1$?"
+    choices: ["Omdat $1/t$ daar negatief is", "Omdat $L(x) = -\\int_x^1 dt/t$, min een positieve oppervlakte", "Omdat $L$ concaaf is", "Dat is niet zo; $L(x) > 0$ daar"]
+    explanation: "Keer de grenzen om: voor $x < 1$ is $\\int_x^1 dt/t$ een gewone positieve oppervlakte. (Of: $L$ is stijgend en $L(1) = 0$.)"
+  - question: "Gegeven $\\ln 2 \\approx 0.693$, wat is $\\ln 8$?"
+    choices: ["ongeveer 0,693", "ongeveer 1,386", "ongeveer 2,079", "ongeveer 5,545"]
+    explanation: "$L(8) = L(2 \\cdot 2 \\cdot 2) = 3L(2) \\approx 2.079$, met $L(ab) = L(a) + L(b)$."
+  - question: "De oppervlakte tussen $y = x$ en $y = x^2$ voor $0 \\le x \\le 1$ is…"
+    choices: ["1/6", "1/3", "1/2", "5/6"]
+    explanation: "Op $[0, 1]$ is $x \\ge x^2$, dus de oppervlakte is $\\int_0^1 (x - x^2)\\,dx = \\tfrac12 - \\tfrac13 = \\tfrac16$."
+flashcards:
+  - front: "De logaritme als integraal"
+    back: "$L(x) = \\int_1^x \\frac{dt}{t}$ voor $x > 0$: $L' = 1/x$, $L(1) = 0$, stijgend, concaaf; $e$ is gedefinieerd door $L(e) = 1$; $L(ab) = L(a) + L(b)$."
+  - front: "Oppervlakte tussen krommen, verticale stroken"
+    back: "$A = \\int_a^b \\big(y_\\text{top} - y_\\text{bottom}\\big)\\,dx$, met $a$ en $b$ waar de krommen elkaar snijden; splits het gebied als een rand van formule verandert."
+  - front: "Oppervlakte tussen krommen, horizontale stroken"
+    back: "$A = \\int_c^d \\big(x_\\text{right} - x_\\text{left}\\big)\\,dy$: rechts min links, zodat de integrand positief is."
+leadsTo:
+  - "Volumes: omwentelingslichamen met schijven en schillen."
+  - "Inflatie: de uitdijing wordt geteld in e-voudigingen, de natuurlijke logaritme van de groeifactor."
+---
+
+Het college begint met een correctie op het vorige: in het discrete gemiddelde moet de som van Riemann (Riemann sum) **gedeeld worden door $n$**, het aantal termen (transcript, pagina 1). Daarna maakt het de tweede hoofdstelling (second fundamental theorem) af door met integralen functies te bouwen, en gaat het over op integralen als antwoorden op meetkundige vragen.
+
+## De logaritme, uit zijn integraal
+
+De differentiaalvergelijking (differential equation) $y' = 1/x$ wordt opgelost door een integraal (transcript, pagina 1); de aantekeningen introduceren die als de ontbrekende primitieve (antiderivative) van $1/x$ (aantekeningen, pagina 1):
+
+<Formula label="De logaritme als integraal" tex="L(x) = \int_1^x \frac{dt}{t} \quad (x > 0)" cite="reading1" at="p. 1" />
+
+Neem dit als de **definitie** van de logaritme (logarithm) en leid alles eruit af. Dat is makkelijker dan de eerdere route via $a^x$ en het getal $e$ (aantekeningen, pagina 1). De functie is alleen gedefinieerd voor $x > 0$, omdat $1/t$ in $t = 0$ oneindig groot wordt. Twee feiten volgen direct uit de definitie (transcript, pagina's 1–2; aantekeningen, pagina 1):
+
+<Formula label="Afgeleide en beginwaarde" tex="L'(x) = \frac{1}{x}, \qquad L(1) = \int_1^1 \frac{dt}{t} = 0" cite="reading2" at="pp. 1–2" />
+
+Samen leggen ze $L$ volledig vast. Differentieer nog een keer: $L''(x) = -1/x^2 < 0$, dus $L$ is **concaaf** (concave down); en $L' > 0$, dus de functie is **stijgend** (increasing). In $x = 1$ gaat de grafiek door 0, en de helling (slope) is daar 1 (pagina 2). Omdat de functie stijgt, snijdt de grafiek het niveau $y = 1$ precies één keer, en dat punt **definieert $e$**: $L(e) = 1$ (pagina 2).
+
+Waarom is $L(x) < 0$ voor $0 < x < 1$? Er zijn twee redenen (pagina 3): $L$ is stijgend en $L(1) = 0$, dus vóór 1 is de functie negatief. Of keer de grenzen (limits) om: $L(x) = -\int_x^1 \frac{dt}{t}$, en voor $x < 1$ is die integraal een gewone positieve oppervlakte (area). Aan de uiteinden gaat $L \to -\infty$ als $x \to 0^+$ en $L \to \infty$ als $x \to \infty$ (pagina 3; de aantekeningen bewijzen beide uit de regel $L(ab) = L(a) + L(b)$ hieronder, aantekeningen, pagina 2).
+
+<Plot variable="x" domain={[0.15, 4]} range={[-2, 1.6]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "log(x)", label: "y = L(x) = ln x" },
+    { expr: "x - 1", label: "raaklijn in 1", dash: true },
+    { expr: "1 + 0*x", label: "y = 1", dash: true }
+  ]}
+  points={[{ x: 1, y: 0, label: "(1, 0)" }, { x: 2.7183, y: 1, label: "e" }]}
+  caption="De functie $L(x) = \int_1^x dt/t$, dat wil zeggen $\ln x$, berekend uit de formule: stijgend, concaaf, door $(1, 0)$ met helling 1. Ze bereikt het niveau $y = 1$ in $x = e \approx 2.718$." />
+
+## Producten worden sommen
+
+Ook de belangrijkste eigenschap van een logaritme volgt uit de definitie (transcript, pagina's 3–4; aantekeningen, pagina's 1–2). Splits de integraal in $a$:
+
+<Formula label="De integraal splitsen" tex="L(ab) = \int_1^{ab}\frac{dt}{t} = \int_1^{a}\frac{dt}{t} + \int_a^{ab}\frac{dt}{t} = L(a) + \int_a^{ab}\frac{dt}{t}" cite="reading2" at="p. 3" />
+
+Substitueer in de laatste integraal $t = au$, $dt = a\,du$. De grenzen veranderen ook: $t = a$ wordt $u = 1$, en $t = ab$ wordt $u = b$ (pagina 4):
+
+<Formula label="Variabelentransformatie (change of variables)" tex="\int_a^{ab}\frac{dt}{t} = \int_1^{b}\frac{a\,du}{au} = \int_1^b \frac{du}{u} = L(b) \;\Rightarrow\; L(ab) = L(a) + L(b)" cite="reading2" at="p. 4" />
+
+De naam van de integratievariabele (dummy variable), $t$ of $u$, doet er niet toe (pagina 4). De aantekeningen gaan verder met $L(2^n) = nL(2)$, wat laat zien dat $L \to \infty$, en met $L(1/x) = -L(x)$, wat het linkeruiteinde geeft (aantekeningen, pagina 2; het college geeft die laatste als huiswerk, transcript, pagina 3). Uit $L$ kun je daarna $e$ definiëren, $e^x$ als de inverse van $L$, en $a^x = e^{xL(a)}$ (aantekeningen, pagina 2).
+
+<WorkedExample title="Logaritmen zonder rekenmachine">
+<Problem>
+Gegeven $\ln 2 \approx 0.693$, bepaal $\ln 8$ en $\ln \tfrac12$.
+</Problem>
+<Step title="Producten">
+$\ln 8 = \ln(2\cdot2\cdot2) = 3\ln 2 \approx 2.079$.
+</Step>
+<Step title="Omgekeerde waarden">
+$0 = L(1) = L(2\cdot\tfrac12) = L(2) + L(\tfrac12)$, dus $\ln\tfrac12 = -\ln 2 \approx -0.693$.
+</Step>
+</WorkedExample>
+
+## Een nieuwe functie schetsen
+
+Dezelfde methode werkt voor een functie die echt nieuw is, $F(x) = \int_0^x e^{-t^2}\,dt$ (transcript, pagina's 4–6). Uit hoofdstelling 2 volgt $F'(x) = e^{-x^2} > 0$, dus $F$ stijgt; $F(0) = 0$ en $F'(0) = 1$. De tweede afgeleide (second derivative), $F''(x) = -2x\,e^{-x^2}$, maakt $F$ concaaf voor $x > 0$ en convex (concave up) voor $x < 0$, met een buigpunt (inflection point) in 0 (pagina's 4–5). $F$ is **oneven** (odd), $F(-x) = -F(x)$: ze is de integraal vanaf 0 van een even functie, en oppervlakte links van 0 telt negatief (pagina 5). En ze vlakt af naar een asymptoot (asymptote), zie pagina 6:
+
+<Formula label="De limiet van de oppervlakte onder de klokkromme (bell curve)" tex="\lim_{x\to\infty}\int_0^x e^{-t^2}\,dt = \frac{\sqrt\pi}{2}" cite="reading2" at="p. 6" />
+
+Die waarde ligt allesbehalve voor de hand, en de cursus belooft haar later te bewijzen (pagina's 6–7). Herschalen met $2/\sqrt\pi$ geeft de **errorfunctie** (error function) $\operatorname{erf}(x)$, die naar 1 gaat (pagina 6). Andere van dezelfde soort (pagina's 6–7): de integralen van Fresnel (Fresnel integrals), en de integraallogaritme (logarithmic integral) $\operatorname{Li}(x)$, die het aantal priemgetallen (primes) onder $x$ benadert; hoe goed die benadering is, is het onderwerp van het vermoeden van Riemann (Riemann hypothesis). De docent noemt dit deel algemene ontwikkeling: wat je moet kunnen, is met zulke functies werken via hun afgeleiden (pagina 7).
+
+## Oppervlakten tussen krommen
+
+Nu terug naar integralen als het antwoord op een vraag, dichter bij de eerste hoofdstelling (transcript, pagina's 7–8). Neem een gebied (region) tussen een bovenste kromme (curve) $f(x)$ en een onderste kromme $g(x)$, van $x = a$ tot $x = b$. Een dunne verticale strook (strip) heeft dan hoogte $f(x) - g(x)$ en breedte $dx$ (pagina 8; aantekeningen, pagina 3):
+
+<Formula label="Oppervlakte tussen twee krommen" tex="A = \int_a^b \big(f(x) - g(x)\big)\,dx" cite="reading1" at="p. 3" />
+
+Elk zulk probleem komt neer op het vinden van drie dingen: de **integrand** en de twee **grenzen**. Laat er één weg en het gebied ligt niet vast (pagina 8). En eerst: **maak een tekening** (pagina 9).
+
+## Voorbeeld: een parabool en een lijn
+
+Bepaal de oppervlakte tussen $x = y^2$ en $y = x - 2$ (transcript, pagina's 9–12; aantekeningen, pagina's 3–4). De eerste is een parabool (parabola) die naar rechts opent, de tweede een lijn met helling 1 door $(2, 0)$. Ze snijden elkaar waar $y + 2 = y^2$, dat wil zeggen $(y - 2)(y + 1) = 0$: in $(1, -1)$ en $(4, 2)$ (pagina 10).
+
+**De moeilijke manier: verticale stroken.** De bovenkant is steeds $y = \sqrt x$, maar de onderkant verandert: de onderste helft van de parabool, $y = -\sqrt x$, voor $0 \le x \le 1$, daarna de lijn voor $1 \le x \le 4$. Voor de oppervlakte zijn dus twee integralen nodig (pagina's 10–11):
+
+<Formula label="Verticale stroken" tex="A = \int_0^1 \big(\sqrt x - (-\sqrt x)\big)\,dx + \int_1^4 \big(\sqrt x - (x - 2)\big)\,dx" cite="reading2" at="p. 11" />
+
+**De makkelijke manier: horizontale stroken.** Snijd in plaats daarvan horizontaal: een strook met hoogte $dy$ loopt van de parabool $x = y^2$ links naar de lijn $x = y + 2$ rechts, voor $-1 \le y \le 2$ (pagina's 11–12):
+
+<Formula label="Horizontale stroken" tex="A = \int_{-1}^{2}\big((y + 2) - y^2\big)\,dy = \left[\frac{y^2}{2} + 2y - \frac{y^3}{3}\right]_{-1}^{2} = \frac{9}{2}" cite="reading2" at="p. 12" />
+
+Altijd **rechts min links**, zodat de integrand positief is; als controle is hij nul in de snijpunten (crossing points) $y = -1$ en $y = 2$ (pagina 12). (Het transcript zegt hier "de rechterkant is $y^2$", waar links bedoeld is; de aantekeningen schrijven "$x_\text{left} - x_\text{right}$" en "trek de rechterkromme af van de linker", terwijl ze rechts min links uitrekenen, en zetten $dx$ waar $dy$ bedoeld is, aantekeningen, pagina 4.)
+
+<WorkedExample title="Twee oppervlakten">
+<Problem>
+(a) Bepaal de oppervlakte tussen $y = x$ en $y = x^2$. (b) Bepaal de oppervlakte tussen $x = y^2$ en de lijn $x = 4$.
+</Problem>
+<Step title="(a) Verticale stroken">
+Ze snijden elkaar in $x = 0$ en $x = 1$, en daartussen is $x \ge x^2$: $A = \int_0^1 (x - x^2)\,dx = \tfrac12 - \tfrac13 = \tfrac16$.
+</Step>
+<Step title="(b) Horizontale stroken">
+Ze snijden elkaar in $y = \pm 2$; de lijn ligt rechts: $A = \int_{-2}^{2} (4 - y^2)\,dy = 16 - \tfrac{16}{3} = \tfrac{32}{3} \approx 10.7$.
+</Step>
+</WorkedExample>
+
+De aantekeningen voegen volumes van omwentelingslichamen (solids of revolution) toe, zoals een bol (ball); daarmee gaat het volgende college verder (aantekeningen, pagina's 5–6).
+
+<Callout kind="cosmology" title="Uitdijing tellen in e-voudigingen">
+Kosmologen meten enorme uitdijingen met de natuurlijke logaritme (natural logarithm). Als de schaalfactor (scale factor) groeit van $a_1$ tot $a_2$, is het aantal **e-voudigingen** (e-folds) $N = \ln(a_2/a_1)$, en omdat $\dot a/a = H$, is dat $N = \int H\,dt$. Omdat $\ln(ab) = \ln a + \ln b$, tellen e-voudigingen uit opeenvolgende fasen gewoon op. Inflatie (inflation) heeft er minstens ongeveer 60 nodig (de voorbeeldgetallen van Guth geven er ongeveer 65): een groeifactor $e^{60} \approx 10^{26}$.
+</Callout>
+
+## Samenvatting
+
+- $L(x) = \int_1^x dt/t$: $L' = 1/x$, $L(1) = 0$, stijgend, concaaf, $L < 0$ voor $x < 1$; $L(e) = 1$; $L(ab) = L(a) + L(b)$ met de substitutie $t = au$. Dit is $\ln x$.
+- Nieuwe functies zoals $\int_0^x e^{-t^2}dt$ (oneven, met limiet $\sqrt\pi/2$), erf en Li bestudeer je via hun afgeleiden.
+- Oppervlakte tussen krommen: $\int_a^b (y_\text{top} - y_\text{bottom})\,dx$, of $\int_c^d (x_\text{right} - x_\text{left})\,dy$. Maak een tekening, zoek de snijpunten, en kies de manier van snijden die de minste stukken nodig heeft.

@@ -1,0 +1,22 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-1/18.01/fundamental-theorem-2.mdx / content-nl/year-1/18.01/fundamental-theorem-2.mdx.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Callout "Een horizon die groeit", "De fysische horizonafstand (horizon distance) van 8.286 is …" and "Uit hoofdstelling 2 volgt dat haar groeisnelheid …" | error | The English puts the physical horizon distance in brackets as an aside, so "its rate of growth" refers to $\ell_c$. The Dutch drops the brackets, so "haar" now points to the subject of the previous sentence, the physical horizon distance $a(t)\,\ell_c$. That distance does not grow at the rate $c/a(t)$, so the maths is now wrong. Dropping the brackets avoids nesting them around "(horizon distance)", which is right, so name the quantity instead. | "Uit hoofdstelling 2 volgt dat de groeisnelheid van $\ell_c$ eenvoudig de integrand is: …" |
+| 2 | Same Callout, "groeide de horizon in meebewegende termen snel" | minor | "in comoving terms" is translated word for word. The Dutch 8.286 pages say "in meebewegende coördinaten" (26 times); "in meebewegende termen" appears only here. | "… groeide de horizon, gemeten in meebewegende coördinaten, snel; later gaat dat langzamer." |
+| 3 | Quiz 3, "Een vergelijking met de grootste en de kleinste waarde van $F'$ …" | minor | In a maths question, "vergelijking" is first read as "equation". The English means comparing. | "Als je vergelijkt met de grootste en de kleinste waarde van $F'$ op $[0, 1]$, zie je dat $F(1)$ ligt tussen…" |
+| 4 | "Waarom hoofdstelling 1 klopt", "het fundament van de hele analyse (calculus)" | minor | "analyse" already got a bracket at "de analyse in meer variabelen (multivariable calculus)". The term should get a bracket only once per page. | "… het fundament van de hele analyse, en …" |
+| 5 | "Nieuwe functies uit integralen", "maar het is geen oplossing van een polynoomvergelijking met rationale coëfficiënten" | minor | The English says "not the root of **any** polynomial equation". "geen … van een" is weaker and can be read as "not a solution of one particular equation". | "… maar het is geen oplossing van welke polynoomvergelijking met rationale coëfficiënten dan ook." |
+
+Checked and accepted:
+- **Terms:** "de primitieve (antiderivative)", "de bepaalde integraal (definite integral)", "de som van Riemann (Riemann sum)" and "ondersom en bovensom van Riemann (lower and upper Riemann sums)", "de integratievariabele (dummy variable)", "de middelwaardestelling (mean value theorem)", "de gemiddelde waarde (average value)", "de errorfunctie", "de integraallogaritme", "de integralen van Fresnel" (as on the other Dutch 18.01 page), "de Besselfunctie" (decision 1), "de klokkromme (bell curve)", "de meebewegende afstand (comoving distance)", "de oerknal (big bang)".
+- **Theorem names and quoted phrases:** "hoofdstelling 1 / 2" and the Formula label "Tweede hoofdstelling van de integraalrekening (hoofdstelling 2)" follow the label pattern of fundamental-theorem-1. "voor minstens één onbekende $c$" and "voor minstens één waarde $0 < c < 4$" follow the decision. "de docent" and "het tweede tentamen" are as in fundamental-theorem-1.
+- **Brackets:** the bracket "(first fundamental theorem)" stands after the link text, not inside it. "(since $\int_a^a = 0$)" became a "want" clause, and the citation brackets became "; zie …" or moved to the front. Both avoid two brackets side by side, and both are accepted. The two lecturer's-slip notes (sin/cos in the notes; "200-digit primes") keep their own brackets.
+- **Quiz and examples:** quiz choices are in the English order and right or wrong as in English. The worked examples keep every step.
+- **Numbers and formatting:** prose numbers are in Dutch notation (quiz choices "1,5" and "4,5"). There are no brackets on Step titles and no em dashes.
+
+Overall: a faithful and readable translation, with one place where the meaning changed. In the cosmology Callout, an English aside lost its brackets, so a pronoun now gives the physical horizon distance the growth rate $c/a(t)$, which belongs to the comoving distance. The remaining findings are wording points.
+
+## Resolution (2026-12-01, by the translator)
+
+The error (the growth rate c/a attached to the physical horizon distance; now to the comoving distance) and all 4 minor findings fixed; the English leadsTo now says comoving horizon distance. Status set to reviewed. Parity check: OK.

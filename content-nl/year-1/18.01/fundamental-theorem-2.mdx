@@ -1,0 +1,133 @@
+---
+translatedFrom: "101ed757c0df"
+status: reviewed
+title: De tweede hoofdstelling van de integraalrekening
+summary: "Lees de eerste hoofdstelling andersom: de verandering van F is het gemiddelde van F′ maal de lengte van het interval, en dat geeft alles wat de middelwaardestelling gaf, en meer. De tweede stelling zegt dat de oppervlaktefunctie G(x) = ∫ₐˣ f(t) dt de afgeleide f heeft: eerst integreren en dan differentiëren geeft terug waarmee je begon. Beide stellingen worden hier bewezen. En integralen definiëren echt nieuwe functies, zoals de primitieve van e^(−x²)."
+quiz:
+  - question: "Als $G(x) = \\int_1^x \\frac{dt}{t^2}$, dan is $G'(x) = $"
+    choices: ["$-1/x$", "$1/x^2$", "$1 - 1/x$", "$-2/x^3$"]
+    explanation: "Met de tweede hoofdstelling zet je gewoon $x$ in plaats van $t$ in de integrand. (Controle: $G(x) = 1 - 1/x$, met afgeleide $1/x^2$.)"
+  - question: "$\\dfrac{d}{dx}\\int_x^5 \\cos(t^2)\\,dt = $"
+    choices: ["$\\cos(x^2)$", "$-\\cos(x^2)$", "$\\cos 25 - \\cos(x^2)$", "$2x\\cos(x^2)$"]
+    explanation: "Keer de grenzen om: $\\int_x^5 = -\\int_5^x$, dus de afgeleide is $-\\cos(x^2)$."
+  - question: "$F'(x) = \\frac{1}{1 + x^2}$ en $F(0) = 0$. Als je vergelijkt met de grootste en de kleinste waarde van $F'$ op $[0, 1]$, zie je dat $F(1)$ ligt tussen…"
+    choices: ["0 en 1/2", "1/2 en 1", "1 en 2", "2 en 3"]
+    explanation: "Op $[0, 1]$ is $\\tfrac12 \\le F' \\le 1$, dus $\\tfrac12 \\le F(1) - F(0) \\le 1$. In werkelijkheid is $F(1) = \\tan^{-1} 1 = \\pi/4 \\approx 0.785$."
+  - question: "Wat is de gemiddelde waarde van $x^2$ op $[0, 3]$?"
+    choices: ["1,5", "3", "4,5", "9"]
+    explanation: "$\\frac{1}{3}\\int_0^3 x^2\\,dx = \\frac{1}{3}\\cdot 9 = 3$."
+flashcards:
+  - front: "Tweede hoofdstelling van de integraalrekening"
+    back: "Als $f$ continu is en $G(x) = \\int_a^x f(t)\\,dt$, dan is $G'(x) = f(x)$. $G$ lost $y' = f$, $y(a) = 0$ op."
+  - front: "Gemiddelde waarde van $f$ op $[a, b]$"
+    back: "$\\dfrac{1}{b - a}\\int_a^b f(x)\\,dx$. Hoofdstelling 1 zegt dat $\\Delta F$ = (gemiddelde van $F'$) × $\\Delta x$, en dat ligt tussen het minimum en het maximum van $F'$ maal $\\Delta x$."
+  - front: "Waarom staat er $t$ (en niet $x$) in $\\int_a^x f(t)\\,dt$?"
+    back: "$t$ is de integratievariabele, die van $a$ tot $x$ loopt; $x$ ligt vast terwijl de integraal wordt berekend. Als je $x$ voor allebei gebruikt, leidt dat tot verwarring."
+leadsTo:
+  - "Toepassingen op logaritmen: de natuurlijke logaritme gedefinieerd als ∫₁ˣ dt/t, en de eigenschappen die daaruit volgen."
+  - "De meebewegende horizonafstand als functie van de tijd is een integraal met een variabele bovengrens; haar groeisnelheid is c/a(t)."
+---
+
+De [eerste hoofdstelling](/courses/18-01/fundamental-theorem-1) (first fundamental theorem) werd gebruikt om integralen te **berekenen**. Dit college leest haar in omgekeerde richting: wat de afgeleide (derivative) $f = F'$ ons vertelt over de functie $F$ (transcript, pagina 1).
+
+## Het gemiddelde van de afgeleide
+
+Schrijf $\Delta F = F(b) - F(a)$ en $\Delta x = b - a$. Als je de eerste stelling deelt door $\Delta x$, krijg je (transcript, pagina 1):
+
+<Formula label="Hoofdstelling 1 als gemiddelde" tex="\frac{\Delta F}{\Delta x} = \frac{1}{b - a}\int_a^b f(x)\,dx" cite="reading2" at="p. 1" />
+
+De rechterkant is de **gemiddelde waarde** (average value) van $f$ op $[a, b]$. Ze is de continue versie van een gewoon gemiddelde: met $a = 0$, $b = n$ en stappen van 1 is de som van Riemann (Riemann sum) $\sum f(i)$ gedeeld door $n$ het gemiddelde van $n$ waarden (pagina 2). De verandering van $F$ is dus het gemiddelde van $F'$ maal $\Delta x$.
+
+## Beter dan de middelwaardestelling
+
+De [middelwaardestelling](/courses/18-01/mean-value-theorem) (mean value theorem) zei dat $\Delta F = F'(c)\,\Delta x$ voor minstens één onbekende $c$, dus het enige wat ze kon geven, waren grenzen (bounds): $\Delta F$ ligt tussen het minimum en het maximum van $F'$, maal $\Delta x$ (transcript, pagina's 2–3). De hoofdstelling geeft een exacte formule, het gemiddelde, en dezelfde grenzen volgen meteen, omdat een gemiddelde tussen de kleinste en de grootste waarde ligt. Zodra je integralen hebt, zegt de docent, kun je de middelwaardestelling laten vallen (pagina 3).
+
+Het college doet een opgave uit het tweede tentamen opnieuw (pagina's 3–4): $F'(x) = \frac{1}{1 + x}$ en $F(0) = 1$; zoek grenzen voor $F(4)$. Met de middelwaardestelling is $F(4) - F(0) = \frac{4}{1 + c}$ voor minstens één waarde $0 < c < 4$, dus tussen $\frac45$ en 4, zodat $\frac95 < F(4) < 5$. Met de hoofdstelling geldt
+
+<Formula label="Dezelfde grenzen uit een integraal" tex="\int_0^4 \frac{1}{5}\,dx \;\le\; F(4) - F(0) = \int_0^4 \frac{dx}{1 + x} \;\le\; \int_0^4 1\,dx" cite="reading2" at="pp. 3–4" />
+
+en dat is hetzelfde antwoord: de integrand ligt tussen $\tfrac15$ en 1. De twee buitenste integralen zijn de grofst mogelijke ondersom en bovensom van Riemann (lower and upper Riemann sums), elk één enkele rechthoek (rectangle); meer rechthoeken zouden veel betere grenzen geven (pagina 4). (In werkelijkheid is $F(4) = 1 + \ln 5 \approx 2.61$.)
+
+<WorkedExample title="Grenzen voor een arctangens">
+<Problem>
+$F'(x) = \dfrac{1}{1 + x^2}$ en $F(0) = 0$. Geef grenzen voor $F(1)$, zonder $F$ te kennen.
+</Problem>
+<Step title="Grenzen voor de afgeleide">
+Op $[0, 1]$ loopt $1 + x^2$ van 1 tot 2, dus $\tfrac12 \le F'(x) \le 1$.
+</Step>
+<Step title="Integreer">
+$\int_0^1 \tfrac12\,dx \le F(1) - F(0) \le \int_0^1 1\,dx$, dus $0.5 \le F(1) \le 1$. In werkelijkheid is $F = \tan^{-1}$ en $F(1) = \pi/4 \approx 0.785$.
+</Step>
+</WorkedExample>
+
+## De tweede hoofdstelling
+
+Begin met een functie $f$ die continu (continuous) is. Definieer een nieuwe functie door een bepaalde integraal (definite integral) met een **variabele bovengrens** (variable upper limit); zie transcript, pagina's 5–6, en aantekeningen, pagina 1:
+
+<Formula label="Tweede hoofdstelling van de integraalrekening (hoofdstelling 2)" tex="G(x) = \int_a^x f(t)\,dt \;\Rightarrow\; G'(x) = f(x)" cite="reading1" at="p. 1" />
+
+Hier is $t$ de **integratievariabele** (dummy variable), die van $a$ tot $x$ loopt, terwijl $x$ tijdens het integreren vast blijft. Voor allebei $x$ schrijven is gebruikelijk, zelfs in leerboeken, en de docent waarschuwt dat het tot verwarring leidt, vooral in de analyse in meer variabelen (multivariable calculus); zie pagina 5. $G$ is goed gedefinieerd, omdat sommen van Riemann een manier geven om haar voor elke $x$ te berekenen. En ze lost de differentiaalvergelijking (differential equation) $y' = f$ met $y(a) = 0$ op, want $\int_a^a = 0$: daarom kon de cursus $dy/dx = f(x)$ behandelen als altijd oplosbaar (pagina 6).
+
+Een voorbeeld dat "iedereen fout doet totdat ze het geoefend hebben" (pagina's 6–7):
+
+<Formula label="Eerst integreren, dan differentiëren" tex="\frac{d}{dx}\int_1^x \frac{dt}{t^2} = \frac{1}{x^2}" cite="reading2" at="p. 6" />
+
+Er valt niets te integreren: schrijf gewoon de integrand over, met $x$ in plaats van $t$. Een integraal differentiëren geeft precies de integrand terug, zonder constante: elke constante in $G$ verdwijnt als je differentieert (pagina 7). Controleer het met hoofdstelling 1: $G(x) = \big[-1/t\big]_1^x = 1 - \frac1x$, en $G'(x) = \frac{1}{x^2}$ (pagina 7).
+
+<WorkedExample title="Afgeleiden van integralen">
+<Problem>
+Bepaal $\dfrac{d}{dx}\displaystyle\int_0^x \sqrt{1 + t^3}\,dt$ en $\dfrac{d}{dx}\displaystyle\int_x^5 \cos(t^2)\,dt$.
+</Problem>
+<Step title="De eerste">
+Schrijf de integrand over: $\sqrt{1 + x^3}$. (Een formule voor de integraal zelf is niet nodig, en is zelfs niet bekend.)
+</Step>
+<Step title="De tweede">
+De variabele staat in de ondergrens (lower limit). Keer eerst de grenzen om: $\int_x^5 = -\int_5^x$, dus de afgeleide is $-\cos(x^2)$.
+</Step>
+</WorkedExample>
+
+## Waarom hoofdstelling 2 klopt
+
+Een bewijs met een tekening (picture proof), met de integraal als oppervlakte (area). Zie transcript, pagina's 7–8, en aantekeningen, pagina's 1–2. $G(x)$ is de oppervlakte onder $y = f(t)$ van $a$ tot $x$. Ga naar $x + \Delta x$: de extra oppervlakte $\Delta G$ is bijna een rechthoek met basis $\Delta x$ en hoogte $f(x)$:
+
+<Formula label="Bewijs van hoofdstelling 2" tex="\Delta G \approx f(x)\,\Delta x \;\Rightarrow\; G'(x) = \lim_{\Delta x\to 0}\frac{\Delta G}{\Delta x} = f(x)" cite="reading2" at="p. 8" />
+
+Voor de limiet (limit) moet $f$ continu zijn, zodat haar waarden dicht bij $x$ dicht bij $f(x)$ liggen (pagina 8). De aantekeningen zeggen het anders: $\Delta G/\Delta x = \frac{1}{\Delta x}\int_x^{x + \Delta x} f(t)\,dt$ is het **gemiddelde** van $f$ over het kleine interval, en als het interval krimpt, gaat dat gemiddelde naar $f(x)$ (aantekeningen, pagina 2).
+
+## Waarom hoofdstelling 1 klopt
+
+Nu volgt hoofdstelling 1 (transcript, pagina's 8–9; aantekeningen, pagina 2). Stel dat $F' = f$, met $f$ continu. Definieer $G(x) = \int_a^x f(t)\,dt$; uit hoofdstelling 2 volgt $G' = f = F'$. Twee functies met dezelfde afgeleide verschillen een constante, $F = G + c$: dit is de stap waarvoor de middelwaardestelling nodig is. De docent noemt dit feit, dat functies met dezelfde afgeleide een constante verschillen, het fundament van de hele analyse, en het is de reden dat de cursus de moeite nam om de middelwaardestelling te bespreken (pagina's 8–9). Dan is
+
+<Formula label="Bewijs van hoofdstelling 1" tex="F(b) - F(a) = \big(G(b) + c\big) - \big(G(a) + c\big) = G(b) - G(a) = \int_a^b f(t)\,dt - 0" cite="reading2" at="p. 9" />
+
+omdat $G(a) = \int_a^a f = 0$. Elke primitieve (antiderivative) werkt, omdat de constante wegvalt: met $F(x) = -1/x$ of met $G(x) = 1 - 1/x$ komt er voor $\int_1^2 dt/t^2$ hetzelfde uit (pagina 10). (De aantekeningen illustreren dit met "$f(x) = \sin x$", maar integreren dan $\cos t$, en schrijven op pagina 3 $\int_a^b \sin x\,dx = \sin b - \sin a$; ze bedoelen $f(x) = \cos x$, aantekeningen, pagina's 2–3.)
+
+## Nieuwe functies uit integralen
+
+Alle machten (powers) zijn eenvoudig te integreren, op één na: $1/x$. De oplossing van $L'(x) = \frac1x$, $L(1) = 0$, is (transcript, pagina's 10–11)
+
+<Formula label="De logaritme als integraal" tex="L(x) = \int_1^x \frac{dt}{t}" cite="reading2" at="p. 10" />
+
+die we kennen als $\ln x$. Uitgaande van een eenvoudige verhouding van polynomen (polynomials) levert een integraal een **transcendente** (transcendental) functie op, en het volgende college leidt de eigenschappen van de logaritme (logarithm) uit deze definitie af, sneller dan eerder (pagina's 10–11).
+
+Meer (pagina 11; aantekeningen, pagina 1): de oplossing van $y' = e^{-x^2}$, $y(0) = 0$ is $\int_0^x e^{-t^2}\,dt$, de oppervlakte onder de klokkromme (bell curve), en die is niet te schrijven met een functie die we tot nu toe zijn tegengekomen: geen logaritmen, exponentiële functies (exponentials) of goniometrische functies (trig functions). Toch is dit een volkomen goede functie. De docent vergelijkt haar met $\pi$: de Grieken konden dat getal meetkundig definiëren, als de oppervlakte van een eenheidscirkel (unit circle), maar het is geen oplossing van welke polynoomvergelijking met rationale coëfficiënten dan ook (pagina 11). De aantekeningen noemen meer van zulke functies (aantekeningen, pagina's 3–4): de **errorfunctie** (error function) $\operatorname{erf}(x) = \frac{2}{\sqrt\pi}\int_0^x e^{-t^2}\,dt$ uit de statistiek, die naar 1 gaat als $x \to \infty$; de **integraallogaritme** (logarithmic integral) $\operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t}$, die het aantal priemgetallen (primes) onder $x$ benadert; de integralen van Fresnel (Fresnel integrals) $C(x) = \int_0^x \cos(t^2)\,dt$ uit de optica, met $C'(x) = \cos(x^2)$ uit hoofdstelling 2; en de Besselfunctie (Bessel function) $J_0$.
+
+De aantekeningen schatten hoeveel priemgetallen er tussen $10^{200}$ en $10^{201}$ liggen: $\ln t$ ligt daar tussen ongeveer 460 en 462, wat ze afronden op 500, "op één significant cijfer", dus ruwweg $\int_{10^{200}}^{10^{201}} \frac{dt}{\ln t} \approx \frac{9\times10^{200}}{500}$, wat ze opgeven als ongeveer $10^{198}$ (preciezer $1.8\times10^{198}$): veel te veel voor een codekraker om ze allemaal te proberen (aantekeningen, pagina's 3–4). (De aantekeningen noemen dit "priemgetallen van 200 cijfers", maar getallen van $10^{200}$ tot $10^{201}$ hebben 201 cijfers.)
+
+<Plot variable="x" domain={[0, 3]} range={[0, 1.1]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "exp(-x^2)", label: "y = e^(−x²)" },
+    { expr: "sqrt(pi)/2 * erf(x)", label: "oppervlakte van 0 tot x" }
+  ]}
+  caption="De klokkromme $e^{-x^2}$ en haar oppervlaktefunctie (area function) $\int_0^x e^{-t^2}\,dt$, berekend met de errorfunctie. Uit hoofdstelling 2 volgt dat de helling (slope) van de tweede kromme in elke $x$ gelijk is aan de hoogte van de eerste; de oppervlakte vlakt af bij $\sqrt{\pi}/2 \approx 0.886$." />
+
+<Callout kind="cosmology" title="Een horizon die groeit">
+De meebewegende afstand (comoving distance) die het licht sinds de oerknal (big bang) heeft afgelegd, is $\ell_c(t) = \int_0^t \frac{c\,dt'}{a(t')}$, een integraal met een variabele bovengrens. De fysische horizonafstand (horizon distance) van 8.286 is $a(t)$ maal deze afstand. Uit hoofdstelling 2 volgt dat de groeisnelheid van de meebewegende afstand eenvoudig de integrand is: $\frac{d\ell_c}{dt} = \frac{c}{a(t)}$. In het begin, toen $a$ klein was, groeide de horizon, gemeten in meebewegende coördinaten, snel; later gaat dat langzamer. Het horizonprobleem (horizon problem) dat inflatie (inflation) aanpakt, begint precies bij deze integraal.
+</Callout>
+
+## Samenvatting
+
+- Hoofdstelling 1 andersom gelezen: $\Delta F$ = (gemiddelde van $F'$) × $\Delta x$, met als gemiddelde $\frac{1}{b - a}\int_a^b f$. Ze geeft de grenzen van de middelwaardestelling, en betere.
+- Hoofdstelling 2: als $f$ continu is en $G(x) = \int_a^x f(t)\,dt$, dan is $G'(x) = f(x)$. Houd de integratievariabele $t$ apart van $x$.
+- Bewijs van hoofdstelling 2: de extra oppervlakte is ongeveer $f(x)\,\Delta x$. Bewijs van hoofdstelling 1: uit hoofdstelling 2 en "dezelfde afgeleide, dan verschillen ze een constante" (de middelwaardestelling).
+- Integralen definiëren nieuwe functies: $\ln x = \int_1^x dt/t$, $\int_0^x e^{-t^2}\,dt$, erf, Li, integralen van Fresnel.
