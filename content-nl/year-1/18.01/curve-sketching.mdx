@@ -1,0 +1,172 @@
+---
+translatedFrom: "d9e96cee4459"
+status: reviewed
+title: "Grafieken schetsen met de eerste en de tweede afgeleide"
+summary: "Het college maakt eerst de benaderingen af (waarom ingenieurs naar lineaire verbanden zoeken, een volledig uitgewerkte kwadratische benadering, en hoe snel (1 + 1/k)ᵏ naar e gaat). Daarna gaat het over het schetsen van grafieken: het teken van f′ zegt waar f stijgt en daalt, het teken van f″ naar welke kant ze buigt, en stationaire punten, stationaire waarden, nulpunten en de uiteinden vullen de rest in."
+quiz:
+  - question: "Als $f'(x) > 0$ op een interval, dan is $f$ op dat interval…"
+    choices: ["stijgend", "dalend", "convex", "nul"]
+    explanation: "Een positieve afgeleide betekent dat de raaklijn omhoog wijst, dus de functie stijgt."
+  - question: "Een grafiek daalt maar wordt minder steil: haar helling gaat van $-4$ naar $-3$. Dan is $f''$…"
+    choices: ["negatief: concaaf", "positief: convex", "nul", "niet gedefinieerd"]
+    explanation: "De helling $f'$ neemt toe (−4 naar −3), dus $f'' > 0$ en de grafiek is convex, ook al loopt ze naar beneden."
+  - question: "$y = 1/x$ heeft $y' = -1/x^2 < 0$ overal waar ze gedefinieerd is. Is $1/x$ dalend op de hele getallenlijn?"
+    choices: ["Ja", "Nee: in $x = 0$ springt ze van $-\\infty$ naar $+\\infty$, dus kijk eerst naar discontinuïteiten"]
+    explanation: "Ze daalt aan elke kant van 0 afzonderlijk, maar $1/(-1) = -1 < 1 = 1/1$. Daarom begint het stappenplan van de aantekeningen bij de discontinuïteiten."
+  - question: "Wat is voor $f(x) = 3x - x^3$ de waarde van $f$ in haar stationaire punt $x = 1$?"
+    choices: ["$0$", "$1$", "$2$", "$-2$"]
+    explanation: "$f'(x) = 3 - 3x^2 = 0$ in $x = \\pm1$; de stationaire waarde is $f(1) = 3 - 1 = 2$."
+  - question: "Met $f'(x_0) = 0$ en $f''(x_0) < 0$ is het stationaire punt $x_0$…"
+    choices: ["een minimum", "een maximum", "een buigpunt", "een discontinuïteit"]
+    explanation: "Concaaf in een punt waar de grafiek horizontaal loopt: de grafiek is een omgekeerde kom, dus het is een (lokaal) maximum. Dit is de tweede-afgeleidetest (second derivative test)."
+flashcards:
+  - front: "Stationair punt en stationaire waarde"
+    back: "$x_0$ met $f'(x_0) = 0$ is een stationair punt; $y_0 = f(x_0)$ is de stationaire waarde."
+  - front: "Wat de tekens van f′ en f″ zeggen"
+    back: "$f' > 0$: stijgend; $f' < 0$: dalend. $f'' > 0$: convex; $f'' < 0$: concaaf. $f'' = 0$: buigpunt (meestal verandert de buigrichting daar)."
+  - front: "Het stappenplan van de aantekeningen voor het schetsen van grafieken"
+    back: "1. Discontinuïteiten (vooral oneindige). 2. Stationaire punten. 3. Stationaire waarden; teken van f′ ertussen. 4. Nulpunten, als dat gemakkelijk gaat. 5. Gedrag aan de uiteinden (x → ±∞)."
+  - front: "Tweede-afgeleidetest"
+    back: "In een stationair punt: $f'' < 0$ betekent een maximum, $f'' > 0$ een minimum."
+leadsTo:
+  - "Maxima en minima: stationaire punten aan het werk."
+  - "De zwaartekracht maakt de schaalfactor a(t) concaaf: zijn tweede afgeleide is negatief."
+---
+
+Jerison begint college 10 met het afmaken van de benaderingen, het onderwerp van het vorige college, en pas daarna begint hij aan het onderwerp uit de titel: een grafiek tekenen uit wat de eerste afgeleide (first derivative) en de tweede afgeleide (second derivative) je vertellen.
+
+## Waarom lineaire verbanden ertoe doen
+
+Neem de formule voor de tijddilatatie (time dilation) van de vorige keer, $T' \approx T(1 + \tfrac12 v^2/c^2)$. Trek $T$ af en deel door $T$ (transcript, pagina 1):
+
+<Formula label="De relatieve verandering is evenredig" tex="\frac{\Delta T}{T} \approx \frac12\,\frac{v^2}{c^2}" cite="reading2" at="p. 1" />
+
+Beide kanten zijn dimensieloos (dimensionless), en de inhoud van de formule is een **evenredigheid** (proportionality): de relatieve verandering (fractional change) van de tijd is een vast veelvoud, hier $\tfrac12$, van $v^2/c^2$. Jerison bedoelt dat de techniek overal juist hiernaar zoekt: een lineair verband (linear relation) tussen een kleine verandering van een invoer en de verandering van een uitvoer. Een echt ontwerp (een satellietsysteem, een weers- of economische voorspelling, de baan van een planetoïde) heeft te maken met tientallen van zulke effecten, en pas als elk ervan vereenvoudigd is tot een regel van deze soort, kan iemand zien wat er gebeurt (pagina's 1–2). [Hij noemt ook dat bij GPS de draaiing van de Aarde en het verschil in zwaartekracht tussen de grond en de satelliet, uit de algemene relativiteitstheorie (general relativity), verdere correcties van dezelfde eenvoudige soort toevoegen.]
+
+De evenredigheidsconstante (constant of proportionality) is een **veranderingssnelheid** (rate of change), en ze hangt een beetje af van het steunpunt (base point), maar dat is een effect van de tweede orde (second-order effect) dat het antwoord meestal heel weinig verandert (pagina's 2–3).
+
+## Waarom de kwadratische term een ½ heeft
+
+Gebruik de kwadratische benadering (quadratic approximation) alleen als de lineaire niet genoeg is (pagina 3). Met steunpunt 0 luidt ze $f(x) \approx f(0) + f'(0)\,x + \tfrac12 f''(0)\,x^2$. De ½ is onvermijdelijk: de formule moet **exact zijn voor een parabool** (parabola), omdat een parabool haar eigen beste kwadratische benadering is. Voor $f(x) = a_0 + a_1 x + a_2 x^2$ (het college noemt de coëfficiënten a, b en c) is $f(0) = a_0$ en $f'(0) = a_1$, terwijl $f'' = 2a_2$, dus $a_2$ is de helft van $f''(0)$, en geen andere factor zou werken (pagina's 3–4).
+
+Daarna werkt Jerison de twee regels van de kwadratische lijst uit die hij de vorige keer nog niet had afgeleid, $\ln(1 + x) \approx x - \tfrac12 x^2$ en $(1 + x)^r \approx 1 + rx + \tfrac12 r(r-1)\,x^2$, uit $f(0)$, $f'(0)$ en $f''(0)$ (pagina's 4, 8). De vorige pagina geeft alle vijf.
+
+## Hoe snel (1 + 1/k)ᵏ naar e gaat
+
+Eerder in het vak werd $a_k = (1 + 1/k)^k \to e$ aangetoond door logaritmen (logarithms) te nemen. Met de lineaire benadering (linear approximation) $\ln(1 + x) \approx x$ in $x = 1/k$ (transcript, pagina 5):
+
+<Formula label="De limiet met de lineaire benadering" tex="\ln a_k = k\,\ln\!\left(1 + \frac1k\right) \approx k\cdot\frac1k = 1 \qquad (k \to \infty)" cite="reading2" at="p. 5" />
+
+Om te zien **hoe snel** $\ln a_k$ naar 1 gaat, heb je de volgende term nodig, en die levert de kwadratische benadering; het college laat de details over aan de opgavenset (pagina 5). [De eigen stap van deze pagina: met $\ln(1 + x) \approx x - \tfrac12 x^2$ is $\ln a_k \approx 1 - \tfrac1{2k}$, dus de fout krimpt evenredig met $1/k$. Voor $k = 100$ is $\ln(1.01^{100}) \approx 0.99503$, tegen $1 - 0.005 = 0.995$.]
+
+## Een volledig uitgewerkte kwadratische benadering
+
+Wanneer is lineair genoeg? In echte problemen zegt niemand het je; begin met de lineaire benadering, en gebruik de kwadratische alleen als het moet, want die is veel rommeliger (transcript, pagina 6). Het voorbeeld van het college is de functie van de vorige keer, $e^{-3x}(1 + x)^{-1/2}$ dicht bij 0. Vermenigvuldig de twee kwadratische benaderingen, $1 - 3x + \tfrac92 x^2$ en $1 - \tfrac12 x + \tfrac12\left(-\tfrac12\right)\left(-\tfrac32\right)x^2 = 1 - \tfrac12 x + \tfrac38 x^2$, en houd alleen termen tot en met $x^2$ (pagina's 6–7):
+
+<Formula label="Kwadratische benadering van het product" tex="e^{-3x}(1 + x)^{-1/2} \approx 1 - \tfrac72\,x + \left(\tfrac32 + \tfrac92 + \tfrac38\right)x^2 = 1 - \tfrac72\,x + \tfrac{51}{8}\,x^2" cite="reading2" at="p. 7" />
+
+Het ene goede aan kwadratische benaderingen: alle termen met $x^3$, $x^4$, … vallen weg, dus het lange product kun je uit je hoofd doen. Voor $x \approx 1/100$ zijn ze van de orde $10^{-6}$, terwijl het antwoord vier decimalen goed blijft (pagina 7). [In het college noemt Jerison de laatste kwadratische term eerst $-\tfrac38$; hij is $+\tfrac38$, en dat geeft $\tfrac{51}{8}$.]
+
+## Grafieken schetsen: wat de afgeleiden zeggen
+
+Het doel is de grafiek van $f$ te tekenen met de tekens van $f'$ en $f''$ (transcript, pagina 8; aantekeningen, pagina 1). Eerst een waarschuwing: **laat je vaardigheden uit de voorbereidende wiskunde (precalculus) en je gezonde verstand niet los.** Die winnen het vaak van de analyse (calculus), die alleen invult wat je nog niet wist (pagina 9).
+
+<Formula label="Eerste en tweede afgeleide" tex="f' > 0 \Rightarrow f \text{ stijgend}, \quad f' < 0 \Rightarrow f \text{ dalend}; \qquad f'' > 0 \Rightarrow f \text{ convex}, \quad f'' < 0 \Rightarrow f \text{ concaaf}" cite="reading2" at="p. 9" />
+
+De tweede regel is de eerste, één stap hoger toegepast: $f'' > 0$ betekent dat $f'$ stijgend (increasing) is. Een grafiek kan tegelijk **dalend** (decreasing) en convex (concave up) zijn: een helling (slope) die van $-4$ naar $-3$ gaat, neemt toe (pagina 9).
+
+**Stationaire punten.** Als $f'(x_0) = 0$, is $x_0$ een **stationair punt** (critical point) en is $y_0 = f(x_0)$ de **stationaire waarde** (critical value) (pagina 10). Jerison noemt dit "de belangrijkste definitie in dit vak". De grafiek hoeft in een stationair punt niet om te keren, en daarom wordt "omkeerpunt" (turning point) niet gebruikt. Een scherpe knik (corner), waar $f'$ niet bestaat, is een ander soort bijzonder punt, dat later aan bod komt.
+
+## Voorbeeld: y = 3x − x³
+
+Werk $f(x) = 3x - x^3$ uit (transcript, pagina's 10–13; aantekeningen, pagina's 2, 7):
+
+1. **Teken van f′.** $f'(x) = 3 - 3x^2 = 3(1 - x)(1 + x)$. Ze is positief voor $-1 < x < 1$ (stijgend) en negatief voor $|x| > 1$ (dalend).
+2. **Stationaire punten en waarden.** $f' = 0$ in $x = \pm1$; $f(1) = 2$ en $f(-1) = -2$. Zet $(1, 2)$ en $(-1, -2)$ uit: daar loopt de grafiek horizontaal.
+3. **Gezond verstand.** $f(0) = 0$, en $f$ is oneven (odd), want er staan alleen oneven machten in, dus de grafiek is puntsymmetrisch in de oorsprong.
+4. **De uiteinden.** Voor grote $|x|$ wint de term $-x^3$: $f \to -\infty$ als $x \to +\infty$, en $f \to +\infty$ als $x \to -\infty$. Jerison benadrukt deze stap: het is het deel dat een grafische rekenmachine (graphing calculator) je niet kan laten zien, omdat het buiten het scherm ligt (pagina 12).
+5. **Afwerking.** $f''(x) = -6x$: convex voor $x < 0$, concaaf (concave down) voor $x > 0$. In $x = 0$, waar $f'' = 0$, verandert de buigrichting: een **buigpunt** (inflection point) (pagina 13).
+
+<Formula label="De afgeleiden in het voorbeeld" tex="f(x) = 3x - x^3, \qquad f'(x) = 3(1 - x)(1 + x), \qquad f''(x) = -6x" cite="reading2" at="pp. 10, 13" />
+
+<Plot variable="x" domain={[-2.5, 2.5]} range={[-4, 4]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "3*x - x^3", label: "f(x) = 3x − x³" },
+    { expr: "3 - 3*x^2", label: "f′(x)", dash: true },
+    { expr: "-6*x", label: "f″(x)", dash: true }
+  ]}
+  points={[{ x: 1, y: 2, label: "(1, 2)" }, { x: -1, y: -2, label: "(−1, −2)" }, { x: 0, y: 0, label: "buigpunt" }]}
+  caption="$y = 3x - x^3$ met haar eerste en tweede afgeleide, berekend uit de formules. $f'$ gaat door nul in de stationaire punten $x = \pm 1$, waar de grafiek horizontaal loopt; $f''$ gaat door nul in het buigpunt $x = 0$, waar de buigrichting verandert. De nulpunten (zeros) van $f$ liggen in 0 en $\pm\sqrt{3} \approx \pm 1.73$."
+/>
+
+## Het stappenplan van de aantekeningen, en drie voorbeelden
+
+De aantekeningen (geschreven bij dit college, terwijl het transcript alleen tot het eerste voorbeeld komt) vatten de stappen samen in een stappenplan (rubric) (aantekeningen, pagina 2):
+
+1. Zet de **discontinuïteiten** (discontinuities) van $f$ uit, vooral de oneindige.
+2. Bepaal de **stationaire punten**, waar $f'(x) = 0$.
+3. Zet de stationaire punten en waarden uit, als dat gemakkelijk gaat; bepaal het **teken van f′** ertussen.
+4. Bepaal de **nulpunten** van $f$, als dat gemakkelijk gaat.
+5. Bepaal het gedrag aan de **uiteinden** (of als $x \to \pm\infty$).
+
+Drie voorbeelden laten zien waarom elke stap ertoe doet (aantekeningen, pagina's 3–5):
+
+- **$y = 1/x$.** $y' = -1/x^2$ is nooit positief, dus je zou denken dat $1/x$ overal daalt. Dat doet ze ook, aan elke kant van 0, maar in $x = 0$ springt ze van $-\infty$ naar $+\infty$. Zoek eerst de discontinuïteiten.
+- **$y = x^3 - 3x^2 + 3x$.** $y' = 3(x - 1)^2$: een stationair punt in $x = 1$, maar $y' > 0$ aan beide kanten, dus de functie stijgt overal en loopt alleen even horizontaal in $(1, 1)$.
+- **$y = \ln x/x$** (voor $x > 0$). Als $x \to 0^+$, gaat $y \to -\infty$. $y' = (1 - \ln x)/x^2$, dus het enige stationaire punt is $x = e$, met stationaire waarde $1/e$. Het enige nulpunt is $x = 1$, en $y \to 0$ als $x \to \infty$.
+
+<Formula label="Stationair punt van $\ln x / x$" tex="y' = \frac{1 - \ln x}{x^2} = 0 \;\Rightarrow\; x = e, \qquad y(e) = \frac1e" cite="reading1" at="p. 4" />
+
+## De tweede-afgeleidetest
+
+Het teken van $f''$ heeft twee toepassingen (aantekeningen, pagina's 6–7). Het geeft de grafiek de juiste buigrichting (concavity), en het beslist wat voor stationair punt je hebt:
+
+<Formula label="Tweede-afgeleidetest" tex="f'(x_0) = 0 \text{ en } f''(x_0) < 0 \Rightarrow \text{maximum}; \qquad f'(x_0) = 0 \text{ en } f''(x_0) > 0 \Rightarrow \text{minimum}" cite="reading1" at="p. 6" />
+
+Punten waar $f'' = 0$, zijn **buigpunten**; meestal gaat de grafiek daar over van convex naar concaaf of terug (aantekeningen, pagina 7). [Niet altijd: $x^4$ heeft $f''(0) = 0$, maar is aan beide kanten convex. Veel boeken eisen daarom een tekenwisseling; het college gebruikt de eenvoudigere definitie.]
+
+<WorkedExample title="Schets $y = x^4 - 2x^2$">
+<Problem>
+Schets $f(x) = x^4 - 2x^2$: de stationaire punten en waarden, het soort van elk, de buigpunten, de nulpunten en de uiteinden.
+</Problem>
+<Step title="Eerst gezond verstand">
+Geen discontinuïteiten. Alleen even machten, dus $f$ is even: de grafiek is symmetrisch (symmetric) ten opzichte van de $y$-as.
+</Step>
+<Step title="Stationaire punten">
+$f'(x) = 4x^3 - 4x = 4x(x - 1)(x + 1)$, nul in $x = 0, \pm1$. Stationaire waarden: $f(0) = 0$, $f(\pm1) = 1 - 2 = -1$.
+</Step>
+<Step title="Tweede-afgeleidetest">
+$f''(x) = 12x^2 - 4$. $f''(0) = -4 < 0$: een maximum in $(0, 0)$. $f''(\pm1) = 8 > 0$: minima in $(\pm1, -1)$.
+</Step>
+<Step title="Buigpunten, nulpunten, uiteinden">
+$f'' = 0$ in $x = \pm1/\sqrt3 \approx \pm0.577$, waar $f = \tfrac19 - \tfrac23 = -\tfrac59 \approx -0.556$. Nulpunten: $x^2(x^2 - 2) = 0$ geeft $x = 0$ en $x = \pm\sqrt2 \approx \pm1.414$. Als $x \to \pm\infty$, wint $x^4$ en gaat $f \to +\infty$. De grafiek is een "W".
+</Step>
+</WorkedExample>
+
+<WorkedExample title="Schets $y = x e^{-x}$">
+<Problem>
+Schets $g(x) = x\,e^{-x}$.
+</Problem>
+<Step title="Afgeleiden">
+Met de productregel (product rule) is $g'(x) = (1 - x)\,e^{-x}$ en $g''(x) = (x - 2)\,e^{-x}$.
+</Step>
+<Step title="Stationair punt">
+$g' = 0$ alleen in $x = 1$; $g''(1) = -1/e < 0$, dus een maximum, met waarde $1/e \approx 0.368$.
+</Step>
+<Step title="Buigpunt en uiteinden">
+$g'' = 0$ in $x = 2$, waar $g = 2/e^2 \approx 0.271$: daarvoor concaaf, daarna convex. Het enige nulpunt is $x = 0$. Als $x \to +\infty$, wint $e^{-x}$ en gaat $g \to 0$; als $x \to -\infty$, gaat $g \to -\infty$.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Hoe de schaalfactor buigt">
+In de kosmologie wordt de grootte van het heelal beschreven door de schaalfactor (scale factor) $a(t)$. De zwaartekracht remt de uitdijing (expansion) af, dus voor een heelal van materie (gewone en donkere) of straling is $\ddot a < 0$: de grafiek van $a(t)$ is **concaaf**, een stijgende kromme die omlaag buigt. Donkere energie (dark energy), een kosmologische constante (cosmological constant), werkt andersom en maakt, zodra ze overheerst, $\ddot a > 0$: convex, een versnelde uitdijing (accelerating expansion). Waarnemingen van verre supernovae lieten in 1998 zien dat ons heelal een paar miljard jaar geleden van het ene naar het andere overging: een buigpunt in zijn eigen geschiedenis.
+</Callout>
+
+## Samenvatting
+
+- Benaderingen gaan over **evenredigheid**: een kleine verandering van de invoer geeft een evenredige verandering van de uitvoer, en de constante is een veranderingssnelheid.
+- De ½ van de kwadratische benadering maakt haar exact voor parabolen. Kwadratische benaderingen zijn rommelig; gebruik ze alleen als de lineaire niet genoeg is. Voorbeeld: $e^{-3x}(1 + x)^{-1/2} \approx 1 - \tfrac72 x + \tfrac{51}{8}x^2$.
+- $f' > 0$: stijgend; $f' < 0$: dalend. $f'' > 0$: convex; $f'' < 0$: concaaf.
+- Stationair punt: $f'(x_0) = 0$; stationaire waarde $f(x_0)$. Buigpunt: $f'' = 0$, waar de buigrichting meestal verandert.
+- Stappenplan: discontinuïteiten, stationaire punten, waarden en het teken van $f'$, nulpunten, uiteinden. Gebruik steeds je gezonde verstand (symmetrie, gemakkelijke waarden).
+- Tweede-afgeleidetest: in een stationair punt is $f'' < 0$ een maximum en $f'' > 0$ een minimum.

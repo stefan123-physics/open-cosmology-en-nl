@@ -1,0 +1,184 @@
+---
+translatedFrom: "38a86194800b"
+status: reviewed
+title: Lineaire en kwadratische benaderingen
+summary: "Dicht bij een steunpunt ligt een kromme dicht bij haar raaklijn: f(x) ≈ f(x₀) + f′(x₀)(x − x₀). Vijf standaardbenaderingen dicht bij 0 (sin, cos, eˣ, ln(1 + x), (1 + x)ʳ) zijn te combineren met alleen algebra. Een extra term met de tweede afgeleide geeft de best passende parabool."
+quiz:
+  - question: "Dicht bij $x = 0$ is de lineaire benadering van $(1 + x)^r$…"
+    choices: ["$1 + x^r$", "$1 + rx$", "$r + x$", "$1 - rx$"]
+    explanation: "$f(0) = 1$ en $f'(0) = r(1 + 0)^{r-1} = r$, dus $f(x) \\approx 1 + rx$."
+  - question: "Wat is met $\\ln(1 + x) \\approx x$ de lineaire schatting van $\\ln 1.05$?"
+    choices: ["$1.05$", "$0.5$", "$0.05$", "$0.005$"]
+    explanation: "$\\ln 1.05 = \\ln(1 + 0.05) \\approx 0.05$. (De werkelijke waarde is ongeveer 0,0488.)"
+  - question: "Waarom laten we in een lineaire benadering de term met $x^2$ weg na het vermenigvuldigen van $(1 - 3x)(1 - \\tfrac12 x)$?"
+    choices: ["Omdat hij negatief is", "Omdat de twee factoren al andere termen met $x^2$ hebben weggelaten, zodat alleen deze ene houden inconsequent zou zijn", "Omdat $x^2$ altijd nul is", "Omdat de productregel dat zegt"]
+    explanation: "Elke factor is alleen tot de eerste orde (first order) benaderd; de werkelijke coëfficiënt (coefficient) van $x^2$ bevat termen die we nooit hebben berekend. Alleen het lineaire deel is betrouwbaar."
+  - question: "De kwadratische benadering van $\\cos x$ dicht bij 0 is…"
+    choices: ["$1$", "$1 - x$", "$1 - \\tfrac12 x^2$", "$1 + \\tfrac12 x^2$"]
+    explanation: "$f(0) = 1$, $f'(0) = -\\sin 0 = 0$, $f''(0) = -\\cos 0 = -1$, dus $1 + 0\\cdot x - \\tfrac12 x^2$."
+  - question: "Wat is de kwadratische schatting van $e^{0.1}$?"
+    choices: ["$1.1$", "$1.105$", "$1.01$", "$1.2$"]
+    explanation: "$e^x \\approx 1 + x + \\tfrac12 x^2 = 1 + 0.1 + 0.005 = 1.105$. (De werkelijke waarde is 1,10517…)"
+flashcards:
+  - front: "Lineaire benadering van f dicht bij x₀"
+    back: "$f(x) \\approx f(x_0) + f'(x_0)(x - x_0)$: de kromme ligt dicht bij haar raaklijn, maar alleen dicht bij $x_0$."
+  - front: "De vijf lineaire basisbenaderingen dicht bij 0"
+    back: "$\\sin x \\approx x$, $\\cos x \\approx 1$, $e^x \\approx 1 + x$, $\\ln(1 + x) \\approx x$, $(1 + x)^r \\approx 1 + rx$."
+  - front: "Kwadratische benadering van f dicht bij 0"
+    back: "$f(x) \\approx f(0) + f'(0)\\,x + \\dfrac{f''(0)}{2}\\,x^2$: de best passende parabool."
+  - front: "De vijf kwadratische basisbenaderingen dicht bij 0"
+    back: "$\\sin x \\approx x$, $\\cos x \\approx 1 - \\tfrac12 x^2$, $e^x \\approx 1 + x + \\tfrac12 x^2$, $\\ln(1 + x) \\approx x - \\tfrac12 x^2$, $(1 + x)^r \\approx 1 + rx + \\tfrac{r(r-1)}{2}x^2$."
+leadsTo:
+  - "Waarom de kwadratische term de factor ½ heeft, en daarna afgeleiden gebruiken om grafieken te schetsen."
+  - "De relativistische Dopplerverschuiving, die voor langzame beweging z ≈ β + β²/2 is: een kwadratische benadering."
+---
+
+Dit college opent deel 2 van 18.01, **toepassingen van het differentiëren** (applications of differentiation). De eerste toepassing is de benadering (approximation): een lastige functie vervangen door een eenvoudige die er dicht bij een gekozen punt bijna aan gelijk is.
+
+## De raaklijnbenadering
+
+Het hele idee past in één formule (transcript, pagina 1):
+
+<Formula label="Lineaire benadering" tex="f(x) \approx f(x_0) + f'(x_0)\,(x - x_0) \qquad (x \text{ dicht bij } x_0)" cite="reading2" at="p. 1" />
+
+Het rechterlid is de vergelijking van de raaklijn (tangent line) in het **steunpunt** (base point) $x_0$. De formule zegt dus: dicht bij het raakpunt (point of tangency) liggen de kromme (curve) en haar raaklijn dicht bij elkaar. Ver weg kan de kromme alle kanten op gaan, en dan betekent de benadering niets.
+
+**Voorbeeld.** Neem $f(x) = \ln x$ met steunpunt $x_0 = 1$, de enige plaats waar de logaritme (logarithm) precies bekend is. Dan is $f(1) = 0$ en $f'(1) = 1/1 = 1$, dus (pagina 1; aantekeningen, pagina 1)
+
+<Formula label="Logaritme dicht bij 1" tex="\ln x \approx 0 + 1\cdot(x - 1) = x - 1 \qquad (x \text{ dicht bij } 1)" cite="reading2" at="p. 1" />
+
+De lijn $y = x - 1$ raakt de grafiek van $\ln x$ in $(1, 0)$ en ligt er alleen dicht bij als $x$ in de buurt van 1 ligt.
+
+## Hetzelfde idee vanuit de definitie van de afgeleide
+
+De afgeleide (derivative) is de limiet (limit) van $\Delta f/\Delta x$ als $\Delta x \to 0$. In deel 1 lazen we dit soms andersom en vonden we met bekende afgeleiden limieten. Lees het nu als een benadering: als $\Delta x$ klein is, ligt de gemiddelde veranderingssnelheid (average rate of change) dicht bij de momentane veranderingssnelheid (instantaneous rate of change) (transcript, pagina 2):
+
+<Formula label="Gemiddelde veranderingssnelheid dicht bij de afgeleide" tex="\frac{\Delta f}{\Delta x} \approx f'(x_0), \qquad \Delta f \approx f'(x_0)\,\Delta x" cite="reading2" at="p. 2" />
+
+Schrijf $\Delta f = f(x) - f(x_0)$ en $\Delta x = x - x_0$ en breng $f(x_0)$ naar de andere kant: dan krijg je de formule in het kader terug. De twee uitspraken zijn dezelfde algebra (pagina 2).
+
+## Vijf standaardbenaderingen dicht bij nul
+
+Om het eenvoudig te houden, gebruikt de standaardlijst altijd het steunpunt $x_0 = 0$, waar de formule luidt: $f(x) \approx f(0) + f'(0)\,x$ (transcript, pagina 3). Bepaal voor elke functie $f(0)$ en $f'(0)$ (pagina's 3–5):
+
+| $f(x)$ | $f'(x)$ | $f(0)$ | $f'(0)$ | benadering |
+|---|---|---|---|---|
+| $\sin x$ | $\cos x$ | 0 | 1 | $\sin x \approx x$ |
+| $\cos x$ | $-\sin x$ | 1 | 0 | $\cos x \approx 1$ |
+| $e^x$ | $e^x$ | 1 | 1 | $e^x \approx 1 + x$ |
+| $\ln(1 + x)$ | $1/(1 + x)$ | 0 | 1 | $\ln(1 + x) \approx x$ |
+| $(1 + x)^r$ | $r(1 + x)^{r-1}$ | 1 | $r$ | $(1 + x)^r \approx 1 + rx$ |
+
+<Formula label="Lineaire basisbenaderingen (x dicht bij 0)" tex="\sin x \approx x, \quad \cos x \approx 1, \quad e^x \approx 1 + x, \quad \ln(1 + x) \approx x, \quad (1 + x)^r \approx 1 + rx" cite="reading1" at="p. 2" />
+
+Meetkundig: de raaklijn aan $\sin x$ in 0 is $y = x$; de raaklijn aan $\cos x$ is de horizontale lijn $y = 1$, omdat de cosinus (cosine) daar zijn top heeft; de raaklijn aan $e^x$ is $y = 1 + x$ (pagina 4).
+
+Waarom $\ln(1 + x)$ en $(1 + x)^r$ en niet $\ln x$ en $x^r$? In $x = 0$ gaat de logaritme omlaag naar min oneindig en kan $x^r$ een oneindige helling (slope) hebben, dus 0 is voor deze functies een slecht steunpunt. Een verschuiving met 1 brengt het goede steunpunt naar 0: met $u = 1 + x$ wordt het eerdere resultaat $\ln u \approx u - 1$ dan $\ln(1 + x) \approx x$. Het is dezelfde berekening in een nieuwe variabele (variable) (pagina 5; aantekeningen, pagina 1).
+
+## Lastig links, gemakkelijk rechts
+
+Waar is de benadering voor? Neem $\ln 1.1$. Met $\ln(1 + x) \approx x$ en $x = 1/10$ zie je in één oogopslag dat $\ln 1.1 \approx 0.1$ (pagina 5).
+
+Jerison benadrukt welke kant welke is. Het linkerlid, $\ln 1.1$, vraagt een rekenmachine; het rechterlid, een tiende, is gemakkelijk. In de hele tabel staan de lastige functies links en eenvoudige polynomen (polynomials) rechts. Dat is het nut van een lineaire benadering (linear approximation): als ze geldig is, vervangt ze iets lastigs door iets waarmee je kunt werken (pagina's 5–6). [De werkelijke waarde is $\ln 1.1 = 0.0953\ldots$]
+
+## Benaderingen combineren met algebra
+
+De vijf formules zijn te combineren zonder verdere analyse. In voorbeeld 3 van het college zoek je de lineaire benadering dicht bij 0 van $e^{-3x}/\sqrt{1 + x}$ (transcript, pagina's 6–7). Schrijf het als een product, $e^{-3x}(1 + x)^{-1/2}$, en gebruik $e^u \approx 1 + u$ met $u = -3x$ en $(1 + x)^r \approx 1 + rx$ met $r = -\tfrac12$:
+
+<Formula label="Twee benaderingen combineren" tex="e^{-3x}(1 + x)^{-1/2} \approx (1 - 3x)\left(1 - \tfrac12 x\right) = 1 - \tfrac72 x + \tfrac32 x^2 \approx 1 - \tfrac72 x" cite="reading2" at="p. 7" />
+
+De laatste stap **laat de term met $x^2$ weg**. Dat is geen slordigheid: elke factor is al benaderd door zijn eigen termen met $x^2$ weg te gooien, dus de term $\tfrac32 x^2$ is maar één van vele kwadratische termen, en alleen die ene houden zou fout zijn. Alleen het lineaire deel is geldig (pagina 7). [De aantekeningen werken hetzelfde voorbeeld uit met $e^{-2x}$ en vinden $1 - \tfrac52 x$ (aantekeningen, pagina's 2–3).]
+
+Een student vroeg of direct differentiëren hetzelfde antwoord geeft. Dat moet: de benadering is $f(0) + f'(0)\,x$, dus deze kortere weg laat meteen zien dat $f(0) = 1$ en $f'(0) = -\tfrac72$, zonder een lange berekening met de productregel (product rule) (pagina 9).
+
+## Een echte toepassing: klokken op GPS-satellieten
+
+De speciale relativiteitstheorie (special relativity) zegt dat een klok die met snelheid $v$ beweegt, achterloopt. Als $T$ de tijd is op de klok van de satelliet en $T'$ de tijd op een horloge op de grond (transcript, pagina 7; aantekeningen, pagina's 3–4):
+
+<Formula label="Tijddilatatie" tex="T' = \frac{T}{\sqrt{1 - v^2/c^2}}" cite="reading2" at="p. 7" />
+
+Met $u = v^2/c^2$ heeft dit de vorm $(1 - u)^{-1/2}$, dus $(1 + x)^r \approx 1 + rx$ met $x = -u$ en $r = -\tfrac12$ geeft (pagina 8):
+
+<Formula label="Tijddilatatie, lineaire benadering" tex="T' \approx T\left(1 + \frac12\,\frac{v^2}{c^2}\right)" cite="reading2" at="p. 8" />
+
+[Het transcript zegt hier "$(1 - u)^{1/2}$"; de exponent is $-\tfrac12$, zoals de volgende stap gebruikt.] GPS-satellieten bewegen met ongeveer 4 km/s en licht met $3 \times 10^5$ km/s, dus $v^2/c^2$ is ongeveer $10^{-10}$ (pagina 8). Jerison vertelt dat de ingenieurs precies deze benadering gebruikten om de zendfrequentie (transmitter frequency) van de satellieten te corrigeren, en dat de volgende term, met grootte $u^2 \sim 10^{-20}$, veel te klein is om ertoe te doen (pagina 8). [De volledige correctie van de GPS-klokken bevat ook een groter effect van de zwaartekracht, uit de algemene relativiteitstheorie (general relativity); het college bespreekt alleen het deel door de snelheid.]
+
+<WorkedExample title="Drie snelle schattingen">
+<Problem>
+Schat (a) $\sqrt{1.02}$, (b) de lineaire benadering van $\sqrt{1 + 4x}\;e^{-x}$ dicht bij 0, en (c) hoeveel een klok die met 8,0 km/s beweegt in één dag achterraakt, met de lineaire benadering.
+</Problem>
+<Step title="(a) Een wortel">
+$\sqrt{1.02} = (1 + 0.02)^{1/2} \approx 1 + \tfrac12 \times 0.02 = 1.01$. De werkelijke waarde is $1.00995\ldots$
+</Step>
+<Step title="(b) Een product">
+$(1 + 4x)^{1/2} \approx 1 + 2x$ en $e^{-x} \approx 1 - x$, dus het product is $\approx 1 + 2x - x = 1 + x$, als je de term $-2x^2$ weglaat.
+</Step>
+<Step title="(c) Een snelle klok">
+$v^2/c^2 = (8.0/(3.0 \times 10^5))^2 \approx 7.1 \times 10^{-10}$, dus $T' - T \approx \tfrac12 \times 7.1 \times 10^{-10} \times 86{,}400\ \text{s} \approx 3.1 \times 10^{-5}$ s: ongeveer 31 microseconden per dag.
+</Step>
+</WorkedExample>
+
+## Kwadratische benadering
+
+Als je meer nauwkeurigheid nodig hebt, voeg je nog één term toe, gemaakt met de tweede afgeleide (second derivative), met een factor $\tfrac12$ (transcript, pagina 9; aantekeningen, pagina 4):
+
+<Formula label="Kwadratische benadering" tex="f(x) \approx f(x_0) + f'(x_0)(x - x_0) + \frac{f''(x_0)}{2}\,(x - x_0)^2 \qquad (x \text{ dicht bij } x_0)" cite="reading1" at="p. 4" />
+
+De eerste twee termen zijn het lineaire deel; de laatste is het kwadratische deel. Voor $\ln 1.1$ geeft de kwadratische versie $\tfrac1{10} - \tfrac12\left(\tfrac1{10}\right)^2 = 0.1 - 0.005 = 0.095$, iets minder dan 0,1 en dichter bij de werkelijke $0.0953$ (transcript, pagina 10).
+
+**Waar de ½ vandaan komt.** De kwadratische benadering (quadratic approximation) moet exact zijn voor een kwadratische functie. Neem $f(x) = a_0 + a_1 x + a_2 x^2$: dan is $f(0) = a_0$, $f'(0) = a_1$ en $f''(x) = 2a_2$, dus $a_2 = f''(0)/2$ (aantekeningen, pagina 4). Het college bewaart dit voor de volgende keer (transcript, pagina 10).
+
+## De kwadratische lijst en de best passende parabool
+
+Elke functie vraagt nog één getal, $f''(0)$. Het college werkt de eerste drie uit, heeft dan geen tijd meer en bewaart de rest voor de volgende keer (transcript, pagina's 10–11); de laatste twee regels hieronder komen uit de aantekeningen (aantekeningen, pagina 5):
+
+- $\sin x$: $f'' = -\sin x$, dus $f''(0) = 0$ en er is **geen** term met $x^2$. De lineaire benadering $\sin x \approx x$ is al kwadratisch, en daarom is ze zo goed.
+- $\cos x$: $f'' = -\cos x$, $f''(0) = -1$, dus $\cos x \approx 1 - \tfrac12 x^2$.
+- $e^x$: $f''(0) = 1$, dus $e^x \approx 1 + x + \tfrac12 x^2$.
+- $\ln(1 + x)$: $f'' = -1/(1 + x)^2$, $f''(0) = -1$.
+- $(1 + x)^r$: $f'' = r(r - 1)(1 + x)^{r-2}$, $f''(0) = r(r - 1)$.
+
+<Formula label="Kwadratische basisbenaderingen (x dicht bij 0)" tex="\cos x \approx 1 - \tfrac12 x^2, \quad e^x \approx 1 + x + \tfrac12 x^2, \quad \ln(1 + x) \approx x - \tfrac12 x^2, \quad (1 + x)^r \approx 1 + rx + \tfrac{r(r-1)}{2}\,x^2" cite="reading1" at="p. 5" />
+
+**De meetkundige betekenis.** Voor $\cos x$ zegt de raaklijn $y = 1$ niet eens of de kromme in de buurt boven of onder 1 ligt. De parabool (parabola) $y = 1 - \tfrac12 x^2$ zegt dat wel: ze buigt met de kromme mee naar beneden en is in dat punt de **best passende parabool** (best-fitting parabola) (transcript, pagina's 10–11).
+
+<Plot variable="x" domain={[-0.9, 2]} range={[-2.5, 1.5]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "log(1 + x)", label: "ln(1 + x)" },
+    { expr: "x", label: "lineair: x", dash: true },
+    { expr: "x - x^2/2", label: "kwadratisch: x − x²/2", dash: true }
+  ]}
+  points={[{ x: 0, y: 0, label: "steunpunt" }]}
+  caption="$\ln(1 + x)$ met haar lineaire en kwadratische benadering in 0, alle berekend uit hun formules. Dicht bij 0 volgt de parabool de kromme veel langer dan de raaklijn; ver van 0 schieten beide tekort. Bij $x = 0.1$ zijn de waarden 0,0953 (werkelijk), 0,1 (lineair) en 0,095 (kwadratisch)."
+/>
+
+De aantekeningen passen de kwadratische lijst nog op twee plaatsen toe (aantekeningen, pagina's 5–6):
+
+- **Weer de GPS-klok.** De kwadratische term in $(1 - v^2/c^2)^{-1/2}$ is $\tfrac38\,(v^2/c^2)^2$, van de orde $10^{-20}$: kleiner dan welke klok ook kan meten, dus de lineaire benadering is genoeg.
+- **Voorbeeld 5:** de kwadratische benadering van $e^{-2x}/\sqrt{1 + x}$. Vermenigvuldig de twee kwadratische benaderingen en houd termen tot en met $x^2$:
+
+<Formula label="Een kwadratisch product" tex="\frac{e^{-2x}}{\sqrt{1 + x}} \approx \left(1 - 2x + 2x^2\right)\left(1 - \tfrac12 x + \tfrac38 x^2\right) \approx 1 - \tfrac52 x + \tfrac{27}{8}\,x^2" cite="reading1" at="p. 6" />
+
+<WorkedExample title="Kwadratische schattingen">
+<Problem>
+Schat (a) $e^{0.1}$ en (b) $\sqrt{1.02}$ met de kwadratische benaderingen, en vergelijk met de lineaire.
+</Problem>
+<Step title="(a) De exponentiële functie">
+$e^{0.1} \approx 1 + 0.1 + \tfrac12(0.1)^2 = 1.105$, tegen 1,1 uit de lineaire. De werkelijke waarde is $1.10517\ldots$
+</Step>
+<Step title="(b) De wortel">
+Met $r = \tfrac12$ is $\tfrac{r(r-1)}{2} = -\tfrac18$, dus $\sqrt{1.02} \approx 1 + 0.01 - \tfrac18(0.02)^2 = 1.00995$. De fout (error) daalt van ongeveer $5 \times 10^{-5}$ tot minder dan $10^{-6}$.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Kleine roodverschuivingen">
+Voor licht van een bron die met snelheid $v$ van ons af beweegt, geeft de speciale relativiteitstheorie de Dopplerverschuiving (Doppler shift) $1 + z = \sqrt{(1 + \beta)/(1 - \beta)}$ met $\beta = v/c$. Schrijf het als $(1 + \beta)^{1/2}(1 - \beta)^{-1/2}$ en gebruik de kwadratische lijst: $z \approx \beta + \tfrac12\beta^2$. Voor nabije sterrenstelsels (galaxies), waar $\beta$ klein is, geeft het lineaire deel alleen de bekende $v \approx cz$, de vorm waarin de wet van Hubble (Hubble's law) meestal voor het eerst wordt opgeschreven. De 8.286-pagina over het Dopplereffect (Doppler effect) gebruikt precies deze benadering.
+</Callout>
+
+## Samenvatting
+
+- Dicht bij een steunpunt ligt een functie dicht bij haar raaklijn: $f(x) \approx f(x_0) + f'(x_0)(x - x_0)$. Dat is hetzelfde als zeggen dat $\Delta f/\Delta x \approx f'(x_0)$ voor kleine $\Delta x$.
+- Dicht bij 0: $\sin x \approx x$, $\cos x \approx 1$, $e^x \approx 1 + x$, $\ln(1 + x) \approx x$, $(1 + x)^r \approx 1 + rx$.
+- Combineer ze met algebra, en **laat** dan elke term van hogere orde weg dan de orde waarmee je werkt.
+- De benadering vervangt een lastige functie door een gemakkelijke; de tijddilatatie (time dilation) voor GPS-klokken is een echt voorbeeld.
+- De kwadratische benadering voegt $\tfrac12 f''(x_0)(x - x_0)^2$ toe, de best passende parabool; de ½ maakt haar exact voor kwadratische functies.
