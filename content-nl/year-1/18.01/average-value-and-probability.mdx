@@ -1,0 +1,123 @@
+---
+translatedFrom: "13e46a1395bb"
+status: reviewed
+title: Gemiddelde waarde, gewogen gemiddelden en kansen
+summary: "Het gemiddelde van een functie over een interval is haar integraal gedeeld door de lengte van het interval: de continue versie van n getallen optellen en delen door n. Een gemiddelde hangt af van de variabele waarover je middelt, en bij een gewogen gemiddelde deel je door het totale gewicht. Ook een kans is een gewogen gemiddelde: het deel gedeeld door het geheel. De integraal van Gauss, met de waarde √π, vind je door één volume op twee manieren te berekenen."
+quiz:
+  - question: "De gemiddelde waarde (average value) van $f$ op $[a, b]$ is…"
+    choices: ["$\\int_a^b f(x)\\,dx$", "$\\dfrac{1}{b - a}\\int_a^b f(x)\\,dx$", "$\\dfrac{f(a) + f(b)}{2}$", "$(b - a)\\int_a^b f(x)\\,dx$"]
+    explanation: "Deel de integraal door de lengte van het interval, zoals je een som van $n$ getallen deelt door $n$; dan is het gemiddelde van een constante die constante."
+  - question: "Gemiddeld over $x$ is de hoogte van de bovenste halve eenheidscirkel $\\pi/4 \\approx 0.785$. Gemiddeld over de hoek $\\theta$ is ze…"
+    choices: ["ook $\\pi/4$", "$2/\\pi \\approx 0.637$", "$1/2$", "$1$"]
+    explanation: "$\\frac{1}{\\pi}\\int_0^\\pi \\sin\\theta\\,d\\theta = 2/\\pi$: lager, omdat gelijke stappen in $\\theta$ meer gewicht geven aan de lage uiteinden van de halve cirkel."
+  - question: "Je koopt 100 aandelen voor 12 dollar, daarna 50 voor 18 dollar en 50 voor 30 dollar. De gemiddelde prijs per aandeel is…"
+    choices: ["15,00 dollar", "18,00 dollar", "20,00 dollar", "22,50 dollar"]
+    explanation: "Een gewogen gemiddelde: $(100 \\times 12 + 50 \\times 18 + 50 \\times 30)/200 = 3600/200 = 18.00$ dollar."
+  - question: "Er wordt willekeurig een punt gekozen (gelijkmatig verdeeld over de oppervlakte) in de driehoek onder $y = x$, $0 \\le x \\le 1$. De kans dat $x > 1/2$ is…"
+    choices: ["1/4", "1/2", "3/4", "7/8"]
+    explanation: "Deel gedeeld door geheel: $\\int_{1/2}^1 x\\,dx \\big/ \\int_0^1 x\\,dx = \\tfrac38 \\big/ \\tfrac12 = \\tfrac34$."
+flashcards:
+  - front: "Gemiddelde waarde van $f$ op $[a, b]$"
+    back: "$\\dfrac{1}{b - a}\\int_a^b f(x)\\,dx$: de limiet van $(y_1 + \\cdots + y_n)/n$ voor waarden in punten op gelijke afstanden."
+  - front: "Gewogen gemiddelde"
+    back: "$\\dfrac{\\int_a^b f(x)\\,w(x)\\,dx}{\\int_a^b w(x)\\,dx}$: deel door het totale gewicht, zodat het gemiddelde van een constante die constante is."
+  - front: "Kans als deel gedeeld door geheel"
+    back: "$P(x_1 < x < x_2) = \\dfrac{\\int_{x_1}^{x_2} w(x)\\,dx}{\\int_a^b w(x)\\,dx}$ voor een punt dat met gewicht $w$ gekozen wordt."
+  - front: "De integraal van Gauss"
+    back: "$\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt\\pi$, gevonden door het volume onder $e^{-r^2}$ te berekenen met schillen ($\\pi$) en met plakken ($Q^2$)."
+leadsTo:
+  - "Numeriek integreren: als er geen primitieve bekend is."
+  - "Press en Schechter: de fractie van de materie in ingestorte halo's is een kans, berekend uit een gaussische verdeling."
+---
+
+Ondanks zijn titel op OpenCourseWare gaat dit college niet over arbeid (work) in de natuurkundige zin. Het stelt het aan de kook brengen van de heksenketel even uit om een van de belangrijkste toepassingen van integralen op te pakken (transcript, pagina 1): **gemiddelden** (averages). De ketel komt daarna terug als voorbeeld van een gewogen gemiddelde (weighted average), en gemiddelden leiden rechtstreeks naar de **kansrekening** (probability).
+
+## De gemiddelde waarde van een functie
+
+Bereken $f$ in punten op gelijke afstanden $x_1, \dots, x_n$ in $[a, b]$, met tussenafstand $\Delta x = (b - a)/n$, en neem het gemiddelde van de waarden $y_i = f(x_i)$ (transcript, pagina 1; aantekeningen, pagina 1). De som van Riemann (Riemann sum) $(y_1 + \cdots + y_n)\Delta x$ gaat naar de integraal; deel beide door $b - a$ en merk op dat $\Delta x/(b - a) = 1/n$:
+
+<Formula label="Continu gemiddelde" tex="\lim_{n\to\infty}\frac{y_1 + \cdots + y_n}{n} = \frac{1}{b - a}\int_a^b f(x)\,dx" cite="reading1" at="p. 1" />
+
+Het gemiddelde en de integraal verschillen alleen door de deling door de lengte van het interval (pagina 1). Juist die factor zorgt ervoor dat het gemiddelde van een constante gelijk is aan de constante zelf: $\frac{1}{b - a}\int_a^b c\,dx = c$ (pagina 2; aantekeningen, pagina 2).
+
+## Het gemiddelde hangt af van de variabele
+
+Neem de hoogte van een punt op de bovenste halve eenheidscirkel (upper unit semicircle), $y = \sqrt{1 - x^2}$, en middel die **over $x$** (transcript, pagina 2; aantekeningen, pagina 2). De integraal is de oppervlakte van de halve schijf, $\pi/2$, dus
+
+<Formula label="Gemiddelde hoogte, over x" tex="\frac{1}{2}\int_{-1}^{1}\sqrt{1 - x^2}\,dx = \frac12\cdot\frac{\pi}{2} = \frac{\pi}{4}" cite="reading2" at="p. 2" />
+
+Middel de hoogte nu **over de booglengte** (arc length), dat wil zeggen over de hoek $\theta$ van 0 tot $\pi$, waarbij de hoogte $\sin\theta$ is (pagina's 3–4; aantekeningen, pagina 3):
+
+<Formula label="Gemiddelde hoogte, over θ" tex="\frac{1}{\pi}\int_0^\pi \sin\theta\,d\theta = \frac{1}{\pi}\Big[-\cos\theta\Big]_0^\pi = \frac{2}{\pi}" cite="reading2" at="p. 3" />
+
+Een ander antwoord, en een kleiner, want $\pi^2 > 8$. Bij de uiteinden van de halve cirkel is een korte stap in $x$ een lange stap langs de boog, dus middelen over $\theta$ geeft meer gewicht (weight) aan de lage delen (pagina's 3–5). "Het gemiddelde" betekent niets zolang je niet zegt waarover je middelt: willekeurig (at random) een $x$ kiezen en willekeurig een punt op de boog kiezen zijn verschillende experimenten (pagina 4).
+
+## Gewogen gemiddelden
+
+Flexibeler, en dichter bij echte problemen (transcript, pagina's 5–6), is het **gewogen gemiddelde**:
+
+<Formula label="Gewogen gemiddelde" tex="\frac{\int_a^b f(x)\,w(x)\,dx}{\int_a^b w(x)\,dx}" cite="reading2" at="p. 5" />
+
+Deel door het **totale gewicht**, zodat ook nu het gemiddelde van een constante $c$ gelijk is aan $c$ (pagina 5). De discrete versie: aandelen (shares), gekocht voor 10, 20 en 30 dollar in verschillende aantallen; de gemiddelde prijs is het totaal uitgegeven bedrag gedeeld door het totale aantal aandelen (pagina 6). Anders dan een constante kun je een algemene $f$ niet uit de integraal halen, dus een gewogen gemiddelde heeft twee integralen nodig (pagina 6).
+
+**De ketel.** Verwarm de 1 m hoge ketel $y = x^2$ tot een eindtemperatuur (final temperature) $T = 100 - 30y$ °C (transcript, pagina's 6–9; aantekeningen, pagina 3). $T$ is constant op horizontale lagen, dus snijd in schijven (disks) met volume $\pi x^2\,dy = \pi y\,dy$. De totale warmte (heat), in graden × kubieke meter, is $\int_0^1 (100 - 30y)\,\pi y\,dy = 40\pi$, de energie van ongeveer 500 chocoladerepen, zoals in [college 22](/courses/18-01/volumes) (pagina's 7–8). De gemiddelde eindtemperatuur is een gewogen gemiddelde met gewicht $\pi y$, het volume op elke hoogte (pagina's 8–9):
+
+<Formula label="Gemiddelde temperatuur van de ketel" tex="\bar T = \frac{\int_0^1 T\,\pi y\,dy}{\int_0^1 \pi y\,dy} = \frac{40\pi}{\pi/2} = 80^\circ\text{C}" cite="reading2" at="p. 9" />
+
+Dat is lager dan het gewone gemiddelde van het heetste en het koelste water, $(100 + 70)/2 = 85$ °C, omdat de ketel bovenaan het breedst is, waar het water koeler is (pagina 9; aantekeningen, pagina's 3–4).
+
+<WorkedExample title="Een gewogen gemiddelde prijs">
+<Problem>
+Je koopt 100 aandelen voor 12 dollar per stuk, daarna 50 voor 18 dollar en 50 voor 30 dollar. Wat heb je gemiddeld per aandeel betaald? Vergelijk met het gemiddelde van de drie prijzen.
+</Problem>
+<Step title="Gewogen">
+$\dfrac{100 \times 12 + 50 \times 18 + 50 \times 30}{100 + 50 + 50} = \dfrac{3600}{200} = 18.00$ dollar.
+</Step>
+<Step title="Ongewogen">
+$(12 + 18 + 30)/3 = 20$ dollar: te hoog, omdat er meer aandelen tegen de laagste prijs gekocht zijn.
+</Step>
+</WorkedExample>
+
+## Kans: het deel gedeeld door het geheel
+
+Een kans is een bijzonder soort gewogen gemiddelde, waarin de "functie" 1 is op het deel waarin je geïnteresseerd bent en 0 daarbuiten (transcript, pagina's 9–11). Kies willekeurig een punt onder $y = 1 - x^2$ voor $-1 \le x \le 1$, gelijkmatig verdeeld over de oppervlakte (uniformly by area). De kans dat $x > \tfrac12$ is het deel gedeeld door het geheel (pagina 10):
+
+<Formula label="Een kans als verhouding van oppervlakten" tex="P\left(x > \tfrac12\right) = \frac{\int_{1/2}^{1}(1 - x^2)\,dx}{\int_{-1}^{1}(1 - x^2)\,dx} = \frac{5/24}{4/3} = \frac{5}{32}" cite="reading2" at="p. 10" />
+
+(Het college noemt $\tfrac{5}{18}$ en twijfelt daar dan aan, omdat het antwoord kleiner dan $\tfrac14$ moet zijn; het is $\tfrac{5}{32} \approx 0.16$, pagina's 10–11.) In het algemeen geldt voor een punt dat met gewicht $w$ op $[a, b]$ gekozen wordt (pagina 11):
+
+<Formula label="Kans met een gewicht" tex="P(x_1 < x < x_2) = \frac{\int_{x_1}^{x_2} w(x)\,dx}{\int_a^b w(x)\,dx}" cite="reading2" at="p. 11" />
+
+<WorkedExample title="Een willekeurig punt in een driehoek">
+<Problem>
+Er wordt willekeurig een punt gekozen in de driehoek onder $y = x$, $0 \le x \le 1$, gelijkmatig verdeeld over de oppervlakte. Bepaal de kans dat $x > \tfrac12$.
+</Problem>
+<Step title="Deel gedeeld door geheel">
+$\dfrac{\int_{1/2}^{1} x\,dx}{\int_0^1 x\,dx} = \dfrac{1/2 - 1/8}{1/2} = \dfrac{3/8}{1/2} = \dfrac34$.
+</Step>
+<Step title="Waarom niet de helft?">
+De helft van het $x$-bereik, maar drie kwart van de oppervlakte: de driehoek is rechts hoger, dus punten daar zijn waarschijnlijker.
+</Step>
+</WorkedExample>
+
+## Darts en de integraal van Gauss
+
+Het college eindigt met de aankondiging van een dartsprobleem; de aantekeningen werken het uit (aantekeningen, pagina's 4–10). Dartpijlen komen terecht op afstand $r$ van het midden met gewicht $c\,e^{-r^2}$ per oppervlakte-eenheid, dus een dunne ring met straal $r$ en breedte $dr$ heeft gewicht $c\,e^{-r^2}\,2\pi r\,dr$: de schillen (shells) van het vorige college. Iemand die in een zesde deel van de ring $2r_1 < r < 3r_1$ staat, wordt bij een speler die het bord ($r < r_1$) de helft van de keren raakt, door ongeveer 1% van de pijlen geraakt (aantekeningen, pagina's 5–6).
+
+De aantekeningen berekenen daarna een van de belangrijkste integralen die er zijn (aantekeningen, pagina's 7–10). Noem $Q = \int_{-\infty}^{\infty} e^{-x^2}\,dx$. Het volume onder het oppervlak $e^{-r^2}$, met $r^2 = x^2 + y^2$, is met schillen $\int_0^\infty e^{-r^2}\,2\pi r\,dr = \pi$. Met plakken waarin $y$ vast is, heeft elke doorsnede (cross-section) de oppervlakte $e^{-y^2}Q$, dus het volume is $Q^2$. Daaruit volgt
+
+<Formula label="De integraal van Gauss (Gaussian integral)" tex="\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt\pi" cite="reading1" at="p. 10" />
+
+en dat geeft de limiet $\sqrt\pi/2$ die in [college 21](/courses/18-01/logarithm-and-areas) beloofd werd, en de normering (normalization) van $\frac{1}{\sqrt{2\pi}\,\sigma}e^{-x^2/2\sigma^2}$, de normale verdeling (normal distribution) uit de statistiek (aantekeningen, pagina 10).
+
+<Callout kind="cosmology" title="Gaussische fluctuaties en de eerste sterrenstelsels">
+Inflatie (inflation) heeft minieme dichtheidsfluctuaties (density fluctuations) achtergelaten. Die zijn in zeer goede benadering gaussisch (Gaussian): op elke plek wordt het dichtheidscontrast (density contrast) $\delta$ getrokken uit een normale verdeling. De kans dat een gebied dicht genoeg is om ineen te storten tot een halo, is dan weer deel gedeeld door geheel: een integraal van een Gaussfunctie, $\int_{\delta_c}^\infty e^{-\delta^2/2\sigma^2}d\delta$, gedeeld door het geheel. Dat is het beginpunt van de telling van halo's van donkere materie (dark matter halos) volgens Press en Schechter.
+</Callout>
+
+## Samenvatting
+
+- Gemiddelde van $f$ op $[a, b]$: $\frac{1}{b - a}\int_a^b f\,dx$. Het gemiddelde van een constante is die constante.
+- Het gemiddelde hangt af van de variabele: de hoogte van de halve cirkel is gemiddeld $\pi/4$ over $x$, maar $2/\pi$ over de boog.
+- Gewogen gemiddelde: $\int f w\,dx \big/ \int w\,dx$; het water in de ketel is gemiddeld 80 °C, niet 85 °C.
+- Kans: deel gedeeld door geheel, $\int_{x_1}^{x_2} w\,dx \big/ \int_a^b w\,dx$.
+- $\int_{-\infty}^{\infty} e^{-x^2}dx = \sqrt\pi$, door één volume te berekenen met schillen en met plakken.
