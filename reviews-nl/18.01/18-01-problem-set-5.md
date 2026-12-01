@@ -35,3 +35,5 @@ Overall: a faithful and accurate translation with no meaning, maths or number er
 ## Resolution (2026-12-01, by the translator)
 
 14 of the 15 minor findings fixed. Finding 5: "linkereindpunt(en)" and "rechtereindpunt" in all 6 places, as in Problem Set 4 ("aan beide uiteinden" in the 3(b) check stays: there it is the ends of a solid). Finding 8: the suggested wording dropped "= 0" from the inline maths, so the sentence is now "Voor het eerst geldt $\cos(t^2) = 0$ als $t^2 = \pi/2$:". Finding 10: the caption now says the sum of the first eleven terms cannot be told apart from $f$. Not applied: finding 15 ("Supplementary Notes" as "aanvullende aantekeningen"), because the reviewed Problem Set 2 has the same Part I sentence; change both together if wanted.
+
+Orchestrator spot check (2026-12-01): finding 9 placed the bracket at the second use; the first use of "afgeleide" is in the solution of Opgave 1(c) ("Deze limiet is de afgeleide (derivative) van …"), so the bracket moved there. Also "de afgeleide van een integraal naar haar bovengrens" (de integraal: "haar", not "zijn").
