@@ -1,0 +1,134 @@
+---
+translatedFrom: "8958e0a7696b"
+status: reviewed
+title: De universele gravitatiewet
+summary: De gravitatiewet van Newton met het omgekeerde kwadraat van de afstand, het optellen van gravitatiekrachten, en waar de waarde van g vandaan komt.
+quiz:
+  - question: "Als de afstand tussen twee massa's drie keer zo groot wordt, wordt de gravitatiekracht tussen hen…"
+    choices: ["$1/3$ keer zo groot", "$1/9$ keer zo groot", "$3$ keer zo groot", "$9$ keer zo groot"]
+    explanation: "De zwaartekracht is evenredig met $1/r^2$: een drie keer zo grote $r$ deelt de kracht door $3^2 = 9$."
+  - question: "Waarom vallen een hamer en een veer op de Maan met dezelfde versnelling?"
+    choices: ["De Maan heeft geen lucht, en de zware massa is gelijk aan de trage massa", "De zwaartekracht van de Maan is zwak", "Ze ondervinden dezelfde zwaartekracht", "Aan de veer wordt harder getrokken"]
+    explanation: "Zonder luchtweerstand is $a = F/m = GMm/(r^2 m) = GM/r^2$. De massa valt weg, omdat de massa in de gravitatiewet dezelfde is als de trage massa (het equivalentieprincipe)."
+  - question: "De kracht van de Aarde op de Maan is $\\vec F$. De kracht van de Maan op de Aarde is…"
+    choices: ["$\\vec F$", "$-\\vec F$", "veel kleiner dan $F$", "nul"]
+    explanation: "De zwaartekracht volgt de derde wet van Newton: even groot, tegengesteld gericht. De Aarde versnelt veel minder, omdat haar massa ongeveer 81 keer zo groot is."
+  - question: "Hoe groot is $g$ ongeveer op de hoogte van het International Space Station (400 km boven het aardoppervlak)?"
+    choices: ["$0$", "$1.0\\ \\text{m/s}^2$", "$8.7\\ \\text{m/s}^2$", "$9.8\\ \\text{m/s}^2$"]
+    explanation: "$g \\propto 1/r^2$: $9.8 \\times (6370/6770)^2 \\approx 8.7\\ \\text{m/s}^2$. Astronauten zweven omdat ze samen met het ruimtestation in vrije val zijn, niet omdat de zwaartekracht verdwenen is."
+flashcards:
+  - front: "De universele gravitatiewet"
+    back: "$\\vec F_{1,2} = -G\\,\\dfrac{m_1 m_2}{r_{1,2}^2}\\,\\hat r_{1,2}$: aantrekkend, langs de lijn die de massa's verbindt, omgekeerd evenredig met het kwadraat van de afstand."
+  - front: "De gravitatieconstante"
+    back: "$G = 6.67 \\times 10^{-11}\\ \\text{N m}^2/\\text{kg}^2$"
+  - front: "De zwaartekracht dicht bij het aardoppervlak"
+    back: "$F = mg$, met $g = GM_E/R_E^2 \\approx 9.8\\ \\text{m/s}^2$"
+  - front: "Het equivalentieprincipe"
+    back: "De zware massa is gelijk aan de trage massa, dus alle voorwerpen vallen met dezelfde versnelling."
+leadsTo:
+  - "Een newtoniaans model van een homogeen heelal, opgebouwd met de wet van Gauss en bolvormige schillen van materie."
+  - "De zwaartekracht van Newton, toegepast op een gelijkmatig uitdijende bol, geeft de vergelijking voor de vertraging van de schaalfactor."
+  - "De zwaartekracht bepaalt of de uitdijing genoeg vertraagt om om te keren: open, gesloten en vlakke heelallen."
+---
+
+Dezelfde kracht die een appel naar de grond trekt, houdt de Maan in haar baan, houdt sterrenstelsels (galaxies) bij elkaar en vertraagt op de grootste schalen de uitdijing van het heelal. De grote stap van Newton was het inzicht dat één wet al deze dingen beschrijft.
+
+## De gravitatiewet van Newton
+
+Twee puntmassa's (point masses) trekken elkaar altijd aan. De kracht werkt langs de lijn die ze verbindt, groeit met beide massa's en neemt af met het kwadraat van de afstand:
+
+<Formula label="De universele gravitatiewet" tex="\vec F^{\,G}_{1,2} = -G\,\frac{m_1 m_2}{r_{1,2}^2}\,\hat r_{1,2}, \qquad G = 6.67\times10^{-11}\ \text{N}\,\text{m}^2/\text{kg}^2" cite="reading1" at="Sec. 8.2.1, Eq. (8.2.1)" />
+
+Net als bij [de wetten van Newton](/courses/8-01/newtons-laws) is $\vec F_{1,2}$ de kracht **op** voorwerp 2 **door** voorwerp 1. De eenheidsvector (unit vector) $\hat r_{1,2}$ wijst van 1 naar 2, en het minteken keert de kracht om, zodat ze terugwijst naar voorwerp 1: de zwaartekracht (gravity) trekt aan.
+
+Verwissel de nummers en alleen de eenheidsvector verandert van teken, dus $\vec F_{2,1} = -\vec F_{1,2}$. De zwaartekracht volgt vanzelf de derde wet van Newton (Newton's third law).
+
+De afhankelijkheid volgens het **omgekeerde kwadraat** (inverse-square) is de kern van de wet: verdubbel de afstand en de kracht daalt tot een kwart. De grafiek meet de afstand in eenheden van een vaste referentieafstand $R$, en de kracht in eenheden van haar waarde bij $r = R$.
+
+<Plot
+  variable="r"
+  domain={[0.5, 5]}
+  range={[0, 4.2]}
+  xLabel="afstand r (in eenheden van R)"
+  yLabel="kracht (in eenheden van F bij r = R)"
+  curves={[
+    { expr: "k / r^2", label: "omgekeerd kwadraat, F ∝ 1/r²" },
+    { expr: "k / r", label: "ter vergelijking: 1/r", dash: true }
+  ]}
+  params={{ k: { value: 1, min: 0.2, max: 2, step: 0.05, label: "m_1 m_2 \\text{ (relatief)}" } }}
+  caption="Hoe de kracht afneemt met de afstand. Bij een verdubbeling van r daalt een kracht volgens het omgekeerde kwadraat tot een kwart; een 1/r-kracht zou alleen halveren."
+/>
+
+## Gravitatiekrachten optellen
+
+Als meerdere voorwerpen aan één voorwerp trekken, tellen de krachten op als vectoren. Met deze **superpositie** (superposition) oefent het uitgewerkte voorbeeld 5.2 van MIT.
+
+<WorkedExample title="Waar de Aarde en de Maan even hard trekken">
+<Problem>
+Een ruimtevaartuig reist langs een rechte lijn van de Aarde naar de Maan. Op welke afstand van het middelpunt van de Aarde heffen de twee gravitatiekrachten (gravitational forces) elkaar op? Gebruik $M_E = 5.97\times10^{24}$ kg, $M_M = 7.35\times10^{22}$ kg en een afstand Aarde–Maan $D = 3.84\times10^{8}$ m.
+</Problem>
+<Step title="Schrijf beide krachten op">
+Op afstand $x$ van de Aarde trekt de Aarde terug naar zich toe met $GM_E m/x^2$, en de Maan trekt vooruit met $GM_M m/(D - x)^2$.
+</Step>
+<Step title="Stel de krachten gelijk">
+$\dfrac{M_E}{x^2} = \dfrac{M_M}{(D - x)^2}$, dus $\dfrac{D - x}{x} = \sqrt{\dfrac{M_M}{M_E}} = 0.111$. De eigen massa $m$ van het ruimtevaartuig en $G$ vallen weg.
+</Step>
+<Step title="Los op">
+$x = \dfrac{D}{1 + 0.111} = 3.46\times10^{8}$ m, ongeveer 90% van de weg naar de Maan.
+</Step>
+<Step title="Controleer of het klopt">
+Het evenwichtspunt hoort veel dichter bij de Maan te liggen, omdat de massa van de Maan ongeveer 81 keer zo klein is. Dat doet het ook: de verhouding van de afstanden is $\sqrt{81} = 9$, en $3.46 : 0.38 \approx 9 : 1$.
+</Step>
+</WorkedExample>
+
+## De zwaartekracht aan het aardoppervlak: de waarde van g
+
+Een bol waarvan de massa gelijkmatig in lagen is verdeeld, trekt een voorwerp buiten de bol aan alsof al zijn massa in zijn middelpunt zat. Een voorwerp met massa $m$ op het oppervlak van de Aarde (massa $M_E$, straal $R_E$) voelt dus een kracht met grootte $mg$, met
+
+<Formula label="De waarde van g" tex="F = mg, \qquad g = \frac{G M_E}{R_E^2} \approx 9.8\ \text{m/s}^2" cite="seg53" />
+
+Met $M_E = 5.97\times10^{24}$ kg en $R_E = 6.37\times10^{6}$ m geeft dit $9.8\ \text{m/s}^2$, de constante die we voor [projectielen](/courses/8-01/kinematics-2d) gebruikten.
+
+In werkelijkheid varieert $g$ een beetje over het aardoppervlak. De aantekeningen van MIT geven ongeveer $9.78\ \text{m/s}^2$ op de evenaar en $9.83\ \text{m/s}^2$ op de polen, vooral omdat de Aarde draait en bij de evenaar uitpuilt. Geologen brengen kleine plaatselijke veranderingen in $g$ in kaart om dicht gesteente, olie en water onder de grond te vinden.
+
+Hogerop neemt $g$ af, evenredig met $1/r^2$:
+
+<Plot
+  variable="h"
+  domain={[0, 40000]}
+  range={[0, 10]}
+  xLabel="hoogte boven het oppervlak h (km)"
+  yLabel="g (m/s²)"
+  curves={[{ expr: "9.81 * (6370 / (6370 + h))^2", label: "g(h)" }]}
+  points={[{ x: 400, y: 8.69, label: "ISS" }, { x: 35786, y: 0.22, label: "geostationair" }]}
+  caption="De valversnelling als functie van de hoogte, uit $g = GM/r^2$. Bij het International Space Station is ze nog ongeveer 89% van haar waarde aan het oppervlak."
+/>
+
+## Waarom alles op dezelfde manier valt
+
+De massa $m$ in de gravitatiewet (law of gravitation), de **zware massa** (gravitational mass), meet hoe sterk aan een voorwerp wordt getrokken. De massa in $\vec F = m\vec a$, de **trage massa** (inertial mass), meet hoe moeilijk het is om het te versnellen. Niets in de theorie van Newton zegt dat die twee gelijk moeten zijn, maar elk experiment laat zien dat ze dat zijn. Dit is het **equivalentieprincipe** (principle of equivalence):
+
+<Formula label="Het equivalentieprincipe" tex="m_\text{grav} = m_\text{inertial} \quad\Longrightarrow\quad a = \frac{F}{m} = \frac{G M}{r^2}\ \ \text{voor elk voorwerp}" cite="reading1" at="Sec. 8.2.2" />
+
+Einstein maakte dit toeval later tot de grondslag van de algemene relativiteitstheorie (general relativity), waarin de zwaartekracht helemaal geen kracht meer is, maar de kromming (curvature) van de ruimtetijd (spacetime).
+
+## Probeer het zelf
+
+Zet de zwaartekracht uit en weer aan, verander de massa's, en kijk hoe de banen van de Aarde en de Maan reageren.
+
+<PhET title="Gravity and Orbits" />
+
+<Callout kind="cosmology">
+In 8.286 gebruikt het eerste model van een uitdijend heelal de wet van deze pagina plus nog één feit over bollen. Stel je een enorme, homogene bol van materie voor, waarvan elk deeltje volgens de wet van Hubble (Hubble's law) van het middelpunt af beweegt. De zwaartekracht van Newton trekt elk deeltje terug. Materie in schillen *buiten* een deeltje oefent er geen resulterende kracht op uit; dat zegt de schilstelling van Newton (shell theorem). Dus alleen de massa binnenin telt, en het vertragingstempo $\ddot a/a$ hangt alleen af van de dichtheid (density) $\rho$:
+
+<Formula label="Newtoniaanse vertraging van de uitdijing" tex="\frac{d^2 a}{dt^2} = -\frac{4\pi}{3}\,G\rho\,a" cite="guth6" at="lecture transcript" />
+
+Of de uitdijing stopt en omkeert of eeuwig doorgaat, hangt dan af van de vraag of de zwaartekracht kan winnen, net zoals een bal die omhoog wordt gegooid terugvalt of ontsnapt. Die vraag, en de open, gesloten en vlakke heelallen waartoe ze leidt, is het onderwerp van college 7.
+</Callout>
+
+## Samenvatting
+
+- De zwaartekracht tussen puntmassa's: $F = Gm_1m_2/r^2$, aantrekkend, langs de lijn die ze verbindt.
+- Gravitatiekrachten tellen op als vectoren (superpositie) en volgen de derde wet van Newton.
+- Aan het aardoppervlak is $g = GM_E/R_E^2 \approx 9.8\ \text{m/s}^2$; met de hoogte neemt ze af, evenredig met $1/r^2$.
+- De zware en de trage massa zijn gelijk (equivalentieprincipe), dus alle voorwerpen vallen op dezelfde manier.
