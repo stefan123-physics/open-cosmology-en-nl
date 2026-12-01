@@ -61,7 +61,7 @@ Each block is a course with its own code and lecture list, so the existing route
 
 | Block | Course id / URL segment | Title |
 |---|---|---|
-| 0 | `hs-0` | Math toolkit |
+| 0 | `hs-0` | Maths toolkit |
 | 1 | `hs-1` | Motion |
 | 2 | `hs-2` | Forces and gravity |
 | 3 | `hs-3` | Energy and momentum |
@@ -201,7 +201,7 @@ Sims already hosted that also fit a lesson without one: `collision-lab` (3.7), `
 
 Notation: **P 2.2** = *Physics* Section 2.2; **CP**, **A**, **AT**, **C1** as in §2.1; **N:** NASA page title. "Leads to" paths are under `https://opencosmology.eu/courses/`. ⚛ = PhET sim. Every block ends with **"Towards the universe"**.
 
-### Block 0 — Math toolkit (`hs-0`)
+### Block 0 — Maths toolkit (`hs-0`)
 | # | Lesson (slug) | Sources | ⚛ PhET | Leads to |
 |---|---|---|---|---|
 | 0.1 | Powers of ten and scientific notation (`powers-of-ten`) | AT 1.2; A Appendix C; CP 1.2 | — | `8-01/vectors` |
