@@ -1,0 +1,693 @@
+---
+translatedFrom: "664e71a01591"
+status: reviewed
+title: "Opgavenset 1: veranderingssnelheden, raaklijnen en de productregel"
+summary: Vijf opgaven over de stof van de eerste week analyse. Je splitst een functie in een even en een oneven deel, meet hoe een fout in de ene lengte doorwerkt in een andere, bepaalt waar een raaklijn voor het eerst de top van een toren bereikt, vergelijkt een gemiddelde veranderingssnelheid met een momentane, en breidt de productregel uit tot een willekeurig aantal factoren.
+---
+
+Deze set oefent de eerste vier lessen van het vak: [de afgeleide (derivative) als helling (slope) en als veranderingssnelheid (rate of change)](/courses/18-01/derivative-as-slope), [limieten (limits) en continuïteit (continuity)](/courses/18-01/limits-and-continuity), [de productregel (product rule) en de quotiëntregel (quotient rule)](/courses/18-01/derivatives-of-sine-and-cosine) en [de kettingregel (chain rule)](/courses/18-01/chain-rule-and-higher-derivatives). Ze volgt Problem Set 1 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel II bevat de eigen, langere opgaven van MIT, waarvoor MIT geen uitwerkingen publiceert. Vijf daarvan staan hieronder uitgeschreven, met hints en uitwerkingen van onszelf, en ze tellen mee voor de score (23 punten). Deel I is een lijst korte oefeningen uit de reader van het vak, die MIT zelf heeft uitgewerkt. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+Drie opgaven van deel II van MIT zijn weggelaten, dus de opgavennummers hieronder hebben gaten. Opgave 0 van MIT vraagt studenten de mensen te noemen met wie ze hebben samengewerkt, en dat is administratie van het vak. Opgaven 4 en 6 zijn oefeningen uit het leerboek van het vak (Simmons, *Calculus with Analytic Geometry*), dat geen open licentie heeft en op deze site niet wordt gebruikt. Opgave 6 was de enige over limieten. Met die drie erbij is deel II van MIT 40 punten waard.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `(x^2 + 3)/(x - 1)`, en accepteert elke juiste schrijfwijze van het antwoord. Een getalvak accepteert elke waarde die hoogstens een half procent van de onze afwijkt. Houd dus minstens vier significante cijfers (significant figures) aan terwijl je rekent, en typ het getal in de eenheid die de vraag noemt. (Het gehele getal $C$ van Opgave 2 moet precies kloppen.) De punten per opgave zijn die van MIT, en dat geldt ook voor de verdeling in Opgaven 2, 5 en 7; de verdeling over de twee onderdelen van Opgave 1 is van ons. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je iets moet uitleggen of bewijzen, hebben geen antwoordvak: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 1
+
+<Exercise id="p1" title="Een even deel en een oneven deel" points={3} mit="Part II, Problem 1">
+
+Notes G van MIT noemt een functie even (even function) als het omkeren van het teken van $x$ haar waarde niet verandert, en oneven (odd function) als het omkeren het teken van de waarde omkeert:
+
+<Formula label="Even en oneven functies" tex="f(-x) = f(x) \quad \text{(even)}, \qquad f(-x) = -f(x) \quad \text{(oneven)}" cite="notesG" at="Section 3, equations (6) and (7)" />
+
+Zo zijn $x^2$ en $\cos x$ even, en $x^3$ en $\sin x$ oneven. De meeste functies zijn geen van beide. De functie van deze opgave is er een van:
+
+<Formula label="De functie van Opgave 1" tex="f(x) = \frac{x - 1}{x + 1}" cite="mit" at="Part II, Problem 1, p. 2" />
+
+Schrijf $f$ als een som $f(x) = p(x) + q(x)$, waarin $p$ een even functie is en $q$ een oneven functie. Vereenvoudig beide zo ver als je kunt. (De namen $p$ en $q$ zijn van ons.)
+
+<Part label="a" points={2}>
+
+Bepaal het even deel, $p(x)$.
+
+<Hint>
+
+Stel dat je al $f(x) = p(x) + q(x)$ had. Vervang aan beide kanten $x$ door $-x$. Waarin veranderen de definities van even en oneven de rechterkant?
+
+</Hint>
+
+<Hint>
+
+Je hebt nu twee vergelijkingen, een voor $f(x)$ en een voor $f(-x)$, met de twee onbekenden $p(x)$ en $q(x)$. Tel ze op om $q$ kwijt te raken.
+
+</Hint>
+
+<Hint>
+
+Werk om te vereenvoudigen eerst $f(-x)$ uit en werk de mintekens weg. Breng daarna $f(x)$ en $f(-x)$ op één gemeenschappelijke noemer.
+
+</Hint>
+
+<Answer id="p1-even" label="$p(x) =$" expr="(x^2 + 1)/(x^2 - 1)"
+  vars={{ x: [1.5, 4] }}
+  mistakes={[
+    { expr: "(2*x^2 + 2)/(x^2 - 1)", hint: "Dat is de som van f(x) en f(-x). Het even deel is de helft van die som." },
+    { expr: "-2*x/(x^2 - 1)", hint: "Vervang x door -x in je antwoord: het teken klapt om, dus deze functie is oneven. Ze hoort bij onderdeel (b)." },
+    { expr: "(x^2 - 1)/(x^2 + 1)", hint: "Controleer x = 3. Daar is f(3) = 1/2 en f(-3) = 2, dus het even deel, hun gemiddelde, is 1,25. Jouw antwoord geeft 0,8 bij x = 3: het staat op zijn kop." },
+    { expr: "(x - 1)/(x + 1)", hint: "Dat is f zelf, en die is niet even: f(2) = 1/3 maar f(-2) = 3." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Als $f = p + q$ met $p$ even en $q$ oneven, dan is $f(-x) = p(x) - q(x)$. Samen met $f(x) = p(x) + q(x)$ zijn dat twee vergelijkingen voor twee onbekenden. Optellen geeft $p$, en aftrekken geeft $q$.
+
+<Step title="Het even deel van elke functie">
+
+Tel $f(x) = p(x) + q(x)$ en $f(-x) = p(x) - q(x)$ op en deel door 2:
+
+<Formula label="Even deel van een functie" tex="p(x) = \frac{f(x) + f(-x)}{2}" cite="mit" at="Part II, Problem 1 (our own solution)" />
+
+Dit is echt even: $x$ vervangen door $-x$ verwisselt alleen de twee termen in de teller.
+
+</Step>
+
+<Step title="De functie in −x">
+
+Vervang $x$ door $-x$ en vermenigvuldig daarna teller en noemer met $-1$:
+
+<Formula label="De functie in −x" tex="f(-x) = \frac{-x - 1}{-x + 1} = \frac{x + 1}{x - 1}" cite="mit" at="Part II, Problem 1 (our own solution)" />
+
+Dus $f(-x)$ is het omgekeerde (reciprocal) van $f(x)$.
+
+</Step>
+
+<Step title="Optellen en vereenvoudigen">
+
+De gemeenschappelijke noemer (common denominator) is $(x + 1)(x - 1) = x^2 - 1$:
+
+<Formula label="Even deel van de functie" tex="p(x) = \frac12\left[\frac{x - 1}{x + 1} + \frac{x + 1}{x - 1}\right] = \frac{(x - 1)^2 + (x + 1)^2}{2\,(x^2 - 1)} = \frac{x^2 + 1}{x^2 - 1}" cite="mit" at="Part II, Problem 1 (our own solution)" />
+
+In de teller (numerator) is $(x-1)^2 + (x+1)^2 = 2x^2 + 2$: de twee middelste termen $-2x$ en $+2x$ vallen tegen elkaar weg.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+In $p$ komt alleen $x^2$ voor, dus het teken van $x$ omkeren verandert niets: $p$ is even. Een controle met getallen volgt in onderdeel (b).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={1}>
+
+Bepaal het oneven deel, $q(x)$.
+
+<Hint>
+
+Gebruik dezelfde twee vergelijkingen als in onderdeel (a), maar trek ze van elkaar af. Of neem, als je je $p$ vertrouwt, $q = f - p$.
+
+</Hint>
+
+<Answer id="p1-odd" label="$q(x) =$" expr="-2*x/(x^2 - 1)"
+  vars={{ x: [1.5, 4] }}
+  mistakes={[
+    { expr: "2*x/(x^2 - 1)", hint: "Controleer het teken bij x = 2. Daar is f(2) = 1/3 en f(-2) = 3, dus f(2) - f(-2) is negatief, maar jouw antwoord is positief bij x = 2." },
+    { expr: "-4*x/(x^2 - 1)", hint: "Dat is het verschil f(x) - f(-x). Het oneven deel is de helft van dat verschil." },
+    { expr: "(x^2 + 1)/(x^2 - 1)", hint: "Vervang x door -x in je antwoord: er verandert niets, dus deze functie is even. Ze is het antwoord op onderdeel (a)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Trek de twee vergelijkingen van onderdeel (a) van elkaar af in plaats van ze op te tellen.
+
+<Step title="Het oneven deel van elke functie">
+
+<Formula label="Oneven deel van een functie" tex="q(x) = \frac{f(x) - f(-x)}{2}" cite="mit" at="Part II, Problem 1 (our own solution)" />
+
+</Step>
+
+<Step title="Aftrekken en vereenvoudigen">
+
+<Formula label="Oneven deel van de functie" tex="q(x) = \frac12\left[\frac{x - 1}{x + 1} - \frac{x + 1}{x - 1}\right] = \frac{(x - 1)^2 - (x + 1)^2}{2\,(x^2 - 1)} = \frac{-2x}{x^2 - 1}" cite="mit" at="Part II, Problem 1 (our own solution)" />
+
+Deze keer vallen de kwadraten weg en tellen de middelste termen op: $(x-1)^2 - (x+1)^2 = -4x$. Je kunt het antwoord ook schrijven als $2x/(1 - x^2)$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het teken van $x$ omkeren keert het teken van de teller om en laat de noemer ongemoeid, dus $q$ is oneven.
+
+De twee delen tellen weer op tot $f$:
+
+<Formula label="De twee delen samen" tex="p(x) + q(x) = \frac{x^2 - 2x + 1}{x^2 - 1} = \frac{(x - 1)^2}{(x - 1)(x + 1)} = \frac{x - 1}{x + 1}" cite="mit" at="Part II, Problem 1 (our own solution)" />
+
+Met getallen: bij $x = 3$ is $p(3) = 10/8 = 1.25$ en $q(3) = -6/8 = -0.75$. Hun som is 0,5, en dat is $f(3) = 2/4$; hun verschil is 2, en dat is $f(-3) = (-4)/(-2)$.
+
+Nog een opmerking. De oorspronkelijke $f$ is alleen in $x = -1$ niet gedefinieerd. De twee delen zijn ook in $x = 1$ niet gedefinieerd, omdat elk van beide $f(-x)$ nodig heeft. De splitsing geldt dus voor elke $x$ behalve $1$ en $-1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Hoe gevoelig is een meting?" points={6} mit="Part II, Problem 2">
+
+Stel dat een grootheid $f$ van $x$ afhangt. Als $x$ verschuift van $x_0$ naar $x_0 + \Delta x$, verandert de waarde van $f$ met $\Delta f = f(x_0 + \Delta x) - f(x_0)$. De verhouding $\Delta f/\Delta x$ zegt hoe sterk een verandering van $x$, bijvoorbeeld een meetfout, doorwerkt in $f$. Het is het differentiequotiënt (difference quotient) van de les, hier gebruikt voordat er een limiet wordt genomen.
+
+De set van MIT past dit toe op de platte planeet Quirk. Een navigatiesatelliet hangt 20 000 km boven de vlakke grond stil. (Op Aarde, merkt MIT op, hangen zulke satellieten niet stil: ze draaien twee keer per dag rond de planeet.) Een ontvanger op de grond meet $h$, de afstand in een rechte lijn van de satelliet tot de ontvanger. De letter $h$ staat voor "hypotenuse", het Engelse woord voor de schuine zijde. Uit $h$ berekent de ontvanger $L$, de afstand over de grond van het punt recht onder de satelliet tot de ontvanger. Een fout $\Delta h$ in de gemeten afstand geeft een fout $\Delta L$ in de plaats.
+
+Alle lengtes in deze opgave worden in kilometer gegeven.
+
+<Part label="a" points={3}>
+
+Neem $h_0 = 25{,}000$ km, en noem $L_0$ de waarde van $L$ die daarbij hoort. Bereken met een rekenmachine $\Delta L/\Delta h$ voor de zes waarden $\Delta h = \pm 1$, $\pm 0.1$ en $\pm 0.01$ km. Schrijf daarna een schatting van de vorm
+
+<Formula label="Schatting van de fout in de plaats" tex="|L - L_0| = |\Delta L| \le C\,|\Delta h|" cite="mit" at="Part II, Problem 2(a), p. 2" />
+
+met het kleinste gehele getal $C$ dat in alle zes gevallen klopt. (MIT vraagt om het eenvoudigste ronde getal; de vraag naar het kleinste gehele getal maakt het antwoord eenduidig.)
+
+<Hint>
+
+Teken de driehoek: de satelliet, het punt op de grond recht eronder, en de ontvanger. Welke zijde is $h$, welke is $L$, en welke is de 20 000 km?
+
+</Hint>
+
+<Hint>
+
+De driehoek heeft een rechte hoek bij het punt onder de satelliet, dus de stelling van Pythagoras (Pythagoras' theorem) geeft $L$ als functie van $h$. Bereken eerst $L_0$; het is een geheel getal.
+
+</Hint>
+
+<Hint>
+
+Bereken voor elke $\Delta h$ de waarde van $L$ bij $h_0 + \Delta h$, trek $L_0$ ervan af en deel door $\Delta h$. De verschillen zijn klein, dus houd alle cijfers aan die je rekenmachine laat zien.
+
+</Hint>
+
+<Answer id="p2-a-ratio" label="$\Delta L/\Delta h$ voor $\Delta h = 1$ km:" value="1.667" tolerance="0.5%" calc="p2-a-ratio-plus-1" />
+
+<Answer id="p2-a-c" label="$C =$" value="2" tolerance="0.01" calc="p2-a-bound" />
+
+<Solution>
+
+**Het idee.** De stelling van Pythagoras geeft $L$ als functie van $h$. Dan is $\Delta L/\Delta h$ een differentiequotiënt dat een rekenmachine voor elke $\Delta h$ kan uitrekenen.
+
+<Step title="De plaats als functie van de gemeten afstand">
+
+De satelliet, het punt eronder en de ontvanger vormen een rechthoekige driehoek met schuine zijde $h$. Een van de andere zijden is de hoogte, 20 000 km, en de overgebleven zijde is $L$:
+
+<Formula label="Afstand over de grond" tex="L(h) = \sqrt{h^2 - 20{,}000^2}" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+Voor $h_0 = 25{,}000$ geeft dit $L_0 = 15{,}000$ km: de driehoek is een 3-4-5-driehoek, 5000 keer vergroot.
+
+</Step>
+
+<Step title="De zes differentiequotiënten">
+
+Zo geeft $\Delta h = 1$ bijvoorbeeld $L = \sqrt{25{,}001^2 - 20{,}000^2} = 15{,}001.66661$, dus $\Delta L = 1.66661$ km. Alle zes:
+
+| $\Delta h$ (km) | $\Delta L/\Delta h$ |
+|---|---|
+| $+1$ | 1,66661 |
+| $-1$ | 1,66673 |
+| $+0.1$ | 1,666661 |
+| $-0.1$ | 1,666673 |
+| $+0.01$ | 1,6666661 |
+| $-0.01$ | 1,6666673 |
+
+Op vier significante cijfers zijn alle zes gelijk aan 1,667.
+
+</Step>
+
+<Step title="De grens">
+
+Alle zes verhoudingen liggen net onder 1,67, dus elk getal vanaf 1,67 is een grens voor ze, bijvoorbeeld 1,7. Het kleinste gehele getal erboven is 2, en dat is ook het eenvoudigste ronde getal:
+
+<Formula label="Grens bij 25 000 km" tex="|\Delta L| \le 2\,|\Delta h|" cite="mit" at="Part II, Problem 2(a) (our own solution)" />
+
+Een fout van 10 meter in $h$ zet de plaats dus hoogstens 20 meter verkeerd.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Naarmate $\Delta h$ kleiner wordt, naderen de zes verhoudingen tot $1.6667 = 5/3$, van onderen voor positieve $\Delta h$ en van boven voor negatieve. Die limiet is de afgeleide van $L$ in $h_0$. Zodra je de kettingregel kent (college 4), kun je hem rechtstreeks vinden: $dL/dh = h/\sqrt{h^2 - 20{,}000^2} = h/L$, en dat is hier $25{,}000/15{,}000 = 5/3$. De set van MIT belooft met de analyse op deze opgave terug te komen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Doe hetzelfde voor $h_0 = 20{,}001$ km, met dezelfde zes waarden van $\Delta h$. Vind je $L$ nu nauwkeuriger of minder nauwkeurig dan in onderdeel (a)?
+
+<Hint>
+
+De methode is dezelfde als in onderdeel (a). Deze keer is $L_0$ geen geheel getal: houd al zijn cijfers aan.
+
+</Hint>
+
+<Hint>
+
+Bekijk $\Delta h = -1$ apart. Waar is de ontvanger als $h$ precies 20 000 km is?
+
+</Hint>
+
+<Hint>
+
+Vergelijk voor de laatste vraag de twee grenzen: in welk geval laat dezelfde fout in $h$ de grotere fout in $L$ toe?
+
+</Hint>
+
+<Answer id="p2-b-ratio-plus" label="$\Delta L/\Delta h$ voor $\Delta h = +1$ km:" value="82.85" tolerance="0.5%" calc="p2-b-ratio-plus-1" />
+
+<Answer id="p2-b-ratio-minus" label="$\Delta L/\Delta h$ voor $\Delta h = -1$ km:" value="200.0" tolerance="0.5%" calc="p2-b-ratio-minus-1" />
+
+<Answer id="p2-b-accuracy" label="Vergeleken met onderdeel (a) geeft dezelfde fout in $h$ nu een plaats $L$ die je"
+  choices={["nauwkeuriger vindt", "even nauwkeurig vindt", "minder nauwkeurig vindt"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Dezelfde differentiequotiënten, in een punt waar de ontvanger bijna recht onder de satelliet staat. Daar is de schuine zijde nauwelijks langer dan de hoogte, en verschuift een kleine verandering van $h$ de waarde van $L$ een flink eind.
+
+<Step title="De beginwaarde">
+
+$L_0 = \sqrt{20{,}001^2 - 20{,}000^2} = \sqrt{40{,}001} = 200.0025$ km. De ontvanger staat maar 200 km van het punt onder de satelliet af.
+
+</Step>
+
+<Step title="De zes differentiequotiënten">
+
+Voor $\Delta h = +1$: $L = \sqrt{20{,}002^2 - 20{,}000^2} = \sqrt{80{,}004} = 282.8498$, dus $\Delta L = 82.8473$ km. Voor $\Delta h = -1$ is de afstand precies $h = 20{,}000$ km, staat de ontvanger recht onder de satelliet, is $L = 0$ en $\Delta L = -200.0025$ km. Alle zes:
+
+| $\Delta h$ (km) | $\Delta L/\Delta h$ |
+|---|---|
+| $+1$ | 82,85 |
+| $-1$ | 200,00 |
+| $+0.1$ | 97,62 |
+| $-0.1$ | 102,64 |
+| $+0.01$ | 99,76 |
+| $-0.01$ | 100,25 |
+
+</Step>
+
+<Step title="De grens">
+
+De grootste verhouding is die voor $\Delta h = -1$. Met vier cijfers meer is ze 200,0025, net iets boven 200. Dus $C = 200$ klopt in vijf van de zes gevallen en mist het zesde met 2,5 meter. Strikt genomen is het eenvoudigste ronde getal dat alle zes dekt $C = 300$:
+
+<Formula label="Grens bij 20 001 km" tex="|\Delta L| \le 300\,|\Delta h|" cite="mit" at="Part II, Problem 2(b) (our own solution)" />
+
+Als je $C = 200$ hebt geantwoord, zit je qua grootte goed; alleen het geval $\Delta h = -1$ glipt er net langs. (MIT geeft geen uitwerking, dus we kunnen niet zeggen welk getal MIT bedoelde. Daarom heeft deze grens geen antwoordvak.)
+
+</Step>
+
+<Step title="Nauwkeuriger of minder nauwkeurig?">
+
+Minder nauwkeurig, en met een ruime marge. Bij $h_0 = 25{,}000$ km wordt een fout in $h$ hoogstens verdubbeld. Bij $h_0 = 20{,}001$ km wordt hij met ongeveer een factor 100 vermenigvuldigd, en binnen dit bereik met een factor tot 200. Een fout van 10 meter in $h$ verschuift de plaats nu ongeveer een kilometer.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Naarmate $\Delta h$ kleiner wordt, naderen de verhoudingen tot een waarde in de buurt van 100. De afgeleide uit de controle van onderdeel (a) klopt hiermee: $h_0/L_0 = 20{,}001/200.0025 = 100.0$. Dat is 60 keer de $5/3$ van onderdeel (a).
+
+De verhoudingen verschillen ook veel meer van elkaar dan in onderdeel (a), van 83 tot 200. De reden is de wortel: $L^2 = h^2 - 20{,}000^2$ gaat naar nul bij $h = 20{,}000$, en de grafiek van een wortel is verticaal waar ze begint. Dicht bij dat punt verandert de helling snel, dus beschrijft één getal $C$ de gevoeligheid maar ruwweg. Onder $h = 20{,}000$ km bestaat er helemaal geen $L$, dus $\Delta h$ kon hier niet negatiever zijn dan $-1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Wanneer de mier de toren ziet" points={4} mit="Part II, Problem 3">
+
+Ook op Quirk staat een zendmast voor mobiele telefonie op een groene heuvel. De mast is een paal van 100 voet hoog. De heuvel is 1000 voet hoog, en zijn profiel is de parabool (parabola)
+
+<Formula label="Profiel van de heuvel" tex="y = 1000 - x^2" cite="mit" at="Part II, Problem 3, p. 2" />
+
+met $x$ en $y$ in voet. De paal staat helemaal op de top, dus hij loopt van $(0, 1000)$ omhoog tot $(0, 1100)$. Een mier start op grondniveau, $y = 0$, en klimt de heuvel op. Beschouw de mier als een punt op het profiel. Eerst verbergt de bolling van de heuvel de paal voor haar.
+
+Op welke hoogte $y$ ziet de mier de toren voor het eerst? Geef $y$ in voet.
+
+<Plot
+  variable="x"
+  domain={[-40, 40]}
+  range={[0, 1250]}
+  xLabel="x (voet)"
+  yLabel="y (voet)"
+  curves={[
+    { expr: "1000 - x^2 >= 0 ? 1000 - x^2 : NaN", label: "heuvel" },
+    { x: "0", y: "1000 + 100*s", range: [0, 1] }
+  ]}
+  points={[
+    { x: 0, y: 1100, label: "top van de paal" },
+    { x: 31.62, y: 0, label: "mier start" }
+  ]}
+  caption="De heuvel en de paal, getekend uit de formule van het profiel. De twee assen hebben heel verschillende schalen: de echte heuvel is onderaan ongeveer 63 voet breed en 1000 voet hoog, eerder een naald dan een glooiende heuvel."
+/>
+
+<Hint>
+
+De mier ziet een punt als de rechte lijn van de mier naar dat punt niet door de heuvel gaat. Welk deel van de paal komt als eerste in zicht?
+
+</Hint>
+
+<Hint>
+
+Neem een punt op een gebogen heuvel. De laagste gezichtslijn (line of sight) vanuit dat punt die nog net vrij van de heuvel blijft, loopt in dat punt langs de heuvel. Hoe heet die lijn?
+
+</Hint>
+
+<Hint>
+
+Zet de mier in $(x_0,\ 1000 - x_0^2)$ en schrijf daar de vergelijking van de raaklijn (tangent line) op. Waar snijdt die lijn de verticale lijn $x = 0$, waarop de paal staat?
+
+</Hint>
+
+<Answer id="p3-y" label="$y =$" value="900" unit="voet" tolerance="0.5%" calc="p3-height" />
+
+<Solution>
+
+**Het idee.** De heuvel buigt overal naar beneden, dus hij ligt onder elk van zijn raaklijnen. Vanuit een punt op de heuvel ziet de mier precies wat op of boven de raaklijn in dat punt ligt. De top van de paal is het hoogste punt, dus die komt als eerste in zicht, op het moment dat de raaklijn bij de mier erdoorheen gaat.
+
+<Step title="De helling van de heuvel">
+
+De machtsregel (power rule) geeft de helling van het profiel:
+
+<Formula label="Helling van de heuvel" tex="\frac{dy}{dx} = -2x" cite="reading1" at="p. 6 (the power rule, used on a polynomial)" />
+
+</Step>
+
+<Step title="De raaklijn bij de mier">
+
+Zet de mier in $(x_0, y_0)$ met $y_0 = 1000 - x_0^2$, aan de rechterkant van de heuvel, dus $x_0 > 0$. De les geeft de raaklijn door een punt van een grafiek:
+
+<Formula label="Raaklijn bij de mier" tex="y - y_0 = -2x_0\,(x - x_0)" cite="reading1" at="p. 3 (the tangent line, with our slope)" />
+
+</Step>
+
+<Step title="Waar de raaklijn de paal treft">
+
+De paal staat op de lijn $x = 0$. Daar heeft de raaklijn de hoogte
+
+<Formula label="Hoogte van de gezichtslijn bij de paal" tex="y = y_0 + 2x_0^2 = 1000 - x_0^2 + 2x_0^2 = 1000 + x_0^2" cite="mit" at="Part II, Problem 3 (our own solution)" />
+
+Aan het begin is $x_0^2 = 1000$ en gaat de gezichtslijn op een hoogte van 2000 voet langs de paal, ver boven de top. Terwijl de mier klimt, wordt $x_0$ kleiner en daalt deze hoogte.
+
+</Step>
+
+<Step title="De toren voor het eerst in zicht">
+
+De top van de paal ligt op 1100 voet. De gezichtslijn bereikt die als $1000 + x_0^2 = 1100$, dus $x_0^2 = 100$ en $x_0 = 10$. De mier is dan op de hoogte
+
+<Formula label="Hoogte waarop de mier de toren voor het eerst ziet" tex="y_0 = 1000 - 10^2 = 900 \text{ voet}" cite="mit" at="Part II, Problem 3 (our own solution)" />
+
+Vanaf daar ziet ze steeds meer van de paal. De hele paal, tot onderaan op 1000 voet, is pas in zicht als de mier zelf de top bereikt.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+In $(10, 900)$ is de helling van de heuvel $-2 \times 10 = -20$. De rechte lijn van $(10, 900)$ naar de top van de paal, $(0, 1100)$, stijgt 200 voet over 10 voet terug: ook helling $-20$. De gezichtslijn is dus de raaklijn.
+
+Een tweede controle heeft geen analyse nodig. Een lijn door de top van de paal met helling $m$ is $y = 1100 + mx$. Ze snijdt de heuvel waar $1100 + mx = 1000 - x^2$, dat wil zeggen $x^2 + mx + 100 = 0$. De lijn raakt de heuvel alleen als deze vergelijking één dubbele oplossing heeft, en daarvoor is $m^2 = 400$ nodig. Aan de rechterkant is dat $m = -20$, en het raakpunt is $x = -m/2 = 10$, $y = 900$.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Een lekkende waterkoeler" points={4} mit="Part II, Problem 5">
+
+Een waterkoeler lekt. Op het tijdstip $t$, in minuten nadat het lek begint, is het volume water dat er nog in zit
+
+<Formula label="Volume water in de koeler" tex="V(t) = \frac{(10 - t)^2}{5} \text{ liter}" cite="mit" at="Part II, Problem 5, p. 3" />
+
+(De naam $V$ is van ons.) Geef in beide onderdelen de snelheid waarmee water de koeler verlaat als een positief getal, in liter per minuut.
+
+<Part label="a" points={2}>
+
+Bepaal de gemiddelde snelheid waarmee het water wegloopt tijdens de eerste 5 minuten.
+
+<Hint>
+
+Een gemiddelde veranderingssnelheid (average rate of change) is een verandering gedeeld door de tijd die ze kostte. Hoeveel water is er aan het begin, en hoeveel 5 minuten later?
+
+</Hint>
+
+<Answer id="p5-a" label="Gemiddelde uitstroom:" value="3" unit="liter per minuut" tolerance="1%" calc="p5-average-rate" />
+
+<Solution>
+
+**Het idee.** De gemiddelde snelheid is het differentiequotiënt $\Delta V/\Delta t$ over de 5 minuten. Er is geen limiet nodig.
+
+<Step title="Het volume op de twee tijdstippen">
+
+$V(0) = 10^2/5 = 20$ liter en $V(5) = 5^2/5 = 5$ liter.
+
+</Step>
+
+<Step title="De gemiddelde snelheid">
+
+<Formula label="Gemiddelde veranderingssnelheid van het volume" tex="\frac{\Delta V}{\Delta t} = \frac{V(5) - V(0)}{5 - 0} = \frac{5 - 20}{5} = -3 \text{ liter per minuut}" cite="reading2" at="p. 1 (the average rate of change, with our numbers)" />
+
+Het minteken zegt dat het volume afneemt. Er stroomt gemiddeld 3 liter per minuut water uit.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Drie liter per minuut gedurende 5 minuten is 15 liter, en dat is de 20 liter van het begin min de 5 die overblijven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Met welke snelheid stroomt het water uit 5 minuten nadat het lek begon?
+
+<Hint>
+
+Nu gaat de vraag over één moment, niet over een interval. Welke grootheid uit de les is de veranderingssnelheid op één moment?
+
+</Hint>
+
+<Hint>
+
+Werk $(10 - t)^2$ uit. Het resultaat is een polynoom (polynomial) in $t$, die je term voor term met de machtsregel kunt differentiëren.
+
+</Hint>
+
+<Answer id="p5-b" label="Uitstroom bij $t = 5$:" value="2" unit="liter per minuut" tolerance="1%" calc="p5-rate-at-5" />
+
+<Solution>
+
+**Het idee.** De snelheid op één moment is de afgeleide $dV/dt$ op dat moment.
+
+<Step title="Differentieer het volume">
+
+Uitgewerkt is $V(t) = 20 - 4t + t^2/5$. Term voor term geeft de machtsregel
+
+<Formula label="Veranderingssnelheid van het volume" tex="\frac{dV}{dt} = -4 + \frac{2t}{5}" cite="reading1" at="p. 6 (the power rule, used on a polynomial)" />
+
+</Step>
+
+<Step title="Na vijf minuten">
+
+Bij $t = 5$ is dit $-4 + 2 = -2$ liter per minuut. Het water stroomt uit met 2 liter per minuut.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Ga terug naar de definitie. In de korte tijd van $5$ tot $5 + \Delta t$ is de gemiddelde uitstroom
+
+<Formula label="Gemiddelde uitstroom vlak na vijf minuten" tex="\frac{V(5) - V(5 + \Delta t)}{\Delta t} = \frac{25 - (5 - \Delta t)^2}{5\,\Delta t} = 2 - \frac{\Delta t}{5}" cite="mit" at="Part II, Problem 5(b) (our own solution)" />
+
+Voor $\Delta t = 1$ minuut is dat 1,8 liter per minuut, voor $\Delta t = 0.1$ is het 1,98, en in de limiet is het 2.
+
+De antwoorden op (a) en (b) passen bij elkaar. De uitstroom neemt gelijkmatig af, van 4 liter per minuut aan het begin tot 2 liter per minuut bij $t = 5$, en hij stopt bij $t = 10$, als de koeler leeg is. Omdat hij langs een rechte lijn afneemt, is zijn gemiddelde over de eerste 5 minuten de waarde halverwege, bij $t = 2.5$: dat is $4 - 1 = 3$ liter per minuut, het antwoord op onderdeel (a).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="De productregel voor veel factoren" points={6} mit="Part II, Problem 7">
+
+In deze hele opgave staat $D$ voor de afgeleide naar $x$, zoals in de les over hogere afgeleiden (higher derivatives), en is elke functie differentieerbaar (differentiable).
+
+<Part label="a" points={2}>
+
+Stel dat $u$, $v$ en $w$ functies van $x$ zijn. Bepaal de formule voor de afgeleide van hun product, $D(uvw)$.
+
+Typ in het antwoordvak `du`, `dv` en `dw` voor de afgeleiden $u'$, $v'$ en $w'$.
+
+<Hint>
+
+De productregel van de les is voor twee factoren. Kun je $uvw$ zien als een product van twee factoren?
+
+</Hint>
+
+<Hint>
+
+Groepeer het als $(uv)\cdot w$. Gebruik de productregel een keer met de factoren $uv$ en $w$, en daarna nog een keer voor $(uv)'$.
+
+</Hint>
+
+<Answer id="p7-a" label="$D(uvw) =$" expr="du*v*w + u*dv*w + u*v*dw"
+  vars={{ u: [0.5, 3], v: [0.5, 3], w: [0.5, 3], du: [0.5, 3], dv: [0.5, 3], dw: [0.5, 3] }}
+  names={{ du: "u'", dv: "v'", dw: "w'" }}
+  mistakes={[
+    { expr: "du*dv*dw", hint: "De afgeleide van een product is niet het product van de afgeleiden. Test het met u = v = w = x: het product is x tot de derde, met afgeleide 3x kwadraat, maar jouw formule geeft 1." },
+    { expr: "du*v + u*dv", hint: "Dat is de productregel voor twee factoren, u en v. De derde factor w ontbreekt." },
+    { expr: "(du*v + u*dv)*dw", hint: "Groepeer uvw als (uv) maal w. De productregel geeft dan twee termen: (uv)' maal w, plus (uv) maal w'." },
+    { expr: "du*v*w + u*dv*w", hint: "Twee van de drie termen staan er. De term waarin w de factor is die gedifferentieerd wordt, ontbreekt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een product van drie factoren is een product van twee, waarvan er één zelf een product is. Gebruik de regel voor twee factoren twee keer.
+
+<Step title="De regel voor twee factoren">
+
+<Formula label="Productregel" tex="(uv)' = u'v + uv'" cite="reading3" at="PDF p. 3" />
+
+</Step>
+
+<Step title="Gebruik hem twee keer">
+
+Neem $uv$ als de eerste factor en $w$ als de tweede, en werk daarna $(uv)'$ uit:
+
+<Formula label="Productregel voor drie factoren" tex="D(uvw) = (uv)'\,w + (uv)\,w' = (u'v + uv')\,w + uv\,w' = u'vw + uv'w + uvw'" cite="mit" at="Part II, Problem 7(a) (our own solution)" />
+
+Er zijn drie termen. In elk ervan wordt één factor gedifferentieerd en blijven de andere twee ongemoeid.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Neem $u = v = w = x$. Het product is $x^3$ en elke afgeleide is 1, dus de formule geeft $x^2 + x^2 + x^2 = 3x^2$, en dat is de machtsregel voor $x^3$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Raad de algemene formule voor $D(u_1 u_2 \cdots u_n)$, de afgeleide van een product van $n$ functies. Bewijs je formule daarna met volledige inductie (mathematical induction): neem aan dat ze waar is voor elk product van $n$ functies, en laat zien dat ze dan waar is voor een product van $n + 1$ functies.
+
+<Hint>
+
+Bekijk het patroon voor twee en voor drie factoren. Hoeveel termen zijn er, en wat gebeurt er met de factoren in elke term?
+
+</Hint>
+
+<Hint>
+
+Een bewijs met inductie heeft twee stappen. Controleer eerst het kleinste geval, hier $n = 2$ (of zelfs $n = 1$). Laat daarna zien dat uit de formule voor $n$ factoren de formule voor $n + 1$ factoren volgt. Samen bereiken de twee stappen elke $n$, de een na de ander.
+
+</Hint>
+
+<Hint>
+
+Groepeer voor de tweede stap het product van $n + 1$ functies als $(u_1 u_2 \cdots u_n)\cdot u_{n+1}$. Dat is een product van twee factoren, en de aanname vertelt je de afgeleide van de eerste.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Onderdeel (a) laat het patroon zien: één term voor elke factor, waarin alleen die factor wordt gedifferentieerd. De stap van drie factoren naar $n$ is dezelfde als de stap van twee naar drie: splits de laatste factor af en gebruik de regel voor twee factoren.
+
+<Step title="Het vermoeden">
+
+<Formula label="Productregel voor n factoren" tex="D(u_1 u_2 \cdots u_n) = u_1'\,u_2 \cdots u_n + u_1\,u_2' \cdots u_n + \cdots + u_1\,u_2 \cdots u_n'" cite="mit" at="Part II, Problem 7(b) (our own solution)" />
+
+Er zijn $n$ termen. In term nummer $k$ is de factor $u_k$ vervangen door $u_k'$ en blijven alle andere zoals ze zijn.
+
+</Step>
+
+<Step title="Het eerste geval">
+
+Voor $n = 2$ luidt de formule $D(u_1 u_2) = u_1' u_2 + u_1 u_2'$. Dat is de productregel van de les, dus de formule is waar voor $n = 2$. (Voor $n = 1$ zegt ze alleen $D(u_1) = u_1'$.)
+
+</Step>
+
+<Step title="Van n factoren naar n + 1">
+
+Neem aan dat de formule geldt voor elk product van $n$ differentieerbare functies. Neem $n + 1$ zulke functies en schrijf $P = u_1 u_2 \cdots u_n$ voor het product van de eerste $n$. (De naam $P$ is van ons.) Een product van differentieerbare functies is differentieerbaar, dus de regel voor twee factoren is van toepassing op $P \cdot u_{n+1}$:
+
+<Formula label="De laatste factor afsplitsen" tex="D(u_1 \cdots u_n\,u_{n+1}) = D(P\,u_{n+1}) = (DP)\,u_{n+1} + P\,u_{n+1}'" cite="mit" at="Part II, Problem 7(b) (our own solution)" />
+
+Volgens de aanname is $DP$ de som van de $n$ termen waarin een van $u_1, \ldots, u_n$ wordt gedifferentieerd. Elk daarvan vermenigvuldigen met $u_{n+1}$ geeft de eerste $n$ termen van de formule voor $n + 1$ factoren: één factor in de eerste $n$ gedifferentieerd, alle andere, nu ook $u_{n+1}$, ongemoeid. Het overgebleven stuk, $P\,u_{n+1}' = u_1 u_2 \cdots u_n\,u_{n+1}'$, is de laatste term: die waarin $u_{n+1}$ wordt gedifferentieerd. Samen:
+
+<Formula label="De formule voor n + 1 factoren" tex="D(u_1 \cdots u_{n+1}) = u_1'\,u_2 \cdots u_{n+1} + u_1\,u_2' \cdots u_{n+1} + \cdots + u_1\,u_2 \cdots u_{n+1}'" cite="mit" at="Part II, Problem 7(b) (our own solution)" />
+
+Dit is de geraden formule met $n + 1$ in plaats van $n$.
+
+</Step>
+
+<Step title="Conclusie">
+
+De formule is waar voor $n = 2$, en telkens als ze waar is voor een zekere $n$, is ze waar voor $n + 1$. Ze is dus waar voor $n = 3$ (dat is onderdeel (a)), daarna voor $n = 4$, enzovoort: voor elk geheel getal $n \ge 2$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Neem alle $n$ functies gelijk aan $x$. Het product is $x^n$. Elk van de $n$ termen is $x^{n-1}$, omdat één factor $x$ is vervangen door zijn afgeleide, 1. De formule geeft $D\,x^n = n\,x^{n-1}$: de machtsregel van college 1, die daar uit de binomiale ontwikkeling (binomial expansion) werd gevonden, komt weer tevoorschijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel I van Problem Set 1 van MIT (30 punten bij MIT, hier zonder score) is een lijst korte oefeningen uit sectie E van de Supplementary Notes van het vak. David Jerison, die ze schreef, schreef ook de uitwerkingen, in sectie S. Beide staan op MIT OpenCourseWare onder dezelfde licentie als de rest van het vak, dus ze zijn hier niet herschreven: open [de oefeningen (sectie E)](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/e_exrcs_scsn_1_7/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT (sectie S)](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/s_solutns_exrcis/).
+
+Een oefeningnummer zoals 1C-3 betekent sectie 1, groep C, oefening 3; de letters erachter zijn de onderdelen. MIT gaf deze op, college voor college:
+
+| Voor | Oefeningen in sectie E |
+|---|---|
+| Functies tekenen (vóór college 1; [Notes G](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/g_graphng_fnctns/), secties 1 tot en met 4) | 1A-1a, 1A-2a, 1A-3a, b, e, 1A-6a, 1A-7a |
+| College 1: [de afgeleide](/courses/18-01/derivative-as-slope) | 1B-2; 1C-1a (vanuit de definitie van de afgeleide), 1C-3a, b, e, 1C-4a, b (gebruik 1C-3), 1C-5, 1C-6 |
+| College 2: [limieten en continuïteit](/courses/18-01/limits-and-continuity) | 1C-2; 1D-1b, c, e, f, g, 1D-3a, d, e, 1D-4a, 1D-6a, 1D-8a (hint van MIT: differentieerbaar impliceert continu) |
+| College 3: [producten, quotiënten, sinus en cosinus](/courses/18-01/derivatives-of-sine-and-cosine) | 1E-1a, c, 1E-2b, 1E-3, 1E-4a, 1E-5a; 1J-1e, 1J-2 |
+| College 4: [de kettingregel en hogere afgeleiden](/courses/18-01/chain-rule-and-higher-derivatives) | 1F-1a, b, 1F-2, 1F-6, 1F-7b, d; 1G-1b, 1G-5a, b; 1J-1a, b, m |
+
+In deze oefeningen is een primitieve (antiderivative) van $f(x)$ elke functie $F(x)$ waarvan de afgeleide $f(x)$ is.

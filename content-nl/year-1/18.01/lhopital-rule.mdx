@@ -1,0 +1,109 @@
+---
+translatedFrom: "b72122265f53"
+status: reviewed
+title: Onbepaalde vormen en de regel van l'Hôpital
+summary: "Als een limiet van f(x)/g(x) de vorm 0/0 of ∞/∞ heeft, is hij gelijk aan de limiet van f′(x)/g′(x), als die limiet bestaat (of ±∞ is). De regel komt uit differentiequotiënten, werkt ook voor x → ±∞ en kan herhaald worden. Producten zoals x ln x en machten zoals xˣ worden eerst als quotiënt geschreven. De regel rangschikt groeisnelheden: ln x groeit langzamer dan elke positieve macht van x, en elke macht langzamer dan eᵖˣ voor p > 0. Maar eerst kijken, dan l'Hôpitallen: de regel geldt alleen voor onbepaalde vormen."
+quiz:
+  - question: "$\\lim_{x \\to 0}\\frac{\\sin 5x}{\\sin 2x} = $"
+    choices: ["$1$", "$\\frac{5}{2}$", "$\\frac{2}{5}$", "$0$"]
+    explanation: "0/0, dus differentieer teller en noemer: $\\frac{5\\cos 5x}{2\\cos 2x} \\to \\frac{5}{2}$."
+  - question: "$\\lim_{x \\to 0^+} x\\ln x = $"
+    choices: ["$-\\infty$", "$0$", "$1$", "die bestaat niet"]
+    explanation: "Schrijf hem als $\\frac{\\ln x}{1/x}$ ($-\\infty/\\infty$); l'Hôpital geeft $\\frac{1/x}{-1/x^2} = -x \\to 0$."
+  - question: "Twee keer l'Hôpital toepassen op $\\frac{\\sin x}{x^2}$ voor $x \\to 0$ geeft $\\frac{-\\sin x}{2} \\to 0$. Wat ging er mis?"
+    choices: ["Niets: de limiet is 0", "Na één stap heeft $\\frac{\\cos x}{2x}$ de vorm 1/0, die niet onbepaald is, dus de regel mag niet nog eens worden toegepast", "De regel werkt alleen bij oneindig", "Je moet de quotiëntregel gebruiken"]
+    explanation: "Eerst kijken, dan l'Hôpitallen: $\\frac{\\cos x}{2x}$ gaat naar $\\pm\\infty$. Inderdaad is $\\frac{\\sin x}{x^2} \\approx \\frac{1}{x}$ dicht bij 0."
+  - question: "Welke groeit het snelst voor $x \\to \\infty$?"
+    choices: ["$x^{10}$", "$e^{0.01x}$", "$(\\ln x)^{100}$", "$x^{1/3}$"]
+    explanation: "Elke stijgende exponentiële functie $e^{px}$, $p > 0$, wint van elke macht van $x$, en machten winnen van logaritmen."
+flashcards:
+  - front: "De regel van l'Hôpital"
+    back: "Als $\\frac{f(x)}{g(x)}$ de vorm $\\frac{0}{0}$ of $\\frac{\\infty}{\\infty}$ heeft voor $x \\to a$ ($a$ eindig of $\\pm\\infty$), dan is $\\lim\\frac{f}{g} = \\lim\\frac{f'}{g'}$, mits de limiet in het rechterlid bestaat of $\\pm\\infty$ is."
+  - front: "Groeisnelheden voor $x \\to \\infty$"
+    back: "$\\ln x \\ll x^p \\ll e^{qx}$ voor elke $p, q > 0$."
+  - front: "De vormen $0 \\cdot \\infty$ en $0^0$"
+    back: "Herschrijf: $x\\ln x = \\frac{\\ln x}{1/x}$; gebruik bij een veranderlijke exponent het grondtal e, $x^x = e^{x\\ln x}$, en bepaal de limiet van de exponent."
+leadsTo:
+  - "Oneigenlijke integralen, waar deze groeisnelheden bepalen of een integraal tot oneindig convergeert."
+  - "De leeftijd van een vlak heelal met vacuümenergie gaat, als de vacuümenergie naar nul gaat, over in de leeftijd met alleen materie, door precies zo'n limiet."
+---
+
+Nu de integratietechnieken (techniques of integration) af zijn, ruimt de cursus losse eindjes op; dit college gaat over oneindig (transcript, pagina 1). Limieten (limits) zoals $x\ln x$ voor $x \to 0^+$, $xe^{-x}$ en $\frac{\ln x}{x}$ voor $x \to \infty$ kun je met een rekenmachine raden, maar om ze te begrijpen heb je een hulpmiddel nodig: **de regel van l'Hôpital** (L'Hôpital's rule), ook gespeld als l'Hospital, omdat het dakje (circumflex) in het Frans een weggevallen s aangeeft (pagina 1).
+
+## Waar de regel vandaan komt
+
+Neem $\lim_{x \to 1}\frac{x^{10} - 1}{x^2 - 1}$ (transcript, pagina 1). Invullen geeft $\frac{0}{0}$, een **onbepaalde vorm** (indeterminate form). Deel teller (numerator) en noemer (denominator) door $x - 1$: elk wordt een differentiequotiënt (difference quotient), dat naar een afgeleide (derivative) gaat. De teller gaat naar $10x^9 = 10$ in $x = 1$, de noemer naar $2x = 2$, dus de limiet is 5 (pagina's 1–2). Algemeen geldt, als $f(a) = g(a) = 0$ (pagina 2; de aantekeningen noemen dit de eenvoudige versie van de regel, aantekeningen, pagina 1):
+
+<Formula label="De regel uit differentiequotiënten" tex="\lim_{x \to a}\frac{f(x)}{g(x)} = \lim_{x \to a}\frac{\dfrac{f(x) - f(a)}{x - a}}{\dfrac{g(x) - g(a)}{x - a}} = \frac{f'(a)}{g'(a)}" cite="reading2" at="pp. 2–3" />
+
+mits $g'(a) \ne 0$ (pagina 3). Eigenlijk vergelijkt dit de lineaire benaderingen (linear approximations) van $f$ en $g$ in $a$ (pagina 3).
+
+## De regel
+
+Het college noemt zijn Versie 1 veel beter: die laat de voorwaarde op $g'(a)$ vallen (transcript, pagina 3):
+
+<Formula label="Regel van l'Hôpital" tex="\lim_{x \to a}\frac{f(x)}{g(x)} = \lim_{x \to a}\frac{f'(x)}{g'(x)} \qquad\text{als } f(a) = g(a) = 0 \text{ en de limiet in het rechterlid bestaat}" cite="reading2" at="pp. 3–4" />
+
+Differentieer de teller en de noemer **elk apart**: dit heeft niets te maken met de quotiëntregel (quotient rule) (pagina 3). Bijvoorbeeld $\lim_{x \to 0}\frac{\sin 5x}{\sin 2x} = \lim_{x \to 0}\frac{5\cos 5x}{2\cos 2x} = \frac{5}{2}$ (pagina 4). De regel mag nog eens worden gebruikt als het nieuwe quotiënt nog steeds onbepaald is:
+
+<Formula label="De regel twee keer toepassen" tex="\frac{\cos x - 1}{x^2} \sim \frac{-\sin x}{2x} \sim \frac{-\cos x}{2} \to -\frac{1}{2} \quad (x \to 0)" cite="reading2" at="p. 4" />
+
+De redenering loopt achterstevoren: zodra de laatste limiet bestaat, bestaat ook de limiet daarvoor, en zo verder terug tot de oorspronkelijke (pagina's 4–5). $f'(a)$ hoeft niet te bestaan, en zelfs $f(a)$ en $g(a)$ zelf niet; het gaat om het gedrag dicht bij $a$ (pagina 5). (Op pagina 4 schrijft de docent bij het sinusvoorbeeld eerst $x \to 1$; hij wordt erop gewezen dat het $x \to 0$ moet zijn.) De methode van benaderingen geeft dezelfde antwoorden: $\sin u \approx u$ maakt $\frac{\sin 5x}{\sin 2x} \approx \frac{5x}{2x}$, en $\cos x \approx 1 - \frac{x^2}{2}$ maakt $\frac{\cos x - 1}{x^2} \approx -\frac{1}{2}$ (pagina 6; aantekeningen, pagina's 2–3).
+
+De regel geldt ook als $a = \pm\infty$, als $f$ en $g$ allebei naar $\pm\infty$ gaan (de vorm $\frac{\infty}{\infty}$), en als de limiet in het rechterlid $\pm\infty$ is; alleen wild oscilleren maakt hem machteloos (transcript, pagina's 6–7). Hij geldt **alleen** voor de vormen $\frac{0}{0}$ en $\frac{\infty}{\infty}$ (pagina 9).
+
+## Andere onbepaalde vormen
+
+Een **product** zoals $x\ln x$ voor $x \to 0^+$ heeft de vorm $0 \cdot (-\infty)$: schrijf het als een quotiënt, met de logaritme (logarithm) in de teller (transcript, pagina 7):
+
+<Formula label="Nul maal oneindig" tex="\lim_{x \to 0^+} x\ln x = \lim_{x \to 0^+}\frac{\ln x}{1/x} = \lim_{x \to 0^+}\frac{1/x}{-1/x^2} = \lim_{x \to 0^+}(-x) = 0" cite="reading2" at="p. 7" />
+
+De 0 wint (pagina 7). De aantekeningen voegen toe dat de andere keuze, $\frac{x}{1/\ln x}$, nergens toe leidt (aantekeningen, pagina 4). Gebruik bij een **veranderlijke exponent** (moving exponent), zoals $x^x$ (de vorm $0^0$), het grondtal (base) $e$: $x^x = e^{x\ln x}$, en omdat $x\ln x \to 0$, gaat $x^x \to e^0 = 1$ (transcript, pagina's 9–10; aantekeningen, pagina 4). Vormen zoals $1^\infty$ en $0 \cdot \infty$ worden met dezelfde algebra aangepakt, met exponentiële functies en logaritmen (aantekeningen, pagina 4).
+
+## Groeisnelheden
+
+Met $p > 0$ is $xe^{-px} = \frac{x}{e^{px}}$ van de vorm $\frac{\infty}{\infty}$, en één stap geeft $\frac{1}{pe^{px}} \to 0$: $x$ groeit langzamer dan $e^{px}$ (transcript, pagina 8). Vergelijk je met $x^{100}$, neem dan eerst een 100e-machtswortel in plaats van 100 keer te differentiëren (pagina 8):
+
+<Formula label="Exponentiële functies winnen van machten" tex="\lim_{x \to \infty}\frac{e^{px}}{x^{100}} = \lim_{x \to \infty}\left(\frac{e^{px/100}}{x}\right)^{100} = \lim_{x \to \infty}\left(\frac{p}{100}\,e^{px/100}\right)^{100} = \infty" cite="reading2" at="p. 8" />
+
+Dus $e^{px}$ groeit sneller dan elke macht van $x$. En logaritmen groeien langzamer dan elke positieve macht (pagina 9):
+
+<Formula label="Logaritmen verliezen van machten" tex="\lim_{x \to \infty}\frac{\ln x}{x^{1/3}} = \lim_{x \to \infty}\frac{1/x}{\frac{1}{3}x^{-2/3}} = \lim_{x \to \infty}3x^{-1/3} = 0" cite="reading2" at="p. 9" />
+
+Samen: $\ln x \ll x^{1/3} \ll x \ll x^{10} \ll e^{ax}$ voor $x \to \infty$, met $a > 0$ (aantekeningen, pagina 4). Deze groeisnelheden (rates of growth) heeft het volgende college nodig (transcript, pagina 8).
+
+## Eerst kijken, dan l'Hôpitallen
+
+Pas de regel twee keer toe op $\frac{\sin x}{x^2}$ voor $x \to 0$, en je krijgt $\frac{\cos x}{2x}$, dan $\frac{-\sin x}{2} \to 0$. Maar $\sin x \approx x$ zegt dat $\frac{\sin x}{x^2} \approx \frac{1}{x}$, en dat wordt in absolute waarde onbegrensd groot (transcript, pagina 10; aantekeningen, pagina 3). De tweede stap was fout: $\frac{\cos x}{2x}$ heeft de vorm $\frac{1}{0}$, die niet onbepaald is, dus de regel gold niet (pagina 10). **Eerst kijken, dan l'Hôpitallen (look before you L'Hôp).**
+
+En leun niet op de regel als op een kruk. Bij een uitdrukking zoals $\frac{x^5 + 2x^4 + 1}{x^4 + 2}$ voor $x \to \infty$ (hier gereconstrueerd uit de berekening in het college) laten de hoofdtermen $\frac{x^5}{x^4} = x$ meteen zien dat ze naar oneindig gaat, zonder vier rondes differentiëren (pagina 11).
+
+<WorkedExample title="Vier limieten">
+<Problem>
+Bepaal (a) $\lim_{x \to 0}\frac{e^x - 1 - x}{x^2}$, (b) $\lim_{x \to \infty}x^2e^{-x}$, (c) $\lim_{x \to \infty}\left(1 + \frac{1}{x}\right)^x$, en (d) controleer (a) numeriek bij $x = 0.1$.
+</Problem>
+<Step title="(a) Twee keer">
+$\frac{0}{0}$: $\frac{e^x - 1}{2x}$ is nog steeds $\frac{0}{0}$; nog eens, $\frac{e^x}{2} \to \frac{1}{2}$.
+</Step>
+<Step title="(b) Een product">
+$\frac{x^2}{e^x}$ is $\frac{\infty}{\infty}$: $\frac{2x}{e^x}$, dan $\frac{2}{e^x} \to 0$.
+</Step>
+<Step title="(c) De vorm 1 tot de macht oneindig">
+Gebruik het grondtal $e$: de exponent is $x\ln\left(1 + \frac{1}{x}\right) = \frac{\ln(1 + 1/x)}{1/x}$, van de vorm $\frac{0}{0}$. Teller en noemer differentiëren geeft $\frac{-1/x^2}{1 + 1/x}$ gedeeld door $-\frac{1}{x^2}$, dus $\frac{1}{1 + 1/x} \to 1$. De limiet is dus $e^1 = e \approx 2.718$.
+</Step>
+<Step title="(d) Een controle">
+Bij $x = 0.1$: $\frac{e^{0.1} - 1.1}{0.01} = \frac{1.105171 - 1.1}{0.01} \approx 0.517$, dicht bij $\frac{1}{2}$, zoals het hoort.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="De vacuümenergie uitzetten">
+Voor een vlak heelal (flat universe) met materie en vacuümenergie (vacuum energy) is de leeftijd $t_0 = \frac{2}{3H_0}\,\frac{\tanh^{-1}u}{u}$ met $u = \sqrt{1 - \Omega_{m,0}}$. Zonder vacuümenergie is $\Omega_{m,0} = 1$, dus $u = 0$ en het quotiënt is $\frac{0}{0}$. De regel van l'Hôpital geeft $\frac{\tanh^{-1}u}{u} \to \frac{1/(1 - u^2)}{1} \to 1$, dus $t_0 = \frac{2}{3H_0}$: de leeftijd van een vlak heelal met alleen materie, zoals het moet.
+</Callout>
+
+## Samenvatting
+
+- Voor $\frac{0}{0}$ of $\frac{\infty}{\infty}$: $\lim\frac{f}{g} = \lim\frac{f'}{g'}$, als het rechterlid bestaat of $\pm\infty$ is; ook voor $x \to \pm\infty$.
+- Differentieer teller en noemer elk apart; herhaal zolang de vorm onbepaald blijft.
+- Schrijf $0 \cdot \infty$ als een quotiënt, en veranderlijke exponenten met het grondtal $e$.
+- $\ln x \ll x^p \ll e^{qx}$ voor $x \to \infty$ ($p, q > 0$).
+- Eerst kijken, dan l'Hôpitallen, en gebruik eenvoudige algebra als de hoofdtermen voor de hand liggen.

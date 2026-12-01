@@ -1,0 +1,109 @@
+---
+translatedFrom: "7791d1e85e0a"
+status: reviewed
+title: Oneigenlijke integralen
+summary: "Een integraal tot oneindig is de limiet van integralen tot N voor N → ∞; ze convergeert als de limiet eindig is en divergeert als dat niet zo is. ∫₀^∞ e^(−kx) dx = 1/k, eenvoudiger dan elke eindige versie. Het grensgeval zijn de machten: ∫₁^∞ dx/xᵖ convergeert (naar 1/(p − 1)) precies dan als p > 1. De limietvergelijkingstest beslist over andere integralen aan de hand van hun staarten, en integralen waarvan de integrand in een eindpunt oneindig wordt (de tweede soort) vragen dezelfde zorg: een singulariteit negeren kan onzin opleveren."
+quiz:
+  - question: "$\\int_1^\\infty\\frac{dx}{x^p}$ convergeert precies dan als…"
+    choices: ["$p > 0$", "$p \\ge 1$", "$p > 1$", "$p < 1$"]
+    explanation: "Voor $p > 1$ is ze gelijk aan $\\frac{1}{p - 1}$; voor $p = 1$ is ze $\\lim\\ln N = \\infty$; voor $p < 1$ geldt $N^{1-p} \\to \\infty$."
+  - question: "$\\int_0^\\infty e^{-3x}\\,dx = $"
+    choices: ["$3$", "$\\frac{1}{3}$", "$\\infty$", "$e^{-3}$"]
+    explanation: "$\\int_0^\\infty e^{-kx}\\,dx = \\frac{1}{k}$ voor $k > 0$."
+  - question: "Convergeert $\\int_{10}^\\infty\\frac{dx}{\\sqrt{x^3 + 3}}$?"
+    choices: ["Ja: de integrand gedraagt zich als $x^{-3/2}$ en $\\frac{3}{2} > 1$", "Nee: de integrand gedraagt zich als $x^{-1/2}$", "Nee: ze kan niet worden berekend", "Alleen als de ondergrens 0 is"]
+    explanation: "Limietvergelijking: $\\frac{1}{\\sqrt{x^3 + 3}} \\sim \\frac{1}{x^{3/2}}$, en $\\int^\\infty x^{-3/2}\\,dx$ convergeert."
+  - question: "Door de grenzen in te vullen krijg je $\\int_{-1}^{1}\\frac{dx}{x^2} = \\Big[-\\frac{1}{x}\\Big]_{-1}^{1} = -2$. Wat is er mis?"
+    choices: ["Niets", "De integrand wordt oneindig in $x = 0$, binnen het interval; de integraal divergeert", "De primitieve moet $\\ln x$ zijn", "Het antwoord moet $+2$ zijn"]
+    explanation: "Een positieve functie kan geen negatieve integraal hebben. De oppervlakte bij $x = 0$ is oneindig: de integraal is oneigenlijk en divergent, en de hoofdstelling geldt niet over de singulariteit heen."
+flashcards:
+  - front: "Oneigenlijke integraal (eerste soort)"
+    back: "$\\int_a^\\infty f(x)\\,dx = \\lim_{N \\to \\infty}\\int_a^N f(x)\\,dx$; convergeert als de limiet bestaat en eindig is, divergeert anders."
+  - front: "De machten"
+    back: "$\\int_1^\\infty\\frac{dx}{x^p}$ convergeert naar $\\frac{1}{p - 1}$ als $p > 1$ en divergeert als $p \\le 1$. $\\int_0^1\\frac{dx}{x^p}$ convergeert naar $\\frac{1}{1 - p}$ als $p < 1$ en divergeert als $p \\ge 1$."
+  - front: "Limietvergelijking"
+    back: "Als $f \\sim g$ voor $x \\to \\infty$ (dat wil zeggen $f/g \\to 1$), met beide positief, dan convergeren $\\int_a^\\infty f$ en $\\int_a^\\infty g$ allebei of divergeren ze allebei."
+leadsTo:
+  - "Oneindige reeksen, waarvan de convergentie veel lijkt op die van oneigenlijke integralen."
+  - "De horizonafstand is een oneigenlijke integraal terug tot de oerknal, waar de schaalfactor naar nul gaat; ze convergeert, naar 3ct voor een vlak materiegedomineerd heelal."
+---
+
+Het laatste deel van de cursus gaat over omgaan met oneindig (transcript, pagina 1). De vorige keer rangschikte de regel van l'Hôpital (L'Hôpital's rule) groeisnelheden (rates of growth); vandaag beslist dezelfde rangschikking, omgekeerd tot **afnamesnelheden** (rates of decay), welke functies je tot oneindig kunt integreren (pagina's 1–2).
+
+## Groeisnelheden en afnamesnelheden
+
+Schrijf voor positieve functies $f \ll g$ als $f(x)/g(x) \to 0$ voor $x \to \infty$: $f$ is asymptotisch (asymptotically) veel kleiner (transcript, pagina 1). Dan geldt voor $p > 0$ (pagina's 1–2):
+
+<Formula label="Groeisnelheden en afnamesnelheden" tex="\ln x \ll x^p \ll e^x \ll e^{x^2}, \qquad \frac{1}{\ln x} \gg \frac{1}{x^p} \gg e^{-x} \gg e^{-x^2} \qquad (x \to \infty)" cite="reading2" at="pp. 1–2" />
+
+Als je de omgekeerden neemt, draait de volgorde om: $\frac{1}{\ln x}$ gaat langzaam naar 0, $e^{-x^2}$ ongelooflijk snel (pagina 2).
+
+## De definitie
+
+Een integraal met een oneindige grens wordt gedefinieerd als een limiet (limit) van gewone integralen (transcript, pagina 2; aantekeningen, pagina 1):
+
+<Formula label="Oneigenlijke integraal" tex="\int_a^\infty f(x)\,dx = \lim_{N \to \infty}\int_a^N f(x)\,dx" cite="reading2" at="p. 2" />
+
+Ze **convergeert** (converges) als de limiet bestaat, dat wil zeggen een eindig getal is, en ze **divergeert** (diverges) als dat niet zo is (pagina's 2, 4). Voor een positieve functie betekent convergeren dat de totale oppervlakte onder de eindeloze kromme eindig is (pagina's 2–3). (Functies die van teken wisselen, waarbij stukken tegen elkaar wegvallen, zijn een subtieler verhaal dat de cursus laat liggen, pagina 4.)
+
+**Het basisvoorbeeld**, voor $k > 0$ (pagina's 3–4; aantekeningen, voorbeeld 1, pagina 1):
+
+<Formula label="De afnemende exponentiële functie" tex="\int_0^N e^{-kx}\,dx = \frac{1}{k}\left(1 - e^{-kN}\right) \;\to\; \int_0^\infty e^{-kx}\,dx = \frac{1}{k}" cite="reading2" at="p. 3" />
+
+De korte weg is "oneindig invullen", $e^{-k\cdot\infty} = 0$, en dat werkt alleen omdat $k > 0$ (pagina 3). De limiet is eenvoudiger dan elke eindige versie: oneindig is makkelijker dan elk eindig getal, zoals afgeleiden makkelijker zijn dan differentiequotiënten (difference quotients) (pagina 5; aantekeningen, pagina 1). Bij radioactief verval (radioactive decay): als er aan het begin $R$ atomen per seconde vervallen en dat tempo afneemt als $Re^{-kt}$, dan is het totale aantal atomen dat ooit vervalt $\int_0^\infty Re^{-kt}\,dt = R/k$; de tijd tot oneindig laten lopen is een idealisering, maar een nuttige (transcript, pagina's 4–5; aantekeningen, pagina 1). Op dit voorbeeld na is $\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt\pi$ het beroemdste: de sleutelconstante van de kansrekening (probability), van de normale kromme (normal curve) tot opiniepeilingen (pagina's 5–6).
+
+## Het grensgeval: machten van x
+
+Staarten (tails) doen ertoe: een computer kan een eindig gebied aan, en de wiskundige moet laten zien dat de staart verwaarloosbaar is, of ontdekken dat hij dat niet is (transcript, pagina 6). De grensgevallen (borderline cases) zijn de machten (pagina 7). Voor $p = 1$ is $\int_1^N\frac{dx}{x} = \ln N \to \infty$: divergent (pagina 7; aantekeningen, voorbeeld 4, pagina 3). Voor $p \ne 1$ (pagina's 7–8; aantekeningen, voorbeelden 5–6, pagina 3):
+
+<Formula label="Integralen van machten tot oneindig" tex="\int_1^\infty\frac{dx}{x^p} = \Big[\frac{x^{1-p}}{1 - p}\Big]_1^\infty = \begin{cases}\dfrac{1}{p - 1} & p > 1 \text{ (convergeert)}\\[1ex] \infty & p \le 1 \text{ (divergeert)}\end{cases}" cite="reading2" at="pp. 7–8" />
+
+Voor $p > 1$ geldt $N^{1-p} \to 0$; voor $p < 1$ geldt $N^{1-p} \to \infty$. De formule met $1 - p$ in de noemer gaat mis bij $p = 1$, en daarom moest het geval van de logaritme apart worden behandeld: de formule faalt precies op de grens (pagina 8).
+
+## Limietvergelijking
+
+Vaak kun je de integraal niet berekenen, maar kun je toch beslissen of ze convergeert (transcript, pagina 10). Als $f(x) \sim g(x)$ voor $x \to \infty$, dat wil zeggen $f(x)/g(x) \to 1$, dan zegt de limietvergelijkingstest (limit comparison) (pagina's 8–9; aantekeningen, pagina 5):
+
+<Formula label="De limietvergelijkingstest" tex="f(x) \sim g(x) \;(x \to \infty) \quad\Rightarrow\quad \int_a^\infty f(x)\,dx \text{ en } \int_a^\infty g(x)\,dx \text{ convergeren allebei of divergeren allebei}" cite="reading2" at="pp. 8–9" />
+
+Alleen de staart doet ertoe, dus blijf weg van andere probleemplekken: $\int_{100}^\infty\frac{dx}{\sqrt{x^2 + 10}}$ gedraagt zich als $\int_{100}^\infty\frac{dx}{x}$ en divergeert, en de vergelijking moet niet bij 0 beginnen, waar $\frac{1}{x}$ om een heel andere reden oneindig wordt (pagina 9). Voor $\int_{10}^\infty\frac{dx}{\sqrt{x^3 + 3}}$ bestaat geen formule, maar ze gedraagt zich als $\int x^{-3/2}\,dx$ en convergeert (pagina 10).
+
+Bij heel snelle afname is gewoon vergelijken (comparison) genoeg. Voor positieve functies heeft een grotere integrand een grotere integraal, dus als $0 \le f \le g$ en $\int_a^\infty g$ convergeert, dan convergeert $\int_a^\infty f$ ook (aantekeningen, pagina 4). Voor $x \ge 1$ is bijvoorbeeld $x^2 \ge x$, dus $e^{-x^2} \le e^{-x}$, en $\int_{-\infty}^\infty e^{-x^2}\,dx = 2\int_0^1 e^{-x^2}\,dx + 2\int_1^\infty e^{-x^2}\,dx$ is hoogstens een eindig deel plus $2\int_1^\infty e^{-x}\,dx$, dus ze convergeert (pagina's 10–11; de aantekeningen maken dezelfde vergelijking voor $e^{-x^3}$, aantekeningen, voorbeeld 8, pagina 5). De aantekeningen gebruiken de limietvergelijkingstest voor $\int_0^\infty x^ne^{-x}\,dx$, waarbij ze vergelijken met $e^{-x/2}$ (aantekeningen, voorbeeld 10, pagina 6).
+
+## De tweede soort: een singuliere integrand
+
+Een integraal kan ook oneigenlijk (improper) zijn doordat de integrand in een eindpunt oneindig wordt, zoals $\frac{1}{\sqrt x}$, $\frac{1}{x}$ of $\frac{1}{x^2}$ in $x = 0$ (transcript, pagina 11). Maak het interval dan iets korter en neem een limiet (aantekeningen, pagina 6):
+
+<Formula label="Oneigenlijke integraal van de tweede soort" tex="\int_0^1\frac{dx}{\sqrt x} = \lim_{a \to 0^+}\int_a^1 x^{-1/2}\,dx = \lim_{a \to 0^+}\left(2 - 2a^{1/2}\right) = 2" cite="reading1" at="p. 6" />
+
+In het algemeen convergeert $\int_0^1\frac{dx}{x^p}$ naar $\frac{1}{1 - p}$ voor $p < 1$ en divergeert ze voor $p \ge 1$, het omgekeerde van het gedrag bij oneindig (aantekeningen, pagina 6). Een singulariteit (singularity) negeren kan je misleiden: $\int_{-1}^{1}\frac{dx}{x^2}$ "=" $\Big[-\frac{1}{x}\Big]_{-1}^{1} = -2$, een negatieve oppervlakte voor een positieve functie. De berekening is onzin: de oppervlakte bij $x = 0$ is oneindig en de integraal divergeert (transcript, pagina 11). (Het transcript zegt eerst "2" en noemt het daarna $-2$, pagina 11.)
+
+<WorkedExample title="Vier oneigenlijke integralen">
+<Problem>
+Beslis van elke integraal of ze convergeert, en bereken haar waar dat kan: (a) $\int_1^\infty\frac{dx}{x^{3/2}}$, (b) $\int_1^\infty\frac{x\,dx}{x^3 + 1}$, (c) $\int_1^\infty\frac{dx}{\sqrt{x + 1}}$, (d) $\int_0^8\frac{dx}{x^{1/3}}$.
+</Problem>
+<Step title="(a) Een macht boven 1">
+$p = \frac{3}{2} > 1$, dus ze convergeert naar $\frac{1}{p - 1} = 2$.
+</Step>
+<Step title="(b) Limietvergelijking">
+$\frac{x}{x^3 + 1} \sim \frac{1}{x^2}$ voor $x \to \infty$, en $\int_1^\infty x^{-2}\,dx = 1$ convergeert, dus (b) convergeert.
+</Step>
+<Step title="(c) Een dikke staart">
+$\frac{1}{\sqrt{x + 1}} \sim x^{-1/2}$, en $p = \frac{1}{2} \le 1$: ze divergeert.
+</Step>
+<Step title="(d) De tweede soort">
+$p = \frac{1}{3} < 1$, dus ze convergeert: $\lim_{a \to 0^+}\Big[\frac{3}{2}x^{2/3}\Big]_a^8 = \frac{3}{2} \times 4 = 6$.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Hoe ver kunnen we kijken?">
+Licht dat bij de oerknal is uitgezonden, heeft tot nu toe een eindige meebewegende afstand (comoving distance) afgelegd, ook al was de schaalfactor (scale factor) $a(t)$ nul bij $t = 0$. De horizonafstand (horizon distance) is $a(t)\int_0^t\frac{c\,dt'}{a(t')}$, een oneigenlijke integraal van de tweede soort. Voor een vlak materiegedomineerd (matter-dominated) heelal, $a \propto t^{2/3}$, gedraagt de integrand zich als $t'^{-2/3}$; omdat $\frac{2}{3} < 1$ convergeert de integraal, en de horizonafstand is $3ct$.
+</Callout>
+
+## Samenvatting
+
+- $\int_a^\infty f\,dx = \lim_{N \to \infty}\int_a^N f\,dx$: convergeert als de limiet eindig is.
+- $\int_0^\infty e^{-kx}\,dx = \frac{1}{k}$ ($k > 0$); $\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt\pi$.
+- $\int_1^\infty x^{-p}\,dx$ convergeert (naar $\frac{1}{p - 1}$) precies dan als $p > 1$; $\int_0^1 x^{-p}\,dx$ convergeert precies dan als $p < 1$.
+- Limietvergelijking: integranden met $f/g \to 1$ hebben staarten die samen convergeren of samen divergeren.
+- Let op singulariteiten binnen het interval: die maken een integraal oneigenlijk.

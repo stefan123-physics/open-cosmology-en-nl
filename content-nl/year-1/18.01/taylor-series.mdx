@@ -1,0 +1,107 @@
+---
+translatedFrom: "640c56663a54"
+status: reviewed
+title: Blokken stapelen en reeksen van Taylor
+summary: "Blokken die van boven naar beneden worden gestapeld, elk zo ver uitgeschoven als het evenwicht toestaat, steken voorbij de rand van een tafel uit over 1 + ½ + ⅓ + ⋯ halve lengten: de harmonische reeks, dus de overhang kan zo groot worden als je wilt, maar alleen met een astronomisch aantal blokken. Daarna machtreeksen Σ aₙxⁿ: binnen een convergentiestraal gedragen ze zich als polynomen en kun je ze term voor term optellen, vermenigvuldigen, differentiëren en integreren. De formule van Taylor aₙ = f⁽ⁿ⁾(0)/n! maakt van functies reeksen: eˣ = Σ xⁿ/n!, en de oneven en even machten met afwisselende tekens geven sin x en cos x."
+quiz:
+  - question: "In de recursiebetrekking voor het stapelen van blokken is $C_{N+1} = C_N + \\ldots$"
+    choices: ["$\\frac{1}{N}$", "$\\frac{1}{N + 1}$", "$\\frac{1}{2^N}$", "$1$"]
+    explanation: "Het midden van het nieuwe onderste blok ligt 1 eenheid voorbij $C_N$; het gewogen gemiddelde van $N$ blokken bij $C_N$ en één bij $C_N + 1$ is $C_N + \\frac{1}{N + 1}$."
+  - question: "Volgens de formule van Taylor is de coëfficiënt van $x^n$ in de reeks voor $f$…"
+    choices: ["$f^{(n)}(0)$", "$\\frac{f^{(n)}(0)}{n!}$", "$\\frac{f(0)}{n!}$", "$n!\\,f^{(n)}(0)$"]
+    explanation: "$n$ keer differentiëren en $x = 0$ invullen laat $n!\\,a_n = f^{(n)}(0)$ over."
+  - question: "$\\sin x = $"
+    choices: ["$1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\cdots$", "$x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\cdots$", "$x + \\frac{x^3}{3!} + \\frac{x^5}{5!} + \\cdots$", "$1 + x + \\frac{x^2}{2!} + \\cdots$"]
+    explanation: "Oneven machten met afwisselende tekens; de cosinus heeft de even machten, en $e^x$ alle machten met plustekens."
+  - question: "$\\frac{1}{1 + u} = 1 - u + u^2 - \\cdots$ integreren van 0 tot $x$ geeft…"
+    choices: ["$\\ln(1 + x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\cdots$", "$\\tan^{-1}x$", "$e^{-x}$", "$\\frac{1}{(1 + x)^2}$"]
+    explanation: "Binnen de convergentiestraal kun je machtreeksen term voor term integreren, hier $|x| < 1$."
+flashcards:
+  - front: "De formule van Taylor"
+    back: "$f(x) = \\sum_{n=0}^\\infty\\frac{f^{(n)}(0)}{n!}x^n$, met $0! = 1$."
+  - front: "Drie basisreeksen van Taylor"
+    back: "$e^x = \\sum\\frac{x^n}{n!}$; $\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\cdots$; $\\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\cdots$."
+  - front: "Convergentiestraal"
+    back: "Een machtreeks $\\sum a_nx^n$ convergeert voor $|x| < R$, met termen die meetkundig kleiner worden, en divergeert voor $|x| > R$; binnen die straal kun je ermee rekenen als met een polynoom."
+  - front: "Blokken stapelen"
+    back: "Als je van boven af bouwt, kunnen $N$ blokken op een tafel voorbij de rand uitsteken over $1 + \\frac{1}{2} + \\cdots + \\frac{1}{N}$ halve lengten: onbegrensd, maar het groeit slechts zoals $\\ln N$."
+leadsTo:
+  - "Door sin θ en cos θ in hun reeksen van Taylor te ontwikkelen zie je dat een gesloten heelal in het begin groeit zoals een vlak heelal, a ∝ t^(2/3)."
+---
+
+Het laatste college met nieuwe stof heeft twee delen: een stapel blokken die divergentie (divergence) zichtbaar maakt, en machtreeksen (power series), die alle functies van de cursus veranderen in oneindige polynomen (polynomials) (transcript, pagina's 1, 6).
+
+## Hoe ver kan een stapel blokken uitsteken?
+
+Kun je identieke blokken zo stapelen dat het bovenste helemaal voorbij het onderste uitsteekt, zonder zichtbare ondersteuning (transcript, pagina 1)? Ofwel is er een grens aan hoe ver de stapel kan uitsteken, en dat zou een interessant getal zijn, ofwel is er geen grens, en dat zou net zo interessant zijn: dit is het verschil tussen convergentie (convergence) en divergentie (pagina 1). De truc is **van boven naar beneden** te bouwen en elk nieuw blok zo ver uit te schuiven als het evenwicht toestaat: de rand van elk blok moet onder het massamiddelpunt (centre of mass) van alle blokken erboven liggen (pagina's 1–2; aantekeningen bij college 36, pagina's 5–6). Van onder naar boven bouwen, met elk blok meteen zo ver mogelijk uitgeschoven, werkt slecht (pagina 3).
+
+Geef een blok een lengte van 2 eenheden, en meet vanaf het linkeruiteinde van het bovenste blok. Zijn midden ligt bij $C_1 = 1$, dus het tweede blok komt eronder met zijn rand bij 1, en zijn midden bij 2 (pagina 2). Als de bovenste $N$ blokken hun massamiddelpunt bij $C_N$ hebben, ligt het midden van het volgende blok bij $C_N + 1$, en het massamiddelpunt van alle $N + 1$ is het gewogen gemiddelde (weighted average) (pagina's 3–4; aantekeningen bij college 36, pagina 6):
+
+<Formula label="Massamiddelpunt van de stapel" tex="C_{N+1} = \frac{N\,C_N + (C_N + 1)}{N + 1} = C_N + \frac{1}{N + 1}" cite="reading2" at="p. 4" />
+
+Beginnend bij $C_1 = 1$: $C_2 = 1 + \frac{1}{2}$, $C_3 = 1 + \frac{1}{2} + \frac{1}{3}$, en in het algemeen $C_N = 1 + \frac{1}{2} + \cdots + \frac{1}{N}$, de harmonische som (harmonic sum) $S_N$ van het [vorige college](/courses/18-01/infinite-series) (pagina 4). Omdat $\ln N < S_N$, groeit ze onbegrensd: met genoeg blokken kan de stapel zo ver reiken als je wilt (pagina 5). Maar omdat $S_N$ slechts zo snel groeit als $\ln N$, zijn er heel veel nodig. Om over de twee labtafels in de collegezaal heen te reiken, 26 eenheden min de 2 die het eerste blok al geeft, dus 24 eenheden, neemt het college $\ln N \approx 24$, dus $N \approx e^{24}$ blokken, en bij 3 cm per blok een stapel van ongeveer $8 \times 10^8$ m hoog, twee keer de afstand tot de Maan (pagina 5; aantekeningen bij college 36, pagina 7). Dit is een ruwe schatting: met het nauwkeurigere $S_N \approx \ln N + 0.577$ zouden ongeveer $1.5 \times 10^{10}$ blokken, of $4.5 \times 10^8$ m, volstaan; hoe dan ook voorbij de Maan. (Het transcript schrijft de grens als "$S_N < S_N + 1$" waar het $S_N < \ln N + 1$ bedoelt, pagina 5.) Op zijn kant gelegd heeft de stapel als omtrek een logaritmische kromme (pagina 6). Oneindig is niet maar één ding: er hoort een groeisnelheid (rate of growth) bij (pagina 6).
+
+## Machtreeksen
+
+De eerste machtreeks is de meetkundige reeks (geometric series). Om te zien waarom ze $\frac{1}{1 - x}$ als som heeft: als $1 + x + x^2 + \cdots = S$, vermenigvuldig dan met $x$ en trek af, dan blijft $1 = S - Sx$ over (transcript, pagina's 6–7). De redenering neemt aan dat $S$ bestaat. Bij $x = 1$ zou ze $\infty - \infty = \infty - \infty$ zeggen, en dat betekent niets; ze werkt precies wanneer de reeks convergeert, $|x| < 1$ (pagina 7).
+
+In het algemeen heeft een machtreeks $\sum_{n=0}^\infty a_nx^n$ een **convergentiestraal** (radius of convergence) $R$ (pagina's 7–8; aantekeningen, pagina 1):
+
+<Formula label="Convergentiestraal" tex="\sum_{n=0}^{\infty} a_n x^n \;\text{ convergeert voor } |x| < R, \qquad \text{divergeert voor } |x| > R" cite="reading2" at="pp. 7–8" />
+
+Binnen de straal worden de termen $a_nx^n$ meetkundig snel kleiner; erbuiten gaan ze zelfs niet naar 0, dus de grens is makkelijk te zien; het grensgeval $|x| = R$ is lastig en wordt hier vermeden (pagina 8). Een machtreeks is een functie van $x$: voor elke $x$ is ze een getal (pagina 10).
+
+Binnen de convergentiestraal volgen machtreeksen dezelfde regels als polynomen: optellen, vermenigvuldigen, substitueren, delen, en vooral term voor term differentiëren en integreren (pagina 9; aantekeningen, pagina's 1–2):
+
+<Formula label="Term voor term differentiëren en integreren" tex="\frac{d}{dx}\sum_{n=0}^\infty a_nx^n = a_1 + 2a_2x + 3a_3x^2 + \cdots, \qquad \int\sum_{n=0}^\infty a_nx^n\,dx = c + a_0x + \frac{a_1x^2}{2} + \frac{a_2x^3}{3} + \cdots" cite="reading2" at="p. 9" />
+
+Net als decimale ontwikkelingen voor getallen brengen ze alle functies van de cursus in één flexibele, berekenbare vorm (pagina 9). De aantekeningen laten de gereedschappen aan het werk zien (aantekeningen, pagina's 1–2): $x = -u$ substitueren in de meetkundige reeks geeft $\frac{1}{1 + u} = 1 - u + u^2 - \cdots$, en dat integreren geeft
+
+<Formula label="Twee reeksen door integreren" tex="\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots, \qquad \tan^{-1}x = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots \quad (|x| < 1)" cite="reading1" at="p. 2" />
+
+de tweede uit $\frac{1}{1 + v^2} = 1 - v^2 + v^4 - \cdots$. De meetkundige reeks differentiëren geeft $\frac{1}{(1 - x)^2} = 1 + 2x + 3x^2 + \cdots$, wat ook volgt door de reeks met zichzelf te vermenigvuldigen (aantekeningen, pagina 2).
+
+## De formule van Taylor
+
+Welke coëfficiënten heeft een gegeven functie? Als $f(x) = a_0 + a_1x + a_2x^2 + \cdots$, differentieer dan $n$ keer: elke term onder $x^n$ verdwijnt, en $x = 0$ invullen schrapt elke term erboven, zodat $f^{(n)}(0) = n!\,a_n$ overblijft (transcript, pagina's 10–11; aantekeningen, pagina 3):
+
+<Formula label="De formule van Taylor" tex="f(x) = \sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}\,x^n, \qquad n! = n(n - 1)\cdots 2 \cdot 1, \quad 0! = 1" cite="reading2" at="pp. 10–11" />
+
+De afspraak $0! = 1$ zorgt dat de formule van Taylor (Taylor's formula) ook werkt voor $n = 0$ (pagina 11). Voor $f = e^x$ is elke afgeleide $e^x$, en die is 1 in 0, dus (pagina 11; aantekeningen, pagina 3)
+
+<Formula label="De exponentiële reeks" tex="e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots, \qquad e = 1 + 1 + \frac{1}{2!} + \frac{1}{3!} + \frac{1}{4!} + \cdots" cite="reading2" at="p. 11" />
+
+onze eerste echte formule voor $e$, en de manier waarop de exponentiële functie in werkelijkheid wordt berekend (pagina 11). De afgeleiden van $\cos x$ in 0 doorlopen steeds $1, 0, -1, 0$ (aantekeningen, pagina's 3–4), en de aantekeningen vinden de reeks van de sinus door de reeks van de cosinus te differentiëren (pagina 4), wat geeft (transcript, pagina's 11–12)
+
+<Formula label="Sinus en cosinus" tex="\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots, \qquad \cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \cdots" cite="reading2" at="pp. 11–12" />
+
+De exponentiële functie heeft alle machten, de sinus de oneven machten met afwisselende tekens, de cosinus de even: één familie, makkelijker samen te onthouden (pagina 12). Ze maken de lineaire en kwadratische benaderingen uit het begin van de cursus af, $\sin x \approx x$ en $\cos x \approx 1 - \frac{x^2}{2}$ (pagina 11; aantekeningen, pagina 4). De aantekeningen voegen de binomiaalreeks (binomial series) toe, $(1 + x)^a = 1 + ax + \frac{a(a - 1)}{2!}x^2 + \cdots$, en reeksen rond een ander steunpunt (base point) $b$, in machten van $x - b$, bijvoorbeeld gebruikt voor $\sqrt x$ rond $b = 1$ (aantekeningen, pagina's 4–5).
+
+<WorkedExample title="Reeksen aan het werk">
+<Problem>
+(a) Schat $e$ met de eerste zes termen van zijn reeks. (b) Schat $\sin 0.5$ met drie termen. (c) Schat $\ln 1.5$ met vier termen van de reeks voor $\ln(1 + x)$. (d) Hoeveel blokken zijn nodig voordat het massamiddelpunt van de stapel, $C_N$, 4 eenheden bereikt, twee bloklengten?
+</Problem>
+<Step title="(a) e">
+$1 + 1 + \frac{1}{2} + \frac{1}{6} + \frac{1}{24} + \frac{1}{120} \approx 2.7167$, tegen $e \approx 2.71828$: door de faculteiten (factorials) worden de termen snel kleiner.
+</Step>
+<Step title="(b) sin 0,5">
+$0.5 - \frac{0.125}{6} + \frac{0.03125}{120} \approx 0.5 - 0.020833 + 0.000260 = 0.479427$, tegen de echte waarde 0,479426.
+</Step>
+<Step title="(c) ln 1,5">
+$0.5 - \frac{0.25}{2} + \frac{0.125}{3} - \frac{0.0625}{4} \approx 0.4010$, tegen de echte waarde 0,4055: met $x = 0.5$ nemen de termen maar af zoals $0.5^n/n$, dus de reeks convergeert trager.
+</Step>
+<Step title="(d) De stapel">
+We hebben $1 + \frac{1}{2} + \cdots + \frac{1}{N} \ge 4$ nodig. De som is ongeveer 3,995 bij $N = 30$ en 4,027 bij $N = 31$, dus er zijn 31 blokken nodig, in overeenstemming met $\ln N < S_N < \ln N + 1$ ($\ln 31 \approx 3.43$).
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Een gesloten heelal begint vlak">
+Een gesloten heelal gevuld met materie volgt $ct = \alpha(\theta - \sin\theta)$ en $a/\sqrt k = \alpha(1 - \cos\theta)$. Dicht bij de oerknal is $\theta$ klein, en de eerste termen van de reeksen van Taylor (Taylor series), $\sin\theta \approx \theta - \frac{\theta^3}{6}$ en $\cos\theta \approx 1 - \frac{\theta^2}{2}$, geven $ct \approx \frac{\alpha\theta^3}{6}$ en $a/\sqrt k \approx \frac{\alpha\theta^2}{2}$. Als je $\theta$ elimineert, vind je $a \propto t^{2/3}$: in het begin groeit het heelal net zoals een vlak heelal.
+</Callout>
+
+## Samenvatting
+
+- $N$ blokken die van boven af op een tafel worden gestapeld, kunnen voorbij de rand uitsteken over $1 + \frac{1}{2} + \cdots + \frac{1}{N}$ halve lengten: onbegrensd, maar slechts zo snel als $\ln N$.
+- Een machtreeks $\sum a_nx^n$ convergeert voor $|x| < R$ en divergeert voor $|x| > R$; binnen die straal gedraagt ze zich als een polynoom, ook bij term voor term differentiëren en integreren.
+- De formule van Taylor: $a_n = \frac{f^{(n)}(0)}{n!}$.
+- $e^x = \sum\frac{x^n}{n!}$; $\sin x$ neemt de oneven machten en $\cos x$ de even machten, met afwisselende tekens en dezelfde faculteiten; $\ln(1 + x)$ en $\tan^{-1}x$ volgen door integreren.
