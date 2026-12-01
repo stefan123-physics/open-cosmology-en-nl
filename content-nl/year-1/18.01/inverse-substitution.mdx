@@ -1,0 +1,111 @@
+---
+translatedFrom: "8ea78e55c6bf"
+status: reviewed
+title: Inverse substitutie en kwadraatafsplitsen
+summary: "Secansen en tangensen: hun afgeleiden, de integralen van tan x en sec x, en machten van sec x. Daarna de drie goniometrische substituties die een wortel wegwerken: x = a sin θ voor √(a² − x²), x = a tan θ voor √(a² + x²), x = a sec θ voor √(x² − a²). Een rechthoekige driehoek maakt de substitutie aan het eind ongedaan. Als de kwadratische uitdrukking onder de wortel een middelste term heeft, brengt kwadraatafsplitsen haar in een van deze vormen."
+quiz:
+  - question: "Welke substitutie werkt de wortel weg in $\\int \\frac{dx}{\\sqrt{9 + x^2}}$?"
+    choices: ["$x = 3\\sin\\theta$", "$x = 3\\tan\\theta$", "$x = 3\\sec\\theta$", "$x = 9\\tan\\theta$"]
+    explanation: "Met $x = 3\\tan\\theta$ is $9 + x^2 = 9(1 + \\tan^2\\theta) = 9\\sec^2\\theta$, dus de wortel is $3\\sec\\theta$."
+  - question: "Als $x = \\tan\\theta$ (met $0 < \\theta < \\pi/2$), dan is $\\cos\\theta = $"
+    choices: ["$\\frac{x}{\\sqrt{1 + x^2}}$", "$\\frac{1}{\\sqrt{1 + x^2}}$", "$\\sqrt{1 + x^2}$", "$\\frac{1}{x}$"]
+    explanation: "Teken een rechthoekige driehoek met overstaande zijde $x$ en aanliggende zijde 1; de schuine zijde is $\\sqrt{1 + x^2}$, en de cosinus is de aanliggende zijde gedeeld door de schuine zijde."
+  - question: "Na kwadraatafsplitsen is $x^2 - 6x + 5 = $"
+    choices: ["$(x - 3)^2 + 4$", "$(x - 3)^2 - 4$", "$(x - 6)^2 - 31$", "$(x + 3)^2 - 4$"]
+    explanation: "$(x - 3)^2 = x^2 - 6x + 9$, dus trek er 4 van af om $x^2 - 6x + 5$ te krijgen."
+  - question: "$\\int_0^1 \\frac{dx}{\\sqrt{1 + x^2}} = $"
+    choices: ["$\\ln(1 + \\sqrt 2) \\approx 0.881$", "$\\frac{\\pi}{4} \\approx 0.785$", "$\\sqrt 2 - 1 \\approx 0.414$", "$\\ln 2 \\approx 0.693$"]
+    explanation: "Met $x = \\tan\\theta$ is de integraal $\\int\\sec\\theta\\,d\\theta = \\ln(\\sec\\theta + \\tan\\theta)$, van $\\theta = 0$ tot $\\pi/4$: $\\ln(\\sqrt 2 + 1) - \\ln 1$."
+flashcards:
+  - front: "De drie goniometrische substituties"
+    back: "$\\sqrt{a^2 - x^2}$: $x = a\\sin\\theta$ (of $a\\cos\\theta$) geeft $a\\cos\\theta$. $\\sqrt{a^2 + x^2}$: $x = a\\tan\\theta$ geeft $a\\sec\\theta$. $\\sqrt{x^2 - a^2}$: $x = a\\sec\\theta$ geeft $a\\tan\\theta$."
+  - front: "Een goniometrische substitutie ongedaan maken"
+    back: "Teken een rechthoekige driehoek met hoek θ waarvan de zijden de substitutie waar maken (voor $x = \\tan\\theta$: overstaande zijde $x$, aanliggende zijde 1, schuine zijde $\\sqrt{1 + x^2}$) en lees de andere goniometrische functies af."
+  - front: "Kwadraatafsplitsen"
+    back: "$x^2 + bx + c = \\left(x + \\frac{b}{2}\\right)^2 + c - \\frac{b^2}{4}$; substitueer dan $u = x + \\frac{b}{2}$."
+  - front: "$\\int \\sec x\\,dx$"
+    back: "$\\ln|\\sec x + \\tan x| + c$: met $u = \\sec x + \\tan x$ is $u' = u\\sec x$, dus $\\sec x = u'/u$, een logaritmische afgeleide."
+leadsTo:
+  - "Breuksplitsing: elk quotiënt van polynomen integreren."
+  - "De leeftijd van een vlak heelal met materie en vacuümenergie is een integraal van deze soort; een substitutie met de tangens geeft een inverse sinus hyperbolicus."
+---
+
+Het tweede van twee colleges van de vervangende docent, en volgens hem misschien het meest technische deel van de cursus (transcript, pagina 1). Het maakt de goniometrische integralen af met secansen (secants) en tangensen (tangents), en gebruikt daarna goniometrische identiteiten (trigonometric identities) om wortels uit kwadratische uitdrukkingen (quadratics) te integreren.
+
+## Secansen en tangensen
+
+De secans is $1/\cos x$, de cosecans (cosecant) $1/\sin x$, de tangens $\sin x/\cos x$ en de cotangens (cotangent) $\cos x/\sin x$ (transcript, pagina 1): "co" ervoor zetten verwisselt sinus (sine) en cosinus (cosine). Als je $\cos^2 x + \sin^2 x = 1$ deelt door $\cos^2 x$, krijg je de identiteit waar dit college om draait, $\sec^2 x = 1 + \tan^2 x$ (pagina 1). De quotiëntregel (quotient rule) geeft de afgeleiden (pagina's 1–2):
+
+<Formula label="Afgeleiden van tangens en secans" tex="\frac{d}{dx}\tan x = \frac{\cos^2 x + \sin^2 x}{\cos^2 x} = \sec^2 x, \qquad \frac{d}{dx}\sec x = \frac{\sin x}{\cos^2 x} = \sec x\tan x" cite="reading2" at="pp. 1–2" />
+
+dus $\int\sec^2 x\,dx = \tan x + c$ en $\int\sec x\tan x\,dx = \sec x + c$ (pagina 2). Met $u = \cos x$ is $\int\tan x\,dx = -\ln|\cos x| + c$ (pagina 2), zoals in het [vorige college](/courses/18-01/trig-integrals).
+
+Voor de secans gebruikt het college een andere truc dan de aantekeningen bij het vorige college. Tel de twee afgeleiden op: $(\sec x + \tan x)' = \sec^2 x + \sec x\tan x = \sec x\,(\sec x + \tan x)$. Noem $u = \sec x + \tan x$; dan is $u' = u\sec x$, dus $\sec x = u'/u$, de **logaritmische afgeleide** (logarithmic derivative) van $u$ (pagina 3):
+
+<Formula label="Integraal van de secans" tex="\sec x = \frac{u'}{u} = \frac{d}{dx}\ln u \quad\Rightarrow\quad \int \sec x\,dx = \ln|\sec x + \tan x| + c" cite="reading2" at="p. 3" />
+
+(Het college en de aantekeningen schrijven $\ln(\sec x + \tan x)$; de absolute waarde is nodig waar $\sec x + \tan x < 0$.) Hiermee kun je de meeste goniometrische polynomen (trigonometric polynomials) integreren (pagina 3). Vervang bijvoorbeeld twee van de vier secansen door $1 + \tan^2 x$ en substitueer $u = \tan x$, $du = \sec^2 x\,dx$ (pagina's 3–4):
+
+<Formula label="Vierde macht van de secans" tex="\int \sec^4 x\,dx = \int (1 + \tan^2 x)\sec^2 x\,dx = \int (1 + u^2)\,du = \tan x + \frac{\tan^3 x}{3} + c" cite="reading2" at="p. 4" />
+
+## Een goniometrische substitutie
+
+Nu een integraal die er moeilijk uitziet, $\int\frac{dx}{x^2\sqrt{1 + x^2}}$ (transcript, pagina 4). De wortel is het lelijke deel. De identiteit $1 + \tan^2\theta = \sec^2\theta$ schrijft $1 + x^2$ als een kwadraat wanneer $x = \tan\theta$: dan is $\sqrt{1 + x^2} = \sec\theta$ en $dx = \sec^2\theta\,d\theta$ (pagina 4). Dit is een **inverse substitutie**: in plaats van een stuk van de integrand $u$ te noemen, schrijven we $x$ zelf als functie van een nieuwe variabele. Substitueren, wegstrepen en alles in sinussen en cosinussen schrijven geeft (pagina's 4–5):
+
+<Formula label="Na de substitutie $x = \tan\theta$" tex="\int \frac{\sec^2\theta\,d\theta}{\tan^2\theta\,\sec\theta} = \int \frac{\sec\theta}{\tan^2\theta}\,d\theta = \int \frac{\cos\theta}{\sin^2\theta}\,d\theta" cite="reading2" at="p. 5" />
+
+Herschrijven in sinussen en cosinussen is de systematische stap als niet duidelijk is hoe een mengsel van goniometrische functies zich laat vereenvoudigen (pagina 5). Nu geeft $u = \sin\theta$, $du = \cos\theta\,d\theta$ de integraal $\int u^{-2}\,du = -1/u + c = -\frac{1}{\sin\theta} + c$, min de cosecans (pagina's 5–6). Kies $u = \sin\theta$ en niet $\cos\theta$, omdat dan $du$ in de teller (numerator) staat (pagina 5).
+
+## De substitutie ongedaan maken met een driehoek
+
+Het antwoord staat in termen van $\theta$, maar $x = \tan\theta$. Teken een rechthoekige driehoek (right triangle) met hoek $\theta$ en kies de zijden zo dat dat klopt: overstaande zijde (opposite side) $x$, aanliggende zijde (adjacent side) 1, dus de schuine zijde (hypotenuse) is $\sqrt{1 + x^2}$ (transcript, pagina 6). Dan is $1/\sin\theta$, de cosecans, de schuine zijde gedeeld door de overstaande zijde (pagina's 6–7):
+
+<Formula label="Resultaat" tex="\int \frac{dx}{x^2\sqrt{1 + x^2}} = -\frac{1}{\sin\theta} + c = -\frac{\sqrt{1 + x^2}}{x} + c" cite="reading2" at="p. 7" />
+
+Min de cosecans van $\tan^{-1}x$ schrijven zou ook juist zijn, maar de driehoek geeft een veel bruikbaarder antwoord (pagina's 7–8). (Op pagina 7 zegt het transcript "cosinus" en "arctangens van theta" waar min de cosecans van $\tan^{-1}x$ bedoeld is.) Met dezelfde truc bereken je elke goniometrische functie van een inverse goniometrische functie. Zoek de tangens van de hoek waarvan de cosecans $x$ is, oftewel de tangens van de arccosecans (arccosecant). Neem $\theta$ met $1/\sin\theta = x$, dus de schuine zijde gedeeld door de overstaande zijde is $x$; kies overstaande zijde 1 en schuine zijde $x$, dan is de aanliggende zijde $\sqrt{x^2 - 1}$ en $\tan\theta = 1/\sqrt{x^2 - 1}$ (pagina 8).
+
+## De drie substituties
+
+Elke identiteit werkt één soort wortel weg (transcript, pagina's 8–9; aantekeningen, pagina 3):
+
+<Formula label="Goniometrische substituties" tex="\sqrt{a^2 - x^2}:\; x = a\sin\theta \;\Rightarrow\; a\cos\theta; \qquad \sqrt{a^2 + x^2}:\; x = a\tan\theta \;\Rightarrow\; a\sec\theta; \qquad \sqrt{x^2 - a^2}:\; x = a\sec\theta \;\Rightarrow\; a\tan\theta" cite="reading2" at="pp. 8–9" />
+
+Voor de eerste werkt $x = a\cos\theta$ even goed, en dat geeft $a\sin\theta$ (pagina 8). Zo vond het vorige college de oppervlakte van een stuk van een schijf, en de aantekeningen maken die berekening af met de driehoekstruc: $\int_0^x\sqrt{a^2 - t^2}\,dt = \frac{a^2}{2}\sin^{-1}\frac{x}{a} + \frac{x}{2}\sqrt{a^2 - x^2}$, een cirkelsector plus een driehoek (aantekeningen, pagina's 1–3). De aantekeningen merken op dat de weg naar een antwoord dat zo ingewikkeld is, niet eenvoudig kan zijn (pagina 2).
+
+## Kwadraatafsplitsen
+
+Niet elke wortel uit een kwadratische uitdrukking heeft een van deze vormen: er kan een middelste term (middle term) zijn (transcript, pagina 9). **Splits het kwadraat af** (complete the square): schrijf de kwadratische uitdrukking als een kwadraat plus of min een constante. Voor $x^2 + 4x$ dwingt de middelste term $2ax$ tot $a = 2$, en $(x + 2)^2 = x^2 + 4x + 4$, dus (pagina's 9–10; aantekeningen, pagina 3):
+
+<Formula label="Kwadraatafsplitsen" tex="x^2 + 4x = (x + 2)^2 - 4" cite="reading2" at="pp. 9–10" />
+
+Substitueer $u = x + 2$, $du = dx$, en je krijgt $\int\frac{du}{\sqrt{u^2 - 4}}$, de derde vorm met $a = 2$. Dus $u = 2\sec\theta$, $du = 2\sec\theta\tan\theta\,d\theta$ en $\sqrt{u^2 - 4} = 2\tan\theta$; alles valt tegen elkaar weg behalve $\int\sec\theta\,d\theta$ (pagina's 10–11). Dan is $\sec\theta = u/2$ en $\tan\theta = \sqrt{u^2 - 4}/2$ (pagina 11), en de constante $-\ln 2$ kan in de integratieconstante worden opgenomen (aantekeningen, pagina 4):
+
+<Formula label="Resultaat na kwadraatafsplitsen" tex="\int \frac{dx}{\sqrt{x^2 + 4x}} = \ln\left(\frac{x + 2}{2} + \frac{\sqrt{x^2 + 4x}}{2}\right) + c = \ln\left(x + 2 + \sqrt{x^2 + 4x}\right) + \tilde c" cite="reading1" at="p. 4" />
+
+(Voor $x > 0$; voor $x < -4$ heeft de logaritme een absolute waarde nodig.) De aantekeningen eindigen met een vooruitblik (aantekeningen, pagina's 4–5): hierna komt het integreren van elk quotiënt van polynomen, met breuksplitsing (partial fractions).
+
+<WorkedExample title="Drie wortels">
+<Problem>
+Bereken (a) $\int\frac{dx}{x^2\sqrt{4 + x^2}}$, (b) $\int_0^1\frac{dx}{\sqrt{1 + x^2}}$, (c) $\int\frac{dx}{\sqrt{x^2 - 6x + 5}}$ voor $x > 5$.
+</Problem>
+<Step title="(a) $x = 2\tan\theta$">
+$dx = 2\sec^2\theta\,d\theta$ en $\sqrt{4 + x^2} = 2\sec\theta$, dus de integraal is $\int\frac{2\sec^2\theta\,d\theta}{4\tan^2\theta\cdot 2\sec\theta} = \frac{1}{4}\int\frac{\cos\theta}{\sin^2\theta}\,d\theta = -\frac{1}{4\sin\theta} + c$. De driehoek heeft overstaande zijde $x$, aanliggende zijde 2 en schuine zijde $\sqrt{4 + x^2}$, dus het antwoord is $-\frac{\sqrt{4 + x^2}}{4x} + c$.
+</Step>
+<Step title="(b) $x = \tan\theta$">
+De integrand wordt $\sec\theta\,d\theta$, en $x$ van 0 tot 1 betekent $\theta$ van 0 tot $\pi/4$: $\ln(\sec\theta + \tan\theta)$ is in $\pi/4$ gelijk aan $\ln(\sqrt 2 + 1) \approx 0.881$, en in 0 is het $\ln 1 = 0$. De integraal is dus ongeveer 0,881.
+</Step>
+<Step title="(c) Splits het kwadraat af">
+$x^2 - 6x + 5 = (x - 3)^2 - 4$. Met $u = x - 3 = 2\sec\theta$ is dit de integraal die we net berekend hebben: $\ln\left(x - 3 + \sqrt{x^2 - 6x + 5}\right) + c$. Controleer door te differentiëren: de afgeleide van wat binnen de logaritme staat, is $1 + \frac{x - 3}{\sqrt{x^2 - 6x + 5}}$, en als je die deelt door de uitdrukking binnen de logaritme, krijg je $\frac{1}{\sqrt{x^2 - 6x + 5}}$.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="De leeftijd van een vlak heelal">
+Voor een vlak heelal (flat universe) met materie en vacuümenergie (vacuum energy) is de tijd die het nodig had om te groeien tot schaalfactor (scale factor) $x$ gelijk aan $\frac{1}{H_0}\int_0^x\frac{x'^{1/2}\,dx'}{\sqrt{\Omega_{m,0} + \Omega_{\text{vac},0}\,x'^3}}$. De substitutie $u = x'^{3/2}$ maakt daarvan $\frac{2}{3H_0}\int\frac{du}{\sqrt{\Omega_{m,0} + \Omega_{\text{vac},0}u^2}}$: een constante plus een kwadraat onder de wortel, de vorm voor de tangens, met $u = \sqrt{\Omega_{m,0}/\Omega_{\text{vac},0}}\,\tan\theta$. De integraal van de secans geeft dan $\frac{2}{3H_0\sqrt{\Omega_{\text{vac},0}}}\ln\left(w + \sqrt{1 + w^2}\right)$ met $w = \sqrt{\Omega_{\text{vac},0}/\Omega_{m,0}}\;x^{3/2}$: een inverse sinus hyperbolicus (inverse hyperbolic sine). Vandaag, bij $x = 1$, is die gelijk aan de inverse tangens hyperbolicus in de formule van college 19 voor de leeftijd van het heelal.
+</Callout>
+
+## Samenvatting
+
+- $\sec^2 x = 1 + \tan^2 x$; $(\tan x)' = \sec^2 x$, $(\sec x)' = \sec x\tan x$; $\int\sec x\,dx = \ln|\sec x + \tan x| + c$.
+- Goniometrische substituties: $\sqrt{a^2 - x^2}$ met $x = a\sin\theta$, $\sqrt{a^2 + x^2}$ met $x = a\tan\theta$, $\sqrt{x^2 - a^2}$ met $x = a\sec\theta$.
+- Maak de substitutie ongedaan met een rechthoekige driehoek waarvan de zijden haar waar maken.
+- Een kwadratische uitdrukking met een middelste term: splits het kwadraat af, verschuif de variabele en substitueer dan.

@@ -1,0 +1,135 @@
+---
+translatedFrom: "18fb31b681ec"
+status: reviewed
+title: Goniometrische integralen en substitutie
+summary: "Integralen van sinⁿx cosᵐx: als één exponent oneven is, haal je één factor apart, schrijf je de rest om naar de andere functie met sin²x + cos²x = 1 en substitueer je u = cos x of u = sin x. Als beide even zijn, verlaag je de machten met de halvehoekformules cos²x = (1 + cos 2x)/2 en sin²x = (1 − cos 2x)/2. De aantekeningen behandelen secansen en tangensen op dezelfde manier. Daarna integreert een goniometrische substitutie, y = a sin θ, de wortel √(a² − y²) en splitst ze de oppervlakte van een stuk van een schijf in een cirkelsector en een driehoek."
+quiz:
+  - question: "$\\int \\sin^4 x\\,\\cos x\\,dx = $"
+    choices: ["$\\frac{\\sin^5 x}{5} + c$", "$\\frac{\\cos^5 x}{5} + c$", "$-\\frac{\\sin^5 x}{5} + c$", "$\\frac{\\sin^4 x \\cos^2 x}{8} + c$"]
+    explanation: "Substitueer $u = \\sin x$, $du = \\cos x\\,dx$: $\\int u^4\\,du = u^5/5 + c$."
+  - question: "Welke eerste stap past bij $\\int \\sin^2 x\\,\\cos^4 x\\,dx$?"
+    choices: ["Substitueer $u = \\sin x$", "Substitueer $u = \\cos x$", "Verlaag de even machten met de halvehoekformules", "Substitueer $x = a\\sin\\theta$"]
+    explanation: "Beide exponenten zijn even, dus er is geen losse factor die als $du$ kan dienen: verlaag de machten met $\\cos^2 x = (1 + \\cos 2x)/2$ en $\\sin^2 x = (1 - \\cos 2x)/2$."
+  - question: "$\\int_0^{\\pi/2} \\sin^3 x\\,dx = $"
+    choices: ["$\\frac{1}{3}$", "$\\frac{2}{3}$", "$1$", "$\\frac{\\pi}{4}$"]
+    explanation: "Een primitieve is $-\\cos x + \\cos^3 x/3$. In $\\pi/2$ is die 0; in 0 is die $-1 + 1/3 = -2/3$. De integraal is $0 - (-2/3) = 2/3$."
+  - question: "Om $\\sqrt{9 - y^2}$ te integreren, substitueer je…"
+    choices: ["$y = 3\\sin\\theta$", "$y = 9\\sin\\theta$", "$y = \\sin 3\\theta$", "$u = 9 - y^2$"]
+    explanation: "Met $y = 3\\sin\\theta$ is $9 - y^2 = 9\\cos^2\\theta$, dus de wortel wordt $3\\cos\\theta$, en $dy = 3\\cos\\theta\\,d\\theta$."
+flashcards:
+  - front: "Halvehoekformules"
+    back: "$\\cos^2 x = \\dfrac{1 + \\cos 2x}{2}$, $\\;\\sin^2 x = \\dfrac{1 - \\cos 2x}{2}$: ze ruilen een kwadraat in voor een dubbele hoek."
+  - front: "$\\int \\sin^n x\\,\\cos^m x\\,dx$ met een oneven exponent"
+    back: "Houd één factor van de oneven macht apart als deel van $du$, schrijf de rest om naar de andere functie met $\\sin^2 x + \\cos^2 x = 1$, substitueer $u = \\cos x$ (oneven macht van de sinus) of $u = \\sin x$ (oneven macht van de cosinus)."
+  - front: "$\\int \\cos^2 x\\,dx$"
+    back: "$\\dfrac{x}{2} + \\dfrac{\\sin 2x}{4} + c$"
+  - front: "$\\int \\sqrt{a^2 - y^2}\\,dy$"
+    back: "Substitueer $y = a\\sin\\theta$: $\\dfrac{a^2}{2}\\arcsin\\dfrac{y}{a} + \\dfrac{y\\sqrt{a^2 - y^2}}{2} + c$."
+leadsTo:
+  - "Inverse substitutie en kwadraatafsplitsen: meer integralen met wortels."
+  - "Kwadraatafsplitsen en een goniometrische substitutie lossen de vergelijking van een gesloten heelal op: een cycloïde."
+---
+
+Dit college, gegeven door een vervangende docent, verzamelt technieken voor integralen met goniometrische functies (trigonometric functions): machten van sinussen (sines) en cosinussen (cosines), daarna secansen (secants) en tangensen (tangents) in de aantekeningen, en daarna een substitutie (substitution) die goniometrie gebruikt om een wortel te integreren (transcript, pagina 1). De aantekeningen erbij zijn genummerd als college 26; in hun rooster is college 27 het derde tentamen (aantekeningen, pagina 5).
+
+## Goniometrische identiteiten
+
+Alles berust op de eenheidscirkel (unit circle): het punt bij hoek $\theta$ is $(\cos\theta, \sin\theta)$, dus $\sin^2\theta + \cos^2\theta = 1$, waarbij $\sin^2\theta$ staat voor $(\sin\theta)^2$ (transcript, pagina 1). De verdubbelingsformules (double-angle formulas) zijn $\cos 2\theta = \cos^2\theta - \sin^2\theta$ en $\sin 2\theta = 2\sin\theta\cos\theta$ (pagina 1). Vervang in de eerste $\sin^2\theta$ door $1 - \cos^2\theta$; dat geeft $\cos 2\theta = 2\cos^2\theta - 1$, en los dan op naar het kwadraat (pagina's 1–2; aantekeningen, pagina 2):
+
+<Formula label="Halvehoekformules" tex="\cos^2\theta = \frac{1 + \cos 2\theta}{2}, \qquad \sin^2\theta = \frac{1 - \cos 2\theta}{2}" cite="reading2" at="pp. 1–2" />
+
+Bij het integreren zijn de halvehoekformules (half-angle formulas) een manier om **kwadraten weg te werken**, ten koste van een verdubbelde hoek (pagina 2). De basisintegralen zijn $\int\cos x\,dx = \sin x + c$ en $\int\sin x\,dx = -\cos x + c$ (pagina 2; aantekeningen, pagina 1).
+
+## Machten van sinus en cosinus: een oneven exponent
+
+De familie is $\int\sin^n x\,\cos^m x\,dx$ met $n$ en $m$ gehele getallen, $0, 1, 2, \ldots$; zulke integralen komen onder andere voor in reeksen van Fourier (Fourier series), zie transcript, pagina 2. Het **makkelijke geval** is als minstens één exponent oneven is (pagina 2; aantekeningen, methode A, pagina 1). Met $m = 1$ is de factor $\cos x\,dx$ precies $d(\sin x)$, dus substitueer $u = \sin x$, $du = \cos x\,dx$ (pagina's 2–3):
+
+<Formula label="Eén factor cosinus" tex="\int \sin^n x\,\cos x\,dx = \int u^n\,du = \frac{u^{n+1}}{n + 1} + c = \frac{\sin^{n+1}x}{n + 1} + c" cite="reading2" at="p. 3" />
+
+Substitueer daarna terug: jij hebt $u$ ingevoerd, maar de vraag was gesteld in termen van $x$ (pagina 3). Als de oneven macht hoger is, houd je één factor apart en schrijf je de overgebleven **even** macht om naar de andere functie met $\sin^2 x = 1 - \cos^2 x$ (pagina 3):
+
+<Formula label="Een oneven macht van de sinus" tex="\int \sin^3 x\,\cos^2 x\,dx = \int (1 - \cos^2 x)\cos^2 x\,\sin x\,dx = -\int (u^2 - u^4)\,du = -\frac{\cos^3 x}{3} + \frac{\cos^5 x}{5} + c" cite="reading2" at="pp. 3–4" />
+
+met $u = \cos x$, $du = -\sin x\,dx$; let op het minteken (pagina 4; aantekeningen, voorbeeld 1, pagina 1). Het antwoord differentiëren is een eenvoudige controle (pagina 4). Zonder cosinus is $\int\sin^3 x\,dx = \int(1 - \cos^2 x)\sin x\,dx = -\cos x + \frac{\cos^3 x}{3} + c$ (pagina 4). (Het transcript laat in dit laatste antwoord het minteken voor $\cos x$ weg, pagina 4; differentiëren bevestigt $-\cos x$.) De aantekeningen berekenen $\int\cos^3 x\,dx = \sin x - \frac{\sin^3 x}{3} + c$ op dezelfde manier, met $u = \sin x$ (aantekeningen, voorbeeld 2, pagina 1).
+
+## Machten van sinus en cosinus: alle even
+
+Het **moeilijkere geval** is als elke exponent even is: er is geen losse factor die als $du$ kan dienen, en $\cos^2 x = 1 - \sin^2 x$ schrijven ruilt alleen de ene even macht in voor de andere (transcript, pagina 5). Gebruik in plaats daarvan de halvehoekformules (pagina 5; aantekeningen, methode B, pagina 2):
+
+<Formula label="Cosinus in het kwadraat" tex="\int \cos^2 x\,dx = \int \frac{1 + \cos 2x}{2}\,dx = \frac{x}{2} + \frac{\sin 2x}{4} + c" cite="reading2" at="p. 5" />
+
+De $\frac{1}{4}$ komt van de kettingregel (chain rule): als je $\sin 2x$ differentieert, komt er een 2 naar voren (pagina 5). Merk op dat er een niet-goniometrische term verschijnt, $x/2$ (pagina 5). Op dezelfde manier is $\int\sin^2 x\,dx = \frac{x}{2} - \frac{\sin 2x}{4} + c$ (aantekeningen, pagina 2).
+
+Doe voor $\sin^2 x\cos^2 x$ eerst apart de goniometrie (pagina's 5–6). Eerst beide halvehoekformules, dan $(a - b)(a + b) = a^2 - b^2$, en dan nog een keer de halvehoekformule:
+
+<Formula label="Sinus in het kwadraat maal cosinus in het kwadraat" tex="\sin^2 x\cos^2 x = \frac{1 - \cos^2 2x}{4} = \frac{1}{8} - \frac{\cos 4x}{8}, \qquad \int \sin^2 x\cos^2 x\,dx = \frac{x}{8} - \frac{\sin 4x}{32} + c" cite="reading2" at="p. 6" />
+
+Een kortere weg: $\sin x\cos x = \frac{1}{2}\sin 2x$, dus $\sin^2 x\cos^2 x = \frac{1}{4}\sin^2 2x$, en één stap met de halvehoekformule geeft dezelfde uitdrukking (pagina's 6–7; aantekeningen, voorbeeld 3, pagina 2). Door deze twee werkwijzen af te wisselen, kun je elke $\sin^n x\,\cos^m x$ aan (transcript, pagina 6; aantekeningen, pagina 2).
+
+<Plot variable="x" domain={[0, 3.1416]} range={[0, 0.3]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "sin(x)^2 * cos(x)^2", label: "sin²x cos²x" },
+    { expr: "1/8", label: "gemiddelde 1/8", dash: true }
+  ]}
+  caption="De kromme $y = \sin^2 x\cos^2 x$ van 0 tot $\pi$, berekend uit de formule, met haar gemiddelde waarde (average value) 1/8 als gestreepte lijn. Ze is gelijk aan $1/8 - \cos(4x)/8$, en het cosinusdeel is gemiddeld nul over een geheel aantal perioden, dus de oppervlakte van 0 tot $\pi$ is $\pi/8$." />
+
+## Secansen en tangensen
+
+De aantekeningen beginnen een tweede familie, $\int\sec^n x\,\tan^m x\,dx$, met de identiteit $\sec^2 x = 1 + \tan^2 x$ en de afgeleiden $\frac{d}{dx}\tan x = \sec^2 x$ en $\frac{d}{dx}\sec x = \sec x\tan x$ (aantekeningen, pagina 2). Dezelfde ideeën werken:
+
+- $\int\tan x\,dx = \int\frac{\sin x}{\cos x}\,dx = -\ln|\cos x| + c$, met $u = \cos x$ (aantekeningen, pagina 3).
+- Een **even macht van de secans**: $\int\sec^4 x\,dx = \int(1 + \tan^2 x)\sec^2 x\,dx = \tan x + \frac{\tan^3 x}{3} + c$, met $u = \tan x$ (pagina 3).
+- Een **oneven macht van de tangens**: $\int\tan^3 x\,\sec x\,dx = \int(\sec^2 x - 1)\sec x\tan x\,dx = \frac{\sec^3 x}{3} - \sec x + c$, met $u = \sec x$ (pagina 3).
+
+En één integraal die je vindt door "het antwoord van tevoren te kennen" (aantekeningen, pagina's 3–4): vermenigvuldig en deel door $\sec x + \tan x$, en de teller (numerator) wordt de afgeleide van de noemer (denominator):
+
+<Formula label="Integraal van de secans" tex="\int \sec x\,dx = \int \frac{\sec^2 x + \sec x\tan x}{\sec x + \tan x}\,dx = \ln|\sec x + \tan x| + c" cite="reading1" at="pp. 3–4" />
+
+(De aantekeningen schrijven deze logaritmen zonder de absolutewaardestrepen, die nodig zijn waar de uitdrukking ertussen negatief is.) Oneven machten van de secans met even machten van de tangens blijven voor later (pagina 4).
+
+## Goniometrische substitutie
+
+Nu een probleem waarin geen goniometrie zit. Een schijf (disk) met straal $a$ heeft haar middelpunt in de oorsprong; snijd het stuk in het eerste kwadrant (quadrant) onder de hoogte $y = b$ eruit. Wat is de oppervlakte ervan (transcript, pagina 7)? Verticale stroken (strips) zijn onhandig, omdat de bovenrand eerst vlak en daarna gebogen is. Horizontale stroken met breedte $dy$ en lengte $x = \sqrt{a^2 - y^2}$ werken voor het hele stuk met één formule (pagina 7):
+
+<Formula label="Oppervlakte van het stuk" tex="A = \int_0^b \sqrt{a^2 - y^2}\,dy" cite="reading2" at="p. 7" />
+
+De wortel komt van de cirkel, dus gebruik de cirkel: stel $y = a\sin\theta$ (pagina's 7–8), zoals in poolcoördinaten (polar coordinates). Dan is $\sqrt{a^2 - y^2} = \sqrt{a^2 - a^2\sin^2\theta} = a\cos\theta$ en $dy = a\cos\theta\,d\theta$, dus de wortel verdwijnt en er blijft alleen goniometrie over (pagina 8; aantekeningen, pagina 5):
+
+<Formula label="De substitutie $y = a\sin\theta$" tex="\int \sqrt{a^2 - y^2}\,dy = a^2\int \cos^2\theta\,d\theta = a^2\left(\frac{\theta}{2} + \frac{\sin 2\theta}{4}\right) + c" cite="reading2" at="p. 8" />
+
+met de integraal van cosinus in het kwadraat van hierboven. Om terug te gaan naar $y$ schrijf je $\sin 2\theta = 2\sin\theta\cos\theta$, $\theta = \arcsin(y/a)$, $a\sin\theta = y$ en $a\cos\theta = \sqrt{a^2 - y^2}$ (pagina's 8–9):
+
+<Formula label="Integraal van de wortel" tex="\int \sqrt{a^2 - y^2}\,dy = \frac{a^2}{2}\arcsin\frac{y}{a} + \frac{y\sqrt{a^2 - y^2}}{2} + c" cite="reading2" at="p. 9" />
+
+Denk aan $\sin^2 + \cos^2 = 1$ zodra je een constante min een kwadraat onder een wortel ziet; de substitutie $y = a\cos\theta$ werkt net zo goed (pagina 9). In $y = 0$ vallen beide termen weg, dus met $\theta_0 = \arcsin(b/a)$, de poolhoek van het hoekpunt op de cirkel (pagina's 9–10):
+
+<Formula label="De oppervlakte, meetkundig gelezen" tex="A = \frac{a^2\theta_0}{2} + \frac{b\sqrt{a^2 - b^2}}{2}" cite="reading2" at="pp. 9–10" />
+
+De eerste term is de oppervlakte van een **cirkelsector** met hoek $\theta_0$, de tweede de oppervlakte van een rechthoekige **driehoek** (right triangle) met rechthoekszijden (legs) $b$ en $\sqrt{a^2 - b^2}$: gewone meetkunde geeft hetzelfde antwoord als de analyse (calculus); zie pagina 10.
+
+<WorkedExample title="Drie integralen">
+<Problem>
+Bereken (a) $\int_0^{\pi/2}\sin^3 x\,dx$, (b) $\int_0^\pi\sin^2 x\cos^2 x\,dx$, (c) de oppervlakte van het stuk van een schijf met straal 2 onder de hoogte 1, in het eerste kwadrant.
+</Problem>
+<Step title="(a) Een oneven macht">
+$\int\sin^3 x\,dx = -\cos x + \frac{\cos^3 x}{3} + c$. In $\pi/2$ is dit 0; in 0 is het $-1 + \frac{1}{3} = -\frac{2}{3}$. De integraal is dus $\frac{2}{3} \approx 0.667$.
+</Step>
+<Step title="(b) Even machten">
+$\Big[\frac{x}{8} - \frac{\sin 4x}{32}\Big]_0^\pi = \frac{\pi}{8} \approx 0.393$, omdat $\sin 4\pi = 0$.
+</Step>
+<Step title="(c) De goniometrische substitutie">
+Met $a = 2$, $b = 1$: $\theta_0 = \arcsin\frac{1}{2} = \frac{\pi}{6}$, dus $A = \frac{4}{2}\cdot\frac{\pi}{6} + \frac{1 \cdot \sqrt 3}{2} = \frac{\pi}{3} + \frac{\sqrt 3}{2} \approx 1.047 + 0.866 = 1.913$. Het stuk is iets kleiner dan de rechthoek met breedte 2 en hoogte 1: dat moet ook, want de lengte $x = \sqrt{4 - y^2}$ van elke horizontale strook is hoogstens 2.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Een gesloten heelal">
+Voor een gesloten heelal (closed universe) gevuld met materie leidt de vergelijking van Friedmann tot een integraal van de vorm $\int \tilde a\,d\tilde a/\sqrt{2\alpha\tilde a - \tilde a^2}$. Kwadraatafsplitsen (completing the square) maakt van de wortel $\sqrt{\alpha^2 - x^2}$, en de substitutie van dit college, met een cosinus in plaats van een sinus, werkt die weg. Het resultaat is de oplossing in parametervorm (parametric solution) $ct = \alpha(\theta - \sin\theta)$, $a/\sqrt k = \alpha(1 - \cos\theta)$: het heelal groeit en stort weer ineen langs een cycloïde.
+</Callout>
+
+## Samenvatting
+
+- Halvehoekformules: $\cos^2\theta = \frac{1 + \cos 2\theta}{2}$, $\sin^2\theta = \frac{1 - \cos 2\theta}{2}$.
+- $\int\sin^n x\cos^m x\,dx$ met een oneven exponent: houd één factor apart voor $du$, schrijf de rest om met $\sin^2 x + \cos^2 x = 1$, substitueer.
+- Alle exponenten even: verlaag de machten met de halvehoekformules, zo nodig herhaaldelijk.
+- Secansen en tangensen: $\sec^2 x = 1 + \tan^2 x$; $\int\tan x\,dx = -\ln|\cos x| + c$, $\int\sec x\,dx = \ln|\sec x + \tan x| + c$.
+- $\sqrt{a^2 - y^2}$: substitueer $y = a\sin\theta$; de oppervlakte van een stuk van een schijf splitst in een cirkelsector en een driehoek.
