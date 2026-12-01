@@ -1,0 +1,1159 @@
+---
+translatedFrom: "18691ad94b66"
+status: reviewed
+title: "Opgavenset 3: raaklijnen, meetfouten en de methode van Newton"
+summary: Vier opgaven en één facultatieve opgave over het gebruik van afgeleiden. Je laat zien dat een kromme van elk van haar raaklijnen een stuk met lengte 1 afsnijdt, bepaalt hoe een fout in een gemeten afstand of hoek doorwerkt in een plaats, vindt de derdemachtswortel van 9 met de methode van Newton, en bouwt de kromme opnieuw op uit een schuivende ladder.
+---
+
+Deze set oefent twee lessen: [gekoppelde veranderingssnelheden (related rates)](/courses/18-01/related-rates) en [de methode van Newton (Newton's method)](/courses/18-01/newtons-method). Ze steunt ook op twee eerdere: [impliciet differentiëren (implicit differentiation)](/courses/18-01/implicit-differentiation) en [lineaire en kwadratische benaderingen (linear and quadratic approximations)](/courses/18-01/linear-and-quadratic-approximations). Voor [maximum- en minimumproblemen](/courses/18-01/max-min-problems) (college 11) somt ze aan het eind de eigen uitgewerkte oefeningen van MIT op. Ze volgt Problem Set 3 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel II bevat de eigen, langere opgaven van MIT, waarvoor MIT geen uitwerkingen publiceert. Vier daarvan staan hieronder uitgeschreven, met hints en uitwerkingen van onszelf, en ze tellen mee voor de score (22 punten). Een vijfde, de bonusopgave (extra-credit problem) van MIT, is ook hier facultatief. Deel I is een lijst korte oefeningen uit de reader van het vak, die MIT zelf heeft uitgewerkt. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+Twee opgaven van deel II van MIT zijn weggelaten, dus de opgavennummers hieronder beginnen bij 2. Opgave 0 van MIT vraagt studenten de mensen te noemen met wie ze hebben samengewerkt, en dat is administratie van het vak. Opgave 1 (twee maximum- en minimumproblemen, 6 punten) komt uit het leerboek van Simmons dat bij het vak hoort. Dat boek heeft geen open licentie en wordt op deze site niet gebruikt. Met die twee erbij is deel II van MIT 31 punten waard, plus 8 voor de bonusopgave. MIT gaf in deze set geen oefeningen op bij college 14, over de middelwaardestelling (mean value theorem); die komen met Problem Set 4.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `x1*x2/(y1 - y2)` of `1/cos(alpha)`, en accepteert elke juiste schrijfwijze van het antwoord die de letters gebruikt die de vraag noemt. Een getalvak zegt hoe dicht je erbij moet zitten: typ het getal in de eenheid die de vraag noemt, en houd tijdens het rekenen alle cijfers aan die je rekenmachine laat zien. Tenzij een vak om meer cijfers vraagt, geef je in het vak 3 significante cijfers (significant figures); een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. De punten per opgave en hun verdeling over de onderdelen zijn die van MIT. Alleen de verdeling van Opgave 2 in twee onderdelen is van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je iets moet laten zien of uitleggen, hebben geen antwoordvak, of alleen een vak voor één stap: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 2
+
+<Exercise id="p2" title="Een kromme die van elke raaklijn een stuk met lengte 1 afsnijdt" points={2} mit="Part II, Problem 2">
+
+De set van MIT noemt de volgende kromme een hypocycloïde (hypocycloid):
+
+<Formula label="De kromme van Opgave 2" tex="x^{2/3} + y^{2/3} = 1" cite="mit" at="Part II, Problem 2, p. 1" />
+
+Kijk alleen naar het eerste kwadrant (quadrant), waar $x > 0$ en $y > 0$. Daar loopt de kromme van $(0, 1)$ omlaag naar $(1, 0)$. Teken de raaklijn (tangent line) in een willekeurig punt van die boog. De twee assen snijden een stuk uit de lijn. Laat zien dat dit stuk lengte 1 heeft, welk punt je ook kiest.
+
+<Plot
+  variable="s"
+  domain={[0, 1.1]}
+  range={[0, 1.1]}
+  xLabel="x"
+  yLabel="y"
+  curves={[
+    { x: "cos(s)^3", y: "sin(s)^3", range: [0, 1.5708], label: "de kromme" },
+    { x: "cos(u)*s", y: "sin(u)*(1 - s)", range: [0, 1], dash: true }
+  ]}
+  params={{ u: { value: 0.6, min: 0.15, max: 1.42, step: 0.01, label: "\\text{verschuif de raaklijn}" } }}
+  caption="De kromme in het eerste kwadrant (doorgetrokken) en het stuk dat de assen uit een van haar raaklijnen snijden (gestreept), allebei berekend uit formules. De schuifregelaar verplaatst het punt waar de lijn de kromme raakt."
+/>
+
+<Part label="a" points={1}>
+
+De set van MIT zegt dat je impliciet moet differentiëren. Bepaal de helling (slope) $dy/dx$ van de kromme in een punt $(x, y)$ van de boog, geschreven met $x$ en $y$.
+
+Typ het antwoord met beide letters, zoals impliciet differentiëren het geeft. (Het vak kan niet weten dat $x$ en $y$ op de kromme liggen, dus vervang $y$ niet door zijn formule in $x$.)
+
+<Hint>
+
+Differentieer beide kanten van de vergelijking van de kromme naar $x$. Behandel $y$ als een functie van $x$: de kettingregel (chain rule) geeft de afgeleide van $y^{2/3}$ dan een factor $dy/dx$.
+
+</Hint>
+
+<Hint>
+
+De machtsregel (power rule) geldt ook voor de macht $2/3$: de macht gaat één omlaag, naar $-1/3$. Los de vergelijking die je krijgt op naar $dy/dx$.
+
+</Hint>
+
+<Answer id="p2-slope" label="$\dfrac{dy}{dx} =$" expr="-(y/x)^(1/3)"
+  vars={{ x: [0.1, 0.9], y: [0.1, 0.9] }}
+  mistakes={[
+    { expr: "(y/x)^(1/3)", hint: "Controleer het teken. In het eerste kwadrant gaat de kromme omlaag van (0, 1) naar (1, 0), dus haar helling is negatief. Jouw antwoord is daar positief." },
+    { expr: "-(x/y)^(1/3)", hint: "Controleer welke letter onderaan komt. Differentiëren van x^(2/3) geeft (2/3) x^(-1/3), dus de derdemachtswortel van x hoort in de noemer zodra je naar dy/dx oplost. Jouw antwoord heeft hem bovenaan." },
+    { expr: "-(y/x)^(2/3)", hint: "Controleer de macht. Differentiëren verlaagt 2/3 tot -1/3, dus na het oplossen naar dy/dx heeft de verhouding y/x de macht 1/3. Jouw antwoord heeft de macht 2/3." },
+    { expr: "-y/x", hint: "Dat zou de helling zijn als de machten er niet in meespeelden. Differentiëren van x^(2/3) geeft (2/3) x^(-1/3), dus er blijven derdemachtswortels van x en y over. Jouw antwoord heeft er geen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De vergelijking kan niet als $y = \ldots$ worden gedifferentieerd zonder eerst naar $y$ op te lossen, maar ze kan worden gedifferentieerd zoals ze er staat.
+
+<Step title="Differentieer de vergelijking">
+
+Neem de afgeleide (derivative) van beide kanten naar $x$. De machtsregel voor gebroken machten is de regel die de les over impliciet differentiëren afleidt:
+
+<Formula label="De vergelijking van de kromme, gedifferentieerd" tex="\tfrac23\,x^{-1/3} + \tfrac23\,y^{-1/3}\,\frac{dy}{dx} = 0" cite="reading4" at="pp. 1–2 (the power rule for rational powers and the method of the circle example, used on this curve)" />
+
+</Step>
+
+<Step title="Los op naar de helling">
+
+<Formula label="Helling van de kromme" tex="\frac{dy}{dx} = -\frac{x^{-1/3}}{y^{-1/3}} = -\left(\frac{y}{x}\right)^{1/3}" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De helling is negatief, zoals het hoort op een boog die van $(0,1)$ omlaag gaat naar $(1,0)$. Op de lijn $y = x$ is ze $-1$, wat past bij een kromme die er hetzelfde uitziet als je $x$ en $y$ verwisselt. Dicht bij $(1, 0)$, waar $y$ klein is, gaat de helling naar nul: de kromme komt horizontaal aan bij de $x$-as.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={1}>
+
+Laat nu zien dat de assen een stuk met lengte 1 uit de raaklijn in elk punt van de boog snijden.
+
+<Hint>
+
+Geef het punt een naam, bijvoorbeeld $(x_0, y_0)$, en schrijf de vergelijking op van de raaklijn erdoorheen, met de helling van onderdeel (a).
+
+</Hint>
+
+<Hint>
+
+Bepaal waar de lijn de $x$-as snijdt (neem $y = 0$) en waar ze de $y$-as snijdt (neem $x = 0$). Het stuk loopt tussen deze twee punten.
+
+</Hint>
+
+<Hint>
+
+Haal bij het vereenvoudigen van de twee snijpunten een gemeenschappelijke factor buiten haakjes en zoek naar $x_0^{2/3} + y_0^{2/3}$. Je weet wat dat is.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Bepaal de twee punten waar de raaklijn de assen snijdt. Het stuk ertussen is de schuine zijde (hypotenuse) van een rechthoekige driehoek met de rechte hoek in de oorsprong, dus de stelling van Pythagoras geeft de lengte ervan.
+
+<Step title="De raaklijn">
+
+Stel dat $(x_0, y_0)$ een punt van de boog is, dus $x_0^{2/3} + y_0^{2/3} = 1$. (De namen $x_0$ en $y_0$ zijn van ons.) Met de helling van onderdeel (a) is de raaklijn
+
+<Formula label="Raaklijn in een punt van de kromme" tex="y - y_0 = -\left(\frac{y_0}{x_0}\right)^{1/3}(x - x_0)" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+</Step>
+
+<Step title="Waar ze de x-as snijdt">
+
+Neem $y = 0$ en los op naar $x$:
+
+<Formula label="Snijpunt met de x-as" tex="x = x_0 + y_0\left(\frac{x_0}{y_0}\right)^{1/3} = x_0 + x_0^{1/3}\,y_0^{2/3} = x_0^{1/3}\left(x_0^{2/3} + y_0^{2/3}\right) = x_0^{1/3}" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+De laatste stap gebruikt dat het punt op de kromme ligt.
+
+</Step>
+
+<Step title="Waar ze de y-as snijdt">
+
+Neem $x = 0$:
+
+<Formula label="Snijpunt met de y-as" tex="y = y_0 + x_0\left(\frac{y_0}{x_0}\right)^{1/3} = y_0 + x_0^{2/3}\,y_0^{1/3} = y_0^{1/3}\left(x_0^{2/3} + y_0^{2/3}\right) = y_0^{1/3}" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+</Step>
+
+<Step title="De lengte van het stuk">
+
+Het stuk loopt van $(x_0^{1/3}, 0)$ naar $(0, y_0^{1/3})$. Volgens de stelling van Pythagoras is het kwadraat van zijn lengte
+
+<Formula label="Lengte van het stuk raaklijn" tex="\left(x_0^{1/3}\right)^2 + \left(y_0^{1/3}\right)^2 = x_0^{2/3} + y_0^{2/3} = 1" cite="mit" at="Part II, Problem 2 (our own solution)" />
+
+De lengte is dus 1, voor elk punt van de boog.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Neem het punt met $x_0 = 1/8$. Dan is $x_0^{2/3} = 1/4$, dus $y_0^{2/3} = 3/4$ en $y_0 = 0.6495$. De snijpunten liggen bij $x_0^{1/3} = 0.5$ op de $x$-as en bij $y_0^{1/3} = 0.8660$ op de $y$-as. De lengte is $\sqrt{0.25 + 0.75} = 1$. De helling van deze raaklijn is $-0.8660/0.5 = -1.732$, en onderdeel (a) geeft hetzelfde: $-(0.6495/0.125)^{1/3} = -1.732$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Hoe gevoelig is een meting? De afgeleide geeft het antwoord" points={7} mit="Part II, Problem 3">
+
+Deze opgave keert terug naar de platte planeet Quirk uit Problem Set 1 van MIT. Dit heb je daaruit nodig.
+
+Een navigatiesatelliet hangt 20 000 km boven de vlakke grond stil. Een ontvanger op de grond meet $h$, de afstand in een rechte lijn van de satelliet tot de ontvanger. Uit $h$ berekent hij $L$, de afstand over de grond van het punt recht onder de satelliet tot de ontvanger. De drie lengtes zijn de zijden van een rechthoekige driehoek, dus
+
+<Formula label="De gemeten afstand en de plaats" tex="L^2 + 20{,}000^2 = h^2" cite="mit" at="Part II, Problem 3(a), p. 1" />
+
+Alle lengtes worden in kilometer gegeven. Een fout $\Delta h$ in de gemeten afstand geeft een fout $\Delta L$ in de plaats. In Problem Set 1 werd de verhouding $\Delta L/\Delta h$ met een rekenmachine uitgerekend, voor $\Delta h = \pm 1$, $\pm 0.1$ en $\pm 0.01$ km rond twee waarden van $h$. Dit waren de uitkomsten (onze eigen berekening):
+
+| $\Delta h$ (km) | $\Delta L/\Delta h$ bij $h = 25{,}000$ | $\Delta L/\Delta h$ bij $h = 20{,}001$ |
+|---|---|---|
+| $+1$ | 1,66661 | 82,85 |
+| $-1$ | 1,66673 | 200,00 |
+| $+0.1$ | 1,666661 | 97,62 |
+| $-0.1$ | 1,666673 | 102,64 |
+| $+0.01$ | 1,6666661 | 99,76 |
+| $-0.01$ | 1,6666673 | 100,25 |
+
+<Part label="a" points={3}>
+
+Bepaal $dL/dh$ met impliciet differentiëren. Typ de afgeleide met de letters $h$ en $L$. (De vorm met alleen $h$ is ook goed, maar dit vak controleert de vorm met $L$.)
+
+Vergelijk daarna. De lineaire benadering zegt dat $\Delta L/\Delta h$ dicht bij $dL/dh$ ligt. Hoe goed past dat bij de tabel?
+
+Leg vervolgens uit waarom
+
+<Formula label="Het differentiequotiënt blijft onder de afgeleide" tex="\frac{\Delta L}{\Delta h} \le \frac{dL}{dh} \qquad (\Delta h > 0)" cite="mit" at="Part II, Problem 3(a), p. 1" />
+
+als de afgeleide wordt genomen bij de beginwaarde van $h$. Een meting $h \pm \Delta h$ zegt alleen dat de echte afstand ergens in een interval ligt. De set van MIT noemt dat het onzekerheidsinterval (interval of uncertainty). De bewering luidt dan: over het hele interval is de verhouding hoogstens de afgeleide in het linkeruiteinde van het interval.
+
+Tot slot: voor welke waarden van $h$ garandeert dit dat $|\Delta L| \le 2\,|\Delta h|$?
+
+<Hint>
+
+Differentieer beide kanten van $L^2 + 20{,}000^2 = h^2$ naar $h$. Hier is $L$ een functie van $h$, en $20{,}000^2$ is een constante.
+
+</Hint>
+
+<Hint>
+
+Neem voor de ongelijkheid twee afstanden $h_0 < h_1$ met hun plaatsen $L_0$ en $L_1$. Trek de twee vergelijkingen van Pythagoras van elkaar af en ontbind beide kanten als een verschil van twee kwadraten. Dat geeft $\Delta L/\Delta h$ precies.
+
+</Hint>
+
+<Hint>
+
+Vraag je bij de laatste vraag af waar de afgeleide zelf hoogstens 2 is. Schrijf haar met alleen $h$ en los de ongelijkheid op naar $h$.
+
+</Hint>
+
+<Answer id="p3-a-deriv" label="$\dfrac{dL}{dh} =$" expr="h/L"
+  vars={{ h: [20500, 60000], L: [500, 50000] }}
+  mistakes={[
+    { expr: "L/h", hint: "Dat staat op zijn kop. Differentiëren geeft 2L dL/dh = 2h, dus L komt onderaan. Een test: de ontvanger staat bijna onder de satelliet als L klein is, en daar is jouw verhouding klein, terwijl de tabel daar grote verhoudingen laat zien." },
+    { expr: "-h/L", hint: "Controleer het teken. Een ontvanger die verder van de satelliet af staat, staat ook verder weg over de grond, dus L groeit met h en de afgeleide is positief. De jouwe is negatief." },
+    { expr: "2*h", hint: "Dat is alleen de afgeleide van de rechterkant. De linkerkant geeft volgens de kettingregel 2L maal dL/dh: deel door 2L." }
+  ]} />
+
+<Answer id="p3-a-near" label="$dL/dh$ bij $h = 20{,}001$ km:" value="100.0" tolerance="0.1%" calc="p3-a-derivative-20001" />
+
+<Answer id="p3-a-range" label="$|\Delta L| \le 2|\Delta h|$ is gegarandeerd als het hele interval op of boven deze waarde ligt: $h =$" value="23094" unit="km" tolerance="0.5%" calc="p3-a-bound-2" />
+
+<Solution>
+
+**Het idee.** De afgeleide is de limiet van de verhoudingen in de tabel, en ze kan worden bepaald zonder naar $L$ op te lossen. De grafiek van $L$ tegen $h$ wordt minder steil naarmate $h$ groeit, en daardoor blijft het differentiequotiënt (difference quotient) onder de afgeleide in het linkeruiteinde.
+
+<Step title="Impliciet differentiëren">
+
+Differentieer $L^2 + 20{,}000^2 = h^2$ naar $h$. De aantekeningen van MIT bij college 12 doen hetzelfde met een algemene hoogte in plaats van 20 000 km:
+
+<Formula label="Gevoeligheid van de plaats" tex="2L\,\frac{dL}{dh} = 2h \quad\Longrightarrow\quad \frac{dL}{dh} = \frac{h}{L}" cite="reading1" at="p. 4 (Figure 4 and the lines below it; there with time derivatives)" />
+
+</Step>
+
+<Step title="Vergelijk met de tabel">
+
+Bij $h = 25{,}000$ is de plaats $L = 15{,}000$, dus $dL/dh = 25{,}000/15{,}000 = 1.666667$. Alle zes verhoudingen in de eerste kolom van de tabel wijken hier minder dan 0,004% van af, en ze komen er steeds dichter bij naarmate $\Delta h$ kleiner wordt.
+
+Bij $h = 20{,}001$ is de plaats $L = \sqrt{40{,}001} = 200.0025$, dus $dL/dh = 20{,}001/200.0025 = 100.0$. De verhoudingen voor $\Delta h = \pm 0.01$ liggen binnen 0,3% hiervan. Die voor $\Delta h = \pm 1$ liggen er ver naast: 82,85 en 200,00. De lineaire benadering is alleen goed zolang $\Delta h$ klein is vergeleken met de afstand waarover de helling verandert, en dicht bij $h = 20{,}000$ verandert de helling heel snel.
+
+</Step>
+
+<Step title="Het differentiequotiënt, precies">
+
+Neem $h_0 < h_1$, met plaatsen $L_0$ en $L_1$. Als je $L_0^2 + 20{,}000^2 = h_0^2$ aftrekt van $L_1^2 + 20{,}000^2 = h_1^2$, krijg je $L_1^2 - L_0^2 = h_1^2 - h_0^2$, dat wil zeggen $(L_1 - L_0)(L_1 + L_0) = (h_1 - h_0)(h_1 + h_0)$. Dus
+
+<Formula label="Exact differentiequotiënt" tex="\frac{\Delta L}{\Delta h} = \frac{L_1 - L_0}{h_1 - h_0} = \frac{h_1 + h_0}{L_1 + L_0}" cite="mit" at="Part II, Problem 3(a) (our own solution)" />
+
+</Step>
+
+<Step title="Waarom het onder de afgeleide in het linkeruiteinde blijft">
+
+De afgeleide, geschreven met alleen $h$, is
+
+<Formula label="De afgeleide als functie van de afstand" tex="\frac{dL}{dh} = \frac{h}{\sqrt{h^2 - 20{,}000^2}} = \frac{1}{\sqrt{1 - 20{,}000^2/h^2}}" cite="mit" at="Part II, Problem 3(a) (our own solution)" />
+
+Als $h$ groeit, wordt $20{,}000^2/h^2$ kleiner, wordt de wortel groter en daalt de hele breuk. Dus $h_1/L_1 \le h_0/L_0$, oftewel $h_1 L_0 \le h_0 L_1$. Tel aan beide kanten $h_0 L_0$ op: $(h_1 + h_0)\,L_0 \le h_0\,(L_1 + L_0)$. Deel door de positieve getallen $L_0$ en $L_1 + L_0$:
+
+<Formula label="Grens door de afgeleide in het linkeruiteinde" tex="\frac{\Delta L}{\Delta h} = \frac{h_1 + h_0}{L_1 + L_0} \le \frac{h_0}{L_0}" cite="mit" at="Part II, Problem 3(a) (our own solution)" />
+
+De rechterkant is $dL/dh$ in $h_0$, het linkeruiteinde. In een plaatje: de grafiek van $L$ tegen $h$ buigt naar beneden, omdat haar helling $h/L$ daalt. Een koorde (chord) van zo'n grafiek is minder steil dan de raaklijn in haar linkeruiteinde.
+
+</Step>
+
+<Step title="Waar de fout hoogstens verdubbelt">
+
+De zojuist gevonden grens geeft $|\Delta L| \le 2|\Delta h|$ zodra de afgeleide in het linkeruiteinde van het interval hoogstens 2 is:
+
+<Formula label="Waar de afgeleide hoogstens 2 is" tex="\frac{h}{\sqrt{h^2 - 20{,}000^2}} \le 2 \iff h^2 \le 4\left(h^2 - 20{,}000^2\right) \iff h \ge \frac{40{,}000}{\sqrt3} = 23{,}094 \text{ km}" cite="mit" at="Part II, Problem 3(a) (our own solution)" />
+
+De schatting geldt dus als het hele onzekerheidsinterval op of boven $h = 23{,}094$ km ligt.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De waarde $h = 25{,}000$ ligt in dit bereik, en Problem Set 1 vond dat 2 daar een veilig rond getal was. De waarde $h = 20{,}001$ ligt er niet in, en daar werden de fouten met ongeveer een factor 100 vermenigvuldigd.
+
+De ongelijkheid is ook in de tabel te zien. Voor $\Delta h = +1$ bij $h = 25{,}000$ is de verhouding 1,66661, net onder de afgeleide in het linkeruiteinde, 1,666667. Voor $\Delta h = -1$ loopt het interval van 24 999 tot 25 000. Het linkeruiteinde is 24 999, waar $dL/dh = 1.666785$, en de verhouding 1,66673 ligt daaronder. Bij $h = 20{,}001$ met $\Delta h = -1$ is het linkeruiteinde $h = 20{,}000$, waar $L = 0$ en de afgeleide oneindig is: daar laat de ongelijkheid elke verhouding toe, wat past bij de grote waarde in de tabel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Stel nu dat Quirk niet alleen plat is maar ook één dimensie heeft: het is een rechte lijn, en $x$ geeft de plaats erlangs. Een aantal satellieten hangt stil op een hoogte van 20 000 km. Je ontvanger meldt:
+
+- satelliet 1 staat recht boven het punt $x_1$, bekend tot op $10^{-10}$, op een afstand $h_1 = 21{,}000 \pm 10^{-2}$ van jou;
+- satelliet 2 staat recht boven het punt $x_2$, bekend tot op $10^{-10}$, op een afstand $h_2 = 52{,}000 \pm 10^{-2}$ van jou.
+
+De set van MIT geeft geen eenheden voor deze foutmarges. Wij lezen ze allemaal in kilometer, net als de hoogte.
+
+Waar ben je, en hoe nauwkeurig weet je dat? De set van MIT geeft een hint: behandel het geval waarin satelliet 1 links van satelliet 2 staat ($x_1 < x_2$) apart van het geval waarin hij rechts ervan staat. (Zoals gedrukt noemt de hint het eerste geval twee keer.)
+
+<Hint>
+
+Elke satelliet vertelt je hoe ver je van het punt eronder af bent, maar niet aan welke kant. Bereken eerst de twee afstanden over de grond. We noemen ze $L_1$ en $L_2$.
+
+</Hint>
+
+<Hint>
+
+Vergelijk $L_1$ en $L_2$. Welke punten van de lijn liggen dichter bij $x_1$ dan bij $x_2$?
+
+</Hint>
+
+<Hint>
+
+Gebruik voor de nauwkeurigheid de lineaire benadering $\Delta L \approx (dL/dh)\,\Delta h$ met de afgeleide van onderdeel (a), één keer voor elke satelliet. Welke satelliet legt je plaats beter vast?
+
+</Hint>
+
+<Answer id="p3-b-l2" label="Afstand over de grond tot het punt onder satelliet 2, $L_2 =$" value="48000" unit="km" tolerance="0.1%" calc="p3-b-ground-2" />
+
+<Answer id="p3-b-side" label="Als $x_1 < x_2$, is je plaats"
+  choices={["x2 - 48 000 km", "x2 + 48 000 km", "een van de twee: de metingen kunnen dat niet beslissen"]} answer={0} />
+
+<Answer id="p3-b-acc" label="De beste nauwkeurigheid van je plaats, in meter: plus of min" value="10.8" unit="m" tolerance="1%" calc="p3-b-error-2" />
+
+<Solution>
+
+**Het idee.** Elke meting zet je op een bekende afstand over de grond van het punt onder haar satelliet. Twee metingen beslissen aan welke kant je bent. De afgeleide $h/L$ zet de fout in elke $h$ om in een fout in de plaats, en de betere van de twee metingen bepaalt de nauwkeurigheid.
+
+<Step title="De twee afstanden over de grond">
+
+<Formula label="Afstanden over de grond tot de twee satellieten" tex="L_1 = \sqrt{21{,}000^2 - 20{,}000^2} = 6403.12 \text{ km}, \qquad L_2 = \sqrt{52{,}000^2 - 20{,}000^2} = 48{,}000 \text{ km}" cite="mit" at="Part II, Problem 3(b), pp. 1–2 (MIT's numbers, our own solution)" />
+
+De tweede driehoek is een driehoek met zijden 5, 12 en 13, 4000 keer vergroot. Je bent dus 6403,12 km van $x_1$ af en 48 000 km van $x_2$.
+
+</Step>
+
+<Step title="Aan welke kant?">
+
+Stel dat $x_1 < x_2$. Je bent veel dichter bij $x_1$ dan bij $x_2$. Een punt rechts van $x_2$ ligt dichter bij $x_2$ dan bij alles links ervan, dus je bent links van $x_2$:
+
+<Formula label="Je plaats op de lijn" tex="x = x_2 - 48{,}000 \quad (x_1 < x_2), \qquad x = x_2 + 48{,}000 \quad (x_1 > x_2)" cite="mit" at="Part II, Problem 3(b) (our own solution)" />
+
+Het tweede geval is het spiegelbeeld van het eerste. Eén satelliet alleen had je dit niet kunnen vertellen.
+
+De metingen moeten ook bij elkaar passen. Als $x_1 < x_2$, ben je ofwel tussen de twee punten, en dan is $x_2 - x_1 = L_1 + L_2 = 54{,}403$ km, ofwel links van allebei, en dan is $x_2 - x_1 = L_2 - L_1 = 41{,}597$ km. In beide gevallen is $x = x_2 - 48{,}000$.
+
+</Step>
+
+<Step title="De nauwkeurigheid per satelliet">
+
+Volgens onderdeel (a) geeft een fout $\Delta h$ in een afstand een fout van ongeveer $(h/L)\,\Delta h$ in de afstand over de grond:
+
+<Formula label="Fouten in de twee afstanden over de grond" tex="\Delta L_1 \approx \frac{21{,}000}{6403.12}\times 10^{-2} = 3.28\times 10^{-2} \text{ km}, \qquad \Delta L_2 \approx \frac{52{,}000}{48{,}000}\times 10^{-2} = 1.083\times 10^{-2} \text{ km}" cite="mit" at="Part II, Problem 3(b) (our own solution)" />
+
+Dat is 32,8 m vanuit satelliet 1 en 10,8 m vanuit satelliet 2. De onzekerheid van $10^{-10}$ km in $x_1$ en $x_2$ is een tienduizendste millimeter en speelt geen rol.
+
+</Step>
+
+<Step title="Het antwoord">
+
+Beide metingen kloppen, dus je bent binnen beide intervallen. Het smallere is dat van satelliet 2:
+
+<Formula label="Plaats en nauwkeurigheid" tex="x = x_2 \mp 48{,}000 \pm 0.011 \text{ km}" cite="mit" at="Part II, Problem 3(b) (our own solution)" />
+
+met het bovenste teken van $\mp$ voor $x_1 < x_2$. Je weet tot op ongeveer 11 meter waar je bent.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De satelliet die ver weg staat, geeft de betere plaats, met een factor drie, hoewel beide afstanden even goed worden gemeten. De reden is de afgeleide $h/L$: die is 3,28 voor satelliet 1, die hoog aan je hemel staat, en 1,083 voor satelliet 2, die laag staat. Onderdeel (c) maakt dit precies.
+
+De lineaire benadering is hier veilig. De afstand $h_2$ verandert met 0,01 km op 52 000 km, en over zo'n kort stuk verandert $h/L$ niet in zijn eerste zeven cijfers.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={1}>
+
+Stel dat $\alpha$ de hoek is tussen je gezichtslijn (line of sight) naar de satelliet en de horizontale grond. (De naam $\alpha$ is van ons.) Druk $dL/dh$ uit in $\alpha$.
+
+De set van MIT voegt een opmerking toe, die we hier niet bewijzen: geschreven met deze hoek geldt de formule ook op een gekromde planeet zoals de Aarde.
+
+Typ in het vak `alpha` voor $\alpha$, en typ een omgekeerde waarde als breuk, bijvoorbeeld `1/sin(alpha)`.
+
+<Hint>
+
+Welke zijden van de driehoek van onderdeel (a) liggen naast de hoek $\alpha$ bij de ontvanger?
+
+</Hint>
+
+<Answer id="p3-c" label="$\dfrac{dL}{dh} =$" expr="1/cos(alpha)"
+  vars={{ alpha: [0.2, 1.3] }}
+  names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "cos(alpha)", hint: "Dat is L/h, de verhouding op zijn kop. Een test: met de satelliet recht boven je is alpha 90 graden en jouw antwoord 0, maar juist daar laat de tabel van deze opgave de grootste verhoudingen zien." },
+    { expr: "1/sin(alpha)", hint: "Dat gebruikt de hoek gemeten vanaf de verticaal. Een test: een satelliet laag aan de horizon heeft een kleine alpha, en daar zijn h en L bijna gelijk, dus dL/dh zou dicht bij 1 moeten liggen. Jouw antwoord groeit daar onbegrensd." },
+    { expr: "tan(alpha)", hint: "Dat is 20 000 km gedeeld door L, niet h gedeeld door L. Een test: voor een satelliet laag aan de horizon is alpha klein en zou dL/dh dicht bij 1 moeten liggen, maar jouw antwoord gaat naar 0." },
+    { expr: "sin(alpha)", hint: "Dat is 20 000 km gedeeld door h. De afgeleide is h gedeeld door L: de schuine zijde gedeeld door de zijde langs de grond." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De afgeleide $h/L$ is een verhouding van twee zijden van de driehoek, dus ze is een functie van de hoek ertussen.
+
+<Step title="De hoek in de driehoek">
+
+Bij de ontvanger is de zijde langs de grond $L$ en de schuine zijde $h$. Dus $\cos\alpha = L/h$, en
+
+<Formula label="Gevoeligheid uitgedrukt in de kijkhoek" tex="\frac{dL}{dh} = \frac{h}{L} = \frac{1}{\cos\alpha}" cite="mit" at="Part II, Problem 3(c) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor $h = 25{,}000$ en $L = 15{,}000$ is $\cos\alpha = 0.6$ en $1/0.6 = 1.667$, zoals in onderdeel (a).
+
+In onderdeel (b) staat satelliet 1 bij $\alpha = 72.2^{\circ}$ en satelliet 2 bij $\alpha = 22.6^{\circ}$. Een satelliet dicht bij de horizon ($\alpha$ klein) geeft $dL/dh$ dicht bij 1: de fout in $h$ gaat onveranderd over in de plaats. Een satelliet recht boven je ($\alpha = 90^{\circ}$) geeft helemaal geen plaats, omdat dicht bij dat punt de afstand $h$ nauwelijks verandert als je beweegt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Een ster gezien in een parabolische spiegel" points={5} mit="Part II, Problem 4">
+
+Een telescoopspiegel heeft de vorm van de parabool (parabola)
+
+<Formula label="De spiegel" tex="y = -\tfrac14 + x^2" cite="mit" at="Part II, Problem 4, p. 2" />
+
+De set van MIT zegt dat zijn brandpunt (focus) in de oorsprong ligt: de spiegel stuurt elke lichtstraal die recht naar beneden komt naar dat ene punt. Een straal die langs de verticale lijn $x = a$ naar beneden loopt, treft de spiegel in het punt $(a, b)$, met $b = -\tfrac14 + a^2$, en gaat door naar de oorsprong.
+
+Stel dat $\theta$ de hoek is van de lijn van de oorsprong naar het punt $(a, b)$, gemeten vanaf de positieve $x$-as, tegen de klok in. Hij is negatief als het punt onder de $x$-as ligt. De telescoop registreert $\theta$, en uit $\theta$ wil je $a$ weten, de plaats van de straal van de ster. In deze opgave nemen we $a > 0$, de rechterhelft van de spiegel (onze keuze; het getal van MIT in onderdeel (b) ligt daar).
+
+<Part label="a" points={3}>
+
+Bepaal de formule voor $\tan\theta$ in $a$ en $b$. Bepaal daarna met impliciet differentiëren $d\theta/da$, geschreven met $a$ en $\theta$.
+
+Er zijn meerdere juiste manieren om $d\theta/da$ te schrijven, en een formulevak zou ze niet uit elkaar kunnen houden, omdat $a$ en $\theta$ van elkaar afhangen. Het tweede vak vraagt daarom in plaats daarvan naar de waarde in één punt (het punt is onze keuze): de straal met $a = 1$.
+
+<Hint>
+
+Teken de lijn van de oorsprong naar $(a, b)$. Haar helling is de tangens van haar hoek met de positieve $x$-as.
+
+</Hint>
+
+<Hint>
+
+Vervang $b$ door $-\tfrac14 + a^2$, zodat in de vergelijking alleen $\theta$ en $a$ staan. Differentieer daarna beide kanten naar $a$, en behandel $\theta$ als een functie van $a$.
+
+</Hint>
+
+<Hint>
+
+De kettingregel geeft de linkerkant als de afgeleide van de tangens, $1/\cos^2\theta$, maal $d\theta/da$. Voor de waarde bij $a = 1$ heb je daar $\cos^2\theta$ nodig: bepaal eerst $\tan\theta$ en teken een rechthoekige driehoek met die tangens.
+
+</Hint>
+
+<Answer id="p4-a-tan" label="$\tan\theta =$" expr="b/a"
+  vars={{ a: [0.2, 2], b: [-0.2, 3] }}
+  mistakes={[
+    { expr: "a/b", hint: "Dat is de tangens van de hoek gemeten vanaf de y-as. Een test: de spiegel snijdt de x-as bij a = 1/2, waar b = 0. Dat punt ligt op de x-as, dus theta is 0 en zijn tangens is 0. Jouw antwoord heeft daar geen waarde." },
+    { expr: "-b/a", hint: "Controleer het teken. Een punt boven de x-as (b positief, a positief) heeft een positieve hoek en een positieve tangens. Jouw antwoord is daar negatief." },
+    { expr: "b", hint: "De tangens is de hoogte gedeeld door de horizontale afstand. De hoogte is b, en de horizontale afstand a ontbreekt." }
+  ]} />
+
+<Answer id="p4-a-value" label="$d\theta/da$ bij $a = 1$ (radialen per eenheid van $a$):" value="0.8" tolerance="1%" calc="p4-a-derivative-at-1" />
+
+<Solution>
+
+**Het idee.** De hoek ligt vast door de helling van de lijn van de oorsprong naar het punt van de spiegel. Dat geeft een vergelijking tussen $\theta$ en $a$, die kan worden gedifferentieerd zoals ze er staat.
+
+<Step title="De tangens van de hoek">
+
+De lijn van de oorsprong naar $(a, b)$ stijgt $b$ over een horizontale afstand $a$:
+
+<Formula label="Tangens van de hoek" tex="\tan\theta = \frac{b}{a} = \frac{a^2 - \tfrac14}{a} = a - \frac{1}{4a}" cite="mit" at="Part II, Problem 4(a) (our own solution)" />
+
+</Step>
+
+<Step title="Differentieer naar a">
+
+De afgeleide van de tangens is $1/\cos^2\theta$, zoals in de les over impliciet differentiëren, waar ze werd gebruikt om de afgeleide van de arctangens te vinden. Met de kettingregel:
+
+<Formula label="De vergelijking voor de hoek, gedifferentieerd" tex="\frac{1}{\cos^2\theta}\,\frac{d\theta}{da} = 1 + \frac{1}{4a^2}" cite="reading4" at="p. 3 (the derivative of the tangent, used in the same way)" />
+
+<Formula label="Gevoeligheid van de hoek" tex="\frac{d\theta}{da} = \cos^2\theta\left(1 + \frac{1}{4a^2}\right)" cite="mit" at="Part II, Problem 4(a) (our own solution)" />
+
+</Step>
+
+<Step title="De waarde bij $a = 1$">
+
+Bij $a = 1$ is het punt van de spiegel $(1, \tfrac34)$, dus $\tan\theta = \tfrac34$. In een rechthoekige driehoek met zijden 3 en 4 is de schuine zijde 5, dus $\cos\theta = \tfrac45$ en $\cos^2\theta = \tfrac{16}{25}$. Dan
+
+<Formula label="Gevoeligheid van de hoek bij $a = 1$" tex="\frac{d\theta}{da} = \frac{16}{25}\left(1 + \frac14\right) = \frac{16}{25}\cdot\frac54 = 0.8" cite="mit" at="Part II, Problem 4(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een directe controle met een rekenmachine: bij $a = 1.001$ is de hoek $\arctan(1.001 - 1/4.004) = 0.644300$, en bij $a = 1$ is hij $\arctan(0.75) = 0.643501$. Het verschil, 0,000799, gedeeld door 0,001 geeft 0,799, dicht bij 0,8.
+
+Er bestaan andere juiste vormen. De afstand van de oorsprong tot $(a, b)$ is $a^2 + \tfrac14$ (kwadrateer om dat te controleren), dus $\cos\theta = a/(a^2 + \tfrac14)$, en het antwoord wordt korter: $d\theta/da = \cos\theta/a$. Bij $a = 1$ is dat weer $0.8/1 = 0.8$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+De telescoop registreert een ster bij $\theta = -\pi/6$, en de hoek is nauwkeurig tot op $10^{-3}$ radialen. Schat met onderdeel (a) waar de straal van de ster ligt, in de variabele $a$, en hoe nauwkeurig.
+
+<Hint>
+
+Bepaal eerst $a$ zelf: vul $\theta = -\pi/6$ in in de formule voor $\tan\theta$ van onderdeel (a). Dat is een kwadratische vergelijking (quadratic equation) in $a$. Houd de positieve oplossing.
+
+</Hint>
+
+<Hint>
+
+Bepaal daarna $d\theta/da$ in dat punt. De lineaire benadering $\Delta\theta \approx (d\theta/da)\,\Delta a$ kun je ook andersom lezen: ze geeft $\Delta a$ uit $\Delta\theta$.
+
+</Hint>
+
+<Answer id="p4-b-a" label="$a =$" value="0.2887" tolerance="0.5%" calc="p4-b-position" />
+
+<Answer id="p4-b-error" scale="1e-4" label="De nauwkeurigheid van $a$, in eenheden van $10^{-4}$: plus of min" value="3.33" tolerance="1%" calc="p4-b-error-in-a" />
+
+<Solution>
+
+**Het idee.** Onderdeel (a) zegt hoe snel de hoek verandert met $a$. Achterstevoren gelezen zegt het hoeveel $a$ ernaast kan zitten als de hoek er een beetje naast zit.
+
+<Step title="De plaats van de straal">
+
+$\tan(-\pi/6) = -1/\sqrt3$, dus $a - 1/(4a) = -1/\sqrt3$. Vermenigvuldig met $a$:
+
+<Formula label="Vergelijking voor de plaats van de straal" tex="a^2 + \frac{a}{\sqrt3} - \frac14 = 0 \quad\Longrightarrow\quad a = \frac12\left(-\frac{1}{\sqrt3} + \sqrt{\frac13 + 1}\right) = \frac{1}{2\sqrt3} = 0.2887" cite="mit" at="Part II, Problem 4(b) (our own solution)" />
+
+De andere oplossing van de kwadratische vergelijking is negatief. (De straal treft de spiegel op de hoogte $b = \tfrac1{12} - \tfrac14 = -\tfrac16$, onder de $x$-as, zoals een negatieve hoek vereist.)
+
+</Step>
+
+<Step title="De gevoeligheid in dit punt">
+
+Hier is $\cos^2\theta = \cos^2(\pi/6) = \tfrac34$ en $1/(4a^2) = 3$, dus onderdeel (a) geeft
+
+<Formula label="Gevoeligheid van de hoek bij de ster" tex="\frac{d\theta}{da} = \frac34\,(1 + 3) = 3" cite="mit" at="Part II, Problem 4(b) (our own solution)" />
+
+</Step>
+
+<Step title="De fout in de plaats">
+
+Volgens de lineaire benadering van college 9 verandert de hoek bij een kleine verandering $\Delta a$ met ongeveer $3\,\Delta a$. Een fout van $10^{-3}$ in de hoek komt dus overeen met
+
+<Formula label="Fout in de plaats van de straal" tex="\Delta a \approx \frac{\Delta\theta}{d\theta/da} = \frac{10^{-3}}{3} = 3.33\times 10^{-4}" cite="reading3" at="p. 1 (the linear approximation, read from the angle back to the position)" />
+
+De straal van de ster ligt bij $a = 0.2887 \pm 0.0003$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Onderdeel (c) hieronder geeft $a$ als functie van $\theta$. Daarmee geven de hoeken $-\pi/6 - 0.001$ en $-\pi/6 + 0.001$ de waarden $a = 0.288342$ en $a = 0.289009$. Die liggen 0,000333 onder en 0,000333 boven 0,288675, zoals geschat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c">
+
+(Facultatief, en ook bij MIT zonder punten.) Los $a$ op als functie van alleen $\theta$, en gebruik die om je antwoorden op onderdelen (a) en (b) te controleren.
+
+Typ in het vak `theta` voor $\theta$. Blijf bij $a > 0$, dus $-\pi/2 < \theta < \pi/2$.
+
+<Hint>
+
+De vergelijking $\tan\theta = a - 1/(4a)$ is voor elke $\theta$ een kwadratische vergelijking in $a$, zoals ze dat voor $-\pi/6$ in onderdeel (b) was.
+
+</Hint>
+
+<Hint>
+
+Onder de wortel krijg je $\tan^2\theta + 1$, en dat is $1/\cos^2\theta$.
+
+</Hint>
+
+<Answer id="p4-c" label="$a =$" expr="(1 + sin(theta))/(2*cos(theta))"
+  vars={{ theta: [-1.2, 1.2] }}
+  names={{ theta: "\\theta" }}
+  mistakes={[
+    { expr: "(sin(theta) - 1)/(2*cos(theta))", hint: "Dat is de andere oplossing van de kwadratische vergelijking. Voor hoeken tussen -90 en 90 graden is ze negatief, omdat de sinus kleiner is dan 1 en de cosinus positief. De opgave vraagt om a > 0." },
+    { expr: "(tan(theta) + sqrt(tan(theta)^2 + 4))/2", hint: "Controleer de kwadratische vergelijking. Als je tan(theta) = a - 1/(4a) met a vermenigvuldigt, krijg je a^2 - a tan(theta) - 1/4 = 0, met 1/4 en niet 1 als laatste term. Onder de wortel geeft dat tan^2 + 1, niet tan^2 + 4." },
+    { expr: "tan(theta)", hint: "Daarin ontbreekt de term 1/(4a). Een test: bij theta = 0 is het punt van de spiegel (1/2, 0), dus a zou 1/2 moeten zijn. Jouw antwoord geeft 0." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Los de kwadratische vergelijking van onderdeel (b) op voor een algemene hoek. Dan is $a$ een expliciete functie van $\theta$ en kan ze op de gewone manier worden gedifferentieerd.
+
+<Step title="Los de kwadratische vergelijking op">
+
+$a^2 - a\tan\theta - \tfrac14 = 0$ heeft de oplossingen $a = \tfrac12\left(\tan\theta \pm \sqrt{\tan^2\theta + 1}\right)$. Voor $-\pi/2 < \theta < \pi/2$ is de wortel $1/\cos\theta$, en alleen het plusteken geeft een positieve $a$:
+
+<Formula label="Plaats van de straal als functie van de hoek" tex="a = \frac12\left(\tan\theta + \frac{1}{\cos\theta}\right) = \frac{1 + \sin\theta}{2\cos\theta}" cite="mit" at="Part II, Problem 4(c) (our own solution)" />
+
+</Step>
+
+<Step title="Differentieer">
+
+Met de quotiëntregel (quotient rule), en daarna $\cos^2\theta = (1 - \sin\theta)(1 + \sin\theta)$:
+
+<Formula label="Gevoeligheid van de plaats voor de hoek" tex="\frac{da}{d\theta} = \frac{2\cos^2\theta + 2\sin\theta\,(1 + \sin\theta)}{4\cos^2\theta} = \frac{1 + \sin\theta}{2\cos^2\theta} = \frac{1}{2\,(1 - \sin\theta)}" cite="mit" at="Part II, Problem 4(c) (our own solution)" />
+
+Dus $d\theta/da = 2\,(1 - \sin\theta)$, nog een manier om het antwoord op onderdeel (a) te schrijven.
+
+</Step>
+
+<Step title="Controleer onderdelen (a) en (b)">
+
+Bij $a = 1$ is $\sin\theta = \tfrac35$ en $2\,(1 - \tfrac35) = 0.8$. Bij $\theta = -\pi/6$ is $\sin\theta = -\tfrac12$: de formule geeft $a = \tfrac12/\sqrt3 = 0.2887$ en $d\theta/da = 2 \times 1.5 = 3$. Beide kloppen met de eerdere onderdelen.
+
+De twee vormen kloppen ook in het algemeen met elkaar. Met de $a$ die hier is gevonden, is $1/(4a^2) = \cos^2\theta/(1 + \sin\theta)^2 = (1 - \sin\theta)/(1 + \sin\theta)$, dus $1 + 1/(4a^2) = 2/(1 + \sin\theta)$, en $\cos^2\theta$ maal dat is $2\,(1 - \sin\theta)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="De derdemachtswortel van 9 met de methode van Newton" points={8} mit="Part II, Problem 5">
+
+De methode van Newton vindt een oplossing van $f(x) = 0$ door raaklijnen te volgen. Vanuit een schatting $x_k$ is de volgende schatting
+
+<Formula label="De methode van Newton" tex="x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}" cite="reading2" at="p. 3" />
+
+<Part label="a" points={3}>
+
+Bepaal met de methode van Newton de derdemachtswortel van 9 op 6 significante cijfers. Geef de algemene formule voor dit geval, en noteer de waarden $x_1, x_2, \ldots$ vanaf $x_0 = 2$, met alle cijfers die je rekenmachine of computer laat zien.
+
+De set van MIT vraagt ook bij welke stap $k$ de methode nauwkeuriger wordt dan je rekenmachine of computer. Dat hangt af van je apparaat, dus het laatste vak vraagt iets wat daar niet van afhangt (de vraag in deze vorm is van ons): wat is de eerste $k$ waarvoor $x_k$, afgerond op 6 significante cijfers, gelijk is aan de derdemachtswortel van 9 afgerond op 6 significante cijfers?
+
+Typ in het eerste vak `x` voor $x_k$.
+
+<Hint>
+
+Welke functie $f$ is precies nul in de derdemachtswortel van 9? Kies de eenvoudigste, zonder wortels erin.
+
+</Hint>
+
+<Hint>
+
+Vul $f$ en $f'$ in in de formule van Newton, en pas de formule daarna steeds opnieuw toe. Voer elke keer het volledige getal van de vorige stap in.
+
+</Hint>
+
+<Hint>
+
+Je hebt de nauwkeurigheid van je apparaat bereikt als een nieuwe stap geen enkel cijfer dat het laat zien meer verandert.
+
+</Hint>
+
+<Answer id="p5-a-formula" label="$x_{k+1} =$" expr="x - (x^3 - 9)/(3*x^2)"
+  vars={{ x: [1, 3] }}
+  names={{ x: "x_k" }}
+  mistakes={[
+    { expr: "x - (3*x^2)/(x^3 - 9)", hint: "De breuk staat op zijn kop: de stap van Newton is f gedeeld door f'. Een test: in het nulpunt (root) zelf is f gelijk aan 0, en de schatting zou moeten blijven waar ze is. Jouw stap deelt door x^3 - 9, en dat is daar 0." },
+    { expr: "x + (x^3 - 9)/(3*x^2)", hint: "Controleer het teken van de stap. Bij x = 2 is de functie 8 - 9 = -1, onder nul, en de grafiek stijgt, dus de volgende schatting moet groter zijn dan 2. De jouwe is 2 - 1/12." },
+    { expr: "x - (x^3 - 9)/(3*x)", hint: "Controleer de afgeleide. De afgeleide van x^3 - 9 is 3x^2, en jouw stap deelt door 3x." },
+    { expr: "x - (x^3 - 9)", hint: "De stap is f gedeeld door de helling f'. Jouw stap is alleen f: de deling door 3x^2 ontbreekt." }
+  ]} />
+
+<Answer id="p5-a-x1" label="$x_1 =$ (6 significante cijfers)" value="2.08333" tolerance="0.00001" calc="p5-newton-1" />
+
+<Answer id="p5-a-root" label="De derdemachtswortel van 9, op 6 significante cijfers:" value="2.08008" tolerance="0.000005" calc="p5-cube-root" />
+
+<Answer id="p5-a-k" label="Eerste $k$ waarvoor $x_k$ op 6 significante cijfers klopt:" value="3" tolerance="0.1" calc="p5-first-six-figures" />
+
+<Solution>
+
+**Het idee.** De derdemachtswortel van 9 is de oplossing van $x^3 - 9 = 0$. De methode van Newton heeft alleen $f$ en $f'$ nodig, en $x_0 = 2$ is een goed begin omdat $2^3 = 8$ dicht bij 9 ligt.
+
+<Step title="De formule voor dit geval">
+
+Met $f(x) = x^3 - 9$ en $f'(x) = 3x^2$:
+
+<Formula label="De methode van Newton voor de derdemachtswortel van 9" tex="x_{k+1} = x_k - \frac{x_k^3 - 9}{3x_k^2} = \frac23\,x_k + \frac{3}{x_k^2}" cite="mit" at="Part II, Problem 5(a) (our own solution)" />
+
+</Step>
+
+<Step title="De waarden">
+
+Op een computer die 16 cijfers bijhoudt:
+
+| $k$ | $x_k$ | $x_k - 9^{1/3}$ |
+|---|---|---|
+| 0 | 2 | $-8.0\times10^{-2}$ |
+| 1 | 2,083333333333333 | $3.2\times10^{-3}$ |
+| 2 | 2,080088888888889 | $5.1\times10^{-6}$ |
+| 3 | 2,080083823064241 | $1.2\times10^{-11}$ |
+| 4 | 2,080083823051904 | minder dan $10^{-16}$ |
+| 5 | 2,080083823051904 | minder dan $10^{-16}$ |
+
+De eerste stap is $x_1 = 2 + \tfrac1{12}$. Vanaf $k = 4$ verandert er niets meer.
+
+</Step>
+
+<Step title="Zes significante cijfers">
+
+Op 6 significante cijfers is de derdemachtswortel van 9 gelijk aan 2,08008. De waarde $x_2$ is afgerond 2,08009, één eenheid ernaast in de laatste decimaal. De waarde $x_3$ is afgerond 2,08008. Het antwoord op onze vraag is dus $k = 3$.
+
+</Step>
+
+<Step title="Wanneer de methode het apparaat inhaalt">
+
+De fout van $x_3$ is ongeveer $10^{-11}$. Een zakrekenmachine die 10 cijfers laat zien, kan dat niet zien: daarop is $x_3$ al net zo goed als de eigen derdemachtswortel van de rekenmachine. Op een computer met 16 cijfers zit $x_3$ in het twaalfde cijfer nog zichtbaar ernaast, en $x_4$ is de eerste waarde die in elk cijfer klopt. Met meer cijfers doorgerekend zou $x_4$ een fout van ongeveer $7\times10^{-23}$ hebben, ver voorbij wat de computer kan laten zien. De methode haalt een rekenmachine met 10 cijfers dus in bij $k = 3$ en een computer met 16 cijfers bij $k = 4$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Neem de derde macht van het resultaat: $2.080083823^3 = 9.000000$. De tabel laat ook zien wat de aantekeningen van MIT bij college 13 voor hun eigen voorbeeld opmerken: het aantal correcte cijfers verdubbelt ongeveer bij elke stap (fouten rond $10^{-3}$, $10^{-6}$, $10^{-11}$, $10^{-23}$).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Zeg voor elke stap $x_k$, met $k = 0, 1, 2, \ldots$, (i) of hij groter of kleiner is dan $9^{1/3}$, en (ii) of hij groter of kleiner is dan de waarde ervoor, $x_{k-1}$. Leg met de grafiek van $x^3 - 9$ uit waarom dat zo is.
+
+<Hint>
+
+Begin met de tabel van onderdeel (a): wat doen de waarden? Zoek daarna de reden in de vorm van de grafiek.
+
+</Hint>
+
+<Hint>
+
+Voor positieve $x$ buigt de grafiek van $x^3 - 9$ naar boven. Aan welke kant van elk van haar raaklijnen ligt zo'n grafiek? Waar bereikt een raaklijn dan nul: eerder dan de grafiek, of later?
+
+</Hint>
+
+<Answer id="p5-b-x1" label="Vergeleken met $9^{1/3}$ is de waarde $x_1$ (en elke latere)"
+  choices={["kleiner", "groter", "soms kleiner en soms groter"]} answer={1} />
+
+<Answer id="p5-b-x2" label="Vergeleken met de waarde ervoor is elk van $x_2, x_3, \ldots$"
+  choices={["kleiner", "groter", "soms kleiner en soms groter"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Voor $x > 0$ stijgt de grafiek van $f(x) = x^3 - 9$ en buigt ze naar boven. Een grafiek die naar boven buigt, ligt boven haar raaklijnen, dus elke raaklijn bereikt nul rechts van het nulpunt.
+
+<Step title="Het begin">
+
+$x_0 = 2$ is kleiner dan $9^{1/3}$, omdat $2^3 = 8 < 9$. Er is geen waarde ervoor.
+
+</Step>
+
+<Step title="Elke latere waarde is groter dan het nulpunt">
+
+De tweede afgeleide (second derivative) is $f''(x) = 6x$, positief voor $x > 0$. De grafiek is daar dus convex (concave up), zoals in de les over het schetsen van grafieken, en ze ligt op of boven elk van haar raaklijnen. De volgende schatting $x_{k+1}$ is het punt waar de raaklijn in $x_k$ nul is. In dat punt ligt de grafiek op of boven de raaklijn, dus $f(x_{k+1}) \ge 0$. Omdat $f$ stijgt, en alleen in het nulpunt nul is, ligt $x_{k+1}$ in of voorbij het nulpunt:
+
+<Formula label="Waar de raaklijn nul bereikt" tex="f(x_{k+1}) \ge 0 \quad\Longrightarrow\quad x_{k+1} \ge 9^{1/3} \qquad (k = 0, 1, 2, \ldots)" cite="mit" at="Part II, Problem 5(b) (our own solution)" />
+
+Dus $x_1, x_2, x_3, \ldots$ zijn allemaal groter dan $9^{1/3}$. Hetzelfde zou gelden vanuit een positieve beginwaarde aan de andere kant van het nulpunt.
+
+</Step>
+
+<Step title="Eén keer omhoog, daarna omlaag">
+
+De stap is $x_{k+1} - x_k = -f(x_k)/f'(x_k)$, en $f'(x_k) = 3x_k^2$ is positief. Bij $x_0 = 2$ is de functie negatief, dus de stap gaat naar rechts: $x_1 > x_0$. Bij elke latere schatting is de functie positief, dus de stap gaat naar links: $x_2 < x_1$, $x_3 < x_2$, enzovoort. Na de eerste sprong over het nulpunt heen dalen de schattingen er van rechts naartoe en gaan ze er nooit meer overheen. (Op een apparaat veranderen de waarden niet meer zodra zijn cijfers op zijn, zoals in de tabel.)
+
+</Step>
+
+<Plot variable="x" domain={[1, 3]} range={[-10, 18]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "x^3 - 9", label: "x³ − 9" },
+    { tangentOf: 0, at: "c" }
+  ]}
+  params={{ c: { value: 1.5, min: 1.2, max: 2.9, step: 0.05, label: "\\text{schatting}" } }}
+  points={[{ curve: 0, at: "c", label: "schatting" }]}
+  caption="De grafiek van $x^3 - 9$ en haar raaklijn in een schatting, berekend uit de formules. Voor elke schatting op de schuifregelaar ligt de raaklijn op of onder de grafiek en snijdt ze de $x$-as in of rechts van het nulpunt, 2,08. Vanuit het begin van MIT, $x = 2$, is het doorschieten op deze schaal te klein om te zien; de schuifregelaar begint verder naar links, bij 1,5, waar het duidelijk is."
+/>
+
+<Step title="Controleer het resultaat">
+
+De tabel van onderdeel (a) klopt hiermee: de fouten $x_k - 9^{1/3}$ zijn alleen voor $k = 0$ negatief, en vanaf $x_1$ dalen de waarden.
+
+Een tweede redenering heeft geen grafiek nodig. De formule van onderdeel (a) kan worden geschreven als het gemiddelde van drie getallen, $x_{k+1} = \tfrac13\left(x_k + x_k + 9/x_k^2\right)$, waarvan het product 9 is. Het gemiddelde van positieve getallen is nooit kleiner dan de derdemachtswortel van hun product, dus $x_{k+1} \ge 9^{1/3}$. Dat is de ongelijkheid van het rekenkundig en het meetkundig gemiddelde (inequality of arithmetic and geometric means), die geen deel uitmaakt van dit vak.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Bepaal een kwadratische benadering van $9^{1/3}$, op 6 significante cijfers. Schat daarna hoe ver ze van de exacte waarde af ligt. De hint van MIT: begin voor een goede benadering bij $9 = 8\,(1 + \tfrac18)$.
+
+Neem voor het tweede vak de waarde van onderdeel (a) als exact.
+
+<Hint>
+
+De derdemachtswortel van $8\,(1 + \tfrac18)$ is 2 maal de derdemachtswortel van $1 + \tfrac18$. Welke van de standaard kwadratische benaderingen van college 9 past bij $(1 + x)^{1/3}$?
+
+</Hint>
+
+<Hint>
+
+Gebruik $(1 + x)^r \approx 1 + rx + \tfrac12 r(r-1)\,x^2$ met $r = \tfrac13$ en $x = \tfrac18$. Let op het teken van $r - 1$.
+
+</Hint>
+
+<Answer id="p5-c-quad" label="Kwadratische benadering van $9^{1/3}$ (6 significante cijfers):" value="2.07986" tolerance="0.00001" calc="p5-quadratic" />
+
+<Answer id="p5-c-diff" scale="1e-4" label="Exacte waarde min kwadratische benadering, in eenheden van $10^{-4}$:" value="2.23" tolerance="2%" calc="p5-quadratic-error" />
+
+<Solution>
+
+**Het idee.** Dicht bij 8 is de derdemachtswortel gemakkelijk, omdat $8^{1/3} = 2$. Door $9 = 8\,(1 + \tfrac18)$ te schrijven wordt het probleem een macht van $1 + x$ met een kleine $x$, waarvoor college 9 een kant-en-klare formule heeft.
+
+<Step title="De benadering">
+
+<Formula label="Kwadratische benadering van een macht" tex="(1 + x)^r \approx 1 + rx + \frac{r(r-1)}{2}\,x^2 \qquad (x \text{ dicht bij } 0)" cite="reading3" at="p. 5" />
+
+Met $r = \tfrac13$ is de laatste coëfficiënt $\tfrac12\cdot\tfrac13\cdot\left(-\tfrac23\right) = -\tfrac19$. Met $x = \tfrac18$:
+
+<Formula label="Kwadratische benadering van de derdemachtswortel van 9" tex="9^{1/3} = 2\left(1 + \tfrac18\right)^{1/3} \approx 2\left(1 + \frac{1}{24} - \frac{1}{576}\right) = \frac{599}{288} = 2.07986" cite="mit" at="Part II, Problem 5(c) (our own solution)" />
+
+</Step>
+
+<Step title="Hoe ver ze ernaast zit">
+
+Onderdeel (a) gaf $9^{1/3} = 2.080084$. Het verschil is
+
+<Formula label="Fout van de kwadratische benadering" tex="2.080084 - 2.079861 = 0.000223 = 2.23\times10^{-4}" cite="mit" at="Part II, Problem 5(c) (our own solution)" />
+
+De kwadratische benadering is iets te klein, en ze klopt tot op ongeveer één deel op 10 000.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De lineaire benadering, zonder de laatste term, is $2\,(1 + \tfrac1{24}) = 2.08333$. Dat is precies de $x_1$ van Newton uit onderdeel (a), en dat is geen toeval. Beide volgen dezelfde raaklijn: de grafiek van de derdemachtswortel is de grafiek van $y = x^3$ met de twee assen verwisseld, en het punt $(2, 8)$ van de ene is het punt $(8, 2)$ van de andere. Haar fout is $3.2\times10^{-3}$, dus de kwadratische term heeft de fout ongeveer 15 keer kleiner gemaakt. De methode van Newton wint per stap meer: haar tweede waarde, $x_2$, zit er al maar $5.1\times10^{-6}$ naast.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6 (facultatief)
+
+<Exercise id="p6" title="De kromme die een schuivende ladder beschrijft" points={8} mit="Part II, Problem 6" optional>
+
+De bonusopgave van MIT bouwt de kromme van Opgave 2 op uit een bewegende ladder. De set van MIT waarschuwt dat dit flink langer duurt dan Opgave 2, en belooft later in het vak een eenvoudiger kijk op dezelfde kromme.
+
+Stel je het eerste kwadrant van het $xy$-vlak voor als de ruimte rechts van een muur: de positieve $x$-as is de grond en de positieve $y$-as is de muur. Een ladder met lengte 1 staat rechtop tegen de muur. Zijn voet, eerst bij $x = 0$, schuift langs de grond naar rechts tot de ladder plat ligt. Al die tijd schuift zijn bovenkant langs de muur omlaag, en die eindigt in de oorsprong. Een camera waarvan de sluiter de hele tijd openstaat, zou een wazig gebied vastleggen: alle punten waar de ladder overheen is gegaan. Deze opgave bepaalt de rand van dat gebied.
+
+<Part label="a" points={3}>
+
+Neem twee rechte lijnstukken: ladder 1 van $(0, y_1)$ naar $(x_1, 0)$ en ladder 2 van $(0, y_2)$ naar $(x_2, 0)$. Bepaal het punt $(x_3, y_3)$ waar ze elkaar snijden. In de formules staan alle vier de getallen $x_1$, $x_2$, $y_1$ en $y_2$; vereenvoudig ze zo ver als je kunt.
+
+Typ in de vakken `x1`, `x2`, `y1`, `y2`.
+
+De set van MIT noemt vier manieren om je formules te testen voordat je verdergaat. Ze staan in de derde hint.
+
+<Hint>
+
+Schrijf voor elke lijn een vergelijking op. Een lijn die de assen snijdt in $(x_1, 0)$ en $(0, y_1)$, kun je schrijven als $x/x_1 + y/y_1 = 1$.
+
+</Hint>
+
+<Hint>
+
+Je hebt nu twee vergelijkingen met de twee onbekenden $x$ en $y$. Werk $y$ weg om $x_3$ te vinden. Daarna hoef je voor $y_3$ niet opnieuw te beginnen: wat gebeurt er met het hele probleem als je elke $x$ verwisselt met de bijbehorende $y$?
+
+</Hint>
+
+<Hint>
+
+De vier tests van MIT. (i) Als $y_2 = 0$, ligt ladder 2 op de grond en moet $x_3$ gelijk zijn aan $x_1$. (ii) Alle $x$'en met de $y$'s verwisselen spiegelt het plaatje in de lijn $y = x$, dus het moet de formule voor $x_3$ veranderen in die voor $y_3$. (iii) Evenwijdige ladders snijden elkaar niet, dus de noemer (denominator) moet nul zijn als de twee hellingen gelijk zijn. (iv) Alle vier de getallen met dezelfde factor vermenigvuldigen vergroot het plaatje met die factor, dus de teller (numerator) moet een graad (degree) hoger hebben dan de noemer.
+
+</Hint>
+
+<Answer id="p6-a-x" label="$x_3 =$" expr="x1*x2*(y1 - y2)/(x2*y1 - x1*y2)"
+  vars={{ x1: [0.2, 0.4], x2: [0.6, 0.9], y1: [0.7, 0.95], y2: [0.2, 0.5] }}
+  names={{ x1: "x_1", x2: "x_2", y1: "y_1", y2: "y_2" }}
+  mistakes={[
+    { expr: "x1*x2*(y2 - y1)/(x2*y1 - x1*y2)", hint: "Controleer het teken met de eerste test van MIT: neem y2 = 0. Ladder 2 ligt dan op de grond en het snijpunt moet bij x1 liggen. Jouw formule geeft -x1." },
+    { expr: "y1*y2*(x2 - x1)/(x2*y1 - x1*y2)", hint: "Dat is de hoogte van het snijpunt, y3. Een test: neem y2 = 0, zodat ladder 2 op de grond ligt. Jouw formule geeft dan 0, en dat is de hoogte, terwijl x3 gelijk moet zijn aan x1." },
+    { expr: "(y1 - y2)/(x2*y1 - x1*y2)", hint: "Controleer de schaling. Als alle vier de getallen verdubbeld worden, verdubbelt het plaatje en dus ook x3. Jouw formule wordt in plaats daarvan door 2 gedeeld: de factor x1*x2 bovenaan ontbreekt." },
+    { expr: "x1*x2*(y1 - y2)/(x1*y1 - x2*y2)", hint: "Controleer de noemer met evenwijdige ladders, bijvoorbeeld x1 = 1, y1 = 2, x2 = 2, y2 = 4. Die snijden elkaar nooit, dus de noemer moet 0 zijn. De jouwe is 2 - 8 = -6." }
+  ]} />
+
+<Answer id="p6-a-y" label="$y_3 =$" expr="y1*y2*(x2 - x1)/(x2*y1 - x1*y2)"
+  vars={{ x1: [0.2, 0.4], x2: [0.6, 0.9], y1: [0.7, 0.95], y2: [0.2, 0.5] }}
+  names={{ x1: "x_1", x2: "x_2", y1: "y_1", y2: "y_2" }}
+  mistakes={[
+    { expr: "y1*y2*(x1 - x2)/(x2*y1 - x1*y2)", hint: "Controleer het teken: neem x2 = 0, zodat ladder 2 tegen de muur staat. Het snijpunt ligt dan op de muur op hoogte y1. Jouw formule geeft -y1." },
+    { expr: "x1*x2*(y1 - y2)/(x2*y1 - x1*y2)", hint: "Dat is weer x3. Een test: neem x2 = 0, zodat ladder 2 tegen de muur staat. Het snijpunt ligt dan op hoogte y1, maar jouw formule geeft 0." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Elke ladder ligt op een rechte lijn. Schrijf beide lijnen in de vorm die laat zien waar ze de assen snijden, en los de twee vergelijkingen samen op.
+
+<Step title="De twee lijnen">
+
+<Formula label="De lijnen van de twee ladders" tex="\frac{x}{x_1} + \frac{y}{y_1} = 1, \qquad \frac{x}{x_2} + \frac{y}{y_2} = 1" cite="mit" at="Part II, Problem 6(a), p. 2 (MIT's two segments, written as equations by us)" />
+
+Elke vergelijking klopt in beide uiteinden van haar ladder, dus ze is de lijn erdoorheen.
+
+</Step>
+
+<Step title="Bepaal het snijpunt">
+
+Vermenigvuldig de eerste vergelijking met $y_1$ en de tweede met $y_2$, en trek ze van elkaar af. De termen met $y$ vallen weg:
+
+<Formula label="y wegwerken" tex="x\left(\frac{y_1}{x_1} - \frac{y_2}{x_2}\right) = y_1 - y_2 \quad\Longrightarrow\quad x_3 = \frac{x_1 x_2\,(y_1 - y_2)}{x_2 y_1 - x_1 y_2}" cite="mit" at="Part II, Problem 6(a) (our own solution)" />
+
+Elke $x$ verwisselen met de bijbehorende $y$ verwisselt de rollen van de twee assen, dus dat geeft $y_3$ zonder nieuw werk:
+
+<Formula label="Hoogte van het snijpunt" tex="y_3 = \frac{y_1 y_2\,(x_1 - x_2)}{y_2 x_1 - y_1 x_2} = \frac{y_1 y_2\,(x_2 - x_1)}{x_2 y_1 - x_1 y_2}" cite="mit" at="Part II, Problem 6(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De vier tests van MIT. (i) Met $y_2 = 0$: $x_3 = x_1 x_2 y_1/(x_2 y_1) = x_1$. (ii) Het verwisselen van $x$ en $y$ is de spiegeling in de lijn $y = x$, en die verandert elke formule in de andere. (iii) De hellingen zijn $-y_1/x_1$ en $-y_2/x_2$; ze zijn gelijk als $x_2 y_1 = x_1 y_2$, en dat is precies als de noemer nul is. (iv) De tellers hebben graad 3 en de noemer graad 2.
+
+Met getallen: ladder 1 van $(0, 0.8)$ naar $(0.6, 0)$ en ladder 2 van $(0, 0.6)$ naar $(0.8, 0)$ zijn elkaars spiegelbeeld in de lijn $y = x$, dus ze moeten elkaar op die lijn snijden. De formules geven $x_3 = 0.6 \times 0.8 \times 0.2/(0.64 - 0.36) = 0.343$ en $y_3 = 0.8 \times 0.6 \times 0.2/0.28 = 0.343$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Schrijf de vergelijking tussen $x_2$ en $y_2$ op die zegt dat ladder 2 lengte 1 heeft. Houd nu ladder 1 vast en laat ladder 2 ernaartoe bewegen:
+
+<Formula label="Ladder 2 dicht bij ladder 1" tex="x_2 = x_1 + \Delta x, \qquad y_2 = y_1 + \Delta y" cite="mit" at="Part II, Problem 6(b), p. 3" />
+
+Bepaal met impliciet differentiëren de limiet van $\Delta y/\Delta x$ als $\Delta x \to 0$, als functie van $x_1$ en $y_1$.
+
+<Hint>
+
+De ladder is de schuine zijde van een rechthoekige driehoek waarvan de andere zijden langs de grond en de muur liggen.
+
+</Hint>
+
+<Hint>
+
+Terwijl de ladder schuift, is de hoogte van zijn bovenkant een functie van de plaats van zijn voet. De limiet van $\Delta y/\Delta x$ is de afgeleide van die functie bij ladder 1.
+
+</Hint>
+
+<Answer id="p6-b" label="$\lim_{\Delta x \to 0} \dfrac{\Delta y}{\Delta x} =$" expr="-x1/y1"
+  vars={{ x1: [0.2, 0.9], y1: [0.2, 0.9] }}
+  names={{ x1: "x_1", y1: "y_1" }}
+  mistakes={[
+    { expr: "x1/y1", hint: "Controleer het teken. Als de voet naar rechts schuift, komt de bovenkant omlaag, dus de verandering in y is negatief terwijl de verandering in x positief is. Jouw limiet is positief." },
+    { expr: "-y1/x1", hint: "Dat is de helling van de ladder zelf. De vraag is hoe de bovenkant beweegt als de voet beweegt: differentiëren van x^2 + y^2 = 1 geeft 2x + 2y dy/dx = 0, dus y1 komt onderaan." },
+    { expr: "y1/x1", hint: "Dat is de steilheid van de ladder, zonder haar teken. De vraag is hoe de bovenkant beweegt als de voet beweegt: differentieer x^2 + y^2 = 1 en los op naar dy/dx. De uitkomst is negatief, omdat de bovenkant omlaag komt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Elke stand van de ladder voldoet aan de stelling van Pythagoras. Die koppelt de hoogte van de bovenkant aan de plaats van de voet, en de gevraagde limiet is de afgeleide van de ene naar de andere.
+
+<Step title="De lengte van de ladder">
+
+<Formula label="Ladder 2 heeft lengte 1" tex="x_2^2 + y_2^2 = 1" cite="mit" at="Part II, Problem 6(b) (our own solution)" />
+
+Hetzelfde geldt voor ladder 1: $x_1^2 + y_1^2 = 1$.
+
+</Step>
+
+<Step title="Impliciet differentiëren">
+
+Tijdens de beweging voldoen de voet $x$ en de bovenkant $y$ aan $x^2 + y^2 = 1$. Dit is de cirkel uit de les over impliciet differentiëren:
+
+<Formula label="Hoe de bovenkant meebeweegt met de voet" tex="2x + 2y\,\frac{dy}{dx} = 0 \quad\Longrightarrow\quad \lim_{\Delta x \to 0}\frac{\Delta y}{\Delta x} = \frac{dy}{dx} = -\frac{x_1}{y_1}" cite="reading4" at="p. 2 (the circle, done by implicit differentiation)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Neem ladder 1 met $x_1 = 0.6$ en $y_1 = 0.8$, en verplaats de voet naar $0.601$. De bovenkant staat dan op $\sqrt{1 - 0.601^2} = 0.799249$, dus $\Delta y/\Delta x = -0.000751/0.001 = -0.751$. De formule geeft $-0.6/0.8 = -0.75$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Vul $x_2 = x_1 + \Delta x$ en $y_2 = y_1 + \Delta y$ in in je formule voor $x_3$, en gebruik onderdeel (b) om uit te rekenen
+
+<Formula label="De limiet van het snijpunt" tex="X = \lim_{x_2 \to x_1} x_3 = \lim_{\Delta x \to 0} x_3" cite="mit" at="Part II, Problem 6(c), p. 3" />
+
+Vereenvoudig zo ver als je kunt: in het resultaat staat alleen $x_1$. Bepaal daarna $Y = \lim y_3$ uitsluitend met symmetrie; daarin staat alleen $y_1$.
+
+<Hint>
+
+Na het invullen gaan zowel de teller als de noemer van $x_3$ naar nul. Werk de noemer uit en kijk wat er overblijft. Deel daarna teller en noemer door $\Delta x$.
+
+</Hint>
+
+<Hint>
+
+Laat nu $\Delta x \to 0$: $x_2$ wordt $x_1$, en $\Delta y/\Delta x$ wordt de limiet van onderdeel (b). Bedenk tot slot dat ladder 1 lengte 1 heeft.
+
+</Hint>
+
+<Answer id="p6-c-x" label="$X =$" expr="x1^3"
+  vars={{ x1: [0.2, 0.9] }}
+  names={{ x1: "x_1" }}
+  mistakes={[
+    { expr: "x1", hint: "Dat is de voet van ladder 1. Het snijpunt van twee naburige ladders ligt op ladder 1 tussen de muur en de voet, dus X is kleiner dan x1." },
+    { expr: "-x1^3", hint: "Controleer de tekens. De teller van x3 is -x1 x2 maal de verandering in y, en die verandering is negatief, dus X komt positief uit. Een snijpunt van twee ladders in het eerste kwadrant kan geen negatieve x hebben." }
+  ]} />
+
+<Answer id="p6-c-y" label="$Y =$" expr="y1^3"
+  vars={{ y1: [0.2, 0.9] }}
+  names={{ y1: "y_1" }}
+  mistakes={[
+    { expr: "y1", hint: "Dat is de bovenkant van ladder 1, op de muur. Het limietpunt ligt op de ladder onder zijn bovenkant, dus Y is kleiner dan y1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Twee ladders die dicht bij elkaar liggen, snijden elkaar in een punt dat een vaste plaats nadert naarmate ze dichter bij elkaar komen. Dat limietpunt is waar ladder 1 de rand van het gebied raakt.
+
+<Step title="Invullen">
+
+In de formule voor $x_3$ van onderdeel (a) is de teller $x_1 x_2\,(y_1 - y_2) = -x_1 x_2\,\Delta y$. De noemer is
+
+<Formula label="De noemer voor naburige ladders" tex="x_2 y_1 - x_1 y_2 = (x_1 + \Delta x)\,y_1 - x_1\,(y_1 + \Delta y) = y_1\,\Delta x - x_1\,\Delta y" cite="mit" at="Part II, Problem 6(c) (our own solution)" />
+
+Deel teller en noemer door $\Delta x$:
+
+<Formula label="Het snijpunt van naburige ladders" tex="x_3 = \frac{-x_1 x_2\,\dfrac{\Delta y}{\Delta x}}{y_1 - x_1\,\dfrac{\Delta y}{\Delta x}}" cite="mit" at="Part II, Problem 6(c) (our own solution)" />
+
+</Step>
+
+<Step title="Neem de limiet">
+
+Als $\Delta x \to 0$, gaat $x_2 \to x_1$ en $\Delta y/\Delta x \to -x_1/y_1$:
+
+<Formula label="Het limietpunt" tex="X = \frac{x_1^2\cdot\dfrac{x_1}{y_1}}{y_1 + \dfrac{x_1^2}{y_1}} = \frac{x_1^3}{y_1^2 + x_1^2} = x_1^3" cite="mit" at="Part II, Problem 6(c) (our own solution)" />
+
+De laatste stap gebruikt $x_1^2 + y_1^2 = 1$.
+
+</Step>
+
+<Step title="De andere coördinaat, met symmetrie">
+
+Overal $x$ en $y$ verwisselen verandert het hele probleem in zichzelf, en $x_3$ in $y_3$. Dus
+
+<Formula label="Het limietpunt, tweede coördinaat" tex="Y = \lim_{x_2 \to x_1} y_3 = y_1^3" cite="mit" at="Part II, Problem 6(c) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Neem ladder 1 met $x_1 = 0.6$, $y_1 = 0.8$ en ladder 2 met $x_2 = 0.601$, $y_2 = 0.799249$, zoals in de controle van onderdeel (b). De formule van onderdeel (a) geeft $x_3 = 0.2165$, dicht bij $0.6^3 = 0.216$.
+
+Het punt $(X, Y)$ ligt op ladder 1, zoals het hoort: $X/x_1 + Y/y_1 = x_1^2 + y_1^2 = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={1}>
+
+Laat zien dat $X^{2/3} + Y^{2/3} = 1$.
+
+De set van MIT legt uit wat dit betekent. Het punt $(X, Y)$ van onderdeel (c) hangt af van $x_1$ en $y_1$. Het is het enige punt van ladder 1 dat ook op de rand ligt van het gebied dat alle ladders samen bestrijken.
+
+<Hint>
+
+Neem de macht $2/3$ van $X = x_1^3$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De machten heffen elkaar op, en wat overblijft is de lengte van de ladder.
+
+<Step title="De vergelijking van de rand">
+
+<Formula label="De rand van het bestreken gebied" tex="X^{2/3} + Y^{2/3} = \left(x_1^3\right)^{2/3} + \left(y_1^3\right)^{2/3} = x_1^2 + y_1^2 = 1" cite="mit" at="Part II, Problem 6(d) (our own solution)" />
+
+De rand van het gebied is dus de kromme van Opgave 2.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Dit past bij Opgave 2, van de andere kant bekeken. Daar sneed de raaklijn in een punt $(x_0, y_0)$ van de kromme de assen bij $x_0^{1/3}$ en $y_0^{1/3}$. In het punt $(X, Y) = (x_1^3, y_1^3)$ zijn die snijpunten $x_1$ en $y_1$: de raaklijn aan de rand is ladder 1 zelf. Elke ladder raakt de rand in één punt, en de rand is de kromme waaraan alle ladders raaklijnen zijn. Daarom draagt elke raaklijn van Opgave 2 tussen de assen een stuk met lengte 1: dat stuk is een ladder.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel I van Problem Set 3 van MIT (10 punten bij MIT, hier zonder score) is een lijst korte oefeningen uit sectie E van de Supplementary Notes van het vak. David Jerison, die ze schreef, schreef ook de uitwerkingen, in sectie S. Beide staan op MIT OpenCourseWare onder dezelfde licentie als de rest van het vak, dus ze zijn hier niet herschreven: open [de oefeningen (sectie E)](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/e_exrcs_scsn_1_7/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT (sectie S)](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/s_solutns_exrcis/).
+
+Een oefeningnummer zoals 2C-5 betekent sectie 2 (toepassingen van het differentiëren), groep C, oefening 5. MIT gaf deze op, college voor college:
+
+| Voor | Oefeningen in sectie E |
+|---|---|
+| College 11: [maximum- en minimumproblemen](/courses/18-01/max-min-problems) | 2C-1, 2C-2, 2C-5, 2C-11, 2C-13 |
+| College 12: [gekoppelde veranderingssnelheden](/courses/18-01/related-rates) | 2E-2, 2E-3, 2E-5, 2E-7 |
+
+Voor college 13 ([de methode van Newton](/courses/18-01/newtons-method)) gaf MIT alleen leesstof op, en de oefeningen bij college 14 komen met Problem Set 4.
