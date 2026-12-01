@@ -1,0 +1,24 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-1/8.01/8-01-problem-set-7.mdx / content-nl/year-1/8.01/8-01-problem-set-7.mdx.
+
+What I checked first for this problem set. Every statement asks what its answer box checks. 1(a) and 1(b) ask "in joule" with "Typ ook het teken" (the boxes take signed values in J); 1(c) "in joule"; 1(d) lists $m$, $\mu_k$, $g$ and $d$ and says that $\mu_k$ is the coefficient of the floor; 1(e) "in meter". Problem 2 lists $v_A$, $b$, $d$, $g$, $k$, $m_A$, $m_B$ and asks for the compression (box label "Indrukking"). 3(a) and 3(b) list $m$, $\phi$, $v_0$, $g$, $\mu$, $R$, and 3(a) asks for the sign. The typing instructions match (1%, three significant figures, units, minus sign, $g = 9.8$, the three formula examples). All 21 listed-mistake hints say the same as in English (signs, units, path length, half versus whole circle, which part of the weight points to the centre). Every `<Answer>` attribute apart from labels and hint text is unchanged. Hints and solutions keep their meaning; "het neemt in grootte toe met de afstand" in 1(d) is a correct sharpening of "it grows" for a negative quantity.
+
+Terms match the extract and the reviewed 8.01 lessons: arbeid, wrijvingskracht, dynamische wrijving(scoëfficiënt), normaalkracht, de wet van arbeid en kinetische energie, conservatieve and niet-conservatieve kracht, veerconstante, ontspannen lengte (as in the 8.01 lessons), spankracht, impuls, centripetale versnelling and kracht, resulterende kracht. Weight is "de zwaartekracht" throughout (decision 24); no zwaarte-energie is needed on this page. Brackets: first use, none nested, none on Step titles or in link text. Prose numbers are Dutch ("0,2", "0,3", "17,4 J", "4,01 J", "7,58 N"). No em dashes; no stand-alone English in `\text{}`.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Opgave 1, statement: "Neem aan dat de overgang tussen het vlak en de vloer glad verloopt" | minor | In mechanics "glad" means frictionless, so a reader can take this as an assumption about friction at the join. The English means a rounded join without a bump, so that the speed is kept. | "Neem aan dat het vlak vloeiend overgaat in de vloer, zodat het voorwerp zijn snelheid (speed) houdt …" |
+| 2 | Opgave 1(a), Step "De arbeid": "De verplaatsing heeft de lengte $l$ en wijst het vlak af. De wrijvingskracht wijst het vlak op"; 1(b) Het idee "de verplaatsing wijst het vlak af" | minor | "wijst het vlak af" also parses as "afwijzen" (rejects the plane); "wijst het vlak op" is unusual. The page itself later says "langs de helling omlaag". | "wijst langs het vlak omlaag" / "wijst langs het vlak omhoog" |
+| 3 | Frontmatter summary: "twee blokken die aan elkaar vast blijven zitten, een strook oversteken waarvan … en daarna een veer indrukken" | minor | After the comma "een strook oversteken" reads as a new list item without a subject; the link with "twee blokken die" is lost. | "twee blokken die aan elkaar vast blijven zitten, samen een strook oversteken waarvan de wrijving met de afstand toeneemt en daarna een veer indrukken" |
+| 4 | Opgave 2, Step "De veer": "Zolang de veer ingedrukt wordt, duwt ze terug" | minor | "ingedrukt wordt" is the process of being pressed in; the spring pushes back whenever it is compressed (a state). | "Zolang de veer ingedrukt is, duwt ze terug" |
+| 5 | Opgave 3(b), mistake hint for `m*v0^2/R - m*g*sin(phi)`: "Het lichaam gaat langzamer op de weg van A naar B" | minor | "gaat langzamer" (moves more slowly) for "slows down". | "Het lichaam wordt langzamer op de weg van A naar B" |
+| 6 | Opgave 1(e), Check: "zoals moet voor een voorwerp dat in rust begint"; Opgave 1(c), Het idee: "en het voorwerp begint zonder" | minor | "zoals moet" lacks "het"; "begint zonder" leaves out its object. | "zoals het moet voor een voorwerp …"; "en het voorwerp begint zonder kinetische energie" |
+| 7 | Opgave 2, Het idee: "Drie fasen, drie gereedschappen." | minor | "gereedschappen" is literal for "tools" (hand tools). | "Drie fasen, drie hulpmiddelen." |
+| 8 | Opgave 3(a), mistake hint: "Controleer een horizontale tafel, waar phi nul is" | minor | One checks a case, not a table. | "Controleer het geval van een horizontale tafel, waar phi nul is" |
+
+Overall: a faithful and careful translation. Every statement, box, listed-mistake hint and solution says what the English says, and the physics words are right (weight as de zwaartekracht, the work of friction growing "in grootte", the tension at B). The findings are small wording points; the most useful is "glad" for the join, which a Dutch reader could read as "frictionless".
+
+English page: no slips found.
+
+## Resolution (2026-12-01, by the translator)
+
+All 8 minor findings fixed (no errors were found). Status set to reviewed. Parity check: OK.

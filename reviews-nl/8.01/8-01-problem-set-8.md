@@ -1,0 +1,24 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-1/8.01/8-01-problem-set-8.mdx / content-nl/year-1/8.01/8-01-problem-set-8.mdx.
+
+What I checked first for this problem set. Every statement asks what its answer box checks, with the same "uitgedrukt in" lists as in English: 1(a) and 1(b) $g$, $k$, $R$, $m$; 2(a) and 2(b) $m$, $g$, $l$, $v_0$; 3(a) and 3(b) $k$, $R$, $g$, $m$; 3(c) $k$, $R$, $g$; 4(a) to 4(d) $m$, $G$, $M_E$, $R_E$; 5(b) $x$, $a$, $U_0$ with "Tel een kracht in de $+x$-richting als positief"; 5(c) $a$, $m$, $U_0$. The typing instructions match (`v0`, `U0`, `ME`, `RE`, `exp( )`, `exp(-1)` for $1/e$), and the self-marked sketch of 5(a) is explained as in English. All 41 listed-mistake hints say the same as in English (normal force alone versus both forces at the top, the climb of 2R or 2l, momentum through sticking collisions, orbit versus zero-energy speed, the factor 1/a², difference versus sum of negative energies). Every `<Answer>` attribute apart from labels and hint text is unchanged; the Plot point label "keerpunt" is reader text. Hints and solutions keep their meaning.
+
+Terms match the extract and the reviewed 8.01 lessons: veerconstante, ontspannen lengte, indrukking, uitrekking, mechanische energie, veerenergie, "zwaarte-energie" for $mgh$ (1(b), 2(a)) and "gravitatie-energie" for $-GMm/r$ (Opgave 4), as decision 25 asks; spankracht, impuls, stoot for impulse (decision 6), ontsnappingssnelheid, projectiel, cirkelbaan, gebonden, keerpunt, potentiaalput, stabiel evenwicht. Weight is "de zwaartekracht" (decision 24). Brackets: first use, none on Step titles or in link text; "(vergelijking (14.17), pagina 14-27)" nests only an equation number, as the English and other reviewed Dutch pages do. Prose numbers are Dutch ("7,0 m/s", "11,2 km/s", "7,91 km/s", "22,05 J"). No em dashes; no stand-alone English in `\text{}`.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Opgave 5(c), Step "De energie van de beweging": "Het deeltje staat stil bij $x = a$, dus $E = U(a)$" | minor | "staat stil" can read as "is at rest there", for a particle that stops only for a moment and turns back (the statement rightly says "staat het even stil"). | "Het deeltje staat bij $x = a$ even stil, dus …" |
+| 2 | Frontmatter summary: "een bal aan een touwtje dat bovenaan zijn cirkel wordt losgemaakt" | minor | "dat" refers to "het touwtje", so the string is what gets untied; in the problem the ball comes loose from the string. | "een bal aan een touwtje die bovenaan zijn cirkel loskomt" |
+| 3 | Opgave 3(a), Step "Energie van boven naar onder": "De veerenergie is aan beide uiteinden dezelfde en valt weg" | minor | On this page "uiteinde" is used for the ends of the spring, so "beide uiteinden" reads as the two ends of the spring, not the two ends of the path. | "De veerenergie is bovenaan en onderaan dezelfde en valt weg" |
+| 4 | Opgave 2(b), statement: "Daar is hij een horizontale afstand $d$ van het laagste punt van de cirkel." | minor | "op" is missing. | "Daar is hij op een horizontale afstand $d$ van het laagste punt van de cirkel." |
+| 5 | Opgave 2(b), mistake hint for `2*sqrt(l*(v0^2 - 2*g*l)/g)`: "Dit neemt de klim van de onderkant naar de top als l. De bal stijgt de hele diameter, 2l." | minor | "neemt … als l" is a calque of "takes … as l"; "stijgt de hele diameter" lacks "over". | "Dit neemt voor de klim van de onderkant naar de top l. De bal stijgt over de hele diameter, 2l." |
+| 6 | Opgave 2(a), Step "De snelheid op de top": "De aantekeningen schrijven het behoud van mechanische energie als" | minor | The subject term "behoud van (mechanische) energie" never gets its English bracket on this page (the link text in the introduction cannot carry it). | "het behoud van mechanische energie (conservation of mechanical energy) als" |
+| 7 | Opgave 5(b), Check: "Ver van de oorsprong sterft ze uit" | minor | Calque of "dies away". | "Ver van de oorsprong wordt ze verwaarloosbaar klein" |
+| 8 | Opgave 3(a), Check: "zoals moet als alleen de zwaartekracht netto arbeid verricht"; Opgave 3(c), Check: "Laat $\varphi$ de hoek … zijn" | minor | "zoals moet" lacks "het"; "Laat … zijn" copies "Let φ be". | "zoals het moet als …"; "Noem $\varphi$ de hoek in het middelpunt van de ring tussen de richting recht omlaag en het voorwerp" |
+
+Overall: a faithful translation with the right physics words and the two potential-energy terms of decision 25 in the right places. Every statement, box, listed-mistake hint and solution matches the English, including the subtle points (both forces towards the centre at the top, the spring that is equally long at top and bottom, momentum through both sticking collisions). The findings are small wording points; none changes an answer.
+
+English page: no slips found.
+
+## Resolution (2026-12-01, by the translator)
+
+All 8 minor findings fixed (no errors were found). Status set to reviewed. Parity check: OK.
