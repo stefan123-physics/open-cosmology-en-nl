@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { SpeakerIcon, useSpeech, VoicePanel } from "./SpeechProvider";
 import { useDocumentLang } from "@/lib/i18n/use-document-lang";
 import { useT } from "@/lib/i18n/use-lang";
@@ -10,6 +10,8 @@ export function ReadPageControls() {
   const s = useSpeech();
   const t = useT();
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => setOpen(false), []);
   const lang = useDocumentLang();
   if (!s?.supported) return null;
   const reading = s.session?.scope === "page";
@@ -31,10 +33,10 @@ export function ReadPageControls() {
           {b}
         </button>
       </div>
-      <button className="secondary small" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button ref={toggleRef} className="secondary small" aria-expanded={open} onClick={() => setOpen(!open)}>
         {t["read.voiceSpeed"]}
       </button>
-      {open && <VoicePanel ctx={s} lang={lang} />}
+      {open && <VoicePanel ctx={s} lang={lang} onClose={close} toggleRef={toggleRef} />}
       <span className="read-hint muted small">{t["read.tip"]}</span>
     </div>
   );

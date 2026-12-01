@@ -2,7 +2,7 @@
 import { useT } from "@/lib/i18n/use-lang";
 import { fill } from "@/lib/i18n/dict";
 import { go } from "@/lib/stale";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { chooseVoice, guessGender, hasBothGenders, languageVoices, loadVoices, type VoiceStyle } from "@/lib/voices";
 import { collectChunks, regionLabel, selectionChunks, type Chunk } from "@/lib/read-text";
@@ -447,12 +447,14 @@ function PlayerBar({
 }) {
   const { session, playing, index } = ctx;
   const t = useT();
+  const gearRef = useRef<HTMLButtonElement>(null);
+  const closePanel = useCallback(() => setPanelOpen(false), [setPanelOpen]);
   if (!session) return null;
   const pct = Math.round(((index + (playing ? 0.5 : 0)) / session.total) * 100);
   return (
     <div className="tts-bar" role="region" aria-label={t["tts.player"]} data-noread>
       <div className="tts-progress" style={{ width: `${pct}%` }} />
-      {panelOpen && <VoicePanel ctx={ctx} lang={lang} inBar />}
+      {panelOpen && <VoicePanel ctx={ctx} lang={lang} inBar onClose={closePanel} toggleRef={gearRef} />}
       <div className="tts-row">
         <div className="tts-info">
           <span className="tts-now">{playing ? t["tts.reading"] : t["tts.paused"]}</span>
@@ -478,6 +480,7 @@ function PlayerBar({
             ■
           </button>
           <button
+            ref={gearRef}
             className={`icon ${panelOpen ? "on" : ""}`}
             onClick={() => setPanelOpen(!panelOpen)}
             aria-expanded={panelOpen}
@@ -492,14 +495,52 @@ function PlayerBar({
   );
 }
 
-export function VoicePanel({ ctx, lang, inBar = false }: { ctx: Ctx; lang: string; inBar?: boolean }) {
+/**
+ * Voice and speed settings. With `onClose`, a press anywhere outside the panel (or Escape) closes it; a press on
+ * `toggleRef` is left to the button's own click, which toggles it, so the panel does not close and reopen at once.
+ */
+export function VoicePanel({
+  ctx,
+  lang,
+  inBar = false,
+  onClose,
+  toggleRef,
+}: {
+  ctx: Ctx;
+  lang: string;
+  inBar?: boolean;
+  onClose?: () => void;
+  toggleRef?: RefObject<HTMLElement | null>;
+}) {
   const { settings, setSettings, voices, bothGenders, current } = ctx;
   const list = languageVoices(voices, lang);
   const hasNext = typeof document !== "undefined" && !!document.querySelector("[data-next-href]");
   const t = useT();
   const [a, b] = bothGenders ? [t["read.female"], t["read.male"]] : [t["read.higher"], t["read.lower"]];
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!onClose) return;
+    const onPointer = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (panelRef.current?.contains(target) || toggleRef?.current?.contains(target)) return;
+      onClose();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      onClose();
+      toggleRef?.current?.focus();
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [onClose, toggleRef]);
   return (
-    <div className={`tts-panel ${inBar ? "in-bar" : ""}`}>
+    <div ref={panelRef} className={`tts-panel ${inBar ? "in-bar" : ""}`}>
       <div className="tts-field">
         <span className="tts-field-label">{t["read.voice"]}</span>
         <div className="seg" role="radiogroup" aria-label={t["read.voice"]}>
