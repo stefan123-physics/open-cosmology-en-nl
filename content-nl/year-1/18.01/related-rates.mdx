@@ -1,0 +1,136 @@
+---
+translatedFrom: "b6927da1c0fa"
+status: reviewed
+title: "Meer maxima en minima, en gekoppelde veranderingssnelheden"
+summary: "Maximum- en minimumproblemen hebben vaak een nevenvoorwaarde: de doos zonder deksel met een vast volume en de kleinste oppervlakte blijkt een grondvlak te hebben dat twee keer zo breed is als de doos hoog is, een schaalvrij antwoord dat je het snelst bereikt met impliciet differentiëren. Problemen met gekoppelde veranderingssnelheden vragen dezelfde vaardigheden: schrijf een vergelijking op die de veranderende grootheden met elkaar verbindt, differentieer haar naar de tijd, en vul pas daarna de getallen in."
+quiz:
+  - question: "Een doos zonder deksel heeft een vierkant grondvlak met zijde $x$, een hoogte $y$ en een vast volume. Bij de kleinste oppervlakte is $x/y$…"
+    choices: ["1", "2", "1/2", "$2^{1/3}$"]
+    explanation: "Minimaliseren van $A = x^2 + 4V/x$ geeft $x^3 = 2V$; dan is $y = V/x^2$ en $x/y = 2$: het grondvlak is twee keer zo breed als de doos hoog is."
+  - question: "Wanneer vul je bij een probleem met gekoppelde veranderingssnelheden de getalwaarden in?"
+    choices: ["Vóór het differentiëren", "Na het differentiëren", "Het maakt niet uit", "Nooit"]
+    explanation: "Grootheden die veranderen, moeten variabelen blijven terwijl je differentieert; een getal heeft afgeleide nul. Vul de waarden daarna in."
+  - question: "Een radar op 30 ft van een weg meet je afstand $D = 50$ ft, die met 80 ft/s afneemt. Hoe snel rijd je langs de weg?"
+    choices: ["80 ft/s", "64 ft/s", "100 ft/s", "50 ft/s"]
+    explanation: "Met $30^2 + x^2 = D^2$ is $x = 40$ en $x\\,\\dot x = D\\,\\dot D$, dus $\\dot x = 50 \\times (-80)/40 = -100$ ft/s: 100 ft/s, boven de maximumsnelheid van 95 ft/s."
+  - question: "Een ladder van 5,0 m staat tegen een muur. Zijn voet glijdt met 0,40 m/s van de muur weg. Als de voet 3,0 m van de muur staat, beweegt de bovenkant omlaag met…"
+    choices: ["0,40 m/s", "0,30 m/s", "0,53 m/s", "0,24 m/s"]
+    explanation: "$x^2 + y^2 = 25$ geeft $x\\dot x + y\\dot y = 0$; met $x = 3$, $y = 4$: $\\dot y = -3 \\times 0.40/4 = -0.30$ m/s."
+flashcards:
+  - front: "Strategie voor gekoppelde veranderingssnelheden"
+    back: "1. Maak een tekening, geef de grootheden die veranderen een naam, en schrijf de vergelijkingen op die ze verbinden. 2. Differentieer naar de tijd. 3. Vul pas dan de gegeven waarden in."
+  - front: "Open doos met vast volume, vierkant grondvlak, kleinste oppervlakte"
+    back: "Zijde van het grondvlak $x = (2V)^{1/3}$, hoogte $y = x/2$: het grondvlak is twee keer zo breed als de doos hoog is. Oppervlakte $A = 3\\cdot 2^{2/3}\\,V^{2/3}$."
+  - front: "Waarom geef je antwoorden als dimensieloze verhoudingen?"
+    back: "Verhoudingen zoals $x/y$ of $A/V^{2/3}$ hangen niet af van de grootte of de eenheden, dus ze beschrijven de optimale vorm op elke schaal."
+leadsTo:
+  - "De methode van Newton: nog een toepassing van de raaklijn."
+  - "De wet van Hubble is een resultaat van gekoppelde veranderingssnelheden: differentiëren van ℓ = a(t)ℓ_c geeft v = Hℓ."
+---
+
+College 12 maakt eerst de maximum- en minimumproblemen af en introduceert daarna problemen met **gekoppelde veranderingssnelheden** (related rates), die dezelfde vaardigheden vragen: woorden omzetten in een tekening, de grootheden een naam geven, en de vergelijkingen opschrijven die ze verbinden (transcript, pagina's 1, 11).
+
+## De minimale waarde, of waar het minimum ligt?
+
+Jerison opent met de draad uit de vorige pagina die in twee vierkanten wordt geknipt, en maakt daarmee iets over taalgebruik duidelijk (transcript, pagina's 1–5). De kleinste oppervlakte (area) is $\tfrac1{32}$, en die wordt bereikt in $x = \tfrac12$. "Wat is het minimum?" beantwoord je met de **waarde**, $\tfrac1{32}$; "waar wordt het minimum bereikt?" met $x = \tfrac12$. Sommige auteurs bedoelen met het "minimumpunt" (minimum point) nog iets anders: het punt $(\tfrac12, \tfrac1{32})$ op de grafiek. Stel je vraag dus duidelijk, en geef een duidelijk antwoord (pagina's 3, 5).
+
+Nog twee opmerkingen bij dat voorbeeld. Zoek zowel de grootste als de kleinste waarde, want je weet pas of een stationair punt (critical point) het maximum of het minimum geeft als je vergelijkt (pagina 4). En de "grootste oppervlakte", $\tfrac1{16}$, wordt alleen bereikt in de limiet (limit), als één vierkant krimpt tot niets, en dat valt strikt genomen buiten de regels van het probleem: een eerlijk antwoord zegt dat (pagina 4).
+
+## Een doos zonder deksel
+
+Zoek de doos zonder deksel met een vast volume $V$ en de kleinste oppervlakte (transcript, pagina's 5–9). Jerison geeft vooraf één feit: de beste doos heeft een **vierkant grondvlak** (square base). Dat is een apart probleem met één variabele, over de rechthoek met de kleinste omtrek (perimeter); beide tegelijk oplossen is werk voor de analyse in meer variabelen (multivariable calculus), pagina's 6 en 9. Neem een grondvlak van $x$ bij $x$ en een hoogte $y$:
+
+<Formula label="Volume en oppervlakte van de open doos" tex="V = x^2 y, \qquad A = x^2 + 4xy" cite="reading2" at="p. 5" />
+
+Het volume is een **nevenvoorwaarde** (constraint): het legt $y = V/x^2$ vast, dus $A = x^2 + 4V/x$ (pagina 6). Dan
+
+<Formula label="Stationair punt" tex="A' = 2x - \frac{4V}{x^2} = 0 \;\Rightarrow\; x^3 = 2V, \quad x = 2^{1/3}V^{1/3}" cite="reading2" at="p. 6" />
+
+[Het transcript heeft in deze stap even $2v/x^2$ en $2x^3$; Jerison verbetert het tot $x^3 = 2V$.] Is dit de beste doos of de slechtste? Controleer de uiteinden: $x$ loopt van 0 tot $\infty$ (met $V$ vast begrenst niets $x$ naar boven), en $A \to \infty$ aan beide uiteinden, dus het ene stationaire punt is het minimum (pagina 7). De tweede afgeleide (second derivative) is het ermee eens, $A'' = 2 + 8V/x^3 > 0$, al raadt Jerison die test in het algemeen niet aan (pagina's 7–8).
+
+**Wat is het antwoord?** De afmetingen zijn $x = 2^{1/3}V^{1/3}$ en $y = V/x^2 = 2^{-2/3}V^{1/3}$, en de kleinste oppervlakte is
+
+<Formula label="Kleinste oppervlakte" tex="A = x^2 + \frac{4V}{x} = 3\cdot 2^{2/3}\,V^{2/3}" cite="reading2" at="p. 8" />
+
+[Het college geeft de oppervlakte als $3\cdot 2^{1/3}V^{2/3}$ en de hoogte als $2^{2/3}V^{1/3}$, voordat het $2^{-2/3}V^{1/3}$ gebruikt; de waarden hier volgen uit $x^3 = 2V$. De verhouding $x/y = 2$ hieronder verandert daardoor niet; de dimensieloze oppervlakte $A/V^{2/3}$ is daarom $3\cdot 2^{2/3}$, niet de $3\cdot 2^{1/3}$ van het college.]
+
+De betere antwoorden zijn **dimensieloos** (dimensionless), zie pagina's 8–9. $A/V^{2/3} = 3\cdot 2^{2/3}$ is een zuiver getal, hetzelfde in alle eenheden en op elke schaal. Het beste van alles is de **vorm**:
+
+<Formula label="De optimale vorm" tex="\frac{x}{y} = \frac{2^{1/3}V^{1/3}}{2^{-2/3}V^{1/3}} = 2" cite="reading2" at="p. 9" />
+
+De beste open doos heeft een grondvlak dat twee keer zo breed is als de doos hoog is, hoe groot ze ook is.
+
+## Hetzelfde probleem met impliciet differentiëren
+
+Een snellere weg naar de vorm: beschouw $y$ als een impliciete functie (implicit function) van $x$ (transcript, pagina 10). Differentieer de nevenvoorwaarde, met $V$ constant, en de oppervlakte:
+
+<Formula label="Impliciet differentiëren" tex="0 = 2xy + x^2 y' \;\Rightarrow\; y' = -\frac{2y}{x}; \qquad \frac{dA}{dx} = 2x + 4y + 4xy' = 2x - 4y" cite="reading2" at="p. 10" />
+
+Als je $dA/dx = 0$ stelt, krijg je meteen $x/y = 2$. Het is sneller en komt uit op het schaalvrije antwoord; het nadeel is dat het je niet vertelt of het stationaire punt een maximum, een minimum of geen van beide is (pagina's 10–11).
+
+## Gekoppelde veranderingssnelheden: een radarcontrole
+
+De politie staat op 30 ft van een rechte weg. Haar radar ziet je auto op 50 ft afstand, terwijl die langs de lijn van de radar nadert met 80 ft/s. De maximumsnelheid (speed limit), 65 mph, is ongeveer 95 ft/s. Rijd je te hard (transcript, pagina's 11–12; aantekeningen, pagina 1)?
+
+Bepaal eerst **wat er verandert**. Noem $x$ de afstand van de auto langs de weg tot het punt dat het dichtst bij de politie ligt, en $D$ zijn afstand tot de radar. Beide veranderen met de tijd $t$; de 30 ft niet. Op dit moment is $D = 50$ en, uit de 3-4-5-driehoek, $x = 40$. De radar meet $\dot D = dD/dt = -80$ ft/s, negatief omdat $D$ afneemt (aantekeningen, pagina 1). **Vul de getallen nog niet in.** Schrijf de vergelijking op die op elk moment geldt, en differentieer haar:
+
+<Formula label="Pythagoras, gedifferentieerd" tex="30^2 + x^2 = D^2 \;\Rightarrow\; 2x\,\dot x = 2D\,\dot D \;\Rightarrow\; \dot x = \frac{D\,\dot D}{x}" cite="reading1" at="p. 1" />
+
+Vul nu de waarden in: $\dot x = 50 \times (-80)/40 = -100$ ft/s. Met 100 ft/s rijd je te hard (aantekeningen, pagina 1). [Het transcript zet dit voorbeeld aan het eind van het college op en laat de berekening voor de volgende keer; de aantekeningen maken haar af.]
+
+De aantekeningen vergelijken twee wegen (pagina 2): $D = (30^2 + x^2)^{1/2}$ differentiëren geeft hetzelfde antwoord met meer werk, dus differentieer de vergelijking in haar **eenvoudigste algebraïsche vorm**. De algemene strategie:
+
+1. Maak een tekening. Kies de variabelen en stel de vergelijkingen op.
+2. Bepaal de afgeleiden (derivatives).
+3. Vul de gegeven waarden in, pas **na** het bepalen van de afgeleiden.
+
+## Gekoppelde veranderingssnelheden: een kegel vullen
+
+Een kegelvormige tank, met de punt omlaag, is 10 ft hoog en heeft bovenaan een straal (radius) van 4 ft. Er stroomt water in met 2 ft³/min. Hoe snel stijgt het waterpeil als het water 5 ft diep is (aantekeningen, pagina's 2–3)?
+
+Het water vormt een kleinere kegel (cone) met straal $r$ en hoogte $h$, met $V = \tfrac13\pi r^2 h$. De sleutel is de doorsnede (cross-section): met gelijkvormige driehoeken (similar triangles) is $r/h = 4/10$, dus $r = \tfrac25 h$ en
+
+<Formula label="Volume uitgedrukt in de hoogte" tex="V = \frac{\pi}{3}\left(\frac{2}{5}h\right)^2 h = \frac{4\pi}{75}\,h^3, \qquad \frac{dV}{dt} = \frac{4\pi}{25}\,h^2\,\frac{dh}{dt}" cite="reading1" at="p. 3" />
+
+Met $dV/dt = 2$ en $h = 5$: $2 = \tfrac{4\pi}{25} \times 25\,\dot h$, dus $\dot h = 1/(2\pi) \approx 0.16$ ft/min (aantekeningen, pagina 3).
+
+De aantekeningen eindigen met nog twee gevallen van hetzelfde idee (één uit Opgavenset 3), waarin de vraag is hoe gevoelig de ene gemeten grootheid is voor een andere, zoals bij de inschatting of een planetoïde (asteroid) de Aarde zal raken (aantekeningen, pagina's 3–4).
+
+<WorkedExample title="Een glijdende ladder">
+<Problem>
+Een ladder van 5,0 m staat schuin tegen een muur. Zijn voet glijdt met 0,40 m/s van de muur weg. Hoe snel glijdt de bovenkant omlaag als de voet 3,0 m van de muur staat?
+</Problem>
+<Step title="Vergelijking">
+Met $x$ de afstand van de voet tot de muur en $y$ de hoogte van de bovenkant: $x^2 + y^2 = 5.0^2$ op elk moment.
+</Step>
+<Step title="Differentiëren">
+$2x\dot x + 2y\dot y = 0$, dus $\dot y = -x\dot x/y$.
+</Step>
+<Step title="Waarden">
+Voor $x = 3.0$ m, $y = 4.0$ m: $\dot y = -3.0 \times 0.40/4.0 = -0.30$ m/s. De bovenkant beweegt met 0,30 m/s omlaag, en steeds sneller naarmate de ladder vlakker komt te liggen, omdat $y$ in de noemer krimpt.
+</Step>
+</WorkedExample>
+
+<WorkedExample title="Een ballon opblazen">
+<Problem>
+Er wordt lucht in een bolvormige ballon gepompt met 10 liter per seconde ($0.010$ m³/s). Hoe snel groeit de straal als die 20 cm is?
+</Problem>
+<Step title="Vergelijking en afgeleide">
+$V = \tfrac43\pi r^3$, dus $\dfrac{dV}{dt} = 4\pi r^2\,\dfrac{dr}{dt}$.
+</Step>
+<Step title="Waarden">
+$\dot r = 0.010/(4\pi \times 0.20^2) \approx 0.020$ m/s, ongeveer 2 cm per seconde. Bij twee keer de straal is de oppervlakte vier keer zo groot, dus groeit de straal vier keer zo langzaam.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="De wet van Hubble als gekoppelde veranderingssnelheid">
+In een uitdijend heelal is de afstand tussen twee sterrenstelsels (galaxies) $\ell = a(t)\,\ell_c$, waarbij $\ell_c$ een vaste meebewegende afstand (comoving distance) is en $a(t)$ de schaalfactor (scale factor). Differentieer naar de tijd, zoals bij elk probleem met gekoppelde veranderingssnelheden: $v = d\ell/dt = \dot a\,\ell_c = (\dot a/a)\,\ell$. De terugwijksnelheid (recession speed) is evenredig met de afstand, met dezelfde factor $H = \dot a/a$ voor elk paar sterrenstelsels. Dat is de wet van Hubble (Hubble's law), en 8.286 leidt haar precies zo af.
+</Callout>
+
+## Samenvatting
+
+- Onderscheid de minimale **waarde** van de plaats **waar** ze bereikt wordt; zoek zowel de grootste als de kleinste waarde.
+- Problemen met een nevenvoorwaarde: gebruik de nevenvoorwaarde om een variabele te elimineren, zoek dan de stationaire punten en controleer de uiteinden. De open doos met vast volume heeft grondvlak $= 2 \times$ hoogte.
+- De beste antwoorden zijn vaak dimensieloze verhoudingen, geldig op elke schaal. Impliciet differentiëren (implicit differentiation) bereikt ze het snelst, maar zegt niet of het punt een maximum of een minimum is.
+- Gekoppelde veranderingssnelheden: tekening en variabelen, vergelijking, differentiëren naar de tijd, dan de getallen invullen.
+- Radarcontrole: $\dot x = D\dot D/x = -100$ ft/s. Kegel: $\dot h = 1/(2\pi)$ ft/min bij $h = 5$ ft.
