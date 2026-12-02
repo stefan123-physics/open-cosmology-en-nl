@@ -2657,6 +2657,53 @@ Terms settled in the 2026-12-01 runs (review files in `reviews-nl/8.01/`, `revie
 | tangent at a point | de raaklijn in $x = 0$ | "raaklijn aan" a curve | 18-01-problem-set-4 |
 | "ours" (added by this site) | die wij hebben toegevoegd | never "die van ons zijn" | 18-01-problem-set-4 |
 
+## Additions of 2026-12-02
+
+Terms settled in the 2026-12-02 run (review files in `reviews-nl/18.01/18-01-problem-set-8.md`, `reviews-nl/18.02/`, `reviews-nl/8.02/`). For the owner to look over.
+
+| English | Nederlands | Note | Page |
+|---|---|---|---|
+| catenary | de kettinglijn | | 18-01-problem-set-8 |
+| catenoid | de catenoïde | | 18-01-problem-set-8 |
+| hyperbolic cosine / sine | de cosinus hyperbolicus / de sinus hyperbolicus | | 18-01-problem-set-8 |
+| soap film | het zeepvlies | | 18-01-problem-set-8 |
+| method of disks | de schijvenmethode | | 18-01-problem-set-8 |
+| Gaussian integral | de integraal van Gauss | | 18-01-problem-set-8 |
+| the lesson's rule for ∫dx/xᵖ | de regel voor machten | never "machtsregel" (that is the differentiation rule) | 18-01-problem-set-8 |
+| k-th root | de $k$-demachtswortel | Woordenlijst form | 18-01-problem-set-8 |
+| parabola opening downwards | met de opening naar beneden | never "die naar beneden opent" | 18-01-problem-set-8 |
+| get r alone / isolate | maak $r$ vrij | never "zet apart" (= set aside) | 18-01-problem-set-8 |
+| comparison (convergence test) | vergelijken (met een andere functie) | not "vergelijking", which reads as "equation" | 18-01-problem-set-8 |
+| minimisation problem | het minimumprobleem | | 18-01-problem-set-8 |
+| de driehoek, de cirkel, de dipool, de staaf, de ring, de bol | hij/zijn | masculine; "de bel": avoid the pronoun (Van Dale: feminine) | 18-01-problem-set-8, 8.02 |
+| cross product | het uitproduct | main term in 18.02; 8.01 pages mostly write "vectorproduct" in their body: owner to decide whether to bring them in line | determinants-and-cross-product |
+| triple product | het gemengd product | drop the "?" in the main list | determinants-and-cross-product |
+| entry (of a matrix) | het element | | matrices |
+| row / column | de rij / de kolom | | matrices |
+| minor / minors | de minor / de minoren | no English bracket | determinants-and-cross-product |
+| cofactor method | de cofactormethode | | determinants-and-cross-product |
+| expansion along the first row | de ontwikkeling naar de eerste rij | | determinants-and-cross-product |
+| linear change of coordinates | de lineaire coördinatentransformatie | | matrices |
+| linear system | het stelsel lineaire vergelijkingen | | matrices |
+| box | de rechthoek (2D), het blok (3D) | | determinants-and-cross-product |
+| checkerboard of signs | het schaakbord van tekens | | determinants-and-cross-product |
+| complementary angle | de complementaire hoek | | dot-product |
+| right-hand rule wording | buig de vingers van je rechterhand …; de duim van je rechterhand wijst … | never "de rechterhand buigt/geeft" | 18.02 |
+| charging by induction (electrostatic) | de influentie, opladen door influentie | as hs-6; "de inductie" is the magnetic one | electric-dipoles |
+| net charge | de nettolading | | electric-dipoles |
+| sources and sinks | bronnen en putten | | fields-gravitational-and-electric |
+| curl-free / divergence-free | rotatievrij / divergentievrij | | fields-gravitational-and-electric |
+| perpendicular bisector | de middelloodlijn | | continuous-charge-distributions |
+| volume / surface / linear charge density | de volumeladingsdichtheid / de oppervlakteladingsdichtheid / de lineaire ladingsdichtheid | | continuous-charge-distributions |
+| uniformly charged (rod) | gelijkmatig geladen | "homogeen" only for a field | continuous-charge-distributions |
+| Taylor expansion | de Taylorontwikkeling | decision 1 form | continuous-charge-distributions |
+| Coulomb field | het Coulombveld | | fields-gravitational-and-electric |
+| a field line is tangent to the field | het veld raakt aan de veldlijn | never "de veldlijn raakt aan het veld" | fields-gravitational-and-electric |
+| sheet of charge | de (geladen) laag | | continuous-charge-distributions |
+| session (8.02T), slides | de sessie, de dia's | | 8.02 |
+| course notes | de collegeaantekeningen | no English bracket on 8.02 pages (8.01 brackets it) | 8.02 |
+| inverse-square law | de omgekeerde-kwadratenwet | drop the "?" in the main list | fields-gravitational-and-electric |
+
 ## Account B additions
 
 | English | Nederlands | Note | Page |
