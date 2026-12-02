@@ -1,0 +1,105 @@
+---
+translatedFrom: "1054df8ff26c"
+status: reviewed
+title: Variabelentransformaties in dubbele integralen
+summary: "Als je in een dubbele integraal nieuwe variabelen u, v invoert, verandert het oppervlakte-element met een schaalfactor. Bij u = 3x − 2y, v = x + y wordt het eenheidsvierkant een parallellogram met oppervlakte 5, dus du dv = 5 dx dy. In het algemeen wordt een kleine rechthoek een klein parallellogram, waarvan de oppervlakte volgt uit de matrix van partiële afgeleiden: du dv = |J| dx dy, met de jacobiaan J = ∂(u, v)/∂(x, y), de determinant van die matrix. Poolcoördinaten hebben jacobiaan r. Een volledig voorbeeld zet ∫∫ x²y dx dy over het eenheidsvierkant om in ∫∫ v du dv over een driehoek: beide keren 1/6."
+quiz:
+  - question: "Bij $u = 2x$, $v = 3y$ is $du\\,dv = $"
+    choices: ["$dx\\,dy$", "$5\\,dx\\,dy$", "$6\\,dx\\,dy$", "$\\frac16\\,dx\\,dy$"]
+    explanation: "$J = \\det\\begin{bmatrix} 2 & 0 \\\\ 0 & 3\\end{bmatrix} = 6$, dus oppervlakten worden met 6 vermenigvuldigd."
+  - question: "Als de jacobiaan $\\partial(u, v)/\\partial(x, y)$ gelijk is aan $-4$, dan…"
+    choices: ["$du\\,dv = -4\\,dx\\,dy$", "$du\\,dv = 4\\,dx\\,dy$", "$du\\,dv = \\frac14\\,dx\\,dy$", "is de variabelentransformatie niet toegestaan"]
+    explanation: "Oppervlakten zijn positief: gebruik de absolute waarde van de jacobiaan. Het teken zegt alleen dat de transformatie de oriëntatie omkeert."
+  - question: "Als $\\partial(u, v)/\\partial(x, y) = 5$, dan is $\\partial(x, y)/\\partial(u, v) = $"
+    choices: ["$5$", "$-5$", "$\\frac15$", "dat is niet te weten"]
+    explanation: "De twee jacobianen zijn elkaars inverse: hun product is 1."
+flashcards:
+  - front: "Jacobiaan"
+    back: "$J = \\dfrac{\\partial(u, v)}{\\partial(x, y)} = \\det\\begin{bmatrix} u_x & u_y \\\\ v_x & v_y \\end{bmatrix}$, en $du\\,dv = |J|\\,dx\\,dy$."
+  - front: "Jacobiaan van poolcoördinaten"
+    back: "$\\dfrac{\\partial(x, y)}{\\partial(r, \\theta)} = r$, dus $dx\\,dy = r\\,dr\\,d\\theta$."
+  - front: "Stappen van een variabelentransformatie"
+    back: "(1) het oppervlakte-element, uit de jacobiaan; (2) de integrand in de nieuwe variabelen; (3) de nieuwe grenzen, door het oude plaatje in stroken te snijden of door het gebied in de nieuwe coördinaten te tekenen."
+leadsTo:
+  - "Vectorvelden en arbeid: het volgende onderdeel."
+  - "Fysische en meebewegende afstanden verschillen met de schaalfactor a, dus fysische volumes zijn a³ keer de meebewegende: een jacobiaan."
+---
+
+Poolcoördinaten (polar coordinates) zijn één voorbeeld van een variabelentransformatie (change of variables). Dit college behandelt een willekeurige variabelentransformatie in een dubbele integraal (double integral): hoe je substitueert (transcript, pagina 1).
+
+## Een eenvoudige herschaling: de ellips
+
+Bepaal de oppervlakte van de ellips (ellipse) $(x/a)^2 + (y/b)^2 < 1$ met halve assen (semi-axes) $a$ en $b$ (transcript, pagina 1; aantekeningen, pagina 1). Grenzen (bounds) in $x$ en $y$ opstellen is onaangenaam; maar een ellips is een platgedrukte cirkel. Neem $u = x/a$ en $v = y/b$; het gebied (region) wordt de eenheidsschijf (unit disc) $u^2 + v^2 < 1$. Hier worden $x$ en $y$ elk apart veranderd, dus $du = \frac1a dx$, $dv = \frac1b dy$, en $du\,dv = \frac{1}{ab}\,dx\,dy$ (pagina 1; aantekeningen, pagina 1):
+
+<Formula label="Oppervlakte van een ellips" tex="\int\int_{(x/a)^2 + (y/b)^2 < 1} dx\,dy = \int\int_{u^2 + v^2 < 1} ab\,du\,dv = ab \cdot \pi = \pi ab" cite="reading2" at="p. 1" />
+
+Als $u$ en $v$ allebei van $x$ en $y$ afhangen, moet je beter opletten: wat is de **schaalfactor** (scale factor) tussen $du\,dv$ en $dx\,dy$? (pagina 1; aantekeningen, pagina 1.)
+
+## Een lineaire transformatie: de factor is een determinant
+
+Neem $u = 3x - 2y$, $v = x + y$, misschien gekozen om de integrand of de grenzen eenvoudiger te maken (transcript, pagina 1; aantekeningen, pagina 1). Een kleine rechthoek in het $xy$-vlak, met oppervlakte $\Delta A = \Delta x\,\Delta y$, wordt in het $uv$-vlak een **parallellogram** (parallelogram) met oppervlakte $\Delta A'$: een lineaire afbeelding (linear map), zoals een matrix, beeldt rechte lijnen af op rechte lijnen en evenwijdige lijnen op evenwijdige lijnen (pagina 1). En de verhouding is overal dezelfde, dus het eenheidsvierkant (unit square) volstaat (pagina's 1–2; aantekeningen, pagina 1). Zijn hoekpunten $(0, 0)$, $(1, 0)$, $(0, 1)$, $(1, 1)$ gaan naar $(0, 0)$, $(3, 1)$, $(-2, 1)$, $(1, 2)$: een parallellogram met zijden $\langle 3, 1\rangle$ en $\langle -2, 1\rangle$, waarvan de oppervlakte een [determinant](/courses/18-02/determinants-and-cross-product) is (pagina 2; aantekeningen, pagina 1):
+
+<Formula label="De schaalfactor van een lineaire transformatie" tex="\begin{vmatrix} 3 & 1 \\ -2 & 1 \end{vmatrix} = 3 + 2 = 5 = \begin{vmatrix} 3 & -2 \\ 1 & 1 \end{vmatrix}, \qquad du\,dv = 5\,dx\,dy" cite="reading2" at="p. 2; second form: notes, p. 1" />
+
+Dus $\int\int \dots\,dx\,dy = \int\int \dots\,\frac15\,du\,dv$, waarbij ook de integrand en de grenzen in $u$ en $v$ worden herschreven (pagina 2; aantekeningen, pagina 1).
+
+## De jacobiaan
+
+Bij een algemene variabelentransformatie verschilt de wisselkoers van punt tot punt (zoals dollars wisselen voor euro's op verschillende plaatsen, in de woorden van Auroux), maar dicht bij een punt geldt de **lineaire benadering** (linear approximation) (transcript, pagina 2; aantekeningen, pagina 1):
+
+<Formula label="Lineaire benadering" tex="\begin{bmatrix} \Delta u \\ \Delta v \end{bmatrix} \approx \begin{bmatrix} u_x & u_y \\ v_x & v_y \end{bmatrix} \begin{bmatrix} \Delta x \\ \Delta y \end{bmatrix}" cite="reading2" at="p. 2" />
+
+De zijden $\langle \Delta x, 0\rangle$ en $\langle 0, \Delta y\rangle$ van een kleine rechthoek gaan naar $\langle u_x\Delta x, v_x\Delta x\rangle$ en $\langle u_y\Delta y, v_y\Delta y\rangle$, en de oppervlakte van dat parallellogram is de determinant maal $\Delta x\,\Delta y$ (pagina 2). De determinant van een lineaire transformatie (linear transformation) zegt hoe ze oppervlakten schaalt (pagina 2). Zo is de **jacobiaan** (Jacobian) gedefinieerd (pagina 3; aantekeningen, pagina 1):
+
+<Formula label="Jacobiaan" tex="J = \frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} u_x & u_y \\ v_x & v_y \end{vmatrix}, \qquad du\,dv = |J|\,dx\,dy" cite="reading2" at="p. 3" />
+
+$\partial(u, v)/\partial(x, y)$ is alleen een notatie, geen partiële afgeleide (partial derivative) van iets (pagina 3). De **absolute waarde** (absolute value) is nodig omdat een determinant de oppervlakte alleen op het teken na geeft: een jacobiaan van $-10$ betekent nog steeds $du\,dv = 10\,dx\,dy$ (pagina 3; aantekeningen, pagina 1). Rijen of kolommen: de determinant is dezelfde (pagina's 2–3).
+
+**Poolcoördinaten.** Met $x = r\cos\theta$, $y = r\sin\theta$ (pagina 3; aantekeningen, pagina 1):
+
+<Formula label="Jacobiaan van poolcoördinaten" tex="\frac{\partial(x, y)}{\partial(r, \theta)} = \begin{vmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{vmatrix} = r\cos^2\theta + r\sin^2\theta = r" cite="reading1" at="Lecture 18, p. 1" />
+
+dus $dx\,dy = r\,dr\,d\theta$ ($r \ge 0$), een tweede bewijs van [het oppervlakte-element in poolcoördinaten](/courses/18-02/polar-double-integrals) (polar area element; pagina 3).
+
+**Beide richtingen.** De betrekking werkt in beide richtingen, en de twee jacobianen zijn elkaars inverse: $\frac{\partial(u, v)}{\partial(x, y)} \cdot \frac{\partial(x, y)}{\partial(u, v)} = 1$, omdat de twee matrices inverse matrices van elkaar zijn. Bereken dus de jacobiaan die het makkelijkst is (pagina 3). Maar in het algemeen is de factor een functie van de variabelen, geen constante (pagina 3).
+
+## Een volledig voorbeeld
+
+Het met opzet zinloze voorbeeld van het college: bereken $\int_0^1\int_0^1 x^2y\,dx\,dy$ met $u = x$, $v = xy$, een substitutie die niets eenvoudiger maakt, maar elke stap laat zien (transcript, pagina 3; aantekeningen, pagina 1).
+
+**1. Oppervlakte-element.** $\frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} 1 & 0 \\ y & x \end{vmatrix} = x$, positief op het vierkant, dus $du\,dv = x\,dx\,dy$ en $dx\,dy = \frac1x\,du\,dv$ (pagina 4; aantekeningen, pagina 1).
+
+**2. Integrand.** $x^2y\,dx\,dy = x^2y\,\frac1x\,du\,dv = xy\,du\,dv = v\,du\,dv$ (pagina 4; aantekeningen, pagina 1).
+
+**3. Grenzen**, het moeilijkste deel (pagina 4; aantekeningen, pagina's 1–2). Als je eerst de integraal in $du$ uitrekent, beweeg je langs krommen $v = xy = $ constant, hyperbolen (hyperbolas), waarop $u = x$ toeneemt. Een hyperbool komt het vierkant binnen door de bovenzijde $y = 1$, waar $y = v/u = 1$, dus $u = v$; hij verlaat het door de rechterzijde $x = 1$, waar $u = 1$. De eerste hyperbool is $v = 0$, de laatste $v = 1$ (door het hoekpunt) (pagina 4):
+
+<Formula label="De nieuwe integraal" tex="\int_0^1\int_0^1 x^2y\,dx\,dy = \int_0^1\int_v^1 v\,du\,dv = \int_0^1 v(1 - v)\,dv = \frac16" cite="reading1" at="Lecture 18, p. 2" />
+
+**Een andere weg naar de grenzen:** teken het gebied in het $uv$-vlak. De zijde $x = 1$ wordt $u = 1$; $y = 1$ wordt $u = v$; $y = 0$ wordt $v = 0$; en de hele zijde $x = 0$ wordt samengeperst tot het ene punt $u = v = 0$ (zoals de oorsprong in poolcoördinaten). Het vierkant wordt een driehoek, en de grenzen lees je daarvan af (pagina 4; aantekeningen, pagina 2). (De laatste berekening, $\frac16$, hebben wij toegevoegd; het college stopt bij de grenzen. Rechtstreeks berekend geeft $\int_0^1\int_0^1 x^2y\,dx\,dy = \frac13 \cdot \frac12$ hetzelfde.)
+
+<WorkedExample title="Een gedraaid vierkant, en een ellips">
+<Problem>
+(a) Bereken $\int\int_R (x + y)^2\,dA$ over het gedraaide vierkant $R$: $0 \le x + y \le 2$, $0 \le x - y \le 2$. (b) Bepaal de oppervlakte van de ellips $x^2/9 + y^2/4 < 1$.
+</Problem>
+<Step title="(a) Jacobiaan">
+Neem $u = x + y$, $v = x - y$, zodat $R$ het vierkant $0 \le u, v \le 2$ wordt. $\frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = -2$, dus $du\,dv = 2\,dx\,dy$ en $dx\,dy = \frac12\,du\,dv$. (Controle: de oppervlakte van $R$ is $\frac12 \cdot 4 = 2$; het is een vierkant met zijde $\sqrt2$.)
+</Step>
+<Step title="(a) De integraal">
+$\int\int_R (x + y)^2\,dA = \int_0^2\int_0^2 u^2\,\frac12\,du\,dv = \frac12 \cdot \frac83 \cdot 2 = \frac83 \approx 2.67$.
+</Step>
+<Step title="(b) Herschalen">
+Met $a = 3$ en $b = 2$ is de oppervlakte $\pi ab = 6\pi \approx 18.85$.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Meebewegende en fysische volumes">
+In een uitdijend heelal is de fysische plaats van een sterrenstelsel (galaxy) $a(t)$ maal zijn vaste meebewegende plaats: een variabelentransformatie die alle drie de coördinaten met $a$ herschaalt. Volgens de driedimensionale versie van de regel van vandaag is de jacobiaan daarvan $a^3$, dus een gebied met meebewegend volume (comoving volume) $V$ heeft fysisch volume $a^3 V$, en de massadichtheid (mass density) van materie neemt af als $1/a^3$; zie [de uitdijende bol](/courses/8-286/expanding-sphere).
+</Callout>
+
+## Samenvatting
+
+- Bij een variabelentransformatie heb je een schaalfactor tussen de oppervlakte-elementen nodig: $du\,dv = |J|\,dx\,dy$.
+- De jacobiaan $J = \partial(u, v)/\partial(x, y)$ is de determinant van de matrix van partiële afgeleiden $u_x, u_y, v_x, v_y$: kleine rechthoeken worden kleine parallellogrammen. Neem zijn absolute waarde.
+- Bij een lineaire transformatie is de factor constant (5 voor $u = 3x - 2y$, $v = x + y$); in het algemeen verschilt hij van punt tot punt.
+- Poolcoördinaten: $\partial(x, y)/\partial(r, \theta) = r$. De twee jacobianen van een transformatie zijn elkaars inverse.
+- Stappen: oppervlakte-element, integrand, grenzen (snijd het plaatje in het $xy$-vlak in stroken, of teken het gebied in het $uv$-vlak).

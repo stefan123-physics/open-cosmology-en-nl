@@ -1,0 +1,109 @@
+---
+translatedFrom: "b7f3544342c5"
+status: reviewed
+title: Vectorvelden en lijnintegralen
+summary: "Een vectorveld F = M î + N ĵ kent aan elk punt een vector toe, zoals een windkaart of een gravitatieveld. De arbeid die een krachtveld verricht langs een kromme C is de lijnintegraal ∫_C F · dr, de limiet van sommen F · Δr. Je berekent haar door alles uit te drukken in één parameter: ∫ F · (dr/dt) dt, of, in de notatie ∫_C M dx + N dy, door x(t), y(t), dx, dy in te vullen. De uitkomst hangt af van de kromme, maar niet van haar parametrisering. Meetkundig is dr = T̂ ds, dus ∫ F · dr = ∫ F · T̂ ds, en daarmee zijn sommige integralen meteen te bepalen."
+quiz:
+  - question: "Het vectorveld $\\vec F = -y\\,\\hat i + x\\,\\hat j$ beschrijft…"
+    choices: ["een stroming recht van de oorsprong af", "een rotatie om de oorsprong, tegen de klok in", "een constante wind", "een stroming naar de $x$-as toe"]
+    explanation: "$\\langle -y, x\\rangle$ is de plaatsvector $\\langle x, y\\rangle$, 90° tegen de klok in gedraaid: een eenparige rotatie met hoeksnelheid één."
+  - question: "Voor $\\vec F = \\langle y, x\\rangle$ langs $x = t$, $y = t$, $0 \\le t \\le 1$ is $\\int_C \\vec F \\cdot d\\vec r = $"
+    choices: ["$0$", "$1$", "$2$", "$1/2$"]
+    explanation: "$\\vec F = \\langle t, t\\rangle$ en $d\\vec r/dt = \\langle 1, 1\\rangle$, dus de integrand is $2t$ en $\\int_0^1 2t\\,dt = 1$."
+  - question: "Een krachtveld staat overal loodrecht op een kromme. De arbeid langs de kromme is…"
+    choices: ["de lengte van de kromme", "nul", "negatief", "afhankelijk van de parametrisering"]
+    explanation: "$\\int_C \\vec F \\cdot \\hat T\\,ds$ met overal $\\vec F \\cdot \\hat T = 0$."
+flashcards:
+  - front: "Lijnintegraal (arbeid)"
+    back: "$\\int_C \\vec F \\cdot d\\vec r = \\int_{t_1}^{t_2} \\vec F \\cdot \\dfrac{d\\vec r}{dt}\\,dt = \\int_C M\\,dx + N\\,dy$, uit te rekenen door alles in één parameter uit te drukken."
+  - front: "Meetkundige vorm van de lijnintegraal"
+    back: "$d\\vec r = \\hat T\\,ds$, dus $\\int_C \\vec F \\cdot d\\vec r = \\int_C \\vec F \\cdot \\hat T\\,ds$: de tangentiële component van $\\vec F$ langs de kromme."
+  - front: "Hangt een lijnintegraal af van de weg? Van de parametrisering?"
+    back: "In het algemeen hangt ze af van de weg $C$, maar niet van de manier waarop $C$ geparametriseerd is."
+leadsTo:
+  - "Padonafhankelijkheid: wanneer een lijnintegraal alleen van de eindpunten afhangt."
+  - "Newtons zwaartekracht als veld: het gravitatieveld van een homogene, oneindige massaverdeling."
+---
+
+Een nieuw onderwerp: vectorvelden (vector fields) en lijnintegralen (line integrals). Dubbele integralen (double integrals) komen later terug; voorlopig helpt het om er helemaal niet aan te denken, want lijnintegralen zijn iets totaal anders (transcript, pagina 1).
+
+## Vectorvelden
+
+Een **vectorveld** heeft componenten die van het punt afhangen (transcript, pagina 1; aantekeningen, pagina 2):
+
+<Formula label="Vectorveld" tex="\vec F = M\,\hat i + N\,\hat j, \qquad M = M(x, y), \quad N = N(x, y)" cite="reading2" at="p. 1" />
+
+In elk punt van het vlak staat een vector (Auroux: "in een maïsveld heb je overal maïs") (pagina 1). Echte voorbeelden zijn **snelheidsvelden** (velocity fields), zoals windkaarten, waar de pijl in elk punt de snelheid van de lucht is, en **krachtvelden** (force fields), zoals het gravitatieveld (gravitational field) van de Aarde of van sterren en planeten (pagina 1; aantekeningen, pagina 2). Om er een te tekenen, zet je pijlen in genoeg punten om het patroon te zien; precisie doet er zelden toe (pagina 1). De standaardvoorbeelden van het college (pagina's 1–2; aantekeningen, pagina 2):
+
+1. $\vec F = 2\hat i + \hat j$: overal dezelfde vector.
+2. $\vec F = x\,\hat i$: horizontaal, nul op de $y$-as, langer naar rechts toe, wijst naar links waar $x < 0$.
+3. $\vec F = x\,\hat i + y\,\hat j$: de plaatsvector (position vector), gekopieerd naar elk punt, wijst radiaal naar buiten en wordt langer met de afstand, zoals een bron (source) die in de oorsprong vloeistof uitstort.
+4. $\vec F = -y\,\hat i + x\,\hat j$: de plaatsvector, 90° tegen de klok in gedraaid, loodrecht erop. Het is het snelheidsveld van een **eenparige rotatie** (uniform rotation) met hoeksnelheid (angular velocity) één: een vloeistofdeeltje gaat in een tijd $2\pi$ één keer rond. ($\langle y, -x\rangle$ draait de andere kant op.)
+
+## Arbeid en de lijnintegraal
+
+De arbeid (work) die een kracht verricht bij een kleine verplaatsing (displacement) $\Delta\vec r$ is $\vec F \cdot \Delta\vec r$: het is de energie die de kracht levert, en als het de enige kracht is, de verandering van de kinetische energie (kinetic energy) (transcript, pagina 2; aantekeningen, pagina 2). (8.01 werkt [arbeid langs een weg (path)](/courses/8-01/work-in-two-and-three-dimensions) verder uit.) Langs een gekromde baan (trajectory) $C$ met een veranderende kracht snijd je $C$ in kleine stukjes en tel je op; in de limiet geeft dat de **lijnintegraal** (pagina 2; aantekeningen, pagina 2):
+
+<Formula label="Arbeid als lijnintegraal" tex="W = \int_C \vec F \cdot d\vec r = \lim_{\Delta\vec r_i \to 0} \sum_i \vec F \cdot \Delta\vec r_i" cite="reading2" at="p. 2" />
+
+Om haar te berekenen, verdeel je de beweging in kleine tijdsintervallen: elke stap is ongeveer de snelheid maal $\Delta t$, dus (pagina 2; aantekeningen, pagina 2):
+
+<Formula label="Een lijnintegraal berekenen" tex="\int_C \vec F \cdot d\vec r = \int_{t_1}^{t_2} \vec F \cdot \frac{d\vec r}{dt}\,dt" cite="reading2" at="p. 2" />
+
+waarin je $\vec F$ neemt in het punt van de baan op tijdstip $t$ (pagina 2).
+
+**Voorbeeld.** $\vec F = \langle -y, x\rangle$ langs $x = t$, $y = t^2$, $0 \le t \le 1$: het stuk van de parabool (parabola) $y = x^2$ van $(0, 0)$ naar $(1, 1)$. De kracht en de weg zijn allebei gegeven, onafhankelijk van elkaar (pagina 2). Op tijdstip $t$ is $\vec F = \langle -t^2, t\rangle$ en $d\vec r/dt = \langle 1, 2t\rangle$, dus (pagina 3; aantekeningen, pagina 2):
+
+<Formula label="Het voorbeeld" tex="\int_C \vec F \cdot d\vec r = \int_0^1 \langle -t^2, t\rangle \cdot \langle 1, 2t\rangle\,dt = \int_0^1 (-t^2 + 2t^2)\,dt = \int_0^1 t^2\,dt = \frac13" cite="reading2" at="p. 3" />
+
+Een andere weg tussen dezelfde punten geeft in het algemeen een andere uitkomst (pagina 3). Langs de $x$-as naar $(1, 0)$ staat het veld $\langle 0, x\rangle$ bijvoorbeeld loodrecht op de weg (geen arbeid), en daarna, recht omhoog naar $(1, 1)$, heeft het een component 1 langs de weg, dus die route geeft arbeid 1, niet $\frac13$. (De lijnintegraal zegt niet hoe een deeltje onder invloed van de kracht zou bewegen; ze meet de arbeid langs een weg die gegeven is, pagina 3.)
+
+## De notatie M dx + N dy
+
+Als je $d\vec r = \langle dx, dy\rangle$ schrijft, een differentiaal (differential), krijg je een tweede notatie (transcript, pagina 3; aantekeningen, pagina's 2–3):
+
+<Formula label="Lijnintegraal in differentialen" tex="\int_C \vec F \cdot d\vec r = \int_C M\,dx + N\,dy" cite="reading1" at="Lecture 19, p. 3" />
+
+De notatie is gevaarlijk: dit is geen som van een integraal naar $x$ en een integraal naar $y$. Langs $C$ hangen $x$ en $y$ met elkaar samen, en er is maar één parameter; **alles moet je in die parameter uitdrukken** (pagina 3; aantekeningen, pagina 3). Voor het voorbeeld is $x = t$, $y = t^2$, $dx = dt$, $dy = 2t\,dt$ (pagina 3):
+
+<Formula label="Nog eens het voorbeeld" tex="\int_C -y\,dx + x\,dy = \int_0^1 \left(-t^2\,dt + t \cdot 2t\,dt\right) = \int_0^1 t^2\,dt = \frac13" cite="reading2" at="p. 3" />
+
+De lijnintegraal hangt af van de kromme (curve) $C$, maar **niet van de parametrisering** (parametrisation): $x = \sin\theta$, $y = \sin^2\theta$, $0 \le \theta \le \pi/2$, doorloopt dezelfde parabool en geeft opnieuw $\frac13$, met meer goniometrie. Kies in de praktijk de eenvoudigste parametrisering, eventueel $x$ zelf, met $y = x^2$ en $dy = 2x\,dx$ (pagina's 3–4; aantekeningen, pagina 2).
+
+## De meetkundige aanpak
+
+Een kleine stap $\Delta\vec r$ langs de kromme wijst in de richting van de eenheidsraakvector (unit tangent vector) $\hat T$ en heeft lengte $\Delta s$, de booglengte (arc length): $d\vec r = \hat T\,ds$ (na deling door $dt$ is dit $\vec v = \hat T\,ds/dt$) (transcript, pagina 4; aantekeningen, pagina 3). Dus (pagina 4; aantekeningen, pagina 3):
+
+<Formula label="Tangentiële component" tex="\int_C \vec F \cdot d\vec r = \int_C \vec F \cdot \hat T\,ds" cite="reading2" at="p. 4" />
+
+$\vec F \cdot \hat T$ is de component van de kracht langs de kromme. Als het veld en de kromme eenvoudig bij elkaar passen, kan dit het rekenwerk besparen (pagina 4):
+
+- $C$ de cirkel met straal $a$ om de oorsprong, tegen de klok in, en $\vec F = x\hat i + y\hat j$, radiaal: overal is $\vec F \perp \hat T$, dus de arbeid is $\int_C 0\,ds = 0$ (pagina 4; aantekeningen, pagina 3).
+- Dezelfde $C$, $\vec F = -y\hat i + x\hat j$: $\vec F$ raakt aan de cirkel en heeft lengte $a$, dus $\vec F \cdot \hat T = a$ en de arbeid is $a \times 2\pi a = 2\pi a^2$. Met $x = a\cos\theta$, $y = a\sin\theta$ kost dezelfde uitkomst meer tijd (pagina 4; aantekeningen, pagina 3).
+
+<WorkedExample title="Twee wegen, twee uitkomsten">
+<Problem>
+Bepaal voor $\vec F = -y\,\hat i + x\,\hat j$ de arbeid van $(1, 0)$ naar $(0, 1)$ (a) langs het rechte lijnstuk (segment), en (b) langs het kwart van de eenheidscirkel (unit circle). (c) Bereken daarna voor $\vec G = y\,\hat i + x\,\hat j$ de arbeid van $(0, 0)$ naar $(2, 1)$ langs het lijnstuk $x = 2t$, $y = t$, en langs de parabool $x = 2t$, $y = t^2$.
+</Problem>
+<Step title="(a) Het lijnstuk">
+$x = 1 - t$, $y = t$, $0 \le t \le 1$, dus $dx = -dt$, $dy = dt$ en $\int -y\,dx + x\,dy = \int_0^1 \big(t + (1 - t)\big)\,dt = \int_0^1 1\,dt = 1$.
+</Step>
+<Step title="(b) De boog, meetkundig">
+Op de eenheidscirkel raakt $\vec F$ aan de cirkel en heeft het lengte 1, dus $\vec F \cdot \hat T = 1$ en de arbeid is de booglengte, $\pi/2 \approx 1.571$. Anders dan bij (a): de arbeid hangt af van de weg.
+</Step>
+<Step title="(c) Een veld waarbij beide wegen dezelfde uitkomst geven">
+Lijnstuk: $\vec G = \langle t, 2t\rangle$, $d\vec r/dt = \langle 2, 1\rangle$, integrand $4t$, arbeid $\int_0^1 4t\,dt = 2$. Parabool: $\vec G = \langle t^2, 2t\rangle$, $d\vec r/dt = \langle 2, 2t\rangle$, integrand $2t^2 + 4t^2 = 6t^2$, arbeid $\int_0^1 6t^2\,dt = 2$. Hetzelfde: bij sommige velden doet de weg er niet toe, en dat is het onderwerp van het volgende college.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Zwaartekracht als veld">
+Het gravitatieveld is het vectorveld dat het college noemt: in elk punt de kracht per massa-eenheid die een testdeeltje (test particle) daar zou voelen. Newtons poging om een oneindig, statisch heelal te beschrijven dat gelijkmatig met materie gevuld is, loopt juist door dit veld vast: het is niet duidelijk wat het veld van een oneindige, homogene verdeling zou moeten zijn. Zie [waarom een statisch heelal niet kan werken](/courses/8-286/newtons-static-universe).
+</Callout>
+
+## Samenvatting
+
+- Een vectorveld $\vec F = M\hat i + N\hat j$ heeft in elk punt een vector; voorbeelden zijn snelheidsvelden en krachtvelden, en $\langle -y, x\rangle$ is een eenparige rotatie.
+- De arbeid langs $C$ is de lijnintegraal $\int_C \vec F \cdot d\vec r = \int_{t_1}^{t_2} \vec F \cdot \frac{d\vec r}{dt}\,dt$.
+- Gelijkwaardig: $\int_C M\,dx + N\,dy$; druk $x$, $y$, $dx$, $dy$ uit in één parameter en integreer.
+- De uitkomst hangt af van de weg, maar niet van de parametrisering ervan.
+- $d\vec r = \hat T\,ds$, dus $\int_C \vec F \cdot d\vec r = \int_C \vec F \cdot \hat T\,ds$: nul voor een veld dat loodrecht op de weg staat, $2\pi a^2$ voor $\langle -y, x\rangle$ rond een cirkel met straal $a$.

@@ -122,7 +122,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | coefficient of friction | de wrijvingscoëfficiënt |  | `coefficient-of-friction` |
 | frictionless | wrijvingsloos |  | `frictionless` |
 | constraint force | de dwangkracht |  | `constraint-force` |
-| constraint | de dwangvoorwaarde | ? ook: de beperking, de nevenvoorwaarde (Lagrange) | `constraint` |
+| constraint | de dwangvoorwaarde (mechanics) / de nevenvoorwaarde (calculus, optimisation) | ook: de beperking | `constraint` |
 | tension | de spankracht | onenigheid: de spanning | `tension` |
 | massless | massaloos |  | `massless` |
 | Hooke's law | de wet van Hooke |  | `hookes-law` |
@@ -2786,6 +2786,53 @@ Terms settled in the 2026-12-02 run (review files in `reviews-nl/18.01/18-01-pro
 | current sheet | de stroomlaag | | ampere-law |
 | applied field | het aangelegde veld | | magnetic-dipoles |
 | Amperian loop | de Ampèrelus | drop the "?" in the main list | ampere-law |
+| induced current / induced emf | de inductiestroom / de inductiespanning (or de geïnduceerde emk) | as hs-6 | faradays-law |
+| braking force / eddy-current brake | de remkracht / de wervelstroomrem | | faradays-law |
+| Joule heat | de joulewarmte | | faradays-law |
+| ground-fault interrupter | de aardlekschakelaar | | faradays-law |
+| guitar pickup | het element (pickup) | | faradays-law |
+| primary / secondary (coil) | de primaire spoel / de secundaire spoel | as hs-6 | transformers-and-magnetic-materials |
+| mutual inductance | de wederzijdse inductie | | transformers-and-magnetic-materials |
+| relative permeability | de relatieve permeabiliteit | | transformers-and-magnetic-materials |
+| paramagnet / ferromagnet | de paramagnetische / ferromagnetische stof | as "de diamagnetische stof" | transformers-and-magnetic-materials |
+| Jacob's ladder | de Jacobsladder | owner to check against the Woordenlijst ("jakobsladder"?) | transformers-and-magnetic-materials |
+| spoel, lus, solenoïde | ze/haar | pronoun gender, decided 2026-12-02 | transformers-and-magnetic-materials, inductance-and-lr-circuits |
+| Experiment N (MIT lab) | Experiment N, with a capital | decided 2026-12-02; earlier lowercase uses corrected | lc-and-rlc-circuits |
+| inductor | de spoel (inductor) | "coil" is also de spoel; bracket each English word once | inductance-and-lr-circuits |
+| steady state | de stationaire toestand | | inductance-and-lr-circuits |
+| potential drop | de spanningsval | | inductance-and-lr-circuits |
+| underdamped / critically damped / overdamped | ondergedempt (onderkritische demping) / kritisch gedempt / overgedempt | | lc-and-rlc-circuits |
+| damping rate (R/2L) | de dempingsconstante | as hs-5 | lc-and-rlc-circuits |
+| envelope | de omhullende | | lc-and-rlc-circuits |
+| driven oscillation / oscillator | de gedwongen trilling / de gedwongen oscillator | as hs-5 | driven-rlc-circuits |
+| natural frequency / driving frequency | de eigenfrequentie / de aandrijffrequentie | | driven-rlc-circuits |
+| AC source | de wisselspanningsbron | | driven-rlc-circuits |
+| power factor / quality factor | de arbeidsfactor / de kwaliteitsfactor | | driven-rlc-circuits |
+| set (of equations) | het stelsel | never "de set" | maxwell-equations-and-em-waves |
+| displacement current | de verschuivingsstroom (hij) | | maxwell-equations-and-em-waves |
+| Gauss's law for magnetism | de wet van Gauss voor magnetisme | | maxwell-equations-and-em-waves |
+| travelling wave / point source | de lopende golf / de puntbron | | maxwell-equations-and-em-waves |
+| constraint (calculus, optimisation) | de nevenvoorwaarde | "de dwangvoorwaarde" only in mechanics; main-list row 125 | lagrange-multipliers |
+| multiplier | de multiplicator | | lagrange-multipliers |
+| level set | de niveauverzameling | next to niveaulijn / niveauoppervlak | lagrange-multipliers |
+| incenter | het middelpunt van de ingeschreven cirkel | | lagrange-multipliers |
+| held (fixed) variable | de vastgehouden variabele | the verb stays "constant houden" | non-independent-variables |
+| region / bounds | het gebied / de grenzen | | double-integrals |
+| order of integration | de integratievolgorde | | double-integrals |
+| Riemann sums | de sommen van Riemann | | double-integrals |
+| curves that meet | krommen die elkaar snijden | never "ontmoeten" | double-integrals |
+| rays that meet a region | die het gebied snijden / erdoor gaan | never "raken" (= tangent) | polar-double-integrals |
+| area element | het oppervlakte-element | | polar-double-integrals |
+| slab (a volume) | het blok | not "de plaat" next to a flat plate | polar-double-integrals |
+| centroid | het zwaartepunt (centroid) | | polar-double-integrals |
+| weighted average | het gewogen gemiddelde | | polar-double-integrals |
+| quarter disc / disc | de kwartschijf / de schijf (ze) | | polar-double-integrals |
+| linear map | de lineaire afbeelding ("beeldt … af op") | | change-of-variables |
+| tilted square | het gedraaide vierkant | | change-of-variables |
+| unit disc / semi-axes | de eenheidsschijf / de halve assen | | change-of-variables |
+| path (line integrals) | de weg | as 8.01 | vector-fields-and-line-integrals |
+| parametrisation | de parametrisering | | vector-fields-and-line-integrals |
+| uniform rotation / test particle | de eenparige rotatie / het testdeeltje | | vector-fields-and-line-integrals |
 
 ## Account B additions
 
