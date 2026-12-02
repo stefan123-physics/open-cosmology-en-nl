@@ -53,9 +53,11 @@ If anyone ever needs something from the old repository after all: `git fetch ups
 Create a new Vercel project from this repository in the Vercel dashboard (owner). Watch out:
 
 - **Storage is counted per Vercel account (team), not per project.** The new project shares the same 10 GB as the old one. Set it up like the old project: Git auto-deployments off, preview deployments off, deploy by hand, keep at most the live deployment and one backup. The one exception is Account A's test of Dutch lessons built on first visit (DUTCH-PLAN.md §3.10), on one preview deployment that is deleted afterwards.
-- Until the switch it has only its own `*.vercel.app` address.
+- Its address, https://open-cosmology-en-nl.vercel.app, **is the live site** (owner, 2026-12-02): check it there, not on opencosmology.eu.
 
-## The switch (owner decision 2026-11-30)
+## The switch (owner decision 2026-11-30; not current work)
+
+**Owner, 2026-12-02:** the work is not on opencosmology.eu or the old repository. That domain still serves the old English-only deployment of `stefan123-physics/open-cosmology`; the plan below stays as a record in case the owner moves the domain later.
 
 - **When:** early, as soon as Phase 1a (DUTCH-PLAN.md §4) is merged and the English site is unchanged, so English fixes are not held back for weeks.
 - **How:** the owner removes opencosmology.eu (no hyphen) from the old Vercel project and adds it to the new one. Both projects are on the same Vercel account, so DNS does not change.

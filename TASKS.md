@@ -8,6 +8,7 @@ How to work now:
 - Branch `nl/a` (or a short-lived branch from `main`); merge into `main` when a batch is reviewed and `npm run build` shows `0 error(s)`. No status board, no change requests: this account owns every file.
 - Still in force from the old rules: run the checks before every commit (never `--no-verify`); at most 3 agents at once; stop at 85% of the 5-hour window and write a "Resume here" note below; no em dashes, no OpenStax, nothing marked "All rights reserved"; MIT PDFs stay outside the repository. Model choice for translators and reviewers: Opus for both (D10, docs/nl/PILOT-8286.md); the Fable re-review sample of Opus-on-Opus problem sets after 2026-12-03 (old rule 10) still stands.
 - Commit and push only when the owner asks (AGENTS.md), unless the owner starts a run that says otherwise.
+- **The live site is https://open-cosmology-en-nl.vercel.app** (owner, 2026-12-02), deployed from `main` of `stefan123-physics/open-cosmology-en-nl`. opencosmology.eu still serves the old English-only deployment and is not part of the current work: never check it as "the live site". Notes below that say "live on opencosmology.eu" are from before the move.
 
 ### Open work (taken over from both accounts)
 
