@@ -1,0 +1,124 @@
+---
+translatedFrom: "f44a7dbf1d07"
+status: draft
+title: Functies van twee variabelen en partiële afgeleiden
+summary: "Een functie van twee variabelen, f(x, y), kun je in beeld brengen met haar grafiek, het oppervlak z = f(x, y), dat je doorsnede voor doorsnede vindt, of met een hoogtelijnenkaart: haar niveaulijnen f(x, y) = c, de grafiek doorgesneden door horizontale vlakken, zoals een topografische kaart. Dicht opeen liggende niveaulijnen betekenen een steile grafiek. De partiële afgeleide ∂f/∂x is de veranderingssnelheid van f als alleen x verandert: de helling van de doorsnede y = constant. Om haar te berekenen behandel je y als een constante; voor f = x³y + y² is f_x = 3x²y en f_y = x³ + 2y."
+quiz:
+  - question: "Voor $f(x, y) = x^2 y + 5y$ is $\\partial f/\\partial x = $"
+    choices: ["$2xy$", "$2xy + 5$", "$x^2 + 5$", "$2x$"]
+    explanation: "Behandel $y$ als een constante: $x^2 y$ geeft $2x \\cdot y$, en $5y$ is een constante, met afgeleide 0."
+  - question: "Voor dezelfde $f$ is $\\partial f/\\partial y = $"
+    choices: ["$2xy$", "$x^2 + 5$", "$x^2$", "$5$"]
+    explanation: "Nu is $x$ de constante: $x^2 y$ geeft $x^2$, en $5y$ geeft 5."
+  - question: "Op een hoogtelijnenkaart betekenen niveaulijnen die dicht opeen liggen…"
+    choices: ["dat de functie daar bijna constant is", "dat de grafiek daar steil is", "dat de functie daar niet gedefinieerd is", "een maximum"]
+    explanation: "Elke stap naar de volgende lijn verandert $f$ evenveel; als die stap kort is, verandert $f$ snel: de grafiek is steil."
+  - question: "De niveaulijnen van $f(x, y) = x^2 + y^2$ zijn…"
+    choices: ["evenwijdige lijnen", "cirkels om de oorsprong", "parabolen", "elkaar snijdende diagonale lijnen"]
+    explanation: "$x^2 + y^2 = c$ is een cirkel met straal $\\sqrt c$ voor $c > 0$ (en de oorsprong voor $c = 0$)."
+flashcards:
+  - front: "Niveaulijn, hoogtelijnenkaart"
+    back: "Een niveaulijn is $f(x, y) = c$; de hoogtelijnenkaart tekent ze voor gelijkmatig verdeelde $c$: de grafiek doorgesneden door de vlakken $z = c$."
+  - front: "Partiële afgeleide $\\partial f/\\partial x$"
+    back: "$\\lim_{\\Delta x \\to 0} \\dfrac{f(x_0 + \\Delta x, y_0) - f(x_0, y_0)}{\\Delta x}$: alleen $x$ verandert. Ze is de helling van de doorsnede $y = y_0$ van de grafiek."
+  - front: "Hoe bereken je $f_x$ en $f_y$?"
+    back: "Voor $f_x$ behandel je $y$ als een constante en differentieer je naar $x$; voor $f_y$ andersom."
+leadsTo:
+  - "De benaderingsformule in twee variabelen, en maxima en minima."
+  - "De temperatuur van de CMB over de hemel is een functie van twee variabelen, in kaart gebracht met kleuren zoals een weerkaart; dat ze bijna overal gelijk is, is het horizonprobleem."
+---
+
+Tot nu toe heeft de cursus meetkunde in de ruimte gedaan: vectoren, vlakken, bewegingen. Analyse (calculus) gaat over functies, en het volgende deel, ongeveer drie weken, bestudeert **functies van meer variabelen** (functions of several variables) en hun afgeleiden (transcript, pagina 1).
+
+## Functies van twee variabelen
+
+Een functie van twee variabelen geeft een getal $f(x, y)$ bij elk paar waarden $x$, $y$, bijvoorbeeld $f(x, y) = x^2 + y^2$ (transcript, pagina 1). Net als functies van één variabele zijn sommige alleen op een deel van het vlak gedefinieerd: $\sqrt y$ vraagt $y \ge 0$, $1/(x + y)$ vraagt $x + y \ne 0$ (pagina 1). Voorbeelden uit de werkelijkheid hangen van nog meer variabelen af: de temperatuur op een plek hangt af van de lengtegraad en de breedtegraad, van de hoogte en van de tijd (pagina 1). De cursus gebruikt meestal twee of drie variabelen, omdat je die in beeld kunt brengen, maar de gereedschappen, zoals de partiële afgeleiden (partial derivatives) en de gradiënt (gradient), werken in elk aantal hetzelfde (pagina 1).
+
+## De grafiek
+
+De **grafiek** (graph) van $f$ is het oppervlak (surface) $z = f(x, y)$: boven elk punt $(x, y)$ van het vlak het punt op hoogte $f(x, y)$ (transcript, pagina 1; aantekeningen, pagina 1). Om haar met de hand te tekenen, snijd je haar door met coördinaatvlakken (coordinate planes) (pagina 1; aantekeningen, pagina 1).
+
+- $f(x, y) = -y$: de grafiek $z = -y$ is een vlak. In het $yz$-vlak is ze een lijn die daalt met helling (slope) 1, en als je $x$ verandert, verandert er niets, dus het vlak bevat de $x$-as (pagina 1).
+- $f(x, y) = 1 - x^2 - y^2$: de doorsnede (slice) $x = 0$ is de parabool met de opening naar beneden $z = 1 - y^2$, de doorsnede $y = 0$ is $z = 1 - x^2$, en de grafiek snijdt het $xy$-vlak waar $x^2 + y^2 = 1$, de eenheidscirkel (unit circle). Het is een omwentelingsoppervlak (surface of revolution) om de $z$-as, een koepel (pagina's 1–2).
+
+Op een computer is $z = x^2 + y^2$ dezelfde vorm met de opening naar boven, een kom, en $z = y^2 - x^2$ is een **zadel** (saddle): een parabool met de opening naar boven in het $yz$-vlak en een met de opening naar beneden in het $xz$-vlak (pagina 2; aantekeningen, pagina 1). Maar afbeeldingen van oppervlakken zijn moeilijk te tekenen en te lezen (pagina 2).
+
+## Hoogtelijnenkaarten
+
+Een **hoogtelijnenkaart** (contour plot) is in plaats daarvan een kaart: ze tekent in het $xy$-vlak de **niveaulijnen** (level curves) waar $f$ vaste waarden aanneemt, meestal gelijkmatig verdeeld (transcript, pagina 2; aantekeningen, pagina 1):
+
+<Formula label="Niveaulijn" tex="f(x, y) = c" cite="reading1" at="Lecture 8, p. 1" />
+
+Het is de grafiek doorgesneden door de horizontale vlakken $z = c$, met alle doorsneden platgedrukt op één kaart (pagina 2). Als je langs een niveaulijn loopt, blijft je hoogte constant, en dat is precies wat een **topografische kaart** (topographic map) laat zien; een gekleurde temperatuurkaart werkt op dezelfde manier, met de grenzen tussen de kleuren als niveaulijnen (pagina 2; aantekeningen, pagina 1). De waarde van $f$ in een punt lees je veel sneller af uit de lijnen in de buurt dan uit een grafiek (pagina 2).
+
+Nog eens de twee voorbeelden (pagina's 2–3; aantekeningen, pagina 1):
+
+- $f = -y$: de niveaulijn $f = c$ is de horizontale lijn $y = -c$. De lijnen liggen op gelijke afstanden, omdat $f$ in een constant tempo verandert als $y$ verandert, en er langs $x$ niets gebeurt (pagina 2).
+- $f = 1 - (x^2 + y^2)$: het niveau $0$ is de eenheidscirkel, het niveau $1$ is het ene punt in de oorsprong, het niveau $-1$ de cirkel met straal $\sqrt 2 \approx 1.4$, het niveau $-2$ straal $\sqrt 3 \approx 1.7$, het niveau $-3$ straal 2 (pagina 3). Concentrische cirkels wijzen op een omwentelingsoppervlak, en cirkels die dichter bij elkaar komen, laten zien dat het steiler wordt: de top is vlak, de zijkanten zijn steil (pagina 3).
+
+<Plot variable="s" domain={[-2.4, 2.4]} range={[-2.4, 2.4]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "1*cos(s)", y: "1*sin(s)", range: [0, 6.2832], label: "f = 0" },
+    { x: "sqrt(2)*cos(s)", y: "sqrt(2)*sin(s)", range: [0, 6.2832], label: "f = −1" },
+    { x: "sqrt(3)*cos(s)", y: "sqrt(3)*sin(s)", range: [0, 6.2832], label: "f = −2" },
+    { x: "2*cos(s)", y: "2*sin(s)", range: [0, 6.2832], label: "f = −3" }
+  ]}
+  points={[{ x: 0, y: 0, label: "f = 1", offCurve: true }]}
+  caption="Hoogtelijnenkaart van $f(x, y) = 1 - x^2 - y^2$, berekend uit de niveaulijnen $x^2 + y^2 = 1 - c$: cirkels met straal 1, $\sqrt{2}$, $\sqrt{3}$ en 2 voor $f = 0, -1, -2, -3$. De waarde van $f$ daalt met 1 van elke cirkel naar de volgende, en de cirkels komen dichter opeen naarmate de koepel steiler wordt." />
+
+De hoogtelijnenkaart van $x^2 + y^2$ ziet er hetzelfde uit; alleen de getallen bij de lijnen laten zien dat de functie naar buiten toe stijgt (pagina 3). Voor $y^2 - x^2$ is het niveau $0$ het paar diagonale lijnen $y = \pm x$, die elkaar snijden in het zadelpunt (saddle point), zoals de paden die door een bergpas op gelijke hoogte blijven (pagina 3).
+
+## Veranderingen aflezen van een hoogtelijnenkaart
+
+Als je op de kaart van oost naar west beweegt, verandert $x$; van noord naar zuid verandert $y$. Een hoogtelijnenkaart laat meteen zien of $f$ stijgt of daalt (transcript, pagina 3; aantekeningen, pagina 1). In de schets van het college ligt een punt $(x_0, y_0)$ op het niveau $f = 1$, met het niveau $2$ rechts en erboven; daar stijgt $f$ als je $x$ (of $y$) vergroot, en daalt $f$ als je die verkleint (pagina 3). Om te zeggen **hoe snel** $f$ verandert, hebben we afgeleiden nodig (pagina 3).
+
+## Partiële afgeleiden
+
+Voor een functie van één variabele is $f'(x) = df/dx$ de limiet van $\Delta f/\Delta x$, de helling van de raaklijn (tangent line) aan de grafiek, en ze geeft de benadering (approximation) $f(x) \approx f(x_0) + f'(x_0)(x - x_0)$ (transcript, pagina 3). Met twee variabelen kunnen we $x$ veranderen, of $y$, of allebei, en $f$ reageert op elk anders. Er is dus één afgeleide per variabele, geschreven met de gekrulde $\partial$ ("partieel"), niet met $d$ en niet met $\Delta$ (pagina's 3–4; aantekeningen, pagina 1):
+
+<Formula label="Partiële afgeleide naar x" tex="\frac{\partial f}{\partial x}(x_0, y_0) = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x, y_0) - f(x_0, y_0)}{\Delta x}" cite="reading2" at="p. 4" />
+
+$y$ verandert helemaal niet; $\partial f/\partial y$ is op dezelfde manier gedefinieerd, met $x$ vast en $y$ veranderend (pagina 4). De functie is **differentieerbaar** (differentiable) als deze afgeleiden bestaan, en dat is zo voor de meeste functies in de cursus (pagina 4).
+
+**Meetkundig** snijdt het vastzetten van $y = y_0$ de grafiek door met een verticaal vlak evenwijdig aan het $xz$-vlak. De doorsnede is een kromme, en $\partial f/\partial x$ is de helling van haar raaklijn; $\partial f/\partial y$ is de helling van de doorsnede $x = x_0$ (pagina 4; aantekeningen, pagina 1).
+
+<Plot variable="x" domain={[-1.2, 1.2]} range={[-1, 1.2]} xLabel="x" yLabel="z"
+  curves={[
+    { expr: "0.75 - x^2", label: "doorsnede y = 0,5" },
+    { tangentOf: 0, at: "x0" }
+  ]}
+  params={{ x0: { value: 0.4, min: -0.9, max: 0.9, step: 0.05, label: "x_0" } }}
+  points={[{ curve: 0, at: "x0" }]}
+  caption="De doorsnede $y = 0.5$ van de koepel $z = 1 - x^2 - y^2$ is $z = 0.75 - x^2$, berekend uit de formule. Haar raaklijn in $x_0$ heeft helling $\partial f/\partial x = -2x_0$: nul bij de top, en steiler verder naar buiten." />
+
+**Om te berekenen** behandel je $y$ als een constante en differentieer je naar $x$; voor $f_y$ andersom. De notaties $\partial f/\partial x$ en $f_x$ betekenen hetzelfde (pagina 4; aantekeningen, pagina 1). Het voorbeeld uit het college (pagina 4; aantekeningen, pagina 1):
+
+<Formula label="Een voorbeeld" tex="f(x, y) = x^3 y + y^2: \qquad f_x = 3x^2 y, \qquad f_y = x^3 + 2y" cite="reading2" at="p. 4" />
+
+In $f_x$ geeft $x^3$ maal de constante $y$ de term $3x^2 y$, en $y^2$ is een constante met afgeleide 0; in $f_y$ is $x^3$ de constante factor (pagina 4).
+
+<WorkedExample title="Partiële afgeleiden en een eerste schatting">
+<Problem>
+Neem $f(x, y) = x^2 y + 3y^2$. (a) Bepaal $f_x$ en $f_y$ in $(1, 2)$. (b) Schat $f(1.1, 2)$ met $f_x$, en vergelijk met de exacte waarde. (c) Beschrijf de niveaulijn $f = 14$ in de buurt van $(1, 2)$: als $x$ een beetje toeneemt, moet $y$ dan toenemen of afnemen om erop te blijven?
+</Problem>
+<Step title="(a) Behandel de andere variabele als een constante">
+$f_x = 2xy$, en dat is $2 \cdot 1 \cdot 2 = 4$ in $(1, 2)$. $f_y = x^2 + 6y$, en dat is $1 + 12 = 13$. En $f(1, 2) = 2 + 12 = 14$.
+</Step>
+<Step title="(b) Verander alleen x">
+Als je $\Delta x = 0.1$ opschuift met $y$ vast, verandert $f$ met ongeveer $f_x\,\Delta x = 4 \times 0.1 = 0.4$: $f(1.1, 2) \approx 14.4$. Exact is $f(1.1, 2) = 1.21 \times 2 + 12 = 14.42$.
+</Step>
+<Step title="(c) Op de niveaulijn blijven">
+Beide partiële afgeleiden zijn positief, dus als $x$ toeneemt, stijgt $f$, en als $y$ toeneemt, stijgt ze ook. Om $f = 14$ te houden als $x$ toeneemt, moet $y$ **afnemen**: de niveaulijn loopt door $(1, 2)$ naar beneden, zoals in de schets van het college.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Een kaart van de hele hemel">
+De temperatuur van de kosmische achtergrondstraling (cosmic microwave background) hangt af van de richting waarin je kijkt, gegeven door twee hoeken aan de hemel: een functie van twee variabelen. De kaarten ervan zijn hoogtelijnenkaarten met een kleurcode, zoals de weerkaarten in dit college, met de grenzen tussen de kleuren als niveaulijnen. De temperatuur is in elke richting dezelfde, op ongeveer één deel op 100 000 na, en dat is het uitgangspunt van [het horizonprobleem](/courses/8-286/horizon-problem); het spectrum staat op de pagina [het spectrum van de CMB](/courses/8-286/cmb-spectrum).
+</Callout>
+
+## Samenvatting
+
+- Een functie van twee variabelen kun je in beeld brengen met haar grafiek $z = f(x, y)$, getekend doorsnede voor doorsnede, of met haar hoogtelijnenkaart.
+- Niveaulijnen $f(x, y) = c$ zijn horizontale doorsneden van de grafiek; gelijkmatig verdeelde niveaus waarvan de lijnen dicht opeen liggen, betekenen een steile grafiek.
+- De partiële afgeleide $\partial f/\partial x = f_x$ is de veranderingssnelheid van $f$ als alleen $x$ verandert: de helling van de doorsnede $y = y_0$. Net zo voor $f_y$.
+- Om $f_x$ te berekenen, behandel je $y$ als een constante: voor $f = x^3 y + y^2$ is $f_x = 3x^2 y$ en $f_y = x^3 + 2y$.
