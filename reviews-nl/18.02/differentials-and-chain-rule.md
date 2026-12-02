@@ -1,0 +1,35 @@
+Reviewer: Opus. Pair: content/year-1/18.02/differentials-and-chain-rule.mdx / content-nl/year-1/18.02/differentials-and-chain-rule.mdx.
+
+I checked the page paragraph by paragraph: the frontmatter (title, summary, three quiz questions with choices and explanations, three flashcards, two leadsTo lines), every heading, the eight Formula labels, the two-way use of the differential, both arguments for the chain rule, the product and quotient rules, the chain rule with new variables, the worked example (problem and three steps), the cosmology Callout and the summary. Meaning, order and maths match the English; the quiz choices keep the English order and stay right or wrong in the same way. Terms follow TERMEN.md: "de totale differentiaal (total differential)", "de differentiaal (differential)", "de partiële afgeleiden (partial derivatives)", "het raakvlak (tangent plane)", "de kettingregel (chain rule)", "de productregel (product rule)", "de quotiëntregel (quotient rule)", "de analyse (calculus)", "de poolcoördinaten (polar coordinates)", "de gradiënt (gradient)", "de schaalfactor (scale factor)", "het omgekeerde" for the reciprocal (TERMEN.md "inverse" row: "1/x: het omgekeerde"). Pronouns are right: "je kunt haar … gebruiken" and "Ze is geen getal" (de differentiaal, used consistently as feminine), "haar veranderingssnelheid" and "haar partiële afgeleiden" (de functie $f$), "draagt haar veranderingssnelheid bij … op haar reageert" (de variabele), "controleer haar rechtstreeks" (de afgeleide $f_r$). The `\text{een variabele}` in the "$\partial f$" sentence is correctly translated (STIJL §3). The link texts match the Dutch 8.286 page titles in substance.
+
+Points the orchestrator asked about:
+- "wegstrepen" for "cancelling" (quiz 3 explanation, "Niet vereenvoudigen" paragraph, last summary bullet): right; it is the usual school and university word for cancelling factors in a fraction.
+- "variabelen vasthouden" for "hold variables fixed": see finding 3. With a person as subject ("als je $y = y_0$ vasthoudt", as on the critical-points page) it is acceptable; with a partial derivative as subject it is a calque. Dutch writes "constant houden" (or "andere variabelen constant blijven").
+
+Spot-check script: one hit, line 87, the label "De afgeleide naar r in poolcoördinaten". The English label "The r-derivative in polar coordinates" has the same plain-text $r$, so this is not a translation finding; when the English is fixed the Dutch should follow ("De afgeleide naar $r$ in poolcoördinaten").
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | De totale differentiaal, item 2: "en haar veranderingssnelheid is de **kettingregel**"; also quiz 2 explanation | minor | First body use of "veranderingssnelheid" (rate of change) without the English bracket; the other Year I pages bracket it (12 times "veranderingssnelheid (rate of change)"). | "en haar veranderingssnelheid (rate of change) is de **kettingregel** (chain rule; pagina 1; aantekeningen, pagina 1)" |
+| 2 | Waarom de kettingregel geldt: "gaat elke verhouding naar een afgeleide (derivative)" | minor | The bracket for "afgeleide" sits at a later use: the word appears earlier in "partiële afgeleiden" (intro) and on its own in the Formula label "Afgeleide van de arcsinus" (Differentialen in één variabele), where a bracket does not fit. | Move the bracket to the prose before the label: "Zo vind je de afgeleide (derivative) $dy/dx$ en ook het omgekeerde (reciprocal) ervan." and drop it at "gaat elke verhouding naar een afgeleide" |
+| 3 | Niet "vereenvoudigen": "omdat elk van hen andere variabelen vasthoudt"; quiz 3, choice 2: "Omdat partiële afgeleiden verschillende variabelen vasthouden, dus zijn het geen breuken" | minor | "vasthouden" with a derivative as subject calques "hold fixed" (it reads as "grip"); "elk van hen" uses "hen", a pronoun for people; the quiz choice joins "omdat …, dus …", which is ungrammatical. | "omdat bij elk ervan andere variabelen constant blijven"; quiz: "Omdat bij partiële afgeleiden telkens andere variabelen constant blijven, zodat het geen breuken zijn" |
+| 4 | Waarom de kettingregel geldt: "Maar dan gebruik je differentialen voordat we ze vertrouwen" | minor | Switches from "je" to "we" inside one sentence. | "Maar dan gebruik je differentialen voordat je ze kunt vertrouwen" |
+| 5 | De kettingregel met nieuwe variabelen: "herhaalde substituties kun je met één kettingregel tegelijk afhandelen" | minor | "met één kettingregel tegelijk" reads as "with one chain rule at the same time", the opposite of "one chain rule at a time". | "herhaalde substituties kun je kettingregel voor kettingregel afhandelen" |
+| 6 | De kettingregel met nieuwe variabelen: "zonder (misschien rommelige) formules in te vullen … Differentialen doen dat" | minor | "rommelig" is colloquial for "messy" formulas; "Differentialen doen dat" calques "Differentials do it". | "zonder (misschien ingewikkelde) formules in te vullen … Met differentialen lukt dat" |
+| 7 | Quiz 2 explanation: "Elke variabele draagt haar veranderingssnelheid bij, maal de snelheid waarmee $f$ op haar reageert" | minor | "draagt … bij, maal …" splits the product awkwardly; it reads as if the rate of change alone is the contribution. | "Elke variabele levert een bijdrage: haar veranderingssnelheid maal de snelheid waarmee $f$ op haar reageert; de twee effecten tellen op." |
+
+Overall: a faithful and readable translation with no meaning, maths or number errors; the distinction between $df$ and $\Delta f$, the two derivations of the chain rule and the warning against cancelling come across clearly, and "wegstrepen" is the right word. The findings are style and terms: one missing and one misplaced English bracket, the calque "variabelen vasthouden" with "hen" and an ungrammatical quiz choice, a je/we switch, an ambiguous "met één kettingregel tegelijk", and two small phrasings.
+
+## Resolution (2026-12-02, by the translator)
+
+1. Applied: "en haar veranderingssnelheid (rate of change) is de **kettingregel** (chain rule; pagina 1; aantekeningen, pagina 1)".
+2. Applied: "Zo vind je de afgeleide (derivative) $dy/dx$ en ook het omgekeerde (reciprocal) ervan." The bracket at "gaat elke verhouding naar een afgeleide" is removed.
+3. Applied: "omdat bij elk ervan andere variabelen constant blijven". Quiz 3, choice 2 now reads "Omdat bij partiële afgeleiden telkens andere variabelen constant blijven, zodat het geen breuken zijn".
+4. Applied: "voordat je ze kunt vertrouwen".
+5. Applied: "kettingregel voor kettingregel afhandelen".
+6. Applied: "(misschien ingewikkelde) formules" and "Met differentialen lukt dat".
+7. Applied: "Elke variabele levert een bijdrage: haar veranderingssnelheid maal de snelheid waarmee $f$ op haar reageert; de twee effecten tellen op."
+
+Spot-check note: I did not change the label "De afgeleide naar r in poolcoördinaten". It matches the English label, so it should change when the English one does.
+
+parity.py: OK. spotcheck.py: one hit, the label above. status: draft.

@@ -20,3 +20,19 @@ spotcheck.py: one hit, false. Line 51 (worked example): "de straal en de omloopt
 | 10 | Samenvatting, second bullet: "$B$ is in tesla" | minor | Calque; the term extract has "is in volt" → "heeft de eenheid volt". | "de eenheid van $B$ is de tesla" |
 
 Overall: a faithful and physically correct translation with no errors. The translator's term choices hold up: "de grootte van de snelheid" where speed is contrasted with direction, "de specifieke lading", "de omlooptijd" and "gelijknamige polen" are all right, and the rest agrees with TERMEN.md and hs-6. The findings are language only: a missing bracket for "like poles", a few calques ("tegengesteld duwen", "toeneemt als sin θ", "B is in tesla", "de standaard hete oerknal", "wegverdunt") and "op het MIT".
+
+## Resolution (2026-12-02, by the translator)
+
+All 10 findings applied ("gelijknamige polen" kept, as the orchestrator asked):
+1. "gelijknamige polen (like poles) stoten elkaar af".
+2. "in een veld richten ze zich naar dat veld, zoals een elektrische dipool in een elektrisch veld".
+3. "trekt hij de noordpolen van kompasnaalden aan".
+4. "aan het MIT".
+5. "zoals blijkt uit een elektronenbundel (electron beam) die door een magneet wordt afgebogen".
+6. Applied with a change of form: the suggested "met $\theta$ de hoek ertussen" adds inline maths that parity.py rejects, so it now reads "evenredig is met de sinus van de hoek ertussen, $\sin\theta$".
+7. The bracket "(parallelogram)" is removed.
+8. "zodat hun krachten tegengesteld gericht zijn".
+9. "in het standaardmodel van de hete oerknal (hot Big Bang)"; "de monopolen verdunt tot vrijwel niets (college 23)".
+10. Samenvatting: "de eenheid van $B$ is de tesla".
+
+parity.py: OK. spotcheck.py: one hit, the same false hit as in the review (line 51, "zijn cirkel" refers to het proton). Status stays draft.

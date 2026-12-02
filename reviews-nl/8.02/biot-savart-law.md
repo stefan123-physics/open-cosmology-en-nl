@@ -15,3 +15,14 @@ spotcheck.py: one hit, false. "richting (naburige lijnen stoten elkaar af)" is a
 | 5 | Uitgewerkt voorbeeld, problem (b): "Een spoel met straal 0,1 m en 100 windingen voert 5 A" | minor | "windingen" (turns) is a subject term used here for the first time without its English bracket. | "Een spoel met straal 0,1 m en 100 windingen (turns) voert 5 A" |
 
 Overall: a faithful and physically correct translation with no errors. The key choices ("de stroomdraad", "de trekspanning" for field tension, "de wet van Biot en Savart", "de resulterende kracht") are right and consistent with TERMEN.md and the High School pages. The findings are small: nested brackets around the right-hand rule, the ambiguous "de pagina zelf", "recht te trekken" used intransitively, a clumsy "achter haar aan haar", and a missing bracket for "windingen".
+
+## Resolution (2026-12-02, by the translator)
+
+All 5 findings applied:
+1. "(de rechterhandregel, right-hand rule; dia 20)".
+2. "(een opmerking van deze pagina, niet van MIT)".
+3. "(ze proberen zich te strekken)".
+4. "terwijl de gebogen veldlijnen achter de lading als uitgerekt elastiek aan haar trekken".
+5. "Een spoel met straal 0,1 m en 100 windingen (turns) voert 5 A".
+
+parity.py: OK. spotcheck.py: one hit, the same false hit as in the review (the bracketed aside "(naburige lijnen stoten elkaar af)"). Status stays draft.
