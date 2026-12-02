@@ -64,7 +64,7 @@ for slug in sys.argv[2:]:
     eq, nq = efm.count("- question:"), nfm.count("- question:")
     if eq != nq: problems.append(f"quiz questions {eq} vs {nq}")
     efq = re.findall(r'(?<!\\)\$([^$\n]+)\$', efm); nfq = re.findall(r'(?<!\\)\$([^$\n]+)\$', nfm)
-    if collections.Counter(efq) != collections.Counter(nfq): problems.append("maths in quiz/frontmatter differs")
+    if collections.Counter(map(words_out, efq)) != collections.Counter(map(words_out, nfq)): problems.append("maths in quiz/frontmatter differs")
     def fm_text(fm, dutch):
         keys = r"(?:summary|question|choices|explanation|front|back|why)"
         out, in_leads = [], False

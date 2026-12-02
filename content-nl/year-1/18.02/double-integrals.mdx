@@ -1,0 +1,111 @@
+---
+translatedFrom: "d0c1ab08a705"
+status: reviewed
+title: Dubbele integralen
+summary: "De dubbele integraal van f(x, y) over een gebied R is het volume onder de grafiek z = f(x, y) boven R: verdeel R in kleine stukjes met oppervlakte ΔA, tel f ΔA op en neem de limiet. Je berekent haar als een herhaalde integraal, door het gebied in doorsneden te snijden: de binnenste integraal, over y met x vast, heeft grenzen die van x mogen afhangen; de buitenste, over x, heeft getallen als grenzen. Over het eenheidsvierkant geeft 1 − x² − y² als integraal 1/3; over de kwartschijf π/8. De integratievolgorde kun je omwisselen door het gebied opnieuw te tekenen, en zo wordt ∫∫ eʸ/y berekenbaar: e − 2."
+quiz:
+  - question: "$\\int_0^1\\int_0^2 xy\\,dx\\,dy = $"
+    choices: ["1", "2", "1/2", "4"]
+    explanation: "Binnenste: $\\int_0^2 xy\\,dx = 2y$. Buitenste: $\\int_0^1 2y\\,dy = 1$."
+  - question: "In $\\int_a^b\\int_{y_1(x)}^{y_2(x)} f\\,dy\\,dx$ zijn de buitenste grenzen $a$ en $b$…"
+    choices: ["functies van $y$", "functies van $x$", "getallen: de eerste en de laatste waarde van $x$ in het gebied", "altijd 0 en 1"]
+    explanation: "De buitenste integraal vraagt welke doorsnede de eerste is en welke de laatste, dus haar grenzen zijn getallen. Alleen de binnenste grenzen kunnen van de buitenste variabele afhangen."
+  - question: "Als je de volgorde van $\\int_0^1\\int_x^{\\sqrt x} f\\,dy\\,dx$ omwisselt, krijg je…"
+    choices: ["$\\int_0^1\\int_{y^2}^{y} f\\,dx\\,dy$", "$\\int_x^{\\sqrt x}\\int_0^1 f\\,dx\\,dy$", "$\\int_0^1\\int_y^{\\sqrt y} f\\,dx\\,dy$", "$\\int_0^1\\int_0^1 f\\,dx\\,dy$"]
+    explanation: "Het gebied ligt tussen $y = x$ en $y = \\sqrt x$; bij vaste $y$ loopt $x$ van $y^2$ (op $y = \\sqrt x$) tot $y$ (op $y = x$), en $y$ van 0 tot 1."
+flashcards:
+  - front: "Dubbele integraal"
+    back: "$\\int\\int_R f\\,dA$ = het volume onder $z = f(x, y)$ boven $R$: de limiet van $\\sum f(x_i, y_i)\\,\\Delta A_i$."
+  - front: "Een herhaalde integraal $dy\\,dx$ opstellen"
+    back: "Zet $x$ vast: $y$ loopt tussen de onderkant en de bovenkant van het gebied bij die $x$ (de grenzen mogen van $x$ afhangen). Daarna loopt $x$ van de eerste doorsnede tot de laatste (getallen)."
+  - front: "De integratievolgorde omwisselen"
+    back: "Teken het gebied; zoek dan bij vaste $y$ het bereik van $x$, en de eerste en de laatste waarde van $y$."
+leadsTo:
+  - "Dubbele integralen in poolcoördinaten, die het voorbeeld met de kwartschijf eenvoudig maken."
+---
+
+Na enkele weken afgeleiden gaat dit college over integralen van functies van twee variabelen (transcript, pagina 1).
+
+## De dubbele integraal
+
+Voor een functie van één variabele is $\int_a^b f(x)\,dx$ de oppervlakte onder de grafiek (graph) boven $[a, b]$, waarbij het deel onder de as negatief telt. Voor een functie van twee variabelen is de grafiek een oppervlak (surface), en de **dubbele integraal** (double integral) over een gebied (region) $R$ van het $xy$-vlak is het **volume** onder de grafiek boven $R$ (transcript, pagina 1; aantekeningen, pagina 1):
+
+<Formula label="Dubbele integraal" tex="\int\int_R f(x, y)\,dA = \text{volume onder } z = f(x, y) \text{ boven } R" cite="reading2" at="p. 1" />
+
+$dA$ staat voor een klein stukje oppervlakte. Net als bij één variabele definieer je de dubbele integraal door $R$ te verdelen in kleine stukjes met oppervlakte $\Delta A_i$ bij punten $(x_i, y_i)$, de volumes van de dunne kolommen op te tellen, en de limiet (limit) te nemen waarbij de stukjes steeds kleiner worden (pagina 1; aantekeningen, pagina 1):
+
+<Formula label="Definitie" tex="\int\int_R f\,dA = \lim_{\Delta A \to 0} \sum_i f(x_i, y_i)\,\Delta A_i" cite="reading2" at="p. 1" />
+
+Niemand rekent haar zo uit, net zomin als je enkelvoudige integralen uit sommen van Riemann (Riemann sums) berekent. In plaats daarvan breng je een dubbele integraal terug tot twee enkelvoudige integralen, zodat alle technieken voor één variabele terugkomen (pagina 1). (Een goed moment om [het integreren](/courses/18-01/trig-integrals) uit 18.01 te herhalen.)
+
+## Herhaalde integralen
+
+Net als bij partiële afgeleiden (partial derivatives) is het idee: **in doorsneden snijden** (slicing). Doorloop het gebied met vlakken evenwijdig aan het $yz$-vlak, $x = $ constant. Noem $S(x)$ de oppervlakte van de doorsnede (slice) onder de grafiek bij een gegeven $x$. Twee doorsneden dicht bij elkaar sluiten een volume van ongeveer $S(x)\,\Delta x$ in, dus (transcript, pagina's 1–2; aantekeningen, pagina 1):
+
+<Formula label="Volume uit doorsneden" tex="\text{volume} = \int_{a}^{b} S(x)\,dx, \qquad S(x) = \int f(x, y)\,dy" cite="reading2" at="pp. 1–2" />
+
+Hier zijn $a$ en $b$ de kleinste en de grootste waarde van $x$ in het gebied. In $S(x)$ is $x$ een vaste parameter en $y$ de integratievariabele (variable of integration), van het linkereindpunt tot het rechtereindpunt van de doorsnede. Dit is een **herhaalde integraal** (iterated integral; pagina 2; aantekeningen, pagina 1). Het allerbelangrijkste punt over dubbele integralen (pagina 2):
+
+- de **binnenste** grenzen (bounds), voor $y$, kunnen van $x$ afhangen: verschillende doorsneden snijden het gebied over verschillende bereiken van $y$;
+- de **buitenste** grenzen, voor $x$, zijn **getallen**: de eerste en de laatste doorsnede.
+
+($x$ en $y$ variëren binnen het gebied nog steeds onafhankelijk van elkaar; alleen de grenzen voor $y$ hangen van $x$ af, pagina 2.)
+
+## Voorbeeld: over een vierkant
+
+Integreer $f = 1 - x^2 - y^2$ (de paraboloïde (paraboloid) met de opening naar beneden uit [college 8](/courses/18-02/partial-derivatives)) over het vierkant $0 \le x \le 1$, $0 \le y \le 1$ (transcript, pagina 2; aantekeningen, pagina 1). Bij een rechthoek heeft elke doorsnede hetzelfde bereik, dus de grenzen zijn eenvoudig (pagina 2):
+
+<Formula label="Over het eenheidsvierkant" tex="\int_0^1\int_0^1 (1 - x^2 - y^2)\,dy\,dx = \int_0^1 \left[y - x^2y - \frac{y^3}{3}\right]_0^1 dx = \int_0^1 \left(\frac23 - x^2\right)dx = \frac13" cite="reading2" at="p. 2" />
+
+De binnenste integraal (met $x$ constant) laat alleen een functie van $x$ over, de oppervlakte van de doorsnede, waarin het deel van de doorsnede onder het $xy$-vlak negatief telt (pagina 2). Daarna geeft de buitenste integraal $\frac23 - \frac13 = \frac13$ (pagina 2; aantekeningen, pagina 1). Hier werd $dA$ gelijk aan $dy\,dx$: het snijden verdeelt het gebied in kleine rechthoeken met oppervlakte $\Delta x\,\Delta y$ (pagina 3; aantekeningen, pagina 1). De volgorde mogen we zelf kiezen; in theorie werken beide, maar de ene kan veel eenvoudiger zijn, door de vorm van het gebied of omdat maar één volgorde te integreren is (pagina 3).
+
+## Voorbeeld: over een kwartschijf
+
+Om alleen het volume boven het $xy$-vlak te krijgen, integreer je dezelfde functie over de kwartschijf (quarter disc) $x^2 + y^2 \le 1$ in het eerste kwadrant (quadrant), waar de paraboloïde boven het vlak ligt (transcript, pagina 3; aantekeningen, pagina 1). Bij een vaste $x$ loopt $y$ van 0 tot de cirkel, $y = \sqrt{1 - x^2}$; de eerste doorsnede is $x = 0$ en de laatste $x = 1$ (pagina 3):
+
+<Formula label="Over de kwartschijf" tex="\int_0^1\int_0^{\sqrt{1 - x^2}} (1 - x^2 - y^2)\,dy\,dx = \int_0^1 \frac23\,(1 - x^2)^{3/2}\,dx = \frac{\pi}{8}" cite="reading2" at="pp. 3–4" />
+
+De binnenste grens hangt van $x$ af, de buitenste grenzen zijn getallen (pagina 3). De binnenste integraal is $(1 - x^2)y - y^3/3$ bij $y = \sqrt{1 - x^2}$, en dat is $(1 - x^2)^{3/2}$ min een derde daarvan (pagina 3). De buitenste vraagt om de substitutie (substitution) $x = \sin\theta$, die $\frac23\int_0^{\pi/2}\cos^4\theta\,d\theta$ geeft, en twee keer de verdubbelingsformules (double-angle formulas); Auroux laat het laatste stuk over als oefening en noemt alleen de uitkomst $\pi/8$ (pagina's 3–4; aantekeningen, pagina 1). Dat zware werk laat zien dat dit niet de goede aanpak is: poolcoördinaten (polar coordinates), in het volgende college, maken het eenvoudig (pagina 4).
+
+## De integratievolgorde omwisselen
+
+Bij een rechthoek kun je de integratievolgorde (order of integration) zonder nadenken omwisselen: $\int_0^1\int_0^2 dx\,dy = \int_0^2\int_0^1 dy\,dx$, omdat beide $0 \le x \le 2$, $0 \le y \le 1$ beschrijven (transcript, pagina 4; aantekeningen, pagina 1). In het algemeen kun je de grenzen niet zomaar omwisselen: een grens zoals $\sqrt{1 - x^2}$ kan geen buitenste grens worden. Teken het gebied (pagina 4).
+
+Het voorbeeld van het college is $\int_0^1\int_x^{\sqrt x} \frac{e^y}{y}\,dy\,dx$, waarvan de binnenste integraal geen formule heeft (pagina 4; aantekeningen, pagina 2). Het gebied ligt tussen $y = x$ en $y = \sqrt x$ voor $0 \le x \le 1$, twee krommen die elkaar snijden in $(0, 0)$ en $(1, 1)$:
+
+<Plot variable="x" domain={[0, 1.2]} range={[0, 1.2]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "sqrt(x)", label: "y = √x, of x = y²" },
+    { expr: "x", label: "y = x" }
+  ]}
+  points={[{ x: 1, y: 1, label: "(1, 1)" }]}
+  caption="Het gebied van de omgewisselde integraal ligt voor $0 \le x \le 1$ tussen $y = x$ (onder) en $y = \sqrt{x}$ (boven), beide berekend uit hun formules; ze snijden elkaar in (0, 0) en (1, 1), en voorbij $x = 1$ wisselen de krommen van plaats en houdt het gebied op. Bij verticale doorsneden loopt $y$ van $x$ tot $\sqrt{x}$; bij horizontale doorsneden loopt $x$ van $y^2$ tot $y$." />
+
+Bij een vaste $y$ loopt $x$ van de kromme $y = \sqrt x$, dat is $x = y^2$, tot de lijn $x = y$; en $y$ loopt van 0 tot 1 (pagina 4; aantekeningen, pagina 2). Nu is de binnenste integraal eenvoudig, omdat $e^y/y$ niet van $x$ afhangt (pagina 4; aantekeningen, pagina 2):
+
+<Formula label="De omgewisselde integraal" tex="\int_0^1\int_{y^2}^{y} \frac{e^y}{y}\,dx\,dy = \int_0^1 \frac{e^y}{y}(y - y^2)\,dy = \int_0^1 (e^y - ye^y)\,dy = \Big[2e^y - ye^y\Big]_0^1 = e - 2" cite="reading1" at="Lecture 16, p. 2" />
+
+(De primitieve (antiderivative) van $ye^y$: gok $ye^y$, met afgeleide $e^y + ye^y$, en corrigeer; of gebruik partiële integratie (integration by parts), pagina 4.)
+
+<WorkedExample title="Een driehoek in beide volgorden">
+<Problem>
+Bereken $\int\int_R xy\,dA$ over de driehoek $R$ met $0 \le y \le x \le 2$, in beide volgorden.
+</Problem>
+<Step title="dy dx">
+Bij vaste $x$ loopt $y$ van 0 tot $x$; $x$ loopt van 0 tot 2. Binnenste: $\int_0^x xy\,dy = x \cdot \frac{x^2}{2} = \frac{x^3}{2}$. Buitenste: $\int_0^2 \frac{x^3}{2}\,dx = \frac{2^4}{8} = 2$.
+</Step>
+<Step title="dx dy">
+Bij vaste $y$ loopt $x$ van $y$ tot 2; $y$ loopt van 0 tot 2. Binnenste: $\int_y^2 xy\,dx = y\,\frac{4 - y^2}{2}$. Buitenste: $\int_0^2 \left(2y - \frac{y^3}{2}\right)dy = \left[y^2 - \frac{y^4}{8}\right]_0^2 = 4 - 2 = 2$. Hetzelfde, zoals het hoort.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Massa uit een kaart">
+Van een sterrenstelsel (galaxy) of een cluster kennen astronomen vaak alleen hoe zo'n object er aan de hemel uitziet: een oppervlaktedichtheid (surface density) $\Sigma(x, y)$, massa per oppervlakte-eenheid, geprojecteerd op de hemel. De totale massa is de dubbele integraal $\int\int \Sigma\,dA$ over het gebied dat het object bedekt. Zwaartekrachtlenswerking (gravitational lensing) meet precies zo'n geprojecteerde massa, inclusief donkere materie (dark matter); zie [zwaartekrachtlenswerking](/courses/fundamentals-of-dark-matter/gravitational-lensing).
+</Callout>
+
+## Samenvatting
+
+- $\int\int_R f\,dA$ is het volume onder de grafiek van $f$ boven $R$, de limiet van sommen $\sum f(x_i, y_i)\,\Delta A_i$.
+- Je berekent haar als een herhaalde integraal: de binnenste over $y$ met $x$ vast (de grenzen mogen van $x$ afhangen), de buitenste over $x$ (de grenzen zijn getallen).
+- Over het eenheidsvierkant geeft $1 - x^2 - y^2$ als integraal $1/3$; over de kwartschijf $\pi/8$.
+- Om de volgorde om te wisselen, teken je het gebied en zoek je de grenzen andersom; $\int_0^1\int_x^{\sqrt x} \frac{e^y}{y}\,dy\,dx = e - 2$.

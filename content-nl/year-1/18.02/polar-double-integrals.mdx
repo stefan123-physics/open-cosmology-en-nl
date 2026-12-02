@@ -1,0 +1,111 @@
+---
+translatedFrom: "3dac7b49a8e8"
+status: reviewed
+title: Dubbele integralen in poolcoördinaten, en hun toepassingen
+summary: "In poolcoördinaten is het kleine stukje oppervlakte een bijna rechthoekig reepje met zijden Δr en r Δθ, dus dA = r dr dθ; de grenzen vind je door het gebied af te tasten met halfrechten. Het voorbeeld met de kwartschijf wordt ∫∫(1 − r²) r dr dθ = π/8. Dubbele integralen geven de oppervlakte (∫∫ 1 dA), de massa van een plaat (∫∫ δ dA), gemiddelde waarden en het massamiddelpunt (x̄ = (1/M)∫∫ x δ dA), en het traagheidsmoment I₀ = ∫∫ r² δ dA. Een homogene schijf met straal a heeft I₀ = πa⁴/2 om haar middelpunt, en drie keer zoveel, 3πa⁴/2, om een punt op haar rand."
+quiz:
+  - question: "In poolcoördinaten is $dA = $"
+    choices: ["$dr\\,d\\theta$", "$r\\,dr\\,d\\theta$", "$r^2\\,dr\\,d\\theta$", "$d\\theta\\,dr/r$"]
+    explanation: "Het kleine stukje heeft zijden $\\Delta r$ en $r\\,\\Delta\\theta$ (een boog met straal $r$), dus zijn oppervlakte is $r\\,\\Delta r\\,\\Delta\\theta$."
+  - question: "De oppervlakte van de schijf met straal 3 als integraal in poolcoördinaten, $\\int_0^{2\\pi}\\int_0^3 r\\,dr\\,d\\theta$, is…"
+    choices: ["$6\\pi$", "$9\\pi$", "$3\\pi$", "$18\\pi$"]
+    explanation: "Binnenste: $\\int_0^3 r\\,dr = 9/2$. Buitenste: $\\frac92 \\cdot 2\\pi = 9\\pi$, de bekende $\\pi a^2$."
+  - question: "Het traagheidsmoment om de $x$-as van een plaat met dichtheid $\\delta$ is…"
+    choices: ["$\\int\\int x^2\\delta\\,dA$", "$\\int\\int y^2\\delta\\,dA$", "$\\int\\int r^2\\delta\\,dA$", "$\\int\\int y\\,\\delta\\,dA$"]
+    explanation: "Elk stukje draagt zijn massa maal het kwadraat van zijn afstand tot de as bij, en de afstand tot de $x$-as is $|y|$."
+  - question: "Waarom kun je het massamiddelpunt van een schijf met de oorsprong als middelpunt niet vinden als het gemiddelde van $r$?"
+    choices: ["het gemiddelde van $r$ is positief, maar het massamiddelpunt is de oorsprong", "dat kan wel", "omdat $r$ geen gemiddelde heeft", "omdat $dA = r\\,dr\\,d\\theta$"]
+    explanation: "$r > 0$ bijna overal, dus het gemiddelde is positief, terwijl het middelpunt bij $r = 0$ ligt. Bereken in plaats daarvan $\\bar x$ en $\\bar y$, eventueel met poolcoördinaten om ze uit te rekenen."
+flashcards:
+  - front: "Oppervlakte-element in poolcoördinaten"
+    back: "$dA = r\\,dr\\,d\\theta$; stel de grenzen op door $\\theta$ vast te zetten (een halfrechte) en te zoeken waar $r$ het gebied in- en uitgaat."
+  - front: "Massa en massamiddelpunt van een plaat"
+    back: "$M = \\int\\int_R \\delta\\,dA$; $\\bar x = \\frac1M\\int\\int_R x\\,\\delta\\,dA$, $\\bar y = \\frac1M\\int\\int_R y\\,\\delta\\,dA$."
+  - front: "Traagheidsmoment"
+    back: "$I = \\int\\int (\\text{afstand tot de as})^2\\,\\delta\\,dA$; om de oorsprong is $I_0 = \\int\\int r^2\\delta\\,dA$, en de rotatie-energie is $\\frac12 I_0\\omega^2$."
+leadsTo:
+  - "Variabelentransformaties in dubbele integralen, die de factor r verklaren."
+---
+
+De integraal over de kwartschijf (quarter disc) uit het [vorige college](/courses/18-02/double-integrals) kostte een pagina goniometrie (trigonometry). In poolcoördinaten (polar coordinates) kost ze twee regels; en daarna komen de toepassingen van dubbele integralen (double integrals; transcript, pagina 1).
+
+## Het oppervlakte-element in poolcoördinaten
+
+Poolcoördinaten beschrijven een punt met zijn afstand $r$ tot de oorsprong en zijn hoek $\theta$ met de positieve $x$-as: $x = r\cos\theta$, $y = r\sin\theta$ (transcript, pagina 1; aantekeningen, pagina 2). Om te integreren in de volgorde eerst $r$, dan $\theta$ (de gebruikelijke), zet je $\theta$ vast, ga je langs die **halfrechte** (ray) naar buiten, en kijk je welke waarden van $r$ in het gebied (region) liggen; daarna laat je $\theta$ lopen over de richtingen die het gebied snijden (pagina 1).
+
+De kleine stukjes zijn nu stukjes van ringen, tussen de stralen $r$ en $r + \Delta r$ en de hoeken $\theta$ en $\theta + \Delta\theta$. Als ze klein zijn, zijn het bijna rechthoeken, met zijden $\Delta r$ en $r\,\Delta\theta$ (een boog met straal $r$, niet $\Delta\theta$ zelf) (pagina 1; aantekeningen, pagina 2):
+
+<Formula label="Oppervlakte-element" tex="\Delta A \approx (\Delta r)(r\,\Delta\theta), \qquad dA = r\,dr\,d\theta" cite="reading2" at="p. 1" />
+
+(Als je $r + \Delta r$ gebruikt voor de buitenste boog, maakt dat in de limiet (limit) geen verschil; een tweede bewijs volgt bij de variabelentransformaties (changes of variables), pagina 2.) **De factor $r$ is essentieel.**
+
+**Opnieuw de kwartschijf.** $1 - x^2 - y^2 = 1 - r^2$, omdat $x^2 + y^2 = r^2$; het gebied is $0 \le r \le 1$, $0 \le \theta \le \pi/2$ (pagina 1; aantekeningen, pagina 2):
+
+<Formula label="De kwartschijf in poolcoördinaten" tex="\int_0^{\pi/2}\int_0^1 (1 - r^2)\,r\,dr\,d\theta = \int_0^{\pi/2}\left[\frac{r^2}{2} - \frac{r^4}{4}\right]_0^1 d\theta = \int_0^{\pi/2}\frac14\,d\theta = \frac{\pi}{8}" cite="reading2" at="p. 1" />
+
+Poolcoördinaten helpen als het gebied of de integrand er eenvoudiger in wordt. Daar staat soms iets tegenover: een eenvoudige integrand zoals $x$ wordt $r\cos\theta$ (pagina's 1–2).
+
+## Oppervlakte en massa
+
+Dubbele integralen gaan minder over volumes dan over **het optellen van een grootheid over een gebied** (transcript, pagina 2). De **oppervlakte** (area) van een gebied is de integraal van 1, en de **massa** (mass) van een vlakke plaat (flat plate) met dichtheid (density) $\delta$ (massa per oppervlakte-eenheid, $\delta = \lim \Delta m/\Delta A$, die van punt tot punt kan verschillen) is de integraal van de dichtheid (pagina 2; aantekeningen, pagina 2):
+
+<Formula label="Oppervlakte en massa" tex="\text{Oppervlakte}(R) = \int\int_R 1\,dA, \qquad M = \int\int_R \delta\,dA" cite="reading1" at="Lecture 17, p. 2" />
+
+(Als je aan volumes denkt, is de eerste het volume van een blok met hoogte 1 boven $R$, pagina 2.) Bij een homogene plaat kan $\delta$ buiten de integraal en is $M = \delta \times$ oppervlakte (pagina 2). Voor lichamen in de ruimte heb je drievoudige integralen (triple integrals) nodig, een paar weken later (pagina 2).
+
+## Gemiddelde waarden en het massamiddelpunt
+
+De **gemiddelde waarde** (average value) van $f$ over $R$ telt al haar waarden op en deelt door de grootte van de steekproef (sample), de oppervlakte (transcript, pagina 2; aantekeningen, pagina 2):
+
+<Formula label="Gemiddelde waarde" tex="\bar f = \frac{1}{\text{Oppervlakte}(R)}\int\int_R f\,dA" cite="reading2" at="p. 2" />
+
+Een **gewogen** gemiddelde (weighted average) weegt elk stukje met zijn dichtheid, en deelt door het totale gewicht, de massa; bij een constante dichtheid is het weer het gewone gemiddelde (pagina's 2–3). Het **massamiddelpunt** (centre of mass) van een plaat is het gewogen gemiddelde van de coördinaten: het punt waar je alle massa geconcentreerd kunt denken als je de plaat verschuift, en waar de plaat op een vinger in evenwicht zou blijven (pagina 3; aantekeningen, pagina 2):
+
+<Formula label="Massamiddelpunt" tex="\bar x = \frac{1}{M}\int\int_R x\,\delta\,dA, \qquad \bar y = \frac{1}{M}\int\int_R y\,\delta\,dA" cite="reading2" at="p. 3" />
+
+Zonder informatie over de dichtheid neem je aan dat ze constant is, zelfs $\delta = 1$ (pagina 3). De integralen kun je in elk coördinatenstelsel uitrekenen, maar de gemiddelden zijn die van $x$ en $y$: het gemiddelde van $r$ of van $\theta$ geeft niet het massamiddelpunt. Bij een schijf (disc) met de oorsprong als middelpunt is het gemiddelde van $r$ positief, terwijl het middelpunt de oorsprong is; en het gemiddelde van $\theta$ hangt ervan af of de hoek over $[0, 2\pi]$ of over $[-\pi, \pi]$ loopt (pagina 3).
+
+## Traagheidsmoment
+
+Massa meet hoe moeilijk het is een voorwerp in beweging te brengen; het **traagheidsmoment** (moment of inertia) meet hoe moeilijk het is een voorwerp om een as **aan het draaien** te brengen (transcript, pagina 3; aantekeningen, pagina 2). Een massa $m$ op afstand $r$ die draait met hoeksnelheid (angular velocity) $\omega = d\theta/dt$ heeft baansnelheid $r\omega$ en kinetische energie (kinetic energy) $\frac12 mv^2 = \frac12 mr^2\omega^2$; de coëfficiënt $mr^2$ speelt de rol van de massa (pagina's 3–4; aantekeningen, pagina 2). Als je de stukjes van een plaat optelt (pagina 4; aantekeningen, pagina 2):
+
+<Formula label="Traagheidsmoment om de oorsprong" tex="I_0 = \int\int_R r^2\,\delta\,dA, \qquad \text{rotatie-energie} = \tfrac12 I_0\,\omega^2" cite="reading2" at="p. 4" />
+
+Om een as gebruik je het kwadraat van de afstand tot die as. Voor de $x$-as is die afstand $|y|$, dus $I_x = \int\int y^2\,\delta\,dA$: $y$ staat erin omdat het de afstand tot de $x$-as meet (pagina 4; aantekeningen, pagina 3). (In 8.01 kwam hetzelfde idee voor als [het traagheidsmoment](/courses/8-01/moment-of-inertia).)
+
+**Een homogene schijf om haar middelpunt** ($\delta = 1$, straal $a$). Hier is $r$ een variabele die over de schijf loopt, niet de straal $a$ (pagina 4; aantekeningen, pagina 3):
+
+<Formula label="Schijf om haar middelpunt" tex="I_0 = \int_0^{2\pi}\int_0^a r^2\,r\,dr\,d\theta = 2\pi\,\frac{a^4}{4} = \frac{\pi a^4}{2}" cite="reading2" at="p. 4" />
+
+**Dezelfde schijf om een punt op haar rand**, zoals een frisbee die je vanaf de rand laat draaien. Leg de oorsprong in dat punt, met de middellijn (diameter) langs de $x$-as. Een halfrechte onder hoek $\theta$ komt binnen bij $r = 0$ en verlaat de cirkel bij $r = 2a\cos\theta$ (een rechthoekige driehoek in een halve cirkel, schuine zijde (hypotenuse) $2a$); elke richting met $-\pi/2 \le \theta \le \pi/2$ gaat door de schijf (pagina 4; aantekeningen, pagina 3):
+
+<Formula label="Schijf om een punt op haar rand" tex="I_0 = \int_{-\pi/2}^{\pi/2}\int_0^{2a\cos\theta} r^2\,r\,dr\,d\theta = \int_{-\pi/2}^{\pi/2} 4a^4\cos^4\theta\,d\theta = \frac{3\pi a^4}{2}" cite="reading2" at="pp. 4–5" />
+
+(De integraal van $\cos^4\theta$ bereken je met de verdubbelingsformules (double-angle formulas), of met de formules aan het begin van paragraaf 3B van de collegeaantekeningen; transcript, pagina 5.) Het is **drie keer** zo moeilijk een schijf om een punt op haar rand aan het draaien te brengen als om haar middelpunt (pagina 5).
+
+<WorkedExample title="Een zwaartepunt en een niet-homogene schijf">
+<Problem>
+(a) Bepaal het massamiddelpunt van de homogene halve schijf $x^2 + y^2 \le 4$, $y \ge 0$. (b) Een schijf met straal 1 heeft dichtheid $\delta = r$ (zwaarder naar de rand toe). Bepaal haar massa en haar traagheidsmoment om het middelpunt.
+</Problem>
+<Step title="(a) Het zwaartepunt (centroid)">
+Neem $\delta = 1$; de oppervlakte is $\frac12\pi \cdot 2^2 = 2\pi$. Door de symmetrie is $\bar x = 0$. En $\int_0^{\pi}\int_0^2 (r\sin\theta)\,r\,dr\,d\theta = \frac{8}{3}\int_0^\pi \sin\theta\,d\theta = \frac{16}{3}$, dus $\bar y = \frac{16/3}{2\pi} = \frac{8}{3\pi} \approx 0.849$: onder de halve hoogte 1 van de halve schijf, omdat het grootste deel van de oppervlakte dicht bij de rechte kant ligt.
+</Step>
+<Step title="(b) Massa">
+$M = \int_0^{2\pi}\int_0^1 r \cdot r\,dr\,d\theta = 2\pi \cdot \frac13 = \frac{2\pi}{3} \approx 2.09$.
+</Step>
+<Step title="(b) Traagheidsmoment">
+$I_0 = \int_0^{2\pi}\int_0^1 r^2 \cdot r \cdot r\,dr\,d\theta = 2\pi \cdot \frac15 = \frac{2\pi}{5} \approx 1.26$. Vergelijk een homogene schijf met dezelfde massa: haar dichtheid zou $M/\pi = 2/3$ zijn, wat $I_0 = \frac23 \cdot \frac{\pi}{2} = \frac{\pi}{3} \approx 1.05$ geeft. Als je massa naar buiten verplaatst, wordt de schijf moeilijker aan het draaien te brengen.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Gemiddelden over de hemel en over de ruimte">
+De kosmologie gebruikt voortdurend dit soort gemiddelden. "De dichtheid van het heelal" betekent het gemiddelde van een zeer klonterige dichtheid over een groot gebied: de integraal van de dichtheid gedeeld door het volume, de driedimensionale versie van $\bar f$. Op grote schaal is het heelal homogeen (homogeneous), dus dit gemiddelde is hetzelfde waar je het ook neemt; zie [het homogeen uitdijende heelal](/courses/8-286/homogeneous-expansion).
+</Callout>
+
+## Samenvatting
+
+- In poolcoördinaten is $dA = r\,dr\,d\theta$; stel de grenzen op door het gebied af te tasten met halfrechten (vaste $\theta$), en laat daarna $\theta$ lopen over de richtingen die het gebied snijden.
+- De integraal over de kwartschijf is $\int_0^{\pi/2}\int_0^1 (1 - r^2)\,r\,dr\,d\theta = \pi/8$.
+- Oppervlakte $= \int\int 1\,dA$; massa $= \int\int \delta\,dA$; gemiddelde $\bar f = \frac{1}{\text{Oppervlakte}}\int\int f\,dA$; massamiddelpunt $\bar x = \frac1M\int\int x\delta\,dA$, $\bar y = \frac1M\int\int y\delta\,dA$.
+- Traagheidsmoment $I = \int\int (\text{afstand tot de as})^2\,\delta\,dA$; rotatie-energie $\frac12 I\omega^2$.
+- Een homogene schijf: $I_0 = \pi a^4/2$ om het middelpunt, $3\pi a^4/2$ om een punt op de rand.
