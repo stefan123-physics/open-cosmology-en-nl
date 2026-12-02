@@ -1,0 +1,143 @@
+---
+translatedFrom: "39b3b12b6f1a"
+status: reviewed
+title: Vlakken door drie punten, en matrices
+summary: "A × B = −B × A en A × A = 0. Het vlak door drie punten is de plaats waar een determinant nul is, of, wat op hetzelfde neerkomt, waar P₁P loodrecht staat op de normaalvector N = P₁P₂ × P₁P₃. Lineaire coördinatentransformaties schrijf je met matrices, U = AX; de elementen van een product zijn inproducten van rijen met kolommen, (AB)X = A(BX) betekent eerst B en dan A, en AB ≠ BA. De eenheidsmatrix I doet niets, de rotatie R over 90° heeft R² = −I, en de inverse A⁻¹, gevonden met minoren, cofactoren, transponeren en delen door det A, lost AX = B op als X = A⁻¹B."
+quiz:
+  - question: "$\\vec B \\times \\vec A$ is gelijk aan…"
+    choices: ["$\\vec A \\times \\vec B$", "$-\\vec A \\times \\vec B$", "$\\vec A \\cdot \\vec B$", "$\\vec 0$"]
+    explanation: "Hetzelfde parallellogram, hetzelfde vlak, maar de vingers van je rechterhand buigen de andere kant op: de duim wijst de tegengestelde kant op."
+  - question: "A is een 2 × 3-matrix en B is 3 × 4. Welk product heeft betekenis, en wat zijn de afmetingen ervan?"
+    choices: ["$AB$, afmetingen $2 \\times 4$", "$BA$, afmetingen $3 \\times 3$", "$AB$, afmetingen $3 \\times 3$", "geen van beide"]
+    explanation: "Voor $AB$ moet de breedte van $A$ (3) gelijk zijn aan de hoogte van $B$ (3), en het product heeft de hoogte van $A$ en de breedte van $B$. Voor $BA$ zou $4 = 2$ moeten gelden."
+  - question: "$(AB)X$ betekent…"
+    choices: ["pas $A$ toe, daarna $B$", "pas $B$ toe, daarna $A$", "pas $A$ en $B$ tegelijk toe", "tel $A$ en $B$ op"]
+    explanation: "$(AB)X = A(BX)$: $B$ werkt eerst op $X$, daarna werkt $A$ op het resultaat, zoals bij $f(g(x))$."
+  - question: "Als $AX = B$ en $A$ inverteerbaar is, dan is $X = $"
+    choices: ["$BA^{-1}$", "$A^{-1}B$", "$B/A$", "$AB$"]
+    explanation: "Vermenigvuldig beide leden links met $A^{-1}$: $A^{-1}AX = X$. De vector blijft rechts staan."
+flashcards:
+  - front: "Vlak door $P_1$, $P_2$, $P_3$"
+    back: "$\\vec{P_1P} \\cdot \\vec N = 0$ met $\\vec N = \\vec{P_1P_2} \\times \\vec{P_1P_3}$; hetzelfde als $\\det(\\vec{P_1P}, \\vec{P_1P_2}, \\vec{P_1P_3}) = 0$."
+  - front: "Elementen van een matrixproduct $AB$"
+    back: "Inproducten van de rijen van $A$ met de kolommen van $B$; daarvoor moet de breedte van $A$ gelijk zijn aan de hoogte van $B$."
+  - front: "Inverse met cofactoren"
+    back: "Minoren, dan cofactoren (tekens als op een schaakbord), dan transponeren: de geadjugeerde matrix; deel door $\\det A$."
+leadsTo:
+  - "Vierkante stelsels vergelijkingen en vergelijkingen van vlakken, met de inverse matrix."
+  - "Lorentztransformaties zijn lineaire coördinatentransformaties tussen waarnemers, het soort verband dat een matrix beschrijft."
+---
+
+Het eerste deel van dit college maakt het uitproduct (cross product) af, met zijn rekenregels en zijn belangrijkste toepassing, de vergelijking van een vlak. Het tweede deel introduceert matrices, die lineaire coördinatentransformaties (linear changes of coordinates) beschrijven (transcript, pagina's 1–4).
+
+## Rekenregels voor het uitproduct
+
+Het uitproduct is niet commutatief (commutative). Als je $\vec A$ en $\vec B$ verwisselt, blijven het parallellogram, zijn oppervlakte en zijn vlak hetzelfde, maar de rechterhandregel (right-hand rule) geeft nu de tegengestelde richting; in de formule verandert elke component van teken, bijvoorbeeld $a_2b_3 - a_3b_2$ (transcript, pagina 1; aantekeningen, pagina 1):
+
+<Formula label="De volgorde doet ertoe, en $\vec A \times \vec A = 0$" tex="\vec B \times \vec A = -\,\vec A \times \vec B, \qquad \vec A \times \vec A = \vec 0" cite="reading1" at="Lecture 3, p. 1" />
+
+Het parallellogram dat $\vec A$ en $\vec A$ vormen, is plat, met oppervlakte nul, dus $\vec A \times \vec A$ is de nulvector (zero vector) (pagina 1).
+
+## Het vlak door drie punten
+
+Drie punten $P_1$, $P_2$, $P_3$ die niet op één lijn liggen, bepalen een vlak (plane). De vergelijking van het vlak is een voorwaarde op de coördinaten van een punt $P = (x, y, z)$ die precies dan geldt als $P$ in het vlak ligt (transcript, pagina 1).
+
+**Eerste manier:** de vectoren $\vec{P_1P}$, $\vec{P_1P_2}$, $\vec{P_1P_3}$ vormen een parallellepipedum (parallelepiped). Als $P$ buiten het vlak ligt, heeft het een zeker volume; als $P$ in het vlak ligt, is het platgedrukt. Dus (pagina 1; aantekeningen, pagina 1):
+
+<Formula label="Het vlak als plat blok" tex="\det\big(\vec{P_1P},\ \vec{P_1P_2},\ \vec{P_1P_3}\big) = 0" cite="reading2" at="p. 1" />
+
+**Tweede manier:** een **normaalvector** (normal vector) $\vec N$ is een vector die loodrecht op het vlak staat. $P$ ligt precies dan in het vlak als $\vec{P_1P}$ loodrecht staat op $\vec N$, dat wil zeggen als hun inproduct (dot product) nul is. En het uitproduct van twee vectoren in het vlak staat loodrecht op beide (pagina 1; aantekeningen, pagina 1):
+
+<Formula label="Het vlak via zijn normaalvector" tex="\vec{P_1P} \cdot \vec N = 0, \qquad \vec N = \vec{P_1P_2} \times \vec{P_1P_3}" cite="reading2" at="p. 1" />
+
+Als je de punten in een andere volgorde neemt, krijg je $-\vec N$ of een ander veelvoud, en dat is geen probleem: een vlak heeft oneindig veel normaalvectoren, die allemaal veelvouden van elkaar zijn (pagina 1). De twee manieren geven dezelfde formule: $\vec{P_1P} \cdot (\vec{P_1P_2} \times \vec{P_1P_3})$ is het gemengd product (triple product), dat voor elke $P$ gelijk is aan de determinant, en dat alleen nul is als $P$ in het vlak ligt (pagina 2).
+
+## Matrices en lineaire coördinatentransformaties
+
+Veel grootheden hangen met lineaire formules samen, of zijn daarmee te benaderen. Een typisch geval is een coördinatentransformatie: een punt met coördinaten $x_1, x_2, x_3$ in het ene stelsel heeft coördinaten $u_1, u_2, u_3$ in een ander stelsel, dat beter bij het probleem past, en als de twee stelsels dezelfde oorsprong hebben, is het verband lineair (transcript, pagina 2; aantekeningen, pagina 1). Het verzonnen voorbeeld van het college is $u_1 = 2x_1 + 3x_2 + 3x_3$, $u_2 = 2x_1 + 4x_2 + 5x_3$, $u_3 = x_1 + x_2 + 2x_3$, dat een **matrix** (een tabel van getallen) als één product schrijft (pagina 2; aantekeningen, pagina 1):
+
+<Formula label="Een lineair verband als matrixproduct" tex="\begin{bmatrix} 2 & 3 & 3 \\ 2 & 4 & 5 \\ 1 & 1 & 2 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = \begin{bmatrix} u_1 \\ u_2 \\ u_3 \end{bmatrix}, \qquad AX = U" cite="reading1" at="Lecture 3, p. 1" />
+
+Elk element (entry) van het product is het inproduct van een rij (row) van $A$ met de kolom (column) $X$: de eerste rij geeft $2x_1 + 3x_2 + 3x_3 = u_1$, enzovoort (pagina 2). Hier is $A$ een 3 × 3-matrix (drie rijen, drie kolommen) en $X$ een kolomvector (column vector), een 3 × 1-matrix (pagina 2).
+
+## Matrices vermenigvuldigen
+
+Met dezelfde regel vermenigvuldig je twee willekeurige matrices: **het element van $AB$ in rij $i$, kolom $j$ is het inproduct van rij $i$ van $A$ met kolom $j$ van $B$** (transcript, pagina 2; aantekeningen, pagina 1). Een 3 × 4-matrix maal een 4 × 2-matrix geeft een 3 × 2-matrix. In het voorbeeld van het college geven een eerste rij $1, 2, 3, 4$ van $A$ en een tweede kolom $0, 3, 0, 2$ van $B$ het element $0 + 6 + 0 + 8 = 14$ in de eerste rij, tweede kolom van $AB$ (pagina 2).
+
+Een manier om het te onthouden: schrijf $A$ links en $B$ erboven; elk element van $AB$ is het inproduct van de rij links ervan en de kolom erboven. Zo zie je ook de afmetingen van de uitkomst: even hoog als $A$, even breed als $B$ (pagina 2). En je ziet de voorwaarde waaronder het product bestaat (pagina 2; aantekeningen, pagina 1):
+
+<Formula label="Wanneer $AB$ betekenis heeft" tex="\text{breedte van } A = \text{hoogte van } B" cite="reading2" at="p. 2" />
+
+## Wat een product betekent
+
+Als $B$ de vector $X$ omzet in $BX$ en $A$ daarna het resultaat omzet, doet het product $AB$ beide tegelijk, **eerst $B$, dan $A$**: van rechts naar links, zoals $f(g(x))$ eerst $g$ toepast (transcript, pagina 3; aantekeningen, pagina 1):
+
+<Formula label="Transformaties na elkaar uitvoeren" tex="(AB)X = A(BX)" cite="reading2" at="p. 3" />
+
+Dit is de **associativiteit** (associativity), die het matrixproduct wel heeft en het uitproduct niet (pagina 3). Maar in het algemeen is $AB \ne BA$: zoals het college het zegt, sinaasappels omrekenen naar bananen en daarna naar wortels is niet hetzelfde als andersom, en bij een van de twee producten passen de afmetingen misschien niet eens (pagina 3).
+
+## De eenheidsmatrix en een rotatie
+
+De **eenheidsmatrix** (identity matrix) $I$ doet niets: $IX = X$ voor elke $X$. (Niet de nulmatrix (zero matrix), die alles naar nul stuurt.) Als $n \times n$-matrix heeft ze 1 op de diagonaal (diagonal) en 0 overal elders; haar eerste rij is bijvoorbeeld $\hat i = \langle 1, 0, 0\rangle$, en het inproduct daarvan met $X$ is $x_1$ (transcript, pagina 3; aantekeningen, pagina 1).
+
+Een rotatie (rotation) van het vlak over 90° tegen de klok in (counterclockwise) is de matrix (pagina 3; aantekeningen, pagina 1):
+
+<Formula label="Rotatie over 90°" tex="R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \qquad R\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} -y \\ x \end{bmatrix}" cite="reading1" at="Lecture 3, p. 1" />
+
+Ze stuurt $\hat i$ naar $\hat j$ en $\hat j$ naar $-\hat i$, en $(x, y)$ naar $(-y, x)$, de rotatieformule uit het [vorige college](/courses/18-02/determinants-and-cross-product). Haar kolommen zijn de beelden van $\hat i$ en $\hat j$ (pagina 3). Met matrices worden zulke berekeningen eenvoudig: $R^2 = -I$, omdat twee kwartslagen samen een halve slag maken, die $(x, y)$ naar $(-x, -y)$ stuurt; en $R^4 = I$ (pagina 3).
+
+## De inverse matrix
+
+Als $U = AX$ de nieuwe coördinaten uit de oude geeft, is het omgekeerde verband, $X$ uit $U$, weer lineair en gegeven door een matrix, de **inverse** van $A$ (transcript, pagina 3; aantekeningen, pagina 1):
+
+<Formula label="De inverse matrix" tex="A A^{-1} = A^{-1} A = I" cite="reading2" at="p. 3" />
+
+Alleen een vierkante matrix (square matrix) kan een inverse hebben (pagina 3). De inverse lost stelsels lineaire vergelijkingen (linear systems) op: vermenigvuldig $AX = B$ links met $A^{-1}$ (pagina's 3–4):
+
+<Formula label="Een lineair stelsel oplossen" tex="AX = B \quad\Longrightarrow\quad X = A^{-1}AX = A^{-1}B" cite="reading2" at="pp. 3–4" />
+
+$A^{-1}$ moet links staan, waar ze $A$ wegwerkt; $XA$ is niet eens gedefinieerd als $X$ een kolomvector is (pagina 4).
+
+**De cofactormethode** (cofactor method). Voor kleine matrices (3 × 3, 4 × 4; computerprogramma's gebruiken voor grote matrices andere methoden) is de inverse de **geadjugeerde matrix** (adjoint matrix) gedeeld door de determinant (pagina 4; aantekeningen, pagina 2):
+
+<Formula label="Inverse met cofactoren" tex="A^{-1} = \frac{1}{\det A}\,\operatorname{adj}(A)" cite="reading2" at="p. 4" />
+
+De geadjugeerde matrix vind je in drie stappen (pagina 4; aantekeningen, pagina 2):
+
+1. **Minoren:** laat voor elk element zijn rij en kolom weg en neem de 2 × 2-determinant die overblijft. Voor de matrix $A$ van het college is de minor linksboven $4 \cdot 2 - 5 \cdot 1 = 3$.
+2. **Cofactoren:** verander het teken van de minoren op de plaatsen die een min hebben op een schaakbord van tekens (checkerboard) dat linksboven met plus begint (hetzelfde minteken als bij de middelste term van een uitproduct).
+3. **Transponeren** (transpose): schrijf de rijen als kolommen.
+
+Deel daarna door $\det A$. Voor de matrix $A$ van het college is $\det A = 3$, en de uitkomst is (pagina 4; aantekeningen, pagina 2):
+
+<Formula label="De inverse uit het college" tex="A^{-1} = \frac{1}{3}\begin{bmatrix} 3 & -3 & 3 \\ 1 & 1 & -4 \\ -2 & 1 & 2 \end{bmatrix}" cite="reading1" at="Lecture 3, p. 2" />
+
+Ze geeft de oude coördinaten $x_1, x_2, x_3$ uit de nieuwe (pagina 4).
+
+<WorkedExample title="Een vlak, en een stelsel opgelost met de inverse">
+<Problem>
+(a) Bepaal de vergelijking van het vlak door $P_1 = (1, 0, 0)$, $P_2 = (0, 2, 0)$ en $P_3 = (0, 0, 3)$. (b) Bepaal de inverse van $M = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{bmatrix}$ en los $MX = \langle 3, 3, 3\rangle$ op.
+</Problem>
+<Step title="(a) Een normaalvector">
+$\vec{P_1P_2} = \langle -1, 2, 0\rangle$ en $\vec{P_1P_3} = \langle -1, 0, 3\rangle$, dus $\vec N = \langle 2 \cdot 3 - 0 \cdot 0,\ -((-1) \cdot 3 - 0 \cdot (-1)),\ (-1) \cdot 0 - 2 \cdot (-1)\rangle = \langle 6, 3, 2\rangle$. Dan is $\vec{P_1P} \cdot \vec N = 6(x - 1) + 3y + 2z = 0$, dat wil zeggen $6x + 3y + 2z = 6$. Controle: $P_2$ geeft $3 \cdot 2 = 6$ en $P_3$ geeft $2 \cdot 3 = 6$.
+</Step>
+<Step title="(b) Minoren, cofactoren, transponeren">
+De minoren zijn $\begin{bmatrix} 1 & -1 & -1 \\ 2 & 1 & -2 \\ 2 & 1 & 1 \end{bmatrix}$; het schaakbord geeft de cofactoren $\begin{bmatrix} 1 & 1 & -1 \\ -2 & 1 & 2 \\ 2 & -1 & 1 \end{bmatrix}$; transponeren geeft $\operatorname{adj}(M) = \begin{bmatrix} 1 & -2 & 2 \\ 1 & 1 & -1 \\ -1 & 2 & 1 \end{bmatrix}$. Ontwikkeld naar de eerste rij is $\det M = 1 \cdot 1 - 2 \cdot (-1) + 0 = 3$, dus $M^{-1} = \frac{1}{3}\operatorname{adj}(M)$. Controle: de eerste rij van $M$ maal de eerste kolom van de geadjugeerde matrix is $1 + 2 + 0 = 3$, en maal de tweede kolom $-2 + 2 + 0 = 0$.
+</Step>
+<Step title="(b) De oplossing">
+$X = M^{-1}\langle 3, 3, 3\rangle$: elk element is een rij van de geadjugeerde matrix maal $\langle 3, 3, 3\rangle$, gedeeld door 3, en dat is de som van die rij: $X = \langle 1, 1, 2\rangle$. Controle: $M\langle 1, 1, 2\rangle = \langle 1 + 2,\ 1 + 2,\ 1 + 2\rangle = \langle 3, 3, 3\rangle$.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Van waarnemer wisselen">
+In de speciale relativiteitstheorie (special relativity) geven twee waarnemers (observers) die ten opzichte van elkaar bewegen dezelfde gebeurtenis (event) verschillende coördinaten, en het verband tussen hun coördinaten, de **Lorentztransformatie** (Lorentz transformation), is lineair (als beiden dezelfde gebeurtenis als oorsprong nemen): precies het soort coördinatentransformatie dat een matrix beschrijft, en de inverse matrix brengt je terug. De kosmologie gebruikt dit in [het ruimtetijdinterval](/courses/8-286/spacetime-interval), de ene combinatie van coördinaatverschillen waarover al zulke waarnemers het eens zijn.
+</Callout>
+
+## Samenvatting
+
+- $\vec B \times \vec A = -\vec A \times \vec B$ en $\vec A \times \vec A = \vec 0$.
+- Het vlak door $P_1$, $P_2$, $P_3$: $\vec{P_1P} \cdot \vec N = 0$ met de normaalvector $\vec N = \vec{P_1P_2} \times \vec{P_1P_3}$, dezelfde voorwaarde als $\det(\vec{P_1P}, \vec{P_1P_2}, \vec{P_1P_3}) = 0$.
+- Een lineaire coördinatentransformatie is een matrixproduct $U = AX$. De elementen van $AB$ zijn inproducten van rijen van $A$ met kolommen van $B$, gedefinieerd als de breedte van $A$ gelijk is aan de hoogte van $B$.
+- $(AB)X = A(BX)$: eerst $B$, dan $A$. In het algemeen is $AB \ne BA$.
+- $IX = X$; de rotatie $R$ over 90° heeft $R^2 = -I$.
+- $A^{-1} = \frac{1}{\det A}\operatorname{adj}(A)$ (minoren, cofactoren, transponeren), en $AX = B$ geeft $X = A^{-1}B$.
