@@ -411,7 +411,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | Biot–Savart law | de wet van Biot en Savart | ook: de wet van Biot-Savart | `biot-savart-law` |
 | permeability of free space | de permeabiliteit van het vacuüm | ook: de magnetische veldconstante | `permeability-of-free-space` |
 | Ampère's law | de wet van Ampère |  | `amperes-law` |
-| Amperian loop | de Ampèrelus | ? geen vaste term; ook: de integratiekring | `amperian-loop` |
+| Amperian loop | de Ampèrelus | ook: de integratiekring | `amperian-loop` |
 | Ampère–Maxwell law | de wet van Ampère-Maxwell |  | `ampere-maxwell-law` |
 | displacement current | de verschuivingsstroom |  | `displacement-current` |
 | solenoid | de solenoïde | ook: de (lange) spoel | `solenoid` |
@@ -2742,6 +2742,50 @@ Terms settled in the 2026-12-02 run (review files in `reviews-nl/18.01/18-01-pro
 | hub (of a wheel) | de naaf | | parametric-equations |
 | on either side | aan weerszijden | | planes-and-linear-systems |
 | contradiction | de tegenspraak | | planes-and-linear-systems |
+| chord | de koorde (chord) | as the secant row | velocity-and-keplers-second-law |
+| one (number) | één | wherever "een" could be read as the article | 18.02 |
+| contour plot | de hoogtelijnenkaart | | partial-derivatives |
+| critical point (18.02) | het stationaire punt | zero gradient, the f′ = 0 case of decision 19 | critical-points-and-least-squares |
+| fit (to fit) | de fit, fitten | never "aanpassen/aanpassing" | critical-points-and-least-squares |
+| least-squares line | de kleinstekwadratenlijn | | critical-points-and-least-squares |
+| total square deviation | de totale kwadratische afwijking | | critical-points-and-least-squares |
+| mixed partial derivatives | de gemengde (partiële) afgeleiden | | second-derivative-test |
+| inconclusive | geeft geen conclusie / geen uitsluitsel | | second-derivative-test |
+| necessary but not sufficient | nodig, maar niet voldoende | | second-derivative-test |
+| classify (a critical point) | indelen | | second-derivative-test |
+| hold (variables) fixed | constant houden; with a derivative as subject "… blijven constant" | never "vasthouden" with a derivative as subject | differentials-and-chain-rule |
+| cancel (fractions) | wegstrepen | | differentials-and-chain-rule |
+| rate of increase | de toenamesnelheid | never "snelheid van toename" | gradient |
+| level surface | het niveauoppervlak | | gradient |
+| at unit speed | met baansnelheid één | decision 8 | gradient |
+| fluid equations | de stromingsvergelijkingen | | gradient |
+| terminal voltage | de klemspanning | as hs-6 | dc-circuits |
+| equivalent resistance | de vervangingsweerstand | | dc-circuits |
+| short circuit | de kortsluiting, kortsluiten | | dc-circuits |
+| voltage drop | de spanningsval | | dc-circuits |
+| branch (of a circuit) | de tak | | dc-circuits |
+| charge carriers | de ladingsdragers | | dc-circuits |
+| mean free time | de gemiddelde vrije tijd | | dc-circuits |
+| Kirchhoff's rules | de regels van Kirchhoff | main form in 8.02, as hs-6 | dc-circuits |
+| full scale (meter) | de volle uitslag | | rc-circuits |
+| final charge / initial current | de eindlading / de beginstroom | | rc-circuits |
+| (a component) goes in series / parallel | wordt in serie / parallel geschakeld | never "komt parallel" | rc-circuits |
+| like / unlike poles | gelijknamige / ongelijknamige polen | hs-6 writes "gelijke polen": owner to choose one | magnetic-fields |
+| charge-to-mass ratio | de specifieke lading | | magnetic-fields |
+| current-carrying wire | de stroomdraad | as hs-6 | magnetic-fields |
+| current loop | de stroomlus | | biot-savart-law |
+| field tension / pressure | de trekspanning / de druk (van het veld) | "spanning" alone reads as voltage | magnetic-fields |
+| dilutes away | verdunt tot vrijwel niets | | magnetic-fields |
+| MIT as a place | aan het MIT | never "op het MIT" | magnetic-fields |
+| the page's own remark | een opmerking van deze pagina, niet van MIT | | biot-savart-law |
+| area vector | de oppervlaktevector | | magnetic-dipoles |
+| sense (of a vector) | de richting | never "de zin" | magnetic-dipoles |
+| stable / unstable (equilibrium) | stabiel / labiel | | magnetic-dipoles |
+| diamagnet | de diamagnetische stof | | ampere-law |
+| steady currents | de stationaire stromen | | ampere-law |
+| current sheet | de stroomlaag | | ampere-law |
+| applied field | het aangelegde veld | | magnetic-dipoles |
+| Amperian loop | de Ampèrelus | drop the "?" in the main list | ampere-law |
 
 ## Account B additions
 
