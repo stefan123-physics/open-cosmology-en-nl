@@ -1,0 +1,112 @@
+---
+translatedFrom: "7adfb58330ca"
+status: reviewed
+title: Niet-onafhankelijke variabelen
+summary: "Als x, y, z aan elkaar gebonden zijn door een betrekking g(x, y, z) = c, is een ervan een functie van de andere, en haar partiële afgeleiden volgen uit dg = 0, zonder de betrekking op te lossen: ∂z/∂x = −g_x/g_z. Bij variabelen die aan elkaar gebonden zijn, is ∂f/∂x dubbelzinnig zolang we niet zeggen wat constant blijft: x = u en toch ∂f/∂x ≠ ∂f/∂u, dus schrijven we (∂f/∂x)_y. Voor de oppervlakte van een rechthoekige driehoek, A = ½ab sin θ met a = b cos θ, hangt de veranderingssnelheid naar θ ervan af of a, b of allebei constant blijven; (∂A/∂θ)_a = ½ab sec θ, te vinden door substitutie, met differentialen of met de kettingregel."
+quiz:
+  - question: "Als $x^2 + y^2 + z^2 = 9$, wat is dan $\\partial z/\\partial x$ (met $y$ constant) in $(1, 2, 2)$?"
+    choices: ["$-1/2$", "$1/2$", "$-2$", "$-1$"]
+    explanation: "$2x\\,dx + 2y\\,dy + 2z\\,dz = 0$; met $dy = 0$ in het punt is $2\\,dx + 4\\,dz = 0$, dus $dz = -\\frac12 dx$."
+  - question: "In het algemeen geldt voor $g(x, y, z) = c$: $(\\partial z/\\partial x)_y = $"
+    choices: ["$g_x/g_z$", "$-g_x/g_z$", "$-g_z/g_x$", "$g_x g_z$"]
+    explanation: "Stel $dy = 0$ in $g_x\\,dx + g_y\\,dy + g_z\\,dz = 0$: $dz = -(g_x/g_z)\\,dx$. Let op het minteken."
+  - question: "Met $f = x + y$ en $x = u$, $y = u + v$: waarom is $\\partial f/\\partial x = 1$, maar $\\partial f/\\partial u = 2$?"
+    choices: ["een rekenfout", "bij $\\partial f/\\partial x$ blijft $y$ constant, bij $\\partial f/\\partial u$ blijft $v$ constant", "$x \\ne u$", "partiële afgeleiden zijn hier niet gedefinieerd"]
+    explanation: "Als je $u$ verandert met $v$ constant, verandert $y$ ook. De notatie $(\\partial f/\\partial x)_y$ en $(\\partial f/\\partial u)_v$ zegt wat constant blijft."
+flashcards:
+  - front: "Partiële afgeleide van een variabele met een nevenvoorwaarde"
+    back: "Uit $g(x, y, z) = c$ volgt $dg = 0$; voor $(\\partial z/\\partial x)_y$ stel je $dy = 0$ en los je op: $-g_x/g_z$."
+  - front: "$(\\partial f/\\partial x)_y$"
+    back: "De veranderingssnelheid van $f$ als $x$ verandert terwijl $y$ constant blijft; eventuele andere variabelen doen wat de nevenvoorwaarde vereist."
+  - front: "Twee systematische methoden voor partiële afgeleiden met een nevenvoorwaarde"
+    back: "Differentialen: schrijf $df$, stel de differentiaal van de vastgehouden variabele gelijk aan 0, en elimineer de afhankelijke met $dg = 0$. Kettingregel: differentieer met de vastgehouden variabele constant, en haal de veranderingssnelheid van de afhankelijke variabele uit de nevenvoorwaarde."
+leadsTo:
+  - "Dubbele integralen (college 15 is de herhaling voor het tentamen)."
+  - "De energiebalans van een uitdijende doos gas, dU = −p dV, is de veranderingssnelheid van de energie naar het volume als de entropie constant blijft."
+---
+
+De [multiplicatoren van Lagrange](/courses/18-02/lagrange-multipliers) (Lagrange multipliers) vonden extrema als de variabelen aan elkaar gebonden zijn. Dit college vraagt hoe je überhaupt partiële afgeleiden (partial derivatives) neemt als de variabelen aan elkaar gebonden zijn (transcript, pagina 1).
+
+## Veranderingssnelheden van variabelen die aan elkaar gebonden zijn
+
+In de natuurkunde hangt een functie vaak af van druk, volume en temperatuur, die aan elkaar gebonden zijn door $PV = nRT$; je zou een substitutie (substitution) kunnen doen, maar vaak is het handiger alle drie te houden (transcript, pagina 1; aantekeningen, pagina 1). In het algemeen: neem $x$, $y$, $z$ die aan elkaar gebonden zijn door een betrekking (relation) $g(x, y, z) = c$. Dan is $z$ in principe een functie van $x$ en $y$, en kunnen we vragen naar $\partial z/\partial x$ en $\partial z/\partial y$, ook als de betrekking niet op te lossen is (pagina 1; aantekeningen, pagina 1).
+
+**Voorbeeld.** De betrekking van het college is $x^2 + yz + z^3 = 8$, in de buurt van $(2, 3, 1)$ (inderdaad is $4 + 3 + 1 = 8$). De derdegraadsvergelijking (cubic) oplossen naar $z$ zou lastig zijn. Neem in plaats daarvan de differentiaal (differential): omdat $g = 8$ constant is, is $dg = 0$ (pagina 1; aantekeningen, pagina 1):
+
+<Formula label="Differentiaal van de nevenvoorwaarde" tex="2x\,dx + z\,dy + (y + 3z^2)\,dz = 0 \quad\Longrightarrow\quad 4\,dx + dy + 6\,dz = 0 \ \text{ in } (2, 3, 1)" cite="reading2" at="p. 1" />
+
+Dit verbindt de veranderingen van alle drie de variabelen in de buurt van het punt. Oplossen naar $dz$ (pagina 1; aantekeningen, pagina 1):
+
+<Formula label="Twee partiële afgeleiden" tex="dz = -\tfrac16(4\,dx + dy), \qquad \frac{\partial z}{\partial x} = -\frac46 = -\frac23, \qquad \frac{\partial z}{\partial y} = -\frac16" cite="reading2" at="p. 1" />
+
+De coëfficiënten (coefficients) van $dx$ en $dy$ zijn de partiële afgeleiden. Anders gezegd: bij $\partial z/\partial x$ blijft $y$ constant, dus stel je $dy = 0$; bij $\partial z/\partial y$ blijft $x$ constant, dus stel je $dx = 0$ (pagina 1). **In het algemeen** volgt uit $g_x\,dx + g_y\,dy + g_z\,dz = 0$ met $dy = 0$ (pagina 1; aantekeningen, pagina 1):
+
+<Formula label="De algemene formule" tex="\frac{\partial z}{\partial x} = -\frac{g_x}{g_z}" cite="reading2" at="p. 1" />
+
+Het minteken verrast de eerste keer; het volgt rechtstreeks uit de afleiding (pagina 1).
+
+## De notatie kan gevaarlijk zijn
+
+Een waarschuwend voorbeeld (transcript, pagina 2; aantekeningen, pagina 1). Neem $f(x, y) = x + y$, zodat $\partial f/\partial x = 1$. Voer een variabelentransformatie (change of variables) uit: $x = u$, $y = u + v$. Dan is $f = 2u + v$ en $\partial f/\partial u = 2$. Dus $x = u$, maar $\partial f/\partial x \ne \partial f/\partial u$ (pagina 2).
+
+De reden: $\partial f/\partial x$ verandert $x$ **terwijl $y$ constant blijft**, maar $\partial f/\partial u$ verandert de variabele $u$ (dezelfde grootheid) **terwijl $v$ constant blijft**, dat wil zeggen terwijl $y - x$ constant blijft, zodat $y$ ook verandert (pagina 2; aantekeningen, pagina 1). De gebruikelijke notatie zegt niet wat constant blijft. Als er enig gevaar voor verwarring is, zeggen we het met een subscript, een notatie waarvan Auroux de natuurkundigen en scheikundigen de schuld geeft (pagina 2):
+
+<Formula label="Zeggen wat constant blijft" tex="\left(\frac{\partial f}{\partial x}\right)_y = 1, \qquad \left(\frac{\partial f}{\partial u}\right)_v = \left(\frac{\partial f}{\partial x}\right)_v = 2" cite="reading1" at="Lecture 14, p. 1" />
+
+Het subscript noemt nu de variabele die **constant** blijft, niet een variabele waarnaar gedifferentieerd wordt, en dat botst met de eerdere notatie $f_x$ (pagina 2). Zonder subscript betekent $\partial/\partial x$ nog steeds dat de andere natuurlijke variabele ($y$) constant blijft; het voorbeeld van de vorige paragraaf was $(\partial z/\partial x)_y$ (aantekeningen, pagina 1).
+
+## Drie veranderingssnelheden voor één driehoek
+
+Het voorbeeld van het college is meetkundig (transcript, pagina 2; aantekeningen, pagina 1). Een driehoek met twee zijden $a$ en $b$ die een hoek $\theta$ maken, heeft oppervlakte $A = \frac12 ab\sin\theta$. Stel dat het een **rechthoekige** driehoek (right triangle) is met schuine zijde (hypotenuse) $b$, zodat de nevenvoorwaarde (constraint) $a = b\cos\theta$ is. (Het transcript geeft haar eerst verkeerd als $b = \sin\theta$, pagina 2, en gebruikt daarna $a = b\cos\theta$ op pagina 3.) Hoe verandert $A$ met $\theta$? Drie antwoorden zijn zinvol (pagina's 2–3; aantekeningen, pagina 1):
+
+1. $\left(\frac{\partial A}{\partial\theta}\right)_{a,b}$: negeer de nevenvoorwaarde en behandel $a$, $b$, $\theta$ als onafhankelijk. De driehoek is dan niet langer rechthoekig. Dit is de oude partiële afgeleide, $\frac12 ab\cos\theta$ (pagina 2).
+2. $\left(\frac{\partial A}{\partial\theta}\right)_a$: houd $a$ constant en de rechte hoek ook; $b$ verandert zoals nodig is.
+3. $\left(\frac{\partial A}{\partial\theta}\right)_b$: houd $b$ constant en de rechte hoek ook; $a$ verandert zoals nodig is.
+
+(De derde zijde constant houden zou weer een andere keuze zijn. Van de drie variabelen zijn er twee onafhankelijk, en we moeten zeggen welke, pagina 3.)
+
+## (∂A/∂θ) berekenen met a constant
+
+**Methode 0: substitutie.** Hier is $b = a/\cos\theta = a\sec\theta$, dus $A = \frac12 a^2\tan\theta$ en (transcript, pagina 3; aantekeningen, pagina 1):
+
+<Formula label="Door substitutie" tex="\left(\frac{\partial A}{\partial\theta}\right)_a = \tfrac12 a^2\sec^2\theta" cite="reading2" at="p. 3" />
+
+Dat werkt alleen als de nevenvoorwaarde op te lossen is, en in het algemeen is ze dat niet; er zijn twee systematische methoden (pagina 3).
+
+**Methode 1: differentialen.** $a$ blijft constant, dus $da = 0$. Differentieer de nevenvoorwaarde $a = b\cos\theta$: $da = \cos\theta\,db - b\sin\theta\,d\theta = 0$, dus $db = b\tan\theta\,d\theta$ (pagina 3; aantekeningen, pagina 1). Dan volgt uit $dA = \frac12 b\sin\theta\,da + \frac12 a\sin\theta\,db + \frac12 ab\cos\theta\,d\theta$ met $da = 0$ (pagina's 3–4; aantekeningen, pagina's 1–2):
+
+<Formula label="Met differentialen" tex="dA = \left(\tfrac12 a\sin\theta \cdot b\tan\theta + \tfrac12 ab\cos\theta\right)d\theta, \qquad \left(\frac{\partial A}{\partial\theta}\right)_a = \tfrac12 ab\left(\frac{\sin^2\theta}{\cos\theta} + \cos\theta\right) = \tfrac12 ab\sec\theta" cite="reading2" at="p. 4" />
+
+Kort gezegd: schrijf $dA$; stel de differentiaal van de vastgehouden variabele gelijk aan 0; elimineer de ongewenste ($db$) met de gedifferentieerde nevenvoorwaarde; lees de coëfficiënt van $d\theta$ af (pagina 4). Met $b = a\sec\theta$ klopt dit met methode 0.
+
+**Methode 2: de kettingregel** (chain rule). Differentiëren terwijl $a$ constant blijft (pagina 4; aantekeningen, pagina 2):
+
+<Formula label="Met de kettingregel" tex="\left(\frac{\partial A}{\partial\theta}\right)_a = A_\theta\left(\frac{\partial\theta}{\partial\theta}\right)_a + A_a\left(\frac{\partial a}{\partial\theta}\right)_a + A_b\left(\frac{\partial b}{\partial\theta}\right)_a = A_\theta + A_b\left(\frac{\partial b}{\partial\theta}\right)_a" cite="reading1" at="Lecture 14, p. 2" />
+
+omdat $\theta$ ten opzichte van zichzelf met snelheid 1 verandert en $a$ niet verandert. De veranderingssnelheid (rate of change) $(\partial b/\partial\theta)_a = b\tan\theta$ komt uit de nevenvoorwaarde, zoals eerder, en het resultaat is hetzelfde: de twee methoden berekenen dezelfde grootheden, alleen anders opgeschreven (pagina 4; aantekeningen, pagina 2).
+
+<WorkedExample title="Een partiële afgeleide met een nevenvoorwaarde, en drie veranderingssnelheden voor één driehoek">
+<Problem>
+(a) Bepaal op de bol $x^2 + y^2 + z^2 = 9$, in de buurt van $(1, 2, 2)$, $(\partial z/\partial x)_y$ en controleer dat door op te lossen naar $z$. Bepaal daarna $(\partial f/\partial x)_y$ voor $f = x + y + z$. (b) Bepaal voor de rechthoekige driehoek met $a = 3$ en $\theta = \pi/4$ alle drie de veranderingssnelheden van $A$ naar $\theta$.
+</Problem>
+<Step title="(a) Differentialen">
+$2x\,dx + 2y\,dy + 2z\,dz = 0$ geeft in het punt $2\,dx + 4\,dy + 4\,dz = 0$. Met $dy = 0$: $(\partial z/\partial x)_y = -2/4 = -1/2$. Controle: $z = \sqrt{9 - x^2 - y^2}$ heeft $\partial z/\partial x = -x/z = -1/2$. Dan is $(\partial f/\partial x)_y = 1 + (\partial z/\partial x)_y = 1/2$, terwijl je 1 zou krijgen als je $z$ als onafhankelijk behandelt.
+</Step>
+<Step title="(b) De drie veranderingssnelheden">
+Hier is $b = a\sec\theta = 3\sqrt2 \approx 4.24$. Met $a$ en $b$ onafhankelijk: $\frac12 ab\cos\theta = \frac12 \cdot 3 \cdot 3\sqrt2 \cdot \frac{\sqrt2}{2} = 4.5$. Met $a$ constant: $\frac12 a^2\sec^2\theta = \frac12 \cdot 9 \cdot 2 = 9$.
+</Step>
+<Step title="(b) De schuine zijde constant houden">
+Met $b$ constant is $a = b\cos\theta$, dus $A = \frac12 b^2\sin\theta\cos\theta = \frac14 b^2\sin 2\theta$ en $(\partial A/\partial\theta)_b = \frac12 b^2\cos 2\theta = 0$ bij $\theta = \pi/4$: bij een gegeven schuine zijde heeft de rechthoekige driehoek met een hoek van 45° de grootste oppervlakte. Drie verschillende antwoorden, 4,5; 9 en 0, op "hoe verandert de oppervlakte met $\theta$".
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Wat constant blijft in een uitdijende doos">
+De thermodynamica (thermodynamics) is de klassieke plek voor deze notatie, omdat druk, volume, temperatuur en energie allemaal aan elkaar gebonden zijn. In 8.286 past Guth $dU = -p\,dV$ toe op een doos gas die met het heelal mee uitdijt, en vindt zo hoe de energiedichtheid (energy density) verandert als de doos groeit. In deze notatie is dat een partiële afgeleide met een nevenvoorwaarde: de veranderingssnelheid van de energie naar het volume **terwijl de entropie (entropy) constant blijft**, is $-p$, en dat geldt als er geen warmte in- of uitstroomt; zie [de gelijkheid van materie en straling](/courses/8-286/matter-radiation-equality) (matter–radiation equality).
+</Callout>
+
+## Samenvatting
+
+- Als $g(x, y, z) = c$, stel dan $dg = 0$ en los op naar de differentiaal van de afhankelijke variabele: $(\partial z/\partial x)_y = -g_x/g_z$.
+- Zeg bij variabelen die aan elkaar gebonden zijn wat constant blijft: $(\partial f/\partial x)_y$. Voorbeeld: $x = u$, maar $(\partial f/\partial x)_y \ne (\partial f/\partial u)_v$.
+- Voor $A = \frac12 ab\sin\theta$ met $a = b\cos\theta$ hangt de veranderingssnelheid naar $\theta$ ervan af of $a$, $b$ of allebei constant blijven; $(\partial A/\partial\theta)_a = \frac12 ab\sec\theta = \frac12 a^2\sec^2\theta$.
+- Methoden: substitutie (als de nevenvoorwaarde op te lossen is), differentialen, of de kettingregel, met de veranderingssnelheid van de afhankelijke variabele uit de nevenvoorwaarde.

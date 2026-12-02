@@ -31,4 +31,4 @@ All 7 findings applied:
 
 parity.py: OK. spotcheck.py: no hits.
 
-Orchestrator, 2026-12-02: fix pass checked by grep; `status: reviewed`. The subscript `\text{closed loop}` stays English: a `<Formula>` `tex` must equal the English (`content:check`), so `\text{}` words are translated only in inline maths.
+Orchestrator, 2026-12-02: fix pass checked by grep; `status: reviewed`. The subscript `\text{closed loop}` stays English: it is a label under the sum, and `content:check` compares a `\text{}` after `_` or `^` exactly (only free-standing `\text{}` words may be translated).
