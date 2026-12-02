@@ -97,7 +97,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | separation of variables | het scheiden van variabelen | ook: de scheiding van variabelen | `separation-of-variables` |
 | tangent | de raaklijn | goniometrie: de tangens | `tangent` |
 | tangential | tangentieel |  | `tangential` |
-| secant | de koorde | ook: de snijlijn; goniometrie: de secans | `secant` |
+| secant | de koorde | goniometrie: de secans | `secant` |
 | small-angle approximation | de kleinehoekbenadering | ? ook: de benadering voor kleine hoeken | `small-angle-approximation` |
 | reference frame | het referentiestelsel | ook: het referentiekader | `reference-frame` |
 | inertial frame | het inertiaalstelsel |  | `inertial-frame` |
@@ -2703,6 +2703,45 @@ Terms settled in the 2026-12-02 run (review files in `reviews-nl/18.01/18-01-pro
 | session (8.02T), slides | de sessie, de dia's | | 8.02 |
 | course notes | de collegeaantekeningen | no English bracket on 8.02 pages (8.01 brackets it) | 8.02 |
 | inverse-square law | de omgekeerde-kwadratenwet | drop the "?" in the main list | fields-gravitational-and-electric |
+| uniformly charged ball | de gelijkmatig geladen bol | "homogeen" only for a field or a ball of matter | electric-potential |
+| external agent | iemand of iets van buitenaf | | electric-potential |
+| like charges | gelijknamige ladingen | | electric-potential |
+| Coulomb force | de Coulombkracht | | electric-potential |
+| equipotential surfaces / lines | de equipotentiaalvlakken / de equipotentiaallijnen | | electric-potential |
+| contour lines | de hoogtelijnen | | electric-potential |
+| Gaussian sphere / surface | de Gaussbol / het Gaussoppervlak | | gauss-law |
+| spherical shell | de bolschil | | gauss-law |
+| pillbox | het pillendoosje | | gauss-law |
+| end caps / side of a cylinder | de eindvlakken / de mantel | | gauss-law |
+| spherical / cylindrical / planar symmetry | bolsymmetrie / cilindersymmetrie / vlakke symmetrie | | gauss-law |
+| unit normal vector | de eenheidsnormaalvector | | gauss-law |
+| steradians | steradialen | | gauss-law |
+| solid ball | de massieve bol | | gauss-law |
+| slab | de plaat | | gauss-law |
+| fringe field | het randveld | | capacitors-and-dielectrics |
+| parallel-plate / spherical capacitor | de plaatcondensator / de bolcondensator | | conductors-and-capacitors |
+| cavity | de holte | | conductors-and-capacitors |
+| lightning rod | de bliksemafleider | | conductors-and-capacitors |
+| shielding | de afscherming | | conductors-and-capacitors |
+| Faraday ice pail | de ijsemmer van Faraday | | conductors-and-capacitors |
+| terminals (of a battery) | de polen | | conductors-and-capacitors |
+| equivalent capacitance | de vervangingscapaciteit | | capacitors-and-dielectrics |
+| nonpolar | apolair | | capacitors-and-dielectrics |
+| thermal motion | de warmtebeweging | | capacitors-and-dielectrics |
+| electric susceptibility | de elektrische susceptibiliteit | | capacitors-and-dielectrics |
+| carries a charge | draagt een lading | never "bevat" | 8.02 |
+| increases/decreases by a factor κ | wordt κ keer zo groot/klein | | capacitors-and-dielectrics |
+| induced (charge, dipole) | geïnduceerd | "de influentie" only for the charging process | capacitors-and-dielectrics |
+| parametric equation | de parametervergelijking | | parametric-equations |
+| Taylor approximation | de Taylorbenadering | | parametric-equations |
+| line of intersection (two planes) / point of intersection | de snijlijn / het snijpunt | drop "ook: de snijlijn" from the secant row | planes-and-linear-systems |
+| left-hand / right-hand side | het linkerlid / het rechterlid | | planes-and-linear-systems |
+| vertical tangent | de verticale raaklijn | | parametric-equations |
+| corner (of a curve) | de knik | | parametric-equations |
+| turn / half turn / quarter turn | de slag / de halve slag / de kwartslag | | parametric-equations |
+| hub (of a wheel) | de naaf | | parametric-equations |
+| on either side | aan weerszijden | | planes-and-linear-systems |
+| contradiction | de tegenspraak | | planes-and-linear-systems |
 
 ## Account B additions
 

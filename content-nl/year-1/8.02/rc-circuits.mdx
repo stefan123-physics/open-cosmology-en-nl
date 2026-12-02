@@ -1,0 +1,94 @@
+---
+translatedFrom: "f3d2708d95d4"
+status: draft
+title: "Metingen aan stroomkringen en RC-kringen"
+summary: "Een spanningsmeter komt parallel en moet een heel grote weerstand hebben; een stroommeter komt in serie, met een heel kleine weerstand; een ohmmeter zet een spanning over een onderdeel en meet de stroom. Een condensator die via een weerstand door een emk ε wordt opgeladen, voldoet aan een differentiaalvergelijking van de eerste orde die volgt uit de lusregel van Kirchhoff; zijn lading stijgt als Q(1 − e^(−t/RC)) en de stroom daalt als (ε/R)e^(−t/RC). Bij het ontladen nemen beide af als e^(−t/RC). De tijdconstante τ = RC, in seconden, bepaalt het tempo: na elke τ wordt het resterende verschil een factor e kleiner."
+quiz:
+  - question: "Hoe moet een spanningsmeter worden aangesloten, en welke weerstand moet hij hebben?"
+    choices: ["in serie, heel klein", "parallel, heel groot", "in serie, heel groot", "parallel, heel klein"]
+    explanation: "Hij meet het potentiaalverschil over een onderdeel, dus hij komt parallel, en hij mag bijna geen stroom trekken, dus zijn weerstand is heel groot."
+  - question: "Na één tijdconstante opladen is de spanning van de condensator ongeveer welk deel van $\\varepsilon$?"
+    choices: ["37%", "50%", "63%", "100%"]
+    explanation: "$1 - e^{-1} \\approx 0.632$."
+  - question: "Als je $R$ in een RC-kring verdubbelt, wordt de condensator opgeladen…"
+    choices: ["twee keer zo snel", "half zo snel (τ verdubbelt)", "tot twee keer zoveel lading", "tot half zoveel lading"]
+    explanation: "$\\tau = RC$ verdubbelt; de eindlading $C\\varepsilon$ hangt niet af van $R$."
+flashcards:
+  - front: "Een condensator opladen via een weerstand"
+    back: "$q(t) = C\\varepsilon(1 - e^{-t/RC})$, $I(t) = (\\varepsilon/R)\\,e^{-t/RC}$."
+  - front: "Een condensator ontladen"
+    back: "$q(t) = Q\\,e^{-t/RC}$, en ook de stroom $I = (Q/RC)\\,e^{-t/RC}$ neemt af."
+  - front: "Tijdconstante van een RC-kring"
+    back: "$\\tau = RC$, in seconden; na elke $\\tau$ wordt het resterende verschil een factor $e$ kleiner (tot 37%)."
+leadsTo:
+  - "Zelfinductie en LR-kringen, waarin een stroom toeneemt en afneemt met de tijdconstante L/R."
+---
+
+Sessie 12 is een practicumsessie: in Experiment 4 worden eerst spanning (voltage), stroomsterkte (current) en weerstand (resistance) gemeten, en daarna zie je een condensator (capacitor) opladen en ontladen via een weerstand (dia's 1, 8, 22). De sessie bouwt voort op [gelijkstroomkringen](/courses/8-02/dc-circuits) (DC circuits).
+
+## Spanning, stroom en weerstand meten
+
+Elke meter verstoort de stroomkring (circuit) die hij meet, dus hij is zo gebouwd dat hij die zo weinig mogelijk verstoort (collegeaantekeningen, paragraaf 7.5, pagina 8; dia's 4–7):
+
+- Een **spanningsmeter** (voltmeter) meet het potentiaalverschil (potential difference) over een onderdeel, dus hij wordt er **parallel** (in parallel) mee geschakeld. Hij mag bijna geen stroom trekken: een ideale spanningsmeter heeft een oneindig grote weerstand (dia 5; pagina 8).
+- Een **stroommeter** (ammeter) meet de stroom door een onderdeel, dus hij wordt **in serie** (in series) geschakeld. Over de meter mag de stroom niet veel spanning verliezen: een ideale stroommeter heeft weerstand nul (dia 6; pagina 8).
+- Een **ohmmeter** zet een spanning over een onderdeel, meet de stroom die gaat lopen en deelt de twee; hij wordt parallel met het onderdeel geschakeld, dat niet onder spanning mag staan: een ohmmeter werkt niet op een weerstand die op een batterij (battery) is aangesloten (dia 7). (Het onderdeel loskoppelen van de rest van de stroomkring voorkomt ook dat je andere weerstanden meemeet die er parallel mee staan: dat advies is van de pagina zelf.)
+
+De aantekeningen voegen praktische details toe (paragraaf 7.5, pagina's 8–9): de multimeter van de cursus heeft op zijn bereik van 250 mA een weerstand van 1 Ω, dus bij volle uitslag valt er 0,25 V over; een stroommeter wordt een spanningsmeter met een grote weerstand in serie; en de waarden van weerstanden worden aangegeven met een kleurcode.
+
+## Een condensator opladen
+
+Een condensator $C$, eerst ongeladen, wordt op tijdstip $t = 0$ via een weerstand $R$ aangesloten op een batterij met emk (emf) $\varepsilon$ (collegeaantekeningen, paragraaf 7.6.1, pagina's 9–10; dia's 11–12). In het begin staat er geen spanning over de lege condensator, dus de stroom begint bij $I_0 = \varepsilon/R$. Omdat de stroom naar de positieve plaat loopt, is $I = +dq/dt$ (dia 10), en de lusregel van Kirchhoff (Kirchhoff's loop rule) geeft
+
+<Formula label="Opladen: de lusvergelijking" tex="\varepsilon - \frac{q}{C} - R\,\frac{dq}{dt} = 0" cite="reading1" at="Eq. (7.6.3), p. 10" />
+
+Naarmate er lading op de condensator komt, werkt die lading tegen dat er nog meer bij komt, en de stroom daalt. Scheiden van variabelen (separation of variables) geeft $dq/(q - C\varepsilon) = -dt/RC$, en integreren vanaf $q = 0$ bij $t = 0$ geeft (pagina 10; dia 13):
+
+<Formula label="Lading op een condensator die wordt opgeladen" tex="q(t) = C\varepsilon\left(1 - e^{-t/RC}\right)" cite="reading1" at="Eq. (7.6.9), p. 10" />
+
+De eindlading is $Q = C\varepsilon$, wanneer de spanning van de condensator, $V_C = q/C = \varepsilon(1 - e^{-t/RC})$, gelijk is geworden aan de emk (vergelijkingen 7.6.10–7.6.12, pagina 11). Differentiëren geeft de stroom (pagina 11; dia 14):
+
+<Formula label="Stroom tijdens het opladen" tex="I(t) = \frac{dq}{dt} = \frac{\varepsilon}{R}\,e^{-t/RC}" cite="reading1" at="Eq. (7.6.13), p. 11" />
+
+## De tijdconstante
+
+Het product $\tau = RC$ heeft de eenheid seconde en bepaalt de tijdschaal (collegeaantekeningen, paragraaf 7.6.1, pagina 12; dia 13). Na elke tijdconstante (time constant) is de stroom met een factor $e^{-1} \approx 0.368$ vermenigvuldigd, en na één tijdconstante heeft de spanning van de condensator $1 - e^{-1} \approx 0.632$ van haar eindwaarde bereikt (vergelijkingen 7.6.14 en 7.6.16, pagina 12).
+
+<Plot variable="u" domain={[0, 5]} range={[0, 1.05]} xLabel="t / RC" yLabel="fractie"
+  curves={[
+    { expr: "1 - exp(-u)", label: "lading q/Q" },
+    { expr: "exp(-u)", label: "stroom I/I₀", dash: true }
+  ]}
+  points={[{ x: 1, y: 0.632, label: "63%" }, { x: 1, y: 0.368, label: "37%" }]}
+  caption="Opladen van een RC-kring (RC circuit), berekend uit $q = Q(1 - e^{-t/RC})$ en $I = I_0 e^{-t/RC}$: na één tijdconstante is de lading 63% van haar eindwaarde en de stroom 37% van zijn beginwaarde." />
+
+## Een condensator ontladen
+
+Nu wordt een condensator met lading $Q$ bij $t = 0$ op een weerstand aangesloten (collegeaantekeningen, paragraaf 7.6.2, pagina's 13–14; dia's 16–18). De condensator drijft de stroom aan; die loopt weg van de positieve plaat, dus $I = -dq/dt$, en de lusregel geeft $q/C - IR = 0$, dat wil zeggen $q/C + R\,dq/dt = 0$. Integreren geeft, terwijl $V_C = q/C$ op dezelfde manier afneemt (vergelijking 7.6.23, pagina 14):
+
+<Formula label="Condensator die wordt ontladen" tex="q(t) = Q\,e^{-t/RC}, \qquad I(t) = -\frac{dq}{dt} = \frac{Q}{RC}\,e^{-t/RC}" cite="reading1" at="Eqs. (7.6.22) and (7.6.24), p. 14" />
+
+## Exponentiële groei en afname
+
+Elke grootheid in een RC-kring nadert een eindwaarde als $1 - e^{-t/\tau}$ of neemt vanaf haar beginwaarde af als $e^{-t/\tau}$, en $\tau$ lees je af uit de differentiaalvergelijking (differential equation) als de factor voor $d/dt$ (dia 19). Deze kromme zie je overal in de natuurkunde en in de natuur. Om $\tau$ uit meetgegevens te bepalen, fit je de kromme (en laat je de gegevens aan beide uiteinden weg), of kies je een punt en zoek je waar de waarde is gedaald tot $1/e$ daarvan: dat is één $\tau$ later (dia 20).
+
+<WorkedExample title="Een kring van één seconde">
+<Problem>
+Een batterij van 9 V laadt een condensator van 100 μF op via 10 kΩ. (a) Bepaal τ en de beginstroom. (b) Bepaal de lading en de spanning van de condensator na 2 s. (c) De condensator, volledig opgeladen tot 9 V, wordt daarna via dezelfde weerstand ontladen. Hoe lang duurt het tot zijn spanning gehalveerd is?
+</Problem>
+<Step title="(a) Tijdconstante en beginstroom">
+$\tau = RC = (10^4)(10^{-4}) = 1$ s. $I_0 = \varepsilon/R = 9/10^4 = 0.9$ mA.
+</Step>
+<Step title="(b) Na 2 s">
+$Q = C\varepsilon = 900\ \mu$C, dus $q = 900(1 - e^{-2}) \approx 778\ \mu$C en $V_C = q/C \approx 7.78$ V.
+</Step>
+<Step title="(c) Halveren">
+$e^{-t/\tau} = \frac12$ geeft $t = \tau\ln 2 \approx 0.693$ s, wat de beginspanning ook is.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Spanningsmeter: parallel, enorme weerstand. Stroommeter: in serie, heel kleine weerstand. Ohmmeter: zet een spanning over het onderdeel en meet de stroom.
+- Opladen: $q = C\varepsilon(1 - e^{-t/RC})$, $I = (\varepsilon/R)e^{-t/RC}$. Ontladen: $q = Qe^{-t/RC}$.
+- $\tau = RC$: na één $\tau$ is de condensator voor 63% opgeladen; de stroom is gedaald tot 37%.
