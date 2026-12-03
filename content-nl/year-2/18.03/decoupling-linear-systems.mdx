@@ -1,0 +1,112 @@
+---
+translatedFrom: "347b041e4496"
+status: reviewed
+title: "Lineaire stelsels ontkoppelen"
+summary: "Een derde taal voor x′ = Ax, die veel ingenieurs gebruiken: zoek nieuwe variabelen u, v waarin het stelsel ontkoppelt tot u′ = k₁u, v′ = k₂v, twee losse vergelijkingen van de eerste orde. Voor een oud ijsblokjesbakje, twee vakjes met doorsneden 1 en 2 die door een gaatje verbonden zijn, geldt x′ = −2x + 2y, y′ = x − y; fysisch inzicht suggereert u = x + 2y, de totale hoeveelheid water, en v = x − y, het hoogteverschil, die u′ = 0 en v′ = −3v geven. In het algemeen kun je een stelsel ontkoppelen als de eigenwaarden reëel en volledig zijn (bijvoorbeeld als A reëel en symmetrisch is): neem de eigenvectoren als nieuwe basis, x = Eu met E de matrix van eigenvectoren. Omdat AE = EΛ, met Λ de diagonaalmatrix van de eigenwaarden, wordt het stelsel u′ = Λu. De nieuwe variabelen zijn u = E⁻¹x, de ontkoppelingsmatrix D = E⁻¹."
+quiz:
+  - question: "Wanneer kun je $\\vec x' = A\\vec x$ ontkoppelen?"
+    choices: ["Als de eigenwaarden complex zijn", "Als de eigenwaarden reëel en volledig zijn, bijvoorbeeld als $A$ reëel en symmetrisch is", "Altijd", "Alleen als $A$ een diagonaalmatrix is"]
+    explanation: "Ontkoppelen vraagt een basis van reële eigenvectoren; complexe of defecte eigenwaarden maken het onmogelijk."
+  - question: "In de substitutie $\\vec x = E\\vec u$ die het stelsel ontkoppelt, is $E$…"
+    choices: ["De matrix van de eigenwaarden", "$A^{-1}$", "De matrix $E$ waarvan de kolommen de eigenvectoren zijn", "De eenheidsmatrix"]
+    explanation: "Omdat $AE = E\\Lambda$, geeft de substitutie $\\vec x = E\\vec u$ het stelsel $\\vec u' = \\Lambda\\vec u$."
+  - question: "Waarom is bij het ijsblokjesbakje $u = x + 2y$ constant?"
+    choices: ["Het is de totale hoeveelheid water, en er komt geen water bij en er gaat geen af", "Omdat $x = y$", "Omdat het gaatje klein is", "Het is niet constant"]
+    explanation: "Met vakjes van oppervlakte 1 en 2 is $x + 2y$ het totale volume; inderdaad is $u' = x' + 2y' = 0$."
+flashcards:
+  - front: "Ontkoppeld stelsel"
+    back: "$u' = k_1u$, $v' = k_2v$: twee vergelijkingen van de eerste orde zonder verband, met de oplossingen $u = c_1e^{k_1t}$, $v = c_2e^{k_2t}$."
+  - front: "Ontkoppelen met eigenvectoren"
+    back: "$\\vec x = E\\vec u$ met $E$ de matrix van eigenvectoren; $AE = E\\Lambda$ maakt van $\\vec x' = A\\vec x$ het stelsel $\\vec u' = \\Lambda\\vec u$. Nieuwe variabelen $\\vec u = E^{-1}\\vec x$."
+  - front: "Eigenvector, de meetkundige definitie"
+    back: "$A\\vec\\alpha = \\lambda\\vec\\alpha$: de lineaire afbeelding $A$ houdt $\\vec\\alpha$ op zijn lijn en rekt hem uit of krimpt hem in met de factor $\\lambda$ (en keert hem om als $\\lambda < 0$)."
+leadsTo:
+  - "Niet-lineaire autonome stelsels, onderzocht bij hun kritieke punten met de lineaire fasebeelden."
+---
+
+Tot nu toe zijn er twee manieren om het homogene stelsel (homogeneous system) $\vec x\,' = A\vec x$ op te lossen: eigenwaarden (eigenvalues) en eigenvectoren, en de "koninklijke weg" (royal road) $\vec x = e^{At}\vec x_0$, die in de praktijk toch een fundamentaalmatrix (fundamental matrix) nodig heeft (transcript, pagina 1). Dit college voegt een derde toe, **ontkoppelen** (decoupling), dat geen werk bespaart, maar alleen een andere taal is; het wordt onderwezen omdat de ingenieursopleidingen erom vroegen, want veel ingenieurs en wetenschappers praten alleen op deze manier over stelsels (pagina 1). Alles werkt voor $n \times n$-stelsels, al is $2 \times 2$ genoeg om te rekenen (pagina 1). Het sluit aan op de [matrixexponentiaal](/courses/18-03/matrix-exponentials) (matrix exponential).
+
+## Wat ontkoppelen betekent
+
+Voer nieuwe variabelen in met een lineaire variabelentransformatie (change of variables; transcript, pagina 1):
+
+<Formula label="Lineaire variabelentransformatie" tex="u = ax + by, \qquad v = cx + dy" cite="reading1" at="p. 1" />
+
+zo gekozen dat het stelsel **ontkoppeld** (decoupled) wordt (pagina 1):
+
+<Formula label="Ontkoppeld stelsel" tex="u' = k_1u, \qquad v' = k_2v" cite="reading1" at="p. 1" />
+
+Dat is eigenlijk helemaal geen stelsel: twee vergelijkingen van de eerste orde (first-order equations) naast elkaar, die je meteen oplost met $u = c_1e^{k_1t}$, $v = c_2e^{k_2t}$ (pagina 1). In een gekoppeld (coupled) stelsel staan beide variabelen in beide rechterleden. Nieuwe variabelen die een stelsel ontkoppelen, hebben meestal een fysische betekenis, en die geeft inzicht (pagina 1).
+
+## Het ijsblokjesbakje
+
+Een oud metalen ijsblokjesbakje (ice-cube tray) heeft twee vakjes die onderaan door een gaatje verbonden zijn; het tweede heeft een twee keer zo grote doorsnede (cross-section) als het eerste (transcript, pagina 1). Laat $x$ en $y$ de hoogten van het water zijn. De stroming door het gaatje is evenredig met het hoogteverschil, dat daar de druk bepaalt (pagina's 1–2). Hoeveel water per tijdseenheid het tweede vakje binnenstroomt, is de verandering per tijdseenheid van $2y$, door zijn grotere oppervlakte (pagina 2). Als je de constante gelijk aan 2 kiest (pagina 2):
+
+<Formula label="IJsblokjesbakje" tex="x' = -2x + 2y, \qquad y' = x - y" cite="reading1" at="p. 2" />
+
+**Ontkoppelen met inzicht** (pagina 2). Twee grootheden doen er meer toe dan de hoogten: het **hoogteverschil** $v = x - y$, dat de stroming aandrijft, en de **totale hoeveelheid water** $u = x + 2y$, die niet kan veranderen, want er komt niets bij en er gaat niets af. Invullen geeft (pagina 2):
+
+<Formula label="Het ontkoppelde bakje" tex="u' = x' + 2y' = 0, \qquad v' = x' - y' = -3(x - y) = -3v" cite="reading1" at="p. 2" />
+
+Dus $u = c_1$ en $v = c_2e^{-3t}$ (pagina 2). Om terug te gaan naar de hoogten, keer je de variabelentransformatie om (pagina 2):
+
+<Formula label="Terug naar de hoogten" tex="x = \frac{1}{3}(u + 2v) = \frac{1}{3}(c_1 + 2c_2e^{-3t}), \qquad y = \frac{1}{3}(u - v) = \frac{1}{3}(c_1 - c_2e^{-3t})" cite="reading1" at="p. 2" />
+
+en dat is $\frac{1}{3}c_1(1, 1) + \frac{1}{3}c_2(2, -1)e^{-3t}$: de eigenvectoren verschijnen (pagina 2).
+
+<Plot variable="t" domain={[0, 2]} range={[0, 3.2]} xLabel="t" yLabel="hoogte"
+  curves={[
+    { expr: "2 - 2*exp(-3*t)", label: "x (oppervlakte 1)" },
+    { expr: "2 + exp(-3*t)", label: "y (oppervlakte 2)", dash: true }
+  ]}
+  caption="Het bakje begon met $x = 0$ en $y = 3$, berekend uit de ontkoppelde oplossing met $u = 6$ en $v = -3e^{-3t}$: de hoogten komen samen op het gemeenschappelijke niveau $u/3 = 2$." />
+
+## De algemene methode
+
+Een stelsel kan alleen ontkoppeld worden als de eigenwaarden **reëel en volledig** (real and complete) zijn: geen complexe eigenwaarden en geen defecte (defective); dat geldt in het bijzonder als $A$ reëel en symmetrisch (symmetric) is, zoals in veel evenwichtsproblemen (equilibrium problems; transcript, pagina 3). Schrijf de variabelentransformatie als $\vec u = D\vec x$, met de **ontkoppelingsmatrix** (decoupling matrix) $D$ (pagina 3). Maar om in te vullen heb je de oude variabelen nodig uitgedrukt in de nieuwe, $\vec x = E\vec u$ met $E = D^{-1}$, en de juiste keuze is (pagina 3)
+
+<Formula label="Matrix van eigenvectoren" tex="E = \begin{pmatrix} \vec\alpha_1 & \vec\alpha_2 \end{pmatrix}" cite="reading1" at="p. 3" />
+
+Nieuwe variabelen kiezen komt neer op nieuwe basisvectoren (basis vectors) kiezen in plaats van $\vec i$ en $\vec j$, en de enige vectoren die de matrix eruit licht, zijn haar eigenvectoren. Inderdaad geeft $u = 1$, $v = 0$ de vector $\vec x = \vec\alpha_1$, en geeft $u = 0$, $v = 1$ de vector $\vec\alpha_2$ (pagina 3).
+
+**Een andere definitie van eigenvectoren** (pagina's 3–4). De meeste mensen schrijven de eigenvectorvergelijking (eigenvector equation) als
+
+<Formula label="Eigenvectorvergelijking" tex="A\vec\alpha_1 = \lambda_1\vec\alpha_1" cite="reading1" at="p. 3" />
+
+De meetkundige kijk: $A$ is een lineaire transformatie (linear transformation) van het vlak, en een eigenvector is een vector die ze op dezelfde lijn houdt, terwijl ze hem uitrekt of inkrimpt met de factor $\lambda$, en hem omkeert als $\lambda$ negatief is (pagina's 3–4). Toegepast op beide kolommen van $E$ (pagina 4):
+
+<Formula label="$AE = E\Lambda$" tex="AE = \begin{pmatrix} A\vec\alpha_1 & A\vec\alpha_2 \end{pmatrix} = \begin{pmatrix} \lambda_1\vec\alpha_1 & \lambda_2\vec\alpha_2 \end{pmatrix} = E\begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}" cite="reading1" at="p. 4" />
+
+**De substitutie** (pagina 4). Met $\Lambda$ de diagonaalmatrix (diagonal matrix) van de eigenwaarden vul je $\vec x = E\vec u$ in in $\vec x\,' = A\vec x$: $E\vec u\,' = AE\vec u = E\Lambda\vec u$, en na vermenigvuldigen met $E^{-1}$
+
+<Formula label="Ontkoppelde vorm" tex="\vec u\,' = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}\vec u: \qquad u' = \lambda_1u, \quad v' = \lambda_2v" cite="reading1" at="p. 4" />
+
+ontkoppeld, met de eigenwaarden als constanten: $u = c_1e^{\lambda_1t}$, $v = c_2e^{\lambda_2t}$ (pagina 4).
+
+**Het bakje nog eens** (pagina 4). $A = \begin{pmatrix} -2 & 2 \\ 1 & -1 \end{pmatrix}$ heeft spoor (trace) $-3$ en determinant 0, dus $\lambda^2 + 3\lambda = 0$: $\lambda = 0$ met $\vec\alpha_1 = (1, 1)$, en $\lambda = -3$ met $\vec\alpha_2 = (-2, 1)$, het tegengestelde van de $(2, -1)$ die met inzicht gevonden was; het teken van een eigenvector doet er niet toe. Dan is $E = \begin{pmatrix} 1 & -2 \\ 1 & 1 \end{pmatrix}$, met determinant 3, en (pagina 4)
+
+<Formula label="Ontkoppelingsmatrix van het bakje" tex="D = E^{-1} = \frac{1}{3}\begin{pmatrix} 1 & 2 \\ -1 & 1 \end{pmatrix}, \qquad u = \frac{x + 2y}{3}, \quad v = \frac{-x + y}{3}" cite="reading1" at="p. 4" />
+
+dezelfde variabelen als die met inzicht gevonden waren, op de factoren $\frac{1}{3}$ en $-\frac{1}{3}$ na, die de vergelijkingen $u' = 0$, $v' = -3v$ niet veranderen (pagina 4).
+
+<WorkedExample title="Een symmetrisch stelsel ontkoppelen">
+<Problem>
+Ontkoppel $x' = 3x + y$, $y' = x + 3y$, en los het op met $x(0) = 3$, $y(0) = 1$.
+</Problem>
+<Step title="Eigenwaarden en eigenvectoren">
+De matrix is symmetrisch, dus ontkoppelen kan. Spoor 6, determinant 8: $\lambda^2 - 6\lambda + 8 = (\lambda - 4)(\lambda - 2)$. Bij 4: $(1, 1)$; bij 2: $(1, -1)$.
+</Step>
+<Step title="Nieuwe variabelen">
+$E = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, met determinant $-2$, dus $E^{-1} = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$: $u = \frac{x + y}{2}$, $v = \frac{x - y}{2}$, met $u' = 4u$ en $v' = 2v$.
+</Step>
+<Step title="Oplossen en teruggaan">
+$u(0) = 2$ en $v(0) = 1$, dus $u = 2e^{4t}$, $v = e^{2t}$. Dan is $x = u + v = 2e^{4t} + e^{2t}$ en $y = u - v = 2e^{4t} - e^{2t}$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Ontkoppelen zoekt variabelen waarin het stelsel $u' = k_1u$, $v' = k_2v$ wordt; ze hebben vaak een fysische betekenis (totale hoeveelheid water, hoogteverschil).
+- Het kan als de eigenwaarden reëel en volledig zijn, bijvoorbeeld bij een reële symmetrische $A$.
+- Neem $\vec x = E\vec u$ met de eigenvectoren als kolommen; $AE = E\Lambda$ geeft $\vec u\,' = \Lambda\vec u$.
+- De nieuwe variabelen zijn $\vec u = E^{-1}\vec x$; de constanten van de ontkoppelde vergelijkingen zijn de eigenwaarden.

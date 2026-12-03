@@ -1,0 +1,108 @@
+---
+translatedFrom: "a0abe8bb5d50"
+status: reviewed
+title: "Fundamentaalmatrices en inhomogene stelsels"
+summary: "Voor het homogene stelsel x′ = Ax is de algemene oplossing c₁x₁ + c₂x₂, voor elk tweetal lineair onafhankelijke oplossingen. Hun wronskiaan, de determinant met kolommen x₁ en x₂, is óf nul voor alle t (afhankelijke oplossingen) óf nergens nul (onafhankelijke). Zet je twee onafhankelijke oplossingen naast elkaar, dan krijg je de fundamentaalmatrix X, die een determinant ongelijk aan nul heeft en voldoet aan de matrixvergelijking X′ = AX. Een inhomogeen stelsel x′ = Ax + r(t), zoals twee vaten waar van buitenaf zout in komt, heeft als algemene oplossing x_c + x_p. Variatie van constanten vindt x_p bij elke invoer: schrijf x_p = Xv met v(t) onbekend, vul in, gebruik X′ = AX, en je krijgt Xv′ = r, dus x_p = X∫X⁻¹r dt."
+quiz:
+  - question: "De fundamentaalmatrix $X$ van $\\vec x' = A\\vec x$ voldoet aan…"
+    choices: ["$X' = XA$", "$X = A$", "$X' = AX$ en $\\det X \\ne 0$ voor alle $t$", "$\\det X = 0$"]
+    explanation: "Haar kolommen zijn onafhankelijke oplossingen: dus $X' = AX$, kolom voor kolom, en haar determinant, de wronskiaan, is nergens nul."
+  - question: "Waar moet bij variatie van constanten de onbekende vector $\\vec v$ staan?"
+    choices: ["Rechts: $\\vec x_p = X\\vec v$", "Links, als rijvector maal $X$", "In de exponentiële functie", "Dat maakt niet uit"]
+    explanation: "$X\\vec v = v_1\\vec x_1 + v_2\\vec x_2$; links geschreven betekent het product iets anders."
+  - question: "Welke particuliere oplossing geeft variatie van constanten?"
+    choices: ["$\\vec x_p = X^{-1}\\int X\\vec r\\,dt$", "$\\vec x_p = X\\int X^{-1}\\vec r\\,dt$", "$\\vec x_p = \\int A\\vec r\\,dt$", "$\\vec x_p = X\\vec r$"]
+    explanation: "Invullen van $X\\vec v$ geeft $X\\vec v' = \\vec r$, dus $\\vec v' = X^{-1}\\vec r$."
+flashcards:
+  - front: "Wronskiaan van twee oplossingen van $\\vec x' = A\\vec x$"
+    back: "$W = \\det(\\vec x_1, \\vec x_2)$: identiek nul als de oplossingen afhankelijk zijn, nergens nul als ze onafhankelijk zijn."
+  - front: "Fundamentaalmatrix"
+    back: "$X = (\\vec x_1\\;\\vec x_2)$, met als kolommen twee onafhankelijke oplossingen: $\\det X \\ne 0$ en $X' = AX$."
+  - front: "Variatie van constanten voor stelsels"
+    back: "Voor $\\vec x' = A\\vec x + \\vec r(t)$: $\\vec x_p = X\\int X^{-1}\\vec r\\,dt$; er is geen integratieconstante nodig."
+leadsTo:
+  - "De matrixexponentiaal, een fundamentaalmatrix in één formule."
+---
+
+Het onderwerp is inhomogene stelsels (inhomogeneous systems); de onderliggende boodschap is dat denken in matrices het werk makkelijker maakt (transcript, pagina 1). Eerst wat theorie, voor een $2 \times 2$-stelsel $\vec x\,' = A\vec x$ met een constante matrix, zoals op de [vorige pagina's](/courses/18-03/sketching-linear-systems) (pagina 1).
+
+## Theorie
+
+**Stelling A** (transcript, pagina's 1–3). De algemene oplossing (general solution) is
+
+<Formula label="Algemene oplossing van het homogene stelsel" tex="\vec x = c_1\vec x_1 + c_2\vec x_2" cite="reading1" at="pp. 1–2" />
+
+waarin $\vec x_1$, $\vec x_2$ twee **lineair onafhankelijke** (linearly independent) oplossingen zijn: geen van beide is een constant veelvoud van de andere (pagina 2). Net als bij vergelijkingen van de tweede orde (second-order equations) is het makkelijke deel dat dit allemaal oplossingen zijn, door lineariteit (linearity) en superpositie (superposition); het moeilijke deel is dat er geen andere zijn (pagina's 2–3).
+
+**Stelling B** (pagina's 3–4). De **wronskiaan** (Wronskian) van twee oplossingen is de determinant van de vierkante matrix (square matrix) die ze als kolommen heeft (pagina 3):
+
+<Formula label="Wronskiaan van twee oplossingen" tex="W(\vec x_1, \vec x_2) = \det(\vec x_1, \vec x_2)" cite="reading1" at="p. 3" />
+
+Ze is een functie van $t$, en net als de eerdere [wronskiaan](/courses/18-03/linear-operators-and-wronskian), waarvan ze een veralgemening is (een huiswerkopgave), heeft ze maar twee mogelijkheden: ze is **identiek nul** (identically zero), als $\vec x_1$ en $\vec x_2$ afhankelijk zijn, of **nergens nul**, als ze onafhankelijk zijn (pagina's 3–4).
+
+## De fundamentaalmatrix
+
+Wie met stelsels werkt, zet de oplossingen meestal samen in één matrix (transcript, pagina 4). De **fundamentaalmatrix** (fundamental matrix) bij $A$ is de matrix waarvan de kolommen twee onafhankelijke oplossingen zijn (pagina 5):
+
+<Formula label="Fundamentaalmatrix" tex="X = \begin{pmatrix} \vec x_1 & \vec x_2 \end{pmatrix}" cite="reading1" at="p. 5" />
+
+Ze heeft twee eigenschappen (pagina's 5–7):
+
+1. $\det X \ne 0$ voor elke $t$: haar determinant is de wronskiaan van onafhankelijke oplossingen.
+2. Ze voldoet aan een **matrixdifferentiaalvergelijking** (matrix differential equation), waarvan de onbekende een hele matrix is (pagina 6):
+
+<Formula label="Matrixdifferentiaalvergelijking" tex="X' = AX" cite="reading1" at="p. 6" />
+
+Een matrix differentieer je element (entry) voor element, dus $X' = (\vec x_1\,'\;\;\vec x_2\,')$; en volgens de regel van de matrixvermenigvuldiging (matrix multiplication) is $AX = (A\vec x_1\;\;A\vec x_2)$. De vergelijking zegt in één keer dat beide kolommen het stelsel oplossen (pagina's 6–7).
+
+## Inhomogene stelsels
+
+Tel aan de rechterkant gegeven functies van $t$ op (transcript, pagina's 7–8):
+
+<Formula label="Inhomogeen stelsel" tex="\vec x\,' = A\vec x + \vec r(t)" cite="reading1" at="p. 8" />
+
+**Stelling C** (pagina 8). De algemene oplossing is $\vec x = \vec x_c + \vec x_p$: de homogene oplossing (complementary solution), die $\vec x\,' = A\vec x$ oplost, plus één particuliere oplossing (particular solution), door lineariteit en superpositie. Bij losse vergelijkingen zat het meeste werk in het vinden van $\vec x_p$, met speciale methoden voor speciale invoer (input) (pagina's 8–9). Bij stelsels blijkt het makkelijk te zijn, en voor **elke** invoer: zelfs een losse vergelijking met invoer $\tan t$, waar de Laplacetransformatie (Laplace transform) noch de reeks van Fourier (Fourier series) mee overweg kan, kun je zo oplossen zodra je haar in een stelsel omzet (een huiswerkopgave, pagina 9).
+
+**Waar zo'n stelsel vandaan komt** (pagina's 9–12). Twee vaten van één liter wisselen vloeistof uit: 3 L/h stroomt van het eerste naar het tweede en 2 L/h terug, 2 L/h verlaat het tweede, en om beide vaten vol te houden komt er in elk 1 L/h van buitenaf binnen. Het water dat het eerste binnenkomt, voert zout mee met concentratie (concentration) $5e^{-t}$; het water dat het tweede binnenkomt, is zuiver (pagina 10). Met $x$ en $y$ de hoeveelheden zout, die in vaten van één liter gelijk zijn aan de concentraties, geeft instroom min uitstroom (pagina's 11–12)
+
+<Formula label="Twee vaten waar zout in komt" tex="\begin{pmatrix} x \\ y \end{pmatrix}' = \begin{pmatrix} -3 & 2 \\ 3 & -4 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} 5e^{-t} \\ 0 \end{pmatrix}" cite="reading1" at="pp. 11–12" />
+
+De buizen van en naar buiten maken het stelsel inhomogeen (pagina 12).
+
+## Variatie van constanten
+
+De methode van variatie van constanten (variation of parameters), van ongeveer twee eeuwen geleden (het college gokt op Lagrange), neemt de algemene oplossing $c_1\vec x_1 + c_2\vec x_2$ van het homogene stelsel (homogeneous system) en laat de constanten variëren: zoek een particuliere oplossing $v_1(t)\vec x_1 + v_2(t)\vec x_2$ (transcript, pagina's 12–13). De eerste stap is haar te schrijven met de fundamentaalmatrix, met de kolomvector (column vector) $\vec v$ **rechts** (pagina's 13–14):
+
+<Formula label="Proefoplossing voor de particuliere oplossing" tex="\vec x_p = X\vec v, \qquad \vec v = \begin{pmatrix} v_1(t) \\ v_2(t) \end{pmatrix}" cite="reading1" at="p. 13" />
+
+(Links geschreven zou het product iets anders betekenen, pagina 14.) Vul in in $\vec x\,' = A\vec x + \vec r$, en differentieer het product van matrices met de gewone productregel (product rule), met behoud van de volgorde (pagina's 14–15):
+
+<Formula label="Invullen" tex="X'\vec v + X\vec v\,' = AX\vec v + \vec r" cite="reading1" at="pp. 14–15" />
+
+Omdat $X' = AX$, vallen de eerste termen tegen elkaar weg, en blijft $X\vec v\,' = \vec r$ over (pagina 15). (Het college schrijft eerst $X\vec v = \vec r$ en voegt het accent later toe.) $X$ heeft een inverse omdat haar determinant nergens nul is; vermenigvuldig **links** met $X^{-1}$ en integreer elk element (pagina's 15–16):
+
+<Formula label="Variatie van constanten" tex="\vec v\,' = X^{-1}\vec r, \qquad \vec x_p = X\int X^{-1}\vec r\,dt" cite="reading1" at="pp. 15–16" />
+
+Een $2 \times 2$-matrix inverteren gaat snel: verwissel de diagonaalelementen (diagonal entries), keer de tekens van de andere twee om, en deel door de determinant (pagina 16). Lukt de integraal niet, laat haar dan als integraal staan. Integratieconstanten (integration constants) zijn niet nodig: ze zitten al in $\vec x_c$ (pagina 16). Het college laat het vatenprobleem over aan het werkcollege (recitation; pagina 16).
+
+<WorkedExample title="Variatie van constanten in de praktijk">
+<Problem>
+Los $x' = y$, $y' = x + e^{2t}$ op: bepaal een fundamentaalmatrix, haar wronskiaan en een particuliere oplossing.
+</Problem>
+<Step title="Fundamentaalmatrix">
+$A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ heeft de eigenwaarden (eigenvalues) $\pm 1$ met eigenvectoren $(1, 1)$ en $(1, -1)$, dus $X = \begin{pmatrix} e^t & e^{-t} \\ e^t & -e^{-t} \end{pmatrix}$. Haar determinant is $-1 - 1 = -2$, nergens nul.
+</Step>
+<Step title="Los op naar $\vec v$">
+$X^{-1} = \frac{1}{2}\begin{pmatrix} e^{-t} & e^{-t} \\ e^t & -e^t \end{pmatrix}$, dus met $\vec r = (0, e^{2t})$ is $\vec v\,' = X^{-1}\vec r = \frac{1}{2}(e^t, -e^{3t})$ en $\vec v = (\frac{1}{2}e^t, -\frac{1}{6}e^{3t})$.
+</Step>
+<Step title="Particuliere oplossing">
+$\vec x_p = X\vec v = \left(\frac{1}{2}e^{2t} - \frac{1}{6}e^{2t},\; \frac{1}{2}e^{2t} + \frac{1}{6}e^{2t}\right) = \left(\frac{1}{3}e^{2t}, \frac{2}{3}e^{2t}\right)$. Controle: $x' = \frac{2}{3}e^{2t} = y$, en $y' = \frac{4}{3}e^{2t} = \frac{1}{3}e^{2t} + e^{2t}$. De algemene oplossing telt daar $c_1(1, 1)e^t + c_2(1, -1)e^{-t}$ bij op.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- De algemene oplossing van $\vec x\,' = A\vec x$ is $c_1\vec x_1 + c_2\vec x_2$ met onafhankelijke oplossingen; hun wronskiaan is nergens nul.
+- De fundamentaalmatrix $X = (\vec x_1\;\vec x_2)$ heeft $\det X \ne 0$ en $X' = AX$.
+- $\vec x\,' = A\vec x + \vec r$: algemene oplossing $\vec x_c + \vec x_p$.
+- Variatie van constanten: $\vec x_p = X\vec v$ geeft $X\vec v\,' = \vec r$, dus $\vec x_p = X\int X^{-1}\vec r\,dt$, bij elke invoer.

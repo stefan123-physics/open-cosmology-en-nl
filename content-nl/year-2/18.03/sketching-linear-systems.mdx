@@ -1,0 +1,98 @@
+---
+translatedFrom: "bcf194df575a"
+status: reviewed
+title: "De oplossingen van lineaire 2 × 2-stelsels schetsen"
+summary: "Twee staten concurreren om toeristen: x′ = −x + by, y′ = cx − 3y, waarin x en y de afwijkingen van hun normale reclamebudget zijn. Om de oplossingskrommen te schetsen zonder ze uit te rekenen, begin je bij de normaalmodes: elke eigenvector geeft oplossingen langs een rechte lijn, die naar de oorsprong toe lopen als zijn eigenwaarde negatief is en ervan af als ze positief is. Vul de rest dan aan via continuïteit, met dominantie: voor t → ∞ domineert de term met de minst negatieve (of grootste) eigenwaarde, en voor t → −∞ de andere. Met b = 2, c = 0 geven de eigenwaarden −3, −1 een stabiele knoop, asymptotisch stabiel (beide positief zou een instabiele knoop geven). Met b = 3, c = 5 geven de eigenwaarden −6, 2 een zadelpunt, instabiel: een reclameoorlog. Met b = −1, c = 2 geven de eigenwaarden −2 ± i een stabiele spiraal, waarvan je de draairichting afleest aan één snelheidsvector."
+quiz:
+  - question: "Reële eigenwaarden met tegengesteld teken geven…"
+    choices: ["een zadelpunt (instabiel)", "een stabiele knoop", "een instabiele knoop", "een stabiele spiraal"]
+    explanation: "De ene normaalmode komt naar binnen, de andere gaat naar buiten: elke andere oplossing wordt uiteindelijk naar oneindig meegevoerd."
+  - question: "Welke term domineert voor $t \\to \\infty$ bij $\\vec x = c_1\\vec\\alpha_1e^{-3t} + c_2\\vec\\alpha_2e^{-t}$?"
+    choices: ["de term met $e^{-t}$", "de term met $e^{-3t}$", "geen van beide", "dat hangt af van $c_1$"]
+    explanation: "$e^{-3t}$ sterft veel sneller uit, dus de banen komen de oorsprong binnen langs $\\vec\\alpha_2$."
+  - question: "Bij de complexe eigenwaarden $-2 \\pm i$ is het beeld…"
+    choices: ["een stabiele spiraal", "een stabiele knoop", "een zadelpunt", "gesloten ellipsen"]
+    explanation: "Het oscillerende deel beschrijft ellipsen, en de factor $e^{-2t}$ trekt elke omloop dichter naar de oorsprong."
+flashcards:
+  - front: "Een 2 × 2-stelsel met reële eigenwaarden schetsen"
+    back: "Teken de lijnen van de eigenvectoren (de normaalmodes), met pijlen naar binnen bij negatieve en naar buiten bij positieve eigenwaarden; vul de rest aan via continuïteit, met de term die domineert voor $t \\to \\pm\\infty$."
+  - front: "Knoop, zadelpunt, spiraal"
+    back: "Reële eigenwaarden met hetzelfde teken: knoop (stabiel als ze negatief zijn, instabiel als ze positief zijn). Tegengesteld teken: zadelpunt, instabiel. Complex met negatief reëel deel: stabiele spiraal."
+  - front: "Welke kant draait een spiraal op?"
+    back: "Teken met het stelsel één snelheidsvector, bijvoorbeeld bij (1, 0); zijn richting laat zien of de beweging met de klok mee of tegen de klok in gaat."
+leadsTo:
+  - "Matrixmethoden voor inhomogene stelsels."
+---
+
+Een computer tekent de oplossingen van een stelsel heel nauwkeurig, maar ze zelf schetsen is een vaardigheid die je nodig hebt voor niet-lineaire vergelijkingen, en er komen enkele belangrijke ideeën bij kijken (transcript, pagina 1). Het gereedschap is de [eigenwaardemethode](/courses/18-03/repeated-and-complex-eigenvalues) (eigenvalue method).
+
+## Een model van concurrentie
+
+Twee aangrenzende staten concurreren om toeristen door reclame te maken (transcript, pagina's 1–2). $x$ en $y$ zijn de afwijkingen van elke staat van zijn normale reclamebudget (pagina 1):
+
+<Formula label="Concurrentiemodel" tex="x' = -x + b\,y, \qquad y' = c\,x - 3y" cite="reading1" at="p. 1" />
+
+De diagonaaltermen trekken elk budget terug naar normaal: wie te veel uitgeeft, krijgt kritiek, en wie te weinig uitgeeft, krijgt protest van de plaatselijke kamers van koophandel, in de tweede staat drie keer zo luid (pagina's 1–2). De termen buiten de diagonaal zijn de strijdlustige: normaal positief, een antwoord in gelijke munt op de extra uitgaven van de rivaal. Hetzelfde model werd lang gebruikt voor wapenwedlopen (arms races; pagina 2).
+
+## Een stabiele knoop
+
+Neem $b = 2$, $c = 0$: de tweede staat negeert de eerste (transcript, pagina's 2–3). Dan is $A = \begin{pmatrix} -1 & 2 \\ 0 & -3 \end{pmatrix}$, met $\lambda^2 + 4\lambda + 3 = (\lambda + 3)(\lambda + 1) = 0$ (pagina 3). Voor $\lambda = -3$ worden de vergelijkingen $2a_1 + 2a_2 = 0$, dus $(1, -1)$; voor $\lambda = -1$ zeggen ze alleen $2a_2 = 0$, dus $(1, 0)$ (pagina's 3–4):
+
+<Formula label="Oplossing" tex="\vec x = c_1\begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{-3t} + c_2\begin{pmatrix} 1 \\ 0 \end{pmatrix}e^{-t}" cite="reading1" at="p. 4" />
+
+Dit zijn parametervergelijkingen (parametric equations), zoals in 18.02, maar voor krommen van een soort die je daar niet tegenkwam; het doel is een schets zonder rekenwerk (pagina 4).
+
+**Stap 1: de vier gemakkelijke oplossingen** (pagina's 5–6). Met $c_1 = \pm1$, $c_2 = 0$ begint de oplossing bij $\pm(1, -1)$ en beweegt ze langs die lijn, krimpend als $e^{-3t}$, naar de oorsprong toe zonder die te bereiken; ze kwam vanuit het oneindige binnen. Met $c_1 = 0$, $c_2 = \pm1$ gebeurt hetzelfde langs $(1, 0)$. **De eigenvector geeft de lijn, het teken van de eigenwaarde de richting** (pagina 6).
+
+**Stap 2: vul de rest aan via continuïteit** (continuity; pagina's 6–7). Het snelheidsveld (velocity field) verandert continu, dus banen (trajectories) die dicht bij elkaar liggen, gedragen zich hetzelfde: ze gaan allemaal naar de oorsprong. Maar hoe?
+
+**Stap 3: dominantie** (dominance; pagina's 7–9). Voor $t \to \infty$ is $e^{-3t}$ verwaarloosbaar naast $e^{-t}$ (vergelijk $e^{-30}$ met $e^{-10}$), dus de banen komen de oorsprong binnen **langs $(1, 0)$**. Voor $t \to -\infty$ domineert $e^{-3t}$, dus ver van de oorsprong lopen de banen **evenwijdig aan $(1, -1)$**: evenwijdig, niet erop (pagina's 8–9). Elke baan komt dus binnen evenwijdig aan de snelle richting en buigt af om zich bij de langzame aan te sluiten (pagina 9).
+
+Dit beeld is een **knoop** (node); omdat alles naar de oorsprong stroomt, een **stabiele knoop** (nodal sink, ook sink node), en het stelsel is **asymptotisch stabiel** (asymptotically stable; pagina's 9–11). Voor de toeristen betekent het vrede: beide budgetten keren terug naar normaal (pagina 9). Met twee positieve eigenwaarden, bijvoorbeeld $e^{3t}$ en $e^{t}$, is hetzelfde beeld met omgekeerde pijlen een **instabiele knoop** (nodal source), instabiel (unstable; pagina's 10–11).
+
+<Plot variable="x" domain={[-5, 5]} range={[-5, 5]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "exp(-3*s) + exp(-s)", y: "-exp(-3*s)", range: [-0.6, 6], label: "baan" },
+    { x: "-exp(-3*s) - exp(-s)", y: "exp(-3*s)", range: [-0.6, 6] },
+    { x: "exp(-3*s) - exp(-s)", y: "-exp(-3*s)", range: [-0.6, 6] },
+    { x: "-exp(-3*s) + exp(-s)", y: "exp(-3*s)", range: [-0.6, 6] },
+    { expr: "-x", label: "eigenlijn (1, −1)", dash: true }
+  ]}
+  caption="De stabiele knoop, berekend uit de oplossing met $c_1, c_2 = \pm 1$: ver weg lopen de banen evenwijdig aan de snelle eigenvector $(1, -1)$; dicht bij de oorsprong buigen ze af en komen ze binnen langs de langzame, $(1, 0)$, de $x$-as." />
+
+## Een zadelpunt
+
+Maak beide staten strijdlustig: $b = 3$, $c = 5$ (transcript, pagina 11). Nu is $A = \begin{pmatrix} -1 & 3 \\ 5 & -3 \end{pmatrix}$ met $\lambda^2 + 4\lambda - 12 = (\lambda + 6)(\lambda - 2) = 0$ (pagina 11). Voor $\lambda = -6$: $5a_1 + 3a_2 = 0$, eigenvector $(3, -5)$; voor $\lambda = 2$: $-3a_1 + 3a_2 = 0$, eigenvector $(1, 1)$ (pagina's 11–12):
+
+<Formula label="Oplossing bij het zadelpunt" tex="\vec x = c_1\begin{pmatrix} 3 \\ -5 \end{pmatrix}e^{-6t} + c_2\begin{pmatrix} 1 \\ 1 \end{pmatrix}e^{2t}" cite="reading1" at="p. 12" />
+
+Langs $(3, -5)$ komen de oplossingen binnen; langs $(1, 1)$ gaan ze naar buiten (pagina 12). Vul je de rest aan via continuïteit, dan gaat een baan die dicht bij de binnenkomende lijn begint, eerst naar de oorsprong, en buigt ze daarna af langs de uitgaande (pagina 13). Het patroon is dat van de hoogtelijnen (contour lines) bij een **zadelpunt** (saddle point) in 18.02, een bergpas, en het beeld heet een zadelpunt (saddle) (pagina's 13–14). Het is geen bron (source) en geen put (sink), en het is **instabiel**: alleen oplossingen die precies op de binnenkomende lijn beginnen, bereiken de oorsprong, en dat is fysisch onmogelijk (pagina 14). In het deel van het beeld dat voor het model zin heeft, naar buiten langs $(1, 1)$, geven de staten onbeperkt uit en wint niemand toeristen: een model van hoe het niet moet (pagina 14).
+
+## Een stabiele spiraal
+
+Laat nu de eerste staat op extra uitgaven antwoorden door minder uit te geven: $b = -1$, $c = 2$ (transcript, pagina's 14–15). $A = \begin{pmatrix} -1 & -1 \\ 2 & -3 \end{pmatrix}$ heeft $\lambda^2 + 4\lambda + 5 = 0$ (pagina 15):
+
+<Formula label="Complexe eigenwaarden" tex="\lambda = \frac{-4 \pm \sqrt{16 - 20}}{2} = -2 \pm i" cite="reading1" at="p. 15" />
+
+Een reële oplossing heeft de vorm $e^{-2t}$ maal $x = a_1\cos t + b_1\sin t$, $y = a_2\cos t + b_2\sin t$ (pagina's 15–16). Die kromme is begrensd en periodiek, en voldoet aan een vergelijking $Ax^2 + Bxy + Cy^2 = D$, dus ze is een kegelsnede (conic), en de enige begrensde kegelsneden die zich herhalen, zijn ellipsen (pagina's 16–17). Door de krimpende factor wordt elke omloop dichter naar de oorsprong getrokken: een **stabiele spiraal** (spiral sink; pagina 17). Welke kant draait ze op? Teken één snelheidsvector: bij $(1, 0)$ geeft het stelsel $(-1, 2)$, die naar linksboven wijst, dus de beweging gaat tegen de klok in (pagina 17). Voor de toeristen opnieuw vrede (pagina 17).
+
+<WorkedExample title="Deel de beelden in">
+<Problem>
+Bepaal het type van de oorsprong voor (a) $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$, (b) $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, (c) $\begin{pmatrix} -1 & 4 \\ -1 & -1 \end{pmatrix}$, en bepaal voor (c) de draairichting.
+</Problem>
+<Step title="(a) Twee positieve eigenwaarden">
+De matrix is een driehoeksmatrix, dus de eigenwaarden zijn 1 en 2: een instabiele knoop, instabiel.
+</Step>
+<Step title="(b) Tegengestelde tekens">
+$\lambda^2 - 1 = 0$, dus $\lambda = \pm 1$: een zadelpunt, met de eigenvectoren $(1, 1)$ naar buiten en $(1, -1)$ naar binnen.
+</Step>
+<Step title="(c) Een spiraal">
+Spoor $-2$, determinant $1 + 4 = 5$: $\lambda^2 + 2\lambda + 5 = 0$, $\lambda = -1 \pm 2i$, een stabiele spiraal. Bij $(1, 0)$ is de snelheid $(-1, -1)$, die omlaag wijst: met de klok mee.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Teken eerst de normaalmodes (normal modes): de lijnen van de eigenvectoren, met pijlen volgens de tekens van de eigenwaarden.
+- Vul de rest aan via continuïteit, met dominantie: de term met de grootste eigenwaarde wint voor $t \to \infty$, die met de kleinste voor $t \to -\infty$.
+- Eigenwaarden met hetzelfde teken: knoop (stabiel als put, instabiel als bron). Tegengestelde tekens: zadelpunt, instabiel. Complex met negatief reëel deel: stabiele spiraal; één snelheidsvector geeft de richting.

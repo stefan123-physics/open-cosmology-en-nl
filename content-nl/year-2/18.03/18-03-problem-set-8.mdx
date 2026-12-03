@@ -1,0 +1,1019 @@
+---
+translatedFrom: "a73a4576c272"
+status: reviewed
+title: "Opgavenset 8: pooldiagrammen, begeleidende matrices en het fasevlak, eigenwaarden en eigenlijnen"
+summary: Drie opgaven. Je leest het gedrag op lange termijn van een functie af uit het pooldiagram van haar Laplace-getransformeerde, en bepaalt de vergelijking, de polen en de slechtste aandrijffrequentie van een systeem uit zijn eenheidsstootrespons; je maakt van twee gedempte oscillatoren stelsels van eerste orde met begeleidende matrices en volgt hun oplossingen als krommen in het fasevlak; en je bepaalt eigenwaarden, eigenvectoren en eigenlijnen van twee matrices, waarvan één een zadelpunt geeft.
+---
+
+Deze set oefent drie lessen: [stootvormige invoer (impulse inputs), de deltafunctie (delta function) en de gewichtsfunctie (weight function)](/courses/18-03/impulse-inputs-delta-function), [stelsels van eerste orde (first-order systems)](/courses/18-03/first-order-systems), en [eigenwaarden (eigenvalues) en eigenvectoren van lineaire stelsels](/courses/18-03/eigenvalues-linear-systems). Ze gaat ook terug naar [gedempte trillingen (damped oscillations)](/courses/18-03/damped-oscillations) en naar [praktische resonantie (practical resonance)](/courses/18-03/resonance-and-beats). Ze volgt Problem Set 8 van MIT, in onze eigen woorden.
+
+MIT gaf deze set uit op twee bladen, een eerste helft en een tweede helft, en deze pagina behandelt beide. Elk blad heeft twee delen. Deel II bevat de drie eigen opgaven van MIT (82 punten), en de uitwerkingen van MIT staan op OpenCourseWare. Alle drie staan hieronder uitgeschreven, met hints en uitwerkingen in onze eigen woorden, volgens de methode van de uitwerkingen van MIT en opnieuw onafhankelijk gecontroleerd. Waar een stuk van een uitwerking van onszelf is, zegt de pagina dat. Deel I (bij MIT 16 punten) is een lijst kortere oefeningen; de laatste paragraaf van deze pagina somt het op.
+
+MIT geeft bij elke opgave de dag van haar college in de kalender van het voorjaar van 2010, en die nummers verschillen van de collegenummers van deze site. Opgave 29 van MIT hoort hier bij college 23 (met de colleges 10 en 14 voor de terugblik (throwback) in onderdeel (b)), Opgave 32 bij college 24, en Opgave 33 bij college 25. De nummers 30 en 31 van MIT zijn een college zonder huiswerk en een tentamen van een uur, dus de set heeft geen Opgaven 30 en 31.
+
+Twee dingen in deze set hebben op deze site nog geen les. Het eerste is het **pooldiagram** (pole diagram), dat MIT behandelt in zijn Supplementary Notes; Opgave 29 legt uit wat je nodig hebt. Het tweede is het beeld van de oplossingen van een stelsel als krommen in het vlak, dat [een latere les](/courses/18-03/sketching-linear-systems) (college 27) volledig bestudeert; de Opgaven 32 en 33 leggen uit wat je nodig hebt en gebruiken die les niet.
+
+Notatie. Net als in [Opgavenset 7](/courses/18-03/18-03-problem-set-7) is $w(t)$ de eenheidsstootrespons (unit impulse response) (de gewichtsfunctie van de lessen), $W(s)$ de overdrachtsfunctie (transfer function) en $u(t)$ de eenheidsstap (unit step). Een punt betekent de afgeleide naar de tijd $t$, zoals op het blad van MIT (de lessen over stelsels schrijven $x'$). De lessen schrijven een eigenvector als $\vec\alpha$, en deze pagina ook (MIT schrijft $\mathbf{v}$).
+
+Drie van de onderdelen zijn geschreven voor twee van de *Mathlets* van het vak, kleine interactieve programma's ([de Mathlets-pagina van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/mathlets/)): Amplitude Response and Pole Diagram, en Linear Phase Portraits: Matrix Entry. Je hebt ze niet nodig. Waar MIT je vraagt een afbeelding uit een Mathlet over te nemen, vraagt deze pagina je haar te schetsen uit je formules, en elk programma dat grafieken tekent, is een goede manier om te vergelijken.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `(3/2)/(s^2 + s + 5/2)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `s`, `t`, `a` en `b` voor $s$, $t$, $a$ en $b$, `exp(-t)` voor $e^{-t}$, en `sin(3*t/2)` voor $\sin\frac{3t}{2}$. Een getalvak wil een decimaal getal, en de vraag zegt hoe nauwkeurig je waarde moet zijn. Tenzij een vak om meer cijfers vraagt, geef je 3 significante cijfers en houd je er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet goedgekeurd. De punten van elk onderdeel zijn die van MIT, overgenomen uit zijn uitwerkingen; hoe de punten van een onderdeel over zijn antwoordvakken verdeeld zijn, is van onszelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen die je vragen iets te schetsen, te beschrijven of uit te leggen, hebben geen antwoordvak, of vakken voor maar een stuk ervan: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 29
+
+<Exercise id="p29" title="Polen" points={26} mit="Part II, Problem 29">
+
+Beschouw de variabele $s$ van een Laplace-getransformeerde (Laplace transform) $F(s)$ als een complex getal. Een **pool** (pole) van $F(s)$ is een complex getal waarin $F$ oneindig wordt. Voor een quotiënt van twee veeltermen zonder gemeenschappelijke factoren zijn de polen de wortels van de noemer. Het **pooldiagram** van $F(s)$ is het complexe vlak met de polen van $F$ erin aangegeven. Deze pagina schrijft een pooldiagram als de verzameling van zijn polen: het diagram van $\dfrac{1}{s^2 + 1}$ is $\{i, -i\}$. (Deze definities volgen de Supplementary Notes van MIT, paragraaf 22.1.)
+
+Hetzelfde pooldiagram hoort bij veel functies. Een exponentiële factor zoals $e^{-s}$ is bijvoorbeeld nooit oneindig en nooit nul, dus hij voegt geen pool toe en neemt er ook geen weg.
+
+<Part label="a" points={8}>
+
+Beschrijf voor elk van de vier pooldiagrammen hieronder (i) wat alle functies $f(t)$ gemeen hebben waarvan de Laplace-getransformeerden dat pooldiagram hebben, en (ii) schrijf twee voorbeelden van zo'n $f(t)$ op, elk met zijn $F(s)$.
+
+1. $\{1,\ i,\ -i\}$
+2. $\{-1 + 4i,\ -1 - 4i\}$
+3. $\{-1\}$
+4. Het lege diagram: helemaal geen polen.
+
+De vier vakken toetsen één stuk van elk diagram. Je beschrijvingen en je andere voorbeelden hebben geen vak: vergelijk ze met de uitwerking.
+
+<Hint>
+
+Begin met voorbeelden. Welke functie van $t$ heeft de Laplace-getransformeerde $\dfrac{1}{s - z}$ voor een complex getal $z$? Wat doen het reële deel en het imaginaire deel van $z$ met die functie als $t$ groeit?
+
+</Hint>
+
+<Hint>
+
+Als er meerdere polen zijn, gedraagt de functie zich voor grote $t$ als een som van zulke termen, en de pool die het verst naar rechts ligt, wint op den duur. Denk voor het lege diagram aan een functie die na enige tijd wordt uitgeschakeld, en bereken haar Laplace-getransformeerde uit de definiërende integraal.
+
+</Hint>
+
+<Answer id="p29-a-1" label="Diagram 1. Voor grote $t$ geldt voor een functie met dit pooldiagram dat ze"
+  choices={["groeit als een veelvoud van e^t, met een trilling met cirkelfrequentie 1 die daarnaast klein is", "trilt met cirkelfrequentie 1 en een constante amplitude, en dat niets erin groeit", "afneemt als e^(−t) terwijl ze trilt met cirkelfrequentie 1", "trilt met cirkelfrequentie 1 en een amplitude die groeit als e^t"]} answer={0} />
+
+<Answer id="p29-a-2" label="Diagram 2. Het voorbeeld $f(t) = e^{-t}\sin 4t$ heeft $F(s) =$" expr="4/((s + 1)^2 + 16)"
+  vars={{ s: [0.3, 4] }}
+  names={{ s: "s" }}
+  mistakes={[
+    { expr: "4/(s^2 + 16)", hint: "Dat is de Laplace-getransformeerde van sin 4t alleen, met polen bij ±4i. De factor e^(−t) verschuift de Laplace-getransformeerde: s wordt s + 1." },
+    { expr: "(s + 1)/((s + 1)^2 + 16)", hint: "Dat is de Laplace-getransformeerde van e^(−t)·cos 4t. De sinus heeft zijn cirkelfrequentie in de teller, niet s + 1." },
+    { expr: "4/((s - 1)^2 + 16)", hint: "Je polen liggen bij 1 ± 4i, rechts van de imaginaire as: dat hoort bij een groeiende functie. De factor e^(−t) vervangt s door s + 1." },
+    { expr: "1/((s + 1)^2 + 16)", hint: "De Laplace-getransformeerde van sin(ωt) heeft ω in de teller, niet 1." }
+  ]} />
+
+<Answer id="p29-a-3" label="Diagram 3. Welke van deze functies heeft een Laplace-getransformeerde met precies het pooldiagram $\{-1\}$?"
+  choices={["e^(−t) + 1", "e^(−t)·cos t", "3·e^(−t)", "e^t"]} answer={2} />
+
+<Answer id="p29-a-4" label="Diagram 4. De blokfunctie (box function) $f(t) = u(t) - u(t - b)$ met $b > 0$ heeft, voor $s \ne 0$, $F(s) =$" expr="(1 - exp(-b*s))/s"
+  vars={{ b: [0.5, 2], s: [0.3, 4] }}
+  names={{ b: "b", s: "s" }}
+  mistakes={[
+    { expr: "1/s", hint: "Dat is de Laplace-getransformeerde van de eenheidsstap alleen, en die heeft een pool bij 0. Het blok wordt uitgeschakeld bij t = b." },
+    { expr: "exp(-b*s)/s", hint: "Dat is de Laplace-getransformeerde van u(t − b), de stap die bij t = b begint. Het blok is het verschil van twee stappen." },
+    { expr: "(1 + exp(-b*s))/s", hint: "De tweede stap wordt afgetrokken, niet opgeteld. Met jouw teken zou de functie oneindig zijn bij s = 0, en zou het blok daar een pool hebben." },
+    { expr: "1 - exp(-b*s)", hint: "De Laplace-getransformeerde van een stap heeft s in de noemer: 1/s voor u(t), en e^(−bs)/s voor u(t − b)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een term $\dfrac{c}{s - z}$ in $F(s)$ is de Laplace-getransformeerde van $c\,e^{zt}$. Als $z = a + i\omega$, dan is dat $e^{at}$ maal een trilling met cirkelfrequentie (circular frequency) $\omega$ (hoekfrequentie, in radialen per tijdseenheid). Het reële deel van een pool is dus een groeisnelheid of een vervalconstante, en het imaginaire deel is een cirkelfrequentie. Voor grote $t$ bepaalt de pool die het verst naar rechts ligt, hoe snel de functie groeit of afneemt.
+
+<Step title="Diagram 1: $\{1, i, -i\}$">
+
+De pool bij $1$ geeft groei als $e^{t}$. MIT formuleert dat precies: voor alle getallen $a < 1 < c$ ligt de grootte van $f(t)$ tussen $e^{at}$ en $e^{ct}$ zodra $t$ groot is. De polen bij $\pm i$ voegen een trilling met cirkelfrequentie $1$ toe waarvan de amplitude ongeveer gelijk blijft, dus naast het groeiende deel wordt ze klein. Het voorbeeld van MIT, met $a$ en $b$ niet nul:
+
+<Formula label="Voorbeeld bij diagram 1" tex="f(t) = a\,e^{t} + b\sin t, \qquad F(s) = \frac{a}{s - 1} + \frac{b}{s^2 + 1}" cite="solutions" at="Problem 29(a)(1), p. 1" />
+
+Een tweede voorbeeld, van onszelf: $f(t) = e^{t} + \cos t$ met $F(s) = \dfrac{1}{s - 1} + \dfrac{s}{s^2 + 1}$.
+
+</Step>
+
+<Step title="Diagram 2: $\{-1 + 4i, -1 - 4i\}$">
+
+Het reële deel $-1$ geeft afname als $e^{-t}$, en het imaginaire deel $\pm 4$ geeft een trilling met cirkelfrequentie $4$. Het voorbeeld van MIT, met $a \ne 0$:
+
+<Formula label="Voorbeeld bij diagram 2" tex="f(t) = a\,e^{-t}\sin 4t, \qquad F(s) = \frac{4a}{(s + 1)^2 + 16}" cite="solutions" at="Problem 29(a)(2), p. 1" />
+
+De noemer $(s + 1)^2 + 16$ is nul voor $s + 1 = \pm 4i$, zoals het hoort. Een tweede voorbeeld, van onszelf: $f(t) = e^{-t}\cos 4t$ met $F(s) = \dfrac{s + 1}{(s + 1)^2 + 16}$.
+
+</Step>
+
+<Step title="Diagram 3: $\{-1\}$">
+
+Eén reële pool: afname als $e^{-t}$ en geen trilling.
+
+<Formula label="Voorbeeld bij diagram 3" tex="f(t) = a\,e^{-t}, \qquad F(s) = \frac{a}{s + 1} \qquad (a \ne 0)" cite="solutions" at="Problem 29(a)(3), p. 1" />
+
+Een tweede voorbeeld, van onszelf: de vertraagde functie $f(t) = u(t - 1)\,e^{-(t - 1)}$ met $F(s) = \dfrac{e^{-s}}{s + 1}$. De exponentiële factor verandert de functie in het begin (ze is nul tot $t = 1$), maar niet de pool en niet het gedrag voor grote $t$. In het vak heeft $e^{-t} + 1$ de polen $\{-1, 0\}$, $e^{-t}\cos t$ heeft $\{-1 + i, -1 - i\}$, en $e^{t}$ heeft $\{1\}$.
+
+</Step>
+
+<Step title="Diagram 4: geen polen">
+
+Het antwoord van MIT: voor grote $t$ gaan deze functies sneller naar nul dan elke exponentiële functie. De twee voorbeelden van MIT zijn een vertraagde deltafunctie en een blok, met $a \ne 0$:
+
+<Formula label="Voorbeelden bij het lege diagram" tex="f(t) = a\,\delta(t - b),\quad F(s) = a\,e^{-bs}\quad (b \ge 0); \qquad f(t) = a\left(u(t) - u(t - b)\right),\quad F(s) = a\,\frac{1 - e^{-bs}}{s}\quad (b > 0)" cite="solutions" at="Problem 29(a)(4), p. 1" />
+
+(De uitwerking van MIT drukt de eerste Laplace-getransformeerde af als $a\,e^{-bt}$, een vergissing voor $a\,e^{-bs}$.) Beide voorbeelden zijn nul na het tijdstip $b$. De tweede Laplace-getransformeerde lijkt een pool te hebben bij $s = 0$, maar de teller $1 - e^{-bs}$ is daar ook nul: dicht bij $s = 0$ is hij ongeveer $bs$, dus $F(s)$ ligt dicht bij $ab$, een eindig getal.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een getal voor het vak van diagram 2: bij $s = 1$ geeft de formule $\dfrac{4}{4 + 16} = 0.2$, en de definiërende integraal $\int_0^{\infty}e^{-t}\sin(4t)\,e^{-t}\,dt$, numeriek berekend, geeft hetzelfde. Voor de blokfunctie met $b = 1$ en $s = 1$: $1 - e^{-1} = 0.6321$, hetzelfde getal als in Opgave 26(c) van Opgavenset 7, waar het om deze functie ging.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b (i)" points={4}>
+
+Bij een archeologische opgraving in Ethiopië wordt een mechanisch systeem gevonden. De onderzoekers willen het niet openbreken, dus ze geven het een eenheidsstoot (unit impulse) en kijken. De beweging als respons op de eenheidsstoot blijkt te zijn
+
+<Formula label="De gemeten eenheidsstootrespons" tex="w(t) = u(t)\,e^{-t/2}\sin\frac{3t}{2}" cite="mit" at="Part II, Problem 29(b), p. 1" />
+
+Neem aan dat het systeem van de tweede orde is, $p(D)x = m\ddot x + b\dot x + kx$, zoals de uitwerking van MIT doet. Wat is zijn karakteristieke veelterm (characteristic polynomial) $p(s)$? Wat is zijn overdrachtsfunctie $W(s)$?
+
+<Hint>
+
+Er zijn twee manieren. De overdrachtsfunctie is de Laplace-getransformeerde van de eenheidsstootrespons, en $W(s) = \dfrac{1}{p(s)}$. Of: na de tik (kick) lost $w$ de homogene vergelijking op, dus de exponent en de frequentie ervan vertellen je de wortels van $p$.
+
+</Hint>
+
+<Hint>
+
+De wortels leggen $p(s)$ alleen vast op een constante factor na. Bedenk voor die factor wat een eenheidsstoot doet met een systeem van de tweede orde $m\ddot x + b\dot x + kx$: de snelheid springt met $\dfrac{1}{m}$.
+
+</Hint>
+
+<Answer id="p29-b-i-p" label="$p(s) =$" expr="(2/3)*(s^2 + s + 5/2)"
+  vars={{ s: [0.3, 3] }}
+  names={{ s: "s" }}
+  mistakes={[
+    { expr: "s^2 + s + 5/2", hint: "De wortels kloppen, maar de constante factor niet. Met kopcoëfficiënt (leading coefficient) 1 zou de snelheid vlak na de tik 1 zijn. Differentieer w en kijk wat ze is." },
+    { expr: "(3/2)*(s^2 + s + 5/2)", hint: "De snelheid vlak na de tik is 1/m, niet m. Keer je factor om." },
+    { expr: "(2/3)*(s^2 + s + 9/4)", hint: "Je wortels zijn niet −1/2 ± 3i/2. De constante term van (s + 1/2)² + 9/4 bestaat uit twee stukken." },
+    { expr: "(2/3)*(s^2 - s + 5/2)", hint: "Je wortels hebben het reële deel +1/2, en dat hoort bij een groeiende respons. Deze respons neemt af als e^(−t/2)." }
+  ]} />
+
+<Answer id="p29-b-i-w" label="$W(s) =$" expr="(3/2)/(s^2 + s + 5/2)"
+  vars={{ s: [0.3, 3] }}
+  names={{ s: "s" }}
+  mistakes={[
+    { expr: "1/(s^2 + s + 5/2)", hint: "Dat is de Laplace-getransformeerde van (2/3)·e^(−t/2)·sin(3t/2). De Laplace-getransformeerde van sin(ωt) heeft ω in de teller." },
+    { expr: "(3/2)/(s^2 + 9/4)", hint: "Dat is de Laplace-getransformeerde van sin(3t/2) alleen. De factor e^(−t/2) verschuift de Laplace-getransformeerde: s wordt s + 1/2." },
+    { expr: "(2/3)/(s^2 + s + 5/2)", hint: "De constante in de teller is de cirkelfrequentie 3/2 van de sinus, niet de omgekeerde waarde ervan." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De eenheidsstootrespons bevat alles over het systeem: haar Laplace-getransformeerde is de overdrachtsfunctie, en de overdrachtsfunctie is $1/p(s)$.
+
+<Step title="De snelle manier: transformeer $w$">
+
+Met $\mathcal{L}(\sin\omega t) = \dfrac{\omega}{s^2 + \omega^2}$ en de exponentiële verschuivingsformule (exponential shift formula), waarbij de factor $e^{-t/2}$ $s$ vervangt door $s + \frac12$:
+
+<Formula label="Overdrachtsfunctie" tex="W(s) = \mathcal{L}(w) = \frac{3/2}{\left(s + \frac12\right)^2 + \frac94} = \frac{3/2}{s^2 + s + \frac52} = \frac{1}{\frac23\left(s^2 + s + \frac52\right)}" cite="solutions" at="Problem 29(b)(i), Method II, p. 1" />
+
+<Formula label="Karakteristieke veelterm" tex="p(s) = \frac{1}{W(s)} = \frac23\left(s^2 + s + \frac52\right) = \frac23\,s^2 + \frac23\,s + \frac53" cite="solutions" at="Problem 29(b)(i), Method II, p. 1" />
+
+Het systeem gedraagt zich dus als een massa $m = \frac23$ aan een demper (damper) $b = \frac23$ en een veer $k = \frac53$, met $b/m = 1$ en $k/m = \frac52$.
+
+</Step>
+
+<Step title="De andere manier: wortels en de tik">
+
+Voor $t > 0$ lost de respons de homogene vergelijking op. Een oplossing $e^{-t/2}\sin\frac{3t}{2}$ betekent de wortels $-\frac12 \pm \frac32 i$, dus
+
+<Formula label="Uit de wortels" tex="p(s) = m\left(s + \frac12 - \frac32 i\right)\left(s + \frac12 + \frac32 i\right) = m\left(s^2 + s + \frac52\right)" cite="solutions" at="Problem 29(b)(i), Method I, p. 1" />
+
+Een eenheidsstoot laat de snelheid van een systeem van de tweede orde springen van $0$ naar $\dfrac{1}{m}$ ([Opgavenset 6](/courses/18-03/18-03-problem-set-6) en de controle van Opgave 28(a) in Opgavenset 7). Voor $t > 0$ is
+
+<Formula label="De snelheid na de tik" tex="\dot w(t) = e^{-t/2}\left(\frac32\cos\frac{3t}{2} - \frac12\sin\frac{3t}{2}\right), \qquad \dot w(0^+) = \frac32 = \frac{1}{m}" cite="solutions" at="Problem 29(b)(i), Method I, p. 1" />
+
+dus $m = \frac23$, hetzelfde als hiervoor. (De afgedrukte regel van MIT voor $\dot w$ heeft een dubbel minteken in de sinusterm; de waarde bij $0^+$ hangt daar niet van af.)
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $s = 1$: $W(1) = \dfrac{3/2}{1 + 1 + 5/2} = \dfrac13$, en de definiërende integraal $\int_0^{\infty}e^{-t/2}\sin\frac{3t}{2}\,e^{-t}\,dt$, numeriek berekend, geeft ook $0.3333$. En $p(1) = \frac23\cdot\frac92 = 3$, de omgekeerde waarde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b (ii)" points={4}>
+
+Schets het pooldiagram van het systeem, dat wil zeggen het pooldiagram van zijn overdrachtsfunctie $W(s)$. De vakken vragen naar de twee coördinaten van de pool in de bovenste helft van het vlak.
+
+<Hint>
+
+De polen van $W(s) = \dfrac{1}{p(s)}$ zijn de wortels van $p(s)$. Die ben je al tegengekomen.
+
+</Hint>
+
+<Answer id="p29-b-ii-re" label="Reëel deel van de polen $=$" value="-0.5" tolerance="0.005" calc="p29-b-ii-re" />
+
+<Answer id="p29-b-ii-im" label="Imaginair deel van de bovenste pool $=$" value="1.5" tolerance="0.005" calc="p29-b-ii-im" />
+
+<Solution>
+
+**Het idee.** De polen van de overdrachtsfunctie zijn de karakteristieke wortels (characteristic roots) van het systeem.
+
+<Step title="De polen">
+
+<Formula label="Pooldiagram van het systeem" tex="s^2 + s + \frac52 = 0 \quad\Longrightarrow\quad s = \frac{-1 \pm \sqrt{1 - 10}}{2} = -\frac12 \pm \frac32 i" cite="solutions" at="Problem 29(b)(ii), p. 1" />
+
+Het diagram bestaat uit twee markeringen, bij $-\frac12 + \frac32 i$ en bij $-\frac12 - \frac32 i$: elkaars spiegelbeeld in de reële as, een halve eenheid links van de imaginaire as.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dit klopt met onderdeel (a): het reële deel $-\frac12$ is de vervalconstante (decay rate) van $e^{-t/2}$, en het imaginaire deel $\frac32$ is de cirkelfrequentie van $\sin\frac{3t}{2}$. Beide polen liggen links van de imaginaire as, dus het systeem is stabiel (stable).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b (iii)" points={4}>
+
+Het team wil het voorwerp met een vrachtwagen naar een museum brengen. De trillingen van de vrachtwagen zullen het systeem laten trillen, en het team wil de cirkelfrequentie vermijden waarbij de respons van het systeem de grootste amplitude heeft. Welke cirkelfrequentie $\omega_r$ moet de vrachtwagen vermijden? (Het blad van MIT nummert dit onderdeel een tweede keer als (ii); de uitwerkingen noemen het (iii).)
+
+Geef $\omega_r$ in drie decimalen.
+
+<Hint>
+
+MIT noemt dit een terugblikopgave: het is praktische resonantie, zoals in Opgave 16 van [Opgavenset 4](/courses/18-03/18-03-problem-set-4). Voor een sinusvormige invoer (sinusoidal input) met cirkelfrequentie $\omega$ is de versterking (gain) $|W(i\omega)|$.
+
+</Hint>
+
+<Hint>
+
+De versterking is het grootst waar het kwadraat van de grootte van haar noemer, $\left(\frac52 - \omega^2\right)^2 + \omega^2$, het kleinst is. Differentieer naar $\omega$, of naar $\omega^2$.
+
+</Hint>
+
+<Answer id="p29-b-iii" label="$\omega_r =$" value="1.414" tolerance="0.005" calc="p29-b-iii" />
+
+<Solution>
+
+**Het idee.** Voor de invoer $e^{i\omega t}$ is de stationaire respons (steady response) $W(i\omega)\,e^{i\omega t}$, dus $W(i\omega)$ is de complexe versterking (complex gain) en de grootte ervan is de versterking. Bepaal de $\omega$ die de versterking zo groot mogelijk maakt.
+
+<Step title="De versterking">
+
+<Formula label="Complexe versterking en versterking" tex="W(i\omega) = \frac{3/2}{\left(\frac52 - \omega^2\right) + i\omega}, \qquad |W(i\omega)| = \frac{3/2}{\sqrt{\left(\frac52 - \omega^2\right)^2 + \omega^2}}" cite="solutions" at="Problem 29(b)(iii), p. 1" />
+
+</Step>
+
+<Step title="Maak de noemer zo klein mogelijk">
+
+De versterking is het grootst waar $\left(\frac52 - \omega^2\right)^2 + \omega^2$ het kleinst is. De afgeleide daarvan naar $\omega$ is
+
+<Formula label="Afgeleide van de gekwadrateerde noemer" tex="2\left(\frac52 - \omega^2\right)(-2\omega) + 2\omega = 2\omega\left(2\omega^2 - 4\right)" cite="solutions" at="Problem 29(b)(iii), p. 1" />
+
+en die is nul bij $\omega = 0$ en bij $\omega = \pm\sqrt2$. Tussen $0$ en $\sqrt2$ is de afgeleide negatief en voorbij $\sqrt2$ positief, dus $\sqrt2$ is het minimum van de noemer en het maximum van de versterking:
+
+<Formula label="De frequentie die je moet vermijden" tex="\omega_r = \sqrt2 = 1.414" cite="solutions" at="Problem 29(b)(iii), p. 1" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De formule van [de les](/courses/18-03/resonance-and-beats), $\omega_r = \sqrt{\omega_0^2 - 2p^2}$ voor $\ddot x + 2p\,\dot x + \omega_0^2x$, geeft hetzelfde met $\omega_0^2 = \frac52$ en $p = \frac12$: $\sqrt{\frac52 - \frac12} = \sqrt2$. Merk op dat $\omega_r = 1.414$ niet de cirkelfrequentie $1.5$ van de stootrespons is, en ook niet de eigenfrequentie (natural circular frequency) $\sqrt{5/2} = 1.581$ van het systeem zonder demping: ze ligt onder beide. De versterking is daar $\dfrac{3/2}{\sqrt{\frac14 + 2}} = 1$, tegen $0.6$ bij $\omega = 0$.
+
+<Plot variable="w" domain={[0, 4]} range={[0, 1.2]} xLabel="ω" yLabel="versterking"
+  curves={[
+    { expr: "1.5/sqrt((2.5 - w^2)^2 + w^2)" }
+  ]}
+  points={[{ x: 1.4142, y: 1 }]}
+  caption="Onze eigen grafiek. De versterking $|W(i\omega)|$ van het systeem, berekend uit de formule. Ze begint bij 0,6, stijgt tot haar grootste waarde 1 bij $\omega = \sqrt{2}$ (de stip) en daalt daarna naar 0." />
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b (iv)" points={6}>
+
+MIT laat je nu de Mathlet Amplitude Response and Pole Diagram openen. Die laat een systeem $\ddot x + b\dot x + kx$ zien met schuifregelaars voor $b$ en $k$. (Het tweede blad verbetert hier het eerste: zet de schuifregelaars op de waarden van $b/m$ en $k/m$ uit onderdeel (i), dus $b = 1$ en $k = \frac52$.) De Mathlet tekent de amplituderesponskromme (amplitude response curve), de grafiek van de versterking tegen $\omega$, en een driedimensionale afbeelding van de grafiek van $|W(s)|$: een oppervlak boven het complexe vlak waarvan de hoogte boven het punt $s$ gelijk is aan $|W(s)|$.
+
+In het driedimensionale venster zie je: een gele, doosvormige figuur, die in het verticale vlak boven de imaginaire as staat; een groene, doosvormige figuur, die in het verticale vlak boven de reële as staat; een gele kromme die het blad van MIT de basis van de gele figuur noemt; rode pijlen; en gele ruitjes, die bewegen als je de invoerfrequentie $\omega$ verandert.
+
+Leg in woorden uit wat elk van deze vijf kenmerken voorstelt. Dat kan zonder de Mathlet: bedenk hoe het oppervlak eruitziet, waar de twee verticale vlakken het snijden, en waar je de versterking erop kunt aflezen. Beantwoord daarna de vakken. Het tweede vak is onze eigen toevoeging: de hoogte van het oppervlak $|W(s)|$ uit onderdeel (i) boven het punt $s = i\sqrt2$, in twee decimalen.
+
+<Hint>
+
+De versterking voor de invoerfrequentie $\omega$ is $|W(i\omega)|$. Waar in het complexe vlak liggen de getallen $i\omega$?
+
+</Hint>
+
+<Hint>
+
+Wat gebeurt er met de hoogte $|W(s)|$ als $s$ dicht bij een pool komt? Een pijl is een goede manier om een plek aan te geven waar een oppervlak naar oneindig loopt.
+
+</Hint>
+
+<Answer id="p29-b-iv-slice" label="De amplituderesponskromme is de doorsnede van het oppervlak $|W(s)|$ met het verticale vlak boven"
+  choices={["de reële as", "de imaginaire as", "de lijn door de twee polen", "de cirkel met straal ω om 0"]} answer={1} />
+
+<Answer id="p29-b-iv-height" label="Hoogte van het oppervlak boven $s = i\sqrt2$ $=$" value="1" tolerance="0.01" calc="p29-b-iv-height" />
+
+<Solution>
+
+**Het idee.** Het oppervlak $|W(s)|$ lijkt op een tent die boven elke pool van $W$ door een paal wordt omhooggehouden. De amplituderespons is wat je ziet als je dit oppervlak langs de imaginaire as doorsnijdt, omdat de versterking $|W(i\omega)|$ is.
+
+<Step title="De vijf kenmerken">
+
+Volgens de uitwerking van MIT:
+
+- **De gele doos** ligt in het verticale vlak boven de imaginaire as. Eén rand ervan is de doorsnede van het oppervlak met dat vlak: de grafiek van $|W(i\omega)|$ tegen $\omega$.
+- **De gele kromme** die het blad de basis van de gele doos noemt, is daarom de amplituderesponskromme, dezelfde kromme als in de platte grafiek van de versterking in de Mathlet.
+- **De groene doos** ligt in het verticale vlak boven de reële as. Haar bovenkant ligt op de grafiek van $|W(s)|$ voor reële $s$, en haar basis is de reële as.
+- **De rode pijlen** staan boven de polen van $W(s)$, waar het oppervlak onbegrensd stijgt.
+- **De gele ruitjes** zitten in de punten $\left(\pm i\omega, |W(i\omega)|\right)$: boven de gekozen invoercirkelfrequentie op de imaginaire as (en boven haar spiegelbeeld), op de hoogte van de versterking voor die frequentie.
+
+</Step>
+
+<Step title="Waarom de piek ligt waar hij ligt">
+
+Dit beeld verklaart praktische resonantie. De punten $i\omega$ op de imaginaire as komen het dichtst bij de pool $-\frac12 + \frac32 i$ in de buurt van $\omega = \frac32$, en daar is het oppervlak hoog. Het precieze maximum van de doorsnede ligt bij $\omega = \sqrt2$ en niet bij $\frac32$, omdat beide polen aan het oppervlak trekken: de hoogte is één gedeeld door het product van de afstanden tot de twee polen (maal een constante).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor het systeem van onderdeel (i) is de hoogte boven $s = i\sqrt2$ de grootste versterking uit onderdeel (iii): $|W(i\sqrt2)| = \dfrac{3/2}{\sqrt{\frac14 + 2}} = 1$. De Mathlet heeft geen schuifregelaar voor $m$: met $b = 1$ en $k = \frac52$ laat hij $\dfrac{1}{s^2 + s + \frac52}$ zien, en dat is onze $W$ maal $\frac23$. Zijn piek ligt bij dezelfde $\omega_r = \sqrt2$, met de hoogte $\frac23 = 0.667$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 32
+
+<Exercise id="p32" title="Begeleidende matrices en het fasevlak" points={36} mit="Part II, Problem 32">
+
+Deze opgave werkt met twee homogene lineaire vergelijkingen met constante coëfficiënten (constant coefficients):
+
+<Formula label="De twee vergelijkingen" tex="\ddot x + 4\dot x + 3x = 0 \qquad\text{en}\qquad \ddot x + \dot x + \frac52\,x = 0" cite="secondHalf" at="Part II, Problem 32(a), p. 1" />
+
+De tweede is de vergelijking van het systeem uit Opgave 29, gedeeld door zijn massa.
+
+<Part label="a" points={8}>
+
+Bepaal voor elke vergelijking twee lineair onafhankelijke (linearly independent) reële oplossingen $x_1(t)$ en $x_2(t)$. Gebruik exponentiële functies, of functies van de vorm $e^{rt}\cos(\omega t)$ en $e^{rt}\sin(\omega t)$. Schrijf de algemene reële oplossing (general real solution) op, benoem het soort demping (damping), en bereken $\dot x_1$ en $\dot x_2$.
+
+De vakken vragen naar: de oplossing van de eerste vergelijking van de vorm $e^{rt}$ die het langzaamst uitsterft; de oplossing van de tweede vergelijking van de vorm $e^{rt}\cos(\omega t)$; de afgeleide van die tweede functie; en de soorten demping.
+
+<Hint>
+
+Bepaal de wortels van de twee karakteristieke veeltermen $s^2 + 4s + 3$ en $s^2 + s + \frac52$. Kwadraat afsplitsen (completing the square) werkt voor beide.
+
+</Hint>
+
+<Hint>
+
+Twee verschillende reële wortels, één dubbele reële wortel, of een paar complexe wortels: [de les over gedempte trillingen](/courses/18-03/damped-oscillations) heeft voor elk geval een naam. Gebruik voor de afgeleiden van het tweede paar de productregel (product rule).
+
+</Hint>
+
+<Answer id="p32-a-slow" label="Eerste vergelijking, de langzaamste exponentiële functie: $x_1(t) =$" expr="exp(-t)"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-3*t)", hint: "Dat is een oplossing, maar de andere sterft langzamer uit." },
+    { expr: "exp(t)", hint: "Controleer de tekens van de wortels van s² + 4s + 3: jouw functie groeit, en een gedempt systeem doet dat niet." },
+    { expr: "exp(-4*t)", hint: "−4 is geen wortel van s² + 4s + 3: vul het in en je krijgt 3. Ontbind de veelterm in factoren." }
+  ]} />
+
+<Answer id="p32-a-x1b" label="Tweede vergelijking, de cosinusoplossing: $x_1(t) =$" expr="exp(-t/2)*cos(3*t/2)"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-t)*cos(3*t/2)", hint: "Het reële deel van de wortels van s² + s + 5/2 is de helft van de coëfficiënt van s, met een minteken." },
+    { expr: "exp(-t/2)*cos(3*t)", hint: "Het imaginaire deel van de wortels is √(5/2 − 1/4). Reken het opnieuw uit." },
+    { expr: "exp(-t/2)*cos(sqrt(5/2)*t)", hint: "√(5/2) is de frequentie zonder demping. Met demping is het imaginaire deel van de wortels kleiner: splits het kwadraat af." },
+    { expr: "exp(-t/2)*sin(3*t/2)", hint: "Dat is de sinusoplossing, die deze pagina x₂ noemt. Het vak vraagt naar de cosinusoplossing." }
+  ]} />
+
+<Answer id="p32-a-dx1b" label="De afgeleide ervan: $\dot x_1(t) =$" expr="exp(-t/2)*(-cos(3*t/2)/2 - 3*sin(3*t/2)/2)"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "-3*exp(-t/2)*sin(3*t/2)/2", hint: "De exponentiële factor heeft ook een afgeleide: gebruik de productregel." },
+    { expr: "exp(-t/2)*(-cos(3*t/2)/2 + 3*sin(3*t/2)/2)", hint: "De afgeleide van de cosinus is min een sinus: beide termen zijn negatief voor kleine positieve t." },
+    { expr: "exp(-t/2)*(-cos(3*t/2)/2 - sin(3*t/2))", hint: "De kettingregel (chain rule) levert de factor 3/2 op als je cos(3t/2) differentieert." }
+  ]} />
+
+<Answer id="p32-a-damping" label="De soorten demping zijn"
+  choices={["eerste vergelijking ondergedempt, tweede overgedempt", "eerste vergelijking overgedempt, tweede ondergedempt", "beide overgedempt", "eerste vergelijking kritisch gedempt, tweede ondergedempt"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De wortels van de karakteristieke veelterm geven de basisoplossingen (basic solutions), en hun soort (reëel of complex) bepaalt de naam van de demping.
+
+<Step title="De eerste vergelijking">
+
+<Formula label="Wortels van de eerste vergelijking" tex="s^2 + 4s + 3 = (s + 2)^2 - 1 = (s + 1)(s + 3), \qquad r_1 = -1,\quad r_2 = -3" cite="solutions" at="Problem 32(a), p. 1" />
+
+<Formula label="Eerste vergelijking: oplossingen" tex="x_1 = e^{-t},\quad x_2 = e^{-3t}; \qquad x = c_1e^{-t} + c_2e^{-3t}; \qquad \dot x_1 = -e^{-t},\quad \dot x_2 = -3e^{-3t}" cite="solutions" at="Problem 32(a), p. 1" />
+
+Twee verschillende reële wortels: de vergelijking is **overgedempt** (overdamped). (Welke oplossing $x_1$ heet, is een vrije keuze, en elk ander paar onafhankelijke oplossingen zou even goed werken, zoals MIT opmerkt.)
+
+</Step>
+
+<Step title="De tweede vergelijking">
+
+<Formula label="Wortels van de tweede vergelijking" tex="s^2 + s + \frac52 = \left(s + \frac12\right)^2 + \frac94, \qquad r = -\frac12 \pm \frac32 i" cite="solutions" at="Problem 32(a), p. 2" />
+
+<Formula label="Tweede vergelijking: oplossingen" tex="x_1 = e^{-t/2}\cos\frac{3t}{2},\quad x_2 = e^{-t/2}\sin\frac{3t}{2}; \qquad x = e^{-t/2}\left(c_1\cos\frac{3t}{2} + c_2\sin\frac{3t}{2}\right)" cite="solutions" at="Problem 32(a), p. 2" />
+
+Complexe wortels: de vergelijking is **ondergedempt** (underdamped). Met de productregel is
+
+<Formula label="Tweede vergelijking: afgeleiden" tex="\dot x_1 = e^{-t/2}\left(-\frac12\cos\frac{3t}{2} - \frac32\sin\frac{3t}{2}\right), \qquad \dot x_2 = e^{-t/2}\left(-\frac12\sin\frac{3t}{2} + \frac32\cos\frac{3t}{2}\right)" cite="solutions" at="Problem 32(a), p. 2" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vul $x_1 = e^{-t}$ in de eerste vergelijking in: $e^{-t}(1 - 4 + 3) = 0$. Test voor de tweede vergelijking de beginwaarden: $x_1(0) = 1$ en $\dot x_1(0) = -\frac12$, en de vergelijking eist dan $\ddot x_1(0) = -\dot x_1(0) - \frac52x_1(0) = \frac12 - \frac52 = -2$. Nog een keer $\dot x_1$ differentiëren geeft $\ddot x_1(0) = \frac14 - \frac94 = -2$, hetzelfde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Een vergelijking van de tweede orde wordt een stelsel van eerste orde als de snelheid een eigen naam krijgt. Stel $y = \dot x$ en zet $x$ en $y$ samen in een kolomvector (column vector) $\vec u$ (MIT schrijft een vette $\mathbf{u}$). Dan is
+
+<Formula label="Het stelsel van een vergelijking van de tweede orde" tex="\vec u = \begin{pmatrix} x \\ y \end{pmatrix}, \qquad \frac{d\vec u}{dt} = A\,\vec u" cite="secondHalf" at="Part II, Problem 32(c), p. 2" />
+
+voor een matrix $A$ van constanten, die de **begeleidende matrix** (companion matrix) van de vergelijking heet. Schrijf de begeleidende matrix van elk van de twee vergelijkingen op.
+
+<Hint>
+
+Het stelsel heeft $\dot x$ en $\dot y$ nodig, uitgedrukt in $x$ en $y$. De eerste is de definitie van $y$. Voor de tweede geldt $\dot y = \ddot x$: los de differentiaalvergelijking op naar $\ddot x$.
+
+</Hint>
+
+<Answer id="p32-b-first" label="De begeleidende matrix van $\ddot x + 4\dot x + 3x = 0$, rij voor rij geschreven, is"
+  choices={["[0 1; 3 4]", "[0 1; −4 −3]", "[0 1; −3 −4]", "[1 0; −3 −4]"]} answer={2} />
+
+<Answer id="p32-b-second" label="Tweede vergelijking: het element linksonder van de begeleidende matrix $=$" value="-2.5" tolerance="0.005" calc="p32-b-second" />
+
+<Solution>
+
+**Het idee.** De bovenste rij van de matrix zegt $\dot x = y$. De onderste rij is de differentiaalvergelijking, opgelost naar $\ddot x = \dot y$.
+
+<Step title="De eerste vergelijking">
+
+$\dot x = y$, en $\dot y = \ddot x = -3x - 4\dot x = -3x - 4y$:
+
+<Formula label="Begeleidende matrix van de eerste vergelijking" tex="\frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -3 & -4 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}" cite="solutions" at="Problem 32(b), p. 2" />
+
+</Step>
+
+<Step title="De tweede vergelijking">
+
+$\dot x = y$, en $\dot y = -\frac52x - y$:
+
+<Formula label="Begeleidende matrix van de tweede vergelijking" tex="A = \begin{pmatrix} 0 & 1 \\ -\frac52 & -1 \end{pmatrix}" cite="solutions" at="Problem 32(b), p. 2" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+In het algemeen heeft $\ddot x + b\dot x + kx = 0$ de begeleidende matrix met de rijen $(0, 1)$ en $(-k, -b)$: de coëfficiënten staan in de onderste rij in omgekeerde volgorde en met het tegengestelde teken. De karakteristieke vergelijking (characteristic equation) ervan is, volgens de formule van [de les](/courses/18-03/eigenvalues-linear-systems), $\lambda^2 - (\mathrm{tr}\,A)\lambda + \det A = \lambda^2 + b\lambda + k = 0$: de karakteristieke veelterm van de vergelijking komt terug. Opgave 33(a) gebruikt dit.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Een oplossing $\vec u(t)$ van het stelsel is een punt $(x(t), y(t))$ dat in het vlak beweegt terwijl de tijd loopt: hier $(x(t), \dot x(t))$ voor een oplossing $x(t)$ van de vergelijking van de tweede orde. De kromme waarlangs het loopt, is zijn **baan** (trajectory), en het $(x, y)$-vlak waarin een aantal banen is getekend, is het **fasevlak** (phase plane) van het stelsel. MIT laat je het bekijken in de Mathlet Linear Phase Portraits: Matrix Entry, ingesteld op de begeleidende matrix van de eerste vergelijking.
+
+Teken het fasevlak van de eerste vergelijking, $\ddot x + 4\dot x + 3x = 0$, uit je oplossingen (of neem het over uit een programma dat grafieken tekent). Zet op elke baan een pijl die de richting van de tijd aangeeft. Welke banen horen bij de basisoplossingen $x_1 = e^{-t}$ en $x_2 = e^{-3t}$ uit onderdeel (a)?
+
+De vakken vragen naar de verhouding $y/x$ langs de baan van elk van de twee.
+
+<Hint>
+
+Voor $x = e^{-t}$ is het bewegende punt $(e^{-t}, -e^{-t})$. Op welke kromme liggen deze punten, en welke kant beweegt het punt op als $t$ groeit?
+
+</Hint>
+
+<Answer id="p32-c-slope1" label="Langs de baan van $x_1 = e^{-t}$: $y/x =$" value="-1" tolerance="0.01" calc="p32-c-slope1" />
+
+<Answer id="p32-c-slope2" label="Langs de baan van $x_2 = e^{-3t}$: $y/x =$" value="-3" tolerance="0.01" calc="p32-c-slope2" />
+
+<Solution>
+
+**Het idee.** Voor een zuivere exponentiële functie $x = e^{rt}$ is de snelheid $y = r\,e^{rt} = r\,x$, dus het punt blijft op de rechte lijn $y = rx$ door de oorsprong.
+
+<Step title="De twee rechte banen">
+
+<Formula label="De basisoplossingen in het fasevlak" tex="x_1 = e^{-t}:\ \ \vec u = e^{-t}\begin{pmatrix} 1 \\ -1 \end{pmatrix}; \qquad x_2 = e^{-3t}:\ \ \vec u = e^{-3t}\begin{pmatrix} 1 \\ -3 \end{pmatrix}" cite="solutions" at="Problem 32(c), p. 2" />
+
+De baan van $x_1$ is de halfrechte (ray) vanuit de oorsprong door $(1, -1)$, zonder de oorsprong zelf, en de baan van $x_2$ is de halfrechte door $(1, -3)$. Op beide beweegt het punt naar de oorsprong toe als $t$ groeit, en bereikt het die nooit. De tegenovergestelde halfrechten, door $(-1, 1)$ en $(-1, 3)$, horen bij $-x_1$ en $-x_2$.
+
+</Step>
+
+<Step title="De rest van het beeld">
+
+Elke andere oplossing is $c_1e^{-t} + c_2e^{-3t}$ met beide constanten verschillend van nul. Alle banen lopen de oorsprong in. Voor grote $t$ is de term met $e^{-3t}$ veruit de kleinste, dus elke baan komt binnen langs de lijn $y = -x$. Ver terug in de tijd is de term met $e^{-3t}$ de grootste, dus ver van de oorsprong lopen de banen bijna evenwijdig aan de lijn $y = -3x$. In de bovenste helft van het vlak is $y = \dot x > 0$, dus elke pijl wijst daar naar rechts; in de onderste helft wijst elke pijl naar links.
+
+<Plot variable="x" domain={[-2, 2]} range={[-3, 3]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "(3*exp(-s) - exp(-3*s))/2", y: "(-3*exp(-s) + 3*exp(-3*s))/2", range: [-0.42, 7] },
+    { x: "-(3*exp(-s) - exp(-3*s))/2", y: "-(-3*exp(-s) + 3*exp(-3*s))/2", range: [-0.42, 7] },
+    { x: "exp(-s) + exp(-3*s)", y: "-exp(-s) - 3*exp(-3*s)", range: [0.1, 7] },
+    { x: "-exp(-s) - exp(-3*s)", y: "exp(-s) + 3*exp(-3*s)", range: [0.1, 7] },
+    { expr: "-x", dash: true },
+    { expr: "-3*x", dash: true }
+  ]}
+  caption="Onze eigen grafiek. Het fasevlak van de eerste vergelijking, berekend uit de oplossingen. Gestreept: de lijnen $y = -x$ en $y = -3x$, die de banen van $\pm e^{-t}$ en $\pm e^{-3t}$ dragen. Doorgetrokken: vier andere banen. Twee daarvan snijden de $x$-as, bij $x = 1$ en bij $x = -1$, en hebben de vorm van een haak; daarover gaat onderdeel (d). Elke baan loopt de oorsprong in, aan het eind langs de lijn $y = -x$." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een getal: bij $t = 0.7$ heeft de oplossing $x_1$ de waarden $x = e^{-0.7} = 0.4966$ en $y = -0.4966$, dus $y/x = -1$. De twee lijnen komen in Opgave 33(a) terug als de eigenlijnen van de begeleidende matrix.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Sommige banen in het fasevlak van de eerste vergelijking hebben de vorm van een haak. De afbeelding van de Mathlet heeft geen schaal: neem aan dat de grootste waarde van $x$ die ze laat zien, $2$ is. Eén haak snijdt de $x$-as bij $x = 1$. Bepaal de oplossing $x(t)$ die deze baan heeft, als ze die as snijdt bij $t = 0$. Schets de grafiek van deze $x(t)$.
+
+Het tweede vak vraagt naar het tijdstip waarop deze oplossing door $x = 0$ gaat, in drie decimalen.
+
+<Hint>
+
+Op de $x$-as is $y = 0$. Het snijpunt geeft je dus twee beginwaarden: $x(0)$ en $\dot x(0)$.
+
+</Hint>
+
+<Hint>
+
+Vul de algemene oplossing $c_1e^{-t} + c_2e^{-3t}$ in de twee voorwaarden in en los op naar $c_1$ en $c_2$.
+
+</Hint>
+
+<Answer id="p32-d" label="$x(t) =$" expr="(3*exp(-t) - exp(-3*t))/2"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "(3*exp(-3*t) - exp(-t))/2", hint: "Je x(0) is 1, maar je snelheid bij t = 0 is −4. Op de x-as is de snelheid y gelijk aan 0." },
+    { expr: "(exp(-t) + exp(-3*t))/2", hint: "Je x(0) is 1, maar je snelheid bij t = 0 is −2. Op de x-as is de snelheid y gelijk aan 0." },
+    { expr: "3*exp(-t) - exp(-3*t)", hint: "Je snelheid bij t = 0 is 0, zoals het hoort, maar je x(0) is 2. Het snijpunt ligt bij x = 1." },
+    { expr: "exp(-t)", hint: "Dat is de oplossing x₁ op een rechte baan. Ze heeft x(0) = 1, maar haar snelheid is daar −1, dus ze ligt niet op de x-as." }
+  ]} />
+
+<Answer id="p32-d-zero" label="Deze oplossing heeft $x = 0$ bij $t =$" value="-0.549" tolerance="0.003" calc="p32-d-zero" />
+
+<Solution>
+
+**Het idee.** Een punt van het fasevlak is een paar beginwaarden. Het punt $(1, 0)$ bij $t = 0$ betekent $x(0) = 1$ en $\dot x(0) = 0$.
+
+<Step title="De constanten">
+
+Met $x = c_1e^{-t} + c_2e^{-3t}$ zijn de voorwaarden $c_1 + c_2 = 1$ en $-c_1 - 3c_2 = 0$. Optellen geeft $-2c_2 = 1$, dus $c_2 = -\frac12$ en $c_1 = \frac32$:
+
+<Formula label="De haak door $(1, 0)$" tex="x(t) = \frac12\left(3e^{-t} - e^{-3t}\right), \qquad \vec u(t) = \begin{pmatrix} x(t) \\ \dot x(t) \end{pmatrix} = \frac12\begin{pmatrix} 3e^{-t} - e^{-3t} \\ -3e^{-t} + 3e^{-3t} \end{pmatrix}" cite="solutions" at="Problem 32(d), p. 2" />
+
+</Step>
+
+<Step title="De grafiek van $x(t)$">
+
+Voor zeer negatieve $t$ wint de term $-\frac12e^{-3t}$: $x$ is zeer negatief, en neemt toe. Ze gaat door $0$ waar $3e^{-t} = e^{-3t}$, dat wil zeggen $e^{2t} = \frac13$:
+
+<Formula label="Het nulpunt" tex="t = -\frac{\ln 3}{2} = -0.549" cite="solutions" at="Problem 32(d), p. 2" />
+
+Ze bereikt haar grootste waarde $x(0) = 1$ bij $t = 0$, waar $\dot x = 0$. Daarna daalt ze, gaat door een buigpunt (point of inflection) en komt omlaag naar de $t$-as zonder die te raken. (Het buigpunt ligt bij $t = +\frac{\ln 3}{2} = 0.549$, waar $x = 0.770$ en de snelheid haar meest negatieve waarde $-\frac{1}{\sqrt3} = -0.577$ heeft: dit is onze eigen toevoeging, en het is het laagste punt van de haak in het fasevlak.)
+
+<Plot variable="t" domain={[-1, 4]} range={[-3, 1.5]} xLabel="t" yLabel="x"
+  curves={[
+    { expr: "(3*exp(-t) - exp(-3*t))/2" }
+  ]}
+  points={[{ x: 0, y: 1 }]}
+  caption="Onze eigen grafiek. De oplossing $x(t) = (3e^{-t} - e^{-3t})/2$, berekend uit de formule. Ze stijgt door 0 bij $t = -0.549$, heeft haar grootste waarde 1 bij $t = 0$ (de stip) en sterft daarna uit." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+In het fasevlak is dit de haak uit de grafiek van onderdeel (c). Ze komt van ver weg linksboven (waar $x$ zeer negatief is en de snelheid $y$ zeer groot), gaat naar rechts door de $y$-as, keert om bij $(1, 0)$, waar ze de $x$-as recht naar beneden snijdt, en loopt de oorsprong in vanaf rechtsonder, langs $y = -x$. Als de grootste getoonde $x$ gelijk is aan $2$, ligt het snijpunt bij $x = 1$ halverwege tussen de oorsprong en de rand van de afbeelding.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={4}>
+
+Schrijf alle oplossingen op die dezelfde baan hebben als de oplossing van onderdeel (d). (De hint van MIT: neem aan dat de oplossing $x(a) = 1$ heeft.)
+
+Het vak vraagt naar het eerste element $x(t)$ van de oplossing die de $x$-as snijdt op het tijdstip $t = a$.
+
+<Hint>
+
+Het stelsel verandert niet met de tijd: het is autonoom (autonomous). Als het bewegende punt $(1, 0)$ passeert op het tijdstip $a$ en niet op het tijdstip $0$, wat gebeurt er dan vanaf dat moment?
+
+</Hint>
+
+<Answer id="p32-e" label="$x(t) =$" expr="(3*exp(-(t - a)) - exp(-3*(t - a)))/2"
+  vars={{ a: [0.3, 1.5], t: [0.2, 3] }}
+  names={{ a: "a", t: "t" }}
+  mistakes={[
+    { expr: "(3*exp(-(t + a)) - exp(-3*(t + a)))/2", hint: "Jouw oplossing is bij x = 1 als t = −a. Om daar bij t = a aan te komen, moet je de klok a terugzetten, niet vooruit." },
+    { expr: "a*(3*exp(-t) - exp(-3*t))/2", hint: "Vermenigvuldigen met een constante verandert de baan: de jouwe snijdt de x-as bij x = a, niet bij x = 1. Verschuif de tijd." },
+    { expr: "(3*exp(-t) - exp(-3*t))/2", hint: "Dat is de oplossing van onderdeel (d) zelf, die bij t = 0 in (1, 0) is. Het vak vraagt naar de oplossing die daar bij t = a is." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De vergelijking heeft constante coëfficiënten, dus een in de tijd verschoven oplossing is weer een oplossing, en die loopt langs dezelfde kromme op andere tijdstippen. De oplossingen met de baan van onderdeel (d) zijn de tijdverschuivingen ervan.
+
+<Step title="Verschuif de tijd">
+
+Als $\vec u(t)$ de oplossing van onderdeel (d) is, dan is $\vec u(t - a)$ een oplossing die in $(1, 0)$ is als $t = a$:
+
+<Formula label="Alle oplossingen op de haak" tex="\vec u(t) = \frac12\begin{pmatrix} 3e^{-(t - a)} - e^{-3(t - a)} \\ -3e^{-(t - a)} + 3e^{-3(t - a)} \end{pmatrix}" cite="solutions" at="Problem 32(e), p. 2" />
+
+voor elk reëel getal $a$. Er zijn geen andere op deze baan: een oplossing op de haak passeert het punt $(1, 0)$ op een tijdstip $a$, en de beginwaarden $x(a) = 1$, $\dot x(a) = 0$ leggen haar vast.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Uitgeschreven is $x(t) = \frac32e^{a}\,e^{-t} - \frac12e^{3a}\,e^{-3t}$: weer van de vorm $c_1e^{-t} + c_2e^{-3t}$, dus ze lost de vergelijking op. Bij $t = a$ geeft ze $x = \frac12(3 - 1) = 1$ en $\dot x = \frac12(-3 + 3) = 0$. Een getal: voor $a = 1$ gaat de oplossing door $x = 0$ bij $t = 1 - 0.549 = 0.451$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={8}>
+
+Neem nu de tweede vergelijking, $\ddot x + \dot x + \frac52x = 0$, en haar begeleidende matrix. Schets haar fasevlak, met pijlen voor de richting van de tijd. Bepaal met dezelfde schaal als eerder de oplossing die bij $t = 0$ door het punt $(0, 1)$ gaat. Op welke andere tijdstippen snijdt deze oplossing de $y$-as? Schets ruwweg de grafieken van $x(t)$ en van $y(t)$.
+
+De vakken vragen naar $x(t)$, naar $y(t)$, naar het eerste tijdstip na $t = 0$ waarop de oplossing de $y$-as snijdt (in drie decimalen), en naar de manier waarop de banen draaien.
+
+<Hint>
+
+Het punt $(0, 1)$ betekent $x(0) = 0$ en $\dot x(0) = 1$. Gebruik de algemene oplossing uit onderdeel (a).
+
+</Hint>
+
+<Hint>
+
+De baan ligt op de $y$-as als $x(t) = 0$. Kijk voor de draairichting naar de snelheidsvector (velocity vector) $(\dot x, \dot y)$ in één punt, bijvoorbeeld in $(0, 1)$: de begeleidende matrix geeft hem meteen.
+
+</Hint>
+
+<Answer id="p32-f-x" label="$x(t) =$" expr="(2/3)*exp(-t/2)*sin(3*t/2)"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-t/2)*sin(3*t/2)", hint: "Je snelheid bij t = 0 is 3/2, maar het punt (0, 1) zegt dat ze 1 is." },
+    { expr: "(3/2)*exp(-t/2)*sin(3*t/2)", hint: "Je snelheid bij t = 0 is 9/4, maar het punt (0, 1) zegt dat ze 1 is. Keer je constante om." },
+    { expr: "exp(-t/2)*cos(3*t/2)", hint: "Jouw oplossing begint bij x = 1, en dat is het punt (1, −1/2) van het fasevlak. Het punt (0, 1) heeft x(0) = 0." }
+  ]} />
+
+<Answer id="p32-f-y" label="$y(t) =$" expr="exp(-t/2)*(cos(3*t/2) - sin(3*t/2)/3)"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-t/2)*cos(3*t/2)", hint: "y is de afgeleide van x, en de exponentiële factor heeft ook een afgeleide: gebruik de productregel." },
+    { expr: "exp(-t/2)*(cos(3*t/2) + sin(3*t/2)/3)", hint: "De afgeleide van e^(−t/2) is negatief, dus de sinusterm krijgt een minteken." },
+    { expr: "exp(-t/2)*(cos(3*t/2) - sin(3*t/2)/2)", hint: "De sinusterm is −1/2 maal x(t), en x(t) heeft de factor 2/3 ervoor." }
+  ]} />
+
+<Answer id="p32-f-time" label="Eerstvolgende doorgang door de $y$-as: $t =$ (3 decimalen)" value="2.094" tolerance="0.003" calc="p32-f-time" />
+
+<Answer id="p32-f-turn" label="Terwijl de tijd loopt, zullen de banen"
+  choices={["de oorsprong in spiralen, met de klok mee draaiend", "de oorsprong in spiralen, tegen de klok in draaiend", "van de oorsprong weg spiralen, met de klok mee draaiend", "op gesloten krommen om de oorsprong heen lopen"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Net als in onderdeel (d) geeft het punt twee beginwaarden. Omdat de wortels complex zijn, trilt de oplossing terwijl ze afneemt, en de baan windt zich om de oorsprong.
+
+<Step title="De oplossing door $(0, 1)$">
+
+Met $x = e^{-t/2}\left(c_1\cos\frac{3t}{2} + c_2\sin\frac{3t}{2}\right)$ hebben we $x(0) = c_1$ en $\dot x(0) = -\frac12c_1 + \frac32c_2$. Dus $c_1 = 0$ en $c_2 = \frac23$:
+
+<Formula label="De oplossing door $(0, 1)$" tex="x(t) = \frac23\,e^{-t/2}\sin\frac{3t}{2}, \qquad y(t) = \dot x(t) = e^{-t/2}\left(\cos\frac{3t}{2} - \frac13\sin\frac{3t}{2}\right)" cite="solutions" at="Problem 32(f), p. 2" />
+
+</Step>
+
+<Step title="Door de $y$-as gaan">
+
+Het punt ligt op de $y$-as als $x(t) = 0$, dat wil zeggen $\sin\frac{3t}{2} = 0$:
+
+<Formula label="Tijdstippen op de $y$-as" tex="t = \frac{2\pi}{3}\,n \quad (n \text{ willekeurig geheel getal}), \qquad \text{eerstvolgende doorgang: } t = \frac{2\pi}{3} = 2.094" cite="solutions" at="Problem 32(f), pp. 2–3" />
+
+Bij $t = \frac{2\pi}{3}$ is het punt bij $y = e^{-\pi/3}\cos\pi = -0.351$, op de negatieve $y$-as (dit getal is van onszelf). Na twee zulke stappen, bij $t = \frac{4\pi}{3} = 4.189$, is het terug op de positieve $y$-as, een factor $e^{-2\pi/3} = 0.123$ dichter bij de oorsprong.
+
+</Step>
+
+<Step title="Het fasevlak">
+
+Elke baan is een spiraal die zich de oorsprong in windt. Neem voor de richting het punt $(0, 1)$: daar is $\dot x = y = 1$ en $\dot y = -\frac52x - y = -1$, dus het punt beweegt naar rechts en omlaag. Bovenaan de afbeelding is de beweging naar rechts: de spiralen draaien **met de klok mee** (clockwise). Voor een begeleidende matrix is dat altijd zo, omdat $\dot x = y$ positief is in de bovenste helft van het vlak.
+
+<Plot variable="x" domain={[-1.2, 1.2]} range={[-1.4, 1.4]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "(2/3)*exp(-s/2)*sin(3*s/2)", y: "exp(-s/2)*(cos(3*s/2) - sin(3*s/2)/3)", range: [-0.55, 12] }
+  ]}
+  points={[{ x: 0, y: 1 }]}
+  caption="Onze eigen grafiek. De baan van de tweede vergelijking door het punt $(0, 1)$ (de stip), berekend uit de oplossing, vanaf iets vóór $t = 0$. Ze draait met de klok mee en windt zich de oorsprong in, en snijdt de $y$-as bij −0,351 en daarna bij 0,123." />
+
+</Step>
+
+<Step title="De grafieken van $x(t)$ en $y(t)$">
+
+Beide zijn gedempte sinusoïden met dezelfde afname $e^{-t/2}$ en dezelfde cirkelfrequentie $\frac32$. De grafiek van $x$ begint bij $0$ met helling $1$; de grafiek van $y$ begint bij $1$ met helling $\dot y(0) = -1$. Overal waar $y = 0$, heeft de grafiek van $x$ een maximum of een minimum.
+
+<Plot variable="t" domain={[0, 8]} range={[-0.6, 1.1]} xLabel="t"
+  curves={[
+    { expr: "(2/3)*exp(-t/2)*sin(3*t/2)", label: "x" },
+    { expr: "exp(-t/2)*(cos(3*t/2) - sin(3*t/2)/3)", label: "y", dash: true }
+  ]}
+  caption="Onze eigen grafiek. $x(t)$ (doorgetrokken) en $y(t)$, de afgeleide van $x$ (gestreept), berekend uit de formules. $x$ is nul bij $t = 2.094$ en bij $t = 4.189$, de tijdstippen waarop de baan de $y$-as snijdt." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$x(0) = 0$ en $y(0) = \cos 0 = 1$. De vergelijking klopt bij $t = 0$: $\ddot x(0) = \dot y(0) = -1$, en ook $-\dot x(0) - \frac52x(0) = -1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="g" points={4}>
+
+In deze voorbeelden met een begeleidende matrix lijkt een baan de $x$-as altijd loodrecht te snijden als ze hem snijdt: haar raakvector (tangent vector) is daar verticaal. Leg uit waarom.
+
+<Hint>
+
+De raakvector van een baan is de snelheidsvector $\left(\dot x, \dot y\right)$. Wat is zijn eerste element in een punt van de $x$-as?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Voor een begeleidende matrix is het horizontale deel van de snelheid gelijk aan $y$ zelf, en op de $x$-as is $y$ nul.
+
+<Step title="De snelheidsvector op de $x$-as">
+
+De snelheid van $\vec u = \left(x, \dot x\right)$ is $\left(\dot x, \ddot x\right)$. In een punt van de $x$-as is $\dot x = 0$, dus de snelheid is $\left(0, \ddot x\right)$: ze heeft geen horizontaal deel. In termen van de matrix, voor een punt $(x, 0)$:
+
+<Formula label="Snelheid in een punt van de $x$-as" tex="\frac{d\vec u}{dt} = \begin{pmatrix} 0 & 1 \\ c & d \end{pmatrix}\begin{pmatrix} x \\ 0 \end{pmatrix} = x\begin{pmatrix} 0 \\ c \end{pmatrix}" cite="solutions" at="Problem 32(g), p. 3" />
+
+en die is verticaal. Hier zijn $c$ en $d$ de elementen van de onderste rij van de begeleidende matrix (in deze opgave $c = -3$ of $c = -\frac52$).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De snelheid is alleen nul als $cx = 0$. In beide voorbeelden is $c \ne 0$, dus buiten de oorsprong is de snelheid op de $x$-as een verticale vector die niet nul is, en de baan snijdt echt loodrecht. Voor de haak uit onderdeel (d): in $(1, 0)$ is de snelheid $(0, -3)$, recht naar beneden, zoals in de grafiek van onderdeel (c). Zonder matrices gezegd: de baan snijdt de $x$-as precies als $x(t)$ een maximum of een minimum heeft, en op dat moment verandert $x$ niet, terwijl $y$ wel verandert.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 33
+
+<Exercise id="p33" title="Eigenwaarden, eigenvectoren en eigenlijnen" points={20} mit="Part II, Problem 33">
+
+Voor een matrix $A$ geeft een eigenvector $\vec\alpha$ met eigenwaarde $\lambda$ de oplossing $\vec\alpha\,e^{\lambda t}$ van het stelsel met matrix $A$ ([de les](/courses/18-03/eigenvalues-linear-systems)). De lijn door de oorsprong in de richting van een eigenvector heet een **eigenlijn** (eigenline).
+
+<Part label="a" points={8}>
+
+Bepaal de eigenwaarden en de eigenvectoren van de begeleidende matrix van $\ddot x + 4\dot x + 3x = 0$. Teken de eigenlijnen in het $(x, y)$-vlak. Schrijf voor elk van de twee eigenlijnen een oplossing op die erlangs beweegt. Vergelijk met je werk in Opgave 32, vooral met onderdeel (c).
+
+De vakken vragen naar de twee eigenwaarden en, voor elk ervan, naar het tweede element van de eigenvector waarvan het eerste element $1$ is.
+
+<Hint>
+
+De karakteristieke vergelijking van een $2 \times 2$-matrix is $\lambda^2 - (\mathrm{tr}\,A)\lambda + \det A = 0$. Los voor elke wortel $(A - \lambda I)\vec\alpha = 0$ op: de twee vergelijkingen daarvan moeten hetzelfde zeggen.
+
+</Hint>
+
+<Answer id="p33-a-l1" label="De grootste eigenwaarde $=$" value="-1" tolerance="0.01" calc="p33-a-l1" />
+
+<Answer id="p33-a-v1" label="Haar eigenvector $(1, \ldots)$: tweede element $=$" value="-1" tolerance="0.01" calc="p33-a-v1" />
+
+<Answer id="p33-a-l2" label="De kleinste eigenwaarde $=$" value="-3" tolerance="0.01" calc="p33-a-l2" />
+
+<Answer id="p33-a-v2" label="Haar eigenvector $(1, \ldots)$: tweede element $=$" value="-3" tolerance="0.01" calc="p33-a-v2" />
+
+<Solution>
+
+**Het idee.** De eigenwaarden van een begeleidende matrix zijn de karakteristieke wortels van haar vergelijking, en de oplossingen langs de eigenlijnen zijn de zuiver exponentiële oplossingen die je in het fasevlak zag.
+
+<Step title="Eigenwaarden">
+
+<Formula label="Karakteristieke veelterm van de begeleidende matrix" tex="\det\begin{pmatrix} -\lambda & 1 \\ -3 & -4 - \lambda \end{pmatrix} = -\lambda(-4 - \lambda) + 3 = \lambda^2 + 4\lambda + 3 = (\lambda + 1)(\lambda + 3)" cite="solutions" at="Problem 33(a), p. 3" />
+
+Dit is opnieuw de karakteristieke veelterm van $D^2 + 4D + 3I$, zoals MIT opmerkt. Dus $\lambda_1 = -1$ en $\lambda_2 = -3$.
+
+</Step>
+
+<Step title="Eigenvectoren">
+
+Voor $\lambda = -1$ heeft de vergelijking $(A + I)\vec\alpha = 0$ de matrix met de rijen $(1, 1)$ en $(-3, -3)$. Beide rijen zeggen $a_1 + a_2 = 0$. Voor $\lambda = -3$ heeft de matrix $A + 3I$ de rijen $(3, 1)$ en $(-3, -1)$, en beide zeggen $3a_1 + a_2 = 0$:
+
+<Formula label="Eigenvectoren van de begeleidende matrix" tex="\lambda_1 = -1:\ \ \vec\alpha_1 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}; \qquad \lambda_2 = -3:\ \ \vec\alpha_2 = \begin{pmatrix} 1 \\ -3 \end{pmatrix}" cite="solutions" at="Problem 33(a), p. 3" />
+
+of elk veelvoud hiervan dat niet nul is. (De uitwerking van MIT zegt hier twee keer "eigenwaarde" waar ze eigenvector bedoelt.)
+
+</Step>
+
+<Step title="Eigenlijnen en hun oplossingen">
+
+De eigenlijnen zijn $y = -x$ en $y = -3x$: de twee gestreepte lijnen in de grafiek van Opgave 32(c). De oplossingen erlangs zijn
+
+<Formula label="Oplossingen langs de eigenlijnen" tex="\vec u = c\,e^{-t}\begin{pmatrix} 1 \\ -1 \end{pmatrix} \qquad\text{en}\qquad \vec u = c\,e^{-3t}\begin{pmatrix} 1 \\ -3 \end{pmatrix}" cite="solutions" at="Problem 33(a), p. 3" />
+
+voor elke constante $c$. Voor $c = 1$ zijn het de banen van $x_1 = e^{-t}$ en $x_2 = e^{-3t}$ die in Opgave 32(c) gevonden zijn (de uitwerking van MIT zegt "3(c)", een vergissing voor 32(c)): het eerste element is de oplossing van de vergelijking van de tweede orde, en het tweede element is de afgeleide ervan. Voor $c > 0$ beweegt het punt langs de ene helft van de lijn, voor $c < 0$ langs de andere helft, en voor $c = 0$ blijft het in de oorsprong.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vermenigvuldig uit: $A\vec\alpha_1$ heeft de elementen $0\cdot 1 + 1\cdot(-1) = -1$ en $-3\cdot 1 - 4\cdot(-1) = 1$, en dat is $-1$ maal $(1, -1)$. En $A\vec\alpha_2$ heeft de elementen $-3$ en $-3 + 12 = 9$, en dat is $-3$ maal $(1, -3)$. Een eigenvector van een begeleidende matrix heeft altijd de vorm $(1, \lambda)$: het tweede element is de snelheid van $e^{\lambda t}$ op het moment dat de plaats $1$ is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Bepaal de eigenwaarden en de eigenvectoren van de matrix
+
+<Formula label="De matrix van de onderdelen (b) en (c)" tex="A = \begin{pmatrix} 2 & -4 \\ 1 & -3 \end{pmatrix}" cite="secondHalf" at="Part II, Problem 33(b), p. 2" />
+
+Schets de eigenlijnen, en schrijf voor elke eigenlijn alle oplossingen op waarvan de banen op die lijn liggen.
+
+De vakken vragen naar de twee eigenwaarden, naar één element van elke eigenvector, en naar de richting van de beweging.
+
+<Hint>
+
+Het spoor (trace) is $2 - 3$ en de determinant is $2\cdot(-3) - (-4)\cdot 1$.
+
+</Hint>
+
+<Hint>
+
+Schrijf voor elke eigenwaarde de eerste rij van $(A - \lambda I)\vec\alpha = 0$ uit en kies een eenvoudige oplossing. Controleer haar daarna in de tweede rij. Een oplossing op een eigenlijn is een constante maal $\vec\alpha\,e^{\lambda t}$.
+
+</Hint>
+
+<Answer id="p33-b-lneg" label="De negatieve eigenwaarde $=$" value="-2" tolerance="0.01" calc="p33-b-lneg" />
+
+<Answer id="p33-b-vneg" label="Haar eigenvector $(1, \ldots)$: tweede element $=$" value="1" tolerance="0.01" calc="p33-b-vneg" />
+
+<Answer id="p33-b-lpos" label="De positieve eigenwaarde $=$" value="1" tolerance="0.01" calc="p33-b-lpos" />
+
+<Answer id="p33-b-vpos" label="Haar eigenvector $(\ldots, 1)$: eerste element $=$" value="4" tolerance="0.02" calc="p33-b-vpos" />
+
+<Answer id="p33-b-direction" label="Op de eigenlijn van de positieve eigenwaarde zal een oplossing (behalve de oplossing die in de oorsprong blijft)"
+  choices={["naar de oorsprong toe bewegen en die na een eindige tijd bereiken", "naar de oorsprong toe bewegen zonder die ooit te bereiken", "van de oorsprong weg bewegen, steeds sneller", "heen en weer bewegen langs de lijn"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Dezelfde stappen als in onderdeel (a). Deze keer hebben de eigenwaarden tegengestelde tekens, dus de beweging langs de ene eigenlijn is naar binnen en langs de andere naar buiten.
+
+<Step title="Eigenwaarden">
+
+<Formula label="Karakteristieke veelterm" tex="\det(A - \lambda I) = (2 - \lambda)(-3 - \lambda) + 4 = \lambda^2 + \lambda - 2 = (\lambda + 2)(\lambda - 1)" cite="solutions" at="Problem 33(b), p. 3" />
+
+dus $\lambda_1 = -2$ en $\lambda_2 = 1$ (de volgorde doet er niet toe).
+
+</Step>
+
+<Step title="Eigenvectoren">
+
+Voor $\lambda = -2$ heeft de matrix $A + 2I$ de rijen $(4, -4)$ en $(1, -1)$: beide zeggen $a_1 = a_2$. Voor $\lambda = 1$ heeft de matrix $A - I$ de rijen $(1, -4)$ en $(1, -4)$: $a_1 = 4a_2$.
+
+<Formula label="Eigenvectoren" tex="\lambda_1 = -2:\ \ \vec\alpha_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}; \qquad \lambda_2 = 1:\ \ \vec\alpha_2 = \begin{pmatrix} 4 \\ 1 \end{pmatrix}" cite="solutions" at="Problem 33(b), p. 3" />
+
+</Step>
+
+<Step title="Eigenlijnen en hun oplossingen">
+
+De eigenlijnen zijn $y = x$ en $y = \frac14x$. Alle oplossingen waarvan de banen erop liggen:
+
+<Formula label="Oplossingen op de eigenlijnen" tex="\vec u = c\,e^{-2t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} \qquad\text{en}\qquad \vec u = c\,e^{t}\begin{pmatrix} 4 \\ 1 \end{pmatrix}" cite="solutions" at="Problem 33(b), p. 3" />
+
+voor elke constante $c$. Op de lijn $y = x$ krimpt de factor $e^{-2t}$: het punt beweegt naar de oorsprong toe en komt er nooit aan. Op de lijn $y = \frac14x$ groeit de factor $e^{t}$: het punt beweegt van de oorsprong weg, steeds sneller. Voor $c = 0$ geven beide de oplossing die in de oorsprong blijft, en die ligt op beide lijnen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vermenigvuldig uit: $A\vec\alpha_1$ heeft de elementen $2 - 4 = -2$ en $1 - 3 = -2$, en dat is $-2$ maal $(1, 1)$. En $A\vec\alpha_2$ heeft de elementen $8 - 4 = 4$ en $4 - 3 = 1$, en dat is $1$ maal $(4, 1)$. De eigenwaarden tellen op tot het spoor $-1$ en hun product is de determinant $-2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Schets het fasevlak van het stelsel met de matrix $A$ uit onderdeel (b). (MIT laat je de Mathlet Linear Phase Portraits: Matrix Entry op deze matrix instellen en de afbeelding ervan overnemen.) Teken in elke sector tussen de eigenlijnen minstens één baan, en pijlen voor de richting van de tijd.
+
+<Hint>
+
+De algemene oplossing is $c_1e^{-2t}\vec\alpha_1 + c_2e^{t}\vec\alpha_2$. Welke term is de grootste voor zeer negatieve $t$, en welke voor grote positieve $t$?
+
+</Hint>
+
+<Answer id="p33-c" label="Een baan die op geen van beide eigenlijnen begint,"
+  choices={["loopt de oorsprong in langs de lijn y = x", "komt ongeveer in de richting van y = x binnen, draait, en vertrekt langs de lijn y = x/4", "komt ongeveer in de richting van y = x/4 binnen, draait, en vertrekt langs de lijn y = x", "windt zich om de oorsprong terwijl ze ervan weg beweegt"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Eén eigenwaarde is negatief en één is positief. Ver terug in de tijd was de krimpende term $e^{-2t}$ de grote; ver vooruit is de groeiende term $e^{t}$ dat. Elke baan komt dus binnen langs de ene eigenrichting en vertrekt langs de andere.
+
+<Step title="Het beeld">
+
+<Formula label="Algemene oplossing" tex="\vec u(t) = c_1e^{-2t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + c_2e^{t}\begin{pmatrix} 4 \\ 1 \end{pmatrix}" cite="secondHalf" at="Part II, Problem 33(c), p. 2 (our own solution; MIT's solution shows the Mathlet's picture only)" />
+
+De twee eigenlijnen verdelen het vlak in vier sectoren. Een baan met $c_1 \ne 0$ en $c_2 \ne 0$ blijft in één sector. Voor zeer negatieve $t$ is ze ver weg, bijna evenwijdig aan de lijn $y = x$, en beweegt ze naar binnen. Ze draait in de buurt van de oorsprong zonder die te bereiken, en voor grote $t$ beweegt ze weg, steeds dichter bij de lijn $y = \frac14x$. De tekens van $c_1$ en $c_2$ bepalen de sector. Alleen de oplossingen op de lijn $y = x$ komen de oorsprong in. Elke andere oplossing, behalve de oplossing die in de oorsprong blijft, vertrekt uiteindelijk: de oorsprong is instabiel (unstable). De latere les over [schetsen](/courses/18-03/sketching-linear-systems) noemt dit beeld een zadelpunt (saddle).
+
+<Plot variable="x" domain={[-6, 6]} range={[-4, 4]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "exp(-2*s) + 4*exp(s)", y: "exp(-2*s) + exp(s)", range: [-0.75, 0.5] },
+    { x: "-exp(-2*s) - 4*exp(s)", y: "-exp(-2*s) - exp(s)", range: [-0.75, 0.5] },
+    { x: "exp(-2*s) - 4*exp(s)", y: "exp(-2*s) - exp(s)", range: [-0.75, 0.6] },
+    { x: "-exp(-2*s) + 4*exp(s)", y: "-exp(-2*s) + exp(s)", range: [-0.75, 0.6] },
+    { expr: "x", dash: true },
+    { expr: "x/4", dash: true }
+  ]}
+  caption="Onze eigen grafiek. Het fasevlak van de matrix uit onderdeel (b), berekend uit de algemene oplossing met $c_1 = \pm 1$ en $c_2 = \pm 1$. Gestreept: de eigenlijnen $y = x$ (beweging naar de oorsprong toe) en $y = x/4$ (beweging ervan weg). Doorgetrokken: één baan in elk van de vier sectoren; elke baan komt binnen uit de richting van $y = x$, draait en vertrekt langs $y = x/4$." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een getal, voor $c_1 = c_2 = 1$: de baan begint bij $(5, 2)$ bij $t = 0$. Bij $t = 2$ is ze bij $(e^{-4} + 4e^{2},\ e^{-4} + e^{2}) = (29.57, 7.41)$, en de verhouding $y/x = 0.2505$ ligt al dicht bij de helling $\frac14$ van de uitgaande eigenlijn. De snelheid in $(5, 2)$ is $A$ maal $(5, 2)$, en dat is $(2, -1)$: naar rechts en omlaag, naar die lijn toe.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen oefeningen van deel I van MIT
+
+Deel I van Problem Set 8 van MIT (bij MIT 16 punten, hier niet gescoord) heeft drie onderdelen. Ze zijn hier niet herschreven.
+
+| Voor | Oefeningen |
+|---|---|
+| Opgave 29 van MIT: de $t$-verschuivingsregel en pooldiagrammen (de les over [de eenheidsstapfunctie en discontinue invoer](/courses/18-03/laplace-discontinuous-inputs), en Opgave 29 hierboven) | Twee eigen opgaven van MIT, op het eerste blad: (a) bepaal de Laplace-getransformeerde van $\left(u(t) - u(t - 2\pi)\right)\sin t$ met de $t$-verschuivingsregel; (b) bepaal het pooldiagram van $F(s)$ voor $f(t) = 1$, voor $f(t) = e^{-t} + 3e^{-3t}$ en voor $f(t) = \cos 2t + e^{-t}\sin t$. De antwoorden van MIT staan onderaan de tweede pagina van het eerste blad |
+| Opgave 32 van MIT: matrices en stelsels, de les over [stelsels van eerste orde](/courses/18-03/first-order-systems) | Een eigen opgave van MIT, op het tweede blad: werk vijf kleine matrixproducten uit (een rij maal een kolom, een kolom maal een rij, en producten met een algemene $2 \times 2$-matrix). Daarna de oefeningen 4A-2, 4B-1 en 4B-6 uit de Notes |
+| Opgave 33 van MIT: de les over [eigenwaarden en eigenvectoren](/courses/18-03/eigenvalues-linear-systems) | Oefening 4C-1 uit de Notes. Onderdeel (c) ervan heeft een $3 \times 3$-matrix |
+
+De oefeningen uit de Notes komen uit de "18.03 Notes and Exercises" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak: open [de oefeningen, sectie 4](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_4ex/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_4sol/) (met de hand geschreven; 4A-2 en 4B-1 staan op de eerste pagina, 4B-6 op de tweede en 4C-1 op de derde). Een oefeningnummer zoals 4B-6 betekent sectie 4, groep B, oefening 6.
+
+Voor deze set noemt deel I van MIT geen oefeningen uit het leerboek van het vak (Edwards en Penney). De bladen noemen de paragrafen 5.1 tot en met 5.4 ervan om te lezen, en voor de determinant van een $3 \times 3$-matrix in 4C-1 verwijzen ze naar een pagina ervan. Het leerboek heeft geen open licentie en wordt op deze site niet gebruikt.

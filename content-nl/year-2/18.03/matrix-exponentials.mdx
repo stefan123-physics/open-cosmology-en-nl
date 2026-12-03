@@ -1,0 +1,108 @@
+---
+translatedFrom: "7156674ab8c0"
+status: reviewed
+title: "De matrixexponentiaal"
+summary: "De algemene oplossing van x′ = Ax kun je schrijven als Xc, met X een fundamentaalmatrix en c een constante vector; elke fundamentaalmatrix is XC met C een constante matrix met determinant ongelijk aan nul. De eigenwaardemethode is een algoritme, maar artikelen willen een formule. Voor één vergelijking x′ = ax is het antwoord e^(at), en de machtreeks e^(at) = 1 + at + a²t²/2! + … geeft na differentiëren a e^(at). Dezelfde reeks definieert de matrixexponentiaal e^(At) = I + At + A²t²/2! + …, die voldoet aan X′ = AX en bij t = 0 gelijk is aan I: een fundamentaalmatrix waarvoor geen eigenwaarden nodig zijn. Voor x′ = y, y′ = x geeft ze cosh t en sinh t. Het beginwaardeprobleem x(0) = x₀ wordt opgelost door x = e^(At)x₀, met x₀ rechts. De exponentenregel e^(A+B) = e^A e^B geldt alleen als A en B commuteren; toch geeft ze (e^A)⁻¹ = e^(−A). In de praktijk is e^(At) = X(t)X(0)⁻¹ voor elke fundamentaalmatrix X."
+quiz:
+  - question: "Hoe is de matrixexponentiaal $e^{At}$ gedefinieerd?"
+    choices: ["$I + At + \\frac{A^2t^2}{2!} + \\frac{A^3t^3}{3!} + \\cdots$", "De exponentiële functie van elk element van $A$", "$e^{\\det A\\,t}$", "$e^{\\mathrm{tr}\\,A\\,t}\\,I$"]
+    explanation: "De machtreeks van $e^{at}$, met het getal $a$ vervangen door de matrix $A$ en 1 door $I$."
+  - question: "De oplossing van $\\vec x' = A\\vec x$, $\\vec x(0) = \\vec x_0$ is…"
+    choices: ["$\\vec x_0\\,e^{At}$", "$e^{At}\\vec x_0$", "$e^{\\vec x_0t}A$", "$A\\vec x_0e^t$"]
+    explanation: "De algemene oplossing is $e^{At}\\vec c$; bij $t = 0$ geeft $e^{A\\cdot0} = I$ dat $\\vec c = \\vec x_0$. De vector moet rechts staan."
+  - question: "Wanneer geldt $e^{A + B} = e^Ae^B$?"
+    choices: ["Altijd", "Nooit", "Als $A$ en $B$ commuteren, $AB = BA$", "Alleen als $A = B$"]
+    explanation: "Als je de reeksen term voor term vergelijkt, heb je $AB + BA = 2AB$ nodig: in wezen alleen als ze commuteren."
+flashcards:
+  - front: "Matrixexponentiaal"
+    back: "$e^{At} = I + At + \\frac{A^2t^2}{2!} + \\cdots$; ze voldoet aan $X' = AX$ en $X(0) = I$, dus ze is een fundamentaalmatrix."
+  - front: "Beginwaardeprobleem met $e^{At}$"
+    back: "$\\vec x = e^{At}\\vec x_0$ lost $\\vec x' = A\\vec x$, $\\vec x(0) = \\vec x_0$ op."
+  - front: "$e^{At}$ in de praktijk berekenen"
+    back: "$e^{At} = X(t)\\,X(0)^{-1}$ voor elke fundamentaalmatrix $X$: beide kanten zijn fundamentaalmatrices die bij 0 gelijk zijn aan $I$."
+leadsTo:
+  - "Lineaire stelsels ontkoppelen met een variabelentransformatie."
+---
+
+Dit college levert een **formule** voor de oplossingen van $\vec x\,' = A\vec x$, een formule waarvoor geen eigenwaarden (eigenvalues) of eigenvectoren nodig zijn (transcript, pagina 1). Het bouwt voort op de [fundamentaalmatrix](/courses/18-03/variation-of-parameters-systems) (fundamental matrix).
+
+## Alle fundamentaalmatrices
+
+Een fundamentaalmatrix $X$ heeft onafhankelijke oplossingen als kolommen, dus $\det X \ne 0$ voor elke $t$ en $X' = AX$ (transcript, pagina 1). Ze is niet uniek: er is geen "de" fundamentaalmatrix, alleen "een" fundamentaalmatrix (pagina 1). Met haar kun je de algemene oplossing (general solution) $c_1\vec x_1 + c_2\vec x_2$ zo compact mogelijk schrijven (pagina 1):
+
+<Formula label="Algemene oplossing" tex="\vec x = X\vec c, \qquad \vec c = \begin{pmatrix} c_1 \\ c_2 \end{pmatrix}" cite="reading1" at="p. 1" />
+
+Elke kolom van een andere fundamentaalmatrix is zo'n oplossing, $X\vec c_1$ en $X\vec c_2$, dus volgens de matrixvermenigvuldiging (matrix multiplication) geldt (pagina 1)
+
+<Formula label="Elke fundamentaalmatrix" tex="X\,C, \qquad C \text{ een constante matrix}, \quad \det C \ne 0" cite="reading1" at="p. 1" />
+
+## Een formule, geen methode
+
+De eigenwaardemethode (eigenvalue method) is een algoritme (algorithm): prima voor opgaven met getallen, maar een artikel met alleen letters wil zeggen "de oplossing wordt gegeven door de formule …" (transcript, pagina 2). Kijk naar het eendimensionale geval, $x' = ax$, opgelost door $e^{at}$ (pagina 2). Gebruik de definitie van de exponentiële functie (exponential) als **reeks** (series), niet als inverse van de logaritme of als herhaald vermenigvuldigen (pagina 2):
+
+<Formula label="Exponentiële reeks" tex="e^{at} = 1 + at + \frac{a^2t^2}{2!} + \frac{a^3t^3}{3!} + \cdots, \qquad \frac{d}{dt}e^{at} = a + a^2t + \frac{a^3t^2}{2!} + \cdots = a\,e^{at}" cite="reading1" at="p. 2" />
+
+Term voor term differentiëren laat meteen zien dat ze de vergelijking oplost, en dit argument laat zich veralgemenen (pagina 2). Voor een matrix hebben de naïeve definities van $e^A$ geen zin, maar de reeks wel, met de eenheidsmatrix (identity matrix) in plaats van 1 (pagina 2):
+
+<Formula label="Matrixexponentiaal" tex="e^{At} = I + At + \frac{A^2t^2}{2!} + \frac{A^3t^3}{3!} + \cdots" cite="reading1" at="p. 2" />
+
+Elke term is een $2 \times 2$-matrix, dus de som is er ook een (pagina 2). Hetzelfde term voor term differentiëren laat zien dat $e^{At}$ voldoet aan $X' = AX$, en bij $t = 0$ is ze $I$, met determinant 1 (pagina 3). Omdat de wronskiaan (Wronskian) van twee oplossingen óf nergens nul óf overal nul is, is het genoeg dat ze in één punt niet nul is (pagina 3; zie het vorige college). Dus **$e^{At}$ is een fundamentaalmatrix**: geen eigenwaarden, geen eigenvectoren, een formule (pagina 3). Het addertje onder het gras: de reeks laat zich zelden met de hand optellen. Software zoals Matlab, Maple of Mathematica berekent de matrixexponentiaal even gemakkelijk als een gewone exponentiële functie; waar het hier om gaat, is haar theoretische nut (pagina 3).
+
+## Een voorbeeld
+
+Neem $x' = y$, $y' = x$, dus $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ (transcript, pagina 3). De machten zijn eenvoudig: $A^2 = I$, $A^3 = A^2A = A$, $A^4 = A^3A = A^2 = I$, om en om (pagina 3). Verzamel je per element de termen van de reeks, dan krijg je (pagina's 3–4):
+
+<Formula label="Exponentiaal van het voorbeeld" tex="e^{At} = \begin{pmatrix} 1 + \frac{t^2}{2!} + \frac{t^4}{4!} + \cdots & t + \frac{t^3}{3!} + \cdots \\ t + \frac{t^3}{3!} + \cdots & 1 + \frac{t^2}{2!} + \cdots \end{pmatrix} = \begin{pmatrix} \cosh t & \sinh t \\ \sinh t & \cosh t \end{pmatrix}" cite="reading1" at="pp. 3–4" />
+
+de reeksen van cosinus en sinus zonder de afwisselende tekens: de hyperbolische functies (hyperbolic functions), $\cosh t = \frac{e^t + e^{-t}}{2}$ en $\sinh t = \frac{e^t - e^{-t}}{2}$ (pagina's 3–4).
+
+<Plot variable="t" domain={[0, 2.5]} range={[0, 6.5]} xLabel="t" yLabel="element"
+  curves={[
+    { expr: "cosh(t)", label: "cosh t" },
+    { expr: "sinh(t)", label: "sinh t", dash: true }
+  ]}
+  caption="De elementen van $e^{At}$ voor $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, berekend uit $\cosh t$ en $\sinh t$: de diagonaalelementen beginnen bij 1, de elementen buiten de diagonaal bij 0, dus $e^{A\cdot0} = I$." />
+
+## Het beginwaardeprobleem
+
+Waarom men zo dol is op $e^{At}$ (transcript, pagina 4): de oplossing met $\vec x(0) = \vec x_0$ is $e^{At}\vec c$ met $e^{A\cdot0}\vec c = I\vec c = \vec x_0$, dus (pagina 4)
+
+<Formula label="Oplossing van het beginwaardeprobleem" tex="\vec x = e^{At}\,\vec x_0" cite="reading1" at="p. 4" />
+
+net als bij één vergelijking, behalve dat de constante vector **achter** de matrix moet staan: een kolomvector (column vector) kan een vierkante matrix (square matrix) niet van links vermenigvuldigen, en software weigert dat ook (pagina 4).
+
+## De exponentenregel
+
+Geldt $e^{A + B} = e^Ae^B$? Beide kanten hebben zin, maar in het algemeen zijn ze niet gelijk (transcript, pagina 4). De reeksen term voor term vergelijken werkt alleen als je $AB + BA$ door $2AB$ mag vervangen: in wezen alleen als $A$ en $B$ **commuteren** (commute) (pagina 4). Dat is bijna nooit zo, maar drie gevallen doen ertoe (pagina 4): $A = cI$, die met alles commuteert; $B = -A$; en $B = A^{-1}$. Het tweede geeft wat er van de exponentenregel (exponential law) vooral overeind blijft (pagina 4):
+
+<Formula label="Inverse van de exponentiaal" tex="e^{A}\,e^{-A} = e^{A - A} = e^{0} = I, \qquad (e^{A})^{-1} = e^{-A}" cite="reading1" at="p. 4" />
+
+## e^(At) berekenen
+
+Reeksen werken zelden (transcript, pagina's 4–5). Splits een matrix met gelijke diagonaalelementen (diagonal entries) en gelijke elementen buiten de diagonaal (off-diagonal entries) als $aI + \begin{pmatrix} 0 & b \\ b & 0 \end{pmatrix}$, twee matrices die commuteren, en gebruik de exponentenregel (pagina 5). Neem voor al het andere **een willekeurige** fundamentaalmatrix $X$, bijvoorbeeld uit eigenwaarden en eigenvectoren (pagina 5):
+
+<Formula label="$e^{At}$ uit een willekeurige fundamentaalmatrix" tex="e^{At} = X(t)\,X(0)^{-1}" cite="reading1" at="p. 5" />
+
+De rechterkant is $X$ maal een constante matrix met determinant ongelijk aan nul, dus ze is een fundamentaalmatrix, en bij $t = 0$ is ze $I$. De exponentiaal heeft dezelfde twee eigenschappen, dus ze zijn gelijk (pagina 5). Voor het voorbeeld uit het college geeft de fundamentaalmatrix met kolommen $(e^t, e^t)$ en $(e^{-t}, -e^{-t})$, gebruikt op de vorige pagina, precies de matrix met cosh en sinh hierboven.
+
+<WorkedExample title="Exponentialen van twee matrices">
+<Problem>
+(a) Bepaal $e^{At}$ voor $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ door te splitsen. (b) Bepaal $e^{At}$ voor $A = \begin{pmatrix} -1 & 2 \\ 0 & -3 \end{pmatrix}$ uit een fundamentaalmatrix, en los $\vec x\,' = A\vec x$ op met $\vec x(0) = (2, 1)$.
+</Problem>
+<Step title="(a) Splitsen">
+$A = I + 2B$ met $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, en $I$ commuteert met $B$. Dus $e^{At} = e^{It}e^{2Bt} = e^t\begin{pmatrix} \cosh 2t & \sinh 2t \\ \sinh 2t & \cosh 2t \end{pmatrix}$, volgens het voorbeeld uit het college, met $2t$ in plaats van $t$.
+</Step>
+<Step title="(b) Een fundamentaalmatrix">
+De eigenwaarden zijn $-3$, met eigenvector $(1, -1)$, en $-1$, met $(1, 0)$. Dus $X = \begin{pmatrix} e^{-3t} & e^{-t} \\ -e^{-3t} & 0 \end{pmatrix}$, $X(0) = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}$ met determinant 1 en inverse $\begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}$. Dan is $e^{At} = X(t)X(0)^{-1} = \begin{pmatrix} e^{-t} & e^{-t} - e^{-3t} \\ 0 & e^{-3t} \end{pmatrix}$, en dat is $I$ bij 0.
+</Step>
+<Step title="(b) Het beginwaardeprobleem">
+$\vec x = e^{At}\begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 3e^{-t} - e^{-3t} \\ e^{-3t} \end{pmatrix}$. Controle: $y' = -3y$ en $x' = -3e^{-t} + 3e^{-3t} = -x + 2y$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Algemene oplossing $X\vec c$; alle fundamentaalmatrices zijn $XC$ met $\det C \ne 0$.
+- $e^{At} = I + At + \frac{A^2t^2}{2!} + \cdots$ is een fundamentaalmatrix met waarde $I$ bij 0: een formule voor de oplossingen.
+- Het beginwaardeprobleem (initial value problem): $\vec x = e^{At}\vec x_0$.
+- $e^{A + B} = e^Ae^B$ alleen voor matrices die commuteren; $(e^A)^{-1} = e^{-A}$. In de praktijk $e^{At} = X(t)X(0)^{-1}$.
