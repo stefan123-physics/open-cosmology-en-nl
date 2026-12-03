@@ -3081,3 +3081,7 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | non-interacting | niet-wisselwerkend, zonder wisselwerking | both fine | identical-particles |
 | grand canonical ensemble | het grootkanonieke ensemble | one word | grand-canonical-ensemble |
 | bulk gas | het gas in het vat | | grand-canonical-ensemble |
+| Fermi sphere / dressed (quasiparticle) | de Fermibol / aangekleed | | free-fermi-gas |
+| per unit volume | per volume-eenheid | | free-fermi-gas |
+| Chandrasekhar limit / mass | de limiet van Chandrasekhar / de Chandrasekharmassa | | white-dwarfs |
+| companion (binary star) | de begeleider | | white-dwarfs |
