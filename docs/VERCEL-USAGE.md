@@ -124,3 +124,19 @@ These are recommendations. Nothing was changed in Vercel or the account.
 - **The `/symbols/year-N` pages** (8 to 12.6 MB) could be split by course or letter, as the glossary was.
 - **`/flashcards.json`** (16.5 MB raw, 915 kB gzip) loads whole on `/review`. Splitting it per course would let Review load only the courses a reader studies.
 - **`/search-index.json`** (3.4 MB, 884 kB gzip) loads on the first search. It could hold titles only, since Pagefind already does the full text.
+
+## Tracking the cost (added 2026-12-03, Pro plan)
+
+`npm run usage` prints what the team has used and cost in the current billing period: per Vercel service (Fast Origin Transfer, Fast Data Transfer, Edge Requests, Functions …), per project and per day, with a forecast for the whole period at the current pace. `npm run usage -- --days 90` shows a longer window. It reads Vercel's billing API (`GET /v1/billing/charges`, FOCUS v1.3, one row per service and day; `scripts/vercel-usage.mts`) and saves each raw answer to `~/.local/share/open-cosmology/usage/` so later runs can be compared.
+
+Setup, once, by the owner:
+1. Vercel → Account Settings → Tokens → **Create**: scope the team, a short expiry (it can be renewed). The token only needs to read; never use the token that deploys.
+2. Team ID: team Settings → General → **Team ID** (`team_…`); the team slug works too.
+3. Put both in `~/.config/open-cosmology/vercel-usage.env`, outside the repository:
+   ```
+   VERCEL_USAGE_TOKEN=…
+   VERCEL_TEAM=team_…
+   ```
+   Never commit the token or put it in a page.
+
+"Cost" is the usage at list price; "Billed" is the part not covered by credits. The $20 Pro fee is not a usage row, and the included amounts change, so check vercel.com/pricing rather than relying on numbers in this file. The data are per day in Los Angeles time and can lag by about a day. Visitor statistics (page views, visitors) are a different thing: see Web Analytics in the Vercel dashboard, which is not switched on (it would add a script to every page, so the privacy pages and the CSP would change first).
