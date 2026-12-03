@@ -105,7 +105,8 @@ async function fetchCharges(from: Date, to: Date): Promise<string> {
 
 async function main() {
   loadEnvFile();
-  const days = Number(arg("days") ?? 40);
+  // Vercel accepts a range of less than one year.
+  const days = Math.min(364, Math.max(1, Number(arg("days") ?? 40)));
   const file = arg("file");
   const to = new Date();
   const from = new Date(to.getTime() - days * 86400_000);
@@ -118,7 +119,11 @@ async function main() {
     fs.writeFileSync(path.join(SAVE_DIR, `${to.toISOString().slice(0, 10)}.jsonl`), text);
   }
   const all: Row[] = text.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l) as Row);
-  if (all.length === 0) return console.log("No charges in this window.");
+  if (all.length === 0)
+    return console.log(
+      `No charges in the last ${days} days. Vercel sends rows only for paid usage on a paid plan, per day in Los Angeles ` +
+        "time, about a day late: on a plan that started today, or a Hobby period, the answer is empty. Try again tomorrow.",
+    );
 
   // Without --days, show only the latest billing period (the one running now).
   const periods = [...new Set(all.map((r) => String(r.BillingPeriodStart)))].sort();
