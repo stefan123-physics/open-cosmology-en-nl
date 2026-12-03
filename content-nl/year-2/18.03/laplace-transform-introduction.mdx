@@ -1,0 +1,125 @@
+---
+translatedFrom: "99a0d054fb40"
+status: reviewed
+title: "Inleiding tot de Laplacetransformatie"
+summary: "De Laplacetransformatie is de continue tegenhanger van een machtreeks: het optellen van a(n)xⁿ over n wordt het integreren van f(t)xᵗ over t, en met x = e^(−s) krijg je F(s) = ∫₀^∞ f(t)e^(−st) dt. Het is een transformatie, geen operator: er gaat een functie van t in en er komt een functie van s uit. Ze is lineair. L(1) = 1/s, maar alleen voor s > 0. De exponentiële verschuivingsformule L(e^(at)f(t)) = F(s − a) geeft L(e^(at)) = 1/(s − a), en met complexe a geeft ze L(cos at) = s/(s² + a²) en L(sin at) = a/(s² + a²). Partiële integratie geeft L(tⁿ) = n!/s^(n+1). De inverse van een Laplace-getransformeerde bepalen, de moeilijkste stap bij het oplossen van vergelijkingen, vraagt meestal breuksplitsing: 1/(s(s + 3)) komt van 1/3 − (1/3)e^(−3t)."
+quiz:
+  - question: "Wat is de Laplace-getransformeerde van $e^{-2t}$?"
+    choices: ["$\\frac{1}{s + 2}$ voor $s > -2$", "$\\frac{1}{s - 2}$ voor $s > 2$", "$\\frac{1}{s}$", "$-\\frac{2}{s}$"]
+    explanation: "Volgens de exponentiële verschuiving is $\\mathcal{L}(e^{at}) = \\frac{1}{s - a}$ voor $s > a$, hier met $a = -2$."
+  - question: "Wat is $\\mathcal{L}(t^3)$?"
+    choices: ["$\\frac{6}{s^4}$", "$\\frac{3}{s^3}$", "$\\frac{1}{s^4}$", "$\\frac{6}{s^3}$"]
+    explanation: "$\\mathcal{L}(t^n) = \\frac{n!}{s^{n+1}}$ met $n = 3$: $\\frac{3!}{s^4} = \\frac{6}{s^4}$."
+  - question: "Wat zegt de formule $\\mathcal{L}(1) = \\frac1s$ voor $s = -1$?"
+    choices: ["Niets: de integraal divergeert, en de Laplace-getransformeerde is alleen gedefinieerd voor $s > 0$", "$-1$", "$1$", "$\\infty$"]
+    explanation: "$\\int_0^\\infty e^{-st}dt$ convergeert alleen voor $s > 0$; voor negatieve $s$ heeft de vraag geen betekenis."
+flashcards:
+  - front: "Laplacetransformatie"
+    back: "$F(s) = \\mathcal{L}(f) = \\int_0^\\infty f(t)\\,e^{-st}\\,dt$: de continue tegenhanger van het optellen van een machtreeks."
+  - front: "Exponentiële verschuivingsformule"
+    back: "$\\mathcal{L}(e^{at}f(t)) = F(s - a)$; dus $\\mathcal{L}(e^{at}) = \\frac{1}{s - a}$ voor $s > a$."
+  - front: "Eenvoudige Laplace-getransformeerden"
+    back: "$\\mathcal{L}(\\cos at) = \\frac{s}{s^2 + a^2}$, $\\mathcal{L}(\\sin at) = \\frac{a}{s^2 + a^2}$, $\\mathcal{L}(t^n) = \\frac{n!}{s^{n+1}}$ ($s > 0$)."
+leadsTo:
+  - "De Laplacetransformatie van een afgeleide, die differentiaalvergelijkingen omzet in algebra."
+---
+
+De komende twee weken gaat het over de Laplacetransformatie (Laplace transform), voor veel ingenieurs de favoriete manier om differentiaalvergelijkingen op te lossen (transcript, pagina 1). Om er het mysterie van weg te nemen, begint het college bij waar ze vandaan komt (pagina 1). Het volgt op de [colleges over reeksen van Fourier](/courses/18-03/fourier-series-particular-solutions).
+
+## Van machtreeks naar integraal
+
+Schrijf een machtreeks (power series) in "computernotatie", met de coëfficiënten als een functie $a(n)$ van de discrete variabele (discrete variable) $n$, en noem de som $A(x)$ (transcript, pagina 1):
+
+<Formula label="Een machtreeks" tex="\sum_{n=0}^{\infty}a(n)\,x^n = A(x)" cite="reading1" at="p. 1" />
+
+Voorbeelden (pagina 2): $a(n) = 1$ geeft $\frac{1}{1 - x}$, maar alleen voor $|x| < 1$; $a(n) = \frac{1}{n!}$ geeft $e^x$, voor alle $x$. Er gaat een discrete functie in, en er komt een continue functie van een nieuwe variabele uit (pagina 2).
+
+Maak het nu continu (pagina's 3–5): vervang $n$ door een reële variabele $t \ge 0$ en de som door een integraal, $\int_0^\infty a(t)\,x^t\,dt$. Voor een handig grondtal schrijf je $x^t = e^{t\ln x}$; het grondtal $x$ moet positief zijn (een negatief grondtal verheven tot een gebroken macht is niet reëel), en voor een functie zoals 1 heeft de integraal alleen kans om te convergeren als $0 < x < 1$, waar $\ln x < 0$. Stel dus $\ln x = -s$ met $s > 0$ (pagina's 3–4). Als je $a$ hernoemt tot $f$, krijg je (pagina's 4–5)
+
+<Formula label="Laplacetransformatie" tex="F(s) = \int_0^{\infty}f(t)\,e^{-st}\,dt" cite="reading1" at="p. 5" />
+
+de continue tegenhanger van het optellen van een machtreeks (pagina 5).
+
+**Een transformatie, geen operator** (pagina 5). Een operator zoals $D$ zet een functie van $t$ om in een andere functie van $t$; een transformatie (transform) verandert de variabele: $f(t)$ gaat erin, $F(s)$ komt eruit. In toepassingen is $t$ vaak de tijd en $s$ vaak een frequentie (pagina 5). Notatie: $\mathcal{L}(f(t)) = F(s)$, of een kronkelige pijl van $f(t)$ naar $F(s)$ (pagina 6). De transformatie is **lineair** (linear), omdat integreren dat is (pagina 6):
+
+<Formula label="Lineariteit" tex="\mathcal{L}(f + g) = \mathcal{L}(f) + \mathcal{L}(g), \qquad \mathcal{L}(cf) = c\,\mathcal{L}(f)" cite="reading1" at="p. 6" />
+
+## De Laplace-getransformeerde van 1, zorgvuldig
+
+De integraal is oneigenlijk (improper), dus ga terug naar haar definitie (transcript, pagina's 7–8):
+
+<Formula label="Laplace-getransformeerde van 1" tex="\mathcal{L}(1) = \lim_{R \to \infty}\int_0^{R}e^{-st}\,dt = \lim_{R \to \infty}\frac{e^{-sR} - 1}{-s} = \frac{1}{s}, \qquad s > 0" cite="reading1" at="pp. 8–9" />
+
+De limiet is alleen 0 als $s > 0$; voor bijvoorbeeld $s = -3$ groeit $e^{-sR} = e^{3R}$ onbegrensd (pagina 9). Wat is de Laplace-getransformeerde (transform) voor negatieve $s$? De vraag heeft geen betekenis: de grafiek van $\mathcal{L}(1)$ is alleen de rechtertak van $\frac1s$ (pagina 9).
+
+<Plot variable="s" domain={[0, 5]} range={[0, 4]} xLabel="s" yLabel="F(s)"
+  curves={[
+    { expr: "s > 0 ? 1/s : NaN", label: "L(1) = 1/s" },
+    { expr: "s > 1 ? 1/(s - 1) : NaN", label: "L(e^t)", dash: true }
+  ]}
+  caption="De Laplace-getransformeerden van 1 en van $e^t$, berekend uit $1/s$ ($s > 0$) en $1/(s - 1)$ ($s > 1$): elk bestaat alleen rechts van zijn eigen beginpunt." />
+
+## De exponentiële verschuivingsformule
+
+De functies waarvan de Laplace-getransformeerden ertoe doen, zijn die je tegenkomt bij vergelijkingen met constante coëfficiënten (constant coefficients): exponentiële functies, sinussen en cosinussen (eigenlijk complexe exponentiële functies) en veeltermen (transcript, pagina's 9–10). Vermenigvuldigen met $e^{at}$ voegt de exponentiële functies samen, $e^{at}e^{-st} = e^{-(s - a)t}$ (pagina's 10–11):
+
+<Formula label="Exponentiële verschuivingsformule" tex="\mathcal{L}(e^{at}f(t)) = F(s - a), \qquad s > a \text{ als } F(s) \text{ geldt voor } s > 0" cite="reading1" at="p. 11" />
+
+Vermenigvuldigen met een exponentiële functie aan de ene kant verschuift het argument aan de andere kant: een vermomde vorm van de [exponentiële verschuivingsregel](/courses/18-03/exponential-input-theorem) (exponential shift rule) voor operatoren (pagina 12). Met $f = 1$ (pagina 12):
+
+<Formula label="Laplace-getransformeerde van een exponentiële functie" tex="\mathcal{L}(e^{at}) = \frac{1}{s - a}, \qquad s > a" cite="reading1" at="p. 12" />
+
+Ze geldt ook voor complexe exponenten: $\mathcal{L}(e^{(a + bi)t}) = \frac{1}{s - (a + bi)}$, voor $s > a$ (pagina 12).
+
+**Sinussen en cosinussen** (pagina's 12–14). Schrijf $\cos at$ met de formule van Euler (Euler's formula) achterstevoren en gebruik de lineariteit:
+
+<Formula label="Laplace-getransformeerde van een cosinus" tex="\mathcal{L}(\cos at) = \frac{1}{2}\left(\frac{1}{s - ia} + \frac{1}{s + ia}\right) = \frac{s}{s^2 + a^2}" cite="reading1" at="pp. 13–14" />
+
+Het resultaat moet reëel zijn: $i$ veranderen in $-i$ verwisselt de twee termen (pagina 13). Op dezelfde manier (pagina 14)
+
+<Formula label="Laplace-getransformeerde van een sinus" tex="\mathcal{L}(\sin at) = \frac{a}{s^2 + a^2}" cite="reading1" at="p. 14" />
+
+allebei voor $s > 0$.
+
+## Inverse transformaties en breuksplitsing
+
+Bij het oplossen van differentiaalvergelijkingen is de terugweg de moeilijkste stap: van de Laplace-getransformeerde van het antwoord naar het antwoord (transcript, pagina 14). Tabellen bevatten de Laplace-getransformeerde zelden in de vorm waarin ze tevoorschijn komt; eerst moet je haar met breuksplitsing (partial fractions) opsplitsen, en daarom behandelde 18.01 die (pagina 14). Bijvoorbeeld, met de afdekmethode (cover-up method; pagina 15):
+
+<Formula label="Een inverse transformatie" tex="\frac{1}{s(s + 3)} = \frac{1/3}{s} - \frac{1/3}{s + 3} \quad\text{is de Laplace-getransformeerde van}\quad \frac{1}{3} - \frac{1}{3}\,e^{-3t}" cite="reading1" at="p. 15" />
+
+waarbij je de lineariteit van de inverse transformatie (inverse transform) gebruikt en de tabelwaarden voor $\frac1s$ en $\frac{1}{s - a}$ (pagina 15).
+
+## Machten van t
+
+Gebruik voor $t^n$ partiële integratie (integration by parts): differentieer $t^n$ en integreer $e^{-st}$ (transcript, pagina's 15–17). De randterm (boundary term) verdwijnt in 0 (voor $n \ge 1$) en in oneindig als $s > 0$, omdat de exponentiële functie het wint van de macht, volgens de regel van l'Hôpital (L'Hôpital's rule), $n$ keer toegepast (pagina's 16–17). Wat overblijft, is een reductieformule (reduction formula; pagina's 17–18):
+
+<Formula label="Reductieformule" tex="\mathcal{L}(t^n) = \frac{n}{s}\,\mathcal{L}(t^{n-1})" cite="reading1" at="pp. 17–18" />
+
+Pas haar $n$ keer toe en eindig met $\mathcal{L}(1) = \frac1s$ (pagina 18):
+
+<Formula label="Laplace-getransformeerde van een macht" tex="\mathcal{L}(t^n) = \frac{n!}{s^{n+1}}, \qquad s > 0" cite="reading1" at="p. 18" />
+
+<WorkedExample title="Laplace-getransformeerden en een inverse">
+<Problem>
+Bepaal (a) $\mathcal{L}(e^{2t}\cos 3t)$; (b) $\mathcal{L}(t^3 - 4t)$; (c) de functie waarvan de Laplace-getransformeerde $\frac{s + 1}{s(s - 2)}$ is; (d) controleer $\mathcal{L}(\sin at)$ met complexe exponentiële functies.
+</Problem>
+<Step title="(a) Een cosinus verschuiven">
+$\mathcal{L}(\cos 3t) = \frac{s}{s^2 + 9}$, dus volgens de exponentiële verschuivingsformule (exponential shift formula) is $\mathcal{L}(e^{2t}\cos 3t) = \frac{s - 2}{(s - 2)^2 + 9}$, voor $s > 2$.
+</Step>
+<Step title="(b) Een veelterm">
+Door de lineariteit is dit $\frac{3!}{s^4} - 4\cdot\frac{1!}{s^2} = \frac{6}{s^4} - \frac{4}{s^2}$.
+</Step>
+<Step title="(c) Breuksplitsing">
+$\frac{s + 1}{s(s - 2)} = \frac{A}{s} + \frac{B}{s - 2}$. Dek $s$ af en vul $s = 0$ in: $A = \frac{1}{-2} = -\frac{1}{2}$. Dek $s - 2$ af en vul $s = 2$ in: $B = \frac{3}{2}$. De functie is dus $-\frac{1}{2} + \frac{3}{2}e^{2t}$.
+</Step>
+<Step title="(d) De sinus">
+$\sin at = \frac{e^{iat} - e^{-iat}}{2i}$, dus $\mathcal{L}(\sin at) = \frac{1}{2i}\left(\frac{1}{s - ia} - \frac{1}{s + ia}\right) = \frac{1}{2i}\cdot\frac{2ia}{s^2 + a^2} = \frac{a}{s^2 + a^2}$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $F(s) = \int_0^\infty f(t)e^{-st}dt$, de continue tegenhanger van een machtreeks; een lineaire transformatie van $t$ naar $s$, alleen geldig voor voldoende grote $s$.
+- $\mathcal{L}(1) = \frac1s$; verschuiving: $\mathcal{L}(e^{at}f) = F(s - a)$, dus $\mathcal{L}(e^{at}) = \frac{1}{s - a}$.
+- $\mathcal{L}(\cos at) = \frac{s}{s^2 + a^2}$, $\mathcal{L}(\sin at) = \frac{a}{s^2 + a^2}$, $\mathcal{L}(t^n) = \frac{n!}{s^{n+1}}$.
+- Voor inverse transformaties is meestal breuksplitsing nodig.

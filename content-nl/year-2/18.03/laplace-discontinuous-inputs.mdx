@@ -1,0 +1,113 @@
+---
+translatedFrom: "b44645f89fb1"
+status: reviewed
+title: "De eenheidsstapfunctie en discontinue invoer"
+summary: "De Laplacetransformatie gaat goed om met sprongen. De eenheidsstapfunctie u(t) is 0 voor t < 0 en 1 voor t > 0; u(t − a) springt bij a, en de eenheidsblokfunctie u(t − a) − u(t − b) is 1 tussen a en b, dus als je een functie ermee vermenigvuldigt, houd je alleen dat stuk over. Omdat de transformatie negatieve t negeert, hebben u(t) en 1 dezelfde Laplace-getransformeerde 1/s; om inverse Laplace-getransformeerden uniek te maken, neem je als inverse van F(s) de functie u(t)f(t). Er is geen formule voor de Laplace-getransformeerde van f(t − a) alleen, maar de verschuivingsformule voor de t-as geeft L(u(t − a)f(t − a)) = e^(−as)F(s), of, in de vorm die je in de praktijk nodig hebt, L(u(t − a)f(t)) = e^(−as)L(f(t + a)). Een exponentiële factor e^(−as) in een Laplace-getransformeerde markeert een inschakelmoment t = a, waar de functie of een van haar afgeleiden kan springen: de inverse van (1 + e^(−πs))/(s² + 1) is sin t tot π en daarna 0."
+quiz:
+  - question: "Wat is de Laplace-getransformeerde van de eenheidsblokfunctie $u(t - a) - u(t - b)$?"
+    choices: ["$\\frac{e^{-as} - e^{-bs}}{s}$", "$\\frac{1}{s}$", "$e^{-as} - e^{-bs}$", "$\\frac{b - a}{s}$"]
+    explanation: "Elke stap $u(t - a)$ heeft volgens de verschuivingsformule voor de t-as de Laplace-getransformeerde $e^{-as}\\cdot\\frac1s$."
+  - question: "Welke verschuivingsformule voor de t-as is juist?"
+    choices: ["$\\mathcal{L}(u(t - a)f(t - a)) = e^{-as}F(s)$", "$\\mathcal{L}(f(t - a)) = e^{-as}F(s)$", "$\\mathcal{L}(e^{at}f(t)) = e^{-as}F(s)$", "$\\mathcal{L}(u(t - a)f(t)) = e^{-as}F(s)$"]
+    explanation: "De verschoven functie moet met $u(t - a)$ worden afgekapt, omdat de Laplace-getransformeerde van $f$ niets weet van $f$ bij negatieve $t$."
+  - question: "Wat is de inverse Laplace-getransformeerde van $\\frac{e^{-3s}}{s^2}$?"
+    choices: ["$u(t - 3)\\,(t - 3)$", "$u(t - 3)\\,t$", "$t - 3$", "$e^{-3t}t$"]
+    explanation: "$\\frac{1}{s^2}$ komt van $u(t)\\,t$; de factor $e^{-3s}$ verschuift die zodat ze bij 3 begint."
+flashcards:
+  - front: "Eenheidsstapfunctie en eenheidsblokfunctie"
+    back: "$u(t) = 0$ voor $t < 0$, $1$ voor $t > 0$; $u_{ab} = u(t - a) - u(t - b)$ is 1 op $(a, b)$ en elders 0."
+  - front: "Verschuivingsformule voor de t-as"
+    back: "$\\mathcal{L}(u(t - a)f(t - a)) = e^{-as}F(s)$; gelijkwaardig daarmee: $\\mathcal{L}(u(t - a)f(t)) = e^{-as}\\mathcal{L}(f(t + a))$."
+  - front: "Uniciteit van inverse Laplace-getransformeerden"
+    back: "De transformatie negeert $t < 0$, dus neem je als inverse van $F(s)$ de functie $u(t)f(t)$: nul voor negatieve $t$."
+leadsTo:
+  - "Stootvormige invoer en de deltafunctie."
+---
+
+Een van de redenen waarom ingenieurs de Laplacetransformatie (Laplace transform) waarderen, is dat ze heel goed omgaat met functies met sprongen (transcript, pagina 1). Het college noemt dit het laatste serieuze onderwerp over de transformatie; het volgt op de [convolutie](/courses/18-03/convolution) (convolution).
+
+## Stappen en blokken
+
+De **eenheidsstapfunctie** (unit step function) is 0 voor $t < 0$ en 1 voor $t > 0$ (transcript, pagina 1):
+
+<Formula label="Eenheidsstapfunctie" tex="u(t) = \begin{cases} 0, & t < 0 \\ 1, & t > 0 \end{cases}" cite="reading1" at="p. 1" />
+
+Haar waarde in 0 blijft ongedefinieerd: sommigen maken die 0, anderen 1 (pagina 1). Een stap bij $a$ is de verschoven kopie $u_a(t) = u(t - a)$, en de **eenheidsblokfunctie** (unit box), die 1 is tussen $a$ en $b$ en elders 0, is een stap omhoog bij $a$ gevolgd door een stap omlaag bij $b$ (pagina's 1–2):
+
+<Formula label="Eenheidsblokfunctie" tex="u_{ab}(t) = u(t - a) - u(t - b)" cite="reading1" at="p. 2" />
+
+Als je alles uitdrukt in $u$, worden de Laplace-getransformeerden (transforms) eenvoudig (pagina 2). Als je een functie met de eenheidsblokfunctie vermenigvuldigt, wis je haar grafiek uit op het stuk tussen $a$ en $b$ na (pagina's 2–3).
+
+## Inverse Laplace-getransformeerden uniek maken
+
+$\mathcal{L}(u(t)) = \int_0^\infty e^{-st}u(t)\,dt = \frac{1}{s}$ voor $s > 0$, hetzelfde als $\mathcal{L}(1)$: de transformatie kijkt niet naar negatieve $t$ (transcript, pagina 3). Welke functie is dan de inverse Laplace-getransformeerde (inverse transform) van $\frac1s$? Hetzelfde probleem doet zich voor bij elke inverse Laplace-getransformeerde: elke functie met een willekeurig verloop voor $t < 0$ heeft dezelfde Laplace-getransformeerde (pagina's 3–4). Meestal maakt dat niet uit, omdat je de Laplacetransformatie gebruikt voor problemen die nu beginnen en doorlopen in de toekomst; voor problemen waarbij het verleden nodig is, gebruik je de Fouriertransformatie (Fourier transform; pagina 4). Waar het wel uitmaakt, is de afspraak dat je de functie nul maakt voor negatieve $t$ (pagina 4):
+
+<Formula label="Afspraak voor inverse Laplace-getransformeerden" tex="\mathcal{L}^{-1}(F(s)) = u(t)\,f(t)" cite="reading1" at="p. 4" />
+
+## De verschuivingsformule voor de t-as
+
+Is er een formule voor de Laplace-getransformeerde van $f(t - a)$, de grafiek over $a > 0$ naar rechts verschoven, uitgedrukt in $F(s)$? Nee (transcript, pagina's 5–6). Door de verschuiving komt het deel van $f$ voor $-a < t < 0$ in beeld, en dat deel had de Laplace-getransformeerde van $f$ juist weggegooid (pagina 6). Wat wel kan, is het weer afkappen door met $u(t - a)$ te vermenigvuldigen (pagina's 5–6). Het leerboek noemt het resultaat de verschuivingsformule voor de t-as (t-axis translation formula; pagina 7):
+
+<Formula label="Verschuivingsformule voor de t-as" tex="\mathcal{L}\big(u(t - a)\,f(t - a)\big) = e^{-as}\,F(s)" cite="reading1" at="p. 7" />
+
+In de praktijk krijg je de functie in een vorm als $t^2$ of $\sin t$, niet uitgedrukt in $t - a$. Gebruik dan de tweede vorm (pagina 7):
+
+<Formula label="Tweede vorm" tex="\mathcal{L}\big(u(t - a)\,f(t)\big) = e^{-as}\,\mathcal{L}\big(f(t + a)\big)" cite="reading1" at="p. 7" />
+
+Hier werkt de notatie $F(s)$ niet meer (pagina 7). De formule is duaal aan de [exponentiële verschuivingsformule](/courses/18-03/laplace-transform-introduction) (exponential shift formula), die verschuift op de $s$-as en aan de kant van $t$ met een exponentiële functie vermenigvuldigt; deze formule verschuift op de $t$-as en vermenigvuldigt aan de kant van $s$ met een exponentiële functie (pagina's 7–8).
+
+**Bewijs** (pagina's 8–10). Substitueer $t_1 = t - a$, dus $t = t_1 + a$ en $dt_1 = dt$; de ondergrens wordt $-a$:
+
+<Formula label="Variabelentransformatie" tex="\int_0^{\infty}e^{-st}u(t - a)f(t - a)\,dt = e^{-as}\int_{-a}^{\infty}e^{-st_1}u(t_1)f(t_1)\,dt_1 = e^{-as}\int_0^{\infty}e^{-st_1}f(t_1)\,dt_1" cite="reading1" at="pp. 8–10" />
+
+omdat $u(t_1) = 0$ voor $t_1 < 0$ en daarna 1; de laatste integraal is $F(s)$, hoe de integratievariabele (dummy variable) ook heet (pagina's 9–10). Schrijf voor de tweede vorm $f(t) = f((t - a) + a)$ en pas de eerste toe: als je $t$ vervangt door $t + a$, wordt dit $f(t + a)$ (pagina's 10–11).
+
+## Voorbeelden
+
+**De eenheidsblokfunctie** (pagina's 11–12). Met $\mathcal{L}(u(t)) = \frac1s$:
+
+<Formula label="Laplace-getransformeerde van de eenheidsblokfunctie" tex="\mathcal{L}(u_{ab}(t)) = \frac{e^{-as} - e^{-bs}}{s}" cite="reading1" at="p. 12" />
+
+**$t^2$, ingeschakeld bij 1** (pagina's 12–13). Volgens de tweede vorm, met $a = 1$:
+
+<Formula label="Een ingeschakelde parabool" tex="\mathcal{L}\big(u(t - 1)\,t^2\big) = e^{-s}\,\mathcal{L}\big((t + 1)^2\big) = e^{-s}\left(\frac{2}{s^3} + \frac{2}{s^2} + \frac{1}{s}\right)" cite="reading1" at="p. 13" />
+
+De functie is discontinu in 1, en de factor $e^{-s}$ legt vast waar (pagina's 13–14).
+
+**Een inverse Laplace-getransformeerde** (pagina's 14–16). Exponentiële factoren in een Laplace-getransformeerde betekenen dat het antwoord bestaat uit stukken die op verschillende tijdstippen worden ingeschakeld: scheid de stukken die bij elke exponentiële factor horen (pagina 14). (Het college zegt dat het antwoord discontinu is; hier is de functie zelf continu in $\pi$, en springt alleen haar afgeleide.) $\frac{1}{s^2 + 1}$ komt van $u(t)\sin t$; hier moet je de $u(t)$ laten staan, anders werkt de formule niet (pagina 14). Vermenigvuldigen met $e^{-\pi s}$ verschuift de functie (pagina 15):
+
+<Formula label="Inverse met een sprong" tex="\mathcal{L}^{-1}\left(\frac{1 + e^{-\pi s}}{s^2 + 1}\right) = u(t)\sin t + u(t - \pi)\sin(t - \pi) = \begin{cases} \sin t, & 0 \le t < \pi \\ 0, & t \ge \pi \end{cases}" cite="reading1" at="pp. 15–16" />
+
+omdat $\sin(t - \pi) = -\sin t$. Pas in deze vorm, gesplitst naar gevallen, is het antwoord te begrijpen (pagina's 15–16).
+
+<Plot variable="t" domain={[0, 8]} range={[-0.2, 1.2]} xLabel="t" yLabel="f(t)"
+  curves={[
+    { expr: "t < pi ? sin(t) : 0", label: "één boog van sin t" },
+    { expr: "t < 1 ? 0 : 1 - exp(-(t - 1))", label: "uitgewerkt voorbeeld (c)", dash: true }
+  ]}
+  caption="De inverse Laplace-getransformeerde van $(1 + e^{-\pi s})/(s^2 + 1)$, berekend uit de vorm met gevallen: één boog van $\sin t$, daarna 0. Gestreept: de oplossing $u(t - 1)(1 - e^{-(t - 1)})$ van $y' + y = u(t - 1)$ uit het uitgewerkte voorbeeld, die 0 blijft tot de invoer bij $t = 1$ wordt ingeschakeld." />
+
+<WorkedExample title="In- en uitschakelen">
+<Problem>
+(a) Bepaal de Laplace-getransformeerde van het blok $u(t - 2) - u(t - 4)$. (b) Bepaal $\mathcal{L}(u(t - 2)e^t)$. (c) Los $y' + y = u(t - 1)$, $y(0) = 0$ op. (d) Bepaal de inverse Laplace-getransformeerde van $\frac{e^{-3s}}{s^2}$.
+</Problem>
+<Step title="(a) Een blok">
+$\frac{e^{-2s} - e^{-4s}}{s}$.
+</Step>
+<Step title="(b) Een exponentiële functie, ingeschakeld bij 2">
+$e^{-2s}\mathcal{L}(e^{t + 2}) = e^{-2s}\cdot\frac{e^2}{s - 1}$, voor $s > 1$.
+</Step>
+<Step title="(c) Een stapvormige invoer">
+Het college lost geen vergelijking op; dit voorbeeld gebruikt de [Laplace-getransformeerde van een afgeleide](/courses/18-03/laplace-transform-of-derivatives). $sY + Y = \frac{e^{-s}}{s}$, dus $Y = e^{-s}\cdot\frac{1}{s(s + 1)} = e^{-s}\left(\frac1s - \frac{1}{s + 1}\right)$. De uitdrukking tussen haakjes komt van $1 - e^{-t}$, en $e^{-s}$ verschuift die: $y = u(t - 1)\left(1 - e^{-(t - 1)}\right)$, nul tot $t = 1$ en daarna stijgend naar 1.
+</Step>
+<Step title="(d) Een vertraagde hellingfunctie">
+$\frac{1}{s^2}$ komt van $u(t)\,t$, dus $\frac{e^{-3s}}{s^2}$ komt van $u(t - 3)(t - 3)$: nul tot 3, daarna een hellingfunctie (ramp) met helling 1.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $u(t)$ springt in 0 van 0 naar 1; de eenheidsblokfunctie $u(t - a) - u(t - b)$ houdt alleen het stuk tussen $a$ en $b$ over.
+- De inverse Laplace-getransformeerde wordt uniek doordat je haar nul neemt voor $t < 0$.
+- $\mathcal{L}(u(t - a)f(t - a)) = e^{-as}F(s)$, of $\mathcal{L}(u(t - a)f(t)) = e^{-as}\mathcal{L}(f(t + a))$; voor $f(t - a)$ alleen is er geen formule.
+- Een factor $e^{-as}$ in een Laplace-getransformeerde markeert een inschakelmoment bij $t = a$, waar de functie of een afgeleide kan springen; schrijf het antwoord in de vorm met gevallen.

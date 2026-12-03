@@ -1,0 +1,118 @@
+---
+translatedFrom: "952b602b71c5"
+status: reviewed
+title: "Lineaire stelsels met constante coëfficiënten: eigenwaarden en eigenvectoren"
+summary: "Het stelsel van het ei, x′ = −2x + 2y, y′ = 2x − 5y, wordt in matrixvorm x′ = Ax met A = [−2 2; 2 −5], en zijn oplossing c₁(1, ½)e^(−t) + c₂(1, −2)e^(−6t) is een som van constante vectoren die elk met één exponentiële functie vermenigvuldigd zijn. Probeer dus x = αe^(λt), met dezelfde λ in elke component. Invullen laat de exponentiële functie wegvallen en laat het algebraïsche stelsel (A − λI)α = 0 over, dat precies dan een oplossing ongelijk aan nul heeft als det(A − λI) = 0. Voor een 2 × 2-matrix is deze karakteristieke vergelijking λ² − (tr A)λ + det A = 0; haar wortels zijn de eigenwaarden, en bij elk ervan zijn de oplossingen α ongelijk aan nul de eigenvectoren. Voor het ei is dat λ = −1 met α = (2, 1) en λ = −6 met α = (1, −2), en superpositie geeft de algemene oplossing, dezelfde als door eliminatie."
+quiz:
+  - question: "Wat is de karakteristieke vergelijking van $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$?"
+    choices: ["$\\lambda^2 - 4\\lambda + 3 = 0$", "$\\lambda^2 + 4\\lambda + 3 = 0$", "$\\lambda^2 - 4\\lambda - 3 = 0$", "$\\lambda^2 - 3 = 0$"]
+    explanation: "$\\lambda^2 - (\\mathrm{tr}\\,A)\\lambda + \\det A$ met spoor 4 en determinant $4 - 1 = 3$."
+  - question: "Wanneer heeft $(A - \\lambda I)\\alpha = 0$ een oplossing $\\alpha$ ongelijk aan nul?"
+    choices: ["Precies wanneer $\\det(A - \\lambda I) = 0$", "Altijd", "Nooit", "Wanneer $\\lambda = 0$"]
+    explanation: "Een vierkant homogeen stelsel heeft precies dan een niet-triviale oplossing als zijn determinant nul is."
+  - question: "Als na het invullen van een eigenwaarde de twee vergelijkingen voor $(a_1, a_2)$ GEEN veelvouden van elkaar zijn, dan…"
+    choices: ["zit er een fout in: in het invullen of in de eigenwaarde", "is de eigenvector (0, 0)", "heeft het stelsel geen oplossing", "gebruik je alleen de eerste vergelijking"]
+    explanation: "Bij een eigenwaarde zijn de twee vergelijkingen altijd afhankelijk; dat is een ingebouwde controle."
+flashcards:
+  - front: "Eigenwaardemethode voor $\\vec x' = A\\vec x$"
+    back: "Probeer $\\vec x = \\vec\\alpha\\,e^{\\lambda t}$. Dan geldt $(A - \\lambda I)\\vec\\alpha = 0$; los $\\det(A - \\lambda I) = 0$ op naar de eigenwaarden, bepaal dan bij elk de eigenvector; pas superpositie toe."
+  - front: "Karakteristieke vergelijking van een 2 × 2-matrix"
+    back: "$\\lambda^2 - (\\mathrm{tr}\\,A)\\lambda + \\det A = 0$, met $\\mathrm{tr}\\,A = a + d$ en $\\det A = ad - bc$."
+  - front: "Algemene oplossing, verschillende reële eigenwaarden"
+    back: "$\\vec x = c_1\\vec\\alpha_1e^{\\lambda_1t} + c_2\\vec\\alpha_2e^{\\lambda_2t}$."
+leadsTo:
+  - "Wat je doet als de eigenwaarden samenvallen."
+---
+
+Dit college lost het [stelsel van het ei](/courses/18-03/first-order-systems) opnieuw op, met de methode die je in de praktijk normaal gebruikt; eliminatie (elimination) is vooral voor wie elke andere methode vergeten is (transcript, pagina 1). Het gebruikt matrices, die als voorkennis gelden; $2 \times 2$ en $3 \times 3$ zijn genoeg (pagina's 1–2).
+
+## Matrixvorm
+
+Met $x = T_1$ en $y = T_2$ waren het stelsel van het ei en zijn oplossing door eliminatie (transcript, pagina 1)
+
+<Formula label="Het stelsel van het ei nog eens" tex="x' = -2x + 2y, \quad y' = 2x - 5y; \qquad x = c_1e^{-t} + c_2e^{-6t}, \quad y = \frac{c_1}{2}e^{-t} - 2c_2e^{-6t}" cite="reading1" at="p. 1" />
+
+Een kolomvector (column vector) differentieer je door elk element (entry) te differentiëren; dan is het stelsel één matrixvergelijking (pagina 2):
+
+<Formula label="Matrixvorm" tex="\begin{pmatrix} x \\ y \end{pmatrix}' = \begin{pmatrix} -2 & 2 \\ 2 & -5 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}" cite="reading1" at="p. 2" />
+
+De oplossing is een som van twee kolomvectoren. Haal uit elk ervan alles wat scalair is naar buiten, constanten vooraan en functies achteraan, de gebruikelijke volgorde omdat dat beter leest (pagina's 2–3):
+
+<Formula label="Oplossing in vectorvorm" tex="\begin{pmatrix} x \\ y \end{pmatrix} = c_1\begin{pmatrix} 1 \\ 1/2 \end{pmatrix}e^{-t} + c_2\begin{pmatrix} 1 \\ -2 \end{pmatrix}e^{-6t}" cite="reading1" at="p. 3" />
+
+## De proefoplossing
+
+Matrices worden pas sinds ongeveer de jaren 1950 gebruikt om stelsels differentiaalvergelijkingen op te lossen (transcript, pagina 4). De voor de hand liggende gok, een andere exponentiële functie in elke component, werkt niet. De oplossing hierboven laat zien waarom: elk stuk is een **constante vector maal één exponentiële functie**, dezelfde in beide componenten (pagina 4). Probeer dus de proefoplossing (trial solution)
+
+<Formula label="Proefoplossing" tex="\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} a_1 \\ a_2 \end{pmatrix}e^{\lambda t}" cite="reading1" at="p. 4" />
+
+Bij het invullen haalt de afgeleide $\lambda$ naar voren, en de exponentiële functie valt weg: de analyse is teruggebracht tot algebra, net als bij de Laplacetransformatie (Laplace transform; pagina 5). Uitgeschreven (pagina 6):
+
+<Formula label="Algebraïsche vergelijkingen" tex="\lambda a_1 = -2a_1 + 2a_2, \qquad \lambda a_2 = 2a_1 - 5a_2" cite="reading1" at="p. 6" />
+
+Twee niet-lineaire vergelijkingen met drie onbekenden lijken hopeloos. Er is maar één idee nodig: degradeer $\lambda$ tot een parameter. Dan zijn de vergelijkingen **lineair en homogeen** (linear and homogeneous) in $a_1$, $a_2$ (pagina 6):
+
+<Formula label="Homogeen lineair stelsel" tex="(-2 - \lambda)\,a_1 + 2a_2 = 0, \qquad 2a_1 + (-5 - \lambda)\,a_2 = 0" cite="reading1" at="p. 6" />
+
+## De karakteristieke vergelijking
+
+Een vierkant homogeen stelsel heeft altijd de triviale oplossing (trivial solution) $a_1 = a_2 = 0$, die hier betekent dat het ei voorgoed op 0 blijft: niet interessant (transcript, pagina 7). Het heeft precies dan een niet-triviale oplossing als de determinant van de coëfficiënten nul is (pagina 7):
+
+<Formula label="Karakteristieke vergelijking van het ei" tex="\begin{vmatrix} -2 - \lambda & 2 \\ 2 & -5 - \lambda \end{vmatrix} = (\lambda + 2)(\lambda + 5) - 4 = \lambda^2 + 7\lambda + 6 = 0" cite="reading1" at="p. 7" />
+
+dezelfde karakteristieke vergelijking (characteristic equation) die eliminatie opleverde, met $\lambda$ in plaats van $r$ (pagina 7). Haar wortels zijn $\lambda = -1$ en $\lambda = -6$ (pagina 8).
+
+**Bepaal bij elke wortel $(a_1, a_2)$** (pagina's 8–10).
+
+- $\lambda = -1$: de vergelijkingen worden $-a_1 + 2a_2 = 0$ en $2a_1 - 4a_2 = 0$. De tweede is tweemaal de eerste, zoals het hoort: anders zou de enige oplossing nul zijn. Dit is een ingebouwde controle; als de vergelijkingen geen veelvouden van elkaar zijn, controleer dan eerst het invullen en daarna $\lambda$ (pagina's 8–9). Met $a_2 = 1$ krijg je $(2, 1)$, en de oplossing $\begin{pmatrix} 2 \\ 1 \end{pmatrix}e^{-t}$ (pagina 9).
+- $\lambda = -6$: $4a_1 + 2a_2 = 0$ en $2a_1 + a_2 = 0$; met $a_1 = 1$ is $a_2 = -2$, wat $\begin{pmatrix} 1 \\ -2 \end{pmatrix}e^{-6t}$ geeft (pagina's 9–10).
+
+Door superpositie (superposition), omdat de twee oplossingen geen veelvouden van elkaar zijn (pagina 10):
+
+<Formula label="Algemene oplossing" tex="\begin{pmatrix} x \\ y \end{pmatrix} = \tilde c_1\begin{pmatrix} 2 \\ 1 \end{pmatrix}e^{-t} + \tilde c_2\begin{pmatrix} 1 \\ -2 \end{pmatrix}e^{-6t}" cite="reading1" at="p. 10" />
+
+dezelfde als eerder, met $\tilde c_1 = c_1/2$ en $\tilde c_2 = c_2$ (pagina 10). De twee methoden komen alleen samen bij de karakteristieke vergelijking: haar wortels horen wezenlijk bij het probleem (pagina's 10–11).
+
+<Plot variable="x" domain={[-5, 45]} range={[-10, 50]} xLabel="x (dooier)" yLabel="y (eiwit)"
+  curves={[
+    { x: "50*exp(-s) - 10*exp(-6*s)", y: "25*exp(-s) + 20*exp(-6*s)", range: [0, 6], label: "oplossing voor het ei" },
+    { expr: "x/2", label: "richting (2, 1)", dash: true },
+    { expr: "-2*x", label: "richting (1, −2)", dash: true }
+  ]}
+  caption="De temperaturen van het ei als kromme in het $(x, y)$-vlak, berekend uit de oplossing met de beginwaarden uit college 24, $x(0) = 40$, $y(0) = 45$: het snelle deel $e^{-6t}$ langs de richting $(1, -2)$ sterft het eerst uit, en daarna nadert de kromme de oorsprong langs de langzame eigenvector $(2, 1)$." />
+
+## De algemene methode
+
+Voor een algemeen $2 \times 2$-stelsel $\begin{pmatrix} x \\ y \end{pmatrix}' = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}$ geven dezelfde stappen (transcript, pagina's 11–12)
+
+<Formula label="Karakteristieke vergelijking van een $2 \times 2$-matrix" tex="\begin{vmatrix} a - \lambda & b \\ c & d - \lambda \end{vmatrix} = \lambda^2 - (a + d)\,\lambda + (ad - bc) = \lambda^2 - (\mathrm{tr}\,A)\,\lambda + \det A = 0" cite="reading1" at="p. 12" />
+
+waarin het **spoor** (trace) $\mathrm{tr}\,A = a + d$ de som van de diagonaalelementen is (pagina 12). (Het transcript zegt hier "$a$ plus $b$".) Onthoud deze vergelijking en schrijf haar meteen op, zonder de afleiding over te doen, en let op het minteken (pagina's 12–13). Haar wortels $\lambda_1$, $\lambda_2$, hier reëel en verschillend, zijn de **eigenwaarden** (eigenvalues) van $A$: verstopt in de elementen, maar het zijn de getallen die het stelsel besturen (pagina 13). Het Engelse woord "eigenvalue" mengt Duits en Engels; sommigen geven de voorkeur aan "characteristic values", en oudere boeken zeggen "proper values", "proper" in de betekenis van "eigen aan de matrix" (pagina's 13–14). Bij elke $\lambda_i$ zijn de oplossingen $\vec\alpha_i$ ongelijk aan nul van $(A - \lambda_iI)\vec\alpha = 0$ de **eigenvectoren** die erbij horen (pagina 14), en (pagina 15)
+
+<Formula label="Algemene oplossing, verschillende eigenwaarden" tex="\vec x = c_1\,\vec\alpha_1\,e^{\lambda_1t} + c_2\,\vec\alpha_2\,e^{\lambda_2t}" cite="reading1" at="p. 15" />
+
+**Verkorte vorm**, die ook geldt voor $n \times n$-stelsels (pagina's 15–16). Het stelsel is $\vec x\,' = A\vec x$; de proefoplossing $\vec x = \vec\alpha\,e^{\lambda t}$ geeft $A\vec\alpha = \lambda\vec\alpha$. Een scalair van een matrix aftrekken mag niet; als je het uitschrijft, zie je dat $\lambda$ van de hoofddiagonaal (main diagonal) af gaat, en dat is wat $\lambda I$ doet (pagina 16):
+
+<Formula label="Eigenwaardevergelijking" tex="(A - \lambda I)\,\vec\alpha = 0, \qquad \det(A - \lambda I) = 0" cite="reading1" at="p. 16" />
+
+<WorkedExample title="Een stelsel dat groeit">
+<Problem>
+Los $x' = x + 2y$, $y' = 2x + y$ op, eerst in het algemeen, dan met $x(0) = 3$, $y(0) = 1$.
+</Problem>
+<Step title="Eigenwaarden">
+$\mathrm{tr}\,A = 2$ en $\det A = 1 - 4 = -3$, dus $\lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1) = 0$: $\lambda = 3$ en $\lambda = -1$.
+</Step>
+<Step title="Eigenvectoren">
+$\lambda = 3$: $-2a_1 + 2a_2 = 0$ (en $2a_1 - 2a_2 = 0$), dus $(1, 1)$. $\lambda = -1$: $2a_1 + 2a_2 = 0$, dus $(1, -1)$. De algemene oplossing is $c_1\begin{pmatrix} 1 \\ 1 \end{pmatrix}e^{3t} + c_2\begin{pmatrix} 1 \\ -1 \end{pmatrix}e^{-t}$.
+</Step>
+<Step title="Beginwaarden">
+$c_1 + c_2 = 3$ en $c_1 - c_2 = 1$, dus $c_1 = 2$, $c_2 = 1$: $x = 2e^{3t} + e^{-t}$, $y = 2e^{3t} - e^{-t}$. De positieve eigenwaarde laat de oplossing groeien.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Schrijf het stelsel als $\vec x\,' = A\vec x$ en probeer $\vec x = \vec\alpha\,e^{\lambda t}$, één exponentiële functie voor alle componenten.
+- Dat geeft $(A - \lambda I)\vec\alpha = 0$: oplossingen ongelijk aan nul vragen $\det(A - \lambda I) = 0$, voor $2 \times 2$-matrices $\lambda^2 - (\mathrm{tr}\,A)\lambda + \det A = 0$.
+- De wortels zijn de eigenwaarden; bij elk ervan hoort een eigenvector (de vergelijkingen moeten afhankelijk zijn, een controle).
+- Met verschillende reële eigenwaarden geldt $\vec x = c_1\vec\alpha_1e^{\lambda_1t} + c_2\vec\alpha_2e^{\lambda_2t}$.

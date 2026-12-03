@@ -1,0 +1,110 @@
+---
+translatedFrom: "a0af4335f0c5"
+status: reviewed
+title: "Laplace-getransformeerden van afgeleiden en het oplossen van beginwaardeproblemen"
+summary: "De Laplace-integraal convergeert als f van exponentiële orde is: |f(t)| ≤ ce^(kt) voor alle t ≥ 0. De sinus en elke macht tⁿ voldoen; 1/t niet (de integraal divergeert in 0), en e^(t²) ook niet, want die groeit te snel. Partiële integratie geeft L(f′) = sF(s) − f(0), en twee keer toegepast L(f″) = s²F(s) − sf(0) − f′(0), zodat de beginwaarden in de getransformeerde terechtkomen. Om een beginwaardeprobleem op te lossen, transformeer je de vergelijking en de beginvoorwaarden, los je de algebraïsche vergelijking die je krijgt op naar Y(s), een rationale functie, en transformeer je terug met breuksplitsing. Voor y″ − y = e^(−t), y(0) = 1, y′(0) = 0 geeft dat y = (3/4)e^t + (1/4)e^(−t) − (1/2)te^(−t), met de constanten al ingebouwd."
+quiz:
+  - question: "Wat is $\\mathcal{L}(f')$?"
+    choices: ["$sF(s) - f(0)$", "$sF(s)$", "$F(s)/s$", "$F'(s)$"]
+    explanation: "Integreer $\\int_0^\\infty e^{-st}f'(t)\\,dt$ partieel; de randterm in 0 geeft $-f(0)$."
+  - question: "Welke functie is NIET van exponentiële orde?"
+    choices: ["$e^{t^2}$", "$t^{100}$", "$\\sin t$", "$e^{5t}$"]
+    explanation: "$e^{t^2}/e^{kt} = e^{t(t - k)}$ groeit onbegrensd voor elke $k$, dus geen enkele constante $c$ maakt $ce^{kt}$ tot een bovengrens."
+  - question: "Transformeren van $y'' + 4y = 0$, $y(0) = 2$, $y'(0) = 6$ geeft $Y(s) = $…"
+    choices: ["$\\frac{2s + 6}{s^2 + 4}$", "$\\frac{2s + 6}{s^2 - 4}$", "$\\frac{6}{s^2 + 4}$", "$\\frac{2}{s}$"]
+    explanation: "$s^2Y - 2s - 6 + 4Y = 0$, dus $Y = (2s + 6)/(s^2 + 4)$, de getransformeerde van $2\\cos 2t + 3\\sin 2t$."
+flashcards:
+  - front: "Exponentiële orde"
+    back: "$|f(t)| \\le ce^{kt}$ voor alle $t \\ge 0$, met zekere constanten $c, k$. Dat garandeert dat de Laplace-getransformeerde bestaat voor $s > k$."
+  - front: "Getransformeerden van afgeleiden"
+    back: "$\\mathcal{L}(f') = sF - f(0)$; $\\mathcal{L}(f'') = s^2F - sf(0) - f'(0)$."
+  - front: "Een beginwaardeprobleem oplossen met de Laplacetransformatie"
+    back: "Transformeer de vergelijking en de beginwaarden; los de algebraïsche vergelijking op naar $Y(s)$; transformeer terug, met breuksplitsing."
+leadsTo:
+  - "De convolutieformule: de inverse transformatie van een product."
+---
+
+Dit college laat zien hoe de [Laplacetransformatie](/courses/18-03/laplace-transform-introduction) (Laplace transform) lineaire vergelijkingen met constante coëfficiënten (constant coefficients) oplost. Daarvoor is de getransformeerde (transform) van een afgeleide nodig, en eerst een garantie dat getransformeerden bestaan (transcript, pagina 1).
+
+## Functies van exponentiële orde
+
+De getransformeerde is een oneigenlijke integraal (improper integral), en zulke integralen hoeven niet te convergeren: $\int_0^\infty t\,dt$ heeft geen waarde (transcript, pagina 1). De integraal convergeert als $f$ niet zo snel groeit dat $e^{-st}$ haar niet omlaag kan trekken (pagina 1). De voorwaarde (pagina 2): $f$ is **van exponentiële orde** (exponential type) als
+
+<Formula label="Exponentiële orde" tex="|f(t)| \le c\,e^{kt} \quad \text{voor alle } t \ge 0" cite="reading1" at="p. 2" />
+
+voor zekere positieve constanten $c$ en $k$. De absolute waarde staat er omdat grote negatieve waarden ook problemen geven, en negatieve $t$ doet er niet toe (pagina 2). Zulke exponentiële functies kunnen heel snel groeien: $e^{100t}$ ziet er in elke grafiek verticaal uit (pagina 2).
+
+**Voorbeelden** (pagina's 2–5).
+
+- $\sin t$: $|\sin t| \le 1$, dus $c = 1$, $k = 0$ (pagina's 2–3).
+- $t^n$: $t^n \le Me^t$ voor een zekere $M$ (pagina 3). Het quotiënt $t^n/e^t$ is continu, begint bij 0 en gaat naar 0 als $t \to \infty$, door $n$ keer de regel van l'Hôpital (L'Hôpital's rule) toe te passen; het heeft dus een maximum $M$ (pagina's 3–4).
+- $\frac1t$ niet: bij 0 gedraagt de integraal zich als $\int dt/t$, die divergeert, dus de functie heeft geen Laplace-getransformeerde (pagina's 4–5).
+- $e^{t^2}$ niet, omdat deze functie te snel groeit: wat $k$ ook is, $t^2 > kt$ zodra $t > k$ (pagina 5). Mattuck zegt dat hij zo'n functie nog nooit in een natuurkundig probleem heeft gezien (pagina 5). Haar verwant $e^{-t^2}$, de klokkromme (bell curve), gedraagt zich heel netjes (pagina 6).
+
+<Plot variable="t" domain={[0, 12]} range={[0, 1.6]} xLabel="t" yLabel="t³/e^t"
+  curves={[{ expr: "t^3 * exp(-t)", label: "t³/e^t" }]}
+  points={[{ x: 3, y: 1.344, label: "max" }]}
+  caption="Waarom $t^3$ van exponentiële orde is: het quotiënt $t^3/e^t$, berekend uit de formule, begint bij 0, gaat weer naar 0 en heeft een maximum $27/e^3 \approx 1.34$ bij $t = 3$, dus $t^3 \le 1.35\,e^t$ voor alle $t \ge 0$." />
+
+## Het plan
+
+De Laplacetransformatie vraagt om een **beginwaardeprobleem** (initial value problem): een vergelijking, bijvoorbeeld $y'' + Ay' + By = h(t)$, samen met $y(0)$ en $y'(0)$ (transcript, pagina 6). Als er geen waarden gegeven zijn, noem ze dan $a$ en $b$ en neem ze mee (pagina's 6–7). Daarna (pagina's 7–8):
+
+1. Neem de Laplacetransformatie van de vergelijking en de beginwaarden. Er komt een **algebraïsche** vergelijking (algebraic equation) uit voor $Y(s)$, de getransformeerde van de oplossing: helemaal zonder afgeleiden.
+2. Los die op naar $Y$. Dit is de makkelijke stap, en $Y$ komt er altijd uit als een rationale functie (rational function) van $s$.
+3. Neem de inverse transformatie (inverse transform) om $y(t)$ te krijgen. Dit is de moeilijke stap: breuksplitsing (partial fractions) en tabellen.
+
+Het lijkt een omweg om een berg heen, maar de directe weg is juist de moeilijke (pagina 8).
+
+## Getransformeerden van afgeleiden
+
+Begin bij de definitie en pas partiële integratie (integration by parts) toe: integreer $f'$ en differentieer $e^{-st}$ (transcript, pagina's 8–10):
+
+<Formula label="Partiële integratie" tex="\mathcal{L}(f') = \int_0^{\infty}e^{-st}f'(t)\,dt = \Big[e^{-st}f(t)\Big]_0^{\infty} + s\int_0^{\infty}e^{-st}f(t)\,dt" cite="reading1" at="pp. 9–10" />
+
+Bij de bovengrens gaat $f(t)/e^{st} \to 0$: precies hier is de exponentiële orde nodig, voor $s > k$ (pagina 10). Bij de ondergrens geeft de randterm $-f(0)$, dus de waarde in 0 moet bekend zijn: daarom is een beginwaardeprobleem nodig (pagina 11). Hieruit volgt (pagina 11)
+
+<Formula label="Getransformeerde van een afgeleide" tex="\mathcal{L}(f') = s\,F(s) - f(0)" cite="reading1" at="p. 11" />
+
+Vermenigvuldigen met $s$ komt overeen met differentiëren, met een correctie voor de beginwaarde (pagina 11). Integreer voor de tweede afgeleide niet twee keer partieel; zie $f''$ als de afgeleide van $f'$ en gebruik de formule twee keer (pagina's 11–12):
+
+<Formula label="Getransformeerde van een tweede afgeleide" tex="\mathcal{L}(f'') = s\,\mathcal{L}(f') - f'(0) = s^2F(s) - s\,f(0) - f'(0)" cite="reading1" at="p. 12" />
+
+De hoofdterm is $s^2F(s)$; de rest zijn "meereizigers", de beginwaarden, die je niet mag vergeten (pagina's 12–13).
+
+## Een voorbeeld
+
+Los op (transcript, pagina's 13–19)
+
+<Formula label="Het beginwaardeprobleem" tex="y'' - y = e^{-t}, \qquad y(0) = 1, \quad y'(0) = 0" cite="reading1" at="pp. 13–15" />
+
+Met operatoren kost dit verschillende stappen: de homogene oplossing (complementary solution) uit $e^t$ en $e^{-t}$, een particuliere oplossing (particular solution) met de extra formule omdat $-1$ een karakteristieke wortel (characteristic root) is, en dan twee vergelijkingen voor de constanten (pagina's 13–14). Transformeer in plaats daarvan (pagina's 14–15): $s^2Y - s - 0 - Y = \frac{1}{s + 1}$. Neem de termen met $Y$ samen en breng de rest naar de andere kant, $(s^2 - 1)Y = \frac{1}{s + 1} + s$, en ontbind de noemer volledig in factoren (pagina's 15–16):
+
+<Formula label="Oplossen naar $Y$" tex="Y = \frac{s^2 + s + 1}{(s + 1)^2(s - 1)} = \frac{-1/2}{(s + 1)^2} + \frac{1/4}{s + 1} + \frac{3/4}{s - 1}" cite="reading1" at="pp. 16–18" />
+
+De afdekmethode (cover-up method) geeft $\frac{3}{4}$ (vul $s = 1$ in) en $-\frac{1}{2}$ (dek $(s + 1)^2$ af, vul $s = -1$ in). De coëfficiënt van $\frac{1}{s + 1}$ vind je zo niet; $s = 0$ invullen geeft $-1 = -\frac{1}{2} + c - \frac{3}{4}$, dus $c = \frac{1}{4}$ (pagina's 17–18). Met een aparte term voor elke macht van $s + 1$ blijven de tellers constant (pagina's 16–17). Ten slotte is $\frac{1}{s^2}$ de getransformeerde van $t$, en de verschuivingsformule (shift formula) maakt van $\frac{1}{(s + 1)^2}$ de functie $te^{-t}$ (pagina's 18–19):
+
+<Formula label="Oplossing" tex="y = \frac{3}{4}\,e^{t} + \frac{1}{4}\,e^{-t} - \frac{1}{2}\,t\,e^{-t}" cite="reading1" at="pp. 18–19" />
+
+De laatste term is wat de particuliere oplossing zou zijn geweest; de andere vormen samen het homogene deel, met de constanten die de methode al heeft ingevuld (pagina 19).
+
+<WorkedExample title="Nog twee beginwaardeproblemen">
+<Problem>
+Los op met de Laplacetransformatie: (a) $y'' + 4y = 0$, $y(0) = 2$, $y'(0) = 6$; (b) $y' + 3y = 6$, $y(0) = 1$. (c) Bepaal een constante $M$ met $t^3 \le Me^t$ voor alle $t \ge 0$.
+</Problem>
+<Step title="(a) Een trilling">
+$s^2Y - 2s - 6 + 4Y = 0$, dus $Y = \frac{2s + 6}{s^2 + 4} = 2\cdot\frac{s}{s^2 + 4} + 3\cdot\frac{2}{s^2 + 4}$, en $y = 2\cos 2t + 3\sin 2t$.
+</Step>
+<Step title="(b) Een vergelijking van de eerste orde">
+$sY - 1 + 3Y = \frac6s$, dus $Y = \frac{s + 6}{s(s + 3)}$. De afdekmethode geeft $\frac{2}{s} - \frac{1}{s + 3}$, dus $y = 2 - e^{-3t}$. Controle: $y(0) = 1$ en $y' + 3y = 3e^{-3t} + 6 - 3e^{-3t} = 6$.
+</Step>
+<Step title="(c) Een bovengrens">
+De afgeleide van $t^3e^{-t}$ is $(3t^2 - t^3)e^{-t}$, nul bij $t = 3$, waar de functie de waarde $27e^{-3} \approx 1.344$ heeft. Dus $M = 1.35$ voldoet.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $f$ is van exponentiële orde als $|f| \le ce^{kt}$; dan bestaat $F(s)$ voor $s > k$. Machten $t^n$ ($n \ge 0$) en sinusoïden voldoen; $1/t$ en $e^{t^2}$ niet.
+- $\mathcal{L}(f') = sF - f(0)$, $\mathcal{L}(f'') = s^2F - sf(0) - f'(0)$.
+- Transformeer het beginwaardeprobleem, los algebraïsch op naar $Y(s)$, transformeer terug met breuksplitsing; de beginwaarden zitten er al in.

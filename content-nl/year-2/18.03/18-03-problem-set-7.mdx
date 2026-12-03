@@ -1,0 +1,758 @@
+---
+translatedFrom: "44c5a6045b3c"
+status: reviewed
+title: "Opgavenset 7: regels van de Laplacetransformatie, en daarmee de respons op een stoot, een stap en een hellingfunctie"
+summary: Drie opgaven over de Laplacetransformatie, en één opgave die je mag overslaan. Je bepaalt de Laplace-getransformeerde van f(at) met een substitutie, bewijst de convolutieformule met een dubbele integraal en transformeert een blokfunctie; je bepaalt de eenheidsstootrespons en de eenheidsstaprespons van een operator van de eerste orde in het frequentiedomein, en zijn respons op een hellingfunctie op drie manieren; en je bepaalt de eenheidsstootresponsen van een operator van de tweede orde en een van de vierde orde met breuksplitsing.
+---
+
+Deze set oefent vijf lessen: [de Laplacetransformatie (Laplace transform)](/courses/18-03/laplace-transform-introduction), [Laplace-getransformeerden van afgeleiden (transforms of derivatives)](/courses/18-03/laplace-transform-of-derivatives), [de convolutieformule (convolution formula)](/courses/18-03/convolution), [de eenheidsstap en discontinue invoer (unit step and discontinuous inputs)](/courses/18-03/laplace-discontinuous-inputs), en [stootvormige invoer, de deltafunctie en de gewichtsfunctie (impulse inputs, delta function, weight function)](/courses/18-03/impulse-inputs-delta-function). De pagina volgt Problem Set 7 van MIT, in onze eigen woorden.
+
+Het blad van MIT heeft twee delen. Deel II bevat de drie eigen opgaven van MIT (68 punten), en de uitwerkingen van MIT staan op OpenCourseWare. Alle drie staan hieronder uitgeschreven, met hints en uitwerkingen in onze eigen woorden, volgens de methode van de uitwerkingen van MIT en opnieuw onafhankelijk gecontroleerd. Waar de uitwerkingen van MIT een stuk weglaten, is de uitwerking van onszelf, en dat zegt de pagina dan. Deel I (bij MIT 28 punten) is een lijst kortere oefeningen; de laatste paragraaf van deze pagina somt ze op.
+
+MIT nummert elke opgave naar de dag van haar college in de kalender van het voorjaar van 2010, en die nummers verschillen van de collegenummers van deze site. Opgave 26 van MIT hoort hier bij college 19, 21 en 22, Opgave 27 bij college 20, 21 en 23, en Opgave 28 bij college 19, 20 en 23.
+
+Twee woorden van MIT. In deze set heet de gewichtsfunctie $w(t)$ van de lessen de **eenheidsstootrespons** (unit impulse response), en de respons op de eenheidsstap $u(t)$ is de **eenheidsstaprespons** (unit step response) $v(t)$, zoals in [Opgavenset 6](/courses/18-03/18-03-problem-set-6). De variabele $s$ van de Laplace-getransformeerde (transform) is het **frequentiedomein** (frequency domain), en $t$ is het **tijdsdomein** (time domain). Deze pagina schrijft de Laplace-getransformeerde als $\mathcal{L}(f)$ of $F(s)$, zoals de lessen doen (MIT schrijft $\mathcal{L}[f]$).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `exp(-b*t/a)/a`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `a`, `b`, `s` en `t` voor $a$, $b$, $s$ en $t$, `exp(-t)` voor $e^{-t}$, `sinh(t)` en `cosh(t)` voor de hyperbolische functies (hyperbolic functions), en `sqrt(2)` voor $\sqrt{2}$. Een getalvak wil een decimaal getal, en de vraag zegt hoe nauwkeurig je waarde moet zijn: houd alle cijfers aan die je rekenmachine laat zien terwijl je rekent. De punten van elk onderdeel zijn die van MIT, overgenomen uit zijn uitwerkingen; hoe de punten van een onderdeel over zijn antwoordvakken verdeeld zijn, is onze keuze, en dat geldt ook voor de punten van de opgave die je mag overslaan. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je iets moet aantonen of controleren, hebben geen antwoordvak, of een vak voor maar een stukje ervan: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 26
+
+<Exercise id="p26" title="Drie feiten over de Laplacetransformatie" points={26} mit="Part II, Problem 26">
+
+De Laplace-getransformeerde van een functie $f(t)$ is gedefinieerd door een integraal ([de les](/courses/18-03/laplace-transform-introduction)):
+
+<Formula label="De Laplacetransformatie" tex="F(s) = \mathcal{L}(f) = \int_0^{\infty}f(t)\,e^{-st}\,dt" cite="solutions" at="Problem 26(a), p. 1" />
+
+Elk onderdeel van deze opgave gaat terug naar die integraal.
+
+<Part label="a" points={10}>
+
+Laat $F(s)$ de Laplace-getransformeerde van $f(t)$ zijn, en laat $a > 0$. Bepaal een formule voor de Laplace-getransformeerde van $g(t) = f(at)$, uitgedrukt in $F$, door de integraal uit te schrijven en van variabele te wisselen. Controleer daarna je formule: bereken $\mathcal{L}(f(t))$ en $\mathcal{L}(f(at))$ voor $f(t) = t^n$ met de bekende Laplace-getransformeerden en regels, en vergelijk ze.
+
+<Hint>
+
+Schrijf $G(s) = \int_0^{\infty}f(at)\,e^{-st}\,dt$. Dit zou op de integraal voor $F$ lijken als de functie in de integratievariabele zelf genomen werd.
+
+</Hint>
+
+<Hint>
+
+Neem $p = at$ als nieuwe variabele. Vervang $t$ in de exponent en $dt$, en ga na wat er met de twee grenzen gebeurt (hier gebruik je $a > 0$). Lees de nieuwe exponent daarna als $e^{-(\text{iets})\,p}$.
+
+</Hint>
+
+<Answer id="p26-a" label="$\mathcal{L}(f(at)) =$"
+  choices={["a·F(as)", "F(s/a)", "(1/a)·F(s/a)", "(1/a)·F(as)"]} answer={2} />
+
+<Answer id="p26-a-cube" label="Voor $f(t) = t^3$ (het geval $n = 3$, onze eigen keuze): $\mathcal{L}(f(at)) =$" expr="6*a^3/s^4"
+  vars={{ a: [0.5, 2], s: [0.5, 3] }}
+  names={{ a: "a", s: "s" }}
+  mistakes={[
+    { expr: "6*a/s^4", hint: "(at)³ is a³t³: de constante komt er tot de derde macht uit." },
+    { expr: "6*a^4/s^4", hint: "Dat is alleen F(s/a). De substitutie maakt van dt ook een veelvoud van de nieuwe differentiaal, en die factor ontbreekt." },
+    { expr: "6*a^3/s^3", hint: "De Laplace-getransformeerde van t³ heeft s⁴ in de noemer: de macht van s is één hoger dan de macht van t." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De substitutie $p = at$ maakt van de integraal voor $G$ de integraal voor $F$, genomen in $s/a$ in plaats van $s$.
+
+<Step title="Wissel van variabele">
+
+Met $p = at$ is $t = p/a$ en $dt = dp/a$. Omdat $a > 0$, blijven de grenzen $0$ en $\infty$. (MIT noemt de nieuwe variabele $u$; deze pagina houdt $u$ voor de eenheidsstap.)
+
+<Formula label="De schaalregel" tex="G(s) = \int_0^{\infty}f(at)\,e^{-st}\,dt = \frac{1}{a}\int_0^{\infty}f(p)\,e^{-(s/a)p}\,dp = \frac{1}{a}\,F\!\left(\frac{s}{a}\right)" cite="solutions" at="Problem 26(a), p. 1" />
+
+</Step>
+
+<Step title="Controleer met een macht">
+
+Voor $f(t) = t^n$ geeft [de les](/courses/18-03/laplace-transform-introduction) $F(s) = \dfrac{n!}{s^{n+1}}$. Rechtstreeks: $g(t) = (at)^n = a^nt^n$, en door de lineariteit is $G(s) = \dfrac{a^n\,n!}{s^{n+1}}$. Met de regel:
+
+<Formula label="De regel voor een macht" tex="\frac{1}{a}\,F\!\left(\frac{s}{a}\right) = \frac{1}{a}\cdot\frac{n!}{(s/a)^{n+1}} = \frac{a^{n+1}}{a}\cdot\frac{n!}{s^{n+1}} = \frac{a^n\,n!}{s^{n+1}}" cite="solutions" at="Problem 26(a), p. 1" />
+
+De twee komen overeen. Voor $n = 3$ is dit $\dfrac{6a^3}{s^4}$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een tweede test, van onszelf: $f(t) = e^{-t}$ heeft $F(s) = \dfrac{1}{s + 1}$, en $f(at) = e^{-at}$ heeft de Laplace-getransformeerde $\dfrac{1}{s + a}$. De regel geeft $\dfrac{1}{a}\cdot\dfrac{1}{s/a + 1} = \dfrac{1}{s + a}$, hetzelfde. De regel is ook logisch: voor $a > 1$ doorloopt de functie $f(at)$ haar waarden $a$ keer zo snel, en haar Laplace-getransformeerde is langs de $s$-as $a$ keer zo breed opgerekt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={10}>
+
+Gebruik wat je weet over dubbele integralen (double integrals) ([variabelentransformatie (change of variables)](/courses/18-02/change-of-variables) in 18.02): toon aan dat uit $h(t) = f(t) * g(t)$ volgt dat $H(s) = F(s)\,G(s)$. Doe het in deze stappen. Schrijf $F(s) = \int_0^{\infty}f(x)\,e^{-sx}\,dx$ en $G(s) = \int_0^{\infty}g(y)\,e^{-sy}\,dy$; schrijf het product als een dubbele integraal; en ga over op nieuwe coördinaten met $x = t - \tau$, $y = \tau$. De convolutie (convolution) staat in de volgorde van MIT:
+
+<Formula label="Convolutie" tex="f(t) * g(t) = \int_0^{t}f(t - \tau)\,g(\tau)\,d\tau" cite="solutions" at="Problem 26(b), p. 1" />
+
+<Hint>
+
+Het product van twee enkele integralen met verschillende variabelen is één dubbele integraal. Over welk gebied van het $(x, y)$-vlak?
+
+</Hint>
+
+<Hint>
+
+In de nieuwe coördinaten heb je drie dingen nodig: waarin $x + y$ overgaat, de jacobiaan (Jacobian) van de transformatie, en de beschrijving van het gebied. Vertaal voor het gebied $x > 0$ en $y > 0$ in voorwaarden op $t$ en $\tau$.
+
+</Hint>
+
+<Answer id="p26-b-region" label="In de coördinaten $(t, \tau)$ is het gebied $x > 0$, $y > 0$"
+  choices={["alle t > 0 en alle τ > 0", "0 < t < τ", "0 < τ < t", "0 < τ < 1 en t > 0"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Het product $F(s)\,G(s)$ is een dubbele integraal over het eerste kwadrant (first quadrant). De nieuwe coördinaat $t = x + y$ levert de exponentiële functie $e^{-st}$, en wat er binnenin overblijft, is de convolutie.
+
+<Step title="Het product als dubbele integraal">
+
+<Formula label="Over het eerste kwadrant" tex="F(s)\,G(s) = \int_0^{\infty}\!\!\int_0^{\infty}f(x)\,e^{-sx}\,g(y)\,e^{-sy}\,dx\,dy = \int\!\!\int_R f(x)\,g(y)\,e^{-s(x + y)}\,dx\,dy" cite="solutions" at="Problem 26(b), p. 1" />
+
+waarbij $R$ het eerste kwadrant is, $x > 0$ en $y > 0$.
+
+</Step>
+
+<Step title="De nieuwe coördinaten">
+
+Met $x = t - \tau$ en $y = \tau$ krijgen we $x + y = t$. De jacobiaan is de determinant van de vier partiële afgeleiden van $x$ en $y$ naar $t$ en $\tau$:
+
+<Formula label="De jacobiaan" tex="\det\begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix} = 1, \qquad\text{dus}\qquad dx\,dy = dt\,d\tau" cite="solutions" at="Problem 26(b), p. 1" />
+
+Het gebied: $y > 0$ zegt $\tau > 0$, en $x > 0$ zegt $\tau < t$. Dus $t$ doorloopt alle positieve getallen, en bij een vaste $t$ loopt de variabele $\tau$ van $0$ tot $t$.
+
+</Step>
+
+<Step title="Zet het samen">
+
+<Formula label="De convolutieformule" tex="F(s)\,G(s) = \int_0^{\infty}\left(\int_0^{t}f(t - \tau)\,g(\tau)\,d\tau\right)e^{-st}\,dt = \int_0^{\infty}h(t)\,e^{-st}\,dt = H(s)" cite="solutions" at="Problem 26(b), p. 1" />
+
+De binnenste integraal is de convolutie $h(t) = f(t) * g(t)$, en de buitenste integraal is haar Laplace-getransformeerde.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een test van onszelf: $f = g = 1$. Dan is $f * g = \int_0^t d\tau = t$, met de Laplace-getransformeerde $\dfrac{1}{s^2}$, en $F(s)\,G(s) = \dfrac{1}{s}\cdot\dfrac{1}{s}$ is hetzelfde. [De les over convolutie](/courses/18-03/convolution) geeft dit bewijs met de variabelen $u$ en $v$ in plaats van $x$ en $y$, en met de twee functies in de andere volgorde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Laat $f(t) = 1$ voor $0 < t < 1$ en $f(t) = 0$ voor $t > 1$. Bepaal haar Laplace-getransformeerde uit de integraal die haar definieert. Voor welke $s$ convergeert de integraal (haar convergentiegebied, region of convergence)? (Het blad van MIT drukt de tweede voorwaarde af als $t > 0$, een drukfout: de uitwerking van MIT neemt $f = 0$ vanaf $t = 1$.)
+
+<Hint>
+
+Splits de integraal bij $t = 1$. Wat draagt het stuk van $1$ tot $\infty$ bij?
+
+</Hint>
+
+<Hint>
+
+Wat overblijft, is een integraal over een eindig interval van een continue functie. Kan die voor een of andere $s$ niet convergeren?
+
+</Hint>
+
+<Answer id="p26-c" label="Voor $s \ne 0$: $F(s) =$" expr="(1 - exp(-s))/s"
+  vars={{ s: [0.3, 4] }}
+  names={{ s: "s" }}
+  mistakes={[
+    { expr: "1/s", hint: "Dat is de Laplace-getransformeerde van de constante 1 voor alle t > 0. Deze f wordt bij t = 1 uitgeschakeld, dus de integraal stopt daar." },
+    { expr: "exp(-s)/s", hint: "Dat is de integraal van e^(−st) van 1 tot ∞, het stuk waar f gelijk is aan 0. Je hebt het stuk van 0 tot 1 nodig." },
+    { expr: "(exp(-s) - 1)/s", hint: "Voor positieve s is je antwoord negatief, maar de integrand is nooit negatief. Controleer het teken dat de primitieve (antiderivative) van e^(−st) meebrengt." }
+  ]} />
+
+<Answer id="p26-c-region" label="De integraal convergeert voor"
+  choices={["elk complex getal s", "s met een reëel deel groter dan 0, en geen andere s", "s met een reëel deel groter dan 1, en geen andere s", "reële s, en geen andere s"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De functie is nul na $t = 1$, dus de oneigenlijke integraal (improper integral) is in werkelijkheid een integraal van $0$ tot $1$.
+
+<Step title="De integraal">
+
+<Formula label="De Laplace-getransformeerde van het blok" tex="F(s) = \int_0^{1}e^{-st}\,dt + \int_1^{\infty}0\cdot e^{-st}\,dt = \left[\frac{e^{-st}}{-s}\right]_0^1 = \frac{1 - e^{-s}}{s}" cite="solutions" at="Problem 26(c), p. 1" />
+
+</Step>
+
+<Step title="Het convergentiegebied">
+
+De integraal van $0$ tot $1$ van de continue functie $e^{-st}$ bestaat voor elke $s$, reëel of complex: er hoeft niets naar oneindig toe uit te sterven. Het convergentiegebied is dus het hele complexe vlak. Vergelijk $\mathcal{L}(1) = \dfrac{1}{s}$, waarvoor het reële deel van $s$ positief moet zijn.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $s = 0$ luidt de formule $\frac{0}{0}$, maar de integraal zelf is $\int_0^1 1\,dt = 1$, en de formule heeft daar ook de limiet $1$ (de opmerking van MIT: bijvoorbeeld met de regel van l'Hôpital). Een getal: $F(1) = 1 - e^{-1} = 0.6321$. De functie is de eenheidsblokfunctie (unit box) $u(t) - u(t - 1)$ uit [de les over de eenheidsstap](/courses/18-03/laplace-discontinuous-inputs), en haar Laplace-getransformeerde daar, $\dfrac{e^{-as} - e^{-bs}}{s}$ met $a = 0$ en $b = 1$, is dezelfde.
+
+<Plot variable="s" domain={[-3, 6]} range={[0, 7]} xLabel="s" yLabel="F"
+  curves={[
+    { expr: "abs(s) < 0.001 ? 1 : (1 - exp(-s))/s" },
+    { expr: "s > 0.15 ? 1/s : NaN", dash: true }
+  ]}
+  caption="Onze eigen grafiek. De Laplace-getransformeerde $(1 - e^{-s})/s$ van de blokfunctie voor reële $s$ (doorgetrokken), berekend uit de formule, met $1/s$, de Laplace-getransformeerde van de constante 1 (gestreept). De doorgetrokken kromme gaat bij $s = 0$ door 1 en loopt door naar negatieve $s$, waar de integraal voor de constante 1 niet convergeert." />
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 27
+
+<Exercise id="p27" title="Een operator van de eerste orde in het frequentiedomein" points={22} mit="Part II, Problem 27">
+
+Laat $a$ en $b$ reële getallen zijn met $a \ne 0$. De operator $aD + bI$ staat voor het systeem $a\dot x + bx = q(t)$ met invoer $q$: $D$ betekent differentiëren en $I$ laat een functie zoals ze is. Zijn eenheidsstootrespons $w(t)$ is de oplossing met invoer $\delta(t)$ die nul is voor $t < 0$ (rustvoorwaarden, rest initial conditions), en zijn eenheidsstaprespons $v(t)$ is de oplossing met invoer $u(t)$ die nul is voor $t < 0$.
+
+De opgave van MIT raadt voor de hele opgave één regel aan. Als $x(t)$ nul is voor $t < 0$ en $\dot x$ de gegeneraliseerde afgeleide (generalized derivative) is (met een deltafunctie voor een sprong bij $t = 0$, zoals in [Opgavenset 6](/courses/18-03/18-03-problem-set-6)), dan is
+
+<Formula label="De Laplace-getransformeerde van een gegeneraliseerde afgeleide" tex="\mathcal{L}(\dot x) = s\,X(s)" cite="mit" at="Part II, Problem 27(a), p. 2" />
+
+zonder term voor de beginwaarde. (Hoe dit past bij de regel $\mathcal{L}(f') = sF(s) - f(0)$ uit [de les](/courses/18-03/laplace-transform-of-derivatives), in onze eigen woorden: als $x$ bij $t = 0$ van $0$ naar de waarde $x(0^+)$ springt, bevat zijn gegeneraliseerde afgeleide de extra term $x(0^+)\,\delta(t)$, waarvan de Laplace-getransformeerde $x(0^+)$ de $-x(0^+)$ uit de regel van de les opheft.)
+
+<Part label="a" points={4}>
+
+Bepaal de eenheidsstootrespons $w(t)$ en de eenheidsstaprespons $v(t)$ van $aD + bI$: pas de Laplacetransformatie toe op de vergelijking, los de vergelijking op naar de Laplace-getransformeerde, en ga terug naar een functie van $t$. Neem voor $v$ eerst $b \ne 0$, en zeg daarna wat er gebeurt als $b = 0$ (dit geval is onze eigen toevoeging).
+
+<Hint>
+
+De Laplace-getransformeerde van $\delta(t)$ is $1$ en die van $u(t)$ is $\dfrac{1}{s}$. Met de regel hierboven wordt het linkerlid $a\dot x + bx$ gelijk aan $(as + b)X(s)$.
+
+</Hint>
+
+<Hint>
+
+Voor $w$: schrijf $\dfrac{1}{as + b}$ met $s$ plus een constante in de noemer, en vergelijk met de Laplace-getransformeerde van een exponentiële functie. Voor $v$ heb je eerst breuksplitsing (partial fractions) nodig.
+
+</Hint>
+
+<Answer id="p27-a-w" label="Voor $t > 0$: $w(t) =$" expr="exp(-b*t/a)/a"
+  vars={{ a: [0.5, 2], b: [0.5, 2], t: [0.2, 3] }}
+  names={{ a: "a", b: "b", t: "t" }}
+  mistakes={[
+    { expr: "exp(-b*t/a)", hint: "Je respons begint bij de waarde 1. In aẋ + bx = δ(t) wordt de tik verdeeld over de coëfficiënt a: de sprong van x is alleen 1 als a = 1." },
+    { expr: "exp(-a*t/b)/a", hint: "Je vervalconstante is a/b. De vervalconstante volgt uit de pool (pole) van 1/(as + b): los as + b = 0 nog eens op naar s." },
+    { expr: "exp(-b*t)/a", hint: "Je vervalconstante is b. Schrijf as + b als a maal (s + een constante) voordat je de exponent afleest." }
+  ]} />
+
+<Answer id="p27-a-v" label="Voor $t > 0$ en $b \ne 0$: $v(t) =$" expr="(1 - exp(-b*t/a))/b"
+  vars={{ a: [0.5, 2], b: [0.5, 2], t: [0.2, 3] }}
+  names={{ a: "a", b: "b", t: "t" }}
+  mistakes={[
+    { expr: "(1 - exp(-b*t/a))/a", hint: "Voor grote t (met a en b positief) komt je antwoord tot rust bij 1/a. Vul een constante x in aẋ + bx = 1 in om te zien waar het systeem tot rust moet komen." },
+    { expr: "1 - exp(-b*t/a)", hint: "Voor grote t (met a en b positief) komt je antwoord tot rust bij 1. Vul een constante x in aẋ + bx = 1 in om te zien waar het systeem tot rust moet komen." },
+    { expr: "(1 - exp(-b*t/a))/(a*b)", hint: "Je helling bij t = 0 is 1/a². Vlak na t = 0, waar x nog 0 is, zegt de vergelijking dat aẋ = 1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In het frequentiedomein is de differentiaalvergelijking een algebraïsche vergelijking: $(as + b)$ maal de Laplace-getransformeerde van de respons is gelijk aan de Laplace-getransformeerde van de invoer.
+
+<Step title="De stootrespons">
+
+De Laplace-getransformeerde van $a\dot w + bw = \delta(t)$ is $asW(s) + bW(s) = 1$, dus
+
+<Formula label="Eenheidsstootrespons" tex="W(s) = \frac{1}{as + b} = \frac{1/a}{s + b/a}, \qquad w(t) = \frac{1}{a}\,u(t)\,e^{-bt/a}" cite="solutions" at="Problem 27(a), p. 1" />
+
+omdat $\dfrac{1}{s + b/a}$ de Laplace-getransformeerde van $e^{-bt/a}$ is.
+
+</Step>
+
+<Step title="De staprespons (onze eigen uitwerking)">
+
+De afgedrukte uitwerking van MIT geeft alleen $w$. Voor de staprespons is de Laplace-getransformeerde van $a\dot v + bv = u(t)$ gelijk aan $(as + b)V(s) = \dfrac{1}{s}$. Voor $b \ne 0$ geeft breuksplitsing
+
+<Formula label="Eenheidsstaprespons" tex="V(s) = \frac{1}{s\,(as + b)} = \frac{1}{b}\left(\frac{1}{s} - \frac{1}{s + b/a}\right), \qquad v(t) = \frac{1}{b}\,u(t)\left(1 - e^{-bt/a}\right)" cite="mit" at="Part II, Problem 27(a), p. 2 (our own solution)" />
+
+Voor $b = 0$ is de Laplace-getransformeerde $V(s) = \dfrac{1}{as^2}$, en $v(t) = u(t)\,\dfrac{t}{a}$: zonder iets dat haar tegenhoudt, groeit de respons op een constante invoer gestaag.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Zoals in Opgave 24(c) van Opgavenset 6 moet de afgeleide van de staprespons de stootrespons zijn: $\dot v = \dfrac{1}{b}\cdot\dfrac{b}{a}\,e^{-bt/a} = w$ voor $t > 0$, en $v$ heeft geen sprong bij $0$. De limiet $b \to 0$ past ook: $1 - e^{-bt/a} \approx \dfrac{bt}{a}$ voor kleine $b$, dus $v \to \dfrac{t}{a}$. Een getal, voor $a = 2$ en $b = 1$: $v(2) = 1 - e^{-1} = 0.6321$, en de helling van $v$ daar is $w(2) = \frac{1}{2}e^{-1} = 0.1839$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b (i)" points={6}>
+
+Nu is de invoer een hellingfunctie (ramp): los $a\dot x + bx = t$ op voor $t > 0$ met rustvoorwaarden, dus $x(0) = 0$. (De uitwerking van MIT noemt $x$ de eenheidshellingrespons, unit ramp response.) Onderdelen (b)(i) tot en met (b)(iii) doen dit op drie manieren.
+
+De eerste manier: bepaal een particuliere oplossing (particular solution) $x_p$ met onbepaalde coëfficiënten (undetermined coefficients), en tel de oplossing van de homogene vergelijking (homogeneous equation) op die $x(0) = 0$ maakt (MIT noemt haar het transiënte deel, transient; het sterft uit als $b/a > 0$). Behandel $b \ne 0$ en $b = 0$ apart.
+
+<Hint>
+
+De invoer is een veelterm van graad 1, dus probeer $x_p = c_1t + c_0$. Vul die in de vergelijking in en vergelijk de termen met $t$ en de constante termen.
+
+</Hint>
+
+<Hint>
+
+De homogene vergelijking $a\dot x + bx = 0$ heeft de oplossingen $c\,e^{-bt/a}$. Kies $c$ zo dat $x_p(0) + c = 0$. Voor $b = 0$ werkt de proefoplossing niet: integreer $a\dot x = t$ rechtstreeks.
+
+</Hint>
+
+<Answer id="p27-b-i" label="Voor $t > 0$ en $b \ne 0$: $x(t) =$" expr="t/b - a*(1 - exp(-b*t/a))/b^2"
+  vars={{ a: [0.5, 2], b: [0.5, 2], t: [0.3, 3] }}
+  names={{ a: "a", b: "b", t: "t" }}
+  mistakes={[
+    { expr: "t/b - a/b^2", hint: "Dat is alleen de particuliere oplossing. Bij t = 0 is die niet 0: tel de oplossing van de homogene vergelijking op die haar in rust brengt." },
+    { expr: "t/b - (1 - exp(-b*t/a))/b^2", hint: "Je constante term bevat geen a. Vul c₁t + c₀ opnieuw in de vergelijking in en verzamel de constante termen: de afgeleide van c₁t draagt daar bij." },
+    { expr: "t/b + a*(1 - exp(-b*t/a))/b^2", hint: "Je helling bij t = 0 is 2/b. Bij t = 0 zijn zowel x als de invoer 0, dus de vergelijking zegt dat de helling 0 is." }
+  ]} />
+
+<Answer id="p27-b-i-zero" label="Voor $t > 0$ en $b = 0$: $x(t) =$" expr="t^2/(2*a)"
+  vars={{ a: [0.5, 2], t: [0.3, 3] }}
+  names={{ a: "a", t: "t" }}
+  mistakes={[
+    { expr: "t^2/2", hint: "Met b = 0 is de vergelijking aẋ = t: deel door a voordat je integreert." },
+    { expr: "t^2/a", hint: "Het integreren van t geeft een factor ½, en die ontbreekt." },
+    { expr: "t/a", hint: "Dat is ẋ, de snelheid. Integreer nog een keer." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een lineaire invoer vraagt om een lineaire particuliere oplossing. De homogene oplossing $c\,e^{-bt/a}$ herstelt dan de beginwaarde.
+
+<Step title="De particuliere oplossing">
+
+Vul $x_p = c_1t + c_0$ in de vergelijking in: $ac_1 + b(c_1t + c_0) = t$. De termen met $t$ geven $bc_1 = 1$, dus $c_1 = \dfrac{1}{b}$ (hiervoor is $b \ne 0$ nodig). De constante termen geven $ac_1 + bc_0 = 0$, dus $c_0 = -\dfrac{a}{b^2}$:
+
+<Formula label="Particuliere oplossing" tex="x_p = \frac{1}{b}\,t - \frac{a}{b^2}" cite="solutions" at="Problem 27(b)(i), p. 1" />
+
+</Step>
+
+<Step title="Rustvoorwaarden">
+
+De algemene oplossing is $x = x_p + c\,e^{-bt/a}$. Uit $x(0) = -\dfrac{a}{b^2} + c = 0$ volgt $c = \dfrac{a}{b^2}$:
+
+<Formula label="Eenheidshellingrespons" tex="x(t) = u(t)\left(\frac{1}{b}\,t - \frac{a}{b^2}\left(1 - e^{-bt/a}\right)\right)" cite="solutions" at="Problem 27(b)(i), p. 1" />
+
+</Step>
+
+<Step title="Het geval $b = 0$">
+
+Dan is de vergelijking $a\dot x = t$, met de algemene oplossing $x = \dfrac{t^2}{2a} + c$, en $x(0) = 0$ geeft $c = 0$:
+
+<Formula label="Hellingrespons voor $b = 0$" tex="x(t) = u(t)\,\frac{t^2}{2a}" cite="solutions" at="Problem 27(b)(i), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De helling bij $t = 0$ is $\dfrac{1}{b} - \dfrac{a}{b^2}\cdot\dfrac{b}{a} = 0$, zoals de vergelijking daar eist. En de twee gevallen passen bij elkaar: voor kleine $b$ is $1 - e^{-bt/a} \approx \dfrac{bt}{a} - \dfrac{b^2t^2}{2a^2}$, waardoor de formule overgaat in $\dfrac{t}{b} - \dfrac{t}{b} + \dfrac{t^2}{2a} = \dfrac{t^2}{2a}$.
+
+<Plot variable="t" domain={[0, 4]} range={[-1.2, 3.2]} xLabel="t" yLabel="x"
+  curves={[
+    { expr: "t - 1 + exp(-t)" },
+    { expr: "t - 1", dash: true }
+  ]}
+  caption="Onze eigen grafiek. De eenheidshellingrespons voor $a = 1$ en $b = 1$, $t - 1 + e^{-t}$ (doorgetrokken), berekend uit de formule, met de particuliere oplossing $t - 1$ (gestreept). De respons vertrekt vanuit rust met helling 0 en komt steeds dichter bij de gestreepte lijn." />
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b (ii)" points={6}>
+
+De tweede manier: bereken de convolutie $w(t) * t$, met de eenheidsstootrespons $w$ uit onderdeel (a). Behandel $b \ne 0$ en $b = 0$ apart.
+
+<Hint>
+
+Schrijf de integraal uit: $\int_0^t \dfrac{1}{a}\,e^{-b(t - \tau)/a}\,\tau\,d\tau$. De factor $e^{-bt/a}$ hangt niet af van $\tau$.
+
+</Hint>
+
+<Hint>
+
+Integreer $\tau\,e^{b\tau/a}$ partieel (by parts): differentieer $\tau$ en integreer de exponentiële functie.
+
+</Hint>
+
+<Answer id="p27-b-ii-num" label="Onze eigen toevoeging: voor $a = 2$ en $b = 1$ is de waarde van $w(t) * t$ bij $t = 2$ (op drie significante cijfers)" value="0.736" tolerance="0.004" calc="p27-b-ii-num" />
+
+<Solution>
+
+**Het idee.** De respons op elke invoer met rustvoorwaarden is de convolutie van de eenheidsstootrespons met die invoer.
+
+<Step title="Stel de integraal op">
+
+<Formula label="De convolutie-integraal" tex="w(t) * t = \int_0^{t}\frac{1}{a}\,e^{-b(t - \tau)/a}\,\tau\,d\tau = \frac{1}{a}\,e^{-bt/a}\int_0^{t}\tau\,e^{b\tau/a}\,d\tau" cite="solutions" at="Problem 27(b)(ii), p. 1" />
+
+</Step>
+
+<Step title="Integreer partieel">
+
+Voor $b \ne 0$ is $\dfrac{a}{b}\,e^{b\tau/a}$ een primitieve van $e^{b\tau/a}$, dus
+
+<Formula label="De integraal" tex="\int_0^{t}\tau\,e^{b\tau/a}\,d\tau = \left[\tau\,\frac{a}{b}\,e^{b\tau/a}\right]_0^t - \int_0^{t}\frac{a}{b}\,e^{b\tau/a}\,d\tau = \frac{a}{b}\,t\,e^{bt/a} - \frac{a^2}{b^2}\left(e^{bt/a} - 1\right)" cite="solutions" at="Problem 27(b)(ii), p. 2" />
+
+Vermenigvuldig met $\dfrac{1}{a}\,e^{-bt/a}$:
+
+<Formula label="De convolutie" tex="w(t) * t = \frac{1}{b}\,t - \frac{a}{b^2}\left(1 - e^{-bt/a}\right)" cite="solutions" at="Problem 27(b)(ii), p. 2" />
+
+hetzelfde als in onderdeel (b)(i).
+
+</Step>
+
+<Step title="Het geval $b = 0$">
+
+Dan is $w = \dfrac{1}{a}$ voor $t > 0$ en
+
+<Formula label="De convolutie voor $b = 0$" tex="w(t) * t = \int_0^{t}\frac{1}{a}\,\tau\,d\tau = \frac{1}{a}\cdot\frac{t^2}{2}" cite="solutions" at="Problem 27(b)(ii), p. 2" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een getal van onszelf, voor $a = 2$, $b = 1$ en $t = 2$: de formule geeft $2 - 2\left(1 - e^{-1}\right) = 2e^{-1} = 0.736$, en de integraal $\int_0^2\frac{1}{2}\,e^{-(2 - \tau)/2}\,\tau\,d\tau$ numeriek berekenen geeft dezelfde waarde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b (iii)" points={6}>
+
+De derde manier: pas de Laplacetransformatie toe op $a\dot x + bx = t$, los op naar $X(s)$, en transformeer terug. Schrijf voor $b \ne 0$
+
+<Formula label="Breuksplitsing" tex="X(s) = \frac{A}{s} + \frac{B}{s^2} + \frac{C}{as + b}" cite="solutions" at="Problem 27(b)(iii), p. 2" />
+
+en bepaal $A$, $B$ en $C$. Behandel $b = 0$ apart.
+
+<Hint>
+
+De Laplace-getransformeerde van $t$ is $\dfrac{1}{s^2}$, dus $(as + b)X = \dfrac{1}{s^2}$.
+
+</Hint>
+
+<Hint>
+
+De afdekmethode (cover-up method) geeft $B$ (vermenigvuldig met $s^2$ en neem dan $s = 0$) en $C$ (vermenigvuldig met $as + b$ en neem dan $s = -b/a$). Ze geeft $A$ niet. Vermenigvuldig voor $A$ de hele splitsing met $s$ en kijk naar zeer grote $s$, of vul nog één waarde van $s$ in.
+
+</Hint>
+
+<Answer id="p27-b-iii-a" label="$A =$" expr="-a/b^2"
+  vars={{ a: [0.5, 2], b: [0.5, 2] }}
+  names={{ a: "a", b: "b" }}
+  mistakes={[
+    { expr: "a/b^2", hint: "Vermenigvuldig de splitsing met s en laat s heel groot worden. Het linkerlid gaat naar 0, dus A en C/a moeten elkaar opheffen: ze kunnen niet hetzelfde teken hebben." },
+    { expr: "-1/b^2", hint: "Test a = 2, b = 1, s = 1: het linkerlid 1/(s²(as + b)) is 1/3. Met B en C uit de afdekmethode maakt jouw A het rechterlid 4/3." }
+  ]} />
+
+<Answer id="p27-b-iii-b" label="$B =$" expr="1/b"
+  vars={{ b: [0.5, 2] }}
+  names={{ b: "b" }}
+  mistakes={[
+    { expr: "b", hint: "Dek s² af en neem s = 0 in wat overblijft, 1/(as + b): dat is één gedeeld door iets." },
+    { expr: "1/b^2", hint: "Dek s² af en neem s = 0 in wat overblijft, 1/(as + b): b staat tot de eerste macht." }
+  ]} />
+
+<Answer id="p27-b-iii-c" label="$C =$" expr="a^2/b^2"
+  vars={{ a: [0.5, 2], b: [0.5, 2] }}
+  names={{ a: "a", b: "b" }}
+  mistakes={[
+    { expr: "a/b^2", hint: "Dat is de coëfficiënt als je de laatste term schrijft met s + b/a in de noemer. Met as + b in de noemer is ze a keer zo groot." },
+    { expr: "b^2/a^2", hint: "Dek as + b af en neem s = −b/a in wat overblijft, 1/s²: dat is één gedeeld door (b/a)², dus je breuk staat op zijn kop." },
+    { expr: "-a^2/b^2", hint: "Wat overblijft na het afdekken van as + b is 1/s², en een kwadraat is ook bij s = −b/a positief." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Transformeer, los de algebraïsche vergelijking op, splits in partiële breuken en lees elk stuk terug als functie van $t$.
+
+<Step title="Los op in het frequentiedomein">
+
+Met rustvoorwaarden is de Laplace-getransformeerde van de vergelijking $asX + bX = \dfrac{1}{s^2}$, dus
+
+<Formula label="De Laplace-getransformeerde van de respons" tex="X(s) = \frac{1}{s^2\,(as + b)}" cite="solutions" at="Problem 27(b)(iii), p. 2" />
+
+</Step>
+
+<Step title="De drie coëfficiënten">
+
+Vermenigvuldig met $s^2$ en neem $s = 0$: $B = \dfrac{1}{b}$. Vermenigvuldig met $as + b$ en neem $s = -\dfrac{b}{a}$: $C = \dfrac{1}{(b/a)^2} = \dfrac{a^2}{b^2}$. Voor $A$ vermenigvuldigt de uitwerking van MIT de splitsing met $s$ en neemt ze $s$ heel groot: het linkerlid gaat naar $0$ en het rechterlid naar $A + \dfrac{C}{a}$, dus $A = -\dfrac{C}{a} = -\dfrac{a}{b^2}$.
+
+<Formula label="De splitsing" tex="X(s) = -\frac{a/b^2}{s} + \frac{1/b}{s^2} + \frac{a/b^2}{s + b/a}" cite="solutions" at="Problem 27(b)(iii), p. 2" />
+
+</Step>
+
+<Step title="Terug naar het tijdsdomein">
+
+De drie stukken zijn de Laplace-getransformeerden van een constante, van $t$ en van een exponentiële functie:
+
+<Formula label="De respons" tex="x(t) = -\frac{a}{b^2} + \frac{1}{b}\,t + \frac{a}{b^2}\,e^{-bt/a} \qquad (t > 0)" cite="solutions" at="Problem 27(b)(iii), p. 2" />
+
+dezelfde functie als in de onderdelen (b)(i) en (b)(ii).
+
+</Step>
+
+<Step title="Het geval $b = 0$">
+
+Dan is $asX = \dfrac{1}{s^2}$, dus $X = \dfrac{1}{a}\cdot\dfrac{1}{s^3}$. Omdat $\dfrac{2}{s^3}$ de Laplace-getransformeerde van $t^2$ is:
+
+<Formula label="De respons voor $b = 0$" tex="x(t) = u(t)\,\frac{1}{a}\cdot\frac{1}{2}\,t^2" cite="solutions" at="Problem 27(b)(iii), p. 2" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Test de splitsing met $a = 1$, $b = 1$ en $s = 1$: het linkerlid is $\dfrac{1}{1\cdot 2} = 0.5$, en het rechterlid is $-1 + 1 + \dfrac{1}{2} = 0.5$. Een verband met Opgave 26(b), van onszelf: $X(s) = W(s)\cdot\dfrac{1}{s^2}$ is het product van de Laplace-getransformeerden van $w$ en van $t$, dus volgens de convolutieformule is $x = w * t$, en daarom moesten de tweede en de derde manier overeenkomen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 28
+
+<Exercise id="p28" title="Stootresponsen met breuksplitsing" points={20} mit="Part II, Problem 28">
+
+Bepaal de eenheidsstootrespons van elke operator met behulp van de Laplacetransformatie. Voor een operator $p(D)$ is de Laplace-getransformeerde van de vergelijking $p(D)\,w = \delta(t)$ met rustvoorwaarden gelijk aan $p(s)\,W(s) = 1$, dus $W(s) = \dfrac{1}{p(s)}$: de overdrachtsfunctie (transfer function) uit [de les](/courses/18-03/impulse-inputs-delta-function).
+
+<Part label="a" points={6}>
+
+De operator $3D^2 + 6D + 6I$.
+
+<Hint>
+
+Haal de factor $3$ buiten haakjes uit $3s^2 + 6s + 6$ en splits in wat overblijft het kwadraat af (complete the square).
+
+</Hint>
+
+<Hint>
+
+Je zou een functie van $s + 1$ moeten vinden. Welke Laplace-getransformeerde ken je met die functie van alleen $s$, en wat doet de exponentiële verschuivingsformule (exponential shift formula) uit [de les](/courses/18-03/laplace-transform-introduction) ermee?
+
+</Hint>
+
+<Answer id="p28-a" label="Voor $t > 0$: $w(t) =$" expr="exp(-t)*sin(t)/3"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-t)*sin(t)", hint: "Je helling vlak na t = 0 is 1. Haal de factor 3 buiten haakjes uit 3s² + 6s + 6 voordat je het kwadraat afsplitst, en vergeet hem daarna niet." },
+    { expr: "exp(-t)*cos(t)/3", hint: "Je respons begint bij de waarde 1/3. Een tik op een systeem van de tweede orde verandert de snelheid meteen, maar de positie niet." },
+    { expr: "exp(t)*sin(t)/3", hint: "Je respons groeit onbegrensd. Een functie van s + 1 is een naar links verschoven Laplace-getransformeerde, en de exponentiële verschuivingsformule geeft dan een afnemende factor." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Splits het kwadraat af, herken de Laplace-getransformeerde van een sinus die in $s$ verschoven is, en maak de verschuiving ongedaan met een exponentiële factor.
+
+<Step title="Splits het kwadraat af">
+
+<Formula label="De overdrachtsfunctie" tex="W(s) = \frac{1}{3s^2 + 6s + 6} = \frac{1}{3}\cdot\frac{1}{(s + 1)^2 + 1}" cite="solutions" at="Problem 28(a), p. 2" />
+
+</Step>
+
+<Step title="Verschuif terug">
+
+Omdat $\mathcal{L}(\sin t) = \dfrac{1}{s^2 + 1}$, geeft de exponentiële verschuivingsformule $\mathcal{L}(e^{-t}f(t)) = F(s + 1)$
+
+<Formula label="Eenheidsstootrespons" tex="w(t) = \frac{1}{3}\,u(t)\,e^{-t}\sin t" cite="solutions" at="Problem 28(a), p. 2" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$w(0) = 0$, en de helling vlak na de tik is $\frac{1}{3}$, dat is $1$ gedeeld door de coëfficiënt van $D^2$, zoals het moet voor een operator van de tweede orde. Vergelijk Opgave 24(a) van [Opgavenset 6](/courses/18-03/18-03-problem-set-6): de operator $2D^2 + 4D + 4I$ heeft dezelfde wortels $-1 \pm i$ en de stootrespons $\frac{1}{2}e^{-t}\sin t$, daar gevonden zonder de Laplacetransformatie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={14}>
+
+De operator $D^4 - I$.
+
+(Het blad van MIT drukt hier de operator $D^4 + I$ af. De uitwerkingen van MIT zeggen dat $D^4 - I$ bedoeld was, verontschuldigen zich voor de fout, en werken $D^4 + I$ alleen uit tot aan zijn vier wortels. Dit onderdeel vraagt dus naar $D^4 - I$, met de 14 punten van MIT en de uitwerking van MIT. De operator zoals hij is afgedrukt, komt in de opgave na deze, die je mag overslaan, met een uitwerking van onszelf.)
+
+<Hint>
+
+Bepaal de vier wortels van $s^4 - 1$ en schrijf $\dfrac{1}{s^4 - 1}$ als een som van vier termen, elk een constante gedeeld door $s$ min een wortel.
+
+</Hint>
+
+<Hint>
+
+De afdekmethode geeft elke constante: dek één factor van $(s - 1)(s + 1)(s - i)(s + i)$ af en vul zijn wortel in de andere drie in. Combineer daarna de twee reële exponentiële functies tot een hyperbolische functie en de twee complexe tot een sinus of een cosinus.
+
+</Hint>
+
+<Answer id="p28-b" label="Voor $t > 0$: $w(t) =$" expr="(sinh(t) - sin(t))/2"
+  vars={{ t: [0.3, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "(cosh(t) - sin(t))/2", hint: "Bij t = 0 is je antwoord 1/2, maar de stootrespons van een operator van de vierde orde begint bij 0. Controleer het teken van de constante bij de wortel s = −1." },
+    { expr: "(sinh(t) + sin(t))/2", hint: "Je helling bij t = 0 is 1. Een tik op een systeem van de vierde orde laat de positie, de snelheid en de versnelling op 0. Controleer het product i·i als je de twee complexe termen combineert." },
+    { expr: "(sinh(t) - sin(t))/4", hint: "Je derde afgeleide bij t = 0 is 1/2. Voor deze operator laat de tik de derde afgeleide naar 1 springen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De wortels van $s^4 - 1$ zijn enkelvoudig, dus $\dfrac{1}{s^4 - 1}$ valt uiteen in vier termen van de vorm constante gedeeld door $s$ min een wortel, en elke term is de Laplace-getransformeerde van een exponentiële functie.
+
+<Step title="Wortels en breuksplitsing">
+
+$s^4 = 1$ heeft de wortels $\pm 1$ en $\pm i$:
+
+<Formula label="Vier enkelvoudige polen" tex="W(s) = \frac{1}{s^4 - 1} = \frac{c_1}{s - 1} + \frac{c_2}{s + 1} + \frac{c_3}{s - i} + \frac{c_4}{s + i}" cite="solutions" at="Problem 28(b), p. 2" />
+
+(MIT noemt de constanten $a$, $b$, $c$, $d$; deze pagina gebruikt $a$ en $b$ al.)
+
+</Step>
+
+<Step title="Afdekken">
+
+Als je $s - 1$ afdekt en $s = 1$ neemt in $\dfrac{1}{(s + 1)(s^2 + 1)}$, vind je $c_1 = \dfrac{1}{4}$. Als je $s + 1$ afdekt en $s = -1$ neemt in $\dfrac{1}{(s - 1)(s^2 + 1)}$, vind je $c_2 = -\dfrac{1}{4}$. Als je $s - i$ afdekt en $s = i$ neemt in $\dfrac{1}{(s^2 - 1)(s + i)}$, vind je $c_3 = \dfrac{1}{(-2)(2i)} = \dfrac{i}{4}$, en op dezelfde manier $c_4 = -\dfrac{i}{4}$.
+
+(De afgedrukte uitwerking van MIT geeft de constante bij $s + 1$ als $+\frac{1}{4}$ en heeft $e^t + e^{-t}$ in de regel die volgt. De afdekmethode geeft $-\frac{1}{4}$, en daarmee leidt die regel tot het eindantwoord dat MIT afdrukt, en dat is juist.)
+
+</Step>
+
+<Step title="Terug naar het tijdsdomein">
+
+<Formula label="Eenheidsstootrespons" tex="w(t) = \frac{1}{4}\,u(t)\left(e^{t} - e^{-t} + i\,e^{it} - i\,e^{-it}\right) = \frac{1}{2}\,u(t)\left(\sinh t - \sin t\right)" cite="solutions" at="Problem 28(b), p. 2" />
+
+omdat $e^t - e^{-t} = 2\sinh t$ en $i\left(e^{it} - e^{-it}\right) = i\cdot 2i\sin t = -2\sin t$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een tweede weg, van onszelf, met alleen reële getallen: $\dfrac{1}{s^4 - 1} = \dfrac{1}{2}\left(\dfrac{1}{s^2 - 1} - \dfrac{1}{s^2 + 1}\right)$, en deze twee zijn de Laplace-getransformeerden van $\sinh t$ en $\sin t$. De beginwaarden passen bij een operator van de vierde orde: $w$, $\dot w$ en $\ddot w$ zijn $0$ bij $t = 0$, en de derde afgeleide $\frac{1}{2}(\cosh t + \cos t)$ is daar $1$. Vier keer differentiëren geeft weer $\frac{1}{2}(\sinh t - \sin t) = w$, dus $(D^4 - I)w = 0$ voor $t > 0$. Een getal: $w(2) = 1.359$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 28 zoals afgedrukt (mag je overslaan)
+
+<Exercise id="p28x" title="De operator $D^4 + I$" points={6} mit="Part II, Problem 28(b), as printed on the sheet" optional>
+
+Bepaal de eenheidsstootrespons van $D^4 + I$ met behulp van de Laplacetransformatie. Dit is de operator die het blad van MIT in Opgave 28(b) afdrukt. De uitwerkingen van MIT geven zijn vier wortels, noemen de rest "niet mooi" (not pretty) en verwachten niet meer. Het antwoord hieronder is van onszelf, en de 6 punten ervan ook. Het kost meer algebra dan de andere opgaven, maar het resultaat is een nette reële formule.
+
+<Hint>
+
+De wortels van $s^4 + 1$ zijn de vier vierdemachtswortels (fourth roots) van $-1$: de getallen $\dfrac{\pm 1 \pm i}{\sqrt 2}$. Met $r = \dfrac{1 + i}{\sqrt 2}$ zijn het $r$, $\bar r$, $-r$ en $-\bar r$.
+
+</Hint>
+
+<Hint>
+
+Voor een enkelvoudige wortel $\rho$ van een veelterm $p(s)$ is de afdekconstante van $\dfrac{1}{p(s)}$ bij $\rho$ gelijk aan $\dfrac{1}{p'(\rho)}$. Hier is $p'(\rho) = 4\rho^3$, en met $\rho^4 = -1$ kun je $\dfrac{1}{4\rho^3}$ schrijven als een veelvoud van $\rho$ zelf.
+
+</Hint>
+
+<Hint>
+
+De vier termen vormen paren van complex geconjugeerden (complex conjugates), dus hun som is twee keer een reëel deel. Schrijf $rt = \dfrac{t}{\sqrt 2} + i\,\dfrac{t}{\sqrt 2}$ en gebruik $\sinh(\alpha + i\beta) = \sinh\alpha\cos\beta + i\cosh\alpha\sin\beta$.
+
+</Hint>
+
+<Answer id="p28x-w" label="Voor $t > 0$: $w(t) =$" expr="(cosh(t/sqrt(2))*sin(t/sqrt(2)) - sinh(t/sqrt(2))*cos(t/sqrt(2)))/sqrt(2)"
+  vars={{ t: [0.5, 4] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "(cosh(t)*sin(t) - sinh(t)*cos(t))/4", hint: "Dat is de stootrespons van D⁴ + 4I, met de wortels ±1 ± i. De wortels van s⁴ + 1 hebben absolute waarde 1." },
+    { expr: "cosh(t/sqrt(2))*sin(t/sqrt(2)) - sinh(t/sqrt(2))*cos(t/sqrt(2))", hint: "Je derde afgeleide bij t = 0 is √2. Voor deze operator laat de tik de derde afgeleide naar 1 springen." },
+    { expr: "(cosh(t/sqrt(2))*sin(t/sqrt(2)) + sinh(t/sqrt(2))*cos(t/sqrt(2)))/sqrt(2)", hint: "Je helling bij t = 0 is 1. Een tik op een systeem van de vierde orde laat de positie, de snelheid en de versnelling op 0." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Zoals bij $D^4 - I$: vier enkelvoudige wortels, vier exponentiële functies. De wortels zijn complex, dus het werk zit in het herschrijven van de som in een reële vorm.
+
+<Step title="De wortels">
+
+<Formula label="Vierdemachtswortels van $-1$" tex="s^4 + 1 = (s - r)(s - \bar r)(s + r)(s + \bar r), \qquad r = \frac{1}{\sqrt 2}\,(1 + i)" cite="solutions" at="Problem 28(b), p. 2" />
+
+Inderdaad is $r^2 = \frac{1}{2}(1 + i)^2 = i$, dus $r^4 = -1$. De uitwerking van MIT stopt hier. Alles wat volgt, is van onszelf.
+
+</Step>
+
+<Step title="De constanten">
+
+Als je voor een enkelvoudige wortel $\rho$ van $p(s) = s^4 + 1$ de factor $s - \rho$ afdekt, blijft het product van de andere drie factoren in $\rho$ over, en dat is $p'(\rho) = 4\rho^3$. Omdat $\rho^4 = -1$, is $\dfrac{1}{4\rho^3} = \dfrac{\rho}{4\rho^4} = -\dfrac{\rho}{4}$:
+
+<Formula label="Breuksplitsing" tex="\frac{1}{s^4 + 1} = -\frac{1}{4}\left(\frac{r}{s - r} + \frac{\bar r}{s - \bar r} - \frac{r}{s + r} - \frac{\bar r}{s + \bar r}\right)" cite="mit" at="Part II, Problem 28(b) (our own solution)" />
+
+</Step>
+
+<Step title="Terug naar het tijdsdomein">
+
+Elke term is de Laplace-getransformeerde van een exponentiële functie. De termen met $\bar r$ zijn de complex geconjugeerden van de termen met $r$, dus de som is twee keer een reëel deel:
+
+<Formula label="Een reëel deel" tex="w(t) = -\frac{1}{4}\left(r\,e^{rt} + \bar r\,e^{\bar rt} - r\,e^{-rt} - \bar r\,e^{-\bar rt}\right) = -\frac{1}{2}\operatorname{Re}\left(r\,e^{rt} - r\,e^{-rt}\right) = -\operatorname{Re}\bigl(r\sinh(rt)\bigr)" cite="mit" at="Part II, Problem 28(b) (our own solution)" />
+
+Nu is $rt = \dfrac{t}{\sqrt 2} + i\,\dfrac{t}{\sqrt 2}$, en $\sinh(\alpha + i\beta) = \sinh\alpha\cos\beta + i\cosh\alpha\sin\beta$. Vermenigvuldigen met $r = \dfrac{1}{\sqrt 2}(1 + i)$ en het reële deel nemen geeft $\dfrac{1}{\sqrt 2}\left(\sinh\alpha\cos\beta - \cosh\alpha\sin\beta\right)$ met $\alpha = \beta = \dfrac{t}{\sqrt 2}$. Met het minteken ervoor:
+
+<Formula label="Eenheidsstootrespons van $D^4 + I$" tex="w(t) = \frac{1}{\sqrt 2}\,u(t)\left(\cosh\frac{t}{\sqrt 2}\,\sin\frac{t}{\sqrt 2} - \sinh\frac{t}{\sqrt 2}\,\cos\frac{t}{\sqrt 2}\right)" cite="mit" at="Part II, Problem 28(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Differentieer, voor $t > 0$. Elke afgeleide levert een factor $\dfrac{1}{\sqrt 2}$, en termen vallen paarsgewijs tegen elkaar weg:
+
+<Formula label="Vier afgeleiden" tex="\dot w = \sinh\frac{t}{\sqrt 2}\,\sin\frac{t}{\sqrt 2}, \qquad \ddot w = \frac{1}{\sqrt 2}\left(\cosh\frac{t}{\sqrt 2}\,\sin\frac{t}{\sqrt 2} + \sinh\frac{t}{\sqrt 2}\,\cos\frac{t}{\sqrt 2}\right), \qquad \frac{d^3w}{dt^3} = \cosh\frac{t}{\sqrt 2}\,\cos\frac{t}{\sqrt 2}" cite="mit" at="Part II, Problem 28(b) (our own solution)" />
+
+Bij $t = 0$ zijn de waarden van $w$, $\dot w$ en $\ddot w$ gelijk aan $0$ en is de derde afgeleide $1$, zoals een eenheidstik op een operator van de vierde orde vereist. Nog één afgeleide geeft $\dfrac{1}{\sqrt 2}\left(\sinh\dfrac{t}{\sqrt 2}\cos\dfrac{t}{\sqrt 2} - \cosh\dfrac{t}{\sqrt 2}\sin\dfrac{t}{\sqrt 2}\right) = -w$, dus $(D^4 + I)w = 0$ voor $t > 0$.
+
+Een getal: $w(2) = 1.308$. Vergelijk $D^4 - I$, waar $w(2) = 1.359$. Beide liggen dicht bij $\dfrac{t^3}{6} = 1.333$, de respons van alleen $D^4$, de een eronder en de ander erboven, met bijna hetzelfde verschil, ongeveer $0.025$.
+
+<Plot variable="t" domain={[0, 3.5]} range={[0, 9]} xLabel="t" yLabel="w"
+  curves={[
+    { expr: "(cosh(t/sqrt(2))*sin(t/sqrt(2)) - sinh(t/sqrt(2))*cos(t/sqrt(2)))/sqrt(2)" },
+    { expr: "(sinh(t) - sin(t))/2", dash: true }
+  ]}
+  caption="Onze eigen grafiek. De eenheidsstootresponsen van $D^4 + I$ (doorgetrokken) en van $D^4 - I$ (gestreept), berekend uit de twee formules. Beide beginnen vlak, zoals $t^3/6$; later blijft de doorgetrokken kromme achter bij de gestreepte." />
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Meer oefening: deel I van MIT
+
+Deel I van Problem Set 7 van MIT (bij MIT 28 punten, hier niet gescoord) heeft drie onderdelen. Ze zijn hier niet herschreven.
+
+| Voor | Oefeningen |
+|---|---|
+| Opgave 26 van MIT: de Laplace-getransformeerde uit haar definitie, de les over [de Laplacetransformatie](/courses/18-03/laplace-transform-introduction) | Een eigen opgave van MIT: bepaal voor een complex getal $z$ de Laplace-getransformeerde $\mathcal{L}(e^{zt})$ uit de definitie, en het convergentiegebied van de integraal. Vergelijk de Laplace-getransformeerde van $e^{at}$ in de les |
+| Opgave 27 van MIT: regels en beginwaardeproblemen (initial value problems), de lessen over [de Laplacetransformatie](/courses/18-03/laplace-transform-introduction) en over [Laplace-getransformeerden van afgeleiden](/courses/18-03/laplace-transform-of-derivatives) | Oefeningen 3A-9 en 3B-1 in de Notes. MIT vraagt 3A-9(a) twee keer: met de exponentiële verschuivingsformule, en nog eens door $e^{-t}\sin 3t$ te schrijven als een combinatie van complexe exponentiële functies |
+| Opgave 28 van MIT | Alleen oefeningen uit het leerboek (zie hieronder) |
+
+De oefeningen in de Notes komen uit de "18.03 Notes and Exercises" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak: open [de oefeningen, sectie 3](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_3ex/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/section-3-solutions/) (met de hand geschreven; 3A-9 staat op de tweede pagina en 3B-1 op de derde). Een oefeningnummer zoals 3B-1 betekent sectie 3, groep B, oefening 1. De tweede berekening van 3A-9(a), met complexe exponentiële functies, staat bovenaan [de uitwerkingen van deel II van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_ps7spdf/), onder het label I.26.
+
+Deel I van MIT noemt voor zijn Opgaven 27 en 28 ook oefeningen uit het leerboek van het vak (Edwards en Penney, paragraaf 4.3). Het leerboek heeft geen open licentie en wordt op deze site niet gebruikt, dus ze zijn weggelaten.

@@ -1,0 +1,1012 @@
+---
+translatedFrom: "d066f0db1eb3"
+status: reviewed
+title: "Opgavenset 5: een RLC-serieschakeling, de dempingsverhouding en reeksen van Fourier"
+summary: Vier opgaven over vergelijkingen van de tweede orde en reeksen van Fourier. Je bepaalt wanneer de stroom in een RLC-serieschakeling in fase is met een sinusvormige spanning en bij welke frequentie hij het grootst is, berekent de dempingsverhouding uit het aantal trillingen waarin de amplitude van een trilling halveert, berekent de Fouriercoëfficiënten van een blokgolf en ziet waarom ze de beste benadering geven, en bouwt uit de reeks van de blokgolf nieuwe reeksen van Fourier door te verschuiven, op te rekken en te integreren.
+---
+
+Deze set oefent zeven lessen. De eerste twee opgaven sluiten het deel van het vak over vergelijkingen van de tweede orde (second-order equations) af: ze gebruiken [gedempte trillingen (damped oscillations)](/courses/18-03/damped-oscillations), [de RLC-kring als inhomogene vergelijking (inhomogeneous equation)](/courses/18-03/inhomogeneous-equations-and-stability), [de stelling van de exponentiële invoer (exponential input theorem)](/courses/18-03/exponential-input-theorem) en [resonantie (resonance)](/courses/18-03/resonance-and-beats). De laatste twee openen het deel over reeksen van Fourier (Fourier series): [de coëfficiënten en de blokgolf](/courses/18-03/fourier-series-introduction), [even en oneven functies en andere perioden](/courses/18-03/fourier-series-even-odd-and-periods), en [het verschuiven en oprekken van een bekende reeks](/courses/18-03/fourier-series-particular-solutions). De pagina volgt Problem Set 5 van MIT, in onze eigen woorden.
+
+MIT deelde deze set in twee helften uit, elk met twee delen. Deel II bevat de vier eigen opgaven van MIT (84 punten), genummerd 17, 18, 20 en 21 naar de colleges van de kalender van MIT van 2010 (nummer 19 was een tentamen), en de uitwerkingen van MIT staan op OpenCourseWare. Alle vier staan hieronder uitgeschreven, met hints en uitwerkingen in onze eigen woorden, volgens de methode van de uitwerkingen van MIT en opnieuw onafhankelijk gecontroleerd. Deel I (bij MIT 12 punten) is een korte lijst oefeningen; de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+Opgave 17 en 20 zijn geschreven voor twee van de *Mathlets* van het vak, kleine interactieve programma's ([de Mathlets-pagina van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/mathlets/); de bladen geven het adres math.mit.edu/mathlets). Je hebt ze hier niet nodig: bij elk van deze opgaven staat een grafiek met schuifregelaars, op deze pagina berekend uit de formules, waarmee je dezelfde experimenten kunt doen. Deze grafieken zijn onze eigen toevoeging.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `V0/(2*R)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `omega` voor $\omega$, `alpha` voor $\alpha$, `V0` voor $V_0$ en `sqrt(L*C)` voor $\sqrt{LC}$. Een getalvak wil een decimaal getal, geen breuk of wortel, en de vraag zegt hoe nauwkeurig je waarde moet zijn: houd alle cijfers aan die je rekenmachine laat zien terwijl je rekent. Hoeken zijn in radialen. De punten van elk onderdeel zijn die van MIT, overgenomen uit zijn uitwerkingen; hoe de punten van een onderdeel over zijn antwoordvakken verdeeld zijn, is onze keuze. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je moet experimenteren, schetsen of iets uitleggen, hebben geen antwoordvak, of een vak voor maar een stukje ervan: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 17
+
+<Exercise id="p17" title="Een RLC-serieschakeling: amplitude en fase" points={28} mit="Part II, Problem 17">
+
+Een weerstand (resistor) met weerstandswaarde (resistance) $R$, in ohm, een spoel (coil) met zelfinductie (inductance) $L$, in henry, en een condensator (capacitor) met capaciteit (capacitance) $C$, in farad, zijn in serie (in series) aangesloten op een bron met de spanning (voltage) $V(t)$, in volt. De stroom (current) $I(t)$, in ampère, is in elk punt van de kring even groot en voldoet aan
+
+<Formula label="De stroom in een RLC-serieschakeling" tex="L\ddot I + R\dot I + \frac{1}{C}\,I = \dot V" cite="mit" at="Part II, Problem 17, p. 2" />
+
+(de les over [inhomogene vergelijkingen](/courses/18-03/inhomogeneous-equations-and-stability) heeft dezelfde vergelijking, met andere letters voor de stroom en de spanning). De invoer (input) is de sinusvormige spanning $V(t) = V_0\sin(\omega t)$, en de respons (response) is de stroom. Nadat het transiënte deel (transient) is uitgestorven, is de stroom een sinusoïde (sinusoid) met dezelfde hoekfrequentie (angular frequency). Schrijf hem als $I(t) = A\sin(\omega t - \phi)$, met de amplitude $A > 0$ en de *faseachterstand* (phase lag) $\phi$ ten opzichte van de spanning. De stroom is *in fase* (in phase) met de spanning als $\phi = 0$: beide krommen gaan dan op dezelfde momenten door nul en bereiken op dezelfde momenten hun pieken.
+
+De Mathlet "Series RLC Circuit" van MIT laat de spanning en de stroom als krommen zien en heeft een schuifregelaar voor elk van $R$, $L$, $C$, $V_0$ en $\omega$. Hij geeft $L$ in millihenry (1 mH is $10^{-3}$ H) en $C$ in microfarad (1 μF is $10^{-6}$ F); de vergelijking hierboven heeft henry en farad nodig.
+
+<Part label="a" points={4}>
+
+Experimenteer: zoek een paar waarden van de parameters waarvoor de stroom precies in fase is met de spanning. Neem in het bijzonder $L = 500$ mH en $\omega = 200$ radialen per seconde. Bij welke waarden van $R$, $C$ en $V_0$ is $I$ in fase met $V$?
+
+Onze grafiek voor dit experiment heeft $L = 500$ mH en $\omega = 200$ rad/s vast. Om beide krommen op één schaal te laten passen, laat ze $V/V_0$ (gestreept) en $RI/V_0$ zien. Beweeg de schuifregelaars voor $C$ en $R$ en let op de nuldoorgangen van de twee krommen.
+
+<Plot variable="t" domain={[0, 0.07]} range={[-1.2, 1.2]} xLabel="t (s)" yLabel=""
+  curves={[
+    { expr: "sin(200*t)", label: "V/V₀", dash: true },
+    { expr: "r/sqrt(r^2 + (100 - 5000/c)^2) * sin(200*t - atan2(100 - 5000/c, r))", label: "RI/V₀" }
+  ]}
+  params={{
+    c: { value: 20, min: 10, max: 100, step: 1, label: "C" },
+    r: { value: 100, min: 20, max: 300, step: 10, label: "R" }
+  }}
+  caption="De spanning gedeeld door $V_0$ (gestreept) en de stationaire stroom vermenigvuldigd met $R/V_0$, voor $L = 500$ mH en $\omega = 200$ rad/s, berekend uit de stationaire oplossing van de vergelijking van de kring. De schuifregelaars geven $C$ in microfarad en $R$ in ohm. Onze eigen grafiek, in plaats van de Mathlet van MIT." />
+
+<Hint>
+
+Verander één schuifregelaar tegelijk. Vraag je bij elke af: verschuift hij de nuldoorgangen van de stroom zijwaarts, of verandert hij alleen de hoogte van de kromme?
+
+</Hint>
+
+<Hint>
+
+De vergelijking is lineair: bedenk wat er met de hele stroom $I(t)$ gebeurt als $V_0$ verdubbelt. Kan dat de kromme zijwaarts verschuiven?
+
+</Hint>
+
+<Answer id="p17-a" label="Met $L = 500$ mH en $\omega = 200$ rad/s is de stroom in fase met de spanning als"
+  choices={["C ongeveer 50 μF is, wat R en V₀ ook zijn", "R ongeveer 100 Ω is, wat C en V₀ ook zijn", "C ongeveer 20 μF en R tegelijk ongeveer 100 Ω is", "V₀ groot genoeg is, wat R en C ook zijn"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Zoek de schuifregelaar die de stroom zijwaarts verschuift tot zijn nuldoorgangen op die van de spanning liggen.
+
+<Step title="Wat de schuifregelaars doen">
+
+De schuifregelaar voor $C$ verschuift de kromme van de stroom zijwaarts: bij kleine $C$ loopt de stroom vóór op de spanning, bij grote $C$ loopt hij achter, en bij ongeveer $C = 50$ μF gaan de twee krommen samen door nul. Als je $R$ verandert bij $C = 50$ μF, blijven de krommen in fase. (Buiten $50$ μF verandert $R$ de grootte van het faseverschil, maar het faseverschil verdwijnt er nooit door.) $V_0$ vermenigvuldigt de spanning en de stroom met dezelfde factor, dus het kan geen van beide krommen verschuiven; daarom kan onze grafiek het weglaten.
+
+</Step>
+
+<Step title="De waarneming">
+
+Met $L = 500$ mH en $\omega = 200$ rad/s is de stroom in fase als $C$ dicht bij $50$ μF ligt, en de waarden van $R$ en $V_0$ lijken er niet toe te doen. Dit meldt de uitwerking van MIT uit de Mathlet. Andere instellingen waarbij de stroom in fase is, vind je op dezelfde manier: bij elk paar $L$, $\omega$ hoort één waarde van $C$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een experiment geeft "ongeveer 50 μF", geen bewijs. Onderdeel (b) berekent de voorwaarde en geeft voor deze waarden precies $50$ μF.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={10}>
+
+Reken nu: welk verband tussen de parameters maakt $I$ in fase met $V$? Vergelijk het met je experiment.
+
+<Hint>
+
+Met $V = V_0\sin\omega t$ is het rechterlid van de vergelijking $\dot V = V_0\,\omega\cos\omega t$, het reële deel (real part) van $V_0\,\omega\,e^{i\omega t}$. Vervang de vergelijking door een complexe en gebruik de [stelling van de exponentiële invoer](/courses/18-03/exponential-input-theorem).
+
+</Hint>
+
+<Hint>
+
+De complexe oplossing is $z_p = V_0\,\omega\,e^{i\omega t}/p(i\omega)$, met de karakteristieke veelterm (characteristic polynomial) $p(s) = Ls^2 + Rs + 1/C$. Haar reële deel moet een positief veelvoud van $\sin\omega t$ zijn. Omdat $\operatorname{Re}(-i\,e^{i\omega t}) = \sin\omega t$: wat voor getal moet $p(i\omega)$ zijn?
+
+</Hint>
+
+<Answer id="p17-b-cap" label="In fase als $C =$" expr="1/(L*omega^2)"
+  vars={{ L: [0.1, 2], omega: [50, 500] }}
+  names={{ omega: "\\omega" }}
+  mistakes={[
+    { expr: "L*omega^2", hint: "Dat is 1/C, niet C: de voorwaarde zegt dat 1/C gelijk is aan Lω²." },
+    { expr: "1/(L*omega)", hint: "Controleer de eenheden: Lω meet je in ohm, dus 1/(Lω) is geen capaciteit. Kijk nog eens naar het reële deel van p(iω)." },
+    { expr: "1/(L^2*omega^2)", hint: "Dan zou 1/(Cω) gelijk zijn aan L²ω, en die twee hebben niet dezelfde eenheden. De term Ls² van p(s) heeft één factor L." }
+  ]} />
+
+<Answer id="p17-b-num" label="Onze eigen controle met andere getallen: voor $L = 200$ mH en $\omega = 500$ rad/s is de stroom in fase als $C$, in μF, gelijk is aan" value="20" tolerance="0.2" calc="p17-b-num" />
+
+<Solution>
+
+**Het idee.** Een sinusvormige invoer is het reële deel van een complexe exponentiële functie, en de stelling van de exponentiële invoer geeft de respons daarop meteen. De fase van de respons is de fase van één complex getal.
+
+<Step title="De complexe vergelijking">
+
+Het rechterlid is $\dot V = V_0\,\omega\cos\omega t = \operatorname{Re}\bigl(V_0\,\omega\,e^{i\omega t}\bigr)$. Los dus in plaats daarvan de complexe vergelijking op; de stroom is het reële deel van haar oplossing $z_p$:
+
+<Formula label="De vervangende complexe vergelijking" tex="L\ddot z + R\dot z + \frac{1}{C}\,z = V_0\,\omega\,e^{i\omega t}" cite="solutions" at="Problem 17(b), p. 1" />
+
+(De uitwerking van MIT drukt $I\dot z$ af voor de middelste term, een drukfout voor $R\dot z$, en laat de factor $V_0$ weg uit de volgende formule.)
+
+</Step>
+
+<Step title="De exponentiële oplossing">
+
+Met $p(s) = Ls^2 + Rs + 1/C$ geeft de stelling van de exponentiële invoer
+
+<Formula label="De exponentiële respons van de kring" tex="z_p = \frac{V_0\,\omega}{p(i\omega)}\,e^{i\omega t}, \qquad p(i\omega) = \Bigl(\frac{1}{C} - L\omega^2\Bigr) + i\,R\,\omega" cite="solutions" at="Problem 17(b), p. 1" />
+
+</Step>
+
+<Step title="Wanneer is het reële deel een positief veelvoud van sin ωt?">
+
+Het reële deel van $e^{i\omega t}$ gedeeld door een positief reëel getal is een cosinus. Gedeeld door een positief veelvoud van $i$ is het een positief veelvoud van $\sin\omega t$, omdat $e^{i\omega t}/i = -i\,e^{i\omega t} = \sin\omega t - i\cos\omega t$. Voor elk ander complex getal in de noemer is het reële deel een sinusoïde die ten opzichte van $\sin\omega t$ verschoven is. De stroom is dus precies in fase als $p(i\omega)$ een positief veelvoud van $i$ is. Zijn imaginaire deel (imaginary part) $R\omega$ is al positief, dus de voorwaarde is dat zijn reële deel nul is:
+
+<Formula label="Voorwaarde voor een stroom in fase met de spanning" tex="\frac{1}{C} = L\,\omega^2, \qquad C = \frac{1}{L\,\omega^2}" cite="solutions" at="Problem 17(b), p. 1" />
+
+Noch $R$ noch $V_0$ komt erin voor, zoals het experiment deed vermoeden.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor $L = 500$ mH $= 0.5$ H en $\omega = 200$ rad/s: $C = 1/(0.5 \times 200^2) = 1/20000 = 50 \times 10^{-6}$ F $= 50$ μF, de waarde uit onderdeel (a). Voor het vak: $L = 0.2$ H en $\omega = 500$ rad/s geven $C = 1/(0.2 \times 500^2) = 2 \times 10^{-5}$ F $= 20$ μF. Eenheden: $L\omega$ en $1/(C\omega)$ zijn allebei in ohm, dus $1/C = L\omega^2$ vergelijkt gelijksoortige grootheden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Experimenteer opnieuw. Stel $R = 100$ Ω, $L = 1000$ mH, $C = 100$ μF en $V_0 = 500$ V in, en varieer $\omega$. Bij welke $\omega$ is de amplitude van $I(t)$ het grootst? Hoe groot is die amplitude, in ampère? Wat is bij die $\omega$ de faseachterstand van $I(t)$ ten opzichte van de invoer $V_0\sin(\omega t)$?
+
+Onze grafiek voor dit experiment laat de stroom in ampère zien en, gestreept, de spanning in honderden volt.
+
+<Plot variable="t" domain={[0, 0.3]} range={[-6, 6]} xLabel="t (s)" yLabel=""
+  curves={[
+    { expr: "5*sin(w*t)", label: "V/100", dash: true },
+    { expr: "500/sqrt(10000 + (w - 10000/w)^2) * sin(w*t - atan2(w - 10000/w, 100))", label: "I" }
+  ]}
+  params={{
+    w: { value: 40, min: 20, max: 300, step: 2, label: "\\omega" }
+  }}
+  caption="De stationaire stroom $I$ in ampère en, gestreept, de spanning in honderden volt, voor $R = 100$ Ω, $L = 1000$ mH, $C = 100$ μF en $V_0 = 500$ V, berekend uit de stationaire oplossing van de vergelijking van de kring. De schuifregelaar geeft $\omega$ in radialen per seconde. Onze eigen grafiek, in plaats van de Mathlet van MIT." />
+
+<Hint>
+
+Beweeg de schuifregelaar langzaam over zijn hele bereik en let op de hoogte van de kromme van de stroom. Vergelijk bij haar grootste hoogte de nuldoorgangen van de twee krommen.
+
+</Hint>
+
+<Answer id="p17-c-omega" label="De amplitude van $I$ is het grootst bij $\omega$, in rad/s (op 2 rad/s nauwkeurig):" value="100" tolerance="2" calc="p17-c-omega" />
+
+<Answer id="p17-c-amp" label="Die grootste amplitude, in ampère (2 significante cijfers):" value="5" tolerance="0.1" calc="p17-c-amp" />
+
+<Answer id="p17-c-lag" label="De faseachterstand bij die $\omega$, in radialen (op 0,05 nauwkeurig):" value="0" tolerance="0.05" calc="p17-c-lag" />
+
+<Solution>
+
+**Het idee.** Lees drie dingen af uit de grafiek: waar de stroom het hoogst is, hoe hoog hij daar is, en of hij ten opzichte van de spanning verschoven is.
+
+<Step title="De waarnemingen">
+
+De stroom is klein bij lage en bij hoge frequenties en het hoogst bij ongeveer $\omega = 100$ rad/s, waar zijn amplitude ongeveer $5$ A is. Bij die frequentie gaan de stroom en de spanning samen door nul: de faseachterstand is $0$. Onder $100$ rad/s loopt de stroom vóór op de spanning, erboven loopt de stroom achter. Dit zijn de waarnemingen van de uitwerking van MIT.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De piek is vlak, dus de grafiek kan de frequentie niet nauwkeuriger vastleggen dan op een paar radialen per seconde. Onderdeel (d) berekent alle drie de waarden: $100$ rad/s, $5$ A en achterstand $0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={10}>
+
+Bevestig de drie waarnemingen van onderdeel (c) met een berekening, voor algemene $R$, $L$, $C$ en $V_0$: bepaal de amplitude van $I(t)$ als functie van $\omega$, de frequentie $\omega_r$ waarbij ze het grootst is, de grootste amplitude $I_r$, en de faseachterstand bij $\omega_r$.
+
+<Hint>
+
+De amplitude van $\operatorname{Re} z_p$ is de modulus van het complexe getal dat in onderdeel (b) $e^{i\omega t}$ vermenigvuldigt: $V_0\,\bigl|\omega/p(i\omega)\bigr|$.
+
+</Hint>
+
+<Hint>
+
+Een positieve grootheid is het grootst waar haar omgekeerde (reciprocal) het kleinst is. Deel $p(i\omega)$ door $\omega$: één deel van de uitkomst hangt helemaal niet van $\omega$ af. Stel je voor hoe het punt in het complexe vlak (complex plane) beweegt als $\omega$ verandert.
+
+</Hint>
+
+<Answer id="p17-d-amp" label="De amplitude van $I(t)$ is" expr="V0/sqrt(R^2 + (L*omega - 1/(C*omega))^2)"
+  vars={{ V0: [100, 500], R: [50, 200], L: [0.5, 2], C: [0.00005, 0.0002], omega: [50, 300] }}
+  names={{ V0: "V_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "V0/sqrt(R^2*omega^2 + (1/C - L*omega^2)^2)", hint: "Dat is V₀/|p(iω)|. De invoer van de vergelijking is de afgeleide van V, en dat is V₀ω cos ωt: er hoort nog een factor ω in de teller." },
+    { expr: "V0/(R + abs(L*omega - 1/(C*omega)))", hint: "De grootte van een complex getal is niet de som van de grootten van zijn reële en imaginaire deel: gebruik de stelling van Pythagoras." },
+    { expr: "V0/sqrt(R^2 + (L*omega + 1/(C*omega))^2)", hint: "Controleer het teken in p(iω): (iω)² = −ω², dus de termen van de spoel en de condensator hebben tegengestelde tekens en kunnen elkaar opheffen." }
+  ]} />
+
+<Answer id="p17-d-omega" label="$\omega_r =$" expr="1/sqrt(L*C)"
+  vars={{ L: [0.5, 2], C: [0.0001, 0.001], R: [1, 10] }}
+  mistakes={[
+    { expr: "1/(L*C)", hint: "Dat is het kwadraat van ω_r: LC meet je in seconde in het kwadraat." },
+    { expr: "sqrt(L*C)", hint: "Dat heeft de dimensie van een tijd. Een frequentie is 1 gedeeld door een tijd." },
+    { expr: "sqrt(1/(L*C) - R^2/(2*L^2))", hint: "Dat is de praktische resonantie van een aangedreven veer, waar de invoer de kracht zelf is. Hier is de invoer de afgeleide van V, die een extra factor ω meebrengt, en R valt uit het antwoord weg." }
+  ]} />
+
+<Answer id="p17-d-ir" label="$I_r =$" expr="V0/R"
+  vars={{ V0: [100, 500], R: [50, 200], L: [0.5, 2], C: [0.00005, 0.0002] }}
+  names={{ V0: "V_0" }}
+  mistakes={[
+    { expr: "V0*R", hint: "Een grotere weerstand kan geen grotere stroom geven. Volt maal ohm is geen ampère." },
+    { expr: "V0*sqrt(C/L)", hint: "Bij ω_r heffen de termen van de spoel en de condensator elkaar op, dus L en C vallen weg. Wat blijft er onder de wortel over?" }
+  ]} />
+
+<Solution>
+
+**Het idee.** De amplitude is de modulus van de complexe coëfficiënt van $e^{i\omega t}$. Ze is het grootst waar de modulus van het omgekeerde ervan het kleinst is, en dat omgekeerde beweegt over een rechte lijn in het complexe vlak.
+
+<Step title="De amplitude">
+
+Volgens onderdeel (b) is de stationaire stroom het reële deel van $z_p = \dfrac{V_0\,\omega}{p(i\omega)}\,e^{i\omega t}$, een sinusoïde met de amplitude $V_0\,\bigl|\omega/p(i\omega)\bigr|$. Deel $p(i\omega)$ door $\omega$:
+
+<Formula label="Het omgekeerde van de versterking (gain)" tex="\frac{p(i\omega)}{\omega} = \Bigl(\frac{1}{C\omega} - L\omega\Bigr) + R\,i" cite="solutions" at="Problem 17(d), p. 1" />
+
+De modulus volgt uit de stelling van Pythagoras, dus
+
+<Formula label="De amplitude van de stroom" tex="A(\omega) = \frac{V_0}{\sqrt{R^2 + \bigl(L\omega - \frac{1}{C\omega}\bigr)^2}}" cite="solutions" at="Problem 17(d), p. 1" />
+
+(De uitwerking van MIT laat dit staan als $V_0\,|\omega/p(i\omega)|$; de wortel is hetzelfde, uitgeschreven.)
+
+</Step>
+
+<Step title="Waar de amplitude het grootst is">
+
+Het getal $p(i\omega)/\omega$ heeft het vaste imaginaire deel $R$. Als $\omega$ verandert, beweegt het langs de horizontale lijn op hoogte $R$ in het complexe vlak. Het punt van die lijn dat het dichtst bij de oorsprong ligt, is $Ri$, recht boven de oorsprong, en dat wordt bereikt als het reële deel nul is: $\dfrac{1}{C\omega} = L\omega$. (De uitwerking van MIT drukt deze voorwaarde af als "$C/\omega = L\omega$", een drukfout; haar volgende formule is de juiste.)
+
+<Formula label="De resonantiefrequentie van de stroom" tex="\omega_r = \frac{1}{\sqrt{LC}}" cite="solutions" at="Problem 17(d), p. 1" />
+
+</Step>
+
+<Step title="De grootste amplitude en de faseachterstand">
+
+Bij $\omega_r$ is de modulus van $p(i\omega)/\omega$ gelijk aan $R$, dus
+
+<Formula label="De grootste amplitude van de stroom" tex="I_r = \frac{V_0}{R}" cite="solutions" at="Problem 17(d), p. 1" />
+
+Ze hangt alleen af van $V_0$ en $R$, niet van $L$ of $C$. De voorwaarde $1/(C\omega) = L\omega$ is de voorwaarde $1/C = L\omega^2$ uit onderdeel (b), waarbij de stroom in fase is met de spanning, dus de faseachterstand bij $\omega_r$ is nul.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Met $R = 100$ Ω, $L = 1$ H en $C = 10^{-4}$ F: $\omega_r = 1/\sqrt{10^{-4}} = 100$ rad/s, en met $V_0 = 500$ V is $I_r = 500/100 = 5$ A, zoals waargenomen in onderdeel (c). Iets links en rechts daarvan geeft de formule voor $A(\omega)$ minder: $4.89$ A bij $\omega = 90$ rad/s en $4.91$ A bij $\omega = 110$ rad/s. Eenheden: volt gedeeld door ohm is ampère, en $LC$ is in seconde in het kwadraat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 18
+
+<Exercise id="p18" title="De dempingsverhouding" points={12} mit="Part II, Problem 18">
+
+Een massa $m$ aan een veer met veerconstante (spring constant) $k$, gedempt door een kracht $-b\dot x$, voldoet aan de homogene vergelijking (homogeneous equation) $m\ddot x + b\dot x + kx = 0$. Haar *eigenfrequentie* (natural frequency) is $\omega_n = \sqrt{k/m}$, en ze is kritisch gedempt (critically damped) als $b/m = 2\omega_n$. Schrijf $b/m$ als een veelvoud van die kritieke waarde,
+
+<Formula label="Definitie van de dempingsverhouding" tex="\frac{b}{m} = 2\,\omega_n\,\zeta" cite="mit" at="Part II, Problem 18, p. 2" />
+
+Het getal $\zeta$ is de *dempingsverhouding* (damping ratio): het systeem is overgedempt (overdamped) als $\zeta > 1$ en ondergedempt (underdamped) als $\zeta < 1$. (In de notatie van de les over [gedempte trillingen](/courses/18-03/damped-oscillations), $\ddot x + 2p\dot x + \omega_0^2x = 0$, betekent dit $\omega_0 = \omega_n$ en $p = \zeta\omega_n$.)
+
+Stel dat het systeem ondergedempt is, en dat je ziet dat een oplossing in $n$ trillingen (cycles) de helft van haar amplitude verliest: de exponentiële factor van de oplossing daalt tot de helft van zijn beginwaarde in de tijd van $n$ volledige trillingen. Bepaal $\zeta$ uitgedrukt in $n$ en de constante
+
+<Formula label="De constante α" tex="\alpha = \frac{\ln 2}{2\pi} \simeq 0.1103178" cite="mit" at="Part II, Problem 18, p. 2" />
+
+Bepaal daarna $\zeta$ voor $n = 10$ en vergelijk de exacte waarde met de ingenieursbenadering $\alpha/n$.
+
+<Hint>
+
+Schrijf de ondergedempte oplossing als een exponentiële factor maal een sinusoïde. Welke combinatie van $\zeta$ en $\omega_n$ is de vervalconstante (decay rate), en wat is de hoekfrequentie $\omega_d$ van de sinusoïde? De les over gedempte trillingen noemt haar de pseudofrequentie (pseudo-frequency) $\omega_1$.
+
+</Hint>
+
+<Hint>
+
+Eén trilling duurt $2\pi/\omega_d$. Vul de tijd van $n$ trillingen in de exponentiële factor in en stel de uitkomst gelijk aan $\frac{1}{2}$. De frequentie $\omega_n$ valt weg.
+
+</Hint>
+
+<Hint>
+
+Je krijgt een vergelijking van de vorm $\zeta/\sqrt{1 - \zeta^2} = $ een bekend getal. Kwadrateer haar en breng de termen met $\zeta^2$ samen.
+
+</Hint>
+
+<Answer id="p18-zeta" label="$\zeta =$ (typ alpha voor $\alpha$)" expr="(alpha/n)/sqrt(1 + (alpha/n)^2)"
+  vars={{ alpha: [0.1103178, 0.1103178001], n: [1, 10] }}
+  names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "alpha/n", hint: "Dat is de ingenieursbenadering, goed als ζ klein is. Het exacte verband bevat ook de factor √(1 − ζ²), die komt uit de frequentie van de gedempte trilling." },
+    { expr: "(alpha/n)/sqrt(1 - (alpha/n)^2)", hint: "Dit is groter dan α/n. Maar ζ/√(1 − ζ²) = α/n maakt ζ kleiner dan α/n. Controleer het teken als je de termen met ζ² samenbrengt." },
+    { expr: "alpha*n/sqrt(1 + (alpha*n)^2)", hint: "Dit groeit met n. Een systeem dat meer trillingen nodig heeft om de helft van zijn amplitude te verliezen, is minder gedempt, niet meer." }
+  ]} />
+
+<Answer id="p18-num" label="Voor $n = 10$: $\zeta =$ (4 significante cijfers)" value="0.01103" tolerance="0.00001" calc="p18-num" />
+
+<Answer id="p18-ratio" label="Voor $n = 10$: de exacte $\zeta$ gedeeld door de benadering $\alpha/n$ (6 decimalen)" value="0.999939" tolerance="0.000002" calc="p18-ratio" />
+
+<Solution>
+
+**Het idee.** De exponentiële factor heeft de vervalconstante $\zeta\omega_n$, en één trilling duurt $2\pi/\omega_d$. Hun product, het verval per trilling, hangt alleen van $\zeta$ af.
+
+<Step title="De gedempte frequentie">
+
+Als je de vergelijking door $m$ deelt, krijg je $\ddot x + 2\zeta\omega_n\dot x + \omega_n^2x = 0$, met de karakteristieke wortels (characteristic roots) $-\zeta\omega_n \pm i\,\omega_n\sqrt{1 - \zeta^2}$ als $\zeta < 1$. In de oorspronkelijke constanten is $\zeta^2 = b^2/(4mk)$, dus het imaginaire deel is de bekende $\sqrt{k/m - b^2/(4m^2)}$:
+
+<Formula label="De gedempte frequentie en de dempingsverhouding" tex="\omega_d = \sqrt{\frac{k}{m} - \frac{b^2}{4m^2}} = \omega_n\sqrt{1 - \zeta^2}" cite="solutions" at="Problem 18, p. 1" />
+
+</Step>
+
+<Step title="De ondergedempte oplossing">
+
+<Formula label="De ondergedempte oplossing met de dempingsverhouding" tex="x = A\,e^{-\zeta\omega_n t}\cos(\omega_d t - \phi)" cite="solutions" at="Problem 18, p. 1" />
+
+Haar afgeleide is $e^{-\zeta\omega_n t}$ maal een andere sinusoïde met hoekfrequentie $\omega_d$, dus ze is nul op tijdstippen die $\pi/\omega_d$ uit elkaar liggen, en elk tweede daarvan is een maximum. De pieken liggen $2\pi/\omega_d$ uit elkaar: dat is één trilling.
+
+</Step>
+
+<Step title="Het verval over n trillingen">
+
+In één trilling wordt de exponentiële factor vermenigvuldigd met $e^{-\zeta\omega_n(2\pi/\omega_d)} = e^{-2\pi\zeta/\sqrt{1 - \zeta^2}}$, en in $n$ trillingen met de $n$-de macht daarvan. Stel dat gelijk aan een half en neem logaritmen:
+
+<Formula label="De halve amplitude na n trillingen" tex="\frac{1}{2} = e^{-2\pi n\zeta/\sqrt{1 - \zeta^2}} \quad\Longrightarrow\quad \frac{\zeta}{\sqrt{1 - \zeta^2}} = \frac{\ln 2}{2\pi n} = \frac{\alpha}{n}" cite="solutions" at="Problem 18, p. 1" />
+
+</Step>
+
+<Step title="Los de dempingsverhouding op">
+
+Kwadrateren geeft $\zeta^2 = (\alpha/n)^2(1 - \zeta^2)$, dus $\zeta^2\bigl(1 + (\alpha/n)^2\bigr) = (\alpha/n)^2$, en met $\zeta > 0$
+
+<Formula label="De dempingsverhouding uit het aantal trillingen" tex="\zeta = \frac{\alpha/n}{\sqrt{1 + (\alpha/n)^2}}" cite="solutions" at="Problem 18, p. 1" />
+
+</Step>
+
+<Step title="Tien trillingen">
+
+Voor $n = 10$ is $\alpha/n = 0.01103178$ en $1/\sqrt{1 + (\alpha/n)^2} = 0.99993916$, dus $\zeta = 0.0110311$. De exacte waarde is maar ongeveer 6 op de 100 000 kleiner dan de benadering $\alpha/n$: bij zwakke demping is $\zeta \approx \alpha/n$ een uitstekende regel.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Vul $\zeta = 0.0110311$ weer in: $2\pi \times 10 \times \zeta/\sqrt{1 - \zeta^2} = 0.6931 = \ln 2$, dus de factor is $e^{-\ln 2} = \frac{1}{2}$. Een limiet: als de amplitude in heel weinig trillingen halveert ($n \to 0$), geeft de formule $\zeta \to 1$, kritische demping, en nooit meer dan 1, zoals het moet voor een systeem dat nog trilt.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 20
+
+<Exercise id="p20" title="Fouriercoëfficiënten als de beste benadering" points={12} mit="Part II, Problem 20">
+
+De Mathlet "Fourier Coefficients" van MIT heeft één schuifregelaar voor elke coëfficiënt van een som van sinussen $b_n\sin nt$, of van cosinussen $a_n\cos nt$, en laat de som zien samen met een doelfunctie (target function). Zijn doel "B" is de functie $f(t)$ met periode (period) $2\pi$ met
+
+<Formula label="De doelfunctie B" tex="f(t) = \frac{\pi}{4} \ \text{ voor } -\frac{\pi}{2} < t < \frac{\pi}{2}, \qquad f(t) = -\frac{\pi}{4} \ \text{ voor } \frac{\pi}{2} < t < \frac{3\pi}{2}, \qquad f\bigl(\pm\tfrac{\pi}{2}\bigr) = 0" cite="secondHalf" at="Part II, Problem 20(b), p. 2" />
+
+<Part label="a" points={2}>
+
+Is $f$ een even functie (even function) of een oneven functie (odd function)? Beslis op grond daarvan of je haar uit sinussen of uit cosinussen opbouwt. Stel daarna op het oog de coëfficiënten zo in dat de som zo goed mogelijk op het doel aansluit, en schrijf ze op. Heb je de termen met even $n$ nodig, die met oneven $n$, of allebei? Als je maar één soort nodig hebt, leg dan in woorden uit waarom.
+
+Beantwoord het eerste vak voordat je onze grafiek voor dit experiment gebruikt: de grafiek laat het doel zien (gestreept) en een som van vijf termen van de soort die past, met een schuifregelaar voor elke coëfficiënt.
+
+<Answer id="p20-a-parity" label="Het doel $f$ is"
+  choices={["even, dus een som van cosinussen", "oneven, dus een som van sinussen", "even, dus een som van sinussen", "even noch oneven, dus het heeft allebei nodig"]} answer={0} />
+
+<Plot variable="t" domain={[-3.1416, 3.1416]} range={[-1.6, 1.6]} xLabel="t" yLabel=""
+  curves={[
+    { expr: "(pi/4)*sign(cos(t))", label: "doel", dash: true },
+    { expr: "a1*cos(t) + a2*cos(2*t) + a3*cos(3*t) + a4*cos(4*t) + a5*cos(5*t)", label: "som" }
+  ]}
+  params={{
+    a1: { value: 0.5, min: -1.5, max: 1.5, step: 0.05, label: "a_1" },
+    a2: { value: 0, min: -1, max: 1, step: 0.05, label: "a_2" },
+    a3: { value: 0, min: -1, max: 1, step: 0.05, label: "a_3" },
+    a4: { value: 0, min: -1, max: 1, step: 0.05, label: "a_4" },
+    a5: { value: 0, min: -1, max: 1, step: 0.05, label: "a_5" }
+  }}
+  caption="De doelfunctie B (gestreept) en de som a₁ cos t + a₂ cos 2t + a₃ cos 3t + a₄ cos 4t + a₅ cos 5t, berekend uit de formules, over één periode van −π tot π. De schuifregelaars geven de vijf coëfficiënten. Onze eigen grafiek, in plaats van de Mathlet van MIT." />
+
+<Hint>
+
+Vergelijk $f(-t)$ met $f(t)$ in de grafiek: is de figuur haar eigen spiegelbeeld in de verticale as, of komt ze ondersteboven te staan?
+
+</Hint>
+
+<Hint>
+
+Vergelijk voor de even en oneven termen het doel een halve periode later, $f(t + \pi)$, met $f(t)$. Wat doet $\cos n(t + \pi)$ bij even $n$, en bij oneven $n$?
+
+</Hint>
+
+<Answer id="p20-a-terms" label="De termen die nodig zijn, hebben"
+  choices={["alleen even n", "alleen oneven n", "zowel even als oneven n", "alleen n = 1"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De symmetrie van het doel bepaalt welke termen er überhaupt in kunnen voorkomen.
+
+<Step title="Even, dus cosinussen">
+
+Het doel is $\frac{\pi}{4}$ op een interval met $t = 0$ als midden en $-\frac{\pi}{4}$ op de rest van de periode, dus $f(-t) = f(t)$: het is even. Een [even functie heeft alleen cosinustermen](/courses/18-03/fourier-series-even-odd-and-periods). Het gemiddelde van het doel over een periode is nul (de helft van de tijd $\frac{\pi}{4}$, de helft van de tijd $-\frac{\pi}{4}$), dus er is ook geen constante term (constant term).
+
+</Step>
+
+<Step title="Alleen oneven termen">
+
+Een halve periode later heeft het doel het tegengestelde teken: $f(t + \pi) = -f(t)$. Een term $\cos nt$ met even $n$ herhaalt zich na $\pi$, want $\cos n(t + \pi) = \cos nt$, dus die kan niet helpen een functie op te bouwen die na $\pi$ van teken wisselt; elke hoeveelheid ervan maakt de benadering slechter. Voor oneven $n$ is $\cos n(t + \pi) = -\cos nt$, en zo gedraagt het doel zich. (Deze uitleg is van onszelf; de uitwerking van MIT geeft alleen de waarden.)
+
+</Step>
+
+<Step title="Waarden op het oog">
+
+Een goede benadering op het oog ligt bij $a_1 = 1$, $a_3 = -\frac{1}{3}$, $a_5 = \frac{1}{5}$, met $a_2 = a_4 = 0$: de waarden van de uitwerking van MIT. Je eigen waarden zullen een beetje verschillen; beschouw het onderdeel als gedaan als je de tekens en de ruwe grootten gevonden hebt en gezien hebt dat de even termen niet nodig zijn.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = 0$ tellen deze drie termen op tot $1 - \frac{1}{3} + \frac{1}{5} = 0.867$, iets boven de doelwaarde $\frac{\pi}{4} = 0.785$: een korte som schiet daar door, en meer termen brengen haar dichterbij. Onderdeel (b) berekent de exacte coëfficiënten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Bereken de Fouriercoëfficiënten (Fourier coefficients) van $f$ met de integraalformules, en vergelijk ze met je waarden uit onderdeel (a). Zet de schuifregelaars op de berekende waarden: ziet de benadering er beter uit?
+
+<Hint>
+
+Voor een even functie is $b_n = 0$, en $a_n = \dfrac{2}{\pi}\displaystyle\int_0^{\pi}f(t)\cos nt\,dt$. Op $(0, \pi)$ neemt de functie twee constante waarden aan: splits de integraal bij $t = \pi/2$.
+
+</Hint>
+
+<Hint>
+
+Na het integreren zijn $\sin(n \cdot 0)$ en $\sin(n\pi)$ nul, en de twee overgebleven termen worden allebei in $t = \pi/2$ uitgerekend. Let op hun tekens.
+
+</Hint>
+
+<Answer id="p20-b-a1" label="$a_1 =$" value="1" tolerance="0.005" calc="p20-b-a1" />
+
+<Answer id="p20-b-a2" label="$a_2 =$" value="0" tolerance="0.005" calc="p20-b-a2" />
+
+<Answer id="p20-b-a3" label="$a_3 =$ (3 decimalen)" value="-0.333" tolerance="0.002" calc="p20-b-a3" />
+
+<Answer id="p20-b-a5" label="$a_5 =$" value="0.2" tolerance="0.002" calc="p20-b-a5" />
+
+<Solution>
+
+**Het idee.** Gebruik voor een even functie de formule over het halve interval, en splits de integraal waar $f$ springt.
+
+<Step title="Stel de integraal op">
+
+$f$ is even, dus $b_n = 0$, en voor $n > 0$
+
+<Formula label="De cosinuscoëfficiënten van het doel" tex="a_n = \frac{2}{\pi}\int_0^{\pi}f(t)\cos nt\,dt = \frac{2}{\pi}\cdot\frac{\pi}{4}\left(\int_0^{\pi/2}\cos nt\,dt - \int_{\pi/2}^{\pi}\cos nt\,dt\right)" cite="solutions" at="Problem 20(b), p. 1" />
+
+</Step>
+
+<Step title="Integreer">
+
+Een primitieve (antiderivative) van $\cos nt$ is $\sin(nt)/n$. Die is nul bij $t = 0$ en bij $t = \pi$, en de bovengrens van de eerste integraal is de ondergrens van de tweede, dus beide integralen dragen $\sin(n\pi/2)/n$ bij, met hetzelfde teken:
+
+<Formula label="De coëfficiënten in gesloten vorm" tex="a_n = \frac{1}{2}\left(\frac{\sin(n\pi/2)}{n} + \frac{\sin(n\pi/2)}{n}\right) = \frac{1}{n}\sin\frac{n\pi}{2}" cite="solutions" at="Problem 20(b), p. 2" />
+
+</Step>
+
+<Step title="Lees de waarden af">
+
+Voor even $n$ is $\sin(n\pi/2) = 0$. Voor oneven $n$ wisselt het tussen $+1$ en $-1$. Het gemiddelde van $f$ is nul, dus $a_0 = 0$. Zo krijg je
+
+<Formula label="De reeks van Fourier van het doel B" tex="f(t) = \cos t - \frac{1}{3}\cos 3t + \frac{1}{5}\cos 5t - \cdots" cite="solutions" at="Problem 20(b), p. 2" />
+
+met $a_1 = 1$, $a_2 = 0$, $a_3 = -\frac{1}{3} = -0.333$, $a_4 = 0$ en $a_5 = \frac{1}{5} = 0.2$: de waarden die in onderdeel (a) op het oog gevonden zijn.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = 0$ is de reeks $1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots$, de reeks van Leibniz (Leibniz series) voor $\frac{\pi}{4}$, en dat is $f(0)$. Bij de sprong (jump) $t = \pi/2$ is elke term $\cos(n\pi/2)$ met oneven $n$ nul, en de reeks geeft $0$, het midden van de sprong en de waarde $f(\pi/2) = 0$ uit de definitie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+De Mathlet kan ook een getal laten zien, de *kwadratisch gemiddelde afstand* (root mean square distance) tussen het doel en de som: de wortel uit het gemiddelde, over één periode, van het kwadraat van hun verschil. Die meet hoe goed de benadering is. Begin bij willekeurige standen van de schuifregelaars en stel ze één voor één bij, telkens zo dat de afstand zo klein mogelijk wordt. Schrijf de waarden op waarmee je eindigt en vergelijk ze met de berekende coëfficiënten van onderdeel (b).
+
+Onze grafiek laat de afstand niet zien. Als de Mathlet van MIT bij jou niet werkt, bereken dan de twee vakken hieronder uit de definitie: ze zijn onze eigen toevoeging en toetsen de twee conclusies die MIT uit dit onderdeel trekt.
+
+<Hint>
+
+Schrijf voor de som $a_1\cos t$ alleen het gemiddelde van $(f - a_1\cos t)^2$ over een periode uit. Je hebt drie gemiddelden nodig: van $f^2$, van $f\cos t$ en van $\cos^2 t$. Het tweede is de helft van de Fouriercoëfficiënt uit onderdeel (b).
+
+</Hint>
+
+<Hint>
+
+Met meer termen in de som zijn de gemiddelden van de producten $\cos nt\cos mt$ met $n \neq m$ nul. Het kwadraat van de afstand is dus een som van losse stukken, één voor elke schuifregelaar.
+
+</Hint>
+
+<Answer id="p20-c-rms" label="De afstand tussen $f$ en de ene term $\cos t$ (dus $a_1 = 1$ en alle andere schuifregelaars op 0), in 3 decimalen:" value="0.342" tolerance="0.002" calc="p20-c-rms" />
+
+<Answer id="p20-c-indep" label="De schuifregelaar $a_1$ blijft op de verkeerde waarde 0,5 staan. De waarde van $a_3$ die de afstand dan het kleinst maakt, is"
+  choices={["nog steeds −1/3", "−1/6, half zo groot", "−2/3, om het ontbrekende deel van a₁ goed te maken", "0"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Schrijf het kwadraat van de afstand als functie van de standen van de schuifregelaars. De orthogonaliteit (orthogonality) maakt er een som van losse parabolen van, één voor elke schuifregelaar. (De uitwerking van MIT van dit onderdeel is alleen een afbeelding van de Mathlet; de berekening hier is van onszelf.)
+
+<Step title="Het kwadraat van de afstand">
+
+Noem de som $\sum a_n\cos nt$ over de schuifregelaars die je gebruikt, en laat $A_n = \sin(n\pi/2)/n$ de Fouriercoëfficiënten van onderdeel (b) zijn. Over één periode is het gemiddelde van $\cos^2 nt$ gelijk aan $\frac{1}{2}$, het gemiddelde van $\cos nt\cos mt$ is $0$ voor $n \neq m$, het gemiddelde van $f\cos nt$ is $\frac{1}{2}A_n$ (dat is de integraalformule voor $A_n$), en het gemiddelde van $f^2$ is $\pi^2/16$. Als je het kwadraat van het verschil uitwerkt:
+
+<Formula label="De gemiddelde kwadratische afstand tot het doel" tex="D^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}\Bigl(f(t) - \sum_n a_n\cos nt\Bigr)^2dt = \frac{\pi^2}{16} - \sum_n a_nA_n + \frac{1}{2}\sum_n a_n^2" cite="secondHalf" at="Part II, Problem 20(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Splits de kwadraten af">
+
+<Formula label="De afstand als een som van losse parabolen" tex="D^2 = \frac{\pi^2}{16} - \frac{1}{2}\sum_n A_n^2 + \frac{1}{2}\sum_n\,(a_n - A_n)^2" cite="secondHalf" at="Part II, Problem 20(c), p. 2 (our own solution)" />
+
+Elke schuifregelaar komt in maar één kwadraat voor. De afstand is dus het kleinst als elke $a_n$ gelijk is aan de Fouriercoëfficiënt $A_n$, en de beste stand van één schuifregelaar hangt niet af van waar de andere staan. Dit zijn de twee conclusies die MIT bij dit onderdeel noemt: de Fouriercoëfficiënten geven de best mogelijke benadering, en elke coëfficiënt kun je los optimaliseren, en dat is wat orthogonaliteit betekent.
+
+</Step>
+
+<Step title="De twee vakken">
+
+Met $a_1 = 1$ en verder niets is $D^2 = \pi^2/16 - \frac{1}{2} = 0.1169$, dus $D = 0.342$. Als $a_1$ op $0.5$ vastzit, is de beste $a_3$ nog steeds de Fouriercoëfficiënt $-\frac{1}{3}$: de term $\frac{1}{2}(a_1 - 1)^2$ voegt hetzelfde toe aan $D^2$, wat $a_3$ ook is.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De uitwerking van MIT laat de Mathlet zien met de zes schuifregelaars van de oneven termen, van $n = 1$ tot $n = 11$, ingesteld op $1.000$, $-0.330$, $0.200$, $-0.145$, $0.112$ en $-0.090$, dicht bij $\pm 1/n$, en de afstand $0.14420$. De formule geeft voor de exacte coëfficiënten tot en met $n = 11$ $D = \sqrt{\pi^2/16 - \frac{1}{2}\bigl(1 + \frac{1}{9} + \frac{1}{25} + \frac{1}{49} + \frac{1}{81} + \frac{1}{121}\bigr)} = 0.1442$, in overeenstemming daarmee. Met eindig veel schuifregelaars wordt de afstand nooit nul, door de sprongen van het doel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 21
+
+<Exercise id="p21" title="Nieuwe reeksen van Fourier uit de blokgolf" points={32} mit="Part II, Problem 21">
+
+De *blokgolf* (square wave) $\operatorname{sq}(t)$ is de oneven functie met periode $2\pi$ met $\operatorname{sq}(t) = 1$ voor $0 < t < \pi$ en $\operatorname{sq}(\pi) = 0$. Haar reeks van Fourier wordt berekend in de les die [reeksen van Fourier invoert](/courses/18-03/fourier-series-introduction):
+
+<Formula label="De reeks van Fourier van de blokgolf" tex="\operatorname{sq}(t) = \frac{4}{\pi}\left(\sin t + \frac{\sin 3t}{3} + \frac{\sin 5t}{5} + \cdots\right)" cite="solutions" at="Problem 21(c), p. 2" />
+
+<Part label="a" points={4}>
+
+Bepaal de reeks van Fourier van $2\sin\bigl(t - \frac{\pi}{3}\bigr)$. De hint van MIT: een functie met periode $2\pi$ kun je op maar één manier schrijven als een combinatie van de functies $\cos mt$ en $\sin nt$.
+
+<Hint>
+
+Er is geen integraal nodig. Als je de functie op welke manier dan ook als een combinatie van $\cos t$ en $\sin t$ kunt schrijven, dan is die combinatie haar reeks van Fourier.
+
+</Hint>
+
+<Hint>
+
+Gebruik de formule voor de sinus van een verschil, of neem het imaginaire deel van $e^{i(t - \pi/3)}$.
+
+</Hint>
+
+<Answer id="p21-a-cos" label="De coëfficiënt van $\cos t$ is (3 decimalen)" value="-1.732" tolerance="0.003" calc="p21-a-cos" />
+
+<Answer id="p21-a-sin" label="De coëfficiënt van $\sin t$ is" value="1" tolerance="0.003" calc="p21-a-sin" />
+
+<Solution>
+
+**Het idee.** Een functie heeft maar één reeks van Fourier, dus elke manier om haar te schrijven als een som van sinussen en cosinussen van $nt$ geeft die reeks.
+
+<Step title="Werk de verschoven sinus uit">
+
+<Formula label="De sinus van een verschil" tex="\sin\Bigl(t - \frac{\pi}{3}\Bigr) = -\sin\frac{\pi}{3}\,\cos t + \cos\frac{\pi}{3}\,\sin t = -\frac{\sqrt 3}{2}\cos t + \frac{1}{2}\sin t" cite="solutions" at="Problem 21(a), p. 2" />
+
+Hetzelfde volgt uit $\sin(t - \frac{\pi}{3}) = \operatorname{Im}\bigl(e^{-i\pi/3}e^{it}\bigr)$ met $e^{-i\pi/3} = \frac{1}{2} - \frac{\sqrt 3}{2}i$.
+
+</Step>
+
+<Step title="De reeks">
+
+Vermenigvuldig met 2:
+
+<Formula label="De reeks van Fourier van de verschoven sinus" tex="2\sin\Bigl(t - \frac{\pi}{3}\Bigr) = -\sqrt 3\,\cos t + \sin t" cite="solutions" at="Problem 21(a), p. 2" />
+
+Deze eindige som is de hele reeks van Fourier: $a_1 = -\sqrt 3 = -1.732$, $b_1 = 1$, en elke andere coëfficiënt is nul. (Het blad van MIT vraagt naar $2\sin(t - \frac{\pi}{3})$; zijn uitwerking werkt $\sin(t - \frac{\pi}{3})$ uit, zonder de factor 2, en stopt daar.)
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = \pi/3$ is de functie $0$, en de reeks geeft $-\sqrt 3 \cdot \frac{1}{2} + \frac{\sqrt 3}{2} = 0$. De amplitude van $-\sqrt 3\cos t + \sin t$ is $\sqrt{3 + 1} = 2$, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+De kleinste periode van $\operatorname{sq}(t)$ is $2\pi$, maar ook $4\pi$ is een periode ervan. Behandel $\operatorname{sq}(t)$ als een functie met periode $4\pi$ en bereken haar reeks van Fourier met de integraalformules voor die periode. Hoe hangt de uitkomst samen met de reeks hierboven?
+
+<Hint>
+
+Voor periode $2L$ zijn de bouwstenen (building blocks) $\cos(n\pi t/L)$ en $\sin(n\pi t/L)$; zie de [les over andere perioden](/courses/18-03/fourier-series-even-odd-and-periods). Hier is $L = 2\pi$, dus het zijn $\cos(nt/2)$ en $\sin(nt/2)$.
+
+</Hint>
+
+<Hint>
+
+De functie is oneven, dus alleen $b_n = \dfrac{2}{L}\displaystyle\int_0^{L}\operatorname{sq}(t)\sin\frac{n\pi t}{L}\,dt$ is nodig. Op $(0, 2\pi)$ is de blokgolf eerst $+1$ en daarna $-1$: splits de integraal bij $t = \pi$.
+
+</Hint>
+
+<Hint>
+
+Je krijgt $b_n$ als $\dfrac{2}{\pi n}$ maal een combinatie van $\cos(n\pi/2)$ en $\cos(n\pi)$. Maak een tabelletje van die combinatie voor $n = 0, 1, 2, 3$; daarna herhaalt ze zich.
+
+</Hint>
+
+<Answer id="p21-b-b1" label="De coëfficiënt $b_1$ van $\sin(t/2)$ is" value="0" tolerance="0.002" calc="p21-b-b1" />
+
+<Answer id="p21-b-b2" label="De coëfficiënt $b_2$ van $\sin(2t/2)$ is (3 decimalen)" value="1.273" tolerance="0.003" calc="p21-b-b2" />
+
+<Answer id="p21-b-b4" label="De coëfficiënt $b_4$ van $\sin(4t/2)$ is" value="0" tolerance="0.002" calc="p21-b-b4" />
+
+<Answer id="p21-b-b6" label="De coëfficiënt $b_6$ van $\sin(6t/2)$ is (3 decimalen)" value="0.424" tolerance="0.002" calc="p21-b-b6" />
+
+<Answer id="p21-b-relation" label="Vergeleken met de reeks voor periode $2\pi$ is de reeks voor periode $4\pi$"
+  choices={["dezelfde reeks: alleen de nummering van haar termen verandert", "een reeks met extra termen zoals sin(t/2) en sin(3t/2)", "een reeks met dezelfde termen, maar met coëfficiënten die half zo groot zijn", "een reeks die ook cosinustermen heeft"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Pas de formules voor periode $2L$ toe met $L = 2\pi$, en kijk welke van de nieuwe bouwstenen $\sin(nt/2)$ een coëfficiënt krijgen.
+
+<Step title="Stel de integraal op">
+
+$\operatorname{sq}(t)$ is nog steeds oneven, dus $a_n = 0$, en
+
+<Formula label="Sinuscoëfficiënten voor periode 4π" tex="b_n = \frac{2}{2\pi}\int_0^{2\pi}\operatorname{sq}(t)\sin\frac{nt}{2}\,dt = \frac{1}{\pi}\left(\int_0^{\pi}\sin\frac{nt}{2}\,dt - \int_{\pi}^{2\pi}\sin\frac{nt}{2}\,dt\right)" cite="solutions" at="Problem 21(b), p. 2" />
+
+</Step>
+
+<Step title="Integreer">
+
+Een primitieve van $\sin(nt/2)$ is $-\frac{2}{n}\cos(nt/2)$. Als je de grenzen $0$, $\pi$ en $2\pi$ invult:
+
+<Formula label="De coëfficiënten uitgedrukt in $c_n$" tex="b_n = \frac{2}{\pi n}\,c_n, \qquad c_n = 1 - 2\cos\frac{n\pi}{2} + \cos n\pi" cite="solutions" at="Problem 21(b), p. 2" />
+
+Voor $n = 0, 1, 2, 3$ zijn de waarden van $\cos(n\pi/2)$ gelijk aan $1, 0, -1, 0$ en die van $\cos n\pi$ gelijk aan $1, -1, 1, -1$, dus $c_n = 0, 0, 4, 0$, en daarna herhaalt het patroon zich met periode 4.
+
+</Step>
+
+<Step title="De reeks">
+
+Dus $b_n = 0$, behalve als $n = 2, 6, 10, \dots$, en voor die $n$ is $b_n = \dfrac{8}{\pi n}$: $b_2 = \frac{4}{\pi} = 1.273$ en $b_6 = \frac{4}{3\pi} = 0.424$.
+
+<Formula label="De blokgolf als functie met periode 4π" tex="\operatorname{sq}(t) = \frac{8}{\pi}\left(\frac{1}{2}\sin\frac{2t}{2} + \frac{1}{6}\sin\frac{6t}{2} + \frac{1}{10}\sin\frac{10t}{2} + \cdots\right)" cite="solutions" at="Problem 21(b), p. 2" />
+
+</Step>
+
+<Step title="Het verband">
+
+Omdat $\sin(2t/2) = \sin t$, $\sin(6t/2) = \sin 3t$ enzovoort, is dit $\frac{4}{\pi}\bigl(\sin t + \frac{1}{3}\sin 3t + \cdots\bigr)$: dezelfde reeks als voor periode $2\pi$. Alleen de nummering verschilt: elke vierde term is niet nul in plaats van elke tweede. De nieuwe bouwstenen die niet de periode $2\pi$ hebben, zoals $\sin(t/2)$, krijgen de coëfficiënt nul.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het moest zo uitkomen: een functie heeft voor een gegeven periode één reeks van Fourier, en de oude reeks, gelezen als een combinatie van de functies $\sin(nt/2)$, is al een reeks van de goede soort voor periode $4\pi$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+Bepaal in de onderdelen (c) tot en met (f) de reeks van Fourier uit de reeks voor $\operatorname{sq}(t)$ met algebra en differentiaal- en integraalrekening, zonder een integraal voor een coëfficiënt uit te rekenen. Schets voor elke functie ook haar grafiek en geef haar kleinste periode.
+
+<Part label="c" points={8}>
+
+De functie $\operatorname{sq}\bigl(t - \frac{\pi}{4}\bigr)$.
+
+<Hint>
+
+Vervang $t$ in elke term van de reeks door $t - \frac{\pi}{4}$. De term $\sin nt$ wordt $\sin\bigl(nt - \frac{n\pi}{4}\bigr)$.
+
+</Hint>
+
+<Hint>
+
+Werk elke term uit met de formule voor de sinus van een verschil, $\sin\bigl(nt - \frac{n\pi}{4}\bigr) = \cos\frac{n\pi}{4}\sin nt - \sin\frac{n\pi}{4}\cos nt$, en maak een tabel van $\cos(n\pi/4)$ en $\sin(n\pi/4)$ voor $n = 1, 3, 5, 7$. Alle acht waarden zijn $\pm\frac{\sqrt 2}{2}$.
+
+</Hint>
+
+<Answer id="p21-c-cos1" label="De coëfficiënt van $\cos t$ is (3 decimalen)" value="-0.900" tolerance="0.002" calc="p21-c-cos1" />
+
+<Answer id="p21-c-sin3" label="De coëfficiënt van $\sin 3t$ is (3 decimalen)" value="-0.300" tolerance="0.002" calc="p21-c-sin3" />
+
+<Answer id="p21-c-cos5" label="De coëfficiënt van $\cos 5t$ is (3 decimalen)" value="0.180" tolerance="0.002" calc="p21-c-cos5" />
+
+<Answer id="p21-c-period" label="De kleinste periode is"
+  choices={["π/4", "π", "2π", "9π/4"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Als je een functie verschuift, verschuift elke term van haar reeks. Elke verschoven sinus wordt daarna gesplitst in een sinus en een cosinus.
+
+<Step title="Verschuif de reeks">
+
+<Formula label="De verschoven blokgolf, term voor term" tex="\operatorname{sq}\Bigl(t - \frac{\pi}{4}\Bigr) = \frac{4}{\pi}\left(\sin\Bigl(t - \frac{\pi}{4}\Bigr) + \frac{1}{3}\sin\Bigl(3t - \frac{3\pi}{4}\Bigr) + \cdots\right)" cite="solutions" at="Problem 21(c), p. 2" />
+
+</Step>
+
+<Step title="Splits elke term">
+
+Volgens de formule voor de sinus van een verschil is $\sin(nt - n\pi/4) = -\sin(n\pi/4)\cos nt + \cos(n\pi/4)\sin nt$, dus de term $\sin(nt - n\pi/4)$ draagt $-\sin(n\pi/4)$ bij aan de coëfficiënt van $\cos nt$ en $\cos(n\pi/4)$ aan die van $\sin nt$. Met $\beta = \frac{\sqrt 2}{2}$:
+
+<Formula label="De tekens van de verschoven termen" tex="\begin{matrix} n & 1 & 3 & 5 & 7 \\ -\sin(n\pi/4) & -\beta & -\beta & \beta & \beta \\ \cos(n\pi/4) & \beta & -\beta & -\beta & \beta \end{matrix}" cite="solutions" at="Problem 21(c), p. 2" />
+
+en vanaf $n = 9$ herhaalt het patroon zich.
+
+</Step>
+
+<Step title="De reeks">
+
+De gemeenschappelijke factor is $\frac{4}{\pi}\cdot\frac{\sqrt 2}{2} = \frac{2\sqrt 2}{\pi} = 0.9003$:
+
+<Formula label="De reeks van Fourier van de verschoven blokgolf" tex="\operatorname{sq}\Bigl(t - \frac{\pi}{4}\Bigr) = \frac{2\sqrt 2}{\pi}\left(-\cos t - \frac{\cos 3t}{3} + \frac{\cos 5t}{5} + \frac{\cos 7t}{7} - \cdots\right) + \frac{2\sqrt 2}{\pi}\left(\sin t - \frac{\sin 3t}{3} - \frac{\sin 5t}{5} + \frac{\sin 7t}{7} + \cdots\right)" cite="solutions" at="Problem 21(c), p. 2" />
+
+De tekens van de cosinustermen zijn $-, -, +, +$ en herhalen zich dan; die van de sinustermen zijn $+, -, -, +$. De coëfficiënt van $\cos t$ is dus $-0.900$, die van $\sin 3t$ is $-\frac{0.9003}{3} = -0.300$ en die van $\cos 5t$ is $\frac{0.9003}{5} = 0.180$.
+
+</Step>
+
+<Step title="De grafiek en de periode">
+
+De grafiek is de blokgolf, over $\frac{\pi}{4}$ naar rechts verschoven: ze is $+1$ voor $\frac{\pi}{4} < t < \frac{5\pi}{4}$ en $-1$ op het volgende stuk met lengte $\pi$. Verschuiven verandert de periode niet: de kleinste periode is $2\pi$. De functie is nu even noch oneven, en daarom komen er zowel sinussen als cosinussen in voor.
+
+<Plot variable="t" domain={[-3.1416, 6.2832]} range={[-1.5, 1.5]} xLabel="t" yLabel=""
+  curves={[
+    { expr: "sign(sin(t - pi/4))", label: "verschoven", dash: true },
+    { expr: "0.9003*(-cos(t) - cos(3*t)/3 + cos(5*t)/5 + cos(7*t)/7 + sin(t) - sin(3*t)/3 - sin(5*t)/5 + sin(7*t)/7)", label: "8 termen" }
+  ]}
+  caption="De blokgolf, over $\pi/4$ naar rechts verschoven (gestreept), en de som van de acht termen van haar reeks tot en met $n = 7$, berekend uit de formule hierboven. Onze eigen grafiek." />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = \frac{\pi}{4}$ springt de verschoven golf, dus de reeks moet daar het midden $0$ geven, en term voor term doet ze dat: elke $\sin(nt - n\pi/4)$ is $\sin 0$. Een verschuiving kan de grootte van een term niet veranderen: voor elke $n$ zijn de twee coëfficiënten $\pm\frac{2\sqrt 2}{\pi n}$, en $\sqrt{2}\cdot\frac{2\sqrt 2}{\pi n} = \frac{4}{\pi n}$, de coëfficiënt van de onverschoven golf.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+De functie $1 + 2\operatorname{sq}(2\pi t)$.
+
+<Hint>
+
+Vervang $t$ in elke term door $2\pi t$, vermenigvuldig de reeks met 2 en tel de constante erbij op.
+
+</Hint>
+
+<Hint>
+
+Voor de periode: de blokgolf herhaalt zich als haar argument met $2\pi$ toeneemt. Met hoeveel moet $t$ toenemen zodat $2\pi t$ met $2\pi$ toeneemt?
+
+</Hint>
+
+<Answer id="p21-d-const" label="De constante term is" value="1" tolerance="0.003" calc="p21-d-const" />
+
+<Answer id="p21-d-sin" label="De coëfficiënt van $\sin(2\pi t)$ is (3 decimalen)" value="2.546" tolerance="0.005" calc="p21-d-sin" />
+
+<Answer id="p21-d-period" label="De kleinste periode is (een getal)" value="1" tolerance="0.003" calc="p21-d-period" />
+
+<Solution>
+
+**Het idee.** De tijdas oprekken, schalen en een constante optellen kun je allemaal term voor term doen.
+
+<Step title="Substitueer, schaal en tel op">
+
+<Formula label="De reeks van Fourier van de opgerekte blokgolf" tex="1 + 2\operatorname{sq}(2\pi t) = 1 + \frac{8}{\pi}\left(\sin 2\pi t + \frac{1}{3}\sin 6\pi t + \frac{1}{5}\sin 10\pi t + \cdots\right)" cite="solutions" at="Problem 21(d), p. 2" />
+
+De constante term is $1$ en de coëfficiënt van $\sin 2\pi t$ is $\frac{8}{\pi} = 2.546$.
+
+</Step>
+
+<Step title="De grafiek en de periode">
+
+$\operatorname{sq}(2\pi t)$ is $+1$ voor $0 < t < \frac{1}{2}$ en $-1$ voor $\frac{1}{2} < t < 1$, dus $1 + 2\operatorname{sq}(2\pi t)$ springt tussen $3$ en $-1$, met de waarde $1$ bij de sprongen. De kleinste periode is $1$: de bouwstenen zijn $\sin(n\pi t/L)$ met $L = \frac{1}{2}$.
+
+<Plot variable="t" domain={[-1, 2]} range={[-2.5, 4.5]} xLabel="t" yLabel=""
+  curves={[
+    { expr: "1 + 2*sign(sin(2*pi*t))", label: "1 + 2 sq(2πt)", dash: true },
+    { expr: "1 + 2.5465*(sin(2*pi*t) + sin(6*pi*t)/3 + sin(10*pi*t)/5)", label: "3 sinussen" }
+  ]}
+  caption="De functie 1 + 2 sq(2πt) (gestreept), die met periode 1 tussen 3 en −1 springt, en de constante plus de eerste drie sinustermen van haar reeks, berekend uit de formule hierboven. Onze eigen grafiek." />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het gemiddelde van de functie over een periode is $\frac{1}{2}(3 + (-1)) = 1$, de constante term. Bij $t = \frac{1}{4}$ geeft de reeks $1 + \frac{8}{\pi}\bigl(1 - \frac{1}{3} + \frac{1}{5} - \cdots\bigr) = 1 + \frac{8}{\pi}\cdot\frac{\pi}{4} = 3$, de waarde van de functie daar.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={4}>
+
+De doelfunctie $f(t)$ van Opgave 20 (het doel B van de Mathlet).
+
+<Hint>
+
+$f$ is ook een blokgolf, met een andere hoogte en een ander beginpunt. Waar springt $f$ omhoog, en waar $\operatorname{sq}$?
+
+</Hint>
+
+<Hint>
+
+Zodra je $f$ hebt geschreven als een veelvoud van de blokgolf met een verschoven argument, gebruik je $\sin\bigl(\theta + \frac{\pi}{2}\bigr) = \cos\theta$ en $\sin\bigl(\theta + \frac{3\pi}{2}\bigr) = -\cos\theta$.
+
+</Hint>
+
+<Answer id="p21-e-shift" label="Uitgedrukt in de blokgolf is $f(t) =$"
+  choices={["(π/4) sq(t + π/2)", "(π/4) sq(t − π/2)", "(4/π) sq(t + π/2)", "(π/4) sq(2t)"]} answer={0} />
+
+<Answer id="p21-e-cos3" label="De coëfficiënt van $\cos 3t$ is (3 decimalen)" value="-0.333" tolerance="0.002" calc="p21-e-cos3" />
+
+<Solution>
+
+**Het idee.** $f$ is de blokgolf, geschaald naar de hoogte $\frac{\pi}{4}$ en een kwart periode naar links verschoven.
+
+<Step title="Schrijf f met de blokgolf">
+
+$\operatorname{sq}\bigl(t + \frac{\pi}{2}\bigr)$ is $+1$ waar $0 < t + \frac{\pi}{2} < \pi$, dat wil zeggen voor $-\frac{\pi}{2} < t < \frac{\pi}{2}$, en daar is $f = \frac{\pi}{4}$. Dus
+
+<Formula label="Het doel als verschoven blokgolf" tex="f(t) = \frac{\pi}{4}\operatorname{sq}\Bigl(t + \frac{\pi}{2}\Bigr) = \sin\Bigl(t + \frac{\pi}{2}\Bigr) + \frac{1}{3}\sin\Bigl(3t + \frac{3\pi}{2}\Bigr) + \frac{1}{5}\sin\Bigl(5t + \frac{5\pi}{2}\Bigr) + \cdots" cite="solutions" at="Problem 21(e), p. 2" />
+
+</Step>
+
+<Step title="Maak van de verschoven sinussen cosinussen">
+
+$\sin(\theta + \frac{\pi}{2}) = \cos\theta$ en $\sin(\theta + \frac{3\pi}{2}) = -\cos\theta$, en de verschuivingen $\frac{5\pi}{2}, \frac{7\pi}{2}, \dots$ herhalen deze twee gevallen. Dus
+
+<Formula label="De reeks van het doel uit de blokgolf" tex="f(t) = \cos t - \frac{1}{3}\cos 3t + \frac{1}{5}\cos 5t - \cdots" cite="solutions" at="Problem 21(e), p. 2" />
+
+(De uitwerking van MIT eindigt haar reeks met een plusteken voor de puntjes; de tekens blijven afwisselen.)
+
+</Step>
+
+<Step title="De grafiek en de periode">
+
+De grafiek is de gestreepte doelkromme van de grafiek in Opgave 20: $\frac{\pi}{4}$ voor $-\frac{\pi}{2} < t < \frac{\pi}{2}$ en $-\frac{\pi}{4}$ op de andere helft van de periode. De kleinste periode is $2\pi$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Dit is de reeks die in Opgave 20(b) uit de integralen gevonden is, zoals het moet: een functie heeft maar één reeks van Fourier.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={4}>
+
+De functie $g(t)$ met periode $2\pi$, met $g(t) = t$ voor $-\frac{\pi}{2} \le t \le \frac{\pi}{2}$ en $g(t) = \pi - t$ voor $\frac{\pi}{2} \le t \le \frac{3\pi}{2}$. De hint van MIT: wat is $g'(t)$, uitgedrukt in $f(t)$?
+
+<Hint>
+
+De helling (slope) van $g$ is $+1$ op het eerste interval en $-1$ op het tweede. Vergelijk met de twee waarden van $f$.
+
+</Hint>
+
+<Hint>
+
+Integreer de reeks van $g'$ term voor term. Gebruik de symmetrie van $g$ (of haar gemiddelde over een periode) om de integratieconstante (constant of integration) vast te leggen.
+
+</Hint>
+
+<Answer id="p21-f-sin1" label="De coëfficiënt van $\sin t$ is (3 decimalen)" value="1.273" tolerance="0.003" calc="p21-f-sin1" />
+
+<Answer id="p21-f-sin3" label="De coëfficiënt van $\sin 3t$ is (3 decimalen)" value="-0.141" tolerance="0.002" calc="p21-f-sin3" />
+
+<Answer id="p21-f-period" label="De kleinste periode is"
+  choices={["π/2", "π", "2π", "4π"]} answer={2} />
+
+<Solution>
+
+**Het idee.** $g$ is een driehoeksgolf (triangle wave) waarvan de helling een blokgolf is. Als je een reeks van Fourier term voor term integreert, krijg je de reeks van de integraal.
+
+<Step title="De afgeleide">
+
+$g' = 1$ voor $-\frac{\pi}{2} < t < \frac{\pi}{2}$ en $g' = -1$ voor $\frac{\pi}{2} < t < \frac{3\pi}{2}$. Dat is $f$, geschaald van $\pm\frac{\pi}{4}$ naar $\pm 1$:
+
+<Formula label="De helling van de driehoeksgolf" tex="g'(t) = \frac{4}{\pi}\,f(t) = \frac{4}{\pi}\left(\cos t - \frac{1}{3}\cos 3t + \frac{1}{5}\cos 5t - \cdots\right)" cite="solutions" at="Problem 21(f), p. 2" />
+
+</Step>
+
+<Step title="Integreer term voor term">
+
+Een primitieve van $\cos nt$ is $\sin(nt)/n$, en dat levert een tweede factor $\frac{1}{n}$ op. $g$ is oneven, dus haar reeks heeft alleen sinustermen en de integratieconstante is nul:
+
+<Formula label="De reeks van Fourier van de driehoeksgolf" tex="g(t) = \frac{4}{\pi}\left(\sin t - \frac{1}{3^2}\sin 3t + \frac{1}{5^2}\sin 5t - \cdots\right)" cite="solutions" at="Problem 21(f), p. 2" />
+
+De coëfficiënt van $\sin t$ is $\frac{4}{\pi} = 1.273$ en die van $\sin 3t$ is $-\frac{4}{9\pi} = -0.141$.
+
+</Step>
+
+<Step title="De grafiek en de periode">
+
+De grafiek is een zigzaglijn: ze stijgt met helling 1 van $-\frac{\pi}{2}$ bij $t = -\frac{\pi}{2}$ naar $\frac{\pi}{2}$ bij $t = \frac{\pi}{2}$, en daalt dan met helling $-1$ terug naar $-\frac{\pi}{2}$ bij $t = \frac{3\pi}{2}$. De kleinste periode is $2\pi$. De coëfficiënten nemen af als $1/n^2$, sneller dan die van de blokgolf, en twee termen volgen de zigzaglijn al nauwkeurig:
+
+<Plot variable="t" domain={[-3.1416, 6.2832]} range={[-2, 2]} xLabel="t" yLabel=""
+  curves={[
+    { expr: "asin(sin(t))", label: "g", dash: true },
+    { expr: "1.2732*(sin(t) - sin(3*t)/9)", label: "2 termen" }
+  ]}
+  caption="De driehoeksgolf g (gestreept) en de som van de eerste twee termen van haar reeks, (4/π)(sin t − sin 3t/9), berekend uit de formule hierboven. Onze eigen grafiek." />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = \frac{\pi}{2}$ geeft de reeks $\frac{4}{\pi}\bigl(1 + \frac{1}{9} + \frac{1}{25} + \cdots\bigr) = \frac{4}{\pi}\cdot\frac{\pi^2}{8} = \frac{\pi}{2}$, de waarde $g\bigl(\frac{\pi}{2}\bigr)$ in de top van de zigzaglijn. (De som van $1/n^2$ over de oneven $n$ is $\pi^2/8$.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: deel I van MIT
+
+Deel I van Problem Set 5 van MIT (bij MIT 12 punten, hier niet gescoord) is een korte lijst oefeningen. Die voor de colleges over Fourier komen uit de "18.03 Notes and Exercises" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak, met uitwerkingen. Ze zijn hier niet herschreven: open [de oefeningen, sectie 7](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_7ex/) en [hun uitwerkingen](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_7sol/). Een oefeningnummer zoals 7A-2 betekent sectie 7, groep A, oefening 2. MIT gaf deze op:
+
+| Voor | Oefeningen in de Notes |
+|---|---|
+| Deel I van MIT, onderdeel 20: perioden en een eerste reeks van Fourier, de les die [reeksen van Fourier invoert](/courses/18-03/fourier-series-introduction) | 7A-1, 7A-2a |
+| Deel I van MIT, onderdeel 21: bewerkingen op reeksen van Fourier, de lessen over [even en oneven functies](/courses/18-03/fourier-series-even-odd-and-periods) en over [verschuiven en oprekken](/courses/18-03/fourier-series-particular-solutions) | Opnieuw 7A-2a, deze keer door de functie met $\operatorname{sq}(t)$ te schrijven; 7A-2b, door de reeks van Fourier van de afgeleide te integreren |
+
+Het blad van de eerste helft heeft in deel I ook één korte eigen oefening van MIT, in Opgave 17: bepaal een oplossing van $\ddot x + x = t^2 + \cos(2t - 1)$, met superpositie. Die is hier niet herschreven. Het antwoord staat op [het blad van de eerste helft](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_ps5apdf/) en is verbeterd op [het blad van de tweede helft](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_ps5bpdf/): gebruik het verbeterde.
+
+Deel I van MIT heeft ook één oefening uit het leerboek van het vak (Edwards en Penney), voor de les over [inhomogene vergelijkingen](/courses/18-03/inhomogeneous-equations-and-stability). Het leerboek heeft geen open licentie en wordt op deze site niet gebruikt, dus het hoort niet bij deze pagina.

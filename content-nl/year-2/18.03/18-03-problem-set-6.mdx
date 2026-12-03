@@ -1,0 +1,1005 @@
+---
+translatedFrom: "1b9e4f4e6895"
+status: reviewed
+title: "Opgavenset 6: een driehoeksgolf op een veer, stappen en deltafuncties, stootrespons en staprespons, en convolutie"
+summary: Vier opgaven over periodieke invoer, sprongen en tikken. Je drijft een ongedempte veer aan met een driehoeksgolf en bepaalt wanneer er een periodieke oplossing bestaat, wanneer ze de enige is en wat er gebeurt in de buurt van resonantie; je schrijft functies met sprongen met de eenheidsstap en bepaalt hun gegeneraliseerde afgeleiden met deltafuncties; je bepaalt de eenheidsstootrespons en de eenheidsstaprespons van een operator van de tweede orde, en de operatoren die drie gegeven stootresponsen hebben; en je berekent convoluties en controleert dat ze hun differentiaalvergelijkingen oplossen met rustbeginvoorwaarden.
+---
+
+Deze set oefent vier lessen: [particuliere oplossingen (particular solutions) via reeksen van Fourier (Fourier series)](/courses/18-03/fourier-series-particular-solutions), [de convolutieformule (convolution formula)](/courses/18-03/convolution), [de eenheidsstapfunctie (unit step function) en discontinue invoer (discontinuous inputs)](/courses/18-03/laplace-discontinuous-inputs), en [stootvormige invoer (impulse inputs), de deltafunctie (delta function) en de gewichtsfunctie (weight function)](/courses/18-03/impulse-inputs-delta-function). Ze volgt Problem Set 6 van MIT, in onze eigen woorden.
+
+Het opgavenblad van MIT heeft twee delen. Deel II bevat de vier eigen opgaven van MIT (80 punten), en de uitwerkingen van MIT staan op OpenCourseWare. Alle vier staan hieronder uitgeschreven, met hints en uitwerkingen in onze eigen woorden, volgens de methode van de uitwerkingen van MIT en opnieuw onafhankelijk gecontroleerd. Deel I (bij MIT 16 punten) is kort; de laatste paragraaf van deze pagina somt het op.
+
+MIT geeft bij elke opgave de dag van haar college in de kalender van het voorjaar van 2010, en die nummers verschillen van de collegenummers van deze site. Opgave 22 van MIT hoort hier bij college 17, Opgave 23 bij de colleges 22 en 23, Opgave 24 bij college 23, en Opgave 25 bij de colleges 21 en 23.
+
+Eén verschil in methode. De lessen van deze site volgen de colleges van professor Mattuck, die de eenheidsstap (unit step), de deltafunctie, de gewichtsfunctie en de convolutie (convolution) bereiken via de Laplacetransformatie (Laplace transform). Problem Set 6 van MIT is geschreven voor een semester waarin deze rechtstreeks in het tijdsdomein (time domain) werden behandeld, vóór de Laplacetransformatie. De uitwerkingen hieronder volgen de methode van MIT in het tijdsdomein, en gebruiken de Laplacetransformatie van de lessen als tweede route bij de controles. In de woorden van MIT is de gewichtsfunctie $w(t)$ van de lessen de **eenheidsstootrespons** (unit impulse response), en de respons op de eenheidsstap is de **eenheidsstaprespons** (unit step response) $v(t)$.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `exp(-t)*sin(t)/2`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `w0` voor $\omega_0$, `omega` voor $\omega$, `pi` voor $\pi$, `k` voor $k$, `t` voor $t$, `D` voor de operator $D$ en `exp(-t)` voor $e^{-t}$. Een getalvak wil een decimaal getal, en de vraag zegt hoe nauwkeurig je waarde moet zijn: houd alle cijfers aan die je rekenmachine laat zien terwijl je rekent. De punten van elk onderdeel zijn die van MIT, overgenomen uit zijn uitwerkingen; hoe de punten van een onderdeel over zijn antwoordvakken verdeeld zijn, is van onszelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen die je vragen iets te schetsen, te laten zien of na te gaan, hebben geen antwoordvak, of een vak voor maar een stuk ervan: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 22
+
+<Exercise id="p22" title="Een driehoeksgolf drijft een veer aan" points={20} mit="Part II, Problem 22">
+
+Laat $g(t)$ de functie met periode (period) $2\pi$ zijn met $g(t) = t$ voor $-\frac{\pi}{2} \le t \le \frac{\pi}{2}$ en $g(t) = \pi - t$ voor $\frac{\pi}{2} \le t \le \frac{3\pi}{2}$: een driehoeksgolf (triangle wave).
+
+<Plot variable="t" domain={[-3.1416, 9.4248]} range={[-2, 2]} xLabel="t" yLabel="g"
+  curves={[{ expr: "asin(sin(t))" }]}
+  caption="De driehoeksgolf $g(t)$ over twee perioden, berekend uit $\arcsin(\sin t)$, wat $t$ is tussen $-\pi/2$ en $\pi/2$ en $\pi - t$ tussen $\pi/2$ en $3\pi/2$." />
+
+Haar reeks van Fourier werd bepaald in Opgave 21(f) van Problem Set 5 van MIT, en de uitwerking van MIT bij deze opgave haalt haar aan:
+
+<Formula label="Reeks van Fourier van de driehoeksgolf" tex="g(t) = \frac{4}{\pi}\left(\sin t - \frac{1}{3^2}\sin 3t + \frac{1}{5^2}\sin 5t - \cdots\right)" cite="solutions" at="Problem 22(a), p. 1" />
+
+Deze golf is de invoer (input) van een ongedempte veer (undamped spring) met eigenfrequentie (natural frequency) $\omega_0 > 0$:
+
+<Formula label="De aangedreven veer" tex="\ddot x + \omega_0^2\,x = g(t)" cite="mit" at="Part II, Problem 22(a), p. 1" />
+
+(MIT schrijft de eigenfrequentie als $\omega_n$. Deze pagina schrijft $\omega_0$, net als [de les](/courses/18-03/fourier-series-particular-solutions), waar $\omega_n$ de $n$-de frequentie van de invoer is.)
+
+<Part label="a" points={4}>
+
+Bepaal een periodieke oplossing (periodic solution) $x_p$ van de vergelijking, als reeks (als er een is).
+
+<Hint>
+
+De vergelijking is lineair (linear), dus je mag de invoer term voor term beantwoorden en de antwoorden optellen.
+
+</Hint>
+
+<Hint>
+
+Probeer voor één term $A\sin\omega t$ in het rechterlid $x = c\sin\omega t$ en bepaal $c$. Wanneer gaat dit mis?
+
+</Hint>
+
+<Answer id="p22-a-c1" label="De coëfficiënt van $\sin t$ in $x_p$ is" expr="4/(pi*(w0^2 - 1))"
+  vars={{ w0: [1.2, 2.8] }}
+  names={{ w0: "\\omega_0" }}
+  mistakes={[
+    { expr: "4/(pi*(1 - w0^2))", hint: "In dit bereik is ω₀ groter dan 1 en je coëfficiënt is negatief. Een veer die onder haar eigenfrequentie wordt aangedreven, beweegt mee met de invoer, niet ertegenin. Vul c sin t nog eens in en let op het teken van de tweede afgeleide." },
+    { expr: "4/(pi*w0^2)", hint: "Dat zou juist zijn als de tweede afgeleide van sin t nul was. Ze is −sin t." },
+    { expr: "4/(pi*(w0^2 + 1))", hint: "De tweede afgeleide van sin t is −sin t, dus de term is ω₀² − 1, niet ω₀² + 1. Jouw coëfficiënt zou nooit groot kunnen worden, en in de buurt van ω₀ = 1 moet dat wel." }
+  ]} />
+
+<Answer id="p22-a-c3" label="De coëfficiënt van $\sin 3t$ in $x_p$ is" expr="-4/(9*pi*(w0^2 - 9))"
+  vars={{ w0: [1.2, 2.8] }}
+  names={{ w0: "\\omega_0" }}
+  mistakes={[
+    { expr: "4/(9*pi*(w0^2 - 9))", hint: "Let op het teken van de sin 3t-term van de invoer: de reeks van g is alternerend, en die term is −(4/9π) sin 3t." },
+    { expr: "-4/(3*pi*(w0^2 - 9))", hint: "De coëfficiënten van de invoer nemen af als 1 gedeeld door het kwadraat van de frequentie: de sin 3t-term heeft 3² = 9 in de noemer, niet 3." },
+    { expr: "-4/(9*pi*(w0^2 - 3))", hint: "Twee keer differentiëren van sin 3t geeft −9 sin 3t: de frequentie wordt gekwadrateerd, dus de term is ω₀² − 9." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Door superpositie (superposition) is de respons (response) op een som van sinussen de som van de responsen op elke sinus afzonderlijk, en elk daarvan is een sinus met dezelfde frequentie.
+
+<Step title="Eén term">
+
+Vul $x = c\sin\omega t$ in in $\ddot x + \omega_0^2x = A\sin\omega t$. Het linkerlid is $c(\omega_0^2 - \omega^2)\sin\omega t$, dus $c = A/(\omega_0^2 - \omega^2)$, zolang $\omega \ne \omega_0$:
+
+<Formula label="Respons op één sinus" tex="x = \frac{A\sin\omega t}{\omega_0^2 - \omega^2} \quad\text{is een oplossing van}\quad \ddot x + \omega_0^2\,x = A\sin\omega t" cite="solutions" at="Problem 22(a), p. 1" />
+
+</Step>
+
+<Step title="Tel de termen op">
+
+De invoer heeft de frequenties $1, 3, 5, \dots$ Gebruik voor elk daarvan het resultaat voor één term, met de coëfficiënten van de reeks van $g$:
+
+<Formula label="Een periodieke oplossing" tex="x_p = \frac{4}{\pi}\left(\frac{\sin t}{\omega_0^2 - 1^2} - \frac{1}{3^2}\,\frac{\sin 3t}{\omega_0^2 - 3^2} + \frac{1}{5^2}\,\frac{\sin 5t}{\omega_0^2 - 5^2} - \cdots\right)" cite="solutions" at="Problem 22(a), p. 1" />
+
+Dit werkt zolang $\omega_0$ geen oneven geheel getal is, zodat geen enkele noemer nul is. Elke term heeft periode $2\pi$, dus $x_p$ is periodiek met periode $2\pi$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor $\omega_0 = 2$ zijn de eerste twee coëfficiënten $\dfrac{4}{3\pi} = 0.4244$ en $-\dfrac{4}{9\pi(4 - 9)} = 0.0283$: de tweede is positief omdat zowel de coëfficiënt van de invoer als de noemer negatief is. Een grensgeval: voor een heel stijve veer (stiff spring), dus bij grote $\omega_0$, ligt elke noemer dicht bij $\omega_0^2$, dus $x_p \approx g(t)/\omega_0^2$, de oplossing van $\omega_0^2x = g$, waarin de veer de invoer zonder vertraging volgt. Dat is wat een stijve veer doet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Voor welke positieve waarden van $\omega_0$ is er geen periodieke oplossing?
+
+<Hint>
+
+Kijk naar de noemers van je reeks. Voor welke $\omega_0$ wordt een ervan nul?
+
+</Hint>
+
+<Hint>
+
+Als een noemer nul wordt, wordt de veer precies met haar eigenfrequentie aangedreven. Wat zegt [de les over resonantie](/courses/18-03/resonance-and-beats) dan over de oplossingen?
+
+</Hint>
+
+<Answer id="p22-b" label="Er is geen periodieke oplossing als $\omega_0$ gelijk is aan"
+  choices={["elk positief geheel getal", "een even positief geheel getal", "een oneven positief geheel getal", "1, en geen enkele andere waarde"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Een periodieke oplossing bestaat precies dan niet als de invoer een sinus bevat met de eigenfrequentie van de veer: die term is in resonantie (resonance).
+
+<Step title="Welke frequenties de invoer heeft">
+
+De reeks van $g$ heeft voor elke oneven $m$ een term $\sin mt$ met een coëfficiënt die niet nul is, en geen andere termen. De veer is dus in resonantie met één term van de invoer als $\omega_0 = 1, 3, 5, \dots$ Een even geheel getal is onschuldig: $g$ heeft geen term met een even frequentie.
+
+</Step>
+
+<Step title="Waarom resonantie geen periodieke oplossing overlaat">
+
+De uitwerking van MIT geeft het antwoord. De reden, in onze woorden: voor $\omega_0 = m$ is de respons op de term $A\sin mt$ geen sinus meer, maar
+
+<Formula label="De resonante respons" tex="x = -\frac{A}{2m}\,t\cos mt \quad\text{is een oplossing van}\quad \ddot x + m^2x = A\sin mt" cite="mit" at="Part II, Problem 22(b) (our own solution)" />
+
+met uitslagen die onbegrensd groeien. Alle andere termen van de invoer geven nog steeds begrensde sinussen, en de oplossingen van de homogene vergelijking (homogeneous equation) zijn ook begrensd. Elke oplossing bevat dus de groeiende term, en geen enkele is periodiek.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Differentieer $x = -\frac{A}{2m}t\cos mt$ twee keer: $\ddot x = A\sin mt + \frac{Am}{2}t\cos mt$. Tel je $m^2x = -\frac{Am}{2}t\cos mt$ erbij op, dan blijft $A\sin mt$ over, zoals het hoort. Het is de tegenhanger, voor een sinusinvoer, van de resonante oplossing $\dfrac{t\sin\omega_0t}{2\omega_0}$ voor een cosinusinvoer in [de les over resonantie](/courses/18-03/resonance-and-beats).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Schrijf $\omega_r$ voor de kleinste waarde die je in onderdeel (b) vond. Hoe ziet de periodieke oplossing er ongeveer uit als $\omega_0$ net onder $\omega_r$ ligt? En als $\omega_0$ net boven $\omega_r$ ligt?
+
+<Hint>
+
+Welke term van de reeks voor $x_p$ heeft een heel kleine noemer als $\omega_0$ dicht bij $\omega_r$ ligt?
+
+</Hint>
+
+<Hint>
+
+Kijk naar het teken van die noemer aan elke kant van $\omega_r$, en vergelijk het teken van de term met het teken van $\sin t$ in de invoer.
+
+</Hint>
+
+<Answer id="p22-c-below" label="Voor $\omega_0 = 0.9$ is de coëfficiënt van $\sin t$ in $x_p$ (in drie significante cijfers)" value="-6.70" tolerance="0.03" calc="p22-c-below" />
+
+<Answer id="p22-c-above" label="Voor $\omega_0 = 1.1$ is de coëfficiënt van $\sin t$ in $x_p$ (in drie significante cijfers)" value="6.06" tolerance="0.03" calc="p22-c-above" />
+
+<Answer id="p22-c-shape" label="Voor $\omega_0$ net onder $\omega_r$ ligt de periodieke oplossing dicht bij"
+  choices={["een groot veelvoud van sin t dat met de invoer meebeweegt (in fase)", "een groot veelvoud van sin t dat tegen de invoer in beweegt (in tegenfase)", "een groot veelvoud van sin 3t", "de invoer zelf, g(t)"]} answer={1} />
+
+<Solution>
+
+**Het idee.** In de buurt van een resonantie heeft één term van de reeks een heel kleine noemer en overheerst die alle andere.
+
+<Step title="De overheersende term">
+
+De kleinste waarde is $\omega_r = 1$. Voor $\omega_0$ dicht bij $1$ overheerst de eerste term van $x_p$:
+
+<Formula label="In de buurt van de eerste resonantie" tex="x_p \approx \frac{4}{\pi}\,\frac{\sin t}{\omega_0^2 - 1}" cite="solutions" at="Problem 22(c), p. 1" />
+
+Zijn amplitude is groot, omdat $\omega_0^2 - 1$ klein is.
+
+</Step>
+
+<Step title="Eronder en erboven">
+
+Voor $\omega_0$ net onder $1$ is de noemer negatief: $x_p$ ligt dicht bij een groot negatief veelvoud van $\sin t$. De grootste term van de invoer zelf is een positief veelvoud van $\sin t$, dus de veer beweegt tegen de invoer in: ze is in tegenfase (in antiphase). Voor $\omega_0$ net boven $1$ is de noemer positief en beweegt de veer met de invoer mee, in fase (in phase), opnieuw met een grote amplitude.
+
+<Plot variable="t" domain={[0, 6.2832]} range={[-8, 8]} xLabel="t" yLabel="x"
+  curves={[
+    { expr: "(4/pi)*(sin(t)/(0.81 - 1) - sin(3*t)/(9*(0.81 - 9)) + sin(5*t)/(25*(0.81 - 25)))", label: "0,9" },
+    { expr: "(4/pi)*(sin(t)/(1.21 - 1) - sin(3*t)/(9*(1.21 - 9)) + sin(5*t)/(25*(1.21 - 25)))", label: "1,1", dash: true },
+    { expr: "asin(sin(t))", label: "g" }
+  ]}
+  caption="De periodieke oplossing voor eigenfrequentie 0,9 (doorgetrokken) en 1,1 (gestreept), berekend uit de eerste drie termen van de reeks, met de invoer $g$. Onder de resonantie beweegt de veer tegen de invoer in, erboven met de invoer mee." />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Met $\omega_0 = 0.9$ is de coëfficiënt van $\sin t$ gelijk aan $\dfrac{4}{\pi(0.81 - 1)} = -6.70$, en met $\omega_0 = 1.1$ is hij $\dfrac{4}{\pi(1.21 - 1)} = 6.06$. De volgende term is daarnaast heel klein: voor $\omega_0 = 0.9$ is de coëfficiënt van $\sin 3t$ gelijk aan $0.0173$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Voor welke waarden van $\omega_0$ is er meer dan één periodieke oplossing? (De uitwerking van MIT noemt dit een lastige vraag.)
+
+<Hint>
+
+Elke oplossing is $x_p$ plus een oplossing $a\cos\omega_0t + b\sin\omega_0t$ van de homogene vergelijking. De eerste heeft periode $2\pi$. Wat is de periode van de tweede?
+
+</Hint>
+
+<Hint>
+
+Een som van twee periodieke functies is periodiek als een geheel aantal perioden van de ene gelijk is aan een geheel aantal perioden van de andere.
+
+</Hint>
+
+<Answer id="p22-d" label="Er is meer dan één periodieke oplossing als $\omega_0$ gelijk is aan"
+  choices={["elk positief getal dat geen oneven geheel getal is", "een even geheel getal, en geen enkele andere waarde", "een rationaal getal dat geen oneven geheel getal is", "geen enkele waarde: een periodieke oplossing is altijd de enige"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De algemene oplossing is $x_p$ plus de vrije trilling (free oscillation) van de veer. Ze is periodiek als de twee perioden, $2\pi$ en $2\pi/\omega_0$, in een gemeenschappelijke periode passen.
+
+<Step title="De algemene oplossing">
+
+Als $\omega_0$ geen oneven geheel getal is, bestaat $x_p$ uit onderdeel (a) en heeft ze periode $2\pi$. De algemene oplossing is
+
+<Formula label="Algemene oplossing" tex="x = x_p + a\cos\omega_0t + b\sin\omega_0t" cite="solutions" at="Problem 22(d), p. 1" />
+
+en het toegevoegde deel heeft periode $2\pi/\omega_0$.
+
+</Step>
+
+<Step title="Een gemeenschappelijke periode">
+
+De som herhaalt zich na een tijd $T$ die zowel een geheel aantal $m$ perioden $2\pi$ is als een geheel aantal $n$ perioden $2\pi/\omega_0$: $2\pi m = 2\pi n/\omega_0$, dus $\omega_0 = n/m$, een rationaal getal (rational number). Dan geeft elke keuze van $a$ en $b$ een periodieke oplossing, met periode $2\pi m$: er zijn er oneindig veel. Het antwoord is dus: $\omega_0$ rationaal, maar geen oneven geheel getal.
+
+</Step>
+
+<Step title="Irrationale waarden (onze toevoeging)">
+
+De uitwerking van MIT stopt daar. Als $\omega_0$ irrationaal (irrational) is, is $x_p$ de enige periodieke oplossing. Stel dat $x = x_p + h$ zich herhaalt na een tijd $T$, waarbij $h$ een vrije trilling is die niet nul is. Dan zou $x_p(t + T) - x_p(t)$, dat bestaat uit sinussen en cosinussen met oneven gehele frequenties, het verschil $h(t + T) - h(t)$ opheffen, dat de frequentie $\omega_0$ heeft. Sinusoïden met verschillende frequenties kunnen elkaar niet opheffen, dus beide verschillen zijn nul: $T$ is een veelvoud van $2\pi$ (omdat $x_p$ de term $\sin t$ bevat) en een veelvoud van $2\pi/\omega_0$, en daardoor is $\omega_0$ toch rationaal.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Neem $\omega_0 = \frac{1}{2}$: de vrije trilling $\cos\frac{t}{2}$ heeft periode $4\pi$, en dat zijn twee perioden van $x_p$, dus $x_p + a\cos\frac{t}{2} + b\sin\frac{t}{2}$ herhaalt zich na $4\pi$ voor elke $a$ en $b$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={4}>
+
+Zijn voor de waarden van $\omega_0$ uit onderdeel (d) alle oplossingen van $\ddot x + \omega_0^2x = g(t)$ periodiek?
+
+<Hint>
+
+Was er in onderdeel (d) een voorwaarde voor de constanten $a$ en $b$?
+
+</Hint>
+
+<Answer id="p22-e" label="Voor die waarden van $\omega_0$:"
+  choices={["Ja: elke oplossing is periodiek", "Nee: alleen de oplossingen met a = b = 0", "Nee: alleen de oplossingen met b = 0", "Alleen als ω₀ een even geheel getal is"]} answer={0} />
+
+<Answer id="p22-e-period" label="Onze eigen extra vraag: voor $\omega_0 = \frac{3}{2}$ is de kortste tijd waarna elke oplossing zich herhaalt (in vier significante cijfers)" value="12.57" tolerance="0.01" calc="p22-e-period" />
+
+<Solution>
+
+**Het idee.** Het argument van onderdeel (d) gebruikte de waarden van $a$ en $b$ nergens.
+
+<Step title="Elke oplossing">
+
+Voor $\omega_0 = n/m$ (geen oneven geheel getal) herhaalt elke oplossing $x_p + a\cos\omega_0t + b\sin\omega_0t$ zich na de tijd $2\pi m$. Dus ja: alle oplossingen zijn periodiek. Als $\omega_0$ een even geheel getal is, herhaalt de vrije trilling zelf zich na $2\pi$, dus hebben alle oplossingen periode $2\pi$, de periode van de invoer.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor $\omega_0 = \frac{3}{2}$ heeft de vrije trilling periode $\frac{4\pi}{3}$ en heeft $x_p$ periode $2\pi$. De kortste tijd die een geheel aantal van beide is, is $4\pi = 12.57$: drie vrije perioden en twee perioden van de invoer. (Dit getal is onze toevoeging; MIT stelt alleen de ja-of-neevraag.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 23
+
+<Exercise id="p23" title="Stappen, sprongen en deltafuncties" points={12} mit="Part II, Problem 23">
+
+Er zijn drie hulpmiddelen nodig. De eenheidsstap $u(t - a)$ is $0$ vóór $t = a$ en $1$ daarna ([de les over de eenheidsstapfunctie](/courses/18-03/laplace-discontinuous-inputs)). De deltafunctie $\delta(t - a)$ is een eenheidsstoot (unit impulse) bij $t = a$, en formeel geldt $u' = \delta$ ([de les over de deltafunctie](/courses/18-03/impulse-inputs-delta-function)). De **gegeneraliseerde afgeleide** (generalized derivative) van een functie met sprongen (jumps), waar de opgave van MIT om vraagt, is haar gewone afgeleide overal waar de functie glad (smooth) is, plus een deltafunctie voor elke sprong: een sprong ter grootte $c$ bij $t = a$, positief geteld als de functie omhoog springt, voegt $c\,\delta(t - a)$ toe.
+
+Doe voor elk van de vier functies hieronder het volgende: (i) teken haar grafiek, (ii) teken de grafiek van haar gegeneraliseerde afgeleide, met elke deltafunctie als een piek (spike) met haar grootte ernaast geschreven, en (iii) schrijf een formule voor $f(t)$ en een voor $f'(t)$, met stappen $u(t - a)$, deltafuncties $\delta(t - a)$ en gewone functies. Een paar losse waarden van $t$ mogen ongedefinieerd blijven.
+
+<Part label="a" points={3}>
+
+$f(t) = 0$ voor $t < 0$ en $f(t) = -t$ voor $t > 0$.
+
+<Hint>
+
+Als je een functie met $u(t)$ vermenigvuldigt, schakel je haar in bij $t = 0$. Springt deze $f$ ergens?
+
+</Hint>
+
+<Answer id="p23-a" label="De gegeneraliseerde afgeleide is $f'(t) =$"
+  choices={["−u(t) − δ(t)", "−δ(t)", "−u(t)t", "−u(t)"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Schakel $-t$ in met een eenheidsstap. De grafiek heeft een knik (corner) bij $t = 0$, geen sprong, dus er verschijnt geen deltafunctie.
+
+<Step title="De formules">
+
+<Formula label="Een dalende hellingfunctie" tex="f(t) = -u(t)\,t, \qquad f'(t) = -u(t)" cite="solutions" at="Problem 23(a), p. 1" />
+
+De grafiek van $f$ ligt op de as tot $t = 0$ en daalt daarna met helling (slope) $-1$. De grafiek van $f'$ is $0$ voor $t < 0$ en $-1$ voor $t > 0$: een stap omlaag, ongedefinieerd bij $t = 0$ zelf.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$f$ is continu in $0$: beide kanten geven $0$. De afgeleide heeft dus geen deltafunctie, en haar integraal van een willekeurige negatieve tijd tot $t > 0$ is $-t = f(t)$, zoals het moet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+$f(t) = 0$ voor $t < 0$ en $f(t) = 1 - t$ voor $t > 0$.
+
+<Hint>
+
+Vergelijk de waarden net vóór en net na $t = 0$.
+
+</Hint>
+
+<Answer id="p23-b" label="De gegeneraliseerde afgeleide is $f'(t) =$"
+  choices={["−u(t)", "−u(t) + δ(t)", "−u(t) − δ(t)", "δ(t) − u(t)t"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Nu springt de functie bij $t = 0$ met $1$ omhoog, en een sprong van $1$ omhoog geeft $+\delta(t)$.
+
+<Step title="De formules">
+
+<Formula label="Een sprong, dan een hellingfunctie" tex="f(t) = u(t)\,(1 - t), \qquad f'(t) = -u(t) + \delta(t)" cite="solutions" at="Problem 23(b), p. 1" />
+
+<Plot variable="t" domain={[-1, 2.5]} range={[-1.6, 1.2]} xLabel="t" yLabel="f"
+  curves={[{ expr: "t < 0 ? 0 : (t < 0.04 ? NaN : 1 - t)" }]}
+  caption="De functie van onderdeel (b), berekend uit $u(t)(1 - t)$: nul voor negatieve $t$, een sprong omhoog naar 1 bij $t = 0$, daarna een daling met helling −1." />
+
+De grafiek van $f'$ is dezelfde stap omlaag als in onderdeel (a), met één piek omhoog ter grootte $1$ bij $t = 0$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Volgens de productregel (product rule) is $\frac{d}{dt}\bigl(u(t)(1 - t)\bigr) = \delta(t)(1 - t) - u(t)$, en een deltafunctie in $0$ merkt alleen de waarde van haar factor in $0$, en die is $1$. Dat geeft weer $\delta(t) - u(t)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+$f(t) = 0$ voor $t < 0$, $f(t) = 2t - 1$ voor $0 < t < 1$, en $f(t) = 0$ voor $t > 1$.
+
+<Hint>
+
+Het verschil $u(t) - u(t - 1)$ is $1$ tussen $0$ en $1$ en elders $0$: een venster (window).
+
+</Hint>
+
+<Hint>
+
+Er zijn twee sprongen. Bepaal de grootte en de richting van elk uit de waarden van $2t - 1$ aan de twee randen van het venster.
+
+</Hint>
+
+<Answer id="p23-c-f" label="Een formule voor $f$ is $f(t) =$"
+  choices={["u(t)(2t − 1) − u(t − 1)", "(u(t) − u(t − 1))(2t − 1)", "u(t − 1)(2t − 1)", "(u(t) + u(t − 1))(2t − 1)"]} answer={1} />
+
+<Answer id="p23-c-df" label="De gegeneraliseerde afgeleide is $f'(t) =$"
+  choices={["2(u(t) − u(t − 1)) + δ(t) + δ(t − 1)", "2(u(t) − u(t − 1)) − δ(t) + δ(t − 1)", "2(u(t) − u(t − 1)) − δ(t) − δ(t − 1)", "2(u(t) − u(t − 1))"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Knip de lijn $2t - 1$ uit met een venster. De functie springt aan beide randen van het venster.
+
+<Step title="De formule voor $f$">
+
+<Formula label="Een lijn in een venster" tex="f(t) = \bigl(u(t) - u(t - 1)\bigr)(2t - 1)" cite="solutions" at="Problem 23(c), p. 1" />
+
+<Plot variable="t" domain={[-1, 2.5]} range={[-1.4, 1.4]} xLabel="t" yLabel="f"
+  curves={[{ expr: "t < 0 ? 0 : (t < 0.04 ? NaN : (t < 0.97 ? 2*t - 1 : (t < 1.01 ? NaN : 0)))" }]}
+  caption="De functie van onderdeel (c), berekend uit $(u(t) - u(t - 1))(2t - 1)$: een sprong omlaag naar −1 bij $t = 0$, een stijging met helling 2 tot de waarde 1, en een sprong omlaag naar 0 bij $t = 1$." />
+
+</Step>
+
+<Step title="De afgeleide">
+
+Binnen het venster is de helling $2$, erbuiten $0$. Bij $t = 0$ springt de functie van $0$ naar $-1$, dus $1$ omlaag. Bij $t = 1$ springt ze van $1$ naar $0$, opnieuw $1$ omlaag. Elke sprong van $1$ omlaag geeft een deltafunctie met een minteken:
+
+<Formula label="Haar gegeneraliseerde afgeleide" tex="f'(t) = 2\bigl(u(t) - u(t - 1)\bigr) - \delta(t) - \delta(t - 1)" cite="solutions" at="Problem 23(c), p. 1" />
+
+De grafiek van $f'$ is een blok met hoogte $2$ boven $0 < t < 1$, met aan elke rand een piek omlaag ter grootte $1$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$f$ is nul ver naar links en ver naar rechts, dus de integraal van $f'$ over alle $t$ moet $0$ zijn. Dat klopt: het blok draagt $2 \times 1 = 2$ bij en de twee pieken elk $-1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+$f(t) = 0$ voor $t < 0$, en voor $t > 0$ is de functie $t$ min het grootste gehele getal dat niet groter is dan $t$: $f(t) = t - n$ voor $n < t < n + 1$, met $n = 0, 1, 2, \dots$ (MIT schrijft dit met entierhaken (floor brackets) om $t$. Het is een zaagtand (sawtooth): het deel van $t$ na de komma.)
+
+<Hint>
+
+Begin met de hellingfunctie (ramp) $u(t)\,t$. Wat moet eraf zodra $t$ voorbij $1$ komt, en opnieuw als het voorbij $2$ komt?
+
+</Hint>
+
+<Hint>
+
+Je trekt $1$ af vanaf het tijdstip $t = n$ door $u(t - n)$ af te trekken.
+
+</Hint>
+
+<Answer id="p23-d-f" label="Een formule voor $f$ is $f(t) =$"
+  choices={["u(t)t − u(t − 1) − u(t − 2) − u(t − 3) − ⋯", "u(t)t − u(t − 1)(t − 1) − u(t − 2)(t − 2) − ⋯", "u(t)t − δ(t − 1) − δ(t − 2) − δ(t − 3) − ⋯", "u(t)(t − 1)"]} answer={0} />
+
+<Answer id="p23-d-df" label="De gegeneraliseerde afgeleide is $f'(t) =$"
+  choices={["u(t) − u(t − 1) − u(t − 2) − ⋯", "u(t) + δ(t − 1) + δ(t − 2) + ⋯", "u(t)", "u(t) − δ(t − 1) − δ(t − 2) − δ(t − 3) − ⋯"]} answer={3} />
+
+<Solution>
+
+**Het idee.** De zaagtand is een hellingfunctie die bij elk positief geheel getal $1$ omlaag wordt getrokken.
+
+<Step title="De formule voor $f$">
+
+De uitwerking van MIT schrijft $f$ eerst als een som van stukken in een venster, $(u(t) - u(t - 1))\,t + (u(t - 1) - u(t - 2))(t - 1) + \cdots$, en neemt dan de termen samen. (In de gedrukte uitwerking van MIT heeft het derde stuk opnieuw het venster $u(t - 1) - u(t - 2)$, een drukfout voor $u(t - 2) - u(t - 3)$.) Het resultaat is
+
+<Formula label="De zaagtand" tex="f(t) = u(t)\,t - u(t - 1) - u(t - 2) - u(t - 3) - \cdots" cite="solutions" at="Problem 23(d), p. 1" />
+
+<Plot variable="t" domain={[-1, 4]} range={[-0.4, 1.4]} xLabel="t" yLabel="f"
+  curves={[{ expr: "t < 0 ? 0 : ((t - floor(t)) > 0.95 ? NaN : t - floor(t))" }]}
+  caption="De zaagtand van onderdeel (d), berekend uit $t - \text{floor}(t)$ voor positieve $t$: hij stijgt met helling 1 en springt 1 omlaag bij $t = 1, 2, 3$ enzovoort." />
+
+</Step>
+
+<Step title="De afgeleide (van onszelf; de uitwerking van MIT geeft alleen $f$)">
+
+De helling is $1$ voor alle $t > 0$ tussen de sprongen, en bij elk positief geheel getal $n$ springt de functie $1$ omlaag. Bij $t = 0$ is er geen sprong, want daar zijn beide kanten $0$:
+
+<Formula label="Haar gegeneraliseerde afgeleide" tex="f'(t) = u(t) - \delta(t - 1) - \delta(t - 2) - \delta(t - 3) - \cdots" cite="mit" at="Part II, Problem 23(d) (our own solution)" />
+
+De grafiek van $f'$ is de eenheidsstap met een piek omlaag ter grootte $1$ bij elk positief geheel getal.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Test de formule voor $f$ bij $t = 2.3$: $u(t)\,t = 2.3$, en de stappen bij $1$ en $2$ zijn ingeschakeld, dus $f = 2.3 - 1 - 1 = 0.3$, het deel na de komma. Hetzelfde antwoord krijg je door $f'$ te integreren van een negatieve tijd tot $2.3$: de stap geeft $2.3$ en de twee pieken die je onderweg passeert geven elk $-1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 24
+
+<Exercise id="p24" title="Stootrespons en staprespons" points={24} mit="Part II, Problem 24">
+
+Een operator zoals $2D^2 + 4D + 4I$ staat voor het systeem $2\ddot x + 4\dot x + 4x = q(t)$ met invoer $q$: $D$ betekent differentiëren en $I$ laat een functie zoals ze is. MIT noemt zo'n operator een LTI-operator: lineair, en tijdinvariant (time-invariant) omdat zijn coëfficiënten constant zijn. Zijn **eenheidsstootrespons** $w(t)$ is de oplossing met invoer $\delta(t)$ die nul is voor $t < 0$, dus met rustbeginvoorwaarden (rest initial conditions): de gewichtsfunctie van [de les](/courses/18-03/impulse-inputs-delta-function). Zijn **eenheidsstaprespons** $v(t)$ is de oplossing met invoer $u(t)$ die nul is voor $t < 0$.
+
+<Part label="a" points={4}>
+
+Bepaal de eenheidsstootrespons $w(t)$ van de operator $2D^2 + 4D + 4I$.
+
+<Hint>
+
+Voor $t > 0$ is de invoer nul, dus $w$ lost de homogene vergelijking $2\ddot x + 4\dot x + 4x = 0$ op. Het enige wat de tik (kick) doet, is de waarden bij $t = 0^+$ vastleggen, net erna.
+
+</Hint>
+
+<Hint>
+
+Een eenheidstik op een systeem van de tweede orde verandert de plaats niet en laat de snelheid springen met $1$ gedeeld door de coëfficiënt van $\ddot x$. Of neem de route van de les: $w$ is de inverse Laplace-getransformeerde (inverse Laplace transform) van $1/(2s^2 + 4s + 4)$.
+
+</Hint>
+
+<Answer id="p24-a" label="Voor $t > 0$: $w(t) =$" expr="exp(-t)*sin(t)/2"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-t)*sin(t)", hint: "Je helling net na t = 0 is 1. De coëfficiënt van de tweede afgeleide is 2, dus een eenheidsstoot laat de snelheid met 1/2 springen." },
+    { expr: "exp(-t)*cos(t)/2", hint: "Je respons begint bij de waarde 1/2. Een tik op een systeem van de tweede orde verandert de snelheid meteen, maar de plaats niet: w moet bij 0 beginnen." },
+    { expr: "exp(-2*t)*sin(2*t)/2", hint: "Controleer de wortels: 2s² + 4s + 4 = 2(s² + 2s + 2) heeft de wortels −1 ± i, niet −2 ± 2i." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Na de tik is het systeem vrij, dus $w$ is voor $t > 0$ een oplossing van de homogene vergelijking, gekozen door de twee waarden die de tik bij $t = 0^+$ achterlaat.
+
+<Step title="De vrije oplossingen">
+
+De karakteristieke veelterm (characteristic polynomial) $2s^2 + 4s + 4 = 2(s^2 + 2s + 2)$ heeft de wortels (roots) $-1 \pm i$, dus de homogene vergelijking heeft de oplossingen
+
+<Formula label="Algemene homogene oplossing" tex="x = e^{-t}\,(a\cos t + b\sin t)" cite="solutions" at="Problem 24(a), p. 1" />
+
+</Step>
+
+<Step title="De waarden net na de tik">
+
+<Formula label="Wat de eenheidsstoot achterlaat" tex="w(0) = 0, \qquad \dot w(0^+) = \frac{1}{2}" cite="solutions" at="Problem 24(a), p. 1" />
+
+Waarom: integreer $2\ddot w + 4\dot w + 4w = \delta(t)$ over een heel korte tijd rond $0$. Het rechterlid geeft $1$. In het linkerlid kan alleen $2\ddot w$ iets geven dat niet krimpt met het interval, namelijk $2$ maal de sprong van $\dot w$. Dus $\dot w$ springt van $0$ naar $\frac{1}{2}$, en $w$ zelf blijft continu.
+
+</Step>
+
+<Step title="Pas de constanten aan">
+
+$w(0) = 0$ geeft $a = 0$. Dan heeft $w = be^{-t}\sin t$ in $0$ de helling $b$, dus $b = \frac{1}{2}$:
+
+<Formula label="Eenheidsstootrespons" tex="w(t) = \frac{1}{2}\,u(t)\,e^{-t}\sin t" cite="solutions" at="Problem 24(a), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De route van de les geeft hetzelfde: $\dfrac{1}{2s^2 + 4s + 4} = \dfrac{1}{2}\cdot\dfrac{1}{(s + 1)^2 + 1}$, en de inverse Laplace-getransformeerde van $\dfrac{1}{(s + 1)^2 + 1}$ is $e^{-t}\sin t$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de eenheidsstaprespons $v(t)$ van dezelfde operator.
+
+<Hint>
+
+Voor $t > 0$ is de invoer de constante $1$. Zoek eerst een constante oplossing, en tel er dan de algemene oplossing van de homogene vergelijking bij op.
+
+</Hint>
+
+<Hint>
+
+Een stap is geen tik: zowel de plaats als de snelheid begint bij $0$.
+
+</Hint>
+
+<Answer id="p24-b" label="Voor $t > 0$: $v(t) =$" expr="(1 - exp(-t)*(cos(t) + sin(t)))/4"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "(1 - exp(-t)*cos(t))/4", hint: "Je helling bij t = 0 is 1/4. Met een stap als invoer start het systeem vanuit rust: niet alleen de waarde, maar ook de helling moet in 0 nul zijn." },
+    { expr: "1 - exp(-t)*(cos(t) + sin(t))", hint: "Voor grote t gaat je antwoord naar 1. Vul een constante x in in 2ẍ + 4ẋ + 4x = 1 om te zien waar het systeem tot rust komt." },
+    { expr: "(1 - exp(-t)*(cos(t) - sin(t)))/4", hint: "Je helling bij t = 0 is 1/2, niet 0. Differentieer e^(−t)(a cos t + b sin t) nog eens zorgvuldig: de helling ervan in 0 is b − a." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Voor $t > 0$ is de vergelijking $2\ddot x + 4\dot x + 4x = 1$: een constante particuliere oplossing plus een vrije oplossing, aangepast aan de rustbeginvoorwaarden.
+
+<Step title="Algemene oplossing voor $t > 0$">
+
+De constante $x_p = \frac{1}{4}$ lost de vergelijking op, want dan is $4x = 1$. Dus
+
+<Formula label="Oplossingen met invoer 1" tex="x = \frac{1}{4} + e^{-t}\,(a\cos t + b\sin t), \qquad \dot x = e^{-t}\bigl((-a + b)\cos t + (-a - b)\sin t\bigr)" cite="solutions" at="Problem 24(b), p. 1" />
+
+</Step>
+
+<Step title="Rustbeginvoorwaarden">
+
+$x(0) = 0$ geeft $\frac{1}{4} + a = 0$, dus $a = -\frac{1}{4}$. Dan geeft $\dot x(0) = -a + b = 0$ ook $b = -\frac{1}{4}$:
+
+<Formula label="Eenheidsstaprespons" tex="v(t) = \frac{1}{4}\,u(t)\Bigl(1 - e^{-t}\,(\cos t + \sin t)\Bigr)" cite="solutions" at="Problem 24(b), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = 0$ is de uitdrukking tussen haakjes $1 - 1 = 0$. Voor grote $t$ komt de respons tot rust bij $\frac{1}{4}$, de constante oplossing. Een getal: $v(1) = \frac{1}{4}\bigl(1 - e^{-1}(\cos 1 + \sin 1)\bigr) = 0.1229$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Ga na dat $\dot v = w$. (Zo hoort het te zijn, omdat de invoeren op dezelfde manier samenhangen: $\dot u = \delta$.)
+
+<Hint>
+
+Differentieer je $v$ voor $t > 0$ met de productregel. Denk dan na over $t = 0$: springt $v$ daar?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Differentieer de formule voor $v$ en vergelijk met $w$.
+
+<Step title="Differentieer">
+
+Gebruik de formule voor $\dot x$ uit onderdeel (b) met $a = b = -\frac{1}{4}$: dan is $-a + b = 0$ en $-a - b = \frac{1}{2}$, dus voor $t > 0$ geldt
+
+<Formula label="De afgeleide van de staprespons" tex="\dot v = e^{-t}\Bigl(0\cdot\cos t + \frac{1}{2}\sin t\Bigr) = \frac{1}{2}\,e^{-t}\sin t = w" cite="solutions" at="Problem 24(c), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor $t < 0$ zijn $v$ en $w$ allebei nul. Bij $t = 0$ is de functie $v$ continu (ze begint bij $0$), dus haar gegeneraliseerde afgeleide heeft daar geen deltafunctie, en $\dot v = w$ geldt voor alle $t$. Een getal: de helling van $v$ bij $t = 1$ is $\frac{1}{2}e^{-1}\sin 1 = 0.1548$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={12}>
+
+Nu de andere kant op. Bepaal voor elk van de drie functies hieronder de operator $p(D)$, een veelterm in $D$ met constante coëfficiënten, die haar als eenheidsstootrespons heeft.
+
+1. $2u(t)$.
+2. $u(t)\,t$.
+3. $u(t)\,t^2$.
+
+(Typ $D$ als `D`, bijvoorbeeld `3*D^2 + D`.)
+
+<Hint>
+
+Differentieer de functie, in gegeneraliseerde zin, tot er een deltafunctie verschijnt. Hoeveel afgeleiden zijn daarvoor nodig? Dat is de orde (order) van de operator.
+
+</Hint>
+
+<Hint>
+
+$p(D)$ toegepast op de functie moet precies $\delta(t)$ geven: geen stappen en geen andere termen die overblijven. Kies de coëfficiënten zo dat dat lukt. Op de route van de les is $p(s)$ gelijk aan $1$ gedeeld door de Laplace-getransformeerde van de functie.
+
+</Hint>
+
+<Answer id="p24-d-1" label="Voor $2u(t)$: $p(D) =$" expr="D/2"
+  vars={{ D: [0.5, 3] }}
+  names={{ D: "D" }}
+  mistakes={[
+    { expr: "2*D", hint: "Pas je operator toe op 2u(t): 2D geeft 4δ(t), vier keer te veel." },
+    { expr: "D", hint: "Pas je operator toe op 2u(t): D geeft 2δ(t), twee keer te veel." },
+    { expr: "D^2/2", hint: "De functie 2u(t) springt zelf al, dus één afgeleide geeft een deltafunctie. Een operator van de tweede orde zou de afgeleide van een deltafunctie opleveren." }
+  ]} />
+
+<Answer id="p24-d-2" label="Voor $u(t)\,t$: $p(D) =$" expr="D^2"
+  vars={{ D: [0.5, 3] }}
+  names={{ D: "D" }}
+  mistakes={[
+    { expr: "D", hint: "Pas je operator toe op u(t)t: D geeft u(t), een stap, geen deltafunctie. Differentieer nog een keer." },
+    { expr: "D^2/2", hint: "Pas je operator toe op u(t)t: de tweede afgeleide is δ(t), dus D²/2 geeft maar een halve eenheidsstoot." },
+    { expr: "D^2 + D", hint: "Pas je operator toe op u(t)t: D² geeft δ(t), maar de extra D laat een stap u(t) achter." }
+  ]} />
+
+<Answer id="p24-d-3" label="Voor $u(t)\,t^2$: $p(D) =$" expr="D^3/2"
+  vars={{ D: [0.5, 3] }}
+  names={{ D: "D" }}
+  mistakes={[
+    { expr: "D^3", hint: "Pas je operator toe op u(t)t²: de derde afgeleide is 2δ(t), twee keer te veel." },
+    { expr: "2*D^3", hint: "Pas je operator toe op u(t)t²: de derde afgeleide is 2δ(t), dus 2D³ geeft 4δ(t). Deel in plaats van te vermenigvuldigen." },
+    { expr: "D^2/2", hint: "Pas je operator toe op u(t)t²: de tweede afgeleide is 2u(t), nog steeds een stap. De deltafunctie verschijnt pas bij de derde afgeleide." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De stootrespons van een operator van orde $n$ heeft haar eerste sprong in de afgeleide van orde $n - 1$. Tel dus de afgeleiden die nodig zijn om een deltafunctie te bereiken, en leg dan de coëfficiënten zo vast dat $p(D)w = \delta$ precies geldt.
+
+<Step title="1. Een sprong in de waarde">
+
+$2u(t)$ springt zelf, dus de operator is van de eerste orde, $aD + bI$:
+
+<Formula label="Eerste orde" tex="(aD + bI)\,(2u) = 2a\,\delta(t) + 2b\,u(t)" cite="solutions" at="Problem 24(d)(i), p. 1" />
+
+Dit is $\delta(t)$ als $b = 0$ en $a = \frac{1}{2}$: $p(D) = \frac{1}{2}D$.
+
+</Step>
+
+<Step title="2. Een sprong in de helling">
+
+$w = u(t)\,t$ springt niet, maar haar afgeleide $\dot w = u(t)$ wel, dus de operator is van de tweede orde, $a_2D^2 + a_1D + a_0I$. Omdat $\ddot w = \delta(t)$, is
+
+<Formula label="Tweede orde" tex="(a_2D^2 + a_1D + a_0I)\,\bigl(u(t)\,t\bigr) = a_2\,\delta(t) + a_1\,u(t) + a_0\,u(t)\,t" cite="solutions" at="Problem 24(d)(ii), p. 1" />
+
+en dat is $\delta(t)$ als $a_2 = 1$ en $a_1 = a_0 = 0$: $p(D) = D^2$. (Het eerste argument van MIT komt op hetzelfde uit door op te merken dat voor $t > 0$ de functie $t$ de homogene vergelijking moet oplossen, $a_1 + a_0t = 0$, en dat de helling bij $0^+$ gelijk moet zijn aan $1/a_2$.)
+
+</Step>
+
+<Step title="3. Een sprong in de tweede afgeleide">
+
+$w = u(t)\,t^2$ heeft $\dot w = 2u(t)\,t$, $\ddot w = 2u(t)$ en derde afgeleide $2\delta(t)$: een operator van de derde orde. Net als hiervoor zouden de lagere termen een stap, een hellingfunctie en een parabool achterlaten, dus hun coëfficiënten zijn nul, en $a_3\cdot 2\delta(t) = \delta(t)$ geeft $a_3 = \frac{1}{2}$:
+
+<Formula label="Derde orde" tex="p(D) = \frac{1}{2}D^3, \qquad \frac{1}{2}D^3\bigl(u(t)\,t^2\bigr) = \delta(t)" cite="solutions" at="Problem 24(d)(iii), p. 2" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Op de route van de les is de overdrachtsfunctie (transfer function) $1/p(s)$ de Laplace-getransformeerde van $w$. De Laplace-getransformeerden van $2$, $t$ en $t^2$ zijn $\dfrac{2}{s}$, $\dfrac{1}{s^2}$ en $\dfrac{2}{s^3}$, en $1$ gedeeld door deze geeft $\dfrac{s}{2}$, $s^2$ en $\dfrac{s^3}{2}$: dezelfde drie veeltermen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 25
+
+<Exercise id="p25" title="Convolutie" points={24} mit="Part II, Problem 25">
+
+De convolutie van twee functies is
+
+<Formula label="Convolutie" tex="w(t) * q(t) = \int_0^{t}w(t - \tau)\,q(\tau)\,d\tau" cite="solutions" at="Problem 25(a), p. 2" />
+
+([de les over convolutie](/courses/18-03/convolution) schrijft de integratievariabele (variable of integration) als $u$; hier is $u$ de eenheidsstap, dus deze pagina schrijft $\tau$, net als MIT). Als $w$ de eenheidsstootrespons van een operator is, dan is $w * q$ de oplossing van de vergelijking met invoer $q(t)$ en rustbeginvoorwaarden. In deze opgave wordt elke functie genomen voor $t > 0$.
+
+<Part label="a" points={6}>
+
+De operator $D + kI$ heeft de eenheidsstootrespons $w(t) = e^{-kt}$ voor $t > 0$ (Opgave 24 van deel I van MIT, waarvan het antwoord op het blad staat). Laat $q(t) = \cos\omega t$. Bereken $w(t) * q(t)$, en ga na dat dit de oplossing is van $\dot x + kx = q(t)$ met rustbeginvoorwaarden.
+
+<Hint>
+
+Schrijf de integraal uit: $\int_0^t e^{-k(t - \tau)}\cos\omega\tau\,d\tau$. De factor $e^{-kt}$ hangt niet van $\tau$ af.
+
+</Hint>
+
+<Hint>
+
+$e^{k\tau}\cos\omega\tau$ is het reële deel (real part) van $e^{(k + i\omega)\tau}$, en dat is makkelijk te integreren. Of integreer twee keer partieel (integration by parts).
+
+</Hint>
+
+<Answer id="p25-a" label="$w(t) * q(t) =$" expr="(k*cos(omega*t) + omega*sin(omega*t) - k*exp(-k*t))/(k^2 + omega^2)"
+  vars={{ k: [0.5, 2], omega: [0.5, 3], t: [0.3, 3] }}
+  names={{ k: "k", omega: "\\omega", t: "t" }}
+  mistakes={[
+    { expr: "(k*cos(omega*t) + omega*sin(omega*t))/(k^2 + omega^2)", hint: "Dat is alleen de stationaire trilling. Bij t = 0 is ze gelijk aan k/(k² + ω²), niet 0, en een convolutie-integraal van 0 tot 0 is 0. De ondergrens van de integraal geeft nog een term." },
+    { expr: "(k*cos(omega*t) + omega*sin(omega*t) - exp(-k*t))/(k^2 + omega^2)", hint: "Bij t = 0 is je antwoord (k − 1)/(k² + ω²), en dat is alleen nul voor k = 1. Controleer de factor voor de exponentiële functie." },
+    { expr: "(k*cos(omega*t) - omega*sin(omega*t) - k*exp(-k*t))/(k^2 + omega^2)", hint: "Je helling bij t = 0 is (k² − ω²)/(k² + ω²). De vergelijking zegt ẋ(0) = cos 0 − k x(0) = 1. Controleer het teken van de sinusterm als je het reële deel neemt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Haal $e^{-kt}$ buiten de integraal, integreer een complexe exponentiële functie en neem dan het reële deel.
+
+<Step title="De integraal">
+
+<Formula label="Opstellen" tex="x(t) = \int_0^{t}e^{-k(t - \tau)}\cos\omega\tau\,d\tau = e^{-kt}\,\operatorname{Re}\int_0^{t}e^{(k + i\omega)\tau}\,d\tau = e^{-kt}\,\operatorname{Re}\,\frac{e^{(k + i\omega)t} - 1}{k + i\omega}" cite="solutions" at="Problem 25(a), p. 2" />
+
+</Step>
+
+<Step title="Het reële deel">
+
+Vermenigvuldig teller en noemer met $k - i\omega$, zodat de noemer $k^2 + \omega^2$ wordt, en breng $e^{-kt}$ naar binnen: de teller is $(k - i\omega)\bigl(\cos\omega t + i\sin\omega t - e^{-kt}\bigr)$, met reëel deel $k\cos\omega t + \omega\sin\omega t - ke^{-kt}$:
+
+<Formula label="De convolutie" tex="x(t) = \frac{k\cos\omega t + \omega\sin\omega t - k\,e^{-kt}}{k^2 + \omega^2}" cite="solutions" at="Problem 25(a), p. 2" />
+
+</Step>
+
+<Step title="Ga de vergelijking na">
+
+Differentieer:
+
+<Formula label="Haar afgeleide" tex="\dot x = \frac{-k\omega\sin\omega t + \omega^2\cos\omega t + k^2e^{-kt}}{k^2 + \omega^2}" cite="solutions" at="Problem 25(a), p. 2" />
+
+In $\dot x + kx$ heffen de sinustermen elkaar op, de exponentiële termen ook, en de cosinussen tellen op tot $\dfrac{(\omega^2 + k^2)\cos\omega t}{k^2 + \omega^2} = \cos\omega t$. En $x(0) = \dfrac{k - k}{k^2 + \omega^2} = 0$. De convolutie is dus de oplossing die vanuit rust start: van alle mogelijke transiënte termen (transients) $ce^{-kt}$ heeft ze precies die gekozen die $x(0) = 0$ maakt.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een getal, met $k = 1$, $\omega = 1$ en $t = \pi$: de formule geeft $\frac{1}{2}(-1 + 0 - e^{-\pi}) = -0.5216$, en de integraal $\int_0^{\pi}e^{-(\pi - \tau)}\cos\tau\,d\tau$ numeriek berekenen geeft dezelfde waarde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+De operator $D^2 + \omega_0^2I$ heeft de eenheidsstootrespons $w(t) = \dfrac{1}{\omega_0}\sin\omega_0t$ voor $t > 0$ (opnieuw Opgave 24 van deel I van MIT, waar de eigenfrequentie $\omega_n$ heet). Laat $q(t) = 1$. Bereken $w(t) * q(t)$, en ga na dat dit de oplossing is van $\ddot x + \omega_0^2x = q(t)$ met rustbeginvoorwaarden.
+
+<Hint>
+
+Met $q = 1$ is de integraal $\dfrac{1}{\omega_0}\int_0^t\sin\omega_0(t - \tau)\,d\tau$. Let op het teken dat de binnenste $-\tau$ geeft als je integreert.
+
+</Hint>
+
+<Answer id="p25-b" label="$w(t) * q(t) =$" expr="(1 - cos(w0*t))/w0^2"
+  vars={{ w0: [0.5, 3], t: [0.3, 3] }}
+  names={{ w0: "\\omega_0", t: "t" }}
+  mistakes={[
+    { expr: "(1 - cos(w0*t))/w0", hint: "Tel de factoren 1/ω₀: één staat in w, en het integreren van de sinus geeft er nog een. Als test: de constante oplossing van ẍ + ω₀²x = 1 is 1/ω₀², en het antwoord moet daaromheen schommelen." },
+    { expr: "(cos(w0*t) - 1)/w0^2", hint: "Je antwoord is nooit positief. Een constante duw in de positieve richting op een veer in rust beweegt haar in de positieve richting. Controleer het teken dat de binnenste −τ geeft." },
+    { expr: "sin(w0*t)/w0", hint: "Dat is w zelf. Convolueren met 1 integreert w van 0 tot t." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Convolueren met $1$ is integreren: $w * 1 = \int_0^t w(t - \tau)\,d\tau$.
+
+<Step title="De integraal">
+
+De primitieve (antiderivative) van $\sin\omega_0(t - \tau)$ naar $\tau$ is $+\dfrac{1}{\omega_0}\cos\omega_0(t - \tau)$, omdat de binnenste afgeleide $-\omega_0$ is:
+
+<Formula label="De convolutie" tex="x(t) = \frac{1}{\omega_0}\int_0^{t}\sin\omega_0(t - \tau)\,d\tau = \frac{1}{\omega_0^2}\Bigl[\cos\omega_0(t - \tau)\Bigr]_0^t = \frac{1 - \cos\omega_0t}{\omega_0^2}" cite="solutions" at="Problem 25(b), p. 2" />
+
+</Step>
+
+<Step title="Ga de vergelijking na">
+
+$\dot x = \dfrac{1}{\omega_0}\sin\omega_0t$ en $\ddot x = \cos\omega_0t$, dus $\ddot x + \omega_0^2x = \cos\omega_0t + 1 - \cos\omega_0t = 1$. Ook is $x(0) = 0$ en $\dot x(0) = 0$: rustbeginvoorwaarden. Opnieuw heeft de convolutie uit alle oplossingen $\dfrac{1}{\omega_0^2} + a\cos\omega_0t + b\sin\omega_0t$ die gekozen die vanuit rust start.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$\dot x$ is $w$ zelf, net als in Opgave 24(c): deze $x$ is de eenheidsstaprespons van de operator, en ze klopt met het antwoord dat MIT afdrukt bij Opgave 24 van zijn deel I. Ze schommelt tussen $0$ en $\dfrac{2}{\omega_0^2}$ rond de constante oplossing $\dfrac{1}{\omega_0^2}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Bereken $t^2 * t$ en $t * t^2$. Zijn ze gelijk?
+
+<Hint>
+
+In $t^2 * t$ wordt de eerste functie genomen bij $t - \tau$ en de tweede bij $\tau$: de integrand is $(t - \tau)^2\,\tau$. Werk de haakjes uit en integreer elke macht van $\tau$, met $t$ als constante.
+
+</Hint>
+
+<Answer id="p25-c" label="$t^2 * t =$" expr="t^4/12"
+  vars={{ t: [0.5, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "t^3", hint: "Dat is het gewone product. Een convolutie is een integraal over τ van 0 tot t." },
+    { expr: "t^4/4", hint: "Dat is de integraal van τ²·τ, met beide functies genomen op hetzelfde tijdstip τ. Een van de twee moet genomen worden bij t − τ." },
+    { expr: "t^4/3", hint: "Dat is alleen de integraal van t·τ². In een convolutie wordt één factor genomen bij t − τ, en dat levert meer termen op." }
+  ]} />
+
+<Answer id="p25-c-equal" label="Vergeleken met $t^2 * t$ is de convolutie $t * t^2$"
+  choices={["twee keer zo groot", "dezelfde functie", "hetzelfde op het teken na", "een andere macht van t"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Schrijf elke convolutie als een integraal van een veelterm in $\tau$.
+
+<Step title="De twee integralen">
+
+<Formula label="$t^2 * t$" tex="t^2 * t = \int_0^{t}(t - \tau)^2\,\tau\,d\tau = \int_0^{t}\bigl(t^2\tau - 2t\tau^2 + \tau^3\bigr)\,d\tau = \frac{1}{2}t^4 - \frac{2}{3}t^4 + \frac{1}{4}t^4 = \frac{1}{12}t^4" cite="solutions" at="Problem 25(c), p. 2" />
+
+<Formula label="$t * t^2$" tex="t * t^2 = \int_0^{t}(t - \tau)\,\tau^2\,d\tau = \int_0^{t}\bigl(t\tau^2 - \tau^3\bigr)\,d\tau = \frac{1}{3}t^4 - \frac{1}{4}t^4 = \frac{1}{12}t^4" cite="solutions" at="Problem 25(c), p. 2" />
+
+Ze zijn gelijk, zoals het moet: convolutie is commutatief (commutative).
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Met de convolutieformule van de les: de Laplace-getransformeerden van $t^2$ en $t$ zijn $\dfrac{2}{s^3}$ en $\dfrac{1}{s^2}$, hun product is $\dfrac{2}{s^5}$, en dat is de Laplace-getransformeerde van $\dfrac{2t^4}{4!} = \dfrac{t^4}{12}$. De quiz van de les heeft dezelfde convolutie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={6}>
+
+Bereken $(t * t) * t$ en $t * (t * t)$. Zijn ze gelijk?
+
+<Hint>
+
+Bepaal eerst $t * t$. Dat is één macht van $t$ met een getal ervoor.
+
+</Hint>
+
+<Hint>
+
+Convolueer dat resultaat dan met $t$, één keer met het resultaat op de eerste plaats (genomen bij $t - \tau$) en één keer op de tweede plaats (genomen bij $\tau$).
+
+</Hint>
+
+<Answer id="p25-d-tt" label="$t * t =$" expr="t^3/6"
+  vars={{ t: [0.5, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "t^2", hint: "Dat is het gewone product. Een convolutie is een integraal over τ van 0 tot t." },
+    { expr: "t^3/3", hint: "Dat is de integraal van τ·τ, met beide functies genomen op hetzelfde tijdstip τ. Een van de twee moet genomen worden bij t − τ." },
+    { expr: "t^3/2", hint: "Dat is alleen de integraal van tτ. De integrand (t − τ)τ heeft nog een tweede term." }
+  ]} />
+
+<Answer id="p25-d" label="$(t * t) * t =$" expr="t^5/120"
+  vars={{ t: [0.5, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "t^5/20", hint: "Dat is t³ ∗ t. De binnenste convolutie t ∗ t is t³ met een getal ervoor, en dat getal blijft ervoor staan." },
+    { expr: "t^5/30", hint: "Dat is de integraal van (τ³/6)·τ, met beide functies genomen op hetzelfde tijdstip τ. Een van de twee moet genomen worden bij t − τ." },
+    { expr: "t^3", hint: "Dat is het gewone product van drie factoren t. Elke convolutie is een integraal, en elke convolutie verhoogt de macht met één meer dan een product zou doen." }
+  ]} />
+
+<Answer id="p25-d-equal" label="Vergeleken met $(t * t) * t$ is de convolutie $t * (t * t)$"
+  choices={["dezelfde functie", "zes keer zo groot", "hetzelfde op het teken na", "een andere macht van t"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Doe eerst de binnenste convolutie, dan de buitenste, in beide volgordes.
+
+<Step title="$t * t$">
+
+<Formula label="De binnenste convolutie" tex="t * t = \int_0^{t}(t - \tau)\,\tau\,d\tau = \int_0^{t}\bigl(t\tau - \tau^2\bigr)\,d\tau = \frac{1}{2}t^3 - \frac{1}{3}t^3 = \frac{1}{6}t^3" cite="solutions" at="Problem 25(d), p. 2" />
+
+</Step>
+
+<Step title="De twee drievoudige convoluties">
+
+In $(t * t) * t$ wordt het resultaat $\frac{1}{6}t^3$ genomen bij $t - \tau$:
+
+<Formula label="$(t * t) * t$" tex="(t * t) * t = \frac{1}{6}\int_0^{t}(t - \tau)^3\,\tau\,d\tau = \frac{1}{6}\Bigl(\frac{1}{2} - \frac{3}{3} + \frac{3}{4} - \frac{1}{5}\Bigr)t^5 = \frac{1}{120}t^5" cite="solutions" at="Problem 25(d), p. 2" />
+
+In $t * (t * t)$ wordt het genomen bij $\tau$:
+
+<Formula label="$t * (t * t)$" tex="t * (t * t) = \frac{1}{6}\int_0^{t}(t - \tau)\,\tau^3\,d\tau = \frac{1}{6}\Bigl(\frac{1}{4} - \frac{1}{5}\Bigr)t^5 = \frac{1}{120}t^5" cite="solutions" at="Problem 25(d), p. 2" />
+
+Ze zijn gelijk: de haakjes mogen verschoven worden, dus convolutie is in dit voorbeeld associatief (associative).
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De uitdrukking tussen haakjes in de eerste integraal is $\frac{1}{2} - 1 + \frac{3}{4} - \frac{1}{5} = \frac{1}{20}$, hetzelfde als $\frac{1}{4} - \frac{1}{5}$ in de tweede. Met de Laplacetransformatie: $t$ heeft de Laplace-getransformeerde $\dfrac{1}{s^2}$, drie daarvan vermenigvuldigd geven in elke volgorde $\dfrac{1}{s^6}$, en dat is de Laplace-getransformeerde van $\dfrac{t^5}{5!} = \dfrac{t^5}{120}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen oefeningen van deel I van MIT
+
+Deel I van Problem Set 6 van MIT (bij MIT 16 punten, hier niet gescoord) heeft twee onderdelen. Ze zijn hier niet herschreven.
+
+| Voor | Oefeningen |
+|---|---|
+| Opgave 22 van MIT: periodieke oplossingen en resonantie, de les over [particuliere oplossingen via reeksen van Fourier](/courses/18-03/fourier-series-particular-solutions) | Oefeningen 7C-1 en 7C-2 uit de Notes |
+| Opgave 24 van MIT: staprespons en stootrespons, de les over [stootvormige invoer en de gewichtsfunctie](/courses/18-03/impulse-inputs-delta-function) | Een eigen opgave van MIT: bepaal de eenheidsstootrespons en de eenheidsstaprespons van de operatoren $D + kI$ en $D^2 + \omega_n^2I$. MIT drukt de antwoorden af aan het eind van [zijn blad](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_pset_06pdf/); de twee stootresponsen zijn die uit Opgave 25 hierboven |
+
+De twee oefeningen uit de Notes komen uit de "18.03 Notes and Exercises" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak: open [de oefeningen, sectie 7](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_7ex/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_7sol/) (met de hand geschreven; 7C-1 en 7C-2 staan op de derde pagina). Een oefeningnummer zoals 7C-2 betekent sectie 7, groep C, oefening 2.
+
+Voor de Opgaven 23 en 25 van MIT heeft deel I van het blad niets. Deel I van deze set heeft geen oefeningen uit het leerboek van het vak (Edwards en Penney); het blad noemt paragrafen van dat boek alleen om te lezen, en het leerboek heeft geen open licentie en wordt op deze site niet gebruikt.

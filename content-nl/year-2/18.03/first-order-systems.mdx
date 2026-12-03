@@ -1,0 +1,114 @@
+---
+translatedFrom: "d5404d67b1fd"
+status: reviewed
+title: "Inleiding tot stelsels van eerste orde"
+summary: "Een stelsel van eerste orde heeft meerdere afhankelijke variabelen, x′ = f(x, y, t) en y′ = g(x, y, t), die je samen oplost. Het is lineair als x en y lineair voorkomen (x′ = ax + by + r₁(t), …), heeft constante coëfficiënten als a, b, c, d constanten zijn, en is homogeen als r₁ = r₂ = 0. Het aantal willekeurige constanten is de totale orde, dus een 2 × 2-stelsel van eerste orde vraagt de twee beginwaarden x(t₀) en y(t₀). Stelsels ontstaan steeds als er van iets twee zijn: twee vaten, twee lussen, of een ei met een dooier en een eiwit. Voor een hardgekookt ei dat in ijswater valt, geldt T₁′ = −2T₁ + 2T₂, T₂′ = 2T₁ − 5T₂; eliminatie van T₂ geeft T₁″ + 7T₁′ + 6T₁ = 0, en met T₁(0) = 40, T₂(0) = 45 is de oplossing T₁ = 50e^(−t) − 10e^(−6t), T₂ = 25e^(−t) + 20e^(−6t). Een autonoom stelsel is een snelheidsveld in het vlak, en zijn oplossingen zijn de geparametriseerde krommen die het volgen."
+quiz:
+  - question: "Hoeveel beginvoorwaarden heeft het stelsel $x' = -3x + y$, $y' = x - 3y$ nodig?"
+    choices: ["Twee: $x(t_0)$ en $y(t_0)$", "Eén", "Vier", "Geen"]
+    explanation: "Het aantal willekeurige constanten is de totale orde, hier $1 + 1 = 2$."
+  - question: "Als je één variabele elimineert uit een stelsel van twee vergelijkingen van de eerste orde, krijg je…"
+    choices: ["een vergelijking van de tweede orde in de andere variabele", "een vergelijking van de eerste orde", "een algebraïsche vergelijking", "een vergelijking van de derde orde"]
+    explanation: "De orde van de vergelijking die je na eliminatie krijgt, is normaal de som van de orden: moeilijkheid blijft behouden."
+  - question: "Hoe bepaal je $T_2$ nadat je $T_1$ hebt gevonden?"
+    choices: ["Uit een vergelijking van het stelsel die $T_2$ uitdrukt in $T_1$", "Door $T_1$ te elimineren en opnieuw vanaf het begin op te lossen", "Door te gokken", "Uit alleen de beginwaarden"]
+    explanation: "Opnieuw vanaf het begin oplossen levert twee extra, losstaande willekeurige constanten op."
+flashcards:
+  - front: "Lineair stelsel, constante coëfficiënten, homogeen"
+    back: "$x' = ax + by + r_1(t)$, $y' = cx + dy + r_2(t)$: constante coëfficiënten als $a, b, c, d$ constanten zijn; homogeen als $r_1 = r_2 = 0$."
+  - front: "Een 2 × 2-stelsel oplossen door eliminatie"
+    back: "Los één vergelijking op naar de tweede variabele en vul die in de andere in: een vergelijking van de tweede orde. Los die op en bepaal daarna de tweede variabele uit de eerste, met dezelfde twee constanten."
+  - front: "Autonoom stelsel als snelheidsveld"
+    back: "$x' = f(x, y)$, $y' = g(x, y)$ kent aan elk punt een snelheidsvector toe; de oplossingen zijn geparametriseerde krommen die overal die snelheid hebben."
+leadsTo:
+  - "Homogene lineaire stelsels met constante coëfficiënten, opgelost met matrices, eigenwaarden en eigenvectoren."
+---
+
+De rest van het semester gaat over **stelsels** (systems) van differentiaalvergelijkingen: meerdere vergelijkingen die je tegelijk oplost, zoals stelsels lineaire vergelijkingen (transcript, pagina 1). Ze volgen op de [colleges over de Laplacetransformatie](/courses/18-03/impulse-inputs-delta-function) (Laplace transform).
+
+## Begrippen
+
+Met één onafhankelijke variabele (independent variable) $t$ en twee afhankelijke variabelen (dependent variables) $x$ en $y$ heeft een **stelsel van eerste orde** (first-order system) de vorm (transcript, pagina 1)
+
+<Formula label="Stelsel van eerste orde" tex="x' = f(x, y; t), \qquad y' = g(x, y; t)" cite="reading1" at="p. 1" />
+
+Het is **lineair** (linear) als $x$ en $y$ lineair voorkomen, ook al mag $t$ er op elke manier in staan (pagina's 1–2):
+
+<Formula label="Lineair stelsel" tex="x' = ax + by + r_1(t), \qquad y' = cx + dy + r_2(t)" cite="reading1" at="pp. 1–2" />
+
+Als $a$, $b$, $c$, $d$ constanten zijn, heeft het **constante coëfficiënten** (constant coefficients); het mogen ook functies van $t$ zijn (pagina 2). Het is **homogeen** (homogeneous) als $r_1$ en $r_2$ identiek nul (identically zero) zijn, en daar begint de studie (pagina 2).
+
+**Beginvoorwaarden** (initial conditions; pagina's 2–3). Het aantal willekeurige constanten (arbitrary constants) in de oplossing is de **totale orde** (total order) van het stelsel: twee voor twee vergelijkingen van de eerste orde, drie als een ervan van de tweede orde is. Een $2 \times 2$-stelsel van eerste orde heeft dus twee voorwaarden nodig, en dat zijn de natuurlijke: de beginwaarden $x(t_0)$ en $y(t_0)$, zonder dat er snelheden nodig zijn (pagina 3).
+
+## Waar stelsels vandaan komen
+
+Dezelfde modellen als bij losse vergelijkingen (menging, verval, warmtegeleiding, diffusie) geven stelsels zodra er twee zijn van iets wat eerst één was (transcript, pagina's 3–4): twee vaten, waarvan het ene het andere voedt, of een elektrische schakeling met twee lussen (loops). Voeg je een derde lus toe, dan heeft het stelsel drie vergelijkingen; zet je een spoel (coil) in een van de lussen, dan wordt die vergelijking van de tweede orde, en heeft het stelsel totale orde vier (pagina 4).
+
+## Het ei
+
+Een ei ligt in een waterbad met temperatuur $T_e(t)$ (transcript, pagina 5). Een echt ei heeft een dooier (yolk), met temperatuur $T_1$, binnen in een eiwit (white) met temperatuur $T_2$, met verschillende geleidbaarheden (conductivities) door het dooiervlies en door de schaal (pagina 5). Volgens de afkoelingswet van Newton (Newton's law) krijgt de dooier alleen warmte van het eiwit, en het eiwit zowel van de dooier als van het bad (pagina's 5–6). In standaardvorm (standard form) geschreven, met de variabelen aan beide kanten in dezelfde volgorde, een gewoonte die veel fouten voorkomt (pagina 6):
+
+<Formula label="Het stelsel van het ei" tex="T_1' = -a\,T_1 + a\,T_2, \qquad T_2' = a\,T_1 - (a + b)\,T_2 + b\,T_e(t)" cite="reading1" at="pp. 6–7" />
+
+Om een ei zachtjes te garen, leg je het in kokend water en zet je het vuur uit, zodat $T_e$ begint bij 100 °C en exponentieel afneemt (pagina 7). Om de inhomogene term te vermijden, neem je in plaats daarvan een hardgekookt ei dat in een ijsbad valt, $T_e = 0$, met de "mooie getallen" $a = 2$, $b = 3$ (pagina's 7–8):
+
+<Formula label="Ei in een ijsbad" tex="T_1' = -2T_1 + 2T_2, \qquad T_2' = 2T_1 - 5T_2" cite="reading1" at="p. 8" />
+
+## Oplossen door eliminatie
+
+De methode die altijd werkt, en die je over veertig jaar nog kunt reconstrueren zonder iets te onthouden, is een variabele elimineren (transcript, pagina 8). Uit de eerste vergelijking volgt (pagina 9)
+
+<Formula label="$T_2$ uitgedrukt in $T_1$" tex="T_2 = \frac{T_1' + 2T_1}{2}" cite="reading1" at="p. 9" />
+
+Vul dit in de tweede vergelijking in, zorgvuldig op papier, en werk de haakjes uit (pagina's 9–11):
+
+<Formula label="Vergelijking na eliminatie" tex="T_1'' + 7T_1' + 6T_1 = 0" cite="reading1" at="pp. 10–11" />
+
+Twee vergelijkingen van de eerste orde worden één vergelijking van de tweede orde: in het algemeen is de orde van de losse vergelijking die je overhoudt de som van de orden. Je ruilt de ene complexiteit in voor de andere, de "wet van behoud van wiskundige moeilijkheid" (pagina 10). De coëfficiënten moeten positief zijn, omdat het stelsel stabiel (stable) moet zijn: een ei in ijswater koelt af tot 0 (pagina 11). De karakteristieke vergelijking (characteristic equation) $r^2 + 7r + 6 = (r + 1)(r + 6) = 0$ geeft (pagina's 11–12)
+
+<Formula label="Temperatuur van de dooier" tex="T_1 = c_1e^{-t} + c_2e^{-6t}" cite="reading1" at="p. 12" />
+
+Bepaal $T_2$ **niet** door $T_1$ te elimineren en opnieuw op te lossen: dat is extra werk en levert twee extra, losstaande willekeurige constanten op, terwijl de oplossing van het stelsel er maar twee heeft (pagina 12). Gebruik in plaats daarvan de betrekking die je al hebt gevonden (pagina's 12–13):
+
+<Formula label="Temperatuur van het eiwit" tex="T_2 = \frac{T_1' + 2T_1}{2} = \frac{1}{2}c_1e^{-t} - 2c_2e^{-6t}" cite="reading1" at="p. 13" />
+
+**Beginwaarden** (initial values; pagina's 12–14). Stel dat de dooier 40 °C is en het eiwit 45 °C. Dan geldt $c_1 + c_2 = 40$ en $\frac{1}{2}c_1 - 2c_2 = 45$; de tweede verdubbelen en aftrekken geeft $c_2 = -10$, $c_1 = 50$ (pagina 13):
+
+<Formula label="Oplossing" tex="T_1 = 50e^{-t} - 10e^{-6t}, \qquad T_2 = 25e^{-t} + 20e^{-6t}" cite="reading1" at="pp. 13–14" />
+
+<Plot variable="t" domain={[0, 4]} range={[0, 50]} xLabel="t" yLabel="°C"
+  curves={[
+    { expr: "50*exp(-t) - 10*exp(-6*t)", label: "dooier T₁" },
+    { expr: "25*exp(-t) + 20*exp(-6*t)", label: "eiwit T₂", dash: true }
+  ]}
+  caption="Het ei in het ijsbad, berekend uit $T_1 = 50e^{-t} - 10e^{-6t}$ en $T_2 = 25e^{-t} + 20e^{-6t}$: het eiwit koelt eerst snel af en zakt al gauw onder de dooier (voordat de krommen elkaar snijden, wordt de dooier minder dan 0,2 °C warmer, te weinig om te zien), en beide naderen 0." />
+
+## Autonome stelsels en snelheidsvelden
+
+Net als op de eerste dag van de cursus is de meetkundige betekenis even belangrijk als de algoritmen, omdat stelsels meestal met de computer worden opgelost (transcript, pagina 14). Voor een plaatje mag er rechts geen $t$ staan (pagina 14):
+
+<Formula label="Autonoom stelsel" tex="x' = f(x, y), \qquad y' = g(x, y)" cite="reading1" at="pp. 14–15" />
+
+Het mag door en door niet-lineair zijn, maar het is **autonoom** (autonomous; pagina's 14–15). Een oplossing is een paar functies $x(t)$, $y(t)$: een **geparametriseerde kromme** (parametrized curve), die in een bepaalde richting wordt doorlopen, en door elk punt gaat er één (pagina's 15–16). $(x', y')$ is haar snelheidsvector (velocity vector), die raakt aan de kromme; het plaatje van de krommen laat de bewegingsrichting zien, maar niet de grootte van de snelheid (pagina 16). Het stelsel kent dus aan elk punt van het vlak een snelheidsvector toe: het is een **snelheidsveld** (velocity field), en een oplossing is een geparametriseerde kromme die overal de juiste snelheid heeft (pagina's 16–17). Het verband met de [richtingsvelden](/courses/18-03/direction-fields) (direction fields) van het eerste college komt later (pagina 17).
+
+<WorkedExample title="Een gekoppeld stelsel">
+<Problem>
+Los $x' = -3x + y$, $y' = x - 3y$ met $x(0) = 2$, $y(0) = 0$ op door eliminatie.
+</Problem>
+<Step title="Elimineer $y$">
+Uit de eerste vergelijking volgt $y = x' + 3x$, dus $y' = x'' + 3x'$. Invullen in de tweede geeft $x'' + 3x' = x - 3(x' + 3x)$, dat wil zeggen $x'' + 6x' + 8x = 0$.
+</Step>
+<Step title="Los op naar $x$, dan $y$">
+$r^2 + 6r + 8 = (r + 2)(r + 4)$, dus $x = c_1e^{-2t} + c_2e^{-4t}$ en $y = x' + 3x = c_1e^{-2t} - c_2e^{-4t}$, met dezelfde twee constanten.
+</Step>
+<Step title="Beginwaarden">
+$c_1 + c_2 = 2$ en $c_1 - c_2 = 0$, dus $c_1 = c_2 = 1$: $x = e^{-2t} + e^{-4t}$, $y = e^{-2t} - e^{-4t}$. Beide naderen 0, zoals het hoort bij een stabiel stelsel met positieve coëfficiënten $6$ en $8$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een stelsel van eerste orde: $x' = f(x, y, t)$, $y' = g(x, y, t)$; lineair, met constante coëfficiënten en homogeen zoals bij losse vergelijkingen. Het heeft evenveel beginwaarden nodig als zijn totale orde.
+- Stelsels ontstaan als er van iets twee zijn: twee vaten, twee lussen, een dooier en een eiwit.
+- Elimineer één variabele om een vergelijking van de tweede orde te krijgen; bepaal de andere variabele uit de eerste, met dezelfde constanten.
+- Een autonoom stelsel is een snelheidsveld; zijn oplossingen zijn geparametriseerde krommen die het volgen.

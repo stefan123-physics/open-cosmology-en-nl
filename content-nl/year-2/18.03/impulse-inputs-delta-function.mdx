@@ -1,0 +1,107 @@
+---
+translatedFrom: "52757d86b446"
+status: reviewed
+title: "Stootvormige invoer, de deltafunctie en de gewichtsfunctie"
+summary: "De stoot van een kracht over een tijdsinterval is haar integraal; een constante kracht 1/h die werkt van 0 tot h is een eenheidsstoot, het blok (1/h)(u(t) − u(t − h)), met Laplace-getransformeerde (1 − e^(−hs))/(hs). Voor h → 0 nadert die Laplace-getransformeerde 1, en de limiet van de blokken, oneindig hoog en oneindig smal, is de deltafunctie δ(t) van Dirac: niet echt een functie, maar per afspraak met Laplace-getransformeerde 1 en totale integraal 1. Ze is het neutrale element van de convolutie, f ∗ δ = f, en gedraagt zich als de afgeleide van de eenheidsstapfunctie. Een veer die wordt losgelaten vanuit 1 en bij t = π/2 een stoot A krijgt, y″ + y = Aδ(t − π/2), beweegt als cos t en daarna als (1 − A) cos t, dus bij A = 1 staat ze meteen stil. Voor y″ + ay′ + by = f(t), vanuit rust, is Y = F(s)W(s) met de overdrachtsfunctie W(s) = 1/(s² + as + b), dus y = f ∗ w, waarbij de gewichtsfunctie w(t) de respons is op een eenheidsstoot op tijdstip 0."
+quiz:
+  - question: "Wat is de Laplace-getransformeerde van $\\delta(t - a)$ ($a > 0$)?"
+    choices: ["$e^{-as}$", "$1$", "$\\frac{e^{-as}}{s}$", "$\\frac{1}{s}$"]
+    explanation: "$\\mathcal{L}(\\delta) = 1$, en verschuiven over $a$ vermenigvuldigt met $e^{-as}$."
+  - question: "Wat is $f * \\delta$ (voor $f$ nul als $t < 0$)?"
+    choices: ["$f$", "$0$", "$1$", "$f'$"]
+    explanation: "De Laplace-getransformeerde ervan is $F(s)\\cdot 1 = F(s)$: $\\delta$ is het neutrale element van de convolutie."
+  - question: "Voor $y'' + ay' + by = f(t)$ met $y(0) = y'(0) = 0$ is de gewichtsfunctie $w(t)$…"
+    choices: ["de respons op een eenheidsstoot $\\delta(t)$, de inverse Laplace-getransformeerde van $\\frac{1}{s^2 + as + b}$", "de invoer $f$", "de stationaire oplossing", "$e^{-at}$"]
+    explanation: "Met invoer $\\delta$ is $Y = \\frac{1}{s^2 + as + b} = W(s)$, dus $y = w(t)$; voor elke invoer is $y = f * w$."
+flashcards:
+  - front: "Deltafunctie van Dirac"
+    back: "De limiet van de blokken $\\frac{1}{h}(u(t) - u(t - h))$ voor $h \\to 0$: $\\mathcal{L}(\\delta) = 1$, $\\int_{-\\infty}^{\\infty}\\delta(t)\\,dt = 1$, $f * \\delta = f$."
+  - front: "Overdrachtsfunctie en gewichtsfunctie"
+    back: "Voor $y'' + ay' + by = f$ vanuit rust: $W(s) = \\frac{1}{s^2 + as + b}$ (hangt alleen van het systeem af), $w(t) = \\mathcal{L}^{-1}(W)$, en $y = f * w$."
+  - front: "Een veer op het juiste moment een tik geven"
+    back: "$y'' + y = A\\,\\delta(t - \\frac{\\pi}{2})$, $y(0) = 1$, $y'(0) = 0$: $y = \\cos t$, daarna $(1 - A)\\cos t$. Bij $A = 1$ staat ze stil."
+leadsTo:
+  - "Stelsels van eersteordevergelijkingen, het onderwerp van de rest van de cursus."
+---
+
+Het laatste college over de Laplacetransformatie (Laplace transform) behandelt nog één soort invoer (input) die andere vakken bekend veronderstellen: de stoot (impulse; transcript, pagina 1). Het bouwt voort op [stapfuncties en de verschuivingsformule voor de t-as](/courses/18-03/laplace-discontinuous-inputs) (step functions, t-axis translation formula).
+
+## Eenheidsstoten
+
+Voor een kracht $f(t)$ die langs een lijn werkt, definiëren natuurkundigen de stoot over $[a, b]$ als $\int_a^bf(t)\,dt$; voor een constante kracht $F$ is die gewoon $F(b - a)$ (transcript, pagina 1). Duw met een constante kracht van tijdstip 0 tot tijdstip $h$ tegen het ongedempte (undamped) massa-veersysteem (spring–mass system), bijvoorbeeld met een elektromagneet (pagina's 1–2). Voor een **eenheidsstoot** (unit impulse) moet de oppervlakte 1 zijn, dus de kracht is $\frac1h$: hoe smaller het blok, hoe hoger (pagina 2). Uitgedrukt in de eenheidsstapfunctie (unit step function; pagina's 2–4):
+
+<Formula label="Eenheidsstoot over $[0, h]$" tex="\frac{1}{h}\,u_{0h}(t) = \frac{1}{h}\big(u(t) - u(t - h)\big), \qquad \mathcal{L}\left(\frac{1}{h}\,u_{0h}(t)\right) = \frac{1 - e^{-hs}}{hs}" cite="reading1" at="pp. 3–4" />
+
+met $\mathcal{L}(u) = \frac1s$ en de verschuivingsformule voor de t-as (pagina's 3–4).
+
+## De deltafunctie
+
+Laat nu $h \to 0$ gaan (transcript, pagina 4). Met $v = hs$ en de regel van l'Hôpital (L'Hôpital's rule) is $\lim_{v \to 0}\frac{1 - e^{-v}}{v} = \lim_{v \to 0}e^{-v} = 1$ (pagina's 4–5). Intussen worden de blokken overal nul behalve in 0, waar ze oneindig hoog zijn (pagina 5). Die limiet is geen functie; wiskundigen noemen haar een gegeneraliseerde functie (generalized function). De natuurkundige Dirac maakte haar algemeen in gebruik (Mattuck grapt dat zulke mensen dingen naar hun eigen initiaal noemen; volgens de gangbare uitleg verwijst de δ naar de Kroneckerdelta): de **deltafunctie** (delta function) $\delta(t)$ (pagina's 5–6). Vanaf hier staat alles tussen figuurlijke aanhalingstekens: per afspraak heeft ze de eigenschappen die de limiet suggereert (pagina 6):
+
+<Formula label="Deltafunctie" tex="\mathcal{L}(\delta(t)) = 1, \qquad \int_{-\infty}^{\infty}\delta(t)\,dt = 1" cite="reading1" at="p. 6" />
+
+waarbij de tweede zegt dat ze een eenheidsstoot is (pagina 6).
+
+**Neutraal element (identity element) van de convolutie (convolution)** (pagina 7). Als je aanneemt dat ze de rekenregels van de transformatie volgt, is $\mathcal{L}(f * \delta) = F(s)\cdot 1 = F(s)$, dus met $f$ nul gemaakt voor $t < 0$ geldt
+
+<Formula label="Convolutie met $\delta$" tex="f(t) * \delta(t) = f(t)" cite="reading1" at="p. 7" />
+
+De convolutie is commutatief en lineair, net als vermenigvuldigen, en $\delta$ is haar neutrale element (pagina 7). Nog één eigenschap, met een even losse redenering: de eenheidsstapfunctie heeft afgeleide 0 behalve in 0, waar ze recht omhoog gaat, dus $u'(t) = \delta(t)$; bij het oplossen van vergelijkingen gedraagt ze zich alsof dat waar is (pagina 8).
+
+## De veer een tik geven
+
+De ongedempte veer begint in rust op positie 1 en krijgt op tijdstip $\frac{\pi}{2}$ een tik met stoot $A$, precies wanneer ze door de evenwichtsstand (equilibrium) gaat (transcript, pagina's 8–9):
+
+<Formula label="Een veer met een tik" tex="y'' + y = A\,\delta\!\left(t - \frac{\pi}{2}\right), \qquad y(0) = 1, \quad y'(0) = 0" cite="reading1" at="p. 9" />
+
+Transformeren, met de verschuivingsformule aan de rechterkant (pagina's 9–10), geeft $s^2Y - s + Y = Ae^{-\pi s/2}$, dus $Y = \frac{s}{s^2 + 1} + \frac{Ae^{-\pi s/2}}{s^2 + 1}$. Terugtransformeren geeft (pagina 10):
+
+<Formula label="Oplossing" tex="y = \cos t + u\!\left(t - \frac{\pi}{2}\right)A\sin\!\left(t - \frac{\pi}{2}\right)" cite="reading1" at="p. 10" />
+
+Gesplitst naar gevallen, omdat $\sin(t - \frac{\pi}{2}) = -\cos t$ (pagina 11):
+
+<Formula label="Oplossing, gesplitst naar gevallen" tex="y = \begin{cases} \cos t, & 0 \le t < \pi/2 \\ (1 - A)\cos t, & t \ge \pi/2 \end{cases}" cite="reading1" at="p. 11" />
+
+De twee stukken komen overeen in $\frac{\pi}{2}$, waar ze allebei 0 zijn: de oplossing is daar continu, maar voor $A \ne 0$ niet differentieerbaar (pagina 11). Als $A > 1$, keert de massa om; als $0 < A < 1$, gaat ze door, met een kleinere amplitude; en als $A = 1$, staat ze meteen stil (pagina's 11–12). Het college liet dit zien met een slinger en een student die er een mep tegen gaf; een collega die er jaren op heeft geoefend, kan hem met een klein hamertje in één keer stilzetten (pagina's 12–14).
+
+<Plot variable="t" domain={[0, 7]} range={[-1.2, 1.2]} xLabel="t" yLabel="y"
+  curves={[
+    { expr: "t < pi/2 ? cos(t) : 0.5*cos(t)", label: "A = 0,5" },
+    { expr: "t < pi/2 ? cos(t) : 0", label: "A = 1", dash: true },
+    { expr: "t < pi/2 ? cos(t) : -cos(t)", label: "A = 2" }
+  ]}
+  caption="De veer die bij $t = \pi/2$ een tik met stoot $A$ krijgt, berekend uit $y = \cos t$, daarna $(1 - A)\cos t$: een kleinere trilling voor $A = 0.5$, meteen stilstand voor $A = 1$ en omkeren voor $A = 2$." />
+
+## Overdrachtsfunctie en gewichtsfunctie
+
+Wat vaktaal uit de techniek, die iedereen gebruikt die met de transformatie werkt (transcript, pagina 14). Voor een systeem $y'' + ay' + by = f(t)$ dat vanuit rust begint, $y(0) = y'(0) = 0$ (pagina's 14–15), geeft de transformatie $s^2Y + asY + bY = F(s)$, dus
+
+<Formula label="Overdrachtsfunctie" tex="Y = F(s)\,W(s), \qquad W(s) = \frac{1}{s^2 + as + b}" cite="reading1" at="p. 15" />
+
+$W(s)$ hangt alleen af van het systeem (de dempingsconstante en de veerconstante), niet van de invoer: de **overdrachtsfunctie** (transfer function; pagina 15). Haar inverse Laplace-getransformeerde $w(t)$ is de **gewichtsfunctie** (weight function), en volgens de convolutieformule (pagina's 15–16) is
+
+<Formula label="Oplossing als convolutie" tex="y(t) = f(t) * w(t) = \int_0^{t}f(u)\,w(t - u)\,du" cite="reading1" at="pp. 15–16" />
+
+De oplossing voor elke invoer is een bepaalde integraal (pagina 16). Wat is $w$? Geef het systeem een tik, $f = \delta(t)$: dan is $Y = W(s)$, dus **de gewichtsfunctie is de respons van het systeem in rust op een eenheidsstoot op tijdstip 0** (pagina's 16–17). (De rustvoorwaarden gelden vlak voor de tik: direct erna is de snelheid 1, niet 0. Vanwege die technische moeilijkheid gaf het college de veer een tik bij $\frac{\pi}{2}$ en niet bij 0, pagina 8.) De aantekeningen verklaren de oplossing als een superpositie van veel van zulke tikken (pagina 17).
+
+<WorkedExample title="Gewichtsfuncties en een tik">
+<Problem>
+(a) Bepaal de gewichtsfunctie van $y'' + 4y = f(t)$. (b) Bepaal voor $y'' + 3y' + 2y = f(t)$ vanuit rust $w(t)$, en gebruik die om de respons op $f = 1$ te bepalen. (c) De veer uit het college begint nu bij $y(0) = 2$. Welke stoot bij $t = \frac{\pi}{2}$ zet haar stil?
+</Problem>
+<Step title="(a) Een ongedempte veer">
+$W(s) = \frac{1}{s^2 + 4}$, dus $w(t) = \frac{1}{2}\sin 2t$: een tik brengt de veer aan het trillen.
+</Step>
+<Step title="(b) Een gedempt systeem">
+$W(s) = \frac{1}{(s + 1)(s + 2)} = \frac{1}{s + 1} - \frac{1}{s + 2}$, dus $w = e^{-t} - e^{-2t}$. Dan is $y = 1 * w = \int_0^t(e^{-u} - e^{-2u})\,du = \frac{1}{2} - e^{-t} + \frac{1}{2}e^{-2t}$, wat naar de stationaire toestand (steady state) $\frac{1}{2}$ gaat.
+</Step>
+<Step title="(c) De veer stilzetten">
+Nu is $y = 2\cos t$ tot $\frac{\pi}{2}$, waar de snelheid $-2$ is, en daarna $(2 - A)\cos t$. Dus $A = 2$ zet haar stil: de stoot moet de impuls (momentum) opheffen, hier met eenheidsmassa.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een eenheidsstoot is een kracht met totale integraal 1; het blok $\frac{1}{h}(u(t) - u(t - h))$ heeft Laplace-getransformeerde $\frac{1 - e^{-hs}}{hs} \to 1$.
+- De deltafunctie: $\mathcal{L}(\delta) = 1$, $\int\delta = 1$, $f * \delta = f$, en formeel $u' = \delta$.
+- Een tik $A\delta(t - a)$ komt in de Laplace-getransformeerde terecht als $Ae^{-as}$; de veer staat stil als de stoot haar impuls opheft.
+- Overdrachtsfunctie $W(s) = \frac{1}{s^2 + as + b}$; gewichtsfunctie $w$ = respons op een eenheidsstoot; $y = f * w$.
