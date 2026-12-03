@@ -3070,3 +3070,62 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | particle in a box | het deeltje in een doos | | quantum-and-gravitational-waves |
 | four-digit numbers | closed: "2500", "3000 km" | five and more digits with a space ("40 000"); for the owner to confirm | diffraction-resolution, quantum-and-gravitational-waves |
 | house rules (bracket placement) | titles, headings and frontmatter get no term bracket; never a term bracket inside a bracketed aside or directly before a citation bracket (move the citation) | Formula labels, bold run-in leads and choices may carry the first-use bracket | all |
+
+## Additions (Account A, 2026-12-03, 8.033 Lectures 1 to 9 and Sets 1 to 3)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| boost | *boost* (italic in body prose) | explained at first use: "de overgang naar een stelsel dat met constante snelheid beweegt"; no italics in summary, titles, labels ("Galilei-boost") | symmetry-galilean-invariance |
+| Galilean symmetry / Galilean-invariant | de Galileisymmetrie / Galilei-invariant | the noun closed, the adjective with a hyphen | symmetry-galilean-invariance |
+| Galilean relativity | de relativiteit volgens Galilei | | 8-033-problem-set-1 |
+| Lorentz-invariant / a Lorentz invariant | lorentzinvariant / de Lorentzinvariant | adjective lower case, noun with a capital | lorentz-transformation |
+| 4-vector | 4-vector | keeps its digit where the English has the digit; "viervector" only where the English spells it out | four-vectors-doppler-aberration |
+| squared length | het kwadraat van de lengte | not "gekwadrateerde lengte" | four-vectors-doppler-aberration |
+| proper time interval | het eigentijdinterval | | time-dilation-length-contraction |
+| rest length | de rustlengte | | time-dilation-length-contraction |
+| cross term | de kruisterm | | lorentz-transformation |
+| the ether / ether wind / ether hypothesis | de ether / de etherwind / de etherhypothese | | speed-of-light-michelson-morley |
+| stellar aberration | de aberratie van sterlicht | | speed-of-light-michelson-morley |
+| angle of aberration | de aberratiehoek | | 8-033-problem-set-2 |
+| null result | het nulresultaat | | 8-033-problem-set-2 |
+| the 1600s | de 17e eeuw | | relativity-course-overview |
+| wobble | de schommelbeweging | | 8-033-problem-set-1 |
+| optional (problem) | facultatief | | 8-033-problem-set-1 |
+| twin paradox / travelling twin | de tweelingparadox / de reizende tweelingzus | "tweelingzus" only where the English says "she" | doppler-aberration-twin-paradox |
+| bubble chamber / particle track | het bellenvat / het deeltjesspoor | | doppler-aberration-twin-paradox |
+| apparent (superluminal) speed | de schijnbare snelheid | | doppler-aberration-twin-paradox |
+| spacelike-separated | ruimteachtig gescheiden | | doppler-aberration-twin-paradox |
+| calculus of variations | de variatierekening | | doppler-aberration-twin-paradox |
+| extremal aging | de extremale veroudering | | doppler-aberration-twin-paradox |
+| geometric mean | het meetkundig gemiddelde | | doppler-aberration-twin-paradox |
+| (satellite) constellation / position error | de constellatie / de positiefout | | doppler-aberration-twin-paradox |
+| Euler–Lagrange equation | de vergelijking van Euler en Lagrange | decision 2; as on the other Dutch pages | geodesics-calculus-of-variations |
+| machinery (mathematical) | het gereedschap | alternative to "het wiskundig apparaat" | geodesics-calculus-of-variations |
+| hanging chain | de hangende ketting | the curve is "de kettinglijn" | geodesics-calculus-of-variations |
+| free particle / freely falling particle | het vrije deeltje / het vrij vallende deeltje | | geodesics-calculus-of-variations |
+| boundary term | de randterm | | geodesics-calculus-of-variations |
+| bead / slide | de kraal / de glijbaan | | geodesics-calculus-of-variations |
+| first integral / stationary path | de eerste integraal / het stationaire pad | | brachistochrone-catenary |
+| airspeed / ground speed / crosswind | de snelheid ten opzichte van de lucht / de grondsnelheid / de zijwind | | 8-033-problem-set-2 |
+| light sphere | de lichtbol | | 8-033-problem-set-2 |
+| support (of a hanging chain or pendulum) | het ophangpunt | "steunpunt" only for base point | brachistochrone-catenary |
+| uniform (mass distribution: rod, chain) | homogeen | "homogene ketting", "homogene staaf" | brachistochrone-catenary |
+| leg (of a trip) / round trip / travel time | het traject / de tocht heen en terug / de reistijd | | 8-033-problem-set-2 |
+| fractional difference | het relatieve verschil | | 8-033-problem-set-2 |
+| runs slow by γ (a clock) | loopt een factor γ langzamer | never "loopt … achter" (that is an offset, not a rate) | 8-033-problem-set-2 |
+| de staaf, de vorm, de krimp, de regel | hij/zijn | | 8-033-problem-set-2 |
+| proper lifetime | de eigenlevensduur | | 8-033-problem-set-3 |
+| pole vaulter / pole / barn | de polsstokhoogspringer (daarna "de springer") / de polsstok / de schuur | | 8-033-problem-set-3 |
+| oblate / prolate ellipsoid | de afgeplatte / langgerekte ellipsoïde | | 8-033-problem-set-3 |
+| circular cone / opening angle | de ronde kegel / de openingshoek | | 8-033-problem-set-3 |
+| momentary rest frame | het momentane ruststelsel | | 8-033-problem-set-3 |
+| evacuated tube | de vacuüm gepompte buis | not "vacuümbuis" (an electronic valve) | 8-033-problem-set-3 |
+| Penrose–Terrell effect | het effect van Penrose en Terrell | decision 2 | 8-033-problem-set-3 |
+| wave 4-vector (bracket) | golf-4-vector (wave four-vector) | the English bracket spells "four" so parity.py counts no extra digit | 8-033-problem-set-3 |
+| core (of the Sun) / nuclei | de kern (core) / de kernen (nuclei) | bracket both where they meet on one page | momentum-energy-sun |
+| momentum 4-vector / 4-momentum | de impuls-4-vector / de 4-impuls | English bracket "(momentum four-vector)" | momentum-energy-sun |
+| energy–momentum relation | de energie-impulsrelatie | | momentum-energy-sun |
+| mass-energy equivalence | de equivalentie van massa en energie | | momentum-energy-sun |
+| unification | de eenwording | | momentum-energy-sun |
+| inverse beta decay | het invers bètaverval (invers β-verval) | | momentum-energy-sun |
+| sunquake | de zonnebeving | | momentum-energy-sun |

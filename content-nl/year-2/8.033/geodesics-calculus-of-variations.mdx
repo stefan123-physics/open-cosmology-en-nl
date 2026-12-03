@@ -1,0 +1,98 @@
+---
+translatedFrom: "18f2cc6fdf3c"
+status: reviewed
+title: Geodeten en de variatierekening
+summary: "Een metriek maakt van coördinaatstappen lengten, en een geodeet is de kromme die de lengte stationair maakt. De vergelijking van Euler en Lagrange vindt zulke krommen: in de vlakke ruimte zijn het rechte lijnen, en in de Minkowskiruimtetijd is de wereldlijn van een vrij deeltje recht en heeft ze de extremale eigentijd."
+quiz:
+  - question: "Op welke integrand werkt de vergelijking van Euler en Lagrange in de 2D euclidische ruimte om de kortste kromme $y(x)$ te vinden?"
+    choices: ["$1 + y'$", "$\\sqrt{1 + y'^2}$", "$y'^2$", "$\\sqrt{x^2 + y^2}$"]
+    explanation: "$d\\sigma = \\sqrt{dx^2 + dy^2} = \\sqrt{1 + y'^2}\\,dx$. Ze hangt niet van $y$ af, dus $\\partial L/\\partial y' $ is constant, $y'$ is constant, en de kromme is een rechte lijn."
+  - question: "Een klok beweegt met $u = 0.8$ (met $c = 1$) gedurende 10 jaar coördinatentijd. Hoeveel eigentijd registreert hij?"
+    choices: ["8 jaar", "10 jaar", "16,7 jaar", "6 jaar"]
+    explanation: "$\\Delta\\tau = \\int\\sqrt{1 - u^2}\\,dt = 0.6 \\times 10 = 6$ jaar."
+  - question: "Welke wereldlijn tussen twee gebeurtenissen heeft de meeste eigentijd?"
+    choices: ["De rechte wereldlijn van een vrije (onversnelde) klok", "Die met de grootste snelheid", "Elke; de eigentijd is op alle wereldlijnen gelijk", "Die het vaakst omkeert"]
+    explanation: "De vergelijking van Euler en Lagrange maakt de rechte wereldlijn extremaal, en in het ruststelsel van de rechte wereldlijn beweegt elke omweg en verlaagt hij dus $\\sqrt{1 - u^2}$: de rechte lijn is een maximum, zoals bij de tweelingparadox."
+flashcards:
+  - front: "Metriek"
+    back: "Een symmetrische $n \\times n$-matrix $\\mathrm{g}$ met $d\\sigma^2 = d\\vec r^{\\,t}\\,\\mathrm{g}\\,d\\vec r$: ze maakt van coördinaatstappen lengten, en verandert bij een coördinatentransformatie zo dat $d\\sigma$ gelijk blijft."
+  - front: "Vergelijking van Euler en Lagrange"
+    back: "$\\frac{d}{dx}\\frac{\\partial L}{\\partial y'} = \\frac{\\partial L}{\\partial y}$: de voorwaarde waaronder $\\int L(x, y, y')\\,dx$ stationair is."
+  - front: "Geodeet in de Minkowskiruimtetijd"
+    back: "Een rechte wereldlijn: ze maakt $\\Delta\\tau = \\int dt/\\gamma$ extremaal (een maximum)."
+leadsTo:
+  - "De vergelijking van Euler en Lagrange toegepast op de brachistochroon en de hangende ketting."
+  - "Geodeten in de gekromde ruimtetijd van een uitdijend heelal."
+---
+
+College 8 neemt een nieuw stuk gereedschap ter hand, de variatierekening (calculus of variations), met als centraal resultaat de vergelijking van Euler en Lagrange (Euler–Lagrange equation), genoemd naar Leonhard Euler (wiens portret de dia's opent, dia 1) en Joseph Louis Lagrange. Het plan voor het college (dia 3): de vergelijking, haar afleiding, en haar gebruik voor metrieken (metrics) en geodeten (geodesics) in de euclidische ruimte (Euclidean space) en in de Minkowskiruimtetijd (Minkowski spacetime), voor de gravitationele roodverschuiving (gravitational redshift), voor de brachistochroon (brachistochrone) en voor de hangende ketting (hanging chain). (Het materiaal van MIT voor dit college is een reeks dia's; de vergelijking van Euler en Lagrange en haar afleiding staan op dia 3 genoemd, maar zijn op de dia's niet uitgeschreven, dus deze pagina geeft ze in eigen woorden. De brachistochroon en de hangende ketting staan op de [volgende pagina](/courses/8-033/brachistochrone-catenary); de gravitationele roodverschuiving komt later in de cursus terug bij de algemene relativiteitstheorie.)
+
+## De vraag: welk pad is het beste?
+
+Tot nu toe ging de cursus volgens dia 2 over het omrekenen tussen inertiaalstelsels (inertial frames). De nieuwe vraag is van een andere soort: welke van alle krommen tussen twee punten maakt een grootheid, een lengte of een tijd, zo klein (of groot) mogelijk? Het klassieke voorbeeld is de brachistochroon: de vorm van een glijbaan waarlangs een kraal in de kortst mogelijke tijd van het ene punt naar het andere valt. Dia's 4–6 tonen het experiment (de foto is op OCW weggelaten om redenen van auteursrecht) en een figuur die drie vormen vergelijkt.
+
+Zo'n grootheid heeft de vorm van een integraal langs de kromme $y(x)$:
+
+<Formula label="Een functionaal (functional)" tex="I[y] = \int_{x_1}^{x_2} L\left(x, y, y'\right)\,dx" cite="mit" at="slide 3 (listed; written out by the page)" />
+
+(deze notatie is van deze pagina zelf). $I$ is een getal dat van de hele kromme afhangt, een *functionaal*, en $L$ is een functie van de plaats op de kromme en haar helling (slope).
+
+## De vergelijking van Euler en Lagrange
+
+Stel dat $y(x)$ de grootheid $I$ stationair (stationary) maakt, en verander haar een beetje in $y + \epsilon\,h(x)$, met $h = 0$ aan beide uiteinden, zodat de eindpunten vast blijven. Tot op de eerste orde in $\epsilon$ is
+
+<Formula label="Verandering in eerste orde" tex="\delta I = \epsilon\int_{x_1}^{x_2}\left(\frac{\partial L}{\partial y}\,h + \frac{\partial L}{\partial y'}\,h'\right)dx = \epsilon\int_{x_1}^{x_2}\left(\frac{\partial L}{\partial y} - \frac{d}{dx}\frac{\partial L}{\partial y'}\right)h\,dx" cite="mit" at="slide 3 (listed; written out by the page)" />
+
+waarbij de tweede vorm volgt uit partiële integratie (integration by parts) van de term met $h'$ (de randterm valt weg omdat $h$ daar nul is). Wil $y$ stationair zijn, dan moet $\delta I$ voor elke $h$ nul zijn, en dat kan alleen als de uitdrukking tussen haakjes overal nul is:
+
+<Formula label="Vergelijking van Euler en Lagrange" tex="\frac{d}{dx}\frac{\partial L}{\partial y'} = \frac{\partial L}{\partial y}" cite="mit" at="slide 3 (listed; written out by the page)" />
+
+(De afleiding is van deze pagina zelf; de dia's noemen haar alleen als "haar afleiden", dia 3.) Twee bijzondere gevallen besparen werk. Hangt $L$ niet van $y$ af, dan is $\partial L/\partial y'$ constant langs de kromme. Hangt $L$ niet van $x$ af, dan is $L - y'\,\partial L/\partial y'$ constant (deze tweede vorm wordt op de volgende pagina gebruikt).
+
+## Metrieken en geodeten
+
+In een $n$-dimensionale ruimte is de *metriek* een symmetrische $n \times n$-matrix $\mathrm{g}$, meestal afhankelijk van de plaats, die zegt hoe afstanden worden gemeten (dia 7). De lengte van een kromme is $\int d\sigma$, met
+
+<Formula label="Lijnelement (line element)" tex="d\sigma^2 = d\vec r^{\,t}\,\mathrm{g}\,d\vec r" cite="mit" at="slide 7" />
+
+waarbij $\vec r$ de coördinaten bevat die je toevallig gebruikt. Verander je de coördinaten, dan verandert de metriek mee, zo dat $d\sigma$ gelijk blijft: volgens dia 7 is $d\sigma$ invariant onder alle coördinatentransformaties (coordinate transformations). Een kromme die de lengte stationair maakt, is een *geodeet*.
+
+**Voorbeeld: het euclidische vlak (Euclidean plane)**, volgens dia 7 in cartesische coördinaten (Cartesian coordinates). Hier is $\mathrm{g}$ de $2 \times 2$-eenheidsmatrix (unit matrix), dus
+
+<Formula label="Lengte in het vlak" tex="d\sigma^2 = dx^2 + dy^2, \qquad \int d\sigma = \int\sqrt{dx^2 + dy^2} = \int\sqrt{1 + y'(x)^2}\,dx" cite="mit" at="slide 7" />
+
+De vergelijking van Euler en Lagrange toepassen geeft het kortste pad tussen twee punten: een rechte lijn (dia 7). Stap voor stap (van deze pagina zelf): $L = \sqrt{1 + y'^2}$ bevat geen $y$, dus $\partial L/\partial y' = y'/\sqrt{1 + y'^2}$ is constant; dan is $y'$ constant, en is $y$ lineair in $x$.
+
+## Geodeten in de Minkowskiruimtetijd
+
+Hetzelfde gereedschap werkt in de 4D Minkowskiruimtetijd, met cartesische coördinaten en voor het gemak $c = 1$ (dia 8). De metriek is $\mathrm{g} = \eta$, de diagonaalmatrix (diagonal matrix) met elementen $1, 1, 1, -1$ voor $x, y, z, t$, en de eigentijd (proper time) langs een wereldlijn (world line) is
+
+<Formula label="Eigentijd" tex="d\tau^2 = -d\sigma^2 = dt^2 - dx^2 - dy^2 - dz^2" cite="mit" at="slide 8" />
+
+(Op de dia luidt de middelste stap $-d\sigma^2 = d\vec x^{\,t}\mathrm{g}\,d\vec x$; met deze $\mathrm{g}$ is het product $d\vec x^{\,t}\mathrm{g}\,d\vec x$ gelijk aan $d\sigma^2$ zelf, dus daar ontbreekt een minteken, en de laatste regel heeft een tikfout, "$xy^2$" voor $dy^2$. Het resultaat hierboven is wat de dia bedoelt.) Langs een wereldlijn met snelheid $u$:
+
+<Formula label="Eigentijd langs een wereldlijn" tex="\Delta\tau = \int d\tau = \int\sqrt{1 - \dot x^2 - \dot y^2 - \dot z^2}\,dt = \int\sqrt{1 - u^2}\,dt = \int\frac{dt}{\gamma}" cite="mit" at="slide 8" />
+
+De vergelijking van Euler en Lagrange toepassen laat zien dat het extremale interval tussen twee gebeurtenissen een rechte lijn door de ruimtetijd is (dia 8), met dezelfde stappen als in het vlak: de integrand hangt alleen van de snelheid af, dus de snelheid is constant. Het extremum is een *maximum*: in het stelsel waarin de rechte wereldlijn in rust is, heeft elke omweg ergens een snelheid, en daar is $\sqrt{1 - u^2}$ kleiner dan 1, terwijl de eigentijd in elk stelsel dezelfde is (deze opmerking is van deze pagina zelf). Het vrije deeltje (free particle), dat met constante snelheid in een rechte lijn beweegt, is het deeltje dat tussen twee gebeurtenissen het meest veroudert: de [tweelingparadox](/courses/8-033/doppler-aberration-twin-paradox) (twin paradox) gezien als een meetkundig probleem.
+
+<Callout kind="cosmology" title="De vrije val als geodeet">
+In de algemene relativiteitstheorie (general relativity) is de zwaartekracht geen kracht meer: een vrij vallend deeltje (freely falling particle) volgt een geodeet van de metriek van een gekromde ruimtetijd, gevonden met precies dit gereedschap van Euler en Lagrange. In de kosmologie is de metriek die van een uitdijend heelal, en haar [geodetische vergelijking](/courses/8-286/geodesic-equation) (geodesic equation) beschrijft hoe vrij bewegende deeltjes erdoorheen reizen; met de [Christoffelsymbolen](/courses/8-286/christoffel-symbols) laat ze zien dat hun impuls afneemt terwijl het heelal uitdijt.
+</Callout>
+
+<WorkedExample title="Langere paden, minder tijd">
+<Problem>
+(a) Vergelijk de lengte van de kromme $y = x^2$ van $(0, 0)$ tot $(1, 1)$ met die van de rechte lijn. (b) Met $c = 1$ gaat een klok gedurende 5 jaar coördinatentijd (coordinate time) met $u = 0.6$ op weg en komt met dezelfde snelheid terug, terwijl een andere klok in rust blijft. Hoeveel eigentijd registreert elk van beide?
+</Problem>
+<Step title="(a) Twee lengten">
+De parabool heeft $y' = 2x$, dus haar lengte is $\int_0^1\sqrt{1 + 4x^2}\,dx \approx 1.479$. De rechte lijn heeft lengte $\sqrt 2 \approx 1.414$: korter, zoals de vergelijking van Euler en Lagrange belooft.
+</Step>
+<Step title="(b) Twee eigentijden">
+De klok in rust registreert 10 jaar. De bewegende registreert $\int\sqrt{1 - u^2}\,dt = 0.8 \times 10 = 8$ jaar. In de ruimtetijd is de rechte wereldlijn de langste: het extremum is een maximum.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een metriek $\mathrm{g}$ maakt van coördinaatstappen lengten, $d\sigma^2 = d\vec r^{\,t}\mathrm{g}\,d\vec r$; een geodeet maakt de lengte stationair.
+- De vergelijking van Euler en Lagrange, $\frac{d}{dx}\partial L/\partial y' = \partial L/\partial y$, vindt de kromme die $\int L\,dx$ stationair maakt.
+- In het euclidische vlak zijn geodeten rechte lijnen; in de Minkowskiruimtetijd heeft de rechte wereldlijn de extremale (grootste) eigentijd, $\Delta\tau = \int dt/\gamma$.
