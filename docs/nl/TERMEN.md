@@ -3015,3 +3015,58 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | hypotenuse | de schuine zijde | High School pilot | hs-1 |
 | lecture notes | collegeaantekeningen | High School pilot | hs-1 |
 | Galileo | Galilei. In formulas, stand-alone English words in \text{} are translated (STIJL §3) | High School pilot | hs-1 |
+
+## Additions (Account A, 2026-12-03, 8.03 Lessons 13 to 23 and Sets 5 to 10)
+
+Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that date). For the owner to look over.
+
+| English | Nederlands | Note | Page |
+|---|---|---|---|
+| progressing wave | de voortlopende golf | | dispersion-phase-group-velocity |
+| wave group | de golfgroep | | dispersion-phase-group-velocity, Set 7 |
+| Fourier sum | de som van Fourier | decision 1 | dispersion-phase-group-velocity |
+| wave apparatus | de golfmachine | | travelling-waves-reflection, dispersion-phase-group-velocity |
+| a pulse spreads (dispersion) | de puls loopt uit | never "waaiert uit"; de puls: hij/zijn | dispersion-phase-group-velocity, Set 7 |
+| nearby (k, ω) | bijna gelijke | never "naburige" | dispersion-phase-group-velocity |
+| goes as | is evenredig met | never "gaat als" | all |
+| smaller by a factor x (x < 1) | met een factor x vermenigvuldigd | "een factor x kleiner" means divided by x | polarization-polarizers, Set 10 |
+| Dirac delta function | de deltafunctie van Dirac | as on 18.03 | fourier-transform-am-radio |
+| skywave / ground wave | de ruimtegolf / de grondgolf | | fourier-transform-am-radio |
+| spread (of a distribution) | de spreiding | | uncertainty-principle-2d-waves |
+| mean square deviation | de gemiddelde kwadratische afwijking | | uncertainty-principle-2d-waves |
+| mesh of beads | het net van kralen | | uncertainty-principle-2d-waves, Set 8 |
+| array / grid (of beads) | het rooster | | two-dimensional-waves-snells-law |
+| membrane | het membraan | | two-dimensional-waves-snells-law |
+| boundary (a line) / interface, face (a surface) | de grens / het grensvlak | | two-dimensional-waves-snells-law, Sets 8, 9 |
+| vibrator (lab) | het trilapparaat | sources in a lecture demo: de trillingsbronnen | two-dimensional-waves-snells-law, phased-radar-electron-interference |
+| critical angle | de grenshoek | | two-dimensional-waves-snells-law |
+| ray / beam | de lichtstraal / de (licht)bundel | "de straal" stays the radius | Set 8 |
+| crossing time | de looptijd | | Set 5 |
+| matched drag / load | de aangepaste weerstand / de belasting | | Set 5 |
+| leading / trailing flank | de voorflank / de achterflank | | Set 5 |
+| double-angle formula | de verdubbelingsformule | as on 18.01 and 18.02 | Set 6 |
+| fundamental frequency | de grondfrequentie | | Set 6 |
+| Laplacian | de laplaciaan | | Set 6 |
+| room pressure | de kamerdruk | | sound-waves, Set 6 |
+| well-behaved function | een nette functie | | Set 6 |
+| crossover | het overgangspunt | | Set 7 |
+| trade (Δx against Δk) | de uitruil | | uncertainty-principle-2d-waves, Set 7 |
+| Gaussian | de Gaussische functie / de Gaussische puls | 8.04 has "de Gaussfunctie ?": decide one form | Set 7 |
+| easy axis | de doorlaatrichting | drop the "?" | polarization-polarizers |
+| fast / slow axis | de snelle / langzame as | | wave-plates-radiation |
+| half-wave plate | het halvegolfplaatje | | Set 9 |
+| rest frame | het ruststelsel | | wave-plates-radiation |
+| Poynting flux | de Poyntingflux | | wave-plates-radiation |
+| glare / plane of incidence | de schittering / het invalsvlak | | em-waves-in-matter-brewster |
+| decay constant (fall-off with depth) / penetration depth | de afnameconstante / de indringdiepte | damping in time stays "de dempingsconstante" | Set 9 |
+| turn (of a circling charge) | de omloop | | Set 9 |
+| out of phase (δ = π) | in tegenfase | "uit de pas" is only "out of step" | interference-soap-bubbles |
+| sign flip on reflection | met omgekeerd teken; het omklappen | | interference-soap-bubbles, Set 10 |
+| diffraction | de diffractie | on university pages; "buiging" is the High School choice | phased-radar-electron-interference, diffraction-resolution |
+| array (of emitters) / main beam | de antennerij / de hoofdbundel | | phased-radar-electron-interference |
+| ripple tank / strobe light | de golfbak / de stroboscoop | | phased-radar-electron-interference |
+| dipole radiator / point source | de dipoolstraler / de puntbron | | Set 10 |
+| optical path | de optische weglengte | | Set 10 |
+| particle in a box | het deeltje in een doos | | quantum-and-gravitational-waves |
+| four-digit numbers | closed: "2500", "3000 km" | five and more digits with a space ("40 000"); for the owner to confirm | diffraction-resolution, quantum-and-gravitational-waves |
+| house rules (bracket placement) | titles, headings and frontmatter get no term bracket; never a term bracket inside a bracketed aside or directly before a citation bracket (move the citation) | Formula labels, bold run-in leads and choices may carry the first-use bracket | all |

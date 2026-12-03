@@ -1,0 +1,32 @@
+Reviewer: Opus. Pair: content/year-2/8.03/diffraction-resolution.mdx / content-nl/year-2/8.03/diffraction-resolution.mdx.
+
+I checked the page paragraph by paragraph: the frontmatter (title, summary, four quiz questions with choices and explanations, three flashcards, the leadsTo line), every heading, the seven Formula labels, the Huygens paragraph with Feynman's remark, Methods I and II, the single-slit pattern and its three observations, the laser measurement with the bracketed note on the notes' 7.7 m, real double slits, resolution with the circular aperture and the normalization aside, the eye and phone, the laser to the Moon, the worked example, the cosmology callout and the summary. Meaning and order match the English; quiz choices keep their order and stay right or wrong in the same way. Terms agree with the term extract and earlier pages: "de diffractie (diffraction)", "de interferentiestrepen (fringes)" and "de lichte strepen" (quiz 4), "het oplossend vermogen (resolution)", "de omhullende (envelope)", "de nevenmaxima (side maxima)", "het centrale maximum", "de centrale lichte band" (TERMEN addition from 8.02 interference-and-diffraction), "het principe van Huygens", "de vlakke golf", "het golffront", "de golfjes (wavelets)" (TERMEN: Huygens "het golfje"), "de bundel" and "de laserbundel" (as phased-radar-electron-interference), "de kosmische achtergrondstraling" (TERMEN main list). The stand-alone `\text{at}` became `\text{bij}` (STIJL §3); all other maths and attributes are untouched. Pronouns agree ("de laserpointer ... zijn eigen opening", "een telescoop ... zijn oplossend vermogen"). No em dashes, no abbreviations; Maan with a capital.
+
+Points the orchestrator asked about:
+- "intensiteit (intensity)" at the second use: accepted. The first body use is the bracketed aside "(De aantekeningen zeggen dat de intensiteit van elke bron ...)", where no term bracket may stand; the formula before it shows only ⟨I⟩. So "De intensiteit (intensity) heeft een centraal maximum" is the first allowed place. spotcheck.py flags exactly this ("bracket 'intensiteit (intensity)' is not at the first use; ... body line ~13"); the hit is correct as it stands.
+- "De opening (aperture) als Fouriertransformatie" (Formula label): accepted. Formula labels may carry a first-use bracket, and the label is where the English first says "aperture". The earlier "elk punt in de opening" translates the English word "opening", so a bracket "(aperture)" there would add a term the English sentence does not use.
+- 'de nevel "Soap Bubble"': understandable, but unlike "de Ringnevel" two sentences later it does not read as a name; see finding 1.
+- "een volmaakt smalle bundel" for "pencil beam": acceptable, but the point of the sentence is that the beam spreads, which "evenwijdig" says more exactly; see finding 4 (optional).
+- "zijn eigen opening veroorzaakt diffractie" for "its own aperture diffracts it": accepted; natural Dutch, same meaning, "zijn" correctly refers to "de laserpointer".
+- "de Fourier-getransformeerde" (flashcard, summary list): accepted. TERMEN's row for Fourier transform gives exactly this form for the result ("het resultaat: de Fourier-getransformeerde"), with the hyphen, as the 18.03 pages write "de Laplace-getransformeerde"; the operation stays "de Fouriertransformatie" (as fourier-transform-am-radio), which the page also uses correctly for the method ("met een tweedimensionale Fouriertransformatie").
+- "een Besselfunctie van de eerste soort (Bessel function of the first kind)": accepted; standard Dutch, compound as "Besselfuncties" on the earlier 8.03 pages, bracket at the first use.
+- Four-digit numbers without a space (2500 lichtjaar, 2000 ppi, 1040 ppi, 2080 ppi): accepted. STIJL §4 gives only five-digit examples ("20 000"), the usual Dutch rule leaves four-digit numbers closed, and earlier Dutch pages write "1000 kg", "1200 m", "1500 kg" the same way; "40 000 ppi" correctly has its space.
+- Moved citation "Het veld is nul tenzij $k_y = 0$ (transcript, pagina's 7–8): de spleet ..." keeps the term bracket "golffront (wavefront)" away from the citation; the same pages still support the same statement.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Oplossend vermogen, "Om fijne details te zien, zoals de nevel "Soap Bubble"" | minor | 'de nevel "Soap Bubble"' does not read as the object's name, and is out of step with "de Ringnevel" in the next sentence; TERMEN decision 1 writes a name of several words with a hyphen. | 'zoals de "Soap Bubble"-nevel' (or "de Soap Bubble-nevel") |
+| 2 | Het oog en de telefoon, "op 20 cm afstand liggen ze in hoek $3 \times 10^{-4}$ uit elkaar" | minor | "in hoek ... uit elkaar" is not idiomatic. | "op 20 cm afstand liggen ze een hoek van $3 \times 10^{-4}$ uit elkaar" |
+| 3 | Het oog en de telefoon, "de aantekeningen zeggen het als 2000 pixels op 6 cm" | minor | Calque of "put it as". | "de aantekeningen drukken het uit als 2000 pixels op 6 cm" |
+| 4 | Een laser naar de Maan, "Een laserpointer geeft geen volmaakt smalle bundel" | minor | Optional: a pencil beam is one that does not spread; "smal" describes width, while the sentence is about spreading by diffraction. | "Een laserpointer geeft geen volmaakt evenwijdige bundel: zijn eigen opening veroorzaakt diffractie." |
+
+Overall: a faithful, careful translation with no errors of meaning, physics or numbers; both derivations, the laser-wavelength measurement with its notes discrepancy, the modulated double-slit formula, the 1.22λ/D limit with the normalization remark, the phone-screen numbers and the Moon spot all say what the English says. The four findings are small language points. English page: no maths as plain text in titles, labels or captions (the summary's plain maths is frontmatter, as on every page).
+
+## Resolution (2026-12-03, by the translator)
+
+1. Applied: 'zoals de "Soap Bubble"-nevel'.
+2. Applied: "op 20 cm afstand liggen ze een hoek van $3 \times 10^{-4}$ uit elkaar".
+3. Applied: "de aantekeningen drukken het uit als 2000 pixels op 6 cm".
+4. Applied (optional): "Een laserpointer geeft geen volmaakt evenwijdige bundel: zijn eigen opening veroorzaakt diffractie."
+
+The intensity bracket stays where it is (accepted in the review). parity.py: OK. spotcheck.py: 1 hit (the accepted "intensiteit (intensity)" bracket after the bracketed aside). status: draft.

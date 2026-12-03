@@ -1,0 +1,132 @@
+---
+translatedFrom: "19b63e73930c"
+status: reviewed
+title: De Lorentztransformatie afleiden
+summary: "In navolging van Einstein rust de speciale relativiteitstheorie op twee postulaten: de natuurwetten zijn in alle inertiaalstelsels dezelfde, en de lichtsnelheid is in alle inertiaalstelsels dezelfde. Inertiaalstelsels worden gebouwd uit starre meetlatten en lokale klokken die met lichtpulsen gesynchroniseerd zijn, en de eerste schok is dat gelijktijdigheid relatief is, zodat t′ = t moet verdwijnen. Schrijf gebeurtenissen als 4-vectoren x = (x, y, z, ct). Translatie-invariantie maakt de transformatie lineair, x′ = Λ(v)x + x₀; laat je de verschuiving weg en kies je v langs x, dan laten de rotatiesymmetrie om de x-as, het vergelijken van meetlatten in het y-z-vlak en het feit dat de geaccentueerde oorsprong beweegt als x = vt van Λ alleen Λ₁₁, Λ₄₁ en Λ₄₄ onbekend over, met Λ₁₄ = −βΛ₁₁ en β = v/c. Neem je t′ = t en starre meetlatten aan, dan krijg je de Galileitransformatie. Neem je in plaats daarvan aan dat een lichtflits in beide stelsels dezelfde lichtkegel x² + y² + z² − (ct)² = 0 maakt, dan krijg je Λ₁₁ = Λ₄₄ = γ, Λ₁₄ = Λ₄₁ = −βγ, met γ = 1/√(1 − β²): x′ = γ(x − βct), ct′ = γ(ct − βx). Daaruit volgen de inverse Λ(v)⁻¹ = Λ(−v), de optelling van snelheden (v₁ + v₂)/(1 + v₁v₂/c²), boosts als hyperbolische rotaties over η = tanh⁻¹β, de invariantie van het interval Δs² = Δx² + Δy² + Δz² − (cΔt)², en de formules voor de aberratie en het Dopplereffect."
+quiz:
+  - question: "Van welke twee postulaten gaat de afleiding uit?"
+    choices: ["De natuurwetten zijn in alle inertiaalstelsels dezelfde, en de lichtsnelheid ook", "De wetten van Newton en de vergelijkingen van Maxwell", "De tijd is absoluut en de ruimte is relatief", "Energie en impuls zijn behouden"]
+    explanation: "De postulaten van Einstein; het tweede volgt uit het eerste als de lichtsnelheid als natuurwet telt."
+  - question: "Waarom moet de transformatie tussen inertiaalstelsels lineair zijn?"
+    choices: ["Omdat dat eenvoudiger is", "Omdat licht zich langs rechte lijnen voortplant", "Omdat $\\gamma$ constant is", "Vanwege translatie-invariantie: $\\vec x_2' - \\vec x_1'$ mag alleen van $\\vec x_2 - \\vec x_1$ afhangen"]
+    explanation: "Bij elk niet-affien verband zou het verschil van de getransformeerde gebeurtenissen van meer afhangen dan van het verschil van de gebeurtenissen."
+  - question: "Hoe groot is $\\gamma$ bij $v = 0.6c$?"
+    choices: ["$0.8$", "$1.6$", "$0.6$", "$1.25$"]
+    explanation: "$\\gamma = 1/\\sqrt{1 - 0.36} = 1/0.8 = 1.25$."
+  - question: "Twee snelheden van $0.6c$ worden relativistisch opgeteld. Wat is de uitkomst?"
+    choices: ["$1.2c$", "$0.6c$", "$c$", "Ongeveer $0.88c$"]
+    explanation: "$(0.6 + 0.6)/(1 + 0.36) = 1.2/1.36 \\approx 0.88$: altijd kleiner dan $c$."
+flashcards:
+  - front: "Lorentztransformatie (boost langs x)"
+    back: "$x' = \\gamma(x - \\beta ct)$, $y' = y$, $z' = z$, $ct' = \\gamma(ct - \\beta x)$, met $\\beta = v/c$, $\\gamma = 1/\\sqrt{1 - \\beta^2}$."
+  - front: "Relativistische optelling van evenwijdige snelheden"
+    back: "$\\Lambda(v_1)\\Lambda(v_2) = \\Lambda\\left(\\frac{v_1 + v_2}{1 + v_1v_2/c^2}\\right)$."
+  - front: "Invariant interval"
+    back: "$\\Delta s^2 = \\Delta x^2 + \\Delta y^2 + \\Delta z^2 - (c\\Delta t)^2$ is in alle inertiaalstelsels hetzelfde; $\\Lambda^t\\eta\\Lambda = \\eta$."
+leadsTo:
+  - "Tijddilatatie, lengtecontractie en ruimtetijdintervallen, uitgewerkt met de transformatie."
+  - "Het relativistische Dopplereffect, ω′ = ωγ(1 − β cos θ), is de eerste stap naar de kosmologische roodverschuiving."
+---
+
+Het [vorige college](/courses/8-033/speed-of-light-michelson-morley) liet zien dat de Galileitransformatie (Galilean transformation) voor licht niet kan kloppen. Vandaag: hoe je tussen inertiaalstelsels (inertial frames) transformeert, en wat dat allemaal betekent; de kernfiguren zijn Lorentz en Einstein (dia's 1–3).
+
+## Twee postulaten
+
+Het plan volgt Einstein (dia 4): leid alles af uit twee postulaten (postulates).
+
+1. De natuurwetten (laws of physics) zijn in alle inertiaalstelsels dezelfde.
+2. De lichtsnelheid (speed of light) is in alle inertiaalstelsels dezelfde.
+
+Het tweede volgt uit het eerste als de lichtsnelheid als natuurwet telt. Volgens dia 4 noemde Einstein invariantie (invariance) onder een wisseling van inertiaalstelsel "speciale relativiteitstheorie" (special relativity), tegenover "algemene relativiteitstheorie" (general relativity), de veralgemening naar niet-inertiaalstelsels (non-inertial frames).
+
+**Inertiaalstelsels, zorgvuldig opgebouwd** (dia 5). Bouw de coördinaten uit drie onderling loodrechte starre meetlatten (rigid measuring rods), en de tijd uit lokale klokken (local clocks) op elke plaats, gesynchroniseerd (synchronized) met lichtpulsen (light pulses). Verwar gelijktijdigheid (simultaneity) in een stelsel niet met dingen tegelijk zien: als je de supernova van 1987 en een cameraflits op hetzelfde moment zag, vonden die twee in jouw stelsel niet op hetzelfde tijdstip plaats. De tijd $t$ van een inertiaalstelsel is de "tijd van de boekhouder", niet de tijd waarop je iets ziet gebeuren. En de eerste schok: gelijktijdigheid is relatief, dus $t' = t$ moet worden losgelaten (dia 5).
+
+## De transformatie inperken
+
+Schrijf gebeurtenissen (events) als **4-vectoren** met de eenheid van een lengte, en vraag welke functie van $\vec x$ de $\vec x'$ van het bewegende stelsel is (dia 6):
+
+<Formula label="4-vectoren en lineariteit" tex="\vec x = \begin{pmatrix} x \\ y \\ z \\ ct \end{pmatrix}, \qquad \vec x' = \Lambda(\vec v)\vec x + \vec x_0" cite="mit" at="slide 6" />
+
+voor een zekere verschuiving $\vec x_0$ en een $4 \times 4$-**Lorentzmatrix** (Lorentz matrix) $\Lambda$. Waarom lineair? Translatie-invariantie (translational invariance) eist $\vec x_2' - \vec x_1' = \Lambda(\vec v)(\vec x_2 - \vec x_1)$, en bij elk niet-lineair (strikt genomen: niet-affien) verband zou het verschil niet alleen van $\vec x_2 - \vec x_1$ afhangen (dia 7). De dia's waarschuwen dat het leerboek $t$ in plaats van $ct$ als vierde coördinaat gebruikt en $a$ voor $\Lambda$, en leggen de tekenafspraak (sign convention) vast: het geaccentueerde stelsel (primed frame) beweegt met $\vec v$ in het ongeaccentueerde (dia 7).
+
+Zonder verlies van algemeenheid (dia's 7–11):
+
+- geen translatie, $\vec x_0 = 0$, dus alleen $\Lambda(\vec v)$ is nodig;
+- voor $\vec v = 0$ is $\Lambda = $ de eenheidsmatrix (identity);
+- $\vec v$ langs $x$; dan betekent symmetrie onder rotatie om de $x$-as dat $x'$ en $t'$ niet van $y$ of $z$ kunnen afhangen: $\Lambda_{12} = \Lambda_{13} = \Lambda_{42} = \Lambda_{43} = 0$; en de $x$-as moet op de $x'$-as worden afgebeeld, dus $\Lambda_{21} = \Lambda_{31} = 0$;
+- gebeurtenissen met $x = t = 0$ zijn in beide stelsels gelijktijdig, dus meetlatten in het $(y, z)$-vlak zijn direct te vergelijken: dat blok is de eenheidsmatrix, $\Lambda_{22} = \Lambda_{33} = 1$, $\Lambda_{23} = \Lambda_{32} = 0$;
+- een voorwerp dat stilstaat in de geaccentueerde oorsprong beweegt als $x = vt$, dus $\Lambda_{24} = \Lambda_{34} = 0$ en $\Lambda_{14} = -\beta\Lambda_{11}$, met $\beta \equiv v/c$ (gewoon $v$ in eenheden waarin $c = 1$).
+
+Tot nu toe (dia 11)
+
+<Formula label="Tussenstand" tex="\Lambda(v) = \begin{pmatrix} \Lambda_{11} & 0 & 0 & -\beta\Lambda_{11} \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ \Lambda_{41} & 0 & 0 & \Lambda_{44} \end{pmatrix}, \qquad \begin{pmatrix} x' \\ y' \\ z' \\ ct' \end{pmatrix} = \begin{pmatrix} \Lambda_{11}(x - vt) \\ y \\ z \\ \Lambda_{41}x + \Lambda_{44}ct \end{pmatrix}" cite="mit" at="slide 11" />
+
+Over licht is nog niets aangenomen, dus Galilei en Einstein passen er allebei nog in.
+
+## Galilei en Einstein gaan uiteen
+
+**Galilei** (dia 12). Neem $t' = t$ aan: dan is $\Lambda_{41} = 0$ en $\Lambda_{44} = 1$; neem aan dat meetlatten in beide stelsels even lang zijn: $\Lambda_{11} = 1$. Het resultaat is de Galileimatrix (Galilean matrix) $G(v)$, met enen op de diagonaal en $-\beta$ in de rechterbovenhoek.
+
+**Einstein** (dia's 13–16). Laat in plaats daarvan een flits in de oorsprong zich in beide stelsels met $c$ uitbreiden, zodat hij dezelfde lichtkegel (light cone) maakt:
+
+<Formula label="Lichtkegel in beide stelsels" tex="x^2 + y^2 + z^2 - (ct)^2 = 0, \qquad x'^2 + y'^2 + z'^2 - (ct')^2 = 0" cite="mit" at="slide 13" />
+
+Invullen van de vorm van de tussenstand en herschikken geeft een kwadratische uitdrukking die op dezelfde kegel nul moet zijn, dus haar coëfficiënten moeten overeenkomen met die van de eerste (dia 14):
+
+<Formula label="De lichtkegels gelijkstellen" tex="(\Lambda_{11}^2 - \Lambda_{41}^2)x^2 + y^2 + z^2 - (\Lambda_{44}^2 - \beta^2\Lambda_{11}^2)(ct)^2 - 2(\beta\Lambda_{11}^2 + \Lambda_{41}\Lambda_{44})ctx = 0 \quad\Longrightarrow\quad \Lambda_{11}^2 - \Lambda_{41}^2 = 1, \ \ \Lambda_{44}^2 - \beta^2\Lambda_{11}^2 = 1, \ \ \beta\Lambda_{11}^2 + \Lambda_{41}\Lambda_{44} = 0" cite="mit" at="slide 14" />
+
+Oplossen (dia 15) geeft $\Lambda_{11} = \Lambda_{44} = \gamma$ en $\Lambda_{41} = \Lambda_{14} = -\beta\gamma$, waarin
+
+<Formula label="Lorentzfactor (Lorentz factor)" tex="\gamma \equiv \frac{1}{\sqrt{1 - \beta^2}} = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}}" cite="mit" at="slide 15" />
+
+(de tweede oplossing, $\Lambda_{11} = -\gamma$, keert alleen de tekens van $t$ en $x$ om en valt af). **De Lorentztransformatie** (Lorentz transformation), op dia 16:
+
+<Formula label="Lorentztransformatie" tex="\Lambda(v) = \begin{pmatrix} \gamma & 0 & 0 & -\gamma\beta \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ -\gamma\beta & 0 & 0 & \gamma \end{pmatrix}, \qquad \begin{pmatrix} x' \\ y' \\ z' \\ ct' \end{pmatrix} = \begin{pmatrix} \gamma(x - \beta ct) \\ y \\ z \\ \gamma(ct - \beta x) \end{pmatrix}" cite="mit" at="slide 16" />
+
+zoals in het artikel van Einstein uit 1905 (dia 16).
+
+## De gereedschapskist
+
+Al het andere volgt hieruit (dia's 17–21):
+
+- **Inverse**: $\Lambda(v)^{-1} = \Lambda(-v)$.
+- **Evenwijdige snelheden** (parallel velocities): $\Lambda(v_1)\Lambda(v_2) = \Lambda\left(\frac{v_1 + v_2}{1 + v_1v_2/c^2}\right)$ (op de dia geschreven met $c = 1$); willekeurige snelheden transformeren als
+
+<Formula label="Optelling van snelheden (velocity addition)" tex="u_x = \frac{u_x' + v}{1 + \frac{u_x'v}{c^2}}, \qquad u_y = \frac{u_y'\sqrt{1 - \frac{v^2}{c^2}}}{1 + \frac{u_x'v}{c^2}}, \qquad u_z = \frac{u_z'\sqrt{1 - \frac{v^2}{c^2}}}{1 + \frac{u_x'v}{c^2}}" cite="mit" at="slide 18" />
+
+- ***Boosts* als rotaties**: een *boost* is de overgang naar een stelsel dat met constante snelheid beweegt. Dia 19 schrijft $\Lambda(-v)$ met $\cosh\eta$ en $\sinh\eta$ in plaats van $\gamma$ en $\gamma\beta$, waarin $\eta = \tanh^{-1}\beta$: een *boost* is een "rotatie" over een hyperbolische hoek (hyperbolic angle). (Niet op de dia: $\eta$ heet de **rapiditeit**, en de rapiditeiten van *boosts* in dezelfde richting tellen gewoon op.)
+- **Het interval** (dia 20): elke Lorentzmatrix voldoet aan $\Lambda^t\eta\Lambda = \eta$, met de Minkowskimetriek (Minkowski metric) $\eta = \text{diag}(1, 1, 1, -1)$ (dezelfde letter als de rapiditeit, zoals op de dia's), dus
+
+<Formula label="Invariant interval" tex="\Delta s^2 \equiv \Delta\vec x^t\eta\Delta\vec x = \Delta x^2 + \Delta y^2 + \Delta z^2 - (c\Delta t)^2" cite="mit" at="slide 20" />
+
+  is in elk inertiaalstelsel hetzelfde.
+- **Viervectoren voor golven en snelheden** (dia 21): de 4-vector van de golf $(k_x, k_y, k_z, \omega/c)$ en de 4-vector van de snelheid $\gamma_u(u_x, u_y, u_z, c)$ met $\gamma_u = 1/\sqrt{1 - u^2/c^2}$ (de dia zet ook een factor $\gamma_u$ voor de 4-vector van de golf, maar die hoort alleen bij de snelheid). Transformeer je ze, dan krijg je de **aberratie** (aberration) en het **Dopplereffect** (Doppler effect):
+
+<Formula label="Aberratie en Dopplereffect" tex="\cos\theta' = \frac{\cos\theta - \beta}{1 - \beta\cos\theta}, \qquad \omega' = \omega\gamma(1 - \beta\cos\theta)" cite="mit" at="slide 21" />
+
+Het college eindigt met een filmpje van een lichtklok (light clock) op dia 22 en een citaat van Walter Fox Smith, die zegt dat de Lorentztransformatie hem elk verband heeft gegeven dat hij ooit nodig heeft gehad (dia 23).
+
+<Callout kind="cosmology" title="Hier begint de roodverschuiving">
+De Dopplerformule $\omega' = \omega\gamma(1 - \beta\cos\theta)$ is de speciaal-relativistische versie van het [Dopplereffect](/courses/8-286/doppler-effect) waarmee 8.286 de beweging van sterrenstelsels (galaxies) afleest. In een uitdijend heelal (expanding universe) blijkt de roodverschuiving (redshift) het best te begrijpen als het uitrekken van de ruimte zelf, maar voor nabije sterrenstelsels is ze gewoon deze formule bij kleine $\beta$.
+</Callout>
+
+<WorkedExample title="Je eigen boost">
+<Problem>
+Een stelsel beweegt met $v = 0.6c$ langs $x$. (a) Bepaal $\gamma$. (b) Transformeer de gebeurtenis $x = 5.0$, $ct = 3.0$ (in lichtseconden) en ga na dat het interval onveranderd blijft. (c) Tel $0.6c$ op bij $0.6c$, direct en via rapiditeiten (rapidities).
+</Problem>
+<Step title="(a) De factor">
+$\gamma = 1/\sqrt{1 - 0.36} = 1/0.8 = 1.25$.
+</Step>
+<Step title="(b) De gebeurtenis">
+$x' = 1.25(5.0 - 0.6 \times 3.0) = 4.0$ en $ct' = 1.25(3.0 - 0.6 \times 5.0) = 0$: in het bewegende stelsel vindt deze gebeurtenis gelijktijdig met de gebeurtenis in de oorsprong plaats. Het interval: $5.0^2 - 3.0^2 = 16 = 4.0^2 - 0^2$.
+</Step>
+<Step title="(c) Snelheden optellen">
+Direct: $(0.6 + 0.6)/(1 + 0.36) \approx 0.882$. Via rapiditeiten: $\tanh^{-1}0.6 \approx 0.693$, het dubbele daarvan is $1.386$, en $\tanh 1.386 \approx 0.882$: hetzelfde, en nog steeds kleiner dan 1.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Twee postulaten: dezelfde wetten en dezelfde lichtsnelheid in alle inertiaalstelsels. Gelijktijdigheid is relatief.
+- Lineariteit, symmetrie en de beweging van de oorsprong brengen $\Lambda$ terug tot drie onbekenden; $t' = t$ geeft Galilei, de invariante lichtkegel geeft Lorentz: $x' = \gamma(x - \beta ct)$, $ct' = \gamma(ct - \beta x)$.
+- Gevolgen: $\Lambda(v)^{-1} = \Lambda(-v)$, de optelling van snelheden $(v_1 + v_2)/(1 + v_1v_2/c^2)$, rapiditeiten tellen op, het interval $\Delta x^2 + \Delta y^2 + \Delta z^2 - (c\Delta t)^2$ is invariant, en de aberratie en het Dopplereffect volgen eruit.
