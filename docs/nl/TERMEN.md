@@ -3135,3 +3135,7 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | dot product (n·S, next to a state inner product) | het scalair product | "het inproduct" stays for states | spin-one-half-states-operators |
 | finite-difference matrix / space quantization | de matrix van eindige differenties / de ruimtequantisatie | | position-momentum-stern-gerlach |
 | English brackets and the quiz | the quiz is shown at the end of the page: a term used in the body gets its bracket in the body | orchestrator rule | position-momentum-stern-gerlach |
+| null T, range T (Axler/Zwiebach notation) | `\text{null}`, `\text{range}` stay English in maths; prose "de nulruimte (null space)", "het bereik (range)" | operator names like dim, tr | linear-operators-matrices |
+| respects sums and multiples | voert sommen over in sommen en veelvouden in veelvouden | | linear-operators-matrices |
+| additive inverse / field (algebra) | de tegengestelde vector / het lichaam | | vector-spaces-dimensionality |
+| rank–nullity theorem | de dimensiestelling | | linear-operators-matrices |

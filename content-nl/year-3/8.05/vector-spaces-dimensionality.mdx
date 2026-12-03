@@ -1,0 +1,134 @@
+---
+translatedFrom: "c7cfa1fb56fa"
+status: reviewed
+title: Identiteiten van Paulimatrices, vectorruimten en dimensie
+summary: "Een matrixvergelijking (matrix equation) zoals σ² = 1 legt de eigenwaarden (eigenvalues) beperkingen op, en met spoor (trace) nul liggen ze daardoor vast op ±1. De Paulimatrices (Pauli matrices) anticommuteren (anticommute), {σᵢ, σⱼ} = 2δᵢⱼ, wat σᵢσⱼ = δᵢⱼ + iεᵢⱼₖσₖ geeft en de identiteit (identity): (a·σ)(b·σ) = a·b + i(a×b)·σ, dus de spin langs elke richting heeft eigenwaarden ±ħ/2. Daarna begint het college aan de lineaire algebra (linear algebra) in de stijl van Linear Algebra Done Right van Axler: de axioma's (axioms) van een vectorruimte (vector space) over de reële of complexe getallen (real or complex numbers), voorbeelden van kolomvectoren (column vectors) tot hermitische matrices (Hermitian matrices), veeltermen (polynomials), rijen (sequences) en functies (functions), deelruimten (subspaces) en directe sommen (direct sums), opspannende lijsten (spanning lists), lineaire onafhankelijkheid (linear independence), bases en dimensie (dimension), en de definitie van een lineaire operator (linear operator)."
+quiz:
+  - question: "Een matrix voldoet aan M² = 1 en heeft spoor nul. Wat zijn haar eigenwaarden (2 × 2)?"
+    choices: ["+1 en −1", "Beide +1", "Beide −1", "0 en 1"]
+    explanation: "Elke eigenwaarde voldoet aan dezelfde vergelijking, $\\lambda^2 = 1$, dus $\\lambda = \\pm1$; het spoor is de som van de eigenwaarden, dus er moet van elk één zijn."
+  - question: "Waaraan is $(\\vec a\\cdot\\vec\\sigma)(\\vec b\\cdot\\vec\\sigma)$ gelijk?"
+    choices: ["$(\\vec a\\cdot\\vec b)\\,1 + i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma$", "$(\\vec a\\cdot\\vec b)\\,1$", "$i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma$", "Altijd $(\\vec b\\cdot\\vec\\sigma)(\\vec a\\cdot\\vec\\sigma)$"]
+    explanation: "Het volgt uit $\\sigma_i\\sigma_j = \\delta_{ij}1 + i\\epsilon_{ijk}\\sigma_k$, vermenigvuldigd met $a_ib_j$."
+  - question: "Waarom vormen de hermitische 2 × 2-matrices een reële vectorruimte en geen complexe?"
+    choices: ["Een hermitische matrix vermenigvuldigen met een complex getal maakt de hermiticiteit in het algemeen ongedaan; reële getallen behouden haar", "Omdat hun elementen reëel zijn", "Omdat ze reële eigenwaarden hebben", "Ze vormen wel een complexe vectorruimte"]
+    explanation: "Een vectorruimte moet gesloten zijn onder vermenigvuldiging met haar getallen. $iH$ is anti-hermitisch (anti-Hermitian), dus alleen reële veelvouden blijven in de verzameling."
+  - question: "Waarom is de ruimte van alle veeltermen oneindigdimensionaal?"
+    choices: ["Elke eindige lijst heeft een hoogste graad, dus kan ze geen veeltermen van hogere graad opspannen", "Veeltermen hebben oneindig veel nulpunten", "De coëfficiënten zijn complex", "Veeltermen zijn functies"]
+    explanation: "Eindigdimensionaal betekent opgespannen door een (eindige) lijst; het opspansel van een lijst bevat geen veelterm van hogere graad dan haar elementen."
+flashcards:
+  - front: "Algebra van de Paulimatrices"
+    back: "$\\{\\sigma_i, \\sigma_j\\} = 2\\delta_{ij}1$, $[\\sigma_i, \\sigma_j] = 2i\\epsilon_{ijk}\\sigma_k$, dus $\\sigma_i\\sigma_j = \\delta_{ij}1 + i\\epsilon_{ijk}\\sigma_k$ en $(\\vec a\\cdot\\vec\\sigma)(\\vec b\\cdot\\vec\\sigma) = (\\vec a\\cdot\\vec b)1 + i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma$."
+  - front: "Basis en dimensie"
+    back: "Een basis is een lijst die de ruimte opspant en lineair onafhankelijk is. Alle bases van een eindigdimensionale ruimte hebben dezelfde lengte, haar dimensie. Er is geen inproduct nodig."
+  - front: "Lineaire operator"
+    back: "Een afbeelding $T: V \\to V$ met $T(u + v) = Tu + Tv$ en $T(au) = aTu$; ze ligt vast door haar werking op een basis."
+leadsTo:
+  - "Lineaire operatoren: nulruimte, bereik, inversen en matrixrepresentaties."
+---
+
+Dit college maakt de algebra van de Paulimatrices af en begint dan aan een zorgvuldige studie van de lineaire algebra, de wiskunde van de quantummechanica (quantum mechanics): toestanden (states) zijn vectoren in een complexe vectorruimte, en observabelen (observables) zijn lineaire operatoren daarop (transcript, pagina's 1–23; aantekeningen hoofdstuk 2, paragraaf 3, en hoofdstuk 3, paragraaf 1 en het begin van paragraaf 2). (Het materiaal van MIT voor dit college bestaat uit het opgenomen college van Zwiebach en zijn aantekeningen; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## Eigenwaarden uit matrixvergelijkingen
+
+Stel dat een matrix voldoet aan een veeltermvergelijking, $M^2 + \alpha M + \beta\,1 = 0$ (transcript, pagina's 1–2). Pas die toe op een eigenvector $v$, met $Mv = \lambda v$: omdat $M^2v = \lambda^2v$, geldt
+
+<Formula label="Eigenwaarden voldoen aan de matrixvergelijking" tex="M^2 + \alpha M + \beta\,1 = 0 \quad\Longrightarrow\quad \lambda^2 + \alpha\lambda + \beta = 0" cite="reading2" at="eqs. (3.41), (3.42)" />
+
+want een eigenvector is nooit de nulvector (zero vector). Het kwadraat van elke Paulimatrix is de eenheidsmatrix (identity matrix), $\sigma_i^2 = 1$, dus haar eigenwaarden zijn $\pm1$. Het **spoor**, de som van de diagonaalelementen (diagonal entries), is gelijk aan de som van de eigenwaarden, en elke Paulimatrix heeft spoor nul; de twee eigenwaarden zijn dus $+1$ en $-1$, van elk één (transcript, pagina's 2–3). De twee feiten staan los van elkaar: de eenheidsmatrix is haar eigen kwadraat, maar haar spoor is niet nul (transcript, pagina 9).
+
+## Identiteiten van Paulimatrices
+
+Uit de spinalgebra (spin algebra) $[\hat S_i, \hat S_j] = i\hbar\epsilon_{ijk}\hat S_k$ met $\hat S_i = \frac{\hbar}{2}\sigma_i$ volgt $[\sigma_i, \sigma_j] = 2i\epsilon_{ijk}\sigma_k$. De Paulimatrices **anticommuteren** ook: $\sigma_1\sigma_2 = -\sigma_2\sigma_1$ (transcript, pagina 3). Met de anticommutator $\{A, B\} \equiv AB + BA$:
+
+<Formula label="Anticommutator van Paulimatrices" tex="\{\sigma_i, \sigma_j\} = 2\delta_{ij}\,1" cite="reading2" at="eq. (3.51)" />
+
+Elk product valt uiteen als $AB = \frac12\{A, B\} + \frac12[A, B]$, dus (transcript, pagina 4)
+
+<Formula label="Product van twee Paulimatrices" tex="\sigma_i\sigma_j = \delta_{ij}\,1 + i\epsilon_{ijk}\,\sigma_k" cite="reading2" at="eq. (3.53)" />
+
+Om dit meetkundig te maken, definieer je $\vec a\cdot\vec\sigma \equiv a_1\sigma_1 + a_2\sigma_2 + a_3\sigma_3$ voor een gewone vector $\vec a$. Getallen commuteren (commute) met matrices, dus de volgorde doet er niet toe. Vermenigvuldig de identiteit met $a_ib_j$ en gebruik dat $\epsilon_{ijk}a_ib_j = (\vec a\times\vec b)_k$ (transcript, pagina's 4–5):
+
+<Formula label="Productidentiteit" tex="(\vec a\cdot\vec\sigma)(\vec b\cdot\vec\sigma) = (\vec a\cdot\vec b)\,1 + i\,(\vec a\times\vec b)\cdot\vec\sigma" cite="reading2" at="eq. (3.60)" />
+
+Voor een eenheidsvector (unit vector) $\vec n$ geeft dit $(\vec n\cdot\vec\sigma)^2 = 1$. De spinoperator (spin operator) langs $\vec n$, $\hat S_n = \frac{\hbar}{2}\vec n\cdot\vec\sigma$, voldoet dus aan $\hat S_n^2 = (\hbar/2)^2\,1$ en heeft spoor nul: zijn eigenwaarden zijn $+\hbar/2$ en $-\hbar/2$ (transcript, pagina's 5–6). Zo hoort het ook: de ruimte heeft geen voorkeursrichting, dus een spin ½ (spin one-half) die langs een willekeurige as wordt gemeten, moet $\pm\hbar/2$ geven.
+
+**Drietallen van operatoren** (triplets of operators; transcript, pagina's 6–7). Voor twee drietallen operatoren $\vec X$ en $\vec Y$ definieer je $\vec X\cdot\vec Y = X_iY_i$ en $(\vec X\times\vec Y)_k = \epsilon_{ijk}X_iY_j$. Als de operatoren niet commuteren, verliezen deze producten hun gewone symmetrie: zelfs $\vec X\times\vec X$ kan ongelijk aan nul zijn. (Waaraan $\hat{\vec S}\times\hat{\vec S}$ gelijk is, is een huiswerkopgave.)
+
+## Vectorruimten
+
+De rest van het college volgt *Linear Algebra Done Right* van Axler, het boek van 18.700 aan het MIT, dat het vak opbouwt met zo weinig mogelijk structuur (transcript, pagina's 7–9). Zo zie je bijvoorbeeld dat matrixrepresentaties (matrix representations), sporen en eigenwaarden geen inproduct (inner product) nodig hebben (transcript, pagina's 8 en 20–21).
+
+Een vectorruimte heeft **vectoren** en **getallen**. De getallen vormen een lichaam (field) $F$, hier de reële of de complexe getallen, wat een **reële** of een **complexe** vectorruimte geeft; de vectoren zelf heten niet reëel of complex (transcript, pagina's 9–10). Een vectorruimte $V$ heeft een optelling, $u + v \in V$, en een vermenigvuldiging met getallen, $av \in V$, is dus onder beide gesloten (closed), en voldoet aan (transcript, pagina's 10–11; aantekeningen, pagina 2; hier in de volgorde van de aantekeningen, het college verwisselt 4 en 5):
+
+1. $u + v = v + u$: de commutativiteit (commutativity);
+2. $u + (v + w) = (u + v) + w$ en $(ab)v = a(bv)$: de associativiteit (associativity);
+3. een nulvector met $0 + v = v$: het neutrale element van de optelling (additive identity);
+4. voor elke $v$ een $u$ met $v + u = 0$: de tegengestelde vector (additive inverse);
+5. $1v = v$ voor het getal 1: het neutrale element van de vermenigvuldiging (multiplicative identity);
+6. $a(u + v) = au + av$ en $(a + b)v = av + bv$: de distributiviteit (distributivity).
+
+Al het andere volgt in een regel of twee: de nulvector en de tegengestelde zijn uniek, $0v = 0$ (het getal nul geeft de nulvector), $a0 = 0$, en de tegengestelde van $v$ is $(-1)v$, geschreven als $-v$ (transcript, pagina 12).
+
+**Voorbeelden** (transcript, pagina's 12–16):
+
+1. Kolommen van $N$ reële getallen: een reële vectorruimte.
+2. $M \times N$-matrices met complexe elementen (entries): een complexe vectorruimte.
+3. De **hermitische** $2 \times 2$-matrices: een **reële** vectorruimte, ook al komt $i$ erin voor, want vermenigvuldigen met een complex getal zou de hermiticiteit (Hermiticity) ongedaan maken.
+4. Veeltermen $p(z) = a_0 + a_1z + \dots + a_nz^n$ met coëfficiënten (coefficients) in $F$ (elk van eindige graad).
+5. Oneindige rijen $(x_1, x_2, \dots)$ van getallen in $F$.
+6. Complexe functies op een interval $[0, L]$: een complexe vectorruimte.
+
+## Deelruimten, opspansel en dimensie
+
+Een **deelruimte** van $V$ is een deelverzameling (subset) die zelf een vectorruimte is (en dus $0$ bevat). $V$ is de **directe som** van de deelruimten $U_1, \dots, U_m$ als elke vector van $V$ **op precies één manier** te schrijven is als een som $u_1 + \dots + u_m$ met elke $u_i$ in $U_i$; zo is het vlak de directe som van twee verschillende rechte lijnen door de oorsprong (origin), zie transcript, pagina's 16–17:
+
+<Formula label="Directe som" tex="V = U_1\oplus U_2\oplus\dots\oplus U_m" cite="reading3" at="eq. (1.5)" />
+
+Een **lijst** (list) $(v_1, \dots, v_n)$ is altijd eindig. Haar **opspansel** (span) is de verzameling van alle combinaties $a_1v_1 + \dots + a_nv_n$, en de lijst spant $V$ op als haar opspansel $V$ is (transcript, pagina's 17–18). $V$ is **eindigdimensionaal** (finite-dimensional) als een lijst haar opspant, en anders **oneindigdimensionaal** (infinite-dimensional). De veeltermen zijn oneindigdimensionaal: elke lijst heeft een hoogste graad (degree) en mist de veeltermen van hogere graad. De kolommen van voorbeeld 1 zijn eindigdimensionaal, opgespannen door $e_1 = (1, 0, \dots, 0)$, $e_2$, …, $e_N$.
+
+Een lijst is **lineair onafhankelijk** (linearly independent) als
+
+<Formula label="Lineaire onafhankelijkheid" tex="a_1v_1 + a_2v_2 + \dots + a_nv_n = 0 \quad\Longrightarrow\quad a_1 = a_2 = \dots = a_n = 0" cite="reading3" at="eq. (1.8)" />
+
+Een **basis** is een lijst die $V$ opspant en lineair onafhankelijk is: genoeg vectoren om alles te bereiken, en geen enkele te veel (transcript, pagina's 19–20). Bases zijn niet uniek (en van basis wisselen wordt routine), maar alle bases hebben dezelfde lengte, de **dimensie** van $V$. Er komt geen inproduct aan te pas: orthonormaliteit (orthonormality) komt later. Voorbeeld 1 heeft dus dimensie $N$, en de $M \times N$-matrices dimensie $MN$.
+
+**De hermitische $2 \times 2$-matrices hebben dimensie 4** (transcript, pagina's 21–22). De lijst $(1, \sigma_1, \sigma_2, \sigma_3)$ bestaat uit hermitische matrices; ze spant de ruimte op, want de algemene hermitische matrix is
+
+<Formula label="Algemene hermitische 2 × 2-matrix" tex="\begin{pmatrix}c + d & a - ib\\ a + ib & c - d\end{pmatrix} = c\,1 + a\,\sigma_1 + b\,\sigma_2 + d\,\sigma_3, \qquad a, b, c, d\ \text{reëel}" cite="reading1" at="pp. 21–22" />
+
+en ze is lineair onafhankelijk, want de matrix is alleen nul als $a = b = c = d = 0$. Dit zijn de letters uit het college; de aantekeningen noemen de vier coëfficiënten in vergelijkingen (1.9)–(1.10) $a_0$ tot en met $a_3$. Voorbeelden 5 en 6 zijn oneindigdimensionaal; dat laten zien kost iets meer werk.
+
+## Lineaire operatoren
+
+Een lineaire afbeelding (linear map) voert de ene vectorruimte over in een andere, mogelijk van een andere dimensie; als ze $V$ op zichzelf afbeeldt, is ze een **lineaire operator** $T$ (transcript, pagina's 22–23):
+
+<Formula label="Lineaire operator" tex="T(u + v) = Tu + Tv, \qquad T(au) = a\,Tu" cite="reading3" at="p. 5" />
+
+Omdat elke vector een combinatie van basisvectoren (basis vectors) is, ken je $T$ zodra je zijn werking op een basis kent; zo wordt in het volgende college ook zijn matrix gedefinieerd, weer zonder inproduct.
+
+<WorkedExample title="Een hermitische matrix in de Paulibasis">
+<Problem>
+Neem $M = \begin{pmatrix}3 & 1 - 2i\\ 1 + 2i & -1\end{pmatrix}$. (a) Ontwikkel haar in de basis $(1, \sigma_1, \sigma_2, \sigma_3)$. (b) Gebruik de productidentiteit om de eigenwaarden van $M$ te vinden zonder een determinant uit te rekenen. (c) Controleer ze met het spoor en de determinant. (d) Bereken $\sigma_1\sigma_2$ met de identiteit.
+</Problem>
+<Step title="(a) Coëfficiënten">
+$c + d = 3$ en $c - d = -1$ geven $c = 1$, $d = 2$; $a - ib = 1 - 2i$ geeft $a = 1$, $b = 2$. Dus $M = 1 + \vec v\cdot\vec\sigma$ met $\vec v = (1, 2, 2)$.
+</Step>
+<Step title="(b) Eigenwaarden">
+$(\vec v\cdot\vec\sigma)^2 = |\vec v|^2\,1 = 9\cdot1$, en $\vec v\cdot\vec\sigma$ heeft spoor nul, dus haar eigenwaarden zijn $\pm3$. Optellen van $1$ verschuift ze: $M$ heeft eigenwaarden $4$ en $-2$.
+</Step>
+<Step title="(c) Controle">
+$\text{tr}\,M = 3 - 1 = 2 = 4 + (-2)$, en $\det M = -3 - (1 + 4) = -8 = 4 \times (-2)$.
+</Step>
+<Step title="(d) Een product">
+Met $\vec a = \hat x$, $\vec b = \hat y$: $\vec a\cdot\vec b = 0$ en $\vec a\times\vec b = \hat z$, dus $\sigma_1\sigma_2 = i\sigma_3$, zoals het vermenigvuldigen van de matrices bevestigt.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een veeltermvergelijking voor een matrix geldt ook voor haar eigenwaarden; $\sigma_i^2 = 1$ en spoor nul geven eigenwaarden $\pm1$.
+- $\{\sigma_i, \sigma_j\} = 2\delta_{ij}$, $\sigma_i\sigma_j = \delta_{ij} + i\epsilon_{ijk}\sigma_k$, $(\vec a\cdot\vec\sigma)(\vec b\cdot\vec\sigma) = \vec a\cdot\vec b + i(\vec a\times\vec b)\cdot\vec\sigma$; daarom heeft $\hat S_n$ eigenwaarden $\pm\hbar/2$.
+- Een vectorruimte over $F$ (de reële of complexe getallen) voldoet aan zes axioma's; voorbeelden zijn kolommen, matrices, hermitische matrices (een reële ruimte), veeltermen, rijen en functies.
+- Deelruimten, directe sommen, opspannende lijsten, lineaire onafhankelijkheid, bases en dimensie hebben geen inproduct nodig; de hermitische $2 \times 2$-matrices hebben dimensie 4.
+- Een lineaire operator voert sommen over in sommen en veelvouden in veelvouden, en ligt vast door zijn werking op een basis.

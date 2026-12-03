@@ -1,0 +1,127 @@
+---
+translatedFrom: "5c847ef6b8cc"
+status: reviewed
+title: Lineaire operatoren, matrices en eigenwaarden
+summary: "Lineaire operatoren (linear operators) zijn de abstracte vorm van matrices. Op veeltermen (polynomials) zijn differentiëren (differentiation) en vermenigvuldigen met x operatoren waarvan de commutator de identiteitsoperator (identity) is; op oneindige rijen (sequences) laten de linksverschuiving (left shift) en de rechtsverschuiving (right shift) informatie verloren gaan of maken ze er ruimte voor. De operatoren op een ruimte vormen een vectorruimte (vector space) met een associatief (associative) maar niet-commutatief (non-commutative) product. De nulruimte (null space) en het bereik (range) bepalen of een operator injectief (injective) of surjectief (surjective) is, met dim V = dim null + dim range; in eindig veel dimensies zijn injectief, surjectief en inverteerbaar (invertible) gelijkwaardig, maar niet in oneindig veel dimensies. Door een basis te kiezen wordt een operator een matrix, en zo leid je de matrixvermenigvuldiging (matrix multiplication) af. Invariante deelruimten (invariant subspaces) leiden tot eigenwaarden (eigenvalues) en eigenvectoren, die een reële rotatie (rotation) niet altijd heeft."
+quiz:
+  - question: "Neem op veeltermen T = d/dx en S = vermenigvuldigen met x. Wat is de commutator [T, S]?"
+    choices: ["De identiteitsoperator", "Nul", "−1 maal de identiteitsoperator", "Vermenigvuldigen met x"]
+    explanation: "$TS\\,x^n = (n + 1)x^n$ en $ST\\,x^n = nx^n$, dus $[T, S]x^n = x^n$ voor elke $n$: de commutator is de identiteitsoperator, net als bij $[\\hat x, \\hat p]$."
+  - question: "Een operator op een 5-dimensionale ruimte heeft een 2-dimensionale nulruimte. Wat is de dimensie van zijn bereik?"
+    choices: ["3", "2", "5", "7"]
+    explanation: "$\\text{dim}\\,V = \\text{dim}\\,(\\text{null}\\,T) + \\text{dim}\\,(\\text{range}\\,T)$, dus het bereik heeft dimensie $5 - 2 = 3$."
+  - question: "Welke operator op oneindige rijen is surjectief maar niet injectief?"
+    choices: ["De linksverschuiving", "De rechtsverschuiving", "De identiteitsoperator", "De nuloperator"]
+    explanation: "De linksverschuiving kan elke rij opleveren, maar stuurt $(x_1, 0, 0, \\dots)$ naar nul, dus ze verliest informatie. In oneindig veel dimensies zijn surjectief en injectief niet langer gelijkwaardig."
+  - question: "Waarom kan een rotatie van het vlak over 90° geen eigenvectoren hebben over de reële getallen?"
+    choices: ["Geen enkele reële vector ongelijk aan nul wordt afgebeeld op een veelvoud van zichzelf", "Haar determinant is nul", "Rotaties zijn niet lineair", "Haar spoor is 1"]
+    explanation: "Elke vector ongelijk aan nul wordt over 90° gedraaid, dus hij is nooit evenwijdig aan zijn beeld. Over de complexe getallen verschijnen de eigenwaarden $\\pm i$."
+flashcards:
+  - front: "Nulruimte en bereik"
+    back: "$\\text{null}\\,T = \\{v : Tv = 0\\}$ (injectief dan en slechts dan als die $\\{0\\}$ is); $\\text{range}\\,T = \\{Tv\\}$ (surjectief dan en slechts dan als dat $V$ is); in eindig veel dimensies $\\text{dim}\\,V = \\text{dim}\\,(\\text{null}\\,T) + \\text{dim}\\,(\\text{range}\\,T)$."
+  - front: "Inverteerbaarheid"
+    back: "Een linkerinverse bestaat dan en slechts dan als T injectief is; een rechterinverse dan en slechts dan als T surjectief is; als beide bestaan, zijn ze gelijk. Eindig veel dimensies: injectief, surjectief en inverteerbaar zijn gelijkwaardig. Oneindig veel: inverteerbaar betekent beide."
+  - front: "Matrix van een operator"
+    back: "In een basis $v_1, \\dots, v_n$: $Tv_j = \\sum_iT_{ij}v_i$. Dan $b_i = \\sum_jT_{ij}a_j$ voor de componenten, en $(TS)_{ik} = \\sum_jT_{ij}S_{jk}$: de matrixvermenigvuldiging volgt uit het samenstellen van operatoren."
+leadsTo:
+  - "Eigenwaarden over de complexe getallen, en inproducten."
+---
+
+Dit college, gegeven door Aram Harrow terwijl Zwiebach weg was, gaat van vectorruimten over naar de afbeeldingen (maps) daartussen. Met operatoren beschrijft de quantummechanica (quantum mechanics) observabelen (observables), vooral de hamiltoniaan (Hamiltonian), en later ook toestanden (states), via dichtheidsmatrices (density matrices), en symmetrieën (symmetries), dus hun structuur doet ertoe (transcript, pagina's 1–25; aantekeningen hoofdstuk 3, paragraaf 2 en het begin van paragraaf 3). (Het materiaal van MIT voor dit college bestaat uit het opgenomen college en de aantekeningen van Zwiebach; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## Lineaire operatoren
+
+Een afbeelding $T$ van een vectorruimte $V$ naar een vectorruimte $W$ is **lineair** (linear) als ze sommen in sommen overvoert en veelvouden in veelvouden (transcript, pagina 2):
+
+<Formula label="Lineariteit" tex="T(u + v) = Tu + Tv, \qquad T(au) = a\,Tu" cite="reading2" at="p. 5" />
+
+voor alle vectoren $u$, $v$ en getallen $a$ in het lichaam (field) $F$. $T$ gedraagt zich dus als een vermenigvuldiging, en daarom laat je de haakjes in $T(u)$ meestal weg (elk element van een vector kwadrateren is bijvoorbeeld niet lineair). De lineaire afbeeldingen van $V$ naar zichzelf zijn de **operatoren** op $V$ (transcript, pagina's 2–3).
+
+**Voorbeelden** (transcript, pagina's 3–6):
+
+- Op reële veeltermen $p(x)$: **differentiëren**, $Tp = p'$, en **vermenigvuldigen met $x$**, $Sp = xp$.
+- Op oneindige rijen: de **linksverschuiving** $L(x_1, x_2, \dots) = (x_2, x_3, \dots)$, die het eerste element weggooit, en de **rechtsverschuiving** $R(x_1, x_2, \dots) = (0, x_1, x_2, \dots)$. Het nieuwe eerste element moet $0$ zijn, omdat een lineaire afbeelding (linear map) de nulvector (zero vector) altijd naar nul stuurt.
+- De **nuloperator** (zero operator), die alles naar $0$ stuurt, en de **identiteitsoperator** $I$, die elke vector naar zichzelf stuurt.
+
+De uitvoer hoeft de ruimte niet te vullen: de nuloperator beeldt alles af op één punt.
+
+## De algebra van operatoren
+
+De operatoren op $V$ vormen zelf een vectorruimte: sommen en veelvouden van operatoren zijn operatoren, en de nuloperator is haar nulelement (transcript, pagina 6). Je kunt ze ook **vermenigvuldigen**, door ze na elkaar toe te passen, $(ST)v = S(Tv)$. Dit product is **associatief** en heeft een neutraal element, maar inversen bestaan niet altijd en het is **niet commutatief** (transcript, pagina's 6–8). Met de veeltermoperatoren van hierboven (transcript, pagina 8):
+
+<Formula label="Twee operatoren die niet commuteren" tex="TS\,x^n = (n + 1)\,x^n, \qquad ST\,x^n = n\,x^n \quad\Longrightarrow\quad [T, S] = I" cite="reading2" at="eqs. (2.15)–(2.17)" />
+
+omdat de machten $x^n$ een basis van de veeltermen vormen. Dit is dezelfde structuur als bij $[\hat x, \hat p] = i\hbar$.
+
+## Nulruimte en bereik
+
+Twee deelruimten (subspaces) beschrijven het algemene gedrag van een operator (transcript, pagina's 9–11):
+
+<Formula label="Nulruimte en bereik" tex="\text{null}\,T = \{v \in V : Tv = 0\}, \qquad \text{range}\,T = \{Tv : v \in V\}" cite="reading2" at="eqs. (2.18), (2.19)" />
+
+Beide zijn deelruimten. De nulruimte bevat altijd $0$: voor de identiteitsoperator is ze alleen $\{0\}$, voor de nuloperator heel $V$, voor de rechtsverschuiving $\{0\}$, en voor de linksverschuiving elke rij van de vorm $(x_1, 0, 0, \dots)$.
+
+- $T$ is **injectief** (one-to-one) dan en slechts dan als (if and only if) $\text{null}\,T = \{0\}$: $Tu = Tv$ met $u \ne v$ zou betekenen dat $T(u - v) = 0$ met $u - v \ne 0$.
+- $T$ is **surjectief** (onto) dan en slechts dan als $\text{range}\,T = V$, en dat is gewoon de definitie.
+
+In eindig veel dimensies hangen de twee samen (transcript, pagina 11):
+
+<Formula label="Dimensiestelling (rank–nullity)" tex="\text{dim}\,V = \text{dim}\left(\text{null}\,T\right) + \text{dim}\left(\text{range}\,T\right)" cite="reading2" at="eq. (2.20)" />
+
+Intuïtief: van $n$ vrijheidsgraden (degrees of freedom) aan de invoer schakelt $T$ er een aantal uit, en de rest heeft nog invloed op de uitvoer. Maar de situatie is subtieler dan ze lijkt (transcript, pagina's 12–14). Voor de diagonaalmatrix (diagonal matrix) met elementen $3, 0, -1, 4$ wordt de nulruimte opgespannen door $e_2$ en het bereik door $e_1$, $e_3$, $e_4$: netjes loodrecht op elkaar. Voor de $2 \times 2$-matrix met een $1$ in de rechterbovenhoek en verder nullen zijn nulruimte en bereik **allebei** het opspansel (span) van $e_1$, en geen basistransformatie (change of basis) haalt ze uit elkaar. Nulruimte en bereik liggen aan verschillende kanten van de afbeelding (invoer en uitvoer), dus ze rechtstreeks vergelijken is misleidend.
+
+## Inversen
+
+$S$ is een **linkerinverse** (left inverse) van $T$ als $ST = I$, en $S'$ een **rechterinverse** (right inverse) als $TS' = I$. Als beide bestaan, zijn ze gelijk, $S = SI = S(TS') = (ST)S' = S'$, en is $T$ **inverteerbaar** (transcript, pagina's 14–15). Een linkerinverse bestaat precies wanneer $T$ injectief is (er is geen informatie verloren gegaan), en een rechterinverse precies wanneer $T$ surjectief is (de uitvoer bestrijkt alles), zie transcript, pagina's 15–16.
+
+In eindig veel dimensies maakt de dimensiestelling deze eigenschappen gelijkwaardig (transcript, pagina 16):
+
+<Formula label="Inverteerbaarheid" tex="\text{eindige dimensie:}\ T\ \text{injectief} \text{ dan en slechts dan als } T\ \text{surjectief} \text{ dan en slechts dan als } T\ \text{inverteerbaar}; \qquad \text{oneindig:}\ T\ \text{inverteerbaar} \text{ dan en slechts dan als } T\ \text{injectief en surjectief}" cite="reading2" at="eqs. (2.23), (2.24)" />
+
+In oneindig veel dimensies lopen ze uiteen (transcript, pagina 17). De **linksverschuiving** is surjectief maar niet injectief; de **rechtsverschuiving** is injectief maar niet surjectief, zoals een oneindig hotel waarvan het personeel, hoewel elke kamer bezet is, elke gast één kamer laat opschuiven om de eerste vrij te maken.
+
+## Matrices
+
+Kies een basis $v_1, \dots, v_n$. Vanwege de lineariteit (linearity) ligt $T$ vast door wat hij met de basisvectoren (basis vectors) doet, en elk beeld (image) is weer een combinatie daarvan (transcript, pagina's 18–19):
+
+<Formula label="Matrix van een operator" tex="Tv_j = \sum_{i=1}^nT_{ij}\,v_i" cite="reading2" at="eqs. (2.25)–(2.26)" />
+
+De getallen $T_{ij}$ vormen de **matrix** van $T$ in deze basis. Voor een vector $v = \sum_ja_jv_j$ is $Tv = \sum_ib_iv_i$ met $b_i = \sum_jT_{ij}a_j$: de vermenigvuldiging van een matrix met een vector (matrix-vector multiplication), afgeleid in plaats van aangenomen (transcript, pagina's 19–20). Het samenstellen van twee operatoren geeft op dezelfde manier $(TS)v_k = \sum_i\left(\sum_jT_{ij}S_{jk}\right)v_i$ (transcript, pagina's 20–21):
+
+<Formula label="Matrix van een product" tex="(TS)_{ik} = \sum_jT_{ij}S_{jk}" cite="reading2" at="eq. (2.32)" />
+
+Matrices stellen operatoren dus getrouw voor zodra een basis gekozen is; de identiteitsoperator is de matrix met 1'en op de diagonaal. Maar een basis is als een keuze van coördinaten, en de natuurkunde mag daar niet van afhangen. Grootheden zoals het **spoor** (trace) en de **determinant** zijn in elke basis hetzelfde; de aantekeningen bewijzen dat in vergelijkingen (2.47)–(2.48). Het zijn respectievelijk de som en het product van de eigenwaarden, en Harrow suggereert dat je op die manier veel basisonafhankelijke grootheden uit de eigenwaarden kunt opbouwen (transcript, pagina's 21–22). Niet allemaal: de hoekmatrix van hierboven en de nulmatrix hebben dezelfde eigenwaarden (allebei $0$) maar verschillende rangen (ranks).
+
+## Invariante deelruimten en eigenwaarden
+
+Een deelruimte $U$ is **invariant** onder $T$ als $T$ elke vector van $U$ weer in $U$ afbeeldt (transcript, pagina 23). $\{0\}$ en $V$ zijn dat altijd (de triviale gevallen). Een eendimensionale invariante deelruimte, opgespannen door een vector $u$, is een richting die $T$ behoudt: $Tu$ moet een veelvoud van $u$ zijn (transcript, pagina's 23–24),
+
+<Formula label="Eigenwaardevergelijking" tex="Tu = \lambda u, \qquad u \ne 0" cite="reading2" at="eq. (3.50)" />
+
+$\lambda$ is een **eigenwaarde** en $u$ een **eigenvector**. Wat $\lambda$ tot een eigenwaarde maakt, is dat een $u$ **ongelijk aan nul** de vergelijking oplost, want $u = 0$ lost haar voor elke $\lambda$ op. (De aantekeningen rekenen $0$ voor het gemak toch tot de eigenvectoren van $\lambda$, zodat die een deelruimte vormen.) De verzameling eigenwaarden is het **spectrum** van $T$, een woord dat in de hele wiskunde wordt gebruikt voor methoden die op eigenwaarden berusten.
+
+**Eigenwaarden hoeven niet te bestaan** (transcript, pagina's 24–25). Een rotatie van de driedimensionale reële ruimte over een hoek $\theta$ om de $z$-as,
+
+<Formula label="Rotatie om z" tex="T = \begin{pmatrix}\cos\theta & -\sin\theta & 0\\ \sin\theta & \cos\theta & 0\\ 0 & 0 & 1\end{pmatrix}" cite="reading1" at="p. 24" />
+
+heeft de eigenwaarde $1$ met een eigenvector langs $z$ en, voor een hoek die niet $0$ of $180°$ is, geen andere reële eigenvector. Een rotatie van het vlak over $90°$ heeft er helemaal geen. Complexe getallen toelaten verhelpt dit: elke veelterm valt over de complexe getallen in factoren uiteen, dus elke operator op een eindigdimensionale complexe ruimte heeft een eigenwaarde (de rechtsverschuiving laat zien dat het in oneindig veel dimensies anders is). Dat is het onderwerp van het volgende college.
+
+<WorkedExample title="Differentiëren en roteren als matrices">
+<Problem>
+(a) Neem de veeltermen van graad hoogstens 2, met basis $(1, x, x^2)$, en schrijf de matrix van $D = d/dx$ op. Bepaal de nulruimte en het bereik ervan en controleer de dimensiestelling. Is $D$ inverteerbaar? (b) Bepaal de complexe eigenwaarden en eigenvectoren van de rotatie over $90°$, $R = \begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix}$, en controleer ze met het spoor en de determinant.
+</Problem>
+<Step title="(a) Differentiëren">
+$D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$, dus de kolommen zijn de beelden: $D = \begin{pmatrix}0 & 1 & 0\\ 0 & 0 & 2\\ 0 & 0 & 0\end{pmatrix}$. De nulruimte bestaat uit de constanten (dimensie 1) en het bereik uit de veeltermen van graad hoogstens 1 (dimensie 2): $1 + 2 = 3$. $D$ is niet injectief, dus niet inverteerbaar; inderdaad is $D^3 = 0$, en zijn enige eigenwaarde is $0$.
+</Step>
+<Step title="(b) Rotatie">
+$R\begin{pmatrix}1\\ -i\end{pmatrix} = \begin{pmatrix}i\\ 1\end{pmatrix} = i\begin{pmatrix}1\\ -i\end{pmatrix}$, dus $\lambda = i$ met eigenvector $(1, -i)$; net zo $\lambda = -i$ met $(1, i)$. Spoor $0 = i + (-i)$ en determinant $1 = i \times (-i)$, zoals de som en het product van de eigenwaarden horen te zijn.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een lineaire operator voert sommen over in sommen en veelvouden in veelvouden; voorbeelden zijn $d/dx$ en vermenigvuldigen met $x$ op veeltermen (met $[d/dx, x] = I$), de links- en rechtsverschuiving, $0$ en $I$.
+- Operatoren vormen een vectorruimte met een associatief, niet-commutatief product.
+- Nulruimte en bereik: injectief dan en slechts dan als de nulruimte $\{0\}$ is, surjectief dan en slechts dan als het bereik $V$ is; $\text{dim}\,V = \text{dim}\,(\text{null}) + \text{dim}\,(\text{range})$ in eindig veel dimensies, waar injectief, surjectief en inverteerbaar samenvallen. De verschuivingen laten zien dat ze in oneindig veel dimensies verschillen.
+- Een basis geeft een matrix, $Tv_j = \sum_iT_{ij}v_i$, en de matrixvermenigvuldiging volgt; spoor en determinant zijn basisonafhankelijk.
+- Invariante deelruimten van dimensie één geven eigenvectoren, $Tu = \lambda u$ met $u \ne 0$; reële rotaties hoeven er geen te hebben.
