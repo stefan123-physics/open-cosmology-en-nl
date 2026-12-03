@@ -1,0 +1,134 @@
+---
+translatedFrom: "a10823d20bd9"
+status: reviewed
+title: Gedempte vrije oscillatoren
+summary: "Veel systemen volgen dezelfde vergelijking μẍ = −κx met een gegeneraliseerde massa en veerconstante: een LC-kring (Q voor x, L voor m, 1/C voor k, ω₀ = 1/√(LC)) en een staaf die aan een spijker slingert. De energie ½μẋ² + ½κx² van een harmonische oscillator is constant, ½κA², en gaat heen en weer tussen kinetische en potentiële vorm. De staaf met lengte l (I = ⅓ml²) geeft θ̈ = −ω₀² sin θ met ω₀ = √(3g/2l); voor kleine hoeken is sin θ ≈ θ (99,99% bij 1°; 99,9% bij 5°; 99,5% bij 10°) en is ze een harmonische oscillator. Een remmend krachtmoment −bθ̇, evenredig gekozen met de hoeksnelheid omdat je dat kunt oplossen, geeft θ̈ + γθ̇ + ω₀²θ = 0 met γ = 3b/ml². De proefoplossing z = e^(iαt) geeft −α² + iγα + ω₀² = 0, dus α = iγ/2 ± √(ω₀² − γ²/4). Ondergedempt (ω₀² > γ²/4): θ = Ae^(−γt/2) cos(ωt + φ) met ω = √(ω₀² − γ²/4) < ω₀, een exponentieel krimpende trilling die oneindig vaak door nul gaat (in het complexe vlak een spiraal); de massa met een hoed trilt langzamer, zoals de meeste stemmen in de zaal voorspelden. Kritisch gedempt (ω₀² = γ²/4): θ = (A + Bt)e^(−γt/2), die hoogstens één keer door nul gaat: het ontwerp voor deurdrangers en de vering van auto's. Overgedempt (ω₀² < γ²/4): θ = A₁e^(−Γ₁t) + A₂e^(−Γ₂t), zonder trilling. Met een weerstandskracht blijft de energie niet meer behouden."
+quiz:
+  - question: "Hoe hangt de totale energie van een ongedempte oscillator af van de amplitude $A$?"
+    choices: ["Ze is evenredig met $A^2$: $E = \\frac12\\kappa A^2$", "Ze is evenredig met $A$", "Ze hangt niet af van $A$", "Ze schommelt in de tijd"]
+    explanation: "$E = \\frac12\\mu\\dot x^2 + \\frac12\\kappa x^2 = \\frac12\\kappa A^2(\\sin^2 + \\cos^2) = \\frac12\\kappa A^2$, constant in de tijd."
+  - question: "Wat is de trillingsfrequentie van een ondergedempte oscillator?"
+    choices: ["$\\omega_0$", "$\\sqrt{\\omega_0^2 - \\gamma^2/4}$, iets kleiner dan $\\omega_0$", "$\\omega_0 + \\gamma/2$", "$\\gamma/2$"]
+    explanation: "De weerstandskracht vertraagt de trilling: $\\omega = \\sqrt{\\omega_0^2 - \\gamma^2/4} < \\omega_0$, zoals de massa met de hoed liet zien."
+  - question: "De vering van een auto moet…"
+    choices: ["ondergedempt zijn, zodat ze vrij trilt", "overgedempt zijn met een oneindige weerstandskracht", "ongedempt zijn", "kritisch gedempt zijn, om snel naar het evenwicht terug te keren zonder te trillen"]
+    explanation: "Een ondergedempte vering blijft deinen; sterk overgedempt geeft bij een hobbel nauwelijks mee. Kritische demping keert het snelst terug zonder te trillen."
+  - question: "Als $\\omega_0^2 < \\gamma^2/4$, is de beweging…"
+    choices: ["een trilling met een groeiende amplitude", "$(A + Bt)e^{-\\gamma t/2}$", "een som van twee afnemende exponentiële functies, zonder trilling", "een zuivere cosinus"]
+    explanation: "Overgedempt: $\\theta = A_1e^{-\\Gamma_1t} + A_2e^{-\\Gamma_2t}$ met $\\Gamma_1$ en $\\Gamma_2$ gelijk aan $\\gamma/2 \\pm \\sqrt{\\gamma^2/4 - \\omega_0^2}$."
+flashcards:
+  - front: "Gegeneraliseerde oscillator"
+    back: "$\\mu\\ddot x = -\\kappa x$, $\\omega_0 = \\sqrt{\\kappa/\\mu}$. LC-kring: $Q$, $L$, $1/C$ in plaats van $x$, $m$, $k$."
+  - front: "Gedempte bewegingsvergelijking"
+    back: "$\\ddot\\theta + \\gamma\\dot\\theta + \\omega_0^2\\theta = 0$; de proefoplossing $e^{i\\alpha t}$ geeft $\\alpha = i\\gamma/2 \\pm \\sqrt{\\omega_0^2 - \\gamma^2/4}$."
+  - front: "Drie gevallen van demping"
+    back: "Onder ($\\omega_0^2 > \\gamma^2/4$): $Ae^{-\\gamma t/2}\\cos(\\omega t + \\phi)$. Kritisch (=): $(A + Bt)e^{-\\gamma t/2}$. Over (<): $A_1e^{-\\Gamma_1t} + A_2e^{-\\Gamma_2t}$."
+leadsTo:
+  - "De gedempte oscillator aandrijven met een externe kracht: inschakelverschijnselen en resonantie."
+---
+
+De massa aan een veer van vorige keer volgde de wet van Hooke (Hooke's law); dit college voegt energie toe, meer systemen van dezelfde soort, en dan de kracht die nog ontbrak: de weerstandskracht (drag) (transcript, pagina's 1–3). Een herinnering uit het spreekuur: ligt het minimum van de potentiaal (potential) bij $x = L$ in plaats van bij $0$, dan maak je de Taylorontwikkeling (Taylor expansion) van de pagina over de [harmonische oscillator](/courses/8-03/harmonic-oscillator) (harmonic oscillator) rond $L$ (pagina's 1–2).
+
+## Eén vergelijking, veel systemen
+
+**Een LC-kring** (LC circuit) (aantekeningen, pagina 1). Neem de stroom met de klok mee als positief, $I = dQ/dt$, met $I(0) = I_{\text{initial}}$ en $Q(0) = 0$. De spanningsvallen (voltage drops) over de spoel (inductor) en de condensator (capacitor) zijn samen nul:
+
+<Formula label="LC-kring" tex="L\frac{dI}{dt} + \frac{Q}{C} = 0 \quad\Longrightarrow\quad \ddot Q + \frac{1}{LC}\,Q = 0, \qquad \omega_0 = \frac{1}{\sqrt{LC}}" cite="reading1" at="p. 1" />
+
+De oplossing is $Q(t) = A\cos(\omega_0t + \phi)$, en de beginvoorwaarden (initial conditions) geven $\phi = -\pi/2$, $A = I_{\text{initial}}/\omega_0$, dus $Q(t) = (I_{\text{initial}}/\omega_0)\sin\omega_0t$ (aantekeningen, pagina 1). Vergelijk je met de veer, dan speelt $L$ de massa, $1/C$ de veerconstante (spring constant) en $Q$ de coördinaat. In het algemeen (aantekeningen, pagina 1):
+
+<Formula label="Gegeneraliseerde oscillator" tex="\mu\,\frac{d^2x}{dt^2} = -\kappa x" cite="reading1" at="p. 1" />
+
+met een gegeneraliseerde massa (generalised mass) $\mu$, coördinaat $x$ en veerconstante $\kappa$.
+
+**Energie** (aantekeningen, pagina 2; transcript, pagina's 2–3). De kinetische energie (kinetic energy) en de potentiële energie (potential energy) zijn $\frac12\mu\dot x^2$ en $\frac12\kappa x^2$. Met $x = A\cos(\omega_0t + \phi)$ en $\omega_0^2 = \kappa/\mu$:
+
+<Formula label="Totale energie" tex="E = \tfrac12\mu A^2\omega_0^2\sin^2(\omega_0t + \phi) + \tfrac12\kappa A^2\cos^2(\omega_0t + \phi) = \tfrac12\kappa A^2" cite="reading1" at="p. 2, eq. 2" />
+
+De energie is evenredig met het kwadraat van de amplitude en met de veerconstante, en ze is **constant**: ze stroomt heen en weer tussen kinetische en potentiële vorm, maar de som verandert nooit (transcript, pagina's 2–3).
+
+## Een staaf aan een spijker
+
+Een homogene staaf (uniform rod) met lengte $l$ hangt aan een spijker; haar massamiddelpunt (centre of mass) ligt op $l/2$ (transcript, pagina 3). Coördinaten: $\theta$ gemeten vanaf de verticaal omlaag, tegen de klok in positief; de beginvoorwaarden zijn $\theta(0) = \theta_{\text{initial}}$ en $\dot\theta(0) = 0$ (aantekeningen, pagina 2; transcript, pagina 4). De zwaartekracht op het massamiddelpunt geeft het krachtmoment (torque) $\tau = -mg\frac{l}{2}\sin\theta$ (pagina 4). (In de pauze merkten studenten op dat de vector $\vec R$ voor dit teken van de spijker naar het massamiddelpunt moet wijzen, en Lee verbeterde dat; pagina 11.) Met $I = \frac13ml^2$ voor een homogene staaf geeft $\tau = I\ddot\theta$ (aantekeningen, pagina 3; transcript, pagina 5)
+
+<Formula label="Bewegingsvergelijking van de staaf" tex="\ddot\theta = -\frac{3g}{2l}\sin\theta = -\omega_0^2\sin\theta, \qquad \omega_0 = \sqrt{\frac{3g}{2l}}" cite="reading1" at="p. 3" />
+
+Dit is exact, ook voor grote hoeken, maar "het leven is zwaar": er is geen eenvoudige oplossing (aantekeningen, pagina 3; transcript, pagina 5). Een computer kan de vergelijking oplossen; neem hier het geval van **kleine hoeken**, $\sin\theta \approx \theta$, en dat is een heel goede benadering (aantekeningen, pagina 3):
+
+<Formula label="Nauwkeurigheid bij kleine hoeken" tex="\frac{\sin\theta}{\theta} = 0.9999\ (1°), \qquad 0.999\ (5°), \qquad 0.995\ (10°)" cite="reading1" at="p. 3" />
+
+Dat is 99,99%; 99,9% en 99,5%. (In het college wordt de waarde bij 5° uitgesproken als 99%; de aantekeningen geven 99,9%, en dat klopt.) De vergelijking wordt $\ddot\theta = -\omega_0^2\theta$, die vorige keer is opgelost: $\theta(t) = \theta_{\text{initial}}\cos\omega_0t$ (aantekeningen, pagina 3; transcript, pagina 6).
+
+## De weerstandskracht erbij
+
+Echte trillingen sterven uit: er ontbreekt iets (transcript, pagina's 6–7). Voeg een remmend krachtmoment (drag torque) toe (aantekeningen, pagina 3):
+
+<Formula label="Remmend krachtmoment" tex="\tau_{\text{drag}}(t) = -b\,\dot\theta(t)" cite="reading1" at="p. 3" />
+
+Door het minteken werkt het de beweging tegen; evenredigheid met $\dot\theta$ is gekozen omdat de vergelijking dan oplosbaar is, en de werkelijkheid ligt ergens tussen $\dot\theta$ en $\dot\theta^2$, maar dit model werkt goed voor de demonstraties (transcript, pagina 7). Met de kleinehoekbenadering (small-angle approximation; aantekeningen, pagina 4):
+
+<Formula label="Gedempte bewegingsvergelijking" tex="\ddot\theta + \gamma\dot\theta + \omega_0^2\theta = 0, \qquad \omega_0^2 = \frac{3g}{2l}, \qquad \gamma = \frac{3b}{ml^2}" cite="reading1" at="p. 4" />
+
+**Een stemming** (transcript, pagina 8). Twee gelijke massa's, elk aan een veer, waarvan er één een "Mexicaanse hoed" draagt die de lucht opzij duwt. Laat de hoed de frequentie ongewijzigd (11 stemmen), verlaagt hij haar (17) of verhoogt hij haar (2)?
+
+**Oplossen met complexe getallen** (aantekeningen, pagina 4; transcript, pagina 9). Schrijf $\theta = \text{Re}[z]$ met $z = e^{i\alpha t}$, die het differentiëren overleeft. Dan is $(-\alpha^2 + i\gamma\alpha + \omega_0^2)e^{i\alpha t} = 0$, en $e^{i\alpha t}$ is nooit nul, dus
+
+<Formula label="Karakteristieke vergelijking" tex="\alpha^2 - i\gamma\alpha - \omega_0^2 = 0, \qquad \alpha = \frac{i\gamma}{2} \pm \sqrt{\omega_0^2 - \frac{\gamma^2}{4}}" cite="reading1" at="p. 4" />
+
+Voor de wortel zijn er drie mogelijkheden (aantekeningen, pagina 4). Dezelfde vergelijking wordt vanuit de wiskunde opgelost in [gedempte trillingen](/courses/18-03/damped-oscillations) van 18.03.
+
+## Ondergedempt: ω₀² > γ²/4
+
+Kleine demping. Definieer $\omega^2 = \omega_0^2 - \gamma^2/4$; dan is $z_\pm = e^{-\gamma t/2}e^{\pm i\omega t}$, en de reële combinaties $\frac12(z_+ + z_-)$ en $-\frac i2(z_+ - z_-)$ geven $e^{-\gamma t/2}\cos\omega t$ en $e^{-\gamma t/2}\sin\omega t$ (aantekeningen, pagina 4; transcript, pagina's 10, 12):
+
+<Formula label="Ondergedempte oplossing" tex="\theta(t) = e^{-\gamma t/2}(a\cos\omega t + b\sin\omega t) = Ae^{-\gamma t/2}\cos(\omega t + \phi), \qquad \omega = \sqrt{\omega_0^2 - \frac{\gamma^2}{4}}" cite="reading1" at="p. 4" />
+
+Twee constanten, dus volgens de uniciteit (uniqueness) is dit de oplossing (transcript, pagina 10). De beginvoorwaarden geven $\tan\phi = -\gamma/2\omega$ en $A = \theta_{\text{initial}}/\cos\phi$ (aantekeningen, pagina 5). Wat ze voorspelt (transcript, pagina's 10–12):
+
+- de amplitude $Ae^{-\gamma t/2}$ neemt exponentieel af, maar wordt nooit nul;
+- de beweging trilt nog steeds en gaat oneindig vaak door nul;
+- de frequentie $\omega$ is **kleiner** dan $\omega_0$.
+
+Het experiment stemt ermee overeen: de massa met de hoed trilt langzamer, zoals 17 studenten in de zaal voorspelden (pagina 11). In het complexe vlak (complex plane) wordt de cirkel van het vorige college een **spiraal**, die draait terwijl ze naar de oorsprong krimpt (pagina's 12–13).
+
+## Kritisch gedempt: ω₀² = γ²/4
+
+Nu is $\omega = 0$ en houdt het systeem op met trillen (aantekeningen, pagina 5; transcript, pagina 13). Als $\omega \to 0$, gaat $e^{-\gamma t/2}\cos\omega t \to e^{-\gamma t/2}$, maar $e^{-\gamma t/2}\sin\omega t \to 0$, en daar heb je niets aan; eerst delen door $\omega$ geeft $e^{-\gamma t/2}\frac{\sin\omega t}{\omega} \to te^{-\gamma t/2}$ (pagina's 13–14). Dus
+
+<Formula label="Kritisch gedempte oplossing" tex="\theta(t) = (A + Bt)\,e^{-\gamma t/2}" cite="reading1" at="p. 5" />
+
+Er is geen trilling: het systeem gaat hoogstens één keer door nul, bijvoorbeeld na een stevige duw aan het begin (transcript, pagina 14). Deurdrangers (door closers) zijn zo ontworpen dat de deur snel terugkeert naar de gesloten stand (aantekeningen, pagina 6; transcript, pagina's 14–15).
+
+## Overgedempt: ω₀² < γ²/4
+
+Een enorme demping, zoals in water (transcript, pagina 15). Nu is $\alpha = i\Gamma$, met twee waarden $\Gamma_1$ en $\Gamma_2$ (aantekeningen, pagina 6; de aantekeningen noemen ze $\Gamma_\pm$, met $\Gamma_1 = \Gamma_+$, $\Gamma_2 = \Gamma_-$, en de amplitudes $A_\pm$ heten hier $A_1$, $A_2$):
+
+<Formula label="Overgedempte oplossing" tex="\Gamma_1 = \frac{\gamma}{2} + \sqrt{\frac{\gamma^2}{4} - \omega_0^2}, \quad \Gamma_2 = \frac{\gamma}{2} - \sqrt{\frac{\gamma^2}{4} - \omega_0^2}, \qquad \theta(t) = A_1e^{-\Gamma_1t} + A_2e^{-\Gamma_2t}" cite="reading1" at="p. 6" />
+
+Twee afnemende exponentiële functies, geen trilling; weer gaat het systeem hoogstens één keer door nul en kruipt het daarna terug (transcript, pagina's 15–16). Een slingergewicht van magneten laat dat zien: de weerstandskracht is reusachtig, het gaat één keer door nul en nadert die daarna langzaam (pagina 16).
+
+**Twee vragen** (transcript, pagina's 16–17). Een torsieslinger (torsion pendulum) met magnetische remming trilt een paar keer en staat dan stil: ondergedempt (underdamped), omdat hij meerdere keren door nul gaat. En de vering van een auto (car suspension)? Ondergedempt laat de auto blijven deinen; sterk overgedempt (overdamped) laat elke hobbel hard doorkomen; **kritisch gedempt** (critically damped) is het juiste ontwerp (pagina 17).
+
+Zonder weerstandskracht blijft de energie behouden; met de weerstandskracht $-bv$ niet, omdat de hoed energie aan de lucht afgeeft. Waarom gedragen zulke op elkaar lijkende vergelijkingen zich zo verschillend? Lee laat dat als denkvraag over (pagina's 17–18).
+
+<WorkedExample title="Een eigen gedempte veer">
+<Problem>
+Een massa van $0.50$ kg aan een veer met $k = 50$ N/m ondervindt een weerstandskracht $-bv$ met $b = 1.0$ kg/s, dus $\ddot x + \gamma\dot x + \omega_0^2x = 0$ met $\gamma = b/m$. Bepaal $\omega_0$, $\gamma$ en de gedempte hoekfrequentie $\omega$; de tijd waarin de amplitude halveert; en de $b$ voor kritische demping.
+</Problem>
+<Step title="Hoekfrequenties">
+$\omega_0 = \sqrt{50/0.50} = 10$ rad/s en $\gamma = 1.0/0.50 = 2.0$ s⁻¹. Omdat $\omega_0^2 = 100 > \gamma^2/4 = 1$, is de beweging ondergedempt, met $\omega = \sqrt{100 - 1} = \sqrt{99} \approx 9.95$ rad/s: slechts een half procent onder $\omega_0$.
+</Step>
+<Step title="Halveringstijd">
+De amplitude is $Ae^{-\gamma t/2}$, dus ze halveert als $e^{-t} = \frac12$: $t = \ln 2 \approx 0.69$ s, ongeveer één volledige trilling ($2\pi/\omega \approx 0.63$ s). De energie, evenredig met het kwadraat van de amplitude, daalt ruwweg als $e^{-\gamma t}$, gemiddeld over een trilling.
+</Step>
+<Step title="Kritische demping">
+Kritisch als $\gamma^2/4 = \omega_0^2$, dat wil zeggen $\gamma = 2\omega_0 = 20$ s⁻¹, dus $b = m\gamma = 0.50 \times 20 = 10$ kg/s, tien keer de huidige weerstandskracht.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Veer, LC-kring en slingerende staaf volgen allemaal $\mu\ddot x = -\kappa x$; zonder weerstandskracht is de energie $\frac12\kappa A^2$ constant.
+- De staaf volgt $\ddot\theta = -\omega_0^2\sin\theta$; voor kleine hoeken is $\sin\theta \approx \theta$.
+- Het remmende krachtmoment $-b\dot\theta$: $\ddot\theta + \gamma\dot\theta + \omega_0^2\theta = 0$, opgelost met $e^{i\alpha t}$.
+- Ondergedempt: afnemende trilling met $\omega = \sqrt{\omega_0^2 - \gamma^2/4}$. Kritisch: $(A + Bt)e^{-\gamma t/2}$. Overgedempt: twee afnemende exponentiële functies.

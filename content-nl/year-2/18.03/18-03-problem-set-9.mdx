@@ -1,0 +1,1143 @@
+---
+translatedFrom: "e194feaa2f35"
+status: reviewed
+title: "Opgavenset 9: complexe en herhaalde eigenwaarden, fasebeelden in het spoor-determinantvlak, en de matrixexponentiaal"
+summary: Drie opgaven over lineaire stelsels van eerste orde. Je lost een model van wezels en woelmuizen met complexe eigenwaarden op en volgt de spiraal ervan, en je bestudeert een matrix met een herhaalde eigenwaarde die volledig is voor één waarde van een element en defect voor alle andere; je laat één element van een matrix variëren en benoemt alle negen fasebeelden die ze doorloopt, aan de hand van het spoor en de determinant; en je berekent matrixexponentialen voor de matrix van een complex getal, voor een begeleidende matrix, en uit twee gegeven normaalmodes.
+---
+
+Deze set oefent drie lessen: [herhaalde en complexe eigenwaarden (eigenvalues)](/courses/18-03/repeated-and-complex-eigenvalues), [de oplossingen van lineaire 2 × 2-stelsels (systems) schetsen](/courses/18-03/sketching-linear-systems) en [de matrixexponentiaal (matrix exponential)](/courses/18-03/matrix-exponentials). Ze volgt Problem Set 9 van MIT, in onze eigen woorden.
+
+Het blad van MIT heeft twee delen. Deel II bevat de drie eigen opgaven van MIT (79 punten), en de uitwerkingen van MIT staan op OpenCourseWare. Alle drie staan hieronder uitgeschreven, met hints en uitwerkingen in onze eigen woorden, volgens de methode van de uitwerkingen van MIT en opnieuw onafhankelijk gecontroleerd. Waar de uitwerkingen van MIT een stuk weglaten, is de uitwerking van onszelf, en de pagina zegt dat. Deel I (bij MIT 20 punten) is een lijst kortere oefeningen; de laatste paragraaf van deze pagina somt die op.
+
+MIT geeft bij elke opgave de dag van haar college in de kalender van het voorjaar van 2010, en die nummers verschillen van de collegenummers van deze site. Opgave 34 van MIT hoort hier bij college 26, Opgave 35 bij college 27, en Opgave 36 bij college 29 (ze gebruikt ook de fundamentaalmatrix (fundamental matrix) van [college 28](/courses/18-03/variation-of-parameters-systems)). De kalender op het blad noemt ook een college over niet-lineaire stelsels, maar deze set heeft daarover geen opgave.
+
+MIT schreef de Opgaven 34(b) en 35 voor een van de *Mathlets* van het vak, een klein interactief programma dat Linear Phase Portraits: Matrix Entry heet ([de Mathlets-pagina van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/mathlets/)). Het tekent de banen (trajectories) van een stelsel voor een matrix die je met vier schuifregelaars instelt. Je hebt het hier niet nodig: alles wat MIT van het scherm afleest, kun je op papier uitwerken, en de uitwerkingen hebben grafieken die op deze pagina uit de formules berekend zijn. Die grafieken zijn van onszelf. Als je wilt, controleer je je schetsen met een willekeurig programma dat grafieken tekent.
+
+## Woorden in deze set
+
+Het stelsel wordt geschreven als $\dot{\vec u} = A\vec u$, met $\vec u = (x, y)$ en een punt voor de afgeleide naar $t$ (de lessen schrijven $\vec x\,' = A\vec x$). Het blad van MIT gebruikt een paar woorden die de lessen niet gebruiken, of alleen terloops:
+
+- Een **normaalmode** (normal mode) is een oplossing van de vorm $e^{\lambda t}\vec v$, met $\lambda$ een getal en $\vec v$ een constante vector: een eigenwaarde van $A$ met een van haar eigenvectoren.
+- Een **eigenlijn** (eigenline) is de rechte lijn door de oorsprong langs een reële eigenvector. Een oplossing die erop begint, blijft erop.
+- Een **baan** is de kromme die een oplossing $(x(t), y(t))$ in het $(x, y)$-vlak doorloopt, en het **fasebeeld** (phase portrait) is de afbeelding van alle banen, met pijlen voor de richting van de tijd.
+- Het **spoor** (trace) $\operatorname{tr}A$ van een matrix is de som van haar twee diagonaalelementen.
+- "Stabiel" (stable) en "instabiel" (unstable) staan voor wat de lessen "put" (sink) en "bron" (source) noemen (de Mathlet van MIT gebruikt de woorden van de lessen).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `exp(t/2)*cos(3*t/2)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `a`, `b` en `t` voor $a$, $b$ en $t$, `exp(3*t)` voor $e^{3t}$, en `sin(t)` en `cos(t)` voor de sinus en de cosinus. Een getalvak wil een decimaal getal, en de vraag zegt hoe nauwkeurig je waarde moet zijn: houd tijdens het werk alle cijfers aan die je rekenmachine laat zien. De punten van de Opgaven 34 en 36 zijn die van MIT, overgenomen uit zijn uitwerkingen. Hoe de 18 punten van Opgave 34(a) en de 9 punten van Opgave 36(c) over hun stukken verdeeld zijn, is van onszelf, en dat geldt ook voor de verdeling van Opgave 35 over haar onderdelen (a) en (b): zie daar. Hoe de punten van een onderdeel over zijn antwoordvakken verdeeld zijn, is ook van onszelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen die je vragen iets te schetsen of te becommentariëren, hebben geen antwoordvak, of een vak voor maar een stuk ervan: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 34
+
+<Exercise id="p34" title="Complexe en herhaalde eigenwaarden" points={26} mit="Part II, Problem 34">
+
+Onderdeel (a) gaat over langstaartwezels en weidewoelmuizen op een eiland. Biologen meten beide populaties vanaf een basisniveau (baseline), in honderdtallen dieren: $x(t)$ voor de wezels en $y(t)$ voor de woelmuizen. Dus $x = 5$ betekent 500 wezels meer dan het basisniveau, en $y = -5$ betekent 500 woelmuizen minder dan het basisniveau. Het model van MIT voor de twee is
+
+<Formula label="Wezels en woelmuizen" tex="\dot x = 0.5\,x + y, \qquad \dot y = -2.25\,x + 0.5\,y" cite="mit" at="Part II, Problem 34(a), p. 1" />
+
+Zonder de andere soort groeit elk van beide met de groeiconstante $0.5$. De kruistermen (cross terms) zeggen dat extra woelmuizen goed zijn voor de wezels, en dat extra wezels heel slecht zijn voor de woelmuizen. MIT deelt onderdeel (a) niet verder op; de drie stukken hieronder, met elk 6 punten, zijn onze verdeling van zijn 18 punten.
+
+<Part label="a (i)" points={6}>
+
+Schrijf het stelsel als $\dot{\vec u} = A\vec u$. Bepaal de eigenwaarden van $A$. Bepaal voor een van de twee een eigenvector en de exponentiële oplossing $e^{\lambda t}\vec v$. Neem daarna het reële deel en het imaginaire deel ervan om twee reële oplossingen te krijgen.
+
+<Hint>
+
+De karakteristieke veelterm (characteristic polynomial) van een 2 × 2-matrix is $\lambda^2 - (\operatorname{tr}A)\,\lambda + \det A$. Hier zijn de wortels ervan niet reëel.
+
+</Hint>
+
+<Hint>
+
+Vul voor de eigenvector de eigenwaarde in de eerste rij van $(A - \lambda I)\vec v = 0$ in en kies het eerste element van $\vec v$ gelijk aan $1$. Vermenigvuldig daarna $\vec v$ met $e^{\lambda t} = e^{pt}(\cos qt + i\sin qt)$ en verzamel de termen zonder $i$ en de termen met $i$.
+
+</Hint>
+
+<Answer id="p34-re" label="De eigenwaarden zijn $p \pm qi$ met $q > 0$. $p =$" value="0.5" tolerance="0.005" calc="p34-re" />
+
+<Answer id="p34-im" label="$q =$" value="1.5" tolerance="0.005" calc="p34-im" />
+
+<Answer id="p34-vec" label="Voor de eigenwaarde $p + qi$ heeft de eigenvector met eerste element $1$ als tweede element"
+  choices={["3i/2", "−3i/2", "3/2", "2i/3"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Zoals in [de les](/courses/18-03/repeated-and-complex-eigenvalues): een complexe eigenwaarde en haar eigenvector geven één complexe oplossing, en het reële en het imaginaire deel daarvan zijn twee reële oplossingen.
+
+<Step title="De eigenwaarden">
+
+De matrix is $A = \begin{pmatrix} 0.5 & 1 \\ -2.25 & 0.5 \end{pmatrix}$, met spoor $1$ en determinant $0.25 + 2.25 = 2.5$:
+
+<Formula label="Karakteristieke veelterm" tex="p_A(\lambda) = \lambda^2 - \lambda + 2.5, \qquad \lambda = \frac{1 \pm \sqrt{1 - 10}}{2} = \frac{1 \pm 3i}{2}" cite="solutions" at="Problem 34(a), p. 1" />
+
+Dus $p = 0.5$ en $q = 1.5$.
+
+</Step>
+
+<Step title="Een eigenvector">
+
+Neem $\lambda_1 = \dfrac{1 + 3i}{2}$. De eerste rij van $(A - \lambda_1I)\vec v = 0$ luidt $-\dfrac{3i}{2}\,v_1 + v_2 = 0$, dus
+
+<Formula label="Eigenvector en normaalmode" tex="\vec v = \begin{pmatrix} 1 \\ 3i/2 \end{pmatrix}, \qquad e^{(1 + 3i)t/2}\begin{pmatrix} 1 \\ 3i/2 \end{pmatrix}" cite="solutions" at="Problem 34(a), p. 1" />
+
+(De tweede rij, $-\dfrac{9}{4}\,v_1 - \dfrac{3i}{2}\,v_2 = 0$, zegt hetzelfde: ze is de eerste rij maal $-\dfrac{3i}{2}$.)
+
+</Step>
+
+<Step title="Twee reële oplossingen">
+
+Schrijf $e^{(1 + 3i)t/2} = e^{t/2}\left(\cos\dfrac{3t}{2} + i\sin\dfrac{3t}{2}\right)$ en vermenigvuldig uit. Het tweede element is $\dfrac{3i}{2}\,e^{t/2}\left(\cos\dfrac{3t}{2} + i\sin\dfrac{3t}{2}\right) = e^{t/2}\left(-\dfrac{3}{2}\sin\dfrac{3t}{2} + \dfrac{3i}{2}\cos\dfrac{3t}{2}\right)$. Het reële en het imaginaire deel zijn
+
+<Formula label="Twee reële oplossingen" tex="\vec u_1 = e^{t/2}\begin{pmatrix} \cos(3t/2) \\ -\frac{3}{2}\sin(3t/2) \end{pmatrix}, \qquad \vec u_2 = e^{t/2}\begin{pmatrix} \sin(3t/2) \\ \frac{3}{2}\cos(3t/2) \end{pmatrix}" cite="solutions" at="Problem 34(a), p. 1" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vul $\vec u_1$ in de eerste vergelijking in. De $x$ ervan heeft als afgeleide $e^{t/2}\left(\frac{1}{2}\cos\frac{3t}{2} - \frac{3}{2}\sin\frac{3t}{2}\right)$, en $0.5\,x + y$ is dezelfde uitdrukking. De andere drie controles (de tweede vergelijking, en beide vergelijkingen voor $\vec u_2$) gaan op dezelfde manier.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="a (ii)" points={6}>
+
+Bij $t = 0$ zijn er 100 wezels meer dan het basisniveau, en de woelmuizen zitten op hun basisniveau. Los dit beginwaardeprobleem (initial value problem) op. Neemt het aantal wezels toe bij $t = 0$? En het aantal woelmuizen? Wanneer is het aantal woelmuizen weer gelijk aan zijn basisniveau, als dat ooit gebeurt?
+
+<Hint>
+
+In de eenheden van de opgave zijn de beginwaarden $x(0) = 1$ en $y(0) = 0$. Bekijk je twee reële oplossingen bij $t = 0$ voordat je constanten gaat oplossen.
+
+</Hint>
+
+<Hint>
+
+Voor de vraag over toenemen heb je de oplossing helemaal niet nodig: het stelsel zelf geeft $\dot x(0)$ en $\dot y(0)$ uit $x(0)$ en $y(0)$. Bepaal voor de laatste vraag de eerste $t > 0$ waarbij $y(t) = 0$.
+
+</Hint>
+
+<Answer id="p34-x" label="$x(t) =$" expr="exp(t/2)*cos(3*t/2)"
+  vars={{ t: [-2, 2] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "cos(3*t/2)", hint: "Je antwoord groeit nooit. Het reële deel 1/2 van de eigenwaarden zet een factor e^(t/2) in elke oplossing." },
+    { expr: "exp(t/2)*sin(3*t/2)", hint: "Bij t = 0 is jouw x gelijk aan 0, maar er zijn 100 wezels meer dan het basisniveau: x(0) = 1." },
+    { expr: "exp(3*t/2)*cos(t/2)", hint: "Je hebt de twee delen van de eigenwaarde verwisseld: het reële deel 1/2 hoort in de exponentiële functie en het imaginaire deel 3/2 in de cosinus." }
+  ]} />
+
+<Answer id="p34-y" label="$y(t) =$" expr="-(3/2)*exp(t/2)*sin(3*t/2)"
+  vars={{ t: [-2, 2] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "(3/2)*exp(t/2)*sin(3*t/2)", hint: "Jouw y begint met de helling +2,25. De tweede vergelijking geeft ẏ(0) = −2,25·x(0) + 0,5·y(0), en dat is negatief." },
+    { expr: "-exp(t/2)*sin(3*t/2)", hint: "Jouw y begint met de helling −1,5. De tweede vergelijking geeft ẏ(0) = −2,25: het tweede element van de eigenvector brengt nog een factor 3/2 mee." },
+    { expr: "-(3/2)*exp(t/2)*cos(3*t/2)", hint: "Bij t = 0 is jouw y gelijk aan −1,5, maar de woelmuizen beginnen op hun basisniveau: y(0) = 0." }
+  ]} />
+
+<Answer id="p34-trend" label="Bij $t = 0$"
+  choices={["nemen wezels en woelmuizen allebei toe", "nemen de wezels toe en de woelmuizen af", "nemen de wezels af en de woelmuizen toe", "nemen wezels en woelmuizen allebei af"]} answer={1} />
+
+<Answer id="p34-next" label="De woelmuizen zitten weer op hun basisniveau bij $t =$ (in drie decimalen)" value="2.094" tolerance="0.002" calc="p34-next" />
+
+<Solution>
+
+**Het idee.** Een van de twee reële oplossingen van onderdeel (a)(i) heeft al de juiste beginwaarden.
+
+<Step title="De oplossing">
+
+Bij $t = 0$ is de oplossing $\vec u_1$ gelijk aan $(1, 0)$, en dat is de beginvoorwaarde (initial condition). Dus
+
+<Formula label="Het beginwaardeprobleem" tex="x(t) = e^{t/2}\cos\frac{3t}{2}, \qquad y(t) = -\frac{3}{2}\,e^{t/2}\sin\frac{3t}{2}" cite="solutions" at="Problem 34(a), p. 1" />
+
+</Step>
+
+<Step title="Toenemen of afnemen">
+
+Het stelsel geeft de snelheid (velocity) in elk punt rechtstreeks. In $(1, 0)$:
+
+<Formula label="Snelheid bij het begin" tex="\dot{\vec u}(0) = A\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0.5 \\ -2.25 \end{pmatrix}" cite="solutions" at="Problem 34(a), p. 1" />
+
+Dus $\dot x(0) = 0.5 > 0$: het aantal wezels neemt toe. En $\dot y(0) = -2.25 < 0$: het aantal woelmuizen neemt af.
+
+</Step>
+
+<Step title="Terug op het basisniveau">
+
+$y(t) = 0$ als $\sin\dfrac{3t}{2} = 0$. De eerste keer na $t = 0$ is $\dfrac{3t}{2} = \pi$, dus $t = \dfrac{2\pi}{3} = 2.094$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Differentieer de formules: $\dot x(0) = \frac{1}{2}$ en $\dot y(0) = -\frac{3}{2}\cdot\frac{3}{2} = -2.25$, zoals het stelsel zei. Bij $t = \dfrac{2\pi}{3}$ zitten de wezels op $x = e^{\pi/3}\cos\pi = -2.850$: als de woelmuizen terug zijn op hun basisniveau, zitten de wezels 285 onder het hunne.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="a (iii)" points={6}>
+
+Schets het fasebeeld, en de grafieken van $x(t)$ en $y(t)$ voor de beginvoorwaarde van onderdeel (a)(ii), voor $t$ tussen ongeveer $-2$ en $2$. Laat zien hoe de drie afbeeldingen bij elkaar horen: geef op de baan de positie aan bij $t = \dfrac{k\pi}{3}$ voor $k = -2, -1, 0, 1, 2$.
+
+Het vak vraagt naar een van deze posities. De rest van dit onderdeel heeft geen vak: vergelijk je schetsen met de uitwerking.
+
+<Hint>
+
+Op de vijf tijdstippen is de hoek $\dfrac{3t}{2}$ een veelvoud van $\dfrac{\pi}{2}$, dus telkens is de cosinus of de sinus nul: het punt ligt op een van de assen.
+
+</Hint>
+
+<Hint>
+
+Teken voor de bewegingsrichting de snelheidsvector in één punt, zoals in [de les](/courses/18-03/sketching-linear-systems). In $(1, 0)$ heb je die al uit onderdeel (a)(ii).
+
+</Hint>
+
+<Answer id="p34-pos" label="Bij $t = \frac{2\pi}{3}$ (het geval $k = 2$): $x =$ (in drie decimalen)" value="-2.850" tolerance="0.002" calc="p34-pos" />
+
+<Solution>
+
+**Het idee.** De eigenwaarden hebben het positieve reële deel $\frac{1}{2}$, dus elke baan spiraalt van de oorsprong weg: een instabiele spiraal (spiral source). De grafieken van $x$ en $y$ zijn trillingen waarvan de grootte groeit als $e^{t/2}$ (MIT noemt ze "antigedempt", anti-damped).
+
+<Step title="De vijf posities">
+
+<Formula label="Posities op de baan" tex="\vec u\left(-\tfrac{2\pi}{3}\right) = e^{-\pi/3}\begin{pmatrix} -1 \\ 0 \end{pmatrix}, \quad \vec u\left(-\tfrac{\pi}{3}\right) = e^{-\pi/6}\begin{pmatrix} 0 \\ 3/2 \end{pmatrix}, \quad \vec u(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \quad \vec u\left(\tfrac{\pi}{3}\right) = e^{\pi/6}\begin{pmatrix} 0 \\ -3/2 \end{pmatrix}, \quad \vec u\left(\tfrac{2\pi}{3}\right) = e^{\pi/3}\begin{pmatrix} -1 \\ 0 \end{pmatrix}" cite="solutions" at="Problem 34(a), p. 1" />
+
+In getallen: $(-0.351, 0)$, $(0, 0.889)$, $(1, 0)$, $(0, -2.532)$ en $(-2.850, 0)$.
+
+</Step>
+
+<Step title="De baan">
+
+In $(1, 0)$ wijst de snelheid $(0.5, -2.25)$ omlaag en een beetje naar rechts, dus de spiraal wordt met de klok mee (clockwise) doorlopen, naar buiten. Telkens als de tijd met een derde van $\pi$ toeneemt, komt het punt een kwartslag verder, van de ene as naar de volgende.
+
+<Plot variable="x" domain={[-4, 4]} range={[-5, 5]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "exp(s/2)*cos(1.5*s)", y: "-1.5*exp(s/2)*sin(1.5*s)", range: [-2.1, 2.1] }
+  ]}
+  points={[
+    { x: -0.351, y: 0, label: "k = −2" },
+    { x: 0, y: 0.889, label: "k = −1" },
+    { x: 1, y: 0, label: "k = 0" },
+    { x: 0, y: -2.532, label: "k = 1" },
+    { x: -2.850, y: 0, label: "k = 2" }
+  ]}
+  caption="Onze eigen grafiek. De baan door $(1, 0)$ voor $t$ van −2,1 tot 2,1, berekend uit de oplossing van onderdeel (a)(ii), met de posities bij $t = k\pi/3$. Het punt beweegt met de klok mee en naar buiten. De andere banen van het fasebeeld zijn geschaalde kopieën van deze spiraal." />
+
+</Step>
+
+<Step title="De twee grafieken">
+
+<Plot variable="t" domain={[-2.1, 2.1]} range={[-5, 5]} xLabel="t" yLabel="x, y"
+  curves={[
+    { expr: "exp(t/2)*cos(1.5*t)", label: "x" },
+    { expr: "-1.5*exp(t/2)*sin(1.5*t)", label: "y", dash: true }
+  ]}
+  caption="Onze eigen grafiek. De wezels $x(t)$ (doorgetrokken) en de woelmuizen $y(t)$ (gestreept), in honderdtallen dieren vanaf het basisniveau, berekend uit de oplossing van onderdeel (a)(ii)." />
+
+De afbeeldingen passen zo bij elkaar. Waar de baan de $x$-as snijdt ($k = -2, 0, 2$), gaat de grafiek van $y$ door nul en zit de grafiek van $x$ bij een top of een dal. Waar ze de $y$-as snijdt ($k = -1, 1$), gaat de grafiek van $x$ door nul. Elke omloop van de spiraal is wijder dan de vorige, zoals elke slingering van de grafieken groter is.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De afstand tussen de snijpunten past bij de groeifactor: van $k = -2$ tot $k = 2$ neemt de tijd toe met $\dfrac{4\pi}{3}$, één volle omloop, en $x$ groeit van $-0.351$ tot $-2.850$, met de factor $e^{2\pi/3} = 8.12$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Neem nu de matrix
+
+<Formula label="Een matrix met een herhaalde eigenwaarde" tex="A = \begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}" cite="mit" at="Part II, Problem 34(b), p. 2" />
+
+en laat $b$ lopen van $-4$ tot $4$. Voor elke waarde van $b$: bepaal de eigenwaarden; beschrijf alle eigenvectoren; schrijf alle normaalmodes $e^{\lambda t}\vec v$ op; en als de matrix defect is, bepaal dan nog één oplossing, zodat je de algemene oplossing hebt. Schets daarna het fasebeeld voor één waarde van $b$ waarvoor de matrix volledig is en voor één waarde waarvoor ze defect is. ([De les](/courses/18-03/repeated-and-complex-eigenvalues) legt "volledig" (complete) en "defect" (defective) uit.)
+
+Voor een defecte eigenwaarde $\lambda_1$ met eigenvector $\vec v$ geeft het blad van MIT hiervoor geen methode. De uitwerkingen van MIT gebruiken deze vorm (de les laat de methode aan de opgavenset over):
+
+<Formula label="De extra oplossing bij een defecte eigenwaarde" tex="\vec u_2 = e^{\lambda_1t}\left(t\,\vec v + \vec w\right), \qquad\text{waarin}\qquad (A - \lambda_1I)\,\vec w = \vec v" cite="solutions" at="Problem 34(b), p. 1" />
+
+<Hint>
+
+De matrix is een driehoeksmatrix (triangular matrix), dus haar eigenwaarden staan op de diagonaal. Schrijf voor de eigenvectoren $(A - I)\vec v = 0$ uit en kijk wat het eist. Hangt dat af van $b$?
+
+</Hint>
+
+<Hint>
+
+Neem voor de extra oplossing $\vec v = (1, 0)$ en los $(A - I)\vec w = \vec v$ op. Daardoor ligt maar één element van $\vec w$ vast; het andere mag je $0$ nemen.
+
+</Hint>
+
+<Answer id="p34-b-vec" label="Voor $b \ne 0$ zijn de eigenvectoren"
+  choices={["alle vectoren die niet nul zijn", "de veelvouden van (1, 0) die niet nul zijn, en geen andere", "de veelvouden van (0, 1) die niet nul zijn, en geen andere", "de veelvouden van (1, b) die niet nul zijn, en geen andere"]} answer={1} />
+
+<Answer id="p34-b-zero" label="Voor $b = 0$ zijn de eigenvectoren"
+  choices={["alle vectoren die niet nul zijn", "de veelvouden van (1, 0) die niet nul zijn, en geen andere", "de veelvouden van (0, 1) die niet nul zijn, en geen andere", "er zijn er geen"]} answer={0} />
+
+<Answer id="p34-b-w" label="Voor $b \ne 0$, met $\vec v = (1, 0)$ en $\vec w = (0, w_2)$: $w_2 =$" expr="1/b"
+  vars={{ b: [0.5, 4] }}
+  names={{ b: "b" }}
+  mistakes={[
+    { expr: "b", hint: "Vul je w weer in: het eerste element van (A − I)w is b·w₂, en dat moet gelijk zijn aan 1, het eerste element van v." },
+    { expr: "-1/b", hint: "Het eerste element van (A − I)w is b·w₂, en dat moet gelijk zijn aan +1, het eerste element van v. Het jouwe geeft −1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De eigenwaarde $1$ is herhaald voor elke $b$. Of er genoeg eigenvectoren zijn, hangt ervan af of $b$ nul is.
+
+<Step title="Eigenwaarde en eigenvectoren">
+
+<Formula label="Een herhaalde eigenwaarde" tex="p_A(\lambda) = \lambda^2 - 2\lambda + 1 = (\lambda - 1)^2, \qquad A - I = \begin{pmatrix} 0 & b \\ 0 & 0 \end{pmatrix}" cite="solutions" at="Problem 34(b), p. 1" />
+
+Dus $\lambda_1 = 1$, twee keer, voor elke $b$. De vergelijking $(A - I)\vec v = 0$ zegt $b\,v_2 = 0$.
+
+- Voor $b \ne 0$ dwingt dit $v_2 = 0$ af: de eigenvectoren zijn de veelvouden van $\vec v = (1, 0)$ die niet nul zijn, en niets anders. Eén richting bij een dubbele eigenwaarde: de matrix is defect.
+- Voor $b = 0$ zegt de vergelijking niets. Dan is $A = I$ en is elke vector die niet nul is een eigenvector: de matrix is volledig.
+
+</Step>
+
+<Step title="Normaalmodes">
+
+Voor $b \ne 0$ zijn de normaalmodes $e^t\begin{pmatrix} c \\ 0 \end{pmatrix}$ met $c$ een reële constante. Voor $b = 0$ zijn ze $e^t\vec v$ voor elke constante vector $\vec v$, en dat zijn alle oplossingen.
+
+</Step>
+
+<Step title="De extra oplossing voor $b \ne 0$">
+
+Los $(A - I)\vec w = \vec v$ op:
+
+<Formula label="De vector $\vec w$" tex="\begin{pmatrix} 0 & b \\ 0 & 0 \end{pmatrix}\vec w = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad \vec w = \begin{pmatrix} 0 \\ 1/b \end{pmatrix}, \qquad \vec u_2 = e^t\begin{pmatrix} t \\ 1/b \end{pmatrix}" cite="solutions" at="Problem 34(b), p. 1" />
+
+(Het eerste element van $\vec w$ is vrij. Een andere keuze telt een veelvoud van de normaalmode bij $\vec u_2$ op.) De algemene oplossing voor $b \ne 0$ is $c_1e^t\begin{pmatrix} 1 \\ 0 \end{pmatrix} + c_2e^t\begin{pmatrix} t \\ 1/b \end{pmatrix}$.
+
+</Step>
+
+<Step title="De twee fasebeelden (van onszelf)">
+
+De gedrukte uitwerking van MIT heeft voor dit onderdeel geen schetsen. Deze zijn van onszelf.
+
+Volledig, $b = 0$: elke oplossing is $e^t\vec u(0)$, dus elke baan is een halfrechte (ray) vanuit de oorsprong, die naar buiten wordt doorlopen. Elke lijn door de oorsprong is een eigenlijn. Deze afbeelding is een instabiele **ster** (star).
+
+Defect, bijvoorbeeld $b = 1$: de enige eigenlijn is de $x$-as, die aan beide kanten naar buiten wordt doorlopen. Elke andere baan verlaat de oorsprong langs de $x$-as, aan één kant, en buigt daarna om naar de andere kant: voor $c_2 \ne 0$ loopt de verhouding $\dfrac{x}{y} = b\left(\dfrac{c_1}{c_2} + t\right)$ van sterk negatieve waarden naar sterk positieve. Deze afbeelding is een instabiele **defecte knoop** (defective node). Voor $b > 0$ buigen de banen met de klok mee, en voor $b < 0$ tegen de klok in (counterclockwise). Hoe groter $|b|$ is, hoe platter ze liggen.
+
+<Plot variable="x" domain={[-9, 9]} range={[-4, 4]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "s*exp(s)", y: "exp(s)", range: [-6, 1.3] },
+    { x: "-s*exp(s)", y: "-exp(s)", range: [-6, 1.3] },
+    { x: "(1.5 + s)*exp(s)", y: "exp(s)", range: [-6, 1.1] },
+    { x: "-(1.5 + s)*exp(s)", y: "-exp(s)", range: [-6, 1.1] },
+    { x: "(s - 1.5)*exp(s)", y: "exp(s)", range: [-6, 1.3] },
+    { x: "-(s - 1.5)*exp(s)", y: "-exp(s)", range: [-6, 1.3] }
+  ]}
+  caption="Onze eigen grafiek. Zes banen voor $b = 1$, berekend uit de algemene oplossing met $c_2 = \pm 1$ en $c_1 = 0, \pm 1.5$. Ze verlaten allemaal de oorsprong langs de $x$-as, de enige eigenlijn, en bewegen naar buiten: die boven de as beginnen naar links en buigen om naar rechts, die eronder net andersom." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vul $\vec u_2 = e^t(t, 1/b)$ in het stelsel in. De afgeleide ervan is $e^t(t + 1, 1/b)$. En $A\vec u_2 = e^t\left(t + b\cdot\dfrac{1}{b},\ \dfrac{1}{b}\right)$, hetzelfde. Voor $b \to 0$ groeit de vector $\vec w$ onbegrensd: de extra oplossing overleeft niet tot $b = 0$, waar ze niet nodig is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 35
+
+<Exercise id="p35" title="Negen fasebeelden uit één matrix" points={26} mit="Part II, Problem 35">
+
+Deze opgave volgt het fasebeeld van $\dot{\vec u} = A\vec u$ terwijl één element van de matrix verandert:
+
+<Formula label="De matrix" tex="A = \begin{pmatrix} a & -3 \\ 1 & -1 \end{pmatrix}" cite="mit" at="Part II, Problem 35, p. 2" />
+
+waarbij $a$ loopt van $-5$ tot $4$. (De Mathlet van MIT heeft een schuifregelaar voor $a$ en laat drie dingen tegelijk zien: een markering in het vlak van spoor en determinant, de eigenwaarden in het complexe vlak, en het fasebeeld.)
+
+De soort fasebeeld kun je aflezen uit twee getallen, het spoor en de determinant, omdat de karakteristieke veelterm $\lambda^2 - (\operatorname{tr}A)\,\lambda + \det A$ is. Drie krommen in het vlak van spoor en determinant zijn de scheidingswanden (walls) tussen de soorten. Het blad van MIT noemt ze:
+
+<Formula label="De drie scheidingswanden" tex="\det A = 0, \qquad \det A = \left(\frac{\operatorname{tr}A}{2}\right)^2, \qquad \operatorname{tr}A = 0" cite="mit" at="Part II, Problem 35(b), p. 2" />
+
+Het blad van MIT somt de namen van de soorten op en verwijst je voor hun betekenis naar zijn Supplementary Notes. Hier is een samenvatting in onze eigen woorden. De [les](/courses/18-03/sketching-linear-systems) behandelt de knoop, het zadelpunt en de spiraal.
+
+| Spoor en determinant | Eigenwaarden | Fasebeeld |
+|---|---|---|
+| $\det A < 0$ | reëel, met tegengestelde tekens | **zadelpunt** (saddle) |
+| $0 < \det A < (\operatorname{tr}A/2)^2$ | reëel, verschillend, met hetzelfde teken | **knoop** (node): stabiel bij een negatief spoor, instabiel bij een positief |
+| $\det A > (\operatorname{tr}A/2)^2$, $\operatorname{tr}A \ne 0$ | een complex paar met reëel deel $\operatorname{tr}A/2$ | **spiraal** (spiral): stabiel bij een negatief spoor, instabiel bij een positief; met de klok mee of tegen de klok in |
+| $\det A > 0$, $\operatorname{tr}A = 0$ | een zuiver imaginair paar | **centrum** (center): gesloten krommen (ellipsen) om de oorsprong; met de klok mee of tegen de klok in |
+| $\det A = (\operatorname{tr}A/2)^2$, $\operatorname{tr}A \ne 0$ | één herhaalde eigenwaarde $\operatorname{tr}A/2$ | **ster** als de matrix volledig is (dan is ze een veelvoud van $I$), **defecte knoop** als ze defect is; stabiel of instabiel volgens het teken van het spoor, en een defecte knoop draait ook, met de klok mee of tegen de klok in |
+| $\det A = 0$, $\operatorname{tr}A \ne 0$ | $0$ en $\operatorname{tr}A$ | **kam** (comb): een hele lijn van punten in rust, en rechte banen die ernaartoe lopen (stabiel) of ervandaan (instabiel) |
+| $\det A = 0$, $\operatorname{tr}A = 0$ | $0$, herhaald | **constant** (elk punt in rust, voor de nulmatrix) of **evenwijdige lijnen** (parallel lines) |
+
+De kam, de constante afbeelding en de evenwijdige lijnen heten ontaard (degenerate). Teken voor de draairichting één snelheidsvector, zoals in de les.
+
+De uitwerkingen van MIT geven 4 punten aan de onderdelen (a) en (b) samen, 4 punten aan onderdeel (c) en 18 punten aan de schetsen van onderdeel (d) (de uitwerkingen nummeren de onderdelen anders dan het blad). De eerste 4 punten gelijk verdelen over (a) en (b) is onze keuze.
+
+<Part label="a" points={2}>
+
+Bereken het spoor en de determinant van $A$ als functies van $a$. Als $a$ verandert, beweegt het punt $(\operatorname{tr}A, \det A)$ langs een kromme. Bepaal de vergelijking ervan.
+
+<Hint>
+
+Het spoor is de som van de diagonaalelementen. De determinant van $\begin{pmatrix} p & q \\ r & s \end{pmatrix}$ is $ps - qr$.
+
+</Hint>
+
+<Hint>
+
+Werk voor de kromme $a$ weg: los de formule voor het spoor op naar $a$ en vul de uitkomst in de formule voor de determinant in.
+
+</Hint>
+
+<Answer id="p35-tr" label="$\operatorname{tr}A =$" expr="a - 1"
+  vars={{ a: [-5, 4] }}
+  names={{ a: "a" }}
+  mistakes={[
+    { expr: "a + 1", hint: "Het spoor is de som van de diagonaalelementen, en het tweede daarvan is −1." },
+    { expr: "3 - a", hint: "Dat is de determinant. Het spoor is de som van de twee diagonaalelementen." }
+  ]} />
+
+<Answer id="p35-det" label="$\det A =$" expr="3 - a"
+  vars={{ a: [-5, 4] }}
+  names={{ a: "a" }}
+  mistakes={[
+    { expr: "-a - 3", hint: "Jouw determinant is −3 bij a = 0. Daar heeft de matrix het diagonaalproduct 0 en het andere product (−3)·1, en de determinant trekt dat product af." },
+    { expr: "a - 3", hint: "Jouw determinant is −3 bij a = 0. Daar heeft de matrix het diagonaalproduct 0 en het andere product (−3)·1, en de determinant trekt dat product af." }
+  ]} />
+
+<Answer id="p35-line" label="Op de kromme, met $T$ voor het spoor: $\det A =$" expr="2 - T"
+  vars={{ T: [-6, 3] }}
+  names={{ T: "T" }}
+  mistakes={[
+    { expr: "T + 2", hint: "Test a = 3: het spoor is 2 en de determinant is 0. Jouw formule geeft 4." },
+    { expr: "4 - T", hint: "Test a = 3: het spoor is 2 en de determinant is 0. Jouw formule geeft 2." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Beide getallen zijn lineair in $a$, dus de markering beweegt langs een rechte lijn.
+
+<Step title="Spoor en determinant">
+
+<Formula label="Spoor en determinant" tex="\operatorname{tr}A = a - 1, \qquad \det A = a\cdot(-1) - (-3)\cdot 1 = 3 - a" cite="solutions" at="Problem 35(a), p. 1" />
+
+</Step>
+
+<Step title="De kromme">
+
+Uit het spoor volgt $a = \operatorname{tr}A + 1$, dus $\det A = 3 - (\operatorname{tr}A + 1)$:
+
+<Formula label="Een rechte lijn" tex="\det A = 2 - \operatorname{tr}A" cite="solutions" at="Problem 35(a), p. 1" />
+
+(MIT schrijft het als $\operatorname{tr}A = 2 - \det A$.) Als $a$ groeit van $-5$ tot $4$, beweegt de markering langs deze lijn omlaag, van $(-6, 8)$ naar $(3, -1)$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $a = 0$ is de matrix $\begin{pmatrix} 0 & -3 \\ 1 & -1 \end{pmatrix}$, met spoor $-1$ en determinant $3$, en inderdaad is $3 = 2 - (-1)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Onderweg steekt de markering de scheidingswanden vier keer over. Bepaal de vier waarden van $a$: waar $\det A = 0$, waar $\operatorname{tr}A = 0$, en de twee plaatsen waar $\det A = \left(\dfrac{\operatorname{tr}A}{2}\right)^2$. (MIT merkt op dat een van die twee buiten de afbeelding ligt die zijn Mathlet laat zien.)
+
+<Hint>
+
+Vul de formules van onderdeel (a) in elke scheidingswand in. Twee wanden geven een lineaire vergelijking voor $a$, de derde een kwadratische.
+
+</Hint>
+
+<Hint>
+
+De kwadratische: $3 - a = \dfrac{(a - 1)^2}{4}$. Vermenigvuldig met 4 en breng alles naar één kant.
+
+</Hint>
+
+<Answer id="p35-b-det" label="$\det A = 0$ bij $a =$" value="3" tolerance="0.001" calc="p35-b-det" />
+
+<Answer id="p35-b-tr" label="$\operatorname{tr}A = 0$ bij $a =$" value="1" tolerance="0.001" calc="p35-b-tr" />
+
+<Answer id="p35-b-low" label="$\det A = (\operatorname{tr}A/2)^2$ bij de kleinste waarde $a =$ (in drie decimalen)" value="-4.464" tolerance="0.002" calc="p35-b-low" />
+
+<Answer id="p35-b-high" label="en bij de grootste waarde $a =$ (in drie decimalen)" value="2.464" tolerance="0.002" calc="p35-b-high" />
+
+<Solution>
+
+**Het idee.** Elke scheidingswand is een vergelijking in het spoor en de determinant, en beide zijn bekend als functie van $a$.
+
+<Step title="De twee rechte wanden">
+
+$\det A = 3 - a = 0$ bij $a = 3$. En $\operatorname{tr}A = a - 1 = 0$ bij $a = 1$.
+
+</Step>
+
+<Step title="De parabool">
+
+$3 - a = \dfrac{(a - 1)^2}{4}$ wordt $12 - 4a = a^2 - 2a + 1$:
+
+<Formula label="De parabool oversteken" tex="a^2 + 2a - 11 = 0, \qquad a = -1 \pm 2\sqrt 3" cite="solutions" at="Problem 35(a), p. 1" />
+
+dus $a = -4.464$ en $a = 2.464$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $a = -1 + 2\sqrt 3$ is het spoor $-2 + 2\sqrt 3 = 1.464$ en de determinant $4 - 2\sqrt 3 = 0.536$; en $\left(\dfrac{1.464}{2}\right)^2 = 0.536$. Bij $a = -1 - 2\sqrt 3$ is het spoor $-5.464$ en de determinant $7.464$, en $\left(\dfrac{5.464}{2}\right)^2 = 7.464$.
+
+<Plot variable="T" domain={[-7, 4]} range={[-2, 10]} xLabel="tr A" yLabel="det A"
+  curves={[
+    { expr: "T^2/4" },
+    { expr: "T >= -6 and T <= 3 ? 2 - T : NaN", dash: true }
+  ]}
+  points={[
+    { x: -5.464, y: 7.464 },
+    { x: 0, y: 2 },
+    { x: 1.464, y: 0.536 },
+    { x: 2, y: 0 }
+  ]}
+  caption="Onze eigen grafiek. Het vlak van spoor en determinant, met de parabool $\det A = (\operatorname{tr} A/2)^2$ (doorgetrokken) en de lijn $\det A = 2 - \operatorname{tr} A$ waarlangs de markering beweegt (gestreept), beide berekend uit de formules. De vier stippen zijn de snijpunten: van links naar rechts $a = -4.464$ (parabool), $a = 1$ (de verticale as, $\operatorname{tr} A = 0$), $a = 2.464$ (parabool) en $a = 3$ (de horizontale as, $\det A = 0$)." />
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+De vier waarden verdelen het bereik van $a$ in vijf stukken. Samen met de vier scheidingswanden zelf geeft dat negen soorten fasebeeld. Teken een lijn voor $a$ van $-5$ tot $4$, geef de vier waarden aan, en schrijf de soort fasebeeld bij elke markering en op elk stuk ertussen: gebruik de tabel hierboven, en zeg stabiel of instabiel, en met de klok mee of tegen de klok in, waar dat van toepassing is.
+
+De vakken vragen naar zeven van de negen.
+
+<Hint>
+
+Kies op elk stuk een eenvoudige waarde van $a$, bereken het spoor en de determinant, en zoek de rij van de tabel. Op de parabool is de eigenwaarde herhaald: is de matrix een veelvoud van $I$?
+
+</Hint>
+
+<Hint>
+
+Bekijk voor de draairichting de snelheid in het punt $(1, 0)$: dat is de eerste kolom van $A$.
+
+</Hint>
+
+<Answer id="p35-c-1" label="Voor $a < -1 - 2\sqrt 3$"
+  choices={["stabiele knoop", "instabiele knoop", "zadelpunt", "stabiele spiraal"]} answer={0} />
+
+<Answer id="p35-c-2" label="Voor $-1 - 2\sqrt 3 < a < 1$"
+  choices={["stabiele spiraal, met de klok mee", "stabiele spiraal, tegen de klok in", "instabiele spiraal, met de klok mee", "instabiele spiraal, tegen de klok in"]} answer={1} />
+
+<Answer id="p35-c-3" label="Bij $a = 1$"
+  choices={["centrum, met de klok mee", "centrum, tegen de klok in", "instabiele ster", "zadelpunt"]} answer={1} />
+
+<Answer id="p35-c-4" label="Bij $a = -1 + 2\sqrt 3$"
+  choices={["stabiele ster", "instabiele ster", "stabiele defecte knoop", "instabiele defecte knoop"]} answer={3} />
+
+<Answer id="p35-c-5" label="Voor $-1 + 2\sqrt 3 < a < 3$"
+  choices={["stabiele knoop", "instabiele knoop", "zadelpunt", "instabiele spiraal"]} answer={1} />
+
+<Answer id="p35-c-6" label="Bij $a = 3$"
+  choices={["stabiele kam", "instabiele kam", "constant: elk punt in rust", "zadelpunt"]} answer={1} />
+
+<Answer id="p35-c-7" label="Voor $a > 3$"
+  choices={["zadelpunt", "instabiele knoop", "instabiele spiraal", "instabiele kam"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Loop langs de lijn $\det A = 2 - \operatorname{tr}A$ omlaag en lees de tabel af op elk stuk en bij elke scheidingswand.
+
+<Step title="De negen soorten">
+
+| $a$ | Spoor en determinant | Fasebeeld |
+|---|---|---|
+| $a < -1 - 2\sqrt 3$ | spoor negatief, $0 < \det A < (\operatorname{tr}A/2)^2$ | stabiele knoop (nodal sink) |
+| $a = -1 - 2\sqrt 3$ | op de parabool, spoor negatief | stabiele defecte knoop |
+| $-1 - 2\sqrt 3 < a < 1$ | boven de parabool, spoor negatief | stabiele spiraal (spiral sink), tegen de klok in |
+| $a = 1$ | spoor $0$, determinant $2$ | centrum, tegen de klok in |
+| $1 < a < -1 + 2\sqrt 3$ | boven de parabool, spoor positief | instabiele spiraal (spiral source), tegen de klok in |
+| $a = -1 + 2\sqrt 3$ | op de parabool, spoor positief | instabiele defecte knoop |
+| $-1 + 2\sqrt 3 < a < 3$ | spoor positief, $0 < \det A < (\operatorname{tr}A/2)^2$ | instabiele knoop (nodal source) |
+| $a = 3$ | determinant $0$, spoor $2$ | instabiele kam |
+| $a > 3$ | determinant negatief | zadelpunt |
+
+Dit is de lijst uit de uitwerkingen van MIT (Opgave 35, pagina's 1–2). (Twee regels van die lijst drukken $1 + 2\sqrt 3$ waar $-1 + 2\sqrt 3$ bedoeld is: $1 + 2\sqrt 3 = 4.464$ is groter dan $3$, dus het kan niet vóór $a = 3$ komen.)
+
+</Step>
+
+<Step title="Waarom defect, en waarom tegen de klok in">
+
+Op de parabool is de eigenwaarde herhaald. Een volledige 2 × 2-matrix met een herhaalde eigenwaarde is een veelvoud van $I$, en $A$ is dat nooit: haar elementen $-3$ en $1$ buiten de diagonaal zijn niet nul. Dus beide snijpunten geven defecte knopen, geen sterren.
+
+In het punt $(1, 0)$ is de snelheid de eerste kolom van $A$, de vector $(a, 1)$. Het tweede element daarvan is positief voor elke $a$: op de positieve $x$-as gaat de beweging altijd omhoog. Dus elke spiraal, het centrum en beide defecte knopen draaien tegen de klok in. (Voor de defecte knopen is de richting onze eigen toevoeging; de lijst van MIT geeft haar niet.)
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eén waarde op elk stuk: $a = -5$ geeft spoor $-6$ en determinant $8 < 9$, een stabiele knoop. $a = 0$ geeft $-1$ en $3 > 0.25$, een stabiele spiraal. $a = 2$ geeft $1$ en $1 > 0.25$, een instabiele spiraal. $a = 2.5$ geeft $1.5$ en $0.5 < 0.5625$, een instabiele knoop. $a = 4$ geeft determinant $-1$, een zadelpunt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={18}>
+
+Schets het fasebeeld voor elk van de vier bijzondere waarden van $a$, en voor één waarde naar keuze op elk van de vijf stukken: negen schetsen. Teken elke eigenlijn en geef aan dat het er een is, en laat de richting van de tijd zien met pijlen.
+
+Het vak vraagt naar een van de schetsen. De rest van dit onderdeel heeft geen vak: vergelijk je schetsen met de uitwerking.
+
+<Hint>
+
+Voor elke $a$ luidt de tweede rij van $(A - \lambda I)\vec v = 0$: $v_1 - (1 + \lambda)v_2 = 0$. Dus $(1 + \lambda, 1)$ is een eigenvector bij de eigenwaarde $\lambda$, zodra $\lambda$ reëel is.
+
+</Hint>
+
+<Hint>
+
+Kies op de stukken met reële eigenwaarden $a$ zo dat de eigenwaarden eenvoudige getallen worden: je hebt nodig dat $(\operatorname{tr}A)^2 - 4\det A$ een kwadraat is. Volg daarna de les: eerst de eigenlijnen, pijlen uit de tekens van de eigenwaarden, de rest via continuïteit.
+
+</Hint>
+
+<Answer id="p35-d-comb" label="Bij $a = 3$ is een hele lijn van punten in rust. Het is de lijn"
+  choices={["y = x", "y = x/3", "y = 3x", "y = −x"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Voor elke waarde van $a$: eigenwaarden uit het spoor en de determinant, eigenlijnen uit de eigenvector $(1 + \lambda, 1)$, en de draairichting uit de snelheid $(a, 1)$ in het punt $(1, 0)$.
+
+De uitwerkingen van MIT laten schermafbeeldingen uit de Mathlet zien voor zeven waarden van $a$, en geen formules. De waarden van $a$ op de vijf stukken, de eigenwaarden, de eigenlijnen en de grafieken hieronder zijn van onszelf. (De afbeeldingen van MIT gebruiken $a = 0$, $1$, $2$, $-1 + 2\sqrt 3$, $2.75$, $3$ en $4$; wij nemen $2.5$ en $3.75$ in plaats van $2.75$ en $4$, omdat hun eigenwaarden eenvoudige getallen zijn.)
+
+<Step title="Stabiele knoop: $a = -5$">
+
+Spoor $-6$, determinant $8$: $\lambda^2 + 6\lambda + 8 = (\lambda + 2)(\lambda + 4)$, dus $\lambda = -2$ met eigenvector $(-1, 1)$, en $\lambda = -4$ met eigenvector $(-3, 1)$. De eigenlijnen zijn $y = -x$ en $y = -x/3$, die allebei naar binnen worden doorlopen. Door dominantie (dominance, het woord van de les) lopen de andere banen ver van de oorsprong evenwijdig aan de snelle eigenlijn $y = -x/3$, en komen ze binnen langs de langzame, $y = -x$.
+
+<Plot variable="x" domain={[-9, 9]} range={[-5, 5]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "-exp(-2*s) - 1.5*exp(-4*s)", y: "exp(-2*s) + 0.5*exp(-4*s)", range: [-0.35, 4] },
+    { x: "-exp(-2*s) + 1.5*exp(-4*s)", y: "exp(-2*s) - 0.5*exp(-4*s)", range: [-0.35, 4] },
+    { x: "exp(-2*s) - 1.5*exp(-4*s)", y: "-exp(-2*s) + 0.5*exp(-4*s)", range: [-0.35, 4] },
+    { x: "exp(-2*s) + 1.5*exp(-4*s)", y: "-exp(-2*s) - 0.5*exp(-4*s)", range: [-0.35, 4] },
+    { expr: "abs(x) < 5 ? -x : NaN", dash: true },
+    { expr: "-x/3", dash: true }
+  ]}
+  caption="Onze eigen grafiek, voor $a = -5$. Vier banen (doorgetrokken), berekend uit de algemene oplossing, en de twee eigenlijnen $y = -x$ en $y = -x/3$ (gestreept). Alles beweegt naar de oorsprong toe en komt aan langs $y = -x$." />
+
+</Step>
+
+<Step title="Stabiele defecte knoop: $a = -1 - 2\sqrt{3}$">
+
+De herhaalde eigenwaarde is $\dfrac{\operatorname{tr}A}{2} = -1 - \sqrt 3 = -2.732$, met de eigenvector $(1 + \lambda, 1) = (-\sqrt 3, 1)$. De enige eigenlijn is $y = -\dfrac{x}{\sqrt 3}$ (helling $-0.577$), die naar binnen wordt doorlopen. Elke andere baan komt ook langs deze lijn binnen, nadat ze er tegen de klok in naartoe is gebogen. De afbeelding lijkt op die van Opgave 34(b) voor $b = 1$, gedraaid zodat de eigenlijn deze helling heeft, en met de pijlen omgekeerd.
+
+</Step>
+
+<Step title="Stabiele spiraal: $a = 0$">
+
+Spoor $-1$, determinant $3$: $\lambda = \dfrac{-1 \pm i\sqrt{11}}{2}$. Er zijn geen eigenlijnen. De banen spiraleren tegen de klok in naar de oorsprong.
+
+<Plot variable="x" domain={[-8, 8]} range={[-5, 5]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "4*exp(-s/2)*(0.5*cos(1.6583*s) - 1.6583*sin(1.6583*s))", y: "4*exp(-s/2)*cos(1.6583*s)", range: [0, 10] }
+  ]}
+  points={[{ x: 2, y: 4, label: "start" }]}
+  caption="Onze eigen grafiek, voor $a = 0$. Eén baan, berekend uit het reële deel van de complexe normaalmode; ze begint in $(2, 4)$ en spiraleert tegen de klok in naar de oorsprong." />
+
+</Step>
+
+<Step title="Centrum: $a = 1$">
+
+Spoor $0$, determinant $2$: $\lambda = \pm i\sqrt 2$. Het reële deel van de normaalmode $e^{i\sqrt 2\,t}\,(1 + i\sqrt 2,\ 1)$ is
+
+<Formula label="Een oplossing voor $a = 1$" tex="x = \cos\left(\sqrt 2\,t\right) - \sqrt 2\,\sin\left(\sqrt 2\,t\right), \qquad y = \cos\left(\sqrt 2\,t\right)" cite="mit" at="Part II, Problem 35(d), p. 3 (our own solution)" />
+
+Alle banen zijn ellipsen om de oorsprong, die tegen de klok in worden doorlopen, met een omlooptijd van $\dfrac{2\pi}{\sqrt 2} = 4.443$.
+
+<Plot variable="x" domain={[-4, 4]} range={[-3, 3]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "cos(1.4142*s) - 1.4142*sin(1.4142*s)", y: "cos(1.4142*s)", range: [0, 4.443] },
+    { x: "2*cos(1.4142*s) - 2.8284*sin(1.4142*s)", y: "2*cos(1.4142*s)", range: [0, 4.443] }
+  ]}
+  caption="Onze eigen grafiek, voor $a = 1$. Twee banen, berekend uit de oplossing hierboven en uit twee keer die oplossing: ellipsen, die tegen de klok in worden doorlopen." />
+
+</Step>
+
+<Step title="Instabiele spiraal: $a = 2$">
+
+Spoor $1$, determinant $1$: $\lambda = \dfrac{1 \pm i\sqrt 3}{2}$. Geen eigenlijnen. De banen spiraleren tegen de klok in van de oorsprong weg: de afbeelding voor $a = 0$ met de beweging naar buiten (en een langzamere draaiing, $\dfrac{\sqrt 3}{2} = 0.866$ in plaats van $\dfrac{\sqrt{11}}{2} = 1.658$).
+
+</Step>
+
+<Step title="Instabiele defecte knoop: $a = -1 + 2\sqrt{3}$">
+
+De herhaalde eigenwaarde is $-1 + \sqrt 3 = 0.732$, met de eigenvector $(\sqrt 3, 1)$. De enige eigenlijn is $y = \dfrac{x}{\sqrt 3}$ (helling $0.577$), die naar buiten wordt doorlopen. Elke andere baan verlaat de oorsprong erlangs en buigt tegen de klok in.
+
+</Step>
+
+<Step title="Instabiele knoop: $a = 2.5$">
+
+Spoor $1.5$, determinant $0.5$: $\lambda^2 - 1.5\lambda + 0.5 = (\lambda - 0.5)(\lambda - 1)$. Voor $\lambda = 0.5$ is de eigenvector $(1.5, 1)$, eigenlijn $y = \dfrac{2x}{3}$. Voor $\lambda = 1$ is hij $(2, 1)$, eigenlijn $y = \dfrac{x}{2}$. Beide worden naar buiten doorlopen. De andere banen verlaten de oorsprong langs de langzame eigenlijn $y = \dfrac{2x}{3}$ en lopen ver weg evenwijdig aan de snelle, $y = \dfrac{x}{2}$. De twee eigenlijnen liggen dicht bij elkaar: deze waarde van $a$ ligt dicht bij de defecte, waar ze samenvallen.
+
+</Step>
+
+<Step title="Instabiele kam: $a = 3$">
+
+Spoor $2$, determinant $0$: $\lambda = 0$ met eigenvector $(1, 1)$, en $\lambda = 2$ met eigenvector $(3, 1)$. De algemene oplossing is $c_1\begin{pmatrix} 1 \\ 1 \end{pmatrix} + c_2e^{2t}\begin{pmatrix} 3 \\ 1 \end{pmatrix}$. Elk punt van de lijn $y = x$ is in rust. Elke andere baan is een halfrechte die in een punt van die lijn begint en er in de richting $(3, 1)$ vandaan loopt, aan de ene of de andere kant. De eigenlijnen zijn $y = x$ en $y = \dfrac{x}{3}$.
+
+<Plot variable="x" domain={[-8, 8]} range={[-5, 5]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "0.6*exp(2*s)", y: "0.2*exp(2*s)", range: [-3, 1.1] },
+    { x: "-0.6*exp(2*s)", y: "-0.2*exp(2*s)", range: [-3, 1.1] },
+    { x: "2 + 0.6*exp(2*s)", y: "2 + 0.2*exp(2*s)", range: [-3, 1.1] },
+    { x: "2 - 0.6*exp(2*s)", y: "2 - 0.2*exp(2*s)", range: [-3, 1.1] },
+    { x: "-2 + 0.6*exp(2*s)", y: "-2 + 0.2*exp(2*s)", range: [-3, 1.1] },
+    { x: "-2 - 0.6*exp(2*s)", y: "-2 - 0.2*exp(2*s)", range: [-3, 1.1] },
+    { expr: "abs(x) < 5 ? x : NaN", dash: true }
+  ]}
+  caption="Onze eigen grafiek, voor $a = 3$. De lijn $y = x$ van punten in rust (gestreept) en zes banen (doorgetrokken), berekend uit de algemene oplossing: rechte halfrechten die de lijn verlaten in de richting $(3, 1)$ of de tegenovergestelde. De twee halfrechten door de oorsprong liggen op de eigenlijn $y = x/3$." />
+
+</Step>
+
+<Step title="Zadelpunt: $a = 3.75$">
+
+Spoor $2.75$, determinant $-0.75$: $\lambda^2 - 2.75\lambda - 0.75 = (\lambda - 3)(\lambda + 0.25)$. Voor $\lambda = 3$ is de eigenvector $(4, 1)$: de eigenlijn $y = \dfrac{x}{4}$ wordt naar buiten doorlopen. Voor $\lambda = -0.25$ is hij $(0.75, 1)$: de eigenlijn $y = \dfrac{4x}{3}$ wordt naar binnen doorlopen. Elke andere baan komt bijna evenwijdig aan $y = \dfrac{4x}{3}$ binnen, maakt een bocht, en vertrekt langs $y = \dfrac{x}{4}$.
+
+<Plot variable="x" domain={[-10, 10]} range={[-6, 6]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "0.2*exp(3*s) + 3*exp(-s/4)", y: "0.05*exp(3*s) + 4*exp(-s/4)", range: [-1.5, 1.2] },
+    { x: "-0.2*exp(3*s) + 3*exp(-s/4)", y: "-0.05*exp(3*s) + 4*exp(-s/4)", range: [-1.5, 1.2] },
+    { x: "0.2*exp(3*s) - 3*exp(-s/4)", y: "0.05*exp(3*s) - 4*exp(-s/4)", range: [-1.5, 1.2] },
+    { x: "-0.2*exp(3*s) - 3*exp(-s/4)", y: "-0.05*exp(3*s) - 4*exp(-s/4)", range: [-1.5, 1.2] },
+    { expr: "x/4", dash: true },
+    { expr: "abs(x) < 4.5 ? 4*x/3 : NaN", dash: true }
+  ]}
+  caption="Onze eigen grafiek, voor $a = 3.75$. Vier banen (doorgetrokken), berekend uit de algemene oplossing, en de twee eigenlijnen (gestreept): de steile, $y = 4x/3$, wordt naar de oorsprong toe doorlopen en de vlakke, $y = x/4$, ervan weg." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Elk paar eigenwaarden moet opgeteld het spoor $a - 1$ geven en vermenigvuldigd de determinant $3 - a$. Voor $a = -5$: $-2 - 4 = -6$ en $(-2)(-4) = 8$. Voor $a = 2.5$: $0.5 + 1 = 1.5$ en $0.5\cdot 1 = 0.5$. Voor $a = 3$: $0 + 2 = 2$ en $0\cdot 2 = 0$. Voor $a = 3.75$: $3 - 0.25 = 2.75$ en $3\cdot(-0.25) = -0.75$. Eén eigenvector met de hand, voor $a = 3.75$ en $\lambda = 3$: $A\begin{pmatrix} 4 \\ 1 \end{pmatrix} = \begin{pmatrix} 15 - 3 \\ 4 - 1 \end{pmatrix} = 3\begin{pmatrix} 4 \\ 1 \end{pmatrix}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 36
+
+<Exercise id="p36" title="De exponentiële matrix" points={27} mit="Part II, Problem 36">
+
+De matrixexponentiaal $e^{At}$ uit [de les](/courses/18-03/matrix-exponentials) is de fundamentaalmatrix van $\dot{\vec u} = A\vec u$ die bij $t = 0$ gelijk is aan $I$. De manier van de les om haar te berekenen: neem een willekeurige fundamentaalmatrix $\Phi(t)$, een matrix waarvan de kolommen twee onafhankelijke oplossingen zijn, en vorm
+
+<Formula label="De exponentiaal uit een fundamentaalmatrix" tex="e^{At} = \Phi(t)\,\Phi(0)^{-1}" cite="solutions" at="Problem 36(a), p. 3" />
+
+<Part label="a" points={9}>
+
+Een complex getal $z = a + bi$ geeft een matrix:
+
+<Formula label="De matrix van een complex getal" tex="A(a + bi) = \begin{pmatrix} a & -b \\ b & a \end{pmatrix}" cite="mit" at="Part II, Problem 36(a), p. 3" />
+
+Ze staat voor vermenigvuldigen met $z$: als $z\,(x + yi) = v + wi$, dan is $A(z)\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} v \\ w \end{pmatrix}$. (Het blad van MIT haalt dit uit een van zijn werkcolleges (recitations); meer heb je daaruit niet nodig.)
+
+Bepaal $e^{A(z)t}$. Bepaal daarna $A(e^{zt})$, de matrix van het complexe getal $e^{zt}$. Vergelijk de twee.
+
+<Hint>
+
+Voor $e^{A(z)t}$: de eigenwaarden van $A(z)$ zijn $a \pm bi$. Bepaal een eigenvector bij $a + bi$, neem het reële en het imaginaire deel van de normaalmode als de kolommen van $\Phi(t)$, en gebruik de formule hierboven.
+
+</Hint>
+
+<Hint>
+
+Voor $A(e^{zt})$: schrijf $e^{zt} = e^{at}\cos bt + i\,e^{at}\sin bt$. Het reële deel ervan komt op de plaats van $a$ in de matrix en het imaginaire deel op de plaats van $b$.
+
+</Hint>
+
+<Answer id="p36-a-11" label="Het element linksboven van $e^{A(z)t}$ is" expr="exp(a*t)*cos(b*t)"
+  vars={{ a: [-1, 1], b: [0.5, 2], t: [0.2, 2] }}
+  names={{ a: "a", b: "b", t: "t" }}
+  mistakes={[
+    { expr: "cos(b*t)", hint: "Jouw element hangt niet af van a. Het reële deel a van de eigenwaarden zet een factor e^(at) in elk element." },
+    { expr: "exp(a*t)*cosh(b*t)", hint: "Voor a = 0 groeit jouw element onbegrensd. Met a = 0 zijn de eigenwaarden ±bi, met reëel deel 0, dus elk element blijft begrensd." }
+  ]} />
+
+<Answer id="p36-a-12" label="Het element rechtsboven van $e^{A(z)t}$ is" expr="-exp(a*t)*sin(b*t)"
+  vars={{ a: [-1, 1], b: [0.5, 2], t: [0.2, 2] }}
+  names={{ a: "a", b: "b", t: "t" }}
+  mistakes={[
+    { expr: "exp(a*t)*sin(b*t)", hint: "De afgeleide van e^(At) bij t = 0 is A. Jouw element rechtsboven heeft daar de afgeleide +b, maar A heeft op die plaats −b." },
+    { expr: "-sin(b*t)", hint: "Jouw element hangt niet af van a. Het reële deel a van de eigenwaarden zet een factor e^(at) in elk element." }
+  ]} />
+
+<Answer id="p36-a-same" label="De matrix $A(e^{zt})$ is"
+  choices={["gelijk aan e^(A(z)t)", "de getransponeerde van e^(A(z)t), en niet gelijk daaraan", "de inverse van e^(A(z)t)", "e^(A(z)t) zonder de factor e^(at)"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Bereken $e^{A(z)t}$ met eigenwaarden, lees $A(e^{zt})$ rechtstreeks af uit de formule van Euler (Euler's formula), en stel vast dat ze dezelfde matrix zijn.
+
+<Step title="Eigenwaarden en een normaalmode">
+
+<Formula label="Karakteristieke veelterm" tex="p_A(\lambda) = \lambda^2 - 2a\lambda + (a^2 + b^2) = (\lambda - a)^2 + b^2, \qquad \lambda = a \pm bi" cite="solutions" at="Problem 36(a), p. 2" />
+
+Voor $\lambda_1 = a + bi$ (en $b \ne 0$) is de eerste rij van $(A - \lambda_1I)\vec v = 0$ gelijk aan $-bi\,v_1 - b\,v_2 = 0$, dus $\vec v = (1, -i)$. De normaalmode is
+
+<Formula label="Normaalmode" tex="e^{(a + bi)t}\begin{pmatrix} 1 \\ -i \end{pmatrix} = e^{at}\begin{pmatrix} \cos bt + i\sin bt \\ \sin bt - i\cos bt \end{pmatrix}" cite="solutions" at="Problem 36(a), p. 2" />
+
+Het reële deel ervan is $e^{at}(\cos bt, \sin bt)$ en het imaginaire deel $e^{at}(\sin bt, -\cos bt)$. (De uitwerking van MIT drukt het imaginaire deel in één regel met $+\cos bt$; de fundamentaalmatrix in de regel erna heeft de juiste $-\cos bt$.)
+
+</Step>
+
+<Step title="De exponentiaal">
+
+<Formula label="Fundamentaalmatrix" tex="\Phi(t) = e^{at}\begin{pmatrix} \cos bt & \sin bt \\ \sin bt & -\cos bt \end{pmatrix}, \qquad \Phi(0) = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = \Phi(0)^{-1}" cite="solutions" at="Problem 36(a), p. 3" />
+
+Rechts vermenigvuldigen met $\Phi(0)^{-1}$ verandert het teken van de tweede kolom:
+
+<Formula label="De exponentiaal van $A(z)t$" tex="e^{A(z)t} = \Phi(t)\,\Phi(0)^{-1} = e^{at}\begin{pmatrix} \cos bt & -\sin bt \\ \sin bt & \cos bt \end{pmatrix}" cite="solutions" at="Problem 36(a), p. 3" />
+
+</Step>
+
+<Step title="De matrix van $e^{zt}$">
+
+$e^{zt} = e^{(a + bi)t} = e^{at}\cos bt + i\,e^{at}\sin bt$. Zet het reële deel waar $a$ stond en het imaginaire deel waar $b$ stond:
+
+<Formula label="Dezelfde matrix" tex="A\left(e^{zt}\right) = \begin{pmatrix} e^{at}\cos bt & -e^{at}\sin bt \\ e^{at}\sin bt & e^{at}\cos bt \end{pmatrix} = e^{A(z)t}" cite="solutions" at="Problem 36(a), p. 3" />
+
+In woorden: de exponentiaal van "vermenigvuldig met $zt$" is "vermenigvuldig met $e^{zt}$". Voor $a = 0$ is de matrix een draaiing (rotation) over de hoek $bt$, zoals vermenigvuldigen met $e^{ibt}$ hoort te zijn.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een tweede route, van onszelf, met de exponentenregel (exponential law) van de les. Schrijf $A(z) = aI + bJ$ met $J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. Omdat $I$ met alles commuteert (commutes), is $e^{A(z)t} = e^{at}\,e^{bJt}$. En $J^2 = -I$, dus de reeks voor $e^{bJt}$ valt uiteen in $I\left(1 - \dfrac{(bt)^2}{2!} + \cdots\right) + J\left(bt - \dfrac{(bt)^3}{3!} + \cdots\right) = I\cos bt + J\sin bt$, dezelfde matrix. (Deze route dekt ook $b = 0$, waar het antwoord $e^{at}I$ is.) Bij $t = 0$ is de uitkomst $I$, en de afgeleide daar is $\begin{pmatrix} a & -b \\ b & a \end{pmatrix} = A(z)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={9}>
+
+Een oplossingspaar $x_1(t)$, $x_2(t)$ van een lineaire homogene tweedeordevergelijking met constante coëfficiënten heet **genormeerd in $t = 0$** (normalized) als
+
+<Formula label="Een genormeerd paar" tex="x_1(0) = 1, \quad \dot x_1(0) = 0, \qquad x_2(0) = 0, \quad \dot x_2(0) = 1" cite="mit" at="Part II, Problem 36(b), p. 3" />
+
+([De les over de wronskiaan (Wronskian)](/courses/18-03/linear-operators-and-wronskian) voert genormeerde oplossingen in.) Bepaal het genormeerde paar oplossingen van
+
+<Formula label="De vergelijking" tex="\ddot x + 2\dot x + 2x = 0" cite="mit" at="Part II, Problem 36(b), p. 3" />
+
+Bepaal daarna $e^{At}$ voor de **begeleidende matrix** (companion matrix) $A$ van de operator $D^2 + 2D + 2I$: de matrix van het stelsel van eerste orde dat je krijgt met $y = \dot x$ als tweede onbekende ([de les over stelsels van eerste orde](/courses/18-03/first-order-systems)), en dat is $\dot x = y$, $\dot y = -2x - 2y$:
+
+<Formula label="Begeleidende matrix" tex="A = \begin{pmatrix} 0 & 1 \\ -2 & -2 \end{pmatrix}" cite="solutions" at="Problem 36(b), p. 3" />
+
+Vergelijk $e^{At}$ met het genormeerde paar, en geef commentaar.
+
+<Hint>
+
+De karakteristieke veelterm $s^2 + 2s + 2$ heeft complexe wortels; schrijf twee reële basisoplossingen (basic solutions) op. Hun waarden en hellingen bij $t = 0$ zijn nog niet de gewenste: neem combinaties van de twee.
+
+</Hint>
+
+<Hint>
+
+Voor $e^{At}$ kun je via een eigenvector van $A$ en een fundamentaalmatrix gaan, zoals in onderdeel (a). Of denk eerst na: de eerste kolom van $e^{At}$ is de oplossing $(x, y) = (x, \dot x)$ die in $(1, 0)$ begint. Welke $x$ is dat?
+
+</Hint>
+
+<Answer id="p36-b-x1" label="$x_1(t) =$" expr="exp(-t)*(cos(t) + sin(t))"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-t)*cos(t)", hint: "Jouw x₁ begint met de helling −1, door de factor e^(−t). Ze moet beginnen met de helling 0: tel er een veelvoud van de andere basisoplossing bij op." },
+    { expr: "exp(-t)*(cos(t) - sin(t))", hint: "Jouw x₁ begint met de helling −2. Ze moet beginnen met de helling 0: controleer het teken van de sinusterm." }
+  ]} />
+
+<Answer id="p36-b-x2" label="$x_2(t) =$" expr="exp(-t)*sin(t)"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "sin(t)", hint: "Dat is geen oplossing: de wortels zijn −1 ± i, dus elke oplossing draagt de factor e^(−t)." },
+    { expr: "exp(-t)*cos(t)", hint: "Jouw x₂ begint bij de waarde 1. Ze moet bij 0 beginnen, met de helling 1." }
+  ]} />
+
+<Answer id="p36-b-21" label="Het element linksonder van $e^{At}$ is" expr="-2*exp(-t)*sin(t)"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "-exp(-t)*sin(t)", hint: "De afgeleide van e^(At) bij t = 0 is A. Jouw element heeft daar de afgeleide −1, maar A heeft op die plaats −2." },
+    { expr: "2*exp(-t)*sin(t)", hint: "De afgeleide van e^(At) bij t = 0 is A. Jouw element heeft daar de afgeleide +2, maar A heeft op die plaats −2." }
+  ]} />
+
+<Answer id="p36-b-22" label="Het element rechtsonder van $e^{At}$ is" expr="exp(-t)*(cos(t) - sin(t))"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-t)*(cos(t) + sin(t))", hint: "De afgeleide van e^(At) bij t = 0 is A. Jouw element heeft daar de afgeleide 0, maar A heeft op die plaats −2." },
+    { expr: "exp(-t)*cos(t)", hint: "De afgeleide van e^(At) bij t = 0 is A. Jouw element heeft daar de afgeleide −1, maar A heeft op die plaats −2." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het genormeerde paar volgt uit twee basisoplossingen. De exponentiaal van de begeleidende matrix blijkt hetzelfde paar te bevatten.
+
+<Step title="Het genormeerde paar">
+
+$s^2 + 2s + 2 = (s + 1)^2 + 1$ heeft de wortels $-1 \pm i$, dus twee basisoplossingen zijn
+
+<Formula label="Basisoplossingen" tex="y_1 = e^{-t}\cos t, \qquad y_2 = e^{-t}\sin t" cite="solutions" at="Problem 36(b), p. 3" />
+
+(De uitwerking van MIT schrijft hier $y$ omdat $x_1$ en $x_2$ al voor het genormeerde paar gebruikt worden. Deze $y_1$, $y_2$ zijn niet de tweede onbekende $y = \dot x$ van het stelsel.) Hun beginwaarden zijn $y_1(0) = 1$, $\dot y_1(0) = -1$ en $y_2(0) = 0$, $\dot y_2(0) = 1$. Dus $y_2$ is al goed, en $y_2$ bij $y_1$ optellen herstelt de helling van $y_1$:
+
+<Formula label="Het genormeerde paar" tex="x_1(t) = e^{-t}\left(\cos t + \sin t\right), \qquad x_2(t) = e^{-t}\sin t" cite="solutions" at="Problem 36(b), p. 3" />
+
+</Step>
+
+<Step title="De exponentiaal van de begeleidende matrix">
+
+De karakteristieke veelterm van $A$ is weer $\lambda^2 + 2\lambda + 2$, met de eigenwaarden $-1 \pm i$. Voor $-1 + i$ is de eerste rij van $(A - \lambda I)\vec v = 0$ gelijk aan $(1 - i)\,v_1 + v_2 = 0$, dus $\vec v = (1, -1 + i)$. Het reële en het imaginaire deel van de normaalmode $e^{(-1 + i)t}\,\vec v$ zijn
+
+<Formula label="Twee reële oplossingen van het stelsel" tex="\vec u_1 = e^{-t}\begin{pmatrix} \cos t \\ -\cos t - \sin t \end{pmatrix}, \qquad \vec u_2 = e^{-t}\begin{pmatrix} \sin t \\ \cos t - \sin t \end{pmatrix}" cite="solutions" at="Problem 36(b), p. 3" />
+
+Met deze als kolommen is $\Phi(0) = \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}$ en $\Phi(0)^{-1} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$. Rechts vermenigvuldigen met $\Phi(0)^{-1}$ vervangt de eerste kolom door de som van de twee kolommen:
+
+<Formula label="De exponentiaal" tex="e^{At} = \Phi(t)\,\Phi(0)^{-1} = e^{-t}\begin{pmatrix} \cos t + \sin t & \sin t \\ -2\sin t & \cos t - \sin t \end{pmatrix}" cite="solutions" at="Problem 36(b), p. 3" />
+
+</Step>
+
+<Step title="Het commentaar">
+
+De bovenste rij van $e^{At}$ is het genormeerde paar $x_1$, $x_2$: de opmerking van MIT. De reden, in onze eigen woorden: de eerste kolom van $e^{At}$ is de oplossing $(x, y)$ van het stelsel die in $(1, 0)$ begint, en de tweede kolom de oplossing die in $(0, 1)$ begint. Omdat $y = \dot x$, zijn dat de oplossingen van de tweedeordevergelijking met $x(0) = 1$, $\dot x(0) = 0$ en met $x(0) = 0$, $\dot x(0) = 1$: precies het genormeerde paar. De onderste rij bevat hun afgeleiden, dus
+
+<Formula label="De exponentiaal van een begeleidende matrix" tex="e^{At} = \begin{pmatrix} x_1 & x_2 \\ \dot x_1 & \dot x_2 \end{pmatrix}" cite="mit" at="Part II, Problem 36(b), p. 3 (our own remark)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Differentieer de bovenste rij: $\dot x_1 = e^{-t}(-\cos t - \sin t - \sin t + \cos t) = -2e^{-t}\sin t$ en $\dot x_2 = e^{-t}(\cos t - \sin t)$, de onderste rij. Bij $t = 0$ is de matrix $I$. De afgeleide van de matrix bij $t = 0$ is $\begin{pmatrix} 0 & 1 \\ -2 & -2 \end{pmatrix} = A$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c (i)" points={3}>
+
+Stel dat deze twee functies oplossingen zijn van $\dot{\vec u} = A\vec u$, voor een matrix $A$ die niet gegeven is:
+
+<Formula label="Twee gegeven oplossingen" tex="e^{3t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} \qquad\text{en}\qquad e^{2t}\begin{pmatrix} 1 \\ 2 \end{pmatrix}" cite="mit" at="Part II, Problem 36(c), p. 3" />
+
+Bepaal de oplossingen $\vec u_1(t)$ en $\vec u_2(t)$ met $\vec u_1(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ en $\vec u_2(0) = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$. (De 9 punten van MIT voor onderdeel (c) zijn gelijk verdeeld over zijn drie stukken: onze keuze.)
+
+<Hint>
+
+Elke oplossing is een combinatie $c_1e^{3t}(1, 1) + c_2e^{2t}(1, 2)$. Neem $t = 0$ en vergelijk met de gewenste beginvector: twee vergelijkingen voor $c_1$ en $c_2$.
+
+</Hint>
+
+<Hint>
+
+Voor $\vec u_1$ zijn de vergelijkingen $c_1 + c_2 = 1$ en $c_1 + 2c_2 = 0$. Voor $\vec u_2$ zijn de rechterleden $0$ en $1$.
+
+</Hint>
+
+<Answer id="p36-c-u1x" label="Het eerste element van $\vec u_1(t)$ is" expr="2*exp(3*t) - exp(2*t)"
+  vars={{ t: [-1, 1] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "-exp(3*t) + 2*exp(2*t)", hint: "Met c₁ = −1 en c₂ = 2 is het tweede element bij t = 0 gelijk aan −1 + 2·2 = 3, niet 0. Los c₁ + c₂ = 1 op samen met c₁ + 2c₂ = 0." },
+    { expr: "2*exp(3*t) + exp(2*t)", hint: "Bij t = 0 is jouw element 3. Het moet 1 zijn." }
+  ]} />
+
+<Answer id="p36-c-u1y" label="Het tweede element van $\vec u_1(t)$ is" expr="2*exp(3*t) - 2*exp(2*t)"
+  vars={{ t: [-1, 1] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "2*exp(3*t) - exp(2*t)", hint: "Bij t = 0 is jouw element 1. Het moet 0 zijn: het tweede element van de vector (1, 2) verdubbelt de term met e^(2t)." }
+  ]} />
+
+<Answer id="p36-c-u2x" label="Het eerste element van $\vec u_2(t)$ is" expr="-exp(3*t) + exp(2*t)"
+  vars={{ t: [-1, 1] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(3*t) - exp(2*t)", hint: "Met c₁ = 1 en c₂ = −1 is het tweede element bij t = 0 gelijk aan 1 − 2 = −1. Het moet +1 zijn." }
+  ]} />
+
+<Answer id="p36-c-u2y" label="Het tweede element van $\vec u_2(t)$ is" expr="-exp(3*t) + 2*exp(2*t)"
+  vars={{ t: [-1, 1] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "-exp(3*t) + exp(2*t)", hint: "Bij t = 0 is jouw element 0. Het moet 1 zijn: het tweede element van de vector (1, 2) verdubbelt de term met e^(2t)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het stelsel is lineair, dus elke combinatie van de twee gegeven oplossingen is een oplossing. Kies de combinaties met de juiste beginvectoren.
+
+<Step title="De eerste oplossing">
+
+Bij $t = 0$ is de combinatie $c_1e^{3t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + c_2e^{2t}\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ gelijk aan $\begin{pmatrix} c_1 + c_2 \\ c_1 + 2c_2 \end{pmatrix}$. Voor $\vec u_1$ moet dit $(1, 0)$ zijn. De eerste vergelijking van de tweede aftrekken geeft $c_2 = -1$, en dan $c_1 = 2$:
+
+<Formula label="De oplossing die in $(1, 0)$ begint" tex="\vec u_1 = \begin{pmatrix} 2e^{3t} - e^{2t} \\ 2e^{3t} - 2e^{2t} \end{pmatrix}" cite="solutions" at="Problem 36(c)(i), p. 3" />
+
+</Step>
+
+<Step title="De tweede oplossing">
+
+Voor $\vec u_2$ moet de vector $(0, 1)$ zijn: nu is $c_2 = 1$ en $c_1 = -1$:
+
+<Formula label="De oplossing die in $(0, 1)$ begint" tex="\vec u_2 = \begin{pmatrix} -e^{3t} + e^{2t} \\ -e^{3t} + 2e^{2t} \end{pmatrix}" cite="solutions" at="Problem 36(c)(i), p. 3" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $t = 0$: $\vec u_1 = (2 - 1, 2 - 2) = (1, 0)$ en $\vec u_2 = (-1 + 1, -1 + 2) = (0, 1)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c (ii)" points={3}>
+
+Bepaal $e^{At}$. Vergelijk je matrix met de uitwerking en beoordeel haar zelf. Het vak vraagt naar de determinant van je matrix: deze vraag is onze eigen toevoeging.
+
+<Hint>
+
+$e^{At}$ is de fundamentaalmatrix die bij $t = 0$ gelijk is aan $I$. Kijk naar de beginvectoren van $\vec u_1$ en $\vec u_2$.
+
+</Hint>
+
+<Hint>
+
+Vermenigvuldig voor de determinant de twee diagonaalelementen, trek het product van de andere twee af, en verzamel de machten van $e^t$. De meeste termen vallen weg.
+
+</Hint>
+
+<Answer id="p36-c-det" label="$\det e^{At} =$" expr="exp(5*t)"
+  vars={{ t: [-1, 1] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(6*t)", hint: "Jouw exponent is het product van 3 en 2. Een product zoals e^(3t)·e^(2t) telt de exponenten op." },
+    { expr: "exp(3*t) + exp(2*t)", hint: "Bij t = 0 is jouw waarde 2. Maar e^(At) is I bij t = 0, met determinant 1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De kolommen van $e^{At}$ zijn de oplossingen die in $(1, 0)$ en in $(0, 1)$ beginnen: de twee oplossingen van onderdeel (c)(i).
+
+<Step title="De matrix">
+
+<Formula label="De exponentiaal" tex="e^{At} = \begin{pmatrix} 2e^{3t} - e^{2t} & -e^{3t} + e^{2t} \\ 2e^{3t} - 2e^{2t} & -e^{3t} + 2e^{2t} \end{pmatrix}" cite="solutions" at="Problem 36(c)(ii), p. 3" />
+
+</Step>
+
+<Step title="De determinant (van onszelf)">
+
+$\left(2e^{3t} - e^{2t}\right)\left(-e^{3t} + 2e^{2t}\right) = -2e^{6t} + 5e^{5t} - 2e^{4t}$ en $\left(-e^{3t} + e^{2t}\right)\left(2e^{3t} - 2e^{2t}\right) = -2e^{6t} + 4e^{5t} - 2e^{4t}$. Het verschil is $e^{5t}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $t = 0$ is de matrix $I$. Dezelfde matrix volgt uit de formule met een fundamentaalmatrix: $\Phi(t) = \begin{pmatrix} e^{3t} & e^{2t} \\ e^{3t} & 2e^{2t} \end{pmatrix}$, $\Phi(0) = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$ met determinant $1$ en inverse $\begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$, en $\Phi(t)\,\Phi(0)^{-1}$ heeft als eerste kolom $2\cdot(\text{column 1}) - (\text{column 2})$ en als tweede kolom $-(\text{column 1}) + (\text{column 2})$. De determinant $e^{5t} = e^{3t}\cdot e^{2t}$ is het product van de twee exponentiële functies van de normaalmodes, en $5$ is het spoor van de matrix die je in onderdeel (c)(iii) vindt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c (iii)" points={3}>
+
+Bepaal de matrix $A = \begin{pmatrix} p & q \\ r & s \end{pmatrix}$. (MIT noemt de elementen naar de eerste vier letters van het alfabet; deze pagina heeft er al twee van gebruikt.)
+
+<Hint>
+
+Een oplossing $e^{\lambda t}\vec v$ van $\dot{\vec u} = A\vec u$ betekent dat $\vec v$ een eigenvector van $A$ is met de eigenwaarde $\lambda$: $A\vec v = \lambda\vec v$.
+
+</Hint>
+
+<Hint>
+
+Schrijf $A\begin{pmatrix} 1 \\ 1 \end{pmatrix} = 3\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ en $A\begin{pmatrix} 1 \\ 2 \end{pmatrix} = 2\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ uit. De bovenste rijen geven twee vergelijkingen voor $p$ en $q$, de onderste rijen twee voor $r$ en $s$.
+
+</Hint>
+
+<Answer id="p36-c-p" label="$p =$" value="4" tolerance="0.001" calc="p36-c-p" />
+
+<Answer id="p36-c-q" label="$q =$" value="-1" tolerance="0.001" calc="p36-c-q" />
+
+<Answer id="p36-c-r" label="$r =$" value="2" tolerance="0.001" calc="p36-c-r" />
+
+<Answer id="p36-c-s" label="$s =$" value="1" tolerance="0.001" calc="p36-c-s" />
+
+<Solution>
+
+**Het idee.** De twee gegeven oplossingen zijn normaalmodes, dus ze leveren twee eigenwaarden met hun eigenvectoren, en die leggen de matrix vast.
+
+<Step title="Vier vergelijkingen">
+
+$A$ heeft de eigenwaarde $3$ met eigenvector $(1, 1)$ en de eigenwaarde $2$ met eigenvector $(1, 2)$:
+
+<Formula label="De eigenvectorvergelijkingen" tex="\begin{pmatrix} p & q \\ r & s \end{pmatrix}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 3 \\ 3 \end{pmatrix}, \qquad \begin{pmatrix} p & q \\ r & s \end{pmatrix}\begin{pmatrix} 1 \\ 2 \end{pmatrix} = \begin{pmatrix} 2 \\ 4 \end{pmatrix}" cite="solutions" at="Problem 36(c)(iii), p. 3" />
+
+De bovenste elementen zeggen $p + q = 3$ en $p + 2q = 2$, dus $q = -1$ en $p = 4$. De onderste elementen zeggen $r + s = 3$ en $r + 2s = 4$, dus $s = 1$ en $r = 2$:
+
+<Formula label="De matrix" tex="A = \begin{pmatrix} 4 & -1 \\ 2 & 1 \end{pmatrix}" cite="solutions" at="Problem 36(c)(iii), p. 3" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een tweede route, van onszelf: $A$ is de afgeleide van $e^{At}$ bij $t = 0$. Differentieer de matrix van onderdeel (c)(ii) element voor element en neem $t = 0$; dat geeft $\begin{pmatrix} 6 - 2 & -3 + 2 \\ 6 - 4 & -3 + 4 \end{pmatrix} = \begin{pmatrix} 4 & -1 \\ 2 & 1 \end{pmatrix}$. Het spoor is $5 = 3 + 2$ en de determinant is $4 + 2 = 6 = 3\cdot 2$, zoals de twee eigenwaarden vereisen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen oefeningen van deel I van MIT
+
+Deel I van Problem Set 9 van MIT (bij MIT 20 punten, hier niet gescoord) heeft drie onderdelen. Ze zijn hier niet herschreven.
+
+| Voor | Oefeningen |
+|---|---|
+| Opgave 34 van MIT: complexe en herhaalde eigenwaarden, de les over [herhaalde en complexe eigenwaarden](/courses/18-03/repeated-and-complex-eigenvalues) | Oefening 4D-2 uit de Notes, en een oefening uit het leerboek (zie hieronder) |
+| Opgave 35 van MIT: fasebeelden, de les over [de oplossingen van lineaire 2 × 2-stelsels schetsen](/courses/18-03/sketching-linear-systems) | Oefening 5B-4 uit de Notes |
+| Opgave 36 van MIT: de les over [de matrixexponentiaal](/courses/18-03/matrix-exponentials) | Alleen oefeningen uit het leerboek (zie hieronder) |
+
+De oefeningen uit de Notes komen uit de "18.03 Notes and Exercises" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak. Open [de oefeningen van sectie 4](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_4ex/) of [van sectie 5](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_5ex/), probeer ze, en vergelijk daarna met de uitwerkingen van MIT voor [sectie 4](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_4sol/) en [sectie 5](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_5sol/). Een oefeningnummer zoals 5B-4 betekent sectie 5, groep B, oefening 4. MIT raadt aan beide te controleren met de Mathlet die bovenaan deze pagina genoemd wordt; elk programma dat grafieken tekent, is ook goed.
+
+Deel I van MIT noemt voor zijn Opgaven 34 en 36 ook oefeningen uit het leerboek van het vak (Edwards en Penney, de paragrafen 5.6 en 5.7). Het leerboek heeft geen open licentie en wordt op deze site niet gebruikt, dus ze zijn weggelaten.

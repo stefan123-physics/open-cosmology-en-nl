@@ -1,0 +1,106 @@
+---
+translatedFrom: "ba885a91ec0f"
+status: reviewed
+title: Gekoppelde oscillatoren en eigentrillingen
+summary: "Als oscillatoren gekoppeld zijn, kan de beweging er heel ingewikkeld uitzien (een dubbele slinger, slingers verbonden door een veer of een staaf, de slinger van Wilberforce), maar voor kleine trillingen is ze een superpositie van harmonische trillingen. De sleutel is de eigentrilling: een beweging waarbij elk deel trilt met dezelfde frequentie en dezelfde fase (amplitudes mogen nul of negatief zijn). Voor een massa 2m die met twee veren k verbonden is met twee massa's m, allebei aan dezelfde kant ervan, de een boven de ander, geeft raden op grond van symmetrie drie eigentrillingen: de 2m stil en de kleine massa's tegengesteld (ω² = k/m), de 2m tegen beide kleine massa's in (ω² = 4k/2m = 2k/m), en het hele systeem in translatie (ω = 0, x = c + vt). Drie tweedeordevergelijkingen hebben zes constanten nodig, en de drie eigentrillingen leveren er precies zes, dus hun superpositie is de algemene oplossing. De systematische methode: schrijf de vergelijkingen als MẌ = −KX, waarbij de massamatrix M zegt hoe de massa verdeeld is en de veermatrix K hoe de delen met elkaar praten; probeer X = Re[A e^(i(ωt+φ))], wat (M⁻¹K − ω²I)A = 0 geeft, dus det(M⁻¹K − ω²I) = 0. Hier is dat (ω₀² − ω²)ω²(ω² − 2ω₀²) = 0 met ω₀² = k/m: dezelfde drie frequenties, en als je elk ervan terug invult, krijg je het amplitudepatroon."
+quiz:
+  - question: "Wat is de definitie van een eigentrilling?"
+    choices: ["Elk deel beweegt met dezelfde amplitude", "Elk deel trilt met dezelfde frequentie en dezelfde fase", "Er beweegt maar één deel", "De energie is nul"]
+    explanation: "Amplitudes mogen verschillen, nul zijn of een minteken hebben; frequentie en fase zijn gemeenschappelijk."
+  - question: "Drie massa's, gekoppeld door veren, bewegen in één dimensie. Hoeveel constanten heeft de algemene oplossing?"
+    choices: ["3", "9", "6", "2"]
+    explanation: "Drie tweedeordevergelijkingen hebben $3 \\times 2 = 6$ constanten nodig: twee per eigentrilling (amplitude en fase, of $c$ en $v$ voor de translatie)."
+  - question: "Waarom heeft een vrij systeem van massa's en veren altijd een eigentrilling met $\\omega = 0$?"
+    choices: ["Door de wrijving", "Omdat één massa zwaarder is", "Omdat de determinant negatief is", "Omdat het hele systeem samen kan bewegen zonder een veer uit te rekken"]
+    explanation: "Een eenparige translatie $x_1 = x_2 = x_3 = c + vt$ oefent op niets een kracht uit: een eigentrilling met frequentie nul."
+  - question: "Wat beschrijft de matrix $K$ in $M\\ddot X = -KX$?"
+    choices: ["Hoe de delen van het systeem via de veren met elkaar praten", "Hoe de massa verdeeld is", "De plaatsen van de massa's", "De frequenties"]
+    explanation: "$M$ bevat de massa's; $K$, met de veerconstanten, zegt hoe elk deel op de andere duwt."
+flashcards:
+  - front: "Eigentrilling"
+    back: "Een beweging waarbij elk deel trilt met dezelfde frequentie en dezelfde fase. De algemene beweging is een superpositie van de eigentrillingen."
+  - front: "Matrixvorm van gekoppelde oscillatoren"
+    back: "$M\\ddot X = -KX$. Probeer $X = \\text{Re}[Ae^{i(\\omega t + \\phi)}]$: $(M^{-1}K - \\omega^2I)A = 0$, dus $\\det(M^{-1}K - \\omega^2I) = 0$."
+  - front: "Massa $2m$, met veren $k$ verbonden met twee massa's $m$"
+    back: "$\\omega^2 = k/m$ ($2m$ stil, kleine massa's tegengesteld), $2k/m$ ($2m$ tegen beide kleine massa's in), $0$ (translatie)."
+leadsTo:
+  - "Twee gekoppelde slingers: zwevingen, doordat energie heen en weer gaat tussen de eigentrillingen."
+---
+
+Tot nu toe kreeg één voorwerp met steeds meer krachten te maken: de weerstandskracht (drag), daarna een [aandrijvende kracht](/courses/8-03/driven-oscillators-resonance) (driving force) (transcript, pagina 1). Nu mogen meerdere voorwerpen "met elkaar praten": **gekoppelde oscillatoren** (coupled oscillators) (pagina 2). Twee oscillatoren die niet op elkaar inwerken, trillen gewoon elk voor zich; gekoppelde oscillatoren doen interessante dingen.
+
+## Ingewikkelde beweging, eenvoudige stukken
+
+In het algemeen zijn gekoppelde systemen "super-superingewikkeld" (transcript, pagina 2; "uiterst ingewikkeld" in de aantekeningen, pagina 1). Een dubbele slinger (double pendulum) die een duw krijgt, beweegt bijna als een levend wezen: het buitenste slingergewicht doet van alles, en alleen een computer kan het volgen (pagina 2). Krijgt hij echter alleen een klein duwtje, dan wordt zijn beweging veel beter te begrijpen (pagina 2). Andere voorbeelden (pagina's 2–3): twee massa's verbonden door een metalen liniaal, twee slingers verbonden door een veer of door een staaf, en de **slinger van Wilberforce** (Wilberforce pendulum), die eerst alleen draait en daarna op en neer veert, omdat zijn veer bij het uitrekken ook tordeert: één voorwerp, maar draaiing en verticale beweging zijn gekoppeld (pagina 3). Verwaarloos je weerstandskrachten en aandrijvende krachten, dan is al deze ingewikkelde beweging volgens Lee schijn: ze is een superpositie (superposition) van harmonische bewegingen (harmonic motions) (pagina 3).
+
+## Eigentrillingen door te raden
+
+Het systeem: drie massa's op een wrijvingsloze tafel (frictionless table), die allemaal langs één richting bewegen. Een massa $2m$ links is met twee veren met veerconstante (spring constant) $k$ en ontspannen lengte (natural length) $l_0$ verbonden met twee massa's $m$ rechts ervan, de een boven de ander, elk aan een eigen veer (aantekeningen, pagina's 1–2; transcript, pagina's 4–5, 8). Noem hun uitwijkingen (displacements) $x_1$ (de $2m$), $x_2$ en $x_3$ (pagina 6). De beweging kan van alles zijn, maar kijk er lang genoeg naar en er verschijnen bijzondere bewegingen (pagina 4):
+
+<Formula label="Eigentrilling" tex="\text{eigentrilling: elk deel trilt met dezelfde frequentie en dezelfde fase}" cite="reading1" at="p. 1" />
+
+De meest algemene beweging blijkt een superpositie te zijn van de eigentrillingen (normal modes) (aantekeningen, pagina 1; transcript, pagina 4). Geleid door symmetrie (symmetry) vindt de zaal ze (transcript, pagina's 4–6; aantekeningen, pagina 2):
+
+- **De 2m stil, kleine massa's tegengesteld.** Duw de ene kleine massa naar binnen en trek de andere evenveel naar buiten. De twee veren duwen en trekken even hard in tegengestelde richtingen aan de $2m$, dus die blijft staan, alsof elke kleine massa aan een veer zat die aan een muur vastzit: $F = -k\,\Delta x$, dus $\omega^2 = k/m$ (pagina's 5–6).
+- **De 2m tegen beide kleine massa's in.** Beweeg beide kleine massa's de ene kant op en de $2m$ evenveel de andere kant op. De twee kleine massa's gedragen zich als één massa $2m$, en de kracht op de $2m$ is $-2k \cdot 2\Delta x = -4k\,\Delta x$, dus $\omega^2 = 4k/2m = 2k/m$ (pagina's 4–5).
+- **Translatie** (translation). Alles beweegt samen; geen veer wordt uitgerekt, $F = 0$ en $\omega = 0$. Het is een trilling met frequentie nul, $x = c + vt$: Lee ziet haar als de limiet van een heel zwakke veer $k'$ vast aan een muur, waarbij $A\sin\omega_Ct \approx A\omega_Ct$, een constante snelheid, als $\omega_C \to 0$ (pagina's 6–7).
+
+Lee werpt het eerste bezwaar zelf op, om "jullie wakker te maken": de $2m$ beweegt niet, is dit dan een eigentrilling? Ja: hij trilt met amplitude nul. Een student brengt het tweede in: de kleine massa's bewegen in tegengestelde richtingen. Een minteken in de amplitude houdt de fasen gelijk (pagina 5). (In het college heet de eigentrilling met $\omega^2 = 4k/2m$ A en die met de $2m$ stil B; de aantekeningen, die hier gevolgd worden, noemen ze andersom.) Met de namen van de aantekeningen (aantekeningen, pagina 2):
+
+<Formula label="De drie eigentrillingen" tex="\begin{aligned} &\text{A: } x_1 = 0,\ x_2 = A\cos(\omega_At + \phi_A),\ x_3 = -A\cos(\omega_At + \phi_A), && \omega_A^2 = \tfrac{k}{m} \\ &\text{B: } x_1 = B\cos(\omega_Bt + \phi_B),\ x_2 = x_3 = -B\cos(\omega_Bt + \phi_B), && \omega_B^2 = \tfrac{2k}{m} \\ &\text{C: } x_1 = x_2 = x_3 = c + vt, && \omega_C = 0 \end{aligned}" cite="reading1" at="p. 2" />
+
+**Constanten tellen** (transcript, pagina 7). De bewegingsvergelijkingen (equations of motion) worden drie tweedeordevergelijkingen, dus de algemene oplossing heeft zes constanten. De drie eigentrillingen brengen $A$, $\phi_A$, $B$, $\phi_B$, $c$ en $v$ mee: zes. De algemene oplossing is dus hun som (aantekeningen, pagina 2), "en ik heb de differentiaalvergelijking niet eens opgelost" (transcript, pagina 7). Maak van de $2m$ een $3m$ en het symmetrieargument werkt grotendeels niet meer; er is een algemene methode nodig (pagina 7).
+
+## De bewegingsvergelijkingen
+
+Meet elke uitwijking vanaf de evenwichtsstand (equilibrium), waar de veren hun ontspannen lengte hebben (transcript, pagina 8). De krachten op elke massa geven de bewegingsvergelijkingen (aantekeningen, pagina 2; transcript, pagina 8)
+
+<Formula label="Bewegingsvergelijkingen" tex="2m\ddot x_1 = k(x_2 - x_1) + k(x_3 - x_1), \qquad m\ddot x_2 = k(x_1 - x_2), \qquad m\ddot x_3 = k(x_1 - x_3)" cite="reading1" at="p. 2" />
+
+De tekens kun je controleren: neemt $x_1$ toe, dan worden de veren ingedrukt, en die duwen hem terug (transcript, pagina 8). De aantekeningen leiden deze vergelijkingen ook af met expliciete veerlengten $l_0$ en verschoven coördinaten $x_2' = x_2 - l_0$, $x_3' = x_3 - l_0$, en komen op dezelfde vergelijkingen uit (aantekeningen, pagina's 4–5).
+
+## De matrixmethode
+
+Verzamel de termen en schrijf (aantekeningen, pagina 3; transcript, pagina 9)
+
+<Formula label="Matrixvorm" tex="M\ddot X = -KX, \qquad M = \begin{pmatrix} 2m & 0 & 0 \\ 0 & m & 0 \\ 0 & 0 & m \end{pmatrix}, \quad X = \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}, \quad K = \begin{pmatrix} 2k & -k & -k \\ -k & k & 0 \\ -k & 0 & k \end{pmatrix}" cite="reading1" at="p. 3" />
+
+$M$ vertelt hoe de massa verdeeld is, en $K$ "hoe elke component met de andere componenten praat" (transcript, pagina 9). Gebruik nu de definitie van een eigentrilling: dezelfde frequentie en fase voor elk deel, met de amplitudes $A = (A_1, A_2, A_3)$ (aantekeningen, pagina 3; transcript, pagina 9):
+
+<Formula label="Proefoplossing voor een eigentrilling" tex="X = \text{Re}[Z], \qquad Z = Ae^{i(\omega t + \phi)}" cite="reading1" at="p. 3" />
+
+Dan is $\ddot Z = -\omega^2Z$, de exponentiële functie valt weg, en vermenigvuldigen met $M^{-1}$ aan de linkerkant geeft (aantekeningen, pagina 3; transcript, pagina 10):
+
+<Formula label="Eigenwaardeprobleem" tex="M\omega^2A = KA \quad\Longrightarrow\quad (M^{-1}K - \omega^2I)A = 0" cite="reading1" at="p. 3" />
+
+Elke stap loopt gelijk op met die bij de enkele oscillator, nu met matrices (transcript, pagina 10). Een $A$ die niet nul is (anders beweegt er niets), vereist (pagina 11)
+
+<Formula label="Voorwaarde voor de frequenties" tex="\det(M^{-1}K - \omega^2I) = 0" cite="reading1" at="p. 3" />
+
+het eigenwaardeprobleem (eigenvalue problem) van de [lineaire algebra](/courses/18-06/eigenvalues-and-eigenvectors) (linear algebra). Met $\omega_0^2 = k/m$ heeft $M^{-1}K - \omega^2I$ de rijen $(\omega_0^2 - \omega^2, -\frac12\omega_0^2, -\frac12\omega_0^2)$, $(-\omega_0^2, \omega_0^2 - \omega^2, 0)$, $(-\omega_0^2, 0, \omega_0^2 - \omega^2)$, en haar determinant valt uiteen in factoren (aantekeningen, pagina 3; transcript, pagina's 11–12):
+
+<Formula label="Karakteristieke vergelijking" tex="(\omega_0^2 - \omega^2)^3 - \omega_0^4(\omega_0^2 - \omega^2) = (\omega_0^2 - \omega^2)\,\omega^2\,(\omega^2 - 2\omega_0^2) = 0" cite="reading1" at="p. 3" />
+
+Dus $\omega^2 = k/m$, $2k/m$ of $0$: precies de drie eigentrillingen die door raden gevonden waren (aantekeningen, pagina 4); "de wiskunde kent ook natuurkunde" (transcript, pagina 13). Vul je elke frequentie terug in $(M^{-1}K - \omega^2I)A = 0$ in, dan krijg je het amplitudepatroon (amplitude pattern). Voor $\omega_B^2 = 2k/m$: $A_1 = -A_2 = -A_3$, dat wil zeggen $X = B(1, -1, -1)\cos(\omega_Bt + \phi_B)$, "gewoon de eenvoudige harmonische oscillator"; voor $\omega_A^2 = k/m$: $A_1 = 0$, $A_2 = -A_3$ (aantekeningen, pagina 4). Het recept werkt voor elk aantal gekoppelde voorwerpen (transcript, pagina 13). Volgende keer: zwevingen (beats), en gedwongen gekoppelde oscillatoren.
+
+<WorkedExample title="Zelf eigentrillingen bepalen">
+<Problem>
+Een massa $m$ zit met een veer $k$ vast aan een muur, en een massa $2m$ zit met een tweede veer $k$ vast aan de eerste massa (muur, $m$, $2m$ op een rij). Bepaal de eigenfrequenties en de verhoudingen van de amplitudes, met $\omega_0^2 = k/m$.
+</Problem>
+<Step title="Vergelijkingen en matrices">
+$m\ddot x_1 = -kx_1 + k(x_2 - x_1)$ en $2m\ddot x_2 = -k(x_2 - x_1)$. Dus $M = \begin{pmatrix} m & 0 \\ 0 & 2m \end{pmatrix}$, $K = \begin{pmatrix} 2k & -k \\ -k & k \end{pmatrix}$ en $M^{-1}K = \omega_0^2\begin{pmatrix} 2 & -1 \\ -\frac12 & \frac12 \end{pmatrix}$.
+</Step>
+<Step title="Frequenties">
+Met $\omega^2 = s\,\omega_0^2$: $(2 - s)(\frac12 - s) - \frac12 = s^2 - \frac52s + \frac12 = 0$, dus $s = \frac{5/2 \pm \sqrt{17/4}}{2} \approx 2.281$ of $0.219$. De frequenties zijn $\omega \approx 1.510\,\omega_0$ en $0.468\,\omega_0$. Er is geen eigentrilling met frequentie nul: de muur houdt het systeem op zijn plaats.
+</Step>
+<Step title="Amplitudes">
+De eerste rij geeft $(2 - s)A_1 = A_2$. Langzame eigentrilling, $s \approx 0.219$: $A_2 \approx 1.78A_1$; beide massa's bewegen samen, de zware meer. Snelle eigentrilling, $s \approx 2.281$: $A_2 \approx -0.28A_1$; de massa's bewegen tegen elkaar in, de lichte meer.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Kleine trillingen van gekoppelde systemen zijn superposities van eigentrillingen: elk deel met dezelfde frequentie en fase.
+- Symmetrie kan de eigentrillingen onthullen; constanten tellen (twee per eigentrilling) bevestigt dat ze de algemene oplossing geven.
+- In het algemeen: $M\ddot X = -KX$, probeer $Ae^{i(\omega t + \phi)}$, los $\det(M^{-1}K - \omega^2I) = 0$ op en bepaal dan elke $A$.
+- Een vrij systeem heeft altijd een eigentrilling met frequentie nul: de eenparige translatie.

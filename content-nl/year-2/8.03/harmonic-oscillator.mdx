@@ -1,0 +1,121 @@
+---
+translatedFrom: "c025bbc06c19"
+status: reviewed
+title: De harmonische oscillator
+summary: "Trillingen en golven zijn de manier waarop we het heelal waarnemen: geluid, licht, de waarschijnlijkheidsgolven van de quantummechanica en zwaartekrachtgolven. De cursus begint met één massa aan een ideale veer (constante k, ontspannen lengte L₀) op een wrijvingsloze tafel. Met x gemeten vanaf de ontspannen lengte werken er drie krachten (veerkracht, normaalkracht, zwaartekracht); de twee verticale heffen elkaar op, dus de wet van Newton geeft mẍ = −kx, of ẍ = −ω²x met ω = √(k/m). De algemene oplossing x(t) = a cos ωt + b sin ωt heeft twee constanten, die door de beginvoorwaarden worden vastgelegd; losgelaten vanuit rust bij x_initial is ze x(t) = x_initial cos ωt. De wet van Hooke is nooit exact, en toch geldt ze bijna overal: ontwikkel je een gladde potentiaal volgens Taylor rond een minimum, dan laat V′(0) = 0 alleen F ≈ −V″(0)x over als |xV‴(0)| ≪ V″(0). Grote uitslagen brengen niet-lineaire termen in het spel, zoals twee slingers laten zien die, losgelaten met een grote amplitude, uit fase raken. De vergelijking is lineair (sommen van oplossingen zijn oplossingen) en tijdtranslatie-invariant (x(t + a) is een oplossing). De oplossing kun je op drie gelijkwaardige manieren schrijven: a cos ωt + b sin ωt, A cos(ωt + φ) en Re[Ae^(i(ωt+φ))]; de laatste is de projectie van een eenparige cirkelbeweging in het complexe vlak, en daarom heet ω een hoekfrequentie. De exponentiële functie overleeft het differentiëren, en een verschuiving in de tijd is een rotatie."
+quiz:
+  - question: "Een massa van 2,0 kg zit aan een veer met $k = 200$ N/m. Hoe groot is $\\omega$?"
+    choices: ["$10$ rad/s", "$100$ rad/s", "$20$ rad/s", "$0.1$ rad/s"]
+    explanation: "$\\omega = \\sqrt{k/m} = \\sqrt{200/2.0} = \\sqrt{100} = 10$ rad/s."
+  - question: "De massa begint bij $x = 0$ met snelheid $v_0$. Welke oplossing past?"
+    choices: ["$x = v_0\\cos\\omega t$", "$x = (v_0/\\omega)\\sin\\omega t$", "$x = v_0\\omega\\sin\\omega t$", "$x = v_0t$"]
+    explanation: "$x(0) = a = 0$ en $\\dot x(0) = b\\omega = v_0$, dus $b = v_0/\\omega$."
+  - question: "Waarom geldt de wet van Hooke voor kleine trillingen rond elk glad minimum van $V(x)$?"
+    choices: ["Omdat elke potentiaal precies $\\frac12kx^2$ is", "Omdat de wrijving te verwaarlozen is", "Omdat $V'(0) = 0$ in een minimum, zodat de belangrijkste term van de kracht $-V''(0)x$ is", "Omdat de massa klein is"]
+    explanation: "De Taylorontwikkeling van $F = -V'(x)$ rond het minimum begint met $-V''(0)x$; de hogere termen zijn te verwaarlozen als $|x\\frac{d^3V}{dx^3}(0)| \\ll V''(0)$."
+  - question: "Wat betekent de tijdtranslatie-invariantie van $\\ddot x + \\omega^2x = 0$?"
+    choices: ["De oplossing verandert nooit", "Als $x(t)$ een oplossing is, dan is $x(t + a)$ dat ook", "De frequentie hangt af van de amplitude", "Twee oplossingen kun je optellen"]
+    explanation: "Het nulpunt van de tijd verschuiven verandert niets, omdat $k$ en $m$ niet van de tijd afhangen. (Oplossingen optellen is de andere eigenschap, de lineariteit.)"
+flashcards:
+  - front: "Bewegingsvergelijking van een massa aan een veer"
+    back: "$m\\ddot x = -kx$, dat wil zeggen $\\ddot x + \\omega^2x = 0$ met $\\omega = \\sqrt{k/m}$."
+  - front: "Drie vormen van de oplossing"
+    back: "$a\\cos\\omega t + b\\sin\\omega t$; $A\\cos(\\omega t + \\phi)$; $\\text{Re}[Ae^{i(\\omega t + \\phi)}]$. Twee constanten, vastgelegd door $x(0)$ en $\\dot x(0)$."
+  - front: "Waarom de wet van Hooke overal geldt"
+    back: "Dicht bij een minimum van een gladde $V(x)$: $F \\approx -V''(0)x$, geldig als $|x\\frac{d^3V}{dx^3}(0)| \\ll V''(0)$."
+  - front: "Twee eigenschappen van een lineaire, tijdonafhankelijke oscillator"
+    back: "Superpositie: $x_1 + x_2$ is een oplossing. Tijdtranslatie: $x(t + a)$ is een oplossing."
+leadsTo:
+  - "De weerstandskracht erbij: gedempte vrije trillingen."
+  - "Zwartelichaamsstraling: elke mode van het elektromagnetische veld in een doos is een harmonische oscillator."
+  - "Aan het eind van de inflatie rolt het veld naar beneden en trilt het rond het minimum van zijn potentiaal."
+---
+
+Waarom zou je trillingen (vibrations) en golven (waves) bestuderen? Omdat we zonder ze het heelal niet eens kunnen waarnemen (transcript, pagina 1). Je hoort een college via geluidsgolven in de lucht, je ziet via elektromagnetische golven (electromagnetic waves) die door de zaal weerkaatsen, en de quantummechanica (8.04) beschrijft materie met waarschijnlijkheidsgolven (probability waves); zwaartekrachtgolven (gravitational waves), voor het eerst gedetecteerd in 2015 en bekendgemaakt in 2016, kort voor dit college, gaan misschien ongemerkt door je heen (pagina 1). 8.03 bouwt voort op de mechanica van [8.01](/courses/8-01/tension-and-springs) en het elektromagnetisme van 8.02, en leidt naar de optica en de quantummechanica (pagina's 1–2). Het plan: natuurkundige situaties vertalen in wiskunde, één oscillator bestuderen, dan gekoppelde oscillatoren (coupled oscillators), dan oneindig veel, die golven geven, en daarna de Fourierontbinding (Fourier decomposition), randvoorwaarden (boundary conditions), elektromagnetische golven en optica (pagina 2).
+
+## Een massa aan een veer
+
+Het eerste systeem is een blok aan een ideale veer met veerconstante (spring constant) $k$ en ontspannen lengte (natural length) $L_0$, op een wrijvingsloze tafel (frictionless table), een luchtkussentafel (aantekeningen, pagina 1; transcript, pagina 2). Trek het blok opzij, houd het stil en laat het los: wat gebeurt er? (pagina 2)
+
+**Vertaal in wiskunde** (pagina's 2–3). Kies een coördinaat $x$ langs de tafel, met $x = 0$ waar de veer haar ontspannen lengte heeft: de evenwichtsstand (equilibrium position). De beginvoorwaarden (initial conditions) zijn $x(0) = x_{\text{initial}}$ en $\dot x(0) = 0$, en de vraag is: wat is $x(t)$? (transcript, pagina 3)
+
+**Krachten** (pagina's 3–4). Hoeveel krachten werken er? Drie: de veerkracht (spring force), de zwaartekracht (gravity) en de normaalkracht (normal force) van de tafel (pagina 3). Het blok komt niet los van de tafel, dus de normaalkracht heft de zwaartekracht op, en de totale kracht is de veerkracht (aantekeningen, vergelijking 1):
+
+<Formula label="Totale kracht" tex="\vec F = \vec F_S + \vec F_N + \vec F_g = \vec F_S = -k\,x(t)\,\hat x" cite="reading1" at="p. 2, eq. 1" />
+
+De wet van Newton, met een punt als teken voor een afgeleide naar de tijd, geeft dan de **bewegingsvergelijking** (equation of motion) (aantekeningen, vergelijkingen 2–3):
+
+<Formula label="Bewegingsvergelijking" tex="m\ddot x = -kx \quad\Longrightarrow\quad \ddot x = -\frac{k}{m}\,x = -\omega^2x, \qquad \omega = \sqrt{\frac{k}{m}}" cite="reading1" at="p. 2, eqs. 2–3" />
+
+Door $\omega$ te definiëren wordt het leven makkelijker, en wat die grootheid betekent, blijkt later (transcript, pagina 4).
+
+**Oplossen** (pagina's 4–5). De wiskundeafdeling levert de oplossing (18.03, de [tweedeordevergelijking met constante coëfficiënten](/courses/18-03/second-order-constant-coefficients)) (aantekeningen, vergelijking 4):
+
+<Formula label="Algemene oplossing" tex="x(t) = a\cos\omega t + b\sin\omega t" cite="reading1" at="p. 2, eq. 4" />
+
+Ze voldoet aan de vergelijking en heeft twee willekeurige constanten, dus volgens de uniciteitsstelling (uniqueness theorem) is ze "de enige echte oplossing" (aantekeningen, pagina 2; transcript, pagina 5). De beginvoorwaarden leggen de constanten vast: $x(0) = a = x_{\text{initial}}$ en $\dot x(0) = b\omega = 0$ (aantekeningen, vergelijking 5), dus (vergelijking 6)
+
+<Formula label="Losgelaten vanuit rust" tex="x(t) = x_{\text{initial}}\cos(\omega t)" cite="reading1" at="p. 2, eq. 6" />
+
+$x_{\text{initial}}$ is de amplitude en $\omega$ de hoekfrequentie (angular frequency) (transcript, pagina's 5–6). In de demonstraties trillen het wagentje op de luchtkussenbaan (air track) tussen twee veren en een verticaal hangende massa heen en weer, met een amplitude die door het beginpunt wordt bepaald en een constante amplitude en frequentie (pagina 6); dat de frequentie bij kleine uitslagen niet van de amplitude afhangt, blijkt uit de slingerdemonstratie hieronder (pagina 10). Lee vindt het verbazingwekkend dat dezelfde wiskunde dit voorspelt, en ook het higgsboson (Higgs boson), het quark-gluonplasma (quark-gluon plasma) van het vroege heelal en zwaartekrachtgolven; hij citeert Descartes en Einstein ("Het onbegrijpelijkste aan het heelal is dat het begrijpelijk is") (pagina's 6–7; aantekeningen, pagina 3).
+
+## Waarom de wet van Hooke overal geldt
+
+Een exacte wet van Hooke (Hooke's law) bestaat niet: een kracht die bij elke uitrekking evenredig blijft met $x$ zou een uitgerekte veer onbeperkt energie laten opslaan, dus ze moet ergens ophouden te gelden (transcript, pagina 7). Toch trilt bijna elk systeem dicht bij zijn evenwicht harmonisch (pagina 7). Lee laat een potentiaal (potential) uit het leerboek van Georgi zien die helemaal niet op $x^2$ lijkt, maar er toch uitziet als een parabool als je inzoomt op het minimum (pagina 7). Leg in het algemeen het minimum van een gladde potentiaal $V(x)$ in $x = 0$, zodat de kracht daar nul is (aantekeningen, vergelijking 7), en ontwikkel (vergelijking 9):
+
+<Formula label="Taylorontwikkeling van de potentiaal" tex="V(x) = V(0) + \frac{V'(0)}{1!}x + \frac{V''(0)}{2!}x^2 + \frac{1}{3!}\frac{d^3V}{dx^3}(0)\,x^3 + \cdots" cite="reading1" at="p. 3, eq. 9" />
+
+De kracht is $F = -dV/dx = -V'(0) - V''(0)x - \frac12\frac{d^3V}{dx^3}(0)x^2 - \cdots$ (vergelijking 10), en $V'(0) = 0$ in het minimum. Voor kleine $x$ telt alleen de eerste overgebleven term (aantekeningen, pagina 4; transcript, pagina 8):
+
+<Formula label="De wet van Hooke dicht bij een minimum" tex="F(x) \approx -V''(0)\,x \qquad\text{als}\qquad |x\,\frac{d^3V}{dx^3}(0)| \ll V''(0)" cite="reading1" at="p. 4" />
+
+De voorwaarde volgt uit het vergelijken van de volgende term met deze (transcript, pagina 8). De "wet van Hooke" werkt dus voor alle systemen met een gladde potentiaal (en $V''(0) \neq 0$), voor kleine trillingen rond een stabiel evenwicht (stable equilibrium); nu we de veer hebben opgelost, "hebben we al die soorten situaties opgelost" (aantekeningen, pagina 4). Voor grote $x$ groeien de niet-lineaire (non-linear) termen; 8.03 bestudeert vooral lineaire systemen (aantekeningen, pagina 4).
+
+**Een demonstratie van niet-lineariteit** (transcript, pagina's 9–10). Twee slingers die met kleine amplitudes slingeren, bereiken hun uiterste standen tegelijk. Losgelaten met een grote amplitude beginnen ze in fase (in phase), maar raken ze uit fase: hun frequenties hangen nu van de amplitude af, een teken van de termen van hogere orde.
+
+## Lineariteit en tijdtranslatie
+
+De vergelijking $\ddot x + \omega^2x = 0$ heeft twee belangrijke eigenschappen (aantekeningen, pagina 4; transcript, pagina 9):
+
+1. **Lineariteit** (linearity) **of superpositie** (superposition): als $x_1(t)$ en $x_2(t)$ oplossingen zijn, is $x_1(t) + x_2(t)$ dat ook.
+2. **Tijdtranslatie-invariantie** (time-translation invariance): als $x(t)$ een oplossing is, is $x(t + a)$ dat ook. Volgens de kettingregel (chain rule) is een afgeleide naar $t$ hetzelfde als een afgeleide naar $t' = t + a$, dus het nulpunt van de tijd verschuiven verandert niets. Een veerconstante die met de tijd veranderde, zou deze symmetrie breken.
+
+## Drie manieren om de oplossing te schrijven
+
+De drie vormen hieronder zijn allemaal dezelfde oplossing met twee willekeurige constanten (aantekeningen, pagina 4; transcript, pagina 10):
+
+<Formula label="Drie vormen" tex="x(t) = a\cos\omega t + b\sin\omega t = A\cos(\omega t + \phi) = \text{Re}\left[Ae^{i(\omega t + \phi)}\right]" cite="reading1" at="p. 4" />
+
+De tweede werk je uit tot $(A\cos\phi)\cos\omega t - (A\sin\phi)\sin\omega t$, dus ze is de eerste met $a = A\cos\phi$ en $b = -A\sin\phi$ (aantekeningen, pagina 4). De derde is "een wiskundige truc", zegt Lee (transcript, pagina's 10–11). Je zou elk imaginair deel (imaginary part) $if(t)$ kunnen toevoegen en het reële deel (real part) nemen; de slimme keuze $f(t) = A\sin(\omega t + \phi)$ maakt van de baan in het complexe vlak (complex plane) een **cirkel** (aantekeningen, vergelijking 11; transcript, pagina 11):
+
+<Formula label="De complexe vorm" tex="x(t) = \text{Re}\left[A\cos(\omega t + \phi) + iA\sin(\omega t + \phi)\right] = \text{Re}\left[Ae^{i(\omega t + \phi)}\right]" cite="reading1" at="p. 5, eq. 11" />
+
+met $e^{i\theta} = \cos\theta + i\sin\theta$. Het punt beweegt over een cirkel met straal $A$ onder de hoek $\omega t + \phi$, en de trilling is zijn projectie (projection) op de reële as: daarom heet $\omega$ een hoekfrequentie (transcript, pagina's 11–12). Lee noemt de exponentiële functie een "feniksfunctie": differentiëren krijgt haar niet kapot, en dat maakt van differentiaalvergelijkingen algebra (aantekeningen, pagina 5; transcript, pagina 12). En $e^{i\theta_1}e^{i\theta_2} = e^{i(\theta_1 + \theta_2)}$, dus een verschuiving in de tijd $t \to t + a$ is gewoon een **rotatie** in het complexe vlak (aantekeningen, vergelijkingen 12–13; transcript, pagina's 12–13).
+
+Wat is weggelaten, is de wrijving (friction): de slingers en het blok op de luchtkussenbaan komen langzaam tot stilstand. Het volgende college voegt een weerstandskracht (drag force) toe (transcript, pagina's 13–14).
+
+<Callout kind="cosmology" title="Oscillatoren in het vroege heelal">
+De harmonische oscillator (harmonic oscillator) komt in 8.286 twee keer terug. Elke staande golf (standing wave) van het elektromagnetische veld in een doos gedraagt zich als een harmonische oscillator, omdat de veldvergelijkingen lineair zijn, en als je elke golf haar quantumdeel van de thermische energie geeft, kom je uit bij de [wet voor zwartelichaamsstraling](/courses/8-286/black-body-radiation) (black-body law) voor de straling van het vroege heelal. En aan het eind van de inflatie (inflation) rolt het veld dat haar aandreef zijn potentiaal af en [trilt het rond het minimum](/courses/8-286/exponential-expansion), waarbij het zijn energie aan andere deeltjes overdraagt: daar geldt het argument met de Taylorontwikkeling hierboven direct, namelijk dat alles dicht bij de bodem van een gladde potentiaal harmonisch trilt.
+</Callout>
+
+<WorkedExample title="Een eigen veer">
+<Problem>
+Een blok van $0.25$ kg aan een veer met $k = 100$ N/m wordt $3.0$ cm uit de evenwichtsstand getrokken en krijgt een snelheid van $0.80$ m/s in de richting van grotere $x$. Bepaal $\omega$, de trillingstijd (period), $x(t)$ in de vorm $a\cos\omega t + b\sin\omega t$, en de amplitude $A$.
+</Problem>
+<Step title="Hoekfrequentie en trillingstijd">
+$\omega = \sqrt{k/m} = \sqrt{100/0.25} = \sqrt{400} = 20$ rad/s. Trillingstijd $T = 2\pi/\omega = 2\pi/20 \approx 0.314$ s.
+</Step>
+<Step title="Constanten">
+$x(0) = a = 0.030$ m. $\dot x(0) = b\omega = 0.80$ m/s, dus $b = 0.80/20 = 0.040$ m. Daarom is $x(t) = 0.030\cos 20t + 0.040\sin 20t$ (meter, seconden).
+</Step>
+<Step title="Amplitude">
+$A = \sqrt{a^2 + b^2} = \sqrt{0.030^2 + 0.040^2} = 0.050$ m. Het blok trilt 5,0 cm naar weerszijden uit, verder dan waar het begon, omdat het bij $t = 0$ al bewoog.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Massa aan een veer: $m\ddot x = -kx$, $\omega = \sqrt{k/m}$, $x(t) = a\cos\omega t + b\sin\omega t$, constanten uit $x(0)$ en $\dot x(0)$.
+- Dicht bij elk glad minimum geldt $F \approx -V''(0)x$: de wet van Hooke geldt voor kleine trillingen; grote trillingen brengen niet-lineaire termen mee.
+- De vergelijking is lineair (superpositie) en tijdtranslatie-invariant.
+- $x = \text{Re}[Ae^{i(\omega t + \phi)}]$: een cirkel in het complexe vlak, geprojecteerd op de reële as; verschuivingen in de tijd zijn rotaties.
