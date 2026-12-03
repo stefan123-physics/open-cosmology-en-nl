@@ -1,0 +1,98 @@
+---
+translatedFrom: "185ce2457e15"
+status: reviewed
+title: "Kansrekening: sommen van stochastische variabelen en de centrale limietstelling"
+summary: "Voor onafhankelijke stochastische variabelen is het gemiddelde van een som de som van de gemiddelden en de variantie de som van de varianties, zodat de relatieve breedte van een som van n gelijksoortige termen afneemt als 1/√n. De kansdichtheid van een som is de convolutie van de kansdichtheden. De centrale limietstelling zegt dat een som van veel onafhankelijke, identiek verdeelde variabelen met eindige variantie bijna Gaussisch verdeeld is; daarom kom je Gaussische verdelingen overal in de natuurkunde tegen."
+quiz:
+  - question: "Hoe gedraagt de relatieve breedte van de som zich voor $n$ onafhankelijke variabelen met hetzelfde gemiddelde $E$ en dezelfde variantie $\\sigma^2$?"
+    choices: ["Ze neemt af als $1/\\sqrt n$", "Ze blijft constant", "Ze groeit als $\\sqrt n$", "Ze neemt af als $1/n$"]
+    explanation: "Het gemiddelde groeit als $nE$ en de standaardafwijking als $\\sqrt n\\,\\sigma$, dus hun verhouding neemt af als $1/\\sqrt n$: grote sommen hebben een scherpe piek."
+  - question: "Twee onafhankelijke variabelen, elk uniform verdeeld op $(-a, a)$, worden opgeteld. Welke vorm heeft de kansdichtheid van de som?"
+    choices: ["Een driehoek op $(-2a, 2a)$", "Uniform op $(-2a, 2a)$", "Een Gaussische verdeling", "Uniform op $(-a, a)$"]
+    explanation: "De convolutie van twee gelijke rechthoeken is een driehoek; bij ongelijke breedten is het een trapezium."
+  - question: "Welke van deze kansdichtheden behouden hun vorm als onafhankelijke kopieën worden opgeteld?"
+    choices: ["De Gaussische verdeling, de Poissonverdeling en de Lorentzverdeling", "Alleen de uniforme kansdichtheid", "Alleen de exponentiële", "Alle kansdichtheden"]
+    explanation: "Hun Fouriertransformaties vermenigvuldigen zich tot transformaties van dezelfde vorm; bij de Lorentzverdeling tellen de breedten zelf op."
+  - question: "Waarom geldt de centrale limietstelling niet voor sommen van variabelen met een Lorentzverdeling?"
+    choices: ["Hun variantie is oneindig", "Ze zijn discreet", "Ze zijn niet symmetrisch", "Hun gemiddelde is nul"]
+    explanation: "De stelling vereist een eindige variantie. Een Lorentzverdeling neemt zo langzaam af dat haar variantie divergeert; haar sommen blijven Lorentzverdelingen, met breedten die optellen."
+flashcards:
+  - front: "Gemiddelde en variantie van een som"
+    back: "Voor onafhankelijke variabelen is $\\langle S_n\\rangle = \\sum E_i$ en $\\text{Var}(S_n) = \\sum\\sigma_i^2$; voor identieke variabelen $nE$ en $n\\sigma^2$."
+  - front: "Kansdichtheid van een som"
+    back: "$p_S(\\zeta) = \\int d\\eta\\,p_{x,y}(\\eta, \\zeta - \\eta)$; voor onafhankelijke variabelen de convolutie $\\int p_x(\\eta)p_y(\\zeta - \\eta)\\,d\\eta$."
+  - front: "Centrale limietstelling (niet-wiskundige vorm)"
+    back: "De som van $n$ onafhankelijke, identiek verdeelde variabelen met eindige variantie $\\sigma^2$ ligt voor grote $n$ dicht bij een Gaussische verdeling met gemiddelde $nE$ en variantie $n\\sigma^2$."
+leadsTo:
+  - "Thermodynamische variabelen en toestandsfuncties: het begin van de thermodynamica."
+---
+
+Veel grootheden in de natuurkunde zijn sommen: de energie van een gas is een som over zijn moleculen, de verplaatsing na een toevalsbeweging (random walk) een som van stappen. Dit college onderzoekt hoe sommen van stochastische variabelen (random variables) zich gedragen, van hun gemiddelden (means) en varianties (variances) tot hun volledige kansdichtheden (probability densities), en eindigt met de centrale limietstelling (central limit theorem), de reden dat de Gaussische verdeling (Gaussian) zo vaak voorkomt (dia's 1–19; aantekeningen, pagina's 47–66). (Het materiaal van MIT voor dit college bestaat uit de dia's van Greytak en zijn aantekeningen over kansrekening, hoofdstuk 4; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld. De figuren uit de aantekeningen zijn niet overgenomen. In de formules voor de kansdichtheid van een som schrijft deze pagina $\zeta$ voor de waarde van de som en $\eta$ voor de integratievariabele; de aantekeningen gebruiken andere letters.)
+
+## Gemiddelden en varianties tellen op
+
+Neem $S_n = \sum_{i=1}^n x_i$ voor $n$ statistisch onafhankelijke (statistically independent) variabelen, met gemiddelden $E_i$ en varianties $\sigma_i^2$; hun kansdichtheden hoeven niet op elkaar te lijken (aantekeningen, pagina 47). Het gemiddelde van de som is de som van de gemiddelden. Voor de variantie geeft het uitwerken van $\langle(S_n - \langle S_n\rangle)^2\rangle$ termen $\langle(x_i - E_i)(x_j - E_j)\rangle$, die voor $i \ne j$ door de onafhankelijkheid nul zijn (aantekeningen, pagina's 47–48):
+
+<Formula label="Gemiddelde en variantie van een som" tex="\langle S_n\rangle = \sum_{i=1}^nE_i, \qquad \text{Var}(S_n) = \sum_{i=1}^n\sigma_i^2" cite="reading1" at="pp. 47–48" />
+
+Dit geldt voor elke $n$, voor continue en discrete variabelen, zelfs als één term overheerst (dia's 1–2). Voor identieke variabelen is $\langle S_n\rangle = nE$ en $\text{Var}(S_n) = n\sigma^2$: het gemiddelde groeit als $n$, maar de breedte alleen als $\sqrt n$, zodat de kansdichtheid een scherpe piek rond haar gemiddelde krijgt naarmate $n$ groeit (aantekeningen, pagina 48; dia 3). Daarom zijn de thermodynamische eigenschappen van grote systemen zo scherp bepaald.
+
+## De kansdichtheid van een som: convolutie
+
+Voor de hele kansdichtheid van $s = x + y$ werkt de driestappenmethode van het vorige college: $x + y < \zeta$ onder de lijn $y = \zeta - x$, dus (aantekeningen, pagina's 48–49; dia's 4–5)
+
+<Formula label="Kansdichtheid van een som" tex="p_s(\zeta) = \int_{-\infty}^{\infty}d\eta\;p_{x,y}\left(\eta, \zeta - \eta\right)" cite="reading1" at="p. 49" />
+
+wat ook geldt als $x$ en $y$ afhankelijk zijn; voor het gezamenlijk Gaussische paar (jointly Gaussian pair) van college 2 geeft het een Gaussische verdeling met gemiddelde nul en variantie $2\sigma^2(1 + \rho)$ (dia 5). Voor onafhankelijke variabelen is het een **convolutie** (convolution) (aantekeningen, pagina 49; dia 6):
+
+<Formula label="Convolutie" tex="p_s(\zeta) = \int_{-\infty}^{\infty}p_x(\eta)\,p_y(\zeta - \eta)\,d\eta" cite="reading1" at="p. 49" />
+
+In het algemeen is de convolutie van twee functies $p$ en $q$ (in de aantekeningen geschreven als p ⊗ q) gelijk aan $\int_{-\infty}^{\infty}p(z)\,q(x - z)\,dz$. Convolutie is commutatief (commutative), distributief (distributive) en associatief (associative). Om haar voor te stellen: spiegel $q$ in de oorsprong, verschuif haar over $x$, vermenigvuldig met $p$, integreer, en herhaal dat voor elke $x$ (aantekeningen, pagina's 49–51).
+
+**Voorbeelden** (aantekeningen, pagina's 51–55; dia's 7–13). Twee onafhankelijke, uniform verdeelde (uniform) variabelen, op $|x| \le a$ en $|y| \le b$ met $b < a$, hebben als som een trapezium (trapezoid), vlak voor $|S| < a - b$ en lineair dalend tot nul bij $a + b$; gelijke breedten geven een driehoek. Ongepolariseerd thermisch licht (unpolarized thermal light) bestaat uit twee onafhankelijke, even heldere polarisaties, elk met de kansdichtheid van de intensiteit uit college 3; hun convolutie is een zuivere exponentiële functie, $p(I_T) = \frac{1}{2\sigma}e^{-I_T/(2\sigma)}$, waarin $\sigma$ nu de gemiddelde intensiteit van één polarisatie is (de aantekeningen gebruiken de letter opnieuw op deze manier; op de vorige pagina was $\sigma^2$ de variantie van het veld). In de dia's geeft de convolutie van twee leden van de familie $\frac{1}{n!\,a}(z/a)^ne^{-z/a}$ een lid van dezelfde familie; en de totale tijd die een atoom van een waterstofmaser (hydrogen maser) op de wand van zijn opslagkolf (storage flask) doorbrengt, na $n$ onafhankelijke, exponentieel verdeelde verblijven met gemiddelde $\tau$, heeft de kansdichtheid $\frac{1}{k!\,\tau}(t/\tau)^ke^{-t/\tau}$ met $k = n - 1$.
+
+**Vormen die blijven** (aantekeningen, pagina's 55–59; dia's 14–15). Convolutie verandert meestal de vorm, maar niet altijd. De som van onafhankelijke **Gaussische** variabelen is Gaussisch, waarbij gemiddelden en varianties optellen; de som van onafhankelijke **Poisson**-variabelen (Poisson variables) volgt een Poissonverdeling; en de som van onafhankelijke **Lorentzverdelingen** (Lorentzian), ook Cauchyverdelingen genoemd,
+
+<Formula label="Lorentzverdeling" tex="p(x) = \frac{1}{\pi}\,\frac{\Gamma}{(x - m)^2 + \Gamma^2}" cite="reading1" at="p. 56" />
+
+is een Lorentzverdeling waarbij de halve breedten (half-widths) $\Gamma$ optellen, niet hun kwadraten: de variantie van de Lorentzverdeling is oneindig, dus de regel voor varianties geldt niet (aantekeningen, pagina's 56 en 60). Alle drie zie je het makkelijkst met Fouriertransformaties (Fourier transforms): de Fouriertransformatie van een convolutie is het product van de Fouriertransformaties, en deze drie Fouriertransformaties behouden hun vorm als ze worden vermenigvuldigd (aantekeningen, pagina's 58–59).
+
+## De centrale limietstelling
+
+Als alle $n$ variabelen onafhankelijk en identiek verdeeld (identically distributed) zijn, met eindige variantie, en $n$ groot is (aantekeningen, pagina 60; dia's 16–18):
+
+<Formula label="Centrale limietstelling" tex="p(S_n) \approx \frac{1}{\sqrt{2\pi n\sigma_x^2}}\exp\left(-\frac{\left(S_n - nE_x\right)^2}{2n\sigma_x^2}\right)" cite="reading1" at="p. 60" />
+
+De eindige variantie sluit gevallen zoals de Lorentzverdeling uit. Aan "voor grote $n$" is vaak snel voldaan. En "goed weergegeven" is bewust vaag: een som van discrete variabelen blijft discreet, een kam van deltafuncties (delta functions) waarvan de omhullende (envelope) de Gaussische verdeling nadert (aantekeningen, pagina's 60–61; dia 18). Nuttige, niet-strenge uitbreidingen: de Gaussische verdeling is vaak al een goede benadering bij een bescheiden $n$; de stelling kan ook werken als de variabelen niet identiek zijn, zolang geen ervan de som overheerst; en zelfs de onafhankelijkheid kan soms worden losgelaten als $n$ heel groot is (aantekeningen, pagina 61; dia 19). Bewust of niet zit de stelling vaak achter de aanname dat een natuurkundige grootheid Gaussisch verdeeld is.
+
+**Hoe snel?** (aantekeningen, pagina's 62–66). Voor vier uniform verdeelde variabelen op $(-a, a)$ ligt de exacte kansdichtheid, een stuksgewijze derdegraadsfunctie (piecewise cubic), al dicht bij de Gaussische verdeling met variantie $4a^2/3$. Een eenzijdige exponentiële verdeling (one-sided exponential), discontinu en scheef, heeft meer termen nodig: de som van $n$ exponentiële variabelen met gemiddelde $a$ heeft de kansdichtheid $\frac{S^ke^{-S/a}}{k!\,a^{k+1}}$ met $k = n - 1$, die de Gaussische verdeling maar langzaam nadert. Ook een Poissonverdeling met groot gemiddelde, zelf een som van Poissonvariabelen, nadert een Gaussische omhullende.
+
+<Plot variable="S" domain={[0, 40]} range={[0, 1.05]} xLabel="S / a" yLabel="a p(S)"
+  curves={[
+    { expr: "S^(n - 1)*exp(-S)/gamma(n)", label: "exact" },
+    { expr: "exp(-(S - n)^2/(2*n))/sqrt(2*pi*n)", label: "Gaussisch", dash: true }
+  ]}
+  params={{ n: { value: 4, min: 1, max: 25, step: 1, label: "n" } }}
+  caption="De som van $n$ onafhankelijke exponentiële variabelen met gemiddelde $a$, berekend met de exacte formule hierboven, vergeleken met de Gaussische verdeling van de centrale limietstelling met gemiddelde $na$ en variantie $na^2$. Voor kleine $n$ is de exacte kansdichtheid scheef; bij $n \approx 20$ liggen ze dicht bij elkaar, al blijft er een lichte scheefheid." />
+
+<WorkedExample title="Dobbelstenen, licht en een maser">
+<Problem>
+(a) Er worden tien eerlijke dobbelstenen gegooid en de ogen worden opgeteld. Bepaal het gemiddelde en de standaardafwijking (standard deviation) van het totaal, en schat met de centrale limietstelling de kans dat het totaal 45 of meer is. (b) Welk deel van de tijd is bij ongepolariseerd thermisch licht met gemiddelde totale intensiteit $\langle I_T\rangle$ de intensiteit groter dan twee keer haar gemiddelde? (c) Een atoom verblijft 25 keer onafhankelijk op een wand, elke keer exponentieel verdeeld met gemiddelde $\tau$. Bepaal het gemiddelde en de standaardafwijking van de totale tijd.
+</Problem>
+<Step title="(a) Dobbelstenen">
+Eén dobbelsteen heeft gemiddelde 3,5 en variantie $\frac{35}{12} \approx 2.92$. Tien dobbelstenen: gemiddelde 35, variantie ongeveer 29,2, standaardafwijking ongeveer 5,40. Een totaal van 45 of meer begint, met de continuïteitscorrectie (half-step correction) van een halve stap voor een discrete som, bij 44,5, en dat ligt $9.5/5.40 \approx 1.76$ standaardafwijkingen boven het gemiddelde; de Gaussische verdeling geeft ongeveer 0,039.
+</Step>
+<Step title="(b) Heldere momenten">
+$p(I_T) = \frac{1}{\langle I_T\rangle}e^{-I_T/\langle I_T\rangle}$, dus $\text{kans}(I_T > 2\langle I_T\rangle) = e^{-2} \approx 0.135$: thermisch licht is bij vlagen helder.
+</Step>
+<Step title="(c) Tijd op de wand">
+Gemiddelden en varianties tellen op: $25\tau$ en $25\tau^2$, dus de standaardafwijking is $5\tau$, een vijfde van het gemiddelde, terwijl ze voor één verblijf gelijk is aan het gemiddelde.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Voor onafhankelijke variabelen tellen gemiddelden op en tellen varianties op; een som van $n$ gelijksoortige termen heeft een relatieve breedte $\propto 1/\sqrt n$.
+- De kansdichtheid van een som is $\int p_{x,y}(\eta, \zeta - \eta)\,d\eta$, de convolutie van $p_x$ en $p_y$ als ze onafhankelijk zijn.
+- Gaussische verdelingen, Poissonverdelingen en Lorentzverdelingen behouden hun vorm bij optellen; met Fouriertransformaties zie je dat makkelijk.
+- Centrale limietstelling: een som van veel onafhankelijke, identieke variabelen met eindige variantie is bijna Gaussisch verdeeld, met gemiddelde $nE$ en variantie $n\sigma^2$.

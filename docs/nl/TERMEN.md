@@ -3015,3 +3015,31 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | hypotenuse | de schuine zijde | High School pilot | hs-1 |
 | lecture notes | collegeaantekeningen | High School pilot | hs-1 |
 | Galileo | Galilei. In formulas, stand-alone English words in \text{} are translated (STIJL §3) | High School pilot | hs-1 |
+
+## Additions (Account B, 2026-12-03)
+
+8.044 Statistical Physics I (Year III). Orchestrator choices, binding for later 8.044 pages.
+
+| English | Nederlands | Note | Page |
+|---|---|---|---|
+| random variable | de stochastische variabele | | one-random-variable |
+| probability density | de kansdichtheid | | one-random-variable |
+| cumulative distribution | de cumulatieve verdeling | | one-random-variable |
+| mean | het gemiddelde | never "de verwachtingswaarde"; average is also "het gemiddelde" | one-random-variable |
+| mean square | het gemiddelde kwadraat | | one-random-variable |
+| variance / standard deviation | de variantie / de standaardafwijking | | one-random-variable |
+| Gaussian (density) | Gaussisch, de Gaussische verdeling | capital G; "x is Gaussian" = "x is Gaussisch verdeeld" | one-random-variable |
+| Poisson density | de Poissonverdeling | | one-random-variable |
+| Bose–Einstein density | de kansdichtheid van Bose en Einstein | decision 2 | one-random-variable |
+| sifting property / unit step | de zeefeigenschap / de eenheidsstap | | one-random-variable |
+| random walk | de toevalsbeweging | as in the 8.044 main list; reviewer notes students also say "random walk" | one-random-variable |
+| joint / marginal / conditional density | de gezamenlijke / marginale / voorwaardelijke kansdichtheid | | two-random-variables |
+| statistically independent (S.I.) | statistisch onafhankelijk (statistically independent, S.I.) | English abbreviation kept in the bracket | two-random-variables |
+| jointly Gaussian | gezamenlijk Gaussisch | | two-random-variables |
+| slice (of a joint density) | de snede | | two-random-variables |
+| fundamental law of conditional probability | de fundamentele wet van de voorwaardelijke kans | not "grondwet" | two-random-variables |
+| identically distributed | identiek verdeeld | never "gelijk verdeeld" (reads as uniform) | sums-central-limit-theorem |
+| Lorentzian (density) | de Lorentzverdeling (Lorentzian), ook Cauchyverdeling | "Lorentzkromme" only for the curve's shape | sums-central-limit-theorem |
+| half-step correction | de continuïteitscorrectie | | sums-central-limit-theorem |
+| central limit theorem | de centrale limietstelling | | sums-central-limit-theorem |
+| \text{prob}, \text{given} | \text{kans}, \text{gegeven} | Var, erfc unchanged | one-random-variable |

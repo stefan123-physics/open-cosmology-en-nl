@@ -1,0 +1,122 @@
+---
+translatedFrom: "48c6300f26d9"
+status: reviewed
+title: "Kansrekening: twee of meer stochastische variabelen"
+summary: "Twee stochastische variabelen hebben een gezamenlijke kansdichtheid. Integreer je één variabele weg, dan krijg je de kansdichtheid van de andere; snijd je de gezamenlijke kansdichtheid bij een vaste waarde van één variabele, dan krijg je een voorwaardelijke kansdichtheid, en de stelling van Bayes verbindt de twee. Variabelen zijn statistisch onafhankelijk als de gezamenlijke kansdichtheid in factoren uiteenvalt. Met deze gereedschappen leid je de Poissonverdeling af vanuit de grondbeginselen en beschrijf je gecorreleerde ruis met de gezamenlijk Gaussische kansdichtheid."
+quiz:
+  - question: "Hoe vind je de kansdichtheid van alleen $x$ uit de gezamenlijke kansdichtheid $p(x, y)$?"
+    choices: ["Integreer $p(x, y)$ over alle waarden van $y$", "Neem $y = 0$ in $p(x, y)$", "Deel $p(x, y)$ door $p(y)$", "Vermenigvuldig met $p(y)$"]
+    explanation: "$p_x(\\zeta) = \\int p_{x,y}(\\zeta, \\eta)\\,d\\eta$: de kansdichtheid van $x$, ongeacht $y$."
+  - question: "Wat zegt de stelling van Bayes?"
+    choices: ["$p(x, y) = p(x \\text{ gegeven } y)\\,p(y) = p(y \\text{ gegeven } x)\\,p(x)$", "$p(x \\text{ gegeven } y) = p(y \\text{ gegeven } x)$ altijd", "$p(x, y) = p(x) + p(y)$", "$p(x \\text{ gegeven } y) = p(x)p(y)$"]
+    explanation: "De gezamenlijke kansdichtheid is een voorwaardelijke kansdichtheid maal de kansdichtheid van de variabele waarop de voorwaarde rust, in beide volgordes."
+  - question: "Punten vallen gelijkmatig verdeeld in een eenheidsschijf. Zijn hun coördinaten $x$ en $y$ statistisch onafhankelijk?"
+    choices: ["Nee: als je $y$ kent, wordt het bereik van $x$ beperkt tot $|x| \\le \\sqrt{1 - y^2}$", "Ja, door de symmetrie", "Ja, omdat de kansdichtheid uniform is", "Alleen in het middelpunt"]
+    explanation: "$p(x)p(y) \\ne p(x, y)$; de voorwaardelijke kansdichtheid van $x$ is uniform over een bereik dat van $y$ afhangt."
+  - question: "Twee ruisspanningen zijn gezamenlijk Gaussisch met correlatiecoëfficiënt $\\rho$. Wat is, gegeven de eerste, het gemiddelde van de tweede?"
+    choices: ["$\\rho v_1$", "$v_1$", "0", "$\\rho^2v_1$"]
+    explanation: "$p(v_2 \\text{ gegeven } v_1)$ is een Gaussische kansdichtheid met gemiddelde $\\rho v_1$ en variantie $\\sigma^2(1 - \\rho^2)$."
+flashcards:
+  - front: "De stelling van Bayes (fundamentele wet van de voorwaardelijke kans)"
+    back: "$p(x, y) = p(x \\text{ gegeven } y)\\,p(y)$, dus $p(x \\text{ gegeven } y) = p(x, y)/p(y)$: de voorwaardelijke kansdichtheid is een opnieuw genormeerde snede van de gezamenlijke kansdichtheid."
+  - front: "Statistische onafhankelijkheid"
+    back: "$x$ en $y$ zijn statistisch onafhankelijk als $p(x, y) = p(x)\\,p(y)$, of gelijkwaardig $p(x \\text{ gegeven } y) = p(x)$: de ene kennen zegt niets over de andere."
+  - front: "Gezamenlijk Gaussische variabelen"
+    back: "Elke variabele is Gaussisch met variantie $\\sigma^2$; gegeven $v_1$ is $v_2$ Gaussisch met gemiddelde $\\rho v_1$ en variantie $\\sigma^2(1 - \\rho^2)$; $\\langle v_1v_2\\rangle = \\sigma^2\\rho$."
+leadsTo:
+  - "Functies van een stochastische variabele: de kansdichtheid van y = f(x) uit de kansdichtheid van x."
+---
+
+Natuurkundige vragen gaan vaak over meerdere stochastische variabelen (random variables) tegelijk: de snelheidscomponenten van een atoom, of een ruisspanning (noise voltage) die op twee tijdstippen wordt gemeten. Dit college breidt de gereedschappen voor één variabele uit tot twee variabelen en introduceert drie nieuwe ideeën: de reductie tot één variabele, de voorwaardelijke kans (conditional probability) en de statistische onafhankelijkheid (statistical independence) (dia's 1–17; de afsluitende tentamenopgave van de dia's over botsingsproducten blijft over voor de opgavenpagina's van de cursus; aantekeningen, pagina's 19–34). (Het materiaal van MIT voor dit college bestaat uit de dia's van Greytak en zijn aantekeningen over kansrekening, hoofdstuk 2; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld. De figuren uit de aantekeningen worden niet overgenomen. De aantekeningen schrijven een voorwaardelijke kansdichtheid (conditional density) met een verticale streep, p(x|y); deze pagina schrijft haar als p(x gegeven y), wat de voorleesfunctie kan uitspreken.)
+
+## Gezamenlijke kansdichtheden
+
+Veel gaat rechtstreeks over van één variabele (aantekeningen, pagina 19; dia's 2–3):
+
+<Formula label="Gezamenlijke kansdichtheid en verdeling" tex="p_{x,y}(\zeta, \eta)\,d\zeta\,d\eta \equiv \text{kans}\left(\zeta < x \le \zeta + d\zeta \text{ en } \eta < y \le \eta + d\eta\right), \qquad P_{x,y}(\zeta, \eta) = \int_{-\infty}^{\zeta}\int_{-\infty}^{\eta}p_{x,y}(\zeta', \eta')\,d\zeta'\,d\eta'" cite="reading1" at="p. 19" />
+
+met $p_{x,y} = \partial^2P_{x,y}/\partial\zeta\,\partial\eta$, en gemiddelden $\langle f(x, y)\rangle = \int\int f(\zeta, \eta)\,p_{x,y}(\zeta, \eta)\,d\zeta\,d\eta$.
+
+**Reductie tot één variabele** (reduction to a single variable) (aantekeningen, pagina 19). De kansdichtheid (probability density) van $x$, ongeacht $y$, volgt door over alle $y$ te integreren:
+
+<Formula label="Reductie tot één variabele" tex="p_x(\zeta) = \int_{-\infty}^{\infty}p_{x,y}(\zeta, \eta)\,d\eta" cite="reading1" at="p. 19" />
+
+## Voorwaardelijke kans en de stelling van Bayes
+
+Stel aan de andere kant dat $y$ bekend is. De **voorwaardelijke kansdichtheid** $p_x(\zeta \text{ gegeven } y)$ is de kansdichtheid van $x$, gegeven dat $y$ die waarde heeft; daarin is $\zeta$ de variabele en $y$ alleen een parameter (aantekeningen, pagina's 19–20). Als je $y$ kent, zijn de mogelijkheden beperkt tot de lijn $\eta = y$ in het vlak, dus $p_x(\zeta \text{ gegeven } y)$ moet evenredig zijn met de snede (slice) $p_{x,y}(\zeta, y)$. Integreren over $\zeta$ legt de constante vast als $p_y(y)$ (aantekeningen, pagina 20), en dat geeft de **stelling van Bayes** (Bayes' theorem), de fundamentele wet van de voorwaardelijke kans (dia's 4–6):
+
+<Formula label="Stelling van Bayes" tex="p(x, y) = p(x \text{ gegeven } y)\,p(y) = p(y \text{ gegeven } x)\,p(x), \qquad p(x \text{ gegeven } y) = \frac{p(x, y)}{p(y)}" cite="reading1" at="pp. 20–21" />
+
+In de ene richting gelezen vind je er een voorwaardelijke kansdichtheid mee door de gezamenlijke kansdichtheid (joint density) te snijden en opnieuw te normeren; in de andere richting gelezen bouw je er de gezamenlijke kansdichtheid mee weer op door de voorwaardelijke sneden te stapelen, gewogen met de kansdichtheid van de variabele waarop de voorwaarde rust, zoals je een brood weer uit zijn sneetjes kunt samenstellen, in het beeld van de aantekeningen (aantekeningen, pagina 21).
+
+**Statistische onafhankelijkheid** (aantekeningen, pagina 22; dia 6). Twee variabelen zijn **statistisch onafhankelijk** (statistically independent, S.I.) als
+
+<Formula label="Statistische onafhankelijkheid" tex="p_{x,y}(\zeta, \eta) = p_x(\zeta)\,p_y(\eta), \qquad \text{ofwel} \quad p(x \text{ gegeven } y) = p(x)" cite="reading1" at="p. 22" />
+
+Als je de ene kent, weet je dan over de andere niets meer dan wat haar eigen kansdichtheid al zei.
+
+**Een uniforme schijf** (aantekeningen, pagina's 22–24; dia's 7–8). Voor punten die gelijkmatig over een schijf verdeeld zijn (de aantekeningen nemen straal 1 en kansdichtheid $1/\pi$; de dia's straal $a$), geeft integreren over de schijf $p(x) = \frac{2}{\pi}\sqrt{1 - x^2}$ voor $|x| \le 1$, en dezelfde vorm voor $y$. Hun product is niet $1/\pi$, dus $x$ en $y$ zijn **niet** onafhankelijk. De voorwaardelijke kansdichtheid is $p(x \text{ gegeven } y) = 1/\left(2\sqrt{1 - y^2}\right)$ voor $|x| \le \sqrt{1 - y^2}$: uniform langs de koorde (chord) op hoogte $y$, zoals je zou verwachten, maar over een bereik dat van $y$ afhangt.
+
+## De Poissonverdeling afleiden
+
+Deze gereedschappen zijn genoeg om de Poissonverdeling (Poisson density) af te leiden die in college 1 werd genoemd (aantekeningen, pagina's 24–27; dia's 10–12). Gebeurtenissen treden langs een lijn op met kans $r\,\Delta X$ op één gebeurtenis in een kort stukje $\Delta X$, onafhankelijk in verschillende stukjes.
+
+**Geen gebeurtenissen** (aantekeningen, pagina 25). Verdeel $L$ in stukjes $dL$ die zo kort zijn dat $p(0) \gg p(1) \gg p(n > 1)$, zodat $p(0) \approx 1 - r\,dL$. De stukjes zijn onafhankelijk, dus de kans dat er nergens een gebeurtenis is, is het product over de $L/dL$ stukjes; neem je de logaritme, dan is $\ln p(0; L) \approx \sum(-r\,dL) = -rL$:
+
+<Formula label="Kans op geen gebeurtenissen" tex="p(n = 0; L) = e^{-rL}" cite="reading1" at="p. 25" />
+
+(Dit is geen kansdichtheid voor $L$: de integraal over $L$ is niet 1. Het is één element van de kansdichtheid voor $n$, met $L$ als parameter.)
+
+**Een recursie** (recursion) (aantekeningen, pagina 26). Verleng het interval van $L$ tot $L + \Delta L$. In totaal $n$ gebeurtenissen hebben betekent ofwel $n$ in $L$ en geen in $\Delta L$, ofwel $n - 1$ in $L$ en één in $\Delta L$; dus $p(n; L + \Delta L) = p(n; L)(1 - r\Delta L) + p(n - 1; L)\,r\Delta L$, en in de limiet
+
+<Formula label="Recursie voor de Poissonkansen" tex="\frac{d}{dL}p(n; L) + r\,p(n; L) = r\,p(n - 1; L)" cite="reading1" at="pp. 24 and 26" />
+
+**De oplossing** (aantekeningen, pagina 27). Differentiëren van $p(n; L) = \frac{1}{n!}(rL)^ne^{-rL}$ geeft precies $r\,p(n - 1; L) - r\,p(n; L)$, en met de randvoorwaarden (boundary conditions) $p(0; L) = e^{-rL}$ en $p(n; 0) = 0$ voor $n \ne 0$ is de oplossing uniek. De dia's komen langs een andere weg tot hetzelfde resultaat: verdeel $n$ identieke gebeurtenissen over $N$ vakjes met lengte $L/N$, tel de rangschikkingen (de binomiaalcoëfficiënt (binomial coefficient), N boven n), en laat $N \to \infty$ (dia's 11–12).
+
+## Gezamenlijk Gaussische variabelen
+
+Een schakeling waarin alle bronnen uit staan, toont bij hoge versterking toch een fluctuerende spanning: **thermische** ruis (thermal noise), of Johnsonruis (Johnson noise), door de toevallige beweging van elektronen, te onderscheiden van de hagelruis (shot noise) van discrete ladingen (aantekeningen, pagina's 27–28). Haar gemiddelde (mean) is nul; een tamelijk goed bepaalde typische grootte; statistische eigenschappen die in de tijd niet veranderen; en een **correlatietijd** (correlation time) $\tau_c$, waarover ze weinig verandert, terwijl waarden die veel verder uit elkaar liggen statistisch onafhankelijk zijn. Zo'n fluctuerend signaal is een **stochastisch proces** (random process) (andere voorbeelden: druk- of temperatuurfluctuaties, thermische stralingsvelden, de seismische achtergrond; dia 13). Bemonster je het op twee tijdstippen, dan krijg je twee stochastische variabelen, vaak beschreven door de **gezamenlijk Gaussische** kansdichtheid (jointly Gaussian density) (aantekeningen, pagina 29; dia 14):
+
+<Formula label="Gezamenlijk Gaussische kansdichtheid" tex="p(v_1, v_2) = \frac{1}{2\pi\sigma^2\sqrt{1 - \rho^2}}\exp\left(-\frac{v_1^2 - 2\rho v_1v_2 + v_2^2}{2\sigma^2\left(1 - \rho^2\right)}\right)" cite="reading1" at="p. 29" />
+
+$\sigma$ bepaalt de grootte; de **correlatiecoëfficiënt** (correlation coefficient) $\rho$, met $|\rho| \le 1$, hangt af van de tijdsafstand $\tau = |t_2 - t_1|$, dicht bij 1 voor korte tijdsafstanden en dalend naar 0 voor lange. Lijnen van constante kans zijn ellipsen met hun lange as langs $v_1 = v_2$ voor $\rho > 0$ (langs $v_1 = -v_2$ voor $\rho < 0$), lang en smal als $|\rho| \to 1$ en cirkels bij $\rho = 0$ (aantekeningen, pagina 29).
+
+Daaruit volgt (aantekeningen, pagina's 31–33): elke spanning op zich is Gaussisch verdeeld met gemiddelde nul en variantie (variance) $\sigma^2$, op alle tijdstippen dezelfde; de twee zijn alleen onafhankelijk als $\rho = 0$; en
+
+<Formula label="Voorwaardelijke kansdichtheid van de tweede spanning" tex="p(v_2 \text{ gegeven } v_1) = \frac{1}{\sqrt{2\pi\sigma^2\left(1 - \rho^2\right)}}\exp\left(-\frac{\left(v_2 - \rho v_1\right)^2}{2\sigma^2\left(1 - \rho^2\right)}\right)" cite="reading1" at="p. 31" />
+
+een Gaussische kansdichtheid met gemiddelde $\rho v_1$ en variantie $\sigma^2(1 - \rho^2)$. Integreer je $v_2$ met deze kansdichtheid als gewicht, en daarna over $v_1$, dan krijg je de **correlatiefunctie** (correlation function) (aantekeningen, pagina 33):
+
+<Formula label="Correlatiefunctie" tex="R(\tau) \equiv \langle v(t)\,v(t + \tau)\rangle = \sigma^2\rho(\tau)" cite="reading1" at="p. 33" />
+
+dus $\rho$ is de genormeerde correlatiefunctie. Ze hoeft niet positief te blijven: bij ruis uit een schakeling die resoneert bij ongeveer één frequentie, bijvoorbeeld 500 Hz, wordt een positieve waarde meestal een halve periode (1 ms) later gevolgd door een negatieve, en $\rho(\tau)$ oscilleert terwijl ze uitdooft (aantekeningen, pagina's 33–34).
+
+<Plot variable="v" domain={[-4, 4]} range={[0, 1.35]} xLabel="v₂ / σ" yLabel="σ p"
+  curves={[
+    { expr: "exp(-(v - R*1.5)^2/(2*(1 - R^2)))/sqrt(2*pi*(1 - R^2))", label: "p(v₂ gegeven v₁)" },
+    { expr: "exp(-v^2/2)/sqrt(2*pi)", label: "p(v₂)", dash: true }
+  ]}
+  params={{ R: { value: 0.8, min: 0, max: 0.95, step: 0.05, label: "\\rho" } }}
+  caption="De eigen illustratie van deze pagina, berekend uit de formules hierboven met $\sigma = 1$ en een eerste meting $v_1 = 1.5\sigma$: de voorwaardelijke kansdichtheid van de tweede meting (doorgetrokken) tegenover haar kansdichtheid zonder voorwaarde (gestreept). Bij $\rho = 0$ vallen ze samen; naarmate $\rho$ groeit, centreert de kennis van $v_1$ de tweede meting rond $\rho v_1$ en maakt haar smaller." />
+
+<WorkedExample title="Een driehoek van kansen">
+<Problem>
+(a) Punten zijn gelijkmatig verdeeld over de driehoek $0 < y < x < 1$, zodat daar $p(x, y) = 2$. Bepaal $p(x)$, $p(y)$ en $p(x \text{ gegeven } y)$. Zijn $x$ en $y$ onafhankelijk? (b) Bepaal $\langle x\rangle$, $\langle y\rangle$ en $\langle xy\rangle - \langle x\rangle\langle y\rangle$. (c) Twee ruismetingen zijn gezamenlijk Gaussisch met $\sigma = 1.0$ mV en $\rho = 0.8$; de eerste geeft 1,5 mV. Bepaal het gemiddelde en de standaardafwijking (standard deviation) van de tweede.
+</Problem>
+<Step title="(a) Kansdichtheden">
+$p(x) = \int_0^x2\,dy = 2x$ en $p(y) = \int_y^12\,dx = 2(1 - y)$, beide op $(0, 1)$. Dan is $p(x \text{ gegeven } y) = \frac{2}{2(1 - y)} = \frac{1}{1 - y}$ voor $y < x < 1$: uniform, over een bereik dat door $y$ wordt bepaald. Omdat $2x \cdot 2(1 - y) \ne 2$, zijn ze niet onafhankelijk.
+</Step>
+<Step title="(b) Gemiddelden">
+$\langle x\rangle = \int_0^12x^2dx = \frac23$, $\langle y\rangle = \int_0^12y(1 - y)dy = \frac13$, en $\langle xy\rangle = \int_0^1\int_0^x2xy\,dy\,dx = \int_0^1x^3dx = \frac14$. Dus $\langle xy\rangle - \langle x\rangle\langle y\rangle = \frac14 - \frac29 = \frac{1}{36}$: positief, omdat een grote $y$ een grote $x$ afdwingt.
+</Step>
+<Step title="(c) Gecorreleerde ruis">
+De tweede meting heeft gemiddelde $\rho v_1 = 0.8 \times 1.5 = 1.2$ mV en standaardafwijking $\sigma\sqrt{1 - \rho^2} = 0.6$ mV, tegenover 0 en 1,0 mV zonder de eerste meting.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een gezamenlijke kansdichtheid $p(x, y)$ geeft kansen voor paren; integreer je $y$ weg, dan krijg je $p(x)$.
+- De stelling van Bayes: $p(x, y) = p(x \text{ gegeven } y)\,p(y)$; de voorwaardelijke kansdichtheid is een opnieuw genormeerde snede.
+- Statistische onafhankelijkheid betekent $p(x, y) = p(x)p(y)$; voor punten die uniform in een schijf liggen, zijn $x$ en $y$ niet onafhankelijk.
+- Onafhankelijkheid van korte intervallen levert de Poissonverdeling op via $\frac{dp(n)}{dL} = r\,p(n - 1) - r\,p(n)$; gezamenlijk Gaussische ruismetingen hebben voorwaardelijk gemiddelde $\rho v_1$, variantie $\sigma^2(1 - \rho^2)$, en $\langle v(t)v(t + \tau)\rangle = \sigma^2\rho(\tau)$.
