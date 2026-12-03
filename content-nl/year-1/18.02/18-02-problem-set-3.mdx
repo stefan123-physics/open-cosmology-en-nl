@@ -1,0 +1,782 @@
+---
+translatedFrom: "5041506438a3"
+status: reviewed
+title: "Opgavenset 3: een vogel op een computerscherm, een macht van twee variabelen en een hoogtelijnenkaart"
+summary: Drie opgaven. Je tekent punten en lijnen uit de ruimte op een plat scherm, zoals een computer dat doet, volgt een vogel naar zijn verdwijnpunt en bepaalt wanneer een hek hem verbergt; je gebruikt partiële afgeleiden om een macht te schatten waarvan grondtal en exponent allebei een beetje veranderen; en je leest partiële afgeleiden en stationaire punten af van een hoogtelijnenkaart.
+---
+
+Deze set sluit de meetkunde van de ruimte af en opent de analyse van functies van meer variabelen. Opgave 1 gebruikt [vlakken (planes)](/courses/18-02/planes-and-linear-systems) en [parametervergelijkingen (parametric equations) van lijnen](/courses/18-02/parametric-equations). Opgaven 2 en 3 oefenen [partiële afgeleiden (partial derivatives) en hoogtelijnenkaarten (contour plots)](/courses/18-02/partial-derivatives) en de benaderingsformule (approximation formula) en de stationaire punten (critical points) van [de volgende les](/courses/18-02/critical-points-and-least-squares). De pagina volgt Problem Set 3 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel B bevat de drie langere opgaven van MIT (19 punten), waarvoor OpenCourseWare geen uitwerkingen heeft. Alle drie staan hieronder uitgeschreven, met hints en uitwerkingen van onszelf. Deel A is een lijst korte oefeningen, de meeste uit de eigen Supplementary Notes van MIT, die ook hun uitwerkingen bevatten. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+Het opgavenblad van MIT nummert de colleges volgens de kalender van het najaar van 2007, die de herhalingsdag en de dag van tentamen 1 meetelt als college 7 en 8. Het college dat het blad college 9 noemt (functies van meer variabelen, niveaulijnen (level curves), partiële afgeleiden), is dus college 8 in de collegesamenvattingen van MIT, in de video's en op deze site. Het blad noemt voor die dag ook de raakvlakbenadering (tangent plane approximation). Volgens de collegesamenvattingen is die aan het begin van het college daarna behandeld, en dat is hier college 9. Opgave 1 kun je maken met colleges 4 en 5, Opgave 3 onderdelen (a) tot en met (c) met college 8, en voor Opgave 2 en Opgave 3 onderdeel (d) heb je de eerste helft van college 9 nodig. (Het blad van MIT plaatst Opgaven 2 en 3 bij het college van dinsdag, maar de samenvattingen van MIT zetten de benaderingsformule in het volgende college.)
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `2*y0/(1 + x0)` of `x^y*ln(x)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `x0`, `y0`, `z0` voor $x_0$, $y_0$, $z_0$ en `ln(x)` voor de natuurlijke logaritme (natural logarithm). Een getalvak wil een decimaal getal, geen breuk of wortel, en de vraag zegt hoe nauwkeurig je waarde moet zijn: houd tijdens het rekenen alle cijfers aan die je rekenmachine laat zien. Geef in het vak 3 significante cijfers (significant figures), tenzij het vak om meer cijfers vraagt; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. De punten, en hun verdeling over de onderdelen van een opgave, zijn die van MIT. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je iets moet laten zien of uitleggen, hebben geen antwoordvak, of een vak voor maar een stuk ervan: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 1
+
+<Exercise id="p1" title="Ruimte tekenen op een scherm: perspectief" points={8} mit="Part B, Problem 1">
+
+Een programma voor 3D-computergraphics moet voorwerpen uit de ruimte op een plat scherm laten zien. Het tekent elk punt $P$ op de plek waar de rechte lijn van $P$ naar het oog van de kijker door het scherm gaat. Neem het $yz$-vlak (het vlak $x = 0$) als scherm, en zet het oog in het punt
+
+<Formula label="Het oog" tex="E = (2, 0, 0)" cite="mit" at="Part B, Problem 1, p. 1" />
+
+<Part label="a" points={2}>
+
+Een punt $P = (x_0, y_0, z_0)$ wordt op het scherm getekend in een punt $Q$ van het $yz$-vlak. Druk de coördinaten $y$ en $z$ van $Q$ uit in $x_0$, $y_0$ en $z_0$. Neem aan dat $x_0 < 2$. Waarom is dat een redelijke aanname?
+
+<Hint>
+
+Schrijf parametervergelijkingen voor de lijn door $E$ en $P$, zoals in de les over lijnen: begin in $E$ en tel er een veelvoud van de vector van $E$ naar $P$ bij op.
+
+</Hint>
+
+<Hint>
+
+Het scherm is het vlak $x = 0$. Bij welke waarde van de parameter is de $x$-coördinaat van het bewegende punt gelijk aan nul?
+
+</Hint>
+
+<Answer id="p1-a-y" label="$y =$" expr="2*y0/(2 - x0)"
+  vars={{ x0: [-1.5, -0.2], y0: [0.5, 3] }}
+  names={{ x0: "x_0", y0: "y_0" }}
+  mistakes={[
+    { expr: "y0", hint: "Dat verschuift P langs de x-richting recht naar het scherm en vergeet waar het oog is. Met jouw formule zou een ver voorwerp er even groot uitzien als een voorwerp dichtbij." },
+    { expr: "2*y0/(2 + x0)", hint: "Controleer de afstand van het oog tot P langs de x-as: die is 2 − x₀, en dat is meer dan 2 als P achter het scherm ligt, waar x₀ negatief is." },
+    { expr: "y0*(2 - x0)/2", hint: "Je verhouding staat op zijn kop: daarmee zou een punt ver achter het scherm ver van het midden van het scherm getekend worden, dus verre voorwerpen zouden groter lijken." },
+    { expr: "y0/(2 - x0)", hint: "Test je formule met een punt dat al op het scherm ligt, x₀ = 0. Dat moet op zichzelf getekend worden, y = y₀, en jouw formule geeft de helft daarvan." }
+  ]} />
+
+<Answer id="p1-a-z" label="$z =$" expr="2*z0/(2 - x0)"
+  vars={{ x0: [-1.5, -0.2], z0: [0.5, 3] }}
+  names={{ x0: "x_0", z0: "z_0" }}
+  mistakes={[
+    { expr: "z0", hint: "Dat verschuift P langs de x-richting recht naar het scherm en vergeet waar het oog is. Met jouw formule zou een ver voorwerp er even groot uitzien als een voorwerp dichtbij." },
+    { expr: "2*z0/(2 + x0)", hint: "Controleer de afstand van het oog tot P langs de x-as: die is 2 − x₀, en dat is meer dan 2 als P achter het scherm ligt, waar x₀ negatief is." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het punt $Q$ is het snijpunt van de lijn door $E$ en $P$ met het vlak $x = 0$. Schrijf de lijn met een parameter en bepaal de waarde van de parameter waarbij $x = 0$.
+
+<Step title="De gezichtslijn">
+
+De les schrijft een lijn als een beginpunt plus $t$ keer een vector langs de lijn. Hier heet de parameter $s$, omdat $t$ in onderdeel (d) de tijd wordt. Begin in $E$ en beweeg langs $\vec{EP} = \langle x_0 - 2,\ y_0,\ z_0\rangle$:
+
+<Formula label="De lijn van het oog naar het punt" tex="x = 2 + s\,(x_0 - 2), \qquad y = s\,y_0, \qquad z = s\,z_0" cite="mit" at="Part B, Problem 1(a) (our own solution)" />
+
+Bij $s = 0$ is het bewegende punt in het oog en bij $s = 1$ in $P$.
+
+</Step>
+
+<Step title="Waar ze het scherm snijdt">
+
+Op het scherm is $x = 0$, dus $2 + s\,(x_0 - 2) = 0$, en dat geeft $s = 2/(2 - x_0)$. Vul deze waarde in $y$ en $z$ in:
+
+<Formula label="Het beeld van een punt op het scherm" tex="Q:\qquad y = \frac{2\,y_0}{2 - x_0}, \qquad z = \frac{2\,z_0}{2 - x_0}" cite="mit" at="Part B, Problem 1(a) (our own solution)" />
+
+</Step>
+
+<Step title="Waarom de aanname redelijk is">
+
+De kijker kijkt vanaf $x = 2$ naar het scherm bij $x = 0$, in de richting van afnemende $x$. Alles wat de kijker door het scherm kan zien, ligt vóór het oog, waar $x_0 < 2$. Een punt met $x_0 > 2$ ligt achter het hoofd van de kijker. Een punt met $x_0 = 2$ ligt naast het oog: zijn gezichtslijn (line of sight) is evenwijdig aan het scherm en snijdt het nooit, en de formule deelt daar door nul.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een punt op het scherm, met $x_0 = 0$, wordt op zichzelf getekend: $y = y_0$ en $z = z_0$. Voor een punt achter het scherm, $x_0 < 0$, is de factor $2/(2 - x_0)$ kleiner dan $1$: verre voorwerpen worden kleiner getekend, zoals het hoort. De factor is de afstand van het oog tot het scherm, $2$, gedeeld door de afstand van het oog tot $P$ gemeten langs de $x$-as, $2 - x_0$, zoals gelijkvormige driehoeken (similar triangles) ook geven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={1}>
+
+Hoe ziet het beeld op het scherm van een lijnstuk (line segment) in de ruimte eruit? Verantwoord je antwoord. (Net als in onderdeel (a) ligt het hele lijnstuk waar $x < 2$.)
+
+<Hint>
+
+Denk aan alle gezichtslijnen van het oog naar de punten van het lijnstuk samen. Wat voor oppervlak bestrijken ze?
+
+</Hint>
+
+<Hint>
+
+Twee vlakken die niet evenwijdig zijn, snijden elkaar in een lijn.
+
+</Hint>
+
+<Answer id="p1-b" label="Het beeld van een lijnstuk is"
+  choices={["altijd een recht lijnstuk met dezelfde lengte als het lijnstuk in de ruimte", "een recht lijnstuk, of één punt als het lijnstuk op een lijn door het oog ligt", "een boog van een kromme, omdat het verre uiteinde van het lijnstuk kleiner getekend wordt dan het nabije", "alleen een recht lijnstuk als het lijnstuk in de ruimte evenwijdig is aan het scherm, en anders een kromme"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Het oog en het lijnstuk liggen in één vlak. Elke gezichtslijn naar een punt van het lijnstuk blijft in dat vlak, dus het beeld ligt waar dat vlak het scherm snijdt: op een rechte lijn.
+
+<Step title="De meetkundige reden">
+
+Stel eerst dat de lijn van het lijnstuk niet door $E$ gaat. Dan liggen $E$ en het lijnstuk in precies één vlak. De gezichtslijn van $E$ naar elk punt van het lijnstuk ligt in dat vlak, dus het beeld van dat punt ligt in dat vlak en in het scherm. Het vlak bevat $E$, dat niet op het scherm ligt, dus het is niet het scherm zelf, en het is ook niet evenwijdig aan het scherm, want het bevat gezichtslijnen die het scherm snijden. Twee vlakken die niet evenwijdig zijn, snijden elkaar in een rechte lijn. Het beeld ligt dus op een rechte lijn, en terwijl het punt langs het lijnstuk van het ene uiteinde naar het andere loopt, loopt zijn beeld van het beeld van het ene uiteinde naar het beeld van het andere. Het beeld is een lijnstuk.
+
+Als de lijn van het lijnstuk wel door $E$ gaat, hebben al zijn punten dezelfde gezichtslijn. De kijker ziet het lijnstuk precies in zijn lengterichting, en het beeld is één punt.
+
+</Step>
+
+<Step title="Hetzelfde met formules">
+
+Stel dat het lijnstuk van $P_0$ naar $P_1$ loopt, en dat $P(t) = P_0 + t\,\vec{P_0P_1}$ met $0 \le t \le 1$ zijn punten zijn. Schrijf $d_0 = 2 - x_0$ en $d_1 = 2 - x_1$ voor de afstanden van de twee uiteinden tot het oog langs de $x$-as (onze namen), en $Q_0$, $Q_1$ voor de beelden van de uiteinden. Het punt $P(t)$ ligt op de afstand $(1 - t)\,d_0 + t\,d_1$, en onderdeel (a) geeft voor zijn beeld
+
+<Formula label="Het beeld van een lijnstuk" tex="Q(t) = (1 - \lambda)\,Q_0 + \lambda\,Q_1, \qquad \lambda = \frac{t\,d_1}{(1 - t)\,d_0 + t\,d_1}" cite="mit" at="Part B, Problem 1(b) (our own solution)" />
+
+Vul $\lambda$ in om dit te zien: de $y$-coördinaat van het rechterlid is $\big((1 - t)\,d_0 \cdot 2y_0/d_0 + t\,d_1 \cdot 2y_1/d_1\big)$ gedeeld door $(1 - t)\,d_0 + t\,d_1$, en dat is $2\big((1 - t)\,y_0 + t\,y_1\big)$ gedeeld door de afstand van $P(t)$: de formule van onderdeel (a). Voor $z$ geldt hetzelfde. Het getal $\lambda$ is $0$ bij $t = 0$ en $1$ bij $t = 1$, en het neemt daartussen toe, omdat $d_0$ en $d_1$ allebei positief zijn. Dus $Q(t)$ loopt langs het rechte lijnstuk van $Q_0$ naar $Q_1$, één keer en zonder terug te keren.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het getal $\lambda$ is alleen gelijk aan $t$ als $d_0 = d_1$, dus als het lijnstuk evenwijdig is aan het scherm. Anders wordt het midden van het lijnstuk in de ruimte ($t = \tfrac12$) niet in het midden van het beeld getekend: de helft die dichter bij het oog ligt, neemt een groter deel van het beeld in. Het beeld is recht, maar lengtes erlangs blijven niet behouden. Als $Q_0 = Q_1$, geeft de formule voor elke $t$ dat ene punt: het geval van het lijnstuk dat in zijn lengterichting wordt gezien.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={1}>
+
+Een lijnstuk verbindt de punten
+
+<Formula label="De twee uiteinden van het lijnstuk" tex="P_0 = (-1, -3, 1), \qquad P_1 = (-2, 4, 6)" cite="mit" at="Part B, Problem 1(c), p. 1" />
+
+Wat wordt er op het scherm getekend? Geef de coördinaten van de beelden $Q_0$ van $P_0$ en $Q_1$ van $P_1$ als decimale getallen, op drie decimalen waar ze niet precies uitkomen.
+
+<Hint>
+
+Volgens onderdeel (b) heb je alleen de beelden van de twee uiteinden nodig. Gebruik de formules van onderdeel (a) twee keer.
+
+</Hint>
+
+<Answer id="p1-c-y0" label="$y$ van $Q_0$ $=$" value="-2" tolerance="0.005" calc="p1-c-y0" />
+
+<Answer id="p1-c-z0" label="$z$ van $Q_0$ $=$" value="0.667" tolerance="0.002" calc="p1-c-z0" />
+
+<Answer id="p1-c-y1" label="$y$ van $Q_1$ $=$" value="2" tolerance="0.005" calc="p1-c-y1" />
+
+<Answer id="p1-c-z1" label="$z$ van $Q_1$ $=$" value="3" tolerance="0.005" calc="p1-c-z1" />
+
+<Solution>
+
+**Het idee.** Volgens onderdeel (b) is het beeld het rechte lijnstuk tussen de beelden van de twee uiteinden, en onderdeel (a) geeft die.
+
+<Step title="De twee uiteinden">
+
+Voor $P_0$ is de afstand tot het oog langs de $x$-as $2 - (-1) = 3$, en voor $P_1$ is die $2 - (-2) = 4$:
+
+<Formula label="De beelden van de twee uiteinden" tex="Q_0 = \left(\frac{2 \cdot (-3)}{3},\ \frac{2 \cdot 1}{3}\right) = \left(-2,\ \tfrac23\right), \qquad Q_1 = \left(\frac{2 \cdot 4}{4},\ \frac{2 \cdot 6}{4}\right) = (2,\ 3)" cite="mit" at="Part B, Problem 1(c) (our own solution)" />
+
+</Step>
+
+<Step title="Wat er getekend wordt">
+
+Het scherm toont het rechte lijnstuk van $Q_0 = (-2,\ 0.667)$ naar $Q_1 = (2,\ 3)$, in de coördinaten $(y, z)$ van het scherm.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Neem het midden van het lijnstuk in de ruimte, $(-1.5,\ 0.5,\ 3.5)$. Zijn beeld is $(2 \cdot 0.5/3.5,\ 2 \cdot 3.5/3.5) = (0.286,\ 2)$. Van $Q_0$ naar $Q_1$ veranderen de schermcoördinaten met $4$ en met $2.333$, en van $Q_0$ naar dit beeld met $2.286$ en met $1.333$: dat is beide keren $0.571$ van de weg, dus het beeld van het midden ligt op het getekende lijnstuk. Het ligt niet in het midden ervan, zoals onderdeel (b) al waarschuwde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Een vogel vertrekt op het tijdstip $t = 0$ uit $P_0$ en vliegt met constante snelheid in een rechte lijn, zo dat hij bij $t = 1$ langs $P_1$ komt. Hoe ziet de baan van de vogel voor $t \ge 0$ eruit op het scherm? Laat zien dat het beeld van de vogel een limietpunt (limit point) nadert als $t$ naar oneindig gaat. Dit punt heet het **verdwijnpunt** (vanishing point). Geef zijn coördinaten.
+
+<Hint>
+
+Het bewegende punt van de les: $P(t) = P_0 + t\,\vec{P_0P_1}$. Schrijf zijn drie coördinaten als functies van $t$.
+
+</Hint>
+
+<Hint>
+
+Vul die coördinaten in de formules van onderdeel (a) in. Deel voor de limiet de teller en de noemer van elke breuk door $t$.
+
+</Hint>
+
+<Answer id="p1-d-y" label="$y$ van het verdwijnpunt $=$" value="14" tolerance="0.02" calc="p1-d-y" />
+
+<Answer id="p1-d-z" label="$z$ van het verdwijnpunt $=$" value="10" tolerance="0.02" calc="p1-d-z" />
+
+<Solution>
+
+**Het idee.** De vogel is het bewegende punt van de les over parametervergelijkingen. Onderdeel (a) maakt van zijn plaats op elk tijdstip een punt van het scherm.
+
+<Step title="De vogel in de ruimte">
+
+De vector van $P_0$ naar $P_1$ is $\langle -1, 7, 5\rangle$, en dat is de snelheid (velocity) van de vogel:
+
+<Formula label="De vlucht van de vogel" tex="x(t) = -1 - t, \qquad y(t) = -3 + 7t, \qquad z(t) = 1 + 5t" cite="mit" at="Part B, Problem 1(d) (our own solution)" />
+
+</Step>
+
+<Step title="De vogel op het scherm">
+
+Zijn afstand tot het oog langs de $x$-as is $2 - x(t) = 3 + t$. Volgens onderdeel (a) ligt zijn beeld in
+
+<Formula label="Het beeld van de vogel" tex="y = \frac{2\,(7t - 3)}{t + 3}, \qquad z = \frac{2\,(5t + 1)}{t + 3}" cite="mit" at="Part B, Problem 1(d) (our own solution)" />
+
+</Step>
+
+<Step title="De limiet">
+
+Deel de teller en de noemer van elke breuk door $t$:
+
+<Formula label="Het verdwijnpunt" tex="y = \frac{2\,(7 - 3/t)}{1 + 3/t} \to 14, \qquad z = \frac{2\,(5 + 1/t)}{1 + 3/t} \to 10 \qquad (t \to \infty)" cite="mit" at="Part B, Problem 1(d) (our own solution)" />
+
+Noem het limietpunt $V = (14, 10)$ (onze naam).
+
+</Step>
+
+<Step title="De vorm van de baan">
+
+Volgens onderdeel (b) wordt elk stuk van de vlucht getekend als een stuk van één rechte lijn. Trek je $Q_0 = (-2, \tfrac23)$ af van het beeld van de vogel, dan krijg je $y + 2 = 16t/(t + 3)$ en $z - \tfrac23 = \tfrac{28}{3}\,t/(t + 3)$, dus
+
+<Formula label="De baan op het scherm" tex="Q(t) = Q_0 + \frac{t}{t + 3}\,\vec{Q_0V}, \qquad \vec{Q_0V} = \left\langle 16,\ \tfrac{28}{3}\right\rangle" cite="mit" at="Part B, Problem 1(d) (our own solution)" />
+
+De breuk $t/(t + 3)$ neemt toe van $0$ in de richting van $1$ en bereikt die waarde nooit. De baan op het scherm is dus het rechte lijnstuk van $Q_0$ naar $V$ zonder zijn eindpunt $V$. Het beeld van de vogel beweegt er steeds langzamer langs: het is op een kwart van de weg bij $t = 1$ (dat is $Q_1$), halverwege bij $t = 3$, en pas bij $t = 9$ op driekwart. De vogel vliegt eeuwig door, maar op het scherm krimpt hij ineen tot het punt $V$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = 1$ geeft de formule $Q_0 + \tfrac14\langle 16, \tfrac{28}{3}\rangle = (2, 3) = Q_1$, zoals in onderdeel (c). Het verdwijnpunt heeft een eigen betekenis (een opmerking van onszelf): het is het punt waar de lijn door het oog evenwijdig aan de vlucht het scherm snijdt. Die lijn is $x = 2 - s$, $y = 7s$, $z = 5s$, en ze bereikt $x = 0$ bij $s = 2$, in het punt $(14, 10)$ van het scherm. Elke vogel die in de richting $\langle -1, 7, 5\rangle$ vliegt, gaat dus op hetzelfde punt van het scherm af, waar hij ook begon: evenwijdige lijnen worden getekend als lijnen door één punt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={2}>
+
+In werkelijkheid verbergt een hek vóór de kijker een deel van de vlucht. Het hek staat rechtop in het vlak $x = 1$ en zijn bovenkant ligt op de hoogte $z = 1$. (Onze lezing: het hek is lang genoeg in de $y$-richting, en het blokkeert elke gezichtslijn die het vlak $x = 1$ op of onder $z = 1$ snijdt.) Welk deel van de vlucht van de vogel is verborgen?
+
+Hint van MIT: de verborgen punten zijn precies de punten die onder een bepaald vlak door $E$ liggen.
+
+De vakken vragen naar het tijdstip waarop de vogel in zicht komt, en naar de plaats op het scherm waar dat gebeurt, op drie decimalen waar het niet precies uitkomt.
+
+<Hint>
+
+De laatste gezichtslijn die het hek blokkeert, gaat precies langs zijn bovenrand. Al zulke lijnen samen vormen een vlak. Het bevat $E$ en de hele bovenrand van het hek, de lijn $x = 1$, $z = 1$.
+
+</Hint>
+
+<Hint>
+
+Bepaal een normaalvector (normal vector) van dat vlak uit twee vectoren erin, met een uitproduct (cross product), zoals in de les over vlakken. Vul daarna de coördinaten van de vogel in de vergelijking van het vlak in.
+
+</Hint>
+
+<Answer id="p1-e-t" label="De vogel komt in zicht bij $t =$" value="0.5" tolerance="0.005" calc="p1-e-t" />
+
+<Answer id="p1-e-y" label="$y$ op het scherm op dat tijdstip $=$" value="0.286" tolerance="0.002" calc="p1-e-y" />
+
+<Answer id="p1-e-z" label="$z$ op het scherm op dat tijdstip $=$" value="2" tolerance="0.005" calc="p1-e-z" />
+
+<Solution>
+
+**Het idee.** Het vlak door het oog en de bovenrand van het hek scheidt wat de kijker boven het hek uit ziet van wat het hek verbergt. Bepaal de vergelijking van dat vlak en kijk wanneer de vogel erdoorheen gaat.
+
+<Step title="Het vlak door het oog en de bovenkant van het hek">
+
+De bovenrand is de lijn van de punten $(1, y, 1)$. Twee vectoren in het vlak zijn $\langle 0, 1, 0\rangle$, langs de rand, en $\langle -1, 0, 1\rangle$, van $E$ naar het punt $(1, 0, 1)$ van de rand. Hun uitproduct is een normaalvector:
+
+<Formula label="Normaalvector van het gezichtsvlak" tex="\langle 0, 1, 0\rangle \times \langle -1, 0, 1\rangle = \big\langle (1)(1) - (0)(0),\ -\big((0)(1) - (0)(-1)\big),\ (0)(0) - (1)(-1)\big\rangle = \langle 1, 0, 1\rangle" cite="mit" at="Part B, Problem 1(e) (our own solution)" />
+
+Het vlak met deze normaalvector door $E = (2, 0, 0)$ is $(x - 2) + z = 0$:
+
+<Formula label="Het gezichtsvlak over het hek" tex="x + z = 2" cite="mit" at="Part B, Problem 1(e) (our own solution)" />
+
+</Step>
+
+<Step title="Welke kant verborgen is">
+
+Een punt achter het hek is verborgen als het op of onder dit vlak ligt, waar $x + z \le 2$: als je een punt omlaag brengt, wordt zijn $z$ kleiner, en zijn gezichtslijn treft dan het hek. Rechtstreeks: de gezichtslijn van onderdeel (a) snijdt het vlak $x = 1$ bij $s = 1/(2 - x_0)$, op de hoogte $z_0/(2 - x_0)$. Die is hoogstens $1$, de bovenkant van het hek, precies als $x_0 + z_0 \le 2$.
+
+</Step>
+
+<Step title="De vogel">
+
+Voor de vogel is $x + z = (-1 - t) + (1 + 5t) = 4t$. Hij is verborgen zolang $4t \le 2$:
+
+<Formula label="Het verborgen deel van de vlucht" tex="0 \le t \le \tfrac12" cite="mit" at="Part B, Problem 1(e) (our own solution)" />
+
+Bij $t = \tfrac12$ is de vogel in $(-1.5,\ 0.5,\ 3.5)$, precies op één lijn met de bovenrand van het hek. Volgens onze lezing van het hek is dat het laatste moment waarop hij verborgen is. Daarna blijft hij voorgoed in zicht, omdat $4t$ blijft toenemen. Het verborgen deel is het rechte stuk van de vlucht van $P_0$ tot dat punt. Op het scherm is het het stuk van de baan van $Q_0 = (-2,\ 0.667)$ tot het beeld van dat punt,
+
+<Formula label="Waar de vogel in zicht komt" tex="\left(\frac{2 \cdot 0.5}{3.5},\ \frac{2 \cdot 3.5}{3.5}\right) = \left(\tfrac27,\ 2\right) = (0.286,\ 2)" cite="mit" at="Part B, Problem 1(e) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een tweede route: teken het hek zelf op het scherm. Volgens onderdeel (a) wordt een punt $(1, y_0, 1)$ van zijn bovenrand getekend op de hoogte $2 \cdot 1/(2 - 1) = 2$. Op het scherm bedekt het hek dus alles op of onder de horizontale lijn $z = 2$, en de vogel is verborgen zolang zijn beeld op of onder die lijn ligt: $2\,(5t + 1)/(t + 3) \le 2$, dus $5t + 1 \le t + 3$, of $t \le \tfrac12$. Hetzelfde antwoord. In de formule van onderdeel (d) is de breuk $t/(t + 3)$ bij $t = \tfrac12$ gelijk aan $\tfrac17$: alleen het eerste zevende deel van de baan op het scherm is verborgen, en dat bevat $Q_0$ maar nog niet $Q_1$, dat op een kwart ligt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Een macht waarin grondtal en exponent allebei veranderen" points={4} mit="Part B, Problem 2">
+
+Neem
+
+<Formula label="Een macht als functie van twee variabelen" tex="w = x^y = e^{\,y \ln x}" cite="mit" at="Part B, Problem 2(a), p. 1" />
+
+voor $x > 0$.
+
+<Part label="a" points={3}>
+
+Geef een formule voor de benaderde kleine verandering $\Delta w$ in de waarde van $w$ die kleine veranderingen $\Delta x$ en $\Delta y$ in $x$ en $y$ veroorzaken. Bereken daarmee een benaderde waarde van $1.98^{2.01}$, en vergelijk die met de exacte waarde.
+
+De eerste twee vakken vragen naar de twee partiële afgeleiden die de formule nodig heeft. De laatste twee vragen naar de benaderde waarde uit de formule en naar de waarde van een rekenmachine, beide op vier decimalen.
+
+<Hint>
+
+De benaderingsformule van de les zegt $\Delta w \approx w_x\,\Delta x + w_y\,\Delta y$, waarin $w_x$ en $w_y$ de twee partiële afgeleiden zijn.
+
+</Hint>
+
+<Hint>
+
+Voor $w_x$ is de exponent $y$ een constante: je hebt een macht van $x$. Voor $w_y$ is het grondtal (base) $x$ een constante: gebruik de vorm $e^{\,y \ln x}$, een exponentiële functie van $y$.
+
+</Hint>
+
+<Hint>
+
+$1.98^{2.01}$ ligt dicht bij $2^2$. Met welke $\Delta x$ en $\Delta y$ kom je van $(2, 2)$ bij $(1.98, 2.01)$?
+
+</Hint>
+
+<Answer id="p2-a-wx" label="$\partial w/\partial x =$" expr="y*x^(y-1)"
+  vars={{ x: [1.2, 1.6], y: [2, 2.5] }}
+  mistakes={[
+    { expr: "x^y*log(x)", hint: "Dat is de afgeleide naar y. Behandel y voor de afgeleide naar x als een constante: dan is w een macht van x." },
+    { expr: "y*x^y", hint: "De machtsregel verlaagt de exponent met één. Test met y = 1: dan is w = x, en de afgeleide daarvan is 1, niet x." },
+    { expr: "x^(y-1)", hint: "De machtsregel haalt de exponent ook als factor naar voren. Test met y = 2: dan is w = x², en de afgeleide daarvan is 2x, niet x." }
+  ]} />
+
+<Answer id="p2-a-wy" label="$\partial w/\partial y =$" expr="x^y*log(x)"
+  vars={{ x: [1.2, 1.6], y: [2, 2.5] }}
+  mistakes={[
+    { expr: "y*x^(y-1)", hint: "Dat is de afgeleide naar x. Behandel x voor de afgeleide naar y als een constante: dan is w een exponentiële functie van y." },
+    { expr: "x^y", hint: "Er ontbreekt een factor. De afgeleide van e^(ky) naar y is k e^(ky), en hier is de constante k gelijk aan ln x." },
+    { expr: "x^y*log(y)", hint: "De logaritme is die van het grondtal x, dat hier de constante is, niet die van de exponent y." }
+  ]} />
+
+<Answer id="p2-a-approx" label="Benaderde waarde van $1.98^{2.01}$ (4 decimalen):" value="3.9477" tolerance="0.0002" calc="p2-a-approx" />
+
+<Answer id="p2-a-exact" label="Waarde van $1.98^{2.01}$ volgens de rekenmachine (4 decimalen):" value="3.9473" tolerance="0.0002" calc="p2-a-exact" />
+
+<Solution>
+
+**Het idee.** De benaderingsformule van de les, met $w$ in plaats van $z$:
+
+<Formula label="De benaderingsformule" tex="\Delta w \approx w_x\,\Delta x + w_y\,\Delta y" cite="reading2" at="Lecture 9, p. 1" />
+
+Ze heeft de twee partiële afgeleiden van $w$ in het beginpunt nodig.
+
+<Step title="De partiële afgeleiden">
+
+Behandel voor $w_x$ de variabele $y$ als een constante. Dan is $x^y$ een macht van $x$, en geldt de machtsregel (power rule). Behandel voor $w_y$ de variabele $x$ als een constante. Dan is $w = e^{\,ky}$ met de constante $k = \ln x$, en de afgeleide daarvan is $k\,e^{\,ky}$:
+
+<Formula label="Partiële afgeleiden van de macht" tex="w_x = y\,x^{\,y - 1}, \qquad w_y = (\ln x)\,x^y" cite="mit" at="Part B, Problem 2(a) (our own solution)" />
+
+</Step>
+
+<Step title="De formule voor de verandering">
+
+<Formula label="Kleine verandering van de macht" tex="\Delta w \approx y\,x^{\,y - 1}\,\Delta x + (\ln x)\,x^y\,\Delta y" cite="mit" at="Part B, Problem 2(a) (our own solution)" />
+
+</Step>
+
+<Step title="De getallen">
+
+Begin bij $x = 2$, $y = 2$, waar $w = 4$, $w_x = 2 \cdot 2^1 = 4$ en $w_y = 4 \ln 2 = 2.7726$. Neem $\Delta x = -0.02$ en $\Delta y = 0.01$ om bij $(1.98, 2.01)$ te komen:
+
+<Formula label="De schatting" tex="\Delta w \approx 4 \times (-0.02) + 2.7726 \times 0.01 = -0.0800 + 0.0277 = -0.0523, \qquad 1.98^{2.01} \approx 4 - 0.0523 = 3.9477" cite="mit" at="Part B, Problem 2(a) (our own solution)" />
+
+</Step>
+
+<Step title="Vergelijk met de exacte waarde">
+
+Een rekenmachine geeft $1.98^{2.01} = 3.9473$ (met meer cijfers: $3.94727$, tegen $3.94773$ uit de formule). De schatting is ongeveer $0.0005$ te hoog. Dat is klein vergeleken met de verandering zelf, $0.0527$: de formule vindt de verandering tot op ongeveer 1% van haar grootte.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Controleer de twee afgeleiden één voor één met een rekenmachine, in $(2, 2)$ en met een stap van $0.001$: $(2.001^2 - 4)/0.001 = 4.001$, dicht bij $w_x = 4$, en $(2^{2.001} - 4)/0.001 = 2.774$, dicht bij $w_y = 2.7726$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={1}>
+
+Begin bij $2^2 = 4$. Is de waarde van $x^y$ gevoeliger voor een kleine verandering van het grondtal $x$ of voor een even kleine verandering van de exponent $y$? Verantwoord je antwoord.
+
+<Hint>
+
+Welke van $\Delta x$ en $\Delta y$ wordt in de formule van onderdeel (a) in $(2, 2)$ met het grotere getal vermenigvuldigd?
+
+</Hint>
+
+<Answer id="p2-b" label="In de buurt van $2^2$ is de waarde van $x^y$ gevoeliger"
+  choices={["voor de exponent $y$, omdat een verandering van een exponent altijd zwaarder weegt dan een verandering van een grondtal", "voor het grondtal $x$, omdat de partiële afgeleide naar $x$ in $(2, 2)$ de grotere is", "voor geen van beide: ze is even gevoelig, omdat $x$ en $y$ daar dezelfde waarde hebben", "voor de exponent $y$, omdat de partiële afgeleide naar $y$ in $(2, 2)$ de grotere is"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Een partiële afgeleide is de veranderingssnelheid (rate of change) van $w$ als één variabele in haar eentje verandert. De variabele met de grotere partiële afgeleide (in absolute waarde) heeft het sterkere effect.
+
+<Step title="Vergelijk de twee veranderingssnelheden">
+
+In $(2, 2)$ luidt de formule van onderdeel (a)
+
+<Formula label="De verandering in de buurt van twee in het kwadraat" tex="\Delta w \approx 4\,\Delta x + 2.77\,\Delta y" cite="mit" at="Part B, Problem 2(b) (our own solution)" />
+
+Dezelfde kleine stap verandert $w$ met $4$ keer de stap als je hem in $x$ zet, en met $2.77$ keer de stap als je hem in $y$ zet. De waarde is dus gevoeliger voor het grondtal $x$, met de factor $4/2.77 = 1/\ln 2 = 1.44$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Probeer op een rekenmachine een stap van $0.01$ in elk van beide variabelen: $2.01^2 = 4.0401$, een verandering van $0.0401$, en $2^{2.01} = 4.0278$, een verandering van $0.0278$. De eerste verandering is de grotere, en hun verhouding is $1.44$. Dit geldt alleen in dit punt: in $(4, 2)$ bijvoorbeeld is $w_x = 8$ en $w_y = 16 \ln 4 = 22.2$, en daar weegt de exponent zwaarder.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een hoogtelijnenkaart lezen" points={7} mit="Part B, Problem 3">
+
+Het opgavenblad van MIT toont de hoogtelijnenkaart van een functie $f(x, y)$ voor $x$ en $y$ tussen $0$ en $2$, met niveaulijnen die $0.2$ uit elkaar liggen. De kaart hieronder is van onszelf, berekend uit dezelfde functie (haar formule volgt in onderdeel (b)) en met dezelfde niveaus.
+
+<Plot variable="x" domain={[0, 2]} range={[0, 2]} xLabel="x" yLabel="y" height={480} samples={800}
+  curves={[
+    { x: "(0.49307 - 0.16219*cos(s))", y: "(0.49307 - 0.16219*cos(s))/2 + sign(sin(s))*sqrt(max(5*(0.49307 - 0.16219*cos(s))^4 - 16*(0.49307 - 0.16219*cos(s))^3 + 12*(0.49307 - 0.16219*cos(s))^2 - 2.4*(0.49307 - 0.16219*cos(s)), 0))/(2*(0.49307 - 0.16219*cos(s)))", range: [0, 6.2832] },
+    { x: "(0.52230 - 0.35261*cos(s))", y: "(0.52230 - 0.35261*cos(s))/2 + sign(sin(s))*sqrt(max(5*(0.52230 - 0.35261*cos(s))^4 - 16*(0.52230 - 0.35261*cos(s))^3 + 12*(0.52230 - 0.35261*cos(s))^2 - 1.6*(0.52230 - 0.35261*cos(s)), 0))/(2*(0.52230 - 0.35261*cos(s)))", range: [0, 6.2832] },
+    { x: "(0.55675 - 0.48300*cos(s))", y: "(0.55675 - 0.48300*cos(s))/2 + sign(sin(s))*sqrt(max(5*(0.55675 - 0.48300*cos(s))^4 - 16*(0.55675 - 0.48300*cos(s))^3 + 12*(0.55675 - 0.48300*cos(s))^2 - 0.8*(0.55675 - 0.48300*cos(s)), 0))/(2*(0.55675 - 0.48300*cos(s)))", range: [0, 6.2832] },
+    { x: "(1.2*(1 - s^2))", y: "(1.2*(1 - s^2))/2 + sign(s)*sqrt(max(5*(1.2*(1 - s^2))^2 - 16*(1.2*(1 - s^2)) + 12, 0))/2", range: [-1, 1] },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 0.8*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 0.8*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 0.8*x) >= 0 ? x/2 - sqrt(5*x^4 - 16*x^3 + 12*x^2 + 0.8*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 1.6*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 1.6*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 1.6*x) >= 0 ? x/2 - sqrt(5*x^4 - 16*x^3 + 12*x^2 + 1.6*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 2.4*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 2.4*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 2.4*x) >= 0 ? x/2 - sqrt(5*x^4 - 16*x^3 + 12*x^2 + 2.4*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 3.2*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 3.2*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 3.2*x) >= 0 ? x/2 - sqrt(5*x^4 - 16*x^3 + 12*x^2 + 3.2*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 4.0*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 4.0*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 4.0*x) >= 0 ? x/2 - sqrt(5*x^4 - 16*x^3 + 12*x^2 + 4.0*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 4.8*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 4.8*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 4.8*x) >= 0 ? x/2 - sqrt(5*x^4 - 16*x^3 + 12*x^2 + 4.8*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 5.6*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 5.6*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 5.6*x) >= 0 ? x/2 - sqrt(5*x^4 - 16*x^3 + 12*x^2 + 5.6*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 6.4*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 6.4*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 6.4*x) >= 0 ? x/2 - sqrt(5*x^4 - 16*x^3 + 12*x^2 + 6.4*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 7.2*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 7.2*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 7.2*x) >= 0 ? x/2 - sqrt(5*x^4 - 16*x^3 + 12*x^2 + 7.2*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 8.0*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 8.0*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 8.8*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 8.8*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 9.6*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 9.6*x)/(2*x) : NaN", dash: true },
+    { expr: "(5*x^4 - 16*x^3 + 12*x^2 + 10.4*x) >= 0 ? x/2 + sqrt(5*x^4 - 16*x^3 + 12*x^2 + 10.4*x)/(2*x) : NaN", dash: true }
+  ]}
+  points={[
+    { x: 0.4855, y: 0.5845, label: "0,6" },
+    { x: 1.2, y: 0.6, label: "0" }
+  ]}
+  caption="Hoogtelijnenkaart van de functie van onderdeel (b), berekend uit haar formule. De niveaus liggen 0,2 uit elkaar. Doorgetrokken krommen: $f = 0.6$ (de binnenste boog rond de heuveltop; hij sluit zich net onder de onderrand), 0,4; 0,2 en 0 (de kromme door het gemarkeerde punt bij $x = 1.2$; de $y$-as hoort ook bij het niveau 0). Gestreepte krommen: de negatieve niveaus −0,2; −0,4 enzovoort, die van elke kromme naar de volgende met 0,2 dalen naarmate je verder van de doorgetrokken krommen af gaat, tot −2,6 bij het midden van de bovenrand (de laagste waarde op het vierkant is ongeveer −2,63, in $(1.55, 2)$). Het niveau −2 gaat door beide hoeken aan de rechterkant. Het niveau −0,2 bestaat uit twee stukken: een dat de doorgetrokken kromme van niveau 0 aan de buitenkant volgt, en een bij de rechterrand van de kaart. Elk niveau van −0,4 tot −1,8 heeft één kromme in het bovenste deel en één in het deel rechtsonder van de kaart; de niveaus van −2 tot −2,6 komen alleen in het bovenste deel voor." />
+
+<Part label="a" points={2}>
+
+Beslis met de hoogtelijnenkaart, niet met de formule, of $f_x$ en $f_y$ positief, nul of negatief zijn in het punt $(1, 1.5)$. Doe hetzelfde in het punt $(1.2, 0.6)$.
+
+<Hint>
+
+$f_x$ is de veranderingssnelheid van $f$ als je op de kaart naar het oosten (naar rechts) gaat, en $f_y$ als je naar het noorden (omhoog) gaat. Kom je bij hogere of bij lagere niveaus?
+
+</Hint>
+
+<Hint>
+
+In een punt waar je even langs een niveaulijn beweegt, kom je helemaal niet bij een ander niveau.
+
+</Hint>
+
+<Answer id="p3-a-fx1" label="$f_x$ in $(1, 1.5)$ is" choices={["positief", "nul", "negatief"]} answer={2} />
+
+<Answer id="p3-a-fy1" label="$f_y$ in $(1, 1.5)$ is" choices={["positief", "nul", "negatief"]} answer={2} />
+
+<Answer id="p3-a-fx2" label="$f_x$ in $(1.2, 0.6)$ is" choices={["positief", "nul", "negatief"]} answer={2} />
+
+<Answer id="p3-a-fy2" label="$f_y$ in $(1.2, 0.6)$ is" choices={["positief", "nul", "negatief"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Zoals in de les: naar het oosten gaan verandert alleen $x$, naar het noorden gaan verandert alleen $y$. Als de niveaus die je passeert stijgen, is de partiële afgeleide positief, en als ze dalen, is ze negatief.
+
+<Step title="Het punt $(1, 1.5)$">
+
+Het punt ligt in het bovenste deel van de kaart tussen de gestreepte krommen, tussen de niveaus $-0.6$ en $-0.8$ (tel af vanaf de doorgetrokken kromme van niveau $0$: $-0.2$; $-0.4$; $-0.6$; $-0.8$). De krommen lopen daar van linksboven naar rechtsonder, met de lagere niveaus erboven en rechts ervan. Naar het oosten kom je bij de kromme $-0.8$: $f$ daalt, dus $f_x < 0$. Naar het noorden kom je ook bij de kromme $-0.8$, dus $f_y < 0$.
+
+</Step>
+
+<Step title="Het punt $(1.2, 0.6)$">
+
+Dit punt ligt op de doorgetrokken kromme van niveau $0$, op de plek waar die kromme het verst naar rechts reikt. Daar loopt de kromme recht op en neer: haar raaklijn (tangent line) is verticaal. Als je naar het noorden of het zuiden gaat, beweeg je even langs de niveaulijn, en verandert $f$ eerst niet: $f_y = 0$. Naar het oosten verlaat je de doorgetrokken kromme voor de gestreepte, de negatieve niveaus: $f_x < 0$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Onderdeel (b) geeft dezelfde vier tekens uit de formule.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+De functie van de kaart is
+
+<Formula label="De functie van de hoogtelijnenkaart" tex="f(x, y) = x^3 - x\,y^2 - 4x^2 + 3x + x^2 y" cite="mit" at="Part B, Problem 3(b), p. 2" />
+
+Bereken de waarden van $f_x$ en $f_y$ in $(1, 1.5)$ en in $(1.2, 0.6)$.
+
+<Hint>
+
+Behandel voor $f_x$ de variabele $y$ als een constante en differentieer elk van de vijf termen naar $x$. Voor $f_y$ andersom: drie van de termen bevatten geen $y$.
+
+</Hint>
+
+<Answer id="p3-b-fx1" label="$f_x(1, 1.5) =$" value="-1.25" tolerance="0.005" calc="p3-b-fx1" />
+
+<Answer id="p3-b-fy1" label="$f_y(1, 1.5) =$" value="-2" tolerance="0.005" calc="p3-b-fy1" />
+
+<Answer id="p3-b-fx2" label="$f_x(1.2, 0.6) =$" value="-1.2" tolerance="0.005" calc="p3-b-fx2" />
+
+<Answer id="p3-b-fy2" label="$f_y(1.2, 0.6) =$" value="0" tolerance="0.005" calc="p3-b-fy2" />
+
+<Solution>
+
+**Het idee.** Differentieer term voor term, met de andere variabele constant.
+
+<Step title="De twee partiële afgeleiden">
+
+<Formula label="Partiële afgeleiden van de getekende functie" tex="f_x = 3x^2 - y^2 - 8x + 3 + 2xy, \qquad f_y = -2xy + x^2" cite="mit" at="Part B, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="In $(1, 1.5)$">
+
+$f_x = 3 - 2.25 - 8 + 3 + 3 = -1.25$ en $f_y = -3 + 1 = -2$.
+
+</Step>
+
+<Step title="In $(1.2, 0.6)$">
+
+$f_x = 4.32 - 0.36 - 9.6 + 3 + 1.44 = -1.2$ en $f_y = -1.44 + 1.44 = 0$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De tekens zijn die welke in onderdeel (a) van de kaart zijn afgelezen. Ook de waarden passen bij de kaart. In $(1, 1.5)$ is de functie $f = 1 - 2.25 - 4 + 3 + 1.5 = -0.75$, tussen de niveaus $-0.6$ en $-0.8$, zoals afgelezen. Naar het noorden, met $f_y = -2$, daalt het niveau $0.2$ over een afstand van ongeveer $0.2/2 = 0.1$: de krommen liggen daar in de $y$-richting ongeveer $0.1$ uit elkaar, zoals de kaart laat zien. In $(1.2, 0.6)$ geeft de formule $f = 1.728 - 0.432 - 5.76 + 3.6 + 0.864 = 0$: het punt ligt op de niveaulijn $0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={0}>
+
+MIT geeft voor dit onderdeel geen punten. Het vraagt zijn studenten de functie te verkennen met een applet op de eigen webpagina van het vak (buiten OpenCourseWare, en hier niet gebruikt). De applet toont de grafiek van $f$ naast de hoogtelijnenkaart en, voor een gekozen punt, de twee doorsneden (slices) van de grafiek door dat punt: de kromme die je krijgt door alleen $x$ te veranderen, en de kromme die je krijgt door alleen $y$ te veranderen.
+
+De twee grafieken hieronder zijn onze eigen vervanging, berekend uit de formule van onderdeel (b). Verschuif de schuifregelaars om een punt $(x_0, y_0)$ te kiezen. De eerste grafiek is de doorsnede van de grafiek van $f$ in de $x$-richting door dat punt, met haar raaklijn: de helling (slope) van de raaklijn is $f_x(x_0, y_0)$. De tweede is de doorsnede in de $y$-richting, en de helling van haar raaklijn is $f_y(x_0, y_0)$. Elk programma dat oppervlakken of niveaulijnen tekent, is net zo bruikbaar.
+
+Gebruik ze om je antwoorden op onderdeel (b) te controleren, en om onderdeel (a) nog eens te zien: stel $x_0 = 1.2$ en $y_0 = 0.6$ in en kijk naar de raaklijn van de tweede doorsnede.
+
+<Plot variable="x" domain={[0, 2]} range={[-3, 1.5]} xLabel="x" yLabel="f"
+  curves={[
+    { expr: "x^3 - x*y0^2 - 4*x^2 + 3*x + x^2*y0", label: "doorsnede: y vast op y₀" },
+    { tangentOf: 0, at: "x0", label: "raaklijn in x₀" }
+  ]}
+  params={{ x0: { value: 1, min: 0.05, max: 2, step: 0.05, label: "x_0" }, y0: { value: 1.5, min: 0, max: 2, step: 0.05, label: "y_0" } }}
+  points={[{ curve: 0, at: "x0" }]}
+  caption="De doorsnede van de grafiek van $f$ in de $x$-richting: $f(x, y_0)$ als functie van $x$, berekend uit de formule van onderdeel (b), met haar raaklijn in $x_0$. De helling van de raaklijn is de partiële afgeleide van $f$ naar $x$ in $(x_0, y_0)$." />
+
+<Plot variable="y" domain={[0, 2]} range={[-3, 1.5]} xLabel="y" yLabel="f"
+  curves={[
+    { expr: "x0^3 - x0*y^2 - 4*x0^2 + 3*x0 + x0^2*y", label: "doorsnede: x vast op x₀" },
+    { tangentOf: 0, at: "y0", label: "raaklijn in y₀" }
+  ]}
+  params={{ x0: { value: 1, min: 0.05, max: 2, step: 0.05, label: "x_0" }, y0: { value: 1.5, min: 0, max: 2, step: 0.05, label: "y_0" } }}
+  points={[{ curve: 0, at: "y0" }]}
+  caption="De doorsnede van de grafiek van $f$ in de $y$-richting: $f(x_0, y)$ als functie van $y$, berekend uit de formule van onderdeel (b), met haar raaklijn in $y_0$. De helling van de raaklijn is de partiële afgeleide van $f$ naar $y$ in $(x_0, y_0)$. Elke doorsnede van deze soort is een parabool (parabola) met de opening naar beneden." />
+
+<Solution>
+
+**Het idee.** Een partiële afgeleide is de helling van een doorsnede van de grafiek, zoals in de les.
+
+<Step title="Wat je ziet">
+
+Met $x_0 = 1$ en $y_0 = 1.5$ dalen beide raaklijnen naar rechts: de eerste met de helling $-1.25$, de tweede met de helling $-2$. Met $x_0 = 1.2$ en $y_0 = 0.6$ daalt de raaklijn van de eerste doorsnede nog steeds, met de helling $-1.2$, en is de raaklijn van de tweede doorsnede horizontaal: het punt is de top van die parabool, en $f_y = 0$.
+
+</Step>
+
+<Step title="Controleer met de formule">
+
+De tweede doorsnede is $f(x_0, y) = -x_0\,y^2 + x_0^2\,y + (x_0^3 - 4x_0^2 + 3x_0)$. Voor $x_0 > 0$ is dat een parabool in $y$ met de opening naar beneden, met haar top waar $-2x_0\,y + x_0^2 = 0$, dus bij $y = x_0/2$. Voor $x_0 = 1.2$ ligt de top bij $y = 0.6$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Zoek twee punten binnen de kaart waar tegelijk $f_x = 0$ en $f_y = 0$, en geef hun benaderde coördinaten. Wat gebeurt er met de niveaulijnen van $f$ in deze punten? Zeg voor elk van de twee punten wat er gebeurt als je ervan weggaat naar het noorden, het zuiden, het oosten en het westen: stijgt de waarde van $f$, daalt ze, of blijft ze precies gelijk?
+
+De studenten van MIT vonden de punten met de applet. Zoek ze hier op de hoogtelijnenkaart en met de twee doorsneden van onderdeel (c). Bepaal ze daarna exact door de twee vergelijkingen op te lossen (de vakken hebben wij toegevoegd): geef de coördinaten op twee decimalen.
+
+<Hint>
+
+Zoek op de hoogtelijnenkaart een plek die de niveaulijnen omringen, en een plek waar ze van vier kanten lijken samen te komen en weer af te buigen.
+
+</Hint>
+
+<Hint>
+
+Begin met de vergelijking $f_y = 0$: die kun je ontbinden in factoren. Gebruik haar om $y$ uit de vergelijking $f_x = 0$ te elimineren.
+
+</Hint>
+
+<Hint>
+
+Gebruik voor de vier richtingen de doorsneden van onderdeel (c): is de doorsnede in de $y$-richting in het punt op haar hoogste of op haar laagste punt? En de doorsnede in de $x$-richting?
+
+</Hint>
+
+<Answer id="p3-d-x1" label="Punt dichter bij de oorsprong (origin): $x =$" value="0.485" tolerance="0.01" calc="p3-d-x1" />
+
+<Answer id="p3-d-y1" label="Punt dichter bij de oorsprong: $y =$" value="0.243" tolerance="0.01" calc="p3-d-y1" />
+
+<Answer id="p3-d-x2" label="Het andere punt: $x =$" value="1.648" tolerance="0.01" calc="p3-d-x2" />
+
+<Answer id="p3-d-y2" label="Het andere punt: $y =$" value="0.824" tolerance="0.01" calc="p3-d-y2" />
+
+<Answer id="p3-d-move1" label="Als je weggaat van het punt dichter bij de oorsprong,"
+  choices={["stijgt $f$ in alle vier richtingen", "daalt $f$ in alle vier richtingen", "stijgt $f$ naar het oosten en het westen, en daalt naar het noorden en het zuiden", "stijgt $f$ naar het noorden en het zuiden, en daalt naar het oosten en het westen", "blijft $f$ precies gelijk naar het noorden en het zuiden"]} answer={1} />
+
+<Answer id="p3-d-move2" label="Als je weggaat van het andere punt,"
+  choices={["stijgt $f$ in alle vier richtingen", "daalt $f$ in alle vier richtingen", "stijgt $f$ naar het oosten en het westen, en daalt naar het noorden en het zuiden", "stijgt $f$ naar het noorden en het zuiden, en daalt naar het oosten en het westen", "blijft $f$ precies gelijk naar het noorden en het zuiden"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Punten waar beide partiële afgeleiden nul zijn, zijn de stationaire punten van de les: een maximum, een minimum of een zadelpunt (saddle point). Los de twee vergelijkingen op en kijk dan naar de twee doorsneden door elk punt.
+
+<Step title="Los de twee vergelijkingen op">
+
+De tweede vergelijking is te ontbinden: $f_y = x^2 - 2xy = x\,(x - 2y) = 0$. Binnen de kaart is $x > 0$, dus $y = x/2$. Vul dat in $f_x = 0$ in:
+
+<Formula label="De vergelijking voor de stationaire punten" tex="3x^2 - \frac{x^2}{4} - 8x + 3 + x^2 = \frac{15}{4}\,x^2 - 8x + 3 = 0 \quad\Longrightarrow\quad 15x^2 - 32x + 12 = 0" cite="mit" at="Part B, Problem 3(d) (our own solution)" />
+
+<Formula label="De twee stationaire punten binnen de kaart" tex="x = \frac{32 \pm \sqrt{304}}{30} = 0.485 \ \text{ of } \ 1.648, \qquad y = \frac{x}{2} = 0.243 \ \text{ of } \ 0.824" cite="mit" at="Part B, Problem 3(d) (our own solution)" />
+
+De waarden van $f$ zijn daar $0.657$ in $(0.485, 0.243)$ en $-0.325$ in $(1.648, 0.824)$.
+
+</Step>
+
+<Step title="De niveaulijnen">
+
+Rond $(0.485, 0.243)$ omringen de niveaulijnen $0.2$; $0.4$ en $0.6$ het punt, de ene binnen de andere. Ze sluiten zich net onder de $x$-as, buiten de kaart, en krimpen naar het punt toe naarmate het niveau stijgt. De niveaulijn door het punt zelf, $f = 0.657$, is ineengekrompen tot dat ene punt. Dit is de top van een heuvel.
+
+In $(1.648, 0.824)$ snijdt de niveaulijn door het punt, $f = -0.325$, zichzelf: twee takken van hetzelfde niveau gaan door het punt, zoals de twee diagonale lijnen bij het zadelpunt van de les. Ze is niet in de kaart getekend, omdat $-0.325$ niet een van de getekende niveaus is. De getekende krommen ernaast laten haar wel zien: de twee stukken van het niveau $-0.2$ komen van links en van rechts naar het punt toe en buigen terug, en de twee krommen van het niveau $-0.4$ komen er van boven en van onder naartoe en buigen terug.
+
+</Step>
+
+<Step title="Noorden en zuiden">
+
+Volgens onderdeel (c) is de doorsnede in de $y$-richting door een punt met $x_0 > 0$ een parabool met de opening naar beneden, met haar top bij $y = x_0/2$. Beide punten hebben $y = x/2$: elk ligt op de top van haar parabool. In beide punten daalt $f$ dus naar het noorden en naar het zuiden.
+
+</Step>
+
+<Step title="Oosten en westen">
+
+De doorsnede in de $x$-richting is $g(x) = f(x, y_0)$ (onze naam). Er geldt $g'(x_0) = f_x = 0$ in beide punten, en haar tweede afgeleide (second derivative) is
+
+<Formula label="Tweede afgeleide van de doorsnede in de $x$-richting" tex="g''(x) = 6x - 8 + 2y_0" cite="mit" at="Part B, Problem 3(d) (our own solution)" />
+
+In $(0.485, 0.243)$ is dat $2.913 - 8 + 0.485 = -4.60$, negatief: de doorsnede heeft daar een maximum, en $f$ daalt naar het oosten en naar het westen. In $(1.648, 0.824)$ is het $9.887 - 8 + 1.648 = 3.53$, positief: de doorsnede heeft daar een minimum, en $f$ stijgt naar het oosten en naar het westen.
+
+</Step>
+
+<Step title="Conclusie">
+
+In $(0.485, 0.243)$ daalt de waarde van $f$ in alle vier richtingen: een lokaal maximum (local maximum). In $(1.648, 0.824)$ stijgt ze naar het oosten en het westen en daalt ze naar het noorden en het zuiden: een zadelpunt. In geen van de vier richtingen blijft $f$ precies gelijk. (In het zadelpunt blijft $f$ wel gelijk langs de twee takken van zijn niveaulijn, maar die lopen diagonaal.)
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Doe vanaf elk punt een stap van $0.1$ en bereken $f$ met de formule. Vanaf het eerste punt: $-0.005$ naar het noorden en naar het zuiden, $-0.022$ naar het oosten en $-0.024$ naar het westen. Alle vier gaan omlaag. Vanaf het tweede punt: $-0.016$ naar het noorden en naar het zuiden, $+0.019$ naar het oosten en $+0.017$ naar het westen.
+
+MIT vraagt om twee punten. De twee vergelijkingen hebben nog één oplossing die de kaart raakt (een opmerking van onszelf): met $x = 0$ geldt $f_y = 0$ voor elke $y$, en $f_x = 3 - y^2 = 0$ geeft dan $y = \sqrt 3 = 1.732$. Het punt $(0, 1.732)$ ligt op de linkerrand van de kaart, waar de doorgetrokken kromme van niveau $0$ de $y$-as snijdt, die zelf bij het niveau $0$ hoort: twee takken van één niveau die elkaar snijden, zoals bij het zadelpunt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel A van Problem Set 3 van MIT (10 punten bij MIT, hier zonder score) is een lijst korte oefeningen bij het college over functies van meer variabelen en partiële afgeleiden. De meeste komen uit het opgavendeel van de "18.02 Supplementary Notes and Problems" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak, met uitwerkingen van de oefeningen die geen sterretje hebben. Ze zijn hier niet herschreven: open [de oefeningen (sectie 2, Partial differentiation)](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/partial_diff/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/part_diff_sol/).
+
+Een oefeningnummer zoals 2B-3 betekent sectie 2, groep B, oefening 3; de letters erachter zijn de onderdelen. MIT gaf deze op:
+
+| Voor | Oefeningen in sectie 2 van de Notes |
+|---|---|
+| College 8 op deze site (college 9 op het opgavenblad van MIT): [functies van twee variabelen, niveaulijnen en partiële afgeleiden](/courses/18-02/partial-derivatives) | 2A-1a, b, c, d, e, 2A-2a, b, c, d, e, 2A-3a, b, c, 2A-5a, b |
+| De eerste helft van college 9 op deze site: [het raakvlak en de benaderingsformule](/courses/18-02/critical-points-and-least-squares) | 2B-1a, b, 2B-3, 2B-6, 2B-9 |
+
+Oefening 2B-9 stelt de vraag van Opgave 2(b) hierboven voor een andere functie. De leesstof van MIT bij deze oefeningen is sectie TA van de Notes, [The tangent approximation](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/tangent_approx/), die ook op OpenCourseWare staat.
+
+De lijst van MIT bevat ook oefeningen uit het leerboek van het vak (Edwards en Penney, *Multivariable Calculus*, 6e editie) en delen van dat boek om te lezen. Het leerboek heeft geen open licentie en wordt op deze site niet gebruikt, dus die horen niet bij deze pagina. Het opgavenblad noemt geen oefeningen voor zijn colleges 7 en 8, de herhaling en tentamen 1.

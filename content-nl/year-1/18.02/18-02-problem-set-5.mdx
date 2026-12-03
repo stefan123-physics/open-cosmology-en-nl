@@ -1,0 +1,623 @@
+---
+translatedFrom: "34fe02dbec6b"
+status: reviewed
+title: "Opgavenset 5: steilste richtingen, een lineaire schatting en een dichtstbijzijnd punt met multiplicatoren van Lagrange"
+summary: Drie opgaven over de gradiënt en over multiplicatoren van Lagrange. Je bepaalt de grootste en de kleinste richtingsafgeleide van een functie van twee variabelen en de richtingen waarin ze optreden, je herhaalt de zoektocht numeriek, je volgt de richting van de snelste afname om met een lineaire benadering het dichtstbijzijnde punt van een niveauoppervlak te schatten, en daarna bepaal je dat punt in vier decimalen met een multiplicator van Lagrange.
+---
+
+Deze set oefent twee lessen: [de gradiënt (gradient) en richtingsafgeleiden (directional derivatives)](/courses/18-02/gradient) en [multiplicatoren van Lagrange (Lagrange multipliers)](/courses/18-02/lagrange-multipliers). Hij volgt Problem Set 5 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel B bevat de drie langere opgaven van MIT (19 punten), waarvoor OpenCourseWare geen uitwerkingen heeft. Alle drie staan hieronder uitgeschreven, met hints en uitwerkingen van onszelf. Deel A is een lijst korte oefeningen, de meeste uit de eigen Supplementary Notes van MIT, die ook hun uitwerkingen bevatten. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+Het opgavenblad van MIT nummert de colleges volgens de kalender van het najaar van 2007, die de dag van het eerste tentamen meetelt. Het college dat het blad college 13 noemt, over de gradiënt, de richtingsafgeleide en het raakvlak (tangent plane), is college 12 op deze site en in de collegesamenvattingen van MIT, en zijn college 14 (multiplicatoren van Lagrange) is hier college 13. Opgaven 1 en 2 horen bij de les over de gradiënt en Opgave 3 bij de les over multiplicatoren van Lagrange.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak wil een decimaal getal, geen breuk of wortel, en de vraag zegt hoe nauwkeurig je waarde moet zijn: houd tijdens het rekenen alle cijfers aan die je rekenmachine laat zien. Geef in het vak 3 significante cijfers (significant figures), tenzij het vak om meer cijfers vraagt; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Hoeken worden gevraagd in graden (degrees). Een formulevak neemt gewone tekst aan, bijvoorbeeld `2/(1 - lam)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `lam` voor de multiplicator (multiplier) $\lambda$. De punten, en hun verdeling over de onderdelen van een opgave, zijn die van MIT. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je iets moet uitleggen, hebben een vak voor maar een stuk ervan: vergelijk de rest van je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+Twee onderdelen hebben een hulpmiddel nodig dat kan rekenen: onderdeel (d) van Opgave 1 en onderdeel (b) van Opgave 3. MIT gebruikte een eigen applet en MATLAB. Hier is elk hulpmiddel goed: een spreadsheet, een grafische rekenmachine, een paar regels Python of een online oplosser voor polynomen (polynomials).
+
+## Opgave 1
+
+<Exercise id="p1" title="De grootste en de kleinste richtingsafgeleide" points={8} mit="Part B, Problem 1">
+
+Deze opgave gebruikt de functie die MIT ook gebruikte in Opgave 3 van zijn Problem Set 3 ([Opgave 3 van onze Opgavenset 3](/courses/18-02/18-02-problem-set-3#opgave-3)):
+
+<Formula label="De functie van Opgave 1" tex="f(x, y) = x^3 - x y^2 - 4x^2 + 3x + x^2 y" cite="mit" at="Part B, Problem 1, p. 1" />
+
+Het punt is $P = (1/2, 1)$. Een richting in het vlak wordt gegeven door een eenheidsvector (unit vector) $\hat u$, en de richtingsafgeleide van $f$ in $P$ in die richting schrijf je $\left(\frac{df}{ds}\right)_{\hat u}$, zoals in de les.
+
+<Part label="a" points={2}>
+
+Bepaal de grootste en de kleinste waarde die de richtingsafgeleide van $f$ in $P$ aanneemt als $\hat u$ alle richtingen doorloopt. Geef beide als decimaal getal, in vier decimalen.
+
+<Hint>
+
+De les schrijft de richtingsafgeleide als een inproduct (dot product) van twee vectoren, en daarna met de hoek ertussen. Slechts één van de twee vectoren verandert als $\hat u$ draait.
+
+</Hint>
+
+<Hint>
+
+Bepaal de twee partiële afgeleiden (partial derivatives) van $f$ en vul $x = 1/2$, $y = 1$ in. De grootste waarde is de lengte van de gradiënt.
+
+</Hint>
+
+<Answer id="p1-a-max" label="Grootste waarde van de richtingsafgeleide:" value="0.7906" tolerance="0.0005" calc="p1-a-max" />
+
+<Answer id="p1-a-min" label="Kleinste waarde van de richtingsafgeleide:" value="-0.7906" tolerance="0.0005" calc="p1-a-min" />
+
+<Solution>
+
+**Het idee.** De richtingsafgeleide is de component van de gradiënt langs $\hat u$:
+
+<Formula label="Richtingsafgeleide en de gradiënt" tex="\left(\frac{df}{ds}\right)_{\hat u} = \nabla f \cdot \hat u = |\nabla f|\cos\theta" cite="reading1" at="Lecture 12, p. 2" />
+
+waarbij $\theta$ de hoek is tussen $\nabla f$ en $\hat u$. De cosinus loopt van $-1$ tot $1$, dus de waarden lopen van $-|\nabla f|$ tot $|\nabla f|$.
+
+<Step title="De partiële afgeleiden">
+
+<Formula label="Partiële afgeleiden van $f$" tex="f_x = 3x^2 - y^2 - 8x + 3 + 2xy, \qquad f_y = -2xy + x^2" cite="mit" at="Part B, Problem 1(a) (our own solution)" />
+
+</Step>
+
+<Step title="De gradiënt in $P$">
+
+Bij $x = 1/2$, $y = 1$: $f_x = \tfrac34 - 1 - 4 + 3 + 1 = -\tfrac14$ en $f_y = -1 + \tfrac14 = -\tfrac34$.
+
+<Formula label="Gradiënt van $f$ in $P$" tex="\nabla f = \left\langle -\tfrac14, -\tfrac34 \right\rangle, \qquad |\nabla f| = \sqrt{\tfrac{1}{16} + \tfrac{9}{16}} = \frac{\sqrt{10}}{4} = 0.7906" cite="mit" at="Part B, Problem 1(a) (our own solution)" />
+
+</Step>
+
+<Step title="Grootste en kleinste">
+
+De grootste waarde van de richtingsafgeleide is $\sqrt{10}/4 = 0.7906$ en de kleinste is $-\sqrt{10}/4 = -0.7906$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Probeer twee eenvoudige richtingen. Langs $-\hat j$ is de richtingsafgeleide $-f_y = 0.75$, en langs $-\hat i$ is ze $-f_x = 0.25$. Beide liggen tussen $-0.7906$ en $0.7906$, en $0.75$ ligt dicht bij de grootste waarde. Dat klopt: de gradiënt $\langle -\tfrac14, -\tfrac34\rangle$ wijst vooral langs $-\hat j$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={1}>
+
+Zeg in welke richting $\hat u$ de grootste waarde optreedt, en in welke richting de kleinste.
+
+Geef elke richting als eenheidsvector. Schrijf voor de vakken $\hat u = \langle \cos\theta, \sin\theta\rangle$, zoals MIT doet in onderdeel (d): $\theta$ is de hoek van de positieve $x$-as naar $\hat u$, tegen de klok in (counterclockwise). Geef $\theta$ in graden tussen 0 en 360, in één decimaal. (In dit onderdeel en het volgende is $\theta$ deze hoek van $\hat u$, niet de hoek tussen $\hat u$ en de gradiënt.)
+
+<Hint>
+
+Bij welke hoek tussen $\nabla f$ en $\hat u$ is de cosinus gelijk aan $1$? En aan $-1$?
+
+</Hint>
+
+<Hint>
+
+Beide componenten van de gradiënt zijn negatief. In welk kwadrant (quadrant) van het vlak wijst hij? De arctangens (inverse tangent) van een rekenmachine geeft alleen hoeken tussen $-90°$ en $90°$.
+
+</Hint>
+
+<Answer id="p1-b-max" label="$\theta$ van de richting met de grootste waarde (1 decimaal):" value="251.6" unit="graden" tolerance="0.05" calc="p1-b-max" />
+
+<Answer id="p1-b-min" label="$\theta$ van de richting met de kleinste waarde (1 decimaal):" value="71.6" unit="graden" tolerance="0.05" calc="p1-b-min" />
+
+<Solution>
+
+**Het idee.** Volgens de les is de richtingsafgeleide het grootst als $\hat u$ langs de gradiënt wijst, en het kleinst als hij de andere kant op wijst.
+
+<Step title="De twee eenheidsvectoren">
+
+Deel de gradiënt door zijn lengte $\sqrt{10}/4$:
+
+<Formula label="Richtingen van de grootste en de kleinste waarde" tex="\text{grootste:}\quad \hat u = \frac{\nabla f}{|\nabla f|} = \frac{\langle -1, -3\rangle}{\sqrt{10}}, \qquad \text{kleinste:}\quad \hat u = -\frac{\nabla f}{|\nabla f|} = \frac{\langle 1, 3\rangle}{\sqrt{10}}" cite="mit" at="Part B, Problem 1(b) (our own solution)" />
+
+In decimalen is de tweede $\langle 0.3162, 0.9487\rangle$.
+
+</Step>
+
+<Step title="De hoeken">
+
+De richting van de kleinste waarde, $\langle 1, 3\rangle/\sqrt{10}$, wijst in het eerste kwadrant, met $\tan\theta = 3$, dus $\theta = 71.57°$, afgerond $71.6°$. De richting van de grootste waarde wijst de andere kant op, in het derde kwadrant: $\theta = 71.57° + 180° = 251.57°$, afgerond $251.6°$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$\cos 251.57° = -0.316$ en $\sin 251.57° = -0.949$, de componenten van $\langle -1, -3\rangle/\sqrt{10}$ in drie decimalen. En het inproduct van $\nabla f$ met $\langle -1, -3\rangle/\sqrt{10}$ is $\big(\tfrac14 + \tfrac94\big)/\sqrt{10} = 2.5/\sqrt{10} = 0.7906$, de grootste waarde van onderdeel (a).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={1}>
+
+Bepaal de richting of richtingen $\hat u$ waarin de richtingsafgeleide van $f$ in $P$ nul is. Geef ze als eenheidsvectoren, en voor de vakken als hoeken $\theta$ in graden, in één decimaal.
+
+<Hint>
+
+Een inproduct is nul als de twee vectoren loodrecht op elkaar staan.
+
+</Hint>
+
+<Hint>
+
+In het vlak staat $\langle b, -a\rangle$ loodrecht op $\langle a, b\rangle$. Hoeveel eenheidsvectoren staan loodrecht op een gegeven vector?
+
+</Hint>
+
+<Answer id="p1-c-low" label="De $\theta$ tussen 0 en 180 graden (1 decimaal):" value="161.6" unit="graden" tolerance="0.05" calc="p1-c-low" />
+
+<Answer id="p1-c-high" label="De $\theta$ tussen 180 en 360 graden (1 decimaal):" value="341.6" unit="graden" tolerance="0.05" calc="p1-c-high" />
+
+<Solution>
+
+**Het idee.** $\nabla f \cdot \hat u = 0$ precies als $\hat u$ loodrecht op de gradiënt staat. In het vlak zijn er twee zulke eenheidsvectoren, tegengesteld aan elkaar.
+
+<Step title="De twee eenheidsvectoren">
+
+De gradiënt wijst langs $\langle 1, 3\rangle$ (of ertegenin). De vector $\langle 3, -1\rangle$ staat er loodrecht op, want $3 - 3 = 0$:
+
+<Formula label="Richtingen met richtingsafgeleide nul" tex="\hat u = \pm\frac{\langle 3, -1\rangle}{\sqrt{10}}" cite="mit" at="Part B, Problem 1(c) (our own solution)" />
+
+</Step>
+
+<Step title="De hoeken">
+
+Deze richtingen liggen een kwartslag van die van onderdeel (b) af: $\theta = 71.57° + 90° = 161.57°$ voor $\langle -3, 1\rangle/\sqrt{10}$, en $\theta = 251.57° + 90° = 341.57°$ voor $\langle 3, -1\rangle/\sqrt{10}$. Afgerond: $161.6°$ en $341.6°$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$\nabla f \cdot \langle 3, -1\rangle = -\tfrac34 + \tfrac34 = 0$. Volgens de les zijn dit de twee richtingen langs de niveaulijn (level curve) van $f$ door $P$: als je langs een niveaulijn beweegt, verandert $f$ niet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Bepaal nu dezelfde antwoorden met een experiment. De studenten van MIT gebruikten een applet op de eigen website van het vak (de weergave "directional derivatives" van de applets op math.mit.edu/18.02/applets). Die laat de hoogtelijnenkaart (contour plot) van $f$ zien, met in blauw de niveaulijn door een verplaatsbaar punt, in paars de gradiënt daar en in geel een richting $\hat u = \langle \cos\theta, \sin\theta\rangle$ die je kunt draaien, en hij toont de waarde van de richtingsafgeleide. De studenten klikten zo dicht mogelijk bij $(1/2, 1)$. MIT accepteert een punt zoals $(0.51, 1.01)$, als het gebruikte punt maar wordt opgeschreven.
+
+Kun je die applet gebruiken, doe het dan zoals MIT beschrijft. Onze versie van het experiment, voor elk hulpmiddel dat kan rekenen, is deze. Neem het punt $(x_0, y_0) = (0.51, 1.01)$ en de kleine stap $h = 0.001$, en bereken voor een richtingshoek $\theta$
+
+<Formula label="Een richtingsafgeleide door experiment" tex="Q(\theta) = \frac{f(x_0 + h\cos\theta,\ y_0 + h\sin\theta) - f(x_0, y_0)}{h}" cite="mit" at="Part B, Problem 1(d) (our own version of the experiment)" />
+
+Dit is de verandering van $f$ over een korte wandeling met lengte $h$ in de richting $\hat u$, gedeeld door de lengte van de wandeling: een schatting van de richtingsafgeleide in $(0.51, 1.01)$. (De naam $Q$ en de keuze van $h$ zijn van ons.) Laat $\theta$ lopen van 0° tot 360°, eerst in grote stappen en daarna in stappen van 1° bij de interessante plaatsen. Bepaal de grootste en de kleinste waarde en de hoeken waarbij ze optreden, en de hoeken waarbij de waarde door nul gaat.
+
+Zeg daarna voor de richtingen van onderdelen (b) en (c) hoe de richting $\hat u$ ligt ten opzichte van de niveaulijn door het punt en van de gradiëntvector daar.
+
+<Hint>
+
+In een spreadsheet: één kolom met $\theta$ in graden, één met $\theta$ in radialen (radians), één met $Q(\theta)$. Bereken eerst één keer $f(0.51, 1.01)$.
+
+</Hint>
+
+<Hint>
+
+Het punt is een beetje verschoven, dus de getallen wijken een beetje af van die in onderdelen (a) tot en met (c). Om te zien of je experiment klopt, bereken je de gradiënt in $(0.51, 1.01)$ met de formules van onderdeel (a).
+
+</Hint>
+
+<Answer id="p1-d-max" label="Grootste richtingsafgeleide in $(0.51, 1.01)$:" value="0.823" tolerance="0.003" calc="p1-d-max" />
+
+<Answer id="p1-d-theta-max" label="$\theta$ waarbij ze optreedt:" value="249.4" unit="graden" tolerance="1.5" calc="p1-d-theta-max" />
+
+<Answer id="p1-d-theta-zero" label="De $\theta$ tussen 0 en 180 graden waarbij de waarde nul is:" value="159.4" unit="graden" tolerance="1.5" calc="p1-d-theta-zero" />
+
+<Answer id="p1-d-geometry" label="Hoe de richting ligt:"
+  choices={["Grootste waarde: langs de niveaulijn. Nul: langs de gradiënt, loodrecht op de niveaulijn.", "Grootste waarde: langs de gradiënt, loodrecht op de niveaulijn. Nul: langs de niveaulijn, loodrecht op de gradiënt.", "Grootste waarde: tegengesteld aan de gradiënt. Nul: langs de niveaulijn.", "Grootste waarde: langs de gradiënt. Nul: halverwege tussen de gradiënt en de niveaulijn."]} answer={1} />
+
+<Solution>
+
+**Het idee.** Het experiment meet de richtingsafgeleide zonder enige formule ervoor. Het moet overeenkomen met $\nabla f \cdot \hat u$, met de gradiënt genomen in het punt dat echt gebruikt is.
+
+<Step title="Het experiment">
+
+$f(0.51, 1.01) = 0.3647$. Enkele waarden van $Q(\theta)$ met $h = 0.001$:
+
+| $\theta$ | 0° | 69° | 90° | 159° | 160° | 180° | 249° | 250° | 270° | 339° | 340° |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| $Q(\theta)$ | $-0.2911$ | $-0.8237$ | $-0.7706$ | $-0.0066$ | $0.0077$ | $0.2881$ | $0.8218$ | $0.8218$ | $0.7696$ | $0.0046$ | $-0.0098$ |
+
+De grootste waarde is ongeveer $0.822$, rond $\theta = 249.5°$. De kleinste is ongeveer $-0.824$, rond $\theta = 69°$ tot $70°$. De waarde gaat door nul tussen 159° en 160°, en nog eens tussen 339° en 340°.
+
+</Step>
+
+<Step title="Vergelijk met de gradiënt">
+
+Met de partiële afgeleiden van onderdeel (a), in $(0.51, 1.01)$:
+
+<Formula label="Gradiënt in het punt van het experiment" tex="\nabla f = \langle -0.2896, -0.7701\rangle, \qquad |\nabla f| = 0.8228" cite="mit" at="Part B, Problem 1(d) (our own solution)" />
+
+De gradiënt wijst onder de hoek $\theta = 249.4°$. De exacte antwoorden in dit punt zijn dus: grootste waarde $0.8228$ bij $249.4°$, kleinste waarde $-0.8228$ bij $69.4°$, en nul bij $159.4°$ en $339.4°$. Het experiment komt overeen tot op ongeveer $0.001$ in de waarden. Dat kleine verschil is de prijs van een stap $h$ die klein is, maar niet nul.
+
+</Step>
+
+<Step title="De meetkunde">
+
+Bij onderdeel (b): de richtingsafgeleide is het grootst als $\hat u$ langs de gradiëntvector ligt, en het kleinst als hij precies de andere kant op wijst. In beide gevallen staat $\hat u$ loodrecht op de niveaulijn door het punt.
+
+Bij onderdeel (c): de richtingsafgeleide is nul als $\hat u$ raakt aan de niveaulijn, in een van haar twee richtingen. Dan staat $\hat u$ loodrecht op de gradiënt.
+
+Op de applet van MIT zie je dit zo: het grootst als de gele pijl op de paarse ligt, nul als de gele pijl langs de blauwe kromme ligt.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De hoeken van het experiment passen bij elkaar zoals het hoort: van $69.4°$ naar $159.4°$ naar $249.4°$ naar $339.4°$ is telkens een kwartslag. Vergeleken met het punt $(1/2, 1)$ van onderdelen (a) tot en met (c) is elke hoek ongeveer 2° kleiner ($249.4°$ tegen $251.6°$) en is de grootste waarde iets groter ($0.8228$ tegen $0.7906$): als je het punt in elke coördinaat $0.01$ verschuift, verandert de gradiënt merkbaar. Daarom vraagt MIT je het gebruikte punt op te schrijven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Bergafwaarts naar een niveauoppervlak, met een lineaire benadering" points={5} mit="Part B, Problem 2">
+
+Deze opgave gaat over de functie van drie variabelen
+
+<Formula label="De functie van Opgaven 2 en 3" tex="g(x, y, z) = x^2 + yz" cite="mit" at="Part B, Problem 2, p. 1" />
+
+en het punt $P_0 = (2, -1, 1)$. (De naam $P_0$ is van ons.)
+
+<Part label="a" points={2}>
+
+Bepaal de richting vanuit $P_0$ waarin $g$ het snelst afneemt. Geef die als eenheidsvector.
+
+<Hint>
+
+De les zegt in welke richting een functie het snelst toeneemt. Waar is de richtingsafgeleide het meest negatief?
+
+</Hint>
+
+<Hint>
+
+De gradiënt van $g$ heeft drie componenten, $g_x$, $g_y$ en $g_z$. Let op bij $g_y$ en $g_z$: de afgeleide van $yz$ naar $y$ is $z$.
+
+</Hint>
+
+<Answer id="p2-a" label="Richting van de snelste afname:"
+  choices={["(4, 1, −1)/√18", "(−4, 1, −1)/√18", "(−4, −1, 1)/√18", "(−2, −1, 1)/√6"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De richtingsafgeleide $\nabla g \cdot \hat u = |\nabla g|\cos\theta$ is het meest negatief als $\hat u$ tegengesteld aan de gradiënt wijst.
+
+<Step title="De gradiënt">
+
+<Formula label="Gradiënt van $g$" tex="\nabla g = \langle g_x, g_y, g_z\rangle = \langle 2x, z, y\rangle, \qquad \nabla g(2, -1, 1) = \langle 4, 1, -1\rangle" cite="mit" at="Part B, Problem 2(a) (our own solution)" />
+
+Zijn lengte is $\sqrt{16 + 1 + 1} = \sqrt{18} = 3\sqrt 2 = 4.243$.
+
+</Step>
+
+<Step title="De richting">
+
+<Formula label="Richting van de snelste afname" tex="\hat u = -\frac{\nabla g}{|\nabla g|} = \frac{\langle -4, -1, 1\rangle}{\sqrt{18}}" cite="mit" at="Part B, Problem 2(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De richtingsafgeleide in deze richting is $\nabla g \cdot \hat u = -(16 + 1 + 1)/\sqrt{18} = -\sqrt{18} = -4.243$: min de lengte van de gradiënt, de meest negatieve waarde die mogelijk is. De vector $\langle -4, 1, -1\rangle/\sqrt{18}$ zou komen van de gradiënt $\langle 2x, y, z\rangle$, met $g_y$ en $g_z$ verwisseld.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+In $P_0$ is de waarde van $g$ niet 2. Volg de rechte lijn vanuit $P_0$ in de richting van onderdeel (a), en gebruik de lineaire benadering (linear approximation) om te schatten waar op die lijn $g = 2$ geldt. Dat punt is een schatting van het punt van het niveauoppervlak (level surface) $g = 2$ dat het dichtst bij $P_0$ ligt.
+
+Doe dit zonder rekenmachine, en schrijf de coördinaten als breuken. Bereken daarna met een rekenmachine $g$ in je punt: dat moet redelijk dicht bij 2 uitkomen. Zet voor de vakken je breuken om in decimale getallen, in vier decimalen.
+
+<Hint>
+
+Wat is $g$ in $P_0$? Hoeveel moet die waarde veranderen?
+
+</Hint>
+
+<Hint>
+
+Langs de lijn, na een afstand $s$, zegt de lineaire benadering dat $g$ ongeveer veranderd is met de richtingsafgeleide maal $s$.
+
+</Hint>
+
+<Hint>
+
+De verplaatsing (displacement) is de afstand $s$ maal de eenheidsvector van onderdeel (a). Het product van de twee wortels is een geheel getal.
+
+</Hint>
+
+<Answer id="p2-b-x" label="$x =$ (4 decimalen)" value="1.7778" tolerance="0.0005" calc="p2-b-x" />
+
+<Answer id="p2-b-y" label="$y =$ (4 decimalen)" value="-1.0556" tolerance="0.0005" calc="p2-b-y" />
+
+<Answer id="p2-b-z" label="$z =$ (4 decimalen)" value="1.0556" tolerance="0.0005" calc="p2-b-z" />
+
+<Answer id="p2-b-g" label="$g$ in dat punt (4 decimalen):" value="2.0463" tolerance="0.0005" calc="p2-b-g" />
+
+<Solution>
+
+**Het idee.** Dicht bij $P_0$ ligt de functie $g$ dicht bij haar lineaire benadering, waarvan de niveauoppervlakken vlakken loodrecht op $\nabla g$ zijn. Het dichtstbijzijnde punt van zo'n vlak bereik je door recht langs de gradiënt te gaan, hier ertegenin, omdat $g$ moet dalen.
+
+<Step title="Hoeveel $g$ moet veranderen">
+
+$g(2, -1, 1) = 4 + (-1)(1) = 3$. Om $g = 2$ te bereiken, moet de verandering $\Delta g = -1$ zijn.
+
+</Step>
+
+<Step title="De afstand langs de lijn">
+
+Een punt van de lijn op afstand $s$ van $P_0$ is $P_0 + s\,\hat u$. Volgens onderdeel (a) is de richtingsafgeleide langs de lijn $-\sqrt{18}$, dus de lineaire benadering geeft
+
+<Formula label="Lineaire benadering langs de lijn" tex="\Delta g \approx \left(\frac{dg}{ds}\right)_{\hat u} s = -\sqrt{18}\,s = -1 \quad\Longrightarrow\quad s = \frac{1}{\sqrt{18}}" cite="mit" at="Part B, Problem 2(b) (our own solution)" />
+
+</Step>
+
+<Step title="Het punt">
+
+De verplaatsing is $s\,\hat u = \frac{1}{\sqrt{18}} \cdot \frac{\langle -4, -1, 1\rangle}{\sqrt{18}} = \frac{1}{18}\langle -4, -1, 1\rangle$:
+
+<Formula label="Het geschatte punt" tex="(x, y, z) \approx \left(2 - \tfrac{4}{18},\ -1 - \tfrac{1}{18},\ 1 + \tfrac{1}{18}\right) = \left(\tfrac{16}{9},\ -\tfrac{19}{18},\ \tfrac{19}{18}\right)" cite="mit" at="Part B, Problem 2(b) (our own solution)" />
+
+In decimalen: $(1.7778, -1.0556, 1.0556)$.
+
+</Step>
+
+<Step title="De waarde van $g$ daar">
+
+<Formula label="De functie in het geschatte punt" tex="g = \left(\tfrac{16}{9}\right)^2 - \left(\tfrac{19}{18}\right)^2 = \tfrac{1024}{324} - \tfrac{361}{324} = \tfrac{663}{324} = 2.0463" cite="mit" at="Part B, Problem 2(b) (our own solution)" />
+
+Redelijk dicht bij 2, zoals MIT belooft.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De fout kun je exact bepalen. Schrijf de punten van de lijn als $P_0 - t\,\nabla g = (2 - 4t, -1 - t, 1 + t)$. Dan is $g = (2 - 4t)^2 - (1 + t)^2 = 3 - 18t + 15t^2$. De lineaire benadering houdt $3 - 18t$ over, en dat is 2 bij $t = \tfrac{1}{18}$. De term die ze weglaat, is $15t^2 = \tfrac{15}{324} = 0.0463$, precies het verschil waarmee $g$ naast 2 uitkomt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Het dichtstbijzijnde punt, exact, met een multiplicator van Lagrange" points={6} mit="Part B, Problem 3">
+
+Opgave 2(b) schatte het punt van het oppervlak $x^2 + yz = 2$ dat het dichtst bij $P_0 = (2, -1, 1)$ ligt. Bepaal dat punt nu zonder de lineaire benadering.
+
+<Part label="a" points={2}>
+
+Gebruik de methode van de multiplicatoren van Lagrange om het stelsel (system) vergelijkingen op te schrijven waaraan het dichtstbijzijnde punt voldoet. (De hint van MIT: het is makkelijker om het kwadraat van de afstand te minimaliseren.)
+
+Zet de multiplicator aan de kant van de nevenvoorwaarde (constraint), $\nabla f = \lambda\,\nabla g$, zoals de les doet.
+
+<Hint>
+
+Wat is het kwadraat van de afstand van $(x, y, z)$ tot $(2, -1, 1)$? Dat is de functie $f$ die je minimaliseert. De nevenvoorwaarde is $g = 2$, met de $g$ van Opgave 2.
+
+</Hint>
+
+<Hint>
+
+De gradiënt van $g$ staat in Opgave 2(a). Drie componenten geven drie vergelijkingen, en de nevenvoorwaarde is de vierde.
+
+</Hint>
+
+<Answer id="p3-a" label="Het stelsel:"
+  choices={["2(x − 2) = 2λx, 2(y + 1) = λy, 2(z − 1) = λz, x² + yz = 2", "2(x − 2) = 2λx, 2(y + 1) = λz, 2(z − 1) = λy, x² + yz = 2", "2x = 2λx, 2y = λz, 2z = λy, x² + yz = 2", "2(x − 2) = 2λx, 2(y + 1) = λz, 2(z − 1) = λy, (x − 2)² + (y + 1)² + (z − 1)² = 2"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Het punt dat de afstand het kleinst maakt, maakt ook haar kwadraat het kleinst, en in het kwadraat zit geen wortel. Minimaliseer het onder de punten met $g = 2$.
+
+<Step title="De functie en de nevenvoorwaarde">
+
+<Formula label="Het probleem met nevenvoorwaarde" tex="\text{minimaliseer } f(x, y, z) = (x - 2)^2 + (y + 1)^2 + (z - 1)^2 \quad\text{onder de voorwaarde}\quad g(x, y, z) = x^2 + yz = 2" cite="mit" at="Part B, Problem 3(a) (our own solution)" />
+
+</Step>
+
+<Step title="De vergelijkingen van Lagrange">
+
+De voorwaarde van de les is
+
+<Formula label="Voorwaarde van Lagrange" tex="\nabla f = \lambda\,\nabla g" cite="reading1" at="Lecture 13, p. 2" />
+
+Hier is $\nabla f = \langle 2(x - 2), 2(y + 1), 2(z - 1)\rangle$ en $\nabla g = \langle 2x, z, y\rangle$. Component voor component, en met de nevenvoorwaarde:
+
+<Formula label="Het stelsel voor het dichtstbijzijnde punt" tex="2(x - 2) = 2\lambda x, \qquad 2(y + 1) = \lambda z, \qquad 2(z - 1) = \lambda y, \qquad x^2 + yz = 2" cite="mit" at="Part B, Problem 3(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Er zijn vier vergelijkingen voor de vier onbekenden $x$, $y$, $z$ en $\lambda$. Als $\lambda$ nul was, zouden de eerste drie vergelijkingen $(x, y, z) = (2, -1, 1)$ geven, het punt $P_0$ zelf. Maar daar is $g = 3$, dus de vierde vergelijking klopt niet: de multiplicator is niet nul, en het dichtstbijzijnde punt is niet $P_0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Los de vergelijkingen op en geef het dichtstbijzijnde punt in vier decimalen. Vergelijk daarna met Opgave 2(b): lag elke coördinaat van de schatting binnen $1/100$ van de exacte?
+
+MIT stelt deze route voor. Tel de tweede en de derde vergelijking op, en laat zien dat $z = -y$ of $\lambda = 2$. Schrijf in het geval $z = -y$ met de eerste drie vergelijkingen $x$, $y$ en $z$ in termen van $\lambda$, en vul die in de nevenvoorwaarde in. Als de noemers zijn weggewerkt, blijft een vergelijking van graad 4 (quartic equation) voor $\lambda$ over. Los die op met een rekenmachine of een computer. (MIT noemt het MATLAB-commando `roots`; elke oplosser voor polynomen doet hetzelfde.) Ze moet twee reële wortels (real roots) hebben. Bekijk tot slot het geval $\lambda = 2$. Het blad van MIT zegt dat dit punten geeft die verder van $P_0$ liggen: kijk wat je vindt.
+
+De vakken volgen deze route. Schrijf de vergelijking van graad 4 met de coëfficiënt $1$ voor $\lambda^4$.
+
+<Hint>
+
+Tel de linkerkanten en de rechterkanten van de tweede en de derde vergelijking op. Beide kanten bevatten $y + z$.
+
+</Hint>
+
+<Hint>
+
+Met $z = -y$ bevat de tweede vergelijking alleen $y$ en $\lambda$. De eerste bevat alleen $x$ en $\lambda$.
+
+</Hint>
+
+<Hint>
+
+Vermenigvuldig na het invullen de nevenvoorwaarde met beide gekwadrateerde noemers. De rechterkant wordt het kwadraat van een product van twee haakjes: vermenigvuldig eerst de twee haakjes en kwadrateer dan.
+
+</Hint>
+
+<Hint>
+
+Elke reële wortel geeft één punt. Vergelijk hun afstanden tot $P_0$.
+
+</Hint>
+
+<Answer id="p3-b-x" label="In het geval $z = -y$: $x =$" expr="2/(1-lam)"
+  vars={{ lam: [-0.6, 0.3] }}
+  names={{ lam: "\\lambda" }}
+  mistakes={[
+    { expr: "2/(1+lam)", hint: "Controleer een teken. De eerste vergelijking geeft x − 2 = λx, dus x(1 − λ) = 2. Jouw antwoord lost x − 2 = −λx op." },
+    { expr: "2/(1-2*lam)", hint: "De eerste vergelijking heeft aan beide kanten een factor 2, 2(x − 2) = 2λx, en die valt weg. Jouw antwoord lost x − 2 = 2λx op." }
+  ]} />
+
+<Answer id="p3-b-y" label="In het geval $z = -y$: $y =$" expr="-2/(2+lam)"
+  vars={{ lam: [-0.6, 0.3] }}
+  names={{ lam: "\\lambda" }}
+  mistakes={[
+    { expr: "2/(2+lam)", hint: "Dat is z. Er wordt naar y gevraagd, en z = −y." },
+    { expr: "-2/(2-lam)", hint: "Met z = −y luidt de tweede vergelijking 2(y + 1) = −λy, dus y(2 + λ) = −2. Jouw antwoord lost 2(y + 1) = λy op." }
+  ]} />
+
+<Answer id="p3-b-coefficient" label="Coëfficiënt van $\lambda$ (de eerste macht) in de vergelijking van graad 4:" value="-16" tolerance="0.01" calc="p3-b-coefficient" />
+
+<Answer id="p3-b-lambda" label="$\lambda$ in het dichtstbijzijnde punt, in vier decimalen:" value="-0.1283" tolerance="0.0002" calc="p3-b-lambda" />
+
+<Answer id="p3-b-px" label="Dichtstbijzijnde punt: $x =$ (4 decimalen)" value="1.7725" tolerance="0.0002" calc="p3-b-px" />
+
+<Answer id="p3-b-py" label="Dichtstbijzijnde punt: $y =$ (4 decimalen)" value="-1.0686" tolerance="0.0002" calc="p3-b-py" />
+
+<Answer id="p3-b-pz" label="Dichtstbijzijnde punt: $z =$ (4 decimalen)" value="1.0686" tolerance="0.0002" calc="p3-b-pz" />
+
+<Answer id="p3-b-within" label="Coördinaten van de schatting van Opgave 2(b) die binnen $1/100$ van de exacte liggen:"
+  choices={["alle drie", "alleen $x$", "alleen $y$ en $z$", "geen"]} answer={1} />
+
+<Answer id="p3-b-case2" label="Het geval $\lambda = 2$ geeft"
+  choices={["twee punten van het oppervlak, allebei verder van $P_0$", "één punt van het oppervlak, dichter bij $P_0$", "helemaal geen punt: de vergelijking die voor $y$ overblijft, heeft geen reële oplossing", "hetzelfde punt als het geval $z = -y$"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De tweede en de derde vergelijking gaan in elkaar over als je $y$ en $z$ verwisselt. Optellen splitst het probleem in twee gevallen, en in het hoofdgeval kan alles met alleen $\lambda$ geschreven worden.
+
+<Step title="Twee gevallen">
+
+Optellen van $2(y + 1) = \lambda z$ en $2(z - 1) = \lambda y$ geeft $2(y + z) = \lambda(y + z)$:
+
+<Formula label="De twee gevallen" tex="(2 - \lambda)(y + z) = 0 \quad\Longrightarrow\quad z = -y \quad\text{of}\quad \lambda = 2" cite="mit" at="Part B, Problem 3(b), p. 2" />
+
+</Step>
+
+<Step title="Het geval $z = -y$: alles in termen van $\lambda$">
+
+De eerste vergelijking is $x - 2 = \lambda x$, dus $x(1 - \lambda) = 2$. Met $z = -y$ is de tweede vergelijking $2(y + 1) = -\lambda y$, dus $y(2 + \lambda) = -2$. (Geen van beide haakjes kan nul zijn: $\lambda = 1$ zou de eerste vergelijking veranderen in $-2 = 0$, en $\lambda = -2$ de tweede in $2 = 0$.)
+
+<Formula label="Het punt in termen van de multiplicator" tex="x = \frac{2}{1 - \lambda}, \qquad y = -\frac{2}{2 + \lambda}, \qquad z = \frac{2}{2 + \lambda}" cite="mit" at="Part B, Problem 3(b) (our own solution)" />
+
+De derde vergelijking, $2(z - 1) = \lambda y$, wordt met $z = -y$ gelijk aan $-2y - 2 = \lambda y$: weer de tweede vergelijking, dus ze voegt niets toe.
+
+</Step>
+
+<Step title="De vergelijking voor $\lambda$">
+
+Vul deze in de nevenvoorwaarde $x^2 + yz = 2$ in, waarin $yz = -y^2$:
+
+<Formula label="De nevenvoorwaarde in termen van de multiplicator" tex="\frac{4}{(1 - \lambda)^2} - \frac{4}{(2 + \lambda)^2} = 2" cite="mit" at="Part B, Problem 3(b) (our own solution)" />
+
+Vermenigvuldig met $(1 - \lambda)^2(2 + \lambda)^2$ en deel door 2. Links is $2(2 + \lambda)^2 - 2(1 - \lambda)^2 = 2(3 + 6\lambda) = 6 + 12\lambda$. Rechts is $(1 - \lambda)(2 + \lambda) = 2 - \lambda - \lambda^2$, en het kwadraat daarvan is $\lambda^4 + 2\lambda^3 - 3\lambda^2 - 4\lambda + 4$. Breng alles naar één kant:
+
+<Formula label="De vergelijking van graad 4" tex="\lambda^4 + 2\lambda^3 - 3\lambda^2 - 16\lambda - 2 = 0" cite="mit" at="Part B, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Haar reële wortels en hun punten">
+
+Een oplosser voor polynomen geeft twee reële wortels, $\lambda = -0.1283$ en $\lambda = 2.3448$, en twee die niet reëel zijn. Met de formules voor $x$, $y$ en $z$:
+
+| $\lambda$ | $x$ | $y$ | $z$ | afstand tot $P_0$ |
+|---|---|---|---|---|
+| $-0.1283$ | $1.7725$ | $-1.0686$ | $1.0686$ | $0.2473$ |
+| $2.3448$ | $-1.4872$ | $-0.4603$ | $0.4603$ | $3.5698$ |
+
+</Step>
+
+<Step title="Het geval $\lambda = 2$">
+
+Met $\lambda = 2$ is de eerste vergelijking $x - 2 = 2x$, dus $x = -2$. De tweede is $2(y + 1) = 2z$, dus $z = y + 1$ (de derde zegt hetzelfde). De nevenvoorwaarde wordt $4 + y(y + 1) = 2$:
+
+<Formula label="Het geval met multiplicator 2" tex="y^2 + y + 2 = 0, \qquad \text{discriminant } 1 - 8 = -7" cite="mit" at="Part B, Problem 3(b) (our own solution)" />
+
+De discriminant is negatief, dus geen reële $y$ voldoet eraan. Dit geval geeft helemaal geen punt. (Het blad van MIT vraagt na te gaan dat dit geval oplossingen geeft die verder weg liggen. Er zijn er geen om te vergelijken: met $\lambda$ als factor voor $\nabla g$, de afspraak waarbij de twee gevallen uitkomen als $z = -y$ of $\lambda = 2$, is het geval $\lambda = 2$ leeg.)
+
+</Step>
+
+<Step title="Het dichtstbijzijnde punt">
+
+De vergelijkingen van Lagrange hebben precies twee reële oplossingen, de twee rijen van de tabel. De eerste ligt verreweg het dichtst bij:
+
+<Formula label="Het dichtstbijzijnde punt" tex="(x, y, z) = (1.7725,\ -1.0686,\ 1.0686), \qquad \lambda = -0.1283, \qquad \text{afstand } 0.2473" cite="mit" at="Part B, Problem 3(b) (our own solution)" />
+
+(Onze opmerking, omdat de les waarschuwt dat de methode niet zegt welke oplossing een minimum is: een dichtstbijzijnd punt bestaat wel, omdat punten van het oppervlak die ver van de oorsprong (origin) liggen ook ver van $P_0$ liggen, en het moet voldoen aan de vergelijkingen van Lagrange, omdat $\nabla g = \langle 2x, z, y\rangle$ alleen nul is in de oorsprong, en die ligt niet op het oppervlak. Het dichtstbijzijnde punt is dus een van de twee oplossingen, en het vergelijken van de afstanden kiest de eerste.)
+
+</Step>
+
+<Step title="Vergelijk met Opgave 2(b)">
+
+De schatting was $(1.7778, -1.0556, 1.0556)$. De verschillen met het exacte punt zijn $0.0053$ in $x$ en $0.0130$ in $y$ en in $z$. Dus $x$ lag binnen $1/100$, en $y$ en $z$ niet, al zaten ze er maar een klein beetje verder naast. De schatting ging recht langs de gradiënt in $P_0$, maar het oppervlak is gekromd, en de lijn van $P_0$ naar het echte dichtstbijzijnde punt staat loodrecht op het oppervlak in dat punt, niet in $P_0$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het punt ligt op het oppervlak: $1.7725^2 - 1.0686^2 = 3.1418 - 1.1419 = 1.9999$, en dat is 2 op de afronding van de coördinaten na. De twee gradiënten zijn daar evenwijdig: $\nabla f = \langle -0.4550, -0.1372, 0.1372\rangle$ en $\nabla g = \langle 3.5450, 1.0686, -1.0686\rangle$, en de verhoudingen $-0.4550/3.5450$ en $-0.1372/1.0686$ zijn allebei $-0.128$, de multiplicator. De afstand $0.2473$ is iets meer dan de $1/\sqrt{18} = 0.2357$ van de lineaire schatting. Dat klopt: langs de lijn van Opgave 2(b) had het geschatte punt, met $g = 2.0463$, het oppervlak nog niet bereikt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel A van Problem Set 5 van MIT (8 punten bij MIT, hier zonder score) is een lijst korte oefeningen uit het opgavendeel van de "18.02 Supplementary Notes and Problems" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak, met uitwerkingen van de oefeningen die geen sterretje hebben. Ze zijn hier niet herschreven: open [de oefeningen (sectie 2, Partial differentiation)](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/partial_diff/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/part_diff_sol/).
+
+Een oefeningnummer zoals 2D-3 betekent sectie 2, groep D, oefening 3; de letters erachter zijn de onderdelen. MIT gaf deze op, college voor college (met de collegenummers van deze site):
+
+| Voor | Oefeningen in sectie 2 van de Notes |
+|---|---|
+| College 12: [de gradiënt, richtingsafgeleiden en raakvlakken](/courses/18-02/gradient) | 2D-1a, b, e, 2D-2b, 2D-3a, c, 2D-8, 2D-9; 2E-7 |
+| College 13: [multiplicatoren van Lagrange](/courses/18-02/lagrange-multipliers) | 2I-1, 2I-3 |
+
+De lijst van MIT noemt ook delen van het leerboek van het vak om te lezen (Edwards en Penney, *Multivariable Calculus*, 6e editie). Het leerboek heeft geen open licentie en wordt op deze site niet gebruikt, dus die horen niet bij deze pagina.

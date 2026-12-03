@@ -1,0 +1,867 @@
+---
+translatedFrom: "c028f039e57d"
+status: reviewed
+title: "Opgavenset 4: iPod-verkopen met de kleinstekwadratenmethode, de grootste driehoek in een cirkel en afgeleiden in poolcoördinaten"
+summary: Drie opgaven over maxima, minima en de kettingregel. Je schrijft de vergelijkingen van de kleinstekwadratenmethode als één matrixvergelijking en fit een rechte lijn en een exponentiële functie aan vijf jaar iPod-verkopen, je bepaalt de driehoek met de grootste oppervlakte die in de eenheidscirkel is ingeschreven en bevestigt dat met de tweede-afgeleidetest, en je gebruikt de kettingregel om de partiële afgeleiden van een functie om te zetten van rechthoekige coördinaten naar poolcoördinaten en terug.
+---
+
+Deze set oefent drie lessen: [raakvlakken (tangent planes), stationaire punten (critical points) en de kleinstekwadratenmethode (least squares)](/courses/18-02/critical-points-and-least-squares), [de tweede-afgeleidetest (second derivative test)](/courses/18-02/second-derivative-test) en [differentialen (differentials) en de kettingregel (chain rule)](/courses/18-02/differentials-and-chain-rule). Opgaven 1 en 3 gebruiken ook de matrixproducten (matrix products) en inverse matrices uit de les over [matrices](/courses/18-02/matrices). De pagina volgt Problem Set 4 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel B bevat de drie langere opgaven van MIT (25 punten), waarvoor OpenCourseWare geen uitwerkingen heeft. Alle drie staan hieronder uitgeschreven, met hints en uitwerkingen van onszelf. Deel A is een lijst korte oefeningen, de meeste uit de eigen Supplementary Notes van MIT, die ook hun uitwerkingen bevatten. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+Het opgavenblad van MIT nummert de colleges volgens de kalender van het semester bij MIT, die ook de dag van het eerste tentamen meetelt. Daardoor liggen zijn nummers één hoger dan die van deze site: de colleges 10, 11 en 12 van het blad zijn hier de colleges 9, 10 en 11 (net als in de eigen collegesamenvattingen van MIT). Opgave 1 hoort bij college 9 (de kleinstekwadratenmethode), Opgave 2 bij college 10 (de tweede-afgeleidetest) en Opgave 3 bij college 11 (de kettingregel).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `r*cos(theta)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `theta` voor $\theta$, en `t1` en `t2` voor de hoeken $\theta_1$ en $\theta_2$ van Opgave 2. Een getalvak wil een decimaal getal, geen breuk of wortel, en de vraag zegt hoe nauwkeurig je waarde moet zijn: houd tijdens het rekenen alle cijfers aan die je rekenmachine laat zien, en rond pas aan het eind af. Geef in het vak 3 significante cijfers (significant figures), tenzij het vak om meer cijfers vraagt; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Hoeken zijn in radialen (radians). De punten, en hun verdeling over de onderdelen van een opgave, zijn die van MIT. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je iets moet laten zien of tekenen, hebben geen antwoordvak: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+Voor Opgave 1 heb je een hulpmiddel nodig dat lijsten van vijf getallen kan optellen en vermenigvuldigen. De studenten van MIT gebruikten MATLAB. Gebruik wat je wilt: een rekenmachine, een spreadsheet, Python of een ander gratis programma. Elke som erin heeft maar vijf termen, dus het kan ook met de hand.
+
+## Opgave 1
+
+<Exercise id="p1" title="De kleinstekwadratenmethode en vijf jaar iPod-verkopen" points={11} mit="Part B, Problem 1">
+
+De les bepaalt de lijn $y = ax + b$ die het best past bij $n$ meetpunten (data points) $(x_i, y_i)$: de getallen $a$ en $b$ maken de totale kwadratische afwijking (total square deviation) zo klein mogelijk, en ze zijn de oplossing van twee lineaire vergelijkingen. Deze opgave schrijft die vergelijkingen met matrices, en past ze daarna toe op echte gegevens.
+
+MIT vraagt zijn studenten om de onderdelen (b) tot en met (f) te maken met MATLAB, of met andere software of een rekenmachine, op één voorwaarde die hier ook geldt: voer de berekening uit met je eigen formules uit onderdeel (a), en druk niet op een kant-en-klare knop voor een best passende lijn (best-fitting line), behalve om je resultaat te controleren.
+
+<Part label="a" points={2}>
+
+Zet de gegevens in drie rijvectoren (row vectors) met elk $n$ elementen (entries): $\mathbf{x} = [x_1\ x_2\ \dots\ x_n]$, $\mathbf{y} = [y_1\ y_2\ \dots\ y_n]$, en $\mathbf{u} = [1\ 1\ \dots\ 1]$, een rij van $n$ enen. De twee vergelijkingen van de kleinstekwadratenmethode uit de les (vergelijkingen (4) van de Notes LS van MIT) zijn
+
+<Formula label="De vergelijkingen van de kleinstekwadratenmethode" tex="\Big(\sum x_i^2\Big)a + \Big(\sum x_i\Big)b = \sum x_iy_i, \qquad \Big(\sum x_i\Big)a + n\,b = \sum y_i" cite="notesLS" at="equations (4), p. 2" />
+
+Schrijf ze als één matrixvergelijking (matrix equation)
+
+<Formula label="De gevraagde matrixvorm" tex="A\,\mathbf{z} = \mathbf{r}, \qquad \mathbf{z} = \begin{bmatrix} a \\ b \end{bmatrix}" cite="mit" at="Part B, Problem 1(a), p. 1" />
+
+waarin $A$ een 2 × 2-matrix is en $\mathbf{r}$ een kolom (column) met twee elementen. Schrijf de elementen van $A$ en $\mathbf{r}$ zoals MATLAB ze wil hebben, zonder sommatietekens (summation signs). In MATLAB is `*` het matrixproduct en maakt een apostrof de getransponeerde (transpose), dus `u'` is de kolom van $n$ enen, en `x*u'` is de som $\sum x_i$. Tussen vierkante haken scheidt een spatie de elementen van een rij, en begint een puntkomma een nieuwe rij.
+
+<Hint>
+
+Een rij met $n$ elementen keer een kolom met $n$ elementen is één getal: de som van de producten van hun elementen. Welke rij en welke kolom geven $\sum x_i^2$?
+
+</Hint>
+
+<Hint>
+
+Het getal $n$ is ook een som: het is $1 + 1 + \dots + 1$, met $n$ termen.
+
+</Hint>
+
+<Answer id="p1-a" label="De matrixvergelijking heeft"
+  choices={["A = [x*u' x*x'; u*u' x*u'] en r = [x*y'; u*y']", "A = [x*x' x*u'; x*u' u*u'] en r = [u*y'; x*y']", "A = [x*x' x*u'; x*u' u*u'] en r = [x*y'; u*y']", "A = [x'*x x'*u; x'*u u'*u] en r = [x'*y; u'*y]"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Elke som in de twee vergelijkingen is een som van producten van elementen van twee van de drie rijen. Zo'n som is de eerste rij keer de getransponeerde van de tweede.
+
+<Step title="De sommen als producten">
+
+<Formula label="Elke som als een rij keer een kolom" tex="\sum x_i^2 = \mathbf{x}\,\mathbf{x}^T, \qquad \sum x_i = \mathbf{x}\,\mathbf{u}^T, \qquad n = \mathbf{u}\,\mathbf{u}^T, \qquad \sum x_iy_i = \mathbf{x}\,\mathbf{y}^T, \qquad \sum y_i = \mathbf{u}\,\mathbf{y}^T" cite="mit" at="Part B, Problem 1(a) (our own solution)" />
+
+Hier is $\mathbf{x}^T$ de getransponeerde van $\mathbf{x}$: dezelfde getallen, als kolom geschreven.
+
+</Step>
+
+<Step title="De matrixvergelijking">
+
+De eerste vergelijking is de eerste rij van $A$ keer de kolom $\mathbf{z}$, en de tweede vergelijking is de tweede rij:
+
+<Formula label="De vergelijkingen van de kleinstekwadratenmethode in matrixvorm" tex="\begin{bmatrix} \mathbf{x}\,\mathbf{x}^T & \mathbf{x}\,\mathbf{u}^T \\ \mathbf{x}\,\mathbf{u}^T & \mathbf{u}\,\mathbf{u}^T \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} \mathbf{x}\,\mathbf{y}^T \\ \mathbf{u}\,\mathbf{y}^T \end{bmatrix}" cite="mit" at="Part B, Problem 1(a) (our own solution)" />
+
+In MATLAB: `A = [x*x' x*u'; x*u' u*u']` en `r = [x*y'; u*y']`. De oplossing is dan $\mathbf{z} = A^{-1}\mathbf{r}$, de manier van de les om een vierkant stelsel op te lossen, getypt als `z = inv(A)*r`.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De volgorde van de factoren doet ertoe. Een rij keer een kolom, `x*x'`, is één getal. Een kolom keer een rij, `x'*x`, is een matrix met $n$ rijen en $n$ kolommen, en dat is niet wat de vergelijkingen nodig hebben. De volgorde van de onbekenden doet er ook toe: de eerste kolom van $A$ wordt met $a$ vermenigvuldigd, dus ze moet de coëfficiënten van $a$ bevatten, en dat zijn $\sum x_i^2$ en $\sum x_i$. Onderdeel (c) test de formules met getallen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={0}>
+
+Het opgavenblad van MIT geeft het aantal iPods dat in elk jaar van 2001 tot en met 2005 in de hele wereld is verkocht, in miljoenen (het noemt Wikipedia en de kwartaalverslagen van Apple als zijn bronnen):
+
+| Jaar | 2001 | 2002 | 2003 | 2004 | 2005 |
+|---|---|---|---|---|---|
+| $x_i$ | 1 | 2 | 3 | 4 | 5 |
+| Verkoop $y_i$ (miljoenen) | 0,125 | 0,470 | 1,451 | 8,263 | 31,960 |
+
+Om de getallen klein te houden, is $x$ het jaartal min 2000, dus $x_i$ loopt van 1 tot en met 5.
+
+Maak een spreidingsdiagram (scatter plot) van de vijf meetpunten: één markering voor elk punt $(x_i, y_i)$, niet met lijnen verbonden. Dit onderdeel levert bij MIT geen punten op, en de grafiek komt terug in onderdeel (e).
+
+<Solution>
+
+**Het idee.** Kijk naar de gegevens voordat je er iets aan fit.
+
+<Step title="Wat de grafiek laat zien">
+
+De eerste drie markeringen liggen bijna op de $x$-as, op de hoogten $0.125$, $0.470$ en $1.451$. De vierde ligt op $8.263$ en de vijfde ver daarboven op $31.960$. De punten liggen niet in de buurt van een rechte lijn: ze buigen steeds steiler omhoog. De grafiek in de uitwerking van onderdeel (e) laat ze zien.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Gebruik de gegevens van onderdeel (b) en je formules van onderdeel (a) om de best passende lijn $y = ax + b$ te bepalen. Bereken daarna voor elk van de vijf jaren de fout (error): de echte waarde $y_i$ min de waarde $ax_i + b$ die de lijn voorspelt. Geef $a$, $b$ en het slechtste geval: de fout die in grootte het grootst is.
+
+Geef $a$ en $b$ op drie decimalen, en de grootte van de grootste fout in miljoenen iPods, op twee decimalen.
+
+MIT raadt wie MATLAB gebruikt een controle aan: `polyfit(x,y,1)` geeft de coëfficiënten $[a, b]$ van de beste lijn. Elke kant-en-klare lijnfit van je eigen hulpmiddel doet hetzelfde. Gebruik die alleen als controle.
+
+<Hint>
+
+Je hebt vier sommen nodig: $\sum x_i$, $\sum x_i^2$, $\sum y_i$ en $\sum x_iy_i$. Het aantal punten is $n = 5$.
+
+</Hint>
+
+<Hint>
+
+Twee vergelijkingen met twee onbekenden: los ze op met de inverse van de 2 × 2-matrix, of trek een veelvoud van de tweede vergelijking af van de eerste, zodat $b$ wegvalt.
+
+</Hint>
+
+<Answer id="p1-c-a" label="$a =$ (3 decimalen)" value="7.146" tolerance="0.005" calc="p1-c-a" />
+
+<Answer id="p1-c-b" label="$b =$ (3 decimalen)" value="-12.985" tolerance="0.01" calc="p1-c-b" />
+
+<Answer id="p1-c-worst" scale="1e6" label="Grootte van de grootste fout:" value="9.21" unit="miljoen" tolerance="0.02" calc="p1-c-worst" />
+
+<Solution>
+
+**Het idee.** Bereken de vier sommen, vul de matrixvergelijking van onderdeel (a) in, en los haar op.
+
+<Step title="De sommen">
+
+$\sum x_i = 1 + 2 + 3 + 4 + 5 = 15$ en $\sum x_i^2 = 1 + 4 + 9 + 16 + 25 = 55$. Uit de tabel volgt $\sum y_i = 42.269$, en
+
+<Formula label="De som van de producten" tex="\sum x_iy_i = 1(0.125) + 2(0.470) + 3(1.451) + 4(8.263) + 5(31.960) = 198.27" cite="mit" at="Part B, Problem 1(c) (our own solution)" />
+
+</Step>
+
+<Step title="Los het stelsel op">
+
+<Formula label="Het stelsel voor de iPod-gegevens" tex="\begin{bmatrix} 55 & 15 \\ 15 & 5 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} 198.27 \\ 42.269 \end{bmatrix}" cite="mit" at="Part B, Problem 1(c) (our own solution)" />
+
+De determinant van de matrix is $55 \cdot 5 - 15 \cdot 15 = 50$. Trek drie keer de tweede vergelijking af van de eerste; dan blijft $10a = 198.27 - 126.807 = 71.463$ over. Daarna geeft de tweede vergelijking $b$:
+
+<Formula label="De best passende lijn" tex="a = 7.1463, \qquad b = \frac{42.269 - 15a}{5} = -12.9851, \qquad y = 7.1463\,x - 12.9851" cite="mit" at="Part B, Problem 1(c) (our own solution)" />
+
+</Step>
+
+<Step title="De fouten">
+
+| Jaar | 2001 | 2002 | 2003 | 2004 | 2005 |
+|---|---|---|---|---|---|
+| Echte $y_i$ | 0,125 | 0,470 | 1,451 | 8,263 | 31,960 |
+| Lijn $ax_i + b$ | −5,8388 | 1,3075 | 8,4538 | 15,6001 | 22,7464 |
+| Fout | 5,9638 | −0,8375 | −7,0028 | −7,3371 | 9,2136 |
+
+Het slechtste geval is 2005: de lijn ligt $9.21$ miljoen te laag. De fout van 2004 is bijna even groot, $7.34$ miljoen de andere kant op.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De tweede vergelijking van de kleinstekwadratenmethode, gedeeld door $n$, zegt dat de lijn door het punt van de gemiddelden gaat, $(3, 8.4538)$: inderdaad is $7.1463 \times 3 - 12.9851 = 8.4538$. Dezelfde vergelijking zegt dat de vijf fouten samen nul zijn, en dat klopt: $5.9638 - 0.8375 - 7.0028 - 7.3371 + 9.2136 = 0.0000$. Toch is de fit slecht. De fouten zijn even groot als de verkopen zelf, en de lijn voorspelt dat er in 2001 min $5.8$ miljoen iPods zijn verkocht.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+In de eerste jaren nadat een nieuw product op de markt komt, groeit de verkoop meestal exponentieel en niet langs een lijn. De methode van de les voor een exponentiële wet (exponential law) is logaritmen nemen: bepaal de beste fit van de vorm
+
+<Formula label="Een lijn voor de logaritme" tex="\ln y = a_1x + b_1" cite="mit" at="Part B, Problem 1(d), p. 2" />
+
+bij dezelfde gegevens. In MATLAB en in de meeste programma's typ je de natuurlijke logaritme (natural logarithm) als `log`. Geef $a_1$ en $b_1$, op drie decimalen. Als je van beide leden de exponentiële functie neemt, krijg je
+
+<Formula label="De exponentiële wet" tex="y = e^{b_1}\,e^{a_1x}" cite="mit" at="Part B, Problem 1(d), p. 2" />
+
+Bereken de fouten, de echte $y_i$ min de waarde van deze formule, en geef de grootte van de grootste in miljoenen iPods, op twee decimalen. Gebruik alle cijfers van $a_1$ en $b_1$: de exponentiële functie is gevoelig voor afronden.
+
+<Hint>
+
+De meetpunten zijn nu $(x_i, \ln y_i)$. De matrix $A$ van onderdeel (c) blijft hetzelfde, omdat de $x_i$ hetzelfde zijn. Alleen het rechterlid (right-hand side) verandert.
+
+</Hint>
+
+<Hint>
+
+De gevraagde fouten zijn verschillen van $y$-waarden, in miljoenen iPods, geen verschillen van logaritmen.
+
+</Hint>
+
+<Answer id="p1-d-a1" label="$a_1 =$ (3 decimalen)" value="1.395" tolerance="0.002" calc="p1-d-a1" />
+
+<Answer id="p1-d-b1" label="$b_1 =$ (3 decimalen)" value="-3.564" tolerance="0.003" calc="p1-d-b1" />
+
+<Answer id="p1-d-worst" scale="1e6" label="Grootte van de grootste fout:" value="1.58" unit="miljoen" tolerance="0.02" calc="p1-d-worst" />
+
+<Solution>
+
+**Het idee.** Vervang elke $y_i$ door $\ln y_i$ en herhaal onderdeel (c).
+
+<Step title="De logaritmen en hun sommen">
+
+| $x_i$ | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| $\ln y_i$ | −2,0794 | −0,7550 | 0,3723 | 2,1118 | 3,4645 |
+
+Hun som is $\sum \ln y_i = 3.1141$, en $\sum x_i\ln y_i = 23.2968$.
+
+</Step>
+
+<Step title="Los het stelsel op">
+
+De matrix is die van onderdeel (c). Trek drie keer de tweede vergelijking af van de eerste; dan blijft $10a_1 = 23.2968 - 3 \times 3.1141 = 13.9547$ over (met alle cijfers aangehouden), dus
+
+<Formula label="De beste fit voor de logaritme" tex="a_1 = 1.3955, \qquad b_1 = \frac{3.1141 - 15a_1}{5} = -3.5636" cite="mit" at="Part B, Problem 1(d) (our own solution)" />
+
+</Step>
+
+<Step title="De fouten">
+
+| Jaar | 2001 | 2002 | 2003 | 2004 | 2005 |
+|---|---|---|---|---|---|
+| Echte $y_i$ | 0,125 | 0,470 | 1,451 | 8,263 | 31,960 |
+| Exponentiële wet | 0,114 | 0,462 | 1,864 | 7,525 | 30,379 |
+| Fout | 0,011 | 0,008 | −0,413 | 0,738 | 1,581 |
+
+Het slechtste geval is weer 2005, maar nu ligt de wet maar $1.58$ miljoen te laag, tegen $9.21$ miljoen voor de lijn.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De wet luidt $y = 0.02834 \times 4.037^{\,x}$, omdat $e^{b_1} = 0.02834$ en $e^{a_1} = 4.037$: de gefitte verkoop wordt elk jaar ongeveer een factor $4$ groter. De gegevens kloppen daarmee: de verkoop van elk jaar gedeeld door die van het jaar ervoor is $3.76$, $3.09$, $5.69$ en $3.87$. Een opmerking van onszelf: deze fit maakt de kwadratische afwijkingen van $\ln y$ zo klein mogelijk, niet die van $y$ zelf, dus het is de beste lijn voor de logaritmen en niet precies de best passende exponentiële functie voor de verkoop.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={3}>
+
+Laat in één grafiek zien: de vijf meetpunten als losse markeringen, de best passende lijn van onderdeel (c) als gestreepte lijn, en de exponentiële wet van onderdeel (d) als doorgetrokken kromme. (De studenten van MIT verbonden de vijf waarden van de wet met rechte stukjes. Een gladde kromme is ook goed.)
+
+Dit onderdeel heeft geen antwoordvak: vergelijk je grafiek met die in de uitwerking en beoordeel haar zelf.
+
+<Hint>
+
+Voor de lijn zijn twee punten genoeg, bijvoorbeeld bij $x = 1$ en $x = 5$. Gebruik voor de kromme de vijf waarden van de wet die je in onderdeel (d) hebt gevonden, of laat je hulpmiddel $e^{b_1}e^{a_1x}$ tekenen.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Teken beide fits over de gegevens en vergelijk ze met het oog.
+
+<Step title="De grafiek">
+
+<Plot variable="x" domain={[0.5, 5.5]} range={[-10, 36]} xLabel="x (jaar − 2000)" yLabel="y (miljoenen)"
+  curves={[
+    { expr: "exp(1.39547*x - 3.56359)", label: "exponentieel" },
+    { expr: "7.1463*x - 12.9851", label: "lijn", dash: true }
+  ]}
+  points={[{ x: 1, y: 0.125, offCurve: true }, { x: 2, y: 0.470, offCurve: true }, { x: 3, y: 1.451, offCurve: true }, { x: 4, y: 8.263, offCurve: true }, { x: 5, y: 31.960, offCurve: true }]}
+  caption="De vijf jaarlijkse verkoopcijfers van iPods (stippen), de kleinstekwadratenlijn van onderdeel (c) (gestreept) en de exponentiële wet van onderdeel (d) (doorgetrokken). Beide krommen zijn berekend uit hun formules." />
+
+</Step>
+
+<Step title="Wat ze laat zien">
+
+De gestreepte lijn mist de buiging van de gegevens: ze loopt onder het eerste en het laatste punt en boven de drie ertussen, en ze ligt onder nul tot $x = 1.82$. De doorgetrokken kromme gaat dicht langs alle vijf punten. Ze ligt iets te hoog bij $x = 3$ en iets te laag bij $x = 4$ en $x = 5$, zoals de fouten van onderdeel (d) zeggen.
+
+</Step>
+
+<Step title="Controleer je grafiek">
+
+Drie dingen om in je eigen grafiek op te letten. De lijn snijdt de $x$-as tussen 2001 en 2002, bij $x = 12.9851/7.1463 = 1.82$. Lijn en kromme snijden elkaar twee keer, bij ongeveer $x = 1.9$ en $x = 4.7$: daartussen ligt de lijn hoger. En bij $x = 5$ ligt de kromme ($30.38$) ver boven de lijn ($22.75$) en net onder het meetpunt ($31.96$).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={1}>
+
+Hoeveel iPods zijn er volgens de exponentiële wet van onderdeel (d) in 2006 verkocht, en hoeveel zouden er in 2015 worden verkocht? Vergelijk het tweede getal met de wereldbevolking, die het opgavenblad van MIT (geschreven in 2007) op ongeveer 6,6 miljard stelt.
+
+Geef het getal voor 2006 in miljoenen, afgerond op een heel miljoen, en het getal voor 2015 in miljarden (duizenden miljoenen), binnen 2%.
+
+<Hint>
+
+Het jaar 2006 is $x = 6$. De wet geeft miljoenen iPods, en een miljard is duizend miljoen.
+
+</Hint>
+
+<Answer id="p1-f-2006" scale="1e6" label="Verkoop in 2006 volgens de wet:" value="122.6" unit="miljoen" tolerance="1" calc="p1-f-2006" />
+
+<Answer id="p1-f-2015" scale="1e9" label="Verkoop in 2015 volgens de wet:" value="34900" unit="miljard" tolerance="2%" calc="p1-f-2015" />
+
+<Solution>
+
+**Het idee.** Vul $x = 6$ en $x = 15$ in de exponentiële wet in. Zo gebruik je de fit buiten de jaren waaruit die is gemaakt.
+
+<Step title="De twee voorspellingen">
+
+<Formula label="De exponentiële wet in 2006 en in 2015" tex="e^{b_1}e^{6a_1} = 122.6 \text{ miljoen}, \qquad e^{b_1}e^{15a_1} = 3.49 \times 10^{7} \text{ miljoen} = 3.49 \times 10^{13}" cite="mit" at="Part B, Problem 1(f) (our own solution)" />
+
+Voor 2015 is dat ongeveer $34\,900$ miljard iPods, of 35 miljoen miljoen.
+
+</Step>
+
+<Step title="Vergelijk met de wereld">
+
+Gedeeld door 6,6 miljard mensen is het getal voor 2015 ongeveer $5300$ iPods voor elke mens op aarde, in één jaar. Dat kan niet: geen markt blijft elk jaar met een factor 4 groeien. Het opgavenblad van MIT voegt eraan toe dat de groei in 2006 al was afgenomen: toen werden er 46,4 miljoen iPods verkocht, veel minder dan de 122,6 miljoen van de wet.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Van 2005 naar 2006 vermenigvuldigt de wet haar waarde met $e^{a_1} = 4.037$: $30.379 \times 4.037 = 122.6$. De best passende lijn van onderdeel (c) geeft $7.1463 \times 6 - 12.9851 = 29.9$ miljoen voor 2006, deze keer te laag: minder dan de 31,96 miljoen van 2005. De les die je hieruit meeneemt: een fit beschrijft de gegevens waaruit hij is gemaakt, en zegt weinig over jaren ver daarbuiten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De grootste driehoek ingeschreven in de eenheidscirkel" points={8} mit="Part B, Problem 2">
+
+Een driehoek is ingeschreven (inscribed) in de eenheidscirkel (unit circle) van het vlak: zijn drie hoekpunten (vertices) liggen op de cirkel met straal $1$ om de oorsprong. Eén hoekpunt is het punt $(1, 0)$. De andere twee zijn de punten van de cirkel bij de poolhoeken (polar angles) $\theta_1$ en $\theta_2$, en als je vanaf $(1, 0)$ tegen de klok in langs de cirkel gaat, kom je eerst het hoekpunt bij $\theta_1$ tegen en daarna het hoekpunt bij $\theta_2$.
+
+<Part label="a" points={2}>
+
+Druk de oppervlakte (area) $A$ van de driehoek uit in $\theta_1$ en $\theta_2$. Wat is de verzameling mogelijke waarden van $\theta_1$ en $\theta_2$?
+
+Typ in het vak `t1` voor $\theta_1$ en `t2` voor $\theta_2$.
+
+<Hint>
+
+De hoekpunten zijn $(1, 0)$, $(\cos\theta_1, \sin\theta_1)$ en $(\cos\theta_2, \sin\theta_2)$. Neem de twee vectoren van het eerste hoekpunt naar de andere twee.
+
+</Hint>
+
+<Hint>
+
+De les over determinanten geeft de oppervlakte van het parallellogram met twee gegeven zijden in het vlak als een 2 × 2-determinant, op het teken na. Een driehoek is een half parallellogram.
+
+</Hint>
+
+<Answer id="p2-a" label="$A =$" expr="(sin(t1) + sin(t2 - t1) - sin(t2))/2"
+  vars={{ t1: [0.3, 0.9], t2: [1.2, 2.0] }}
+  names={{ t1: "\\theta_1", t2: "\\theta_2" }}
+  mistakes={[
+    { expr: "sin(t1) + sin(t2 - t1) - sin(t2)", hint: "Dat is de oppervlakte van het parallellogram met de twee zijden vanuit (1, 0). De driehoek is de helft daarvan." },
+    { expr: "(sin(t1) + sin(t2 - t1) + sin(t2))/2", hint: "Controleer een platte driehoek: als θ₁ naar 0 gaat, vallen twee hoekpunten samen en moet de oppervlakte naar 0 gaan. De jouwe gaat naar sin θ₂." },
+    { expr: "sin(t2 - t1)/2", hint: "Dat is de oppervlakte van de driehoek met hoekpunten in de oorsprong en in de twee bewegende punten. Het derde hoekpunt van deze driehoek is (1, 0), niet de oorsprong." },
+    { expr: "(sin(t2) - sin(t1) - sin(t2 - t1))/2", hint: "Dat is min de oppervlakte: probeer θ₁ = π/2 en θ₂ = π, een driehoek met oppervlakte 1. De volgorde van de twee vectoren in de determinant bepaalt het teken." }
+  ]} />
+
+<Answer id="p2-a-region" label="De mogelijke waarden zijn"
+  choices={["0 < θ₁ < 2π en 0 < θ₂ < 2π, zonder verdere voorwaarde", "0 < θ₂ < θ₁ < 2π", "0 < θ₁ < π < θ₂ < 2π", "0 < θ₁ < θ₂ < 2π"]} answer={3} />
+
+<Solution>
+
+**Het idee.** De helft van de determinant van twee zijden van een driehoek is zijn oppervlakte, met een plusteken als de tweede zijde tegen de klok in van de eerste ligt.
+
+<Step title="Twee zijden als vectoren">
+
+Noem de hoekpunten $P_0 = (1, 0)$, $P_1 = (\cos\theta_1, \sin\theta_1)$ en $P_2 = (\cos\theta_2, \sin\theta_2)$ (de namen zijn van ons). Dan geldt
+
+<Formula label="Twee zijden van de ingeschreven driehoek" tex="\vec{P_0P_1} = \langle \cos\theta_1 - 1,\ \sin\theta_1\rangle, \qquad \vec{P_0P_2} = \langle \cos\theta_2 - 1,\ \sin\theta_2\rangle" cite="mit" at="Part B, Problem 2(a) (our own solution)" />
+
+</Step>
+
+<Step title="De determinant">
+
+De hoekpunten $P_0$, $P_1$, $P_2$ volgen elkaar tegen de klok in op, dus de determinant van de twee zijden, in deze volgorde, is positief en gelijk aan de oppervlakte van hun parallellogram:
+
+<Formula label="Oppervlakte van de ingeschreven driehoek" tex="A = \tfrac12\big((\cos\theta_1 - 1)\sin\theta_2 - \sin\theta_1(\cos\theta_2 - 1)\big) = \tfrac12\big(\sin\theta_1 + \sin(\theta_2 - \theta_1) - \sin\theta_2\big)" cite="mit" at="Part B, Problem 2(a) (our own solution)" />
+
+De laatste stap gebruikt $\sin\theta_2\cos\theta_1 - \cos\theta_2\sin\theta_1 = \sin(\theta_2 - \theta_1)$.
+
+</Step>
+
+<Step title="De mogelijke waarden">
+
+Meet beide hoeken vanaf het hoekpunt $(1, 0)$, tegen de klok in, tussen $0$ en $2\pi$. Het hoekpunt bij $\theta_1$ komt eerst en de drie hoekpunten zijn verschillende punten, dus
+
+<Formula label="Het gebied van de twee hoeken" tex="0 < \theta_1 < \theta_2 < 2\pi" cite="mit" at="Part B, Problem 2(a) (our own solution)" />
+
+In een vlak met $\theta_1$ langs de ene as en $\theta_2$ langs de andere is dit gebied het inwendige van een driehoek met hoekpunten $(0, 0)$, $(0, 2\pi)$ en $(2\pi, 2\pi)$. Op zijn drie zijden, $\theta_1 = 0$, $\theta_2 = 2\pi$ en $\theta_1 = \theta_2$, vallen twee hoekpunten van de ingeschreven driehoek samen, en die wordt plat tot een lijnstuk (line segment).
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Neem $\theta_1 = \pi/2$ en $\theta_2 = \pi$: de hoekpunten zijn $(1, 0)$, $(0, 1)$ en $(-1, 0)$, een driehoek met basis $2$ en hoogte $1$, dus met oppervlakte $1$. De formule geeft $\tfrac12(1 + 1 - 0) = 1$. Een tweede controle: de drie termen zijn de oppervlakten, met teken, van de drie driehoeken die de oorsprong met elke zijde verbinden. De zijde van $P_0$ naar $P_1$ geeft $\tfrac12\sin\theta_1$, de zijde van $P_1$ naar $P_2$ geeft $\tfrac12\sin(\theta_2 - \theta_1)$, en de zijde van $P_2$ terug naar $P_0$ geeft $\tfrac12\sin(2\pi - \theta_2) = -\tfrac12\sin\theta_2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Bepaal de stationaire punten van de functie $A(\theta_1, \theta_2)$ in dit gebied. Geef de twee hoeken van een stationair punt in radialen, op drie decimalen.
+
+<Hint>
+
+Stel beide partiële afgeleiden (partial derivatives) van $A$ gelijk aan nul. Elke vergelijking zegt dat twee cosinussen gelijk zijn.
+
+</Hint>
+
+<Hint>
+
+Tussen $0$ en $2\pi$ hebben twee verschillende hoeken alleen dezelfde cosinus als ze samen $2\pi$ zijn. Gebruik dat voor $\theta_1$ en $\theta_2$, en daarna de verdubbelingsformule (double-angle formula) $\cos 2\theta = 2\cos^2\theta - 1$.
+
+</Hint>
+
+<Answer id="p2-b-t1" label="$\theta_1 =$ (3 decimalen)" value="2.094" unit="radialen" tolerance="0.002" calc="p2-b-t1" />
+
+<Answer id="p2-b-t2" label="$\theta_2 =$ (3 decimalen)" value="4.189" unit="radialen" tolerance="0.002" calc="p2-b-t2" />
+
+<Solution>
+
+**Het idee.** Een stationair punt is een punt waar beide partiële afgeleiden nul zijn.
+
+<Step title="De partiële afgeleiden">
+
+<Formula label="De eerste afgeleiden van de oppervlakte" tex="\frac{\partial A}{\partial\theta_1} = \tfrac12\big(\cos\theta_1 - \cos(\theta_2 - \theta_1)\big), \qquad \frac{\partial A}{\partial\theta_2} = \tfrac12\big(\cos(\theta_2 - \theta_1) - \cos\theta_2\big)" cite="mit" at="Part B, Problem 2(b) (our own solution)" />
+
+Ze zijn allebei precies nul als de drie cosinussen gelijk zijn:
+
+<Formula label="De voorwaarde voor een stationair punt" tex="\cos\theta_1 = \cos(\theta_2 - \theta_1) = \cos\theta_2" cite="mit" at="Part B, Problem 2(b) (our own solution)" />
+
+</Step>
+
+<Step title="De twee hoeken zijn samen een hele slag">
+
+Op de weg van $0$ naar $2\pi$ daalt de cosinus van $1$ naar $-1$ en stijgt hij weer terug, dus twee verschillende hoeken in dat bereik hebben alleen dezelfde cosinus als ze gespiegeld liggen ten opzichte van $\pi$. Omdat $\theta_1 < \theta_2$, geeft de vergelijking $\cos\theta_1 = \cos\theta_2$ dat $\theta_2 = 2\pi - \theta_1$, met $\theta_1 < \pi$.
+
+</Step>
+
+<Step title="De middelste cosinus">
+
+Dan is $\theta_2 - \theta_1 = 2\pi - 2\theta_1$, en $\cos(2\pi - 2\theta_1) = \cos 2\theta_1 = 2\cos^2\theta_1 - 1$. De voorwaarde wordt
+
+<Formula label="Een vergelijking voor de eerste cosinus" tex="2\cos^2\theta_1 - \cos\theta_1 - 1 = (2\cos\theta_1 + 1)(\cos\theta_1 - 1) = 0" cite="mit" at="Part B, Problem 2(b) (our own solution)" />
+
+$\cos\theta_1 = 1$ zou betekenen dat $\theta_1 = 0$, en dat ligt niet in het gebied. Dus $\cos\theta_1 = -\tfrac12$, en met $\theta_1 < \pi$:
+
+<Formula label="Het stationaire punt van de oppervlakte" tex="\theta_1 = \frac{2\pi}{3} = 2.094, \qquad \theta_2 = \frac{4\pi}{3} = 4.189" cite="mit" at="Part B, Problem 2(b) (our own solution)" />
+
+Het is het enige stationaire punt in het gebied.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+In dit punt is ook $\theta_2 - \theta_1 = 2\pi/3$, en de drie cosinussen zijn $\cos(2\pi/3) = -\tfrac12$, $-\tfrac12$ en $\cos(4\pi/3) = -\tfrac12$. De oplossing $\cos\theta_1 = 1$ die we weggooiden, is niet zinloos: in de drie hoekpunten van het gebied, $(0, 0)$, $(0, 2\pi)$ en $(2\pi, 2\pi)$, zijn alle drie de cosinussen $1$ en zijn beide afgeleiden nul. Maar die punten liggen op de rand (boundary), waar de driehoek is gekrompen tot één punt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Bepaal het maximum en het minimum van $A$, uit de waarden van $A$ in de stationaire punten en haar gedrag op de rand van het gebied. Verantwoord je antwoord, en beschrijf de vorm van de driehoeken in beide gevallen.
+
+Geef het maximum als decimaal getal, op drie decimalen.
+
+<Hint>
+
+De waarschuwing van de les: de grootste en kleinste waarden van een functie vind je in een stationair punt of op de rand van het gebied. Wat is $A$ als $\theta_1 = 0$, als $\theta_2 = 2\pi$ en als $\theta_1 = \theta_2$?
+
+</Hint>
+
+<Hint>
+
+In het stationaire punt verdelen de drie hoekpunten de cirkel in drie gelijke bogen.
+
+</Hint>
+
+<Answer id="p2-c-max" label="Maximum van $A$:" value="1.299" tolerance="0.001" calc="p2-c-max" />
+
+<Answer id="p2-c-min" label="Het minimum:"
+  choices={["A heeft het minimum 3√3/4 in het stationaire punt, een gelijkzijdige driehoek", "$A$ komt willekeurig dicht bij $0$ in de buurt van de rand, waar de driehoek plat wordt tot een lijnstuk, maar geen echte driehoek bereikt $0$", "A heeft het minimum 1 bij de rechthoekige driehoek (right-angled triangle) met θ₁ = π/2 en θ₂ = π", "A heeft het minimum −3√3/4 in een tweede stationair punt"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Vergelijk de waarde van $A$ in het ene stationaire punt met de waarden op de rand.
+
+<Step title="De waarde in het stationaire punt">
+
+Bij $\theta_1 = 2\pi/3$, $\theta_2 = 4\pi/3$ is $\sin\theta_1 = \tfrac{\sqrt 3}{2}$, $\sin(\theta_2 - \theta_1) = \tfrac{\sqrt 3}{2}$ en $\sin\theta_2 = -\tfrac{\sqrt 3}{2}$, dus
+
+<Formula label="De oppervlakte in het stationaire punt" tex="A = \tfrac12\left(\tfrac{\sqrt 3}{2} + \tfrac{\sqrt 3}{2} + \tfrac{\sqrt 3}{2}\right) = \frac{3\sqrt 3}{4} = 1.299" cite="mit" at="Part B, Problem 2(c) (our own solution)" />
+
+</Step>
+
+<Step title="De rand">
+
+Op de zijde $\theta_1 = 0$: $A = \tfrac12(0 + \sin\theta_2 - \sin\theta_2) = 0$. Op de zijde $\theta_1 = \theta_2$: $A = \tfrac12(\sin\theta_1 + 0 - \sin\theta_1) = 0$. Op de zijde $\theta_2 = 2\pi$: $A = \tfrac12(\sin\theta_1 + \sin(2\pi - \theta_1) - 0) = 0$. Dus $A = 0$ op de hele rand, zoals het moet voor een driehoek die plat is geworden tot een lijnstuk.
+
+</Step>
+
+<Step title="Het maximum">
+
+Binnen het gebied is $A$ de oppervlakte van een echte driehoek, dus $A > 0$. Voeg de rand toe aan het gebied: $A$ is een continue functie (continuous function) op deze gesloten en begrensde (closed and bounded) driehoek in het $(\theta_1, \theta_2)$-vlak, dus ze heeft daar een grootste waarde. Die waarde ligt niet op de rand, waar $A = 0$, dus ze wordt binnenin aangenomen, in een stationair punt. Er is er maar één. Het maximum is dus $3\sqrt 3/4 = 1.299$, bij $\theta_1 = 2\pi/3$, $\theta_2 = 4\pi/3$. De drie hoekpunten liggen een derde van een hele slag uit elkaar: de driehoek is gelijkzijdig (equilateral).
+
+</Step>
+
+<Step title="Het minimum">
+
+De kleinste waarde is $0$, en die wordt alleen op de rand aangenomen: twee (of alle drie) hoekpunten vallen samen en de driehoek is een lijnstuk (of een punt). Zo'n figuur is geen echte driehoek. Onder de echte driehoeken, met $0 < \theta_1 < \theta_2 < 2\pi$, is er geen kleinste oppervlakte: je kunt $A$ zo klein maken als je wilt door twee hoekpunten dicht bij elkaar te schuiven, maar ze is nooit $0$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een gelijkzijdige driehoek in de eenheidscirkel heeft zijden met lengte $\sqrt 3 = 1.732$ (de afstand van $(1, 0)$ tot $(-\tfrac12, \tfrac{\sqrt 3}{2})$), en de oppervlakte van een gelijkzijdige driehoek met zijde $s$ is $\tfrac{\sqrt 3}{4}s^2 = \tfrac{\sqrt 3}{4} \cdot 3 = 1.299$. De rechthoekige driehoek van onderdeel (a) heeft oppervlakte $1$, en dat is minder. Ter vergelijking: de cirkel zelf heeft oppervlakte $\pi = 3.142$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Gebruik de tweede-afgeleidetest om de aard van het stationaire punt van onderdeel (b) te bevestigen.
+
+De les noemt de drie tweede afgeleiden (second derivatives) in het stationaire punt $A$, $B$ en $C$. Hier is de letter $A$ al de oppervlakte, dus schrijf ze voluit als $\partial^2A/\partial\theta_1^2$, $\partial^2A/\partial\theta_1\partial\theta_2$ en $\partial^2A/\partial\theta_2^2$. De grootheid waar de test naar kijkt (de $AC - B^2$ van de les) is dan
+
+<Formula label="De grootheid van de tweede-afgeleidetest" tex="D = \frac{\partial^2A}{\partial\theta_1^2}\,\frac{\partial^2A}{\partial\theta_2^2} - \left(\frac{\partial^2A}{\partial\theta_1\,\partial\theta_2}\right)^2" cite="reading1" at="Lecture 10, p. 2" />
+
+(De naam $D$ is van ons.) Geef beide getallen in het stationaire punt, als decimale getallen op drie decimalen.
+
+<Hint>
+
+Differentieer de twee eerste afgeleiden van onderdeel (b) nog een keer, en vul $\theta_1 = 2\pi/3$, $\theta_2 = 4\pi/3$ in.
+
+</Hint>
+
+<Hint>
+
+De regel van de les: als $D > 0$, is het punt een lokaal minimum (local minimum) of een lokaal maximum (local maximum), en het teken van $\partial^2A/\partial\theta_1^2$ zegt welk van de twee. Als $D < 0$, is het een zadelpunt (saddle).
+
+</Hint>
+
+<Answer id="p2-d-a11" label="$\partial^2A/\partial\theta_1^2 =$" value="-0.866" tolerance="0.001" calc="p2-d-a11" />
+
+<Answer id="p2-d-test" label="$D =$" value="0.5625" tolerance="0.001" calc="p2-d-test" />
+
+<Answer id="p2-d-type" label="Het stationaire punt is dus"
+  choices={["een lokaal minimum", "een lokaal maximum", "een zadelpunt", "ontaard: de test geeft geen uitsluitsel"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Bereken de drie tweede afgeleiden in het stationaire punt en pas de test van de les toe.
+
+<Step title="De tweede afgeleiden">
+
+<Formula label="De tweede afgeleiden van de oppervlakte" tex="\frac{\partial^2A}{\partial\theta_1^2} = -\tfrac12\big(\sin\theta_1 + \sin(\theta_2 - \theta_1)\big), \qquad \frac{\partial^2A}{\partial\theta_1\,\partial\theta_2} = \tfrac12\sin(\theta_2 - \theta_1), \qquad \frac{\partial^2A}{\partial\theta_2^2} = \tfrac12\big(\sin\theta_2 - \sin(\theta_2 - \theta_1)\big)" cite="mit" at="Part B, Problem 2(d) (our own solution)" />
+
+</Step>
+
+<Step title="In het stationaire punt">
+
+Met $\sin\theta_1 = \sin(\theta_2 - \theta_1) = \tfrac{\sqrt 3}{2}$ en $\sin\theta_2 = -\tfrac{\sqrt 3}{2}$:
+
+<Formula label="De tweede afgeleiden in het stationaire punt" tex="\frac{\partial^2A}{\partial\theta_1^2} = -\frac{\sqrt 3}{2} = -0.866, \qquad \frac{\partial^2A}{\partial\theta_1\,\partial\theta_2} = \frac{\sqrt 3}{4} = 0.433, \qquad \frac{\partial^2A}{\partial\theta_2^2} = -\frac{\sqrt 3}{2} = -0.866" cite="mit" at="Part B, Problem 2(d) (our own solution)" />
+
+</Step>
+
+<Step title="De test">
+
+<Formula label="De test in het stationaire punt" tex="D = \left(-\frac{\sqrt 3}{2}\right)\left(-\frac{\sqrt 3}{2}\right) - \left(\frac{\sqrt 3}{4}\right)^2 = \frac34 - \frac{3}{16} = \frac{9}{16} = 0.5625" cite="mit" at="Part B, Problem 2(d) (our own solution)" />
+
+$D > 0$, dus het punt is een lokaal minimum of een lokaal maximum, en $\partial^2A/\partial\theta_1^2 < 0$, dus het is een lokaal maximum. Dat klopt met onderdeel (c), dat meer liet zien: het is het maximum over het hele gebied.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Verplaats één hoekpunt een klein beetje en bekijk de oppervlakte rechtstreeks. Met $\theta_2 = 4\pi/3$ vast en $\theta_1 = 2\pi/3 + 0.1$ geeft de formule van onderdeel (a) $A = 1.2947$, en dat is $0.0043$ minder dan $1.2990$. De tweede afgeleide voorspelt een verandering van $\tfrac12 \times (-0.866) \times 0.1^2 = -0.0043$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Partiële afgeleiden in poolcoördinaten" points={6} mit="Part B, Problem 3">
+
+Stel dat $w = f(x, y)$ een functie van de rechthoekige coördinaten (rectangular coordinates) is, en ga over op poolcoördinaten (polar coordinates):
+
+<Formula label="Poolcoördinaten" tex="x = r\cos\theta, \qquad y = r\sin\theta" cite="mit" at="Part B, Problem 3(a), p. 3" />
+
+Dan is $w$ ook een functie van $r$ en $\theta$. Schrijf $w_x$, $w_y$, $w_r$ en $w_\theta$ voor haar partiële afgeleiden. (MIT verwijst naar oefening 2E-5 van zijn Notes, die van dezelfde formules uitgaat.)
+
+<Part label="a" points={1}>
+
+Gebruik de kettingregel om de formule voor de variabelentransformatie (change of variables) in matrixvorm af te leiden,
+
+<Formula label="Van rechthoekige naar polaire afgeleiden" tex="\begin{bmatrix} w_r \\ w_\theta \end{bmatrix} = A\begin{bmatrix} w_x \\ w_y \end{bmatrix}" cite="mit" at="Part B, Problem 3(a), p. 3" />
+
+en schrijf de vier elementen van de 2 × 2-matrix $A$ als functies van $r$ en $\theta$. Het vak vraagt om het element linksonder.
+
+<Hint>
+
+De kettingregel van de les met nieuwe variabelen: $w_r = w_x\,x_r + w_y\,y_r$, waarin $x_r$ de partiële afgeleide van $x = r\cos\theta$ naar $r$ is. Schrijf hetzelfde op voor $w_\theta$.
+
+</Hint>
+
+<Answer id="p3-a" label="Element linksonder van $A$ $=$" expr="-r*sin(theta)"
+  vars={{ r: [1, 3], theta: [0.2, 1.2] }}
+  names={{ theta: "\\theta" }}
+  mistakes={[
+    { expr: "r*sin(theta)", hint: "De grootte klopt, het teken niet: de afgeleide van cos θ is −sin θ." },
+    { expr: "-sin(theta)", hint: "In de afgeleide van x = r cos θ naar θ blijft de factor r staan." },
+    { expr: "r*cos(theta)", hint: "Dat is de afgeleide van y naar θ. Die wordt met w_y vermenigvuldigd, dus het is het element rechtsonder." },
+    { expr: "sin(theta)", hint: "Dat is de afgeleide van y naar r, het element rechtsboven. De onderste rij bevat de afgeleiden naar θ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De kettingregel geeft elke nieuwe afgeleide als een combinatie van $w_x$ en $w_y$. De coëfficiënten zijn de elementen van $A$.
+
+<Step title="De kettingregel">
+
+<Formula label="Kettingregel in twee nieuwe variabelen" tex="w_r = w_x\,x_r + w_y\,y_r, \qquad w_\theta = w_x\,x_\theta + w_y\,y_\theta" cite="reading2" at="Lecture 11, p. 1" />
+
+Uit $x = r\cos\theta$ en $y = r\sin\theta$ volgt: $x_r = \cos\theta$, $y_r = \sin\theta$, $x_\theta = -r\sin\theta$ en $y_\theta = r\cos\theta$.
+
+</Step>
+
+<Step title="De matrix">
+
+<Formula label="De matrix van rechthoekige naar polaire afgeleiden" tex="A = \begin{bmatrix} x_r & y_r \\ x_\theta & y_\theta \end{bmatrix} = \begin{bmatrix} \cos\theta & \sin\theta \\ -r\sin\theta & r\cos\theta \end{bmatrix}" cite="mit" at="Part B, Problem 3(a) (our own solution)" />
+
+Haar eerste rij is de formule van de les $w_r = \cos\theta\,w_x + \sin\theta\,w_y$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Ons eigen voorbeeld: $w = x$. Dan is $w_x = 1$ en $w_y = 0$, en de formule geeft $w_r = \cos\theta$ en $w_\theta = -r\sin\theta$. Rechtstreeks: $w = r\cos\theta$ heeft precies deze afgeleiden. De eenheden kloppen ook: met $x$, $y$ en $r$ in meter is $w_\theta$ een verandering van $w$ per radiaal, en die is $r$ meter per radiaal keer een verandering van $w$ per meter.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Ga nu de andere kant op. Gebruik de formules
+
+<Formula label="Poolcoördinaten uit rechthoekige coördinaten" tex="r = \sqrt{x^2 + y^2}, \qquad \theta = \tan^{-1}\frac{y}{x}" cite="mit" at="Part B, Problem 3(b), p. 3" />
+
+om op dezelfde manier de omgekeerde formule af te leiden,
+
+<Formula label="Van polaire naar rechthoekige afgeleiden" tex="\begin{bmatrix} w_x \\ w_y \end{bmatrix} = B\begin{bmatrix} w_r \\ w_\theta \end{bmatrix}" cite="mit" at="Part B, Problem 3(b), p. 3" />
+
+en schrijf de elementen van de matrix $B$ als functies van $x$ en $y$. Het vak vraagt om het element rechtsboven.
+
+<Hint>
+
+Nu zijn $r$ en $\theta$ de oude variabelen en $x$ en $y$ de nieuwe: $w_x = w_r\,r_x + w_\theta\,\theta_x$.
+
+</Hint>
+
+<Hint>
+
+De afgeleide van $\tan^{-1}u$ naar $u$ is $1/(1 + u^2)$. Gebruik de kettingregel voor één variabele met $u = y/x$, en vereenvoudig het resultaat.
+
+</Hint>
+
+<Answer id="p3-b" label="Element rechtsboven van $B$ $=$" expr="-y/(x^2 + y^2)"
+  vars={{ x: [1, 3], y: [1, 3] }}
+  mistakes={[
+    { expr: "y/(x^2 + y^2)", hint: "De grootte klopt, het teken niet: als x groeit terwijl y vast (en positief) blijft, wordt de hoek θ kleiner." },
+    { expr: "x/(x^2 + y^2)", hint: "Dat is de afgeleide van θ naar y. Die wordt in de formule voor w_y met w_θ vermenigvuldigd: het element rechtsonder." },
+    { expr: "-y/x^2", hint: "Dat is alleen de afgeleide van y/x naar x. De afgeleide van de inverse tangens (inverse tangent) levert ook nog een factor 1/(1 + (y/x)²) op." },
+    { expr: "-y/sqrt(x^2 + y^2)", hint: "Dat is −sin θ. De afgeleide van θ naar x is −sin θ gedeeld door r." },
+    { expr: "x/sqrt(x^2 + y^2)", hint: "Dat is de afgeleide van r naar x, het element linksboven. De rechterkolom bevat de afgeleiden van θ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Dezelfde kettingregel met verwisselde rollen: nu zijn $x$ en $y$ de variabelen waarnaar we differentiëren.
+
+<Step title="De kettingregel">
+
+<Formula label="Kettingregel terug naar rechthoekige coördinaten" tex="w_x = w_r\,r_x + w_\theta\,\theta_x, \qquad w_y = w_r\,r_y + w_\theta\,\theta_y" cite="mit" at="Part B, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="De vier afgeleiden">
+
+Uit $r = (x^2 + y^2)^{1/2}$ volgt $r_x = \tfrac12(x^2 + y^2)^{-1/2} \cdot 2x = x/\sqrt{x^2 + y^2}$, en op dezelfde manier $r_y = y/\sqrt{x^2 + y^2}$. Uit $\theta = \tan^{-1}(y/x)$ volgt:
+
+<Formula label="De afgeleiden van de poolhoek" tex="\theta_x = \frac{1}{1 + (y/x)^2}\cdot\left(-\frac{y}{x^2}\right) = \frac{-y}{x^2 + y^2}, \qquad \theta_y = \frac{1}{1 + (y/x)^2}\cdot\frac{1}{x} = \frac{x}{x^2 + y^2}" cite="mit" at="Part B, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="De matrix">
+
+<Formula label="De matrix van polaire naar rechthoekige afgeleiden" tex="B = \begin{bmatrix} r_x & \theta_x \\ r_y & \theta_y \end{bmatrix} = \begin{bmatrix} \dfrac{x}{\sqrt{x^2 + y^2}} & \dfrac{-y}{x^2 + y^2} \\[2ex] \dfrac{y}{\sqrt{x^2 + y^2}} & \dfrac{x}{x^2 + y^2} \end{bmatrix}" cite="mit" at="Part B, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Ons eigen voorbeeld: $w = \theta$, dus $w_r = 0$ en $w_\theta = 1$. De formule geeft $w_x = -y/(x^2 + y^2)$. In het punt $(1, 1)$ is dat $-0.5$. Rechtstreeks: $\tan^{-1}(1/1.01) - \tan^{-1}(1) = -0.00498$ voor een stap van $0.01$ in $x$, een veranderingssnelheid van $-0.498$. Een opmerking van onszelf: $\theta = \tan^{-1}(y/x)$ geeft de poolhoek alleen in het halfvlak (half-plane) $x > 0$. Op de $y$-as heeft de formule geen betekenis, en voor $x < 0$ zit ze er $\pi$ naast. De elementen van $B$ gelden toch in elk punt behalve de oorsprong: voor $y > 0$ is bijvoorbeeld $\theta = \pi/2 - \tan^{-1}(x/y)$, en als je dat differentieert, krijg je dezelfde $\theta_x$ en $\theta_y$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Controleer dat $B = A^{-1}$ door het product $AB$ te berekenen en van variabelen te wisselen, zodat beide matrices met hetzelfde paar coördinaten zijn geschreven. Dit onderdeel heeft geen antwoordvak: vergelijk je werk met de uitwerking en beoordeel het zelf.
+
+<Hint>
+
+Schrijf $B$ met $r$ en $\theta$: vul $x = r\cos\theta$, $y = r\sin\theta$ en $x^2 + y^2 = r^2$ in de elementen in.
+
+</Hint>
+
+<Hint>
+
+Volgens de les over matrices is $B$ de inverse van $A$ als het product de eenheidsmatrix (identity matrix) $I$ is.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Schrijf beide matrices in poolcoördinaten en vermenigvuldig ze.
+
+<Step title="$B$ in poolcoördinaten">
+
+Met $x = r\cos\theta$, $y = r\sin\theta$ en $\sqrt{x^2 + y^2} = r$:
+
+<Formula label="De matrix $B$ in poolcoördinaten" tex="B = \begin{bmatrix} \cos\theta & -\dfrac{\sin\theta}{r} \\[2ex] \sin\theta & \dfrac{\cos\theta}{r} \end{bmatrix}" cite="mit" at="Part B, Problem 3(c) (our own solution)" />
+
+</Step>
+
+<Step title="Het product">
+
+Elk element is een rij van $A$ keer een kolom van $B$:
+
+<Formula label="Het product $AB$" tex="AB = \begin{bmatrix} \cos\theta & \sin\theta \\ -r\sin\theta & r\cos\theta \end{bmatrix}\begin{bmatrix} \cos\theta & -\dfrac{\sin\theta}{r} \\[2ex] \sin\theta & \dfrac{\cos\theta}{r} \end{bmatrix} = \begin{bmatrix} \cos^2\theta + \sin^2\theta & \dfrac{-\cos\theta\sin\theta + \sin\theta\cos\theta}{r} \\[2ex] -r\sin\theta\cos\theta + r\cos\theta\sin\theta & \sin^2\theta + \cos^2\theta \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}" cite="mit" at="Part B, Problem 3(c) (our own solution)" />
+
+Dus $AB = I$, en $B = A^{-1}$.
+
+</Step>
+
+<Step title="Waarom het zo moest zijn">
+
+Met $A$ maak je van het paar $w_x$, $w_y$ het paar $w_r$, $w_\theta$, en met $B$ maak je daar weer het eerste paar van. Als je ze na elkaar toepast, moet je terugkrijgen waarmee je begon, voor elke functie $w$, en dat is wat $BA = I$ en $AB = I$ zeggen.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De cofactormethode (cofactor method) van de les voor de inverse geeft hetzelfde. De determinant van $A$ is $r\cos^2\theta + r\sin^2\theta = r$. Voor een 2 × 2-matrix komt de methode neer op de twee diagonaalelementen verwisselen, het teken van de andere twee omdraaien en delen door de determinant, en dat maakt van $A$ de matrix $B$ hierboven. Met getallen, bij $r = 2$, $\theta = \pi/6$: het element linksonder van $AB$ is $-2 \times 0.5 \times 0.8660 + 2 \times 0.8660 \times 0.5 = 0$ en het element rechtsonder is $0.25 + 0.75 = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={1}>
+
+In het punt met poolcoördinaten $r = 5$, $\theta = \pi/2$ zijn de afgeleiden van een functie $w_r = 2$ en $w_\theta = 10$. Bereken $w_x$ en $w_y$ in dat punt.
+
+<Hint>
+
+Welk punt is het in rechthoekige coördinaten? Gebruik daarna de matrix $B$ van onderdeel (b).
+
+</Hint>
+
+<Answer id="p3-d-wx" label="$w_x =$" value="-2" tolerance="0.01" calc="p3-d-wx" />
+
+<Answer id="p3-d-wy" label="$w_y =$" value="2" tolerance="0.01" calc="p3-d-wy" />
+
+<Solution>
+
+**Het idee.** Bepaal het punt, vul de matrix $B$ in, en vermenigvuldig.
+
+<Step title="Het punt en de matrix">
+
+$x = 5\cos(\pi/2) = 0$ en $y = 5\sin(\pi/2) = 5$: het punt is $(0, 5)$, op de positieve $y$-as, met $x^2 + y^2 = 25$. De elementen van $B$ zijn daar $0$ en $-5/25 = -0.2$ in de eerste rij, en $5/5 = 1$ en $0$ in de tweede.
+
+</Step>
+
+<Step title="Vermenigvuldig">
+
+<Formula label="De rechthoekige afgeleiden in het punt" tex="\begin{bmatrix} w_x \\ w_y \end{bmatrix} = \begin{bmatrix} 0 & -0.2 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 2 \\ 10 \end{bmatrix} = \begin{bmatrix} -2 \\ 2 \end{bmatrix}" cite="mit" at="Part B, Problem 3(d) (our own solution)" />
+
+Dus $w_x = -2$ en $w_y = 2$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Vul het antwoord in de formule van onderdeel (a) in. Bij $\theta = \pi/2$ heeft de matrix $A$ als eerste rij $0, 1$ en als tweede rij $-5, 0$, dus $w_r = w_y = 2$ en $w_\theta = -5w_x = 10$, zoals gegeven. Het plaatje klopt ook. In het punt $(0, 5)$ is naar buiten bewegen langs $r$ hetzelfde als omhoog bewegen, dus $w_r = w_y$. Draaien tegen de klok in beweegt het punt naar links, in de richting van $-x$, met $5$ lengte-eenheden per radiaal, dus $w_\theta = -5\,w_x$. (Dit punt ligt op de $y$-as, waar de formule $\tan^{-1}(y/x)$ van onderdeel (b) geen betekenis heeft. De elementen van $B$ gelden daar toch, zoals de controle van onderdeel (b) uitlegt.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel A van Problem Set 4 van MIT (15 punten bij MIT, hier zonder score) is een lijst korte oefeningen. De meeste komen uit het opgavendeel van de "18.02 Supplementary Notes and Problems" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak, met uitwerkingen van de oefeningen en onderdelen die geen sterretje hebben. Ze zijn hier niet herschreven: open [de oefeningen (sectie 2, Partial differentiation)](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/partial_diff/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/part_diff_sol/).
+
+Een oefeningnummer zoals 2H-3 betekent sectie 2, groep H, oefening 3; de letters erachter zijn de onderdelen. MIT gaf deze op, college voor college:
+
+| Voor | Oefeningen in sectie 2 van de Notes |
+|---|---|
+| College 9 (op het opgavenblad van MIT: college 10): [maxima, minima en de kleinstekwadratenmethode](/courses/18-02/critical-points-and-least-squares) | 2F-1a, b, 2F-2; 2G-1a, b, 2G-4 |
+| College 10 (op het opgavenblad van MIT: college 11): [de tweede-afgeleidetest, randen en oneindig](/courses/18-02/second-derivative-test) | 2H-1a, c, 2H-3, 2H-4, 2H-6 |
+| College 11 (op het opgavenblad van MIT: college 12): [differentialen en de kettingregel](/courses/18-02/differentials-and-chain-rule) | 2C-1a, b, c, d, 2C-2, 2C-3, 2C-5a, b; 2E-1a, b, c, 2E-2b, c, 2E-5, 2E-8a, b |
+
+Onderdelen a en b van oefening 2G-1 hebben in de Notes een sterretje, dus de uitwerkingen van MIT behandelen alleen onderdeel c, dat op dezelfde manier gaat. Onderdeel b van oefening 2E-8 heeft ook een sterretje, dus de uitwerkingen van MIT behandelen alleen onderdeel a. Sommige oefeningen in de groepen 2C en 2E gebruiken de gradiënt (gradient) $\nabla w = \langle w_x, w_y\rangle$, de vector van de partiële afgeleiden, en dat is het onderwerp van de [volgende les](/courses/18-02/gradient). Het opgavenblad van MIT vraagt zijn studenten die definitie op te zoeken voordat ze eraan beginnen.
+
+De theorie achter Opgaven 1 en 2 staat in twee korte hoofdstukken van dezelfde Notes: [LS, Least Squares Interpolation](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/least_sq_intrpol/) en [SD, Second Derivative Test](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/2nd_derivative/).
+
+De lijst van MIT bevat ook één oefening uit het leerboek van het vak (Edwards en Penney, *Multivariable Calculus*, 6e editie), en delen van dat boek om te lezen. Het leerboek heeft geen open licentie en wordt op deze site niet gebruikt, dus die horen niet bij deze pagina. Het opgavenblad van MIT eindigt met een pagina aanwijzingen voor het starten van MATLAB op de eigen computers van MIT in 2007; die is ook weggelaten.
