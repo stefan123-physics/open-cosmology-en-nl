@@ -3054,3 +3054,9 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | energy shell | de energieschil | | microcanonical-ensemble |
 | root mean square (statistical) | de wortel uit het gemiddelde kwadraat (root mean square, rms) | "de effectieve waarde" (decision 23) only for alternating current | microcanonical-ensemble |
 | bath (reservoir) | het warmtebad (of reservoir) | | entropy-temperature-second-law |
+| vacancy / interstitial site | de vacature / de tussenroosterplaats | | entropy-thermodynamic-variable |
+| member (of an ensemble) | het lid | | entropy-thermodynamic-variable |
+| Gibbs free energy | de vrije enthalpie van Gibbs (Gibbs free energy) | TERMEN main list (marked ?); keeps G apart from F on pages with both; owner may settle | maxwell-relations |
+| magic square / cross derivative | het magische vierkant / de kruisafgeleide | | maxwell-relations |
+| isentropic | isentroop | | maxwell-relations |
+| script E (on a slide) | de schrijfletter E | not "sierletter" | microcanonical-ensemble |

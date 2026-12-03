@@ -1,0 +1,140 @@
+---
+translatedFrom: "b3a07762ea60"
+status: reviewed
+title: De entropie als thermodynamische variabele
+summary: "Met de entropie (entropy) gedefinieerd als k ln Ω combineren de eerste en de tweede hoofdwet (first and second laws) tot dE ≤ T dS + δW, en als je dat oplost naar dS, blijkt elke afgeleide van S(E, V, …) een thermodynamische variabele (thermodynamic variable) te zijn: ∂S/∂E = 1/T, ∂S/∂V = P/T. Uit S alleen volgen de energie en de toestandsvergelijking (equation of state), PV = NkT voor het ideale gas (ideal gas). Een tweeniveausysteem (two-level system), uitgewerkt door te tellen, geeft de bezetting (occupation) N/(e^(ε/kT) + 1), die op die van Fermi lijkt, een piek in de warmtecapaciteit (heat capacity) en negatieve temperaturen (negative temperatures)."
+quiz:
+  - question: "Wat geeft $(\\partial S/\\partial V)_E$ voor een systeem waarvan de enige arbeid $-P\\,dV$ is?"
+    choices: ["$P/T$", "$1/T$", "$-P/T$", "$T/P$"]
+    explanation: "Uit $dS = dE/T + (P/T)\\,dV$ volgt dat de coëfficiënt van $dV$ bij vaste $E$ gelijk is aan $P/T$."
+  - question: "Wat is voor een tweeniveausysteem van $N$ leden met niveauafstand $\\epsilon$ de bezetting $N_1$ van het bovenste niveau bij temperatuur $T$?"
+    choices: ["$N/(e^{\\epsilon/kT} + 1)$", "Precies $Ne^{-\\epsilon/kT}$", "$N/2$ bij elke temperatuur", "$N/(e^{\\epsilon/kT} - 1)$"]
+    explanation: "$1/T = \\partial S/\\partial E$ geeft $N_0/N_1 = e^{\\epsilon/kT}$ met $N_0 = N - N_1$, dus $N_1 = N/(e^{\\epsilon/kT} + 1)$; dit nadert $Ne^{-\\epsilon/kT}$ alleen bij lage $T$."
+  - question: "Wanneer heeft het tweeniveausysteem een negatieve temperatuur?"
+    choices: ["Als meer dan de helft van de leden in het bovenste niveau zit, $E > \\epsilon N/2$", "Nooit", "Als $E = 0$", "Als $T$ op een thermometer onder het absolute nulpunt ligt"]
+    explanation: "$S(E)$ daalt voorbij $E = \\epsilon N/2$, dus $\\partial S/\\partial E = 1/T$ is daar negatief."
+  - question: "Hoe hangt in het model met interstitiële atomen, met $n \\ll N, M$, het aantal verplaatste atomen af van de temperatuur?"
+    choices: ["$n \\approx \\sqrt{NM}\\,e^{-\\epsilon/2kT}$", "$n \\approx Ne^{-\\epsilon/kT}$", "$n \\propto T$", "$n$ is onafhankelijk van $T$"]
+    explanation: "Elk verplaatst atoom laat een vacature (vacancy) achter en bezet een tussenroosterplaats, dus $\\Omega$ heeft twee binomiale factoren; $\\partial S/\\partial E = 1/T$ geeft dan $n^2 \\approx NMe^{-\\epsilon/kT}$."
+flashcards:
+  - front: "Gecombineerde eerste en tweede hoofdwet"
+    back: "$dE \\le T\\,dS + \\delta W = T\\,dS - P\\,dV + \\dots$, met gelijkheid voor quasistatische veranderingen."
+  - front: "Afgeleiden van S(E, V, …)"
+    back: "$(\\partial S/\\partial E) = 1/T$, $(\\partial S/\\partial V) = P/T$, en in het algemeen $\\partial S/\\partial x_j = -X_j/T$ voor de kracht $X_j$ die geconjugeerd is aan $x_j$."
+  - front: "Tweeniveausysteem"
+    back: "$\\Omega = N!/(L!\\,J!)$ met $L = N_1$ aangeslagen en $J = N_0$ niet; $N_1 = N/(e^{\\epsilon/kT} + 1)$; $C$ heeft een piek bij ongeveer $kT \\approx 0.42\\epsilon$; $E > \\epsilon N/2$ betekent $T < 0$."
+leadsTo:
+  - "De relaties van Maxwell en de thermodynamische potentialen, gebouwd op dE = T dS − P dV."
+  - "Het kanonieke ensemble, afgeleid uit het microkanonieke, neemt bij het oplossen van problemen zijn plaats in."
+---
+
+Het microkanonieke ensemble (microcanonical ensemble) gaf de entropie, de temperatuur (temperature) en de tweede hoofdwet. Dit college laat zien hoe de entropie, geschreven als functie van de beperkingen (constraints), **alle** thermodynamica van een systeem bevat, en werkt een systeem uit dat klein genoeg is om met de hand te tellen: het tweeniveausysteem (dia's 1–19, genummerd zoals afgedrukt, met 8a en 8b; aantekeningen, pagina's 7–9). Het materiaal van MIT voor dit college bestaat uit de dia's van Greytak, paragraaf 7 van zijn "Notes on the Microcanonical Ensemble" en zijn notitie over interstitiële atomen (interstitial atoms); deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.
+
+## De gecombineerde eerste en tweede hoofdwet
+
+Arbeid (work) op een systeem neemt veel vormen aan (dia 1): $-P\,dV$ voor een gas, oppervlaktespanning (surface tension) maal $dA$ voor een oppervlaktefilm (surface film), $H\,dM$ voor een magneet (magnet), $F\,dL$ voor een draad (wire), enzovoort. In het algemeen is elke vorm een **gegeneraliseerde kracht** (generalized force) $X_i$ maal een verandering van een externe parameter (external parameter) $x_i$:
+
+<Formula label="Arbeid in het algemeen" tex="\delta W = \sum_i X_i\,dx_i" cite="reading1" at="p. 7" />
+
+In het microkanonieke ensemble is de inwendige energie (internal energy) $U$ de vaste energie $E$, dus de eerste hoofdwet luidt $dE = \delta Q + \delta W$. De beperkingen waarmee $\Omega$ wordt geteld, de energie en de extensieve variabelen (extensive variables) $V$, $M$, …, vormen een volledig stel onafhankelijke thermodynamische variabelen, dus $S = k\ln\Omega = S(E, \{x_i\})$, wat je kunt omkeren tot $E(S, \{x_i\})$ (dia 2). Zonder arbeid geeft de eerste hoofdwet $dE = \delta Q$ en de tweede hoofdwet $\delta Q \le T\,dS$. Als je de arbeid weer toevoegt (dia 3):
+
+<Formula label="Gecombineerde eerste en tweede hoofdwet" tex="dE \le T\,dS + \delta W = T\,dS - P\,dV + \dots" cite="mit" at="slide 3" />
+
+met gelijkheid voor veranderingen in evenwicht (equilibrium), dat wil zeggen quasistatische (quasi-static), reversibele (reversible) veranderingen. Oplossen naar $dS$ geeft (dia 4):
+
+<Formula label="De differentiaal van de entropie" tex="dS = \frac1T\,dE + \frac PT\,dV - \frac HT\,dM - \dots, \qquad \left(\frac{\partial S}{\partial x_j}\right)_{E} = -\frac{X_j}{T}" cite="mit" at="slide 4" />
+
+waarbij bij de afgeleide naar $x_j$ de energie $E$ en alle andere $x_i$ constant blijven.
+
+Hieruit volgen twee resultaten (aantekeningen, pagina's 8–9). Een geïsoleerd systeem (isolated system), met $dE = 0$ en elke $dx_i = 0$, kan alleen veranderen op manieren die zijn entropie verhogen of gelijk laten, een herformulering van de tweede hoofdwet. En de brug van de statistische mechanica (statistical mechanics) naar de thermodynamica (thermodynamics) is de entropie: als je $S(E, \{x_i\})$ kent, of, wat op hetzelfde neerkomt, $\Omega$, geeft elke afgeleide een gegeneraliseerde kracht, dat wil zeggen een **toestandsvergelijking**.
+
+## S gebruiken
+
+Meetkundig is $S(E, V)$ een oppervlak waarvan de hellingen (slopes) langs $E$ en $V$ gelijk zijn aan $1/T$ en $P/T$ (dia 5). In de praktijk (dia 6):
+
+- $\partial S/\partial E = 1/T$ geeft $T(E, V, N)$, en na omkeren de **energie** $E(T, V, N)$;
+- $\partial S/\partial V = P/T$ geeft $P(E, T, V, N)$, en samen met de energie de **toestandsvergelijking** $P(T, V, N)$.
+
+**Het ideale gas** (dia 7). Met $S = kN\ln[V(4\pi emE/3N)^{3/2}]$ uit het vorige college,
+
+<Formula label="Ideale gaswet uit de entropie" tex="\left(\frac{\partial S}{\partial V}\right)_{E,N} = \frac{kN}{V} = \frac PT \quad\Longrightarrow\quad PV = NkT" cite="mit" at="slide 7" />
+
+## Tellen
+
+Dia 8a geeft twee feiten uit de combinatoriek (combinatorics). $K$ onderscheidbare (distinguishable) objecten kun je op $K!$ manieren ordenen. $L$ ervan kiezen kan op $K!/J!$ manieren als de volgorde ertoe doet en op $K!/(L!\,J!)$ manieren als die er niet toe doet, met $J = K - L$ het aantal dat overblijft. (Dia 8b illustreert dit met vijf stoelen aan een tafel: $5! = 120$ manieren om vijf mensen te laten zitten, $5!/2! = 60$ manieren om drie mensen te laten zitten, en $5!/(3!\,2!) = 10$ manieren om de stoelen voor drie couverts te kiezen.)
+
+## Het tweeniveausysteem
+
+$N$ onafhankelijke leden (members), elk in zijn grondtoestand (ground state), met energie $0$, of in een aangeslagen toestand (excited state), met energie $\epsilon$; $N_0$ in het onderste en $N_1$ in het bovenste niveau, met $N = N_0 + N_1$ en $E = \epsilon N_1$ (dia 9). Voorbeelden zijn moleculen die aan een oppervlak geadsorbeerd zijn, ionen in een kristal die in een van twee putten (wells) kunnen zitten, en systemen waarin alleen de twee laagste toestanden ertoe doen. De niveaus liggen vast (dia 10), dus **arbeid is niet mogelijk**: er stroomt alleen warmte (heat).
+
+De energie legt $N_1$ vast, en de toestanden met die energie zijn de manieren om te kiezen welke leden aangeslagen zijn: de ongeordende telling van dia 8a met $K = N$, $L = N_1$ en $J = N_0$ (dia 11). De dia schrijft de faculteiten (factorials) van $N_1$ en $N - N_1$ direct; deze pagina schrijft ze met $L$ en $J$, zodat de voorleesfunctie ze kan uitspreken:
+
+<Formula label="Aantal toestanden" tex="\Omega(E) = \frac{N!}{L!\,J!}, \quad L = N_1, \quad J = N_0; \qquad S(E) = k\ln\Omega(E)" cite="mit" at="slide 11" />
+
+$\Omega$ is 1 als $N_1 = 0$ of $N$, en het grootst bij $N_1 = N/2$. Dus stijgt $S(E)$ vanaf nul, bereikt een piek bij $E = \epsilon N/2$ en daalt weer naar nul bij $E = \epsilon N$. Waar ze stijgt, is $1/T = \partial S/\partial E > 0$; bij de piek is $T = \pm\infty$; voorbij de piek is $T < 0$.
+
+Met de benadering van Stirling (Stirling's approximation) en $\partial N_1/\partial E = 1/\epsilon$ (dia 12),
+
+<Formula label="Temperatuur van het tweeniveausysteem" tex="\frac1T = \frac{\partial S}{\partial E} = \frac{k}{\epsilon}\ln\frac{N_0}{N_1} = \frac k\epsilon\ln\left(\frac N{N_1} - 1\right)" cite="mit" at="slide 12" />
+
+en na omkeren (dia 13),
+
+<Formula label="Bezetting en energie" tex="N_1 = \frac{N}{e^{\epsilon/kT} + 1}, \qquad E = \epsilon N_1 = \frac{\epsilon N}{e^{\epsilon/kT} + 1}" cite="mit" at="slide 13" />
+
+Bij lage temperatuur is $N_1/N \approx e^{-\epsilon/kT}$; bij hoge temperatuur nadert het $\frac12$ van onderen. Positieve temperaturen brengen nooit meer dan de helft van de leden in het bovenste niveau. De warmtecapaciteit (dia 14):
+
+<Formula label="Warmtecapaciteit van het tweeniveausysteem" tex="C \equiv \frac{\partial E}{\partial T} = Nk\left(\frac{\epsilon}{kT}\right)^2\frac{e^{\epsilon/kT}}{\left(e^{\epsilon/kT} + 1\right)^2}" cite="mit" at="slide 14" />
+
+die zich gedraagt als $Nk(\epsilon/kT)^2e^{-\epsilon/kT}$ bij lage $T$ en als $\frac{Nk}4(\epsilon/kT)^2$ bij hoge $T$: nul aan beide uiteinden met een piek ertussen, omdat extra warmte nergens heen kan zodra de niveaus ongeveer even vol zijn.
+
+<Plot variable="t" domain={[0.05, 4]} range={[0, 0.55]} xLabel="kT/ε" yLabel="per lid"
+  samples={300}
+  curves={[
+    { expr: "1/(exp(1/t) + 1)", label: "N₁/N" },
+    { expr: "(1/t)^2 * exp(1/t) / (exp(1/t) + 1)^2", label: "C/Nk", dash: true }
+  ]}
+  caption="Berekend uit de formules hierboven: het deel in het bovenste niveau stijgt naar een half, en de warmtecapaciteit per lid heeft een piek van ongeveer 0,44 bij kT ≈ 0,42ε en neemt daarna af." />
+
+**Eén lid** (dia's 15–17). De kans (probability) dat één gekozen lid in toestand $n$ is ($n = 0$ of $1$), is het aandeel van de toestanden van het systeem waarin dat lid in toestand $n$ is: haal het weg, zodat $N \to N - 1$ en $N_1 \to N_1 - n$, tel, en deel door $\Omega$. Het resultaat is
+
+<Formula label="Kansen voor één lid" tex="p(0) = 1 - \frac{N_1}{N}, \qquad p(1) = \frac{N_1}{N} = \frac{1}{e^{\epsilon/kT} + 1}" cite="mit" at="slide 16" />
+
+dus $p(0) + p(1) = 1$ en $E = N[0 \cdot p(0) + \epsilon\,p(1)]$, en dat is de energie die eerder is gevonden. Uit $E$ had je ook kunnen terugrekenen naar $p(1)$ (dia 17).
+
+## Interstitiële atomen
+
+De aantekeningen van Greytak voegen een tweede voorbeeld toe (leestekst 2, pagina's 1–3). Een kristal heeft $N$ atomen op $N$ roosterplaatsen (lattice sites) en $M$ identieke tussenroosterplaatsen (interstitial sites) daartussen; een atoom naar een tussenroosterplaats verplaatsen kost de energie $\epsilon$, dus $E = n\epsilon$ bij $n$ verplaatste atomen. $\Omega$ is het aantal manieren om de $n$ vrijgekomen roosterplaatsen te kiezen maal het aantal manieren om de $n$ bezette tussenroosterplaatsen te kiezen. Als je $\partial S/\partial E$ via $n$ neemt, zoals bij het tweeniveausysteem, en $n \ll N, M$ gebruikt:
+
+<Formula label="Aantal interstitiële atomen" tex="\frac{n^2}{(N - n)(M - n)} = e^{-\epsilon/kT} \quad\Longrightarrow\quad n \approx \sqrt{NM}\,e^{-\epsilon/2kT}" cite="reading2" at="p. 3" />
+
+Het aantal daalt exponentieel met $\epsilon$, stijgt met $T$ en groeit met $M$ bij vaste $\epsilon$ en $T$: meer tussenroosterplaatsen betekenen meer manieren om de atomen te rangschikken, een effect van de **entropie** dat atomen van hun plaats trekt.
+
+## Het microkanonieke schema
+
+Modelleer het systeem, tel $\Omega(E, N, V, \dots)$, en neem dan $S = k\ln\Omega$ en de afgeleiden daarvan voor de thermodynamica, en verhoudingen van volumes in de faseruimte (phase space) voor de microscopische kansen (dia 18). Dit ensemble is het fundament, maar het wordt niet meer gebruikt om problemen op te lossen: de cursus gaat nu eerst verder met de tweede hoofdwet en leidt daarna het **kanonieke ensemble** (canonical ensemble) af, het echte werkpaard (workhorse) van de statistische mechanica (dia 19).
+
+<WorkedExample title="Een tweeniveausysteem en een kristal">
+<Problem>
+Een tweeniveausysteem heeft $\epsilon/k = 100$ K. (a) Welk deel van de leden is aangeslagen bij 100 K en bij 50 K? (b) Wat is $C/Nk$ bij 100 K? (c) Het systeem wordt zo geprepareerd dat drie kwart van zijn leden aangeslagen is. Wat is zijn temperatuur? (d) Los daarvan: welk deel van de atomen zit in een kristal met $M = N$ en $\epsilon = 1$ eV op tussenroosterplaatsen bij 1000 K ($k = 8.617 \times 10^{-5}$ eV/K)?
+</Problem>
+<Step title="(a) Bezettingen">
+Bij 100 K is $\epsilon/kT = 1$ en $N_1/N = 1/(e + 1) \approx 0.269$. Bij 50 K is $\epsilon/kT = 2$ en $N_1/N = 1/(e^2 + 1) \approx 0.119$.
+</Step>
+<Step title="(b) Warmtecapaciteit">
+$C/Nk = 1^2 \times e/(e + 1)^2 \approx 2.718/13.83 \approx 0.197$.
+</Step>
+<Step title="(c) Negatieve temperatuur">
+$N/N_1 - 1 = \frac43 - 1 = \frac13$, dus $\epsilon/kT = \ln\frac13 \approx -1.099$ en $T \approx 100/(-1.099) \approx -91.0$ K. Zo'n systeem is heter dan elke positieve temperatuur: in contact met een systeem met een positieve temperatuur staat het energie af.
+</Step>
+<Step title="(d) Interstitiële atomen">
+$kT = 0.08617$ eV, dus $\epsilon/2kT \approx 5.80$ en $n/N \approx e^{-5.80} \approx 3.0 \times 10^{-3}$, klein genoeg voor de benadering $n \ll N$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Gecombineerde hoofdwetten: $dE \le T\,dS + \delta W$; als je oplost naar $dS$, is elke afgeleide van $S(E, \{x_i\})$ een thermodynamische variabele: $\partial S/\partial E = 1/T$, $\partial S/\partial V = P/T$, $\partial S/\partial x_j = -X_j/T$.
+- Uit $S$ alleen volgen de energie $E(T, V, N)$ en de toestandsvergelijking; voor het ideale gas $PV = NkT$.
+- Tweeniveausysteem: $\Omega = N!/(L!\,J!)$ met $L = N_1$ en $J = N_0$, $N_1 = N/(e^{\epsilon/kT} + 1)$, een piek in de warmtecapaciteit, en $T < 0$ als meer dan de helft aangeslagen is.
+- Interstitiële atomen: $n \approx \sqrt{NM}\,e^{-\epsilon/2kT}$, met een effect van de entropie door het aantal plaatsen.
+- Het microkanonieke ensemble is het fundament; vanaf hier doet het kanonieke ensemble het werk.
