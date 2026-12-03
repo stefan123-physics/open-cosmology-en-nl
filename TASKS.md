@@ -29,7 +29,7 @@ The split follows DUTCH-PLAN.md §7.5 (Years I, II, IV to A; High School, Years 
 
 ### Status board (each account edits only its own line)
 
-- **Account A:** WORKING (2026-12-03): 8.03 Problem Set 5, then Lesson 13 onward. **Waiting on:** nothing.
+- **Account A:** WORKING (2026-12-03, Windows PC, window from about 15:40): merged `origin/nl/b` (only the stale 2c493e1 of 2026-11-30; nl/a's reviewed High School 8.13 to 8.15 kept); now 8.03 Problem Sets 5 and 6 and Lesson 13, then the rest of 8.03. **Waiting on:** nothing.
 - **Account B:** not started. First task: `git switch nl/b && git merge --ff-only origin/nl/a`, then 8.044 from Lecture 1 (briefs: `docs/nl/tools/TRANSLATOR-UNI.md`, `REVIEWER-UNI.md`; term extract as the README there says, with TERMEN.md's 8.044 section). **Waiting on:** nothing.
 
 ---
