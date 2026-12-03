@@ -3085,3 +3085,8 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | per unit volume | per volume-eenheid | | free-fermi-gas |
 | Chandrasekhar limit / mass | de limiet van Chandrasekhar / de Chandrasekharmassa | | white-dwarfs |
 | companion (binary star) | de begeleider | | white-dwarfs |
+| critical density (Bose–Einstein condensation) | de kritische dichtheid | not "kritieke dichtheid", which is the cosmological term | bose-einstein-condensation |
+| superfluid (adjective) | superfluïde | not "supervloeibaar" | bose-einstein-condensation |
+| condensate / condensate fraction | het condensaat / de condensaatfractie | | bose-einstein-condensation |
+| Pomeranchuk effect | het Pomeranchukeffect | | zero-point-energy-fluctuations |
+| combined bracket | "(Grüneisen rule; dia 4c)" | allowed in bold run-ins to avoid stacking; in prose ", zie dia N" | zero-point-energy-fluctuations |
