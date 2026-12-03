@@ -1,0 +1,113 @@
+---
+translatedFrom: "82f9197d5d5b"
+status: reviewed
+title: "Inleiding tot reeksen van Fourier"
+summary: "Een redelijke functie met periode 2π kun je schrijven als een reeks van Fourier c₀ + Σ(aₙ cos nt + bₙ sin nt). Omdat de responsen op cos nt en sin nt bekend zijn, geeft superpositie dan de respons op elke periodieke invoer. De coëfficiënten volgen uit de orthogonaliteitsrelaties: voor elk tweetal verschillende functies uit sin nt en cos mt is ∫ van −π tot π van hun product gelijk aan 0, terwijl ∫ sin²nt = ∫ cos²nt = π voor n ≥ 1. Die relaties volgen uit de differentiaalvergelijking u″ + n²u = 0 door partiële integratie. Vermenigvuldig je de reeks met cos nt en integreer je, dan krijg je aₙ = (1/π)∫f cos nt dt, en op dezelfde manier bₙ; de constante term is (1/2π)∫f dt, of a₀/2. De blokgolf, eerst −1 en dan +1, heeft de reeks (4/π)(sin t + sin 3t/3 + sin 5t/5 + …)."
+quiz:
+  - question: "Wat is $\\int_{-\\pi}^{\\pi}\\sin 3t\\cos 4t\\,dt$?"
+    choices: ["$0$", "$\\pi$", "$2\\pi$", "$\\frac{1}{7}$"]
+    explanation: "Verschillende functies uit de familie $\\sin nt$, $\\cos mt$ zijn orthogonaal op $[-\\pi, \\pi]$."
+  - question: "Welke formule geeft de Fouriercoëfficiënt $a_n$ ($n \\ge 1$)?"
+    choices: ["$\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}f(t)\\cos nt\\,dt$", "$\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}f(t)\\cos nt\\,dt$", "$\\int_{-\\pi}^{\\pi}f(t)\\cos nt\\,dt$", "$\\frac{1}{\\pi}\\int_{0}^{\\pi}f(t)\\,dt$"]
+    explanation: "Vermenigvuldig de reeks met $\\cos nt$ en integreer: elke term valt weg behalve $a_n\\int\\cos^2 nt\\,dt = \\pi a_n$."
+  - question: "Welke sinuscoëfficiënten heeft de blokgolf ($-1$ op $(-\\pi, 0)$, $+1$ op $(0, \\pi)$)?"
+    choices: ["$\\frac{4}{n\\pi}$ voor oneven $n$, 0 voor even $n$", "$\\frac{4}{n}$ voor alle $n$", "$\\frac{2}{n\\pi}$ voor alle $n$", "$\\frac{1}{n}$ voor oneven $n$"]
+    explanation: "$b_n = \\frac{2}{n\\pi}(1 - \\cos n\\pi)$, en dat is $\\frac{4}{n\\pi}$ voor oneven $n$ en 0 voor even $n$."
+flashcards:
+  - front: "Orthogonaliteitsrelaties op $[-\\pi, \\pi]$"
+    back: "Voor verschillende functies uit $\\sin nt$, $\\cos mt$ geldt $\\int_{-\\pi}^{\\pi}uv\\,dt = 0$; $\\int\\sin^2nt\\,dt = \\int\\cos^2nt\\,dt = \\pi$ voor $n \\ge 1$."
+  - front: "Fouriercoëfficiënten"
+    back: "$a_n = \\frac1\\pi\\int_{-\\pi}^{\\pi}f\\cos nt\\,dt$, $b_n = \\frac1\\pi\\int_{-\\pi}^{\\pi}f\\sin nt\\,dt$; constante term $\\frac{a_0}{2} = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}f\\,dt$."
+  - front: "Blokgolf"
+    back: "$\\frac4\\pi\\left(\\sin t + \\frac{\\sin 3t}{3} + \\frac{\\sin 5t}{5} + \\dots\\right)$."
+leadsTo:
+  - "Reeksen van Fourier voor andere perioden, en kortere wegen voor even en oneven functies."
+---
+
+Tot nu toe waren de invoeren heel bijzonder: exponentiële functies, sinussen en cosinussen (transcript, pagina 1). Reeksen van Fourier (Fourier series) laten zien dat ze niet zo bijzonder zijn als ze lijken. Dit college en de volgende twee gaan erover (pagina 1).
+
+## Waarom reeksen van Fourier
+
+Elke redelijke functie $f(t)$ met periode (period) $2\pi$, ook een met een paar sprongen, kun je schrijven als een oneindige som van sinussen en cosinussen (transcript, pagina's 1–2):
+
+<Formula label="Reeks van Fourier" tex="f(t) = c_0 + \sum_{n=1}^{\infty}\left(a_n\cos nt + b_n\sin nt\right)" cite="reading1" at="pp. 1–2" />
+
+($2\pi$ hoeft alleen *een* periode te zijn: $\sin 2t$ heeft die ook.) Waarom helpt dit bij $y'' + Ay' + By = f(t)$? Voor elke invoer $\cos nt$ of $\sin nt$ weten we hoe we de respons vinden, door te complexificeren (complexifying; pagina 2). Omdat de vergelijking lineair is, hoort bij de invoer $a_n\cos nt$ de respons $a_n$ maal die respons, en door op te tellen is de respons op $f$ dezelfde combinatie van de responsen op de cosinussen en sinussen; de constante term (constant term) telt als $\cos 0t$ (pagina's 2–3). Dat is het superpositiebeginsel (superposition principle). Het programma: zoek de reeks van Fourier van de invoer en tel dan de bekende responsen op (pagina 3). De belangrijkste opbrengst wordt een nieuwe kijk op resonantie: sommige termen van de reeks van de invoer kunnen eruit worden gepikt en onverwacht grote responsen geven (pagina 4).
+
+## Orthogonaliteit
+
+Twee functies $u(t)$ en $v(t)$, elk met periode $2\pi$, zijn **orthogonaal** (orthogonal) op $[-\pi, \pi]$ als (transcript, pagina's 4–5)
+
+<Formula label="Orthogonaliteit" tex="\int_{-\pi}^{\pi}u(t)\,v(t)\,dt = 0" cite="reading1" at="p. 5" />
+
+Het woord hangt echt samen met orthogonale vectoren uit 18.02 (pagina 5). De stelling die reeksen van Fourier laat werken (pagina 5): **elk tweetal verschillende functies uit de verzameling $\sin nt$ ($n \ge 1$) en $\cos mt$ ($m \ge 0$) is orthogonaal op $[-\pi, \pi]$.** Dus $\int_{-\pi}^{\pi}\sin 3t\cos 4t\,dt = 0$, en $\int_{-\pi}^{\pi}\sin 3t\sin 60t\,dt$ ook. Een functie met zichzelf kan geen 0 geven, want een kwadraat is positief; in plaats daarvan geldt voor $n \ge 1$ (pagina 6)
+
+<Formula label="Normering" tex="\int_{-\pi}^{\pi}\sin^2 nt\,dt = \int_{-\pi}^{\pi}\cos^2 nt\,dt = \pi" cite="reading1" at="p. 6" />
+
+De relaties zijn te bewijzen met goniometrische identiteiten of met complexe exponentiële functies, maar het college gebruikt een derde methode, via de differentiaalvergelijking, omdat die zich laat veralgemenen naar de vele andere families van orthogonale functies (pagina's 6–7).
+
+**Bewijs via de differentiaalvergelijking** (pagina's 7–11). Zowel $\sin nt$ als $\cos nt$ voldoet aan (pagina 7)
+
+<Formula label="De gedeelde vergelijking" tex="u'' + n^2u = 0" cite="reading1" at="p. 7" />
+
+Laat $u_n$ en $v_m$ twee willekeurige van de functies zijn, met $m \ne n$, dus $u_n'' = -n^2u_n$ en $v_m'' = -m^2v_m$ (pagina's 7–8). Integreer de niet-symmetrische uitdrukking $\int u_n''v_m$ partieel (integration by parts), met "de belangrijkste theoretische methode" uit 18.01 (pagina 8):
+
+<Formula label="Partiële integratie" tex="\int_{-\pi}^{\pi}u_n''\,v_m\,dt = \Big[u_n'\,v_m\Big]_{-\pi}^{\pi} - \int_{-\pi}^{\pi}u_n'\,v_m'\,dt" cite="reading1" at="p. 8" />
+
+De term tussen de haken is altijd 0: een sinus is nul in $\pm\pi$, en een product van cosinussen is even en heeft dus aan beide uiteinden dezelfde waarde (pagina's 8–9). Wat overblijft, $-\int u_n'v_m'$, is **symmetrisch** (symmetric) in $u$ en $v$. Maar met de vergelijking is $\int u_n''v_m = -n^2\int u_nv_m$, en die vorm bevoordeelt $u$ (pagina 9). Doe je hetzelfde met de rollen omgewisseld, dan vind je $-m^2\int u_nv_m$ voor dezelfde grootheid, en omdat $m \ne n$ (pagina 10)
+
+<Formula label="Conclusie" tex="-n^2\int_{-\pi}^{\pi}u_nv_m\,dt = -m^2\int_{-\pi}^{\pi}u_nv_m\,dt \quad\Longrightarrow\quad \int_{-\pi}^{\pi}u_nv_m\,dt = 0" cite="reading1" at="p. 10" />
+
+Iets wat tegelijk symmetrisch en niet symmetrisch is, moet nul zijn (pagina 10). Eén geval blijft over: $\cos nt\sin nt$, met dezelfde $n$. Dat is $\frac{1}{2}\sin 2nt$, en de integraal daarvan over een hele periode is 0 (pagina 11).
+
+## De coëfficiënten vinden
+
+Om $a_n$ te vinden, vermenigvuldig je de hele reeks met $\cos nt$ en integreer je van $-\pi$ tot $\pi$ (transcript, pagina's 11–12). Door de orthogonaliteit (orthogonality) valt elke term weg behalve $a_n\int\cos^2nt\,dt = \pi a_n$ (pagina 12). Voor $b_n$ werkt hetzelfde (pagina's 12–13):
+
+<Formula label="Fouriercoëfficiënten" tex="a_n = \frac{1}{\pi}\int_{-\pi}^{\pi}f(t)\cos nt\,dt, \qquad b_n = \frac{1}{\pi}\int_{-\pi}^{\pi}f(t)\sin nt\,dt, \qquad n \ge 1" cite="reading1" at="pp. 12–13" />
+
+**De constante term** is een uitzondering, en een bron van grove fouten (pagina 13). Vermenigvuldig met 1 (dat wil zeggen $\cos 0t$) en integreer: $\int_{-\pi}^{\pi}f\,dt = 2\pi c_0$, omdat de integralen van $\cos nt$ en $\sin nt$ over een volle periode 0 zijn (pagina 13). Dus $c_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi}f\,dt$: vul je $n = 0$ in de formule voor $a_n$ in, dan krijg je het dubbele. Vandaar de gebruikelijke afspraak (pagina 14):
+
+<Formula label="Constante term" tex="c_0 = \frac{a_0}{2} = \frac{1}{2\pi}\int_{-\pi}^{\pi}f(t)\,dt" cite="reading1" at="pp. 13–14" />
+
+Leer óf één formule voor alle $a_n$ en schrijf de constante als $\frac{a_0}{2}$, óf leer een aparte formule voor $c_0$ (pagina 14).
+
+## De blokgolf
+
+Neem $f = -1$ op $(-\pi, 0)$ en $f = +1$ op $(0, \pi)$, periodiek voortgezet: een oneven functie (odd function), even ver boven als onder de as (transcript, pagina's 14–15). Haar $a_n$ blijken 0 te zijn (pagina 15). Splits voor $b_n$ de integraal waar $f$ springt (pagina 15):
+
+<Formula label="Coëfficiënten van de blokgolf" tex="b_n = \frac{1}{\pi}\left(\int_{-\pi}^{0}(-\sin nt)\,dt + \int_{0}^{\pi}\sin nt\,dt\right) = \frac{2}{n\pi}\,(1 - \cos n\pi) = \frac{4}{n\pi} \text{ voor oneven } n, \quad 0 \text{ voor even } n" cite="reading1" at="p. 15" />
+
+want $\cos n\pi$ is $-1$ voor oneven $n$ en $+1$ voor even $n$. (Het college, dat dit in de laatste minuten schetst, laat de factor $\frac{1}{\pi}$ weg en zegt "vier gedeeld door n".) Dus
+
+<Formula label="Reeks van de blokgolf" tex="f(t) = \frac{4}{\pi}\left(\sin t + \frac{\sin 3t}{3} + \frac{\sin 5t}{5} + \cdots\right)" cite="reading1" at="p. 15" />
+
+<Plot variable="t" domain={[-3.1416, 3.1416]} range={[-1.5, 1.5]} xLabel="t" yLabel="f"
+  curves={[
+    { expr: "t < 0 ? -1 : 1", label: "blokgolf", dash: true },
+    { expr: "(4/pi)*(sin(t) + sin(3*t)/3 + sin(5*t)/5)", label: "3 termen" },
+    { expr: "(4/pi)*(sin(t) + sin(3*t)/3 + sin(5*t)/5 + sin(7*t)/7 + sin(9*t)/9 + sin(11*t)/11 + sin(13*t)/13 + sin(15*t)/15 + sin(17*t)/17 + sin(19*t)/19)", label: "10 termen" }
+  ]}
+  caption="Partiële sommen van de reeks van Fourier van de blokgolf (square wave), berekend uit (4/π) Σ sin(nt)/n over oneven n: met meer termen sluit de som dichter aan op de blokgolf, behalve dat ze naast elke sprong doorschiet." />
+
+<WorkedExample title="Nog twee reeksen">
+<Problem>
+Zoek de reeks van Fourier van (a) de halve golf $f = 0$ op $(-\pi, 0)$, $f = 1$ op $(0, \pi)$, en (b) $f(t) = |t|$, beide op $(-\pi, \pi)$ en voortgezet met periode $2\pi$. (c) Controleer (b) bij $t = 0$, met $1 + \frac{1}{9} + \frac{1}{25} + \cdots = \frac{\pi^2}{8}$.
+</Problem>
+<Step title="(a) Een halve golf">
+Ze is de helft van de blokgolf plus $\frac{1}{2}$, dus er zijn geen nieuwe integralen nodig: $f = \frac{1}{2} + \frac{2}{\pi}\left(\sin t + \frac{\sin 3t}{3} + \frac{\sin 5t}{5} + \cdots\right)$. Rechtstreeks: de constante term is $\frac{1}{2\pi}\int_0^{\pi}dt = \frac{1}{2}$, en $b_n = \frac{1}{\pi}\int_0^{\pi}\sin nt\,dt = \frac{1 - \cos n\pi}{n\pi}$.
+</Step>
+<Step title="(b) Een driehoeksgolf">
+$|t|\sin nt$ is oneven, dus elke $b_n = 0$. De constante term is $\frac{1}{2\pi}\int_{-\pi}^{\pi}|t|\,dt = \frac{\pi}{2}$, en $a_n = \frac{2}{\pi}\int_0^{\pi}t\cos nt\,dt = \frac{2}{\pi n^2}\left((-1)^n - 1\right)$, en dat is $-\frac{4}{\pi n^2}$ voor oneven $n$ en 0 voor even $n$. Dus $|t| = \frac{\pi}{2} - \frac{4}{\pi}\left(\cos t + \frac{\cos 3t}{9} + \frac{\cos 5t}{25} + \cdots\right)$.
+</Step>
+<Step title="(c) Een controle">
+Bij $t = 0$: $\frac{\pi}{2} - \frac{4}{\pi}\cdot\frac{\pi^2}{8} = \frac{\pi}{2} - \frac{\pi}{2} = 0 = |0|$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een periodieke invoer is een som van sinussen en cosinussen; door superpositie is de respons erop dezelfde som van bekende responsen.
+- Verschillende functies uit $\sin nt$, $\cos mt$ zijn orthogonaal op $[-\pi, \pi]$; de integralen van de kwadraten zijn $\pi$. Een bewijs gebruikt alleen $u'' + n^2u = 0$ en partiële integratie.
+- $a_n = \frac{1}{\pi}\int f\cos nt$, $b_n = \frac{1}{\pi}\int f\sin nt$, constante term $\frac{a_0}{2}$.
+- Blokgolf: $\frac{4}{\pi}\sum_{n \text{ odd}}\frac{\sin nt}{n}$.
