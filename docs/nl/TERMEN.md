@@ -2901,6 +2901,25 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | vector potential / flux element / shear flow / tidal effects | de vectorpotentiaal / het fluxelement / de afschuifstroming / de getijdeneffecten | | stokes-and-path-independence, div-curl-and-maxwell |
 | Gauss–Coulomb law | de wet van Gauss en Coulomb (Gauss–Coulomb law) | decision 2 | div-curl-and-maxwell |
 | volt metres | volt maal meter | never "voltmeter" (the instrument) | div-curl-and-maxwell |
+| (MIT's) in-class Problem Solving N | de klassikale opgavensessie Problem Solving N | one form in every 8.02 set | 8-02-problem-set-1 to 3 |
+| Conceptual Question(s) / Additional Problem(s) | de begripsvraag (begripsvragen) / de aanvullende opgave(n) | never "conceptuele vragen" | 8.02 problem sets |
+| line density / line of charge / endless line | de lijndichtheid / de geladen lijn / de oneindig lange lijn | | 8-02-problem-set-2 |
+| tube / solid cylinder / rod / wire | de buis / de massieve cilinder / de staaf / de draad | | 8-02-problem-set-2 |
+| Gaussian cylinder / cylindrical shell / mid-plane / cavity | de Gausscilinder / de cilinderschil / het middenvlak / de holte | | 8-02-problem-set-3 |
+| p-n junction / semiconductor / n-layer, p-layer | de pn-overgang / de halfgeleider / de n-laag, de p-laag | | 8-02-problem-set-3 |
+| equipotential surface (problem sets) | het equipotentiaalvlak | never "oppervlak met één potentiaal" | 8-02-problem-set-4 |
+| inner / outer conductor (coax cable) | de binnengeleider / de buitengeleider | "de mantel" is the plastic jacket | 8-02-problem-set-4 |
+| displacement vector D / bound charge / electrostatic stress | de diëlektrische verschuiving (ze/haar) / de gebonden lading / de elektrostatische trekspanning | | 8-02-problem-set-4 |
+| Gaussian box / equivalent capacitor / standard atmosphere / breakdown | het Gaussdoosje / de vervangingscondensator / de standaardatmosfeer / de doorslag (doorslaan) | | 8-02-problem-set-4 |
+| ratio "2 to 1" | 2 : 1 | | 8-02-problem-set-4 |
+| ignition switch / starter motor / car battery / die (wire drawing) | het contactslot / de startmotor / de accu (car only) / het trekijzer | | 8-02-problem-set-5 |
+| conduction electrons / leakage current / branch current / boundary | de geleidingselektronen / de lekstroom / de takstroom / het grensvlak | | 8-02-problem-set-5 |
+| series / parallel connection / charge conservation / first-order equation | de serieschakeling / de parallelschakeling / het ladingsbehoud / de vergelijking van de eerste orde | | 8-02-problem-set-5 |
+| "Choose in the box" | Maak je keuze in het vak | | 8-02-problem-set-5 |
+| hinge / pivots / flap / line of symmetry | het scharnier / de draaipunten / de klep / de symmetrieas | | 8-02-problem-set-6 |
+| semicircle / half disc / current element / length vector | de halve cirkel / de halve schijf / het stroomelement / de lengtevector | | 8-02-problem-set-6 |
+| Joule heating (a rate) | het vermogen dat door joule-opwarming in warmte wordt omgezet; de warmteontwikkeling | never "de ontwikkelde joulewarmte" for a rate | 8-02-problem-set-6 |
+| de stroom (pronoun) | hij/hem | | 8-02-problem-set-6 |
 
 ## Account B additions
 

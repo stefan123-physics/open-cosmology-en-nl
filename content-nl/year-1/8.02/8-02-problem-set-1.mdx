@@ -1,0 +1,963 @@
+---
+translatedFrom: "37338c7266a0"
+status: reviewed
+title: "Opgavenset 1: lijn- en oppervlakte-integralen, velden, ladingsverdelingen en dipolen"
+summary: "Tien opgaven voor de eerste week van 8.02. Lijnintegralen van een scalaire functie en van een vectorveld langs verschillende wegen, de lading op een plaat met een niet-gelijkmatige dichtheid, de elektrische flux door een plat oppervlak en door de helft van de mantel van een cilinder, veldlijnen, het veld van twee tegengestelde ladingen, een halfcirkelvormige draad met een niet-gelijkmatige lading, een dipool in een homogeen veld, en drie korte vragen over velden."
+---
+
+Deze set oefent de eerste drie lessen van 8.02: [velden, gravitatie- en elektrisch](/courses/8-02/fields-gravitational-and-electric), [veldlijnen, opladen en elektrische dipolen](/courses/8-02/electric-dipoles) en [elektrische velden van continue ladingsverdelingen](/courses/8-02/continuous-charge-distributions). Het schriftelijke huiswerk van MIT voor 8.02T staat niet op OpenCourseWare. Deze set is in plaats daarvan gebouwd uit de klassikale opgavensessie Problem Solving 1 van MIT (lijnintegralen en oppervlakte-integralen, de wiskunde waarop de rest van het vak draait), en uit het eind van hoofdstuk 1 en 2 van de collegeaantekeningen van 8.02, alles in onze eigen woorden herschreven.
+
+Waar elke opgave vandaan komt: Opgaven 1 tot en met 4 zijn de Opgaven 1 tot en met 4 van Problem Solving 1, in de volgorde van MIT en met de stappen van MIT. Opgave 5 voegt de aanvullende opgaven (Additional Problems) 1.11.1(a) en 1.11.8 van hoofdstuk 1 samen. Opgave 6 is aanvullende opgave 1.11.3. Opgave 7 is aanvullende opgave 2.15.4, Opgave 8 is aanvullende opgave 2.15.8 en Opgave 9 is aanvullende opgave 2.15.5 van hoofdstuk 2. Opgave 10 maakt van de begripsvragen (Conceptual Questions) 3, 4 en 5 van hoofdstuk 2 vragen met een antwoordvak. Onderdelen met "onze toevoeging" staan in geen van beide bronnen. Noch de sessie noch de aantekeningen geven uitwerkingen bij deze opgaven, dus de hints en de uitwerkingen hier zijn van ons. Alle tien opgaven tellen mee voor de score (100 punten).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier en teken de weg, het oppervlak of de ladingen met hun assen: de opgavenbladen van MIT hebben tekeningen, en hier wordt elke situatie in woorden beschreven. Typ daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Geef een getalantwoord in 3 significante cijfers (significant figures) en reken in tussenstappen met 4; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `3*q*sin(phi)/(L^2 + y^2)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ $\theta$ als `theta`, $\lambda_0$ als `lambda0`, $E_0$ als `E0`, $k_e$ als `ke` en $\pi$ als `pi`. Een getalvak accepteert elke waarde binnen 2% van de onze (of, bij een uitkomst nul, binnen 0,01 ervan) en neemt een kaal getal aan, in de eenheid die in de opgave staat. Een klein getal mag je typen als `4,5e-28`.
+
+Noch de sessie noch de aantekeningen geven punten. De punten hier, en hun verdeling over de onderdelen, zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je uit de lessen nodig hebt
+
+Een **lijnintegraal** (line integral) van een functie $f$ langs een weg (path) $C$ telt $f$ maal de lengte $ds$ van elk klein stapje op. Als je de punten van de weg schrijft als functie van de afstand $s$ die je langs de weg hebt afgelegd, wordt het een gewone integraal:
+
+<Formula label="Lijnintegraal van een scalaire functie" tex="\int_C f(x, y, z)\,ds = \int_{s_1}^{s_2} f\big(x(s), y(s), z(s)\big)\,ds" cite="mit" at="p. 1" />
+
+Voor een vectorveld (vector field) $\vec F$ is het kleine stapje een vector, $d\vec s = dx\,\hat i + dy\,\hat j + dz\,\hat k$, en telt alleen het deel van $\vec F$ langs het stapje mee. Als $\vec F$ een kracht is, is dit de arbeid (work) die de kracht langs de weg verricht:
+
+<Formula label="Lijnintegraal van een vectorveld" tex="\int_C \vec F \cdot d\vec s = \int_C \left(F_x\,dx + F_y\,dy + F_z\,dz\right)" cite="mit" at="p. 3" />
+
+Een ladingsdichtheid (charge density) $\sigma$ (lading per oppervlakte-eenheid) op een oppervlak $S$ geeft de totale lading als een **oppervlakte-integraal** (surface integral). Het kleine stukje oppervlakte is $dA = dx\,dy$ in cartesische coördinaten (Cartesian coordinates) en $dA = r\,dr\,d\theta$ in poolcoördinaten (polar coordinates):
+
+<Formula label="Lading op een oppervlak" tex="Q = \int\int_S \sigma\,dA" cite="mit" at="pp. 5 and 6" />
+
+De **elektrische flux** (electric flux) door een oppervlak telt het deel van $\vec E$ op dat langs de eenheidsnormaalvector (unit normal) $\hat n$ van elk klein stukje oppervlakte ligt:
+
+<Formula label="Elektrische flux" tex="\Phi_E = \int\int_S \vec E \cdot \hat n\,dA" cite="mit" at="p. 8" />
+
+Een puntlading (point charge) $q$ heeft het veld hieronder, met $r$ de afstand tot de lading en $\hat r$ de eenheidsvector (unit vector) van de lading naar het punt; de velden van meerdere ladingen tellen op. Een continue lading wordt in kleine stukjes $dq$ verdeeld, elk met zijn eigen Coulombveld (Coulomb field):
+
+<Formula label="Veld van een puntlading" tex="\vec E = k_e\,\frac{q}{r^2}\,\hat r" cite="reading1" at="Eq. (1.6.2), p. 13" />
+
+<Formula label="Veld van een continue lading" tex="d\vec E = k_e\,\frac{dq}{r^2}\,\hat r, \qquad \vec E = k_e \int \frac{dq}{r^2}\,\hat r" cite="reading2" at="Eqs. (2.10.1) and (2.10.2), p. 17" />
+
+met $k_e = 1/(4\pi\varepsilon_0)$. Twee ladingen $+q$ en $-q$ op een afstand $2a$ van elkaar vormen een dipool (dipole), met het dipoolmoment (dipole moment) $\vec p$, dat de grootte $2qa$ heeft en van $-q$ naar $+q$ wijst. In een homogeen veld (uniform field) voelt hij geen resulterende kracht (net force), maar wel een krachtmoment (torque):
+
+<Formula label="Dipoolmoment en krachtmoment" tex="p = 2qa, \qquad \vec\tau = \vec p \times \vec E" cite="reading2" at="Eqs. (2.7.1) and (2.8.3), pp. 10 and 13" />
+
+## Opgave 1
+
+<Exercise id="p1" title="Eén functie, twee wegen" points={12} mit="Problem 1, p. 2">
+
+Het uitgewerkte voorbeeld van de sessie integreert $f(x, y) = x + y$ langs de rechte lijn $C$ van de oorsprong naar het punt $(1, 1)$, met $s$ gemeten vanaf de oorsprong, en vindt
+
+<Formula label="Het uitgewerkte voorbeeld van de sessie" tex="I = \int_C (x + y)\,ds = \sqrt 2" cite="mit" at="Example 1, p. 1" />
+
+Integreer nu dezelfde functie langs een andere weg $C'$ tussen dezelfde twee punten. $C'$ bestaat uit twee rechte stukken: $C_1$ loopt langs de $x$-as van de oorsprong naar $(1, 0)$, en $C_2$ loopt daarna recht omhoog van $(1, 0)$ naar $(1, 1)$. Dus $I' = I_1 + I_2$, met $I_1$ de integraal langs $C_1$ en $I_2$ de integraal langs $C_2$. De coördinaten zijn hier zuivere getallen, dus de antwoorden hebben geen eenheid.
+
+<Part label="a" points={4}>
+
+Bepaal $I_1 = \int_{C_1} (x + y)\,ds$.
+
+<Hint>
+
+Langs $C_1$ ligt de waarde van $y$ vast. Wat is die, en hoe hangt $ds$ daar samen met $dx$?
+
+</Hint>
+
+<Answer id="p1-a" label="$I_1 =$" value="0.5" tolerance="2%" calc="p1-I1" />
+
+<Solution>
+
+**Het idee.** Op een recht stuk langs een as is de afgelegde afstand de verandering van één coördinaat.
+
+Langs $C_1$ is $y = 0$ en $s = x$, dus $ds = dx$ met $x$ van 0 tot 1:
+
+<Formula label="Het eerste stuk" tex="I_1 = \int_0^1 (x + 0)\,dx = \frac12" cite="mit" at="Problem 1(a), p. 2 (our own solution)" />
+
+Controle: de functie groeit van 0 tot 1 langs een stuk met lengte 1, dus haar gemiddelde is $\tfrac12$.
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal $I_2 = \int_{C_2} (x + y)\,ds$.
+
+<Hint>
+
+Langs $C_2$ ligt de waarde van $x$ vast, en het stapje is $ds = dy$.
+
+</Hint>
+
+<Answer id="p1-b" label="$I_2 =$" value="1.5" tolerance="2%" calc="p1-I2" />
+
+<Solution>
+
+**Het idee.** Hetzelfde, nu omhoog.
+
+Langs $C_2$ is $x = 1$ en $ds = dy$ met $y$ van 0 tot 1:
+
+<Formula label="Het tweede stuk" tex="I_2 = \int_0^1 (1 + y)\,dy = 1 + \frac12 = \frac32" cite="mit" at="Problem 1(b), p. 2 (our own solution)" />
+
+Controle: hier groeit de functie van 1 tot 2, met het gemiddelde $\tfrac32$ over een lengte 1.
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Tel de twee stukken op om $I'$ te vinden en vergelijk het resultaat met $I = \sqrt 2$ uit het uitgewerkte voorbeeld. Wat zegt dit je over lijnintegralen?
+
+<Hint>
+
+$\sqrt 2$ is ongeveer 1,41.
+
+</Hint>
+
+<Answer id="p1-c" label="De twee vergeleken:"
+  choices={[
+    "$I'$ = √2, hetzelfde als $I$: een lijnintegraal hangt alleen af van haar twee eindpunten",
+    "$I' = 1$, kleiner dan $I$, omdat de weg langs de assen de grote waarden van $x + y$ vermijdt",
+    "$I' = 2$, groter dan $I$: een lijnintegraal kan afhangen van de weg tussen de eindpunten",
+    "$I' = 2$, maar de twee zijn niet te vergelijken, omdat een weg met een knik geen booglengte heeft"
+  ]}
+  answer={2} />
+
+<Solution>
+
+**Het idee.** Optellen, dan vergelijken.
+
+$I' = I_1 + I_2 = \tfrac12 + \tfrac32 = 2$, terwijl de rechte weg $I = \sqrt 2 \approx 1.41$ gaf. De twee wegen verbinden dezelfde eindpunten, maar geven verschillende uitkomsten: de integraal van $f\,ds$ hangt af van de weg, niet alleen van waar hij begint en eindigt (opgave 1(c) van de sessie, pagina 2). Eén reden is duidelijk te zien: de weg $C'$ is langer (lengte 2 tegen $\sqrt 2$), en elk stapje voegt een positieve hoeveelheid toe. Een weg met een knik is geen probleem: je splitst hem bij de knik, zoals hier.
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Een vectorveld rond een driehoek" points={12} mit="Problem 2, pp. 3 and 4">
+
+Neem het vectorveld $\vec F(x, y) = y\,\hat i - x\,\hat j$ en de gesloten driehoekige weg door de punten $(0, 0)$, $(1, 0)$ en $(0, 1)$, tegen de klok in doorlopen: $C_1$ loopt langs de $x$-as van $(0, 0)$ naar $(1, 0)$, $C_2$ langs de schuine zijde van $(1, 0)$ naar $(0, 1)$, en $C_3$ langs de $y$-as omlaag van $(0, 1)$ terug naar de oorsprong. De sessie doet de integraal langs $C_1$ voor je: daar is $y = 0$, $d\vec s = dx\,\hat i$ en $\vec F = -x\,\hat j$, dus $\vec F \cdot d\vec s = 0$ en $\int_{C_1} \vec F \cdot d\vec s = 0$. Net als in Opgave 1 hebben de antwoorden geen eenheid.
+
+<Part label="a" points={5}>
+
+Bepaal $\int_{C_3} \vec F \cdot d\vec s$.
+
+<Hint>
+
+Op $C_3$ is $x = 0$ en $d\vec s = dy\,\hat j$. Schrijf eerst $\vec F(0, y)$ op.
+
+</Hint>
+
+<Answer id="p2-a" label="$\int_{C_3} \vec F \cdot d\vec s =$" value="0" tolerance="0.01" calc="p2-C3" />
+
+<Solution>
+
+**Het idee.** Bepaal het veld op de zijde, en dan het deel ervan langs de zijde.
+
+Op $C_3$ is $\vec F(0, y) = y\,\hat i$. Dat wijst dwars op de zijde, terwijl de stapjes langs de zijde wijzen:
+
+<Formula label="De linkerzijde" tex="\vec F(0, y) \cdot d\vec s = (y\,\hat i) \cdot (dy\,\hat j) = 0, \qquad \int_{C_3} \vec F \cdot d\vec s = 0" cite="mit" at="Problem 2(a), p. 3 (our own solution)" />
+
+Controle: op beide zijden langs de assen staat het veld loodrecht op de weg, dus geen van beide draagt iets bij. (Omlaag in plaats van omhoog gaan zou het teken van elk stapje omkeren, maar nul blijft nul.)
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Meet op $C_2$ de afstand $s$ vanaf het punt $(1, 0)$. De zijde maakt $45^\circ$ met de assen, dus
+
+<Formula label="De schuine zijde uitgedrukt in haar lengte" tex="x = 1 - \frac{s}{\sqrt 2}, \quad y = \frac{s}{\sqrt 2}, \qquad dx = -\frac{ds}{\sqrt 2}, \quad dy = \frac{ds}{\sqrt 2}" cite="mit" at="p. 4" />
+
+Bepaal hiermee $\int_{C_2} \vec F \cdot d\vec s$.
+
+<Hint>
+
+Schrijf $F_x\,dx + F_y\,dy$ op met $F_x = y$ en $F_y = -x$, en vul $x$, $y$, $dx$ en $dy$ in, uitgedrukt in $s$. Met $x + y$ gebeurt op deze zijde iets eenvoudigs.
+
+</Hint>
+
+<Hint>
+
+De zijde loopt van $s = 0$ tot haar volle lengte. Hoe lang is ze?
+
+</Hint>
+
+<Answer id="p2-b" label="$\int_{C_2} \vec F \cdot d\vec s =$" value="-1" tolerance="2%" calc="p2-C2" />
+
+<Solution>
+
+**Het idee.** Maak van de vectorintegraal een gewone integraal over $s$.
+
+<Step title="De integrand">
+
+<Formula label="De integrand op de schuine zijde" tex="F_x\,dx + F_y\,dy = y\left(-\frac{ds}{\sqrt 2}\right) - x\,\frac{ds}{\sqrt 2} = -\frac{x + y}{\sqrt 2}\,ds = -\frac{ds}{\sqrt 2}" cite="mit" at="Problem 2(b), p. 4 (our own solution)" />
+
+omdat $x + y = 1$ langs deze hele zijde.
+
+</Step>
+
+<Step title="De integraal">
+
+De zijde loopt van $(1, 0)$ naar $(0, 1)$ en heeft de lengte $\sqrt 2$:
+
+<Formula label="De schuine zijde" tex="\int_{C_2} \vec F \cdot d\vec s = -\frac{1}{\sqrt 2}\int_0^{\sqrt 2} ds = -1" cite="mit" at="Problem 2(b), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+In het midden van de zijde, $(\tfrac12, \tfrac12)$, is het veld $\tfrac12\hat i - \tfrac12\hat j$. Het wijst naar rechtsonder, terwijl de weg naar linksboven gaat. Het veld werkt de beweging tegen, dus de uitkomst moet negatief zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+(Onze toevoeging.) Tel de drie zijden op om de integraal één keer rond de driehoek te vinden. Dit onderdeel heeft geen antwoordvak. Controleer de uitkomst daarna met de stelling van Green (Green's theorem) uit 18.02, $\oint_C (F_x\,dx + F_y\,dy) = \int\int \left(\partial F_y/\partial x - \partial F_x/\partial y\right) dA$, genomen over het gebied binnen de weg die tegen de klok in wordt doorlopen.
+
+<Solution>
+
+**Het idee.** Een gesloten weg is de som van zijn stukken.
+
+Rond de driehoek is de som $0 + (-1) + 0 = -1$. Voor de stelling van Green is overal $\partial F_y/\partial x - \partial F_x/\partial y = -1 - 1 = -2$, en de driehoek heeft de oppervlakte $\tfrac12$, dus de dubbele integraal is $-2 \times \tfrac12 = -1$. De twee kloppen met elkaar. Een veld waarvan de integraal rond een gesloten weg niet nul is, kan niet de gradiënt (gradient) van een potentiaal zijn. Dat is weer de les van Opgave 1, nu voor een vectorveld: de uitkomst hangt af van de weg.
+
+Beoordeel dit onderdeel zelf: alle punten voor $-1$ langs beide routes.
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Lading op een rechthoek en op een schijf" points={10} mit="Problem 3, p. 7">
+
+<Part label="a" points={5}>
+
+Een rechthoek heeft de lengte $a$ langs $x$ (van $x = 0$ tot $x = a$) en de breedte $b$ langs $y$ (van $y = 0$ tot $y = b$). Hij draagt de oppervlakteladingsdichtheid (surface charge density) $\sigma(x, y) = k\,x\,y$, met $k$ een constante. Bepaal de totale lading $Q$ op de rechthoek, uitgedrukt in $k$, $a$ en $b$.
+
+<Hint>
+
+Schrijf $Q = \int\int \sigma\,dx\,dy$ op, met de grenzen. De integrand is een product van een functie van $x$ en een functie van $y$.
+
+</Hint>
+
+<Answer id="p3-a" label="$Q =$" expr="k*a^2*b^2/4"
+  vars={{ k: [0.5, 5], a: [0.1, 2], b: [0.1, 2] }}
+  mistakes={[
+    { expr: "k*a*b", hint: "Dat is de dichtheid k maal de oppervlakte, alsof σ de constante k was. De dichtheid groeit met x en met y, dus integreer x y over de rechthoek." },
+    { expr: "k*a^2*b^2/2", hint: "Elk van de twee integralen, van x van 0 tot a en van y van 0 tot b, levert een eigen factor ½." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een dubbele integraal over een rechthoek met een product als integrand valt uiteen in twee enkele integralen.
+
+<Formula label="Lading op de rechthoek" tex="Q = \int_0^b \!\! \int_0^a k\,x\,y\,dx\,dy = k\left(\int_0^a x\,dx\right)\left(\int_0^b y\,dy\right) = \frac{k\,a^2 b^2}{4}" cite="mit" at="Problem 3(a), p. 7 (our own solution)" />
+
+Controle: $\sigma$ heeft de eenheid C/m², dus $k$ heeft de eenheid C/m⁴, en $k a^2 b^2$ heeft de eenheid coulomb. Het gemiddelde van $xy$ over de rechthoek is $(a/2)(b/2)$, dus $Q$ is $k\,ab/4$ maal de oppervlakte $ab$, en dat is hetzelfde.
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Een cirkelvormige plaat met straal $R$ draagt de oppervlakteladingsdichtheid $\sigma(r, \theta) = k\,r\,(1 - \sin\theta)$, in poolcoördinaten met het middelpunt van de plaat als oorsprong, met $k$ een andere constante. Bepaal de totale lading op de plaat.
+
+<Hint>
+
+In poolcoördinaten is het kleine stukje oppervlakte $r\,dr\,d\theta$, niet $dr\,d\theta$.
+
+</Hint>
+
+<Hint>
+
+Wat is de integraal van $\sin\theta$ over een volle slag, van 0 tot $2\pi$?
+
+</Hint>
+
+<Answer id="p3-b" label="$Q =$" expr="2*pi*k*R^3/3"
+  vars={{ k: [0.5, 5], R: [0.1, 2] }}
+  mistakes={[
+    { expr: "pi*k*R^2", hint: "Het oppervlakte-element in poolcoördinaten is r dr dθ. Daarmee is de integrand over r gelijk aan k r², niet k r." },
+    { expr: "k*R^3*(2*pi - 2)/3", hint: "De sinus is positief op de bovenste helft van de plaat en negatief op de onderste helft: over een volle slag is zijn integraal nul." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Gebruik $dA = r\,dr\,d\theta$, en splits de integraal weer.
+
+<Formula label="Lading op de schijf" tex="Q = \int_0^R \!\! \int_0^{2\pi} k\,r\,(1 - \sin\theta)\,r\,d\theta\,dr = k\left(\int_0^R r^2\,dr\right)\left(\int_0^{2\pi} (1 - \sin\theta)\,d\theta\right) = k\,\frac{R^3}{3}\,(2\pi - 0) = \frac{2\pi k R^3}{3}" cite="mit" at="Problem 3(b), p. 7 (our own solution)" />
+
+Controle: de term $-k r\sin\theta$ verplaatst lading van de bovenste helft naar de onderste helft van de plaat, maar voegt in totaal niets toe. Wat overblijft, $\sigma = kr$, stijgt van 0 in het middelpunt tot $kR$ aan de rand, en de uitkomst is $\tfrac23$ van $kR$ maal de oppervlakte $\pi R^2$: minder dan de dichtheid aan de rand maal de oppervlakte, zoals het moet, maar meer dan de helft daarvan, omdat het grootste deel van de oppervlakte dicht bij de rand ligt.
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Elektrische flux door platte en gekromde oppervlakken" points={14} mit="Problem 4, pp. 8 and 9">
+
+<Part label="a" points={6}>
+
+Een homogeen veld $\vec E = a\,\hat i + b\,\hat j$, met constanten $a$ en $b$ in N/C, gaat door een plat oppervlak met oppervlakte $A$. Bepaal de flux erdoor als het oppervlak (i) in het $xz$-vlak ligt, met zijn normaal (normal) langs $+\hat j$, en (ii) in het $xy$-vlak, met zijn normaal langs $+\hat k$. (De sessie werkt het geval van het $yz$-vlak met normaal $+\hat i$ voor je uit: de flux is $aA$.)
+
+<Hint>
+
+Voor een homogeen veld en een plat oppervlak is de flux $\vec E \cdot \hat n$ maal de oppervlakte.
+
+</Hint>
+
+<Answer id="p4-a1" label="(i) $\Phi_E =$" expr="b*A"
+  vars={{ a: [1, 10], b: [1, 10], A: [0.1, 2] }}
+  mistakes={[
+    { expr: "a*A", hint: "Dat is de flux door het oppervlak in het yz-vlak, waarvan de normaal î is. Hier is de normaal ĵ: welke component van E ligt daarlangs?" },
+    { expr: "sqrt(a^2 + b^2)*A", hint: "Dat is de grootte van het veld maal de oppervlakte. Alleen het deel van E langs de normaal gaat door het oppervlak." }
+  ]} />
+
+<Answer id="p4-a2" label="(ii) De flux door het oppervlak in het $xy$-vlak is"
+  choices={[
+    "$aA$, van het deel van het veld langs $x$",
+    "$bA$, van het deel van het veld langs $y$",
+    "de oppervlakte maal √(a² + b²)",
+    "nul, omdat het veld in het oppervlak ligt"
+  ]}
+  answer={3} />
+
+<Solution>
+
+**Het idee.** Neem het inproduct (dot product) van het veld met elke normaal.
+
+<Formula label="Flux door de twee platte oppervlakken" tex="\Phi_E^{(xz)} = (a\,\hat i + b\,\hat j) \cdot \hat j\,A = bA, \qquad \Phi_E^{(xy)} = (a\,\hat i + b\,\hat j) \cdot \hat k\,A = 0" cite="mit" at="Problem 4(a), p. 8 (our own solution)" />
+
+In geval (ii) ligt het veld in het vlak van het oppervlak en glijdt het erlangs: er gaat niets doorheen. Controle: de eenheid van de flux is (N/C) m², en elke uitkomst gebruikt alleen de component van $\vec E$ langs de eigen normaal.
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Een cilinder met straal $R$ en hoogte $h$ heeft zijn as langs $z$. Een homogeen veld $\vec E = E_0\,\hat j$ gaat door de cilinder. Bepaal de flux door de helft van de mantel met $y > 0$, met de normaal naar buiten uit de cilinder. Laat $\theta$ de hoek in het $xy$-vlak zijn, gemeten vanaf de $x$-as in de richting van de $y$-as.
+
+<Hint>
+
+Een klein stukje van de mantel beslaat de hoek $d\theta$ rond de as en de hoogte $dz$. Hoe groot is het?
+
+</Hint>
+
+<Hint>
+
+De naar buiten gerichte normaal bij de hoek $\theta$ wijst recht van de as af. Schrijf hem uit in $\theta$, $\hat i$ en $\hat j$, en bepaal dan $\vec E \cdot \hat n$. Welk bereik van $\theta$ dekt de kant met $y > 0$?
+
+</Hint>
+
+<Answer id="p4-b" label="$\Phi_E =$" expr="2*E0*R*h"
+  vars={{ E0: [1, 10], R: [0.1, 2], h: [0.1, 2] }}
+  names={{ E0: "E_0" }}
+  mistakes={[
+    { expr: "pi*E0*R*h", hint: "Dat is het veld maal de hele oppervlakte πRh van de halve mantel, alsof het veld recht door elk stukje ging. Alleen E · n̂ = E₀ sin θ gaat erdoor." },
+    { expr: "E0*R*h", hint: "Controleer de integraal van sin θ van 0 tot π: die is 2, niet 1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Op een gekromd oppervlak verandert de normaal van punt tot punt, dus integreer $\vec E \cdot \hat n$ over het oppervlak.
+
+<Step title="Oppervlakte, normaal en inproduct">
+
+Een klein stukje van de mantel heeft de breedte $R\,d\theta$ langs de rand en de hoogte $dz$, dus $dA = R\,d\theta\,dz$. De naar buiten gerichte normaal is $\hat n = \cos\theta\,\hat i + \sin\theta\,\hat j$, dus $\vec E \cdot \hat n = E_0 \sin\theta$. De kant met $y > 0$ loopt van $\theta = 0$ tot $\theta = \pi$.
+
+</Step>
+
+<Step title="De integraal">
+
+<Formula label="Flux door de halve mantel van de cilinder" tex="\int\int_S \vec E \cdot \hat n\,dA = \int_0^h \!\! \int_0^{\pi} E_0 \sin\theta\,R\,d\theta\,dz = E_0 R h\,\big[-\cos\theta\big]_0^{\pi} = 2E_0 R h" cite="mit" at="Problem 4(b), p. 9 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Elke veldlijn die door de gekromde helft gaat, gaat ook door de platte rechthoek die haar afsluit, in het $xz$-vlak, met breedte $2R$ en hoogte $h$, en met normaal $+\hat j$. De flux daardoor is $E_0 \times 2R \times h$: hetzelfde. De flux door de andere helft, met $y < 0$, is $-2E_0Rh$, en boven- en onderkant geven niets, dus de hele gesloten cilinder heeft flux nul, zoals een homogeen veld moet geven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Veldlijnen van een rondgaand veld" points={10}>
+
+Uit de collegeaantekeningen, hoofdstuk 1, aanvullende opgaven 1.11.8 en 1.11.1(a) (pagina's 22, 24 en 25). Een kromme $y(x)$ is een **veldlijn** (field line) van een veld $\vec F(x, y) = F_x\,\hat i + F_y\,\hat j$ als $\vec F$ in elk punt van de kromme aan de kromme raakt.
+
+<Part label="a" points={4}>
+
+Laat zien dat de veldlijnen voldoen aan
+
+<Formula label="Vergelijking van de veldlijnen" tex="\frac{dy}{dx} = \frac{F_y(x, y)}{F_x(x, y)}" cite="reading1" at="Additional Problem 1.11.8, p. 25" />
+
+Dit onderdeel heeft geen antwoordvak.
+
+<Hint>
+
+Een kort stapje langs de kromme is $dx\,\hat i + dy\,\hat j$. Wanneer zijn twee vectoren in het vlak evenwijdig?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Raken betekent evenwijdig zijn aan het stapje langs de kromme.
+
+Een stapje langs de kromme, $dx\,\hat i + dy\,\hat j$, heeft de helling (slope) $dy/dx$. Het veld $F_x\,\hat i + F_y\,\hat j$ heeft de helling $F_y/F_x$. Twee vectoren in het vlak zijn evenwijdig als hun hellingen gelijk zijn, dus $dy/dx = F_y/F_x$ in elk punt van een veldlijn (waar $F_x \neq 0$; waar $F_x = 0$ loopt de lijn recht omhoog of omlaag).
+
+Beoordeel dit onderdeel zelf: alle punten als je de hellingen hebt vergeleken, of hebt opgeschreven dat $\vec F \times (dx\,\hat i + dy\,\hat j) = 0$, wat $F_x\,dy - F_y\,dx = 0$ geeft.
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Pas dit toe op het veld van Opgave 2, $\vec F = y\,\hat i - x\,\hat j$. Hoe zien de veldlijnen eruit, en in welke richting wijst het veld langs die lijnen?
+
+<Hint>
+
+De vergelijking is $dy/dx = -x/y$. Scheid de variabelen: zet alles met $y$ aan één kant.
+
+</Hint>
+
+<Hint>
+
+Kijk voor de richting naar één punt, bijvoorbeeld $(0, 1)$ bovenaan.
+
+</Hint>
+
+<Answer id="p5-b" label="De veldlijnen zijn"
+  choices={[
+    "rechte lijnen door de oorsprong, met het veld naar buiten gericht",
+    "cirkels rond de oorsprong, met het veld met de klok mee rondgaand",
+    "hyperbolen $xy$ = constant, met het veld van de assen af gericht",
+    "cirkels rond de oorsprong, met het veld tegen de klok in rondgaand"
+  ]}
+  answer={1} />
+
+<Solution>
+
+**Het idee.** Los de vergelijking op en lees dan de richting af in één punt.
+
+Uit $dy/dx = -x/y$ volgt $y\,dy = -x\,dx$, en integreren geeft $\tfrac12 y^2 = -\tfrac12 x^2 + \text{constant}$, dus $x^2 + y^2$ is constant: cirkels rond de oorsprong. Bovenaan, in $(0, 1)$, is het veld $\hat i$ en wijst het naar rechts, dus het gaat met de klok mee rond. In elk punt staat het veld loodrecht op de plaatsvector (position vector), omdat $(y\,\hat i - x\,\hat j) \cdot (x\,\hat i + y\,\hat j) = 0$, en het heeft de grootte $\sqrt{x^2 + y^2} = r$: het groeit naar buiten toe. Dit is het patroon van de "circulatie" in de les over velden.
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+(Onze toevoeging.) Bepaal $\oint \vec F \cdot d\vec s$ één keer rond de cirkel met straal $R$ om de oorsprong, tegen de klok in doorlopen.
+
+<Hint>
+
+Op de cirkel heeft het veld de grootte $R$ en raakt het aan de cirkel. Wijst het in de richting waarin je loopt (tegen de klok in), of daartegenin?
+
+</Hint>
+
+<Answer id="p5-c" label="$\oint \vec F \cdot d\vec s =$" expr="-2*pi*R^2"
+  vars={{ R: [0.1, 3] }}
+  mistakes={[
+    { expr: "2*pi*R^2", hint: "Het veld gaat met de klok mee rond, tegen de richting waarin je loopt (tegen de klok in), dus elk stapje geeft een negatieve bijdrage." },
+    { expr: "-2*pi*R", hint: "Dat is min de lengte van de cirkel. Op de cirkel heeft het veld de grootte R, niet 1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een veld dat aan de weg raakt en een constante grootte heeft, geeft zijn grootte maal de lengte, met een teken.
+
+<Step title="Rechtstreeks">
+
+Op de cirkel heeft $\vec F$ de grootte $R$ en wijst het met de klok mee, tegen elk stapje in, dus $\vec F \cdot d\vec s = -R\,ds$. De cirkel heeft de lengte $2\pi R$:
+
+<Formula label="Rond de cirkel" tex="\oint \vec F \cdot d\vec s = -R \times 2\pi R = -2\pi R^2" cite="reading1" at="Additional Problem 1.11.1(a), p. 22 (our addition, our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Met $x = R\cos t$, $y = R\sin t$ is de integrand $y\,dx - x\,dy = (-R^2\sin^2 t - R^2\cos^2 t)\,dt = -R^2\,dt$, en $t$ loopt van 0 tot $2\pi$: hetzelfde. Net als bij de driehoek van Opgave 2 is de uitkomst $-2$ maal de ingesloten oppervlakte, $\pi R^2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Het veld van twee tegengestelde ladingen" points={10}>
+
+Uit de collegeaantekeningen, hoofdstuk 1, aanvullende opgave 1.11.3 (pagina 22). Een lading $+q$ zit in het punt $(-a, 0, 0)$ en een lading $-q$ in $(a, 0, 0)$. (De aantekeningen gebruiken de ladingen $+1$ en $-1$ bij $a = 1$; de letters $q$ en $a$ hebben wij gekozen, dus jouw uitkomst omvat die van de aantekeningen.) Kijk naar een punt $(0, y, 0)$ op de $y$-as.
+
+<Part label="a" points={7}>
+
+Bepaal de $x$-component $E_x$ van het totale veld daar, uitgedrukt in $k_e$, $q$, $a$ en $y$. (Door symmetrie heffen de $y$-componenten elkaar op, en er is geen $z$-component.)
+
+<Hint>
+
+Elke lading ligt op de afstand $\sqrt{a^2 + y^2}$ van het punt. Teken het veld van elk: het veld van $+q$ wijst ervan af en het veld van $-q$ ernaartoe.
+
+</Hint>
+
+<Hint>
+
+Welk deel van de grootte van elk veld ligt langs $x$? Tellen de twee $x$-delen op, of heffen ze elkaar op?
+
+</Hint>
+
+<Answer id="p6-a" label="$E_x =$" expr="2*ke*q*a/(a^2 + y^2)^(3/2)"
+  vars={{ ke: [1, 10], q: [0.5, 5], a: [0.1, 2], y: [-3, 3] }}
+  names={{ ke: "k_e" }}
+  mistakes={[
+    { expr: "2*ke*q/(a^2 + y^2)", hint: "Dat telt de volle groottes van de twee velden op. Van elk veld wijst alleen het deel a/√(a² + y²) langs x." },
+    { expr: "ke*q*a/(a^2 + y^2)^(3/2)", hint: "Dat is het x-deel van maar één veld. Beide velden hebben een x-deel dat dezelfde kant op wijst." },
+    { expr: "-2*ke*q*a/(a^2 + y^2)^(3/2)", hint: "Controleer het teken: het veld van +q duwt van (−a, 0, 0) af, naar +x, en het veld van −q trekt naar (a, 0, 0) toe, ook naar +x." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Superpositie (superposition): tel de twee Coulombvelden op als vectoren, component voor component.
+
+<Step title="De twee velden">
+
+De vector van $+q$ naar het punt is $(a, y, 0)$ en de vector van $-q$ ernaartoe is $(-a, y, 0)$; beide hebben de lengte $\sqrt{a^2 + y^2}$. Dus
+
+<Formula label="De velden van de twee ladingen" tex="\vec E_+ = \frac{k_e q\,(a\,\hat i + y\,\hat j)}{(a^2 + y^2)^{3/2}}, \qquad \vec E_- = \frac{-k_e q\,(-a\,\hat i + y\,\hat j)}{(a^2 + y^2)^{3/2}}" cite="reading1" at="Additional Problem 1.11.3, p. 22 (our own solution)" />
+
+</Step>
+
+<Step title="De som">
+
+De $\hat j$-delen heffen elkaar op en de $\hat i$-delen tellen op:
+
+<Formula label="Veld op de $y$-as" tex="\vec E = \frac{2k_e q a}{(a^2 + y^2)^{3/2}}\,\hat i" cite="reading1" at="Additional Problem 1.11.3, p. 22 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Het veld wijst van de positieve lading naar de negatieve, zoals veldlijnen doen. Het is het grootst in de oorsprong, $2k_eq/a^2$: twee keer het veld van één lading op de afstand $a$, zoals het hoort. Met de getallen van de aantekeningen, $q = 1$ en $a = 1$, is het $2k_e/(1 + y^2)^{3/2}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+(Onze toevoeging.) Het paar is een dipool. Hoe gedraagt het veld zich ver weg, voor $|y| \gg a$?
+
+<Hint>
+
+Vervang voor $|y| \gg a$ de uitdrukking $a^2 + y^2$ door $y^2$. Welke kant wijst het dipoolmoment $\vec p$ hier op?
+
+</Hint>
+
+<Answer id="p6-b" label="Ver weg"
+  choices={[
+    "neemt het veld af als $1/y^2$, zoals het veld van een puntlading $2q$",
+    "neemt het veld af als $1/y^3$ en wijst het langs het dipoolmoment $p$",
+    "is het veld nul, omdat de twee ladingen elkaar precies opheffen",
+    "neemt het veld af als $1/y^3$ en wijst het tegen het dipoolmoment $p$ in"
+  ]}
+  answer={3} />
+
+<Solution>
+
+**Het idee.** Benader voor grote $|y|$ en vergelijk met het dipoolmoment.
+
+Voor $|y| \gg a$ is $E_x \approx 2k_eqa/|y|^3 = k_e p/|y|^3$, met $p = 2qa$. Het dipoolmoment wijst van $-q$ naar $+q$, hier langs $-\hat i$, terwijl het veld langs $+\hat i$ wijst. Ver weg neemt het veld dus af als $1/|y|^3$ en wijst het tegen $\vec p$ in, zoals in de les het veld van een puntdipool (point dipole) loodrecht op de as doet.
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="Een halve cirkel met een niet-gelijkmatige lading" points={10}>
+
+Uit de collegeaantekeningen, hoofdstuk 2, aanvullende opgave 2.15.4 (pagina's 40 en 41). Een dunne draad is gebogen tot een halve cirkel (semicircle) met straal $R$ en middelpunt in de oorsprong, in de bovenste helft van het $xy$-vlak. Geef de plaats op de draad aan met de hoek $\theta$ vanaf de positieve $y$-as, zodat $\theta$ loopt van $-90^\circ$ (op de negatieve $x$-as) tot $+90^\circ$ (op de positieve $x$-as). De draad draagt de totale lading $Q > 0$, verdeeld met de lading per lengte-eenheid $\lambda = \lambda_0 \cos\theta$.
+
+<Part label="a" points={4}>
+
+Bepaal $\lambda_0$, uitgedrukt in $Q$ en $R$.
+
+<Hint>
+
+Een klein stukje van de draad, dat de hoek $d\theta$ beslaat, heeft de lengte $R\,d\theta$ en de lading $\lambda R\,d\theta$.
+
+</Hint>
+
+<Answer id="p7-a" label="$\lambda_0 =$" expr="Q/(2*R)"
+  vars={{ Q: [0.5, 5], R: [0.1, 2] }}
+  mistakes={[
+    { expr: "Q/(pi*R)", hint: "Dat zou de dichtheid zijn bij een gelijkmatige verdeling over de lengte πR. Met de factor cos θ moet je in plaats daarvan λ₀ cos θ R dθ integreren." },
+    { expr: "Q/R", hint: "θ loopt over beide helften, van −90° tot +90°, en de integraal van cos θ over dat bereik is 2." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De lading is de integraal van de dichtheid langs de draad.
+
+<Formula label="Totale lading op de halve cirkel" tex="Q = \int_{-\pi/2}^{\pi/2} \lambda_0 \cos\theta\,R\,d\theta = 2\lambda_0 R, \qquad \lambda_0 = \frac{Q}{2R}" cite="reading2" at="Additional Problem 2.15.4(a), p. 41 (our own solution)" />
+
+Controle: $\lambda_0$ is een lading per lengte, C/m. De ladingsdichtheid is bovenaan het grootst en neemt naar de twee uiteinden af tot nul.
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Een puntlading $q$ zit in de oorsprong. Bepaal de $y$-component $F_y$ van de kracht erop, uitgedrukt in $k_e$, $q$, $Q$ en $R$. (De $x$-component is door symmetrie nul.)
+
+<Hint>
+
+Het stukje bij de hoek $\theta$ zit in $(R\sin\theta, R\cos\theta)$. Voor $q > 0$ duwt het $q$ recht van zich af. Welk deel van die duw ligt langs $y$?
+
+</Hint>
+
+<Hint>
+
+Je komt $\int \cos^2\theta\,d\theta$ tegen over $-\pi/2 \le \theta \le \pi/2$, en die is $\pi/2$.
+
+</Hint>
+
+<Answer id="p7-b" label="$F_y =$" expr="-pi*ke*q*Q/(4*R^2)"
+  vars={{ ke: [1, 10], q: [0.5, 5], Q: [0.5, 5], R: [0.1, 2] }}
+  names={{ ke: "k_e" }}
+  mistakes={[
+    { expr: "pi*ke*q*Q/(4*R^2)", hint: "Controleer het teken. De draad ligt boven de oorsprong, dus voor qQ > 0 duwt hij q omlaag, langs −ĵ." },
+    { expr: "-2*ke*q*Q/(pi*R^2)", hint: "Dat is de kracht van een gelijkmatig geladen halve cirkel. Hier heeft λ zelf een factor cos θ, dus de integrand bevat cos²θ." },
+    { expr: "-ke*q*Q/R^2", hint: "Zo reken je alsof alle lading bovenaan zat. Stukjes opzij duwen gedeeltelijk zijwaarts, en van elke duw ligt alleen cos θ langs y." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Tel de Coulombkrachten van de kleine stukjes op; door symmetrie blijven alleen hun $y$-delen over.
+
+<Step title="Eén stukje">
+
+Het stukje bij $\theta$ heeft de lading $dq = \lambda_0\cos\theta\,R\,d\theta$ en ligt op de afstand $R$ van de oorsprong. Zijn kracht op $q$ heeft de grootte $k_e q\,dq/R^2$ en wijst van het stukje naar de oorsprong, langs $-(\sin\theta\,\hat i + \cos\theta\,\hat j)$. Het $y$-deel ervan is
+
+<Formula label="Het $y$-deel van de kracht van één stukje" tex="dF_y = -\frac{k_e\,q\,\lambda_0 \cos\theta\,R\,d\theta}{R^2}\,\cos\theta" cite="reading2" at="Additional Problem 2.15.4(b), p. 41 (our own solution)" />
+
+</Step>
+
+<Step title="De som">
+
+<Formula label="Kracht op de lading in het middelpunt" tex="F_y = -\frac{k_e q \lambda_0}{R}\int_{-\pi/2}^{\pi/2} \cos^2\theta\,d\theta = -\frac{\pi k_e q \lambda_0}{2R} = -\frac{\pi k_e q Q}{4R^2}" cite="reading2" at="Additional Problem 2.15.4(b), p. 41 (our own solution)" />
+
+met $\lambda_0 = Q/(2R)$ uit onderdeel (a).
+
+</Step>
+
+<Step title="Controle">
+
+De $x$-delen heffen elkaar op, omdat de stukjes bij $\theta$ en $-\theta$ dezelfde lading dragen en elkaars spiegelbeeld zijn. De factor $\pi/4 \approx 0.79$ is kleiner dan 1: alle lading bovenaan zou duwen met $k_eqQ/R^2$, en stukjes opzij duwen gedeeltelijk zijwaarts. Een gelijkmatige verdeling zou $2/\pi \approx 0.64$ geven; hier zit meer van de lading dicht bij de top, dus is de factor groter.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 8
+
+<Exercise id="p8" title="Krachtmoment op een kleine dipool" points={10}>
+
+Uit de collegeaantekeningen, hoofdstuk 2, aanvullende opgave 2.15.8 (pagina's 42 en 43). Een dipool bestaat uit de ladingen $q_1 = +2e$ en $q_2 = -2e$, met $e = 1.6 \times 10^{-19}$ C, op een afstand $d = 10^{-9}$ m van elkaar op de $y$-as, met de positieve lading boven de negatieve. Er wordt een homogeen uitwendig veld $\vec E = (3\,\hat i + 3\,\hat j)$ N/C aangelegd.
+
+<Part label="a" points={4}>
+
+Bepaal de grootte van het dipoolmoment, in C m, en zijn richting.
+
+<Hint>
+
+Het dipoolmoment is de grootte van één lading maal de afstand ertussen. De $2a$ van de les is hier de $d$ van de aantekeningen.
+
+</Hint>
+
+<Answer id="p8-a" label="$p =$" value="3.2e-28" unit="C m" tolerance="2%" calc="p8-p" />
+
+<Answer id="p8-a-dir" label="Het dipoolmoment wijst"
+  choices={[
+    "langs +ĵ, van de negatieve lading omhoog naar de positieve",
+    "langs −ĵ, van de positieve lading omlaag naar de negatieve",
+    "langs het veld, onder 45° tussen +î en +ĵ",
+    "langs +î, loodrecht op de lijn door de ladingen"
+  ]}
+  answer={0} />
+
+<Solution>
+
+**Het idee.** $\vec p$ is de lading maal de vector van $-q$ naar $+q$.
+
+<Formula label="Het dipoolmoment" tex="\vec p = (2e)\,d\,\hat j = 2 \times 1.6 \times 10^{-19} \times 10^{-9}\ \text{C m}\,\hat j = 3.2 \times 10^{-28}\ \text{C m}\,\hat j" cite="reading2" at="Additional Problem 2.15.8(a), p. 43 (our own solution)" />
+
+Het wijst omhoog, van $-2e$ naar $+2e$. Controle: in de vorm van de les, $p = 2qa$ met $q = 2e$ en $2a = d$, hetzelfde.
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de grootte van het krachtmoment op de dipool, in N m, en zijn richting.
+
+<Hint>
+
+Gebruik $\vec\tau = \vec p \times \vec E$ met $\vec p$ langs $\hat j$. Welke component van het veld geeft niets?
+
+</Hint>
+
+<Answer id="p8-b" label="$\tau =$" value="9.6e-28" unit="N m" tolerance="2%" calc="p8-tau" />
+
+<Answer id="p8-b-dir" label="Het krachtmoment wijst"
+  choices={[
+    "langs +k̂, uit het $xy$-vlak",
+    "langs +î, in het vlak van de dipool",
+    "langs −k̂, het $xy$-vlak in",
+    "nergens heen: het krachtmoment is nul, omdat het veld homogeen is"
+  ]}
+  answer={2} />
+
+<Solution>
+
+**Het idee.** Neem het uitproduct (cross product) van het dipoolmoment met het veld, component voor component.
+
+<Formula label="Het krachtmoment op de dipool" tex="\vec\tau = p\,\hat j \times (3\,\hat i + 3\,\hat j)\ \text{N/C} = 3p\,(\hat j \times \hat i) = -3p\,\hat k = -9.6 \times 10^{-28}\ \text{N m}\,\hat k" cite="reading2" at="Additional Problem 2.15.8(b), p. 43 (our own solution)" />
+
+omdat $\hat j \times \hat j = 0$ en $\hat j \times \hat i = -\hat k$. Controleer met de grootte van het krachtmoment, $pE$ maal de sinus van de hoek tussen $\vec p$ en het veld: het veld heeft de grootte $3\sqrt 2$ N/C en maakt de hoek $45^\circ$ met $\vec p$, dus $\tau = p \times 3\sqrt 2 \times (1/\sqrt 2) = 3p$. Het krachtmoment draait $\vec p$ met de klok mee, gezien vanaf $+z$, van $+\hat j$ naar het veld onder $45^\circ$.
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Dragen de velden van de twee ladingen zelf bij aan het krachtmoment op de dipool?
+
+<Answer id="p8-c" label="De velden van $q_1$ en $q_2$"
+  choices={[
+    "dragen een krachtmoment bij, omdat elke lading in het veld van de andere zit",
+    "dragen geen krachtmoment bij: hun krachten op elkaar heffen elkaar op langs één lijn",
+    "dragen alleen een krachtmoment bij als het uitwendige veld niet homogeen is",
+    "heffen het krachtmoment van het uitwendige veld op"
+  ]}
+  answer={1} />
+
+<Solution>
+
+**Het idee.** Inwendige krachten (internal forces) komen in gelijke en tegengestelde paren langs dezelfde lijn.
+
+Elke lading voelt het veld van de andere, maar de twee krachten zijn gelijk en tegengesteld (de derde wet van Newton) en werken langs de lijn door de ladingen. Zo'n paar heeft geen resulterende kracht en geen krachtmoment om welk punt ook. Alleen het uitwendige veld draait de dipool.
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 9
+
+<Exercise id="p9" title="Een dipool die heen en weer schommelt" points={6}>
+
+Uit de collegeaantekeningen, hoofdstuk 2, aanvullende opgave 2.15.5 (pagina 41). Een dipool van ladingen $\pm q$ op een afstand $2a$ van elkaar, met het traagheidsmoment (moment of inertia) $I$ om zijn middelpunt, kan vrij draaien in het $xy$-vlak. Een homogeen veld met grootte $E$ wijst langs $+\hat i$. De dipool wordt over een kleine hoek $\theta$ uit de richting van het veld gedraaid en losgelaten.
+
+<Part label="a" points={2}>
+
+Laat zien dat de hoek dan heen en weer gaat in een harmonische trilling (simple harmonic motion). Dit onderdeel heeft geen antwoordvak.
+
+<Hint>
+
+Schrijf de wet van Newton voor draaiing op, $I\,d^2\theta/dt^2 = $ krachtmoment, met het teken dat laat zien dat het krachtmoment de dipool terugdraait. Voor een kleine hoek is $\sin\theta \approx \theta$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een terugdrijvend krachtmoment dat evenredig is met de hoek geeft een harmonische trilling.
+
+Het krachtmoment heeft de grootte $pE\sin\theta$ met $p = 2qa$, en het draait $\vec p$ terug naar het veld, dus
+
+<Formula label="Bewegingsvergelijking van de dipool" tex="I\,\frac{d^2\theta}{dt^2} = -2qaE\sin\theta \approx -2qaE\,\theta" cite="reading2" at="Additional Problem 2.15.5, p. 41 (our own solution)" />
+
+Dit heeft de vorm $d^2\theta/dt^2 = -\omega^2\theta$ van een massa aan een veer. De oplossingen ervan gaan heen en weer als een cosinus van $\omega t$.
+
+Beoordeel dit onderdeel zelf: alle punten voor de vergelijking met haar minteken en de stap met de kleinehoekbenadering (small-angle approximation).
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de hoekfrequentie (angular frequency) $\omega$ van het schommelen, uitgedrukt in $q$, $a$, $E$ en $I$. (De aantekeningen vragen naar de frequentie; het vak vraagt naar $\omega$, en $f = \omega/2\pi$.)
+
+<Hint>
+
+Vergelijk je vergelijking met $d^2\theta/dt^2 = -\omega^2\theta$.
+
+</Hint>
+
+<Answer id="p9-b" label="$\omega =$" expr="sqrt(2*q*a*E/I)"
+  vars={{ q: [0.5, 5], a: [0.1, 2], E: [1, 10], I: [0.1, 5] }}
+  mistakes={[
+    { expr: "sqrt(q*a*E/I)", hint: "Het dipoolmoment is 2qa: de ladingen liggen 2a uit elkaar." },
+    { expr: "2*q*a*E/I", hint: "Dat is ω². Trek de wortel." },
+    { expr: "sqrt(2*q*a*E/I)/(2*pi)", hint: "Dat is de frequentie in omwentelingen per seconde. Het vak vraagt naar de hoekfrequentie ω, in radialen per seconde." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Lees $\omega^2$ af uit de bewegingsvergelijking.
+
+<Formula label="Hoekfrequentie van de dipool" tex="\omega = \sqrt{\frac{2qaE}{I}} = \sqrt{\frac{pE}{I}}" cite="reading2" at="Additional Problem 2.15.5, p. 41 (our own solution)" />
+
+De frequentie in omwentelingen per seconde is $\omega/2\pi$. Controle: $pE$ heeft de eenheid N m en $I$ de eenheid kg m², dus $pE/I$ heeft de eenheid 1/s², en $\omega$ de eenheid 1/s. Een sterker veld of een grotere dipool schommelt sneller, een zwaardere langzamer, zoals een slinger, met $pE$ op de plaats van de zwaartekracht op de slinger maal zijn lengte.
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 10
+
+<Exercise id="p10" title="Drie vragen over velden" points={6}>
+
+Uit de collegeaantekeningen, hoofdstuk 2, begripsvragen 3, 4 en 5 (pagina's 38 en 39).
+
+<Part label="a" points={2}>
+
+Een lading $-q$ zit op een lijn, en een lading $+3q$ zit op dezelfde lijn op een afstand $d$ rechts ervan. Waar kan het totale veld nul zijn, behalve heel ver weg? Bepaal daarna (onze toevoeging) hoe ver dat punt van de lading $-q$ af ligt, in eenheden van $d$.
+
+<Hint>
+
+Welke kant wijst elk veld op tussen de ladingen? Welk veld wint aan de verre kant van de grotere lading?
+
+</Hint>
+
+<Hint>
+
+Als je de kant hebt gevonden, noem je de afstand tot $-q$ $s$ en stel je de groottes van de twee velden aan elkaar gelijk.
+
+</Hint>
+
+<Answer id="p10-a" label="Het veld is nul"
+  choices={[
+    "tussen de twee ladingen, dichter bij $-q$",
+    "rechts van de lading $+3q$",
+    "links van de lading $-q$",
+    "tussen de twee ladingen, dichter bij $+3q$"
+  ]}
+  answer={2} />
+
+<Answer id="p10-a-dist" label="Afstand tot $-q$:" value="1.37" unit="keer d" tolerance="2%" calc="p10-zero" />
+
+<Solution>
+
+**Het idee.** De twee velden moeten tegengesteld wijzen en even groot zijn.
+
+<Step title="Waar">
+
+Tussen de ladingen wijst het veld van $-q$ naar $-q$ toe (naar links) en het veld van $+3q$ van $+3q$ af (ook naar links): ze tellen op en heffen elkaar nooit op. Rechts van $+3q$ is de grotere lading ook de dichtstbijzijnde, dus haar veld wint altijd. Links van $-q$ wijzen de twee velden tegengesteld, en de kleinere lading is het dichtstbij, dus ergens heffen ze elkaar op.
+
+</Step>
+
+<Step title="Hoe ver">
+
+<Formula label="Waar het veld nul is" tex="\frac{k_e q}{s^2} = \frac{3k_e q}{(s + d)^2} \quad\Rightarrow\quad s + d = \sqrt 3\,s \quad\Rightarrow\quad s = \frac{d}{\sqrt 3 - 1} \approx 1.37\,d" cite="reading2" at="Conceptual Question 3, p. 38 (our addition, our own solution)" />
+
+Controle: daar zijn de afstanden $1.37\,d$ en $2.37\,d$, waarvan de kwadraten, 1,87 en 5,60, zich verhouden als 1 tot 3, zoals de ladingen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Een kleine testlading (test charge) zit in een punt bij een positief geladen isolerende staaf. Haar lading wordt kleiner gemaakt en haar teken wordt omgekeerd, terwijl al het andere hetzelfde blijft. Wat gebeurt er met het elektrisch veld in dat punt?
+
+<Answer id="p10-b" label="Het veld in het punt"
+  choices={[
+    "keert van richting om en wordt zwakker",
+    "houdt zijn richting en wordt zwakker",
+    "keert van richting om en houdt zijn grootte",
+    "houdt zowel zijn richting als zijn grootte"
+  ]}
+  answer={3} />
+
+<Solution>
+
+**Het idee.** Het veld wordt gemaakt door de staaf, niet door de testlading.
+
+Het veld is de kracht per eenheid testlading. Een kleinere lading met het andere teken voelt een kleinere kracht die de andere kant op wijst, maar na delen door de lading krijg je hetzelfde veld: het verandert niet. (Een grote testlading zou de ladingen op de staaf kunnen verschuiven; een kleine testlading op een isolator doet dat niet.)
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Een dipool, twee gelijke en tegengestelde ladingen aan de uiteinden van een isolerende staaf, kan draaien om een draaipunt in zijn midden. Hij wordt in een inhomogeen veld (non-uniform field) geplaatst. Wat voelt hij?
+
+<Answer id="p10-c" label="De dipool voelt"
+  choices={[
+    "in het algemeen zowel een resulterende kracht als een krachtmoment",
+    "een krachtmoment maar geen resulterende kracht, zoals in een homogeen veld",
+    "een resulterende kracht maar geen krachtmoment",
+    "geen van beide, omdat zijn totale lading nul is"
+  ]}
+  answer={0} />
+
+<Solution>
+
+**Het idee.** In een inhomogeen veld verschillen de twee krachten op de ladingen in grootte of richting.
+
+In een homogeen veld zijn de krachten $q\vec E$ en $-q\vec E$ gelijk en tegengesteld: geen resulterende kracht, alleen een krachtmoment. In een inhomogeen veld verschilt het veld aan de twee uiteinden, dus heffen de krachten elkaar niet meer op: er is een resulterende kracht (langs $x$ is die $p\,dE/dx$ voor een kleine dipool, zoals in de les), en in het algemeen ook een krachtmoment, dat alleen nul is als $\vec p$ toevallig langs het veld ligt. Zo pakt een geladen kam snippers papier op.
+
+</Solution>
+
+</Part>
+
+</Exercise>

@@ -1,0 +1,829 @@
+---
+translatedFrom: "1ba4dedc191c"
+status: reviewed
+title: "Opgavenset 5: stroom, weerstand, gelijkstroomkringen en RC-kringen"
+summary: "Zes opgaven over stromen en kringen: de driftsnelheid in een startkabel, een draad die wordt uitgerekt, lading op de grensvlakken van een gelaagde weerstand, twee batterijen in serie en parallel, een kring met twee lussen en drie batterijen, en een condensator die via een netwerk van weerstanden wordt opgeladen."
+---
+
+Deze set oefent de lessen over [stroom, weerstand en gelijkstroomkringen](/courses/8-02/dc-circuits) (current, resistance and DC circuits) en over [metingen aan kringen en RC-kringen](/courses/8-02/rc-circuits) (RC circuits). Het schriftelijke huiswerk van MIT voor 8.02T staat niet op OpenCourseWare, en geen klassikale opgavensessie van het vak behandelt deze weken, dus achter deze set staat geen opgavenset of sessie van MIT. Hij is in plaats daarvan gebouwd uit de collegeaantekeningen: de aanvullende opgaven (Additional Problems) aan het eind van hoofdstuk 6 (Current and Resistance) en hoofdstuk 7 (Direct-Current Circuits), plus drie van hun begripsvragen (Conceptual Questions), omgezet in antwoordvakken (twee keuzevakken en één getalvak), alles in onze eigen woorden. De aantekeningen geven geen uitwerkingen bij deze opgaven, dus de hints en de uitwerkingen hier zijn van ons.
+
+Waar elke opgave vandaan komt: Opgave 1 is aanvullende opgave 6.7.4, Opgave 2 is aanvullende opgave 6.7.6 met de begripsvragen 1 en 3 van paragraaf 6.6, Opgave 3 is aanvullende opgave 6.7.8, Opgave 4 is aanvullende opgave 7.11.1, Opgave 5 is aanvullende opgave 7.11.2 en Opgave 6 is aanvullende opgave 7.11.5 met begripsvraag 3 van paragraaf 7.10. De aantekeningen tekenen de kringen van Opgaven 4 tot en met 6; hier is elke kring in woorden beschreven, dus teken hem eerst zelf. Opgave 6(c) is onze toevoeging. Alle zes opgaven tellen mee voor de score (100 punten).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Teken bij een kring de kring, geef voor elke stroom een richting aan, en schrijf één vergelijking per knooppunt en per lus op. Typ daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `rho1*d/(2*A)` of `eps0*V/(3*d)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ $\varepsilon$ als `eps`, $\varepsilon_0$ als `eps0`, $\rho_1$ en $\rho_2$ als `rho1` en `rho2`. Een getalvak accepteert elke waarde binnen 2% van de onze en neemt een kaal getal aan in de eenheid die in de opgave staat. Een groot getal mag je typen als `3,7e6`. Neem voor de lading van het elektron $e = 1.602 \times 10^{-19}$ C.
+
+De collegeaantekeningen geven geen punten. De punten hier, en hun verdeling over de onderdelen, zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je uit de lessen nodig hebt
+
+Ladingsdragers (charge carriers) met lading $q$, $n$ per volume-eenheid, die met de snelheid $\vec v_d$ driften, geven de stroomdichtheid (current density)
+
+<Formula label="Stroomdichtheid" tex="\vec J = n q \vec v_d" cite="reading1" at="Eq. (6.1.5), p. 2" />
+
+en de stroom door een draad met doorsnede (cross-section) $A$ is $I = JA$ als $J$ over de hele doorsnede hetzelfde is. Een ohmse (ohmic) draad met lengte $\ell$, doorsnede $A$ en soortelijke weerstand (resistivity) $\rho$ volgt de wet van Ohm (Ohm's law), en zijn weerstand hangt af van zijn vorm:
+
+<Formula label="De wet van Ohm en de weerstand" tex="\Delta V = IR, \qquad R = \frac{\rho\,\ell}{A}" cite="reading1" at="Eqs. (6.2.7) and (6.2.10), p. 5" />
+
+Een weerstand (resistor) zet elektrische energie om in warmte, met het vermogen (power)
+
+<Formula label="Vermogen in een weerstand" tex="P = I\,\Delta V = I^2 R = \frac{(\Delta V)^2}{R}" cite="reading1" at="Eqs. (6.3.1) and (6.3.2), p. 7" />
+
+Een echte batterij met emk (emf) $\varepsilon$ heeft een inwendige weerstand (internal resistance) $r$. Als ze een stroom $I$ door een weerstand $R$ buiten de batterij stuurt, zijn haar klemspanning (terminal voltage) en haar stroom
+
+<Formula label="Een batterij met inwendige weerstand" tex="\Delta V = \varepsilon - Ir, \qquad I = \frac{\varepsilon}{R + r}" cite="mit" at="Eqs. (7.2.5) and (7.2.7), pp. 3 and 4" />
+
+Voor weerstanden in serie (in series) en parallel (in parallel) geldt
+
+<Formula label="Weerstanden in serie en parallel" tex="R_\text{eq} = R_1 + R_2 \ \ (\text{serie}), \qquad \frac{1}{R_\text{eq}} = \frac{1}{R_1} + \frac{1}{R_2} \ \ (\text{parallel})" cite="mit" at="Eqs. (7.3.2) and (7.3.5), pp. 4 and 5" />
+
+en elke kring los je op met de twee regels van Kirchhoff (Kirchhoff's rules): de stromen een knooppunt (junction) in zijn gelijk aan de stromen eruit, en de potentiaalveranderingen rond elke gesloten lus (loop) zijn samen nul:
+
+<Formula label="De regels van Kirchhoff" tex="\sum I_\text{in} = \sum I_\text{out}, \qquad \sum_{\text{closed loop}} \Delta V = 0" cite="mit" at="Eqs. (7.4.1) and (7.4.2), pp. 6 and 7" />
+
+Als je een lus rondloopt, stijgt de potentiaal met $\varepsilon$ over een batterij die je van $-$ naar $+$ doorloopt, daalt hij met $IR$ over een weerstand die je in de richting van zijn stroom doorloopt, en daalt hij met $q/C$ over een condensator (capacitor) die je van zijn positieve naar zijn negatieve plaat doorloopt. Een ongeladen condensator $C$ die vanaf $t = 0$ via een weerstand $R$ door een emk $\varepsilon$ wordt opgeladen, draagt de lading
+
+<Formula label="Een condensator opladen" tex="q(t) = C\varepsilon\left(1 - e^{-t/RC}\right)" cite="mit" at="Eq. (7.6.9), p. 10" />
+
+en de tijdconstante (time constant) is de factor vóór $dq/dt$ als je de lusvergelijking schrijft als $\tau\,dq/dt = (\text{final charge}) - q$.
+
+## Opgave 1
+
+<Exercise id="p1" title="Hoe langzaam de elektronen bewegen" points={15}>
+
+(Collegeaantekeningen, hoofdstuk 6, aanvullende opgave 6.7.4, pagina's 14 en 15.) Ladingen $q$, $n$ per volume-eenheid, bewegen allemaal met de snelheid $\vec v$.
+
+<Part label="a" points={3}>
+
+Wat is de stroomdichtheid $\vec J$ van deze ladingen, naar grootte en richting, en wat is haar eenheid? Werk dit uit op papier. Dan, voor het vak (onze toevoeging): in een koperdraad zijn de bewegende ladingen elektronen, met $q = -e$. Welke kant wijst hun stroomdichtheid op? Maak je keuze in het vak.
+
+<Answer id="p1-a" label="De stroomdichtheid wijst:"
+  choices={[
+    "in de richting van de snelheid van de elektronen, omdat de stroomdichtheid altijd de beweging van de ladingsdragers volgt",
+    "loodrecht op de snelheid van de elektronen",
+    "tegen de snelheid van de elektronen in, omdat hun lading negatief is",
+    "in de richting van de snelheid of ertegenin, afhankelijk van hoe snel de elektronen driften"
+  ]}
+  answer={2} />
+
+<Solution>
+
+**Het idee.** De stroomdichtheid is $\vec J = nq\vec v$: een positief getal $n$ maal de lading maal de snelheid.
+
+<Step title="De richting">
+
+Met $q = -e$ is het product $nq$ negatief, dus $\vec J = -ne\,\vec v$ wijst tegen de snelheid van de elektronen in. Dit is de gewone afspraak: de stroom wijst de kant op waarin positieve lading zou stromen. Haar grootte is $ne|\vec v|$, wat de snelheid ook is.
+
+</Step>
+
+<Step title="Controleer de eenheden">
+
+$n$ heeft de eenheid $\text{m}^{-3}$, $q$ de eenheid C en $v$ de eenheid m/s, dus $nqv$ heeft de eenheid $\text{C}/(\text{s}\,\text{m}^2) = \text{A}/\text{m}^2$, een stroom per oppervlakte-eenheid, zoals bij een stroomdichtheid hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={12}>
+
+Als je de sleutel in het contactslot (ignition switch) van een auto omdraait, loopt er een stroom van 115 A van de accu naar de startmotor (starter motor), door een koperen kabel met doorsnede $31.2\ \text{mm}^2$ en lengte 85,5 cm. Koper heeft $8.49 \times 10^{28}$ geleidingselektronen (conduction electrons) per kubieke meter. Bepaal de stroomdichtheid in de kabel, in $\text{A}/\text{m}^2$ (eerste vak), de driftsnelheid (drift speed) van de elektronen, in m/s (tweede vak), en de tijd die een elektron nodig heeft om van de accu naar de motor te komen, in minuten (derde vak).
+
+<Hint>
+
+Reken de oppervlakte eerst om naar vierkante meter: $1\ \text{mm}^2 = 10^{-6}\ \text{m}^2$.
+
+</Hint>
+
+<Hint>
+
+De stroomdichtheid is de stroom per oppervlakte-eenheid. Los daarna $J = nev_d$ op naar de driftsnelheid, en deel de lengte van de kabel erdoor.
+
+</Hint>
+
+<Answer id="p1-b1" label="$J =$" value="3.69e6" unit="A/m²" tolerance="2%" calc="p1-J" />
+
+<Answer id="p1-b2" label="$v_d =$" value="2.71e-4" unit="m/s" tolerance="2%" calc="p1-vd" />
+
+<Answer id="p1-b3" label="Tijd van accu naar motor:" value="52.6" unit="min" tolerance="2%" calc="p1-time-min" />
+
+<Solution>
+
+**Het idee.** De stroom en de oppervlakte geven de stroomdichtheid; de dichtheid van de elektronen maakt er een snelheid van; de snelheid en de lengte geven de tijd.
+
+<Step title="Stroomdichtheid">
+
+$A = 31.2\ \text{mm}^2 = 3.12 \times 10^{-5}\ \text{m}^2$, dus $J = I/A = 115/(3.12 \times 10^{-5}) = 3.69 \times 10^{6}\ \text{A}/\text{m}^2$.
+
+</Step>
+
+<Step title="Driftsnelheid">
+
+De grootte van $\vec J = nq\vec v_d$ geeft
+
+<Formula label="Driftsnelheid in de kabel" tex="v_d = \frac{J}{ne} = \frac{3.686 \times 10^{6}}{(8.49 \times 10^{28})(1.602 \times 10^{-19})}\ \text{m/s} = 2.71 \times 10^{-4}\ \text{m/s}" cite="reading1" at="Section 6.7.4, p. 15 (our own solution)" />
+
+ongeveer een kwart millimeter per seconde.
+
+</Step>
+
+<Step title="Reistijd">
+
+$t = L/v_d = 0.855/(2.710 \times 10^{-4}) = 3155$ s, dat is 52,6 minuten (de aantekeningen geven 52,5 min; het verschil komt door afronding). De motor start toch meteen: het veld (field) dat de elektronen voortduwt, ontstaat bijna onmiddellijk langs de hele kabel, dus de elektronen overal in de kabel gaan tegelijk driften.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Een draad uitrekken" points={10}>
+
+(Collegeaantekeningen, hoofdstuk 6, aanvullende opgave 6.7.6, pagina's 15 en 16, en begripsvragen 1 en 3 van paragraaf 6.6, pagina 13.)
+
+<Part label="a" points={4}>
+
+Een draad met een weerstand van 6,0 Ω wordt door een trekijzer (die) getrokken tot hij drie keer zo lang is als eerst. Zijn soortelijke weerstand en zijn dichtheid (density) veranderen niet. Bepaal de weerstand van de langere draad, in ohm, en typ die in het vak.
+
+<Hint>
+
+De hoeveelheid metaal blijft gelijk, dus het volume $A\ell$ verandert niet. Wat gebeurt er met de doorsnede als de lengte drie keer zo groot wordt?
+
+</Hint>
+
+<Answer id="p2-a" label="$R_\text{new} =$" value="54" unit="Ω" tolerance="2%" calc="p2-stretched" />
+
+<Solution>
+
+**Het idee.** Uitrekken verandert twee dingen tegelijk: de draad wordt langer en dunner.
+
+<Step title="Lengte en oppervlakte">
+
+Het volume $A\ell$ blijft gelijk, dus als $\ell$ drie keer zo groot wordt, wordt $A$ door 3 gedeeld. In $R = \rho\ell/A$ maken beide veranderingen de weerstand 3 keer zo groot:
+
+<Formula label="Weerstand van de uitgerekte draad" tex="R_\text{new} = \frac{\rho\,(3\ell)}{A/3} = 9\,\frac{\rho\,\ell}{A} = 9 \times 6.0\ \Omega = 54\ \Omega" cite="reading1" at="Section 6.7.6, p. 16 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Als alleen de lengte drie keer zo groot werd, kwam je op 18 Ω; de dunnere draad geeft er nog een factor 3 bij. In het algemeen heeft een draad die met een factor $k$ wordt uitgerekt, $k^2$ keer zijn oude weerstand.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Twee draden met een cirkelvormige doorsnede zijn van hetzelfde metaal gemaakt en even lang, maar de weerstand van draad 1 is vier keer die van draad 2. Bepaal de oppervlakte van de doorsnede van draad 1 gedeeld door die van draad 2, en typ die in het vak.
+
+<Answer id="p2-b" label="Oppervlakte van draad 1 gedeeld door die van draad 2:" value="0.25" tolerance="2%" calc="p2-area-ratio" />
+
+<Solution>
+
+**Het idee.** Bij hetzelfde metaal en dezelfde lengte laat $R = \rho\ell/A$ alleen $R \propto 1/A$ over.
+
+<Step title="De verhouding">
+
+Vier keer de weerstand betekent een kwart van de oppervlakte: de verhouding is $1/4 = 0.25$. Draad 1 heeft de helft van de straal van draad 2.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Twee geleiders (conductors) met dezelfde lengte en dezelfde straal worden één voor één over hetzelfde potentiaalverschil (potential difference) aangesloten. De weerstand van de eerste is twee keer die van de tweede. Welke krijgt het grootste vermogen, en hoeveel meer? Maak je keuze in het vak.
+
+<Answer id="p2-c" label="Het meeste vermogen gaat naar:"
+  choices={[
+    "de eerste, twee keer zoveel, omdat het vermogen in een weerstand evenredig met zijn weerstand toeneemt",
+    "beide evenveel, omdat het potentiaalverschil hetzelfde is",
+    "de eerste, vier keer zoveel",
+    "de tweede, twee keer zoveel"
+  ]}
+  answer={3} />
+
+<Solution>
+
+**Het idee.** Gebruik, bij een vast potentiaalverschil, de vorm van het vermogen waarin alleen $\Delta V$ en $R$ staan.
+
+<Step title="Vergelijk">
+
+$P = (\Delta V)^2/R$, dus bij gelijke $\Delta V$ krijgt de kleinere weerstand het grotere vermogen: de tweede geleider krijgt twee keer zoveel. De vorm $P = I^2R$ zou alleen het omgekeerde doen vermoeden als de stromen gelijk waren, en dat zijn ze niet: de tweede geleider voert twee keer zoveel stroom.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Lading op de grensvlakken van een gelaagde weerstand" points={25}>
+
+(Collegeaantekeningen, hoofdstuk 6, aanvullende opgave 6.7.8, pagina's 16 en 17.) Een blok (slab) met totale dikte $d$ en doorsnede $A$ bestaat uit drie lagen, elk met dikte $d/3$. De twee buitenste lagen hebben de soortelijke weerstand $\rho_1$, de middelste laag de soortelijke weerstand $\rho_2$. Metalen platen (perfecte geleiders) bedekken de twee buitenvlakken, en een batterij houdt een potentiaalverschil $V$ tussen die platen in stand, met de linkerplaat op de hoogste potentiaal. Een stationaire stroom (steady current) $I$ loopt van links naar rechts door het blok, met de stroomdichtheid $J = I/A$. De vier grensvlakken (boundaries) heten van links naar rechts a tot en met d: a tussen de linkerplaat en de eerste laag, b tussen de eerste en de middelste laag, c tussen de middelste en de derde laag, d tussen de derde laag en de rechterplaat.
+
+<Part label="a" points={4}>
+
+Leg uit waarom de stroomdichtheid in alle drie de lagen dezelfde moet zijn. Bepaal daarna het veld $E_1$ in de buitenste lagen, uitgedrukt in $\rho_1$, $I$ en $A$, en typ het in het vak. (De aantekeningen noemen de lagen in dit onderdeel "dielectric materials", diëlektrische materialen; het zijn de lagen met weerstand.)
+
+<Hint>
+
+In een stationaire toestand (steady state) verandert er niets in de tijd. Wat zou er bij een grensvlak gebeuren als er meer stroom aankwam dan er wegging?
+
+</Hint>
+
+<Hint>
+
+De wet van Ohm in een materiaal: $\vec E = \rho\vec J$.
+
+</Hint>
+
+<Answer id="p3-a" label="$E_1 =$" expr="rho1*I/A"
+  vars={{ rho1: [1, 3], I: [0.5, 2], A: [0.5, 2] }}
+  names={{ rho1: "\\rho_1" }}
+  mistakes={[
+    { expr: "I/(rho1*A)", hint: "De wet van Ohm in een materiaal is J = E/rho, dus E = rho J: een materiaal met meer weerstand heeft een groter veld nodig om dezelfde stroom te voeren." },
+    { expr: "rho1*I/(3*A)", hint: "Het veld is de stroomdichtheid maal de soortelijke weerstand. De dikte van de laag komt niet in het veld voor; ze komt in de spanningsval over de laag voor." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Ladingsbehoud (charge conservation) legt de stroomdichtheid vast; de wet van Ohm in elk materiaal legt dan het veld vast.
+
+<Step title="Overal dezelfde stroomdichtheid">
+
+Als er meer stroom een grensvlak in liep dan eruit, zou de lading zich daar onbeperkt ophopen. In een stationaire toestand is de lading op elk grensvlak constant, dus loopt dezelfde stroom, en bij dezelfde oppervlakte dezelfde stroomdichtheid $J = I/A$, door elke laag.
+
+</Step>
+
+<Step title="De velden">
+
+Met $\vec E = \rho\vec J$ in elk materiaal wijzen beide velden naar rechts (van hoge naar lage potentiaal), met
+
+<Formula label="Velden in de lagen" tex="E_1 = \frac{\rho_1 I}{A}, \qquad E_2 = \frac{\rho_2 I}{A}" cite="reading1" at="Section 6.7.8, p. 16 (our own solution)" />
+
+Het veld is groter in de laag met meer weerstand.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal de totale weerstand $R$ van het blok, uitgedrukt in $\rho_1$, $\rho_2$, $d$ en $A$, en typ die in het vak. Controleer dat hij de verwachte uitkomst geeft als $\rho_1 = \rho_2$.
+
+<Hint>
+
+De drie lagen voeren na elkaar dezelfde stroom. Hoe combineren weerstanden dan?
+
+</Hint>
+
+<Answer id="p3-b" label="$R =$" expr="d*(2*rho1 + rho2)/(3*A)"
+  vars={{ d: [0.5, 2], A: [0.5, 2], rho1: [1, 2], rho2: [3, 6] }}
+  names={{ rho1: "\\rho_1", rho2: "\\rho_2" }}
+  mistakes={[
+    { expr: "d*(2*rho1 + rho2)/A", hint: "Elke laag is maar d/3 dik. Gebruik die dikte als de lengte in R = rho l / A." },
+    { expr: "d*(rho1 + rho2)/(3*A)", hint: "Er zijn twee buitenste lagen met soortelijke weerstand rho1, en beide staan in serie met de middelste." },
+    { expr: "d*rho1*rho2/(3*A*(2*rho2 + rho1))", hint: "Zo combineer je de lagen alsof ze naast elkaar liggen. De stroom gaat er na elkaar doorheen, dus ze staan in serie." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Drie weerstanden in serie, elk een laag met lengte $d/3$ en oppervlakte $A$.
+
+<Step title="Tel de lagen op">
+
+<Formula label="Weerstand van het blok" tex="R = \frac{\rho_1 d}{3A} + \frac{\rho_2 d}{3A} + \frac{\rho_1 d}{3A} = \frac{d\,(2\rho_1 + \rho_2)}{3A}" cite="reading1" at="Section 6.7.8, p. 17 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Met $\rho_1 = \rho_2 = \rho$ is dit $d\cdot 3\rho/(3A) = \rho d/A$, de weerstand van één homogeen blok met dikte $d$, zoals verwacht.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Bepaal de spanningsval (potential drop) over elk van de drie lagen, uitgedrukt in $V$, $\rho_1$ en $\rho_2$. Typ de spanningsval over de middelste laag in het vak, en controleer dat de drie spanningsvallen samen $V$ zijn.
+
+<Hint>
+
+Bepaal eerst de stroom uit $V$ en de weerstand van onderdeel (b). Elke spanningsval is dan de stroom maal de weerstand van die laag.
+
+</Hint>
+
+<Answer id="p3-c" label="Spanningsval over de middelste laag:" expr="V*rho2/(2*rho1 + rho2)"
+  vars={{ V: [1, 12], rho1: [1, 2], rho2: [3, 6] }}
+  names={{ rho1: "\\rho_1", rho2: "\\rho_2" }}
+  mistakes={[
+    { expr: "V/3", hint: "De lagen zijn even dik, maar hebben niet dezelfde soortelijke weerstand. De spanningsvallen worden verdeeld naar verhouding van de weerstanden, niet gelijk." },
+    { expr: "V*rho2/(rho1 + rho2)", hint: "Het blok heeft twee buitenste lagen met soortelijke weerstand rho1. Beide nemen een deel van V voor hun rekening." },
+    { expr: "V*rho1/(2*rho1 + rho2)", hint: "Dat is de spanningsval over een van de buitenste lagen. De middelste laag, met soortelijke weerstand rho2, krijgt het deel rho2/(2 rho1 + rho2)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In serie wordt het potentiaalverschil verdeeld naar verhouding van de weerstanden, zoals in een spanningsdeler (voltage divider).
+
+<Step title="De drie spanningsvallen">
+
+De stroom is $I = V/R = 3AV/[d(2\rho_1 + \rho_2)]$, en een laag met soortelijke weerstand $\rho$ heeft de spanningsval $I\rho d/(3A)$. Dus
+
+<Formula label="Spanningsvallen over de lagen" tex="\Delta V_1 = \frac{\rho_1 V}{2\rho_1 + \rho_2}, \qquad \Delta V_2 = \frac{\rho_2 V}{2\rho_1 + \rho_2}, \qquad \Delta V_3 = \frac{\rho_1 V}{2\rho_1 + \rho_2}" cite="reading1" at="Section 6.7.8, p. 17 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+De drie spanningsvallen zijn samen $V(2\rho_1 + \rho_2)/(2\rho_1 + \rho_2) = V$. Elke spanningsval is ook het veld van onderdeel (a) maal de dikte $d/3$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={8}>
+
+Bepaal de lading per oppervlakte-eenheid op elk van de vier grensvlakken, $\sigma_a$ tot en met $\sigma_d$. Gebruik de wet van Gauss (Gauss's law), en neem aan dat het veld binnen de metalen platen nul is. Typ $\sigma_a$ in het eerste vak en $\sigma_b$ in het tweede, uitgedrukt in $\varepsilon_0$, $V$, $d$, $\rho_1$ en $\rho_2$.
+
+<Hint>
+
+Teken een dun pillendoosje (pillbox) dwars door een grensvlak, met aan elke kant één vlak. Alleen de twee vlakken evenwijdig aan het grensvlak hebben flux. Wat zegt de wet van Gauss dan over de sprong van het veld over het grensvlak?
+
+</Hint>
+
+<Hint>
+
+Het pillendoosje geeft $\sigma = \varepsilon_0\,(E_\text{right} - E_\text{left})$, met beide velden positief gerekend naar rechts. Druk de velden van onderdeel (a) uit in $V$, met de stroom van onderdeel (c).
+
+</Hint>
+
+<Answer id="p3-d1" label="$\sigma_a =$" expr="3*eps0*V*rho1/(d*(2*rho1 + rho2))"
+  vars={{ eps0: [0.5, 2], V: [1, 12], d: [0.5, 2], rho1: [1, 2], rho2: [3, 6] }}
+  names={{ eps0: "\\varepsilon_0", rho1: "\\rho_1", rho2: "\\rho_2" }}
+  mistakes={[
+    { expr: "-3*eps0*V*rho1/(d*(2*rho1 + rho2))", hint: "Controleer het teken. Het veld wijst van grensvlak a af, het blok in, en een veld wijst van positieve lading af." },
+    { expr: "eps0*V*rho1/(d*(2*rho1 + rho2))", hint: "De eerste laag is d/3 dik, dus zijn veld is zijn spanningsval gedeeld door d/3, niet door d." }
+  ]} />
+
+<Answer id="p3-d2" label="$\sigma_b =$" expr="3*eps0*V*(rho2 - rho1)/(d*(2*rho1 + rho2))"
+  vars={{ eps0: [0.5, 2], V: [1, 12], d: [0.5, 2], rho1: [1, 2], rho2: [3, 6] }}
+  names={{ eps0: "\\varepsilon_0", rho1: "\\rho_1", rho2: "\\rho_2" }}
+  mistakes={[
+    { expr: "3*eps0*V*(rho1 - rho2)/(d*(2*rho1 + rho2))", hint: "Controleer het teken. Als je naar rechts over b gaat, wordt het veld groter wanneer rho2 groter is dan rho1, en een veld dat over een grensvlak groter wordt, betekent positieve lading erop." },
+    { expr: "3*eps0*V*rho2/(d*(2*rho1 + rho2))", hint: "Er is aan beide kanten van b een veld. De lading geeft de sprong van het veld over het grensvlak, E2 min E1, niet het veld aan één kant." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een stationaire stroom door materialen met een verschillende soortelijke weerstand heeft verschillende velden nodig, en een veld kan alleen van de ene waarde naar de andere veranderen over een laag lading. De wet van Gauss geeft de lading uit de sprong van het veld.
+
+<Step title="De wet van Gauss bij een grensvlak">
+
+Neem een plat pillendoosje waarvan de vlakken de oppervlakte $A'$ hebben, dwars door een grensvlak, met beide velden positief gerekend naar rechts. De flux naar buiten is $(E_\text{right} - E_\text{left})A'$, en de lading binnenin is $\sigma A'$, dus
+
+<Formula label="Lading op een grensvlak" tex="\sigma = \varepsilon_0\,(E_\text{right} - E_\text{left})" cite="reading1" at="Section 6.7.8, p. 17 (the notes say to use Gauss's law; our own solution)" />
+
+</Step>
+
+<Step title="De vier grensvlakken">
+
+Met de stroom van onderdeel (c) is $J = I/A = 3V/[d(2\rho_1 + \rho_2)]$, dus $E_1 = \rho_1 J$ en $E_2 = \rho_2 J$. In de platen is het veld nul. Dan
+
+<Formula label="Ladingen op de grensvlakken" tex="\sigma_a = -\sigma_d = \frac{3\varepsilon_0 V \rho_1}{d\,(2\rho_1 + \rho_2)}, \qquad \sigma_b = -\sigma_c = \frac{3\varepsilon_0 V (\rho_2 - \rho_1)}{d\,(2\rho_1 + \rho_2)}" cite="reading1" at="Section 6.7.8, p. 17 (our own solution)" />
+
+Bij a springt het veld van 0 naar $E_1$; bij b van $E_1$ naar $E_2$; bij c van $E_2$ terug naar $E_1$; bij d van $E_1$ naar 0.
+
+</Step>
+
+<Step title="Controle">
+
+De vier ladingen zijn samen nul: het blok als geheel is neutraal. Met $\rho_1 = \rho_2$ dragen de binnenste grensvlakken geen lading, en dragen de buitenste $\pm\varepsilon_0 V/d$, de lading van een plaatcondensator (parallel-plate capacitor) met de afstand $d$ tussen de platen. Voor $\rho_2 > \rho_1$, zoals in de bereiken van de vakken, is $\sigma_b$ positief.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={4}>
+
+Wat worden deze uitkomsten als de middelste laag veel meer weerstand heeft dan de buitenste, $\rho_2 \gg \rho_1$? Maak je keuze in het vak.
+
+<Answer id="p3-e" label="Als de middelste laag veel meer weerstand heeft:"
+  choices={[
+    "gaan de stroom en elk veld naar nul, dus verdwijnen alle vier de ladingen op de grensvlakken",
+    "valt bijna heel $V$ over de middelste laag; de ladingen op de grensvlakken a en d gaan naar nul, terwijl b en c ongeveer +3ε₀V/d en −3ε₀V/d dragen, zoals de platen van een condensator waarvan de middelste laag de ruimte tussen de platen is",
+    "wordt het potentiaalverschil gelijk over de drie lagen verdeeld, en worden de vier ladingen op de grensvlakken gelijk",
+    "valt bijna heel $V$ over de twee buitenste lagen; de ladingen op de grensvlakken b en c gaan naar nul, terwijl a en d ongeveer +3ε₀V/d en −3ε₀V/d dragen"
+  ]}
+  answer={1} />
+
+<Solution>
+
+**Het idee.** Neem de limiet in elke uitkomst van de onderdelen (b) tot en met (d).
+
+<Step title="De limiet">
+
+$R \to \rho_2 d/(3A)$: de middelste laag is bijna de hele weerstand. De spanningsval erover nadert $V$, en die over de buitenste lagen nadert nul. De stroom $J = 3V/[d(2\rho_1 + \rho_2)]$ gaat wel naar nul, maar $E_2 = \rho_2 J$ nadert $3V/d$, de hele $V$ over de dikte $d/3$, terwijl $E_1$ naar nul gaat. Dus $\sigma_a$ en $\sigma_d$ verdwijnen, en $\sigma_b \to 3\varepsilon_0 V/d$, $\sigma_c \to -3\varepsilon_0 V/d$.
+
+</Step>
+
+<Step title="Wat het betekent">
+
+De buitenste lagen geleiden nu, vergeleken met de middelste, zo goed dat ze werken als verlengstukken van de metalen platen: het blok gedraagt zich als een condensator waarvan de platen de twee binnenste grensvlakken zijn, op een afstand $d/3$ van elkaar, met een kleine lekstroom (leakage current) door de ruimte ertussen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Twee batterijen, in serie of parallel" points={15}>
+
+(Collegeaantekeningen, hoofdstuk 7, aanvullende opgave 7.11.1, pagina's 25 en 26.) Twee identieke batterijen, elk met emk $\varepsilon$ en inwendige weerstand $r$, sturen een stroom door een weerstand $R$. In de eerste kring staan de batterijen in serie: de positieve pool (terminal) van de ene is verbonden met de negatieve pool van de andere, en $R$ verbindt de twee vrije polen. In de tweede kring staan ze parallel: hun positieve polen zijn met elkaar verbonden, hun negatieve polen zijn met elkaar verbonden, en $R$ verbindt de twee verbonden paren.
+
+<Part label="a" points={5}>
+
+Geef op je schets een richting voor de stroom aan en gebruik de lusregel van Kirchhoff (Kirchhoff's loop rule) om de stroom $I_s$ door $R$ in de serieschakeling te bepalen, uitgedrukt in $\varepsilon$, $r$ en $R$. Typ hem in het vak.
+
+<Hint>
+
+Er is één lus. Loop hem één keer rond: twee stijgingen met $\varepsilon$, en drie dalingen, één voor elke weerstand waar de stroom doorheen gaat.
+
+</Hint>
+
+<Answer id="p4-a" label="$I_s =$" expr="2*eps/(R + 2*r)"
+  vars={{ eps: [1, 12], R: [3, 10], r: [0.1, 2] }}
+  names={{ eps: "\\varepsilon" }}
+  mistakes={[
+    { expr: "2*eps/(R + r)", hint: "Elke batterij heeft haar eigen inwendige weerstand, en de stroom gaat door allebei." },
+    { expr: "eps/(R + 2*r)", hint: "In serie tellen de twee emk's op: als je de lus één keer rondgaat, stijg je door beide batterijen heen." },
+    { expr: "2*eps/R", hint: "Zo laat je de inwendige weerstanden weg, en ook daar gaat de stroom doorheen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In serie gaat dezelfde stroom door alles: door beide batterijen en door $R$.
+
+<Step title="De lus">
+
+Loop de lus rond in de richting van de stroom, vanaf de negatieve pool van de eerste batterij: stijging $\varepsilon$, daling $I_s r$, stijging $\varepsilon$, daling $I_s r$, daling $I_s R$. De som is nul:
+
+<Formula label="Serieschakeling" tex="2\varepsilon - 2I_s r - I_s R = 0, \qquad I_s = \frac{2\varepsilon}{R + 2r}" cite="mit" at="Section 7.11.1, p. 25 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Met $r = 0$ is dit $2\varepsilon/R$, de stroom uit één batterij met emk $2\varepsilon$, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal de stroom $I_p$ door $R$ in de parallelschakeling, uitgedrukt in $\varepsilon$, $r$ en $R$, en typ hem in het vak.
+
+<Hint>
+
+De twee batterijen zijn identiek, dus vanwege de symmetrie voert elke batterij de helft van de stroom door $R$. Schrijf de lusregel op voor de lus door één batterij en $R$.
+
+</Hint>
+
+<Answer id="p4-b" label="$I_p =$" expr="2*eps/(2*R + r)"
+  vars={{ eps: [1, 12], R: [3, 10], r: [0.1, 2] }}
+  names={{ eps: "\\varepsilon" }}
+  mistakes={[
+    { expr: "eps/(R + r)", hint: "Dat is de stroom uit één batterij alleen. Met twee parallel voert elke batterij maar de helft van de stroom, dus gaat er in elke batterij minder spanning verloren." },
+    { expr: "2*eps/(R + r)", hint: "Parallel tellen de emk's niet op: het potentiaalverschil over het verbonden paar is hoogstens één emk." },
+    { expr: "eps/(R + 2*r)", hint: "Parallel combineren de inwendige weerstanden als parallelle weerstanden, tot r/2, niet in serie." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Parallel voert elke batterij de helft van de stroom, dus de potentiaal die in elke batterij verloren gaat, is $(I_p/2)\,r$.
+
+<Step title="De lus">
+
+De lus door één batterij en $R$: stijging $\varepsilon$, daling $(I_p/2)r$ in de batterij, daling $I_p R$ over de weerstand.
+
+<Formula label="Parallelschakeling" tex="\varepsilon - \frac{I_p}{2}\,r - I_p R = 0, \qquad I_p = \frac{\varepsilon}{R + r/2} = \frac{2\varepsilon}{2R + r}" cite="mit" at="Section 7.11.1, p. 25 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+De tweede vorm laat zien dat het paar werkt als één batterij met emk $\varepsilon$ en inwendige weerstand $r/2$: de twee inwendige weerstanden staan parallel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Voor welke waarden van $r$ en $R$ zijn de twee stromen gelijk, en wanneer is elk van de twee groter? Maak je keuze in het vak.
+
+<Hint>
+
+Beide stromen hebben $2\varepsilon$ in de teller. Vergelijk hun noemers (denominators).
+
+</Hint>
+
+<Answer id="p4-c" label="Wat is juist?"
+  choices={[
+    "De stromen zijn gelijk als $R = r$; de parallelschakeling geeft de grootste stroom als $R > r$.",
+    "De serieschakeling geeft altijd de grootste stroom, omdat haar emk twee keer zo groot is.",
+    "De stromen zijn gelijk als $R = r$; de serieschakeling geeft de grootste stroom als $R > r$.",
+    "De stromen zijn gelijk als $R = 2r$; de serieschakeling geeft de grootste stroom als $R > 2r$."
+  ]}
+  answer={2} />
+
+<Solution>
+
+**Het idee.** De grootste stroom heeft de kleinste noemer.
+
+<Step title="Vergelijk">
+
+$I_s > I_p$ als $R + 2r < 2R + r$, dat wil zeggen als $R > r$. De stromen zijn gelijk als $R = r$, en de parallelschakeling wint als $R < r$.
+
+</Step>
+
+<Step title="Wat het betekent">
+
+Een grote weerstand buiten de batterijen beperkt de stroom, dus het verdubbelen van de emk (serie) helpt dan het meest. Een kleine weerstand buiten de batterijen laat de inwendige weerstanden de doorslag geven, dus het halveren daarvan (parallel) helpt dan het meest. Voorbeeld (van ons): met $\varepsilon = 1.5$ V en $r = 0.5$ Ω krijgt een lamp van 10 Ω in serie $3/11 = 0.273$ A, maar parallel slechts $3/20.5 = 0.146$ A.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Drie batterijen en drie weerstanden" points={15}>
+
+(Collegeaantekeningen, hoofdstuk 7, aanvullende opgave 7.11.2, pagina 26.) Drie takken (branches) komen samen in een bovenste knooppunt T en een onderste knooppunt B. Laat de inwendige weerstand van de batterijen weg.
+
+- De linkertak loopt van B naar T. Hij bevat, in deze volgorde, een batterij van 10 V met haar negatieve pool naar B, een weerstand van 2,0 Ω, en een batterij van 20 V met haar positieve pool naar de weerstand (haar negatieve pool naar T).
+- De middelste tak is een weerstand van 4,0 Ω tussen T en B.
+- De rechtertak loopt van T naar B. Hij bevat een weerstand van 5,0 Ω en daarna een batterij van 30 V met haar positieve pool naar de weerstand (haar negatieve pool naar B).
+
+Bepaal de stroom door elk van de drie weerstanden, in ampère, en de richting waarin hij loopt: de weerstand van 2,0 Ω in het eerste vak, die van 4,0 Ω in het tweede en die van 5,0 Ω in het derde.
+
+<Hint>
+
+Geef elke tak een stroom, met een richting die je zelf kiest, en schrijf de knooppuntsregel (junction rule) op bij T. Je hebt nog twee vergelijkingen nodig: één lusregel voor de linker- en de middelste tak, één voor de middelste en de rechtertak.
+
+</Hint>
+
+<Hint>
+
+Een snellere weg: noem de potentiaal van T, gemeten vanaf B, $U$. Druk dan elke takstroom uit in $U$, en tel ze op bij T.
+
+</Hint>
+
+<Hint>
+
+In de linkertak werken de twee batterijen elkaar tegen. Als je van B naar T gaat, stijgt de potentiaal met 10 V over de eerste en daalt hij met 20 V over de tweede.
+
+</Hint>
+
+<Answer id="p5-a" label="Stroom door de weerstand van 2,0 Ω:" value="5.53" unit="A" tolerance="2%" calc="p5-I2ohm" />
+
+<Answer id="p5-b" label="Stroom door de weerstand van 4,0 Ω:" value="0.263" unit="A" tolerance="2%" calc="p5-I4ohm" />
+
+<Answer id="p5-c" label="Stroom door de weerstand van 5,0 Ω:" value="5.79" unit="A" tolerance="2%" calc="p5-I5ohm" />
+
+<Solution>
+
+**Het idee.** Met maar twee knooppunten legt één onbekende potentiaal de hele kring vast: elke takstroom volgt eruit, en de knooppuntsregel legt hem vast.
+
+<Step title="Takstromen uitgedrukt in de potentiaal van $T$">
+
+Zet B op potentiaal nul en T op $U$. Reken elke stroom positief als hij T in loopt:
+
+- Linkertak, van B naar T: de potentiaal stijgt met 10 V, daalt met $2.0\,\Omega \times I_L$ over de weerstand, en daalt met 20 V. Dus $0 + 10 - 2I_L - 20 = U$, wat $I_L = (-10 - U)/2$ geeft (in ampère, met $U$ in volt).
+- Rechtertak, van B omhoog door de batterij van 30 V naar de weerstand van 5,0 Ω en T in: $0 + 30 - 5I_R = U$, dus $I_R = (30 - U)/5$.
+- Middelste tak: de stroom die van T naar beneden naar B loopt, is $I_M = U/4$.
+
+</Step>
+
+<Step title="De knooppuntsregel bij $T$">
+
+Wat erin loopt, is gelijk aan wat eruit loopt:
+
+<Formula label="Knooppuntsregel bij $T$" tex="\frac{-10 - U}{2} + \frac{30 - U}{5} = \frac{U}{4}, \qquad U = \frac{20}{19}\ \text{V} = 1.053\ \text{V}" cite="mit" at="Section 7.11.2, p. 26 (our own solution)" />
+
+</Step>
+
+<Step title="De stromen">
+
+$I_M = 1.053/4 = 0.263$ A, naar beneden door de weerstand van 4,0 Ω. $I_R = (30 - 1.053)/5 = 5.79$ A, door de weerstand van 5,0 Ω naar T toe. $I_L = (-10 - 1.053)/2 = -5.53$ A: het minteken zegt dat deze stroom de andere kant op loopt, van T naar beneden door de linkertak, dus er loopt 5,53 A door de weerstand van 2,0 Ω, van de batterij van 20 V naar die van 10 V.
+
+</Step>
+
+<Step title="Controle">
+
+Bij T: 5,79 A erin van rechts, 5,53 A eruit naar links en 0,263 A naar beneden door het midden, en $5.53 + 0.263 = 5.79$. Een controle met een lus: van T naar beneden door de linkertak stijgt de potentiaal met 20 V en daalt hij met 10 V, netto 10 V, die de stroom de kant op duwt waarin hij loopt. Naar beneden door de linkertak en via de middelste weer omhoog luidt de lusregel dan $10 - 2.0 \times 5.53 + 4.0 \times 0.263 = 10 - 11.05 + 1.05 = 0$.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Een condensator opladen via een netwerk" points={20}>
+
+(Collegeaantekeningen, hoofdstuk 7, aanvullende opgave 7.11.5, pagina 27, en begripsvraag 3 van paragraaf 7.10, pagina 25.) Een batterij met emk $\varepsilon = 40$ V, een open schakelaar (switch) S en een weerstand $R_1 = 8.0$ Ω staan in serie. Vanaf het verre uiteinde van $R_1$ lopen twee takken naast elkaar terug naar de batterij: de ene is alleen een weerstand $R_2 = 6.0$ Ω; de andere is een weerstand $R_3 = 4.0$ Ω in serie met een condensator $C = 4.0\ \mu\text{F}$. De condensator is ongeladen, en de batterij heeft geen inwendige weerstand. Bij $t = 0$ wordt de schakelaar gesloten.
+
+<Part label="a" points={10}>
+
+Bepaal de stroom door elke weerstand vlak nadat de schakelaar is gesloten, in ampère: door $R_1$ in het eerste vak, $R_2$ in het tweede en $R_3$ in het derde.
+
+<Hint>
+
+Op het eerste moment draagt de condensator geen lading, dus er staat geen potentiaalverschil over. Waarop lijkt hij dan?
+
+</Hint>
+
+<Hint>
+
+Als de condensator werkt als een gewone draad, staan $R_2$ en $R_3$ parallel, en dat paar staat in serie met $R_1$.
+
+</Hint>
+
+<Answer id="p6-a1" label="$I_1 =$" value="3.85" unit="A" tolerance="2%" calc="p6-I1-0" />
+
+<Answer id="p6-a2" label="$I_2 =$" value="1.54" unit="A" tolerance="2%" calc="p6-I2-0" />
+
+<Answer id="p6-a3" label="$I_3 =$" value="2.31" unit="A" tolerance="2%" calc="p6-I3-0" />
+
+<Solution>
+
+**Het idee.** De lading op een condensator kan niet verspringen, dus vlak nadat de schakelaar sluit, is de condensator nog leeg en staat er $q/C = 0$ over: op dat moment is hij een draad.
+
+<Step title="De vervangingsweerstand (equivalent resistance)">
+
+$R_2$ en $R_3$ parallel: $6.0 \times 4.0/(6.0 + 4.0) = 2.4$ Ω. In serie met $R_1$: $10.4$ Ω.
+
+</Step>
+
+<Step title="De stromen">
+
+$I_1 = 40/10.4 = 3.85$ A. Over het paar staat $3.846 \times 2.4 = 9.23$ V, dus $I_2 = 9.23/6.0 = 1.54$ A en $I_3 = 9.23/4.0 = 2.31$ A. Controle met de knooppuntsregel: $1.54 + 2.31 = 3.85$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de eindlading (final charge) op de condensator, in microcoulomb, en typ die in het vak.
+
+<Hint>
+
+Na lange tijd is de condensator vol en loopt er geen stroom meer in. Welke weerstanden voeren dan nog stroom, en welk potentiaalverschil heeft de condensator dan gemeen met die weerstanden?
+
+</Hint>
+
+<Answer id="p6-b" label="$Q_\text{final} =$" value="68.6" unit="μC" tolerance="2%" calc="p6-Qfinal" />
+
+<Solution>
+
+**Het idee.** Als de condensator vol is, voert zijn tak geen stroom: in de stationaire toestand is hij een onderbreking van de kring.
+
+<Step title="De stationaire stroom">
+
+Alleen $R_1$ en $R_2$ voeren stroom, in serie: $I = 40/(8.0 + 6.0) = 2.857$ A.
+
+</Step>
+
+<Step title="De lading">
+
+Er loopt geen stroom door $R_3$, dus er valt geen spanning over, en de condensator heeft hetzelfde potentiaalverschil als $R_2$: $2.857 \times 6.0 = 17.14$ V. Dus
+
+<Formula label="Eindlading op de condensator" tex="Q_\text{final} = C\,\frac{\varepsilon R_2}{R_1 + R_2} = (4.0\ \mu\text{F})(17.14\ \text{V}) = 68.6\ \mu\text{C}" cite="mit" at="Section 7.11.5, p. 27 (our own solution)" />
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+(Onze toevoeging.) Hoe lang duurt het opladen? Bepaal de tijdconstante $\tau$ van de kring, in microseconden, en typ die in het vak.
+
+<Hint>
+
+Noem $V_C$ het potentiaalverschil over de condensator en $I_3 = C\,dV_C/dt$ de stroom die hem in loopt. Schrijf de knooppuntsregel op waar de takken samenkomen, en een lusregel voor elke tak, en elimineer alles behalve $V_C$.
+
+</Hint>
+
+<Hint>
+
+Je zou moeten uitkomen op een vergelijking van de vorm $\tau\,dV_C/dt = V_\text{final} - V_C$. De tijdconstante is niet $R_3 C$: de stroom die de condensator in loopt, gaat ook door $R_1$ en $R_2$.
+
+</Hint>
+
+<Answer id="p6-c" label="$\tau =$" value="29.7" unit="μs" tolerance="2%" calc="p6-tau" />
+
+<Solution>
+
+**Het idee.** Breng de kring terug tot één vergelijking van de eerste orde (first-order equation) voor het potentiaalverschil over de condensator; de factor vóór de afgeleide is de tijdconstante.
+
+<Step title="De vergelijkingen">
+
+Noem $U$ de potentiaal waar de takken samenkomen, gemeten vanaf de negatieve pool van de batterij. Dan is $I_1 = (\varepsilon - U)/R_1$, $I_2 = U/R_2$ en $U = V_C + R_3 I_3$. De knooppuntsregel $I_1 = I_2 + I_3$ geeft $U = (\varepsilon/R_1 - I_3)\,R_1R_2/(R_1 + R_2)$. Stel je de twee uitdrukkingen voor $U$ aan elkaar gelijk, met $I_3 = C\,dV_C/dt$, dan krijg je:
+
+<Formula label="Oplaadvergelijking van het netwerk" tex="\left(R_3 + \frac{R_1R_2}{R_1 + R_2}\right) C\,\frac{dV_C}{dt} = \frac{\varepsilon R_2}{R_1 + R_2} - V_C" cite="mit" at="Section 7.11.5, p. 27 (our addition and solution)" />
+
+</Step>
+
+<Step title="De tijdconstante">
+
+De factor vóór $dV_C/dt$ is
+
+<Formula label="Tijdconstante van het netwerk" tex="\tau = \left(R_3 + \frac{R_1R_2}{R_1 + R_2}\right) C = (4.0 + 3.43)\ \Omega \times 4.0\ \mu\text{F} = 29.7\ \mu\text{s}" cite="mit" at="Section 7.11.5, p. 27 (our addition and solution)" />
+
+De condensator ziet $R_3$ in serie met $R_1$ en $R_2$ parallel (de batterij telt hier als een draad). De eindwaarde rechts is het potentiaalverschil van onderdeel (b), zoals het moet.
+
+</Step>
+
+<Step title="Controle">
+
+De oplossing is $V_C = V_\text{final}(1 - e^{-t/\tau})$, dus de beginstroom naar de condensator is $C V_\text{final}/\tau = Q_\text{final}/\tau = 68.57\ \mu\text{C}/29.71\ \mu\text{s} = 2.31$ A, de $I_3$ van onderdeel (a). Na ongeveer $5\tau \approx 150\ \mu$s is de condensator vrijwel vol.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+(Begripsvraag 3 van de aantekeningen vraagt of de weerstand van een RC-kring de grootste lading beïnvloedt die de condensator kan dragen; hier wordt ze op deze kring toegepast.) Welke van de drie weerstanden zou de eindlading op de condensator veranderen als zijn waarde werd veranderd? Maak je keuze in het vak.
+
+<Answer id="p6-d" label="De eindlading hangt af van:"
+  choices={[
+    "$R_1$ en $R_2$, maar niet van $R_3$",
+    "alleen $R_3$, de weerstand in de eigen tak van de condensator",
+    "alle drie de weerstanden",
+    "geen van de drie: de eindlading is altijd Cε"
+  ]}
+  answer={0} />
+
+<Solution>
+
+**Het idee.** De eindlading wordt bepaald door de stationaire toestand, waarin de tak van de condensator geen stroom voert.
+
+<Step title="Lees het af">
+
+$Q_\text{final} = C\varepsilon R_2/(R_1 + R_2)$ bevat $R_1$ en $R_2$ maar niet $R_3$: zonder stroom door $R_3$ aan het eind valt er geen spanning over. $R_3$ verandert alleen hoe snel de condensator vol raakt, via $\tau$. In de eenvoudige RC-kring van de les, waar de condensator alleen met één weerstand in serie staat, hangt de eindlading $C\varepsilon$ helemaal niet van die weerstand af (begripsvraag 3 van de aantekeningen); hier bepaalt de spanningsdeler van $R_1$ en $R_2$ het uiteindelijke potentiaalverschil over de condensator.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
