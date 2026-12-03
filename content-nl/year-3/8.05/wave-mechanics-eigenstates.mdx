@@ -1,0 +1,132 @@
+---
+translatedFrom: "31644f537ac9"
+status: reviewed
+title: "Golfmechanica: de vergelijking van Schrödinger en energie-eigentoestanden"
+summary: "8.05 begint met een zorgvuldige herhaling van de golfmechanica (wave mechanics). De golffunctie (wavefunction) moet complex zijn; de vergelijking van Schrödinger (Schrödinger equation) is van de eerste orde in de tijd (first order in time) en lineair (linear); de kans (probability) is behouden (conserved), met een stroom (current) die de stroming ervan volgt; en golffuncties die met een constante factor verschillen, beschrijven dezelfde toestand (state). Stationaire toestanden (stationary states) leiden tot de tijdonafhankelijke vergelijking (time-independent equation), waarvan de oplossingen vastliggen door ψ en ψ′ in één punt. Met redelijke voorwaarden aan potentialen (potentials) en golffuncties zijn de energie-eigentoestanden (energy eigenstates) orthonormaal (orthonormal) en volledig (complete). Daarmee is de tijdsevolutie (time evolution) voor elke begintoestand (initial state) opgelost, en volgt ⟨H⟩ = Σ|b_n|²E_n."
+quiz:
+  - question: "Waarom moet een oplossing van de vergelijking van Schrödinger complex zijn?"
+    choices: ["Als Ψ reëel was, zou de linkerkant iħ∂Ψ/∂t imaginair zijn en de rechterkant reëel", "Omdat kansen complex zijn", "Omdat de potentiaal complex is", "Dat hoeft niet; reële oplossingen komen vaak voor"]
+    explanation: "Bij een reële potentiaal is de rechterkant $\\hat H\\Psi$ reëel voor reële $\\Psi$, maar $i\\hbar\\,\\partial\\Psi/\\partial t$ zou imaginair zijn; beide kanten zouden nul moeten zijn, en dan blijft alleen een statische toestand met energie nul over, geen algemene oplossing. (De tijdonafhankelijke $\\psi(x)$ kan wel reëel zijn.)"
+  - question: "Een oplossing van de tijdonafhankelijke vergelijking van Schrödinger heeft in een zeker punt ψ(x₀) = 0 en ψ′(x₀) = 0, bij een reguliere potentiaal. Wat volgt daaruit?"
+    choices: ["ψ = 0 overal", "x₀ is een knoop", "ψ is een gebonden toestand", "E moet nul zijn"]
+    explanation: "Een vergelijking van de tweede orde ligt vast door $\\psi$ en $\\psi'$ in één punt; beginwaarden die nul zijn, geven de nuloplossing. Een oplossing die niet nul is en ergens nul wordt, gaat dus door nul met $\\psi' \\ne 0$."
+  - question: "Als $\\Psi(x, 0) = \\sum b_n\\psi_n(x)$ in energie-eigentoestanden, wat is dan $\\Psi(x, t)$?"
+    choices: ["$\\sum b_ne^{-iE_nt/\\hbar}\\psi_n(x)$", "$e^{-iE_0t/\\hbar}\\sum b_n\\psi_n(x)$", "$\\sum b_n\\psi_n(x)$, ongewijzigd", "$\\sum|b_n|^2\\psi_n(x)$"]
+    explanation: "Elke term met zijn eigen fase is een oplossing van de vergelijking van Schrödinger; de som is dat ook en stemt overeen met de begintoestand, dus wegens de uniciteit is ze de oplossing."
+  - question: "Wat is $\\langle\\hat H\\rangle$ voor een genormeerde toestand $\\sum b_n\\psi_n$?"
+    choices: ["$\\sum|b_n|^2E_n$, onafhankelijk van de tijd", "$\\sum b_nE_n$", "$E_0$", "Ze oscilleert in de tijd"]
+    explanation: "Door de orthonormaliteit vallen de kruistermen weg, en er blijft een gewogen gemiddelde van de energieën over; de fasen heffen elkaar op, zoals behoud van energie vereist."
+flashcards:
+  - front: "Orthonormaliteit en volledigheid van energie-eigentoestanden"
+    back: "$\\int\\psi_m^*\\psi_n\\,dx = \\delta_{mn}$ (som over de ruimte, labels vast); $\\sum_n\\psi_n^*(x')\\psi_n(x) = \\delta(x - x')$ (som over de labels, plaatsen vast)."
+  - front: "Voorwaarden aan potentialen en golffuncties (8.05)"
+    back: "Potentialen mogen discontinu zijn in losse punten, onbegrensd zijn en deltafuncties bevatten (niet hun afgeleiden). Golffuncties: $\\psi$ continu en begrensd, $\\psi'$ begrensd; normeerbaar voor gebonden toestanden, maar impulseigentoestanden zijn ook toegestaan."
+  - front: "Ontwikkelingscoëfficiënten"
+    back: "$b_n = \\int\\psi_n^*(x)\\Psi(x, 0)\\,dx$; dan $\\Psi(x, t) = \\sum b_ne^{-iE_nt/\\hbar}\\psi_n(x)$."
+leadsTo:
+  - "Eigenschappen van het spectrum in één dimensie en het variatieprincipe."
+---
+
+Quantum Physics II begint met een zorgvuldige herhaling van de golfmechanica van 8.04: wat de vergelijking van Schrödinger wel en niet zegt, welke golffuncties en potentialen zijn toegestaan, en de twee eigenschappen van energie-eigentoestanden, orthonormaliteit en volledigheid, waarop al het andere rust (transcript, pagina's 1–22; aantekeningen, paragrafen 1–2). (Het materiaal van MIT voor dit college bestaat uit het opgenomen college van Zwiebach en zijn aantekeningen "Wave Mechanics"; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.) Veel ervan herhaalt de pagina's van 8.04 over de [vergelijking van Schrödinger](/courses/8-04/schrodinger-equation), de [kansstroom](/courses/8-04/probability-current) (probability current) en [stationaire toestanden](/courses/8-04/stationary-states).
+
+## De vergelijking van Schrödinger
+
+Voor een niet-relativistisch (non-relativistic) deeltje in één dimensie, in een potentiaal die van de tijd mag afhangen (transcript, pagina 1):
+
+<Formula label="Vergelijking van Schrödinger" tex="i\hbar\frac{\partial\Psi}{\partial t}(x, t) = \left(-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V(x, t)\right)\Psi(x, t)" cite="reading1" at="p. 1" />
+
+**$\Psi$ moet complex zijn.** Bij een reële potentiaal zou een reële $\Psi$ de rechterkant reëel maken en de linkerkant imaginair. Dat is anders dan in het elektromagnetisme, waar complexe velden, zoals een circulair gepolariseerde golf (circularly polarized wave), alleen een hulpmiddel zijn en je altijd het reële deel (real part) bedoelt: hier is de $i$ wezenlijk (transcript, pagina's 1–2).
+
+Drie basiseigenschappen (transcript, pagina's 2–4):
+
+- **Eerste orde in de tijd**: als je $\Psi(x, t_0)$ kent voor alle $x$, ligt $\Psi$ op alle latere tijdstippen vast.
+- **Lineair**: als $\Psi_1$ en $\Psi_2$ oplossingen zijn, dan is $a_1\Psi_1 + a_2\Psi_2$ dat ook, voor willekeurige complexe $a_1$, $a_2$.
+- **Kans.** De aantekeningen schrijven de kansdichtheid (probability density) als een schrijfletter P, die ook met $\rho$ wordt aangeduid; deze pagina gebruikt die tweede schrijfwijze. $\rho(x, t)\,dx = |\Psi(x, t)|^2dx$ is de kans om het deeltje tussen $x$ en $x + dx$ te vinden, dus voor een enkel deeltje moet $\int|\Psi|^2dx = 1$ op elk tijdstip, en $\Psi$ heeft als eenheid $1/\sqrt{\text{lengte}}$.
+
+<Formula label="Kansdichtheid en normering" tex="\rho(x, t) = \Psi^*(x, t)\Psi(x, t) = |\Psi(x, t)|^2, \qquad \int_{-\infty}^{\infty}|\Psi(x, t)|^2\,dx = 1" cite="reading2" at="eqs. (1.4), (1.6)" />
+
+Blijft de normering (normalization) behouden in de loop van de tijd? Zwiebach laat dit als korte rekenopgave aan de lezer over: laat zien dat $\frac{d}{dt}\int|\Psi|^2dx = 0$, met de vergelijking en haar complex geconjugeerde (complex conjugate). Bij de partiële integratie (integration by parts) vallen randtermen (boundary terms) weg; daarvoor moet $\Psi \to 0$ in het oneindige en moet $\partial\Psi/\partial x$ begrensd (bounded) zijn (transcript, pagina's 4–6).
+
+**De kansstroom** (transcript, pagina's 6–7):
+
+<Formula label="Kansstroom en behoud" tex="J(x, t) = \frac{\hbar}{m}\,\text{Im}\left(\Psi^*\frac{\partial\Psi}{\partial x}\right), \qquad \frac{\partial J}{\partial x} + \frac{\partial\rho}{\partial t} = 0, \qquad \frac{dP_{ab}}{dt} = J(a, t) - J(b, t)" cite="reading2" at="eqs. (1.9), (1.12), (1.14)" />
+
+de tegenhanger van het ladingsbehoud (charge conservation): de kans $P_{ab}$ om het deeltje tussen $a$ en $b$ te vinden, verandert alleen door stroming door de uiteinden.
+
+**Equivalente golffuncties** (transcript, pagina 8). $\Psi_1$ en $\Psi_2$ beschrijven dezelfde fysica als $\Psi_1 = c\Psi_2$ voor een complexe constante $c$; als beide genormeerd zijn, is $c$ een fase (phase). Elke observabele (observable) moet voor beide hetzelfde antwoord geven.
+
+## Stationaire toestanden
+
+Neem $V$ onafhankelijk van de tijd en schrijf de vergelijking als $i\hbar\,\partial\Psi/\partial t = \hat H\Psi$, met de hamiltoniaan (Hamiltonian operator) $\hat H = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V(x)$. Een **stationaire toestand** met energie $E$ (een reëel getal) heeft de vorm (transcript, pagina 9)
+
+<Formula label="Stationaire toestand" tex="\Psi(x, t) = e^{-iEt/\hbar}\,\psi(x)" cite="reading1" at="p. 9" />
+
+Zijn kansdichtheid en stroom hangen niet van de tijd af, en de verwachtingswaarde (expectation value) van elke tijdonafhankelijke operator evenmin. Invullen in de vergelijking geeft de **tijdonafhankelijke vergelijking van Schrödinger** (transcript, pagina 10):
+
+<Formula label="Tijdonafhankelijke vergelijking van Schrödinger" tex="\hat H\psi(x) = E\psi(x), \qquad -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + V(x)\psi(x) = E\psi(x)" cite="reading2" at="eqs. (2.9), (2.10)" />
+
+Hier mag $\psi$ reëel zijn. Omdat het een vergelijking van de tweede orde (second-order equation) is, ligt de oplossing vast zodra $\psi(x_0)$ en $\psi'(x_0)$ in één punt gegeven zijn, voor elke redelijke $V$ (transcript, pagina 11). In het bijzonder: als $\psi(x_0) = \psi'(x_0) = 0$, dan is $\psi = 0$ overal (transcript, pagina's 11–12): een oplossing die niet nul is, kan nul alleen bereiken met een helling (slope) die niet nul is.
+
+Een oplossing is een **energie-eigentoestand**, de verzameling toegestane waarden van $E$ is het **spectrum**, en een energie met meer dan één oplossing is **ontaard** (degenerate), zie transcript, pagina 12. Normeerbaarheid (normalizability) laat vaak alleen bepaalde waarden van $E$ toe.
+
+**Wat is toegestaan** (transcript, pagina's 12–13). Potentialen mogen in losse punten discontinu zijn, zoals bij de eindig diepe rechthoekige put (finite square well), onbegrensd zijn, zoals bij de oscillator, en deltafuncties (delta functions) bevatten, maar niet hun afgeleiden of machten; de aantekeningen staan ook harde wanden (hard walls) toe, zoals bij de oneindig diepe rechthoekige put (infinite square well). Van golffuncties nemen we aan dat ze voldoen aan
+
+<Formula label="Voorwaarden aan golffuncties" tex="\psi(x)\ \text{continu en begrensd}, \qquad \psi'(x)\ \text{begrensd}" cite="reading2" at="eq. (2.12)" />
+
+Normeerbaarheid wordt in het algemeen niet geëist, omdat impulseigentoestanden (momentum eigenstates) $e^{ipx/\hbar}$, die niet te normeren zijn, te nuttig zijn om uit te sluiten.
+
+## Orthonormaliteit en volledigheid
+
+Rangschik de eigentoestanden (eigenstates) naar energie, $E_0 \le E_1 \le E_2 \le \dots$ (geteld vanaf 0, zoals in het college; de aantekeningen beginnen bij 1), met $\hat H\psi_n = E_n\psi_n$ (transcript, pagina 14). Zie functies als vectoren met oneindig veel componenten, één per punt; hun inproduct (dot product) is een integraal, en de eigentoestanden kunnen **orthonormaal** worden gekozen (transcript, pagina 15):
+
+<Formula label="Orthonormaliteit" tex="\int_{-\infty}^{\infty}\psi_m^*(x)\,\psi_n(x)\,dx = \delta_{mn}" cite="reading2" at="eq. (2.16)" />
+
+Ze zijn ook **volledig**: elke redelijke functie kan erin worden ontwikkeld (expanded), $\psi(x) = \sum_nb_n\psi_n(x)$ met complexe $b_n$, een resultaat dat wiskundigen bewijzen voor dit soort vergelijkingen, die van Sturm en Liouville (transcript, pagina 16).
+
+**De tijdsevolutie opgelost** (transcript, pagina's 16–17). Als de toestand bij $t = 0$ gelijk is aan $\sum_nb_n\psi_n(x)$, geef dan elke term zijn eigen fase:
+
+<Formula label="Tijdsevolutie door ontwikkeling" tex="\Psi(x, t) = \sum_n b_n\,e^{-iE_nt/\hbar}\,\psi_n(x), \qquad b_n = \int_{-\infty}^{\infty}\psi_n^*(x)\,\Psi(x, 0)\,dx" cite="reading2" at="eqs. (2.20), (2.21)" />
+
+Elke term is een oplossing van de vergelijking van Schrödinger, dus de som ook; ze stemt overeen met de begintoestand; en omdat de vergelijking van de eerste orde in de tijd is, is ze **de** oplossing. De coëfficiënten volgen uit de orthonormaliteit.
+
+**De volledigheidsrelatie** (completeness relation; transcript, pagina's 18–19). Als je $b_n$ terug invult in de ontwikkeling, krijg je $\psi(x) = \int dx'\,K(x, x')\psi(x')$ met $K(x, x') = \sum_n\psi_n^*(x')\psi_n(x)$; een integraalkern (kernel) die elke functie ongewijzigd teruggeeft, moet een deltafunctie zijn:
+
+<Formula label="Volledigheidsrelatie" tex="\sum_n\psi_n^*(x')\,\psi_n(x) = \delta(x - x')" cite="reading2" at="eq. (2.25)" />
+
+Vergelijk dit met de orthonormaliteit. Daar sommeer je over de ruimte bij vaste labels en krijg je een eenheidsmatrix (unit matrix) in de labels; hier sommeer je over de labels bij vaste plaatsen en krijg je een "eenheidsmatrix" in de plaats, de deltafunctie. De twee zijn duale uitspraken (transcript, pagina's 19–20).
+
+## Verwachtingswaarden
+
+Voor een tijdonafhankelijke operator $\hat A$ en een genormeerde toestand (transcript, pagina 20):
+
+<Formula label="Verwachtingswaarde" tex="\langle\hat A\rangle(t) = \int_{-\infty}^{\infty}\Psi^*(x, t)\,\hat A\,\Psi(x, t)\,dx" cite="reading2" at="eq. (2.26)" />
+
+die van de tijd afhangt, tenzij de toestand stationair is; een superpositie (superposition) van stationaire toestanden met verschillende energieën is niet stationair. De hamiltoniaan is de uitzondering (transcript, pagina 21):
+
+<Formula label="Verwachtingswaarde van de energie" tex="\langle\hat H\rangle = \sum_n|b_n|^2E_n" cite="reading2" at="eq. (2.28)" />
+
+een tijdonafhankelijk gewogen gemiddelde (weighted average): de energie is behouden. Tot slot kun je een niet-genormeerde $\Psi$ direct gebruiken door te delen door zijn norm (transcript, pagina's 21–22):
+
+<Formula label="Verwachtingswaarde bij een niet-genormeerde toestand" tex="\langle\hat A\rangle = \frac{\int\Psi^*\hat A\Psi\,dx}{\int\Psi^*\Psi\,dx}" cite="reading2" at="eq. (2.30)" />
+
+<WorkedExample title="Twee niveaus in een doos">
+<Problem>
+Een elektron ($m = 9.109 \times 10^{-31}$ kg) zit in een oneindig diepe rechthoekige put met breedte $a = 1$ nm, met $E_n = n^2\pi^2\hbar^2/2ma^2$ voor $n = 1, 2, \dots$ ($\hbar = 1.054572 \times 10^{-34}$ J s, $1$ eV $= 1.602177 \times 10^{-19}$ J, $h = 4.135667 \times 10^{-15}$ eV s). (a) Bereken $E_1$ en $E_2$. (b) De toestand bij $t = 0$ is $(\psi_1 + \psi_2)/\sqrt2$. Bereken $\langle\hat H\rangle$ en de trillingstijd waarmee de kansdichtheid heen en weer schommelt. (c) Bereken $\langle\hat H\rangle$ voor de niet-genormeerde toestand $3\psi_1 + 4i\psi_2$.
+</Problem>
+<Step title="(a) Energieën">
+$E_1 = \pi^2\hbar^2/2ma^2 \approx 6.025 \times 10^{-20}$ J $\approx 0.376$ eV, en $E_2 = 4E_1 \approx 1.504$ eV.
+</Step>
+<Step title="(b) Een mengsel in gelijke delen">
+$\langle\hat H\rangle = \frac12E_1 + \frac12E_2 \approx 0.940$ eV. In $|\Psi|^2$ bevat de kruisterm (cross term) de factor $e^{-i(E_2 - E_1)t/\hbar}$, dus de dichtheid herhaalt zich met een trillingstijd $h/(E_2 - E_1) \approx 4.136 \times 10^{-15}/1.128 \approx 3.67 \times 10^{-15}$ s: een paar femtoseconden.
+</Step>
+<Step title="(c) Zonder normeren">
+De norm is $9 + 16 = 25$, dus $\langle\hat H\rangle = (9E_1 + 16E_2)/25 = (9 + 64)E_1/25 = 2.92E_1 \approx 1.098$ eV. Eerst normeren, met $b_1 = 3/5$ en $b_2 = 4i/5$, geeft hetzelfde.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- De golffunctie is noodzakelijk complex; de vergelijking van Schrödinger is van de eerste orde in de tijd en lineair; $|\Psi|^2$ is een kansdichtheid, die behouden is, met stroom $J = \frac{\hbar}{m}\text{Im}(\Psi^*\,\partial\Psi/\partial x)$; $\Psi$ en $c\Psi$ zijn dezelfde toestand.
+- Stationaire toestanden $e^{-iEt/\hbar}\psi(x)$ geven $\hat H\psi = E\psi$, een vergelijking van de tweede orde die vastligt door $\psi$ en $\psi'$ in één punt.
+- Toegestane potentialen: stuksgewijs continu (piecewise continuous), mogelijk onbegrensd, met deltafuncties; golffuncties: $\psi$ continu en begrensd, $\psi'$ begrensd.
+- Eigentoestanden zijn orthonormaal en volledig ($\sum_n\psi_n^*(x')\psi_n(x) = \delta(x - x')$); de begintoestand ontwikkelen lost de tijdsevolutie op; $\langle\hat H\rangle = \sum|b_n|^2E_n$.

@@ -3253,3 +3253,45 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | integrate (a primitive) with respect to x | integreren naar x (bij vaste y) | "over" only for a definite integral or a range | 8-044-problem-set-3 |
 | leg (of a path) / sweep | het stuk / de doorgang | | 8-044-problem-set-3 |
 | exactness test (of a differential) | de toets | as in thermodynamic-variables | 8-044-problem-set-3 |
+| partition (movable wall) | de scheidingswand | kept apart from "de toestandssom" (partition function) | 8-044-problem-set-5 |
+| entropy of mixing / Gibbs paradox | de mengentropie / de paradox van Gibbs | | 8-044-problem-set-5 |
+| relabelling | de hernummering | | 8-044-problem-set-5 |
+| Curie law paramagnet (the model) | de Curieparamagneet | bare "paramagnet" stays "de paramagnetische stof" | 8-044-problem-set-4 |
+| hold (a variable) fixed | constant houden | not "vasthouden" | 8-044-problem-set-4 |
+| contours (of a density) / tilt | de niveaulijnen / de scheefstand | | 8-044-problem-set-4 |
+| torsional pendulum / perfect square / geometric mean | de torsieslinger / het volkomen kwadraat / het meetkundig gemiddelde | | 8-044-problem-set-7 |
+| sharper (more precisely defined) angle | een scherper bepaalde hoek | never "scherpere hoek" (= more acute) | 8-044-problem-set-7 |
+| stepped surface / terrace / step / kink | het getrapte kristaloppervlak / het terras / de trede / de knik | | 8-044-problem-set-8 |
+| corner / edge / face site | de hoekplaats / de randplaats / de vlakplaats | | 8-044-problem-set-8 |
+| (complementary) error function | de (complementaire) errorfunctie | TERMEN main list; one-random-variable aligned from "foutfunctie" | 8-044-problem-set-8 |
+| significant figures | significante cijfers | not just "cijfers" | 8-044-problem-set-8 |
+| resistance (the quantity) / resistor | de weerstandswaarde / de weerstand | | 8-044-problem-set-9 |
+| equivalent circuit | het vervangingsschema | | 8-044-problem-set-9 |
+| matched line / load; low-pass filter | de aangepaste lijn / belasting; het laagdoorlaatfilter | | 8-044-problem-set-9 |
+| approach (method) | de aanpak | not "de benadering" (= approximation) | 8-044-problem-set-10 |
+| occupation number representation | de bezettingsgetalrepresentatie | | 8-044-problem-set-10 |
+| Langmuir isotherm / Shannon entropy | de Langmuirisotherm / de Shannonentropie | | 8-044-problem-set-10 |
+| impurity atom | het onzuiverheidsatoom | | 8-044-problem-set-11 |
+| phase separation (of a mixture) | ontmengen | not "uiteenvallen" | 8-044-problem-set-11 |
+| isotope | de isotoop | | 8-044-problem-set-11 |
+| (8.05) finite / infinite square well | de eindig / oneindig diepe rechthoekige put | | wave-mechanics-eigenstates |
+| hard wall / delta-function well | de harde wand / de deltaput | | one-d-spectrum-variational |
+| trial function / trial state | de proeffunctie / de proeftoestand | next to "proefgolffunctie" | one-d-spectrum-variational |
+| critical point of a functional | het stationaire punt | decision 19 | one-d-spectrum-variational |
+| kernel (of an integral) | de integraalkern | "de kern" stays for the kernel (null space) of an operator | wave-mechanics-eigenstates |
+| regular potential | de reguliere potentiaal | not "regelmatig" | wave-mechanics-eigenstates |
+| spin one-half | spin ½ (prose); spin-½ (adjective) | never "spin een half" | one-d-spectrum-variational |
+| position | de plaats | never "positie" | wave-mechanics-eigenstates |
+| expectation value (quantum) | de verwachtingswaarde | in 8.044 "mean" stays "het gemiddelde" | wave-mechanics-eigenstates |
+| conjugate transpose | de geconjugeerde getransponeerde | same matrix as "de hermitisch geconjugeerde"; link the names once where both appear | spin-one-half-states-operators |
+| dot product (n·S, next to a state inner product) | het scalair product | "het inproduct" stays for states | spin-one-half-states-operators |
+| finite-difference matrix / space quantization | de matrix van eindige differenties / de ruimtequantisatie | | position-momentum-stern-gerlach |
+| English brackets and the quiz | the quiz is shown at the end of the page: a term used in the body gets its bracket in the body | orchestrator rule | position-momentum-stern-gerlach |
+| null T, range T (Axler/Zwiebach notation) | `\text{null}`, `\text{range}` stay English in maths; prose "de nulruimte (null space)", "het bereik (range)" | operator names like dim, tr | linear-operators-matrices |
+| respects sums and multiples | voert sommen over in sommen en veelvouden in veelvouden | | linear-operators-matrices |
+| additive inverse / field (algebra) | de tegengestelde vector / het lichaam | | vector-spaces-dimensionality |
+| rank–nullity theorem | de dimensiestelling | | linear-operators-matrices |
+| adjoint (of an operator) / self-adjoint | de geadjungeerde (hij/zijn) / zelfgeadjungeerd | not the 18.06 adjugate ("de geadjugeerde matrix") | adjoints-hermitian-operators |
+| inner product space / Cauchy sequence | de inproductruimte / de Cauchyrij | | eigenvalues-inner-products |
+| right shift | de rechtsverschuiving | | adjoints-hermitian-operators |
+| Schwarz inequality | de ongelijkheid van Cauchy-Schwarz (Schwarz inequality) | Account B uses the main-list form | eigenvalues-inner-products |

@@ -1,0 +1,105 @@
+---
+translatedFrom: "46bcc797ea11"
+status: reviewed
+title: Het eendimensionale spectrum en het variatieprincipe
+summary: "Vier stellingen (theorems) beschrijven gebonden toestanden (bound states) in één dimensie: er is geen ontaarding (degeneracy); eigentoestanden (eigenstates) kunnen reëel worden gekozen, en gebonden toestanden zijn reëel op een fase (phase) na; bij even potentialen (potentials) kunnen ze even of oneven (odd) worden gekozen (en zijn ze dat voor gebonden toestanden); en de n-de toestand heeft n − 1 knopen (nodes). ψ en ψ′ zijn continu (continuous), behalve bij deltafuncties (delta functions) en harde wanden (hard walls), en door het aantal voorwaarden te vergelijken met het aantal parameters zie je waarom de energieën van gebonden toestanden discreet (discrete) uitkomen. Het variatieprincipe (variational principle) geeft dan met elke proefgolffunctie (trial wavefunction) een bovengrens (upper bound) voor de grondtoestandsenergie (ground-state energy), toegelicht voor de deltaput (delta-function well), waar een Gaussfunctie (Gaussian) tot op een factor 2/π komt."
+quiz:
+  - question: "Kan een gebonden toestand van een eendimensionale even potentiaal noch even noch oneven zijn?"
+    choices: ["Nee: zonder ontaarding geldt ψ(−x) = cψ(x) met c = ±1", "Ja, in het algemeen", "Alleen voor de grondtoestand", "Alleen als de potentiaal deltafuncties bevat"]
+    explanation: "ψ(x) en ψ(−x) hebben dezelfde energie; zonder ontaarding in één dimensie moeten ze evenredig zijn, en de relatie twee keer toepassen geeft $c^2 = 1$."
+  - question: "Waar kan ψ′ springen?"
+    choices: ["Bij deltafuncties in de potentiaal en bij harde wanden", "Bij elke discontinuïteit van V", "Nergens", "Overal waar ψ = 0"]
+    explanation: "Eindige sprongen in $V$ geven alleen eindige sprongen in $\\psi''$, dus $\\psi'$ blijft continu; een deltafunctie geeft een delta in $\\psi''$, dus $\\psi'$ springt."
+  - question: "Wat garandeert het variatieprincipe voor elke normeerbare proeffunctie ψ?"
+    choices: ["$E_{\\text{gs}} \\le \\int\\psi^*\\hat H\\psi\\,dx/\\int\\psi^*\\psi\\,dx$", "$E_{\\text{gs}} \\ge \\langle\\hat H\\rangle$ in de proeftoestand", "$\\langle\\hat H\\rangle = E_{\\text{gs}}$ altijd", "Niets, tenzij ψ een eigentoestand is"]
+    explanation: "Als je $\\psi$ ontwikkelt in eigentoestanden, is $\\langle\\hat H\\rangle = \\sum|b_n|^2E_n \\ge E_1\\sum|b_n|^2 = E_1$."
+  - question: "Welke bovengrens geeft de Gaussische proeffunctie voor de put $V = -\\alpha\\delta(x)$, als fractie van de echte $E_{\\text{gs}}$?"
+    choices: ["$\\frac{2}{\\pi}E_{\\text{gs}} \\approx 0.64E_{\\text{gs}}$", "Precies $E_{\\text{gs}}$", "$2E_{\\text{gs}}$", "$\\frac{\\pi}{2}E_{\\text{gs}}$"]
+    explanation: "Minimaliseren naar de breedte geeft $-m\\alpha^2/\\pi\\hbar^2 = \\frac2\\pi\\times(-m\\alpha^2/2\\hbar^2)$; omdat de energieën negatief zijn, ligt $0.64E_{\\text{gs}}$ boven $E_{\\text{gs}}$, zoals bij een bovengrens moet."
+flashcards:
+  - front: "Gebonden toestanden in één dimensie: de stellingen"
+    back: "(1) Geen ontaarding. (2) Eigentoestanden kunnen reëel worden gekozen; gebonden toestanden zijn reëel op een fase na. (3) Even potentiaal: eigentoestanden kunnen even of oneven worden gekozen; gebonden toestanden zijn even of oneven. (4) De n-de gebonden toestand heeft n − 1 knopen."
+  - front: "Continuïteit van ψ en ψ′"
+    back: "Beide continu, tenzij de potentiaal deltafuncties of harde wanden heeft, waar ψ′ kan springen (ψ zelf blijft continu)."
+  - front: "Variatieprincipe"
+    back: "Voor elke normeerbare ψ: $E_{\\text{gs}} \\le F[\\psi] = \\int\\psi^*\\hat H\\psi/\\int\\psi^*\\psi$. De grondtoestand minimaliseert de functionaal; elke eigentoestand is een stationair punt."
+leadsTo:
+  - "Meer over het variatieprincipe, daarna het experiment van Stern en Gerlach en spin ½."
+---
+
+Dit college zet de algemene feiten over energie-eigentoestanden (energy eigenstates) in één dimensie op een rij en introduceert daarna het **variatieprincipe**, een manier om de grondtoestandsenergie te begrenzen zonder de vergelijking van Schrödinger (Schrödinger equation) op te lossen (transcript, pagina's 1–23; aantekeningen, paragrafen 3–5). (Het materiaal van MIT voor dit college bestaat uit het opgenomen college van Zwiebach en zijn aantekeningen "Wave Mechanics"; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.) Verschillende resultaten kwamen al in 8.04 aan bod, op de pagina's over [de vorm van golffuncties](/courses/8-04/shape-of-wavefunctions) (wavefunctions) en [de knopenstelling](/courses/8-04/delta-well-node-theorem-oscillator) (node theorem).
+
+## Gebonden toestanden en vier stellingen
+
+Een energie-eigentoestand is een **gebonden toestand** als $\psi(x) \to 0$ voor $|x| \to \infty$: hij is niet over de hele ruimte uitgespreid (transcript, pagina 1). Om de constanten op te ruimen, schaal je energie en potentiaal met $2m/\hbar^2$; de aantekeningen schrijven ze in schrijfletters, deze pagina met een tilde (transcript, pagina 2):
+
+<Formula label="Herschaalde vergelijking van Schrödinger" tex="\psi'' + \left(\tilde E - \tilde V(x)\right)\psi = 0, \qquad \tilde E = \frac{2m}{\hbar^2}E, \qquad \tilde V(x) = \frac{2m}{\hbar^2}V(x)" cite="reading2" at="eqs. (3.2), (3.3)" />
+
+**Stelling 1: er is geen ontaarding voor gebonden toestanden in één dimensie** (transcript, pagina's 2–3). Aanpak: stel dat $\psi_1$ en $\psi_2$ gebonden toestanden zijn met dezelfde energie. Vermenigvuldig elke vergelijking met de andere functie en trek ze van elkaar af; dat geeft $(\psi_1\psi_2' - \psi_2\psi_1')' = 0$. De uitdrukking tussen haakjes is constant en wordt nul in het oneindige, dus $\psi_1 = c\psi_2$: dezelfde toestand.
+
+**Stelling 2: energie-eigentoestanden kunnen reëel worden gekozen** (transcript, pagina's 3–4). Als $\psi$ een complexe oplossing is, dan is $\psi^*$ dat ook, met dezelfde energie, en ook de reële combinaties
+
+<Formula label="Reëel en imaginair deel" tex="\psi_r = \frac12(\psi + \psi^*), \qquad \psi_{im} = \frac{1}{2i}(\psi - \psi^*)" cite="reading2" at="eq. (3.12)" />
+
+**Gevolg** (corollary). Voor gebonden toestanden dwingt stelling 1 af dat $\psi_{im} = c\,\psi_r$ met $c$ reëel, dus $\psi = (1 + ic)\psi_r$: **elke gebonden toestand is, op een constante fase na, een reële functie** (transcript, pagina's 4–5).
+
+**Stelling 3: als $V(-x) = V(x)$, kunnen eigentoestanden even of oneven worden gekozen** (transcript, pagina's 5–6). Als $\psi(x)$ een oplossing is, dan is $\psi(-x)$ dat ook, met dezelfde energie, en ook hun even en oneven combinaties
+
+<Formula label="Even en oneven combinaties" tex="\psi_s(x) = \frac12\left(\psi(x) + \psi(-x)\right), \qquad \psi_a(x) = \frac12\left(\psi(x) - \psi(-x)\right)" cite="reading2" at="eq. (3.19)" />
+
+**Gevolg.** Voor gebonden toestanden kan het woord "gekozen" weg. Zonder ontaarding geldt $\psi(-x) = c\,\psi(x)$, met $c$ reëel zodra $\psi$ reëel is genomen (stelling 2); twee keer toepassen geeft $c^2 = 1$, dus **elke gebonden toestand van een even potentiaal is even of oneven** (transcript, pagina's 6–7). (Zwiebach herinnert zich een opgave van een kwalificatie-examen waarvan de opsteller een gebonden toestand verwachtte die geen van beide was.)
+
+Een toestand die niet gebonden is, zoals een oscillerende golf die in het oneindige niet afneemt, kan niet worden genormeerd (normalized); je gebruikt hem via superposities (superpositions) die gelokaliseerd zijn (transcript, pagina 7).
+
+## Continuïteit van ψ en ψ′
+
+Schrijf de vergelijking als $\psi'' = (\tilde V - \tilde E)\psi$ en neem $\psi$ continu, zodat potentialen niet erger hoeven te zijn dan deltafuncties (transcript, pagina's 8–9). Als $V$ continu is, zijn $\psi''$ en $\psi'$ dat ook. Als $V$ eindige sprongen maakt, maakt $\psi''$ eindige sprongen en blijft $\psi'$ continu, met hoogstens een knik (corner). Als $V$ een deltafunctie bevat, doet $\psi''$ dat ook en springt $\psi'$; en bij een harde wand wordt $\psi$ nul en $\psi'$ niet, dus $\psi'$ springt in feite naar nul.
+
+Kortom (aantekeningen, vergelijking (4.2)): **behalve bij deltafuncties en harde wanden in de potentiaal zijn zowel $\psi$ als zijn helling (slope) continu; in die twee soorten punten mag de helling een eindige sprong maken.**
+
+## Waarom het spectrum discreet is
+
+Neem een potentiaalput (potential well) waarvan de waarde bij grote $|x|$ aan beide kanten boven de energie $E$ ligt (transcript, pagina's 10–12). Buiten de put neemt de oplossing af, $\alpha e^{\kappa x}$ links en $\beta e^{-\kappa x}$ rechts; binnen de put oscilleert ze, met twee coëfficiënten. Dat zijn vier coëfficiënten, maar één ervan is alleen een algemene normeringsfactor, die niet beïnvloedt of er een oplossing bestaat: er blijven er drie over om vast te leggen. Continuïteit van $\psi$ en $\psi'$ aan de twee randen legt vier voorwaarden op. Dat zijn meer voorwaarden dan onbekenden, tenzij je de energie, die $\kappa$ en de oscillatie bepaalt, als vierde onbekende meetelt: oplossingen bestaan alleen bij **bepaalde energieën**, telkens één oplossing, een **discreet, niet-ontaard** spectrum. Dezelfde telling voor een energie die aan de ene kant boven de potentiaal ligt maar aan de andere kant eronder, geeft een continu, niet-ontaard spectrum, en boven de potentiaal aan beide kanten een continu, tweevoudig ontaard spectrum.
+
+**Stelling 4: knopen** (transcript, pagina's 12–13). Voor de discrete gebonden toestanden $E_1 < E_2 < E_3 < \dots$ heeft de golffunctie $\psi_n$ in totaal $n - 1$ knopen: de grondtoestand (ground state) heeft er geen. Een natuurkundige redenering laat een oneindig diepe rechthoekige put (infinite square well), waarvan de grondtoestand geen knoop heeft, uitgroeien tot de echte potentiaal en controleert intussen dat er geen knoop kan ontstaan; het is niet rigoureus. Een deelresultaat, dat $\psi_{n+1}$ minstens één knoop meer heeft dan $\psi_n$, valt te bewijzen en wordt als huiswerk opgegeven.
+
+## Het variatieprincipe
+
+De **variatierekening** (calculus of variations) zoekt niet het punt waar een functie extreem is, maar de **functie** die een bepaalde grootheid extreem maakt (transcript, pagina's 14–16). Haar geschiedenis loopt via het probleem van Newton over de vorm met de minste weerstand in een vloeistof en de uitdaging van Johann Bernoulli uit 1696, de **brachistochroon** (brachistochrone): de kromme van de snelste daling tussen twee punten, opgelost door onder anderen Leibniz, Newton (in één nacht, zo wordt gezegd) en Jacob Bernoulli. Voor de quantummechanica (quantum mechanics) wordt de vraag: wat maken de energie-eigentoestanden extreem?
+
+**De grens voor de grondtoestand** (transcript, pagina's 16–18). Voor elke genormeerde functie $\psi$, geen oplossing van wat dan ook, gewoon een **proefgolffunctie**:
+
+<Formula label="Variatiegrens" tex="E_{\text{gs}} \le \int\psi^*(\vec x)\,\hat H\,\psi(\vec x)\,d^3x = \langle\hat H\rangle" cite="reading2" at="eq. (5.13)" />
+
+Bewijs: ontwikkel $\psi = \sum b_n\psi_n$ in eigentoestanden, met $\sum|b_n|^2 = 1$; dan is $\langle\hat H\rangle = \sum|b_n|^2E_n \ge E_1\sum|b_n|^2 = E_1$, omdat elke $E_n \ge E_1$. (Het bewijs neemt voor een eenvoudige notatie aan dat er geen continu spectrum is, en ontaarding kan geen kwaad.)
+
+Zonder normeren (transcript, pagina's 18–19):
+
+<Formula label="De energiefunctionaal" tex="E_{\text{gs}} \le F[\psi] \equiv \frac{\int\psi^*\hat H\psi\,d^3x}{\int\psi^*\psi\,d^3x}" cite="reading2" at="eq. (5.20)" />
+
+$F$ is een **functionaal** (functional): hij neemt een functie en geeft een getal terug, zoals de looptijd van een kraal dat doet bij de brachistochroon. De grondtoestand is zijn minimum, een stationair punt (critical point) in een ruimte met oneindig veel richtingen; elke andere eigentoestand is ook een stationair punt, maar een zadelpunt (saddle), met richtingen waarin $F$ afneemt. Dat moet in het huiswerk worden aangetoond (transcript, pagina's 19–20).
+
+**Voorbeeld: de deltaput** (transcript, pagina's 21–23; de aantekeningen schrijven het toe aan Griffiths). Voor $V(x) = -\alpha\delta(x)$ met $\alpha > 0$ is de exacte grondtoestandsenergie $-m\alpha^2/2\hbar^2$. Neem de proeffunctie (trial function) $\psi = e^{-\beta^2x^2/2}$, met de breedte $\beta$ als parameter, waarbij $\int\psi^2dx = \sqrt\pi/\beta$. De deltafunctie pikt $\psi(0)$ eruit; partiële integratie (integration by parts) van de kinetische term geeft $\int(\psi')^2$, en
+
+<Formula label="Deltaput: Gaussische proeffunctie" tex="F(\beta) = \frac{\beta^2\hbar^2}{4m} - \frac{\beta\alpha}{\sqrt\pi}, \qquad E_{\text{gs}} \le F_{\text{min}} = -\frac{m\alpha^2}{\pi\hbar^2} = \frac{2}{\pi}\left(-\frac{m\alpha^2}{2\hbar^2}\right)" cite="reading2" at="eqs. (5.24)–(5.26)" />
+
+waarbij $F_{\text{min}}$ de kleinste waarde van $F(\beta)$ is, bij $\beta = 2m\alpha/(\sqrt\pi\hbar^2)$. De grens, ongeveer $0.64E_{\text{gs}}$, ligt boven de echte (negatieve) energie, zoals het hoort. Hier is $m\alpha^2/\hbar^2$ de enige energieschaal (energy scale), dus volgens de dimensieanalyse (dimensional analysis) is elke dergelijke grens een getal maal de echte waarde. Het principe helpt ook bij de eerste aangeslagen toestand (excited state) van symmetrische potentialen en bewijst dat elke aantrekkende potentiaal (attractive potential) in één dimensie een gebonden toestand heeft.
+
+<WorkedExample title="Een parabool in een doos">
+<Problem>
+Gebruik voor een oneindig diepe rechthoekige put op $0 < x < a$ de proeffunctie $\psi = x(a - x)$, die bij beide wanden nul is. (a) Bereken $F[\psi]$ en vergelijk met de exacte $E_1 = \pi^2\hbar^2/2ma^2$. (b) Wat zijn voor een elektron in een put van 1 nm de grens en de exacte energie, gegeven $\hbar^2/(ma^2) \approx 7.62 \times 10^{-2}$ eV?
+</Problem>
+<Step title="(a) De functionaal">
+Binnen de put is $\hat H = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2}$; na partiële integratie is de teller $\frac{\hbar^2}{2m}\int_0^a(\psi')^2dx = \frac{\hbar^2}{2m}\cdot\frac{a^3}{3}$, en de noemer is $\int_0^a\psi^2dx = \frac{a^5}{30}$. Dus $F = \frac{\hbar^2}{2m}\cdot\frac{10}{a^2} = 5\frac{\hbar^2}{ma^2}$, tegenover de exacte $\frac{\pi^2}{2}\frac{\hbar^2}{ma^2} \approx 4.935\frac{\hbar^2}{ma^2}$: slechts 1,3% erboven.
+</Step>
+<Step title="(b) Een elektron">
+$F \approx 5 \times 0.0762 \approx 0.381$ eV, tegenover de exacte $4.935 \times 0.0762 \approx 0.376$ eV. Een eenvoudige gok die aan de randvoorwaarden (boundary conditions) voldoet, doet het heel goed.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Eendimensionale gebonden toestanden: geen ontaarding; reëel op een fase na; even of oneven als $V$ even is; $\psi_n$ heeft $n - 1$ knopen.
+- $\psi$ en $\psi'$ zijn continu, behalve waar $V$ deltafuncties of harde wanden heeft ($\psi'$ springt).
+- Het aantal voorwaarden vergelijken met het aantal parameters verklaart discrete, niet-ontaarde energieën van gebonden toestanden.
+- Variatieprincipe: $E_{\text{gs}} \le F[\psi] = \int\psi^*\hat H\psi/\int\psi^*\psi$ voor elke proeffunctie; de deltaput met een Gaussfunctie geeft $\frac2\pi E_{\text{gs}}$.

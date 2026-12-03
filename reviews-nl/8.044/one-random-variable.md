@@ -40,3 +40,7 @@ Overall: a faithful, clear translation with no meaning, physics or number errors
 Orchestrator rule applied as well: "Poisson density" is "de Poissonverdeling" everywhere (bracket "(Poisson density)" at its first use in the body); the frontmatter summary now reads "de Gaussische en de exponentiële kansdichtheid en de Poissonverdeling".
 
 parity.py: OK. spotcheck.py: two hits, both the false alarms named in the review (exponential-density bracket; summary list). status: draft.
+
+## Addendum (2026-12-03, by the orchestrator)
+
+"foutfunctie" changed to "errorfunctie" (TERMEN main list; as in 8.044 Problem Set 8 and 18.01).

@@ -1,0 +1,160 @@
+---
+translatedFrom: "2210df93f551"
+status: reviewed
+title: Eigenwaarden, inproducten en bra's
+summary: "Eigenvectoren (eigenvectors) met verschillende eigenwaarden (eigenvalues) zijn lineair onafhankelijk (linearly independent), en op een eindigdimensionale (finite-dimensional) complexe ruimte heeft elke operator ten minste één eigenwaarde, omdat zijn karakteristieke veelterm (characteristic polynomial) altijd een nulpunt (root) heeft. Een inproduct (inner product) veralgemeent het scalair product (dot product) tot complexe ruimten: het is geconjugeerd symmetrisch (conjugate-symmetric), positief, en lineair in zijn tweede argument maar geconjugeerd lineair (conjugate-linear) in zijn eerste. Het geeft lengten, orthogonaliteit (orthogonality), orthonormale bases (orthonormal bases) waarvan je de componenten (components) vindt met inproducten, de ongelijkheid van Cauchy-Schwarz (Schwarz inequality) en de driehoeksongelijkheid (triangle inequality), en Hilbertruimten (Hilbert spaces). De methode van Gram-Schmidt bouwt orthonormale bases, en elke deelruimte (subspace) heeft een orthogonaal complement (orthogonal complement). Bra's zijn de lineaire afbeeldingen (linear maps) van vectoren naar getallen; elke ket heeft precies één bra, en in componenten is een bra de geconjugeerde rijvector (row vector)."
+quiz:
+  - question: "Wat is in de complexe ruimte van paren het inproduct van $a = (1, i)$ met zichzelf?"
+    choices: ["2", "0", "$2i$", "1"]
+    explanation: "$(a, a) = 1^* \\cdot 1 + i^* \\cdot i = 1 + (-i)(i) = 1 + 1 = 2$. Zonder de complex geconjugeerde zou het antwoord $1 + i^2 = 0$ zijn, een vector die niet nul is, met lengte nul; daarom is de complex geconjugeerde nodig."
+  - question: "Hoe komt een getal $\\alpha$ uit het eerste argument van een inproduct?"
+    choices: ["$(\\alpha a, b) = \\alpha^*(a, b)$", "$(\\alpha a, b) = \\alpha(a, b)$", "$(\\alpha a, b) = |\\alpha|(a, b)$", "Het kan er niet uit worden gehaald"]
+    explanation: "De axioma's maken het inproduct lineair in het tweede argument; de geconjugeerde symmetrie geeft dan $(\\alpha a, b) = (b, \\alpha a)^* = (\\alpha(b, a))^* = \\alpha^*(a, b)$."
+  - question: "Een operator werkt op een 4-dimensionale ruimte. Hoeveel verschillende eigenwaarden kan hij hoogstens hebben?"
+    choices: ["4", "3", "8", "Geen grens"]
+    explanation: "Eigenvectoren met verschillende eigenwaarden zijn lineair onafhankelijk, en een 4-dimensionale ruimte heeft hoogstens 4 lineair onafhankelijke vectoren."
+  - question: "Waarom heeft elke operator op een eindigdimensionale complexe ruimte een eigenwaarde?"
+    choices: ["Zijn karakteristieke veelterm heeft ten minste één complex nulpunt", "Elke matrix is diagonaal in een of andere basis", "De determinant is nooit nul", "Complexe ruimten zijn oneindigdimensionaal"]
+    explanation: "$\\lambda$ is een eigenwaarde precies wanneer $\\det(T - \\lambda I) = 0$. Dat is een veeltermvergelijking in $\\lambda$, en over de complexe getallen heeft elke veelterm van graad ten minste 1 een nulpunt. Over de reële getallen hoeft dat niet, zoals bij een rotatie van het vlak."
+flashcards:
+  - front: "Axioma's van een inproduct (zoals in het college)"
+    back: "$(a, b) = (b, a)^*$; $(a, a) \\ge 0$, met $0$ alleen voor $a = 0$; lineair in het tweede argument, $(a, \\beta_1 b_1 + \\beta_2 b_2) = \\beta_1(a, b_1) + \\beta_2(a, b_2)$. Daaruit volgt dat het geconjugeerd lineair is in het eerste argument."
+  - front: "Componenten in een orthonormale basis"
+    back: "Als $(e_i, e_j) = \\delta_{ij}$ en $a = \\sum_ia_ie_i$, dan $a_k = (e_k, a)$: de componenten zijn inproducten met de basisvectoren."
+  - front: "Wat is een bra?"
+    back: "Een lineaire afbeelding van de vectorruimte naar de getallen: ze neemt een ket en geeft een getal terug. Bra's vormen de duale ruimte; elke ket heeft precies één bra, bij de ket maal $\\alpha$ hoort de bra maal $\\alpha^*$, en in componenten is een bra de geconjugeerde rijvector."
+leadsTo:
+  - "Lineaire operatoren in de Diracnotatie, geadjungeerden en hermitische operatoren."
+---
+
+Zwiebach was opnieuw afwezig, en dit college werd gegeven door William Detmold. Het rondt het onderwerp eigenwaarden af en voegt dan het ene stuk structuur toe dat de quantummechanica (quantum mechanics) bovenop een vectorruimte (vector space) nodig heeft: een **inproduct**, dat lengten, hoeken en kansen (probabilities) geeft. Het eindigt met de bra's van Dirac (transcript, pagina's 1–19; aantekeningen hoofdstuk 3, paragrafen 3–4, het begin van paragraaf 5 en het begin van paragraaf 6). (Het materiaal van MIT voor dit college bestaat uit het opgenomen college en de aantekeningen van Zwiebach; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## Eigenvectoren zijn onafhankelijk
+
+Bedenk dat een eendimensionale deelruimte invariant is onder $T$ precies wanneer haar vectoren voldoen aan (transcript, pagina's 1–2)
+
+<Formula label="Eigenwaardevergelijking" tex="Tu = \lambda u" cite="reading2" at="eq. (3.50)" />
+
+Breng je $\lambda u$ naar links, dan krijg je $(T - \lambda I)u = 0$, dus een eigenvector die niet nul is, is een vector die niet nul is en die $T - \lambda I$ op nul afbeeldt. Die operator is daarom **niet injectief** (injective), en dus niet inverteerbaar (invertible), en de eigenvectoren met eigenwaarde $\lambda$ vormen zijn nulruimte (null space), zie transcript, pagina 2:
+
+<Formula label="Eigenvectoren als nulruimte" tex="\{\text{eigenvectoren met eigenwaarde } \lambda\} = \text{null}\,(T - \lambda I)" cite="reading2" at="eq. (3.53)" />
+
+**Stelling** (theorem; transcript, pagina's 2–3). Eigenvectoren $u_1, \dots, u_n$ die niet nul zijn en bij **verschillende** eigenwaarden $\lambda_1, \dots, \lambda_n$ horen, zijn lineair onafhankelijk. Het bewijs gaat uit het ongerijmde (by contradiction). Stel dat sommige ervan afhankelijk zijn, en laat $k$ het kleinste getal zijn waarvoor $c_1u_1 + \dots + c_ku_k = 0$ met $c$'s die niet allemaal nul zijn. Pas $T - \lambda_kI$ toe: elke $u_i$ wordt vermenigvuldigd met $\lambda_i - \lambda_k$, en de laatste term valt weg (transcript, pagina 3):
+
+<Formula label="De stap in het bewijs" tex="(T - \lambda_kI)(c_1u_1 + \dots + c_ku_k) = c_1(\lambda_1 - \lambda_k)\,u_1 + \dots + c_{k-1}(\lambda_{k-1} - \lambda_k)\,u_{k-1} = 0" cite="reading1" at="p. 3" />
+
+De coëfficiënt $c_k$ is niet nul (anders zou er al een kortere relatie bestaan), dus is ook een eerdere $c_i$ niet nul, want $c_ku_k$ alleen kan niet nul worden. Omdat de eigenwaarden verschillen, is het resultaat een niet-triviale relatie tussen minder dan $k$ van de vectoren, in tegenspraak met de keuze van $k$ als kleinste. Eén gevolg (aantekeningen, pagina 13): een operator op een $n$-dimensionale ruimte heeft hoogstens $n$ verschillende eigenwaarden.
+
+## Elke complexe operator heeft een eigenwaarde
+
+**Stelling** (transcript, pagina 4). Op een **eindigdimensionale complexe** vectorruimte heeft elke operator ten minste één eigenwaarde. Het college gaf de reden in plaats van een bewijs. Kies een basis: $T - \lambda I$ is niet inverteerbaar precies wanneer zijn matrix niet inverteerbaar is, dat wil zeggen wanneer haar determinant nul is. Uitgeschreven is die determinant een veelterm in $\lambda$, de **karakteristieke veelterm** (transcript, pagina's 4–5):
+
+<Formula label="Karakteristieke veelterm" tex="f(\lambda) = \det(T - \lambda I) = (-1)^N(\lambda - \lambda_1)(\lambda - \lambda_2)\cdots(\lambda - \lambda_N)" cite="reading2" at="eqs. (3.56)–(3.57)" />
+
+voor een $N$-dimensionale ruimte. Over de complexe getallen valt zo'n veelterm altijd volledig in factoren uiteen, dus hij heeft ten minste één nulpunt, en elk nulpunt $\lambda_i$ is een eigenwaarde. (In het college werd de determinant, na een suggestie van een student op pagina 5, geschreven als $\det(\lambda I - T)$, wat alleen verschilt door het teken $(-1)^N$.) De nulpunten kunnen samenvallen: een eigenwaarde die meer dan eens voorkomt, is **ontaard** (degenerate). Over de reële getallen kunnen de nulpunten complex zijn en dus niet beschikbaar, en daarom had de rotatie (rotation) van het vlak over $90°$ in het vorige college geen eigenwaarden. Eigenwaarden hangen niet af van de basis; de basis was alleen een hulpmiddel voor de redenering.
+
+## Van scalaire producten naar inproducten
+
+Een inproduct is een afbeelding die twee vectoren neemt en een getal geeft. Het model is het scalair product op $\mathbb{R}^n$ (transcript, pagina's 5–6):
+
+<Formula label="Scalair product" tex="a \cdot b = a_1b_1 + a_2b_2 + \dots + a_nb_n" cite="reading2" at="eq. (4.60)" />
+
+Het is symmetrisch (symmetric), $a \cdot a \ge 0$ met gelijkheid alleen voor $a = 0$, en het is lineair in elk argument. Het definieert de lengte, $|a|^2 = a \cdot a$, en voldoet aan de ongelijkheid van Cauchy-Schwarz $|a \cdot b| \le |a|\,|b|$ (transcript, pagina's 6–7). Deze eigenschappen leggen het niet vast: $c_1a_1b_1 + \dots + c_na_nb_n$ met positieve constanten $c_i$ voldoet er ook aan.
+
+Op een complexe ruimte werkt de gewone som van producten niet, omdat $z \cdot z$ niet reëel of positief hoeft te zijn. De lengte van een complex getal gebruikt zijn complex geconjugeerde (complex conjugate), en dat geldt ook voor de lengte van een complexe vector (transcript, pagina 7):
+
+<Formula label="Lengte van een complexe vector" tex="|z|^2 = z_1^*z_1 + z_2^*z_2 + \dots + z_n^*z_n" cite="reading2" at="eq. (4.67)" />
+
+Dat brengt je op het idee om de componenten van een van de twee vectoren te conjugeren.
+
+## De axioma's
+
+Een **inproduct** op een complexe vectorruimte $V$ kent aan elk geordend paar (ordered pair) vectoren een complex getal $(a, b)$ toe, zodanig dat (transcript, pagina 8)
+
+<Formula label="Axioma's van een inproduct" tex="(a, b) = (b, a)^*, \qquad (a, a) \ge 0 \text{ met } (a, a) = 0 \text{ alleen voor } a = 0, \qquad (a, \beta_1b_1 + \beta_2b_2) = \beta_1(a, b_1) + \beta_2(a, b_2)" cite="reading1" at="p. 8" />
+
+voor alle vectoren en complexe getallen $\beta_1$, $\beta_2$. Het eerste axioma (axiom) maakt $(a, a)$ reëel, zodat het tweede zinvol is. Dirac schrijft het inproduct als ⟨a|b⟩; wiskundigen schrijven het vaak met punthaken en een komma, of zoals hier met ronde haakjes, zoals in de aantekeningen van Zwiebach (transcript, pagina's 8–9).
+
+Alleen het tweede argument moest lineair zijn. Hoe het eerste argument zich gedraagt, volgt dan uit de geconjugeerde symmetrie, waarbij complex geconjugeerden verschijnen (transcript, pagina 9):
+
+<Formula label="Geconjugeerd lineair in het eerste argument" tex="(\alpha_1a_1 + \alpha_2a_2, b) = \alpha_1^*(a_1, b) + \alpha_2^*(a_2, b)" cite="reading2" at="eqs. (4.70)–(4.71)" />
+
+**Voorbeelden** (transcript, pagina 10). Op $\mathbb{C}^n$ conjugeert het natuurlijke inproduct de eerste vector:
+
+<Formula label="Inproduct op n-tallen complexe getallen" tex="(a, b) = a_1^*b_1 + a_2^*b_2 + \dots + a_n^*b_n" cite="reading2" at="eq. (4.68)" />
+
+Voor complexe functies op een interval $0 \le x \le L$ wordt de som een integraal, de limiet van het bemonsteren van de functies in steeds meer punten:
+
+<Formula label="Inproduct van functies" tex="(f, g) = \int_0^Lf^*(x)\,g(x)\,dx" cite="reading1" at="p. 10" />
+
+Dit is precies de overlapintegraal (overlap integral) van golffuncties (wavefunctions) die sinds 8.04 wordt gebruikt.
+
+## Orthonormale bases, lengten en Hilbertruimten
+
+Met het inproduct kunnen we twee vectoren vergelijken. Ze zijn **orthogonaal** (orthogonal) als $(a, b) = 0$, en een lijst $e_1, \dots, e_n$ is **orthonormaal** als (transcript, pagina's 10–11)
+
+<Formula label="Orthonormale lijst" tex="(e_i, e_j) = \delta_{ij}" cite="reading2" at="eq. (5.75)" />
+
+Als een orthonormale lijst een basis is en $a = \sum_ia_ie_i$, dan pikt het inproduct met $e_k$ één component eruit, omdat alleen de term met $i = k$ overblijft (transcript, pagina 11):
+
+<Formula label="Componenten uit inproducten" tex="(e_k, a) = \sum_{i=1}^na_i\,(e_k, e_i) = \sum_{i=1}^na_i\,\delta_{ki} = a_k" cite="reading2" at="eq. (5.78)" />
+
+De **norm** is $|a| = \sqrt{(a, a)}$, dankzij het tweede axioma nooit negatief. Ze voldoet aan de twee ongelijkheden (transcript, pagina's 11–12):
+
+<Formula label="Ongelijkheid van Cauchy-Schwarz en driehoeksongelijkheid" tex="|(a, b)| \le |a|\,|b|, \qquad |a + b| \le |a| + |b|" cite="reading2" at="eqs. (4.73)–(4.74)" />
+
+De driehoeksongelijkheid zegt dat geen zijde van een driehoek langer is dan de andere twee samen. (Het bewijs van de ongelijkheid van Cauchy-Schwarz voor complexe ruimten werd aan de opgavenset overgelaten.)
+
+Een eindigdimensionale complexe vectorruimte met een inproduct is een **Hilbertruimte**. In oneindig veel dimensies is er nog een voorwaarde nodig: de ruimte moet **volledig** (complete) zijn, zodat elke Cauchyrij (Cauchy sequence), een rij vectoren die steeds dichter bij elkaar komen, convergeert naar een vector in de ruimte (transcript, pagina's 12–13). De veeltermen (polynomials) op een interval zijn niet volledig: de veeltermen $1 + x + x^2/2! + \dots + x^n/n!$ komen steeds dichter bij $e^x$, en dat is geen veelterm. (In het college begon de som bij de term $x^1$; ze moet bij de constante term $1$ beginnen om $e^x$ te geven.) De toestanden (states) van elk quantumsysteem leven in een Hilbertruimte.
+
+## Gram-Schmidt en orthogonale complementen
+
+Elke lijst lineair onafhankelijke vectoren $v_1, \dots, v_n$ kan worden omgezet in een orthonormale lijst die dezelfde deelruimte opspant. Van elke nieuwe vector worden de componenten langs de eerdere verwijderd, en daarna wordt hij genormeerd (normalised), zie transcript, pagina 13:
+
+<Formula label="Gram-Schmidt" tex="e_j = \frac{v_j - \sum_{i<j}(e_i, v_j)\,e_i}{\left|v_j - \sum_{i<j}(e_i, v_j)\,e_i\right|}" cite="reading2" at="eq. (5.80)" />
+
+beginnend met $e_1 = v_1/|v_1|$. Het werkt in elke inproductruimte (inner product space) net als in drie dimensies.
+
+Voor elke verzameling $U$ van vectoren (niet noodzakelijk een deelruimte) is het **orthogonale complement** alles wat orthogonaal is op heel $U$ (transcript, pagina's 13–15):
+
+<Formula label="Orthogonaal complement" tex="U^\perp = \{v \in V : (v, u) = 0 \text{ voor alle } u \in U\}" cite="reading2" at="eq. (5.81)" />
+
+Het is altijd een deelruimte. In drie dimensies is de verzameling van de twee eenheidsvectoren (unit vectors) langs $x$ en $y$ geen deelruimte, maar haar complement, de veelvouden van de eenheidsvector langs $z$, wel. Als $U$ een deelruimte is, valt elke vector op unieke wijze uiteen in een deel in $U$ en een deel dat er orthogonaal op staat, dus $V = U \oplus U^\perp$ (transcript, pagina 14; bewezen in de aantekeningen, pagina 19). Een vraag uit de zaal (pagina 14) bracht naar voren dat vlakke golven (plane waves), die niet te normeren zijn, helemaal niet in de Hilbertruimte liggen; ze worden gebruikt omdat de methode werkt, als bouwstenen voor normeerbare golfpakketten (wave packets).
+
+## Bra's en de duale ruimte
+
+Dirac splitste de "bracket" ⟨a|b⟩ in twee stukken: de **ket** |b⟩, een vector in $V$, en de **bra** ⟨a| (transcript, pagina 16). Een bra is geen vector in $V$. Het is een **afbeelding**: ze neemt een ket en geeft een complex getal terug, het inproduct. En omdat het inproduct lineair is in zijn tweede argument, is de bra een lineaire afbeelding van $V$ naar de complexe getallen.
+
+De lineaire afbeeldingen van $V$ naar de getallen vormen zelf een vectorruimte, de **duale ruimte** (dual space) $V^*$: bra's kun je optellen en met getallen vermenigvuldigen, gedefinieerd door wat ze met elke ket doen (transcript, pagina's 16–17). Elke ket geeft precies één bra, en **verschillende kets geven verschillende bra's**. Stel dat de kets $v$ en $v'$ dezelfde bra gaven, zodat $(v, w) = (v', w)$ voor elke $w$. Dan is $(v - v', w) = 0$ voor elke $w$; de keuze $w = v - v'$ geeft een vector met lengte nul, dus $v = v'$ (transcript, pagina's 17–18). Omgekeerd is op een **eindigdimensionale** ruimte elke lineaire afbeelding naar de getallen de bra van een of andere ket (in de aantekeningen bewezen met een orthonormale basis, vergelijking (6.5)). In oneindig veel dimensies vraagt dit zorg: een functie in één punt evalueren is lineair, maar het is niet het inproduct met een functie in de ruimte. In eindig veel dimensies komen kets en bra's dus één op één met elkaar overeen en kunnen ze dezelfde labels delen. Bij die correspondentie worden getallen geconjugeerd: bij de ket $\alpha$|v⟩ hoort de bra $\alpha^*$⟨v| (transcript, pagina 18).
+
+Concreet: als een ket een kolom componenten is, dan is zijn bra de **rij** van geconjugeerde componenten, en het inproduct is de gewone matrixvermenigvuldiging (matrix multiplication) van een rij met een kolom (transcript, pagina 18):
+
+<Formula label="Een bra als geconjugeerde rij" tex="(a, v) = \begin{pmatrix}a_1^* & a_2^* & \cdots & a_n^*\end{pmatrix}\begin{pmatrix}v_1\\ v_2\\ \cdots\\ v_n\end{pmatrix} = a_1^*v_1 + \dots + a_n^*v_n" cite="reading1" at="p. 18" />
+
+Dit is de regel die al voor spin ½ in college 4 werd gebruikt. Operatoren in deze notatie stonden voor dit college op het programma, maar zijn naar het volgende verschoven.
+
+## Uitgewerkt voorbeeld
+
+<WorkedExample title="Gram-Schmidt en een complexe orthogonaliteit">
+<Problem>
+(a) Pas in $\mathbb{R}^3$ met het scalair product Gram-Schmidt toe op $v_1 = (1, 1, 0)$ en $v_2 = (1, 0, 1)$. (b) Laat in $\mathbb{C}^2$ zien dat $a = (1, i)$ en $b = (i, 1)$ orthogonaal zijn, en bepaal $|a|$. Wat zou het scalair product zonder complex geconjugeerden hebben gezegd?
+</Problem>
+<Step title="(a) Eerste vector">
+$|v_1| = \sqrt{2}$, dus $e_1 = (1, 1, 0)/\sqrt{2}$.
+</Step>
+<Step title="(a) Tweede vector">
+$(e_1, v_2) = 1/\sqrt{2}$, dus $v_2 - (e_1, v_2)\,e_1 = (1, 0, 1) - \tfrac{1}{2}(1, 1, 0) = (\tfrac{1}{2}, -\tfrac{1}{2}, 1)$. Het kwadraat van zijn lengte is $\tfrac{1}{4} + \tfrac{1}{4} + 1 = \tfrac{3}{2}$, en delen door zijn lengte geeft $e_2 = (1, -1, 2)/\sqrt{6}$. Controle: $e_1 \cdot e_2 = (1 - 1 + 0)/\sqrt{12} = 0$, en $|e_2|^2 = (1 + 1 + 4)/6 = 1$.
+</Step>
+<Step title="(b) Complexe vectoren">
+$(a, b) = 1^* \cdot i + i^* \cdot 1 = i - i = 0$: orthogonaal. $(a, a) = 1 + (-i)(i) = 2$, dus $|a| = \sqrt{2}$. Zonder complex geconjugeerden is $a_1b_1 + a_2b_2 = i + i = 2i$, en $a$ "scalair vermenigvuldigd" met zichzelf zou $1 + i^2 = 0$ geven: een vector die niet nul is, met lengte nul. De complex geconjugeerde zorgt ervoor dat lengten kloppen.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- De eigenvectoren van $\lambda$ vormen $\text{null}\,(T - \lambda I)$; eigenvectoren met verschillende eigenwaarden zijn lineair onafhankelijk, dus een $n$-dimensionale ruimte laat hoogstens $n$ verschillende eigenwaarden toe.
+- Op een eindigdimensionale complexe ruimte is $\det(T - \lambda I)$ een veelterm met ten minste één nulpunt, dus elke operator heeft een eigenwaarde; meervoudige nulpunten zijn ontaarde eigenwaarden.
+- Een inproduct is geconjugeerd symmetrisch, positief, en lineair in het tweede argument, en dus geconjugeerd lineair in het eerste; op $\mathbb{C}^n$ is het $\sum a_i^*b_i$ en op functies $\int f^*g\,dx$.
+- In een orthonormale basis zijn de componenten $a_k = (e_k, a)$; de norm voldoet aan de ongelijkheid van Cauchy-Schwarz en de driehoeksongelijkheid; een volledige inproductruimte is een Hilbertruimte.
+- Gram-Schmidt bouwt orthonormale bases, en $V = U \oplus U^\perp$ voor elke deelruimte $U$.
+- Bra's zijn lineaire afbeeldingen van kets naar getallen en vormen de duale ruimte; elke ket heeft één bra, bij de overgang tussen beide worden getallen geconjugeerd, en in componenten is een bra de geconjugeerde rijvector.
