@@ -3149,6 +3149,24 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | calibration curve / hyperbola; calibrate | de ijkkromme / de ijkhyperbool; ijken | | 8-033-problem-set-4 |
 | unit stick / page unit | de eenheidsstaaf / de pagina-eenheid | | 8-033-problem-set-4 |
 | ramp (a quantity rising linearly) | een lineaire toename | | 8-033-problem-set-4 |
+| Klein–Gordon equation | de vergelijking van Klein en Gordon | decision 2; replaces "de Klein-Gordonvergelijking" of the main list | atoms-photons-nuclei |
+| mass excess / chart of nuclides | het massa-exces / de nuclidenkaart | | atoms-photons-nuclei |
+| flame test / photocell | de vlamproef / de fotocel | | atoms-photons-nuclei |
+| volume term / surface correction / pairing term / penalty term | de volumeterm / de oppervlaktecorrectie / de paringsterm / de strafterm | semi-empirical mass formula | atoms-photons-nuclei |
+| quiz questions | no term brackets | they are frontmatter; choices may carry one | atoms-photons-nuclei |
+| baryon number / conservation law | het baryongetal / de behoudswet | | particle-processes-unsolved-problems |
+| matter particles / force carriers / intermediate particle | de materiedeeltjes / de krachtdragers / het tussendeeltje | | particle-processes-unsolved-problems |
+| line width / natural width / Doppler broadening / gamma line | de lijnbreedte / de natuurlijke breedte / de Dopplerverbreding / de gammalijn | | particle-processes-unsolved-problems |
+| nuclear transition / recoil loss / recoil term | de kernovergang / het terugslagverlies / de terugslagterm | | particle-processes-unsolved-problems |
+| environmental (constants) / landscape / theory of everything | omgevingsgebonden / het landschap / de theorie van alles | | particle-processes-unsolved-problems |
+| quantum limit / Planck units / vacuum value of the Higgs field | de quantumgrens / de Planckeenheden / de vacuümwaarde van het higgsveld | | particle-processes-unsolved-problems |
+| exhaust (gas) | het uitlaatgas | exhaust speed stays "de uitstroomsnelheid" | 8-033-problem-set-5 |
+| zero-momentum frame | het stelsel met totale impuls nul | | 8-033-problem-set-5 |
+| drag (in air) / half-space / slab | de luchtweerstand / de halfruimte / de plaat | | 8-033-problem-set-5 |
+| Hamilton's / Fermat's principle; Lagrange's equations of motion | het principe van Hamilton / van Fermat; de bewegingsvergelijkingen van Lagrange | | 8-033-problem-set-5 |
+| resting point (of a spring) / script letter | de evenwichtsstand / de schrijfletter | | 8-033-problem-set-5 |
+| partial fractions / small-angle approximation | de breuksplitsing / de kleinehoekbenadering | | 8-033-problem-set-5 |
+| contraction (of a star) / constraint | de contractie / de nevenvoorwaarde | as the main list; not "samentrekking", "beperking" | 8-033-problem-set-5 |
 
 ## Additions (Account B, 2026-12-03)
 
