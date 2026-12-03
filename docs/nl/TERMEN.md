@@ -3060,3 +3060,9 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | magic square / cross derivative | het magische vierkant / de kruisafgeleide | | maxwell-relations |
 | isentropic | isentroop | | maxwell-relations |
 | script E (on a slide) | de schrijfletter E | not "sierletter" | microcanonical-ensemble |
+| refrigerator / heat pump | de koelmachine / de warmtepomp | | heat-engines-carnot |
+| coefficient of performance | de prestatiecoëfficiënt | | heat-engines-carnot |
+| working substance / figure of merit | de werkstof / de maatstaf | | heat-engines-carnot |
+| rubber band | het elastiekje | | heat-engines-carnot |
+| subsystem / remainder | het deelsysteem / de rest | | canonical-ensemble |
+| normalizing constant / prefactor | de normeringsconstante / de voorfactor | | canonical-ensemble |
