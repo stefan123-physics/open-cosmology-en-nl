@@ -3107,3 +3107,5 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | Curie law paramagnet (the model) | de Curieparamagneet | bare "paramagnet" stays "de paramagnetische stof" | 8-044-problem-set-4 |
 | hold (a variable) fixed | constant houden | not "vasthouden" | 8-044-problem-set-4 |
 | contours (of a density) / tilt | de niveaulijnen / de scheefstand | | 8-044-problem-set-4 |
+| torsional pendulum / perfect square / geometric mean | de torsieslinger / het volkomen kwadraat / het meetkundig gemiddelde | | 8-044-problem-set-7 |
+| sharper (more precisely defined) angle | een scherper bepaalde hoek | never "scherpere hoek" (= more acute) | 8-044-problem-set-7 |
