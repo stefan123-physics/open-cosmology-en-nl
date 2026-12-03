@@ -3069,3 +3069,8 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | impurity / correct Boltzmann counting | de onzuiverheid / de correcte Boltzmanntelling | | canonical-examples |
 | linear rotor / vibrational mode / rotational temperature | de lineaire rotator / de trillingsmode / de rotatietemperatuur | | polyatomic-gases |
 | energy gap / frozen out | de energiekloof / uitgevroren | "het gedrag bij een energiekloof" | polyatomic-gases |
+| energy flux onto a surface | de energiestroomdichtheid op een oppervlak | | thermal-radiation |
+| detailed balance / absorber | het gedetailleerde evenwicht / de absorbeerder | | thermal-radiation |
+| sample (experimental) | het monster | not "preparaat" | paramagnets |
+| millikelvin range | het millikelvingebied; "enkele millikelvin" | unit names take no plural | paramagnets |
+| ordering temperature / initial cooling stage | de ordeningstemperatuur / de eerste koeltrap | | paramagnets |
