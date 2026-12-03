@@ -545,7 +545,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | dispersion relation | de dispersierelatie |  | `dispersion-relation` |
 | non-dispersive | dispersieloos | ook: niet-dispersief | `non-dispersive` |
 | steady state | de stationaire toestand |  | `steady-state` |
-| transient | het inschakelverschijnsel | ? ook: de transiënt, het overgangsverschijnsel | `transient` |
+| transient | het inschakelverschijnsel | circuits; in 18.03 "het transiënte deel" (Additions of 2026-12-03) | `transient` |
 | perfect conductor | de ideale geleider |  | `perfect-conductor` |
 | Chladni figures | de figuren van Chladni | ook: de klankfiguren van Chladni | `chladni-figures` |
 | circular polarization | de circulaire polarisatie |  | `circular-polarization` |
@@ -674,7 +674,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | dashpot | de demper | ? ook: de oliedemper, de schokdemper | `dashpot` |
 | periodic extension | de periodieke voortzetting |  | `periodic-extension` |
 | exponential type | van exponentiële orde | ? ook: exponentieel begrensd | `exponential-type` |
-| standard linear form | de standaardvorm | ? geen vaste term | `standard-linear-form` |
+| standard linear form | de lineaire standaardvorm | decided 2026-12-03 | `standard-linear-form` |
 | first-order linear equation | de lineaire eersteordevergelijking | ook: de lineaire differentiaalvergelijking van de eerste orde | `first-order-linear-equation` |
 | first-order system | het stelsel van eerste orde | ook: het eersteordestelsel | `first-order-system` |
 | fundamental matrix | de fundamentaalmatrix | ? ook: de fundamentele matrix | `fundamental-matrix` |
@@ -2936,6 +2936,13 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | circuit element | het schakelelement | on every 8.02 page | 8-02-problem-set-9, 10 |
 | in front of (the face) | vóór (het gezicht) | the accent avoids "for" | 8-02-problem-set-10 |
 | Answer `unit` words | translated (graden, windingen, H of F); unit symbols stay | display only | 8.02 problem sets |
+| in step / out of step (waves) | in fase / uit de pas | never "in de pas" | 8-02-problem-set-11 |
+| path length (meaning Δr) / trough / side peaks / steel frame | het weglengteverschil (path length) / het golfdal / de zijpieken / het staalskelet | | 8-02-problem-set-11 |
+| equation solver | een programma dat vergelijkingen oplost | | 8-02-problem-set-11 |
+| transient (18.03) | het transiënte deel (transient) / de transiënte term | "het inschakelverschijnsel" stays for 8.03 circuits | linear-first-order-equations |
+| standard linear form | de lineaire standaardvorm (standard linear form) | bare "standaardvorm" only for "standard form" | linear-first-order-equations |
+| solution curve / broken line / Euler step / improved, modified Euler / RK2, RK4 | de oplossingskromme / de gebroken lijn / de Eulerstap / verbeterde, gemodificeerde Euler / Runge–Kutta van de tweede, vierde orde | | eulers-method |
+| existence / uniqueness / steady-state solution / ray | de existentie / de uniciteit / de stationaire oplossing / de halfrechte | isocline: "isocline" (owner may prefer "isokline") | direction-fields, linear-first-order-equations |
 
 ## Account B additions
 

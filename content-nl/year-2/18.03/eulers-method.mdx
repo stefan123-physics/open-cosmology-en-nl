@@ -1,0 +1,106 @@
+---
+translatedFrom: "f516728ebc42"
+status: reviewed
+title: "De methode van Euler en betere numerieke methoden"
+summary: "De meeste differentiaalvergelijkingen worden numeriek opgelost. De methode van Euler volgt het richtingsveld in rechte stappen: ga vanuit (xₙ, yₙ) een stap h langs het lijnelement met helling Aₙ = f(xₙ, yₙ), dus xₙ₊₁ = xₙ + h en yₙ₊₁ = yₙ + hAₙ. Werk je met de hand, houd dan een tabel bij. Waar de oplossingskromme convex is, is het antwoord van Euler te laag, waar ze concaaf is te hoog, en y″ kun je uit de vergelijking zelf halen zonder haar op te lossen. De fout is ruwweg evenredig met h: Euler is een methode van de eerste orde, dus de stap halveren halveert de fout. De methode van Heun (verbeterde Euler, RK2) neemt het gemiddelde van de helling aan het begin en aan het eindpunt van de Eulerstap; haar fout gaat als h². De standaardmethode van Runge en Kutta, RK4, gebruikt vier hellingen en heeft een fout ∝ h⁴. Een valkuil: oplossingen kunnen naar oneindig gaan op plaatsen die de vergelijking niet verraadt, zoals y′ = y² laat zien."
+quiz:
+  - question: "Eén Eulerstap vanuit $(x_n, y_n)$ met stap $h$ geeft $y_{n+1} =$…"
+    choices: ["$y_n + f(x_n, y_n)$", "$y_n + h\\,f(x_n, y_n)$", "$y_n + h^2 f(x_n, y_n)$", "$f(x_n + h, y_n)$"]
+    explanation: "Volg het lijnelement met helling $A_n = f(x_n, y_n)$ over een horizontale afstand $h$: de stijging is $hA_n$."
+  - question: "De oplossingskromme is in het begin convex. De methode van Euler geeft waarden die…"
+    choices: ["te hoog zijn", "te laag zijn", "exact zijn", "niet te voorspellen zijn"]
+    explanation: "Een convexe kromme buigt omhoog van haar raaklijnen weg, en Euler volgt de raaklijn, dus Euler komt eronder te liggen."
+  - question: "Als je bij de methode van Heun (RK2) de stapgrootte halveert, wordt de fout ongeveer gedeeld door…"
+    choices: ["2", "4", "16", "1"]
+    explanation: "Haar fout is ruwweg evenredig met $h^2$; $h$ halveren maakt de fout vier keer zo klein."
+flashcards:
+  - front: "De methode van Euler"
+    back: "$x_{n+1} = x_n + h$, $y_{n+1} = y_n + hA_n$, $A_n = f(x_n, y_n)$. Fout $\\approx ch$: eerste orde."
+  - front: "De methode van Heun (verbeterde Euler, RK2)"
+    back: "Voorspel $\\tilde y_{n+1} = y_n + hA_n$, neem $B_n = f(x_{n+1}, \\tilde y_{n+1})$, en dan $y_{n+1} = y_n + h\\,\\frac{A_n + B_n}{2}$. Fout $\\approx ch^2$."
+  - front: "Euler te hoog of te laag?"
+    back: "Convexe oplossing ($y'' > 0$): Euler te laag. Concaaf ($y'' < 0$): te hoog. Vind $y''$ door de vergelijking te differentiëren."
+leadsTo:
+  - "Lineaire eersteordevergelijkingen, die je exact kunt oplossen met een integrerende factor."
+---
+
+In de praktijk worden de meeste differentiaalvergelijkingen (differential equations) numeriek (numerically) opgelost: zelfs de oplossingskrommen (solution curves) die een computer tekent, worden punt voor punt berekend (transcript, pagina 1). Dit college introduceert de basismethode, de methode van Euler (Euler's method), waarvan de andere verfijningen zijn.
+
+## De methode van Euler
+
+Een **beginwaardeprobleem** (initial value problem) is een differentiaalvergelijking met een beginpunt (transcript, pagina 1):
+
+<Formula label="Beginwaardeprobleem" tex="y' = f(x, y), \qquad y(x_0) = y_0" cite="reading1" at="p. 1" />
+
+In $(x_0, y_0)$ is de enige informatie het lijnelement (line element) van het [richtingsveld (direction field)](/courses/18-03/direction-fields) daar, dus vertrek je in die richting, ga je een horizontale **stap** (step) $h$, bereken je de helling (slope) opnieuw, en herhaal je dat. Het resultaat is een benadering van de oplossing door een gebroken lijn (broken line) (pagina's 1–2). (Euler zelf gebruikte het idee om te bewijzen dat oplossingen bestaan, niet om ze te berekenen, pagina 1.)
+
+Vanuit $(x_n, y_n)$ heeft het lijnelement helling $A_n = f(x_n, y_n)$; over een horizontaal stuk $h$ stijgt het met $hA_n$ (pagina's 2–3):
+
+<Formula label="De methode van Euler" tex="x_{n+1} = x_n + h, \qquad y_{n+1} = y_n + hA_n, \qquad A_n = f(x_n, y_n)" cite="reading1" at="pp. 3–4" />
+
+**Voorbeeld.** $y' = x^2 - y^2$, $y(0) = 1$, dat je niet met elementaire functies (elementary functions) kunt oplossen, met $h = 0.1$ (pagina's 4–6). Werk systematisch en houd een tabel bij met de kolommen $n$, $x_n$, $y_n$, $A_n$, $hA_n$ (pagina 5):
+
+| $n$ | $x_n$ | $y_n$ | $A_n = x_n^2 - y_n^2$ | $hA_n$ |
+|---|---|---|---|---|
+| 0 | 0 | 1 | $-1$ | $-0.1$ |
+| 1 | 0,1 | 0,9 | $-0.80$ | $-0.08$ |
+| 2 | 0,2 | 0,82 | | |
+
+Euler geeft dus $y(0.2) \approx 0.82$ (pagina's 5–6).
+
+## Te hoog of te laag?
+
+Als de oplossing een rechte lijn was, zou Euler exact zijn. Een **convexe** oplossingskromme buigt omhoog weg van de raaklijn (tangent line) die Euler volgt, dus Euler komt **te laag** uit, en raakt steeds verder achter; bij een **concave** kromme komt Euler **te hoog** uit (transcript, pagina's 7–8). Convex betekent $y'' > 0$, concaaf $y'' < 0$, en $y''$ kun je uit de differentiaalvergelijking zelf halen, zonder haar op te lossen (pagina's 8–9). Voor het voorbeeld differentieer je met de kettingregel (chain rule) (pagina 9):
+
+<Formula label="Tweede afgeleide uit de vergelijking" tex="y'' = 2x - 2yy', \qquad y''(0) = 2(0) - 2(1)(-1) = 2" cite="reading1" at="p. 9" />
+
+De oplossing is in het begin dus convex, en de waarde 0,82 van Euler is te laag (pagina's 9–10). Als de kromme onderweg van convex in concaaf overgaat, kun je niets voorspellen (pagina 10).
+
+## Hoe de fout afhangt van de stap
+
+De **fout** (error) $e$ is het verschil tussen de echte waarde en die van Euler. Kleinere stappen volgen de kromme beter, grotere slechter (transcript, pagina's 10–11). Ruwweg geldt voor kleine $h$ (pagina's 11–12):
+
+<Formula label="Euler is van de eerste orde" tex="e \approx c\,h" cite="reading1" at="p. 12" />
+
+voor een of andere constante $c$: de methode van Euler is een **methode van de eerste orde** (first-order method). Halveer de stapgrootte (step size) en je halveert de fout (pagina 12). ("Eerste orde" slaat op de macht van $h$, niet op de orde van de vergelijking.) Steeds opnieuw halveren tot het antwoord niet meer verandert, werkt, maar langzaam (pagina 13).
+
+## Betere methoden: Heun en Runge–Kutta
+
+De helling $A_n$ van Euler is systematisch fout als de kromme buigt. Verbeter haar (transcript, pagina's 13–15): doe een Eulerstap naar een tijdelijk punt $\tilde y_{n+1}$, bepaal daar de helling $B_n$, en gebruik voor de echte stap het gemiddelde van $A_n$ en $B_n$:
+
+<Formula label="De methode van Heun" tex="\tilde y_{n+1} = y_n + hA_n, \qquad B_n = f(x_{n+1}, \tilde y_{n+1}), \qquad y_{n+1} = y_n + h\,\frac{A_n + B_n}{2}" cite="reading1" at="pp. 14–15" />
+
+Dit is de **methode van Heun** (Heun's method), ook verbeterde Euler (improved Euler), gemodificeerde Euler (modified Euler) of **RK2** (Runge–Kutta van de tweede orde) genoemd (pagina 16). Het is een methode van de **tweede orde** (second order): $e \approx ch^2$, dus de stap halveren maakt de fout vier keer zo klein (pagina 16).
+
+Wat tijd kost, is het uitrekenen van $f$, die in de praktijk een lange formule kan zijn: Euler rekent haar één keer per stap uit, Heun twee keer (pagina 16). De standaardmethode, **RK4** (Runge–Kutta van de vierde orde), berekent vier hellingen en combineert ze in een gewogen gemiddelde (weighted average), gedeeld door 6, de som van de gewichten; haar fout gaat als $h^4$, en met deze methode worden de oplossingskrommen in de computervisualisaties van het vak getekend (pagina's 17–18). Mattuck voegt eraan toe dat een hogere orde niet gratis is, omdat meer hellingen per stap meer werk betekent (pagina 17). (Hij zegt daarna dat het nauwelijks uitmaakt welke methode je gebruikt, en vergelijkt RK4 met vier keer de stap van Euler halveren; maar vier keer halveren maakt het werk van Euler 16 keer zo groot, niet 4 keer, dus voor dezelfde nauwkeurigheid is RK4 veel goedkoper.)
+
+<Plot variable="x" domain={[0, 1]} range={[0.9, 2.8]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "exp(x)", label: "exact eˣ" },
+    { expr: "x <= 0.5 ? 1 + x : 1.5 + 1.5*(x - 0.5)", label: "Euler, h = 0,5", dash: true },
+    { expr: "x <= 0.5 ? 1 + 1.25*x : 1.625 + 1.625*1.25*(x - 0.5)", label: "Heun, h = 0,5" }
+  ]}
+  caption="$y' = y$, $y(0) = 1$, berekend met twee stappen van $h = 0.5$: de gebroken lijn van Euler (hellingen 1 en 1,5) blijft ver onder de exacte oplossing $e^x$, die convex is; de gemiddelde hellingen van Heun komen veel dichterbij uit (2,64 tegen $e \approx 2.72$ bij $x = 1$)." />
+
+## Een valkuil
+
+$y' = y^2$ ziet er onschuldig uit, en het scheiden van variabelen (separation of variables) geeft de oplossingen $y = 1/(c - x)$ (transcript, pagina 18). Vanuit $y(0) = 1$ schiet de oplossing $1/(1 - x)$ bij $x = 1$ naar oneindig. Zoek je $y(2)$, dan volgt een numerieke methode de kromme omhoog naar oneindig en vindt ze de andere tak (branch) nooit (pagina's 18–19). Elke oplossing heeft haar eigen **singulariteit** (singularity), bij $x = c$, en niets in de vergelijking voorspelt waar: een van de dingen die numeriek werk moeilijk maken (pagina 19). (Het scheiden van variabelen mist ook de oplossing $y = 0$. Een eerste valkuil bleef over voor de opgavenset, pagina 18.)
+
+<WorkedExample title="Euler en Heun bij $y' = y$">
+<Problem>
+Schat voor $y' = y$, $y(0) = 1$ de waarde $y(1)$ (precies $e \approx 2.718$): (a) met Euler bij $h = 0.5$ en $h = 0.25$; (b) met Heun bij $h = 0.5$. Vergelijk de fouten.
+</Problem>
+<Step title="(a) Euler">
+Bij $h = 0.5$ vermenigvuldigt elke stap $y$ met $1 + h = 1.5$: $y(1) \approx 1.5^2 = 2.25$, fout 0,47. Bij $h = 0.25$: $1.25^4 \approx 2.441$, fout 0,28. Door $h$ te halveren werd de fout ongeveer een factor 1,7 kleiner; voor kleinere $h$ nadert de factor 2. Beide zijn te laag, zoals je verwacht bij een convexe oplossing.
+</Step>
+<Step title="(b) Heun">
+$A_n = y_n$, $\tilde y_{n+1} = y_n(1 + h)$, $B_n = y_n(1 + h)$, dus elke stap vermenigvuldigt $y$ met $1 + h + h^2/2 = 1.625$. Twee stappen: $1.625^2 \approx 2.641$, fout 0,08, al beter dan Euler met twee keer zoveel stappen.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Euler: $x_{n+1} = x_n + h$, $y_{n+1} = y_n + hf(x_n, y_n)$; houd een tabel bij.
+- Convexe oplossing: Euler te laag; concaaf: te hoog; $y''$ volgt uit het differentiëren van de vergelijking.
+- De fout van Euler $\approx ch$ (eerste orde); Heun/RK2 $\approx ch^2$; RK4 $\approx ch^4$, ten koste van meer berekeningen van $f$.
+- Oplossingen kunnen naar oneindig gaan bij singulariteiten die de vergelijking niet verraadt, zoals $y = 1/(1 - x)$ voor $y' = y^2$.

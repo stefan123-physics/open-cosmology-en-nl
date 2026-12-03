@@ -1,0 +1,110 @@
+---
+translatedFrom: "0abf08d57386"
+status: reviewed
+title: "Lineaire eersteordevergelijkingen en integrerende factoren"
+summary: "Een lineaire eersteordevergelijking is lineair in y en y′: a(x)y′ + b(x)y = c(x), homogeen als de rechterkant nul is. Haar lineaire standaardvorm is y′ + p(x)y = q(x), en het teken van p doet ertoe. Zulke vergelijkingen beschrijven warmtegeleiding (de afkoelingswet van Newton, dT/dt = k(T_e − T)), diffusie, mengen, radioactief verval en bankrente. Je kunt ze altijd oplossen: vermenigvuldig beide kanten met de integrerende factor u = e^(∫p dx), die de linkerkant omzet in (uy)′, en integreer dan. Met constante k is de temperatuur T = e^(−kt)∫k T_e e^(kt) dt + Ce^(−kt): een stationair deel plus een transiënt deel dat uitsterft omdat k > 0, dus op de lange duur doet de beginvoorwaarde er niet toe."
+quiz:
+  - question: "Wat is de lineaire standaardvorm van $xy' - y = x^3$?"
+    choices: ["$y' = y/x + x^2$", "$y' - \\frac1x y = x^2$", "$xy' = y + x^3$", "$y' + y = x^3$"]
+    explanation: "Deel door de coëfficiënt van $y'$ en houd de term met $y$ links: $y' + p(x)y = q(x)$ met $p = -1/x$, $q = x^2$."
+  - question: "De integrerende factor voor $y' + p(x)y = q(x)$ is…"
+    choices: ["$\\int p\\,dx$", "$e^{\\int p\\,dx}$", "$e^{-\\int p\\,dx}$", "$1/p$"]
+    explanation: "De keuze $u' = pu$ maakt $uy' + puy = (uy)'$; de variabelen scheiden geeft $u = e^{\\int p\\,dx}$."
+  - question: "Wat gebeurt er in de afkoelingswet van Newton, $dT/dt = k(T_e - T)$ met $k > 0$, met het transiënte deel van de oplossing?"
+    choices: ["het groeit", "het sterft uit als $t \\to \\infty$", "het oscilleert", "het is gelijk aan de stationaire toestand"]
+    explanation: "Het is $Ce^{-kt}$, dat naar nul gaat omdat $k > 0$; alleen het stationaire deel blijft over."
+flashcards:
+  - front: "Lineaire standaardvorm"
+    back: "$y' + p(x)y = q(x)$: coëfficiënt van $y'$ gelijk aan 1, de term met $y$ links. Zorg dat het teken van $p$ klopt."
+  - front: "De methode van de integrerende factor"
+    back: "Vermenigvuldig beide kanten met $u = e^{\\int p\\,dx}$; dan is $(uy)' = uq$, dus $uy = \\int uq\\,dx + C$."
+  - front: "De afkoelingswet van Newton"
+    back: "$dT/dt = k(T_e - T)$, $k > 0$; in standaardvorm $T' + kT = kT_e$. Oplossing: stationaire toestand plus transiënte term $Ce^{-kt}$."
+leadsTo:
+  - "Substitutiemethoden die andere vergelijkingen van de eerste orde omzetten in vergelijkingen die we kunnen oplossen."
+---
+
+Na twee colleges zonder één vergelijking op te lossen, lost 18.03 nu een van de belangrijkste soorten op: de **lineaire eersteordevergelijking** (first-order linear equation), belangrijk omdat je haar altijd kunt oplossen en omdat ze in veel modellen opduikt (transcript, pagina 1). Samen met [het scheiden van variabelen (separation of variables)](/courses/18-01/separation-of-variables) is dit een van de twee basismethoden.
+
+## Lineaire vergelijkingen en de standaardvorm
+
+Een vergelijking van de eerste orde (first order) is **lineair** (linear) als ze lineair is in $y$ en $y'$; $x$ mag op elke manier voorkomen (transcript, pagina's 1–2):
+
+<Formula label="Lineaire eersteordevergelijking" tex="a(x)\,y' + b(x)\,y = c(x)" cite="reading1" at="p. 1" />
+
+zoals een lineaire vergelijking $a_1y_1 + a_2y_2 = c$ in twee variabelen. Als de rechterkant nul is, is ze **homogeen** (homogeneous) (pagina 2). Delen door $a(x)$ geeft de **lineaire standaardvorm** (standard linear form) (pagina 2):
+
+<Formula label="Lineaire standaardvorm" tex="y' + p(x)\,y = q(x)" cite="reading1" at="p. 2" />
+
+Je zou de vergelijking ook in de algemene vorm voor de eerste orde kunnen schrijven, $y' = -p(x)y + q(x)$, maar dit vak gebruikt altijd de lineaire vorm: een verkeerd teken van $p$ geeft rampzalig verkeerde antwoorden (pagina's 2–3).
+
+## Modellen
+
+Lineaire vergelijkingen beschrijven temperatuur en concentratie, via warmtegeleiding (conduction) en diffusie (diffusion), en verder mengen (mixing), radioactief verval (radioactive decay), bankrente (bank interest) en sommige bewegingsproblemen zoals een raket (transcript, pagina's 3–4).
+
+**Warmtegeleiding.** Een metalen doos met gedeeltelijk geïsoleerde wanden staat in een waterbad met temperatuur $T_e$; binnenin is de temperatuur $T$. Er stroomt warmte naar binnen door **warmtegeleiding**, en de hoeveelheid per tijdseenheid is evenredig met het temperatuurverschil: de **afkoelingswet van Newton** (Newton's law of cooling) (pagina's 4–6):
+
+<Formula label="De afkoelingswet van Newton" tex="\frac{dT}{dt} = k\,(T_e - T)" cite="reading1" at="pp. 5–6" />
+
+Schrijf het verschil in deze volgorde, zodat de **geleidbaarheid** (conductivity) $k$ positief is: als het buiten warmer is, moet $T$ stijgen (pagina 6). Een beginvoorwaarde (initial condition) $T(0) = T_0$ maakt het probleem compleet (pagina 6).
+
+**Diffusie.** Dezelfde vergelijking met concentraties: een zoutoplossing met concentratie (concentration) $C$ binnen een semipermeabel membraan (semi-permeable membrane), in een bad met concentratie $C_e$, geeft $dC/dt = k_1(C_e - C)$ (pagina's 6–7). Eén vergelijking beschrijft beide situaties: dat is de kracht van de methode (pagina's 7–8). In lineaire standaardvorm is de afkoelingswet $dT/dt + kT = kT_e$, en als zowel $k$ als $T_e$ met de tijd mogen variëren, is het een algemene lineaire vergelijking (pagina 8).
+
+## De integrerende factor
+
+Om $y' + py = q$ op te lossen, vermenigvuldig je beide kanten met een functie $u(x)$, zo gekozen dat de linkerkant de afgeleide van een product wordt (transcript, pagina's 9–10):
+
+<Formula label="De integrerende factor kiezen" tex="uy' + puy = (uy)' \quad\text{als}\quad u' = pu" cite="reading1" at="p. 10" />
+
+Door de variabelen te scheiden krijg je $du/u = p\,dx$, dus $\ln u = \int p\,dx$, en (pagina's 10–11)
+
+<Formula label="Integrerende factor" tex="u = e^{\int p(x)\,dx}" cite="reading1" at="p. 11" />
+
+Een willekeurige constante (arbitrary constant) is niet nodig: één integrerende factor (integrating factor) is genoeg (pagina 11). **De methode** (pagina's 11–12): zet de vergelijking in lineaire standaardvorm; bepaal $u$; vermenigvuldig **beide** kanten met $u$; integreer dan, $uy = \int uq\,dx + C$. De gebruikelijke fouten: de standaardvorm niet gebruiken, en vergeten de rechterkant $q$ met $u$ te vermenigvuldigen (pagina's 13–14).
+
+**Voorbeeld 1.** $xy' - y = x^3$. In standaardvorm $y' - \frac1x y = x^2$, dus $u = e^{-\ln x} = 1/x$ (pagina's 12–13). Beide kanten vermenigvuldigen geeft $\frac1x y' - \frac{1}{x^2}y = x$, en de linkerkant is $\left(\frac{y}{x}\right)'$, wat de moeite waard is om met de productregel (product rule) te controleren (pagina's 12–13). Integreren geeft $y/x = \frac{x^2}{2} + C$, dus (pagina 13)
+
+<Formula label="Voorbeeld 1" tex="y = \frac{x^3}{2} + Cx" cite="reading1" at="p. 13" />
+
+(Op $x > 0$, waar $\ln x$ gedefinieerd is. Mattuck aarzelt tussen $x^3$ en $x^2$ rechts in de oorspronkelijke vergelijking; zijn uitwerking, met $x^2$ in de standaardvorm, hoort bij $x^3$, dat hier gebruikt wordt.)
+
+**Voorbeeld 2.** $(1 + \cos x)\,y' - (\sin x)\,y = 2x$. In standaardvorm is $p = -\sin x/(1 + \cos x)$, met als integraal $\ln(1 + \cos x)$, dus $u = 1 + \cos x$, en vermenigvuldigen met $u$ geeft de oorspronkelijke vergelijking terug (pagina's 13–14). Dat is geen verspild werk: je weet nu dat de linkerkant $\big((1 + \cos x)\,y\big)'$ is (pagina 15). Dus $(1 + \cos x)\,y = x^2 + C$, en met $y(0) = 1$ is $C = 2$ (pagina 15):
+
+<Formula label="Voorbeeld 2" tex="y = \frac{x^2 + 2}{1 + \cos x}" cite="reading1" at="p. 15" />
+
+geldig op $-\pi < x < \pi$: de oplossing gaat naar oneindig bij $x = \pm\pi$, waar $1 + \cos x = 0$.
+
+## Constante coëfficiënten: stationaire toestand en transiënt deel
+
+Voor de afkoelingswet met constante $k$ geldt $T' + kT = kT_e$; let op de $k$ rechts, die de eenheden (units) vereisen (transcript, pagina 16). De integrerende factor is $e^{kt}$, dus $(e^{kt}T)' = kT_e e^{kt}$ en (pagina's 16–17)
+
+<Formula label="Oplossing van de afkoelingswet" tex="T = e^{-kt}\int k\,T_e(t)\,e^{kt}\,dt + C\,e^{-kt}" cite="reading1" at="p. 17" />
+
+Met een beginwaarde (initial value) is het netter een bepaalde integraal (definite integral) van 0 tot $t$ te gebruiken, zodat $C = T_0$ (pagina 17). Omdat $k > 0$ is, sterft de term $Ce^{-kt}$ uit als $t \to \infty$: dat is het **transiënte deel** (transient). Wat overblijft, is de **stationaire oplossing** (steady-state solution), dezelfde bij elke begintemperatuur: op de lange duur maakt de beginvoorwaarde geen verschil (pagina's 17–18).
+
+<Plot variable="t" domain={[0, 50]} range={[0, 100]} xLabel="t (min)" yLabel="T (°C)"
+  curves={[
+    { expr: "20 + 70*exp(-0.05*t)", label: "begint bij 90 °C" },
+    { expr: "20 - 15*exp(-0.05*t)", label: "begint bij 5 °C" },
+    { expr: "20 + 0*t", label: "stationaire toestand", dash: true }
+  ]}
+  caption="De afkoelingswet van Newton met $T_e = 20$ °C en $k = 0.05$ per minuut, berekend uit $T = 20 + (T_0 - 20)e^{-kt}$: bij elke begintemperatuur sterft het transiënte deel $(T_0 - 20)e^{-kt}$ uit en nadert $T$ de stationaire toestand van 20 °C." />
+
+<WorkedExample title="Een kop koffie die afkoelt">
+<Problem>
+Koffie van 90 °C staat in een kamer van 20 °C en volgt de afkoelingswet van Newton met $k = 0.05$ per minuut. Bepaal $T(t)$, de temperatuur na 20 minuten, en wanneer de koffie 40 °C bereikt.
+</Problem>
+<Step title="Oplossen">
+$T' + 0.05\,T = 0.05 \times 20$. Met $u = e^{0.05t}$: $(e^{0.05t}T)' = e^{0.05t}$, dus $e^{0.05t}T = 20e^{0.05t} + C$ en $T = 20 + Ce^{-0.05t}$. $T(0) = 90$ geeft $C = 70$.
+</Step>
+<Step title="Getallen">
+$T(20) = 20 + 70e^{-1} \approx 45.8$ °C. $T = 40$ als $e^{-0.05t} = 2/7$, dus $t = \ln(3.5)/0.05 \approx 25.1$ minuten.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Lineair: $a(x)y' + b(x)y = c(x)$; lineaire standaardvorm $y' + p(x)y = q(x)$.
+- Integrerende factor $u = e^{\int p\,dx}$; vermenigvuldig beide kanten, dan $uy = \int uq\,dx + C$.
+- De afkoelingswet van Newton $dT/dt = k(T_e - T)$ en de diffusiewet zijn lineair, met $k > 0$.
+- Constante $k$: oplossing = stationaire toestand + transiënte term $Ce^{-kt}$, die uitsterft.
