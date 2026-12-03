@@ -1,8 +1,42 @@
 # Tasks
 
-## One account from 2026-12-01 (owner decision)
+## Two accounts again from 2026-12-03 (owner decision)
 
-**The two-account setup has ended.** From 2026-12-01 the owner works with **one Claude Code account only** (the former Account A, on the Windows PC). Everything below "Two accounts, two computers" is kept as a record: the status board, change requests, ownership table and the rules about the other account no longer apply. At the switch, everything was merged: `nl/b` (head 6f2a783) and `d8/test` are fully contained in `nl/a` = `origin/main` (ef850e7). Do not push to `nl/b` again.
+The owner works with two Claude Code accounts again, on two computers. They cannot see each other; they coordinate only through Git and this section.
+
+- **Account A**: Windows PC, 116 GB RAM, repository folder `open-cosmology-en-nl`. The "main" account: code, merges, full builds, deploys.
+- **Account B**: the owner's other PC, 8 GB RAM. Translation only: no full `npm run build` (not enough memory), at most **2 agents** at once.
+
+The split follows DUTCH-PLAN.md §7.5 (Years I, II, IV to A; High School, Years III, V to B). High School and Year I are done, so what is left is:
+
+| | Account A (`nl/a`) | Account B (`nl/b`) |
+|---|---|---|
+| Dutch pages | **Year II**: 8.03 (rest: Set 5, Lesson 13 on, Sets 6 to 10), then 8.033, 18.06, 8.04 (127 pages). Then **Year IV**: 8.07, 8.08, 8.09 (117 pages). | **Year III**: 8.044, 8.05, 8.06 (106 pages). Then **Year V**: 8.902, Ferreras, 8.962 (86 pages). Then `data/glossary-nl/`. |
+| Folders it owns | `content-nl/year-1/`, `year-2/`, `year-4/` and their `reviews-nl/`; the English pages, `calcs/` and `reviews/` of the Year I, II, IV courses | `content-nl/year-3/`, `year-5/` and their `reviews-nl/`; the English pages, `calcs/` and `reviews/` of the Year III and V courses (for English slips found while translating; refresh `translatedFrom` as usual); `data/glossary-nl/` |
+| Other work | All code (`app/`, `components/`, `lib/`, `scripts/`, `next.config.ts`, `vercel.json`, `.githooks/`, `package.json`, `requirements-dev.txt`, `.claude/`), `data/symbols-nl.json`, `lib/i18n/nl.ts`, `docs/` other than `docs/nl/`, AGENTS.md, OWNER-TODO.md; the open code items in "Open work" below (read-aloud in Dutch, `lib/plain-maths.ts`, interface texts) | Nothing outside its folders; anything else is a change request to A |
+| Merges | Merges `origin/nl/b` into `nl/a`, runs the full checks and `npm run build`, then `nl/a` into `main` **once per run** (each push to `main` is a Vercel deployment) | Never pushes to `main` or `nl/a` |
+
+**Shared files (both may edit, by these rules only):**
+- `data/symbols.json`: **add-only** (new entries, new page-scoped meanings, or your own page added to an existing meaning's `pages`). Never reword or delete. A merges by meaning with `scripts/merge-symbols.py` if it conflicts.
+- `calcs/values.yaml`: add-only, in its own commit.
+- `docs/nl/TERMEN.md`: each account adds new terms only under its own heading, "Additions (Account A, <date>)" or "Additions (Account B, <date>)", at the end of the file. A term the other account already settled is used as it stands; a disagreement goes to "Change requests" for the owner.
+- `docs/nl/STIJL.md`, `docs/nl/tools/`: A's; B asks by change request.
+- `TASKS.md`: each account edits only its own status line, its own resume notes (headed "Resume here (Account A …)" / "(Account B …)") and adds lines to "Change requests" (the old section further down, same format).
+
+**Branches.** A: `nl/a`. B: `nl/b` (it is fully contained in `main`; on B's PC: `git fetch origin && git switch nl/b && git merge --ff-only origin/nl/a`, no force push needed). Start every window with `git fetch origin` and a merge of `origin/nl/a` into `nl/b` (B) or `origin/nl/b` into `nl/a` (A), so the term list and symbols stay close.
+
+**Rules for both** (the old rules 1 to 13 below, short): pull before work; read this section before every window and every commit; commit each reviewed batch and push it to your own branch at once; checks before every commit, never `--no-verify` (B runs `npx tsx scripts/check-content.ts`, `npm run test:parity`, `npm run calc:test` and parity.py; A also `npm run build`); Opus translator, independent Opus reviewer, the translator applies the review, the orchestrator checks the key fixes by grep and parity.py before `status: reviewed`; stop at the owner's percentage (default 85 %) of the 5-hour window and write a resume note; no em dashes, no OpenStax, nothing "All rights reserved"; MIT PDFs outside the repository; never commit `.env*`, `.venv/`, `.claude/settings.local.json`. B on Linux: Python as `python3 -I -X utf8`; never `git stash` while agents are writing.
+
+### Status board (each account edits only its own line)
+
+- **Account A:** WORKING (2026-12-03): 8.03 Problem Set 5, then Lesson 13 onward. **Waiting on:** nothing.
+- **Account B:** not started. First task: `git switch nl/b && git merge --ff-only origin/nl/a`, then 8.044 from Lecture 1 (briefs: `docs/nl/tools/TRANSLATOR-UNI.md`, `REVIEWER-UNI.md`; term extract as the README there says, with TERMEN.md's 8.044 section). **Waiting on:** nothing.
+
+---
+
+## One account, 2026-12-01 to 2026-12-03 (record; the open-work list and resume notes still apply to Account A)
+
+**The two-account setup of 2026-11-26 had ended.** From 2026-12-01 the owner works with **one Claude Code account only** (the former Account A, on the Windows PC). Everything below "Two accounts, two computers" is kept as a record: the status board, change requests, ownership table and the rules about the other account no longer apply. At the switch, everything was merged: `nl/b` (head 6f2a783) and `d8/test` are fully contained in `nl/a` = `origin/main` (ef850e7). Do not push to `nl/b` again.
 
 How to work now:
 - Branch `nl/a` (or a short-lived branch from `main`); commit and push each reviewed batch to `nl/a` only (after `npm run build` shows `0 error(s)`), and merge into `main` **once per run**, at the end of the 5-hour window (owner decision 2026-12-03: every push to `main` is a Vercel deployment, and today's six deployments helped use up the Hobby plan's 10 GB of Fast Origin Transfer, which paused deployments until 2027-01-02). No status board, no change requests: this account owns every file.
