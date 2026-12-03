@@ -1,0 +1,137 @@
+---
+translatedFrom: "615f1d710b35"
+status: reviewed
+title: De chemische potentiaal en het grootkanonieke ensemble
+summary: "Als deeltjes tussen fasen (phases), plaatsen of chemische vormen kunnen bewegen, verschijnt er een nieuwe variabele: de chemische potentiaal (chemical potential) μ, met dU = T dS − P dV + μ dN. Deeltjes stromen van hoge μ naar lage, en voor evenwicht (equilibrium) is naast gelijke T ook gelijke μ nodig, zoals het voorbeeld van een gas dat aan een oppervlak geadsorbeerd (adsorbed) is laat zien. Als je een deelsysteem (subsystem) deeltjes laat uitwisselen met een groot reservoir, krijg je het grootkanonieke ensemble (grand canonical ensemble), met gewicht exp[(μN − H)/kT] en de grootkanonieke potentiaal (grand potential) als verbinding met de thermodynamica (thermodynamics). Voor niet-wisselwerkende (non-interacting) identieke deeltjes (identical particles) valt het uiteen in factoren over de eendeeltjestoestanden (single-particle states), en dat geeft de bezettingen (occupations) van Fermi en Dirac en van Bose en Einstein, 1/(e^((ε − μ)/kT) ± 1)."
+quiz:
+  - question: "Twee systemen met dezelfde temperatuur kunnen deeltjes uitwisselen. Welke kant op stromen de deeltjes?"
+    choices: ["Van het systeem met de hogere μ naar dat met de lagere μ", "Van lagere μ naar hogere μ", "Naar het grotere systeem", "Bij gelijke temperatuur stromen ze nooit"]
+    explanation: "$dS = (\\mu_1/T - \\mu_2/T)\\,dN_2 \\ge 0$, dus $dN_2 > 0$ als $\\mu_1 > \\mu_2$."
+  - question: "Welke uitdrukking voor de chemische potentiaal is NIET juist?"
+    choices: ["$(\\partial U/\\partial N)_{T,V}$", "$(\\partial U/\\partial N)_{S,V}$", "$(\\partial F/\\partial N)_{T,V}$", "$-T(\\partial S/\\partial N)_{U,V}$"]
+    explanation: "$\\mu = (\\partial U/\\partial N)$ bij vaste $S$ en $V$, niet bij vaste $T$; bij vaste $T$ en $V$ is $F$ de juiste functie. Die twee verwarren is een veelgemaakte fout."
+  - question: "Wat is voor fermionen de gemiddelde bezetting van een eendeeltjestoestand met energie ε?"
+    choices: ["$1/(e^{(\\epsilon - \\mu)/kT} + 1)$", "$1/(e^{(\\epsilon - \\mu)/kT} - 1)$", "$e^{-(\\epsilon - \\mu)/kT}$", "$1/2$ altijd"]
+    explanation: "Elke fermiontoestand heeft $n = 0$ of $1$, dus zijn grootkanonieke som is $1 + e^{(\\mu - \\epsilon)/kT}$, en dat geeft $\\langle n\\rangle = 1/(e^{(\\epsilon - \\mu)/kT} + 1)$."
+  - question: "Waarom kan de grootkanonieke som wel in factoren worden ontbonden en de kanonieke niet?"
+    choices: ["$N$ mag vrij variëren, dus de bezettingsgetallen zijn onafhankelijk", "Omdat de deeltjes onderscheidbaar worden", "Omdat μ = 0", "Omdat de temperatuur hoog is"]
+    explanation: "Door over alle $N$ op te tellen verdwijnt de beperking $\\sum n_\\alpha = N$, en $e^{(\\mu N - E)/kT}$ valt uiteen in één factor per eendeeltjestoestand."
+flashcards:
+  - front: "Chemische potentiaal"
+    back: "$dU = T\\,dS - P\\,dV + \\mu\\,dN$; $\\mu = (\\partial U/\\partial N)_{S,V} = (\\partial F/\\partial N)_{T,V}$. Deeltjes stromen van hoge $\\mu$ naar lage; voor evenwicht zijn gelijke $T$ en gelijke $\\mu$ nodig."
+  - front: "Grootkanoniek ensemble"
+    back: "$p(\\{p, q\\}, N) = e^{(\\mu N - H)/kT}/\\Xi$, $\\Xi = \\sum_N e^{\\mu N/kT}Z(T, V, N)$; grootkanonieke potentiaal $\\Phi_G = U - TS - \\mu\\langle N\\rangle = -kT\\ln\\Xi$, $d\\Phi_G = -S\\,dT - P\\,dV - \\langle N\\rangle d\\mu$."
+  - front: "Bezettingen van Fermi en Dirac en van Bose en Einstein"
+    back: "$\\langle n\\rangle = 1/(e^{(\\epsilon - \\mu)/kT} \\pm 1)$: plus voor fermionen, min voor bosonen."
+leadsTo:
+  - "Het tellen van de deeltjessoorten in het hete vroege heelal, waar de bezetting van Fermi en Dirac met μ = 0 fermionen 7/8 van het gewicht van bosonen geeft."
+  - "De toestandsdichtheid en het vrije Fermigas, met de bezetting van Fermi en Dirac."
+---
+
+Tot nu toe lag $N$ vast. Maar deeltjes kunnen van fase veranderen: van gas naar vloeistof naar vaste stof, van paramagnetische stof (paramagnet) naar ferromagnetische stof (ferromagnet), van normale vloeistof naar supervloeistof (superfluid). Ze kunnen ook deelnemen aan chemische reacties (chemical reactions), of tussen plaatsen bewegen, zoals gas dat aan een oppervlak blijft plakken of ladingsdragers (charge carriers) in een halfgeleider (semiconductor). Dit college (dia's 1–27) introduceert de variabele die die veranderingen bepaalt, de **chemische potentiaal**, en het ensemble dat erop gebouwd is. (Het materiaal van MIT voor dit college bestaat uit de dia's van Greytak; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld. Dia's 22–24 herhalen dia's 16–18 van college 17.)
+
+## De chemische potentiaal
+
+Met het deeltjesaantal (particle number) als variabele krijgen de gecombineerde eerste en tweede hoofdwet (first and second laws) er een term bij (dia 1):
+
+<Formula label="Eerste en tweede hoofdwet met variabele N" tex="dU = T\,dS - P\,dV + \mu\,dN" cite="mit" at="slide 1" />
+
+Dus $\mu = (\partial U/\partial N)_{S,V}$, bij vaste **entropie** (entropy), niet bij vaste temperatuur, een veelvoorkomende bron van misverstanden. Met $F = U - TS$ is $dF = -S\,dT - P\,dV + \mu\,dN$, dus (dia 2)
+
+<Formula label="Chemische potentiaal uit de vrije energie" tex="\mu = \left(\frac{\partial F}{\partial N}\right)_{T,V}" cite="mit" at="slide 2" />
+
+**Welke kant deeltjes op stromen** (dia's 3–4). Laat twee systemen energie en deeltjes uitwisselen, maar geen volume. Omdat voor elk systeem $dS = dU/T + (P/T)dV - (\mu/T)dN$ geldt, en $dU_1 = -dU_2$, $dN_1 = -dN_2$, is
+
+<Formula label="Entropieverandering bij uitwisseling" tex="dS = \left(\frac{1}{T_2} - \frac{1}{T_1}\right)dU_2 + \left(\frac{\mu_1}{T_1} - \frac{\mu_2}{T_2}\right)dN_2 \ge 0" cite="mit" at="slide 3" />
+
+Als $T_1 > T_2$, stroomt er energie naar systeem 2. Als bij gelijke temperaturen $\mu_1 > \mu_2$, stromen er deeltjes naar systeem 2. Alleen als $T_1 = T_2$ **en** $\mu_1 = \mu_2$ stroomt er niets: dat is evenwicht.
+
+## Voorbeeld: adsorptie aan een oppervlak
+
+Een gas in een vat staat in contact met een oppervlak waaraan een atoom kan blijven plakken, met bindingsenergie (binding energy) $\epsilon_0$, en waarover het vrij kan bewegen als een tweedimensionaal gas (dia 5). Meet energieën vanaf een atoom in rust in het vat.
+
+**Het gas in het vat** (dia 6). Met $Z_1 = V/\lambda^3$, waarin $\lambda = h/\sqrt{2\pi mkT}$ de thermische De Broglie-golflengte (thermal de Broglie wavelength) is, en $Z = Z_1^N/N!$:
+
+<Formula label="Chemische potentiaal van een ideaal gas" tex="\mu = \left(\frac{\partial F}{\partial N}\right)_{V,T} = -kT\ln\frac{V}{N\lambda^3} = kT\ln\left(n\lambda^3\right)" cite="mit" at="slide 6" />
+
+met $n = N/V$ de deeltjesdichtheid (number density). Voor een klassiek gas is $n\lambda^3 \ll 1$, dus $\mu$ is groot en negatief.
+
+**Het oppervlaktegas** (dia 7). Op een oppervlakte $A$, met $N$ atomen op die oppervlakte, draagt de toestandssom (partition function) van elk atoom een factor $e^{\epsilon_0/kT}$ van de binding en heeft ze maar twee impulsintegralen: $Z_1 = e^{\epsilon_0/kT}A/\lambda^2$, en
+
+<Formula label="Chemische potentiaal van het oppervlaktegas" tex="\mu = -\epsilon_0 + kT\ln\left(\sigma\lambda^2\right)" cite="mit" at="slide 7" />
+
+met $\sigma = N/A$ de oppervlaktedichtheid (surface density).
+
+**Evenwicht** (dia's 8–9) vereist $\mu_{\text{surface}} = \mu_{\text{bulk}}$:
+
+<Formula label="Geadsorbeerde dichtheid" tex="\sigma = \lambda\,n\,e^{\epsilon_0/kT} = \frac{h}{\sqrt{2\pi mkT}}\,e^{\epsilon_0/kT}\,n" cite="mit" at="slides 8–9" />
+
+De oppervlaktedichtheid is evenredig met de dichtheid in het vat, en neemt sterk toe als de temperatuur daalt.
+
+## Het grootkanonieke ensemble
+
+Dia 10 noemt de drie ensembles: het microkanonieke (microcanonical), met $E$ en $N$ vast; het kanonieke (canonical), met $N$ vast en $T$ opgegeven; en het **grootkanonieke**, met $T$ en $\mu$ opgegeven en $E$ en $N$ allebei vrij, voor als het deeltjesaantal niet vastligt.
+
+**Afleiding** (dia's 11–17), net als voor het kanonieke ensemble. Een deelsysteem 1 wisselt zowel energie als deeltjes uit met een veel grotere rest 2 (remainder); samen zijn ze geïsoleerd en microkanoniek. De kans om het deelsysteem in een bepaalde toestand $\{p_1, q_1\}$ met $N_1$ deeltjes aan te treffen, is het deel van de faseruimte (phase space) dat voor de rest overblijft, $\Omega_2(E - E_1, N - N_1)/\Omega(E, N)$. Als je de entropie van de rest tot de eerste orde in zowel $E_1$ als $N_1$ ontwikkelt, met $\partial S_2/\partial E_2 = 1/T$ en $\partial S_2/\partial N_2 = -\mu/T$ (dia 14), vind je:
+
+<Formula label="Logaritme van de kans" tex="k\ln p(\{p_1, q_1, N_1\}) = -\frac{H_1}{T} + \frac{\mu N_1}{T} + S_2(E, N) - S(E, N)" cite="mit" at="slide 15" />
+
+met $H_1$ de hamiltoniaan (Hamiltonian) van het deelsysteem in die toestand. Met de additiviteit van de entropie is het deel dat niet van de toestand afhangt gelijk aan $(F_1 - \mu\langle N_1\rangle)/T$ (dia 16). Zonder indices (dia's 17–18) zijn de kansdichtheid (probability density) en haar normering
+
+<Formula label="Grootkanonieke kansdichtheid" tex="p(\{p, q\}, N) = \frac{e^{(\mu N - H)/kT}}{\Xi}, \qquad \Xi(T, V, \mu) = \sum_{N=1}^{\infty}e^{\mu N/kT}Z(T, V, N) = e^{-(F - \mu\langle N\rangle)/kT}" cite="mit" at="slide 18" />
+
+waarin $\Xi$ de **grootkanonieke toestandssom** (grand partition function) is. Op de dia's is dat een schrijfletter Z, en de som over $N$ begint daar bij 1, hoewel de lege toestand $N = 0$, die 1 bijdraagt, normaal wordt meegenomen, zoals vanzelf gebeurt in de som over bezettingsgetallen (occupation numbers) hieronder. Differentiëren naar $\mu$ levert een factor $N$ op en geeft zo het gemiddelde ervan (dia 19):
+
+<Formula label="Gemiddeld deeltjesaantal" tex="\langle N\rangle = kT\left(\frac{\partial\ln\Xi}{\partial\mu}\right)_{T,V}" cite="mit" at="slide 19" />
+
+**De grootkanonieke potentiaal** (dia's 20–21). Definieer $\Phi_G \equiv F - \mu\langle N\rangle = U - TS - \mu\langle N\rangle$ (zoals op de dia's); vergeleken met dia 18 is $\Phi_G = -kT\ln\Xi$. (De meeste dia's schrijven het gemiddelde deeltjesaantal als $\bar N$; deze pagina schrijft $\langle N\rangle$, zoals dia's 19 en 27 doen.) De differentiaal en de afgeleiden van deze potentiaal verbinden het ensemble met de thermodynamica:
+
+<Formula label="Grootkanonieke potentiaal" tex="d\Phi_G = -S\,dT - P\,dV - \langle N\rangle\,d\mu, \qquad S = -\left(\frac{\partial\Phi_G}{\partial T}\right)_{V,\mu}, \qquad P = -\left(\frac{\partial\Phi_G}{\partial V}\right)_{T,\mu}, \qquad \langle N\rangle = -\left(\frac{\partial\Phi_G}{\partial\mu}\right)_{T,V}" cite="mit" at="slides 20–21" />
+
+## Identieke deeltjes, opgelost
+
+College 17 liet een kanonieke som over bezettingsgetallen achter die niet uit te voeren was, vanwege de beperking (constraint) $\sum n_\alpha = N$ (dia's 22–24). Het grootkanonieke ensemble telt ook over elke $N$ op, en dat heft de beperking op. Met $N = \sum n_\alpha$ en $E = \sum\epsilon_\alpha n_\alpha$ valt de exponentiële functie uiteen in één factor per eendeeltjestoestand $\alpha$, en kun je de som over elke $n_\alpha$ apart uitvoeren (dia 25):
+
+<Formula label="Grootkanonieke som over bezettingsgetallen" tex="\Xi = \sum_{\{n_\alpha\}}\exp\left(\frac{\sum_\alpha(\mu - \epsilon_\alpha)n_\alpha}{kT}\right), \qquad \ln\Xi = \sum_\alpha\ln\left(\sum_{n_\alpha}e^{(\mu - \epsilon_\alpha)n_\alpha/kT}\right)" cite="mit" at="slide 25" />
+
+Voor **fermionen** (fermions) is $n_\alpha$ 0 of 1; voor **bosonen** (bosons) loopt het over $0, 1, 2, \dots$, en dat is een meetkundige reeks (geometric series), zie dia 26:
+
+<Formula label="Fermionen en bosonen" tex="\ln\Xi_{\text{FD}} = \sum_\alpha\ln\left(1 + e^{(\mu - \epsilon_\alpha)/kT}\right), \qquad \ln\Xi_{\text{BE}} = -\sum_\alpha\ln\left(1 - e^{(\mu - \epsilon_\alpha)/kT}\right)" cite="mit" at="slide 26" />
+
+Dan is $\langle N\rangle = \sum\langle n_\alpha\rangle$, en differentiëren naar $\mu$ geeft de gemiddelde bezetting van elke toestand (dia 27):
+
+<Formula label="Bezettingen van Fermi en Dirac en van Bose en Einstein" tex="\langle n_\alpha\rangle = \frac{1}{e^{(\epsilon_\alpha - \mu)/kT} \pm 1}" cite="mit" at="slide 27" />
+
+met $+$ voor fermionen (Fermi en Dirac) en $-$ voor bosonen (Bose en Einstein). Voor bosonen moet $\mu$ onder elke $\epsilon_\alpha$ liggen, anders zou de bezetting negatief worden.
+
+<Plot variable="x" domain={[-4, 4]} range={[0, 2]} xLabel="(ε − μ)/kT" yLabel="⟨n⟩"
+  samples={300}
+  curves={[
+    { expr: "1/(exp(x) + 1)", label: "Fermi–Dirac" },
+    { expr: "x > 0.45 ? 1/(exp(x) - 1) : NaN", label: "Bose–Einstein" },
+    { expr: "exp(-x) <= 2 ? exp(-x) : NaN", label: "klassiek", dash: true }
+  ]}
+  caption="Berekend uit de formules voor de bezetting: die van Fermi en Dirac wordt door het uitsluitingsprincipe van Pauli (Pauli principle) nooit groter dan 1 en is 1/2 bij $\epsilon = \mu$; die van Bose en Einstein groeit onbegrensd als $\epsilon$ van bovenaf tot $\mu$ nadert. Ver boven $\mu$ naderen beide de klassieke $e^{-(\epsilon - \mu)/kT}$." />
+
+<Callout kind="cosmology" title="Bezettingen in het vroege heelal">
+In het hete vroege heelal werden deeltjes vrij gecreëerd en vernietigd, dus hun aantallen lagen niet vast en de grootkanonieke bezettingen gelden direct. Met chemische potentialen die in wezen nul zijn, volgen fotonen $1/(e^{\epsilon/kT} - 1)$ en neutrino's en elektronen $1/(e^{\epsilon/kT} + 1)$. Als je deze over de toestanden integreert, vind je de factor $\frac78$ waarmee elke fermionsoort minder meetelt dan een bosonsoort, en die gebruikt 8.286 om de deeltjes te tellen waaruit de straling bestond (college 17).
+</Callout>
+
+<WorkedExample title="Moleculen op een oppervlak, en drie soorten bezetting">
+<Problem>
+(a) Een gas van moleculen met massa $4.65 \times 10^{-26}$ kg bevindt zich bij 300 K en 100 Pa boven een oppervlak waaraan ze binden met $\epsilon_0 = 0.1$ eV. Bepaal $kT$ in eV, $\lambda$, de dichtheid $n$ in het vat en de oppervlaktedichtheid $\sigma$ ($k = 1.380649 \times 10^{-23}$ J/K, $h = 6.62607 \times 10^{-34}$ J s, $1\ \text{eV} = 1.602177 \times 10^{-19}$ J). (b) Vergelijk voor een toestand met $\epsilon - \mu = kT$ de bezetting van Fermi en Dirac, die van Bose en Einstein en de klassieke bezetting.
+</Problem>
+<Step title="(a) Adsorptie">
+$kT \approx 0.02585$ eV, dus $\epsilon_0/kT \approx 3.868$ en $e^{\epsilon_0/kT} \approx 47.9$. Dan is $\lambda = h/\sqrt{2\pi mkT} \approx 1.905 \times 10^{-11}$ m en $n = P/kT \approx 2.414 \times 10^{22}$ m⁻³, dus $\sigma = \lambda ne^{\epsilon_0/kT} \approx 2.2 \times 10^{13}$ m⁻². Een volle laag moleculen zou rond $10^{19}$ m⁻² liggen, dus het oppervlak is nog bijna kaal: de aanname van het model, een ijl tweedimensionaal gas, klopt.
+</Step>
+<Step title="(b) Bezettingen">
+Fermi en Dirac: $1/(e + 1) \approx 0.269$; Bose en Einstein: $1/(e - 1) \approx 0.582$; klassiek: $e^{-1} \approx 0.368$. Fermionen worden onder de klassieke waarde gedrukt en bosonen erboven getrokken.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $dU = T\,dS - P\,dV + \mu\,dN$; $\mu = (\partial U/\partial N)_{S,V} = (\partial F/\partial N)_{T,V}$; deeltjes stromen van hoge $\mu$ naar lage, en voor evenwicht zijn gelijke $T$ en $\mu$ nodig.
+- Ideaal gas: $\mu = kT\ln(n\lambda^3)$; geadsorbeerde laag in evenwicht: $\sigma = \lambda ne^{\epsilon_0/kT}$.
+- Grootkanoniek: $p \propto e^{(\mu N - H)/kT}$, $\Xi = \sum_N e^{\mu N/kT}Z_N$; $\Phi_G = -kT\ln\Xi$, $d\Phi_G = -S\,dT - P\,dV - \langle N\rangle d\mu$.
+- Voor identieke deeltjes valt de grootkanonieke som uiteen in factoren: $\langle n_\alpha\rangle = 1/(e^{(\epsilon_\alpha - \mu)/kT} \pm 1)$, Fermi en Dirac ($+$) en Bose en Einstein ($-$).

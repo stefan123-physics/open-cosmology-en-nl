@@ -1,0 +1,31 @@
+Reviewer: Opus. Pair: content/year-3/8.044/grand-canonical-ensemble.mdx / content-nl/year-3/8.044/grand-canonical-ensemble.mdx.
+
+I checked the page paragraph by paragraph: the frontmatter (title, summary, four quiz questions with choices and explanations, three flashcards, both leadsTo lines), every heading, the thirteen Formula labels, the chemical potential and which way particles flow, the adsorption example (bulk gas, surface gas, equilibrium), the three ensembles and the derivation, the grand partition function and grand potential, "Identieke deeltjes, opgelost", the Plot (axis labels, curve labels, caption), the cosmology Callout, the worked example (problem and two steps) and the summary. Meaning and order match the English; quiz choices keep their order and stay right or wrong in the same way (quiz 2 still asks for the expression that is NOT right). The English bracketed lists in the intro ("(gas to liquid to solid, ...)", "(gas sticking to a surface, ...)") became colon and "zoals" clauses, so the term brackets inside them are not nested; the English "(a script Z on the slides; ...)" became its own sentence; the caption's "(the Pauli principle)" became "door het uitsluitingsprincipe van Pauli (Pauli principle)". No stacked brackets. The physics wording is right: "bij vaste **entropie**, niet bij vaste temperatuur", "stromen er deeltjes naar systeem 2", "neemt sterk toe als de temperatuur daalt", "groot en negatief", "Fermionen worden onder de klassieke waarde gedrukt en bosonen erboven getrokken". `\mu_{\text{surface}}`, `\mu_{\text{bulk}}`, `\Xi_{\text{FD}}`, `\Xi_{\text{BE}}` stay English, as subscripts must; there are no stand-alone `\text{}` words. Prose numbers (300 K, 100 Pa, 7/8) match; decimals are only inside maths.
+
+Terms asked about:
+- "grootkanoniek" as one word: right and consistent throughout ("het grootkanonieke ensemble", "de grootkanonieke toestandssom (grand partition function)", "de grootkanonieke potentiaal (grand potential)", "de grootkanonieke som", flashcard "Grootkanoniek ensemble" without "-e" because there is no article, correct for a het-word), all as in the term extract.
+- "het gas in het vat" for "the bulk gas": accepted. It follows from the set-up sentence "Een gas in een vat staat in contact met een oppervlak", is clear, and is used consistently ("in rust in het vat", "de dichtheid in het vat", "de dichtheid $n$ in het vat"). "de bulk" would be jargon; the subscript `\text{bulk}` stays English as a label, which is correct.
+- "niet-wisselwerkend" and "de eendeeltjestoestand": as on identical-particles; accepted.
+- Others follow the term extract and earlier pages: "de deeltjesdichtheid (number density)", "de thermische De Broglie-golflengte", "de schrijfletter Z" (orchestrator choice), "het deelsysteem (subsystem)", "de rest (remainder)", "de beperking (constraint)", "ijl" (dilute), "de meetkundige reeks (geometric series)", "de supervloeistof", "de bezetting van Fermi en Dirac" and "van Bose en Einstein" (decision 2). The Plot curve labels keep "Fermi–Dirac" and "Bose–Einstein" as short legend names, which is acceptable for a legend.
+
+Spot-check script: one hit, the Formula label "Eerste en tweede hoofdwet met variabele N" (maths as plain text). The English label "First and second laws with variable N" has the same plain $N$; see the note below.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | De grootkanonieke potentiaal: "Haar differentiaal en haar afgeleiden verbinden het ensemble met de thermodynamica" | minor | The antecedent is "de grootkanonieke potentiaal" / $\Phi_G$, two sentences back behind a bracketed sentence about $\bar N$; "de potentiaal" is masculine, so "haar" is the wrong gender, and the pronoun is hard to trace anyway. | "De differentiaal en de afgeleiden van $\Phi_G$ verbinden het ensemble met de thermodynamica:" |
+| 2 | Het grootkanonieke ensemble: "Differentiëren naar $\mu$ haalt $N$ naar beneden en middelt het (dia 19)" | minor | "haalt $N$ naar beneden" is a calque of "brings down $N$"; "middelt het" is unclear about what "het" is. | "Differentiëren naar $\mu$ levert een factor $N$ op en geeft zo het gemiddelde van $N$ (dia 19):" |
+| 3 | Plot caption: "die van Bose en Einstein groeit onbegrensd als $\epsilon$ van boven naar $\mu$ gaat" | minor | "van boven naar $\mu$ gaat" is loose for "approaches $\mu$ from above". | "die van Bose en Einstein groeit onbegrensd als $\epsilon$ van bovenaf tot $\mu$ nadert." |
+| 4 | Formula label "Eerste en tweede hoofdwet met variabele N" | minor | Maths as plain text in a label (spot-check hit); it mirrors the English label, but the Dutch label can write it as maths. | "Eerste en tweede hoofdwet met variabele $N$" |
+
+Note on the English page (not a finding on the Dutch): the Formula label "First and second laws with variable N" has $N$ as plain text outside `$…$`; it should be "with variable $N$". No other plain-text maths in the English title, labels or caption.
+
+Overall: an accurate and readable translation with no meaning, physics or number errors; the derivation, the adsorption example and the Fermi–Dirac and Bose–Einstein results are rendered faithfully, and brackets are placed at first use without nesting. The four findings are small: one pronoun of the wrong gender with a distant antecedent, one calque, a loose caption phrase, and the plain $N$ in a label that the English page shares.
+
+## Resolution (2026-12-03, by the translator)
+
+1. Applied, with no extra maths so parity holds: "De differentiaal en de afgeleiden van deze potentiaal verbinden het ensemble met de thermodynamica:".
+2. Applied in a slightly changed form, because the suggested text adds a second $N$, which the English lacks and parity would flag: "Differentiëren naar $\mu$ levert een factor $N$ op en geeft zo het gemiddelde ervan (dia 19):".
+3. Applied: "groeit onbegrensd als $\epsilon$ van bovenaf tot $\mu$ nadert".
+4. Not applied (orchestrator decision): the label "Eerste en tweede hoofdwet met variabele N" mirrors the English label and stays as it is until the English is fixed.
+
+parity.py: OK. spotcheck.py: one hit (line 37, the plain N in that label, kept per the orchestrator). status: draft.

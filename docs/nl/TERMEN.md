@@ -3074,3 +3074,10 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | sample (experimental) | het monster | not "preparaat" | paramagnets |
 | millikelvin range | het millikelvingebied; "enkele millikelvin" | unit names take no plural | paramagnets |
 | ordering temperature / initial cooling stage | de ordeningstemperatuur / de eerste koeltrap | | paramagnets |
+| exchange operator | de verwisselingsoperator | not "uitwisselings-" (exchange degeneracy is a different idea) | identical-particles |
+| Slater determinant | de Slaterdeterminant | | identical-particles |
+| at zero temperature | bij het absolute nulpunt | or "bij $T = 0$" where the English has the maths | identical-particles |
+| single-particle / many-particle state | de eendeeltjestoestand / de veeldeeltjestoestand | | identical-particles |
+| non-interacting | niet-wisselwerkend, zonder wisselwerking | both fine | identical-particles |
+| grand canonical ensemble | het grootkanonieke ensemble | one word | grand-canonical-ensemble |
+| bulk gas | het gas in het vat | | grand-canonical-ensemble |
