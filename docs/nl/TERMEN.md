@@ -3043,3 +3043,14 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | half-step correction | de continuïteitscorrectie | | sums-central-limit-theorem |
 | central limit theorem | de centrale limietstelling | | sums-central-limit-theorem |
 | \text{prob}, \text{given} | \text{kans}, \text{gegeven} | Var, erfc unchanged | one-random-variable |
+| triple product rule / reciprocal rule | de drievoudige productregel / de omkeerregel | not "cyclische regel" (8.01 uses that for unit vectors) | thermodynamic-variables |
+| state space / state variable | de toestandsruimte / de toestandsvariabele | | thermodynamic-variables |
+| transients | de overgangsverschijnselen | | thermodynamic-variables |
+| dilute gas | het ijle gas | | thermodynamic-variables |
+| path (of a process) | de weg | | first-law |
+| free expansion | de vrije expansie | | first-law |
+| adiabat | de adiabaat | | first-law |
+| constraint | de beperking | "randvoorwaarde" is reserved for boundary condition | microcanonical-ensemble |
+| energy shell | de energieschil | | microcanonical-ensemble |
+| root mean square (statistical) | de wortel uit het gemiddelde kwadraat (root mean square, rms) | "de effectieve waarde" (decision 23) only for alternating current | microcanonical-ensemble |
+| bath (reservoir) | het warmtebad (of reservoir) | | entropy-temperature-second-law |

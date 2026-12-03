@@ -1,0 +1,115 @@
+---
+translatedFrom: "1b640cea96b1"
+status: reviewed
+title: De statistische mechanica en het microkanonieke ensemble
+summary: "Een geïsoleerd systeem met vaste energie, vast volume en vast aantal deeltjes wordt beschreven door de eenvoudigste kansdichtheid: elke toegankelijke microscopische toestand is even waarschijnlijk. De stelling van Liouville (Liouville's theorem) laat zien dat zo'n dichtheid een geldig evenwicht is. Het tellen van het toegankelijke volume Ω in de faseruimte levert alles; voor het eenatomige (monatomic) ideale gas gebruik je daarbij het volume van een 3N-dimensionale bol, en als je alle variabelen op één impulscomponent na wegintegreert, vind je de Gaussische verdeling (van Maxwell) van een snelheidscomponent terug."
+quiz:
+  - question: "Welke kansdichtheid definieert het microkanonieke ensemble?"
+    choices: ["Alle toegankelijke microscopische toestanden, met een energie tussen E en E + Δ, zijn even waarschijnlijk", "Toestanden krijgen een gewicht e^(−E/kT)", "Alleen de grondtoestand is bezet", "Toestanden met meer energie zijn waarschijnlijker"]
+    explanation: "De dichtheid is $1/\\Omega$ op de toegankelijke toestanden en elders nul; $\\Omega$ telt die toestanden (of meet hun volume)."
+  - question: "Waarom is een dichtheid die alleen van de energie afhangt een evenwichtsdichtheid?"
+    choices: ["Volgens de stelling van Liouville is $\\partial\\rho/\\partial t$ dan nul", "Omdat energie behouden blijft", "Omdat ze genormeerd is", "Omdat ze Gaussisch is"]
+    explanation: "De dichtheid in de faseruimte stroomt als een onsamendrukbaar fluïdum; de vergelijkingen van Hamilton maken $\\partial\\rho/\\partial t = 0$ voor $\\rho = \\rho(H)$."
+  - question: "Hoe hangt Φ, het volume in de faseruimte onder de energie E, voor een eenatomig ideaal gas af van V en E?"
+    choices: ["$\\Phi \\propto V^NE^{3N/2}$", "$\\Phi \\propto VE$", "$\\Phi \\propto V^{3N}E^N$", "$\\Phi \\propto (VE)^{1/2}$"]
+    explanation: "Elk atoom levert via zijn plaats een factor $V$; de impulsen vullen een $3N$-dimensionale bol met straal $\\sqrt{2mE}$, waarvan het volume gaat als $R^{3N} \\propto E^{3N/2}$."
+  - question: "Welke verdeling volgt voor grote N als je alle variabelen op één impulscomponent na wegintegreert?"
+    choices: ["Een Gaussische verdeling met $\\langle p_x^2\\rangle = 2m\\langle\\epsilon\\rangle$", "Een uniforme verdeling", "Een exponentiële verdeling", "Een deltafunctie in nul"]
+    explanation: "Met $\\langle\\epsilon\\rangle = E/3N$ de energie per impulscomponent geeft de limiet voor grote $N$: $p(p_x) \\propto e^{-p_x^2/(2\\langle p_x^2\\rangle)}$."
+flashcards:
+  - front: "Microkanoniek ensemble"
+    back: "Vaste $E$ (binnen $\\Delta$), $V$, $N$ (en andere beperkingen); $p = 1/\\Omega$ op elke toegankelijke microtoestand, elders nul. $\\Omega$ is het toegankelijke volume in de faseruimte (of het aantal toestanden)."
+  - front: "Φ, Ω en ρ"
+    back: "$\\Phi(E, V, N)$: het volume in de faseruimte met $H < E$. $\\rho = \\partial\\Phi/\\partial E$: de toestandsdichtheid. $\\Omega = \\rho\\Delta$: het toegankelijke volume in de schil."
+  - front: "Volume van een α-dimensionale bol"
+    back: "$\\frac{\\pi^{n}R^{2n}}{n!}$ met $n = \\alpha/2$; met de benadering van Stirling $\\ln M! \\approx M\\ln M - M$ voor grote $M$."
+leadsTo:
+  - "De entropie als de logaritme van Ω, de statistische definitie van temperatuur en de tweede hoofdwet."
+---
+
+De statistische mechanica (statistical mechanics) gaat uit van de microscopische beschrijving van een systeem en leidt daaruit zowel de kansen van zijn microscopische variabelen als zijn macroscopische toestandsvergelijkingen (equations of state) af. De eenvoudigste situatie is het **microkanonieke ensemble** (microcanonical ensemble): een geïsoleerd systeem met vaste energie. Dit college werkt het uit en past het toe op het ideale gas (ideal gas), zie dia's 1–17 en aantekeningen, pagina's 1–3. (Het materiaal van MIT voor dit college bestaat uit de dia's van Greytak en de eerste paragrafen van zijn "Notes on the Microcanonical Ensemble"; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## De stelling van Liouville
+
+Een klassiek systeem van $N$ deeltjes is een punt in de **faseruimte** (phase space), met $3N$ coördinaten $q_i$ en $3N$ impulsen (momenta) $p_i$. Een kansdichtheid (probability density) $\rho(\{p, q\})$ over de faseruimte stroomt onder de vergelijkingen van Hamilton (Hamilton's equations) als een **onsamendrukbaar fluïdum** (incompressible fluid) (dia 1):
+
+<Formula label="Stelling van Liouville" tex="\frac{d\rho}{dt} = \frac{\partial\rho}{\partial t} + \sum_{i=1}^{3N}\left(\frac{\partial\rho}{\partial p_i}\frac{dp_i}{dt} + \frac{\partial\rho}{\partial q_i}\frac{dq_i}{dt}\right) = 0" cite="mit" at="slide 1" />
+
+en met $\dot p_i = -\partial H/\partial q_i$ en $\dot q_i = \partial H/\partial p_i$ zegt dit $\frac{\partial\rho}{\partial t} = \sum_i\left(\frac{\partial\rho}{\partial p_i}\frac{\partial H}{\partial q_i} - \frac{\partial\rho}{\partial q_i}\frac{\partial H}{\partial p_i}\right)$. Hangt $\rho$ alleen via de energie van $\{p, q\}$ af, $\rho = \rho(H)$, dan heffen de twee termen elkaar op en is $\partial\rho/\partial t = 0$: een dichtheid die alleen van de energie afhangt, is een geldige **evenwichtsdichtheid** (equilibrium density) (dia 2).
+
+## Het ensemble
+
+**Het systeem** (aantekeningen, pagina 1; dia 3). $N$ deeltjes in een volume $V$, met genoeg beperkingen (constraints) (een magnetisatie of magnetisch veld, een elektrische polarisatie of elektrisch veld, enzovoort) om de thermodynamische toestand vast te leggen zodra ook de energie vastligt, tot op een kleine $\Delta \ll E$:
+
+<Formula label="Energieschil" tex="E < \text{energie} \le E + \Delta" cite="reading1" at="p. 1" />
+
+Hoeveel grootheden vast moeten liggen, $E$ daaronder, hangt af van het aantal onafhankelijke macroscopische variabelen van het systeem; de aantekeningen werken met drie: $E$, $V$ en $N$. Veel microscopische toestanden voldoen aan deze beperkingen.
+
+**De kansdichtheid** (aantekeningen, pagina's 1–2; dia's 4–5). De eenvoudigste keuze: **elke toegankelijke microscopische toestand is even waarschijnlijk**, het **postulaat van gelijke a-priorikansen** (postulate of equal a priori probabilities) waarop de hele statistische mechanica rust. Klassiek geldt
+
+<Formula label="Microkanonieke dichtheid" tex="p(\{p, q\}) = \begin{cases} 1/\Omega & E < H(\{p, q\}) \le E + \Delta \\ 0 & \text{elders} \end{cases}, \qquad \Omega(E, V, N) = \int_{\text{accessible}}\{dp, dq\}" cite="reading1" at="p. 2" />
+
+dus $\Omega$ is het toegankelijke volume van de faseruimte; in de quantummechanica (quantum mechanics) is $\Omega$ het aantal toegankelijke energie-eigentoestanden (energy eigenstates) $k$, die waarvan de energie $E_k$ voldoet aan $E < E_k \le E + \Delta$, een zuiver getal (aantekeningen, pagina 2). (Het klassieke volume kun je eenheidsloos maken door het te delen door een macht van de constante van Planck (Planck's constant), zoals de aantekeningen vermelden.)
+
+**Microscopische informatie** krijg je door ongewenste variabelen weg te integreren (aantekeningen, pagina's 2–3; dia 6). Voor elke voorwaarde $X$ op een deel van de variabelen geldt
+
+<Formula label="Kans op een microscopische voorwaarde" tex="p(X) = \frac{\text{volume van de toegankelijke faseruimte dat verenigbaar is met } X}{\text{totaal volume van de toegankelijke faseruimte}}" cite="reading1" at="p. 3" />
+
+De thermodynamische informatie volgt straks uit de manier waarop $\Omega$ afhangt van $E$, $V$ en $N$.
+
+**Verwante grootheden** (aantekeningen, pagina 3; dia 7):
+
+<Formula label="Cumulatief volume, toestandsdichtheid en Ω" tex="\Phi(E, V, N) \equiv \int_{H(\{p, q\}) < E}\{dp, dq\}, \qquad \rho(E, V, N) \equiv \frac{\partial\Phi}{\partial E}, \qquad \Omega(E, V, N) = \rho(E, V, N)\,\Delta" cite="reading1" at="p. 3" />
+
+het cumulatieve volume in de faseruimte, de **toestandsdichtheid** (density of states) en het volume van de energieschil (energy shell).
+
+## Het eenatomige ideale gas
+
+$N$ atomen met massa $m$ in een doos $V = L_xL_yL_z$, met $H = \sum_{i=1}^{3N}p_i^2/(2m)$ en geen potentiële energie binnen de doos (dia 8). De integralen over de plaatsen geven $V^N$ (dia 9). De impulsen met $H < E$ vullen het inwendige van een $3N$-dimensionale bol $\sum p_i^2 = 2mE$, met straal $R = \sqrt{2mE}$ (dia 10). Twee wiskundige hulpmiddelen (dia 11):
+
+<Formula label="Volume van een bol in α dimensies, en de benadering van Stirling" tex="V_\alpha(R) = \frac{\pi^nR^{2n}}{n!}, \quad n = \frac{\alpha}{2}; \qquad \ln M! \approx M\ln M - M \quad (M \gg 1)" cite="mit" at="slide 11" />
+
+Dus (dia 12)
+
+<Formula label="Volume in de faseruimte van het ideale gas" tex="\Phi(E, V, N) = V^N\,\frac{(2\pi mE)^M}{M!}, \quad M = \frac{3N}{2}; \qquad \Phi \approx V^N\left(\frac{4\pi emE}{3N}\right)^{3N/2}, \qquad \rho = \frac{3N}{2}\frac{\Phi}{E}, \qquad \Omega = \frac{3N}{2}\frac{\Delta}{E}\Phi" cite="mit" at="slide 12" />
+
+waarbij de middelste vorm de benadering van Stirling (Stirling's approximation) gebruikt. Met $N$ in de buurt van $10^{23}$ is de afhankelijkheid van $E$ enorm steil: bijna het hele volume van de bol ligt net onder zijn oppervlak.
+
+<Plot variable="x" domain={[0, 0.1]} range={[0, 1.1]} xLabel="ε (relatieve energiediepte)" yLabel="fractie van Φ"
+  curves={[
+    { expr: "1 - (1 - x)^n", label: "buitenste schil" }
+  ]}
+  params={{ n: { value: 30, min: 1, max: 300, step: 1, label: "3N/2" } }}
+  caption="Een eigen illustratie van deze pagina, berekend uit $\Phi \propto E^{3N/2}$: de fractie van het volume in de faseruimte met een energie tussen $(1 - \epsilon)E$ en $E$. Al bij een paar honderd vrijheidsgraden (degrees of freedom) ligt bijna alles binnen een paar procent van het oppervlak; voor een echt gas is de schil onvoorstelbaar dun." />
+
+## Microscopische verdelingen van het gas
+
+**Plaatsen** (dia 13). Als je alles op één coördinaat na wegintegreert, blijft van $V^N$ een factor $V^{N-1}L_yL_z$ over, dus $p(x_i) = 1/L_x$, uniform in de doos. Twee coördinaten geven $p(x_i, y_j) = 1/(L_xL_y) = p(x_i)\,p(y_j)$: statistisch onafhankelijk (statistically independent).
+
+**Eén impulscomponent** (dia's 13–17). Leg $p_x$ van één atoom vast, met energie $\epsilon = p_x^2/(2m)$ (op de dia's een schrijfletter E); de overige $3N - 1$ impulsen delen $E - \epsilon$ op een bol met één dimensie minder. De verhouding van de volumes in de faseruimte valt uiteen in factoren die je voor grote $N$ vereenvoudigt met $\lim(1 + x/n)^n = e^x$, waarbij je $\langle\epsilon\rangle = E/3N$, de gemiddelde energie per impulscomponent, gebruikt (dia's 14–16). Het resultaat (dia 17):
+
+<Formula label="Verdeling van één impulscomponent" tex="p(p_x) = \frac{1}{\sqrt{2\pi\langle p_x^2\rangle}}\exp\left(-\frac{p_x^2}{2\langle p_x^2\rangle}\right), \qquad \langle p_x^2\rangle = 2m\langle\epsilon\rangle" cite="mit" at="slide 17" />
+
+een Gaussische verdeling (Gaussian): gelijke kansen voor alle toestanden van het hele gas worden, voor één atoom, de Maxwellverdeling (Maxwell distribution) van een snelheidscomponent.
+
+<WorkedExample title="Bollen, faculteiten en heliumatomen">
+<Problem>
+(a) Controleer de formule voor het volume van een bol in drie dimensies, waar $n = 3/2$ en $n! = \Gamma(5/2) \approx 1.329$. (b) Hoe goed is de benadering van Stirling voor $\ln 100!$ (precies $363.74$)? (c) Eén mol helium ($m = 6.646 \times 10^{-27}$ kg, $N = 6.022 \times 10^{23}$) heeft een totale kinetische energie $E = 3.74$ kJ. Bepaal de energie per impulscomponent en de wortel uit het gemiddelde kwadraat (root mean square, rms) van $p_x$ en $v_x$.
+</Problem>
+<Step title="(a) Een driedimensionale bol">
+$\pi^{3/2}R^3/1.329 \approx 5.568R^3/1.329 \approx 4.189R^3 = \frac43\pi R^3$.
+</Step>
+<Step title="(b) Stirling">
+$100\ln 100 - 100 \approx 360.52$, tegenover $363.74$: minder dan 1% ernaast, en de relatieve fout wordt kleiner naarmate $M$ groeit (de ontbrekende term is van de orde $\ln M$).
+</Step>
+<Step title="(c) Helium">
+$\langle\epsilon\rangle = E/3N = 3740/(3 \times 6.022 \times 10^{23}) \approx 2.07 \times 10^{-21}$ J. Dan is $\langle p_x^2\rangle = 2m\langle\epsilon\rangle \approx 2.75 \times 10^{-47}$ kg² m²/s², dus $p_{x,\text{rms}} \approx 5.2 \times 10^{-24}$ kg m/s en $v_{x,\text{rms}} = p_{x,\text{rms}}/m \approx 790$ m/s. (Deze $E$ is de energie van helium bij 300 K, een vooruitblik op de temperatuur van het volgende college.)
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- De stelling van Liouville: de dichtheid in de faseruimte stroomt onsamendrukbaar, dus elke dichtheid die alleen van $H$ afhangt, is een evenwichtsdichtheid.
+- Het microkanonieke ensemble: vaste $E$ (binnen $\Delta$), $V$, $N$; alle toegankelijke microtoestanden (microstates) zijn even waarschijnlijk, $p = 1/\Omega$.
+- $\Phi$ is het volume in de faseruimte onder $E$, $\rho = \partial\Phi/\partial E$ de toestandsdichtheid, $\Omega = \rho\Delta$; kansen op microscopische voorwaarden zijn verhoudingen van volumes in de faseruimte.
+- Ideaal gas: $\Phi = V^N(2\pi mE)^M/M!$ met $M = 3N/2$; de plaatsen zijn uniform verdeeld en onafhankelijk, en één impulscomponent is Gaussisch verdeeld met $\langle p_x^2\rangle = 2mE/3N$.
