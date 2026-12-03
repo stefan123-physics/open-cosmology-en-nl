@@ -3109,3 +3109,7 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | contours (of a density) / tilt | de niveaulijnen / de scheefstand | | 8-044-problem-set-4 |
 | torsional pendulum / perfect square / geometric mean | de torsieslinger / het volkomen kwadraat / het meetkundig gemiddelde | | 8-044-problem-set-7 |
 | sharper (more precisely defined) angle | een scherper bepaalde hoek | never "scherpere hoek" (= more acute) | 8-044-problem-set-7 |
+| stepped surface / terrace / step / kink | het getrapte kristaloppervlak / het terras / de trede / de knik | | 8-044-problem-set-8 |
+| corner / edge / face site | de hoekplaats / de randplaats / de vlakplaats | | 8-044-problem-set-8 |
+| (complementary) error function | de (complementaire) errorfunctie | TERMEN main list; one-random-variable aligned from "foutfunctie" | 8-044-problem-set-8 |
+| significant figures | significante cijfers | not just "cijfers" | 8-044-problem-set-8 |
