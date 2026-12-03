@@ -3122,3 +3122,16 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | impurity atom | het onzuiverheidsatoom | | 8-044-problem-set-11 |
 | phase separation (of a mixture) | ontmengen | not "uiteenvallen" | 8-044-problem-set-11 |
 | isotope | de isotoop | | 8-044-problem-set-11 |
+| (8.05) finite / infinite square well | de eindig / oneindig diepe rechthoekige put | | wave-mechanics-eigenstates |
+| hard wall / delta-function well | de harde wand / de deltaput | | one-d-spectrum-variational |
+| trial function / trial state | de proeffunctie / de proeftoestand | next to "proefgolffunctie" | one-d-spectrum-variational |
+| critical point of a functional | het stationaire punt | decision 19 | one-d-spectrum-variational |
+| kernel (of an integral) | de integraalkern | "de kern" stays for the kernel (null space) of an operator | wave-mechanics-eigenstates |
+| regular potential | de reguliere potentiaal | not "regelmatig" | wave-mechanics-eigenstates |
+| spin one-half | spin ½ (prose); spin-½ (adjective) | never "spin een half" | one-d-spectrum-variational |
+| position | de plaats | never "positie" | wave-mechanics-eigenstates |
+| expectation value (quantum) | de verwachtingswaarde | in 8.044 "mean" stays "het gemiddelde" | wave-mechanics-eigenstates |
+| conjugate transpose | de geconjugeerde getransponeerde | same matrix as "de hermitisch geconjugeerde"; link the names once where both appear | spin-one-half-states-operators |
+| dot product (n·S, next to a state inner product) | het scalair product | "het inproduct" stays for states | spin-one-half-states-operators |
+| finite-difference matrix / space quantization | de matrix van eindige differenties / de ruimtequantisatie | | position-momentum-stern-gerlach |
+| English brackets and the quiz | the quiz is shown at the end of the page: a term used in the body gets its bracket in the body | orchestrator rule | position-momentum-stern-gerlach |

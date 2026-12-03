@@ -1,0 +1,121 @@
+---
+translatedFrom: "4d129a06b100"
+status: reviewed
+title: Toestanden en operatoren voor spin ½
+summary: "Spin ½ (spin one-half) wordt gemodelleerd als een tweedimensionale complexe vectorruimte (two-dimensional complex vector space) met basistoestanden (basis states) z+ en z−, voorgesteld door kolomvectoren (column vectors). Bra's zijn geconjugeerde rijvectoren (row vectors) en het inproduct (inner product) is α₁*β₁ + α₂*β₂, dus de basis is orthonormaal (orthonormal). De eis dat de spinoperatoren (spin operators) hermitisch (Hermitian) zijn, aan de algebra van het impulsmoment (angular-momentum algebra) [Ŝx, Ŝy] = iħŜz voldoen en eigenwaarden (eigenvalues) ±ħ/2 hebben, legt ze vast als (ħ/2) maal de Paulimatrices (Pauli matrices). Hun eigenvectoren (eigenvectors) geven de x- en y-toestanden als superposities (superpositions) van z+ en z−, wat de kansen (probabilities) van een half uit de experimenten van Stern en Gerlach oplevert, en de spintoestand (spin state) langs een willekeurige richting n is cos(θ/2) z+ + sin(θ/2) e^(iφ) z−."
+quiz:
+  - question: "Hoe bereken je het inproduct van twee spintoestanden α = (α₁, α₂) en β = (β₁, β₂)?"
+    choices: ["$\\alpha_1^*\\beta_1 + \\alpha_2^*\\beta_2$", "$\\alpha_1\\beta_1 + \\alpha_2\\beta_2$", "$\\alpha_1\\beta_2 - \\alpha_2\\beta_1$", "$|\\alpha_1||\\beta_1|$"]
+    explanation: "De bra is de rijvector van de complex geconjugeerden; door de conjugatie is het inproduct van een toestand met zichzelf een positieve lengte in het kwadraat."
+  - question: "Welke matrix stelt Ŝx voor?"
+    choices: ["$\\frac{\\hbar}{2}\\begin{pmatrix}0 & 1\\\\ 1 & 0\\end{pmatrix}$", "$\\frac{\\hbar}{2}\\begin{pmatrix}1 & 0\\\\ 0 & -1\\end{pmatrix}$", "$\\frac{\\hbar}{2}\\begin{pmatrix}0 & -i\\\\ i & 0\\end{pmatrix}$", "$\\hbar\\begin{pmatrix}0 & 1\\\\ 1 & 0\\end{pmatrix}$"]
+    explanation: "$\\hat S_x = \\frac{\\hbar}{2}\\sigma_1$; de laatste keuze heeft eigenwaarden $\\pm\\hbar$, niet $\\pm\\hbar/2$."
+  - question: "Een spin in de toestand z+ komt in een x-filter. Wat is de kans op de uitkomst x+?"
+    choices: ["1/2", "1", "0", "1/4"]
+    explanation: "$\\chi_{x+} = (\\chi_{z+} + \\chi_{z-})/\\sqrt2$, dus de overlap met $\\chi_{z+}$ is $1/\\sqrt2$ en het kwadraat daarvan is $1/2$."
+  - question: "Wat is de spintoestand die wijst langs de richting met poolhoek (polar angle) θ en azimut (azimuth) φ?"
+    choices: ["$\\cos\\frac{\\theta}{2}\\,\\chi_{z+} + \\sin\\frac{\\theta}{2}\\,e^{i\\phi}\\chi_{z-}$", "$\\cos\\theta\\,\\chi_{z+} + \\sin\\theta\\,e^{i\\phi}\\chi_{z-}$", "$\\frac{1}{\\sqrt2}(\\chi_{z+} + e^{i\\phi}\\chi_{z-})$", "$\\chi_{z+}$ voor elke richting"]
+    explanation: "Het oplossen van de eigenwaardevergelijking (eigenvalue equation) voor $\\hat S_n$ met eigenwaarde $+\\hbar/2$ geeft $c_2/c_1 = e^{i\\phi}\\tan(\\theta/2)$; normeren geeft de halve hoeken."
+flashcards:
+  - front: "Paulimatrices"
+    back: "$\\sigma_1 = \\begin{pmatrix}0 & 1\\\\ 1 & 0\\end{pmatrix}$, $\\sigma_2 = \\begin{pmatrix}0 & -i\\\\ i & 0\\end{pmatrix}$, $\\sigma_3 = \\begin{pmatrix}1 & 0\\\\ 0 & -1\\end{pmatrix}$; $\\hat S_i = \\frac{\\hbar}{2}\\sigma_i$, met $[\\hat S_i, \\hat S_j] = i\\hbar\\epsilon_{ijk}\\hat S_k$."
+  - front: "Spintoestanden langs x en y"
+    back: "$\\chi_{x\\pm} = \\frac{1}{\\sqrt2}(\\chi_{z+} \\pm \\chi_{z-})$, $\\chi_{y\\pm} = \\frac{1}{\\sqrt2}(\\chi_{z+} \\pm i\\chi_{z-})$; elk overlapt met $\\chi_{z+}$ met kans $\\frac12$."
+  - front: "Spin langs een willekeurige richting n"
+    back: "$\\hat S_n = \\vec n\\cdot\\hat{\\vec S}$ heeft eigenwaarden $\\pm\\hbar/2$; $\\chi_{n+} = \\cos\\frac{\\theta}{2}\\chi_{z+} + \\sin\\frac{\\theta}{2}e^{i\\phi}\\chi_{z-}$, $\\chi_{n-} = -\\sin\\frac{\\theta}{2}e^{-i\\phi}\\chi_{z+} + \\cos\\frac{\\theta}{2}\\chi_{z-}$."
+leadsTo:
+  - "Lineaire algebra: vectorruimten en operatoren, de wiskunde achter dit college."
+---
+
+De experimenten van Stern en Gerlach (Stern–Gerlach experiments) deden vermoeden dat spin ½ leeft in een tweedimensionale complexe vectorruimte. Dit college bouwt die ruimte op: toestanden als kolomvectoren, het inproduct, en de spinoperatoren als matrices, met tot slot de spintoestand die in een willekeurige richting wijst (transcript, pagina's 1–23; aantekeningen hoofdstuk 2, paragrafen 2 en 4). (Het materiaal van MIT voor dit college bestaat uit het opgenomen college van Zwiebach en zijn aantekeningen; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld. Zwiebach schrijft toestanden als kets en bra's, die de voorleesfunctie van deze site nog niet kan uitspreken, dus deze pagina noemt ze $\chi_{z+}$, $\chi_{z-}$ enzovoort, en schrijft het inproduct van $\alpha$ en $\beta$ als $(\alpha, \beta)$.)
+
+## De toestandsruimte
+
+De twee basistoestanden $\chi_{z+}$ en $\chi_{z-}$ hebben $S_z = +\hbar/2$ en $-\hbar/2$: het zijn eigentoestanden (eigenstates) van de operator $\hat S_z$ (transcript, pagina 2):
+
+<Formula label="Basistoestanden als eigentoestanden van Sz" tex="\hat S_z\,\chi_{z\pm} = \pm\frac{\hbar}{2}\,\chi_{z\pm}" cite="reading2" at="eq. (2.2)" />
+
+(Ze staan voor de kets van Zwiebach voor $z$ op en neer, en de aantekeningen noemen ze ook toestanden 1 en 2, hier $\chi_1$ en $\chi_2$.) De fysische aanname is dat deze twee volstaan: elke spintoestand, ook die langs $x$ of $y$ wijzen, is een superpositie (transcript, pagina's 2–3),
+
+<Formula label="Algemene spintoestand" tex="\Psi = c_1\,\chi_{z+} + c_2\,\chi_{z-}, \qquad c_1, c_2 \text{ complex}" cite="reading2" at="eq. (2.3)" />
+
+dus de toestanden vormen een **tweedimensionale complexe vectorruimte**: complex omdat de coëfficiënten complexe getallen zijn, tweedimensionaal omdat er twee basisvectoren (basis vectors) zijn.
+
+**Een representatie** (representation; transcript, pagina's 4–5). Om dit concreet te maken, stel je de basistoestanden voor door kolomvectoren, $\chi_{z+} \leftrightarrow (1, 0)^T$ en $\chi_{z-} \leftrightarrow (0, 1)^T$, zodat $\Psi \leftrightarrow (c_1, c_2)^T$. (De aantekeningen noemen de basistoestanden ook 1 en 2.)
+
+**Orthonormaliteit** (transcript, pagina's 5–6). Het experiment met twee $\hat z$-filters liet zien dat $z+$-toestanden geen overlap hebben met $z-$-toestanden en volledig doorgaan als $z+$: de basis is orthonormaal, $(\chi_i, \chi_j) = \delta_{ij}$. Om overlappen te berekenen, koppel je aan elke toestand een **bra**, de rijvector van de **complex geconjugeerde** (complex conjugated) componenten (transcript, pagina's 6–7):
+
+<Formula label="Inproduct" tex="(\alpha, \beta) = \begin{pmatrix}\alpha_1^* & \alpha_2^*\end{pmatrix}\begin{pmatrix}\beta_1\\ \beta_2\end{pmatrix} = \alpha_1^*\beta_1 + \alpha_2^*\beta_2" cite="reading2" at="eqs. (2.11), (2.12)" />
+
+Door de conjugatie is $(\alpha, \alpha) = |\alpha_1|^2 + |\alpha_2|^2$ een positieve lengte in het kwadraat.
+
+**De operator $\hat S_z$ als matrix** (transcript, pagina's 7–8). Operatoren werken op kolommen met twee componenten, dus het zijn $2 \times 2$-matrices. Een matrix die elke basisvector teruggeeft met de juiste eigenwaarde, werkt dan ook goed op elke vector:
+
+<Formula label="Sz als matrix" tex="\hat S_z = \frac{\hbar}{2}\begin{pmatrix}1 & 0\\ 0 & -1\end{pmatrix}" cite="reading2" at="eq. (2.13)" />
+
+## Ŝx en Ŝy vinden
+
+Wat zijn de toestanden langs $x$, en de operatoren $\hat S_x$ en $\hat S_y$? In plaats van de analyse van Feynman van gedraaide apparaten van Stern en Gerlach te volgen, ontleent Zwiebach de aanpak aan het baanimpulsmoment (orbital angular momentum), zie transcript, pagina's 8–11. Daar zijn $\hat L_x$, $\hat L_y$, $\hat L_z$ hermitisch en voldoen ze aan de **algebra van het impulsmoment**; stel dat spin aan dezelfde algebra voldoet:
+
+<Formula label="Spinalgebra" tex="[\hat S_i, \hat S_j] = i\hbar\,\epsilon_{ijk}\,\hat S_k, \qquad [\hat S_x, \hat S_y] = i\hbar\hat S_z,\ \ [\hat S_y, \hat S_z] = i\hbar\hat S_x,\ \ [\hat S_z, \hat S_x] = i\hbar\hat S_y" cite="reading2" at="eqs. (2.17), (2.18)" />
+
+met $\epsilon_{ijk}$ volledig antisymmetrisch (totally antisymmetric) en $\epsilon_{123} = 1$, en sommatie over herhaalde indices. $\hat S_z$ is inderdaad hermitisch: gelijk aan zijn eigen geconjugeerde getransponeerde (conjugate transpose). (Spin verschilt van het baanimpulsmoment in de eigenwaarden, $\pm\hbar/2$ in plaats van gehele veelvouden van $\hbar$, maar we nemen aan dat deze algebra geldt.)
+
+**Hermitische $2 \times 2$-matrices** (transcript, pagina's 11–13). De algemene heeft reële getallen op de diagonaal en complex geconjugeerden daarbuiten. Een deel dat evenredig is met de eenheidsmatrix (identity) commuteert met alles en helpt niet bij commutatoren, en een deel dat evenredig is met $\hat S_z$ moet eruit, omdat $\hat S_x$ en $\hat S_y$ er onafhankelijk van moeten zijn. Wat overblijft, is
+
+<Formula label="Wat overblijft" tex="\begin{pmatrix}0 & a - ib\\ a + ib & 0\end{pmatrix} = a\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix} + b\begin{pmatrix}0 & -i\\ i & 0\end{pmatrix}, \qquad a, b \text{ reëel}" cite="reading2" at="eqs. (2.20)–(2.22)" />
+
+De hermitische $2 \times 2$-matrices vormen een **reële** vectorruimte met vier basismatrices: deze twee, de diagonale van $\hat S_z$, en de eenheidsmatrix. De schaal ligt vast door de fysica: gemeten langs $x$ of $y$ moet de spin ook $\pm\hbar/2$ geven. Beide matrices hebben eigenwaarden $\pm1$, met genormeerde eigenvectoren $\frac{1}{\sqrt2}(1, \pm1)^T$ en $\frac{1}{\sqrt2}(1, \pm i)^T$ (transcript, pagina's 14–15). Probeer dus
+
+<Formula label="De spinoperatoren" tex="\hat S_x = \frac{\hbar}{2}\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}, \qquad \hat S_y = \frac{\hbar}{2}\begin{pmatrix}0 & -i\\ i & 0\end{pmatrix}" cite="reading2" at="eq. (2.26)" />
+
+en controleer de algebra: $[\hat S_x, \hat S_y] = \frac{\hbar^2}{4}\left[\begin{pmatrix}i & 0\\ 0 & -i\end{pmatrix} - \begin{pmatrix}-i & 0\\ 0 & i\end{pmatrix}\right] = i\hbar\hat S_z$, en de andere twee kloppen ook (transcript, pagina 15). Het antwoord is niet uniek (zo laat de vervanging $\hat S_x \to -\hat S_y$ en $\hat S_y \to \hat S_x$ de algebra ongewijzigd), maar elke consistente keuze is gelijkwaardig, en iedereen gebruikt deze (transcript, pagina's 13–14). Uitgedrukt in de **Paulimatrices**:
+
+<Formula label="Paulimatrices" tex="\hat S_i = \frac{\hbar}{2}\sigma_i, \qquad \sigma_1 = \begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}, \quad \sigma_2 = \begin{pmatrix}0 & -i\\ i & 0\end{pmatrix}, \quad \sigma_3 = \begin{pmatrix}1 & 0\\ 0 & -1\end{pmatrix}" cite="reading2" at="eqs. (2.29), (2.30)" />
+
+Het kwadraat van elk is de eenheidsmatrix, in overeenstemming met eigenwaarden $\pm1$ (transcript, pagina 16).
+
+## Toestanden langs x en y
+
+De eigenvectoren van $\hat S_x$ en $\hat S_y$ zijn de spintoestanden langs $x$ en $y$: geen nieuwe toestanden, maar superposities van de oude (transcript, pagina's 16–18):
+
+<Formula label="Toestanden langs x en y" tex="\chi_{x\pm} = \frac{1}{\sqrt2}\left(\chi_{z+} \pm \chi_{z-}\right), \qquad \chi_{y\pm} = \frac{1}{\sqrt2}\left(\chi_{z+} \pm i\,\chi_{z-}\right)" cite="reading2" at="eqs. (2.31)–(2.36)" />
+
+Omgekeerd is $\chi_{z+} = \frac{1}{\sqrt2}(\chi_{x+} + \chi_{x-})$, dus de amplitude waarmee $z+$ een $x$-filter passeert als $x+$, is $(\chi_{x+}, \chi_{z+}) = 1/\sqrt2$, en als $x-$ ook $1/\sqrt2$: kansen van elk $\frac12$, zoals het experiment liet zien. Het paar langs $x$ gebruikt de reële combinaties met gelijk gewicht al op; de factor $i$ maakt een tweede zulk paar mogelijk, de $y$-toestanden, orthogonaal op elkaar en met dezelfde kans van een half ten opzichte van $z$.
+
+## Spin langs een willekeurige richting
+
+Neem een eenheidsvector (unit vector) $\vec n = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$ en definieer de **spinoperator langs $\vec n$** (transcript, pagina's 18–20). Het drietal $\hat{\vec S} = (\hat S_x, \hat S_y, \hat S_z)$ is alleen een boekhoudkundig hulpmiddel (zijn eenheidsvectoren hebben niets te maken met de ruimte waarop de matrices werken), maar zijn scalair product (dot product) met $\vec n$ is één operator:
+
+<Formula label="Spin langs n" tex="\hat S_n \equiv \vec n\cdot\hat{\vec S} = n_x\hat S_x + n_y\hat S_y + n_z\hat S_z = \frac{\hbar}{2}\begin{pmatrix}\cos\theta & \sin\theta\,e^{-i\phi}\\ \sin\theta\,e^{i\phi} & -\cos\theta\end{pmatrix}" cite="reading2" at="eqs. (4.67)–(4.73)" />
+
+De determinant van $\hat S_n - \lambda\cdot 1$ gelijkstellen aan nul geeft $\lambda = \pm\hbar/2$ (transcript, pagina 20). Schrijf de eigenvector met $+\hbar/2$ als $\chi_{n+} = c_1\chi_{z+} + c_2\chi_{z-}$; de twee vergelijkingen stemmen overeen en geven $c_2 = e^{i\phi}\frac{1 - \cos\theta}{\sin\theta}c_1 = e^{i\phi}\tan\frac{\theta}{2}\,c_1$, volgens de halvehoekformules (half-angle identities). Normeren geeft $|c_1| = \cos\frac{\theta}{2}$, en een totale fase (overall phase) mag je weglaten (transcript, pagina's 20–22):
+
+<Formula label="Spintoestand langs n" tex="\chi_{n+} = \cos\frac{\theta}{2}\,\chi_{z+} + \sin\frac{\theta}{2}\,e^{i\phi}\,\chi_{z-}, \qquad \chi_{n-} = -\sin\frac{\theta}{2}\,e^{-i\phi}\,\chi_{z+} + \cos\frac{\theta}{2}\,\chi_{z-}" cite="reading2" at="eqs. (4.81), (4.83)" />
+
+Bij $\theta = 0$ geven deze $\chi_{z+}$ en $\chi_{z-}$, wat $\phi$ ook is (die aan de pool niet gedefinieerd is). Voor $\chi_{n-}$ zou de meest directe oplossing, $\sin\frac{\theta}{2}\chi_{z+} - \cos\frac{\theta}{2}e^{i\phi}\chi_{z-}$, bij $\theta = 0$ de toestand $-e^{i\phi}\chi_{z-}$ geven, met een slecht gedefinieerde fase; vermenigvuldigen met $-e^{-i\phi}$ geeft de vorm hierboven, die zich aan de noordpool netjes gedraagt (transcript, pagina's 22–23). De twee toestanden zijn orthonormaal (aantekeningen, vergelijking (4.84)). Langs $x$ ($\theta = \pi/2$, $\phi = 0$) geven ze $\chi_{x+}$ en $-\chi_{x-}$, en langs $y$ ($\phi = \pi/2$) $\chi_{y+}$ en $i\chi_{y-}$: dezelfde toestanden op fasen na, en fasen dragen geen fysica (aantekeningen, vergelijkingen (4.85)–(4.87)). Het herfaseren neemt niet elke dubbelzinnigheid weg: aan de zuidpool, $\theta = \pi$, wordt de fase $\phi$ voor $\chi_{n+}$ weer slecht gedefinieerd, en daar werkt een andere keuze van de fase beter (aantekeningen, voetnoot 3). Elke spinrichting is dus een toestand van de tweedimensionale ruimte: het model is volledig.
+
+<WorkedExample title="Een spin, 60° gekanteld">
+<Problem>
+Een spin wordt geprepareerd langs $\vec n$ met $\theta = 60°$, $\phi = 0$ (in het $xz$-vlak). (a) Schrijf $\chi_{n+}$ op. (b) De spin komt in een $\hat z$-filter. Wat zijn de kansen op $z+$ en $z-$? (c) Wat is de verwachtingswaarde (expectation value) van $\hat S_z$? (d) Wat is de kans dat de spin een $x$-filter passeert als $x+$?
+</Problem>
+<Step title="(a) De toestand">
+$\chi_{n+} = \cos30°\,\chi_{z+} + \sin30°\,\chi_{z-} \approx 0.866\,\chi_{z+} + 0.5\,\chi_{z-}$.
+</Step>
+<Step title="(b) Een z-filter">
+$P(z+) = \cos^230° = 0.75$ en $P(z-) = \sin^230° = 0.25$.
+</Step>
+<Step title="(c) Gemiddelde Sz">
+$\langle\hat S_z\rangle = \frac{\hbar}{2}(0.75 - 0.25) = 0.25\hbar = \frac{\hbar}{2}\cos60°$: de klassieke projectie van een spin $\hbar/2$ op de $z$-as, die je alleen gemiddeld terugvindt.
+</Step>
+<Step title="(d) Een x-filter">
+$(\chi_{x+}, \chi_{n+}) = \frac{1}{\sqrt2}(0.866 + 0.5) \approx 0.966$, dus $P(x+) \approx 0.933 = \cos^2 15°$: de spin maakt een hoek van $30°$ met de $x$-as, en de kans is het kwadraat van de cosinus van de helft van die hoek.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Spin ½: een tweedimensionale complexe vectorruimte met orthonormale basis $\chi_{z\pm}$, voorgesteld door $(1, 0)^T$ en $(0, 1)^T$; inproduct $(\alpha, \beta) = \alpha_1^*\beta_1 + \alpha_2^*\beta_2$.
+- Hermiticiteit, de algebra van het impulsmoment en eigenwaarden $\pm\hbar/2$ geven $\hat S_i = \frac{\hbar}{2}\sigma_i$ met de Paulimatrices.
+- $\chi_{x\pm} = (\chi_{z+} \pm \chi_{z-})/\sqrt2$, $\chi_{y\pm} = (\chi_{z+} \pm i\chi_{z-})/\sqrt2$, in overeenstemming met de kansen van een half bij Stern en Gerlach.
+- Langs elke $\vec n$: $\hat S_n = \vec n\cdot\hat{\vec S}$ heeft eigenwaarden $\pm\hbar/2$ en $\chi_{n+} = \cos\frac{\theta}{2}\chi_{z+} + \sin\frac{\theta}{2}e^{i\phi}\chi_{z-}$.
