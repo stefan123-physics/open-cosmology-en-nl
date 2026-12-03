@@ -3119,3 +3119,6 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | approach (method) | de aanpak | not "de benadering" (= approximation) | 8-044-problem-set-10 |
 | occupation number representation | de bezettingsgetalrepresentatie | | 8-044-problem-set-10 |
 | Langmuir isotherm / Shannon entropy | de Langmuirisotherm / de Shannonentropie | | 8-044-problem-set-10 |
+| impurity atom | het onzuiverheidsatoom | | 8-044-problem-set-11 |
+| phase separation (of a mixture) | ontmengen | not "uiteenvallen" | 8-044-problem-set-11 |
+| isotope | de isotoop | | 8-044-problem-set-11 |
