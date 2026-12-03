@@ -3139,3 +3139,7 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | respects sums and multiples | voert sommen over in sommen en veelvouden in veelvouden | | linear-operators-matrices |
 | additive inverse / field (algebra) | de tegengestelde vector / het lichaam | | vector-spaces-dimensionality |
 | rank–nullity theorem | de dimensiestelling | | linear-operators-matrices |
+| adjoint (of an operator) / self-adjoint | de geadjungeerde (hij/zijn) / zelfgeadjungeerd | not the 18.06 adjugate ("de geadjugeerde matrix") | adjoints-hermitian-operators |
+| inner product space / Cauchy sequence | de inproductruimte / de Cauchyrij | | eigenvalues-inner-products |
+| right shift | de rechtsverschuiving | | adjoints-hermitian-operators |
+| Schwarz inequality | de ongelijkheid van Cauchy-Schwarz (Schwarz inequality) | Account B uses the main-list form | eigenvalues-inner-products |

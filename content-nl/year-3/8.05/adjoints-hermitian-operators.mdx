@@ -1,0 +1,139 @@
+---
+translatedFrom: "5d8eafab4a77"
+status: reviewed
+title: Lineaire functionalen, geadjungeerden en hermitische operatoren
+summary: "Elke lineaire functionaal (linear functional) op een eindigdimensionale (finite-dimensional) inproductruimte (inner product space) is het inproduct (inner product) met één bepaalde vector. Toegepast op de functionaal v ↦ (u, Tv) definieert dat de geadjungeerde (adjoint) T†, de operator met (u, Tv) = (T†u, v); hij is lineair (linear), (ST)† = T†S† en (T†)† = T. In een orthonormale basis (orthonormal basis) is zijn matrix de geconjugeerde getransponeerde (conjugate transpose), maar in andere bases niet. In de Diracnotatie (Dirac notation) is de identiteit (identity) de som van de kets maal de bra's van een orthonormale basis, en elke operator is een som van matrixelementen (matrix elements) maal paren van een ket en een bra. Op een complexe ruimte moet een operator met (v, Tv) = 0 voor elke v nul zijn, anders dan een reële rotatie (rotation); daaruit volgt dat een operator hermitisch (Hermitian) is precies wanneer al zijn verwachtingswaarden (expectation values) reëel zijn."
+quiz:
+  - question: "Op paren complexe getallen is $\\phi(v) = 2v_1 - iv_2$. Welke vector $u$ geeft $\\phi(v) = (u, v)$?"
+    choices: ["$(2, i)$", "$(2, -i)$", "$(-2, i)$", "$(2i, 1)$"]
+    explanation: "$(u, v) = u_1^*v_1 + u_2^*v_2$, dus we hebben $u_1^* = 2$ en $u_2^* = -i$ nodig, wat $u = (2, i)$ geeft. Door de complex geconjugeerde in het eerste argument klapt het teken van $i$ om."
+  - question: "Wat is de geadjungeerde van het product $ST$?"
+    choices: ["$T^\\dagger S^\\dagger$", "$S^\\dagger T^\\dagger$", "$ST$", "$TS$"]
+    explanation: "$(u, STv) = (S^\\dagger u, Tv) = (T^\\dagger S^\\dagger u, v)$: elke operator wordt om de beurt naar de andere kant gebracht, dus de volgorde keert om."
+  - question: "Hoe hangen in een orthonormale basis de matrixelementen van $T^\\dagger$ samen met die van $T$?"
+    choices: ["$(T^\\dagger)_{ij} = (T_{ji})^*$", "$(T^\\dagger)_{ij} = T_{ij}^*$", "$(T^\\dagger)_{ij} = T_{ji}$", "$(T^\\dagger)_{ij} = -T_{ij}$"]
+    explanation: "De matrix van de geadjungeerde is de getransponeerde met complex geconjugeerden, maar alleen in een orthonormale basis; in een andere basis komen de inproducten van de basisvectoren in het voorschrift voor de matrix te staan."
+  - question: "Op het reële vlak dwingt $(v, Tv) = 0$ voor elke $v$ niet af dat $T = 0$. Welke operator laat dat zien?"
+    choices: ["De rotatie over 90°", "De identiteit", "De nuloperator", "Spiegeling in de x-as"]
+    explanation: "Een rotatie over 90° maakt van elke vector een vector die er loodrecht op staat, dus $(v, Tv) = 0$ altijd. Op een complexe ruimte kan geen operator die niet nul is dat doen."
+flashcards:
+  - front: "Definitie van de geadjungeerde"
+    back: "$T^\\dagger$ is de operator met $(u, Tv) = (T^\\dagger u, v)$ voor alle $u$, $v$. Hij bestaat omdat de afbeelding van $v$ naar $(u, Tv)$ een lineaire functionaal is, en die is een inproduct met een of andere vector."
+  - front: "Polarisatie-identiteit"
+    back: "$(u, Tv)$ is een combinatie van vier termen van de vorm $(w, Tw)$, met $w = u \\pm v$ en $u \\pm iv$; ze heeft de factor $i$ nodig, dus ze werkt alleen op complexe ruimten."
+  - front: "Hermitische operatoren en reële verwachtingswaarden"
+    back: "Op een complexe inproductruimte geldt $T^\\dagger = T$ dan en slechts dan als $(v, Tv)$ reëel is voor elke $v$. De moeilijke richting gebruikt de stelling dat $(v, Tv) = 0$ voor alle $v$ de operator dwingt nul te zijn."
+leadsTo:
+  - "De bra- en ketnotatie van Dirac in haar geheel, en projectoren."
+---
+
+Zwiebach is terug en introduceert een centrale constructie van het deel over lineaire algebra (linear algebra) van 8.05: de **geadjungeerde** van een operator, ook de hermitisch geconjugeerde (Hermitian conjugate) genoemd. De geadjungeerde wordt opgebouwd uit lineaire functionalen, gecontroleerd aan een expliciet voorbeeld, vertaald naar de Diracnotatie, en daarna gebruikt om te bewijzen dat operatoren met reële verwachtingswaarden hermitisch zijn (transcript, pagina's 1–19; aantekeningen hoofdstuk 3, paragraaf 6 en het begin van paragraaf 7). Hij vraagt de studenten de verbeterde aantekeningen over projectoren (projectors) zelf te lezen, omdat metingen in de quantummechanica (quantum mechanics) met projectoren op toestanden (states) werken (transcript, pagina 1). Hij legt ook uit dat de cursus met twee notaties werkt: het inproduct $(u, v)$ voor de wiskunde, en ⟨u|v⟩ van Dirac, dat voor veel berekeningen sneller is. (Het materiaal van MIT voor dit college bestaat uit het opgenomen college en de aantekeningen van Zwiebach; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## Lineaire functionalen
+
+Een **lineaire functionaal** op $V$ is een lineaire afbeelding (linear map) $\phi$ van de vectoren naar de getallen $F$ (transcript, pagina 2):
+
+<Formula label="Lineaire functionaal" tex="\phi(v_1 + v_2) = \phi(v_1) + \phi(v_2), \qquad \phi(av) = a\,\phi(v)" cite="reading2" at="p. 20" />
+
+Op $\mathbb{R}^3$ is de afbeelding $\phi(v) = 3v_1 - v_2 + 7v_3$ een voorbeeld, en ze is het scalair product (dot product) met een vaste vector (transcript, pagina's 2–3):
+
+<Formula label="Het voorbeeld uit het college" tex="\phi(v) = 3v_1 - v_2 + 7v_3 = (u, v), \qquad u = (3, -1, 7)" cite="reading1" at="p. 3" />
+
+(De aantekeningen maken hetzelfde punt met een ander voorbeeld, vergelijking (6.1).) Dit is geen toeval. **Stelling** (theorem): voor elke lineaire functionaal $\phi$ is er een **unieke** vector $u$ met $\phi(v) = (u, v)$ voor alle $v$ (transcript, pagina 3). Het bewijs (in eindig veel dimensies) ontwikkelt $v$ in een orthonormale basis, $v = \sum_i(e_i, v)\,e_i$, en gebruikt de lineariteit: $\phi(v) = \sum_i(e_i, v)\,\phi(e_i)$. Elk getal $\phi(e_i)$ kan naar het eerste argument van het inproduct worden gebracht, waar het geconjugeerd moet staan (transcript, pagina's 4–5):
+
+<Formula label="De vector achter een functionaal" tex="\phi(v) = (u, v), \qquad u = \phi(e_1)^*\,e_1 + \dots + \phi(e_n)^*\,e_n" cite="reading2" at="eq. (6.5)" />
+
+Uniciteit: als $u'$ ook voldoet, dan is $(u - u', v) = 0$ voor elke $v$; de keuze $v = u - u'$ geeft lengte nul, dus $u' = u$ (transcript, pagina 5). Een student vroeg of oneindig veel dimensies zijn toegestaan; de aantekeningen voegen toe dat de stelling geldt in oneindigdimensionale Hilbertruimten (Hilbert spaces) voor **continue** (continuous) functionalen (transcript, pagina 4; aantekeningen, pagina 21, voetnoot).
+
+## De geadjungeerde van een operator
+
+Kies een vaste $u$ en een operator $T$. Dan is de afbeelding van $v$ naar $(u, Tv)$ een lineaire functionaal, dus volgens de stelling is ze het inproduct met een of andere vector, die van $u$ afhangt. Noem die vector $T^\dagger u$ (transcript, pagina's 5–6):
+
+<Formula label="Definitie van de geadjungeerde" tex="(u, Tv) = (T^\dagger u, v) \quad \text{voor alle } u, v" cite="reading2" at="eq. (6.8)" />
+
+Wiskundigen schrijven $T^*$ en conjugeren getallen met een streep; natuurkundigen gebruiken het kruisje (dagger). Tot nu toe is $T^\dagger$ alleen een afbeelding. Hij is **lineair**: $(u_1 + u_2, Tv)$ op beide manieren uitwerken en vergelijken geeft $T^\dagger(u_1 + u_2) = T^\dagger u_1 + T^\dagger u_2$, en voor een getal $a$ wordt de complex geconjugeerde (complex conjugate) die je uit het eerste argument haalt, weer ongedaan gemaakt als het getal teruggaat (transcript, pagina's 6–7):
+
+<Formula label="De geadjungeerde is lineair" tex="(au, Tv) = a^*(u, Tv) = a^*(T^\dagger u, v) = (aT^\dagger u, v) \quad\Longrightarrow\quad T^\dagger(au) = a\,T^\dagger u" cite="reading2" at="eqs. (6.12)–(6.14)" />
+
+Er volgen snel twee regels (transcript, pagina 7). Door operatoren een voor een naar de andere kant te brengen, $(u, STv) = (S^\dagger u, Tv) = (T^\dagger S^\dagger u, v)$, en door inproducten met complex geconjugeerden om te draaien, zie je dat twee keer de geadjungeerde nemen de operator teruggeeft:
+
+<Formula label="Regels voor geadjungeerden" tex="(ST)^\dagger = T^\dagger S^\dagger, \qquad (S^\dagger)^\dagger = S" cite="reading1" at="pp. 7–8" />
+
+## Een voorbeeld en de regel voor de matrix
+
+Neem op $\mathbb{C}^3$ (transcript, pagina 8)
+
+<Formula label="Een operator op drie complexe componenten" tex="T(v_1, v_2, v_3) = (2v_2 + iv_3,\; v_1 - iv_2,\; 3iv_1 + v_2 + 7v_3)" cite="reading2" at="eq. (6.15)" />
+
+Schrijf $(u, Tv) = u_1^*(2v_2 + iv_3) + u_2^*(v_1 - iv_2) + u_3^*(3iv_1 + v_2 + 7v_3)$ uit en verzamel de coëfficiënt van elke $v_i$; elke coëfficiënt moet de complex geconjugeerde zijn van een component van $T^\dagger u$ (transcript, pagina's 9–10). De kolom van de matrix op plaats $j$ bevat de coëfficiënten van $v_j$ (transcript, pagina 10):
+
+<Formula label="De twee matrices" tex="T = \begin{pmatrix}0 & 2 & i\\ 1 & -i & 0\\ 3i & 1 & 7\end{pmatrix}, \qquad T^\dagger = \begin{pmatrix}0 & 1 & -3i\\ 2 & i & 1\\ -i & 0 & 7\end{pmatrix}" cite="reading2" at="eq. (6.20)" />
+
+De ene is de getransponeerde (transpose) van de andere, met elk element geconjugeerd. Vul in het algemeen $u = e_i$ en $v = e_j$ uit een orthonormale basis in de definitie in. De inproducten van de basisvectoren worden Kroneckerdelta's (Kronecker deltas), en wat overblijft is (transcript, pagina 11)
+
+<Formula label="Matrix van de geadjungeerde" tex="(T^\dagger)_{ij} = (T_{ji})^*" cite="reading2" at="eq. (6.22)" />
+
+Dit geldt **alleen in een orthonormale basis**. Als in plaats daarvan $(e_i, e_j) = g_{ij}$, dan blijven de $g$'s in de vergelijking staan en is de matrix van de geadjungeerde niet zomaar de geconjugeerde getransponeerde (transcript, pagina 12). De geadjungeerde zelf is zonder basis gedefinieerd; alleen het recept voor zijn matrix hangt van de basis af.
+
+## Hetzelfde in de Diracnotatie
+
+Met bra's en kets schrijf je $(u, Tv)$ als ⟨u|T|v⟩: de ket |Tv⟩ is gewoon T werkend op |v⟩, dus de verticale strepen mogen op beide manieren staan (transcript, pagina 12). Het omdraaien van het inproduct geeft de regel die natuurkundigen onthouden (transcript, pagina 13):
+
+<Formula label="Een matrixelement omdraaien" tex="(u, T^\dagger v) = (v, Tu)^*" cite="reading1" at="p. 13" />
+
+en de matrixelementen zijn $T_{ij} = (e_i, Te_j)$, geschreven als ⟨e_i|T|e_j⟩.
+
+De Diracnotatie toont haar kracht bij een ket gevolgd door een bra. Het object |e_i⟩⟨e_i|, gesommeerd over een orthonormale basis, is geen getal maar een **operator**: werkend op een ket |a⟩ is elke ⟨e_i|a⟩ een getal, de component van $a$, en de som bouwt |a⟩ weer op. Deze som is dus de **identiteitsoperator** (identity operator), zie transcript, pagina's 13–14. Eén term van de som is een orthogonale projector (orthogonal projector). Zet je zo'n identiteit aan elke kant van $T$, dan krijg je (transcript, pagina's 14–15)
+
+- $T$ = de som over $i$ en $j$ van $T_{ij}$ maal |e_i⟩⟨e_j|,
+
+waarbij de getallen die in het midden verschijnen, ⟨e_i|T|e_j⟩, precies de matrixelementen zijn. Elke operator is een combinatie van paren van een ket en een bra, met zijn matrix als coëfficiënten. Resultaten zoals "de matrix van een product is het product van de matrices" volgen in één regel.
+
+## Als (v, Tv) = 0 voor elke v
+
+Stel dat $(v, Tv) = 0$ voor elke vector $v$. Moet $T$ dan nul zijn? Op het **reële** vlak niet: de rotatie over $90°$ maakt van elke vector een vector die er loodrecht op staat (transcript, pagina 16). Op een **complexe** ruimte wel (transcript, pagina 16):
+
+<Formula label="Een stelling voor complexe ruimten" tex="(v, Tv) = 0 \text{ voor alle } v \quad\Longrightarrow\quad T = 0" cite="reading2" at="eq. (7.24)" />
+
+Zwiebach wijt een deel van zijn eigen vroege verwarring in de quantummechanica aan het niet kennen van deze stelling. Het bewijs moet voor reële ruimten mislukken, dus het moet $i$ gebruiken (transcript, pagina's 16–18). Het is genoeg om $(u, Tv) = 0$ voor alle $u$ en $v$ te laten zien, want dan geeft $u = Tv$ dat $Tv = 0$. Combinaties van de vorm $(w, Tw)$ met $w = u \pm v$ geven $2(u, Tv) + 2(v, Tu)$, wat $(u, Tv)$ niet afzondert; met $w = u \pm iv$ komt de tweede term met het tegengestelde teken. Samen geven ze wat gewoonlijk de **polarisatie-identiteit** (polarisation identity) heet, een naam die het college zelf niet gebruikt; zie transcript, pagina 18:
+
+<Formula label="Polarisatie-identiteit" tex="(u, Tv) = \frac{1}{4}\Big[(u + v, T(u + v)) - (u - v, T(u - v)) + \frac{1}{i}(u + iv, T(u + iv)) - \frac{1}{i}(u - iv, T(u - iv))\Big]" cite="reading2" at="eq. (7.27)" />
+
+Elke term rechts heeft de vorm $(w, Tw)$ en is dus nul, zodat $T = 0$.
+
+## Hermitische operatoren
+
+Een operator is **hermitisch**, of zelfgeadjungeerd (self-adjoint), als $T^\dagger = T$. Op een complexe ruimte geeft de stelling een criterium dat natuurkundigen voortdurend gebruiken (transcript, pagina's 18–19):
+
+<Formula label="Hermitisch betekent reële verwachtingswaarden" tex="T^\dagger = T \quad\text{dan en slechts dan als}\quad (v, Tv) \text{ reëel is voor alle } v" cite="reading2" at="eq. (7.28)" />
+
+De ene richting is eenvoudig: als $T^\dagger = T$, dan $(v, Tv) = (Tv, v) = (v, Tv)^*$. Voor de andere richting geeft het reëel zijn van de verwachtingswaarde: $(Tv, v) = (v, Tv)^* = (v, Tv) = (T^\dagger v, v)$, dus $((T^\dagger - T)v, v) = 0$; complex conjugeren geeft $(v, (T^\dagger - T)v) = 0$ voor elke $v$, en de stelling dwingt $T^\dagger = T$ af. Op dezelfde manier blijkt op een eindigdimensionale ruimte een operator die elke lengte behoudt **unitair** (unitary) te zijn; ook daarvoor is de stelling nodig. In oneindig veel dimensies eisen de aantekeningen bovendien dat hij surjectief (surjective) is: de rechtsverschuiving (right shift) behoudt lengten maar is niet unitair. Unitaire operatoren komen hierna (transcript, pagina 19).
+
+## Uitgewerkt voorbeeld
+
+<WorkedExample title="Een geadjungeerde en een reële verwachtingswaarde">
+<Problem>
+(a) Neem op $\mathbb{C}^2$ met het standaardinproduct $T(v_1, v_2) = (v_1 + 2iv_2,\; 3v_2)$. Bepaal $T^\dagger$ uit de definitie en controleer dat zijn matrix de geconjugeerde getransponeerde is. (b) Neem $H = \begin{pmatrix}2 & 1 - i\\ 1 + i & 3\end{pmatrix}$. Controleer dat $H$ hermitisch is en bereken $(v, Hv)$ voor $v = (1, i)$.
+</Problem>
+<Step title="(a) Verzamel de coëfficiënten">
+$(u, Tv) = u_1^*(v_1 + 2iv_2) + u_2^* \cdot 3v_2 = u_1^*\,v_1 + (2iu_1^* + 3u_2^*)\,v_2$. De coëfficiënten moeten de complex geconjugeerden zijn van de componenten van $T^\dagger u$: de eerste is $u_1$, en de tweede is de complex geconjugeerde van $2iu_1^* + 3u_2^*$, namelijk $-2iu_1 + 3u_2$. Dus $T^\dagger(u_1, u_2) = (u_1,\; -2iu_1 + 3u_2)$.
+</Step>
+<Step title="(a) Vergelijk de matrices">
+$T = \begin{pmatrix}1 & 2i\\ 0 & 3\end{pmatrix}$ en $T^\dagger = \begin{pmatrix}1 & 0\\ -2i & 3\end{pmatrix}$: transponeer $T$ en conjugeer elk element, want de standaardbasis is orthonormaal.
+</Step>
+<Step title="(b) Hermitisch">
+Transponeren van $H$ verwisselt $1 - i$ en $1 + i$, en conjugeren verwisselt ze terug, terwijl de reële diagonaal blijft: $H^\dagger = H$.
+</Step>
+<Step title="(b) Verwachtingswaarde">
+$Hv = (2 + (1 - i)i,\; (1 + i) + 3i) = (3 + i,\; 1 + 4i)$. Dan $(v, Hv) = 1 \cdot (3 + i) + (-i)(1 + 4i) = 3 + i - i + 4 = 7$, een reëel getal, zoals het voor een hermitische operator moet zijn.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Elke lineaire functionaal is een inproduct met een unieke vector: $\phi(v) = (u, v)$, met $u = \sum_i\phi(e_i)^*e_i$.
+- De geadjungeerde is gedefinieerd door $(u, Tv) = (T^\dagger u, v)$; hij is lineair, $(ST)^\dagger = T^\dagger S^\dagger$ en $(S^\dagger)^\dagger = S$.
+- In een orthonormale basis is $(T^\dagger)_{ij} = (T_{ji})^*$, de geconjugeerde getransponeerde; in andere bases verandert de regel.
+- In de Diracnotatie is de som van |e_i⟩⟨e_i| over een orthonormale basis de identiteit, en elke operator is de som van $T_{ij}$ maal |e_i⟩⟨e_j|.
+- Op een complexe ruimte dwingt $(v, Tv) = 0$ voor alle $v$ af dat $T = 0$, via de polarisatie-identiteit; op een reële ruimte is een rotatie over $90°$ een tegenvoorbeeld.
+- Op een complexe ruimte is $T$ dus hermitisch dan en slechts dan als $(v, Tv)$ reëel is voor elke $v$.
