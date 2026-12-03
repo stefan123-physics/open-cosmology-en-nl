@@ -3101,3 +3101,6 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | integrate (a primitive) with respect to x | integreren naar x (bij vaste y) | "over" only for a definite integral or a range | 8-044-problem-set-3 |
 | leg (of a path) / sweep | het stuk / de doorgang | | 8-044-problem-set-3 |
 | exactness test (of a differential) | de toets | as in thermodynamic-variables | 8-044-problem-set-3 |
+| partition (movable wall) | de scheidingswand | kept apart from "de toestandssom" (partition function) | 8-044-problem-set-5 |
+| entropy of mixing / Gibbs paradox | de mengentropie / de paradox van Gibbs | | 8-044-problem-set-5 |
+| relabelling | de hernummering | | 8-044-problem-set-5 |
