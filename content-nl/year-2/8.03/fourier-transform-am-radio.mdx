@@ -1,0 +1,111 @@
+---
+translatedFrom: "d4e2132e6c66"
+status: reviewed
+title: De Fouriertransformatie en AM-radio
+summary: "In een dispersief medium hangt de snelheid af van de golflengte, dus een puls loopt uit. Een voorbeeld uit de aantekeningen is licht in een ionkristal, waarvan de dispersiekromme begint bij een frequentie ω_b en de lijn ω = uk nadert: onder ω_b plant niets zich voort en wordt het licht volledig gereflecteerd. Om een signaal f(t) te volgen waarmee je één uiteinde van een lange snaar heen en weer beweegt, schrijf je het als een som van harmonische trillingen, de Fouriertransformatie f(t) = ∫C(ω)e^{−iωt}dω, en stuur je elke trilling met haar eigen golfgetal: ψ(x, t) = ∫C(ω)e^{−iωt + ik(ω)x}dω. Zonder dispersie is k = ω/v en is dit gewoon f(t − x/v). De amplitudes volgen uit C(ω) = (1/2π)∫f(t)e^{iωt}dt, omdat (1/2π)∫e^{i(ω−ω′)t}dt = δ(ω − ω′), de deltafunctie van Dirac: een continue versie van het uitkiezen van Fouriercomponenten. AM-radio (amplitudemodulatie) verslaat dispersie: in plaats van een langzaam signaal f_s(t) (geluid, rond 1 kHz) verstuurt ze f_s(t)cos ω₀t met een snelle draaggolf (0,1 tot 30 MHz). Dan is C(ω) alleen ongelijk aan nul in een smalle band ω₀ ± ω_s, waar ω(k) bijna lineair is, ω ≈ ω₀ + (k − k₀)v_g. Het resultaat is ψ = Re[f_s(t − x/v_g)e^{−i(ω₀t − k₀x)}]: het signaal reist onvervormd met de groepssnelheid, en de draaggolf met de fasesnelheid ω₀/k₀."
+quiz:
+  - question: "Je schudt één uiteinde van een dispersieloze snaar met $f(t)$. Wat is de golf op de snaar?"
+    choices: ["$f(x - vt)$, alleen voor harmonische $f$", "$\\psi(x, t) = f(t)\\cos kx$", "$\\psi(x, t) = f(t - x/v)$", "Dat hangt af van de Fourieramplitudes"]
+    explanation: "Met $k = \\omega/v$ is de integraal $\\int C(\\omega)e^{-i\\omega(t - x/v)}\\,d\\omega$ gelijk aan $f$ in het punt $t - x/v$."
+  - question: "Hoe vind je $C(\\omega)$ uit $f(t)$?"
+    choices: ["$C(\\omega) = f(\\omega)$", "$C(\\omega) = \\frac{1}{2\\pi}\\int f(t)e^{i\\omega t}\\,dt$", "$C(\\omega) = \\int f(t)\\cos\\omega t\\,d\\omega$", "Door de golfvergelijking op te lossen"]
+    explanation: "Vermenigvuldigen met $e^{i\\omega t}$ en integreren kiest één frequentie uit, omdat $\\frac{1}{2\\pi}\\int e^{i(\\omega - \\omega')t}dt = \\delta(\\omega - \\omega')$."
+  - question: "Waarom helpt het tegen dispersie om het signaal met $\\cos\\omega_0t$ te vermenigvuldigen?"
+    choices: ["Het maakt het signaal sterker", "Het haalt de dispersie van het medium weg", "Het maakt de groepssnelheid gelijk aan de fasesnelheid", "Het beperkt de frequenties tot een smalle band rond $\\omega_0$, waar $\\omega(k)$ bijna lineair is"]
+    explanation: "In een smalle band is $\\omega \\approx \\omega_0 + (k - k_0)v_g$; dan beweegt de hele omhullende met $v_g$ zonder van vorm te veranderen."
+  - question: "Met welke snelheid reist het geluid dat een AM-signaal meedraagt?"
+    choices: ["De groepssnelheid $d\\omega/dk$ bij $k_0$", "De fasesnelheid $\\omega_0/k_0$", "Altijd de lichtsnelheid in vacuüm", "Zijn eigen frequentie maal zijn golflengte"]
+    explanation: "$\\psi \\approx \\text{Re}[f_s(t - x/v_g)e^{-i(\\omega_0t - k_0x)}]$: de omhullende, en die is het signaal, beweegt met $v_g$."
+flashcards:
+  - front: "Fouriertransformatiepaar (conventie van 8.03)"
+    back: "$f(t) = \\int C(\\omega)e^{-i\\omega t}\\,d\\omega$, $C(\\omega) = \\frac{1}{2\\pi}\\int f(t)e^{i\\omega t}\\,dt$."
+  - front: "Golf uit een signaal in een dispersief medium"
+    back: "$\\psi(x, t) = \\int C(\\omega)e^{-i\\omega t + ik(\\omega)x}\\,d\\omega$, elke frequentie met haar eigen $k(\\omega)$."
+  - front: "Resultaat voor AM-radio"
+    back: "$\\psi \\approx \\text{Re}[f_s(t - x/v_g)\\,e^{-i(\\omega_0t - k_0x)}]$: het signaal met de groepssnelheid, de draaggolf met de fasesnelheid, de vorm blijft behouden."
+leadsTo:
+  - "Een smalle band frequenties betekent een lang signaal: de onbepaaldheidsrelatie volgt uit de Fouriertransformatie."
+  - "Kosmologen beschrijven de verdeling van de materie met haar Fourieramplitudes, één golfgetal tegelijk, zoals hier een signaal wordt ontbonden."
+---
+
+Het [vorige college](/courses/8-03/dispersion-phase-group-velocity) liet zien dat een puls (pulse) in een dispersief medium (dispersive medium) uitloopt, en dat twee golven met bijna gelijke golfgetallen (wave numbers) een omhullende (envelope) vormen die met $d\omega/dk$ beweegt. Dit college stelt twee vragen: wat betekent de groepssnelheid (group velocity) in het algemeen, en hoe kun je een signaal (signal) ver door een dispersief medium sturen (transcript, pagina's 1–3)? Lee waarschuwt dat het college veel wiskunde bevat (pagina 1).
+
+## Dispersieve media
+
+In veel media hangt de snelheid af van de golflengte (wavelength): licht in glas, diep water, een stijve snaar (aantekeningen, pagina 1; transcript, pagina 1). Een blokpuls (square pulse) behoudt zijn vorm in een dispersieloos (non-dispersive) medium, maar loopt uit in een dispersief medium, omdat zijn vele componenten met verschillende snelheden reizen, tot een 0 niet meer van een 1 te onderscheiden is (aantekeningen, pagina 1; transcript, pagina's 1–2). Ter herinnering (aantekeningen, pagina 1):
+
+<Formula label="Fasesnelheid en groepssnelheid" tex="v_p = \frac{\omega}{k}, \qquad v_g = \frac{d\omega}{dk}; \qquad \text{dispersieloos, } \omega = vk: \quad v_p = v = v_g" cite="reading1" at="p. 1" />
+
+**Een voorbeeld uit de aantekeningen: licht in een ionkristal (ionic crystal)** (aantekeningen, pagina's 1–2). De dispersiekromme (dispersion curve) begint bij een frequentie (frequency) $\omega_b$ als $k = 0$ en buigt naar boven, naar de lijn $\omega = uk$ toe. Als functies van $k$ daalt de fasesnelheid (phase velocity) dus van zeer grote waarden naar $u$, terwijl de groepssnelheid stijgt van 0 naar $u$; als functies van $\omega$ bestaan ze allebei alleen boven $\omega_b$. Straling (radiation) met een frequentie onder $\omega_b$ die het kristal treft, kan zich er niet in voortplanten (propagate) en wordt, als het kristal geen verliezen heeft, volledig gereflecteerd (totally reflected).
+
+## Een golf opbouwen uit een signaal
+
+Schud één uiteinde ($x = 0$) van een zeer lange snaar zo dat zijn uitwijking (displacement) $f(t)$ is (aantekeningen, pagina 2; transcript, pagina's 3–4). In een dispersieloos medium is het resultaat eenvoudig
+
+<Formula label="Dispersieloze snaar" tex="\psi(x, t) = f\left(t - \frac{x}{v}\right)" cite="reading1" at="p. 2" />
+
+maar in een dispersief medium reizen de verschillende frequenties met verschillende snelheden. Ontbind $f(t)$ daarom in harmonische trillingen (harmonic oscillations) en volg elk ervan: de **Fouriertransformatie** (Fourier transform) (aantekeningen, pagina 2; transcript, pagina's 4–5). Een vriend van de wiskundefaculteit, zegt Lee, vertelde hem dat dit probleem lang geleden is opgelost (pagina 5).
+
+<Formula label="Fouriertransformatie van het signaal" tex="f(t) = \int_{-\infty}^{\infty}C(\omega)\,e^{-i\omega t}\,d\omega" cite="reading1" at="p. 2" />
+
+$C(\omega)$ is de amplitude van de trilling bij $\omega$. Sinussen en cosinussen zouden ook werken; de exponentiële functie is gewoon makkelijker, en een eventuele $i$ wordt in $C(\omega)$ opgenomen (transcript, pagina 5). Elke frequentie wordt een lopende golf (travelling wave) met het golfgetal $k(\omega)$ dat de dispersierelatie (dispersion relation) haar geeft (aantekeningen, pagina 3; transcript, pagina 6):
+
+<Formula label="Golf in een dispersief medium" tex="\psi(x, t) = \int_{-\infty}^{\infty}C(\omega)\,e^{-i\omega t + ik(\omega)x}\,d\omega" cite="reading1" at="p. 3" />
+
+**Controle: geen dispersie (dispersion)** (aantekeningen, pagina 3; transcript, pagina 7). Met $k(\omega) = \omega/v$ is de exponent $-i\omega(t - x/v)$, en is de integraal gelijk aan $f$ in het punt $t - x/v$: het resultaat hierboven, "en dat is logisch". (Lee laat op het bord de index van $v_p$ weg en zet hem er later weer bij.)
+
+## De amplitudes vinden
+
+Er zijn oneindig veel $C(\omega)$ te vinden (transcript, pagina 7). Het gereedschap is de **deltafunctie van Dirac** (Dirac delta function) $\delta(x)$: nul behalve bij $x = 0$, daar oneindig hoog, met oppervlakte (area) 1, zoals een blokpuls die bij vaste oppervlakte steeds smaller wordt (aantekeningen, pagina 3; transcript, pagina 8). Er zijn drie formules nodig (aantekeningen, pagina 3; transcript, pagina's 8–9):
+
+<Formula label="Deltafunctie" tex="\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{i(\omega - \omega')t}\,dt = \delta(\omega - \omega'), \qquad \int_{-\infty}^{\infty}\delta(x)\,dx = 1, \qquad \int_{-\infty}^{\infty}\delta(x - \alpha)f(\alpha)\,d\alpha = f(x)" cite="reading2" at="p. 8" />
+
+(De aantekeningen schrijven de eerste met een factor ½; het is $1/2\pi$, zoals in het college. De afleiding in de aantekeningen hieronder houdt ook in haar laatste regels een factor $1/2\pi$, nadat de deltafunctie die al heeft opgenomen; de versie hier volgt het college.) Waarom de eerste klopt, zou volgens Lee 10 of 20 minuten kosten: vertrouw de wiskundefaculteit (pagina 9). Dan geldt (aantekeningen, pagina 3; transcript, pagina's 9–10)
+
+<Formula label="De amplitudes eruit halen" tex="\frac{1}{2\pi}\int_{-\infty}^{\infty}f(t)\,e^{i\omega t}\,dt = \frac{1}{2\pi}\int_{-\infty}^{\infty}C(\omega')\,d\omega'\int_{-\infty}^{\infty}e^{i(\omega - \omega')t}\,dt = \int_{-\infty}^{\infty}C(\omega')\,\delta(\omega - \omega')\,d\omega' = C(\omega)" cite="reading1" at="p. 3" />
+
+Dit is de continue versie van de "eigentrillingskiezer" (mode picker) die bij de [reeks van Fourier](/courses/8-03/standing-waves-fourier-series) (Fourier series) werd gebruikt: daar koos de orthogonaliteit (orthogonality) van de sinussen één $A_m$ uit, hier kiest de orthogonaliteit van de exponentiële functies één $C(\omega)$ uit (transcript, pagina 10). Zie ook 18.03 over de [deltafunctie](/courses/18-03/impulse-inputs-delta-function).
+
+## AM-radio
+
+Het signaal $f_s(t)$ rechtstreeks door een dispersief medium sturen mislukt: zijn componenten komen op verschillende tijdstippen aan (aantekeningen, pagina 4; transcript, pagina 11). Het slimme idee, dat Lee rond de Eerste Wereldoorlog plaatst en dat in de Tweede op grote schaal werd gebruikt, is **amplitudemodulatie** (amplitude modulation) (pagina 11). Verstuur in plaats daarvan (aantekeningen, pagina 4; transcript, pagina's 11–12)
+
+<Formula label="AM-signaal" tex="f(t) = f_s(t)\cos\omega_0t" cite="reading1" at="p. 4" />
+
+waarin $f_s$ langzaam is (muziek, rond 1 kHz) en de **draaggolf** (carrier) $\cos\omega_0t$ snel (AM-radio, ongeveer 0,1 tot 30 MHz) (aantekeningen, pagina 4; Lee zegt "1.1 to 30 megahertz", transcript, pagina 12). Voor één enkele toon $f_s = \cos\omega_st$ (aantekeningen, pagina 4; transcript, pagina 12):
+
+<Formula label="Product van twee cosinussen" tex="\cos\omega_st\,\cos\omega_0t = \frac12\left[\cos(\omega_0 + \omega_s)t + \cos(\omega_0 - \omega_s)t\right]" cite="reading1" at="p. 4" />
+
+slechts twee frequenties. In het algemeen is $C(\omega)$ alleen van betekenis tussen $\omega_0 - \omega_s$ en $\omega_0 + \omega_s$, een smalle band omdat $\omega_s \ll \omega_0$ (aantekeningen, pagina 4; transcript, pagina's 12–13).
+
+**Waarom dat helpt** (aantekeningen, pagina's 4–5; transcript, pagina's 13–14). Hoe grillig $\omega(k)$ ook verloopt, in een smalle band rond $\omega_0 = \omega(k_0)$ maakt een Taylorontwikkeling (Taylor expansion) haar bijna lineair, en de groepssnelheid verschijnt vanzelf:
+
+<Formula label="Dispersierelatie bij de draaggolf" tex="\omega = \omega(k) = \omega_0 + (k - k_0)\left.\frac{\partial\omega}{\partial k}\right|_{k = k_0} + \cdots \approx \omega_0 + (k - k_0)\,v_g" cite="reading1" at="pp. 4–5" />
+
+Dus $\omega = v_gk + a$ met $a = \omega_0 - v_gk_0$, en $k = \omega/v_g + b$ met $b = k_0 - \omega_0/v_g$: lineair, maar niet evenredig (aantekeningen, pagina 5; transcript, pagina 14).
+
+**Het resultaat** (aantekeningen, pagina's 5–6; transcript, pagina's 15–17). Schrijf $f_s(t) = \int C(\omega)e^{-i\omega t}\,d\omega$ en gebruik de complexe draaggolf $e^{-i\omega_0t}$. Dan is $f(t) = \int C(\omega)e^{-i(\omega + \omega_0)t}\,d\omega = \int C(\omega - \omega_0)e^{-i\omega t}\,d\omega$, exact. Stuur elke frequentie met haar $k(\omega)$; vul dan, bij benadering, $k = \omega/v_g + b$ in, schuif de integratievariabele (integration variable) terug met $\omega_0$ en neem de termen samen, met $\omega_0/v_g + b = k_0$:
+
+<Formula label="AM-signaal in een dispersief medium" tex="\psi(x, t) \approx \text{Re}\left[\int_{-\infty}^{\infty}C(\omega)\,e^{-i\omega(t - x/v_g)}\,d\omega\;e^{-i\omega_0t}\,e^{i(\omega_0/v_g + b)x}\right] = \text{Re}\left[f_s\left(t - \frac{x}{v_g}\right)e^{-i(\omega_0t - k_0x)}\right]" cite="reading1" at="p. 6" />
+
+Twee stukken, die elk als een star geheel bewegen: de **omhullende** $f_s$, het signaal zelf, die met de **groepssnelheid** reist, en de **draaggolf**, een harmonische golf (harmonic wave) met de fasesnelheid $\omega_0/k_0$ (aantekeningen, pagina 6; transcript, pagina's 15 en 17–18). Nu heeft de groepssnelheid een betekenis: ze is de snelheid van het signaal. De omhullende behoudt haar vorm, en zo bereiken stemmen en muziek plaatsen die duizenden mijlen verderop liggen (aantekeningen, pagina 6; transcript, pagina 18). De aantekeningen noemen uitzendingen op middelhoge frequenties, 300 kHz tot 3 MHz, die zich als "ruimtegolf" (skywave) kunnen voortplanten doordat de atmosfeer ze terugstuurt, en hoge frequenties, 3 tot 30 MHz (aantekeningen, pagina 6); Lee noemt radiogolven die door de atmosfeer worden teruggestuurd (transcript, pagina 18).
+
+**De simulatie** (transcript, pagina's 18–19). Met stijfheid (stiffness) $\alpha = 0.1$ loopt een driehoekige puls uit en wordt hij onherkenbaar; een amplitudegemoduleerd signaal, berekend uit veel componenten in een smalle band, reist sneller dan in het dispersieloze geval (blauw), omdat $\alpha > 0$, maar zijn omhullende behoudt haar vorm.
+
+<WorkedExample title="Zelf een kristal doorrekenen">
+<Problem>
+Neem aan dat de kromme die voor het ionkristal is beschreven, gegeven wordt door $\omega^2 = \omega_b^2 + u^2k^2$, met $u = 2.0 \times 10^8$ m/s en $\omega_b = 1.0 \times 10^{13}$ rad/s (deze formule komt niet van MIT, waarvan de aantekeningen alleen een schets van de kromme geven, en de getallen zijn alleen een illustratie). Bepaal voor $k = 1.0 \times 10^5$ rad/m (a) $\omega$, (b) $v_p$ en $v_g$, en controleer dat $v_pv_g = u^2$.
+</Problem>
+<Step title="(a) De frequentie">
+$uk = 2.0 \times 10^{13}$ rad/s, dus $\omega = \sqrt{1.0 + 4.0} \times 10^{13} \approx 2.24 \times 10^{13}$ rad/s.
+</Step>
+<Step title="(b) De snelheden">
+$v_p = \omega/k \approx 2.24 \times 10^8$ m/s, boven $u$. Differentiëren geeft $2\omega\,d\omega = 2u^2k\,dk$, dus $v_g = u^2k/\omega = (4.0 \times 10^{16} \times 1.0 \times 10^5)/(2.24 \times 10^{13}) \approx 1.79 \times 10^8$ m/s, onder $u$. Hun product is $u^2 = 4.0 \times 10^{16}$ m²/s², zoals de twee krommen in de aantekeningen doen vermoeden: de ene daalt naar $u$, de andere stijgt ernaartoe.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Fouriertransformatie: $f(t) = \int C(\omega)e^{-i\omega t}d\omega$ met $C(\omega) = \frac{1}{2\pi}\int f(t)e^{i\omega t}dt$, uit $\frac{1}{2\pi}\int e^{i(\omega - \omega')t}dt = \delta(\omega - \omega')$.
+- Een signaal dat je aan een medium oplegt, wordt $\psi = \int C(\omega)e^{-i\omega t + ik(\omega)x}d\omega$; zonder dispersie $f(t - x/v)$.
+- AM-radio verstuurt $f_s(t)\cos\omega_0t$: een smalle band rond $\omega_0$, waar $\omega(k)$ lineair is, dus $\psi \approx \text{Re}[f_s(t - x/v_g)e^{-i(\omega_0t - k_0x)}]$: het signaal reist onvervormd met de groepssnelheid.
