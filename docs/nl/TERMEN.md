@@ -3129,3 +3129,23 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | unification | de eenwording | | momentum-energy-sun |
 | inverse beta decay | het invers bètaverval (invers β-verval) | | momentum-energy-sun |
 | sunquake | de zonnebeving | | momentum-energy-sun |
+| propellant / fuel | de stuwstof / de brandstof | | force-acceleration-interstellar-travel |
+| specific impulse / exhaust speed | de specifieke impuls / de uitstroomsnelheid | | force-acceleration-interstellar-travel |
+| collider / particle accelerator | de deeltjesbotser / de deeltjesversneller | | force-acceleration-interstellar-travel |
+| (Bussard) ramjet | de stuwstraalmotor (van Bussard) | | force-acceleration-interstellar-travel |
+| inertial confinement fusion | fusie met traagheidsopsluiting | | force-acceleration-interstellar-travel |
+| force / acceleration 4-vector | de kracht-4-vector / de versnellings-4-vector | English bracket "(force four-vector)" | force-acceleration-interstellar-travel |
+| canister | de container | | force-acceleration-interstellar-travel |
+| one twin | de tweelingzus / de tweelingbroer (or the name, or "elk van de twee") | never "de tweeling" for one person: "een tweeling" is the pair | 8-033-problem-set-4 |
+| emission line / laboratory wavelength / Balmer lines | de emissielijn / de laboratoriumgolflengte / de Balmerlijnen | | 8-033-problem-set-4 |
+| collapsed star / jets / precess | de ineengestorte ster / de jets ("twee smalle bundels (jets)") / precesseren | | 8-033-problem-set-4 |
+| Doppler curve / headlight effect / forward beaming | de Dopplerkromme / het koplampeffect / het naar voren bundelen | | 8-033-problem-set-4 |
+| half-angle / hemisphere | de halve tophoek / de halve bol | | 8-033-problem-set-4 |
+| aberration formula | de aberratieformule | | 8-033-problem-set-4 |
+| cosmic-ray muons | muonen uit de kosmische straling | | 8-033-problem-set-4 |
+| coasting (stage) | de fase zonder versnelling | | 8-033-problem-set-4 |
+| polar angle / azimuth / circle of latitude / great circle | de poolhoek / de azimut / de breedtecirkel / de grootcirkel | | 8-033-problem-set-4 |
+| Fresnel drag coefficient | de meesleepcoëfficiënt van Fresnel | not "weerstandscoëfficiënt" (aerodynamic drag) | 8-033-problem-set-4 |
+| calibration curve / hyperbola; calibrate | de ijkkromme / de ijkhyperbool; ijken | | 8-033-problem-set-4 |
+| unit stick / page unit | de eenheidsstaaf / de pagina-eenheid | | 8-033-problem-set-4 |
+| ramp (a quantity rising linearly) | een lineaire toename | | 8-033-problem-set-4 |
