@@ -2943,6 +2943,9 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | standard linear form | de lineaire standaardvorm (standard linear form) | bare "standaardvorm" only for "standard form" | linear-first-order-equations |
 | solution curve / broken line / Euler step / improved, modified Euler / RK2, RK4 | de oplossingskromme / de gebroken lijn / de Eulerstap / verbeterde, gemodificeerde Euler / Runge–Kutta van de tweede, vierde orde | | eulers-method |
 | existence / uniqueness / steady-state solution / ray | de existentie / de uniciteit / de stationaire oplossing / de halfrechte | isocline: "isocline" (owner may prefer "isokline") | direction-fields, linear-first-order-equations |
+| exponential law / roots of unity / n-th roots of 1 / complexify | de exponentenregel / de eenheidswortels / de n-de machtswortels uit 1 / complexificeren | e^(iθ) is "de functie" (ze/haar) | complex-exponentials |
+| continuous interest / embezzler / maximum harvesting rate / translates (of a curve) | continu samengestelde rente (as 18.01) / de verduisteraar / de maximale oogst per tijdseenheid / verschoven kopieën | | autonomous-equations |
+| radiation cooling law / change of variables / separable | de afkoelingswet voor straling / de variabelentransformatie / separabel | | substitution-methods |
 
 ## Account B additions
 

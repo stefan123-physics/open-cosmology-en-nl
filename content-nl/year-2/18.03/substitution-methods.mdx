@@ -1,0 +1,118 @@
+---
+translatedFrom: "bb18365d9659"
+status: reviewed
+title: "Substituties: schalen, vergelijkingen van Bernoulli en homogene vergelijkingen"
+summary: "Maar twee soorten vergelijkingen van de eerste orde kun je altijd oplossen, separabele en lineaire; de meeste andere die je kunt oplossen, worden met een variabelentransformatie tot een van deze twee teruggebracht. Schalen, x₁ = x/a en y₁ = y/b, verandert eenheden, maakt variabelen dimensieloos en neemt constanten samen, zoals bij de afkoelingswet voor straling dT/dt = k(M⁴ − T⁴). Een vergelijking van Bernoulli y′ = p(x)y + q(x)yⁿ wordt lineair voor v = y^(1−n). Een homogene vergelijking y′ = F(y/x), die niet verandert als je op beide assen inzoomt, wordt separabel met de inverse substitutie y = zx. Een boot die een hoek van 45° met de bundel van een vuurtoren aanhoudt, voldoet aan y′ = (x + y)/(x − y), en zijn baan is een exponentiële spiraal r = Ce^θ."
+quiz:
+  - question: "Welke substitutie maakt de vergelijking van Bernoulli $y' = p(x)y + q(x)y^n$ ($n \\ne 1$) lineair?"
+    choices: ["$v = y^n$", "$v = y^{1-n}$", "$v = y/x$", "$v = \\ln y$"]
+    explanation: "Deel door $y^n$: $y'/y^n = p\\,y^{1-n} + q$, en voor $v = y^{1-n}$ geldt $v' = (1 - n)y^{-n}y'$, dus $v'/(1 - n) = pv + q$."
+  - question: "Waarom heet $y' = F(y/x)$ homogeen?"
+    choices: ["de rechterkant is nul", "ze verandert niet als je op beide assen met dezelfde factor inzoomt", "ze is lineair", "ze heeft constante coëfficiënten"]
+    explanation: "Bij $x = ax_1$, $y = ay_1$ veranderen $dy/dx$ en $y/x$ allebei niet, dus de vergelijking blijft dezelfde."
+  - question: "Welke substitutie scheidt bij een homogene vergelijking de variabelen?"
+    choices: ["$y = zx$", "$y = z + x$", "$y = 1/z$", "$x = zy^2$"]
+    explanation: "Met $y = zx$ is $y' = z'x + z$, en $z'x + z = F(z)$ is separabel: $dz/(F(z) - z) = dx/x$."
+flashcards:
+  - front: "Vergelijking van Bernoulli"
+    back: "$y' = p(x)y + q(x)y^n$; deel door $y^n$ en stel $v = y^{1-n}$: de vergelijking wordt lineair in $v$."
+  - front: "Homogene vergelijking van de eerste orde"
+    back: "$y' = F(y/x)$, invariant onder inzoomen. Stel $y = zx$, $y' = z'x + z$; dan is $x\\,z' = F(z) - z$ separabel."
+  - front: "Directe en inverse substitutie"
+    back: "Direct: nieuwe variabele = functie van de oude (u = 1 − x²). Invers: oude variabele = functie van de nieuwe (x = sin u, T = MT₁, y = zx). Vervang wat er werkelijk in de vergelijking staat."
+leadsTo:
+  - "Autonome vergelijkingen y′ = f(y), bestudeerd via hun kritieke punten en hun stabiliteit."
+---
+
+Tot nu toe kun je twee soorten vergelijkingen van de eerste orde oplossen: [separabele (separable)](/courses/18-01/separation-of-variables) en [lineaire (linear)](/courses/18-03/linear-first-order-equations). In zekere zin zijn dat de enige twee algemene methoden; de meeste andere oplosbare vergelijkingen los je op met een variabelentransformatie (change of variables) die ze in een van deze twee omzet (transcript, pagina 1).
+
+## Schalen
+
+De meest gebruikte variabelentransformatie schaalt gewoon de assen opnieuw (transcript, pagina 1):
+
+<Formula label="Schalen" tex="x_1 = \frac{x}{a}, \qquad y_1 = \frac{y}{b}" cite="reading1" at="p. 1" />
+
+met constanten $a$, $b$. Je gebruikt schalen (scaling) om eenheden te veranderen, om variabelen **dimensieloos** (dimensionless) te maken en om het aantal constanten te verkleinen (pagina 1).
+
+**Voorbeeld.** Bij hoge temperaturen wordt de afkoelingswet van Newton (Newton's law of cooling) vervangen door een wet met een vierde macht, met buitentemperatuur $M$ (pagina 1):
+
+<Formula label="Afkoelingswet voor straling" tex="\frac{dT}{dt} = k\,(M^4 - T^4)" cite="reading1" at="p. 1" />
+
+Stel $T_1 = T/M$, dat dimensieloos is. Gebruik om te substitueren de **inverse** vorm $T = MT_1$, want in de vergelijking staat $T$. Dan is $M\,dT_1/dt = kM^4(1 - T_1^4)$, dus (pagina 1)
+
+<Formula label="Geschaalde vorm" tex="\frac{dT_1}{dt} = k_1\,(1 - T_1^4), \qquad k_1 = kM^3" cite="reading1" at="p. 1" />
+
+Ze is niet makkelijker op te lossen, maar wel eenvoudiger: $T_1$ heeft geen eenheden, en de **samengenomen constante** (lumped constant) $k_1$ heeft alleen de eenheid van een omgekeerde tijd (pagina 1).
+
+**Directe en inverse substitutie** (direct and inverse substitution) (pagina 2). Een directe substitutie drukt de nieuwe variabele uit in de oude ($u = 1 - x^2$ voor $\int x\sqrt{1 - x^2}\,dx$); een inverse substitutie drukt de oude variabelen uit in de nieuwe ($x = \sin u$ voor $\int\sqrt{1 - x^2}\,dx$). De twee integralen lijken op elkaar, maar vragen een verschillend soort substitutie. De regel: kijk wat je in de vergelijking moet vervangen, en vervang dat.
+
+## Vergelijkingen van Bernoulli
+
+Een **vergelijking van Bernoulli** (Bernoulli equation) heeft de vorm (transcript, pagina 2)
+
+<Formula label="Vergelijking van Bernoulli" tex="y' = p(x)\,y + q(x)\,y^n" cite="reading1" at="p. 2" />
+
+voor elk getal $n$: 2, 3, $\frac12$, $-5$. Voor $n = 0$ is ze lineair en voor $n = 1$ separabel. Ze moet precies deze twee termen hebben: zelfs een constante erbij bederft die vorm al (pagina 2). **Methode**: deel door $y^n$, wat $y'/y^n = p\,y^{1-n} + q$ geeft. Met $v = y^{1-n}$ is $v' = (1 - n)y^{-n}y'$, en de vergelijking wordt lineair (pagina 2):
+
+<Formula label="Bernoulli lineair gemaakt" tex="\frac{v'}{1 - n} = p(x)\,v + q(x), \qquad v = y^{1-n}" cite="reading1" at="p. 2" />
+
+Los haar op als lineaire vergelijking en zet het resultaat dan terug om naar $y$. Leer de methode, niet de eindformule (pagina 2).
+
+**Voorbeeld** (pagina's 2–3). $y' = y/x - y^2$: deel door $y^2$, stel $v = 1/y$, $v' = -y'/y^2$. Dan is $-v' = v/x - 1$, dat wil zeggen $v' + v/x = 1$. De integrerende factor (integrating factor) is $x$: $(xv)' = x$, dus $xv = x^2/2 + C$ en $v = x/2 + C/x$. Omkeren geeft (pagina 3):
+
+<Formula label="Oplossing van het voorbeeld" tex="y = \frac{2x}{x^2 + C_1}" cite="reading1" at="p. 3" />
+
+De willekeurige constante (arbitrary constant) zit in de oplossing verwerkt en staat er niet los bij opgeteld (pagina 3).
+
+## Homogene vergelijkingen
+
+Een vergelijking van de eerste orde is **homogeen** (homogeneous) (een ander gebruik van het woord dan bij homogene lineaire vergelijkingen) als je haar kunt schrijven als (transcript, pagina 3)
+
+<Formula label="Homogene vergelijking" tex="y' = F\!\left(\frac{y}{x}\right)" cite="reading1" at="p. 3" />
+
+Zo wordt $y' = x^2y/(x^3 + y^3)$, na het delen van teller en noemer door $x^3$, gelijk aan $\frac{y/x}{1 + (y/x)^3}$; en $xy' = \sqrt{x^2 + y^2}$ wordt $\sqrt{1 + (y/x)^2}$ (pagina 3). De naam komt van **inzoomen** (zooming): bij $x = ax_1$, $y = ay_1$ veranderen $dy/dx$ en $y/x$ allebei niet, dus de vergelijking blijft dezelfde (pagina 3).
+
+**Methode** (pagina's 3–4). De directe substitutie $z = y/x$ geeft een rommeltje als je haar met de quotiëntregel (quotient rule) differentieert. Gebruik in plaats daarvan de inverse vorm $y = zx$, omdat $y'$ is wat er in de vergelijking staat:
+
+<Formula label="Substitutie voor homogene vergelijkingen" tex="y = zx, \qquad y' = z'x + z, \qquad x\,\frac{dz}{dx} = F(z) - z" cite="reading1" at="p. 4" />
+
+en de variabelen zijn te scheiden. Ga aan het eind terug naar $y$ en $x$.
+
+## De boot en de vuurtoren
+
+Een vuurtoren in de oorsprong (origin) houdt zijn lichtbundel op een boot gericht, en de boot ontsnapt door altijd onder een hoek van 45° met de bundel te varen (transcript, pagina 4). Waarom is dit een differentiaalvergelijking? We zoeken een kromme, en we weten iets over haar helling (slope). Als de bundel een hoek $\alpha$ met de horizontaal maakt, is $\tan\alpha = y/x$, en de helling van de baan is $\tan(\alpha + 45°)$, dus volgens de optelformule voor de tangens (tangent addition formula) (pagina 4)
+
+<Formula label="De baan van de boot" tex="y' = \frac{y/x + 1}{1 - y/x} = \frac{x + y}{x - y}" cite="reading1" at="p. 4" />
+
+een homogene vergelijking. Met $y = zx$: $xz' = \frac{1 + z}{1 - z} - z = \frac{1 + z^2}{1 - z}$, dus $\frac{1 - z}{1 + z^2}\,dz = \frac{dx}{x}$ en (pagina's 4–5)
+
+<Formula label="Geïntegreerd" tex="\arctan z - \tfrac12\ln(1 + z^2) = \ln x + c" cite="reading1" at="p. 5" />
+
+Vul $z = y/x$ weer in (met $x > 0$): $\arctan(y/x) = \ln\sqrt{x^2 + y^2} + c$. Een rommeltje, totdat je het in poolcoördinaten (polar coordinates) leest, waar $\arctan(y/x) = \theta$ en $\sqrt{x^2 + y^2} = r$: $\theta = \ln r + c$, dat wil zeggen (pagina 5)
+
+<Formula label="Exponentiële spiraal" tex="r = C\,e^{\theta}" cite="reading1" at="p. 5" />
+
+De boot vaart langs een **exponentiële spiraal** (exponential spiral) (pagina 5).
+
+<Plot variable="x" domain={[-1, 2]} range={[-0.5, 4.5]} xLabel="x" yLabel="y"
+  curves={[{ x: "exp(s)*cos(s)", y: "exp(s)*sin(s)", range: [-3, 1.4], label: "boot" }]}
+  caption="De baan van de boot $r = e^{\theta}$ ($C = 1$), getekend uit de parametervoorstelling $x = e^{\theta}\cos\theta$, $y = e^{\theta}\sin\theta$ voor $\theta$ van −3 tot 1,4: in elk punt maakt de baan een hoek van 45° met de lijn naar de oorsprong (de assen hebben niet dezelfde schaal, dus de hoek ziet er vertekend uit)." />
+
+<WorkedExample title="Een logistische vergelijking van Bernoulli en een homogene vergelijking">
+<Problem>
+Los (a) $y' = y - y^2$ en (b) $y' = (x^2 + y^2)/(xy)$ op.
+</Problem>
+<Step title="(a) Bernoulli met $n = 2$">
+Deel door $y^2$: $y'/y^2 = 1/y - 1$. Met $v = 1/y$ is $v' = -y'/y^2$, dus $-v' = v - 1$, dat wil zeggen $v' + v = 1$. Integrerende factor $e^x$: $(e^xv)' = e^x$, $v = 1 + Ce^{-x}$, dus $y = \dfrac{1}{1 + Ce^{-x}}$: elke positieve oplossing nadert 1, de logistische kromme (logistic curve). (Door te delen door $y^2$ raak je de oplossing $y = 0$ kwijt.)
+</Step>
+<Step title="(b) Homogeen">
+Deel teller en noemer door $x^2$: $y' = \dfrac{1 + z^2}{z}$ met $z = y/x$. Dan is $xz' = \dfrac{1 + z^2}{z} - z = \dfrac1z$, dus $z\,dz = dx/x$, $\frac12 z^2 = \ln|x| + c$, en $y^2 = x^2(2\ln|x| + C)$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Schalen maakt variabelen dimensieloos en neemt constanten samen; vervang wat er in de vergelijking staat (vaak met een inverse substitutie).
+- Bernoulli $y' = py + qy^n$: $v = y^{1-n}$ maakt haar lineair.
+- Homogeen $y' = F(y/x)$ (invariant onder inzoomen): $y = zx$ maakt haar separabel.
+- De boot onder 45° volgt de exponentiële spiraal $r = Ce^\theta$.
