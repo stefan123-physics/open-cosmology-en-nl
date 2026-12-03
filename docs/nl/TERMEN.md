@@ -3090,3 +3090,7 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | condensate / condensate fraction | het condensaat / de condensaatfractie | | bose-einstein-condensation |
 | Pomeranchuk effect | het Pomeranchukeffect | | zero-point-energy-fluctuations |
 | combined bracket | "(Grüneisen rule; dia 4c)" | allowed in bold run-ins to avoid stacking; in prose ", zie dia N" | zero-point-energy-fluctuations |
+| prepared (ensemble) | geprepareerd | never "voorbereid" | 8-044-problem-set-1 |
+| skin depth / decay length | de indringdiepte / de vervallengte | | 8-044-problem-set-1 |
+| wings (of a density) | de uitlopers | | 8-044-problem-set-1 |
+| English brackets in problem sets | never in a quiz/answer choice or a mistake note (a clue); put it at the next use in a hint, solution or prose | orchestrator rule | 8-044-problem-set-1 |
