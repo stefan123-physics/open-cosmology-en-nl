@@ -1,0 +1,758 @@
+---
+translatedFrom: "a0cab45886bb"
+status: reviewed
+title: "Opgavenset 7: de integratievolgorde omwisselen, gemiddelden, de verschuivingsstelling van Steiner en variabelentransformaties"
+summary: Zes opgaven over dubbele integralen. Je berekent een integraal over één variabele door haar als dubbele integraal te schrijven en de integratievolgorde om te wisselen, bepaalt de gemiddelde afstand van de punten van een schijf tot haar middelpunt, bewijst de verschuivingsstelling van Steiner voor traagheidsmomenten, bepaalt de gemiddelde oppervlakte van een driehoek die in de eenheidscirkel is ingeschreven, stelt een traagheidsmoment op in de coördinaten u = xy en v = y/x, en bepaalt de oppervlakte van een gekantelde ellips met een jacobiaan.
+---
+
+Deze set oefent drie lessen: [dubbele integralen (double integrals)](/courses/18-02/double-integrals), [dubbele integralen in poolcoördinaten (polar coordinates), en hun toepassingen](/courses/18-02/polar-double-integrals) en [variabelentransformaties (changes of variables) in dubbele integralen](/courses/18-02/change-of-variables). Opgave 4 heeft ook de oppervlakte van een driehoek nodig als de helft van een determinant, uit de les over [determinanten en het uitproduct (cross product)](/courses/18-02/determinants-and-cross-product). De set volgt Problem Set 7 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel B bevat de zes opgaven van MIT (23 punten), waarvoor OpenCourseWare geen uitwerkingen heeft. Alle zes staan hieronder uitgeschreven, met hints en uitwerkingen van onszelf. Deel A is een lijst korte oefeningen, de meeste uit de eigen Supplementary Notes van MIT, die ook hun uitwerkingen bevatten. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+MIT zet bij elke opgave de dag waarop je haar kunt gaan maken (de dag van het bijbehorende college). Het opgavenblad van MIT telt de twee tentamendagen mee als colleges, dus liggen zijn collegenummers twee hoger dan die van deze site: zijn college 18 (dubbele integralen, de donderdag) is hier college 16, zijn college 19 (poolcoördinaten, de vrijdag) is college 17, en zijn college 20 (variabelentransformaties, de dinsdag) is college 18. Opgave 1 hoort bij college 16, Opgaven 2, 3 en 4 bij college 17, en Opgaven 5 en 6 bij college 18.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `u/(2*v) + log(a)`, en accepteert elke juiste schrijfwijze van het antwoord. Schrijf de natuurlijke logaritme (natural logarithm) als `log(a)` of `ln(a)`. Een getalvak wil een decimaal getal, geen breuk of veelvoud van π, en de vraag zegt hoe nauwkeurig je waarde moet zijn: houd tijdens het rekenen alle cijfers aan die je rekenmachine laat zien. Geef in het vak 3 significante cijfers (significant figures), tenzij het vak om meer cijfers vraagt; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Hoeken zijn in radialen (radians). De punten van elke opgave zijn die van MIT. MIT verdeelt alleen Opgave 1 in onderdelen met punten; de verdeling van Opgave 4 hebben wij gemaakt. Opgaven 2 en 3 vragen om een bewijs en hebben geen antwoordvak: vergelijk je bewijs met de uitwerking en beoordeel het zelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 1
+
+<Exercise id="p1" title="Een integraal berekend door de integratievolgorde om te wisselen" points={3} mit="Part B, Problem 1">
+
+Stel dat $a$ een positief getal is. Het doel is de waarde van
+
+<Formula label="De te berekenen integraal" tex="\int_0^\infty \frac{e^{-x} - e^{-ax}}{x}\,dx" cite="mit" at="Part B, Problem 1, p. 1" />
+
+Geen van beide termen kun je afzonderlijk integreren, en het quotiënt heeft geen primitieve (antiderivative) die je met de gebruikelijke functies kunt schrijven. Een dubbele integraal omzeilt dit, in de twee stappen hieronder.
+
+<Part label="a" points={1}>
+
+Bereken de integraal van $e^{-xy}$ over $y$, van $y = 1$ tot $y = a$. Hier is $x$ een vast positief getal.
+
+<Hint>
+
+In deze integraal is $x$ een constante en $y$ de variabele. Wat is een primitieve van $e^{ky}$ bij een constante $k$?
+
+</Hint>
+
+<Answer id="p1-a" label="$\int_1^a e^{-xy}\,dy =$" expr="(exp(-x) - exp(-a*x))/x"
+  vars={{ x: [1.5, 3], a: [1.5, 4] }}
+  mistakes={[
+    { expr: "(exp(-a*x) - exp(-x))/x", hint: "Het teken staat verkeerd om. De primitieve is −e^(−xy)/x, met een minteken. Voor a > 1 is de integraal van een positieve functie van 1 tot a positief, en de jouwe is negatief." },
+    { expr: "exp(-x) - exp(-a*x)", hint: "Als je e^(−xy) naar y integreert, deel je door het getal voor y in de exponent. Dat getal is −x, en jouw antwoord deelt niet door x." },
+    { expr: "x*(exp(-x) - exp(-a*x))", hint: "Je hebt met x vermenigvuldigd. Dat doet differentiëren naar y. Integreren deelt door x." },
+    { expr: "(1 - exp(-a*x))/x", hint: "Dit is de integraal van y = 0 tot y = a. De ondergrens is y = 1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Als je $x$ constant houdt, is $e^{-xy}$ een exponentiële functie (exponential function) van $y$, met de constante $-x$ voor $y$.
+
+<Step title="Integreer naar $y$">
+
+Een primitieve van $e^{-xy}$ naar $y$ is $-e^{-xy}/x$. Dus
+
+<Formula label="De integraal over $y$" tex="\int_1^a e^{-xy}\,dy = \left[-\frac{e^{-xy}}{x}\right]_{y=1}^{y=a} = \frac{e^{-x} - e^{-ax}}{x}" cite="mit" at="Part B, Problem 1(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Differentieer $-e^{-xy}/x$ naar $y$: de kettingregel (chain rule) geeft de factor $-x$, die de $-1/x$ opheft, en $e^{-xy}$ blijft over. Voor $a = 1$ is het resultaat $0$, zoals het moet bij een integraal van $1$ tot $1$. En het resultaat is precies de functie onder het integraalteken van deze opgave: daarom vraagt MIT erom.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Gebruik onderdeel (a) om de integraal van deze opgave te herschrijven als een dubbele integraal. Bereken die dubbele integraal daarna door de integratievolgorde (order of integration) om te wisselen. Je antwoord is een formule in $a$.
+
+Het gebied (region) van deze dubbele integraal is niet begrensd (bounded): het loopt in één richting eindeloos door. De les wisselde de integratievolgorde alleen om bij begrensde gebieden. Hier mag je aannemen dat het omwisselen is toegestaan (de uitwerking zegt hier iets meer over).
+
+<Hint>
+
+Volgens onderdeel (a) is de functie onder het integraalteken zelf een integraal over $y$. Zet die binnenste integraal (inner integral) op haar plaats. Je hebt nu een herhaalde integraal (iterated integral): eerst over $y$, dan over $x$.
+
+</Hint>
+
+<Hint>
+
+Teken het gebied in het $xy$-vlak, zoals de les doet voordat ze de volgorde omwisselt: welke waarden van $x$, en bij elk daarvan welke waarden van $y$? Merk op dat zijn zijden evenwijdig aan de assen zijn.
+
+</Hint>
+
+<Hint>
+
+In de nieuwe binnenste integraal, over $x$ van $0$ tot $\infty$, is het getal $y$ een positieve constante. Deze integraal kun je uitrekenen.
+
+</Hint>
+
+<Answer id="p1-b" label="$\int_0^\infty \frac{e^{-x} - e^{-ax}}{x}\,dx =$" expr="log(a)"
+  vars={{ a: [1.5, 4] }}
+  mistakes={[
+    { expr: "-log(a)", hint: "Het teken is fout. Voor a > 1 en x > 0 is e^(−x) groter dan e^(−ax), dus de integraal is positief." },
+    { expr: "a - 1", hint: "Dit is de integraal van 1 over y van 1 tot a. De binnenste integraal over x, van e^(−xy) van 0 tot ∞, is niet 1: ze hangt van y af." },
+    { expr: "1 - 1/a", hint: "Dit is de integraal van 1/y² van 1 tot a. De binnenste integraal over x geeft 1/y, niet 1/y²." },
+    { expr: "1/a", hint: "Dit is de binnenste integraal over x, genomen bij y = a. Die moet nog over y van 1 tot a geïntegreerd worden." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Onderdeel (a) maakt van het quotiënt een integraal over $y$. De integraal over $x$ van die integraal is een dubbele integraal over een strook (strip), en in de andere volgorde zijn beide integralen eenvoudig.
+
+<Step title="Schrijf het als een dubbele integraal">
+
+Neem eerst $a > 1$. Vervang de functie onder het integraalteken door de integraal van onderdeel (a):
+
+<Formula label="De integraal als herhaalde integraal" tex="\int_0^\infty \frac{e^{-x} - e^{-ax}}{x}\,dx = \int_0^\infty \int_1^a e^{-xy}\,dy\,dx" cite="mit" at="Part B, Problem 1(b) (our own solution)" />
+
+Dit is de dubbele integraal van $e^{-xy}$ over het gebied $R$ waar $x \ge 0$ en $1 \le y \le a$: een strook met hoogte $a - 1$ die bij de $y$-as begint en eindeloos naar rechts doorloopt.
+
+</Step>
+
+<Step title="Wissel de volgorde om">
+
+De methode van de les is: teken het gebied en lees de grenzen in de andere richting af. Neem een vaste waarde van $y$ tussen $1$ en $a$: de doorsnede (slice) op die hoogte loopt van $x = 0$ tot $x = \infty$, wat $y$ ook is. De eerste doorsnede is $y = 1$ en de laatste is $y = a$:
+
+<Formula label="De omgewisselde integraal" tex="\int_0^\infty \int_1^a e^{-xy}\,dy\,dx = \int_1^a \int_0^\infty e^{-xy}\,dx\,dy" cite="mit" at="Part B, Problem 1(b) (our own solution)" />
+
+</Step>
+
+<Step title="De binnenste integraal, over $x$">
+
+Nu is $y$ een positieve constante. Een primitieve van $e^{-xy}$ naar $x$ is $-e^{-xy}/y$. Die is $-1/y$ bij $x = 0$ en gaat naar $0$ als $x \to \infty$, omdat $y > 0$:
+
+<Formula label="De binnenste integraal" tex="\int_0^\infty e^{-xy}\,dx = \left[-\frac{e^{-xy}}{y}\right]_{x=0}^{x\to\infty} = 0 + \frac{1}{y} = \frac{1}{y}" cite="mit" at="Part B, Problem 1(b) (our own solution)" />
+
+</Step>
+
+<Step title="De buitenste integraal (outer integral), over $y$">
+
+<Formula label="De waarde van de integraal" tex="\int_0^\infty \frac{e^{-x} - e^{-ax}}{x}\,dx = \int_1^a \frac{1}{y}\,dy = \ln a - \ln 1 = \ln a" cite="mit" at="Part B, Problem 1(b) (our own solution)" />
+
+Voor $0 < a < 1$ verandert er niets in de formules. De integraal van onderdeel (a) loopt dan achteruit, van $1$ omlaag naar $a$, waardoor ze negatief wordt, en $\ln a$ is ook negatief. Het resultaat geldt dus voor elke $a > 0$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor $a = 1$ is de functie onder het integraalteken $0$ voor elke $x$, en $\ln 1 = 0$. Voor $a > 1$ en $x > 0$ is de functie positief, en $\ln a$ ook.
+
+Een getal, voor $a = 2$: het resultaat is $\ln 2 = 0.693$. Een computer die de oppervlakte onder $(e^{-x} - e^{-2x})/x$ van $0$ tot $\infty$ optelt, vindt dezelfde $0.693$ (het rekenbestand van deze site doet dat).
+
+Over het begin van de integraal: bij $x = 0$ staat er in het quotiënt $0/0$. Maar voor kleine $x$ geeft de lineaire benadering (linear approximation) $e^{-x} \approx 1 - x$ en $e^{-ax} \approx 1 - ax$ dat $(e^{-x} - e^{-ax})/x \approx a - 1$, een eindig getal. Alleen het oneindige bereik vraagt dus om voorzichtigheid.
+
+Over het omwisselen: de regel van de les (teken het gebied, snijd het dan in de andere richting) is aangetoond voor begrensde gebieden. Voor deze eindeloze strook is een stelling uit een latere cursus analyse nodig, die zegt dat de volgorde altijd mag worden omgewisseld als de functie positief is, zoals $e^{-xy}$. Hier nemen we dat aan, zoals de opgave van MIT doet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De gemiddelde afstand tot het middelpunt van een schijf" points={2} mit="Part B, Problem 2">
+
+Neem een schijf (disc) met straal (radius) $a$. Laat zien dat de gemiddelde afstand van de punten van de schijf tot haar middelpunt $2a/3$ is.
+
+Deze opgave heeft geen antwoordvak: vergelijk je bewijs met de uitwerking en beoordeel het zelf.
+
+<Hint>
+
+In de les is het gemiddelde van een functie $f$ over een gebied $R$ de dubbele integraal van $f$ over $R$, gedeeld door de oppervlakte van $R$. Welke functie is de afstand tot het middelpunt?
+
+</Hint>
+
+<Hint>
+
+Leg het middelpunt in de oorsprong en gebruik poolcoördinaten: de afstand tot het middelpunt is dan $r$ zelf. Vergeet de factor $r$ in het oppervlakte-element (area element) niet.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een gemiddelde over een gebied is een dubbele integraal gedeeld door de oppervlakte. Met het middelpunt in de oorsprong is de afstand tot het middelpunt de poolcoördinaat $r$.
+
+<Step title="Opstellen">
+
+De gemiddelde waarde (average value) uit de les is
+
+<Formula label="Gemiddelde waarde van een functie over een gebied" tex="\bar f = \frac{1}{\text{Oppervlakte}(R)}\int\int_R f\,dA" cite="reading1" at="Lecture 17, p. 2" />
+
+Leg het middelpunt van de schijf in de oorsprong. Dan is $R$ het gebied $0 \le r \le a$, $0 \le \theta \le 2\pi$, met oppervlakte $\pi a^2$, en de functie waarvan je het gemiddelde neemt, is $f = r$. In poolcoördinaten is het oppervlakte-element $dA = r\,dr\,d\theta$.
+
+</Step>
+
+<Step title="Integreer">
+
+<Formula label="De integraal van de afstand over de schijf" tex="\int\int_R r\,dA = \int_0^{2\pi}\int_0^a r \cdot r\,dr\,d\theta = \int_0^{2\pi} \frac{a^3}{3}\,d\theta = \frac{2\pi a^3}{3}" cite="mit" at="Part B, Problem 2 (our own solution)" />
+
+</Step>
+
+<Step title="Deel door de oppervlakte">
+
+<Formula label="De gemiddelde afstand tot het middelpunt" tex="\bar r = \frac{1}{\pi a^2} \cdot \frac{2\pi a^3}{3} = \frac{2a}{3}" cite="mit" at="Part B, Problem 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het resultaat is een lengte, zoals het hoort: $a^3$ gedeeld door $a^2$. Het ligt tussen de kleinste afstand, $0$, en de grootste, $a$. Het is meer dan de helft van de straal, en dat is logisch: de punten op een afstand van ongeveer $r$ tot het middelpunt vullen een dunne ring waarvan de oppervlakte met $r$ groeit, dus er liggen meer punten ver van het middelpunt dan dichtbij. Zonder de factor $r$ van het oppervlakte-element was het resultaat $a/2$ geweest, het gemiddelde van $r$ langs één straal, dat alle afstanden even vaak telt.
+
+De les zei hetzelfde in woorden: bij een schijf met de oorsprong als middelpunt is het gemiddelde van $r$ positief, terwijl het massamiddelpunt (centre of mass) in de oorsprong ligt.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="De verschuivingsstelling van Steiner" points={4} mit="Part B, Problem 3">
+
+Een vlakke plaat (flat plate) vult een gebied $R$ van het vlak en heeft dichtheid (density) $\delta$, die van punt tot punt kan veranderen. Haar traagheidsmoment (moment of inertia) om een willekeurige lijn $L$ in het vlak is de integraal over de plaat van het kwadraat van de afstand tot die lijn, maal de dichtheid:
+
+<Formula label="Traagheidsmoment om een lijn $L$" tex="I_L = \int\int_R (\text{afstand tot } L)^2\,\delta\,dA" cite="mit" at="Part B, Problem 3, p. 1" />
+
+De lijnen evenwijdig aan de $y$-as zijn de verticale lijnen $x = a$. Een daarvan is de $y$-as zelf. Schrijf $I$ voor het traagheidsmoment om de $y$-as:
+
+<Formula label="Traagheidsmoment om de $y$-as" tex="I = I_y = \int\int_R x^2\,\delta\,dA" cite="mit" at="Part B, Problem 3, p. 1" />
+
+Noem $M$ de massa (mass) van de plaat en $(\bar x, \bar y)$ haar massamiddelpunt. Schrijf $\bar I$ voor het traagheidsmoment om de verticale lijn door het massamiddelpunt, de lijn $x = \bar x$. Laat zien dat
+
+<Formula label="De verschuivingsstelling van Steiner (parallel axis theorem)" tex="I = \bar I + M\bar x^2" cite="mit" at="Part B, Problem 3, p. 2" />
+
+Deze opgave heeft geen antwoordvak: vergelijk je bewijs met de uitwerking en beoordeel het zelf.
+
+<Hint>
+
+Schrijf $\bar I$ als een dubbele integraal. Wat is de afstand van een punt $(x, y)$ tot de verticale lijn $x = \bar x$?
+
+</Hint>
+
+<Hint>
+
+Werk het kwadraat uit. Het getal $\bar x$ is een constante: je kunt het buiten elke integraal brengen.
+
+</Hint>
+
+<Hint>
+
+Er verschijnen drie integralen. Vergelijk ze met de formules van de les voor de massa $M$ en voor $\bar x$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Schrijf $\bar I$ met het kwadraat van de afstand, $(x - \bar x)^2$, werk het uit, en herken de massa en het massamiddelpunt in de stukken.
+
+<Step title="De formules van de les">
+
+<Formula label="Massa en massamiddelpunt van een plaat" tex="M = \int\int_R \delta\,dA, \qquad \bar x = \frac{1}{M}\int\int_R x\,\delta\,dA" cite="reading1" at="Lecture 17, p. 2" />
+
+De tweede gebruiken we in de vorm $\int\int_R x\,\delta\,dA = M\bar x$.
+
+</Step>
+
+<Step title="Het traagheidsmoment om de lijn door het massamiddelpunt">
+
+De afstand van het punt $(x, y)$ tot de verticale lijn $x = \bar x$ is $|x - \bar x|$. Dus
+
+<Formula label="Traagheidsmoment om de lijn door het massamiddelpunt" tex="\bar I = \int\int_R (x - \bar x)^2\,\delta\,dA = \int\int_R \left(x^2 - 2\bar x\,x + \bar x^2\right)\delta\,dA" cite="mit" at="Part B, Problem 3 (our own solution)" />
+
+</Step>
+
+<Step title="Splits in drie integralen">
+
+Het getal $\bar x$ hangt niet af van het punt $(x, y)$, dus het kan buiten de integralen:
+
+<Formula label="De drie stukken" tex="\bar I = \int\int_R x^2\,\delta\,dA - 2\bar x\int\int_R x\,\delta\,dA + \bar x^2\int\int_R \delta\,dA = I - 2\bar x \cdot M\bar x + \bar x^2 \cdot M = I - M\bar x^2" cite="mit" at="Part B, Problem 3 (our own solution)" />
+
+Breng $M\bar x^2$ naar de andere kant: $I = \bar I + M\bar x^2$.
+
+</Step>
+
+<Step title="Controleer met getallen">
+
+Ons eigen voorbeeld: een plaat met dichtheid $\delta = 1$ op de rechthoek $0 \le x \le 3$, $0 \le y \le 2$. Haar massa is de oppervlakte, $M = 6$, en door de symmetrie is $\bar x = 1.5$. Om de $y$-as is $I = \int_0^2\int_0^3 x^2\,dx\,dy = 2 \cdot 9 = 18$. Om de lijn $x = 1.5$ is $\bar I = \int_0^2\int_0^3 (x - 1.5)^2\,dx\,dy = 2 \cdot 2.25 = 4.5$. En $M\bar x^2 = 6 \cdot 2.25 = 13.5$. Inderdaad is $4.5 + 13.5 = 18$.
+
+</Step>
+
+<Step title="Wat de stelling zegt">
+
+De term $M\bar x^2$ is nooit negatief. Van de $y$-as en de evenwijdige lijn door het massamiddelpunt heeft de lijn door het massamiddelpunt dus het kleinere traagheidsmoment, of hetzelfde als de $y$-as zelf door het massamiddelpunt gaat. De oorsprong kan overal liggen, dus dit geldt voor elk paar evenwijdige lijnen waarvan er één door het massamiddelpunt gaat: met $d$ de afstand tussen de twee lijnen is $I_L = \bar I + Md^2$.
+
+Dezelfde stappen met $y$ in plaats van $x$ geven $I_x = \bar I_x + M\bar y^2$ voor horizontale lijnen. Het traagheidsmoment om de oorsprong is $I_0 = \int\int_R (x^2 + y^2)\,\delta\,dA = I_x + I_y$, dus als je de twee resultaten optelt, krijg je de stelling voor draaien om een punt: $I_0$ is gelijk aan het traagheidsmoment om het massamiddelpunt plus $M$ maal het kwadraat van de afstand van de oorsprong tot het massamiddelpunt. De schijf met straal $a$ en dichtheid $1$ uit de les laat het zien: om haar middelpunt $\pi a^4/2$, massa $\pi a^2$, en om een punt op haar rand, op afstand $a$ van het middelpunt, $\pi a^4/2 + \pi a^2 \cdot a^2 = 3\pi a^4/2$, de waarde die de les met een langere integraal vond. (8.01 gebruikt deze stelling voor massieve lichamen, in de les over [het traagheidsmoment](/courses/8-01/moment-of-inertia).)
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De gemiddelde oppervlakte van een driehoek die in de eenheidscirkel is ingeschreven" points={5} mit="Part B, Problem 4">
+
+Kies drie punten op de eenheidscirkel (unit circle) en verbind ze tot een driehoek. Elk van de drie punten kan met dezelfde kans overal op de cirkel liggen, en waar één punt terechtkomt, heeft geen invloed op waar de andere terechtkomen. Bepaal de gemiddelde oppervlakte van zo'n driehoek.
+
+MIT brengt uit zijn Problem Set 4 in herinnering dat de grootste driehoek die in de eenheidscirkel is ingeschreven (inscribed), de gelijkzijdige (equilateral) is, met zijden van lengte $\sqrt 3$ en oppervlakte $3\sqrt 3/4$. Hoe verhoudt dit maximum zich tot het gemiddelde?
+
+De eigen hint van MIT: om van de opgave een dubbele integraal te maken, leg je een van de drie hoekpunten (vertices) in het punt $(1, 0)$, en gebruik je de poolhoeken (polar angles) $\theta_1$ en $\theta_2$ van de andere twee hoekpunten als variabelen. Wat is het integratiegebied (region of integration)?
+
+<Part label="a" points={2}>
+
+Eén hoekpunt ligt in $(1, 0)$, en de andere twee liggen bij de poolhoeken $\theta_1$ en $\theta_2$ op de eenheidscirkel, met $0 < \theta_1 < \theta_2 < 2\pi$. Bepaal de oppervlakte van de driehoek als formule in $\theta_1$ en $\theta_2$, zonder absolute waarde (absolute value).
+
+Typ in het vak `t1` voor $\theta_1$ en `t2` voor $\theta_2$.
+
+<Hint>
+
+De hoekpunten zijn $A = (1, 0)$, $B = (\cos\theta_1, \sin\theta_1)$ en $C = (\cos\theta_2, \sin\theta_2)$. De les over determinanten geeft de oppervlakte van het parallellogram met zijden $\vec{AB}$ en $\vec{AC}$. De driehoek is de helft daarvan.
+
+</Hint>
+
+<Hint>
+
+De determinant is plus of min de oppervlakte. Welk teken hoort bij $\theta_1 < \theta_2$? Probeer een eenvoudige driehoek, bijvoorbeeld $\theta_1 = \pi/2$ en $\theta_2 = \pi$, waarvan je de oppervlakte zonder formule ziet.
+
+</Hint>
+
+<Answer id="p4-a" label="Oppervlakte $=$" expr="(sin(t1) + sin(t2 - t1) - sin(t2))/2"
+  vars={{ t1: [0.3, 1.2], t2: [3.3, 4.5] }}
+  names={{ t1: "\\theta_1", t2: "\\theta_2" }}
+  mistakes={[
+    { expr: "sin(t1) + sin(t2 - t1) - sin(t2)", hint: "Dit is de oppervlakte van het parallellogram met zijden AB en AC. De driehoek is de helft daarvan." },
+    { expr: "(sin(t2) - sin(t1) - sin(t2 - t1))/2", hint: "Dit is negatief als θ₁ < θ₂, en een oppervlakte is positief. Verwissel de twee rijen van je determinant, of verander alle tekens." },
+    { expr: "sin(t2 - t1)/2", hint: "Dit is de oppervlakte van de driehoek met één hoekpunt in het middelpunt van de cirkel en twee op de cirkel. Hier is het derde hoekpunt het punt (1, 0), dus de twee zijden beginnen in (1, 0)." },
+    { expr: "(sin(t1) + sin(t2 - t1) + sin(t2))/2", hint: "Controleer het teken van de laatste term met θ₁ = π/2 en θ₂ = 3π/2: de hoekpunten zijn (1, 0), (0, 1) en (0, −1), een driehoek met basis 2 en hoogte 1, dus met oppervlakte 1. Jouw formule geeft 0." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De helft van de determinant van twee zijden geeft de oppervlakte van een driehoek, op het teken na. Hier kun je het teken eens en voor altijd vastleggen.
+
+<Step title="De hoekpunten en twee zijden">
+
+Noem de hoekpunten $A = (1, 0)$, $B = (\cos\theta_1, \sin\theta_1)$ en $C = (\cos\theta_2, \sin\theta_2)$. (Deze namen zijn van ons.) Twee zijden zijn
+
+<Formula label="Twee zijden van de driehoek" tex="\vec{AB} = \langle \cos\theta_1 - 1,\ \sin\theta_1\rangle, \qquad \vec{AC} = \langle \cos\theta_2 - 1,\ \sin\theta_2\rangle" cite="mit" at="Part B, Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="De determinant">
+
+Volgens de les over determinanten is de determinant van twee vectoren in het vlak plus of min de oppervlakte van het parallellogram dat ze als zijden heeft:
+
+<Formula label="Determinant en oppervlakte" tex="\begin{vmatrix} a_1 & a_2 \\ b_1 & b_2 \end{vmatrix} = a_1b_2 - a_2b_1 = \pm\,\text{oppervlakte van het parallellogram}" cite="reading3" at="Lecture 2, p. 2" />
+
+Hier, met de somformule (addition formula) $\sin(\theta_2 - \theta_1) = \sin\theta_2\cos\theta_1 - \cos\theta_2\sin\theta_1$:
+
+<Formula label="De determinant van de twee zijden" tex="\begin{vmatrix} \cos\theta_1 - 1 & \sin\theta_1 \\ \cos\theta_2 - 1 & \sin\theta_2 \end{vmatrix} = (\cos\theta_1 - 1)\sin\theta_2 - \sin\theta_1(\cos\theta_2 - 1) = \sin\theta_1 + \sin(\theta_2 - \theta_1) - \sin\theta_2" cite="mit" at="Part B, Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="Het teken">
+
+De les zegt dat de determinant positief is als de tweede vector tegen de klok in (counterclockwise) van de eerste ligt. Voor $0 < \theta_1 < \theta_2 < 2\pi$ liggen de punten $A$, $B$, $C$ in die volgorde tegen de klok in langs de cirkel, dus het teken zou plus moeten zijn. Een formule bevestigt dat. Met de productformules (product formulas) voor sinussen (een standaardidentiteit uit de goniometrie, geen onderdeel van de les; het rekenbestand van deze site controleert haar met getallen):
+
+<Formula label="Dezelfde determinant als product" tex="\sin\theta_1 + \sin(\theta_2 - \theta_1) - \sin\theta_2 = 4\,\sin\frac{\theta_1}{2}\,\sin\frac{\theta_2 - \theta_1}{2}\,\sin\frac{\theta_2}{2}" cite="mit" at="Part B, Problem 4 (our own solution)" />
+
+Voor $0 < \theta_1 < \theta_2 < 2\pi$ ligt elk van de drie halve hoeken tussen $0$ en $\pi$, waar de sinus positief is. De determinant is dus positief, en de oppervlakte is de helft ervan:
+
+<Formula label="Oppervlakte van de driehoek" tex="\text{Oppervlakte} = \tfrac12\left(\sin\theta_1 + \sin(\theta_2 - \theta_1) - \sin\theta_2\right) \qquad (0 < \theta_1 < \theta_2 < 2\pi)" cite="mit" at="Part B, Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Neem $\theta_1 = \pi/2$ en $\theta_2 = \pi$: de hoekpunten zijn $(1, 0)$, $(0, 1)$ en $(-1, 0)$, een driehoek met basis $2$ en hoogte $1$, dus met oppervlakte $1$. De formule geeft $\tfrac12(1 + 1 - 0) = 1$.
+
+Neem de gelijkzijdige driehoek, $\theta_1 = 2\pi/3$ en $\theta_2 = 4\pi/3$: de formule geeft $\tfrac12\left(\tfrac{\sqrt 3}{2} + \tfrac{\sqrt 3}{2} + \tfrac{\sqrt 3}{2}\right) = \tfrac{3\sqrt 3}{4} = 1.299$, het maximum dat MIT noemt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Bepaal de gemiddelde oppervlakte. Deel daarna de maximale oppervlakte, $3\sqrt 3/4$, door het gemiddelde.
+
+Geef beide getallen als decimaal getal: het gemiddelde in drie decimalen, het quotiënt in twee.
+
+<Hint>
+
+Waarom mag je één hoekpunt in $(1, 0)$ leggen? Als je een driehoek om het middelpunt van de cirkel draait, verandert zijn oppervlakte niet. Draai dus elke driehoek tot zijn eerste hoekpunt in $(1, 0)$ ligt. De andere twee hoekpunten liggen dan bij hoeken $\theta_1$ en $\theta_2$, die elk met dezelfde kans overal van $0$ tot $2\pi$ kunnen liggen.
+
+</Hint>
+
+<Hint>
+
+Het paar $(\theta_1, \theta_2)$ is een punt van een vierkant in het $\theta_1\theta_2$-vlak. De gemiddelde oppervlakte is de dubbele integraal van de oppervlakte over dat vierkant, gedeeld door de oppervlakte van het vierkant.
+
+</Hint>
+
+<Hint>
+
+De formule van onderdeel (a) geldt alleen op de helft van het vierkant waar $\theta_1 < \theta_2$. Op de andere helft hebben de twee hoekpunten hun namen verwisseld, en dat verandert de driehoek niet. Beide helften geven dus dezelfde integraal.
+
+</Hint>
+
+<Hint>
+
+Integreer op de helft met $\theta_1 < \theta_2$ eerst over $\theta_1$, van $0$ tot $\theta_2$. De buitenste integraal heeft een term $\theta_2\sin\theta_2$, waarvoor je partiële integratie (integration by parts) nodig hebt.
+
+</Hint>
+
+<Answer id="p4-b-average" label="Gemiddelde oppervlakte:" value="0.477" tolerance="0.002" calc="p4-b-average" />
+
+<Answer id="p4-b-ratio" label="Maximale oppervlakte gedeeld door gemiddelde oppervlakte:" value="2.72" tolerance="0.01" calc="p4-b-ratio" />
+
+<Solution>
+
+**Het idee.** De twee vrije hoeken vullen een vierkant, waarin elk punt even waarschijnlijk is. De gemiddelde oppervlakte is de dubbele integraal van de oppervlakte over het vierkant, gedeeld door de oppervlakte van het vierkant. Door de symmetrie is de helft van het vierkant genoeg.
+
+<Step title="Het integratiegebied">
+
+Als je een driehoek om het middelpunt van de cirkel draait, veranderen zijn oppervlakte en de kansen niet, omdat elke plaats op de cirkel even waarschijnlijk is. Elke driehoek mag dus gedraaid worden tot zijn eerste hoekpunt in $(1, 0)$ ligt. De andere twee hoekpunten liggen dan bij de poolhoeken $\theta_1$ en $\theta_2$, die elk met dezelfde kans overal tussen $0$ en $2\pi$ kunnen liggen, onafhankelijk van elkaar. Daardoor is elk punt van het vierkant
+
+<Formula label="Het integratiegebied" tex="S:\quad 0 \le \theta_1 \le 2\pi, \qquad 0 \le \theta_2 \le 2\pi" cite="mit" at="Part B, Problem 4 (our own solution)" />
+
+even waarschijnlijk. Dit vierkant, in het $\theta_1\theta_2$-vlak, is het integratiegebied waar de hint van MIT naar vraagt. Zijn oppervlakte is $(2\pi)^2 = 4\pi^2$. De gemiddelde oppervlakte van de driehoek is de gemiddelde waarde uit de les, over $S$:
+
+<Formula label="Het gemiddelde als dubbele integraal" tex="\overline{\text{Oppervlakte}} = \frac{1}{4\pi^2}\int\int_S \text{Oppervlakte}(\theta_1, \theta_2)\,d\theta_1\,d\theta_2" cite="mit" at="Part B, Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="De helft van het vierkant is genoeg">
+
+De diagonaal $\theta_1 = \theta_2$ snijdt het vierkant in twee driehoeken. Noem $T$ de driehoek waar $\theta_1 \le \theta_2$. Op $T$ is de oppervlakte de formule van onderdeel (a). Een punt $(\theta_1, \theta_2)$ van de andere helft is het spiegelbeeld van het punt $(\theta_2, \theta_1)$ van $T$, en beide beschrijven dezelfde driehoek op de cirkel, met de namen van twee hoekpunten verwisseld. De twee helften dragen dus evenveel bij:
+
+<Formula label="Twee keer de integraal over één helft" tex="\int\int_S \text{Oppervlakte}\;d\theta_1\,d\theta_2 = 2\int_0^{2\pi}\int_0^{\theta_2} \tfrac12\left(\sin\theta_1 + \sin(\theta_2 - \theta_1) - \sin\theta_2\right)d\theta_1\,d\theta_2" cite="mit" at="Part B, Problem 4 (our own solution)" />
+
+De grenzen volgen de methode van de les: bij een vaste $\theta_2$ loopt de doorsnede van $T$ van $\theta_1 = 0$ tot de diagonaal $\theta_1 = \theta_2$. De eerste doorsnede is $\theta_2 = 0$ en de laatste is $\theta_2 = 2\pi$.
+
+</Step>
+
+<Step title="De binnenste integraal">
+
+De factoren $2$ en $\tfrac12$ heffen elkaar op. Bij vaste $\theta_2$ geeft de eerste term $\left[-\cos\theta_1\right]_0^{\theta_2} = 1 - \cos\theta_2$. De tweede geeft eveneens $\left[\cos(\theta_2 - \theta_1)\right]_0^{\theta_2} = 1 - \cos\theta_2$. De derde is een constante, geïntegreerd over een stuk met lengte $\theta_2$:
+
+<Formula label="De binnenste integraal" tex="\int_0^{\theta_2} \left(\sin\theta_1 + \sin(\theta_2 - \theta_1) - \sin\theta_2\right)d\theta_1 = 2 - 2\cos\theta_2 - \theta_2\sin\theta_2" cite="mit" at="Part B, Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="De buitenste integraal">
+
+Over een hele slag is de integraal van $2$ gelijk aan $4\pi$ en de integraal van $\cos\theta_2$ gelijk aan $0$. Voor de laatste term geeft partiële integratie de primitieve $-\theta_2\cos\theta_2 + \sin\theta_2$ van $\theta_2\sin\theta_2$, die $-2\pi$ is bij $\theta_2 = 2\pi$ en $0$ bij $\theta_2 = 0$:
+
+<Formula label="De buitenste integraal" tex="\int_0^{2\pi} \left(2 - 2\cos\theta_2 - \theta_2\sin\theta_2\right)d\theta_2 = 4\pi - 0 - (-2\pi) = 6\pi" cite="mit" at="Part B, Problem 4 (our own solution)" />
+
+</Step>
+
+<Step title="Het gemiddelde, vergeleken met het maximum">
+
+<Formula label="De gemiddelde oppervlakte" tex="\overline{\text{Oppervlakte}} = \frac{6\pi}{4\pi^2} = \frac{3}{2\pi} = 0.477" cite="mit" at="Part B, Problem 4 (our own solution)" />
+
+Het maximum is $3\sqrt 3/4 = 1.299$. Dus
+
+<Formula label="Maximum tegenover gemiddelde" tex="\frac{\text{maximum}}{\text{gemiddelde}} = \frac{3\sqrt 3}{4} \cdot \frac{2\pi}{3} = \frac{\pi\sqrt 3}{2} = 2.72" cite="mit" at="Part B, Problem 4 (our own solution)" />
+
+De grootste driehoek is ongeveer $2.7$ keer zo groot als de gemiddelde. Andersom gezegd: de gemiddelde driehoek heeft ongeveer 37% van de grootst mogelijke oppervlakte.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het gemiddelde, $0.477$, ligt tussen $0$ en het maximum $1.299$, zoals het bij een gemiddelde hoort. Het ligt ver onder het maximum omdat veel driehoeken smal zijn: steeds als twee van de drie punten dicht bij elkaar terechtkomen, is de oppervlakte klein.
+
+Een tweede route (het rekenbestand van deze site volgt die): volgens de productformule van onderdeel (a) is de oppervlakte op het hele vierkant $2\left|\sin\tfrac{\theta_1}{2}\,\sin\tfrac{\theta_2 - \theta_1}{2}\,\sin\tfrac{\theta_2}{2}\right|$. Een computer die dit over het vierkant integreert en door $4\pi^2$ deelt, vindt opnieuw $0.477$.
+
+Ter vergelijking: de eenheidsschijf (unit disc) zelf heeft oppervlakte $\pi = 3.142$; de gemiddelde ingeschreven driehoek bedekt $3/(2\pi^2)$ daarvan, ongeveer 15%.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Een traagheidsmoment in de coördinaten $u = xy$, $v = y/x$" points={5} mit="Part B, Problem 5">
+
+MIT haalt deze opgave uit zijn Supplementary Notes: het is oefening 3D-7. De oefening heeft daar een sterretje, wat betekent dat de Notes er geen uitwerking voor geven.
+
+Een gebied $R$ in het eerste kwadrant (quadrant) wordt begrensd door de hyperbool (hyperbola) $xy = 1$, de $x$-as en de twee verticale lijnen $x = 1$ en $x = 2$. Gebruik de coördinatentransformatie (change of coordinates)
+
+<Formula label="De coördinatentransformatie" tex="u = xy, \qquad v = \frac{y}{x}" cite="notesProblems" at="Exercise 3D-7, p. 4" />
+
+om een herhaalde integraal in $u$ en $v$ op te stellen voor het polaire traagheidsmoment (polar moment of inertia) van $R$. Kies de integratievolgorde die de grenzen het eenvoudigst maakt.
+
+Het polaire traagheidsmoment is het traagheidsmoment om de oorsprong uit de les, $I_0 = \int\int_R r^2\,\delta\,dA$ met $r^2 = x^2 + y^2$. De oefening noemt geen dichtheid: neem $\delta = 1$, zoals de les aanraadt als er niets gezegd wordt.
+
+Schrijf je herhaalde integraal in de vorm $\int\int g(u, v)\,\cdots$, met de factor van de jacobiaan (Jacobian) opgenomen in $g(u, v)$. De vakken vragen naar de stukken ervan. Het laatste vak hebben wij toegevoegd: MIT vraagt alleen om het opstellen, maar de integraal uitrekenen is een goede controle. Geef die waarde in drie decimalen.
+
+<Hint>
+
+Je hebt vier dingen nodig: de jacobiaan, de functie $x^2 + y^2$ geschreven in $u$ en $v$, de $uv$-vergelijkingen van de vier zijden van $R$, en de integratievolgorde.
+
+</Hint>
+
+<Hint>
+
+De jacobiaan $\partial(u, v)/\partial(x, y)$ is eenvoudig te berekenen, en hij blijkt alleen van $v$ af te hangen. De regel $du\,dv = |J|\,dx\,dy$ uit de les geeft dan $dx\,dy$.
+
+</Hint>
+
+<Hint>
+
+Vermenigvuldig $u$ met $v$, en deel $u$ door $v$. Wat krijg je?
+
+</Hint>
+
+<Hint>
+
+Op de lijn $x = 1$ is $u = y$ en $v = y$. Wat is dus haar $uv$-vergelijking? Doe hetzelfde voor $x = 2$ en voor $xy = 1$. De $x$-as is bijzonder: zoek uit waar de hele as terechtkomt.
+
+</Hint>
+
+<Answer id="p5-jacobian" label="$\dfrac{\partial(u, v)}{\partial(x, y)}$, geschreven in $v$ $=$" expr="2*v"
+  vars={{ v: [0.1, 0.4] }}
+  mistakes={[
+    { expr: "1/(2*v)", hint: "Dit is de factor die in de integraal komt, de jacobiaan van x en y naar u en v. Het vak vraagt om het omgekeerde ervan, de jacobiaan van u en v naar x en y." },
+    { expr: "0", hint: "Er ging een teken mis. De partiële afgeleide (partial derivative) van v naar x is −y/x², en de determinant trekt het product af waarin die staat, dus worden de twee termen y/x opgeteld." },
+    { expr: "v", hint: "De determinant heeft twee termen, en ze zijn allebei gelijk aan y/x." }
+  ]} />
+
+<Answer id="p5-g" label="$g(u, v) =$" expr="u/(2*v^2) + u/2"
+  vars={{ u: [0.2, 1], v: [0.1, 0.4] }}
+  mistakes={[
+    { expr: "u/v + u*v", hint: "Dit is x² + y² geschreven in u en v, zonder de factor van de jacobiaan. Het oppervlakte-element dx dy is niet du dv." },
+    { expr: "2*u + 2*u*v^2", hint: "Je hebt met de jacobiaan 2v vermenigvuldigd. De regel is du dv = 2v dx dy, dus dx dy is du dv gedeeld door 2v." },
+    { expr: "u/v^2 + u", hint: "De jacobiaan is 2v, niet v: zijn determinant heeft twee gelijke termen y/x." },
+    { expr: "(u/v + u*v)*2/v", hint: "De factor 2 van de jacobiaan 2v hoort onder de deelstreep, bij de v: deel door 2v." }
+  ]} />
+
+<Answer id="p5-order" label="Welke variabele wordt eerst geïntegreerd (de binnenste integraal)?"
+  choices={["eerst $v$, dan $u$", "eerst $u$, dan $v$"]} answer={0} />
+
+<Answer id="p5-inner-lower" label="Ondergrens van de binnenste integraal $=$" expr="u/4"
+  vars={{ u: [0.2, 1] }}
+  mistakes={[
+    { expr: "4*u", hint: "Op de lijn x = 2 is u = 2y en v = y/2. Dus v is een kwart van u, niet vier keer u." },
+    { expr: "u/2", hint: "Op de lijn x = 2 is u = 2y en v = y/2: beide veranderen, en v/u is 1/4." },
+    { expr: "0", hint: "Een doorsnede bij een vaste u > 0 is een stuk van de hyperbool xy = u. Die reikt niet tot de x-as: ze eindigt op de lijn x = 2." },
+    { expr: "u", hint: "Dit is de bovengrens, van de lijn x = 1. De ondergrens komt van de lijn x = 2." }
+  ]} />
+
+<Answer id="p5-inner-upper" label="Bovengrens van de binnenste integraal $=$" expr="u"
+  vars={{ u: [0.2, 0.9] }}
+  mistakes={[
+    { expr: "u/4", hint: "Dit is de ondergrens, van de lijn x = 2. De bovengrens komt van de lijn x = 1." },
+    { expr: "1", hint: "v = 1 alleen in het hoekpunt (1, 1) van het gebied. Langs de lijn x = 1 is v = y en u = y, dus verandert v met u." },
+    { expr: "1/u", hint: "Op de lijn x = 1 zijn u en v allebei gelijk aan y. Druk v uit in u." }
+  ]} />
+
+<Answer id="p5-outer-lower" label="Ondergrens van de buitenste integraal:" value="0" tolerance="0.001" calc="p5-outer-lower" />
+
+<Answer id="p5-outer-upper" label="Bovengrens van de buitenste integraal:" value="1" tolerance="0.001" calc="p5-outer-upper" />
+
+<Answer id="p5-value" label="Onze toevoeging: de waarde van $I_0$ (3 decimalen):" value="1.625" tolerance="0.002" calc="p5-value" />
+
+<Solution>
+
+**Het idee.** De drie stappen van de les voor een variabelentransformatie: het oppervlakte-element uit de jacobiaan, de functie in de nieuwe variabelen, en de grenzen uit de tekening van het gebied. Hier worden twee zijden van $R$ rechte lijnen door de oorsprong van het $uv$-vlak, en krimpt één zijde tot een punt.
+
+<Step title="De integraal in $x$ en $y$">
+
+Met $\delta = 1$ is het traagheidsmoment om de oorsprong uit de les
+
+<Formula label="Het polaire traagheidsmoment van het gebied" tex="I_0 = \int\int_R (x^2 + y^2)\,dx\,dy, \qquad R:\quad 1 \le x \le 2, \quad 0 \le y \le \frac{1}{x}" cite="reading1" at="Lecture 17, p. 2 (the formula for I₀; the region is that of Exercise 3D-7)" />
+
+</Step>
+
+<Step title="Het oppervlakte-element">
+
+De les definieert de jacobiaan en het gebruik ervan:
+
+<Formula label="Jacobiaan" tex="J = \frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} u_x & u_y \\ v_x & v_y \end{vmatrix}, \qquad du\,dv = |J|\,dx\,dy" cite="reading2" at="Lecture 18, p. 1" />
+
+Hier is $u_x = y$, $u_y = x$, $v_x = -y/x^2$ en $v_y = 1/x$:
+
+<Formula label="De jacobiaan van deze coördinatentransformatie" tex="\frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} y & x \\ -\dfrac{y}{x^2} & \dfrac{1}{x} \end{vmatrix} = \frac{y}{x} + \frac{y}{x} = \frac{2y}{x} = 2v" cite="mit" at="Part B, Problem 5 (our own solution)" />
+
+Binnen $R$ zijn $x$ en $y$ allebei positief, dus $v > 0$ en $|J| = 2v$:
+
+<Formula label="Het oppervlakte-element" tex="du\,dv = 2v\,dx\,dy, \qquad dx\,dy = \frac{1}{2v}\,du\,dv" cite="mit" at="Part B, Problem 5 (our own solution)" />
+
+(Dit is het verband tussen de twee jacobianen dat Notes CV als formule (22) geeft: de jacobiaan van $x, y$ naar $u, v$ is één gedeeld door de jacobiaan van $u, v$ naar $x, y$.)
+
+</Step>
+
+<Step title="De functie in $u$ en $v$">
+
+Als je de twee nieuwe coördinaten vermenigvuldigt en deelt, krijg je $uv = y^2$ en $u/v = x^2$. Dus
+
+<Formula label="De te integreren functie" tex="x^2 + y^2 = \frac{u}{v} + uv, \qquad g(u, v) = \left(\frac{u}{v} + uv\right)\frac{1}{2v} = \frac{u}{2v^2} + \frac{u}{2}" cite="mit" at="Part B, Problem 5 (our own solution)" />
+
+</Step>
+
+<Step title="De zijden van het gebied in $u$ en $v$">
+
+- De hyperbool $xy = 1$ is $u = 1$.
+- Op de lijn $x = 1$ is $u = y$ en $v = y$, dus ze wordt de lijn $v = u$.
+- Op de lijn $x = 2$ is $u = 2y$ en $v = y/2$, dus ze wordt de lijn $v = u/4$.
+- Op de $x$-as is $y = 0$, dus $u = 0$ en $v = 0$. De hele onderzijde van $R$ gaat naar het ene punt $(0, 0)$ van het $uv$-vlak.
+
+In het $uv$-vlak is het gebied dus een driehoek met hoekpunten $(0, 0)$, $(1, 1)$ en $(1, \tfrac14)$. De laatste twee zijn de beelden van de hoekpunten $(1, 1)$ en $(2, \tfrac12)$ van $R$. De grafiek laat het zien.
+
+<Plot variable="u" domain={[0, 1.2]} range={[0, 1.2]} xLabel="u" yLabel="v"
+  curves={[
+    { expr: "u <= 1 ? u : NaN" },
+    { expr: "u <= 1 ? u/4 : NaN" },
+    { x: "1", y: "s", range: [0.25, 1] }
+  ]}
+  caption="Het gebied van Opgave 5 in het $uv$-vlak, getekend uit de vergelijkingen van zijn zijden: de lijn $v = u$ (van de zijde $x = 1$), de lijn $v = u/4$ (van de zijde $x = 2$) en de verticale lijn $u = 1$ van $v = 1/4$ tot $v = 1$ (van de hyperbool $xy = 1$)." />
+
+</Step>
+
+<Step title="De integratievolgorde en de grenzen">
+
+Neem een vaste waarde van $u$ tussen $0$ en $1$. In het $uv$-vlak is de doorsnede verticaal: ze komt de driehoek binnen bij de onderste lijn, $v = u/4$, en verlaat hem bij de bovenste lijn, $v = u$. (In het $xy$-vlak is deze doorsnede een stuk van de hyperbool $xy = u$, van de lijn $x = 2$ tot de lijn $x = 1$.) De eerste doorsnede is $u = 0$ en de laatste is $u = 1$. Eén herhaalde integraal beschrijft het hele gebied:
+
+<Formula label="De herhaalde integraal" tex="I_0 = \int_0^1\int_{u/4}^{u} \left(\frac{u}{2v^2} + \frac{u}{2}\right)dv\,du" cite="mit" at="Part B, Problem 5 (our own solution)" />
+
+In de andere volgorde is een doorsnede bij een vaste $v$ horizontaal. Ze begint altijd op de lijn $v = u$, bij $u = v$. Voor $v < \tfrac14$ eindigt ze op de lijn $v = u/4$, bij $u = 4v$, en voor $v > \tfrac14$ op de lijn $u = 1$. Dat vraagt twee herhaalde integralen met verschillende grenzen. Eerst over $v$ integreren is dus de eenvoudigere volgorde.
+
+</Step>
+
+<Step title="Controle door uitrekenen (onze toevoeging)">
+
+De binnenste integraal:
+
+<Formula label="De binnenste integraal" tex="\int_{u/4}^{u} \left(\frac{u}{2v^2} + \frac{u}{2}\right)dv = \left[-\frac{u}{2v} + \frac{uv}{2}\right]_{v=u/4}^{v=u} = \left(-\frac12 + \frac{u^2}{2}\right) - \left(-2 + \frac{u^2}{8}\right) = \frac32 + \frac{3u^2}{8}" cite="mit" at="Part B, Problem 5 (our own solution)" />
+
+De buitenste integraal:
+
+<Formula label="De waarde in de nieuwe coördinaten" tex="I_0 = \int_0^1 \left(\frac32 + \frac{3u^2}{8}\right)du = \frac32 + \frac18 = \frac{13}{8} = 1.625" cite="mit" at="Part B, Problem 5 (our own solution)" />
+
+Hetzelfde traagheidsmoment rechtstreeks uit $x$ en $y$, zonder coördinatentransformatie:
+
+<Formula label="De waarde in de oude coördinaten" tex="I_0 = \int_1^2\int_0^{1/x} (x^2 + y^2)\,dy\,dx = \int_1^2 \left(x + \frac{1}{3x^3}\right)dx = \left[\frac{x^2}{2} - \frac{1}{6x^2}\right]_1^2 = \frac{47}{24} - \frac{8}{24} = \frac{13}{8}" cite="mit" at="Part B, Problem 5 (our own solution)" />
+
+De twee komen overeen.
+
+</Step>
+
+<Step title="Twee opmerkingen">
+
+Binnen $R$, waar $x > 0$ en $y > 0$, kun je de coördinatentransformatie ongedaan maken: $x = \sqrt{u/v}$ en $y = \sqrt{uv}$. Verschillende punten binnen $R$ gaan dus naar verschillende punten van de driehoek. Op de $x$-as gaat dat mis: daar is de jacobiaan $2v$ gelijk aan $0$, en de hele zijde gaat naar één punt. Die zijde is alleen een rand van $R$, zonder oppervlakte, dus de integraal verandert er niet door.
+
+De functie $g$ groeit onbegrensd in de buurt van het hoekpunt $(0, 0)$ van de driehoek, door de $v^2$ onder de deelstreep. De integraal is toch eindig: de binnenste integraal werd $\tfrac32 + \tfrac{3u^2}{8}$, en die blijft eindig als $u$ naar $0$ gaat.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="De oppervlakte van een gekantelde ellips" points={4} mit="Part B, Problem 6">
+
+Bepaal de oppervlakte van de ellips (ellipse)
+
+<Formula label="De ellips" tex="(2x + 5y - 3)^2 + (3x - 7y + 8)^2 < 1" cite="mit" at="Part B, Problem 6, p. 2" />
+
+Het eerste vak vraagt naar de absolute waarde van de jacobiaan van een variabelentransformatie die de ellips in de eenheidsschijf verandert, met de nieuwe variabelen in de teller: $|\partial(u, v)/\partial(x, y)|$. Geef de oppervlakte als decimaal getal, in vier decimalen.
+
+<Hint>
+
+De les vond de oppervlakte van de ellips $(x/a)^2 + (y/b)^2 < 1$ door nieuwe variabelen te kiezen die haar in de eenheidsschijf veranderen. Welke nieuwe variabelen $u$ en $v$ doen dat hier?
+
+</Hint>
+
+<Hint>
+
+De oppervlakte is de dubbele integraal van $1$ over de ellips, in $x$ en $y$. Zet die om in een integraal in $u$ en $v$: de jacobiaan geeft het verband tussen $dx\,dy$ en $du\,dv$. Bij een lineaire variabelentransformatie is de jacobiaan een constante.
+
+</Hint>
+
+<Answer id="p6-jacobian" label="$\left|\dfrac{\partial(u, v)}{\partial(x, y)}\right| =$" value="29" tolerance="0.01" calc="p6-jacobian" />
+
+<Answer id="p6-area" label="Oppervlakte van de ellips:" value="0.1083" tolerance="0.0003" calc="p6-area" />
+
+<Solution>
+
+**Het idee.** Neem de twee uitdrukkingen tussen haakjes als nieuwe variabelen. De ellips wordt de eenheidsschijf, waarvan de oppervlakte bekend is, en de jacobiaan zegt hoeveel de variabelentransformatie oppervlakten uitrekt.
+
+<Step title="Nieuwe variabelen">
+
+<Formula label="De variabelentransformatie" tex="u = 2x + 5y - 3, \qquad v = 3x - 7y + 8" cite="mit" at="Part B, Problem 6 (our own solution)" />
+
+In deze variabelen is de ellips $u^2 + v^2 < 1$: de eenheidsschijf van het $uv$-vlak, met oppervlakte $\pi$.
+
+</Step>
+
+<Step title="De jacobiaan">
+
+De partiële afgeleiden zijn de getallen voor $x$ en $y$. De constanten $-3$ en $8$ vallen weg: ze verschuiven het gebied alleen, zonder zijn grootte te veranderen.
+
+<Formula label="De jacobiaan van de variabelentransformatie" tex="\frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} 2 & 5 \\ 3 & -7 \end{vmatrix} = 2 \cdot (-7) - 5 \cdot 3 = -29, \qquad du\,dv = 29\,dx\,dy" cite="mit" at="Part B, Problem 6 (our own solution)" />
+
+Het oppervlakte-element gebruikt de absolute waarde, $29$.
+
+</Step>
+
+<Step title="De oppervlakte">
+
+<Formula label="De oppervlakte van de ellips" tex="\text{Oppervlakte} = \int\int_{\text{ellipse}} dx\,dy = \int\int_{u^2 + v^2 < 1} \frac{1}{29}\,du\,dv = \frac{\pi}{29} = 0.1083" cite="mit" at="Part B, Problem 6 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De ellips is klein, omdat de variabelentransformatie oppervlakten op weg naar de eenheidsschijf $29$ keer vergroot.
+
+De eenvoudige ellips uit de les past in hetzelfde patroon: voor $u = x/a$ en $v = y/b$ is de jacobiaan $1/(ab)$, en de oppervlakte is $\pi$ gedeeld door die jacobiaan, $\pi ab$.
+
+Een controle van de andere kant: los de twee vergelijkingen op naar $x$ en $y$. Met $x_0 = -19/29$ en $y_0 = 25/29$ (het middelpunt van de ellips, waar $u = v = 0$),
+
+<Formula label="De variabelentransformatie, opgelost naar $x$ en $y$" tex="x = x_0 + \frac{7u + 5v}{29}, \qquad y = y_0 + \frac{3u - 2v}{29}, \qquad \frac{\partial(x, y)}{\partial(u, v)} = \frac{7 \cdot (-2) - 5 \cdot 3}{29^2} = -\frac{29}{841} = -\frac{1}{29}" cite="mit" at="Part B, Problem 6 (our own solution)" />
+
+Dus weer $dx\,dy = \tfrac{1}{29}\,du\,dv$. Het middelpunt klopt: $2x_0 + 5y_0 = (-38 + 125)/29 = 3$ en $3x_0 - 7y_0 = (-57 - 175)/29 = -8$, waardoor beide uitdrukkingen tussen haakjes nul worden.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel A van Problem Set 7 van MIT (15 punten bij MIT, hier zonder score) is een lijst korte oefeningen. De meeste komen uit het opgavendeel van de "18.02 Supplementary Notes and Problems" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak, met uitwerkingen van de oefeningen die geen sterretje hebben. Ze zijn hier niet herschreven: open [de oefeningen (sectie 3, Double integrals)](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/double_integrals/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/dbl_intgrls_sol/).
+
+Een nummer zoals 3A-2 betekent sectie 3, groep A, oefening 2; de letters erachter zijn de onderdelen. Geen van de oefeningen in deze lijst heeft een sterretje. MIT gaf deze op, college voor college (met de collegenummers van deze site):
+
+| Voor | Oefeningen in sectie 3 van de Notes |
+|---|---|
+| College 16: [dubbele integralen](/courses/18-02/double-integrals) | 3A-1, 3A-2a, b, c, 3A-3a, b, 3A-4b, c, 3A-5a, b, c, 3A-6 |
+| College 17: [dubbele integralen in poolcoördinaten, en hun toepassingen](/courses/18-02/polar-double-integrals) | 3B-1a, c, d, 3B-2b, d, 3B-3a, c; 3C-1, 3C-2a, 3C-4 |
+| College 18: [variabelentransformaties in dubbele integralen](/courses/18-02/change-of-variables) | 3D-1, 3D-2, 3D-3, 3D-4 (de opmerking van MIT bij deze oefeningen: integreer in de volgorde $du\,dv$) |
+
+Bij deze colleges gaf MIT ook twee hoofdstukken van de Notes op om te lezen, die ook op OpenCourseWare staan: [Notes I, over de grenzen in herhaalde integralen](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lim_itratd_intgr/) (secties I.1 en I.2), en [Notes CV, over variabelentransformaties in meervoudige integralen](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/multipl_integrls/).
+
+Bij Opgave 5 horen nog twee oefeningen van de Notes (onze suggestie, niet op de lijst van MIT). Oefening 3D-5 gebruikt dezelfde coördinatentransformatie, $u = xy$ en $v = y/x$, voor het polaire traagheidsmoment van een ander gebied, en de uitwerkingen van MIT werken haar uit: bekijk haar pas nadat je Opgave 5 hebt geprobeerd, want ze verraadt de jacobiaan. Oefening 3D-8 vraagt naar de $uv$-vergelijkingen van nog twee krommen onder dezelfde coördinatentransformatie, en heeft ook een uitwerking.
+
+De lijst van MIT bevat ook vier oefeningen uit het leerboek van het vak (Edwards en Penney, *Multivariable Calculus*, 6e editie), en paragrafen uit dat boek om te lezen. Het leerboek heeft geen open licentie en wordt op deze site niet gebruikt, dus ze horen niet bij deze pagina.
