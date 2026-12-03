@@ -1,0 +1,1359 @@
+---
+translatedFrom: "986b647fdfff"
+status: reviewed
+title: "Opgavenset 1: oscillatoren, complexe getallen en de slinger"
+summary: Vijf opgaven over de harmonische oscillator. Een verticaal opgehangen veer, reële en complexe schrijfwijzen van een trilling, een blok tussen twee veren, kleine trillingen rond twee minima van een vierdegraadspotentiaal, en de slinger, beschreven met een hoek en met een horizontale coördinaat.
+---
+
+Deze set oefent de les over [de harmonische oscillator (harmonic oscillator)](/courses/8-03/harmonic-oscillator): de bewegingsvergelijking (equation of motion) van een massa aan een veer (spring), haar oplossing in drie vormen, het argument met de Taylorontwikkeling (Taylor argument) voor de wet van Hooke (Hooke's law) en de grenzen van kleine trillingen (small oscillations). De complexe getallen van Opgave 2 zijn die van de 18.03-les over [complexe exponentiële functies (complex exponentials)](/courses/18-03/complex-exponentials). De vijf opgaven volgen Homework 1 van MIT (MIT noemt zijn bladen "homework"; hier is het een opgavenset), in onze eigen woorden. Het blad van MIT heeft een tekening bij de Opgaven 1.3 en 1.5. Hier wordt elke situatie in woorden beschreven, dus maak eerst zelf een schets. Het blad verwijst naar vergelijkingen uit het studieboek van het vak, *The Physics of Waves* van Howard Georgi. Deze pagina gebruikt het studieboek niet: het ene resultaat dat je in Opgave 1 moet terugvinden, staat hieronder volledig. MIT publiceert geen uitwerkingen van zijn homework, dus de hints en de uitwerkingen hier zijn van onszelf. Alle vijf opgaven tellen mee voor de score (100 punten).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Een getalvak accepteert elke waarde binnen de aangegeven tolerantie (tolerance) (1%, tenzij anders vermeld), dus houd minstens drie significante cijfers (significant figures) aan, en typ je waarde in de eenheid die naast het vak staat. Een formulevak neemt gewone tekst aan, bijvoorbeeld `sqrt(g/L)` of `A*sin(w*t)`, en accepteert elke juiste schrijfwijze van het antwoord. De namen van symbolen die het vak toestaat, staan naast het vak: `w` staat voor $\omega$, `tau` voor $\tau$, enzovoort. Fasen (phases) zijn in radialen (radians), als decimale getallen, en elke fase ligt in het bereik van 0 tot $2\pi$, tenzij een onderdeel iets anders zegt. Een vak dat een functie van de tijd controleert, verwacht de functie zelf, met `t` erin.
+
+MIT geeft 20 punten aan elke opgave en geen verdeling over de onderdelen. De verdeling hier is van ons, en dat geldt ook voor de onderdelen die als onze eigen onderdelen gemarkeerd zijn. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Een onderdeel dat je vraagt iets aan te tonen of uit te leggen, heeft geen antwoordvak: open de uitwerking, vergelijk haar met je eigen werk en beoordeel jezelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 1
+
+<Exercise id="p1" title="Een massa aan een veer" points={20} mit="Problem 1.1">
+
+Een blok met massa $m$ hangt aan een ideale veer (ideal spring) met veerconstante (spring constant) $k$. Het bovenste uiteinde van de veer zit vast, en het blok beweegt alleen op en neer, in het gravitatieveld (gravitational field) van de Aarde. MIT vraagt je aan te tonen dat de hoekfrequentie (angular frequency) van deze verticale trillingen dezelfde is als in de les, waar dezelfde veer een blok over een wrijvingsloze tafel (frictionless table) trekt:
+
+<Formula label="Hoekfrequentie van de veer (het resultaat dat je moet terugvinden)" tex="\omega = \sqrt{\frac{k}{m}}" cite="mit" at="Problem 1.1, p. 1 (the sheet cites the textbook for it; see the lesson, Eq. 3)" />
+
+en uit te leggen waarom de zwaartekracht (gravity) geen invloed heeft op deze hoekfrequentie. Meet de positie $y$ van het blok naar beneden vanaf de plaats waar de veer haar ontspannen lengte (natural length) heeft.
+
+<Part label="a" points={4}>
+
+Dit onderdeel is onze eigen toevoeging, een eerste stap voor de rest van de opgave. Hoe ver onder de stand bij ontspannen lengte hangt het blok in rust, uitgedrukt in $m$, $g$ en $k$?
+
+<Hint>
+
+In rust versnelt het blok niet, dus de totale kracht erop is nul. Welke twee krachten werken erop, en welke kant wijst elk ervan op?
+
+</Hint>
+
+<Hint>
+
+De veerkracht (spring force) heeft als grootte $k$ maal de uitrekking. Stel haar gelijk aan de zwaartekracht.
+
+</Hint>
+
+<Answer id="p1-a" label="$y_0 =$" expr="m*g/k"
+  vars={{ m: [0.1, 2], g: [9, 10], k: [10, 100] }}
+  names={{ m: "m", g: "g", k: "k" }}
+  mistakes={[
+    { expr: "k/(m*g)", hint: "Controleer de eenheden: een uitrekking is een lengte, en dit niet. De veerkracht is k maal de uitrekking, dus de uitrekking is de kracht gedeeld door k." },
+    { expr: "2*m*g/k", hint: "Dat is het laagste punt van een blok dat wordt losgelaten vanuit de stand bij ontspannen lengte, niet de plaats waar het in rust kan hangen. In rust zijn de krachten in evenwicht." },
+    { expr: "m*g*k", hint: "Controleer de eenheden: een uitrekking is een lengte. De veerkracht is k maal de uitrekking, dus de uitrekking is de kracht gedeeld door k." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In rust heffen de twee krachten op het blok elkaar op: de zwaartekracht trekt omlaag en de uitgerekte veer trekt omhoog.
+
+<Step title="Evenwicht van krachten">
+
+Met $y$ naar beneden gemeten is de zwaartekracht $+mg$ en de veerkracht $-ky$ (een uitrekking $y > 0$ trekt het blok omhoog). In rust is de som nul:
+
+<Formula label="In rust hangend" tex="m g - k\,y_0 = 0 \quad\Longrightarrow\quad y_0 = \frac{m g}{k}" cite="mit" at="Problem 1.1(a) (our own addition and solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Newton gedeeld door newton per meter is meter. Een stuggere veer (grotere $k$) rekt minder uit, en een zwaarder blok rekt haar verder uit. Met onze eigen getallen, $m = 0.50$ kg en $k = 20$ N/m, hangt het blok $0.50 \times 9.8/20 = 0.245$ m onder de ontspannen lengte.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={10}>
+
+Toon aan dat de verticale trillingen de hoekfrequentie $\omega = \sqrt{k/m}$ hebben, met dezelfde $\omega$ als voor de horizontale veer. (Geen antwoordvak: open de uitwerking en beoordeel jezelf.)
+
+<Hint>
+
+Schrijf de tweede wet van Newton (Newton's second law) op voor het blok in de positie $y$, met beide krachten. Meet de positie daarna vanaf de evenwichtsstand (equilibrium position) van onderdeel (a): $u = y - y_0$.
+
+</Hint>
+
+<Hint>
+
+Vul $y = u + y_0$ in in de bewegingsvergelijking. Een constante die overblijft, valt weg tegen de zwaartekracht.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De zwaartekracht is een constante kracht. Een constante kracht verschuift alleen de plaats waar de krachten in evenwicht zijn. Gemeten vanaf die plaats is de bewegingsvergelijking die van de les.
+
+<Step title="De bewegingsvergelijking in $y$">
+
+De tweede wet van Newton voor het blok, met de zwaartekracht en de veerkracht:
+
+<Formula label="Verticale bewegingsvergelijking" tex="m\ddot y = m g - k\,y" cite="mit" at="Problem 1.1(b) (our own solution)" />
+
+Dit is nog niet de vergelijking van de les, vanwege de constante $mg$.
+
+</Step>
+
+<Step title="Meet vanaf de evenwichtsstand">
+
+Stel $y = u + y_0$ met $y_0 = mg/k$ uit onderdeel (a). De afgeleide naar de tijd (time derivative) van de constante $y_0$ is nul, dus $\ddot y = \ddot u$, en
+
+<Formula label="Bewegingsvergelijking rond de evenwichtsstand" tex="m\ddot u = m g - k\,u - k\,y_0 = -k\,u" cite="mit" at="Problem 1.1(b) (our own solution)" />
+
+omdat $k\,y_0 = mg$ de zwaartekracht opheft. Dit is de vergelijking $m\ddot x = -kx$ van de les, met $u$ in plaats van $x$:
+
+<Formula label="Dezelfde vergelijking als voor de horizontale veer" tex="\ddot u = -\omega^2 u, \qquad \omega = \sqrt{\frac{k}{m}}" cite="reading1" at="p. 2, eq. 3" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\sqrt{k/m}$ is $\sqrt{(\text{N/m})/\text{kg}} = 1/\text{s}$. De oplossing is de algemene oplossing (general solution) van de les, $u(t) = a\cos\omega t + b\sin\omega t$ (aantekeningen, pagina 2, vergelijking 4), nu rond de evenwichtsstand. Met $m = 0.50$ kg en $k = 20$ N/m is $\omega = \sqrt{20/0.50} = 6.32$ rad/s, hetzelfde als voor een horizontaal blok aan die veer.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Leg uit waarom de zwaartekracht geen invloed heeft op de hoekfrequentie. (Geen antwoordvak: open de uitwerking en beoordeel jezelf.)
+
+<Hint>
+
+Vergelijk de vergelijking voor $u$ met de vergelijking voor het horizontale blok. Waar is $g$ gebleven?
+
+</Hint>
+
+<Hint>
+
+Denk aan de potentiële energie (potential energy) van het blok, van veer en zwaartekracht samen, als functie van $y$. Wat doet een constante kracht met haar vorm?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De zwaartekracht voegt een kracht toe die niet van de positie afhangt. Die verschuift het minimum van de potentiaal (potential), en laat zijn kromming (curvature), en dus de frequentie, ongemoeid.
+
+<Step title="Met krachten">
+
+In onderdeel (b) kwam de zwaartekracht alleen voor als een constante, en die werd volledig opgeheven door de extra uitrekking $y_0$ van de veer. De terugdrijvende kracht (restoring force) bij de uitwijking (displacement) $u$ uit het nieuwe evenwicht is $-ku$, wat $g$ ook is. De waarde van $g$ bepaalt waar het blok hangt, niet hoe snel het rond die plaats heen en weer gaat.
+
+</Step>
+
+<Step title="Met energie">
+
+De potentiële energie van veer en zwaartekracht samen is $V(y) = \tfrac12 k y^2 - m g y$. Kwadraatafsplitsen (completing the square) geeft $V = \tfrac12 k\,(y - mg/k)^2$: dezelfde parabool (parabola) als zonder zwaartekracht, verschoven over $y_0$ en verlaagd met een constante. De frequentie van kleine trillingen hangt alleen af van de kromming $V''= k$ (het argument met de Taylorontwikkeling van de les, aantekeningen, pagina's 3–4), en de kromming is niet veranderd.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De bewering is hier alleen exact omdat de veer ideaal is. Bij een veer die niet ideaal is, rekt een zwaarder blok haar uit tot een gebied waar de kromming anders is, en dan zou de zwaartekracht $\omega$ wel veranderen. De voorwaarde van de les op de derdegraadsterm (cubic term) (aantekeningen, pagina 4) is wat dat meet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Reële en complexe voorstellingen van een trilling" points={20} mit="Problem 1.2">
+
+Een trillende grootheid kun je schrijven als een reële functie, of als het reële deel (real part) van een complexe functie. In deze opgave heeft de complexe vorm de tijdsafhankelijkheid $e^{-i\omega t}$ (het teken van MIT; de les schrijft $e^{+i\omega t}$, en het reële deel is in beide gevallen dezelfde cosinus). Overal is $\omega > 0$ en is $\tau$ een reële constante met de eenheid van tijd. In de eerste drie onderdelen is een beweging gegeven door een complexe voorstelling (complex representation) van haar uitwijking $X$, haar snelheid (velocity) $\dot X$ of haar versnelling (acceleration) $\ddot X$. Bepaal een **reële** voorstelling (real representation) van alle drie, in de vorm
+
+<Formula label="De reële vorm" tex="\eta(t) = c\cos\omega t + d\sin\omega t" cite="mit" at="Problem 1.2, p. 1" />
+
+met $c$ en $d$ reëel en constant. De reële grootheid is het reële deel van de complexe. Moet je integreren, kies dan de integratieconstanten (integration constants) gelijk aan nul. De vakken controleren de drie reële functies, volledig uitgeschreven: typ elk ervan als functie van `t`.
+
+In de laatste drie onderdelen is een beweging gegeven door een reële voorstelling van haar uitwijking, snelheid of versnelling. Bepaal de **complexe** voorstelling van alle drie, in de vorm
+
+<Formula label="De complexe vorm" tex="Q(t) = Q\,e^{-i(\omega t + \phi)}" cite="mit" at="Problem 1.2, p. 1" />
+
+met $Q$ en $\phi$ reëel en constant ($\alpha$, $\beta$, $\gamma$ en $\delta$ zijn positief). De reële grootheid is $\text{Re}\,Q(t) = Q\cos(\omega t + \phi)$. Geef elke fase in het bereik $0 \le \phi < 2\pi$, in radialen. Bij deze onderdelen controleren de vakken telkens één van de drie grootheden, de grootheid waarvoor je moet differentiëren of integreren; de uitwerking geeft alle drie.
+
+De verdeling van de 20 punten over de onderdelen is van ons.
+
+<Part label="a" points={3}>
+
+Gegeven: $X(t) = A\,e^{-i(\omega t - \pi/2)}$, met $A$ reëel. Bepaal de reële uitwijking $x$, snelheid $v$ en versnelling $a$.
+
+<Hint>
+
+Splits de exponentiële functie (exponential): $e^{-i(\omega t - \pi/2)} = e^{i\pi/2}\,e^{-i\omega t}$. Wat is $e^{i\pi/2}$? Gebruik daarna $e^{-i\omega t} = \cos\omega t - i\sin\omega t$.
+
+</Hint>
+
+<Hint>
+
+Het reële deel van de complexe uitwijking is de reële uitwijking. De snelheid en de versnelling zijn haar eerste en tweede afgeleide naar de tijd.
+
+</Hint>
+
+<Answer id="p2-a-x" label="$x(t) =$" expr="A*sin(w*t)"
+  vars={{ A: [0.5, 2], w: [1, 4], t: [0.2, 3] }}
+  names={{ w: "\\omega" }}
+  mistakes={[
+    { expr: "A*cos(w*t)", hint: "De fase π/2 in de exponent doet ertoe: e^(iπ/2) = i, en vermenigvuldigen met i maakt van de cosinus een sinus." },
+    { expr: "-A*sin(w*t)", hint: "Controleer het teken van het imaginaire deel (imaginary part) van e^(−iωt) als je met i vermenigvuldigt: het reële deel van i(cos ωt − i sin ωt) is +sin ωt." }
+  ]} />
+
+<Answer id="p2-a-v" label="$v(t) =$" expr="A*w*cos(w*t)"
+  vars={{ A: [0.5, 2], w: [1, 4], t: [0.2, 3] }}
+  names={{ w: "\\omega" }}
+  mistakes={[
+    { expr: "-A*w*cos(w*t)", hint: "De afgeleide van sin ωt is +ω cos ωt." },
+    { expr: "A*cos(w*t)", hint: "Elke afgeleide naar de tijd van sin ωt levert volgens de kettingregel (chain rule) een factor ω op." }
+  ]} />
+
+<Answer id="p2-a-a" label="$a(t) =$" expr="-A*w^2*sin(w*t)"
+  vars={{ A: [0.5, 2], w: [1, 4], t: [0.2, 3] }}
+  names={{ w: "\\omega" }}
+  mistakes={[
+    { expr: "A*w^2*sin(w*t)", hint: "Differentieer twee keer: sinus wordt cosinus en cosinus wordt min sinus, dus de versnelling heeft het tegengestelde teken van de uitwijking." },
+    { expr: "-A*w*sin(w*t)", hint: "Twee afgeleiden leveren twee factoren ω op." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het reële deel van de complexe uitwijking is de reële uitwijking. Neem dat eerst, en differentieer daarna de reële functie.
+
+<Step title="Reëel deel van de uitwijking">
+
+Schrijf $e^{-i(\omega t - \pi/2)} = e^{i\pi/2}e^{-i\omega t}$, met $e^{i\pi/2} = i$ (aantekeningen, pagina 5, $e^{i\theta} = \cos\theta + i\sin\theta$):
+
+<Formula label="Geval (a): de complexe uitwijking" tex="X(t) = A\,i\,(\cos\omega t - i\sin\omega t) = A\sin\omega t + i\,A\cos\omega t" cite="mit" at="Problem 1.2(a) (our own solution)" />
+
+Het reële deel is $x(t) = A\sin\omega t$: in de vorm van de opgave is $c = 0$ en $d = A$.
+
+</Step>
+
+<Step title="Snelheid en versnelling">
+
+<Formula label="Geval (a): reële snelheid en versnelling" tex="v = \dot x = A\omega\cos\omega t, \qquad a = \ddot x = -A\omega^2\sin\omega t" cite="mit" at="Problem 1.2(a) (our own solution)" />
+
+Voor de snelheid is dus $c = A\omega$, $d = 0$, en voor de versnelling $c = 0$, $d = -A\omega^2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De versnelling is $-\omega^2 x$, zoals het moet voor een trilling met hoekfrequentie $\omega$ (de bewegingsvergelijking van de les). De eenheden kloppen: $A$ in meter geeft $v$ in m/s en $a$ in m/s².
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Gegeven: $\dot X(t) = B\,i\,\omega\tau\,e^{-i(\omega t + \pi/6)}$, met $B$ reëel, de complexe **snelheid**. Bepaal de reële uitwijking $x$, snelheid $v$ en versnelling $a$.
+
+<Hint>
+
+Combineer de factor $i$ met de fase: $i = e^{i\pi/2}$, dus $i\,e^{-i\pi/6} = e^{i(\pi/2 - \pi/6)}$. Neem daarna het reële deel om de reële snelheid te krijgen.
+
+</Hint>
+
+<Hint>
+
+De reële uitwijking is de integraal van de reële snelheid, zonder constante term. De versnelling is haar afgeleide.
+
+</Hint>
+
+<Answer id="p2-b-x" label="$x(t) =$" expr="B*tau*sin(w*t - pi/3)"
+  vars={{ B: [0.5, 2], w: [1, 4], tau: [0.2, 1], t: [0.2, 3] }}
+  names={{ w: "\\omega", tau: "\\tau" }}
+  mistakes={[
+    { expr: "B*tau*sin(w*t + pi/6)", hint: "De factor i draait ook de fase: hij telt π/2 op bij −(ωt + π/6) in de exponent, dus de fase van de snelheid is niet gewoon π/6." },
+    { expr: "B*w*tau*cos(w*t - pi/3)", hint: "Dat is de snelheid. De uitwijking is de integraal van de snelheid: een factor 1/ω, en de cosinus wordt een sinus." }
+  ]} />
+
+<Answer id="p2-b-v" label="$v(t) =$" expr="B*w*tau*cos(w*t - pi/3)"
+  vars={{ B: [0.5, 2], w: [1, 4], tau: [0.2, 1], t: [0.2, 3] }}
+  names={{ w: "\\omega", tau: "\\tau" }}
+  mistakes={[
+    { expr: "B*w*tau*cos(w*t + pi/6)", hint: "De factor i is vergeten: hij draait de fase van de cosinus over π/2." },
+    { expr: "B*w*tau*sin(w*t - pi/3)", hint: "Neem het reële deel van Bωτ e^(−i(ωt − π/3)): dat is een cosinus, geen sinus." }
+  ]} />
+
+<Answer id="p2-b-a" label="$a(t) =$" expr="-B*w^2*tau*sin(w*t - pi/3)"
+  vars={{ B: [0.5, 2], w: [1, 4], tau: [0.2, 1], t: [0.2, 3] }}
+  names={{ w: "\\omega", tau: "\\tau" }}
+  mistakes={[
+    { expr: "B*w^2*tau*sin(w*t - pi/3)", hint: "De afgeleide van cos(ωt − π/3) is -ω sin(ωt − π/3): let op het minteken." },
+    { expr: "-B*w*tau*sin(w*t - pi/3)", hint: "De snelheid heeft al één factor ω, en de afgeleide levert er nog een op." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Maak eerst van de complexe snelheid een reële. Integreer daarna één keer voor de uitwijking en differentieer één keer voor de versnelling.
+
+<Step title="Reële snelheid">
+
+Combineer $i$ met de fase, $i\,e^{-i\pi/6} = e^{i\pi/2}e^{-i\pi/6} = e^{i\pi/3}$:
+
+<Formula label="Geval (b): de complexe snelheid" tex="\dot X(t) = B\omega\tau\,e^{i\pi/3}e^{-i\omega t} = B\omega\tau\,e^{-i(\omega t - \pi/3)}" cite="mit" at="Problem 1.2(b) (our own solution)" />
+
+Het reële deel ervan is de reële snelheid:
+
+<Formula label="Geval (b): reële snelheid" tex="v(t) = B\omega\tau\cos\!\left(\omega t - \frac{\pi}{3}\right) = B\omega\tau\left[\tfrac12\cos\omega t + \tfrac{\sqrt3}{2}\sin\omega t\right]" cite="mit" at="Problem 1.2(b) (our own solution)" />
+
+</Step>
+
+<Step title="Uitwijking en versnelling">
+
+Integreren met constante nul, en differentiëren:
+
+<Formula label="Geval (b): reële uitwijking en versnelling" tex="x(t) = B\tau\sin\!\left(\omega t - \frac{\pi}{3}\right), \qquad a(t) = -B\omega^2\tau\sin\!\left(\omega t - \frac{\pi}{3}\right)" cite="mit" at="Problem 1.2(b) (our own solution)" />
+
+In de vorm van de opgave heeft de snelheid $c = \tfrac12 B\omega\tau$ en $d = \tfrac{\sqrt3}{2}B\omega\tau$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De versnelling is weer $-\omega^2 x$, en $x$ heeft de eenheid van $B\tau$. Als $B$ een constante is met de eenheid van een snelheid, lengte per tijd, dan is $B\tau$ een lengte, zoals een uitwijking hoort te zijn. Een tweede weg naar de snelheid: $\text{Re}[i\,e^{-i\theta}] = \sin\theta$ met $\theta = \omega t + \pi/6$, dus $v = B\omega\tau\sin(\omega t + \pi/6)$, en dat is dezelfde functie, omdat $\sin(\theta) = \cos(\theta - \pi/2)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Gegeven: $\ddot X(t) = C\,\dfrac{1}{1 + i\omega\tau}\,e^{-i\omega t}$, met $C$ reëel, de complexe **versnelling**. Bepaal de reële uitwijking $x$, snelheid $v$ en versnelling $a$.
+
+<Hint>
+
+Het complexe getal $1/(1 + i\omega\tau)$ heeft een imaginair deel. Vermenigvuldig teller en noemer met $1 - i\omega\tau$ om een reële noemer te krijgen, en neem pas daarna het reële deel van het product met $\cos\omega t - i\sin\omega t$.
+
+</Hint>
+
+<Hint>
+
+Eerst de reële versnelling. Integreer haar daarna één keer voor de snelheid en nog een keer voor de uitwijking, telkens met constante nul.
+
+</Hint>
+
+<Answer id="p2-c-x" label="$x(t) =$" expr="C/(1 + w^2*tau^2)*(tau*sin(w*t)/w - cos(w*t)/w^2)"
+  vars={{ C: [0.5, 2], w: [1, 4], tau: [0.2, 1], t: [0.2, 3] }}
+  names={{ w: "\\omega", tau: "\\tau" }}
+  mistakes={[
+    { expr: "C/(1 + w^2*tau^2)*(tau*sin(w*t)/w + cos(w*t)/w^2)", hint: "Controleer het teken van de cosinusterm: de integraal van sin ωt is -cos ωt/ω." },
+    { expr: "C/(1 + w^2*tau^2)*(tau*sin(w*t) - cos(w*t))", hint: "Elke integratie deelt door ω: twee integraties van de versnelling geven 1/ω² en 1/ω voor de twee termen." }
+  ]} />
+
+<Answer id="p2-c-v" label="$v(t) =$" expr="C/(1 + w^2*tau^2)*(sin(w*t)/w + tau*cos(w*t))"
+  vars={{ C: [0.5, 2], w: [1, 4], tau: [0.2, 1], t: [0.2, 3] }}
+  names={{ w: "\\omega", tau: "\\tau" }}
+  mistakes={[
+    { expr: "C/(1 + w^2*tau^2)*(sin(w*t)/w - tau*cos(w*t))", hint: "Controleer het teken van de tweede term: de integraal van -ωτsin ωt is +τcos ωt." },
+    { expr: "C*sin(w*t)/(w*(1 + w*tau))", hint: "De i in de noemer mag je niet weglaten: 1 + iωτ is niet 1 + ωτ. Maak eerst de noemer reëel: vermenigvuldig teller en noemer met 1 − iωτ." }
+  ]} />
+
+<Answer id="p2-c-a" label="$a(t) =$" expr="C/(1 + w^2*tau^2)*(cos(w*t) - w*tau*sin(w*t))"
+  vars={{ C: [0.5, 2], w: [1, 4], tau: [0.2, 1], t: [0.2, 3] }}
+  names={{ w: "\\omega", tau: "\\tau" }}
+  mistakes={[
+    { expr: "C/(1 + w^2*tau^2)*(cos(w*t) + w*tau*sin(w*t))", hint: "Controleer het teken: (1 - iωτ)(cos ωt − i sin ωt) heeft als reële deel cos ωt − ωτsin ωt (let op i × i = -1 voor de kruisterm)." },
+    { expr: "C*cos(w*t)/(1 + w*tau)", hint: "De i in de noemer mag je niet weglaten: 1 + iωτ is niet 1 + ωτ. Maak eerst de noemer reëel: vermenigvuldig teller en noemer met 1 − iωτ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een complexe factor voor de exponentiële functie moet je schrijven als een reëel deel en een imaginair deel voordat je het reële deel van het product neemt. Maak eerst de noemer van $1/(1 + i\omega\tau)$ reëel.
+
+<Step title="De reële versnelling">
+
+Vermenigvuldig teller en noemer met de complex geconjugeerde (complex conjugate) van de noemer:
+
+<Formula label="Geval (c): factor met reële noemer" tex="\frac{1}{1 + i\omega\tau} = \frac{1 - i\omega\tau}{1 + \omega^2\tau^2}" cite="mit" at="Problem 1.2(c) (our own solution)" />
+
+Met $e^{-i\omega t} = \cos\omega t - i\sin\omega t$ is het reële deel van $(1 - i\omega\tau)(\cos\omega t - i\sin\omega t)$ dan $\cos\omega t - \omega\tau\sin\omega t$:
+
+<Formula label="Geval (c): reële versnelling" tex="a(t) = \frac{C}{1 + \omega^2\tau^2}\left(\cos\omega t - \omega\tau\sin\omega t\right)" cite="mit" at="Problem 1.2(c) (our own solution)" />
+
+</Step>
+
+<Step title="Snelheid en uitwijking">
+
+Integreer één keer, met constante nul, met $\int\cos\omega t\,dt = \sin\omega t/\omega$ en $\int\sin\omega t\,dt = -\cos\omega t/\omega$:
+
+<Formula label="Geval (c): reële snelheid" tex="v(t) = \frac{C}{1 + \omega^2\tau^2}\left(\frac{\sin\omega t}{\omega} + \tau\cos\omega t\right)" cite="mit" at="Problem 1.2(c) (our own solution)" />
+
+En nog een keer:
+
+<Formula label="Geval (c): reële uitwijking" tex="x(t) = \frac{C}{1 + \omega^2\tau^2}\left(\frac{\tau\sin\omega t}{\omega} - \frac{\cos\omega t}{\omega^2}\right)" cite="mit" at="Problem 1.2(c) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Twee keer differentiëren van $x$ geeft de versnelling terug. Een tweede weg naar de versnelling, in poolvorm (polar form): $1/(1 + i\omega\tau) = e^{-i\arctan(\omega\tau)}/\sqrt{1 + \omega^2\tau^2}$, dus $a = C\cos(\omega t + \arctan(\omega\tau))/\sqrt{1 + \omega^2\tau^2}$, en dat werk je uit tot dezelfde uitdrukking. Voor $\tau = 0$ is de factor 1, en $a = C\cos\omega t$, $v = (C/\omega)\sin\omega t$, $x = -(C/\omega^2)\cos\omega t$, zoals je verwacht voor een gewone cosinus.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Gegeven: $x(t) = \alpha\cos\omega t - \beta\sin\omega t$, een reële **uitwijking**. Schrijf de complexe voorstelling van de uitwijking, de snelheid en de versnelling in de vorm $Q\,e^{-i(\omega t + \phi)}$. De vakken vragen naar de **snelheid**: haar amplitude $Q_v$ en haar fase $\phi_v$, met $0 \le \phi_v < 2\pi$.
+
+<Hint>
+
+Vergelijk $\alpha\cos\omega t - \beta\sin\omega t$ met $Q\cos(\omega t + \phi) = Q\cos\phi\cos\omega t - Q\sin\phi\sin\omega t$. Zowel $\alpha$ als $\beta$ is positief, dus $\phi$ ligt in het eerste kwart van een omwenteling.
+
+</Hint>
+
+<Hint>
+
+Differentieer voor de snelheid $Q\cos(\omega t + \phi)$. Een min sinus kun je schrijven als een cosinus met een verschoven fase: $-\sin\theta = \cos(\theta + \pi/2)$.
+
+</Hint>
+
+<Answer id="p2-d-q" label="$Q_v =$" expr="w*sqrt(alpha^2 + beta^2)"
+  vars={{ alpha: [0.5, 2], beta: [0.5, 2], w: [1, 4] }}
+  names={{ alpha: "\\alpha", beta: "\\beta", w: "\\omega" }}
+  mistakes={[
+    { expr: "sqrt(alpha^2 + beta^2)", hint: "Dat is de amplitude van de uitwijking. Differentiëren levert een factor ω op." },
+    { expr: "w*(alpha + beta)", hint: "Bij een cosinus en een sinus met hetzelfde argument tel je de amplitudes niet op: ze combineren tot een amplitude gelijk aan de wortel uit α² + β²." }
+  ]} />
+
+<Answer id="p2-d-phi" label="$\phi_v =$" expr="pi/2 + atan(beta/alpha)"
+  vars={{ alpha: [0.5, 2], beta: [0.5, 2] }}
+  names={{ alpha: "\\alpha", beta: "\\beta" }}
+  mistakes={[
+    { expr: "atan(beta/alpha)", hint: "Dat is de fase van de uitwijking. Differentiëren verschuift de fase over een kwartslag." },
+    { expr: "atan(beta/alpha) - pi/2", hint: "De verschuiving van cos naar -sin is +π/2, want -sin θ = cos(θ + π/2)." },
+    { expr: "pi/2 + atan(alpha/beta)", hint: "Controleer welke van α, β bij de cosinus hoort en welke bij de sinus: tanφ = Qsinφ/Qcosφ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een cosinus en een sinus met hetzelfde argument combineren tot één cosinus met een fase. Elke afgeleide naar de tijd vermenigvuldigt de amplitude dan met $\omega$ en verschuift de fase over een kwartslag.
+
+<Step title="De uitwijking">
+
+Het reële deel van $Q\,e^{-i(\omega t + \phi)}$ is $Q\cos(\omega t + \phi) = Q\cos\phi\cos\omega t - Q\sin\phi\sin\omega t$. Vergelijken met $\alpha\cos\omega t - \beta\sin\omega t$ geeft:
+
+<Formula label="Geval (d): amplitude en fase van de uitwijking" tex="Q\cos\phi = \alpha,\quad Q\sin\phi = \beta \quad\Longrightarrow\quad Q = \sqrt{\alpha^2 + \beta^2},\quad \phi = \arctan\frac{\beta}{\alpha}" cite="mit" at="Problem 1.2(d) (our own solution)" />
+
+Zowel $\cos\phi$ als $\sin\phi$ is positief, dus $\phi$ ligt in het eerste kwadrant (first quadrant) en de arctangens geeft de juiste hoek.
+
+</Step>
+
+<Step title="Snelheid en versnelling">
+
+$\dot x = -\omega Q\sin(\omega t + \phi) = \omega Q\cos(\omega t + \phi + \pi/2)$, en $\ddot x = -\omega^2 x = \omega^2 Q\cos(\omega t + \phi + \pi)$:
+
+<Formula label="Geval (d): complexe voorstelling van de drie grootheden" tex="Q_x = Q,\ \phi_x = \phi;\qquad Q_v = \omega Q,\ \phi_v = \phi + \frac{\pi}{2};\qquad Q_a = \omega^2 Q,\ \phi_a = \phi + \pi" cite="mit" at="Problem 1.2(d) (our own solution)" />
+
+met $Q = \sqrt{\alpha^2 + \beta^2}$ en $\phi = \arctan(\beta/\alpha)$. Alle drie de fasen liggen tussen $0$ en $2\pi$, omdat $\phi < \pi/2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $t = 0$ is de snelheid $-\beta\omega$, en $\text{Re}\,[Q_v e^{-i\phi_v}] = \omega Q\cos(\phi + \pi/2) = -\omega Q\sin\phi = -\omega\beta$. ✓. Met de getallen $\alpha = 3$, $\beta = 4$ en $\omega = 2$ (in geschikte eenheden) is de amplitude van de uitwijking 5, die van de snelheid 10 en die van de versnelling 20.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={3}>
+
+Gegeven: $\dot x(t) = -\gamma\sin(\omega t + \pi/3)$, een reële **snelheid**. De vakken vragen naar de complexe voorstelling van de **uitwijking**: haar amplitude $Q_x$ en haar fase $\phi_x$, met $0 \le \phi_x < 2\pi$ (in radialen, als decimaal getal). Kies de integratieconstante gelijk aan nul.
+
+<Hint>
+
+Integreer de snelheid één keer. De integraal van $\sin(\omega t + \pi/3)$ naar $t$ heeft een factor $1/\omega$.
+
+</Hint>
+
+<Hint>
+
+De uitkomst is een gewone cosinus met een fase. Vergelijk haar met $Q\cos(\omega t + \phi)$.
+
+</Hint>
+
+<Answer id="p2-e-q" label="$Q_x =$" expr="gamma/w"
+  vars={{ gamma: [0.5, 2], w: [1, 4] }}
+  names={{ gamma: "\\gamma", w: "\\omega" }}
+  mistakes={[
+    { expr: "gamma*w", hint: "Integreren deelt door ω; het vermenigvuldigt niet. Controleer de eenheden: een uitwijking is een snelheid gedeeld door een grootheid met de eenheid 1/s." },
+    { expr: "gamma", hint: "De amplitude van de snelheid is γ, maar de amplitude van de uitwijking is een factor ω kleiner of groter." }
+  ]} />
+
+<Answer id="p2-e-phi" label="$\phi_x =$" value="1.0472" unit="rad" tolerance="0.5%" calc="p2-e-phase" />
+
+<Solution>
+
+**Het idee.** Integreer de reële snelheid één keer en lees de amplitude en de fase van de uitkomst af. De andere twee grootheden volgen met dezelfde regels als in onderdeel (d).
+
+<Step title="De uitwijking">
+
+Met integratieconstante nul:
+
+<Formula label="Geval (e): reële uitwijking" tex="x(t) = \int(-\gamma\sin(\omega t + \tfrac{\pi}{3}))\,dt = \frac{\gamma}{\omega}\cos\!\left(\omega t + \frac{\pi}{3}\right)" cite="mit" at="Problem 1.2(e) (our own solution)" />
+
+Dus $Q_x = \gamma/\omega$ en $\phi_x = \pi/3 = 1.0472$ rad.
+
+</Step>
+
+<Step title="Snelheid en versnelling">
+
+De snelheid is $-\gamma\sin(\omega t + \pi/3) = \gamma\cos(\omega t + \pi/3 + \pi/2)$, dus $Q_v = \gamma$ en $\phi_v = 5\pi/6 = 2.618$ rad. De versnelling is de afgeleide van de snelheid, $\ddot x = -\gamma\omega\cos(\omega t + \pi/3) = \gamma\omega\cos(\omega t + \pi/3 + \pi)$, dus $Q_a = \gamma\omega$ en $\phi_a = 4\pi/3 = 4.189$ rad.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Differentiëren van $x$ geeft $-\gamma\sin(\omega t + \pi/3)$ terug, de gegeven snelheid. Elke stap hoger in afgeleide vermenigvuldigt de amplitude met $\omega$ en telt $\pi/2$ op bij de fase: $\pi/3$, $5\pi/6$, $4\pi/3$, alle binnen het bereik van 0 tot $2\pi$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={4}>
+
+Gegeven: $\ddot x(t) = \delta\cos(\omega t + \pi/6)$, een reële **versnelling**. De vakken vragen naar de complexe voorstelling van de **uitwijking**: haar amplitude $Q_x$ en haar fase $\phi_x$, met $0 \le \phi_x < 2\pi$. Kies beide integratieconstanten gelijk aan nul.
+
+<Hint>
+
+Integreer twee keer. Na de eerste integraal heb je een sinus; de tweede levert een cosinus met een minteken op.
+
+</Hint>
+
+<Hint>
+
+Een minteken voor een cosinus is hetzelfde als een verschuiving van de fase over $\pi$: $-\cos\theta = \cos(\theta + \pi)$. Houd de fase binnen $0 \le \phi < 2\pi$.
+
+</Hint>
+
+<Answer id="p2-f-q" label="$Q_x =$" expr="delta/w^2"
+  vars={{ delta: [0.5, 2], w: [1, 4] }}
+  names={{ delta: "\\delta", w: "\\omega" }}
+  mistakes={[
+    { expr: "delta/w", hint: "Twee integraties, die elk door ω delen." },
+    { expr: "delta*w^2", hint: "Integreren deelt door ω; het vermenigvuldigt niet." }
+  ]} />
+
+<Answer id="p2-f-phi" label="$\phi_x =$" value="3.6652" unit="rad" tolerance="0.5%" calc="p2-f-phase" />
+
+<Solution>
+
+**Het idee.** Elke integratie deelt de amplitude door $\omega$ en haalt een kwartslag van de fase af. Twee integraties halen er een halve slag af, en dat is het minteken.
+
+<Step title="De snelheid en de uitwijking">
+
+<Formula label="Geval (f): reële snelheid en uitwijking" tex="v(t) = \frac{\delta}{\omega}\sin\!\left(\omega t + \frac{\pi}{6}\right), \qquad x(t) = -\frac{\delta}{\omega^2}\cos\!\left(\omega t + \frac{\pi}{6}\right)" cite="mit" at="Problem 1.2(f) (our own solution)" />
+
+</Step>
+
+<Step title="Complexe vorm van de uitwijking">
+
+Schrijf het minteken als een fase $\pi$: $x = (\delta/\omega^2)\cos(\omega t + \pi/6 + \pi)$. Dan is $Q_x = \delta/\omega^2$ en $\phi_x = 7\pi/6 = 3.6652$ rad. Voor de andere twee: de versnelling heeft $Q_a = \delta$, $\phi_a = \pi/6 = 0.5236$ rad. De snelheid $\tfrac{\delta}{\omega}\sin(\omega t + \pi/6) = \tfrac{\delta}{\omega}\cos(\omega t + \pi/6 - \pi/2)$ heeft de fase $-\pi/3$, die in het bereik van 0 tot $2\pi$ gelijk is aan $5\pi/3 = 5.2360$ rad, en $Q_v = \delta/\omega$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Twee keer differentiëren van $x$ geeft $\delta\cos(\omega t + \pi/6)$ terug. Elke integratie trekt een kwartslag af van de fase: $\pi/6$, dan $-\pi/3$, dan $-5\pi/6$. Een volle slag $2\pi$ optellen bij de laatste twee geeft $5\pi/3$ en $7\pi/6$, de fasen die hierboven zijn gevonden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een blok tussen twee veren" points={20} mit="Problem 1.3">
+
+Een blok met massa $M$ glijdt zonder wrijving tussen twee veren, die aan weerszijden aan een wand vastzitten. De linkerveer heeft veerconstante $K$ en de rechterveer $2K$. Beide hebben hun ontspannen lengte als het blok in het midden in rust is, en het blok beweegt alleen langs de as van de veren. Meet de positie $x$ van het blok vanaf deze evenwichtsstand, positief naar rechts. Bij $t = 0$ gaat het blok door de evenwichtsstand met de snelheid $v$, naar rechts ($v > 0$).
+
+<Part label="a" points={4}>
+
+Bepaal de hoekfrequentie $\omega$ van de trillingen.
+
+<Hint>
+
+Verplaats het blok een kleine afstand $x$ naar rechts. Wat doet elke veer ermee, en in welke richting wijst elke kracht?
+
+</Hint>
+
+<Hint>
+
+De twee krachten wijzen dezelfde kant op, dus ze tellen op. De uitkomst heeft de vorm $-k\,x$ met één veerconstante $k$ voor het paar: lees die af, en gebruik dan dezelfde regel als voor één veer, met $M$ als massa.
+
+</Hint>
+
+<Answer id="p3-a" label="$\omega =$" expr="sqrt(3*K/M)"
+  vars={{ K: [1, 10], M: [0.5, 3] }}
+  names={{ K: "K", M: "M" }}
+  mistakes={[
+    { expr: "sqrt(K/M)", hint: "Er is maar één veer meegeteld. Beide veren duwen of trekken aan het blok, en hun krachten tellen op." },
+    { expr: "sqrt(2*K/(3*M))", hint: "Dat is de effectieve constante van twee veren in serie (in series), achter elkaar. Hier zit het blok tussen twee veren: als het beweegt, wordt de ene ingedrukt en de andere uitgerekt, en beide duwen dezelfde kant op." },
+    { expr: "3*K/M", hint: "Controleer de eenheden: dit is het kwadraat van de hoekfrequentie." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Als het blok naar rechts beweegt, wordt de linkerveer uitgerekt en de rechterveer ingedrukt. Beide krachten wijzen naar links. De krachten tellen op, en de veerconstanten dus ook.
+
+<Step title="De totale kracht">
+
+De linkerveer is uitgerekt over $x$ en trekt het blok terug met $Kx$. De rechterveer is ingedrukt over $x$ en duwt het terug met $2Kx$:
+
+<Formula label="Blok tussen twee veren: totale kracht" tex="F = -K x - 2K x = -3K\,x" cite="mit" at="Problem 1.3(a) (our own solution)" />
+
+Dit is de wet van Hooke met de effectieve veerconstante (effective spring constant) $3K$.
+
+</Step>
+
+<Step title="De hoekfrequentie">
+
+De tweede wet van Newton geeft $M\ddot x = -3Kx$, de vergelijking van de les met $\omega^2 = 3K/M$:
+
+<Formula label="Blok tussen twee veren: hoekfrequentie" tex="\omega = \sqrt{\frac{3K}{M}}" cite="reading1" at="p. 2, eq. 3 (with k replaced by 3K)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\sqrt{K/M}$ is de frequentie voor één veer alleen, dus het antwoord is een factor $\sqrt 3$ groter, zoals het moet als er een tweede veer bij komt. Met onze eigen getallen, $K = 100$ N/m en $M = 0.50$ kg, is $\omega = \sqrt{300/0.50} = 24.5$ rad/s.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Het blok heeft de snelheid $v$ als het in de evenwichtsstand is. Bepaal de amplitude $A$ van de trilling.
+
+<Hint>
+
+In de evenwichtsstand beweegt het blok het snelst. In het uiterste punt van zijn beweging is het in rust. Welke grootheid kun je tussen deze twee plaatsen vergelijken?
+
+</Hint>
+
+<Hint>
+
+Energie: in de evenwichtsstand is die volledig kinetisch, in het uiterste punt volledig potentieel, $\tfrac12(3K)A^2$. Of gebruik de oplossing $x = A\sin\omega t$ en haar snelheid.
+
+</Hint>
+
+<Answer id="p3-b" label="$A =$" expr="v*sqrt(M/(3*K))"
+  vars={{ v: [0.5, 2], K: [1, 10], M: [0.5, 3] }}
+  names={{ K: "K", M: "M" }}
+  mistakes={[
+    { expr: "v*sqrt(3*K/M)", hint: "Controleer de eenheden: dit vermenigvuldigt de snelheid met een grootheid met de eenheid 1/s. De grootste snelheid van een trilling is de amplitude maal ω, dus de amplitude is de snelheid gedeeld door ω." },
+    { expr: "v*sqrt(M/K)", hint: "De effectieve veerconstante van de twee veren is 3K, niet K." },
+    { expr: "v^2*M/(3*K)", hint: "Controleer de eenheden: dat is het kwadraat van een lengte. Neem de wortel." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De snelheid in de evenwichtsstand is de grootste die het blok bereikt, $A\omega$. Anders gezegd: de kinetische energie (kinetic energy) daar wordt in het uiterste punt van de beweging volledig veerenergie (spring energy).
+
+<Step title="Met de oplossing">
+
+Voor $x = A\sin\omega t$ is de snelheid $A\omega\cos\omega t$, met haar grootste waarde $A\omega$ in de evenwichtsstand. Stel $A\omega = v$:
+
+<Formula label="Amplitude uit de snelheid in de evenwichtsstand" tex="A = \frac{v}{\omega} = v\sqrt{\frac{M}{3K}}" cite="mit" at="Problem 1.3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Met energie">
+
+In het uiterste punt van de beweging hebben beide veren samen $\tfrac12(K + 2K)A^2$ opgeslagen, en dat is gelijk aan de kinetische energie $\tfrac12 M v^2$ in de evenwichtsstand:
+
+<Formula label="Energiebalans" tex="\tfrac12 M v^2 = \tfrac12\,(3K)\,A^2" cite="mit" at="Problem 1.3(b) (our own solution)" />
+
+Dit geeft dezelfde $A$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: een snelheid maal $\sqrt{\text{kg}/(\text{N/m})}$ is $\text{m/s} \times \text{s}$, en dat is meter. De amplitude groeit met de snelheid en wordt kleiner bij stuggere veren. Met $K = 100$ N/m, $M = 0.50$ kg en $v = 0.60$ m/s is $A = 0.60/24.5 = 0.0245$ m.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Schrijf de positie van het blok als een reële functie $x(t)$, met de beginvoorwaarde (initial condition) $x(0) = 0$, $\dot x(0) = v$. Typ haar als functie van `t`, uitgedrukt in $v$, $K$ en $M$.
+
+<Hint>
+
+De algemene oplossing is $a\cos\omega t + b\sin\omega t$. Wat zegt $x(0) = 0$ over $a$? Gebruik daarna $\dot x(0) = v$ voor $b$.
+
+</Hint>
+
+<Hint>
+
+$b\omega = v$. Vul de $\omega$ van onderdeel (a) in.
+
+</Hint>
+
+<Answer id="p3-c" label="$x(t) =$" expr="v*sqrt(M/(3*K))*sin(sqrt(3*K/M)*t)"
+  vars={{ v: [0.5, 2], K: [1, 10], M: [0.5, 3], t: [0.1, 2] }}
+  names={{ K: "K", M: "M" }}
+  mistakes={[
+    { expr: "v*sqrt(M/(3*K))*cos(sqrt(3*K/M)*t)", hint: "Een cosinus begint bij zijn grootste uitwijking. Hier begint het blok in de evenwichtsstand, x(0) = 0." },
+    { expr: "v*cos(sqrt(3*K/M)*t)", hint: "Die begint bij x(0) = v (een snelheid is geen positie), zonder snelheid. Gebruik x(0) = 0 en ẋ(0) = v om de twee constanten vast te leggen." },
+    { expr: "v*sin(sqrt(3*K/M)*t)", hint: "Controleer de eenheden: voor de sinus hoort de amplitude v/ω te staan, niet v." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Twee constanten, twee beginvoorwaarden.
+
+<Step title="De constanten">
+
+Uit $x(t) = a\cos\omega t + b\sin\omega t$ (aantekeningen, pagina 2, vergelijking 4): $x(0) = a = 0$, en $\dot x(0) = b\omega = v$, dus $b = v/\omega$. Vergelijk met de oplossing van de les voor het blok dat vanuit rust wordt losgelaten (aantekeningen, vergelijkingen 5 en 6), waar $\dot x(0) = 0$ juist $b = 0$ vastlegde.
+
+<Formula label="Blok tussen twee veren: de beweging" tex="x(t) = \frac{v}{\omega}\sin\omega t = v\sqrt{\frac{M}{3K}}\,\sin\!\left(\sqrt{\frac{3K}{M}}\;t\right)" cite="reading1" at="p. 2, eqs. 4 to 6 (with these initial conditions)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $t = 0$ geeft ze $x = 0$, en de afgeleide bij $t = 0$ is $\dfrac{v}{\omega}\,\omega = v$. De amplitude $v/\omega$ is die van onderdeel (b).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={6}>
+
+MIT vraagt naar de positie als een complexe functie $z(t)$ in "irreducibele vorm" (irreducible form), met dezelfde beginvoorwaarde. Wij gebruiken de vorm van de les, $z(t) = A\,e^{i(\omega t + \phi)}$, zodat de positie $x = \text{Re}\,z$ is, met $A$ de amplitude van onderdeel (b). Bepaal de fase $\phi$, in het bereik $-\pi < \phi \le \pi$ (radialen, als decimaal getal, met het teken).
+
+<Hint>
+
+Schrijf je reële $x(t)$ uit onderdeel (c) als een cosinus: $\text{Re}\,[A e^{i(\omega t + \phi)}] = A\cos(\omega t + \phi)$.
+
+</Hint>
+
+<Hint>
+
+Een sinus is een cosinus die over een kwartslag is verschoven: $\sin\theta = \cos(\theta - \pi/2)$.
+
+</Hint>
+
+<Answer id="p3-d" label="$\phi =$" value="-1.5708" unit="rad" tolerance="0.5%" calc="p3-d-phase" />
+
+<Solution>
+
+**Het idee.** $z$ is het complexe getal waarvan het reële deel $x(t)$ is en dat met de constante hoeksnelheid $\omega$ ronddraait (de les, "De complexe vorm"). Zijn lengte is de amplitude en zijn hoek bij $t = 0$ is de fase.
+
+<Step title="De fase">
+
+Omdat $x(t) = A\sin\omega t = A\cos(\omega t - \pi/2)$, klopt het reële deel van $A\,e^{i(\omega t + \phi)}$ voor $\phi = -\pi/2$:
+
+<Formula label="Blok tussen twee veren: complexe positie" tex="z(t) = A\,e^{i(\omega t - \pi/2)} = -i\,A\,e^{i\omega t}" cite="reading1" at="p. 5, eq. 11 (with these initial conditions)" />
+
+De "irreducibele" vorm is de laatste: één complexe constante, $-iA$, maal $e^{i\omega t}$. De fase is $\phi = -\pi/2 = -1.5708$ rad.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $t = 0$ is $z(0) = -iA$: op de negatieve imaginaire as (imaginary axis), met een reëel deel (de positie) gelijk aan nul, zoals het hoort. Als $t$ groeit, draait $z$ tegen de klok in (counterclockwise), dus zijn reële deel neemt eerst toe: het blok beweegt in de $+x$-richting, zoals de positieve $v$ zegt. Met een fase $\phi = +\pi/2$ zou het reële deel eerst afnemen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Kleine trillingen rond twee minima" points={20} mit="Problem 1.4">
+
+Een deeltje met massa $m$ beweegt langs de $x$-as met de potentiële energie
+
+<Formula label="Potentiaal van het deeltje" tex="V(x) = \frac{E_0}{a^4}\left(x^4 + 4a\,x^3 - 8a^2x^2\right)" cite="mit" at="Problem 1.4, p. 2" />
+
+waarin $E_0$ en $a$ positieve constanten zijn (MIT zegt niet dat ze positief zijn; die aanname is van ons).
+
+<Part label="a" points={5}>
+
+In welke posities is het deeltje in stabiel evenwicht (stable equilibrium)?
+
+<Hint>
+
+In een evenwicht is de kracht nul, $dV/dx = 0$. De afgeleide is een derdegraadsveelterm (cubic polynomial) met een gemeenschappelijke factor $x$.
+
+</Hint>
+
+<Hint>
+
+Het evenwicht is stabiel als het een minimum van $V$ is: de tweede afgeleide is daar positief.
+
+</Hint>
+
+<Answer id="p4-a" label="De stabiele evenwichtsstanden zijn"
+  choices={["x = 0 en x = a", "x = a en x = -4a", "x = 0 en x = -4a", "x = 0, x = a en x = -4a"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Zoek waar de kracht $-V'(x)$ nul is, en houd daarvan de punten over waar de potentiaal naar boven buigt.
+
+<Step title="Evenwichtsstanden">
+
+Differentieer en ontbind in factoren:
+
+<Formula label="Krachtvrije punten" tex="V'(x) = \frac{E_0}{a^4}\left(4x^3 + 12a\,x^2 - 16a^2x\right) = \frac{4E_0}{a^4}\,x\,(x - a)(x + 4a)" cite="mit" at="Problem 1.4(a) (our own solution)" />
+
+De kracht is nul bij $x = 0$, $x = a$ en $x = -4a$.
+
+</Step>
+
+<Step title="Welke stabiel zijn">
+
+De tweede afgeleide van de potentiaal:
+
+<Formula label="Kromming van de potentiaal" tex="V''(x) = \frac{E_0}{a^4}\left(12x^2 + 24a\,x - 16a^2\right)" cite="mit" at="Problem 1.4(a) (our own solution)" />
+
+Bij $x = 0$ is ze $-16E_0/a^2 < 0$: een maximum, instabiel (unstable). Bij $x = a$ is ze $20E_0/a^2 > 0$, en bij $x = -4a$ is ze $80E_0/a^2 > 0$: beide zijn minima, dus stabiel.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$V$ heeft een positieve term $x^4$, dus hij stijgt ver weg aan beide kanten. Een kromme als deze, met drie punten met helling nul, moet twee minima hebben met een maximum ertussen: het maximum bij $x = 0$ ligt tussen $-4a$ en $a$. ✓
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Bepaal de hoekfrequentie van kleine trillingen rond elke stabiele evenwichtsstand, uitgedrukt in $E_0$, $m$ en $a$. (4 punten per frequentie.)
+
+<Hint>
+
+Dicht bij een minimum $x_0$ is de kracht $-V''(x_0)\,(x - x_0)$ (het argument met de Taylorontwikkeling van de les, aantekeningen, pagina's 3–4). Dat is de wet van Hooke met de veerconstante $k = V''(x_0)$.
+
+</Hint>
+
+<Hint>
+
+Dan is $\omega = \sqrt{k/m}$. Gebruik de waarden van $V''$ in de twee minima uit onderdeel (a). De veerconstante is de tweede afgeleide zelf, niet de helft ervan: de $\tfrac12$ van de reeks van Taylor (Taylor series) hoort bij de energie, niet bij de kracht.
+
+</Hint>
+
+<Answer id="p4-b-a" label="Frequentie rond $x = a$: $\omega_a =$" expr="sqrt(20*E0/(m*a^2))"
+  vars={{ E0: [1, 5], m: [0.5, 3], a: [0.5, 2] }}
+  names={{ E0: "E_0" }}
+  mistakes={[
+    { expr: "sqrt(80*E0/(m*a^2))", hint: "Dat is de frequentie rond het andere minimum, x = -4a. Controleer welke kromming bij x = a hoort." },
+    { expr: "sqrt(10*E0/(m*a^2))", hint: "De veerconstante is de tweede afgeleide V'' zelf. De factor ½ van de reeks van Taylor hoort bij de energie, niet bij de kracht." },
+    { expr: "sqrt(20*E0/(m*a^4))", hint: "Controleer de eenheden: V'' heeft de eenheid van energie gedeeld door lengte in het kwadraat. Na het delen blijven er twee machten van a over, niet vier." }
+  ]} />
+
+<Answer id="p4-b-b" label="Frequentie rond $x = -4a$: $\omega_b =$" expr="sqrt(80*E0/(m*a^2))"
+  vars={{ E0: [1, 5], m: [0.5, 3], a: [0.5, 2] }}
+  names={{ E0: "E_0" }}
+  mistakes={[
+    { expr: "sqrt(20*E0/(m*a^2))", hint: "Dat is de frequentie rond het andere minimum, x = a. Controleer welke kromming bij x = -4a hoort." },
+    { expr: "sqrt(40*E0/(m*a^2))", hint: "De veerconstante is de tweede afgeleide V'' zelf. De factor ½ van de reeks van Taylor hoort bij de energie, niet bij de kracht." },
+    { expr: "sqrt(16*E0/(m*a^2))", hint: "Dat gebruikt de grootte van de kromming bij x = 0, het maximum tussen de twee putten. De trilling gaat rond het minimum bij x = −4a: neem V″ daar." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Rond een minimum $x_0$ gedraagt het deeltje zich als een massa aan een veer met de veerconstante $V''(x_0)$.
+
+<Step title="De wet van Hooke dicht bij een minimum">
+
+Ontwikkel $V$ rond het minimum $x_0$ (de redenering van de les, met $x$ vervangen door $x - x_0$):
+
+<Formula label="Kracht dicht bij een minimum" tex="F(x) \approx -V''(x_0)\,(x - x_0)" cite="reading1" at="p. 4 (below eq. 10)" />
+
+Dus $m\ddot x = -V''(x_0)(x - x_0)$, en $\omega = \sqrt{V''(x_0)/m}$.
+
+</Step>
+
+<Step title="De twee frequenties">
+
+Met $V''(a) = 20E_0/a^2$ en $V''(-4a) = 80E_0/a^2$ uit onderdeel (a):
+
+<Formula label="Frequenties rond de twee minima" tex="\omega_a = \sqrt{\frac{20E_0}{m a^2}}, \qquad \omega_b = \sqrt{\frac{80E_0}{m a^2}} = 2\,\omega_a" cite="mit" at="Problem 1.4(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $E_0/(m a^2)$ is joule per kilogram per vierkante meter, en dat is $1/\text{s}^2$, dus de wortel is een frequentie. Het minimum bij $-4a$ is steiler (grotere $V''$), dus daar trilt het deeltje twee keer zo snel. Met $E_0 = 2.0$ J, $m = 0.50$ kg en $a = 0.10$ m is $\omega_a = \sqrt{20 \times 2.0/(0.50 \times 0.010)} = 89.4$ rad/s.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={7}>
+
+MIT vraagt: wat wordt er bedoeld met kleine trillingen? Om dat kwantitatief te maken, gebruik je de voorwaarde van de les waaronder de wet van Hooke geldt, $|\xi\,V_3(x_0)| \ll V''(x_0)$, waarin $\xi = x - x_0$ de uitwijking uit het minimum $x_0$ is en $V_3 = d^3V/dx^3$ de derde afgeleide. Geef voor elk minimum de uitwijking $\xi_c$ waarbij $|\xi\,V_3|$ gelijk is aan $V''$. De trillingen zijn klein als de amplitude ruim onder $\xi_c$ ligt. Typ $\xi_c$ in eenheden van $a$, als getal. (Deze definitie van de grens is van ons: MIT laat de keuze open.)
+
+<Hint>
+
+De derde afgeleide van $V$ is $V_3 = (E_0/a^4)(24x + 24a)$. Bereken haar in elk minimum.
+
+</Hint>
+
+<Hint>
+
+Stel $|\xi\,V_3| = V''$ en los op naar $\xi$: $\xi_c = V''(x_0)/|V_3(x_0)|$. Gebruik $V''$ uit onderdeel (a).
+
+</Hint>
+
+<Answer id="p4-c-a" label="Bij $x = a$: $\xi_c/a =$" value="0.4167" tolerance="1%" calc="p4-c-xi-a" />
+
+<Answer id="p4-c-b" label="Bij $x = -4a$: $\xi_c/a =$" value="1.111" tolerance="1%" calc="p4-c-xi-b" />
+
+<Solution>
+
+**Het idee.** De kracht dicht bij een minimum is $-V''\xi - \tfrac12 V_3\xi^2 - \cdots$. De tweede term is klein vergeleken met de eerste als $|\xi V_3| \ll V''$ (aantekeningen, pagina 4; transcript, pagina 8). De uitwijking waarbij de twee van dezelfde orde zijn, is de grens.
+
+<Step title="De derde afgeleide">
+
+<Formula label="Derde afgeleide van de potentiaal" tex="V_3(x) = \frac{E_0}{a^4}\left(24x + 24a\right)" cite="mit" at="Problem 1.4(c) (our own solution)" />
+
+Bij $x = a$ is ze $48E_0/a^3$, en bij $x = -4a$ is ze $-72E_0/a^3$.
+
+</Step>
+
+<Step title="De grenzen">
+
+<Formula label="Waar de derdegraadsterm in $V$ ertoe zou doen" tex="\xi_c = \frac{V''(x_0)}{|V_3(x_0)|}: \qquad \xi_c = \frac{20E_0/a^2}{48E_0/a^3} = \frac{5a}{12}\quad (x = a), \qquad \xi_c = \frac{80E_0/a^2}{72E_0/a^3} = \frac{10a}{9}\quad (x = -4a)" cite="reading1" at="p. 4 (the condition); the numbers are our own solution" />
+
+De trilling rond $x = a$ is alleen harmonisch voor amplitudes ruim onder $0.4167a$; rond $x = -4a$ ruim onder $1.111a$. "Ruim onder" betekent bijvoorbeeld een tiende van $\xi_c$: daar is de kwadratische term (quadratic term) van de kracht, $\tfrac12 V_3\xi^2$, 5% van de lineaire.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De grenzen zijn in eenheden van $a$ omdat $E_0$ wegvalt: een grotere $E_0$ maakt zowel $V''$ als $V_3$ in dezelfde verhouding groter. Het dal bij $x = -4a$ is breder en symmetrischer ($|V_3|/V''$ is daar kleiner), dus zijn harmonische gebied is groter. De vierdegraadsterm (quartic term) in $V$ geeft een krachtterm $-\tfrac16 V_4\xi^3$ met de constante $V_4 = 24E_0/a^4$; die doet ertoe als $\xi^2 \sim 6V''/V_4$, dat wil zeggen $\xi \sim \sqrt5\,a$ bij $x = a$, een grotere afstand dan $\xi_c$, dus de derdegraadsterm is degene die de grens bepaalt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="De slinger (pendulum)" points={20} mit="Problem 1.5">
+
+Een puntmassa (point mass) $m$ hangt aan een massaloos touw (string) met lengte $L$, dat aan zijn bovenste uiteinde vastzit. Ze beweegt in een verticaal vlak, in het gravitatieveld $g$. Beschrijf haar positie met de hoek $\theta$ ten opzichte van de verticaal, positief aan de kant die je zelf kiest. In de latere onderdelen wordt ze beschreven met de horizontale coördinaat $x$, gemeten vanaf het laagste punt, zodat $x = L\sin\theta$ ($y$ is verticaal).
+
+<Part label="a" points={3}>
+
+Bepaal de exacte bewegingsvergelijking met het krachtmoment (torque) om het ophangpunt (support), dat gelijk is aan het traagheidsmoment (moment of inertia) maal de hoekversnelling (angular acceleration) (de route van MIT). Typ de hoekversnelling $\ddot\theta$ als functie van $\theta$.
+
+<Hint>
+
+Het traagheidsmoment van een puntmassa op de afstand $L$ van het ophangpunt is $mL^2$. Welke kracht heeft een krachtmoment om het ophangpunt, en wat is haar arm (lever arm)?
+
+</Hint>
+
+<Hint>
+
+De zwaartekracht grijpt aan in de massa, met de arm $L\sin\theta$ ten opzichte van het ophangpunt. Het krachtmoment brengt de hoek terug naar nul. De spankracht (tension) heeft geen krachtmoment om het ophangpunt.
+
+</Hint>
+
+<Answer id="p5-a" label="$\ddot\theta =$" expr="-g/L*sin(theta)"
+  vars={{ g: [9, 10], L: [0.5, 2], theta: [0.3, 2.5] }}
+  names={{ theta: "\\theta" }}
+  mistakes={[
+    { expr: "-g/L*theta", hint: "Dat is de vorm voor kleine hoeken, en die hoort bij onderdeel (b). Het exacte krachtmoment bevat sin θ." },
+    { expr: "g/L*sin(theta)", hint: "Controleer het teken: het krachtmoment van de zwaartekracht draait de slinger terug naar θ = 0, tegen de uitwijking in." },
+    { expr: "-g*sin(theta)", hint: "Controleer de eenheden: een hoekversnelling is in 1/s². Deel het krachtmoment mgL sin θ door het traagheidsmoment mL²." },
+    { expr: "-g/L*cos(theta)", hint: "De arm van de zwaartekracht ten opzichte van het ophangpunt is L sin θ als θ vanaf de verticaal gemeten wordt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Krachtmoment om het vaste punt: de zwaartekracht heeft er een, de spankracht niet (die gaat door het punt).
+
+<Step title="Krachtmoment en traagheidsmoment">
+
+De zwaartekracht $mg$ heeft een arm $L\sin\theta$, en ze draait de slinger terug naar de verticaal. Het traagheidsmoment van de puntmassa is $mL^2$:
+
+<Formula label="Slinger: exacte bewegingsvergelijking" tex="m L^2\,\ddot\theta = -\,m g\,L\sin\theta \quad\Longrightarrow\quad \ddot\theta = -\frac{g}{L}\sin\theta" cite="mit" at="Problem 1.5(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De massa valt weg, dus elke slinger met dezelfde lengte beweegt op dezelfde manier. Voor kleine hoeken geeft $\sin\theta \approx \theta$ de vergelijking $\ddot\theta = -(g/L)\theta$, het volgende onderdeel. Bij $\theta = \pi$ (ondersteboven in evenwicht) is het krachtmoment nul, zoals het moet in een evenwicht.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Bepaal voor kleine $\theta$ de benaderende vergelijking $\ddot\theta = -\omega^2\theta$. Typ de hoekfrequentie $\omega$.
+
+<Hint>
+
+Voor kleine $\theta$ (in radialen) is $\sin\theta \approx \theta$. Vergelijk met $\ddot x = -\omega^2 x$ van de les.
+
+</Hint>
+
+<Answer id="p5-b" label="$\omega =$" expr="sqrt(g/L)"
+  vars={{ g: [9, 10], L: [0.5, 2] }}
+  mistakes={[
+    { expr: "g/L", hint: "Dat is ω²: de vergelijking luidt θ̈ = −ω²θ." },
+    { expr: "sqrt(L/g)", hint: "Controleer de eenheden: de wortel uit L/g is een tijd, geen grootheid met de eenheid 1/s. Een langere slinger slingert langzamer, dus L hoort in de noemer." },
+    { expr: "sqrt(g*L)", hint: "Controleer de eenheden: de wortel uit het product gL is een snelheid, geen grootheid met de eenheid 1/s." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Vervang $\sin\theta$ door $\theta$. De vergelijking is dan die van de les.
+
+<Step title="De vergelijking">
+
+<Formula label="Slinger: bewegingsvergelijking voor kleine hoeken" tex="\ddot\theta \approx -\frac{g}{L}\,\theta = -\omega^2\theta, \qquad \omega = \sqrt{\frac{g}{L}}" cite="reading1" at="p. 2, eq. 3 (the same equation)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\sqrt{g/L}$ is in $\sqrt{(\text{m/s}^2)/\text{m}} = 1/\text{s}$. Langere slingers zijn langzamer, en de massa speelt geen rol. Met $L = 1.0$ m en $g = 9.8$ m/s² is $\omega = 3.13$ rad/s.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Rechtvaardig de benadering, en bepaal de trillingstijd (period) van de trillingen. Neem aan dat de benadering $\sin\theta \approx \theta$ goed is zolang $\sin\theta$ minder dan 1% van $\theta$ verschilt (onze keuze: MIT laat de tolerantie open). Geef de grootste hoek $\theta_{\max}$ waarvoor dit geldt, in graden, en de trillingstijd $T$.
+
+<Hint>
+
+De relatieve fout (relative error) van de benadering is $(\theta - \sin\theta)/\theta = 1 - \sin\theta/\theta$. Stel die gelijk aan 0,01, en los de vergelijking numeriek op of met de eerste Taylorcorrectie $\sin\theta \approx \theta - \theta^3/6$.
+
+</Hint>
+
+<Hint>
+
+De trillingstijd is de tijd van één volledige trilling, $T = 2\pi/\omega$ met $\omega$ uit onderdeel (b).
+
+</Hint>
+
+<Answer id="p5-c-angle" label="$\theta_{\max} =$" value="14.06" unit="graden" tolerance="1%" calc="p5-c-angle" />
+
+<Answer id="p5-c-period" label="$T =$" expr="2*pi*sqrt(L/g)"
+  vars={{ g: [9, 10], L: [0.5, 2] }}
+  mistakes={[
+    { expr: "sqrt(L/g)", hint: "Dat is 1/ω. De trillingstijd is 2π/ω." },
+    { expr: "2*pi*sqrt(g/L)", hint: "Dat is 2πω. De trillingstijd is 2π/ω: controleer de eenheden, een trillingstijd is een tijd." },
+    { expr: "pi*sqrt(L/g)", hint: "Dat is een halve trillingstijd (een slingerbeweging van de ene kant naar de andere). Eén volledige trilling duurt 2π/ω." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De fout die je maakt door $\sin\theta$ te vervangen door $\theta$, groeit als $\theta^2/6$. Los op bij welke hoek die de gekozen tolerantie bereikt.
+
+<Step title="Het bereik van hoeken">
+
+<Formula label="Relatieve fout van de kleinehoekbenadering (small-angle approximation)" tex="\frac{\theta - \sin\theta}{\theta} = 1 - \frac{\sin\theta}{\theta} \approx \frac{\theta^2}{6} = 0.01" cite="mit" at="Problem 1.5(c) (our own solution)" />
+
+De schatting in eerste orde is $\theta = \sqrt{0.06} = 0.245$ rad. Numeriek oplossen van $1 - \sin\theta/\theta = 0.01$ geeft $\theta_{\max} = 0.2453$ rad $= 14.06°$. Voor uitslagen tot ongeveer $14°$ naar beide kanten verschilt de bewegingsvergelijking dus minder dan 1% van $\ddot\theta = -(g/L)\theta$.
+
+</Step>
+
+<Step title="De trillingstijd">
+
+<Formula label="Trillingstijd van de slinger bij kleine uitslagen" tex="T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{L}{g}}" cite="reading1" at="p. 2, eq. 6 (the cosine has the period $2\pi/\omega$)" />
+
+Bij kleine uitslagen hangt de trillingstijd niet af van de amplitude: dat laat de demonstratie van de les zien, en dat geldt niet meer bij een grote amplitude (transcript, pagina's 9–10).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\sqrt{L/g}$ is in seconden. Een slinger met lengte 1,0 m heeft de trillingstijd $2\pi\sqrt{1.0/9.8} = 2.01$ s. Bij een grote amplitude hangt de frequentie wel van de amplitude af: daardoor raken de twee slingers in de demonstratie van het college uit fase.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d (i)" points={2}>
+
+Bepaal de exacte potentiële energie $V(\theta)$ van de slinger (alleen zwaartekracht). Kies het nulpunt van de potentiële energie in het laagste punt van de slingerbeweging.
+
+<Hint>
+
+Hoe hoog boven het laagste punt is de massa als het touw de hoek $\theta$ met de verticaal maakt? Het touw heeft lengte $L$.
+
+</Hint>
+
+<Hint>
+
+De hoogte van het ophangpunt boven de massa is $L\cos\theta$, dus de massa is $L - L\cos\theta$ hoger dan het laagste punt.
+
+</Hint>
+
+<Answer id="p5-d" label="$V(\theta) =$" expr="m*g*L*(1 - cos(theta))"
+  vars={{ m: [0.5, 3], g: [9, 10], L: [0.5, 2], theta: [0.3, 2.5] }}
+  names={{ theta: "\\theta" }}
+  mistakes={[
+    { expr: "m*g*L*theta^2/2", hint: "Dat is de vorm voor kleine hoeken, en die leidt onderdeel (d)(ii) af. De exacte energie bevat een cosinus." },
+    { expr: "-m*g*L*cos(theta)", hint: "Dat is ook een potentiële energie, maar met het nulpunt op de hoogte van het ophangpunt. Met het nulpunt in het laagste punt is V = 0 bij θ = 0." },
+    { expr: "m*g*L*sin(theta)", hint: "De hoogte van de massa boven haar laagste punt is L - L cos θ, niet L sin θ (dat is haar horizontale afstand)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De potentiële energie van de zwaartekracht is $mg$ maal de hoogte.
+
+<Step title="De hoogte">
+
+Bij de hoek $\theta$ is de massa een afstand $L\cos\theta$ onder het ophangpunt, en in het laagste punt $L$ eronder. Ze is dus $L(1 - \cos\theta)$ hoger dan onderaan:
+
+<Formula label="Slinger: exacte potentiële energie" tex="V(\theta) = m g L\,(1 - \cos\theta)" cite="mit" at="Problem 1.5(d) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$V(0) = 0$, en $V$ stijgt tot zijn grootste waarde $2mgL$ bij $\theta = \pi$ (de massa recht boven het ophangpunt). Differentiëren naar $\theta$ geeft het krachtmoment $dV/d\theta = mgL\sin\theta$, in overeenstemming met onderdeel (a): $mL^2\ddot\theta = -dV/d\theta$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d (ii)" points={2}>
+
+Toon aan dat de Taylorontwikkeling (Taylor expansion) van $V(\theta)$ rond $\theta = 0$ leidt tot dezelfde bewegingsvergelijking als in onderdeel (b). (Geen antwoordvak: open de uitwerking en beoordeel jezelf.)
+
+<Hint>
+
+Ontwikkel $\cos\theta = 1 - \theta^2/2 + \theta^4/24 - \cdots$. Houd de eerste term over die niet constant is.
+
+</Hint>
+
+<Hint>
+
+Het krachtmoment is $-dV/d\theta$, en de bewegingsvergelijking is $mL^2\ddot\theta = -dV/d\theta$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Dicht bij het minimum is een gladde potentiaal een parabool. Een parabool in de hoek is de potentiaal van een veer (het argument met de Taylorontwikkeling van de les).
+
+<Step title="De ontwikkeling">
+
+Gebruik de reeks van Taylor van de cosinus, en $V(0) = 0$, $V'(0) = 0$:
+
+<Formula label="Slinger: Taylorontwikkeling van de potentiaal" tex="V(\theta) = m g L\left(\frac{\theta^2}{2} - \frac{\theta^4}{24} + \cdots\right) \approx \tfrac12\,(m g L)\,\theta^2" cite="reading1" at="p. 3, eq. 9 (here $V''(0) = mgL$)" />
+
+De coëfficiënt van $\theta^2/2$ is $V''(0) = mgL$.
+
+</Step>
+
+<Step title="Bewegingsvergelijking">
+
+Met $mL^2\ddot\theta = -dV/d\theta \approx -mgL\,\theta$ is de vergelijking $\ddot\theta = -(g/L)\theta$, dezelfde als in onderdeel (b).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De volgende term, $-\theta^4/24$, is de eerste correctie. Zijn verhouding tot de hoofdterm (leading term) is $\theta^2/12$, dus de benadering is goed voor kleine $\theta$ in dezelfde zin als in onderdeel (c).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={3}>
+
+Beschrijf de beweging nu met de horizontale coördinaat $x$, met de oorsprong in het laagste punt en de $x$-as horizontaal in het vlak van de slinger, $x = L\sin\theta$. Bepaal de exacte bewegingsvergelijking uit de tweede wet van Newton voor de krachten, $\vec F = m\vec a$, uitgedrukt in $x$ en $v = \dot x$ (typ `v` voor $\dot x$). Neem $|x| < L$ en de massa op de onderste helft van de cirkel.
+
+<Hint>
+
+De krachten op de massa zijn de zwaartekracht en de spankracht van het touw. De spankracht heeft de horizontale component $-T\sin\theta = -T x/L$. Wat is $T$ als de massa over een cirkel beweegt?
+
+</Hint>
+
+<Hint>
+
+Langs het touw beweegt de massa over een cirkel, dus $T - mg\cos\theta = m L\dot\theta^2$ (de radiale vergelijking, radial equation). Gebruik daarna $\cos\theta = \sqrt{1 - x^2/L^2}$ en $\dot\theta = v/(L\cos\theta)$, omdat $\dot x = L\cos\theta\,\dot\theta$.
+
+</Hint>
+
+<Answer id="p5-e" label="$\ddot x =$" expr="-g*x/L*sqrt(1 - x^2/L^2) - x*v^2/(L^2 - x^2)"
+  vars={{ g: [9, 10], L: [1, 2], x: [0.1, 0.8], v: [0.5, 2] }}
+  mistakes={[
+    { expr: "-g*x/L*sqrt(1 - x^2/L^2)", hint: "De snelheidsterm ontbreekt. De spankracht is groter dan mgcos θ zolang de massa over haar cirkel beweegt: de radiale vergelijking heeft de term mLθ̇²." },
+    { expr: "-g*x/sqrt(L^2 - x^2)", hint: "Dat neemt aan dat de verticale krachten in evenwicht zijn, T cos θ = mg. De massa beweegt langs de cirkel op en neer, dus ze zijn niet in evenwicht. Gebruik de radiale vergelijking voor T." },
+    { expr: "-g*x/L", hint: "Dat is de benaderende vergelijking van onderdeel (f). De exacte bevat een wortel en een term in ẋ²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Horizontale kracht $= m\ddot x$. De enige horizontale kracht is het horizontale deel van de spankracht. De spankracht ligt vast door de beweging langs het touw, en dat is een cirkel.
+
+<Step title="De horizontale vergelijking">
+
+Met het touw onder de hoek $\theta$ met de verticaal is de horizontale component van de spankracht $-T\sin\theta = -T\,x/L$:
+
+<Formula label="Slinger: horizontale vergelijking" tex="m\ddot x = -T\,\frac{x}{L}" cite="mit" at="Problem 1.5(e) (our own solution)" />
+
+</Step>
+
+<Step title="De spankracht">
+
+Langs het touw beweegt de massa over een cirkel met straal $L$ en heeft ze de centripetale versnelling (centripetal acceleration) $L\dot\theta^2$ naar het ophangpunt toe. De radiale vergelijking is $T - mg\cos\theta = mL\dot\theta^2$. Met $\cos\theta = \sqrt{1 - x^2/L^2}$ en $\dot\theta = \dot x/(L\cos\theta)$:
+
+<Formula label="Slinger: spankracht" tex="T = m g\sqrt{1 - \frac{x^2}{L^2}} + m\,\frac{\dot x^2}{L - x^2/L}" cite="mit" at="Problem 1.5(e) (our own solution)" />
+
+</Step>
+
+<Step title="De exacte vergelijking in $x$">
+
+Vul $T$ in in de horizontale vergelijking en deel door $m$:
+
+<Formula label="Slinger: exacte bewegingsvergelijking in $x$" tex="\ddot x = -\frac{g\,x}{L}\sqrt{1 - \frac{x^2}{L^2}} - \frac{x\,\dot x^2}{L^2 - x^2}" cite="mit" at="Problem 1.5(e) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een tweede weg: differentieer $x = L\sin\theta$ twee keer, met $\ddot\theta = -(g/L)\sin\theta$ uit onderdeel (a): $\ddot x = L\cos\theta\,\ddot\theta - L\sin\theta\,\dot\theta^2 = -g\sin\theta\cos\theta - L\sin\theta\,\dot\theta^2$. Met $\sin\theta = x/L$ is dit dezelfde vergelijking. Voor $x \to 0$ gaan beide termen naar nul en wordt de vergelijking $\ddot x \approx -(g/L)x$, en dat is onderdeel (f).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={2}>
+
+Toon aan dat de vergelijking van onderdeel (e) voor kleine $x$ overgaat in $\ddot x \approx -(g/L)\,x$, dezelfde als voor de hoek. (Geen antwoordvak: open de uitwerking en beoordeel jezelf.)
+
+<Hint>
+
+Welke termen van de exacte vergelijking zijn klein als $x \ll L$? Vergelijk elk ervan met de hoofdterm.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Ontwikkel elke factor in $x/L$ en houd de laagste orde over.
+
+<Step title="De twee correcties">
+
+Voor kleine $x/L$ is de wortel $\sqrt{1 - x^2/L^2} = 1 - x^2/(2L^2) + \cdots$, die pas in de tweede orde in $x/L$ van 1 verschilt. De snelheidsterm $x\dot x^2/(L^2 - x^2)$ is van de derde orde in kleine grootheden, omdat $x$ en $\dot x$ allebei klein zijn, en $\dot x$ bij een kleine uitslag van de orde $\omega x$ is. Dus
+
+<Formula label="Slinger: bewegingsvergelijking in $x$ voor kleine $x$" tex="\ddot x \approx -\frac{g}{L}\,x" cite="reading1" at="p. 2, eq. 3 (the same equation)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De frequentie is weer $\sqrt{g/L}$, zoals voor de hoek. Bij kleine uitslagen is $x \approx L\theta$, dus de twee beschrijvingen geven dezelfde beweging, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="g" points={2}>
+
+Rechtvaardig de benadering van onderdeel (f). Om dat kwantitatief te maken, neem je aan dat ze goed is zolang de wortelfactor in je exacte vergelijking minder dan 1% van 1 verschilt (onze keuze; de snelheidsterm komt in de uitwerking aan bod). Bepaal de grootste $|x|/L$.
+
+<Hint>
+
+Stel $\sqrt{1 - x^2/L^2} = 0.99$ en los op naar $x/L$.
+
+</Hint>
+
+<Answer id="p5-g" label="$x_{\max}/L =$" value="0.1411" tolerance="1%" calc="p5-g-xmax" />
+
+<Solution>
+
+**Het idee.** De wortel is de factor waardoor de exacte vergelijking verschilt van de lineaire. Stel hem gelijk aan 0,99.
+
+<Step title="Het bereik">
+
+<Formula label="Slinger: bereik van $x$ voor de vergelijking voor kleine $x$" tex="\sqrt{1 - \frac{x_{\max}^2}{L^2}} = 0.99 \quad\Longrightarrow\quad \frac{x_{\max}}{L} = \sqrt{1 - 0.99^2} = 0.1411" cite="mit" at="Problem 1.5(g) (our own solution)" />
+
+Voor $|x| < 0.141\,L$ (een hoek van ongeveer $8.1°$) ligt de wortelfactor dus binnen 1% van 1.
+
+</Step>
+
+<Step title="De snelheidsterm">
+
+Bij een slingerbeweging met amplitude $x_0$ geldt voor de snelheid $\dot x^2 \approx (g/L)(x_0^2 - x^2)$, dus de snelheidsterm is in grootte hoogstens ongeveer $(x/L)(x_0^2/L^2)\,g$, vergeleken met de hoofdterm $g\,x/L$ in de verhouding $x_0^2/L^2$. Voor $x_0 = 0.141L$ is die verhouding $0.0199$, ongeveer 2%, van dezelfde grootte als de correctie van 1% door de wortel.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het bereik is kleiner dan de $14°$ van onderdeel (c), omdat de twee onderdelen verschillende grootheden vergelijken: onderdeel (c) vergelijkt $\sin\theta$ met $\theta$, en dit onderdeel een wortel met 1. De twee bereiken zijn niet direct vergelijkbaar. Ze zeggen allebei hetzelfde: de benadering is goed voor uitslagen van een paar graden tot ongeveer tien graden, en gaat mis bij grote uitslagen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

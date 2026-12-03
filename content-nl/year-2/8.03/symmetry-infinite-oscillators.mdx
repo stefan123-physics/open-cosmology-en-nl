@@ -1,0 +1,133 @@
+---
+translatedFrom: "63cb212e564d"
+status: reviewed
+title: Symmetrie en oneindig veel oscillatoren
+summary: "Een symmetrie van een systeem is een matrix S zodat SX(t) een oplossing is als X(t) dat is; voor de gekoppelde slingers is het de spiegeling S = (0 −1; −1 0). Dat geldt precies als S commuteert met M⁻¹K, [S, M⁻¹K] = S M⁻¹K − M⁻¹K S = 0. Als de twee frequenties van de eigentrillingen verschillen, is dan elke vector van een eigentrilling van M⁻¹K een eigenvector van S, en omgekeerd: als de eigenwaarden van S allemaal verschillen, is elke eigenvector van S een eigentrilling. Het veel eenvoudigere eigenwaardeprobleem van S geeft de vormen van de eigentrillingen, en één vermenigvuldiging M⁻¹KA geeft ω². Voor de spiegeling is S² = I, dus de eigenwaarden zijn ±1 met A = (1, 1) en (1, −1), voor elk symmetrisch systeem van twee delen tegelijk. Daarna een oneindige rij massa's m, verbonden door veren (constante K, ontspannen lengte a): mẍⱼ = Kxⱼ₋₁ − 2Kxⱼ + Kxⱼ₊₁, een probleem met een oneindige matrix. Verschuiven over één onderlinge afstand is een symmetrie; de matrix ervan schuift elke amplitude één plaats op, dus de eigenvectoren zijn Aⱼ = βʲ voor elke β: oneindig veel eigentrillingen. Invullen in M⁻¹K geeft ω² = ω₀²(2 − β − 1/β) met ω₀² = K/m. Alleen |β| = 1 houdt de amplitudes aan beide uiteinden eindig, dus β = e^(ika), en ω² = 2ω₀²(1 − cos ka), een dispersierelatie. Door β en 1/β (k en −k) te combineren, die dezelfde ω hebben, krijg je reële amplitudes zoals Aⱼ = sin(jka) of cos(jka): de eigentrillingen zijn staande golven, sinusvormig door de translatiesymmetrie. De hoogste frequentie, ω = 2ω₀, hoort bij cos ka = −1, met de massa's om en om omhoog en omlaag."
+quiz:
+  - question: "Wanneer beschrijft een matrix $S$ een symmetrie van $\\ddot X = -M^{-1}KX$?"
+    choices: ["Als $S$ een diagonaalmatrix is", "Als $S$ commuteert met $M^{-1}K$", "Als $\\det S = 0$", "Als $S = M^{-1}K$"]
+    explanation: "Als $SM^{-1}K = M^{-1}KS$, dan is $SX$ een oplossing zodra $X$ dat is."
+  - question: "Waarom kunnen de eigenvectoren van $S$ het eigenwaardeprobleem van $M^{-1}K$ vervangen?"
+    choices: ["Omdat $S$ de eenheidsmatrix is", "Omdat $S$ dezelfde eigenwaarden heeft als $M^{-1}K$", "Omdat $S$ symmetrisch is", "Omdat beide matrices, als $[S, M^{-1}K] = 0$ en de eigenwaarden van $S$ verschillen, dezelfde eigenvectoren hebben"]
+    explanation: "$M^{-1}KA$ is dan een eigenvector van $S$ met dezelfde eigenwaarde als $A$, dus het moet een veelvoud van $A$ zijn."
+  - question: "Waarom moet voor de oneindige keten $|\\beta| = 1$ gelden in $A_j = \\beta^j$?"
+    choices: ["Omdat $\\beta$ een eigenwaarde van $M^{-1}K$ is", "Omdat de massa's gelijk zijn", "Anders groeien de amplitudes onbegrensd naar één uiteinde van de keten toe", "Omdat $\\omega$ nul moet zijn"]
+    explanation: "Met $|\\beta| > 1$ exploderen de amplitudes als $j \\to \\infty$, met $|\\beta| < 1$ als $j \\to -\\infty$."
+  - question: "Wat is de hoogste frequentie van een eigentrilling van de oneindige keten?"
+    choices: ["$\\omega_0$", "$2\\omega_0$", "$\\sqrt2\\,\\omega_0$", "Er is geen hoogste"]
+    explanation: "$\\omega^2 = 2\\omega_0^2(1 - \\cos ka)$ is het grootst, $4\\omega_0^2$, als $\\cos ka = -1$: naburige massa's bewegen tegengesteld."
+flashcards:
+  - front: "Symmetrie en commuteren"
+    back: "$S$ is een symmetrie als $[S, M^{-1}K] = SM^{-1}K - M^{-1}KS = 0$. Dan zijn vectoren van eigentrillingen met verschillende frequenties eigenvectoren van $S$ (en omgekeerd als de eigenwaarden van $S$ verschillen)."
+  - front: "Eigenvectoren van de translatie"
+    back: "Verschuiven over één onderlinge afstand: $A_{j+1} = \\beta A_j$, dus $A_j = \\beta^j$. Fysische eigentrillingen vragen $|\\beta| = 1$: $\\beta = e^{ika}$."
+  - front: "Dispersierelatie van een keten van massa's en veren"
+    back: "$\\omega^2 = 2\\omega_0^2(1 - \\cos ka)$, $\\omega_0^2 = K/m$. Maximaal $\\omega = 2\\omega_0$ bij $\\cos ka = -1$."
+  - front: "Vorm van de eigentrillingen van de keten"
+    back: "$A_j = \\sin(jka)$ of $\\cos(jka)$ (door $k$ en $-k$ te combineren): staande golven, sinusvormig door de translatiesymmetrie."
+leadsTo:
+  - "Translatiesymmetrie en de continuümlimiet: van kralen op een snaar naar golven."
+---
+
+Prof. Lee is terug (transcript, pagina 1). De vorige twee colleges lieten zien dat een aandrijvende kracht één eigentrilling kan aanslaan en dat de volledige oplossing particulier plus homogeen is; dit college laat zien hoe **symmetrie** (symmetry) de eigentrillingen (normal modes) vindt zonder het eigenwaardeprobleem (eigenvalue problem) van $M^{-1}K$ op te lossen, en gaat daarna over op **oneindig veel** gekoppelde oscillatoren (coupled oscillators) (pagina 1).
+
+## Symmetrie als matrix
+
+Symmetrie is belangrijk in de natuurkunde, de wiskunde en de kunst; detectoren zoals CMS bij de Large Hadron Collider worden symmetrisch gebouwd, zodat hun gegevens makkelijker te analyseren zijn (aantekeningen, pagina 1; transcript, pagina 2). Voor de twee [gekoppelde slingers](/courses/8-03/driven-coupled-oscillators-symmetry) (coupled pendulums) is de symmetrie een spiegeling (reflection): de verwisseling $x_1 \to -x_2$, $x_2 \to -x_1$ verandert niets aan de natuurkunde (transcript, pagina 2). Als matrix (aantekeningen, pagina 1; transcript, pagina 3):
+
+<Formula label="Spiegelingsmatrix" tex="\tilde X(t) = SX(t), \qquad S = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}" cite="reading1" at="p. 1" />
+
+Als $X$ een oplossing is van $\ddot X = -M^{-1}KX$ en $\tilde X = SX$ ook een oplossing is, dan is $S\ddot X = -M^{-1}KSX$; vermenigvuldig je de oorspronkelijke vergelijking met $S$, dan krijg je $S\ddot X = -SM^{-1}KX$. Vergelijk de twee (aantekeningen, pagina 1; transcript, pagina's 3–4):
+
+<Formula label="Voorwaarde voor symmetrie" tex="SM^{-1}K = M^{-1}KS, \qquad [S, M^{-1}K] \equiv SM^{-1}K - M^{-1}KS = 0" cite="reading1" at="pp. 1–2" />
+
+De uitdrukking tussen rechte haken is de **commutator**, $[A, B] = AB - BA$; de matrices **commuteren** (commute) als die nul is, en commutatoren zullen overal in de quantumfysica opduiken (aantekeningen, pagina 2; transcript, pagina 4).
+
+## Symmetrie geeft de eigentrillingen
+
+**Van eigentrillingen naar $S$** (aantekeningen, pagina 2; transcript, pagina's 4–5). Laat $X = A^{(1)}\cos\omega_1t$ een eigentrilling zijn, en neem aan dat de twee frequenties van de eigentrillingen verschillen, $\omega_1 \neq \omega_2$ (aantekeningen, pagina 2; anders zouden twee gelijke, niet-gekoppelde slingers een tegenvoorbeeld zijn). Het verwisselen van de slingers verandert de frequentie niet, dus $\tilde X$ is dezelfde eigentrilling, evenredig met $A^{(1)}\cos\omega_1t$. Daarom is $SA^{(1)} = \beta_1A^{(1)}$: de vector van de eigentrilling is ook een **eigenvector van $S$**, en net zo $A^{(2)}$.
+
+**Van $S$ naar eigentrillingen** (aantekeningen, pagina 2; transcript, pagina's 6–7). Volg de redenering achterstevoren. Gegeven $SA = \beta A$ en $[S, M^{-1}K] = 0$:
+
+<Formula label="De redenering omgekeerd" tex="S\,(M^{-1}KA) = M^{-1}K\,SA = \beta\,(M^{-1}KA)" cite="reading1" at="p. 2" />
+
+Dus $M^{-1}KA$ is een eigenvector van $S$ met dezelfde eigenwaarde (eigenvalue) $\beta$. Als de eigenwaarden van $S$ allemaal verschillen, moet het een veelvoud van $A$ zijn: $M^{-1}KA = \omega^2A$ (pagina 6). Het eenvoudige eigenwaardeprobleem van $S$ oplossen geeft de vormen van de eigentrillingen, en één vermenigvuldiging geeft $\omega^2$, zonder eigenwaardeprobleem voor $M^{-1}K$ (pagina's 6–7).
+
+Voor de spiegeling is $S^2 = I$, dus $\beta^2 = 1$ en $\beta = \pm1$ (aantekeningen, pagina 2):
+
+<Formula label="Eigenvectoren van de spiegeling" tex="\beta_1 = -1:\ A^{(1)} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad \beta_2 = +1:\ A^{(2)} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}" cite="reading1" at="p. 2" />
+
+En het opmerkelijke gevolg: elk systeem met deze symmetrie, twee slingers, twee massa's tussen muren, ingewikkelder opstellingen, heeft dezelfde vormen van de eigentrillingen. "Als je er één hebt opgelost, heb je ze allemaal opgelost" (aantekeningen, pagina 2; transcript, pagina 7).
+
+## Een oneindige keten
+
+Met oneindig veel dingen die willekeurig met elkaar verbonden zijn, zou het hopeloos zijn; een natuurkundige zoekt de symmetrie (transcript, pagina's 7–8). Het systeem: gelijke massa's $m$ op een rij van de ene rand van het heelal naar de andere, verbonden door ideale veren met veerconstante (spring constant) $K$ en ontspannen lengte (natural length) $a$, die alleen langs de rij bewegen (aantekeningen, pagina 3; transcript, pagina 8). Nummer ze met $j$, met uitwijkingen (displacements) $x_j$. Op massa $j$ werken twee veren (aantekeningen, pagina 3; transcript, pagina's 8–9):
+
+<Formula label="Bewegingsvergelijking van massa $j$" tex="m\ddot x_j = -K(x_j - x_{j-1}) - K(x_j - x_{j+1}) = Kx_{j-1} - 2Kx_j + Kx_{j+1}" cite="reading1" at="p. 3" />
+
+(De tekst van de aantekeningen schrijft de veerconstante als $k$, hun figuur als $K$; hier is het $K$, zoals Lee het schrijft, omdat $k$ het golfgetal wordt. Dezelfde letter is ook de naam van de stijfheidsmatrix, in het Engels stiffness matrix, waarvan de elementen er veelvouden van zijn.) Met $x_j = A_j\cos(\omega t + \phi)$ is de matrix $M^{-1}K$ oneindig groot, met $2K/m$ op de diagonaal en $-K/m$ ernaast, en haar eigenwaardeprobleem rechtstreeks oplossen is geen optie (aantekeningen, pagina 3; transcript, pagina 9).
+
+## Translatiesymmetrie
+
+Verschuif elke massa over de onderlinge afstand $a$ langs de keten: het systeem ziet er hetzelfde uit (aantekeningen, pagina's 3–4; transcript, pagina's 9–10). De verschuivingsmatrix (shift matrix) heeft enen vlak boven de diagonaal en schuift elke amplitude één plaats op (aantekeningen, pagina 4; transcript, pagina 10):
+
+<Formula label="Verschuivingsmatrix" tex="A' = SA, \qquad S = \begin{pmatrix} \ddots & & & \\ & 0 & 1 & 0 \\ & 0 & 0 & 1 \\ & & & \ddots \end{pmatrix}, \qquad A'_j = A_{j+1}" cite="reading1" at="p. 4" />
+
+Een eigenvector, $SA = \beta A$, voldoet dus aan $A_{j+1} = \beta A_j$; met $A_0 = 1$ (nul zou alles nul maken) (aantekeningen, pagina 4; transcript, pagina's 10–11):
+
+<Formula label="Eigenvectoren van de translatie" tex="A_j = \beta^j" cite="reading1" at="p. 4" />
+
+voor **elke** $\beta$ die niet nul is: oneindig veel eigenwaarden, zoals het hoort bij oneindig veel vrijheidsgraden (degrees of freedom) (transcript, pagina 11). Een rij gekoppelde oscillatoren van Bell Labs en een lange veer laten de ingewikkelde golven en de staande golven (standing waves) zien die zo'n systeem maakt (pagina's 11–12).
+
+## De dispersierelatie
+
+Vermenigvuldig nu met $M^{-1}K$. Rij $j$ bevat maar drie termen (aantekeningen, pagina 4; transcript, pagina's 12–13):
+
+<Formula label="Rij $j$" tex="\omega^2A_j = \omega_0^2(-A_{j-1} + 2A_j - A_{j+1}), \qquad \omega_0^2 = \frac{K}{m}" cite="reading1" at="p. 4" />
+
+Met $A_j = \beta^j$, en na delen door $\beta^j$ (pagina 13):
+
+<Formula label="Frequentie van elke eigentrilling" tex="\omega^2 = \omega_0^2\left(2 - \beta - \frac{1}{\beta}\right)" cite="reading1" at="p. 4" />
+
+**Welke $\beta$?** (transcript, pagina's 13–14). Met $\beta = 2$ explodeert $A_j = 2^j$ aan de rechterrand van het heelal; met $|\beta| < 1$ explodeert het aan de linkerrand. Alleen $|\beta| = 1$ is fysisch, dus $\beta = e^{ika}$, waarin $a$ de ontspannen lengte van de veer is en $k$ een **golfgetal** (wave number) blijkt te zijn (aantekeningen, pagina 4; transcript, pagina's 14–15). Dan is $\beta + 1/\beta = 2\cos ka$ en (aantekeningen, pagina 4; transcript, pagina 14)
+
+<Formula label="Dispersierelatie" tex="\omega^2 = 2\omega_0^2\,(1 - \cos ka)" cite="reading1" at="p. 4" />
+
+Dit verband tussen golfgetal en frequentie heet een **dispersierelatie** (dispersion relation) (aantekeningen, pagina 5).
+
+## Staande golven
+
+Wat het betekent (aantekeningen, pagina 5; transcript, pagina's 14–17):
+
+1. **Oneindig veel eigentrillingen**: elke $k$ geeft er één.
+2. **Hun vorm**: $\beta$ en $1/\beta$, dat wil zeggen $k$ en $-k$, geven dezelfde $\omega$, dus elke combinatie van $e^{ijka}$ en $e^{-ijka}$ is ook een eigentrilling. De reële keuze is (aantekeningen, pagina 5)
+
+<Formula label="Vorm van de eigentrilling" tex="A_j = \frac{1}{2i}\left(e^{ijka} - e^{-ijka}\right) = \sin(jka)" cite="reading1" at="p. 5" />
+
+   dus $x_j = \sin(jka)\cos(\omega t + \phi)$: een **staande golf**, bemonsterd op de plaatsen van de massa's. De combinatie met de cosinus is net zo goed (transcript, pagina 16). Bij $ka = 0$ of $\pi$, waar $\beta = 1/\beta$, is de sinus bij elke massa nul en is de eigentrilling $A_j = 1$ of $A_j = (-1)^j$. De sinusvorm volgt rechtstreeks uit de translatiesymmetrie (translation symmetry) (transcript, pagina's 14–17).
+3. **Hoogste frequentie**: $\cos ka = -1$ geeft $\omega^2 = 4\omega_0^2$, $\omega = 2\omega_0$: naburige massa's bewegen in tegengestelde richtingen, positief, negatief, positief, zodat elke veer maximaal wordt uitgerekt en de terugdrijvende kracht (restoring force) zo groot mogelijk is (aantekeningen, pagina 5; transcript, pagina 17). Een demonstratie met tien oscillatoren laat het zien (transcript, pagina 17); in de demonstraties bewegen de massa's op en neer, terwijl ze in het model hierboven langs de rij bewegen (pagina 11).
+4. **Laagste frequentie**: $\cos ka = 1$ geeft $\omega = 0$: alle massa's bewegen dezelfde kant op (aantekeningen, pagina 5).
+
+Elke mogelijke beweging is een superpositie (superposition) van deze staande golven (aantekeningen, pagina 5). Hierna: de continuümlimiet (continuum limit) (transcript, pagina 18).
+
+<WorkedExample title="Zelf een keten doorrekenen">
+<Problem>
+Een keten heeft $\omega_0 = 10$ rad/s en onderlinge afstand $a = 5.0$ cm. Bepaal de frequentie van de eigentrilling met golflengte (wavelength) $40$ cm ($k = 2\pi/\lambda$), vergelijk die met $\omega_0ka$, en geef de hoogste frequentie en haar golflengte.
+</Problem>
+<Step title="De eigentrilling van 40 cm">
+$k = 2\pi/0.40 \approx 15.7$ m⁻¹ en $ka = 15.7 \times 0.050 = \pi/4$. Dan is $\omega^2 = 2(100)(1 - \cos\frac{\pi}{4}) = 200(1 - 0.7071) \approx 58.6$, dus $\omega \approx 7.65$ rad/s.
+</Step>
+<Step title="Schatting voor lange golven">
+Voor kleine $ka$ is $1 - \cos ka \approx \frac12(ka)^2$, dus $\omega \approx \omega_0ka = 10 \times \pi/4 \approx 7.85$ rad/s, al ongeveer 3% te hoog bij acht massa's per golflengte.
+</Step>
+<Step title="Hoogste frequentie">
+$\cos ka = -1$ betekent $ka = \pi$, een golflengte $2a = 10$ cm: naburige massa's tegengesteld. Dan is $\omega = 2\omega_0 = 20$ rad/s; geen eigentrilling van deze keten kan sneller trillen.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een symmetrie $S$ commuteert met $M^{-1}K$; dan zijn eigentrillingen met verschillende frequenties eigenvectoren van $S$, en (als de eigenwaarden van $S$ verschillen) omgekeerd.
+- Spiegeling: $S^2 = I$, eigentrillingen $(1, 1)$ en $(1, -1)$ voor elk symmetrisch paar.
+- Oneindige keten: translatie geeft $A_j = \beta^j$; fysische eigentrillingen hebben $\beta = e^{ika}$.
+- Dispersierelatie $\omega^2 = 2\omega_0^2(1 - \cos ka)$; de eigentrillingen zijn staande golven $\sin(jka)$ of $\cos(jka)$, met $\omega \leq 2\omega_0$.

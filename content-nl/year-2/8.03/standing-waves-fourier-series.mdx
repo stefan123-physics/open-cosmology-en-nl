@@ -1,0 +1,130 @@
+---
+translatedFrom: "041ce44495f4"
+status: reviewed
+title: Eigentrillingen van een snaar en reeksen van Fourier
+summary: "In de continuümlimiet, als de onderlinge afstand a van de kralen veel kleiner is dan de golflengte, wordt de dispersierelatie van de snaar met kralen ω² = (4T/ma) sin²(ka/2) gelijk aan ω = v_pk met v_p = √(T/ρ_L), en staat de golfvergelijking ∂²ψ/∂t² = v_p² ∂²ψ/∂x² voor oneindig veel bewegingsvergelijkingen, één per x. Eigentrillingen volgen uit het scheiden van variabelen: ψ = A(x)B(t) geeft (1/v_p²B)B̈ = (1/A)A″, een functie van t gelijk aan een functie van x, dus zijn beide gelijk aan een constante −k_m². Dan is B = B_m sin(ω_mt + β_m) met ω_m = v_pk_m, en A = C_m sin(k_mx + α_m): ψ_m = A_m sin(ω_mt + β_m) sin(k_mx + α_m), waarbij elk punt in fase op en neer beweegt, met een sinusvorm. Randvoorwaarden leggen k_m en α_m vast; beginvoorwaarden leggen A_m en β_m vast. Voorbeeld: een snaar met lengte L, bij x = 0 aan een muur vastgemaakt en bij x = L vastgeknoopt aan een massaloze ring die langs een stang glijdt, zodat ψ(0, t) = 0 en ∂ψ/∂x(L, t) = 0 (elke helling zou de massaloze ring een oneindige versnelling geven). Dan is α_m = 0 en k_m = (2m − 1)π/2L: λ₁ = 4L, λ₂ = 4L/3, … De algemene beweging is de som over m. Bij loslaten vanuit rust is β_m = π/2; de amplitudes volgen uit de orthogonaliteit ∫₀ᴸ sin k_mx sin k_nx dx = L/2 als m = n en anders 0, die A_m = (2/L)∫₀ᴸ ψ(x, 0) sin k_mx dx uitkiest, een reeks van Fourier. Scherpe randen, zoals die van een koepel van MIT die door de reeks wordt getekend, vragen heel veel termen. Een buis van Rijke zet warmte om in een resonerend geluid."
+quiz:
+  - question: "Waarom moeten beide kanten van $\\frac{1}{v_p^2B}\\frac{d^2B}{dt^2} = \\frac{1}{A}\\frac{d^2A}{dx^2}$ constant zijn?"
+    choices: ["Omdat $A$ en $B$ constanten zijn", "Omdat een functie van alleen $t$ voor alle $t$ en $x$ gelijk is aan een functie van alleen $x$", "Omdat $v_p$ constant is", "Omdat de snaar in rust is"]
+    explanation: "Houd $x$ vast en laat $t$ lopen: de rechterkant kan niet veranderen, dus de linkerkant ook niet. Hetzelfde met $t$ vast. Dit is het scheiden van variabelen."
+  - question: "Bij $x = L$ is de snaar vastgeknoopt aan een massaloze ring die langs een verticale stang glijdt. Wat is daar de randvoorwaarde?"
+    choices: ["$\\psi(L, t) = 0$", "$\\psi(L, t) = h$", "$\\frac{\\partial\\psi}{\\partial x}(L, t) = 0$", "$\\frac{\\partial\\psi}{\\partial t}(L, t) = 0$"]
+    explanation: "Een helling die niet nul is, zou een verticale kracht op een massaloze ring geven, en dus een oneindige versnelling. De normaalkracht van de stang compenseert alleen het horizontale deel."
+  - question: "Welke golflengten zijn toegestaan als het ene uiteinde vastzit en het andere vrij is (helling nul)?"
+    choices: ["$2L/m$", "$L/m$", "$4L/m$", "$4L/(2m - 1)$"]
+    explanation: "$\\cos k_mL = 0$ geeft $k_m = (2m - 1)\\pi/2L$, dus $\\lambda_m = 2\\pi/k_m = 4L/(2m - 1)$: $4L$, $4L/3$, $4L/5$, …"
+  - question: "Wat doet vermenigvuldigen met $\\sin k_mx$ en integreren van $0$ tot $L$ met een som $\\sum_n A_n\\sin k_nx$?"
+    choices: ["Het verdubbelt elke term", "Het geeft nul", "Het telt de amplitudes op", "Het houdt alleen de $m$-de term over, wat $A_mL/2$ geeft"]
+    explanation: "Door de orthogonaliteit integreert elke term met $n \\neq m$ tot nul, en de $m$-de geeft $A_mL/2$: de \"eigentrillingskiezer\"."
+flashcards:
+  - front: "Eigentrillingen van de golfvergelijking"
+    back: "$\\psi_m = A_m\\sin(\\omega_mt + \\beta_m)\\sin(k_mx + \\alpha_m)$ met $\\omega_m = v_pk_m$. Randvoorwaarden leggen $k_m$, $\\alpha_m$ vast; beginvoorwaarden leggen $A_m$, $\\beta_m$ vast."
+  - front: "Vast uiteinde en vrij uiteinde (ring om een stang)"
+    back: "Vast: $\\psi = 0$. Vrij: $\\partial\\psi/\\partial x = 0$. Van elk één op lengte $L$: $k_m = (2m - 1)\\pi/2L$."
+  - front: "Fouriercoëfficiënten voor de snaar met een vast en een vrij uiteinde"
+    back: "$A_m = \\frac{2}{L}\\int_0^L\\psi(x, 0)\\sin k_mx\\,dx$, uit $\\int_0^L\\sin k_mx\\sin k_nx\\,dx$ = $L/2$ als $m = n$, anders 0."
+leadsTo:
+  - "Lopende golven: de andere soort oplossing van de golfvergelijking."
+---
+
+Golven zijn "een gezamenlijke inspanning": veel voorwerpen die samenwerken (transcript, pagina 1). Het vorige college ging van eindig veel oscillatoren naar een oneindige keten en daarna naar een [continue snaar](/courses/8-03/beaded-string-wave-equation), en vond zo de golfvergelijking (wave equation). Vandaag: haar eigentrillingen (normal modes), en hoe randvoorwaarden (boundary conditions) en beginvoorwaarden (initial conditions) die vastleggen (pagina 2).
+
+## Nog eens de continuümlimiet
+
+De continuümlimiet (continuum limit) betekent dat de onderlinge afstand (spacing) $a$ van de kralen veel kleiner is dan de golflengte (wavelength), zoals de windingen van een lange veer vergeleken met een golf van een meter lang (aantekeningen, pagina 1; transcript, pagina's 1–2). Dan is $ka$ klein en wordt de dispersierelatie (dispersion relation) van de snaar met kralen (beaded string) een rechte lijn (aantekeningen, pagina 1):
+
+<Formula label="Dispersierelatie in de continuümlimiet" tex="\omega^2 = \frac{4T}{ma}\sin^2\frac{ka}{2} \approx \frac{4T}{ma}\left(\frac{ka}{2}\right)^2 = \frac{T}{\rho_L}k^2, \qquad v_p = \frac{\omega}{k} = \sqrt{\frac{T}{\rho_L}}" cite="reading1" at="p. 1" />
+
+De uitwijking (displacement) heet nu $\psi(x, t)$, de letter die 8.04 voor golffuncties (wave functions) gebruikt (transcript, pagina 2):
+
+<Formula label="Golfvergelijking" tex="\frac{\partial^2\psi}{\partial t^2} = v_p^2\,\frac{\partial^2\psi}{\partial x^2}" cite="reading1" at="p. 1" />
+
+Eigenlijk zijn het oneindig veel bewegingsvergelijkingen (equations of motion) tegelijk: het label $j$ van de losse kralen is de continue plaats $x$ geworden (transcript, pagina 2).
+
+## Eigentrillingen door het scheiden van variabelen
+
+Zoek oplossingen waarin de vorm en de tijdsafhankelijkheid aparte factoren zijn (aantekeningen, pagina 2; transcript, pagina 3):
+
+<Formula label="Scheiding" tex="\psi(x, t) = A(x)\,B(t)" cite="reading1" at="p. 2" />
+
+$A(x)$ geeft de vorm, $B(t)$ hoe elk punt in de tijd beweegt. Vul dit in de golfvergelijking in en deel door $AB\,v_p^2$ (aantekeningen, pagina 2; transcript, pagina's 3–4):
+
+<Formula label="Gescheiden vergelijking" tex="\frac{1}{v_p^2B(t)}\frac{d^2B}{dt^2} = \frac{1}{A(x)}\frac{d^2A}{dx^2}" cite="reading1" at="p. 2" />
+
+De linkerkant hangt alleen van $t$ af, de rechterkant alleen van $x$. Blijf bij één $x$ en laat de tijd lopen: de rechterkant kan niet veranderen, dus de linkerkant ook niet; zet de tijd stil en beweeg langs de snaar: hetzelfde. Dus zijn beide gelijk aan een constante, die de "vreemde, deftige naam" $-k_m^2$ krijgt (transcript, pagina 4). Dit is het **scheiden van variabelen** (separation of variables), dat in de natuurkunde steeds weer terugkomt (pagina 4). Elke kant is nu de harmonische oscillator (harmonic oscillator), "in dit college oneindig vaak opgelost" (aantekeningen, pagina 2; transcript, pagina 5):
+
+<Formula label="Tijddeel en ruimtedeel" tex="B(t) = B_m\sin(\omega_mt + \beta_m), \quad \omega_m = v_pk_m; \qquad A(x) = C_m\sin(k_mx + \alpha_m)" cite="reading1" at="p. 2" />
+
+Voeg $B_mC_m$ samen tot één amplitude (aantekeningen, pagina 2; transcript, pagina 6):
+
+<Formula label="Eigentrilling" tex="\psi_m(x, t) = A_m\sin(\omega_mt + \beta_m)\sin(k_mx + \alpha_m)" cite="reading1" at="p. 2" />
+
+Elk punt trilt harmonisch, alleen op en neer, met dezelfde frequentie en fase, en de relatieve amplitude langs de snaar is een sinus, zoals bij de discrete keten, omdat het systeem dezelfde translatiesymmetrie (translation symmetry) heeft (aantekeningen, pagina 2; transcript, pagina's 6–7, 13). Vier onbekenden: $k_m$ en $\alpha_m$ worden vastgelegd door de randvoorwaarden, $A_m$ en $\beta_m$ door de beginvoorwaarden (transcript, pagina 8).
+
+**De buis van Rijke** (Rijke tube) (transcript, pagina's 7–8). Een metalen buis met daarin een draadgaas: verwarm het gaas een paar seconden en de buis laat een luide, enkele toon horen. De verwarmde lucht stijgt op en zet uit, en duwt tegen de lucht in de buis zoals een hand een golfmachine (wave machine) heen en weer beweegt, en het systeem komt terecht in een eigentrilling die het prettig vindt: warmte omgezet in geluid.
+
+## Randvoorwaarden: één uiteinde vast, één uiteinde vrij
+
+Het voorbeeld (aantekeningen, pagina's 2–3; transcript, pagina 9): een snaar met lengte $L$, spankracht (tension) $T$ en dichtheid (density) $\rho_L$, bij $x = 0$ aan een muur vastgespijkerd en bij $x = L$ vastgeknoopt aan een massaloze ring die langs een stang op en neer glijdt; $\psi = 0$ is het evenwicht (equilibrium). Twee randvoorwaarden (aantekeningen, pagina 3):
+
+<Formula label="Randvoorwaarden" tex="\psi(0, t) = 0, \qquad \frac{\partial\psi}{\partial x}(L, t) = 0" cite="reading1" at="p. 3" />
+
+De tweede, voorgesteld door een student, heeft een natuurkundige reden: de normaalkracht (normal force) van de stang kan alleen horizontaal duwen, dus als de snaar met een helling (slope) bij de ring aankwam, zou er een verticale kracht op een massaloze ring werken, en $F = ma$ met $m = 0$ zou hem met een oneindige versnelling wegsturen, "tot aan de rand van het heelal" (transcript, pagina's 9–10).
+
+De eerste geeft $A_m\sin\alpha_m\sin(\omega_mt + \beta_m) = 0$ voor alle $t$; $A_m = 0$ zou geen beweging betekenen, dus $\sin\alpha_m = 0$ en we kunnen $\alpha_m = 0$ kiezen (aantekeningen, pagina 3; transcript, pagina's 10–11). De tweede geeft $A_mk_m\sin(\omega_mt + \beta_m)\cos k_mL = 0$ voor alle $t$, dus $\cos k_mL = 0$ (pagina 11):
+
+<Formula label="Toegestane golfgetallen" tex="k_mL = \frac{\pi}{2}, \frac{3\pi}{2}, \frac{5\pi}{2}, \dots \qquad k_m = \frac{(2m - 1)\pi}{2L}, \quad m = 1, 2, 3, \dots" cite="reading1" at="p. 3" />
+
+Met de dispersierelatie legt elke $k_m$ een frequentie vast (aantekeningen, pagina 4; transcript, pagina 12):
+
+<Formula label="Eerste eigentrillingen" tex="k_1 = \frac{\pi}{2L},\ \lambda_1 = 4L,\ \omega_1 = \sqrt{\frac{T}{\rho_L}}\,\frac{\pi}{2L}; \qquad k_2 = \frac{3\pi}{2L},\ \lambda_2 = \frac{4L}{3}; \qquad k_3 = \frac{5\pi}{2L},\ \lambda_3 = \frac{4L}{5}" cite="reading1" at="p. 4" />
+
+De eerste eigentrilling is een kwart van een sinusgolf, die vanaf de muur stijgt tot een maximum bij de ring; elke hogere eigentrilling voegt meer golvingen en een hogere frequentie toe (transcript, pagina's 12–14). De hele vorm wordt in de tijd groter en kleiner geschaald; geen enkel punt beweegt zijwaarts, hoe sterk de bewegende vorm dat ook doet vermoeden (pagina 13). Met twee vaste uiteinden (fixed ends) zijn de eigentrillingen anders, een huiswerkopgave (pagina 13). De algemene beweging is de som van alle eigentrillingen (aantekeningen, pagina 5; transcript, pagina 13):
+
+<Formula label="Algemene oplossing" tex="\psi(x, t) = \sum_{m=1}^{\infty}A_m\sin(\omega_mt + \beta_m)\sin\frac{(2m - 1)\pi x}{2L}" cite="reading1" at="p. 5" />
+
+## Beginvoorwaarden en reeksen van Fourier
+
+Dan blijven oneindig veel $A_m$ en $\beta_m$ over (transcript, pagina 14). Het antwoord van de afdeling wiskunde is de **Fourierontbinding** (Fourier decomposition): een driehoek, een blokpuls of zelfs een tekening van een koepel van MIT kun je opbouwen uit sinussen, al vragen scherpe randen heel veel termen; een vooraf gemaakte dia met partiële sommen (partial sums) gebruikt 59 termen voor de koepel, en het computerprogramma van Lee lijkt live na ongeveer 20 termen al flink op de koepel, maar heeft nog moeite met de scherpe randen, die oneindig veel termen zouden vragen (pagina's 14–15). Zie de [inleiding tot reeksen van Fourier](/courses/18-03/fourier-series-introduction) (Fourier series) van 18.03.
+
+**Een voorbeeld** (aantekeningen, pagina 5; transcript, pagina's 16–18). Bij $t = 0$ is de snaar in rust, vlak op hoogte 0 van $x = 0$ tot $L/2$ en op hoogte $h$ van $L/2$ tot $L$. Twee beginvoorwaarden:
+
+<Formula label="Beginvoorwaarden" tex="\dot\psi(x, 0) = 0, \qquad \psi(x, 0) \text{ gegeven}" cite="reading1" at="p. 5" />
+
+De eerste: $\dot\psi(x, 0) = \sum A_m\omega_m\cos\beta_m\sin k_mx = 0$ voor alle $x$ vraagt $\cos\beta_m = 0$; kies $\beta_m = \pi/2$ ($-\pi/2$ zou alleen het teken van $A_m$ omdraaien), en dan is $\psi(x, 0) = \sum A_m\sin k_mx$ (aantekeningen, pagina 5; transcript, pagina's 16–17). Gebruik voor de tweede de **orthogonaliteit** (orthogonality) van de sinussen (aantekeningen, pagina 5; transcript, pagina 17):
+
+<Formula label="Orthogonaliteit" tex="\int_0^L\sin(k_mx)\sin(k_nx)\,dx = \begin{cases} L/2 & m = n \\ 0 & m \neq n \end{cases}" cite="reading1" at="p. 5" />
+
+Vermenigvuldig je de reeks met $\sin k_mx$ en integreer je, dan valt elke term op één na weg: een "eigentrillingskiezer" (transcript, pagina's 17–18):
+
+<Formula label="Fouriercoëfficiënten" tex="A_m = \frac{2}{L}\int_0^L\psi(x, 0)\sin(k_mx)\,dx" cite="reading1" at="p. 5" />
+
+Voor deze stapfunctie draagt alleen het stuk van $L/2$ tot $L$ bij (aantekeningen, pagina 5; transcript, pagina 18):
+
+<Formula label="Coëfficiënten van de stapfunctie" tex="A_m = \frac{2}{L}\int_{L/2}^{L}h\sin(k_mx)\,dx = -\frac{2h}{Lk_m}\left[\cos(k_mL) - \cos\frac{k_mL}{2}\right]" cite="reading1" at="p. 5" />
+
+met hier $\cos k_mL = 0$. Kort gezegd: randvoorwaarden geven $k_m$ en $\alpha_m$, beginvoorwaarden geven $A_m$ en $\beta_m$, en de algemene oplossing telt alle eigentrillingen op (transcript, pagina's 18–19).
+
+**Een laatste opmerking** (transcript, pagina 19). Voor de continue snaar is $\omega$ evenredig met $k$, een rechte lijn; de $\omega = 2\sqrt{T/ma}\,\sin(ka/2)$ van de snaar met kralen buigt er bij grote $k$ van af. Door de frequenties van de eigentrillingen te meten zou je dus de verborgen onderlinge afstand $a$ van de massa's kunnen ontdekken.
+
+<WorkedExample title="Zelf een getokkelde snaar met een vast en een vrij uiteinde doorrekenen">
+<Problem>
+Een snaar met lengte $L = 1.0$ m zit vast bij $x = 0$ en is vrij (ring om een stang) bij $x = L$, met $v_p = 40$ m/s. Ze wordt in de rechte lijn $\psi(x, 0) = hx/L$ vastgehouden en vanuit rust losgelaten. Bepaal de eerste drie frequenties en de amplitudes $A_m$.
+</Problem>
+<Step title="Frequenties">
+$f_m = \omega_m/2\pi = v_pk_m/2\pi = (2m - 1)v_p/4L$: $f_1 = 40/4 = 10$ Hz, $f_2 = 30$ Hz, $f_3 = 50$ Hz. Alleen oneven veelvouden van de laagste frequentie komen voor.
+</Step>
+<Step title="Amplitudes">
+$A_m = \frac{2}{L}\int_0^L\frac{hx}{L}\sin(k_mx)\,dx$. Partieel integreren geeft $\int_0^Lx\sin(k_mx)\,dx = \frac{\sin k_mL}{k_m^2} - \frac{L\cos k_mL}{k_m}$, en hier is $\cos k_mL = 0$, $\sin k_mL = (-1)^{m+1}$. Dus $A_m = \frac{2h(-1)^{m+1}}{L^2k_m^2} = \frac{8h(-1)^{m+1}}{(2m - 1)^2\pi^2}$: $A_1 \approx 0.811h$, $A_2 \approx -0.090h$, $A_3 \approx 0.032h$.
+</Step>
+<Step title="Controle">
+Bij de ring is $\psi(L, 0) = \sum A_m\sin k_mL = \frac{8h}{\pi^2}\left(1 + \frac19 + \frac1{25} + \cdots\right) = \frac{8h}{\pi^2} \cdot \frac{\pi^2}{8} = h$, zoals het hoort. De eerste eigentrilling alleen levert al 81% van de beginhoogte.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Continuümlimiet: $\omega = v_pk$, $v_p = \sqrt{T/\rho_L}$, en de golfvergelijking voor $\psi(x, t)$.
+- Scheiden van variabelen: $\psi_m = A_m\sin(\omega_mt + \beta_m)\sin(k_mx + \alpha_m)$, staande golven (standing waves) met een sinusvorm.
+- Randvoorwaarden leggen $k_m$, $\alpha_m$ vast: vast uiteinde $\psi = 0$, vrij uiteinde (free end) $\partial\psi/\partial x = 0$; een vast en een vrij uiteinde geven $k_m = (2m - 1)\pi/2L$.
+- Beginvoorwaarden leggen $\beta_m$ en $A_m = \frac2L\int_0^L\psi(x, 0)\sin k_mx\,dx$ vast, door de orthogonaliteit: een reeks van Fourier.
