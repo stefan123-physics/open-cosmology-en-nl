@@ -1,0 +1,920 @@
+---
+translatedFrom: "61b76561b2bc"
+status: reviewed
+title: "Opgavenset 11: flux, de divergentiestelling en potentialen in de ruimte"
+summary: Vijf opgaven over vectoranalyse in de ruimte. Je bepaalt de flux van een veld door een oneindige cilinder en controleert daarna de divergentiestelling op een viervlak door de flux door elk zijvlak te berekenen. Vervolgens bestudeer je het omgekeerde-kwadratenveld 1/ρ, waarvan de flux door een boloppervlak niet nul is hoewel de divergentie dat wel is, en gebruik je de divergentiestelling om te bewijzen dat een harmonische functie vastligt door haar randwaarden. Ten slotte bepaal je de arbeid van een veld langs een schroeflijn, de waarden van twee constanten die het veld conservatief maken, en zijn potentiaal.
+---
+
+Deze set oefent vier lessen: [vectorvelden (vector fields) in de ruimte en flux](/courses/18-02/flux-through-surfaces), [flux door grafieken en de divergentiestelling (divergence theorem)](/courses/18-02/divergence-theorem), [de divergentiestelling, haar bewijs en de diffusievergelijking (diffusion equation)](/courses/18-02/diffusion-equation) en [lijnintegralen (line integrals), gradiëntvelden (gradient fields) en rotatie (curl) in de ruimte](/courses/18-02/line-integrals-in-space). De set volgt Problem Set 11 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel B bevat de vijf opgaven van MIT (26 punten), waarvoor OpenCourseWare geen uitwerkingen heeft. Alle vijf staan hieronder uitgeschreven, met hints en uitwerkingen van onszelf. Deel A is een lijst korte oefeningen uit de eigen Supplementary Notes van MIT, die ook hun uitwerkingen bevatten. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+Opgave 1 van MIT staat niet op het blad. Er staat alleen "Notes 6B/7", en dat is een oefening in het opgavendeel van de Supplementary Notes van MIT. Die oefening heeft een sterretje, en de Notes van MIT geven geen uitwerking van oefeningen met een sterretje. Ze staat hier uitgeschreven als Opgave 1, in onze eigen woorden.
+
+MIT geeft bij elke opgave aan vanaf welke dag je haar kunt maken. Het blad van MIT nummert zijn colleges volgens een kalender die de dagen van de tentamens meetelt, dus de colleges 30 tot en met 33 van het blad zijn op deze site (en in de collegesamenvattingen van prof. Auroux) de colleges 27 tot en met 30. Opgave 1 hoort bij college 27, Opgaven 2 en 3 bij college 28, Opgave 4 bij college 29 en Opgave 5 bij college 30.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Kies of typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `x*sin(z) + y^2`, en accepteert elke juiste schrijfwijze van het antwoord. Een getalvak wil een decimaal getal, geen breuk of veelvoud van $\pi$. De punten van elke opgave, en hun verdeling over de onderdelen van Opgaven 2 tot en met 5, zijn die van MIT. Bij elk onderdeel staat welke vragen een antwoordvak hebben; een onderdeel waarin je iets moet laten zien of nagaan, heeft geen vak, alleen een uitwerking om mee te vergelijken. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 1
+
+<Exercise id="p1" title="Flux van een veld door een oneindige cilinder" points={2} mit="Part B, Problem 1 (MIT's Notes exercise 6B-7)">
+
+Zij $S$ de oneindige cilinder (cylinder) met straal 1 om de $z$-as, met de eenheidsnormaalvector (unit normal vector) $\hat n$ van de as af gericht. Dit is het veld, met $\rho = \sqrt{x^2 + y^2 + z^2}$ de afstand tot de oorsprong:
+
+<Formula label="Het veld" tex="\vec F = \frac{x\,\hat i + y\,\hat j + z\,\hat k}{x^2 + y^2 + z^2} = \frac{\vec r}{\rho^2}" cite="notesProblems" at="Exercise 6B-7, p. 1" />
+
+Bepaal de flux $\int\int_S \vec F \cdot \hat n\,dS$ door de cilinder, als decimaal getal.
+
+<Hint>
+
+Op de cilinder $x^2 + y^2 = 1$ is de normaal $\hat n = \langle x, y, 0\rangle$, een eenheidsvector (unit vector). Werk $\vec F \cdot \hat n$ uit en gebruik $x^2 + y^2 = 1$ om het alleen in $z$ te schrijven.
+
+</Hint>
+
+<Hint>
+
+Voor een cilinder met straal $a$ is het oppervlakte-element (surface element) $dS = a\,dz\,d\theta$. Hier is $a = 1$. De integraal splitst dan in een integraal over $\theta$ en een integraal over $z$.
+
+</Hint>
+
+<Hint>
+
+De integraal over $z$ loopt over de hele reële rechte. Haar integrand is $1/(1 + z^2)$, die een bekende primitieve (antiderivative) heeft.
+
+</Hint>
+
+<Answer id="p1-flux" label="Flux door de cilinder $=$" value="19.74" tolerance="0.05" calc="p1-flux" />
+
+<Solution>
+
+**Het idee.** Schrijf $\vec F \cdot \hat n$ op de cilinder als functie van alleen $z$, neem $dS = dz\,d\theta$ en integreer. De cilinder is oneindig, dus de integraal over $z$ is oneigenlijk (improper), en ze convergeert.
+
+<Step title="De integrand op de cilinder">
+
+Op de cilinder $x^2 + y^2 = 1$ is de eenheidsnormaal die van de as af wijst $\hat n = \langle x, y, 0\rangle$. Dus
+
+<Formula label="Normaalcomponent van het veld" tex="\vec F \cdot \hat n = \frac{x^2 + y^2}{x^2 + y^2 + z^2} = \frac{1}{1 + z^2}" cite="mit" at="Part B, Problem 1 (our own solution)" />
+
+</Step>
+
+<Step title="Het oppervlakte-element">
+
+Voor een cilinder met straal $a$ om de $z$-as gebruikt de les $dS = a\,dz\,d\theta$. Met $a = 1$:
+
+<Formula label="Oppervlakte-element van de eenheidscilinder" tex="dS = dz\,d\theta" cite="reading1" at="Lecture 27, p. 3" />
+
+</Step>
+
+<Step title="De flux">
+
+<Formula label="De flux door de oneindige cilinder" tex="\int\int_S \vec F \cdot \hat n\,dS = \int_0^{2\pi}\!\!\int_{-\infty}^{\infty} \frac{dz}{1 + z^2}\,d\theta = 2\pi\,\Bigl[\arctan z\Bigr]_{-\infty}^{\infty} = 2\pi \cdot \pi = 2\pi^2 \approx 19.74" cite="mit" at="Part B, Problem 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een controle met een veld waarvan we het antwoord kennen. Het omgekeerde-kwadratenveld (inverse-square field) $\vec r/\rho^3$ heeft de flux $4\pi$ door elk gesloten oppervlak (closed surface) dat de oorsprong bevat (dat is het onderwerp van Opgave 3). De cilinder is niet gesloten, maar hij is de limiet van gesloten oppervlakken waar twee verafgelegen schijven bij horen. Door de cilinder is $\vec F \cdot \hat n = 1/(1 + z^2)^{3/2}$, en $\int_{-\infty}^{\infty} dz/(1 + z^2)^{3/2} = 2$, dus de flux is $2\pi \cdot 2 = 4\pi$. Dat is de hele $4\pi$, zoals het hoort, want de twee schijven aan de verre uiteinden dragen in de limiet niets bij. Het veld $\vec r/\rho^2$ neemt langzamer af, dus zijn flux $2\pi^2 = 19.74$ is groter dan $4\pi = 12.57$.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De divergentiestelling op een viervlak" points={8} mit="Part B, Problem 2">
+
+Een viervlak (tetrahedron) heeft de vier hoekpunten (vertices) $P_0 = (0, 0, 0)$, $P_1 = (1, 0, 1)$, $P_2 = (1, 0, -1)$ en $P_3 = (1, 1, 0)$. De vier zijvlakken (faces) worden genoemd naar hun hoekpunten: bijvoorbeeld zijvlak $P_0P_1P_2$.
+
+<Formula label="Het vectorveld van deze opgave" tex="\vec F = y\,\hat i" cite="mit" at="Part B, Problem 2(c), p. 1" />
+
+In de hele opgave is het oppervlak van het viervlak georiënteerd met de normaal naar buiten uit het lichaam (solid).
+
+<Part label="a" points={1}>
+
+De symmetrie $z \to -z$ is een spiegeling (reflection) in het $xy$-vlak. Welke twee zijvlakken worden erdoor verwisseld?
+
+<Hint>
+
+Kijk wat de spiegeling met elk hoekpunt doet. Welke hoekpunten blijven op hun plaats, en welke twee wisselen van plaats?
+
+</Hint>
+
+<Answer id="p2-a" label="De verwisselde zijvlakken zijn"
+  choices={["$P_0P_1P_2$ en $P_1P_2P_3$", "$P_0P_1P_3$ en $P_0P_2P_3$", "$P_0P_1P_3$ en $P_1P_2P_3$", "$P_0P_1P_2$ en $P_0P_2P_3$"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Een symmetrie van het lichaam verwisselt zijn hoekpunten onderling, en een zijvlak gaat over in het zijvlak door de beelden van zijn hoekpunten.
+
+<Step title="Wat er met de hoekpunten gebeurt">
+
+De spiegeling $z \to -z$ laat $P_0 = (0, 0, 0)$ en $P_3 = (1, 1, 0)$ op hun plaats, omdat hun $z$ gelijk is aan $0$. Ze verwisselt $P_1 = (1, 0, 1)$ en $P_2 = (1, 0, -1)$.
+
+</Step>
+
+<Step title="Wat er met de zijvlakken gebeurt">
+
+Zijvlak $P_0P_1P_2$ gaat over in $P_0P_2P_1$, zichzelf: het ligt in het vlak $y = 0$ en de spiegeling keert het alleen om. Zijvlak $P_1P_2P_3$ gaat ook over in zichzelf, omdat het in het vlak $x = 1$ ligt en symmetrisch is ten opzichte van $z = 0$. Zijvlak $P_0P_1P_3$ gaat over in $P_0P_2P_3$, en omgekeerd. De twee zijvlakken die verwisseld worden, zijn dus $P_0P_1P_3$ en $P_0P_2P_3$.
+
+</Step>
+
+<Step title="Controle">
+
+Elk zijvlak wordt genoemd naar drie hoekpunten, dus elk zijvlak is het zijvlak dat één hoekpunt niet bevat. Het zijvlak zonder $P_2$ is $P_0P_1P_3$ en het zijvlak zonder $P_1$ is $P_0P_2P_3$: dat zijn de zijvlakken tegenover de twee hoekpunten die de spiegeling verwisselt. De twee hoekpunten die de spiegeling verwisselt, zijn $P_1$ en $P_2$, dus de zijvlakken zonder die hoekpunten worden verwisseld.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Bepaal voor elk zijvlak een normaalvector (normal vector) die naar buiten wijst. Gebruik de eenvoudigste, geen eenheidsvectoren. Een van de berekeningen kun je vermijden door symmetrie.
+
+Geef de naar buiten gerichte normaal van het zijvlak $P_0P_1P_2$, en die van het zijvlak $P_0P_1P_3$.
+
+<Hint>
+
+Twee zijvlakken liggen in coördinaatvlakken, dus hun normalen kun je direct aflezen. Neem voor de andere twee het uitproduct (cross product) van twee ribben (edges) van het zijvlak.
+
+</Hint>
+
+<Hint>
+
+Een uitproduct geeft een normaal, maar misschien de naar binnen gerichte. Kijk om dat te beslissen naar het vierde hoekpunt, dat niet op het zijvlak ligt: de naar buiten gerichte normaal wijst ervan af.
+
+</Hint>
+
+<Answer id="p2-b-1" label="Naar buiten gerichte normaal van het zijvlak $P_0P_1P_2$:"
+  choices={["$(0, 1, 0)$", "$(0, -1, 0)$", "$(0, 0, 1)$", "$(0, 0, -1)$"]} answer={1} />
+
+<Answer id="p2-b-2" label="Naar buiten gerichte normaal van het zijvlak $P_0P_1P_3$:"
+  choices={["$(1, -1, -1)$", "$(-1, 1, -1)$", "$(1, 1, -1)$", "$(-1, 1, 1)$"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Een normaal op een vlak zijvlak is het uitproduct van twee van zijn ribben. Kies van de twee richtingen die hij kan hebben de richting die van het hoekpunt af wijst dat niet op het zijvlak ligt.
+
+<Step title="Zijvlak $P_0P_1P_2$, in het vlak $y = 0$">
+
+Alle drie de hoekpunten hebben $y = 0$, dus het zijvlak ligt in het $xz$-vlak en zijn normaal is $\pm\hat j$. Het vierde hoekpunt $P_3$ heeft $y = 1 > 0$, dus het ligt aan de positieve kant, en de naar buiten gerichte normaal is $-\hat j = \langle 0, -1, 0\rangle$.
+
+</Step>
+
+<Step title="Zijvlak $P_1P_2P_3$, in het vlak $x = 1$">
+
+Alle drie de hoekpunten hebben $x = 1$. Het vierde hoekpunt $P_0$ heeft $x = 0 < 1$, dus de naar buiten gerichte normaal is $+\hat i = \langle 1, 0, 0\rangle$.
+
+</Step>
+
+<Step title="Zijvlak $P_0P_1P_3$">
+
+Twee ribben vanuit $P_0$ zijn de vector van $P_0$ naar $P_1$, dat is $\langle 1, 0, 1\rangle$, en de vector van $P_0$ naar $P_3$, dat is $\langle 1, 1, 0\rangle$:
+
+<Formula label="Een normaal op het zijvlak $P_0P_1P_3$" tex="\langle 1, 0, 1\rangle \times \langle 1, 1, 0\rangle = \langle 0 \cdot 0 - 1 \cdot 1,\ 1 \cdot 1 - 1 \cdot 0,\ 1 \cdot 1 - 0 \cdot 1\rangle = \langle -1, 1, 1\rangle" cite="mit" at="Part B, Problem 2(b) (our own solution)" />
+
+Het vierde hoekpunt is $P_2 = (1, 0, -1)$. Zijn inproduct (dot product) met de normaal is $-1 + 0 - 1 = -2$, en dat is negatief, dus $P_2$ ligt aan de kant tegenover $\langle -1, 1, 1\rangle$. Dan wijst $\langle -1, 1, 1\rangle$ van $P_2$ af: het is de naar buiten gerichte normaal.
+
+</Step>
+
+<Step title="Zijvlak $P_0P_2P_3$ door symmetrie">
+
+De spiegeling $z \to -z$ verwisselt dit zijvlak met het zijvlak $P_0P_1P_3$ van de vorige stap. Spiegelen van de vector $\langle -1, 1, 1\rangle$ geeft $\langle -1, 1, -1\rangle$. Ook deze wijst naar buiten, omdat de spiegeling het lichaam op zichzelf afbeeldt. De berekening met het uitproduct is zo vermeden.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Als je het uitproduct voor dit zijvlak rechtstreeks berekent: $\langle 1, 0, -1\rangle \times \langle 1, 1, 0\rangle = \langle 1, -1, 1\rangle$. Het vierde hoekpunt is $P_1 = (1, 0, 1)$ en $\langle 1, -1, 1\rangle \cdot P_1 = 2 > 0$, dus $\langle 1, -1, 1\rangle$ wijst naar $P_1$ toe, en de naar buiten gerichte normaal is de tegengestelde, $\langle -1, 1, -1\rangle$, zoals door symmetrie gevonden.
+
+Een tweede controle: de vier naar buiten gerichte oppervlaktevectoren (area vectors: de helft van de uitproducten van twee ribben, naar buiten gericht) moeten opgeteld de nulvector geven, zoals in Opgave 3 van [Opgavenset 1](/courses/18-02/18-02-problem-set-1). Het zijn $\langle 0, -1, 0\rangle$ voor $P_0P_1P_2$ (zijn ribben geven $\langle 1, 0, 1\rangle \times \langle 1, 0, -1\rangle = \langle 0, 2, 0\rangle$, die wordt omgekeerd om naar buiten te wijzen en gehalveerd), $\langle 1, 0, 0\rangle$ voor $P_1P_2P_3$, en $\tfrac12\langle -1, 1, 1\rangle$ en $\tfrac12\langle -1, 1, -1\rangle$ voor de andere twee. Hun som is $\langle 0 + 1 - \tfrac12 - \tfrac12,\ -1 + 0 + \tfrac12 + \tfrac12,\ 0 + 0 + \tfrac12 - \tfrac12\rangle = \langle 0, 0, 0\rangle$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Bepaal de flux van $\vec F = y\,\hat i$ naar buiten door elk zijvlak. Omdat $\vec F$ symmetrisch is onder $z \to -z$, kun je weer één berekening vermijden.
+
+Geef de flux door het zijvlak $P_1P_2P_3$ en door het zijvlak $P_0P_1P_3$, als decimale getallen.
+
+<Hint>
+
+Voor een vlak zijvlak is $\hat n\,dS$ de normaalvector maal een oppervlakte-element in een coördinaatvlak. Voor het zijvlak in het vlak $x = 1$ is de normaal $\hat i$ en het oppervlakte-element $dy\,dz$.
+
+</Hint>
+
+<Hint>
+
+Het zijvlak $P_0P_1P_3$ ligt in een vlak door de oorsprong. Zijn normaal uit onderdeel (b) geeft de vergelijking van het vlak. Los die op naar $y$, zodat het zijvlak een grafiek is boven het $xz$-vlak, en gebruik de formule voor een grafiek uit college 28, met de rollen van de variabelen anders benoemd.
+
+</Hint>
+
+<Hint>
+
+Het vlak is $-x + y + z = 0$, dus $y = x - z$. Het zijvlak is het deel ervan boven de driehoek met de hoekpunten $(0, 0)$, $(1, 1)$ en $(1, 0)$ in het $xz$-vlak. De normaal $\langle -1, 1, 1\rangle$ heeft een positieve $y$-component, en dat is de juiste voor een grafiek boven het $xz$-vlak.
+
+</Hint>
+
+<Answer id="p2-c-1" label="Flux door het zijvlak $P_1P_2P_3$ $=$" value="0.3333" tolerance="0.002" calc="p2-c-1" />
+
+<Answer id="p2-c-2" label="Flux door het zijvlak $P_0P_1P_3$ $=$" value="-0.1667" tolerance="0.002" calc="p2-c-2" />
+
+<Solution>
+
+**Het idee.** Schrijf op elk vlak zijvlak $\vec F \cdot \hat n\,dS$ als $\vec F \cdot \vec N\,dA$, waarin $\vec N$ de naar buiten gerichte normaal uit onderdeel (b) is, zo geschaald dat zijn component langs de projectieas $\pm 1$ is, en $dA$ het oppervlakte-element van de projectie van het zijvlak op een coördinaatvlak.
+
+<Step title="Zijvlak $P_0P_1P_2$, in het vlak $y = 0$">
+
+Op dit zijvlak is $y = 0$, dus $\vec F = \vec 0$ en de flux is $0$.
+
+</Step>
+
+<Step title="Zijvlak $P_1P_2P_3$, in het vlak $x = 1$">
+
+Hier is $\hat n = \hat i$, $dS = dy\,dz$ en $\vec F \cdot \hat n = y$. Het zijvlak is de driehoek in het $yz$-vlak met de hoekpunten $(0, 1)$, $(0, -1)$, $(1, 0)$: voor elke $y$ tussen $0$ en $1$ loopt de hoogte $z$ van $-(1 - y)$ tot $1 - y$.
+
+<Formula label="Flux door het zijvlak $P_1P_2P_3$" tex="\int\int_B y\,dy\,dz = \int_0^1 y \cdot 2(1 - y)\,dy = 2\left(\tfrac12 - \tfrac13\right) = \tfrac13 \approx 0.3333" cite="mit" at="Part B, Problem 2(c) (our own solution)" />
+
+</Step>
+
+<Step title="Zijvlak $P_0P_1P_3$, in het vlak $y = x - z$">
+
+Het vlak door de oorsprong met de normaal $\langle -1, 1, 1\rangle$ is $-x + y + z = 0$, en dat geeft $y = x - z$. Het zijvlak is een grafiek boven het $xz$-vlak. De projecties van $P_0$, $P_1$ en $P_3$ op het $xz$-vlak zijn de punten $(0, 0)$, $(1, 1)$ en $(1, 0)$: de driehoek met $0 \le z \le x \le 1$. Voor een grafiek $y = f(x, z)$ is de normaal $\hat n\,dS = \langle -f_x, 1, -f_z\rangle\,dx\,dz$ (de formule voor een grafiek uit de les, met de rollen van de variabelen anders benoemd). Hier is $f_x = 1$ en $f_z = -1$, dus $\hat n\,dS = \langle -1, 1, 1\rangle\,dx\,dz$, met een positieve $y$-component: dat is de naar buiten gerichte richting uit onderdeel (b).
+
+<Formula label="Normaal maal oppervlakte-element van het zijvlak $P_0P_1P_3$" tex="\vec F \cdot \hat n\,dS = y\,\hat i \cdot \langle -1, 1, 1\rangle\,dx\,dz = -y\,dx\,dz = -(x - z)\,dx\,dz" cite="reading1" at="Lecture 28, p. 3" />
+
+<Formula label="Flux door het zijvlak $P_0P_1P_3$" tex="\int_0^1\!\!\int_0^x -(x - z)\,dz\,dx = -\int_0^1 \frac{x^2}{2}\,dx = -\frac16 \approx -0.1667" cite="mit" at="Part B, Problem 2(c) (our own solution)" />
+
+</Step>
+
+<Step title="Zijvlak $P_0P_2P_3$ door symmetrie">
+
+Het veld $y\,\hat i$ verandert niet onder $z \to -z$, en de spiegeling verwisselt de zijvlakken $P_0P_1P_3$ en $P_0P_2P_3$. Dus de flux door $P_0P_2P_3$ is ook $-1/6$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De vier fluxen zijn $0$, $\tfrac13$, $-\tfrac16$ en $-\tfrac16$. Opgeteld geven ze $0$. Dat zal onderdeel (d) verklaren: de divergentie (divergence) van $y\,\hat i$ is $0$.
+
+Een test van de methode met een ander veld, $\vec G = x\,\hat i$, waarvan de divergentie $1$ is, zodat de totale flux naar buiten gelijk moet zijn aan het volume van het viervlak. Het volume is $\tfrac16$ van de absolute waarde van de determinant van de drie ribben vanuit $P_0$: $\tfrac16 |\det(\langle 1, 0, 1\rangle, \langle 1, 0, -1\rangle, \langle 1, 1, 0\rangle)| = \tfrac16 \cdot 2 = \tfrac13$. De flux van $\vec G$ is $0$ door $P_0P_1P_2$ ($\hat n = -\hat j$), dan $1$ door $P_1P_2P_3$ (het veld is daar $\hat i$, de oppervlakte van het zijvlak is $1$), en $-\int\!\!\int x\,dz\,dx = -\tfrac13$ door elk van de twee schuine zijvlakken: $0 + 1 - \tfrac13 - \tfrac13 = \tfrac13$, en dat is het volume.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Ga de divergentiestelling na voor het viervlak en het veld $\vec F = y\,\hat i$ door beide kanten van de formule te berekenen.
+
+<Hint>
+
+De linkerkant is de totale flux naar buiten, de som over de vier zijvlakken. Daarvoor heb je alles al. De rechterkant is de drievoudige integraal (triple integral) van de divergentie over het lichaam.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Bereken de twee kanten apart en ga na dat ze overeenkomen.
+
+<Step title="De kant van het oppervlak">
+
+De totale flux naar buiten is de som van de vier fluxen uit onderdeel (c):
+
+<Formula label="Flux uit het viervlak" tex="\int\int_S \vec F \cdot \hat n\,dS = 0 + \tfrac13 - \tfrac16 - \tfrac16 = 0" cite="mit" at="Part B, Problem 2(d) (our own solution)" />
+
+</Step>
+
+<Step title="De kant van het volume">
+
+De divergentie van $\vec F = \langle y, 0, 0\rangle$ is $\partial y/\partial x + 0 + 0 = 0$. Dus de drievoudige integraal is nul, welk gebied (region) het ook is:
+
+<Formula label="Divergentiestelling, de kant van het volume" tex="\int\int\int_D \operatorname{div}\vec F\,dV = \int\int\int_D 0\,dV = 0" cite="reading1" at="Lecture 28, p. 4" />
+
+De twee kanten zijn gelijk, $0 = 0$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een som van fluxen die precies nul geeft, is een sterke controle op de drie afzonderlijke waarden, omdat het verschillende getallen zijn: een fout in een ervan zou hier zichtbaar worden. De controle met $\vec G = x\,\hat i$ aan het eind van onderdeel (c) laat zien dat de methode het juiste antwoord geeft als de divergentie niet nul is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Het omgekeerde-kwadratenveld van een gradiënt" points={5} mit="Part B, Problem 3">
+
+Zij $f(x, y, z) = 1/\rho = (x^2 + y^2 + z^2)^{-1/2}$ en $\vec F = \nabla f$.
+
+<Part label="a" points={2}>
+
+Bereken $\vec F$ en beschrijf het vectorveld meetkundig.
+
+Typ de $x$-component van $\vec F$ als formule in $x$, $y$ en $z$.
+
+<Hint>
+
+Schrijf $f = (x^2 + y^2 + z^2)^{-1/2}$ en gebruik de kettingregel (chain rule) voor de partiële afgeleide (partial derivative) naar $x$.
+
+</Hint>
+
+<Hint>
+
+De $y$- en $z$-componenten volgen met dezelfde stappen, dus het hele veld is $\vec F = (\ldots)\,\langle x, y, z\rangle$. Vergelijk dat met de plaatsvector (position vector) $\vec r = \langle x, y, z\rangle$, die naar buiten wijst.
+
+</Hint>
+
+<Answer id="p3-a-x" label="$F_x =$" expr="-x/(x^2 + y^2 + z^2)^(3/2)"
+  vars={{ x: [0.5, 1.5], y: [0.3, 1.2], z: [0.4, 1.4] }}
+  mistakes={[
+    { expr: "x/(x^2 + y^2 + z^2)^(3/2)", hint: "Controleer het teken. De functie 1/rho wordt kleiner als je naar buiten gaat, dus haar gradiënt wijst naar de oorsprong: de component heeft het tegengestelde teken van x." },
+    { expr: "-x/(x^2 + y^2 + z^2)^(1/2)", hint: "De exponent klopt niet. De afgeleide van u^(-1/2) is -1/2 u^(-3/2) maal de afgeleide van u = x^2 + y^2 + z^2, en die is 2x. De macht van de som is -3/2, niet -1/2." },
+    { expr: "-x/(x^2 + y^2 + z^2)", hint: "Een macht van de som x^2 + y^2 + z^2 wordt bij elke keer differentiëren één kleiner: van -1/2 naar -3/2. Jouw noemer heeft de macht 1." },
+    { expr: "-2*x/(x^2 + y^2 + z^2)^(3/2)", hint: "De factor 2 uit de afgeleide van x^2 + y^2 + z^2 valt weg tegen de factor 1/2 uit de macht -1/2." }
+  ]} />
+
+<Answer id="p3-a-geo" label="Het vectorveld $\vec F$ is"
+  choices={["radiaal, naar buiten gericht, met lengte 1/ρ²", "radiaal, naar binnen gericht, met lengte 1/ρ²", "radiaal, naar binnen gericht, met lengte 1/ρ", "rakend aan de boloppervlakken om de oorsprong, met lengte 1/ρ²"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Differentieer $f$ met de kettingregel. De drie componenten hebben dezelfde vorm, dus het veld is een scalaire functie maal de plaatsvector.
+
+<Step title="De partiële afgeleiden">
+
+Met $\rho^2 = x^2 + y^2 + z^2$ geeft de kettingregel
+
+<Formula label="De partiële afgeleide naar $x$" tex="f_x = -\tfrac12\,(x^2 + y^2 + z^2)^{-3/2} \cdot 2x = -\frac{x}{\rho^3}" cite="mit" at="Part B, Problem 3(a) (our own solution)" />
+
+en op dezelfde manier $f_y = -y/\rho^3$ en $f_z = -z/\rho^3$.
+
+</Step>
+
+<Step title="Het veld">
+
+<Formula label="De gradiënt van $1/\rho$" tex="\vec F = \nabla\frac1\rho = -\frac{\langle x, y, z\rangle}{\rho^3} = -\frac{\vec r}{\rho^3}" cite="mit" at="Part B, Problem 3(a) (our own solution)" />
+
+</Step>
+
+<Step title="Het beeld">
+
+De vector $\vec r/\rho$ is de eenheidsvector die van de oorsprong af wijst. Dus $\vec F = -\dfrac{1}{\rho^2}\cdot\dfrac{\vec r}{\rho}$ wijst recht naar de oorsprong, en zijn lengte is 1/ρ²: het veld wordt zwakker met het kwadraat van de afstand. Het heeft de vorm van het gravitatieveld (gravitational field) van een puntmassa (point mass), dat per eenheid van massa $-GM\vec r/\rho^3$ is, en van het elektrisch veld (electric field) van een puntlading (point charge), met het teken van de lading omgekeerd.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het veld is de gradiënt (gradient) van 1/ρ, dus het wijst in de richting waarin 1/ρ het snelst toeneemt, en dat is naar de oorsprong. Het moet loodrecht staan op de niveauoppervlakken (level surfaces) van 1/ρ, de boloppervlakken (spheres) om de oorsprong, en dat doet het, omdat het radiaal is. In het punt $(1, 0, 0)$ is $\vec F = \langle -1, 0, 0\rangle$, en een stap van $0.001$ naar de oorsprong verandert 1/ρ van $1$ in $1/0.999 = 1.001001$, een toename van $0.001$ bij de lengte $1$ van de gradiënt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={1}>
+
+Bepaal de flux van $\vec F$ door het boloppervlak met straal $a$ en middelpunt in de oorsprong. Neem de normaal $\hat n$ naar buiten gericht (onze toevoeging: MIT zegt niet welke kant). Typ de flux als formule; die mag $a$ bevatten. Typ `pi` voor $\pi$.
+
+<Hint>
+
+Gebruik $\vec F = -\vec r/\rho^3$ op het boloppervlak, waar $\rho = a$. Wat is $\vec F \cdot \hat n$ daar, met $\hat n = \vec r/a$?
+
+</Hint>
+
+<Hint>
+
+Als $\vec F \cdot \hat n$ in elk punt van het boloppervlak dezelfde waarde heeft, is de flux die waarde maal de oppervlakte van het boloppervlak, $4\pi a^2$.
+
+</Hint>
+
+<Answer id="p3-b" label="Flux door het boloppervlak met straal $a$ $=$" expr="-4*pi"
+  vars={{ a: [0.5, 3] }}
+  names={{ a: "a" }}
+  mistakes={[
+    { expr: "4*pi", hint: "Controleer het teken. Het veld wijst naar de oorsprong en de normaal wijst ervan af, dus het inproduct van F en n is negatief." },
+    { expr: "-4*pi*a^2", hint: "Hier is de lengte van het veld als 1 genomen. Op afstand a is de lengte van het veld 1/a^2, en dat valt weg tegen de oppervlakte van het boloppervlak." },
+    { expr: "-4*pi/a^2", hint: "Dit is de lengte van het veld op afstand a maal 4 pi, maar de flux is de lengte van het veld maal de hele oppervlakte 4 pi a^2." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Op het boloppervlak staat het veld loodrecht op het oppervlak en heeft het in elk punt dezelfde lengte, dus de flux is een product.
+
+<Step title="De integrand">
+
+Op het boloppervlak met straal $a$ is de naar buiten gerichte eenheidsnormaal $\hat n = \vec r/a$, en $\rho = a$:
+
+<Formula label="Normaalcomponent van het veld op het boloppervlak" tex="\vec F \cdot \hat n = -\frac{\vec r}{a^3}\cdot\frac{\vec r}{a} = -\frac{|\vec r|^2}{a^4} = -\frac{1}{a^2}" cite="mit" at="Part B, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="De flux">
+
+De waarde is in elk punt dezelfde, dus de flux is die waarde maal de oppervlakte $4\pi a^2$:
+
+<Formula label="Flux door het boloppervlak" tex="\int\int_S \vec F \cdot \hat n\,dS = -\frac{1}{a^2}\cdot 4\pi a^2 = -4\pi" cite="mit" at="Part B, Problem 3(b) (our own solution)" />
+
+De flux hangt niet af van $a$. Het zwakker worden van het veld met het kwadraat van de afstand heft de groei van de oppervlakte precies op.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De methode is die van college 27, waar de flux van $\langle x, y, z\rangle$ uit een boloppervlak wordt berekend uit $\vec F \cdot \hat n = a$ en de oppervlakte. Voor het veld van deze opgave is de factor in plaats daarvan $-1/a^2$. Het teken is negatief omdat het hele veld naar binnen stroomt, en de eenheid is die van een zuiver getal, omdat $1/a^2$ maal een oppervlakte dimensieloos is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Laat zien dat $\operatorname{div}\vec F = 0$. Is het antwoord van onderdeel (b) in tegenspraak met de divergentiestelling? Leg uit.
+
+De eerste vraag heeft geen antwoordvak: het is een berekening die je moet laten zien. De tweede is een meerkeuzevraag.
+
+<Hint>
+
+Differentieer voor de divergentie elke component van $-\vec r/\rho^3$ naar zijn eigen variabele, met de productregel (product rule): $x$ maal een macht van $\rho$, en $\rho$ zelf hangt af van $x$. Bereken de drie termen en tel ze op.
+
+</Hint>
+
+<Hint>
+
+De divergentiestelling zegt dat de flux uit een gesloten oppervlak gelijk is aan de integraal van de divergentie over het lichaam erbinnen, en ze stelt een voorwaarde aan het veld. Voldoet $\vec F$ overal binnen het boloppervlak aan die voorwaarde?
+
+</Hint>
+
+<Answer id="p3-c" label="Is onderdeel (b) in tegenspraak met de divergentiestelling?"
+  choices={["Ja: de flux zou nul moeten zijn, dus een van de twee berekeningen is fout", "Nee: het veld is niet gedefinieerd in de oorsprong, die binnen het boloppervlak ligt, dus de stelling is niet van toepassing", "Nee: de divergentiestelling geldt alleen voor boloppervlakken met straal 1", "Nee: een veld met divergentie nul heeft altijd een negatieve flux"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Bereken de drie partiële afgeleiden en tel ze op. Lees daarna in de divergentiestelling wat ze vereist.
+
+<Step title="De divergentie">
+
+De $x$-component van $\vec F$ is $-x\rho^{-3}$, met $\rho^2 = x^2 + y^2 + z^2$ en $\partial\rho/\partial x = x/\rho$. Met de productregel:
+
+<Formula label="Eén term van de divergentie" tex="\frac{\partial}{\partial x}\left(-x\rho^{-3}\right) = -\rho^{-3} + 3x\rho^{-4}\cdot\frac{x}{\rho} = -\frac{1}{\rho^3} + \frac{3x^2}{\rho^5}" cite="mit" at="Part B, Problem 3(c) (our own solution)" />
+
+De termen voor $y$ en $z$ hebben dezelfde vorm, met $y^2$ en $z^2$ in de laatste breuk. De drie opgeteld:
+
+<Formula label="De divergentie van $\vec F$" tex="\operatorname{div}\vec F = -\frac{3}{\rho^3} + \frac{3(x^2 + y^2 + z^2)}{\rho^5} = -\frac{3}{\rho^3} + \frac{3}{\rho^3} = 0" cite="mit" at="Part B, Problem 3(c) (our own solution)" />
+
+Dit geldt in elk punt behalve de oorsprong, waar $\rho = 0$ en de uitdrukkingen niet gedefinieerd zijn.
+
+</Step>
+
+<Step title="De schijnbare tegenspraak">
+
+De divergentiestelling zegt $\int\int_S \vec F \cdot \hat n\,dS = \int\int\int_D \operatorname{div}\vec F\,dV$. Met $\operatorname{div}\vec F = 0$ zou de rechterkant $0$ zijn, maar onderdeel (b) geeft $-4\pi$ voor de linkerkant.
+
+Er is geen tegenspraak, omdat de stelling een voorwaarde heeft: $\vec F$ moet gedefinieerd zijn, met continue afgeleiden, in elk punt van het lichaam $D$, ook binnenin. Het boloppervlak van onderdeel (b) omsluit de oorsprong, waar $\vec F$ niet gedefinieerd is en oneindig groot wordt. Dus de stelling is op dat lichaam niet van toepassing. De hele flux van $-4\pi$ komt van dat ene punt in de oorsprong. Het is een puntbron (point source), hier een "put" (sink) omdat het teken negatief is, en zijn sterkte zit in één punt geconcentreerd, waar de divergentie geen waarde heeft die je kunt integreren.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Als een gesloten oppervlak de oorsprong niet omsluit, geldt de voorwaarde wel, en de stelling geeft een flux van $0$: al het veld dat het boloppervlak in gaat, gaat er ook weer uit. En het antwoord $-4\pi$ is hetzelfde voor elk gesloten oppervlak dat de oorsprong omsluit. Dat is de wet van Gauss (Gauss's law) voor de zwaartekracht: de flux van het gravitatieveld uit een gesloten oppervlak hangt alleen af van de massa binnenin, en niet van het oppervlak.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Harmonische functies liggen vast door hun randwaarden" points={6} mit="Part B, Problem 4">
+
+De **laplaciaan** (Laplacian) van een functie $f$ is $\nabla^2 f = f_{xx} + f_{yy} + f_{zz}$. Een functie $f$ is **harmonisch** (harmonic) als ze voldoet aan de vergelijking van Laplace (Laplace equation) $\nabla^2 f = 0$.
+
+In alle vier de onderdelen is $S$ een gesloten oppervlak dat een gebied $D$ begrenst, met de normaal $\hat n$ naar buiten uit $D$ gericht, en heeft $f$ continue tweede afgeleiden binnen $D$ (en op $S$). Deze opgave heeft geen antwoordvakken: elk onderdeel vraagt je een resultaat te laten zien, dus je beoordeelt elk onderdeel zelf aan de hand van zijn uitwerking.
+
+<Part label="a" points={1}>
+
+Laat zien dat
+
+<Formula label="Flux van een gradiënt" tex="\int\int_S \nabla f \cdot \hat n\,dS = \int\int\int_D \nabla^2 f\,dV" cite="mit" at="Part B, Problem 4(a), p. 2" />
+
+In het bijzonder is de flux van de gradiënt van een harmonische functie door een gesloten oppervlak altijd nul.
+
+<Hint>
+
+Pas de divergentiestelling toe op een geschikt vectorveld. Dat veld is de gradiënt van $f$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De divergentie van een gradiënt is de laplaciaan.
+
+<Step title="De divergentie van de gradiënt">
+
+Voor $\vec F = \nabla f = \langle f_x, f_y, f_z\rangle$:
+
+<Formula label="Divergentie van een gradiënt" tex="\operatorname{div}\nabla f = \frac{\partial f_x}{\partial x} + \frac{\partial f_y}{\partial y} + \frac{\partial f_z}{\partial z} = f_{xx} + f_{yy} + f_{zz} = \nabla^2 f" cite="reading2" at="Lecture 29, p. 1" />
+
+</Step>
+
+<Step title="De divergentiestelling">
+
+Het veld $\nabla f$ heeft continue eerste afgeleiden binnen $D$, omdat $f$ continue tweede afgeleiden heeft. Dus de divergentiestelling is erop van toepassing:
+
+<Formula label="De divergentiestelling voor de gradiënt" tex="\int\int_S \nabla f \cdot \hat n\,dS = \int\int\int_D \operatorname{div}\nabla f\,dV = \int\int\int_D \nabla^2 f\,dV" cite="reading1" at="Lecture 28, p. 4" />
+
+Als $f$ harmonisch is, dan is $\nabla^2 f = 0$ overal in $D$, en is de rechterkant nul: de flux van haar gradiënt door een gesloten oppervlak is nul.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een test: $f = x^2 + y^2 - 2z^2$ is harmonisch, omdat $2 + 2 - 4 = 0$. Op het boloppervlak met straal één is $\nabla f \cdot \hat n = \langle 2x, 2y, -4z\rangle \cdot \langle x, y, z\rangle = 2x^2 + 2y^2 - 4z^2$. Door symmetrie zijn de integralen van $x^2$, $y^2$ en $z^2$ over het boloppervlak gelijk, dus de flux is de gemeenschappelijke waarde van de integraal maal $2 + 2 - 4 = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Laat zien dat
+
+<Formula label="Flux van $f\,\nabla f$" tex="\int\int_S f\,\nabla f \cdot \hat n\,dS = \int\int\int_D \left(f\,\nabla^2 f + |\nabla f|^2\right) dV" cite="mit" at="Part B, Problem 4(b), p. 2" />
+
+<Hint>
+
+Gebruik weer de divergentiestelling, nu voor het veld $f\,\nabla f$, de gradiënt vermenigvuldigd met de functie zelf.
+
+</Hint>
+
+<Hint>
+
+Differentieer voor de divergentie van $f\,\nabla f$ elke component $f f_x$, $f f_y$, $f f_z$ met de productregel.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Pas de divergentiestelling toe op $f\,\nabla f$ en gebruik de productregel voor de divergentie.
+
+<Step title="De divergentie van $f\,\nabla f$">
+
+De $x$-component van $f\,\nabla f$ is $f f_x$. Met de productregel is $\partial(f f_x)/\partial x = f_x^2 + f f_{xx}$. Hetzelfde geldt voor $y$ en $z$. Opgeteld:
+
+<Formula label="Divergentie van $f\,\nabla f$" tex="\operatorname{div}(f\,\nabla f) = f_x^2 + f_y^2 + f_z^2 + f\,(f_{xx} + f_{yy} + f_{zz}) = |\nabla f|^2 + f\,\nabla^2 f" cite="mit" at="Part B, Problem 4(b) (our own solution)" />
+
+</Step>
+
+<Step title="De divergentiestelling">
+
+Het veld $f\,\nabla f$ heeft continue eerste afgeleiden in $D$. Dus
+
+<Formula label="De divergentiestelling voor $f\,\nabla f$" tex="\int\int_S f\,\nabla f \cdot \hat n\,dS = \int\int\int_D \operatorname{div}(f\,\nabla f)\,dV = \int\int\int_D \left(f\,\nabla^2 f + |\nabla f|^2\right) dV" cite="reading1" at="Lecture 28, p. 4" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Als $f = 1$, is de linkerkant $0$, omdat $\nabla f = \vec 0$, en de rechterkant is $0$ omdat $\nabla^2 f = 0$ en $|\nabla f|^2 = 0$. Voor $f = x$ in de eenheidskubus (unit cube) $0 \le x, y, z \le 1$: de linkerkant is de flux van $x\,\hat i$, en die is $0$ door de vijf zijvlakken waar de normaal $-\hat i$ is (bij $x = 0$, waar $f = 0$) of loodrecht op $\hat i$ staat, en $1$ door het zijvlak $x = 1$. De rechterkant is $\int\int\int_D (0 + 1)\,dV = 1$. Beide kanten zijn $1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Gebruik het resultaat van onderdeel (b) om te laten zien dat als $f$ overal in $D$ harmonisch is en $f$ in elk punt van de rand (boundary) $S$ nul is, $f$ overal in $D$ nul is. Laat eerst zien dat $\nabla f = \vec 0$.
+
+<Hint>
+
+Vul $\nabla^2 f = 0$ en $f = 0$ op $S$ in in de formule van onderdeel (b). Wat blijft er aan elke kant over?
+
+</Hint>
+
+<Hint>
+
+Een integraal van een continue functie die nooit negatief is, kan alleen nul zijn als de functie in elk punt nul is. Gebruik daarna dat $\nabla f = \vec 0$ betekent dat $f$ niet verandert.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De formule van onderdeel (b) wordt de uitspraak dat de integraal van $|\nabla f|^2$ nul is.
+
+<Step title="Beide kanten van de formule">
+
+Op $S$ geldt $f = 0$, dus de linkerkant van de formule van onderdeel (b) is de integraal van nul over $S$: ze is $0$. Aan de rechterkant is $\nabla^2 f = 0$ in $D$, dus de term met $f\,\nabla^2 f$ valt weg:
+
+<Formula label="De integraal van het kwadraat van de gradiënt" tex="0 = \int\int\int_D |\nabla f|^2\,dV" cite="mit" at="Part B, Problem 4(c) (our own solution)" />
+
+</Step>
+
+<Step title="De gradiënt is nul">
+
+De integrand $|\nabla f|^2 = f_x^2 + f_y^2 + f_z^2$ is continu en nooit negatief. Als hij in één punt positief was, zou hij positief zijn in een kleine bol om dat punt, en zou de integraal positief zijn. Dus $|\nabla f|^2 = 0$ in elk punt, en dat betekent $\nabla f = \vec 0$ in heel $D$.
+
+</Step>
+
+<Step title="$f$ is nul">
+
+Een functie waarvan de gradiënt overal in een gebied uit één stuk nul is, is daar constant: al haar partiële afgeleiden zijn nul, dus ze verandert langs geen enkele weg. Door de continuïteit is die constante de waarde $0$ die $f$ op de rand heeft. Dus $f = 0$ overal in $D$. (Als $D$ uit meerdere losse stukken bestaat, geldt de redenering voor elk stuk, omdat elk stuk een randdeel heeft waar $f = 0$.)
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een harmonische functie die niet nul is, kan niet op de hele rand van een bol nul zijn: bijvoorbeeld $f = x$ is harmonisch, en op het boloppervlak met straal één is ze alleen nul op een cirkel, niet overal. De functie $f = x^2 - y^2$ is harmonisch en is nul op de vlakken $y = \pm x$, maar die vlakken omsluiten geen begrensd gebied, dus het resultaat wordt niet geschonden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={1}>
+
+Leid af dat als twee functies $f$ en $g$ overal in $D$ harmonisch zijn en $f = g$ op de rand $S$, dan $f = g$ overal in $D$.
+
+<Hint>
+
+Bekijk het verschil $f - g$. Welke eigenschappen heeft het?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Het verschil van twee harmonische functies is harmonisch, en het vorige onderdeel is erop van toepassing.
+
+<Step title="Het verschil">
+
+Zij $h = f - g$. De laplaciaan is lineair: $\nabla^2 h = \nabla^2 f - \nabla^2 g = 0 - 0 = 0$, dus $h$ is harmonisch in $D$. Op de rand $S$ geldt $f = g$, dus daar is $h = 0$.
+
+</Step>
+
+<Step title="Pas onderdeel (c) toe">
+
+Volgens onderdeel (c) is $h = 0$ overal in $D$, en dat is $f = g$. In woorden: een harmonische functie binnen een gebied ligt vast door haar waarden op de rand. Dit is de eenduidigheid (uniqueness) van de oplossing van de vergelijking van Laplace bij gegeven randwaarden (boundary values).
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een voorbeeld: de temperatuur in een kamer in een stationaire toestand (steady state) voldoet aan de vergelijking van Laplace (dit is de diffusievergelijking van college 29 met $\partial u/\partial t = 0$). Het resultaat zegt dat als je de temperatuur van de wanden vastlegt, de temperatuur overal binnen vastligt. Het zegt niet dat zo'n functie bestaat, alleen dat er hoogstens één is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Arbeid langs een schroeflijn, conservatieve velden en een potentiaal" points={5} mit="Part B, Problem 5">
+
+Hier zijn een vectorveld met twee constanten $a$ en $b$, en een schroeflijn (helix):
+
+<Formula label="Het veld en de schroeflijn" tex="\vec F = (a\sin z + b\,x y^2)\,\hat i + 2x^2 y\,\hat j + (x\cos z - z^2)\,\hat k, \qquad x = \cos t,\ y = \sin t,\ z = t" cite="mit" at="Part B, Problem 5, p. 2" />
+
+<Part label="a" points={2}>
+
+Bereken, uitgedrukt in de constanten $a$ en $b$, de arbeid (work) die $\vec F$ verricht langs het deel van de schroeflijn van $(1, 0, 0)$ tot $(1, 0, 2\pi)$.
+
+Typ de arbeid als formule in $a$ en $b$. Typ `pi` voor $\pi$.
+
+<Hint>
+
+Vul $x = \cos t$, $y = \sin t$, $z = t$ in in het veld, en vul $dx = -\sin t\,dt$, $dy = \cos t\,dt$, $dz = dt$ in in $\vec F \cdot d\vec r = P\,dx + Q\,dy + R\,dz$. Welke waarden van $t$ geven de twee eindpunten?
+
+</Hint>
+
+<Hint>
+
+Je krijgt een som van vijf integralen over $0 \le t \le 2\pi$. Twee ervan zijn een macht van de sinus maal de cosinus, of omgekeerd; die doe je het best met de substitutie $u = \sin t$ of $u = \cos t$.
+
+</Hint>
+
+<Answer id="p5-a" label="Arbeid $=$" expr="pi*(1 - a) - 8*pi^3/3"
+  vars={{ a: [0.5, 2], b: [0.5, 2] }}
+  names={{ a: "a", b: "b" }}
+  mistakes={[
+    { expr: "pi*(1 + a) - 8*pi^3/3", hint: "Controleer het teken van de term met a. De i-component wordt vermenigvuldigd met dx = -sin t dt, dus de term is -a sin^2 t, en die integreert tot -a pi." },
+    { expr: "-pi*a - 8*pi^3/3", hint: "De k-component draagt ook bij: R dz = (cos^2 t - t^2) dt. Het deel cos^2 t is over een hele periode niet nul: het integreert tot pi." },
+    { expr: "pi*(1 - a) + 8*pi^3/3", hint: "De k-component is x cos z - z^2, dus de laatste term is min t^2, met een minteken." },
+    { expr: "pi*(1 - a) - 2*pi^3/3", hint: "De integraal van t^2 van 0 tot 2 pi is (2 pi)^3 / 3, en de bovengrens wordt tot de derde macht verheven: 8 pi^3 / 3." },
+    { expr: "pi*(1 - a) - 8*pi^3/3 + b*pi", hint: "Jouw antwoord hangt af van b. De b-term van de arbeid is -b cos t sin^3 t, en over een hele periode is zijn integraal nul, omdat de functie oneven is ten opzichte van het punt t = pi." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Druk $\vec F \cdot d\vec r$ uit in de ene parameter $t$ en integreer van $t = 0$ tot $t = 2\pi$, zoals in college 30.
+
+<Step title="De integrand">
+
+De componenten van het veld langs de schroeflijn zijn $P = a\sin t + b\cos t\sin^2 t$, $Q = 2\cos^2 t\sin t$ en $R = \cos^2 t - t^2$, en $d\vec r = \langle -\sin t, \cos t, 1\rangle\,dt$. Dus
+
+<Formula label="Arbeid als integraal over $t$" tex="W = \int_0^{2\pi}\left(-a\sin^2 t - b\cos t\sin^3 t + 2\cos^3 t\sin t + \cos^2 t - t^2\right) dt" cite="reading3" at="Lecture 30, p. 1" />
+
+De eindpunten zijn $t = 0$ in $(1, 0, 0)$ en $t = 2\pi$ in $(1, 0, 2\pi)$.
+
+</Step>
+
+<Step title="De vijf integralen">
+
+Over een hele periode is $\int_0^{2\pi}\sin^2 t\,dt = \pi$ en $\int_0^{2\pi}\cos^2 t\,dt = \pi$. De termen $\cos t\sin^3 t$ en $\cos^3 t\sin t$ zijn de afgeleiden van $\tfrac14\sin^4 t$ en $-\tfrac14\cos^4 t$, die bij $t = 0$ en $t = 2\pi$ dezelfde waarde hebben, dus beide integralen zijn $0$. En $\int_0^{2\pi} t^2\,dt = (2\pi)^3/3 = 8\pi^3/3$.
+
+<Formula label="De arbeid langs de schroeflijn" tex="W = -a\pi - b \cdot 0 + 2 \cdot 0 + \pi - \frac{8\pi^3}{3} = \pi\,(1 - a) - \frac{8\pi^3}{3}" cite="mit" at="Part B, Problem 5(a) (our own solution)" />
+
+De constante $b$ valt weg.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor $a = 1$ is de arbeid $-8\pi^3/3 = -82.68$, wat $b$ ook is. Onderdeel (b) laat zien dat het veld conservatief (conservative) is voor $a = 1$ en $b = 2$, en onderdeel (c) vindt dezelfde waarde op een andere manier. Een numerieke integratie van de integrand met vijf termen over $0 \le t \le 2\pi$ voor andere waarden van $a$ en $b$ komt overeen met de formule.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={1}>
+
+Bereken $\operatorname{curl}\vec F$. Voor welke waarden van $a$ en $b$ is het vectorveld $\vec F$ conservatief?
+
+Geef de waarden van $a$ en van $b$ als decimale getallen.
+
+<Hint>
+
+De rotatie van $\langle P, Q, R\rangle$ is $\langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle$. Bereken haar drie componenten voor dit veld.
+
+</Hint>
+
+<Hint>
+
+Het veld is gedefinieerd in de hele ruimte, en die heeft geen gaten. Het is dus conservatief als de rotatie de nulvector is, voor alle $x$, $y$, $z$. Elke component van de rotatie moet als functie nul zijn.
+
+</Hint>
+
+<Answer id="p5-b-a" label="$a =$" value="1" tolerance="0.01" calc="p5-b-a" />
+
+<Answer id="p5-b-b" label="$b =$" value="2" tolerance="0.01" calc="p5-b-b" />
+
+<Solution>
+
+**Het idee.** Op een gebied zonder gaten is een veld conservatief dan en slechts dan als zijn rotatie nul is. Bereken de rotatie en kijk wat dat van $a$ en $b$ vraagt.
+
+<Step title="De rotatie">
+
+Met $P = a\sin z + b\,x y^2$, $Q = 2x^2 y$ en $R = x\cos z - z^2$:
+
+<Formula label="De rotatie van $\vec F$" tex="\operatorname{curl}\vec F = \langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle = \langle 0,\ (a - 1)\cos z,\ (4 - 2b)\,x y\rangle" cite="reading3" at="Lecture 30, p. 1" />
+
+Hier is $R_y = 0$ en $Q_z = 0$; $P_z = a\cos z$ en $R_x = \cos z$; $Q_x = 4xy$ en $P_y = 2b\,x y$.
+
+</Step>
+
+<Step title="Wanneer ze nul is">
+
+De tweede component $(a - 1)\cos z$ is alleen dan voor alle $z$ nul als $a = 1$. De derde component $(4 - 2b)\,x y$ is alleen dan voor alle $x$ en $y$ nul als $b = 2$. De ruimte heeft geen gaten, dus voor deze waarden is het veld conservatief (de test van college 30).
+
+<Formula label="Waarden voor een conservatief veld" tex="a = 1, \qquad b = 2" cite="mit" at="Part B, Problem 5(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Met $a = 1$ en $b = 2$ is het veld $\langle \sin z + 2xy^2,\ 2x^2 y,\ x\cos z - z^2\rangle$, en de drie voorwaarden $P_y = Q_x$, $P_z = R_x$, $Q_z = R_y$ luiden $4xy = 4xy$, $\cos z = \cos z$ en $0 = 0$. Ze gelden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Neem voor $a$ en $b$ de waarden uit onderdeel (b). Bepaal met een systematische methode een potentiaalfunctie (potential function) voor $\vec F$, en controleer het antwoord van onderdeel (a) met de hoofdstelling van de integraalrekening (fundamental theorem of calculus) voor lijnintegralen.
+
+Typ de potentiaal $f$ als formule in $x$, $y$ en $z$, met de constante zo gekozen dat $f(0, 0, 0) = 0$ (onze toevoeging, zodat het antwoord eenduidig is). Geef daarna de arbeid van $(1, 0, 0)$ tot $(1, 0, 2\pi)$ als decimaal getal.
+
+<Hint>
+
+Integreer $f_x = P$ naar $x$. De integratieconstante mag afhangen van $y$ en $z$: noem haar $g(y, z)$. Vergelijk daarna $f_y$ met $Q$ om $g_y$ te vinden, enzovoort.
+
+</Hint>
+
+<Hint>
+
+Na de stap voor $y$ is de onbekende een functie van alleen $z$. Haar afgeleide is wat er van $R$ overblijft als je $x\cos z$ eraf haalt.
+
+</Hint>
+
+<Hint>
+
+Gebruik voor de arbeid $\int_{P_0}^{P_1} \nabla f \cdot d\vec r = f(P_1) - f(P_0)$ met de eindpunten van de schroeflijn.
+
+</Hint>
+
+<Answer id="p5-c-f" label="$f(x, y, z) =$" expr="x*sin(z) + x^2*y^2 - z^3/3"
+  vars={{ x: [0.5, 1.5], y: [0.3, 1.2], z: [0.4, 1.4] }}
+  mistakes={[
+    { expr: "x*sin(z) + x^2*y^2 + z^3/3", hint: "Controleer het teken van de laatste term. Zijn afgeleide naar z moet -z^2 zijn, het deel van R dat overblijft na x cos z." },
+    { expr: "x*sin(z) + x*y^2 - z^3/3", hint: "Neem de afgeleide naar x van je tweede term: die is y^2, maar P heeft 2xy^2. De integraal van 2xy^2 naar x is x^2 y^2." },
+    { expr: "x*sin(z) + x^2*y^2", hint: "Neem de afgeleide naar z: die is x cos z, maar R is x cos z - z^2. De rest -z^2 moet komen van een functie van z die je nog moet toevoegen." },
+    { expr: "x*sin(z) + x^2*y^2 - z^3", hint: "De afgeleide naar z van z^3 is 3 z^2, niet z^2. De primitieve van -z^2 is -z^3/3." }
+  ]} />
+
+<Answer id="p5-c-work" label="Arbeid van $(1, 0, 0)$ tot $(1, 0, 2\pi)$ $=$" value="-82.68" tolerance="0.1" calc="p5-c-work" />
+
+<Solution>
+
+**Het idee.** Bepaal $f$ met $\nabla f = \vec F$ door naar één variabele tegelijk te integreren, zoals in college 30. Dan is de arbeid het verschil van $f$ in de twee eindpunten, en doet de weg er niet toe.
+
+<Step title="Integreer naar $x$">
+
+Voor $a = 1$, $b = 2$ zijn de componenten $P = \sin z + 2xy^2$, $Q = 2x^2 y$ en $R = x\cos z - z^2$. Uit $f_x = P$:
+
+<Formula label="Eerste integratie" tex="f = x\sin z + x^2 y^2 + g(y, z)" cite="reading3" at="Lecture 30, p. 1" />
+
+</Step>
+
+<Step title="Vergelijk met $Q$">
+
+$f_y = 2x^2 y + g_y$ moet gelijk zijn aan $Q = 2x^2 y$, dus $g_y = 0$, en $g$ is een functie van alleen $z$: $g = h(z)$.
+
+</Step>
+
+<Step title="Vergelijk met $R$">
+
+$f_z = x\cos z + h'(z)$ moet gelijk zijn aan $R = x\cos z - z^2$, dus $h'(z) = -z^2$ en $h(z) = -z^3/3 + c$. Uit $f(0, 0, 0) = 0$ volgt $c = 0$:
+
+<Formula label="Een potentiaal voor $\vec F$" tex="f(x, y, z) = x\sin z + x^2 y^2 - \frac{z^3}{3}" cite="mit" at="Part B, Problem 5(c) (our own solution)" />
+
+</Step>
+
+<Step title="De arbeid met de hoofdstelling">
+
+<Formula label="Arbeid uit de potentiaal" tex="W = f(1, 0, 2\pi) - f(1, 0, 0) = \left(\sin 2\pi + 0 - \frac{(2\pi)^3}{3}\right) - 0 = -\frac{8\pi^3}{3} \approx -82.68" cite="reading3" at="Lecture 30, p. 1" />
+
+Dit komt overeen met onderdeel (a) bij $a = 1$: $\pi\,(1 - 1) - 8\pi^3/3 = -8\pi^3/3$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De gradiënt van de potentiaal geeft het veld terug: $f_x = \sin z + 2xy^2$, $f_y = 2x^2 y$ en $f_z = x\cos z - z^2$, en dat zijn $P$, $Q$ en $R$. En de twee routes voor de arbeid, de integraal langs de schroeflijn en het verschil van de potentiaal, komen overeen voor elke waarde van $b$, waarvan onderdeel (a) liet zien dat de arbeid er niet van afhangt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel A van Problem Set 11 van MIT (17 punten bij MIT, hier zonder score) is een lijst korte oefeningen uit het opgavendeel van de "18.02 Supplementary Notes and Problems" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak, met uitwerkingen van de oefeningen die geen sterretje hebben. Ze zijn hier niet herschreven: open [de oefeningen (sectie 6, Vector integral calculus in space)](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/vect_intgrl_calc/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/vec_int_calc_sol/).
+
+Een nummer zoals 6B-3 betekent sectie 6, groep B, oefening 3; de letters erachter zijn de onderdelen. MIT gaf deze op, college voor college (met de collegenummers van deze site):
+
+| Voor | Oefeningen in sectie 6 van de Notes |
+|---|---|
+| College 27: [vectorvelden in de ruimte en flux](/courses/18-02/flux-through-surfaces) | 6A-1, 6A-2, 6A-3, 6A-4; 6B-1, 6B-2, 6B-3, 6B-4, 6B-6, 6B-8 |
+| College 28: [flux door grafieken en de divergentiestelling](/courses/18-02/divergence-theorem) | 6C-1a, 6C-2, 6C-3, 6C-5, 6C-6, 6C-7a, 6C-8 |
+| College 29: [de divergentiestelling, haar bewijs en de diffusievergelijking](/courses/18-02/diffusion-equation) | geen |
+| College 30: [lijnintegralen, gradiëntvelden en rotatie in de ruimte](/courses/18-02/line-integrals-in-space) | 6D-1a, b, c, d, 6D-2, 6D-4, 6D-5; 6E-1, 6E-2, 6E-3a, b (deel (ii), met beide methoden), 6E-5 |
+
+MIT noemt ook de Supplementary Notes die je bij deze colleges moet lezen: V8 (Vector fields in space), V9 (Surface integrals), V10 (The divergence theorem), V11 (Line integrals in space) en V12 (Gradient fields in space), allemaal in de lijst van [de Supplementary Notes van MIT](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/pages/readings/supp_notes/). Oefening 6B-7 van de Notes is Opgave 1 hierboven.
+
+De lijst van MIT noemt ook paragrafen uit het leerboek van het vak om te lezen (Edwards en Penney, *Multivariable Calculus*, 6e editie). Het leerboek heeft geen open licentie en wordt op deze site niet gebruikt, dus die paragrafen horen niet bij deze pagina.

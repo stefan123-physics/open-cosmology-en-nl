@@ -1,0 +1,327 @@
+---
+translatedFrom: "b45edac83e32"
+status: reviewed
+title: "Opgavenset 12: de stelling van Stokes op de vier zijvlakken van een viervlak"
+summary: Eén opgave over een viervlak. Je kiest voor elk van zijn vier zijvlakken de richting waarin je eromheen gaat, zodat die past bij de naar buiten gerichte normaal, je berekent de arbeid van een veld langs de rand van één zijvlak met een lijnintegraal, en daarna vind je de arbeid langs de randen van alle vier de zijvlakken met de stelling van Stokes. Tot slot leg je op twee manieren uit waarom de vier waarden samen nul zijn, één keer door naar de ribben te kijken en één keer met de divergentiestelling.
+---
+
+Deze set oefent twee lessen: [de stelling van Stokes](/courses/18-02/stokes-theorem) (Stokes' theorem) en [de stelling van Stokes, padonafhankelijkheid en div curl = 0](/courses/18-02/stokes-and-path-independence). Ze gebruikt ook [de divergentiestelling](/courses/18-02/divergence-theorem) (divergence theorem). Ze volgt Problem Set 12 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel B bevat één eigen opgave van MIT (9 punten), waarvoor OpenCourseWare geen uitwerkingen heeft. Die staat hieronder uitgeschreven, met hints en uitwerkingen van onszelf. Deel A is een lijst korte oefeningen uit de eigen Supplementary Notes van MIT, die ook hun uitwerkingen bevatten. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT. De oefeningen uit het leerboek van het vak die MIT ook opgaf, zijn weggelaten, omdat het leerboek hier niet gebruikt mag worden.
+
+De opgave van MIT zegt dat ze hetzelfde viervlak (tetrahedron) gebruikt als in "Problem Set 11, Problem 2" ([Opgave 2 van Opgavenset 11](/courses/18-02/18-02-problem-set-11#p2) op deze site, waar de flux van een ander veld door de zijvlakken (faces) wordt bepaald). Deze pagina heeft die set niet nodig: de hoekpunten (corners) staan hieronder, en elke flux die je nodig hebt, wordt in de uitwerkingen berekend. Het blad van MIT nummert zijn colleges met de dag van een tentamen meegeteld, dus het blad noemt de stelling van Stokes college 34. Op deze site is dat college 31, en het vervolg over div curl = 0 is college 32.
+
+## Zo geef je antwoord
+
+Werk de opgave eerst uit op papier. Kies of typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak wil een decimaal getal, geen breuk: schrijf $0.5$, niet $1/2$. In onderdeel (a) vraagt een keuzevak naar de volgorde van de hoekpunten; je kunt bij elk van de drie hoekpunten van een zijvlak beginnen, dus "P1, P2, P3" en "P2, P3, P1" zijn dezelfde doorlooprichting. Onderdeel (d) vraagt om uitleg: het heeft geen antwoordvak, je vergelijkt je eigen uitleg met de uitwerking en beoordeelt jezelf. De punten van de onderdelen (2 + 2 + 3 + 2) zijn die van MIT. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 1
+
+<Exercise id="p1" title="De arbeid van een veld langs de randen van de vier zijvlakken van een viervlak" points={9} mit="Part B, Problem 1">
+
+Een viervlak heeft zijn vier hoekpunten in deze punten:
+
+<Formula label="De hoekpunten" tex="P_0 = (0, 0, 0), \quad P_1 = (1, 0, 1), \quad P_2 = (1, 0, -1), \quad P_3 = (1, 1, 0)" cite="mit" at="Part B, Problem 1, p. 1" />
+
+Een vectorveld (vector field) is gegeven door
+
+<Formula label="Het veld" tex="\vec F = yz\,\hat j - y^2\,\hat k" cite="mit" at="Part B, Problem 1(b), p. 1" />
+
+Elk van de vier zijvlakken is een driehoek. Noem een zijvlak naar zijn drie hoekpunten, bijvoorbeeld het zijvlak $P_0P_1P_3$. De normaalvector (normal vector) van elk zijvlak is zo gekozen dat hij uit het viervlak wijst.
+
+<Part label="a" points={2}>
+
+Bepaal voor elk zijvlak in welke volgorde van zijn hoekpunten je langs zijn rand (boundary) moet lopen, zodat de doorlooprichting (direction of travel) past bij (is compatible with) de naar buiten gerichte normaal (outward normal).
+
+<Hint>
+
+Herinner je de regel uit de stelling van Stokes: als je langs de rand loopt met het oppervlak aan je linkerkant, dan wijst de normaal omhoog, naar je hoofd. Met de rechterhandregel (right-hand rule) komt dat op hetzelfde neer: buig de vingers van je rechterhand in de doorlooprichting, dan wijst de duim van je rechterhand langs de normaal.
+
+</Hint>
+
+<Hint>
+
+Voor de driehoek met hoekpunten $A$, $B$, $C$, in deze volgorde genomen, is de vector $(B - A) \times (C - A)$ de normaal die bij deze volgorde hoort. Bereken hem en vergelijk hem met de richting naar buiten. Naar buiten betekent: van het vierde hoekpunt af.
+
+</Hint>
+
+<Answer id="p1-a-012" label="Zijvlak $P_0P_1P_2$:"
+  choices={["P0, P2, P1", "P0, P1, P2"]} answer={0} />
+
+<Answer id="p1-a-013" label="Zijvlak $P_0P_1P_3$:"
+  choices={["P0, P1, P3", "P0, P3, P1"]} answer={0} />
+
+<Answer id="p1-a-023" label="Zijvlak $P_0P_2P_3$:"
+  choices={["P0, P2, P3", "P0, P3, P2"]} answer={1} />
+
+<Answer id="p1-a-123" label="Zijvlak $P_1P_2P_3$:"
+  choices={["P1, P3, P2", "P1, P2, P3"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De volgorde van de hoekpunten bepaalt via de rechterhandregel de richting van de normaal. Bereken voor elk zijvlak de normaal die bij één volgorde hoort, en kijk of hij van het vierde hoekpunt af wijst. Zo niet, keer dan de volgorde om.
+
+<Step title="De regel voor één zijvlak">
+
+Voor een driehoek met hoekpunten $A$, $B$, $C$ in deze volgorde loopt de weg $A \to B \to C \to A$ tegen de klok in, gezien vanaf de kant waar de vector $(B - A) \times (C - A)$ naartoe wijst. Deze vector is dus de normaal die bij die volgorde past. Een normaal wijst uit het viervlak als hij van het vierde hoekpunt $D$ af wijst: als $\vec N \cdot (D - A) < 0$.
+
+<Formula label="Wanneer een volgorde van hoekpunten bij de normaal past" tex="\vec N = (B - A) \times (C - A), \qquad \text{naar buiten} \iff \vec N \cdot (D - A) < 0" cite="reading1" at="Lecture 31, p. 2 (the left-hand and right-hand rules; the cross-product test is our own)" />
+
+</Step>
+
+<Step title="Het zijvlak $P_0P_1P_3$">
+
+De volgorde $P_0, P_1, P_3$ geeft $\vec N = P_1 \times P_3 = \langle 1, 0, 1\rangle \times \langle 1, 1, 0\rangle = \langle -1, 1, 1\rangle$, want $P_0$ is de oorsprong. Het vierde hoekpunt is $P_2$, en $\vec N \cdot P_2 = -1 + 0 - 1 = -2 < 0$. Deze normaal wijst dus van $P_2$ af: de volgorde $P_0, P_1, P_3$ past.
+
+</Step>
+
+<Step title="Het zijvlak $P_0P_2P_3$">
+
+De volgorde $P_0, P_2, P_3$ geeft $\vec N = \langle 1, 0, -1\rangle \times \langle 1, 1, 0\rangle = \langle 1, -1, 1\rangle$. Het vierde hoekpunt is $P_1$ en $\vec N \cdot P_1 = 1 + 0 + 1 = 2 > 0$: deze normaal wijst naar $P_1$ toe, dus naar binnen. De omgekeerde volgorde $P_0, P_3, P_2$ geeft de naar buiten gerichte normaal $\langle -1, 1, -1\rangle$.
+
+</Step>
+
+<Step title="Het zijvlak $P_0P_1P_2$">
+
+De volgorde $P_0, P_1, P_2$ geeft $\vec N = \langle 1, 0, 1\rangle \times \langle 1, 0, -1\rangle = \langle 0, 2, 0\rangle$. Dit zijvlak ligt in het vlak $y = 0$ en het vierde hoekpunt $P_3$ heeft $y = 1$, dus $\vec N \cdot P_3 = 2 > 0$: naar binnen. De naar buiten gerichte normaal is $-\hat j$, en de volgorde die past is $P_0, P_2, P_1$.
+
+</Step>
+
+<Step title="Het zijvlak $P_1P_2P_3$">
+
+De volgorde $P_1, P_2, P_3$ geeft $\vec N = (P_2 - P_1) \times (P_3 - P_1) = \langle 0, 0, -2\rangle \times \langle 0, 1, -1\rangle = \langle 2, 0, 0\rangle$. Het vierde hoekpunt is $P_0$, en $\vec N \cdot (P_0 - P_1) = \langle 2, 0, 0\rangle \cdot \langle -1, 0, -1\rangle = -2 < 0$: naar buiten. De volgorde die past is $P_1, P_2, P_3$. Dit zijvlak ligt in het vlak $x = 1$ en het viervlak ligt aan de kant $x < 1$ ervan, dus de naar buiten gerichte normaal is $+\hat i$, zoals gevonden.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een test van de hele lijst: elke ribbe (edge) van het viervlak hoort bij twee zijvlakken, en die twee zijvlakken moeten haar in tegengestelde richtingen doorlopen (dat is waar het in onderdeel (d) om gaat). Met de gevonden volgordes worden de zijvlakken doorlopen als $P_0 \to P_1 \to P_3 \to P_0$, $P_0 \to P_3 \to P_2 \to P_0$, $P_0 \to P_2 \to P_1 \to P_0$ en $P_1 \to P_2 \to P_3 \to P_1$. Elk van de zes ribben komt één keer in elke richting voor, bijvoorbeeld $P_0 \to P_1$ in het eerste zijvlak en $P_1 \to P_0$ in het derde. Een verkeerde volgorde voor één zijvlak zou een ribbe twee keer in dezelfde richting laten doorlopen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Bereken de arbeid (work) die $\vec F$ verricht langs de rand van het zijvlak $P_0P_1P_3$ rechtstreeks met lijnintegralen (line integrals), in de volgorde die je in onderdeel (a) hebt gevonden.
+
+Geef het antwoord als decimaal getal.
+
+<Hint>
+
+De rand heeft drie rechte ribben: $P_0 \to P_1$, $P_1 \to P_3$ en $P_3 \to P_0$. Parametriseer elke ribbe met $t$ van $0$ tot $1$, als een punt plus $t$ keer de vector van de ribbe.
+
+</Hint>
+
+<Hint>
+
+Schrijf op elke ribbe $y$ en $z$ als functies van $t$, vul ze in in $\vec F = \langle 0, yz, -y^2\rangle$, en neem het inproduct (dot product) met $d\vec r/dt$. Merk op dat één ribbe in het vlak $y = 0$ ligt, waar $\vec F$ nul is.
+
+</Hint>
+
+<Answer id="p1-b" label="De arbeid langs de rand van het zijvlak $P_0P_1P_3$ $=$" value="0.5" tolerance="0.005" calc="p1-b" />
+
+<Solution>
+
+**Het idee.** De arbeid is de integraal van $\vec F \cdot d\vec r$ langs de gesloten weg. Verdeel de weg in zijn drie ribben, parametriseer elke ribbe, en tel op.
+
+<Step title="De ribbe van $P_0$ naar $P_1$">
+
+Neem $\vec r = \langle t, 0, t\rangle$ voor $0 \le t \le 1$. Hier is $y = 0$, dus $\vec F = \vec 0$ en de arbeid is $0$.
+
+</Step>
+
+<Step title="De ribbe van $P_1$ naar $P_3$">
+
+Neem $\vec r = \langle 1, t, 1 - t\rangle$, dus $d\vec r = \langle 0, 1, -1\rangle\,dt$ en $\vec F = \langle 0, t(1 - t), -t^2\rangle$:
+
+<Formula label="De arbeid van $P_1$ naar $P_3$" tex="\int \vec F \cdot d\vec r = \int_0^1 \left(t(1 - t) + t^2\right)dt = \int_0^1 t\,dt = \frac12" cite="mit" at="Part B, Problem 1(b) (our own solution)" />
+
+</Step>
+
+<Step title="De ribbe van $P_3$ naar $P_0$">
+
+Neem $\vec r = \langle 1 - s, 1 - s, 0\rangle$ voor $0 \le s \le 1$, dus $d\vec r = \langle -1, -1, 0\rangle\,ds$. Op deze ribbe is $z = 0$, dus $\vec F = \langle 0, 0, -y^2\rangle$ heeft alleen een $\hat k$-component, en zijn inproduct met $d\vec r$ is nul. De arbeid is $0$.
+
+</Step>
+
+<Step title="Tel op">
+
+<Formula label="De arbeid langs de rand van het zijvlak $P_0P_1P_3$" tex="\oint \vec F \cdot d\vec r = 0 + \frac12 + 0 = \frac12 = 0.5" cite="mit" at="Part B, Problem 1(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Onderdeel (c) vindt dit getal opnieuw met de stelling van Stokes, via een fluxintegraal, en dat is een heel andere berekening. Als je de volgorde van de hoekpunten omkeert, verandert het teken van elke integraal langs een ribbe, dus het teken van dit antwoord hangt af van de volgorde die je in onderdeel (a) hebt gevonden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Gebruik de stelling van Stokes om de arbeid van $\vec F$ langs de rand van elk van de vier zijvlakken te vinden, telkens in de volgorde die je in onderdeel (a) hebt gevonden. Het zijvlak $P_0P_1P_3$ is het zijvlak dat je in onderdeel (b) rechtstreeks hebt uitgerekend, en de uitkomst moet overeenkomen.
+
+Geef elk antwoord als decimaal getal.
+
+<Hint>
+
+Bepaal eerst de rotatie (curl) van het veld: $\nabla \times \vec F = \langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle$ voor $\vec F = \langle P, Q, R\rangle$. Hier is $P = 0$, $Q = yz$ en $R = -y^2$.
+
+</Hint>
+
+<Hint>
+
+Voor elk zijvlak is de arbeid de flux van de rotatie door dat zijvlak, met de naar buiten gerichte normaal. Een zijvlak dat in een vlak $x = $ constant of $y = $ constant ligt, heeft een eenvoudige normaal. Schrijf voor een schuin zijvlak het vlak als $x = $ (iets in $y$ en $z$) en projecteer het zijvlak op het $yz$-vlak: dan is $\hat n\,dS = \pm\langle 1, -x_y, -x_z\rangle\,dy\,dz$.
+
+</Hint>
+
+<Hint>
+
+Alleen de $\hat i$-component van de rotatie is niet nul, dus alleen de $\hat i$-component van $\hat n\,dS$ doet ertoe. Zijn grootte is $dy\,dz$ op elk zijvlak behalve het zijvlak in het vlak $y = 0$ (daar is hij nul), en zijn teken is dat van de naar buiten gerichte normaal.
+
+</Hint>
+
+<Answer id="p1-c-012" label="De arbeid langs de rand van het zijvlak $P_0P_1P_2$ $=$" value="0" tolerance="0.005" calc="p1-c-012" />
+
+<Answer id="p1-c-013" label="De arbeid langs de rand van het zijvlak $P_0P_1P_3$ $=$" value="0.5" tolerance="0.005" calc="p1-c-013" />
+
+<Answer id="p1-c-023" label="De arbeid langs de rand van het zijvlak $P_0P_2P_3$ $=$" value="0.5" tolerance="0.005" calc="p1-c-023" />
+
+<Answer id="p1-c-123" label="De arbeid langs de rand van het zijvlak $P_1P_2P_3$ $=$" value="-1" tolerance="0.005" calc="p1-c-123" />
+
+<Solution>
+
+**Het idee.** De stelling van Stokes zet elke arbeidsintegraal om in de flux van de rotatie door het zijvlak. De rotatie heeft één eenvoudige component, dus elke flux is een gewone dubbele integraal over de projectie van het zijvlak op het $yz$-vlak.
+
+<Step title="De rotatie">
+
+Met $P = 0$, $Q = yz$, $R = -y^2$:
+
+<Formula label="De rotatie van het veld" tex="\nabla \times \vec F = \langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle = \langle -2y - y,\ 0,\ 0\rangle = \langle -3y,\ 0,\ 0\rangle" cite="reading1" at="Lecture 31, p. 2 (the formula for the curl)" />
+
+</Step>
+
+<Step title="De stelling van Stokes">
+
+<Formula label="De stelling van Stokes" tex="\oint_C \vec F \cdot d\vec r = \int\int_S (\nabla \times \vec F) \cdot \hat n\,dS" cite="reading1" at="Lecture 31, p. 2" />
+
+Met de volgordes van onderdeel (a) is de normaal op elk zijvlak de naar buiten gerichte. Omdat de rotatie $\langle -3y, 0, 0\rangle$ is, is de flux door een zijvlak $-3 \int\int y\,n_x\,dS$.
+
+</Step>
+
+<Step title="Het zijvlak $P_0P_1P_2$, in het vlak $y = 0$">
+
+Daar is de rotatie $\vec 0$, omdat $y = 0$. Ook heeft $\hat n = -\hat j$ geen $\hat i$-component. De arbeid is $0$. (Een rechtstreekse controle: op elke ribbe van dit zijvlak is $y = 0$, dus $\vec F = \vec 0$.)
+
+</Step>
+
+<Step title="Het zijvlak $P_1P_2P_3$, in het vlak $x = 1$">
+
+Hier is $\hat n = \hat i$ en $dS = dy\,dz$. De projectie van het zijvlak is de driehoek in het $yz$-vlak met hoekpunten $(y, z) = (0, 1)$, $(0, -1)$, $(1, 0)$. Hij heeft oppervlakte (area) $1$ en, zoals bij elke driehoek, is zijn zwaartepunt (centre) het gemiddelde van zijn hoekpunten, dus zijn gemiddelde waarde (mean value) van $y$ is $\frac13$:
+
+<Formula label="De flux door het zijvlak $P_1P_2P_3$" tex="\int\int (-3y)\,dy\,dz = -3 \cdot \frac13 \cdot 1 = -1" cite="mit" at="Part B, Problem 1(c) (our own solution)" />
+
+</Step>
+
+<Step title="Het zijvlak $P_0P_1P_3$, in het vlak $x = y + z$">
+
+Het vlak door $P_0$, $P_1$, $P_3$ is $x = y + z$, dus $x_y = x_z = 1$. De naar buiten gerichte normaal is $\langle -1, 1, 1\rangle$, met een negatieve $\hat i$-component, dus $\hat n\,dS = \langle -1, 1, 1\rangle\,dy\,dz$. De projectie van het zijvlak is de driehoek met hoekpunten $(y, z) = (0, 0), (0, 1), (1, 0)$, met oppervlakte $\frac12$ en gemiddelde $y$ gelijk aan $\frac13$, dus $\int\int y\,dy\,dz = \frac16$:
+
+<Formula label="De flux door het zijvlak $P_0P_1P_3$" tex="\int\int (-3y)(-1)\,dy\,dz = 3 \cdot \frac16 = \frac12" cite="mit" at="Part B, Problem 1(c) (our own solution)" />
+
+Dit komt overeen met de lijnintegraal van onderdeel (b).
+
+</Step>
+
+<Step title="Het zijvlak $P_0P_2P_3$, in het vlak $x = y - z$">
+
+Het vlak door $P_0$, $P_2$, $P_3$ is $x = y - z$. De naar buiten gerichte normaal is $\langle -1, 1, -1\rangle$, weer met een negatieve $\hat i$-component, dus $n_x\,dS = -\,dy\,dz$. De projectie van het zijvlak is de driehoek met hoekpunten $(y, z) = (0, 0), (0, -1), (1, 0)$, met dezelfde oppervlakte en dezelfde gemiddelde waarde van $y$ als hiervoor:
+
+<Formula label="De flux door het zijvlak $P_0P_2P_3$" tex="\int\int (-3y)(-1)\,dy\,dz = \frac{3}{6} = \frac12" cite="mit" at="Part B, Problem 1(c) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een rechtstreekse lijnintegraal langs de rand van het zijvlak $P_1P_2P_3$ (volgorde $P_1 \to P_2 \to P_3 \to P_1$) geeft hetzelfde als Stokes. Op $P_1 \to P_2$ is $y = 0$ en de arbeid is $0$. Op $P_2 \to P_3$, met $\vec r = \langle 1, s, s - 1\rangle$, is de integrand $-s$ en de integraal $-\frac12$. Op $P_3 \to P_1$, met $\vec r = \langle 1, 1 - u, u\rangle$, is de integrand $-(1 - u)$ en de integraal ook $-\frac12$. Het totaal is $-1$, zoals gevonden. De vier waarden $0, \frac12, \frac12, -1$ zijn samen $0$, en onderdeel (d) legt uit waarom.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+De vier waarden van onderdeel (c) zijn samen nul. Leg op twee verschillende manieren uit waarom.
+
+Eerst meetkundig, door naar de lijnintegralen te kijken die worden opgeteld. Daarna met de divergentiestelling, door de flux van $\nabla \times \vec F$ uit het hele viervlak te berekenen.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je twee verklaringen op, open daarna de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Maak voor de eerste manier een lijst van de ribben van de vier zijvlakken, en ga na welke ervan meer dan één keer voorkomen, en in welke richtingen ze worden doorlopen.
+
+</Hint>
+
+<Hint>
+
+Voor de tweede manier: de som van de vier fluxen is de flux van het vectorveld $\nabla \times \vec F$ door het gesloten oppervlak (closed surface) van het viervlak, met de naar buiten gerichte normaal. Welke stelling zet dat om in een drievoudige integraal (triple integral), en van welke grootheid?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De som van de vier hoeveelheden arbeid is de arbeid langs een rand waarvan geen ribbe overblijft, en ook de flux van een rotatie door een gesloten oppervlak. Beide zijn nul.
+
+<Step title="(i) De ribben vallen tegen elkaar weg">
+
+De arbeid langs de rand van elk zijvlak is de som van de arbeid langs zijn drie ribben. De vier zijvlakken hebben samen twaalf ribben, maar het viervlak heeft er maar zes, en elk van de zes hoort bij precies twee zijvlakken. De volgordes uit onderdeel (a) zijn precies die waarbij de twee zijvlakken een gedeelde ribbe in tegengestelde richtingen doorlopen, zoals de controle aan het eind van onderdeel (a) liet zien. Als je de richting van een weg langs een lijn omkeert, verandert het teken van de arbeid, dus de twee bijdragen van elke ribbe vallen in de som tegen elkaar weg, en er blijft niets over:
+
+<Formula label="De ribben vallen tegen elkaar weg" tex="\sum_{\text{faces}} \oint \vec F \cdot d\vec r = \sum_{\text{edges}} \left(\int_{\text{edge}} \vec F \cdot d\vec r - \int_{\text{edge}} \vec F \cdot d\vec r\right) = 0" cite="reading1" at="Lecture 31, p. 3 (the same cancellation inside a surface)" />
+
+Dit is hetzelfde wegvallen als in de redenering van het college voor de stelling van Stokes, waar de binnenranden van kleine stukjes tegen elkaar wegvallen.
+
+</Step>
+
+<Step title="(ii) De divergentiestelling">
+
+Volgens de stelling van Stokes is de arbeid langs de rand van elk zijvlak de flux van $\nabla \times \vec F$ door dat zijvlak met de naar buiten gerichte normaal, dus de som is de flux van $\nabla \times \vec F$ uit het gesloten oppervlak van het viervlak. De divergentiestelling zet dat om in een integraal over het lichaam, $D$, van $\operatorname{div}(\nabla \times \vec F)$:
+
+<Formula label="De divergentiestelling voor de rotatie" tex="\int\int_{\text{closed surface}} (\nabla \times \vec F) \cdot \hat n\,dS = \int\int\int_D \operatorname{div}(\nabla \times \vec F)\,dV" cite="reading2" at="Lecture 28, p. 4" />
+
+Voor elk veld is de divergentie (divergence) van een rotatie nul, omdat de tweede afgeleiden paarsgewijs tegen elkaar wegvallen: $(R_y - Q_z)_x + (P_z - R_x)_y + (Q_x - P_y)_z = 0$. Voor ons veld is de rotatie $\langle -3y, 0, 0\rangle$, met divergentie $\partial(-3y)/\partial x = 0$. De integraal van nul is nul.
+
+</Step>
+
+<Step title="Controle">
+
+Beide verklaringen vereisen dat de zijvlakken georiënteerd zijn met de naar buiten gerichte normaal, en daarom was onderdeel (a) belangrijk: met één zijvlak in de verkeerde richting zou het wegvallen van de ribben in (i) mislukken, en zou de flux in (ii) één naar binnen gericht zijvlak hebben. Een test met getallen: de vier waarden $0$, $\frac12$, $\frac12$ en $-1$ zijn samen $0$, en de fluxen door alleen de zijvlakken $y = 0$ en $x = 1$, $0$ en $-1$, worden gecompenseerd door de $+\frac12 + \frac12$ van de twee schuine zijvlakken.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel A van Problem Set 12 van MIT (5 punten bij MIT, hier zonder score) is een lijst korte oefeningen uit het opgavendeel van de "18.02 Supplementary Notes and Problems" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak, met uitwerkingen van de oefeningen die geen sterretje hebben. Ze zijn hier niet herschreven: open [de oefeningen (sectie 6, Vector integral calculus in space)](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/vect_intgrl_calc/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/vec_int_calc_sol/).
+
+Een oefeningnummer zoals 6F-2 betekent sectie 6, groep F, oefening 2; de letters erachter zijn de onderdelen. MIT gaf deze op, college voor college (met de collegenummers van deze site):
+
+| Voor | Oefeningen in sectie 6 van de Notes |
+|---|---|
+| College 31: [de stelling van Stokes](/courses/18-02/stokes-theorem) | 6F-1a, b, 6F-2, 6F-3, 6F-5 |
+| College 33: het college "Applications" van MIT, [divergentie, rotatie en de vergelijkingen van Maxwell](/courses/18-02/div-curl-and-maxwell); de onderwerpen van deze oefeningen zijn behandeld in college 32, [de stelling van Stokes, padonafhankelijkheid en div curl = 0](/courses/18-02/stokes-and-path-independence) | 6G-1, 6H-1, 6H-2 |
+
+De oefeningen van groep 6F horen bij [Notes V13, "Stokes' theorem"](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/stokes_theorem/) van MIT, die MIT als leesstof voor het college opgaf, samen met paragraaf 15.7 van het leerboek van het vak (hier niet gebruikt). Notes V14 en V15, de leesstof van MIT voor het college "Applications", zijn [Some topological questions](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/topological_ques/) en [Relation to physics](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/relation_to_phy/). Het blad noemt ook het vierde tentamen (over zijn colleges 28 tot en met 35) en de herhalingen van de stof voor het eindtentamen; die hebben geen eigen oefeningen.
