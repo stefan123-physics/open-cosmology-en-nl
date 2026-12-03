@@ -1,0 +1,130 @@
+---
+translatedFrom: "7317bf50f6c3"
+status: reviewed
+title: "Resonantie en zwevingen"
+summary: "Drijf je een ongedempte oscillator y″ + ω₀²y = cos ω₁t aan, dan is de particuliere oplossing cos ω₁t/(ω₀² − ω₁²): een zuivere trilling met de aandrijffrequentie, met een grote amplitude als ω₁ dicht bij de eigenfrequentie ω₀ ligt. Als ω₁ = ω₀, is iω₀ een enkelvoudige wortel van de karakteristieke veelterm en geeft de stelling van de exponentiële invoer t sin ω₀t/(2ω₀), een trilling waarvan de amplitude lineair groeit: resonantie. Dit is, volgens de regel van l'Hôpital, de limiet van de particuliere oplossing (cos ω₁t − cos ω₀t)/(ω₀² − ω₁²). Volgens de identiteit cos B − cos A = 2 sin((A − B)/2) sin((A + B)/2) is die oplossing een snelle trilling binnen een langzaam veranderende omhullende: zwevingen, die worden gebruikt om instrumenten te stemmen. Met demping is de invoerfrequentie die de grootste respons geeft √(ω₀² − 2p²), iets onder de pseudofrequentie."
+quiz:
+  - question: "Een particuliere oplossing van $y'' + 4y = \\cos 3t$ is…"
+    choices: ["$-\\frac15\\cos 3t$", "$\\frac15\\cos 3t$", "$\\frac{t}{4}\\sin 2t$", "$\\cos 3t$"]
+    explanation: "$\\cos\\omega_1t/(\\omega_0^2 - \\omega_1^2)$ met $\\omega_0^2 = 4$, $\\omega_1 = 3$: $\\cos 3t/(4 - 9)$."
+  - question: "Bij resonantie heeft $y'' + \\omega_0^2y = \\cos\\omega_0t$ de particuliere oplossing…"
+    choices: ["$\\frac{t\\sin\\omega_0t}{2\\omega_0}$", "$\\frac{\\cos\\omega_0t}{2\\omega_0}$", "$t\\cos\\omega_0t$", "geen"]
+    explanation: "$i\\omega_0$ is een enkelvoudige wortel van $D^2 + \\omega_0^2$; $p'(i\\omega_0) = 2i\\omega_0$, en het reële deel van $te^{i\\omega_0t}/(2i\\omega_0)$ is $t\\sin\\omega_0t/(2\\omega_0)$."
+  - question: "Bij de licht gedempte oscillator $y'' + 2py' + \\omega_0^2y = \\cos\\omega t$ ($\\omega_0^2 > 2p^2$) komt de grootste respons bij…"
+    choices: ["$\\omega = \\sqrt{\\omega_0^2 - 2p^2}$", "$\\omega = \\omega_0$", "$\\omega = \\sqrt{\\omega_0^2 - p^2}$", "$\\omega = 2p$"]
+    explanation: "De praktische resonantie ligt nog iets onder de pseudofrequentie $\\sqrt{\\omega_0^2 - p^2}$."
+flashcards:
+  - front: "Ongedempte respons op $\\cos\\omega_1t$"
+    back: "$y_p = \\frac{\\cos\\omega_1t}{\\omega_0^2 - \\omega_1^2}$ voor $\\omega_1 \\ne \\omega_0$; bij $\\omega_1 = \\omega_0$ is $y_p = \\frac{t\\sin\\omega_0t}{2\\omega_0}$."
+  - front: "Zwevingen"
+    back: "$\\cos\\omega_1t - \\cos\\omega_0t = 2\\sin\\frac{(\\omega_0 - \\omega_1)t}{2}\\sin\\frac{(\\omega_0 + \\omega_1)t}{2}$: een snelle trilling in een langzame omhullende."
+  - front: "Praktische resonantie"
+    back: "Voor $y'' + 2py' + \\omega_0^2y = \\cos\\omega t$ is de amplitude het grootst bij $\\omega_r = \\sqrt{\\omega_0^2 - 2p^2}$."
+leadsTo:
+  - "Reeksen van Fourier: periodieke invoerfuncties opbouwen uit de sinusoïden waarvan dit college de respons vond."
+---
+
+De [stelling van de exponentiële invoer](/courses/18-03/exponential-input-theorem) (exponential input theorem) uit het vorige college heeft een uitzonderingsgeval, $p(\alpha) = 0$. Dit college legt uit wat dat natuurkundig betekent: resonantie (resonance; transcript, pagina's 1–2).
+
+## Herhaling
+
+$p(D) = D^2 + AD + B$ is zowel een formele veelterm (formal polynomial), die je kunt ontbinden, differentiëren en in een punt uitrekenen, als een lineaire operator (linear operator) op functies (transcript, pagina 1). Voor de invoer $e^{\alpha t}$ (pagina's 1–2):
+
+<Formula label="De particuliere oplossingen tot nu toe" tex="y_p = \frac{e^{\alpha t}}{p(\alpha)} \;\; (p(\alpha) \ne 0), \qquad y_p = \frac{t\,e^{\alpha t}}{p'(\alpha)} \;\; (\alpha \text{ een enkelvoudige wortel})" cite="reading1" at="p. 2" />
+
+(Op het bord ontbrak eerst de $t$; het college verbetert dat, pagina 2.)
+
+## Een ongedempte oscillator aandrijven
+
+Iedereen kent één geval van resonantie: om een schommel van een kind hoog te laten gaan, duw je met zijn eigenfrequentie (natural frequency); om hem te stoppen, duw je op het verkeerde moment (transcript, pagina's 2–3). Het college noemt ook het instorten van de Tacomabrug (pagina 3). (Opmerking van deze pagina: ingenieurs beschrijven dat instorten nu als aero-elastisch fladderen (aeroelastic flutter) en niet als eenvoudige resonantie.)
+
+Modelleer een ongedempte (undamped) slinger (pendulum) of veer (spring), met eigenfrequentie $\omega_0$, die met een andere invoerfrequentie (input frequency) $\omega_1$ wordt aangedreven (pagina 3):
+
+<Formula label="Aangedreven ongedempte oscillator" tex="(D^2 + \omega_0^2)\,y = \cos\omega_1t, \qquad \omega_1 \ne \omega_0" cite="reading1" at="p. 3" />
+
+Complexificeer (complexify): $(D^2 + \omega_0^2)\tilde y = e^{i\omega_1t}$. Vervang je $D$ door $i\omega_1$, dan krijg je $(i\omega_1)^2 + \omega_0^2 = \omega_0^2 - \omega_1^2$, en dat is reëel, dus (pagina's 3–4)
+
+<Formula label="Respons op $\cos\omega_1t$" tex="\tilde y_p = \frac{e^{i\omega_1t}}{\omega_0^2 - \omega_1^2}, \qquad y_p = \frac{\cos\omega_1t}{\omega_0^2 - \omega_1^2}" cite="reading1" at="p. 4" />
+
+Wat zijn eigen frequentie ook is, het systeem reageert met de **aandrijffrequentie** (driving frequency); alleen de amplitude verandert, en wel drastisch als $\omega_1$ dicht bij $\omega_0$ ligt, omdat de noemer dan bijna nul is (pagina's 4–5). (Het transcript zegt "always zero" voor bijna nul, en één keer "omega two" voor $\omega_0$.) Dat is in wezen resonantie (pagina 5).
+
+## Exacte resonantie
+
+Als $\omega_1 = \omega_0$, werkt de formule niet: $i\omega_0$ is een enkelvoudige wortel (simple root) van $D^2 + \omega_0^2$ (transcript, pagina 5). Met $p'(D) = 2D$ (pagina 6),
+
+<Formula label="Resonante oplossing" tex="\tilde y_p = \frac{t\,e^{i\omega_0t}}{2i\omega_0}, \qquad y_p = \frac{t\sin\omega_0t}{2\omega_0}" cite="reading1" at="p. 6" />
+
+De $i$ in de noemer maakt van het reële deel een sinus (pagina 6). Lees het als een trilling (oscillation) $\sin\omega_0t$ waarvan de amplitude $t/(2\omega_0)$ **lineair** groeit: de trilling blijft tussen de lijnen $\pm t/(2\omega_0)$ (pagina's 6–7).
+
+## Van bijna-resonantie naar resonantie
+
+Hoe gaat $\cos\omega_1t/(\omega_0^2 - \omega_1^2)$ over in $t\sin\omega_0t/(2\omega_0)$ als $\omega_1 \to \omega_0$ (transcript, pagina 7)? Dat kan niet: de functie wordt alleen hoger, zoals een giraf die je langs een raam op de begane grond ziet lopen, en ze begint bij $t = 0$ al hoog (pagina 7). Maar ze is niet de enige particuliere oplossing (particular solution). Tel je het stuk $-\cos\omega_0t/(\omega_0^2 - \omega_1^2)$ van de homogene oplossing (complementary solution) erbij op, dan krijg je een andere (pagina's 7–8):
+
+<Formula label="Een andere particuliere oplossing" tex="y_p = \frac{\cos\omega_1t - \cos\omega_0t}{\omega_0^2 - \omega_1^2}" cite="reading1" at="p. 8" />
+
+Nu gaan teller en noemer allebei naar 0, dus gebruik je de regel van l'Hôpital (L'Hôpital's rule), waarbij je differentieert naar $\omega_1$ met $t$ en $\omega_0$ vast (pagina's 8–9):
+
+<Formula label="De limiet" tex="\lim_{\omega_1 \to \omega_0}\frac{-t\sin\omega_1t}{-2\omega_1} = \frac{t\sin\omega_0t}{2\omega_0}" cite="reading1" at="p. 9" />
+
+precies de resonante oplossing (pagina 9).
+
+## Zwevingen
+
+Om te zien hoe de nieuwe oplossing eruitziet, gebruik je de identiteit (transcript, pagina's 9–10)
+
+<Formula label="Verschil van cosinussen" tex="\cos B - \cos A = 2\sin\frac{A - B}{2}\,\sin\frac{A + B}{2}" cite="reading1" at="pp. 9–10" />
+
+(Het college controleert de factor 2 door hem op te zoeken; je bewijst de identiteit het best met de formule van Euler (Euler's formula) achterstevoren, pagina 10.) Met $B = \omega_1t$ en $A = \omega_0t$ (pagina 10):
+
+<Formula label="Bijna-resonante oplossing als product" tex="\frac{\cos\omega_1t - \cos\omega_0t}{\omega_0^2 - \omega_1^2} = \frac{2}{\omega_0^2 - \omega_1^2}\,\sin\frac{(\omega_0 - \omega_1)t}{2}\,\sin\frac{(\omega_0 + \omega_1)t}{2}" cite="reading1" at="p. 10" />
+
+De laatste factor trilt met ongeveer $\omega_0$. De rest is een langzaam veranderende amplitude: een sinus met een heel lage frequentie, vermenigvuldigd met een grote constante (pagina's 10–11). De kromme trilt dus snel binnen een omhullende (envelope) die langzaam aanzwelt en weer slinkt (pagina's 11–12). Als $\omega_1 \to \omega_0$, gaat de periode (period) van de omhullende naar oneindig en blijft alleen haar stijgende begin over: de groeiende resonante oplossing (pagina 12).
+
+Dit is het verschijnsel van de **zwevingen** (beats): twee zuivere trillingen met bijna gelijke frequentie vormen samen deze kromme, en wat je hoort is de omhullende. Strijkers en pianostemmers stemmen door naar de zwevingen te luisteren en aan de stemschroef te draaien tot de zwevingen verdwijnen (pagina 12).
+
+<Plot variable="t" domain={[0, 63]} range={[-11, 11]} xLabel="t" yLabel="y"
+  curves={[
+    { expr: "(cos(1.1*t) - cos(t)) / (1 - 1.21)", label: "y" },
+    { expr: "(2/0.21)*sin(0.05*t)", label: "omhullende", dash: true },
+    { expr: "-(2/0.21)*sin(0.05*t)", dash: true }
+  ]}
+  caption="Zwevingen: de oplossing $(\cos\omega_1 t - \cos\omega_0 t)/(\omega_0^2 - \omega_1^2)$ voor $\omega_0 = 1$, $\omega_1 = 1.1$, berekend uit de formule, binnen haar omhullende $\pm(2/0.21)\sin(0.05t)$. De snelle trilling heeft een hoekfrequentie (angular frequency) van ongeveer 1,05; de omhullende is weer nul bij $t = 20\pi \approx 62.8$." />
+
+## Demping en praktische resonantie
+
+De notatie vraagt om zorg (transcript, pagina 13). De veervergelijking $mx'' + cx' + kx = f(t)$ wordt na delen door $m$: $y'' + 2py' + \omega_0^2y = f(t)$, en pas dan is $\omega_0$ de **ongedempte eigenfrequentie** (natural undamped frequency). De computerdemonstratie van de cursus gebruikt $x'' + bx' + kx$, waarin $k$ niet dezelfde is; kijk hoe een vergelijking geschreven is voordat je een formule gebruikt (pagina 13). De [pseudofrequentie](/courses/18-03/damped-oscillations) (pseudo-frequency), of gedempte eigenfrequentie (natural damped frequency), voldoet aan $\omega_1^2 = \omega_0^2 - p^2$: meer demping (damping), lagere frequentie (pagina's 13–14). Vanaf hier betekent $\omega_1$, zoals in het college, deze pseudofrequentie, en niet langer de aandrijffrequentie.
+
+Drijf de gedempte veer nu aan met een derde frequentie $\omega$ (pagina 14):
+
+<Formula label="Aangedreven gedempte oscillator" tex="y'' + 2p\,y' + \omega_0^2\,y = \cos\omega t" cite="reading1" at="p. 14" />
+
+Met demping is er geen echte resonantie: de amplitude kan niet onbeperkt groeien (pagina 14). Maar welke invoerfrequentie geeft de grootste respons? Niet $\omega_1$, zoals je zou verwachten, maar een iets lagere: de frequentie van de **praktische resonantie** (practical resonance; pagina's 14–15):
+
+<Formula label="Praktische resonantie" tex="\omega_r = \sqrt{\omega_0^2 - 2p^2}" cite="reading1" at="p. 15" />
+
+(Waarom, volgens de eigen uitwerking van deze pagina: de stelling van de exponentiële invoer geeft de amplitude, één gedeeld door de modulus van de karakteristieke veelterm (characteristic polynomial) in $i\omega$, als $1/\sqrt{(\omega_0^2 - \omega^2)^2 + 4p^2\omega^2}$, en de uitdrukking onder de wortel, een kwadratische functie van $\omega^2$, is het kleinst bij $\omega^2 = \omega_0^2 - 2p^2$. Dit vereist $\omega_0^2 > 2p^2$; bij sterkere demping is de respons het grootst bij $\omega = 0$.)
+
+<WorkedExample title="Een veer met $\omega_0 = 3$">
+<Problem>
+Voor $y'' + 9y = f(t)$: (a) vind $y_p$ bij $f = \cos 2t$; (b) vind $y_p$ bij $f = 4\cos 3t$; (c) los op met $f = \cos 2.8t$ vanuit rust in 0, en beschrijf de zwevingen; (d) vind bij demping $p = 0.5$ de pseudofrequentie en de frequentie van de praktische resonantie.
+</Problem>
+<Step title="(a) Buiten resonantie">
+$y_p = \frac{\cos 2t}{9 - 4} = \frac15\cos 2t$.
+</Step>
+<Step title="(b) Bij resonantie">
+Door de lineariteit is $y_p = 4\cdot\frac{t\sin 3t}{2\cdot 3} = \frac23\,t\sin 3t$: de amplitude groeit met $\frac23$ per tijdseenheid.
+</Step>
+<Step title="(c) Zwevingen">
+$y = \frac{\cos 2.8t - \cos 3t}{9 - 7.84} = \frac{\cos 2.8t - \cos 3t}{1.16}$ voldoet aan $y(0) = 0$ en $y'(0) = 0$. Dit is gelijk aan $\frac{2}{1.16}\sin(0.1t)\sin(2.9t)$: trillingen met ongeveer 2,9 binnen een omhullende met hoogte $\frac{2}{1.16} \approx 1.72$, die elke $\pi/0.1 \approx 31.4$ tijdseenheden weer nul wordt.
+</Step>
+<Step title="(d) Met demping">
+$\omega_1 = \sqrt{9 - 0.25} \approx 2.958$ en $\omega_r = \sqrt{9 - 0.5} \approx 2.915$: de grootste respons komt iets onder de pseudofrequentie, die zelf onder $\omega_0 = 3$ ligt.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Ongedempt, $\omega_1 \ne \omega_0$: $y_p = \cos\omega_1t/(\omega_0^2 - \omega_1^2)$, met de aandrijffrequentie, groot in de buurt van $\omega_0$.
+- Resonantie, $\omega_1 = \omega_0$: $y_p = t\sin\omega_0t/(2\omega_0)$, met een lineair groeiende amplitude; dit is de limiet van $(\cos\omega_1t - \cos\omega_0t)/(\omega_0^2 - \omega_1^2)$.
+- Die bijna-resonante oplossing vertoont zwevingen: een snelle trilling in een langzame omhullende.
+- Gedempt: praktische resonantie bij $\omega_r = \sqrt{\omega_0^2 - 2p^2}$.

@@ -1,0 +1,111 @@
+---
+translatedFrom: "3c21cfb4af60"
+status: reviewed
+title: "Reeksen van Fourier: even en oneven functies, convergentie en andere perioden"
+summary: "Een functie heeft maar één reeks van Fourier, en daarmee liggen de kortere wegen vast: een even functie heeft alleen cosinustermen, een oneven functie alleen sinustermen, en hun coëfficiënten kun je over het halve interval berekenen, aₙ = (2/π)∫₀^π f cos nt dt of bₙ = (2/π)∫₀^π f sin nt dt. De zaagtand f(t) = t op (−π, π) heeft de reeks 2Σ(−1)ⁿ⁺¹ sin(nt)/n. Anders dan een reeks van Taylor benadert een reeks van Fourier over het hele interval, niet in de buurt van één punt. Ze convergeert naar f waar f continu is en naar het midden van elke sprong. Gebruik voor periode 2L cos(nπt/L) en sin(nπt/L), met π vervangen door L in de formules. Een functie op een eindig interval kun je voortzetten tot een even of oneven periodieke functie en dan in een reeks ontwikkelen."
+quiz:
+  - question: "De reeks van Fourier van een even functie met periode $2\\pi$ bevat…"
+    choices: ["alleen cosinustermen (en een constante)", "alleen sinustermen", "altijd allebei", "geen constante term"]
+    explanation: "Vervang je $t$ door $-t$, dan klapt het teken van elke $b_n$ om; door de uniciteit is $b_n = -b_n$, dus $b_n = 0$."
+  - question: "De reeks $2\\sum(-1)^{n+1}\\frac{\\sin nt}{n}$ van de zaagtand ($f = t$ op $(-\\pi, \\pi)$) convergeert bij $t = \\pi$ naar…"
+    choices: ["$0$, het midden van de sprong", "$\\pi$", "$-\\pi$", "ze convergeert niet"]
+    explanation: "Elke term is 0 bij $t = \\pi$; de sprong gaat van $\\pi$ naar $-\\pi$, met midden 0."
+  - question: "Bij periode $2L$ zijn de natuurlijke functies om in te ontwikkelen…"
+    choices: ["$\\cos\\frac{n\\pi t}{L}$ en $\\sin\\frac{n\\pi t}{L}$", "$\\cos nLt$ en $\\sin nLt$", "$\\cos\\frac{nt}{L}$ en $\\sin\\frac{nt}{L}$", "$\\cos 2\\pi nLt$ en $\\sin 2\\pi nLt$"]
+    explanation: "De variabelentransformatie $u = \\pi t/L$ maakt van periode $2L$ periode $2\\pi$."
+flashcards:
+  - front: "Formules voor het halve interval"
+    back: "Even $f$: $a_n = \\frac2\\pi\\int_0^\\pi f\\cos nt\\,dt$, $b_n = 0$. Oneven $f$: $b_n = \\frac2\\pi\\int_0^\\pi f\\sin nt\\,dt$, $a_n = 0$."
+  - front: "Convergentie van een reeks van Fourier"
+    back: "Voor stuksgewijs gladde $f$: in een continuïteitspunt naar $f(t_0)$; bij een sprong naar het midden van de sprong."
+  - front: "Periode $2L$"
+    back: "$f = \\frac{a_0}{2} + \\sum\\left(a_n\\cos\\frac{n\\pi t}{L} + b_n\\sin\\frac{n\\pi t}{L}\\right)$, $a_n = \\frac1L\\int_{-L}^{L}f\\cos\\frac{n\\pi t}{L}\\,dt$, $b_n$ op dezelfde manier."
+leadsTo:
+  - "Reeksen van Fourier gebruiken om particuliere oplossingen te vinden bij periodieke invoer, en resonantie met één term van de reeks."
+---
+
+Het doel klinkt bescheiden: de reeks van Fourier (Fourier series) van de eenvoudige periodieke functie die tussen $-\pi$ en $\pi$ gelijk is aan $t$ (transcript, pagina 1). De eerste helft van het college laat zien hoe je zulke berekeningen inkort; de tweede breidt reeksen van Fourier uit voorbij periode $2\pi$ (pagina 2). Het sluit aan op [de inleiding tot reeksen van Fourier](/courses/18-03/fourier-series-introduction).
+
+## Eén functie, één reeks
+
+Omdat $a_n$ en $b_n$ door formules worden gegeven, bepaalt een functie haar coëfficiënten (coefficients): **als $f(t) = g(t)$, dan hebben ze dezelfde reeks van Fourier**, coëfficiënt voor coëfficiënt (transcript, pagina 1). Wat er in losse punten gebeurt, doet er niet toe, want de integralen merken die niet op (pagina 1).
+
+## Even en oneven functies
+
+Als $f$ **even** is, $f(-t) = f(t)$, dan heeft haar reeks van Fourier alleen cosinustermen: elke $b_n = 0$ (transcript, pagina 2). Het bewijs volgt uit de uniciteit (uniqueness; pagina's 2–3): als je $-t$ invult voor $t$, blijft elke $\cos nt$ hetzelfde en wisselt elke $\sin nt$ van teken, dus
+
+<Formula label="Reeks van $f(-t)$" tex="f(-t) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\left(a_n\cos nt - b_n\sin nt\right)" cite="reading1" at="p. 3" />
+
+Voor een even $f$ is dit dezelfde functie als $f(t)$, dus de twee reeksen zijn gelijk: $b_n = -b_n$, en $b_n = 0$ (pagina 3). Dit bewijst het omgekeerde van het voor de hand liggende feit dat een som van cosinussen even is (pagina 4). Op dezelfde manier is elke $a_n = 0$, ook $a_0$, als $f$ **oneven** (odd) is (pagina 4).
+
+**Over het halve interval** (pagina's 4–5). Als $f$ even is, is $f(t)\cos nt$ dat ook, en de integraal van een even functie over $[-\pi, \pi]$ is twee keer die over $[0, \pi]$, een veel vriendelijker interval met minder mintekens om kwijt te raken (pagina 5). Als $f$ oneven is, is $f(t)\sin nt$ **oneven maal oneven, en dat is even**: dit zijn uitspraken over functies, niet over even en oneven getallen (pagina's 5–6). Dus (pagina 5)
+
+<Formula label="Formules voor het halve interval" tex="f \text{ even: } a_n = \frac{2}{\pi}\int_0^{\pi}f(t)\cos nt\,dt; \qquad f \text{ oneven: } b_n = \frac{2}{\pi}\int_0^{\pi}f(t)\sin nt\,dt" cite="reading1" at="p. 5" />
+
+## De zaagtand
+
+De functie $t$ op $(-\pi, \pi)$, herhaald met periode $2\pi$, is oneven, dus alleen $b_n$ is nodig (transcript, pagina's 6–7). Met partiële integratie (integration by parts; pagina's 7–8):
+
+<Formula label="Coëfficiënten van de zaagtand" tex="b_n = \frac{2}{\pi}\int_0^{\pi}t\sin nt\,dt = \frac{2}{\pi}\left(\Big[-\frac{t\cos nt}{n}\Big]_0^{\pi} + \Big[\frac{\sin nt}{n^2}\Big]_0^{\pi}\right) = \frac{2}{n}(-1)^{n+1}" cite="reading1" at="p. 8" />
+
+met $\cos n\pi = (-1)^n$ (pagina 8). Dus (pagina's 8–9)
+
+<Formula label="Reeks van de zaagtand" tex="t = 2\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\sin nt = 2\left(\sin t - \frac{\sin 2t}{2} + \frac{\sin 3t}{3} - \cdots\right)" cite="reading1" at="pp. 8–9" />
+
+**Geen reeks van Taylor** (pagina 9). De eerste term $2\sin t$ vertrekt uit de oorsprong met helling 2, terwijl $t$ helling 1 heeft: voor wie aan Taylor denkt, lijkt dat fout. Maar een reeks van Taylor (Taylor series) richt zich op één punt en wordt daar met elke term beter, terwijl een reeks van Fourier de functie zo goed mogelijk probeert te benaderen over het hele interval. Elke nieuwe term verbetert de som overal, en de eerdere coëfficiënten hoeven nooit te veranderen (pagina's 9–10).
+
+<Plot variable="t" domain={[-3.1416, 3.1416]} range={[-4, 4]} xLabel="t" yLabel="f"
+  curves={[
+    { expr: "t", label: "f = t", dash: true },
+    { expr: "2*sin(t)", label: "1 term" },
+    { expr: "2*(sin(t) - sin(2*t)/2 + sin(3*t)/3 - sin(4*t)/4 + sin(5*t)/5)", label: "5 termen" }
+  ]}
+  caption="Partiële sommen van de reeks van de zaagtand (sawtooth) $2\sum(-1)^{n+1}\sin(nt)/n$, berekend uit de formule: de eerste term heeft in 0 al de verkeerde helling, maar de sommen worden over het hele interval tegelijk beter." />
+
+## Convergentie
+
+De stelling, te ver buiten het vak om te bewijzen, voor de stuksgewijs gladde (piecewise smooth) functies uit toepassingen (het college formuleert haar zonder voorwaarden; voor een willekeurige continue functie kan ze falen; transcript, pagina's 10–12):
+
+- Als $f$ continu is in $t_0$, convergeert de reeks van Fourier daar, naar $f(t_0)$ (pagina 10).
+- Als $f$ in $t_0$ een **sprong** (jump) heeft, de gebruikelijke soort discontinuïteit in toepassingen, convergeert de reeks naar **het midden van de sprong** (pagina 11).
+
+De reeks van de zaagtand convergeert dus naar $t$ op $(-\pi, \pi)$, maar in $\pm\pi$, waar de functie van $\pi$ omlaag springt naar $-\pi$, convergeert ze naar 0, welke waarde $f$ daar ook heeft gekregen (pagina's 11–12). Hier kun je dat rechtstreeks nagaan: bij $t = \pi$ is elke term 0 (pagina 12).
+
+## Periode 2L
+
+Toepassingen hebben zelden periode $2\pi$; vaak is de halve periode $L$ gelijk aan 1 (transcript, pagina 15). Een variabelentransformatie (change of variable) rekt de as op: $u = \pi t/L$ beeldt $t = L$ af op $u = \pi$ (pagina 13). De natuurlijke functies zijn $\cos(n\pi t/L)$ en $\sin(n\pi t/L)$, die periode $2L$ hebben, waarbij de sinus nul is in elk veelvoud van $L$ (pagina's 13–14), en de formules zijn de oude, met $\pi$ vervangen door $L$ (pagina 14):
+
+<Formula label="Periode $2L$" tex="f(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\left(a_n\cos\frac{n\pi t}{L} + b_n\sin\frac{n\pi t}{L}\right), \qquad a_n = \frac{1}{L}\int_{-L}^{L}f(t)\cos\frac{n\pi t}{L}\,dt" cite="reading1" at="p. 14" />
+
+en $b_n$ op dezelfde manier met de sinus. De kortere wegen voor even en oneven functies gelden nog steeds: voor een even $f$ is $a_n = \frac{2}{L}\int_0^Lf(t)\cos\frac{n\pi t}{L}\,dt$ (pagina's 14–15).
+
+## Functies op een eindig interval
+
+De meeste functies zijn niet periodiek, maar reeksen van Fourier zijn ook bruikbaar voor een functie die op een eindig interval $[0, L]$ is gedefinieerd (transcript, pagina 15); functies op de hele reële as hebben in plaats daarvan Fouriertransformaties (Fourier transforms) nodig. Maak de functie periodiek (pagina's 15–16):
+
+- De **even periodieke voortzetting** (even periodic extension) spiegelt $f$ naar $[-L, 0]$ en herhaalt met periode $2L$; ze heeft een cosinusreeks.
+- De **oneven periodieke voortzetting** (odd periodic extension) spiegelt $f$ in de oorsprong en herhaalt; ze heeft een sinusreeks.
+
+Voor $t^2$ op $[0, 1]$ is de even voortzetting continu, terwijl de oneven voortzetting springt in $\pm1$, waar haar reeks naar de middens convergeert (pagina's 15–16). Alleen het deel op $[0, L]$ wordt daarna gebruikt, bijvoorbeeld als invoer van een differentiaalvergelijking (pagina 16).
+
+<WorkedExample title="Voortzettingen en een controle van de convergentie">
+<Problem>
+(a) Zoek de cosinusreeks van de even voortzetting van $f(t) = t$ op $[0, 2]$. (b) Zoek de sinusreeks van de oneven voortzetting van $f(t) = 1$ op $[0, 2]$; waarnaar convergeert ze bij $t = 0$? (c) Bereken de reeks van de zaagtand bij $t = \pi/2$, met $1 - \frac{1}{3} + \frac{1}{5} - \cdots = \frac{\pi}{4}$.
+</Problem>
+<Step title="(a) Een driehoeksgolf met periode 4">
+$L = 2$. De constante term is $\frac{a_0}{2} = \frac{1}{2}\int_0^2t\,dt = 1$, en $a_n = \int_0^2t\cos\frac{n\pi t}{2}\,dt = \frac{4}{n^2\pi^2}\left((-1)^n - 1\right)$: $-\frac{8}{n^2\pi^2}$ voor oneven $n$, 0 voor even. Dus $f = 1 - \frac{8}{\pi^2}\left(\cos\frac{\pi t}{2} + \frac{1}{9}\cos\frac{3\pi t}{2} + \cdots\right)$.
+</Step>
+<Step title="(b) Een blokgolf met periode 4">
+$b_n = \int_0^2\sin\frac{n\pi t}{2}\,dt = \frac{2}{n\pi}(1 - \cos n\pi)$: $\frac{4}{n\pi}$ voor oneven $n$, 0 voor even. Bij $t = 0$ springt de voortzetting van $-1$ naar $1$, en elke term van de reeks is 0: ze convergeert naar het midden, 0.
+</Step>
+<Step title="(c) De zaagtand bij $\pi/2$">
+$\sin\frac{n\pi}{2}$ is $1, 0, -1, 0, \dots$, dus de reeks is $2\left(1 - \frac{1}{3} + \frac{1}{5} - \cdots\right) = 2\cdot\frac{\pi}{4} = \frac{\pi}{2}$, en dat is $f(\pi/2)$, zoals de stelling zegt in een continuïteitspunt (point of continuity).
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een functie heeft maar één reeks van Fourier: even functies hebben alleen cosinussen, oneven functies alleen sinussen.
+- Integreer voor een even of oneven $f$ over $[0, \pi]$ en verdubbel.
+- Zaagtand: $t = 2\sum(-1)^{n+1}\sin(nt)/n$. Reeksen van Fourier benaderen over het hele interval, en convergeren naar $f$ waar de functie continu is en naar het midden bij sprongen.
+- Periode $2L$: gebruik $\cos(n\pi t/L)$, $\sin(n\pi t/L)$ en vervang $\pi$ door $L$; gebruik op een eindig interval een even of oneven periodieke voortzetting.

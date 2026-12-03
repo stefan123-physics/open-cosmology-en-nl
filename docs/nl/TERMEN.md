@@ -2946,6 +2946,12 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | exponential law / roots of unity / n-th roots of 1 / complexify | de exponentenregel / de eenheidswortels / de n-de machtswortels uit 1 / complexificeren | e^(iθ) is "de functie" (ze/haar) | complex-exponentials |
 | continuous interest / embezzler / maximum harvesting rate / translates (of a curve) | continu samengestelde rente (as 18.01) / de verduisteraar / de maximale oogst per tijdseenheid / verschoven kopieën | | autonomous-equations |
 | radiation cooling law / change of variables / separable | de afkoelingswet voor straling / de variabelentransformatie / separabel | | substitution-methods |
+| input / response | de invoer / de respons | as "de stelling van de exponentiële invoer" | sinusoidal-input-response |
+| fractional rate of outflow / flow rate / mixing tank / radioactive chain | het relatieve uitstroomtempo / het debiet / het mengvat / de radioactieve vervalreeks | never "uitstroomsnelheid" (the rocket's exhaust speed) | sinusoids-and-linear-models |
+| angular frequency ω | de hoekfrequentie | "cirkelfrequentie" only to translate "circular" | sinusoidal-input-response |
+| going Cartesian / going polar / phase delay / Kirchhoff's voltage law | cartesisch werken / overgaan op poolvorm / de fasevertraging / de spanningswet van Kirchhoff | 8.02 says "lusregel" | sinusoidal-input-response, sinusoids-and-linear-models |
+| double root / pseudo-period / guiding curves / door closer | de dubbele wortel / de pseudoperiode / de begrenzende krommen / de deurdranger | "begrenzende krommen" kept apart from "de omhullende" (envelope) | second-order-constant-coefficients, damped-oscillations |
+| nullcline / critical point (y′ = 0) / interest rate / pure number | de nulcline / het stationaire punt / de rentevoet / een zuiver getal | "het stationaire punt" kept apart from "kritiek punt" (an equilibrium); names such as Scrooge McDuck stay English until the owner decides | 18-03-problem-set-1 |
 
 ## Account B additions
 

@@ -1,0 +1,830 @@
+---
+translatedFrom: "58d370169da2"
+status: reviewed
+title: "Opgavenset 4: gedwongen trillingen, complexe versterking en praktische resonantie"
+summary: Vier opgaven over lineaire vergelijkingen van de tweede orde met een invoer. Je bepaalt particuliere oplossingen met de exponentiële responsformule, lost een aangedreven veer op die vanuit rust start, bepaalt de complexe versterking van een veer die via haar bovenkant wordt aangedreven, zoekt de piek van haar versterking en het punt waar haar faseachterstand 45 graden is, en ziet waarom de faseachterstand van 90 graden niet van de demping afhangt.
+---
+
+Deze set oefent de lessen over [het combineren van sinus en cosinus](/courses/18-03/sinusoids-and-linear-models), [gedempte trillingen (damped oscillations)](/courses/18-03/damped-oscillations), [de stelling van de exponentiële invoer (exponential input theorem)](/courses/18-03/exponential-input-theorem) en [resonantie en praktische resonantie (practical resonance)](/courses/18-03/resonance-and-beats). Ze volgt Problem Set 4 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel II bevat de vier eigen opgaven van MIT, en alle vier staan hieronder uitgeschreven, met hints en uitwerkingen van onszelf. Deel I is een korte lijst oefeningen uit de Notes van MIT en uit een leerboek; de laatste paragraaf van deze pagina somt ze op. MIT geeft bij elke opgave de dag van het college waar ze bij hoort. Opgave 13 hoort bij het college van MIT over gedwongen systemen (forced systems) en de exponentiële responsformule (exponential response formula), Opgave 14 bij dat over faseachterstand (phase lag) en complexe versterking (complex gain), Opgave 15 bij dat over operatoren en resonantie, en Opgave 16 bij dat over de frequentierespons (frequency response). De lessen van deze site behandelen deze onderwerpen in de colleges 8, 10, 12, 13 en 14.
+
+Drie van de opgaven gebruiken de "Mathlets" van MIT, kleine interactieve programma's (Forced Damped Vibrations; Amplitude and Phase: Second Order I). Je hebt ze hier niet nodig: waar MIT je vraagt iets met een Mathlet te meten, vragen wij je het uit te rekenen, en een grafiek uit elk hulpmiddel dat je wilt (een grafische rekenmachine, een spreadsheet, een paar regels code) is een goede manier om te vergelijken. Het opgavenblad geeft de massa (mass) van de Mathlet Amplitude and Phase niet; de uitwerking van MIT gebruikt $m = 1$, en wij ook.
+
+De uitwerkingen van MIT, die op OpenCourseWare staan, stoppen na onderdeel (b) van Opgave 15: Opgave 15(c) en Opgave 16 hebben daar geen uitwerking. Die uitwerkingen zijn alleen van onszelf.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `exp(3*t)*cos(4*t)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `t` voor $t$ en `w` voor $\omega$. Een getalvak wil een decimaal getal, geen breuk of wortel. Houd alle cijfers aan die je rekenmachine laat zien terwijl je rekent. Geef in het vak 3 significante cijfers, tenzij een vak om meer cijfers vraagt; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Hoeken zijn in radialen. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+MIT geeft de punten van de Opgaven 13, 14 en 15(a) en (b) in zijn uitwerkingen, en die gebruiken wij. De uitwerkingen van MIT geven geen punten voor Opgave 15(c) en Opgave 16: wij gaven 6 punten aan 15(c) en 26 aan Opgave 16, zelf verdeeld over de onderdelen. Bij elke opgave hebben we de punten ook zelf over de antwoordvakken verdeeld. De paginanummers van het opgavenblad tellen zijn pagina's, vanaf 1.
+
+## Opgave 13
+
+<Exercise id="p13" title="Superpositie en de exponentiële responsformule" points={21} mit="Part II, Problem 13">
+
+<Part label="a" points={4}>
+
+Bepaal de algemene reële oplossing (general real solution) van
+
+<Formula label="Een vergelijking van de eerste orde met een sinusvormige, groeiende invoer" tex="\dot x + 2x = e^{3t}\cos 4t" cite="mit" at="Problem 13(a), p. 2" />
+
+MIT stelt voor om het rechterlid (right side) te schrijven als het reële deel van een complexe exponentiële functie en de exponentiële responsformule (ERF) te gebruiken. Het vak vraagt naar de particuliere oplossing (particular solution) $x_p$ die deze methode geeft. De algemene oplossing is $x_p$ plus een oplossing van de homogene vergelijking (homogeneous equation).
+
+<Hint>
+
+Van welke complexe exponentiële functie is $e^{3t}\cos 4t$ het reële deel? Vervang het rechterlid erdoor, en noem de onbekende $z$.
+
+</Hint>
+
+<Hint>
+
+De ERF deelt de exponentiële functie door de karakteristieke veelterm (characteristic polynomial) $p(s)$, berekend in de exponent. Hier is $p(s) = s + 2$. Bereken hem in de complexe exponent en maak de noemer reëel (rationalise): $1/(u + iv) = (u - iv)/(u^2 + v^2)$.
+
+</Hint>
+
+<Hint>
+
+Vermenigvuldig het resultaat met $e^{3t}(\cos 4t + i\sin 4t)$ en neem het reële deel.
+
+</Hint>
+
+<Answer id="p13-a" label="$x_p(t) =$" expr="exp(3*t)*(5*cos(4*t) + 4*sin(4*t))/41"
+  vars={{ t: [0.1, 0.6] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(3*t)*(3*cos(4*t) + 4*sin(4*t))/25", hint: "Je deelde door 3 + 4i, en daarmee laat je de +2 van de karakteristieke veelterm weg. De ERF deelt door p(α) = α + 2 met α = 3 + 4i, en dat is 5 + 4i." },
+    { expr: "exp(3*t)*(5*cos(4*t) - 4*sin(4*t))/41", hint: "Controleer het teken van de sinusterm. Het omgekeerde (reciprocal) van 5 + 4i is (5 − 4i)/41; vermenigvuldig dat met cos 4t + i sin 4t en neem het reële deel: −4i maal i sin 4t geeft +4 sin 4t." },
+    { expr: "exp(3*t)*(5*cos(4*t) + 4*sin(4*t))/9", hint: "De noemer is het kwadraat van de grootte van p(α) = 5 + 4i, en dat is 25 + 16, niet 5 + 4. Vul je formule in de vergelijking in bij t = 0: daar moet ẋ + 2x gelijk zijn aan 1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De invoer is het reële deel van $e^{(3+4i)t}$. De vergelijking is lineair met reële coëfficiënten, dus het reële deel van de oplossing voor de complexe invoer lost de reële vergelijking op. De ERF geeft de complexe oplossing direct.
+
+<Step title="Complexificeer en gebruik de ERF">
+
+Laat $z$ de vergelijking $\dot z + 2z = e^{(3+4i)t}$ oplossen. De karakteristieke veelterm is $p(s) = s + 2$, en de exponent is $\alpha = 3 + 4i$, dus $p(\alpha) = 5 + 4i \neq 0$ en de stelling van de exponentiële invoer is van toepassing:
+
+<Formula label="Exponentiële responsformule" tex="z_p = \frac{e^{\alpha t}}{p(\alpha)} = \frac{e^{(3+4i)t}}{5 + 4i}" cite="reading2" at="p. 4" />
+
+</Step>
+
+<Step title="Neem het reële deel">
+
+Omdat $\dfrac{1}{5 + 4i} = \dfrac{5 - 4i}{41}$ en $e^{(3+4i)t} = e^{3t}(\cos 4t + i\sin 4t)$, is
+
+<Formula label="De reële particuliere oplossing" tex="x_p = \mathrm{Re}\, z_p = \frac{e^{3t}}{41}\,\mathrm{Re}\big[(5 - 4i)(\cos 4t + i\sin 4t)\big] = \frac{e^{3t}}{41}\,(5\cos 4t + 4\sin 4t)" cite="solutions" at="Problem 13(a), p. 1" />
+
+De homogene vergelijking $\dot x + 2x = 0$ heeft de oplossing $c\,e^{-2t}$, dus de algemene reële oplossing is $x = x_p + c\,e^{-2t}$. [De uitwerking van MIT schrijft de factor als $(5 + 4i)/(25 + 16)$, wat $(5 - 4i)/41$ moet zijn, en de laatste regel ervan heeft $3/25$ en $4/25$ in plaats van $5/41$ en $4/41$. De regel met $x_p$ is goed.]
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = 0$: $x_p = 5/41$, en $\dot x_p = 3 \cdot 5/41 + (16)/41 = 31/41$, omdat de afgeleide van de uitdrukking tussen haakjes bij $0$ gelijk is aan $4 \cdot 4 = 16$. Dus $\dot x_p + 2x_p = 31/41 + 10/41 = 1 = \cos 0 \cdot e^{0}$, zoals de vergelijking eist.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de algemene reële oplossing van
+
+<Formula label="Een gedempte, aangedreven oscillator" tex="\ddot x + \dot x + 2x = \cos t" cite="mit" at="Problem 13(b), p. 2" />
+
+MIT vraagt je de sinusvormige oplossing op twee manieren te schrijven: als $a\cos t + b\sin t$, en als $A\cos(t - \phi)$. Het eerste vak vraagt naar $a$ (het blijkt dat $b$ hetzelfde getal is), het tweede naar de faseachterstand $\phi$, in radialen, tussen $0$ en $\pi/2$.
+
+<Hint>
+
+Vervang $\cos t$ door $e^{it}$, want de cosinus is daar het reële deel van, en gebruik de ERF met $p(s) = s^2 + s + 2$.
+
+</Hint>
+
+<Hint>
+
+Maak de noemer van $1/(1 + i)$ reëel, vermenigvuldig met $\cos t + i\sin t$ en neem het reële deel. Schrijf voor de tweede vorm $1 + i$ in poolvorm (polar form), dus als een grootte maal $e$ tot de macht $i$ maal een hoek, of gebruik de identiteit voor sinus en cosinus van college 8.
+
+</Hint>
+
+<Answer id="p13-b-a" label="$a =$" value="0.5" tolerance="0.005" calc="p13-b-a" />
+
+<Answer id="p13-b-phi" label="Faseachterstand $\phi$ (radialen) $=$" value="0.7854" tolerance="0.002" calc="p13-b-phi" />
+
+<Solution>
+
+**Het idee.** Dezelfde methode als in (a), nu met een veelterm van de tweede graad, en daarna een overgang van de cartesische vorm (Cartesian form) $a\cos t + b\sin t$ naar de poolvorm $A\cos(t - \phi)$.
+
+<Step title="De ERF">
+
+Met $\alpha = i$: $p(i) = i^2 + i + 2 = 1 + i$, en dat is niet nul, dus
+
+<Formula label="Complexe particuliere oplossing" tex="z_p = \frac{e^{it}}{1 + i} = \frac{1 - i}{2}\,(\cos t + i\sin t)" cite="solutions" at="Problem 13(b), p. 1" />
+
+</Step>
+
+<Step title="Twee vormen van het reële deel">
+
+Het reële deel is $x_p = \tfrac12\cos t + \tfrac12\sin t$, dus $a = b = \tfrac12$. In poolvorm is $1 + i = \sqrt 2\,e^{i\pi/4}$, dus $z_p = \tfrac{1}{\sqrt 2}e^{i(t - \pi/4)}$:
+
+<Formula label="Poolvorm van de particuliere oplossing" tex="x_p = \frac{1}{\sqrt 2}\cos\!\left(t - \frac{\pi}{4}\right), \qquad A = \frac{1}{\sqrt 2} = 0.7071, \quad \phi = \frac{\pi}{4} = 0.7854" cite="solutions" at="Problem 13(b), p. 1" />
+
+De algemene oplossing is $x = x_p + x_h$. De karakteristieke veelterm $s^2 + s + 2 = (s + \tfrac12)^2 + \tfrac74$ heeft de wortels $-\tfrac12 \pm i\tfrac{\sqrt 7}{2}$, dus
+
+<Formula label="De homogene oplossing" tex="x_h = e^{-t/2}\left(c_1\cos\frac{\sqrt 7}{2}\,t + c_2\sin\frac{\sqrt 7}{2}\,t\right)" cite="solutions" at="Problem 13(b), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De twee vormen kloppen met elkaar: $a^2 + b^2 = \tfrac14 + \tfrac14 = \tfrac12 = A^2$, en $\tan\phi = b/a = 1$. Direct invullen bij $t = 0$: $x_p = \tfrac12$, $\dot x_p = \tfrac12$, $\ddot x_p = -\tfrac12$, dus $\ddot x_p + \dot x_p + 2x_p = -\tfrac12 + \tfrac12 + 1 = 1 = \cos 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+MIT laat je nu de Mathlet Forced Damped Vibrations openen, met de massa $m = 1$, de dempingsconstante (damping constant) $b = 1$ en de veerconstante (spring constant) $k = 2$, zodat de vergelijking van onderdeel (b) de vergelijking van de Mathlet is met de amplitude van de aandrijving (forcing amplitude) $A$ op $0$ gezet. Start vanuit $x(0) = 0$, $\dot x(0) = 1$ en meet de pseudoperiode (pseudoperiod) van de trilling: de tijd tussen opeenvolgende tijdstippen waarop de oplossing in dezelfde richting door nul gaat. MIT vraagt hoe goed de meting klopt met onderdeel (b).
+
+Hier reken je haar uit. Het vak vraagt naar de pseudoperiode, in de tijdseenheden van de vergelijking.
+
+<Hint>
+
+Zonder aandrijving is de vergelijking $\ddot x + \dot x + 2x = 0$. Haar oplossingen zijn die van $x_h$ in onderdeel (b).
+
+</Hint>
+
+<Hint>
+
+De trillende factor van $x_h$ heeft de hoekfrequentie (angular frequency) $\omega_d$: de gedempte frequentie (damped frequency), of pseudofrequentie (pseudo-frequency). De periode is $2\pi$ gedeeld door die hoekfrequentie.
+
+</Hint>
+
+<Answer id="p13-c" label="Pseudoperiode $=$" value="4.7496" tolerance="0.01" calc="p13-c" />
+
+<Solution>
+
+**Het idee.** De dempingsfactor $e^{-t/2}$ laat de trilling alleen krimpen; de nulpunten zijn die van de cosinus en de sinus, en die herhalen zich met de periode van hun argument.
+
+<Step title="De pseudoperiode">
+
+De wortels van de karakteristieke veelterm, gevonden in onderdeel (b), zijn $-\tfrac12 \pm i\omega_d$ met $\omega_d = \sqrt 7/2$. Een oplossing gaat eenmaal per periode van $\cos\omega_d t$ (in één richting) door nul:
+
+<Formula label="Pseudoperiode" tex="T_d = \frac{2\pi}{\omega_d} = \frac{4\pi}{\sqrt 7} = 4.7496" cite="solutions" at="Problem 13(c), p. 1" />
+
+</Step>
+
+<Step title="Vergelijk met een meting">
+
+MIT mat de eerste zes nulpunten van de oplossing van de Mathlet bij $2.36, 4.76, 7.12, 9.48, 11.89, 14.19$. Nulpunten van een gedempte trilling komen elke halve pseudoperiode, dus de gemiddelde afstand, $2.366$, verdubbeld, geeft $4.73$, en dat klopt tot op ongeveer een halve procent met $4.7496$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Houd $m = 1$, $b = 1$, $k = 2$ en zet de aandrijving op $\cos t$, zoals in onderdeel (b). MIT laat je in de Mathlet de kromme $x_p$ van de stationaire toestand (steady state) kiezen, haar amplitude en haar waarde bij $t = 0$ meten, die vergelijken met onderdeel (b), en ook $\dot x_p(0)$ berekenen. Doe het door te rekenen. De drie vakken vragen naar de amplitude van $x_p$, naar $x_p(0)$ en naar $\dot x_p(0)$.
+
+<Hint>
+
+Gebruik de poolvorm van onderdeel (b), $x_p = A\cos(t - \phi)$, met $A$ en $\phi$ van daar.
+
+</Hint>
+
+<Hint>
+
+Differentieer voor $\dot x_p(0)$ eerst de poolvorm: de afgeleide van $\cos(t - \phi)$ is $-\sin(t - \phi)$.
+
+</Hint>
+
+<Answer id="p13-d-amp" label="Amplitude van $x_p$ $=$" value="0.7071" tolerance="0.002" calc="p13-d-amp" />
+
+<Answer id="p13-d-x0" label="$x_p(0) =$" value="0.5" tolerance="0.002" calc="p13-d-x0" />
+
+<Answer id="p13-d-v0" label="$\dot x_p(0) =$" value="0.5" tolerance="0.002" calc="p13-d-v0" />
+
+<Solution>
+
+**Het idee.** Alles volgt uit de ene formule $x_p = A\cos(t - \phi)$ van onderdeel (b).
+
+<Step title="De drie getallen">
+
+De amplitude is $A = 1/\sqrt 2 = 0.7071$. Bij $t = 0$ geldt
+
+<Formula label="Waarde en snelheid van de stationaire toestand bij $t = 0$" tex="x_p(0) = A\cos\!\left(-\frac{\pi}{4}\right) = \frac12, \qquad \dot x_p(0) = -A\sin\!\left(-\frac{\pi}{4}\right) = \frac12" cite="solutions" at="Problem 13(d), p. 1" />
+
+MIT mat op de Mathlet de amplitude als $0.71$ en $x_p(0)$ als ongeveer $0.50$: een goede overeenstemming.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De waarden kloppen met de cartesische vorm $x_p = \tfrac12\cos t + \tfrac12\sin t$ van onderdeel (b): bij $0$ is die $\tfrac12$, en haar afgeleide $-\tfrac12\sin t + \tfrac12\cos t$ is $\tfrac12$ bij $0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={5}>
+
+Kies nu rustbeginvoorwaarden (rest initial conditions): $x(0) = 0$ en $\dot x(0) = 0$. De oplossing is $x = x_p + x_h$, met de $x_p$ van onderdeel (b) en het transiënte deel (transient) $x_h$ (de Mathlet tekent alle drie de krommen). Bereken $x_h$. Het vak vraagt naar de formule van $x_h(t)$.
+
+<Hint>
+
+$x_h$ moet de vorm van onderdeel (b) hebben, met twee constanten. Welke twee voorwaarden leggen de rustvoorwaarden op aan $x_h(0)$ en $\dot x_h(0)$, gegeven $x_p(0)$ en $\dot x_p(0)$ uit onderdeel (d)?
+
+</Hint>
+
+<Hint>
+
+Gebruik de vorm $e^{-t/2}(a\cos\omega_d t + b\sin\omega_d t)$. De constante $a$ is $x_h(0)$. Bedenk bij $\dot x_h(0)$ dat ook de factor $e^{-t/2}$ gedifferentieerd moet worden.
+
+</Hint>
+
+<Answer id="p13-e" label="$x_h(t) =$" expr="exp(-t/2)*(-cos(sqrt(7)/2*t)/2 - 3*sin(sqrt(7)/2*t)/(2*sqrt(7)))"
+  vars={{ t: [0.5, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-t/2)*(-cos(sqrt(7)/2*t)/2 + 3*sin(sqrt(7)/2*t)/(2*sqrt(7)))", hint: "De sinusterm heeft het verkeerde teken. Daarmee komt ẋ_h(0) uit op +1 in plaats van de vereiste −1/2. Controleer: ẋ_h(0) = −a/2 + (√7/2)b." },
+    { expr: "exp(-t/2)*(-cos(sqrt(7)/2*t)/2 - sin(sqrt(7)/2*t)/sqrt(7))", hint: "Je bent vergeten dat ook e^(−t/2) gedifferentieerd wordt. De afgeleide van e^(−t/2)(a cos + b sin) bij 0 is −a/2 + (√7/2)b, niet alleen (√7/2)b." },
+    { expr: "exp(-t/2)*(-cos(sqrt(7)/2*t)/2)", hint: "Er moet ook een sinusterm zijn. Met alleen de cosinus is ẋ_h(0) = +1/4, maar het moet −1/2 zijn." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De particuliere oplossing van onderdeel (b) voldoet niet aan de rustvoorwaarden. Het transiënte deel $x_h$ wordt zo gekozen dat het haar waarde en haar snelheid bij $t = 0$ opheft.
+
+<Step title="De voorwaarden voor $x_h$">
+
+De volledige oplossing $x = x_p + x_h$ heeft $x(0) = 0$ en $\dot x(0) = 0$, dus met onderdeel (d):
+
+<Formula label="Voorwaarden bij rustbeginvoorwaarden" tex="x_h(0) = -x_p(0) = -\frac12, \qquad \dot x_h(0) = -\dot x_p(0) = -\frac12" cite="solutions" at="Problem 13(e), p. 1" />
+
+</Step>
+
+<Step title="De constanten">
+
+Schrijf $x_h = e^{-t/2}(a\cos\omega_d t + b\sin\omega_d t)$, met $\omega_d = \sqrt 7/2$. Dan is $x_h(0) = a$, dus $a = -\tfrac12$. Differentiëren geeft $\dot x_h(0) = -\tfrac12 a + \omega_d b = \tfrac14 + \tfrac{\sqrt 7}{2}b$, en dat moet $-\tfrac12$ zijn:
+
+<Formula label="Het transiënte deel bij rustbeginvoorwaarden" tex="b = \frac{2}{\sqrt 7}\left(-\frac12 - \frac14\right) = -\frac{3}{2\sqrt 7}, \qquad x_h = e^{-t/2}\left(-\frac12\cos\frac{\sqrt 7}{2}t - \frac{3}{2\sqrt 7}\sin\frac{\sqrt 7}{2}t\right)" cite="solutions" at="Problem 13(e), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = 0$ geeft de formule $x_h(0) = -\tfrac12$, en $\dot x_h(0) = -\tfrac12\cdot(-\tfrac12) + \tfrac{\sqrt 7}{2}\cdot\left(-\tfrac{3}{2\sqrt 7}\right) = \tfrac14 - \tfrac34 = -\tfrac12$. Opgeteld bij $x_p$ geven ze $x(0) = 0$ en $\dot x(0) = 0$. En $x_h \to 0$ als $t \to \infty$: de oplossing komt terecht op de stationaire toestand.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 14
+
+<Exercise id="p14" title="Een veer die via haar bovenkant wordt aangedreven: complexe versterking" points={16} mit="Part II, Problem 14">
+
+De opgave van MIT gebruikt de Mathlet Amplitude and Phase: Second Order I. Een massa hangt aan een veer (spring) en een demper (dashpot). De demper zit vast, en de bovenkant van de veer wordt op en neer bewogen: de plaats ervan is het invoersignaal (input signal) $y(t) = \cos\omega t$. De plaats van de massa is de respons (response) $x(t)$, waarvan we alleen naar de stationaire toestand kijken. De veer trekt aan de massa met de kracht $k(y - x)$ en de demper met $-b\dot x$, dus de wet van Newton geeft, met $m = 1$,
+
+<Formula label="De massa, aangedreven via de veer" tex="\ddot x + b\,\dot x + k\,x = k\cos\omega t" cite="mit" at="Problem 14, p. 2" />
+
+(Dit model is onze formulering: het blad van MIT beschrijft het systeem in woorden.) De invoer heeft amplitude $1$, dus de amplitude van de respons is de versterking (gain). Neem $b = 0.5$, $k = 4$ en $\omega = 2$.
+
+<Part label="a" points={8}>
+
+MIT vraagt je de versterking en de tijdsachterstand (time lag) te controleren die de Mathlet laat zien. Bereken ze: de versterking, en de tijdsachterstand, de tijd waarmee de respons achterloopt op de invoer (de faseachterstand gedeeld door $\omega$).
+
+<Hint>
+
+Complexificeer: vervang $\cos\omega t$ door $e^{i\omega t}$. De ERF heeft de karakteristieke veelterm $p(s) = s^2 + bs + k$ nodig bij $s = i\omega$.
+
+</Hint>
+
+<Hint>
+
+Met de gegeven getallen is $p(2i)$ een heel eenvoudig getal. Schrijf de respons als $\mathrm{Re}\,[\,z_p\,]$, breng haar in de vorm $g\cos(\omega t - \phi)$ en lees $g$ en $\phi$ af.
+
+</Hint>
+
+<Answer id="p14-a-gain" label="Versterking $=$" value="4" tolerance="0.02" calc="p14-a-gain" />
+
+<Answer id="p14-a-lag" label="Tijdsachterstand $=$" value="0.7854" tolerance="0.002" calc="p14-a-lag" />
+
+<Solution>
+
+**Het idee.** Vervang de invoer door een complexe exponentiële functie, deel door de karakteristieke veelterm bij $i\omega$ (de ERF), en neem het reële deel. De grootte van het complexe getal ervoor is de versterking, en min zijn argument is de faseachterstand.
+
+<Step title="De ERF bij $\omega = 2$">
+
+De vergelijking is $\ddot x + \tfrac12\dot x + 4x = 4\cos 2t$. Gecomplexificeerd is de invoer $4e^{2it}$, en
+
+<Formula label="De karakteristieke veelterm bij $2i$" tex="p(2i) = (2i)^2 + \tfrac12(2i) + 4 = -4 + i + 4 = i" cite="solutions" at="Problem 14(a), p. 1" />
+
+dus $z_p = 4e^{2it}/i = -4i\,e^{2it}$, en het reële deel daarvan is $x_p = 4\sin 2t = 4\cos(2t - \pi/2)$.
+
+</Step>
+
+<Step title="Versterking en achterstand">
+
+De versterking is de amplitude $4$, en de faseachterstand is $\phi = \pi/2$ (de respons is een sinus waar de invoer een cosinus is). De tijdsachterstand is
+
+<Formula label="Tijdsachterstand" tex="t_0 = \frac{\phi}{\omega} = \frac{\pi/2}{2} = \frac{\pi}{4} = 0.7854" cite="solutions" at="Problem 14(a), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $\omega = 2 = \sqrt k$ is de term $k - \omega^2$ nul en blijft alleen de dempingsterm over, dus $p(2i)$ is zuiver imaginair, en daardoor is de faseachterstand precies een kwart periode. Invullen van $x_p = 4\sin 2t$ in de vergelijking geeft $-16\sin 2t + \tfrac12\cdot 8\cos 2t + 16\sin 2t = 4\cos 2t$, zoals vereist.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+De complexe versterking $H(\omega)$ is het getal waarvoor de complexe respons op de invoer $e^{i\omega t}$ gelijk is aan $H(\omega)e^{i\omega t}$. Bepaal voor dit systeem $H(\omega)$, de versterking $g(\omega) = |H(\omega)|$ als functie van $\omega$, en $\tan\phi$, waarbij $\phi = -\mathrm{Arg}\,H$ de faseachterstand is, voor $0 < \omega < 2$ (waar het reële deel van $p(i\omega)$ positief is). Houd $b = 0.5$ en $k = 4$.
+
+<Hint>
+
+Complexificeer de vergelijking met $e^{i\omega t}$ rechts, en gebruik de ERF met een algemene $\omega$ in plaats van $2$. Het resultaat heeft de vorm $k/p(i\omega)$.
+
+</Hint>
+
+<Hint>
+
+De versterking is de grootte van $H$: de grootte van een quotiënt is het quotiënt van de grootten. De faseachterstand is min het argument van $H$, en dat is het argument van $p(i\omega)$, omdat $k$ een positief reëel getal is. De tangens van een argument is het imaginaire deel gedeeld door het reële deel.
+
+</Hint>
+
+<Answer id="p14-b-complex" label="De complexe versterking $H(\omega) =$"
+  choices={["4/(4 − ω² + iω/2)", "4/(4 − ω² − iω/2)", "1/(4 − ω² + iω/2)", "4/(4 + ω² + iω/2)"]} answer={0} />
+
+<Answer id="p14-b-gain" label="$g(\omega) =$" expr="4/sqrt((4 - w^2)^2 + w^2/4)"
+  vars={{ w: [0.5, 3.5] }}
+  names={{ w: "\\omega" }}
+  mistakes={[
+    { expr: "4/abs(4 - w^2)", hint: "Hier laat je de dempingsterm weg. Dan zou de versterking bij ω = 2 oneindig zijn, maar de Mathlet van het blad laat daar de eindige versterking 4 zien." },
+    { expr: "4/sqrt((4 - w^2)^2 + w^2)", hint: "Het imaginaire deel van p(iω) is bω met b = 1/2, dus het kwadraat ervan is ω²/4, niet ω²." },
+    { expr: "1/sqrt((4 - w^2)^2 + w^2/4)", hint: "De teller is de veerconstante k = 4, omdat de invoer via de veer wordt aangedreven. Test ω = 0: de massa moet een heel langzame invoer precies volgen, dus de versterking is daar 1." }
+  ]} />
+
+<Answer id="p14-b-tan" label="$\tan\phi =$" expr="(w/2)/(4 - w^2)"
+  vars={{ w: [0.3, 1.7] }}
+  names={{ w: "\\omega" }}
+  mistakes={[
+    { expr: "(w/2)/(w^2 - 4)", hint: "Het teken is omgekeerd. Bij een langzame invoer loopt de respons een beetje achter, dus de faseachterstand is een kleine positieve hoek en haar tangens is positief." },
+    { expr: "w/(4 - w^2)", hint: "Het imaginaire deel van p(iω) is bω = ω/2, niet ω." },
+    { expr: "(4 - w^2)/(w/2)", hint: "Dit is de cotangens. Als ω → 0 gaat de faseachterstand naar 0, dus tan φ moet naar 0 gaan, maar de jouwe wordt oneindig groot." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Voor $e^{i\omega t}$ in plaats van $\cos\omega t$ geeft de ERF $z_p = \dfrac{k}{p(i\omega)}\,e^{i\omega t}$. De complexe versterking is die coëfficiënt, en haar poolvorm $H = g\,e^{-i\phi}$ bevat zowel de versterking als de faseachterstand.
+
+<Step title="De complexe versterking">
+
+De veelterm bij $i\omega$ is $p(i\omega) = (i\omega)^2 + \tfrac12(i\omega) + 4 = 4 - \omega^2 + \tfrac12 i\omega$. Daarom is
+
+<Formula label="Complexe versterking" tex="H(\omega) = \frac{4}{p(i\omega)} = \frac{4}{4 - \omega^2 + \tfrac12\,i\omega}" cite="solutions" at="Problem 14(b), p. 1" />
+
+</Step>
+
+<Step title="Versterking en faseachterstand">
+
+Dan is $z_p = H(\omega)e^{i\omega t}$ en is de reële respons $g\cos(\omega t - \phi)$ met
+
+<Formula label="Versterking" tex="g(\omega) = |H(\omega)| = \frac{4}{\sqrt{(4 - \omega^2)^2 + \tfrac14\,\omega^2}}" cite="solutions" at="Problem 14(b), p. 1" />
+
+De poolvorm van het omgekeerde van een complex getal (college 7) zegt dat het argument van $1/p$ min het argument van $p$ is, dus $\phi = \mathrm{Arg}\,p(i\omega)$, en
+
+<Formula label="Faseachterstand" tex="\tan\phi = \frac{\mathrm{Im}\,p(i\omega)}{\mathrm{Re}\,p(i\omega)} = \frac{\omega/2}{4 - \omega^2}" cite="solutions" at="Problem 14(b), p. 1" />
+
+Voor $\omega > 2$ is het reële deel van $p$ negatief en ligt $\phi$ tussen $\pi/2$ en $\pi$: de formule voor $\tan\phi$ geldt dan nog steeds, maar $\phi$ is dan niet de arctangens ervan.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $\omega = 2$ geven de formules $g = 4/\sqrt{0 + 1} = 4$ en $\tan\phi = 1/0$, wat betekent dat $\phi = \pi/2$: de waarden van onderdeel (a). Bij $\omega = 0$: $g = 1$ en $\phi = 0$, omdat een heel langzame invoer precies gevolgd wordt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 15
+
+<Exercise id="p15" title="Resonantie en onbepaalde coëfficiënten" points={18} mit="Part II, Problem 15">
+
+Bepaal de algemene reële oplossing van elke vergelijking. De uitwerkingen van MIT geven 6 punten aan elk van (a) en (b). In elk onderdeel vraagt het vak naar één particuliere oplossing $x_p$.
+
+<Part label="a" points={6}>
+
+<Formula label="Een exponentiële invoer bij een wortel" tex="\dot x + x = e^{-t}" cite="mit" at="Problem 15(a), p. 2" />
+
+MIT vraagt je het resonante geval (resonant case) van de exponentiële responsformule te gebruiken.
+
+<Hint>
+
+De invoer is $e^{at}$ met $a = -1$. Is $a$ een wortel van de karakteristieke veelterm $p(s) = s + 1$?
+
+</Hint>
+
+<Hint>
+
+Als het een enkelvoudige wortel (simple root) is, deelt de ERF in plaats daarvan $t\,e^{at}$ door $p'(a)$.
+
+</Hint>
+
+<Answer id="p15-a" label="$x_p(t) =$" expr="t*exp(-t)"
+  vars={{ t: [0.2, 2] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-t)", hint: "De ERF deelt door p(−1), en dat is hier 0. Een constante maal e^(−t) lost de homogene vergelijking op, dus die kan nooit het rechterlid e^(−t) opleveren." },
+    { expr: "t^2*exp(-t)/2", hint: "Dat is het geval van een dubbele wortel. Hier is −1 een enkelvoudige wortel van s + 1, dus er is maar één factor t nodig. Test het: de afgeleide van t²e^(−t)/2 heeft een term t e^(−t) die door niets wordt opgeheven." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De invoer $e^{-t}$ is al een oplossing van de homogene vergelijking, dus de gewone ERF werkt niet; de resonante ERF zet er één factor $t$ voor.
+
+<Step title="De resonante ERF">
+
+De karakteristieke veelterm is $p(s) = s + 1$, en $p(-1) = 0$, dus we zitten in het resonante geval. Omdat $p'(s) = 1 \neq 0$, is de wortel enkelvoudig, en
+
+<Formula label="Resonante exponentiële respons" tex="x_p = \frac{t\,e^{-t}}{p'(-1)} = t\,e^{-t}" cite="reading2" at="pp. 13–14" />
+
+Met de homogene oplossing $c\,e^{-t}$ is de algemene oplossing $x = (t + c)e^{-t}$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$\dot x_p = e^{-t} - t\,e^{-t}$, dus $\dot x_p + x_p = e^{-t}$, zoals vereist.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+<Formula label="Een vergelijking van de derde orde met een veelterm als invoer" tex="\frac{d^3x}{dt^3} - \frac{dx}{dt} = t^2 + 1" cite="mit" at="Problem 15(b), p. 2" />
+
+Het vak vraagt naar de particuliere oplossing in de vorm van een veelterm in $t$ zonder constante term (een constante zou een homogene oplossing zijn, dus die mag je vrij optellen).
+
+<Hint>
+
+Onbepaalde coëfficiënten (undetermined coefficients) werken niet direct met de proefoplossing $at^2 + bt + c$: de veelterm $p(s) = s^3 - s$ heeft $p(0) = 0$. Kijk in plaats daarvan naar wat de vergelijking zegt over $u = \dot x$.
+
+</Hint>
+
+<Hint>
+
+Voor $u$ is de vergelijking $\ddot u - u = t^2 + 1$, met $p(0) \ne 0$. Probeer $u = at^2 + bt + c$ en vergelijk de coëfficiënten van $t^2$, $t$ en $1$. Integreer daarna $u$.
+
+</Hint>
+
+<Answer id="p15-b" label="$x_p(t) =$" expr="-t^3/3 - 3*t"
+  vars={{ t: [0.3, 2] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "-t^2 - 3", hint: "Dat is u = dx/dt, niet x. Je moet het nog één keer integreren. Controleer de vergelijking: met x = −t² − 3 is x''' − x' = 0 − (−2t) = 2t, niet t² + 1." },
+    { expr: "-t^3/3 + 3*t", hint: "Controleer het teken van de lineaire term. Vul in: x''' − x' = −2 + t² − 3 = t² − 5, niet t² + 1." },
+    { expr: "-t^3/3 - t", hint: "Controleer de lineaire term. Vul in: x''' − x' = −2 + t² + 1 = t² − 1, niet t² + 1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De vergelijking bevat $x$ alleen via afgeleiden, dus ze is een vergelijking van de tweede orde voor $u = \dot x$.
+
+<Step title="De vergelijking voor $u$">
+
+Met $u = \dot x$ luidt de vergelijking $\ddot u - u = t^2 + 1$. Probeer $u = at^2 + bt + c$. Dan is $\ddot u - u = -at^2 - bt + (2a - c)$, en dat is gelijk aan $t^2 + 1$ als $a = -1$, $b = 0$ en $2a - c = 1$, dus $c = -3$:
+
+<Formula label="Particuliere oplossing voor $u$" tex="u_p = -t^2 - 3" cite="solutions" at="Problem 15(b), p. 1" />
+
+</Step>
+
+<Step title="Integreer">
+
+Een functie $x$ met $\dot x = u_p$ en zonder constante term is
+
+<Formula label="Particuliere oplossing van de vergelijking van de derde orde" tex="x_p = -\frac{t^3}{3} - 3t" cite="solutions" at="Problem 15(b), p. 1" />
+
+De karakteristieke veelterm ontbindt als $s(s - 1)(s + 1)$, dus de homogene oplossing is $c_1 + c_2e^t + c_3e^{-t}$, en de algemene oplossing is $x = x_p + c_1 + c_2e^t + c_3e^{-t}$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$\dot x_p = -t^2 - 3$ en $\dfrac{d^3x_p}{dt^3} = -2$, dus $\dfrac{d^3x_p}{dt^3} - \dot x_p = -2 + t^2 + 3 = t^2 + 1$. Ook de graad klopt: $0$ is een wortel van $p$, dus de invoer, een veelterm van graad $2$, geeft een veeltermoplossing van graad $3$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+<Formula label="Een exponentiële functie maal een veelterm" tex="2\ddot x + \dot x = (t^2 + 1)\,e^{2t}" cite="mit" at="Problem 15(c), p. 2" />
+
+Het vak vraagt naar de particuliere oplossing in de vorm $e^{2t}$ maal een veelterm van graad twee.
+
+<Hint>
+
+De invoer is $e^{2t}$ maal een veelterm, dus schrijf $x = e^{2t}u$ en gebruik de exponentiële verschuivingsregel (exponential shift rule): $p(D)(e^{2t}u) = e^{2t}\,p(D + 2)\,u$.
+
+</Hint>
+
+<Hint>
+
+Hier is $p(D) = 2D^2 + D$. Werk $p(D + 2)$ uit, en los $p(D + 2)u = t^2 + 1$ op met $u = at^2 + bt + c$. Is $p(2)$ nul?
+
+</Hint>
+
+<Answer id="p15-c" label="$x_p(t) =$" expr="exp(2*t)*(t^2/10 - 9*t/50 + 111/500)"
+  vars={{ t: [0.1, 0.6] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(2*t)*(t^2 + 1)/10", hint: "Je deelde alleen door p(2) = 10. Dat werkt voor een zuiver exponentiële invoer, maar hier wordt ook de veeltermfactor gedifferentieerd, en dat voegt termen toe. Vul je formule in: de t-termen van 2x'' + x' vallen niet tegen elkaar weg." },
+    { expr: "exp(2*t)*(t^2/10 + 9*t/50 + 111/500)", hint: "Controleer het teken van de lineaire term. In 2u'' + 9u' + 10u zijn de t-termen 10b + 9·2a, en die moeten tegen elkaar wegvallen, dus b = −9/50." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De exponentiële verschuivingsregel maakt van een vergelijking met de invoer $e^{2t}\times\text{veelterm}$ een vergelijking met een gewone veelterm als invoer, en die los je op met onbepaalde coëfficiënten.
+
+<Step title="Verschuif de operator">
+
+Met $p(D) = 2D^2 + D$ en $x = e^{2t}u$ is
+
+<Formula label="De verschoven operator" tex="p(D + 2) = 2(D + 2)^2 + (D + 2) = 2D^2 + 9D + 10" cite="reading2" at="pp. 9–10" />
+
+en de vergelijking wordt $2\ddot u + 9\dot u + 10u = t^2 + 1$. Omdat $p(2) = 10 \neq 0$, werkt een veelterm van graad twee.
+
+</Step>
+
+<Step title="Vergelijk de coëfficiënten">
+
+Voor $u = at^2 + bt + c$: $2\ddot u + 9\dot u + 10u = 10a\,t^2 + (18a + 10b)\,t + (4a + 9b + 10c)$. Gelijkstellen aan $t^2 + 1$ geeft:
+
+<Formula label="Particuliere oplossing van de verschoven vergelijking" tex="a = \frac{1}{10}, \qquad b = -\frac{9}{50}, \qquad c = \frac{111}{500}, \qquad x_p = e^{2t}\left(\frac{t^2}{10} - \frac{9t}{50} + \frac{111}{500}\right)" cite="mit" at="Problem 15(c) (our own solution)" />
+
+De homogene vergelijking $2\ddot x + \dot x = 0$ heeft de oplossingen $c_1 + c_2e^{-t/2}$, dus de algemene oplossing is $x = x_p + c_1 + c_2e^{-t/2}$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Vul de waarden weer in het linkerlid van de verschoven vergelijking in. De coëfficiënt van $t^2$ is $10a = 1$. De coëfficiënt van $t$ is $18a + 10b = 9/5 - 9/5 = 0$. De constante term is $4a + 9b + 10c = 20/50 - 81/50 + 111/50 = 50/50 = 1$. Dus $2\ddot u + 9\dot u + 10u = t^2 + 1$, zoals vereist.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 16
+
+<Exercise id="p16" title="Frequentierespons, praktische resonantie en het Nyquistdiagram" points={26} mit="Part II, Problem 16">
+
+Deze opgave gebruikt opnieuw het systeem van Opgave 14: $\ddot x + b\,\dot x + k\,x = k\cos\omega t$ met $b = 0.5$ en $k = 4$ voor de onderdelen (a) tot en met (c). MIT gebruikt de Bodediagrammen (Bode plots) en het Nyquistdiagram (Nyquist plot) van de Mathlet; je kunt alles doen met de formules van Opgave 14, en elk programma dat grafieken tekent, laat de krommen zien.
+
+<Part label="a" points={10}>
+
+In Opgave 14 vond je de versterking als functie van $\omega$. Bij $\omega = 2$ is ze $4$, maar is dat de grootste versterking? Bepaal de invoerfrequentie $\omega_r$ waarbij de versterking maximaal is (de praktische resonantiefrequentie): de hint van MIT is dat het makkelijker is om het kwadraat van de noemer te minimaliseren. Bepaal ook de grootste versterking. Het eerste vak vraagt naar $\omega_r$, het tweede naar de grootste versterking.
+
+<Hint>
+
+De versterking is groot waar het kwadraat van haar noemer, $(4 - \omega^2)^2 + \omega^2/4$, klein is. Noem $u = \omega^2$: dan is dat een kwadratische veelterm in $u$.
+
+</Hint>
+
+<Hint>
+
+Bepaal de $u$ waar de afgeleide van die kwadratische veelterm nul wordt, neem de wortel voor $\omega_r$, en vul die in de versterking in.
+
+</Hint>
+
+<Answer id="p16-a-wr" label="$\omega_r =$" value="1.9685" tolerance="0.002" calc="p16-a-wr" />
+
+<Answer id="p16-a-gmax" label="Grootste versterking $=$" value="4.0316" tolerance="0.005" calc="p16-a-gmax" />
+
+<Solution>
+
+**Het idee.** De versterking is $4/\sqrt{D}$ met $D(\omega) = (4 - \omega^2)^2 + \omega^2/4$, dus ze is het grootst waar $D$ het kleinst is. In de variabele $u = \omega^2$ is de functie $D$ een eenvoudige parabool.
+
+<Step title="Minimaliseer $D$">
+
+$D = (4 - u)^2 + u/4$ heeft de afgeleide $dD/du = -2(4 - u) + \tfrac14$, en die is nul bij $u = 4 - \tfrac18 = \tfrac{31}{8}$. Dit is een minimum (de parabool heeft de opening naar boven) en $u > 0$, dus het is toegestaan:
+
+<Formula label="Praktische resonantiefrequentie" tex="\omega_r = \sqrt{\frac{31}{8}} = 1.9685" cite="reading3" at="p. 15" />
+
+Het is niet $2$, maar iets eronder. [Dit is de $\omega_r = \sqrt{\omega_0^2 - 2p^2}$ van het college, met $\omega_0^2 = k = 4$ en $2p = b = \tfrac12$.]
+
+</Step>
+
+<Step title="De grootste versterking">
+
+In het minimum is $D = \tfrac18^2 + \tfrac{31}{8}\cdot\tfrac14 = \tfrac{1}{64} + \tfrac{31}{32} = \tfrac{63}{64}$, dus
+
+<Formula label="Grootste versterking" tex="g_{\max} = \frac{4}{\sqrt{63/64}} = \frac{32}{\sqrt{63}} = 4.0316" cite="mit" at="Problem 16(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De grootste versterking, $4.0316$, ligt net boven de waarde $4$ bij $\omega = 2$, zoals het moet, want $\omega_r$ is het punt van het maximum en $2$ niet: bij zo'n lichte demping is de piek vlak en ligt hij dicht bij $2$. Als $b$ naar $0$ krimpt, schuift de piek $\omega_r$ naar $\omega = 2 = \sqrt k$, waar de versterking onbegrensd groeit.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+MIT vraagt je experimenteel de $\omega$ te vinden waarvoor de faseachterstand zo dicht als je kunt bij $45^\circ$ ligt, en daarna uit de formule voor $\tan\phi$ van Opgave 14(b) de positieve $\omega$ te berekenen waarvoor ze precies $45^\circ$ is. Bepaal die door te rekenen.
+
+<Hint>
+
+Wat is $\tan 45^\circ$? Gebruik daarna $\tan\phi = \dfrac{\omega/2}{4 - \omega^2}$ en los op naar $\omega$.
+
+</Hint>
+
+<Hint>
+
+Je krijgt een kwadratische vergelijking (quadratic equation) in $\omega$. Ze heeft één positieve oplossing, onder $2$ (waar $4 - \omega^2 > 0$).
+
+</Hint>
+
+<Answer id="p16-b" label="$\omega =$" value="1.7656" tolerance="2%" calc="p16-b" />
+
+<Solution>
+
+**Het idee.** Een faseachterstand van $45^\circ = \pi/4$ betekent $\tan\phi = 1$.
+
+<Step title="Los op naar $\omega$">
+
+Stel je $\dfrac{\omega/2}{4 - \omega^2} = 1$, dan krijg je $\omega^2 + \tfrac12\omega - 4 = 0$, en de positieve wortel is
+
+<Formula label="Frequentie met faseachterstand $45^\circ$" tex="\omega = \frac{-1 + \sqrt{65}}{4} = 1.7656" cite="mit" at="Problem 16(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij deze $\omega$ is $4 - \omega^2 = 0.8828$ en $\omega/2 = 0.8828$: het reële en het imaginaire deel van $p(i\omega)$ zijn gelijk, dus het argument ervan is $45^\circ$. Vergelijk met Opgave 14: bij $\omega = 2$ is de achterstand $90^\circ$ en bij $\omega_r$ is ze ongeveer $82.8^\circ$, dus $45^\circ$ wordt bij een lagere frequentie bereikt, zoals gevonden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Het Nyquistdiagram is de kromme die de complexe versterking $H(\omega)$ in het complexe vlak (complex plane) beschrijft als $\omega$ van $0$ tot $\infty$ loopt. De lengte van de lijn van de oorsprong naar $H(\omega)$ is de versterking, en de hoek onder de positieve reële as is de faseachterstand. MIT vraagt om een schets van het diagram met het punt waar de faseachterstand zo dicht mogelijk bij $\pi/4$ ligt. Schets de kromme van $H(\omega) = 4/p(i\omega)$ en markeer dat punt (dit onderdeel kijk je zelf na, met de uitwerking). Het vak vraagt naar de versterking in dat punt.
+
+<Hint>
+
+Waar begint de kromme, bij $\omega = 0$? Wat zijn het reële en het imaginaire deel van $H(\omega)$ voor grote $\omega$, en wat is het teken van het imaginaire deel voor alle $\omega$?
+
+</Hint>
+
+<Hint>
+
+Gebruik in het punt met de faseachterstand $\pi/4$ de $\omega$ van onderdeel (b) en de formule voor de versterking van Opgave 14(b).
+
+</Hint>
+
+<Answer id="p16-c" label="Versterking in het punt met faseachterstand $\pi/4$ $=$" value="3.204" tolerance="0.01" calc="p16-c" />
+
+<Solution>
+
+**Het idee.** Schrijf $H = 4\,\overline{p(i\omega)}/|p(i\omega)|^2$, zodat het reële en het imaginaire deel zichtbaar worden.
+
+<Step title="De vorm van de kromme">
+
+Met $p(i\omega) = (4 - \omega^2) + \tfrac12 i\omega$ is
+
+<Formula label="Reëel en imaginair deel van de complexe versterking" tex="H(\omega) = \frac{4\,(4 - \omega^2) - 2i\omega}{(4 - \omega^2)^2 + \tfrac14\omega^2}" cite="mit" at="Problem 16(c) (our own solution)" />
+
+Het imaginaire deel is negatief voor elke $\omega > 0$, dus de kromme ligt onder de reële as. Ze begint bij $H(0) = 1$, gaat door $H(2) = -4i$ (het laagste punt ligt daar dichtbij), gaat voor $\omega > 2$ over naar een negatief reëel deel, en nadert $0$ langs de negatieve reële as als $\omega \to \infty$. Ze is een soort grote lus door $1$, $-4i$ en de oorsprong. Teken vanuit de oorsprong de lijn die $45^\circ$ onder de positieve reële as ligt; die snijdt de kromme bij $\omega = 1.7656$.
+
+</Step>
+
+<Step title="De versterking daar">
+
+Bij $\omega = 1.7656$ heeft $p(i\omega) = 0.8828\,(1 + i)$ de grootte $0.8828\sqrt 2 = 1.2484$ (uit de onafgeronde waarden), dus de versterking is $4/1.2484 = 3.204$. Dit is de lengte van de lijn van de oorsprong naar het gemarkeerde punt.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De versterking is kleiner dan de piek $4.0316$ van onderdeel (a), zoals het moet, en groter dan de waarde $1$ bij $\omega = 0$: het punt ligt op de weg van $1$ naar $-4i$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={6}>
+
+Zet $\omega = 2$ en $k = 4$, en varieer $b$. MIT vraagt je in het Nyquistdiagram te bekijken waar de lijn van de oorsprong naar $H$ ligt als je $b$ verandert; daarna $k$ op een andere waarde te zetten, $\omega$ zo bij te stellen dat de faseachterstand dicht bij $\pi/2$ ligt, en opnieuw $b$ te variëren; en het te verklaren. Doe het met formules, voor algemene $b$ en $k$ (met $m = 1$). De complexe versterking is $H(\omega) = k/(k - \omega^2 + ib\omega)$. Bij een faseachterstand van $\pi/2$ ligt $H$ op de negatieve imaginaire as. Het eerste vak vraagt naar de versterking bij de frequentie waarbij dat gebeurt; het tweede vraagt wat dit zegt over $b$, $k$ en $\omega$.
+
+<Hint>
+
+Wanneer is een quotiënt met een reële positieve teller zuiver imaginair? Kijk naar de noemer $k - \omega^2 + ib\omega$.
+
+</Hint>
+
+<Hint>
+
+Schrijf uit wat dat zegt over het reële en het imaginaire deel van de noemer. Komt $b$ in de voorwaarde voor? Bereken daarna $H$ bij die $\omega$.
+
+</Hint>
+
+<Answer id="p16-d-gain" label="Versterking bij faseachterstand $\pi/2$ $=$" expr="sqrt(k)/b"
+  vars={{ k: [2, 9], b: [0.2, 0.8] }}
+  names={{ k: "k", b: "b" }}
+  mistakes={[
+    { expr: "k/b", hint: "De noemer is ibω met ω = √k, niet alleen ib. Test met k = 4, b = 0,5, die je in Opgave 14 tegenkwam: de versterking bij ω = 2 is 4, niet 8." },
+    { expr: "1/b", hint: "De teller van H is k, en die blijft k. Controleer met k = 4, b = 0,5: de versterking bij ω = 2 is 4, niet 2." },
+    { expr: "sqrt(k)*b", hint: "De dempingsconstante b staat in de noemer: meer demping maakt de respons kleiner. Controleer met k = 4, b = 0,5: de versterking is 4, niet 1." }
+  ]} />
+
+<Answer id="p16-d-rel" label="Faseachterstand $\pi/2$ treedt precies op als:"
+  choices={["ω² = k, wat b ook is", "ω² = k − b²/2", "ω = b·k", "ω² = k + b²"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een faseachterstand van $\pi/2$ betekent dat het argument van $H$ gelijk is aan $-\pi/2$: $H$ heeft geen reëel deel en een negatief imaginair deel. Omdat $k$ reëel is, is dat een voorwaarde op het reële deel van de noemer.
+
+<Step title="De voorwaarde">
+
+$H = k/(k - \omega^2 + ib\omega)$ heeft precies dan een reëel deel gelijk aan nul als de noemer een reëel deel gelijk aan nul heeft, dat wil zeggen als $k - \omega^2 = 0$:
+
+<Formula label="Frequentie van de faseachterstand van $90^\circ$" tex="\omega^2 = k" cite="mit" at="Problem 16(d) (our own solution)" />
+
+De dempingsconstante $b$ komt er niet in voor. Dat verklaart de waarneming: wat $b$ ook is, de lijn van de oorsprong naar $H$ bij deze $\omega$ blijft op de negatieve imaginaire as liggen, en alleen haar lengte verandert.
+
+</Step>
+
+<Step title="De versterking daar">
+
+Bij $\omega = \sqrt k$ is de noemer $ib\sqrt k$, dus
+
+<Formula label="Complexe versterking bij de frequentie van $90^\circ$" tex="H = \frac{k}{ib\sqrt k} = -\,i\,\frac{\sqrt k}{b}, \qquad |H| = \frac{\sqrt k}{b}" cite="mit" at="Problem 16(d) (our own solution)" />
+
+De versterking groeit als $b$ krimpt, maar de faseachterstand blijft $\pi/2$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor $k = 4$ en $b = 0.5$ is de versterking $2/0.5 = 4$, zoals in Opgave 14(a). De voorwaarde is niet de voorwaarde voor praktische resonantie $\omega_r^2 = k - b^2/2$ van Opgave 16(a): de piek van de versterking en de achterstand van $90^\circ$ liggen bij iets verschillende frequenties, en ze vallen alleen samen als $b \to 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: deel I van MIT
+
+Deel I van Problem Set 4 van MIT (bij MIT 20 punten, hier niet gescoord) is een korte lijst routineoefeningen. Twee van de onderdelen komen uit de "18.03 Notes and Exercises" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak. Ze zijn hier niet herschreven: open [de oefeningen, sectie 2](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_2ex/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_2sol/) waar MIT er een geeft. Een oefeningnummer zoals 2F-6 betekent sectie 2, groep F, oefening 6 (het blad van MIT schrijft 2-F6).
+
+| Voor | Oefeningen |
+|---|---|
+| Gedwongen systemen en de exponentiële responsformule: [de stelling van de exponentiële invoer](/courses/18-03/exponential-input-theorem) | Oefeningen 2F-6 b, c, d uit de Notes |
+| Faseachterstand en complexe versterking: [sinus en cosinus combineren](/courses/18-03/sinusoids-and-linear-models) | Een eigen opgave van MIT: bepaal de algemene oplossing van $\dfrac{d^3x}{dt^3} - x = e^{2t}$ (MIT drukt het antwoord af aan het eind van het blad) |
+| Operatoren, onbepaalde coëfficiënten en resonantie: [resonantie en zwevingen](/courses/18-03/resonance-and-beats) | Oefeningen 2C-8 c, d uit de Notes |
+
+De lijst van MIT bevat ook de oefeningen 2, 8, 11 en 14 van paragraaf 2.5 en oefening 17 van paragraaf 2.6 van het leerboek van het vak (Edwards en Penney, *Differential Equations*), met paragrafen van dat boek om te lezen. Het leerboek heeft geen open licentie en wordt op deze site niet gebruikt, dus die oefeningen horen niet bij deze pagina.
