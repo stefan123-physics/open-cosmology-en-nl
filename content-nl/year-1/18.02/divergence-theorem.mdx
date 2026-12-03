@@ -1,0 +1,92 @@
+---
+translatedFrom: "c948fa86023c"
+status: reviewed
+title: Flux door grafieken en de divergentiestelling
+summary: "Boven een kleine rechthoek van het xy-vlak is een grafiek z = f(x, y) bijna een parallellogram met zijden ⟨Δx, 0, f_x Δx⟩ en ⟨0, Δy, f_y Δy⟩, waarvan het uitproduct n̂ dS = ⟨−f_x, −f_y, 1⟩ dx dy geeft. De flux van z k̂ omhoog door de paraboloïde z = x² + y² boven de eenheidsschijf is π/2. Voor een geparametriseerd oppervlak r(u, v) is n̂ dS = ±(r_u × r_v) du dv; voor een impliciet oppervlak g = 0 met normaalvector N = ∇g is n̂ dS = ±N/(N · k̂) dx dy. De divergentiestelling maakt van de flux naar buiten door een gesloten oppervlak de integraal ∫∫∫ div F dV, met div F = P_x + Q_y + R_z: de flux van z k̂ uit een bol is zijn volume."
+quiz:
+  - question: "Voor de grafiek $z = f(x, y)$, naar boven georiënteerd, is $\\hat n\\,dS = $"
+    choices: ["$\\langle f_x, f_y, 1\\rangle\\,dx\\,dy$", "$\\langle -f_x, -f_y, 1\\rangle\\,dx\\,dy$", "$\\hat k\\,dx\\,dy$", "$\\langle -f_x, -f_y, -1\\rangle\\,dx\\,dy$"]
+    explanation: "Het is het uitproduct van de zijden $\\langle 1, 0, f_x\\rangle\\Delta x$ en $\\langle 0, 1, f_y\\rangle\\Delta y$ van het kleine parallellogram."
+  - question: "De divergentie van $\\vec F = \\langle x^2, y, -3z\\rangle$ is…"
+    choices: ["$2x - 2$", "$x^2 + y - 3z$", "$2x + 4$", "$0$"]
+    explanation: "$P_x + Q_y + R_z = 2x + 1 - 3 = 2x - 2$."
+  - question: "De divergentiestelling vraagt om…"
+    choices: ["een willekeurig oppervlak", "een gesloten oppervlak, naar buiten georiënteerd, met $\\vec F$ gedefinieerd en differentieerbaar binnenin", "een plat oppervlak", "$\\operatorname{div}\\vec F = 0$"]
+    explanation: "Ze verbindt de flux naar buiten door een gesloten oppervlak met een drievoudige integraal over het gebied binnenin, dus het veld moet daar gedefinieerd zijn."
+flashcards:
+  - front: "Fluxelement voor een grafiek $z = f(x, y)$"
+    back: "$\\hat n\\,dS = \\pm\\langle -f_x, -f_y, 1\\rangle\\,dx\\,dy$, uit het uitproduct van de zijden van een klein parallellogram."
+  - front: "Divergentiestelling"
+    back: "$\\int\\int_S \\vec F \\cdot \\hat n\\,dS = \\int\\int\\int_D \\operatorname{div}\\vec F\\,dV$ voor $S$ gesloten om $D$, normaal naar buiten; $\\operatorname{div}\\vec F = P_x + Q_y + R_z$."
+  - front: "Fluxelement voor een impliciet oppervlak $g(x, y, z) = 0$"
+    back: "Met $\\vec N = \\nabla g$: $\\hat n\\,dS = \\pm\\dfrac{\\vec N}{\\vec N \\cdot \\hat k}\\,dx\\,dy$."
+leadsTo:
+  - "In differentiaalvorm is de wet van Gauss voor de zwaartekracht de vergelijking van Poisson, die de groei van structuur aandrijft."
+---
+
+Het [vorige college](/courses/18-02/flux-through-surfaces) gaf zonder bewijs een formule voor de flux door een grafiek (graph). Dit college bewijst haar, voegt meer soorten oppervlakken (surfaces) toe en eindigt met een manier om oppervlakte-integralen (surface integrals) helemaal te vermijden: de divergentiestelling (divergence theorem) (transcript, pagina 1).
+
+## Flux door een grafiek
+
+Laat $S$ de grafiek $z = f(x, y)$ zijn boven een gebied (region) $R$ van het $xy$-vlak, en gebruik $x$ en $y$ als variabelen (transcript, pagina 1; aantekeningen, pagina 3). Neem een kleine rechthoek (rectangle) van $\Delta x$ bij $\Delta y$ in $(x, y)$. Het stuk van $S$ erboven is bijna een parallellogram (parallelogram) in de ruimte. Volgens de lineaire benadering (linear approximation) is $f(x + \Delta x, y) \approx f + f_x\Delta x$ en $f(x, y + \Delta y) \approx f + f_y\Delta y$, dus heeft het als zijden $\langle 1, 0, f_x\rangle\Delta x$ en $\langle 0, 1, f_y\rangle\Delta y$ (pagina 1; aantekeningen, pagina 3). Het [uitproduct](/courses/18-02/determinants-and-cross-product) (cross product) geeft de oppervlakte en de normaalrichting (normal direction) in één keer (pagina 1; aantekeningen, pagina 3):
+
+<Formula label="Fluxelement voor een grafiek" tex="\hat n\,\Delta S = \langle 1, 0, f_x\rangle \times \langle 0, 1, f_y\rangle\,\Delta x\,\Delta y = \langle -f_x, -f_y, 1\rangle\,\Delta x\,\Delta y, \qquad \hat n\,dS = \pm\langle -f_x, -f_y, 1\rangle\,dx\,dy" cite="reading1" at="Lecture 28, p. 3" />
+
+Daarom is $\hat n\,dS$ als geheel makkelijker dan $\hat n$ en $dS$ apart: $dS = \sqrt{f_x^2 + f_y^2 + 1}\,dx\,dy$, en de wortel verbindt de oppervlakte op $S$ met de oppervlakte van zijn schaduw (aantekeningen, pagina 3). Voor een horizontaal vlak is $f_x = f_y = 0$ en geeft de formule $\hat k\,dx\,dy$ (pagina 1).
+
+**Voorbeeld** (transcript, pagina's 1–2). De flux van $\vec F = z\,\hat k$ door de paraboloïde (paraboloid) $z = x^2 + y^2$ boven de eenheidsschijf (unit disc), met de normaal naar boven (de paraboloïde in). Het veld wijst omhoog, dus de flux zou positief moeten zijn (pagina 2; aantekeningen, pagina 3). Hier is $\hat n\,dS = \langle -2x, -2y, 1\rangle\,dx\,dy$, dus $\vec F \cdot \hat n\,dS = z\,dx\,dy = (x^2 + y^2)\,dx\,dy$; vervang $z$ door $f(x, y)$ en gebruik daarna poolcoördinaten (polar coordinates) op de schijf (pagina 2; aantekeningen, pagina 3):
+
+<Formula label="Flux door de paraboloïde" tex="\int\int_S \vec F \cdot \hat n\,dS = \int\int_{\text{unit disc}} (x^2 + y^2)\,dx\,dy = \int_0^{2\pi}\int_0^1 r^2\,r\,dr\,d\theta = \frac{\pi}{2}" cite="reading2" at="p. 2" />
+
+## Geparametriseerde oppervlakken
+
+Als $S$ een geparametriseerd oppervlak (parametric surface) is, gegeven door parametervergelijkingen (parametric equations) $\vec r(u, v) = \langle x(u, v), y(u, v), z(u, v)\rangle$, dan geeft een kleine verandering $\Delta u$, $\Delta v$ een klein parallellogram met zijden $\frac{\partial\vec r}{\partial u}\Delta u$ en $\frac{\partial\vec r}{\partial v}\Delta v$ (transcript, pagina's 2–3; aantekeningen, pagina 4):
+
+<Formula label="Geparametriseerde oppervlakken" tex="\hat n\,dS = \pm\left(\frac{\partial\vec r}{\partial u} \times \frac{\partial\vec r}{\partial v}\right)du\,dv" cite="reading2" at="p. 3" />
+
+Met $u = x$, $v = y$ en $z = f(x, y)$ geeft dit weer de formule voor een grafiek; voor de bol (sphere) de eerdere formules (pagina 3). (De aantekeningen zeggen dat deze algemene vorm op het tentamen niet nodig is, aantekeningen, pagina's 3–4.)
+
+## Impliciete oppervlakken
+
+Als $S$ een impliciet oppervlak (implicit surface) is, gegeven door een vergelijking $g(x, y, z) = 0$, dan is de [gradiënt](/courses/18-02/gradient) (gradient) $\vec N = \nabla g$ een normaalvector (normal vector), geen eenheidsvector (unit vector); voor een schuin vlak $ax + by + cz = d$ is dat $\langle a, b, c\rangle$ (transcript, pagina 3; aantekeningen, pagina 4). Om $\Delta S$ te vinden, projecteer je het kleine stuk op het $xy$-vlak: één richting krimpt met een factor $\cos\alpha$, waarin $\alpha$ de hoek is tussen het oppervlak en het horizontale vlak, ook de hoek tussen $\vec N$ en $\hat k$, dus $\cos\alpha = \vec N \cdot \hat k/|\vec N|$ en $\Delta A = \cos\alpha\,\Delta S$ (pagina's 3–4; aantekeningen, pagina 4). Vermenigvuldig $\Delta S$ met $\hat n$ (pagina's 3–4; aantekeningen, pagina 4):
+
+<Formula label="Impliciete oppervlakken" tex="dS = \frac{|\vec N|}{|\vec N \cdot \hat k|}\,dx\,dy, \qquad \hat n\,dS = \pm\frac{\vec N}{\vec N \cdot \hat k}\,dx\,dy" cite="reading1" at="Lecture 28, p. 4" />
+
+(De aantekeningen voegen toe dat de eerste formule een absolute waarde (absolute value) nodig heeft, die Auroux eerst was vergeten, aantekeningen, pagina 4.) Als $S$ verticaal is, is $\vec N \cdot \hat k = 0$ en moet je op een ander vlak projecteren, met $\hat i$ of $\hat j$ in plaats van $\hat k$ (pagina 4; aantekeningen, pagina 4). Voor een grafiek geeft $g = z - f(x, y)$ de normaalvector $\vec N = \langle -f_x, -f_y, 1\rangle$ en $\vec N \cdot \hat k = 1$: dezelfde formule als eerder (pagina 4).
+
+## De divergentiestelling
+
+Een oppervlakte-integraal hoef je vaak niet uit te rekenen: je kunt ze vermijden. De **divergentiestelling** (ook de stelling van Gauss en Green of de stelling van Gauss genoemd) is de ruimtelijke versie van [de stelling van Green voor flux](/courses/18-02/flux) (transcript, pagina 4; aantekeningen, pagina 4). Als $S$ een **gesloten** oppervlak (closed surface) is dat een gebied $D$ omsluit, met de normaal **naar buiten**, en $\vec F$ overal in $D$ gedefinieerd en differentieerbaar (differentiable) is (pagina 4; aantekeningen, pagina 4):
+
+<Formula label="Divergentiestelling" tex="\int\int_S \vec F \cdot \hat n\,dS = \int\int\int_D \operatorname{div}\vec F\,dV, \qquad \operatorname{div}(P\,\hat i + Q\,\hat j + R\,\hat k) = P_x + Q_y + R_z" cite="reading1" at="Lecture 28, p. 4" />
+
+**Het voorbeeld van het vorige college.** Voor $z\,\hat k$ door het boloppervlak met straal $a$: $\operatorname{div}\vec F = 0 + 0 + 1 = 1$, dus de flux is het volume, $\frac43\pi a^3$, en dat was geen toeval (pagina 4; aantekeningen, pagina 4). (Hier spreekt het transcript drie keer van de stelling van Green: een verspreking voor de divergentiestelling.) En $\langle x, y, z\rangle$, met divergentie (divergence) 3, gaf drie keer het volume, $4\pi a^3$ (pagina 4). De stelling vraagt om een gesloten oppervlak: bij alleen een halve bol (hemisphere) zou je zijn platte bodem moeten toevoegen (pagina 4).
+
+**Natuurkundig** meet de divergentie hoeveel de stroming (flow) uitzet: de bronnen of putten (sources, sinks) per volume-eenheid. De stelling zegt dan wat het gezonde verstand al doet vermoeden: de netto hoeveelheid fluïdum (fluid) die $D$ per tijdseenheid verlaat, is gelijk aan het totaal van de bronnen binnenin min de putten (pagina 4; aantekeningen, pagina 4). Het bewijs volgt in het volgende college (pagina 4).
+
+<WorkedExample title="Een kubus, een paraboloïde en een oppervlakte">
+<Problem>
+(a) Bepaal de flux naar buiten van $\vec F = \langle x, y, z\rangle$ door het oppervlak van de eenheidskubus (unit cube) $0 \le x, y, z \le 1$, rechtstreeks en met de divergentiestelling. (b) Bepaal de flux van $\hat k$ omhoog door de paraboloïde $z = x^2 + y^2$ boven de eenheidsschijf. (c) Bepaal de oppervlakte van dat stuk paraboloïde.
+</Problem>
+<Step title="(a) Rechtstreeks en met de divergentie">
+Op het zijvlak $x = 1$ is $\hat n = \hat i$ en $\vec F \cdot \hat n = x = 1$, dus zijn flux is zijn oppervlakte, 1; net zo voor de zijvlakken $y = 1$ en $z = 1$. Op de zijvlakken door de oorsprong is $\vec F \cdot \hat n = 0$. Totaal 3. Met de stelling: $\operatorname{div}\vec F = 3$, maal het volume 1, geeft 3.
+</Step>
+<Step title="(b) Een constant veld">
+$\hat k \cdot \langle -2x, -2y, 1\rangle\,dx\,dy = dx\,dy$, dus de flux is de oppervlakte van de schaduw, $\pi$.
+</Step>
+<Step title="(c) Oppervlakte">
+$dS = \sqrt{4x^2 + 4y^2 + 1}\,dx\,dy$, dus de oppervlakte is $\int_0^{2\pi}\int_0^1 \sqrt{4r^2 + 1}\,r\,dr\,d\theta = 2\pi \cdot \frac{5\sqrt5 - 1}{12} \approx 5.33$, groter dan de $\pi \approx 3.14$ van de schaduw, omdat het oppervlak schuin staat.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="De wet van Gauss in differentiaalvorm">
+Voor de zwaartekracht (gravity) zegt de wet van Gauss (Gauss's law): de flux naar buiten van het gravitatieveld (gravitational field) $\vec g$ door elk gesloten oppervlak is $-4\pi G$ maal de massa binnenin. De divergentiestelling maakt daarvan een uitspraak in elk punt: $\operatorname{div}\vec g = -4\pi G\rho$. Met $\vec g = -\nabla\phi$ is dit de vergelijking van Poisson (Poisson's equation), $\nabla^2\phi = 4\pi G\rho$, een van de vergelijkingen achter de groei van sterrenstelsels (galaxies) uit kleine rimpelingen in de dichtheid (density); zie [de lineaire storingstheorie](/courses/8-902/linear-perturbations) (linear perturbation theory).
+</Callout>
+
+## Samenvatting
+
+- Voor een grafiek $z = f(x, y)$: $\hat n\,dS = \pm\langle -f_x, -f_y, 1\rangle\,dx\,dy$, uit het uitproduct van de zijden van een klein parallellogram.
+- De flux van $z\hat k$ omhoog door $z = x^2 + y^2$ boven de eenheidsschijf is $\pi/2$.
+- Geparametriseerde oppervlakken: $\hat n\,dS = \pm(\vec r_u \times \vec r_v)\,du\,dv$. Impliciete oppervlakken $g = 0$: $\hat n\,dS = \pm\frac{\nabla g}{\nabla g \cdot \hat k}\,dx\,dy$.
+- Divergentiestelling: $\int\int_S \vec F \cdot \hat n\,dS = \int\int\int_D \operatorname{div}\vec F\,dV$ voor een gesloten oppervlak dat naar buiten georiënteerd is; $\operatorname{div}\vec F = P_x + Q_y + R_z$.
+- De divergentie is de bronsterkte (source rate); de flux naar buiten is het totaal van de bronnen binnenin.

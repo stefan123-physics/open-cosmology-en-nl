@@ -1,0 +1,103 @@
+---
+translatedFrom: "10fbbad756d8"
+status: reviewed
+title: Lijnintegralen, gradiëntvelden en rotatie in de ruimte
+summary: "In de ruimte is de arbeid van F = ⟨P, Q, R⟩ langs een kromme ∫ P dx + Q dy + R dz, die je berekent door x, y, z in één parameter uit te drukken, zoals in het vlak. Voor ⟨yz, xz, xy⟩ = ∇(xyz) is de arbeid van de oorsprong naar (1, 1, 1) langs elke weg 1. De test voor een gradiëntveld heeft nu drie voorwaarden, P_y = Q_x, P_z = R_x, Q_z = R_y (op een enkelvoudig samenhangend domein), en de potentiaal vind je door naar één variabele tegelijk te integreren. De rotatie, ∇ × F = ⟨R_y − Q_z, P_z − R_x, Q_x − P_y⟩, meet hoeveel het veld van conservatief afwijkt; voor een snelheidsveld is ze tweemaal de hoeksnelheid, langs de draaiingsas."
+quiz:
+  - question: "Hoeveel voorwaarden heeft de test voor een gradiëntveld $\\langle P, Q, R\\rangle$ in de ruimte?"
+    choices: ["één", "twee", "drie", "zes"]
+    explanation: "$P_y = Q_x$, $P_z = R_x$ en $Q_z = R_y$: één voor elk paar variabelen, omdat de gemengde partiële afgeleiden gelijk zijn."
+  - question: "De rotatie van $\\langle -y, x, 0\\rangle$ is…"
+    choices: ["$\\langle 0, 0, 2\\rangle$", "$\\langle 0, 0, 0\\rangle$", "$\\langle 0, 0, 1\\rangle$", "$2$"]
+    explanation: "$\\langle R_y - Q_z, P_z - R_x, Q_x - P_y\\rangle = \\langle 0, 0, 1 - (-1)\\rangle$: tweemaal de hoeksnelheid één, langs de $z$-as."
+  - question: "Voor $\\vec F = \\nabla(xyz)$ is de arbeid van $(0, 0, 0)$ naar $(2, 1, 3)$…"
+    choices: ["$6$", "$0$", "$1$", "afhankelijk van de weg"]
+    explanation: "Volgens de hoofdstelling is $f(2, 1, 3) - f(0, 0, 0) = 6$, welke weg je ook neemt."
+flashcards:
+  - front: "Arbeid in de ruimte"
+    back: "$\\int_C \\vec F \\cdot d\\vec r = \\int_C P\\,dx + Q\\,dy + R\\,dz$; druk $x$, $y$, $z$ uit in één parameter."
+  - front: "Test voor een gradiëntveld in de ruimte"
+    back: "$P_y = Q_x$, $P_z = R_x$, $Q_z = R_y$ (op een enkelvoudig samenhangend domein)."
+  - front: "Rotatie in de ruimte"
+    back: "$\\nabla \\times \\vec F = \\langle R_y - Q_z, P_z - R_x, Q_x - P_y\\rangle$, de determinant met $\\hat i, \\hat j, \\hat k$ in de eerste rij; voor een snelheidsveld tweemaal de hoeksnelheidsvector."
+leadsTo:
+  - "De stelling van Stokes, die de arbeid rond een gesloten kromme in de ruimte verbindt met de flux van de rotatie."
+---
+
+Na de oppervlakken (surfaces) weer terug naar krommen (curves): arbeid (work) langs een kromme in de ruimte. Die bereken je zoals in het vlak; de test voor gradiëntvelden (gradient fields) vraagt meer zorg (transcript, pagina 1).
+
+## Lijnintegralen in de ruimte
+
+Voor een krachtveld (force field) $\vec F = \langle P, Q, R\rangle$ en een kromme $C$ in de ruimte, met $d\vec r = \langle dx, dy, dz\rangle$ (transcript, pagina 1; aantekeningen, pagina 1):
+
+<Formula label="Arbeid in de ruimte" tex="W = \int_C \vec F \cdot d\vec r = \int_C P\,dx + Q\,dy + R\,dz" cite="reading2" at="p. 1" />
+
+Het is nog steeds een lijnintegraal (line integral): parametriseer $C$, druk $x$, $y$, $z$, $dx$, $dy$, $dz$ uit in de parameter en reken één enkele integraal uit, zoals in [het vlak](/courses/18-02/vector-fields-and-line-integrals) (pagina 1).
+
+**Voorbeeld.** $\vec F = \langle yz, xz, xy\rangle$ langs $x = t^3$, $y = t^2$, $z = t$, $0 \le t \le 1$: $dx = 3t^2\,dt$, $dy = 2t\,dt$, $dz = dt$, en (pagina 1; aantekeningen, pagina 1):
+
+<Formula label="Langs de gedraaide kromme" tex="\int_C yz\,dx + xz\,dy + xy\,dz = \int_0^1 \big(t^3 \cdot 3t^2 + t^4 \cdot 2t + t^5\big)\,dt = \int_0^1 6t^5\,dt = 1" cite="reading2" at="p. 1" />
+
+**Hetzelfde veld langs drie lijnstukken** (segments) evenwijdig aan de assen, van de oorsprong naar $(1, 0, 0)$, naar $(1, 1, 0)$, naar $(1, 1, 1)$: op de eerste twee is $z = 0$ en $dz = 0$, dus er wordt geen arbeid verricht; op het laatste is $x = y = 1$ en $dx = dy = 0$, zodat $\int_0^1 dz = 1$ overblijft (pagina 1; aantekeningen, pagina 1). Hetzelfde antwoord, omdat $\vec F$ conservatief (conservative) is: $\vec F = \nabla(xyz)$ (pagina's 1–2).
+
+## De hoofdstelling en gradiëntvelden
+
+Net als in het vlak geldt voor een gradiëntveld de hoofdstelling (fundamental theorem) voor lijnintegralen (transcript, pagina 2; aantekeningen, pagina 1):
+
+<Formula label="Hoofdstelling voor lijnintegralen" tex="\int_{P_0}^{P_1} \nabla f \cdot d\vec r = f(P_1) - f(P_0)" cite="reading1" at="Lecture 30, p. 1" />
+
+Voor $f = xyz$ is $f(1, 1, 1) - f(0, 0, 0) = 1$ (pagina 2). Wat in de ruimte verandert, is de **test**. Als $\langle P, Q, R\rangle = \langle f_x, f_y, f_z\rangle$, dan geven de gelijke gemengde partiële afgeleiden (mixed partial derivatives) drie voorwaarden (pagina 2; aantekeningen, pagina 1):
+
+<Formula label="Test voor een gradiëntveld" tex="P_y = Q_x, \qquad P_z = R_x, \qquad Q_z = R_y" cite="reading2" at="p. 2" />
+
+en omgekeerd zijn ze voldoende, als $\vec F$ in de hele ruimte of in een [enkelvoudig samenhangend](/courses/18-02/simply-connected-regions) (simply connected) gebied gedefinieerd is (pagina 2; aantekeningen, pagina 1).
+
+**Voorbeeld.** Voor welke $a$, $b$ is $axy\,\hat i + (x^2 + z^3)\,\hat j + (byz^2 - 4z^3)\,\hat k$ een gradiëntveld? $P_y = ax$ moet gelijk zijn aan $Q_x = 2x$, dus $a = 2$; $P_z = 0 = R_x$; en $Q_z = 3z^2$ moet gelijk zijn aan $R_y = bz^2$, dus $b = 3$ (pagina 2; aantekeningen, pagina 1).
+
+## De potentiaal vinden
+
+**Met primitieven** (antiderivatives), één variabele tegelijk (transcript, pagina 3; aantekeningen, pagina 1). Uit $f_x = 2xy$ volgt $f = x^2y + g(y, z)$, waarin de "constante" van $y$ en $z$ mag afhangen. Dan moet $f_y = x^2 + g_y$ gelijk zijn aan $x^2 + z^3$, dus $g_y = z^3$ en $g = yz^3 + h(z)$. Dan moet $f_z = 3yz^2 + h'(z)$ gelijk zijn aan $3yz^2 - 4z^3$, dus $h' = -4z^3$ en $h = -z^4 + c$ (pagina 3; aantekeningen, pagina 1):
+
+<Formula label="De potentiaal" tex="f(x, y, z) = x^2y + yz^3 - z^4 + c" cite="reading1" at="Lecture 30, p. 1" />
+
+**Met een lijnintegraal**: $f(x_1, y_1, z_1) = f(0, 0, 0) + \int \vec F \cdot d\vec r$ langs een eenvoudige weg (path), zoals drie lijnstukken evenwijdig aan de assen: hetzelfde idee als bij twee variabelen, met drie stukken in plaats van twee (pagina's 2–3; aantekeningen, pagina 1).
+
+## Rotatie
+
+De **rotatie** (curl) meet hoeveel $\vec F$ van conservatief afwijkt (transcript, pagina 3; aantekeningen, pagina 1). Met de [nabla-operator](/courses/18-02/diffusion-equation) (del operator) is ze een uitproduct (cross product), dat je het best onthoudt als een determinant (pagina 3; aantekeningen, pagina's 1–2):
+
+<Formula label="Rotatie" tex="\nabla \times \vec F = \begin{vmatrix} \hat i & \hat j & \hat k \\ \partial/\partial x & \partial/\partial y & \partial/\partial z \\ P & Q & R \end{vmatrix} = (R_y - Q_z)\,\hat i + (P_z - R_x)\,\hat j + (Q_x - P_y)\,\hat k" cite="reading2" at="pp. 3–4" />
+
+Een belangrijk verschil met het vlak: daar was de rotatie een getal, hier is ze een **vectorveld** (vector field) (pagina 3). Haar componenten zijn precies de drie uitdrukkingen van de test, dus $\vec F$ is een gradiëntveld (op een enkelvoudig samenhangend domein) precies wanneer zijn rotatie nul is (pagina 3). Stel liever de determinant op dan de formule uit je hoofd te leren (pagina 4).
+
+**Voor een snelheidsveld (velocity field) meet de rotatie de draaiing** (pagina 4; aantekeningen, pagina 2). Een draaiing om de $z$-as met hoeksnelheid (angular velocity) $\omega$ is $\vec v = \langle -\omega y, \omega x, 0\rangle$, en (pagina 4; aantekeningen, pagina 2):
+
+<Formula label="Rotatie van een draaiing" tex="\nabla \times \langle -\omega y, \omega x, 0\rangle = \langle 0, 0, 2\omega\rangle" cite="reading2" at="p. 4" />
+
+Haar lengte is tweemaal de hoeksnelheid en haar richting is de draaiingsas (axis of rotation). Een ingewikkelde beweging combineert translatie (translation), uitzetting (expansion), afschuiving (shear) en draaiing; de rotatie haalt de draaiing eruit: ze zegt hoe een klein balletje dat door de stroming wordt meegevoerd, zoals een pingpongbal, begint te tollen (pagina 4; aantekeningen, pagina 2).
+
+<WorkedExample title="Een test, een potentiaal, arbeid en een rotatie">
+<Problem>
+(a) Laat zien dat $\vec F = \langle 2xz, z^2, x^2 + 2yz\rangle$ een gradiëntveld is en bepaal een potentiaal (potential). (b) Bepaal de arbeid van de oorsprong naar $(1, 2, 3)$. (c) Bepaal de rotatie van $\vec G = \langle y, -x, z\rangle$ en zeg wat ze betekent.
+</Problem>
+<Step title="(a) Test en potentiaal">
+$P_y = 0 = Q_x$; $P_z = 2x = R_x$; $Q_z = 2z = R_y$: een gradiëntveld. Uit $f_x = 2xz$ volgt $f = x^2z + g(y, z)$; $f_y = g_y = z^2$ geeft $g = yz^2 + h(z)$; $f_z = x^2 + 2yz + h'(z)$ moet gelijk zijn aan $x^2 + 2yz$, dus $h$ is een constante: $f = x^2z + yz^2$.
+</Step>
+<Step title="(b) Arbeid">
+$f(1, 2, 3) - f(0, 0, 0) = 1 \cdot 3 + 2 \cdot 9 = 21$, langs elke weg.
+</Step>
+<Step title="(c) Rotatie">
+$\nabla \times \vec G = \langle 0 - 0,\ 0 - 0,\ -1 - 1\rangle = \langle 0, 0, -2\rangle$. Het horizontale deel $\langle y, -x\rangle$ is een draaiing met de klok mee (clockwise), van bovenaf gezien, met hoeksnelheid 1, vandaar $-2\hat k$; het deel $z\,\hat k$ is een verticale uitrekking, die geen draaiing toevoegt.
+</Step>
+</WorkedExample>
+
+<Callout kind="note" title="Een draaiende planeet">
+Een star lichaam (rigid body) dat met hoeksnelheid $\Omega$ om de $z$-as draait, heeft het snelheidsveld $\langle -\Omega y, \Omega x, 0\rangle$, dus zijn rotatie is in elk punt $2\Omega\,\hat k$: lengte $2\Omega$, gericht langs de as. Voor de Aarde is $\Omega \approx 7.29 \times 10^{-5}$ rad/s, dus de rotatie van de snelheid van de grond is ongeveer $1.46 \times 10^{-4}$ per seconde.
+</Callout>
+
+## Samenvatting
+
+- Arbeid in de ruimte: $\int_C P\,dx + Q\,dy + R\,dz$, die je berekent door alles in één parameter uit te drukken.
+- $\int_{P_0}^{P_1} \nabla f \cdot d\vec r = f(P_1) - f(P_0)$; $\langle yz, xz, xy\rangle = \nabla(xyz)$.
+- Test: $P_y = Q_x$, $P_z = R_x$, $Q_z = R_y$ (op een enkelvoudig samenhangend domein). Bepaal de potentiaal door naar één variabele tegelijk te integreren, of met een lijnintegraal langs lijnstukken evenwijdig aan de assen.
+- $\nabla \times \vec F = \langle R_y - Q_z, P_z - R_x, Q_x - P_y\rangle$; rotatie nul betekent conservatief. Voor een snelheidsveld is de rotatie tweemaal de hoeksnelheid, langs de as.

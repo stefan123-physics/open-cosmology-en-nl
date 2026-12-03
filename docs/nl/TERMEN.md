@@ -2880,6 +2880,27 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | boundary curves / outer and inner boundary | de randkrommen / de buitenrand en de binnenrand | | simply-connected-regions |
 | mismatch | de tegenstrijdigheid | "contradiction" stays "de tegenspraak" | simply-connected-regions |
 | exam review (a lecture) | de herhaling van de stof voor het tentamen | | simply-connected-regions |
+| fluid (gas or liquid) | het fluïdum (fluid) | as 8.01; "de vloeistof" only for an incompressible liquid such as water | divergence-theorem, diffusion-equation |
+| smoke (pronoun) | de rook: hij/hem | | diffusion-equation |
+| sphere (surface) / ball (solid) | het boloppervlak / de bol | a unit sphere as a surface is "het boloppervlak met straal één" (a digit 1 fails the parity check); "de eenheidsbol" only for the solid | triple-integrals, spherical-coordinates, flux-through-surfaces, divergence-theorem |
+| hemisphere | de halve bol (hemisphere) | | flux-through-surfaces, divergence-theorem, stokes-theorem |
+| cap (of a ball) | de bolkap (cap) | | triple-integrals, spherical-coordinates |
+| edge (of a box) | de ribbe | never "de zijde" | spherical-coordinates |
+| flux as an amount per unit time | de hoeveelheid (vloeistof) die per tijdseenheid door $S$ stroomt | never "de stroming per tijdseenheid" | flux-through-surfaces |
+| Newton's theorem | de stelling van Newton | next to "de schilstelling van Newton" | spherical-coordinates |
+| solid region / volume element / shadow | het ruimtelijk gebied / het volume-element / de schaduw | | triple-integrals |
+| half-plane / half-space | het halfvlak / de halfruimte | | triple-integrals |
+| latitude / longitude / grid of a globe / half-angle of a cone | de breedtegraad / de lengtegraad / het gradennet / de halve tophoek | | spherical-coordinates |
+| outward normal / radial field | de naar buiten gerichte normaal / het radiale veld | | flux-through-surfaces |
+| parametric surface / implicit surface | het geparametriseerde oppervlak / het impliciete oppervlak | | divergence-theorem |
+| unit cube / face of a cube | de eenheidskubus / het zijvlak | | divergence-theorem |
+| del (∇) | "nabla" (del); de nabla-operator, de nablanotatie | | diffusion-equation, div-curl-and-maxwell |
+| heat equation / conservation law / structure formation | de warmtevergelijking / de behoudswet / de structuurvorming | | diffusion-equation |
+| axis of rotation / expansion / shear / rigid body | de draaiingsas / de uitzetting / de afschuiving / het starre lichaam | | line-integrals-in-space, div-curl-and-maxwell |
+| Stokes' theorem / compatible orientations / half twist | de stelling van Stokes / bij elkaar passen(d) / de halve slag | | stokes-theorem |
+| vector potential / flux element / shear flow / tidal effects | de vectorpotentiaal / het fluxelement / de afschuifstroming / de getijdeneffecten | | stokes-and-path-independence, div-curl-and-maxwell |
+| Gauss–Coulomb law | de wet van Gauss en Coulomb (Gauss–Coulomb law) | decision 2 | div-curl-and-maxwell |
+| volt metres | volt maal meter | never "voltmeter" (the instrument) | div-curl-and-maxwell |
 
 ## Account B additions
 
