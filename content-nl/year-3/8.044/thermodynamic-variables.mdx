@@ -1,0 +1,120 @@
+---
+translatedFrom: "9e936f586040"
+status: reviewed
+title: Thermodynamische variabelen, temperatuur en arbeid
+summary: "De thermodynamica beschrijft systemen met een paar macroscopische variabelen, extensief of intensief, die in evenwicht met elkaar verbonden zijn door een toestandsvergelijking. De nulde hoofdwet, dat twee systemen die elk in evenwicht zijn met een derde ook met elkaar in evenwicht zijn, garandeert een grootheid die in al die systemen gelijk is: een empirische temperatuur. Arbeid die op een systeem wordt verricht, zoals −P dV, hangt af van de weg, terwijl toestandsfuncties exacte differentialen hebben, die je met de wiskunde van partiële afgeleiden behandelt."
+quiz:
+  - question: "Welke van deze variabelen is intensief?"
+    choices: ["De druk", "Het volume", "De inwendige energie", "De magnetisatie"]
+    explanation: "Intensieve variabelen schalen niet met het aantal moleculen $N$: druk, spankracht, velden en temperatuur. Volume, energie en magnetisatie zijn extensief."
+  - question: "Wat garandeert de nulde hoofdwet?"
+    choices: ["Een grootheid, de empirische temperatuur, die gelijk is voor alle systemen die met elkaar in evenwicht zijn", "Dat energie behouden blijft", "Dat de entropie toeneemt", "Dat warmte van warm naar koud stroomt"]
+    explanation: "Als A en B elk in evenwicht zijn met C, zijn ze met elkaar in evenwicht; daaruit volgt een functie van de variabelen van elk systeem die dezelfde waarde aanneemt zodra ze in evenwicht zijn."
+  - question: "Een ideaal gas wordt isotherm samengedrukt van $V_1$ tot $V_2 = V_1/2$. Hoeveel arbeid wordt erop verricht?"
+    choices: ["$P_1V_1\\ln 2$", "$P_1V_1/2$", "$P_1V_1$", "Nul"]
+    explanation: "$W = -\\int_{V_1}^{V_2}\\frac{NkT}{V}dV = NkT\\ln\\frac{V_1}{V_2} = P_1V_1\\ln 2$; andere wegen tussen dezelfde eindtoestanden geven andere hoeveelheden arbeid."
+  - question: "Wanneer is $A(x, y)\\,dx + B(x, y)\\,dy$ een exacte differentiaal?"
+    choices: ["Als $\\partial A/\\partial y = \\partial B/\\partial x$", "Als $A = B$", "Als $\\partial A/\\partial x = \\partial B/\\partial y$", "Altijd"]
+    explanation: "Exact betekent dat $A = \\partial S/\\partial x$ en $B = \\partial S/\\partial y$ voor een zekere $S$; gelijke gemengde tweede afgeleiden geven de voorwaarde, die ook voldoende is."
+flashcards:
+  - front: "Nulde hoofdwet van de thermodynamica"
+    back: "Als A in evenwicht is met C, en B in evenwicht is met C, dan is A in evenwicht met B. Daaruit volgt een empirische temperatuur, een toestandsfunctie die gelijk is in systemen die onderling in evenwicht zijn."
+  - front: "Arbeid verricht op een systeem"
+    back: "$dW = -P\\,dV$ (fluïdum), $F\\,dL$ (draad), $S\\,dA$ (oppervlak), $\\varepsilon\\,dZ$ (cel), $E\\,dP_e$ (diëlektricum), $H\\,dM$ (magneet): een intensieve variabele maal de verandering van een extensieve; geldig voor quasistatische processen; $W$ hangt af van de weg."
+  - front: "Drievoudige productregel"
+    back: "Voor $F(x, y, z) = 0$: $\\left(\\frac{\\partial x}{\\partial y}\\right)_z\\left(\\frac{\\partial y}{\\partial z}\\right)_x\\left(\\frac{\\partial z}{\\partial x}\\right)_y = -1$, en $\\left(\\frac{\\partial x}{\\partial y}\\right)_z = 1\\Big/\\left(\\frac{\\partial y}{\\partial x}\\right)_z$."
+leadsTo:
+  - "De eerste hoofdwet: warmte, arbeid en inwendige energie, en waarom warmte en arbeid van de weg afhangen."
+---
+
+Na vier colleges kansrekening gaat 8.044 over op de thermodynamica (thermodynamics): de beschrijving van grote systemen met een handvol meetbare grootheden. Dit college legt de begrippen vast, leidt de temperatuur (temperature) af uit de nulde hoofdwet (zeroth law), introduceert arbeid (work) en verzamelt de wiskunde van partiële afgeleiden (partial derivatives) waarop de thermodynamica steunt (dia's 1–25; aantekeningen, pagina's 1–3). (Het materiaal van MIT voor dit college bestaat uit de dia's van Greytak en zijn "Notes on Thermodynamic Systems"; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld. De figuren zijn niet overgenomen.)
+
+## De begrippen
+
+Een **microscopische variabele** (microscopic variable) hoort bij afzonderlijke atomen of moleculen: een snelheidscomponent, de oriëntatie van een molecuul, een vibratiequantumgetal, het magnetisch moment van een ion. Een **macroscopische** (macroscopic) of thermodynamische variabele is een meetbare eigenschap van het hele systeem, die gezamenlijk van al zijn deeltjes afhangt (aantekeningen, pagina 1). Bevat het systeem een vast aantal $N$ moleculen, dan zijn **extensieve** (extensive) variabelen evenredig met $N$ en **intensieve** (intensive) variabelen er onafhankelijk van (aantekeningen, pagina 1; dia 2):
+
+| Extensief | Intensief |
+|---|---|
+| volume $V$, oppervlakte (area) $A$, lengte (length) $L$ | druk (pressure) $P$, oppervlaktespanning (surface tension) $S$, spankracht (tension) $F$ |
+| polarisatie (polarization), magnetisatie (magnetization) $M$ | elektrisch veld (electric field) $E$, magnetisch veld (magnetic field) $H$ |
+| inwendige energie (internal energy) $U$ | temperatuur $T$ |
+
+De laatste rij is nieuw en vraagt later zorg (aantekeningen, pagina 1).
+
+**Wanden en toestanden** (aantekeningen, pagina 2; dia 3). **Adiabatische** (adiabatic) wanden laten geen warmte (heat) door; **diatherme** (diathermic) wanden wel. Een systeem binnen adiabatische wanden bereikt **evenwicht** (equilibrium) zodra alle overgangsverschijnselen (transients) zijn uitgedoofd: zijn macroscopische variabelen, en de kansdichtheden (probability densities) van zijn microscopische variabelen, veranderen niet meer, hoewel de atomen blijven bewegen, en veel microscopische toestanden horen bij dezelfde macroscopische toestand. Een **stationaire toestand** (steady state) heeft ook onveranderlijke macroscopische variabelen, maar wordt aangedreven: er stroomt warmte, stroom of materie doorheen. Evenwicht kan lang op zich laten wachten, zoals in legeringen (alloys) of glasachtige vaste stoffen (glassy solids).
+
+**Volledige specificatie** (complete specification) (aantekeningen, pagina 2). Voor elk systeem bepaalt een vast aantal macroscopische variabelen, de onafhankelijke, alle andere, al ben je vrij in de keuze welke: twee voor een eenvoudig fluïdum (fluid) ($P$ en $V$, of $T$ en $P$, of $U$ en $V$), drie voor een binair mengsel (binary mixture), twee voor een star rooster (rigid lattice) van magnetische dipolen, drie voor een gas van elektrische dipolen. Een **toestandsvergelijking** (equation of state) verbindt de belangrijkste variabelen (aantekeningen, pagina 2; dia 4), bijvoorbeeld
+
+<Formula label="Toestandsvergelijkingen" tex="PV = NkT, \qquad V = V_0\left(1 + \alpha T - \kappa_TP\right), \qquad M = \frac{cH}{T - T_0}\ \ (T > T_0)" cite="reading1" at="p. 2" />
+
+voor een ideaal gas (ideal gas), een eenvoudige elastische vaste stof (elastic solid) en een eenvoudige paramagnetische stof (paramagnet). Twee systemen zijn **met elkaar in evenwicht** als geen van beide verandert wanneer ze via een diatherme wand met elkaar in contact worden gebracht (aantekeningen, pagina 3). De **thermodynamica** bestudeert de relaties tussen macroscopische variabelen, arbeid en warmte, en neemt de toestandsvergelijking als gegeven; de **statistische mechanica** (statistical mechanics) gaat uit van de microscopische beschrijving, meestal de hamiltoniaan (Hamiltonian), en richt zich zowel op de kansdichtheden van de microscopische variabelen als op de toestandsvergelijkingen (aantekeningen, pagina 3).
+
+## De nulde hoofdwet en de temperatuur
+
+Het waargenomen feit (dia 5):
+
+> **Nulde hoofdwet.** Als A in evenwicht is met C, en B in evenwicht is met C, dan is A in evenwicht met B.
+
+En een verdere waarneming, die de dia "Law 0.5?" als kop geeft: veel macroscopische toestanden van B kunnen in evenwicht zijn met een gegeven toestand van A, en vormen samen een kromme in de toestandsruimte (state space) van B (dia 6).
+
+**Een voorspeller van evenwicht** (dia's 7–11). Hieruit volgt een stelling: er bestaat een functie $h(X, Y)$ van de toestandsvariabelen (state variables) van elk systeem, een toestandsfunctie (state function), alleen gedefinieerd in evenwicht, die op veel toestanden dezelfde waarde aanneemt en voor elk systeem een andere vorm heeft, en waarvan de waarden gelijk zijn voor elke twee systemen die met elkaar in evenwicht zijn. De redenering: evenwicht van A met C is één vergelijking die hun variabelen verbindt, $F_1(X_C, Y_C, X_A, Y_A) = 0$, die je kunt oplossen naar $X_C = f_1(Y_C, X_A, Y_A)$; op dezelfde manier geeft B met C $X_C = f_2(Y_C, X_B, Y_B)$. Door deze gelijk te stellen krijg je een voorwaarde die A en B verbindt. Maar volgens de nulde hoofdwet zijn A en B dan met elkaar in evenwicht, een voorwaarde waarin de variabele $Y_C$ van $C$ niet kan voorkomen; dus moet $Y_C$ wegvallen, en moet de voorwaarde de vorm $h(X_A, Y_A) = h(X_B, Y_B)$ hebben. Voor ijle gassen (dilute gases) laten de dia's het zien: evenwicht betekent gelijke waarden van $PV$ (dia's 8–11).
+
+Die gemeenschappelijke waarde is een **empirische temperatuur** (empirical temperature) $t$. Krommen met constante $t$ in de toestandsruimte van een systeem heten de **isothermen** (isotherms) van dat systeem (dia 12). Voor een gas met lage dichtheid is $PV/N$ constant langs een isotherm, dus je kunt $t \propto PV/N$ definiëren, het gas gebruiken om isothermen van andere systemen te vinden, en bijvoorbeeld vinden dat een eenvoudige paramagnetische stof $t \propto (M/H)^{-1}$ heeft (dia's 13–14a). Maar elke monotone functie van $PV/N$ zou even goed werken: de dia's vergelijken $t = PV/Nk$ met het kwadraat en de vierkantswortel daarvan, en concluderen dat er veel mogelijke keuzes zijn (dia's 14a–14d).
+
+## Arbeid
+
+$dW$ staat voor de arbeid die bij een kleine verandering **op** het systeem wordt verricht, min de arbeid die het systeem zelf verricht (dia 15). Voor een fluïdum dat door een zuiger (piston) wordt ingedrukt, is $dW = F\,dx = (PA)(-dV/A)$ (dia 15). Het algemene patroon (dia's 15–17):
+
+<Formula label="Arbeid verricht op een systeem" tex="dW = -P\,dV \ \text{(fluïdum)}, \quad F\,dL \ \text{(draad)}, \quad S\,dA \ \text{(film)}, \quad \varepsilon\,dZ \ \text{(cel)}, \quad E\,dP_e \ \text{(diëlektricum)}, \quad H\,dM \ \text{(magneet)}" cite="mit" at="slides 15–17" />
+
+Hier is $\varepsilon$ de elektromotorische kracht (electromotive force) van een cel en $Z$ de lading die ze levert, en $P_e$ de totale elektrische polarisatie. Steeds vermenigvuldigt een intensieve variabele de verandering van een extensieve, en alleen $-P\,dV$ heeft een minteken, omdat druk duwt terwijl spankracht trekt. In de magnetische en elektrische vormen zijn $H$ en $E$ de velden die de externe bronnen opwekken, en de arbeid telt alleen wat op de materie wordt verricht, niet de energie die het veld zonder materie zou opslaan (dia 17). Deze vormen gelden alleen voor **quasistatische** (quasistatic) processen, die zo langzaam verlopen dat het systeem dicht bij evenwicht blijft (dia 18).
+
+**Arbeid hangt af van de weg** (path) (dia's 18–20). $W = \int_a^bY\,dX$ hangt ervan af hoe $Y$ onderweg verandert, dus $W$ is **geen toestandsfunctie**. Breng je een ijl gas van $(P_1, V_1)$ naar $(P_2, V_2)$ op dezelfde isotherm, met $V_2 < V_1$, dan geeft eerst samendrukken bij $P_1$ en daarna de druk verhogen $W = P_1(V_1 - V_2)$; eerst de druk verhogen en daarna samendrukken bij $P_2$ geeft $P_2(V_1 - V_2)$; en de isotherm volgen geeft (dia 20)
+
+<Formula label="Isotherme arbeid op een ijl gas" tex="W_{12} = -\int_{V_1}^{V_2}\frac{NkT}{V}\,dV = NkT\ln\frac{V_1}{V_2} = P_1V_1\ln\frac{V_1}{V_2}" cite="mit" at="slide 20" />
+
+<Plot variable="V" domain={[0.4, 1.1]} range={[0, 2.5]} xLabel="V / V₁" yLabel="P / P₁"
+  curves={[
+    { expr: "(V >= 0.5 and V <= 1) ? 1/V : NaN", label: "isotherm" },
+    { expr: "(V >= 0.5 and V <= 1) ? 1 : NaN", label: "bij P₁", dash: true },
+    { expr: "(V >= 0.5 and V <= 1) ? 2 : NaN", label: "bij P₂", dash: true }
+  ]}
+  caption="De eigen illustratie van deze pagina van drie wegen van $V_1$ naar $V_2 = V_1/2$ voor een ijl gas, berekend uit $PV = \text{constante}$. Alleen de stappen waarin het gas wordt samengedrukt zijn getekend: de stappen bij constant volume die de druk veranderen, verrichten geen arbeid. De arbeid die op het gas wordt verricht, is de oppervlakte onder de gevolgde weg: $P_1V_1/2$ bij de lagere druk, $P_1V_1\ln 2$ langs de isotherm en $P_1V_1$ bij de hogere druk." />
+
+## De wiskunde van de thermodynamica
+
+**Drie variabelen, twee onafhankelijk** (dia's 21–21a). Als $F(x, y, z) = 0$, is elke variabele een functie van de andere twee, en gelden de omkeerregel (reciprocal rule) en de drievoudige productregel (triple product rule):
+
+<Formula label="Omkeerregel en drievoudige productregel" tex="\left(\frac{\partial x}{\partial y}\right)_z = \frac{1}{\left(\partial y/\partial x\right)_z}, \qquad \left(\frac{\partial x}{\partial y}\right)_z\left(\frac{\partial y}{\partial z}\right)_x\left(\frac{\partial z}{\partial x}\right)_y = -1" cite="mit" at="slide 21" />
+
+Wordt langs een weg ook nog een functie $w(x, y, z)$ (de $W$ van de dia's) constant gehouden, dan is $\left(\frac{\partial x}{\partial y}\right)_w\left(\frac{\partial y}{\partial z}\right)_w\left(\frac{\partial z}{\partial x}\right)_w = +1$ (dia 21a), en geldt de kettingregel (chain rule) $\left(\frac{\partial x}{\partial y}\right)_w = \left(\frac{\partial x}{\partial z}\right)_w\left(\frac{\partial z}{\partial y}\right)_w$ (dia 22).
+
+**Exacte differentialen** (exact differentials) (dia's 22–23). Een toestandsfunctie $S(x, y)$ van twee onafhankelijke variabelen heeft de differentiaal $dS = A\,dx + B\,dy$ met $A = (\partial S/\partial x)_y$ en $B = (\partial S/\partial y)_x$. Gelijkheid van de gemengde tweede afgeleiden (mixed second derivatives) geeft een voorwaarde die nodig en ook voldoende is:
+
+<Formula label="Toets voor een exacte differentiaal" tex="A\,dx + B\,dy \text{ is exact } \quad\Longleftrightarrow\quad \left(\frac{\partial A}{\partial y}\right)_x = \left(\frac{\partial B}{\partial x}\right)_y" cite="mit" at="slide 23" />
+
+Dan is $\int_1^2dS = S(x_2, y_2) - S(x_1, y_1)$ onafhankelijk van de weg. Arbeid is daarentegen een niet-exacte differentiaal (inexact differential).
+
+**Een exacte differentiaal integreren** (dia's 24–25). Integreer $A$ naar $x$ bij vaste $y$ en tel er een onbekende $f(y)$ bij op; differentieer het resultaat naar $y$ en stel het gelijk aan $B$, wat $df/dy$ geeft; integreer dat om $f$ te vinden.
+
+<WorkedExample title="Wegen, regels en een toestandsfunctie">
+<Problem>
+(a) Een ijl (ideaal) gas bij $P_1 = 1.00$ atm $= 1.013 \times 10^5$ Pa vult $V_1 = 1.00$ L en wordt bij constante temperatuur samengedrukt tot $0.50$ L. Bepaal de arbeid die erop wordt verricht, en vergelijk die met de twee wegen in twee stappen. (b) Controleer de drievoudige productregel voor een ideaal gas. (c) Is $y\,dx - x\,dy$ exact? En $y\,dx + x\,dy$? Integreer de differentiaal die exact is.
+</Problem>
+<Step title="(a) Drie wegen">
+$P_1V_1 = 101.3$ J. Langs de isotherm is $W = 101.3\ln 2 \approx 70.2$ J. Eerst bij de lagere druk is $W = P_1(V_1 - V_2) \approx 50.7$ J; eerst naar de hogere druk $P_2 = 2P_1$ geeft $W \approx 101.3$ J. Dezelfde eindtoestanden, drie verschillende hoeveelheden arbeid.
+</Step>
+<Step title="(b) Drievoudig product">
+Met $P = NkT/V$: $\left(\frac{\partial P}{\partial V}\right)_T = -\frac{NkT}{V^2}$, $\left(\frac{\partial V}{\partial T}\right)_P = \frac{Nk}{P}$, $\left(\frac{\partial T}{\partial P}\right)_V = \frac{V}{Nk}$. Hun product is $-\frac{NkT}{V^2}\cdot\frac{Nk}{P}\cdot\frac{V}{Nk} = -\frac{NkT}{PV} = -1$.
+</Step>
+<Step title="(c) Exactheid">
+Voor $y\,dx - x\,dy$: $\partial A/\partial y = 1$ maar $\partial B/\partial x = -1$, dus niet exact. Voor $y\,dx + x\,dy$ zijn beide 1, dus deze is exact: $A = y$ integreren naar $x$ geeft $xy + f(y)$; de afgeleide daarvan naar $y$, $x + f'(y)$, moet gelijk zijn aan $B = x$, dus $f$ is een constante en $S = xy$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Macroscopische variabelen zijn extensief (ze schalen met $N$) of intensief; een vast aantal onafhankelijke variabelen legt een evenwichtstoestand vast, en een toestandsvergelijking verbindt ze.
+- Nulde hoofdwet: evenwicht met een gemeenschappelijk derde systeem betekent onderling evenwicht; daaruit volgt een empirische temperatuur, een toestandsfunctie die gelijk is in systemen die met elkaar in evenwicht zijn.
+- De arbeid verricht op een systeem is een intensieve variabele maal de verandering van een extensieve ($-P\,dV$, $F\,dL$, $H\,dM$, …), geldt voor quasistatische processen en hangt af van de weg.
+- $A\,dx + B\,dy$ is exact dan en slechts dan als $\partial A/\partial y = \partial B/\partial x$; exacte differentialen integreren tot toestandsfuncties, onafhankelijk van de weg.
