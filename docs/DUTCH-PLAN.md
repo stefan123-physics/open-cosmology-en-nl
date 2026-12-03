@@ -166,6 +166,7 @@ Today one deployment is about 2 GB (memory note, 2026-11-21), on a free plan wit
 - **Measured locally (Account A, 2026-11-30, `npm run build` + `next start` on the Windows PC; not yet the Vercel numbers of D8):** first visit of `/nl/courses/8-286/horizon-distance` 5.3 s, of the heaviest page (`/nl/courses/8-962/8-962-problem-set-3`, 7.3 MB of HTML) 5.6 s, of `/nl/symbols/year-4` 3.2 s; every second visit a cache hit in 4 to 80 ms; an unknown slug, year or letter still 404.
 - Separately and worth doing anyway: shrinking each page (each lesson is about 1 MB of HTML, mostly formulas written twice by KaTeX and data such as "Words on this page" inside every page). That is its own task, not part of this plan.
 - If the owner prefers everything prerendered, the alternative is Vercel Pro ($20 a month); D8.
+- **Changed 2026-12-03 (owner decision: the project moves to Vercel Pro):** the two Dutch lesson routes now prerender, at build time, every lesson that has a Dutch file (`generateStaticParams` returns the slugs of `getDutch(site)`), as the English routes do. `dynamicParams = true` stays, so a lesson without a Dutch file is still built on its first visit and shows the English text with a note. The symbol pages per year and the glossary letters stay built on first visit until they are translated. The bullets above describe the Hobby-plan design this replaces.
 
 ### 3.11 Sources, licences and AI rules
 - A translation is an adaptation. MIT (CC BY-NC-SA, AI use allowed non-commercially), Siyavula (CC BY 3.0), Ferreras (CC BY-NC 4.0), BLOSSOMS and OpenLearn allow it with attribution. The credits stay on every page, with one added line: "Vertaald uit het Engels, met hulp van AI" and a link to the English page.
@@ -368,7 +369,7 @@ Decided as recommended unless the line says otherwise.
 - **D5** Titles of MIT lectures and sources: **stay English**.
 - **D6** English term in brackets at first use on a page: **yes**.
 - **D7** Checking: **AI reviewer on every page, owner reads 1 in 20**.
-- **D8** Vercel: **Dutch lessons built on first visit**, on condition that Account A's test early in Phase 1a passes (function size, first-render time, ISR limits; §3.10). Otherwise the owner chooses again.
+- **D8** Vercel: **Dutch lessons built on first visit**, on condition that Account A's test early in Phase 1a passes (function size, first-render time, ISR limits; §3.10). Otherwise the owner chooses again. **Replaced 2026-12-03:** on Vercel Pro, translated Dutch lessons are prerendered at build time (§3.10).
 - **D9** Dutch PhET simulations (PhET publishes `_nl` versions; about 130 MB more): **later, after the High School is translated**.
 - **D10** Models for translator and reviewer: **measured in the 8.286 pilot**: a cheaper translator with an Opus reviewer against Opus for both; the cost per page and the quality decide (§6).
 - **D11** Homepage hint for Dutch browsers: **yes, a small bar, no automatic redirect**.
