@@ -1,0 +1,104 @@
+---
+translatedFrom: "d6ca07cc22b7"
+status: reviewed
+title: Gradiëntvelden herkennen, potentialen en rotatie
+summary: "Als F = M î + N ĵ een gradiëntveld is, dan is N_x = M_y, omdat f_xy = f_yx. Omgekeerd: als F in het hele vlak gedefinieerd en differentieerbaar is en N_x = M_y, dan is het een gradiëntveld. Het draaiende veld ⟨−y, x⟩ zakt voor de test. Een potentiaal vind je dan met een lijnintegraal vanuit de oorsprong, eerst langs de x-as en daarna verticaal, of door f_x naar x te integreren, een functie g(y) op te tellen en f_y te laten kloppen. De rotatie, N_x − M_y, meet hoeveel het veld van conservatief afwijkt: voor een snelheidsveld is ze tweemaal de plaatselijke hoeksnelheid, voor een krachtveld het krachtmoment per eenheid traagheidsmoment."
+quiz:
+  - question: "Is $\\vec F = (2x + y)\\,\\hat i + (x + 3)\\,\\hat j$ een gradiëntveld?"
+    choices: ["ja: $M_y = 1 = N_x$", "nee: $M_y \\ne N_x$", "alleen voor $x > 0$", "dat valt niet te beslissen"]
+    explanation: "$M_y = 1$ en $N_x = 1$, en $\\vec F$ is overal gedefinieerd, dus het is een gradiëntveld (van $x^2 + xy + 3y$)."
+  - question: "Voor welke $a$ is $(ay^2)\\,\\hat i + (6xy)\\,\\hat j$ een gradiëntveld?"
+    choices: ["$a = 6$", "$a = 3$", "$a = 2$", "voor geen enkele waarde"]
+    explanation: "$M_y = 2ay$ en $N_x = 6y$ moeten overal gelijk zijn, dus $a = 3$."
+  - question: "De rotatie van $\\vec F = -3y\\,\\hat i + 3x\\,\\hat j$ is…"
+    choices: ["$0$", "$3$", "$6$", "$-6$"]
+    explanation: "$N_x - M_y = 3 - (-3) = 6$: tweemaal de hoeksnelheid 3 van deze draaiing."
+flashcards:
+  - front: "Test voor een gradiëntveld"
+    back: "$\\vec F = \\langle M, N\\rangle$ gradiënt ⟹ $N_x = M_y$. Omgekeerd: als $\\vec F$ overal gedefinieerd en differentieerbaar is (later: in een enkelvoudig samenhangend gebied) en $N_x = M_y$, dan is het een gradiëntveld."
+  - front: "Een potentiaal vinden met primitieven"
+    back: "Integreer $f_x = M$ naar $x$: $f = \\dots + g(y)$. Differentieer naar $y$, vergelijk met $N$ om $g'(y)$ te vinden, en integreer."
+  - front: "Rotatie in het vlak"
+    back: "$\\operatorname{curl}\\vec F = N_x - M_y$: nul voor een gradiëntveld; voor een snelheidsveld tweemaal de hoeksnelheid van zijn draaiing."
+leadsTo:
+  - "De stelling van Green, die de arbeid rond een gesloten kromme verbindt met de rotatie binnen die kromme."
+---
+
+Het [vorige college](/courses/18-02/path-independence) liet zien dat lijnintegralen (line integrals) eenvoudig zijn voor gradiëntvelden (gradient fields). Er blijven twee vragen over: hoe zie je of een veld een gradiënt (gradient) is, en hoe vind je zijn potentiaal (potential) (transcript, pagina 1)?
+
+## De test
+
+Als $\vec F = M\,\hat i + N\,\hat j$ een gradiëntveld is, dan is $M = f_x$ en $N = f_y$. Omdat de [gemengde partiële afgeleiden (mixed partial derivatives)](/courses/18-02/second-derivative-test) gelijk zijn, $f_{xy} = f_{yx}$, geldt (transcript, pagina 1; aantekeningen, pagina 1):
+
+<Formula label="Gradiëntvelden doorstaan de test" tex="\vec F = \nabla f \quad\Longrightarrow\quad N_x = M_y" cite="reading2" at="p. 1" />
+
+**Omgekeerd:** als $\vec F$ **overal in het vlak gedefinieerd en differentieerbaar** (differentiable) is en $N_x = M_y$, dan is $\vec F$ een gradiëntveld (pagina 1; aantekeningen, pagina 1). Die voorwaarde doet ertoe: een veld dat overal behalve in één punt gedefinieerd is, kan overal waar het gedefinieerd is aan $N_x = M_y$ voldoen en toch geen gradiënt zijn, zoals een voorbeeld op de opgavenset van die week laat zien. De precieze voorwaarde, een gebied (region) zonder gaten ("enkelvoudig samenhangend", simply connected), komt later (pagina 1). Zakken voor de test bewijst dus altijd dat een veld geen gradiënt is, terwijl slagen voor de test met een gat in het domein (domain) de vraag open laat (pagina's 1, 3).
+
+**Voorbeelden** (pagina 1; aantekeningen, pagina 1):
+
+- $\vec F = -y\,\hat i + x\,\hat j$: $M_y = -1$ maar $N_x = 1$. Geen gradiëntveld, zoals de arbeid (work) rond de eenheidscirkel (unit circle) al liet zien.
+- Voor welke $a$ is $\vec F = (4x^2 + axy)\,\hat i + (3y^2 + 4x^2)\,\hat j$ een gradiëntveld? $M_y = ax$ en $N_x = 8x$, en die moeten **overal** gelijk zijn (niet alleen voor sommige $x$): $a = 8$.
+
+## De potentiaal vinden: methode 1, lijnintegralen
+
+Probeer dit pas als het veld de test heeft doorstaan (transcript, pagina 2). Volgens de hoofdstelling (fundamental theorem) geldt voor elke kromme (curve) $C$ van de oorsprong naar $(x_1, y_1)$ dat $f(x_1, y_1) = f(0, 0) + \int_C \vec F \cdot d\vec r$, waarin $f(0, 0)$ een integratieconstante (integration constant) is: als je een constante bij een potentiaal optelt, krijg je weer een potentiaal (pagina 2; aantekeningen, pagina 1). Kies de eenvoudigste kromme: langs de $x$-as naar $(x_1, 0)$ (kromme $C_1$), dan recht omhoog naar $(x_1, y_1)$ ($C_2$). Op elk stuk is $dx$ of $dy$ nul (pagina 2; aantekeningen, pagina 1).
+
+Voor $\vec F = (4x^2 + 8xy)\,\hat i + (3y^2 + 4x^2)\,\hat j$: op $C_1$ is $y = 0$ en $dy = 0$; op $C_2$ is $x = x_1$ en $dx = 0$ (pagina 2; aantekeningen, pagina 1):
+
+<Formula label="De twee stukken" tex="\int_{C_1} = \int_0^{x_1} 4x^2\,dx = \tfrac43 x_1^3, \qquad \int_{C_2} = \int_0^{y_1} (3y^2 + 4x_1^2)\,dy = y_1^3 + 4x_1^2 y_1" cite="reading2" at="p. 2" />
+
+(De index 1 houdt het eindpunt gescheiden van de integratievariabelen (variables of integration), pagina 2.) Dus (pagina 2; aantekeningen, pagina 1):
+
+<Formula label="De potentiaal" tex="f(x, y) = \tfrac43 x^3 + 4x^2y + y^3 \;(+\,c)" cite="reading1" at="Lecture 21, p. 1" />
+
+De constante mag je weglaten: een potentiaal plus 18 is nog steeds een potentiaal (pagina 2). Eerst omhoog en dan opzij gaan werkt net zo goed; soms is een radiale weg beter (pagina 2).
+
+## Methode 2: primitieven
+
+We zoeken $f$ met (1) $f_x = 4x^2 + 8xy$ en (2) $f_y = 3y^2 + 4x^2$ (transcript, pagina 2; aantekeningen, pagina 1). Integreer (1) naar $x$ en behandel $y$ daarbij als een constante: $f = \frac43 x^3 + 4x^2y + g(y)$. De "constante" van de integratie hangt niet van $x$ af, maar mag wel van $y$ afhangen (pagina's 2–3). Differentieer naar $y$ en vergelijk met (2) (pagina 3; aantekeningen, pagina 1):
+
+<Formula label="$f_y$ laten kloppen" tex="f_y = 4x^2 + g'(y) = 3y^2 + 4x^2 \quad\Longrightarrow\quad g'(y) = 3y^2, \quad g(y) = y^3 + c" cite="reading2" at="p. 3" />
+
+Invullen geeft dezelfde $f$. Als er in de vergelijking voor $g'(y)$ nog een $x$ zou staan, klopt er iets niet; ga dan na of $\vec F$ echt een gradiënt is (pagina 3). Een verleidelijke kortere weg, ook (2) naar $y$ integreren en de twee antwoorden samenvoegen, is riskant: gelijke termen kunnen er verschillend uitzien (zoals $1 + \tan^2$ en $\sec^2$), dus volg de procedure (pagina 3). Beide methoden werken ook in drie variabelen (pagina 3).
+
+## Rotatie
+
+Samengevat: $\vec F$ conservatief (conservative) ⟺ gradiëntveld ⟹ $N_x = M_y$, en het omgekeerde geldt als $\vec F$ in het hele vlak gedefinieerd is, of later in een enkelvoudig samenhangend gebied (transcript, pagina 3; aantekeningen, pagina 1). (Een integraal rond een gesloten kromme (closed curve) schrijf je vaak als $\oint_C$, pagina 3.) De grootheid die meet hoeveel een veld van conservatief afwijkt, is de **rotatie** (curl) (pagina 3; aantekeningen, pagina 1):
+
+<Formula label="Rotatie" tex="\operatorname{curl}\vec F = N_x - M_y" cite="reading1" at="Lecture 21, p. 1" />
+
+De test voor een gradiëntveld is $\operatorname{curl}\vec F = 0$ (pagina 3).
+
+**Voor een snelheidsveld** (velocity field) meet de rotatie hoe sterk de beweging in elk punt draait, de **vorticiteit** (vorticity): **tweemaal de hoeksnelheid** (angular velocity) van het draaiende deel van de beweging (pagina's 3–4; aantekeningen, pagina's 1–2). Een eenparige translatie (translation) $\langle a, b\rangle$ en het uitdijende veld $\langle x, y\rangle$ hebben rotatie 0; het draaiende veld $\langle -y, x\rangle$ met hoeksnelheid één heeft rotatie $1 - (-1) = 2$ (pagina 4; aantekeningen, pagina 2). Op weerkaarten zijn gebieden met een grote rotatie orkanen en tornado's; het teken zegt of ze met de klok mee of tegen de klok in draaien (pagina 4).
+
+**Voor een krachtveld** (force field) meet de rotatie het **krachtmoment** (torque) op een testvoorwerp, per eenheid traagheidsmoment (moment of inertia) (pagina 4; aantekeningen, pagina 2). Zoals kracht gedeeld door massa de versnelling (acceleration) is, de verandering van de snelheid per tijdseenheid, zo is krachtmoment gedeeld door traagheidsmoment de hoekversnelling (angular acceleration), de verandering van de hoeksnelheid per tijdseenheid (pagina 4; aantekeningen, pagina 2):
+
+<Formula label="De analogie voor draaiing" tex="\frac{\text{kracht}}{\text{massa}} = \frac{d}{dt}(\text{snelheid}), \qquad \frac{\text{krachtmoment}}{\text{traagheidsmoment}} = \frac{d}{dt}(\text{hoeksnelheid})" cite="reading1" at="Lecture 21, p. 2" />
+
+(In 8.01 staat dit bij [krachtmoment en hoekversnelling](/courses/8-01/torque-and-angular-acceleration).) Een licht voorwerp dat in een vloeistof drijft, draait met de helft van de rotatie van het snelheidsveld (pagina 4).
+
+<WorkedExample title="Test, twee methoden en een rotatie">
+<Problem>
+(a) Laat zien dat $\vec F = (2xy + 3)\,\hat i + (x^2 + 4y)\,\hat j$ een gradiëntveld is en bepaal een potentiaal met primitieven (antiderivatives). (b) Controleer $f(1, 2)$ met methode 1. (c) Bepaal de rotatie van $\vec G = x^2y\,\hat i$.
+</Problem>
+<Step title="(a) Test en primitieve">
+$M_y = 2x = N_x$, en $\vec F$ is overal gedefinieerd: een gradiëntveld. Integreer $f_x = 2xy + 3$ naar $x$: $f = x^2y + 3x + g(y)$. Dan is $f_y = x^2 + g'(y) = x^2 + 4y$, dus $g'(y) = 4y$, $g = 2y^2$ en $f = x^2y + 3x + 2y^2$.
+</Step>
+<Step title="(b) Lijnintegraal naar $(1, 2)$">
+Langs de $x$-as ($y = 0$): $\int_0^1 3\,dx = 3$. Dan omhoog ($x = 1$): $\int_0^2 (1 + 4y)\,dy = 2 + 8 = 10$. Totaal 13, en inderdaad is $f(1, 2) = 2 + 3 + 8 = 13$ (met $f(0, 0) = 0$).
+</Step>
+<Step title="(c) Een rotatie">
+$\operatorname{curl}\vec G = N_x - M_y = 0 - x^2 = -x^2$: niet nul, dus $\vec G$ is geen gradiëntveld. Het minteken betekent een draaiing met de klok mee, het sterkst ver van de $y$-as.
+</Step>
+</WorkedExample>
+
+<Callout kind="note" title="Constanten en potentialen">
+Een potentiaal ligt alleen vast op een constante na, net als een primitieve. In de natuurkunde is dit het bekende feit dat alleen verschillen in potentiële energie (potential energy), of in spanning (voltage), betekenis hebben: waar je het nulpunt legt, is een keuze.
+</Callout>
+
+## Samenvatting
+
+- Een gradiëntveld $\vec F = \langle M, N\rangle$ heeft $N_x = M_y$; omgekeerd: als $\vec F$ overal in het vlak gedefinieerd is en $N_x = M_y$, dan is het een gradiëntveld.
+- Zo vind je de potentiaal: integreer vanuit de oorsprong langs de $x$-as en daarna verticaal; of integreer $M$ naar $x$, tel $g(y)$ op en laat $f_y = N$ kloppen.
+- Voorbeeld: $\langle 4x^2 + 8xy, 3y^2 + 4x^2\rangle = \nabla\left(\frac43 x^3 + 4x^2y + y^3\right)$.
+- $\operatorname{curl}\vec F = N_x - M_y$ is nul voor gradiëntvelden; ze is tweemaal de hoeksnelheid van een snelheidsveld, en het krachtmoment per eenheid traagheidsmoment van een krachtveld.

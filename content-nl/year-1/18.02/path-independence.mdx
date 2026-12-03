@@ -1,0 +1,112 @@
+---
+translatedFrom: "d29a068e1c7d"
+status: reviewed
+title: Gradiëntvelden en padonafhankelijkheid
+summary: "Voor een gradiëntveld F = ∇f zegt de hoofdstelling van de integraalrekening voor lijnintegralen dat ∫_C ∇f · dr = f(P₁) − f(P₀): de arbeid is de verandering van de potentiaal f. De arbeid hangt dus niet af van de weg tussen twee punten, en ze is nul rond elke gesloten kromme: het veld is conservatief. Het draaiende veld ⟨−y, x⟩, met arbeid 2π rond de eenheidscirkel, is geen gradiënt. Conservatief, padonafhankelijk, gradiëntveld en exacte differentiaal M dx + N dy = df zijn vier manieren om hetzelfde te zeggen; natuurkundig betekent conservatief dat energie behouden blijft."
+quiz:
+  - question: "Als $\\vec F = \\nabla f$ met $f = x^2 + y$, dan is de arbeid van $(0, 0)$ naar $(1, 2)$ langs een willekeurige weg…"
+    choices: ["$3$", "$1$", "$2$", "afhankelijk van de weg"]
+    explanation: "$f(1, 2) - f(0, 0) = 1 + 2 - 0 = 3$, welke weg je ook neemt."
+  - question: "Een veld verricht nul arbeid rond één bepaalde gesloten kromme. Is het conservatief?"
+    choices: ["ja", "niet noodzakelijk: het moet nul geven rond elke gesloten kromme", "alleen als de kromme een cirkel is", "nee, nooit"]
+    explanation: "Conservatief betekent nul arbeid rond alle gesloten krommen; één voorbeeld bewijst niets."
+  - question: "Waarom is $\\vec F = -y\\,\\hat i + x\\,\\hat j$ geen gradiëntveld?"
+    choices: ["de arbeid rond de eenheidscirkel is $2\\pi \\ne 0$", "het is nul in de oorsprong", "het heeft geen $z$-component", "het is wel een gradiëntveld"]
+    explanation: "Een gradiëntveld is conservatief, met nul arbeid rond elke gesloten kromme; dit veld verricht $2\\pi$ arbeid rond de eenheidscirkel."
+flashcards:
+  - front: "Hoofdstelling voor lijnintegralen"
+    back: "$\\int_C \\nabla f \\cdot d\\vec r = f(P_1) - f(P_0)$ voor $C$ van $P_0$ naar $P_1$; in differentialen $\\int_C df = f(P_1) - f(P_0)$."
+  - front: "Vier gelijkwaardige eigenschappen van een vectorveld"
+    back: "Conservatief (nul arbeid rond gesloten krommen); padonafhankelijk; een gradiëntveld $\\nabla f$; $M\\,dx + N\\,dy$ is een exacte differentiaal $df$."
+  - front: "Tekenafspraak in de natuurkunde"
+    back: "Natuurkundigen schrijven de kracht als $-\\nabla$(potentiaal); wiskundigen schrijven $\\vec F = \\nabla f$. Alleen het teken verschilt."
+leadsTo:
+  - "Hoe je ziet of een veld een gradiënt is, en hoe je zijn potentiaal vindt."
+  - "De zwaartekracht is conservatief, dus een uitdijende bol materie heeft een behouden energie, het beginpunt van de vergelijking van Friedmann."
+---
+
+Het [vorige college](/courses/18-02/vector-fields-and-line-integrals) berekende lijnintegralen (line integrals) door krommen (curves) te parametriseren. Dit college laat zien hoe je het meeste van dat werk vermijdt als het veld een gradiënt (gradient) is (transcript, pagina 1).
+
+## Een lijnintegraal in drie stukken
+
+Herinner je $\int_C \vec F \cdot d\vec r = \int_C M\,dx + N\,dy = \int_C \vec F \cdot \hat T\,ds$ (transcript, pagina 1; aantekeningen, pagina 3). Het voorbeeld van het college: $\vec F = y\,\hat i + x\,\hat j$, rond de gesloten kromme (closed curve) $C = C_1 + C_2 + C_3$ die de sector van de eenheidsschijf (unit disc) tussen de hoeken 0 en $\pi/4$ omsluit (pagina 1; aantekeningen, pagina 3).
+
+1. $C_1$, langs de $x$-as van $(0, 0)$ naar $(1, 0)$: $y = 0$ en $dy = 0$, dus $\int y\,dx + x\,dy = 0$. Meetkundig staat $\vec F = x\,\hat j$ op de $x$-as loodrecht op de weg (path) (pagina 1).
+2. $C_2$, langs de eenheidscirkel (unit circle) van hoek 0 tot $\pi/4$: $x = \cos\theta$, $y = \sin\theta$, $dx = -\sin\theta\,d\theta$, $dy = \cos\theta\,d\theta$, dus (pagina 1; aantekeningen, pagina 3):
+
+<Formula label="De boog" tex="\int_{C_2} y\,dx + x\,dy = \int_0^{\pi/4} (\cos^2\theta - \sin^2\theta)\,d\theta = \int_0^{\pi/4} \cos 2\theta\,d\theta = \left[\tfrac12\sin 2\theta\right]_0^{\pi/4} = \frac12" cite="reading2" at="p. 1" />
+
+3. $C_3$, langs de diagonaal terug van $(1/\sqrt2, 1/\sqrt2)$ naar de oorsprong. Eenvoudiger dan haar rechtstreeks te parametriseren: ga de andere kant op, $-C_3$, met $x = y = t$, $0 \le t \le 1/\sqrt2$, wat $\int 2t\,dt = \frac12$ geeft; de arbeid (work) langs $C_3$ is het tegengestelde, $-\frac12$ (pagina 1; aantekeningen, pagina 3).
+
+Het totaal is $0 + \frac12 - \frac12 = 0$: "veel rekenwerk voor niets" (pagina 1).
+
+## De hoofdstelling voor lijnintegralen
+
+Een gradiënt, die je in [college 12](/courses/18-02/gradient) tegenkwam, hangt af van $x$ en $y$: het is een vectorveld (vector field). Stel dat $\vec F = \nabla f = f_x\,\hat i + f_y\,\hat j$, een **gradiëntveld** (gradient field); $f$ heet de **potentiaal** (potential) (transcript, pagina's 1–2; aantekeningen, pagina 3). (Natuurkundigen schrijven kracht $= -\nabla$(potentiële energie (potential energy)), dus hun potentiaal heeft het tegengestelde teken; in de natuurkunde zet je er gewoon een minteken voor, pagina 2.) Dan geldt voor een kromme $C$ van $P_0$ naar $P_1$ (pagina 2; aantekeningen, pagina 4):
+
+<Formula label="Hoofdstelling van de integraalrekening voor lijnintegralen" tex="\int_C \nabla f \cdot d\vec r = f(P_1) - f(P_0)" cite="reading1" at="Lecture 20, p. 4" />
+
+In differentialen (differentials) wordt dit $\int_C f_x\,dx + f_y\,dy = \int_C df = f(P_1) - f(P_0)$; als je een differentiaal integreert, krijg je de verandering van de functie terug, net als bij één variabele (pagina 2).
+
+**Bewijs.** Parametriseer $C$ met $x(t)$, $y(t)$, $t_0 \le t \le t_1$. Dan is $dx = x'(t)\,dt$, $dy = y'(t)\,dt$, en volgens de [kettingregel (chain rule)](/courses/18-02/differentials-and-chain-rule) is de integrand de afgeleide (derivative) van $f(x(t), y(t))$ (pagina 2; aantekeningen, pagina 4):
+
+<Formula label="Bewijs" tex="\int_C \nabla f \cdot d\vec r = \int_{t_0}^{t_1}\left(f_x\frac{dx}{dt} + f_y\frac{dy}{dt}\right)dt = \int_{t_0}^{t_1}\frac{d}{dt}f\big(x(t), y(t)\big)\,dt = f(P_1) - f(P_0)" cite="reading2" at="p. 2" />
+
+volgens de gewone hoofdstelling van de integraalrekening (fundamental theorem of calculus) (pagina 2).
+
+**Nog eens het voorbeeld.** $\langle y, x\rangle$ is de gradiënt van $f = xy$. De kromme $C_1$ blijft op het niveau (level) $f = 0$: geen arbeid. Langs $C_2$ stijgt de potentiaal van 0 naar $\frac12$; langs $C_3$ daalt ze weer naar 0. Totaal nul, zonder ook maar één integraal (pagina 2; aantekeningen, pagina 4).
+
+## Gevolgen, alleen voor gradiëntvelden
+
+**Let op: dit geldt alleen voor gradiëntvelden.** Veel velden zijn geen gradiënt; magnetische velden (magnetic fields) bijvoorbeeld niet (pagina 2). Voor een gradiëntveld geldt (pagina's 2–3; aantekeningen, pagina 4):
+
+- **Padonafhankelijkheid** (path independence). Als $C_1$ en $C_2$ van hetzelfde $P_0$ naar hetzelfde $P_1$ lopen, zijn beide integralen gelijk aan $f(P_1) - f(P_0)$, dus aan elkaar gelijk. Dit geldt zelfs als je $f$ niet kent, zolang je weet dat $\vec F$ een gradiënt is (pagina 3).
+- **Conservatief zijn** (conservative). Als $C$ een gesloten kromme is, dan is $\oint_C \nabla f \cdot d\vec r = f(P) - f(P) = 0$ (pagina 3; aantekeningen, pagina 4). Eén gesloten kromme met nul arbeid bewijst niets: conservatief betekent nul voor **elke** gesloten kromme (pagina 3).
+
+**Een veld dat geen gradiënt is.** $\vec F = -y\,\hat i + x\,\hat j$ raakt overal langs de eenheidscirkel aan die cirkel en heeft daar lengte 1, dus de arbeid is de omtrek (circumference) (pagina 3; aantekeningen, pagina 4):
+
+<Formula label="Niet conservatief" tex="\oint_C \vec F \cdot d\vec r = \oint_C \vec F \cdot \hat T\,ds = \oint_C 1\,ds = 2\pi \ne 0" cite="reading2" at="p. 3" />
+
+Het is dus niet conservatief, en daarom geen gradiëntveld. Padonafhankelijk is het evenmin: van $(1, 0)$ naar $(-1, 0)$ geeft de bovenste halve cirkel $\pi$, de onderste $-\pi$ (pagina 3).
+
+## Natuurkunde: potentialen en energie
+
+Als een krachtveld (force field) de gradiënt van een potentiaal is, is zijn arbeid de verandering van de potentiaal tussen de eindpunten. De zwaartekracht (gravity) en de elektrische kracht (electric force) zijn voorbeelden, met de gravitatiepotentiaal (gravitational potential) en de elektrische potentiaal (electric potential), de **spanning** (voltage) (pagina's 2–3; aantekeningen, pagina 4). Conservatief betekent dat je uit het veld geen energie gratis kunt halen door een lus (loop) rond te gaan: de verandering van de kinetische energie (kinetic energy) is gelijk aan de arbeid, en die is min de verandering van de potentiële energie $U$ van de natuurkundigen, dus kinetische energie plus $U$ blijft constant: **de totale energie blijft behouden**, vandaar de naam (pagina 3; aantekeningen, pagina 4). Een niet-conservatief veld kan rond een lus energie leveren. Het voorbeeld van Auroux is de transformator (transformer) (pagina 3); strikt genomen is het veld dat daar de arbeid verricht het elektrisch veld (electric field) dat door een veranderend magnetisch veld wordt opgewekt, en de arbeid van dat veld rond een lus is niet nul (de magnetische kracht zelf verricht geen arbeid).
+
+## Vier gelijkwaardige eigenschappen
+
+Voor een vectorveld $\vec F = \langle M, N\rangle$ zeggen deze vier hetzelfde (transcript, pagina's 3–4; aantekeningen, pagina 4):
+
+1. $\vec F$ is **conservatief**: $\oint_C \vec F \cdot d\vec r = 0$ voor elke gesloten kromme $C$.
+2. $\int_C \vec F \cdot d\vec r$ is **padonafhankelijk**.
+3. $\vec F$ is een **gradiëntveld**: $\vec F = \nabla f$.
+4. $M\,dx + N\,dy$ is een **exacte differentiaal** (exact differential): ze is gelijk aan $df$ voor een zekere $f$.
+
+(1) ⟺ (2): een gesloten kromme heeft dezelfde eindpunten als stilstaan op één plek, wat nul arbeid geeft; en twee wegen $C_1$, $C_2$ met dezelfde eindpunten vormen samen een gesloten kromme $C_1 - C_2$, waarvan de arbeid nul is, dus de arbeid langs beide is gelijk (pagina 4). (3) ⟹ (2) is de hoofdstelling; omgekeerd: als de integraal padonafhankelijk is, kies je de potentiaal in één punt en definieer je haar elders als de arbeid vanaf dat punt, de methode uit het volgende college om potentialen te vinden (pagina 4; aantekeningen, pagina 4). (3) en (4) zijn dezelfde bewering in twee notaties (pagina 4).
+
+<WorkedExample title="Een potentiaal bespaart je het werk">
+<Problem>
+Neem $\vec F = 2xy\,\hat i + x^2\,\hat j$. (a) Ga na dat $\vec F = \nabla f$ voor $f = x^2y$. (b) Bepaal de arbeid van $(0, 0)$ naar $(2, 3)$, en controleer die langs het rechte lijnstuk. (c) Hoeveel arbeid verricht het veld rond een willekeurige gesloten kromme?
+</Problem>
+<Step title="(a) De potentiaal">
+$f_x = 2xy$ en $f_y = x^2$: inderdaad is $\nabla f = \vec F$.
+</Step>
+<Step title="(b) Alleen de eindpunten">
+$f(2, 3) - f(0, 0) = 4 \cdot 3 - 0 = 12$. Controle op $x = 2t$, $y = 3t$, $0 \le t \le 1$: $\vec F = \langle 12t^2, 4t^2\rangle$, $d\vec r/dt = \langle 2, 3\rangle$, integrand $24t^2 + 12t^2 = 36t^2$, en $\int_0^1 36t^2\,dt = 12$.
+</Step>
+<Step title="(c) Gesloten krommen">
+Nul: het veld is een gradiënt, dus het is conservatief.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Energiebehoud voor een uitdijend heelal">
+De zwaartekracht van Newton is conservatief: ze is min de gradiënt van een potentiaal, dus kinetische plus potentiële energie blijft behouden. Toegepast op een schil materie in een gelijkmatig uitdijende bol is die behouden energie precies wat Guth omzet in de vergelijking van Friedmann (Friedmann equation), waarbij het teken van de energie bepaalt of het heelal voor altijd blijft uitdijen; zie [de uitdijende bol](/courses/8-286/expanding-sphere) en [de vergelijking van Friedmann](/courses/8-286/friedmann-equation).
+</Callout>
+
+## Samenvatting
+
+- Voor een gradiëntveld is $\int_C \nabla f \cdot d\vec r = f(P_1) - f(P_0)$: de arbeid is de verandering van de potentiaal (bewijs: de kettingregel en de gewone hoofdstelling).
+- Gevolgen, alleen voor gradiëntvelden: padonafhankelijkheid, en nul arbeid rond elke gesloten kromme (conservatief).
+- $\langle -y, x\rangle$ verricht $2\pi$ arbeid rond de eenheidscirkel, dus het is geen gradiënt.
+- Conservatief ⟺ padonafhankelijk ⟺ gradiëntveld ⟺ $M\,dx + N\,dy$ exact.
+- Natuurkundig behoudt een conservatieve kracht de energie; de potentialen van natuurkundigen hebben het tegengestelde teken.

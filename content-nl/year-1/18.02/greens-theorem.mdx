@@ -1,0 +1,107 @@
+---
+translatedFrom: "0fc8a3ed6ffd"
+status: reviewed
+title: De stelling van Green
+summary: "De stelling van Green zet de arbeid langs een gesloten kromme C, tegen de klok in doorlopen, om in een dubbele integraal over het gebied R erbinnen: ∮ M dx + N dy = ∫∫ (N_x − M_y) dA, de integraal van de rotatie. Ze kan een hopeloze lijnintegraal eenvoudig maken, en ze bewijst de test voor gradiëntvelden: als de rotatie overal in het vlak nul is, is de arbeid langs elke gesloten kromme nul. Ze geldt niet als het veld in een punt binnen de kromme niet gedefinieerd is. Het bewijs valt uiteen in ∮ M dx = −∫∫ M_y dA op verticaal eenvoudige gebieden, die je samenvoegt, plus hetzelfde voor N. Planimeters gebruiken ∮ x dy = oppervlakte."
+quiz:
+  - question: "Bij de stelling van Green moet je de gesloten kromme doorlopen…"
+    choices: ["met de klok mee", "tegen de klok in, met het gebied aan de linkerkant", "in een willekeurige richting, met dezelfde uitkomst", "maar één keer rond de oorsprong"]
+    explanation: "Tegen de klok in; met de klok mee verandert het teken van de lijnintegraal."
+  - question: "Volgens de stelling van Green is $\\oint_C -y\\,dx + x\\,dy$ langs een kromme die tegen de klok in wordt doorlopen gelijk aan…"
+    choices: ["0", "de oppervlakte erbinnen", "twee keer de oppervlakte erbinnen", "de lengte van $C$"]
+    explanation: "$N_x - M_y = 1 - (-1) = 2$, dus de dubbele integraal is $\\int\\int 2\\,dA$, twee keer de oppervlakte."
+  - question: "Waarom laat de stelling van Green niet zien dat een veld met rotatie nul, dat in de oorsprong niet gedefinieerd is, conservatief is op cirkels rond de oorsprong?"
+    choices: ["de stelling vereist dat het veld overal binnen $C$ gedefinieerd en differentieerbaar is", "omdat de cirkel niet gesloten is", "omdat de rotatie positief is", "ze laat het wel zien"]
+    explanation: "Binnen de cirkel ligt een punt waar het veld en zijn rotatie niet gedefinieerd zijn, dus de stelling is daar niet van toepassing."
+flashcards:
+  - front: "De stelling van Green"
+    back: "$\\oint_C M\\,dx + N\\,dy = \\int\\int_R (N_x - M_y)\\,dA$ voor $C$ tegen de klok in rond $R$, met $\\vec F$ gedefinieerd en differentieerbaar op heel $R$."
+  - front: "Oppervlakte als lijnintegraal"
+    back: "$\\oint_C x\\,dy = \\int\\int_R 1\\,dA = $ oppervlakte van $R$ (het principe van de planimeter)."
+  - front: "Idee van het bewijs van de stelling van Green"
+    back: "Bewijs $\\oint M\\,dx = -\\int\\int M_y\\,dA$ op verticaal eenvoudige gebieden; voeg gebieden samen (de binnenranden vallen tegen elkaar weg); evenzo $\\oint N\\,dy = \\int\\int N_x\\,dA$; tel op."
+leadsTo:
+  - "Flux door een kromme, en de normaalvorm van de stelling van Green."
+  - "De stelling van Green heeft een driedimensionale verwant, de stelling van Gauss, die achter de wet van Gauss voor de zwaartekracht zit."
+---
+
+Als de [rotatie (curl)](/courses/18-02/gradient-fields-and-curl) niet nul is, kun je de arbeid (work) langs een gesloten kromme (closed curve) toch vaak vinden zonder de kromme te parametriseren: met de stelling van Green (Green's theorem) (transcript, pagina 1).
+
+## De stelling
+
+Laat $C$ een gesloten kromme zijn die een gebied (region) $R$ omsluit en **tegen de klok in** (counterclockwise) wordt doorlopen, en laat $\vec F$ gedefinieerd en differentieerbaar zijn, niet alleen op $C$ maar overal in $R$. Dan geldt (transcript, pagina 1; aantekeningen, pagina 2):
+
+<Formula label="De stelling van Green" tex="\oint_C \vec F \cdot d\vec r = \int\int_R \operatorname{curl}\vec F\,dA, \qquad \oint_C M\,dx + N\,dy = \int\int_R (N_x - M_y)\,dA" cite="reading2" at="p. 1" />
+
+Een vreemde bewering: de linkerkant leeft alleen op de kromme, waar $x$ en $y$ aan één parameter vastzitten; de rechterkant leeft op het hele gebied, waar $x$ en $y$ onafhankelijk van elkaar tussen grenzen variëren (pagina 1). De oriëntatie (orientation) tegen de klok in past bij de afspraak $N_x - M_y$ voor de rotatie; voor een kromme die met de klok mee wordt doorlopen, neem je het tegengestelde. En de stelling geldt **alleen voor gesloten krommen**: een open kromme moet je parametriseren, of eerst sluiten met een ander stuk (pagina 1).
+
+## Een voorbeeld: een moeilijke lijnintegraal wordt eenvoudig
+
+Laat $C$ de eenheidscirkel (unit circle) met middelpunt $(2, 0)$ zijn, tegen de klok in, en bereken (transcript, pagina's 1–2; aantekeningen, pagina 2):
+
+<Formula label="De stelling van Green gebruiken" tex="\oint_C ye^{-x}\,dx + \left(\tfrac12 x^2 - e^{-x}\right)dy = \int\int_R \big((x + e^{-x}) - e^{-x}\big)\,dA = \int\int_R x\,dA" cite="reading2" at="p. 1" />
+
+Parametriseren met $x = 2 + \cos\theta$, $y = \sin\theta$ zou leiden tot integralen van termen met $e^{-x}$ die er hopeloos uitzien (pagina 1). De dubbele integraal (double integral) heeft geen grenzen nodig: $\int\int_R x\,dA$ is de oppervlakte maal $\bar x$, de $x$-coördinaat van het [massamiddelpunt (centre of mass)](/courses/18-02/polar-double-integrals), en voor deze schijf met oppervlakte $\pi$ en middelpunt bij $x = 2$ geeft dat $2\pi$ (pagina's 1–2; aantekeningen, pagina 2).
+
+## De test voor gradiëntvelden, bewezen
+
+Als $\operatorname{curl}\vec F = 0$ en $\vec F$ overal in het vlak gedefinieerd is, dan geldt voor elke gesloten kromme die tegen de klok in wordt doorlopen $\oint_C \vec F \cdot d\vec r = \int\int_R 0\,dA = 0$: $\vec F$ is conservatief (conservative). (Een kromme die met de klok mee loopt, of een achtvormige kromme, splits je in lussen die tegen de klok in georiënteerd zijn.) Dit rechtvaardigt het criterium voor gradiëntvelden (gradient fields) van het vorige college (transcript, pagina 2; aantekeningen, pagina 2):
+
+<Formula label="Rotatie nul geeft een gradiëntveld" tex="N_x = M_y \text{ overal in het vlak} \quad\Longrightarrow\quad \oint_C \vec F \cdot d\vec r = 0 \text{ voor elke gesloten } C" cite="reading1" at="Lecture 22, p. 2" />
+
+De voorwaarde doet ertoe: het veld uit de opgavenset dat in de oorsprong niet gedefinieerd is, heeft rotatie nul overal waar het gedefinieerd is, en geeft toch $2\pi$ rond de eenheidscirkel. De stelling van Green kun je niet toepassen op een kromme rond de oorsprong, omdat de rotatie daar niet gedefinieerd is (pagina 2; aantekeningen, pagina 2).
+
+## Waarom de stelling klopt
+
+**Eerste vereenvoudiging.** Het is genoeg om te bewijzen (transcript, pagina's 2–3; aantekeningen, pagina 2):
+
+<Formula label="De twee helften" tex="\oint_C M\,dx = -\int\int_R M_y\,dA \qquad\text{en}\qquad \oint_C N\,dy = \int\int_R N_x\,dA" cite="reading1" at="Lecture 22, p. 2" />
+
+en ze op te tellen. De tweede is de eerste met $x$ en $y$ verwisseld (met horizontaal eenvoudige (horizontally simple) stukken), dus alleen de eerste heeft een bewijs nodig (pagina 3).
+
+**Tweede vereenvoudiging.** Als de stelling geldt voor twee gebieden $R_1$ en $R_2$, geldt ze ook voor hun vereniging (union): de krommen $C_1$ en $C_2$ lopen allebei langs de gemeenschappelijke rand, in tegengestelde richtingen, dus die stukken vallen tegen elkaar weg (pagina 3; aantekeningen, pagina 2). Elk gebied kun je opdelen in **verticaal eenvoudige** (vertically simple) stukken, $a \le x \le b$ en $f_1(x) \le y \le f_2(x)$ (pagina 3).
+
+**De hoofdstap**, voor één verticaal eenvoudig gebied. Zijn rand (boundary) bestaat uit vier delen: de onderkant $y = f_1(x)$, de rechterkant $x = b$, de bovenkant $y = f_2(x)$ (doorlopen van $b$ terug naar $a$), en de linkerkant $x = a$. Op de verticale zijden is $dx = 0$, dus die dragen niets bij (pagina 3; aantekeningen, pagina's 2–3; de aantekeningen noemen de onderste en de bovenste kromme $f_0$ en $f_1$):
+
+<Formula label="De kant van de lijnintegraal" tex="\oint_C M\,dx = \int_a^b M\big(x, f_1(x)\big)\,dx - \int_a^b M\big(x, f_2(x)\big)\,dx" cite="reading2" at="p. 3" />
+
+Stel de dubbele integraal op in de volgorde $dy\,dx$; de binnenste integraal van $M_y$ naar $y$ geeft $M$ terug (pagina 3; aantekeningen, pagina 3):
+
+<Formula label="De kant van de dubbele integraal" tex="-\int\int_R M_y\,dA = -\int_a^b\int_{f_1(x)}^{f_2(x)} M_y\,dy\,dx = -\int_a^b \Big(M\big(x, f_2(x)\big) - M\big(x, f_1(x)\big)\Big)dx" cite="reading2" at="p. 3" />
+
+De twee zijn gelijk. De stukken samenvoegen en het deel met $N$ optellen maakt het bewijs af (pagina 3).
+
+## De planimeter
+
+Neem $\vec F = \langle 0, x\rangle$, zodat $N_x - M_y = 1$ (transcript, pagina 4; aantekeningen, pagina 3):
+
+<Formula label="Oppervlakte als lijnintegraal" tex="\oint_C x\,dy = \int\int_R 1\,dA = \text{oppervlakte}(R)" cite="reading2" at="p. 4" />
+
+Vóór de computer maten experimentele wetenschappers met een **planimeter** oppervlakten onder krommen die op millimeterpapier getekend waren: je beweegt een arm langs de kromme, een mechanisme van wieltjes berekent een lijnintegraal (line integral) zoals $\oint x\,dy$, en als de arm terug is bij zijn begin, toont een wijzerplaat de oppervlakte, hoewel het apparaat nooit binnen de kromme komt (pagina 4; aantekeningen, pagina 3).
+
+<WorkedExample title="Twee keer de stelling van Green">
+<Problem>
+(a) Bereken $\oint_C -y^3\,dx + x^3\,dy$ langs de eenheidscirkel, tegen de klok in, met de stelling van Green, en controleer het rechtstreeks. (b) Gebruik $\oint x\,dy$ om de oppervlakte van de ellips (ellipse) $x = 3\cos t$, $y = 2\sin t$ te vinden.
+</Problem>
+<Step title="(a) De stelling van Green">
+$N_x - M_y = 3x^2 + 3y^2 = 3r^2$. In poolcoördinaten (polar coordinates) is $\int_0^{2\pi}\int_0^1 3r^2\,r\,dr\,d\theta = 3 \cdot \frac14 \cdot 2\pi = \frac{3\pi}{2} \approx 4.71$.
+</Step>
+<Step title="(a) Rechtstreeks">
+Met $x = \cos\theta$, $y = \sin\theta$ is $-y^3\,dx + x^3\,dy = (\sin^4\theta + \cos^4\theta)\,d\theta$, en $\int_0^{2\pi} (\sin^4\theta + \cos^4\theta)\,d\theta = 2\pi \cdot \frac34 = \frac{3\pi}{2}$. Hetzelfde.
+</Step>
+<Step title="(b) Een oppervlakte met een lijnintegraal">
+$\oint x\,dy = \int_0^{2\pi} 3\cos t \cdot 2\cos t\,dt = 6\pi \approx 18.85$: de oppervlakte $\pi ab$ met $a = 3$, $b = 2$.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Een familie van stellingen">
+De stelling van Green is het tweedimensionale lid van een familie van stellingen die wat er op een rand gebeurt verbindt met wat er binnenin gebeurt. Haar driedimensionale verwant voor flux, de stelling van Gauss (Gauss's theorem), ook de divergentiestelling (divergence theorem) genoemd, ligt ten grondslag aan de wet van Gauss (Gauss's law) voor de zwaartekracht: de flux van het gravitatieveld (gravitational field) uit een willekeurig gesloten oppervlak meet de massa erbinnen. Guth past die wet toe op gesloten oppervlakken in een homogeen heelal om te laten zien dat het niet statisch kan zijn; zie [waarom een statisch heelal niet kan werken](/courses/8-286/newtons-static-universe).
+</Callout>
+
+## Samenvatting
+
+- De stelling van Green: $\oint_C M\,dx + N\,dy = \int\int_R (N_x - M_y)\,dA$ voor $C$ tegen de klok in rond $R$, met $\vec F$ gedefinieerd en differentieerbaar op heel $R$; alleen voor gesloten krommen.
+- Ze kan een moeilijke lijnintegraal veranderen in een eenvoudige dubbele integraal (voorbeeld: $\int\int_R x\,dA = 2\pi$ voor de eenheidsschijf bij $(2, 0)$).
+- Ze bewijst dat rotatie nul overal in het vlak betekent dat het veld conservatief is; een punt waar $\vec F$ niet gedefinieerd is, maakt dit ongeldig.
+- Bewijs: $\oint M\,dx = -\int\int M_y\,dA$ op verticaal eenvoudige gebieden, gebieden samenvoegen, en hetzelfde voor $N$.
+- $\oint_C x\,dy$ is de oppervlakte binnen $C$: het principe van de planimeter.

@@ -1,0 +1,102 @@
+---
+translatedFrom: "e76a5b5115cc"
+status: reviewed
+title: "Staande golven en de golfvergelijking voor licht"
+summary: "Twee gelijke golven die in tegengestelde richtingen lopen, tellen op tot een staande golf, 2E₀ sin kx cos ωt (met de tekenkeuze van de dia's): een vast patroon waarvan de punten ter plaatse trillen, met knopen op een halve golflengte van elkaar waar het veld altijd nul is. Staande golven komen voor in muziekinstrumenten, magnetrons en trillende bruggen. In een staande elektromagnetische golf zijn de knopen van E de buiken van B en omgekeerd. De inductiewet van Faraday en de wet van Ampère-Maxwell, toegepast op smalle rechthoeken, geven ∂E_y/∂x = −∂B_z/∂t en ∂B_z/∂x = −μ₀ε₀ ∂E_y/∂t, die samen de golfvergelijking ∂²E/∂x² = μ₀ε₀ ∂²E/∂t² opleveren. Elke vorm f(x − vt) is een oplossing als v² = 1/μ₀ε₀, en de amplitudes van de twee velden moeten voldoen aan E₀ = cB₀."
+quiz:
+  - question: "Hoe ver liggen naburige knopen van een staande golf uit elkaar?"
+    choices: ["een kwart golflengte", "een halve golflengte", "één golflengte", "twee golflengten"]
+    explanation: "Knopen liggen waar $\\sin kx = 0$, bij $x = n\\pi/k = n\\lambda/2$."
+  - question: "Waar het elektrisch veld in een staande elektromagnetische golf een knoop heeft, heeft het magnetisch veld…"
+    choices: ["ook een knoop", "een buik", "overal amplitude nul", "een fase van nul"]
+    explanation: "$E_y \\propto \\sin kx$ en $B_z \\propto \\cos kx$: de knopen van het ene veld zijn de buiken van het andere, een kwart golflengte verderop."
+  - question: "Welke snelheid geeft de golfvergelijking $\\partial^2E/\\partial x^2 = \\mu_0\\varepsilon_0\\,\\partial^2E/\\partial t^2$?"
+    choices: ["$\\mu_0\\varepsilon_0$", "$1/\\sqrt{\\mu_0\\varepsilon_0}$", "$\\sqrt{\\mu_0\\varepsilon_0}$", "elke snelheid"]
+    explanation: "Invullen van $f(x - vt)$ geeft $f'' = \\mu_0\\varepsilon_0 v^2 f''$, dus $v^2 = 1/\\mu_0\\varepsilon_0$."
+flashcards:
+  - front: "Staande golf"
+    back: "$E_0\\sin(kx - \\omega t) + E_0\\sin(kx + \\omega t) = 2E_0\\sin kx\\cos\\omega t$: knopen bij $x = n\\lambda/2$, een patroon dat trilt zonder zich voort te planten."
+  - front: "Golfvergelijking uit de vergelijkingen van Maxwell"
+    back: "$\\partial^2 E_y/\\partial x^2 = \\mu_0\\varepsilon_0\\,\\partial^2 E_y/\\partial t^2$ (en hetzelfde voor $B_z$), met als oplossing elke $f(x \\pm vt)$ met $v = 1/\\sqrt{\\mu_0\\varepsilon_0}$."
+  - front: "Amplitudes in een lichtgolf"
+    back: "$E_0 = cB_0$, velden in fase, uit $\\partial E_y/\\partial x = -\\partial B_z/\\partial t$."
+leadsTo:
+  - "Zwartelichaamsstraling: als je met quantummechanica de staande elektromagnetische golven telt die in een doos passen, vind je de energiedichtheid van thermische straling."
+---
+
+Sessie 30 heeft twee helften: golven die stilstaan, en een zorgvuldige afleiding van hoe de vergelijkingen van Maxwell (Maxwell's equations) [licht](/courses/8-02/maxwell-equations-and-em-waves) maken (dia's 1, 6, 13).
+
+## Lopende golven, opnieuw
+
+Een sinusgolf (sine wave) $y = y_0\sin(kx - \omega t)$ is een lopende golf (travelling wave) in de $+x$-richting, met golflengte (wavelength) $\lambda = 2\pi/k$, trillingstijd (period) $T = 1/f$, hoekfrequentie (angular frequency) $\omega = 2\pi f$ en snelheid (speed) $v = \omega/k = \lambda f$; met $kx + \omega t$ loopt ze juist naar $-x$ (dia's 2–5).
+
+## Staande golven
+
+Tel twee gelijke golven op die in tegengestelde richtingen lopen (dia 7):
+
+<Formula label="Staande golf" tex="E_0\sin(kx - \omega t) + E_0\sin(kx + \omega t) = 2E_0\sin kx\cos\omega t" cite="reading2" at="slide 7" />
+
+Het resultaat loopt niet meer. Elk punt trilt in de tijd als $\cos\omega t$, met een amplitude $2E_0\sin kx$ die afhangt van waar het zich bevindt. In de **knopen** (nodes), waar $\sin kx = 0$, dat wil zeggen $x = n\lambda/2$, is het veld (field) altijd nul; halverwege daartussen, in de **buiken** (antinodes), trilt het met de volle amplitude $2E_0$ (collegeaantekeningen, paragraaf 13.5, pagina 13).
+
+Staande golven (standing waves) ontstaan overal waar golven heen en weer kaatsen in een resonerend systeem (resonating system): muziekinstrumenten, magnetrons (microwave ovens) en de door de wind aangedreven trillingen van de Tacoma Narrows Bridge (dia's 8–9).
+
+<Plot variable="u" domain={[0, 12.566]} range={[-2.2, 2.2]} xLabel="kx" yLabel="E / E₀"
+  curves={[
+    { expr: "2*sin(u)", label: "ωt = 0" },
+    { expr: "2*sin(u)*cos(pi/3)", label: "ωt = π/3", dash: true },
+    { expr: "2*sin(u)*cos(2*pi/3)", label: "ωt = 2π/3" }
+  ]}
+  caption="Een staande golf $2E_0 \sin kx \cos \omega t$ op drie momenten, berekend uit de formule: het patroon beweegt niet, de knopen bij $kx = 0, \pi, 2\pi, \ldots$ (een halve golflengte uit elkaar) blijven op nul, en de buiken gaan heen en weer tussen $+2E_0$ en $-2E_0$." />
+
+**Staande elektromagnetische golven.** Bij elektromagnetische golven (electromagnetic waves) nemen de aantekeningen $E_y = E_0[\cos(kx - \omega t) - \cos(kx + \omega t)]$ en $B_z = B_0[\cos(kx - \omega t) + \cos(kx + \omega t)]$ (het $\vec E$ van de golf die naar links loopt, is omgekeerd, zodat $\vec E \times \vec B$ langs $-x$ wijst, vergelijking 13.5.2); dat geeft (paragraaf 13.5, pagina's 12–13)
+
+<Formula label="Staande elektromagnetische golf" tex="E_y = 2E_0\sin kx\sin\omega t, \qquad B_z = 2B_0\cos kx\cos\omega t" cite="reading1" at="Eqs. (13.5.6)–(13.5.7), pp. 12–13" />
+
+De knoopvlakken (nodal planes) van $\vec E$, bij $x = n\lambda/2$, zijn de buikvlakken (antinodal planes) van $\vec B$, en omgekeerd: de twee patronen zijn een kwart golflengte verschoven, en in de tijd lopen ze een kwart trillingstijd uit de pas (pagina's 13–14). Dit is hetzelfde soort patroon als de sinusvorm van de dia's, met dezelfde knopen voor $\vec E$; de twee verschillen alleen in de keuze van het nulpunt van de tijd. Een golf die weerkaatst op een ideale geleider (perfect conductor), maakt zo'n patroon, met een knoop van $\vec E$ aan het oppervlak van de geleider, waar het veld nul moet zijn; dat uitwerken, met de oppervlaktestroom (surface current) die ervoor nodig is, is de groepsopgave (group problem) van de sessie (dia 28), en dat blijft over voor de opgavenpagina's.
+
+## Van de vergelijkingen van Maxwell naar de golfvergelijking
+
+Neem een golf die zich langs $x$ voortplant, met $\vec E$ langs $y$ en $\vec B$ langs $z$ (collegeaantekeningen, paragraaf 13.4, pagina 6; dia's 18–22).
+
+**De inductiewet van Faraday** (Faraday's law) rond een smalle rechthoek met hoogte $\ell$ en breedte $dx$ in het $xy$-vlak: de lijnintegraal (line integral) is $[E_y(x + dx) - E_y(x)]\,\ell$ en de flux erdoor verandert per seconde met $\ell\,dx\,\partial B_z/\partial t$, dus (pagina's 6–7; dia 22)
+
+<Formula label="Uit de inductiewet van Faraday" tex="\frac{\partial E_y}{\partial x} = -\frac{\partial B_z}{\partial t}" cite="reading1" at="Eq. (13.4.5), p. 7" />
+
+**De wet van Ampère-Maxwell** (Ampère–Maxwell law) rond een smalle rechthoek in het $xz$-vlak, zonder stroom (current): $[B_z(x) - B_z(x + dx)]\,\ell = \mu_0\varepsilon_0\,\ell\,dx\,\partial E_y/\partial t$, dus (pagina's 7–8; dia 20)
+
+<Formula label="Uit de wet van Ampère-Maxwell" tex="-\frac{\partial B_z}{\partial x} = \mu_0\varepsilon_0\,\frac{\partial E_y}{\partial t}" cite="reading1" at="Eq. (13.4.9), p. 8" />
+
+Differentieer de eerste naar $x$, verwissel de volgorde van de gemengde afgeleiden (mixed derivatives) en gebruik de tweede (pagina 8; dia's 23, 25):
+
+<Formula label="Golfvergelijking" tex="\frac{\partial^2 E_y}{\partial x^2} = \mu_0\varepsilon_0\,\frac{\partial^2 E_y}{\partial t^2}, \qquad \frac{\partial^2 B_z}{\partial x^2} = \mu_0\varepsilon_0\,\frac{\partial^2 B_z}{\partial t^2}" cite="reading2" at="slides 23 and 25" />
+
+**Elke vorm plant zich voort.** Vul $E_y = f(x - vt)$ in: het linkerlid is $f''$ en het rechterlid $\mu_0\varepsilon_0 v^2 f''$, dus dit werkt voor elke functie $f$, mits $v^2 = 1/\mu_0\varepsilon_0$ (dia 24; paragraaf 13.4.1, pagina's 9–10). De golfvergelijking (wave equation) is lineair (linear), dus oplossingen tellen op: elektromagnetische golven gehoorzamen aan superpositie (superposition), en precies dat maakte de staande golf (pagina 10).
+
+**Amplitudes.** Met $E_y = E_0 f(x - vt)$ en $B_z = B_0 f(x - vt)$ geeft de relatie van Faraday $E_0 f' = vB_0 f'$ (dia 27; vergelijking 13.4.26, pagina 11):
+
+<Formula label="Verhouding van de amplitudes" tex="E_0 = vB_0 = cB_0" cite="reading1" at="Eq. (13.4.26), p. 11" />
+
+$E_y$ en $B_z$ zijn "dezelfde" golf met verschillende amplitudes (dia 27), in fase (in phase) (dia 16; pagina 11).
+
+<WorkedExample title="Staande golven in een magnetron">
+<Problem>
+Een magnetron werkt op 2,45 GHz. (a) Bepaal de golflengte en de afstand tussen de knopen van een staande golf binnenin. (b) Als het veld van de magnetron $E_0 = 1000$ V/m heeft in elke lopende golf, wat is dan het grootste veld in een buik, en wat is de amplitude $B_0$ van elke golf?
+</Problem>
+<Step title="(a) Golflengte en knopen">
+$\lambda = c/f = (2.998 \times 10^8)/(2.45 \times 10^9) \approx 0.122$ m, dus de knopen liggen $\lambda/2 \approx 6.1$ cm uit elkaar: koude plekken, en daarom hebben magnetrons een draaiplateau.
+</Step>
+<Step title="(b) Velden">
+In een buik tellen de twee golven op tot $2E_0 = 2000$ V/m. Elke golf heeft $B_0 = E_0/c = 1000/(2.998 \times 10^8) \approx 3.3 \times 10^{-6}$ T.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Staande golven en het vroege heelal">
+Een doos met straling (radiation) zit vol staande elektromagnetische golven, één voor elke manier waarop een geheel aantal halve golflengten erin past. In 8.286 leidt het tellen van deze staande golven, waarbij elke golf het aandeel van de thermische energie krijgt dat de quantummechanica (quantum mechanics) toestaat, tot de wet van de zwartelichaamsstraling (black-body law) (het klassieke aandeel zou de onzin van een oneindige energie geven). Die wet beschrijft de straling die het vroege heelal vulde en die vandaag over is als de kosmische achtergrondstraling (cosmic microwave background).
+</Callout>
+
+## Samenvatting
+
+- Twee tegengesteld lopende golven maken een staande golf $2E_0\sin kx\cos\omega t$, met knopen op $\lambda/2$ van elkaar.
+- In een staande elektromagnetische golf liggen de knopen van $\vec E$ en $\vec B$ een kwart golflengte uit elkaar.
+- Faraday en Ampère-Maxwell op smalle rechthoeken geven $\partial E_y/\partial x = -\partial B_z/\partial t$ en $-\partial B_z/\partial x = \mu_0\varepsilon_0\,\partial E_y/\partial t$, en daarmee de golfvergelijking met $v = 1/\sqrt{\mu_0\varepsilon_0} = c$.
+- Elke $f(x - vt)$ is een oplossing; de amplitudes voldoen aan $E_0 = cB_0$.

@@ -2834,6 +2834,53 @@ Terms settled in the 2026-12-02 run (review files in `reviews-nl/18.01/18-01-pro
 | parametrisation | de parametrisering | | vector-fields-and-line-integrals |
 | uniform rotation / test particle | de eenparige rotatie / het testdeeltje | | vector-fields-and-line-integrals |
 
+
+## Additions of 2026-12-03
+
+Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `reviews-nl/18.02/` of that date). For the owner to look over.
+
+| English | Nederlands | Note | Page |
+|---|---|---|---|
+| curl / rotation (the motion) | de rotatie (curl) / de draaiing | on pages where curl occurs, the motion is "de draaiing" and the field ⟨−y, x⟩ "het draaiende veld" (never "rotatieveld"); earlier pages say "eenparige rotatie" for the motion | gradient-fields-and-curl, path-independence |
+| test for gradient fields | de test | never "de toets" | greens-theorem, gradient-fields-and-curl |
+| path independent / path independence | padonafhankelijk / de padonafhankelijkheid | as 8.01 | path-independence |
+| fundamental theorem (for line integrals) | de hoofdstelling van de integraalrekening (voor lijnintegralen) | as 18.01 | path-independence |
+| level (of a function) | het niveau | | path-independence |
+| integration constant / variables of integration | de integratieconstante / de integratievariabelen | | gradient-fields-and-curl |
+| test object | het testvoorwerp | next to "het testdeeltje" | gradient-fields-and-curl |
+| uniform translation | de eenparige translatie | | gradient-fields-and-curl, flux |
+| horizontally simple | horizontaal eenvoudig | next to "verticaal eenvoudig" (no longer in doubt) | greens-theorem |
+| boundary (of a region) / orientation | de rand / de oriëntatie | | greens-theorem |
+| graph paper / dial | het millimeterpapier / de wijzerplaat | | greens-theorem |
+| normal component / normal and tangential form | de normaalcomponent / de normaalvorm en de tangentiële vorm | | flux |
+| source rate | de bronsterkte | | flux |
+| inflow / outflow | de instroom / de uitstroom | never "instroming/uitstroming" | flux |
+| at the rate X | "verandert per seconde met X", "de veranderingssnelheid" | never "in het tempo"; avoid a bare "snelheid" that reads as speed | standing-waves, generating-em-waves |
+| microwave oven / turntable | de magnetron / het draaiplateau | | standing-waves |
+| nodal / antinodal planes | de knoopvlakken / de buikvlakken | | standing-waves |
+| spark gap / spark-gap transmitter | de vonkenbrug / de vonkzender | | generating-em-waves |
+| lumped (oscillator) | geconcentreerd | | generating-em-waves |
+| break down (a gap) | doorslaan | | generating-em-waves |
+| broadside | loodrecht op de antenne | | generating-em-waves |
+| kink / feet of field lines | de knik / de voetpunten | | generating-em-waves |
+| sheet (of charge) | de laag (hij) | | generating-em-waves |
+| half-wavelength antenna / receiving antenna | de halvegolfantenne / de ontvangstantenne | | generating-em-waves |
+| black-body law / thermal radiation | de wet van de zwartelichaamsstraling / de thermische straling | | generating-em-waves |
+| the agent pulling it | wie of wat (de laag) trekt | | generating-em-waves |
+| slit / single and double slits | de spleet / enkelspleten en dubbelspleten | | interference-and-diffraction |
+| fringes / interference fringes | de strepen (lichte/donkere strepen) / de interferentiestrepen | | interference-and-diffraction |
+| path difference / phase shift | het weglengteverschil / de faseverschuiving | as hs-5 | interference-and-diffraction |
+| optically denser medium | het optisch dichtere medium | as hs-5; never a bare "dichter" | interference-and-diffraction |
+| non-reflective coating / near-normal incidence | de antireflectielaag / bij bijna loodrechte inval | | interference-and-diffraction |
+| central bright band / straight-through beam | de centrale lichte band / de rechtdoorgaande bundel | | interference-and-diffraction |
+| bend round obstacles | buigen af | "diffractie" stays the noun | interference-and-diffraction |
+| connected / simply connected | samenhangend / enkelvoudig samenhangend | | simply-connected-regions |
+| annulus / domain / polar angle | de ring / het domein / de poolhoek (hij) | | simply-connected-regions |
+| multi-valued potential | de meerwaardige potentiaal | | simply-connected-regions |
+| boundary curves / outer and inner boundary | de randkrommen / de buitenrand en de binnenrand | | simply-connected-regions |
+| mismatch | de tegenstrijdigheid | "contradiction" stays "de tegenspraak" | simply-connected-regions |
+| exam review (a lecture) | de herhaling van de stof voor het tentamen | | simply-connected-regions |
+
 ## Account B additions
 
 | English | Nederlands | Note | Page |
