@@ -3094,3 +3094,7 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | skin depth / decay length | de indringdiepte / de vervallengte | | 8-044-problem-set-1 |
 | wings (of a density) | de uitlopers | | 8-044-problem-set-1 |
 | English brackets in problem sets | never in a quiz/answer choice or a mistake note (a clue); put it at the next use in a hint, solution or prose | orchestrator rule | 8-044-problem-set-1 |
+| target (ion beam) / nearest neighbour | de trefplaat / de naaste buur | | 8-044-problem-set-2 |
+| Holtsmark distribution | de Holtsmarkverdeling | | 8-044-problem-set-2 |
+| cap (of a sphere) | de bolkap | | 8-044-problem-set-2 |
+| exponential density | de exponentiële kansdichtheid | not "exponentiële verdeling" | 8-044-problem-set-2 |
