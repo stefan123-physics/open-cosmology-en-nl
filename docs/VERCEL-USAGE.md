@@ -5,7 +5,15 @@ Written 2026-12-03, after the Hobby plan's 10 GB of Fast Origin Transfer ran out
 ## 1. Short answer
 
 - **Pro does not include 100 GB of FOT.** The pricing page lists Pro FOT as "Starting at $0.06 per GB" with no included amount. Pro is $20 a month with **$20 of usage credit** for all metered resources, and is pay-as-you-go beyond that. Frankfurt (fra1) is $0.06/GB, the cheapest region; others go up to $0.43/GB. Fast Data Transfer (CDN to readers) includes 1 TB a month on Pro, then $0.15/GB.
-- At this month's rate (about 15 GB of FOT in three days), FOT on Pro would cost about **$9 a month at $0.06/GB**, inside the $20 credit. **With 10 deployments a day and no changes, it could be several times that** (section 4). With the changes below and the settings in section 5, Pro should stay close to $20 a month.
+- **Baseline from the Usage tab (screenshot, 2026-12-03):** 2.34 GB of FOT in the current period, all outgoing. About 0.1 GB a day on 30 November, 1 and 2 December; **2.1 GB on 3 December**, the day of the production deployments. So **a day with a production deployment costs about 2 GB, a quiet day about 0.1 GB**: almost all FOT comes from refilling the cache after a deployment.
+- Estimate at $0.06/GB (Frankfurt), before this branch's changes:
+
+  | Production deployments | FOT a month | FOT cost a month |
+  |---|---:|---:|
+  | One a day (merge once per run) | about 60 GB | about $3.60 |
+  | Ten a day, if each costs as much as one | up to about 600 GB | up to about $36 |
+
+  Ten deployments a day probably cost less than ten times one, because a page refetched within hours is the same few crawler and reader visits spread thinner. But each deployment does empty the cache, so the cost grows with the number of deployments. **One deployment a day keeps Pro at about $20 a month; ten a day could add $15 to $35.** This branch's changes make each refill 17 to 19 % smaller and remove most prefetch requests, which lowers both rows.
 - New Pro teams get a default **spend amount of $200** that only sends notifications. Set it lower and turn on **"pause projects" at 100 %** if a hard cap is wanted (Settings → Billing → Spend Management).
 
 Sources (read 2026-12-03): vercel.com/pricing, vercel.com/docs/manage-cdn-usage, vercel.com/docs/pricing/regional-pricing/fra1, vercel.com/docs/pricing/manage-and-optimize-usage, vercel.com/docs/vercel-firewall/vercel-waf/usage-and-pricing. Prices change: check them again before deciding.
@@ -32,7 +40,7 @@ Largest single files (raw): `/symbols/year-4.html` 12.6 MB, `/symbols/year-2.htm
 
 Data files fetched by the pages (raw / gzip): `/flashcards.json` 16.5 MB / 915 kB, `/search-index.json` 3.4 MB / 884 kB, `/glossary-usage.json` 811 kB / 230 kB, `/symbols-usage.json` 316 kB / 81 kB, `/offline-manifest.json` 82 kB / 14 kB.
 
-**One full fetch of every prerendered page and payload costs about 180 MB gzip (115 MB brotli), or 310 MB including the prefetch segments, in one region.** 14.6 GB is about 50 to 80 such fetches. A crawler walking the site in a few regions after each of six deployments a day is enough to explain it.
+**One full fetch of every prerendered page and payload costs about 180 MB gzip (115 MB brotli), or 310 MB including the prefetch segments, in one region.** The 2.1 GB of 3 December is about 12 to 18 such fetches: crawlers and prefetching walking much of the site in a few CDN regions after that day's deployments is enough to explain it.
 
 ### 3.2 What makes the pages large
 
