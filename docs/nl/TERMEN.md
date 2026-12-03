@@ -2931,6 +2931,10 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | (Mark yourself.) | (Kijk dit zelf na.) | | 8-02-problem-set-8 |
 | ignition coil / circuit element / black box (ze) / free oscillations | de bobine / het schakelelement / de zwarte doos / de vrije trillingen | | 8-02-problem-set-9 |
 | in tune / in-tune frequency / ground | afgestemd / de afstemfrequentie / naar aarde | | 8-02-problem-set-9 |
+| conduction current / edge effects / line element / source term | de geleidingsstroom / de randeffecten / het lijnelement / de bronterm | | 8-02-problem-set-10 |
+| leaky capacitor / tear-sheet / perfect mirror / incident, reflected | de lekkende condensator / het inleverblad / de ideale spiegel / invallend, weerkaatst | | 8-02-problem-set-10 |
+| circuit element | het schakelelement | on every 8.02 page | 8-02-problem-set-9, 10 |
+| in front of (the face) | vóór (het gezicht) | the accent avoids "for" | 8-02-problem-set-10 |
 | Answer `unit` words | translated (graden, windingen, H of F); unit symbols stay | display only | 8.02 problem sets |
 
 ## Account B additions
