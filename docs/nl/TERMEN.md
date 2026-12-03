@@ -3104,3 +3104,6 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | partition (movable wall) | de scheidingswand | kept apart from "de toestandssom" (partition function) | 8-044-problem-set-5 |
 | entropy of mixing / Gibbs paradox | de mengentropie / de paradox van Gibbs | | 8-044-problem-set-5 |
 | relabelling | de hernummering | | 8-044-problem-set-5 |
+| Curie law paramagnet (the model) | de Curieparamagneet | bare "paramagnet" stays "de paramagnetische stof" | 8-044-problem-set-4 |
+| hold (a variable) fixed | constant houden | not "vasthouden" | 8-044-problem-set-4 |
+| contours (of a density) / tilt | de niveaulijnen / de scheefstand | | 8-044-problem-set-4 |
