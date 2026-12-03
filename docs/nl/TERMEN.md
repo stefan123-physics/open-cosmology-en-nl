@@ -3066,3 +3066,6 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | rubber band | het elastiekje | | heat-engines-carnot |
 | subsystem / remainder | het deelsysteem / de rest | | canonical-ensemble |
 | normalizing constant / prefactor | de normeringsconstante / de voorfactor | | canonical-ensemble |
+| impurity / correct Boltzmann counting | de onzuiverheid / de correcte Boltzmanntelling | | canonical-examples |
+| linear rotor / vibrational mode / rotational temperature | de lineaire rotator / de trillingsmode / de rotatietemperatuur | | polyatomic-gases |
+| energy gap / frozen out | de energiekloof / uitgevroren | "het gedrag bij een energiekloof" | polyatomic-gases |

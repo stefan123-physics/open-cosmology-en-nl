@@ -1,0 +1,129 @@
+---
+translatedFrom: "12c557764caf"
+status: reviewed
+title: Meeratomige gassen
+summary: "De hamiltoniaan (Hamiltonian) van een molecuul valt uiteen in de beweging van het massamiddelpunt (centre-of-mass motion), de rotatie (rotation) en de trilling (vibration), zodat zijn toestandssom (partition function) uiteenvalt in factoren. De translatie (translation) is klassiek; rotatie en trilling zijn gequantiseerd (quantized), met karakteristieke temperaturen van de orde van 100 K en van enkele duizenden kelvin. Een quantumoscillator heeft een geometrische verdeling (geometric distribution) van quanta, oftewel de verdeling van Bose en Einstein (Bose–Einstein distribution), en zijn warmtecapaciteit (heat capacity) stijgt van de vorm van een energiekloof (energy gap) bij lage temperatuur naar de klassieke k bij hoge. Een lineaire rotator (linear rotor) heeft niveaus kΘ_R l(l + 1), (2l + 1)-voudig ontaard (degenerate), en hetzelfde patroon. Ramanspectra van de rotatie (rotational Raman spectra) laten die niveaus en hun bezettingen volgens Boltzmann (Boltzmann populations) zien."
+quiz:
+  - question: "Hoeveel trillingsmodes heeft een niet-lineair drieatomig molecuul zoals H₂O?"
+    choices: ["3", "4", "2", "6"]
+    explanation: "In totaal negen coördinaten: 3 voor het massamiddelpunt, 3 voor de rotatie, zodat er 3 voor de trilling overblijven. Een lineair drieatomig molecuul (CO₂) heeft maar 2 rotaties en dus 4 trillingen."
+  - question: "Wat is het gemiddelde aantal trillingsquanta in een oscillator met frequentie ω bij temperatuur T?"
+    choices: ["$1/(e^{\\hbar\\omega/kT} - 1)$", "$1/(e^{\\hbar\\omega/kT} + 1)$", "Precies $kT/\\hbar\\omega$", "$e^{\\hbar\\omega/kT}$"]
+    explanation: "$p(n) = (1 - b)b^n$ met $b = e^{-\\hbar\\omega/kT}$ is een geometrische verdeling, met gemiddelde $b/(1 - b) = 1/(e^{\\hbar\\omega/kT} - 1)$."
+  - question: "Hoe gedraagt de warmtecapaciteit van de rotatie van een lineair molecuul zich bij lage temperatuur?"
+    choices: ["$3Nk(2\\Theta_R/T)^2e^{-2\\Theta_R/T}$: exponentieel klein, de vorm van een energiekloof", "Ze is gelijk aan $Nk$", "Ze divergeert", "Ze is lineair in $T$"]
+    explanation: "Alleen $l = 0$ en de drie toestanden van $l = 1$ (energie $2k\\Theta_R$) tellen mee, dus $C$ bevat de factor $e^{-2\\Theta_R/T}$."
+  - question: "Wat is in een Ramanspectrum van de rotatie (Δl = ±2) de afstand tussen de lijnen?"
+    choices: ["$4k\\Theta_R/h$", "$2k\\Theta_R/h$", "$6k\\Theta_R/h$", "$k\\Theta_R/h$"]
+    explanation: "De verschuiving voor $l \\to l + 2$ is $(4l + 6)k\\Theta_R/h$, dus opeenvolgende lijnen liggen $4k\\Theta_R/h$ uit elkaar."
+flashcards:
+  - front: "Vrijheidsgraden van een molecuul met n_a atomen"
+    back: "$3n_a = 3 + n_r + n_v$: 3 voor het massamiddelpunt, $n_r$ rotaties (0 voor een atoom, 2 als het molecuul lineair is, anders 3), $n_v = 3n_a - 3 - n_r$ trillingen."
+  - front: "Quantumoscillator in het kanonieke ensemble"
+    back: "$p(n) = (1 - b)b^n$, $b = e^{-\\hbar\\omega/kT}$; $\\langle n\\rangle = 1/(e^{\\hbar\\omega/kT} - 1)$; $C = Nk(\\hbar\\omega/kT)^2e^{\\hbar\\omega/kT}/(e^{\\hbar\\omega/kT} - 1)^2$, dat bij hoge $T$ naar $Nk$ gaat."
+  - front: "Rotatieniveaus van een lineair molecuul"
+    back: "$\\epsilon_l = k\\Theta_Rl(l + 1)$, $(2l + 1)$-voudig ontaard, $\\Theta_R = \\hbar^2/2I_\\perp k$; $C_{\\text{rot}} \\to Nk$ voor $T \\gg \\Theta_R$."
+leadsTo:
+  - "Zwartelichaamsstraling: elke mode van de holte is een quantumoscillator met precies deze bezetting van Bose en Einstein."
+---
+
+Een gas van moleculen is nog steeds een verzameling identieke deeltjes (identical particles) zonder wisselwerking, dus $Z = Z_1^N/N!$ en de enige opgave is $Z_1$ voor één molecuul (dia 1). Die opgave wordt eenvoudig als je de beweging van het molecuul opsplitst in onafhankelijke delen; nieuw is dat sommige van die delen quantummechanisch moeten worden behandeld (dia's 1–22, genummerd zoals afgedrukt, met 9a, 9b, 18a en 19a). (Het materiaal van MIT voor dit college bestaat uit de dia's van Greytak; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## De bewegingen tellen
+
+Volgens dia 1 heeft een molecuul van $n_a$ atomen $3n_a$ plaatscoördinaten (de dia's schrijven # voor het aantal atomen), verdeeld over de beweging van het massamiddelpunt, de rotatie ($n_r$) en de trilling ($n_v$):
+
+<Formula label="Vrijheidsgraden" tex="3n_a = 3 + n_r + n_v" cite="mit" at="slide 1" />
+
+Een enkel atoom kan niet roteren; een lineair molecuul heeft twee rotaties (geen om zijn eigen as); elk ander molecuul heeft er drie (dia 2):
+
+| | Eenatomig (Xe) | Tweeatomig (HS) | Lineair drieatomig (CO₂) | Niet-lineair drieatomig (H₂O) |
+|:-|:-:|:-:|:-:|:-:|
+| Massamiddelpunt | 3 | 3 | 3 | 3 |
+| Rotatie $n_r$ | 0 | 2 | 2 | 3 |
+| Trilling $n_v$ | 0 | 1 | 4 | 3 |
+| Totaal $3n_a$ | 3 | 6 | 9 | 9 |
+
+**Klassiek of quantum?** (dia 3). De beweging van het massamiddelpunt is die van een deeltje in een doos (particle in a box), waarvan de afstanden tussen de niveaus ver onder $kT$ liggen: klassiek. Maar voor waterstof komt de rotatiefrequentie $3.65 \times 10^{12}$ Hz overeen met $h\nu/k \approx 175$ K (de stap van $l = 0$ naar $l = 1$, die in de notatie hieronder $2\Theta_R$ is), en de trillingsfrequentie $1.32 \times 10^{14}$ Hz met ongeveer 6320 K (6335 K bij rechtstreekse berekening), dus voor rotatie en trilling is quantummechanica (quantum mechanics) nodig. Omdat $H = H_{\text{CM}} + H_{\text{vib}} + H_{\text{rot}}$, valt het probleem uiteen: $Z_1$ is een product, en de warmtecapaciteiten tellen op.
+
+## Trilling
+
+Elke trillingsmode (vibrational mode) is een eendimensionale harmonische oscillator (harmonic oscillator), dus behandel je hem quantummechanisch (dia 4): niet-ontaarde niveaus
+
+<Formula label="Niveaus van de oscillator" tex="\epsilon_n = \left(n + \tfrac12\right)\hbar\omega, \qquad n = 0, 1, 2, \dots" cite="mit" at="slide 4" />
+
+De kanonieke kansen vormen een meetkundige reeks (geometric series). Met $b = e^{-\hbar\omega/kT}$ (dia's 5–6) geldt
+
+<Formula label="Verdeling van de quanta" tex="p(n) = (1 - b)\,b^n, \qquad \langle n\rangle = \frac{b}{1 - b} = \frac{1}{e^{\hbar\omega/kT} - 1}" cite="mit" at="slides 5–6" />
+
+een **geometrische** verdeling, oftewel een verdeling van **Bose en Einstein**. Dia's 7–8 laten zien: als $kT \ll \hbar\omega$, is $\langle n\rangle \approx e^{-\hbar\omega/kT}$; als $kT \gg \hbar\omega$, geeft het ontwikkelen van de exponentiële functie $\langle n\rangle \approx kT/\hbar\omega - \frac12$, dus $\langle\epsilon\rangle = (\langle n\rangle + \frac12)\hbar\omega \approx kT$, het klassieke resultaat, terwijl de energie bij lage $T$ uitkomt op de $\frac12\hbar\omega$ van de grondtoestand (ground state).
+
+De warmtecapaciteit van $N$ oscillatoren (dia 9a):
+
+<Formula label="Warmtecapaciteit van de trilling" tex="C_V = N\frac{\partial\langle\epsilon\rangle}{\partial T} = Nk\left(\frac{\hbar\omega}{kT}\right)^2\frac{e^{\hbar\omega/kT}}{\left(e^{\hbar\omega/kT} - 1\right)^2}" cite="mit" at="slide 9a" />
+
+Bij lage $T$ is ze $Nk(\hbar\omega/kT)^2e^{-\hbar\omega/kT}$, het typische gedrag bij een **energiekloof**, zoals bij elk systeem met een kloof boven zijn grondtoestand; bij hoge $T$ gaat ze naar $Nk$. Anders dan bij een tweeniveausysteem (two-level system), waarvan de warmtecapaciteit een piek heeft en weer daalt omdat de niveaus verzadigd raken, houdt de ladder van de oscillator nooit op (dia 9b).
+
+<Plot variable="t" domain={[0.05, 3]} range={[0, 1.15]} xLabel="kT/ħω" yLabel="C/Nk"
+  samples={300}
+  curves={[
+    { expr: "(1/t)^2 * exp(1/t) / (exp(1/t) - 1)^2", label: "oscillator" },
+    { expr: "(1/t)^2 * exp(1/t) / (exp(1/t) + 1)^2", label: "twee niveaus", dash: true }
+  ]}
+  caption="Berekend uit de formules: de warmtecapaciteit van de oscillator stijgt vanaf een begin in de vorm van een energiekloof naar de klassieke waarde 1 (in eenheden van Nk); een tweeniveausysteem met dezelfde kloof ħω stijgt eerst op dezelfde manier en daalt dan, omdat het verzadigt." />
+
+**Limieten zonder de volledige oplossing** (dia's 10–12). Bij hoge temperatuur liggen veel niveaus binnen $kT$, dus de som voor $Z_1$ wordt een integraal: $Z_1 \approx kT/\hbar\omega = (\beta\hbar\omega)^{-1}$ met $\beta = 1/kT$, wat $Z_{\text{vib}} \propto \beta^{-N}$, $U_{\text{vib}} = NkT$ en $C_{\text{vib}} = Nk$ geeft. Bij lage temperatuur tellen alleen $n = 0$ en $n = 1$ mee: $p(1) \approx e^{-\hbar\omega/kT}$, $\langle E\rangle \approx \frac12N\hbar\omega + N\hbar\omega e^{-\hbar\omega/kT}$, en $C_V \approx Nk(\hbar\omega/kT)^2e^{-\hbar\omega/kT}$.
+
+## Rotatie
+
+**Impulsmoment** (angular momentum). Klassiek zijn er drie getallen voor nodig; quantummechanisch kunnen alleen de grootte en één component tegelijk worden vastgelegd (dia's 13–14): $L^2$ heeft de waarden $l(l + 1)\hbar^2$ met $l = 0, 1, 2, \dots$, en $L_z$ heeft de waarden $m\hbar$ met $m = l, l - 1, \dots, -l$, dat zijn $2l + 1$ waarden.
+
+Een **lineair** molecuul draait niet om zijn eigen as, en de twee loodrechte traagheidsmomenten (moments of inertia) zijn gelijk, $I_\perp$, dus $H_{\text{rot}} = L^2/2I_\perp$ (dia's 14–15):
+
+<Formula label="Rotatieniveaus" tex="\epsilon_l = \frac{\hbar^2}{2I_\perp}l(l + 1) = k\Theta_R\,l(l + 1), \qquad \Theta_R \equiv \frac{\hbar^2}{2I_\perp k}" cite="mit" at="slide 15" />
+
+elk $(2l + 1)$-voudig ontaard; $\Theta_R$ is de **rotatietemperatuur** (rotational temperature). Dan geldt (dia 16)
+
+<Formula label="Toestandssom van de rotatie" tex="Z_R = \sum_l(2l + 1)\,e^{-l(l + 1)\Theta_R/T}" cite="mit" at="slide 16" />
+
+**Lage temperatuur**, $T \ll \Theta_R$ (dia's 16–17): neem alleen $l = 0$ en $l = 1$ mee, $Z_R \approx 1 + 3e^{-2\Theta_R/T}$, $\langle\epsilon\rangle \approx 6k\Theta_Re^{-2\Theta_R/T}$, en
+
+<Formula label="Warmtecapaciteit van de rotatie bij lage temperatuur" tex="C_{\text{rot}} \approx 3Nk\left(\frac{2\Theta_R}{T}\right)^2e^{-2\Theta_R/T}" cite="mit" at="slide 17" />
+
+opnieuw het gedrag bij een energiekloof. **Hoge temperatuur**, $T \gg \Theta_R$ (dia's 17–18a): de som wordt een integraal; met $x = l(l + 1)\Theta_R/T$ is $dx = (2l + 1)(\Theta_R/T)\,dl$, dus $Z_R \approx T/\Theta_R$, $\langle\epsilon\rangle = kT$ en $C_{\text{rot}} = Nk$, het klassieke resultaat.
+
+**Alles samen** (dia 19a; de dia's schrijven ze als $C_V$ gevolgd door een verticale evaluatiestreep met de index): $C_V = C_{\text{CM}} + C_{\text{rot}} + C_{\text{vib}}$. Het deel van het massamiddelpunt ($\frac32Nk$) is er bij alle temperaturen, de rotatie doet al mee bij gematigde temperaturen, en de trilling pas bij de hoogste.
+
+## Ramanverstrooiing
+
+Bij Ramanverstrooiing (Raman scattering) kan licht dat door een molecuul wordt verstrooid, het molecuul in een ander niveau achterlaten, en de frequentie van het verstrooide licht verschuift dan met het energieverschil gedeeld door $h$ (dia 20); welke overgangen voorkomen, bepalen selectieregels (selection rules) die volgen uit symmetrie en quantummechanica. Voor de rotatie is de regel $\Delta l = \pm2$ (dia 21), dus de lijn van niveau $l$ omhoog naar $l + 2$ is verschoven met
+
+<Formula label="Ramanverschuiving door rotatie" tex="\Delta\nu = -\frac{k\Theta_R}{h}\left[(l + 2)(l + 3) - l(l + 1)\right] = -(4l + 6)\frac{k\Theta_R}{h}" cite="mit" at="slide 21" />
+
+De lijnen liggen **op gelijke afstanden**, steeds $4k\Theta_R/h$ uit elkaar, en de intensiteit (intensity) van elke lijn volgt het aantal moleculen dat in niveau $l$ begint, evenredig met $(2l + 1)e^{-l(l + 1)\Theta_R/T}$: de ontaarding duwt haar omhoog, de Boltzmannfactor (Boltzmann factor) omlaag, zodat het spectrum langs de reeks eerst stijgt en dan daalt (dia's 21–22).
+
+<WorkedExample title="Een tweeatomig gas bij kamertemperatuur">
+<Problem>
+Een tweeatomig molecuul heeft $\Theta_R = 15.0$ K en $\hbar\omega/k = 4000$ K (ongeveer de waarden van waterstofchloride). Bij 300 K: (a) bepaal $\langle n\rangle$ voor zijn trilling; (b) bepaal $C_{\text{vib}}/Nk$; (c) bepaal de molaire $C_V$ ($R = 8.314$ J/K per mol); (d) bepaal de afstand tussen de Ramanlijnen van de rotatie en het beginniveau $l$ met de grootste bezetting ($k = 1.380649 \times 10^{-23}$ J/K, $h = 6.62607 \times 10^{-34}$ J s).
+</Problem>
+<Step title="(a) Trillingsquanta">
+$\hbar\omega/kT = 13.33$, dus $\langle n\rangle = 1/(e^{13.33} - 1) \approx 1.62 \times 10^{-6}$: de trilling is uitgevroren (frozen out).
+</Step>
+<Step title="(b) Warmtecapaciteit van de trilling">
+$13.33^2e^{13.33}/(e^{13.33} - 1)^2 \approx 2.9 \times 10^{-4}$.
+</Step>
+<Step title="(c) Totaal">
+$T/\Theta_R = 20$, dus de rotatie is klassiek: $C_V \approx (\frac32 + 1)R \approx 20.8$ J/K per mol, de bekende $\frac52R$ van een tweeatomig gas bij kamertemperatuur.
+</Step>
+<Step title="(d) Ramanlijnen">
+Afstand $4k\Theta_R/h \approx 1.250 \times 10^{12}$ Hz. Gewichten $(2l + 1)e^{-l(l + 1)/20}$: $l = 2$ geeft 3,70, $l = 3$ geeft 3,84, $l = 4$ geeft 3,31, dus de sterkste lijn begint bij $l = 3$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $3n_a = 3 + n_r + n_v$; $H = H_{\text{CM}} + H_{\text{rot}} + H_{\text{vib}}$, dus $Z_1$ valt uiteen in factoren en de warmtecapaciteiten tellen op.
+- Translatie is klassiek; rotatie ($\sim$100 K) en trilling (duizenden K) zijn gequantiseerd.
+- Oscillator: $p(n) = (1 - b)b^n$, $\langle n\rangle = 1/(e^{\hbar\omega/kT} - 1)$; $C$ gaat van het gedrag bij een energiekloof naar $Nk$.
+- Lineaire rotator: $\epsilon_l = k\Theta_Rl(l + 1)$, $(2l + 1)$-voudig; $C_{\text{rot}}$ van $3Nk(2\Theta_R/T)^2e^{-2\Theta_R/T}$ naar $Nk$.
+- Ramanlijnen van de rotatie: afstand $4k\Theta_R/h$, intensiteiten $\propto (2l + 1)e^{-l(l + 1)\Theta_R/T}$.
