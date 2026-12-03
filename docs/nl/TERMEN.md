@@ -3116,3 +3116,6 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | resistance (the quantity) / resistor | de weerstandswaarde / de weerstand | | 8-044-problem-set-9 |
 | equivalent circuit | het vervangingsschema | | 8-044-problem-set-9 |
 | matched line / load; low-pass filter | de aangepaste lijn / belasting; het laagdoorlaatfilter | | 8-044-problem-set-9 |
+| approach (method) | de aanpak | not "de benadering" (= approximation) | 8-044-problem-set-10 |
+| occupation number representation | de bezettingsgetalrepresentatie | | 8-044-problem-set-10 |
+| Langmuir isotherm / Shannon entropy | de Langmuirisotherm / de Shannonentropie | | 8-044-problem-set-10 |
