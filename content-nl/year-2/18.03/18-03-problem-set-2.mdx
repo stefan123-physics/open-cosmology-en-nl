@@ -1,0 +1,899 @@
+---
+translatedFrom: "ee1c4dddadfd"
+status: reviewed
+title: "Opgavenset 2: een vervalreeks op Tatooine, complexe getallen, complexe exponentiële functies en een sinusvormige invoer"
+summary: Vier opgaven over vergelijkingen van de eerste orde en complexe getallen. Je volgt een reeks radioactieve vervalprocessen door drie elementen, bepaalt het tijdstip waarop het middelste element een maximum bereikt, werkt met complexe getallen in cartesische vorm, poolvorm en exponentiële vorm, lost vergelijkingen zoals e^z = −2 op, en gebruikt complexe exponentiële functies om de stationaire respons (steady response) van een vergelijking van de eerste orde op een sinusvormige invoer te bepalen.
+---
+
+Deze set oefent vier lessen: [het oplossen van lineaire vergelijkingen van de eerste orde (first-order linear equations)](/courses/18-03/linear-first-order-equations), [complexe getallen en complexe exponentiële functies (complex exponentials)](/courses/18-03/complex-exponentials), [lineaire vergelijkingen van de eerste orde met constante coëfficiënten (constant coefficients) en een sinusvormige invoer (sinusoidal input)](/courses/18-03/sinusoidal-input-response), en [het samennemen van een sinus en een cosinus](/courses/18-03/sinusoids-and-linear-models). Ze volgt Problem Set 2 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel II bevat de vier eigen opgaven van MIT (72 punten), en de uitwerkingen van MIT staan op OpenCourseWare. Alle vier staan hieronder uitgeschreven, met hints en uitwerkingen in onze eigen woorden. Ze volgen de methode van de uitwerkingen van MIT en zijn opnieuw onafhankelijk gecontroleerd. Deel I (bij MIT 24 punten) is een lijst korte oefeningen, de meeste uit de "18.03 Notes and Exercises" van MIT; de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT. De oefeningen van deel I uit het leerboek van het vak (Edwards en Penney) zijn weggelaten: het boek heeft geen open licentie.
+
+MIT geeft bij elke opgave de dag van het college waar ze bij hoort. Opgave 4 van MIT hoort bij college 3 van deze site, en de Opgaven 5 en 6 bij de les over complexe getallen (hier college 6). Opgave 7 hoort bij het college van MIT over vergelijkingen van de eerste orde met een sinusvormige invoer (hier college 7) en gebruikt ook de identiteit van college 8 voor het samennemen van een cosinus en een sinus.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `2*cos(t)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `sigma` voor $\sigma$, `mu` voor $\mu$, `t` voor $t$, `exp(-t)` voor $e^{-t}$ en `log(2)` voor de natuurlijke logaritme (natural logarithm) $\ln 2$. Een getalvak wil een decimaal getal, geen breuk of wortel, en de vraag zegt hoe nauwkeurig je waarde moet zijn: houd alle cijfers aan die je rekenmachine laat zien terwijl je rekent. Hoeken worden in radialen (radians) gegeven. De punten van elk onderdeel zijn die van MIT, overgenomen uit zijn uitwerkingen; hoe de punten van een onderdeel over zijn antwoordvakken worden verdeeld, is van ons. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je iets moet schetsen, aantonen of uitleggen, hebben geen antwoordvak, of een vak voor maar een stukje ervan: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 4
+
+<Exercise id="p4" title="Een vervalreeks op Tatooine" points={20} mit="Part II, Problem 4">
+
+Op de kleine wereld Tatooine (de verzonnen omgeving van MIT) vervalt een zekere isotoop (isotope) van Startium, St, met een halveringstijd (half-life) $t_S$. Die vervalt met gelijke kans in een isotoop van Midium, Mi, of rechtstreeks in het stabiele element Endium, En. Ook Midium is radioactief: het vervalt in Endium met een halveringstijd $t_M$, en $t_M \neq t_S$. Al het St was er bij het begin, en al het Mi en En komt uit deze vervalreeks (decay chain). Noem $x(t)$, $y(t)$ en $z(t)$ de hoeveelheden St, Mi en En op tijdstip $t$, in eenheden waarvoor $x(0) = 1$. Dus $y(0) = 0$ en $z(0) = 0$.
+
+<Part label="a" points={2}>
+
+Schets $x$, $y$ en $z$ als functie van $t$. Waar gaat elk van de drie naartoe voor $t \to \infty$?
+
+<Hint>
+
+$x$ vervalt alleen. Bedenk wat $y$ en $z$ elk krijgen en verliezen.
+
+</Hint>
+
+<Hint>
+
+In de reeks wordt niets gemaakt of vernietigd: elk atoom dat St verlaat, wordt uiteindelijk En.
+
+</Hint>
+
+<Answer id="p4-a-limits" label="De limieten (limits) van $(x, y, z)$ voor $t \to \infty$ zijn"
+  choices={["(0, 0, 1)", "(0, 1, 0)", "(0, 0, 0)", "(1/2, 0, 1/2)"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Volg de atomen: St voedt Mi en En, Mi voedt En, en En vervalt nooit.
+
+<Step title="De vorm van de krommen">
+
+$x$ begint bij $1$ en verliest alleen atomen, dus ze daalt naar $0$. $y$ begint bij $0$, krijgt atomen van St en verliest ze door haar eigen verval: ze stijgt eerst, en als er weinig St over is, daalt ze. $z$ krijgt alleen atomen en stijgt. Hier is het beeld voor de waarden $\sigma = 0.1$ en $\mu = 0.2$ per tijdseenheid (de vervalconstanten (decay constants) van onderdeel (b)), berekend uit de oplossingen van onderdeel (c):
+
+<Plot variable="t" domain={[0, 40]} range={[0, 1.05]} xLabel="t" yLabel="hoeveelheid"
+  curves={[
+    { expr: "exp(-0.1*t)", label: "x" },
+    { expr: "0.5*(exp(-0.1*t) - exp(-0.2*t))", label: "y" },
+    { expr: "1 - exp(-0.1*t) - 0.5*(exp(-0.1*t) - exp(-0.2*t))", label: "z" }
+  ]}
+  caption="De hoeveelheden St (x), Mi (y) en En (z) met vervalconstanten 0,1 en 0,2, berekend uit de oplossingen van onderdeel (c). De kromme x daalt, y stijgt en daalt daarna, z stijgt naar 1." />
+
+</Step>
+
+<Step title="De limieten">
+
+Voor $t \to \infty$ gaat $x \to 0$ en $y \to 0$: beide radioactieve elementen sterven uit. Het totaal $x + y + z$ verandert nooit (onderdeel (b)) en begint bij $1$, dus $z \to 1$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = 0$ zijn de drie hoeveelheden $(1, 0, 0)$, met totaal $1$. Bij grote $t$ zijn de limieten $(0, 0, 1)$, weer met totaal $1$, zoals het moet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Stel de differentiaalvergelijkingen (differential equations) voor $x$, $y$ en $z$ op. Gebruik $\sigma$ voor de vervalconstante van St en $\mu$ voor die van Mi, en leg eerst het verband tussen $\sigma$ en $t_S$ en tussen $\mu$ en $t_M$. Als controle moeten de vergelijkingen $\dot x + \dot y + \dot z = 0$ geven.
+
+<Hint>
+
+Verval is exponentieel: St voldoet aan $\dot x = -\sigma x$. Hoeveel is er na één halveringstijd over?
+
+</Hint>
+
+<Hint>
+
+De helft van de St-atomen die in Mi vervallen, komt bij Mi aan met $\frac{1}{2}\sigma x$ per tijdseenheid. De andere helft gaat naar En, net als alle Mi-atomen die vervallen.
+
+</Hint>
+
+<Answer id="p4-b-sigma" label="$\sigma =$" expr="log(2)/tS"
+  vars={{ tS: [1, 10] }}
+  names={{ tS: "t_S" }}
+  mistakes={[
+    { expr: "1/tS", hint: "Met σ = 1/t_S is de hoeveelheid x = e^(−σt) na een tijd t_S gedaald tot 1/e, ongeveer 37 procent, niet tot de helft." },
+    { expr: "tS/log(2)", hint: "Dat heeft de dimensie van een tijd. σ is een tempo (rate), met de dimensie 1 gedeeld door tijd." },
+    { expr: "log(2)*tS", hint: "Dat heeft de dimensie van een tijd, want ln 2 is een zuiver getal. σ is een tempo, met de dimensie 1 gedeeld door tijd: deel door t_S." }
+  ]} />
+
+<Answer id="p4-b-ydot" label="De vergelijking voor Midium is"
+  choices={["ẏ = −μy + σx", "ẏ = −μy + ½σx", "ẏ = μy + ½σx", "ẏ = −μy"]} answer={1} />
+
+<Answer id="p4-b-zdot" label="De vergelijking voor Endium is"
+  choices={["ż = ½σx + μy", "ż = σx + μy", "ż = ½σx − μy", "ż = μy"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Elk element verliest per tijdseenheid een aantal atomen dat evenredig is met zijn hoeveelheid, en wat het verliest, gaat naar het volgende element of de volgende elementen. Schrijf elke veranderingssnelheid als winst min verlies.
+
+<Step title="De vervalconstanten">
+
+Een hoeveelheid die vervalt zoals St, voldoet aan $\dot x = -\sigma x$, met oplossing $x = x(0)e^{-\sigma t}$. Na de halveringstijd $t_S$ is de helft over als $e^{-\sigma t_S} = \frac{1}{2}$, dus $\sigma = \ln 2/t_S$. Mi vervalt op dezelfde manier, met $\mu$ en $t_M$:
+
+<Formula label="Vervalconstanten uit halveringstijden" tex="\sigma = \frac{\ln 2}{t_S}, \qquad \mu = \frac{\ln 2}{t_M}" cite="solutions" at="Problem 4(b), p. 1" />
+
+</Step>
+
+<Step title="De drie vergelijkingen">
+
+St verliest alleen atomen, $\sigma x$ per tijdseenheid. Mi krijgt de helft van de atomen die St verliest, en verliest $\mu y$ atomen per tijdseenheid. En krijgt de andere helft van wat St verliest en alles wat Mi verliest:
+
+<Formula label="De vervalreeks" tex="\dot x = -\sigma x, \qquad \dot y = -\mu y + \frac{1}{2}\sigma x, \qquad \dot z = \frac{1}{2}\sigma x + \mu y" cite="solutions" at="Problem 4(b), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Tel de drie vergelijkingen op. Elke term valt weg, dus $\dot x + \dot y + \dot z = 0$: het totaal is constant, zoals de opgave zegt dat het moet zijn. Een controle van de eenheden: elke term van elke vergelijking heeft de dimensie van een hoeveelheid per tijd. De foute keuzes doorstaan de controle met de som niet: met $\dot y = -\mu y + \sigma x$ is de som $\dot x + \dot y + \dot z = \frac{1}{2}\sigma x \neq 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Los de vergelijkingen na elkaar op: eerst $x$, dan $y$, dan $z$. Gebruik $x(0) = 1$, $y(0) = 0$ en $z(0) = 0$, en neem $\sigma \neq \mu$.
+
+<Hint>
+
+Begin met $x$, die niet van de andere afhangt. Vul haar in in de vergelijking voor $y$.
+
+</Hint>
+
+<Hint>
+
+De vergelijking voor $y$ is lineair van de eerste orde met constante coëfficiënten: $\dot y + \mu y = \frac{1}{2}\sigma e^{-\sigma t}$. Vermenigvuldig met de integrerende factor (integrating factor) $e^{\mu t}$ en integreer.
+
+</Hint>
+
+<Hint>
+
+Voor $z$ heb je geen nieuwe integratie nodig: het totaal $x + y + z$ is constant.
+
+</Hint>
+
+<Answer id="p4-c-y" label="$y(t) =$" expr="sigma/(2*(mu-sigma))*(exp(-sigma*t) - exp(-mu*t))"
+  vars={{ sigma: [0.1, 0.5], mu: [0.6, 1.5], t: [0.2, 3] }}
+  names={{ sigma: "\\sigma", mu: "\\mu", t: "t" }}
+  mistakes={[
+    { expr: "sigma/(mu-sigma)*(exp(-sigma*t) - exp(-mu*t))", hint: "Kijk naar de helling van y bij t = 0: de vergelijking geeft ẏ(0) = ½σ. Jouw formule heeft daar helling σ." },
+    { expr: "sigma/(2*(mu-sigma))*(exp(-mu*t) - exp(-sigma*t))", hint: "In dit bereik is μ groter dan σ, dus e^(−μt) daalt sneller en jouw y is negatief. Een hoeveelheid kan niet negatief zijn." },
+    { expr: "sigma/(2*(mu+sigma))*(exp(-sigma*t) - exp(-mu*t))", hint: "Vul de formule weer in in ẏ + μy bij t = 0. De integratie geeft μ − σ in de noemer, niet μ + σ." }
+  ]} />
+
+<Answer id="p4-c-num" label="Met $\sigma = 0.1$ en $\mu = 0.2$ per tijdseenheid: $y(10) =$" value="0.1163" tolerance="0.0005" calc="p4-c-num" />
+
+<Solution>
+
+**Het idee.** De reeks wordt van boven af opgelost: $x$ is een gewoon verval, dan is $y$ een lineaire vergelijking die door $x$ wordt aangedreven, en dan volgt $z$ uit het behoud (conservation) van het totaal.
+
+<Step title="x">
+
+<Formula label="Oplossing voor St" tex="x = e^{-\sigma t}" cite="solutions" at="Problem 4(c), p. 1" />
+
+</Step>
+
+<Step title="y met een integrerende factor">
+
+Vul $x$ in in de vergelijking voor $y$ en schrijf die in de lineaire standaardvorm (standard linear form), $\dot y + \mu y = \frac{1}{2}\sigma e^{-\sigma t}$. Met de integrerende factor $e^{\mu t}$ wordt het linkerlid de afgeleide van $e^{\mu t}y$:
+
+<Formula label="De integrerende factor aan het werk" tex="\frac{d}{dt}\left(e^{\mu t}y\right) = \frac{1}{2}\sigma\,e^{(\mu - \sigma)t}" cite="solutions" at="Problem 4(c), p. 1" />
+
+Integreer. Omdat $\sigma \neq \mu$, is de integraal van $e^{(\mu-\sigma)t}$ gelijk aan $e^{(\mu-\sigma)t}/(\mu-\sigma)$, dus $e^{\mu t}y = \dfrac{\sigma}{2(\mu - \sigma)}e^{(\mu-\sigma)t} + c$. De voorwaarde $y(0) = 0$ geeft $c = -\dfrac{\sigma}{2(\mu-\sigma)}$. Vermenigvuldig met $e^{-\mu t}$:
+
+<Formula label="Oplossing voor Mi" tex="y = \frac{\sigma}{2(\mu - \sigma)}\left(e^{-\sigma t} - e^{-\mu t}\right)" cite="solutions" at="Problem 4(c), p. 1" />
+
+</Step>
+
+<Step title="z uit het behoud van het totaal">
+
+Het totaal is constant en gelijk aan $1$, dus $z = 1 - x - y$:
+
+<Formula label="Oplossing voor En" tex="z = 1 + \frac{\sigma/2 - \mu}{\mu - \sigma}\,e^{-\sigma t} + \frac{\sigma/2}{\mu - \sigma}\,e^{-\mu t}" cite="solutions" at="Problem 4(c), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = 0$ geeft de formule voor $y$ de waarde $0$, en haar helling (slope) is daar $\dfrac{\sigma}{2(\mu-\sigma)}(-\sigma + \mu) = \frac{1}{2}\sigma$, zoals de vergelijking zegt. Voor grote $t$ gaat ze naar $0$. Met $\sigma = 0.1$ en $\mu = 0.2$ is de voorfactor (prefactor) $\dfrac{0.1}{2 \times 0.1} = \frac{1}{2}$, dus $y(10) = \frac{1}{2}(e^{-1} - e^{-2}) = 0.1163$. De grafiek van onderdeel (a) laat bij $t = 10$ dezelfde waarde zien. Op dezelfde manier geeft de formule voor $z$ de waarde $z(10) = 0.5158$, en $x(10) + y(10) + z(10) = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Op welk tijdstip bereikt de hoeveelheid Midium haar maximum? Het antwoord hangt af van $\sigma$ en $\mu$.
+
+<Hint>
+
+In een maximum van $y$ is de helling nul. Gebruik de differentiaalvergelijking voor $y$ of de formule die je hebt gevonden.
+
+</Hint>
+
+<Hint>
+
+Als je in de formule $\dot y = 0$ stelt, krijg je $\sigma e^{-\sigma t} = \mu e^{-\mu t}$. Neem van beide kanten de logaritme, of deel om één exponentiële functie over te houden.
+
+</Hint>
+
+<Answer id="p4-d-formula" label="$t_{\max} =$" expr="(log(mu) - log(sigma))/(mu - sigma)"
+  vars={{ sigma: [0.1, 0.5], mu: [0.6, 1.5] }}
+  names={{ sigma: "\\sigma", mu: "\\mu" }}
+  mistakes={[
+    { expr: "(log(sigma) - log(mu))/(mu - sigma)", hint: "Jouw tijd is in dit bereik negatief, en het maximum komt na t = 0. Controleer welke logaritme voorop komt: de vergelijking die je moet oplossen, is e^((μ−σ)t) = μ/σ." },
+    { expr: "(log(mu) - log(sigma))/(mu + sigma)", hint: "De exponent van de exponentiële functie in de vergelijking is (μ − σ)t, dus je deelt door μ − σ." },
+    { expr: "log(mu/sigma)", hint: "Controleer de eenheden: de tijd moet uitkomen als 1 gedeeld door een tempo, dus deel door een tempo." }
+  ]} />
+
+<Answer id="p4-d-num" label="Met $\sigma = 0.1$ en $\mu = 0.2$ per tijdseenheid: $t_{\max} =$" value="6.93" tolerance="0.01" calc="p4-d-num" />
+
+<Solution>
+
+**Het idee.** Het maximum van $y$ ligt waar haar helling nul is.
+
+<Step title="Stel de helling gelijk aan nul">
+
+Volgens de vergelijking betekent $\dot y = -\mu y + \frac{1}{2}\sigma x = 0$ dat $\mu y = \frac{1}{2}\sigma e^{-\sigma t}$. Vul $y$ uit onderdeel (c) in:
+
+<Formula label="Voorwaarde voor het maximum" tex="\mu\,\frac{\sigma}{2(\mu - \sigma)}\left(e^{-\sigma t} - e^{-\mu t}\right) = \frac{1}{2}\sigma e^{-\sigma t}" cite="solutions" at="Problem 4(d), p. 1" />
+
+Deel door $\sigma/2$ en vermenigvuldig met $(\mu - \sigma)$: $\mu e^{-\sigma t} - \mu e^{-\mu t} = (\mu - \sigma)e^{-\sigma t}$, dus $\sigma e^{-\sigma t} = \mu e^{-\mu t}$. Deel door $\sigma e^{-\mu t}$ en je krijgt $e^{(\mu - \sigma)t} = \mu/\sigma$.
+
+</Step>
+
+<Step title="Neem de logaritme">
+
+<Formula label="Tijdstip van het maximum van Midium" tex="t_{\max} = \frac{\ln\mu - \ln\sigma}{\mu - \sigma}" cite="solutions" at="Problem 4(d), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De tijd is positief, zoals het moet, omdat $\ln\mu - \ln\sigma$ en $\mu - \sigma$ altijd hetzelfde teken hebben. Voor $\mu \to \sigma$ gaat ze naar $1/\sigma$, en dat is het maximum van $\frac{1}{2}\sigma t e^{-\sigma t}$, de limiet van de oplossing voor gelijke constanten. Met $\sigma = 0.1$ en $\mu = 0.2$ geeft ze $\ln 2/0.1 = 6.93$, tussen $1/\mu = 5$ en $1/\sigma = 10$, en de grafiek van onderdeel (a) bereikt rond dat tijdstip haar maximum.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={2}>
+
+Stel dat $x(0) = 2$ in plaats van $1$, en $y(0) = z(0) = 0$ zoals eerst. Wat verandert er aan $x$, $y$ en $z$?
+
+<Hint>
+
+Kijk hoe $x(0)$ in de vergelijkingen terechtkomt. Zijn ze lineair in $x$, $y$, $z$?
+
+</Hint>
+
+<Answer id="p4-e" label="Met $x(0) = 2$:"
+  choices={["x, y en z zijn op elk tijdstip allemaal twee keer zo groot", "alleen x is twee keer zo groot; y en z veranderen niet", "x, y en z veranderen alle drie niet, maar alles gaat twee keer zo snel", "het maximum van y komt twee keer zo laat"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De vergelijkingen zijn lineair en de beginwaarden (initial values) zijn nul behalve die van $x$, dus de oplossing is evenredig met $x(0)$.
+
+<Step title="Schaal de oplossing">
+
+Als $(x, y, z)$ de vergelijkingen oplost met $x(0) = 1$, dan lost $(2x, 2y, 2z)$ ze ook op, omdat elke term lineair is, en dan geldt $x(0) = 2$, $y(0) = z(0) = 0$. Door de uniciteit (uniqueness) van de oplossing van het beginwaardeprobleem (initial value problem) is dit de oplossing. Elke hoeveelheid is op elk tijdstip verdubbeld. De tijden veranderen niet, in het bijzonder blijft $t_{\max}$ hetzelfde: de vervalconstanten zijn niet veranderd.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De limieten zijn $(0, 0, 2)$, zoals het behouden totaal $x + y + z = 2$ vereist.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={4}>
+
+Een vraag los van de reeks. Stel dat $x(t) = e^t$ een oplossing is van de vergelijking $t\dot x + 2x = q(t)$. Wat is $q(t)$? Wat is de algemene oplossing (general solution)?
+
+<Hint>
+
+Vul $x = e^t$ in in het linkerlid. Er valt niets te integreren.
+
+</Hint>
+
+<Hint>
+
+De algemene oplossing is één oplossing plus de algemene oplossing van de homogene vergelijking (homogeneous equation) $t\dot x + 2x = 0$. Die is separabel (separable).
+
+</Hint>
+
+<Answer id="p4-f-q" label="$q(t) =$" expr="(t + 2)*exp(t)"
+  vars={{ t: [0.5, 2] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "(t + 1)*exp(t)", hint: "Controleer de term 2x: met x = eᵗ is die 2eᵗ, niet eᵗ." },
+    { expr: "(t + 2)*exp(2*t)", hint: "De afgeleide van eᵗ is eᵗ, en geen enkele exponentiële functie wordt verdubbeld: x en ẋ zijn allebei eᵗ." }
+  ]} />
+
+<Answer id="p4-f-general" label="De algemene oplossing is"
+  choices={["eᵗ + C/t²", "eᵗ + Ce⁻²ᵗ", "eᵗ + Ct²", "eᵗ + C/t"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Voor een lineaire vergelijking is de algemene oplossing één particuliere oplossing (particular solution) plus de algemene oplossing van de homogene vergelijking.
+
+<Step title="q(t)">
+
+Vul $x = e^t$, $\dot x = e^t$ in in het linkerlid:
+
+<Formula label="Het rechterlid" tex="q(t) = t\,e^t + 2e^t = (t + 2)\,e^t" cite="solutions" at="Problem 4(f), p. 1" />
+
+</Step>
+
+<Step title="De homogene vergelijking">
+
+$t\dot x + 2x = 0$ is separabel: $\dfrac{dx}{x} = -\dfrac{2\,dt}{t}$, dus $\ln|x| = -2\ln|t| + c$ en $x = C/t^2$. Tel de particuliere oplossing erbij op:
+
+<Formula label="Algemene oplossing" tex="x = e^t + \frac{C}{t^2}" cite="solutions" at="Problem 4(f), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Invullen van $C/t^2$ geeft $t(-2C/t^3) + 2C/t^2 = 0$, dus het lost de homogene vergelijking op, en $e^t$ lost volgens de eerste stap de volledige vergelijking op. De vergelijking is singulier bij $t = 0$, dus de formule geldt op $t > 0$ en op $t < 0$ afzonderlijk, met aan elke kant een eigen $C$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Complexe getallen en eenheidswortels" points={18} mit="Part II, Problem 5">
+
+<Part label="a" points={10}>
+
+Bepaal voor elk van de vijf complexe getallen hieronder de cartesische vorm (rectangular form) $a + bi$ en de poolvorm (polar form), dus de modulus $|z|$ en het argument $\operatorname{Arg} z$, en geef het getal aan in het complexe vlak (complex plane). Neem het argument in het interval $(-\pi, \pi]$, tenzij je het anders wilt.
+
+1. $1 - i$.
+2. Het getal $z$ met $|z| = 2$ en $\operatorname{Arg} z = \pi/6$.
+3. Een vierkantswortel (square root) uit $i$ met een negatief imaginair deel (imaginary part).
+4. Een zesdemachtswortel (sixth root) uit $1$ met een argument $\theta$ waarvoor $0 < \theta < \pi/2$.
+5. $\left(\dfrac{1 + i}{\sqrt 2}\right)^{-13}$.
+
+(MIT vraagt je de vijf getallen in een tabel te zetten, met voor elk een tekening van het complexe vlak; de exponentiële vorm (exponential form) van Opgave 6(a) komt in dezelfde tabel.)
+
+<Hint>
+
+Voor een getal $a + bi$ is de modulus $\sqrt{a^2 + b^2}$, en het argument is de hoek van het punt $(a, b)$, gemeten vanaf de positieve reële as. Voor getal 2 werk je de andere kant op: $a = |z|\cos\theta$ en $b = |z|\sin\theta$.
+
+</Hint>
+
+<Hint>
+
+De getallen 3, 4 en 5 gaan het makkelijkst in poolvorm: een vierkantswortel halveert het argument, de zesdemachtswortels uit $1$ hebben de argumenten $2\pi k/6$, en een macht vermenigvuldigt het argument met de exponent. Een argument mag je met een veelvoud van $2\pi$ veranderen.
+
+</Hint>
+
+<Answer id="p5-a-1" label="Getal 1: de modulus $|z| =$" value="1.414" tolerance="0.005" calc="p5-a-1" />
+
+<Answer id="p5-a-2" label="Getal 2: het reële deel $a =$" value="1.732" tolerance="0.005" calc="p5-a-2" />
+
+<Answer id="p5-a-3" label="Getal 3: het argument in $(-\pi, \pi]$, in radialen:" value="-2.356" tolerance="0.005" calc="p5-a-3" />
+
+<Answer id="p5-a-4" label="Getal 4: het imaginaire deel $b =$" value="0.866" tolerance="0.001" calc="p5-a-4" />
+
+<Answer id="p5-a-5" label="Getal 5: het argument in $(-\pi, \pi]$, in radialen:" value="2.356" tolerance="0.005" calc="p5-a-5" />
+
+<Solution>
+
+**Het idee.** Reken tussen $a + bi$ en de poolvorm om met $a = |z|\cos\theta$, $b = |z|\sin\theta$, $|z| = \sqrt{a^2 + b^2}$, en gebruik de rekenregels voor exponenten voor wortels en machten.
+
+<Step title="De getallen 1 en 2">
+
+Voor $1 - i$: $|z| = \sqrt{1 + 1} = \sqrt 2$, en het punt $(1, -1)$ ligt onder een hoek van $-\pi/4$. Voor getal 2: $a = 2\cos(\pi/6) = \sqrt 3$ en $b = 2\sin(\pi/6) = 1$:
+
+<Formula label="De getallen 1 en 2" tex="1 - i = \sqrt 2\,\bigl(\cos(-\frac{\pi}{4}) + i\sin(-\frac{\pi}{4})\bigr), \qquad z = 2\bigl(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6}\bigr) = \sqrt 3 + i" cite="solutions" at="Problem 5(a), p. 2" />
+
+</Step>
+
+<Step title="De getallen 3 en 4">
+
+De vierkantswortels uit $i = e^{i\pi/2}$ zijn $\pm e^{i\pi/4} = \pm\dfrac{1 + i}{\sqrt 2}$. Die met een negatief imaginair deel is $-\dfrac{1 + i}{\sqrt 2}$: modulus $1$, argument $5\pi/4$, en dat is $-3\pi/4$ in $(-\pi, \pi]$. De zesdemachtswortels uit $1$ zijn $e^{2\pi ik/6}$, en $k = 1$ geeft het argument $\pi/3$, de enige in $(0, \pi/2)$. Die wortel is $\dfrac{1 + \sqrt 3\, i}{2}$, met imaginair deel $\dfrac{\sqrt 3}{2} = 0.866$.
+
+</Step>
+
+<Step title="Getal 5">
+
+$\dfrac{1 + i}{\sqrt 2} = e^{i\pi/4}$, dus het getal is $e^{-13\pi i/4}$. Als je $4\pi$ bij het argument optelt, verandert het getal niet: $-13\pi/4 + 4\pi = 3\pi/4$. Het is dus $e^{3\pi i/4} = \dfrac{-1 + i}{\sqrt 2}$, met modulus $1$ en argument $3\pi/4 = 2.356$.
+
+</Step>
+
+<Step title="De tabel">
+
+<Formula label="De vijf getallen in vier vormen" tex="\begin{matrix} 1 - i & \sqrt 2,\ -\frac{\pi}{4} & \sqrt 2\,e^{-i\pi/4} \\ \sqrt 3 + i & 2,\ \frac{\pi}{6} & 2e^{i\pi/6} \\ -\frac{1 + i}{\sqrt 2} & 1,\ \frac{5\pi}4 & e^{5\pi i/4} \\ \frac{1 + \sqrt 3\,i}{2} & 1,\ \frac{\pi}{3} & e^{i\pi/3} \\ \frac{-1 + i}{\sqrt 2} & 1,\ \frac{3\pi}4 & e^{3\pi i/4} \end{matrix}" cite="solutions" at="Problem 5(a) and 6(a), p. 2" />
+
+De cartesische vorm geeft de coördinaten voor de tekening van elk punt. Een hoek ligt alleen vast op een veelvoud van $2\pi$ na.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Controleer elke modulus met $\sqrt{a^2 + b^2}$: $\sqrt{3 + 1} = 2$, en voor $\frac{1 + \sqrt 3\, i}{2}$ is $\sqrt{\frac{1}{4} + \frac{3}{4}} = 1$. Het kwadraat van $-\frac{1 + i}{\sqrt 2}$ is $\frac{(1 + i)^2}{2} = \frac{2i}{2} = i$, en de zesde macht van $e^{i\pi/3}$ is $e^{2\pi i} = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Bepaal alle complexe wortels (roots) van de vergelijkingen $z^4 + 4 = 0$ en $z^2 + 2z + 2 = 0$.
+
+<Hint>
+
+Schrijf voor de eerste $z^4 = -4$ en zet het rechterlid (right side) in poolvorm: $-4 = 4e^{i\pi}$, en elke hoek $\pi + 2\pi k$ is toegestaan. Hoeveel verschillende wortels kan een vergelijking van de vierde graad (fourth-degree equation) hebben?
+
+</Hint>
+
+<Hint>
+
+Voor de tweede, een kwadratische vergelijking (quadratic equation), werkt de abc-formule (quadratic formula) ook voor complexe wortels. Wat is de vierkantswortel uit een negatieve discriminant?
+
+</Hint>
+
+<Answer id="p5-b-quartic" label="De wortels van $z^4 + 4 = 0$ zijn"
+  choices={["de vier getallen ±1 ± i", "±√2 en ±√2 i", "±1 ± i√2", "alleen 1 + i en −1 − i"]} answer={0} />
+
+<Answer id="p5-b-mod" label="Elke wortel van $z^4 + 4 = 0$ heeft de modulus $|z| =$" value="1.414" tolerance="0.005" calc="p5-b-mod" />
+
+<Answer id="p5-b-quadratic" label="De wortels van $z^2 + 2z + 2 = 0$ zijn"
+  choices={["−1 ± i", "1 ± i", "−1 ± 2i", "−2 ± 2i"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een veeltermvergelijking (polynomial equation) van de vierde graad heeft vier complexe wortels. Neem voor $z^4 = -4$ de vierdemachtswortel (fourth root) uit de modulus en deel het argument door vier, voor elke toegestane hoek.
+
+<Step title="De vergelijking van de vierde graad">
+
+$z^4 = -4 = 4e^{i(\pi + 2\pi k)}$. De vierdemachtswortel uit de modulus nemen, $4^{1/4} = \sqrt 2$, en de hoek door vier delen geeft $z = \sqrt 2\,e^{i(\pi + 2\pi k)/4}$ met $k = 0, 1, 2, 3$ (andere $k$ herhalen deze vier). Dat is $\sqrt 2\,e^{ik\pi/4}$ met de oneven veelvouden $k = 1, 3, 5, 7$ van $\pi/4$:
+
+<Formula label="De vier wortels van z⁴ + 4 = 0" tex="z = \sqrt 2\,e^{i\pi k/4}\ (k = 1, 3, 5, 7), \qquad z = \pm 1 \pm i" cite="solutions" at="Problem 5(b), p. 2" />
+
+Elke wortel heeft modulus $\sqrt 2$, en bijvoorbeeld $\sqrt 2\,e^{i\pi/4} = \sqrt 2\left(\frac{1}{\sqrt 2} + \frac{i}{\sqrt 2}\right) = 1 + i$.
+
+</Step>
+
+<Step title="De kwadratische vergelijking">
+
+Met de abc-formule is $z = \dfrac{-2 \pm \sqrt{4 - 8}}{2} = \dfrac{-2 \pm 2i}{2}$:
+
+<Formula label="De wortels van z² + 2z + 2 = 0" tex="z = -1 \pm i" cite="solutions" at="Problem 5(b), p. 2" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$(1 + i)^2 = 2i$ en $(2i)^2 = -4$, dus $(1 + i)^4 = -4$ en $z = 1 + i$ lost $z^4 + 4 = 0$ op. Voor de kwadratische vergelijking is $(-1 + i)^2 = -2i$, dus $z^2 + 2z + 2 = -2i - 2 + 2i + 2 = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Complexe exponentiële functies" points={16} mit="Part II, Problem 6">
+
+<Part label="a" points={2}>
+
+Voeg een vierde kolom toe aan je tabel van Opgave 5(a): de exponentiële vorm $z = Ae^{i\theta}$ met $A$ en $\theta$ reëel.
+
+<Hint>
+
+$A$ is de modulus en $\theta$ is een argument.
+
+</Hint>
+
+<Answer id="p6-a-1" label="Getal 1, $1 - i$, in exponentiële vorm:"
+  choices={["√2 e^(−iπ/4)", "√2 e^(iπ/4)", "e^(−iπ/4)", "2 e^(−iπ/4)"]} answer={0} />
+
+<Answer id="p6-a-4" label="Getal 4, de zesdemachtswortel uit 1 met $0 < \theta < \pi/2$:"
+  choices={["e^(iπ/3)", "e^(iπ/6)", "e^(2πi/3)", "2 e^(iπ/3)"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De poolvorm $|z|, \operatorname{Arg} z$ wordt $Ae^{i\theta}$ met $A = |z|$ en $\theta = \operatorname{Arg} z$, volgens de formule van Euler (Euler's formula).
+
+<Step title="De vierde kolom">
+
+De laatste kolom van de tabel in Opgave 5(a) is het antwoord: bijvoorbeeld $1 - i = \sqrt 2\,e^{-i\pi/4}$, en de zesdemachtswortel is $e^{i\pi/3}$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$e^{i\pi/3} = \cos\frac{\pi}{3} + i\sin\frac{\pi}{3} = \frac{1}{2} + \frac{\sqrt 3}{2}i$, met modulus $1$, en dat is het getal van rij 4. De zesde macht is $e^{2\pi i} = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Bepaal alle complexe getallen $z = a + bi$ waarvoor $e^z = -2$.
+
+<Hint>
+
+Schrijf $e^{a + bi} = e^a e^{bi}$. Wat zijn de modulus en een argument van $e^a e^{bi}$?
+
+</Hint>
+
+<Hint>
+
+De modulus van $-2$ is $2$, en de argumenten ervan zijn $\pi + 2\pi k$.
+
+</Hint>
+
+<Answer id="p6-b-re" label="Het reële deel $a =$" value="0.6931" tolerance="0.001" calc="p6-b-re" />
+
+<Answer id="p6-b-im" label="Het imaginaire deel $b$ kan zijn"
+  choices={["elk oneven veelvoud van π", "elk even veelvoud van π", "π/2 plus elk veelvoud van π", "alleen π"]} answer={0} />
+
+<Solution>
+
+**Het idee.** $e^{a + bi} = e^a e^{bi}$ heeft modulus $e^a$ en argument $b$, op veelvouden van $2\pi$ na.
+
+<Step title="Laat modulus en argument overeenkomen">
+
+De modulus van $e^a e^{bi}$ is $e^a$ (de modulus van $e^{bi}$ is $1$). De modulus van $-2$ is $2$, dus $e^a = 2$ en $a = \ln 2$. Het argument van $e^{a+bi}$ is $b$, en een argument van $-2$ is $\pi$, dus $b = \pi + 2\pi k$: elk oneven veelvoud van $\pi$.
+
+<Formula label="Alle oplossingen van $e^z = -2$" tex="z = \ln 2 + i\,b, \qquad b = \pm\pi,\ \pm 3\pi,\ \pm 5\pi,\ \dots" cite="solutions" at="Problem 6(b), p. 2" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor $z = \ln 2 + i\pi$: $e^z = e^{\ln 2}e^{i\pi} = 2 \times (-1) = -2$. De exponentiële functie is periodiek met periode $2\pi i$, en daarom zijn er oneindig veel oplossingen, die in $b$ steeds $2\pi$ uit elkaar liggen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Schrijf $\cos 4t$ als een som van machten van $\sin t$ en $\cos t$, met behulp van $(e^{it})^4 = e^{4it}$ en de formule van Euler.
+
+<Hint>
+
+$\cos 4t$ is het reële deel van $e^{4it}$, en $e^{4it} = (\cos t + i\sin t)^4$.
+
+</Hint>
+
+<Hint>
+
+Werk de vierde macht uit met het binomium van Newton (binomial theorem), waarvan de coëfficiënten $1, 4, 6, 4, 1$ zijn: de termen zijn $\cos^4 t$, $4\cos^3 t\,(i\sin t)$, enzovoort. Houd de termen zonder $i$ over.
+
+</Hint>
+
+<Answer id="p6-c-coeff" label="De coëfficiënt van $\cos^2 t\,\sin^2 t$ in $\cos 4t$ is" value="-6" tolerance="0.01" calc="p6-c-coeff" />
+
+<Answer id="p6-c-imag" label="Onze eigen toevoeging: de imaginaire delen geven $\sin 4t$. De coëfficiënt van $\cos^3 t\,\sin t$ in $\sin 4t$ is" value="4" tolerance="0.01" calc="p6-c-imag" />
+
+<Solution>
+
+**Het idee.** Bereken $e^{4it}$ op twee manieren, met de formule van Euler toegepast op $4t$ en met de vierde macht van de formule van Euler voor $t$, en vergelijk de reële delen.
+
+<Step title="Werk uit">
+
+<Formula label="De formule van De Moivre voor vier keer de hoek" tex="\cos 4t + i\sin 4t = (\cos t + i\sin t)^4 = \cos^4 t + 4i\cos^3 t\sin t - 6\cos^2 t\sin^2 t - 4i\cos t\sin^3 t + \sin^4 t" cite="solutions" at="Problem 6(c), p. 2" />
+
+De machten van $i$ zijn $i^2 = -1$, $i^3 = -i$, $i^4 = 1$, en die geven de tekens.
+
+</Step>
+
+<Step title="Reële en imaginaire delen">
+
+Het reële deel is $\cos 4t$ en het imaginaire deel is $\sin 4t$:
+
+<Formula label="cos 4t en sin 4t" tex="\cos 4t = \cos^4 t - 6\cos^2 t\sin^2 t + \sin^4 t, \qquad \sin 4t = 4\cos^3 t\sin t - 4\cos t\sin^3 t" cite="solutions" at="Problem 6(c), p. 2" />
+
+(MIT vraagt alleen naar $\cos 4t$; de formule voor $\sin 4t$ is onze toevoeging.)
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = 0$ geeft de formule voor $\cos 4t$ de waarde $1$, zoals het hoort. Bij $t = \pi/4$ is $\cos t = \sin t = 1/\sqrt 2$, en de formule geeft $\frac{1}{4} - \frac{6}{4} + \frac{1}{4} = -1 = \cos\pi$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={8}>
+
+De Mathlet [Complex Exponential](http://math.mit.edu/mathlets/mathlets/complex-exponential/) (op de Mathlets-site van MIT) tekent de lijn $(a + bi)t$ in het ene venster en de kromme $e^{(a+bi)t}$ in het andere, dus die helpt hier; je kunt ook elk programma gebruiken dat grafieken tekent, of helemaal geen. Schets voor elk van de volgende functies $f(t)$ de grafiek over een handig bereik, bepaal een getal $w = a + bi$ waarvoor $\operatorname{Re}\left(e^{wt}\right) = f(t)$, en schets de baan (trajectory) van de complexwaardige functie (complex-valued function) $e^{wt}$, de verzameling van haar waarden in het complexe vlak.
+
+1. $f(t) = \cos 2\pi t$.
+2. $f(t) = e^{-t}$.
+3. $f(t) = e^{-t}\cos 2\pi t$.
+4. $f(t) = 1$, de constante functie.
+
+(Waar twee waarden van $w$ werken, zoals bij $\cos 2\pi t$, dat ook gelijk is aan het reële deel van $e^{-2\pi i t}$, neem je die met een positief imaginair deel. Die keuze is van ons, zodat het antwoord één getal is.)
+
+<Hint>
+
+$e^{wt} = e^{at}e^{ibt}$, dus $\operatorname{Re}(e^{wt}) = e^{at}\cos bt$. Vergelijk dit met $f$.
+
+</Hint>
+
+<Hint>
+
+De baan is de verzameling punten $e^{at}(\cos bt, \sin bt)$ in het vlak: de modulus is $e^{at}$ en het argument is $bt$.
+
+</Hint>
+
+<Answer id="p6-d-1" label="Functie 1: het imaginaire deel $b$ van $w$ (met $a = 0$) is" value="6.283" tolerance="0.005" calc="p6-d-1" />
+
+<Answer id="p6-d-3-re" label="Functie 3: het reële deel $a$ van $w$ is" value="-1" tolerance="0.01" calc="p6-d-3-re" />
+
+<Answer id="p6-d-3-im" label="Functie 3: het imaginaire deel $b$ van $w$ (positief) is" value="6.283" tolerance="0.005" calc="p6-d-3-im" />
+
+<Answer id="p6-d-2-shape" label="Functie 2: de baan van $e^{wt}$ is"
+  choices={["de positieve reële as, van 1 naar 0 als t toeneemt, zonder 0 ooit te bereiken", "de eenheidscirkel", "een spiraal naar binnen, naar 0", "één punt"]} answer={0} />
+
+<Answer id="p6-d-3-shape" label="Functie 3: de baan van $e^{wt}$ is"
+  choices={["een spiraal naar binnen, naar 0, tegen de klok in, door het punt 1", "een spiraal naar binnen, naar 0, met de klok mee, door het punt 1", "de eenheidscirkel", "een spiraal naar buiten vanuit 0, tegen de klok in"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Voor $w = a + bi$ is het reële deel van $e^{wt}$ gelijk aan $e^{at}\cos bt$: het reële deel $a$ van $w$ geeft de groei of de afname, en het imaginaire deel $b$ geeft de hoekfrequentie (angular frequency).
+
+<Step title="De functies 1, 2 en 4">
+
+Voor $\cos 2\pi t$ heb je $a = 0$ en $b = 2\pi$ nodig: $w = 2\pi i$. Dan heeft $e^{wt} = \cos 2\pi t + i\sin 2\pi t$ modulus $1$, en haar baan is de eenheidscirkel (unit circle), die ze één keer per tijdseenheid tegen de klok in doorloopt. Voor $e^{-t}$: $w = -1$, en $e^{wt} = e^{-t}$ is reëel, dus de baan is de positieve reële as: voor $t \ge 0$ het lijnstuk van $1$ naar $0$, zonder het te bereiken. Voor de constante $1$: $w = 0$, en $e^{0 \cdot t} = 1$ is één punt.
+
+</Step>
+
+<Step title="Functie 3">
+
+Voor $e^{-t}\cos 2\pi t$ heb je $a = -1$ en $b = 2\pi$ nodig:
+
+<Formula label="Het getal w voor de gedempte cosinus" tex="w = -1 + 2\pi i, \qquad e^{wt} = e^{-t}\bigl(\cos 2\pi t + i\sin 2\pi t\bigr)" cite="solutions" at="Problem 6(d), p. 2" />
+
+De modulus $e^{-t}$ neemt af en het argument $2\pi t$ neemt toe, dus de baan is een spiraal (spiral) die tegen de klok in naar binnen draait, naar $0$, en bij $t = 0$ door $1$ gaat:
+
+<Plot variable="x" domain={[-1.2, 1.2]} range={[-1.2, 1.2]} xLabel="Re" yLabel="Im"
+  curves={[{ x: "exp(-s)*cos(2*pi*s)", y: "exp(-s)*sin(2*pi*s)", range: [0, 3], label: "e^(wt)" }]}
+  points={[{ x: 1, y: 0, label: "t = 0" }]}
+  caption="De baan van $e^{wt}$ voor $w = -1 + 2\pi i$, voor $t$ van 0 tot 3, berekend uit $(e^{-t}\cos 2\pi t, e^{-t}\sin 2\pi t)$: een spiraal naar 0 die de positieve reële as één keer per tijdseenheid snijdt." />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het reële deel van het punt van de spiraal is per constructie $e^{-t}\cos 2\pi t = f(t)$. Zou je $w = -1 - 2\pi i$ nemen, dan zou dezelfde grafiek van $f$ ontstaan, maar dan doorloopt de spiraal de baan met de klok mee.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="Sinusvormige invoer en uitvoer" points={18} mit="Part II, Problem 7">
+
+<Part label="a" points={8}>
+
+Schrijf $\operatorname{Re}\left(\dfrac{e^{3it}}{\sqrt 3 + i}\right)$ in de vorm $a\cos 3t + b\sin 3t$. Schrijf het daarna als $A\cos(3t - \phi)$. Vind daarna hetzelfde resultaat langs een andere weg: schrijf $\sqrt 3 + i$ in de vorm $Ae^{i\phi}$ (bepaal de modulus en het argument), vul dat in in de breuk, en gebruik de eigenschappen van de exponentiële functie om $B$ en $\phi$ te vinden met $\dfrac{e^{3it}}{\sqrt 3 + i} = Be^{i(3t - \phi)}$. Neem ten slotte daarvan het reële deel.
+
+(Het gedrukte blad van MIT heeft in de aanwijzingen voor de tweede weg het getal $2 + 2i$ en de breuk $e^{2it}/(2 + 2i)$; dat is een drukfout: de opgave gaat over $\sqrt 3 + i$, en de uitwerking van MIT gebruikt $\sqrt 3 + i = 2e^{i\pi/6}$.)
+
+<Hint>
+
+Voor de eerste weg deel je door teller en noemer te vermenigvuldigen met de complex geconjugeerde (complex conjugate) $\sqrt 3 - i$. Werk daarna $(\sqrt 3 - i)(\cos 3t + i\sin 3t)$ uit en neem het reële deel.
+
+</Hint>
+
+<Hint>
+
+Om $a\cos 3t + b\sin 3t$ te schrijven als $A\cos(3t - \phi)$, teken je de rechthoekige driehoek (right triangle) met zijden $a$ en $b$: de schuine zijde (hypotenuse) is $A$, en $\phi$ is de hoek met $\tan\phi = b/a$.
+
+</Hint>
+
+<Answer id="p7-a-a" label="De coëfficiënt $a$ van $\cos 3t$ is" value="0.4330" tolerance="0.001" calc="p7-a-a" />
+
+<Answer id="p7-a-b" label="De coëfficiënt $b$ van $\sin 3t$ is" value="0.25" tolerance="0.001" calc="p7-a-b" />
+
+<Answer id="p7-a-amp" label="De amplitude $A$ is" value="0.5" tolerance="0.001" calc="p7-a-amp" />
+
+<Answer id="p7-a-phi" label="De faseachterstand (phase lag) $\phi$, in radialen, is" value="0.5236" tolerance="0.001" calc="p7-a-phi" />
+
+<Solution>
+
+**Het idee.** Een complex getal $c$ maal $e^{i\omega t}$ heeft als reëel deel $A\cos(\omega t - \phi)$, met $A = |c|$ en $\phi = -\operatorname{Arg}\,c$. De cartesische weg (complex geconjugeerde, dan uitwerken) en de polaire weg (modulus en argument) moeten overeenkomen.
+
+<Step title="Eerste weg: de complex geconjugeerde">
+
+Vermenigvuldig teller en noemer met $\sqrt 3 - i$. De noemer is $(\sqrt 3 + i)(\sqrt 3 - i) = 3 + 1 = 4$:
+
+<Formula label="Cartesische weg" tex="\frac{e^{3it}}{\sqrt 3 + i} = \frac{(\sqrt 3 - i)(\cos 3t + i\sin 3t)}{4}, \qquad \operatorname{Re} = \frac{\sqrt 3}{4}\cos 3t + \frac{1}{4}\sin 3t" cite="solutions" at="Problem 7(a), p. 2" />
+
+Het reële deel komt van $\sqrt 3\cos 3t$ en van $(-i)(i\sin 3t) = \sin 3t$, allebei gedeeld door $4$. Dus $a = \sqrt 3/4 = 0.4330$ en $b = 1/4$.
+
+</Step>
+
+<Step title="De rechthoekige driehoek">
+
+De driehoek met rechthoekszijden (legs) $a = \sqrt 3/4$ en $b = 1/4$ heeft schuine zijde $A = \sqrt{3/16 + 1/16} = \frac{1}{2}$ en $\tan\phi = b/a = 1/\sqrt 3$, dus $\phi = \pi/6 = 0.5236$.
+
+</Step>
+
+<Step title="Tweede weg: de poolvorm">
+
+Het getal $\sqrt 3 + i$ heeft modulus $2$ en argument $\pi/6$ (weer dezelfde driehoek), dus $\sqrt 3 + i = 2e^{i\pi/6}$. Dan
+
+<Formula label="Polaire weg" tex="\frac{e^{3it}}{\sqrt 3 + i} = \frac{e^{3it}}{2e^{i\pi/6}} = \frac{1}{2}\,e^{i(3t - \pi/6)}, \qquad B = \frac{1}{2},\ \phi = \frac{\pi}{6}" cite="solutions" at="Problem 7(a), p. 2" />
+
+en het reële deel is $B\cos(3t - \phi) = \frac{1}{2}\cos(3t - \pi/6)$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De twee wegen komen overeen: $\frac{1}{2}\cos(3t - \pi/6) = \frac{1}{2}\cos 3t\cos\frac{\pi}{6} + \frac{1}{2}\sin 3t\sin\frac{\pi}{6} = \frac{\sqrt 3}{4}\cos 3t + \frac{1}{4}\sin 3t$. Bij $t = 0$ geven beide $\sqrt 3/4 = 0.4330$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal een oplossing van de differentiaalvergelijking $\dot z + 3z = e^{2it}$ van de vorm $z = we^{2it}$, waarin $w$ een complex getal is. Wat is de algemene oplossing?
+
+<Hint>
+
+Vul $z = we^{2it}$ in. De afgeleide is $\dot z = 2i\,w\,e^{2it}$.
+
+</Hint>
+
+<Hint>
+
+Na het invullen valt $e^{2it}$ weg en heb je een vergelijking voor $w$. Tel voor de algemene oplossing de algemene oplossing van $\dot z + 3z = 0$ erbij op.
+
+</Hint>
+
+<Answer id="p7-b-re" label="Het reële deel van $w$ is" value="0.2308" tolerance="0.0005" calc="p7-b-re" />
+
+<Answer id="p7-b-im" label="Het imaginaire deel van $w$ is" value="-0.1538" tolerance="0.0005" calc="p7-b-im" />
+
+<Answer id="p7-b-general" label="De algemene oplossing is $z = w\,e^{2it} +$"
+  choices={["c e^(−3t), met c een complexe constante", "c e^(3t), met c een complexe constante", "c e^(−2it), met c een complexe constante", "een constante c"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Bij een exponentiële invoer $e^{2it}$ wordt de vergelijking opgelost door een veelvoud van dezelfde exponentiële functie, omdat differentiëren $e^{2it}$ alleen met $2i$ vermenigvuldigt.
+
+<Step title="Vul in">
+
+Met $z = we^{2it}$ krijg je $\dot z = 2iw\,e^{2it}$, dus de vergelijking zegt $2iw\,e^{2it} + 3w\,e^{2it} = e^{2it}$. Deel door $e^{2it}$: $(3 + 2i)\,w = 1$.
+
+<Formula label="De coëfficiënt w" tex="w = \frac{1}{3 + 2i} = \frac{3 - 2i}{13}" cite="solutions" at="Problem 7(b), p. 2" />
+
+</Step>
+
+<Step title="De algemene oplossing">
+
+De homogene vergelijking $\dot z + 3z = 0$ heeft de oplossingen $ce^{-3t}$. Tel op:
+
+<Formula label="Algemene oplossing" tex="z = \frac{3 - 2i}{13}\,e^{2it} + c\,e^{-3t}" cite="solutions" at="Problem 7(b), p. 2" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$\dfrac{3 - 2i}{13}(3 + 2i) = \dfrac{9 + 4}{13} = 1$, dus $(3 + 2i)w = 1$. Het reële deel van $w$ is $3/13 = 0.2308$ en het imaginaire deel is $-2/13 = -0.1538$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Bepaal een oplossing van $\dot x + 3x = \cos 2t$ door deze vergelijking in verband te brengen met die van onderdeel (b). Wat is de algemene oplossing?
+
+<Hint>
+
+$\cos 2t$ is het reële deel van $e^{2it}$. De vergelijking heeft reële coëfficiënten, dus het reële deel van een oplossing van de complexe vergelijking is een oplossing van de reële.
+
+</Hint>
+
+<Hint>
+
+Neem het reële deel van $\dfrac{3 - 2i}{13}\bigl(\cos 2t + i\sin 2t\bigr)$.
+
+</Hint>
+
+<Answer id="p7-c-xp" label="Een particuliere oplossing is $x_p =$" expr="(3*cos(2*t) + 2*sin(2*t))/13"
+  vars={{ t: [0.1, 1.4] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "(3*cos(2*t) - 2*sin(2*t))/13", hint: "Vul de formule in in ẋ + 3x bij t = 0: je krijgt 5/13, niet 1. Controleer het teken van de sinusterm: het reële deel van (3 − 2i)(cos 2t + i sin 2t) heeft een plusteken voor de sinus." },
+    { expr: "(2*cos(2*t) + 3*sin(2*t))/13", hint: "Vul de formule in in ẋ + 3x bij t = 0: je krijgt 12/13, niet 1. De getallen 3 en 2 horen andersom." },
+    { expr: "cos(2*t)/3", hint: "Dat zou 3x = cos 2t oplossen. De term ẋ is niet nul: het is de afgeleide van de cosinus en geeft een sinus." }
+  ]} />
+
+<Answer id="p7-c-amp" label="De amplitude van $x_p$, geschreven als $A\cos(2t - \phi)$, is $A =$" value="0.2774" tolerance="0.001" calc="p7-c-amp" />
+
+<Solution>
+
+**Het idee.** Als $z$ de vergelijking $\dot z + 3z = e^{2it}$ oplost en $x = \operatorname{Re}\,z$, dan geeft het reële deel van de vergelijking $\dot x + 3x = \cos 2t$, omdat $3$ reëel is en je het reële deel nemen en differentiëren mag verwisselen.
+
+<Step title="Neem het reële deel">
+
+Volgens onderdeel (b) is $z_p = \dfrac{3 - 2i}{13}\,(\cos 2t + i\sin 2t)$. Het reële deel daarvan is $\dfrac{3\cos 2t + 2\sin 2t}{13}$: het product van $-2i$ en $i\sin 2t$ is $+2\sin 2t$.
+
+<Formula label="Een particuliere oplossing" tex="x_p = \frac{1}{13}\bigl(3\cos 2t + 2\sin 2t\bigr)" cite="solutions" at="Problem 7(c), p. 2" />
+
+</Step>
+
+<Step title="De algemene oplossing">
+
+Tel de oplossingen $ce^{-3t}$ van de homogene vergelijking erbij op, nu met een reële constante $c$:
+
+<Formula label="Algemene oplossing" tex="x = \frac{1}{13}\bigl(3\cos 2t + 2\sin 2t\bigr) + c\,e^{-3t}" cite="solutions" at="Problem 7(c), p. 2" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = 0$ is $x_p = 3/13$ en $\dot x_p = 4/13$ (de afgeleide is $\frac{1}{13}(-6\sin 2t + 4\cos 2t)$), dus $\dot x_p + 3x_p = \frac{4}{13} + \frac{9}{13} = 1 = \cos 0$. De amplitude is de lengte van de vector $(3, 2)/13$: $\sqrt{13}/13 = 1/\sqrt{13} = 0.2774$. Ze is ook $|w| = 1/|3 + 2i|$, zoals de polaire weg van onderdeel (a) zegt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen oefeningen van deel I van MIT
+
+Deel I van Problem Set 2 van MIT (bij MIT 24 punten, hier niet gescoord) is een lijst korte oefeningen. De meeste komen uit de "18.03 Notes and Exercises" van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak, met uitwerkingen van de oefeningen die niet met een sterretje zijn gemarkeerd. Ze zijn hier niet herschreven: open [de oefeningen van sectie 2](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_2ex/) en [hun uitwerkingen](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_2sol/). Een oefeningnummer zoals 2E-9 betekent sectie 2, groep E, oefening 9. MIT gaf deze oefeningen op, dag voor dag:
+
+| Voor | Oefeningen in de Notes |
+|---|---|
+| Opgave 5 van MIT: complexe getallen en eenheidswortels (roots of unity), de les over [complexe getallen en complexe exponentiële functies](/courses/18-03/complex-exponentials) | 2E-1, 2E-2, 2E-7 |
+| Opgave 6 van MIT: complexe exponentiële functies, dezelfde les | 2E-9, 2E-10 |
+| Opgave 7 van MIT: harmonische respons van de eerste orde, de lessen over [sinusvormige invoer](/courses/18-03/sinusoidal-input-response) en [het samennemen van een cosinus en een sinus](/courses/18-03/sinusoids-and-linear-models) | 2E-15 (een integraal met complexe exponentiële functies) |
+
+Het blad zelf heeft in deel I ook twee korte eigen oefeningen van MIT: Opgave 6(b), die je vraagt drie sommen van een cosinus en een sinus te schrijven als één cosinus $A\cos(\omega t - \phi)$ door een rechthoekige driehoek te tekenen, en Opgave 7(b), die je vraagt $\dot x + 2x = e^{3t}$ op te lossen en de complexe vergelijking met $e^{3it}$ in het rechterlid. Ze zijn niet herschreven; ze staan op [het blad van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_ps2pdf/), dat de antwoorden geeft.
+
+Deel I van MIT heeft ook drie oefeningen uit het leerboek van het vak (Edwards en Penney), voor de les over [het oplossen van lineaire vergelijkingen van de eerste orde](/courses/18-03/linear-first-order-equations). Het leerboek heeft geen open licentie en wordt op deze site niet gebruikt, dus ze horen niet bij deze pagina.

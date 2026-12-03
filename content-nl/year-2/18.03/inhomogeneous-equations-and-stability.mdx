@@ -1,0 +1,125 @@
+---
+translatedFrom: "0ac94a545049"
+status: reviewed
+title: "Inhomogene vergelijkingen, particuliere oplossingen en stabiliteit"
+summary: "De inhomogene vergelijking y″ + p(x)y′ + q(x)y = f(x) heeft een invoer f (signaal, aandrijvende term of stoorterm) en een respons y. Haar modellen zijn een systeem van veer, massa en demper dat door een uitwendige kracht wordt geduwd, en een RLC-kring die door een elektromotorische kracht wordt aangedreven. Schrijf je haar als Ly = f, dan is elke oplossing y = y_p + y_c: een willekeurige particuliere oplossing plus de homogene oplossing c₁y₁ + c₂y₂ van de bijbehorende homogene vergelijking. Het bewijs gebruikt alleen de lineariteit van L. De oplossingsformule voor de eerste orde past in hetzelfde patroon. Bij constante coëfficiënten is de vergelijking stabiel als c₁y₁ + c₂y₂ naar 0 gaat voor elke c₁ en c₂; dan is y_c een transiënt deel en y_p de stationaire oplossing. Geval voor geval blijkt dat precies zo te zijn als alle karakteristieke wortels een negatief reëel deel hebben."
+quiz:
+  - question: "Elke oplossing van $Ly = f(x)$ heeft de vorm…"
+    choices: ["$y_p + c_1y_1 + c_2y_2$, met $y_p$ een willekeurige oplossing van $Ly = f$", "alleen $c_1y_1 + c_2y_2$", "alleen $y_p$", "$y_p\\cdot(c_1y_1 + c_2y_2)$"]
+    explanation: "Als $u$ een oplossing is, dan is $L(u - y_p) = f - f = 0$, dus $u - y_p$ is een oplossing van de homogene vergelijking."
+  - question: "Is $y'' - y' + 2y = 0$ stabiel?"
+    choices: ["Nee: de wortels $\\frac{1 \\pm i\\sqrt7}{2}$ hebben een positief reëel deel", "Ja: de wortels hebben een negatief reëel deel", "Ja: de coëfficiënten zijn constant", "Nee: de wortels zijn reëel en positief"]
+    explanation: "$r^2 - r + 2 = 0$ geeft $r = \\frac{1 \\pm \\sqrt{1 - 8}}{2}$, met reëel deel $\\frac12 > 0$: de oplossingen groeien."
+  - question: "Bij een stabiele vergelijking is de particuliere oplossing $y_p$…"
+    choices: ["de stationaire oplossing, wat overblijft als $t \\to \\infty$", "het transiënte deel", "altijd nul", "bepaald door de beginwaarden"]
+    explanation: "Het homogene deel, dat de beginwaarden bevat, sterft uit; $y_p$ blijft over."
+flashcards:
+  - front: "Structuur van de oplossingen van $Ly = f$"
+    back: "$y = y_p + y_c$: een particuliere oplossing (een willekeurige) plus de homogene oplossing $c_1y_1 + c_2y_2$ van $Ly = 0$."
+  - front: "Stabiele vergelijking"
+    back: "$y'' + Ay' + By = f(t)$ is stabiel als $c_1y_1 + c_2y_2 \\to 0$ voor alle $c_1$, $c_2$; dan is $y_c$ het transiënte deel en $y_p$ de stationaire toestand."
+  - front: "Stabiliteitscriterium"
+    back: "Stabiel precies wanneer alle karakteristieke wortels een negatief reëel deel hebben."
+leadsTo:
+  - "Methoden om een particuliere oplossing te vinden als de invoer een exponentiële functie of een sinusoïde is."
+---
+
+Na [de theorie van de homogene vergelijking](/courses/18-03/linear-operators-and-wronskian) begint het college echt aan de inhomogene vergelijking (transcript, pagina 1).
+
+## De inhomogene vergelijking
+
+Zet een functie in het rechterlid (transcript, pagina 1):
+
+<Formula label="Inhomogene vergelijking" tex="y'' + p(x)\,y' + q(x)\,y = f(x)" cite="reading1" at="p. 1" />
+
+Vaak is $x$ de tijd. Het rechterlid heet de **invoer** (input), het signaal (signal), de aandrijvende term (driving term) of de stoorterm (forcing term), afhankelijk van het vak; de oplossing is de **respons** (response), of uitvoer (output), zoals bij vergelijkingen van de eerste orde (pagina 1). De **bijbehorende homogene vergelijking** (associated homogeneous equation), ook wel de gereduceerde vergelijking (reduced equation), met nul in het rechterlid, is een wezenlijk deel van de oplossing (pagina 1). Haar algemene oplossing $c_1y_1 + c_2y_2$ heet de **homogene oplossing** (complementary solution), geschreven als $y_c$ (of $y_h$, van homogeen) (pagina 2).
+
+## Twee modellen
+
+**Het systeem van veer, massa en demper (spring–mass–dashpot) met een uitwendige kracht** (transcript, pagina's 2–3). De wet van Newton met de veerkracht (spring force) $-kx$, de dempingskracht (damping force) $-bx'$ en een kracht van buitenaf $f(t)$ (bijvoorbeeld een elektromagneet die aan een vracht ijzererts trekt) geeft
+
+<Formula label="Gedwongen veer" tex="m\,x'' + b\,x' + k\,x = f(t)" cite="reading1" at="p. 2" />
+
+Met $f = 0$ is het systeem **passief** (passive): eenmaal op gang gebracht doet het uit zichzelf wat het wil. Met $f \ne 0$ wordt het van buitenaf **gedwongen** (forced): een ander probleem, maar het passieve gedrag blijft een deel van de oplossing (pagina's 3–4).
+
+**De RLC-kring** (RLC circuit; pagina's 4–5). Een zelfinductie (inductance) $L$, in de vorm van een spoel (coil), een weerstand (resistance) $R$ en een capaciteit (capacitance) $C$, aangedreven door een elektromotorische kracht (electromotive force) $E(t)$: een batterij of een wisselspanningsbron. De spanningswet van Kirchhoff (Kirchhoff's voltage law) telt de spanningsvallen $Li'$, $Ri$ en $q/C$ op, waarin $i$ de stroom (current) is en $q$ de lading (charge), met $q' = i$ (pagina's 4–5). Differentiëren elimineert $q$ (pagina 5):
+
+<Formula label="RLC-kring" tex="L\,i' + R\,i + \frac{q}{C} = E(t), \qquad L\,i'' + R\,i' + \frac{i}{C} = E'(t)" cite="reading1" at="pp. 4–5" />
+
+In het rechterlid staat nu de afgeleide van de elektromotorische kracht, dus een batterij geeft het passieve, homogene geval (pagina 5). Aan zichzelf overgelaten ontlaadt een geladen condensator (capacitor) zich via de kring, heen en weer slingerend als de kring ondergedempt (underdamped) is, totdat de stroom uitsterft; normaal drijf je de kring in plaats daarvan aan (pagina's 5–6). (Hier is $L$ de zelfinductie; hieronder is het weer de operator.)
+
+## De structuur van de oplossingen
+
+Schrijf de vergelijking met de lineaire operator (linear operator) $L = D^2 + pD + q$ als $Ly = f(x)$ (transcript, pagina 6). De hoofdstelling (pagina's 6–7):
+
+<Formula label="Algemene oplossing van de inhomogene vergelijking" tex="y = y_p + y_c = y_p + c_1y_1 + c_2y_2" cite="reading1" at="pp. 6–7" />
+
+waarin $y_1$, $y_2$ onafhankelijke oplossingen zijn van de homogene vergelijking en $y_p$ een **particuliere oplossing** (particular solution) is van $Ly = f$. "Particulier" betekent **een willekeurige** oplossing: elk van die oplossingen volstaat, en niemand heeft een beter woord gevonden (pagina 7). Oplossen gaat dus in twee stappen: vind $y_c$ uit de gereduceerde vergelijking en vind daarna één $y_p$ (pagina 7).
+
+**Bewijs** (pagina's 7–9), dat alleen de lineariteit gebruikt en dus voor elke orde werkt:
+
+1. Dit zijn allemaal oplossingen: $L(y_p + c_1y_1 + c_2y_2) = Ly_p + L(c_1y_1 + c_2y_2) = f + 0 = f$ (pagina 8).
+2. Er zijn geen andere: als $Lu = f$, dan is $L(u - y_p) = Lu - Ly_p = f - f = 0$, dus $u - y_p$ is een oplossing van de homogene vergelijking en gelijk aan $\tilde c_1y_1 + \tilde c_2y_2$ voor zekere constanten. Dus is $u = y_p + \tilde c_1y_1 + \tilde c_2y_2$ niet nieuw (pagina's 8–9).
+
+Bij constante coëfficiënten (constant coefficients) ken je $y_c$ al uit exponentiële functies, sinussen en cosinussen, dus blijft er over: één $y_p$ vinden. Dat kost de volgende twee weken: operatormethoden voor gangbare invoerfuncties, reeksen van Fourier (Fourier series), reeks- of benaderingsmethoden en, als alles faalt, een computer (pagina's 9–10).
+
+## Het geval van de eerste orde opnieuw bekeken
+
+Voor $y' + ky = q(t)$ was de oplossing (transcript, pagina 10)
+
+<Formula label="Oplossing van de eerste orde" tex="y = e^{-kt}\int q(t)\,e^{kt}\,dt + C\,e^{-kt}" cite="reading1" at="p. 10" />
+
+De term $Ce^{-kt}$ is een oplossing van $y' + ky = 0$: het is $y_c$. De eerste term is een $y_p$, als je de onbepaalde integraal als één functie neemt, of haar bepaald maakt van 0 tot $t$ (pagina's 10–11). Voor $k > 0$ is $y_c$ het **transiënte deel** (transient), dat de beginwaarde bevat en uitsterft, en is $y_p$ de **stationaire oplossing** (steady-state solution) die alle oplossingen naderen. Voor $k < 0$ groeit $y_c$ en overheerst het, en heeft deze analyse geen betekenis (pagina's 11–12).
+
+## Stabiliteit
+
+Neem nu constante coëfficiënten en de tijd als variabele (transcript, pagina 12):
+
+<Formula label="Inhomogene vergelijking met constante coëfficiënten" tex="y'' + Ay' + By = f(t)" cite="reading1" at="p. 12" />
+
+In $y = y_p + c_1y_1 + c_2y_2$ bevatten de constanten de beginwaarden. Dezelfde splitsing in stationaire toestand en transiënt deel werkt precies wanneer (pagina's 12–13)
+
+<Formula label="Stabiliteit" tex="c_1y_1 + c_2y_2 \to 0 \text{ als } t \to \infty \text{ voor alle } c_1, c_2" cite="reading1" at="p. 13" />
+
+Dan heet de vergelijking **stabiel** (stable), sommigen zeggen asymptotisch stabiel (asymptotically stable): $c_1y_1 + c_2y_2$ is het transiënte deel en $y_p$ de stationaire oplossing, wat blijft als de rest verdwenen is (pagina 13). Alleen de gereduceerde vergelijking doet hiervoor ter zake (pagina 15).
+
+**Geval voor geval** (pagina's 14–15):
+
+- Verschillende reële wortels (roots): $c_1e^{r_1t} + c_2e^{r_2t} \to 0$ voor alle $c_1$, $c_2$ precies wanneer $r_1 < 0$ en $r_2 < 0$. Een wortel nul zou een constante geven, en die gaat niet naar 0. (Het transcript geeft het goede antwoord, maar noemt als reden dat de constante "naar nul zal gaan", pagina 15.)
+- Een dubbele wortel (double root): $(c_1 + c_2t)e^{r_1t} \to 0$ precies wanneer $r_1 < 0$; de functie kan eerst stijgen, maar de exponentiële functie wint. Met $r_1 = 0$ groeit $c_1 + c_2t$ (als $c_2 \ne 0$).
+- Complexe wortels $a \pm bi$: $e^{at}(c_1\cos bt + c_2\sin bt)$; wat tussen haakjes staat is een zuivere trilling, dus alles hangt af van de exponentiële functie: $a < 0$.
+
+Samengevat in één regel (pagina's 15–16):
+
+<Formula label="Stabiliteitscriterium" tex="\mathrm{Re}\,r < 0 \text{ voor elke karakteristieke wortel } r" cite="reading1" at="pp. 15–16" />
+
+Bij reële wortels is het reële deel (real part) de wortel zelf; alleen in het complexe geval is het de $a$ (pagina 16). Het college belooft ook een voorwaarde die direct in de coëfficiënten $A$ en $B$ is uitgedrukt (pagina 14), maar de opname stopt voordat die gegeven wordt.
+
+<Plot variable="t" domain={[0, 6]} range={[0, 2.6]} xLabel="t" yLabel="y"
+  curves={[
+    { expr: "2 - exp(-t)*(2*cos(2*t) + sin(2*t))", label: "y" },
+    { expr: "2 + 0*t", label: "stationair", dash: true }
+  ]}
+  caption="De stabiele vergelijking $y'' + 2y' + 5y = 10$, vanuit rust gestart bij $y = 0$: $y = 2 - e^{-t}(2\cos 2t + \sin 2t)$, berekend uit $y_p = 2$ plus de homogene oplossing die aan $y(0) = y'(0) = 0$ is aangepast. De oplossing schiet door tot ongeveer 2,42 bij $t = \pi/2$, en het transiënte deel sterft uit, zodat de stationaire toestand overblijft." />
+
+<WorkedExample title="Stabiel of niet?">
+<Problem>
+(a) Los $y'' + 3y' + 2y = 6$ op en zeg wat alle oplossingen naderen. (b) Is $y'' - y' + 2y = \cos t$ stabiel? (c) Een RLC-kring heeft $L = 0.5$ H, $R = 4$ Ω en $C = 0.02$ F. Is de vergelijking voor de stroom stabiel?
+</Problem>
+<Step title="(a) Een constante invoer">
+Een constante $y_p = 3$ werkt, want $2 \cdot 3 = 6$. De wortels van $r^2 + 3r + 2 = (r + 1)(r + 2)$ zijn $-1$ en $-2$, dus $y = 3 + c_1e^{-t} + c_2e^{-2t}$. Beide wortels zijn negatief: de vergelijking is stabiel, en elke oplossing nadert de stationaire toestand 3.
+</Step>
+<Step title="(b) Een positief reëel deel">
+$r^2 - r + 2 = 0$ geeft $r = \frac{1 \pm i\sqrt7}{2}$, met reëel deel $\frac12 > 0$. Niet stabiel: de homogene oplossing groeit als $e^{t/2}$, dus er is geen stationaire toestand die genaderd wordt.
+</Step>
+<Step title="(c) De kring">
+$0.5\,i'' + 4\,i' + 50\,i = E'(t)$, dus $r^2 + 8r + 100 = 0$ en $r = -4 \pm \sqrt{16 - 100} = -4 \pm 9.17i$. Het reële deel $-4$ is negatief: stabiel, een ondergedempte kring.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $Ly = f$: invoer $f$, respons $y$; de bijbehorende homogene vergelijking heeft de homogene oplossing $y_c = c_1y_1 + c_2y_2$.
+- Elke oplossing is $y_p + y_c$, met $y_p$ een willekeurige particuliere oplossing; het bewijs gebruikt alleen de lineariteit.
+- Stabiel: $y_c \to 0$ voor alle constanten; dan is $y_c$ het transiënte deel en $y_p$ de stationaire toestand.
+- Stabiel precies wanneer alle karakteristieke wortels een negatief reëel deel hebben.

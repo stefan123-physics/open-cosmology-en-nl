@@ -1,0 +1,122 @@
+---
+translatedFrom: "e6e1b25a6640"
+status: reviewed
+title: "Lineaire operatoren, de wronskiaan en genormeerde oplossingen"
+summary: "Waarom is c₁y₁ + c₂y₂ de algemene oplossing van de lineaire homogene vergelijking y″ + p(x)y′ + q(x)y = 0? Schrijf je de vergelijking als Ly = 0, met de lineaire operator L = D² + pD + q, dan volgt het superpositiebeginsel uit de lineariteit alleen: L(c₁y₁ + c₂y₂) = c₁Ly₁ + c₂Ly₂ = 0. Aan beginwaarden y(x₀) = a, y′(x₀) = b kun je voldoen als de wronskiaan W(y₁, y₂) = y₁y₂′ − y₂y₁′ in x₀ niet nul is; voor twee oplossingen is ze óf identiek nul, óf nergens nul. De genormeerde oplossingen Y₁, Y₂, met Y₁(0) = 1, Y₁′(0) = 0 en Y₂(0) = 0, Y₂′(0) = 1, lossen elk beginwaardeprobleem in één keer op als aY₁ + bY₂ (voor y″ − y = 0 zijn ze cosh x en sinh x). De existentie- en uniciteitsstelling laat dan zien dat elke oplossing deze vorm heeft."
+quiz:
+  - question: "Welke eigenschap van $L = D^2 + pD + q$ bewijst het superpositiebeginsel?"
+    choices: ["De lineariteit: $L(u_1 + u_2) = Lu_1 + Lu_2$ en $L(cu) = cLu$", "De productregel", "Dat $p$ en $q$ constant zijn", "Dat $L$ inverteerbaar is"]
+    explanation: "$L(c_1y_1 + c_2y_2) = c_1Ly_1 + c_2Ly_2 = 0$ gebruikt alleen de twee lineariteitsregels."
+  - question: "Wat is de wronskiaan van $\\cos x$ en $\\sin x$?"
+    choices: ["$1$", "$0$", "$\\cos 2x$", "$-1$"]
+    explanation: "$\\cos x\\cdot\\cos x - \\sin x\\cdot(-\\sin x) = \\cos^2x + \\sin^2x = 1$."
+  - question: "Met genormeerde oplossingen $Y_1$, $Y_2$ in 0 is de oplossing met $y(0) = 4$, $y'(0) = -1$…"
+    choices: ["$4Y_1 - Y_2$", "$-Y_1 + 4Y_2$", "$4Y_1 + Y_2$", "$Y_1 + Y_2$"]
+    explanation: "De beginwaarde is de coëfficiënt van $Y_1$ en de beginhelling de coëfficiënt van $Y_2$."
+flashcards:
+  - front: "Lineaire operator"
+    back: "$L(u_1 + u_2) = Lu_1 + Lu_2$ en $L(cu) = cLu$. De vergelijking $y'' + py' + qy = 0$ is $Ly = 0$ met $L = D^2 + pD + q$."
+  - front: "De wronskiaan en haar tweedeling"
+    back: "$W(y_1, y_2) = y_1y_2' - y_2y_1'$. Voor twee oplossingen van $y'' + py' + qy = 0$ ($p$, $q$ continu) is ze óf nul voor alle $x$, óf nul voor geen enkele $x$."
+  - front: "Genormeerde oplossingen in 0"
+    back: "$Y_1(0) = 1$, $Y_1'(0) = 0$; $Y_2(0) = 0$, $Y_2'(0) = 1$. De oplossing met $y(0) = a$, $y'(0) = b$ is $aY_1 + bY_2$."
+leadsTo:
+  - "De algemene theorie van inhomogene vergelijkingen, gebouwd op dezelfde lineaire operator."
+---
+
+Dit college is theoretisch, maar sommige van zijn ideeën horen bij de belangrijkste van het vak (transcript, pagina 1). Het doel is uit te leggen waarom het recept van [college 9](/courses/18-03/second-order-constant-coefficients) en [college 10](/courses/18-03/damped-oscillations) alle oplossingen geeft, voor de algemene lineaire homogene vergelijking (linear homogeneous equation)
+
+<Formula label="Lineaire homogene vergelijking" tex="y'' + p(x)\,y' + q(x)\,y = 0" cite="reading1" at="pp. 1–2" />
+
+waarvan de coëfficiënten (coefficients) niet constant hoeven te zijn.
+
+## Onafhankelijkheid en de twee vragen
+
+$y_1$ en $y_2$ zijn **onafhankelijk** (independent) als geen van beide een constant veelvoud van de andere is (transcript, pagina 1). Beide helften zijn nodig: als $y_1 = 0$ en $y_2$ niet, dan is $y_2$ geen veelvoud van $y_1$, maar $y_1 = 0\cdot y_2$ is wel een veelvoud van $y_2$, en zo'n paar mag niet meetellen (pagina 1). De bewering is dat de oplossingen precies de **lineaire combinaties** (linear combinations) $c_1y_1 + c_2y_2$ zijn (pagina's 1, 5). Dat valt uiteen in twee vragen (pagina's 1–2):
+
+1. Waarom zijn alle $c_1y_1 + c_2y_2$ oplossingen?
+2. Waarom zijn dit alle oplossingen?
+
+## Lineaire operatoren en superpositie
+
+Herschrijf de vergelijking met de differentiatieoperator (differentiation operator) $D$, zodat $y'' = D^2y$ en $y' = Dy$, en haal formeel $y$ buiten haakjes (transcript, pagina's 2–3):
+
+<Formula label="Operatorvorm" tex="D^2y + p\,Dy + q\,y = 0, \qquad (D^2 + pD + q)\,y = 0, \qquad Ly = 0" cite="reading1" at="pp. 2–3" />
+
+Dit is een verkorte schrijfwijze (shorthand): $D$ wordt op $y$ toegepast, niet ermee vermenigvuldigd (pagina 3). Zie $L$ als een zwarte doos (black box) die een functie van $x$ opneemt en er een andere afgeeft. $Lu$ berekenen is makkelijk; de vergelijking oplossen is het omgekeerde probleem (inverse problem): vinden wat je erin moet stoppen zodat er nul uitkomt (pagina 3).
+
+$L$ is een **lineaire operator** (linear operator): voor functies $u_1$, $u_2$, $u$ en een constante $c$ geldt (pagina's 3–4)
+
+<Formula label="Lineariteitsregels" tex="L(u_1 + u_2) = Lu_1 + Lu_2, \qquad L(cu) = c\,Lu" cite="reading1" at="p. 4" />
+
+$D$ zelf is lineair: dit zijn de eerste regels van de differentiaalrekening, $(u_1 + u_2)' = u_1' + u_2'$ en $(cu)' = cu'$. De productregel (product rule) speelt hier geen rol (pagina's 4–5). Dat $L = D^2 + pD + q$ lineair is, is een huiswerkopgave (pagina 5).
+
+**Superpositiebeginsel** (superposition principle; pagina's 5–6). Als $y_1$ en $y_2$ oplossingen zijn van $Ly = 0$, dan is elke lineaire combinatie dat ook:
+
+<Formula label="Bewijs van de superpositie" tex="L(c_1y_1 + c_2y_2) = c_1\,Ly_1 + c_2\,Ly_2 = c_1\cdot 0 + c_2\cdot 0 = 0" cite="reading1" at="p. 6" />
+
+Invullen en alle termen uitwerken zou ook werken, maar zou niet laten zien *waarom*: het enige wat je gebruikt, is dat $L$ lineair is (pagina 6). Het argument werkt voor lineaire homogene vergelijkingen van elke orde (pagina 2).
+
+## Beginwaarden en de wronskiaan
+
+Vraag 2 wordt aangepakt via het beginwaardeprobleem (initial value problem; transcript, pagina 6). Kun je bij gegeven $y(x_0) = a$ en $y'(x_0) = b$ de constanten altijd zo kiezen dat het klopt (pagina 7)? Invullen van $y = c_1y_1 + c_2y_2$ geeft (pagina's 7–8)
+
+<Formula label="Vergelijkingen voor de constanten" tex="c_1\,y_1(x_0) + c_2\,y_2(x_0) = a, \qquad c_1\,y_1'(x_0) + c_2\,y_2'(x_0) = b" cite="reading1" at="p. 8" />
+
+een stelsel van twee lineaire vergelijkingen (simultaneous linear equations) waarvan de **onbekenden $c_1$ en $c_2$ zijn**, hoe verwarrend dat ook is, terwijl de vier waarden van $y_1$, $y_2$ en hun afgeleiden gewoon getallen zijn (pagina's 8–9). Uit 18.02 weet je dat het stelsel oplosbaar is zodra de determinant van de coëfficiënten niet nul is (pagina 9). Die determinant is de **wronskiaan** (Wronskian; pagina 9):
+
+<Formula label="Wronskiaan" tex="W(y_1, y_2) = \begin{vmatrix} y_1 & y_2 \\ y_1' & y_2' \end{vmatrix} = y_1y_2' - y_2y_1'" cite="reading1" at="pp. 9–10" />
+
+een functie van $x$, die je berekent zodra je $y_1$ en $y_2$ kent (pagina 9; de uitgeschreven vorm komt van deze pagina). Als $y_1$ en $y_2$ afhankelijk (dependent) waren, $y_2 = cy_1$, dan zouden de kolommen evenredig zijn en zou $W = 0$ zijn voor elke $x$ (pagina 10). De stelling, een huiswerkopgave met een methode die van Abel komt (pagina's 10–11):
+
+**Stelling.** Als $y_1$ en $y_2$ oplossingen zijn van $y'' + p(x)y' + q(x)y = 0$, met $p$ en $q$ continu, dan is óf $W(y_1, y_2) = 0$ voor alle $x$, óf $W(y_1, y_2)$ is nergens nul.
+
+Voor onafhankelijke oplossingen geldt het tweede (die stap gebruikt ook de uniciteitsstelling (uniqueness theorem) hieronder; het college neemt hem voor waar aan, pagina 11), dus de constanten zijn bij elke $x_0$ te vinden. (Het college noemt het tragische verhaal van Abel: hij stierf op zijn 26e, zonder dat zijn werk tijdens zijn leven erkend werd, en is nu de grootste cultuurheld van Noorwegen, pagina 11. Hij leefde van 1802 tot 1829; de jaartallen in het transcript zijn verminkt.)
+
+## Genormeerde oplossingen
+
+Elk ander paar $u_1$, $u_2$ van onafhankelijke oplossingen, zelf lineaire combinaties van $y_1$ en $y_2$, geeft precies dezelfde familie oplossingen (transcript, pagina 11). De oplossingen die je het eerst vindt ($e^x$ en $e^{2x}$, bijvoorbeeld) zijn niet altijd de handigste (pagina's 11–12). De **genormeerde oplossingen** (normalized solutions) in 0 zijn de oplossingen met de eenvoudigste beginwaarden (initial values; pagina 12):
+
+<Formula label="Genormeerde oplossingen" tex="Y_1(0) = 1,\; Y_1'(0) = 0; \qquad Y_2(0) = 0,\; Y_2'(0) = 1" cite="reading1" at="p. 12" />
+
+**Voorbeelden** (pagina's 12–14). Voor $y'' + y = 0$ zijn $\cos x$ en $\sin x$ al $Y_1$ en $Y_2$. Voor $y'' - y = 0$ geven de karakteristieke wortels (characteristic roots) $\pm1$ de functies $e^x$ en $e^{-x}$, die niet genormeerd zijn. Neem $y = c_1e^x + c_2e^{-x}$ met $c_1 + c_2 = 1$ en $c_1 - c_2 = 0$; dat geeft $c_1 = c_2 = \frac12$, en net zo voor $Y_2$ (pagina 14):
+
+<Formula label="Genormeerde oplossingen van $y'' - y = 0$" tex="Y_1 = \frac{e^x + e^{-x}}{2} = \cosh x, \qquad Y_2 = \frac{e^x - e^{-x}}{2} = \sinh x" cite="reading1" at="p. 14" />
+
+de cosinus hyperbolicus (hyperbolic cosine) en de sinus hyperbolicus (hyperbolic sine), en een van de belangrijkste redenen dat ze in de wiskunde voorkomen (pagina 14).
+
+**Waarom ingenieurs ze graag gebruiken** (pagina's 15–16). Het beginwaardeprobleem $y(0) = a$, $y'(0) = b$ is meteen opgelost, zonder stelsel vergelijkingen:
+
+<Formula label="Oplossing van het beginwaardeprobleem" tex="y = a\,Y_1 + b\,Y_2" cite="reading1" at="p. 15" />
+
+Controle: in 0 is de waarde $a\cdot1 + b\cdot0 = a$, en de afgeleide $a\cdot0 + b\cdot1 = b$ (pagina's 15–16).
+
+## Waarom dit alle oplossingen zijn
+
+De laatste stap vraagt een grote stelling, die meestal pas helemaal aan het eind van een vak reële analyse (real analysis) wordt bewezen (transcript, pagina 16):
+
+**Existentie- en uniciteitsstelling** (existence and uniqueness theorem). Als $p$ en $q$ continu zijn voor alle $x$, dan heeft de vergelijking $y'' + py' + qy = 0$ precies één oplossing met gegeven waarden $y(0)$ en $y'(0)$ (pagina 16).
+
+Neem nu een willekeurige oplossing $u(x)$, met beginwaarden $u(0) = a$ en $u'(0) = b$ (pagina 17). De combinatie $aY_1 + bY_2$ is een oplossing met dezelfde beginwaarden. Door de uniciteit moet $u$ die combinatie zijn. Elke oplossing is dus een lineaire combinatie van $Y_1$ en $Y_2$, en daarmee van $y_1$ en $y_2$, omdat de twee families dezelfde zijn (pagina 17).
+
+<WorkedExample title="Wronskianen en een genormeerd paar">
+<Problem>
+(a) Bepaal de wronskiaan van $e^{-at}$ en $te^{-at}$, de twee oplossingen van de kritisch gedempte (critically damped) vergelijking. (b) Bepaal voor $y'' - 4y = 0$ de wronskiaan van $e^{2x}$ en $e^{-2x}$, en de genormeerde oplossingen in 0. (c) Los $y'' - 4y = 0$ op met $y(0) = 3$, $y'(0) = -2$.
+</Problem>
+<Step title="(a) Kritische demping">
+$W = e^{-at}(e^{-at} - ate^{-at}) - te^{-at}(-ae^{-at}) = e^{-2at}$, nergens nul: de twee oplossingen zijn onafhankelijk.
+</Step>
+<Step title="(b) Genormeerd paar">
+$W = e^{2x}(-2e^{-2x}) - e^{-2x}(2e^{2x}) = -4$, nergens nul. Uit $c_1e^{2x} + c_2e^{-2x}$: $Y_1$ vraagt $c_1 + c_2 = 1$, $2c_1 - 2c_2 = 0$, dus $Y_1 = \cosh 2x$; $Y_2$ vraagt $c_1 + c_2 = 0$, $2c_1 - 2c_2 = 1$, dus $Y_2 = \frac12\sinh 2x$.
+</Step>
+<Step title="(c) Het beginwaardeprobleem">
+$y = 3Y_1 - 2Y_2 = 3\cosh 2x - \sinh 2x$. Controle: $y(0) = 3\cosh 0 = 3$, $y'(0) = 6\sinh 0 - 2\cosh 0 = -2$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $y'' + py' + qy = 0$ is $Ly = 0$ met de lineaire operator $L = D^2 + pD + q$; superpositie volgt uit de lineariteit alleen.
+- Aan beginwaarden kun je voldoen als de wronskiaan $y_1y_2' - y_2y_1'$ niet nul is; voor twee oplossingen is ze altijd nul of nergens nul.
+- Met de genormeerde oplossingen $Y_1$, $Y_2$ is de oplossing van het beginwaardeprobleem $aY_1 + bY_2$.
+- Door existentie en uniciteit is elke oplossing een lineaire combinatie van twee onafhankelijke oplossingen.

@@ -1,0 +1,912 @@
+---
+translatedFrom: "e34874dc9a38"
+status: reviewed
+title: "Opgavenset 3: jacht op oryxen, lineariseren bij een evenwicht, een saloondeur en haar demping"
+summary: Vier opgaven over autonome vergelijkingen van de eerste orde en over de gedempte veer. Je bestudeert een logistische populatie oryxen waarop met een constant tempo wordt gejaagd, bepaalt wanneer er evenwichten zijn en welke stabiel zijn, schetst de vijf soorten oplossingen en lineariseert bij de stabiele populatie; daarna volg je hoe een saloondeur zwaait in de drie gevallen van demping, met reële wortels (zwaait de deur door het kozijn?), een dubbele wortel en complexe wortels (hoe snel trilt ze?).
+---
+
+Deze set oefent [autonome vergelijkingen van de eerste orde (first-order autonomous equations)](/courses/18-03/autonomous-equations), daarna de gedempte veer (damped spring) van [vergelijkingen van de tweede orde met constante coëfficiënten (second-order equations with constant coefficients)](/courses/18-03/second-order-constant-coefficients) en [complexe karakteristieke wortels (complex characteristic roots)](/courses/18-03/damped-oscillations). Ze volgt Problem Set 3 van MIT, in onze eigen woorden. MIT deelde het blad in twee helften uit; daarom heeft OpenCourseWare er twee bestanden voor.
+
+De set van MIT heeft twee delen. Deel II bevat de vier eigen opgaven van MIT (60 punten), hieronder uitgeschreven met hints en uitwerkingen van onszelf, gebaseerd op de gepubliceerde uitwerkingen van MIT. Deel I is een lijst korte oefeningen, de meeste uit de "18.03 Notes and Exercises" van MIT, die hier niet herschreven zijn: de laatste paragraaf van deze pagina somt ze op, met links. MIT nummert de opgaven 8, 9, 11 en 12 (de opgavenummers van MIT volgen de hele periode de collegenummers, en college 10 van MIT was een tentamen, dus er is geen Opgave 10), en deze pagina houdt die nummers aan.
+
+MIT geeft bij elke opgave de dag van het college waar ze bij hoort. Opgave 8 en 9 horen bij de colleges 8 en 9 van MIT, de autonome vergelijkingen, die op deze site [les 5](/courses/18-03/autonomous-equations) zijn (de linearisering (linearization) van Opgave 9 is wat de afsluiting "Linear vs Nonlinear" van MIT eraan toevoegt). Opgave 11 hoort bij college 11 van MIT, het model van veer, massa en demper (spring–mass–dashpot) met reële wortels, en Opgave 12 bij college 12 van MIT, complexe wortels: op deze site zijn dat [les 9](/courses/18-03/second-order-constant-coefficients) en [les 10](/courses/18-03/damped-oscillations).
+
+De opgaven van MIT zijn geschreven voor twee van de interactieve applets van het vak, de Mathlets [Phase Lines](http://math.mit.edu/mathlets/mathlets/phase-lines/) en [Damped Vibrations](http://math.mit.edu/mathlets/mathlets/damped-vibrations/). Daarmee zie je het gedrag eerst. Je kunt ze gebruiken, of elk ander hulpmiddel dat oplossingen tekent, of helemaal geen hulpmiddel: elke vraag hier kun je met pen en papier beantwoorden.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `exp(-t/2)` of `1/2 + sqrt(1/4 - a)`, en accepteert elke juiste schrijfwijze van het antwoord. Een getalvak wil een decimaal getal, geen breuk of wortel, en de vraag zegt welke eenheid en hoe nauwkeurig je waarde moet zijn: houd alle cijfers aan die je rekenmachine laat zien terwijl je rekent. De punten van elke opgave, en hun verdeling over de onderdelen, zijn die van MIT. Onderdelen waarin je iets moet uitleggen of schetsen, hebben geen antwoordvak (of alleen een vak voor een stukje ervan): vergelijk je werk met de uitwerking en beoordeel het zelf. Waar MIT een open vraag stelt, kan een vak naar één bijzonder geval ervan vragen, zoals een bepaalde beginwaarde: die bijzondere gevallen zijn onze eigen keuze, en het label van het vak zegt welk geval bedoeld is. Typ in Opgave 11 `x0` voor $x_0$ en `v0` voor $\dot x_0$. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De uitwerkingen volgen de methode van de gepubliceerde uitwerkingen van MIT. Op twee plaatsen heeft de gedrukte uitwerking van MIT een tekenfout; de tekst zegt dat daar tussen haakjes.
+
+## Opgave 8
+
+<Exercise id="p8" title="Jacht op oryxen: evenwichten, stabiliteit en de bifurcatiekromme" points={16} mit="Part II, Problem 8">
+
+De Keniaanse regering heeft een wildreservaat waarin een populatie oryxen leeft. Zonder jacht volgt de populatie de logistische vergelijking (logistic equation), met een stabiele populatie van één kilo-oryx (duizend dieren). De regering wil het effect bestuderen van verschillende jachttempo's (hunting rates) $a$, gemeten in kilo-oryx per jaar. Het model van MIT, met de populatie $y$ in kilo-oryx en de tijd $t$ in jaren, is
+
+<Formula label="De oryxpopulatie onder jacht" tex="\dot y = (1 - y)\,y - a" cite="mit" at="first half, Problem 9, p. 2" />
+
+<Part label="a" points={3}>
+
+MIT zegt dat dit een goed model van de situatie is. Leg uit waarom. (Wat zegt de vergelijking als $a = 0$? Wat voegt de term $-a$ toe?)
+
+<Hint>
+
+Vergelijk het rechterlid (right-hand side) met de logistische vergelijking $\dot y = k_0(1 - y/p)\,y$. Bij welke waarden van $k_0$ en $p$ wordt dat $(1 - y)\,y$?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Koppel elk deel van de vergelijking aan een kenmerk van het verhaal.
+
+<Step title="Zonder jacht">
+
+Voor $a = 0$ is de vergelijking $\dot y = (1 - y)\,y$. Dit is de logistische vergelijking van [de les](/courses/18-03/autonomous-equations),
+
+<Formula label="Logistische vergelijking" tex="\frac{dy}{dt} = (a - by)\,y = ay - by^2" cite="reading1" at="p. 9" />
+
+met haar twee constanten allebei gelijk aan $1$ (in de letters van de les $a = b = 1$; de letter $a$ staat in deze opgave voor het jachttempo, dus we gebruiken haar niet voor de groeisnelheid (growth rate)). Kleine populaties groeien met de groeisnelheid $\dot y \approx y$, en het evenwicht (equilibrium) is $y = 1$, één kilo-oryx, zoals het verhaal eist. De enige aanname die MIT toevoegt, is dat de groeisnelheid voor een kleine populatie $1$ per jaar is.
+
+</Step>
+
+<Step title="De jachtterm">
+
+Jagen met een constant tempo haalt elk jaar $a$ kilo-oryx weg, hoe groot de populatie ook is, en daarom krijgt de vergelijking de term $-a$. Dit is de logistische vergelijking met constante oogst (constant harvesting) van [de les](/courses/18-03/autonomous-equations), met het tempo $h = a$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $a = 0$ heeft het model de evenwichten $y = 0$ en $y = 1$, zoals het verhaal zegt. Voor $a > 0$ is het rechterlid voor alle $y$ evenveel lager, dus is de populatie altijd kleiner dan ze zonder jacht zou zijn. Zo hoort jacht te werken.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Voor welke waarden van $a$ heeft de vergelijking twee evenwichten, ofwel kritieke punten (critical points), precies één, of geen? Bepaal voor elke $a$ de kritieke punten $y$ en zeg of elk ervan stabiel (stable), instabiel (unstable) of semistabiel (semi-stable) is.
+
+<Hint>
+
+Een kritiek punt is een waarde van $y$ waarbij $\dot y = 0$. Dat is een kwadratische vergelijking (quadratic equation) in $y$, met het getal $a$ erin.
+
+</Hint>
+
+<Hint>
+
+Het aantal reële wortels van een kwadratische vergelijking hangt af van het teken van haar discriminant. Schets voor de stabiliteit de parabool (parabola) $f(y) = (1 - y)\,y - a$ en kijk waar ze boven en waar ze onder de $y$-as ligt.
+
+</Hint>
+
+<Answer id="p8-b-count" label="De waarde van $a$ waarbij de twee evenwichten samenvallen tot één (in kilo-oryx per jaar):" value="0.25" tolerance="1%" calc="p8-b-merge" />
+
+<Answer id="p8-b-upper" label="Het grootste evenwicht, voor $a$ onder die waarde:" expr="1/2 + sqrt(1/4 - a)"
+  vars={{ a: [0.02, 0.2] }}
+  names={{ a: "a" }}
+  mistakes={[
+    { expr: "1/2 - sqrt(1/4 - a)", hint: "Dat is de kleinste van de twee wortels. Welke is de grootste?" },
+    { expr: "1/2 + sqrt(1/4 + a)", hint: "Vul het in in $y^2 - y + a$, dan krijg je $2a$, niet $0$. Kijk naar het teken onder de wortel." },
+    { expr: "1/2 + sqrt(1 - 4*a)", hint: "De abc-formule (quadratic formula) geeft (1 ± √(1 − 4a))/2: de hele wortel wordt gehalveerd, niet alleen de 1." }
+  ]} />
+
+<Answer id="p8-b-kind" label="Bij de waarde van $a$ waarbij er precies één evenwicht is, is dat evenwicht"
+  choices={["stabiel", "instabiel", "semistabiel", "helemaal geen evenwicht"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Los $\dot y = 0$ op naar $y$ met de abc-formule, en lees daarna de stabiliteit af uit het teken van $\dot y$ aan elke kant.
+
+<Step title="De kritieke punten">
+
+Het rechterlid gelijk aan nul stellen en uitwerken geeft $y^2 - y + a = 0$, en de abc-formule geeft
+
+<Formula label="Kritieke punten" tex="y = \frac12 \pm \sqrt{\frac14 - a}" cite="solutions" at="Problem 8(b), p. 1" />
+
+De wortel is reëel precies wanneer $a \le \tfrac14$. Er zijn dus twee kritieke punten voor $a < \tfrac14$, één voor $a = \tfrac14$ (namelijk $y = \tfrac12$), en geen voor $a > \tfrac14$.
+
+</Step>
+
+<Step title="Stabiliteit">
+
+De grafiek van $f(y) = (1 - y)\,y - a$ tegen $y$ is een parabool met de opening naar beneden. Waar ze boven de $y$-as ligt, is $\dot y > 0$ en groeit de populatie; waar ze eronder ligt, neemt de populatie af. Voor $a < \tfrac14$ ligt de parabool tussen de twee wortels boven de as en daarbuiten eronder. Daarom groeit de populatie van onderaf naar de grootste wortel toe en neemt ze van bovenaf naar haar toe af: de grootste wortel is **stabiel**. Van de kleinste wortel daalt ze aan de ene kant weg en groeit ze aan de andere kant weg: de kleinste wortel is **instabiel**.
+
+<Plot variable="y" domain={[-0.3, 1.3]} range={[-0.6, 0.4]} xLabel="y" yLabel="f"
+  curves={[{ expr: "(1 - y)*y - a" }, { expr: "0", dash: true }]}
+  params={{ a: { value: 0.1875, min: 0, max: 0.35, step: 0.0125, label: "a" } }}
+  caption="Het rechterlid $f(y) = (1 - y)y - a$ van de oryxvergelijking. Schuif met $a$: de twee wortels van $f$ naderen elkaar, vallen samen bij $a = 1/4$ en verdwijnen. Waar $f$ positief is, groeit de populatie; waar de functie negatief is, neemt de populatie af." />
+
+Voor $a = \tfrac14$ raakt de parabool de as van onderaf bij $y = \tfrac12$: $f \le 0$ aan beide kanten, dus neemt de populatie aan beide kanten af. Een kritiek punt met hetzelfde teken van $\dot y$ aan beide kanten is **semistabiel**: oplossingen die er net boven beginnen, dalen terug naar het punt, maar oplossingen die eronder beginnen, dalen ervan weg. Voor $a > \tfrac14$ ligt de parabool helemaal onder de as, en daalt elke oplossing.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $a = 0$ geeft de formule $y = \tfrac12 \pm \tfrac12$, dus $0$ en $1$: het instabiele uitsterven en de stabiele draagkracht (carrying capacity) van de logistische vergelijking. Ook is $f(\tfrac12) = \tfrac14 - a$ de top van de parabool, en die ligt precies boven de as wanneer $a < \tfrac14$: dezelfde grens.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+De regering hoopt dat er in een gemiddeld jaar 187,5 oryxen geschoten mogen worden. Bepaal de stabiele populatie die daaruit volgt. Bepaal ook de kritieke populatie waaronder de oryxen uitsterven als hetzelfde jaarlijkse afschot (harvest) wordt volgehouden.
+
+<Hint>
+
+De eenheid van $y$ is een kilo-oryx, dat wil zeggen duizend dieren. Hoeveel is 187,5 oryxen per jaar in die eenheden?
+
+</Hint>
+
+<Hint>
+
+Gebruik de formule van onderdeel (b) voor de twee kritieke punten. Welk punt is stabiel, en welk markeert de grens waaronder de populatie instort?
+
+</Hint>
+
+<Answer id="p8-c-stable" label="De stabiele populatie, in dieren:" value="750" tolerance="1%" calc="p8-c-stable" />
+
+<Answer id="p8-c-crash" label="De populatie waaronder ze instort, in dieren:" value="250" tolerance="1%" calc="p8-c-crash" />
+
+<Solution>
+
+**Het idee.** Reken het afschot om naar kilo-oryx per jaar en gebruik daarna de kritieke punten van onderdeel (b).
+
+<Step title="Het jachttempo">
+
+187,5 dieren is $0.1875$ kilo-oryx, dus $a = 0.1875 = \tfrac{3}{16}$ per jaar, onder de grens $\tfrac14$.
+
+</Step>
+
+<Step title="De kritieke punten">
+
+<Formula label="De kritieke punten voor $a = 3/16$" tex="y = \frac12 \pm \sqrt{\frac14 - \frac3{16}} = \frac12 \pm \frac14 \quad\Rightarrow\quad y = \frac34 \ \text{ en } \ y = \frac14" cite="solutions" at="Problem 8(c), p. 1" />
+
+Het grootste is stabiel: op den duur ontstaat een populatie van $\tfrac34$ kilo-oryx, dat wil zeggen **750 dieren**. Het kleinste, $\tfrac14$ kilo-oryx of **250 dieren**, is instabiel: als de populatie daaronder zakt, is het afschot van 187,5 per jaar meer dan de kudde kan aanvullen, en wordt ze uitgeroeid.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $y = \tfrac34$: $(1 - \tfrac34)\cdot\tfrac34 = \tfrac3{16}$, het afschot, dus de groei houdt het precies in evenwicht. Hetzelfde bij $y = \tfrac14$: $\tfrac34\cdot\tfrac14 = \tfrac3{16}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Voor deze waarde $a = \tfrac3{16}$ zijn er vijf verschillende soorten gedrag van de populatie. (Twee oplossingen zijn van dezelfde soort als de ene de andere is, verschoven in de tijd.) Schets van elke soort één oplossing, laat zien wat ze doet voor zeer vroege en voor zeer late tijden, en koppel elke soort aan een stuk van de faselijn (phase line).
+
+<Hint>
+
+De evenwichten verdelen de $y$-as in drie intervallen. Tel: twee evenwichten, drie intervallen.
+
+</Hint>
+
+<Hint>
+
+Op elk interval heeft $\dot y$ één teken, dus is de oplossing monotoon (monotone). Voor $t \to \pm\infty$ moet ze ofwel naar een evenwicht gaan, ofwel weglopen naar $\pm\infty$ (mogelijk in eindige tijd).
+
+</Hint>
+
+<Answer id="p8-d-low" label="Een kudde die begint bij $y = 0.1$ kilo-oryx (onder de kritieke populatie)"
+  choices={["neemt af, en heeft na een eindige tijd geen dieren meer", "groeit tot 750 dieren", "blijft voor altijd rond 250 dieren", "neemt af naar 250 dieren, maar bereikt dat aantal nooit"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Elk van de vijf soorten is ofwel een evenwicht, ofwel een interval ertussen. Op een interval is de oplossing monotoon, dus we hoeven alleen te weten waar ze vandaan komt en waar ze naartoe gaat.
+
+<Step title="De vijf soorten">
+
+1. $y > \tfrac34$: $\dot y < 0$. Naarmate $t$ toeneemt, daalt de oplossing naar $\tfrac34$, dat ze nadert maar niet bereikt. Terug in de tijd stijgt ze, en omdat $\dot y \approx -y^2$ voor grote $y$, ontsnapt ze in eindige tijd naar $+\infty$.
+2. $y = \tfrac34$: de constante stabiele oplossing.
+3. $\tfrac14 < y < \tfrac34$: $\dot y > 0$. De oplossing stijgt naar $\tfrac34$ voor $t \to \infty$ en daalt, terug in de tijd, naar $\tfrac14$ voor $t \to -\infty$.
+4. $y = \tfrac14$: de constante instabiele oplossing.
+5. $y < \tfrac14$: $\dot y < 0$. Terug in de tijd stijgt de oplossing naar $\tfrac14$ (voor $t \to -\infty$). Vooruit in de tijd daalt ze, bereikt ze na een eindige tijd $y = 0$ (de kudde is weg: het model heeft alleen tot dan betekenis) en daalt ze verder, in eindige tijd naar $-\infty$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Tel: twee constante oplossingen en drie intervallen, dus vijf. De drie intervallen zijn de drie stukken van de faselijn, waarin de pijl omlaag, omhoog en omlaag wijst. Oplossingen van soort 1 en 3 naderen het stabiele punt bij $\tfrac34$ van boven en van onder, soorten 3 en 5 verlaten het instabiele punt bij $\tfrac14$ in tegengestelde richtingen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={2}>
+
+In het bifurcatiediagram (bifurcation diagram) is de horizontale as $a$ en de verticale as de kritieke punten $y$ van de vergelijking bij die $a$. Geef een vergelijking voor de kromme van evenwichten.
+
+<Hint>
+
+Elk punt op de kromme is een kritiek punt voor zijn eigen waarde van $a$. Los de vergelijking voor de kritieke punten op naar $a$ in plaats van naar $y$.
+
+</Hint>
+
+<Answer id="p8-e" label="$a =$" expr="y - y^2"
+  vars={{ y: [0.1, 0.9] }}
+  names={{ y: "y" }}
+  mistakes={[
+    { expr: "y^2 - y", hint: "Bij y = 1/2 hoort de kromme op haar hoogste punt te liggen, a = 1/4 (onderdeel b). Die van jou is daar negatief." },
+    { expr: "2*y*(1 - y)", hint: "Bij y = 1/2 geeft dit a = 1/2. Maar het grootste jachttempo waarbij er een evenwicht is, is 1/4." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De kromme bestaat uit alle paren $(a, y)$ met $\dot y = 0$.
+
+<Step title="De kromme">
+
+Stel $\dot y = 0$ in de vergelijking van het model en los op naar $a$:
+
+<Formula label="De kromme van evenwichten" tex="y^2 - y + a = 0 \quad\Leftrightarrow\quad a = y - y^2" cite="solutions" at="Problem 8(e), p. 1" />
+
+[De gedrukte uitwerking van MIT geeft $y^2 - y - a = 0$. Dat is een tekenfout: haar eigen onderdeel (b) heeft $y^2 - y + a = 0$, en wij ook.]
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Dit is een parabool met de opening naar links, met haar top bij $y = \tfrac12$, $a = \tfrac14$. De bovenste helft ($y > \tfrac12$) is de stabiele tak en de onderste helft de instabiele tak, en ze komen samen in de top: het samenvallen van de twee evenwichten van onderdeel (b). Bij $y = \tfrac34$: $a = \tfrac34 - \tfrac9{16} = \tfrac3{16}$, zoals in onderdeel (c).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 9
+
+<Exercise id="p9" title="De oryxvergelijking lineariseren bij het evenwicht" points={12} mit="Part II, Problem 9">
+
+Houd het model $\dot y = (1 - y)\,y - a$ met $a = \tfrac3{16}$ aan. Noem $y_0$ zijn stabiele kritieke punt, en schrijf $u = y - y_0$ voor het overschot (excess) van de populatie boven het evenwicht (dus $u < 0$ als de populatie onder het evenwicht ligt).
+
+<Part label="a" points={3}>
+
+Schrijf de differentiaalvergelijking (differential equation) als een vergelijking voor $u$. Controleer dat de nieuwe vergelijking weer autonoom (autonomous) is en dat $u = 0$ er een kritiek punt van is.
+
+<Hint>
+
+Volgens Opgave 8(c) is het stabiele kritieke punt $y_0 = \tfrac34$, dus $y = u + \tfrac34$. Vul dat in in het rechterlid. Merk op dat $\dot y = \dot u$.
+
+</Hint>
+
+<Answer id="p9-a-y0" label="Het stabiele kritieke punt $y_0 =$" value="0.75" tolerance="1%" calc="p9-a-y0" />
+
+<Answer id="p9-a" label="$\dot u =$" expr="-u/2 - u^2"
+  vars={{ u: [0.1, 0.5] }}
+  names={{ u: "u" }}
+  mistakes={[
+    { expr: "-u/2 + u^2", hint: "Werk (1/4 − u)(u + 3/4) uit: de term met u² komt van −u · u, dus hij heeft een minteken." },
+    { expr: "-u^2", hint: "Kijk naar de termen die lineair zijn in u: u/4 − 3u/4. Die vallen niet tegen elkaar weg." },
+    { expr: "-u/2", hint: "Je hebt de term met $u^2$ weggelaten. Onderdeel (b) vraagt die weg te laten, maar pas nadat je hem gevonden hebt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Substitueer $y = u + y_0$ en werk uit. Omdat $y_0$ een constante is, is $\dot y = \dot u$.
+
+<Step title="De substitutie">
+
+Met $y_0 = \tfrac34$ is $y = u + \tfrac34$ en $1 - y = \tfrac14 - u$. Dan
+
+<Formula label="De vergelijking voor het overschot" tex="\dot u = \left(\tfrac14 - u\right)\left(u + \tfrac34\right) - \tfrac3{16} = -\tfrac12\,u - u^2" cite="solutions" at="Problem 9(a), p. 1" />
+
+[De gedrukte uitwerking van MIT schrijft de tweede factor als $(u - \tfrac34)$. Dat is een tekenfout: de factor is $y = u + \tfrac34$. De uitkomst $-\tfrac12 u - u^2$ is dezelfde als de onze.]
+
+</Step>
+
+<Step title="Autonoom, met een kritiek punt bij nul">
+
+Het rechterlid bevat alleen $u$, en geen $t$: de vergelijking is autonoom. Bij $u = 0$ is het nul, dus $u = 0$ is een kritiek punt, en het is het oude kritieke punt $y = y_0$ in de nieuwe variabele.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het andere kritieke punt $y = \tfrac14$ is $u = -\tfrac12$: inderdaad is $-\tfrac12\cdot(-\tfrac12) - \tfrac14 = 0$, dus de nieuwe vergelijking heeft het tweede kritieke punt waar het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Voor kleine $u$ kun je de hogere machten ($u^2$ en hoger) verwaarlozen: dit is **lineariseren** (linearizing) bij het evenwicht. Wat is de gelineariseerde vergelijking bij $u = 0$, en wat is haar algemene oplossing (general solution)?
+
+<Hint>
+
+Als $u$ klein is, is $u^2$ veel kleiner dan $u$ zelf. Laat die term weg uit de vergelijking van onderdeel (a).
+
+</Hint>
+
+<Hint>
+
+Wat overblijft, is een lineaire vergelijking van de eerste orde met een constante coëfficiënt.
+
+</Hint>
+
+<Answer id="p9-b" label="Neem voor de willekeurige constante $c = 1$. De oplossing is $u(t) =$" expr="exp(-t/2)"
+  vars={{ t: [0.5, 4] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(t/2)", hint: "Het teken van de groeiconstante: de vergelijking zegt dat een positieve u afneemt. Neemt jouw functie af?" },
+    { expr: "exp(-t)", hint: "Controleer het: de afgeleide is −e^(−t), en dat is −u, niet −u/2." },
+    { expr: "exp(-2*t)", hint: "Differentieer: je krijgt $-2u$. De groeiconstante in de vergelijking is een half." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Als je $u^2$ uit de vergelijking weglaat, blijft een lineaire vergelijking over, die door een exponentiële functie wordt opgelost.
+
+<Step title="Lineariseer">
+
+De termen van $\dot u = -\tfrac12 u - u^2$ zijn de lineaire term $-\tfrac12 u$ en de kwadratische term $-u^2$. Voor kleine $u$ is de tweede veel kleiner dan de eerste: bij $u = 0.1$ is ze $0.01$ tegen $0.05$. Laat je haar weg, dan
+
+<Formula label="De gelineariseerde vergelijking" tex="\dot u = -\tfrac12\,u" cite="solutions" at="Problem 9(b), p. 1" />
+
+</Step>
+
+<Step title="Los op">
+
+Een vergelijking $\dot u = -\tfrac12 u$ los je op door de variabelen te scheiden (separation of variables), of met de methoden voor lineaire vergelijkingen van de eerste orde uit de lessen:
+
+<Formula label="Haar algemene oplossing" tex="u = c\,e^{-t/2}" cite="solutions" at="Problem 9(b), p. 1" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Differentieer: $\dot u = -\tfrac12\,c\,e^{-t/2} = -\tfrac12 u$. De groeiconstante is het getal $-\tfrac12 = f'(y_0)$, de helling (slope) van het rechterlid $f(y) = (1 - y)y - \tfrac3{16}$ in het kritieke punt $y_0 = \tfrac34$: $f'(y) = 1 - 2y$, en dat is $-\tfrac12$ bij $y_0$. Dit is het algemene feit achter het lineariseren: bij een kritiek punt is de groeiconstante de afgeleide van het rechterlid daar.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Bij het evenwicht worden de oplossingen van de oorspronkelijke vergelijking goed benaderd door die van haar linearisering. Geef een benadering van $y$ bij het evenwicht. Gebruik die om dit te beantwoorden: als $y(10) - y_0 = b$, schat dan $y(11)$ en $y(12)$. Geef de twee overschotten $y(11) - y_0$ en $y(12) - y_0$ als veelvouden van $b$.
+
+<Hint>
+
+Volgens onderdeel (b) is het overschot $u = y - y_0$ ongeveer $c\,e^{-t/2}$. Elke tijdseenheid vermenigvuldigt het met dezelfde factor. Wat is die factor?
+
+</Hint>
+
+<Answer id="p9-c-11" label="$\left(y(11) - y_0\right)/b \approx$" value="0.6065" tolerance="0.5%" calc="p9-c-11" />
+
+<Answer id="p9-c-12" label="$\left(y(12) - y_0\right)/b \approx$" value="0.3679" tolerance="0.5%" calc="p9-c-12" />
+
+<Solution>
+
+**Het idee.** In de lineaire benadering neemt het overschot in elke tijdseenheid met een vaste factor af.
+
+<Step title="De benadering">
+
+Uit $y = y_0 + u$ en onderdeel (b) volgt
+
+<Formula label="De populatie bij het evenwicht" tex="y \approx \tfrac34 + c\,e^{-t/2}" cite="solutions" at="Problem 9(c), p. 1" />
+
+De populatie keert exponentieel terug naar het evenwicht, met vervalconstante (decay rate) $\tfrac12$ per jaar.
+
+</Step>
+
+<Step title="De schattingen">
+
+Bij $t = 10$ is het overschot $b = c\,e^{-5}$, dus $c = b\,e^{5}$. Dan is het overschot bij $t = 11$ gelijk aan $c\,e^{-11/2} = b\,e^{-1/2}$, en bij $t = 12$ is het $c\,e^{-6} = b\,e^{-1}$:
+
+<Formula label="De twee schattingen" tex="y(11) \approx \tfrac34 + b\,e^{-1/2} = \tfrac34 + 0.6065\,b, \qquad y(12) \approx \tfrac34 + b\,e^{-1} = \tfrac34 + 0.3679\,b" cite="solutions" at="Problem 9(c), p. 1 (our own working out of MIT's last question)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het overschot wordt elk jaar kleiner: $1 > 0.6065 > 0.3679$, en elk jaar wordt het met dezelfde factor $e^{-1/2} = 0.6065$ vermenigvuldigd: met de afgeronde waarden is $0.3679/0.6065 = 0.6066$, op de afronding na hetzelfde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Stel dat de lineaire vergelijking $\dot x + p(t)\,x = q(t)$ autonoom is. Wat kun je zeggen over de functies $p$ en $q$?
+
+<Hint>
+
+Schrijf de vergelijking als $\dot x = q(t) - p(t)\,x$. Wat zegt "autonoom" over het rechterlid, als functie van $x$ en $t$?
+
+</Hint>
+
+<Answer id="p9-d" label="Dan"
+  choices={["zijn $p$ en $q$ allebei constanten", "is $p$ constant en kan $q$ elke functie van $t$ zijn", "is $q$ constant en kan $p$ elke functie van $t$ zijn", "moet $q$ nul zijn en kan $p$ alles zijn"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een autonome vergelijking heeft een rechterlid dat helemaal niet van $t$ afhangt, voor geen enkele waarde van $x$.
+
+<Step title="De redenering">
+
+Het rechterlid is $F(x, t) = q(t) - p(t)\,x$. Het moet op elk tijdstip $t$ dezelfde waarde hebben, voor elke $x$. Bij $x = 0$ zegt dit dat $q(t)$ niet van $t$ afhangt, dus $q$ is een constante. Bij $x = 1$ zegt het dan dat $q - p(t)$ niet van $t$ afhangt, dus ook $p$ is een constante.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een autonome lineaire vergelijking is dus $\dot x + px = q$ met constanten $p$ en $q$, zoals in de voorbeelden van [de les](/courses/18-03/autonomous-equations) (de bankrekening $\dot y = ry - w$ is er een). Omgekeerd is een vergelijking van deze vorm autonoom. De linearisering van onderdeel (b) is van dit type, met $p = \tfrac12$ en $q = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 11
+
+<Exercise id="p11" title="De saloondeur: overdemping en het doorzwaaien door het kozijn" points={15} mit="Part II, Problem 11">
+
+Een saloondeur kan dwars door haar kozijn zwaaien. Een goede demper (damper) brengt de deur ofwel tot rust aan de kant waar ze begon, ofwel laat haar, na een harde duw naar het kozijn toe, er één keer doorheen gaan en aan de andere kant tot rust komen. Zulk gedrag hoort bij overdemping (overdamping). De Mathlet "Damped Vibrations" van MIT laat oplossingen zien van de vergelijking van een veer, een massa en een demper:
+
+<Formula label="De gedempte veer" tex="m\,\ddot x + b\,\dot x + k\,x = 0" cite="setTwo" at="Problem 11, p. 2" />
+
+met beginvoorwaarden (initial conditions) $x(0) = x_0$ en $\dot x(0) = \dot x_0$. Leg de constanten vast op $m = 0.50$, $b = 1.5$ en $k = 0.625 = \tfrac58$. (MIT merkt op dat de applet alleen $k = 0.62$ toelaat, en vraagt je in je berekeningen $k = \tfrac58$ te gebruiken. Volgens onze eigen berekening zijn de wortels voor $k = 0.62$ gelijk aan $-0.495$ en $-2.505$, dus verwacht dat de applet er iets naast zit.)
+
+<Part label="a" points={4}>
+
+Wat is de karakteristieke veelterm (characteristic polynomial)? Controleer dat de wortels die de applet laat zien, juist zijn.
+
+<Hint>
+
+Probeer de oplossing $x = e^{st}$ in de vergelijking. De karakteristieke veelterm is het linkerlid gedeeld door $e^{st}$.
+
+</Hint>
+
+<Hint>
+
+De wortels zijn die van een kwadratische veelterm met deze getallen. Splits het kwadraat af (complete the square), of ontbind in factoren.
+
+</Hint>
+
+<Answer id="p11-a-poly" label="De karakteristieke veelterm $p(s) = ms^2 + bs + k$, met deze getallen, $p(s) =$" expr="s^2/2 + 3*s/2 + 5/8"
+  vars={{ s: [-3, 3] }}
+  names={{ s: "s" }}
+  mistakes={[
+    { expr: "s^2 + 3*s/2 + 5/8", hint: "De massa is m = 1/2, en die vermenigvuldigt s²: de veelterm is m s² + b s + k." },
+    { expr: "s^2 + 3*s + 5/4", hint: "Dat is $2p(s)$: je hebt de vergelijking door $m$ gedeeld. Die heeft dezelfde wortels, maar is niet $m s^2 + bs + k$." }
+  ]} />
+
+<Answer id="p11-a-r1" label="De wortel die het dichtst bij nul ligt, $s_1 =$" value="-0.5" tolerance="1%" calc="p11-a-r1" />
+
+<Answer id="p11-a-r2" label="De andere wortel, $s_2 =$" value="-2.5" tolerance="1%" calc="p11-a-r2" />
+
+<Solution>
+
+**Het idee.** Invullen van $e^{st}$ maakt van de differentiaalvergelijking een veeltermvergelijking.
+
+<Step title="De karakteristieke veelterm">
+
+Omdat $\dot x = s\,e^{st}$ en $\ddot x = s^2 e^{st}$, gaat de vergelijking $m\ddot x + b\dot x + kx = 0$ over in $(ms^2 + bs + k)\,e^{st} = 0$. Met de gegeven getallen is
+
+<Formula label="De karakteristieke veelterm" tex="p(s) = \tfrac12\,s^2 + \tfrac32\,s + \tfrac58 = \tfrac12\left(s^2 + 3s + \tfrac54\right)" cite="solutions" at="Problem 11(a), p. 2" />
+
+</Step>
+
+<Step title="De wortels">
+
+Splits het kwadraat af: $s^2 + 3s + \tfrac54 = (s + \tfrac32)^2 - 1$, en dat is nul als $s + \tfrac32 = \pm 1$:
+
+<Formula label="De wortels" tex="s = -\tfrac32 \pm 1 \quad\Rightarrow\quad s_1 = -\tfrac12, \qquad s_2 = -\tfrac52" cite="solutions" at="Problem 11(a), p. 2" />
+
+Beide zijn reëel en negatief, en verschillend: het overgedempte (overdamped) geval.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het product van de wortels is $\tfrac54 = k/m$, en de som is $-3 = -b/m$, zoals de ontbinding $(s + \tfrac12)(s + \tfrac52)$ zegt. De discriminant $b^2 - 4mk = 2.25 - 1.25 = 1 > 0$ klopt met twee reële wortels.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Wat is de algemene oplossing? Druk haar constanten uit in de beginvoorwaarden $x(0) = x_0$ en $\dot x(0) = \dot x_0$.
+
+<Hint>
+
+Bij verschillende reële wortels is de algemene oplossing een combinatie van twee exponentiële functies $e^{s_1t}$ en $e^{s_2t}$. Schrijf de oplossing als $x = c_1e^{-t/2} + c_2e^{-5t/2}$ en differentieer haar.
+
+</Hint>
+
+<Hint>
+
+Als je $t = 0$ invult in $x$ en in $\dot x$, krijg je twee lineaire vergelijkingen voor $c_1$ en $c_2$, uitgedrukt in $x_0$ en $\dot x_0$.
+
+</Hint>
+
+<Answer id="p11-b-c1" label="$c_1 =$" expr="(5*x0 + 2*v0)/4"
+  vars={{ x0: [0.1, 0.9], v0: [-0.9, 0.9] }}
+  names={{ x0: "x_0", v0: "\\dot x_0" }}
+  mistakes={[
+    { expr: "(x0 + 2*v0)/4", hint: "Dat is min de andere constante, $-c_2$. De constante $c_1$ hoort bij $e^{-t/2}$." },
+    { expr: "(5*x0 - 2*v0)/4", hint: "Kijk naar het teken van de term met ẋ₀. Probeer x₀ = 0 en ẋ₀ = 1: dan is c₁ + c₂ = 0 en −c₁/2 − 5c₂/2 = 1, en daardoor is c₁ positief." }
+  ]} />
+
+<Answer id="p11-b-c2" label="$c_2 =$" expr="-(x0 + 2*v0)/4"
+  vars={{ x0: [0.1, 0.9], v0: [-0.9, 0.9] }}
+  names={{ x0: "x_0", v0: "\\dot x_0" }}
+  mistakes={[
+    { expr: "(x0 + 2*v0)/4", hint: "Tel je $c_1$ en je $c_2$ op: bij $t = 0$ moeten ze samen $x_0$ geven. Die van jou doen dat niet." },
+    { expr: "-(5*x0 + 2*v0)/4", hint: "Tel je $c_1$ en je $c_2$ op: ze moeten $x_0$ geven, maar die van jou zijn samen nul. Dit is $-c_1$." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Twee exponentiële functies met de wortels van onderdeel (a), en twee beginvoorwaarden om de constanten vast te leggen.
+
+<Step title="De algemene oplossing en haar helling">
+
+<Formula label="De algemene oplossing" tex="x = c_1\,e^{-t/2} + c_2\,e^{-5t/2}, \qquad \dot x = -\tfrac12\,c_1\,e^{-t/2} - \tfrac52\,c_2\,e^{-5t/2}" cite="solutions" at="Problem 11(b), p. 2" />
+
+</Step>
+
+<Step title="Pas de beginvoorwaarden toe">
+
+Bij $t = 0$ zijn de twee exponentiële functies $1$:
+
+<Formula label="De beginvoorwaarden" tex="x_0 = c_1 + c_2, \qquad \dot x_0 = -\tfrac12\,c_1 - \tfrac52\,c_2" cite="solutions" at="Problem 11(b), p. 2" />
+
+Tel de eerste vergelijking op bij twee keer de tweede: $x_0 + 2\dot x_0 = (c_1 + c_2) + (-c_1 - 5c_2) = -4c_2$, dus $c_2 = -\tfrac14(x_0 + 2\dot x_0)$. Dan is $c_1 = x_0 - c_2$:
+
+<Formula label="De constanten" tex="c_1 = \tfrac14\,(5x_0 + 2\dot x_0), \qquad c_2 = -\tfrac14\,(x_0 + 2\dot x_0)" cite="solutions" at="Problem 11(b), p. 2" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $x_0 = 0$ en $\dot x_0 = 1$ (een duw vanuit de ruststand (rest position)): $c_1 = \tfrac12$ en $c_2 = -\tfrac12$, dus $x = \tfrac12(e^{-t/2} - e^{-5t/2})$. Die begint bij $0$ met helling $\tfrac12(-\tfrac12 + \tfrac52) = 1$, zoals het moet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Voor welke beginvoorwaarden $(\dot x_0, x_0)$ is de oplossing "exponentieel", dat wil zeggen van de vorm $c\,e^{rt}$ en niet een som van twee zulke termen? (Neem voor de antwoordvakken, die onze eigen toevoeging zijn, $x_0 = 1$: welke twee waarden van $\dot x_0$ maken de oplossing exponentieel?)
+
+<Hint>
+
+De oplossing is één enkele exponentiële functie als een van de twee constanten van onderdeel (b) nul is.
+
+</Hint>
+
+<Answer id="p11-c-slow" label="Met $x_0 = 1$, de $\dot x_0$ waarvoor $x = c\,e^{-t/2}$:" value="-0.5" tolerance="1%" calc="p11-c-slow" />
+
+<Answer id="p11-c-fast" label="Met $x_0 = 1$, de $\dot x_0$ waarvoor $x = c\,e^{-5t/2}$:" value="-2.5" tolerance="1%" calc="p11-c-fast" />
+
+<Solution>
+
+**Het idee.** Een van de twee constanten moet nul zijn.
+
+<Step title="De twee lijnen van beginvoorwaarden">
+
+Als $c_2 = 0$, is de oplossing $c_1 e^{-t/2}$, en daarvoor is $x_0 + 2\dot x_0 = 0$ nodig. Als $c_1 = 0$, is de oplossing $c_2 e^{-5t/2}$, en daarvoor is $5x_0 + 2\dot x_0 = 0$ nodig:
+
+<Formula label="De exponentiële oplossingen" tex="x_0 + 2\dot x_0 = 0 \ \ (x = c\,e^{-t/2}), \qquad 5x_0 + 2\dot x_0 = 0 \ \ (x = c\,e^{-5t/2})" cite="solutions" at="Problem 11(c), p. 2" />
+
+In het $(\dot x_0, x_0)$-vlak zijn dit twee lijnen door de oorsprong (origin).
+
+</Step>
+
+<Step title="De getallen">
+
+Voor $x_0 = 1$: $\dot x_0 = -\tfrac12$ voor de langzame exponentiële functie en $\dot x_0 = -\tfrac52$ voor de snelle. De helling van de oplossing bij $t = 0$ is natuurlijk de wortel maal $x_0$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor $c e^{rt}$ met $x_0 = c$ is de beginsnelheid (initial velocity) $r x_0$: die is $-\tfrac12$ voor $r = -\tfrac12$ en $-\tfrac52$ voor $r = -\tfrac52$, zoals gevonden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Leg de beginstand (initial position) vast op $x(0) = x_0$ (neem $x_0 = 0.25$ voor de applet). Welke waarden van de beginsnelheid $\dot x_0$ geven oplossingen die voor een positieve $t$ nul worden? In woorden: hoe hard moet je de deur duwen om haar door haar gesloten stand te laten zwaaien en van de andere kant terug te laten komen? Bepaal het precieze bereik van $\dot x_0$, uitgedrukt in $x_0$, en vergelijk met wat je in de applet ziet.
+
+<Hint>
+
+Een oplossing is nul op tijdstip $t$ als $c_1e^{-t/2} + c_2e^{-5t/2} = 0$. Deel door $c_1 e^{-t/2}$ (als $c_1 \ne 0$). Waaraan moet $c_2/c_1$ gelijk zijn?
+
+</Hint>
+
+<Hint>
+
+De factor $e^{2t}$ is minstens $1$ voor $t \ge 0$. De verhouding $c_2/c_1$ moet dus negatief zijn en hoogstens $-1$.
+
+</Hint>
+
+<Answer id="p11-d-edge" label="Voor $x_0 > 0$ worden de beginsnelheden met een nuldoorgang en die zonder nuldoorgang gescheiden door één grenswaarde. Die waarde is $\dot x_0 =$" expr="-5*x0/2"
+  vars={{ x0: [0.1, 1] }}
+  names={{ x0: "x_0" }}
+  mistakes={[
+    { expr: "-x0/2", hint: "Dit is de beginsnelheid waarbij de oplossing de enkele exponentiële functie c e^(−t/2) is (c₂ = 0). Die bereikt nooit nul. De grens is de andere enkele exponentiële functie." },
+    { expr: "5*x0/2", hint: "Bij deze snelheid hebben c₁ en c₂ wel tegengestelde tekens, maar c₂/c₁ = −0,6, en dat ligt niet onder −1, terwijl −e^(2t) hoogstens −1 is voor t ≥ 0. Er is dus geen nuldoorgang." }
+  ]} />
+
+<Answer id="p11-d-number" label="Voor $x_0 = 0.25$ is dat getal:" value="-0.625" tolerance="1%" calc="p11-d-number" />
+
+<Answer id="p11-d-dir" label="Met $x_0 = 0.25$ zwaait de deur door het kozijn als"
+  choices={["ẋ₀ < −0,625", "ẋ₀ > −0,625", "ẋ₀ < −0,125", "ẋ₀ > 0,625"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een nulpunt van $x$ betekent $c_1e^{-t/2} = -c_2e^{-5t/2}$, en dat legt de verhouding $c_2/c_1$ vast als functie van $t$.
+
+<Step title="De voorwaarde voor een nulpunt">
+
+Delen door $c_1 e^{-t/2}$ geeft $1 + (c_2/c_1)\,e^{-2t} = 0$, dat wil zeggen
+
+<Formula label="Nulpunt van de oplossing" tex="\frac{c_2}{c_1} = -e^{2t}" cite="solutions" at="Problem 11(d), p. 2" />
+
+Het rechterlid is negatief en neemt in grootte onbegrensd toe vanaf $-1$ bij $t = 0$. Er bestaat dus een positieve $t$ precies wanneer $c_2/c_1 < -1$ (de verhouding is negatief en in grootte groter dan $1$). Als $c_1 = 0$, is de oplossing één enkele exponentiële functie, die geen nulpunt heeft.
+
+</Step>
+
+<Step title="Uitgedrukt in de beginvoorwaarden">
+
+Volgens onderdeel (b) is $c_2/c_1 = -(x_0 + 2\dot x_0)/(5x_0 + 2\dot x_0)$. We eisen dat deze verhouding onder $-1$ ligt, zodat $c_2$ en $c_1$ tegengestelde tekens hebben met $|c_2| > |c_1|$: ofwel $c_1 > 0$ en $-c_2 > c_1$, ofwel $c_1 < 0$ en $-c_2 < c_1$. Voor $x_0 > 0$ luidt het eerste $x_0 + 2\dot x_0 > 5x_0 + 2\dot x_0 > 0$, en daarvoor is $x_0 < 0$ nodig: onmogelijk. Het tweede luidt $x_0 + 2\dot x_0 < 5x_0 + 2\dot x_0 < 0$, en dat is waar als $x_0 > 0$ en $5x_0 + 2\dot x_0 < 0$:
+
+<Formula label="De deur zwaait erdoor" tex="x_0 > 0 \ \text{ en } \ \dot x_0 < -\tfrac52\,x_0" cite="solutions" at="Problem 11(d), p. 2" />
+
+Voor $x_0 < 0$ geeft dezelfde redenering $\dot x_0 > -\tfrac52 x_0$, het spiegelbeeld. Met $x_0 = 0.25$ moet de deur naar het kozijn toe worden geduwd (negatieve snelheid), sneller dan $\tfrac52 \cdot 0.25 = 0.625$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij precies $\dot x_0 = -0.625$ is $5x_0 + 2\dot x_0 = 0$ en $c_1 = 0$: de oplossing is $c_2e^{-5t/2}$ met $c_2 = x_0 > 0$, en die bereikt nooit nul. Een iets hardere duw geeft een iets negatieve $c_1$ en een nulpunt op een laat tijdstip, waar $e^{2t}$ even groot is als $|c_2/c_1|$. In de applet zijn de duwen waarbij de kromme de $t$-as snijdt, die met een steil negatieve beginhelling, en dat klopt. De grens is de lijn van beginvoorwaarden van de snelle exponentiële functie, uit onderdeel (c).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 12
+
+<Exercise id="p12" title="De saloondeur: kritische demping en complexe wortels" points={17} mit="Part II, Problem 12">
+
+Ga verder met dezelfde applet, dezelfde massa $m = 0.50$ en dezelfde veerconstante (spring constant) $k = 0.625 = \tfrac58$, maar verlaag nu de dempingsconstante (damping constant) $b$.
+
+<Part label="a" points={6}>
+
+Bij welke waarde van $b$ worden de twee wortels van de karakteristieke veelterm gelijk? Controleer dit algebraïsch. Wat is voor die waarde van $b$ de algemene oplossing van $m\ddot x + b\dot x + k x = 0$?
+
+<Hint>
+
+Een kwadratische veelterm heeft een dubbele wortel (double root) als haar discriminant nul is. Wat is de discriminant van $\tfrac12 s^2 + bs + \tfrac58$?
+
+</Hint>
+
+<Hint>
+
+Bij een dubbele wortel $r$ is de tweede oplossing geen andere exponentiële functie: ze is $t$ maal de eerste.
+
+</Hint>
+
+<Answer id="p12-a-b" label="De kritische dempingsconstante (critical damping constant) $b =$" value="1.118" tolerance="1%" calc="p12-a-b" />
+
+<Answer id="p12-a-x" label="Voor die $b$ is de oplossing met $x(0) = 1$ en $\dot x(0) = 0$ gelijk aan $x(t) =$" expr="(1 + sqrt(5)/2*t)*exp(-sqrt(5)/2*t)"
+  vars={{ t: [0.2, 3] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-sqrt(5)/2*t)", hint: "Differentieer bij t = 0: de helling is −√5/2, niet 0. De term met t ervoor moet die helling opheffen." },
+    { expr: "(1 - sqrt(5)/2*t)*exp(-sqrt(5)/2*t)", hint: "Differentieer bij t = 0: de helling komt uit op −2b = −√5, niet 0. Controleer het teken van de coëfficiënt van t." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De wortels van $ms^2 + bs + k$ vallen samen als de discriminant $b^2 - 4mk$ nul is.
+
+<Step title="De waarde van b">
+
+<Formula label="De kritische dempingsconstante" tex="b^2 = 4mk = 4 \cdot \tfrac12 \cdot \tfrac58 = \tfrac54, \qquad b = \tfrac{\sqrt5}{2} = 1.118" cite="solutions" at="Problem 12(a), p. 2" />
+
+(We houden $b \ge 0$: een negatieve dempingsconstante zou een demper zijn die de deur aanduwt.) In de vorm $p(s) = \tfrac12\left(s^2 + 2bs + \tfrac54\right) = \tfrac12\left((s + b)^2 + \tfrac54 - b^2\right)$ is $s = -b$ een dubbele wortel als $b^2 = \tfrac54$. Dat de wortel min de dempingsconstante zelf is, is toeval, een gevolg van $m = \tfrac12$.
+
+</Step>
+
+<Step title="De algemene oplossing">
+
+Zoals in [de les](/courses/18-03/second-order-constant-coefficients) zijn de oplossingen $e^{-bt}$ en $t\,e^{-bt}$ (het college schrijft de dubbele wortel als $-a$ en de onbekende als $y$; hier zijn dat $-b$ en $x$):
+
+<Formula label="Tweede oplossing" tex="y = t\,e^{-at}" cite="reading2" at="p. 18" />
+
+<Formula label="De algemene oplossing bij kritische demping" tex="x = (c_1 + c_2\,t)\,e^{-bt}, \qquad b = \tfrac{\sqrt5}{2}" cite="solutions" at="Problem 12(a), p. 2" />
+
+Voor de beginvoorwaarden $x(0) = 1$ en $\dot x(0) = 0$ van het antwoordvak: $x(0) = c_1 = 1$ en $\dot x(0) = c_2 - b\,c_1 = 0$, dus $c_2 = b$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De discriminant is $b^2 - 4mk = \tfrac54 - \tfrac54 = 0$. De helling van $(1 + bt)e^{-bt}$ bij $0$ is $b - b = 0$, en voor latere tijden is ze $-b^2 t\,e^{-bt} < 0$: de deur kruipt terug zonder door te zwaaien, en dat is het doel van een demper.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Verlaag $b$ nu nog verder, tot $b = 0.25$. Kies een beginvoorwaarde die niet nul is en bekijk de oplossing in de applet; bevestig dat de getoonde wortels juist zijn en geef de algemene oplossing.
+
+<Hint>
+
+De discriminant is nu negatief, dus de wortels zijn complexe getallen. Schrijf $s = -\alpha \pm i\omega$ en splits het kwadraat af.
+
+</Hint>
+
+<Hint>
+
+Met $b = 0.25$ is de veelterm $\tfrac12\left(s^2 + \tfrac12 s + \tfrac54\right)$.
+
+</Hint>
+
+<Answer id="p12-b-re" label="Het reële deel van de wortels, $-\alpha =$" value="-0.25" tolerance="1%" calc="p12-b-re" />
+
+<Answer id="p12-b-im" label="Het positieve imaginaire deel van de wortels, $\omega =$" value="1.0897" tolerance="0.5%" calc="p12-b-im" />
+
+<Solution>
+
+**Het idee.** Splits in $p(s)$ het kwadraat af en lees de wortels af als een complex paar.
+
+<Step title="De wortels">
+
+$p(s) = \tfrac12\left(s^2 + \tfrac12 s + \tfrac54\right) = \tfrac12\left[\left(s + \tfrac14\right)^2 + \tfrac{19}{16}\right]$, omdat $\tfrac54 - \tfrac1{16} = \tfrac{19}{16}$. Dus
+
+<Formula label="De wortels" tex="s = -\tfrac14 \pm \tfrac{\sqrt{19}}{4}\,i = -0.25 \pm 1.0897\,i" cite="solutions" at="Problem 12(b), p. 2" />
+
+Dit zijn de wortels die de applet laat zien.
+
+</Step>
+
+<Step title="De algemene oplossing">
+
+Bij complexe wortels zijn de reële oplossingen een afnemende exponentiële functie maal een cosinus en een sinus (de gedempte trilling van [les 10](/courses/18-03/damped-oscillations), met pseudofrequentie (pseudo-frequency) $\omega_1$):
+
+<Formula label="Pseudofrequentie" tex="\omega_1^2 = \omega_0^2 - p^2" cite="reading3" at="p. 15" />
+
+<Formula label="De algemene oplossing" tex="x = e^{-t/4}\left(c_1\cos\frac{\sqrt{19}}{4}\,t + c_2\sin\frac{\sqrt{19}}{4}\,t\right) = A\,e^{-t/4}\cos\!\left(\frac{\sqrt{19}}{4}\,t - \phi\right)" cite="solutions" at="Problem 12(b), p. 2" />
+
+Beide vormen zijn goed. De tweede laat een trilling zien met hoekfrequentie (angular frequency) $\tfrac{\sqrt{19}}4 = 1.0897$ binnen de omhullende (envelope) $\pm A e^{-t/4}$, die afneemt.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+In de notatie van de les is $p = \tfrac{b}{2m} = \tfrac14$ en $\omega_0^2 = \tfrac km = \tfrac54$: $\omega_1^2 = \tfrac54 - \tfrac1{16} = \tfrac{19}{16}$, dus $\omega_1 = \tfrac{\sqrt{19}}{4}$, hetzelfde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Stel met deze waarden van $m$, $b$ en $k$ de beginvoorwaarden in op $\dot x(0) = 1$ en $x(0) = 0$. Meet met het dradenkruis (cross-hairs) van de applet de afstanden tussen de eerste vijf nulpunten van de oplossing. Wat voorspelt de theorie? Trilt de deur sneller, langzamer of even snel naarmate ze tot rust komt? Wat is de pseudoperiode (pseudo-period) van de oplossing? Herhaal de metingen daarna met andere beginvoorwaarden: wat vind je, en wat zegt de theorie over de afstand tussen opeenvolgende nulpunten van elke oplossing?
+
+<Hint>
+
+Bij deze beginvoorwaarden ontbreekt het cosinusdeel van de oplossing: $x = C\,e^{-t/4}\sin\omega t$. Leg $C$ vast met de helling bij $t = 0$.
+
+</Hint>
+
+<Hint>
+
+De nulpunten komen alleen van de sinus, want de exponentiële functie is nooit nul. Waar is $\sin\omega t$ nul?
+
+</Hint>
+
+<Answer id="p12-c-x" label="De oplossing is $x(t) =$" expr="4/sqrt(19)*exp(-t/4)*sin(sqrt(19)*t/4)"
+  vars={{ t: [0.2, 4] }}
+  names={{ t: "t" }}
+  mistakes={[
+    { expr: "exp(-t/4)*sin(sqrt(19)*t/4)", hint: "De helling daarvan bij t = 0 is √19/4 = 1,09, niet 1. Leg de amplitude vast met ẋ(0) = 1." },
+    { expr: "4/sqrt(19)*sin(sqrt(19)*t/4)", hint: "Dat is de trilling zonder haar demping. De wortels hebben het reële deel −1/4: vermenigvuldig met e^(−t/4)." },
+    { expr: "4/sqrt(19)*exp(t/4)*sin(sqrt(19)*t/4)", hint: "Het reële deel van de wortels is −1/4, dus de omhullende neemt af, e^(−t/4), en groeit niet." }
+  ]} />
+
+<Answer id="p12-c-gap" label="De afstand tussen opeenvolgende nulpunten, in dezelfde tijdseenheden als de deurvergelijking:" value="2.883" tolerance="1%" calc="p12-c-gap" />
+
+<Answer id="p12-c-period" label="De pseudoperiode:" value="5.766" tolerance="1%" calc="p12-c-period" />
+
+<Answer id="p12-c-rate" label="Naarmate de deur tot rust komt, trilt ze"
+  choices={["even snel: de nulpunten blijven even ver uit elkaar", "steeds langzamer, met de nulpunten steeds verder uit elkaar", "steeds sneller, met de nulpunten steeds dichter bij elkaar", "onregelmatig, dus er geldt geen regel"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De nulpunten van $e^{-t/4}\sin\omega t$ zijn de nulpunten van de sinus, en die liggen steeds een halve periode uit elkaar.
+
+<Step title="De oplossing">
+
+Beginnen bij $x(0) = 0$ schakelt de cosinusterm uit: $x = C\,e^{-t/4}\sin\omega t$ met $\omega = \tfrac{\sqrt{19}}4$. Haar helling bij $0$ is $C\omega$, en die moet $1$ zijn:
+
+<Formula label="De oplossing voor de beginduw" tex="x = \frac{4}{\sqrt{19}}\,e^{-t/4}\,\sin\frac{\sqrt{19}}{4}\,t" cite="solutions" at="Problem 12(c), p. 2" />
+
+</Step>
+
+<Step title="De nulpunten">
+
+De exponentiële functie is nooit nul, dus $x = 0$ als $\sin\omega t = 0$, dat wil zeggen $\omega t = n\pi$ met $n = 0, 1, 2, \ldots$. De nulpunten zijn $t = n\pi/\omega$, en de afstand tussen opeenvolgende nulpunten is een halve periode:
+
+<Formula label="Afstand tussen nulpunten" tex="\Delta t = \frac{\pi}{\omega} = \frac{4\pi}{\sqrt{19}} = 2.883, \qquad \text{pseudoperiode} = \frac{2\pi}{\omega} = 5.766" cite="solutions" at="Problem 12(c), p. 2" />
+
+De eerste vijf nulpunten liggen bij $0$, $2.883$, $5.766$, $8.649$ en $11.532$. [MIT mat met de applet $0.00$, $2.93$, $5.76$, $8.69$ en $11.52$: verschillen $2.93$, $2.83$, $2.93$, $2.83$, bijna constant.]
+
+</Step>
+
+<Step title="De deur versnelt en vertraagt niet">
+
+De trilling verandert niet van tempo terwijl de deur tot rust komt: de nulpunten liggen op gelijke afstanden, terwijl de amplitude afneemt. Dit geldt voor elke oplossing, niet alleen voor deze. Elke oplossing behalve $x = 0$ heeft de vorm $A e^{-t/4}\cos(\omega t - \phi)$, en de nulpunten van de cosinus liggen altijd een halve periode $\pi/\omega$ uit elkaar. Andere beginvoorwaarden verschuiven de nulpunten alleen, doordat ze $\phi$ veranderen.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De gemeten afstanden zijn $2.93, 2.83, 2.93, 2.83$ met een gemiddelde van $2.88$, en dat klopt met $2.883$. De helling van de formule bij $t = 0$ is $\tfrac4{\sqrt{19}}\cdot\tfrac{\sqrt{19}}4 = 1$, zoals vereist.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel I van Problem Set 3 van MIT (bij MIT 36 punten, hier niet gescoord) is een lijst korte routineoefeningen. De meeste komen uit de "18.03 Notes and Exercises", die met de rest van het vak op MIT OpenCourseWare staan, met uitwerkingen van de oefeningen. Ze zijn hier niet herschreven. Probeer ze in [de oefeningen van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/notes_exe/): de oefeningen van sectie 1 staan in [het bestand van sectie 1](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_1ex/) (met [de uitwerkingen](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_1sol/)) en die van sectie 2 in [het bestand van sectie 2](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_2ex/) (met [de uitwerkingen](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_2sol/)). Een oefeningnummer zoals 2C-1 betekent groep C van sectie 2, oefening 1; de letters erachter zijn de onderdelen.
+
+| Voor | Oefeningen in de Notes van MIT |
+|---|---|
+| Les 5: [autonome vergelijkingen](/courses/18-03/autonomous-equations) | 1E-1 (schets de faselijn en typische oplossingen van een aantal autonome vergelijkingen) |
+| Les 9: [vergelijkingen van de tweede orde met constante coëfficiënten](/courses/18-03/second-order-constant-coefficients) | 2C-1 a, b (algemene oplossingen en oplossingen van beginwaardeproblemen bij reële wortels) |
+| Les 10: [complexe karakteristieke wortels](/courses/18-03/damped-oscillations) | 2C-1 c, d, e (complexe wortels, en de dubbele wortel); 2G-1 (de drie gevallen van $y'' + 2y' + cy = 0$ voor verschillende $c$, en voor welke $c$ de vergelijking stabiel is, waarbij je ook [stabiliteit](/courses/18-03/inhomogeneous-equations-and-stability) gebruikt) |
+
+Het blad van MIT heeft ook een korte eigen oefening over $\dot x + 2x = 1$ (los haar op drie manieren op, schets haar faselijn en zet drie stappen van de methode van Euler), met een kort antwoord aan het eind van het blad en bij de [eerste helft van de opgavenset](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_ps3apdf/). Deel I noemt ook verdere oefeningen uit het leerboek van het vak (Edwards en Penney, *Elementary Differential Equations*, 6e editie), dat geen open licentie heeft en op deze site niet wordt gebruikt, dus die horen niet bij deze pagina.
