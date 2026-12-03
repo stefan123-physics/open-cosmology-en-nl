@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { Course, Site } from "@/lib/content";
 import { localHref, type Lang } from "@/lib/i18n/lang";
 import { CollapseOnMobile } from "./CollapseOnMobile";

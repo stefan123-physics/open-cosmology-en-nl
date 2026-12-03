@@ -97,7 +97,7 @@ export function restoreAnnotation(html: string, original: string): string {
   return html.replace(/(<annotation encoding="application\/x-tex">)[\s\S]*?(<\/annotation>)/, (_, a: string, b: string) => a + escapeHtml(original) + b);
 }
 
-function katexHtml(tex: string, options: katex.KatexOptions, dutch: boolean): string {
+export function katexHtml(tex: string, options: katex.KatexOptions, dutch: boolean): string {
   const drawn = dutch ? dutchNumbers(tex) : tex;
   const html = katex.renderToString(drawn, options);
   return noTranslate(drawn === tex ? html : restoreAnnotation(html, tex));

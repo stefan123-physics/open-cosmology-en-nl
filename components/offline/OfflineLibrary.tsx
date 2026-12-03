@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useEffect, useState } from "react";
 import { SAVED, VISITED } from "@/lib/offline";
 import { useT } from "@/lib/i18n/use-lang";

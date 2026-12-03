@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { localHref, type Lang } from "@/lib/i18n/lang";
 import { getSite, HIGHSCHOOL_YEAR, isLesson, yearHref, type Course } from "@/lib/content";
 import { dictionary, fill, localYearName } from "@/lib/i18n/dict";

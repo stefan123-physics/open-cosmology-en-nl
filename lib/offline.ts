@@ -15,12 +15,20 @@ export function offlineSupported(): boolean {
   return typeof window !== "undefined" && "caches" in window && "serviceWorker" in navigator && !!navigator.serviceWorker.controller;
 }
 
-/** The deployed manifest. `fresh` skips every cache (to compare versions); otherwise the service worker may answer
- *  from its copy when offline. */
+/** The deployed manifest. `fresh` skips the browser's and the service worker's copies (the CDN still answers from its
+ *  copy of this deployment: no query string, docs/VERCEL-USAGE.md); otherwise the service worker may answer from its
+ *  copy when offline. */
 export async function loadManifest(fresh = false): Promise<OfflineManifest> {
-  const r = await fetch(fresh ? `/offline-manifest.json?check=${Date.now()}` : "/offline-manifest.json", fresh ? { cache: "no-store" } : undefined);
+  const r = await fetch("/offline-manifest.json", fresh ? { cache: "no-store" } : undefined);
   if (!r.ok) throw new Error(`offline manifest: HTTP ${r.status}`);
   return r.json();
+}
+
+/** The deployed version, from the small /version.json (app/version.json/route.ts), past every cache but the CDN's. */
+export async function deployedVersion(): Promise<string> {
+  const r = await fetch("/version.json", { cache: "no-store" });
+  if (!r.ok) throw new Error(`version: HTTP ${r.status}`);
+  return ((await r.json()) as { version: string }).version;
 }
 
 /** The version of the site this tab is running (baked in at build time, next.config.ts). */

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { localHref, type Lang } from "@/lib/i18n/lang";
 import { getDutch } from "@/lib/content-nl";
 import { DutchSuggestion } from "@/components/DutchSuggestion";

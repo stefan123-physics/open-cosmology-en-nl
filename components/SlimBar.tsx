@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { langOfPath, localHref } from "@/lib/i18n/lang";
 import { dictionary } from "@/lib/i18n/dict";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { Crest } from "@/components/Crest";
 
 /**

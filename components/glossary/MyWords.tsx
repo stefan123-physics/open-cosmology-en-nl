@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { removeWord, useSavedWords } from "@/lib/saved-words";
 import { loadGlossaryData, type GlossaryData } from "@/lib/glossary-client";
 import { showToast } from "@/components/ui/Toast";

@@ -2,11 +2,11 @@ import { evaluate } from "@mdx-js/mdx";
 import * as runtime from "react/jsx-runtime";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
-import rehypeKatex from "rehype-katex";
+import { MathHtml, rehypeMaths, rehypeMathsJsx } from "./rehype-maths";
 import rehypeSections from "./rehype-sections";
 import rehypeNoTranslate from "./rehype-no-translate";
 import rehypeTerms from "./rehype-terms";
-import { remarkDutchNumbers, rehypeRestoreTex } from "./remark-dutch-numbers";
+import { remarkDutchNumbers } from "./remark-dutch-numbers";
 import { getSite } from "./content";
 import { pageTerms } from "./glossary";
 import { pageEntries, termRank } from "./glossary-site";
@@ -74,6 +74,7 @@ function componentsFor(page: Page, lang: Lang, dutch: boolean) {
     return m ? { ...props, title: m.words, titleHtml: m.html } : props;
   };
   return {
+    MathHtml,
     Formula: (props: FormulaProps) => {
       const m = math(props.label);
       return <Formula {...props} label={m?.words ?? props.label} labelHtml={m?.html} resolved={resolveCite(page, props.cite)} capitals={capitals} spoken={spoken} dutch={dutch} lang={dutch ? "nl" : "en"} />;
@@ -120,11 +121,12 @@ export async function renderPage(page: Page, { terms = true, lang = "en", dutch 
     ...(runtime as any),
     remarkPlugins: [remarkGfm, remarkMath, ...(dutch ? [remarkDutchNumbers] : [])],
     rehypePlugins: [
-      [rehypeKatex, { throwOnError: false, output: "htmlAndMathml" }],
-      ...(dutch ? [rehypeRestoreTex] : []),
+      // KaTeX, one HTML string per formula (lib/rehype-maths.tsx; it also restores the Dutch annotation).
+      [rehypeMaths, { dutch }],
       rehypeNoTranslate,
       [rehypeSections, { introLabel: dutch ? "Inleiding" : "Introduction" }],
       [rehypeTerms, { entries, rank: (e: (typeof entries)[number]) => termRank(site, e) }],
+      rehypeMathsJsx, // last: the drawn formulas become <MathHtml>
     ],
     development: false,
   });

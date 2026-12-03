@@ -1,7 +1,7 @@
 "use client";
 import { useT } from "@/lib/i18n/use-lang";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BUILD_VERSION, loadManifest, noteRefreshTried, offlineSupported, pruneAssets, readMeta, refreshSaved } from "@/lib/offline";
+import { BUILD_VERSION, deployedVersion, loadManifest, noteRefreshTried, offlineSupported, pruneAssets, readMeta, refreshSaved } from "@/lib/offline";
 import { markStale } from "@/lib/stale";
 
 /**
@@ -15,6 +15,8 @@ import { markStale } from "@/lib/stale";
  *  - Build files of older versions are removed from the cache once nothing needs them (lib/offline.ts pruneAssets),
  *    for every reader, so the cache does not grow with each deploy.
  * Checks: shortly after load, when the tab becomes visible again, when the connection returns, and every 30 minutes.
+ * Each check fetches only the tiny /version.json; the offline manifest (80 kB) is loaded only when saved copies may
+ * need it, and the old-file clean-up runs once per tab and version (docs/VERCEL-USAGE.md).
  */
 const DISMISSED = "oc-update-dismissed";
 const DAY = 24 * 60 * 60 * 1000;
@@ -31,16 +33,17 @@ export function UpdateNotice() {
   const t = useT();
   const [newer, setNewer] = useState<string | null>(null);
   const refreshing = useRef(false);
+  const pruned = useRef<string | null>(null);
 
   const check = useCallback(async () => {
     if (!navigator.onLine || !BUILD_VERSION) return;
-    let manifest;
+    let version: string;
     try {
-      manifest = await loadManifest(true);
+      version = await deployedVersion();
     } catch {
       return;
     }
-    if (manifest.version !== BUILD_VERSION) {
+    if (version !== BUILD_VERSION) {
       // From now on links load pages in full, so this tab moves to the new code (lib/stale.ts).
       markStale();
       let dismissed: string | null = null;
@@ -49,21 +52,32 @@ export function UpdateNotice() {
       } catch {
         /* storage unavailable */
       }
-      if (dismissed !== manifest.version) setNewer(manifest.version);
+      if (dismissed !== version) setNewer(version);
     }
     // Background refresh of saved copies made with an older version.
     if (!offlineSupported() || refreshing.current) return;
     const meta = await readMeta();
-    if (!meta || meta.version === manifest.version) {
+    if (!meta || meta.version === version) {
       // Nothing saved, or saved on the deployed version: build files of older versions are no longer needed. Only from
-      // a tab running the deployed version, whose own code may still load files on demand (the graph library).
-      if (manifest.version === BUILD_VERSION) await pruneAssets(manifest).catch(() => 0);
+      // a tab running the deployed version, whose own code may still load files on demand (the graph library); once
+      // per tab and version, as nothing adds old files after that.
+      if (version === BUILD_VERSION && pruned.current !== version) {
+        pruned.current = version;
+        await loadManifest(true).then(pruneAssets).catch(() => 0);
+      }
       return;
     }
     // Gentle: not on mobile data or a slow connection, and at most once a day (since the last save or try).
     const last = Math.max(Date.parse(meta.savedAt) || 0, Date.parse(meta.triedAt ?? "") || 0);
     if (meteredOrSlow() || Date.now() - last < DAY) return;
     refreshing.current = true;
+    let manifest;
+    try {
+      manifest = await loadManifest(true);
+    } catch {
+      refreshing.current = false;
+      return;
+    }
     await noteRefreshTried(meta);
     window.dispatchEvent(new CustomEvent("oc-offline-refresh", { detail: { state: "start" } }));
     try {

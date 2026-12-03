@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { getSite } from "@/lib/content";
 import { glossaryHref, loadGlossary } from "@/lib/glossary";
 import { entriesByLetter, mostUsed } from "@/lib/glossary-site";

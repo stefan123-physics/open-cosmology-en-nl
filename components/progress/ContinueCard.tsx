@@ -2,7 +2,7 @@
 import { useLang } from "@/lib/i18n/use-lang";
 import { dictionary, fill } from "@/lib/i18n/dict";
 import { localHref } from "@/lib/i18n/lang";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { useEffect, useState } from "react";
 import { resetProgress, scoreSet, type Progress, type ScoreUnit } from "@/lib/progress";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
