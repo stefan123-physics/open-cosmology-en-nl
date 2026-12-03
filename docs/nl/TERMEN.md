@@ -2969,6 +2969,9 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | spacing / shift matrix / stiffness matrix / continuum limit / fixed end | de onderlinge afstand / de verschuivingsmatrix / de stijfheidsmatrix / de continuümlimiet / het vaste uiteinde | never a term bracket inside a bracketed aside | symmetry-infinite-oscillators |
 | damping rate γ (8.03, next to drag constant b) / natural angular frequency / decay time / ringing | het dempingstempo / de eigenhoekfrequentie / de vervaltijd / natrillen | b stays "de dempingsconstante (drag constant)"; units arguments "een grootheid met de eenheid 1/s", never "een tempo" | 8-03-problem-set-2 |
 | junction / incident, reflected, transmitted wave / Gaussian pulse / square pulse / rod / mode picker | het verbindingspunt / de invallende, gereflecteerde, doorgelaten golf / de Gaussische puls / de blokpuls / de stang / de eigentrillingskiezer | fixed–free string: "de snaar met een vast en een vrij uiteinde" | standing-waves-fourier-series, travelling-waves-reflection |
+| energy flux / Maxwell's addition / density wave / pressure amplitude / monatomic, diatomic | de energiestroomdichtheid / de toevoeging van Maxwell / de dichtheidsgolf / de drukamplitude / eenatomig, tweeatomig | cross-section of a tube "de doorsnede" (not "werkzame"); tube "de buis", pipe "de pijp" | sound-waves, electromagnetic-waves |
+| sense of rotation / nodes / amplitude ratio | de draairichting (never "de zin") / de knopen / de amplitudeverhouding | | 8-03-problem-set-4 |
+| simple pendulum / vibration absorber / swap matrix / mirror matrix / mode number / golden ratio | de mathematische slinger / de trillingsdemper / de verwisselingsmatrix / de spiegelingsmatrix / het nummer van de eigentrilling / de gulden snede | sense of circulation of a current "de omloopzin"; rotation "de draairichting" | 8-03-problem-set-3 |
 
 ## Account B additions
 

@@ -1,0 +1,748 @@
+---
+translatedFrom: "3b4e9a2fd2ff"
+status: reviewed
+title: "Opgavenset 4: snaren met kralen, symmetrie en reeksen van Fourier"
+summary: Vier opgaven over symmetrie en over de eigentrillingen van snaren. Een snaar met kralen waarvan de buitenste kralen een halve onderlinge afstand van de muren zitten, twee torsieslingers waarvan de eigentrillingen alleen uit een spiegelsymmetrie volgen, een snaar met aan elk uiteinde een glijdende ring, en een snaar die vanuit rust in een zigzagvorm wordt losgelaten, ontbonden in haar eigentrillingen.
+---
+
+Deze set oefent de lessen over [symmetrie en oneindig veel oscillatoren](/courses/8-03/symmetry-infinite-oscillators) (symmetry and infinitely many oscillators), over [de snaar met kralen en de golfvergelijking](/courses/8-03/beaded-string-wave-equation) (the beaded string and the wave equation) en over [de eigentrillingen van een snaar en reeksen van Fourier](/courses/8-03/standing-waves-fourier-series) (the normal modes of a string and Fourier series). De vier opgaven volgen Homework 4 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij zijn huiswerk, dus de hints en de uitwerkingen hier zijn van ons. Het blad van MIT heeft bij drie van de opgaven een tekening. Hier is elke situatie in woorden beschreven, en de beginvorm van Opgave 4 is opnieuw getekend uit haar formule. Alle vier opgaven tellen mee voor de score (100 punten).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen 1% van de onze, dus houd vier significante cijfers (significant figures) aan. Een formulevak neemt gewone tekst aan, bijvoorbeeld `n*pi/N` of `2*sqrt(T/(m*a))`, en accepteert elke juiste schrijfwijze van het antwoord. Schrijf de symbolen van het vak precies zoals het vak ze noemt (`y1` staat voor $y_1$, `AN` voor $A_N$, `mu` voor $\mu$). Hoofdletters en kleine letters zijn verschillende symbolen: `N` is het aantal kralen en `n` het nummer van een eigentrilling.
+
+MIT geeft 25 punten per opgave en geen verdeling over de onderdelen. De verdeling hier is van ons. Onderdelen waarin je iets moet aantonen of schetsen, hebben geen antwoordvak, of alleen een vak voor één stap: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 1
+
+<Exercise id="p1" title="Een snaar met kralen die een halve onderlinge afstand van de muren eindigt" points={25} mit="Problem 4.1">
+
+Een massaloze snaar is tussen twee muren gespannen met een constante spankracht (tension) $T$. Op de snaar zitten $N$ kralen, elk met massa $m$, van links naar rechts genummerd van $1$ tot $N$. Naburige kralen liggen op een afstand $a$ van elkaar, maar de eerste kraal zit maar $a/2$ van de linkermuur en de laatste kraal maar $a/2$ van de rechtermuur. De kralen bewegen alleen op en neer, in het vlak van de tekening, en over kleine afstanden. Noem $y_j$ de uitwijking (displacement) van kraal $j$. (Figuur 1 van MIT toont de kralen op een rij tussen de twee muren, met de onderlinge afstanden $a/2$, $a$, $a$, …, $a$, $a/2$.)
+
+Net als in de les gehoorzaamt een kraal met aan elke kant een buur op afstand $a$ aan
+
+<Formula label="Een kraal tussen twee buren" tex="m\ddot y_j = \frac{T}{a}\left(y_{j-1} - 2y_j + y_{j+1}\right)" cite="reading2" at="p. 2" />
+
+en in een eigentrilling beweegt elke kraal met dezelfde frequentie, $y_j = A_j\cos(\omega t + \phi)$.
+
+<Part label="a" points={8}>
+
+Bepaal eerst de verticale kracht die het stuk snaar tussen de linkermuur en kraal 1 op kraal 1 uitoefent, uitgedrukt in $T$, $a$ en $y_1$. Laat daarna zien dat je de linkermuur kunt vervangen door een oneindig lange rij kralen, allemaal op een afstand $a$ van elkaar, op voorwaarde dat de denkbeeldige kraal 0 altijd tegengesteld aan kraal 1 beweegt: in een eigentrilling is $A_0 = -A_1$. (MIT schrijft deze voorwaarde als $A_1 = -A_0$.)
+
+<Hint>
+
+Het stuk snaar tussen de muur en kraal 1 is $a/2$ lang, en zijn uiteinde aan de muur blijft op hoogte nul. Bij kleine hoeken is de verticale kracht van een snaar de spankracht maal haar helling (slope).
+
+</Hint>
+
+<Hint>
+
+In de oneindig lange rij is er geen muur, maar een kraal 0 op een afstand $a$ links van kraal 1. Schrijf de verticale kracht op die het stuk snaar tussen kraal 0 en kraal 1 op kraal 1 uitoefent, en ga na wanneer die gelijk is aan de kracht die je met de muur vond.
+
+</Hint>
+
+<Answer id="p1-wall" label="Kracht van het stuk bij de muur op kraal 1 $=$" expr="-2*T*y1/a"
+  vars={{ T: [1, 3], y1: [0.1, 0.5], a: [0.5, 2] }}
+  names={{ y1: "y_1" }}
+  mistakes={[
+    { expr: "-T*y1/a", hint: "Dat is de kracht van een stuk snaar met lengte a. Dit stuk is maar a/2 lang, dus het is twee keer zo steil." },
+    { expr: "2*T*y1/a", hint: "Het teken is fout: als kraal 1 boven de lijn zit, trekt de snaar naar de muur haar omlaag, terug naar de lijn." },
+    { expr: "-T*y1/(2*a)", hint: "De helling is de hoogte y₁ gedeeld door de lengte a/2, dus 2y₁/a, niet y₁/(2a)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een kraal merkt haar buren alleen via de helling van de snaar aan elke kant. Als een denkbeeldige kraal de snaar naast kraal 1 dezelfde helling geeft als de muur, kan kraal 1 het verschil niet merken.
+
+<Step title="Met de muur">
+
+De snaar loopt van hoogte nul aan de muur naar hoogte $y_1$ bij kraal 1, over een horizontale afstand $a/2$. Haar helling is $y_1/(a/2)$, en bij kleine hoeken is de verticale kracht op kraal 1 de spankracht maal de helling, gericht terug naar de lijn:
+
+<Formula label="Kracht van het stuk bij de muur op kraal 1" tex="F_{\text{wall}} = -T\,\frac{y_1}{a/2} = -\frac{2T}{a}\,y_1" cite="mit" at="Problem 4.1(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Met een denkbeeldige kraal 0">
+
+Haal de muur weg en zet de rij kralen naar links eindeloos voort, allemaal op een afstand $a$ van elkaar. Kraal 0 zit dan op een afstand $a$ links van kraal 1, en de snaar daartussen trekt aan kraal 1 met
+
+<Formula label="Kracht van kraal 0 op kraal 1" tex="F_0 = -T\,\frac{y_1 - y_0}{a}" cite="reading2" at="p. 2 (one of the two terms of the bead equation)" />
+
+De twee krachten zijn op elk moment gelijk precies dan als $y_1 - y_0 = 2y_1$, dat wil zeggen als $y_0 = -y_1$. In een eigentrilling is $y_j = A_j\cos(\omega t + \phi)$, dus de voorwaarde luidt
+
+<Formula label="Randvoorwaarde voor de linkermuur" tex="A_0 = -A_1" cite="mit" at="Problem 4.1(a), p. 1" />
+
+Elke echte kraal gehoorzaamt dan aan de vergelijking van de oneindig lange rij, en de eigentrillingen van de oneindig lange rij die aan deze voorwaarde voldoen, zijn de eigentrillingen van het echte systeem bij zijn linkermuur.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een tekening bevestigt het. Als kraal 0 op $-y_1$ zit en kraal 1 op $+y_1$, gaat de rechte snaar daartussen halverwege door hoogte nul, op een afstand $a/2$ van kraal 1. Daar staat de muur. Het punt van de snaar bij de muur beweegt nooit, dus je kunt daar een muur zetten zonder iets te veranderen. Als tweede controle: de vergelijking van kraal 1 in de oneindig lange rij, met $y_0 = -y_1$, is $m\ddot y_1 = \frac{T}{a}(-3y_1 + y_2)$, hetzelfde als de som van de kracht van de muur $-2Ty_1/a$ en de kracht $-T(y_1 - y_2)/a$ van de snaar naar kraal 2.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal op dezelfde manier de voorwaarde die de rechtermuur vervangt. Typ de amplitude $A_{N+1}$ van de denkbeeldige kraal $N + 1$, uitgedrukt in $A_N$.
+
+<Hint>
+
+De rechtermuur zit $a/2$ voorbij kraal $N$. Herhaal de redenering van onderdeel (a) met een denkbeeldige kraal $N + 1$ op een afstand $a$ rechts van kraal $N$.
+
+</Hint>
+
+<Answer id="p1-bc" label="$A_{N+1} =$" expr="-AN"
+  vars={{ AN: [0.5, 2] }}
+  names={{ AN: "A_N" }}
+  mistakes={[
+    { expr: "AN", hint: "Gelijke buren maken het laatste stuk snaar vlak, dus het oefent geen kracht uit: dat beschrijft een vrij uiteinde (free end), geen muur. Een muur houdt de snaar op hoogte nul halverwege kraal N en kraal N + 1." },
+    { expr: "0", hint: "Een kraal die nooit beweegt, staat voor een muur op de plaats van die kraal, een volle onderlinge afstand a voorbij kraal N. Hier zit de muur maar a/2 voorbij die kraal." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het rechteruiteinde is het spiegelbeeld van het linkeruiteinde.
+
+<Step title="De voorwaarde">
+
+De snaar van kraal $N$ naar de muur heeft de helling $-y_N/(a/2)$, dus het stuk bij de muur trekt aan kraal $N$ met $-2Ty_N/a$. Een denkbeeldige kraal $N + 1$ op een afstand $a$ trekt met $-T(y_N - y_{N+1})/a$. Die zijn gelijk als $y_{N+1} = -y_N$:
+
+<Formula label="Randvoorwaarde voor de rechtermuur" tex="A_{N+1} = -A_N" cite="mit" at="Problem 4.1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Opnieuw gaat de rechte snaar tussen kraal $N$ op $y_N$ en kraal $N + 1$ op $-y_N$ halverwege door nul, op de plaats van de muur. Vergelijk de twee andere gevallen in de aantekeningen bij het college: een muur op de plaats van kraal $N + 1$ geeft $y_{N+1} = 0$, en een vrij uiteinde geeft $y_{N+1} = y_N$ (aantekeningen bij college 8, pagina's 3 en 4).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={12}>
+
+Bepaal de eigentrillingen en hun frequenties. Gebruik de uitkomst van de les voor de oneindig lange rij: haar eigentrillingen zijn $A_j \propto e^{\pm ijka}$, beide tekens met dezelfde frequentie, gegeven door
+
+<Formula label="Dispersierelatie van de snaar met kralen" tex="\omega^2 = 4\omega_0^2\sin^2\frac{ka}{2}, \qquad \omega_0^2 = \frac{T}{ma}" cite="reading2" at="p. 3" />
+
+Nummer de eigentrillingen $n = 1, 2, 3, \dots$ vanaf de laagste frequentie. Typ de toegestane waarden van $ka$, het aantal verschillende eigentrillingen, de hoekfrequentie (angular frequency) $\omega_n$ en de vorm $A_j$ van eigentrilling $n$. Schrijf de vorm als een sinus met amplitude 1, met het teken dat kraal 1 positief maakt.
+
+<Hint>
+
+Omdat $e^{ijka}$ en $e^{-ijka}$ dezelfde frequentie hebben, is elke combinatie ervan ook een eigentrilling. Een reële combinatie kun je schrijven als $A_j = \sin(jka + \alpha)$, met een fase $\alpha$ die nog vrij is.
+
+</Hint>
+
+<Hint>
+
+De voorwaarde bij de linkermuur legt $\alpha$ vast. Gebruik $\sin u + \sin v = 2\sin\frac{u + v}{2}\cos\frac{u - v}{2}$ om $A_0 + A_1 = 0$ in een vorm te brengen die je kunt oplossen.
+
+</Hint>
+
+<Hint>
+
+Met die fase wordt de voorwaarde $A_{N+1} + A_N = 0$ bij de rechtermuur een voorwaarde voor $ka$ alleen. Dezelfde somformule helpt opnieuw.
+
+</Hint>
+
+<Answer id="p1-ka" label="$ka =$" expr="n*pi/N"
+  vars={{ n: [1, 4], N: [5, 9] }}
+  mistakes={[
+    { expr: "n*pi/(N + 1)", hint: "Dat is de uitkomst voor muren op de plaatsen van kraal 0 en kraal N + 1, een volle onderlinge afstand voorbij de buitenste kralen. Hier liggen de twee muren maar N onderlinge afstanden uit elkaar." },
+    { expr: "2*n*pi/N", hint: "Deze waarden voldoen wel aan de voorwaarden, maar het is maar elke tweede: sin(Nka) = 0 geldt ook als Nka een oneven veelvoud van π is." }
+  ]} />
+
+<Answer id="p1-count" label="Aantal eigentrillingen $=$" expr="N"
+  vars={{ N: [3, 9] }}
+  mistakes={[
+    { expr: "N + 1", hint: "N kralen hebben N vrijheidsgraden, dus er zijn N eigentrillingen. De waarde n = N + 1 geeft hetzelfde patroon als n = N − 1." },
+    { expr: "N - 1", hint: "n = N is een echte eigentrilling: ka = π, en naburige kralen bewegen tegengesteld aan elkaar. Het aantal is gelijk aan het aantal kralen." }
+  ]} />
+
+<Answer id="p1-omega" label="$\omega_n =$" expr="2*sqrt(T/(m*a))*sin(n*pi/(2*N))"
+  vars={{ T: [1, 3], m: [0.5, 2], a: [0.5, 2], n: [1, 4], N: [5, 9] }}
+  mistakes={[
+    { expr: "2*sqrt(T/(m*a))*sin(n*pi/(2*(N + 1)))", hint: "Dat hoort bij muren een volle onderlinge afstand voorbij de buitenste kralen, waar ka = nπ/(N + 1). Hier is ka = nπ/N." },
+    { expr: "sqrt(T/(m*a))*sin(n*pi/(2*N))", hint: "De dispersierelatie heeft ω² = 4ω₀² sin²(ka/2), dus haar vierkantswortel bevat een factor 2." },
+    { expr: "2*sqrt(T/(m*a))*sin(n*pi/N)", hint: "De sinus in de dispersierelatie bevat de helft van ka, niet ka zelf." }
+  ]} />
+
+<Answer id="p1-shape" label="$A_j =$" expr="sin((j - 1/2)*n*pi/N)"
+  vars={{ j: [1, 5], n: [1, 3], N: [5, 8] }}
+  mistakes={[
+    { expr: "sin(j*n*pi/N)", hint: "Deze vorm is nul bij j = 0, dus hij zet de linkermuur op de plaats van kraal 0. De muur zit halverwege kraal 0 en kraal 1." },
+    { expr: "sin(j*n*pi/(N + 1))", hint: "Dat is de eigentrilling van een snaar met muren op de plaatsen van kraal 0 en kraal N + 1. Hier zitten beide muren een halve onderlinge afstand dichterbij." },
+    { expr: "cos((j - 1/2)*n*pi/N)", hint: "Een cosinus van (j − ½)ka is voor kraal 0 en kraal 1 hetzelfde: dat is de vorm bij vrije uiteinden. Bij een muur moeten de twee tegengesteld zijn." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De oneindig lange rij geeft de dispersierelatie (dispersion relation) en de bouwstenen $e^{\pm ijka}$. De twee voorwaarden bij de muren kiezen dan de fase van de staande golf (standing wave) en de toegestane waarden van $ka$.
+
+<Step title="De linkermuur legt de fase vast">
+
+Neem $A_j = \sin(jka + \alpha)$. De voorwaarde $A_0 = -A_1$ is
+
+<Formula label="Voorwaarde links" tex="\sin\alpha + \sin(ka + \alpha) = 2\sin\left(\frac{ka}{2} + \alpha\right)\cos\frac{ka}{2} = 0 \quad\Longrightarrow\quad \alpha = -\frac{ka}{2}" cite="mit" at="Problem 4.1(c), p. 1 (our own solution)" />
+
+Dus $A_j = \sin\left[(j - \tfrac12)ka\right]$. Dit is een sinusgolf die nul is bij $j = \tfrac12$, de plaats van de muur: met $x = (j - \tfrac12)a$, gemeten vanaf de linkermuur, is de vorm gewoon $\sin kx$. (De andere manier om aan de voorwaarde te voldoen, $\cos\frac{ka}{2} = 0$, is $ka = \pi$. Die komt hieronder terug als de eigentrilling $n = N$.)
+
+</Step>
+
+<Step title="De rechtermuur legt $ka$ vast">
+
+De voorwaarde $A_{N+1} = -A_N$ wordt
+
+<Formula label="Voorwaarde rechts" tex="\sin\left[\left(N + \tfrac12\right)ka\right] + \sin\left[\left(N - \tfrac12\right)ka\right] = 2\sin(Nka)\cos\frac{ka}{2} = 0 \quad\Longrightarrow\quad ka = \frac{n\pi}{N}" cite="mit" at="Problem 4.1(c), p. 1 (our own solution)" />
+
+De waarde $n = 0$ geeft $A_j = 0$ voor elke kraal, dus helemaal geen beweging. De waarden $n = 1, 2, \dots, N$ geven $N$ verschillende patronen. Daarna komt er niets nieuws bij: $n = N + 1$ geeft hetzelfde patroon als $n = N - 1$, enzovoort. Zo hoort het ook, want $N$ kralen hebben $N$ vrijheidsgraden (degrees of freedom).
+
+</Step>
+
+<Step title="Eigentrillingen en frequenties">
+
+<Formula label="Eigentrillingen van de snaar met kralen tussen de twee muren" tex="y_j^{(n)}(t) = C_n\,\sin\left[\left(j - \tfrac12\right)\frac{n\pi}{N}\right]\cos(\omega_n t + \phi_n), \qquad \omega_n = 2\sqrt{\frac{T}{ma}}\,\sin\frac{n\pi}{2N}, \qquad n = 1, 2, \dots, N" cite="mit" at="Problem 4.1(c), p. 1 (our own solution, with the dispersion relation of Lecture 8 notes p. 3)" />
+
+De constanten $C_n$ en $\phi_n$ worden vastgelegd door de beginvoorwaarden (initial conditions).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eén kraal, $N = 1$: de kraal zit tussen twee stukken snaar met lengte $a/2$, dus $m\ddot y_1 = -4Ty_1/a$ en $\omega = 2\omega_0$. De formule geeft $2\omega_0\sin\frac{\pi}{2} = 2\omega_0$.
+
+Twee kralen, $N = 2$: de vergelijkingen zijn $m\ddot y_1 = \frac{T}{a}(-3y_1 + y_2)$ en $m\ddot y_2 = \frac{T}{a}(y_1 - 3y_2)$. Samen bewegen ($y_1 = y_2$) geeft $\omega^2 = 2\omega_0^2$, en tegengesteld bewegen ($y_1 = -y_2$) geeft $\omega^2 = 4\omega_0^2$. De formule geeft $\omega_1 = 2\omega_0\sin\frac{\pi}{4} = 1.414\,\omega_0$ en $\omega_2 = 2\omega_0$, met de vormen $(\sin\frac{\pi}{4}, \sin\frac{3\pi}{4})$, twee gelijke getallen, en $(\sin\frac{\pi}{2}, \sin\frac{3\pi}{2}) = (1, -1)$.
+
+Drie kralen, $N = 3$: de formule geeft $\omega^2/\omega_0^2 = 1$, $3$ en $4$. Hun som is 8 en hun product is 12, en dat zijn het spoor (trace) en de determinant van de matrix van de drie bewegingsvergelijkingen (equations of motion), met de rijen $(3, -1, 0)$, $(-1, 2, -1)$ en $(0, -1, 3)$.
+
+Voor $n$ veel kleiner dan $N$ is de sinus bijna gelijk aan zijn argument, en $\omega_n \approx \frac{n\pi}{Na}\sqrt{\frac{Ta}{m}}$: de frequenties van een continue snaar met lengte $Na$ en massa $m/a$ per lengte-eenheid, vast aan beide uiteinden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Twee torsieslingers en een spiegeling" points={25} mit="Problem 4.2">
+
+Een natuurkundige bestudeert twee gekoppelde torsieslingers (torsional pendulums). Ze schrijft de bewegingsvergelijkingen op in de hoeken $\theta_1$ en $\theta_2$ van de twee slingers ten opzichte van hun evenwichtsstand (equilibrium position), in de matrixvorm $\ddot X = -M^{-1}K\,X$ van de lessen, waarin $X$ de kolom is met de elementen $\theta_1$ en $\theta_2$. De matrix $M^{-1}K$ laat ze ons niet zien. Ze vertelt ons alleen dat die commuteert (commutes) met de spiegelingsmatrix (reflection matrix)
+
+<Formula label="De spiegelingsmatrix" tex="S = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}, \qquad [S, M^{-1}K] = SM^{-1}K - M^{-1}KS = 0" cite="mit" at="Problem 4.2, p. 1" />
+
+In een eigentrilling is $X = A\cos(\omega t + \phi)$, waarin de kolom $A$ de elementen $A_1$ en $A_2$ heeft. Neem aan, zoals de les doet, dat de twee frequenties van de eigentrillingen verschillen.
+
+<Part label="a" points={8}>
+
+Hoeveel eigentrillingen heeft het systeem?
+
+<Hint>
+
+Tel de coördinaten die nodig zijn om te zeggen waar alles is.
+
+</Hint>
+
+<Answer id="p2-count" label="Aantal eigentrillingen $=$" value="2" tolerance="0.01" calc="p2-count" />
+
+<Solution>
+
+**Het idee.** Een systeem van gekoppelde oscillatoren (coupled oscillators) heeft evenveel eigentrillingen als vrijheidsgraden.
+
+<Step title="Tellen">
+
+Twee hoeken, $\theta_1$ en $\theta_2$, beschrijven het systeem volledig, dus $M^{-1}K$ is een 2 × 2-matrix. Die heeft twee eigenvectoren, en elk daarvan is een eigentrilling: er zijn **twee** eigentrillingen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De algemene beweging heeft vier constanten nodig: twee beginhoeken en twee beginhoeksnelheden. Twee eigentrillingen, elk met een amplitude en een fase, leveren er precies vier.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={17}>
+
+Bepaal de amplitudeverhouding (amplitude ratio) $A_1/A_2$ in elke eigentrilling. Duid de eigentrillingen aan met de eigenwaarde (eigenvalue) $\beta$ van $S$ die erbij hoort ($SA = \beta A$).
+
+<Hint>
+
+Als $S$ commuteert met $M^{-1}K$ en de frequenties van de eigentrillingen verschillen, is elke eigentrilling ook een eigenvector van $S$. Je kunt dus het makkelijke probleem $SA = \beta A$ oplossen in plaats van het eigenwaardeprobleem (eigenvalue problem) van de onbekende matrix.
+
+</Hint>
+
+<Hint>
+
+Pas $S$ twee keer toe. Wat is $S^2$, en wat zegt dat over $\beta^2$?
+
+</Hint>
+
+<Hint>
+
+Schrijf voor elke waarde van $\beta$ de eerste rij van $SA = \beta A$ uit. Die verbindt $A_2$ met $A_1$.
+
+</Hint>
+
+<Answer id="p2-r1" label="Voor $\beta = -1$: $A_1/A_2 =$" value="1" tolerance="1%" calc="p2-r1" />
+
+<Answer id="p2-r2" label="Voor $\beta = +1$: $A_1/A_2 =$" value="-1" tolerance="1%" calc="p2-r2" />
+
+<Solution>
+
+**Het idee.** De symmetrie doet het werk. De eigentrillingen zijn de eigenvectoren van $S$, wat de veren en de traagheidsmomenten (moments of inertia) ook zijn.
+
+<Step title="Waarom de eigentrillingen eigenvectoren van $S$ zijn">
+
+Laat $A$ een eigentrilling zijn, $M^{-1}KA = \omega^2A$. Omdat $S$ commuteert met $M^{-1}K$, geldt
+
+<Formula label="$S$ maakt van een eigentrilling een eigentrilling met dezelfde frequentie" tex="M^{-1}K\,(SA) = S\,M^{-1}KA = \omega^2\,(SA)" cite="reading1" at="p. 2" />
+
+Dus $SA$ is een eigentrilling met dezelfde frequentie. De twee frequenties verschillen, dus bij elke frequentie hoort maar één richting, en $SA$ moet een veelvoud van $A$ zijn: $SA = \beta A$.
+
+</Step>
+
+<Step title="De eigenwaarden van $S$">
+
+Twee keer spiegelen verandert niets: $S^2$ is de eenheidsmatrix (unit matrix). Dan is $S^2A = \beta^2A = A$, dus $\beta = \pm 1$.
+
+</Step>
+
+<Step title="De eigenvectoren">
+
+De eerste rij van $SA = \beta A$ luidt $-A_2 = \beta A_1$, dus $A_1/A_2 = -1/\beta$:
+
+<Formula label="De twee eigentrillingen" tex="\beta = -1:\ \frac{A_1}{A_2} = 1, \quad A = \begin{pmatrix} 1 \\ 1 \end{pmatrix}; \qquad \beta = +1:\ \frac{A_1}{A_2} = -1, \quad A = \begin{pmatrix} 1 \\ -1 \end{pmatrix}" cite="reading1" at="p. 2" />
+
+In de ene eigentrilling draaien de twee slingers over gelijke hoeken in dezelfde draairichting. In de andere draaien ze over gelijke hoeken in tegengestelde draairichting. De symmetrie alleen kan niet zeggen welke van de twee de hoogste frequentie heeft: daarvoor is de matrix $M^{-1}K$ zelf nodig.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Werk uit wat de voorwaarde over de onbekende matrix zegt (deze controle hebben wij toegevoegd). Schrijf $M^{-1}K$ met de rijen $(p, q)$ en $(r, s)$. Dan heeft $SM^{-1}K$ de rijen $(-r, -s)$ en $(-p, -q)$, en $M^{-1}KS$ de rijen $(-q, -p)$ en $(-s, -r)$. Die zijn gelijk als $r = q$ en $s = p$: de matrix heeft de rijen $(p, q)$ en $(q, p)$. Toegepast op $(1, 1)$ geeft hij $(p + q)$ maal $(1, 1)$, en op $(1, -1)$ geeft hij $(p - q)$ maal $(1, -1)$. Beide zijn eigenvectoren, zoals gevonden, met $\omega^2 = p + q$ en $p - q$. De frequenties verschillen zolang de koppeling (coupling) $q$ niet nul is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een snaar met aan elk uiteinde een glijdende ring" points={25} mit="Problem 4.3">
+
+Een homogene dunne snaar heeft lengte $L$ en massa $\mu$ per lengte-eenheid. (De lessen schrijven $\rho_L$ voor deze grootheid.) Elk uiteinde is vastgeknoopt aan een massaloze ring die zonder wrijving langs een verticale stang glijdt, en de spankracht in de snaar is $T$. Meet $x$ langs de snaar in rust, van $x = 0$ bij de linkerstang tot $x = L$ bij de rechterstang, en noem $y(x, t)$ de kleine zijwaartse (verticale) uitwijking. (Figuur 2 van MIT toont de snaar horizontaal gespannen tussen de twee verticale stangen, met een ring aan elk uiteinde.)
+
+<Part label="a" points={13}>
+
+Bepaal de eigentrillingen en hun frequenties voor kleine transversale trillingen (transverse oscillations). Nummer de trillende eigentrillingen $m = 1, 2, 3, \dots$ vanaf de laagste frequentie. Typ het golfgetal (wave number) $k_m$, de hoekfrequentie $\omega_m$ en de vorm van eigentrilling $m$ als functie van $x$, met amplitude 1 en positief bij $x = 0$.
+
+<Hint>
+
+Een eigentrilling van de golfvergelijking heeft de vorm $\sin(\omega_m t + \beta_m)$ maal een sinus of cosinus van $k_m x$, met $\omega_m = v_p k_m$ en $v_p = \sqrt{T/\mu}$. De randvoorwaarden (boundary conditions) kiezen de vorm en de toegestane $k_m$.
+
+</Hint>
+
+<Hint>
+
+Wat kan een wrijvingsloze stang met een massaloze ring doen? Ze kan alleen zijwaarts (horizontaal) duwen, nooit omhoog of omlaag. Een ring zonder massa kan geen nettokracht in verticale richting voelen, dus de snaar mag hem niet omhoog of omlaag trekken. Wat zegt dat over de helling van de snaar bij de ring?
+
+</Hint>
+
+<Hint>
+
+De helling $\partial y/\partial x$ moet nul zijn bij $x = 0$ en bij $x = L$. Welke van de twee, sinus of cosinus, heeft helling nul bij $x = 0$?
+
+</Hint>
+
+<Answer id="p3-k" label="$k_m =$" expr="m*pi/L"
+  vars={{ m: [1, 5], L: [0.5, 2] }}
+  mistakes={[
+    { expr: "(2*m - 1)*pi/(2*L)", hint: "Dat is de uitkomst van de les voor één vast en één vrij uiteinde. Hier zijn beide uiteinden vrij, dus er past een geheel aantal halve golflengten (wavelengths) op de snaar." },
+    { expr: "2*m*pi/L", hint: "Dit is maar elke tweede eigentrilling: tussen twee vrije uiteinden past al één halve golflengte." }
+  ]} />
+
+<Answer id="p3-omega" label="$\omega_m =$" expr="m*pi/L*sqrt(T/mu)"
+  vars={{ m: [1, 5], L: [0.5, 2], T: [1, 4], mu: [0.3, 2] }}
+  names={{ mu: "\\mu" }}
+  mistakes={[
+    { expr: "m*pi/L*sqrt(mu/T)", hint: "Controleer de eenheden: de wortel uit μ/T heeft de eenheid seconde per meter, het omgekeerde van een snelheid. De frequentie is het golfgetal maal de snelheid √(T/μ)." },
+    { expr: "(2*m - 1)*pi/(2*L)*sqrt(T/mu)", hint: "Dat is de frequentie voor één vast en één vrij uiteinde. Met twee vrije uiteinden zijn de golfgetallen mπ/L." },
+    { expr: "m*pi/L*T/mu", hint: "T/μ is het kwadraat van de golfsnelheid. De frequentie is het golfgetal maal de snelheid zelf." }
+  ]} />
+
+<Answer id="p3-shape" label="Vorm van eigentrilling $m$ $=$" expr="cos(m*pi*x/L)"
+  vars={{ m: [1, 4], x: [0.1, 0.9], L: [1, 2] }}
+  mistakes={[
+    { expr: "sin(m*pi*x/L)", hint: "Een sinus is nul bij x = 0 en bij x = L: dat is een snaar met vaste uiteinden (fixed ends). Een ring kan op en neer bewegen. Daar moet de helling nul zijn." },
+    { expr: "cos((2*m - 1)*pi*x/(2*L))", hint: "Deze vorm is nul bij x = L, en dat zou een vast uiteinde zijn. Hier zijn beide uiteinden vrij." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Aan een vrij uiteinde kan de snaar niet omhoog of omlaag trekken, dus de snaar komt bij elke stang horizontaal aan. Tussen twee zulke uiteinden passen alleen cosinussen met een geheel aantal halve golflengten.
+
+<Step title="De randvoorwaarden">
+
+De stang is wrijvingsloos, dus ze duwt alleen horizontaal op de ring. De enige verticale kracht op de ring is het verticale deel van de spankracht, $T$ maal de helling van de snaar bij de ring. De ring heeft geen massa, dus deze kracht moet nul zijn, anders zou zijn versnelling oneindig zijn:
+
+<Formula label="Vrije uiteinden" tex="\frac{\partial y}{\partial x}(0, t) = 0, \qquad \frac{\partial y}{\partial x}(L, t) = 0" cite="reading3" at="p. 3 (the open end of the notes' example)" />
+
+</Step>
+
+<Step title="De vorm">
+
+Een eigentrilling heeft de vorm van de les,
+
+<Formula label="Een eigentrilling van de snaar" tex="y_m(x, t) = A_m\sin(\omega_m t + \beta_m)\sin(k_m x + \alpha_m), \qquad \omega_m = v_p k_m, \quad v_p = \sqrt{\frac{T}{\mu}}" cite="reading3" at="p. 2" />
+
+Haar helling is evenredig met $\cos(k_m x + \alpha_m)$. Helling nul bij $x = 0$ geeft $\alpha_m = \pi/2$, en dat maakt van de sinus $\cos k_m x$. Helling nul bij $x = L$ vereist dan $\sin k_m L = 0$:
+
+<Formula label="Eigentrillingen met twee vrije uiteinden" tex="k_m = \frac{m\pi}{L}, \qquad \omega_m = \frac{m\pi}{L}\sqrt{\frac{T}{\mu}}, \qquad y_m(x, t) = A_m\cos\frac{m\pi x}{L}\,\sin(\omega_m t + \beta_m), \qquad m = 1, 2, 3, \dots" cite="mit" at="Problem 4.3(a), p. 2 (our own solution)" />
+
+Er zijn oneindig veel eigentrillingen, één voor elke $m$. De amplitudes $A_m$ en de fasen $\beta_m$ volgen uit de beginvoorwaarden.
+
+</Step>
+
+<Step title="Het geval $m = 0$">
+
+De waarde $k = 0$ voldoet ook aan beide voorwaarden. Haar vorm is een constante en haar frequentie is nul: de hele snaar beweegt als één stuk omhoog of omlaag langs de stangen, met een constante snelheid, omdat niets haar op haar plaats houdt. Het is een oplossing, maar geen trilling, dus ze telt niet mee bij de trillende eigentrillingen. (Deze opmerking hebben wij toegevoegd.)
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\pi/L$ heeft de eenheid 1/m en $\sqrt{T/\mu}$ de eenheid m/s, dus $\omega_m$ heeft de eenheid 1/s. De golflengte van eigentrilling $m$ is $2\pi/k_m = 2L/m$, dus er passen $m$ halve golflengten op de snaar, evenveel als bij een snaar met twee vaste uiteinden. Ook de frequenties zijn dezelfde als bij vaste uiteinden. Alleen de vormen verschillen: hier zijn de uiteinden de plaatsen waar de snaar het sterkst beweegt, daar zijn het plaatsen waar ze niet beweegt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Schets de vormen van de eerste drie eigentrillingen. Hoeveel punten van de snaar blijven in rust in de derde eigentrilling?
+
+<Hint>
+
+Teken $\cos(m\pi x/L)$ voor $m = 1$, $2$ en $3$. Elke vorm begint met zijn grootste waarde bij $x = 0$ en moet horizontaal aankomen bij $x = L$.
+
+</Hint>
+
+<Answer id="p3-nodes" label="Punten in rust in eigentrilling 3 $=$" value="3" tolerance="0.1" calc="p3-nodes" />
+
+<Solution>
+
+**Het idee.** Eigentrilling $m$ is een cosinus met $m$ halve golflengten tussen de stangen.
+
+<Step title="De schets">
+
+<Plot variable="x" domain={[0, 1]} range={[-1.3, 1.3]} xLabel="x / L" yLabel="vorm"
+  curves={[
+    { expr: "cos(pi*x)", label: "m = 1" },
+    { expr: "cos(2*pi*x)", label: "m = 2", dash: true },
+    { expr: "cos(3*pi*x)", label: "m = 3" }
+  ]}
+  caption="De vormen $\cos(m\pi x/L)$ van de eerste drie eigentrillingen, berekend uit de formule van onderdeel (a), op een moment van grootste uitwijking. Elke kromme loopt horizontaal aan beide uiteinden, waar de ringen zitten. Een halve trillingstijd (period) later staat elke vorm op zijn kop." />
+
+</Step>
+
+<Step title="Punten in rust">
+
+De punten in rust, de knopen (nodes), zijn de nulpunten van de cosinus. Eigentrilling 1 heeft er één, bij $x = L/2$. Eigentrilling 2 heeft er twee, bij $L/4$ en $3L/4$. Eigentrilling 3 heeft er **drie**, bij $L/6$, $L/2$ en $5L/6$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eigentrilling $m$ heeft $m$ knopen, elk een halve golflengte $L/m$ van de volgende, en de eerste een kwart golflengte $L/(2m)$ van de stang. Voor $m = 3$: $L/6$, en dan stappen van $L/3$. De uiteinden zelf zijn nooit knopen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Maak een grafiek van de hoekfrequentie $\omega$ tegen het golfgetal $k$ (MIT noemt het de *angular wave vector*). Wat is de helling van de grafiek?
+
+<Hint>
+
+De golfvergelijking geeft $\omega = v_p k$ voor elke $k$. Welke waarden van $k$ laat deze snaar toe?
+
+</Hint>
+
+<Answer id="p3-slope" label="Helling $=$" expr="sqrt(T/mu)"
+  vars={{ T: [1, 4], mu: [0.3, 2] }}
+  names={{ mu: "\\mu" }}
+  mistakes={[
+    { expr: "sqrt(mu/T)", hint: "Controleer de eenheden: dit heeft de eenheid seconde per meter. Een frequentie gedeeld door een golfgetal is een snelheid." },
+    { expr: "T/mu", hint: "Dat is het kwadraat van de snelheid, in m²/s². De helling ω/k is de snelheid zelf." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Voor een continue snaar is de dispersierelatie een rechte lijn door de oorsprong. De randvoorwaarden veranderen de lijn niet. Ze kiezen alleen de punten erop die toegestaan zijn.
+
+<Step title="De grafiek">
+
+<Plot variable="k" domain={[0, 4.5]} range={[0, 5]} xLabel="k (in eenheden van π/L)" yLabel="ω"
+  curves={[
+    { expr: "k", label: "ω = k √(T/μ)" }
+  ]}
+  points={[
+    { x: 1, y: 1, label: "m = 1" },
+    { x: 2, y: 2, label: "m = 2" },
+    { x: 3, y: 3, label: "m = 3" },
+    { x: 4, y: 4, label: "m = 4" }
+  ]}
+  caption="De hoekfrequentie $\omega$, in eenheden van $(\pi/L)\sqrt{T/\mu}$, tegen het golfgetal $k$, in eenheden van $\pi/L$, berekend uit $\omega = k\sqrt{T/\mu}$. De lijn geldt voor elke golf op de snaar. De gemarkeerde punten zijn de eigentrillingen van deze snaar, bij $k = m\pi/L$." />
+
+</Step>
+
+<Step title="De helling">
+
+<Formula label="Dispersierelatie van de continue snaar" tex="\omega = v_p\,k, \qquad \frac{\omega}{k} = v_p = \sqrt{\frac{T}{\mu}}" cite="reading3" at="p. 1" />
+
+De helling is de fasesnelheid (phase velocity), voor elke eigentrilling dezelfde.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vergelijk de snaar met kralen van Opgave 1, waar $\omega = 2\omega_0\sin\frac{ka}{2}$: die grafiek buigt af en eindigt bij $\omega = 2\omega_0$. De continue snaar is de limiet van kralen die heel dicht op elkaar zitten, waarbij alleen het rechte eerste deel van de sinuskromme overblijft, dus haar lijn loopt onbegrensd door.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Een snaar die vanuit een zigzag wordt losgelaten" points={25} mit="Problem 4.4">
+
+Een snaar met massa $\mu$ per lengte-eenheid is met spankracht $T$ gespannen tussen twee muren bij $x = -L$ en $x = L$, waar ze vastzit. Ze wordt in een zigzag getrokken: omhoog tot de hoogte $A$ bij $x = -L/2$ en omlaag tot $-A$ bij $x = L/2$, met rechte stukken daartussen. De hoogte $A$ is heel klein vergeleken met $L$. Als formule is de beginvorm
+
+<Formula label="De beginvorm" tex="y(x, 0) = \begin{cases} \dfrac{2A}{L}\,(x + L) & -L \le x \le -\dfrac{L}{2} \\[2mm] -\dfrac{2A}{L}\,x & -\dfrac{L}{2} \le x \le \dfrac{L}{2} \\[2mm] \dfrac{2A}{L}\,(x - L) & \dfrac{L}{2} \le x \le L \end{cases}" cite="mit" at="Problem 4.4, Figure 3, p. 2 (the shape of the figure, written as a formula)" />
+
+<Plot variable="x" domain={[-1, 1]} range={[-1.3, 1.3]} xLabel="x / L" yLabel="y / A"
+  curves={[
+    { expr: "x < -0.5 ? 2*(x + 1) : (x < 0.5 ? -2*x : 2*(x - 1))" }
+  ]}
+  caption="De beginvorm van de snaar, getekend uit de formule hierboven, met $x$ in eenheden van $L$ en $y$ in eenheden van $A$. De hoogte is sterk overdreven." />
+
+Bij $t = 0$ wordt de snaar vanuit rust losgelaten: $\partial y/\partial t = 0$ bij $t = 0$ voor elke $x$.
+
+<Part label="a" points={5}>
+
+Hoeveel eigentrillingen heeft dit systeem?
+
+<Hint>
+
+Vergelijk met de snaar met kralen: $N$ kralen hebben $N$ eigentrillingen. Hoeveel "kralen" heeft een continue snaar?
+
+</Hint>
+
+<Answer id="p4-count" choices={["Twee, één voor elke helft van de snaar", "Drie, één voor elk recht stuk", "Vier", "Oneindig veel"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Het aantal eigentrillingen is het aantal vrijheidsgraden, en dat hangt niet af van hoe de snaar in beweging wordt gebracht.
+
+<Step title="Tellen">
+
+Een continue snaar is de limiet van een snaar met steeds meer kralen. Elk punt ervan kan bewegen, dus ze heeft oneindig veel vrijheidsgraden en **oneindig veel** eigentrillingen: één voor elke $m = 1, 2, 3, \dots$ in onderdeel (b).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De beginvorm bepaalt alleen hoe sterk elke eigentrilling meedoet. Zoals onderdeel (b) laat zien, worden de meeste eigentrillingen door deze zigzag helemaal niet geëxciteerd, maar het blijven eigentrillingen van de snaar.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={14}>
+
+Nummer de eigentrillingen $m = 1, 2, 3, \dots$ vanaf de laagste frequentie, en schrijf de vorm van eigentrilling $m$ als $\sin[k_m(x + L)]$, die nul is bij de linkermuur en net rechts daarvan positief. Bepaal de Fouriercoëfficiënten (Fourier coefficients) $A_m$ van de ontbinding van de beginvorm in deze eigentrillingen, en schrijf de volledige reeks $y(x, t)$ op voor $t > 0$. Typ de hoekfrequentie $\omega_m$, kies welke eigentrillingen meedoen, en geef de twee grootste coëfficiënten als getallen, $A_2/A$ en $A_6/A$.
+
+<Hint>
+
+De snaar is $2L$ lang en zit aan beide uiteinden vast, dus $\sin[k_m(x + L)]$ moet ook nul zijn bij $x = L$. Dat geeft $k_m$, en $\omega_m = v_p k_m$. Omdat de snaar vanuit rust begint, beweegt elke eigentrilling als $\cos\omega_m t$.
+
+</Hint>
+
+<Hint>
+
+De coëfficiënten volgen uit de orthogonaliteit (orthogonality) van de sinussen, zoals in de les. Over de lengte $2L$ is de integraal van $\sin^2[k_m(x + L)]$ gelijk aan $L$, dus $A_m = \frac{1}{L}\int_{-L}^{L} y(x, 0)\sin[k_m(x + L)]\,dx$.
+
+</Hint>
+
+<Hint>
+
+Symmetrie bespaart het meeste werk. De beginvorm is oneven in $x$: $y(-x, 0) = -y(x, 0)$. Is de vorm van eigentrilling $m$ oneven of even in $x$? Behandel oneven $m$ en even $m$ apart.
+
+</Hint>
+
+<Answer id="p4-omega" label="$\omega_m =$" expr="m*pi/(2*L)*sqrt(T/mu)"
+  vars={{ m: [1, 5], L: [0.5, 2], T: [1, 4], mu: [0.3, 2] }}
+  names={{ mu: "\\mu" }}
+  mistakes={[
+    { expr: "m*pi/L*sqrt(T/mu)", hint: "De snaar loopt van −L tot L, dus haar lengte is 2L, niet L. Dat halveert elk golfgetal." },
+    { expr: "m*pi/(2*L)*sqrt(mu/T)", hint: "Controleer de eenheden: de wortel uit μ/T is het omgekeerde van een snelheid. De frequentie is het golfgetal maal √(T/μ)." }
+  ]} />
+
+<Answer id="p4-which" choices={["Elke eigentrilling", "Alleen oneven m", "Elke even m", "Alleen m = 2, 6, 10, …", "Alleen m = 4, 8, 12, …"]} answer={3} />
+
+<Answer id="p4-a2" label="$A_2/A =$" value="0.8106" tolerance="1%" calc="p4-a2" />
+
+<Answer id="p4-a6" label="$A_6/A =$" value="-0.09006" tolerance="1%" calc="p4-a6" />
+
+<Solution>
+
+**Het idee.** De eigentrillingen van een snaar met vaste uiteinden zijn sinussen. De beginvorm op elk ervan projecteren geeft zijn coëfficiënt, en door de symmetrie van de zigzag vallen de meeste weg.
+
+<Step title="De eigentrillingen">
+
+De vorm $\sin[k_m(x + L)]$ is nul bij $x = -L$. Hij is nul bij $x = L$ als $2k_mL = m\pi$:
+
+<Formula label="Eigentrillingen van de snaar met lengte $2L$ en vaste uiteinden" tex="k_m = \frac{m\pi}{2L}, \qquad \omega_m = v_p k_m = \frac{m\pi}{2L}\sqrt{\frac{T}{\mu}}, \qquad m = 1, 2, 3, \dots" cite="reading3" at="p. 2 (ω_m = v_p k_m; the boundary conditions are those of this problem)" />
+
+De algemene beweging is een som van eigentrillingen $A_m\sin[k_m(x + L)]\sin(\omega_m t + \beta_m)$. Haar snelheid bij $t = 0$ bevat $\cos\beta_m$, en die is alleen voor elke $x$ nul als $\beta_m = \pi/2$ voor elke eigentrilling (of $-\pi/2$, wat alleen het teken van $A_m$ omkeert), zoals in de les. Elke eigentrilling beweegt dus als $\cos\omega_m t$:
+
+<Formula label="De ontbinding" tex="y(x, t) = \sum_{m=1}^{\infty} A_m\sin\left[k_m(x + L)\right]\cos\omega_m t, \qquad A_m = \frac{1}{L}\int_{-L}^{L} y(x, 0)\,\sin\left[k_m(x + L)\right]dx" cite="reading3" at="p. 5 (general solution and Fourier coefficients, here for a string of length 2L)" />
+
+</Step>
+
+<Step title="Symmetrie">
+
+Schrijf $\sin[k_m(x + L)] = \sin\left(\frac{m\pi x}{2L} + \frac{m\pi}{2}\right)$. Voor oneven $m$ is dit plus of min $\cos\frac{m\pi x}{2L}$, een even functie van $x$. De beginvorm is oneven, dus de integraal over het symmetrische interval is nul: $A_m = 0$ voor elke oneven $m$.
+
+Voor even $m = 2n$ is de vorm $(-1)^n\sin\frac{n\pi x}{L}$, een oneven functie. Oneven maal oneven is even, dus de integraal is twee keer de integraal over de rechterhelft:
+
+<Formula label="Coëfficiënten van de even eigentrillingen" tex="A_{2n} = (-1)^n\,\frac{2}{L}\int_0^{L} y(x, 0)\,\sin\frac{n\pi x}{L}\,dx" cite="mit" at="Problem 4.4(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De integraal">
+
+Op de rechterhelft is $y(x, 0) = -A\,g(x)$, waarin $g$ een driehoek met hoogte 1 is met zijn top bij $x = L/2$: $g = 2x/L$ tot aan de top en $g = 2(L - x)/L$ daarna. Partiële integratie (integration by parts) op het eerste stuk, met $q = n\pi/L$, geeft:
+
+<Formula label="Eerste helft van de driehoek" tex="\int_0^{L/2}\frac{2x}{L}\sin qx\,dx = \frac{2}{L}\left[-\frac{x\cos qx}{q} + \frac{\sin qx}{q^2}\right]_0^{L/2} = -\frac{\cos\frac{n\pi}{2}}{q} + \frac{2\sin\frac{n\pi}{2}}{L\,q^2}" cite="mit" at="Problem 4.4(b), p. 3 (our own solution)" />
+
+Het tweede stuk is het spiegelbeeld van het eerste ten opzichte van $x = L/2$, en bij die spiegeling gaat $\sin qx$ over in $-(-1)^n\sin qx$. Voor oneven $n$ zijn de twee stukken dus gelijk, en voor even $n$ heffen ze elkaar op. Voor oneven $n$ is de cosinusterm nul, en
+
+<Formula label="De driehoek geprojecteerd op een sinus" tex="\int_0^{L} g(x)\sin\frac{n\pi x}{L}\,dx = \frac{4L}{n^2\pi^2}\,\sin\frac{n\pi}{2}" cite="mit" at="Problem 4.4(b), p. 3 (our own solution)" />
+
+wat voor even $n$ ook de juiste waarde geeft, nul.
+
+</Step>
+
+<Step title="De coëfficiënten">
+
+Alles samen geeft $A_{2n} = -(-1)^n\,\frac{8A}{n^2\pi^2}\sin\frac{n\pi}{2}$. Dat is nul voor even $n$, en voor oneven $n$ is de factor $-(-1)^n$ gelijk aan $+1$:
+
+<Formula label="Fouriercoëfficiënten van de zigzag" tex="A_m = \begin{cases} \dfrac{32A}{\pi^2m^2}\,\sin\dfrac{m\pi}{4} & m = 2, 6, 10, \dots \\[2mm] 0 & \text{elke andere } m \end{cases} \qquad A_2 = \frac{8A}{\pi^2} = 0.8106\,A, \quad A_6 = -\frac{8A}{9\pi^2} = -0.09006\,A" cite="mit" at="Problem 4.4(b), p. 3 (our own solution)" />
+
+Alleen de eigentrillingen $m = 2, 6, 10, \dots$ doen mee. Hun tekens wisselen af en hun grootte neemt af als $1/m^2$.
+
+</Step>
+
+<Step title="De beweging">
+
+Voor $m = 2n$ met $n$ oneven is $A_m\sin[k_m(x + L)] = -A_m\sin\frac{n\pi x}{L}$, dus je kunt de reeks op twee manieren schrijven:
+
+<Formula label="De beweging van de snaar" tex="y(x, t) = \sum_{m = 2, 6, 10, \dots}\frac{32A}{\pi^2m^2}\sin\frac{m\pi}{4}\,\sin\left[\frac{m\pi(x + L)}{2L}\right]\cos\left(\frac{m\pi}{2L}\sqrt{\frac{T}{\mu}}\;t\right) = -\frac{8A}{\pi^2}\sum_{n = 1, 3, 5, \dots}\frac{\sin\frac{n\pi}{2}}{n^2}\,\sin\frac{n\pi x}{L}\,\cos\left(\frac{n\pi}{L}\sqrt{\frac{T}{\mu}}\;t\right)" cite="mit" at="Problem 4.4(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij de eerste knik (corner), $x = -L/2$ en $t = 0$, geeft de tweede vorm $\sin\frac{n\pi x}{L} = -\sin\frac{n\pi}{2}$, dus elke term is positief: $y = \frac{8A}{\pi^2}\left(1 + \frac{1}{9} + \frac{1}{25} + \dots\right)$. De eerste drie termen geven al $0.9331\,A$, en de hele som van $1/n^2$ over de oneven getallen is $\pi^2/8$, dus $y = A$, zoals het moet.
+
+De zigzag is één volledige periode van een driehoeksgolf (triangle wave) met periode $2L$, en daarom bevat hij alleen de sinussen $\sin\frac{n\pi x}{L}$, en daarvan alleen die met oneven $n$. Alle eigentrillingen die meedoen, hebben frequenties die oneven veelvouden zijn van $\omega_2 = \frac{\pi}{L}\sqrt{T/\mu}$. De beweging herhaalt zich dus na de tijd $2\pi/\omega_2 = 2L/v_p$, en na de helft van die tijd is elke cosinus gelijk aan $-1$: de snaar is weer in rust, in de zigzag op zijn kop.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Schets de amplitudes $A_m$ tegen het nummer $m$ van de eigentrilling. Laat elke eigentrilling zien, ook die met amplitude nul.
+
+<Hint>
+
+Zet $A_m/A$ uit voor $m = 1$ tot ongeveer 10. De meeste punten liggen op de as.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De grafiek is een verzameling losse punten, één voor elke gehele $m$, geen kromme.
+
+<Step title="De schets">
+
+<Plot variable="m" domain={[0, 11]} range={[-1, 1]} xLabel="m" yLabel="A_m / A"
+  curves={[
+    { expr: "0" },
+    { expr: "m >= 1.9 ? 32/(pi^2*m^2) : NaN", dash: true },
+    { expr: "m >= 1.9 ? -32/(pi^2*m^2) : NaN", dash: true }
+  ]}
+  points={[
+    { x: 1, y: 0 },
+    { x: 2, y: 0.8106, label: "m = 2" },
+    { x: 3, y: 0 },
+    { x: 4, y: 0 },
+    { x: 5, y: 0 },
+    { x: 6, y: -0.09006, label: "m = 6" },
+    { x: 7, y: 0 },
+    { x: 8, y: 0 },
+    { x: 9, y: 0 },
+    { x: 10, y: 0.03242, label: "m = 10" }
+  ]}
+  caption="De coëfficiënten $A_m/A$ van de zigzag voor $m = 1$ tot 10 (de gemarkeerde punten), berekend uit de formule van onderdeel (b). De gestreepte krommen zijn plus en min $32/(\pi^2 m^2)$. Alleen $m = 2$, 6 en 10 liggen niet op de as, om beurten op de bovenste en de onderste gestreepte kromme." />
+
+</Step>
+
+<Step title="Wat het laat zien">
+
+De punten voor $m = 1, 3, 4, 5, 7, 8, 9$ liggen op de as: die eigentrillingen bestaan, maar worden niet geëxciteerd. De punten voor $m = 2, 6, 10, 14, \dots$ zijn $0.8106$, $-0.09006$, $0.03242$, $-0.01654$, … maal $A$. Ze wisselen van teken en nemen af als $1/m^2$, dus de tweede eigentrilling alleen draagt het grootste deel van de vorm.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een afname als $1/m^2$ is wat een vorm met knikken maar zonder sprongen geeft. De eigentrillingen met de verkeerde symmetrie (oneven $m$) krijgen niets, en ook een eigentrilling met een punt in rust bij beide knikken van de zigzag krijgt niets: $m = 4$ heeft knopen bij $x = \pm L/2$, precies bij de twee knikken, en haar coëfficiënt is inderdaad nul, net als die van m = 8, 12, …
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
