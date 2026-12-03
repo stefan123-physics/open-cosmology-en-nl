@@ -3113,3 +3113,6 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | corner / edge / face site | de hoekplaats / de randplaats / de vlakplaats | | 8-044-problem-set-8 |
 | (complementary) error function | de (complementaire) errorfunctie | TERMEN main list; one-random-variable aligned from "foutfunctie" | 8-044-problem-set-8 |
 | significant figures | significante cijfers | not just "cijfers" | 8-044-problem-set-8 |
+| resistance (the quantity) / resistor | de weerstandswaarde / de weerstand | | 8-044-problem-set-9 |
+| equivalent circuit | het vervangingsschema | | 8-044-problem-set-9 |
+| matched line / load; low-pass filter | de aangepaste lijn / belasting; het laagdoorlaatfilter | | 8-044-problem-set-9 |
