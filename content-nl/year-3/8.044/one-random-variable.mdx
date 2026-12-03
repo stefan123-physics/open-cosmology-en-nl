@@ -1,0 +1,131 @@
+---
+translatedFrom: "c5db5ec34b68"
+status: reviewed
+title: "Kansrekening: één stochastische variabele"
+summary: "De statistische fysica spreekt de taal van de kansrekening. Een stochastische variabele wordt volledig beschreven door haar kansdichtheid p(x), of gelijkwaardig door haar cumulatieve verdeling P(x); met deltafuncties kunnen discrete en gemengde variabelen dezelfde gereedschappen gebruiken. Ensemblegemiddelden, zoals het gemiddelde en de variantie, vatten een kansdichtheid samen, en de Gaussische en de exponentiële kansdichtheid en de Poissonverdeling komen steeds opnieuw terug."
+quiz:
+  - question: "Welke van deze eigenschappen heeft NIET elke kansdichtheid $p(x)$?"
+    choices: ["$p(x) \\le 1$ voor alle $x$", "$p(x) \\ge 0$ voor alle $x$", "$\\int_{-\\infty}^{\\infty}p(x)\\,dx = 1$", "$P(x) = \\int_{-\\infty}^{x}p(\\zeta)\\,d\\zeta$ neemt nooit af"]
+    explanation: "Een kansdichtheid kan groter zijn dan 1: een smalle piek met breedte 0,1 moet een hoogte van bijna 10 bereiken om oppervlakte 1 te hebben. Het is $P(x)$, een kans, die nooit groter is dan 1."
+  - question: "Een stochastische variabele heeft $\\langle x\\rangle = 3$ en $\\langle x^2\\rangle = 13$. Wat is haar standaardafwijking?"
+    choices: ["2", "4", "$\\sqrt{13}$", "10"]
+    explanation: "$\\text{Var}(x) = \\langle x^2\\rangle - \\langle x\\rangle^2 = 13 - 9 = 4$, dus de standaardafwijking is 2."
+  - question: "Het aantal tellen in een detector volgt een Poissonverdeling met gemiddelde 4. Wat is de variantie?"
+    choices: ["4", "2", "16", "8"]
+    explanation: "Bij een Poissonverdeling is de variantie gelijk aan het gemiddelde: één parameter legt alles vast."
+  - question: "Hoe schrijf je een discrete stochastische variabele, die met kans 1/2 de waarde 2 aanneemt, als kansdichtheid?"
+    choices: ["Als een term $\\frac12\\delta(x - 2)$", "Als $p(2) = \\frac12$ en $p(x) = 0$ elders", "Als een stap met hoogte $\\frac12$ bij $x = 2$", "Ze is niet als kansdichtheid te schrijven"]
+    explanation: "Een deltafunctie met gewicht $\\frac12$ bij $x = 2$ draagt kans $\\frac12$ bij aan elk interval dat 2 bevat; de cumulatieve $P(x)$ heeft daar dan een stap met hoogte $\\frac12$."
+flashcards:
+  - front: "Kansdichtheid en cumulatieve verdeling"
+    back: "$p_x(\\zeta)\\,d\\zeta$ is de kans dat $x$ tussen $\\zeta$ en $\\zeta + d\\zeta$ ligt; $P_x(\\zeta) = \\int_{-\\infty}^{\\zeta}p_x(\\eta)\\,d\\eta$ is de kans dat $x \\le \\zeta$, en $p_x = dP_x/d\\zeta$."
+  - front: "Gemiddelde, gemiddelde kwadraat en variantie"
+    back: "$\\langle x\\rangle = \\int x\\,p(x)\\,dx$, $\\langle x^2\\rangle = \\int x^2p(x)\\,dx$, $\\text{Var}(x) = \\langle x^2\\rangle - \\langle x\\rangle^2$; de standaardafwijking is de wortel daarvan."
+  - front: "Poissonverdeling"
+    back: "$p(n) = \\frac{1}{n!}\\langle n\\rangle^ne^{-\\langle n\\rangle}$ voor onafhankelijke gebeurtenissen met een constant tempo; $\\langle n\\rangle = rL$ en $\\text{Var}(n) = \\langle n\\rangle$."
+leadsTo:
+  - "Twee of meer stochastische variabelen: gezamenlijke kansdichtheden, onafhankelijkheid en correlaties."
+  - "De telling van Press en Schechter van halo's van donkere materie behandelt het vroege dichtheidsveld als een Gaussische stochastische variabele."
+---
+
+De statistische fysica (statistical physics) gaat over systemen met enorme aantallen deeltjes, waarvan je het gedrag van elk afzonderlijk deeltje niet kunt volgen. Haar taal is de **kansrekening** (probability). 8.044 begint met een korte cursus kansrekening, van één stochastische variabele tot sommen van vele, en dit eerste college behandelt één enkele variabele (dia's 1–14, waarvan het openingsoverzicht en de afsluitende Poissongrafieken alleen worden beschreven; aantekeningen, pagina's 1–18). (Het materiaal van MIT voor dit college bestaat uit de collegedia's van Thomas Greytak en zijn collegeaantekeningen over kansrekening, hoofdstuk 1; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld. De figuren uit de aantekeningen worden niet overgenomen.)
+
+## Stochastische variabelen
+
+Een **stochastische variabele** (random variable) is een grootheid waarvan je de waarde niet kunt voorspellen uit de beschikbare informatie, hoewel haar gedrag de regels van de kansrekening volgt (aantekeningen, pagina 1). De onzekerheid heeft twee bronnen: **onwetendheid** (ignorance), zoals bij de snelheid van een willekeurig gekozen atoom uit een gas waarvan we de afzonderlijke atomen niet hebben gevolgd, en de **quantummechanica** (quantum mechanics), zoals bij de afstand van het elektron van een waterstofatoom tot zijn proton, die toevallig is ook als de toestand van het atoom volledig bekend is (aantekeningen, pagina 1; dia 2). Stochastische variabelen kunnen **continu** (continuous) zijn (een snelheid), **discreet** (discrete) (het aantal atomen in een klein volume) of **gemengd** (mixed) (de energie van een elektron in een waterstofontlading, discreet voor gebonden toestanden en continu daarboven) (aantekeningen, pagina's 1–2).
+
+Kansrekening berust op een **ensemble**: een heel groot aantal $M$ *gelijksoortig* geprepareerde systemen, waarin alles wat over het systeem is vastgelegd in elk systeem hetzelfde is ingesteld en de rest aan het toeval wordt overgelaten (aantekeningen, pagina 2). Maak je een histogram van de waarden $x_n$ die ze opleveren en laat je $M \to \infty$, dan definieert dat de **kansdichtheid** (probability density) (aantekeningen, pagina 3):
+
+<Formula label="Kansdichtheid" tex="p_x(\zeta) \equiv \lim_{M \to \infty,\ d\zeta \to 0}\frac{\text{aantal systemen met } \zeta \le x < \zeta + d\zeta}{M\,d\zeta}" cite="reading1" at="p. 3" />
+
+Dus $p_x(\zeta)d\zeta$ is de kans dat één zo'n systeem een waarde tussen $\zeta$ en $\zeta + d\zeta$ geeft. (De index noemt de variabele en $\zeta$ is een dummyargument (dummy argument); als niets dubbelzinnig is, schrijf je eenvoudig $p(x)$.) Uit het beeld van het histogram volgt (aantekeningen, pagina 3; dia 3):
+
+<Formula label="Eigenschappen van een kansdichtheid" tex="p_x(\zeta) \ge 0, \qquad \text{kans}(a < x \le b) = \int_a^bp_x(\zeta)\,d\zeta, \qquad \int_{-\infty}^{\infty}p_x(\zeta)\,d\zeta = 1" cite="reading1" at="p. 3" />
+
+De **cumulatieve verdeling** (cumulative distribution), ook wel verdelingsfunctie (probability distribution function), is de kans dat $x$ niet groter is dan $\zeta$ (aantekeningen, pagina's 3–4):
+
+<Formula label="Cumulatieve verdeling" tex="P_x(\zeta) \equiv \text{kans}(x \le \zeta) = \int_{-\infty}^{\zeta}p_x(\eta)\,d\eta, \qquad p_x(\zeta) = \frac{d}{d\zeta}P_x(\zeta)" cite="reading1" at="pp. 3–4" />
+
+Elk van de twee legt de stochastische variabele volledig vast: $p_x$ bevat alles wat er over $x$ voor het gegeven systeem te weten valt (aantekeningen, pagina 4). De praktische vragen zijn hoe je $p_x$ vindt, het onderwerp van de rest van de cursus, en wat je eruit kunt halen als ze bekend is, het onderwerp van deze aantekeningen.
+
+**Wachten op een verval** (aantekeningen, pagina's 4–6). Een radioactieve bron achter een sluiter geeft detecties met een gemiddeld tempo $1/\tau$. Open je de sluiter bij $t = 0$, dan heeft de wachttijd tot de eerste detectie de **exponentiële** kansdichtheid (exponential density) $p(t) = \tau^{-1}e^{-t/\tau}$ voor $t \ge 0$ (en nul daarvoor), die genormeerd is en de cumulatieve verdeling $P(t) = 1 - e^{-t/\tau}$ heeft.
+
+<Plot variable="t" domain={[0, 6]} range={[0, 2.1]} xLabel="t (s)" yLabel="p, P"
+  curves={[
+    { expr: "exp(-t/T)/T", label: "p(t)" },
+    { expr: "1 - exp(-t/T)", label: "P(t)", dash: true }
+  ]}
+  params={{ T: { value: 1, min: 0.5, max: 3, step: 0.1, label: "\\tau" } }}
+  caption="De exponentiële kansdichtheid van de wachttijd en haar cumulatieve verdeling, berekend uit de formules hierboven. De kansdichtheid begint bij $1/\tau$ en daalt; de cumulatieve verdeling stijgt van 0 naar 1 en bereikt $1 - 1/e \approx 0.63$ bij $t = \tau$." />
+
+## Deltafuncties: discrete en gemengde variabelen
+
+Om continue, discrete en gemengde variabelen met één formalisme te behandelen, gebruik je de **deltafunctie** (delta function) $\delta(x)$: nul voor $x \ne 0$, ongedefinieerd bij $x = 0$, met eenheidsoppervlakte (aantekeningen, pagina's 6–7). Ze is de limiet van smalle genormeerde functies, zoals een rechthoek met breedte $w$ en hoogte $1/w$, of een Gaussfunctie met breedte $\sigma$, als de breedte naar nul gaat. Haar belangrijkste eigenschap, de zeefeigenschap (sifting property), is (aantekeningen, pagina 7)
+
+<Formula label="Zeefeigenschap van de deltafunctie" tex="\int_{-\infty}^{\infty}f(x)\,b\,\delta(x - a)\,dx = b\,f(a)" cite="reading1" at="p. 7" />
+
+en haar integraal is een eenheidsstap (unit step) bij $x = a$ (aantekeningen, pagina 8). In een grafiek is een deltafunctie een pijl met haar gewicht (weight) erbij.
+
+Een discrete variabele is dan een som van gewogen deltafuncties. Het voorbeeld van de aantekeningen is het aantal sterren in een nauw gebonden groep, met als illustratie de kansen $\frac13$, $\frac12$, $\frac16$ voor enkelvoudige sterren, dubbelsterren en drievoudige sterren: $p(x)$ bestaat uit drie deltafuncties, en $P(x)$ is een trap waarvan de treden, $\frac13$, $\frac12$ en $\frac16$, hun gewichten zijn; differentieer je de trap, dan krijg je de deltafuncties terug (aantekeningen, pagina's 8–9). Een **gemengde** variabele heeft beide: in een bos waar één boom op de zes is omgezaagd tot een stronk van 4 voet, heeft de hoogte een deltafunctie bij 4 voet plus een continu deel voor de niet-omgezaagde bomen (aantekeningen, pagina's 9–10). Licht uit een xenonontlading mengt scherpe lijnen, van overgangen tussen gebonden elektrontoestanden, met een continuüm, van overgangen waarbij vrije elektronen betrokken zijn; ook de golflengte ervan heeft, als stochastische variabele, een gemengde kansdichtheid. Omdat de fotonenergie omgekeerd evenredig is met de golflengte, heb je om die kansdichtheid om te zetten in een kansdichtheid voor de energie de methode van functies van een stochastische variabele nodig, twee colleges verder (aantekeningen, pagina's 10–12).
+
+## De voorbeelden van de dia's
+
+De dia's illustreren deze ideeën met gassen en oppervlakken (dia's 4–9). Een atoom dat na fysische adsorptie (physical adsorption) een oppervlak verlaat, vliegt weg onder een hoek $\theta$ met de normaal, met kansdichtheid $p(\theta) = 2\sin\theta\cos\theta$ op $0 \le \theta \le \pi/2$, zodat de meeste atomen het oppervlak niet recht omhoog en ook niet scherend verlaten; per eenheid van ruimtehoek (solid angle) $d\Omega = \sin\theta\,d\theta\,d\phi$ gaat de kans als $\cos\theta/\pi$ (dia's 4–6). Een atoom dat in een holte met een klein gaatje rondstuitert, ontsnapt bij elke botsing met de wand met kans $A_H/A_T$, het aandeel van het gat in de wandoppervlakte, zodat het aantal $n$ botsingen voordat het ontsnapt de **geometrische** kansdichtheid (geometric density), ook wel de kansdichtheid van Bose en Einstein, heeft
+
+<Formula label="Geometrische kansdichtheid" tex="p(n) = \frac{A_H}{A_T}\left(1 - \frac{A_H}{A_T}\right)^n, \qquad n = 0, 1, 2, \dots" cite="mit" at="slides 7–8" />
+
+een discrete variabele, geschreven als deltafuncties bij de gehele getallen (dia's 7–8). En een atoom dat ofwel fysisch ofwel chemisch geadsorbeerd kan zijn, heeft een gemengde kansdichtheid waarvan het discrete deel met de tijd afneemt als $e^{-t/\tau}$ (dia 9).
+
+## Gemiddelden
+
+Vaak heb je minder nodig dan de volledige kansdichtheid: een **ensemblegemiddelde** (ensemble average) van een functie van $x$ (aantekeningen, pagina 12; dia 10):
+
+<Formula label="Ensemblegemiddelde" tex="\langle f(x)\rangle \equiv \int_{-\infty}^{\infty}f(\zeta)\,p_x(\zeta)\,d\zeta" cite="reading1" at="p. 12" />
+
+Het **gemiddelde** (mean) $\langle x\rangle$ geeft de ligging van de kansdichtheid aan; het **gemiddelde kwadraat** (mean square) $\langle x^2\rangle$ hangt vaak samen met energie of vermogen; en de **variantie** (variance) meet de spreiding rond het gemiddelde (aantekeningen, pagina's 12–13):
+
+<Formula label="Variantie" tex="\text{Var}(x) \equiv \left\langle\left(x - \langle x\rangle\right)^2\right\rangle = \langle x^2\rangle - \langle x\rangle^2" cite="reading1" at="p. 13" />
+
+De wortel ervan, de **standaardafwijking** (standard deviation), meet de breedte van de kansdichtheid.
+
+**De Gaussische kansdichtheid** (Gaussian) (aantekeningen, pagina's 13–15; dia 11). De kansdichtheid
+
+<Formula label="Gaussische kansdichtheid" tex="p(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(x - a)^2}{2\sigma^2}\right)" cite="reading1" at="p. 13" />
+
+verschijnt telkens als een variabele kwadratisch bijdraagt aan de energie in thermisch evenwicht (thermal equilibrium) (een snelheidscomponent van een gasatoom), of de som is van veel kleine onafhankelijke bijdragen (een toevalsbeweging (random walk)). Ze heeft $\langle x\rangle = a$ en $\text{Var}(x) = \sigma^2$: twee aparte parameters leggen haar ligging en haar breedte vast (aantekeningen, pagina 14). Haar cumulatieve verdeling heeft geen gesloten vorm; ze is de getabelleerde foutfunctie (error function) (aantekeningen, pagina 15). De exponentiële kansdichtheid heeft daarentegen gemiddelde $\tau$ en variantie $\tau^2$, beide vastgelegd door dezelfde parameter (dia 11). Gemiddelden over de kansdichtheid van de hoek hierboven geven bijvoorbeeld de gemiddelde weglengte $\langle L\rangle$ van een atoom dat een laag met dikte $d$ vanaf het oppervlak van die laag in een rechte lijn doorkruist: $L = d/\cos\theta$, en $\langle L\rangle = \int_0^{\pi/2}\frac{d}{\cos\theta}2\sin\theta\cos\theta\,d\theta = 2d$ (dia 12).
+
+**De Poissonverdeling** (Poisson density) (aantekeningen, pagina's 15–18; dia 13). Stel dat gebeurtenissen zo langs een lijn optreden dat in een kort stukje $\Delta X$ precies één gebeurtenis plaatsvindt met kans $r\Delta X$, onafhankelijk van alle andere stukjes. Dan volgt het aantal gebeurtenissen in een lengte $L$ (aantekeningen, pagina 15)
+
+<Formula label="Poissonverdeling" tex="p(n) = \frac{1}{n!}\left(rL\right)^ne^{-rL}, \qquad n = 0, 1, 2, \dots" cite="reading1" at="p. 15" />
+
+(afgeleid in het volgende college, met de gereedschappen voor twee stochastische variabelen). Voorbeelden: het aantal vervallen in een radioactief monster in een tijd die kort is vergeleken met de gemiddelde levensduur; het aantal helium-3-atomen in een klein stukje van een monolaag (monolayer) van natuurlijk helium; het aantal atomen binnen een bepaalde afstand van een gegeven atoom in een ijl gas (aantekeningen, pagina 16). De reeks optellen, met een truc met een afgeleide voor de sommen die met $n$ en $n^2$ gewogen zijn, geeft de normering, $\langle n\rangle = rL$ (tempo maal interval) en $\langle n^2\rangle = \langle n\rangle + \langle n\rangle^2$, dus (aantekeningen, pagina's 16–18)
+
+<Formula label="Gemiddelde en variantie van de Poissonverdeling" tex="\langle n\rangle = rL, \qquad \text{Var}(n) = \langle n\rangle, \qquad p(n) = \frac{1}{n!}\langle n\rangle^ne^{-\langle n\rangle}" cite="reading1" at="p. 18" />
+
+Eén enkele parameter, het gemiddelde, legt alles vast.
+
+<Callout kind="cosmology" title="Stochastische variabelen op de grootste schalen">
+De kleine dichtheidsverschillen in het vroege heelal, waaruit sterrenstelsels groeiden, worden behandeld als een Gaussisch stochastisch veld (Gaussian random field): op elke plaats is het dichtheidscontrast (density contrast) een Gaussische stochastische variabele met gemiddelde nul. De redenering van Press en Schechter telt hoeveel gebieden boven de drempel voor ineenstorting uitkomen, met de cumulatieve verdeling van de Gaussische kansdichtheid, om te voorspellen hoeveel halo's van donkere materie (dark matter halos) van elke massa er ontstaan. [8.902 werkt de massafunctie van Press en Schechter uit](/courses/8-902/press-schechter).
+</Callout>
+
+<WorkedExample title="Drie kansdichtheden aan het werk">
+<Problem>
+(a) Een detector registreert gebeurtenissen met een gemiddeld tempo van 0,5 per seconde. Hoe groot is de kans dat de eerste gebeurtenis binnen 1 s na het openen van de sluiter komt, en wat zijn het gemiddelde en de standaardafwijking van de wachttijd? (b) In een vaste tijd is het aantal tellen Poissonverdeeld met gemiddelde 2,5. Bepaal de kansen op geen tellen, precies twee tellen en ten minste één tel. (c) Welk deel van de waarden van een Gaussische kansdichtheid ligt binnen één standaardafwijking van het gemiddelde?
+</Problem>
+<Step title="(a) Wachttijd">
+$\tau = 2$ s, dus $P(1\ \text{s}) = 1 - e^{-0.5} \approx 0.393$. Het gemiddelde is $\tau = 2$ s en de standaardafwijking $\sqrt{\tau^2} = 2$ s: bij een exponentiële kansdichtheid is de spreiding even groot als het gemiddelde.
+</Step>
+<Step title="(b) Tellen">
+$p(0) = e^{-2.5} \approx 0.082$; $p(2) = \frac{2.5^2}{2}e^{-2.5} \approx 0.257$; en $1 - p(0) \approx 0.918$. De variantie is 2,5, dus de standaardafwijking is ongeveer 1,6 tellen.
+</Step>
+<Step title="(c) Binnen één sigma">
+$\int_{a-\sigma}^{a+\sigma}p(x)\,dx = 1 - \text{erfc}(1/\sqrt2) \approx 0.683$: ongeveer twee derde van de waarden ligt binnen één standaardafwijking.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een stochastische variabele weerspiegelt onwetendheid of quantummechanica; ze wordt volledig vastgelegd door haar kansdichtheid $p(x)$ of haar cumulatieve verdeling $P(x)$, met $p = dP/dx$.
+- Met deltafuncties kunnen discrete en gemengde variabelen hetzelfde formalisme gebruiken.
+- Gemiddelden: $\langle f\rangle = \int f\,p\,dx$; het gemiddelde, het gemiddelde kwadraat en de variantie $\langle x^2\rangle - \langle x\rangle^2$.
+- Belangrijke kansdichtheden: de Gaussische (gemiddelde en variantie apart vastgelegd), de exponentiële (beide vastgelegd door $\tau$) en de Poissonverdeling ($\text{Var}(n) = \langle n\rangle = rL$).

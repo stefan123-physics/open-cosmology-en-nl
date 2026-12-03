@@ -3149,3 +3149,89 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | calibration curve / hyperbola; calibrate | de ijkkromme / de ijkhyperbool; ijken | | 8-033-problem-set-4 |
 | unit stick / page unit | de eenheidsstaaf / de pagina-eenheid | | 8-033-problem-set-4 |
 | ramp (a quantity rising linearly) | een lineaire toename | | 8-033-problem-set-4 |
+
+## Additions (Account B, 2026-12-03)
+
+8.044 Statistical Physics I (Year III). Orchestrator choices, binding for later 8.044 pages.
+
+| English | Nederlands | Note | Page |
+|---|---|---|---|
+| random variable | de stochastische variabele | | one-random-variable |
+| probability density | de kansdichtheid | | one-random-variable |
+| cumulative distribution | de cumulatieve verdeling | | one-random-variable |
+| mean | het gemiddelde | never "de verwachtingswaarde"; average is also "het gemiddelde" | one-random-variable |
+| mean square | het gemiddelde kwadraat | | one-random-variable |
+| variance / standard deviation | de variantie / de standaardafwijking | | one-random-variable |
+| Gaussian (density) | Gaussisch, de Gaussische verdeling | capital G; "x is Gaussian" = "x is Gaussisch verdeeld" | one-random-variable |
+| Poisson density | de Poissonverdeling | | one-random-variable |
+| Bose–Einstein density | de kansdichtheid van Bose en Einstein | decision 2 | one-random-variable |
+| sifting property / unit step | de zeefeigenschap / de eenheidsstap | | one-random-variable |
+| random walk | de toevalsbeweging | as in the 8.044 main list; reviewer notes students also say "random walk" | one-random-variable |
+| joint / marginal / conditional density | de gezamenlijke / marginale / voorwaardelijke kansdichtheid | | two-random-variables |
+| statistically independent (S.I.) | statistisch onafhankelijk (statistically independent, S.I.) | English abbreviation kept in the bracket | two-random-variables |
+| jointly Gaussian | gezamenlijk Gaussisch | | two-random-variables |
+| slice (of a joint density) | de snede | | two-random-variables |
+| fundamental law of conditional probability | de fundamentele wet van de voorwaardelijke kans | not "grondwet" | two-random-variables |
+| identically distributed | identiek verdeeld | never "gelijk verdeeld" (reads as uniform) | sums-central-limit-theorem |
+| Lorentzian (density) | de Lorentzverdeling (Lorentzian), ook Cauchyverdeling | "Lorentzkromme" only for the curve's shape | sums-central-limit-theorem |
+| half-step correction | de continuïteitscorrectie | | sums-central-limit-theorem |
+| central limit theorem | de centrale limietstelling | | sums-central-limit-theorem |
+| \text{prob}, \text{given} | \text{kans}, \text{gegeven} | Var, erfc unchanged | one-random-variable |
+| triple product rule / reciprocal rule | de drievoudige productregel / de omkeerregel | not "cyclische regel" (8.01 uses that for unit vectors) | thermodynamic-variables |
+| state space / state variable | de toestandsruimte / de toestandsvariabele | | thermodynamic-variables |
+| transients | de overgangsverschijnselen | | thermodynamic-variables |
+| dilute gas | het ijle gas | | thermodynamic-variables |
+| path (of a process) | de weg | | first-law |
+| free expansion | de vrije expansie | | first-law |
+| adiabat | de adiabaat | | first-law |
+| constraint | de beperking | "randvoorwaarde" is reserved for boundary condition | microcanonical-ensemble |
+| energy shell | de energieschil | | microcanonical-ensemble |
+| root mean square (statistical) | de wortel uit het gemiddelde kwadraat (root mean square, rms) | "de effectieve waarde" (decision 23) only for alternating current | microcanonical-ensemble |
+| bath (reservoir) | het warmtebad (of reservoir) | | entropy-temperature-second-law |
+| vacancy / interstitial site | de vacature / de tussenroosterplaats | | entropy-thermodynamic-variable |
+| member (of an ensemble) | het lid | | entropy-thermodynamic-variable |
+| Gibbs free energy | de vrije enthalpie van Gibbs (Gibbs free energy) | TERMEN main list (marked ?); keeps G apart from F on pages with both; owner may settle | maxwell-relations |
+| magic square / cross derivative | het magische vierkant / de kruisafgeleide | | maxwell-relations |
+| isentropic | isentroop | | maxwell-relations |
+| script E (on a slide) | de schrijfletter E | not "sierletter" | microcanonical-ensemble |
+| refrigerator / heat pump | de koelmachine / de warmtepomp | | heat-engines-carnot |
+| coefficient of performance | de prestatiecoëfficiënt | | heat-engines-carnot |
+| working substance / figure of merit | de werkstof / de maatstaf | | heat-engines-carnot |
+| rubber band | het elastiekje | | heat-engines-carnot |
+| subsystem / remainder | het deelsysteem / de rest | | canonical-ensemble |
+| normalizing constant / prefactor | de normeringsconstante / de voorfactor | | canonical-ensemble |
+| impurity / correct Boltzmann counting | de onzuiverheid / de correcte Boltzmanntelling | | canonical-examples |
+| linear rotor / vibrational mode / rotational temperature | de lineaire rotator / de trillingsmode / de rotatietemperatuur | | polyatomic-gases |
+| energy gap / frozen out | de energiekloof / uitgevroren | "het gedrag bij een energiekloof" | polyatomic-gases |
+| energy flux onto a surface | de energiestroomdichtheid op een oppervlak | | thermal-radiation |
+| detailed balance / absorber | het gedetailleerde evenwicht / de absorbeerder | | thermal-radiation |
+| sample (experimental) | het monster | not "preparaat" | paramagnets |
+| millikelvin range | het millikelvingebied; "enkele millikelvin" | unit names take no plural | paramagnets |
+| ordering temperature / initial cooling stage | de ordeningstemperatuur / de eerste koeltrap | | paramagnets |
+| exchange operator | de verwisselingsoperator | not "uitwisselings-" (exchange degeneracy is a different idea) | identical-particles |
+| Slater determinant | de Slaterdeterminant | | identical-particles |
+| at zero temperature | bij het absolute nulpunt | or "bij $T = 0$" where the English has the maths | identical-particles |
+| single-particle / many-particle state | de eendeeltjestoestand / de veeldeeltjestoestand | | identical-particles |
+| non-interacting | niet-wisselwerkend, zonder wisselwerking | both fine | identical-particles |
+| grand canonical ensemble | het grootkanonieke ensemble | one word | grand-canonical-ensemble |
+| bulk gas | het gas in het vat | | grand-canonical-ensemble |
+| Fermi sphere / dressed (quasiparticle) | de Fermibol / aangekleed | | free-fermi-gas |
+| per unit volume | per volume-eenheid | | free-fermi-gas |
+| Chandrasekhar limit / mass | de limiet van Chandrasekhar / de Chandrasekharmassa | | white-dwarfs |
+| companion (binary star) | de begeleider | | white-dwarfs |
+| critical density (Bose–Einstein condensation) | de kritische dichtheid | not "kritieke dichtheid", which is the cosmological term | bose-einstein-condensation |
+| superfluid (adjective) | superfluïde | not "supervloeibaar" | bose-einstein-condensation |
+| condensate / condensate fraction | het condensaat / de condensaatfractie | | bose-einstein-condensation |
+| Pomeranchuk effect | het Pomeranchukeffect | | zero-point-energy-fluctuations |
+| combined bracket | "(Grüneisen rule; dia 4c)" | allowed in bold run-ins to avoid stacking; in prose ", zie dia N" | zero-point-energy-fluctuations |
+| prepared (ensemble) | geprepareerd | never "voorbereid" | 8-044-problem-set-1 |
+| skin depth / decay length | de indringdiepte / de vervallengte | | 8-044-problem-set-1 |
+| wings (of a density) | de uitlopers | | 8-044-problem-set-1 |
+| English brackets in problem sets | never in a quiz/answer choice or a mistake note (a clue); put it at the next use in a hint, solution or prose | orchestrator rule | 8-044-problem-set-1 |
+| target (ion beam) / nearest neighbour | de trefplaat / de naaste buur | | 8-044-problem-set-2 |
+| Holtsmark distribution | de Holtsmarkverdeling | | 8-044-problem-set-2 |
+| cap (of a sphere) | de bolkap | | 8-044-problem-set-2 |
+| exponential density | de exponentiële kansdichtheid | not "exponentiële verdeling" | 8-044-problem-set-2 |
+| integrate (a primitive) with respect to x | integreren naar x (bij vaste y) | "over" only for a definite integral or a range | 8-044-problem-set-3 |
+| leg (of a path) / sweep | het stuk / de doorgang | | 8-044-problem-set-3 |
+| exactness test (of a differential) | de toets | as in thermodynamic-variables | 8-044-problem-set-3 |
