@@ -1,0 +1,120 @@
+---
+translatedFrom: "21f0d652f5a6"
+status: reviewed
+title: "Constante coëfficiënten: stationaire toestand, superpositie en sinusvormige invoer"
+summary: "Voor y′ + ky = kq_e(t) met k > 0 is de oplossing een stationair deel plus een transiënt deel Ce^(−kt) dat uitsterft, zodat alle oplossingen elkaar naderen. De fysische invoer q_e (bijvoorbeeld de temperatuur van een waterbad) stuurt de respons y, en omdat de vergelijking lineair is, is de respons op een som van invoeren de som van de responsen. Voor de invoer cos ωt complexificeer je: los ỹ′ + kỹ = ke^(iωt) op, met als oplossing e^(iωt)/(1 + iω/k), en neem het reële deel. In poolvorm is de respons A cos(ωt − φ), met amplitude A = 1/√(1 + (ω/k)²) en faseachterstand φ = arctan(ω/k). Betere geleiding (grotere k) laat de amplitude stijgen naar 1 en maakt de achterstand kleiner."
+quiz:
+  - question: "Waarom naderen alle oplossingen van $y' + ky = kq_e(t)$ met $k > 0$ elkaar als $t \\to \\infty$?"
+    choices: ["Hun verschil is alleen $Ce^{-kt}$, dat naar 0 gaat", "De invoer gaat naar 0", "Ze beginnen allemaal bij dezelfde waarde", "Omdat $k$ constant is"]
+    explanation: "De algemene oplossing is een particuliere oplossing plus $Ce^{-kt}$; voor $k > 0$ sterft deze transiënte term uit."
+  - question: "Wat is de stationaire respons op de invoer $q_e = \\cos\\omega t$?"
+    choices: ["$A\\cos(\\omega t - \\phi)$ met $A = 1/\\sqrt{1 + (\\omega/k)^2}$, $\\phi = \\arctan(\\omega/k)$", "$\\cos\\omega t$", "$A\\cos(\\omega t + \\phi)$ met $A = \\sqrt{1 + (\\omega/k)^2}$", "$e^{-kt}\\cos\\omega t$"]
+    explanation: "Ze is het reële deel van $e^{i\\omega t}/(1 + i\\omega/k) = Ae^{i(\\omega t - \\phi)}$."
+  - question: "Als de geleidbaarheid $k$ toeneemt (bij vaste $\\omega$), dan heeft de respons…"
+    choices: ["een grotere amplitude en een kleinere faseachterstand", "een kleinere amplitude en een grotere faseachterstand", "dezelfde amplitude en faseachterstand als eerst", "een grotere amplitude en een grotere faseachterstand"]
+    explanation: "$\\omega/k$ daalt, dus $A = 1/\\sqrt{1 + (\\omega/k)^2}$ stijgt naar 1 en $\\phi = \\arctan(\\omega/k)$ daalt naar 0."
+flashcards:
+  - front: "Stationaire toestand en transiënt deel"
+    back: "Voor $y' + ky = q(t)$, $k > 0$: $y = e^{-kt}\\int q\\,e^{kt}dt + Ce^{-kt}$. De tweede term, het transiënte deel, sterft uit; wat overblijft, is een stationaire oplossing."
+  - front: "Superpositie voor $y' + ky = q(t)$"
+    back: "Als $q_1$ de respons $y_1$ geeft en $q_2$ de respons $y_2$, dan geeft $q_1 + q_2$ de respons $y_1 + y_2$ en $cq_1$ de respons $cy_1$: de vergelijking is lineair."
+  - front: "Respons op $\\cos\\omega t$"
+    back: "$\\frac{1}{\\sqrt{1 + (\\omega/k)^2}}\\cos(\\omega t - \\phi)$, $\\phi = \\arctan(\\omega/k)$: gevonden als het reële deel van de complexe oplossing $e^{i\\omega t}/(1 + i\\omega/k)$."
+leadsTo:
+  - "Cartesisch werken met de identiteit voor sinus en cosinus, en meer modellen: mengen, RC-kringen, vervalreeksen en groei."
+---
+
+Dit college zet de [lineaire eersteordevergelijking](/courses/18-03/linear-first-order-equations) aan het werk met constante coëfficiënten (constant coefficients), en gebruikt [complexe exponentiële functies](/courses/18-03/complex-exponentials) om haar op te lossen voor een oscillerende invoer. (De opname begint halverwege het college.)
+
+## Stationaire toestand en transiënt deel
+
+De modellen voor temperatuur en concentratie (concentration) schrijf je van nature met de constante $k$ ook rechts (transcript, pagina 1):
+
+<Formula label="Standaardvorm voor deze modellen" tex="y' + ky = k\,q_e(t)" cite="reading1" at="pp. 1, 4" />
+
+Mengproblemen hebben ook deze vorm; andere, zoals de RC-kring of radioactief verval (radioactive decay), laten zich niet zo natuurlijk in deze vorm schrijven (pagina 1). Voor een algemene rechterkant $q(t)$ geeft de integrerende factor (integrating factor) $e^{kt}$ (pagina 1)
+
+<Formula label="Oplossing met constante $k$" tex="y = e^{-kt}\int q(t)\,e^{kt}\,dt + C\,e^{-kt}" cite="reading1" at="p. 1" />
+
+De tegengestelde tekens in de exponenten zijn makkelijk te onthouden: bij een constante invoer moeten ze tegen elkaar wegvallen en een constante oplossing geven (pagina 1). Als $k > 0$, en dat is essentieel, gaat de tweede term naar 0 als $t \to \infty$, wat $C$ ook is. Dat is het **transiënte deel** (transient), en het bevat de beginwaarde (initial value). De eerste term blijft over: de **stationaire** (steady-state) oplossing, of oplossing op de lange duur (pagina 1).
+
+Elke oplossing nadert dus, waar ze ook begint, de stationaire oplossing, zonder haar te snijden (pagina's 1–2). Maar dan maakt niets die ene oplossing bijzonder: alle oplossingen naderen elkaar, dus er zijn veel stationaire oplossingen, en "de" stationaire oplossing is meestal de eenvoudigst ogende, vaak die met $C = 0$ (pagina 2). Voor $k < 0$ hebben de woorden stationaire toestand en transiënt deel geen betekenis (pagina 4).
+
+## Invoer en respons
+
+De rechterkant heet de **invoer** (input) en de oplossing de **respons** (response) (transcript, pagina's 2–3). Denk aan het temperatuurmodel: de temperatuur van het waterbad stuurt de temperatuur binnenin. Het bad plus de binnenkamer is een klein systeem, en zijn respons wordt bepaald door de aandrijvende temperatuur. Strikt genomen is de invoer $q(t) = kq_e(t)$; het college noemt $q_e$ de **fysische invoer** (physical input), dat wil zeggen de invoer in temperatuur of concentratie (pagina 3). Delen door $k$ geeft een andere gebruikelijke schrijfwijze van de vergelijking, $\frac1k y' + y = q_e(t)$, waarin $q_e$ gewoon de invoer heet (pagina 3).
+
+**Superpositie** (superposition) (pagina 4). Als de invoer $q_1$ de respons $y_1$ geeft en $q_2$ de respons $y_2$, dan
+
+<Formula label="Superpositieprincipe" tex="q_1 + q_2 \;\to\; y_1 + y_2, \qquad c\,q_1 \;\to\; c\,y_1" cite="reading1" at="p. 4" />
+
+Dit volgt uit de **lineariteit** (linearity) van de vergelijking; met $y^2$ in plaats van $y$ zou niets ervan waar zijn (pagina 4).
+
+## Sinusvormige invoer
+
+Het belangrijkste geval is een goniometrische invoer, vanwege de reeksen van Fourier (Fourier series), die later in het vak komen (transcript, pagina 4). Neem $q_e = \cos\omega t$, zodat de vergelijking $y' + ky = k\cos\omega t$ is (pagina's 4–5). Hier is $\omega$ de **hoekfrequentie** (angular frequency), ook cirkelfrequentie (circular frequency): het aantal volledige trillingen in een $t$-interval van lengte $2\pi$, niet per tijdseenheid (pagina 5).
+
+**Complexificeer** (complexify) (pagina 6). Omdat $\cos\omega t = \mathrm{Re}\,e^{i\omega t}$, vervang je de vergelijking door
+
+<Formula label="Gecomplexificeerde vergelijking" tex="\tilde y' + k\tilde y = k\,e^{i\omega t}" cite="reading1" at="p. 6" />
+
+Haar oplossing $\tilde y$ is complex en krijgt daarom een eigen naam. Schrijf $\tilde y = y_1 + iy_2$: het reële deel (real part) $y_1$ lost de oorspronkelijke reële vergelijking op, door reële en imaginaire delen te scheiden (pagina 7). (Hier betekent $y_1$ het reële deel, niet de respons uit het superpositieprincipe hierboven.)
+
+**Los op met de integrerende factor** $e^{kt}$ (pagina's 7–8). Exponentiële functies laten zich makkelijk samennemen en integreren:
+
+<Formula label="De complexe vergelijking integreren" tex="(\tilde y\,e^{kt})' = k\,e^{(k + i\omega)t}, \qquad \tilde y\,e^{kt} = \frac{k}{k + i\omega}\,e^{(k + i\omega)t}" cite="reading1" at="p. 7" />
+
+Vermenigvuldig met $e^{-kt}$ en deel teller en noemer door $k$ (pagina 8):
+
+<Formula label="Complexe oplossing" tex="\tilde y = \frac{1}{1 + i\,(\omega/k)}\,e^{i\omega t}" cite="reading1" at="p. 8" />
+
+Alleen de verhouding $\omega/k$ doet ertoe (pagina 8).
+
+## Amplitude en faseachterstand
+
+Om het reële deel te nemen, **gaat het college over op poolvorm** (polar form) (transcript, pagina 8). Voor een complex getal $\alpha$ geldt $\frac1\alpha\cdot\alpha = 1$; neem je moduli en tel je argumenten op, dan krijg je (pagina 9):
+
+<Formula label="Poolvorm van het omgekeerde" tex="\left|\frac{1}{\alpha}\right| = \frac{1}{|\alpha|}, \qquad \text{argument van } \frac{1}{\alpha} = -(\text{argument van } \alpha)" cite="reading1" at="p. 9" />
+
+Teken $1 + i\,\omega/k$: een rechthoekige driehoek (right triangle) met rechthoekszijden (legs) 1 en $\omega/k$ en hoek $\phi$ in de oorsprong. Dus (pagina's 9–10)
+
+<Formula label="Poolvorm van de coëfficiënt" tex="\frac{1}{1 + i\,(\omega/k)} = A\,e^{-i\phi}, \qquad A = \frac{1}{\sqrt{1 + (\omega/k)^2}}, \qquad \phi = \arctan\frac{\omega}{k}" cite="reading1" at="pp. 10–11" />
+
+Dan is $\tilde y = A\,e^{i(\omega t - \phi)}$, en het reële deel daarvan is de respons (pagina's 10–12):
+
+<Formula label="Respons op $\cos\omega t$" tex="y_1 = \frac{1}{\sqrt{1 + (\omega/k)^2}}\,\cos(\omega t - \phi)" cite="reading1" at="p. 12" />
+
+$A$ is de **amplitude** en $\phi$ de **faseachterstand** (phase lag), ook fasevertraging (phase delay) (pagina's 11–12). De respons is de verschoven invoer: $\phi$ wordt afgetrokken van de hoek $\omega t$, niet van $t$. Zo verschuift $\phi = \pi/2$ de cosinus over een kwart van zijn periode, wat $\sin\omega t$ geeft (pagina 12).
+
+**Effect van de geleidbaarheid** (conductivity) (pagina's 12–13). Als $k$ groter wordt (de warmte komt sneller binnen), daalt $\omega/k$, dus de amplitude stijgt naar 1 en de faseachterstand daalt naar 0: de binnenkant volgt het bad nauwkeurig en met weinig vertraging. Aan het eind laat het college "de andere" aan de klas over (pagina 13). (Het effect van $\omega$, hier uitgewerkt: een snellere trilling (oscillation), grotere $\omega$, heeft het tegenovergestelde effect: een kleinere amplitude en een achterstand die $\pi/2$ nadert.)
+
+**Cartesisch werken** (going Cartesian) in plaats daarvan (aangekondigd op pagina 8 maar in deze opname niet bereikt; het opent het volgende college, dus dit is de eigen uitwerking van deze pagina): vermenigvuldig teller en noemer met de geconjugeerde (conjugate), $\frac{1}{1 + i\omega/k} = \frac{1 - i\omega/k}{1 + (\omega/k)^2}$, en neem het reële deel van het product met $\cos\omega t + i\sin\omega t$. Het resultaat, $y_1 = \frac{\cos\omega t + (\omega/k)\sin\omega t}{1 + (\omega/k)^2}$, is dezelfde functie als het antwoord in poolvorm, geschreven als combinatie van cosinus en sinus.
+
+<Plot variable="t" domain={[0, 12]} range={[-1.2, 1.2]} xLabel="t (eenheden 1/k)" yLabel="temperatuur"
+  curves={[
+    { expr: "cos(t)", label: "invoer", dash: true },
+    { expr: "0.7071*cos(t - 0.7854) - 0.5*exp(-t)", label: "respons" }
+  ]}
+  caption="De invoer $\cos\omega t$ en de respons die begint bij $y(0) = 0$, voor $\omega = k$ (dus $A = 1/\sqrt{2} \approx 0.71$ en $\phi = \pi/4$), berekend uit $y = A\cos(\omega t - \phi) - 0.5e^{-kt}$: het transiënte deel sterft uit en de respons gaat over in een kleinere, vertraagde kopie van de invoer." />
+
+<WorkedExample title="Een kamertje in een waterbad">
+<Problem>
+Een kleine kamer staat in een bad waarvan de temperatuur oscilleert als $20 + 8\cos(0.25t)$ °C ($t$ in minuten), en de wanden geven $k = 0.25$ per minuut. (a) Bepaal de stationaire temperatuur binnenin. (b) Hoeveel minuten lopen de toppen ervan achter op die van het bad? (c) Herhaal dit met wanden die vier keer zo goed geleiden, $k = 1$ per minuut.
+</Problem>
+<Step title="(a) Superpositie">
+De constante invoer 20 geeft de respons 20. Voor het oscillerende deel is $\omega/k = 1$, dus $A = 1/\sqrt2 \approx 0.707$ en $\phi = \arctan 1 = \pi/4$. De stationaire toestand is $20 + 5.66\cos(0.25t - \pi/4)$ °C.
+</Step>
+<Step title="(b) Achterstand in de tijd">
+De cosinus bereikt zijn top als $0.25t - \pi/4 = 0$, dus de achterstand is $\phi/\omega = (\pi/4)/0.25 = \pi \approx 3.14$ minuten.
+</Step>
+<Step title="(c) Betere wanden">
+Nu is $\omega/k = 0.25$: $A = 1/\sqrt{1.0625} \approx 0.970$, dus binnenin schommelt de temperatuur met $\pm 7.76$ °C, en $\phi = \arctan 0.25 \approx 0.245$ rad (14,0°), een achterstand van maar $0.98$ minuten.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Voor $y' + ky = q(t)$ met $k > 0$ zijn de oplossingen een stationair deel plus een transiënt deel $Ce^{-kt}$ dat uitsterft.
+- De invoer $q_e$ stuurt de respons $y$; door de lineariteit is de respons op een som van invoeren de som van de responsen.
+- Complexificeer $\cos\omega t$ tot $e^{i\omega t}$; de complexe oplossing is $e^{i\omega t}/(1 + i\omega/k)$.
+- De respons is $A\cos(\omega t - \phi)$, $A = 1/\sqrt{1 + (\omega/k)^2}$, $\phi = \arctan(\omega/k)$.

@@ -1,0 +1,1010 @@
+---
+translatedFrom: "9e6bbc03b4e2"
+status: reviewed
+title: "Opgavenset 1: een door een virus afgeremde kudde, de isoclinen van y′ = y² − x, de methode van Euler op y′ = 2x en een trustfonds"
+summary: Vier opgaven over vergelijkingen van de eerste orde. Je modelleert een kudde oryxen waarvan de groeisnelheid afneemt en bepaalt de grootte waar ze naartoe gaat, bestudeert het richtingsveld van y′ = y² − x met zijn isoclinen, zijn separatrix en zijn stationaire punten, past de methode van Euler toe op y′ = 2x voor elk aantal stappen, en zet een trustfonds op dat een neef een vast bedrag uitbetaalt, eerst voor altijd en daarna twintig jaar lang.
+---
+
+Deze set oefent de eerste drie colleges van het vak: [richtingsvelden (direction fields)](/courses/18-03/direction-fields), [de methode van Euler (Euler's method)](/courses/18-03/eulers-method) en [lineaire vergelijkingen van de eerste orde (first-order linear equations)](/courses/18-03/linear-first-order-equations), met [het scheiden van variabelen (separation of variables)](/courses/18-01/separation-of-variables) uit het werkcollege (recitation) daarvoor. Ze volgt Problem Set 1 van MIT, in onze eigen woorden.
+
+De set van MIT heeft twee delen. Deel II bevat de vier eigen opgaven van MIT, en de uitwerkingen van MIT daarvan staan op OpenCourseWare ([de uitwerkingen](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_ps1spdf/)). Alle vier staan hieronder uitgeschreven, met hints en uitwerkingen in onze eigen woorden. Waar onze uitkomst of onze methode afwijkt van die van MIT, zegt de uitwerking dat tussen haakjes. Deel I is een lijst routineoefeningen, deels uit een leerboek dat op deze site niet wordt gebruikt en deels uit de eigen *Notes and Exercises* van MIT. Die zijn hier niet herschreven: de laatste paragraaf van deze pagina somt ze op en linkt naar de oefeningen en uitwerkingen van MIT.
+
+MIT nummert de opgaven 0 tot en met 3 en geeft bij elke opgave de dag van het college waar ze bij hoort. Opgave 0 hoort bij het werkcollege vóór college 1, over separabele vergelijkingen (separable equations), die op deze site in de les over het scheiden van variabelen aan bod komen. Opgave 1 hoort bij college 1, Opgave 2 bij college 2 en Opgave 3 bij college 3. De collegenummers van MIT zijn hier dezelfde als die van deze site. Het vierde college van MIT op het blad, over integrerende factoren (integrating factors), heeft geen opgave in deel II.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `k0*x/(a+t)^2`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `k0` voor $k_0$ en `x0` voor $x_0$. Een getalvak wil een decimaal getal, geen breuk of wortel, en de vraag zegt hoe nauwkeurig je waarde moet zijn: houd alle cijfers aan die je rekenmachine laat zien terwijl je rekent. Tenzij een vak om meer cijfers vraagt, geef je 3 significante cijfers (significant figures) in het vak; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. MIT geeft in zijn uitwerkingen een puntenaantal voor elke taak. Waar MIT een aantal geeft voor een onderdeel met een letter, gebruiken we dat; waar MIT één aantal geeft voor meerdere onderdelen, of waar een onderdeel van ons bij MIT geen aantal heeft (gemarkeerd met "onze toevoeging"), is de verdeling van ons. Kom je vast te zitten, open dan de hints één voor één. Elke opgave of elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Onderdelen waarin je iets moet schetsen, uitleggen of bewijzen, hebben geen antwoordvak, of een vak voor maar een stukje ervan: vergelijk je werk met de uitwerking en beoordeel het zelf. Je score wordt alleen in deze browser bewaard.
+
+## Opgave 0
+
+<Exercise id="p0" title="Een kudde oryxen waarvan de groeisnelheid uitdooft" points={15} mit="Part II, Problem 0">
+
+In een natuurreservaat is het aantal oryxen op tijdstip $t$ gelijk aan $x(t)$, gemeten in duizenden dieren (kilo-oryxen), met $t$ in jaren. Als de kudde klein is vergeleken met haar voedsel, groeit ze met een *natuurlijke groeisnelheid* (natural growth rate) $k$: in een kort tijdsinterval $\Delta t$ verandert de populatie met ongeveer $k\,x(t)\,\Delta t$. (Het werkcollege van MIT bestudeerde ook de jacht; die laten we buiten beschouwing, zoals MIT doet.)
+
+Een virus besmet de kudde, en de groeisnelheid neemt daarna met de tijd af volgens
+
+<Formula label="De groeisnelheid van de besmette kudde" tex="k(t) = \frac{k_0}{(a + t)^2}, \qquad t \ge 0" cite="mit" at="Part II, Problem 0, p. 2" />
+
+waarin $a$ en $k_0$ positieve constanten zijn.
+
+<Part label="a" points={4}>
+
+Wat zijn de eenheden (units) van de constante $a$ en van de constante $k_0$?
+
+<Hint>
+
+De groeisnelheid $k$ vermenigvuldigt $x\,\Delta t$ tot een verandering van $x$. Welke eenheden moet $k$ hebben, zodat $k\,x\,\Delta t$ wordt uitgedrukt in duizenden dieren?
+
+</Hint>
+
+<Hint>
+
+In een som zoals $a + t$ moeten beide termen dezelfde eenheden hebben. Vraag je daarna af wat $k_0$ moet zijn, zodat $k_0$ gedeeld door (jaren)² de eenheden van $k$ geeft.
+
+</Hint>
+
+<Answer id="p0-a" label="De eenheden zijn:"
+  choices={["a in jaren, k0 in jaren", "a in jaren, k0 in 1/jaar", "a in jaren, k0 in jaren in het kwadraat", "a is een zuiver getal, k0 in 1/jaar"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Elke term van een vergelijking, en elke term van een som, moet dezelfde eenheden hebben.
+
+<Step title="De eenheden van de groeisnelheid">
+
+Een verandering $k\,x\,\Delta t$ heeft de eenheden van $x$. Dus $k\,\Delta t$ heeft geen eenheden, en $k$ heeft de eenheid 1/jaar: het is een groeisnelheid per jaar.
+
+</Step>
+
+<Step title="De eenheden van a en k₀">
+
+De constante $a$ wordt opgeteld bij $t$, dat in jaren wordt gemeten, dus ook $a$ wordt in jaren gemeten. De breuk $k_0/(a+t)^2$ moet de eenheid 1/jaar hebben. De noemer heeft de eenheid jaren in het kwadraat, dus $k_0$ wordt in jaren gemeten:
+
+<Formula label="De eenheden van de constanten" tex="[k_0] = [k]\,[a + t]^2 = \frac{1}{\text{jaar}} \cdot \text{jaar}^2 = \text{jaar}" cite="mit" at="Part II, Problem 0(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Neem $k_0 = 2$ jaar en $a = 1$ jaar. Bij $t = 0$ is de groeisnelheid $2/1^2 = 2$ per jaar, inderdaad een groeisnelheid. Als $k_0$ de eenheid 1/jaar had, zou de groeisnelheid de eenheid 1/jaar³ hebben en zou $k\,x\,\Delta t$ niet in duizenden dieren worden uitgedrukt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Schrijf de differentiaalvergelijking (differential equation) voor $x(t)$ op. Geef het rechterlid (right-hand side), de formule voor $x'$.
+
+<Hint>
+
+Begin bij de verandering in een kort interval: $x(t + \Delta t) - x(t) \approx k(t)\,x(t)\,\Delta t$. Deel door $\Delta t$ en laat $\Delta t$ naar nul gaan.
+
+</Hint>
+
+<Answer id="p0-b" label="$x' =$" expr="k0*x/(a+t)^2"
+  vars={{ k0: [0.5, 2], x: [0.5, 3], a: [0.5, 3], t: [0.2, 4] }}
+  names={{ k0: "k_0", x: "x", a: "a", t: "t" }}
+  mistakes={[
+    { expr: "k0*x/(a+t)", hint: "In je noemer staat $a + t$ tot de eerste macht. De groeisnelheid $k(t)$ heeft het kwadraat van $a + t$." },
+    { expr: "k0/(a+t)^2", hint: "Dat is alleen de groeisnelheid $k(t)$. De verandering van de populatie is de groeisnelheid maal de populatie zelf, maal het tijdsinterval." },
+    { expr: "k0*x*(a+t)^2", hint: "Hier vermenigvuldigt $(a+t)^2$ in plaats van te delen: je groeisnelheid zou met de tijd toenemen, maar het virus laat haar afnemen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In een korte tijd is de verandering van de populatie de groeisnelheid maal de populatie maal de lengte van die tijd. Deel door die lengte en laat haar krimpen.
+
+<Step title="De verandering in een korte tijd">
+
+Over een kort interval, met $k$ genomen aan het begin,
+
+<Formula label="Verandering van de populatie in een kort interval" tex="x(t + \Delta t) - x(t) \approx k(t)\,x(t)\,\Delta t" cite="mit" at="Part II, Problem 0, p. 2" />
+
+</Step>
+
+<Step title="De differentiaalvergelijking">
+
+Delen door $\Delta t$ en de limiet (limit) $\Delta t \to 0$ nemen geeft:
+
+<Formula label="De differentiaalvergelijking van de besmette kudde" tex="x' = \frac{k_0}{(a+t)^2}\,x" cite="mit" at="Part II, Problem 0(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het rechterlid wordt uitgedrukt in duizenden dieren per jaar: $k_0$ in jaren gedeeld door jaren² geeft 1/jaar, maal $x$ in duizenden dieren. Dat is ook de eenheid van $x'$. En $x' > 0$ als $x > 0$, maar de groei vertraagt naarmate $t$ toeneemt, zoals het virus hoort te doen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Bepaal de algemene oplossing (general solution) van je vergelijking, voor alle waarden van $t$ en $x$ waar ze zin heeft, niet alleen voor de waarden die voor oryxen van belang zijn. De twee waarschuwingen van MIT: gebruik de absolute waarde (absolute value) in $\int dx/x = \ln|x| + c$ correct, en vergeet geen oplossingen die verloren gaan als je door $x$ deelt.
+
+Schrijf het antwoord als $C$ maal een exponentiële functie, met $C$ een willekeurige constante.
+
+<Hint>
+
+Scheid de variabelen: zet alles met $x$ links en alles met $t$ rechts. Je deelt hier door $x$. Welke functie $x$ zou je daarmee verliezen?
+
+</Hint>
+
+<Hint>
+
+Een primitieve (antiderivative) van $(a + t)^{-2}$ naar $t$ is $-(a+t)^{-1}$. Na het integreren heb je aan één kant $\ln|x|$. Neem van beide kanten de exponentiële functie en werk de absolute waarde weg.
+
+</Hint>
+
+<Answer id="p0-c" label="$x(t) =$" expr="C*exp(-k0/(a+t))"
+  vars={{ C: [0.5, 3], k0: [0.5, 2], a: [0.5, 3], t: [0.2, 4] }}
+  names={{ C: "C", k0: "k_0", a: "a", t: "t" }}
+  mistakes={[
+    { expr: "C*exp(k0/(a+t))", hint: "Differentieer je formule: je krijgt $x' = -k_0 x/(a+t)^2$, met het tegengestelde teken van de vergelijking." },
+    { expr: "C*exp(-k0/(a+t)^2)", hint: "Je hebt de groeisnelheid $k(t)$ zelf in de exponent gezet. Differentiëren geeft dan een extra factor $2/(a+t)$ en een andere macht van $a + t$." },
+    { expr: "C - k0/(a+t)", hint: "Dat is op een constante na de logaritme van $|x|$, niet $x$. Neem van beide kanten de exponentiële functie. De afgeleide van je formule bevat ook geen factor $x$." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De vergelijking is separabel. Deel door $x$, integreer beide kanten, neem exponentiële functies, en voeg daarna de oplossing toe die bij het delen verloren ging.
+
+<Step title="Scheiden en integreren">
+
+Deel voor $x \ne 0$ door $x$ en vermenigvuldig met $dt$:
+
+<Formula label="Gescheiden vorm" tex="\frac{dx}{x} = k_0\,(a+t)^{-2}\,dt" cite="mit" at="Part II, Problem 0(c) (our own solution)" />
+
+Integreren, met een willekeurige constante $c$ (de constanten aan de twee kanten zijn samengenomen tot één):
+
+<Formula label="Na het integreren" tex="\ln|x| = -\frac{k_0}{a+t} + c" cite="mit" at="Part II, Problem 0(c) (our own solution)" />
+
+</Step>
+
+<Step title="Werk de logaritme en de absolute waarde weg">
+
+Exponentiëren geeft $|x| = e^{c}\,e^{-k_0/(a+t)}$. Dus $x$ is $e^{c}\,e^{-k_0/(a+t)}$ of min dat, en beide vallen onder $x = C\,e^{-k_0/(a+t)}$ met $C = \pm e^{c}$, een willekeurig getal ongelijk aan nul.
+
+</Step>
+
+<Step title="De verloren oplossing">
+
+Delen door $x$ sloot $x = 0$ uit. Maar $x(t) = 0$ voor alle $t$ is wel een oplossing van $x' = k_0 x/(a+t)^2$, want beide kanten zijn nul. Het is het geval $C = 0$ van de formule, dus de formule geldt voor elke reële $C$:
+
+<Formula label="De algemene oplossing" tex="x(t) = C\,e^{-k_0/(a+t)}, \qquad C \text{ een willekeurig reëel getal}" cite="mit" at="Part II, Problem 0(c) (our own solution)" />
+
+De formule en de vergelijking hebben zin voor $t \ne -a$. Voor $t \ge 0$, en zelfs voor elke $t > -a$, is dit één oplossing voor elke $C$. Aan de andere kant, voor $t < -a$, kun je de constante $C$ onafhankelijk kiezen, omdat het punt $t = -a$ niet overschreden kan worden.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Differentieer: $x' = C\,e^{-k_0/(a+t)}\cdot \dfrac{k_0}{(a+t)^2} = \dfrac{k_0}{(a+t)^2}\,x$, de vergelijking van onderdeel (b). De exponent $-k_0/(a+t)$ heeft geen eenheden, zoals een exponent moet: $k_0$ wordt in jaren gemeten, en $a + t$ ook.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Bij $t = 0$ is er een positieve populatie $x_0$. Komt de populatie door de afnemende groeisnelheid voor grote $t$ tot een limiet, of groeit ze onbegrensd? Als ze tot een limiet komt, geef dan de limietpopulatie voor $t \to \infty$, uitgedrukt in $x_0$, $k_0$ en $a$.
+
+<Hint>
+
+Gebruik $x(0) = x_0$ om $C$ te vinden. Kijk daarna naar de exponent $-k_0/(a+t)$ als $t$ heel groot is.
+
+</Hint>
+
+<Answer id="p0-d" label="$\lim_{t\to\infty} x(t) =$" expr="x0*exp(k0/a)"
+  vars={{ x0: [0.5, 3], k0: [0.5, 2], a: [0.5, 3] }}
+  names={{ x0: "x_0", k0: "k_0", a: "a" }}
+  mistakes={[
+    { expr: "x0", hint: "De limiet is $C$, en $C$ is niet $x_0$: bij $t = 0$ is de exponentiële functie $e^{-k_0/a}$, niet 1." },
+    { expr: "x0*exp(-k0/a)", hint: "Controleer het teken: $x_0 = C e^{-k_0/a}$, dus om $C$ te vinden moet je $x_0$ met $e^{+k_0/a}$ vermenigvuldigen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Voor grote $t$ gaat de exponent naar nul, dus de exponentiële functie gaat naar 1 en $x$ gaat naar $C$.
+
+<Step title="Bepaal C">
+
+Met $x(0) = x_0$ geeft de algemene oplossing $x_0 = C\,e^{-k_0/a}$, dus $C = x_0\,e^{k_0/a}$ en
+
+<Formula label="De oplossing met de beginpopulatie" tex="x(t) = x_0\,e^{k_0/a}\,e^{-k_0/(a+t)}" cite="mit" at="Part II, Problem 0(d) (our own solution)" />
+
+</Step>
+
+<Step title="De limiet">
+
+Voor $t \to \infty$ gaat de exponent $-k_0/(a+t)$ naar $0$ en zijn exponentiële functie naar 1. De populatie groeit niet onbegrensd. Ze komt tot rust bij
+
+<Formula label="De limietpopulatie" tex="\lim_{t \to \infty} x(t) = x_0\,e^{k_0/a}" cite="mit" at="Part II, Problem 0(d) (our own solution)" />
+
+De reden is dat de totale groei begrensd is: $\int_0^\infty k(t)\,dt = k_0/a$ is eindig, omdat $k(t)$ afneemt zoals $1/t^2$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De factor $e^{k_0/a}$ is groter dan 1, dus de kudde is aan het eind groter dan aan het begin, zoals het hoort: de groeisnelheid blijft positief. Voor een heel grote $a$ (een virus dat pas heel laat werkt) ligt de factor dicht bij 1, en voor $k_0 = 0$ (helemaal geen groei) is hij precies 1.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 1
+
+<Exercise id="p1" title="Het richtingsveld van y′ = y² − x" points={18} mit="Part II, Problem 1">
+
+Deze opgave bestudeert de oplossingen van
+
+<Formula label="De vergelijking van Opgave 1" tex="\frac{dy}{dx} = y^2 - x" cite="mit" at="Part II, Problem 1, p. 2" />
+
+Geen van haar oplossingen kun je schrijven met de functies van de gewone analyse, maar uit het richtingsveld valt veel te leren. MIT vraagt je een van de *Mathlets* van het vak te gebruiken, de Isoclines-mathlet ([de Mathlets-pagina van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/mathlets/); het blad geeft het adres math.mit.edu/mathlets/mathlets). De mathlets waren Java-applets, en een moderne computer draait ze misschien niet. Elk ander hulpmiddel dat richtingsvelden en oplossingskrommen tekent, werkt net zo goed: een grafische rekenmachine, een notebook met een numerieke oplosser (numerical solver), of een online programma dat richtingsvelden tekent. De opgave hangt niet af van het hulpmiddel.
+
+<Part label="a" points={3}>
+
+Schets op een groot assenstelsel, met $x$ en $y$ allebei van $-4$ tot $4$, de isoclinen (isoclines) met hellingen (slopes) $m = -1$, $m = 0$, $m = 1$ en $m = 2$, en teken op elk ervan een paar korte lijnelementen (line elements). Schets daarna een paar oplossingskrommen (solution curves), met alleen die informatie. Teken achteraf dezelfde isoclinen in je hulpmiddel en vergelijk de oplossingskrommen met je schets. (De aanwijzingen op het blad voor de mathlet noemen de hellingen $-2$, $0$, $1$ en $2$ en de lijst erboven noemt $-1$, $0$, $1$ en $2$: gebruik de lijst erboven.)
+
+Dit onderdeel heeft geen antwoordvak: vergelijk je schets met de uitwerking en beoordeel haar zelf.
+
+<Hint>
+
+De isocline met helling $m$ is de verzameling punten waar het rechterlid $y^2 - x$ gelijk is aan $m$. Los die vergelijking op naar $x$, uitgedrukt in $y$: elke isocline is een parabool met de opening naar één kant.
+
+</Hint>
+
+<Hint>
+
+Op een isocline zijn alle lijnelementen evenwijdig. Teken een oplossing dan zo dat ze elke isocline snijdt met de helling van die isocline: ze is steiler waar $m$ groot is.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De vergelijking $y' = y^2 - x = m$ legt de isocline met helling $m$ vast. Het is het makkelijkst om haar naar $x$ op te lossen, omdat $x$ er maar één keer in voorkomt.
+
+<Step title="De isoclinen">
+
+Stel $y^2 - x = m$ en los op naar $x$:
+
+<Formula label="De isocline met helling m" tex="x = y^2 - m" cite="mit" at="Part II, Problem 1(a) (our own solution)" />
+
+Elke isocline is een parabool (parabola) met de opening naar rechts, met haar top (vertex) in $(-m, 0)$ op de $x$-as. Voor $m = 0$ ligt de top in de oorsprong (origin); voor $m = 2$ in $(-2, 0)$; voor $m = -1$ in $(1, 0)$. De lijnelementen langs de parabool voor $m = 0$ zijn horizontaal, die voor $m = 1$ hebben helling 1, die voor $m = 2$ helling 2, en die voor $m = -1$ helling $-1$.
+
+<Plot variable="x" domain={[-4, 4]} range={[-4, 4]} xLabel="x" yLabel="y"
+  curves={[
+    { x: "s^2 + 1", y: "s", range: [-1.7, 1.7], label: "m = −1" },
+    { x: "s^2", y: "s", range: [-2, 2], label: "m = 0" },
+    { x: "s^2 - 1", y: "s", range: [-2.2, 2.2], label: "m = 1" },
+    { x: "s^2 - 2", y: "s", range: [-2.4, 2.4], label: "m = 2" }
+  ]}
+  caption="De isoclinen van $y' = y^2 - x$ voor de hellingen $m = -1, 0, 1$ en 2, berekend met de formule $x = y^2 - m$. Elke isocline is een parabool met de opening naar rechts." />
+
+</Step>
+
+<Step title="De oplossingskrommen">
+
+Waar $y^2 > x$, dat wil zeggen links van de parabool voor $m = 0$, zijn alle hellingen positief. Waar $y^2 < x$, tussen de twee takken (branches) van die parabool, zijn de hellingen negatief. Een oplossing stijgt terwijl ze door het linkergebied gaat, wordt vlak op de parabool $x = y^2$ (de *nulcline* (nullcline), waar $m = 0$), en waar ze het gebied rechts daarvan binnengaat, daalt ze. Oplossingen die links blijven, blijven steil stijgen: de helling groeit zoals $y^2$, en ze schieten omhoog.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+In de oorsprong is $y' = 0 - 0 = 0$: de oorsprong ligt op de isocline $m = 0$, en het lijnelement daar is vlak. In $(0, 1)$ is de helling $1 - 0 = 1$: het punt ligt op de parabool $x = y^2 - 1$, de isocline voor $m = 1$. [De uitwerkingen van MIT merken op dat de afgedrukte figuur de isocline $m = 1$ mist.]
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Een *separatrix* is een kromme die oplossingen met twee verschillende soorten gedrag van elkaar scheidt. Voor deze vergelijking is er een separatrix zodanig dat oplossingen erboven onbegrensd groeien als $x$ toeneemt (ze hebben een verticale asymptoot (vertical asymptote)), terwijl oplossingen eronder doorlopen en uiteindelijk dalen. Zoek met je hulpmiddel de separatrix en schets haar.
+
+Onze toevoeging: het vak vraagt welke kromme de separatrix zelf nadert als $x \to +\infty$.
+
+<Hint>
+
+Laat oplossingen beginnen bij $x = 0$ met verschillende waarden van $y$, en kijk waar ze terechtkomen. Tussen de oplossingen die naar oneindig gaan en de oplossingen die dalen, zit een smalle opening. In die opening ligt de separatrix.
+
+</Hint>
+
+<Hint>
+
+Voor grote $x$ is de separatrix ook een oplossing die eeuwig blijft bestaan, maar niet daalt. Voor zo'n oplossing kan $y' = y^2 - x$ niet veel groter dan nul zijn en niet veel kleiner. Wat zegt dat over $y^2$ en $x$?
+
+</Hint>
+
+<Answer id="p1-b" label="Voor $x \to +\infty$ nadert de separatrix asymptotisch"
+  choices={["de bovenste tak van de nulcline, y = √x", "de onderste tak van de nulcline, y = −√x", "de lijn y = x", "de lijn y = 0"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Volg oplossingen met een numerieke oplosser, en laat ze elk bij dezelfde $x$ en bij verschillende $y$ beginnen. Een oplossing die net te hoog begint, gaat bij een eindige $x$ naar oneindig; een die net te laag begint, zakt weg. De separatrix is de grensoplossing.
+
+<Step title="Wat je ziet">
+
+Laat in je hulpmiddel oplossingen beginnen op de lijn $x = 0$, met $y$ bijvoorbeeld van $-1$ tot $2$. Oplossingen die hoog beginnen, exploderen (blow up): ze gaan bij een eindige $x$ naar oneindig (een verticale asymptoot). Oplossingen die lager beginnen, stijgen, bereiken een maximum waar ze de parabool $x = y^2$ ontmoeten (op haar bovenste helft als ze tussen $y = 0$ en de separatrix beginnen, op haar onderste helft als ze onder $y = 0$ beginnen), en dalen daarna en volgen haar onderste helft, $y = -\sqrt x$. De grensoplossing stijgt langzamer en blijft dicht bij de bovenste helft van de parabool, de kromme $y = \sqrt x$.
+
+Berekend met een numerieke oplosser (onze eigen controle, niet van het blad) gaat de separatrix bij $x = 0$ door ongeveer $y = 0.73$ en volgt ze daarna $y = \sqrt x$ op korte afstand.
+
+</Step>
+
+<Step title="Waarom de bovenste tak">
+
+Schrijf $y = \sqrt x + u$ met $u$ klein. Dan is $y^2 - x \approx 2\sqrt x\,u$, en de vergelijking zegt $u' \approx 2\sqrt x\,u - \dfrac{1}{2\sqrt x}$, omdat $\sqrt x$ zelf stijgt met helling $\dfrac{1}{2\sqrt x}$. Een oplossing met $u$ iets groter dan $\dfrac{1}{4x}$ heeft $u' > 0$ en wordt verder boven de kromme geduwd: ze gaat omhoog en naar oneindig. Een met $u$ iets kleiner wordt omlaag geduwd en zakt door het onderste gebied. Het gebied rond de bovenste helft van de nulcline stoot dus af, en alleen de separatrix zelf, met $u$ dicht bij $\dfrac{1}{4x}$, kan daar blijven als $x$ groeit. [De uitwerkingen van MIT beschrijven het op dezelfde manier: de separatrix blijft eeuwig bestaan, heeft geen maximum, en nadert asymptotisch $y = \sqrt x$.]
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Probeer $y = \sqrt x$ zelf in de vergelijking: het linkerlid is $y' = 1/(2\sqrt x)$ en het rechterlid is $y^2 - x = 0$. Ze zijn allebei klein voor grote $x$, maar niet gelijk, dus de separatrix ligt dicht bij de kromme $y = \sqrt x$ en is er niet gelijk aan.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Stel dat een oplossing $y(x)$ raakt aan de isocline $m = -1$: ze raakt de isocline in een punt $(a, b)$, en de twee krommen hebben daar dezelfde helling. Zoek dat punt eerst met je hulpmiddel, en bereken daarna $a$ en $b$ exact. Vul de twee getallen in als decimale getallen.
+
+<Hint>
+
+Op de isocline $m = -1$ heeft de oplossing helling $-1$. In het raakpunt heeft de isocline ook helling $-1$. De isocline is de kromme $x = y^2 + 1$.
+
+</Hint>
+
+<Hint>
+
+Differentieer $x = y^2 + 1$ naar $x$, met $y$ als functie van $x$: $1 = 2y\,y'$. Vul $y' = -1$ in en bepaal $y$. Gebruik daarna de isocline om $x$ te vinden.
+
+</Hint>
+
+<Answer id="p1-c-a" label="$a =$" value="1.25" tolerance="0.01" calc="p1-c-a" />
+
+<Answer id="p1-c-b" label="$b =$" value="-0.5" tolerance="0.005" calc="p1-c-b" />
+
+<Solution>
+
+**Het idee.** In het raakpunt moet de helling van de isocline $-1$ zijn, en dat is ook de helling van elke oplossing die de isocline $m = -1$ snijdt of raakt.
+
+<Step title="De helling van de isocline">
+
+De isocline is $x = y^2 + 1$. Differentiëren naar $x$, met $y$ een functie van $x$ langs de kromme (de kettingregel (chain rule) geeft $d(y^2)/dx = 2y\,y'$):
+
+<Formula label="Helling van de isocline $m = -1$" tex="1 = 2y\,\frac{dy}{dx}, \qquad \frac{dy}{dx} = \frac{1}{2y}" cite="mit" at="Part II, Problem 1(c) (our own solution)" />
+
+</Step>
+
+<Step title="Het punt">
+
+De helling van de isocline gelijkstellen aan $-1$ geeft $y = -\tfrac12$. Het punt ligt op de isocline, dus $x = y^2 + 1 = \tfrac14 + 1$:
+
+<Formula label="Het raakpunt" tex="(a, b) = \left(\tfrac54,\ -\tfrac12\right) = (1.25,\ -0.5)" cite="mit" at="Part II, Problem 1(c) (our own solution)" />
+
+De onderste tak van de isocline is die met $y < 0$, en daar vindt het raken plaats: de bovenste tak $y > 0$ heeft een positieve helling $1/(2y)$ en bereikt nooit $-1$.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+In $(1.25, -0.5)$ geeft de vergelijking $y' = (-0.5)^2 - 1.25 = 0.25 - 1.25 = -1$, dus het punt ligt op de isocline $m = -1$ en een oplossing erdoor heeft helling $-1$, dezelfde als de isocline: ze raken elkaar.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Stel dat $y(x)$ een oplossing is met $y(a) < b$, waarin $(a, b)$ het punt van onderdeel (c) is. Wat gebeurt ermee als $x \to \infty$? Preciezer: zoek een functie $f(x)$ waarvan de grafiek steeds dichter bij $y(x)$ komt als $x$ groeit, en zeg of $y(x)$ voor grote $x$ boven $f(x)$ ligt, eronder, of dat dit van $y(a)$ afhangt.
+
+Het vak verwacht $f$ in de vorm van een constante maal een macht van $x$. (MIT accepteert ook $-\sqrt{x + m}$ voor elke constante $m$, dezelfde kromme opzij geschoven, die van $-\sqrt x$ verschilt met een hoeveelheid die naar $0$ gaat; één vorm is makkelijker te controleren voor een vak.) Het tweede vak is onze toevoeging. Leg daarna in je eigen woorden uit waarom de volgende twee waarnemingen waar zijn, en hoe ze je antwoord geven. (Het blad van MIT noemt drie waarnemingen; de tweede en de derde zijn maar losjes geformuleerd, en de eigen uitwerking van MIT vervangt ze door de tweede uitspraak hieronder. Wij volgen de uitwerking van MIT.) Hiervoor is geen vak: beoordeel ze zelf.
+
+1. De grafiek van $y(x)$ kan de isocline $m = -1$ niet snijden in een punt met $x > a$.
+2. Een oplossing die boven de onderste helft van de nulcline $y = -\sqrt x$ ligt, blijft erboven; een oplossing die er bij een zekere $x$ onder ligt, moet haar uiteindelijk bereiken.
+
+<Hint>
+
+Gebruik onderdeel (c): kan de oplossing de isocline $m = -1$ snijden voor $x > a$? Waar moet ze liggen, vergeleken met de nulcline, zodra $x$ groot is?
+
+</Hint>
+
+<Hint>
+
+Schrijf de onderste takken van de isocline $m = -1$ en van de nulcline als functies van $x$. Wat gebeurt er met de afstand ertussen als $x$ groeit?
+
+</Hint>
+
+<Answer id="p1-d-f" label="$f(x) =$" expr="-sqrt(x)"
+  vars={{ x: [1, 9] }}
+  names={{ x: "x" }}
+  mistakes={[
+    { expr: "sqrt(x)", hint: "Dat is de bovenste tak van de nulcline. De oplossingen van dit onderdeel liggen onder de isocline, in het onderste halfvlak." },
+    { expr: "-x", hint: "Voor $y = -x$ is het rechterlid $y^2 - x = x^2 - x$, en dat is enorm, terwijl de helling van $-x$ gelijk is aan $-1$. Die kunnen voor grote $x$ niet overeenkomen." }
+  ]} />
+
+<Answer id="p1-d-side" label="Voor grote $x$ ligt $y(x)$"
+  choices={["boven f(x), wat y(a) ook is", "onder f(x), wat y(a) ook is", "boven of onder f(x), afhankelijk van y(a)", "op f(x)"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Sluit de oplossing in tussen twee krommen die naar elkaar toe komen: de isocline $m = -1$ van boven, en de nulcline van onder.
+
+<Step title="De oplossing blijft onder de isocline">
+
+Stel dat $y(a) < b$, zodat het punt $(a, y(a))$ onder de onderste tak van de isocline $m = -1$ ligt, en die tak is $y = -\sqrt{x - 1}$. Stel dat de oplossing deze tak toch bereikte in een punt met $x > a$, en neem het eerste zo'n punt. Ze zou er van onder aankomen, dus haar helling daar zou minstens de helling van de isocline zijn. De helling van de onderste tak is $-1/(2\sqrt{x-1})$ (uit $dy/dx = 1/(2y)$ met $y = -\sqrt{x-1}$), en die is voor $x > a = 5/4$ groter dan $-1$, omdat daar $\sqrt{x-1} > \tfrac12$. Maar op de isocline $m = -1$ heeft elke oplossing precies helling $-1$, en dat is kleiner. De twee eisen spreken elkaar tegen, dus de oplossing bereikt de isocline nooit voor $x > a$ (waarneming 1):
+
+<Formula label="De bovengrens" tex="y(x) < -\sqrt{x - 1} \qquad (x > a)" cite="mit" at="Part II, Problem 1(d)(i) (our own solution)" />
+
+</Step>
+
+<Step title="De oplossing komt uiteindelijk boven de nulcline">
+
+De onderste tak van de nulcline is $y = -\sqrt x$. Haar helling $-1/(2\sqrt x)$ is negatief. Ten eerste blijft een oplossing die erboven ligt, erboven: om haar naar beneden te snijden, zou ze een helling nodig hebben die hoogstens gelijk is aan de (negatieve) helling van de nulcline, maar een oplossing die de nulcline snijdt, heeft helling $y^2 - x = 0$. Ten tweede: stel dat de oplossing in een zeker punt onder de nulcline ligt en haar nooit bereikt. Onder de nulcline is $y^2 > x$, dus de helling is positief en $y$ blijft vanaf dat punt toenemen. Maar onder de nulcline liggen betekent ook $y < -\sqrt x$, en dat gaat naar $-\infty$. Een functie die blijft toenemen, kan niet eeuwig onder $-\sqrt x$ blijven. Dus ze bereikt de nulcline wel, en blijft er vanaf dan boven (waarneming 2).
+
+<Formula label="De ondergrens" tex="y(x) > -\sqrt{x} \qquad (\text{voor grote } x)" cite="mit" at="Part II, Problem 1(d)(iii) (our own solution)" />
+
+</Step>
+
+<Step title="Insluiten">
+
+Samen geven de twee grenzen, voor grote $x$,
+
+<Formula label="De insluiting" tex="-\sqrt{x} < y(x) < -\sqrt{x-1}" cite="mit" at="Part II, Problem 1(d) (our own solution)" />
+
+Het verschil tussen de twee grenzen is $\sqrt x - \sqrt{x-1} = 1/(\sqrt x + \sqrt{x-1})$, en dat gaat naar $0$. Dus $y(x)$ komt steeds dichter bij $f(x) = -\sqrt x$, en blijft erboven, wat de waarde van $y(a)$ ook was, zolang die onder $b$ lag. [MIT schrijft $f(x) = -\sqrt x$ "of zelfs $-\sqrt{x + m}$ voor elke $m$": omdat $\sqrt{x + m} - \sqrt x \to 0$, naderen al deze functies asymptotisch dezelfde oplossingen. MIT merkt daarna op dat voor $m < 0$ sommige oplossingen bij een zekere $x > a$ onder $-\sqrt{x + m}$ liggen, dus met die functies zou het antwoord (erboven of eronder) van $m$ afhangen. Met de gewone $-\sqrt x$ is het antwoord altijd "erboven".]
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Een nauwkeuriger blik op $y = -\sqrt x + u(x)$ met een kleine $u$: invullen in $y' = y^2 - x$ geeft $u' \approx \dfrac{1}{2\sqrt x} - 2\sqrt x\,u$, dus $u \approx \dfrac{1}{4x} > 0$. Een numerieke oplosser is het daarmee eens (onze eigen controle): voor de beginwaarden (starting values) $y(5/4) = -0.6, -1, -2, -4, -8$ is het verschil $y(x) + \sqrt x$ bij $x = 100$ in alle vijf gevallen $0.0025$, en dat is $1/(4\cdot 100)$ op vier decimalen. De oplossing ligt ongeveer $1/(4x)$ boven $-\sqrt x$, en de beginwaarde doet er niet meer toe.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={3}>
+
+Stel dat een oplossing een stationair punt (critical point) heeft in $(c, d)$: dat wil zeggen $y'(c) = 0$ en $y(c) = d$. Wat is het verband tussen $c$ en $d$? Geef $c$ uitgedrukt in $d$.
+
+<Hint>
+
+In een stationair punt is de helling nul. Welke kromme van de figuur is de verzameling punten waar de helling nul is?
+
+</Hint>
+
+<Answer id="p1-e" label="$c =$" expr="d^2"
+  vars={{ d: [0.5, 2.5] }}
+  names={{ d: "d" }}
+  mistakes={[
+    { expr: "d", hint: "Als $c = d$, zou de helling in het punt $d^2 - d$ zijn, en die is alleen nul voor $d = 0$ of $d = 1$, niet voor elk stationair punt." },
+    { expr: "sqrt(d)", hint: "Vul $y' = 0$, $x = c$ en $y = d$ in de vergelijking in en los op naar $c$: om $c$ zelf te krijgen, is geen wortel nodig." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een stationair punt is een punt waar $y' = 0$, dus het ligt op de isocline $m = 0$.
+
+<Step title="Vul het punt in de vergelijking in">
+
+In $(c, d)$ luidt de vergelijking $y' = d^2 - c$, en de helling is nul:
+
+<Formula label="Stationaire punten liggen op de nulcline" tex="0 = d^2 - c, \qquad c = d^2" cite="mit" at="Part II, Problem 1(e) (our own solution)" />
+
+Alle stationaire punten van alle oplossingen liggen op de parabool $x = y^2$, de isocline $m = 0$, en dat is de nulcline.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $d = -1$ ligt het stationaire punt bij $c = 1$: het punt $(1, -1)$. De helling daar is $(-1)^2 - 1 = 0$. In de figuur van onderdeel (a) is dit een punt van de onderste tak van de parabool voor $m = 0$, $y = -\sqrt x$, waar het lijnelement horizontaal is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={3}>
+
+In de mathlet zien alle stationaire punten eruit als lokale maxima (local maxima). Is dat waar? Gebruik de vergelijking om $y''$ in een stationair punt te bepalen en beslis dan. Het vak vraagt de waarde van $y''$ daar. Geef je redenering voor het antwoord: die heeft geen vak en je beoordeelt haar zelf.
+
+<Hint>
+
+Differentieer $y' = y^2 - x$ naar $x$. De afgeleide van $y^2$ is $2y\,y'$.
+
+</Hint>
+
+<Answer id="p1-f" label="In een stationair punt is $y'' =$"
+  choices={["−1", "0", "1", "2d − 1"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De tweede-afgeleidetest (second derivative test): in een punt met $y' = 0$ betekent een negatieve $y''$ een lokaal maximum.
+
+<Step title="De tweede afgeleide">
+
+Differentiëren van de vergelijking naar $x$, met $y$ een functie van $x$:
+
+<Formula label="De tweede afgeleide" tex="y'' = 2y\,y' - 1" cite="mit" at="Part II, Problem 1(f) (our own solution)" />
+
+</Step>
+
+<Step title="In een stationair punt">
+
+Daar is $y' = 0$, dus $y'' = -1 < 0$, wat de waarde van $y$ ook is. Elk stationair punt is daarom een strikt lokaal maximum, en een oplossing heeft er hoogstens één. [MIT geeft twee argumenten: dit, en een argument met de figuur dat oplossingen met een stationair punt stijgen en daarna $y = -\sqrt x$ naar beneden volgen.]
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+In onderdeel (e) ligt het stationaire punt $(1, -1)$ op de nulcline. De helling links ervan, in het gebied $y^2 > x$, is positief, en rechts ervan, binnen de parabool, negatief: de oplossing stijgt en daalt daarna, een maximum, zoals $y'' = -1$ zegt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De methode van Euler voor y′ = 2x" points={20} mit="Part II, Problem 2">
+
+Neem voor $y(x)$ de oplossing van $y' = 2x$ met $y(0) = 0$. Gebruik [de methode van Euler](/courses/18-03/eulers-method) met gelijke stappen van $x = 0$ tot $x = 1$. Met $n$ stappen is de stapgrootte (step size) $h = 1/n$, de punten zijn $x_k = k\,h$, en elke stap is
+
+<Formula label="Eén Eulerstap" tex="y_{k+1} = y_k + h\,f(x_k, y_k)" cite="mitSolutions" at="Problem 2, p. 2" />
+
+met hier $f(x, y) = 2x$.
+
+MIT verdeelt zijn punten als volgt over de taken: 2 voor $y(1)$, 5 voor elk van $n = 2$ en $n = 3$, en 8 voor de algemene $n$. De verdeling van de 8 over de algemene formule en de fout (error) is van ons.
+
+<Part label="a" points={2}>
+
+Wat is $y(1)$?
+
+<Hint>
+
+Voor de vergelijking $y' = 2x$ is alleen een primitieve nodig.
+
+</Hint>
+
+<Answer id="p2-a" label="$y(1) =$" value="1" tolerance="0.005" calc="p2-a" />
+
+<Solution>
+
+**Het idee.** Het rechterlid bevat geen $y$, dus dit is een integraal.
+
+<Step title="Integreer">
+
+Een primitieve van $2x$ is $x^2$, en $y(0) = 0$ legt de constante vast:
+
+<Formula label="De exacte oplossing" tex="y(x) = x^2, \qquad y(1) = 1" cite="mit" at="Part II, Problem 2(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$y(0) = 0$ en $y' = 2x$, zoals vereist.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal de benadering van Euler van $y(1)$ met $n = 2$ gelijke stappen. Geef haar als decimaal getal.
+
+<Hint>
+
+De stapgrootte is $h = 1/2$. De helling aan het begin is $f(0, 0) = 0$.
+
+</Hint>
+
+<Hint>
+
+De eerste stap gaat van $x_0 = 0$ naar $x_1 = 1/2$ met helling $2x_0$. De tweede gaat van $x_1 = 1/2$ naar $x_2 = 1$ met helling $2x_1$.
+
+</Hint>
+
+<Answer id="p2-b" label="$y_2 =$" value="0.5" tolerance="0.002" calc="p2-b" />
+
+<Solution>
+
+**Het idee.** Elke stap gebruikt de helling aan het linkeruiteinde van zijn interval.
+
+<Step title="De twee stappen">
+
+Met $h = 1/2$: $y_0 = 0$ en $x_0 = 0$ geven helling $0$, dus $y_1 = 0 + \tfrac12 \cdot 0 = 0$. Bij $x_1 = \tfrac12$ is de helling $2 \cdot \tfrac12 = 1$, dus
+
+<Formula label="Euler met twee stappen" tex="y_2 = y_1 + h \cdot 1 = 0 + \tfrac12 \cdot 1 = \tfrac12" cite="mit" at="Part II, Problem 2(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De schatting $\tfrac12$ ligt onder de exacte waarde $1$. Dat klopt voor een oplossing die naar boven buigt: elke stap volgt de raaklijn (tangent line) aan zijn linkeruiteinde, en een convexe kromme ligt boven haar raaklijnen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Bepaal nu de benadering van Euler van $y(1)$ met $n = 3$ gelijke stappen. Geef haar als decimaal getal, op vier decimalen.
+
+<Hint>
+
+$h = 1/3$ en $x_0 = 0$, $x_1 = \tfrac13$, $x_2 = \tfrac23$. Je hebt de hellingen in deze drie punten nodig.
+
+</Hint>
+
+<Answer id="p2-c" label="$y_3 =$" value="0.6667" tolerance="0.0005" calc="p2-c" />
+
+<Solution>
+
+**Het idee.** Hetzelfde als hiervoor, met drie stappen.
+
+<Step title="De drie stappen">
+
+De hellingen zijn $2x_k$: $0$, $\tfrac23$ en $\tfrac43$. Elk wordt vermenigvuldigd met $h = \tfrac13$:
+
+<Formula label="Euler met drie stappen" tex="y_3 = 0 + \tfrac13\cdot 0 + \tfrac13\cdot\tfrac23 + \tfrac13\cdot\tfrac43 = \tfrac29 + \tfrac49 = \tfrac23" cite="mit" at="Part II, Problem 2(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+$\tfrac23 = 0.6667$ ligt tussen de waarde $0.5$ met twee stappen en de exacte waarde $1$: meer stappen geven een beter antwoord.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Neem nu voor $n$ een willekeurig natuurlijk getal. Bepaal de benadering van Euler $y_n$ van $y(1)$ met $n$ gelijke stappen, als formule in $n$. (Hint van MIT: $1 + 2 + \dots + (n-1) = n(n-1)/2$.) Zeg daarna of de benaderingen naar $y(1)$ convergeren (converge) als $n \to \infty$.
+
+<Hint>
+
+Schrijf de som van de stappen op: $y_n = \sum_{k=0}^{n-1} h \cdot 2x_k$ met $x_k = k\,h$. Elke term heeft de factor $h^2$.
+
+</Hint>
+
+<Hint>
+
+Haal $2h^2$ buiten haakjes: wat overblijft is $0 + 1 + 2 + \dots + (n-1)$, en de hint van MIT geeft de som daarvan. Vul daarna $h = 1/n$ in.
+
+</Hint>
+
+<Answer id="p2-d" label="$y_n =$" expr="(n-1)/n"
+  vars={{ n: [2, 20] }}
+  names={{ n: "n" }}
+  mistakes={[
+    { expr: "(n+1)/n", hint: "Dat is de som met de helling aan het rechteruiteinde van elke stap. De methode van Euler gebruikt de helling aan het begin van elke stap, dus de laatste term is $2x_{n-1}$, niet $2x_n$." },
+    { expr: "(n-1)/(2*n)", hint: "De helling is $2x_k$, twee keer $x_k$. In je som is de factor 2 verloren gegaan." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Tel de $n$ stappen op en gebruik de som van de eerste $n - 1$ gehele getallen.
+
+<Step title="De som">
+
+Bij de $k$-de stap is $x_k = k\,h$ en de helling $2k\,h$, dus de stap voegt $2k\,h^2$ toe. Met $y_0 = 0$,
+
+<Formula label="De benadering van Euler met n stappen" tex="y_n = \sum_{k=0}^{n-1} 2k\,h^2 = 2h^2\,\bigl(0 + 1 + \dots + (n-1)\bigr) = 2h^2\,\frac{n(n-1)}{2} = n(n-1)\,h^2" cite="mit" at="Part II, Problem 2(a) (our own solution)" />
+
+</Step>
+
+<Step title="Vul $h = 1/n$ in">
+
+<Formula label="De benadering van y(1)" tex="y_n = \frac{n(n-1)}{n^2} = \frac{n-1}{n} = 1 - \frac1n" cite="mit" at="Part II, Problem 2(a) (our own solution)" />
+
+Voor $n \to \infty$ gaat $\dfrac1n \to 0$, dus $y_n \to 1 = y(1)$: de benaderingen convergeren inderdaad naar de exacte waarde.
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Voor $n = 2$ geeft de formule $\tfrac12$ en voor $n = 3$ geeft ze $\tfrac23$, de waarden van onderdelen (b) en (c). Voor $n = 1$ geeft ze $0$: één stap met helling $f(0, 0) = 0$ blijft op $0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={3}>
+
+Het college en het leerboek beweren dat de methode van Euler voor kleine $h$ een fout heeft die hoogstens evenredig (proportional) is met $h$. De benadering met $n$ stappen heeft $h = 1/n$. Wat is de exacte fout $y(1) - y_n$, als formule in $n$? Klopt die met de bewering?
+
+Het vak vraagt de fout. Of ze met de bewering klopt, beoordeel je zelf.
+
+<Hint>
+
+Je kent $y(1)$ uit onderdeel (a) en $y_n$ uit onderdeel (d). Trek ze van elkaar af.
+
+</Hint>
+
+<Answer id="p2-e" label="$y(1) - y_n =$" expr="1/n"
+  vars={{ n: [2, 20] }}
+  names={{ n: "n" }}
+  mistakes={[
+    { expr: "1/n^2", hint: "Een fout evenredig met $1/n^2 = h^2$ zou een methode van de tweede orde zijn. Bereken $y(1) - y_n$ opnieuw, met $y_n$ uit onderdeel (d)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Trek de benadering af van de exacte waarde.
+
+<Step title="De fout">
+
+<Formula label="De fout van de methode van Euler hier" tex="y(1) - y_n = 1 - \frac{n-1}{n} = \frac1n = h" cite="mit" at="Part II, Problem 2(b) (our own solution)" />
+
+</Step>
+
+<Step title="Klopt ze met de bewering?">
+
+Ja. De bewering zegt dat de fout hoogstens evenredig is met $h$. Hier is ze precies $h$: de evenredigheidsconstante is 1. De fout halveert als de stapgrootte halveert, en dat is wat een methode van de eerste orde (first-order method) doet. [De uitwerkingen van MIT merken op dat de fout "precies $h$" is.]
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Met $n = 2$ is de fout $1 - \tfrac12 = \tfrac12 = h$, en met $n = 3$ is ze $1 - \tfrac23 = \tfrac13 = h$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een trustfonds voor een neef" points={20} mit="Part II, Problem 3">
+
+Scrooge McDuck wil een trustfonds (trust fund) opzetten voor zijn neef Don. Zijn ijzersterke beleggingen leveren rente (interest) op tegen de constante rentevoet (interest rate) $I$, gemeten in 1/jaar (dus $I = 0.05$ betekent 5 procent per jaar), en hij is van plan geld uit te betalen aan zijn verkwistende neef, een constant bedrag van $q$ dollar per jaar. Noem $x(t)$ de waarde van het fonds, in dollar, $t$ jaar nadat het is opgezet, en neem aan dat de rente continu wordt bijgeschreven.
+
+<Part label="a" points={5}>
+
+Modelleer dit met een differentiaalvergelijking. Gebruik de symbolen $I$ en $q$, geen bepaalde getallen. Geef het rechterlid voor $x'$. Leg je stappen uit.
+
+<Hint>
+
+In een korte tijd $\Delta t$ krijgt het fonds rente over zijn huidige waarde, en verliest het de uitbetalingen. Schrijf de twee veranderingen apart op.
+
+</Hint>
+
+<Answer id="p3-a" label="$x' =$" expr="I*x - q"
+  vars={{ I: [0.02, 0.3], x: [1, 10], q: [0.1, 2] }}
+  names={{ I: "I", x: "x", q: "q" }}
+  mistakes={[
+    { expr: "I*x + q", hint: "De uitbetalingen halen geld uit het fonds, dus de term met $q$ moet een minteken hebben." },
+    { expr: "q - I*x", hint: "De rente komt bij het fonds: de term $I x$ moet positief zijn. De uitbetalingen zijn de negatieve term." },
+    { expr: "I*(x - q)", hint: "De uitbetaling van $q$ dollar per jaar levert geen rente op. Alleen het fonds $x$ doet dat, dus $I$ vermenigvuldigt alleen $x$." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het fonds verandert met de rente die het opbrengt min wat er wordt uitbetaald. Schrijf dat op voor een korte tijd en neem de limiet.
+
+<Step title="De verandering in een korte tijd">
+
+In een kort interval van $t$ tot $t + \Delta t$ krijgt het fonds de rente $I\,x(t)\,\Delta t$ en betaalt het $q\,\Delta t$ uit:
+
+<Formula label="Verandering van het fonds in een kort interval" tex="x(t + \Delta t) - x(t) \approx I\,x(t)\,\Delta t - q\,\Delta t" cite="mit" at="Part II, Problem 3(a) (our own solution)" />
+
+</Step>
+
+<Step title="De differentiaalvergelijking">
+
+Deel door $\Delta t$ en laat $\Delta t \to 0$:
+
+<Formula label="De differentiaalvergelijking van het trustfonds" tex="x' = I\,x - q" cite="mit" at="Part II, Problem 3(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De eenheden kloppen: $I\,x$ is (1/jaar) maal dollar, en $q$ is dollar per jaar, en dat is ook de eenheid van $x'$. Een fonds zonder rente ($I = 0$) verliest gewoon elk jaar $q$ dollar: $x' = -q$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal de oplossing van deze vergelijking die begint met $x(0) = x_0$ dollar. (MIT vraagt de algemene oplossing, $x = q/I + C\,e^{It}$ met een willekeurige constante $C$. Wij vragen haar uitgedrukt in de beginwaarde $x_0$; dat is dezelfde familie met $C = x_0 - q/I$, en die heeft maar één juiste vorm.)
+
+<Hint>
+
+De vergelijking is lineair en ook separabel: $dx/(Ix - q) = dt$. Integreer beide kanten. Het linkerlid geeft $\dfrac1I\ln|Ix - q|$.
+
+</Hint>
+
+<Hint>
+
+Vermenigvuldig na het integreren met $I$, neem de exponentiële functie, en werk de absolute waarde weg zoals in Opgave 0. Los op naar $x$, en gebruik daarna $x(0) = x_0$.
+
+</Hint>
+
+<Answer id="p3-b" label="$x(t) =$" expr="q/I + (x0 - q/I)*exp(I*t)"
+  vars={{ q: [0.1, 2], I: [0.02, 0.3], x0: [1, 10], t: [0.2, 3] }}
+  names={{ q: "q", I: "I", x0: "x_0", t: "t" }}
+  mistakes={[
+    { expr: "q/I + x0*exp(I*t)", hint: "Vul $t = 0$ in je formule in: je krijgt $q/I + x_0$, niet $x_0$. De constante moet worden vastgelegd met $x(0) = x_0$." },
+    { expr: "q/I + (x0 - q/I)*exp(-I*t)", hint: "Differentieer je formule: je krijgt $x' = -I x + q$, met de tegengestelde tekens van de vergelijking." },
+    { expr: "x0*exp(I*t) - q*t", hint: "Differentieer: $x' = I x_0 e^{It} - q$. Maar $I x - q$ bevat ook $-I q t$, dus aan de vergelijking is niet voldaan." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Scheid de variabelen, integreer, werk de logaritme weg, en leg daarna de constante vast met de beginwaarde.
+
+<Step title="Scheiden en integreren">
+
+Voor $I\,x \ne q$:
+
+<Formula label="Gescheiden vorm" tex="\frac{dx}{I\,x - q} = dt, \qquad \frac1I\ln|I\,x - q| = t + c" cite="mit" at="Part II, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Los op naar x">
+
+Vermenigvuldig met $I$, exponentieer, en werk de absolute waarde weg. De oplossing die verloren ging door te delen door $I\,x - q$, is de constante oplossing $x = q/I$, en die komt er weer bij met een constante nul. Dit geeft de algemene oplossing
+
+<Formula label="De algemene oplossing" tex="x(t) = \frac{q}{I} + C\,e^{It}" cite="mit" at="Part II, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Gebruik de beginwaarde">
+
+Bij $t = 0$ is $x_0 = q/I + C$, dus $C = x_0 - q/I$:
+
+<Formula label="De oplossing met de beginwaarde" tex="x(t) = \frac{q}{I} + \left(x_0 - \frac{q}{I}\right)e^{It}" cite="mit" at="Part II, Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Bij $t = 0$ geeft ze $x_0$. Differentiëren geeft $x' = I\,(x_0 - q/I)\,e^{It}$, en $I\,x - q = I\,(x_0 - q/I)\,e^{It}$: hetzelfde, dus aan de vergelijking is voldaan. Als $x_0 = q/I$, valt de exponentiële term weg en blijft $x$ op $q/I$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Neem nu $I = 0.05$ per jaar. Oom Scrooge wil zijn neef voor altijd 1000 dollar per maand betalen, terwijl het saldo (balance) van het fonds constant blijft. Behandel de betalingen als een continue stroom van $q = 12\,000$ dollar per jaar. Hoeveel moet hij inleggen? Geef het bedrag in dollar.
+
+<Hint>
+
+Een constant saldo betekent $x' = 0$. Vul dat in de vergelijking van onderdeel (a) in.
+
+</Hint>
+
+<Answer id="p3-c" label="In te leggen bedrag (dollar):" value="240000" tolerance="1" calc="p3-c" />
+
+<Solution>
+
+**Het idee.** Een constant saldo betekent dat de rente precies de uitbetalingen dekt.
+
+<Step title="De constante oplossing">
+
+Als $x' = 0$, dan is $I\,x = q$, dus het saldo is
+
+<Formula label="Het saldo dat constant blijft" tex="x = \frac{q}{I} = \frac{12\,000}{0.05} = 240\,000 \text{ dollar}" cite="mit" at="Part II, Problem 3(c) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+De rente over 240 000 dollar tegen 5 procent per jaar is 12 000 dollar per jaar, precies de uitbetaling. [MIT voegt eraan toe dat het fonds met meer dan dit bedrag zou blijven groeien terwijl het uitbetaalt.]
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Maar Scrooge wil zijn neef zelfredzaamheid bijbrengen, en wil daarom dat het fonds over precies twintig jaar leeg is, terwijl het nog steeds 1000 dollar per maand uitbetaalt ($q = 12\,000$ dollar per jaar, continu, $I = 0.05$ per jaar). Hoeveel moet hij aan het begin inleggen? Geef het antwoord in dollar, tot op de cent nauwkeurig.
+
+<Hint>
+
+Gebruik de oplossing van onderdeel (b) en eis $x(20) = 0$. Los op naar $x_0$.
+
+</Hint>
+
+<Hint>
+
+Met $x(T) = 0$ kun je $x_0 - q/I$ uitdrukken in $e^{-IT}$. Los daarna op naar $x_0$ en vul de getallen in.
+
+</Hint>
+
+<Answer id="p3-d" label="In te leggen bedrag (dollar, 2 decimalen):" value="151708.93" tolerance="0.02" calc="p3-d" />
+
+<Solution>
+
+**Het idee.** Kies de beginwaarde zo dat de oplossing van onderdeel (b) nul is bij $T = 20$.
+
+<Step title="Eis x(T) = 0">
+
+Uit onderdeel (b) volgt $0 = x(T) = \dfrac{q}{I} + \left(x_0 - \dfrac{q}{I}\right)e^{IT}$. Los op naar $x_0$:
+
+<Formula label="Het beginbedrag dat precies T jaar meegaat" tex="x_0 = \frac{q}{I}\left(1 - e^{-IT}\right)" cite="mit" at="Part II, Problem 3(d) (our own solution)" />
+
+</Step>
+
+<Step title="Het getal">
+
+Met $I\,T = 0.05 \cdot 20 = 1$:
+
+<Formula label="De beginstorting" tex="x_0 = 240\,000\,(1 - e^{-1}) = 240\,000 \cdot 0.632\,120\,56 = 151\,708.93 \text{ dollar}" cite="mit" at="Part II, Problem 3(d) (our own solution)" />
+
+Dat is ongeveer 63 procent van het bedrag in onderdeel (c).
+
+</Step>
+
+<Step title="Controleer het resultaat">
+
+Het fonds is kleiner dan het bedrag van (c), omdat het mag opraken. Het is groter dan $0$, en een fonds dat geen rente opbracht, zou $20 \cdot 12\,000 = 240\,000$ dollar nodig hebben. Een fonds dat wel rente opbrengt, heeft minder nodig, en 151 708,93 is minder. Voor $T \to \infty$ geeft de formule weer $q/I = 240\,000$ van onderdeel (c). [Net als MIT behandelen we de betalingen als een continue stroom; echte maandelijkse betalingen zouden de centen veranderen.]
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Meer oefening: de eigen uitgewerkte oefeningen van MIT
+
+Deel I van Problem Set 1 van MIT is bij MIT 23 punten waard en wordt hier niet gescoord. Het somt routineoefeningen op. Sommige komen uit het leerboek van het vak (Edwards en Penney), dat geen open licentie heeft en op deze site niet wordt gebruikt, dus die horen niet bij deze pagina. De andere komen uit de *Notes and Exercises* van MIT, die op MIT OpenCourseWare staan onder dezelfde licentie als de rest van het vak, met uitwerkingen. Ze zijn hier niet herschreven: open [de oefeningen van sectie 1, first-order ODE's](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_1ex/), probeer ze, en vergelijk daarna met [de uitwerkingen van MIT](https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/resources/mit18_03s10_1sol/).
+
+Een oefeningnummer zoals 1C-4 betekent sectie 1, groep C, oefening 4; de letters erachter zijn de onderdelen. MIT gaf deze oefeningen uit de Notes op, dag voor dag:
+
+| Voor | Oefeningen in sectie 1 van de Notes |
+|---|---|
+| Het werkcollege vóór college 1: natuurlijke groei en separabele vergelijkingen, zie [het scheiden van variabelen](/courses/18-01/separation-of-variables) | 1A-5c |
+| College 1: [richtingsvelden en isoclinen](/courses/18-03/direction-fields) | 1C-1a, b, e |
+| College 2: [de methode van Euler](/courses/18-03/eulers-method) | 1C-4 |
+| College 3: [lineaire modellen](/courses/18-03/linear-first-order-equations) | geen uit de Notes (twee oefeningen uit het leerboek, hier niet gebruikt) |
+
+De lijst van MIT noemt ook de paragrafen van het leerboek die je moet lezen en verdere oefeningen uit het leerboek voor het werkcollege en voor colleges 1 tot en met 3; het leerboek wordt op deze site niet gebruikt.

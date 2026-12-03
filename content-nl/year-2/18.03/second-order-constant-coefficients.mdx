@@ -1,0 +1,136 @@
+---
+translatedFrom: "0654f4396635"
+status: reviewed
+title: "Lineaire tweedeordevergelijkingen met constante coëfficiënten"
+summary: "De homogene vergelijking y″ + Ay′ + By = 0 met constante A en B heeft de algemene oplossing c₁y₁ + c₂y₂, opgebouwd uit twee willekeurige onafhankelijke oplossingen; de beginwaarden leggen c₁ en c₂ vast. Een systeem van veer, massa en demper, mx″ + cx′ + kx = 0, is het standaardmodel. Proberen met y = e^(rt) geeft de karakteristieke vergelijking r² + Ar + B = 0. Verschillende reële wortels geven c₁e^(r₁t) + c₂e^(r₂t), het overgedempte geval. Complexe wortels a ± bi geven een complexe oplossing waarvan het reële en het imaginaire deel reële oplossingen zijn (omdat A en B reëel zijn): e^(at)(c₁ cos bt + c₂ sin bt), het ondergedempte geval. Een dubbele wortel −a geeft alleen e^(−at); de substitutie y = e^(−at)u geeft u″ = 0, dus de tweede oplossing is te^(−at): het kritisch gedempte geval."
+quiz:
+  - question: "Wat is de karakteristieke vergelijking van $y'' + 6y' + 8y = 0$, en wat is de algemene oplossing van die differentiaalvergelijking?"
+    choices: ["$r^2 + 6r + 8 = 0$; $y = c_1e^{-2t} + c_2e^{-4t}$", "$r^2 + 6r + 8 = 0$; $y = c_1e^{2t} + c_2e^{4t}$", "$6r + 8 = 0$; $y = ce^{-4t/3}$", "$r^2 + 8 = 0$; $y = c_1\\cos\\sqrt8\\,t + c_2\\sin\\sqrt8\\,t$"]
+    explanation: "$r^2 + 6r + 8 = (r + 2)(r + 4)$, met wortels $-2$ en $-4$."
+  - question: "Als de karakteristieke wortels $-1 \\pm 2i$ zijn, is de algemene reële oplossing…"
+    choices: ["$e^{-t}(c_1\\cos 2t + c_2\\sin 2t)$", "$e^{-2t}(c_1\\cos t + c_2\\sin t)$", "$c_1e^{-t} + c_2e^{2t}$", "$e^{2t}(c_1\\cos t + c_2\\sin t)$"]
+    explanation: "Het reële en het imaginaire deel van $e^{(-1 + 2i)t}$ zijn $e^{-t}\\cos 2t$ en $e^{-t}\\sin 2t$."
+  - question: "Bij een dubbele wortel $r = -a$ is een tweede oplossing die onafhankelijk is van $e^{-at}$…"
+    choices: ["$te^{-at}$", "$2e^{-at}$", "$e^{at}$", "$e^{-2at}$"]
+    explanation: "De substitutie $y = e^{-at}u$ geeft $u'' = 0$, dus $u = t$ werkt; $2e^{-at}$ is niet onafhankelijk."
+flashcards:
+  - front: "Karakteristieke vergelijking van $y'' + Ay' + By = 0$"
+    back: "$r^2 + Ar + B = 0$, door $y = e^{rt}$ te proberen. Verschillende reële wortels: $c_1e^{r_1t} + c_2e^{r_2t}$."
+  - front: "Complexe wortels $a \\pm bi$"
+    back: "$y = e^{at}(c_1\\cos bt + c_2\\sin bt)$: het reële en het imaginaire deel van $e^{(a + bi)t}$ zijn oplossingen omdat $A$ en $B$ reëel zijn."
+  - front: "Dubbele wortel $-a$"
+    back: "$y = e^{-at}(c_1 + c_2t)$: het kritisch gedempte geval, tussen overgedempt en ondergedempt in."
+leadsTo:
+  - "Meer over complexe karakteristieke wortels: gedempte trillingen, hun frequentie en de verschillende soorten demping."
+---
+
+De rest van dit deel van het vak bestudeert de lineaire vergelijking van de tweede orde (second order) met constante coëfficiënten (constant coefficients) (transcript, pagina 1). Ze bouwt voort op [lineaire modellen van de eerste orde](/courses/18-03/sinusoids-and-linear-models) en op [complexe exponentiële functies](/courses/18-03/complex-exponentials).
+
+## De vergelijking en haar algemene oplossing
+
+In standaardvorm (standard form), met constante coëfficiënten $A$ en $B$ en rechterlid nul (transcript, pagina 1):
+
+<Formula label="Homogene tweedeordevergelijking" tex="y'' + Ay' + By = 0" cite="reading1" at="p. 1" />
+
+Een rechterlid nul maakt de vergelijking **homogeen** (homogeneous); staat daar een functie van $t$, dan is ze inhomogeen (inhomogeneous), en dat komt later (pagina 1). De algemene theorie volgt pas twee colleges later; neem voorlopig aan dat de algemene oplossing (general solution) deze vorm heeft (pagina's 1–2)
+
+<Formula label="Algemene oplossing" tex="y = c_1y_1 + c_2y_2" cite="reading1" at="p. 2" />
+
+met twee willekeurige constanten (arbitrary constants), omdat de orde twee is: grofweg betekent oplossen twee keer integreren (pagina 2). Met $c_1 = 1$, $c_2 = 0$ zie je dat $y_1$ zelf een oplossing is, en net zo $y_2$, dus **de vergelijking oplossen betekent twee oplossingen vinden**. Aan beginwaarden (initial values) voldoe je daarna door $c_1$ en $c_2$ te kiezen (pagina 2). De twee moeten **onafhankelijk** (independent) zijn: $y_2$ mag geen constant veelvoud van $y_1$ zijn, anders is er eigenlijk maar één (pagina's 4–5).
+
+## De veer, de massa en de demper
+
+Het standaardmodel is een massa $m$ op een horizontale baan, vastgemaakt aan een veer (spring) en afgeremd door een **demper** (dashpot): een zuiger in een cilinder, zoals de deurdranger bovenaan een deur (transcript, pagina's 2–3). Met $x$ gemeten vanaf de evenwichtsstand (equilibrium position) trekt de veer terug met kracht $-kx$ (de wet van Hooke, Hooke's law) en werkt de demper de snelheid tegen met kracht $-cx'$ (pagina's 3–4). De wet van Newton geeft (pagina 4)
+
+<Formula label="Veer, massa en demper" tex="m\,x'' + c\,x' + k\,x = 0, \qquad x'' + \frac{c}{m}\,x' + \frac{k}{m}\,x = 0" cite="reading1" at="p. 4" />
+
+$c$ is de **dempingsconstante** (damping constant) en $k$ de **veerconstante** (spring constant) (pagina 4). (Hier zijn $c$ en $k$ natuurkundige constanten, niet de willekeurige constanten $c_1$, $c_2$.)
+
+## De karakteristieke vergelijking
+
+De basismethode, die het hele semester terugkomt, is een exponentiële functie te proberen, $y = e^{rt}$, en $r$ te kiezen (transcript, pagina 5). Invullen geeft $r^2e^{rt} + Are^{rt} + Be^{rt} = 0$, en omdat $e^{rt}$ nooit nul is, valt ze weg (pagina's 5–6):
+
+<Formula label="Karakteristieke vergelijking" tex="r^2 + Ar + B = 0" cite="reading1" at="p. 6" />
+
+Daarom leer je op school kwadratische vergelijkingen oplossen (pagina 6). (Het transcript schrijft de coëfficiënten hier met kleine letters; het zijn de $A$ en $B$ van de vergelijking.) In de praktijk schrijf je de karakteristieke vergelijking (characteristic equation) meteen op, zonder de substitutie opnieuw te doen (pagina 7). De wortels (roots) kunnen reëel en verschillend zijn, complex geconjugeerd (complex conjugates), of reëel en gelijk, en elk geval gedraagt zich anders (pagina 6).
+
+## Geval 1: verschillende reële wortels
+
+Twee wortels $r_1 \ne r_2$ geven meteen twee oplossingen (transcript, pagina 6):
+
+<Formula label="Verschillende reële wortels" tex="y = c_1e^{r_1t} + c_2e^{r_2t}" cite="reading1" at="p. 6" />
+
+**Voorbeeld** (pagina's 7–9). Met $m = 1$, demping (damping) 4 en veerconstante 3 is de karakteristieke vergelijking $r^2 + 4r + 3 = (r + 3)(r + 1) = 0$, dus $y = c_1e^{-3t} + c_2e^{-t}$. Laat de massa vanuit rust los op één eenheid afstand van de evenwichtsstand: $y(0) = 1$, $y'(0) = 0$. Dan is $c_1 + c_2 = 1$ en $-3c_1 - c_2 = 0$: een stelsel van twee lineaire vergelijkingen (simultaneous linear equations), met $c_1 = -\frac12$, $c_2 = \frac32$ (pagina's 8–9):
+
+<Formula label="De oplossing van het voorbeeld" tex="y = -\tfrac12\,e^{-3t} + \tfrac32\,e^{-t}" cite="reading1" at="p. 9" />
+
+Beide exponentiële functies nemen af. Met een andere beginhelling kan de massa één keer door het evenwicht gaan, maar ze kan er niet nog een keer terug doorheen; op den duur keert ze gewoon terug, zonder te trillen. Dit is het **overgedempte** (overdamped) geval (pagina 10).
+
+## Geval 2: complexe wortels
+
+Bij weinig demping verwachten we een trilling (oscillation), en de wortels zijn complex, $a \pm bi$ (transcript, pagina 10). Formeel geeft dat een complexe oplossing $e^{(a + bi)t}$, maar je hebt een reële oplossing nodig (pagina 11). De redding (pagina's 11–12):
+
+**Stelling** (theorem). Als $u + iv$ een complexe oplossing is van $y'' + Ay' + By = 0$ met **reële** $A$ en $B$, dan zijn $u$ en $v$ reële oplossingen.
+
+**Bewijs** (proof). Invullen geeft $(u'' + Au' + Bu) + i(v'' + Av' + Bv) = 0$. Een complex getal is alleen nul als zijn reële deel (real part) en zijn imaginaire deel (imaginary part) allebei nul zijn, dus $u$ en $v$ voldoen elk aan de vergelijking. Dat je de eerste haakjes het reële deel mag noemen, gebruikt dat $A$ en $B$ reëel zijn: met $A = 1 + i$ zou het misgaan (pagina 12). (De stelling vraagt alleen dat de vergelijking lineair is met reële coëfficiënten, pagina 11.)
+
+Het reële en het imaginaire deel van $e^{(a + bi)t} = e^{at}(\cos bt + i\sin bt)$ geven (pagina's 12–13)
+
+<Formula label="Complexe wortels $a \pm bi$" tex="y = e^{at}\,(c_1\cos bt + c_2\sin bt)" cite="reading1" at="p. 13" />
+
+Tussen de haakjes staat een combinatie van een cosinus en een sinus met dezelfde frequentie, dus volgens de [identiteit voor sinus en cosinus](/courses/18-03/sinusoids-and-linear-models) is het één enkele trilling, waarvan de exponentiële functie de amplitude bepaalt (pagina 13).
+
+**Voorbeeld** (pagina's 13–15). Maak de veer stijver, met veerconstante 5: $r^2 + 4r + 5 = 0$ geeft $r = \frac{-4 \pm \sqrt{16 - 20}}{2} = -2 \pm i$. Met dezelfde beginwaarden is $c_1 = 1$ en $c_2 = 2$ (pagina 14):
+
+<Formula label="Ondergedempt voorbeeld" tex="y = e^{-2t}(\cos t + 2\sin t) = \sqrt5\,e^{-2t}\cos(t - \phi), \qquad \tan\phi = 2" cite="reading1" at="p. 14" />
+
+De driehoek heeft zijden 1 en 2, dus de amplitudefactor is $\sqrt5$ (pagina 14). (In het college wordt $\phi$ geschat op ongeveer 70°, pagina's 14–15; in werkelijkheid is $\arctan 2 \approx 63.4°$.) De kromme is een vertraagde cosinus (delayed cosine), ingeklemd tussen $\pm\sqrt5\,e^{-2t}$, die de as steeds opnieuw snijdt: het **ondergedempte** (underdamped) geval. In theorie houdt de trilling nooit op (pagina's 14–15).
+
+## Geval 3: een dubbele wortel
+
+Tussen die twee in ligt het **kritisch gedempte** (critically damped) geval, het geval dat je nastreeft als je ongewenste beweging wilt dempen (transcript, pagina 15). De wortels zijn gelijk; noem deze dubbele wortel (double root) $-a$ met $a > 0$. Dan is de karakteristieke veelterm (characteristic polynomial) $(r + a)^2 = r^2 + 2ar + a^2$, en de vergelijking (pagina's 15–16)
+
+<Formula label="Kritisch gedempte vergelijking" tex="y'' + 2a\,y' + a^2y = 0" cite="reading1" at="p. 16" />
+
+Bij een gegeven veerconstante geeft precies één demping dit geval (pagina 16). Het probleem: er is maar één exponentiële oplossing, $e^{-at}$ (pagina 16). Eén manier om een andere te vinden (de opgavenset heeft er twee, en een derde komt later): als $y_1$ een lineaire vergelijking $y'' + p(t)y' + q(t)y = 0$ oplost, is er een tweede oplossing van de vorm $y_1u$ (pagina's 16–17). (Het transcript geeft deze vergelijking onvolledig.)
+
+Probeer $y = e^{-at}u$ (pagina 17). Dan is $y' = -ae^{-at}u + e^{-at}u'$ en $y'' = a^2e^{-at}u - 2ae^{-at}u' + e^{-at}u''$. Vermenigvuldig de drie regels met $a^2$, $2a$ en 1 en tel ze op: alles valt weg behalve (pagina's 17–18)
+
+<Formula label="Reductie bij de dubbele wortel" tex="e^{-at}u'' = 0 \quad\Longrightarrow\quad u = c_1t + c_2" cite="reading1" at="pp. 17–18" />
+
+Eén nieuwe oplossing is genoeg, dus neem $u = t$ (pagina 18):
+
+<Formula label="Tweede oplossing" tex="y = t\,e^{-at}" cite="reading1" at="p. 18" />
+
+en dus (door de twee te combineren, zoals in de algemene vorm hierboven) is de algemene oplossing $e^{-at}(c_1 + c_2t)$.
+
+<Plot variable="t" domain={[0, 5]} range={[-0.1, 1.1]} xLabel="t" yLabel="y"
+  curves={[
+    { expr: "-0.5*exp(-3*t) + 1.5*exp(-t)", label: "B = 3" },
+    { expr: "exp(-2*t)*(1 + 2*t)", label: "B = 4" },
+    { expr: "exp(-2*t)*(cos(t) + 2*sin(t))", label: "B = 5", dash: true }
+  ]}
+  caption="Oplossingen van $y'' + 4y' + By = 0$ met $y(0) = 1$, $y'(0) = 0$, berekend met de formules hierboven: overgedempt ($B = 3$), kritisch gedempt ($B = 4$, $y = e^{-2t}(1 + 2t)$) en ondergedempt ($B = 5$), die na $t \approx 2.7$ net onder nul zakt." />
+
+<WorkedExample title="Drie veren">
+<Problem>
+Los op: (a) $x'' + 5x' + 6x = 0$ met $x(0) = 0$, $x'(0) = 1$; (b) $x'' + 2x' + 10x = 0$ met $x(0) = 2$, $x'(0) = 1$, en schrijf het antwoord met één enkele cosinus; (c) bepaal voor $x'' + 6x' + kx = 0$ de veerconstante die de beweging kritisch gedempt maakt, en de algemene oplossing.
+</Problem>
+<Step title="(a) Overgedempt">
+$r^2 + 5r + 6 = (r + 2)(r + 3)$, dus $x = c_1e^{-2t} + c_2e^{-3t}$. Dan is $c_1 + c_2 = 0$ en $-2c_1 - 3c_2 = 1$, dus $c_1 = 1$, $c_2 = -1$: $x = e^{-2t} - e^{-3t}$.
+</Step>
+<Step title="(b) Ondergedempt">
+$r = \frac{-2 \pm \sqrt{4 - 40}}{2} = -1 \pm 3i$, dus $x = e^{-t}(c_1\cos 3t + c_2\sin 3t)$. Dan is $c_1 = 2$ en $-c_1 + 3c_2 = 1$, dus $c_2 = 1$. De driehoek met zijden 2 en 1 geeft $x = \sqrt5\,e^{-t}\cos(3t - \phi)$ met $\phi = \arctan\frac12 \approx 0.464$ rad (26,6°).
+</Step>
+<Step title="(c) Kritisch gedempt">
+Een dubbele wortel vraagt $r^2 + 6r + k = (r + 3)^2$, dus $k = 9$, en $x = e^{-3t}(c_1 + c_2t)$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $y'' + Ay' + By = 0$: voor de algemene oplossing $c_1y_1 + c_2y_2$ heb je twee onafhankelijke oplossingen nodig.
+- Probeer $e^{rt}$: de karakteristieke vergelijking is $r^2 + Ar + B = 0$.
+- Verschillende reële wortels: $c_1e^{r_1t} + c_2e^{r_2t}$ (overgedempt).
+- Complexe wortels $a \pm bi$: $e^{at}(c_1\cos bt + c_2\sin bt)$ (ondergedempt), omdat het reële en het imaginaire deel van een complexe oplossing oplossingen zijn.
+- Dubbele wortel $-a$: $e^{-at}(c_1 + c_2t)$ (kritisch gedempt).
