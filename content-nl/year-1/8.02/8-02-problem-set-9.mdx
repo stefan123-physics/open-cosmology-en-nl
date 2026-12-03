@@ -1,0 +1,908 @@
+---
+translatedFrom: "c13cb5592c37"
+status: reviewed
+title: "Opgavenset 9: zelfinductie, LR- en LC-kringen, en gedwongen RLC-kringen"
+summary: "Vijf opgaven over spoelen en wisselstromen: een weerstand, een spoel en een condensator die elk afzonderlijk worden aangedreven, twee zwarte dozen waarvan je de inhoud bepaalt uit de stroom die ze opnemen, een LR-kring waarvan de schakelaar wordt geopend, een spoel die een condensator oplaadt, en een afgestemde kring van een FM-antenne."
+---
+
+Deze set oefent de lessen over [zelfinductie en LR-kringen](/courses/8-02/inductance-and-lr-circuits) (self-inductance and LR circuits), over [LC-trillingen en gedempte RLC-kringen](/courses/8-02/lc-and-rlc-circuits) (LC oscillations and damped RLC circuits) en over [wisselstroomkringen en resonantie](/courses/8-02/driven-rlc-circuits) (AC circuits and resonance). Het schriftelijke huiswerk van MIT voor 8.02T staat niet op OpenCourseWare. Deze set is daarom gebouwd uit de klassikale opgavensessie Problem Solving 8 (Driven LRC Circuits) van MIT, die de Opgaven 1 en 2 levert, en uit de aanvullende opgaven (Additional Problems) aan het eind van de hoofdstukken 11 en 12 van de collegeaantekeningen, die de Opgaven 3 tot en met 5 leveren. Alles is in onze eigen woorden. Noch de sessie noch de aantekeningen drukken uitwerkingen bij deze opgaven af, dus de hints en de uitwerkingen hier zijn van ons.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier, met een schets van de kring. Typ daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `V0*exp(-R*t/(2*L))` of `sqrt(L/C)/R`, en accepteert elke juiste schrijfwijze van het antwoord. Typ $\omega$ als `omega`, $\varepsilon$ als `eps`, $V_0$ als `V0`, $I_0$ als `I0`, $R_1$ en $R_2$ als `R1` en `R2`, en $\pi$ als `pi`. Een getalvak accepteert elke waarde binnen 1% van de onze en neemt een kaal getal aan in de eenheid die naast het vak staat. Een klein getal mag je typen als `2,5e-7`.
+
+Noch de opgavensessie noch de collegeaantekeningen geven punten. De punten hier, en hun verdeling over de onderdelen, zijn van ons. Vragen die niet in de tekst van MIT staan, zijn gemarkeerd met "(onze toevoeging)". Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je uit de lessen nodig hebt
+
+Een spoel (inductor) met zelfinductie $L$ werkt veranderingen van haar stroom (current) tegen. Doorloop je de spoel in de richting van de stroom, dan telt de lusregel van Kirchhoff (Kirchhoff's loop rule) een spanningsval (drop) van $L\,dI/dt$, dus een batterij (battery) met emk (emf) $\varepsilon$, een weerstand (resistor) $R$ en een spoel in serie (in series) voldoen aan
+
+<Formula label="Lusregel met een spoel" tex="\varepsilon - IR - L\,\frac{dI}{dt} = 0" cite="reading1" at="Eq. (11.4.5), p. 17" />
+
+Vanaf $I = 0$ bij $t = 0$ stijgt de stroom naar $\varepsilon/R$ met de tijdconstante (time constant) $L/R$, en een stroom die alleen door $L$ en $R$ loopt, sterft uit met dezelfde tijdconstante:
+
+<Formula label="Stijgende en afnemende stroom" tex="I(t) = \frac{\varepsilon}{R}\left(1 - e^{-Rt/L}\right), \qquad I(t) = \frac{\varepsilon}{R}\,e^{-Rt/L}" cite="reading1" at="Eqs. (11.4.7) and (11.4.13), pp. 17 and 19" />
+
+Een spoel waardoor de stroom $I$ loopt, slaat deze energie op:
+
+<Formula label="Energie in een spoel" tex="U_B = \frac12 LI^2" cite="reading1" at="Eq. (11.3.4), p. 9" />
+
+Een condensator (capacitor) $C$ en een spoel $L$ die samen een lus (loop) vormen, oscilleren (oscillate): de lading (charge) voldoet aan de vergelijking van een massa aan een veer (mass on a spring), met de hoekfrequentie (angular frequency) $\omega_0$, en de energie gaat heen en weer tussen de condensator en de spoel, terwijl het totaal vastligt:
+
+<Formula label="LC-kring" tex="\frac{d^2Q}{dt^2} + \frac{1}{LC}\,Q = 0, \qquad \omega_0 = \frac{1}{\sqrt{LC}}, \qquad \frac{Q^2}{2C} + \frac12 LI^2 = \text{constante}" cite="reading1" at="Eqs. (11.5.3), (11.5.6) and (11.5.12), pp. 21 and 22" />
+
+Een generator met de emk $V(t) = V_0\sin\omega t$ drijft een weerstand $R$, een spoel $L$ en een condensator $C$ in serie aan. Zodra de vrije trillingen (free oscillations) zijn uitgestorven, oscilleert de stroom met de aandrijffrequentie (driving frequency), $I(t) = I_0\sin(\omega t - \varphi)$, met
+
+<Formula label="Gedwongen RLC-kring in serie" tex="I_0 = \frac{V_0}{\sqrt{R^2 + \left(\omega L - \dfrac{1}{\omega C}\right)^2}}, \qquad \tan\varphi = \frac{\omega L - \dfrac{1}{\omega C}}{R}" cite="mit" at="Eq. (8.1), p. 1" />
+
+Een positieve $\varphi$ betekent dat de stroom achterloopt (lags) op de emk; een negatieve, dat hij voorloopt (leads). De stroom is het grootst bij de resonantiefrequentie (resonant frequency) $\omega_0 = 1/\sqrt{LC}$, waar $\omega L = 1/(\omega C)$. Gemiddeld over een trillingstijd (cycle) levert de generator het vermogen (power)
+
+<Formula label="Gemiddeld vermogen" tex="\langle P\rangle = \langle I(t)\,V(t)\rangle = \frac12 I_0V_0\cos\varphi" cite="mit" at="Eq. (8.2), p. 1" />
+
+(het tijdgemiddelde (time average) van $\sin^2\omega t$ is $\frac12$, dat van $\sin\omega t\cos\omega t$ is nul). De scherpte van een resonantie wordt gemeten met de kwaliteitsfactor (quality factor). Die wordt geschreven als $Q$, net als de lading, maar is een zuiver getal:
+
+<Formula label="Kwaliteitsfactor" tex="Q = \frac{\omega_0}{\Delta\omega} = \frac{\omega_0 L}{R}" cite="reading2" at="Eq. (12.4.16), p. 16" />
+
+waarin $\Delta\omega = R/L$ de breedte van de vermogenspiek op halve hoogte is.
+
+## Opgave 1
+
+<Exercise id="p1" title="Een weerstand, een spoel en een condensator, elk afzonderlijk aangedreven" points={20} mit="Examples 1 to 3">
+
+Een generator met de emk $V(t) = V_0\sin\omega t$ wordt telkens op één schakelelement (circuit element) aangesloten: eerst een weerstand $R$, dan een spoel $L$, dan een condensator $C$. Schrijf de stroom elke keer als $I(t) = I_0\sin(\omega t - \varphi)$.
+
+<Part label="a" points={5}>
+
+**Alleen een weerstand.** De lusregel luidt $IR - V(t) = 0$. Bepaal op papier de amplitude en de fase (phase) van de stroom (vraag 1 van MIT). Welke waarden van $L$ en $C$ maken van de algemene uitkomst voor de serieschakeling deze uitkomst? Maak je keuze in het eerste vak. Bepaal daarna het tijdgemiddelde vermogen $\langle I(t)V(t)\rangle$ dat de weerstand opneemt, uitgedrukt in $V_0$ en $R$, en typ het in het tweede vak.
+
+<Hint>
+
+De algemene uitkomst bevat $\omega L - 1/(\omega C)$ overal waar de spoel en de condensator voorkomen. Wat moet die combinatie zijn voor een weerstand alleen?
+
+</Hint>
+
+<Hint>
+
+Schrijf $I(t)V(t)$ als een constante maal $\sin^2\omega t$, en gebruik het gemiddelde $\frac12$.
+
+</Hint>
+
+<Answer id="p1-a1" label="Om de weerstand alleen terug te krijgen, neem je:"
+  choices={[
+    "$L = 0$ en $C = 0$, zodat geen van beide elementen in de kring zit",
+    "$L$ oneindig groot en $C = 0$, zodat beide reactanties (reactances) oneindig zijn",
+    "$L = 0$ en $C$ oneindig groot, zodat 1/(ωC) nul is"
+  ]}
+  answer={2} />
+
+<Answer id="p1-a2" label="$\langle P_R\rangle =$" expr="V0^2/(2*R)"
+  vars={{ V0: [1, 10], R: [1, 10] }}
+  names={{ V0: "V_0" }}
+  mistakes={[
+    { expr: "V0^2/R", hint: "Dat is de grootste waarde van het vermogen, als sin²ωt = 1. Het gemiddelde over een trillingstijd is de helft daarvan." },
+    { expr: "V0^2/(4*R)", hint: "De factor 1/2 komt er één keer in, uit het gemiddelde van sin²ωt. Als je V0/√2 en I0/√2 schrijft, zit die factor er al in; halveer niet nog eens." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een spoel met zelfinductie nul is een gewone draad; een condensator is alleen een gewone draad als hij nooit vol raakt, dat wil zeggen als zijn capaciteit (capacitance) oneindig is.
+
+<Step title="Amplitude en fase (vraag 1 van MIT)">
+
+De lusregel geeft $I(t) = V(t)/R = (V_0/R)\sin\omega t$: de amplitude is $V_0/R$ en $\varphi = 0$, dus de stroom stijgt en daalt gelijk op met de emk.
+
+</Step>
+
+<Step title="Welke $L$ en $C$">
+
+Met $L = 0$ valt de term $\omega L$ weg, en met $C \to \infty$ valt ook de term $1/(\omega C)$ weg. Dan is $I_0 = V_0/\sqrt{R^2} = V_0/R$ en $\tan\varphi = 0$, de uitkomst van de weerstand. Kies je in plaats daarvan $C = 0$, dan wordt $1/(\omega C)$ oneindig: een condensator zonder capaciteit is een onderbreking in de kring, en er loopt geen stroom. Kies je $L$ en $C$ met $\omega^2LC = 1$, dan heffen de twee reactanties elkaar ook op, maar alleen bij die ene frequentie, niet bij elke $\omega$.
+
+</Step>
+
+<Step title="Het vermogen">
+
+$I(t)V(t) = (V_0/R)\sin\omega t \cdot V_0\sin\omega t = (V_0^2/R)\sin^2\omega t$, en het gemiddelde van $\sin^2\omega t$ is $\frac12$:
+
+<Formula label="Gemiddeld vermogen in de weerstand" tex="\langle P_R\rangle = \frac{V_0^2}{2R} = \frac12 I_{R0}V_0" cite="mit" at="Question 3, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Dit is vergelijking (8.2) met $\cos\varphi = 1$. In effectieve waarden (rms values), $V_\text{rms} = V_0/\sqrt 2$, is het $V_\text{rms}^2/R$, de vorm van het vermogen bij een stationaire stroom (steady current).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={7}>
+
+**Alleen een spoel.** Nu luidt de lusregel $V(t) = L\,dI/dt$. Los deze vergelijking op naar de stroom (laat een eventuele constante weg; een weerstand ergens in een echte kring zou die laten verdwijnen). Bepaal de amplitude $I_0$, uitgedrukt in $V_0$, $\omega$ en $L$, en typ die in het eerste vak; kies de fase in het tweede vak. Ga daarna op papier na welke waarden van $R$ en $C$ van de algemene uitkomst de jouwe maken, en bepaal het gemiddelde vermogen dat de spoel opneemt.
+
+<Hint>
+
+Integreer $dI/dt = (V_0/L)\sin\omega t$. De integraal van $\sin\omega t$ is $-\cos\omega t/\omega$.
+
+</Hint>
+
+<Hint>
+
+Om $\varphi$ af te lezen, schrijf je $-\cos\omega t$ als een sinus met een verschoven argument, met behulp van $\sin(\omega t - \varphi) = \sin\omega t\cos\varphi - \sin\varphi\cos\omega t$.
+
+</Hint>
+
+<Answer id="p1-b1" label="$I_{L0} =$" expr="V0/(omega*L)"
+  vars={{ V0: [1, 10], omega: [2, 10], L: [1, 5] }}
+  names={{ V0: "V_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "V0*omega*L", hint: "Integreren van sin ωt deelt door ω. Een spoel laat bij hoge frequentie minder stroom door, niet meer." },
+    { expr: "V0/L", hint: "De integraal van sin ωt is −cos(ωt)/ω: de factor 1/ω ontbreekt." }
+  ]} />
+
+<Answer id="p1-b2" label="De fase van de stroom door de spoel is:"
+  choices={[
+    "φ = +π/2: de stroom loopt een kwart trillingstijd achter op de emk",
+    "φ = −π/2: de stroom loopt een kwart trillingstijd voor op de emk",
+    "φ = 0: de stroom en de emk stijgen en dalen gelijk op",
+    "φ = π: de stroom is altijd tegengesteld aan de emk"
+  ]}
+  answer={0} />
+
+<Solution>
+
+**Het idee.** De emk legt de helling (slope) van de stroom vast, niet de stroom zelf, dus de stroom is de integraal van een sinus: een cosinus, een kwart trillingstijd verschoven.
+
+<Step title="Integreren">
+
+$dI/dt = (V_0/L)\sin\omega t$ geeft $I(t) = -(V_0/\omega L)\cos\omega t$. Met $\varphi = \pi/2$ geeft de identiteit $\sin(\omega t - \pi/2) = -\cos\omega t$, dus
+
+<Formula label="Stroom door de spoel" tex="I_L(t) = \frac{V_0}{\omega L}\,\sin\!\left(\omega t - \frac{\pi}{2}\right), \qquad I_{L0} = \frac{V_0}{\omega L}, \qquad \varphi = +\frac{\pi}{2}" cite="mit" at="Question 4, p. 3 (our own solution)" />
+
+Een positieve $\varphi$ betekent achterlopen: de stroom bereikt zijn piek een kwart trillingstijd na de emk. De reactantie van de spoel is $X_L = \omega L$.
+
+</Step>
+
+<Step title="Welke $R$ en $C$ (vraag 5 van MIT)">
+
+Vul $R = 0$ en $C \to \infty$ in vergelijking (8.1) in: $I_0 = V_0/\sqrt{(\omega L)^2} = V_0/(\omega L)$, en $\tan\varphi = \omega L/0$ is oneindig, dus $\varphi = \pi/2$. Beide kloppen.
+
+</Step>
+
+<Step title="Het vermogen (vraag 6 van MIT)">
+
+$I(t)V(t) = -(V_0^2/\omega L)\sin\omega t\cos\omega t$, en het gemiddelde daarvan is nul. De spoel neemt een kwart trillingstijd lang energie op van de generator terwijl haar stroom groeit, en geeft die in het volgende kwart van de trillingstijd helemaal terug. Dit is vergelijking (8.2) met $\cos(\pi/2) = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={8}>
+
+**Alleen een condensator.** Nu luidt de lusregel $Q/C - V(t) = 0$. Differentieer deze vergelijking naar de tijd om de stroom te vinden. Bepaal de amplitude van de stroom $I_0$, uitgedrukt in $V_0$, $\omega$ en $C$, en typ die in het eerste vak. Kies in het tweede vak wanneer de stroom naar de condensator het grootst is. Kies in het derde vak welk van de drie elementen van deze opgave gemiddeld energie opneemt van de generator.
+
+<Hint>
+
+De stroom is $I = dQ/dt$, en $Q = CV(t)$. Deze keer valt er niets te integreren. Vergelijk $\cos\omega t$ met $\sin(\omega t - \varphi)$ voor een geschikte $\varphi$.
+
+</Hint>
+
+<Answer id="p1-c1" label="$I_{C0} =$" expr="omega*C*V0"
+  vars={{ V0: [1, 10], omega: [2, 10], C: [0.6, 2] }}
+  names={{ V0: "V_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "V0/(omega*C)", hint: "Differentiëren van sin ωt vermenigvuldigt met ω. Een condensator laat bij hoge frequentie meer stroom door, niet minder." },
+    { expr: "C*V0", hint: "Dat is de grootste lading op de condensator. De stroom is de veranderingssnelheid van die lading, en die brengt een factor ω mee." }
+  ]} />
+
+<Answer id="p1-c2" label="De stroom is het grootst:"
+  choices={[
+    "als de emk het grootst is, zoals bij een weerstand",
+    "als de emk nul is en stijgt, een kwart trillingstijd vóór de piek van de emk",
+    "als de emk nul is en daalt, een kwart trillingstijd na de piek van de emk",
+    "als de emk het meest negatief is"
+  ]}
+  answer={1} />
+
+<Answer id="p1-c3" label="Gemiddeld wordt energie opgenomen door:"
+  choices={[
+    "alle drie de elementen, elk met zijn eigen vermogen",
+    "de weerstand en de spoel, maar niet de condensator",
+    "de spoel en de condensator, maar niet de weerstand",
+    "alleen de weerstand, niet de spoel of de condensator"
+  ]}
+  answer={3} />
+
+<Solution>
+
+**Het idee.** De lading volgt de emk, $Q = CV$; de stroom is de veranderingssnelheid van de lading, dus hij volgt de helling van de emk.
+
+<Step title="De stroom">
+
+$I(t) = \omega CV_0\cos\omega t$. Met $\varphi = -\pi/2$ geeft de identiteit $\sin(\omega t + \pi/2) = \cos\omega t$, dus
+
+<Formula label="Stroom door de condensator" tex="I_C(t) = \omega CV_0\,\sin\!\left(\omega t + \frac{\pi}{2}\right), \qquad I_{C0} = \omega CV_0 = \frac{V_0}{1/(\omega C)}, \qquad \varphi = -\frac{\pi}{2}" cite="mit" at="Question 7, p. 4 (our own solution)" />
+
+De reactantie van de condensator is $X_C = 1/(\omega C)$. In vergelijking (8.1) geven $R = 0$ en $L = 0$ dezelfde amplitude, en $\tan\varphi = -\infty$, dus $\varphi = -\pi/2$.
+
+</Step>
+
+<Step title="Wanneer de stroom zijn piek bereikt">
+
+$\cos\omega t$ is het grootst bij $\omega t = 0$, waar $\sin\omega t$ nul is en stijgt. De condensator laadt het snelst op als de emk het snelst verandert. De stroom loopt voor: hij bereikt zijn piek een kwart trillingstijd eerder dan de emk.
+
+</Step>
+
+<Step title="Het vermogen (vraag 8 van MIT)">
+
+$I(t)V(t) = \omega CV_0^2\sin\omega t\cos\omega t$ is gemiddeld nul: net als de spoel slaat de condensator een kwart trillingstijd lang energie op en geeft die in het volgende kwart van de trillingstijd terug. Van de drie elementen neemt alleen de weerstand gemiddeld energie op, $V_0^2/(2R)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Twee zwarte dozen" points={25} mit="Sample Problems 1 and 2">
+
+In elke kring zijn een generator met de emk $V(t) = V_0\sin\omega t$, een weerstand $R$ en een gesloten "zwarte doos" (black box) tot één lus verbonden. We kunnen niet in de doos kijken, maar we kunnen de stroom meten. (MIT schrijft de emk met de Griekse letter epsilon in plaats van V.)
+
+<Part label="a" points={5}>
+
+**Eerste doos.** Ze bevat óf een spoel óf een condensator, niet allebei. De amplitude van de emk is $V_0 = 100$ V en $\omega = 10$ rad/s, en de gemeten stroom is $I(t) = (10\ \text{A})\sin(\omega t - \pi/4)$. (De sessie geeft de amplitude in "volts per metre", een vergissing: een emk meet je in volt.) Loopt de stroom voor of achter op de emk, en wat zit er in de doos? Maak je keuze in het vak.
+
+<Answer id="p2-a" label="De stroom, en de doos:"
+  choices={[
+    "loopt voor op de emk, dus de doos bevat een condensator",
+    "loopt achter op de emk, dus de doos bevat een condensator",
+    "loopt voor op de emk, dus de doos bevat een spoel",
+    "loopt achter op de emk, dus de doos bevat een spoel"
+  ]}
+  answer={3} />
+
+<Solution>
+
+**Het idee.** Vergelijk de gemeten stroom met $I_0\sin(\omega t - \varphi)$: het teken van $\varphi$ vertelt welke reactantie wint.
+
+<Step title="Lees de fase af">
+
+Hier is $\varphi = +\pi/4$, positief, dus de stroom bereikt elke piek een achtste trillingstijd na de emk: hij loopt achter.
+
+</Step>
+
+<Step title="Welk element">
+
+Volgens vergelijking (8.1) is $\tan\varphi = (\omega L - 1/\omega C)/R$. Met alleen een condensator ($L = 0$) is dit negatief: de stroom loopt voor. Voor achterlopen moet $\omega L$ winnen, dus de doos bevat een spoel.
+
+</Step>
+
+<Step title="Controle">
+
+Met alleen een spoel is $\tan\varphi = \omega L/R$ bij elke frequentie positief, dus loopt de stroom altijd achter; een condensator had $-\pi/4$ gegeven in plaats van $+\pi/4$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Bepaal de weerstand $R$, in ohm (eerste vak), en de zelfinductie of de capaciteit in de doos, in henry of farad (tweede vak).
+
+<Hint>
+
+De verhouding van de amplitudes geeft de grootte van de impedantie (impedance), $\sqrt{R^2 + X^2}$. De fase geeft de verhouding $X/R$.
+
+</Hint>
+
+<Hint>
+
+$\tan(\pi/4) = 1$, dus de reactantie is gelijk aan de weerstand.
+
+</Hint>
+
+<Answer id="p2-b1" label="$R =$" value="7.07" unit="Ω" tolerance="1%" calc="p2-R" />
+
+<Answer id="p2-b2" label="Het element in de doos:" value="0.707" unit="H of F" tolerance="1%" calc="p2-L" />
+
+<Solution>
+
+**Het idee.** Twee metingen, de amplitude en de fase, bepalen de twee onbekenden $R$ en $\omega L$.
+
+<Step title="Impedantie en fase">
+
+$\sqrt{R^2 + (\omega L)^2} = V_0/I_0 = 100/10 = 10$ Ω, en $\tan\varphi = \omega L/R = 1$, dus $\omega L = R$ en $R\sqrt 2 = 10$ Ω:
+
+<Formula label="De eerste zwarte doos" tex="R = \frac{10\ \Omega}{\sqrt 2} = 5\sqrt 2\ \Omega = 7.07\ \Omega, \qquad L = \frac{R}{\omega} = \frac{7.07\ \Omega}{10\ \text{rad/s}} = 0.707\ \text{H}" cite="mit" at="Questions 11 and 12, p. 5 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Eén ohm per radiaal per seconde is één henry: $\Omega\,\text{s} = (\text{V/A})\,\text{s} = \text{H}$. Terug in vergelijking (8.1): $I_0 = 100/\sqrt{50 + 50} = 10$ A en $\tan\varphi = 7.07/7.07 = 1$, zoals gemeten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+**Tweede doos.** Ze kan een spoel bevatten, een condensator, of allebei in serie. Nu is $R = 1$ Ω en $V_0 = 1$ V. Bij $\omega = 1$ rad/s is de stroom precies in fase (in phase) met de emk; bij $\omega = 2$ rad/s loopt hij precies $\pi/4$ achter op de emk. Wat zit er in de doos? Maak je keuze in het vak.
+
+<Answer id="p2-c" label="De tweede doos bevat:"
+  choices={[
+    "alleen een spoel, omdat de stroom bij 2 rad/s achterloopt",
+    "alleen een condensator, omdat bij 1 rad/s niets achterloopt",
+    "een spoel en een condensator, in serie",
+    "helemaal niets: een gewone draad"
+  ]}
+  answer={2} />
+
+<Solution>
+
+**Het idee.** "In fase" betekent $\tan\varphi = 0$, dus $\omega L = 1/(\omega C)$ bij die frequentie.
+
+<Step title="De twee metingen">
+
+Met alleen een spoel zou de stroom bij elke frequentie achterlopen, en met alleen een condensator zou hij bij elke frequentie voorlopen. Een gewone draad zou de stroom ook bij 2 rad/s in fase houden. In fase bij de ene frequentie en achterlopend bij een andere: daarvoor zijn beide reactanties nodig. Bij $\omega = 1$ rad/s heffen ze elkaar op (resonantie), en bij de hogere frequentie wint die van de spoel.
+
+</Step>
+
+<Step title="Controle">
+
+Met beide elementen loopt de stroom voor onder de resonantiefrequentie, is hij bij de resonantiefrequentie in fase en loopt hij erboven achter, en dat past bij beide metingen; geen enkel element alleen past bij allebei.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={6}>
+
+Bepaal de zelfinductie of de capaciteit in de doos, of allebei, al naargelang wat erin zit. Typ de zelfinductie in henry in het eerste vak, en $1/C$ in 1/F in het tweede vak; typ 0 in een vak waarvan het element ontbreekt. Eenvoudige breuken zijn genoeg; je hebt geen rekenmachine nodig.
+
+<Hint>
+
+De voorwaarde bij 1 rad/s geeft één vergelijking voor $L$ en $C$; het achterlopen van $\pi/4$ bij 2 rad/s geeft daar $\omega L - 1/(\omega C) = R$, een tweede.
+
+</Hint>
+
+<Answer id="p2-d1" label="$L =$" value="0.6667" unit="H" tolerance="1%" calc="p2-L2" />
+
+<Answer id="p2-d2" label="$1/C =$" value="0.6667" unit="1/F" tolerance="1%" calc="p2-C2" />
+
+<Solution>
+
+**Het idee.** Twee fasemetingen geven twee vergelijkingen voor de twee onbekenden.
+
+<Step title="Resonantie bij 1 rad/s">
+
+$\tan\varphi = 0$ bij $\omega = 1$ rad/s: $1 \cdot L = 1/(1 \cdot C)$, dus $LC = 1\ \text{s}^2$.
+
+</Step>
+
+<Step title="Het achterlopen bij 2 rad/s">
+
+$\tan(\pi/4) = 1$, dus $2L - 1/(2C) = R = 1$ Ω. Met $1/C = L$ (in deze eenheden) is dit $2L - L/2 = 1$:
+
+<Formula label="De tweede zwarte doos" tex="\frac32\,L = 1\ \Omega\,\text{s}, \qquad L = \frac23\ \text{H}, \qquad \frac1C = L \cdot (1\ \text{rad/s})^2 = \frac23\ \text{F}^{-1}" cite="mit" at="Question 14, p. 6 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Bij 2 rad/s: $\omega L = 4/3$ Ω en $1/(\omega C) = 1/3$ Ω, een verschil van 1 Ω $= R$, dus $\tan\varphi = 1$. Bij 1 rad/s zijn beide reactanties $2/3$ Ω. In beide vakken staat een getal dat niet 0 is, dus de doos bevat beide elementen, zoals onderdeel (c) vond. De capaciteit is $C = 1.5$ F, een enorme condensator; de getallen zijn zo gekozen dat het rekenwerk eenvoudig blijft.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={3}>
+
+Bepaal het tijdgemiddelde vermogen dat de generator bij $\omega = 1$ rad/s levert, in watt, en typ het in het vak.
+
+<Answer id="p2-e" label="$\langle P\rangle =$" value="0.5" unit="W" tolerance="1%" calc="p2-P" />
+
+<Solution>
+
+**Het idee.** Bij resonantie gedraagt de doos zich als een draad: de impedantie is $R$ en $\cos\varphi = 1$.
+
+<Step title="Het vermogen">
+
+$I_0 = V_0/R = 1$ A, dus volgens vergelijking (8.2) is $\langle P\rangle = \frac12 I_0V_0\cos 0 = \frac12 (1\ \text{A})(1\ \text{V}) = 0.5$ W, allemaal warmte in de weerstand.
+
+</Step>
+
+<Step title="Controle">
+
+Dit is $\frac12 I_0^2R$, alleen de warmteontwikkeling in de weerstand: een spoel en een condensator nemen gemiddeld geen energie op, zoals in Opgave 1.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="De schakelaar van een LR-kring openen" points={20}>
+
+(Collegeaantekeningen, hoofdstuk 11, aanvullende opgave 11.13.4, pagina 48.) Een batterij met emk $\varepsilon$, een weerstand $R_1$ en een spoel $L$ zijn tot één lus verbonden, samen met een tweede weerstand $R_2$, die veel groter is dan $R_1$ ($R_2 \gg R_1$). Een schakelaar (switch) S is over $R_2$ aangesloten, parallel ermee. Zolang S gesloten is, voert hij de hele stroom om $R_2$ heen; als hij geopend wordt, moet de stroom door $R_2$. (De aantekeningen geven de emk een index nul.) De schakelaar is al lange tijd gesloten als hij bij $t = 0$ geopend wordt.
+
+<Part label="a" points={3}>
+
+Bepaal de stationaire stroom $I_0$ die vóór $t = 0$ loopt, uitgedrukt in $\varepsilon$, $R_1$ en $R_2$, en typ hem in het vak.
+
+<Answer id="p3-a" label="$I_0 =$" expr="eps/R1"
+  vars={{ eps: [1, 12], R1: [1, 2], R2: [50, 200] }}
+  names={{ eps: "\\varepsilon", R1: "R_1", R2: "R_2" }}
+  mistakes={[
+    { expr: "eps/(R1 + R2)", hint: "Zolang de schakelaar gesloten is, neemt de stroom de weg door de schakelaar, die geen weerstand heeft; door R2 loopt geen stroom." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een stationaire stroom verandert niet, dus $L\,dI/dt = 0$: na lange tijd is de spoel een gewone draad.
+
+<Step title="De stationaire stroom">
+
+De gesloten schakelaar sluit $R_2$ kort (shorts out), dus de enige weerstand in de lus is $R_1$: $I_0 = \varepsilon/R_1$.
+
+</Step>
+
+<Step title="Controle">
+
+Volt gedeeld door ohm is ampère, en de uitkomst bevat $R_2$ niet, waar geen stroom door loopt zolang de schakelaar gesloten is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Schrijf de lusvergelijking op voor $t \ge 0$. Laat daarna de emk van de batterij weg (onderdeel (c) vraagt of dat terecht is) en los de vergelijking op naar $I(t)$. Typ die in het vak, uitgedrukt in $I_0$, $R_1$, $R_2$, $L$ en $t$.
+
+<Hint>
+
+Nu voeren beide weerstanden de stroom. De lusregel is $\varepsilon - I(R_1 + R_2) - L\,dI/dt = 0$; laat $\varepsilon$ weg.
+
+</Hint>
+
+<Hint>
+
+De stroom door een spoel kan niet verspringen, dus hij begint bij $I_0$. Scheid de variabelen (separate the variables), $dI/I = \dots\,dt$, en integreer van 0 tot $t$.
+
+</Hint>
+
+<Answer id="p3-b" label="$I(t) =$" expr="I0*exp(-(R1 + R2)*t/L)"
+  vars={{ I0: [1, 3], R1: [1, 2], R2: [50, 200], L: [1, 3], t: [0.005, 0.03] }}
+  names={{ I0: "I_0", R1: "R_1", R2: "R_2" }}
+  mistakes={[
+    { expr: "I0*exp(-R1*t/L)", hint: "Met de schakelaar open loopt de stroom ook door R2. De tijdconstante is L gedeeld door de hele weerstand van de lus." },
+    { expr: "I0*exp(-L*t/(R1 + R2))", hint: "Controleer de eenheden: L/R is een tijd, dus de exponent moet t gedeeld door L/R zijn, dat wil zeggen Rt/L." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Zonder de batterij is de lus een spoel die zich via weerstanden ontlaadt: de stroom neemt exponentieel af, vanaf de waarde die hij had.
+
+<Step title="De vergelijking">
+
+Met $\varepsilon$ weggelaten is $L\,dI/dt = -(R_1 + R_2)I$, dus $dI/I = -(R_1 + R_2)\,dt/L$. Integreren vanaf $I_0$ bij $t = 0$:
+
+<Formula label="Stroom nadat de schakelaar opengaat" tex="\ln\frac{I(t)}{I_0} = -\frac{(R_1 + R_2)\,t}{L}, \qquad I(t) = I_0\,e^{-(R_1 + R_2)t/L}" cite="reading1" at="Section 11.13.4(b), p. 48 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Bij $t = 0$ geeft dit $I_0$, zoals het moet, en de tijdconstante $L/(R_1 + R_2)$ is veel korter dan $L/R_1$: de grote weerstand maakt snel een eind aan de stroom.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={7}>
+
+Bepaal uit je uitkomst van onderdeel (b) de totale emk rond de lus, $-L\,dI/dt$, vlak nadat de schakelaar geopend is, uitgedrukt in $\varepsilon$, $R_1$ en $R_2$, en typ die in het eerste vak. Was het terecht om de emk van de batterij weg te laten? Maak je keuze in het tweede vak.
+
+<Hint>
+
+Differentieer $I(t)$ en vul $t = 0$ in. Vervang daarna $I_0$ door zijn waarde uit onderdeel (a).
+
+</Hint>
+
+<Answer id="p3-c1" label="$-L\,dI/dt$ bij $t = 0^+$:" expr="eps*(R1 + R2)/R1"
+  vars={{ eps: [1, 12], R1: [1, 2], R2: [50, 200] }}
+  names={{ eps: "\\varepsilon", R1: "R_1", R2: "R_2" }}
+  mistakes={[
+    { expr: "eps*R1/(R1 + R2)", hint: "De verhouding staat op zijn kop. Een snelle afname betekent een grote veranderingssnelheid: de emk groeit met R2." },
+    { expr: "eps", hint: "Dat is alleen de batterij. De emk van de spoel, −L dI/dt, wordt bepaald door hoe snel de stroom daalt, en dat is veel sneller dan toen de batterij hem aandreef." },
+    { expr: "eps*R2/R1", hint: "Dat is de exacte waarde als je de batterij meeneemt. Dit onderdeel vraagt de waarde uit jouw onderdeel (b), waarin ε is weggelaten." }
+  ]} />
+
+<Answer id="p3-c2" label="De batterij weglaten was:"
+  choices={[
+    "terecht: de totale emk is vele malen ε als R₂ ≫ R₁",
+    "niet terecht: de emk van de batterij is even groot als de totale emk",
+    "terecht: een batterij geeft geen emk zolang de stroom verandert",
+    "niet terecht: de emk van de batterij groeit als de schakelaar opengaat"
+  ]}
+  answer={0} />
+
+<Solution>
+
+**Het idee.** De emk van de spoel houdt de stroom door de grote nieuwe weerstand op gang, dus die emk moet groot zijn.
+
+<Step title="De emk aan het begin">
+
+$dI/dt = -(R_1 + R_2)I_0/L$ bij $t = 0$, dus
+
+<Formula label="Totale emk vlak na het openen" tex="\left(-L\,\frac{dI}{dt}\right)_{t = 0^+} = (R_1 + R_2)\,I_0 = \varepsilon\,\frac{R_1 + R_2}{R_1}" cite="reading1" at="Section 11.13.4(c), p. 48 (our own solution)" />
+
+</Step>
+
+<Step title="Was de benadering terecht?">
+
+Met $R_2 \gg R_1$ is dit ongeveer $(R_2/R_1)\,\varepsilon$, vele malen $\varepsilon$, dus de batterij voegt maar een kleine fractie $R_1/(R_1 + R_2)$ aan het totaal toe. Met de batterij erbij is de exacte oplossing $I(t) = \varepsilon/(R_1 + R_2) + \left[I_0 - \varepsilon/(R_1 + R_2)\right]e^{-(R_1 + R_2)t/L}$; die begint bij $I_0$ en komt tot rust bij de kleine stroom $\varepsilon/(R_1 + R_2)$ in plaats van bij nul, en haar $-L\,dI/dt$ bij $t = 0^+$ is $\varepsilon R_2/R_1$, maar $\varepsilon$ kleiner dan onze waarde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Hoe groot is de spanningsval over $R_2$ vlak nadat de schakelaar geopend is? Typ die in het eerste vak, uitgedrukt in $\varepsilon$, $R_1$ en $R_2$. Neem daarna $R_2 = 100\,R_1$, en typ die spanningsval gedeeld door $\varepsilon$ in het tweede vak.
+
+<Answer id="p3-d1" label="Spanningsval over $R_2$:" expr="eps*R2/R1"
+  vars={{ eps: [1, 12], R1: [1, 2], R2: [50, 200] }}
+  names={{ eps: "\\varepsilon", R1: "R_1", R2: "R_2" }}
+  mistakes={[
+    { expr: "eps*R2/(R1 + R2)", hint: "Zo verdeel je de emk van de batterij over de weerstanden, zoals bij een stationaire stroom. Vlak na het openen is de stroom door R2 nog de oude stroom I0." }
+  ]} />
+
+<Answer id="p3-d2" label="Spanningsval over $R_2$ gedeeld door $\varepsilon$:" value="100" tolerance="1%" calc="p3-ratio" />
+
+<Solution>
+
+**Het idee.** De spoel houdt de stroom een ogenblik op $I_0$, en die stroom moet nu helemaal door $R_2$.
+
+<Step title="De spanningsval">
+
+$|\Delta V_2| = I_0R_2 = \varepsilon R_2/R_1$. Met $R_2 = 100\,R_1$ is dit $100\,\varepsilon$: een batterij van 12 V geeft een puls van 1200 V over $R_2$.
+
+</Step>
+
+<Step title="Wat het betekent">
+
+Daarom kan het onderbreken van een kring met een grote spoel een vonk over de schakelaar geven, en zo maakt de bobine (ignition coil) van een auto een hoge spanning (high voltage) uit een accu van 12 V. De waarde hangt niet af van de benadering van onderdeel (b): ook in de exacte oplossing is de stroom vlak na het openen $I_0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Een spoel die een condensator oplaadt" points={20}>
+
+(Collegeaantekeningen, hoofdstuk 11, aanvullende opgave 11.13.7, pagina's 50 en 51, en in onderdeel (e) hoofdstuk 12, aanvullende opgave 12.11.6, pagina 38.) Een batterij met emk $\varepsilon$, een weerstand $R$ en een schakelaar $S_1$ staan in serie, en de twee uiteinden van deze keten zijn aangesloten op de uiteinden van een spoel $L$. Een condensator $C$ met een tweede schakelaar $S_2$ is ook over de spoel aangesloten, parallel ermee. In het begin zijn beide schakelaars open, loopt er geen stroom en is de condensator ongeladen. Bij $t = 0$ wordt schakelaar $S_1$ gesloten.
+
+<Part label="a" points={4}>
+
+Bepaal de stroom $I(t)$ door de spoel voor $t > 0$, uitgedrukt in $\varepsilon$, $R$, $L$ en $t$, en typ hem in het vak.
+
+<Answer id="p4-a" label="$I(t) =$" expr="eps/R*(1 - exp(-R*t/L))"
+  vars={{ eps: [1, 12], R: [6, 10], L: [1, 5], t: [0.1, 2] }}
+  names={{ eps: "\\varepsilon" }}
+  mistakes={[
+    { expr: "eps/R*(1 - exp(-t/(R*L)))", hint: "Controleer de eenheden: L/R is een tijd, RL niet. De exponent is −Rt/L." },
+    { expr: "eps/R*(1 - exp(-L*t/R))", hint: "Controleer de eenheden: de tijdconstante is L/R, dus de exponent is −t gedeeld door L/R." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Met $S_2$ open voert de tak van de condensator niets: dit is de gewone LR-kring van de les.
+
+<Step title="De stroom">
+
+De lusregel $\varepsilon - IR - L\,dI/dt = 0$ met $I(0) = 0$ geeft
+
+<Formula label="Stroom door de spoel" tex="I(t) = \frac{\varepsilon}{R}\left(1 - e^{-Rt/L}\right)" cite="reading1" at="Section 11.13.7(a), p. 50 (our own solution, as Eq. (11.4.7))" />
+
+</Step>
+
+<Step title="Controle">
+
+Bij $t = 0$ geeft dit $I = 0$, omdat de stroom door een spoel niet kan verspringen, en voor $t \gg L/R$ nadert hij $\varepsilon/R$, de stroom die de weerstand alleen toelaat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Wat wordt de stroom heel lange tijd nadat $S_1$ gesloten is ($t \gg L/R$)? Werk dit uit op papier. Bepaal daarna de energie die op dat moment in het magnetisch veld (magnetic field) van de spoel is opgeslagen, uitgedrukt in $\varepsilon$, $R$ en $L$, en typ die in het vak.
+
+<Answer id="p4-b" label="$U_B =$" expr="L*eps^2/(2*R^2)"
+  vars={{ eps: [1, 12], R: [6, 10], L: [1, 5] }}
+  names={{ eps: "\\varepsilon" }}
+  mistakes={[
+    { expr: "L*eps^2/R^2", hint: "De energie in een spoel is de helft van L I²." },
+    { expr: "eps^2/(2*R)", hint: "Controleer de eenheden: ε²/R is een vermogen, in watt, geen energie. De opgeslagen energie hangt af van L." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Na vele tijdconstanten is de exponentiële term uitgestorven en is de spoel een gewone draad.
+
+<Step title="Eindstroom en energie">
+
+$I \to \varepsilon/R$, en
+
+<Formula label="Energie in de spoel" tex="U_B = \frac12 L\left(\frac{\varepsilon}{R}\right)^2 = \frac{L\varepsilon^2}{2R^2}" cite="reading1" at="Section 11.13.7(c), p. 50 (our own solution, with Eq. (11.3.4))" />
+
+</Step>
+
+<Step title="Controle">
+
+De eenheden zijn die van een energie: $\text{H}\,\text{A}^2 = (\text{V}\,\text{s/A})\,\text{A}^2 = \text{V}\,\text{A}\,\text{s} = \text{J}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Heel lange tijd later wordt $S_1$ geopend, waardoor de batterij en de weerstand losgekoppeld worden, en op hetzelfde moment wordt $S_2$ gesloten. Nu vormen de spoel en de condensator een lus zonder weerstand. Bepaal de grootste lading die op de condensator verschijnt, uitgedrukt in $\varepsilon$, $R$, $L$ en $C$, en typ die in het vak.
+
+<Hint>
+
+Geen weerstand betekent geen verlies: de energie van onderdeel (b) is alles wat er is, en die gaat heen en weer tussen de spoel en de condensator.
+
+</Hint>
+
+<Answer id="p4-c" label="$Q_\text{max} =$" expr="eps*sqrt(L*C)/R"
+  vars={{ eps: [1, 12], R: [6, 10], L: [1, 5], C: [1.5, 5] }}
+  names={{ eps: "\\varepsilon" }}
+  mistakes={[
+    { expr: "C*eps", hint: "De batterij is niet meer met de condensator verbonden. Alle lading komt van de stroom die de spoel op gang houdt." },
+    { expr: "eps*sqrt(L/C)/R", hint: "Controleer de eenheden: √(L/C) is een weerstand, dus dit is geen lading. Stel de grootste energie van de condensator gelijk aan de energie van de spoel en los opnieuw op." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De lading is het grootst als de stroom gestopt is: dan zit alle energie in de condensator.
+
+<Step title="Behoud van energie">
+
+Op dat moment is $Q_\text{max}^2/2C = L\varepsilon^2/(2R^2)$, dus
+
+<Formula label="Grootste lading op de condensator" tex="Q_\text{max} = \frac{\varepsilon}{R}\,\sqrt{LC}" cite="reading1" at="Section 11.13.7(d), p. 50 (our own solution, with Eq. (11.5.12))" />
+
+</Step>
+
+<Step title="Controle">
+
+$\sqrt{LC}$ is een tijd, $1/\omega_0$, dus dit is een stroom maal een tijd, een lading. Anders bekeken: de lading is $Q(t) = (\varepsilon/R)\sin(\omega_0 t)/\omega_0$, en de grootste waarde daarvan is de beginstroom gedeeld door $\omega_0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Hoe lang nadat $S_2$ gesloten is, bereikt de condensator voor het eerst deze grootste lading? Typ de tijd in het vak, uitgedrukt in $L$ en $C$.
+
+<Answer id="p4-d" label="$t_\text{max} =$" expr="pi/2*sqrt(L*C)"
+  vars={{ L: [1, 5], C: [1.5, 5] }}
+  mistakes={[
+    { expr: "pi*sqrt(L*C)", hint: "In een halve trillingstijd gaat de lading van nul naar haar grootste waarde en terug naar nul. Ze bereikt haar eerste piek na een kwart trillingstijd." },
+    { expr: "2*pi*sqrt(L*C)", hint: "Dat is een volledige trillingstijd. De condensator is voor het eerst vol na een kwart daarvan." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De kring begint met de grootste stroom en geen lading, dus de lading varieert als een sinus en bereikt haar eerste piek na een kwart van de trillingstijd $T = 2\pi/\omega_0$.
+
+<Step title="Een kwart trillingstijd">
+
+<Formula label="Tijd tot de eerste grootste lading" tex="t_\text{max} = \frac{T}{4} = \frac{2\pi\sqrt{LC}}{4} = \frac{\pi}{2}\sqrt{LC}" cite="reading1" at="Section 11.13.7(e), p. 51 (our own solution, with Eq. (11.5.6))" />
+
+</Step>
+
+<Step title="Controle">
+
+$\sqrt{LC}$ is een tijd, zoals onderdeel (c) liet zien, en de uitkomst hangt niet af van de lading: zoals elke harmonische oscillator (harmonic oscillator) heeft de kring dezelfde tijd nodig om de condensator te vullen, wat de beginstroom ook is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={5}>
+
+(Collegeaantekeningen, hoofdstuk 12, aanvullende opgave 12.11.6, pagina 38.) Start een LC-kring andersom: bij $t = 0$ is de condensator volledig geladen, met de lading $Q_0$, en loopt er geen stroom. Noem $T$ de trillingstijd. Bepaal bij $t = T/6$ de lading op de condensator als fractie van haar grootste waarde (eerste vak) en de energie in de spoel als fractie van haar grootste waarde (tweede vak). Werk op papier dezelfde fracties uit voor de energie van de condensator en voor de stroom.
+
+<Hint>
+
+De lading is $Q_0\cos\omega_0 t$ en de stroom $\omega_0 Q_0\sin\omega_0 t$, op een teken na. Wat is $\omega_0 t$ bij $t = T/6$?
+
+</Hint>
+
+<Answer id="p4-e1" label="$Q/Q_0$ bij $T/6$:" value="0.5" tolerance="1%" calc="p4-Qratio" />
+
+<Answer id="p4-e2" label="$U_B/U_{B,\text{max}}$ bij $T/6$:" value="0.75" tolerance="1%" calc="p4-UBratio" />
+
+<Solution>
+
+**Het idee.** Een zesde trillingstijd is een zesde van een volle omwenteling van de fase: $\omega_0 t = 2\pi/6 = 60°$.
+
+<Step title="Lading en stroom">
+
+$Q/Q_0 = \cos 60° = 0.5$, en $|I|/I_\text{max} = \sin 60° = 0.866$.
+
+</Step>
+
+<Step title="Energieën">
+
+De energie van de condensator is evenredig met $Q^2$: $U_E/U_{E,\text{max}} = \cos^2 60° = 0.25$. Die van de spoel is evenredig met $I^2$: $U_B/U_{B,\text{max}} = \sin^2 60° = 0.75$. De twee fracties zijn samen 1, omdat beide grootste waarden gelijk zijn aan de totale energie $Q_0^2/2C$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Een FM-antenne afstemmen" points={15}>
+
+(Collegeaantekeningen, hoofdstuk 12, aanvullende opgave 12.11.9, pagina 39.) De kring van een FM-antenne is een weerstand $R = 100$ Ω, een spoel $L = 10^{-6}$ H en een condensator $C = 10^{-12}$ F in serie, van de antenne naar aarde (ground). Een passerende radiogolf (radio wave) induceert erin een emk die oscilleert met de amplitude $V_0 = 10^{-5}$ V.
+
+<Part label="a" points={3}>
+
+Bij welke hoekfrequentie $\omega_0$ van de binnenkomende golf is de stroom in de kring het grootst (dan is de kring "afgestemd", in tune)? Geef haar in rad/s.
+
+<Answer id="p5-a" label="$\omega_0 =$" value="1e9" unit="rad/s" tolerance="1%" calc="p5-omega0" />
+
+<Solution>
+
+**Het idee.** De amplitude van de stroom, $V_0/Z$, is het grootst waar de impedantie het kleinst is, bij $\omega L = 1/(\omega C)$.
+
+<Step title="De resonantiefrequentie">
+
+$\omega_0 = 1/\sqrt{LC} = 1/\sqrt{10^{-6} \times 10^{-12}}\ \text{s}^{-1} = 1/10^{-9}\ \text{s}^{-1} = 10^{9}$ rad/s, dat wil zeggen $f_0 = \omega_0/2\pi = 159$ MHz.
+
+</Step>
+
+<Step title="Controle">
+
+Bij deze frequentie is $\omega_0 L = 10^9 \times 10^{-6}$ Ω $= 1000$ Ω en $1/(\omega_0 C) = 1/(10^9 \times 10^{-12})$ Ω $= 1000$ Ω: de twee reactanties heffen elkaar op, zoals het moet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de kwaliteitsfactor $Q$ van de resonantie (een zuiver getal).
+
+<Answer id="p5-b" label="$Q =$" value="10" tolerance="1%" calc="p5-Q" />
+
+<Solution>
+
+**Het idee.** De kwaliteitsfactor vergelijkt de resonantiefrequentie met de breedte van de piek, $R/L$.
+
+<Step title="Het getal">
+
+$Q = \omega_0 L/R = (10^9)(10^{-6})/100 = 10$. De piek is een tiende van $\omega_0$ breed: $\Delta\omega = R/L = 10^8$ rad/s.
+
+</Step>
+
+<Step title="Controle">
+
+$\omega_0 L$ en $R$ hebben allebei de eenheid ohm, dus $Q$ is een zuiver getal, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Bepaal de amplitude van de stroom bij de afstemfrequentie, in ampère.
+
+<Answer id="p5-c" label="$I_0 =$" value="1e-7" unit="A" tolerance="1%" calc="p5-I0" />
+
+<Solution>
+
+**Het idee.** Bij resonantie heffen de reactanties elkaar op en begrenst alleen de weerstand de stroom.
+
+<Step title="De stroom">
+
+$Z = R$, dus $I_0 = V_0/R = 10^{-5}\ \text{V}/100\ \Omega = 10^{-7}$ A.
+
+</Step>
+
+<Step title="Controle">
+
+Volt gedeeld door ohm is ampère; bij elke andere frequentie heffen de reactanties elkaar niet meer op, is $Z$ groter dan $R$ en is de stroom kleiner.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Bepaal de amplitude van het potentiaalverschil (potential difference) over de condensator bij de afstemfrequentie, in volt.
+
+<Hint>
+
+De amplitude van de spanning over de condensator is de amplitude van de stroom maal zijn reactantie $1/(\omega C)$.
+
+</Hint>
+
+<Answer id="p5-d" label="$V_{C0} =$" value="1e-4" unit="V" tolerance="1%" calc="p5-VC0" />
+
+<Solution>
+
+**Het idee.** Bij resonantie heffen de spanningen over de spoel en over de condensator elkaar op, dus elk van beide kan veel groter zijn dan de emk die de kring aandrijft.
+
+<Step title="De spanning">
+
+$V_{C0} = I_0/(\omega_0 C) = 10^{-7}/(10^9 \times 10^{-12})\ \text{V} = 10^{-4}$ V.
+
+</Step>
+
+<Step title="Controle">
+
+Dit is tien keer de aandrijvende amplitude $10^{-5}$ V: bij resonantie is $V_{C0}/V_0 = 1/(\omega_0 CR) = \omega_0 L/R = Q$. De afgestemde kring versterkt het signaal met zijn kwaliteitsfactor; daarom kiest een scherpe resonantie één zender uit en maakt ze tegelijk zijn signaal groter.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

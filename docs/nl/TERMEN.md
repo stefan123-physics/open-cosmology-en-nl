@@ -2920,6 +2920,18 @@ Terms settled in the 2026-12-03 run (review files in `reviews-nl/8.02/` and `rev
 | semicircle / half disc / current element / length vector | de halve cirkel / de halve schijf / het stroomelement / de lengtevector | | 8-02-problem-set-6 |
 | Joule heating (a rate) | het vermogen dat door joule-opwarming in warmte wordt omgezet; de warmteontwikkeling | never "de ontwikkelde joulewarmte" for a rate | 8-02-problem-set-6 |
 | de stroom (pronoun) | hij/hem | | 8-02-problem-set-6 |
+| hollow cylindrical conductor / hollow centre / hole | de holle cilindrische geleider / het holle midden / het gat | | 8-02-problem-set-7 |
+| Amperian circle / net current / strip / copper bar | de Ampèrecirkel / de nettostroom / de strook / de koperen strip | | 8-02-problem-set-7 |
+| point dipole / aligned dipoles / non-uniform field / permanent magnet | de puntdipool / gelijkgerichte dipolen / het inhomogene veld / de permanente magneet | | 8-02-problem-set-7 |
+| revolutions per minute / sense of circulation | omwentelingen per minuut, het toerental / de omloopzin | | 8-02-problem-set-7 |
+| spatial rate of change | de afgeleide naar z (naar de plaats) | never "veranderingssnelheid" for a derivative in space | 8-02-problem-set-7 |
+| with its sign | met het juiste teken | | 8-02-problem-set-7 |
+| motional emf / sign convention / mains adapter / iron core | de emk door beweging / de tekenafspraak / de netadapter / de ijzerkern | | 8-02-problem-set-8 |
+| surface current / molar mass / Avogadro's number / ramp (of a graph) | de oppervlaktestroom / de molaire massa / het getal van Avogadro / een rechtlijnig stuk (ramp) | | 8-02-problem-set-8 |
+| (Mark yourself.) | (Kijk dit zelf na.) | | 8-02-problem-set-8 |
+| ignition coil / circuit element / black box (ze) / free oscillations | de bobine / het schakelelement / de zwarte doos / de vrije trillingen | | 8-02-problem-set-9 |
+| in tune / in-tune frequency / ground | afgestemd / de afstemfrequentie / naar aarde | | 8-02-problem-set-9 |
+| Answer `unit` words | translated (graden, windingen, H of F); unit symbols stay | display only | 8.02 problem sets |
 
 ## Account B additions
 
