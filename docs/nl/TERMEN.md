@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 6.2 and Problem Sets 1 to 3 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 8 and Problem Sets 1 to 3 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3649,5 +3649,13 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | identities with … (title); medley | formules met …; gemengde vragen over … | | 8-06-problem-set-3 |
 | screened; normalization constant | afgeschermd; de normeringsconstante | | 8-06-problem-set-3 |
 | of the same size (order) | van dezelfde grootte-orde | "even groot" only when equal | 8-06-problem-set-3 |
+| connection formula; turning point; Airy function / equation | de aansluitformule; het keerpunt; de Airyfunctie / de vergelijking van Airy | | airy-functions-connection-formulae |
+| basic WKB solution; semiclassical expansion | de basis-WKB-oplossing; de semiklassieke ontwikkeling | | wkb-approximation-connection-formula |
+| decaying / growing exponential | de afnemende / groeiende exponentiële functie | | airy-functions-connection-formulae |
+| quantization rule / condition; Bohr-Sommerfeld | de quantisatieregel / -voorwaarde; een quantisatievoorwaarde van Bohr en Sommerfeld | "qu" spelling | wkb-approximation-connection-formula |
+| stationary phase; contour integral; integral representation | de stationaire fase; de contourintegraal; de integraalvoorstelling | | airy-functions-connection-formulae |
+| Stokes phenomenon; boundary term; arrow rule; transmitted wave | het Stokesverschijnsel; de randterm; de pijlregel (arrow rule); de doorgelaten golf | | airy-functions-connection-formulae |
+| leading behaviour; tiny | het gedrag in leidende orde; heel klein | never "hoogste orde" | airy-functions-connection-formulae |
+| decay rate (vacuum); true / false vacuum; meets a barrier | de vervalsnelheid; het ware / valse vacuüm; stuit op een barrière | never "treft" | airy-functions-connection-formulae |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
