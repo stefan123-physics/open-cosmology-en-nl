@@ -4329,3 +4329,19 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | critical opalescence | de kritische opalescentie |
 | grand potential Ω | de grootkanonieke potentiaal (hij); "thermodynamic potential" stays "de thermodynamische potentiaal" |
 | "goes as" / scales as | "is evenredig met"; never "gaat als" |
+
+## Additions (Account A, 2026-12-04, 8.08 Problem Set 5)
+
+| English | Dutch |
+|---|---|
+| biased random walk; bias; unbiased walk | de toevalsbeweging met een voorkeursrichting; de voorkeur; de toevalsbeweging zonder voorkeur |
+| random numbers | de toevalsgetallen |
+| intrinsic density | de intrinsieke dichtheid |
+| carriers | de ladingsdragers |
+| doped / undoped semiconductor; dopants | de gedoteerde / ongedoteerde halfgeleider; de doteringsatomen |
+| equilibrium condition | de evenwichtsvoorwaarde |
+| restoring force | de terugdrijvende kracht |
+| pendulum clock | het slingeruurwerk |
+| step length; final position | de staplengte; de eindpositie |
+| dimensionless number | een zuiver getal |
+| cost (of a quadratic energy) | no noun "de kost": rephrase with the verb "kost" |
