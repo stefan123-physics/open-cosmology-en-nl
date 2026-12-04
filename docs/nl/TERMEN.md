@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 3 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 3 and Problem Set 1 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3615,5 +3615,10 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | perturbation parameter; gap (between levels) | de storingsparameter; de energiekloof (gap) | | degeneracy-lifted-first-second-order |
 | survive first order; the basis that diagonalizes δH | in eerste orde blijven bestaan; de basis waarin δH diagonaal is | never "de eerste orde overleven" / "de basis die δH diagonaliseert" | degeneracy-lifted-first-second-order |
 | words inside \text{} of a Formula | translated (STIJL §3) | the one allowed change inside tex | degeneracy-lifted-first-second-order |
+| polarizability; rotation term; hindered rotor | de polariseerbaarheid; de rotatieterm; de gehinderde rotator | | 8-06-problem-set-1 |
+| sum rule; level crossing; tunnelling rate | de somregel; de niveaukruising; de tunnelkans per tijdseenheid | | 8-06-problem-set-1 |
+| mean square radius; muonic hydrogen; CODATA adjustment | de gemiddelde kwadratische straal; muonisch waterstof (het); de CODATA-vereffening | | 8-06-problem-set-1 |
+| position space; rotation operator / rotations | de plaatsruimte; de rotatieoperator / rotaties | never "draaiingsoperator / draaiingen" | 8-06-problem-set-1 |
+| any two such states | elk paar van zulke toestanden | | 8-06-problem-set-1 |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
