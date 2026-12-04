@@ -3782,6 +3782,22 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | space diagonal; edge of a cube | de lichaamsdiagonaal; de ribbe | | 8-07-problem-set-3 |
 | decays at the rate k per cm | neemt exponentieel af met de constante k per cm | never "tempo" or "snelheid" | separation-of-variables-cartesian |
 
+## Additions (Account A, 2026-12-04, 8.07 Lecture Notes 6 and 7)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| traceless symmetric tensor; coefficient tensor | de spoorloze symmetrische tensor; de coëfficiëntentensor | | separation-of-variables-spherical |
+| angular part; radial part; angular Laplacian | het hoekdeel; het radiale deel; de hoeklaplaciaan | | separation-of-variables-spherical |
+| Laplacian in spherical coordinates | de laplaciaan in bolcoördinaten | not "bolvorm van de laplaciaan" | separation-of-variables-spherical |
+| three ordinary (differential) equations | drie gewone differentiaalvergelijkingen | "gewone vergelijkingen" reads as plain equations | separation-of-variables-spherical |
+| degree ℓ; Legendre series | de graad ℓ; de Legendrereeks | | separation-of-variables-spherical |
+| angular power spectrum | het hoekvermogensspectrum | | separation-of-variables-spherical |
+| boundary value problem | het randwaardeprobleem | | spherical-shell-circular-hole |
+| cap; cone; half-angle | de (bol)kap; de kegel; de halve tophoek | | spherical-shell-circular-hole |
+| constants of proportionality; convention | de evenredigheidsconstanten; de afspraak | | spherical-shell-circular-hole |
+| latitude; equatorial plane; lopsided | de breedtegraad; het equatorvlak; scheef verdeeld | | separation-of-variables-spherical |
+| a step in θ | de stapfunctie van θ | | spherical-shell-circular-hole |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 13 and Problem Sets 1 to 6 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
