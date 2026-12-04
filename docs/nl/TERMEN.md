@@ -4185,7 +4185,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, Ferreras)
 
-Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 3.5, 4.2, 4.6, 6.2, 6.4, 6.6, 7.2, 7.4, 8.3 and Practice Sets 1 to 4. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
+Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections with pages and Practice Sets 1 to 5 (Ferreras complete). Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4250,3 +4250,5 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | coincidence problem; equation-of-state parameter; stiff matter; quintessence field; energy budget; vacuum fluctuations | het toevalsprobleem; de parameter van de toestandsvergelijking; stijve materie; het kwintessensveld; de energiebalans; de vacuümfluctuaties | | quintessence-and-the-dark-sector |
 | slow-roll conditions (label) | "Voorwaarden voor slow roll" (decision 21; never "langzaam rollen" in a label; "langzaam rollend veld" in prose is fine) | review finding | quintessence-and-the-dark-sector |
 | deflection integral; Einstein metric; angular distance; tensor–vector–scalar version; field gradient; ΛCDM as the standard model | de afbuigingsintegraal; de Einsteinmetriek; de hoekafstand; de tensor-vector-scalarversie; de veldgradiënt; "het gangbare ΛCDM-model" (never "standaardmodel ΛCDM", which clashes with the particle Standaardmodel) | | mond-tests, quintessence-and-the-dark-sector |
+| freeze-out temperature; equilibrium density; fractional mass excess; transition regime; acceleration fraction; limiting deflection | de uitvriestemperatuur; de evenwichtsdichtheid; het relatieve massaoverschot (never "massa-exces", the nuclear term); het overgangsgebied; de versnellingsfractie; de grensafbuiging | | ferreras-problem-set-5 |
+| annihilation rate; stiffest fluid; w-fluid; dilution; fluid equation; Big Rip; Simpson's rule | de annihilatiesnelheid; de stijfste vloeistof; de w-vloeistof; de verdunning (verdunnen); de vloeistofvergelijking; Big Rip (in English, like Big Crunch); de regel van Simpson | | ferreras-problem-set-5 |

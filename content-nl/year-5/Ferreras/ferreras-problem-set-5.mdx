@@ -1,0 +1,1049 @@
+---
+translatedFrom: "d9543d18e54a"
+status: reviewed
+title: "Opgavenset 5: deeltjes van donkere materie, MOND en een w-vloeistof"
+summary: "Acht opgaven over deeltjes, gewijzigde zwaartekracht (modified gravity) en donkere energie (dark energy): de leeftijd van het heelal bij 1 MeV, het uitvriezen (freeze-out) van een WIMP, de lokale dichtheid van donkere materie (dark matter) uit bolsymmetrische ineenstorting (spherical collapse) en hoe vaak de deeltjes annihileren, de terugslag van een kern (nuclear recoil) bij directe detectie (direct detection), de interpolatiefunctie (interpolating function) van MOND en haar inverse, NGC 2403 in MOND, de afbuiging van licht (light bending) in MOND, en de verdunning (dilution) van een vloeistof met toestandsvergelijking (equation of state) $w$."
+---
+
+Deze set oefent de hoofdstukken 6, 7 en 8 van Ignacio Ferreras, *Fundamentals of Dark Matter* (UCL Press, 2025, met de licentie CC BY-NC 4.0): de lessen [Waaruit zou donkere materie kunnen bestaan?](/courses/fundamentals-of-dark-matter/dark-matter-particles), [WIMP's en axionen](/courses/fundamentals-of-dark-matter/wimps-and-axions), [Donkere materie detecteren](/courses/fundamentals-of-dark-matter/detecting-dark-matter), [MOND](/courses/fundamentals-of-dark-matter/mond), [MOND toetsen](/courses/fundamentals-of-dark-matter/mond-tests) en [Kwintessens en de donkere sector](/courses/fundamentals-of-dark-matter/quintessence-and-the-dark-sector), met [uitvriezen](/courses/8-902/dark-matter-freeze-out) en [bolsymmetrische ineenstorting](/courses/8-902/spherical-collapse) uit 8.902. De set gebruikt alle acht genummerde opgaven van deze hoofdstukken, 6.1 tot en met 6.4, 7.1 tot en met 7.3 en 8.1, in de volgorde van het boek. De opgaven zijn in onze eigen woorden herschreven; het boek drukt geen uitwerkingen af, dus de hints, de uitwerkingen en de antwoordvakken zijn van ons. Waar het boek een getal of een conventie openlaat, kiezen we er een en zeggen we dat ("onze keuze", "onze lezing"); onderdelen die verder gaan dan het boek, zijn gemarkeerd met "(onze toevoeging)".
+
+Twee opgaven steunen op figuren uit het boek, die hier niet worden overgenomen. Opgave 7.2 gebruikt uitsluitend de twee snelheden die haar tekst noemt voor het sterrenstelsel NGC 2403. Opgave 7.3 wordt vergeleken met de afbuigingshoek (deflection angle) die het boek in woorden noemt. Opgave 7.2 gebruikt de methode van het uitgewerkte voorbeeld "Een sterrenstelsel gewogen met MOND" uit de les (daar met andere getallen), en daarom volgt er een onderdeel van onszelf op.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Opgaven 6.2 en 7.3 vragen ook een kleine numerieke berekening: een rekenmachine met een nulpuntzoeker (root finder), een spreadsheet of een paar regels Python volstaat. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat; typ decimale getallen, bijvoorbeeld `0,25` of `1,2e5`, in de eenheid die het vak noemt. Een formulevak accepteert een uitdrukking in de letters die het noemt, bijvoorbeeld `a*b/c` of `sqrt(a)/b^2`; typ `^` voor machten.
+
+Het boek geeft geen punten: de punten zijn van ons, 100 in totaal (12, 14, 16, 12, 12, 10, 14 en 10 voor de acht opgaven), en ook elke verdeling over de onderdelen is van ons. Onderdelen die je iets laten aantonen of bespreken, hebben geen vak: open de uitwerking en beoordeel jezelf. Als je vastzit, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+Constanten (onze keuze waar het boek ze openlaat): $G = 6.67430 \times 10^{-11}$ m³ kg⁻¹ s⁻², $k_B = 1.380649 \times 10^{-23}$ J/K en $\hbar = 6.582 \times 10^{-25}$ GeV s (CODATA 2018), de lichtsnelheid (speed of light) $c = 2.99792458 \times 10^8$ m/s, de zonsmassa (solar mass) $M_\odot = 1.98841 \times 10^{30}$ kg (uit de nominale waarde van $GM_\odot$ van de IAU uit 2015, resolutie B3, gedeeld door $G$), 1 kpc $= 3.0857 \times 10^{19}$ m, 1 GeV/c² $= 1.7827 \times 10^{-27}$ kg, de atomaire massa-eenheid (atomic mass unit) $0.93149$ GeV/c² (CODATA 2018), en de Planckmassa (Planck mass) $m_\text{Pl} = 1.22 \times 10^{19}$ GeV die het boek gebruikt (pagina 117). In de hoofdstukken 5 en 6 werkt het boek in natuurlijke eenheden (natural units), $\hbar = c = k_B = 1$: temperaturen en massa's zijn energieën in GeV, en tijden en lengtes zijn in GeV⁻¹.
+
+## Opgave 6.1
+
+<Exercise id="e1" title="Hoe oud was het heelal bij 1 MeV?" points={12} mit="Exercise 6.1">
+
+Neem $H_0 = 70$ km/s/Mpc en $\Omega_{\gamma,0}h_0^2 = 2.5 \times 10^{-5}$ voor de fotonen van de kosmische achtergrondstraling (cosmic microwave background), waarvan de temperatuur vandaag $T_{\gamma,0} = 2.73$ K is (het boek, pagina 142). Bepaal de leeftijd van het heelal (age of the universe) in het stralingsgedomineerde tijdperk (radiation-dominated era), op het moment dat de temperatuur 1 MeV was (opgave 6.1 uit het boek, pagina 142).
+
+<Part label="A" points={5}>
+
+Onze lezing van de opgave uit het boek: de straling bestaat uitsluitend uit de fotonen, met de gegeven dichtheidsparameter (density parameter), en de temperatuur daalt als $1/a$, helemaal van 1 MeV tot vandaag. Wat is de leeftijd bij $kT = 1$ MeV, in seconden (tolerantie 2%)?
+
+<Hint>
+
+In een vlak heelal dat door straling wordt gedomineerd, geldt $H^2 = H_0^2\,\Omega_{\gamma,0}\,a^{-4}$ en $a \propto t^{1/2}$. Wat is $t$ uitgedrukt in $H$?
+
+</Hint>
+
+<Hint>
+
+Met $T \propto 1/a$ is de schaalfactor (scale factor) bij 1 MeV gelijk aan $kT_{\gamma,0}/(1\ \text{MeV})$. Merk op dat $H_0^2\,\Omega_{\gamma,0}$ gelijk is aan $(100\ \text{km/s/Mpc})^2$ maal het gegeven getal.
+
+</Hint>
+
+<Answer id="e1-t" label="Leeftijd bij 1 MeV, in s:" value="1.71" tolerance="2%" calc="e1-t" />
+
+<Solution>
+
+**Het idee.** In het stralingstijdperk is $a \propto t^{1/2}$, dus $H = 1/2t$; de vergelijking van Friedmann (Friedmann equation) geeft $H$ bij een gegeven schaalfactor, en de temperatuur geeft de schaalfactor.
+
+<Step title="Leeftijd en uitdijingstempo">
+
+Met $H = H_0\sqrt{\Omega_{\gamma,0}}\,a^{-2}$ en $t = 1/2H$:
+
+<Formula label="Leeftijd in een door fotonen gedomineerd heelal" tex="t = \frac{a^2}{2H_0\sqrt{\Omega_{\gamma,0}}}, \qquad a = \frac{T_{\gamma,0}}{T}" cite="mit" at="Exercise 6.1, p. 142 (our own solution)" />
+
+</Step>
+
+<Step title="De getallen">
+
+$kT_{\gamma,0} = k_B \times 2.73$ K $= 2.353 \times 10^{-4}$ eV, dus bij 1 MeV was de schaalfactor $a = 2.353 \times 10^{-10}$. De gegeven $H_0 = 70$ km/s/Mpc valt weg: $H_0\sqrt{\Omega_{\gamma,0}} = (100\ \text{km/s/Mpc}) \times \sqrt{2.5 \times 10^{-5}} = 3.2408 \times 10^{-18}\ \text{s}^{-1} \times 0.005 = 1.620 \times 10^{-20}$ s⁻¹. Dan is $t = (2.353 \times 10^{-10})^2/(2 \times 1.620 \times 10^{-20}\ \text{s}^{-1}) = 1.71$ s.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Gebruik je in plaats daarvan $h_0 = 0.7$ apart, dan geven $\Omega_{\gamma,0} = 2.5 \times 10^{-5}/0.49 = 5.10 \times 10^{-5}$ en $H_0 = 2.2685 \times 10^{-18}$ s⁻¹ dezelfde $H_0\sqrt{\Omega_{\gamma,0}} = 1.620 \times 10^{-20}$ s⁻¹. Ongeveer een seconde, bij de temperatuur waarbij volgens de les de neutrino's ontkoppelen (decouple).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={3}>
+
+(Onze toevoeging.) De drie neutrinosoorten (neutrino species) zijn ook straling. Vandaag is hun temperatuur $(4/11)^{1/3}$ keer die van de fotonen (les [Waaruit zou donkere materie kunnen bestaan?](/courses/fundamentals-of-dark-matter/dark-matter-particles)), en elke soort, een neutrino en een antineutrino met elk één spintoestand (spin state), heeft $\frac78(4/11)^{4/3}$ van de energiedichtheid (energy density) van de fotonen. Met $a = T_{\gamma,0}/T$ zoals in onderdeel A: wat is de leeftijd bij 1 MeV nu, in seconden (tolerantie 2%)?
+
+<Hint>
+
+De stralingsdichtheid is $\Omega_{\gamma,0}$ maal $1 + 3 \times \frac78 \times (4/11)^{4/3}$. Hoe schaalt $t$ met $\Omega$ bij vaste $a$?
+
+</Hint>
+
+<Answer id="e1-tnu" label="Leeftijd bij 1 MeV met neutrino's, in s:" value="1.32" tolerance="2%" calc="e1-tnu" />
+
+<Solution>
+
+**Het idee.** Meer straling, snellere uitdijing, een jonger heelal bij dezelfde schaalfactor: $t \propto \Omega^{-1/2}$.
+
+<Step title="De factor">
+
+$1 + 3 \times \frac78 \times (4/11)^{4/3} = 1.681$, dus $t = 1.71\ \text{s}/\sqrt{1.681} = 1.32$ s.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\sqrt{1.681} = 1.297$, en $1.708/1.297 = 1.317$: ongeveer 23% jonger.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={4}>
+
+(Onze toevoeging.) De onderdelen A en B schalen allebei de straling van vandaag terug met $T \propto 1/a$. Maar bij 1 MeV waren de elektronen en positronen nog relativistisch en talrijk, en hadden de neutrino's de temperatuur van de fotonen. Gebruik in plaats daarvan het resultaat van het boek voor het stralingstijdperk, $H = 1/2t \approx 1.66\,g_*^{1/2}\,T^2/m_\text{Pl}$ (vergelijking 5.23 uit het boek, pagina 117), waarbij $g_*$ fotonen, elektronen en positronen telt, en drie soorten neutrino's en antineutrino's, allemaal bij dezelfde temperatuur (vergelijking 5.18, pagina 115). Wat is de leeftijd bij $kT = 1$ MeV, in seconden (tolerantie 2%)? Waarom verschilt die van onderdeel B?
+
+<Hint>
+
+Bosonen (bosons) tellen mee met hun inwendige toestanden (internal states) $g$, fermionen (fermions) met $\frac78 g$. Fotonen hebben 2 toestanden; elektronen en positronen samen 4; de neutrino's en antineutrino's van drie soorten samen 6.
+
+</Hint>
+
+<Hint>
+
+In natuurlijke eenheden is $t = m_\text{Pl}/(2 \times 1.66\,g_*^{1/2}\,T^2)$ in GeV⁻¹ als $m_\text{Pl}$ en $T$ in GeV zijn; vermenigvuldig met $\hbar$ in GeV s.
+
+</Hint>
+
+<Answer id="e1-tg" label="Leeftijd bij 1 MeV met $g_*$, in s:" value="0.738" tolerance="2%" calc="e1-tg" />
+
+<Solution>
+
+**Het idee.** Bij een gegeven temperatuur hangt de leeftijd alleen af van hoeveel relativistische soorten de energiedichtheid delen.
+
+<Step title="Tellen">
+
+$g_* = 2 + \frac78(4 + 6) = 10.75$, dus $\sqrt{g_*} = 3.279$.
+
+</Step>
+
+<Step title="De leeftijd">
+
+<Formula label="Leeftijd in het stralingstijdperk" tex="t = \frac{m_\text{Pl}}{3.32\,g_*^{1/2}\,T^2}" cite="mit" at="Eq. (5.23), p. 117 (solved for t)" />
+
+Met $T = 10^{-3}$ GeV: $t = 1.22 \times 10^{19}/(3.32 \times 3.279 \times 10^{-6})$ GeV⁻¹ $= 1.121 \times 10^{24}$ GeV⁻¹, en maal $\hbar = 6.582 \times 10^{-25}$ GeV s is $t = 0.738$ s.
+
+</Step>
+
+<Step title="Waarom het verschilt van onderdeel B">
+
+Onderdeel B is dezelfde formule met $g_* = 2 + \frac78 \times 6 \times (4/11)^{4/3} = 3.363$, de waarde van vandaag, bevroren. Bij 1 MeV waren de elektron-positronparen nog niet geannihileerd: ze voegen $\frac78 \times 4$ aan $g_*$ toe, en de neutrino's, die nog niet kouder waren dan de fotonen, tellen volledig mee. De extra energiedichtheid maakt de uitdijing sneller en het heelal bij die temperatuur jonger. Controle: $\sqrt{10.75/3.363} = 1.788$, en $1.317/0.738 = 1.785$; ze komen tot op 0,2% overeen, en dat verschil is de afronding van $\Omega_{\gamma,0}h_0^2$ en $m_\text{Pl}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6.2
+
+<Exercise id="e2" title="Wanneer vriest een WIMP van 100 GeV uit?" points={14} mit="Exercise 6.2">
+
+Een deeltje van donkere materie met massa $m_\chi = 100$ GeV annihileert met de gemiddelde werkzame doorsnede (cross-section) $\langle\sigma v\rangle \sim \alpha^2/m_\chi^2$. Het ontkoppelt in het stralingsgedomineerde tijdperk, terwijl het niet-relativistisch is. Bepaal zijn uitvriestemperatuur (freeze-out temperature), waarvoor een numerieke oplossing nodig is, en de kosmische tijd (cosmic time) van het uitvriezen (opgave 6.2 uit het boek, pagina 145).
+
+Onze keuzes waar het boek getallen openlaat: de koppelingsconstante (coupling) $\alpha = 0.01$ (de waarde in vergelijking 6.10 uit het boek, pagina 144), precies $\langle\sigma v\rangle = \alpha^2/m_\chi^2$, $g = 2$ inwendige toestanden, en $g_* = 100$ relativistische vrijheidsgraden (degrees of freedom) bij het uitvriezen ("van de orde 100" op vroege tijdstippen, het boek, pagina 116). De voorwaarde voor het uitvriezen is dat de annihilatiesnelheid (annihilation rate) gelijk is aan het uitdijingstempo (expansion rate), zoals in vergelijking 5.35 uit het boek, pagina 122, met de niet-relativistische evenwichtsdichtheid (equilibrium density) en het uitdijingstempo in het stralingstijdperk:
+
+<Formula label="Voorwaarde voor het uitvriezen" tex="n_\text{eq}(T_f)\,\langle\sigma v\rangle = H(T_f)" cite="mit" at="Eq. (5.35), p. 122" />
+
+<Formula label="Niet-relativistische aantaldichtheid (number density)" tex="n_\text{eq} = g\left(\frac{mT}{2\pi}\right)^{3/2}e^{-m/T}" cite="mit" at="Eq. (5.24), p. 117" />
+
+<Formula label="Uitdijingstempo in het stralingstijdperk" tex="H = \frac{1}{2t} \approx 1.66\,g_*^{1/2}\,\frac{T^2}{m_\text{Pl}}" cite="mit" at="Eq. (5.23), p. 117" />
+
+<Part label="A" points={6}>
+
+Druk de voorwaarde uit in $x_f = m_\chi/T_f$ en los haar op. Wat is $x_f$ (tolerantie 1%)?
+
+<Hint>
+
+Zet overal $T = m_\chi/x$. Beide leden bevatten dan machten van $m_\chi$ en van $x$; breng alle getallen naar één lid, zodat in het andere lid alleen $\sqrt x\,e^{-x}$ overblijft.
+
+</Hint>
+
+<Hint>
+
+In natuurlijke eenheden is $\langle\sigma v\rangle = \alpha^2/m_\chi^2$ in GeV⁻². De vergelijking $\sqrt x\,e^{-x} = K$ met een piepkleine $K$ heeft haar oplossing waar $x \approx \ln(1/K)$ plus een kleine correctie; neem logaritmen en itereer $x = \ln(\sqrt x/K)$.
+
+</Hint>
+
+<Answer id="e2-xf" label="$x_f$:" value="26.9" tolerance="1%" calc="e2-xf" />
+
+<Solution>
+
+**Het idee.** De evenwichtsdichtheid daalt exponentieel zodra $T < m_\chi$, het uitdijingstempo slechts als $T^2$: ze snijden elkaar bij een temperatuur ver onder de massa, en dat snijpunt wordt door een logaritme vastgelegd.
+
+<Step title="De vergelijking voor $x$">
+
+Met $T = m_\chi/x$ is het linkerlid $g\,(m_\chi^2/2\pi x)^{3/2}e^{-x}\,\alpha^2/m_\chi^2 = g\,\alpha^2 m_\chi\,(2\pi x)^{-3/2}e^{-x}$, en het rechterlid $1.66\,g_*^{1/2}m_\chi^2/(x^2 m_\text{Pl})$. Dus
+
+<Formula label="Uitvriesvergelijking voor $x_f$" tex="\sqrt{x_f}\,e^{-x_f} = K, \qquad K = \frac{1.66\,g_*^{1/2}\,(2\pi)^{3/2}\,m_\chi}{g\,\alpha^2\,m_\text{Pl}}" cite="mit" at="Exercise 6.2, p. 145 (our own solution)" />
+
+</Step>
+
+<Step title="De getallen">
+
+$K = 1.66 \times 10 \times 15.75 \times 100/(2 \times 10^{-4} \times 1.22 \times 10^{19}) = 1.071 \times 10^{-11}$, dus $\ln(1/K) = 25.26$. Itereer je $x = 25.26 + \frac12\ln x$, dan krijg je $x = 26.87$, daarna $26.91$, en de oplossing is $x_f = 26.9$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\sqrt{26.906}\,e^{-26.906} = 5.187 \times 2.065 \times 10^{-12} = 1.071 \times 10^{-11}$. Het antwoord is niet gevoelig voor onze keuzes: met $g_* = 80$ in plaats van 100 is $x_f = 27.0$; met $g = 1$ of 4 is $x_f = 26.2$ of 27.6.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={4}>
+
+Wat is de uitvriestemperatuur $T_f$, in GeV (tolerantie 2%)?
+
+<Answer id="e2-tf" label="$T_f$ in GeV:" value="3.72" tolerance="2%" calc="e2-tf" />
+
+<Solution>
+
+**Het idee.** $T_f = m_\chi/x_f$.
+
+<Step title="De temperatuur">
+
+$T_f = 100/26.906$ GeV $= 3.72$ GeV, ongeveer $4 \times 10^{13}$ K: de WIMP is koud bij het uitvriezen, met een thermische energie van een paar procent van zijn rustenergie (rest energy).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Met deze waarden is $\langle\sigma v\rangle = 10^{-8}$ GeV⁻², en dat is $1.17 \times 10^{-25}$ cm³ s⁻¹ (vermenigvuldig met $(\hbar c)^2c$). Vergelijking 6.10 uit het boek geeft dan $\Omega h^2 \sim 10^{-26}/1.17 \times 10^{-25} = 0.085$: dicht bij de waargenomen 0,12 (het boek, pagina 142), het "WIMP-wonder" (WIMP miracle) uit de les.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={4}>
+
+Wat was de kosmische tijd bij het uitvriezen, in eenheden van $10^{-8}$ s (tolerantie 2%)?
+
+<Hint>
+
+Gebruik de relatie $t = 1/2H$ van het stralingstijdperk bij $T_f$, en reken met $\hbar$ om van GeV⁻¹ naar seconden.
+
+</Hint>
+
+<Answer id="e2-t" scale="1e-8" label="$t_f$ in eenheden van $10^{-8}$ s:" value="1.75" tolerance="2%" calc="e2-t" />
+
+<Solution>
+
+**Het idee.** Het stralingstijdperk koppelt de tijd aan de temperatuur, $t \propto T^{-2}$.
+
+<Step title="De tijd">
+
+$H(T_f) = 1.66 \times 10 \times 3.717^2/1.22 \times 10^{19}$ GeV $= 1.880 \times 10^{-17}$ GeV, dus $t_f = \hbar/2H = 6.582 \times 10^{-25}/(3.760 \times 10^{-17})$ s $= 1.75 \times 10^{-8}$ s.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Schaal vanuit opgave 6.1(C): daar is $t = 0.738$ s bij $10^{-3}$ GeV met $g_* = 10.75$. Hier is $t = 0.738\ \text{s} \times (10^{-3}/3.717)^2 \times (10.75/100)^{1/2} = 1.75 \times 10^{-8}$ s.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6.3
+
+<Exercise id="e3" title="De lokale dichtheid van donkere materie, en hoe vaak de deeltjes annihileren" points={16} mit="Exercise 6.3">
+
+Gebruik bolsymmetrische ineenstorting om de gemiddelde dichtheid van donkere materie in de halo van de Melkweg te schatten, en vergelijk die met de waarde die gewoonlijk bij de Zon wordt aangenomen, $\rho_0 = 0.3$ GeV cm⁻³. Onderbouw de uitkomst met een redelijke roodverschuiving van de ineenstorting (collapse redshift) en een redelijke schaalstraal (scale radius) voor de halo. Als de deeltjes dan annihileren met de werkzame doorsnede $\sigma = 10^{-44}$ cm² en de massa $m_\chi = 100$ GeV hebben, bepaal dan hoeveel gebeurtenissen er per tijdseenheid zijn (opgave 6.3 uit het boek, pagina 148).
+
+Onze keuzes: de achtergrond met $H_0 = 70$ km/s/Mpc en $\Omega_{m,0} = 0.3$ (zoals in de eerdere opgaven van het boek), en het resultaat van bolsymmetrische ineenstorting dat een gevirialiseerde (virialised) halo een gemiddelde dichtheid heeft die $18\pi^2$ keer zo groot is als de achtergronddichtheid (background density) van de materie bij de roodverschuiving $z_c$ waarop hij ineenstortte ([bolsymmetrische ineenstorting](/courses/8-902/spherical-collapse)).
+
+<Part label="A" points={5}>
+
+Wat is de gemiddelde dichtheid binnen een halo die bij $z_c = 1$ (onze keuze) ineenstortte, in GeV cm⁻³ (tolerantie 2%)?
+
+<Hint>
+
+De kritieke dichtheid (critical density) vandaag is $3H_0^2/8\pi G$; reken kg m⁻³ om naar GeV cm⁻³ met 1 GeV/c² $= 1.7827 \times 10^{-27}$ kg.
+
+</Hint>
+
+<Answer id="e3-rho1" label="Gemiddelde dichtheid in GeV cm⁻³:" value="0.00220" tolerance="2%" calc="e3-rho1" />
+
+<Solution>
+
+**Het idee.** Een ineengestorte halo is een vast aantal keer zo dicht als het heelal was toen hij ineenstortte; de achtergrond was toen $(1 + z_c)^3$ keer zo dicht als vandaag.
+
+<Step title="De achtergrond">
+
+$\rho_{c,0} = 3H_0^2/8\pi G = 9.204 \times 10^{-27}$ kg m⁻³ $= 5.163 \times 10^{-6}$ GeV cm⁻³, en de dichtheid van de materie vandaag is $0.3$ keer die waarde, $1.549 \times 10^{-6}$ GeV cm⁻³.
+
+</Step>
+
+<Step title="De halo">
+
+<Formula label="Gemiddelde dichtheid van een gevirialiseerde halo" tex="\bar\rho = 18\pi^2\,\Omega_{m,0}\,\rho_{c,0}\,(1 + z_c)^3" cite="mit" at="Exercise 6.3, p. 148 (our own solution)" />
+
+$18\pi^2 = 177.7$, dus voor $z_c = 1$: $\bar\rho = 177.7 \times 1.549 \times 10^{-6} \times 8 = 2.20 \times 10^{-3}$ GeV cm⁻³.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $z_c = 0$ geeft dezelfde formule $2.75 \times 10^{-4}$ GeV cm⁻³, een achtste daarvan. Hoe dan ook blijft de gemiddelde dichtheid van de hele halo ver onder 0,3 GeV cm⁻³.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={3}>
+
+Bij welke roodverschuiving van de ineenstorting zou de gemiddelde dichtheid van de hele halo gelijk zijn aan 0,3 GeV cm⁻³ (tolerantie 2%)? Is dat een redelijke roodverschuiving van de ineenstorting voor de halo van de Melkweg?
+
+<Answer id="e3-zc" label="$z_c$:" value="9.29" tolerance="2%" calc="e3-zc" />
+
+<Solution>
+
+**Het idee.** Keer onderdeel A om: $(1 + z_c)^3 = 0.3/(2.75 \times 10^{-4})$.
+
+<Step title="De roodverschuiving">
+
+$1 + z_c = (0.3/2.752 \times 10^{-4})^{1/3} = 10.29$, dus $z_c = 9.29$.
+
+</Step>
+
+<Step title="Is het redelijk?">
+
+Nauwelijks. Koude donkere materie (cold dark matter) groeit hiërarchisch: kleine halo's storten eerst ineen en zware later, door samen te smelten (les [Halo's van donkere materie](/courses/fundamentals-of-dark-matter/dark-matter-halos)), dus een halo van de Melkweg die al bij roodverschuiving 9 op zijn plaats is, past niet in dat beeld. Bovendien is de gemiddelde dichtheid van de hele halo niet de juiste grootheid: de Zon ligt diep in de halo, waar de dichtheid ver boven het gemiddelde ligt. Daarvoor dient de schaalstraal (onderdeel C).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={4}>
+
+Modelleer de halo als een NFW-profiel (NFW profile), $\rho = \rho_S/[x(1 + x)^2]$ met $x = r/r_S$, afgekapt bij de straal $r_h$ waarbinnen zijn gemiddelde dichtheid de waarde van onderdeel A heeft. Neem voor de massa binnen $r_h$ de waarde $10^{12}\,M_\odot$, ineenstorting bij $z_c = 1$ en de concentratie (concentration) $c = r_h/r_S = 10$ (onze keuzes). Wat is de dichtheid bij $r = 8$ kpc, ongeveer de afstand van de Zon tot het galactische centrum (Galactic centre), in GeV cm⁻³ (tolerantie 3%)?
+
+<Hint>
+
+Bepaal eerst $r_h$ uit $M = \frac43\pi r_h^3\bar\rho$, en dan $r_S = r_h/c$. De massa van het profiel binnen $r_h$ is $4\pi\rho_Sr_S^3\left[\ln(1 + c) - c/(1 + c)\right]$, en die legt $\rho_S$ vast.
+
+</Hint>
+
+<Answer id="e3-rho8" label="Dichtheid bij 8 kpc, GeV cm⁻³:" value="0.439" tolerance="3%" calc="e3-rho8" />
+
+<Solution>
+
+**Het idee.** Het NFW-profiel concentreert de massa naar het centrum toe; bij 8 kpc is de dichtheid zo'n 200 keer het gemiddelde van de hele halo.
+
+<Step title="Straal en schaalstraal">
+
+$\bar\rho = 2.20 \times 10^{-3}$ GeV cm⁻³ en $M = 10^{12}\,M_\odot$ geven $r_h = 160.3$ kpc, dus $r_S = 16.03$ kpc en $x = 8/16.03 = 0.499$ bij de Zon.
+
+</Step>
+
+<Step title="De normering">
+
+$\ln 11 - 10/11 = 1.489$. De gemiddelde dichtheid en $\rho_S$ hangen samen via $\bar\rho = 3\rho_S\left[\ln(1 + c) - c/(1 + c)\right]/c^3$, dus $\rho_S = 2.201 \times 10^{-3} \times 1000/(3 \times 1.489) = 0.493$ GeV cm⁻³.
+
+</Step>
+
+<Step title="De dichtheid bij 8 kpc">
+
+$\rho = 0.493/[0.499 \times 1.499^2]$ GeV cm⁻³ $= 0.439$ GeV cm⁻³, binnen 50% van de aangenomen 0,3 GeV cm⁻³. Onze getallen zijn ruw: met $c = 8$ is de uitkomst 0,367 GeV cm⁻³, met $c = 12$ is ze 0,504 GeV cm⁻³. Bolsymmetrische ineenstorting plus een profiel met een piek (cusp) en een schaalstraal van 13 tot 20 kpc ($c = 12$ tot 8) verklaart de lokale waarde wel degelijk.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="D" points={4}>
+
+Nu het aantal gebeurtenissen per tijdseenheid. Gebruik de annihilatiesnelheid per volume-eenheid van het boek zoals ze er staat, $\Gamma_a \sim n_\chi^2\,\sigma v$ (vergelijking 6.18 uit het boek, pagina 154, zonder factor ½), de lokale dichtheid $\rho_0 = 0.3$ GeV cm⁻³, de $\sigma$ en $m_\chi$ van het boek, en een relatieve snelheid $v = 230$ km/s (onze keuze). Hoeveel annihilaties vinden er per kubieke centimeter per seconde plaats, in eenheden van $10^{-42}$ cm⁻³ s⁻¹ (tolerantie 2%)?
+
+<Answer id="e3-gamma" scale="1e-42" label="$\Gamma_a$ in eenheden van $10^{-42}$ cm⁻³ s⁻¹:" value="2.07" tolerance="2%" calc="e3-gamma"
+  alsoAccept={[{ value: "1.035", tolerance: "2%", calc: "e3-gamma-also", note: "Dat is het aantal per tijdseenheid met de factor ½ voor identieke deeltjes, die in vergelijking 6.18 van het boek ontbreekt; beide lezingen worden geaccepteerd." }]} />
+
+<Solution>
+
+**Het idee.** Twee deeltjes moeten elkaar ontmoeten: het aantal per volume- en tijdseenheid verloopt als het kwadraat van de dichtheid.
+
+<Step title="Het aantal per tijdseenheid">
+
+$n_\chi = \rho_0/m_\chi = 0.003$ cm⁻³, $\sigma v = 10^{-44} \times 2.3 \times 10^7 = 2.3 \times 10^{-37}$ cm³ s⁻¹, dus $\Gamma_a = (0.003)^2 \times 2.3 \times 10^{-37} = 2.07 \times 10^{-42}$ cm⁻³ s⁻¹. (Als je elk paar identieke deeltjes één keer telt, komt er een factor ½ bij: $1.04 \times 10^{-42}$.)
+
+</Step>
+
+<Step title="Wat het betekent">
+
+Eén deeltje annihileert met een kans per tijdseenheid van $n_\chi\sigma v = 6.9 \times 10^{-40}$ s⁻¹: in 13,8 miljard jaar een fractie $3.0 \times 10^{-22}$ van de deeltjes. Een werkzame doorsnede van $10^{-44}$ cm² ligt ver onder de referentiewaarde voor een thermisch relict (thermal-relic benchmark) uit vergelijking 6.10, $\langle\sigma v\rangle \sim 10^{-26}$ cm³ s⁻¹; bij 230 km/s zou die waarde $\sigma = 4.3 \times 10^{-34}$ cm² vereisen. Met de relictwaarde zou het aantal per tijdseenheid ongeveer $4 \times 10^{10}$ keer zo groot zijn, nog steeds piepklein per deeltje; het signaal waarnaar gezocht wordt, komt van de integraal van $n_\chi^2$ over een hele halo.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6.4
+
+<Exercise id="e4" title="Hoe hard stoot een WIMP tegen een kern?" points={12} mit="Exercise 6.4">
+
+Een deeltje van donkere materie $\chi$ met massa $m_\chi$ beweegt langzaam, met snelheid $v$, en verstrooit elastisch aan een kern $N$ met massa $m_N$ in rust, $\chi + N \to \chi + N$. Behandel de botsing niet-relativistisch en toon aan (opgave 6.4 uit het boek, pagina 151) dat de terugslagenergie (recoil energy) van de kern gelijk is aan
+
+<Formula label="Terugslagenergie" tex="\Delta E = \frac{\mu^2}{m_N}\,v^2\,(1 - \cos\theta)" cite="mit" at="Eq. (6.14), p. 151" />
+
+waarin $\theta$ de verstrooiingshoek (scattering angle) is in het massamiddelpuntsstelsel (centre-of-mass frame) en $\mu$ de gereduceerde massa (reduced mass). [Het boek noemt $\mu$ de gereduceerde massa van het systeem van deeltje van donkere materie en nucleon; voor verstrooiing aan een hele kern zijn $m_N$ en $\mu$ die van de kern, en dat is onze lezing.]
+
+<Part label="A" points={4}>
+
+Toon het aan. Beoordeel jezelf met de uitwerking.
+
+<Hint>
+
+In het massamiddelpuntsstelsel beweegt de kern vóór en na de botsing met een snelheid van grootte $\mu v/m_N$; alleen zijn richting draait, over $\theta$. Ga daarna terug naar het laboratoriumstelsel (laboratory frame).
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een elastische botsing in het massamiddelpuntsstelsel draait alleen de snelheden; de verandering van de snelheid van de kern is in elk stelsel dezelfde.
+
+<Step title="Massamiddelpuntsstelsel">
+
+Het massamiddelpunt beweegt met $V = m_\chi v/(m_\chi + m_N)$. In dat stelsel beweegt de kern eerst met $-V$, met grootte $m_\chi v/(m_\chi + m_N) = \mu v/m_N$; elastische verstrooiing houdt die grootte gelijk en draait de richting over $\theta$.
+
+</Step>
+
+<Step title="Laboratoriumstelsel">
+
+De kern begint in rust, en zijn eindsnelheid is $\vec V$ plus de gedraaide vector. Het verschil van twee vectoren met lengte $\mu v/m_N$ en een hoek $\theta$ ertussen heeft als kwadraat van de lengte $2(\mu v/m_N)^2(1 - \cos\theta)$, en dat is het kwadraat $u^2$ van de eindsnelheid van de kern. Dus $\Delta E = \frac12m_Nu^2 = \frac{\mu^2v^2}{m_N}(1 - \cos\theta)$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Grensgevallen: een frontale terugkaatsing tegen een zeer zware kern ($m_N \gg m_\chi$, $\mu \to m_\chi$) geeft $\Delta E \to 2m_\chi^2v^2/m_N \to 0$: een pingpongbal krijgt een bowlingbal nauwelijks in beweging. Voor gelijke massa's is $\mu = m/2$ en $\Delta E = \frac14mv^2(1 - \cos\theta)$, en dat bereikt bij $\theta = 180°$ de hele kinetische energie (kinetic energy) $\frac12mv^2$, zoals bij een frontale botsing van biljartballen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={4}>
+
+(Onze toevoeging.) Druk de grootst mogelijke terugslagenergie $\Delta E_\text{max}$ uit in alleen $m_\chi$, $m_N$ en $v$.
+
+<Answer id="e4-emax" label="$\Delta E_\text{max} =$" expr="2*m^2*M*v^2/(m + M)^2"
+  vars={{ m: [50, 200], M: [20, 150], v: [1, 3] }}
+  names={{ m: "m_\\chi", M: "m_N" }}
+  mistakes={[
+    { expr: "m^2*M*v^2/(m + M)^2", hint: "Dat is de terugslag bij θ = 90°. De grootste terugslag is een frontale terugkaatsing, met cos θ = −1." },
+    { expr: "2*m^2*v^2/M", hint: "Je gebruikte m_χ voor de gereduceerde massa. Dat klopt alleen als de kern veel zwaarder is dan het deeltje; schrijf μ = m_χ m_N/(m_χ + m_N)." },
+    { expr: "2*m*M*v^2/(m + M)", hint: "Dat is 2μv²: de factor μ/m_N ontbreekt. Schrijf μ² gedeeld door m_N en vereenvoudig." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De terugslag is het grootst voor $\theta = 180°$, waar $1 - \cos\theta = 2$.
+
+<Step title="Het maximum">
+
+<Formula label="Grootste terugslagenergie" tex="\Delta E_\text{max} = \frac{2\mu^2v^2}{m_N} = \frac{2m_\chi^2\,m_N\,v^2}{(m_\chi + m_N)^2}" cite="mit" at="Exercise 6.4, p. 151 (our own addition)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij vaste $m_\chi$ en $v$ is $m_N/(m_\chi + m_N)^2$ het grootst voor $m_N = m_\chi$, waar $\Delta E_\text{max} = \frac12m_\chi v^2$: de hele kinetische energie. Een detector werkt het best met kernen die ongeveer even zwaar zijn als de deeltjes waarnaar hij zoekt, en dat is een van de redenen waarom zwaar xenon goed past bij WIMP's van 100 GeV.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={2}>
+
+(Onze toevoeging; dezelfde getallen worden uitgewerkt in de les [Donkere materie detecteren](/courses/fundamentals-of-dark-matter/detecting-dark-matter), dus controleer jezelf daarna met die les.) Een xenonkern met massagetal 131 heeft $m_N = 131 \times 0.93149$ GeV $= 122.0$ GeV (bindingsenergie verwaarloosd). Voor $m_\chi = 100$ GeV en $v = 230$ km/s (onze keuze): wat is $\Delta E_\text{max}$, in keV (tolerantie 2%)?
+
+<Answer id="e4-xe" label="$\Delta E_\text{max}$ in keV:" value="29.1" tolerance="2%" calc="e4-xe" />
+
+<Solution>
+
+**Het idee.** Met massa's in GeV druk je $v$ uit in eenheden van $c$.
+
+<Step title="De getallen">
+
+$\mu = 100 \times 122.0/222.0 = 54.96$ GeV, $v/c = 7.672 \times 10^{-4}$, dus $\Delta E_\text{max} = 2 \times 54.96^2 \times (7.672 \times 10^{-4})^2/122.0$ GeV $= 2.91 \times 10^{-5}$ GeV $= 29.1$ keV.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De ruwe schaalwet van de les, ongeveer 50 keV $\times\,(m_\chi/100\ \text{GeV})^2(100\ \text{GeV}/m_N)$, geeft 41 keV voor deze kern: dezelfde grootteorde, zoals je van een ruwe formule mag verwachten (de les merkt op dat haar voorfactor afhangt van de aangenomen snelheid in de halo). Omdat het om tientallen keV gaat, hebben detectoren drempels (thresholds) van een paar keV nodig.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="D" points={2}>
+
+(Onze toevoeging.) Het langzaamste deeltje dat een terugslag boven een detectordrempel $\Delta E_\text{th}$ kan geven, heeft $v_\text{min} = \sqrt{m_N\,\Delta E_\text{th}/2\mu^2}$ (het boek, pagina 151). Voor dezelfde xenonkern, $m_\chi = 100$ GeV en een drempel van 5 keV (onze keuze): wat is $v_\text{min}$, in km/s (tolerantie 2%)?
+
+<Answer id="e4-vmin" label="$v_\text{min}$ in km/s:" value="95.3" tolerance="2%" calc="e4-vmin" />
+
+<Solution>
+
+**Het idee.** Keer de grootste terugslag om: $\Delta E_\text{max}(v_\text{min}) = \Delta E_\text{th}$.
+
+<Step title="De snelheid">
+
+$v_\text{min}/c = \sqrt{122.0 \times 5 \times 10^{-6}/(2 \times 54.96^2)} = 3.178 \times 10^{-4}$, dus $v_\text{min} = 95.3$ km/s.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\Delta E_\text{max} \propto v^2$: $29.1\ \text{keV} \times (95.3/230)^2 = 5.0$ keV. De meeste deeltjes in de halo bewegen sneller dan 95 km/s, dus met een drempel van 5 keV verlies je alleen de langzame staart van de verdeling.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7.1
+
+<Exercise id="e5" title="De interpolatiefunctie van MOND omkeren" points={12} mit="Exercise 7.1">
+
+De wet van MOND (vergelijking 7.4 uit het boek, pagina 159) verbindt de echte versnelling (acceleration) $a$ met de newtoniaanse versnelling $a_N$ van dezelfde massaverdeling via de interpolatiefunctie $f$:
+
+<Formula label="MOND uitgedrukt in versnellingen" tex="a_N = a\,f\!\left(\frac{a}{a_0}\right)" cite="mit" at="Eq. (7.6), p. 161" />
+
+De relatie kan ook worden omgekeerd, zodat ze de echte versnelling uit de newtoniaanse geeft. Toon aan dat
+
+<Formula label="De omgekeerde relatie" tex="a = \tilde f^{-1/2}\!\left(\frac{a_N}{a_0}\right)a_N" cite="mit" at="Eq. (7.7), p. 161" />
+
+waarin $\tilde f$ een functie is met dezelfde limieten als $f$ (opgave 7.1 uit het boek, pagina 161). Stel $x = a/a_0$ en $y = a_N/a_0$.
+
+<Part label="A" points={3}>
+
+Toon aan dat zo'n $\tilde f$ bestaat voor elke $f$ die gestaag stijgt van $f \approx x$ bij kleine $x$ tot 1 bij grote $x$, en dat ze dezelfde limieten heeft. Beoordeel jezelf met de uitwerking.
+
+<Hint>
+
+De vergelijking $y = x\,f(x)$ legt $x$ vast als functie van $y$ wanneer $x f(x)$ alleen maar groeit. Definieer $\tilde f$ uit de verhouding $a_N/a$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Definieer $\tilde f(y) = (a_N/a)^2 = (y/x)^2$ en controleer haar limieten.
+
+<Step title="Bestaan">
+
+Als $x f(x)$ gestaag toeneemt vanaf 0, hoort bij elke $y$ één $x$, dus $a/a_N = x/y$ hangt uitsluitend van $y$ af; noem één gedeeld door het kwadraat ervan $\tilde f(y)$. Dan geldt $a = \tilde f^{-1/2}(y)\,a_N$ per constructie.
+
+</Step>
+
+<Step title="De limieten">
+
+Bij grote versnellingen gaat $f \to 1$, dus $a \to a_N$ en $\tilde f \to 1$. Bij kleine versnellingen is $f \approx x$, dus $y \approx x^2$, $a \approx \sqrt{a_Na_0}$ en $(a_N/a)^2 \approx a_N/a_0 = y$: $\tilde f(y) \approx y$. Dezelfde limieten als $f$: 1 bij grote, lineair bij kleine versnellingen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={5}>
+
+Bepaal voor de eenvoudige keuze $f(x) = x/(1 + x)$ (het boek, pagina 161) de functie $\tilde f(y)$.
+
+<Hint>
+
+$y = x^2/(1 + x)$ is een kwadratische vergelijking voor $x$. Neem haar positieve oplossing; dan is $\tilde f = (y/x)^2$.
+
+</Hint>
+
+<Answer id="e5-simple" label="$\tilde f(y) =$" expr="1/(1/2 + sqrt(1/4 + 1/y))^2"
+  vars={{ y: [1.5, 5] }}
+  mistakes={[
+    { expr: "1/(1/2 + sqrt(1/4 + 1/y))", hint: "Dit is a_N/a. De relatie van het boek bevat de macht −1/2 van de functie, dus de functie is het kwadraat van a_N/a." },
+    { expr: "y/(1 + y)", hint: "Dat is f zelf met y in plaats van x. De omgekeerde relatie heeft dezelfde limieten, maar is een andere functie." },
+    { expr: "1/(1/2 + sqrt(1/4 + y))^2", hint: "Controleer de kwadratische vergelijking: als je x² − yx − y = 0 deelt door y², krijg je een vergelijking in x/y met als constante term 1/y, niet y." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Los de kwadratische vergelijking op naar $a/a_N$ en kwadrateer het omgekeerde ervan.
+
+<Step title="De kwadratische vergelijking">
+
+$y(1 + x) = x^2$, dus $x = \frac{y}{2} + \sqrt{\frac{y^2}{4} + y}$, en $\frac{x}{y} = \frac12 + \sqrt{\frac14 + \frac1y}$. Dus
+
+<Formula label="Inverse functie voor $f = x/(1 + x)$" tex="\tilde f(y) = \left(\frac12 + \sqrt{\frac14 + \frac1y}\right)^{-2}" cite="mit" at="Exercise 7.1, p. 161 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Grote $y$: de uitdrukking tussen haakjes nadert 1, dus $\tilde f \to 1$. Kleine $y$: de uitdrukking tussen haakjes is ongeveer $y^{-1/2}$, dus $\tilde f \approx y$. Bij $y = 2$: de uitdrukking tussen haakjes is $0.5 + 0.866 = 1.366$ en $\tilde f = 0.536$; en inderdaad geeft $x = 2 \times 1.366 = 2.732$ dan $x^2/(1 + x) = 7.464/3.732 = 2.000$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={4}>
+
+(Onze toevoeging.) Doe hetzelfde voor de andere gangbare keuze, $f(x) = x/\sqrt{1 + x^2}$ (het boek, pagina 161).
+
+<Hint>
+
+$y^2(1 + x^2) = x^4$ is een kwadratische vergelijking voor $x^2$.
+
+</Hint>
+
+<Answer id="e5-standard" label="$\tilde f(y) =$" expr="1/(1/2 + sqrt(1/4 + 1/y^2))"
+  vars={{ y: [1.5, 5] }}
+  mistakes={[
+    { expr: "1/(1/2 + sqrt(1/4 + 1/y^2))^2", hint: "Hier is de kwadratische vergelijking er een in x², dus haar oplossing geeft al (a/a_N)². Nog eens kwadrateren is één kwadraat te veel." },
+    { expr: "y/sqrt(1 + y^2)", hint: "Dat is f zelf met y in plaats van x. Keer in plaats daarvan de relatie y = x f(x) om." },
+    { expr: "1/(1/2 + sqrt(1/4 + 1/y))", hint: "Controleer de macht van y: als je x⁴ − y²x² − y² = 0 deelt door y⁴, blijft 1/y² over als constante term." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Dezelfde stappen, één macht hoger.
+
+<Step title="De kwadratische vergelijking in $x$ kwadraat">
+
+$x^4 - y^2x^2 - y^2 = 0$ geeft $x^2 = \frac{y^2}{2} + \sqrt{\frac{y^4}{4} + y^2}$, dus $\left(\frac{x}{y}\right)^2 = \frac12 + \sqrt{\frac14 + \frac1{y^2}}$ en
+
+<Formula label="Inverse functie voor $f = x/\sqrt{1 + x^2}$" tex="\tilde f(y) = \left(\frac12 + \sqrt{\frac14 + \frac{1}{y^2}}\right)^{-1}" cite="mit" at="Exercise 7.1, p. 161 (our own addition)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Grote $y$: $\tilde f \to 1$. Kleine $y$: de uitdrukking tussen haakjes is ongeveer $1/y$, dus $\tilde f \approx y$. Bij $y = 1$: $\tilde f = 1/1.618 = 0.618$, dus $x = 1/\sqrt{0.618} = 1.272$, en $x^2/\sqrt{1 + x^2} = 1.618/1.618 = 1.000 = y$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7.2
+
+<Exercise id="e6" title="NGC 2403 met en zonder donkere materie" points={10} mit="Exercise 7.2">
+
+In de buitendelen van het schijfstelsel (disc galaxy) NGC 2403, bij $R \approx 20$ kpc, is de gemeten rotatiesnelheid (rotation speed) ongeveer 125 km/s, terwijl de newtoniaanse rotatiesnelheid van de sterren en het gas op zichzelf ongeveer 70 km/s is. Zo staat het in opgave 7.2 uit het boek, pagina 162; de figuur van de rotatiekromme (rotation curve) uit het boek wordt hier niet overgenomen. Bepaal het relatieve massaoverschot (fractional mass excess) dat de newtoniaanse zwaartekracht als donkere materie zou moeten aanvullen, en schat $a_0$ in MOND met $f(x) = x/(1 + x)$ in vergelijking 7.4.
+
+<Part label="A" points={3}>
+
+Onze lezing van "het relatieve massaoverschot": de donkere materie die binnen 20 kpc nodig is, als veelvoud van de massa van de sterren en het gas daar. Hoe groot is dat (tolerantie 2%)?
+
+<Answer id="e6-excess" label="Donkere massa gedeeld door baryonische massa:" value="2.19" tolerance="2%" calc="e6-excess" mistakes={[{ value: "0.686", tolerance: "2%", calc: "e6-darkfrac", hint: "Dat is de donkere materie als fractie van de totale massa binnen 20 kpc. Het vak vraagt haar als veelvoud van de massa van de sterren en het gas." }]} />
+
+<Solution>
+
+**Het idee.** Bij een vaste straal geldt $v^2 = GM(<R)/R$: de massa schaalt met het kwadraat van de snelheid.
+
+<Step title="Het overschot">
+
+$M_\text{dyn}/M_\text{bar} = (125/70)^2 = 3.189$, dus de donkere materie is $3.189 - 1 = 2.19$ keer de baryonische massa (baryonic mass) binnen 20 kpc.
+
+</Step>
+
+<Step title="De andere lezing">
+
+Als fractie van de totale (dynamische) massa is de donkere materie $1 - (70/125)^2 = 0.686$: ongeveer 69% van de massa binnen 20 kpc.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={4}>
+
+Schat $a_0$, in eenheden van $10^{-11}$ m/s² (tolerantie 2%): typ alleen het getal vóór $10^{-11}$, bijvoorbeeld 5,0, niet 5,0e-11.
+
+<Hint>
+
+Bereken de echte versnelling $a = v^2/R$ en de newtoniaanse $a_N = v_N^2/R$, en los dan $a_N = a\,x/(1 + x)$ op naar $x = a/a_0$.
+
+</Hint>
+
+<Answer id="e6-a0" scale="1e-11" label="$a_0$ in eenheden van $10^{-11}$ m/s²:" value="5.54" tolerance="2%" calc="e6-a0" />
+
+<Solution>
+
+**Het idee.** In MOND is er geen donkere materie: de verhouding $a_N/a$ is de interpolatiefunctie, die $x$ vastlegt, en $a/x$ is $a_0$.
+
+<Step title="De versnellingen">
+
+$R = 20 \times 3.0857 \times 10^{19}$ m $= 6.171 \times 10^{20}$ m. Werkelijk: $a = (1.25 \times 10^5)^2/6.171 \times 10^{20} = 2.532 \times 10^{-11}$ m/s². Newtoniaans: $a_N = (7 \times 10^4)^2/6.171 \times 10^{20} = 7.94 \times 10^{-12}$ m/s².
+
+</Step>
+
+<Step title="Oplossen naar $a_0$">
+
+$f = a_N/a = 0.3136 = x/(1 + x)$, dus $x = 0.3136/0.6864 = 0.457$ en $a_0 = a/x = 5.54 \times 10^{-11}$ m/s². Anders geschreven: $a_0 = a\,(a/a_N - 1)$, de echte versnelling maal het massaoverschot van onderdeel A.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dezelfde grootteorde als de $a_0 \sim 10^{-10}$ m/s² van het boek (pagina 160): ongeveer de helft ervan. Het sterrenstelsel zit bij $x = 0.46$, in de overgang tussen de twee regimes.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={3}>
+
+(Onze toevoeging.) Houd dezelfde sterren en hetzelfde gas, maar neem de ronde waarde $a_0 = 10^{-10}$ m/s² van het boek met dezelfde $f$. Welke rotatiesnelheid voorspelt MOND dan bij 20 kpc, in km/s (tolerantie 2%)?
+
+<Hint>
+
+$a^2/(a + a_0) = a_N$ is een kwadratische vergelijking voor $a$; daarna is $v = \sqrt{aR}$.
+
+</Hint>
+
+<Answer id="e6-v" label="Voorspelde snelheid in km/s:" value="141" tolerance="2%" calc="e6-v" />
+
+<Solution>
+
+**Het idee.** Een grotere $a_0$ versterkt kleine versnellingen meer.
+
+<Step title="De voorspelling">
+
+$a = \frac12\left[a_N + \sqrt{a_N^2 + 4a_Na_0}\right] = \frac12\left[7.94 \times 10^{-12} + 5.69 \times 10^{-11}\right] = 3.24 \times 10^{-11}$ m/s², dus $v = \sqrt{aR} = 141$ km/s.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+13% boven de gemeten 125 km/s: in het overgangsgebied (transition regime) is de rotatiesnelheid gevoelig voor $a_0$ en voor de interpolatiefunctie, en daarom wordt $a_0$ aan veel sterrenstelsels tegelijk aangepast. Ter vergelijking: de vlakke snelheid $(GMa_0)^{1/4}$ in het diepe MOND-regime (deep MOND) voor de baryonische massa binnen 20 kpc, $M = v_N^2R/G = 2.28 \times 10^{10}\,M_\odot$, is 132 km/s.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7.3
+
+<Exercise id="e7" title="Afbuiging van licht door een puntmassa in MOND" points={14} mit="Exercise 7.3">
+
+Mortlock en Turner (2001) gebruikten, zoals het boek beschrijft, een eenvoudige manier om in MOND de lenswerking (lensing) te berekenen: ze zetten de versnelling van MOND in de afbuigingsintegraal in newtoniaanse stijl. Voor een bolsymmetrische massa is de afbuiging op geprojecteerde afstand (projected distance) $\xi$ van het centrum, met integratie langs de gezichtslijn (line of sight) $z$ en $r = \sqrt{\xi^2 + z^2}$, gelijk aan
+
+<Formula label="Afbuigingshoek in MOND" tex="\alpha(\xi) = \frac{4G\xi}{c^2}\int_0^\infty \tilde f^{-1/2}\!\left[\frac{GM(<r)}{a_0r^2}\right]\frac{M(<r)}{r^3}\,dz" cite="mit" at="Eq. (7.10), p. 167" />
+
+Neem deze ansatz aan en bepaal hoe de afbuigingshoek van een puntmassa (point mass) $M$ varieert met $\xi$, uitgedrukt in de versnellingsfractie $a/a_0$, met de standaardkeuze $\tilde f(x) = x/\sqrt{1 + x^2}$ (opgave 7.3 uit het boek, pagina 167). Onze lezing: vergelijk $\alpha$ met de standaardafbuiging $\alpha_N$ bij dezelfde $\xi$, als functie van de newtoniaanse versnellingsfractie op die afstand, $s = GM/(a_0\xi^2)$.
+
+<Part label="A" points={3}>
+
+Toon aan dat de integraal met $\tilde f = 1$ (newtoniaanse zwaartekracht) de standaardafbuiging $\alpha_N = 4GM/(c^2\xi)$ geeft, en dat $\alpha/\alpha_N$ in het algemeen uitsluitend van $s$ afhangt:
+
+<Formula label="Verhouding tot de standaardafbuiging" tex="\frac{\alpha}{\alpha_N} = \int_0^1 \tilde f^{-1/2}\!\left[s\,(1 - u^2)\right]du" cite="mit" at="Exercise 7.3, p. 167 (our own solution)" />
+
+Beoordeel jezelf met de uitwerking.
+
+<Hint>
+
+Substitueer $z = \xi\tan\phi$, en daarna $u = \sin\phi$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Voor een puntmassa is $M(<r) = M$; de substitutie maakt van de gezichtslijn een eindig interval.
+
+<Step title="De substitutie">
+
+Met $z = \xi\tan\phi$: $dz = \xi\,d\phi/\cos^2\phi$, $r = \xi/\cos\phi$, dus $dz/r^3 = \cos\phi\,d\phi/\xi^2$ en $GM/(a_0r^2) = s\cos^2\phi$. Daarna geeft $u = \sin\phi$ dat $\cos\phi\,d\phi = du$ en $\cos^2\phi = 1 - u^2$:
+
+$\alpha = \frac{4GM}{c^2\xi}\int_0^1 \tilde f^{-1/2}[s(1 - u^2)]\,du$.
+
+</Step>
+
+<Step title="Newtoniaanse limiet">
+
+Met $\tilde f = 1$ is de integraal 1, en $\alpha = 4GM/(c^2\xi) = \alpha_N$, de standaardafbuiging (vergelijking 2.14 uit het boek voor een puntmassa).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={4}>
+
+Ver van de lens, waar $s \ll 1$, is de functie van MOND $\tilde f(x) \approx x$. Bepaal daar de afbuigingshoek, uitgedrukt in $G$, $M$, $a_0$ en $c$.
+
+<Hint>
+
+$\tilde f^{-1/2}[s(1 - u^2)] \approx [s(1 - u^2)]^{-1/2}$, en $\int_0^1 du/\sqrt{1 - u^2}$ is een standaardintegraal.
+
+</Hint>
+
+<Answer id="e7-deep" label="$\alpha$ ver van de lens $=$" expr="2*pi*sqrt(G*M*a)/c^2"
+  vars={{ G: [0.5, 2], M: [2, 10], a: [0.1, 0.9], c: [2, 4] }}
+  names={{ a: "a_0" }}
+  mistakes={[
+    { expr: "4*sqrt(G*M*a)/c^2", hint: "De integraal over u is hier niet 1: de integrand groeit als 1/√(1 − u²) in de buurt van u = 1, en de integraal is π/2." },
+    { expr: "pi*sqrt(G*M*a)/c^2", hint: "Houd de volledige factor 4 vóór de integraal: die bevat de verdubbeling door de algemene relativiteitstheorie al, en de integraal geeft π/2." },
+    { expr: "2*pi*G*M/(c^2*sqrt(a))", hint: "Controleer de eenheden: een hoek moet dimensieloos zijn. De verhouding α/α_N groeit als 1/√s, met s = GM/(a₀ξ²)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In het diepe MOND-regime groeit de effectieve massa evenredig met de straal, zoals in een isotherme halo, waarvan de afbuiging op elke afstand dezelfde is.
+
+<Step title="De limiet">
+
+$\int_0^1 du/\sqrt{1 - u^2} = \pi/2$, dus $\alpha/\alpha_N = \frac{\pi}{2}s^{-1/2} = \frac{\pi}{2}\,\xi\sqrt{a_0/GM}$ en
+
+<Formula label="Afbuiging ver van een puntmassa in MOND" tex="\alpha_\infty = \frac{4GM}{c^2\xi}\cdot\frac{\pi}{2}\,\xi\sqrt{\frac{a_0}{GM}} = \frac{2\pi\sqrt{GMa_0}}{c^2}" cite="mit" at="Exercise 7.3, p. 167 (our own solution)" />
+
+onafhankelijk van $\xi$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eenheden: $GMa_0$ is (m³ s⁻²)(m s⁻²), de wortel daaruit m² s⁻², gedeeld door $c^2$: dimensieloos. Vergelijk met de rotatiesnelheid $v^4 = GMa_0$ in het diepe MOND-regime uit de les: $\alpha_\infty = 2\pi v^2/c^2$, de afbuiging van een singuliere isotherme bol (singular isothermal sphere) met die cirkelsnelheid (circular speed).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={3}>
+
+Wat is deze grensafbuiging, in boogseconden (tolerantie 2%), voor het voorbeeld uit het boek van een lens van $10^{11}\,M_\odot$, met $a_0 = 10^{-10}$ m/s² (de waarde van het boek)? Het boek noemt voor deze limiet ongeveer 0,3 boogseconde (pagina 168, onder figuur 7.4); vergelijk.
+
+<Answer id="e7-arcsec" label="Grensafbuiging in boogseconden:" value="0.525" tolerance="2%" calc="e7-arcsec" />
+
+<Solution>
+
+**Het idee.** Vul getallen in in onderdeel B en reken radialen om naar boogseconden.
+
+<Step title="Het getal">
+
+$GM = 6.674 \times 10^{-11} \times 1.988 \times 10^{41} = 1.327 \times 10^{31}$ m³ s⁻², $\sqrt{GMa_0} = 3.643 \times 10^{10}$ m² s⁻², dus $\alpha_\infty = 2\pi \times 3.643 \times 10^{10}/8.988 \times 10^{16} = 2.547 \times 10^{-6}$ rad $= 0.525$ boogseconde.
+
+</Step>
+
+<Step title="Vergelijking met het boek">
+
+Onze limiet uit vergelijking 7.10 zoals die gedrukt staat, is 0,53 boogseconde, niet 0,3; we konden de waarde van het boek niet reproduceren. Een waarschijnlijke oorzaak van het verschil (onze lezing): de newtoniaanse afbuiging van licht is de helft van de algemeen-relativistische, en de helft van onze limiet is 0,263 boogseconde, dicht bij het plateau van figuur 7.4 uit het boek en bij het "ongeveer 0,3" van het boek. Een formule zonder de factor 2 van de algemene relativiteitstheorie (general relativity) zou het getal van het boek geven. Beide zijn een fractie van een boogseconde: de conclusie is dezelfde, een afbuiging die niet wegsterft en die ruimtetelescopen zouden kunnen meten. Een volledige relativistische theorie van MOND zou een ander antwoord kunnen geven, en dat is precies waar het boek op wijst.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="D" points={4}>
+
+(Onze toevoeging.) Op de afstand waar de newtoniaanse versnelling gelijk is aan $a_0$ ($s = 1$): wat is $\alpha/\alpha_N$ (tolerantie 1%)? Gebruik de formule van onderdeel A met de $\tilde f$ van het boek en integreer numeriek.
+
+<Hint>
+
+De integrand is $[1 + (1 - u^2)^2]^{1/4}(1 - u^2)^{-1/2}$. Hij groeit als $1/\sqrt{1 - u^2}$ in de buurt van $u = 1$, maar blijft integreerbaar; de regel van Simpson (Simpson's rule) na de substitutie $u = \sin\phi$ omzeilt het probleem.
+
+</Hint>
+
+<Answer id="e7-ratio" label="$\alpha/\alpha_N$ bij $s = 1$:" value="1.690" tolerance="1%" calc="e7-ratio" />
+
+<Solution>
+
+**Het idee.** Bij één $a_0$ zit de lens al in de overgang: MOND buigt licht merkbaar sterker af dan de algemene relativiteitstheorie.
+
+<Step title="De integraal">
+
+$\int_0^1 [1 + (1 - u^2)^2]^{1/4}(1 - u^2)^{-1/2}du = 1.690$.
+
+</Step>
+
+<Step title="Controle en de hele kromme">
+
+De diepe limiet op zichzelf zou $\pi/2 = 1.571$ geven; de extra factor $[1 + (1 - u^2)^2]^{1/4} \geq 1$ verhoogt dat. Bij $s = 100$ is de verhouding 1,007 (newtoniaans), bij $s = 0.01$ is ze 15,71, gelijk aan $\frac{\pi}{2}s^{-1/2}$. Voor de lens van $10^{11}\,M_\odot$ ligt $s = 1$ bij $\xi = \sqrt{GM/a_0} = 11.8$ kpc, waar $\alpha_N = 0.334$ boogseconde en de afbuiging in MOND $0.565$ boogseconde is; vanaf daar naar buiten vlakt ze af op de 0,525 boogseconde van onderdeel C.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 8.1
+
+<Exercise id="e8" title="Hoe een vloeistof met toestandsvergelijking $w$ verdunt" points={10} mit="Exercise 8.1">
+
+Een kosmologische vloeistof heeft de toestandsvergelijking $p = w\rho$ (vergelijking 8.8 uit het boek, pagina 179, met $c = 1$). Toon aan (opgave 8.1 uit het boek, pagina 180) dat haar dichtheid in een uitdijend FLRW-heelal verandert volgens
+
+<Formula label="Evolutie van een w-vloeistof" tex="\frac{d\ln\rho}{d\ln a} = -3(1 + w)" cite="mit" at="Eq. (8.9), p. 180" />
+
+en bespreek donkere materie, donkere energie en een fotongas (photon gas). [Het boek drukt het linkerlid af als $d\ln\rho/da$; de afgeleide naar $\ln a$ is degene die gelijk is aan $-3(1 + w)$.]
+
+<Part label="A" points={3}>
+
+Toon het aan, en bepaal hoe $\rho$ afhangt van $a$ bij constante $w$. Beoordeel jezelf met de uitwerking.
+
+<Hint>
+
+De eerste hoofdwet van de thermodynamica (first law of thermodynamics) voor een meebewegend volume (comoving volume) $V \propto a^3$ zonder warmtestroom: $d(\rho V) = -p\,dV$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Als een meebewegend volume uitdijt, verandert zijn energie met de arbeid die zijn druk verricht.
+
+<Step title="De afleiding">
+
+$d(\rho a^3) = -p\,d(a^3)$ geeft $a^3d\rho + 3\rho a^2da = -3w\rho a^2da$, dus $d\rho/\rho = -3(1 + w)\,da/a$, dat wil zeggen $d\ln\rho/d\ln a = -3(1 + w)$. Voor constante $w$ is $\rho \propto a^{-3(1 + w)}$. (Hetzelfde volgt uit de vloeistofvergelijking $\dot\rho + 3H(\rho + p) = 0$, die uit de twee vergelijkingen van Friedmann volgt.)
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Materie, $w = 0$: $a^{-3}$, uitsluitend de verdunning door het volume. De les [Kosmologie uit symmetrie](/courses/8-962/frw-cosmology-from-symmetry) van 8.962 leidt dezelfde wet af uit energiebehoud in de algemene relativiteitstheorie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={2}>
+
+Hoe verandert in een heelal van materie en straling de verhouding van de stralingsdichtheid tot de materiedichtheid met de schaalfactor?
+
+<Answer id="e8-ratio" label="De verhouding van de stralingsdichtheid tot de materiedichtheid:" choices={["Groeit als a, dus straling neemt het op late tijdstippen over", "Daalt als 1/a, dus straling domineerde op vroege tijdstippen", "Blijft constant, want beide verdunnen met het volume", "Daalt als 1/a², één factor voor het volume, één voor de roodverschuiving"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Vergelijk de exponenten voor $w = 1/3$ en $w = 0$.
+
+<Step title="De gevallen">
+
+Donkere materie, zonder druk ($w = 0$): $\rho \propto a^{-3}$. Fotonen ($w = 1/3$): $a^{-4}$, waarbij de extra factor $1/a$ de roodverschuiving van de energie van elk foton is. Dus straling gedeeld door materie verloopt als $a^{-1}$: vroeg domineerde straling, later materie. Donkere energie in de vorm van een kosmologische constante (cosmological constant), met $w = -1$: de exponent is 0, en de dichtheid blijft dezelfde hoeveel de ruimte ook uitdijt, dus ze wint op late tijdstippen. Voor $w < -1$ (de "Big Rip" van het boek, pagina 179) groeit de dichtheid zelfs.
+
+</Step>
+
+<Step title="Een opmerking over $w = 1$">
+
+Het boek noemt $w = 1$ "een ideaal gas, bij constante temperatuur" (pagina 179). Onze opmerking: een ideaal gas bij constante temperatuur heeft wel $p \propto \rho$, maar met $w = kT/mc^2$, piepklein voor elk gas van niet-relativistische deeltjes (het gedraagt zich als materie). $w = 1$, druk gelijk aan energiedichtheid, is de stijfste vloeistof (stiffest fluid); een scalair veld (scalar field) met uitsluitend kinetische energie en geen potentiaal heeft die waarde (zijn dichtheid en druk in de les over kwintessens zijn dan gelijk), en de dichtheid daarvan daalt als $a^{-6}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={2}>
+
+(Onze toevoeging.) Een donkere energie met constante $w = -0.8$ (onze keuze): hoeveel keer zo dicht was ze bij roodverschuiving $z = 2$ als vandaag (tolerantie 1%)?
+
+<Answer id="e8-z2" label="$\rho(z = 2)/\rho_0$:" value="1.933" tolerance="1%" calc="e8-z2" />
+
+<Solution>
+
+**Het idee.** $a = 1/(1 + z)$, dus $\rho/\rho_0 = (1 + z)^{3(1 + w)}$.
+
+<Step title="Het getal">
+
+$3^{3 \times 0.2} = 3^{0.6} = 1.933$: bijna twee keer zo dicht, tegen $3^3 = 27$ keer voor materie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="D" points={3}>
+
+(Onze toevoeging.) Een vlak heelal bevat materie, met dichtheidsparameter $\Omega_{m,0}$, en een donkere energie met constante $w$, met $1 - \Omega_{m,0}$ (straling verwaarloosd). Bepaal de roodverschuiving $z_\text{eq}$ waarbij hun dichtheden gelijk waren.
+
+<Hint>
+
+De verhouding van de dichtheid van de donkere energie tot de materiedichtheid verloopt als $a^{-3w}$, en is vandaag $(1 - \Omega_{m,0})/\Omega_{m,0}$.
+
+</Hint>
+
+<Answer id="e8-zeq" label="$z_\text{eq} =$" expr="((1 - W)/W)^(-1/(3*w)) - 1"
+  vars={{ W: [0.2, 0.4], w: [-0.95, -0.6] }}
+  names={{ W: "\\Omega_{m,0}" }}
+  mistakes={[
+    { expr: "((1 - W)/W)^(1/(3*w)) - 1", hint: "Controleer het teken: voor w < 0 verdunt de donkere energie langzamer dan materie, dus terug in de tijd haalt de materie de donkere energie in, en z_eq moet positief zijn." },
+    { expr: "((1 - W)/W)^(-1/(3*(1 + w))) - 1", hint: "Je gebruikte de eigen verdunningsexponent van de donkere energie. De verhouding tot materie verloopt als a^(−3w), omdat materie zelf afneemt als a^(−3)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Stel $\rho_w/\rho_m = \frac{1 - \Omega_{m,0}}{\Omega_{m,0}}(1 + z)^{3w} = 1$.
+
+<Step title="De roodverschuiving">
+
+<Formula label="Roodverschuiving van de gelijkheid van materie en donkere energie" tex="1 + z_\text{eq} = \left(\frac{1 - \Omega_{m,0}}{\Omega_{m,0}}\right)^{-1/3w}" cite="mit" at="Exercise 8.1, p. 180 (our own addition)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor een kosmologische constante, $w = -1$, en $\Omega_{m,0} = 0.3$: $1 + z_\text{eq} = (7/3)^{1/3} = 1.326$, $z_\text{eq} = 0.33$. Voor $w = -0.8$: $(7/3)^{1/2.4} = 1.423$, $z_\text{eq} = 0.42$: een donkere energie die dichter bij $w = 0$ ligt, verdunt meer als materie, dus de twee waren verder in het verleden gelijk.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
