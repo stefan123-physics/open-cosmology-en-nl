@@ -86,3 +86,7 @@ Accepted for the 8.962 course standard (English → Dutch). Shared terms agree w
 | English | Mirrored the orchestrator's fix to the English page (translatedFrom "bd071eb01bdc"): the summary, both leadsTo lines, the WorkedExample title "Hoe klein is $\Phi$ aan het aardoppervlak?", the step title "De grootte van $\Phi$" and the Plot caption now have their maths in dollar signs with the English TeX (backslashes doubled in YAML, single in JSX attributes). |
 
 parity.py: OK. spotcheck.py: one hit, "term is nul (niets hangt van … af)", a false alarm (an ordinary aside, not a term bracket); no plain-text maths left. No em dash. status: draft.
+
+## Later fix (2026-12-04, Account B)
+
+- "coördinaattijd" became "de coördinatentijd", the course form from the TERMEN row of 2026-12-01 (used on the 8.286 pages), as the review of 8.962 Problem Set 2 found.
