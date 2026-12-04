@@ -4637,3 +4637,19 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | Coriolis deflection; swing plane | de coriolisafbuiging; het slingervlak |
 | northern / southern hemisphere | het noordelijk / zuidelijk halfrond |
 | operator identity; double cross product | de operatoridentiteit; het dubbele uitproduct |
+| products of inertia | de deviatiemomenten |
+| unbalanced wheel; bearings; tilted dumbbell | het ongebalanceerde wiel; de lagers; de scheve halter |
+| characteristic equation; single / double root | de karakteristieke vergelijking; de enkelvoudige / dubbele wortel |
+| perpendicular axis rule; surface density | de regel van de loodrechte assen; de oppervlaktedichtheid |
+| edge (of a plate / of a cube) | de rand / de ribbe |
+| unstable (rotation, motion) | instabiel ("labiel" only for an equilibrium or rest position) |
+| intermediate axis; intermediate frame (Euler turns) | de tussenliggende as; het tussenliggende assenstelsel |
+| tennis racket theorem | de tennisracketstelling (de stelling van de tussenliggende as) |
+| uniform box; long / width / thickness axis | het homogene blok; de lengteas / breedteas / dikteas |
+| (no sum) | (geen sommatie), matching "de sommatieconventie" (A, 2026-12-04) |
+| precession time; instantaneous axis | de precessietijd; de momentane draaias |
+| right circular cone; tip / base; line of contact | de rechte cirkelkegel; de top / het grondvlak; de contactlijn |
+| pivots (axle supports); suspension pivot | de draaipunten; het ophangpunt |
+| dynamic imbalance; centroid (of a triangle) | de dynamische onbalans; het zwaartepunt |
+| Lagrange's equation (with generalized forces) | de vergelijking van Lagrange |
+| smaller by a factor θ ≪ 1 | "bevat een extra factor θ" (never "θ keer zo klein": that divides) |

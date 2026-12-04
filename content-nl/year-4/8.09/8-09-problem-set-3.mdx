@@ -1,0 +1,972 @@
+---
+translatedFrom: "74f321ccd6be"
+status: reviewed
+title: "Opgavenset 3: De rotatiehoek, de slinger van Foucault, de hoeken van Euler, een schijf met een puntmassa en een rollende kegel"
+summary: "Vijf opgaven over starre lichamen (rigid bodies) en roterende coördinaten (rotating coordinates). Maak het bewijs van de stelling van Euler (Euler's theorem) af door reële assen te vinden waarin een rotatiematrix (rotation matrix) haar rotatiehoek (rotation angle) laat zien. Beschrijf een slinger van Foucault (Foucault pendulum) in coördinaten die met de Aarde meedraaien, en bepaal hoe zijn slingervlak (plane of swing) beweegt. Werk de hoeksnelheid (angular velocity) uit in de hoeken van Euler (Euler angles), in het lichaam en in de ruimte, en leid een van de vergelijkingen van Euler (Euler's equations) af uit de vergelijking van Lagrange (Lagrange's equation). Bepaal de traagheidstensor (inertia tensor) en de hoofdassen (principal axes) van een schijf (disk) met een puntmassa (point mass) op haar rand (rim), en haar impulsmoment (angular momentum) als ze om een vaste as draait. Bepaal de traagheidstensoren en de kinetische energie (kinetic energy) van een kegel (cone) die over een tafel rolt."
+---
+
+Deze set oefent de vier lessen over de eerste paragrafen van hoofdstuk 2 van de aantekeningen: paragraaf 2.1 over [coördinaten van een star lichaam, de hoeken van Euler en de stelling van Euler](/courses/8-09/rigid-body-coordinates-euler-angles), paragraaf 2.2 over [roterende coördinaten en de corioliskracht](/courses/8-09/rotating-frames-coriolis-force) (Coriolis force), paragraaf 2.3 over [de traagheidstensor](/courses/8-09/moment-of-inertia-tensor) en paragraaf 2.4 over [de vergelijkingen van Euler](/courses/8-09/euler-equations-rigid-body). De opgaven volgen Problem Set 3 van MIT, in onze eigen woorden en in de volgorde van MIT. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf. Het advies van het blad geldt overal: volgt een resultaat uit symmetrie (symmetry), gebruik dan de symmetrie.
+
+Een paar dingen om te weten over de bron. Het blad heeft gedrukte paginanummers; de opgaven staan op de pagina's 2 tot en met 4, hieronder geciteerd als "p. 2" enzovoort. De aantekeningen worden geciteerd met hun gedrukte paginanummer en vergelijkingsnummer. De twee figuren van het blad (de coördinaten van de slinger en de schijf) zijn gemarkeerd met "Image by MIT OpenCourseWare"; ze zijn hier in woorden beschreven, niet overgenomen. Het blad verwijst in de Opgaven 3 en 5 naar een leerboek over mechanica; die verwijzingen zijn weggelaten, omdat elke opgave ook zonder die verwijzingen volledig is gesteld, en de hints zeggen wat er nodig is.
+
+Sommige keuzes zijn van ons, elk gemarkeerd waar ze staan:
+
+- in Opgave 1: het teken van de tweede reële as, dat vastlegt in welke richting de rotatiehoek wordt geteld;
+- in Opgave 2: de oorsprong van de assen ligt in het ophangpunt (pivot), en $\phi$ wordt geteld vanaf $\hat x$ (oost) naar $\hat y$ (noord), tegen de klok in gezien van bovenaf (de figuur van het blad telt hem vanaf $\hat y$, met de klok mee; de uitwerking van Opgave 2(b) vergelijkt de twee);
+- in Opgave 4: de draairichting en de plaats van de puntmassa bij $t = 0$;
+- in Opgave 5: de richting van de $z$-as (omhoog) en van de $y$-as, van de top (tip) naar het grondvlak (base), en de lezing van "keert in een tijd $\tau$ terug naar zijn oorspronkelijke positie" als één volle omwenteling van de contactlijn (line of contact).
+
+Sommige vakken zijn onze toevoegingen, elk gemarkeerd waar ze staan: de rotatiehoek en de as van een gegeven matrix in Opgave 1(c), de precessietijd (precession time) op de breedtegraad (latitude) van Parijs in Opgave 2(b), de gegeneraliseerde kracht (generalized force) in Opgave 3(c), de massa van de kegel en de momentane draaias (instantaneous axis) en de grootte van de hoeksnelheid in Opgave 5, en elk keuzevak.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat, in de eenheid die de vraag noemt. Een formulevak neemt gewone tekst aan, bijvoorbeeld `3/8*M*R^2`, en accepteert elke juiste schrijfwijze van het antwoord. Het behandelt zijn letters als onafhankelijk, dus elke vraag zegt welke letters je typt: `M` en `R` voor de schijf, `omega` voor $\omega$, `t` voor de tijd, `I1`, `I2`, `I3` voor de hoofdtraagheidsmomenten (principal moments), `w1`, `w2`, `w3` voor $\omega_1$, $\omega_2$, $\omega_3$, en `rho`, `h`, `alpha`, `tau` voor de kegel. Hoeken zijn in radialen: typ `tan(alpha)` en `cos(alpha)`.
+
+Geef een getalantwoord in 3 significante cijfers (significant figures) en reken in tussenstappen met 4; een antwoord met maar 2 significante cijfers wordt misschien geaccepteerd, misschien niet. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+De punten per opgave zijn die van MIT; hun verdeling over de onderdelen van de Opgaven 1 tot en met 5 is ook van MIT. In een aantal onderdelen moet je iets aantonen. Die onderdelen hebben geen vak, of alleen een klein vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De afspraken zijn die van de aantekeningen en de lessen. De traagheidstensor is $I_{ab} = \sum_i m_i\left(\delta_{ab}\,r_i^2 - r_{ia}r_{ib}\right)$, dus hebben zijn elementen buiten de diagonaal (off-diagonal entries) een minteken. De hoeken van Euler $\phi$, $\theta$, $\psi$ zijn de draaiingen om $z$, dan om de nieuwe $x$-as (de knopenlijn), dan om de nieuwe $z$-as, en $U = U_\psi U_\theta U_\phi$ zet de componenten (components) van een vector in de vaste assen (fixed axes) om in zijn componenten in de lichaamsassen (body axes). Een punt boven een symbool betekent $d/dt$. Een kruisje (dagger) $\dagger$ betekent complex geconjugeerd (complex conjugate) en getransponeerd (transpose).
+
+## Opgave 1
+
+<Exercise id="p1" title="De rotatiehoek in de stelling van Euler" points={10} mit="Problem 1">
+
+De les over de stelling van Euler laat zien dat elke rotatie $U$ (een reële orthogonale matrix met determinant 1) een as onveranderd laat. Deze opgave maakt het argument af: ze laat zien dat de hoek $\Phi$ in de eigenwaarden (eigenvalues) echt de hoek is van een rotatie om die as.
+
+De opzet, zoals het blad die in herinnering brengt: $\vec r\,' = U\vec r$, en de eigenvectoren (eigenvectors) $\vec\xi_i$ van $U$ voldoen aan
+
+<Formula label="Opgave 1: eigenwaarden en eigenvectoren van een rotatie" tex="U\vec\xi_i = \lambda_i\,\vec\xi_i, \qquad \lambda_1 = e^{i\Phi}, \quad \lambda_2 = e^{-i\Phi}, \quad \lambda_3 = 1, \qquad \vec\xi_i^{\,\dagger}\cdot\vec\xi_j = \delta_{ij}" cite="mit" at="Problem 1, p. 2" />
+
+met $\Phi \neq 0$. De derde eigenvector is reëel, $\vec\xi_3^{\,*} = \vec\xi_3$; de andere twee zijn complex en elkaars geconjugeerde, $\vec\xi_1^{\,*} = \vec\xi_2$. De matrix $X$ met kolommen $\vec\xi_1$, $\vec\xi_2$, $\vec\xi_3$ is unitair (unitary), $X^\dagger = X^{-1}$, en ze diagonaliseert $U$:
+
+<Formula label="Opgave 1: $X$ diagonaliseert $U$" tex="X^\dagger U X = \begin{pmatrix} \lambda_1 & 0 & 0 \\ 0 & \lambda_2 & 0 \\ 0 & 0 & \lambda_3 \end{pmatrix}" cite="mit" at="Problem 1, p. 2" />
+
+(vergelijk vergelijking (2.15) van de aantekeningen). Omdat $U\vec\xi_3 = \vec\xi_3$, ligt de as langs de reële vector $\vec\xi_3$, en die nemen we als de nieuwe $z$-as.
+
+<Part label="a" points={4}>
+
+De voor de hand liggende keuze voor de andere twee assen zou $\vec\xi_1$ en $\vec\xi_2$ zijn: met $\vec r = X\vec s$ bevat de vector $\vec s$ de componenten van $\vec r$ langs $\vec\xi_1$, $\vec\xi_2$, $\vec\xi_3$. Maar $\vec\xi_1$ en $\vec\xi_2$ zijn complex, dus ze kunnen geen assen zijn in de reële ruimte. Bepaal twee reële vectoren $\vec\xi_a$ en $\vec\xi_b$, lineaire combinaties (linear combinations) van $\vec\xi_1$ en $\vec\xi_2$, zodat $\{\vec\xi_a, \vec\xi_b, \vec\xi_3\}$ een orthonormaal stelsel (orthonormal set) is.
+
+<Hint>
+
+Gebruik $\vec\xi_2 = \vec\xi_1^{\,*}$. Welke combinaties van een complexe vector en zijn geconjugeerde zijn reëel?
+
+</Hint>
+
+<Hint>
+
+De som $\vec\xi_1 + \vec\xi_2$ is reëel. Het verschil $\vec\xi_1 - \vec\xi_2$ is zuiver imaginair, dus vermenigvuldig het met $i$. Leg daarna de lengten vast met $\vec\xi_i^{\,\dagger}\cdot\vec\xi_j = \delta_{ij}$.
+
+</Hint>
+
+<Answer id="p1a-pair" label="Een reëel orthonormaal paar is:" choices={["(ξ₁ + ξ₂)/2 en i(ξ₁ − ξ₂)/2", "i(ξ₁ + ξ₂)/√2 en (ξ₁ − ξ₂)/√2", "(ξ₁ + ξ₂)/√2 en i(ξ₁ − ξ₂)/√2", "(ξ₁ + ξ₂)/√2 en (ξ₁ − ξ₂)/√2"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Een complexe vector plus zijn geconjugeerde is twee keer zijn reële deel; min zijn geconjugeerde is $2i$ keer zijn imaginaire deel. Beide zijn reëel zodra het tweede met $i$ is vermenigvuldigd.
+
+<Step title="Twee reële vectoren">
+
+Neem
+
+<Formula label="Opgave 1(a): de reële assen" tex="\vec\xi_a = \frac{1}{\sqrt 2}\left(\vec\xi_1 + \vec\xi_2\right), \qquad \vec\xi_b = \frac{i}{\sqrt 2}\left(\vec\xi_1 - \vec\xi_2\right)" cite="mit" at="Problem 1(a), p. 2 (our own solution)" />
+
+Met $\vec\xi_2 = \vec\xi_1^{\,*}$: $\vec\xi_a^{\,*} = (\vec\xi_2 + \vec\xi_1)/\sqrt2 = \vec\xi_a$ en $\vec\xi_b^{\,*} = -i(\vec\xi_2 - \vec\xi_1)/\sqrt2 = \vec\xi_b$. Beide zijn reëel: $\vec\xi_a = \sqrt2\,\mathrm{Re}\,\vec\xi_1$ en $\vec\xi_b = -\sqrt2\,\mathrm{Im}\,\vec\xi_1$. Het totale teken van $\vec\xi_b$ is onze keuze; het andere teken werkt ook en maakt van de rotatie van onderdeel (c) een rotatie over $-\Phi$.
+
+</Step>
+
+<Step title="Orthonormaal">
+
+Met $\vec\xi_i^{\,\dagger}\cdot\vec\xi_j = \delta_{ij}$:
+
+<Formula label="Opgave 1(a): de nieuwe assen zijn orthonormaal" tex="\vec\xi_a^{\,\dagger}\cdot\vec\xi_a = \tfrac12(1 + 1) = 1, \qquad \vec\xi_b^{\,\dagger}\cdot\vec\xi_b = \tfrac{(-i)(i)}{2}(1 + 1) = 1, \qquad \vec\xi_a^{\,\dagger}\cdot\vec\xi_b = \tfrac{i}{2}(1 - 1) = 0" cite="mit" at="Problem 1(a), p. 2 (our own solution)" />
+
+Beide zijn combinaties van $\vec\xi_1$ en $\vec\xi_2$, die orthogonaal zijn op $\vec\xi_3$, dus ze zijn ook zelf orthogonaal op $\vec\xi_3$. Voor reële vectoren is het kruisje gewoon de getransponeerde, dus dit zijn gewone inproducten (dot products).
+
+</Step>
+
+<Step title="Controle">
+
+Zonder de factor $i$ zou de tweede vector, $(\vec\xi_1 - \vec\xi_2)/\sqrt2 = \sqrt2\,i\,\mathrm{Im}\,\vec\xi_1$, zuiver imaginair zijn. Met $1/2$ in plaats van $1/\sqrt2$ zouden de vectoren de lengte $1/\sqrt2$ hebben.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Schrijf het verband tussen de componenten $\vec u$ van een vector in de basis $\{\vec\xi_a, \vec\xi_b, \vec\xi_3\}$ en zijn componenten $\vec s$ in de basis $\{\vec\xi_1, \vec\xi_2, \vec\xi_3\}$ als een matrix, $\vec u = W\vec s$, en laat zien dat $W$ unitair is.
+
+<Hint>
+
+Schrijf $\vec r = s_1\vec\xi_1 + s_2\vec\xi_2 + s_3\vec\xi_3 = u_a\vec\xi_a + u_b\vec\xi_b + u_3\vec\xi_3$, vul onderdeel (a) in en vergelijk de coëfficiënten van $\vec\xi_1$ en $\vec\xi_2$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Druk de nieuwe basis uit in de oude, en los daarna op naar de nieuwe componenten.
+
+<Step title="De matrix">
+
+Het vergelijken van de coëfficiënten geeft $s_1 = (u_a + i u_b)/\sqrt2$ en $s_2 = (u_a - i u_b)/\sqrt2$, $s_3 = u_3$. Oplossen naar $\vec u$:
+
+<Formula label="Opgave 1(b): de verandering van de componenten" tex="\vec u = W\vec s, \qquad W = \frac{1}{\sqrt 2}\begin{pmatrix} 1 & 1 & 0 \\ -i & i & 0 \\ 0 & 0 & \sqrt 2 \end{pmatrix}" cite="mit" at="Problem 1(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Unitair">
+
+Vermenigvuldig $W$ met $W^\dagger$ (transponeren en dan conjugeren, dus $-i$ en $i$ wisselen van teken). De eerste rij met zichzelf geeft $\frac12(1 + 1) = 1$, de tweede rij met zichzelf $\frac12\left((-i)(i) + (i)(-i)\right) = 1$, de eerste met de tweede $\frac12\left(1\cdot i + 1\cdot(-i)\right) = 0$, en de derde rij staat los van de rest:
+
+<Formula label="Opgave 1(b): $W$ is unitair" tex="W W^\dagger = \frac{1}{2}\begin{pmatrix} 1 & 1 & 0 \\ -i & i & 0 \\ 0 & 0 & \sqrt 2 \end{pmatrix}\begin{pmatrix} 1 & i & 0 \\ 1 & -i & 0 \\ 0 & 0 & \sqrt 2 \end{pmatrix} = 1" cite="mit" at="Problem 1(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Een unitaire matrix zet de ene orthonormale basis om in een andere, zoals het hier ook moet: beide bases zijn orthonormaal. Haar determinant, $\frac12(i + i) = i$, heeft modulus 1.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+De nieuwe coördinaten zijn $\vec u = W\vec s = WX^\dagger\vec r$. Schrijf de rotatie $\vec r\,' = U\vec r$ als $\vec u\,' = \tilde U\vec u$, en laat zien dat $\tilde U$ een standaardrotatiematrix is met rotatiehoek $\Phi$. Het blad eindigt met een opmerking: het spoor (trace) is in elke basis hetzelfde, $\mathrm{Tr}\,U = \mathrm{Tr}\,\tilde U = 1 + 2\cos\Phi$, dus de hoek van elke rotatiematrix is af te lezen aan haar spoor.
+
+Gebruik die opmerking daarna op een matrix van onszelf (onze toevoeging). De matrix hieronder zet de componenten $(x, y, z)$ om in $(z, x, y)$:
+
+<Formula label="Opgave 1(c): een matrix van onszelf" tex="P = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}" cite="mit" at="Problem 1, p. 2 (our own example)" />
+
+Bepaal haar rotatiehoek tussen $0°$ en $180°$, en haar as.
+
+<Hint>
+
+$\vec r = X\vec s$ en $\vec s = W^\dagger\vec u$, dus $\vec r = XW^\dagger\vec u$. Vul dat in in $\vec u\,' = WX^\dagger\vec r\,'$ met $\vec r\,' = U\vec r$.
+
+</Hint>
+
+<Hint>
+
+Het midden van het product, $X^\dagger U X$, is de diagonaalmatrix van de eigenwaarden. Alleen het blok van $2\times2$ linksboven vraagt werk: schrijf $e^{\pm i\Phi} = \cos\Phi \pm i\sin\Phi$.
+
+</Hint>
+
+<Hint>
+
+Voor $P$: haar spoor geeft $\cos\Phi$. De as is de vector die $P$ onveranderd laat.
+
+</Hint>
+
+<Answer id="p1c-angle" label="Rotatiehoek van $P$:" value="120" unit="graden" tolerance="1%" calc="p1c-angle" />
+
+<Answer id="p1c-axis" label="As van $P$:" choices={["langs (1, 1, 1)", "langs (0, 0, 1)", "langs (1, −1, 0)", "langs (1, 0, −1)"]} answer={0} />
+
+<Solution>
+
+**Het idee.** In de nieuwe coördinaten is de rotatie $\tilde U = W(X^\dagger U X)W^\dagger$, en $W$ maakt van de twee complexe fasen een cosinus en een sinus.
+
+<Step title="De rotatie in de nieuwe coördinaten">
+
+Met $\vec r = XW^\dagger\vec u$ is
+
+<Formula label="Opgave 1(c): de rotatie in de reële coördinaten" tex="\vec u\,' = WX^\dagger U\vec r = WX^\dagger U X W^\dagger\,\vec u \equiv \tilde U\vec u, \qquad \tilde U = W\,\mathrm{diag}\!\left(e^{i\Phi}, e^{-i\Phi}, 1\right)W^\dagger" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Uitvermenigvuldigen">
+
+Het element linksboven is $\frac12\left(e^{i\Phi} + e^{-i\Phi}\right) = \cos\Phi$. Het element in rij 1, kolom 2 is $\frac12\left(e^{i\Phi}\cdot i + e^{-i\Phi}\cdot(-i)\right) = \frac{i}{2}\cdot 2i\sin\Phi = -\sin\Phi$; het element in rij 2, kolom 1 is $+\sin\Phi$, en het element in rij 2, kolom 2 is $\cos\Phi$. Dus
+
+<Formula label="Opgave 1(c): een standaardrotatie" tex="\tilde U = \begin{pmatrix} \cos\Phi & -\sin\Phi & 0 \\ \sin\Phi & \cos\Phi & 0 \\ 0 & 0 & 1 \end{pmatrix}" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+een rotatie over de hoek $\Phi$ om de derde as, $\vec\xi_3$. Ze is reëel, zoals het hoort: $\vec u$ bevat de componenten van een reële vector langs reële assen. Met het andere teken van $\vec\xi_b$ veranderen de sinussen van teken, een rotatie over $-\Phi$, en dat is dezelfde rotatie, gezien vanaf het andere uiteinde van de as.
+
+</Step>
+
+<Step title="De matrix $P$">
+
+$\mathrm{Tr}\,P = 0 = 1 + 2\cos\Phi$, dus $\cos\Phi = -\frac12$ en $\Phi = 120°$. $P$ laat $(1, 1, 1)$ onveranderd, dus de as ligt langs $(1, 1, 1)$. Langs die as bekeken liggen de drie coördinaatassen $120°$ uit elkaar, en $P$ brengt elk ervan naar de volgende.
+
+</Step>
+
+<Step title="Controle">
+
+Het spoor van $\tilde U$ is $2\cos\Phi + 1$, het spoor van de diagonaalvorm, zoals de opmerking van het blad zegt. Haar determinant is $\cos^2\Phi + \sin^2\Phi = 1$. Voor $P$ geven drie draaiingen de identiteit, $P^3 = 1$, en drie draaiingen van $120°$ maken samen $360°$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De slinger van Foucault en het corioliseffect (Coriolis effect)" points={13} mit="Problem 2">
+
+Een massa $m$ hangt aan een lange massaloze staaf (massless rod) met lengte $\ell$ in een toren op breedtegraad $\lambda$. De beweging ervan wordt beschreven in assen die vastzitten aan de Aarde, die draait met hoeksnelheid $\omega$. De figuur van het blad legt de assen vast: $\hat z$ staat loodrecht op het aardoppervlak (omhoog), $\hat y$ wijst naar het noorden langs de meridiaan (meridian), en dus wijst $\hat x = \hat y\times\hat z$ naar het oosten. De oorsprong ligt in het ophangpunt. Het slingergewicht (bob) bevindt zich in
+
+<Formula label="Opgave 2: de plaats van het slingergewicht" tex="\vec r = \ell\left(\sin\theta\cos\phi,\ \sin\theta\sin\phi,\ -\cos\theta\right)" cite="mit" at="Problem 2, p. 3 (our choice of origin and of the sense of φ)" />
+
+De figuur van het blad geeft $\theta$ aan bij het ophangpunt, tussen de staaf en de verticaal eronder, zoals wij doen; onze keuze is om de oorsprong van de assen in het ophangpunt te leggen. We tellen $\phi$ vanaf $\hat x$ (oost) naar $\hat y$ (noord), tegen de klok in gezien van bovenaf (onze keuze; de figuur van het blad telt hem vanaf $\hat y$ naar het slingervlak, met de klok mee gezien van bovenaf). De hoeksnelheid van de Aarde heeft een noordwaarts en een opwaarts deel: $\vec\omega = \omega(0, \cos\lambda, \sin\lambda)$.
+
+<Part label="a" points={9}>
+
+De snelheid gezien vanuit een inertiaalstelsel (inertial frame) is $\vec v + \vec\omega\times(R_e\hat z + \vec r)$, waarin $\vec v$ de snelheid is in het stelsel van de Aarde en $R_e$ de straal van de Aarde. Dus
+
+<Formula label="Opgave 2(a): de lagrangiaan (Lagrangian) in het stelsel van de Aarde" tex="L = \frac{m}{2}\left[\vec v + \vec\omega\times\left(\vec r + R_e\hat z\right)\right]^2 - V" cite="mit" at="Problem 2(a), p. 3" />
+
+met $V$ de potentiële energie (potential energy) van de zwaartekracht (gravity) dicht bij het oppervlak; de luchtweerstand (air resistance) wordt verwaarloosd. Dit is de lagrangiaan van vergelijking (2.25) van de aantekeningen, met de oorsprong verplaatst naar het aardoppervlak. Schrijf alles uit in $\theta$, $\phi$ en de vaste hoek $\lambda$, en leid de bewegingsvergelijkingen (equations of motion) van de slinger af. Neem vanaf het begin alleen termen tot en met de eerste orde (first order) in $\omega$ mee. De term die evenredig is met $\omega R_e$ mag je weglaten: het is een totale tijdsafgeleide (total time derivative).
+
+<Hint>
+
+Tot op de eerste orde in $\omega$ is $L = \frac{m}{2}\vec v^{\,2} + m\,\vec v\cdot(\vec\omega\times\vec r) - V$, plus de term met $\omega R_e$. Schrijf de middelste term om als $m\,\vec\omega\cdot(\vec r\times\vec v)$.
+
+</Hint>
+
+<Hint>
+
+$\vec v^{\,2} = \ell^2(\dot\theta^2 + \sin^2\theta\,\dot\phi^2)$ en $V = -mg\ell\cos\theta$. Van $\vec r\times\vec v$ heb je alleen de $y$- en de $z$-component nodig, omdat $\omega_x = 0$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Werk het kwadraat uit, neem de term mee die lineair is in $\omega$, en schrijf die als $m\,\vec\omega\cdot(\vec r\times\vec v)$: de rotatie koppelt aan het impulsmoment van het slingergewicht om het ophangpunt.
+
+<Step title="De lagrangiaan tot op de eerste orde">
+
+De term $m R_e\,\vec v\cdot(\vec\omega\times\hat z) = mR_e\omega\cos\lambda\,\dot x$ is de tijdsafgeleide van $mR_e\omega\cos\lambda\,x$, dus hij verandert geen enkele bewegingsvergelijking. De termen die kwadratisch zijn in $\omega$ (de centrifugale termen) worden weggelaten. Met $\vec r\times\vec v$ uitgewerkt uit de plaats van het slingergewicht is
+
+<Formula label="Opgave 2(a): de lagrangiaan in $\theta$ en $\phi$" tex="L = \frac{m\ell^2}{2}\left(\dot\theta^2 + \sin^2\theta\,\dot\phi^2\right) + m\ell^2\omega\left[\sin\lambda\,\sin^2\theta\,\dot\phi + \cos\lambda\left(\sin\theta\cos\theta\sin\phi\,\dot\phi - \cos\phi\,\dot\theta\right)\right] + mg\ell\cos\theta" cite="mit" at="Problem 2(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De vergelijking voor $\theta$">
+
+De vergelijking van Lagrange voor $\theta$, gedeeld door $m\ell^2$:
+
+<Formula label="Opgave 2(a): de vergelijking voor $\theta$" tex="\ddot\theta - \sin\theta\cos\theta\,\dot\phi^2 + \frac{g}{\ell}\sin\theta - 2\omega\sin\theta\left(\sin\lambda\cos\theta - \cos\lambda\sin\theta\sin\phi\right)\dot\phi = 0" cite="mit" at="Problem 2(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De vergelijking voor $\phi$">
+
+De vergelijking van Lagrange voor $\phi$, gedeeld door $m\ell^2$:
+
+<Formula label="Opgave 2(a): de vergelijking voor $\phi$" tex="\frac{d}{dt}\left(\sin^2\theta\,\dot\phi\right) + 2\omega\sin\theta\left(\sin\lambda\cos\theta - \cos\lambda\sin\theta\sin\phi\right)\dot\theta = 0" cite="mit" at="Problem 2(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Met $\omega = 0$ zijn dit de vergelijkingen van een sferische slinger (spherical pendulum). De factor tussen haakjes $\sin\lambda\cos\theta - \cos\lambda\sin\theta\sin\phi$ is $-\hat\omega\cdot\hat r$: de component van de rotatie van de Aarde langs de staaf, van het slingergewicht omhoog naar het ophangpunt. Dat is wat je verwacht. De snelheid $\vec v$ staat loodrecht op de staaf. Het deel van $\vec\omega$ dat loodrecht op de staaf staat, geeft een corioliskracht $-2m\vec\omega\times\vec v$ langs de staaf, en die kracht vangt de staaf op; alleen het deel van $\vec\omega$ langs de staaf duwt het slingergewicht opzij. We hebben beide vergelijkingen gecontroleerd met een computeralgebraprogramma (computer algebra program) toen we deze pagina schreven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Omdat $\ell$ groot is, is de uitslag klein. Gebruik de kleinehoekbenadering (small-angle approximation) voor $\theta$ om de vergelijkingen van onderdeel (a) te vereenvoudigen, en laat zien dat het slingervlak draait met de hoeksnelheid $\omega\sin\lambda$. (Het blad schrijft $\dot\phi = \omega\sin\lambda$, met zijn $\phi$ met de klok mee geteld; met de onze is het teken min.)
+
+Daarna twee vakken van onszelf. Neem $\omega = 7.29\times 10^{-5}$ s⁻¹, één omwenteling van de Aarde in een siderische dag (sidereal day), en de breedtegraad van Parijs, $\lambda = 48.85°$.
+
+<Hint>
+
+Bij kleine $\theta$ is $\sin\theta \approx \theta$ en $\cos\theta \approx 1$. De termen met $\cos\lambda$ hebben één macht van $\theta$ meer dan die met $\sin\lambda$: laat ze weg.
+
+</Hint>
+
+<Hint>
+
+De vergelijking voor $\phi$ wordt een totale tijdsafgeleide. Welke grootheid is behouden (conserved), en wat is ze voor een slinger die door de verticaal slingert?
+
+</Hint>
+
+<Answer id="p2b-sense" label="Van bovenaf gezien op het noordelijk halfrond (northern hemisphere) draait het slingervlak:" choices={["tegen de klok in, met de Aarde mee", "het draait niet bij kleine hoeken", "met de klok mee, tegen het draaien van de Aarde in", "eerst tegen de klok in, daarna met de klok mee"]} answer={2} />
+
+<Answer id="p2b-time" label="Tijd waarin het slingervlak in Parijs een volle $360°$ draait:" value="31.8" unit="uur" tolerance="1%" calc="p2b-time" />
+
+<Solution>
+
+**Het idee.** Bij kleine hoeken telt alleen het verticale deel van $\vec\omega$, en de vergelijking voor $\phi$ zegt dat een combinatie van $\theta$ en $\dot\phi$ behouden is. Voor een slingering door de verticaal is die combinatie nul, en dat legt $\dot\phi$ vast.
+
+<Step title="Kleine hoeken">
+
+Met $\sin\theta \approx \theta$, $\cos\theta \approx 1$ en de termen met $\cos\lambda$ weggelaten (ze bevatten een extra factor $\theta$):
+
+<Formula label="Opgave 2(b): de vergelijkingen voor kleine hoeken" tex="\ddot\theta - \theta\,\dot\phi^2 + \frac{g}{\ell}\,\theta - 2\omega\sin\lambda\,\theta\,\dot\phi = 0, \qquad \frac{d}{dt}\left[\theta^2\left(\dot\phi + \omega\sin\lambda\right)\right] = 0" cite="mit" at="Problem 2(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De precessie">
+
+Dus $\theta^2(\dot\phi + \omega\sin\lambda)$ is constant. Een slinger die vanuit de verticaal met een zijwaartse duw wordt gestart, gaat door $\theta = 0$, dus de constante is nul. Een slinger die vanuit rust wordt losgelaten, heeft de kleine constante $\theta_0^2\,\omega\sin\lambda$: zijn baan is een heel smalle ellips, en zijn vlak draait met dezelfde hoeksnelheid. Met de constante nul:
+
+<Formula label="Opgave 2(b): de precessie van het slingervlak" tex="\dot\phi = -\,\omega\sin\lambda" cite="mit" at="Problem 2(b), p. 3 (our own solution, with our φ)" />
+
+Vul dit in in de vergelijking voor $\theta$: $\dot\phi^2 + 2\omega\sin\lambda\,\dot\phi = -\omega^2\sin^2\lambda$, van de tweede orde in $\omega$, dus $\ddot\theta + (g/\ell)\theta = 0$. Het slingergewicht slingert als een gewone slinger in een vlak dat draait met de hoeksnelheid $\omega\sin\lambda$ (hier mag $\theta$ van teken wisselen als het slingergewicht door de verticaal gaat, zodat $\phi$ het vlak aangeeft).
+
+</Step>
+
+<Step title="Het teken">
+
+De figuur van het blad meet $\phi$ vanaf $\hat y$ (noord) naar het slingervlak, met de klok mee gezien van bovenaf; in die hoek luidt de beweging $\dot\phi = +\omega\sin\lambda$, zoals het blad en de aantekeningen (paragraaf 2.2, pagina 35) schrijven. Met onze $\phi$ is het $-\omega\sin\lambda$. Beide zeggen: met de klok mee op het noordelijk halfrond.
+
+</Step>
+
+<Step title="De getallen">
+
+Een volle omwenteling van het vlak duurt $2\pi/(\omega\sin\lambda)$. In Parijs is $\sin 48.85° = 0.7530$ en $2\pi/\omega = 23.94$ h, dus de tijd is $23.94/0.7530 = 31.8$ uur.
+
+</Step>
+
+<Step title="Controle">
+
+Op de noordpool, $\lambda = 90°$, blijft het vlak vast in de ruimte terwijl de Aarde er één keer per dag onderdoor draait, en is $\omega\sin\lambda = \omega$. Op de evenaar (equator) is het verticale deel van $\vec\omega$ nul en draait het vlak niet. In het stelsel van de Aarde duwt de corioliskracht een bewegend voorwerp op het noordelijk halfrond naar rechts, dus elke slingering wordt naar rechts afgebogen: met de klok mee gezien van bovenaf, zoals gevonden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="De hoeksnelheid in de hoeken van Euler" points={9} mit="Problem 3">
+
+De hoeken van Euler $\phi$, $\theta$, $\psi$ geven de oriëntatie (orientation) van de lichaamsassen $(x', y', z')$ ten opzichte van de vaste assen $(x, y, z)$, met $\vec r\,' = U\vec r$ en $U = U_\psi U_\theta U_\phi$ (vergelijking (2.5) van de aantekeningen):
+
+<Formula label="Opgave 3: de drie draaiingen van Euler" tex="U = \begin{pmatrix} \cos\psi & \sin\psi & 0 \\ -\sin\psi & \cos\psi & 0 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & \sin\theta \\ 0 & -\sin\theta & \cos\theta \end{pmatrix}\begin{pmatrix} \cos\phi & \sin\phi & 0 \\ -\sin\phi & \cos\phi & 0 \\ 0 & 0 & 1 \end{pmatrix}" cite="reading1" at="Section 2.1, eq. (2.6), p. 31" />
+
+<Part label="a" points={2}>
+
+Laat zien dat de componenten van de hoeksnelheid langs de lichaamsassen gelijk zijn aan
+
+<Formula label="Opgave 3(a): de hoeksnelheid in de lichaamsassen" tex="\begin{aligned} \omega_{x'} &= \dot\phi\sin\theta\sin\psi + \dot\theta\cos\psi \\ \omega_{y'} &= \dot\phi\sin\theta\cos\psi - \dot\theta\sin\psi \\ \omega_{z'} &= \dot\phi\cos\theta + \dot\psi \end{aligned}" cite="mit" at="Problem 3(a), p. 3" />
+
+De aantekeningen geven dit resultaat als vergelijking (2.70) en laten de stappen aan de student over; werk ze uit.
+
+<Hint>
+
+De hoeksnelheid is de som van drie: $\dot\phi$ om de vaste $z$-as, $\dot\theta$ om de knopenlijn (line of nodes), $\dot\psi$ om de $z'$-as van het lichaam. Bepaal de componenten van elk van die drie richtingen in de lichaamsassen.
+
+</Hint>
+
+<Hint>
+
+De knopenlijn is de $x$-as na de eerste draaiing; alleen de laatste draaiing, $U_\psi$, brengt haar naar de lichaamsassen. De vaste $z$-as verandert niet bij de eerste draaiing, dus die komt bij de lichaamsassen via $U_\psi U_\theta$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Hoeksnelheden tellen op als vectoren. Elk van de drie hoeksnelheden hoort bij een bekende as; zet elke as om in lichaamscomponenten met de matrices die erna komen.
+
+<Step title="De drie assen in lichaamscomponenten">
+
+De $z'$-as van het lichaam is $(0, 0, 1)$ in lichaamscomponenten. De knopenlijn is de $x$-as na de eerste draaiing, $(1, 0, 0)$ in die tussenliggende assen, en $U_\psi$ brengt haar naar $(\cos\psi, -\sin\psi, 0)$. De vaste $z$-as, $(0, 0, 1)$, verandert niet onder $U_\phi$; $U_\theta$ brengt die naar $(0, \sin\theta, \cos\theta)$, en $U_\psi$ naar $(\sin\theta\sin\psi, \sin\theta\cos\psi, \cos\theta)$.
+
+</Step>
+
+<Step title="Optellen">
+
+<Formula label="Opgave 3(a): de som" tex="\vec\omega = \dot\phi\begin{pmatrix} \sin\theta\sin\psi \\ \sin\theta\cos\psi \\ \cos\theta \end{pmatrix} + \dot\theta\begin{pmatrix} \cos\psi \\ -\sin\psi \\ 0 \end{pmatrix} + \dot\psi\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}" cite="mit" at="Problem 3(a), p. 3 (our own solution)" />
+
+en dat is het resultaat, regel voor regel.
+
+</Step>
+
+<Step title="Controle">
+
+Als alleen $\psi$ verandert, draait het lichaam om zijn eigen $z'$-as: $\vec\omega = (0, 0, \dot\psi)$. Als alleen $\phi$ verandert, is $|\vec\omega|^2 = \dot\phi^2(\sin^2\theta + \cos^2\theta) = \dot\phi^2$: een draaiing om één as met de hoeksnelheid $\dot\phi$. In ons rekenbestand worden de drie componenten vergeleken met de hoeksnelheid die volgt uit de tijdsafgeleide van de matrix $U$ zelf.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Laat zien dat de componenten van de hoeksnelheid langs de vaste (inertiële) assen gelijk zijn aan
+
+<Formula label="Opgave 3(b): de hoeksnelheid in de vaste assen" tex="\begin{aligned} \omega_x &= \dot\theta\cos\phi + \dot\psi\sin\theta\sin\phi \\ \omega_y &= \dot\theta\sin\phi - \dot\psi\sin\theta\cos\phi \\ \omega_z &= \dot\psi\cos\theta + \dot\phi \end{aligned}" cite="mit" at="Problem 3(b), p. 3" />
+
+Je mag de resultaten van onderdeel (a) en van de lessen gebruiken.
+
+<Hint>
+
+Er zijn twee routes. Zet elk van de drie assen om in vaste componenten, zoals in onderdeel (a) maar met de inverse matrices; of vermenigvuldig de kolom met lichaamscomponenten uit onderdeel (a) met $U^T$, die lichaamscomponenten omzet in vaste componenten.
+
+</Hint>
+
+<Hint>
+
+Op de eerste route: de vaste $z$-as is $(0, 0, 1)$; de knopenlijn is de $x$-as na de eerste draaiing, $(\cos\phi, \sin\phi, 0)$ in vaste componenten; de $z'$-as van het lichaam is de derde rij van $U$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Dezelfde som van drie rotaties als in onderdeel (a), nu met elke as uitgedrukt in de vaste componenten.
+
+<Step title="De drie assen in vaste componenten">
+
+De vaste $z$-as is $(0, 0, 1)$. De knopenlijn is de $x$-as na de draaiing over $\phi$, en dat is $U_\phi^T(1, 0, 0) = (\cos\phi, \sin\phi, 0)$. De $z'$-as van het lichaam is $U^T(0, 0, 1)$, de derde rij van $U$; de laatste draaiing $U_\psi$ verandert de derde rij niet, dus het is de derde rij van $U_\theta U_\phi$, en die is $(\sin\theta\sin\phi, -\sin\theta\cos\phi, \cos\theta)$.
+
+</Step>
+
+<Step title="Optellen">
+
+<Formula label="Opgave 3(b): de som" tex="\vec\omega = \dot\phi\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix} + \dot\theta\begin{pmatrix} \cos\phi \\ \sin\phi \\ 0 \end{pmatrix} + \dot\psi\begin{pmatrix} \sin\theta\sin\phi \\ -\sin\theta\cos\phi \\ \cos\theta \end{pmatrix}" cite="mit" at="Problem 3(b), p. 3 (our own solution)" />
+
+en dat is het resultaat.
+
+</Step>
+
+<Step title="Controle">
+
+De twee stellen formules verwisselen de rollen van $\phi$ en $\psi$ (met een tekenwisseling in de $y$-componenten), zoals het hoort: het lichaam ziet de vaste $z$-as zoals het vaste stelsel de $z'$-as van het lichaam ziet. Beide geven dezelfde lengte, $|\vec\omega|^2 = \dot\phi^2 + \dot\theta^2 + \dot\psi^2 + 2\dot\phi\dot\psi\cos\theta$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Leg de lichaamsassen langs de hoofdassen, zodat $T = \frac12\left(I_1\omega_1^2 + I_2\omega_2^2 + I_3\omega_3^2\right)$ met $\omega_1 = \omega_{x'}$ enzovoort (vergelijking (2.58) van de aantekeningen). Gebruik $\psi$ als gegeneraliseerde coördinaat (generalized coordinate) en leid een van de vergelijkingen van Euler af uit de vergelijking van Lagrange in de vorm met gegeneraliseerde krachten $Q_j$:
+
+<Formula label="Opgave 3(c): de vergelijking van Lagrange met gegeneraliseerde krachten" tex="\frac{d}{dt}\frac{\partial T}{\partial\dot q_j} - \frac{\partial T}{\partial q_j} = Q_j" cite="mit" at="Problem 3(c), p. 4" />
+
+Typ in het vak $\partial T/\partial\psi$, uitgedrukt in `I1`, `I2`, `I3` en `w1`, `w2`, `w3`. Het tweede vak is onze toevoeging.
+
+<Hint>
+
+Uit onderdeel (a): welke van $\omega_1$, $\omega_2$, $\omega_3$ bevatten $\dot\psi$, en hoe veranderen $\omega_1$ en $\omega_2$ als $\psi$ verandert terwijl $\dot\phi$ en $\dot\theta$ vast blijven?
+
+</Hint>
+
+<Hint>
+
+$\partial\omega_1/\partial\psi$ en $\partial\omega_2/\partial\psi$ zijn weer combinaties van $\omega_1$ en $\omega_2$.
+
+</Hint>
+
+<Answer id="p3c-dtdpsi" label="$\partial T/\partial\psi =$" expr="(I1-I2)*w1*w2"
+  vars={{ I1: [1, 2], I2: [3, 4], w1: [0.5, 2], w2: [0.5, 2] }} names={{ w1: "\\omega_1", w2: "\\omega_2" }}
+  mistakes={[
+    { expr: "(I2-I1)*w1*w2", hint: "Controleer de tekens: ∂ω₁/∂ψ = +ω₂ en ∂ω₂/∂ψ = −ω₁ (differentieer sin ψ en cos ψ), dus de term met I₁ is positief en de term met I₂ negatief." },
+    { expr: "0", hint: "T hangt wel van ψ af via ω₁ en ω₂, ook al komt ψ niet voor in ω₃: differentieer sin ψ en cos ψ." }
+  ]} />
+
+<Answer id="p3c-force" label="De gegeneraliseerde kracht $Q_\psi$ is:" choices={["het krachtmoment om de vaste z-as", "het krachtmoment om de knopenlijn", "de grootte van het totale krachtmoment", "het krachtmoment om de z′-as van het lichaam"]} answer={3} />
+
+<Solution>
+
+**Het idee.** $\psi$ draait het lichaam om zijn eigen $z'$-as, dus zijn vergelijking van Lagrange zou de derde vergelijking van Euler moeten zijn, die met het krachtmoment (torque) om die as.
+
+<Step title="De afgeleiden">
+
+Alleen $\omega_3$ bevat $\dot\psi$, met coëfficiënt 1, dus $\partial T/\partial\dot\psi = I_3\omega_3$. Het differentiëren van de formules van onderdeel (a) naar $\psi$ geeft $\partial\omega_1/\partial\psi = \omega_2$, $\partial\omega_2/\partial\psi = -\omega_1$, $\partial\omega_3/\partial\psi = 0$. Dus
+
+<Formula label="Opgave 3(c): de afgeleide naar $\psi$" tex="\frac{\partial T}{\partial\psi} = I_1\omega_1\omega_2 + I_2\omega_2(-\omega_1) = (I_1 - I_2)\,\omega_1\omega_2" cite="mit" at="Problem 3(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De gegeneraliseerde kracht">
+
+De arbeid (work) bij een kleine verandering $\delta\psi$ is $Q_\psi\,\delta\psi$. Een verandering van $\psi$ draait het lichaam over $\delta\psi$ om zijn $z'$-as, dus de arbeid is $\tau_3\,\delta\psi$ en $Q_\psi = \tau_3$, de component van het krachtmoment langs de $z'$-as van het lichaam.
+
+</Step>
+
+<Step title="De vergelijking van Euler">
+
+<Formula label="Opgave 3(c): de derde vergelijking van Euler" tex="I_3\,\dot\omega_3 - (I_1 - I_2)\,\omega_1\omega_2 = \tau_3" cite="mit" at="Problem 3(c), p. 4 (our own solution)" />
+
+Dit is de derde van de vergelijkingen van Euler, vergelijking (2.68) van de aantekeningen:
+
+<Formula label="De vergelijkingen van Euler" tex="I_1\dot\omega_1 - (I_2 - I_3)\,\omega_2\omega_3 = \tau_1, \quad \text{en cyclisch}" cite="reading1" at="Section 2.4, eq. (2.68), p. 44" />
+
+</Step>
+
+<Step title="Controle">
+
+Voor een symmetrisch lichaam, $I_1 = I_2$, zonder krachtmoment om de as, is $I_3\omega_3$ behouden: de eigenrotatie (spin) van een symmetrische tol (symmetric top) is constant, zoals in [de les over de symmetrische tol](/courses/8-09/symmetric-top-one-point-fixed). De andere twee vergelijkingen van Euler volgen door de assen cyclisch te hernoemen, omdat de hoofdassen in elke cyclische volgorde benoemd kunnen worden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Een puntmassa op een schijf" points={12} mit="Problem 4">
+
+Een dunne homogene (uniform) schijf met straal $R$ en massa $M$ ligt in het $xy$-vlak. Op haar rand zit een puntmassa $m = 3M/8$ vast. Er is geen zwaartekracht. De figuur van het blad zet het punt $A$ in de oorsprong, op de rand onderaan de schijf; het middelpunt van de schijf ligt in $(0, R, 0)$, het punt $B$ bovenaan de rand, $(0, 2R, 0)$, en de puntmassa rechts op de rand, $(R, R, 0)$, op dezelfde hoogte als het middelpunt. Geef elke component van de tensor in de assen $x$, $y$, $z$ van de figuur, als formule in `M` en `R`.
+
+<Part label="a" points={4}>
+
+Bepaal de traagheidstensor van alleen de schijf om haar middelpunt. Bepaal daarna de traagheidstensor van de schijf en de puntmassa samen om het punt $A$.
+
+<Hint>
+
+Gebruik voor de schijf om haar middelpunt de symmetrie: de twee momenten om middellijnen (diameters) zijn gelijk, en voor een vlak lichaam is $I_{zz} = I_{xx} + I_{yy}$. Je hebt maar één integraal nodig.
+
+</Hint>
+
+<Hint>
+
+Verplaats de tensor van de schijf naar $A$ met de verschuivingsstelling van Steiner (parallel axis theorem), vergelijking (2.49) van de aantekeningen; de puntmassa heeft alleen de definitie $I_{ab} = m(\delta_{ab}r^2 - r_ar_b)$ nodig.
+
+</Hint>
+
+<Answer id="p4a-disk" label="Schijf om haar middelpunt, $I_{xx} =$" expr="1/4*M*R^2"
+  vars={{ M: [1, 3], R: [0.5, 2] }}
+  mistakes={[
+    { expr: "1/2*M*R^2", hint: "MR²/2 is het moment om de as door het middelpunt loodrecht op de schijf, I_zz. Om een middellijn is het de helft daarvan, omdat I_zz = I_xx + I_yy voor een vlak lichaam." }
+  ]} />
+
+<Answer id="p4a-xx" label="Schijf en massa om $A$, $I_{xx} =$" expr="13/8*M*R^2"
+  vars={{ M: [1, 3], R: [0.5, 2] }}
+  mistakes={[
+    { expr: "5/4*M*R^2", hint: "Dat is alleen de schijf om A. De puntmassa voegt m y² = (3/8)MR² toe." }
+  ]} />
+
+<Answer id="p4a-xy" label="Schijf en massa om $A$, $I_{xy} =$" expr="-3/8*M*R^2"
+  vars={{ M: [1, 3], R: [0.5, 2] }}
+  mistakes={[
+    { expr: "3/8*M*R^2", hint: "De elementen buiten de diagonaal zijn −m x y: met x = y = R geeft de puntmassa −mR²." },
+    { expr: "0", hint: "De schijf alleen heeft I_xy = 0 om A, maar de puntmassa, die op geen van beide assen ligt, geeft −m x y." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Symmetrie geeft de tensor van de schijf om haar middelpunt uit één integraal. De verschuivingsstelling van Steiner verplaatst hem naar $A$, en de puntmassa wordt toegevoegd met de definitie.
+
+<Step title="De schijf om haar middelpunt">
+
+De as loodrecht op de schijf: $I_{zz} = \int_0^R \frac{M}{\pi R^2}\,2\pi r\,dr\;r^2 = \frac12 MR^2$. Voor een vlak lichaam in het $xy$-vlak is $I_{xx} + I_{yy} = \int\rho\,(y^2 + x^2) = I_{zz}$, en $I_{xx} = I_{yy}$ door symmetrie. De deviatiemomenten (products of inertia) zijn nul door symmetrie:
+
+<Formula label="Opgave 4(a): de schijf om haar middelpunt" tex="I^{\text{disk}}_{\text{centre}} = \frac{MR^2}{4}\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}" cite="mit" at="Problem 4(a), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Verplaats de schijf naar $A$">
+
+De verschuivingsstelling van Steiner van de aantekeningen is
+
+<Formula label="Verschuivingsstelling van Steiner" tex="I^Q_{ab} = M\left(\delta_{ab}R^2 - R_aR_b\right) + I^{\text{CM}}_{ab}" cite="reading1" at="Section 2.3, eq. (2.49), p. 40" />
+
+waarin (alleen in deze formule) $\vec R$ de plaats is van het massamiddelpunt (centre of mass, CM), gezien vanuit $Q$; hier is $\vec R = (0, R, 0)$, met $R$ de straal van de schijf. De stelling voegt $MR^2$ toe aan $I_{xx}$ en $I_{zz}$ en niets aan $I_{yy}$: de schijf om $A$ heeft $MR^2\,\mathrm{diag}(5/4, 1/4, 3/2)$.
+
+</Step>
+
+<Step title="Voeg de puntmassa toe">
+
+In $(R, R, 0)$ geeft de puntmassa $mR^2$ maal de matrix met rijen $(1, -1, 0)$, $(-1, 1, 0)$, $(0, 0, 2)$. Met $m = 3M/8$:
+
+<Formula label="Opgave 4(a): de schijf en de puntmassa om $A$" tex="I_A = \frac{MR^2}{8}\begin{pmatrix} 13 & -3 & 0 \\ -3 & 5 & 0 \\ 0 & 0 & 18 \end{pmatrix}" cite="mit" at="Problem 4(a), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Het lichaam is vlak, dus $I_{zz} = I_{xx} + I_{yy}$ moet gelden om elk punt in zijn vlak: $13 + 5 = 18$. De puntmassa ligt op geen van beide assen, dus $I_{xy}$ is niet nul; niets ligt buiten het vlak, dus $I_{xz} = I_{yz} = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de hoofdtraagheidsmomenten en de hoofdassen om $A$. Je mag een computer gebruiken voor de algebra, maar schrijf de stappen uit. Geef de drie momenten in eenheden van $MR^2$, als decimale getallen.
+
+<Hint>
+
+De $z$-as is al een hoofdas: de rij en de kolom van $z$ hebben geen elementen buiten de diagonaal. Dan blijft er een probleem van $2\times2$ over.
+
+</Hint>
+
+<Answer id="p4b-small" label="Kleinste hoofdtraagheidsmoment:" value="0.5" unit="MR²" tolerance="1%" calc="p4b-small" />
+
+<Answer id="p4b-mid" label="Middelste hoofdtraagheidsmoment:" value="1.75" unit="MR²" tolerance="1%" calc="p4b-mid" />
+
+<Answer id="p4b-large" label="Grootste hoofdtraagheidsmoment:" value="2.25" unit="MR²" tolerance="1%" calc="p4b-large" />
+
+<Answer id="p4b-axis" label="De hoofdas met het kleinste moment ligt langs:" choices={["(1, 1, 0)", "(3, −1, 0)", "(0, 1, 0)", "(1, 3, 0)"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Eén hoofdas is $z$, loodrecht op het vlakke lichaam. In het vlak heeft het blok van $2\times2$ een karakteristieke vergelijking (characteristic equation) die mooi ontbindt; de waarde $m = 3M/8$ is daarvoor gekozen.
+
+<Step title="De eigenwaarden">
+
+Schrijf de momenten als $\lambda MR^2$. Het blok van $2\times2$ heeft, in eenheden van $MR^2/8$, de rijen $(13, -3)$ en $(-3, 5)$: spoor 18, determinant $65 - 9 = 56$. In eenheden van $MR^2$ is het spoor $9/4$ en de determinant $7/8$:
+
+<Formula label="Opgave 4(b): de karakteristieke vergelijking" tex="\lambda^2 - \frac{9}{4}\lambda + \frac{7}{8} = 0 \quad\Rightarrow\quad \lambda = \frac{1}{2}\left(\frac{9}{4} \pm \frac{5}{4}\right) = \frac{7}{4}\ \text{of}\ \frac{1}{2}" cite="mit" at="Problem 4(b), p. 4 (our own solution)" />
+
+Het derde moment is $I_{zz} = \frac94 MR^2$. De hoofdtraagheidsmomenten zijn dus $0.5$, $1.75$ en $2.25$ in eenheden van $MR^2$.
+
+</Step>
+
+<Step title="De assen">
+
+Voor $\lambda = \frac12$: $(13/8 - 4/8)x - (3/8)y = 0$, dus $y = 3x$: de as langs $(1, 3, 0)/\sqrt{10}$. Voor $\lambda = \frac74$: $(13/8 - 14/8)x - (3/8)y = 0$, dus $x = -3y$: langs $(3, -1, 0)/\sqrt{10}$. De derde as is $z$.
+
+</Step>
+
+<Step title="Controle">
+
+De twee assen in het vlak staan loodrecht op elkaar, $(1, 3)\cdot(3, -1) = 0$, zoals het hoort voor een symmetrische tensor. De regel van de loodrechte assen (perpendicular axis rule) geldt ook voor de hoofdtraagheidsmomenten: $\frac12 + \frac74 = \frac94$. Het kleinste moment hoort bij de as die het dichtst langs het grootste deel van de massa loopt: ze loopt vanuit $A$ omhoog door het lichaam, vanaf de $y$-as gekanteld naar de puntmassa.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+De schijf wordt met constante hoeksnelheid $\omega$ om de $y$-as rondgedraaid, vastgehouden door draaipunten (pivots) in $A$ en $B$. Bepaal het impulsmoment om $A$ als functie van de tijd. Onze keuze: $\vec\omega = \omega\hat y$ (tegen de klok in gezien van hoog op de $y$-as, terugkijkend naar $A$: de rechterhandregel), en bij $t = 0$ ligt het lichaam zoals in de figuur, met de puntmassa in $(R, R, 0)$. Typ `omega` en `t`.
+
+<Hint>
+
+Het deel van de schijf zelf is eenvoudig: $y$ is een hoofdas van de schijf om $A$, hoe ver de schijf er ook om gedraaid is. Alleen de puntmassa vraagt aandacht.
+
+</Hint>
+
+<Hint>
+
+Een draaiing om $y$ over de hoek $\omega t$ brengt de puntmassa naar $(R\cos\omega t, R, -R\sin\omega t)$. Bepaal haar snelheid $\vec\omega\times\vec r$ en daarna $m\,\vec r\times\vec v$.
+
+</Hint>
+
+<Answer id="p4c-ly" label="$L_y =$" expr="5/8*M*R^2*omega"
+  vars={{ M: [1, 3], R: [0.5, 2], omega: [0.5, 2] }}
+  mistakes={[
+    { expr: "1/4*M*R^2*omega", hint: "Dat is alleen de schijf. De puntmassa ligt op afstand R van de y-as en voegt mR²ω = (3/8)MR²ω toe." }
+  ]} />
+
+<Answer id="p4c-lx" label="$L_x =$" expr="-3/8*M*R^2*omega*cos(omega*t)"
+  vars={{ M: [1, 3], R: [0.5, 2], omega: [0.5, 2], t: [0.1, 0.7] }}
+  mistakes={[
+    { expr: "3/8*M*R^2*omega*cos(omega*t)", hint: "Controleer het teken bij t = 0: L_x = I_xy ω, en I_xy is negatief." },
+    { expr: "0", hint: "L is hier niet evenwijdig aan ω: het deviatiemoment I_xy is niet nul, dus L heeft een component dwars op de rotatieas." }
+  ]} />
+
+<Solution>
+
+**Het idee.** $\vec L = I\vec\omega$ met de tensor in de vaste assen. Terwijl het lichaam draait, verandert zijn tensor in die assen, dus $\vec L$ draait mee: het deel van $\vec L$ dwars op de $y$-as gaat rond met de puntmassa.
+
+<Step title="De schijf">
+
+De tensor van de schijf om $A$ heeft $y$ als hoofdas, met moment $\frac14 MR^2$, en een draaiing om $y$ verandert dat niet. Haar impulsmoment is $\frac14 MR^2\omega\,\hat y$, constant.
+
+</Step>
+
+<Step title="De puntmassa">
+
+Op tijdstip $t$ is de puntmassa in $\vec r = R(\cos\omega t, 1, -\sin\omega t)$ en beweegt ze met $\vec v = \vec\omega\times\vec r = \omega R(-\sin\omega t, 0, -\cos\omega t)$. Haar impulsmoment om $A$ is
+
+<Formula label="Opgave 4(c): het impulsmoment van de puntmassa" tex="m\,\vec r\times\vec v = m\omega R^2\left(-\cos\omega t,\ 1,\ \sin\omega t\right)" cite="mit" at="Problem 4(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Het totaal">
+
+Met $m = 3M/8$:
+
+<Formula label="Opgave 4(c): het totale impulsmoment om $A$" tex="\vec L(t) = MR^2\omega\left(-\frac{3}{8}\cos\omega t,\ \frac{5}{8},\ \frac{3}{8}\sin\omega t\right)" cite="mit" at="Problem 4(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Bij $t = 0$ is dit de $y$-kolom van de tensor van onderdeel (a) maal $\omega$: $(-3/8, 5/8, 0)\,MR^2\omega$, zoals $\vec L = I\vec\omega$ vereist (vergelijking (2.43) van de aantekeningen). Het deel dwars op de as draait met de schijf mee rond de $y$-as, dus $d\vec L/dt \neq 0$: de draaipunten moeten een krachtmoment uitoefenen om de as vast te houden, de dynamische onbalans (dynamic imbalance) van een wiel waarvan de as geen hoofdas is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Een rollende kegel" points={16} mit="Problem 5">
+
+Een homogene rechte cirkelkegel (right circular cone) met hoogte $h$, halve tophoek (half-angle) $\alpha$ en dichtheid (density) $\rho$ rolt op zijn zijkant zonder slippen (without slipping) over een horizontaal vlak. De halve tophoek is de hoek tussen de as en de zijkant van de kegel. Zijn top blijft op één punt, en de lijn waarlangs hij het vlak raakt, gaat rond dat punt. De kegel keert in een tijd $\tau$ terug naar zijn oorspronkelijke positie. We lezen dit als één volle omwenteling van de contactlijn om de top (onze keuze): na zo'n omwenteling ligt de kegel weer op dezelfde plaats op het vlak, al is hij in het algemeen om zijn eigen as gedraaid over een hoek die geen geheel aantal omwentelingen is.
+
+<Part label="a" points={5}>
+
+Bepaal het massamiddelpunt van de kegel. Bepaal daarna zijn traagheidstensor in lichaamsassen met de oorsprong in de top en de $y'$-as door het massamiddelpunt (dus langs de as van de kegel). Het eerste vak is onze toevoeging: geef de massa $M$ uitgedrukt in `rho`, `h` en `alpha`. Schrijf de antwoorden vanaf dan met `M`, `h` en `alpha`.
+
+<Hint>
+
+Snijd de kegel in dunne schijven op afstand $z$ van de top langs zijn as, elk met straal $z\tan\alpha$. Elke integraal is dan één integraal over $z$.
+
+</Hint>
+
+<Hint>
+
+Voor een dunne schijf met massa $dm$ en straal $r$: het moment om haar eigen as is $\frac12 r^2\,dm$, om een middellijn $\frac14 r^2\,dm$. Een schijf op afstand $z$ van de top voegt $z^2\,dm$ toe aan het moment om een as door de top loodrecht op de as van de kegel.
+
+</Hint>
+
+<Answer id="p5a-mass" label="$M =$" expr="pi/3*rho*h^3*tan(alpha)^2"
+  vars={{ rho: [1, 3], h: [0.5, 2], alpha: [0.2, 0.6] }} names={{ rho: "\\rho", alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "pi*rho*h^3*tan(alpha)^2", hint: "Dat is het volume van een cilinder met straal h tan α en hoogte h, maal ρ. Een kegel heeft een derde daarvan." }
+  ]} />
+
+<Answer id="p5a-cm" label="Afstand van het massamiddelpunt tot de top:" expr="3/4*h"
+  vars={{ h: [0.5, 2] }}
+  mistakes={[
+    { expr: "2/3*h", hint: "2h/3 vanaf de top is het zwaartepunt van een driehoek (een platte kegel). In de massieve kegel groeien de schijven als z², en dat trekt het massamiddelpunt verder naar het grondvlak." },
+    { expr: "1/4*h", hint: "Dat is de afstand tot het grondvlak, niet tot de top." }
+  ]} />
+
+<Answer id="p5a-axis" label="$I_{y'y'}$ (om de as van de kegel):" expr="3/10*M*h^2*tan(alpha)^2"
+  vars={{ M: [1, 3], h: [0.5, 2], alpha: [0.2, 0.6] }} names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "1/2*M*h^2*tan(alpha)^2", hint: "MR²/2 met R = h tan α is het moment van een cilinder. De schijven van de kegel hebben straal z tan α, kleiner dan R, en de integraal geeft 3/10 in plaats van 1/2." }
+  ]} />
+
+<Answer id="p5a-perp" label="$I_{x'x'} = I_{z'z'}$ (om een as door de top, dwars op de kegel):" expr="3/20*M*h^2*(4+tan(alpha)^2)"
+  vars={{ M: [1, 3], h: [0.5, 2], alpha: [0.2, 0.6] }} names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "3/80*M*h^2*(1+4*tan(alpha)^2)", hint: "Dat is het moment om een evenwijdige as door het massamiddelpunt. Onderdeel (a) vraagt om een as door de top, op een afstand 3h/4 daarvandaan." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Snijd de kegel in schijven langs zijn as; massa, massamiddelpunt en momenten zijn elk één integraal over $z$, de afstand tot de top.
+
+<Step title="Massa en massamiddelpunt">
+
+Een schijf bij $z$ heeft straal $z\tan\alpha$ en massa $dm = \rho\pi z^2\tan^2\alpha\,dz$. Dan is
+
+<Formula label="Opgave 5(a): massa en massamiddelpunt" tex="M = \int_0^h \rho\pi\tan^2\alpha\,z^2\,dz = \frac{\pi}{3}\rho h^3\tan^2\alpha, \qquad z_{\text{CM}} = \frac{1}{M}\int_0^h z\,dm = \frac{3}{4}h" cite="mit" at="Problem 5(a), p. 4 (our own solution)" />
+
+Het massamiddelpunt ligt door symmetrie op de as, op drie kwart van de weg van de top naar het grondvlak.
+
+</Step>
+
+<Step title="De momenten om de top">
+
+Om de as geeft elke schijf $\frac12(z\tan\alpha)^2\,dm$. Om een as door de top loodrecht op de as van de kegel geeft elke schijf $\left(\frac14 z^2\tan^2\alpha + z^2\right)dm$. Met $\int_0^h z^4\,dz = h^5/5$ en $M$ van hierboven:
+
+<Formula label="Opgave 5(a): de traagheidstensor om de top" tex="I^{\text{tip}} = \begin{pmatrix} I_\perp & 0 & 0 \\ 0 & I_\parallel & 0 \\ 0 & 0 & I_\perp \end{pmatrix}, \qquad I_\parallel = \frac{3}{10}Mh^2\tan^2\alpha, \qquad I_\perp = \frac{3}{20}Mh^2\left(4 + \tan^2\alpha\right)" cite="mit" at="Problem 5(a), p. 4 (our own solution)" />
+
+De assen zijn hoofdassen door symmetrie: de kegel ziet er na elke draaiing om $y'$ hetzelfde uit, dus elke as door de top loodrecht op $y'$ heeft hetzelfde moment, en er blijven geen deviatiemomenten over.
+
+</Step>
+
+<Step title="Controle">
+
+Met de straal van het grondvlak, $h\tan\alpha$, is $I_\parallel = \frac{3}{10}M(h\tan\alpha)^2$: minder dan de $\frac12 M(h\tan\alpha)^2$ van een cilinder met dezelfde massa en straal, omdat de massa van de kegel dichter bij zijn as ligt. In ons rekenbestand wordt elk moment ook bepaald met een numerieke integraal over de schijven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Wat is de traagheidstensor als de assen van onderdeel (a) worden verschoven, zonder te draaien, zodat hun oorsprong in het massamiddelpunt ligt? Typ het moment om een as door het massamiddelpunt loodrecht op de as van de kegel.
+
+<Hint>
+
+Gebruik de verschuivingsstelling van Steiner van de top naar het massamiddelpunt, over een afstand $\frac34 h$ langs $y'$. Welke componenten verandert ze?
+
+</Hint>
+
+<Answer id="p5b-perp" label="$I^{\text{CM}}_{x'x'} = I^{\text{CM}}_{z'z'} =$" expr="3/80*M*h^2*(1+4*tan(alpha)^2)"
+  vars={{ M: [1, 3], h: [0.5, 2], alpha: [0.2, 0.6] }} names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "3/20*M*h^2*(4+tan(alpha)^2) + 9/16*M*h^2", hint: "De verschuivingsstelling van Steiner telt M d² op als je van het massamiddelpunt af gaat. Hier ga je naar het massamiddelpunt toe, dus trek M(3h/4)² af." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De verschuivingsstelling van Steiner, achterstevoren gelezen: de tensor om de top is de tensor om het massamiddelpunt plus die van een puntmassa $M$ in het massamiddelpunt, op een afstand $\frac34 h$ van de top langs $y'$.
+
+<Step title="Aftrekken">
+
+De verschuiving is langs $y'$, dus $I_{y'y'}$ verandert niet, en $I_{x'x'}$ en $I_{z'z'}$ verliezen elk $M(3h/4)^2 = \frac{9}{16}Mh^2$:
+
+<Formula label="Opgave 5(b): de traagheidstensor om het massamiddelpunt" tex="I^{\text{CM}}_\parallel = \frac{3}{10}Mh^2\tan^2\alpha, \qquad I^{\text{CM}}_\perp = \frac{3}{20}Mh^2\left(4 + \tan^2\alpha\right) - \frac{9}{16}Mh^2 = \frac{3}{80}Mh^2\left(1 + 4\tan^2\alpha\right)" cite="mit" at="Problem 5(b), p. 4 (our own solution)" />
+
+De tensor blijft diagonaal, met $I^{\text{CM}}_\perp$ op de plaatsen $x'x'$ en $z'z'$ en $I^{\text{CM}}_\parallel$ op de plaats $y'y'$.
+
+</Step>
+
+<Step title="Controle">
+
+$I^{\text{CM}}_\perp$ is positief voor elke $\alpha$, zoals een traagheidsmoment (moment of inertia) moet zijn. Het is van alle evenwijdige assen het kleinste moment dwars op de kegel, omdat de term van de verschuivingsstelling in het massamiddelpunt nul is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Nu rolt de kegel over het vaste vlak. Neem nieuwe assen $(x, y, z)$ met de oorsprong in de top, $z$ loodrecht op het vlak en $y$ langs de contactlijn op dat moment. Het blad noemt ze lichaamsassen, maar ze draaien met de contactlijn mee, niet met de kegel; de kegel is echter symmetrisch om zijn as, dus zijn tensor in die assen verandert niet in de tijd. Onze keuze: $z$ wijst omhoog, van het vlak af, en $y$ wijst van de top langs de contactlijn naar het grondvlak. Bepaal de traagheidstensor in deze assen. Geef $I_{yy}$ en $I_{yz}$.
+
+<Hint>
+
+Waar ligt de as van de kegel in de nieuwe assen? Ze ligt in het $yz$-vlak, onder de hoek $\alpha$ boven de contactlijn.
+
+</Hint>
+
+<Hint>
+
+Voor een lichaam dat symmetrisch is om een eenheidsvector (unit vector) $\hat n$, is de tensor om een punt op die as $I_{ab} = I_\perp\delta_{ab} + (I_\parallel - I_\perp)\,n_an_b$.
+
+</Hint>
+
+<Answer id="p5c-yy" label="$I_{yy} =$" expr="3/20*M*h^2*sin(alpha)^2*(6+tan(alpha)^2)"
+  vars={{ M: [1, 3], h: [0.5, 2], alpha: [0.2, 0.6] }} names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "3/20*M*h^2*(4+tan(alpha)^2)", hint: "Dat is I_⊥ van onderdeel (a), het moment om een as dwars op de kegel. De contactlijn staat niet loodrecht op de as van de kegel: ze maakt er de hoek α mee." },
+    { expr: "3/20*M*h^2*((4+tan(alpha)^2)*cos(alpha)^2+2*tan(alpha)^2*sin(alpha)^2)", hint: "Dat is I_zz: de factoren cos² en sin² zijn verwisseld. Langs de contactlijn heeft de as van de kegel de component cos α, dus I_yy = I_⊥ sin²α + I_∥ cos²α." }
+  ]} />
+
+<Answer id="p5c-yz" label="$I_{yz} =$" expr="3/20*M*h^2*(tan(alpha)^2-4)*sin(alpha)*cos(alpha)"
+  vars={{ M: [1, 3], h: [0.5, 2], alpha: [0.2, 0.6] }} names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "3/20*M*h^2*(4-tan(alpha)^2)*sin(alpha)*cos(alpha)", hint: "Controleer het teken: I_yz = (I_∥ − I_⊥) n_y n_z met n_y en n_z allebei positief, en hier is I_∥ < I_⊥." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De nieuwe assen zijn de assen van onderdeel (a), gedraaid over $\alpha$ om $x$, dus de tensor volgt uit $I_\perp\delta_{ab} + (I_\parallel - I_\perp)n_an_b$, met de as $\hat n$ van de kegel uitgedrukt in de nieuwe assen.
+
+<Step title="De as van de kegel">
+
+De contactlijn is een lijn op de zijkant van de kegel, onder de hoek $\alpha$ met zijn as. Met $z$ omhoog en $y$ naar het grondvlak wijst de as van de kegel dus langs $\hat n = (0, \cos\alpha, \sin\alpha)$.
+
+</Step>
+
+<Step title="De tensor">
+
+<Formula label="Opgave 5(c): de traagheidstensor in de rollende assen" tex="I = \begin{pmatrix} I_\perp & 0 & 0 \\ 0 & I_\perp\sin^2\alpha + I_\parallel\cos^2\alpha & (I_\parallel - I_\perp)\sin\alpha\cos\alpha \\ 0 & (I_\parallel - I_\perp)\sin\alpha\cos\alpha & I_\perp\cos^2\alpha + I_\parallel\sin^2\alpha \end{pmatrix}" cite="mit" at="Problem 5(c), p. 4 (our own solution)" />
+
+Met de momenten van onderdeel (a):
+
+<Formula label="Opgave 5(c): de componenten" tex="I_{yy} = \frac{3}{20}Mh^2\sin^2\alpha\left(6 + \tan^2\alpha\right), \qquad I_{yz} = \frac{3}{20}Mh^2\left(\tan^2\alpha - 4\right)\sin\alpha\cos\alpha, \qquad I_{xx} = I_\perp" cite="mit" at="Problem 5(c), p. 4 (our own solution)" />
+
+Dit is de regel $I' = UIU^T$ van de aantekeningen (vergelijking (2.55)) voor een draaiing over $\alpha$ om de $x$-as.
+
+</Step>
+
+<Step title="Controle">
+
+Het spoor verandert niet bij een draaiing: $I_{xx} + I_{yy} + I_{zz} = 2I_\perp + I_\parallel$, het spoor van onderdeel (a). Voor $\alpha \to 0$ (een dunne naald die op het vlak ligt) gaat $I_{yy} \to I_\parallel \to 0$: een naald heeft geen moment om haar eigen lengterichting. Voor de kegels met $\tan\alpha < 2$, dat wil zeggen $\alpha < 63.4°$, is $I_\parallel < I_\perp$ en is $I_{yz}$ negatief.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Bepaal de kinetische energie van de rollende kegel, uitgedrukt in `M`, `h`, `alpha` en `tau`. Er zijn twee manieren: de ene gebruikt onderdeel (b), de andere onderdeel (c). De eerste twee vakken zijn onze toevoegingen.
+
+<Hint>
+
+Rollen zonder slippen: welke punten van de kegel zijn op dit moment in rust? De hoeksnelheid ligt langs de lijn door die punten.
+
+</Hint>
+
+<Hint>
+
+Het massamiddelpunt doorloopt een horizontale cirkel rond de verticaal door de top, één keer in de tijd $\tau$. Zijn snelheid kun je op twee manieren schrijven: uit die cirkel, en als $|\vec\omega\times\vec r_{\text{CM}}|$. Stel ze aan elkaar gelijk om $|\vec\omega|$ te vinden.
+
+</Hint>
+
+<Answer id="p5d-axis" label="Op elk moment draait de kegel om:" choices={["de verticale lijn door de top", "de contactlijn met het vlak", "de eigen as van de kegel", "de lijn van de top door het massamiddelpunt"]} answer={1} />
+
+<Answer id="p5d-omega" label="Grootte van de hoeksnelheid van de kegel, $|\vec\omega| =$" expr="2*pi/(tau*tan(alpha))"
+  vars={{ tau: [1, 5], alpha: [0.2, 0.6] }} names={{ tau: "\\tau", alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "2*pi/tau", hint: "2π/τ is de hoeksnelheid waarmee de contactlijn rond de verticaal gaat. De kegel zelf draait om de contactlijn, en sneller: stel de twee uitdrukkingen voor de snelheid van het massamiddelpunt aan elkaar gelijk." },
+    { expr: "2*pi*tan(alpha)/tau", hint: "De verhouding is andersom: de snelheid van het massamiddelpunt is |ω| (3h/4) sin α uit het draaien om de contactlijn, en (2π/τ)(3h/4) cos α uit zijn cirkel." }
+  ]} />
+
+<Answer id="p5d-t" label="$T =$" expr="3*pi^2/10*M*h^2*(1+5*cos(alpha)^2)/tau^2"
+  vars={{ M: [1, 3], h: [0.5, 2], alpha: [0.2, 0.6], tau: [1, 5] }} names={{ tau: "\\tau", alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "9*pi^2/8*M*h^2*cos(alpha)^2/tau^2", hint: "Dat is alleen de kinetische energie van de beweging van het massamiddelpunt. De kegel draait ook om zijn massamiddelpunt." },
+    { expr: "3*pi^2/10*M*h^2*sin(alpha)^2*(6+tan(alpha)^2)/tau^2", hint: "De kegel draait om de contactlijn met |ω| = (2π/τ) cot α, niet met 2π/τ, de hoeksnelheid waarmee de contactlijn rondgaat." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De top ligt vast en de punten op de contactlijn zijn in rust, dus de kegel draait om de contactlijn: $\vec\omega$ ligt langs de $y$-as van onderdeel (c). De cirkel van het massamiddelpunt legt $|\vec\omega|$ vast, en dan is $T = \frac12 I_{yy}\omega^2$.
+
+<Step title="De hoeksnelheid">
+
+Schrijf $\Omega = 2\pi/\tau$ voor de hoeksnelheid waarmee de contactlijn rondgaat. Het massamiddelpunt ligt in $\frac34 h\,\hat n$, op een hoogte $\frac34 h\sin\alpha$ boven het vlak en op een afstand $\frac34 h\cos\alpha$ van de verticaal door de top. Zijn snelheid is $\Omega\cdot\frac34 h\cos\alpha$ uit zijn cirkel en $\omega\cdot\frac34 h\sin\alpha$ uit het draaien om de contactlijn. Dus
+
+<Formula label="Opgave 5(d): de grootte van de hoeksnelheid" tex="\omega = \Omega\cot\alpha = \frac{2\pi}{\tau\tan\alpha}" cite="mit" at="Problem 5(d), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Uit onderdeel (c)">
+
+Met $\vec\omega = \omega\hat y$ telt alleen $I_{yy}$ mee:
+
+<Formula label="Opgave 5(d): de kinetische energie" tex="T = \frac{1}{2}I_{yy}\,\omega^2 = \frac{3}{40}Mh^2\sin^2\alpha\left(6 + \tan^2\alpha\right)\Omega^2\cot^2\alpha = \frac{3}{40}Mh^2\Omega^2\left(1 + 5\cos^2\alpha\right) = \frac{3\pi^2Mh^2}{10\,\tau^2}\left(1 + 5\cos^2\alpha\right)" cite="mit" at="Problem 5(d), p. 4 (our own solution)" />
+
+waarbij $\sin^2\alpha\left(6 + \tan^2\alpha\right)\cot^2\alpha = 6\cos^2\alpha + \sin^2\alpha = 1 + 5\cos^2\alpha$. Uitgedrukt in de dichtheid is $T = \frac{\pi^3\rho h^5}{10\,\tau^2}\tan^2\alpha\left(1 + 5\cos^2\alpha\right)$.
+
+</Step>
+
+<Step title="Uit onderdeel (b)">
+
+Het massamiddelpunt beweegt met snelheid $v = \Omega\cdot\frac34 h\cos\alpha$. Ten opzichte van het massamiddelpunt heeft $\vec\omega$ de component $\omega\cos\alpha$ langs de as van de kegel en $\omega\sin\alpha$ dwars erop, dus
+
+<Formula label="Opgave 5(d): de kinetische energie, gesplitst bij het massamiddelpunt" tex="T = \frac{1}{2}Mv^2 + \frac{1}{2}\left(I^{\text{CM}}_\parallel\omega^2\cos^2\alpha + I^{\text{CM}}_\perp\omega^2\sin^2\alpha\right)" cite="mit" at="Problem 5(d), p. 4 (our own solution)" />
+
+Invullen van $v$, $\omega = \Omega\cot\alpha$ en de momenten van onderdeel (b) geeft hetzelfde resultaat; ons rekenbestand vergelijkt de twee routes.
+
+</Step>
+
+<Step title="Controle">
+
+$T$ is een energie: $Mh^2/\tau^2$ heeft de eenheid kg m² s⁻². Bij $\alpha = 45°$ zijn de twee routes gemakkelijk met de hand te vergelijken. Uit onderdeel (c): $\frac{3}{40}\left(1 + \frac52\right) = \frac{21}{80}$ in eenheden van $Mh^2\Omega^2$. Uit onderdeel (b), met $\omega = \Omega$, geeft de beweging van het massamiddelpunt $\frac12\cdot\frac{9}{16}\cdot\frac12 = \frac{9}{64}$ en het draaien om het massamiddelpunt $\frac12\cdot\frac12\left(\frac{3}{10} + \frac{3}{16}\right) = \frac{39}{320}$; de som is $\frac{45 + 39}{320} = \frac{21}{80}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
