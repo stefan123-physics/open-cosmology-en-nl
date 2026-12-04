@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 3 and Problem Sets 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 5 and Problem Sets 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3627,5 +3627,14 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | spherically symmetric; completeness; centrifugal term | bolsymmetrisch; de volledigheid; de centrifugaalterm | | 8-06-problem-set-2 |
 | test system; hydrogen Hamiltonian | het testsysteem (no bracket); de waterstofhamiltoniaan | | 8-06-problem-set-2 |
 | gap (short form) | de kloof, after "de energiekloof (gap)" at the first use | never "hen" for things | 8-06-problem-set-2 |
+| Pauli identity | de Pauli-identiteit (Pauli identity) | never "productregel van Pauli" | hydrogen-fine-structure-pauli-dirac |
+| Pauli / Dirac spinor | de Paulispinor / de Diracspinor (plural -spinoren) | | hydrogen-fine-structure-pauli-dirac |
+| Pauli / Dirac equation | de vergelijking van Pauli / van Dirac | | hydrogen-fine-structure-pauli-dirac |
+| fine structure; Darwin term / correction / shift | de fijnstructuur; de Darwinterm / -correctie / -verschuiving | | fine-structure-darwin-relativistic-spin-orbit |
+| spin-orbit term / correction / shift; relativistic correction | de spin-baanterm / -correctie / -verschuiving; de relativistische correctie | | fine-structure-darwin-relativistic-spin-orbit |
+| kinetic momentum; leading power; fudge factor g | de kinetische impuls; de macht vooraan; een correctiefactor g | | hydrogen-fine-structure-pauli-dirac |
+| Lamb shift; pair creation; spin doublet | de Lambverschuiving; de paarvorming; het spindoublet (no bracket) | | hydrogen-fine-structure-pauli-dirac |
+| off by a factor of 2; definite values | er een factor 2 naast zitten; welbepaalde waarden | | fine-structure-darwin-relativistic-spin-orbit |
+| recitation | het werkcollege | | hydrogen-fine-structure-pauli-dirac |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
