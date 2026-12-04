@@ -1,0 +1,127 @@
+---
+translatedFrom: "510d3e607a86"
+status: reviewed
+title: De harmonische oscillator met creatie- en annihilatieoperatoren
+summary: "Als je de hamiltoniaan van de oscillator ontbindt als ħω(â†â + ½), zie je meteen dat geen energie onder ħω/2 ligt en dat de grondtoestand voldoet aan een eersteordevergelijking, âψ₀ = 0. De creatieoperator â† bouwt dan elke aangeslagen toestand, ψₙ ∝ (â†)ⁿψ₀ met energie ħω(n + ½), en de onbepaaldheden in de plaats volgen uit alleen algebra."
+quiz:
+  - question: "Wat is $[\\hat a, \\hat a^\\dagger]$?"
+    choices: ["1", "0", "$\\hbar$", "$\\hat N$"]
+    explanation: "Uit $\\hat a = \\sqrt{\\frac{m\\omega}{2\\hbar}}\\left(\\hat x + \\frac{i\\hat p}{m\\omega}\\right)$ en $[\\hat x, \\hat p] = i\\hbar$ volgt dat de commutator precies 1 is: de operatoren hebben geen eenheid."
+  - question: "Waarom kan geen toestand van de oscillator een energie onder $\\hbar\\omega/2$ hebben?"
+    choices: ["$\\langle\\hat H\\rangle = \\hbar\\omega\\left((\\hat a\\psi, \\hat a\\psi) + \\frac12\\right)$, en $(\\hat a\\psi, \\hat a\\psi) \\ge 0$", "Omdat de potentiaal positief is", "Vanwege de knopenstelling", "Omdat $\\hat a$ hermitisch is"]
+    explanation: "Als je $\\hat a^\\dagger$ naar de eerste plaats brengt, wordt $(\\psi, \\hat a^\\dagger\\hat a\\psi)$ het kwadraat van een norm, en dat is nooit negatief."
+  - question: "Wat is $\\hat a\\,\\psi_4$?"
+    choices: ["$2\\,\\psi_3$", "$\\sqrt5\\,\\psi_5$", "$4\\,\\psi_3$", "$\\psi_3$"]
+    explanation: "$\\hat a\\psi_n = \\sqrt n\\,\\psi_{n-1}$, dus $\\hat a\\psi_4 = \\sqrt4\\,\\psi_3 = 2\\psi_3$."
+  - question: "Hoe hangt de onbepaaldheid in de plaats $\\Delta x$ in de toestand $\\psi_n$ af van $n$?"
+    choices: ["$(\\Delta x)^2$ groeit lineair, dus $\\Delta x \\propto \\sqrt{n + \\frac12}$", "$\\Delta x$ groeit lineair met $n$", "$\\Delta x$ is voor alle $n$ hetzelfde", "$\\Delta x$ neemt af als $n$ groeit"]
+    explanation: "$(\\Delta x)_n^2 = \\frac{\\hbar}{m\\omega}\\left(n + \\frac12\\right)$."
+flashcards:
+  - front: "Annihilatie- en creatieoperator"
+    back: "$\\hat a = \\sqrt{\\frac{m\\omega}{2\\hbar}}\\left(\\hat x + \\frac{i\\hat p}{m\\omega}\\right)$, $\\hat a^\\dagger = \\sqrt{\\frac{m\\omega}{2\\hbar}}\\left(\\hat x - \\frac{i\\hat p}{m\\omega}\\right)$, $[\\hat a, \\hat a^\\dagger] = 1$."
+  - front: "Hamiltoniaan van de oscillator, ontbonden"
+    back: "$\\hat H = \\hbar\\omega\\left(\\hat N + \\frac12\\right)$ met de aantaloperator $\\hat N = \\hat a^\\dagger\\hat a$; eigentoestanden $\\psi_n = \\frac{1}{\\sqrt{n!}}(\\hat a^\\dagger)^n\\psi_0$ met $E_n = \\hbar\\omega(n + \\frac12)$."
+  - front: "Ladderrelaties"
+    back: "$\\hat a\\psi_n = \\sqrt n\\,\\psi_{n-1}$ en $\\hat a^\\dagger\\psi_n = \\sqrt{n + 1}\\,\\psi_{n+1}$; $\\hat a\\psi_0 = 0$."
+leadsTo:
+  - "Verstrooiingstoestanden: de stappotentiaal, reflectie en transmissie."
+  - "Elke mode van een quantumveld is een oscillator met de nulpuntsenergie ħω/2, de oorsprong van het raadsel van de vacuümenergie."
+---
+
+Het vorige college vond de energieën van de oscillator door een differentiaalvergelijking (differential equation) op te lossen als een machtreeks (power series). Hier komen dezelfde resultaten uit algebra: de hamiltoniaan (Hamiltonian) wordt ontbonden in een product van twee eersteordeoperatoren, en al het andere volgt uit hun commutator (aantekeningen, pagina's 1–8). (Het materiaal van MIT voor deze twee colleges bestaat uit de gecombineerde collegeaantekeningen van Zwiebach voor college 14 en 15; deze pagina volgt hun volgorde in eigen woorden, met een eigen uitgewerkt voorbeeld. De nummering van de site volgt het rooster van MIT, waarin dit materiaal college 15 is.)
+
+## De hamiltoniaan ontbinden
+
+Schrijf de hamiltoniaan als (aantekeningen, pagina 1)
+
+<Formula label="Hamiltoniaan van de oscillator" tex="\hat H = \frac12m\omega^2\left(\hat x^2 + \frac{\hat p^2}{m^2\omega^2}\right)" cite="mit" at="notes p. 1, eq. (1.1)" />
+
+Voor getallen geldt $a^2 + b^2 = (a - ib)(a + ib)$. Voor operatoren krijgt het product er een term bij, omdat $\hat x$ en $\hat p$ niet commuteren (aantekeningen, pagina 1):
+
+<Formula label="Een bijna-ontbinding" tex="\left(\hat x - \frac{i\hat p}{m\omega}\right)\left(\hat x + \frac{i\hat p}{m\omega}\right) = \hat x^2 + \frac{\hat p^2}{m^2\omega^2} + \frac{i}{m\omega}\left[\hat x, \hat p\right] = \hat x^2 + \frac{\hat p^2}{m^2\omega^2} - \frac{\hbar}{m\omega}" cite="mit" at="notes p. 1, eq. (1.2)" />
+
+Noem de rechterfactor $\hat V \equiv \hat x + i\hat p/(m\omega)$. Omdat $\hat x$ en $\hat p$ hermitisch (Hermitian) zijn, is de linkerfactor zijn hermitisch geconjugeerde (Hermitian conjugate), $\hat V^\dagger = \hat x - i\hat p/(m\omega)$, en dus (aantekeningen, pagina 1, vergelijkingen (1.3)–(1.6))
+
+<Formula label="Hamiltoniaan uitgedrukt in $V$" tex="\hat H = \frac12m\omega^2\,\hat V^\dagger\hat V + \frac12\hbar\omega" cite="mit" at="notes p. 1, eq. (1.6)" />
+
+Hun commutator is $[\hat V, \hat V^\dagger] = 2\hbar/(m\omega)$ (vergelijking (1.7)), en dat suggereert een herschaling naar operatoren zonder eenheid, de **annihilatieoperator** (annihilation operator) $\hat a$ en de **creatieoperator** (creation operator) $\hat a^\dagger$ (aantekeningen, pagina 2):
+
+<Formula label="Annihilatie- en creatieoperator" tex="\hat a = \sqrt{\frac{m\omega}{2\hbar}}\left(\hat x + \frac{i\hat p}{m\omega}\right), \qquad \hat a^\dagger = \sqrt{\frac{m\omega}{2\hbar}}\left(\hat x - \frac{i\hat p}{m\omega}\right), \qquad \left[\hat a, \hat a^\dagger\right] = 1" cite="mit" at="notes p. 2, eqs. (1.9)–(1.11)" />
+
+Geen van beide is hermitisch; elk is de geconjugeerde van de andere. Omkeren geeft (aantekeningen, pagina 2):
+
+<Formula label="Plaats en impuls uit de ladderoperatoren" tex="\hat x = \sqrt{\frac{\hbar}{2m\omega}}\left(\hat a + \hat a^\dagger\right), \qquad \hat p = i\sqrt{\frac{m\omega\hbar}{2}}\left(\hat a^\dagger - \hat a\right)" cite="mit" at="notes p. 2, eq. (1.12)" />
+
+en de hamiltoniaan wordt (aantekeningen, pagina 2)
+
+<Formula label="Ontbonden hamiltoniaan" tex="\hat H = \hbar\omega\left(\hat a^\dagger\hat a + \frac12\right) = \hbar\omega\left(\hat N + \frac12\right), \qquad \hat N \equiv \hat a^\dagger\hat a" cite="mit" at="notes p. 2, eq. (1.14)" />
+
+$\hat N$, de **aantaloperator** (number operator), is hermitisch, en zijn eigenwaarden (eigenvalues) $N$ geven de energieën $E = \hbar\omega(N + \frac12)$ (vergelijking (1.15)).
+
+## Twee gevolgen van de ontbinding
+
+**Geen energie onder $\hbar\omega/2$** (aantekeningen, pagina 3). Breng in elke genormeerde toestand $\hat a^\dagger$ naar de eerste plaats van het inproduct (inner product); dat geeft
+
+<Formula label="Een ondergrens voor de energie" tex="\langle\hat H\rangle = \hbar\omega\left(\left(\hat a\psi, \hat a\psi\right) + \frac12\right) \ge \frac12\hbar\omega" cite="mit" at="notes p. 3, eqs. (1.16)–(1.18)" />
+
+omdat $(\hat a\psi, \hat a\psi)$, het kwadraat van een norm, nooit negatief is. Elke eigenwaarde van de energie is dus minstens $\hbar\omega/2$.
+
+**De grondtoestand (ground state) uit een eersteordevergelijking** (aantekeningen, pagina 3). De grens wordt alleen bereikt als $\hat a\psi = 0$. De grondtoestand wordt dus door $\hat a$ geannihileerd, en dat verklaart de naam. Met $\hat p = \frac{\hbar}{i}\frac{d}{dx}$ wordt dit $\left(x + \frac{\hbar}{m\omega}\frac{d}{dx}\right)\psi_0 = 0$, een vergelijking van de **eerste orde**, veel eenvoudiger dan de vergelijking van Schrödinger (vergelijkingen (1.19)–(1.21)). Haar genormeerde oplossing (aantekeningen, pagina 3):
+
+<Formula label="Grondtoestand van de oscillator" tex="\psi_0(x) = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-\frac{m\omega}{2\hbar}x^2}, \qquad E_0 = \frac12\hbar\omega" cite="mit" at="notes p. 3, eqs. (1.22)–(1.23)" />
+
+**Ontbinding in het algemeen** (aantekeningen, pagina 4). Telkens als een hamiltoniaan geschreven kan worden als $\hat H = \hat A^\dagger\hat A + E_0$ voor een operator $\hat A$, gelden dezelfde twee argumenten: $\langle\hat H\rangle = (\hat A\psi, \hat A\psi) + E_0 \ge E_0$, dus geen energie ligt onder $E_0$; en een toestand met $\hat A\psi_0 = 0$ is een eigentoestand (eigenstate) met precies de energie $E_0$, de grondtoestand (vergelijkingen (1.24)–(1.30)).
+
+## De ladder op
+
+**Commutatoren** (aantekeningen, pagina's 4–5). Omdat $\hat N\psi_0 = 0$ (aantekeningen, pagina 4, vergelijking (2.1)), en omdat
+
+<Formula label="Aantaloperator met de ladderoperatoren" tex="\left[\hat N, \hat a\right] = -\hat a, \qquad \left[\hat N, \hat a^\dagger\right] = \hat a^\dagger" cite="mit" at="notes p. 5, eq. (2.3)" />
+
+telt $\hat N$: met volledige inductie (induction) geldt $[\hat N, (\hat a^\dagger)^k] = k(\hat a^\dagger)^k$ en $[\hat N, \hat a^k] = -k\hat a^k$, en op dezelfde manier $[\hat a, (\hat a^\dagger)^k] = k(\hat a^\dagger)^{k-1}$ en $[\hat a^\dagger, \hat a^k] = -k\,\hat a^{k-1}$ (vergelijkingen (2.4)–(2.5)). Een handig lemma: **als $\hat A\psi = 0$, dan is $\hat A\hat B\psi = [\hat A, \hat B]\psi$**, omdat $\hat A\hat B = [\hat A, \hat B] + \hat B\hat A$ en de laatste term $\psi$ vernietigt (aantekeningen, pagina 5, vergelijkingen (2.6)–(2.8)).
+
+**De eerste aangeslagen toestand** (first excited state; aantekeningen, pagina's 5–6). $\hat a^\dagger$ kan $\psi_0$ niet ook annihileren: dan zou $[\hat a, \hat a^\dagger] = 1$, toegepast op $\psi_0$, het resultaat $0 = \psi_0$ geven. Neem dus $\psi_1 \equiv \hat a^\dagger\psi_0$. Volgens het lemma is $\hat N\psi_1 = [\hat N, \hat a^\dagger]\psi_0 = \hat a^\dagger\psi_0 = \psi_1$: een eigentoestand met $N = 1$ en $E_1 = \frac32\hbar\omega$ (vergelijkingen (2.9)–(2.12)). De creatieoperator, ook **verhogingsoperator** (raising operator) genoemd, heeft $N$ met één verhoogd. Die toestand is zelfs genormeerd: $(\psi_1, \psi_1) = (\psi_0, \hat a\hat a^\dagger\psi_0) = (\psi_0, [\hat a, \hat a^\dagger]\psi_0) = 1$ (vergelijkingen (2.13)–(2.14)).
+
+**Hogere toestanden** (aantekeningen, pagina 6). $\hat a^\dagger\hat a^\dagger\psi_0$ heeft $N = 2$, en het kwadraat van zijn norm is 2, dus de genormeerde toestand krijgt een factor $1/\sqrt2$ (vergelijkingen (2.15)–(2.18)). In het algemeen (aantekeningen, pagina 6):
+
+<Formula label="De $n$-de aangeslagen toestand" tex="\psi_n = \frac{1}{\sqrt{n!}}\left(\hat a^\dagger\right)^n\psi_0, \qquad E_n = \hbar\omega\left(n + \frac12\right)" cite="mit" at="notes p. 6, eqs. (2.19)–(2.20)" />
+
+Dit zijn eigentoestanden van de hermitische $\hat H$ met verschillende eigenwaarden, dus ze zijn orthonormaal, $(\psi_n, \psi_m) = \delta_{mn}$ (aantekeningen, pagina 7, vergelijking (2.21)). De ladderoperatoren (ladder operators) brengen je van de ene toestand naar de andere (aantekeningen, pagina 7):
+
+<Formula label="Ladderrelaties" tex="\hat a\,\psi_n = \sqrt n\,\psi_{n-1}, \qquad \hat a^\dagger\psi_n = \sqrt{n + 1}\,\psi_{n+1}" cite="mit" at="notes p. 7, eqs. (2.22)–(2.25)" />
+
+$\hat a$ verlaagt het aantal met één, behalve op de grondtoestand, die hij vernietigt; $\hat a^\dagger$ verhoogt het met één.
+
+## Onbepaaldheid in de plaats, met algebra
+
+In $\psi_n$ is $\langle\hat x\rangle = 0$, omdat $x$ oneven is en $|\psi_n|^2$ even; expliciet: als je $\hat x \propto \hat a + \hat a^\dagger$ schrijft, maken de twee termen van $\psi_n$ de toestanden $\psi_{n\pm1}$, die allebei orthogonaal zijn op $\psi_n$ (aantekeningen, pagina 7, vergelijkingen (2.26)–(2.27)). Voor $\hat x^2 \propto (\hat a + \hat a^\dagger)^2$ geven de termen $\hat a\hat a$ en $\hat a^\dagger\hat a^\dagger$ de toestanden $\psi_{n\pm2}$, en die vallen weg, zodat $\hat a\hat a^\dagger + \hat a^\dagger\hat a = 1 + 2\hat N$ overblijft (aantekeningen, pagina's 7–8, vergelijkingen (2.28)–(2.30)). Dus
+
+<Formula label="Onbepaaldheid in de plaats in de $n$-de toestand" tex="\left(\Delta x\right)_n^2 = \frac{\hbar}{m\omega}\left(n + \frac12\right)" cite="mit" at="notes p. 8, eq. (2.31)" />
+
+Het is het kwadraat van de onbepaaldheid (uncertainty) dat lineair met $n$ groeit; $\Delta x$ zelf groeit als $\sqrt{n + \frac12}$. (De aantekeningen zeggen "de onbepaaldheid in de plaats groeit lineair", en bedoelen het kwadraat ervan.)
+
+<Callout kind="cosmology" title="Overal oscillatoren, zelfs in de lege ruimte">
+Een quantumveld (quantum field) in een doos gedraagt zich als een verzameling onafhankelijke harmonische oscillatoren, één voor elke staande golf (standing wave), en elk houdt zijn nulpuntsenergie (zero-point energy) $\frac12\hbar\omega$, zelfs in zijn grondtoestand. Opgeteld over alle modes is deze vacuümenergie (vacuum energy) enorm, het beginpunt van het probleem van de kosmologische constante (cosmological constant problem). [8.286 legt het raadsel van de vacuümenergie uit](/courses/8-286/vacuum-energy-puzzle).
+</Callout>
+
+<WorkedExample title="Ladders en onbepaaldheden">
+<Problem>
+(a) Bepaal met $\hat p \propto \hat a^\dagger - \hat a$ de grootheid $(\Delta p)_n^2$, en het product $\Delta x\,\Delta p$ in $\psi_n$. (b) Bepaal voor een elektron in een oscillator met $\hbar\omega = 1.0$ eV de onbepaaldheid $\Delta x$ in $\psi_0$ en in $\psi_3$ ($\hbar c = 197.33$ eV nm, $m_ec^2 = 511{,}000$ eV). (c) Laat zien dat de gemiddelde potentiële energie in $\psi_n$ de helft is van de totale energie.
+</Problem>
+<Step title="(a) Impuls">
+$\hat p^2 = -\frac{m\omega\hbar}{2}(\hat a^\dagger - \hat a)^2$; de termen $\hat a\hat a$ en $\hat a^\dagger\hat a^\dagger$ vallen weg en $-(\hat a^\dagger - \hat a)^2 \to \hat a^\dagger\hat a + \hat a\hat a^\dagger = 1 + 2\hat N$, dus $(\Delta p)_n^2 = m\omega\hbar\left(n + \frac12\right)$ (en $\langle\hat p\rangle = 0$). Dan is $\Delta x\,\Delta p = \hbar\left(n + \frac12\right)$: de grondtoestand heeft precies $\hbar/2$, het kleinste product dat Heisenberg toestaat.
+</Step>
+<Step title="(b) Getallen">
+$(\Delta x)_0^2 = \frac{(\hbar c)^2}{2m_ec^2\,\hbar\omega} = \frac{197.33^2}{2 \times 511{,}000 \times 1.0} \approx 0.0381$ nm², dus $(\Delta x)_0 \approx 0.195$ nm, ongeveer de grootte van een atoom. Vermenigvuldig voor $n = 3$ met $\sqrt7$: $(\Delta x)_3 \approx 0.516$ nm.
+</Step>
+<Step title="(c) Half om half">
+$\langle\frac12m\omega^2\hat x^2\rangle = \frac12m\omega^2\cdot\frac{\hbar}{m\omega}\left(n + \frac12\right) = \frac12\hbar\omega\left(n + \frac12\right) = \frac12E_n$. De kinetische energie neemt de andere helft voor haar rekening, zoals bij de tijdgemiddelden van een klassieke oscillator.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $\hat H = \hbar\omega(\hat a^\dagger\hat a + \frac12)$ met $[\hat a, \hat a^\dagger] = 1$; de ontbonden vorm geeft $E \ge \frac12\hbar\omega$ en de grondtoestand uit de eersteordevergelijking $\hat a\psi_0 = 0$, een Gaussische functie.
+- $\hat N = \hat a^\dagger\hat a$ telt: $\psi_n = (\hat a^\dagger)^n\psi_0/\sqrt{n!}$ heeft $N = n$ en $E_n = \hbar\omega(n + \frac12)$.
+- $\hat a\psi_n = \sqrt n\,\psi_{n-1}$ en $\hat a^\dagger\psi_n = \sqrt{n + 1}\,\psi_{n+1}$.
+- $(\Delta x)_n^2 = \frac{\hbar}{m\omega}(n + \frac12)$, gevonden met alleen algebra; de grondtoestand heeft het minimale onbepaaldheidsproduct $\hbar/2$.

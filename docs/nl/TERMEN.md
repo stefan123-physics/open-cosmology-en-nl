@@ -3641,6 +3641,38 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | ripple; branch / foot (of a branch) | de rimpeling; de tak / de voet | | square-wells |
 | trial and improvement | proberen en verbeteren | | 8-04-problem-set-5 |
 
+## Additions (Account A, 2026-12-04, 8.04 Lectures 12 to 15 and Problem Sets 6 and 7)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| state, eigenstate (pronoun) | hij / zijn | "de toestand" is masculine, as on most 8.05 pages | shape-of-wavefunctions |
+| Gaussian | de Gaussische functie | never "de Gaussfunctie" | delta-well-node-theorem-oscillator |
+| first-order / second-order (compounds) | eersteorde- / tweedeorde- (de tweedeordevergelijking) | one word, no hyphen | shape-of-wavefunctions |
+| dies out / dies away | neemt af; valt weg | never "sterft uit" | 8-04-problem-set-6 |
+| corollary; theorem | het gevolg; de stelling | as 8.05 Set 2 | shape-of-wavefunctions |
+| overall phase | de (constante) totale fase | | shape-of-wavefunctions |
+| convex / concave towards the axis | convex / concaaf ten opzichte van de as | | shape-of-wavefunctions |
+| inflection point | het buigpunt | | shape-of-wavefunctions |
+| position-dependent de Broglie wavelength; WKB approximation | de plaatsafhankelijke golflengte van De Broglie; de WKB-benadering | | shape-of-wavefunctions |
+| even / odd extension | de even / oneven voortzetting | | shape-of-wavefunctions |
+| shot; to shoot; runaway | het schot; schieten op; het weglopen (de wegloopoplossing) | | shooting-method |
+| bracket (an interval) | het insluitinterval; insluiten | | shooting-method |
+| starting values | de beginwaarden | | shooting-method |
+| beat frequency; Wronskian | de zwevingsfrequentie; de wronskiaan (ze/haar) | | 8-04-problem-set-6 |
+| non-degeneracy | het niet-ontaard zijn | | 8-04-problem-set-6 |
+| hydrogen molecular ion; model ion | het waterstofmolecuulion; het modelion | | 8-04-problem-set-6 |
+| root-mean-square momentum | de wortel uit het gemiddelde kwadraat van de impuls | | 8-04-problem-set-6 |
+| warm-up | de opwarmoefening | | 8-04-problem-set-6 |
+| fails (a step of a proof) | gaat niet op | "voldoet niet" for a value that fails a test | 8-04-problem-set-6 |
+| screened potential; screen | de afgeschermde potentiaal; het scherm | | delta-well-node-theorem-oscillator |
+| transcendental equations; splitting (of levels) | de transcendente vergelijkingen; de splitsing | | delta-well-node-theorem-oscillator |
+| bonding / antibonding; chemical bond | bindend / antibindend; de chemische binding | | delta-well-node-theorem-oscillator |
+| node theorem; delta well | de knopenstelling; de deltaput | | delta-well-node-theorem-oscillator |
+| Hermite equation; generating function | de vergelijking van Hermite; de genererende functie | | delta-well-node-theorem-oscillator |
+| harmonic quantum oscillator; oscillator length | de harmonische quantumoscillator; de oscillatorlengte | | creation-annihilation-operators |
+| creation / annihilation / number / raising operator; ladder relations | de creatie- / annihilatie- / aantal- / verhogingsoperator; de ladderrelaties | as 8.05 | creation-annihilation-operators |
+| rate (of a turning phase) | de draaisnelheid | never "tempo" | 8-04-problem-set-7 |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.

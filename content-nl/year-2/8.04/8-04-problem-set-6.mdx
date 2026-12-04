@@ -1,0 +1,1035 @@
+---
+translatedFrom: "3a006079d499"
+status: reviewed
+title: "Opgavenset 6: Rechthoekige putten, ontaarding en de schietmethode"
+summary: "Zes opgaven over gebonden toestanden. Een superpositie van twee toestanden van de oneindig diepe rechthoekige put, met een gemiddelde plaats en impuls die bewegen; waarom gebonden toestanden in één dimensie nooit ontaard zijn; de rechthoekige put in het vlak en zijn ontaardingen; een oneindig diepe put met een trede erin; de schietmethode, toegepast op een vierdemachtspotentiaal en op de put met een trede; en een model van het waterstofmolecuulion, gemaakt van twee rechthoekige putten."
+---
+
+Deze set oefent vier lessen: [stationaire toestanden](/courses/8-04/stationary-states) (stationary states), [de oneindig en de eindig diepe rechthoekige put](/courses/8-04/square-wells) (infinite and finite square wells), [algemene eigenschappen van gebonden toestanden en de vorm van golffuncties](/courses/8-04/shape-of-wavefunctions) (bound states, wavefunctions) en [de schietmethode](/courses/8-04/shooting-method) (shooting method). De opgaven volgen Problem Set 6 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier hebben wij zelf geschreven.
+
+Een paar dingen verschillen van het blad van MIT. De mededeling op het blad (een leesopdracht uit een leerboek) is weggelaten. Opgave 2 van MIT is een opgave uit een leerboek (Griffiths), alleen bij haar nummer genoemd. Het leerboek wordt hier niet gebruikt: Opgave 2 is onze eigen opgave over de titel die het blad van MIT haar geeft, het niet-ontaard zijn (non-degeneracy) van gebonden toestanden in één dimensie. Opgave 5 van MIT drukt een paar regels Mathematica-code af. Die worden niet herhaald: de opgave zegt in woorden wat het programma moet doen, en elk hulpmiddel volstaat (Python, een spreadsheet, een online oplosser van differentiaalvergelijkingen). In dezelfde opgave drukt MIT de twee energieën van Opgave 4 af met hun eerste twee cijfers verborgen, als controle. Hier doen de antwoordvakken van Opgave 4 dat werk. Sommige antwoordvakken zijn onze toevoeging, elk als zodanig aangegeven: de twee telvakken van Opgave 3(b), het vak voor de coëfficiënt in Opgave 5(a), en het laatste keuzevak van Opgave 6(b). De pagina's van het blad zijn genummerd: "p. 1" tot en met "p. 4" hieronder zijn de gedrukte paginanummers.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier (voor Opgaven 5 en 6 heb je ook een computer nodig). Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de marge die ernaast staat, in de eenheid die erbij staat. Tenzij een vak om meer cijfers vraagt, geef je 3 significante cijfers (significant figures) en houd je er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Een formulevak neemt gewone tekst aan, bijvoorbeeld `a/2 + a*cos(w*t)/pi^2`, en accepteert elke juiste schrijfwijze van het antwoord. Schrijf de symbolen precies zoals het vak ze noemt: `hbar` staat voor $\hbar$, `w` voor $\omega$, `xi` voor $\xi$, `z0` voor $z_0$, `Lx`, `Ly`, `nx` en `ny` voor $L_x$, $L_y$, $n_x$ en $n_y$. De vakken kennen `sinh`, `cosh` en `tanh`, maar niet `coth`: schrijf `cosh(xi)/sinh(xi)`.
+
+MIT geeft de punten per opgave. De verdelingen over de onderdelen zijn van ons. Verscheidene onderdelen vragen je iets te laten zien: die onderdelen hebben geen vak, dus open de uitwerking en kijk je werk zelf na. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de lessen: $\Psi(x, t)$ voor een golffunctie die van de tijd afhangt, $\psi(x)$ voor een energie-eigentoestand (energy eigenstate), $\langle x\rangle$ en $\langle p\rangle$ voor verwachtingswaarden (expectation values), $k$ voor het golfgetal (wavenumber) waar het deeltje klassiek toegestaan (classically allowed) is en $\kappa$ voor de afnameconstante (decay constant) waar het verboden is. Opgaven 4 tot en met 6 gebruiken getallen zonder eenheid $\xi$, $\eta$ en $z_0$, zoals de les over de rechthoekige put, maar let op: in Opgave 4 geeft MIT de twee letters $\xi$ en $\eta$ de omgekeerde rollen.
+
+## Opgave 1
+
+<Exercise id="p1" title="Deeltje in een rechthoekige put" points={10} mit="Problem 1">
+
+Een deeltje met massa $m$ beweegt in een oneindig diepe rechthoekige put met breedte $a$, met wanden bij $x = 0$ en $x = a$. Op tijdstip $t = 0$ is zijn golffunctie
+
+<Formula label="De golffunctie op tijdstip nul" tex="\Psi(x, 0) = \frac{1}{\sqrt3}\,\sqrt{\frac2a}\,\sin\frac{2\pi x}{a} + \sqrt{\frac23}\,\sqrt{\frac2a}\,\sin\frac{3\pi x}{a}" cite="mit" at="Problem 1, p. 1" />
+
+<Part label="a" points={3}>
+
+Is $\Psi$ een energie-eigentoestand? Bepaal $\Psi(x, t)$.
+
+<Hint>
+
+Vergelijk de twee termen met de energie-eigentoestanden $\psi_n(x) = \sqrt{2/a}\,\sin(n\pi x/a)$ uit de les. Welke waarden van $n$ komen voor?
+
+</Hint>
+
+<Hint>
+
+Elke energie-eigentoestand verandert los van de andere in de tijd, met zijn eigen fasefactor (phase factor) $e^{-iE_nt/\hbar}$.
+
+</Hint>
+
+<Answer id="p1-eigen" choices={["Nee: ze is een som van twee eigentoestanden met verschillende energieën, dus ze heeft niet één energie", "Ja: een som van energie-eigentoestanden is weer een energie-eigentoestand", "Ja: haar energie is het gewogen gemiddelde van de twee energieën", "Nee: ze is niet genormeerd, dus ze kan geen eigentoestand zijn"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Lees de twee eigentoestanden in de som af en geef elk zijn eigen fase.
+
+<Step title="Geen eigentoestand">
+
+Met de toestanden en energieën uit de les (collegeaantekeningen, hoofdstuk 11, vergelijking (1.11)),
+
+<Formula label="Toestanden en energieën van de oneindig diepe rechthoekige put" tex="\psi_n(x) = \sqrt{\frac2a}\,\sin\frac{n\pi x}{a}, \qquad E_n = \frac{\hbar^2\pi^2n^2}{2ma^2}" cite="reading2" at="p. 3, eq. (1.11)" />
+
+is de golffunctie $\Psi(x, 0) = \frac{1}{\sqrt3}\psi_2 + \sqrt{\frac23}\,\psi_3$. Toepassen van $\hat H$ geeft $\frac{1}{\sqrt3}E_2\psi_2 + \sqrt{\frac23}E_3\psi_3$, en dat is geen getal maal $\Psi$, omdat $E_2 \ne E_3$. Dus $\Psi$ is geen energie-eigentoestand. Ze is wel genormeerd (normalized): $\frac13 + \frac23 = 1$.
+
+</Step>
+
+<Step title="De golffunctie op tijdstip $t$">
+
+Elke stationaire toestand draagt de fase $e^{-iE_nt/\hbar}$ (hoofdstuk 10, vergelijking (1.15)):
+
+<Formula label="De golffunctie op tijdstip $t$" tex="\Psi(x, t) = \frac{1}{\sqrt3}\,\sqrt{\frac2a}\,\sin\frac{2\pi x}{a}\;e^{-iE_2t/\hbar} + \sqrt{\frac23}\,\sqrt{\frac2a}\,\sin\frac{3\pi x}{a}\;e^{-iE_3t/\hbar}, \qquad E_2 = \frac{4\hbar^2\pi^2}{2ma^2}, \quad E_3 = \frac{9\hbar^2\pi^2}{2ma^2}" cite="reading1" at="p. 3, eq. (1.15)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $t = 0$ zijn beide fasen 1 en komt de golffunctie van het begin terug. De twee fasen draaien met verschillende snelheden, dus $\Psi(x, t)$ is niet één functie van $x$ maal één functie van $t$: ze is niet stationair.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+De energie wordt op tijdstip $t$ gemeten. Wat is de kans (probability) om elk van de drie waarden $\dfrac{\hbar^2\pi^2}{2ma^2}$, $\dfrac{4\hbar^2\pi^2}{2ma^2}$ en $\dfrac{9\hbar^2\pi^2}{2ma^2}$ te vinden? Typ elke kans als decimaal getal.
+
+<Hint>
+
+De drie waarden zijn $E_1$, $E_2$ en $E_3$. De kans om $E_n$ te vinden is het kwadraat van de grootte van de coëfficiënt van $\psi_n$ in $\Psi(x, t)$.
+
+</Hint>
+
+<Answer id="p1-prob1" label="Kans op $\frac{\hbar^2\pi^2}{2ma^2}$:" value="0" tolerance="0.001" calc="p1-prob1" />
+
+<Answer id="p1-prob2" label="Kans op $\frac{4\hbar^2\pi^2}{2ma^2}$:" value="0.3333" tolerance="1%" calc="p1-prob2" />
+
+<Answer id="p1-prob3" label="Kans op $\frac{9\hbar^2\pi^2}{2ma^2}$:" value="0.6667" tolerance="1%" calc="p1-prob3" />
+
+<Solution>
+
+**Het idee.** De kans op een energie is het kwadraat van de grootte van de coëfficiënt van haar eigentoestand (de les over [observabelen en meting](/courses/8-04/observables-measurement-uncertainty)).
+
+<Step title="De drie kansen">
+
+Op tijdstip $t$ zijn de coëfficiënten $c_1 = 0$, $c_2 = \frac{1}{\sqrt3}e^{-iE_2t/\hbar}$ en $c_3 = \sqrt{\frac23}\,e^{-iE_3t/\hbar}$. Een fase heeft grootte 1, dus
+
+<Formula label="Kansen op de drie energieën" tex="P(E_1) = 0, \qquad P(E_2) = \left|c_2\right|^2 = \frac13, \qquad P(E_3) = \left|c_3\right|^2 = \frac23" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De drie tellen op tot 1, en geen ervan hangt van de tijd af: de kansen op de energieën veranderen nooit, hoewel de golffunctie dat wel doet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Bepaal de verwachtingswaarde $\langle x\rangle$ op tijdstip $t$. Schrijf haar met de frequentie (frequency)
+
+<Formula label="De zwevingsfrequentie (beat frequency) van de twee toestanden" tex="\omega \equiv \frac{E_3 - E_2}{\hbar} = \frac{5\pi^2\hbar}{2ma^2}" cite="mit" at="Problem 1(c), p. 1 (the name ω is ours)" />
+
+zodat je antwoord alleen $a$, $\omega$ en $t$ bevat.
+
+<Hint>
+
+$|\Psi|^2$ heeft drie stukken: één van $\psi_2$ alleen, één van $\psi_3$ alleen, en een kruisterm (cross term) die oscilleert als $\cos\omega t$.
+
+</Hint>
+
+<Hint>
+
+Door de symmetrie (symmetry) geeft elke toestand alleen $\langle x\rangle = a/2$. Voor de kruisterm heb je $\int_0^a x\,\psi_2\psi_3\,dx$ nodig. Maak van het product van sinussen een verschil van cosinussen en integreer partieel (integration by parts).
+
+</Hint>
+
+<Answer id="p1-x" label="$\langle x\rangle =$" expr="a/2 - 32*sqrt(2)*a*cos(w*t)/(25*pi^2)"
+  vars={{ a: [0.5, 2], w: [0.5, 2], t: [0.2, 1.2] }}
+  names={{ w: "\\omega" }}
+  mistakes={[
+    { expr: "a/2 + 32*sqrt(2)*a*cos(w*t)/(25*pi^2)", hint: "Controleer het teken van de integraal van x ψ₂ψ₃: ze is negatief, dus het deeltje begint links van het midden." },
+    { expr: "a/2 - 16*sqrt(2)*a*cos(w*t)/(25*pi^2)", hint: "Er zijn twee kruistermen, elkaars complex geconjugeerde. Samen geven ze twee keer het reële deel." },
+    { expr: "a/2", hint: "Dat geldt voor een stationaire toestand. Hier is de kruisterm tussen ψ₂ en ψ₃ niet nul." },
+    { expr: "-32*sqrt(2)*a*cos(w*t)/(25*pi^2)", hint: "De twee termen zonder tijdafhankelijkheid ontbreken: elke toestand alleen heeft ⟨x⟩ = a/2." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Gebruik de formule uit de les voor de verwachtingswaarde in een superpositie (superposition) van twee stationaire toestanden: twee constante termen en een oscillerende kruisterm.
+
+<Step title="De drie termen">
+
+Met reële $\psi_2$, $\psi_3$ en de coëfficiënten van onderdeel (a) luidt de formule van hoofdstuk 10, vergelijking (1.18)
+
+<Formula label="Verwachtingswaarde van $x$ in de superpositie" tex="\langle x\rangle = \frac13\int_0^a x\,\psi_2^2\,dx + \frac23\int_0^a x\,\psi_3^2\,dx + 2\,\frac{\sqrt2}{3}\,\cos\omega t\int_0^a x\,\psi_2\psi_3\,dx" cite="reading1" at="p. 3, eq. (1.18)" />
+
+Elke $\psi_n^2$ is symmetrisch ten opzichte van het midden van de put, dus de eerste twee integralen zijn allebei $a/2$, en samen geven de constante termen $\left(\frac13 + \frac23\right)\frac a2 = \frac a2$.
+
+</Step>
+
+<Step title="De kruisintegraal">
+
+Met $\sin A\sin B = \frac12\left[\cos(A - B) - \cos(A + B)\right]$ geldt
+
+<Formula label="De kruisintegraal, stap 1" tex="\int_0^a x\,\psi_2\psi_3\,dx = \frac1a\int_0^a x\left[\cos\frac{\pi x}{a} - \cos\frac{5\pi x}{a}\right]dx" cite="mit" at="Problem 1(c), p. 1 (our own solution)" />
+
+Partieel integreren geeft $\int_0^a x\cos(q\pi x/a)\,dx = \frac{a^2}{q^2\pi^2}\left[\cos q\pi - 1\right]$, en dat is $-\frac{2a^2}{q^2\pi^2}$ voor oneven $q$. Dus
+
+<Formula label="De kruisintegraal, uitkomst" tex="\int_0^a x\,\psi_2\psi_3\,dx = \frac1a\left[-\frac{2a^2}{\pi^2} + \frac{2a^2}{25\pi^2}\right] = -\frac{48\,a}{25\pi^2}" cite="mit" at="Problem 1(c), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De uitkomst">
+
+<Formula label="Verwachtingswaarde van $x$ op tijdstip $t$" tex="\langle x\rangle = \frac a2 - \frac{32\sqrt2}{25\pi^2}\,a\cos\omega t \approx a\left(0.5 - 0.183\cos\omega t\right)" cite="mit" at="Problem 1(c), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De gemiddelde plaats slingert tussen $0.317a$ en $0.683a$: ze blijft binnen de put, zoals het moet. Ze slingert rond het midden, met de frequentie $(E_3 - E_2)/\hbar$ die door het verschil van de twee energieën wordt bepaald, zoals de les zegt. Als één coëfficiënt nul was, zou de kruisterm weg zijn en zou op elk tijdstip $\langle x\rangle = a/2$ gelden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Bepaal de verwachtingswaarde $\langle p\rangle$ op tijdstip $t$. Schrijf haar alleen met $\hbar$, $a$, $\omega$ en $t$ (zonder $m$).
+
+<Hint>
+
+Er is een snelle weg: hoe hangt $\langle p\rangle$ samen met de snelheid waarmee $\langle x\rangle$ verandert?
+
+</Hint>
+
+<Hint>
+
+$\langle p\rangle = m\,d\langle x\rangle/dt$ (de les over [de tijdafhankelijkheid van verwachtingswaarden](/courses/8-04/momentum-space-expectation-values) laat het zien voor een vrij deeltje; een potentiaal $V(x)$ commuteert met $\hat x$ en verandert niets). Haal daarna $m$ weg met de definitie van $\omega$.
+
+</Hint>
+
+<Answer id="p1-p" label="$\langle p\rangle =$" expr="16*sqrt(2)*hbar*sin(w*t)/(5*a)"
+  vars={{ hbar: [0.5, 2], a: [0.5, 2], w: [0.5, 2], t: [0.2, 1.2] }}
+  names={{ hbar: "\\hbar", w: "\\omega" }}
+  mistakes={[
+    { expr: "-16*sqrt(2)*hbar*sin(w*t)/(5*a)", hint: "Bij t = 0 is de gemiddelde plaats het kleinst en begint ze te groeien, dus ⟨p⟩ is net daarna positief." },
+    { expr: "0", hint: "Dat geldt voor een stationaire toestand, en voor de twee termen zonder tijdafhankelijkheid. De kruisterm geeft een impuls die oscilleert." },
+    { expr: "16*sqrt(2)*hbar*cos(w*t)/(5*a)", hint: "⟨p⟩ volgt de snelheid waarmee ⟨x⟩ verandert, dus een cosinus in ⟨x⟩ wordt hier een sinus: ⟨p⟩ is nul bij t = 0." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De impuls (momentum) is de massa maal de snelheid van de gemiddelde plaats.
+
+<Step title="Differentieer">
+
+<Formula label="Verwachtingswaarde van $p$ op tijdstip $t$" tex="\langle p\rangle = m\,\frac{d\langle x\rangle}{dt} = \frac{32\sqrt2}{25\pi^2}\,ma\,\omega\,\sin\omega t = \frac{32\sqrt2}{25\pi^2}\cdot\frac{5\pi^2\hbar}{2a}\,\sin\omega t = \frac{16\sqrt2}{5}\,\frac{\hbar}{a}\,\sin\omega t" cite="mit" at="Problem 1(d), p. 1 (our own solution)" />
+
+In de derde stap is $m\omega = 5\pi^2\hbar/(2a^2)$ gebruikt.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Rechtstreeks: elke reële toestand alleen heeft $\langle p\rangle = 0$, en de kruisterm vraagt $\int_0^a\psi_2\left(-i\hbar\,\psi_3'\right)dx = -i\hbar\cdot\frac{6\pi}{a^2}\int_0^a\sin\frac{2\pi x}{a}\cos\frac{3\pi x}{a}\,dx = -i\hbar\cdot\frac{6\pi}{a^2}\cdot\left(-\frac{4a}{5\pi}\right) = \frac{24\,i\hbar}{5a}$. Twee keer het reële deel van $\frac{\sqrt2}{3}\,e^{-i\omega t}\cdot\frac{24\,i\hbar}{5a}$ is $\frac{16\sqrt2}{5}\frac{\hbar}{a}\sin\omega t$: hetzelfde. De eenheid is die van $\hbar$ gedeeld door een lengte, een impuls. De grootste waarde, $4.53\,\hbar/a$, is kleiner dan de wortel uit het gemiddelde kwadraat van de impuls (root-mean-square momentum), $\sqrt{\langle p^2\rangle} = \sqrt{\frac13(2\pi)^2 + \frac23(3\pi)^2}\;\hbar/a = 8.51\,\hbar/a$, zoals dat voor de grootte van een gemiddelde moet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Het niet-ontaard zijn van gebonden toestanden in één dimensie" points={10} mit="Problem 2">
+
+Dit is onze eigen opgave. Het blad van MIT geeft alleen de titel en een verwijzing naar een leerboek, dat hier niet wordt gebruikt.
+
+Twee verschillende toestanden heten ontaard (degenerate) als ze dezelfde energie hebben. De les zegt zonder bewijs dat gebonden toestanden in één dimensie nooit ontaard zijn. Bewijs het hier. Laat $\psi_1(x)$ en $\psi_2(x)$ twee reële oplossingen zijn van de tijdonafhankelijke vergelijking van Schrödinger (time-independent Schrödinger equation) op de hele lijn, met dezelfde potentiaal $V(x)$ en dezelfde energie $E$:
+
+<Formula label="Twee oplossingen met één energie" tex="-\frac{\hbar^2}{2m}\,\psi_1'' + V\psi_1 = E\psi_1, \qquad -\frac{\hbar^2}{2m}\,\psi_2'' + V\psi_2 = E\psi_2" cite="mit" at="Problem 2, p. 1 (our own problem)" />
+
+<Part label="a" points={3}>
+
+Definieer de functie $W(x) = \psi_1\psi_2' - \psi_2\psi_1'$. Ze heet de wronskiaan (Wronskian) van de twee oplossingen. Laat zien dat $W$ niet van $x$ afhangt.
+
+<Hint>
+
+Vermenigvuldig de eerste vergelijking met $\psi_2$ en de tweede met $\psi_1$, en trek ze van elkaar af.
+
+</Hint>
+
+<Hint>
+
+Vergelijk dan wat overblijft met de afgeleide $dW/dx$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De termen met $V$ en $E$ vallen tussen de twee vergelijkingen tegen elkaar weg, en wat overblijft, is de afgeleide van $W$.
+
+<Step title="Trek de vergelijkingen van elkaar af">
+
+$\psi_2$ maal de eerste vergelijking min $\psi_1$ maal de tweede: de termen $V\psi_1\psi_2$ en $E\psi_1\psi_2$ komen in beide voor en vallen weg. Er blijft over
+
+<Formula label="Wat overblijft na het aftrekken" tex="-\frac{\hbar^2}{2m}\left(\psi_2\psi_1'' - \psi_1\psi_2''\right) = 0" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Herken de afgeleide">
+
+<Formula label="De afgeleide van $W$" tex="\frac{dW}{dx} = \psi_1'\psi_2' + \psi_1\psi_2'' - \psi_2'\psi_1' - \psi_2\psi_1'' = \psi_1\psi_2'' - \psi_2\psi_1'' = 0" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+Dus $W$ is in elke $x$ hetzelfde getal.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Over de potentiaal is niets aangenomen, behalve dat ze in beide vergelijkingen dezelfde is, en over gebonden toestanden niets. De uitkomst geldt voor elke twee oplossingen met gelijke energie. (Bij een deltafunctie springen de hellingen, maar $\psi_1'$ en $\psi_2'$ springen evenredig met $\psi_1$ en $\psi_2$, dus $W$ springt niet.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Laat nu beide oplossingen gebonden toestanden zijn: $\psi_1 \to 0$ en $\psi_2 \to 0$ als $x \to \pm\infty$, met hellingen (slopes) die eindig blijven. Laat zien dat $\psi_2 = c\,\psi_1$ voor een constante $c$, zodat de twee dezelfde toestand zijn.
+
+<Hint>
+
+Wat is de waarde van de constante $W$? Kijk ver weg.
+
+</Hint>
+
+<Hint>
+
+$W = 0$ zegt dat $\psi_2'/\psi_2 = \psi_1'/\psi_1$ overal waar geen van beide functies nul is. Beide leden zijn afgeleiden van logaritmen.
+
+</Hint>
+
+<Hint>
+
+In een punt waar $\psi_1 = 0$ is de helling $\psi_1'$ niet nul (anders zou $\psi_1$ overal nul zijn). Gebruik dat om de constante $c$ over het nulpunt heen mee te nemen.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De constante $W$ kun je in het oneindige aflezen, waar ze nul is. Een $W$ die nul is, dwingt de twee functies evenredig te zijn.
+
+<Step title="$W$ is nul">
+
+Ver weg gaan $\psi_1$ en $\psi_2$ allebei naar nul, terwijl de hellingen eindig blijven, dus $W = \psi_1\psi_2' - \psi_2\psi_1' \to 0$. Volgens onderdeel (a) is $W$ constant, dus $W = 0$ in elke $x$.
+
+</Step>
+
+<Step title="Tussen de nulpunten">
+
+Op een stuk waar geen van beide functies nul is, deel je $\psi_1\psi_2' = \psi_2\psi_1'$ door $\psi_1\psi_2$:
+
+<Formula label="Gelijke logaritmische afgeleiden" tex="\frac{\psi_2'}{\psi_2} = \frac{\psi_1'}{\psi_1} \quad\Longrightarrow\quad \ln\left|\psi_2\right| = \ln\left|\psi_1\right| + \text{constante} \quad\Longrightarrow\quad \psi_2 = c\,\psi_1" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Over een nulpunt heen">
+
+Laat $\psi_1(x_0) = 0$. Dan is $\psi_1'(x_0) \ne 0$: een oplossing van een tweedeordevergelijking met waarde en helling allebei nul in één punt is overal nul. $W = 0$ in $x_0$ geeft $\psi_2(x_0)\,\psi_1'(x_0) = 0$, dus ook $\psi_2(x_0) = 0$: de twee functies hebben dezelfde nulpunten. Links en rechts van $x_0$ zijn ze evenredig, bijvoorbeeld met de constanten $c_-$ en $c_+$. De hellingen $\psi_2' = c_\pm\psi_1'$ moeten in $x_0$, waar $\psi_1' \ne 0$, overeenstemmen, dus $c_- = c_+$. Eén constante $c$ geldt voor de hele lijn.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De oneindig diepe rechthoekige put en de eindig diepe put uit de lessen stemmen hiermee overeen: elke gebonden toestand daar heeft zijn eigen energie. Het bewijs gebruikte twee dingen die onderdeel (c) en onderdeel (d) om beurten wegnemen: dat de golffuncties ver weg nul worden, en dat een oplossing niet op een heel stuk nul kan zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Een vrij deeltje op een cirkel (de les over stationaire toestanden) heeft wel ontaarde toestanden: voor $k \ne 0$ hebben $\psi_1 = \cos kx$ en $\psi_2 = \sin kx$ dezelfde energie. Bereken hun $W$, en zeg welke stap van het bewijs niet opgaat.
+
+<Hint>
+
+Vul de twee functies in $W = \psi_1\psi_2' - \psi_2\psi_1'$ in en vereenvoudig.
+
+</Hint>
+
+<Answer id="p2-w" label="$W =$" expr="k"
+  vars={{ k: [0.5, 3], x: [0.3, 1.2] }}
+  mistakes={[
+    { expr: "-k", hint: "Controleer de volgorde: W = ψ₁ψ₂′ − ψ₂ψ₁′, met ψ₁ = cos kx en ψ₂ = sin kx." },
+    { expr: "k*cos(2*k*x)", hint: "Een tekenfout: de twee termen tellen op tot k(cos² kx + sin² kx), niet tot k(cos² kx − sin² kx)." },
+    { expr: "0", hint: "De afgeleide van cos kx is −k sin kx, dus de tweede term is +k sin² kx en valt niet tegen de eerste weg." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Op een cirkel dwingt niets $W$ om nul te zijn, omdat er geen "ver weg" is.
+
+<Step title="Bereken $W$">
+
+<Formula label="$W$ voor de cosinus en de sinus" tex="W = \cos kx\cdot k\cos kx - \sin kx\cdot\left(-k\sin kx\right) = k\left(\cos^2kx + \sin^2kx\right) = k" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De stap die niet opgaat">
+
+$W$ is constant, zoals onderdeel (a) zegt dat ze moet zijn, maar ze is niet nul. De eerste stap van onderdeel (b) gaat niet op: op een cirkel gaan de golffuncties nergens naar nul, dus je kunt $W$ niet als nul aflezen. De twee toestanden zijn daar om een andere reden normeerbaar (de cirkel heeft een eindige lengte), en het zijn echt verschillende toestanden.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$W$ heeft de eenheid van $\psi^2$ gedeeld door een lengte, en $k$ is één gedeeld door een lengte; dat klopt voor deze functies zonder eenheid. Voor $k = 0$ is de sinus overal nul en blijft er maar één toestand over: het ene niveau zonder ontaarding uit de les.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Twee oneindig diepe rechthoekige putten met dezelfde breedte liggen naast elkaar op de $x$-as, met ertussen een stuk waar de potentiaal oneindig is. Een toestand die alleen in de linkerput zit en een toestand die alleen in de rechterput zit, hebben dan dezelfde energie en zijn allebei ver weg nul. Welke stap van het bewijs in onderdeel (b) gaat hier niet op?
+
+<Hint>
+
+Waar is $\psi_1$ nul? Waar is $\psi_2$ nul? Volg het bewijs door het stuk tussen de putten.
+
+</Hint>
+
+<Answer id="p2-two" choices={["De stap over een nulpunt heen: elke toestand is nul op een heel stuk, niet alleen in losse punten, dus de constante c mag in de ene put anders zijn dan in de andere", "De stap W = 0: deze toestanden worden ver weg niet nul", "Onderdeel (a): W is niet constant als de potentiaal wanden heeft", "Alle stappen gaan op: de twee toestanden zijn in feite dezelfde toestand"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Met een oneindige barrière (barrier) mag een oplossing op een heel interval nul zijn, en het argument dat $c$ over een nulpunt heen meeneemt, werkt niet meer.
+
+<Step title="Volg het bewijs">
+
+Laat $\psi_1$ in de linkerput leven en $\psi_2$ in de rechterput. Beide zijn ver weg nul, en $W = 0$ overal: in de linkerput zijn $\psi_2$ en $\psi_2'$ allebei nul, in de rechterput $\psi_1$ en $\psi_1'$, en elders alle vier. De eerste stap van onderdeel (b) geldt dus. In de linkerput geldt $\psi_2 = c\,\psi_1$ met $c = 0$. In de rechterput kan het voor geen enkele $c$ gelden, omdat daar $\psi_1 = 0$ is en $\psi_2$ niet.
+
+</Step>
+
+<Step title="De stap die niet opgaat">
+
+De stap over een nulpunt heen nam aan dat $\psi_1' \ne 0$ overal waar $\psi_1 = 0$. Dat berust erop dat de termen van de vergelijking eindig zijn. Waar $V$ oneindig is, is de golffunctie nul op een heel stuk, helling inbegrepen, en zijn de twee putten van elkaar afgesneden: de evenredigheidsconstante mag van de ene put naar de andere veranderen. De stelling heeft dus een potentiaal nodig die de lijn niet in losse stukken splitst.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Maak de barrière tussen de putten hoog maar eindig, en de ontaarding verdwijnt: de toestanden lekken nu in elkaars put, het bewijs is van toepassing, en de twee laagste toestanden worden één even en één oneven toestand met iets verschillende energieën. Opgave 6 laat zo'n paar putten zien.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Oneindig diepe rechthoekige put in het vlak" points={10} mit="Problem 3">
+
+Een deeltje met massa $m$ beweegt in het $xy$-vlak. De potentiaal is nul binnen de rechthoek $0 \le x \le L_x$, $0 \le y \le L_y$ en overal elders oneindig.
+
+<Part label="a" points={4}>
+
+Gebruik de vergelijking van Schrödinger in twee dimensies om de energie-eigentoestanden te vinden. Geef de energieën $E_{n_x, n_y}$, en de constante $N$ in de genormeerde eigenfuncties (eigenfunctions) $\psi_{n_x, n_y}(x, y) = N\sin\dfrac{n_x\pi x}{L_x}\,\sin\dfrac{n_y\pi y}{L_y}$, met $N > 0$.
+
+<Hint>
+
+Binnen de rechthoek is de vergelijking $-\frac{\hbar^2}{2m}\left(\frac{\partial^2\psi}{\partial x^2} + \frac{\partial^2\psi}{\partial y^2}\right) = E\psi$. Probeer een product $\psi(x, y) = X(x)\,Y(y)$.
+
+</Hint>
+
+<Hint>
+
+Na delen door $XY$ hangt de ene term alleen van $x$ af en de andere alleen van $y$, dus elk is een constante. Elk is de eendimensionale oneindig diepe put uit de les.
+
+</Hint>
+
+<Answer id="p3-e" label="$E_{n_x, n_y} =$" expr="pi^2*hbar^2/(2*m)*(nx^2/Lx^2 + ny^2/Ly^2)"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], Lx: [1, 2], Ly: [2.2, 3], nx: [1, 3], ny: [1, 3] }}
+  names={{ hbar: "\\hbar", Lx: "L_x", Ly: "L_y", nx: "n_x", ny: "n_y" }}
+  mistakes={[
+    { expr: "pi^2*hbar^2/(2*m)*(nx/Lx + ny/Ly)^2", hint: "De energieën van de twee richtingen tellen op, niet de golfgetallen: E = ħ²(k_x² + k_y²)/(2m)." },
+    { expr: "hbar^2/(2*m)*(nx^2/Lx^2 + ny^2/Ly^2)", hint: "Het golfgetal langs x is n_x π/L_x: de factor π² ontbreekt." },
+    { expr: "pi^2*hbar^2/(2*m)*(nx^2 + ny^2)/(Lx*Ly)", hint: "Elke richting heeft haar eigen lengte: n_x hoort bij L_x en n_y bij L_y." }
+  ]} />
+
+<Answer id="p3-n" label="$N =$" expr="2/sqrt(Lx*Ly)"
+  vars={{ Lx: [1, 2], Ly: [2.2, 3] }}
+  names={{ Lx: "L_x", Ly: "L_y" }}
+  mistakes={[
+    { expr: "sqrt(2/(Lx*Ly))", hint: "Elke richting levert een factor √(2/L). Hun product heeft een 2 in de teller, niet √2." },
+    { expr: "4/(Lx*Ly)", hint: "Dat is N². Neem de wortel." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De vergelijking is te scheiden: een product van twee eendimensionale oneindig diepe putten, met energieën die optellen.
+
+<Step title="Scheid de variabelen">
+
+Vul $\psi = X(x)Y(y)$ in de vergelijking in en deel door $XY$:
+
+<Formula label="De gescheiden vergelijking" tex="-\frac{\hbar^2}{2m}\,\frac{X''}{X} - \frac{\hbar^2}{2m}\,\frac{Y''}{Y} = E" cite="mit" at="Problem 3(a), p. 1 (our own solution)" />
+
+De eerste term hangt alleen van $x$ af en de tweede alleen van $y$, en toch tellen ze op tot een constante. Dus elk is een constante: $-\frac{\hbar^2}{2m}X'' = E_xX$ en $-\frac{\hbar^2}{2m}Y'' = E_yY$, met $E = E_x + E_y$.
+
+</Step>
+
+<Step title="Twee oneindig diepe putten">
+
+De golffunctie moet nul zijn op de rand van de rechthoek, waar de potentiaal oneindig is: $X(0) = X(L_x) = 0$ en $Y(0) = Y(L_y) = 0$. Elke factor is de oneindig diepe put uit de les (hoofdstuk 11, vergelijking (1.11)), met de breedten $L_x$ en $L_y$:
+
+<Formula label="Eigentoestanden en energieën van de rechthoekige put" tex="\psi_{n_x, n_y} = \frac{2}{\sqrt{L_xL_y}}\,\sin\frac{n_x\pi x}{L_x}\,\sin\frac{n_y\pi y}{L_y}, \qquad E_{n_x, n_y} = \frac{\hbar^2\pi^2}{2m}\left(\frac{n_x^2}{L_x^2} + \frac{n_y^2}{L_y^2}\right), \qquad n_x, n_y = 1, 2, 3, \dots" cite="reading2" at="p. 3, eq. (1.11), once for each direction" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De normering: $\int_0^{L_x}\sin^2\frac{n_x\pi x}{L_x}\,dx = \frac{L_x}{2}$ en hetzelfde voor $y$, dus $N^2\cdot\frac{L_x}{2}\cdot\frac{L_y}{2} = 1$ geeft $N = 2/\sqrt{L_xL_y}$. Dat heeft de eenheid van één gedeeld door een lengte, juist voor een golffunctie in twee dimensies. Geen van beide getallen mag nul zijn, anders is de golffunctie nul: de laagste energie is $E_{1, 1}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Neem nu een vierkant, $L_x = L_y = L$. De energieën zijn dan $E = \dfrac{\hbar^2\pi^2}{2mL^2}\left(n_x^2 + n_y^2\right)$, en sommige ervan horen bij meer dan één toestand. Sommige van deze ontaardingen hebben een eenvoudige reden in een symmetrie: zoek ze op en zeg welke symmetrie (het keuzevak). Andere zijn toevallig (accidental): ze lijken willekeurig. De hint van MIT daarvoor is $49 + 1 = 25 + 25$.
+
+Onze toevoegingen: hoeveel verschillende toestanden hebben $n_x^2 + n_y^2 = 50$? En wat is de volgende waarde van $n_x^2 + n_y^2$ boven 50 waarbij een toevallige ontaarding optreedt?
+
+<Hint>
+
+Wat gebeurt er met de energie als de twee getallen $n_x$ en $n_y$ van plaats wisselen? Welke bewerking op het vierkant doet dat met de golffunctie?
+
+</Hint>
+
+<Hint>
+
+Zoek voor de toevallige ontaardingen een geheel getal dat op twee verschillende manieren een som is van twee kwadraten van positieve gehele getallen, zonder de volgorde mee te tellen.
+
+</Hint>
+
+<Answer id="p3-sym" choices={["Het verwisselen van x en y, een spiegeling in een diagonaal van het vierkant: die maakt van de toestand (n_x, n_y) de toestand (n_y, n_x), met dezelfde energie", "De spiegeling x → L − x: die maakt van de toestand (n_x, n_y) de toestand (n_y, n_x)", "Een halve slag om het midden van het vierkant: die maakt van de toestand (n_x, n_y) de toestand (n_y, n_x)", "Geen symmetrie: elke ontaarding van het vierkant is toevallig"]} answer={0} />
+
+<Answer id="p3-count" label="Aantal toestanden met $n_x^2 + n_y^2 = 50$:" value="3" tolerance="0.1" calc="p3-count" />
+
+<Answer id="p3-next" label="Volgende toevallige ontaarding bij $n_x^2 + n_y^2 =$" value="65" tolerance="0.1" calc="p3-next" />
+
+<Solution>
+
+**Het idee.** Het vierkant ziet er hetzelfde uit als je $x$ en $y$ verwisselt, dus $(n_x, n_y)$ en $(n_y, n_x)$ delen een energie. Alles wat verder gaat, is een toeval van gehele getallen.
+
+<Step title="De ontaarding uit symmetrie">
+
+Voor $n_x \ne n_y$ zijn de toestanden $\psi_{n_x, n_y}$ en $\psi_{n_y, n_x}$ verschillende functies met dezelfde energie, omdat het voor $n_x^2 + n_y^2$ niet uitmaakt in welke volgorde de getallen staan. Het verwisselen $x \leftrightarrow y$ is een spiegeling (reflection) in de diagonaal door de hoek in de oorsprong. Die laat het vierkant en dus de potentiaal ongemoeid, en maakt van de ene toestand de andere. Voorbeelden: $(1, 2)$ en $(2, 1)$ met $n_x^2 + n_y^2 = 5$; $(1, 3)$ en $(3, 1)$ met 10. Toestanden met $n_x = n_y$, zoals $(1, 1)$ en $(2, 2)$, hebben geen partner van deze soort. De spiegelingen $x \to L - x$ en $y \to L - y$ en de halve slag maken van elke toestand zichzelf, op een teken na. De kwartslagen en de spiegeling in de andere diagonaal verwisselen $(n_x, n_y)$ en $(n_y, n_x)$, op een teken na, dus ze verklaren dezelfde ontaarding en geen andere.
+
+</Step>
+
+<Step title="Toevallige ontaardingen">
+
+De hint van MIT: $7^2 + 1^2 = 5^2 + 5^2 = 50$. Het niveau met $n_x^2 + n_y^2 = 50$ bevat dus de toestanden $(1, 7)$, $(7, 1)$ en $(5, 5)$: drie toestanden. Het paar $(1, 7)$, $(7, 1)$ wordt door de symmetrie verklaard, maar geen enkele symmetrie van het vierkant maakt van een van beide $(5, 5)$. Het volgende geval is
+
+<Formula label="De volgende toevallige ontaarding" tex="1^2 + 8^2 = 4^2 + 7^2 = 65" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+met de vier toestanden $(1, 8)$, $(8, 1)$, $(4, 7)$ en $(7, 4)$. Daarna komt $85 = 2^2 + 9^2 = 6^2 + 7^2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een lijst van alle sommen $n_x^2 + n_y^2$ met $1 \le n_x \le n_y$, in stijgende volgorde, begint met 2, 5, 8, 10, 13, 17, 18, 20, 25, 26, 29, 32, 34, 37, 40, 41, 45, 50, 50. De eerste waarde die twee keer voorkomt, is 50, dus daaronder is er geen toevallige ontaarding. Tussen 50 en 65 loopt de lijst 52, 53, 58, 61, 65, 65, zonder herhaling vóór 65.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Laat zien dat er helemaal geen ontaardingen zijn als $(L_x/L_y)^2$ een irrationaal getal is.
+
+<Hint>
+
+Stel dat twee verschillende toestanden $(n_x, n_y)$ en $(n_x', n_y')$ dezelfde energie hadden. Schrijf dat op en los het op naar $(L_x/L_y)^2$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een ontaarding zou $(L_x/L_y)^2$ geven als een verhouding van gehele getallen.
+
+<Step title="Stel dat twee toestanden een energie delen">
+
+Laat $(n_x, n_y)$ en $(n_x', n_y')$ gelijke energieën hebben. Vermenigvuldig $E$ met $2mL_x^2/(\hbar^2\pi^2)$:
+
+<Formula label="Gelijke energieën" tex="n_x^2 + \frac{L_x^2}{L_y^2}\,n_y^2 = n_x'^2 + \frac{L_x^2}{L_y^2}\,n_y'^2 \quad\Longrightarrow\quad n_x^2 - n_x'^2 = \frac{L_x^2}{L_y^2}\left(n_y'^2 - n_y^2\right)" cite="mit" at="Problem 3(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Twee gevallen">
+
+Als $n_y' \ne n_y$ (beide positief, dus $n_y'^2 \ne n_y^2$), deel dan: $(L_x/L_y)^2 = \left(n_x^2 - n_x'^2\right)/\left(n_y'^2 - n_y^2\right)$, een verhouding van gehele getallen. Die is rationaal, in strijd met de aanname. Dus $n_y' = n_y$. Dan is het rechterlid nul, dus $n_x'^2 = n_x^2$, en omdat beide positief zijn, $n_x' = n_x$. De twee toestanden zijn dezelfde toestand.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het vierkant heeft $(L_x/L_y)^2 = 1$, een rationaal getal, en het heeft wel ontaardingen, zoals onderdeel (b) liet zien. Een rechthoek met $L_x = 2L_y$ heeft ze ook: $(2, 2)$ en $(4, 1)$ geven allebei $n_x^2 + 4n_y^2 = 20$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Een oneindig diepe rechthoekige put met een trede" points={10} mit="Problem 4">
+
+Een deeltje met massa $m$ beweegt in één dimensie in de potentiaal
+
+<Formula label="De put met een trede (step)" tex="V(x) = \begin{cases} \infty, & x < 0 \\ 0, & 0 < x < a \\ V_0, & a < x < 2a \\ \infty, & x > 2a \end{cases} \qquad (V_0 > 0)" cite="mit" at="Problem 4, p. 2" />
+
+<Part label="a" points={5}>
+
+Bepaal de vergelijkingen die de stationaire toestanden met energieën $0 < E < V_0$ vastleggen. Gebruik de definities van MIT
+
+<Formula label="De getallen zonder eenheid van MIT voor deze opgave" tex="k^2 \equiv \frac{2mE}{\hbar^2}, \qquad \kappa^2 \equiv \frac{2m(V_0 - E)}{\hbar^2}, \qquad z_0^2 = \frac{2ma^2V_0}{\hbar^2}, \qquad \eta \equiv ka, \qquad \xi \equiv \kappa a" cite="mit" at="Problem 4(a), p. 2" />
+
+Let op: hier hoort $\eta$ bij het toegestane gebied en $\xi$ bij het verboden gebied, andersom dan in de les over de rechthoekige put. Je vergelijkingen mogen alleen $\xi$, $\eta$ en $z_0$ bevatten. Eén ervan kun je schrijven als $\eta\cot\eta = (\ldots)$, met rechts alleen $\xi$: typ dat rechterlid.
+
+<Hint>
+
+Links, $0 < x < a$, oscilleert de oplossing en moet ze nul zijn bij $x = 0$. Rechts, $a < x < 2a$, is ze opgebouwd uit $e^{\pm\kappa x}$ en moet ze nul zijn bij $x = 2a$. Welke combinatie van de twee exponentiële functies is nul bij $2a$?
+
+</Hint>
+
+<Hint>
+
+Gebruik $A\sin kx$ en $B\sinh\kappa(2a - x)$. Zowel $\psi$ als $\psi'$ is continu bij $x = a$. Deel de twee voorwaarden op elkaar om $A$ en $B$ kwijt te raken.
+
+</Hint>
+
+<Answer id="p4-rhs" label="$\eta\cot\eta =$" expr="-xi*cosh(xi)/sinh(xi)"
+  vars={{ xi: [0.5, 3] }}
+  names={{ xi: "\\xi" }}
+  mistakes={[
+    { expr: "xi*cosh(xi)/sinh(xi)", hint: "Controleer het teken van de helling rechts: sinh κ(2a − x) daalt als x groeit." },
+    { expr: "-xi*sinh(xi)/cosh(xi)", hint: "Dat hoort bij cosh κ(2a − x), die bij de wand x = 2a niet nul is. De wand vraagt de sinh." },
+    { expr: "-xi*cos(xi)/sin(xi)", hint: "Het gebied op de trede is klassiek verboden voor E < V₀: de oplossing is daar opgebouwd uit exponentiële functies, niet uit sinussen." },
+    { expr: "-xi", hint: "Dat is de limiet van een heel breed gebied op de trede, waar alleen de afnemende exponentiële functie overblijft. Hier is de wand bij 2a dichtbij, en zijn beide exponentiële functies nodig." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een sinus vanaf de linkerwand, een sinus hyperbolicus (hyperbolic sine) vanaf de rechterwand, in waarde en helling op elkaar aangesloten bij de trede.
+
+<Step title="De twee stukken">
+
+Voor $0 < x < a$ is de vergelijking $\psi'' = -k^2\psi$, en $\psi(0) = 0$ kiest $\psi = A\sin kx$. Voor $a < x < 2a$ is ze $\psi'' = \kappa^2\psi$, en $\psi(2a) = 0$ kiest $\psi = B\sinh\kappa(2a - x)$.
+
+</Step>
+
+<Step title="Aansluiten bij de trede">
+
+De potentiaal springt bij $x = a$ over een eindige hoogte, dus $\psi$ en $\psi'$ zijn daar allebei continu (hoofdstuk 10, vergelijking (2.23)):
+
+<Formula label="Continuïteit bij de trede" tex="A\sin ka = B\sinh\kappa a, \qquad Ak\cos ka = -B\kappa\cosh\kappa a" cite="reading1" at="p. 5, eq. (2.23): ψ and ψ′ are continuous at a finite jump; the two conditions are worked out here" />
+
+Deel de tweede door de eerste en vermenigvuldig met $a$:
+
+<Formula label="De twee vergelijkingen voor de gebonden toestanden" tex="\eta\cot\eta = -\xi\coth\xi, \qquad \eta^2 + \xi^2 = z_0^2" cite="mit" at="Problem 4(a), p. 2 (our own solution)" />
+
+De tweede vergelijking volgt uit de definities: $k^2 + \kappa^2 = 2mV_0/\hbar^2$. Twee vergelijkingen voor twee onbekenden, en de energie is dan $E/V_0 = \eta^2/z_0^2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor een heel brede of heel hoge trede ($\xi \to \infty$) gaat het rechterlid naar $-\infty$, en dat vraagt $\eta \to n\pi$: de oneindig diepe put met breedte $a$, zoals het hoort. En $\xi\coth\xi \ge 1$ voor elke $\xi$, dus $\eta\cot\eta \le -1$: de oplossingen hebben $\cot\eta < 0$, dus $\eta$ ligt in het tweede of het vierde kwart van een omwenteling, enzovoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Neem $z_0 = 2\pi$. Hoeveel toestanden met $E < V_0$ zijn er? Bepaal hun energieën als deel van $V_0$, in minstens 4 significante cijfers. (Je moet een vergelijking numeriek oplossen: een rekenmachine met een oplosfunctie, een spreadsheet of een grafiek volstaat.)
+
+<Hint>
+
+Vul $\xi = \sqrt{z_0^2 - \eta^2}$ in de eerste vergelijking in. Het linkerlid $\eta\cot\eta$ moet hoogstens $-1$ zijn: in welke intervallen van $\eta$ onder $z_0 = 2\pi$ is de cotangens negatief?
+
+</Hint>
+
+<Hint>
+
+Zoek één oplossing met $\pi/2 < \eta < \pi$ en één met $3\pi/2 < \eta < 2\pi$, door waarden te proberen en het interval te halveren. Dan is $E/V_0 = \eta^2/z_0^2$.
+
+</Hint>
+
+<Answer id="p4-n" label="Aantal toestanden met $E < V_0$:" value="2" tolerance="0.1" calc="p4-n" />
+
+<Answer id="p4-e1" label="Laagste: $E_1/V_0 =$ (4 significante cijfers)" value="0.18436" tolerance="0.0001" calc="p4-e1" />
+
+<Answer id="p4-e2" label="Volgende: $E_2/V_0 =$ (4 significante cijfers)" value="0.70747" tolerance="0.0001" calc="p4-e2" />
+
+<Solution>
+
+**Het idee.** Na het invullen van $\xi = \sqrt{4\pi^2 - \eta^2}$ blijft er één onbekende over. Tel de intervallen waar een oplossing kan liggen, en bepaal de oplossingen dan numeriek.
+
+<Step title="Tel de oplossingen">
+
+Omdat $0 < E < V_0$, loopt $\eta$ van 0 tot $z_0 = 2\pi$. De vergelijking vraagt $\eta\cot\eta \le -1$, dus $\cot\eta < 0$: $\eta$ ligt tussen $\pi/2$ en $\pi$, of tussen $3\pi/2$ en $2\pi$. In elk van deze intervallen daalt $\eta\cot\eta$ van 0 naar $-\infty$, terwijl het rechterlid $-\xi\coth\xi$ stijgt (naar $-1$ als $\eta \to 2\pi$). Elk interval bevat dus precies één snijpunt: twee toestanden.
+
+</Step>
+
+<Step title="Los op">
+
+Het interval halveren, of elke andere methode om nulpunten te vinden, geeft
+
+<Formula label="De twee gebonden toestanden onder de trede" tex="\eta_1 = 2.6978,\ \ \xi_1 = 5.6745,\ \ \frac{E_1}{V_0} = \frac{\eta_1^2}{4\pi^2} = 0.18436; \qquad \eta_2 = 5.2849,\ \ \xi_2 = 3.3983,\ \ \frac{E_2}{V_0} = 0.70747" cite="mit" at="Problem 4(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Opgave 5 van MIT drukt de laatste drie cijfers van elke energie af, 436 en 747: ze kloppen. Ter vergelijking: een oneindig diepe put met breedte $a$ alleen zou $\eta = \pi$ en $2\pi$ hebben, dus $E/V_0 = 0.25$ en 1. Beide toestanden liggen lager dan dat, omdat de golffunctie een beetje de trede in kan lopen. De grafiek laat de twee toestanden zien.
+
+<Plot variable="u" domain={[0, 2]} range={[-1.2, 1.2]} xLabel="x / a" yLabel="ψ"
+  curves={[
+    { expr: "u <= 1 ? sin(2.69781*u) : 0.0029474*sinh(5.67453*(2 - u))", label: "E₁" },
+    { expr: "u <= 1 ? sin(5.28487*u) : -0.0562615*sinh(3.39832*(2 - u))", label: "E₂", dash: true }
+  ]}
+  caption="De twee toestanden onder de trede voor $z_0 = 2\pi$, berekend uit $A\sin(\eta u)$ links en $B\sinh(\xi(2 - u))$ rechts met de getallen hierboven (niet genormeerd). De trede ligt bij $x/a = 1$. Links ervan ligt elke toestand dicht bij een toestand van een oneindig diepe put met breedte $a$. Op de trede neemt hij snel af, de lagere toestand het snelst." />
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="De schietmethode en een toepassing" points={15} mit="Problem 5">
+
+**Een opwarmoefening.** Voor een deeltje in een vierdemachtspotentiaal (quartic potential), $V(x) \propto x^4$, brengt een overgang van $x$ naar een variabele $u$ zonder eenheid de vergelijking van Schrödinger in de vorm
+
+<Formula label="De vierdemachtspotentiaal, zonder eenheid" tex="-\frac12\,\frac{d^2\psi}{du^2} + \left(u^4 - e\right)\psi = 0" cite="mit" at="Problem 5, p. 2" />
+
+waarin het zuivere getal $e$ de energie meet. (In deze opgave is $e$ dat getal, niet het grondtal van de natuurlijke logaritme.) Het blad van MIT geeft een kort Mathematica-programma voor de even toestanden. In woorden doet het dit: kies een waarde van $e$ (het begint met 0,65); integreer de vergelijking numeriek van $u = 0$ tot $u = 3.5$ met de beginwaarden (starting values) $\psi(0) = 1$, $\psi'(0) = 0$; teken $\psi(u)$. Doe hetzelfde met een hulpmiddel naar keuze, en verander $e$ met vallen en opstaan tot de oplossing niet meer wegloopt naar $+\infty$ of $-\infty$. MIT zegt dat de energie van de grondtoestand (ground state) iets boven 0,65 ligt.
+
+**De toepassing.** Ga terug naar de put met een trede van Opgave 4, weer met $z_0 = 2\pi$.
+
+<Part label="a" points={9}>
+
+Bepaal eerst de waarde van $e$ voor de grondtoestand van de vierdemachtspotentiaal (de opwarmoefening).
+
+Stel dan voor de put met een trede $x = au$ met $0 \le u \le 2$, en schrijf $V = V_0f(u)$ met een geschikte $f(u)$. Bepaal de differentiaalvergelijking (differential equation) voor de energie-eigentoestanden waarin geen eenheden voorkomen en de energie optreedt als het zuivere getal $e = E/V_0$. Als je haar schrijft als $C\,\dfrac{d^2\psi}{du^2} + \left(f(u) - e\right)\psi = 0$, wat is dan de constante $C$, uitgedrukt in $z_0$? (Het vak voor $C$ is onze toevoeging.)
+
+Test je vergelijking met de schietmethode: vind $E_1$ en $E_2$ van Opgave 4 terug. Bepaal dan de volgende twee niveaus (levels), $E_3$ en $E_4$, als deel van $V_0$.
+
+<Hint>
+
+Voor de vierdemachtspotentiaal: bij $e = 0.65$ loopt de oplossing de ene kant op weg, bij $e = 0.70$ de andere kant op. Halveer het interval, en houd één uiteinde van elke soort.
+
+</Hint>
+
+<Hint>
+
+Voor de put: met $x = au$ is $\frac{d^2}{dx^2} = \frac{1}{a^2}\frac{d^2}{du^2}$. Deel de hele vergelijking door $V_0$ en zoek $z_0^2$.
+
+</Hint>
+
+<Hint>
+
+Deze potentiaal is niet even, maar heeft wel harde wanden (hard walls): begin bij de linkerwand met $\psi(0) = 0$, $\psi'(0) = 1$, integreer tot $u = 2$, en verander $e$ tot $\psi(2) = 0$. Laat je programma rekening houden met de sprong van $f$ bij $u = 1$ (of integreer de twee helften na elkaar).
+
+</Hint>
+
+<Answer id="p5-quartic" label="Vierdemachtspotentiaal, grondtoestand: $e =$" value="0.668" tolerance="0.002" calc="p5-quartic" />
+
+<Answer id="p5-c" label="$C =$" expr="-1/z0^2"
+  vars={{ z0: [1.5, 7] }}
+  names={{ z0: "z_0" }}
+  mistakes={[
+    { expr: "-1/2", hint: "Dat is de constante van de vergelijking voor de vierdemachtspotentiaal. Hier geeft ħ²/(2ma²) gedeeld door V₀ een getal dat van z₀ afhangt." },
+    { expr: "1/z0^2", hint: "Controleer het teken: de kinetische term is −(ħ²/2m) d²ψ/dx²." },
+    { expr: "-1/z0", hint: "z₀ is gedefinieerd via zijn kwadraat: z₀² = 2ma²V₀/ħ²." },
+    { expr: "-z0^2", hint: "Omgekeerd: ħ²/(2ma²V₀) = 1/z₀²." }
+  ]} />
+
+<Answer id="p5-e3" label="$E_3/V_0 =$" value="1.2065" tolerance="2%" calc="p5-e3" />
+
+<Answer id="p5-e4" label="$E_4/V_0 =$" value="1.5625" tolerance="2%" calc="p5-e4" />
+
+<Solution>
+
+**Het idee.** Haal de eenheden eruit, schiet dan vanaf de linkerwand en mik op een nulpunt bij de rechterwand.
+
+<Step title="De opwarmoefening met de vierdemachtspotentiaal">
+
+Integreren vanaf $\psi(0) = 1$, $\psi'(0) = 0$ tot $u = 3.5$: bij $e = 0.65$ eindigt de oplossing ver naar boven, bij $e = 0.70$ ver naar beneden. Door het interval steeds opnieuw te halveren, kom je uit op
+
+<Formula label="Grondtoestand van de vierdemachtspotentiaal" tex="e_0 = 0.66799" cite="mit" at="Problem 5, pp. 2–3 (our own solution)" />
+
+iets boven 0,65, zoals MIT zegt. Bij deze waarde daalt de oplossing glad naar nul en blijft ze dicht bij nul tot $u = 3.5$.
+
+</Step>
+
+<Step title="De vergelijking zonder eenheid">
+
+Met $x = au$ en $V = V_0f(u)$ wordt de vergelijking $-\frac{\hbar^2}{2m}\psi'' + (V - E)\psi = 0$ tot $-\frac{\hbar^2}{2ma^2}\frac{d^2\psi}{du^2} + V_0\left(f - e\right)\psi = 0$. Delen door $V_0$:
+
+<Formula label="De put met een trede, zonder eenheid" tex="-\frac{1}{z_0^2}\,\frac{d^2\psi}{du^2} + \left(f(u) - e\right)\psi = 0, \qquad f(u) = \begin{cases} 0, & 0 < u < 1 \\ 1, & 1 < u < 2 \end{cases}, \qquad \psi(0) = \psi(2) = 0" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+Dus $C = -1/z_0^2$, en dat is hier $-1/(4\pi^2)$.
+
+</Step>
+
+<Step title="Schiet">
+
+Begin met $\psi(0) = 0$, $\psi'(0) = 1$ (de regel uit de les voor een harde wand, hoofdstuk 12, pagina 12) en integreer tot $u = 2$. De waarde $\psi(2)$ wisselt van teken tussen $e = 0.18$ en $0.19$, en opnieuw tussen $0.70$ en $0.71$. Insluiten geeft $e = 0.18436$ en $0.70747$: de energieën van Opgave 4. Verder wisselt $\psi(2)$ van teken tussen $1.20$ en $1.21$ en tussen $1.56$ en $1.57$:
+
+<Formula label="Het derde en het vierde niveau" tex="\frac{E_3}{V_0} = 1.2065, \qquad \frac{E_4}{V_0} = 1.5625" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Boven de trede oscilleert het rechterstuk ook, $\psi = B\sin q(2 - u)$ met $q = z_0\sqrt{e - 1}$, en het aansluiten uit Opgave 4 wordt $\eta\cot\eta = -q\cot q$ met $\eta = z_0\sqrt e$. De oplossingen van die vergelijking zijn de waarden die het schieten vond. Het vierde niveau is een bijzonder geval: bij precies $e = 25/16 = 1.5625$ is $\eta = 5\pi/2$ en $q = 3\pi/2$, zijn beide cotangensen nul, en komt de golf van beide kanten met helling nul bij de trede aan.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+De les zegt dat in een langzaam veranderende potentiaal de amplitude van de golffunctie ongeveer gaat als de wortel uit de lokale golflengte van De Broglie (de Broglie wavelength). Een trede verandert niet langzaam, maar we kunnen numeriek zien hoe goed de regel opgaat.
+
+Bouw de energie-eigentoestand met 8 knopen (nodes), de achtste aangeslagen toestand, en bepaal zijn energie als deel van $V_0$. Laat $A_L$ en $A_R$ de amplitudes zijn van de oscillatie op de linker- en de rechterhelft van de put. Lees $A_L/A_R$ af uit je golffunctie, en vergelijk met wat de golflengte van De Broglie voorspelt. Het vak voor de verhouding die je afleest, accepteert waarden binnen 0,5%, zodat het je aflezing onderscheidt van de voorspelling.
+
+<Hint>
+
+Tel de niveaus naar boven vanaf Opgave 4: de toestand met 8 knopen is het negende niveau. Tel voor de zekerheid de nulpunten van je oplossing tussen de wanden.
+
+</Hint>
+
+<Hint>
+
+Voor de voorspelling: de amplitude gaat als $\sqrt{\lambda} \propto 1/\sqrt p$, en $p \propto \sqrt{E - V}$. Wat is $E - V$ aan elke kant, in eenheden van $V_0$?
+
+</Hint>
+
+<Answer id="p5-e9" label="Toestand met 8 knopen: $E/V_0 =$" value="5.557" tolerance="0.005" calc="p5-e9" />
+
+<Answer id="p5-ratio" label="Afgelezen uit de golffunctie: $A_L/A_R =$" value="0.960" tolerance="0.5%" calc="p5-ratio" />
+
+<Answer id="p5-pred" label="Voorspeld uit de golflengten: $A_L/A_R =$" value="0.952" tolerance="0.005" calc="p5-pred" />
+
+<Solution>
+
+**Het idee.** Schiet op het negende niveau, meet de hoogten van de twee golftreinen en vergelijk met $\sqrt{\lambda_L/\lambda_R}$.
+
+<Step title="De toestand met 8 knopen">
+
+In de oneindig diepe put uit de les heeft elk niveau één knoop meer dan het niveau eronder, en de grondtoestand heeft er geen. Hier geldt hetzelfde (tel de nulpunten van elke oplossing om het te zien), dus 8 knopen betekent het negende niveau. Als je voorbij $E_4$ naar boven schiet, wisselt $\psi(2)$ van teken bij ongeveer $e = 2.084$, $2.800$, $3.561$, $4.535$ en dan tussen $5.55$ en $5.56$:
+
+<Formula label="Het negende niveau" tex="\frac{E_9}{V_0} = 5.5574" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+Zijn golffunctie heeft 4 nulpunten links van de trede en 4 rechts ervan.
+
+</Step>
+
+<Step title="De amplitudes">
+
+De grootste waarden van $|\psi|$ aan de twee kanten, afgelezen uit de oplossing die begint met $\psi'(0) = 1$, zijn $A_L = 0.06751$ en $A_R = 0.07034$:
+
+<Formula label="De verhouding afgelezen uit de golffunctie" tex="\frac{A_L}{A_R} = \frac{0.06751}{0.07034} = 0.960" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+<Plot variable="u" domain={[0, 2]} range={[-1.3, 1.3]} xLabel="x / a" yLabel="ψ"
+  curves={[
+    { expr: "u <= 1 ? sin(14.81209*u) : 1.04195*sin(13.41341*(2 - u))" }
+  ]}
+  caption="De toestand met 8 knopen voor $z_0 = 2\pi$, berekend uit $\sin(\eta u)$ links en $(A_R/A_L)\sin(q(2 - u))$ rechts met $\eta = 14.812$, $q = 13.413$ en $A_R/A_L = 1.042$. De trede ligt bij $x/a = 1$. Rechts, boven de trede, is het deeltje langzamer: de golven zijn er iets langer en iets hoger." />
+
+</Step>
+
+<Step title="De voorspelling">
+
+De amplitude gaat als $\sqrt{\lambda(x)} \propto 1/\sqrt{p(x)}$ met $p = \sqrt{2m(E - V)}$ (hoofdstuk 12, vergelijkingen (2.3) en (2.8)). Links is $E - V = eV_0$, rechts $(e - 1)V_0$:
+
+<Formula label="De verhouding voorspeld uit de lokale golflengte" tex="\frac{A_L}{A_R} = \sqrt{\frac{\lambda_L}{\lambda_R}} = \sqrt{\frac{p_R}{p_L}} = \left(\frac{e - 1}{e}\right)^{1/4} = \left(\frac{4.5574}{5.5574}\right)^{1/4} = 0.952" cite="reading3" at="p. 4, eq. (2.3), and p. 6, eq. (2.8)" />
+
+De regel zit er hier minder dan 1% naast, hoewel de potentiaal springt.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Precies genomen is het linkerstuk $\sin(\eta u)/\eta$ met $\eta = z_0\sqrt e = 14.812$, dus $A_L = 1/\eta = 0.06751$, zoals afgelezen. Continuïteit bij de trede geeft $A_L\left|\sin\eta\right| = A_R\left|\sin q\right|$ met $q = 13.413$, dus $A_L/A_R = \left|\sin q/\sin\eta\right| = 0.960$. De regel werkt niet voor elk niveau zo goed: voor het vierde niveau hebben beide sinussen grootte 1 en is $A_L/A_R = 1$ precies, terwijl de regel $(0.5625/1.5625)^{1/4} = 0.775$ voorspelt. De regel is goed als de energie ver boven de trede ligt, zodat de trede de golflengte maar een beetje verandert.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Waterstofion met het model van de rechthoekige put" points={10} mit="Problem 6">
+
+In Opgavenset 5 (haar Opgave 7) werd het waterstofatoom nagebootst met een rechthoekige put. Het atoom heeft de Bohrstraal (Bohr radius) $a_0$ en de energie van de grondtoestand $E_0$, in de eenheden die het blad van MIT gebruikt:
+
+<Formula label="Bohrstraal en energie van de grondtoestand van waterstof" tex="a_0 = \frac{\hbar^2}{me^2}, \qquad E_0 = -\frac{e^2}{2a_0} = -13.6\ \text{eV}" cite="mit" at="Problem 6, p. 3" />
+
+Hier is $e$ de lading van het proton. Merk op dat $|E_0| = \hbar^2/(2ma_0^2)$. De rechthoekige put is $V(x) = -V_0$ voor $|x| < a_0$ en nul daarbuiten, met de diepte zo gekozen dat zijn grondtoestand bij $E_0$ ligt. MIT noemt de uitkomst van die opgave: $z_0 = 1.3192$ en
+
+<Formula label="De put die een waterstofatoom nabootst" tex="V_0 = z_0^2\left|E_0\right| = 1.7402\left|E_0\right| = 23.67\ \text{eV}" cite="mit" at="Problem 6, p. 3" />
+
+De put staat voor de aantrekking door het proton, en zijn grondtoestand voor de energie van het elektron.
+
+Het waterstofmolecuulion (hydrogen molecular ion) H₂⁺ bestaat uit twee protonen en één elektron. Om het na te bootsen, zet je twee zulke putten naast elkaar, op een kleine afstand $2\gamma a_0$ van elkaar, waarbij $\gamma$ een klein positief getal is:
+
+<Formula label="De potentiaal van het modelion" tex="V(x) = \begin{cases} 0, & |x| < \gamma a_0 \\ -V_0, & \gamma a_0 < |x| < (2 + \gamma)a_0 \\ 0, & |x| > (2 + \gamma)a_0 \end{cases}" cite="mit" at="Problem 6, p. 4" />
+
+Werk met $\gamma = 0.2$.
+
+<Part label="a" points={6}>
+
+Gebruik de schietmethode om de energie van de laagste toestand te vinden: de energie van een elektron dat door de twee protonen wordt gedeeld. Geef haar in eV. Teken de golffunctie.
+
+<Hint>
+
+Gebruik $u = x/a_0$ en meet energieën in eenheden van $|E_0|$: $\varepsilon = E/|E_0|$. Wat wordt de vergelijking? Denk aan $|E_0| = \hbar^2/(2ma_0^2)$.
+
+</Hint>
+
+<Hint>
+
+De potentiaal is even en de laagste toestand heeft geen knopen, dus hij is even: begin met $\psi(0) = 1$, $\psi'(0) = 0$ en integreer naar buiten tot ongeveer $u = 8$. Een gebonden toestand heeft $-z_0^2 < \varepsilon < 0$. Eén atoom alleen heeft $\varepsilon = -1$: probeer waarden een beetje daaronder.
+
+</Hint>
+
+<Answer id="p6-e" label="Laagste energie:" value="-17.26" unit="eV" tolerance="1%" calc="p6-e" />
+
+<Solution>
+
+**Het idee.** Haal de eenheden eruit met $a_0$ en $|E_0|$, en schiet dan op de even toestand zonder knopen.
+
+<Step title="De vergelijking zonder eenheid">
+
+Met $x = a_0u$, en na delen door $|E_0| = \hbar^2/(2ma_0^2)$:
+
+<Formula label="Het modelion, zonder eenheid" tex="-\frac{d^2\psi}{du^2} + \left(v(u) - \varepsilon\right)\psi = 0, \qquad v(u) = \begin{cases} -z_0^2 = -1.7403, & 0.2 < |u| < 2.2 \\ 0, & \text{elders} \end{cases}, \qquad \varepsilon = \frac{E}{\left|E_0\right|}" cite="mit" at="Problem 6(a), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Schiet">
+
+Begin met $\psi(0) = 1$, $\psi'(0) = 0$ (hoofdstuk 12, vergelijkingen (4.2)–(4.3)) en integreer tot $u = 8$. Bij $\varepsilon = -1.30$ loopt de oplossing naar boven weg, bij $\varepsilon = -1.20$ naar beneden. Het interval halveren geeft:
+
+<Formula label="De laagste toestand van het modelion" tex="\varepsilon = -1.2693, \qquad E = -1.2693 \times 13.6\ \text{eV} = -17.26\ \text{eV}" cite="mit" at="Problem 6(a), p. 4 (our own solution)" />
+
+De oplossing bij deze energie heeft geen nulpunten. Daaronder is geen toestand gevonden: voor elke geprobeerde waarde van $\varepsilon$ tussen $-1.74$ en $-1.27$ loopt de even oplossing naar boven weg.
+
+<Plot variable="u" domain={[-6, 6]} range={[-0.2, 1.4]} xLabel="x / a₀" yLabel="ψ"
+  curves={[
+    { expr: "abs(u) < 0.2 ? cosh(1.12663*u) : (abs(u) < 2.2 ? 1.02549*cos(0.68628*(abs(u) - 0.2)) + 0.37304*sin(0.68628*(abs(u) - 0.2)) : 0.56769*exp(-1.12663*(abs(u) - 2.2)))" }
+  ]}
+  caption="De laagste toestand van het modelion voor $\gamma = 0.2$, berekend uit de exacte stukken van de oplossing: $\cosh(\kappa u)$ tussen de putten, een cosinus en een sinus in elke put, en een afnemende exponentiële functie erbuiten, met $\kappa = 1.1266$ en $k = 0.6863$ (niet genormeerd). De putten liggen tussen $|x|/a_0 = 0.2$ en 2,2. Het elektron wordt gedeeld: de golffunctie is aan beide kanten hetzelfde, met een ondiepe dip tussen de putten." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De stukken kun je met de hand op elkaar aansluiten, zoals bij de eindig diepe put. Met $\kappa = \sqrt{-\varepsilon}$ en $k = \sqrt{z_0^2 - \kappa^2}$ is de even oplossing $\cosh\kappa u$ tussen de putten, een verschoven cosinus in een put, en $e^{-\kappa u}$ erbuiten. Continuïteit van $\psi'/\psi$ aan beide randen van de put geeft
+
+<Formula label="Exacte voorwaarde voor de even toestanden van de twee putten" tex="2k = \arctan\frac{\kappa}{k} + \arctan\left(\frac{\kappa}{k}\tanh\kappa\gamma\right), \qquad k^2 + \kappa^2 = z_0^2" cite="mit" at="Problem 6(a), p. 4 (our own solution)" />
+
+waarvan de oplossing voor $\gamma = 0.2$ gelijk is aan $\kappa = 1.1266$, $k = 0.6863$: $\varepsilon = -\kappa^2 = -1.2693$, hetzelfde. Voor putten ver uit elkaar ($\gamma \to \infty$) wordt de voorwaarde $k = \arctan(\kappa/k)$, of $\kappa = k\tan k$: één atoom alleen, met $\varepsilon = -1$. Het gedeelde elektron ligt lager dan dat, met $0.2693\times 13.6 = 3.66$ eV.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Het blad van MIT zegt: de bindingsenergie (binding energy) van het ion vind je door de positieve energie van de afstoting (repulsion) tussen de twee protonen op te tellen bij de energie van onderdeel (a). Neem de protonen in de middens van de twee putten (onze lezing van het model), zodat ze $2(1 + \gamma)a_0 = 2.4\,a_0$ van elkaar af liggen. Welke som krijg je, in eV? Vergelijk met het echte ion, en beantwoord de laatste vraag (onze toevoeging): is het ion in dit model veilig tegen het uiteenvallen in een waterstofatoom en een proton ver weg?
+
+<Hint>
+
+Twee protonen op een afstand $R$ van elkaar stoten elkaar af met de energie $e^2/R$. Schrijf $e^2$ met $|E_0|$ en $a_0$.
+
+</Hint>
+
+<Hint>
+
+Vergelijk voor de laatste vraag de som met de energie van de stukken: een waterstofatoom heeft $-13.6$ eV, en een proton ver weg voegt niets toe.
+
+</Hint>
+
+<Answer id="p6-sum" label="Energie van het elektron plus afstoting:" value="-5.93" unit="eV" tolerance="2%" calc="p6-sum" />
+
+<Answer id="p6-bound" choices={["Nee: zijn totale energie ligt boven die van een waterstofatoom met het tweede proton ver weg", "Ja: zijn totale energie is negatief, en dat is genoeg", "Ja: het gedeelde elektron ligt lager dan in één atoom, en dat is genoeg", "Dat valt niet te zeggen zonder de massa van het proton"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Tel de afstoting van de protonen op, en vergelijk dan met de energie van de gescheiden stukken.
+
+<Step title="De afstoting">
+
+Uit $E_0 = -e^2/(2a_0)$ volgt $e^2 = 2|E_0|a_0$. Met $R = 2.4\,a_0$:
+
+<Formula label="Afstoting van de twee protonen" tex="\frac{e^2}{R} = \frac{2\left|E_0\right|a_0}{2.4\,a_0} = 0.8333\times 13.6\ \text{eV} = 11.33\ \text{eV}" cite="mit" at="Problem 6(b), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De som">
+
+<Formula label="Totale energie van het modelion" tex="E_\text{total} = -17.26\ \text{eV} + 11.33\ \text{eV} = -5.93\ \text{eV}" cite="mit" at="Problem 6(b), p. 4 (our own solution)" />
+
+Dit is de energie van het ion, gemeten vanaf twee protonen en een elektron die allemaal ver uit elkaar in rust zijn.
+
+</Step>
+
+<Step title="Vergelijk met het echte ion">
+
+Het echte ion heeft ongeveer 2,65 eV nodig om uiteen te vallen in een waterstofatoom en een proton (een berekende waarde uit de referentiegegevens van NIST, niet op het blad van MIT). Gemeten vanaf drie deeltjes ver uit elkaar is zijn energie dus ongeveer $-13.6 - 2.65 = -16.25$ eV. De $-5.93$ eV van het model heeft het juiste teken, maar is veel te hoog. Erger nog: $-5.93$ eV ligt 7,67 eV boven de $-13.6$ eV van een waterstofatoom met een proton ver weg: in dit model zou het ion uiteenvallen. Het delen verlaagt de energie van het elektron met 3,66 eV (onderdeel (a)), maar de afstoting van de protonen kost 11,33 eV.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eén ding doet het model goed: een elektron dat door twee putten wordt gedeeld, ligt lager dan in één put. Het getal zelf kan het niet goed voorspellen. In het echte ion tellen de aantrekkingen van de twee protonen ertussen op en maken ze de potentiaal daar dieper, terwijl in het model elke put zijn diepte $V_0$ houdt en de twee putten elkaar niet eens overlappen. Een golffunctie in één dimensie is ook een slechte kopie van een elektronenwolk in drie. De les over [de benadering van Born en Oppenheimer](/courses/8-06/born-oppenheimer-approximation) in 8.06 behandelt het echte ion.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
