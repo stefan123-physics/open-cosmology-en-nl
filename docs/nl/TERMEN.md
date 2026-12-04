@@ -4065,7 +4065,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 10a and Problem Sets 1 to 3. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 11 and Problem Sets 1 to 3 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4118,3 +4118,9 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | looking straight down the jet | recht in de jet kijken | never "langs de jet" | g-dwarf-problem-agn |
 | expansion rate H | het uitdijingstempo (decision 26) | the one allowed "tempo" | cosmological-principle-expansion |
 | de Sitter / Einstein–de Sitter model; model universes; recollapse | het De Sitter-model; het model van Einstein en De Sitter; de modelheelallen; weer ineenstorten | | cosmological-principle-expansion |
+| Einstein's field equations; Newtonian limit; space-time interval; Minkowski space-time | de veldvergelijkingen van Einstein; de newtoniaanse limiet; het ruimtetijdinterval; de Minkowskiruimtetijd | | friedmann-equations-density-parameters |
+| energy flux; momentum density; stresses; shear; radiation parameter | de energiestroom; de impulsdichtheid; de spanningen; de schuifspanning; de stralingsparameter | | friedmann-equations-density-parameters |
+| equality epochs | de momenten van gelijke dichtheid | | friedmann-equations-density-parameters |
+| curvature function; proper area; comoving volume element; comoving depth | de krommingsfunctie; de eigenoppervlakte; het meebewegende volume-element; de meebewegende diepte | | observational-cosmology-distances |
+| "reduced by a factor a_em/a_obs" (< 1) | krijgt een factor a_em/a_obs | never "wordt een factor … kleiner" | observational-cosmology-distances |
+| "reduces to (Hubble's law)" | gaat over in | never "herleidt tot" | observational-cosmology-distances |
