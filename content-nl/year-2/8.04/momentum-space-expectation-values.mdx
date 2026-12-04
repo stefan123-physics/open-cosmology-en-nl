@@ -1,0 +1,127 @@
+---
+translatedFrom: "2238c8de9cb5"
+status: reviewed
+title: De impulsruimte en verwachtingswaarden
+summary: "De stelling van Fourier geeft een integraalformule voor de deltafunctie en de stelling van Parseval, en samen laten die de Fourier-getransformeerde Φ̃(p) werken als een golffunctie in de impulsruimte, met |Φ̃(p)|² als kansdichtheid voor de impuls. Daaruit volgen verwachtingswaarden, ⟨Q̂⟩ = ∫Ψ* Q̂ Ψ dx, en hoe snel ze veranderen, wordt bepaald door de commutator met de hamiltoniaan."
+quiz:
+  - question: "Wat zegt de stelling van Parseval?"
+    choices: ["$\\int |\\Psi(x)|^2dx = \\int |\\tilde\\Phi(p)|^2dp$", "$\\Psi(x) = \\tilde\\Phi(x)$", "$\\int \\Psi(x)\\,dx = \\int \\tilde\\Phi(p)\\,dp$", "$|\\Psi(x)|^2 = |\\tilde\\Phi(p)|^2$ in elk punt"]
+    explanation: "De totale kans is in de plaatsruimte en in de impulsruimte dezelfde, dus een genormeerde $\\Psi(x)$ geeft een genormeerde $\\tilde\\Phi(p)$, en $|\\tilde\\Phi(p)|^2dp$ kun je lezen als een kans voor de impuls."
+  - question: "Wat is $\\delta(3x)$?"
+    choices: ["$\\delta(x)/3$", "$3\\delta(x)$", "$\\delta(x)$", "$\\delta(x)/9$"]
+    explanation: "$\\delta(ax) = \\delta(x)/|a|$: als je de piek 3 keer smaller maakt, wordt zijn oppervlakte een derde, want $\\int\\delta(3x)dx = \\frac13\\int\\delta(u)du$."
+  - question: "Waarom is de verwachtingswaarde van de kinetische energie nooit negatief?"
+    choices: ["Partieel integreren maakt er $\\frac{\\hbar^2}{2m}\\int \\left|\\partial\\Psi/\\partial x\\right|^2dx$ van", "Omdat $\\Psi$ genormeerd is", "Omdat de potentiaal positief is", "Omdat $\\hat T$ commuteert met $\\hat x$"]
+    explanation: "Als je één afgeleide van $\\partial^2\\Psi/\\partial x^2$ naar $\\Psi^*$ verplaatst (de randtermen vallen weg), krijg je een integraal van een kwadraat. In de impulsruimte is het $\\int \\frac{p^2}{2m}|\\tilde\\Phi|^2dp$, ook duidelijk positief."
+  - question: "Een operator $\\hat Q$ zonder expliciete tijdafhankelijkheid commuteert met de hamiltoniaan. Wat gebeurt er met $\\langle\\hat Q\\rangle$?"
+    choices: ["Ze blijft constant in de tijd", "Ze groeit lineair", "Ze oscilleert met de frequentie van $\\hat H$", "Ze wordt nul"]
+    explanation: "$i\\hbar\\,d\\langle\\hat Q\\rangle/dt = \\langle[\\hat Q, \\hat H]\\rangle = 0$: grootheden die met $\\hat H$ commuteren, blijven gemiddeld behouden."
+flashcards:
+  - front: "Deltafunctie uit de stelling van Fourier"
+    back: "$\\delta(x - x') = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}dk\\,e^{ik(x - x')}$; verder $\\delta(ax) = \\delta(x)/|a|$."
+  - front: "Golffunctie in de impulsruimte"
+    back: "$\\tilde\\Phi(p) = \\frac{1}{\\sqrt{2\\pi\\hbar}}\\int \\Psi(x)e^{-ipx/\\hbar}dx$; $|\\tilde\\Phi(p)|^2dp$ is de kans om de impuls tussen $p$ en $p + dp$ te vinden."
+  - front: "Verwachtingswaarde van een operator"
+    back: "$\\langle\\hat Q\\rangle = \\int dx\\,\\Psi^*(x, t)\\,\\hat Q\\,\\Psi(x, t)$, het gemiddelde van veel metingen aan identieke kopieën van het systeem."
+  - front: "Tijdafhankelijkheid van een verwachtingswaarde"
+    back: "$i\\hbar\\frac{d}{dt}\\langle\\hat Q\\rangle = \\langle[\\hat Q, \\hat H]\\rangle$ voor een operator $\\hat Q$ zonder expliciete tijdafhankelijkheid."
+leadsTo:
+  - "Hermitische operatoren als observabelen, het meetpostulaat en de onbepaaldheid."
+---
+
+Tot nu toe was de golffunctie (wavefunction) een functie van de plaats. Dit college laat zien dat haar Fouriertransformatie (Fourier transform) een even goede beschrijving is, een golffunctie in de impulsruimte (momentum space), en definieert daarna de verwachte (gemiddelde) waarden van observabelen (observables) en zoekt uit hoe die in de tijd veranderen (aantekeningen, pagina's 1–6). (Het materiaal van MIT voor dit college bestaat uit de collegeaantekeningen van Zwiebach, hoofdstuk 8; deze pagina volgt hun volgorde in eigen woorden, met een eigen uitgewerkt voorbeeld. Net als in het vorige college hebben de integralen van Fourier een factor $1/\sqrt{2\pi}$.)
+
+## Een deltafunctie uit de stelling van Fourier
+
+De tijd speelt in deze paragraaf geen rol, dus die wordt weggelaten (aantekeningen, pagina 1). De stelling van Fourier (Fourier's theorem) koppelt een golffunctie aan haar getransformeerde:
+
+<Formula label="De stelling van Fourier" tex="\Psi(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\Phi(k)\,e^{ikx}dk, \qquad \Phi(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\Psi(x)\,e^{-ikx}dx" cite="mit" at="notes p. 1, eq. (1.1)" />
+
+$\Phi(k)$ bevat alle informatie die in $\Psi(x)$ zit, en is het gewicht waarmee vlakke golven (plane waves) met impuls (momentum) $\hbar k$ worden opgeteld (aantekeningen, pagina 1). Vul je de tweede formule in de eerste in (met $x'$ als integratievariabele binnenin) en verwissel je de volgorde van integreren, dan krijg je $\Psi(x) = \int dx'\,\Psi(x')\left[\frac{1}{2\pi}\int dk\,e^{ik(x - x')}\right]$. De uitdrukking tussen de rechte haken pikt de waarde van $\Psi$ bij $x' = x$ eruit, en dat is precies wat de **deltafunctie** (delta function) doet: $\int dx'\,f(x')\,\delta(x - x') = f(x)$ (aantekeningen, pagina 1, vergelijkingen (1.2)–(1.3)). Dus:
+
+<Formula label="Integraalvoorstelling van de deltafunctie" tex="\delta(x - x') = \frac{1}{2\pi}\int_{-\infty}^{\infty}dk\,e^{ik(x - x')}" cite="mit" at="notes p. 1, eq. (1.4)" />
+
+Met $k \to -k$ zie je dat $\delta$ even is, $\delta(x) = \delta(-x)$, en een andere nuttige eigenschap is $\delta(ax) = \delta(x)/|a|$ (aantekeningen, pagina 2, vergelijkingen (1.5)–(1.6)).
+
+## De stelling van Parseval en de impulsruimte
+
+Hoe ziet de normering (normalization) eruit in termen van $\Phi$? Schrijf zowel $\Psi^*$ als $\Psi$ als integraal van Fourier (Fourier integral), voer eerst de integraal over $x$ uit en herken de deltafunctie $\delta(k - k')$; de integraal over $k'$ valt dan weg (aantekeningen, pagina 2, vergelijkingen (1.7)–(1.8)), en er blijft over
+
+<Formula label="De stelling van Parseval" tex="\int_{-\infty}^{\infty}dx\left|\Psi(x)\right|^2 = \int_{-\infty}^{\infty}dk\left|\Phi(k)\right|^2" cite="mit" at="notes p. 2, eq. (1.9)" />
+
+Dit is de **stelling van Parseval** (Parseval's theorem). Algemener heet ze de stelling van Plancherel (Plancherel's theorem). Ze doet vermoeden dat je ook $|\Phi(k)|^2$ als een kans (probability) kunt lezen (aantekeningen, pagina 2).
+
+**In termen van de impuls** (aantekeningen, pagina's 2–3). Ga over op de variabele $p = \hbar k$ en schaal $\Phi$ met een factor $1/\sqrt\hbar$, zodat de formules symmetrisch blijven; dat geeft een nieuwe functie $\tilde\Phi(p)$ (vergelijkingen (1.10)–(1.11)):
+
+<Formula label="De stelling van Fourier met de impuls" tex="\Psi(x) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\tilde\Phi(p)\,e^{ipx/\hbar}dp, \qquad \tilde\Phi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\Psi(x)\,e^{-ipx/\hbar}dx" cite="mit" at="notes p. 2, eq. (1.11)" />
+
+<Formula label="De stelling van Parseval met de impuls" tex="\int_{-\infty}^{\infty}dx\left|\Psi(x)\right|^2 = \int_{-\infty}^{\infty}dp\left|\tilde\Phi(p)\right|^2" cite="mit" at="notes p. 3, eq. (1.12)" />
+
+Nu is $\tilde\Phi(p)$ het gewicht van de impulseigentoestand (momentum eigenstate) $e^{ipx/\hbar}$, die onder $\hat p$ de eigenwaarde (eigenvalue) $p$ heeft. Zoals $\Psi(x)$ de golffunctie in de plaatsruimte (position space) is, is $\tilde\Phi(p)$ de **golffunctie in de impulsruimte**, en omdat een genormeerde $\Psi$ ook $\int dp\,|\tilde\Phi|^2 = 1$ geeft, postuleren we (aantekeningen, pagina 3):
+
+<Formula label="Kans voor de impuls" tex="\left|\tilde\Phi(p)\right|^2dp = \text{kans op een impuls tussen } p \text{ en } p + dp" cite="mit" at="notes p. 3, eq. (1.13)" />
+
+**In drie dimensies** (aantekeningen, pagina 3) worden de factoren $(2\pi\hbar)^{-3/2}$ en lopen de integralen over $d^3p$ en $d^3x$ (vergelijking (1.14)). Dezelfde substitutie geeft de driedimensionale deltafunctie, $\delta^3(\vec x - \vec x') = \frac{1}{(2\pi)^3}\int d^3k\,e^{i\vec k\cdot(\vec x - \vec x')}$, en de stelling van Parseval $\int d^3x\,|\Psi(\vec x)|^2 = \int d^3p\,|\tilde\Phi(\vec p)|^2$, met $|\tilde\Phi(\vec p)|^2d^3p$ de kans op een impuls in $d^3p$ rond $\vec p$ (vergelijkingen (1.16)–(1.17)).
+
+## Verwachtingswaarden
+
+Voor een stochastische variabele (random variable) $Q$ die de waarden $Q_1, \dots, Q_n$ aanneemt met kansen $p_1, \dots, p_n$, is de **verwachtingswaarde** (expectation value) het gemiddelde dat je over veel waarnemingen verwacht (aantekeningen, pagina 4):
+
+<Formula label="Verwachtingswaarde van een stochastische variabele" tex="\langle Q\rangle = \sum_{i=1}^{n}Q_i\,p_i" cite="mit" at="notes p. 4, eq. (2.18)" />
+
+Omdat $\Psi^*\Psi\,dx$ de kans is om het deeltje op tijdstip $t$ in $[x, x + dx]$ te vinden, is de verwachte plaats (aantekeningen, pagina 4)
+
+<Formula label="Verwachte plaats" tex="\langle\hat x\rangle \equiv \int_{-\infty}^{\infty}x\,\Psi^*(x, t)\,\Psi(x, t)\,dx" cite="mit" at="notes p. 4, eq. (2.20)" />
+
+Ze hangt af van de tijd. Natuurkundig: maak veel identieke kopieën van het systeem, meet in elk ervan de plaats op tijdstip $t$, en het gemiddelde van de uitkomsten nadert $\langle\hat x\rangle$ naarmate het aantal kopieën groeit (aantekeningen, pagina 4).
+
+**De verwachte impuls** definieer je op dezelfde manier uit de kansen voor de impuls, $\langle\hat p\rangle \equiv \int p\,\tilde\Phi^*(p, t)\,\tilde\Phi(p, t)\,dp$ (vergelijking (2.22)). Om die naar de plaatsruimte te vertalen, schrijf je beide $\tilde\Phi$'s als integralen van Fourier van $\Psi$; de factor $p$ voor $e^{ipx/\hbar}$ kun je maken met $\frac{\hbar}{i}\frac{\partial}{\partial x}$, werkend op die exponentiële functie; en de integraal over $p$ die overblijft, is weer een deltafunctie (aantekeningen, pagina's 4–5, vergelijkingen (2.23)–(2.25)). Na de laatste integraal blijft over (aantekeningen, pagina 5):
+
+<Formula label="Verwachte impuls in de plaatsruimte" tex="\langle\hat p\rangle = \int_{-\infty}^{\infty}dx\,\Psi^*(x, t)\,\frac{\hbar}{i}\frac{\partial}{\partial x}\Psi(x, t) = \int_{-\infty}^{\infty}dx\,\Psi^*\,\hat p\,\Psi" cite="mit" at="notes p. 5, eqs. (2.26)–(2.27)" />
+
+De operator werkt op $\Psi$, met $\Psi^*$ links ervan. Dat is de aanleiding voor de definitie voor **elke operator** $\hat Q$ (aantekeningen, pagina 5):
+
+<Formula label="Verwachtingswaarde van een operator" tex="\langle\hat Q\rangle \equiv \int_{-\infty}^{\infty}dx\,\Psi^*(x, t)\,\hat Q\,\Psi(x, t)" cite="mit" at="notes p. 5, eq. (2.28)" />
+
+**Kinetische energie** (kinetic energy; aantekeningen, pagina 5). Voor $\hat T = \hat p^2/(2m) = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}$ geeft de definitie $\langle\hat T\rangle = -\frac{\hbar^2}{2m}\int dx\,\Psi^*\,\partial^2\Psi/\partial x^2$ (vergelijking (2.30)). De kinetische energie, het kwadraat van de impuls, zou nooit negatief mogen zijn; als je één afgeleide partieel integreert (integrate by parts) en de randtermen (boundary terms), die nul zijn, weglaat, wordt dat zichtbaar:
+
+<Formula label="Kinetische energie, zichtbaar positief" tex="\langle\hat T\rangle = \frac{\hbar^2}{2m}\int_{-\infty}^{\infty}dx\left|\frac{\partial\Psi}{\partial x}\right|^2 = \int_{-\infty}^{\infty}dp\,\frac{p^2}{2m}\left|\tilde\Phi(p, t)\right|^2" cite="mit" at="notes p. 5, eqs. (2.31)–(2.32)" />
+
+waarbij de tweede vorm de berekening in de impulsruimte is (aantekeningen, pagina 5). Verwachtingswaarden van $\hat{\vec p} = \frac{\hbar}{i}\nabla$, van de potentiaal (potential) $V(\hat x)$, en van het impulsmoment (angular momentum) $\hat{\vec L} = \hat{\vec r} \times \hat{\vec p}$, met als componenten bijvoorbeeld $\hat L_z = \hat x\hat p_y - \hat y\hat p_x = \frac{\hbar}{i}\left(x\frac{\partial}{\partial y} - y\frac{\partial}{\partial x}\right)$, kun je op dezelfde manier berekenen (aantekeningen, pagina 5, vergelijking (2.33)).
+
+## Hoe verwachtingswaarden in de tijd veranderen
+
+Verwachtingswaarden veranderen omdat de golffunctie verandert. Neem een operator $\hat Q$ zonder expliciete tijdafhankelijkheid, differentieer $\langle\hat Q\rangle = \int d^3x\,\Psi^*\hat Q\Psi$ onder het integraalteken en gebruik de vergelijking van Schrödinger (Schrödinger equation) voor $\partial\Psi/\partial t$ en haar complex geconjugeerde voor $\partial\Psi^*/\partial t$ (aantekeningen, pagina 6, vergelijking (3.34)). De term met $(\hat H\Psi)^*$ kun je herschrijven met de hermiticiteit (Hermiticity) van $\hat H$, die $\hat H$ naar de andere functie verplaatst (vergelijking (3.35)); de twee termen vormen dan samen een commutator (aantekeningen, pagina 6):
+
+<Formula label="Tijdafhankelijkheid van een verwachtingswaarde" tex="i\hbar\frac{d}{dt}\langle\hat Q\rangle = \left\langle\left[\hat Q, \hat H\right]\right\rangle" cite="mit" at="notes p. 6, eqs. (3.36)–(3.37)" />
+
+Een observabele die met de hamiltoniaan (Hamiltonian) commuteert, heeft dus een constante verwachtingswaarde. Voor commutatoren gelden een aantal regels (in de cursus een huiswerkopgave): ze zijn antisymmetrisch (antisymmetric), $[A, B] = -[B, A]$, dus $[A, A] = 0$; lineair, $[A, B + C] = [A, B] + [A, C]$; op producten werken ze net als afgeleiden,
+
+<Formula label="Commutator van een product" tex="\left[A, BC\right] = \left[A, B\right]C + B\left[A, C\right], \qquad \left[AB, C\right] = A\left[B, C\right] + \left[A, C\right]B" cite="mit" at="notes p. 6, eqs. (3.41)–(3.42)" />
+
+en ze voldoen aan de identiteit van Jacobi (Jacobi identity) $[A, [B, C]] + [B, [C, A]] + [C, [A, B]] = 0$ (aantekeningen, pagina 6, vergelijkingen (3.38)–(3.43)).
+
+<WorkedExample title="Een Gaussische functie, gemeten">
+<Problem>
+Neem de genormeerde Gaussische functie $\Psi(x) = (2\pi a^2)^{-1/4}e^{-x^2/(4a^2)}$ op één moment. (a) Bepaal $\langle\hat x\rangle$, $\langle\hat x^2\rangle$ en $\langle\hat p\rangle$. (b) Bepaal $\langle\hat T\rangle$, en de waarde ervan in eV voor een elektron met $a = 0.10$ nm ($\hbar c = 197.33$ eV nm, $m_ec^2 = 511{,}000$ eV). (c) Wat verandert er als je $\Psi$ met $e^{ik_0x}$ vermenigvuldigt? (d) Gebruik de formule voor de tijdafhankelijkheid om $d\langle\hat x\rangle/dt$ te bepalen voor een vrij deeltje.
+</Problem>
+<Step title="(a) Plaats en impuls">
+$|\Psi|^2$ is even, dus $\langle\hat x\rangle = 0$; het is een normaalverdeling (normal distribution) met standaardafwijking (standard deviation) $a$, dus $\langle\hat x^2\rangle = a^2$. $\Psi$ is reëel, dus $\int \Psi\,\Psi'\,dx = \frac12\left[\Psi^2\right]_{-\infty}^{\infty} = 0$ en $\langle\hat p\rangle = 0$.
+</Step>
+<Step title="(b) Kinetische energie">
+$\partial\Psi/\partial x = -\frac{x}{2a^2}\Psi$, dus $\int |\partial\Psi/\partial x|^2dx = \frac{\langle\hat x^2\rangle}{4a^4} = \frac{1}{4a^2}$ en $\langle\hat T\rangle = \frac{\hbar^2}{8ma^2}$. Voor het elektron is $\frac{(\hbar c)^2}{8m_ec^2a^2} = \frac{197.33^2}{8 \times 511{,}000 \times 0.01} \approx 0.95$ eV.
+</Step>
+<Step title="(c) Een bewegend pakket">
+$|\Psi|^2$ verandert niet, dus $\langle\hat x\rangle$ en $\langle\hat x^2\rangle$ veranderen niet. De afgeleide krijgt er een term $ik_0\Psi$ bij, dus $\langle\hat p\rangle = \frac{\hbar}{i}\,ik_0\int|\Psi|^2dx = \hbar k_0$: het pakket beweegt nu.
+</Step>
+<Step title="(d) De snelheid van de gemiddelde plaats">
+Met $\hat H = \hat p^2/(2m)$ en de productregel (product rule) is $[\hat x, \hat p^2] = [\hat x, \hat p]\hat p + \hat p[\hat x, \hat p] = 2i\hbar\,\hat p$. Dus $i\hbar\,d\langle\hat x\rangle/dt = \langle 2i\hbar\,\hat p/(2m)\rangle$, en dat geeft $d\langle\hat x\rangle/dt = \langle\hat p\rangle/m$: de gemiddelde plaats beweegt als een klassiek deeltje. De uitkomst geldt ook in elke potentiaal $V(x)$, omdat $\hat x$ commuteert met $V(\hat x)$. Deze toepassing is van deze pagina zelf; het is de eerste van de betrekkingen die bekendstaan als de stelling van Ehrenfest (Ehrenfest's theorem).
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- De stelling van Fourier geeft $\delta(x - x') = \frac{1}{2\pi}\int dk\,e^{ik(x - x')}$, en de stelling van Parseval $\int|\Psi(x)|^2dx = \int|\tilde\Phi(p)|^2dp$.
+- $\tilde\Phi(p)$ is de golffunctie in de impulsruimte: $|\tilde\Phi(p)|^2dp$ is de kans op een impuls in $[p, p + dp]$.
+- De verwachtingswaarde van een operator is $\langle\hat Q\rangle = \int\Psi^*\hat Q\Psi\,dx$; voor de impuls volgt die uit de kansen voor de impuls, en de verwachtingswaarde van de kinetische energie is zichtbaar positief.
+- $i\hbar\,d\langle\hat Q\rangle/dt = \langle[\hat Q, \hat H]\rangle$: observabelen die met $\hat H$ commuteren, blijven gemiddeld behouden.

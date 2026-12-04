@@ -1,0 +1,1095 @@
+---
+translatedFrom: "0bdbe0b9a4d4"
+status: reviewed
+title: "Opgavenset 4: Uitlopende pakketten, de kansstroom, Parseval en Ehrenfest"
+summary: "Zeven opgaven over golfpakketten en verwachtingswaarden. Hoe lang een vrij proton gelokaliseerd blijft; de kansstroom van een vlakke golf plus een verstrooide bolgolf; het Gaussische pakket in de tijd laten evolueren, met zijn groeiende breedte; de identiteit van Parseval in één en drie dimensies en de impulsverdeling van de grondtoestand van waterstof; de stelling van Ehrenfest; de constante onbepaaldheid in de impuls van een vrij pakket; en wat een fasefactor die van de plaats afhangt met een golffunctie doet."
+---
+
+Deze set oefent drie lessen: [de kansstroom](/courses/8-04/probability-current) (probability current), [golfpakketten en hun uitlopen](/courses/8-04/wave-packets-uncertainty) (wave packets, spreading), en [de impulsruimte en verwachtingswaarden](/courses/8-04/momentum-space-expectation-values) (momentum space, expectation values). De opgaven volgen Problem Set 4 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier hebben wij zelf geschreven.
+
+Een paar dingen verschillen van het blad van MIT. De mededeling erop (een leesopdracht uit een leerboek) is weggelaten. Sommige antwoordvakken zijn door ons toegevoegd, en die zijn zo gemarkeerd: de verhouding van twee tijden in Opgave 1(b) en de twee bijzondere gevallen in Opgave 2 (een constante $|f|$ en een reële $f$). De controle met getallen aan het eind van Opgave 3(c) is ook van ons. Opgave 5 van MIT heeft geen onderdelen: de letters (a) en (b) voor haar twee vergelijkingen zijn van ons. Opgave 4 van MIT noemt een artikel uit 1981 dat de impulsverdeling van waterstof heeft gemeten (Lohan en Weigold, Physics Letters 86A, 139). Het wordt hier genoemd zoals MIT het noemt en is voor deze pagina niet gelezen. De pagina's van het blad zijn genummerd: "p. 1" tot en met "p. 4" hieronder zijn de gedrukte paginanummers.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie die naast het vak staat, in de eenheid die erbij staat. Kleine en grote getallen kun je typen als `1,6e-13` of `1,6 × 10^-13`. Een formulevak neemt gewone tekst aan, bijvoorbeeld `a*sqrt(1 + t^2/tau^2)`, en accepteert elke juiste schrijfwijze van het antwoord. Schrijf de symbolen precies zoals het vak ze noemt: `hbar` staat voor $\hbar$, `tau` voor $\tau$, `th` voor $\theta$, `a0` voor $a_0$, `x0` en `p0` voor $x_0$ en $p_0$.
+
+MIT geeft de punten per opgave. De verdelingen over de onderdelen zijn van ons. Een groot deel van deze set vraagt je iets te laten zien: die onderdelen hebben geen vak, dus open de uitwerking en kijk je werk zelf na. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de lessen: $\Psi$ voor een golffunctie (wavefunction), $\Phi(k)$ voor haar Fouriertransformatie (Fourier transform) in het golfgetal (wavenumber) $k$, $\tilde\Phi(p)$ voor die in de impuls (momentum) $p = \hbar k$, $\langle\hat Q\rangle$ voor een verwachtingswaarde en $\Delta x$, $\Delta p$ voor onbepaaldheden (uncertainties). Waar getallen nodig zijn, neem je de waarden van CODATA 2018, $\hbar = 1.054572\times 10^{-34}$ J s en, voor het proton, $m_p = 1.67262\times 10^{-27}$ kg.
+
+## Opgave 1
+
+<Exercise id="p1" title="Pakketten die van vorm veranderen" points={5} mit="Problem 1">
+
+Twee korte oefeningen met de schatting uit de les van hoe lang een vrij golfpakket zijn vorm behoudt.
+
+<Part label="a" points={3}>
+
+Een vrij proton is gelokaliseerd (localized) binnen $\Delta x = 10^{-10}$ m, ongeveer de grootte van een atoom. Schat de tijd $t_s$ waarna zijn pakket merkbaar is uitgelopen. Doe daarna hetzelfde voor een proton dat binnen 1 cm gelokaliseerd is. Gebruik de schatting uit de les, $t_s \approx m(\Delta x)^2/\hbar$, en geef beide tijden in seconden. Dit is een schatting, dus elk vak accepteert waarden binnen 5%.
+
+<Hint>
+
+De les over golfpakketten heeft een voorwaarde waaronder een pakket zijn vorm behoudt: de tijd moet veel korter zijn dan een bepaalde combinatie van $m$, $\Delta x$ en $\hbar$. Lees "veel korter dan" als "ongeveer gelijk aan" om te schatten wanneer de verandering merkbaar wordt.
+
+</Hint>
+
+<Hint>
+
+Het tweede geval vraagt geen nieuwe berekening. Met welke factor groeit $\Delta x$ van $10^{-10}$ m naar $10^{-2}$ m, en hoe hangt $t_s$ af van $\Delta x$?
+
+</Hint>
+
+<Answer id="p1-atom" label="$\Delta x = 10^{-10}$ m: $t_s =$" value="1.59e-13" unit="s" tolerance="5%" calc="p1-atom" />
+
+<Answer id="p1-cm" label="$\Delta x = 1$ cm: $t_s =$" value="1590" unit="s" tolerance="5%" calc="p1-cm" />
+
+<Solution>
+
+**Het idee.** Een pakket met breedte (width) $\Delta x$ heeft een spreiding (spread) in de snelheid van $\Delta p/m \approx \hbar/(m\,\Delta x)$. Het is van vorm veranderd zodra die spreiding in de snelheid zijn delen ongeveer $\Delta x$ uit elkaar heeft gebracht.
+
+<Step title="De schatting">
+
+De voorwaarde uit de les voor weinig vormverandering, gelezen als schatting (aantekeningen, pagina 6), geeft
+
+<Formula label="Uitlooptijd van een vrij pakket" tex="t_s \approx \frac{m\left(\Delta x\right)^2}{\hbar}" cite="reading2" at="notes p. 5, eq. (2.25)" />
+
+</Step>
+
+<Step title="De twee protonen">
+
+Voor het proton ter grootte van een atoom:
+
+<Formula label="Proton gelokaliseerd binnen de grootte van een atoom" tex="t_s \approx \frac{1.67262\times 10^{-27}\ \text{kg} \times \left(10^{-10}\ \text{m}\right)^2}{1.054572\times 10^{-34}\ \text{J s}} = 1.59\times 10^{-13}\ \text{s}" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+Voor $\Delta x = 1$ cm is de breedte $10^8$ keer zo groot, en $t_s$ groeit met het kwadraat daarvan, een factor $10^{16}$:
+
+<Formula label="Proton gelokaliseerd binnen een centimeter" tex="t_s \approx 1.59\times 10^{-13}\ \text{s} \times 10^{16} = 1.59\times 10^{3}\ \text{s}" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+Dat is ongeveer 26 minuten.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\text{kg m}^2/(\text{J s}) = \text{kg m}^2\,\text{s}^2/(\text{kg m}^2\,\text{s}) = \text{s}$. De collegeaantekeningen maken dezelfde schatting voor een elektron en vinden ongeveer $10^{-16}$ s en ongeveer een seconde (aantekeningen, pagina 6, vergelijking (2.28)). Het proton is 1836 keer zo zwaar, en onze beide tijden zijn met die factor groter dan die van het elektron: $8.6\times 10^{-17}\ \text{s} \times 1836 = 1.6\times 10^{-13}$ s. Een proton dat tot de grootte van een atoom is vastgelegd, loopt binnen een fractie van een picoseconde uit. Als het alleen tot op een centimeter is vastgelegd, heeft het een heel kleine spreiding in de snelheid en behoudt het zijn vorm ongeveer een half uur.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Een golfpakket voldoet aan $\Delta x\,\Delta p \approx \hbar$ en beweegt met impuls $p$. Laat zien dat de voorwaarde $\Delta p \ll p$ garandeert dat het pakket niet merkbaar uitloopt in de tijd die het nodig heeft om een vaste plaats te passeren.
+
+Als begin (het vak is onze toevoeging): bepaal de verhouding van de tijd $t_\text{pass}$ die het pakket nodig heeft om een vast punt te passeren tot de uitlooptijd $t_s$ van onderdeel (a), uitgedrukt in $\Delta p$ en $p$. Typ `dp` voor $\Delta p$.
+
+<Hint>
+
+Het pakket heeft lengte $\Delta x$ en beweegt met de snelheid $p/m$. Hoe lang duurt het voordat het voorbij is?
+
+</Hint>
+
+<Hint>
+
+Gebruik $\Delta x\,\Delta p \approx \hbar$ om $\hbar$ uit $t_s$ weg te werken, zodat beide tijden $m\,\Delta x$ bevatten.
+
+</Hint>
+
+<Answer id="p1-ratio" label="$t_\text{pass}/t_s \approx$" expr="dp/p"
+  vars={{ dp: [0.1, 1], p: [2, 9] }}
+  names={{ dp: "\\Delta p" }}
+  mistakes={[
+    { expr: "p/dp", hint: "Dat is de omgekeerde verhouding. Daarmee zou een pakket met een scherpe impuls (kleine Δp) er, vergeleken met zijn uitlooptijd, het langst over doen om voorbij te komen. Maar een kleine Δp betekent een langzaam uitlopen." },
+    { expr: "(dp/p)^2", hint: "De uitlooptijd bevat één macht van Δp zodra ħ door Δx Δp is vervangen, niet twee: m(Δx)²/ħ ≈ m Δx/Δp." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Vergelijk twee tijden: de tijd die het pakket nodig heeft om voorbij te komen, en de tijd die het nodig heeft om uit te lopen.
+
+<Step title="De twee tijden">
+
+Het pakket is ongeveer $\Delta x$ lang en beweegt met de groepssnelheid (group velocity) $p/m$, dus het passeert een vast punt in de tijd $t_\text{pass} \approx \Delta x/(p/m)$. Vervang in de uitlooptijd $\hbar$ door $\Delta x\,\Delta p$:
+
+<Formula label="Passeertijd en uitlooptijd" tex="t_\text{pass} \approx \frac{m\,\Delta x}{p}, \qquad t_s \approx \frac{m\left(\Delta x\right)^2}{\hbar} \approx \frac{m\,\Delta x}{\Delta p}" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Hun verhouding">
+
+<Formula label="Verhouding van passeertijd tot uitlooptijd" tex="\frac{t_\text{pass}}{t_s} \approx \frac{\Delta p}{p}" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+Als $\Delta p \ll p$, dan is $t_\text{pass} \ll t_s$: het pakket is al lang voorbij voordat het tijd heeft gehad om van vorm te veranderen. Dit is de voorwaarde uit de les, $t \ll m(\Delta x)^2/\hbar$, met $t = t_\text{pass}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De verhouding is een zuiver getal, zoals een verhouding van tijden moet zijn. De andere vorm van de voorwaarde in de les zegt hetzelfde: de spreiding in de snelheid, $\Delta p/m$, werkend gedurende de tijd $t_\text{pass}$, brengt de delen van het pakket $(\Delta p/m)\,t_\text{pass} = \Delta x\,\Delta p/p$ uit elkaar, en dat is veel minder dan $\Delta x$ als $\Delta p \ll p$ (aantekeningen, pagina 5, vergelijking (2.27)).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De kansstroom in drie dimensies" points={10} mit="Problem 2">
+
+Als deeltjes in drie dimensies elastisch verstrooien (scatter elastically) aan een trefplaat (target), heeft de golffunctie ver van de trefplaat de vorm
+
+<Formula label="Golffunctie bij elastische verstrooiing, ver van de trefplaat" tex="\psi(\vec x) = e^{ikz} + \frac{f(\theta)}{r}\,e^{ikr}, \qquad \text{geldig voor grote } r" cite="mit" at="Problem 2, p. 1" />
+
+De tijdafhankelijkheid is weggelaten: ze is de totale fase $e^{-iEt/\hbar}$ met $E = \hbar^2k^2/(2m)$, en ze speelt hier geen rol. De eerste term is de bundel (beam) invallende deeltjes, die in de $+z$-richting bewegen. De trefplaat staat in de oorsprong $r = 0$, en de tweede term is de amplitude van de verstrooide deeltjes, die radiaal naar buiten bewegen. Hier is $\theta$ de poolhoek (polar angle), dus $z = r\cos\theta$. De complexe functie $f(\theta)$ bevat de informatie over de verstrooiing. Ze hangt af van $\theta$ en er wordt aangenomen dat ze niet afhangt van de azimut (azimuthal angle) $\phi$.
+
+De kansstroom uit de les, $\vec J = \frac{\hbar}{m}\,\text{Im}\left(\psi^*\nabla\psi\right)$, bestaat dan uit drie delen: $\vec J_1$ van de vlakke golf (plane wave) alleen, $\vec J_2$ van de bolgolf (spherical wave) alleen, en $\vec J_{12}$ van de interferentie (interference) van de twee:
+
+<Formula label="De drie delen van de stroom" tex="\vec J(\vec x) = \vec J_1(\vec x) + \vec J_2(\vec x) + \vec J_{12}(\vec x)" cite="mit" at="Problem 2, p. 1" />
+
+<Part label="a" points={3}>
+
+Bepaal de stroom $\vec J_1$. Bepaal daarna de totale flux van $\vec J_1$ door een grote bol met straal $R$ en middelpunt in de oorsprong.
+
+<Hint>
+
+Alleen de afgeleide van $e^{ikz}$ naar $z$ is niet nul. Vergelijk met de stroom van een vlakke golf in één dimensie, in het uitgewerkte voorbeeld van de les.
+
+</Hint>
+
+<Hint>
+
+Voor de flux heb je de component van $\vec J_1$ langs de naar buiten gerichte normaal (outward normal) $\hat r$ van de bol nodig: $\hat z\cdot\hat r = \cos\theta$. Integreer die over de bol, of redeneer vanuit wat erin gaat en wat eruit gaat.
+
+</Hint>
+
+<Answer id="p2-j1" label="$\vec J_1 = (\ldots)\,\hat z$, met $(\ldots) =$" expr="hbar*k/m"
+  vars={{ hbar: [0.5, 2], k: [1, 3], m: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "hbar*k/(2*m)", hint: "De 1/2 hoort bij de vorm met twee termen, (ħ/2im)(ψ*∇ψ − ψ∇ψ*). Met het imaginaire deel is er geen 2." },
+    { expr: "k/m", hint: "Controleer de eenheden: er is een dichtheid maal een snelheid nodig, en k/m is geen snelheid. De impuls is ħk." }
+  ]} />
+
+<Answer id="p2-flux1" label="De flux van $\vec J_1$ door de bol is" choices={["Nul voor elke R: wat door de ene helft van de bol binnenkomt, gaat er door de andere helft weer uit", "Positief, en hij groeit met R in het kwadraat", "Negatief, omdat de bundel de bol in stroomt", "Alleen nul in de limiet van een heel grote bol"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een vlakke golf voert een uniforme stroom: de dichtheid maal de snelheid $\hbar k/m$. Een uniforme stroom brengt evenveel in elk gesloten oppervlak als hij eruit haalt.
+
+<Step title="De stroom">
+
+Met $\psi_1 = e^{ikz}$ is de gradiënt $\nabla\psi_1 = ik\,e^{ikz}\,\hat z$, dus $\psi_1^*\nabla\psi_1 = ik\,\hat z$ en
+
+<Formula label="Stroom van de vlakke golf" tex="\vec J_1 = \frac{\hbar}{m}\,\text{Im}\left(ik\right)\hat z = \frac{\hbar k}{m}\,\hat z" cite="reading1" at="notes p. 7, eq. (4.1), applied to the plane wave" />
+
+</Step>
+
+<Step title="De flux">
+
+Op de bol is de naar buiten gerichte normaal $\hat r$ en is het oppervlakte-element $R^2\,d\Omega = R^2\sin\theta\,d\theta\,d\phi$:
+
+<Formula label="Flux van de stroom van de vlakke golf door de bol" tex="\oint \vec J_1\cdot\hat r\,da = \frac{\hbar k}{m}\,R^2\int_0^{2\pi}d\phi\int_0^{\pi}\cos\theta\,\sin\theta\,d\theta = 0" cite="mit" at="Problem 2(a), p. 1 (our own solution)" />
+
+De integraal van $\cos\theta\sin\theta$ van 0 tot $\pi$ is nul: de halve bol die naar de bundel gekeerd is ($\cos\theta < 0$), laat binnen wat de andere halve bol naar buiten laat. Dit geldt voor elke $R$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\vec J_1$ is constant, dus $\nabla\cdot\vec J_1 = 0$, en volgens de stelling van Gauss (Gauss's theorem) is zijn flux door elk gesloten oppervlak nul (aantekeningen, pagina 7, vergelijkingen (4.6)–(4.7)). Eenheden: $\psi_1$ is hier niet genormeerd, dus $|\psi_1|^2 = 1$ telt als één deeltje per volume-eenheid en $J_1$ is die dichtheid maal de snelheid $\hbar k/m$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Bepaal de radiale component $\hat r\cdot\vec J_2$ van de stroom van de bolgolf, waarbij $\hat r$ de eenheidsvector (unit vector) in de radiale richting is. Typ in het vak `F` voor $|f(\theta)|^2$. Bepaal daarna de flux van $\vec J_2$ door de bol met straal $R$ in de limiet $R \to \infty$. Laat die staan als een integraal over de ruimtehoek (solid angle) $d\Omega$, of over $d\theta$.
+
+Het tweede vak is onze toevoeging: de flux in het bijzondere geval dat $|f(\theta)|$ in alle richtingen dezelfde waarde $f_0$ heeft.
+
+<Hint>
+
+De radiale component van de gradiënt is de afgeleide naar $r$ bij vaste hoeken. De functie $f(\theta)$ is dan een constante factor.
+
+</Hint>
+
+<Hint>
+
+Differentieer $e^{ikr}/r$ naar $r$. Er verschijnen twee termen. Vermenigvuldig met de complex geconjugeerde van de golf: welke van de twee termen is imaginair?
+
+</Hint>
+
+<Answer id="p2-j2" label="$\hat r\cdot\vec J_2 =$" expr="hbar*k*F/(m*r^2)"
+  vars={{ hbar: [0.5, 2], k: [1, 3], m: [0.5, 2], F: [0.5, 2], r: [2, 5] }}
+  names={{ hbar: "\\hbar", F: "|f|^2" }}
+  mistakes={[
+    { expr: "hbar*k*F/(m*r)", hint: "De amplitude van de bolgolf neemt af als 1/r, en de stroom bevat de amplitude twee keer (één keer in ψ*, één keer in ∇ψ)." },
+    { expr: "hbar*k*F/(m*r^2) - hbar*F/(m*r^3)", hint: "De term die ontstaat door 1/r te differentiëren, is reëel als je hem met ψ* vermenigvuldigt, dus hij heeft geen imaginair deel en valt weg." }
+  ]} />
+
+<Answer id="p2-flux2" label="Constante $|f| = f_0$: flux $=$" expr="4*pi*hbar*k*f0^2/m"
+  vars={{ hbar: [0.5, 2], k: [1, 3], m: [0.5, 2], f0: [0.5, 2], R: [2, 5] }}
+  names={{ hbar: "\\hbar", f0: "f_0" }}
+  mistakes={[
+    { expr: "4*pi*hbar*k*f0^2*R^2/m", hint: "De R² van de oppervlakte van de bol ontmoet de 1/R² van de radiale stroom: de flux kan niet van R afhangen." },
+    { expr: "hbar*k*f0^2/m", hint: "Dat is de flux per eenheid van ruimtehoek. De hele bol heeft een ruimtehoek van 4π." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een golf $e^{ikr}/r$ beweegt naar buiten met de snelheid $\hbar k/m$, met een dichtheid die afneemt als $1/r^2$. Dus gaat er elke seconde evenveel kans (probability) door elke bol.
+
+<Step title="De radiale afgeleide">
+
+Met $\psi_2 = f(\theta)\,e^{ikr}/r$:
+
+<Formula label="Radiale afgeleide van de bolgolf" tex="\frac{\partial\psi_2}{\partial r} = f(\theta)\left(\frac{ik}{r} - \frac{1}{r^2}\right)e^{ikr}, \qquad \psi_2^*\,\frac{\partial\psi_2}{\partial r} = \left|f(\theta)\right|^2\left(\frac{ik}{r^2} - \frac{1}{r^3}\right)" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De radiale stroom">
+
+Alleen de eerste term is imaginair:
+
+<Formula label="Radiale stroom van de verstrooide golf" tex="\hat r\cdot\vec J_2 = \frac{\hbar}{m}\,\text{Im}\left(\psi_2^*\,\frac{\partial\psi_2}{\partial r}\right) = \frac{\hbar k}{m}\,\frac{\left|f(\theta)\right|^2}{r^2}" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+Dit is exact voor de gegeven $\psi_2$, zonder termen van hogere orde in $1/r$.
+
+</Step>
+
+<Step title="De flux">
+
+Op de bol is $da = R^2\,d\Omega$, en de factoren $R$ vallen tegen elkaar weg:
+
+<Formula label="Flux van de verstrooide golf" tex="\oint \vec J_2\cdot\hat r\,da = \frac{\hbar k}{m}\int\left|f(\theta)\right|^2 d\Omega = \frac{2\pi\hbar k}{m}\int_0^{\pi}\left|f(\theta)\right|^2\sin\theta\,d\theta" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+Voor een constante $|f| = f_0$ is de integraal over de ruimtehoek $4\pi f_0^2$ en is de flux $4\pi\hbar k f_0^2/m$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De flux hangt niet af van $R$: kans die door de ene bol gaat, gaat ook door elke grotere, dus er hoopt zich niets op ertussen. Eenheden: de twee termen van $\psi$ moeten dezelfde eenheden hebben, dus $f$ is een lengte. Dan is $|f|^2\,d\Omega$ een oppervlakte, en de flux is de stroom $\hbar k/m$ van de bundel maal een oppervlakte: de oppervlakte van de bundel die de trefplaat wegverstrooit. $\vec J_2$ heeft ook een component langs $\hat\theta$, gelijk aan $\frac{\hbar}{m r^3}\,\text{Im}\left(f^*\,df/d\theta\right)$. Die raakt aan de bol, dus ze draagt niets bij aan de flux.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Bepaal de radiale component van de interferentieterm $\vec J_{12}$, en houd alleen het leidende deel in $1/r$ over (laat de termen in $1/r^2$ weg). Laat zien dat de uitkomst geschreven kan worden als
+
+<Formula label="Vorm van de interferentiestroom" tex="\hat r\cdot\vec J_{12} = \frac{\hbar k}{m r}\,\text{Im}\left[\,i\left(\ldots\right)\right]" cite="mit" at="Problem 2(c), p. 2" />
+
+en bepaal wat er tussen de haakjes $(\ldots)$ staat. Daarin staan $f(\theta)$, $\cos\theta$, en exponentiële functies met het product $kr$. Het blad van MIT voegt eraan toe dat de flux van deze term door de grote bol een lastige kwestie is die voor later blijft. Ze leidt naar de optische stelling (optical theorem).
+
+Het vak is onze toevoeging, een controle van wat je tussen de haakjes vond: de waarde van $\hat r\cdot\vec J_{12}$ als $f$ reëel is en gelijk aan $f_0$ bij de hoek $\theta$.
+
+<Hint>
+
+De interferentiestroom heeft twee kruistermen (cross terms): $\vec J_{12} = \frac{\hbar}{m}\,\text{Im}\left(\psi_1^*\nabla\psi_2 + \psi_2^*\nabla\psi_1\right)$. Neem in elk ervan de radiale afgeleide.
+
+</Hint>
+
+<Hint>
+
+Schrijf de vlakke golf als $e^{ikr\cos\theta}$. Haar radiale afgeleide levert $ik\cos\theta$ op. Houd in de radiale afgeleide van de bolgolf alleen de term $ik/r$ over.
+
+</Hint>
+
+<Hint>
+
+Voor het vak: $\text{Im}(iw) = \text{Re}(w)$ voor elk complex getal $w$, en een getal en zijn complex geconjugeerde hebben hetzelfde reële deel.
+
+</Hint>
+
+<Answer id="p2-j12" label="Reële $f = f_0$: $\hat r\cdot\vec J_{12} =$" expr="hbar*k*f0*(1 + cos(th))*cos(k*r*(1 - cos(th)))/(m*r)"
+  vars={{ hbar: [0.5, 2], k: [1, 2], m: [0.5, 2], f0: [0.5, 2], r: [3, 6], th: [0.4, 2.7] }}
+  names={{ hbar: "\\hbar", f0: "f_0", th: "\\theta" }}
+  mistakes={[
+    { expr: "2*hbar*k*f0*cos(k*r*(1 - cos(th)))/(m*r)", hint: "Dat klopt alleen in de voorwaartse richting, θ = 0. De radiale afgeleide van de vlakke golf levert een factor cos θ op, dus een van de twee kruistermen bevat cos θ." },
+    { expr: "hbar*k*f0*(1 + cos(th))*cos(k*r)/(m*r)", hint: "Ook de vlakke golf heeft een fase, kz = kr cos θ. De twee golven komen erin via het verschil van hun fasen, kr − kr cos θ." },
+    { expr: "hbar*k*f0*(1 - cos(th))*cos(k*r*(1 - cos(th)))/(m*r)", hint: "Beide kruistermen hebben hetzelfde teken: ik/r van de bolgolf en ik cos θ/r van de vlakke golf. Deze vorm zou nul zijn in de voorwaartse richting, waar de twee golven samen lopen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De kruistermen bevatten de ene golf en de complex geconjugeerde van de andere, dus ze oscilleren met het verschil van de twee fasen, $kr - kz = kr(1 - \cos\theta)$, en nemen af als $1/r$.
+
+<Step title="De twee kruistermen">
+
+Met $\psi_1 = e^{ikr\cos\theta}$ is $\partial\psi_1/\partial r = ik\cos\theta\,\psi_1$. Met alleen de term $ik/r$ van de afgeleide van $\psi_2$:
+
+<Formula label="De twee kruistermen, tot de leidende orde in $1/r$" tex="\psi_1^*\,\frac{\partial\psi_2}{\partial r} \simeq \frac{ik}{r}\,f(\theta)\,e^{ikr(1 - \cos\theta)}, \qquad \psi_2^*\,\frac{\partial\psi_1}{\partial r} = \frac{ik\cos\theta}{r}\,f^*(\theta)\,e^{-ikr(1 - \cos\theta)}" cite="mit" at="Problem 2(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De interferentiestroom">
+
+Tel ze op en neem $\frac{\hbar}{m}\,\text{Im}$:
+
+<Formula label="Radiale interferentiestroom" tex="\hat r\cdot\vec J_{12} = \frac{\hbar k}{m r}\,\text{Im}\left[\,i\left(f(\theta)\,e^{ikr(1 - \cos\theta)} + \cos\theta\,f^*(\theta)\,e^{-ikr(1 - \cos\theta)}\right)\right]" cite="mit" at="Problem 2(c), p. 2 (our own solution)" />
+
+Dit is de vorm van MIT, en wat tussen de haakjes moet staan, is de som tussen de ronde haakjes.
+
+</Step>
+
+<Step title="Een eenvoudiger vorm">
+
+Omdat $\text{Im}(iw) = \text{Re}(w)$, en $f^*e^{-ikr(1 - \cos\theta)}$ de complex geconjugeerde is van $f\,e^{ikr(1 - \cos\theta)}$, met hetzelfde reële deel:
+
+<Formula label="Radiale interferentiestroom, vereenvoudigd" tex="\hat r\cdot\vec J_{12} = \frac{\hbar k}{m r}\left(1 + \cos\theta\right)\text{Re}\left(f(\theta)\,e^{ikr(1 - \cos\theta)}\right)" cite="mit" at="Problem 2(c), p. 2 (our own solution)" />
+
+Voor een reële $f = f_0$ is dit $\frac{\hbar k}{mr}\,f_0\left(1 + \cos\theta\right)\cos\left(kr(1 - \cos\theta)\right)$, de waarde in het vak.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De weggelaten term is $-\frac{\hbar}{m r^2}\,\text{Im}\left(f\,e^{ikr(1 - \cos\theta)}\right)$, afkomstig van de $-1/r^2$ in de afgeleide van $\psi_2$. Hij is een factor van de orde $1/(kr)$ kleiner dan de termen die je houdt. Achterwaarts, bij $\theta = \pi$, is de factor $1 + \cos\theta$ nul: daar lopen de twee golven tegen elkaar in, en de leidende interferentiestroom is nul. Voor grote $kr$ oscilleert de cosinus snel met $\theta$, overal behalve vlak bij $\theta = 0$, waar de fase $kr(1 - \cos\theta)$ niet meer verandert. Daarom is de flux van deze term over de bol een lastige kwestie, en daarom blijft daarin alleen de voorwaartse richting over.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Het Gaussische golfpakket laten evolueren" points={15} mit="Problem 3">
+
+Een deeltje met massa $m$ bevindt zich bij $t = 0$ in het genormeerde Gaussische golfpakket uit de les:
+
+<Formula label="Het Gaussische pakket op tijdstip nul" tex="\Psi_a(x, 0) = \frac{1}{\left(2\pi\right)^{1/4}\sqrt a}\,\exp\left(-\frac{x^2}{4a^2}\right)" cite="mit" at="Problem 3, p. 2" />
+
+De lengte $a$ bepaalt de breedte van het pakket op tijdstip nul. Het blad van MIT geeft één integraal voor deze opgave. Die geldt voor complexe constanten $A$ en $b$ (het blad noemt de eerste $a$), zolang het reële deel van $A$ positief is:
+
+<Formula label="De integraal van Gauss" tex="\int_{-\infty}^{\infty} e^{-Ax^2 + bx}\,dx = \sqrt{\frac{\pi}{A}}\,\exp\left(\frac{b^2}{4A}\right), \qquad \text{Re}(A) > 0" cite="mit" at="Problem 3, p. 3" />
+
+<Part label="a" points={2}>
+
+Ga na dat $\Psi_a(x, 0)$ goed genormeerd (normalized) is.
+
+<Hint>
+
+Kwadrateer de golffunctie (ze is reëel) en gebruik de integraal van Gauss (Gaussian integral) met $b = 0$. Wat is $A$?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Het kwadraat van een Gaussische functie (Gaussian) is een Gaussische functie, en haar integraal is bekend.
+
+<Step title="De integraal">
+
+$|\Psi_a(x, 0)|^2 = \frac{1}{\sqrt{2\pi}\,a}\,e^{-x^2/(2a^2)}$. Met $A = 1/(2a^2)$ en $b = 0$ geeft de integraal van Gauss $\sqrt{\pi/A} = \sqrt{2\pi}\,a$, dus
+
+<Formula label="Normering van het Gaussische pakket" tex="\int_{-\infty}^{\infty}\left|\Psi_a(x, 0)\right|^2dx = \frac{1}{\sqrt{2\pi}\,a}\times\sqrt{2\pi}\,a = 1" cite="mit" at="Problem 3(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$|\Psi_a(x, 0)|^2$ is de normaalverdeling (normal distribution) uit de statistiek met gemiddelde 0 en standaardafwijking (standard deviation) $a$, en die heeft oppervlakte één. Dus $a$ is de onbepaaldheid $\Delta x$ van het pakket op tijdstip nul.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de Fourierrepresentatie (Fourier representation) van $\Psi_a(x, 0)$: de functie $\Phi_a(k)$ waarvoor
+
+<Formula label="Fourierrepresentatie van het pakket" tex="\Psi_a(x, 0) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\Phi_a(k)\,e^{ikx}\,dk" cite="mit" at="Problem 3(b), p. 2" />
+
+<Hint>
+
+De les geeft de omgekeerde betrekking: $\Phi(k) = \frac{1}{\sqrt{2\pi}}\int\Psi(x, 0)\,e^{-ikx}dx$.
+
+</Hint>
+
+<Hint>
+
+Die integraal is de integraal van Gauss met $A = 1/(4a^2)$ en $b = -ik$. Houd de machten van 2, $\pi$ en $a$ zorgvuldig bij.
+
+</Hint>
+
+<Answer id="p3-phi" label="$\Phi_a(k) =$" expr="(2*a^2/pi)^(1/4)*exp(-a^2*k^2)"
+  vars={{ a: [0.5, 1.5], k: [0.2, 1.5] }}
+  mistakes={[
+    { expr: "(2*a^2/pi)^(1/4)*exp(-a^2*k^2/4)", hint: "Controleer b²/(4A): met A = 1/(4a²) vermenigvuldig je met a² als je door 4A deelt, en er blijft geen 4 over." },
+    { expr: "(2*a^2/pi)^(1/2)*exp(-2*a^2*k^2)", hint: "Dat is het kwadraat van het antwoord, de kansdichtheid in k. Gevraagd is de amplitude." },
+    { expr: "(2*pi)^(-1/4)*a^(-1/2)*exp(-a^2*k^2)", hint: "De voorfactor van Ψ kun je niet overnemen: de integraal voegt √(π/A) = 2a√π toe en de transformatie 1/√(2π). Een pakket dat breed is in x (grote a), moet hoog en smal zijn in k." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De Fouriertransformatie van een Gaussische functie is een Gaussische functie, met de omgekeerde breedte.
+
+<Step title="De integraal">
+
+Met $A = 1/(4a^2)$ en $b = -ik$, zodat $b^2/(4A) = -a^2k^2$ en $\sqrt{\pi/A} = 2a\sqrt\pi$:
+
+<Formula label="Fouriertransformatie van het pakket" tex="\Phi_a(k) = \frac{1}{\sqrt{2\pi}}\,\frac{1}{\left(2\pi\right)^{1/4}\sqrt a}\int_{-\infty}^{\infty}e^{-x^2/(4a^2) - ikx}\,dx = \frac{2a\sqrt\pi}{\left(2\pi\right)^{3/4}\sqrt a}\,e^{-a^2k^2}" cite="reading2" at="notes p. 1, eq. (1.2), with the integral of Problem 3, p. 3" />
+
+</Step>
+
+<Step title="De constante opschonen">
+
+$2\sqrt\pi\,\sqrt a/(2\pi)^{3/4} = 2^{1/4}\,\pi^{-1/4}\sqrt a$, dus
+
+<Formula label="Het pakket in de $k$-ruimte" tex="\Phi_a(k) = \left(\frac{2a^2}{\pi}\right)^{1/4}e^{-a^2k^2}" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De stelling van Parseval (Parseval's theorem) eist $\int|\Phi_a|^2dk = 1$. Inderdaad is $|\Phi_a|^2 = \sqrt{2a^2/\pi}\,e^{-2a^2k^2}$, met als integraal $\sqrt{2a^2/\pi}\times\sqrt{\pi/(2a^2)} = 1$. Het is een normaalverdeling in $k$ met standaardafwijking $\Delta k = 1/(2a)$, dus $\Delta x\,\Delta k = 1/2$ en $\Delta x\,\Delta p = \hbar/2$: de Gaussische functie ligt precies op de grens van de onbepaaldheidsrelatie (uncertainty relation). $\Phi_a$ is reëel en even, zoals het moet zijn voor een reëel en even pakket.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Neem aan dat het deeltje vrij is en bepaal de golffunctie $\Psi_a(x, t)$ voor elke $t > 0$. De uitkomst is wat rommelig. Ze is het duidelijkst als je haar schrijft met de tijdconstante (time constant) die je uit de constanten van de opgave bouwt,
+
+<Formula label="Tijdconstante van het Gaussische pakket" tex="\tau \equiv \frac{2ma^2}{\hbar}" cite="mit" at="Problem 3(c), p. 2" />
+
+Dit onderdeel heeft geen vak, omdat de uitkomst complex is: open de uitwerking en kijk je werk zelf na.
+
+<Hint>
+
+Volg het recept uit de les: elke vlakke golf $e^{ikx}$ van de Fourierrepresentatie wordt $e^{i(kx - \omega(k)t)}$ met $\omega = \hbar k^2/(2m)$.
+
+</Hint>
+
+<Hint>
+
+De integraal over $k$ is weer de integraal van Gauss, nu met een complexe $A = a^2 + i\hbar t/(2m)$ en met $b = ix$. Schrijf $A$ met $\tau$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De tijdsevolutie (time evolution) vermenigvuldigt elke Fouriercomponent met een fase die zelf een Gaussische functie in $k$ is met een imaginaire exponent. Dus de integraal over $k$ blijft Gaussisch, met een complexe breedte.
+
+<Step title="De integraal over $k$">
+
+Vul $\Phi_a(k)$ uit onderdeel (b) in de formule uit de les voor een vrij pakket in:
+
+<Formula label="Het geëvolueerde pakket als integraal" tex="\Psi_a(x, t) = \frac{1}{\sqrt{2\pi}}\left(\frac{2a^2}{\pi}\right)^{1/4}\int_{-\infty}^{\infty}\exp\left(-\left(a^2 + \frac{i\hbar t}{2m}\right)k^2 + ikx\right)dk" cite="reading2" at="notes p. 6, eq. (3.3)" />
+
+Hier is $A = a^2 + i\hbar t/(2m) = a^2\left(1 + it/\tau\right)$, met reëel deel $a^2 > 0$, en $b = ix$, dus $b^2/(4A) = -x^2/\left(4a^2(1 + it/\tau)\right)$.
+
+</Step>
+
+<Step title="De uitkomst">
+
+De integraal is $\sqrt{\pi/A} = \frac{\sqrt\pi}{a}\,(1 + it/\tau)^{-1/2}$ maal de exponentiële functie. De constanten combineren zoals in onderdeel (b), maar dan achterstevoren: $\frac{1}{\sqrt{2\pi}}\left(\frac{2a^2}{\pi}\right)^{1/4}\frac{\sqrt\pi}{a} = \frac{1}{(2\pi)^{1/4}\sqrt a}$. Dus
+
+<Formula label="Het Gaussische pakket op tijdstip $t$" tex="\Psi_a(x, t) = \frac{1}{\left(2\pi\right)^{1/4}\sqrt a}\,\frac{1}{\sqrt{1 + it/\tau}}\,\exp\left(-\frac{x^2}{4a^2\left(1 + it/\tau\right)}\right)" cite="mit" at="Problem 3(c), p. 2 (our own solution)" />
+
+De wortel is die met een positief reëel deel. In woorden: vervang $a^2$ door $a^2(1 + it/\tau)$ in de exponent, en $\sqrt a$ door $\sqrt{a\,(1 + it/\tau)}$ in de voorfactor.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $t = 0$ geeft de formule weer $\Psi_a(x, 0)$. Ze is een oplossing van de vrije vergelijking van Schrödinger (Schrödinger equation), omdat ze een som van vrije vlakke golven is. Als controle met getallen (onze toevoeging) schrijf je $1 + it/\tau = \sqrt{1 + t^2/\tau^2}\;e^{i\varphi}$ met $\tan\varphi = t/\tau$. Het reële deel van de golffunctie is dan
+
+<Formula label="Reëel deel van het geëvolueerde pakket" tex="\text{Re}\,\Psi_a(x, t) = \frac{\left(1 + t^2/\tau^2\right)^{-1/4}}{\left(2\pi\right)^{1/4}\sqrt a}\,\exp\left(-\frac{x^2}{4a^2\left(1 + t^2/\tau^2\right)}\right)\cos\left(\frac{x^2\,t/\tau}{4a^2\left(1 + t^2/\tau^2\right)} - \frac{\varphi}{2}\right)" cite="mit" at="Problem 3(c), p. 2 (our own solution)" />
+
+Bij $x = a$ en $t = \tau$, in eenheden met $a = 1$, geeft dit $0.4520$, en de integraal over $k$, numeriek uitgerekend, geeft hetzelfde. De cosinus laat zien wat de complexe breedte doet: buiten het midden groeit de fase als $x^2$, dus het pakket krijgt naar zijn randen toe meer golven, met de korte golven (de snelle delen) voorop en achteraan.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Op tijdstip nul is de kansdichtheid (probability density)
+
+<Formula label="Kansdichtheid op tijdstip nul" tex="\left|\Psi_a(x, 0)\right|^2 = \frac{1}{\sqrt{2\pi}\,a}\,\exp\left(-\frac{x^2}{2a^2}\right) \equiv G(x; a)" cite="mit" at="Problem 3(d), p. 2" />
+
+en dat definieert de Gaussische functie $G(x; a)$ met de breedteparameter (width parameter) $a$. Wat is de kansdichtheid $|\Psi_a(x, t)|^2$ voor $t > 0$? Schrijf haar als dezelfde Gaussische functie $G$ met een breedte $a(t)$ die van de tijd afhangt, en geef $a(t)$.
+
+<Hint>
+
+Voor $|\Psi|^2$ heb je de modulus van de voorfactor $(1 + it/\tau)^{-1/2}$ nodig en het reële deel van de exponent.
+
+</Hint>
+
+<Hint>
+
+$\frac{1}{1 + it/\tau} = \frac{1 - it/\tau}{1 + t^2/\tau^2}$. Het reële deel daarvan komt twee keer in de exponent (één keer van $\Psi$, één keer van $\Psi^*$).
+
+</Hint>
+
+<Answer id="p3-width" label="$a(t) =$" expr="a*sqrt(1 + t^2/tau^2)"
+  vars={{ a: [0.5, 2], t: [0.5, 3], tau: [0.5, 2] }}
+  names={{ tau: "\\tau" }}
+  mistakes={[
+    { expr: "a*(1 + t^2/tau^2)", hint: "Dit is a(t)²/a. De exponent van G bevat het kwadraat van de breedte, 2a(t)², en dat kwadraat is a²(1 + t²/τ²)." },
+    { expr: "a*sqrt(1 + t/tau)", hint: "Deze breedte zou op late tijdstippen groeien als √t. De delen van een vrij pakket vliegen met constante snelheden uit elkaar, dus de breedte moet evenredig met t groeien. Neem de modulus van 1 + it/τ opnieuw." },
+    { expr: "a*(1 + t/tau)", hint: "Op late tijdstippen klopt dit, maar niet op vroege: het verandert meteen bij t = 0. De modulus van 1 + it/τ is √(1 + t²/τ²), en die begint vlak." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De dichtheid van een Gaussische functie met een complexe breedte is een Gaussische functie met een reële, grotere breedte.
+
+<Step title="Modulus en reëel deel">
+
+De voorfactor geeft $\left|1 + it/\tau\right|^{-1} = \left(1 + t^2/\tau^2\right)^{-1/2}$. In de exponent geven $\Psi$ en $\Psi^*$ samen twee keer het reële deel:
+
+<Formula label="Reëel deel van de exponent" tex="-\frac{x^2}{4a^2}\times 2\,\text{Re}\left(\frac{1}{1 + it/\tau}\right) = -\frac{x^2}{2a^2\left(1 + t^2/\tau^2\right)}" cite="mit" at="Problem 3(d), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De dichtheid">
+
+<Formula label="Kansdichtheid op tijdstip $t$" tex="\left|\Psi_a(x, t)\right|^2 = \frac{1}{\sqrt{2\pi}\,a(t)}\,\exp\left(-\frac{x^2}{2a(t)^2}\right) = G\left(x; a(t)\right), \qquad a(t) = a\,\sqrt{1 + \frac{t^2}{\tau^2}}" cite="reading2" at="notes p. 7, eq. (3.8), with a(t) from our own solution" />
+
+Het pakket blijft een Gaussische functie met haar midden bij $x = 0$, en wordt alleen breder.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$G(x; a(t))$ heeft voor elke $t$ oppervlakte één, dus de kans blijft behouden. Voor $t \ll \tau$ is de breedte $a\left(1 + t^2/(2\tau^2)\right)$: bijna geen verandering, zoals de schatting uit de les zegt. Bij $t = \tau$ is ze $\sqrt2\,a$. Voor $t \gg \tau$ is ze $a\,t/\tau = \hbar t/(2ma)$, en dat is de spreiding in de snelheid $\Delta p/m = \hbar/(2ma)$ maal de tijd: de delen van het pakket vliegen vrij uit elkaar. De controle met getallen: bij $x = a$, $t = \tau$ (eenheden met $a = 1$) geeft de formule $0.2197$, en de integraal over $k$ uit onderdeel (c), numeriek uitgerekend en gekwadrateerd, geeft hetzelfde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De identiteit van Parseval in één en drie dimensies" points={10} mit="Problem 4">
+
+In één dimensie vormen een golffunctie $\Psi(x)$ en haar partner in de impulsruimte $\tilde\Phi(p)$ een Fourierpaar (Fourier pair), zoals in de les. In drie dimensies is het paar $\Psi(\vec x)$ en $\tilde\Phi(\vec p)$, met één factor $1/\sqrt{2\pi\hbar}$ per dimensie:
+
+<Formula label="Fourierpaar in drie dimensies" tex="\Psi(\vec x) = \frac{1}{\left(2\pi\hbar\right)^{3/2}}\int d^3p\;\tilde\Phi(\vec p)\,e^{i\vec p\cdot\vec x/\hbar}, \qquad \tilde\Phi(\vec p) = \frac{1}{\left(2\pi\hbar\right)^{3/2}}\int d^3x\;\Psi(\vec x)\,e^{-i\vec p\cdot\vec x/\hbar}" cite="reading3" at="notes p. 3, eq. (1.14)" />
+
+<Part label="a" points={5}>
+
+Gebruik de Fourierbetrekkingen en de integraalvorm van de deltafunctie (delta function) om de identiteit van Parseval (Parseval's identity) te bewijzen in één en in drie dimensies:
+
+<Formula label="Identiteit van Parseval in één en drie dimensies" tex="\int_{-\infty}^{\infty}dx\left|\Psi(x)\right|^2 = \int_{-\infty}^{\infty}dp\left|\tilde\Phi(p)\right|^2, \qquad \int d^3x\left|\Psi(\vec x)\right|^2 = \int d^3p\left|\tilde\Phi(\vec p)\right|^2" cite="mit" at="Problem 4(a), p. 3" />
+
+(De voetnoot van MIT: wiskundigen noemen dit de stelling van Plancherel. Het resultaat van Parseval zelf was het overeenkomstige resultaat voor reeksen van Fourier.)
+
+<Hint>
+
+Schrijf $|\Psi(x)|^2 = \Psi^*(x)\,\Psi(x)$ en vervang elke factor door zijn integraal van Fourier. Gebruik twee verschillende namen, $p$ en $p'$, voor de twee integratievariabelen.
+
+</Hint>
+
+<Hint>
+
+Voer eerst de integraal over $x$ uit. Die bevat alleen $e^{i(p' - p)x/\hbar}$, en de integraalvorm van de deltafunctie uit de les maakt daar een deltafunctie van $p' - p$ van. Let op de factor $\hbar$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De integraal over $x$ van twee vlakke golven is een deltafunctie, die de twee impulsen gelijk maakt.
+
+<Step title="Eén dimensie">
+
+Met het paar uit de les, $\Psi(x) = \frac{1}{\sqrt{2\pi\hbar}}\int\tilde\Phi(p')\,e^{ip'x/\hbar}dp'$, en zijn complex geconjugeerde met $p$:
+
+<Formula label="Beide factoren als integralen van Fourier" tex="\int dx\,\Psi^*(x)\,\Psi(x) = \int dp\int dp'\;\tilde\Phi^*(p)\,\tilde\Phi(p')\left[\frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}dx\,e^{i(p' - p)x/\hbar}\right]" cite="reading3" at="notes p. 2, eq. (1.11)" />
+
+</Step>
+
+<Step title="De deltafunctie">
+
+De formule uit de les, $\delta(k - k') = \frac{1}{2\pi}\int du\,e^{iu(k - k')}$, geldt voor elk paar variabelen. Met $u = x/\hbar$, zodat $dx = \hbar\,du$:
+
+<Formula label="De deltafunctie in de impuls" tex="\frac{1}{2\pi\hbar}\int_{-\infty}^{\infty}dx\,e^{i(p' - p)x/\hbar} = \frac{1}{2\pi}\int_{-\infty}^{\infty}du\,e^{i(p' - p)u} = \delta(p' - p)" cite="reading3" at="notes p. 1, eq. (1.4)" />
+
+De deltafunctie voert de integraal over $p'$ uit en maakt $p' = p$:
+
+<Formula label="Identiteit van Parseval, één dimensie" tex="\int dx\left|\Psi(x)\right|^2 = \int dp\int dp'\;\tilde\Phi^*(p)\,\tilde\Phi(p')\,\delta(p' - p) = \int dp\left|\tilde\Phi(p)\right|^2" cite="reading3" at="notes p. 3, eq. (1.12)" />
+
+</Step>
+
+<Step title="Drie dimensies">
+
+Dezelfde stappen met het driedimensionale paar geven, in plaats van de uitdrukking tussen de rechte haken,
+
+<Formula label="De deltafunctie in drie dimensies" tex="\frac{1}{\left(2\pi\hbar\right)^3}\int d^3x\,e^{i(\vec p\,' - \vec p)\cdot\vec x/\hbar} = \delta(p'_x - p_x)\,\delta(p'_y - p_y)\,\delta(p'_z - p_z) \equiv \delta^3(\vec p\,' - \vec p)" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+omdat de exponentiële functie een product is van drie factoren, één voor elke coördinaat, en de integraal uiteenvalt in drie integralen van de eendimensionale soort. De drie deltafuncties voeren de integraal over $d^3p'$ uit en maken $\vec p\,' = \vec p$:
+
+<Formula label="Identiteit van Parseval, drie dimensies" tex="\int d^3x\left|\Psi(\vec x)\right|^2 = \int d^3p\int d^3p'\;\tilde\Phi^*(\vec p)\,\tilde\Phi(\vec p\,')\,\delta^3(\vec p\,' - \vec p) = \int d^3p\left|\tilde\Phi(\vec p)\right|^2" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden in één dimensie: $\Psi$ heeft de eenheid $L^{-1/2}$, en $\tilde\Phi$ de eenheid $(\text{impuls})^{-1/2}$, dus beide leden zijn zuivere getallen. Opgave 3(b) is een voorbeeld: de Gaussische functie en haar getransformeerde hebben allebei norm één. Onderdeel (b) hieronder is een voorbeeld in drie dimensies.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+De grondtoestand (ground state) van het waterstofatoom heeft de golffunctie $\Psi(\vec x) = N\,e^{-r/a_0}$, waarbij $r = |\vec x|$, $a_0$ de Bohrstraal (Bohr radius) is en $N$ een normeringsconstante (normalization constant). Bepaal $N$ (neem haar reëel en positief).
+
+Haar Fouriertransformatie, die je niet hoeft af te leiden, heeft de vorm
+
+<Formula label="Grondtoestand van waterstof in de impulsruimte" tex="\tilde\Phi(\vec p) = \frac{N'}{\left(1 + \dfrac{a_0^2\,p^2}{\hbar^2}\right)^{2}}, \qquad p \equiv |\vec p|" cite="mit" at="Problem 4(b), p. 3" />
+
+met een constante $N'$. Bepaal $N'$ (reëel en positief). Je mag de integraal met een computer uitrekenen. Bepaal daarna de kans dat het elektron een impuls heeft waarvan de grootte groter is dan $\hbar/a_0$. Schrijf de integraal uit, en reken haar uit met de hand of met een hulpmiddel naar keuze. Het vak accepteert waarden binnen 1%.
+
+(Het blad van MIT merkt op dat deze impulsverdeling is gemeten, door het elektron met een bundel snelle elektronen uit atomair waterstof te stoten: Lohan en Weigold, 1981.)
+
+<Hint>
+
+Beide functies hangen alleen van een straal af, dus $d^3x = 4\pi r^2\,dr$ en $d^3p = 4\pi p^2\,dp$.
+
+</Hint>
+
+<Hint>
+
+De identiteit van Parseval zegt dat $\tilde\Phi$ genormeerd is als $\Psi$ dat is. Neem $p = (\hbar/a_0)\,u$ om alle constanten buiten de integraal te halen: er blijft een zuiver getal over, $\int_0^\infty u^2\,du/(1 + u^2)^4$.
+
+</Hint>
+
+<Hint>
+
+De substitutie $u = \tan s$ maakt van $u^2\,du/(1 + u^2)^4$ de uitdrukking $\sin^2 s\,\cos^4 s\,ds$. De gevraagde kans is dezelfde integraal vanaf $u = 1$ naar boven.
+
+</Hint>
+
+<Answer id="p4-n" label="$N =$" expr="1/sqrt(pi*a0^3)"
+  vars={{ a0: [0.5, 2] }}
+  names={{ a0: "a_0" }}
+  mistakes={[
+    { expr: "1/sqrt(8*pi*a0^3)", hint: "Dat normeert e^(−r/(2a₀)). De dichtheid is het kwadraat van Ψ, met de exponent −2r/a₀." },
+    { expr: "1/sqrt(4*pi*a0^3)", hint: "De radiale integraal ∫r² e^(−2r/a₀) dr is a₀³/4, niet a₀³. Met de 4π van de hoeken wordt dat π a₀³." }
+  ]} />
+
+<Answer id="p4-np" label="$N' =$" expr="2*sqrt(2)*(a0/hbar)^(3/2)/pi"
+  vars={{ a0: [0.5, 2], hbar: [0.5, 2] }}
+  names={{ a0: "a_0", hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "8*a0^3/(pi^2*hbar^3)", hint: "Dat is N′ in het kwadraat. Neem de wortel." },
+    { expr: "2*sqrt(2)*(hbar/a0)^(3/2)/pi", hint: "Controleer de eenheden: de dichtheid in de impulsruimte, N′², moet één gedeeld door een impuls tot de derde zijn, en ħ/a₀ is een impuls." }
+  ]} />
+
+<Answer id="p4-prob" label="Kans dat $p > \hbar/a_0$:" value="0.288" tolerance="1%" calc="p4-prob" />
+
+<Solution>
+
+**Het idee.** Normeer in de plaatsruimte (position space), en eis daarna dezelfde norm in de impulsruimte (Parseval). De kans is het deel van de norm in de impulsruimte dat buiten de bol $p = \hbar/a_0$ ligt.
+
+<Step title="De constante $N$">
+
+<Formula label="Normering in de plaatsruimte" tex="1 = \int d^3x\left|\Psi\right|^2 = 4\pi N^2\int_0^\infty r^2\,e^{-2r/a_0}\,dr = 4\pi N^2\times\frac{a_0^3}{4} = \pi a_0^3\,N^2 \quad\Longrightarrow\quad N = \frac{1}{\sqrt{\pi a_0^3}}" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+De radiale integraal is $2!\,(a_0/2)^3 = a_0^3/4$.
+
+</Step>
+
+<Step title="De constante $N'$">
+
+Met $p = (\hbar/a_0)\,u$:
+
+<Formula label="Normering in de impulsruimte" tex="1 = \int d^3p\left|\tilde\Phi\right|^2 = 4\pi N'^2\left(\frac{\hbar}{a_0}\right)^3\int_0^\infty\frac{u^2\,du}{\left(1 + u^2\right)^4} = 4\pi N'^2\left(\frac{\hbar}{a_0}\right)^3\frac{\pi}{32}" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+Het getal $\pi/32$ komt van $u = \tan s$: de integrand wordt $\sin^2 s\cos^4 s$, met de primitieve (antiderivative) $\frac{s}{16} - \frac{\sin 4s}{64} + \frac{\sin^3 2s}{48}$, te nemen tussen $0$ en $\pi/2$. Dus
+
+<Formula label="De constante van de impulsgolffunctie" tex="N'^2 = \frac{8a_0^3}{\pi^2\hbar^3}, \qquad N' = \frac{2\sqrt2}{\pi}\left(\frac{a_0}{\hbar}\right)^{3/2}" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De kans">
+
+De kans op een impuls met een grootte tussen $p$ en $p + dp$ is $4\pi p^2\,|\tilde\Phi|^2\,dp$. Voorbij $\hbar/a_0$, dat wil zeggen $u > 1$ of $s > \pi/4$:
+
+<Formula label="Kans op een impuls boven $\hbar/a_0$" tex="P\left(p > \frac{\hbar}{a_0}\right) = \frac{32}{\pi}\int_1^\infty\frac{u^2\,du}{\left(1 + u^2\right)^4} = \frac{32}{\pi}\left(\frac{\pi}{64} - \frac{1}{48}\right) = \frac12 - \frac{2}{3\pi} = 0.288" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+Het elektron heeft iets meer dan een kwart van de tijd een impuls boven $\hbar/a_0$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $N^2$ is één gedeeld door een volume en $N'^2$ één gedeeld door een impuls tot de derde, zoals dichtheden in de twee ruimten moeten zijn. De gegeven vorm van $\tilde\Phi$ en de waarde van $N'$ kun je samen testen, door de integraal van Fourier van $N e^{-r/a_0}$ numeriek uit te rekenen bij één impuls: bij $p = \hbar/a_0$, in eenheden met $a_0 = \hbar = 1$, geven de integraal en de formule allebei $0.2251$. De impuls $\hbar/a_0$ is de natuurlijke schaal: volgens de onbepaaldheidsrelatie heeft een elektron dat is opgesloten in een gebied met grootte $a_0$, impulsen van die orde, dus een kans die niet heel klein is en niet dicht bij 1 ligt, is wat je verwacht.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="De stelling van Ehrenfest" points={10} mit="Problem 5">
+
+Een deeltje beweegt in één dimensie met de hamiltoniaan (Hamiltonian)
+
+<Formula label="Hamiltoniaan van een deeltje in een potentiaal" tex="\hat H = \frac{\hat p^2}{2m} + V(\hat x)" cite="mit" at="Problem 5, p. 3" />
+
+Laat zien dat de verwachtingswaarden $\langle\hat x\rangle$ en $\langle\hat p\rangle$ functies van de tijd zijn die voldoen aan de twee differentiaalvergelijkingen (differential equations) van onderdelen (a) en (b).
+
+<Part label="a" points={5}>
+
+Laat zien dat
+
+<Formula label="Stelling van Ehrenfest voor de plaats" tex="\frac{d}{dt}\langle\hat x\rangle = \frac{1}{m}\langle\hat p\rangle" cite="mit" at="Problem 5, p. 3" />
+
+<Hint>
+
+De les heeft een formule voor de snelheid waarmee elke verwachtingswaarde verandert: daarvoor is de commutator van de operator met $\hat H$ nodig.
+
+</Hint>
+
+<Hint>
+
+$\hat x$ commuteert met $V(\hat x)$. Gebruik voor de kinetische term de productregel voor commutatoren en $[\hat x, \hat p] = i\hbar$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een verwachtingswaarde verandert met een snelheid die wordt bepaald door de commutator met de hamiltoniaan. Alleen de kinetische energie (kinetic energy) commuteert niet met $\hat x$.
+
+<Step title="De commutator">
+
+$[\hat x, V(\hat x)] = 0$, omdat beide de golffunctie alleen met functies van $x$ vermenigvuldigen. Voor de kinetische term geeft de productregel (product rule) uit de les (aantekeningen, pagina 6, vergelijking (3.41)) met $[\hat x, \hat p] = i\hbar$
+
+<Formula label="Commutator van de plaats met de hamiltoniaan" tex="\left[\hat x, \hat H\right] = \frac{1}{2m}\left[\hat x, \hat p^2\right] = \frac{1}{2m}\left(\left[\hat x, \hat p\right]\hat p + \hat p\left[\hat x, \hat p\right]\right) = \frac{i\hbar}{m}\,\hat p" cite="mit" at="Problem 5, p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De veranderingssnelheid">
+
+<Formula label="Veranderingssnelheid van de verwachte plaats" tex="i\hbar\,\frac{d}{dt}\langle\hat x\rangle = \left\langle\left[\hat x, \hat H\right]\right\rangle = \frac{i\hbar}{m}\langle\hat p\rangle \quad\Longrightarrow\quad \frac{d}{dt}\langle\hat x\rangle = \frac{\langle\hat p\rangle}{m}" cite="reading3" at="notes p. 6, eqs. (3.36)–(3.37)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dit is de klassieke betrekking tussen snelheid en impuls, $\dot x = p/m$, nu voor de gemiddelden. De potentiaal (potential) komt er niet in voor, net als in de klassieke mechanica. Voor de Gaussische functie van Opgave 3 is $\langle\hat p\rangle = 0$ en blijft het midden van het pakket bij $x = 0$ terwijl het breder wordt, in overeenstemming hiermee.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Laat zien dat
+
+<Formula label="Stelling van Ehrenfest voor de impuls" tex="\frac{d}{dt}\langle\hat p\rangle = -\left\langle\frac{\partial V}{\partial x}\right\rangle" cite="mit" at="Problem 5, p. 3" />
+
+<Hint>
+
+Nu commuteert de kinetische term met $\hat p$, en de potentiaal niet.
+
+</Hint>
+
+<Hint>
+
+Bepaal $[\hat p, V(\hat x)]$ door hem te laten werken op een testfunctie (test function) $\varphi(x)$, met $\hat p = \frac{\hbar}{i}\frac{\partial}{\partial x}$. De productregel van het differentiëren laat één term over.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De impulsoperator (momentum operator) differentieert alles rechts van hem, ook de potentiaal. De commutator houdt alleen de afgeleide van de potentiaal over.
+
+<Step title="De commutator">
+
+$[\hat p, \hat p^2] = 0$. Op een testfunctie $\varphi(x)$:
+
+<Formula label="Commutator van de impuls met de potentiaal" tex="\left[\hat p, V(\hat x)\right]\varphi = \frac{\hbar}{i}\frac{\partial}{\partial x}\left(V\varphi\right) - V\,\frac{\hbar}{i}\frac{\partial\varphi}{\partial x} = \frac{\hbar}{i}\frac{\partial V}{\partial x}\,\varphi \quad\Longrightarrow\quad \left[\hat p, \hat H\right] = -i\hbar\,\frac{\partial V}{\partial x}" cite="mit" at="Problem 5, p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De veranderingssnelheid">
+
+<Formula label="Veranderingssnelheid van de verwachte impuls" tex="i\hbar\,\frac{d}{dt}\langle\hat p\rangle = \left\langle\left[\hat p, \hat H\right]\right\rangle = -i\hbar\left\langle\frac{\partial V}{\partial x}\right\rangle \quad\Longrightarrow\quad \frac{d}{dt}\langle\hat p\rangle = -\left\langle\frac{\partial V}{\partial x}\right\rangle" cite="reading3" at="notes p. 6, eqs. (3.36)–(3.37)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dit is de tweede wet van Newton (Newton's second law) voor de gemiddelden: de snelheid waarmee de impuls verandert, is de gemiddelde kracht $-\partial V/\partial x$. Voor een constante kracht $F$, met $V = -Fx$, luidt ze precies $d\langle\hat p\rangle/dt = F$. Voor een vrij deeltje (free particle), $V = 0$, is de gemiddelde impuls constant. Let op wat de vergelijking niet zegt: het rechterlid is het gemiddelde van de kracht, en dat verschilt in het algemeen van de kracht bij de gemiddelde plaats, $-V'(\langle\hat x\rangle)$. De twee zijn gelijk als de kracht een lineaire functie van $x$ is (geen kracht, een constante kracht, de harmonische oscillator), of bijna gelijk als het pakket smal is vergeleken met de afstand waarover de kracht verandert.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="De onbepaaldheid in de impuls van een vrij pakket" points={5} mit="Problem 6">
+
+Laat zien dat in een golfpakket van een vrij deeltje de onbepaaldheid in de impuls $\Delta p$ niet in de tijd verandert.
+
+<Hint>
+
+$(\Delta p)^2 = \langle\hat p^2\rangle - \langle\hat p\rangle^2$. Wat bepaalt of een verwachtingswaarde in de tijd verandert?
+
+</Hint>
+
+<Hint>
+
+Voor een vrij deeltje is $\hat H = \hat p^2/(2m)$. Commuteren $\hat p$ en $\hat p^2$ ermee?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Voor een vrij deeltje is de hamiltoniaan een functie van alleen $\hat p$, dus elke functie van $\hat p$ commuteert ermee en heeft een constante verwachtingswaarde.
+
+<Step title="Twee constante verwachtingswaarden">
+
+Met $\hat H = \hat p^2/(2m)$ is $[\hat p, \hat H] = 0$ en $[\hat p^2, \hat H] = 0$: machten van één operator commuteren met elkaar. De formule uit de les voor de veranderingssnelheid geeft dan
+
+<Formula label="Constante impulsgemiddelden van een vrij deeltje" tex="\frac{d}{dt}\langle\hat p\rangle = \frac{1}{i\hbar}\left\langle\left[\hat p, \hat H\right]\right\rangle = 0, \qquad \frac{d}{dt}\langle\hat p^2\rangle = \frac{1}{i\hbar}\left\langle\left[\hat p^2, \hat H\right]\right\rangle = 0" cite="reading3" at="notes p. 6, eqs. (3.36)–(3.37)" />
+
+</Step>
+
+<Step title="De onbepaaldheid">
+
+<Formula label="De onbepaaldheid in de impuls is constant" tex="\left(\Delta p\right)^2 = \langle\hat p^2\rangle - \langle\hat p\rangle^2 \quad\Longrightarrow\quad \frac{d}{dt}\left(\Delta p\right)^2 = 0" cite="mit" at="Problem 6, p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een tweede weg, in de impulsruimte: elke vlakke golf van een vrij pakket krijgt er alleen een fase bij, dus $\tilde\Phi(p, t) = \tilde\Phi(p, 0)\,e^{-ip^2t/(2m\hbar)}$ en de impulsverdeling $|\tilde\Phi(p, t)|^2$ verandert helemaal niet. Elk gemiddelde erover, en dus $\Delta p$, is constant. Er werkt geen kracht, dus er wordt geen impuls uitgewisseld. De Gaussische functie van Opgave 3 laat het zien: $\Delta p = \hbar/(2a)$ op alle tijdstippen, terwijl $\Delta x = a(t)$ groeit. Het product is $\Delta x\,\Delta p = \frac{\hbar}{2}\sqrt{1 + t^2/\tau^2}$, alleen bij $t = 0$ op de ondergrens $\hbar/2$.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="Betekenis vinden in de fase van de golffunctie" points={10} mit="Problem 7">
+
+Laat $\psi_0(x)$ een genormeerde golffunctie zijn met de verwachtingswaarden $\langle\hat x\rangle = x_0$ en $\langle\hat p\rangle = p_0$, waarbij $x_0$ en $p_0$ constanten zijn. Definieer de boostoperator $\hat B_q$, naar het Engelse *boost* (letterlijk: een zetje), als de operator die elke functie van $x$ vermenigvuldigt met een fase die afhangt van een reëel getal $q$ (met de eenheid van een impuls):
+
+<Formula label="De boostoperator" tex="\hat B_q\,f(x) = e^{iqx/\hbar}\,f(x)" cite="mit" at="Problem 7, p. 4" />
+
+Een *boost* van de eerste golffunctie geeft een nieuwe:
+
+<Formula label="De gebooste golffunctie" tex="\psi_\text{new}(x) = \hat B_q\,\psi_0(x)" cite="mit" at="Problem 7, p. 4" />
+
+<Part label="a" points={2}>
+
+Wat is de verwachtingswaarde $\langle\hat x\rangle$ in de toestand $\psi_\text{new}$?
+
+<Hint>
+
+Wat gebeurt er met de kansdichtheid $|\psi|^2$ als $\psi$ met een fase wordt vermenigvuldigd, ook een die van $x$ afhangt?
+
+</Hint>
+
+<Answer id="p7-x" label="$\langle\hat x\rangle_\text{new} =$" expr="x0"
+  vars={{ x0: [1, 3], q: [0.5, 2], hbar: [0.5, 2] }}
+  names={{ x0: "x_0", hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "x0 + q", hint: "Controleer de eenheden: q is een impuls en kan niet bij een plaats worden opgeteld." },
+    { expr: "x0 + hbar/q", hint: "De fase heeft modulus 1, dus de dichtheid |ψ|² is dezelfde functie van x als eerst: daarin kan niets verschuiven." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het gemiddelde van de plaats hangt alleen af van $|\psi|^2$, en een fasefactor (phase factor) verandert $|\psi|^2$ niet.
+
+<Step title="Het gemiddelde">
+
+$|\psi_\text{new}|^2 = \left|e^{iqx/\hbar}\right|^2|\psi_0|^2 = |\psi_0|^2$, dus
+
+<Formula label="Gemiddelde plaats na de boost" tex="\langle\hat x\rangle_\text{new} = \int_{-\infty}^{\infty}x\left|\psi_\text{new}(x)\right|^2dx = \int_{-\infty}^{\infty}x\left|\psi_0(x)\right|^2dx = x_0" cite="reading3" at="notes p. 4, eq. (2.20)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Hetzelfde argument laat zien dat $\psi_\text{new}$ nog steeds genormeerd is en dat het gemiddelde van elke functie van $x$, en dus $\Delta x$, niet verandert.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Wat is de verwachtingswaarde $\langle\hat p\rangle$ in de toestand $\psi_\text{new}$?
+
+<Hint>
+
+Laat $\hat p = \frac{\hbar}{i}\frac{\partial}{\partial x}$ werken op het product $e^{iqx/\hbar}\psi_0(x)$. Er verschijnen twee termen.
+
+</Hint>
+
+<Answer id="p7-p" label="$\langle\hat p\rangle_\text{new} =$" expr="p0 + q"
+  vars={{ p0: [1, 3], q: [0.5, 2], hbar: [0.5, 2] }}
+  names={{ p0: "p_0", hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "p0", hint: "Een fase die van x afhangt, is niet onschuldig voor de impuls: de afgeleide in de impulsoperator werkt er ook op." },
+    { expr: "p0 - q", hint: "Controleer het teken: ħ/i maal de afgeleide van e^(iqx/ħ) is +q maal de exponentiële functie." },
+    { expr: "p0 + q/hbar", hint: "De ħ van de impulsoperator heft de 1/ħ in de exponent op. Controleer de eenheden: q is al een impuls." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De impulsoperator differentieert de fasefactor, en dat levert $q$ op.
+
+<Step title="De impulsoperator op de gebooste toestand">
+
+<Formula label="Impulsoperator werkend op de gebooste golffunctie" tex="\hat p\,\psi_\text{new} = \frac{\hbar}{i}\frac{\partial}{\partial x}\left(e^{iqx/\hbar}\,\psi_0\right) = e^{iqx/\hbar}\left(q\,\psi_0 + \hat p\,\psi_0\right)" cite="mit" at="Problem 7(b), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Het gemiddelde">
+
+Vermenigvuldigen met $\psi_\text{new}^* = e^{-iqx/\hbar}\psi_0^*$ haalt de fase weg:
+
+<Formula label="Gemiddelde impuls na de boost" tex="\langle\hat p\rangle_\text{new} = \int_{-\infty}^{\infty}\psi_0^*\left(q + \hat p\right)\psi_0\,dx = q + p_0" cite="reading3" at="notes p. 5, eqs. (2.26)–(2.27)" />
+
+waarbij voor de eerste term de normering van $\psi_0$ is gebruikt.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor een vlakke golf $\psi_0 = e^{ip_0x/\hbar}$ geeft de *boost* $e^{i(p_0 + q)x/\hbar}$, een vlakke golf met impuls $p_0 + q$. Het voorbeeld uit de les, een Gaussische functie vermenigvuldigd met $e^{ik_0x}$, is het geval $p_0 = 0$ en $q = \hbar k_0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Wat is, op grond van deze uitkomsten, de natuurkundige betekenis van het vermenigvuldigen van een golffunctie met de factor $e^{iqx/\hbar}$?
+
+<Hint>
+
+Vergelijk de plaatsverdeling en de gemiddelde impuls voor en na.
+
+</Hint>
+
+<Answer id="p7-meaning" choices={["Het laat de plaatsverdeling ongemoeid en telt q op bij de impuls van het deeltje", "Het verplaatst het pakket over een afstand q langs x en laat zijn impuls ongemoeid", "Niets: een fasefactor verandert nooit iets wat je kunt meten", "Het telt q op bij de impuls en verplaatst tegelijk het pakket"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De factor geeft het deeltje een duw.
+
+<Step title="Wat verandert en wat niet">
+
+De kansdichtheid in $x$ is dezelfde functie als eerst, dus het deeltje wordt op dezelfde plaatsen met dezelfde kansen gevonden. Zijn gemiddelde impuls is met $q$ toegenomen. Dus $e^{iqx/\hbar}$ geeft het deeltje er de impuls $q$ bij, zoals een plotselinge duw zou doen: een *boost*. De impuls van een golffunctie zit in de manier waarop haar fase met $x$ verandert.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+In de impulsruimte is de uitspraak exact, niet alleen voor het gemiddelde. De Fouriertransformatie van $e^{iqx/\hbar}\psi_0$ is $\tilde\Phi_0(p - q)$: de hele impulsverdeling schuift $q$ op. Een constante fase $e^{i\alpha}$ verandert daarentegen niets wat je kunt meten. Het blad van MIT noemt $e^{iqx/\hbar}$ een totale factor, maar het is in elk punt een andere fase, en daarom doet hij ertoe.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Bereken de commutatoren $[\hat p, \hat B_q]$ en $[\hat x, \hat B_q]$. Elk ervan is een getal maal $\hat B_q$: geef de twee getallen.
+
+<Hint>
+
+Laat elke commutator werken op een testfunctie $\varphi(x)$. In onderdeel (b) is $\hat p$ werkend op $e^{iqx/\hbar}\varphi$ al uitgerekend.
+
+</Hint>
+
+<Answer id="p7-comm-p" label="$[\hat p, \hat B_q] = (\ldots)\,\hat B_q$, met $(\ldots) =$" expr="q"
+  vars={{ q: [0.5, 2], hbar: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "-q", hint: "Dat is de commutator in de andere volgorde, van B met p." },
+    { expr: "q/hbar", hint: "De ħ van de impulsoperator heft de 1/ħ van de exponent op. Controleer de eenheden: p maal B min B maal p moet een impuls maal B zijn." }
+  ]} />
+
+<Answer id="p7-comm-x" label="$[\hat x, \hat B_q] = (\ldots)\,\hat B_q$, met $(\ldots) =$" expr="0"
+  vars={{ q: [0.5, 2], hbar: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "hbar/q", hint: "Beide operatoren vermenigvuldigen alleen met een functie van x, en twee zulke vermenigvuldigingen kun je in elke volgorde doen." },
+    { expr: "q", hint: "Dat is het getal voor de impuls. De plaatsoperator differentieert niet, dus hij merkt de fase niet op." }
+  ]} />
+
+<Solution>
+
+**Het idee.** $\hat B_q$ is vermenigvuldigen met een functie van $x$. Hij commuteert met $\hat x$, en $\hat p$ differentieert hem.
+
+<Step title="Met de impuls">
+
+Uit onderdeel (b), met een willekeurige $\varphi$ in plaats van $\psi_0$: $\hat p\,\hat B_q\,\varphi = e^{iqx/\hbar}\left(q + \hat p\right)\varphi = q\,\hat B_q\,\varphi + \hat B_q\,\hat p\,\varphi$. Dus
+
+<Formula label="Commutator van de impuls met de boost" tex="\left[\hat p, \hat B_q\right] = q\,\hat B_q" cite="mit" at="Problem 7(d), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Met de plaats">
+
+$\hat x\,\hat B_q\,\varphi = x\,e^{iqx/\hbar}\varphi = e^{iqx/\hbar}\,x\,\varphi = \hat B_q\,\hat x\,\varphi$, dus
+
+<Formula label="Commutator van de plaats met de boost" tex="\left[\hat x, \hat B_q\right] = 0" cite="mit" at="Problem 7(d), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De commutatoren geven onderdelen (a) en (b) opnieuw. De eerste zegt $\hat p\,\hat B_q = \hat B_q\left(\hat p + q\right)$. Omdat $\hat B_q^\dagger\hat B_q = 1$ (de geconjugeerde fase maakt de fase ongedaan), is $\langle\hat p\rangle_\text{new} = \int\psi_0^*\,\hat B_q^\dagger\,\hat p\,\hat B_q\,\psi_0\,dx = \int\psi_0^*\left(\hat p + q\right)\psi_0\,dx = p_0 + q$, en op dezelfde manier $\langle\hat x\rangle_\text{new} = x_0$. Een ontwikkeling in $q$ klopt ook: tot de eerste orde is $\hat B_q = 1 + iq\hat x/\hbar$, en $[\hat p, iq\hat x/\hbar] = (iq/\hbar)(-i\hbar) = q$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

@@ -3613,6 +3613,34 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | Galilean phase factor | de fasefactor van de Galileitransformatie | "volgens Galilei", never "van Galilei" for his physics | 8-04-problem-set-3 |
 | permute cyclically | cyclisch verwisselen | | 8-04-problem-set-3 |
 
+## Additions (Account A, 2026-12-04, 8.04 Lectures 7 to 11 and Problem Sets 4 and 5)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| Fourier integral | de integraal van Fourier (plural: de integralen van Fourier) | decision 1; never "Fourierintegraal" | wave-packets-uncertainty |
+| Fourier pair; Fourier representation | het Fourierpaar; de Fourierrepresentatie | | momentum-space-expectation-values |
+| inversion theorem; Plancherel's theorem; Ehrenfest's theorem | de inversiestelling van Fourier; de stelling van Plancherel; de stelling van Ehrenfest | | momentum-space-expectation-values |
+| position space | de plaatsruimte | | momentum-space-expectation-values |
+| momentum eigenstate | de impulseigentoestand | as 8.05 | momentum-space-expectation-values |
+| rate of change | de veranderingssnelheid | | momentum-space-expectation-values |
+| spreading time; passing time | de uitlooptijd; de passeertijd | "het pakket loopt uit" | 8-04-problem-set-4 |
+| target; optical theorem | de trefplaat; de optische stelling | | 8-04-problem-set-4 |
+| boost operator | de boostoperator; de gebooste golffunctie | *boost* per decision 21 | 8-04-problem-set-4 |
+| width parameter; test function; normalization constant | de breedteparameter; de testfunctie; de normeringsconstante | | 8-04-problem-set-4 |
+| pure number | een zuiver getal | as 18.01 and 8.04 Set 1 | 8-04-problem-set-4 |
+| uncertainty (quantum) | de onbepaaldheid | "de onzekerheid" only for a measurement error | observables-measurement-uncertainty |
+| uncertainty product / inequality | het onbepaaldheidsproduct / de onbepaaldheidsongelijkheid | | observables-measurement-uncertainty |
+| saturate (an inequality) | de grens bereiken | | observables-measurement-uncertainty |
+| collapse of the wavefunction; measurement postulate | de ineenstorting van de golffunctie; het meetpostulaat | | observables-measurement-uncertainty |
+| Copenhagen interpretation | de Kopenhaagse interpretatie | | observables-measurement-uncertainty |
+| random quantity | de stochastische grootheid | probability sense; "toevallig gekozen" for a choice | observables-measurement-uncertainty |
+| step (potential) | de trede; de potentiaaltrede | never "potentiaalstap" | stationary-states |
+| second-order equation | de tweedeordevergelijking | no hyphen | stationary-states |
+| piecewise continuous; matching | stuksgewijs continu; het aansluiten | | stationary-states |
+| half well; confinement | de halve put; de opsluiting | | square-wells |
+| ripple; branch / foot (of a branch) | de rimpeling; de tak / de voet | | square-wells |
+| trial and improvement | proberen en verbeteren | | 8-04-problem-set-5 |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.

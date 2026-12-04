@@ -1,0 +1,135 @@
+---
+translatedFrom: "27de91909dc8"
+status: reviewed
+title: Observabelen, het meetpostulaat en de onbepaaldheid
+summary: "Hermitische operatoren hebben reële verwachtingswaarden en reële eigenwaarden, en hun eigenfuncties kun je orthonormaal en volledig kiezen. Het meetpostulaat zegt dat een meting één van de eigenwaarden geeft, met kans |αᵢ|², en het systeem in die eigentoestand achterlaat; de onbepaaldheid ΔQ is precies in eigentoestanden nul."
+quiz:
+  - question: "Waarom zijn de eigenwaarden van een hermitische operator reëel?"
+    choices: ["De verwachtingswaarde in een genormeerde eigentoestand is gelijk aan de eigenwaarde, en verwachtingswaarden van hermitische operatoren zijn reëel", "Omdat eigenfuncties reëel zijn", "Omdat de operator een $i$ bevat", "Ze hoeven niet reëel te zijn"]
+    explanation: "Als $\\hat Q\\psi_1 = q_1\\psi_1$ met $\\psi_1$ genormeerd, dan is de verwachtingswaarde in $\\psi_1$ gelijk aan $(\\psi_1, q_1\\psi_1) = q_1$; en door de hermiticiteit is elke verwachtingswaarde gelijk aan haar eigen complex geconjugeerde."
+  - question: "Een toestand is $\\Psi = \\frac{1}{\\sqrt 5}\\psi_1 + \\frac{2}{\\sqrt 5}\\,\\psi_2$, met $\\psi_1$, $\\psi_2$ orthonormale eigenfuncties van $\\hat Q$ met eigenwaarden $1$ en $4$. Wat is $\\langle\\hat Q\\rangle$?"
+    choices: ["3,4", "2,5", "5", "1,8"]
+    explanation: "$\\langle\\hat Q\\rangle = \\sum |\\alpha_i|^2q_i = \\frac15 \\times 1 + \\frac45 \\times 4 = 3.4$."
+  - question: "In dezelfde toestand wordt $Q$ gemeten, en de uitkomst is 4. Wat geeft een tweede meting direct daarna?"
+    choices: ["4, met zekerheid", "1 of 4, met kansen 1/3 en 2/3", "3, de verwachtingswaarde", "1, met zekerheid"]
+    explanation: "De meting laat de toestand ineenstorten tot $\\psi_2$, een eigentoestand met eigenwaarde 4, dus een herhaling geeft 4 zonder enige onbepaaldheid."
+  - question: "Wanneer is de onbepaaldheid $\\Delta Q$ van een hermitische operator nul?"
+    choices: ["Precies wanneer de toestand een eigentoestand van $\\hat Q$ is", "Steeds wanneer $\\langle\\hat Q\\rangle = 0$", "Nooit", "Steeds wanneer de toestand genormeerd is"]
+    explanation: "$(\\Delta Q)^2 = \\int\\left|(\\hat Q - \\langle\\hat Q\\rangle)\\Psi\\right|^2dx$ is alleen nul als overal $\\hat Q\\Psi = \\langle\\hat Q\\rangle\\Psi$: een eigentoestand."
+flashcards:
+  - front: "Eigenschappen van een hermitische operator"
+    back: "Reële verwachtingswaarden; reële eigenwaarden; eigenfuncties met verschillende eigenwaarden zijn orthogonaal (en kunnen orthonormaal worden gekozen); de eigenfuncties zijn volledig, dus elke toestand is $\\sum\\alpha_i\\psi_i$ met $\\alpha_i = (\\psi_i, \\Psi)$."
+  - front: "Meetpostulaat"
+    back: "Een meting van $\\hat Q$ in $\\Psi = \\sum\\alpha_i\\psi_i$ geeft een eigenwaarde $q_i$ met kans $|\\alpha_i|^2$; daarna stort de toestand ineen tot $\\psi_i$."
+  - front: "Onbepaaldheid van een operator"
+    back: "$(\\Delta Q)^2 = \\langle\\hat Q^2\\rangle - \\langle\\hat Q\\rangle^2 = \\langle(\\hat Q - \\langle\\hat Q\\rangle)^2\\rangle$; ze is precies nul als $\\Psi$ een eigentoestand van $\\hat Q$ is."
+leadsTo:
+  - "Stationaire toestanden, energie-eigentoestanden en randvoorwaarden, en opnieuw het deeltje op een cirkel."
+---
+
+Observabelen (observables), de grootheden die we kunnen meten, worden in de quantummechanica voorgesteld door hermitische operatoren (Hermitian operators). Dit college bewijst de eigenschappen die ze daarvoor geschikt maken, formuleert het meetpostulaat (measurement postulate), dat zegt wat een meting oplevert en wat ze met de toestand doet, en definieert de onbepaaldheid (uncertainty) van een observabele (aantekeningen, pagina's 1–7). (Het materiaal van MIT voor dit college bestaat uit de collegeaantekeningen van Zwiebach, hoofdstuk 9; deze pagina volgt hun volgorde in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## Hermitische operatoren, kort genoteerd
+
+Een korte notatie voor de integraal van twee functies helpt (aantekeningen, pagina 1):
+
+<Formula label="Inproduct" tex="\left(\Psi_1, \Psi_2\right) \equiv \int dx\,\Psi_1^*(x)\,\Psi_2(x)" cite="mit" at="notes p. 1, eq. (1.2)" />
+
+Constanten komen ongewijzigd uit de tweede plaats en complex geconjugeerd uit de eerste: $(a\Psi_1, \Psi_2) = a^*(\Psi_1, \Psi_2)$ en $(\Psi_1, a\Psi_2) = a(\Psi_1, \Psi_2)$ (vergelijking (1.3)). Dan is $\hat Q$ **hermitisch** als $(\Psi_1, \hat Q\Psi_2) = (\hat Q\Psi_1, \Psi_2)$ voor alle golffuncties (wavefunctions) waarmee we werken, en de verwachtingswaarde (expectation value) in een genormeerde (normalized) toestand is $\langle\hat Q\rangle = (\Psi, \hat Q\Psi)$ (aantekeningen, pagina 1, vergelijkingen (1.4)–(1.5)).
+
+**Bewering 1: verwachtingswaarden zijn reëel** (aantekeningen, pagina's 1–2). Als je de integraal complex conjugeert, conjugeer je de integrand: $\langle\hat Q\rangle^* = \int dx\,(\hat Q\Psi)^*\Psi$. Door de hermiticiteit kan $\hat Q$ terug naar de tweede $\Psi$, en dat geeft weer $\langle\hat Q\rangle$. Dus $\langle\hat Q\rangle^* = \langle\hat Q\rangle$.
+
+**Bewering 2: eigenwaarden (eigenvalues) zijn reëel** (aantekeningen, pagina 2). Als $\hat Q\psi_1 = q_1\psi_1$ met $\psi_1$ genormeerd, dan geldt
+
+<Formula label="Verwachtingswaarde in een eigentoestand" tex="\left(\psi_1, \hat Q\psi_1\right) = \left(\psi_1, q_1\psi_1\right) = q_1\left(\psi_1, \psi_1\right) = q_1" cite="mit" at="notes p. 2, eq. (1.9)" />
+
+en dat is reëel volgens bewering 1. In een eigentoestand (eigenstate) is de verwachtingswaarde gelijk aan de eigenwaarde.
+
+**Bewering 3: eigenfuncties (eigenfunctions) kun je orthonormaal (orthonormal) kiezen** (aantekeningen, pagina 2). Nummer de eigenfuncties: $\hat Q\psi_i = q_i\psi_i$. De bewering is
+
+<Formula label="Orthonormaliteit" tex="\left(\psi_i, \psi_j\right) = \int dx\,\psi_i^*(x)\,\psi_j(x) = \delta_{ij}" cite="mit" at="notes p. 2, eq. (1.12)" />
+
+Voor $i = j$ is dit gewoon de normering. Voor verschillende eigenwaarden reken je $(\psi_i, \hat Q\psi_j)$ op twee manieren uit: rechtstreeks is het $q_j(\psi_i, \psi_j)$; als je $\hat Q$ naar links verplaatst en gebruikt dat $q_i$ reëel is, is het $q_i(\psi_i, \psi_j)$. Aftrekken geeft (aantekeningen, pagina 2):
+
+<Formula label="Verschillende eigenwaarden, orthogonale eigenfuncties" tex="\left(q_j - q_i\right)\left(\psi_i, \psi_j\right) = 0" cite="mit" at="notes p. 2, eq. (1.15)" />
+
+dus $(\psi_i, \psi_j) = 0$ als $q_i \ne q_j$. Als meerdere eigenfuncties dezelfde eigenwaarde hebben, een **ontaarding** (degeneracy), zegt het argument niets over hen, maar geschikte combinaties ervan kun je orthogonaal kiezen; het bewijs komt in 8.05 (aantekeningen, pagina 2).
+
+**Bewering 4: eigenfuncties zijn volledig (complete)** (aantekeningen, pagina 3). De eigenfuncties van $\hat Q$ zijn genoeg om elke nette toestand op te bouwen: dat resultaat heet de spectraalstelling (spectral theorem), en haar eindigdimensionale versie wordt in 8.05 bewezen. In formules:
+
+<Formula label="Ontwikkeling in eigenfuncties" tex="\Psi(x) = \sum_i\alpha_i\,\psi_i(x), \qquad \alpha_i = \left(\psi_i, \Psi\right)" cite="mit" at="notes p. 3, eqs. (1.16)–(1.17)" />
+
+De formule voor de coëfficiënten volgt als je $\psi_i^*$ tegen de som integreert en de orthonormaliteit gebruikt, die alleen de term met $j = i$ overlaat (vergelijking (1.18)). Dezelfde orthonormaliteit maakt van de normering van $\Psi$ de voorwaarde $\sum_i|\alpha_i|^2 = 1$ (aantekeningen, pagina 3, vergelijkingen (1.19)–(1.20)).
+
+## Het meetpostulaat
+
+Nu kun je de regels voor observabelen formuleren (aantekeningen, pagina 3):
+
+> **Meetpostulaat.** Een meting van de hermitische operator $\hat Q$ in de toestand $\Psi = \sum_i\alpha_i\psi_i$ geeft één van zijn eigenwaarden $q_1, q_2, \dots$. De kans (probability) op de uitkomst $q_i$ is $p_i = |\alpha_i|^2$. Zodra $q_i$ is gevonden, blijft het systeem achter in de eigentoestand $\psi_i$.
+
+<Formula label="Kans op een uitkomst, en ineenstorting" tex="p_i = \left|\alpha_i\right|^2, \qquad \Psi \to \psi_i \text{ na de uitkomst } q_i" cite="mit" at="notes p. 3, eqs. (1.21)–(1.22)" />
+
+De sprong van de toestand is de **ineenstorting van de golffunctie** (collapse of the wavefunction): een tweede meting direct daarna geeft weer $q_i$, met zekerheid (aantekeningen, pagina 3). Als twee eigenfuncties $\psi_i$ en $\psi_k$ dezelfde eigenwaarde $q$ hebben, is de toestand na de uitkomst $q$ de genormeerde som van beide stukken, $(\alpha_i\psi_i + \alpha_k\psi_k)/\sqrt{|\alpha_i|^2 + |\alpha_k|^2}$ (aantekeningen, pagina's 3–4, vergelijkingen (1.23)–(1.24); de noemer in de aantekeningen schrijft $\alpha_j$ voor $\alpha_k$, een verschrijving). De kansen zijn samen 1, door $\sum|\alpha_i|^2 = 1$ (vergelijking (1.25)). Dit is de Kopenhaagse interpretatie (Copenhagen interpretation) van de quantummechanica (aantekeningen, pagina 4).
+
+Het postulaat gebruikt dat je een vector op oneindig veel manieren kunt schrijven als een som van andere vectoren: om een meting van $\hat Q_1$ te voorspellen, ontwikkel je de toestand in eigentoestanden van $\hat Q_1$; voor $\hat Q_2$ in eigentoestanden van $\hat Q_2$; elke ontwikkeling laat de kansen voor haar eigen observabele zien (aantekeningen, pagina 4).
+
+**Een controle op consistentie** (aantekeningen, pagina 4). Met de ontwikkeling wordt de verwachtingswaarde
+
+<Formula label="Verwachtingswaarde uit de kansen" tex="\langle\hat Q\rangle = \sum_{i,j}\alpha_i^*\alpha_j\,q_j\left(\psi_i, \psi_j\right) = \sum_i\left|\alpha_i\right|^2q_i = \sum_i p_i\,q_i" cite="mit" at="notes p. 4, eq. (1.26)" />
+
+de mogelijke uitkomsten gewogen met hun kansen, precies zoals voor elke stochastische grootheid (random quantity).
+
+## Een deeltje op een cirkel
+
+Identificeer de punten $x = 0$ en $x = L$, zodat het deeltje op een cirkel met omtrek (circumference) $L$ leeft en elke golffunctie aan $\Psi(x + L) = \Psi(x)$ voldoet (aantekeningen, pagina 4, vergelijking (1.27)). Twee dingen veranderen ten opzichte van de oneindige lijn (aantekeningen, pagina 5). De impuls (momentum) is **gequantiseerd** (quantized), want $e^{ikx}$ is alleen periodiek als $e^{ikL} = 1$:
+
+<Formula label="Gequantiseerde golfgetallen" tex="e^{ikL} = 1 \quad\Rightarrow\quad kL = 2\pi m, \quad m \in \mathbb{Z}" cite="mit" at="notes p. 5, eq. (1.29)" />
+
+en omdat de ruimte eindig is, kun je de impulseigentoestanden (momentum eigenstates) normeren: $\int_0^L|\psi_m|^2dx = N^2L = 1$ geeft $N = 1/\sqrt L$ (vergelijkingen (1.30)–(1.31)). Dus (aantekeningen, pagina 5)
+
+<Formula label="Impulseigentoestanden op een cirkel" tex="\psi_m(x) = \frac{1}{\sqrt L}\,e^{2\pi imx/L}, \qquad \hat p\,\psi_m = \frac{2\pi\hbar m}{L}\,\psi_m" cite="mit" at="notes p. 5, eqs. (1.32)–(1.33)" />
+
+met $m$ een willekeurig geheel getal, positief, negatief of nul. Om de mogelijke impulsen van een willekeurige toestand op de cirkel te vinden, schrijf je haar sinussen en cosinussen als exponentiële functies, lees je de coëfficiënten van de $\psi_m$ af en kwadrateer je hun grootte (aantekeningen, pagina 5, vergelijkingen (1.34)–(1.36)); de aantekeningen doen dit voor een mengsel van $\sin(2\pi x/L)$ en $\cos(6\pi x/L)$ en vinden vier impulsen, en het uitgewerkte voorbeeld hieronder doet het voor een andere toestand.
+
+## Onbepaaldheid
+
+Voor een stochastische grootheid met waarden $Q_i$ en kansen $p_i$ is de **variantie** (variance) het verwachte kwadraat van de afwijking van het gemiddelde, $(\Delta Q)^2 \equiv \sum_ip_i(Q_i - \langle Q\rangle)^2$, en haar wortel, de standaardafwijking (standard deviation), is de onbepaaldheid (aantekeningen, pagina 6, vergelijkingen (2.37)–(2.38)). Als $\Delta Q = 0$, is elke term nul en neemt $Q$ altijd zijn gemiddelde waarde aan. Als je het kwadraat uitwerkt en $\sum p_i = 1$ gebruikt, vind je (aantekeningen, pagina 6):
+
+<Formula label="Variantie" tex="\left(\Delta Q\right)^2 = \langle Q^2\rangle - \langle Q\rangle^2 \ge 0" cite="mit" at="notes p. 6, eqs. (2.40)–(2.41)" />
+
+De quantumdefinitie volgt dit na: de **onbepaaldheid** van $\hat Q$ in de toestand $\Psi$ is het reële getal $\Delta Q$ met $(\Delta Q)^2 = \langle\hat Q^2\rangle - \langle\hat Q\rangle^2$ (aantekeningen, pagina 6, vergelijkingen (2.42)–(2.43)). Twee andere vormen zijn nuttig. Het uitwerken van het kwadraat laat zien (bewering 1, vergelijkingen (2.44)–(2.45))
+
+<Formula label="Onbepaaldheid als verwacht kwadraat" tex="\left(\Delta Q\right)^2 = \left\langle\left(\hat Q - \langle\hat Q\rangle\right)^2\right\rangle" cite="mit" at="notes p. 6, eq. (2.44)" />
+
+en omdat $\hat Q$ hermitisch is en $\langle\hat Q\rangle$ reëel, kun je één van de twee factoren naar $\Psi^*$ verplaatsen (bewering 2, aantekeningen, pagina 7):
+
+<Formula label="Onbepaaldheid als integraal van een kwadraat" tex="\left(\Delta Q\right)^2 = \int_{-\infty}^{\infty}dx\left|\left(\hat Q - \langle\hat Q\rangle\right)\Psi(x)\right|^2" cite="mit" at="notes p. 7, eqs. (2.46)–(2.48)" />
+
+Dus als $\Delta Q = 0$, is de integrand overal nul, geldt $\hat Q\Psi = \langle\hat Q\rangle\Psi$, en is $\Psi$ een eigentoestand; omgekeerd heeft een eigentoestand onbepaaldheid nul. Kort samengevat (aantekeningen, pagina 7):
+
+<Formula label="Onbepaaldheid nul betekent een eigentoestand" tex="\Delta Q = 0 \quad\Longleftrightarrow\quad \Psi \text{ is een eigentoestand van } \hat Q" cite="mit" at="notes p. 7, eq. (2.50)" />
+
+<WorkedExample title="De impuls meten op een cirkel">
+<Problem>
+Een deeltje op een cirkel met omtrek $L$ is in de toestand $\Psi(x) = \sqrt{\frac2L}\left(0.6\cos\frac{2\pi x}{L} + 0.8i\sin\frac{4\pi x}{L}\right)$. (a) Ga na dat ze genormeerd is. (b) Bepaal de mogelijke impulsen en hun kansen. (c) Bepaal $\langle\hat p\rangle$ en $\Delta p$. (d) Wat is de toestand nadat een meting $p = 4\pi\hbar/L$ heeft gevonden?
+</Problem>
+<Step title="(a) Normering">
+De cosinus en de sinus hebben verschillende frequenties (frequencies), dus ze zijn orthogonaal op $[0, L]$, en $\frac2L\int_0^L\cos^2\frac{2\pi x}{L}dx = \frac2L\int_0^L\sin^2\frac{4\pi x}{L}dx = 1$. Het totaal is dus $0.36 + 0.64 = 1$.
+</Step>
+<Step title="(b) Ontwikkelen in impulseigentoestanden">
+$\cos\frac{2\pi x}{L} = \frac12\left(e^{2\pi ix/L} + e^{-2\pi ix/L}\right)$ en $\sin\frac{4\pi x}{L} = \frac{1}{2i}\left(e^{4\pi ix/L} - e^{-4\pi ix/L}\right)$. Met $e^{2\pi imx/L} = \sqrt L\,\psi_m$ geldt $\Psi = \frac{0.6}{\sqrt2}\left(\psi_1 + \psi_{-1}\right) + \frac{0.8}{\sqrt2}\left(\psi_2 - \psi_{-2}\right)$. Dus $p = \pm 2\pi\hbar/L$, elk met kans $0.36/2 = 0.18$, en $p = \pm 4\pi\hbar/L$, elk met kans $0.64/2 = 0.32$. De vier zijn samen 1.
+</Step>
+<Step title="(c) Gemiddelde en onbepaaldheid">
+De verdeling is symmetrisch, dus $\langle\hat p\rangle = 0$. Dan is $\langle\hat p^2\rangle = \left(\frac{2\pi\hbar}{L}\right)^2\left(0.36 \times 1 + 0.64 \times 4\right) = 2.92\left(\frac{2\pi\hbar}{L}\right)^2$, dus $\Delta p = \sqrt{2.92}\,\frac{2\pi\hbar}{L} \approx 1.71\,\frac{2\pi\hbar}{L}$.
+</Step>
+<Step title="(d) Ineenstorting">
+De toestand wordt $\psi_2 = \frac{1}{\sqrt L}e^{4\pi ix/L}$, een impulseigentoestand: een tweede meting geeft weer $4\pi\hbar/L$, en $\Delta p = 0$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Voor hermitische $\hat Q$: verwachtingswaarden en eigenwaarden zijn reëel; eigenfuncties met verschillende eigenwaarden zijn orthogonaal en kunnen orthonormaal worden gekozen; ze zijn volledig, $\Psi = \sum\alpha_i\psi_i$ met $\alpha_i = (\psi_i, \Psi)$.
+- Meetpostulaat: de uitkomst is een eigenwaarde $q_i$, met kans $|\alpha_i|^2$, en de toestand stort ineen tot $\psi_i$; dan is $\langle\hat Q\rangle = \sum p_iq_i$.
+- Op een cirkel met omtrek $L$ is de impuls gequantiseerd, $p = 2\pi\hbar m/L$, en de eigentoestanden ervan zijn normeerbaar.
+- De onbepaaldheid $(\Delta Q)^2 = \langle\hat Q^2\rangle - \langle\hat Q\rangle^2 = \int|(\hat Q - \langle\hat Q\rangle)\Psi|^2dx$ is precies nul in eigentoestanden van $\hat Q$.
