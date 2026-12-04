@@ -3359,3 +3359,10 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | the Higgs / Higgs particle | het higgsdeeltje | "het higgsboson" stays for "Higgs boson" | lensing-evidence-for-gr |
 | arcsecond / microarcsecond | de boogseconde / de microboogseconde | singular below 1: "0,87 boogseconde" | lensing-evidence-for-gr |
 | distance of closest approach | de kleinste afstand | | lensing-evidence-for-gr |
+| white hole | het witte gat / een wit gat | | 8-033-problem-set-9 |
+| dilute (black hole) | ijl | as "het ijle gas" | 8-033-problem-set-9 |
+| bookkeeper / in the bookkeeper's account | de "boekhouder" / volgens de boekhouder | | 8-033-problem-set-9 |
+| shell clock / shell speed / shell distance | de schilklok / de schilsnelheid / de schilafstand | | 8-033-problem-set-9 |
+| wristwatch time | de tijd op het polshorloge | | 8-033-problem-set-9 |
+| clock gain / loss (accumulated) | de voorsprong / de achterstand ("loopt voor/achter") | rates stay "loopt sneller/langzamer" | 8-033-problem-set-9 |
+| standard Schwarzschild form | de standaardvorm van de Schwarzschildmetriek | | 8-033-problem-set-9 |
