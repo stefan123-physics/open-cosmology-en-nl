@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 21 and Problem Sets 1 to 7 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 22 and Problem Sets 1 to 7 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3762,5 +3762,16 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | square well / spherical well; bell of a trumpet | de rechthoekige put / de bolvormige put; de klankbeker van een trompet | follow the English word | phase-shifts-integral-scattering-equation |
 | scattering centre; spherical symmetry; point source; educated guess | het verstrooiingscentrum; de bolsymmetrie; de puntbron; de onderbouwde schatting | | phase-shifts-integral-scattering-equation |
 | "the bracket" | "de uitdrukking tussen haakjes" only where the formula shows brackets; otherwise name the factor | | phase-shifts-integral-scattering-equation |
+| Born series; first / second Born approximation | de reeks van Born; de benadering van Born in eerste / tweede orde | | born-approximation |
+| wave-number transfer / momentum transfer; Born amplitude; Born regime | de golfgetaloverdracht / de impulsoverdracht; de Bornamplitude; het Bornregime | | born-approximation |
+| dummy variable | een gebonden variabele | where "integratievariabele" would repeat itself | born-approximation |
+| potential bump; high-energy approximation; secondary source | de potentiaalbult; een benadering voor hoge energie; de secundaire bron | | born-approximation |
+| incident / scattered wave vector; forward / backward scattering; Coulomb scattering | de invallende / verstrooide golfvector; voorwaartse / achterwaartse verstrooiing; de Coulombverstrooiing | | born-approximation |
+| "with no range" (Coulomb) | die geen eindige dracht heeft | never "geen dracht" (reads as zero range) | born-approximation |
+| Feynman diagrams; field theory; force carrier; self-interacting dark matter | de Feynmandiagrammen; de veldentheorie; de krachtdrager; zelfwisselwerkende donkere materie | | born-approximation |
+| tag / tagged; trajectories; intrinsic properties | merken / het merkteken; de banen; de intrinsieke eigenschappen | | identical-particles-exchange-degeneracy |
+| product kets; candidate states / kets | de productkets; de kandidaattoestanden / de kandidaatkets | no hyphen | identical-particles-exchange-degeneracy |
+| exchange (of particles); exchange degeneracy | de verwisseling, symmetrisch onder verwisseling; de uitwisselingsontaarding | "uitwisselings-" only in uitwisselingsontaarding | identical-particles-exchange-degeneracy |
+| isospin; nucleon; doublet; approximate symmetry; effectively massless | de isospin; het nucleon; het doublet; de benaderende symmetrie; praktisch massaloos | | identical-particles-exchange-degeneracy |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
