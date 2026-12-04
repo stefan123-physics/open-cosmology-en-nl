@@ -1,0 +1,152 @@
+---
+translatedFrom: "f52fe211a8e5"
+status: reviewed
+title: "Simulaties van de vorming van sterrenstelsels: zwaartekracht, gas en \"subgrid\"-fysica"
+summary: "Computersimulaties volgen donkere materie (dark matter), gas en sterren van kleine vroege rimpelingen tot de sterrenstelsels (galaxies) van vandaag. Donkere materie is het makkelijke deel: de vergelijking van Poisson (Poisson's equation) voor miljarden deeltjes, betaalbaar gemaakt door verzachting (softening), bomen en Fourierroosters. Gas vraagt om hydrodynamica (hydrodynamics), en stervorming (star formation), supernova's en zwarte gaten (black holes) moeten \"met de hand\" worden toegevoegd, als recepten voor de subgridfysica (subgrid physics)."
+quiz:
+  - question: "Wat zijn de drie pijlers van een simulatie van de vorming van sterrenstelsels?"
+    choices: ["Sterren, planeten en stof", "Botsingsloze donkere materie (alleen zwaartekracht), de hydrodynamica van het gas, en subgridfysica voor stervorming en *feedback*", "Licht, radiostraling en röntgenstraling", "Inflatie, nucleosynthese en recombinatie"]
+    explanation: "Donkere materie vormt het skelet; gasstromen vragen om hydrodynamica; alles onder de resolutie (stervorming, supernova's, zwarte gaten) wordt als recept toegevoegd."
+  - question: "Waarom wordt de gravitatiekracht tussen simulatiedeeltjes 'verzacht'?"
+    choices: ["Om geheugen te besparen", "Elk deeltje staat voor miljoenen zonsmassa's aan donkere materie, dus de divergentie als $1/r^2$ bij heel kleine afstanden is onfysisch en zou steeds kleinere tijdstappen vragen", "Omdat de zwaartekracht zwak is", "Om donkere energie mee te nemen"]
+    explanation: "De Plummervorm $-Gm/\\sqrt{r^2 + \\epsilon^2}$ begrenst de kracht binnen de verzachtingslengte $\\epsilon$, die de krachtresolutie bepaalt (tegenwoordig op zijn best ongeveer 100 pc)."
+  - question: "Hoe schalen de kosten van de directe berekening van de krachten tussen deeltjesparen met het aantal deeltjes $N$, en wat bereiken boomcodes?"
+    choices: ["$N$; boomcodes halen $\\log N$", "$N^2$; boomcodes halen $N\\log N$", "$N^3$; boomcodes halen $N^2$", "Ze hangen niet van $N$ af"]
+    explanation: "Elk paar deeltjes heeft een onderlinge wisselwerking. De boom van Barnes en Hut vervangt verre groepen deeltjes door multipoolontwikkelingen."
+  - question: "Met een stralingsrendement van 0,1 neemt de massa van een zwart gat dat met de Eddingtonaccretiesnelheid groeit, elke $\\varepsilon_r\\sigma_T c/(4\\pi G m_p)$ met een factor $e$ toe. Hoe lang is dat ongeveer?"
+    choices: ["Ongeveer 45 duizend jaar", "Ongeveer 45 miljoen jaar", "Ongeveer 4,5 miljard jaar", "Ongeveer 45 seconden"]
+    explanation: "$0.1 \\times 6.652 \\times 10^{-29} \\times 2.998 \\times 10^8 / (4\\pi \\times 6.674 \\times 10^{-11} \\times 1.673 \\times 10^{-27})$ s ≈ 45 miljoen jaar."
+flashcards:
+  - front: "Plummerverzachting"
+    back: "$\\Phi(r) = -Gm/\\sqrt{r^2 + \\epsilon^2}$: krachten worden begrensd onder de verzachtingslengte $\\epsilon$ (de krachtresolutie)"
+  - front: "Deeltje-deeltje-, boom- en deeltje-roostermethoden"
+    back: "PP: directe som, $N^2$. Boom (Barnes en Hut): verre cellen als multipolen, $N\\log N$. PM: dichtheid op een rooster, vergelijking van Poisson opgelost met FFT's, $\\hat\\Phi_k = -4\\pi G\\hat\\rho_k/k^2$."
+  - front: "Groei van een zwart gat, begrensd door de Eddingtonlimiet"
+    back: "$\\dot M_\\text{Edd} = 4\\pi G M_\\text{BH} m_p/(\\varepsilon_r\\sigma_T c)$; e-voudigingstijd ≈ 45 Myr voor $\\varepsilon_r = 0.1$"
+leadsTo: ["Hoe gesimuleerde halo's met echte sterrenstelsels worden vergeleken: massafuncties, halobezetting en abundantiekoppeling."]
+---
+
+Eenvoudige modellen van de zwaartekracht steunen op symmetrieën: bolsymmetrische ineenstorting (spherical collapse), bolsymmetrische of axiaalsymmetrische Jeansmodellen. Om verder te komen, om te zien hoe echte sterrenstelsels en hun halo's ontstaan, stapt hoofdstuk 4 van Ferreras over op **numerieke simulaties** (numerical simulations), die tegenwoordig miljarden deeltjes volgen op grote supercomputers. Ze rusten op drie pijlers:
+
+1. de groei van structuur in de **botsingsloze donkere materie** (collisionless dark matter), het skelet van de grootschalige structuur (large-scale structure);
+2. de **hydrodynamica** van het gas, het oorspronkelijke baryonische materiaal dat uiteindelijk sterren vormt;
+3. **subgridfysica**: al het andere, zoals stervorming, *feedback* (terugkoppeling) en zwarte gaten, dat als recept wordt toegevoegd omdat het zich onder de resolutie afspeelt.
+
+## Donkere materie: de vergelijking van Poisson oplossen met deeltjes
+
+Donkere materie overheerst de gravitatiepotentiaal (gravitational potential) van sterrenstelsels, vooral in hun buitendelen, en drijft de groei van structuur op kosmologische schalen aan. Daarom volgden de eerste simulaties alleen donkere materie: botsingsloze deeltjes in een uitdijend heelal, die elk de potentiaal voelen die door alle andere wordt opgewekt, zonder dure ontmoetingen tussen twee deeltjes (two-body encounters) te hoeven berekenen.
+
+Elk simulatiedeeltje is een **synthetisch** (synthetic) deeltje dat voor een enorm aantal echte deeltjes van donkere materie staat. In de EAGLE-simulatie, in een kubus met ribben van 100 Mpc, heeft elk deeltje van donkere materie een massa van $9.7 \times 10^6\,M_\odot$, evenveel als de sterren van een dwergstelsel (dwarf galaxy). Het geheugen van de computer legt het aantal deeltjes vast; het volume legt dan hun massa vast. Met $N$ deeltjes met massa $m_\text{DM}$ wordt de vergelijking van Poisson
+
+<Formula label="Vergelijking van Poisson voor simulatiedeeltjes" tex="\nabla^2\Phi(\vec r) = 4\pi G\,m_\text{DM}\sum_i \delta^3(\vec r - \vec r_i)" cite="mit" at="Eq. (4.1), p. 77" />
+
+Simulaties lopen van de halo van één sterrenstelsel (ongeveer 100 kpc) tot kosmologische volumes (ongeveer een gigaparsec). Een probleem is dat de potentiaal $-Gm_\text{DM}/r$ van een puntdeeltje, en ook zijn kracht, bij kleine afstanden divergeert. Dat is onfysisch (een synthetisch deeltje is geen punt) en numeriek schadelijk: enorme krachten vragen om piepkleine tijdstappen en laten fouten groeien. Daarom wordt de potentiaal **verzacht**:
+
+<Formula label="Verzachte potentiaal (Plummer)" tex="\Phi(r; \epsilon) = -\frac{G\,m_\text{DM}}{\sqrt{r^2 + \epsilon^2}}" cite="mit" at="Eq. (4.2), p. 78" />
+
+Dit is de potentiaal van een **Plummerbol** (Plummer sphere): de kracht neemt geleidelijk af zodra de afstanden kleiner worden dan de **verzachtingslengte** (softening length) $\epsilon$, die daarom de **krachtresolutie** (force resolution) van de simulatie is. De beste kosmologische simulaties halen ongeveer 100 pc. **Zoomsimulaties** (zoom-in simulations) rekenen een klein gebied, gekozen uit een grotere simulatie met lage resolutie, opnieuw door met een veel hogere resolutie.
+
+De versnelling van deeltje $i$ is dan een som over alle andere:
+
+<Formula label="Directe optelling van de krachten" tex="\ddot{\vec r}_i = -G\,m_\text{DM}\sum_{j \neq i}^{N}\frac{\vec r_i - \vec r_j}{\left(|\vec r_i - \vec r_j|^2 + \epsilon^2\right)^{3/2}}" cite="mit" at="Eq. (4.3), p. 78" />
+
+waarna snelheden en plaatsen stap voor stap worden bijgewerkt. Deze **deeltje-deeltjemethode** (particle–particle method, PP) vraagt ongeveer $N^2$ bewerkingen per stap. Speciale hardware (zoals de GRAPE-computers, "Gravity Pipe") en parallel rekenen helpen, maar twee ideeën verlagen de kosten veel sterker:
+
+- **Boomcodes** (tree codes), van Barnes en Hut uit 1986. De ruimte wordt hiërarchisch in cellen verdeeld (octanten in drie dimensies), tot aan afzonderlijke deeltjes. Nabije deeltjes worden direct opgeteld; een verre cel wordt vervangen door een **multipoolontwikkeling** (multipole expansion) van lage orde van haar massa. Ligt een cel ver genoeg weg, dan wordt ze niet "geopend". Omdat de materie geclusterd is, dalen de kosten tot ongeveer $N\log N$.
+- **Deeltje-roostercodes** (particle–mesh codes, PM). De massa van de deeltjes wordt aan een rooster toegekend, en de vergelijking van Poisson wordt in de Fourierruimte opgelost met snelle Fouriertransformaties (fast Fourier transforms):
+
+<Formula label="Vergelijking van Poisson op een rooster" tex="\nabla^2\Phi = 4\pi G\rho \;\Longrightarrow\; -k^2\hat\Phi_{\vec k} = 4\pi G\,\hat\rho_{\vec k}, \qquad \hat{\vec F}_{\vec k} = -i\vec k\,\hat\Phi_{\vec k}" cite="mit" at="Eqs. (4.4)–(4.5), pp. 79–80" />
+
+  De nauwkeurigheid wordt begrensd door de maaswijdte van het rooster. De P³M-methode combineert een rooster voor de krachten op grote afstand met directe sommen voor naaste buren.
+
+<WorkedExample title="Waarom bomen ertoe doen">
+<Problem>
+Een moderne simulatie heeft $N = 10^{10}$ deeltjes. Vergelijk het aantal paarwisselwerkingen per tijdstap voor directe optelling en voor een boomcode.
+</Problem>
+<Step title="Directe optelling">
+$N^2 = 10^{20}$ wisselwerkingen per stap.
+</Step>
+<Step title="Boomcode">
+$N\log_2 N \approx 10^{10} \times 33 \approx 3.3 \times 10^{11}$ bewerkingen: ongeveer 300 miljoen keer zo weinig.
+</Step>
+<Step title="Betekenis">
+Zelfs bij $10^{15}$ bewerkingen per seconde zou directe optelling ongeveer een dag per stap nodig hebben, en een simulatie heeft duizenden stappen nodig; een boomcode heeft per stap ruim minder dan een seconde puur rekenwerk nodig.
+</Step>
+</WorkedExample>
+
+**Beginvoorwaarden** (initial conditions). Een kosmologische simulatie begint vroeg, zolang de fluctuaties nog lineair zijn, in een meebewegende doos (comoving box) die meestal ongeveer 100 Mpc groot is, met **periodieke randvoorwaarden** (periodic boundaries): tegenover elkaar liggende zijvlakken zijn met elkaar verbonden. De deeltjes worden eerst gelijkmatig verdeeld en dan verschoven en van snelheden voorzien, zodat het dichtheidsveld een **Gaussisch stochastisch veld** (Gaussian random field) is met het vermogensspectrum (power spectrum) van de gekozen kosmologie (op deze site: [lineaire verstoringen](/courses/8-902/linear-perturbations) en [het vermogensspectrum](/courses/8-902/power-spectrum)). De grootte van de doos begrenst wat je kunt bestuderen: objecten die zeldzamer zijn dan ongeveer één per (100 Mpc)³, zoals zware clusters van sterrenstelsels, worden gemist.
+
+## Hydrodynamica
+
+Donkere materie overheerst de massa, dus simulaties met alleen donkere materie beschrijven halo's al goed. Baryonen (baryons) toevoegen is veel moeilijker: gas is **niet botsingsloos**. Het voelt druk, gehoorzaamt aan een toestandsvergelijking (equation of state), komt voor in verschillende fasen (van temperatuur, dichtheid, samenstelling), verliest energie door te stralen, en wordt in beweging gebracht door turbulentie (turbulence) en magnetische velden. Sterren, die uit gas zijn gevormd, gedragen zich weer als botsingsloze deeltjes.
+
+De vergelijkingen voor het gas kun je oplossen op een **rooster** (grid) van cellen, de **euleriaanse benadering** (Eulerian approach), of door pakketjes gas als **deeltjes** te volgen, de **lagrangiaanse benadering** (Lagrangian approach). Voor één gasfase luiden ze:
+
+<Formula label="Vergelijkingen van de gasdynamica" tex="\frac{d\rho}{dt} = -\rho\,\nabla\cdot\vec v, \qquad \frac{d\vec v}{dt} = -\frac{\nabla P}{\rho} - \nabla\Phi, \qquad \frac{du}{dt} = -\frac{P}{\rho}\,\nabla\cdot\vec v + \frac{Q - \Lambda(T, Z, \rho)}{\rho}, \qquad P = (\gamma - 1)\,\rho\,u" cite="mit" at="Eqs. (4.6)–(4.9), p. 83" />
+
+Dit zijn de **continuïteitsvergelijking** (continuity equation), dat wil zeggen behoud van massa; de **vergelijking van Euler** (Euler equation), waarin de drukgradiënt en de zwaartekracht het gas versnellen; **behoud van energie** (energy conservation) voor de inwendige energie (internal energy) $u$, met compressie, warmtebronnen $Q$ en afkoeling door straling $\Lambda$, die afhangt van de temperatuur $T$, de metalliciteit (metallicity) $Z$ en de dichtheid $\rho$; en de **toestandsvergelijking** van een ideaal gas met adiabatische index (adiabatic index) $\gamma$. [Het boek noemt $u$ de energiedichtheid; met $P = (\gamma - 1)\rho u$ en de brontermen gedeeld door $\rho$ is het de energie per massa-eenheid, zoals hier geschreven.] De tijdsafgeleide volgt het bewegende gas:
+
+<Formula label="Lagrangiaanse tijdsafgeleide" tex="\frac{d}{dt} = \frac{\partial}{\partial t} + \vec v\cdot\nabla" cite="mit" at="Eq. (4.10), p. 83" />
+
+In gesimuleerde sterrenstelsels (Ferreras toont er een uit IllustrisTNG) is de halo van donkere materie veel uitgebreider dan de sterren, en is het gas klonterig. Radiowaarnemingen brengen het atomaire gas in beeld, optisch en nabij-infrarood licht de sterren en het geïoniseerde gas, en heel diepe opnamen onthullen zwakke sterrenstromen (stellar streams). De donkere materie zelf kan nooit direct in kaart worden gebracht; je leidt haar af uit het gas en de sterren.
+
+## Subgridfysica
+
+Veel processen werken op schalen ver onder de resolutie van zelfs de beste simulaties. Het gangbare beeld is dat gas dat een halo in valt, door schokken wordt verhit tot de viriaaltemperatuur (virial temperature) van de halo, en daarna afkoelt en naar het centrum stroomt: **accretie in de hete modus** (hot-mode accretion). Vroege modellen met alleen deze fysica liepen tegen het **overkoelingsprobleem** (overcooling problem) aan: het gas koelde te efficiënt af, vormde te vroeg en te snel sterren en verloor zijn impulsmoment (angular momentum), wat te veel oude, zware, compacte sterrenstelsels met weinig rotatie opleverde. Extra baryonische fysica is onmisbaar.
+
+Een alternatief voor volledige hydrodynamica is het **semianalytische model** (semi-analytic model, SAM): halo's van donkere materie en hun **samensmeltingsbomen** (merger trees) komen uit de theorie van Press en Schechter of uit een simulatie met alleen donkere materie, en de fysica van het gas wordt als recepten toegevoegd. SAM's rekenen veel sneller, zodat je het onzekerste deel, de subgridfysica, breed kunt verkennen. De belangrijkste recepten zijn:
+
+**Stervorming.** De stervormingssnelheid (star formation rate) volgt de dichtheid van het gas als een machtswet (power law), $\dot\rho_\star \propto \rho_g^n$ (Schmidt), of per oppervlakte-eenheid $\dot\Sigma_\star \propto \Sigma_g^n$ (Kennicutt), met $n \approx 1$–2 en een efficiëntie in de constante, boven een drempelwaarde voor de oppervlaktedichtheid (surface density) van ongeveer $10\,M_\odot$ per pc², waar koud gas kan bestaan. Is ze te efficiënt, dan worden sterrenstelsels te zwaar voor de waargenomen stellaire massafunctie (stellar mass function); is ze te inefficiënt, dan blijven ze te gasrijk. Zware sterrenstelsels van het vroege type (early-type galaxies) vormden hun sterren snel en efficiënt, sterrenstelsels met lage massa langzaam.
+
+***Feedback* door supernova's.** De zwaarste sterren leven maar 1–30 Myr en exploderen als supernova's door kerninstorting (core-collapse supernovae), die elk ongeveer $10^{51}$ erg vrijmaken, in de gasrijke gebieden waar nog sterren worden gevormd. Ze verhitten het gas en drijven het naar buiten, waardoor verdere stervorming afneemt: **negatieve *feedback***, het sterkst in uitbarstingen van stervorming (starbursts). Het gas kan helemaal uit het sterrenstelsel worden verwijderd (blow-away), of alleen uit zijn schijf (blow-out), waarna het later in een galactische fontein (galactic fountain) terugregent. In zware sterrenstelsels wint de zwaartekracht, en wordt de *feedback* door supernova's inefficiënt.
+
+<WorkedExample title="Kunnen supernova's het gas van een dwergstelsel losmaken? (bewerkt naar een &quot;How about…?&quot;-kader in het boek)">
+<Problem>
+Een dwergstelsel heeft $10^9\,M_\odot$ binnen 2 kpc, gemodelleerd als een afgekapte isotherme bol met bindingsenergie $GM^2/R$. Het vormt 50 miljoen jaar lang sterren met $1\,M_\odot$ per jaar, met één supernova per $100\,M_\odot$ aan gevormde sterren. Welk deel van de energie van de supernova's zou nodig zijn om de bindingsenergie te evenaren?
+</Problem>
+<Step title="Bindingsenergie">
+$GM^2/R = 6.674 \times 10^{-11} \times (1.99 \times 10^{39})^2 / (6.17 \times 10^{19})$ J $\approx 4.3 \times 10^{48}$ J $= 4.3 \times 10^{55}$ erg.
+</Step>
+<Step title="Energie van de supernova's">
+$5 \times 10^7\,M_\odot$ aan sterren geeft $5 \times 10^5$ supernova's, die samen $5 \times 10^{56}$ erg vrijmaken.
+</Step>
+<Step title="Efficiëntie">
+Slechts ongeveer 9% van die energie hoeft aan het gas te worden overgedragen. Het grootste deel van de energie van een supernova wordt weggestraald, maar in een klein sterrenstelsel is een bescheiden overdracht genoeg, terwijl een honderd keer zo zwaar sterrenstelsel van dezelfde grootte tienduizend keer zo sterk gebonden zou zijn.
+</Step>
+</WorkedExample>
+
+**Zwarte gaten en actieve kernen.** Superzware zwarte gaten (supermassive black holes) zitten in de centra van de meeste sterrenstelsels, en hun massa's hangen samen met de snelheidsdispersies (velocity dispersions) van de centrale verdikking (bulge) van hun gaststelsels, een teken van **co-evolutie** (coevolution). Als er genoeg gas in valt, kan accretie tot ongeveer 10% van de rustenergie van het invallende gas in straling omzetten: een **actieve galactische kern** (active galactic nucleus, AGN), die op grote afstanden als quasar te zien is. *Feedback* door de AGN kan de stervorming in een heel sterrenstelsel stoppen, vooral in zware stelsels. Dit is het meest "subgrid" recept van allemaal. Een accretieschijf (accretion disc) is zo klein als het zonnestelsel; zelfs de **invloedsstraal** (radius of influence) van het zwarte gat, $GM_\text{BH}/c_\infty^2$ met $c_\infty$ de geluidssnelheid (sound speed) van het omringende gas, is maar ongeveer 0,05 kpc voor $M_\text{BH} = 10^7\,M_\odot$ en $c_\infty = 30$ km/s, onder de resolutie van ongeveer 100 pc. Simulaties plaatsen **kiemen** van zwarte gaten (seed black holes) van ongeveer $10^5\,M_\odot$ in halo's boven een drempelmassa en laten ze als putdeeltjes (sink particles) groeien, door **Bondi-accretie** (Bondi accretion) uit gas met dichtheid $\rho$ en geluidssnelheid $c_s$, als het zwarte gat met snelheid $v$ beweegt:
+
+<Formula label="Bondi-accretiesnelheid" tex="\frac{dM_\text{BH}}{dt} = \frac{4\pi G^2 M_\text{BH}^2\,\rho}{\left(c_s^2 + v^2\right)^{3/2}}" cite="mit" at="Eq. (4.11), p. 90" />
+
+meestal met een "correctiefactor" (fudge factor) die op waarnemingen is gekalibreerd, en begrensd door de **Eddingtonaccretiesnelheid** (Eddington rate), waarbij de stralingsdruk het invallen stopt:
+
+<Formula label="Eddingtonaccretiesnelheid" tex="\frac{dM_\text{Edd}}{dt} = \frac{4\pi G M_\text{BH}\,m_p}{\varepsilon_r\,\sigma_T\,c}" cite="mit" at="Eq. (4.12), p. 90" />
+
+met $\sigma_T$ de Thomsondoorsnede (Thomson cross section) en $\varepsilon_r = L/(\dot M_\text{BH}c^2) \approx 0.1$ het stralingsrendement (radiative efficiency). *Feedback* door een AGN heeft twee modi: bij lage accretiesnelheden een **kinetische** modus, de "onderhoudsmodus" (maintenance mode), die zware sterrenstelsels passief (quiescent) houdt; bij hoge accretiesnelheden een **thermische** modus, de quasarmodus, die het omringende gas verhit.
+
+<WorkedExample title="Hoe snel kan een zwart gat groeien?">
+<Problem>
+Een kiem van een zwart gat van $10^5\,M_\odot$ groeit met de Eddingtonaccretiesnelheid, met $\varepsilon_r = 0.1$. Hoe lang duurt het voordat het zwarte gat $10^9\,M_\odot$ bereikt?
+</Problem>
+<Step title="Exponentiële groei">
+De Eddingtonaccretiesnelheid is evenredig met $M_\text{BH}$, dus de massa groeit exponentieel, met e-voudigingstijd (e-folding time) $t_E = \varepsilon_r\sigma_T c/(4\pi G m_p) = 0.1 \times 6.652 \times 10^{-29} \times 2.998 \times 10^8 / (4\pi \times 6.674 \times 10^{-11} \times 1.673 \times 10^{-27})$ s $\approx 1.4 \times 10^{15}$ s $\approx 45$ Myr.
+</Step>
+<Step title="Benodigde tijd">
+Een factor $10^4$ vraagt $\ln(10^4) \approx 9.2$ e-voudigingen: ongeveer 415 Myr ononderbroken groei met de Eddingtonaccretiesnelheid. Dat kan, maar alleen als er gas blijft toestromen, en daarom doen de recepten voor het plaatsen van kiemen in verschillende simulaties er zo toe voor vroege quasars.
+</Step>
+</WorkedExample>
+
+**Sterpopulaties.** Elk synthetisch sterdeeltje (in IllustrisTNG $10^5$–$10^7\,M_\odot$) wordt uit een gasdeeltje gemaakt en behandeld als een enkelvoudige sterpopulatie (simple stellar population), met een eigen leeftijd en de chemische samenstelling van het gas waaruit het ontstond, en met sterren van alle massa's, getrokken uit een initiële massafunctie (initial mass function, IMF). Zijn evolutie geeft gas, energie en zware elementen terug aan de omgeving; omdat het meeste daarvan van kortlevende zware sterren komt, geven sommige modellen het onmiddellijk terug: de benadering van direct hergebruik (instantaneous recycling approximation). Populatiesynthese (population synthesis) zet sterdeeltjes dan om in kleuren en spectra, om die te vergelijken met overzichten (surveys).
+
+**Stof en straling.** Afkoelsnelheden worden eerst in tabellen gezet onder de aanname van botsingsionisatie-evenwicht (collisional ionisation equilibrium); sterke stervorming, AGN's en het tijdperk van de reïonisatie (epoch of reionisation) vragen om stralingstransport (radiative transfer). Stof (dust), minder dan één procent van de interstellaire massa, verstrooit blauw licht sterker (zoals bij Rayleighverstrooiing) of verzwakt alle kleuren (zoals bij Mieverstrooiing), afhankelijk van de korrelgrootte, en straalt de energie opnieuw uit in het infrarood. Het voegt een derde lid toe aan de leeftijd-metalliciteitontaarding (age–metallicity degeneracy): een rode kleur kan oud, metaalrijk of stoffig betekenen.
+
+**Magnetische velden en kosmische straling** (cosmic rays) voegen druk toe aan het interstellaire medium (interstellar medium) en helpen de stervorming te regelen; om ze mee te nemen zijn magnetohydrodynamica (magnetohydrodynamics) en een relativistische vloeistof van kosmische straling uit supernova's nodig (typische energieën ongeveer 1 GeV). Deze details liggen buiten de fysica van donkere materie, maar ze bepalen hoe baryonen in halo's stromen, en daarmee de verhouding tussen sterren en donkere materie.
+
+## Samenvatting
+
+- Simulaties rusten op botsingsloze donkere materie, de hydrodynamica van gas en recepten voor de subgridfysica.
+- Donkere materie wordt gevolgd met synthetische deeltjes (EAGLE: elk $9.7 \times 10^6\,M_\odot$) in een verzachte potentiaal $-Gm/\sqrt{r^2 + \epsilon^2}$; de krachtresolutie haalt ongeveer 100 pc. Directe sommen kosten $N^2$, bomen $N\log N$; deeltje-roostercodes lossen de vergelijking van Poisson op met FFT's.
+- Beginvoorwaarden: een Gaussisch stochastisch veld met het kosmologische vermogensspectrum, in een periodieke doos van ongeveer 100 Mpc.
+- Gas gehoorzaamt aan de continuïteitsvergelijking, de vergelijking van Euler en de energievergelijking, met een toestandsvergelijking, op roosters of als deeltjes.
+- Subgridfysica: wetten voor stervorming, *feedback* door supernova's (elk ongeveer $10^{51}$ erg), het plaatsen van kiemen van zwarte gaten, groei volgens Bondi en begrensd door Eddington (e-voudigingstijd ongeveer 45 Myr), *feedback* door AGN's, sterevolutie, stof, magnetische velden. Dit is de grootste onzekerheid, en wordt gekalibreerd op waargenomen sterrenstelsels.

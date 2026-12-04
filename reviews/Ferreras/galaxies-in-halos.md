@@ -74,3 +74,7 @@ Formula checks (equation numbers and printed pages checked against the running p
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - Every <Formula> on the page agrees with the printed equation.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: "$\text{erf}(0) = 0$" in a quiz explanation, "$M_\star/M_\text{DM}$" in a flashcard (the page's own notation) and "quadratic in $\delta$"; the calcs `shown` strings follow. The Dutch page has the same change. No number changed.

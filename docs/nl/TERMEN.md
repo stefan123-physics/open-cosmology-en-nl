@@ -4185,7 +4185,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, Ferreras)
 
-Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 3.5 and Practice Sets 1 and 2. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
+Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 3.5, 4.2, 4.6 and Practice Sets 1 and 2. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4229,3 +4229,8 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | root finder; fixed-point iteration; truncation radius; grid; double power law | de nulpuntzoeker; de vastepuntiteratie; de afkapstraal; het rooster; de dubbele machtswet | | ferreras-problem-set-2 |
 | peak of $v_c$; break-up rate; standard prescription; convention; normalisation | het maximum (never "de piek", which is the cusp); "de grens waarbij het uiteenvalt"; het gangbare recept; de afspraak; de normering | | ferreras-problem-set-2 |
 | collapse redshift; no shell crossing; Einasto slope / NFW slope; scale radius | de roodverschuiving van de ineenstorting; geen schillen die elkaar kruisen; de Einastohelling / de NFW-helling; de schaalstraal (never "schaallengte" for a halo) | | ferreras-problem-set-2 |
+| constraint (an observational test of a model) | de beperking (never "de randvoorwaarde", which is a boundary condition) | review finding | galaxies-in-halos |
+| tree code; zoom-in simulation; merger tree; particle–particle (PP); particle–mesh codes (PM); mesh size; comoving box | de boomcode; de zoomsimulatie; de samensmeltingsboom; de deeltje-deeltjemethode; deeltje-roostercodes; de maaswijdte; de meebewegende doos | main-list "?" rows confirmed | simulating-galaxy-formation |
+| seed black holes; sink particles; hot-mode accretion; kinetic ("maintenance") mode; thermal (quasar) mode; back-reaction | kiemen van zwarte gaten (seeding: het plaatsen van kiemen); putdeeltjes; de accretie in de hete modus; de kinetische modus, de "onderhoudsmodus"; de thermische modus, de quasarmodus; de terugwerking | | simulating-galaxy-formation |
+| quiescent; red sequence / blue cloud; centrals / satellites; mock catalogue; conditional luminosity function; abundance matching | passief; de rode reeks / de blauwe wolk; centrale stelsels / satellietstelsels (satellieten); de nagebootste catalogus; de voorwaardelijke lichtkrachtfunctie; de abundantiekoppeling | | galaxies-in-halos |
+| bias; biased tracers; downsizing | *bias* (glossed "vertekening" at first use); tracers met een *bias*; *downsizing* (glossed letterlijk "inkrimping") | | galaxies-in-halos |
