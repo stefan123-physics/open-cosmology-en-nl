@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 10 and Problem Sets 1 to 5 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 12 and Problem Sets 1 to 5 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3677,5 +3677,15 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | non-perturbative; power series; rotating frame | niet-perturbatief; de machtreeks; het roterende assenstelsel | | 8-06-problem-set-5 |
 | normal mode; asymmetric / symmetric stretch | de eigentrilling (ze); de asymmetrische / symmetrische strektrilling | never "strekvibratie" | 8-06-problem-set-5 |
 | energy eigenbasis; centre of mass; trace | de energie-eigenbasis; het massamiddelpunt; het spoor | | 8-06-problem-set-5 |
+| harmonic perturbation; photo-ionization; peak value | de harmonische storing; de foto-ionisatie; de topwaarde | | harmonic-perturbations-ionization-of-hydrogen |
+| ionization rate | de ionisatiekans per tijdseenheid | | harmonic-perturbations-ionization-of-hydrogen |
+| window of validity; the Rydberg | het geldigheidsgebied (no bracket); de rydberg (lower case, no bracket) | | harmonic-perturbations-ionization-of-hydrogen |
+| "falls by a factor x < 1"; tidy up a formula | "wordt x keer zo groot"; vereenvoudigen | never "een factor x kleiner", never "opruimen" | harmonic-perturbations-ionization-of-hydrogen |
+| spontaneous / stimulated emission rate (per atom) | de kans per tijdseenheid op spontane / gestimuleerde emissie | | ionization-rate-two-level-atoms-einstein |
+| Einstein's process rates in a sample | het aantal … per tijdseenheid | counts in the box, not probabilities | ionization-rate-two-level-atoms-einstein |
+| two-level atoms; Einstein's argument / coefficients / relations | atomen met twee niveaus; de redenering van Einstein / de Einsteincoëfficiënten / de relaties van Einstein | "het tweeniveausysteem" stays for two-level system | ionization-rate-two-level-atoms-einstein |
+| populations; pump level; amplification; upper / lower level | de bezettingen; het pompniveau; de versterking; het bovenste / onderste niveau | | ionization-rate-two-level-atoms-einstein |
+| dipole operator / interaction / term / perturbation | de dipooloperator / dipoolwisselwerking / dipoolterm / dipoolstoring | | ionization-rate-two-level-atoms-einstein |
+| Planck spectrum; black body | het Planckspectrum; het zwarte lichaam | never "zwarte straler" | ionization-rate-two-level-atoms-einstein |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
