@@ -3318,3 +3318,44 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | locally inertial frame / general covariance | het lokale inertiaalstelsel / de algemene covariantie | | equivalence-principle-metrics |
 | gravitational acceleration (GM/r²) | de gravitatieversnelling | "de valversnelling" stays for g at the Earth | equivalence-principle-metrics |
 | fly in the ointment | een addertje onder het gras | | maxwell-equations-four-potential |
+
+## Additions (Account A, 2026-12-04, 8.033 Lectures 18 to 20)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| deceleration parameter / deceleration | de vertragingsparameter / de vertraging | | frw-metric-expansion |
+| coasting universe (q₀ = 0) | het heelal zonder vertraging | not the rocket's "fase zonder versnelling" | frw-metric-expansion |
+| hot big bang / big bang nucleosynthesis | de hete oerknal / de oerknalnucleosynthese | as in hs-8 and 8.286 | evidence-for-the-big-bang |
+| dark ages | de donkere eeuwen | as in 8.286 | expanding-universe-history |
+| black-body curve | de zwartelichaamskromme | as in 8.286 | evidence-for-the-big-bang |
+| standard candles, rulers, clocks | standaardkaarsen, -maatlatten, -klokken | | evidence-for-the-big-bang |
+| fluctuation generator / amplifier | de fluctuatiegenerator / de fluctuatieversterker | | expanding-universe-history |
+| galaxy clustering | de clustering van sterrenstelsels | | evidence-for-the-big-bang |
+| Cepheid variable star | de cepheïde | lower case, as in 8.286 | evidence-for-the-big-bang |
+
+## Additions (Account A, 2026-12-04, 8.033 Set 8 and Lectures 22 to 26)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| quiz (MIT in-class test) | de toets | "eindtentamen" only for the final exam; never "tentamen" for a quiz | 8-033-problem-set-6 |
+| power law | de machtswet | not "machtsfunctie" | 8-033-problem-set-8 |
+| trial form / trial solution | de proefoplossing | | 8-033-problem-set-8 |
+| favoured model / universe | het voorkeursmodel / het voorkeursheelal | Plot label "voorkeur" | 8-033-problem-set-8 |
+| bounce | de terugvering | | 8-033-problem-set-8 |
+| origin event / border curve / vacuum parameter | de oorsprongsgebeurtenis / de grenskromme / de vacuümparameter | | 8-033-problem-set-8 |
+| curvature constant / Birkhoff's theorem | de krommingsconstante / de stelling van Birkhoff | | 8-033-problem-set-8 |
+| flat-minded creatures | wezens die alleen in twee dimensies denken | | 8-033-problem-set-8 |
+| binary pulsar | de binaire pulsar | not "dubbelpulsar" (reads as double pulsar) | schwarzschild-black-holes |
+| free-fall time | de vrijevaltijd | | schwarzschild-black-holes |
+| tidal stretching | de uitrekking door de getijdenkrachten | | schwarzschild-black-holes |
+| shell coordinates / shell observers / excess radius | de schilcoördinaten / de schilwaarnemers / het straaloverschot | | schwarzschild-black-holes |
+| river model / Shapiro time delay | het riviermodel / de Shapirovertraging | | schwarzschild-black-holes |
+| cosmic clumpiness / seed fluctuations / physical density (ω) | de kosmische klonterigheid / de kiemfluctuaties / de fysische dichtheid | | cosmology-roundup-mysteries |
+| radiation / matter domination | de stralingsgedomineerde / materiegedomineerde fase | | cosmology-roundup-mysteries |
+| star cluster / buzz word | de sterrenhoop / het modewoord | | evidence-for-black-holes |
+| combined term-and-slide bracket in prose ("(black holes; dia 70)") | allowed on the 8.033 pages | orchestrator decision 2026-12-04: earlier reviewed 8.033 pages use it; no need to rewrite | cosmology-roundup-mysteries |
+| last stable orbit | de laatste stabiele baan | the slides' name for the ISCO; "binnenste stabiele cirkelbaan" where the English says "innermost stable circular orbit" | schwarzschild-orbits-perihelion |
+| tourist orbit | de toeristenbaan | | schwarzschild-orbits-perihelion |
+| the Higgs / Higgs particle | het higgsdeeltje | "het higgsboson" stays for "Higgs boson" | lensing-evidence-for-gr |
+| arcsecond / microarcsecond | de boogseconde / de microboogseconde | singular below 1: "0,87 boogseconde" | lensing-evidence-for-gr |
+| distance of closest approach | de kleinste afstand | | lensing-evidence-for-gr |
