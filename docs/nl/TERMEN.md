@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 24 (all lessons) and Problem Sets 1 to 7 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 24 (all lessons) and Problem Sets 1 to 8 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3782,5 +3782,11 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | completely symmetric observable; integer / half-integer spin | de volledig symmetrische observabele; heeltallige / halftallige spin | | symmetrization-postulate |
 | composite particle; species of fermion / boson; anyons; degeneracy pressure | het samengestelde deeltje; de fermionsoort / de bosonsoort (ze); de anyons (no bracket); de ontaardingsdruk | | symmetrization-postulate |
 | "the zero vector, which every subspace contains" | de nulvector, die in elke deelruimte ligt | never "die elke deelruimte bevat" (reversed) | symmetrization-postulate |
+| scattering length; Ramsauer–Townsend effect | de verstrooiingslengte; het effect van Ramsauer en Townsend | | 8-06-problem-set-8 |
+| threshold bound state | de gebonden toestand aan de drempel | | 8-06-problem-set-8 |
+| delta shell; rescaled potential; reflection amplitude | de deltaschil ("een schil van een deltafunctie" in MIT's title); de herschaalde potentiaal; de reflectieamplitude | | 8-06-problem-set-8 |
+| head-on approach; incident flux; thin target | een frontale nadering; de invallende flux; het dunne doelwit | | 8-06-problem-set-8 |
+| electric constant (ε₀) | de elektrische veldconstante | never "elektrische constante" | 8-06-problem-set-8 |
+| "away from (a value)"; "near (a value)" | ver van; rond | never "weg van" | 8-06-problem-set-8 |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
