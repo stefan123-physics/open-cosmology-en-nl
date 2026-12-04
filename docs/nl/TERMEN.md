@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 8 and Problem Sets 1 to 4 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 10 and Problem Sets 1 to 4 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3664,5 +3664,11 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | hard floor; square barrier; double well; right/left well | de harde bodem; de rechthoekige barrière; de dubbele put; de rechterput / linkerput | | 8-06-problem-set-4 |
 | finite-difference operator; zero-point energy; correspondence principle | de operator van eindige differenties; de nulpuntsenergie; het correspondentiebeginsel | | 8-06-problem-set-4 |
 | hyperbolic cosine / sine; exponential suppression; momentum space | de cosinus / sinus hyperbolicus; de exponentiële onderdrukking; de impulsruimte | | 8-06-problem-set-4 |
+| transition rate; reaction rate | de overgangskans per tijdseenheid; de reactiekans per tijdseenheid | main list has "de overgangssnelheid ?": owner to confirm | fermis-golden-rule-constant-perturbations |
+| transition probability / amplitude | de overgangskans / de overgangsamplitude | | interaction-picture-time-dependent-perturbations |
+| interaction / Heisenberg / Schrödinger picture | het interactiebeeld / Heisenbergbeeld / Schrödingerbeeld | | interaction-picture-time-dependent-perturbations |
+| central lobe / main lobe / side lobes | de centrale lob / de hoofdlob / de zijlobben | | fermis-golden-rule-constant-perturbations |
+| auto-ionization; Auger transitions; doubly excited; hydrogenic | de auto-ionisatie (hyphen); de Augerovergangen; dubbel aangeslagen; waterstofachtig | | fermis-golden-rule-constant-perturbations |
+| freeze (coefficients); inverse time; abundance | bevriezen (cosmology: uitvriezen); een inverse tijd; de abundantie | | fermis-golden-rule-constant-perturbations |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
