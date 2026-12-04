@@ -102,3 +102,5 @@ I checked the physics of each derivation independently. Current conservation in 
 9. Fixed: the callout now says about 3.5 K (calcs fact entry `penzias-wilson`).
 
 `npm run content:check` and `npm run calc:test` pass. Status set to reviewed.
+
+Later fix (2026-12-04, Dutch translation): 'the previous section' → 'the section on fluctuation and friction' (it is four sections earlier).

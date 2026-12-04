@@ -4532,3 +4532,20 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | "keep" (in mistake notes) | "laat … staan", never "aanhouden" |
 | Pauli principle | het uitsluitingsprincipe van Pauli (never "het principe van Pauli") |
 | reverse current | de stroom in de sperrichting (never "de omgekeerde stroom") |
+
+## Additions (Account A, 2026-12-04, 8.08 Chapter IX and Problem Set 11)
+
+| English | Dutch |
+|---|---|
+| damping rate (Γ, 1/s) | de dempingsconstante (never "het dempingstempo"; "tempo" stays only for "het uitdijingstempo"; supersedes the 8.03 Problem Set 2 row) |
+| Plot curve labels with decimals | decimal comma ("Dt = 0,25"); maths keeps the point |
+| cold load (radio receiver) | een (koude) belasting (load) |
+| Brownian particle | een deeltje in brownse beweging |
+| Johnson–Nyquist noise; Wiener–Khinchin theorem | de ruis van Johnson en Nyquist; de stelling van Wiener en Khinchin |
+| voltage / velocity noise; bandwidth; stray capacitance | de spanningsruis / de snelheidsruis; de bandbreedte; de parasitaire capaciteit |
+| mean free path; scattering cross-section | de gemiddelde vrije weglengte (ze); de werkzame doorsnede voor verstrooiing |
+| effusion flux; heat flux; heat conductivity | de effusieflux; de warmtestroomdichtheid; het warmtegeleidingsvermogen |
+| material derivative; hydrodynamic flow; collisionless limit | de materiële afgeleide; de hydrodynamische stroming; de botsingsloze limiet |
+| completing the square; envelope; Silk damping | het kwadraat afsplitsen; de omhullende; de Silkdemping |
+| kinetic theory (of gases); isotope separation; separation factor | de kinetische gastheorie; de isotopenscheiding; de scheidingsfactor |
+| "of the same size" (order of magnitude) | van dezelfde orde (never "even groot") |
