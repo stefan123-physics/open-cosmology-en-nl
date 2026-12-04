@@ -1,0 +1,1255 @@
+---
+translatedFrom: "a137fce1a574"
+status: reviewed
+title: "Opgavenset 7: een spin in een veranderend veld, het Heisenbergbeeld, de viriaalstelling en coherente toestanden"
+summary: "Zeven opgaven over quantumdynamica (quantum dynamics). Een spin in een magnetisch veld (magnetic field) waarvan de sterkte oscilleert; de Heisenbergoperatoren (Heisenberg operators) van een spin in een constant veld; de stelling van Ehrenfest (Ehrenfest's theorem) en haar verband met de wet van Newton (Newton's law), ook met een kracht (force) die in de tijd verandert; de viriaalstelling (virial theorem) voor een centrale potentiaal (central potential); een golfpakket (wave packet) onder een constante kracht; de oscillator onder een constante kracht; en de golffunctie (wavefunction) van de algemene coherente toestand (coherent state)."
+---
+
+Deze set oefent de lessen over quantumdynamica: [unitaire tijdsevolutie (unitary time evolution)](/courses/8-05/oscillator-unitary-time-evolution), [het Heisenbergbeeld (Heisenberg picture)](/courses/8-05/time-evolution-heisenberg-picture), [coherente toestanden](/courses/8-05/coherent-states), en het deel van [college 16](/courses/8-05/photon-states-spin-precession) over een spin in een magnetisch veld. Opgaven 1 en 2 gebruiken ook de spintoestanden (spin states) van [college 4](/courses/8-05/spin-one-half-states-operators). Geen enkele opgave gaat over de geknepen toestanden (squeezed states) van college 15. De opgaven volgen Problem Set 7 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf.
+
+Op een paar punten wijkt deze set af van het blad van MIT. De inleverdatum is weggelaten. In Opgave 1 geeft het blad het veld, maar niet de hamiltoniaan (Hamiltonian): we nemen die uit zijn Opgave 2, met dezelfde constante $\lambda$, en we nemen $\lambda$, $B_0$ en $\omega$ positief. Opgaven 2 en 7 van MIT hebben geen onderdelen: Opgave 2 blijft in haar geheel, en de labels (a) en (b) in Opgave 7 zijn van ons, waarbij onderdeel (a) een stap is die de collegeaantekeningen aan deze opgavenset overlaten.
+
+Verscheidene onderdelen van MIT vragen om een afleiding of een uitleg, en geen vak kan dat controleren. Om toch iets te kunnen controleren, zijn sommige vakken onze toevoegingen, en elk daarvan is in zijn onderdeel als zodanig gemarkeerd: het laatste vak van Opgave 1(d) (een veld dat te snel verandert); het keuzevak van Opgave 3(a) en het vak van Opgave 3(c); alle vier vakken van Opgave 4; het laatste vak van Opgave 5(c) (een elektron); en het tweede vak van Opgave 7(b). De andere vakken controleren waar MIT om vraagt. De pagina's van het blad zijn genummerd: "p. 1" tot en met "p. 3" hieronder zijn de gedrukte paginanummers.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat. Een formulevak neemt gewone tekst aan, bijvoorbeeld `lam*B0*t/2`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Schrijf de symbolen precies zoals het vak ze noemt: `lam` staat voor $\lambda$, `omega` voor $\omega$, `hbar` voor $\hbar$, `pi` voor $\pi$, `B0`, `E0`, `x0` en `p0` voor $B_0$, $E_0$, $x_0$ en $p_0$, en `D` voor de breedte $\Delta$ van Opgave 5. Waar een antwoord operatoren bevat, zegt het vak welke letters ervoor staan.
+
+MIT geeft de punten per opgave, 65 in totaal. De verdeling over de onderdelen is van ons. Onderdelen waarin je iets moet aantonen, hebben geen vak, of alleen een klein vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van MIT. De lessen schrijven de spintoestanden als kolommen; hier zijn het kets, $|+\rangle$ en $|-\rangle$ voor spin omhoog (spin up) en spin omlaag (spin down) langs $z$, en $|x; \pm\rangle$ voor spin omhoog en omlaag langs $x$. Plaats (position), impuls (momentum) en de verlagingsoperator (lowering operator) van de oscillator hebben een dakje (hat) ($\hat x$, $\hat p$, $\hat a$); de spinoperatoren $S_x$, $S_y$, $S_z$ en de hamiltoniaan $H$ niet. Een Heisenbergoperator heeft het subscript $H$ en een tijd, zoals in $\hat x_H(t)$; voor de spin schrijft MIT hem met een dakje, $\hat S_x(t)$. De oscillatorlengte (oscillator length) heet in de les over coherente toestanden $d_0$ en hier $d$, zoals op het blad van MIT. MIT gebruikt de letter $\lambda$ op twee plaatsen: de constante die het magnetisch moment (magnetic moment) aan de spin koppelt in Opgaven 1 en 2 (de les van college 16 noemt haar $\gamma$), en de coëfficiënt van $t^2$ in Opgave 5. Waar een uitwerking "aantekeningen" zegt, bedoelt ze de aantekeningen *Quantum Dynamics* van Zwiebach bij deze cursus. Twee opgaven gebruiken natuurconstanten (constants of nature), afgerond uit CODATA 2018: de massa van het elektron $9.109\times 10^{-31}$ kg en $\hbar = 1.0546\times 10^{-34}$ J s in Opgave 5, en de energie $-13.6$ eV van de grondtoestand (ground state) van waterstof in Opgave 4.
+
+## Opgave 1
+
+<Exercise id="p1" title="Spin in een magnetisch veld dat in de tijd verandert" points={10} mit="Problem 1">
+
+Een spin ½ (spin one-half) bevindt zich in een magnetisch veld dat overal hetzelfde is en langs $z$ wijst, maar waarvan de sterkte oscilleert:
+
+<Formula label="Het oscillerende veld" tex="\vec B = B_0\cos(\omega t)\,\vec e_z" cite="mit" at="Problem 1, p. 1" />
+
+Zoals in Opgave 2 is het magnetisch moment $\lambda$ maal de spin, zodat de hamiltoniaan $H(t) = -\lambda\,\vec B\cdot\vec S = -\lambda B_0\cos(\omega t)\,S_z$ is. Bij $t = 0$ is de spin in de eigentoestand (eigenstate) van $S_x$ met eigenwaarde (eigenvalue) $+\hbar/2$.
+
+<Part label="a" points={3}>
+
+Bepaal de unitaire operator (unitary operator) $\mathcal U(t)$ die de toestand op tijdstip 0 overvoert in de toestand op tijdstip $t$. De hamiltoniaan hangt van de tijd af, maar zijn waarden op twee verschillende tijdstippen commuteren: $[H(t), H(t')] = 0$. Schrijf je resultaat als
+
+<Formula label="De vorm van het antwoord" tex="\mathcal U(t) = \exp\left(\frac{i\,\beta(t)\,S_z}{\hbar}\right)" cite="mit" at="Problem 1(a), p. 1 (our way of writing the answer)" />
+
+en geef de hoek $\beta(t)$.
+
+<Hint>
+
+Als de hamiltonianen op verschillende tijdstippen commuteren, geeft de les over het Heisenbergbeeld de tijdsevolutieoperator (time-evolution operator) als een exponentiële functie (exponential) van een integraal. Welke integraal?
+
+</Hint>
+
+<Hint>
+
+De exponent is $-\frac{i}{\hbar}\int_0^t H(t')\,dt'$. Alleen de cosinus hangt van de tijd af.
+
+</Hint>
+
+<Answer id="p1-beta" label="$\beta(t) =$" expr="lam*B0*sin(omega*t)/omega"
+  vars={{ lam: [0.5, 2], B0: [0.5, 2], omega: [0.5, 2], t: [0.2, 1.2] }}
+  names={{ lam: "\\lambda", B0: "B_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "lam*B0*cos(omega*t)*t", hint: "Dat is de hamiltoniaan op tijdstip t, vermenigvuldigd met t. In de exponent staat de integraal van H van 0 tot t, niet H(t) maal t." },
+    { expr: "-lam*B0*sin(omega*t)/omega", hint: "Tel de mintekens: één in H = −λ B S_z en één in de exponent −(i/ħ)∫H dt. Samen geven ze een plus." },
+    { expr: "lam*B0*sin(omega*t)", hint: "De integraal van cos(ωt′) van 0 tot t is sin(ωt)/ω. Zonder de 1/ω zou de exponent geen zuiver getal zijn." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Op elk tijdstip is de hamiltoniaan een getal maal dezelfde operator $S_z$, dus de hamiltonianen op verschillende tijdstippen commuteren. Dan is de tijdsevolutieoperator de exponentiële functie van de integraal van de hamiltoniaan.
+
+<Step title="De regel voor commuterende hamiltonianen">
+
+<Formula label="Tijdsevolutie als de hamiltonianen commuteren" tex="\mathcal U(t, 0) = \exp\left[-\frac{i}{\hbar}\int_0^t dt'\,H(t')\right]" cite="reading1" at="eq. (2.46)" />
+
+</Step>
+
+<Step title="De integraal">
+
+<Formula label="De exponent voor het oscillerende veld" tex="-\frac{i}{\hbar}\int_0^t dt'\,\bigl(-\lambda B_0\cos\omega t'\bigr)S_z = \frac{i}{\hbar}\,\frac{\lambda B_0}{\omega}\,\sin(\omega t)\,S_z, \qquad \beta(t) = \frac{\lambda B_0}{\omega}\,\sin\omega t" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$S_z$ heeft de eenheid van $\hbar$ en $H$ is een energie, dus $\lambda B_0$ is het omgekeerde van een tijd en $\beta$ is een zuiver getal, zoals een exponent moet zijn. Voor tijden die veel korter zijn dan $1/\omega$ is het veld nog niet veranderd, en $\beta \approx \lambda B_0 t$: dat is $\mathcal U = e^{-iHt/\hbar}$ voor de constante hamiltoniaan $-\lambda B_0 S_z$. En $\mathcal U(0)$ is de identiteit (identity).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Bepaal de toestand op tijdstip $t$. Een spintoestand die wijst langs de richting met poolhoek (polar angle) $\theta$ en azimut (azimuthal angle) $\phi$ is, op een fase (phase) na, $\cos\frac{\theta}{2}\,|+\rangle + \sin\frac{\theta}{2}\,e^{i\phi}\,|-\rangle$. Geef de hoeken $\theta(t)$ en $\phi(t)$ van de spin, met $\phi(0) = 0$ en $\phi$ continu in de tijd.
+
+<Hint>
+
+Schrijf de begintoestand in de basis $|+\rangle$, $|-\rangle$. Op elk van de twee is $S_z$ in de exponent gewoon een getal.
+
+</Hint>
+
+<Hint>
+
+Haal een gemeenschappelijke fase uit de toestand, zodat de coëfficiënt van $|+\rangle$ reëel en positief is. De fase die op $|-\rangle$ overblijft, is $e^{i\phi}$.
+
+</Hint>
+
+<Answer id="p1-theta" label="$\theta(t)$:" choices={["θ = ωt", "θ = π/2 − β(t)", "θ = π/2 op elk tijdstip", "θ slingert heen en weer tussen 0 en π"]} answer={2} />
+
+<Answer id="p1-phi" label="$\phi(t) =$" expr="-lam*B0*sin(omega*t)/omega"
+  vars={{ lam: [0.5, 2], B0: [0.5, 2], omega: [0.5, 2], t: [0.2, 1.2] }}
+  names={{ lam: "\\lambda", B0: "B_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "lam*B0*sin(omega*t)/omega", hint: "Controleer de richting. De toestand |+⟩ krijgt de fase e^(iβ/2) en |−⟩ krijgt e^(−iβ/2), dus de relatieve fase van |−⟩ is e^(−iβ)." },
+    { expr: "-lam*B0*sin(omega*t)/(2*omega)", hint: "Elke toestand krijgt de helft van β, met tegengestelde tekens. De relatieve fase is het verschil van de twee, en dat is de hele β." },
+    { expr: "-lam*B0*t", hint: "Dat is de hoek voor een constant veld B₀. Hier oscilleert het veld, dus de hoek is de integraal van −λB(t)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In de basis van $S_z$ vermenigvuldigt $\mathcal U$ elke basistoestand alleen met een fase. De twee fasen zijn tegengesteld, en hun verschil draait de spin om de $z$-as.
+
+<Step title="De begintoestand">
+
+<Formula label="Spin omhoog langs x" tex="|x; +\rangle = \frac{1}{\sqrt 2}\bigl(|+\rangle + |-\rangle\bigr)" cite="reading2" at="eq. (4.86)" />
+
+</Step>
+
+<Step title="De werking van de tijdsevolutieoperator">
+
+Op $|\pm\rangle$ is de operator $S_z$ gelijk aan $\pm\hbar/2$, dus $\mathcal U$ vermenigvuldigt ze met $e^{\pm i\beta/2}$:
+
+<Formula label="De toestand op tijdstip t" tex="|\psi, t\rangle = \frac{1}{\sqrt 2}\Bigl(e^{i\beta/2}\,|+\rangle + e^{-i\beta/2}\,|-\rangle\Bigr) = \frac{e^{i\beta/2}}{\sqrt 2}\Bigl(|+\rangle + e^{-i\beta(t)}\,|-\rangle\Bigr)" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De hoeken aflezen">
+
+Vergelijk met de spintoestand langs een richting,
+
+<Formula label="Spintoestand langs de richting met hoeken θ en φ" tex="|\vec n; +\rangle = \cos\frac{\theta}{2}\,|+\rangle + \sin\frac{\theta}{2}\,e^{i\phi}\,|-\rangle" cite="reading2" at="eq. (4.83)" />
+
+De twee coëfficiënten zijn even groot, dus $\cos\frac{\theta}{2} = \sin\frac{\theta}{2}$ en $\theta = \pi/2$ op elk tijdstip. De relatieve fase (relative phase) geeft
+
+<Formula label="De hoeken van de spin" tex="\theta(t) = \frac{\pi}{2}, \qquad \phi(t) = -\beta(t) = -\frac{\lambda B_0}{\omega}\,\sin\omega t" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+De spin blijft in het $xy$-vlak en slingert heen en weer om de $z$-as, nooit verder dan de hoek $\lambda B_0/\omega$ van de $x$-as af.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De draaisnelheid is $d\phi/dt = -\lambda B_0\cos\omega t = -\lambda B(t)$. Dit is de precessie (precession) uit [college 16](/courses/8-05/photon-states-spin-precession), waar een spin in een constant veld $B$ om het veld draait met de hoeksnelheid $-\lambda B$ (daar geschreven als $-\gamma B$): hier geldt hetzelfde op elk moment, met het veld van dat moment. Als het veld omkeert, draait de spin terug.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Bepaal de kans (probability), als functie van de tijd, dat een meting van $S_x$ de uitkomst $-\hbar/2$ geeft.
+
+<Hint>
+
+De kans is $|\langle x; -|\psi, t\rangle|^2$, met $|x; -\rangle = \frac{1}{\sqrt 2}(|+\rangle - |-\rangle)$.
+
+</Hint>
+
+<Answer id="p1-prob" label="$P(S_x = -\hbar/2) =$" expr="sin(lam*B0*sin(omega*t)/(2*omega))^2"
+  vars={{ lam: [0.5, 2], B0: [0.5, 2], omega: [0.5, 2], t: [0.2, 1.2] }}
+  names={{ lam: "\\lambda", B0: "B_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "sin(lam*B0*sin(omega*t)/omega)^2", hint: "De amplitude is (e^(iβ/2) − e^(−iβ/2))/2 = i sin(β/2): de halve hoek blijft staan." },
+    { expr: "cos(lam*B0*sin(omega*t)/(2*omega))^2", hint: "Dat is de kans om +ħ/2 te vinden: die is 1 bij t = 0. De gevraagde kans begint bij 0." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Projecteer de toestand van onderdeel (b) op de toestand met spin omlaag langs $x$.
+
+<Step title="De amplitude">
+
+<Formula label="Amplitude voor spin omlaag langs x" tex="\langle x; -|\psi, t\rangle = \frac{1}{2}\Bigl(e^{i\beta/2} - e^{-i\beta/2}\Bigr) = i\,\sin\frac{\beta}{2}" cite="mit" at="Problem 1(c), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De kans">
+
+<Formula label="Kans op spin omlaag langs x" tex="P\bigl(S_x = -\frac{\hbar}{2}\bigr) = \sin^2\frac{\beta(t)}{2} = \sin^2\left(\frac{\lambda B_0}{2\omega}\,\sin\omega t\right)" cite="mit" at="Problem 1(c), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $t = 0$ is de kans 0, zoals het moet voor een spin die langs $+x$ is geprepareerd. Een spin langs een richting die de hoek $\phi$ maakt met de $x$-as, wordt met kans $\sin^2(\phi/2)$ langs $-x$ gevonden, en met $\phi = -\beta$ is dit hetzelfde resultaat. De kansen op $+\hbar/2$ en $-\hbar/2$ zijn samen 1: $\cos^2\frac{\beta}{2} + \sin^2\frac{\beta}{2} = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Voor welke waarden van $\omega$ wijst de spin op enig moment met zekerheid langs $-x$ (een volledige omklapping van $S_x$)? Geef de grootste zulke $\omega$.
+
+Laat daarna (onze toevoeging) het veld sneller oscilleren dan dat, met $\omega = \lambda B_0/2$. Wat is de grootste kans om $S_x = -\hbar/2$ te vinden die ooit wordt bereikt?
+
+<Hint>
+
+Volledig omklappen vraagt op een bepaald tijdstip $\sin^2(\beta/2) = 1$. Wat is de grootste waarde die $\beta(t)$ bereikt?
+
+</Hint>
+
+<Hint>
+
+De grootste $\beta$ is $\lambda B_0/\omega$, bereikt als $\sin\omega t = 1$. Hoe groot moet die zijn, opdat $\sin^2(\beta/2)$ de waarde 1 bereikt?
+
+</Hint>
+
+<Answer id="p1-wmax" label="Grootste $\omega$ waarbij de spin volledig omklapt:" expr="lam*B0/pi"
+  vars={{ lam: [0.5, 2], B0: [0.5, 2] }}
+  names={{ lam: "\\lambda", B0: "B_0" }}
+  mistakes={[
+    { expr: "2*lam*B0/pi", hint: "Daarmee wordt de grootste β gelijk aan π/2, een kwartslag: de kans bereikt dan maar sin²(π/4) = 1/2. Volledig omklappen vraagt β = π." },
+    { expr: "lam*B0/(2*pi)", hint: "Daarmee wordt de grootste β gelijk aan 2π. De spin klapt dan onderweg om, maar aan de voorwaarde voor omklappen is al voldaan als de grootste β gelijk is aan π, bij een grotere ω." },
+    { expr: "lam*B0", hint: "Daarmee wordt de grootste β gelijk aan 1 radiaal. Volledig omklappen vraagt een halve slag, β = π." }
+  ]} />
+
+<Answer id="p1-half" label="Voor $\omega = \lambda B_0/2$, de grootste kans:" value="0.708" tolerance="1%" calc="p1-half" />
+
+<Solution>
+
+**Het idee.** De spin draait over de hoek $|\beta|$ weg van $+x$, en die is nooit groter dan $\lambda B_0/\omega$. Omklappen vraagt een halve slag.
+
+<Step title="De voorwaarde">
+
+De kans van onderdeel (c) is 1 als $\beta/2 = \pm\pi/2$, dat wil zeggen als $|\beta| = \pi$ (of $3\pi$, $5\pi$, …). Omdat $|\beta(t)| \le \lambda B_0/\omega$, bestaat er een tijdstip met $|\beta| = \pi$ precies als
+
+<Formula label="Voorwaarde voor volledig omklappen" tex="\frac{\lambda B_0}{\omega} \ge \pi \quad\Longleftrightarrow\quad \omega \le \frac{\lambda B_0}{\pi}" cite="mit" at="Problem 1(d), p. 1 (our own solution)" />
+
+Bij de grootste daarvan, $\omega = \lambda B_0/\pi$, klapt de spin om als $\sin\omega t = 1$, voor het eerst bij $t = \pi/(2\omega)$, een kwart van de trillingstijd van het veld. Bij langzamere velden passeert de spin $-x$ eerder en draait hij verder.
+
+</Step>
+
+<Step title="Een veld dat te snel verandert">
+
+Voor $\omega = \lambda B_0/2$ is de grootste hoek $\lambda B_0/\omega = 2$ radialen, minder dan $\pi$. De grootste kans is $\sin^2(2/2) = \sin^2 1 \approx 0.708$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De betekenis is eenvoudig. Vanaf $t = 0$ houdt het veld een kwart van zijn trillingstijd, $\pi/(2\omega)$, hetzelfde teken, en in die tijd draait het de spin over de hoek $\lambda B_0/\omega$. Daarna keert het veld om en draait het de spin terug. Keert het veld te vroeg om, dan heeft de spin nog geen halve slag gemaakt. In de limiet $\omega \to \infty$ gaat de hoek naar nul en beweegt de spin helemaal niet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Heisenbergoperatoren voor spin" points={5} mit="Problem 2">
+
+Een spin bevindt zich in een magnetisch veld dat constant is in de tijd en overal hetzelfde, met grootte $B$ langs $z$. Zijn hamiltoniaan in het Schrödingerbeeld (Schrödinger picture) hangt niet van de tijd af:
+
+<Formula label="Spin in een constant veld" tex="H = -\lambda B\,S_z" cite="mit" at="Problem 2, p. 1" />
+
+Hierin is $\lambda$ de reële constante die het magnetisch moment aan de spin koppelt. Bepaal de Heisenbergoperatoren $\hat S_x(t)$, $\hat S_y(t)$ en $\hat S_z(t)$ die horen bij de Schrödingeroperatoren (Schrödinger operators) $S_x$, $S_y$ en $S_z$, geschreven met $S_x$, $S_y$, $S_z$ en de tijd. Typ in de vakken `Sx` en `Sy` voor de operatoren $S_x$ en $S_y$.
+
+<Hint>
+
+Gebruik de Heisenbergbewegingsvergelijking (Heisenberg equation of motion), $i\hbar\,\frac{d}{dt}\hat A_H = [\hat A_H, H_H]$. Hier is $H_H = H$, en de commutatoren zijn die van de spinoperatoren.
+
+</Hint>
+
+<Hint>
+
+Je krijgt twee gekoppelde vergelijkingen (coupled equations): de veranderingssnelheid van $\hat S_x(t)$ is een getal maal $\hat S_y(t)$, en omgekeerd. Differentieer er één nog een keer, zoals voor de oscillator in de les.
+
+</Hint>
+
+<Answer id="p2-sx" label="$\hat S_x(t) =$" expr="Sx*cos(lam*B*t) + Sy*sin(lam*B*t)"
+  vars={{ Sx: [0.5, 2], Sy: [0.5, 2], lam: [0.5, 2], B: [0.5, 2], t: [0.2, 1.2] }}
+  names={{ Sx: "S_x", Sy: "S_y", lam: "\\lambda" }}
+  mistakes={[
+    { expr: "Sx*cos(lam*B*t) - Sy*sin(lam*B*t)", hint: "De draaiing gaat de andere kant op. Controleer de Heisenbergvergelijking bij t = 0: [S_x, S_z] = −iħ S_y geeft dŜ_x/dt = +λB S_y." },
+    { expr: "Sx*cos(lam*B*t/2) + Sy*sin(lam*B*t/2)", hint: "Halve hoeken horen bij de spintoestanden. De operatoren draaien als een gewone vector, over de volle hoek λBt." },
+    { expr: "Sx", hint: "S_x commuteert niet met de hamiltoniaan, dus zijn Heisenbergoperator verandert in de tijd. Alleen S_z blijft zoals hij is." }
+  ]} />
+
+<Answer id="p2-sy" label="$\hat S_y(t) =$" expr="Sy*cos(lam*B*t) - Sx*sin(lam*B*t)"
+  vars={{ Sx: [0.5, 2], Sy: [0.5, 2], lam: [0.5, 2], B: [0.5, 2], t: [0.2, 1.2] }}
+  names={{ Sx: "S_x", Sy: "S_y", lam: "\\lambda" }}
+  mistakes={[
+    { expr: "Sy*cos(lam*B*t) + Sx*sin(lam*B*t)", hint: "Controleer de Heisenbergvergelijking bij t = 0: [S_y, S_z] = iħ S_x geeft dŜ_y/dt = −λB S_x. Een van de twee operatoren moet een minteken krijgen, anders zou hun commutator niet iħ S_z blijven." },
+    { expr: "Sy*cos(lam*B*t/2) - Sx*sin(lam*B*t/2)", hint: "Halve hoeken horen bij de spintoestanden. De operatoren draaien als een gewone vector, over de volle hoek λBt." }
+  ]} />
+
+<Answer id="p2-sz" label="$\hat S_z(t) =$" choices={["S_z cos(λBt)", "S_z", "S_z − λBt", "S_z cos(λBt) + S_x sin(λBt)"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De Heisenbergvergelijking maakt van de commutatoren van de spinoperatoren bewegingsvergelijkingen (equations of motion). Het zijn de vergelijkingen van een vector die met een constante hoeksnelheid om de $z$-as draait.
+
+<Step title="De bewegingsvergelijkingen">
+
+De hamiltoniaan hangt niet van de tijd af, dus $H_H(t) = H$, en $\hat S_z(t)$ commuteert ermee: $\hat S_z(t) = S_z$. Gebruik voor de andere twee
+
+<Formula label="Heisenbergbewegingsvergelijking" tex="i\hbar\,\frac{d\hat A_H(t)}{dt} = \bigl[\hat A_H(t), H_H(t)\bigr]" cite="reading1" at="eq. (3.23)" />
+
+en de commutatoren van de spinoperatoren; die commutatoren houden in het Heisenbergbeeld hun vorm:
+
+<Formula label="Commutatoren van de spinoperatoren" tex="[S_x, S_y] = i\hbar\,S_z, \qquad [S_y, S_z] = i\hbar\,S_x, \qquad [S_z, S_x] = i\hbar\,S_y" cite="reading2" at="eq. (2.17)" />
+
+Dan
+
+<Formula label="Bewegingsvergelijkingen voor de spin" tex="\frac{d\hat S_x}{dt} = \frac{-\lambda B}{i\hbar}\,[\hat S_x, \hat S_z] = \lambda B\,\hat S_y, \qquad \frac{d\hat S_y}{dt} = \frac{-\lambda B}{i\hbar}\,[\hat S_y, \hat S_z] = -\lambda B\,\hat S_x" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De vergelijkingen oplossen">
+
+Differentiëren van de eerste vergelijking en invullen van de tweede geeft $\frac{d^2}{dt^2}\hat S_x = -(\lambda B)^2\,\hat S_x$. Dus $\hat S_x(t)$ is een combinatie van $\cos\lambda Bt$ en $\sin\lambda Bt$ met constante operatoren ervoor. Bij $t = 0$ moet hij gelijk zijn aan $S_x$ en zijn veranderingssnelheid aan $\lambda B\,S_y$:
+
+<Formula label="Heisenbergoperatoren van de spin" tex="\hat S_x(t) = S_x\cos\lambda Bt + S_y\sin\lambda Bt, \qquad \hat S_y(t) = S_y\cos\lambda Bt - S_x\sin\lambda Bt, \qquad \hat S_z(t) = S_z" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+De tweede volgt uit $\hat S_y = \frac{1}{\lambda B}\frac{d\hat S_x}{dt}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De commutator houdt zijn vorm: $[\hat S_x(t), \hat S_y(t)] = (\cos^2\lambda Bt + \sin^2\lambda Bt)\,[S_x, S_y] = i\hbar\,\hat S_z(t)$. Neem als controle op de tekens de spin van Opgave 1 met een constant veld: in de toestand $|x; +\rangle$ zijn de verwachtingswaarden (expectation values) $\langle S_x\rangle = \hbar/2$ en $\langle S_y\rangle = 0$, dus $\langle\hat S_x(t)\rangle = \frac{\hbar}{2}\cos\lambda Bt$ en $\langle\hat S_y(t)\rangle = -\frac{\hbar}{2}\sin\lambda Bt$. De spin wijst langs de azimut $\phi = -\lambda Bt$, en dat is Opgave 1(b) voor tijden die veel korter zijn dan $1/\omega$.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Het Heisenbergbeeld en de wetten van Newton" points={10} mit="Problem 3">
+
+<Part label="a" points={4}>
+
+Een deeltje op een lijn heeft de hamiltoniaan $H = \hat p^2/(2m) + V(\hat x)$. Leid de Heisenbergbewegingsvergelijkingen voor $\hat x_H(t)$ en $\hat p_H(t)$ af, en daaruit de stelling van Ehrenfest:
+
+<Formula label="De stelling van Ehrenfest" tex="\frac{d}{dt}\langle\hat x\rangle = \frac{\langle\hat p\rangle}{m}, \qquad \frac{d}{dt}\langle\hat p\rangle = -\langle V'(\hat x)\rangle" cite="mit" at="Problem 3(a), eq. (1), p. 1" />
+
+Hierin is $\langle\hat x\rangle = \langle\psi, 0|\hat x_H(t)|\psi, 0\rangle = \langle\psi, t|\hat x|\psi, t\rangle$, en hetzelfde voor de andere operatoren; $V'$ is de afgeleide van $V$. Combineer de twee vergelijkingen tot één voor $\frac{d^2}{dt^2}\langle\hat x\rangle$, en zeg hoe de potentiaal moet zijn opdat deze vergelijking de wet van Newton uit de klassieke mechanica (classical mechanics) is voor de gemiddelde plaats.
+
+<Hint>
+
+In het Heisenbergbeeld is de hamiltoniaan dezelfde functie van $\hat x_H$ en $\hat p_H$, en $[\hat x_H(t), \hat p_H(t)] = i\hbar$ op elk tijdstip. Je hebt $[\hat x, \hat p^2]$ en $[\hat p, V(\hat x)]$ nodig.
+
+</Hint>
+
+<Hint>
+
+De commutator van $\hat p$ met een functie van $\hat x$ is $-i\hbar$ maal de afgeleide van de functie ([Opgavenset 4](/courses/8-05/8-05-problem-set-4), Opgave 1).
+
+</Hint>
+
+<Hint>
+
+De wet van Newton voor de gemiddelde plaats zou de kracht in de gemiddelde plaats bevatten, $-V'(\langle\hat x\rangle)$. De stelling van Ehrenfest bevat het gemiddelde van de kracht, $-\langle V'(\hat x)\rangle$. Wanneer zijn de twee voor elke toestand gelijk?
+
+</Hint>
+
+<Answer id="p3-newton" label="De gemiddelde plaats voldoet in elke toestand precies aan de wet van Newton bij" choices={["V = b x⁴", "V = b cos(kx)", "V = b x³ + c x", "V = b x² + c x"]} answer={3} />
+
+<Solution>
+
+**Het idee.** De Heisenbergvergelijkingen voor $\hat x_H$ en $\hat p_H$ lijken op de klassieke vergelijkingen van Hamilton. Neem je de verwachtingswaarde in de vaste Heisenbergtoestand, dan krijg je de stelling van Ehrenfest. Ze is alleen de wet van Newton voor de gemiddelde plaats als het gemiddelde van de kracht gelijk is aan de kracht in het gemiddelde.
+
+<Step title="De Heisenbergvergelijkingen">
+
+Met $H_H = \hat p_H^2/(2m) + V(\hat x_H)$ en $[\hat x_H, \hat p_H] = i\hbar$:
+
+<Formula label="Heisenbergvergelijkingen voor plaats en impuls" tex="\frac{d\hat x_H}{dt} = \frac{1}{i\hbar}\Bigl[\hat x_H, \frac{\hat p_H^2}{2m}\Bigr] = \frac{\hat p_H}{m}, \qquad \frac{d\hat p_H}{dt} = \frac{1}{i\hbar}\bigl[\hat p_H, V(\hat x_H)\bigr] = -V'(\hat x_H)" cite="reading1" at="eqs. (3.23) and (3.30); our own working" />
+
+De eerste gebruikt $[\hat x, \hat p^2] = 2i\hbar\,\hat p$, de tweede $[\hat p, V(\hat x)] = -i\hbar\,V'(\hat x)$.
+
+</Step>
+
+<Step title="De stelling van Ehrenfest">
+
+Neem de verwachtingswaarde van beide vergelijkingen in de toestand $|\psi, 0\rangle$. Deze toestand hangt niet van de tijd af, dus de tijdsafgeleide mag buiten de verwachtingswaarde worden gebracht. En $\langle\psi, 0|\hat A_H(t)|\psi, 0\rangle = \langle\psi, t|\hat A|\psi, t\rangle$ is de gewone verwachtingswaarde op tijdstip $t$ (aantekeningen, vergelijking (3.15)). Dat is de stelling. Nog een keer differentiëren van de eerste vergelijking en invullen van de tweede:
+
+<Formula label="De vergelijking voor de gemiddelde plaats" tex="m\,\frac{d^2}{dt^2}\langle\hat x\rangle = -\langle V'(\hat x)\rangle" cite="mit" at="Problem 3(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Wanneer dit de wet van Newton is">
+
+De wet van Newton voor een deeltje in de plaats $\langle\hat x\rangle$ zou luiden: $m\,\frac{d^2}{dt^2}\langle\hat x\rangle = -V'(\langle\hat x\rangle)$. De twee komen overeen als $\langle V'(\hat x)\rangle = V'(\langle\hat x\rangle)$. Voor elke toestand geldt dit als $V'$ een constante plus een veelvoud van $x$ is, omdat het gemiddelde van $b + c\,\hat x$ gelijk is aan $b + c\,\langle\hat x\rangle$. De potentiaal moet dus hoogstens kwadratisch zijn: geen kracht, een constante kracht, of een kracht die evenredig met $x$ groeit (de oscillator). Voor elke andere potentiaal geldt de vergelijking bij benadering, zolang het golfpakket smal is vergeleken met de afstand waarover de kracht verandert.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Neem $V = b\,x^4$, zodat $V' = 4b\,x^3$. Voor een toestand met gemiddelde plaats 0 maar met een zekere breedte hoeft $\langle\hat x^3\rangle$ niet nul te zijn (een scheef golfpakket), terwijl $\langle\hat x\rangle^3 = 0$: het gemiddelde van de kracht is niet de kracht in het gemiddelde. Bij de cosinus gaat het op dezelfde manier mis. Van de vier keuzes heeft alleen de kwadratische een kracht die lineair is in $x$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={1}>
+
+Een vrij deeltje is in een genormeerde (normalised) toestand waarvan de gemiddelde plaats en de gemiddelde impuls bij $t = 0$ gelijk zijn aan $x_0$ en $p_0$. Bepaal met de stelling van Ehrenfest $\langle\hat x\rangle$ als functie van de tijd.
+
+<Hint>
+
+Voor een vrij deeltje is $V' = 0$. Wat zegt de tweede vergelijking van de stelling over $\langle\hat p\rangle$?
+
+</Hint>
+
+<Answer id="p3-free" label="$\langle\hat x\rangle(t) =$" expr="x0 + p0*t/m"
+  vars={{ x0: [0.5, 2], p0: [0.5, 2], t: [0.2, 1.5], m: [0.5, 2] }}
+  names={{ x0: "x_0", p0: "p_0" }}
+  mistakes={[
+    { expr: "x0 + p0*t", hint: "De snelheid is de impuls gedeeld door de massa: d⟨x⟩/dt = ⟨p⟩/m." },
+    { expr: "p0*t/m", hint: "Bij t = 0 moet de gemiddelde plaats x₀ zijn: dat is de integratieconstante." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Zonder kracht blijft de gemiddelde impuls wat hij was, en beweegt de gemiddelde plaats met een constante snelheid.
+
+<Step title="De stelling integreren">
+
+$\frac{d}{dt}\langle\hat p\rangle = 0$ geeft $\langle\hat p\rangle = p_0$. Dan is $\frac{d}{dt}\langle\hat x\rangle = p_0/m$, en met de beginwaarde $x_0$:
+
+<Formula label="Gemiddelde plaats van een vrij deeltje" tex="\langle\hat x\rangle(t) = x_0 + \frac{p_0}{m}\,t" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dit is het klassieke vrije deeltje, voor elke toestand: er is niets aangenomen over de vorm van het golfpakket. Het golfpakket kan uitlopen terwijl het beweegt (Opgave 5), maar zijn midden beweegt langs een rechte lijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Nu heeft het deeltje de lading (charge) $q$, en wordt een elektrisch veld (electric field) ingeschakeld dat in de tijd oscilleert, zodat de potentiaal gelijk is aan
+
+<Formula label="Potentiaal van het oscillerende elektrische veld" tex="V(\hat x, t) = q\,E_0\,\hat x\,\sin(\omega t)" cite="mit" at="Problem 3(c), p. 2" />
+
+Toon aan dat de hamiltonianen op twee verschillende tijdstippen niet meer commuteren. Om je commutator te controleren (onze toevoeging): schrijf hem als $[H(t_1), H(t_2)] = i\hbar\,\frac{qE_0}{m}\,c(t_1, t_2)\,\hat p$ en geef het getal $c(t_1, t_2)$. Kijk daarna terug naar de stappen die in onderdeel (a) tot de stelling van Ehrenfest leidden, en leg uit waarom de stelling nog steeds geldt. (Het blad van MIT zegt dat de commutator niet nul is zodra $t_1 \neq t_2$. Je resultaat laat de uitzonderingen zien.)
+
+<Hint>
+
+Schrijf $H(t) = \hat K + f(t)\,\hat x$ met $\hat K = \hat p^2/(2m)$ en $f(t) = qE_0\sin\omega t$. In de commutator commuteert $\hat K$ met zichzelf en $\hat x$ met zichzelf.
+
+</Hint>
+
+<Hint>
+
+Voor de tweede vraag: welke eigenschap van de hamiltoniaan gebruikte de afleiding van de Heisenbergbewegingsvergelijking? Gebruikte ze ooit een formule voor $\mathcal U$?
+
+</Hint>
+
+<Answer id="p3-comm" label="$c(t_1, t_2) =$" expr="sin(omega*t1) - sin(omega*t2)"
+  vars={{ omega: [0.5, 1.5], t1: [0.1, 0.5], t2: [0.6, 1] }}
+  names={{ omega: "\\omega", t1: "t_1", t2: "t_2" }}
+  mistakes={[
+    { expr: "sin(omega*t2) - sin(omega*t1)", hint: "Het teken is omgekeerd. De kruistermen zijn f(t₂)[K, x] + f(t₁)[x, K], en [K, x] = −iħ p/m." },
+    { expr: "sin(omega*t1)*sin(omega*t2)", hint: "De term met beide sinussen vermenigvuldigt [x, x], en die is nul. Elke term die overblijft, heeft maar één sinus." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De hamiltoniaan is nu een vast kinetisch deel plus een veelvoud van $\hat x$ dat in de tijd verandert, en $\hat x$ commuteert niet met het kinetische deel. Maar voor de Heisenbergbewegingsvergelijking hoefden de hamiltonianen op verschillende tijdstippen nooit te commuteren.
+
+<Step title="De commutator">
+
+Met $H(t) = \hat K + f(t)\,\hat x$:
+
+<Formula label="Hamiltonianen op twee tijdstippen" tex="[H(t_1), H(t_2)] = f(t_2)\,[\hat K, \hat x] + f(t_1)\,[\hat x, \hat K] = \bigl(f(t_2) - f(t_1)\bigr)\Bigl(-\frac{i\hbar}{m}\,\hat p\Bigr) = i\hbar\,\frac{qE_0}{m}\,\bigl(\sin\omega t_1 - \sin\omega t_2\bigr)\,\hat p" cite="mit" at="Problem 3(c), p. 2 (our own solution)" />
+
+Hierbij is $[\hat p^2, \hat x] = -2i\hbar\,\hat p$ gebruikt. Dus $c = \sin\omega t_1 - \sin\omega t_2$. Dit is voor twee verschillende tijdstippen in het algemeen niet nul. Het is wel nul als de twee sinussen gelijk zijn, bijvoorbeeld voor $t_2 = t_1 + 2\pi/\omega$: dan zijn de twee hamiltonianen dezelfde operator.
+
+</Step>
+
+<Step title="Waarom de stelling van Ehrenfest nog steeds geldt">
+
+In onderdeel (a) zijn drie dingen gebruikt, en geen daarvan heeft commuterende hamiltonianen nodig.
+
+Ten eerste de Heisenbergbewegingsvergelijking. De aantekeningen leiden haar af uit de definitie $\hat A_H(t) = \mathcal U^\dagger\hat A_S\,\mathcal U$ en uit alleen de vergelijking $i\hbar\,\frac{d}{dt}\,\mathcal U = H_S(t)\,\mathcal U$, die voor elke hamiltoniaan geldt:
+
+<Formula label="Heisenbergvergelijking, algemene vorm" tex="i\hbar\,\frac{d\hat A_H(t)}{dt} = \bigl[\hat A_H(t), H_H(t)\bigr] + i\hbar\left(\frac{\partial\hat A_S}{\partial t}\right)_H" cite="reading1" at="eq. (3.22)" />
+
+Voor $\hat x$ en $\hat p$ is de laatste term nul. Er wordt geen formule voor $\mathcal U$ zelf gebruikt, en dat komt goed uit: hier is $\mathcal U$ niet $e^{-iHt/\hbar}$ en ook niet de exponentiële functie van de integraal van $H$, maar een tijdgeordende exponentiële functie (time-ordered exponential).
+
+Ten tweede is de Heisenberghamiltoniaan de Schrödingerhamiltoniaan met $\hat x_H(t)$ en $\hat p_H(t)$ op de plaats van $\hat x$ en $\hat p$, op hetzelfde tijdstip $t$ (aantekeningen, vergelijking (3.10)): $H_H(t) = \hat p_H^2/(2m) + qE_0\,\hat x_H\sin\omega t$.
+
+Ten derde is de commutator op gelijke tijdstippen onveranderd, $[\hat x_H(t), \hat p_H(t)] = i\hbar$ (aantekeningen, vergelijking (3.8)).
+
+Dus het rekenwerk van onderdeel (a) gaat regel voor regel door, met $V'$ nu de afgeleide naar $x$ op het tijdstip $t$: $\frac{d\hat p_H}{dt} = -qE_0\sin\omega t$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $E_0 = 0$ is de commutator nul: de vrije hamiltoniaan verandert niet in de tijd. Nog één ding verschilt van onderdeel (a): daar is $H_H(t) = H$, hier is $H_H(t)$ niet de Schrödingerhamiltoniaan $H(t)$ (de aantekeningen laten zien dat ze alleen gelijk zijn als de hamiltonianen op verschillende tijdstippen commuteren, vergelijking (3.13)).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Bepaal $\langle\hat x\rangle$ als functie van de tijd voor het geladen deeltje van onderdeel (c), met de beginwaarden $x_0$ en $p_0$ van onderdeel (b).
+
+<Hint>
+
+De kracht is $-qE_0\sin\omega t$, voor elke plaats dezelfde. Integreer eerst de vergelijking voor $\langle\hat p\rangle$, met $\langle\hat p\rangle(0) = p_0$.
+
+</Hint>
+
+<Hint>
+
+De integraal van $\sin\omega t'$ van 0 tot $t$ is $(1 - \cos\omega t)/\omega$, niet $-\cos(\omega t)/\omega$.
+
+</Hint>
+
+<Answer id="p3-driven" label="$\langle\hat x\rangle(t) =$" expr="x0 + p0*t/m + q*E0*(sin(omega*t) - omega*t)/(m*omega^2)"
+  vars={{ x0: [0.5, 2], p0: [0.5, 2], t: [0.4, 1.5], m: [0.5, 2], q: [0.5, 2], E0: [0.5, 2], omega: [0.6, 1.8] }}
+  names={{ x0: "x_0", p0: "p_0", E0: "E_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "x0 + p0*t/m + q*E0*sin(omega*t)/(m*omega^2)", hint: "Hierbij hoort de gemiddelde impuls p₀ + (qE₀/ω) cos ωt, en die is bij t = 0 niet gelijk aan p₀. De integratieconstante voegt een term toe die met t groeit." },
+    { expr: "x0 + p0*t/m - q*E0*(sin(omega*t) - omega*t)/(m*omega^2)", hint: "Het teken van de kracht is omgekeerd: de kracht is −∂V/∂x = −qE₀ sin ωt, dus voor kleine t wordt het deeltje naar −x geduwd (als qE₀ > 0)." },
+    { expr: "x0 + p0*t/m + q*E0*(sin(omega*t) - omega*t)/(m*omega)", hint: "Twee integraties over de tijd geven elk een factor 1/ω. Controleer de eenheden: qE₀/(mω²) is een lengte." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De kracht hangt niet van de plaats af, dus het gemiddelde van de kracht is de kracht, en de gemiddelde plaats beweegt precies als een klassiek deeltje dat door $-qE_0\sin\omega t$ wordt geduwd.
+
+<Step title="De gemiddelde impuls">
+
+<Formula label="Gemiddelde impuls van het aangedreven deeltje" tex="\langle\hat p\rangle(t) = p_0 - qE_0\int_0^t\sin\omega t'\,dt' = p_0 - \frac{qE_0}{\omega}\,\bigl(1 - \cos\omega t\bigr)" cite="mit" at="Problem 3(d), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De gemiddelde plaats">
+
+Integreren van $\frac{d}{dt}\langle\hat x\rangle = \langle\hat p\rangle/m$ van 0 tot $t$:
+
+<Formula label="Gemiddelde plaats van het aangedreven deeltje" tex="\langle\hat x\rangle(t) = x_0 + \frac{p_0}{m}\,t + \frac{qE_0}{m\omega^2}\,\bigl(\sin\omega t - \omega t\bigr)" cite="mit" at="Problem 3(d), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor kleine $t$ is $\sin\omega t - \omega t \approx -(\omega t)^3/6$, dus de extra verplaatsing (displacement) is $-qE_0\,\omega\,t^3/(6m)$: dat is de verplaatsing die de kracht $-qE_0\,\omega t$, die evenredig met $t$ groeit, een deeltje geeft. Het resultaat bevat een verrassing: het deeltje schommelt niet alleen om zijn vrije baan. Zijn gemiddelde impuls oscilleert om $p_0 - qE_0/\omega$, niet om $p_0$, dus het deeltje verschuift gemiddeld met een andere snelheid. De reden is de fase van het veld: het begint bij nul en duwt de hele eerste halve trillingstijd dezelfde kant op.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De viriaalstelling" points={10} mit="Problem 4">
+
+Een deeltje beweegt in drie dimensies in een centrale potentiaal, een potentiaal die alleen afhangt van de afstand $r$ tot de oorsprong:
+
+<Formula label="Hamiltoniaan met een centrale potentiaal" tex="H = \frac{\vec p^{\,2}}{2m} + V(r)" cite="mit" at="Problem 4, p. 2" />
+
+Bekijk ook de Schrödingeroperator $\Omega \equiv \vec r\cdot\vec p$, en zijn Heisenbergoperator $\Omega_H(t)$.
+
+<Part label="a" points={4}>
+
+Bepaal met de Heisenbergbewegingsvergelijking de veranderingssnelheid $\frac{d}{dt}\Omega_H(t)$. Schrijf het rechterlid met de Heisenbergoperatoren $\vec p_H^{\,2}$ en $\vec r_H$, afgeleiden van $V(r_H)$, en constanten. Het vak (onze toevoeging) controleert de vorm van je resultaat; hieronder is $V'$ gelijk aan $dV/dr$.
+
+<Hint>
+
+Schrijf $\Omega = \sum_i \hat x_i\,\hat p_i$ en gebruik $[AB, C] = A\,[B, C] + [A, C]\,B$. Je hebt $[\hat x_i, \vec p^{\,2}]$ en $[\hat p_i, V(r)]$ nodig.
+
+</Hint>
+
+<Hint>
+
+$[\hat p_i, V(r)] = -i\hbar\,\frac{\partial V}{\partial x_i}$, en voor een functie van alleen $r$ is $\frac{\partial V}{\partial x_i} = \frac{x_i}{r}\,\frac{dV}{dr}$.
+
+</Hint>
+
+<Answer id="p4-form" label="$\frac{d}{dt}\Omega_H =$ (alle operatoren Heisenbergoperatoren)" choices={["p²/m − r V′(r)", "p²/(2m) − r V′(r)", "p²/m + r V′(r)", "p²/(2m) + V(r)"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De commutator van $\vec r\cdot\vec p$ met de kinetische energie (kinetic energy) geeft twee keer de kinetische energie terug. Zijn commutator met de potentiaal geeft $r$ maal de helling van de potentiaal.
+
+<Step title="De twee commutatoren">
+
+Met $[\hat x_i, \hat p_j] = i\hbar\,\delta_{ij}$:
+
+<Formula label="Commutatoren van r·p met de twee delen van H" tex="\Bigl[\vec r\cdot\vec p, \frac{\vec p^{\,2}}{2m}\Bigr] = \sum_i\Bigl[\hat x_i, \frac{\vec p^{\,2}}{2m}\Bigr]\hat p_i = i\hbar\,\frac{\vec p^{\,2}}{m}, \qquad \bigl[\vec r\cdot\vec p, V(r)\bigr] = \sum_i \hat x_i\,[\hat p_i, V(r)] = -i\hbar\,\vec r\cdot\nabla V = -i\hbar\,r\,\frac{dV}{dr}" cite="mit" at="Problem 4(a), p. 2 (our own solution)" />
+
+De laatste stap gebruikt $\vec r\cdot\nabla V = \sum_i x_i\,\frac{x_i}{r}\,\frac{dV}{dr} = r\,\frac{dV}{dr}$.
+
+</Step>
+
+<Step title="De bewegingsvergelijking">
+
+$\Omega$ heeft geen eigen tijdafhankelijkheid, en $H$ hangt niet van de tijd af, dus de Heisenbergvergelijking (aantekeningen, vergelijking (3.23)) geeft, met elke operator vervangen door zijn Heisenbergoperator,
+
+<Formula label="Veranderingssnelheid van r·p" tex="\frac{d\Omega_H}{dt} = \frac{1}{i\hbar}\,[\Omega_H, H_H] = \frac{\vec p_H^{\,2}}{m} - r_H\,V'(r_H)" cite="mit" at="Problem 4(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eerste term is twee keer de kinetische energie. Klassiek geldt hetzelfde: $\frac{d}{dt}(\vec r\cdot\vec p) = \vec v\cdot\vec p + \vec r\cdot\vec F = \frac{\vec p^{\,2}}{m} - r\,V'(r)$, omdat de kracht van een centrale potentiaal gelijk is aan $-V'(r)$ langs $\vec r$. Eenheden: $\Omega$ is een lengte maal een impuls, en zijn veranderingssnelheid is een energie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Laat $|\Psi, t\rangle$ een stationaire toestand (stationary state) zijn, en $\mathcal O_H(t)$ een willekeurige Heisenbergoperator die komt van een Schrödingeroperator zonder tijdafhankelijkheid. Leg zorgvuldig uit waarom
+
+<Formula label="Geen verandering in een stationaire toestand" tex="\langle\Psi, 0|\,\frac{d}{dt}\mathcal O_H(t)\,|\Psi, 0\rangle = 0" cite="mit" at="Problem 4(b), p. 2" />
+
+<Hint>
+
+Hoe hangt een stationaire toestand van de tijd af? Wat doet dat met $\langle\Psi, t|\mathcal O|\Psi, t\rangle$?
+
+</Hint>
+
+<Hint>
+
+De toestand $|\Psi, 0\rangle$ hangt niet van de tijd af, dus de afgeleide van de verwachtingswaarde is de verwachtingswaarde van de afgeleide.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een stationaire toestand krijgt in de tijd alleen een fase erbij, en een fase valt weg uit elke verwachtingswaarde. Dus geen enkele verwachtingswaarde van een tijdonafhankelijke operator verandert.
+
+<Step title="De verwachtingswaarde is constant">
+
+Een stationaire toestand is een eigentoestand van de hamiltoniaan, $H|\Psi, 0\rangle = E|\Psi, 0\rangle$, dus $|\Psi, t\rangle = e^{-iEt/\hbar}|\Psi, 0\rangle$. Het Heisenbergbeeld en het Schrödingerbeeld geven dezelfde verwachtingswaarden (aantekeningen, vergelijking (3.15)):
+
+<Formula label="Verwachtingswaarde in een stationaire toestand" tex="\langle\Psi, 0|\mathcal O_H(t)|\Psi, 0\rangle = \langle\Psi, t|\mathcal O_S|\Psi, t\rangle = e^{iEt/\hbar}\,e^{-iEt/\hbar}\,\langle\Psi, 0|\mathcal O_S|\Psi, 0\rangle = \langle\Psi, 0|\mathcal O_S|\Psi, 0\rangle" cite="mit" at="Problem 4(b), p. 2 (our own solution)" />
+
+In het rechterlid staat geen $t$, omdat $\mathcal O_S$ er geen bevat.
+
+</Step>
+
+<Step title="De afgeleide">
+
+De bra en de ket links hangen niet van de tijd af. Dus als je het linkerlid naar $t$ differentieert, differentieer je alleen de operator: $\frac{d}{dt}\langle\Psi, 0|\mathcal O_H(t)|\Psi, 0\rangle = \langle\Psi, 0|\frac{d}{dt}\mathcal O_H(t)|\Psi, 0\rangle$. De afgeleide van een constante is nul, en dat is de bewering.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Hetzelfde volgt uit de Heisenbergvergelijking bij $t = 0$: de verwachtingswaarde van $\frac{d}{dt}\mathcal O_H$ is $\frac{1}{i\hbar}\langle\Psi|[\mathcal O, H]|\Psi\rangle = \frac{1}{i\hbar}(E - E)\langle\Psi|\mathcal O|\Psi\rangle = 0$, waarbij $H$ in de ene term naar rechts werkt en in de andere naar links. Deze stap vraagt een toestand die genormeerd kan worden, een gebonden toestand (bound state): alleen dan zijn deze verwachtingswaarden eindige getallen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Toon met onderdelen (a) en (b) aan dat voor de potentiaal $V(r) = c/r^k$, met $c$ een constante en $k$ een positief geheel getal,
+
+<Formula label="De viriaalstelling voor een machtswet (power law)" tex="\langle T\rangle = -\frac{k}{2}\,\langle V\rangle" cite="mit" at="Problem 4(c), p. 2" />
+
+De verwachtingswaarden worden genomen in een stationaire toestand, $T = \vec p^{\,2}/(2m)$ is de operator van de kinetische energie en $V$ is de potentiaal.
+
+Dan twee toevoegingen van ons. Schrijf de energie van de stationaire toestand als een veelvoud van $\langle V\rangle$: geef $E/\langle V\rangle$ als formule in $k$. En geef voor de grondtoestand van het waterstofatoom, waar $k = 1$ en $E = -13.6$ eV, de waarden van $\langle T\rangle$ en $\langle V\rangle$ in eV.
+
+<Hint>
+
+Werk $r\,V'(r)$ uit voor $V = c/r^k$. Het is een veelvoud van $V$ zelf.
+
+</Hint>
+
+<Hint>
+
+Neem de verwachtingswaarde van het resultaat van onderdeel (a) in de stationaire toestand. Volgens onderdeel (b) is het linkerlid nul.
+
+</Hint>
+
+<Answer id="p4-ratio" label="$E/\langle V\rangle =$" expr="1 - k/2"
+  vars={{ k: [1, 4] }}
+  mistakes={[
+    { expr: "1 + k/2", hint: "Het teken van de kinetische term is omgekeerd: ⟨T⟩ = −(k/2)⟨V⟩, dus voor een aantrekkende potentiaal (⟨V⟩ negatief) komt de kinetische energie positief uit." },
+    { expr: "-k/2", hint: "Dat is ⟨T⟩/⟨V⟩. De energie is de som ⟨T⟩ + ⟨V⟩." }
+  ]} />
+
+<Answer id="p4-t" label="Grondtoestand van waterstof: $\langle T\rangle =$" value="13.6" unit="eV" tolerance="1%" calc="p4-t" />
+
+<Answer id="p4-v" label="Grondtoestand van waterstof: $\langle V\rangle =$" value="-27.2" unit="eV" tolerance="1%" calc="p4-v" />
+
+<Solution>
+
+**Het idee.** Voor een machtswet is $r\,V'$ een veelvoud van $V$. In een stationaire toestand is de gemiddelde veranderingssnelheid van $\vec r\cdot\vec p$ nul, en dat verbindt de gemiddelde kinetische energie met de gemiddelde potentiële energie.
+
+<Step title="De hellingsterm">
+
+<Formula label="r maal de helling van een machtswet" tex="r\,\frac{d}{dr}\Bigl(\frac{c}{r^k}\Bigr) = -k\,\frac{c}{r^k} = -k\,V(r)" cite="mit" at="Problem 4(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De stelling">
+
+Neem de verwachtingswaarde van onderdeel (a) bij $t = 0$ in de stationaire toestand. Volgens onderdeel (b) is die nul:
+
+<Formula label="De verwachtingswaarde van de veranderingssnelheid" tex="0 = \Bigl\langle\frac{\vec p^{\,2}}{m}\Bigr\rangle - \langle r\,V'(r)\rangle = 2\,\langle T\rangle + k\,\langle V\rangle \quad\Longrightarrow\quad \langle T\rangle = -\frac{k}{2}\,\langle V\rangle" cite="mit" at="Problem 4(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De energie, en waterstof">
+
+De energie is $E = \langle T\rangle + \langle V\rangle = \left(1 - \frac{k}{2}\right)\langle V\rangle$. Voor de Coulombpotentiaal (Coulomb potential) is $k = 1$: $E = \frac{1}{2}\langle V\rangle$ en $\langle T\rangle = -\frac{1}{2}\langle V\rangle = -E$. Met $E = -13.6$ eV geeft dit $\langle V\rangle = -27.2$ eV en $\langle T\rangle = +13.6$ eV.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De kinetische energie moet positief uitkomen, en dat doet ze voor een aantrekkende potentiaal, waar $\langle V\rangle$ negatief is. Voor waterstof kun je de getallen controleren met de golffunctie van de grondtoestand, die afneemt als $e^{-r/a_0}$: integreren geeft $\langle T\rangle = \hbar^2/(2ma_0^2)$ en $\langle V\rangle = -\hbar^2/(ma_0^2)$, een verhouding van $-\frac{1}{2}$. Een opmerking van ons over het bereik van de stelling: het bewijs is formeel; het vraagt een gebonden toestand waarop $[H, \Omega]$ zich netjes gedraagt. Onder de positieve gehele getallen $k$ betekent dat $k = 1$ met $c$ negatief, de Coulombpotentiaal: voor $c > 0$ zijn er geen gebonden toestanden, en voor $k \ge 2$ is een aantrekkende $c/r^k$ in de oorsprong te singulier om het argument te laten gelden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Tijdsevolutie in het Heisenbergbeeld" points={10} mit="Problem 5">
+
+Deze opgave volgt een golfpakket dat door een constante kracht wordt geduwd. De vergelijking van Schrödinger is hier moeilijk op te lossen, maar de Heisenbergbewegingsvergelijkingen voor de operatoren zijn eenvoudig, en ze zeggen veel over de beweging. De hamiltoniaan is
+
+<Formula label="Deeltje onder een constante kracht" tex="H = \frac{\hat p^2}{2m} + g\,\hat x" cite="mit" at="Problem 5, p. 2" />
+
+zodat de kracht gelijk is aan $F = -dV/dx = -g$.
+
+<Part label="a" points={3}>
+
+Toon met de Heisenbergbewegingsvergelijkingen aan dat $\hat x_H(t)$ en $\hat p_H(t)$ voldoen aan een vorm van de wet van Newton, $F = ma$. Integreer de vergelijkingen om $\hat x_H(t)$ te bepalen, uitgedrukt in $\hat x_H(0) = \hat x$ en $\hat p_H(0) = \hat p$. Typ in het vak `x` en `p` voor de operatoren $\hat x$ en $\hat p$.
+
+<Hint>
+
+Opgave 3(a) geeft de twee vergelijkingen voor elke potentiaal. Hier is $V' = g$, een getal.
+
+</Hint>
+
+<Hint>
+
+Integreer eerst de vergelijking voor $\hat p_H$. De integratieconstante (constant of integration) is een operator, vastgelegd door $\hat p_H(0) = \hat p$.
+
+</Hint>
+
+<Answer id="p5-xh" label="$\hat x_H(t) =$" expr="x + p*t/m - g*t^2/(2*m)"
+  vars={{ x: [0.5, 2], p: [0.5, 2], t: [0.3, 1.5], m: [0.5, 2], g: [0.5, 2] }}
+  names={{ x: "\\hat x", p: "\\hat p" }}
+  mistakes={[
+    { expr: "x + p*t/m + g*t^2/(2*m)", hint: "De kracht is −dV/dx = −g: voor positieve g wordt het deeltje naar −x geduwd." },
+    { expr: "x + p*t/m - g*t^2/m", hint: "Integreren van −g t′/m van 0 tot t geeft −g t²/(2m): de factor 1/2 ontbreekt." },
+    { expr: "x + p*t - g*t^2/2", hint: "De snelheid is de impuls gedeeld door de massa, en de versnelling is de kracht gedeeld door de massa." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De kracht is een getal, dus de Heisenbergvergelijkingen zijn die van een klassiek deeltje met constante versnelling, met operatoren als beginwaarden.
+
+<Step title="De wet van Newton voor de operatoren">
+
+Uit Opgave 3(a) met $V'(\hat x) = g$:
+
+<Formula label="Heisenbergvergelijkingen voor een constante kracht" tex="\frac{d\hat x_H}{dt} = \frac{\hat p_H}{m}, \qquad \frac{d\hat p_H}{dt} = -g \quad\Longrightarrow\quad m\,\frac{d^2\hat x_H}{dt^2} = -g = F" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+De massa maal de versnelling van de plaatsoperator is de kracht (maal de identiteitsoperator).
+
+</Step>
+
+<Step title="Integreren">
+
+<Formula label="Heisenbergoperatoren voor een constante kracht" tex="\hat p_H(t) = \hat p - g\,t, \qquad \hat x_H(t) = \hat x + \frac{\hat p}{m}\,t - \frac{g}{2m}\,t^2" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $t = 0$ zijn dit $\hat x$ en $\hat p$. De commutator blijft behouden: de termen met $g$ zijn getallen, dus $[\hat x_H(t), \hat p_H(t)] = [\hat x + \hat p\,t/m, \hat p] = i\hbar$. Met $g = 0$ is het resultaat het vrije deeltje.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Bij $t = 0$ heeft het deeltje de golffunctie
+
+<Formula label="De Gaussische functie (Gaussian) aan het begin" tex="\langle x|\psi\rangle = \psi(x) = N\,e^{-x^2/(2\Delta^2)}" cite="mit" at="Problem 5(b), p. 3" />
+
+waarin de constante $N$ de functie $\psi$ normeert. Bereken $\langle\psi|\hat x_H(t)|\psi\rangle$ en toon aan dat deze beweegt zoals een klassiek deeltje.
+
+<Hint>
+
+Je hebt $\langle\hat x\rangle$ en $\langle\hat p\rangle$ in de Gaussische functie nodig. Geen van beide vraagt echt rekenwerk: de ene integrand is oneven, en voor de andere gebruik je dat $\psi$ reëel is.
+
+</Hint>
+
+<Answer id="p5-mean" label="$\langle\psi|\hat x_H(t)|\psi\rangle =$" expr="-g*t^2/(2*m)"
+  vars={{ t: [0.3, 1.5], m: [0.5, 2], g: [0.5, 2] }}
+  mistakes={[
+    { expr: "g*t^2/(2*m)", hint: "De kracht is −g: voor positieve g beweegt het golfpakket naar −x." },
+    { expr: "-g*t^2/m", hint: "Met een constante versnelling a vanuit rust leg je a t²/2 af, met a = −g/m." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De verwachtingswaarde van $\hat x_H(t)$ vraagt alleen de gemiddelde plaats en de gemiddelde impuls aan het begin, en voor deze Gaussische functie zijn beide nul.
+
+<Step title="De twee beginwaarden">
+
+$\langle\hat x\rangle = \int x\,\psi^2\,dx = 0$, omdat $\psi^2$ even is en $x$ oneven. $\langle\hat p\rangle = \frac{\hbar}{i}\int\psi\,\psi'\,dx = \frac{\hbar}{2i}\int(\psi^2)'\,dx = 0$, omdat $\psi$ reëel is en ver weg nul wordt.
+
+</Step>
+
+<Step title="De gemiddelde plaats">
+
+<Formula label="Gemiddelde plaats van het vallende golfpakket" tex="\langle\psi|\hat x_H(t)|\psi\rangle = \langle\hat x\rangle + \frac{\langle\hat p\rangle}{m}\,t - \frac{g}{2m}\,t^2 = -\frac{g}{2m}\,t^2" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+Dit is de baan van een klassiek deeltje met massa $m$ dat in rust in de oorsprong begint en de constante kracht $-g$ voelt: zijn versnelling is $-g/m$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het klopt met Opgave 3(a): de potentiaal is lineair, dus de gemiddelde plaats voldoet precies aan de wet van Newton. De breedte $\Delta$ komt er helemaal niet in voor. (De constante is $N = (\pi\Delta^2)^{-1/4}$, maar die was niet nodig.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Bereken het kwadraat van de onbepaaldheid (uncertainty) van de plaats, $(\Delta x(t))^2 = \langle\hat x_H^2(t)\rangle - \langle\hat x_H(t)\rangle^2$, in de toestand van onderdeel (b). Toon aan dat het groeit met het kwadraat van de tijd,
+
+<Formula label="Groei van het kwadraat van de onbepaaldheid" tex="(\Delta x(t))^2 = (\Delta x(0))^2 + \lambda\,t^2" cite="mit" at="Problem 5(c), p. 3" />
+
+en bepaal de coëfficiënt $\lambda$. Hoe hangt het uitlopen van het golfpakket af van $g$?
+
+Neem daarna (onze toevoeging) een elektron met $\Delta = 1.0$ nm. Na welke tijd is het kwadraat van de onbepaaldheid verdubbeld? Geef die in femtoseconden (1 fs $= 10^{-15}$ s).
+
+<Hint>
+
+Een getal optellen bij een operator verandert zijn onbepaaldheid niet. Dus de term met $g$ in $\hat x_H(t)$ kun je vanaf het begin weglaten.
+
+</Hint>
+
+<Hint>
+
+Je hebt $\langle\hat x^2\rangle$, $\langle\hat p^2\rangle$ en $\langle\hat x\hat p + \hat p\hat x\rangle$ in de Gaussische functie nodig. De laatste is nul voor elke reële golffunctie.
+
+</Hint>
+
+<Answer id="p5-lam" label="$\lambda =$" expr="hbar^2/(2*m^2*D^2)"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], D: [0.6, 1.5] }}
+  names={{ hbar: "\\hbar", D: "\\Delta" }}
+  mistakes={[
+    { expr: "hbar^2/(m^2*D^2)", hint: "Er ontbreekt een factor 2: voor deze golffunctie is ⟨p²⟩ = ħ²/(2Δ²). De kansdichtheid ψ² heeft als kwadraat van de breedte Δ²/2, niet Δ²." },
+    { expr: "hbar^2/(2*m*D^2)", hint: "Controleer de eenheden: λt² moet een lengte in het kwadraat zijn. De term is ⟨p²⟩t²/m², met de massa in het kwadraat." },
+    { expr: "hbar^2/(4*m^2*D^2)", hint: "Een factor 2 te veel in de noemer: ⟨p²⟩ = ħ² ∫(ψ′)² dx = ħ²/(2Δ²)." }
+  ]} />
+
+<Answer id="p5-g" label="Het uitlopen van het golfpakket" choices={["neemt toe met g²", "hangt niet af van g", "neemt evenredig met g toe", "is trager bij grotere g"]} answer={1} />
+
+<Answer id="p5-time" label="Elektron, $\Delta = 1.0$ nm: verdubbeld na" value="8.64" unit="fs" tolerance="1%" calc="p5-time" />
+
+<Solution>
+
+**Het idee.** De kracht telt alleen een getal op bij $\hat x_H(t)$, en een getal verandert een onbepaaldheid niet. Wat overblijft, is de operator van het vrije deeltje, $\hat x + \hat p\,t/m$, waarvan de onbepaaldheid groeit omdat de impulsen in het golfpakket een spreiding (spread) hebben.
+
+<Step title="Het getal weglaten">
+
+$\hat x_H(t) = \hat X(t) - \frac{g}{2m}t^2$ met $\hat X(t) = \hat x + \hat p\,t/m$. De onbepaaldheid van $\hat x_H(t)$ is die van $\hat X(t)$, en volgens onderdeel (b) is $\langle\hat X(t)\rangle = 0$. Dus
+
+<Formula label="Het kwadraat van de onbepaaldheid in drie termen" tex="(\Delta x(t))^2 = \langle\hat X(t)^2\rangle = \langle\hat x^2\rangle + \frac{t}{m}\,\langle\hat x\hat p + \hat p\hat x\rangle + \frac{t^2}{m^2}\,\langle\hat p^2\rangle" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De drie verwachtingswaarden">
+
+Voor de genormeerde Gaussische functie is $\psi^2 \propto e^{-x^2/\Delta^2}$, dus
+
+<Formula label="Verwachtingswaarden in de Gaussische functie" tex="\langle\hat x^2\rangle = \frac{\Delta^2}{2}, \qquad \langle\hat p^2\rangle = \hbar^2\int(\psi')^2\,dx = \frac{\hbar^2}{\Delta^4}\,\langle\hat x^2\rangle = \frac{\hbar^2}{2\Delta^2}, \qquad \langle\hat x\hat p + \hat p\hat x\rangle = 0" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+De tweede gebruikt $\psi' = -x\,\psi/\Delta^2$. Voor de derde: $\langle\hat x\hat p\rangle = \frac{\hbar}{i}\int\psi\,x\,\psi'\,dx = \frac{\hbar}{2i}\int x\,(\psi^2)'\,dx = -\frac{\hbar}{2i} = \frac{i\hbar}{2}$, en $\langle\hat p\hat x\rangle$ is daarvan de complex geconjugeerde (complex conjugate), dus de som is nul.
+
+</Step>
+
+<Step title="De coëfficiënt">
+
+<Formula label="Het kwadraat van de onbepaaldheid van de plaats" tex="(\Delta x(t))^2 = \frac{\Delta^2}{2} + \frac{\hbar^2}{2m^2\Delta^2}\,t^2, \qquad \lambda = \frac{\hbar^2}{2m^2\Delta^2} = \frac{(\Delta p)^2}{m^2}" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+De kracht $g$ komt er niet in voor: het golfpakket loopt precies zo uit als een vrij golfpakket, terwijl zijn midden valt. Een constante kracht duwt elk deel van het golfpakket op dezelfde manier.
+
+</Step>
+
+<Step title="Het elektron">
+
+Het kwadraat van de onbepaaldheid is verdubbeld als $\lambda t^2 = \Delta^2/2$, dat wil zeggen bij $t = m\Delta^2/\hbar$. Voor een elektron met $\Delta = 1.0$ nm:
+
+<Formula label="Verdubbelingstijd voor het elektron" tex="t = \frac{m\Delta^2}{\hbar} = \frac{9.109\times 10^{-31}\ \text{kg}\times(1.0\times 10^{-9}\ \text{m})^2}{1.0546\times 10^{-34}\ \text{J s}} \approx 8.64\times 10^{-15}\ \text{s} = 8.64\ \text{fs}" cite="mit" at="Problem 5(c), p. 3 (our own addition)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\lambda t^2$ is een lengte in het kwadraat: $\hbar/(m\Delta)$ is een snelheid. In woorden: $\sqrt\lambda = \Delta p/m$ is de spreiding van de snelheden in het golfpakket, en op late tijdstippen groeit de breedte met die snelheid. Een smaller golfpakket (kleinere $\Delta$) heeft een grotere spreiding van impulsen en loopt sneller uit. Bij $t = 0$ is het product van de onbepaaldheden $\frac{\Delta}{\sqrt 2}\cdot\frac{\hbar}{\sqrt 2\,\Delta} = \frac{\hbar}{2}$, de kleinste toegestane waarde, zoals het hoort voor een Gaussische functie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="De verschoven harmonische oscillator" points={10} mit="Problem 6">
+
+Een harmonische oscillator (harmonic oscillator) wordt geduwd door een constante kracht met grootte $F$ in de positieve $x$-richting. Zijn hamiltoniaan is
+
+<Formula label="Oscillator met een constante kracht" tex="H = \frac{\hat p^2}{2m} + \frac{1}{2}\,m\omega^2\hat x^2 - F\,\hat x" cite="mit" at="Problem 6, p. 3" />
+
+Als $[\hat x, \hat p] = i\hbar$, dan is ook $[\hat x - x_0, \hat p] = i\hbar$ voor elke constante $x_0$. Dus $\hat y \equiv \hat x - x_0$ en $\hat p$ zijn weer een paar geconjugeerde variabelen (conjugate variables).
+
+<Part label="a" points={5}>
+
+Bepaal de energie van de grondtoestand van $H$. Wat is $\langle\hat x\rangle$ in de grondtoestand?
+
+<Hint>
+
+Splits het kwadraat af (complete the square) voor $\hat x$. Voor welke $x_0$ wordt de potentiaal gelijk aan $\frac{1}{2} m\omega^2(\hat x - x_0)^2$ plus een constante?
+
+</Hint>
+
+<Hint>
+
+In de variabelen $\hat y$ en $\hat p$ is de hamiltoniaan een gewone oscillator plus een getal. Zijn grondtoestand heeft $\langle\hat y\rangle = 0$.
+
+</Hint>
+
+<Answer id="p6-e0" label="Grondtoestandsenergie:" expr="hbar*omega/2 - F^2/(2*m*omega^2)"
+  vars={{ hbar: [0.5, 2], omega: [0.6, 1.8], F: [0.5, 2], m: [0.5, 2] }}
+  names={{ hbar: "\\hbar", omega: "\\omega" }}
+  mistakes={[
+    { expr: "hbar*omega/2 + F^2/(2*m*omega^2)", hint: "De kracht verlaagt de energie: in de nieuwe evenwichtsstand is de potentiaal −F²/(2mω²), onder nul." },
+    { expr: "hbar*omega/2 - F^2/(m*omega^2)", hint: "Bij x₀ = F/(mω²) zijn de twee termen van de potentiaal +F²/(2mω²) en −F²/(mω²): samen −F²/(2mω²)." },
+    { expr: "hbar*omega/2", hint: "De afstand tussen de niveaus is onveranderd, maar de hele ladder is verschoven over de constante die bij het afsplitsen van het kwadraat overblijft." }
+  ]} />
+
+<Answer id="p6-x" label="$\langle\hat x\rangle =$" expr="F/(m*omega^2)"
+  vars={{ omega: [0.6, 1.8], F: [0.5, 2], m: [0.5, 2] }}
+  names={{ omega: "\\omega" }}
+  mistakes={[
+    { expr: "-F/(m*omega^2)", hint: "De kracht wijst naar +x, dus de evenwichtsstand verschuift naar positieve x." },
+    { expr: "F/(m*omega)", hint: "Stel de krachten in evenwicht: mω²x₀ = F. Controleer de eenheden: F/(mω²) is een lengte." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een constante kracht verschuift alleen de evenwichtsstand (resting point) van een oscillator en verlaagt zijn energie met een constante. In de verschoven plaatsvariabele is de hamiltoniaan de gewone oscillator.
+
+<Step title="Het kwadraat afsplitsen">
+
+<Formula label="De hamiltoniaan in de verschoven variabele" tex="H = \frac{\hat p^2}{2m} + \frac{1}{2}\,m\omega^2\,\hat y^2 - \frac{F^2}{2m\omega^2}, \qquad \hat y = \hat x - x_0, \qquad x_0 = \frac{F}{m\omega^2}" cite="mit" at="Problem 6(a), p. 3 (our own solution)" />
+
+Uitwerken van $\frac{1}{2} m\omega^2(\hat x - x_0)^2$ geeft $\frac{1}{2} m\omega^2\hat x^2 - m\omega^2x_0\,\hat x + \frac{1}{2} m\omega^2x_0^2$: de middelste term is $-F\hat x$, en de laatste term, $F^2/(2m\omega^2)$, moet er weer af.
+
+</Step>
+
+<Step title="De grondtoestand">
+
+$\hat y$ en $\hat p$ voldoen aan $[\hat y, \hat p] = i\hbar$, dus de eerste twee termen vormen een harmonische oscillator met dezelfde $m$ en $\omega$, en energieën $\hbar\omega(n + \frac{1}{2})$. De constante verschuift ze allemaal:
+
+<Formula label="Grondtoestandsenergie en gemiddelde plaats" tex="E_0 = \frac{1}{2}\,\hbar\omega - \frac{F^2}{2m\omega^2}, \qquad \langle\hat x\rangle = x_0 + \langle\hat y\rangle = \frac{F}{m\omega^2}" cite="mit" at="Problem 6(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$x_0$ is de plaats waar de veerkracht (spring force) $m\omega^2x_0$ de kracht $F$ in evenwicht houdt: de klassieke evenwichtsstand. De energieverschuiving is ook de klassieke: in $x_0$ is de potentiaal $\frac{1}{2} m\omega^2x_0^2 - Fx_0 = -F^2/(2m\omega^2)$. Met $F = 0$ wordt alles weer de gewone oscillator.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+De grondtoestand $|0'\rangle$ van $H$ kan worden geschreven als
+
+<Formula label="De nieuwe grondtoestand uit de oude" tex="|0'\rangle = N\,e^{\alpha\hat a^\dagger}\,|0\rangle" cite="mit" at="Problem 6(b), p. 3" />
+
+waarin $\hat a^\dagger$ en $|0\rangle$ de verhogingsoperator (raising operator) en de grondtoestand zijn van de oscillator zonder de kracht ($F = 0$), en $N$ een constante is. Bepaal het reële getal $\alpha$. Hint van MIT: bekijk de operatoren $\hat a_y$ en $\hat a_y^\dagger$ die uit $\hat y$ en $\hat p$ zijn opgebouwd.
+
+<Hint>
+
+De nieuwe grondtoestand is de toestand die door $\hat a_y$ naar nul wordt gestuurd. Schrijf $\hat a_y$ als $\hat a$ min een getal.
+
+</Hint>
+
+<Hint>
+
+Dus $|0'\rangle$ is een eigentoestand van $\hat a$. Ga nu na wat $\hat a$ met $e^{\alpha\hat a^\dagger}|0\rangle$ doet, met behulp van $[\hat a, e^{\alpha\hat a^\dagger}] = \alpha\,e^{\alpha\hat a^\dagger}$.
+
+</Hint>
+
+<Answer id="p6-alpha" label="$\alpha =$" expr="F/sqrt(2*m*hbar*omega^3)"
+  vars={{ hbar: [0.5, 2], omega: [0.6, 1.8], F: [0.5, 2], m: [0.5, 2] }}
+  names={{ hbar: "\\hbar", omega: "\\omega" }}
+  mistakes={[
+    { expr: "F/sqrt(m*hbar*omega^3)", hint: "Er ontbreekt een factor √2: de verlagingsoperator is √(mω/(2ħ)) maal (x + ip/(mω)), dus de verschuiving x₀ komt erin als x₀√(mω/(2ħ))." },
+    { expr: "F/(m*omega^2)", hint: "Dat is de verschuiving x₀, een lengte. α is een zuiver getal: x₀ gedeeld door √2 maal de oscillatorlengte √(ħ/(mω))." },
+    { expr: "-F/sqrt(2*m*hbar*omega^3)", hint: "Het teken is omgekeerd: een kracht naar +x verschuift de toestand naar positieve x, en de gemiddelde plaats van de toestand is √2 d maal α." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De nieuwe grondtoestand wordt naar nul gestuurd door de verlagingsoperator van de verschoven oscillator, en die is de oude verlagingsoperator min een getal. Dus hij is een eigentoestand van de oude verlagingsoperator: een coherente toestand.
+
+<Step title="De verschoven verlagingsoperator">
+
+De verlagingsoperator van de oscillator zonder de kracht is
+
+<Formula label="De verlagingsoperator" tex="\hat a = \sqrt{\frac{m\omega}{2\hbar}}\Bigl(\hat x + \frac{i\hat p}{m\omega}\Bigr)" cite="reading1" at="eq. (1.17)" />
+
+Dezelfde constructie met $\hat y$ op de plaats van $\hat x$ geeft
+
+<Formula label="De verlagingsoperator van de verschoven oscillator" tex="\hat a_y = \sqrt{\frac{m\omega}{2\hbar}}\Bigl(\hat x - x_0 + \frac{i\hat p}{m\omega}\Bigr) = \hat a - x_0\sqrt{\frac{m\omega}{2\hbar}}" cite="mit" at="Problem 6(b), p. 3 (our own solution)" />
+
+Volgens onderdeel (a) is $H = \hbar\omega(\hat a_y^\dagger\hat a_y + \frac{1}{2}) - F^2/(2m\omega^2)$, dus zijn grondtoestand voldoet aan $\hat a_y|0'\rangle = 0$:
+
+<Formula label="De nieuwe grondtoestand is een eigentoestand van de oude verlagingsoperator" tex="\hat a\,|0'\rangle = x_0\sqrt{\frac{m\omega}{2\hbar}}\;|0'\rangle" cite="mit" at="Problem 6(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De exponentiële functie van de verhogingsoperator">
+
+Omdat $\hat a|0\rangle = 0$ en $[\hat a, e^{\alpha\hat a^\dagger}] = \alpha\,e^{\alpha\hat a^\dagger}$ (uit $[\hat a, \hat a^\dagger] = 1$ werkt de commutator op een functie van $\hat a^\dagger$ als een afgeleide):
+
+<Formula label="De werking van de verlagingsoperator" tex="\hat a\,e^{\alpha\hat a^\dagger}|0\rangle = \bigl[\hat a, e^{\alpha\hat a^\dagger}\bigr]|0\rangle = \alpha\,e^{\alpha\hat a^\dagger}|0\rangle" cite="reading1" at="eqs. (4.77) and (4.78); our own working" />
+
+Dus $e^{\alpha\hat a^\dagger}|0\rangle$ is een eigentoestand van $\hat a$ met eigenwaarde $\alpha$. Vergelijken met de vorige stap:
+
+<Formula label="De coëfficiënt in de exponent" tex="\alpha = x_0\sqrt{\frac{m\omega}{2\hbar}} = \frac{F}{m\omega^2}\sqrt{\frac{m\omega}{2\hbar}} = \frac{F}{\sqrt{2m\hbar\,\omega^3}}" cite="mit" at="Problem 6(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\alpha$ is een zuiver getal: $F^2$ heeft de eenheid van $m\hbar\omega^3$. Met de oscillatorlengte $d = \sqrt{\hbar/(m\omega)}$ luidt het $\alpha = x_0/(\sqrt 2\,d)$, en dat is de coherente toestand uit de [les](/courses/8-05/coherent-states): de grondtoestand verschoven over $x_0$ is $e^{-x_0^2/(4d^2)}\,e^{\frac{x_0}{\sqrt 2 d}\hat a^\dagger}|0\rangle$ (aantekeningen, vergelijking (4.54)). Dat geeft ook de constante, $N = e^{-\alpha^2/2}$. En het is logisch: de grondtoestand van de verschoven oscillator is de oude Gaussische functie, verschoven naar de nieuwe evenwichtsstand.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="Golffunctie van een coherente toestand" points={10} mit="Problem 7">
+
+Bekijk de coherente toestand, genormeerd op één,
+
+<Formula label="De algemene coherente toestand" tex="|\alpha\rangle = e^{\alpha\hat a^\dagger - \alpha^*\hat a}\,|0\rangle" cite="mit" at="Problem 7, p. 3" />
+
+waarin het complexe getal $\alpha$ met twee reële getallen $x_0$ en $p_0$ wordt geschreven als
+
+<Formula label="Het complexe getal α" tex="\alpha = \frac{x_0}{\sqrt 2\,d} + i\,\frac{p_0\,d}{\sqrt 2\,\hbar}, \qquad d = \sqrt{\frac{\hbar}{m\omega}}" cite="mit" at="Problem 7, p. 3" />
+
+MIT vraagt de golffunctie in één stap. De twee onderdelen hieronder zijn onze manier om dat op te splitsen.
+
+<Part label="a" points={4}>
+
+Toon aan dat de exponent met $\hat x$ en $\hat p$ kan worden geschreven als
+
+<Formula label="De exponent uitgedrukt in plaats en impuls" tex="\alpha\,\hat a^\dagger - \alpha^*\hat a = \frac{i}{\hbar}\bigl(p_0\,\hat x - x_0\,\hat p\bigr)" cite="reading1" at="eq. (4.85)" />
+
+(De aantekeningen geven dit resultaat en laten de berekening aan deze opgavenset over.)
+
+<Hint>
+
+Schrijf $\hat a$ en $\hat a^\dagger$ met $\hat x$ en $\hat p$. Met de lengte $d$ zijn ze $\frac{1}{\sqrt 2}\left(\frac{\hat x}{d} \pm \frac{i\,d\,\hat p}{\hbar}\right)$.
+
+</Hint>
+
+<Hint>
+
+Verzamel de termen met $\hat x$ en die met $\hat p$. Ze bevatten $\alpha - \alpha^*$ en $\alpha + \alpha^*$: twee keer het imaginaire deel maal $i$, en twee keer het reële deel.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Vul de verlagings- en verhogingsoperator in, uitgedrukt in $\hat x$ en $\hat p$. Het reële deel van $\alpha$ komt bij $\hat p$ terecht, het imaginaire deel bij $\hat x$.
+
+<Step title="De operatoren met de lengte d">
+
+Uit de verlagingsoperator (aantekeningen, vergelijking (1.17)) en $d^2 = \hbar/(m\omega)$:
+
+<Formula label="Verlagings- en verhogingsoperator met de oscillatorlengte" tex="\hat a = \frac{1}{\sqrt 2}\Bigl(\frac{\hat x}{d} + \frac{i\,d\,\hat p}{\hbar}\Bigr), \qquad \hat a^\dagger = \frac{1}{\sqrt 2}\Bigl(\frac{\hat x}{d} - \frac{i\,d\,\hat p}{\hbar}\Bigr)" cite="mit" at="Problem 7, p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Termen verzamelen">
+
+<Formula label="De exponent uitgewerkt" tex="\alpha\,\hat a^\dagger - \alpha^*\hat a = \frac{\alpha - \alpha^*}{\sqrt 2\,d}\,\hat x - \frac{i\,d\,(\alpha + \alpha^*)}{\sqrt 2\,\hbar}\,\hat p = \frac{i\,p_0}{\hbar}\,\hat x - \frac{i\,x_0}{\hbar}\,\hat p" cite="mit" at="Problem 7, p. 3 (our own solution)" />
+
+De laatste stap gebruikt $\alpha - \alpha^* = 2i\,\frac{p_0d}{\sqrt 2\hbar}$ en $\alpha + \alpha^* = 2\,\frac{x_0}{\sqrt 2 d}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De exponent is $i$ maal een hermitische (Hermitian) operator, dus de exponentiële functie is unitair en de toestand blijft genormeerd. Voor $p_0 = 0$ is hij $-i\,x_0\hat p/\hbar$: de exponent van de translatieoperator (translation operator) die een toestand over $x_0$ verschuift, zoals in de les.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bereken de golffunctie $\psi_\alpha(x) = \langle x|\alpha\rangle$. Aan je resultaat moet je direct kunnen zien dat het genormeerd is, en het kan worden geschreven met de golffunctie van de grondtoestand van de oscillator, $\psi_0(x) = \langle x|0\rangle$. Schrijf het als
+
+<Formula label="De vorm van de golffunctie" tex="\psi_\alpha(x) = e^{i\eta(x)}\,\psi_0(x - x_0)" cite="mit" at="Problem 7, p. 3 (our way of writing the answer)" />
+
+met een reële fase $\eta(x)$, en geef $\eta(x)$: die ligt volledig vast, inclusief het constante deel, door de definitie van $|\alpha\rangle$ hierboven. Geef daarna (onze toevoeging) de kansdichtheid (probability density) $|\psi_\alpha(x)|^2$ uitgeschreven, met $x$, $x_0$ en $d$.
+
+<Hint>
+
+De exponent van onderdeel (a) is een som van twee operatoren die niet commuteren. Hun commutator is een getal, dus de regel $e^{X+Y} = e^X e^Y e^{-\frac{1}{2}[X, Y]}$ uit de les over coherente toestanden is van toepassing.
+
+</Hint>
+
+<Hint>
+
+Kies $X = i\,p_0\hat x/\hbar$ en $Y = -i\,x_0\hat p/\hbar$. Dan is $e^Y$ de translatieoperator, die als eerste op $|0\rangle$ werkt, en $e^X$ werkt op de bra $\langle x|$ als een getal.
+
+</Hint>
+
+<Answer id="p7-eta" label="$\eta(x) =$" expr="p0*(x - x0/2)/hbar"
+  vars={{ p0: [0.5, 2], x: [-1, 2], x0: [0.5, 1.5], hbar: [0.5, 2] }}
+  names={{ p0: "p_0", x0: "x_0", hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "p0*x/hbar", hint: "Er ontbreekt een constante fase. De exponentiële functie van een som is niet het product van de exponentiële functies: de commutator van de twee termen voegt de factor e^(−[X, Y]/2) toe." },
+    { expr: "p0*(x - x0)/hbar", hint: "De constante is de helft hiervan: de extra factor is e^(−[X, Y]/2), met [X, Y] = i p₀x₀/ħ." },
+    { expr: "p0*(x + x0/2)/hbar", hint: "Het teken van de constante is omgekeerd. Met X = i p₀x/ħ en Y = −i x₀p/ħ is [X, Y] = +i p₀x₀/ħ, en de factor is e^(−[X, Y]/2)." }
+  ]} />
+
+<Answer id="p7-dens" label="$|\psi_\alpha(x)|^2 =$" expr="exp(-(x - x0)^2/d^2)/(sqrt(pi)*d)"
+  vars={{ x: [-1, 2], x0: [0.5, 1.5], d: [0.6, 1.5] }}
+  names={{ x0: "x_0" }}
+  mistakes={[
+    { expr: "exp(-(x - x0)^2/(2*d^2))/(sqrt(pi)*d)", hint: "Die exponent is die van de golffunctie. Kwadrateren van de golffunctie verdubbelt de exponent." },
+    { expr: "exp(-x^2/d^2)/(sqrt(pi)*d)", hint: "Dat is de dichtheid van de grondtoestand zelf, gecentreerd op 0. De coherente toestand is gecentreerd op x₀." },
+    { expr: "exp(-(x - x0)^2/d^2)", hint: "De integraal van de dichtheid moet 1 zijn: de Gaussische functie e^(−(x − x₀)²/d²) heeft de oppervlakte √π d." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Splits de exponentiële functie in een translatie over $x_0$, een fase $e^{ip_0x/\hbar}$ die de impuls $p_0$ geeft, en een constante fase uit hun commutator. De translatie verschuift de Gaussische functie van de grondtoestand, en de fasen veranderen haar grootte niet.
+
+<Step title="De exponentiële functie splitsen">
+
+Met $X = \frac{i}{\hbar}p_0\hat x$ en $Y = -\frac{i}{\hbar}x_0\hat p$ is de commutator een getal,
+
+<Formula label="De commutator van de twee termen" tex="[X, Y] = \frac{i\,p_0}{\hbar}\cdot\frac{-i\,x_0}{\hbar}\,[\hat x, \hat p] = \frac{p_0x_0}{\hbar^2}\,i\hbar = \frac{i\,p_0x_0}{\hbar}" cite="mit" at="Problem 7, p. 3 (our own solution)" />
+
+dus de regel voor zulke exponentiële functies is van toepassing,
+
+<Formula label="Exponentiële functie van een som als de commutator een getal is" tex="e^{X + Y} = e^X\,e^Y\,e^{-\frac{1}{2}[X, Y]}" cite="reading1" at="eq. (4.49)" />
+
+en de toestand is
+
+<Formula label="De coherente toestand gesplitst in drie factoren" tex="|\alpha\rangle = e^{-i p_0x_0/(2\hbar)}\;e^{i p_0\hat x/\hbar}\;e^{-i x_0\hat p/\hbar}\,|0\rangle" cite="mit" at="Problem 7, p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De golffunctie">
+
+Laat $\langle x|$ erop werken. Op deze bra is $\hat x$ het getal $x$. De laatste exponentiële functie is de translatieoperator $T_{x_0}$, die een golffunctie over $x_0$ verschuift:
+
+<Formula label="Een golffunctie verschuiven" tex="\langle x|\,T_{x_0}\,|\psi\rangle = \psi(x - x_0), \qquad T_{x_0} = e^{-i\hat p\,x_0/\hbar}" cite="reading1" at="eqs. (4.1) and (4.13)" />
+
+Dus
+
+<Formula label="Golffunctie van de coherente toestand" tex="\psi_\alpha(x) = \exp\left[\frac{i\,p_0}{\hbar}\Bigl(x - \frac{x_0}{2}\Bigr)\right]\psi_0(x - x_0), \qquad \psi_0(x) = \frac{1}{\pi^{1/4}\sqrt d}\,e^{-x^2/(2d^2)}" cite="reading1" at="eq. (1.42) for the ground state; our own solution" />
+
+dat wil zeggen $\eta(x) = \frac{p_0}{\hbar}\left(x - \frac{x_0}{2}\right)$. De golffunctie van de grondtoestand uit de aantekeningen, $\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-m\omega x^2/(2\hbar)}$, is hier geschreven met $d$.
+
+</Step>
+
+<Step title="De kansdichtheid">
+
+De fase heeft grootte 1, dus
+
+<Formula label="Kansdichtheid van de coherente toestand" tex="|\psi_\alpha(x)|^2 = \psi_0(x - x_0)^2 = \frac{1}{\sqrt\pi\,d}\,e^{-(x - x_0)^2/d^2}" cite="mit" at="Problem 7, p. 3 (our own addition)" />
+
+Aan de golffunctie zie je direct dat ze genormeerd is: ze is een fase maal de genormeerde grondtoestand, verschoven.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De dichtheid is de Gaussische functie van de grondtoestand, gecentreerd op $x_0$, dus $\langle\hat x\rangle = x_0$. De fase neemt langs $x$ toe met $p_0/\hbar$ per lengte-eenheid, het kenmerk van de gemiddelde impuls $p_0$. Beide kloppen met de les: $\langle\hat x\rangle = \sqrt 2\,d\,\text{Re}\,\alpha$ en $\langle\hat p\rangle = \frac{\sqrt 2\,\hbar}{d}\,\text{Im}\,\alpha$. De andere volgorde van de twee exponentiële functies geeft dezelfde golffunctie: $e^Y e^X e^{+\frac{1}{2}[X, Y]}$ vermenigvuldigt eerst $\psi_0(x)$ met $e^{ip_0x/\hbar}$, verschuift daarna alles over $x_0$ naar $e^{ip_0(x - x_0)/\hbar}\psi_0(x - x_0)$, en de constante $e^{+ip_0x_0/(2\hbar)}$ brengt de fase terug op $\frac{p_0}{\hbar}(x - \frac{x_0}{2})$. Ook het constante deel van de fase heeft een betekenis: daarmee is de overlap $\langle 0|\alpha\rangle = \int\psi_0\,\psi_\alpha\,dx$ het reële, positieve getal $e^{-|\alpha|^2/2}$ uit de aantekeningen (vergelijking (4.78)).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
