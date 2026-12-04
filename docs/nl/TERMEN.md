@@ -4065,7 +4065,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 16 and Problem Sets 1 to 5 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 16 and Problem Sets 1 to 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4155,3 +4155,9 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | Gaussian random field; window function; collapsed fraction; collapse threshold | het Gaussische stochastische veld; de vensterfunctie; de ineengestorte fractie; de ineenstortingsdrempel | | press-schechter |
 | excursion-set approach; random walk; cloud-in-cloud problem; fudge factor | de excursieverzamelingsmethode; de toevalsbeweging; het wolk-in-wolkprobleem; de correctiefactor ("fudge factor") | | press-schechter |
 | N-body simulations; fitting formula; Lagrangian radius; mergers; et al. | N-deeltjessimulaties; de fitformule; de lagrangiaanse straal; de samensmeltingen; en anderen | | press-schechter |
+| excursion-set formalism (a set says "formalism") | het excursieverzamelingsformalisme; "approach" stays de excursieverzamelingsmethode | one word per page | 8-902-problem-set-6 |
+| spherical top hat; top-hat window; a top hat in real space | het bolvormige blokprofiel; het blokvenster; een blokfunctie in de gewone ruimte | | 8-902-problem-set-6 |
+| cooling time; cooling function; cooling rate; cooling curves | de afkoeltijd; de koelfunctie; de afkoelsnelheid; de koelkrommen | | 8-902-problem-set-6 |
+| virial temperature; dynamical time; fully ionised; gravitational potential energy | de viriaaltemperatuur; de dynamische tijd; volledig geïoniseerd; de gravitatie-energie (main list) | | 8-902-problem-set-6 |
+| plain Press–Schechter; barrier; first crossing; reflection argument; merger histories; underdense | de gewone methode van Press en Schechter; de barrière; de eerste overschrijding; het spiegelingsargument; de samensmeltingsgeschiedenissen; onderdicht | | 8-902-problem-set-6 |
+| sharp cut in Fourier space; Julian years; due date; virialised (of a sphere) | een scherpe afsnijding in de Fourierruimte; juliaanse jaren; de inleverdatum; "komt in evenwicht" (never "tot rust") | | 8-902-problem-set-6 |
