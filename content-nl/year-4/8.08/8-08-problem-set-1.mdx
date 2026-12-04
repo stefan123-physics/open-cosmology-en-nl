@@ -1,0 +1,880 @@
+---
+translatedFrom: "a438d2744b63"
+status: reviewed
+title: "Opgavenset 1: toestanden tellen, een hangende keten, een entropische veer en een gas in een gravitatieveld"
+summary: "Vier opgaven uit de eerste week van 8.08. De toestanden van een vaste stof van Einstein (Einstein solid) tellen en haar temperatuur (temperature) uit de entropie (entropy) vinden; een keten (chain) van N schakels (links) die een gewicht draagt, behandeld als een geïsoleerd systeem (isolated system), waarvan de entropie en de temperatuur de lengte bepalen; dezelfde keten zonder het gewicht in een warmtebad (heat bath), waarvan de vrije energie (free energy) een spankracht (tension) geeft die evenredig is met de lengte, en waarvan de arbeid (work) als warmte (heat) in het bad terechtkomt; en een ideaal gas (ideal gas) in een hoge kolom onder invloed van de zwaartekracht, waarvan de toestandssom (partition function) de gemiddelde energie (mean energy), de gemiddelde hoogte en de druk (pressure) op de bodem geeft."
+---
+
+Deze set oefent de eerste week van de cursus: het tellen van toestanden en de entropie $S = k_B\ln\Gamma$ uit het [supplement over statistische ensembles](/courses/8-08/counting-states-spins-ideal-gas), en [het kanonieke ensemble (canonical ensemble) en de vrije energie](/courses/8-08/canonical-ensemble-free-energy) van hoofdstuk I, met zijn [uitgerekte keten en ideale gas](/courses/8-08/information-equipartition-ideal-gas). De opgaven volgen Problem Set 1 van MIT van 2 februari 2005, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf.
+
+Op een aantal punten wijkt deze set af van het blad van MIT. De inleverdatum is weggelaten. De Opgaven 1 en 4 van MIT zijn alleen verwijzingen naar opgaven in een leerboek (*Statistical Mechanics* van Huang), aangeduid met een nummer, zonder titel. Het leerboek wordt hier niet gebruikt: **de Opgaven 1 en 4 zijn onze eigen opgaven**, over onderwerpen uit de eerste week: het tellen van de toestanden van een vaste stof van Einstein, en het kanonieke ensemble van een gas in een gravitatieveld (gravitational field). Ook de Opgaven 2 en 3 van MIT verwijzen naar een opgave uit het leerboek, maar MIT vervangt de vragen daarvan door eigen vragen, de onderdelen (a) tot en met (d), over een hangende keten (hanging chain) van $N$ schakels met lengte $a$. **De opzet van de keten in de Opgaven 2 en 3 is van ons**, zo gekozen dat de vragen van MIT erop van toepassing zijn; de vragen zijn van MIT, herschreven. Onze toevoegingen daaraan zijn gemarkeerd waar ze staan: de uitgewerkte getallen van Opgave 2(a), onderdeel (e) van Opgave 2, en de getallen voor het polymeer (polymer) en de getalvakken van de Opgaven 3(c) en 3(d). Ook de keuzevakken van de Opgaven 3(a) en 3(d) zijn van ons.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat; geef haar als decimaal getal. Een formulevak neemt gewone tekst aan, bijvoorbeeld `q*log(N) - N`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Schrijf de symbolen precies zoals het vak ze noemt: `kB` staat voor $k_B$, `lam` voor $\lambda$, `sigma` voor $\sigma$, en `log` voor de natuurlijke logaritme (natural logarithm); de andere letters (`N`, `q`, `y`, `L`, `a`, `m`, `g`, `T`) typ je zoals ze zijn.
+
+Het blad van MIT geeft geen punten, dus de punten hier zijn van ons: 25 voor elke opgave, 100 punten in totaal. Onderdelen waarin je iets moet aantonen, hebben geen vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de aantekeningen van Wen. $k_B$ is de constante van Boltzmann (Boltzmann's constant), $T$ de temperatuur en $\beta = 1/k_BT$. $\Gamma$ is een aantal toestanden (number of states), $S = k_B\ln\Gamma$ de entropie, $Q$ de toestandssom en $A$ de vrije energie. Twee uitkomsten uit de aantekeningen worden overal gebruikt: de temperatuur van een geïsoleerd systeem volgt uit zijn entropie als functie van zijn energie,
+
+<Formula label="Temperatuur uit de entropie" tex="\frac1T = \frac{\partial S(E)}{\partial E}" cite="reading2" at="Section 1.2.2, pp. 3–4, Eqs. (1.2.12)–(1.2.13)" />
+
+en een systeem in een warmtebad heeft de vrije energie en de gemiddelde energie
+
+<Formula label="Vrije energie en gemiddelde energie uit de toestandssom" tex="Q = \sum_n e^{-E_n/k_BT}, \qquad A = -k_BT\ln Q, \qquad \bar E = -\frac{\partial}{\partial\beta}\ln Q" cite="reading1" at="p. 2, point ③; p. 3, point ⓑ; p. 4, point ⓑ" />
+
+Voor grote getallen volstaat de formule van Stirling (Stirling's formula), $\ln n! \approx n\ln n - n$ (de aantekeningen geven de volgende termen in supplement 1, vergelijking (1.2.5)).
+
+## Opgave 1
+
+<Exercise id="p1" title="De toestanden van een vaste stof van Einstein tellen (onze eigen opgave)" points={25} mit="Problem 1">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek. De opgave hieronder is van onszelf, over het tellen van toestanden en de temperatuur van een geïsoleerd systeem.
+
+Een eenvoudig model van een vaste stof (dat van Einstein) behandelt haar als $N$ onafhankelijke harmonische quantumoscillatoren (quantum harmonic oscillators), allemaal met dezelfde hoekfrequentie (angular frequency) $\omega$. Een oscillator in zijn $n$-de niveau (level) heeft de energie $(n + \frac12)\hbar\omega$, met $n = 0, 1, 2, \ldots$ De vaste stof is geïsoleerd, met totale energie
+
+<Formula label="Energie van de vaste stof van Einstein" tex="E = \left(q + \frac N2\right)\hbar\omega, \qquad q = n_1 + n_2 + \cdots + n_N" cite="mit" at="Problem 1, p. 1 (our own problem)" />
+
+zodat $q$ quanta met energie $\hbar\omega$ over de oscillatoren verdeeld zijn. Een toestand van de vaste stof is een rij $(n_1, n_2, \ldots, n_N)$.
+
+<Part label="a" points={4}>
+
+Neem een heel kleine vaste stof van $N = 3$ oscillatoren die $q = 4$ quanta delen. Hoeveel toestanden heeft ze?
+
+<Hint>
+
+Orden de toestanden naar de waarde van $n_1$. Als $n_1 = 0$, delen de andere twee oscillatoren 4 quanta: op hoeveel manieren?
+
+</Hint>
+
+<Hint>
+
+Twee oscillatoren kunnen $k$ quanta op $k + 1$ manieren delen. Tel dit op voor $n_1 = 0$ tot en met $4$.
+
+</Hint>
+
+<Answer id="p1-count" label="Aantal toestanden:" value="15" tolerance="0" calc="p1-count" />
+
+<Solution>
+
+**Het idee.** Tel de rijen van drie gehele getallen die samen 4 zijn.
+
+<Step title="Tel naar de eerste oscillator">
+
+Als $n_1 = k$, delen de andere twee $4 - k$ quanta, en dat kan op $5 - k$ manieren ($n_2 = 0, 1, \ldots, 4 - k$). Het aantal toestanden is dus $5 + 4 + 3 + 2 + 1 = 15$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een tweede telling: schrijf de 4 quanta als 4 stippen en scheid de drie oscillatoren door 2 streepjes, zodat twee stippen, een streepje, één stip, een streepje en één stip staan voor $(2, 1, 1)$. Elke toestand is één rangschikking van 4 stippen en 2 streepjes op een rij van 6, en daarvan zijn er $\binom{6}{2} = 15$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Neem nu willekeurige $N$ en $q$. Hoeveel toestanden $\Gamma(q, N)$ heeft de vaste stof?
+
+<Hint>
+
+Gebruik de tweede telling van onderdeel (a): $q$ stippen en $N - 1$ streepjes op een rij. Welke plaatsen nemen de streepjes in?
+
+</Hint>
+
+<Answer id="p1-gamma" label="$\Gamma(q, N) =$" choices={["N^q, omdat elk quantum naar elk van de N oscillatoren kan", "(q + N)!/(q! N!)", "(q + N − 1)!/[q! (N − 1)!]", "q!/[N! (q − N)!]"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De quanta hebben geen label: een toestand zegt alleen hoeveel quanta elke oscillator heeft. Tel dus rangschikkingen van gelijke stippen en streepjes.
+
+<Step title="Stippen en streepjes">
+
+De $q$ quanta en de $N - 1$ scheidingswanden tussen naburige oscillatoren vormen een rij van $q + N - 1$ plaatsen. Een toestand is een keuze van de $N - 1$ plaatsen waar een wand staat:
+
+<Formula label="Aantal toestanden van de vaste stof van Einstein" tex="\Gamma(q, N) = \binom{q + N - 1}{q} = \frac{(q + N - 1)!}{q!\,(N - 1)!}" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $N = 3$, $q = 4$ geeft dit $6!/(4!\,2!) = 15$, zoals in onderdeel (a). De andere keuzes geven 81, 35 en 4. $N^q$ telt de quanta alsof ze een label hadden; $(q + N)!/(q!\,N!)$ heeft één wand te veel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Laat $q$ en $N$ allebei groot zijn. Gebruik de formule van Stirling, en vervang $q + N - 1$ door $q + N$ en $N - 1$ door $N$, om de entropie $S/k_B$ te vinden als functie van $q$ en $N$.
+
+<Hint>
+
+Neem de logaritme van $\Gamma$: $\ln(q + N)! - \ln q! - \ln N!$. Pas $\ln n! \approx n\ln n - n$ toe op elke term.
+
+</Hint>
+
+<Hint>
+
+De termen $-n$ vallen tegen elkaar weg, omdat $(q + N) - q - N = 0$.
+
+</Hint>
+
+<Answer id="p1-s" label="$S/k_B =$" expr="(q + N)*log(q + N) - q*log(q) - N*log(N)"
+  vars={{ q: [50, 500], N: [50, 500] }}
+  names={{ q: "q", N: "N" }}
+  mistakes={[
+    { expr: "q*log(q) + N*log(N) - (q + N)*log(q + N)", hint: "Dat is min de entropie: het is negatief, maar de logaritme van een aantal toestanden groter dan 1 is positief. De faculteit in de teller, (q + N)!, komt erin met een plusteken." },
+    { expr: "q*log((q + N)/q)", hint: "Dat is maar een van de twee delen. De volledige uitkomst kun je schrijven als q ln((q + N)/q) + N ln((q + N)/N): de tweede term ontbreekt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De entropie is de logaritme van de telling van onderdeel (b); de formule van Stirling maakt van de faculteiten gladde functies.
+
+<Step title="De formule van Stirling">
+
+Met de vervangingen is $S/k_B = \ln(q + N)! - \ln q! - \ln N!$. Elke term is $n\ln n - n$, en de drie termen $-n$ vallen tegen elkaar weg:
+
+<Formula label="Entropie van de vaste stof van Einstein" tex="\frac{S}{k_B} = (q + N)\ln(q + N) - q\ln q - N\ln N = q\ln\frac{q + N}{q} + N\ln\frac{q + N}{N}" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Beide termen van de tweede vorm zijn positief, en de uitdrukking is symmetrisch in $q$ en $N$, net als de telling met $q$ stippen en $N$ streepjes. Voor $q = N = 1000$ geeft ze $2000\ln 2 = 1386.3$, tegenover de exacte waarde $\ln[1999!/(1000!\,999!)] = 1381.6$: het verschil, ongeveer 5, groeit maar als $\ln N$, terwijl de entropie groeit als $N$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={6}>
+
+Gebruik $1/T = \partial S/\partial E$ om het gemiddelde aantal quanta per oscillator, $q/N$, te vinden als functie van $y = \hbar\omega/k_BT$.
+
+<Hint>
+
+Volgens de formule voor de energie is $dE = \hbar\omega\,dq$ bij vaste $N$. Dus $1/T = (1/\hbar\omega)\,\partial S/\partial q$.
+
+</Hint>
+
+<Hint>
+
+De afgeleide van $S/k_B$ naar $q$ is één enkele logaritme. Stel haar gelijk aan $y$ en los op naar $q/N$.
+
+</Hint>
+
+<Answer id="p1-nbar" label="$q/N =$" expr="1/(exp(y) - 1)"
+  vars={{ y: [0.3, 3] }}
+  names={{ y: "y" }}
+  mistakes={[
+    { expr: "exp(-y)", hint: "Dat is de Boltzmannfactor van één quantum. Die ligt alleen bij lage temperatuur dicht bij het antwoord, voor y veel groter dan 1, waar q/N klein is; bij hoge temperatuur blijft hij onder 1, terwijl het aantal quanta per oscillator onbegrensd groeit." },
+    { expr: "1/y", hint: "Dat is de limiet voor hoge temperatuur, y veel kleiner dan 1, waar elke oscillator ongeveer k_BT aan energie heeft (equipartitie). Los in plaats daarvan ln((q + N)/q) = y exact op." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De temperatuur meet hoe snel de entropie groeit als er quanta bijkomen.
+
+<Step title="De afgeleide">
+
+Uit onderdeel (c) volgt $\partial(S/k_B)/\partial q = \ln(q + N) + 1 - \ln q - 1 = \ln\frac{q + N}{q}$. Dus
+
+<Formula label="Temperatuur van de vaste stof van Einstein" tex="\frac{1}{T} = \frac{1}{\hbar\omega}\,\frac{\partial S}{\partial q} = \frac{k_B}{\hbar\omega}\ln\frac{q + N}{q}" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Los op naar $q/N$">
+
+$\ln(1 + N/q) = y$ geeft $N/q = e^y - 1$, dus
+
+<Formula label="Gemiddeld aantal quanta per oscillator" tex="\frac qN = \frac{1}{e^{\hbar\omega/k_BT} - 1}, \qquad E = N\hbar\omega\left(\frac12 + \frac{1}{e^{\hbar\omega/k_BT} - 1}\right)" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+Dit is het gemiddelde bezettingsgetal van Planck (Planck's mean occupation number), hier gevonden met alleen tellen. Het kanonieke ensemble geeft dezelfde uitkomst voor één oscillator in een warmtebad.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij hoge temperatuur, $y \ll 1$, is $e^y - 1 \approx y$ en $q/N \approx k_BT/\hbar\omega$: elke oscillator heeft de energie $k_BT$, de klassieke waarde voor een kinetische en een potentiële kwadratische term (quadratic term). Bij lage temperatuur, $y \gg 1$, is $q/N \approx e^{-y}$: de quanta verdwijnen exponentieel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={4}>
+
+Wat is het gemiddelde aantal quanta per oscillator voor een vaste stof bij de temperatuur waarbij $\hbar\omega = 0.8\,k_BT$ (ons getal)? Geef het op drie decimalen.
+
+<Hint>
+
+Vul $y = 0.8$ in in onderdeel (d). Gebruik geen van de twee limieten: $y = 0.8$ is groot noch klein.
+
+</Hint>
+
+<Answer id="p1-num" label="$q/N =$" value="0.816" tolerance="1%" calc="p1-num" />
+
+<Solution>
+
+**Het idee.** Reken de exacte uitkomst van onderdeel (d) uit.
+
+<Step title="Het getal">
+
+$e^{0.8} = 2.2255$, dus $q/N = 1/1.2255 = 0.816$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De twee limieten geven $1/y = 1.25$ en $e^{-y} = 0.449$; de echte waarde ligt ertussen, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Een hangende keten met een gewicht, als geïsoleerd systeem" points={25} mit="Problem 2">
+
+Het blad van MIT verwijst hier naar een opgave uit het leerboek, maar stelt zijn eigen vier vragen, (a) tot en met (d), over een hangende keten. De opzet hieronder is van ons, zodat de vragen van MIT erop van toepassing zijn; de vragen zijn van MIT.
+
+Een keten van $N$ schakels, elk met lengte $a$, hangt aan een haak in het plafond. De scharnieren zijn vrij en de keten is eendimensionaal: elke schakel wijst recht omlaag of recht omhoog. De schakels hebben geen massa. Aan het onderste uiteinde hangt een gewicht met massa $m$. Als $N_d$ schakels omlaag wijzen en $N_u$ omhoog, is de lengte van de keten, omlaag gemeten van de haak tot het gewicht,
+
+<Formula label="Lengte van de hangende keten" tex="L = (N_d - N_u)\,a, \qquad N_d + N_u = N" cite="mit" at="Problem 2, p. 1 (our own setup)" />
+
+Neem de potentiële energie (potential energy) van het gewicht nul als het op de hoogte van de haak is, en verwaarloos zijn beweging: de energie van de keten met haar gewicht is de potentiële energie van het gewicht, en die hangt alleen van $L$ af. De keten en het gewicht vormen samen een geïsoleerd systeem. Neem aan, zoals MIT vraagt, dat het plafond de keten niet tegenhoudt, zodat schakels ook voorbij de haak omhoog mogen wijzen.
+
+<Part label="a" points={5}>
+
+Hoeveel toestanden heeft de keten als haar lengte $L$ is? Schrijf het met $N$, $L$ en $a$. Ter controle (onze getallen): hoeveel toestanden zijn er voor $N = 12$ en $L = 4a$?
+
+<Hint>
+
+Een lengte legt $N_d$ en $N_u$ vast. Los ze op uit de twee vergelijkingen van de opzet.
+
+</Hint>
+
+<Hint>
+
+Tel dan op hoeveel manieren je kunt kiezen welke $N_u$ van de $N$ schakels omhoog wijzen.
+
+</Hint>
+
+<Answer id="p2-count" label="Aantal toestanden voor $N = 12$, $L = 4a$:" value="495" tolerance="0" calc="p2-count" />
+
+<Solution>
+
+**Het idee.** Een toestand is een rij van $N$ richtingen. De lengte bepaalt hoeveel er van elke richting zijn, maar niet welke schakels dat zijn.
+
+<Step title="Tellen">
+
+Uit $N_d + N_u = N$ en $N_d - N_u = L/a$ volgt $N_d = \frac12(N + L/a)$ en $N_u = \frac12(N - L/a)$. Het aantal toestanden is het aantal manieren om de $N_u$ schakels te kiezen die omhoog wijzen:
+
+<Formula label="Aantal toestanden van de keten" tex="\Gamma(L) = \binom{N}{N_u}, \qquad N_d = \frac12\left(N + \frac La\right), \quad N_u = \frac12\left(N - \frac La\right)" cite="mit" at="Problem 2(a), p. 1 (our own solution)" />
+
+Deze binomiaalcoëfficiënt (binomial coefficient) is $N!$ gedeeld door de faculteiten van $N_d$ en $N_u$. Hij is nul tenzij $N + L/a$ een even geheel getal tussen $0$ en $2N$ is.
+
+</Step>
+
+<Step title="De getallen">
+
+Voor $N = 12$, $L = 4a$: $N_d = 8$, $N_u = 4$ en $\Gamma = 12!/(8!\,4!) = (12 \cdot 11 \cdot 10 \cdot 9)/24 = 495$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Opgeteld over alle lengten moet $\Gamma(L)$ het getal $2^N$ geven, het aantal van alle rijen van richtingen, en dat doet het volgens het binomium van Newton (binomial theorem). De grootste $\Gamma$ hoort bij $L = 0$; de volledig gestrekte keten, $L = Na$, heeft één enkele toestand.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bepaal de entropie en de energie van de keten als haar lengte $L$ is. Neem $N$ groot en $L \ll Na$, zoals MIT doet, en houd de entropie bij tot op orde $L^2$.
+
+<Hint>
+
+Schrijf $N_d = \frac N2(1 + x)$ en $N_u = \frac N2(1 - x)$ met $x = L/Na$, en pas de formule van Stirling toe op $\ln\Gamma$.
+
+</Hint>
+
+<Hint>
+
+Je zou moeten uitkomen op $S/k_B = N\ln 2 - \frac N2\left[(1 + x)\ln(1 + x) + (1 - x)\ln(1 - x)\right]$. Ontwikkel de factor tussen de rechte haken voor kleine $x$, met $\ln(1 + x) \approx x - x^2/2$.
+
+</Hint>
+
+<Answer id="p2-s" label="$S/k_B =$" expr="N*log(2) - L^2/(2*N*a^2)"
+  vars={{ N: [50, 200], L: [1, 5], a: [0.5, 1] }}
+  names={{ N: "N", L: "L", a: "a" }}
+  mistakes={[
+    { expr: "N*log(2) - L^2/(N*a^2)", hint: "De daling is twee keer te groot. De factor tussen de rechte haken, (1 + x) ln(1 + x) + (1 − x) ln(1 − x), is ongeveer x², en hij wordt vermenigvuldigd met N/2, niet met N." },
+    { expr: "N*log(2) - L^2/(2*N^2*a^2)", hint: "Die daling, x²/2 met x = L/Na, is de daling per schakel. Er zijn N schakels, dus de totale daling is N x²/2." }
+  ]} />
+
+<Answer id="p2-e" label="$E =$" expr="-m*g*L"
+  vars={{ m: [0.5, 2], g: [5, 15], L: [1, 5] }}
+  names={{ m: "m", g: "g", L: "L" }}
+  mistakes={[
+    { expr: "m*g*L", hint: "Controleer het teken: L wordt omlaag gemeten, dus een langere keten brengt het gewicht lager, en zijn potentiële energie neemt af als L groeit." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De entropie is $k_B$ maal de logaritme van de telling van onderdeel (a). Bijna alle toestanden hebben een lengte dicht bij nul, dus de entropie ligt dicht bij $Nk_B\ln 2$ en neemt kwadratisch af als de keten wordt uitgerekt.
+
+<Step title="De formule van Stirling">
+
+Met $\ln n! \approx n\ln n - n$ en $N_d = \frac N2(1 + x)$, $N_u = \frac N2(1 - x)$:
+
+<Formula label="Entropie van de keten" tex="\frac{S}{k_B} = \ln\Gamma \approx N\ln 2 - \frac N2\left[(1 + x)\ln(1 + x) + (1 - x)\ln(1 - x)\right], \qquad x = \frac{L}{Na}" cite="mit" at="Problem 2(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Kleine uitrekking">
+
+$(1 \pm x)\ln(1 \pm x) \approx \pm x + x^2/2$, dus de factor tussen de rechte haken is $x^2$ en
+
+<Formula label="Entropie van een iets uitgerekte keten" tex="S(L) \approx k_B\left(N\ln 2 - \frac{L^2}{2Na^2}\right)" cite="mit" at="Problem 2(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De energie">
+
+Het gewicht hangt een afstand $L$ onder de haak, dus
+
+<Formula label="Energie van de keten met haar gewicht" tex="E(L) = -mgL" cite="mit" at="Problem 2(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $L = 0$ is de entropie $Nk_B\ln 2$, de logaritme van alle $2^N$ toestanden, zoals bij de keten van Wen (hoofdstuk I, pagina 5): in de laagste orde kost het geen entropie om de lengte op nul vast te leggen. De kwadratische daling is de Gaussische vorm van de binomiale verdeling (binomial distribution), $\Gamma(L) \approx 2^N e^{-L^2/2Na^2}$ op een langzaam variërende factor na.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Bepaal de temperatuur $T$ van de keten als haar lengte $L$ is.
+
+<Hint>
+
+Zowel $S$ als $E$ hangt alleen van $L$ af. Gebruik de kettingregel (chain rule): $\partial S/\partial E = (dS/dL)/(dE/dL)$.
+
+</Hint>
+
+<Answer id="p2-t" label="$T =$" expr="N*m*g*a^2/(kB*L)"
+  vars={{ N: [50, 200], m: [0.5, 2], g: [5, 15], a: [0.5, 1], kB: [0.5, 2], L: [1, 5] }}
+  names={{ N: "N", m: "m", g: "g", a: "a", kB: "k_B", L: "L" }}
+  mistakes={[
+    { expr: "-N*m*g*a^2/(kB*L)", hint: "Het teken klopt niet. Zowel dS/dL als dE/dL is negatief voor L > 0, dus hun verhouding, 1/T, is positief." },
+    { expr: "N*m*g*a^2/(2*kB*L)", hint: "Dat is de helft van het antwoord, wat een entropiedaling van L²/(Na²) zou geven. De daling is L²/(2Na²), en de afgeleide daarvan is L/(Na²)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De temperatuur van een geïsoleerd systeem wordt bepaald door hoe zijn entropie verandert met zijn energie. Hier veranderen beide alleen via de lengte.
+
+<Step title="De kettingregel">
+
+$dS/dL = -k_BL/(Na^2)$ en $dE/dL = -mg$, dus
+
+<Formula label="Temperatuur van de hangende keten" tex="\frac1T = \frac{dS/dL}{dE/dL} = \frac{k_BL}{Nmga^2}, \qquad T = \frac{Nmga^2}{k_BL}" cite="mit" at="Problem 2(c), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: kg (m/s²) m²/(J/K · m) = K. Een korte keten is heet: bij een hoge temperatuur wint de entropie het van het gewicht, en de keten blijft verfrommeld rond $L = 0$. Omdat het plafond de keten niet tegenhoudt, mag $L$ ook negatief zijn (het gewicht boven de haak); dan is $T < 0$, de negatieve temperatuur (negative temperature) van een systeem waarvan het aantal toestanden afneemt als zijn energie toeneemt, zoals bij de spins uit het [supplement over statistische ensembles](/courses/8-08/counting-states-spins-ideal-gas).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Bepaal de lengte van de keten in termen van $T$. Toon aan dat de lengte, bij een vaste $T$ en een kleine kracht $mg$, evenredig is met de kracht.
+
+<Hint>
+
+Los onderdeel (c) op naar $L$.
+
+</Hint>
+
+<Answer id="p2-l" label="$L =$ (tot op de orde van onderdeel (b))" expr="N*m*g*a^2/(kB*T)"
+  vars={{ N: [50, 200], m: [0.5, 2], g: [0.5, 2], a: [0.5, 1], kB: [0.5, 2], T: [1, 3] }}
+  names={{ N: "N", m: "m", g: "g", a: "a", kB: "k_B", T: "T" }}
+  mistakes={[
+    { expr: "N*a*tanh(m*g*a/(kB*T))", hint: "Dat is de exacte uitkomst zonder de benadering voor kleine uitrekking, het onderwerp van onderdeel (e). Dit vak vraagt de vorm die uit onderdeel (b) volgt: ontwikkel de tanh voor een klein argument." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Keer de temperatuur om. De keten gedraagt zich dan als een veer waarvan de stijfheid door de temperatuur wordt bepaald.
+
+<Step title="Los op naar de lengte">
+
+<Formula label="Lengte van de keten bij temperatuur $T$" tex="L = \frac{Na^2}{k_BT}\,mg" cite="mit" at="Problem 2(d), p. 1 (our own solution)" />
+
+Bij vaste $T$ is dit evenredig met de kracht $mg$: de wet van Hooke (Hooke's law), met een veerconstante (spring constant) $k_BT/(Na^2)$ die toeneemt met de temperatuur.
+
+</Step>
+
+<Step title="Wanneer het geldt">
+
+De uitkomst kwam uit de entropie voor kleine uitrekking van onderdeel (b), dus ze vraagt $L \ll Na$, en dat is $mga \ll k_BT$: de arbeid die de kracht op één schakel verricht, is klein vergeleken met de thermische energie (thermal energy). Dat bedoelt MIT hier met een "kleine kracht".
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: m² N/J = m. Een warmere keten is korter bij hetzelfde gewicht, omdat de entropie, die $L = 0$ bevoordeelt, zwaarder weegt tegenover de energie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={4}>
+
+(Onze toevoeging.) Gebruik de volledige entropie van onderdeel (b), van vóór de ontwikkeling, en bepaal de exacte lengte. Wat is $L/a$ voor $N = 100$ en $mga = 0.5\,k_BT$? Geef het op twee decimalen.
+
+<Hint>
+
+Differentieer de factor tussen de rechte haken van de volledige entropie naar $x$. Je zou een logaritme van $(1 + x)/(1 - x)$ moeten krijgen.
+
+</Hint>
+
+<Hint>
+
+$\frac12\ln\frac{1 + x}{1 - x}$ is de inverse van de tangens hyperbolicus (hyperbolic tangent).
+
+</Hint>
+
+<Answer id="p2-exact" label="$L/a =$" value="46.21" tolerance="1%" calc="p2-exact" />
+
+<Solution>
+
+**Het idee.** Dezelfde kettingregel als in onderdeel (c), met de entropie in alle orden van $x$.
+
+<Step title="De exacte temperatuur">
+
+Uit de volledige entropie volgt $dS/dx = -\frac{Nk_B}{2}\ln\frac{1 + x}{1 - x} = -Nk_B\tanh^{-1}x$, en $dL = Na\,dx$, dus $dS/dL = -(k_B/a)\tanh^{-1}x$. Met $dE/dL = -mg$:
+
+<Formula label="Exacte lengte van de hangende keten" tex="\frac1T = \frac{k_B}{mga}\tanh^{-1}\frac{L}{Na}, \qquad L = Na\tanh\frac{mga}{k_BT}" cite="mit" at="Problem 2(e), our addition (our own solution)" />
+
+</Step>
+
+<Step title="De getallen">
+
+$L/a = 100\tanh 0.5 = 100 \times 0.46212 = 46.21$. De lineaire wet van onderdeel (d) zou $50$ geven, 8% te lang.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $mga \ll k_BT$ ligt de tanh dicht bij zijn kleine argument, en dat geeft onderdeel (d). Voor $mga \gg k_BT$ gaat $L \to Na$: de keten hangt recht, en geen kracht kan haar langer maken. Dit is dezelfde tanh als voor het magnetisch moment (magnetic moment) van spins in een veld; zie de wet van Curie (Curie's law) in het [supplement over statistische ensembles](/courses/8-08/counting-states-spins-ideal-gas).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="De keten zonder gewicht in een warmtebad" points={25} mit="Problem 3">
+
+Het blad van MIT verwijst naar dezelfde opgave uit het leerboek, nu met $m = 0$, en stelt zijn eigen vier vragen, (a) tot en met (d). We gebruiken de keten van Opgave 2 zonder het gewicht. Haar schakels hebben geen energie van welke soort ook, dus elke toestand van de keten heeft de energie nul. De keten is in contact met een warmtebad met temperatuur $T$, en haar uiteinden worden zo vastgehouden dat haar lengte $L$ is.
+
+<Part label="a" points={5}>
+
+Bepaal de toestandssom $Q(L)$ van de keten bij lengte $L$.
+
+<Hint>
+
+$Q$ is de som van $e^{-E_n/k_BT}$ over de toestanden waarin de keten kan zijn. Welke toestanden zijn dat bij een vaste lengte, en wat is $E_n$ voor elk ervan?
+
+</Hint>
+
+<Answer id="p3-q" label="$Q(L)$ is gelijk aan" choices={["2^N, het aantal van alle toestanden", "1, omdat elke toestand de energie nul heeft", "Γ(L)/2^N, de kans op de lengte L", "Γ(L), het aantal toestanden met lengte L"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Bij vaste lengte loopt de som alleen over de toestanden met die lengte, en elk ervan draagt $e^0 = 1$ bij.
+
+<Step title="De som">
+
+<Formula label="Toestandssom van de keten bij vaste lengte" tex="Q(L) = \sum_{n:\,\text{length } L} e^{-E_n/k_BT} = \sum_{n:\,\text{length } L} 1 = \Gamma(L) = \binom{N}{N_u}" cite="mit" at="Problem 3(a), p. 1 (our own solution)" />
+
+met $N_d$ en $N_u$ zoals in Opgave 2(a). Ze hangt niet van $T$ af: omdat elke $E_n = 0$, zijn de Boltzmannfactoren (Boltzmann factors) allemaal 1.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Als ook de lengte vrij was, zou de som over alle toestanden lopen en $2^N$ geven; $\Gamma(L)/2^N$ is dan de kans (probability) op de lengte $L$ in het bad.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bepaal de vrije energie $A(T, L)$ van de keten, voor grote $N$ en $L \ll Na$, tot op orde $L^2$.
+
+<Hint>
+
+$A = -k_BT\ln Q$, en $\ln\Gamma(L)$ heb je voor deze voorwaarden al in Opgave 2(b) gevonden.
+
+</Hint>
+
+<Answer id="p3-a" label="$A =$" expr="-kB*T*(N*log(2) - L^2/(2*N*a^2))"
+  vars={{ kB: [0.5, 2], T: [1, 3], N: [50, 200], L: [1, 5], a: [0.5, 1] }}
+  names={{ kB: "k_B", T: "T", N: "N", L: "L", a: "a" }}
+  mistakes={[
+    { expr: "kB*T*(N*log(2) - L^2/(2*N*a^2))", hint: "Het teken klopt niet: A = −k_BT ln Q. Met een positieve ln Q is de vrije energie negatief." },
+    { expr: "-kB*T*N*log(2)", hint: "Dat is −k_BT ln 2^N, de vrije energie als de lengte vrij is. Bij vaste lengte is Q gelijk aan Γ(L), dat afneemt als L groeit, dus A moet van L afhangen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Zonder energie is de vrije energie $A = E - ST$ gelijk aan $-ST$: ze bestaat helemaal uit entropie.
+
+<Step title="De vrije energie">
+
+<Formula label="Vrije energie van de keten" tex="A(T, L) = -k_BT\ln\Gamma(L) \approx -Nk_BT\ln 2 + \frac{k_BT\,L^2}{2Na^2}" cite="mit" at="Problem 3(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$A = -TS$ met de entropie van Opgave 2(b), zoals het hoort voor $E = 0$. Ze neemt toe met $L$: het uitrekken van de keten kost vrije energie, maar geen energie, zoals bij de keten van Wen (hoofdstuk I, pagina's 5–6).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={7}>
+
+De spankracht van de keten is $\tau = \partial A/\partial L$, zoals MIT haar definieert. Bepaal $\tau$, en toon aan dat de lengte bij een kleine spankracht evenredig is met $\tau$. Neem daarna (onze toevoeging) een polymeer van $N = 1000$ segmenten met lengte $a = 0.5$ nm bij $T = 300$ K, vastgehouden bij $L = 50$ nm: wat is de spankracht, in piconewton?
+
+<Formula label="Spankracht van de keten" tex="\tau = \frac{\partial A}{\partial L}" cite="mit" at="Problem 3(c), p. 1" />
+
+<Hint>
+
+Differentieer de uitkomst van onderdeel (b). Alleen de term met $L^2$ hangt van $L$ af.
+
+</Hint>
+
+<Hint>
+
+Voor de getallen: $k_BT$ is bij 300 K ongeveer $4.14 \times 10^{-21}$ J. Reken alle lengten in meter.
+
+</Hint>
+
+<Answer id="p3-tau" label="$\tau =$" expr="kB*T*L/(N*a^2)"
+  vars={{ kB: [0.5, 2], T: [1, 3], N: [50, 200], L: [1, 5], a: [0.5, 1] }}
+  names={{ kB: "k_B", T: "T", N: "N", L: "L", a: "a" }}
+  mistakes={[
+    { expr: "-kB*T*L/(N*a^2)", hint: "Het teken klopt niet. A neemt toe met L, dus ∂A/∂L is positief: je moet trekken om de keten uitgerekt te houden." },
+    { expr: "kB*T*L/(2*N*a^2)", hint: "Dat is de helft van het antwoord. De afgeleide van L²/2 is L: de 2 valt weg." }
+  ]} />
+
+<Answer id="p3-num" label="$\tau$ in pN:" value="0.828" tolerance="1%" calc="p3-num" />
+
+<Solution>
+
+**Het idee.** De spankracht is de helling van de vrije energie. Omdat de vrije energie helemaal uit entropie bestaat, is de kracht een entropische kracht (entropic force), zoals in een elastiekje (rubber band).
+
+<Step title="De spankracht">
+
+<Formula label="Spankracht van de keten bij kleine uitrekking" tex="\tau = \frac{k_BT}{Na^2}\,L, \qquad L = \frac{Na^2}{k_BT}\,\tau" cite="mit" at="Problem 3(c), p. 1 (our own solution)" />
+
+Dus $L \propto \tau$ voor kleine $\tau$, met dezelfde veerconstante $k_BT/(Na^2)$ als in Opgave 2(d), waar $mg$ de rol van $\tau$ speelde. De exacte helling van de vrije energie is $\tau = (k_BT/a)\tanh^{-1}(L/Na)$, en die is lineair zolang $L \ll Na$, dat wil zeggen zolang $\tau a \ll k_BT$.
+
+</Step>
+
+<Step title="De getallen">
+
+$k_BT = 1.380649 \times 10^{-23} \times 300$ J $= 4.142 \times 10^{-21}$ J en $Na^2 = 1000 \times (0.5 \times 10^{-9})^2$ m² $= 2.5 \times 10^{-16}$ m², dus $\tau = 4.142 \times 10^{-21} \times 50 \times 10^{-9}/(2.5 \times 10^{-16})$ N $= 8.28 \times 10^{-13}$ N $= 0.828$ pN.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De uitrekking is $L/Na = 0.1$, klein genoeg voor de lineaire wet (de exacte tanh-wet wijkt 0,3% af). Krachten van een fractie van een piconewton zijn wat een optisch pincet (optical tweezers) meet aan losse lange moleculen, waar zulke entropische veren worden waargenomen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={7}>
+
+Als we aan de keten trekken, verrichten we arbeid op haar, maar haar inwendige energie (internal energy) is altijd $U = 0$. Waar blijft de energie? Is energie nog steeds behouden? En dan (onze toevoeging): hoeveel warmte gaat er naar het bad als het polymeer van onderdeel (c) langzaam van $L = 0$ tot $L = 50$ nm wordt uitgerekt, in eenheden van $k_BT$?
+
+<Hint>
+
+De keten zit in een warmtebad. Als ze wordt uitgerekt, neemt haar entropie af. Wat moet er met de entropie van het bad gebeuren, en wat is daarvoor nodig?
+
+</Hint>
+
+<Hint>
+
+Integreer voor het getal $\tau\,dL$ van $0$ tot $L$, met de spankracht van onderdeel (c).
+
+</Hint>
+
+<Answer id="p3-where" label="De arbeid die op de keten wordt verricht" choices={["stroomt als warmte naar het warmtebad", "wordt als potentiële energie in de schakels opgeslagen", "gaat verloren: een entropische kracht behoudt de energie niet", "versnelt de schakels"]} answer={0} />
+
+<Answer id="p3-heat" label="Warmte naar het bad in eenheden van $k_BT$:" value="5.00" tolerance="1%" calc="p3-heat" />
+
+<Solution>
+
+**Het idee.** De eerste hoofdwet (first law) geldt voor de keten zoals voor al het andere. Omdat $U$ vastligt op nul, moet elke joule arbeid als warmte vertrekken, en het bad neemt die op.
+
+<Step title="Behoud van energie">
+
+Voor een langzame uitrekking bij vaste $T$ is $dU = \delta W - \delta Q_{\text{out}}$, met $\delta W = \tau\,dL$ de arbeid die op de keten wordt verricht en $\delta Q_{\text{out}}$ de warmte die ze aan het bad afgeeft. Omdat altijd $U = 0$,
+
+<Formula label="Arbeid en warmte voor de keten" tex="\delta Q_{\text{out}} = \tau\,dL = dA = -T\,dS" cite="mit" at="Problem 3(d), p. 1 (our own solution)" />
+
+De arbeid gaat als warmte naar het bad. De entropie van de keten neemt af met $-dS$, die van het bad neemt toe met $\delta Q_{\text{out}}/T = -dS$: bij een langzame uitrekking blijft de totale entropie gelijk, en energie is behouden. Wen geeft hetzelfde argument voor de volledig gestrekte keten (hoofdstuk I, pagina 6). Laat je de keten langzaam terugkrimpen, terwijl ze arbeid verricht op wat haar uiteinde vasthoudt, dan neemt ze dezelfde warmte weer op uit het bad. (Een echt elastiekje dat snel samentrekt, zonder tijd om warmte op te nemen, koelt juist af.)
+
+</Step>
+
+<Step title="De getallen">
+
+$W = \int_0^L\tau\,dL' = \frac{k_BT\,L^2}{2Na^2}$, dus $W/k_BT = (50 \times 10^{-9})^2/(2 \times 2.5 \times 10^{-16}) = 2.5 \times 10^{-15}/(5 \times 10^{-16}) = 5.00$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dit is gelijk aan $T$ maal de entropiedaling van Opgave 2(b), $k_B L^2/(2Na^2)$, in eenheden van $k_BT$: $5.00$. Het is klein vergeleken met $Nk_BT\ln 2 = 693\,k_BT$, wat het kost om de keten helemaal recht te trekken.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Een ideaal gas in een gravitatieveld (onze eigen opgave)" points={25} mit="Problem 4">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek. De opgave hieronder is van onszelf, over het kanonieke ensemble en het ideale gas van hoofdstuk I.
+
+$N$ identieke moleculen met massa $m$ vullen een zeer hoge verticale cilinder met een doorsnede (cross-section) van oppervlakte $\sigma$, in contact met een warmtebad met temperatuur $T$. De valversnelling $g$ wijst omlaag, en een molecuul op een hoogte $z \ge 0$ boven de bodem heeft de potentiële energie $mgz$. Neem de cilinder oneindig hoog, behandel het gas als klassiek en ideaal, en verwaarloos de inwendige bewegingen van de moleculen. Zoals in hoofdstuk I is de toestandssom van $N$ identieke moleculen zonder wisselwerking
+
+<Formula label="Toestandssom van $N$ identieke moleculen" tex="Q = \frac{Q_1^N}{N!}, \qquad Q_1 = \int\frac{d^3p\,d^3r}{h^3}\,e^{-\beta\varepsilon(\vec p, \vec r)}, \qquad \int\frac{dp}{h}\,e^{-\beta p^2/2m} = \frac{1}{\lambda}" cite="reading1" at="p. 11, point ⑦ (written here for one molecule with the energy ε)" />
+
+waarin $\varepsilon$ de energie van één molecuul is en $\lambda = \sqrt{2\pi\hbar^2/mk_BT}$ de thermische golflengte (thermal wavelength).
+
+<Part label="a" points={7}>
+
+Bepaal de toestandssom $Q_1$ van één molecuul, uitgedrukt in $\sigma$, $\lambda$, $k_B$, $T$, $m$ en $g$.
+
+<Hint>
+
+De energie is $\vec p^{\,2}/2m + mgz$. De integraal valt uiteen in drie integralen over de impuls (momentum), twee integralen dwars over de cilinder en één over de hoogte.
+
+</Hint>
+
+<Hint>
+
+De integraal van $e^{-\beta mgz}$ van $z = 0$ tot oneindig is een lengte. Welke?
+
+</Hint>
+
+<Answer id="p4-q1" label="$Q_1 =$" expr="sigma*kB*T/(m*g*lam^3)"
+  vars={{ sigma: [0.5, 2], kB: [0.5, 2], T: [1, 3], m: [0.5, 2], g: [0.5, 2], lam: [0.5, 1.5] }}
+  names={{ sigma: "\\sigma", kB: "k_B", T: "T", m: "m", g: "g", lam: "\\lambda" }}
+  mistakes={[
+    { expr: "sigma*m*g/(kB*T*lam^3)", hint: "De integraal over de hoogte staat ondersteboven: de integraal van e^(−mgz/k_BT) van 0 tot oneindig is k_BT/(mg), een lengte die groeit met de temperatuur." },
+    { expr: "sigma*kB*T/(m*g*lam^2)", hint: "Er ontbreekt een integraal over de impuls. Elk van de drie componenten van de impuls geeft een factor 1/λ, ook de verticale." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De energie is een som van termen in afzonderlijke variabelen, dus de integraal is een product van eendimensionale integralen.
+
+<Step title="De integralen">
+
+De drie integralen over de impuls geven $1/\lambda^3$, de twee dwars over de cilinder geven $\sigma$, en de hoogte geeft
+
+<Formula label="De integraal over de hoogte" tex="\int_0^\infty dz\,e^{-mgz/k_BT} = \frac{k_BT}{mg} \equiv \ell" cite="mit" at="Problem 4, p. 1 (our own solution)" />
+
+zodat
+
+<Formula label="Toestandssom van één molecuul in een gravitatieveld" tex="Q_1 = \frac{\sigma\,\ell}{\lambda^3} = \frac{\sigma\,k_BT}{mg\,\lambda^3}" cite="mit" at="Problem 4, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vergelijk met een doos met volume $V$, waar $Q_1 = V/\lambda^3$ (hoofdstuk I, pagina 11): de hoge cilinder gedraagt zich als een doos met hoogte $\ell$. $Q_1$ is een zuiver getal, zoals het hoort: $\sigma\ell$ is een volume.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bepaal de gemiddelde energie per molecuul, $\bar E/N$, en daaruit de warmtecapaciteit (heat capacity) van het gas.
+
+<Hint>
+
+Schrijf $\ln Q$ op met elke factor $\beta$ zichtbaar: $\lambda^3 \propto \beta^{3/2}$ en $\ell \propto 1/\beta$. Alleen die tellen mee voor $-\partial\ln Q/\partial\beta$.
+
+</Hint>
+
+<Answer id="p4-e" label="$\bar E/N =$" expr="5/2*kB*T"
+  vars={{ kB: [0.5, 2], T: [1, 3] }}
+  names={{ kB: "k_B", T: "T" }}
+  mistakes={[
+    { expr: "3/2*kB*T", hint: "Dat is alleen de kinetische energie, de uitkomst voor een gas in een doos. De potentiële energie mgz voegt haar eigen gemiddelde toe." },
+    { expr: "2*kB*T", hint: "Dat behandelt de potentiële energie als een kwadratische term die k_BT/2 waard is. De energie mgz is lineair in z, en over een oneindige kolom is haar gemiddelde k_BT." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Elke macht van $1/\beta$ in $Q_1$ voegt via de logaritme $k_BT$ per molecuul toe aan de gemiddelde energie.
+
+<Step title="Differentieer">
+
+$Q_1 \propto \beta^{-3/2}\cdot\beta^{-1} = \beta^{-5/2}$, dus $\ln Q = N\ln Q_1 - \ln N! = -\frac52N\ln\beta + (\text{termen zonder }\beta)$ en
+
+<Formula label="Gemiddelde energie van het gas in een gravitatieveld" tex="\bar E = -\frac{\partial\ln Q}{\partial\beta} = \frac52\,\frac{N}{\beta} = \frac52Nk_BT, \qquad C = \frac{d\bar E}{dT} = \frac52Nk_B" cite="mit" at="Problem 4, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Splits het op: $\frac32k_BT$ is de kinetische energie (kinetic energy), volgens de equipartitie (equipartition), en de rest, $k_BT = mg\langle z\rangle$, is de gemiddelde potentiële energie, zoals onderdeel (c) bevestigt. Het gravitatieveld verhoogt de warmtecapaciteit van $\frac32Nk_B$ tot $\frac52Nk_B$: wie het gas verwarmt, tilt het ook op.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Bepaal de gemiddelde hoogte $\langle z\rangle$ van een molecuul. Reken haar daarna (onze getallen) uit voor stikstofmoleculen, $m = 28.014$ u, bij $T = 300$ K met $g = 9.81$ m/s², in kilometer. De atmosfeer van de Aarde is niet isotherm (isothermal) en zit niet in een uniform veld, dus dit is alleen het model.
+
+<Hint>
+
+De kans op een hoogte tussen $z$ en $z + dz$ is evenredig met de Boltzmannfactor $e^{-mgz/k_BT}$. Normeer haar en neem het gemiddelde.
+
+</Hint>
+
+<Hint>
+
+De atomaire massa-eenheid (unified atomic mass unit) is $1.66054 \times 10^{-27}$ kg.
+
+</Hint>
+
+<Answer id="p4-z" label="$\langle z\rangle$ in km:" value="9.08" tolerance="1%" calc="p4-z" />
+
+<Solution>
+
+**Het idee.** De hoogten volgen een exponentiële verdeling (exponential distribution) met de schaal $\ell$ van onderdeel (a).
+
+<Step title="Het gemiddelde">
+
+<Formula label="Gemiddelde hoogte van een molecuul" tex="\langle z\rangle = \frac{\int_0^\infty z\,e^{-z/\ell}\,dz}{\int_0^\infty e^{-z/\ell}\,dz} = \ell = \frac{k_BT}{mg}" cite="mit" at="Problem 4, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De getallen">
+
+$m = 28.014 \times 1.66054 \times 10^{-27}$ kg $= 4.6518 \times 10^{-26}$ kg, dus $\langle z\rangle = 4.1419 \times 10^{-21}/(4.6518 \times 10^{-26} \times 9.81)$ m $= 9.08 \times 10^3$ m $= 9.08$ km.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$mg\langle z\rangle = k_BT$, de gemiddelde potentiële energie uit onderdeel (b). Lichtere moleculen verspreiden zich hoger: voor helium (4,003 u) geeft dezelfde formule ongeveer 64 km.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={6}>
+
+Toon aan dat de druk op de bodem gelijk is aan het gewicht van het gas gedeeld door de oppervlakte, $Nmg/\sigma$.
+
+<Hint>
+
+Bepaal de deeltjesdichtheid (number density) $n(z)$ uit de verdeling van de hoogten van onderdeel (c), met in totaal $N$ moleculen. Vlak bij de bodem is het gas een ideaal gas, dus zijn druk is $n(0)k_BT$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De dichtheid neemt exponentieel af met de hoogte. De druk op de bodem moet al het gas daarboven dragen.
+
+<Step title="De dichtheid">
+
+Als je $N$ moleculen over de kolom normeert, is $n(z) = \frac{N}{\sigma\ell}\,e^{-z/\ell}$: de barometrische hoogteformule (barometric formula).
+
+</Step>
+
+<Step title="De druk">
+
+<Formula label="Druk op de bodem" tex="P(0) = n(0)\,k_BT = \frac{N}{\sigma\ell}\,k_BT = \frac{N}{\sigma}\,\frac{k_BT}{k_BT/mg} = \frac{Nmg}{\sigma}" cite="mit" at="Problem 4, p. 1 (our own solution)" />
+
+Dit is het gewicht van het gas, $Nmg$, verdeeld over de bodem.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een tweede weg: een dunne laag gas tussen $z$ en $z + dz$ is in rust, dus de druk eronder is groter dan de druk erboven, met het verschil gelijk aan het gewicht van de laag per oppervlakte: $dP/dz = -mg\,n(z)$. Met $n = P/k_BT$ geeft dit $P \propto e^{-z/\ell}$, en als je $mg\,n(z)$ over de hele kolom integreert, krijg je weer $P(0) = Nmg/\sigma$. De uitkomst hangt niet van $T$ af.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

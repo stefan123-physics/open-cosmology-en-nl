@@ -4195,3 +4195,16 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | Maxwell's equal-area rule; law of corresponding states | de regel van Maxwell voor gelijke oppervlakten; de wet van de overeenstemmende toestanden | | van-der-waals-phase-transitions |
 | cubic (equation); reduced variables; volume jump | de derdegraadsvergelijking; de gereduceerde variabelen; de volumesprong | | van-der-waals-phase-transitions |
 | excluded volume; hard core; hard balls; Lennard-Jones potential | het uitgesloten volume; de harde kern; de harde bollen; de Lennard-Jonespotentiaal | | van-der-waals-equation |
+
+## Additions (Account A, 2026-12-04, 8.08 Problem Sets 1 and 2)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| Gaussian integral(s) | de integraal van Gauss; integralen van Gauss | besluit 1; replaces "Gaussische integralen"; the adjective "Gaussische functie / factor" stays | 8-08-problem-set-2 |
+| adiabatic law (PV^γ = const) | de wet voor een adiabatisch proces | not "de adiabatenwet" | 8-08-problem-set-2 |
+| ideal gas law | de ideale gaswet | no hyphen, as 8.044 | 8-08-problem-set-2 |
+| mean speed; most probable speed | de gemiddelde snelheid; de meest waarschijnlijke snelheid | no "baansnelheid": no contrast with velocity | 8-08-problem-set-2 |
+| dry adiabatic lapse rate; barometric formula | de droogadiabatische temperatuurgradiënt; de barometrische hoogteformule | | 8-08-problem-set-2 |
+| optical tweezers; entropic force | het optisch pincet; de entropische kracht | | 8-08-problem-set-1 |
+| Einstein solid; Planck's mean occupation number | de vaste stof van Einstein (ze); het gemiddelde bezettingsgetal van Planck | | 8-08-problem-set-1 |
+| g (acceleration of gravity) | de valversnelling | not "de zwaartekracht" | 8-08-problem-set-1 |
