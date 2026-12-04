@@ -4185,7 +4185,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, Ferreras)
 
-Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 2.6 and Practice Set 1. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
+Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 3.2, 3.4 and Practice Set 1. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4216,3 +4216,9 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | deproject; linear projection; surface term; (radial) critical curve | deprojecteren; de lineaire projectie; de oppervlakteterm; de (radiale) kritieke kromme | | ferreras-problem-set-1 |
 | magnitude difference; "1.6 magnitudes"; giant phases; low-mass / massive stars | het magnitudeverschil; 1,6 magnitude; de reuzenfasen; sterren met lage massa / zware sterren | | ferreras-problem-set-1 |
 | isothermal fall-off; upper estimate; shallow inner profile; split into two images | de isotherme afname; een schatting aan de hoge kant (naar boven afschatten); een vlak binnenprofiel; in twee beelden gesplitst | | ferreras-problem-set-1 |
+| assembly bias; splashback radius; backsplash galaxies; fuzzy dark matter | *assembly bias* (glossed "een vertekening door de opbouwgeschiedenis"); de *splashback*-straal; de *backsplash*-stelsels; *fuzzy dark matter* (glossed "wazige donkere materie") | main-list "?" rows (assemblagebias, splashbackstraal, backsplashstelsel, vage donkere materie): change request for A | dark-matter-halos |
+| smooth accretion; adiabatic contraction; dissipative mass; bottom-up | de gelijkmatige accretie (main-list "?" can go); de adiabatische contractie; dissipatieve massa; van klein naar groot (*bottom-up*) | | dark-matter-halos, core-cusp-problem |
+| NFW profile; Osipkov–Merritt model; cored Einasto profile; halo radius; median concentration | het profiel van Navarro, Frenk en White (NFW); het model van Osipkov en Merritt; het Einastoprofiel met een kern; de halostraal; de mediane concentratie | | dark-matter-halos, core-cusp-problem |
+| triaxiality; oblate / prolate; axis ratios; log-normal; ellipsoidal collapse; double power law | de triaxialiteit; oblaat / prolaat; de asverhoudingen; lognormaal; de ellipsoïdale ineenstorting; de dubbele machtswet | | dark-matter-halos |
+| island universes; nodes; stellar disc; two-body encounters; peak of a distribution | eilandheelallen; knooppunten; de sterrenschijf; ontmoetingen tussen twee deeltjes; het maximum (never "piek", which means cusp here) | | dark-matter-halos |
+| half-mass / half-light radius; dwarf spheroidal galaxy; ultra-faint dwarfs; anisotropy-free (estimator) | de halfmassastraal / de halflichtstraal; het sferoïdale dwergstelsel; ultrazwakke dwergstelsels; "die niet van de anisotropie afhangt" / "onafhankelijk van de anisotropie" (never "zonder anisotropie", which means isotropic) | | core-cusp-problem |
