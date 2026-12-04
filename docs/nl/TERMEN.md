@@ -4090,3 +4090,14 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | couple; lever arm; spin (of a dipole) | het krachtenpaar; de arm; het eigen impulsmoment (spin) | | 8-07-problem-set-6 |
 | hemispherical capacitor; wafer (cavity) | de halve bolcondensator; het dunne platte schijfje | | 8-07-problem-set-6 |
 | dielectric slab | de diëlektrische plaat | "de plak" is a slab of charge | 8-07-problem-set-6 |
+
+## Additions (Account A, 2026-12-04, 8.07 Lecture Notes 11)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| vector triple product, e.g. B × (m × ∇δ³) | het dubbele uitproduct | not "het gemengd product", which is the scalar triple product | ideal-magnetic-dipole-current |
+| circulating current | de kringstroom | | ideal-magnetic-dipole-current |
+| Gaussian (function); smeared into a Gaussian | de Gaussfunctie; uitgesmeerd tot een Gaussfunctie | | ideal-magnetic-dipole-current |
+| localized (current, charge) | begrensd | | ideal-magnetic-dipole-current |
+| box function; spike; physical dipole; external field | de blokfunctie; de piek; de fysische dipool; het uitwendige veld | | ideal-magnetic-dipole-current |
+| to align (a moment with a field) | langs het veld richten | never "gelijkrichten" (rectifying a current) | magnetic-dipole-force-torque-maxwell |
