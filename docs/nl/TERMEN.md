@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 10 and Problem Sets 1 to 4 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 10 and Problem Sets 1 to 5 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3670,5 +3670,12 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | central lobe / main lobe / side lobes | de centrale lob / de hoofdlob / de zijlobben | | fermis-golden-rule-constant-perturbations |
 | auto-ionization; Auger transitions; doubly excited; hydrogenic | de auto-ionisatie (hyphen); de Augerovergangen; dubbel aangeslagen; waterstofachtig | | fermis-golden-rule-constant-perturbations |
 | freeze (coefficients); inverse time; abundance | bevriezen (cosmology: uitvriezen); een inverse tijd; de abundantie | | fermis-golden-rule-constant-perturbations |
+| decay rate | de vervalkans per tijdseenheid | the Airy page's "de vervalsnelheid" (false vacuum) stays as a fixed compound | 8-06-problem-set-5 |
+| barrier penetration factor; bounce time; tilted potential | de doordringingsfactor van de barrière; de stuitertijd; de gekantelde potentiaal | | 8-06-problem-set-5 |
+| square / Gaussian pulse; sudden / slow limit; delta kick | de blokpuls / de Gaussische puls; de plotselinge / trage limiet; de deltatik | | 8-06-problem-set-5 |
+| first-order amplitude; emission / absorption probability | de eersteordeamplitude; de emissiekans / absorptiekans | | 8-06-problem-set-5 |
+| non-perturbative; power series; rotating frame | niet-perturbatief; de machtreeks; het roterende assenstelsel | | 8-06-problem-set-5 |
+| normal mode; asymmetric / symmetric stretch | de eigentrilling (ze); de asymmetrische / symmetrische strektrilling | never "strekvibratie" | 8-06-problem-set-5 |
+| energy eigenbasis; centre of mass; trace | de energie-eigenbasis; het massamiddelpunt; het spoor | | 8-06-problem-set-5 |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
