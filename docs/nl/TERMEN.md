@@ -4208,3 +4208,24 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | optical tweezers; entropic force | het optisch pincet; de entropische kracht | | 8-08-problem-set-1 |
 | Einstein solid; Planck's mean occupation number | de vaste stof van Einstein (ze); het gemiddelde bezettingsgetal van Planck | | 8-08-problem-set-1 |
 | g (acceleration of gravity) | de valversnelling | not "de zwaartekracht" | 8-08-problem-set-1 |
+
+## Additions (Account A, 2026-12-04, 8.08 Chapters III and IV)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| ferromagnet (8.08 model); Ising magnet; Ising spins | de ferromagneet; de Isingmagneet; de Isingspins | | ising-model-mean-field |
+| lattice; site (lattice); square lattice; simple cubic lattice | het rooster; het roosterpunt; het vierkante rooster; het enkelvoudig kubisch rooster | | ising-model-mean-field |
+| coupling (J); nearest-neighbour pairs; spin configuration | de koppeling; de paren naaste buren; de spinconfiguratie | | ising-model-mean-field |
+| uniform state; ordered / disordered phase | de homogene toestand; de geordende / ongeordende fase | | ising-model-mean-field |
+| up-down symmetry; self-consistent equation; stray field | de symmetrie tussen omhoog en omlaag; de zelfconsistente vergelijking; het strooiveld | | ising-model-mean-field |
+| continuous transition; first- / second-order transition | de continue overgang; de overgang van de eerste / tweede orde | "de twee soorten punten van overgang", never "overgangspunten" (= crossover) | ginzburg-landau-theory |
+| reduced temperature; quartic / cubic term | de gereduceerde temperatuur; de vierdemachtsterm / de derdemachtsterm | | ginzburg-landau-theory |
+| tilted double well; boiling curve; Landau theory | de gekantelde dubbele put; de kooklijn; de Landautheorie | "kooklijn" matches de coëxistentielijn | ginzburg-landau-theory |
+| term bracket and a link | the English bracket goes right after the link text, never inside it | | ising-model-mean-field |
+| grand partition function; grand potential (8.044 Φ_G) | de grootkanonieke toestandssom; de grootkanonieke potentiaal | Wen's Ω: de thermodynamische potentiaal | grand-partition-function |
+| adsorption site; coverage | de plaats; de bedekkingsgraad | not "het roosterpunt" | equal-chemical-potentials |
+| long-range order; spontaneous order | de langeafstandsorde; de spontane orde | | equal-chemical-potentials |
+| thermal volume (λ³); extent of a reaction | het thermische volume; de voortgang van de reactie | | grand-partition-function |
+| Fermi-Dirac occupation; Langmuir isotherm; enrichment | de bezetting van Fermi en Dirac; de Langmuirisotherm; de verrijking | | equal-chemical-potentials |
+| rotating frame | het roterende assenstelsel | main list; not "het meedraaiende stelsel" | equal-chemical-potentials |
+| Wen's English phrases in quotes | translated into Dutch inside the quotes | | equal-chemical-potentials |
