@@ -3562,6 +3562,34 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | Fourier matrix for four points; root of unity | de Fouriermatrix voor vier punten; de eenheidswortel | | 18-06-problem-set-10 |
 | outer product | het uitproduct | | 18-06-problem-set-10 |
 
+## Additions (Account A, 2026-12-04, 8.04 Lectures 1 to 4 and Problem Set 1)
+
+8.04 terms follow Account B's reviewed Dutch 8.05 pages where 8.05 has them.
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| phase shifter; arm (of an interferometer) | de faseverschuiver; de arm | | mach-zehnder-interferometer |
+| balanced beam splitter | de gebalanceerde bundelsplitser | | mach-zehnder-interferometer |
+| reflection / transmission amplitude; probability amplitude | de reflectieamplitude / de transmissieamplitude; de kansamplitude | | mach-zehnder-interferometer |
+| dielectric coating | de diëlektrische laag | | mach-zehnder-interferometer |
+| Elitzur–Vaidman bombs | de bommen van Elitzur en Vaidman | | mach-zehnder-interferometer |
+| certified as working | als werkend bevestigd | | mach-zehnder-interferometer |
+| determinism; energy operator; quantum correlations | het determinisme; de energieoperator; de quantumcorrelaties | | key-features-of-quantum-mechanics |
+| spin one-half (particle) | (een deeltje met) spin ½ | as 8.05 | key-features-of-quantum-mechanics |
+| Born's rule | de regel van Born | | key-features-of-quantum-mechanics |
+| black-body spectrum; spin angular momentum | het zwartelichaamsspectrum; het spinimpulsmoment | | photoelectric-compton-de-broglie |
+| two-slit interference | de interferentie aan een dubbelspleet | | photoelectric-compton-de-broglie |
+| duality | de dualiteit | 8.05 has "de golf-deeltjedualiteit" | photoelectric-compton-de-broglie |
+| recoil; cutoff frequency | de terugslag; de grensfrequentie | | photoelectric-compton-de-broglie |
+| matter waves; crest | de materiegolven; de golftop | | de-broglie-waves-group-velocity |
+| laser cooled | met lasers afgekoeld / lasergekoeld | | de-broglie-waves-group-velocity |
+| modulus (of a complex number); Cartesian / polar form | de modulus; de cartesische vorm / de poolvorm | | 8-04-problem-set-1 |
+| addition formulas; binomial formula | de somformules; het binomium van Newton | | 8-04-problem-set-1 |
+| beyond reasonable doubt | buiten redelijke twijfel | never "boven" | 8-04-problem-set-1 |
+| at random (a choice) | toevallig gekozen | never "in toevallige volgorde" | photoelectric-compton-de-broglie |
+
+Decimals inside maths keep the English point (the site shows a comma); `{,}` inside maths is only the thousands separator.
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
