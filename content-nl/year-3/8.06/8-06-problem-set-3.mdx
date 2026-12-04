@@ -1,0 +1,948 @@
+---
+translatedFrom: "51f124362d6d"
+status: reviewed
+title: "Opgavenset 3: hermitisch of niet, de golffunctie in de oorsprong, sterke velden en vectoroperatoren"
+summary: "Vijf opgaven over de fijnstructuur (fine structure) van waterstof en het Zeemaneffect (Zeeman effect). Wanneer de operatoren p² en p⁴ hermitisch (Hermitian) zijn op S-toestanden (S states); een verband tussen de waarde van de golffunctie (wavefunction) in de oorsprong en de helling van de potentiaal; het magnetische veld binnen in het atoom; volledige verzamelingen commuterende observabelen (complete sets of commuting observables) en de fijnstructuur in een sterk magnetisch veld; en de formules met commutatoren achter het projectielemma (projection lemma)."
+---
+
+Deze set oefent drie lessen: [de fijnstructuur van waterstof en zijn twee bases](/courses/8-06/hydrogen-fine-structure-pauli-dirac), [de Darwincorrectie, de relativistische en de spin-baancorrectie](/courses/8-06/fine-structure-darwin-relativistic-spin-orbit) en [het Zeemaneffect](/courses/8-06/zeeman-effect-weak-strong). De opgaven volgen Problem Set 3 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf.
+
+Op een paar punten wijkt deze set af van het blad van MIT. De mededelingen en de literatuurlijst zijn weggelaten. Opgaven 1 en 2 zijn, zoals MIT zegt, gebaseerd op opgaven uit de leerboeken van Griffiths en van Sakurai. De leerboeken worden hier niet gebruikt: de opgaven volgen het blad van MIT, dat ze volledig afdrukt. In Opgave 3 staat MIT twee formules uit het leerboek van Griffiths toe. Die zijn vervangen door een formule uit de les en door een kort eigen argument, en om de schatting controleerbaar te maken leggen we vast wat "schatten" betekent: het baanimpulsmoment (orbital angular momentum) wordt gelijkgesteld aan één eenheid, $\hbar$. In Opgave 4(b) verwijst MIT voor de bekende uitkomst naar een vergelijking uit het leerboek van Griffiths. Hier wordt de uitkomst in plaats daarvan uitgeschreven.
+
+Sommige vakken en getallen zijn onze toevoeging, en elk ervan is als zodanig gemarkeerd: de twee exponentiële functies in Opgave 1(a), de waarde voor $1S$ in Opgave 1(b), de controle met de oscillator in de uitwerking van Opgave 2(a), de grootte van de opsplitsing (splitting) in Opgave 3(i) en de constanten van Opgave 3, de waarde voor $n = 2$ in Opgave 4(b)(i), het aantal niveaus in Opgave 4(b)(ii), het keuzevak van Opgave 5(c) en de waarde van $\langle S_z\rangle$ in Opgave 5(d). De pagina's van het blad zijn genummerd: "p. 1" tot en met "p. 4" hieronder zijn de gedrukte paginanummers.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat. Een formulevak neemt gewone tekst aan, bijvoorbeeld `hbar^2*k/(2*m)`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Schrijf de symbolen precies zoals het vak ze noemt: `hbar` staat voor $\hbar$, `q` voor $k'$ (Opgave 1), `ml` voor $m_l$ en `ms` voor $m_s$ (Opgave 4), en `pi` voor $\pi$.
+
+Geef een getalantwoord in 3 significante cijfers en houd er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien geaccepteerd en misschien niet. Waar een vak meer cijfers nodig heeft, staat dat in zijn label.
+
+MIT geeft de punten per opgave. De verdeling over de onderdelen is van ons. Onderdelen waarin je iets moet aantonen, hebben geen vak, of alleen een klein vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de lessen. Het elektron heeft massa $m$ en lading $-e$, er wordt gerekend in Gaussische eenheden (Gaussian units), $a_0 = \hbar^2/(me^2)$ is de Bohrstraal (Bohr radius) en $\alpha = e^2/(\hbar c)$ de fijnstructuurconstante (fine-structure constant). De toestanden van waterstof zonder spin zijn $\psi_{nlm}$. Met spin zijn het de ongekoppelde toestanden (uncoupled states) $|n\,l\,m_l\,m_s\rangle$ of de gekoppelde toestanden (coupled states) $|n\,l\,j\,m_j\rangle$. Vectoren krijgen een pijl en operatoren een dakje alleen waar dat helpt.
+
+Alleen Opgave 3 heeft natuurconstanten nodig. Het zijn waarden van CODATA 2018, afgerond (onze toevoeging): $\alpha = 1/137.036$, $mc^2 = 510{,}998.95$ eV voor het elektron, het magneton van Bohr (Bohr magneton) $\mu_B = e\hbar/(2mc) = 5.7883818 \times 10^{-9}$ eV/gauss $= 9.2740101 \times 10^{-21}$ erg/gauss, en $a_0 = 5.29177 \times 10^{-9}$ cm. Eén tesla is $10^4$ gauss.
+
+## Opgave 1
+
+<Exercise id="p1" title="Zijn p² en p⁴ hermitisch op S-toestanden?" points={15} mit="Problem 1">
+
+De relativistische correctie (relativistic correction) van de les verplaatste één factor $\hat p^2$ van de ket naar de bra. Deze opgave onderzoekt wanneer dat mag. Neem toestanden van waterstof met $l = 0$. Hun golffuncties hangen alleen van $r$ af, en op zulke functies geldt
+
+<Formula label="De operator p² op functies van alleen r" tex="\hat p^2 = -\hbar^2\,\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{d}{dr}\right)" cite="mit" at="Problem 1(a), p. 1" />
+
+In deze hele opgave zijn $f(r)$ en $g(r)$ reële functies van alleen $r$, en $\langle f|g\rangle = \int_0^\infty 4\pi r^2\,f\,g\,dr$.
+
+<Part label="a" points={6}>
+
+Toon met partiële integratie (integration by parts) aan dat $\hat p^2$ hermitisch is op een randterm (boundary term) na:
+
+<Formula label="Wie p² naar de andere kant verplaatst, houdt een randterm over" tex="\langle f|\hat p^2g\rangle = -4\pi\hbar^2\left[r^2f\,\frac{dg}{dr} - r^2g\,\frac{df}{dr}\right]_0^\infty + \langle \hat p^2f|g\rangle" cite="mit" at="Problem 1(a), p. 1" />
+
+De S-toestanden van waterstof hebben de vorm
+
+<Formula label="Vorm van de S-golffuncties van waterstof" tex="\psi_{n00}(r) = N\left(1 + c_1r + \dots + c_{n-1}r^{n-1}\right)\exp\left(-\frac{r}{na_0}\right)" cite="mit" at="Problem 1(a), p. 1" />
+
+met constanten $N$ en $c_i$. Ga na dat de randterm wegvalt voor $g = \psi_{n00}$ en $f = \psi_{n'00}$.
+
+Neem als test met getallen (onze toevoeging) $f = e^{-k'r}$ en $g = e^{-kr}$ met $k, k' > 0$, en bereken $\langle f|\hat p^2g\rangle$. Typ in het vak `q` voor $k'$.
+
+<Hint>
+
+Schrijf $\langle f|\hat p^2g\rangle$ als een integraal over $r$. De factor $r^2$ van het volume-element (volume element) heft de $1/r^2$ van de operator op, en wat overblijft is $f$ maal een totale afgeleide (total derivative).
+
+</Hint>
+
+<Hint>
+
+Integreer één keer partieel in $\langle f|\hat p^2g\rangle$ en één keer in $\langle\hat p^2f|g\rangle$. Beide laten dezelfde integraal over, die van $r^2f'g'$. Trek ze van elkaar af.
+
+</Hint>
+
+<Hint>
+
+Voor het vak: $\hat p^2e^{-kr} = -\hbar^2\left(k^2 - 2k/r\right)e^{-kr}$, en $\int_0^\infty r^ne^{-Kr}\,dr = n!/K^{n+1}$.
+
+</Hint>
+
+<Answer id="p1-p2" label="$\langle e^{-k'r}|\hat p^2e^{-kr}\rangle =$" expr="8*pi*hbar^2*k*q/(k+q)^3"
+  vars={{ hbar: [0.5, 2], k: [0.5, 2], q: [0.5, 2] }}
+  names={{ hbar: "\\hbar", q: "k'" }}
+  mistakes={[
+    { expr: "2*hbar^2*k*q/(k+q)^3", hint: "Het volume-element van een functie van alleen r is 4π r² dr. De factor 4π ontbreekt." },
+    { expr: "-8*pi*hbar^2*k*q/(k+q)^3", hint: "Je uitkomst is negatief. Voor k′ = k is het het gemiddelde van p² in een ongenormeerde toestand, en dat kan niet negatief zijn. Controleer het teken in p² = −ħ²∇²." },
+    { expr: "8*pi*hbar^2*k*(2*k+q)/(k+q)^3", hint: "Dit verandert als je k en k′ verwisselt. De term 2k/r in p² e^(−kr) heeft het tegengestelde teken van de term k²." },
+    { expr: "-8*pi*hbar^2*k*(2*k+q)/(k+q)^3", hint: "Dit verandert als je k en k′ verwisselt. De term 2k/r in p² e^(−kr) heeft het tegengestelde teken van de term k²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Eén partiële integratie verplaatst een afgeleide van $g$ naar $f$. Doe je dat vanaf beide kanten, dan blijft dezelfde integraal over, zodat de twee inproducten (inner products) alleen verschillen in wat de integraties bij $r = 0$ en $r = \infty$ achterlaten.
+
+<Step title="Partieel integreren vanaf beide kanten">
+
+<Formula label="Het inproduct met p² rechts" tex="\langle f|\hat p^2g\rangle = -4\pi\hbar^2\int_0^\infty f\,\frac{d}{dr}\left(r^2\frac{dg}{dr}\right)dr = -4\pi\hbar^2\left[r^2f\,\frac{dg}{dr}\right]_0^\infty + 4\pi\hbar^2\int_0^\infty r^2\,\frac{df}{dr}\frac{dg}{dr}\,dr" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+Dezelfde stappen met $f$ en $g$ verwisseld geven $\langle\hat p^2f|g\rangle = -4\pi\hbar^2\left[r^2g\,f'\right]_0^\infty + 4\pi\hbar^2\int_0^\infty r^2f'g'\,dr$. De integralen zijn gelijk. Aftrekken geeft het gevraagde verband.
+
+</Step>
+
+<Step title="De randterm voor de S-toestanden van waterstof">
+
+Met $f = \psi_{n'00}$ en $g = \psi_{n00}$ is het product $f\,g'$ een veelterm (polynomial) maal $\exp\left(-r/(n'a_0) - r/(na_0)\right)$. Voor $r \to \infty$ wint de exponentiële functie van $r^2$ maal elke veelterm, dus beide termen vallen weg. Bij $r = 0$ zijn de functies en hun eerste afgeleiden eindig, dus $r^2fg'$ en $r^2gf'$ vallen weg door de factor $r^2$. De randterm is nul en $\langle f|\hat p^2g\rangle = \langle\hat p^2f|g\rangle$.
+
+</Step>
+
+<Step title="De twee exponentiële functies (onze toevoeging)">
+
+Met $K = k + k'$:
+
+<Formula label="Matrixelement (matrix element) van p² tussen twee exponentiële functies" tex="\langle e^{-k'r}|\hat p^2e^{-kr}\rangle = -4\pi\hbar^2\int_0^\infty\left(k^2r^2 - 2kr\right)e^{-Kr}\,dr = -4\pi\hbar^2\left(\frac{2k^2}{K^3} - \frac{2k}{K^2}\right) = \frac{8\pi\hbar^2\,kk'}{(k + k')^3}" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De uitkomst verandert niet als $k$ en $k'$ worden verwisseld, zoals de hermiticiteit voor reële functies eist. Ze is ook gelijk aan de integraal die beide kanten gemeen hebben, $4\pi\hbar^2\int r^2f'g'\,dr = 4\pi\hbar^2kk'\cdot 2/K^3$. Voor $k' = k$ is ze positief, zoals het gemiddelde van $\hat p^2$ moet zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={9}>
+
+Voor $\hat p^4$ is meer zorg nodig, omdat de laplaciaan (Laplacian) van $1/r$ een deltafunctie (delta function) bevat: $\nabla^2(1/r) = -4\pi\,\delta^3(\vec r)$. Toon aan dat
+
+<Formula label="De laplaciaan twee keer toegepast op een exponentiële functie" tex="\nabla^2\nabla^2e^{-kr} = \left(-\frac{4k^3}{r} + k^4\right)e^{-kr} + 8\pi k\,\delta^3(\vec r)" cite="mit" at="Problem 1(b), p. 1" />
+
+Gebruik dat daarna om $\langle e^{-k'r}|\hat p^4e^{-kr}\rangle$ te berekenen en ga na dat $\hat p^4$ hermitisch is in dit inproduct: de uitkomst moet gelijk zijn aan $\langle\hat p^4e^{-k'r}|e^{-kr}\rangle$. Typ in het vak `q` voor $k'$.
+
+Gebruik je uitkomst tot slot (onze toevoeging) voor de grondtoestand (ground state) van waterstof, $\psi_{100} = e^{-r/a_0}/\sqrt{\pi a_0^3}$: bepaal $\langle\hat p^4\rangle$ in eenheden van $\hbar^4/a_0^4$.
+
+<Hint>
+
+Pas de laplaciaan één keer toe: $\nabla^2e^{-kr} = \left(k^2 - 2k/r\right)e^{-kr}$. Splits in de tweede stap $e^{-kr}/r$ in $1/r$ plus $\left(e^{-kr} - 1\right)/r$. Het tweede stuk is eindig in de oorsprong, dus daarop kan de formule voor functies van $r$ zonder zorgen worden gebruikt.
+
+</Hint>
+
+<Hint>
+
+In het inproduct pikt de deltafunctie de waarde van $e^{-k'r}$ in de oorsprong eruit, en die is 1. De andere termen zijn integralen van de soort $\int_0^\infty r^ne^{-Kr}\,dr = n!/K^{n+1}$ met $K = k + k'$.
+
+</Hint>
+
+<Hint>
+
+Voor reële functies betekent hermitisch: de uitkomst blijft dezelfde als $k$ en $k'$ worden verwisseld. Breng alles op de noemer $(k + k')^3$ en kijk.
+
+</Hint>
+
+<Answer id="p1-p4" label="$\langle e^{-k'r}|\hat p^4e^{-kr}\rangle =$" expr="8*pi*hbar^4*k*q*(k^2+3*k*q+q^2)/(k+q)^3"
+  vars={{ hbar: [0.5, 2], k: [0.5, 2], q: [0.5, 2] }}
+  names={{ hbar: "\\hbar", q: "k'" }}
+  mistakes={[
+    { expr: "-8*pi*hbar^4*k^3*(k+2*q)/(k+q)^3", hint: "Dit is de uitkomst zonder de deltafunctie. Ze verandert als je k en k′ verwisselt, dus ze kan niet juist zijn voor een hermitische operator." },
+    { expr: "2*hbar^4*k*q*(k^2+3*k*q+q^2)/(k+q)^3", hint: "Het volume-element is 4π r² dr, en de term met de deltafunctie heeft 8π k. Over het geheel ontbreekt een factor 4π." }
+  ]} />
+
+<Answer id="p1-1s" label="In $\psi_{100}$: $\langle\hat p^4\rangle\,a_0^4/\hbar^4 =$" value="5" tolerance="1%" calc="p1-1s" />
+
+<Solution>
+
+**Het idee.** De eerste laplaciaan levert een term $1/r$ op. De tweede laplaciaan werkt daarop en geeft een deltafunctie in de oorsprong. In een inproduct voegt die deltafunctie precies het stuk toe dat de uitkomst symmetrisch maakt.
+
+<Step title="De eerste laplaciaan">
+
+Voor een functie $h$ van alleen $r$ is $\nabla^2h = \frac{d^2h}{dr^2} + \frac{2}{r}\frac{dh}{dr}$. Met $h = e^{-kr}$:
+
+<Formula label="De laplaciaan van een exponentiële functie" tex="\nabla^2e^{-kr} = \left(k^2 - \frac{2k}{r}\right)e^{-kr}" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+Hier verschijnt geen deltafunctie, omdat $e^{-kr}$ eindig is in de oorsprong.
+
+</Step>
+
+<Step title="De tweede laplaciaan">
+
+De term $k^2e^{-kr}$ geeft $k^2\left(k^2 - 2k/r\right)e^{-kr}$. Schrijf voor de andere term $e^{-kr}/r = 1/r + \left(e^{-kr} - 1\right)/r$. Het eerste stuk geeft $-4\pi\,\delta^3(\vec r)$. Het tweede stuk is eindig in de oorsprong, en dezelfde formule geeft daarvoor $k^2e^{-kr}/r$. Dus
+
+<Formula label="De laplaciaan van de afgeschermde 1/r" tex="\nabla^2\left(\frac{e^{-kr}}{r}\right) = \frac{k^2e^{-kr}}{r} - 4\pi\,\delta^3(\vec r)" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+De twee termen optellen, met de factor $-2k$ voor de tweede:
+
+<Formula label="De twee stukken opgeteld" tex="\nabla^2\nabla^2e^{-kr} = \left(k^4 - \frac{2k^3}{r}\right)e^{-kr} - \frac{2k^3}{r}\,e^{-kr} + 8\pi k\,\delta^3(\vec r) = \left(-\frac{4k^3}{r} + k^4\right)e^{-kr} + 8\pi k\,\delta^3(\vec r)" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Het inproduct">
+
+$\hat p^4 = \hbar^4\nabla^2\nabla^2$. Met $K = k + k'$, en met de deltafunctie die $8\pi k\,e^{0} = 8\pi k$ geeft:
+
+<Formula label="Matrixelement van p⁴ tussen twee exponentiële functies" tex="\langle e^{-k'r}|\hat p^4e^{-kr}\rangle = \hbar^4\left[4\pi\left(\frac{2k^4}{K^3} - \frac{4k^3}{K^2}\right) + 8\pi k\right] = 8\pi\hbar^4\,\frac{k^4 - 2k^3K + kK^3}{K^3} = 8\pi\hbar^4\,\frac{kk'\left(k^2 + 3kk' + k'^2\right)}{(k + k')^3}" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+De laatste vorm blijft dezelfde als $k$ en $k'$ worden verwisseld. Ze verwisselen is hetzelfde als $\hat p^4$ in plaats daarvan op $e^{-k'r}$ laten werken, dus $\langle e^{-k'r}|\hat p^4e^{-kr}\rangle = \langle\hat p^4e^{-k'r}|e^{-kr}\rangle$: hermitisch.
+
+</Step>
+
+<Step title="Wat de deltafunctie herstelt">
+
+Zonder de deltafunctie zou de uitkomst $-8\pi\hbar^4k^3(k + 2k')/K^3$ zijn, en die is niet symmetrisch. Het verschil met de juiste uitkomst is precies $-8\pi k\hbar^4$. Dat is de randterm van onderdeel (a), nu voor de functies $f = e^{-k'r}$ en $\hat p^2g$: omdat $\hat p^2g$ zich bij de oorsprong gedraagt als $1/r$, valt $r^2f\,d(\hat p^2g)/dr$ daar niet weg. De deltafunctie meenemen en de randterm weglaten zijn twee manieren om dezelfde boekhouding te doen.
+
+</Step>
+
+<Step title="Controleer de uitkomst, en de 1S-toestand (onze toevoeging)">
+
+Een tweede weg: $\hat p^2$ is hermitisch volgens onderdeel (a), dus het inproduct moet gelijk zijn aan $\langle\hat p^2e^{-k'r}|\hat p^2e^{-kr}\rangle = 4\pi\hbar^4\int_0^\infty r^2\left(k'^2 - 2k'/r\right)\left(k^2 - 2k/r\right)e^{-Kr}\,dr$. De drie integralen geven $4\pi\hbar^4kk'\left(2kk' + 2K^2\right)/K^3$, dezelfde uitkomst. Dit is de vorm die de les voor de relativistische correctie gebruikte.
+
+Neem voor de grondtoestand $k = k' = 1/a_0$ en vermenigvuldig met het kwadraat van de normeringsconstante (normalization constant), $1/(\pi a_0^3)$:
+
+<Formula label="Gemiddelde van p⁴ in de grondtoestand" tex="\langle\psi_{100}|\hat p^4|\psi_{100}\rangle = \frac{1}{\pi a_0^3}\cdot 8\pi\hbar^4\,\frac{5}{8a_0} = \frac{5\hbar^4}{a_0^4}" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+De relativistische verschuiving is dan $-\langle\hat p^4\rangle/(8m^3c^2) = -\frac58\,\alpha^4mc^2$, omdat $\hbar/a_0 = \alpha mc$. De formule van de les geeft hetzelfde voor $n = 1$, $l = 0$: $-\frac18\alpha^4mc^2\left(8 - 3\right)$. Zonder de deltafunctie zou het gemiddelde van $\hat p^4$ uitkomen op $-3\hbar^4/a_0^4$: negatief, wat onmogelijk is voor het kwadraat van een hermitische operator.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De golffunctie in de oorsprong van bolsymmetrische gebonden toestanden" points={15} mit="Problem 2">
+
+Een deeltje met massa $m$ bevindt zich in een gebonden toestand (bound state) met impulsmoment (angular momentum) nul ($l = 0$) van een centrale potentiaal (central potential) $V(r)$. Er is een verrassend verband tussen de waarde van de golffunctie in de oorsprong en de gemiddelde helling van de potentiaal:
+
+<Formula label="Een verband dat exact moet worden gemaakt" tex="|\psi(0)|^2 = C\left\langle\frac{dV}{dr}\right\rangle" cite="mit" at="Problem 2, p. 2" />
+
+Afspraken voor deze opgave: de toestand is genormeerd en zijn golffunctie is $\psi(r) = \frac{1}{\sqrt{4\pi}}\,\frac{u(r)}{r}$ met $u$ reëel, $u(0) = 0$ en $\int_0^\infty u^2\,dr = 1$. De radiale vergelijking (radial equation) is $-\frac{\hbar^2}{2m}u'' + V u = E u$. Neem aan dat $r^2V(r) \to 0$ voor $r \to 0$, zoals geldt voor de Coulombpotentiaal (Coulomb potential).
+
+<Part label="a" points={9}>
+
+Leid het verband af en bepaal de constante $C$. Het advies van MIT: vermenigvuldig de radiale vergelijking met $u'(r)$ en integreer van $r = 0$ tot $r = \infty$.
+
+<Hint>
+
+Na vermenigvuldiging met $u'$ zijn twee van de drie termen totale afgeleiden: $u'u'' = \frac12\left(u'^2\right)'$ en $u\,u' = \frac12\left(u^2\right)'$. De term met $V$ vraagt één partiële integratie.
+
+</Hint>
+
+<Hint>
+
+Verzamel wat aan de uiteinden overblijft. In het oneindige zijn $u$ en $u'$ nul voor een gebonden toestand. In de oorsprong is $u = 0$, maar $u'(0)$ is niet nul. Hoe hangt $u'(0)$ samen met $\psi(0)$?
+
+</Hint>
+
+<Answer id="p2-c" label="$C =$" expr="m/(2*pi*hbar^2)"
+  vars={{ m: [0.5, 2], hbar: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "2*m/hbar^2", hint: "Dat is de constante voor u′(0)². De golffunctie is ψ = u/(r√(4π)), dus |ψ(0)|² = u′(0)²/(4π)." },
+    { expr: "m/(pi*hbar^2)", hint: "Er zit een factor 2 naast. Zowel u′u″ als u u′ is de helft van een totale afgeleide: ½(u′²)′ en ½(u²)′." },
+    { expr: "m/(4*pi*hbar^2)", hint: "Er zit een factor 2 naast. Zowel u′u″ als u u′ is de helft van een totale afgeleide: ½(u′²)′ en ½(u²)′." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Vermenigvuldigen met $u'$ maakt van de radiale vergelijking totale afgeleiden plus één term met $V'$. De totale afgeleiden laten alleen $u'(0)^2$ over, en dat is $4\pi|\psi(0)|^2$.
+
+<Step title="Vermenigvuldig met u′ en integreer">
+
+<Formula label="De radiale vergelijking maal u′, geïntegreerd" tex="-\frac{\hbar^2}{2m}\int_0^\infty u'u''\,dr + \int_0^\infty\left(V - E\right)u\,u'\,dr = 0" cite="mit" at="Problem 2, p. 2 (our own solution)" />
+
+De eerste integraal is $\frac12\left[u'^2\right]_0^\infty = -\frac12u'(0)^2$. De tweede is na partiële integratie $\frac12\left[(V - E)u^2\right]_0^\infty - \frac12\int_0^\infty V'u^2\,dr$. Haar randterm valt weg: in het oneindige gaat $u \to 0$, en bij de oorsprong is $u \approx u'(0)\,r$, dus $V u^2$ gedraagt zich als $r^2V$, en dat gaat volgens de aanname naar nul.
+
+</Step>
+
+<Step title="Lees het verband af">
+
+Wat overblijft is $\frac{\hbar^2}{4m}u'(0)^2 = \frac12\int_0^\infty V'u^2\,dr$. Voor een toestand met $l = 0$ is het gemiddelde van een functie van $r$ gelijk aan $\int_0^\infty(\dots)\,u^2\,dr$, dus de integraal is $\langle dV/dr\rangle$. Bij de oorsprong gaat $u/r \to u'(0)$, dus $\psi(0) = u'(0)/\sqrt{4\pi}$ en
+
+<Formula label="De golffunctie in de oorsprong uit de helling van de potentiaal" tex="|\psi(0)|^2 = \frac{u'(0)^2}{4\pi} = \frac{m}{2\pi\hbar^2}\left\langle\frac{dV}{dr}\right\rangle" cite="mit" at="Problem 2, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $dV/dr$ is een energie per lengte-eenheid, en $m/\hbar^2$ is 1/(energie × lengte²), dus het rechterlid is 1/lengte³, een kansdichtheid (probability density). Een test met een andere potentiaal (onze toevoeging): de grondtoestand van de driedimensionale oscillator $V = \frac12m\omega^2r^2$ is $\psi = \left(m\omega/\pi\hbar\right)^{3/4}e^{-m\omega r^2/2\hbar}$, met $\langle r\rangle = \frac{2}{\sqrt\pi}\sqrt{\hbar/m\omega}$. Het verband geeft $\frac{m}{2\pi\hbar^2}\,m\omega^2\langle r\rangle = \left(m\omega/\pi\hbar\right)^{3/2}$, en dat is inderdaad $|\psi(0)|^2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Gebruik het verband om $|\psi_{n00}(0)|^2$ te bepalen voor de $nS$-toestanden van waterstof, met $V = -e^2/r$. Je mag $\langle 1/r^2\rangle = 1/\left(n^3a_0^2\left(l + \frac12\right)\right)$ gebruiken, en dat is de $\langle V^2\rangle$ van de les gedeeld door $e^4$. Geef de uitkomst in eenheden van $1/a_0^3$, en controleer haar voor $n = 1$ met $\psi_{100} = e^{-r/a_0}/\sqrt{\pi a_0^3}$.
+
+<Hint>
+
+Wat is $dV/dr$ voor de Coulombpotentiaal? Voor het gemiddelde daarvan is alleen de gegeven $\langle 1/r^2\rangle$ nodig, met $l = 0$.
+
+</Hint>
+
+<Hint>
+
+Gebruik om te vereenvoudigen $a_0 = \hbar^2/(me^2)$: de combinatie $me^2/\hbar^2$ is $1/a_0$.
+
+</Hint>
+
+<Answer id="p2-n" label="$a_0^3\,|\psi_{n00}(0)|^2 =$" expr="1/(pi*n^3)"
+  vars={{ n: [1, 6] }}
+  mistakes={[
+    { expr: "1/(2*pi*n^3)", hint: "Controleer ⟨1/r²⟩: voor l = 0 is de factor 1/(l + ½) gelijk aan 2, niet aan 1." },
+    { expr: "2/(pi*n^3)", hint: "Een factor 2 te veel. De constante van onderdeel (a) heeft 2π in de noemer, en ⟨1/r²⟩ brengt voor l = 0 één factor 2 mee." },
+    { expr: "1/(pi*n^2)", hint: "⟨1/r²⟩ neemt af als 1/n³, niet als 1/n²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Voor de Coulombpotentiaal is de helling $e^2/r^2$, dus het verband heeft alleen $\langle 1/r^2\rangle$ nodig.
+
+<Step title="Pas het verband toe">
+
+$dV/dr = e^2/r^2$ en, voor $l = 0$, $\langle 1/r^2\rangle = 2/(n^3a_0^2)$ (de $\langle V^2\rangle$ van de les, aantekeningen, vergelijking (2.4.45), gedeeld door $e^4$). Dan
+
+<Formula label="De S-golffuncties van waterstof in de oorsprong" tex="|\psi_{n00}(0)|^2 = \frac{m}{2\pi\hbar^2}\cdot\frac{2e^2}{n^3a_0^2} = \frac{me^2}{\hbar^2}\,\frac{1}{\pi n^3a_0^2} = \frac{1}{\pi n^3a_0^3}" cite="reading1" at="eq. (2.4.23), here derived from the relation of part (a)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $n = 1$ is dit $1/(\pi a_0^3)$, en de grondtoestand $e^{-r/a_0}/\sqrt{\pi a_0^3}$ heeft precies dit kwadraat bij $r = 0$. De uitkomst is die welke de les voor de Darwinterm gebruikte. Ze neemt af als $1/n^3$: een hogere S-toestand is over een groter volume uitgespreid, dus er zit minder van bij het proton.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Numerieke schattingen" points={5} mit="Problem 3">
+
+Hier zijn $3P_{1/2}$ en $3P_{3/2}$ de toestanden van waterstof met $n = 3$, $l = 1$ en $j = \frac12$ of $\frac32$. Gebruik de constanten die onder "Zo geef je antwoord" staan.
+
+<Part label="i" points={3}>
+
+Een vrij elektron in een magnetisch veld $B$ heeft twee spintoestanden (spin states). Bepaal eerst de opsplitsing tussen $3P_{1/2}$ en $3P_{3/2}$ in eenheden van $10^{-5}$ eV (dit vak is onze toevoeging). Bepaal daarna het veld, in gauss, waarbij de twee spintoestanden van het vrije elektron even ver uit elkaar liggen.
+
+<Hint>
+
+De fijnstructuurformule van de les hangt alleen af van $n$ en $j$. Neem het verschil van haar waarden voor $j = \frac32$ en $j = \frac12$ bij $n = 3$.
+
+</Hint>
+
+<Hint>
+
+De energie van een spin in een veld is $-\vec\mu_s\cdot\vec B$, en de les geeft $\vec\mu_s$ met de factor $g = 2$. Wat zijn de twee waarden van $S_z$?
+
+</Hint>
+
+<Answer id="p3-de" scale="1e-5" label="Opsplitsing in eenheden van $10^{-5}$ eV:" value="1.342" tolerance="1%" calc="p3-de" />
+
+<Answer id="p3-b" label="$B =$" value="1159" unit="gauss" tolerance="1%" calc="p3-b" />
+
+<Solution>
+
+**Het idee.** De fijnstructuurformule geeft de energiekloof (gap). De twee spintoestanden van een vrij elektron liggen $2\mu_BB$ uit elkaar.
+
+<Step title="De opsplitsing">
+
+Uit de uitkomst van de les, $E^{(1)} = -\frac{\alpha^4mc^2}{2n^4}\left(\frac{n}{j + 1/2} - \frac34\right)$ (aantekeningen, vergelijkingen (2.4.62) en (2.4.63)):
+
+<Formula label="Opsplitsing van de 3P-toestanden" tex="\Delta E = E^{(1)}\left(3P_{3/2}\right) - E^{(1)}\left(3P_{1/2}\right) = \frac{\alpha^4mc^2}{2\cdot 81}\left(\frac31 - \frac32\right) = \frac{\alpha^4mc^2}{108}" cite="mit" at="Problem 3(i), p. 2 (our own solution)" />
+
+Met $\alpha^4mc^2 = 510{,}998.95\ \text{eV}/137.036^4 = 1.4490 \times 10^{-3}$ eV is dit $\Delta E = 1.342 \times 10^{-5}$ eV.
+
+</Step>
+
+<Step title="Het veld">
+
+De spinenergie is $-\vec\mu_s\cdot\vec B = \frac{e}{mc}S_zB = 2\mu_BB\,m_s$ met $m_s = \pm\frac12$, dus de twee niveaus liggen $2\mu_BB$ uit elkaar:
+
+<Formula label="Veld dat de spintoestanden van een vrij elektron even ver opsplitst" tex="B = \frac{\Delta E}{2\mu_B}" cite="mit" at="Problem 3(i), p. 2 (our own solution)" />
+
+Met $\Delta E = 1.342 \times 10^{-5}$ eV en $2\mu_B = 2 \times 5.7883818 \times 10^{-9}$ eV/gauss geeft dit $B = 1159$ gauss.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dat is 0,1159 tesla, een veld dat een gewone laboratoriummagneet kan maken. Het uitgewerkte voorbeeld van de les vond dat de kloof bij $n = 2$ overeenkomt met $\mu_BB$ bij ongeveer 7 800 gauss. Hier is de kloof $\left(2/3\right)^3$ maal zo groot en delen we door $2\mu_B$: $7{,}800 \times \frac{8}{27} \times \frac12 \approx 1{,}160$ gauss. De baanbeweging van een vrij elektron geeft dezelfde niveauafstand: zijn Landauniveaus (Landau levels) liggen $\hbar eB/(mc) = 2\mu_BB$ uit elkaar.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="ii" points={2}>
+
+Schat het magnetische veld dat het elektron binnen in het atoom voelt in de $3P$-toestanden, in gauss. In het ruststelsel (rest frame) van het elektron draait het proton eromheen en maakt het bij het elektron een magnetisch veld $\vec B = \frac{e}{mc}\frac{\vec L}{r^3}$ (Gaussische eenheden). Neem om de schatting vast te leggen $|\vec L| = \hbar$ en vervang $1/r^3$ door zijn gemiddelde, de $\langle 1/r^3\rangle = 1/\left(n^3a_0^3\,l\left(l + \frac12\right)(l + 1)\right)$ van de les.
+
+<Hint>
+
+Schrijf $e\hbar/(mc)$ als $2\mu_B$. Dan is het veld $2\mu_B\langle 1/r^3\rangle$, en zijn alleen $\mu_B$ in erg/gauss en $a_0$ in cm nodig.
+
+</Hint>
+
+<Hint>
+
+Voor $n = 3$, $l = 1$ is het product $n^3\,l\left(l + \frac12\right)(l + 1)$ gelijk aan $27 \times 3$.
+
+</Hint>
+
+<Answer id="p3-bint" label="$B_\text{int} \approx$" value="1545" unit="gauss" tolerance="1%" calc="p3-bint" />
+
+<Solution>
+
+**Het idee.** Een lading $e$ die met snelheid $-\vec v$ langs het elektron beweegt, maakt het veld van een kleine stroomlus (current loop). Met één eenheid impulsmoment ligt alles vast door $\mu_B$ en $a_0$.
+
+<Step title="Waar de formule vandaan komt">
+
+In het stelsel van het elektron beweegt het elektrische veld $\vec E = e\,\vec r/r^3$ van het proton, en in eerste orde in $v/c$ wordt een bewegend elektrisch veld gezien als een magnetisch veld $\vec B = -\frac{1}{c}\vec v\times\vec E = \frac{e}{c\,r^3}\,\vec r\times\vec v = \frac{e}{mc}\frac{\vec L}{r^3}$. Dit is het inwendige veld van de les, dat achter de spin-baankoppeling (spin–orbit coupling) zit.
+
+</Step>
+
+<Step title="Het getal">
+
+Voor $n = 3$, $l = 1$: $\langle 1/r^3\rangle = 1/(81\,a_0^3)$ (aantekeningen, vergelijking (2.4.53)). Met $|\vec L| = \hbar$:
+
+<Formula label="Inwendig magnetisch veld in de 3P-toestanden" tex="B_\text{int} \approx \frac{e\hbar}{mc}\left\langle\frac{1}{r^3}\right\rangle = \frac{2\mu_B}{81\,a_0^3}" cite="mit" at="Problem 3(ii), p. 2 (our own solution)" />
+
+De teller is $2 \times 9.2740101 \times 10^{-21}$ erg/gauss en de noemer $81 \times \left(5.29177 \times 10^{-9}\ \text{cm}\right)^3 = 1.2003 \times 10^{-23}$ cm³, dus $B_\text{int} \approx 1545$ gauss.
+
+De eenheden kloppen, omdat een gauss in het kwadraat een erg per cm³ is.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De twee velden van deze opgave zijn van dezelfde grootte-orde, zoals het hoort: de opsplitsing van onderdeel (i) is de spin-baanenergie van het magnetische moment van het elektron in dit inwendige veld. Met de keuze $|\vec L| = \hbar$ hangen de twee samen via een eenvoudige factor. De spin-baanverschuiving van de les geeft $\Delta E = \frac{3e^2\hbar^2}{4m^2c^2}\langle 1/r^3\rangle = \frac32\,\mu_BB_\text{int}$, dus het veld van onderdeel (i) is $\Delta E/(2\mu_B) = \frac34B_\text{int}$: $0.75 \times 1545 = 1159$ gauss. Hadden we $|\vec L| = \sqrt{l(l + 1)}\,\hbar = \sqrt2\,\hbar$ genomen, dan was de schatting 2185 gauss geworden. Een schatting legt de grootte vast, ongeveer een tiende tesla, niet de laatste factor.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Gemengde vragen over waterstof" points={25} mit="Problem 4">
+
+De hamiltoniaan (Hamiltonian) van waterstof zonder correcties is
+
+<Formula label="De hamiltoniaan van waterstof" tex="H_0 = \frac{\hat p^2}{2m} - \frac{e^2}{r}" cite="mit" at="Problem 4, p. 2" />
+
+Het elektron heeft spin $\vec S$. De spin van het proton wordt verwaarloosd, en alleen gebonden toestanden worden bekeken. $\vec J = \vec L + \vec S$.
+
+<Part label="a" points={10}>
+
+Een volledige verzameling commuterende observabelen (CSCO) is een verzameling operatoren die onderling commuteren en waarvan de gemeenschappelijke eigenruimten (eigenspaces) allemaal dimensie één hebben. Anders gezegd: wie de eigenwaarden (eigenvalues) van alle operatoren geeft, wijst daarmee één toestand aan, op een constante factor na. Je mag zonder bewijs gebruiken dat $\{H_0, \vec L^2, L_z, S_z\}$ een CSCO is met de eigentoestanden (eigenstates) $|n\,l\,m_l\,m_s\rangle$, en dat $\{H_0, \vec L^2, \vec J^2, J_z\}$ een CSCO is met de eigentoestanden $|n\,l\,j\,m_j\rangle$.
+
+Beslis voor elk van de vijf verzamelingen hieronder of het een CSCO is, en leg uit waarom.
+
+(i) $H_0,\ \vec L^2,\ \vec L\cdot\vec S,\ J_z$
+
+<Answer id="p4-a1" label="Verzameling (i) is" choices={["geen CSCO: twee van de operatoren commuteren niet", "een CSCO: de operatoren commuteren en elke lijst eigenwaarden wijst één toestand aan", "geen CSCO: de operatoren commuteren, maar sommige lijsten eigenwaarden horen bij meer dan één toestand"]} answer={1} />
+
+(ii) $H_0,\ \vec L^2,\ L_z,\ S_x$
+
+<Answer id="p4-a2" label="Verzameling (ii) is" choices={["geen CSCO: de operatoren commuteren, maar sommige lijsten eigenwaarden horen bij meer dan één toestand", "geen CSCO: twee van de operatoren commuteren niet", "een CSCO: de operatoren commuteren en elke lijst eigenwaarden wijst één toestand aan"]} answer={2} />
+
+(iii) $H_0,\ \vec L^2,\ J_z,\ S_z$
+
+<Answer id="p4-a3" label="Verzameling (iii) is" choices={["een CSCO: de operatoren commuteren en elke lijst eigenwaarden wijst één toestand aan", "geen CSCO: twee van de operatoren commuteren niet", "geen CSCO: de operatoren commuteren, maar sommige lijsten eigenwaarden horen bij meer dan één toestand"]} answer={0} />
+
+(iv) $H_0,\ \vec J^2,\ J_z,\ S_z$
+
+<Answer id="p4-a4" label="Verzameling (iv) is" choices={["een CSCO: de operatoren commuteren en elke lijst eigenwaarden wijst één toestand aan", "geen CSCO: de operatoren commuteren, maar sommige lijsten eigenwaarden horen bij meer dan één toestand", "geen CSCO: twee van de operatoren commuteren niet"]} answer={2} />
+
+(v) $H_0,\ \vec J^2,\ \vec L\cdot\vec S,\ J_z$
+
+<Answer id="p4-a5" label="Verzameling (v) is" choices={["geen CSCO: twee van de operatoren commuteren niet", "een CSCO: de operatoren commuteren en elke lijst eigenwaarden wijst één toestand aan", "geen CSCO: de operatoren commuteren, maar sommige lijsten eigenwaarden horen bij meer dan één toestand"]} answer={1} />
+
+<Hint>
+
+Vergelijk elke verzameling met een van de twee verzamelingen die je mag gebruiken. Als de eigenwaarden van de nieuwe verzameling de eigenwaarden van een bekende CSCO vastleggen, en de operatoren commuteren, dan is de nieuwe verzameling ook een CSCO.
+
+</Hint>
+
+<Hint>
+
+Gebruik $\vec L\cdot\vec S = \frac12\left(\vec J^2 - \vec L^2 - \vec S^2\right)$, met altijd $\vec S^2 = \frac34\hbar^2$. Kun je, als twee van de drie getallen $l$, $j$ en de eigenwaarde van $\vec L\cdot\vec S$ gegeven zijn, het derde bepalen?
+
+</Hint>
+
+<Hint>
+
+Voor de verzamelingen met een spincomponent: commuteert die met $\vec J^2$, waarin $2\vec L\cdot\vec S$ zit? Is een gedraaide spinbasis slechter dan de gewone?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een verzameling is een CSCO als haar operatoren commuteren en haar eigenwaarden de eigenwaarden van een bekende CSCO vastleggen (of eenvoudig haar toestanden een ander label geven).
+
+<Step title="Verzameling (i): een CSCO">
+
+$\vec L\cdot\vec S = \frac12\left(\vec J^2 - \vec L^2 - \frac34\hbar^2\right)$ is opgebouwd uit operatoren van de gekoppelde verzameling, dus alles commuteert. Op $|n\,l\,j\,m_j\rangle$ is zijn eigenwaarde
+
+<Formula label="Eigenwaarden van L·S" tex="\vec L\cdot\vec S = \frac{\hbar^2}{2}\left[j(j + 1) - l(l + 1) - \tfrac34\right] = \begin{cases}\ \ \frac{\hbar^2}{2}\,l & j = l + \frac12\\[2pt] -\frac{\hbar^2}{2}\,(l + 1) & j = l - \frac12\end{cases}" cite="reading1" at="eq. (2.4.52), evaluated for the two values of j" />
+
+Voor een gegeven $l$ verschillen de twee waarden (en voor $l = 0$ bestaat alleen $j = \frac12$). Dus $l$ en de eigenwaarde van $\vec L\cdot\vec S$ leggen $j$ vast: de verzameling bevat dezelfde informatie als $\{H_0, \vec L^2, \vec J^2, J_z\}$.
+
+</Step>
+
+<Step title="Verzameling (ii): een CSCO">
+
+$S_x$ werkt alleen op de spin, dus hij commuteert met $H_0$, $\vec L^2$ en $L_z$. De gemeenschappelijke eigentoestanden zijn $|n\,l\,m_l\rangle$ maal een eigentoestand van $S_x$, één toestand voor elke lijst eigenwaarden. Niets onderscheidt de $z$-as voor de spin: dit is de ongekoppelde verzameling, met de spin gemeten langs $x$.
+
+</Step>
+
+<Step title="Verzameling (iii): een CSCO">
+
+$J_z = L_z + S_z$ commuteert met $S_z$ en met de rest. De eigenwaarden van $J_z$ en $S_z$ geven die van $L_z = J_z - S_z$, dus de verzameling bevat dezelfde informatie als $\{H_0, \vec L^2, L_z, S_z\}$. De toestanden zijn de ongekoppelde, gelabeld met $m_j = m_l + m_s$ en $m_s$.
+
+</Step>
+
+<Step title="Verzameling (iv): geen CSCO">
+
+$S_z$ commuteert niet met $\vec J^2 = \vec L^2 + \vec S^2 + 2\vec L\cdot\vec S$:
+
+<Formula label="De spincomponent commuteert niet met J²" tex="\left[\vec J^2,\ S_z\right] = 2\left[L_xS_x + L_yS_y,\ S_z\right] = 2i\hbar\left(L_yS_x - L_xS_y\right) \neq 0" cite="mit" at="Problem 4(a), p. 2 (our own solution)" />
+
+De operatoren vormen dus niet eens een commuterende verzameling. (Het helpt niet om $S_z$ weg te laten: $\{H_0, \vec J^2, J_z\}$ commuteren, maar leggen $l$ niet vast. Zo hebben $2S_{1/2}$ en $2P_{1/2}$ dezelfde $n = 2$, $j = \frac12$ en $m_j$.)
+
+</Step>
+
+<Step title="Verzameling (v): een CSCO">
+
+Alle vier commuteren, zoals in verzameling (i). Nu is $j$ gegeven en moet $\vec L\cdot\vec S$ de waarde van $l$ vastleggen. De twee mogelijke waarden $l = j - \frac12$ en $l = j + \frac12$ geven $\vec L\cdot\vec S = \frac{\hbar^2}{2}\left(j - \frac12\right)$ en $-\frac{\hbar^2}{2}\left(j + \frac32\right)$, en die verschillen. Dus de verzameling legt $n$, $l$, $j$, $m_j$ vast: weer de gekoppelde CSCO.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Tel de toestanden in het niveau $n = 2$, dat 8 toestanden bevat. Verzamelingen (i) en (v): $\vec L\cdot\vec S/\hbar^2$ is $0$ in $2S_{1/2}$, $\frac12$ in $2P_{3/2}$ en $-1$ in $2P_{1/2}$, en deze drie multipletten (multiplets) hebben samen $2 + 4 + 2 = 8$ waarden van $m_j$. Verzamelingen (ii) en (iii): $4$ baantoestanden maal $2$ spintoestanden. Elke lijst eigenwaarden wijst één toestand aan.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b(i)" points={10}>
+
+In het Zeemaneffect in een sterk veld zijn de bekende toestanden de ongekoppelde toestanden $|n\,l\,m_l\,m_s\rangle$, met energieën die verschoven zijn evenredig met $m_l + 2m_s$. De fijnstructuur is dan de storing (perturbation). Ze kan worden geschreven als
+
+<Formula label="De fijnstructuur als operator" tex="H_\text{fs} = -\frac{mc^2\alpha^4}{2n^3}\left(\frac{1}{\hat j + \frac12} - \frac{3}{4n}\right)" cite="mit" at="Problem 4(b), p. 3" />
+
+waarbij $\hat j$ de operator is die gedefinieerd is door $\vec J^2 = \hbar^2\,\hat j\left(\hat j + 1\right)$: op een toestand $|n\,l\,j\,m_j\rangle$ geeft hij het getal $j$. Voor de verschuiving in eerste orde is nodig
+
+<Formula label="De verwachtingswaarde (expectation value) die moet worden bepaald" tex="\langle n\,l\,m_l\,m_s|\,\frac{1}{\hat j + \frac12}\,|n\,l\,m_l\,m_s\rangle" cite="mit" at="Problem 4(b), eq. (1), p. 3" />
+
+Volg de aanpak van MIT, voor $l \geq 1$:
+
+1. Bepaal de verwachtingswaarde van $\vec J^2$ in de toestand $|n\,l\,m_l\,m_s\rangle$, in eenheden van $\hbar^2$.
+2. Stel je voor dat $\hat j$ wordt gemeten. Bepaal uit stap 1 de kans (probability) $P_+$ op de uitkomst $j = l + \frac12$.
+3. De verwachtingswaarde hierboven is gelijk aan $\dfrac{P_+}{l + 1} + \dfrac{P_-}{l}$, waarbij $P_-$ de kans op $j = l - \frac12$ is. Werk die uit, en schrijf de fijnstructuurverschuiving in eerste orde in een sterk veld op.
+
+Typ in de vakken `ml` voor $m_l$ en `ms` voor $m_s$, en laat ze als letters staan (gebruik niet $m_s^2 = \frac14$). Als getal (onze toevoeging): geef voor de toestand $n = 2$, $l = 1$, $m_l = 1$, $m_s = -\frac12$ de verschuiving in eenheden van $\alpha^4mc^2$.
+
+<Hint>
+
+$\vec J^2 = \vec L^2 + \vec S^2 + 2\vec L\cdot\vec S$, en $2\vec L\cdot\vec S = 2L_zS_z + L_+S_- + L_-S_+$. Welke van deze termen hebben een verwachtingswaarde die niet nul is in een ongekoppelde toestand?
+
+</Hint>
+
+<Hint>
+
+De toestand is een combinatie van $j = l + \frac12$ en $j = l - \frac12$ met de kansen $P_+$ en $1 - P_+$. Het gemiddelde van $\vec J^2$ is dan $P_+$ maal de ene eigenwaarde plus $(1 - P_+)$ maal de andere. Stel dit gelijk aan stap 1 en los $P_+$ op.
+
+</Hint>
+
+<Hint>
+
+Breng in stap 3 beide termen op de noemer $(2l + 1)\,l\,(l + 1)$ en merk op dat $2l + 1 = 2\left(l + \frac12\right)$.
+
+</Hint>
+
+<Answer id="p4-j2" label="$\langle\vec J^2\rangle/\hbar^2 =$" expr="l*(l+1) + 3/4 + 2*ml*ms"
+  vars={{ l: [1, 4], ml: [-1, 1], ms: [-0.5, 0.5] }}
+  names={{ ml: "m_l", ms: "m_s" }}
+  mistakes={[
+    { expr: "l*(l+1) + 3/4", hint: "Dat is alleen het gemiddelde van L² + S². J² bevat ook 2 L·S, en het deel 2 L_z S_z daarvan heeft in een ongekoppelde toestand een gemiddelde dat niet nul is." },
+    { expr: "l*(l+1) + 3/4 + ml*ms", hint: "De kruisterm in (L + S)² is 2 L·S, dus L_z S_z telt twee keer mee." },
+    { expr: "(ml+ms)*(ml+ms+1)", hint: "Dat zou alleen gelden voor een toestand met een welbepaalde j gelijk aan m_l + m_s. Een ongekoppelde toestand is in het algemeen een combinatie van twee waarden van j." }
+  ]} />
+
+<Answer id="p4-pp" label="$P_+ =$" expr="(l + 1 + 2*ml*ms)/(2*l + 1)"
+  vars={{ l: [1, 4], ml: [-1, 1], ms: [-0.5, 0.5] }}
+  names={{ ml: "m_l", ms: "m_s" }}
+  mistakes={[
+    { expr: "(l - 2*ml*ms)/(2*l + 1)", hint: "Dat is de kans op j = l − ½. Test het op m_l = l, m_s = ½: die toestand heeft m_j = l + ½, dus hij kan alleen j = l + ½ hebben." },
+    { expr: "(l + 1 + ml*ms)/(2*l + 1)", hint: "Test het op m_l = l, m_s = ½: die toestand heeft m_j = l + ½, dus de kans moet 1 zijn. De jouwe is kleiner." }
+  ]} />
+
+<Answer id="p4-inv" label="$\left\langle\dfrac{1}{\hat j + \frac12}\right\rangle =$" expr="(l*(l+1) - ml*ms)/(l*(l+1/2)*(l+1))"
+  vars={{ l: [1, 4], ml: [-1, 1], ms: [-0.5, 0.5] }}
+  names={{ ml: "m_l", ms: "m_s" }}
+  mistakes={[
+    { expr: "1/(l+1/2)", hint: "Dit is alleen juist als m_l = 0. In het algemeen zijn de twee waarden van j niet zo even waarschijnlijk als dit vereist: laat de term met m_l m_s staan." },
+    { expr: "(l*(l+1) + ml*ms)/(l*(l+1/2)*(l+1))", hint: "Controleer het teken van de term met m_l m_s op m_l = l, m_s = ½, een zuivere toestand met j = l + ½: de uitkomst moet 1/(l + 1) zijn." },
+    { expr: "(l*(l+1) - 2*ml*ms)/(l*(l+1/2)*(l+1))", hint: "Controleer het op m_l = l, m_s = ½, een zuivere toestand met j = l + ½: de uitkomst moet 1/(l + 1) zijn. Er gaat een factor 2 verloren of komt er een bij als 2l + 1 wordt geschreven als 2(l + ½)." }
+  ]} />
+
+<Answer id="p4-n2" label="$n = 2$, $l = 1$, $m_l = 1$, $m_s = -\tfrac12$: verschuiving$/(\alpha^4mc^2) =$" value="-0.02865" tolerance="1%" calc="p4-n2" />
+
+<Solution>
+
+**Het idee.** Een ongekoppelde toestand is een combinatie van ten hoogste twee waarden van $j$. Het gemiddelde van $\vec J^2$ is één getal, en één getal is genoeg om de twee kansen vast te leggen. Elke functie van $\hat j$ heeft dan als gemiddelde "kans maal waarde, opgeteld".
+
+<Step title="Stap 1: het gemiddelde van J²">
+
+In $2\vec L\cdot\vec S = 2L_zS_z + L_+S_- + L_-S_+$ veranderen de laatste twee termen $m_l$ en $m_s$, dus ze hebben geen verwachtingswaarde in $|n\,l\,m_l\,m_s\rangle$. Wat overblijft:
+
+<Formula label="Gemiddelde van J² in een ongekoppelde toestand" tex="\langle\vec J^2\rangle = \hbar^2\left[l(l + 1) + \tfrac34 + 2m_lm_s\right]" cite="mit" at="Problem 4(b)(i), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Stap 2: de kansen">
+
+De eigenwaarden van $\vec J^2/\hbar^2$ zijn $\left(l + \frac12\right)\left(l + \frac32\right) = l^2 + 2l + \frac34$ en $\left(l - \frac12\right)\left(l + \frac12\right) = l^2 - \frac14$. Hun verschil is $2l + 1$. Met $P_+$ de kans op $j = l + \frac12$:
+
+<Formula label="Kansen op de twee waarden van j" tex="P_+(2l + 1) + l^2 - \tfrac14 = l^2 + l + \tfrac34 + 2m_lm_s \quad\Longrightarrow\quad P_+ = \frac{l + 1 + 2m_lm_s}{2l + 1}, \qquad P_- = 1 - P_+ = \frac{l - 2m_lm_s}{2l + 1}" cite="mit" at="Problem 4(b)(i), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Stap 3: de verwachtingswaarde en de verschuiving">
+
+Op $j = l \pm \frac12$ geeft de operator $1/\left(\hat j + \frac12\right)$ de waarden $1/(l + 1)$ en $1/l$:
+
+<Formula label="Gemiddelde van 1/(j + ½) in een ongekoppelde toestand" tex="\left\langle\frac{1}{\hat j + \frac12}\right\rangle = \frac{P_+}{l + 1} + \frac{P_-}{l} = \frac{l\left(l + 1 + 2m_lm_s\right) + (l + 1)\left(l - 2m_lm_s\right)}{(2l + 1)\,l\,(l + 1)} = \frac{l(l + 1) - m_lm_s}{l\left(l + \frac12\right)(l + 1)}" cite="mit" at="Problem 4(b)(i), eqs. (1) and (2), p. 3 (our own solution)" />
+
+Dit invullen in $H_\text{fs}$ geeft de bekende uitkomst voor een sterk veld, die waarnaar het blad van MIT verwijst:
+
+<Formula label="Fijnstructuurverschuiving in een sterk veld" tex="E^{(1)} = \frac{\alpha^4mc^2}{2n^3}\left[\frac{3}{4n} - \frac{l(l + 1) - m_lm_s}{l\left(l + \frac12\right)(l + 1)}\right], \qquad l \geq 1" cite="mit" at="Problem 4(b)(i), p. 3 (our own solution)" />
+
+De volledige energie in een sterk veld telt hierbij de ongestoorde $E_n^{(0)}$ op en de Zeemanterm $\mu_BB\left(m_l + 2m_s\right)$ van de les (aantekeningen, vergelijking (2.5.26)).
+
+Voor $l = 0$ is de breuk niet gedefinieerd. Daar bestaat alleen $j = \frac12$, is $P_+ = 1$ en is de verwachtingswaarde $1/(l + 1) = 1$: de uitdrukking tussen de rechte haken wordt $\frac{3}{4n} - 1$.
+
+</Step>
+
+<Step title="Controleer de uitkomst, en het getal (onze toevoeging)">
+
+Voor $m_l = l$, $m_s = \frac12$ geven de formules $P_+ = 1$ en $\left\langle 1/\left(\hat j + \frac12\right)\right\rangle = 1/(l + 1)$, juist voor de bovenste toestand, die zuiver $j = l + \frac12$ is. De kansen kloppen met de kwadraten van de coëfficiënten van Clebsch en Gordan (Clebsch–Gordan coefficients): voor $m_s = \frac12$ is $P_+ = (l + m_l + 1)/(2l + 1)$.
+
+Voor $n = 2$, $l = 1$, $m_l = 1$, $m_s = -\frac12$: $m_lm_s = -\frac12$, dus $P_+ = \frac13$ en de breuk is $\frac{2 + 1/2}{3} = \frac56$. De verschuiving is $\frac{1}{16}\left(\frac38 - \frac56\right)\alpha^4mc^2 = -\frac{11}{384}\,\alpha^4mc^2 = -0.02865\,\alpha^4mc^2$. Hetzelfde volgt uit de gekoppelde energieën van de les: $\frac13$ van de verschuiving van $2P_{3/2}$, $-\frac{1}{128}\alpha^4mc^2$, plus $\frac23$ van de verschuiving van $2P_{1/2}$, $-\frac{5}{128}\alpha^4mc^2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b(ii)" points={5}>
+
+De verschuivingen van onderdeel (i) zijn verwachtingswaarden, de regel van de niet-ontaarde storingstheorie (non-degenerate perturbation theory). Maar de energieën in een sterk veld, $E_n^{(0)} + \mu_BB\left(m_l + 2m_s\right)$, hebben nog ontaardingen (degeneracies). Laat ze zien voor $n = 2$: hoeveel verschillende energieën hebben de acht toestanden van $n = 2$ in een sterk veld, voordat de fijnstructuur wordt toegevoegd (dit vak is onze toevoeging)? Leg daarna zorgvuldig uit waarom het argument van onderdeel (i) toch juist is.
+
+<Hint>
+
+Maak een lijst van $m_l + 2m_s$ voor de twee $2S$-toestanden en de zes $2P$-toestanden. Welke waarden komen twee keer voor?
+
+</Hint>
+
+<Hint>
+
+Verwachtingswaarden zijn de juiste verschuivingen in eerste orde als de storing geen matrixelementen heeft tussen verschillende toestanden van een ontaard niveau. De les over ontaarde storingstheorie gaf een manier om dat zonder rekenen te zien: zoek een hermitische operator die met de storing commuteert en op de twee toestanden verschillende eigenwaarden heeft.
+
+</Hint>
+
+<Hint>
+
+$H_\text{fs}$ is (bij vaste $n$) een functie van alleen $\vec J^2$, dus hij commuteert met $J_z$. De echte fijnstructuurtermen commuteren ook met $\vec L^2$. Kunnen twee verschillende ongekoppelde toestanden met dezelfde $m_l + 2m_s$ ook zowel $l$ als $m_l + m_s$ gemeen hebben?
+
+</Hint>
+
+<Answer id="p4-levels" label="Aantal verschillende energieën voor $n = 2$:" value="5" tolerance="1%" calc="p4-levels" />
+
+<Solution>
+
+**Het idee.** In een ontaard niveau zijn de verwachtingswaarden de juiste verschuivingen als de basis "goed" is: de storing is diagonaal binnen elke ontaarde deelruimte (degenerate subspace). De ongekoppelde basis is hier goed, omdat $\vec L^2$ en $J_z$ met de fijnstructuur commuteren en alle ontaarde toestanden van elkaar onderscheiden.
+
+<Step title="De ontaardingen van $n = 2$">
+
+De waarden van $m_l + 2m_s$ zijn: voor $2S$ ($m_l = 0$) $+1$ en $-1$; voor $2P$, met $m_s = +\frac12$: $2, 1, 0$ en met $m_s = -\frac12$: $0, -1, -2$. De acht toestanden hebben dus vijf energieën, $m_l + 2m_s = 2, 1, 0, -1, -2$, met $1, 2, 2, 2, 1$ toestanden. De ontaarde paren zijn:
+
+- bij $+1$: $2S$ met $m_s = \frac12$, en $2P$ met $m_l = 0$, $m_s = \frac12$ (verschillende $l$);
+- bij $-1$: dezelfde twee met $m_s = -\frac12$ (verschillende $l$);
+- bij $0$: $2P$ met $m_l = 1$, $m_s = -\frac12$, en $2P$ met $m_l = -1$, $m_s = \frac12$ (dezelfde $l$, maar $m_j = +\frac12$ en $-\frac12$).
+
+</Step>
+
+<Step title="Waarom de ongekoppelde basis goed is">
+
+De fijnstructuur commuteert met $\vec L^2$ en met $J_z$: de vorm $H_\text{fs}$ hierboven is een functie van $\vec J^2$, en de echte termen (de relativistische term, de spin-baanterm en de Darwinterm) commuteren met $\vec L^2$ en met elke component van $\vec J$, zoals de les vond. Elke ongekoppelde toestand is een eigentoestand van $\vec L^2$ en van $J_z = L_z + S_z$, met $m_j = m_l + m_s$. Als een operator $A$ met $H_\text{fs}$ commuteert en twee toestanden verschillende eigenwaarden $a_1 \neq a_2$ van $A$ hebben, dan geldt
+
+<Formula label="Geen menging tussen toestanden die een commuterende operator van elkaar onderscheidt" tex="0 = \langle 1|\left[A,\ H_\text{fs}\right]|2\rangle = \left(a_1 - a_2\right)\langle 1|H_\text{fs}|2\rangle \quad\Longrightarrow\quad \langle 1|H_\text{fs}|2\rangle = 0" cite="mit" at="Problem 4(b)(ii), p. 3 (our own solution)" />
+
+Neem nu twee verschillende ongekoppelde toestanden met dezelfde $n$ en dezelfde $m_l + 2m_s$. Als ze ook dezelfde $l$ en dezelfde $m_l + m_s$ hadden, dan zouden $m_s$ (het verschil van de twee sommen) en $m_l$ ook gelijk zijn, en zouden de toestanden dezelfde zijn. Twee verschillende ontaarde toestanden verschillen dus altijd in $l$ of in $m_j$, en $H_\text{fs}$ heeft er geen matrixelement tussen.
+
+</Step>
+
+<Step title="Conclusie en controle">
+
+Binnen elke ontaarde deelruimte is de matrix van $H_\text{fs}$ diagonaal in de ongekoppelde basis. Haar diagonaalelementen, de verwachtingswaarden van onderdeel (i), zijn daarom de verschuivingen in eerste orde, en de ongekoppelde toestanden zijn de juiste toestanden in nulde orde. Voor $n = 2$ is dat direct te zien in de lijst hierboven: de paren bij $\pm1$ verschillen in $l$, het paar bij $0$ in $m_j$. Merk op dat onderdeel (i) zelf er niet door werd geraakt: de kansen $P_+$ en $P_-$ zijn eigenschappen van één toestand en hebben geen storingstheorie nodig.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Formules met vectoroperatoren" points={20} mit="Problem 5">
+
+Laat $\hat J_i$ ($i = 1, 2, 3$) de componenten zijn van een impulsmoment $\vec J$. Drie operatoren $\hat W_i$ vormen een vectoroperator (vector operator) $\vec W$ onder $\vec J$ als
+
+<Formula label="Definitie van een vectoroperator" tex="\left[\hat J_i,\ \hat W_j\right] = i\hbar\,\epsilon_{ijk}\,\hat W_k" cite="mit" at="Problem 5, p. 3" />
+
+met een som over de herhaalde index $k$. Het impulsmoment $\vec J$ is zelf een vectoroperator. Op deze formules berust het projectielemma van de les. Hieronder worden de dakjes weggelaten.
+
+<Part label="a" points={4}>
+
+Neem voor $\vec J$ het baanimpulsmoment $\vec L = \vec x\times\vec p$. Toon aan dat de plaats (position) $\vec x$ een vectoroperator is.
+
+<Hint>
+
+Schrijf $L_i = \epsilon_{iab}\,x_ap_b$ en gebruik $[x_a, x_j] = 0$ en $[p_b, x_j] = -i\hbar\,\delta_{bj}$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Alleen de impuls (momentum) in $\vec L$ commuteert niet met $x_j$, en die laat een delta achter die één index wegneemt.
+
+<Step title="De commutator">
+
+<Formula label="De plaats is een vectoroperator onder L" tex="\left[L_i,\ x_j\right] = \epsilon_{iab}\,x_a\left[p_b,\ x_j\right] = -i\hbar\,\epsilon_{iaj}\,x_a = i\hbar\,\epsilon_{ija}\,x_a" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+De laatste stap verwisselt twee indices van $\epsilon$, en dat verandert het teken. Dit is de definiërende betrekking met $W = x$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eén geval met de hand: $[L_z, x] = [xp_y - yp_x,\ x] = -y\,[p_x, x] = i\hbar\,y$. De formule geeft hetzelfde: voor $i = z$ en $j = x$ is de enige term die met $k = y$, en het Levi-Civitasymbool (Levi-Civita symbol) is $+1$ voor de cyclische volgorde $z, x, y$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Toon aan dat, als $\vec U$ en $\vec V$ vectoroperatoren zijn, hun uitproduct (cross product) $\vec U\times\vec V$ dat ook is, met de componenten $\left(\vec U\times\vec V\right)_j = \epsilon_{jab}\,U_aV_b$. De componenten van $\vec U$ en $\vec V$ hoeven niet met elkaar te commuteren, dus houd hun volgorde aan.
+
+<Hint>
+
+Gebruik $[J_i, U_aV_b] = [J_i, U_a]V_b + U_a[J_i, V_b]$. Elke term bevat dan een product van twee $\epsilon$-symbolen.
+
+</Hint>
+
+<Hint>
+
+$\epsilon_{abc}\,\epsilon_{ade} = \delta_{bd}\,\delta_{ce} - \delta_{be}\,\delta_{cd}$. Werk beide kanten van de gewenste betrekking uit en vergelijk.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Bereken $[J_i, (\vec U\times\vec V)_j]$ met de productregel, en laat zien dat het gelijk is aan $i\hbar\,\epsilon_{ijk}(\vec U\times\vec V)_k$. Beide worden $i\hbar\left(U_iV_j - U_jV_i\right)$.
+
+<Step title="Het linkerlid">
+
+<Formula label="Commutator van J met een uitproduct" tex="\left[J_i,\ \epsilon_{jab}U_aV_b\right] = i\hbar\,\epsilon_{jab}\left(\epsilon_{iac}\,U_cV_b + \epsilon_{ibc}\,U_aV_c\right)" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+In de eerste term is $\epsilon_{jab}\,\epsilon_{iac} = \delta_{ji}\,\delta_{bc} - \delta_{jc}\,\delta_{bi}$, en dat geeft $\delta_{ij}\,\vec U\cdot\vec V - U_jV_i$. In de tweede is $\epsilon_{jab}\,\epsilon_{ibc} = \delta_{jc}\,\delta_{ai} - \delta_{ji}\,\delta_{ac}$, en dat geeft $U_iV_j - \delta_{ij}\,\vec U\cdot\vec V$. De termen met $\vec U\cdot\vec V$ heffen elkaar op, en het linkerlid is $i\hbar\left(U_iV_j - U_jV_i\right)$.
+
+</Step>
+
+<Step title="Het rechterlid">
+
+<Formula label="Wat een vectoroperator moet geven" tex="i\hbar\,\epsilon_{ijk}\left(\vec U\times\vec V\right)_k = i\hbar\,\epsilon_{ijk}\,\epsilon_{kab}\,U_aV_b = i\hbar\left(\delta_{ia}\,\delta_{jb} - \delta_{ib}\,\delta_{ja}\right)U_aV_b = i\hbar\left(U_iV_j - U_jV_i\right)" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+De twee leden zijn gelijk, dus $\vec U\times\vec V$ is een vectoroperator. De volgorde van $U$ en $V$ is nergens veranderd.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een voorbeeld: $\vec x$ en $\vec p$ zijn vectoroperatoren onder $\vec L$, dus $\vec L = \vec x\times\vec p$ moet er ook een zijn. Dat is zo: $[L_i, L_j] = i\hbar\,\epsilon_{ijk}L_k$ is de algebra van het impulsmoment. Dezelfde stappen laten zien dat $\vec U\cdot\vec V$ met elke $J_i$ commuteert: het is een scalar.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Toon aan dat voor een vectoroperator $\vec W$ geldt
+
+<Formula label="Commutator van J² met een vectoroperator" tex="\left[\vec J^2,\ \vec W\right] = 2i\hbar\left(\vec W\times\vec J - i\hbar\,\vec W\right)" cite="mit" at="Problem 5(c), p. 3" />
+
+en controleer de formule voor $\vec W = \vec J$. Voor die controle heb je $\vec J\times\vec J$ nodig (het keuzevak is onze toevoeging).
+
+<Hint>
+
+$\vec J^2 = J_iJ_i$, en $[J_iJ_i, W_j] = J_i[J_i, W_j] + [J_i, W_j]J_i$. Dat geeft $W$ aan beide kanten van $J$.
+
+</Hint>
+
+<Hint>
+
+Breng elke $J$ met de definiërende commutator rechts van $W$. De extra term bevat twee $\epsilon$-symbolen waarover twee indices worden gesommeerd: $\epsilon_{ijk}\,\epsilon_{ikl} = -2\,\delta_{jl}$.
+
+</Hint>
+
+<Answer id="p5-jj" label="$\vec J\times\vec J =$" choices={["0, zoals het uitproduct van elke vector met zichzelf", "−iħ J", "iħ J", "2iħ J"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Werk de commutator met $J_iJ_i$ uit, en zet daarna alle factoren in de volgorde "eerst W, dan J".
+
+<Step title="Uitwerken">
+
+<Formula label="Eerste stap van de commutator met J²" tex="\left[J_iJ_i,\ W_j\right] = i\hbar\,\epsilon_{ijk}\left(J_iW_k + W_kJ_i\right) = i\hbar\,\epsilon_{ijk}\left(2W_kJ_i + i\hbar\,\epsilon_{ikl}W_l\right)" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+met $J_iW_k = W_kJ_i + i\hbar\,\epsilon_{ikl}W_l$.
+
+</Step>
+
+<Step title="Herken de stukken">
+
+$\epsilon_{ijk}W_kJ_i = \epsilon_{jki}W_kJ_i = \left(\vec W\times\vec J\right)_j$, en $\epsilon_{ijk}\,\epsilon_{ikl} = -2\,\delta_{jl}$. Dus
+
+<Formula label="De commutator, samengevoegd" tex="\left[\vec J^2,\ W_j\right] = 2i\hbar\left(\vec W\times\vec J\right)_j + (i\hbar)^2(-2)\,W_j = 2i\hbar\left(\vec W\times\vec J - i\hbar\,\vec W\right)_j" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controle met $\vec W = \vec J$">
+
+$\left(\vec J\times\vec J\right)_k = \epsilon_{kab}J_aJ_b = \frac12\epsilon_{kab}[J_a, J_b] = \frac12\,i\hbar\,\epsilon_{kab}\,\epsilon_{abc}J_c = i\hbar\,J_k$. Operatoren die niet commuteren, kunnen een uitproduct met zichzelf hebben dat niet nul is. De uitdrukking tussen haakjes is dan $i\hbar\vec J - i\hbar\vec J = 0$, in overeenstemming met $[\vec J^2, \vec J] = 0$. Een tweede test: $\vec W = \vec x$ onder $\vec L$, werkend op een functie $f(r)$ van alleen $r$, waarvoor $\vec Lf = 0$. Het linkerlid geeft $\vec L^2\left(zf\right) = 2\hbar^2zf$, omdat $zf$ de waarde $l = 1$ heeft. Het rechterlid geeft $2i\hbar(0 - i\hbar\,z)f = 2\hbar^2zf$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={6}>
+
+Toon aan dat voor een vectoroperator $\vec V$ geldt
+
+<Formula label="De dubbele commutator (double commutator)" tex="\frac{1}{\alpha}\left[\vec J^2,\left[\vec J^2,\ \vec V\right]\right] = \left(\vec V\cdot\vec J\right)\vec J - \frac12\left(\vec J^2\,\vec V + \vec V\,\vec J^2\right)" cite="mit" at="Problem 5(d), p. 4" />
+
+en bepaal de constante. Alleen in dit onderdeel is $\alpha$ die constante en niet de fijnstructuurconstante.
+
+Zet de formule daarna aan het werk (onze toevoeging). Tussen toestanden met dezelfde $j$ heeft haar linkerlid geen verwachtingswaarde, en dat is het projectielemma van de les. Gebruik de uitkomst van het lemma voor $\vec V = \vec S$ om $\langle S_z\rangle/\hbar$ te bepalen in de toestand $2P_{1/2}$ met $m_j = +\frac12$.
+
+<Hint>
+
+Gebruik onderdeel (c) twee keer. Na de eerste keer heb je $[\vec J^2, \vec V\times\vec J]$ nodig, en volgens onderdeel (b) is $\vec V\times\vec J$ weer een vectoroperator.
+
+</Hint>
+
+<Hint>
+
+Je komt $\left(\vec V\times\vec J\right)\times\vec J$ tegen. In componenten is dat $V_kJ_iJ_k - V_iJ^2$. Breng $J_k$ met $[J_i, J_k]$ naast $V_k$.
+
+</Hint>
+
+<Hint>
+
+Wat overblijft, $i\hbar\,\vec V\times\vec J + \hbar^2\vec V$, kan met onderdeel (c) worden ingewisseld voor $\frac12\left(\vec J^2\vec V - \vec V\vec J^2\right)$.
+
+</Hint>
+
+<Hint>
+
+Voor het getal: de uitkomst van de les is $\langle S_z\rangle = \hbar m_j\,\dfrac{j(j + 1) - l(l + 1) + \frac34}{2j(j + 1)}$.
+
+</Hint>
+
+<Answer id="p5-alpha" label="$\alpha =$" expr="-4*hbar^2"
+  vars={{ hbar: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "4*hbar^2", hint: "Elk gebruik van onderdeel (c) brengt een factor 2iħ mee, en i² = −1." },
+    { expr: "-2*hbar^2", hint: "Onderdeel (c) wordt twee keer gebruikt, en elke keer brengt het een factor 2iħ mee." },
+    { expr: "-hbar^2", hint: "Onderdeel (c) wordt twee keer gebruikt, en elke keer brengt het een factor 2iħ mee, niet iħ." }
+  ]} />
+
+<Answer id="p5-sz" label="$2P_{1/2}$, $m_j = +\tfrac12$: $\langle S_z\rangle/\hbar =$" value="-0.1667" tolerance="1%" calc="p5-sz" />
+
+<Solution>
+
+**Het idee.** Onderdeel (c) maakt van elke commutator met $\vec J^2$ een uitproduct met $\vec J$. Twee uitproducten met $\vec J$ geven "het deel van $\vec V$ langs $\vec J$" min $\vec V\,J^2$, op termen na die onderdeel (c) wegwerkt.
+
+<Step title="Gebruik onderdeel (c) twee keer">
+
+Met $\left[\vec J^2, \vec V\right] = 2i\hbar\left(\vec V\times\vec J - i\hbar\vec V\right)$, en dezelfde formule voor de vectoroperator $\vec V\times\vec J$:
+
+<Formula label="De dubbele commutator na twee keer onderdeel (c)" tex="\left[\vec J^2,\left[\vec J^2,\ \vec V\right]\right] = (2i\hbar)^2\left[\left(\vec V\times\vec J\right)\times\vec J - 2i\hbar\,\vec V\times\vec J - \hbar^2\,\vec V\right]" cite="mit" at="Problem 5(d), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Het dubbele uitproduct">
+
+$\left[\left(\vec V\times\vec J\right)\times\vec J\right]_i = \epsilon_{ijk}\,\epsilon_{jab}\,V_aJ_bJ_k = V_kJ_iJ_k - V_iJ^2$. Met $J_iJ_k = J_kJ_i + i\hbar\,\epsilon_{ikl}J_l$:
+
+<Formula label="Het dubbele uitproduct" tex="\left(\vec V\times\vec J\right)\times\vec J = \left(\vec V\cdot\vec J\right)\vec J + i\hbar\,\vec V\times\vec J - \vec V\,\vec J^2" cite="mit" at="Problem 5(d), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Samenvoegen">
+
+De uitdrukking tussen de rechte haken wordt $\left(\vec V\cdot\vec J\right)\vec J - \vec V\vec J^2 - \left(i\hbar\,\vec V\times\vec J + \hbar^2\vec V\right)$. Volgens onderdeel (c) is $i\hbar\,\vec V\times\vec J + \hbar^2\vec V = \frac12\left[\vec J^2, \vec V\right] = \frac12\left(\vec J^2\vec V - \vec V\vec J^2\right)$. Dus
+
+<Formula label="De dubbele commutator, met zijn constante" tex="\left[\vec J^2,\left[\vec J^2,\ \vec V\right]\right] = (2i\hbar)^2\left[\left(\vec V\cdot\vec J\right)\vec J - \frac12\left(\vec J^2\,\vec V + \vec V\,\vec J^2\right)\right], \qquad \alpha = (2i\hbar)^2 = -4\hbar^2" cite="reading1" at="eq. (2.5.12), here derived" />
+
+</Step>
+
+<Step title="Controleer de constante">
+
+Neem matrixelementen tussen toestanden met verschillende $j$ en $j'$ waar $\vec V$ een matrixelement $v$ heeft dat niet nul is. Links geeft elke commutator een factor $\hbar^2\left[j(j + 1) - j'(j' + 1)\right]$. Rechts valt de eerste term weg, omdat $\vec V\cdot\vec J$ een scalar is en $j$ niet kan veranderen, en de rest geeft $-\frac12\hbar^2\left[j(j + 1) + j'(j' + 1)\right]v$. Voor $j' = j + 1$ is het verschil $-2(j + 1)$ en de som $2(j + 1)^2$, dus $\hbar^4\cdot 4(j + 1)^2 = -\alpha\,\hbar^2(j + 1)^2$: weer $\alpha = -4\hbar^2$, voor elke $j$.
+
+</Step>
+
+<Step title="Het projectielemma aan het werk (onze toevoeging)">
+
+In een toestand $|j\,m_j\rangle$ heeft het linkerlid verwachtingswaarde nul ($\vec J^2$ werkt aan beide kanten als hetzelfde getal), dus $\langle\vec V\rangle = \langle(\vec V\cdot\vec J)\vec J\rangle/\left(\hbar^2j(j + 1)\right)$. Voor $\vec V = \vec S$ is dit de formule van de les (aantekeningen, vergelijkingen (2.5.17) tot en met (2.5.19)). Met $l = 1$, $j = \frac12$, $m_j = \frac12$:
+
+<Formula label="Gemiddelde spincomponent in de toestand $2P_{1/2}$ met $m_j = +\frac12$" tex="\frac{\langle S_z\rangle}{\hbar} = m_j\,\frac{j(j + 1) - l(l + 1) + \frac34}{2j(j + 1)} = \frac12\cdot\frac{\frac34 - 2 + \frac34}{\frac32} = -\frac16 = -0.1667" cite="reading1" at="eqs. (2.5.17)–(2.5.19), evaluated for l = 1, j = 1/2" />
+
+De spin wijst grotendeels tegen het totale impulsmoment in. Dat klopt met de kansen van Opgave 4: de toestand is voor $\frac23$ $|m_l = 1, m_s = -\frac12\rangle$ en voor $\frac13$ $|m_l = 0, m_s = +\frac12\rangle$, en $\frac23\left(-\frac12\right) + \frac13\left(\frac12\right) = -\frac16$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

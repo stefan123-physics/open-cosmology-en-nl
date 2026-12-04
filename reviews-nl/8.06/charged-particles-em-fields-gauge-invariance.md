@@ -1,0 +1,60 @@
+Reviewer: Opus. Pair: content/year-3/8.06/charged-particles-em-fields-gauge-invariance.mdx / content-nl/year-3/8.06/charged-particles-em-fields-gauge-invariance.mdx.
+
+I checked the page paragraph by paragraph: the frontmatter (title, summary, four quiz questions with choices and explanations, four flashcards, the three leadsTo strings), every heading, all 8 Formula labels, the opening, "Velden of potentialen?", "Waar de potentialen vandaan komen", "IJktransformaties", "Twee merkwaardige effecten" (both numbered effects), "De vergelijking van Schrödinger met potentialen", "IJkinvariantie van de vergelijking van Schrödinger", the worked example (problem and three steps), the cosmology callout and the summary. Meaning, order, physics and numbers match the English; no sentence is left out or added.
+
+Signs and directions are kept: "min de gradiënt van een scalaire potentiaal", "[… 'de gradiënt van phi is', en schrijft het resultaat daarna met $-\nabla\Phi$, wat het juiste teken is.]", "de gradiënt van de nieuwe $\Phi$ brengt een extra $+\frac{1}{c}…$ mee, en de nieuwe $\vec A$ brengt $-\frac{1}{c}…$ mee", "Als twee stellen potentialen ijkequivalent zijn, geven ze dezelfde $\vec E$ en $\vec B$. Het omgekeerde …", "een kleine constante en een grote … niet-equivalent", "voor de meeste waarden van het veld bestaat er geen consistente vectorpotentiaal: alleen bepaalde waarden zijn toegestaan", "niet $\vec p$ maar $\vec p - q\vec A/c$ is $m$ maal de snelheid", "Een elektron ($q = -e$)", "de scalaire potentiaal verschuift met een constante", "elke energie verschuift met $qV_0$", "$qV_0 = -1$ eV". The quiz keeps its choices in order: the right one stays right (choice 2, 4, 1, 3) and the wrong ones stay wrong ("Omdat de potentialen uniek zijn, terwijl de velden dubbelzinnig zijn", "$\vec p$ zelf, zoals zonder velden", "Niets: dezelfde $\psi$ lost beide vergelijkingen van Schrödinger op").
+
+Relative clauses checked for reversal: "potentialen die door een ijktransformatie met elkaar verbonden zijn", "$\psi'$, gemaakt met dezelfde $\Lambda$ die de potentialen transformeert" (singular verb: Λ is the subject, right), "een $\Lambda$ … die ze verbindt", "een gesloten kromme die niet tot een punt kan worden samengetrokken", "een lus die niet kan worden samengetrokken", "velden die aan de vergelijkingen van Maxwell voldoen", "een vraag die dit college open laat" (only one sensible reading), "wiskundige hulpmiddelen die de vergelijkingen gemakkelijker oplosbaar maken" (only one sensible reading). One is ambiguous: finding 2.
+
+The restructured asides: (1) the English opening aside ends "… Units are Gaussian, as in the lecture.)"; the Dutch closes the aside one sentence earlier and adds "De formules staan in Gaussische eenheden (Gaussian units), zoals in het college." as an ordinary sentence. Same meaning; accepted. (2) The English "(Zwiebach mentions this under the name of Wilson loops; strictly, …. Which constants … leaves open; L13.4 transcript pp. 3–4.)" is now two ordinary sentences with "Wilsonlussen (Wilson loops)" and the citation in its own bracket at the end. The meaning is unchanged (the remark is still attributed to Zwiebach, the "strictly" correction and the open question are both there); only two wording points remain (finding 6). Three citations were also moved so that no term bracket stands before a citation bracket (lines 68, 76, 94): all faithful.
+
+`\text{}` in tex: only `\text{eV}` (unit, unchanged). Nothing in the 8 tex attributes or the 184 inline formulas changed (checked by script).
+
+parity.py: `charged-particles-em-fields-gauge-invariance: OK`. spotcheck.py: one hit, line 74 "Die geeft nul $\vec B$ en nul $\vec E$": "Die" refers to the vector potential (de potentiaal, hij), so the pronoun is right; the wording is in finding 5. No em dashes; "Bepaal" (no "Vind"); no "hen".
+
+Numbers in prose: "100 nm", "1 T", "1 volt (1/299,8 statvolt)" are in Dutch notation; numbers inside $…$ are unchanged.
+
+Terms asked about:
+- **de ijktransformatie (gauge transformation)**, **ijkinvariant / de ijkinvariantie (gauge invariance)**, **de vectorpotentiaal (vector potential)**, **de scalaire potentiaal (scalar potential)**, **de equivalentieklasse (equivalence class)**, **de Wilsonlussen (Wilson loops)**, **het monopoolprobleem (magnetic monopole problem)**, **de U(1)-ijktheorie**, **de ijktheorieën (gauge theories)**: all as in the main list (Wilsonlus, monopoolprobleem, U(1), ijktheorie) and accepted.
+- **de rotatie (curl)**: the usual Dutch name for the curl; accepted.
+- **de snelheidsoperator (velocity operator)**: accepted.
+- **ijkequivalent**: the right word, but its bracket is missing (finding 7).
+- **de ijkfunctie**: the right word, but its bracket is missing (finding 8).
+- **"de canonieke impuls"** (quiz explanation): this is the main-list spelling, but see finding 11.
+- **"een homogeen veld" / "Een homogeen magnetisch veld"** (worked example): indefinite, so no -e; right. "het homogene veld" (definite) does not occur.
+- Also accepted: "de potentialen (potentials)", "het geladen deeltje (charged particle)", "het elektrisch / magnetisch veld (electric / magnetic field)", "de vergelijkingen van Maxwell (Maxwell's equations)", "de inductiewet van Faraday (Faraday's law)", "de divergentie (divergence)", "de gradiënt (gradient)" (the Dutch pages bracket it 18 times already), "de topologie (topology)", "fysisch equivalent (physically equivalent)", "niet-equivalent" (inequivalent), "de flux is gequantiseerd (flux is quantized)", "de bewegingsvergelijking" (but finding 9), "de wet van de Lorentzkracht (Lorentz force law)", "ijkinvariante operatoren (gauge-invariant operators)", "de benaderingsmethoden (approximation methods)", "de WKB-benadering (WKB approximation)", "de adiabatische benadering (adiabatic approximation)", "Landauniveaus (Landau levels)", "de tijd(on)afhankelijke storingstheorie" with brackets, "Gaussische eenheden (Gaussian units)" (settled), "de fase (phase)", "het Standaardmodel (Standard Model)", "de grote geünificeerde theorieën (grand unified theories)", "de grote unificatie" (leadsTo), "de inflatie (inflation)", "het monster" (sample), "overstaande randen", "stellen potentialen" (sets), "de ijken" (gauges), "de tijdsafgeleide" (the Dutch pages use both spellings; the s-form 24 times).
+- Brackets: at the first use from the top (summary first), none in quiz choices or asides, none stacked, none before a citation bracket. Exceptions in findings 7, 8 and 9.
+
+| # | Line | Kind | Dutch text | Problem | Suggested Dutch |
+|---|---|---|---|---|---|
+| 1 | 5 | minor | summary: "vereist dat de golffunctie (wavefunction) met een fase (phase) verandert, ψ′ = e^(iqΛ/ħc) ψ." | Account B rule: "changes by a phase" is "krijgt een fase(factor) erbij", never "verandert met" / "verschilt met" (reads as a difference). | "vereist dat de golffunctie (wavefunction) een fase (phase) erbij krijgt, ψ′ = e^(iqΛ/ħc) ψ." |
+| 2 | 38 | minor | "$\vec E$ en $\vec B$ zijn de fysische velden, de dingen die ladingen in beweging zetten." | "die" and "ladingen" are both plural, so the clause can also be read as "the things that charges set in motion", the reverse of the English ("the things that push charges around"). | "… de fysische velden, de dingen waardoor ladingen in beweging komen." |
+| 3 | 74, 76 | minor | "Het omgekeerde kan falen." / "Dat kan falen." | Calque of "The converse can fail" / "That can fail"; "falen" is said of people and attempts. | "Het omgekeerde hoeft niet te gelden." / "Dat lukt niet altijd." |
+| 4 | 74 | minor | "en leg er een constante vectorpotentiaal langs, raakend aan de kromme." | Spelling: the present participle of "raken" is "rakend" (open syllable). | "en leg er een constante vectorpotentiaal langs die overal aan de kromme raakt." |
+| 5 | 74 | minor | "Die geeft nul $\vec B$ en nul $\vec E$" | Word-for-word "gives zero B and zero E"; not idiomatic Dutch. | "Hij geeft een $\vec B$ en een $\vec E$ van nul" |
+| 6 | 74 | minor | "Zwiebach noemt dit onder de naam **Wilsonlussen** (Wilson loops); … is een vraag die dit college open laat (transcript L13.4, pagina's 3–4)." | In the restructured aside: "noemt dit onder de naam" mixes "noemen" (call) with "noemen" (mention); and the separable verb is one word in a subordinate clause (STIJL §5a). | "Zwiebach brengt dit ter sprake onder de naam **Wilsonlussen** (Wilson loops); … is een vraag die dit college openlaat (transcript L13.4, pagina's 3–4)." |
+| 7 | 74 | minor | "Als twee stellen potentialen ijkequivalent zijn, …" | New subject term ("gauge equivalent") at its first use, without its English bracket. | "Als twee stellen potentialen ijkequivalent (gauge equivalent) zijn, …" |
+| 8 | 98 | minor | "bepaal een ijkfunctie $\Lambda$" … "Wat doet die met de potentialen en met een energie-eigentoestand?" | "ijkfunctie" (gauge function) is a new term and "eigentoestand" a basic term (bracket on every page); both are at their first use without a bracket. | "bepaal een ijkfunctie (gauge function) $\Lambda$" … "en met een energie-eigentoestand (energy eigenstate)?" |
+| 9 | 84, 15 | minor | "zijn bewegingsvergelijking van Heisenberg (Heisenberg equation of motion)"; quiz explanation "zijn bewegingsvergelijking van Heisenberg" | Account B settled "de Heisenbergbewegingsvergelijking" (used 17 times on the Dutch pages); this page is the only one with the "van" form. | "zijn Heisenbergbewegingsvergelijking (Heisenberg equation of motion)"; quiz: "zijn Heisenbergbewegingsvergelijking" |
+| 10 | 98 | minor | "(in SI-eenheden luidt de combinatie $q\Lambda/\hbar c$ als $q\Lambda/\hbar$, met $\Lambda$ in SI-eenheden)" | "luiden" takes no "als"; "luidt … als" is a mix of "luidt" and "schrijf je als". | "(in SI-eenheden wordt de combinatie $q\Lambda/\hbar c$ gewoon $q\Lambda/\hbar$, met $\Lambda$ in SI-eenheden)" |
+| 11 | 15 | minor | quiz explanation: "De canonieke impuls $\vec p = …$ is niet langer $m\vec v$." | The main-list row has "de canonieke impuls", but Account B's rule is "kanoniek (with k)" and the Dutch pages write "kanonieke" 70 times; this is the only "canonieke". The two lists disagree; I recommend the site's spelling and a fix of the main-list row. | "De kanonieke impuls $\vec p = …$ is niet langer $m\vec v$." |
+
+Totals: 0 errors, 11 minor.
+
+Term-list additions proposed (TERMEN "Additions (Account B, 2026-12-04)"): gauge equivalent = ijkequivalent; gauge function = de ijkfunctie; gauge (noun) = de ijk (plural de ijken); curl = de rotatie; velocity operator = de snelheidsoperator; physically equivalent = fysisch equivalent; inequivalent = niet-equivalent; set (of potentials) = het stel; gauge-invariant operators = de ijkinvariante operatoren; flux is quantized = de flux is gequantiseerd; Faraday's law = de inductiewet van Faraday; approximation methods = de benaderingsmethoden; opposite edges (rectangle) = de overstaande randen; canonical momentum = de kanonieke impuls (main-list row "canonieke" to be aligned with the k-spelling rule); "the converse can fail" = "het omgekeerde hoeft niet te gelden".
+
+## Resolution (2026-12-04, by the translator)
+
+All 11 findings fixed as suggested (with the coordinator's decisions); tex, cite, at and digits unchanged, status stays draft. parity.py: OK.
+
+1. Summary: "vereist dat de golffunctie (wavefunction) een fase (phase) erbij krijgt".
+2. "de dingen waardoor ladingen in beweging komen."
+3. "Het omgekeerde hoeft niet te gelden." / "Dat lukt niet altijd."
+4. "en leg er een constante vectorpotentiaal langs die overal aan de kromme raakt."
+5. "Hij geeft een $\vec B$ en een $\vec E$ van nul".
+6. "Zwiebach brengt dit ter sprake onder de naam **Wilsonlussen** (Wilson loops)"; "die dit college openlaat".
+7. "ijkequivalent (gauge equivalent)" at its first use.
+8. "een ijkfunctie (gauge function) $\Lambda$"; "een energie-eigentoestand (energy eigenstate)".
+9. "Heisenbergbewegingsvergelijking" in the body (with its bracket) and in the quiz explanation.
+10. "(in SI-eenheden wordt de combinatie $q\Lambda/\hbar c$ gewoon $q\Lambda/\hbar$, …)".
+11. Quiz explanation: "De kanonieke impuls".

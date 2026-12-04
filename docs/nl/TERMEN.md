@@ -3784,7 +3784,7 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 13 and Problem Sets 1 to 6 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3848,5 +3848,103 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | branch point; radius of convergence; asymptotic expansion | het vertakkingspunt; de convergentiestraal; de asymptotische ontwikkeling | | perturbation-series-degenerate-levels |
 | number states; toy model; state space | de aantaltoestanden; het speelgoedmodel (toy model); de toestandsruimte | | perturbation-series-degenerate-levels |
 | one rung at a time; unit-free | sport voor sport; zonder eenheid | | perturbation-series-degenerate-levels |
+| resolution of the identity; master equation; admixture | de ontbinding van de identiteit; de hoofdvergelijking; de bijmenging | | degeneracy-lifted-first-second-order |
+| perturbation parameter; gap (between levels) | de storingsparameter; de energiekloof (gap) | | degeneracy-lifted-first-second-order |
+| survive first order; the basis that diagonalizes δH | in eerste orde blijven bestaan; de basis waarin δH diagonaal is | never "de eerste orde overleven" / "de basis die δH diagonaliseert" | degeneracy-lifted-first-second-order |
+| words inside \text{} of a Formula | translated (STIJL §3) | the one allowed change inside tex | degeneracy-lifted-first-second-order |
+| polarizability; rotation term; hindered rotor | de polariseerbaarheid; de rotatieterm; de gehinderde rotator | | 8-06-problem-set-1 |
+| sum rule; level crossing; tunnelling rate | de somregel; de niveaukruising; de tunnelkans per tijdseenheid | | 8-06-problem-set-1 |
+| mean square radius; muonic hydrogen; CODATA adjustment | de gemiddelde kwadratische straal; muonisch waterstof (het); de CODATA-vereffening | | 8-06-problem-set-1 |
+| position space; rotation operator / rotations | de plaatsruimte; de rotatieoperator / rotaties | never "draaiingsoperator / draaiingen" | 8-06-problem-set-1 |
+| any two such states | elk paar van zulke toestanden | | 8-06-problem-set-1 |
+| Stark effect / Stark shift / Stark perturbation | het Starkeffect / de Starkverschuiving / de Starkstoring | | 8-06-problem-set-2 |
+| fine-structure splitting / shift | de fijnstructuuropsplitsing / de fijnstructuurverschuiving | | 8-06-problem-set-2 |
+| time-independent perturbation theory; good states | de tijdonafhankelijke storingstheorie; de goede toestanden | | 8-06-problem-set-2 |
+| first excited level; ionization threshold | het eerste aangeslagen niveau; de ionisatiedrempel | | 8-06-problem-set-2 |
+| spherically symmetric; completeness; centrifugal term | bolsymmetrisch; de volledigheid; de centrifugaalterm | | 8-06-problem-set-2 |
+| test system; hydrogen Hamiltonian | het testsysteem (no bracket); de waterstofhamiltoniaan | | 8-06-problem-set-2 |
+| gap (short form) | de kloof, after "de energiekloof (gap)" at the first use | never "hen" for things | 8-06-problem-set-2 |
+| Pauli identity | de Pauli-identiteit (Pauli identity) | never "productregel van Pauli" | hydrogen-fine-structure-pauli-dirac |
+| Pauli / Dirac spinor | de Paulispinor / de Diracspinor (plural -spinoren) | | hydrogen-fine-structure-pauli-dirac |
+| Pauli / Dirac equation | de vergelijking van Pauli / van Dirac | | hydrogen-fine-structure-pauli-dirac |
+| fine structure; Darwin term / correction / shift | de fijnstructuur; de Darwinterm / -correctie / -verschuiving | | fine-structure-darwin-relativistic-spin-orbit |
+| spin-orbit term / correction / shift; relativistic correction | de spin-baanterm / -correctie / -verschuiving; de relativistische correctie | | fine-structure-darwin-relativistic-spin-orbit |
+| kinetic momentum; leading power; fudge factor g | de kinetische impuls; de macht vooraan; een correctiefactor g | | hydrogen-fine-structure-pauli-dirac |
+| Lamb shift; pair creation; spin doublet | de Lambverschuiving; de paarvorming; het spindoublet (no bracket) | | hydrogen-fine-structure-pauli-dirac |
+| off by a factor of 2; definite values | er een factor 2 naast zitten; welbepaalde waarden | | fine-structure-darwin-relativistic-spin-orbit |
+| recitation | het werkcollege | | hydrogen-fine-structure-pauli-dirac |
+| Landé g-factor | de Landé-g-factor (Landé g-factor) | never "Landéfactor" | zeeman-effect-weak-strong |
+| projection lemma; Wigner-Eckart theorem | het projectielemma; de stelling van Wigner en Eckart | | zeeman-effect-weak-strong |
+| Zeeman term / shift / Hamiltonian; fine-structure gap | de Zeemanterm / -verschuiving / -hamiltoniaan; de fijnstructuurkloof | | zeeman-effect-weak-strong |
+| graduate (course level) | op masterniveau | | zeeman-effect-weak-strong |
+| semiclassical approximation; local momentum | de semiklassieke benadering; de lokale impuls | | semiclassical-local-de-broglie-wavelength |
+| local wavenumber; local decay constant; penetration constant | het lokale golfgetal; de lokale afnameconstante; de indringconstante | | semiclassical-local-de-broglie-wavelength |
+| decay length (of a wavefunction) | de afnamelengte | 8.044 "de vervallengte" is for decay | semiclassical-local-de-broglie-wavelength |
+| classically allowed / forbidden region | het klassiek toegestane / verboden gebied | | semiclassical-local-de-broglie-wavelength |
+| CSCO | de volledige verzameling commuterende observabelen (CSCO kept as the abbreviation) | | 8-06-problem-set-3 |
+| Landau levels; rest frame; current loop | de Landauniveaus; het ruststelsel; de stroomlus | | 8-06-problem-set-3 |
+| identities with … (title); medley | formules met …; gemengde vragen over … | | 8-06-problem-set-3 |
+| screened; normalization constant | afgeschermd; de normeringsconstante | | 8-06-problem-set-3 |
+| of the same size (order) | van dezelfde grootte-orde | "even groot" only when equal | 8-06-problem-set-3 |
+| connection formula; turning point; Airy function / equation | de aansluitformule; het keerpunt; de Airyfunctie / de vergelijking van Airy | | airy-functions-connection-formulae |
+| basic WKB solution; semiclassical expansion | de basis-WKB-oplossing; de semiklassieke ontwikkeling | | wkb-approximation-connection-formula |
+| decaying / growing exponential | de afnemende / groeiende exponentiële functie | | airy-functions-connection-formulae |
+| quantization rule / condition; Bohr-Sommerfeld | de quantisatieregel / -voorwaarde; een quantisatievoorwaarde van Bohr en Sommerfeld | "qu" spelling | wkb-approximation-connection-formula |
+| stationary phase; contour integral; integral representation | de stationaire fase; de contourintegraal; de integraalvoorstelling | | airy-functions-connection-formulae |
+| Stokes phenomenon; boundary term; arrow rule; transmitted wave | het Stokesverschijnsel; de randterm; de pijlregel (arrow rule); de doorgelaten golf | | airy-functions-connection-formulae |
+| leading behaviour; tiny | het gedrag in leidende orde; heel klein | never "hoogste orde" | airy-functions-connection-formulae |
+| decay rate (vacuum); true / false vacuum; meets a barrier | de vervalsnelheid; het ware / valse vacuüm; stuit op een barrière | never "treft" | airy-functions-connection-formulae |
+| tunnelling rate | de tunnelkans per tijdseenheid | never "tunnelsnelheid" or "snelheid" for a rate | 8-06-problem-set-4 |
+| hopping term / strength; hop | de hopterm / de hopsterkte; de sprong, hoppen | | 8-06-problem-set-4 |
+| site; chain of sites; end site; lattice spacing | het roosterpunt; de keten van roosterpunten; het eindpunt; de roosterafstand | | 8-06-problem-set-4 |
+| walk; intermediate states; round trip; beat | de wandeling; de tussentoestanden; de heen-en-terugreis; de zweving | | 8-06-problem-set-4 |
+| hard floor; square barrier; double well; right/left well | de harde bodem; de rechthoekige barrière; de dubbele put; de rechterput / linkerput | | 8-06-problem-set-4 |
+| finite-difference operator; zero-point energy; correspondence principle | de operator van eindige differenties; de nulpuntsenergie; het correspondentiebeginsel | | 8-06-problem-set-4 |
+| hyperbolic cosine / sine; exponential suppression; momentum space | de cosinus / sinus hyperbolicus; de exponentiële onderdrukking; de impulsruimte | | 8-06-problem-set-4 |
+| transition rate; reaction rate | de overgangskans per tijdseenheid; de reactiekans per tijdseenheid | main list has "de overgangssnelheid ?": owner to confirm | fermis-golden-rule-constant-perturbations |
+| transition probability / amplitude | de overgangskans / de overgangsamplitude | | interaction-picture-time-dependent-perturbations |
+| interaction / Heisenberg / Schrödinger picture | het interactiebeeld / Heisenbergbeeld / Schrödingerbeeld | | interaction-picture-time-dependent-perturbations |
+| central lobe / main lobe / side lobes | de centrale lob / de hoofdlob / de zijlobben | | fermis-golden-rule-constant-perturbations |
+| auto-ionization; Auger transitions; doubly excited; hydrogenic | de auto-ionisatie (hyphen); de Augerovergangen; dubbel aangeslagen; waterstofachtig | | fermis-golden-rule-constant-perturbations |
+| freeze (coefficients); inverse time; abundance | bevriezen (cosmology: uitvriezen); een inverse tijd; de abundantie | | fermis-golden-rule-constant-perturbations |
+| decay rate | de vervalkans per tijdseenheid | the Airy page's "de vervalsnelheid" (false vacuum) stays as a fixed compound | 8-06-problem-set-5 |
+| barrier penetration factor; bounce time; tilted potential | de doordringingsfactor van de barrière; de stuitertijd; de gekantelde potentiaal | | 8-06-problem-set-5 |
+| square / Gaussian pulse; sudden / slow limit; delta kick | de blokpuls / de Gaussische puls; de plotselinge / trage limiet; de deltatik | | 8-06-problem-set-5 |
+| first-order amplitude; emission / absorption probability | de eersteordeamplitude; de emissiekans / absorptiekans | | 8-06-problem-set-5 |
+| non-perturbative; power series; rotating frame | niet-perturbatief; de machtreeks; het roterende assenstelsel | | 8-06-problem-set-5 |
+| normal mode; asymmetric / symmetric stretch | de eigentrilling (ze); de asymmetrische / symmetrische strektrilling | never "strekvibratie" | 8-06-problem-set-5 |
+| energy eigenbasis; centre of mass; trace | de energie-eigenbasis; het massamiddelpunt; het spoor | | 8-06-problem-set-5 |
+| harmonic perturbation; photo-ionization; peak value | de harmonische storing; de foto-ionisatie; de topwaarde | | harmonic-perturbations-ionization-of-hydrogen |
+| ionization rate | de ionisatiekans per tijdseenheid | | harmonic-perturbations-ionization-of-hydrogen |
+| window of validity; the Rydberg | het geldigheidsgebied (no bracket); de rydberg (lower case, no bracket) | | harmonic-perturbations-ionization-of-hydrogen |
+| "falls by a factor x < 1"; tidy up a formula | "wordt x keer zo groot"; vereenvoudigen | never "een factor x kleiner", never "opruimen" | harmonic-perturbations-ionization-of-hydrogen |
+| spontaneous / stimulated emission rate (per atom) | de kans per tijdseenheid op spontane / gestimuleerde emissie | | ionization-rate-two-level-atoms-einstein |
+| Einstein's process rates in a sample | het aantal … per tijdseenheid | counts in the box, not probabilities | ionization-rate-two-level-atoms-einstein |
+| two-level atoms; Einstein's argument / coefficients / relations | atomen met twee niveaus; de redenering van Einstein / de Einsteincoëfficiënten / de relaties van Einstein | "het tweeniveausysteem" stays for two-level system | ionization-rate-two-level-atoms-einstein |
+| populations; pump level; amplification; upper / lower level | de bezettingen; het pompniveau; de versterking; het bovenste / onderste niveau | | ionization-rate-two-level-atoms-einstein |
+| dipole operator / interaction / term / perturbation | de dipooloperator / dipoolwisselwerking / dipoolterm / dipoolstoring | | ionization-rate-two-level-atoms-einstein |
+| Planck spectrum; black body | het Planckspectrum; het zwarte lichaam | never "zwarte straler" | ionization-rate-two-level-atoms-einstein |
+| dipole matrix element; dipole selection rules | het dipoolmatrixelement; de selectieregels voor dipoolovergangen | | thermal-transition-rates-einstein-coefficients |
+| Einstein A / B coefficient; Einstein relation | de A-/B-coëfficiënt van Einstein; de relatie van Einstein | | thermal-transition-rates-einstein-coefficients |
+| lifetime / partial lifetimes; decay channel | de levensduur / de partiële levensduren; het vervalkanaal | | thermal-transition-rates-einstein-coefficients |
+| absorption rate | de absorptiekans per tijdseenheid | | thermal-transition-rates-einstein-coefficients |
+| stimulus; weight (plot weighting function); time average | de stimulus (no bracket); de weegfactor; het tijdgemiddelde | | thermal-transition-rates-einstein-coefficients |
+| Kronecker delta; Lyman alpha | de Kroneckerdelta; Lyman-alfa | | thermal-transition-rates-einstein-coefficients |
+| gauge transformation / invariance / function; gauge equivalent | de ijktransformatie / ijkinvariantie / ijkfunctie; ijkequivalent | "de ijk / de ijken" for a gauge | charged-particles-em-fields-gauge-invariance |
+| gauge-invariant operators; physically equivalent | ijkinvariante operatoren; fysisch equivalent | | charged-particles-em-fields-gauge-invariance |
+| vector / scalar potential; curl; velocity operator | de vectorpotentiaal / scalaire potentiaal; de rotatie; de snelheidsoperator | | charged-particles-em-fields-gauge-invariance |
+| Heisenberg equation of motion; Faraday's law | de Heisenbergbewegingsvergelijking; de inductiewet van Faraday | | charged-particles-em-fields-gauge-invariance |
+| canonical momentum | de kanonieke impuls | k, as every Dutch page spells kanoniek; the main-list rows "canonieke impuls" need aligning (change request to Account A) | charged-particles-em-fields-gauge-invariance |
+| Wilson loops; U(1) gauge theory; monopole problem | de Wilsonlussen; de U(1)-ijktheorie; het monopoolprobleem | | charged-particles-em-fields-gauge-invariance |
+| the converse need not hold; acquires a phase | het omgekeerde hoeft niet te gelden; krijgt een fase erbij | never "kan falen", never "verandert met een fase" | charged-particles-em-fields-gauge-invariance |
+| classical radiation damping time; Larmor formula | de klassieke stralingsdempingstijd; de formule van Larmor | | 8-06-problem-set-6 |
+| electric dipole approximation; one electric-dipole photon | de elektrische-dipoolbenadering; één foton van een elektrische-dipoolovergang | | 8-06-problem-set-6 |
+| density of final states / density of states | de dichtheid van eindtoestanden / de toestandsdichtheid | | 8-06-problem-set-6 |
+| decay route; crossover; dip (of a well) | de vervalroute ("het vervalkanaal" stays for decay channel); het omslagpunt; de kuil | | 8-06-problem-set-6 |
+| Balmer series | de reeks van Balmer | decision 1; "de Balmerlijn" for one line | 8-06-problem-set-6 |
+| pure number; heat bath; equipartition energy | het dimensieloze getal; het warmtebad; de equipartitie-energie | | 8-06-problem-set-6 |
+| prefactor; boundary terms; integrate by parts | de voorfactor; de randtermen; partieel integreren | | 8-06-problem-set-6 |
+| reduced mass; nuclear charge; X-ray range | de gereduceerde massa; de kernlading; het röntgengebied | | 8-06-problem-set-6 |
+| mean square acceleration; corner (kink) of a function | het gemiddelde kwadraat van de versnelling; de knik | never "gemiddelde kwadratische versnelling", never "hoek" for a kink | 8-06-problem-set-6 |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
