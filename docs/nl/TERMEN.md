@@ -3814,7 +3814,7 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 13 and Problem Sets 1 to 6 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 22 and Problem Sets 1 to 7 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3976,5 +3976,69 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | prefactor; boundary terms; integrate by parts | de voorfactor; de randtermen; partieel integreren | | 8-06-problem-set-6 |
 | reduced mass; nuclear charge; X-ray range | de gereduceerde massa; de kernlading; het röntgengebied | | 8-06-problem-set-6 |
 | mean square acceleration; corner (kink) of a function | het gemiddelde kwadraat van de versnelling; de knik | never "gemiddelde kwadratische versnelling", never "hoek" for a kink | 8-06-problem-set-6 |
+| gauge parameter; flux quantization / flux quantum | de ijkparameter; de fluxquantisatie / het fluxquantum | | gauge-invariance-flux-quantization-landau-levels |
+| single-valued; magnetic length; four-vector / four-potential | eenduidig; de magnetische lengte; de viervector / de vierpotentiaal | | gauge-invariance-flux-quantization-landau-levels |
+| Dirac string; patches (Wu–Yang) | de Diracsnaar (where named; "een snaar van singuliere punten" where only described); de gebieden | | gauge-invariance-flux-quantization-landau-levels |
+| differ by a gauge transformation; fails / passes this test | door een ijktransformatie in elkaar overgaan; zakt / slaagt voor deze toets | | gauge-invariance-flux-quantization-landau-levels |
+| condensed matter physics; finite sample; superconductor; charge carriers | de fysica van de gecondenseerde materie; het eindige monster; de supergeleider; de ladingsdragers | | gauge-invariance-flux-quantization-landau-levels |
+| rate of change | de veranderingssnelheid | main list; "… per tijdseenheid" only for probabilities and counts | adiabatic-invariants-classical-quantum |
+| adiabatic invariant; instantaneous eigenstate; auxiliary states | de adiabatische invariant; de momentane eigentoestand; de hulptoestanden | | adiabatic-invariants-classical-quantum |
+| phase plane; semi-axes; contour integral; time scale | het fasevlak; de halve assen; de contourintegraal; de tijdschaal | | adiabatic-invariants-classical-quantum |
+| Bohr–Sommerfeld quantization rule / condition | de quantisatieregel / quantisatievoorwaarde van Bohr en Sommerfeld | | adiabatic-invariants-classical-quantum |
+| bob; amplitude (small oscillations); black-body spectrum | het slingergewicht; de uitslag / kleine uitwijkingen; het zwartelichaamsspectrum | | adiabatic-invariants-classical-quantum |
+| "-fold"; "goes like" | "met een factor van ongeveer …"; "verloopt als" | never "… keer uitgerekt" | adiabatic-invariants-classical-quantum |
+| quantum adiabatic theorem; Landau–Zener formula / Hamiltonian / problem | de adiabatische stelling van de quantummechanica; de formule / de hamiltoniaan / het probleem van Landau en Zener | "Landau-Zenerovergangen" stays for the transitions | quantum-adiabatic-theorem-landau-zener |
+| avoided crossing; near-crossing; non-adiabatic transition; adiabatic parameter | de vermeden kruising; de bijna-kruising; de niet-adiabatische overgang; de adiabatische parameter | | quantum-adiabatic-theorem-landau-zener |
+| branch; passage / sweep; coupling term | de tak; de doorgang; de koppelingsterm | | quantum-adiabatic-theorem-landau-zener |
+| ramp; linearly increasing Hamiltonian | een lineaire toename; een lineair toenemende hamiltoniaan | never "oploop" / "oplopend" | quantum-adiabatic-theorem-landau-zener |
+| Rabi oscillations / frequency; quantum dot; two-state system | de Rabioscillaties / de Rabifrequentie; de quantumdot; het tweetoestandssysteem | | quantum-adiabatic-theorem-landau-zener |
+| non-polar / polar; more often than not | apolair / polair; meestal | | quantum-adiabatic-theorem-landau-zener |
+| single-valued; spherical cap | eenduidig; de bolkap | never "eenwaardig"; "ambiguous" then "ligt niet vast" | berry-phase-molecules-energy-scales |
+| line integral / loop integral; configuration / parameter space | de lijnintegraal / de lusintegraal; de configuratieruimte / de parameterruimte | | berry-phase-molecules-energy-scales |
+| Berry phase / connection / curvature; half-angle of a cone | de Berryfase / de Berryconnectie / de Berrykromming; de halve tophoek | | berry-phase-molecules-energy-scales |
+| energy / mass scales; electron cloud; hydrogen molecular ion | de energieschalen / de massaschalen; de elektronenwolk; het waterstofmolecuulion | | berry-phase-molecules-energy-scales |
+| unstable equilibrium; hierarchy; recitation; observation (remark) | het labiele evenwicht; de rangorde; het werkcollege; de opmerking | | berry-phase-molecules-energy-scales |
+| Born–Oppenheimer approximation | de benadering van Born en Oppenheimer | decision 2; main-list row "Born-Oppenheimerbenadering ?" needs aligning (change request to Account A) | berry-phase-molecules-energy-scales |
+| circular gauge; gauge covariant; covariant derivative identity | de cirkelvormige ijk (MIT's name); ijkcovariant; de formule voor de covariante afgeleide | | 8-06-problem-set-7 |
+| sense of an orbit | de draaizin | owner to settle against 8.05 "zin" and 8.03 "draairichting" | 8-06-problem-set-7 |
+| fractional / integer part; "from 0 up to, but not including, 1" | het gebroken / gehele deel; ten minste 0 en kleiner dan 1 | | 8-06-problem-set-7 |
+| zero of a field; hole in a trap | het nulpunt; het gat in de val | | 8-06-problem-set-7 |
+| magnetic trap / trapping force / trapping potential / trapped state; flip a spin | de magnetische val / de vangkracht / de vangpotentiaal / de gevangen toestand; omklappen | | 8-06-problem-set-7 |
+| rms speed | de wortel uit het gemiddelde kwadraat van de snelheid | "effectieve waarde" only for alternating current | 8-06-problem-set-7 |
+| precession rate / frequency | de hoeksnelheid van de precessie / de precessiefrequentie | | 8-06-problem-set-7 |
+| Aharonov–Bohm effect / interference pattern; Runge–Kutta solver | het effect / het interferentiepatroon van Aharonov en Bohm; de methode van Runge en Kutta | | 8-06-problem-set-7 |
+| diabatic basis; a crossing that is not avoided; zero-point term; companion amplitude | de diabatische basis; de niet-vermeden kruising; de nulpuntsterm; de bijbehorende amplitude | | 8-06-problem-set-7 |
+| nuclear skeleton / frozen skeleton; integrate out; canonical pair; complete set | het (vaste) kernskelet / het bevroren skelet; uitintegreren; het kanonieke paar; het volledige stelsel | inflect after "het" | born-oppenheimer-approximation |
+| overlap / direct / exchange integral | de overlapintegraal / de directe integraal / de uitwisselingsintegraal | | born-oppenheimer-approximation |
+| equilibrium separation; dissociate; many-body problem | de evenwichtsafstand; dissociëren; het veeldeeltjesprobleem | | born-oppenheimer-approximation |
+| vibrational wavenumber / quantum; vibrational / rotational energies | het trillingsgolfgetal / het trillingsquantum; de trillingsenergieën / de rotatie-energieën | | born-oppenheimer-approximation |
+| "funny" (terms); "clash" (of labels); "takes no derivatives" | vreemd; de verwarring; bevat geen afgeleiden | never "raar", never "botsing" | born-oppenheimer-approximation |
+| finite range; target / beam; incident / outgoing / incoming wave | de eindige dracht; het doelwit / de bundel; de invallende / uitgaande / inkomende golf | | scattering-amplitude-cross-sections-partial-waves |
+| spherical wave; scattered wave; angular factor; effective area | de bolgolf; de verstrooide golf; de hoekfactor; de effectieve oppervlakte | | scattering-amplitude-cross-sections-partial-waves |
+| geometric cross-section; forward hemisphere | de dwarsdoorsnede ("de werkzame doorsnede" for the scattering quantity); de voorste halve bol | | scattering-amplitude-cross-sections-partial-waves |
+| spherical Bessel / Neumann function; regular / singular; internal states | de sferische Bessel- / Neumannfunctie; regulier / singulier; de inwendige toestanden | | scattering-amplitude-cross-sections-partial-waves |
+| "annihilates"; "separates" (centre-of-mass motion); counting rates | "toegepast op … geeft nul"; laat zich afsplitsen; aantallen per seconde | | scattering-amplitude-cross-sections-partial-waves |
+| geometric cross section (πa² compared with σ); partial cross section | de geometrische werkzame doorsnede ("de dwarsdoorsnede" only for a cut); de partiële werkzame doorsnede | | phase-shifts-optical-theorem |
+| hard sphere / hard wall; phase-shift ansatz | de harde bol (hij) / de harde wand; de ansatz met faseverschuivingen | | phase-shifts-optical-theorem |
+| forward amplitude / direction; reference wave; signal of scattering | de voorwaartse amplitude / richting; de referentiegolf; het signaal van verstrooiing | | phase-shifts-optical-theorem |
+| probability flux; addition formula (trigonometry); s wave / p wave | de kansflux; de somformule; de s-golf / de p-golf | | phase-shifts-optical-theorem |
+| sides of an equation; "solve for X"; wave (pronoun) | de leden; oplossen naar X; ze/haar | never "kanten" | phase-shifts-optical-theorem |
+| partial-wave unitarity; unitarity bound | de unitariteit per partiële golf; de unitariteitsgrens | | phase-shifts-optical-theorem |
+| Green's function (outgoing / ingoing waves) | de Greenfunctie (voor uitgaande / inkomende golven) | settles the main-list "?" | phase-shifts-integral-scattering-equation |
+| impact parameter; Born approximation | de botsingsparameter; de benadering van Born | main-list "de Bornbenadering" needs aligning (change request to Account A) | phase-shifts-integral-scattering-equation |
+| square well / spherical well; bell of a trumpet | de rechthoekige put / de bolvormige put; de klankbeker van een trompet | follow the English word | phase-shifts-integral-scattering-equation |
+| scattering centre; spherical symmetry; point source; educated guess | het verstrooiingscentrum; de bolsymmetrie; de puntbron; de onderbouwde schatting | | phase-shifts-integral-scattering-equation |
+| "the bracket" | "de uitdrukking tussen haakjes" only where the formula shows brackets; otherwise name the factor | | phase-shifts-integral-scattering-equation |
+| Born series; first / second Born approximation | de reeks van Born; de benadering van Born in eerste / tweede orde | | born-approximation |
+| wave-number transfer / momentum transfer; Born amplitude; Born regime | de golfgetaloverdracht / de impulsoverdracht; de Bornamplitude; het Bornregime | | born-approximation |
+| dummy variable | een gebonden variabele | where "integratievariabele" would repeat itself | born-approximation |
+| potential bump; high-energy approximation; secondary source | de potentiaalbult; een benadering voor hoge energie; de secundaire bron | | born-approximation |
+| incident / scattered wave vector; forward / backward scattering; Coulomb scattering | de invallende / verstrooide golfvector; voorwaartse / achterwaartse verstrooiing; de Coulombverstrooiing | | born-approximation |
+| "with no range" (Coulomb) | die geen eindige dracht heeft | never "geen dracht" (reads as zero range) | born-approximation |
+| Feynman diagrams; field theory; force carrier; self-interacting dark matter | de Feynmandiagrammen; de veldentheorie; de krachtdrager; zelfwisselwerkende donkere materie | | born-approximation |
+| tag / tagged; trajectories; intrinsic properties | merken / het merkteken; de banen; de intrinsieke eigenschappen | | identical-particles-exchange-degeneracy |
+| product kets; candidate states / kets | de productkets; de kandidaattoestanden / de kandidaatkets | no hyphen | identical-particles-exchange-degeneracy |
+| exchange (of particles); exchange degeneracy | de verwisseling, symmetrisch onder verwisseling; de uitwisselingsontaarding | "uitwisselings-" only in uitwisselingsontaarding | identical-particles-exchange-degeneracy |
+| isospin; nucleon; doublet; approximate symmetry; effectively massless | de isospin; het nucleon; het doublet; de benaderende symmetrie; praktisch massaloos | | identical-particles-exchange-degeneracy |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.

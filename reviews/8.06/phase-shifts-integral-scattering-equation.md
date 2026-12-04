@@ -91,3 +91,7 @@ The meanings added or widened in `data/symbols.json` for this page (β, γ, δ, 
 6. The plot legend now reads "bound 4π/(ka)²", and the caption says that the bound 4π/k² is 4π/(ka)² in units of a².
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-04, Account B, from the Dutch review)
+
+The paragraph after eq. (7.2.48) said the phase shift is the hard-sphere one "plus a correction from the bracket", but (7.2.48) has no bracket: the correction comes from its second factor. It now says "plus a correction from the second factor".
