@@ -4062,3 +4062,28 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | mean square distance; Maxwell–Boltzmann statistics; dot product | het gemiddelde kwadraat van de afstand; de statistiek van Maxwell en Boltzmann; het scalair product (uninflected, the site's fixed form) | | 8-06-problem-set-9 |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
+
+## Additions (Account B, 2026-12-04, 8.902)
+
+8.902 Astrophysics II (Year V), Lessons 1 to 4. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+
+| English | Nederlands | Note | Page |
+|---|---|---|---|
+| survey(s) | het overzicht / de overzichten (surveys) | as "galaxy survey" in the main list; never "hemelkartering" | relaxation-times |
+| luminosity; number density; faint-end slope; exponential cutoff | de lichtkracht; de aantaldichtheid; de helling aan de zwakke kant; de exponentiële afsnijding | | galaxy-observations |
+| specific intensity; solid angle; extended source; radiative transfer; flux density; transmission (filter) | de specifieke intensiteit; de ruimtehoek; de uitgebreide bron; het stralingstransport; de fluxdichtheid; de doorlaatfunctie | | galaxy-observations |
+| calibrated; normalization; supernova remnant; band magnitude | gekalibreerd; de normering; de supernovarest; de bandmagnitude | never "geijkt" | galaxy-observations |
+| de Vaucouleurs profile; stellar population synthesis | het De Vaucouleurs-profiel; de sterpopulatiesynthese | | galaxy-observations |
+| circular speed; rotation curve; enclosed mass; bulge | de cirkelsnelheid; de rotatiekromme; de ingesloten massa; de centrale verdikking | | galaxy-observations |
+| MACHOs; brief brightenings (microlensing); microlensing surveys | zware compacte halo-objecten; de korte oplichtingen; overzichten van microlenswerking | never "massieve", never "opheldering" | galaxy-observations |
+| cosmological dimming; Coma cluster | de kosmologische verzwakking; de Comacluster | | galaxy-observations |
+| pair force / pair potential; self-force; wall term; collisional gas | de paarkracht / de paarpotentiaal (hij); de zelfkracht; de wandterm; gas dat wel botst | | virial-theorem |
+| "the two combine" (sums) | je kunt de twee samenvoegen | never "vallen samen" (= coincide) | virial-theorem |
+| weak / close / strong encounter; subject star / field star | de zwakke / nauwe / sterke ontmoeting; de proefster / de veldster | | relaxation-times |
+| crossing time; velocity kick; fine-grained / coarse-grained; collisionless | de oversteektijd; de (snelheids)tik; fijnkorrelig / grofkorrelig; botsingsloos | | relaxation-times |
+| violent relaxation; Maxwellian distribution | de heftige relaxatie; de Maxwellverdeling | | relaxation-times |
+| "globular clusters are shaped by encounters" | de structuur van bolhopen wordt bepaald door ontmoetingen | never "gevormd door" (= created) | relaxation-times |
+| scale radius; satellite galaxies; subhalos; stellar streams | de schaalstraal; de satellietstelsels; de subhalo's; de sterrenstromen | | potential-density-pairs |
+| core–cusp problem; cusp | het kern-pieprobleem; de piek (cusp) | | potential-density-pairs |
+| log–log axes; one-parameter family | dubbellogaritmische assen; de familie met één parameter | | potential-density-pairs |
+| "by mistake" | bij vergissing | never "per vergissing" | all |
