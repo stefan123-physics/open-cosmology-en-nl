@@ -4255,7 +4255,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 
 ## Additions (Account B, 2026-12-04, 8.962)
 
-8.962 General Relativity (Year V), Lectures 1 and 2. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
+8.962 General Relativity (Year V), Lectures 1 to 4. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4270,3 +4270,9 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | dotted equals sign; line up the indices; identity (matrix) | het gelijkteken met een punt erop; "laat de indices kloppen"; de eenheidsmatrix | | basis-vectors-metric-four-momentum |
 | invariant interval; metric signature; metric tensor; curvilinear coordinates; Cartesian-like coordinates; normalisation | het invariante interval; de signatuur (van de metriek); de metrische tensor; kromlijnige coördinaten; coördinaten van cartesisch type; de normering | | basis-vectors-metric-four-momentum |
 | centre-of-momentum frame; launch frame; tensor of type (0, N); Einstein field equation; gravitational waves | het massamiddelpuntsstelsel (Account A's 8.033 row); het lanceerstelsel; de tensor van type (0, N), de (0, 2)-tensor; de veldvergelijking van Einstein; zwaartekrachtgolven | | both |
+| outer product; slot (of a tensor); basis one-form; gradient one-form; dual vector | het tensorproduct (never "uitproduct", which is the cross product; "het uitproduct" stays for the cross product); de gleuf / de gleuven ("de machine met gleuven"; never "de plaats", which is position); de basis-één-vorm; de gradiënt-één-vorm (main-list "?" settled); de duale vector | review finding (outer product: error) | tensors-one-forms-index-gymnastics, volumes-conservation-laws |
+| rectilinear coordinates; frame-independent; mapping; level surface / level curve / contour lines; tensor field; curved spacetime; 3-space | de rechtlijnige coördinaten; stelselonafhankelijk; de afbeelding; het niveauoppervlak / de niveaulijn / de hoogtelijnen; het tensorveld; de gekromde ruimtetijd; de 3-ruimte (three-space) | | tensors-one-forms-index-gymnastics |
+| boost | *boost* in italics, explained at first use as in 8.033 | | tensors-one-forms-index-gymnastics |
+| number density; dust; number-flux 4-vector; charge-current 4-vector / current 4-vector | de aantaldichtheid (as 8.902; "deeltjesdichtheid" only for "particle density"); het stof, het stofdeeltje; de deeltjesstroom-4-vector; de ladingsstroom-4-vector / de stroom-4-vector (as the English words it) | | volumes-conservation-laws |
+| face; edge; edge vector; parallelepiped; triple product; oriented area; 3-volume / 4-volume / 4-area | het zijvlak; de ribbe; de ribvector; het parallellepipedum; het gemengd product (as 18.02); de georiënteerde oppervlakte; het 3-volume / het 4-volume / de 4-oppervlakte | | volumes-conservation-laws |
+| four-dimensional Gauss theorem; integral conservation law; spacetime divergence; (electromagnetic) field tensor; cyclic sum; comoving volume | de stelling van Gauss in vier dimensies; de behoudswet in integraalvorm; de ruimtetijddivergentie; de (elektromagnetische) veldtensor; de cyclische som; het meebewegend volume | | volumes-conservation-laws |
