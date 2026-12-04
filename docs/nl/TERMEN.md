@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 15 and Problem Sets 1 to 6 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 17 and Problem Sets 1 to 6 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3720,5 +3720,17 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | Bohr–Sommerfeld quantization rule / condition | de quantisatieregel / quantisatievoorwaarde van Bohr en Sommerfeld | | adiabatic-invariants-classical-quantum |
 | bob; amplitude (small oscillations); black-body spectrum | het slingergewicht; de uitslag / kleine uitwijkingen; het zwartelichaamsspectrum | | adiabatic-invariants-classical-quantum |
 | "-fold"; "goes like" | "met een factor van ongeveer …"; "verloopt als" | never "… keer uitgerekt" | adiabatic-invariants-classical-quantum |
+| quantum adiabatic theorem; Landau–Zener formula / Hamiltonian / problem | de adiabatische stelling van de quantummechanica; de formule / de hamiltoniaan / het probleem van Landau en Zener | "Landau-Zenerovergangen" stays for the transitions | quantum-adiabatic-theorem-landau-zener |
+| avoided crossing; near-crossing; non-adiabatic transition; adiabatic parameter | de vermeden kruising; de bijna-kruising; de niet-adiabatische overgang; de adiabatische parameter | | quantum-adiabatic-theorem-landau-zener |
+| branch; passage / sweep; coupling term | de tak; de doorgang; de koppelingsterm | | quantum-adiabatic-theorem-landau-zener |
+| ramp; linearly increasing Hamiltonian | een lineaire toename; een lineair toenemende hamiltoniaan | never "oploop" / "oplopend" | quantum-adiabatic-theorem-landau-zener |
+| Rabi oscillations / frequency; quantum dot; two-state system | de Rabioscillaties / de Rabifrequentie; de quantumdot; het tweetoestandssysteem | | quantum-adiabatic-theorem-landau-zener |
+| non-polar / polar; more often than not | apolair / polair; meestal | | quantum-adiabatic-theorem-landau-zener |
+| single-valued; spherical cap | eenduidig; de bolkap | never "eenwaardig"; "ambiguous" then "ligt niet vast" | berry-phase-molecules-energy-scales |
+| line integral / loop integral; configuration / parameter space | de lijnintegraal / de lusintegraal; de configuratieruimte / de parameterruimte | | berry-phase-molecules-energy-scales |
+| Berry phase / connection / curvature; half-angle of a cone | de Berryfase / de Berryconnectie / de Berrykromming; de halve tophoek | | berry-phase-molecules-energy-scales |
+| energy / mass scales; electron cloud; hydrogen molecular ion | de energieschalen / de massaschalen; de elektronenwolk; het waterstofmolecuulion | | berry-phase-molecules-energy-scales |
+| unstable equilibrium; hierarchy; recitation; observation (remark) | het labiele evenwicht; de rangorde; het werkcollege; de opmerking | | berry-phase-molecules-energy-scales |
+| Born–Oppenheimer approximation | de benadering van Born en Oppenheimer | decision 2; main-list row "Born-Oppenheimerbenadering ?" needs aligning (change request to Account A) | berry-phase-molecules-energy-scales |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
