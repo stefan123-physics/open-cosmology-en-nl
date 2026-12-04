@@ -3763,6 +3763,25 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | weight function; mutual capacitance | de gewichtsfunctie; de wederzijdse capaciteit | | 8-07-problem-set-2 |
 | Gauss sphere; cylindrical capacitor | de Gaussbol; de cilindercondensator | | 8-07-problem-set-2 |
 
+## Additions (Account A, 2026-12-04, 8.07 Lecture Notes 5 and Problem Set 3)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| the potential (pronoun) | de potentiaal: hij / zijn / hem | masculine on the 8.07 pages; older 8.02 pages mix "ze" | method-of-images-uniqueness |
+| the term; the sine (pronoun) | hij / zijn | | separation-of-variables-cartesian |
+| separation of variables; separation constant | het scheiden van variabelen; de scheidingsconstante | | separation-of-variables-cartesian |
+| leading term | de hoofdterm | never "hoofdvorm" | 8-07-problem-set-3 |
+| image charge; central image; image line | de spiegellading; de spiegellading in het middelpunt; de spiegellijn | | method-of-images-uniqueness |
+| licence to guess | de vergunning om te raden | | method-of-images-uniqueness |
+| induced surface charge; induced dipole | de geïnduceerde oppervlaktelading; de geïnduceerde dipool | | method-of-images-uniqueness |
+| normal derivative; Dirichlet / Neumann conditions | de normaalafgeleide; randvoorwaarden van Dirichlet / van Neumann | | method-of-images-uniqueness |
+| test (mathematical, e.g. the discriminant) | het criterium | "de toets" is an MIT quiz | separation-of-variables-cartesian |
+| cosine rule | de cosinusregel | | 8-07-problem-set-3 |
+| double Fourier sine series; mode | de dubbele sinusreeks van Fourier; de mode (modes) | | separation-of-variables-cartesian |
+| conic sections; sonic boom | de kegelsneden; de supersonische knal | | method-of-images-uniqueness |
+| space diagonal; edge of a cube | de lichaamsdiagonaal; de ribbe | | 8-07-problem-set-3 |
+| decays at the rate k per cm | neemt exponentieel af met de constante k per cm | never "tempo" or "snelheid" | separation-of-variables-cartesian |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
