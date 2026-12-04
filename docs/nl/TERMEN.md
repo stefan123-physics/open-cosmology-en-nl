@@ -4555,3 +4555,16 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | Seebeck coefficient; thermocouple; magnetoresistance | de Seebeckcoëfficiënt; het thermokoppel; de magnetoweerstand |
 | momentum (pronoun) | de impuls: hij/hem |
 | "low by a factor x" (an estimate falling short) | x keer te klein |
+
+## Additions (Account A, 2026-12-04, 8.08 Problem Set 12 and supplements)
+
+| English | Dutch |
+|---|---|
+| Lorenz number; Wiedemann–Franz law | het Lorenzgetal (never "Lorentzgetal"); de wet van Wiedemann en Franz |
+| vibration mode (lattice) | de trillingsmode (as 8.044; "eigentrilling" for mechanical normal modes) |
+| carry heat | warmte vervoeren ("afvoeren" only for carrying heat away, e.g. heat sinks) |
+| Fermi speed; electrical conductivity | de Fermisnelheid; de elektrische geleidbaarheid |
+| many-particle / one-particle Hamiltonian | de veeldeeltjeshamiltoniaan / de eendeeltjeshamiltoniaan |
+| second-quantized description; annihilation operator | de beschrijving in tweede quantisatie; de annihilatieoperator |
+| raising and lowering operators; density operator | de verhogings- en verlagingsoperatoren; de dichtheidsoperator |
+| superfluid (noun); brane | de supervloeistof (never "het superfluïdum"); de braan |
