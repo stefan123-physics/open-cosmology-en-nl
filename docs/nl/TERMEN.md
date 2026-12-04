@@ -4255,7 +4255,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 
 ## Additions (Account B, 2026-12-04, 8.962)
 
-8.962 General Relativity (Year V), Lectures 1 to 11 and Problem Sets 1 and 2. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
+8.962 General Relativity (Year V), Lectures 1 to 13 and Problem Sets 1 and 2. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4318,3 +4318,13 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | trace; traceless; trace parts; curvature scalar; Ricci curvature; index pair; reverse holonomy | het spoor; spoorloos; de spoordelen; de krommingsscalar; de Riccikromming; het indexpaar; de omgekeerde holonomie | | riemann-symmetries-geodesic-deviation |
 | tidal rate; tidal stresses; gravitational-wave detector; test masses; extended body; conformal transformations | de getijdensterkte; de getijdenspanningen; de zwaartekrachtgolfdetector; de testmassa's; een uitgebreid lichaam; conforme transformaties | | riemann-symmetries-geodesic-deviation |
 | caught (an index error); moved teaching online; the one (curvature component) | "zag een indexfout"; "overstapte op online onderwijs"; "de enige" (never "de ene") | review finding | riemann-symmetries-geodesic-deviation |
+| trace-reversed; trace-reverse (verb) | "met omgekeerd spoor" (settles the main-list "?" row; never "spoor-omgekeerd"); "het spoor omkeren" | | einstein-field-equation |
+| action principle; Einstein–Hilbert action; minimal coupling (principle); Laplace operator | het werkingsprincipe; de werking van Einstein en Hilbert (decision 2 form); (het principe van) minimale koppeling; de laplaciaan (Laplace operator) | | einstein-field-equation |
+| inertial coordinates; coordinate-invariant; tensorial; tensor law; acceleration operator; tidal effect | inertiaalcoördinaten; coördinaatinvariant; tensorieel; de tensorwet; de versnellingsoperator; het getijdeneffect / de getijdenwerking van de zwaartekracht | | einstein-field-equation |
+| stress-energy (as a noun); conversion factors; metric signature; derivative index | "energie en impuls" (never "energie-impuls" alone; "energie-impulstensor" for the tensor); omrekeningsfactoren; de signatuur van de metriek; de afgeleide-index | | einstein-field-equation |
+| a divergence-free stress-energy tensor; the situations that shaped Newton's theory | "een energie-impulstensor met divergentie nul" (never "… die nul is" after the tensor); "waarop de theorie van Newton is gebouwd" | review error / finding | einstein-field-equation |
+| Lagrangian; Lagrange density; scalar density; proper volume (element); field configuration; boundary term | de lagrangiaan (hij); de lagrangiaandichtheid; de scalaire dichtheid; het eigenvolume(-element); de veldconfiguratie; de randterm | | einstein-hilbert-action |
+| Euler–Lagrange equations; massive Klein–Gordon equation; wave operator; variational principle; vacuum Einstein equation | de vergelijkingen van Euler en Lagrange; de vergelijking van Klein en Gordon met massa; de golfoperator; het variatieprincipe; de vacuümvergelijking van Einstein | | einstein-hilbert-action |
+| metric compatible; torsion-free; Christoffel connection; Palatini variation; extrinsic curvature; slice; Gibbons–Hawking–York term | metriekcompatibel (settles the main-list "?" row); torsievrij; de Christoffelconnectie; de Palatinivariatie; de extrinsieke kromming; de doorsnede; de term van Gibbons, Hawking en York | | einstein-hilbert-action |
+| modified gravity; scalar-tensor theories; quantum gravity; Planck length / curvature; effective theory; numerical relativity | gewijzigde zwaartekracht (as Ferreras; never "gemodificeerde"); scalair-tensortheorieën; de quantumzwaartekracht; de Plancklengte / Planckkromming; de effectieve theorie; de numerieke relativiteit | | einstein-hilbert-action |
+| (a frame) cannot remove the curvature; collaborators; tension; knob; glib | "zo'n stelsel kan de kromming niet wegwerken" (review error: the order was reversed); coauteurs; de trekspanning; de instelknop; "te gemakkelijk" | review error / finding | einstein-hilbert-action |
