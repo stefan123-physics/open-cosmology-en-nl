@@ -1,0 +1,978 @@
+---
+translatedFrom: "bc1ff17f2055"
+status: reviewed
+title: "Opgavenset 2: een barrière in een put, knopen, en het variatieprincipe aan het werk"
+summary: "Zes opgaven. Een oneindig diepe put (infinite well), in tweeën gedeeld door een sterke barrière (barrier) in de vorm van een deltafunctie (delta function), en zijn twee laagste niveaus (levels); de nulpunten (zeros) van opeenvolgende eigentoestanden (eigenstates); het variatieprincipe (variational principle) voor de eerste aangeslagen toestand (excited state), en eigentoestanden als stationaire punten (stationary points) van de energiefunctionaal (energy functional); gebonden toestanden (bound states) van aantrekkende potentialen (attractive potentials) in één dimensie; de potentiaal x⁴ via numerieke integratie (numerical integration) en via een proefgolffunctie (trial wavefunction); en de exponentiële functie (exponential) van een matrix waarvan het kwadraat de eenheidsmatrix (identity matrix) is."
+---
+
+Deze set oefent twee lessen: [het eendimensionale spectrum en het variatieprincipe](/courses/8-05/one-d-spectrum-variational) (Opgaven 1 tot en met 5) en [toestanden en operatoren voor spin ½](/courses/8-05/spin-one-half-states-operators) (Opgave 6, die werkt met een van de Paulimatrices (Pauli matrices)). De opgaven volgen Problem Set 2 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf.
+
+Op een paar punten wijkt deze set af van het blad van MIT. De leesopdracht is weggelaten. MIT vermeldt dat Opgave 4 gebaseerd is op een oefening uit het leerboek van Shankar (5.2.2, onderdeel (b)). Dat leerboek wordt op deze site niet gebruikt: de opgave volgt de eigen formulering van MIT, die volledig is. Opgave 5 vraagt om "een algebraïsch rekenprogramma dat differentiaalvergelijkingen aankan": elk hulpmiddel dat een differentiaalvergelijking (differential equation) numeriek integreert, is goed (Python, Mathematica, een spreadsheet met kleine stappen). In Opgave 5(c) laat MIT de keuze van de proefgolffunctie aan jou over. Hier wordt één proefgolffunctie voorgesteld, zodat een vak de uitkomst kan controleren. In Opgave 4 noemt MIT de vereenvoudigde potentiaal $\tilde V$; hier heet hij $V_b$, omdat de tilde al de herschaalde energie en potentiaal van Opgave 2 aangeeft. De onderdelen (a) tot en met (c) van Opgaven 1 en 4 zijn onze opdeling van de ene vraag van MIT. Sommige vakken zijn onze toevoegingen, en elk daarvan is als zodanig gemarkeerd: de quantisatievoorwaarde (quantization condition) in Opgave 1(a), het getal in Opgave 2(a), de keuzevakken van Opgaven 2(b), 3(a), 4(b) en 5(d), de afgekapte vorm van het antwoord in Opgave 3(b), en de vorm voor kleine $\alpha$ in Opgave 4(b). De pagina's van het blad zijn genummerd: "p. 1" tot en met "p. 4" hieronder zijn de gedrukte paginanummers.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat. Tenzij een vak om meer cijfers vraagt, geef je 3 significante cijfers (significant figures) en reken je in tussenstappen met 4; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Een formulevak neemt gewone tekst aan, bijvoorbeeld `hbar^2*alpha/(4*m)`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Het behandelt die letters als onafhankelijk, dus elke opgave zegt welke letters je moet gebruiken. Schrijf de symbolen precies zoals het vak ze noemt: `hbar` staat voor $\hbar$, `pi` voor $\pi$, `gam` voor $\gamma$, `E1`, `E2`, `E3` voor $E_1$, $E_2$, $E_3$, `eps1`, `eps2`, `eps3` voor $\epsilon_1$, $\epsilon_2$, $\epsilon_3$, `alpha` voor $\alpha$, `v0` voor $v_0$, `Delta` voor $\Delta$, `en` voor de dimensieloze (unit-free) energie $e$ van Opgave 5, en `theta` voor $\theta$.
+
+MIT geeft de punten per opgave. De verdeling over de onderdelen is van ons. Onderdelen waarin je iets moet aantonen, hebben geen vak, of maar een klein vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de lessen: een accent is een afgeleide naar de plaats (position), gebonden toestanden zijn genummerd als $\psi_1, \psi_2, \dots$ met energieën $E_1 < E_2 < \dots$, en een tilde geeft een energie of een potentiaal aan die met $2m/\hbar^2$ is vermenigvuldigd (Opgave 2). De letter $\alpha$ komt op twee plaatsen van MIT: de breedteparameter van een Gaussische functie (Gaussian) in Opgave 4 en de sterkte van de potentiaal in Opgave 5. De letter $e$ is in elke exponentiële functie het getal van Euler (Euler's number), en in Opgave 5 ook de naam die MIT geeft aan een dimensieloze energie. Er zijn geen natuurconstanten (constants of nature) nodig: elk antwoord is een formule, een zuiver getal of een keuze. Waar een uitwerking "aantekeningen" zegt, bedoelt ze de aantekeningen *Wave Mechanics* van Zwiebach bij deze cursus.
+
+## Opgave 1
+
+<Exercise id="p1" title="Rechthoekige put met een deltafunctie" points={10} mit="Problem 1">
+
+Een deeltje met massa $m$ zit in de oneindig diepe rechthoekige put (infinite square well) $0 \le x \le a$. Midden in de put staat een afstotende (repulsive) deltafunctie:
+
+<Formula label="De barrière midden in de put" tex="V(x) = V_0\,a\,\delta\left(x - \frac{a}{2}\right), \qquad V_0 > 0, \qquad \gamma \equiv \frac{V_0}{\hbar^2/(ma^2)} \gg 1" cite="mit" at="Problem 1, p. 1, eqs. (1) and (2)" />
+
+Hierin is $V_0$ een energie, en die is groot vergeleken met de natuurlijke energie $\hbar^2/(ma^2)$ van de put: het zuivere getal $\gamma$ is groot. De deltafunctie is een barrière tussen de linkerhelft en de rechterhelft. Als $V_0$ onbeperkt groeit, kan er iets singuliers gebeuren.
+
+<Part label="a" points={3}>
+
+Binnen elke helft is het deeltje vrij, dus schrijf links $\psi = A\sin kx$, met $E = \hbar^2k^2/(2m)$. Laat zien dat er twee soorten energie-eigentoestanden (energy eigenstates) zijn: die welke in het midden nul zijn en de barrière helemaal niet voelen, en die welke daar niet nul zijn, waarvoor $k$ voldoet aan een voorwaarde van de vorm $\tan\frac{ka}{2} = \dots$ Bepaal het rechterlid (ons vak). Gebruik de letters `k`, `a` en `gam`.
+
+<Hint>
+
+Schrijf rechts $\psi = B\sin k(a - x)$, dat nul is bij de wand $x = a$. De golffunctie (wavefunction) is continu bij $x = a/2$. Wat zegt dat over $A$ en $B$?
+
+</Hint>
+
+<Hint>
+
+De helling (slope) is niet continu. Integreer de vergelijking van Schrödinger (Schrödinger equation) van net links van $a/2$ tot net rechts ervan: de deltafunctie laat $\psi'(a/2^+) - \psi'(a/2^-) = \frac{2mV_0a}{\hbar^2}\psi(a/2)$ over. Schrijf de factor met $\gamma$.
+
+</Hint>
+
+<Answer id="p1-cond" label="$\tan\dfrac{ka}{2} =$" expr="-k*a/gam"
+  vars={{ k: [0.5, 3], a: [0.5, 2], gam: [5, 60] }}
+  names={{ gam: "\\gamma" }}
+  mistakes={[
+    { expr: "k*a/gam", hint: "Dit is de voorwaarde voor een aantrekkende deltafunctie, met −V₀ in plaats van V₀. Bij een afstotende springt de helling de andere kant op." },
+    { expr: "-k*a/(2*gam)", hint: "Dit volgt als de helling verandert met k cos(ka/2). Ze verandert van +k cos(ka/2) naar −k cos(ka/2): twee keer zoveel." },
+    { expr: "-2*k*a/gam", hint: "Dit volgt uit een sprong van de helling van (γ/a)ψ. Integreren van de vergelijking van Schrödinger over de deltafunctie heen geeft (2γ/a)ψ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Buiten het midden is het deeltje vrij. De deltafunctie legt alleen vast hoe de twee helften op elkaar aansluiten: $\psi$ is continu, en zijn helling maakt een sprong waarvan de grootte door $\psi(a/2)$ wordt bepaald.
+
+<Step title="De twee helften">
+
+Met $k = \sqrt{2mE}/\hbar$ zijn de oplossingen die bij de wanden nul zijn
+
+<Formula label="De golffunctie in de twee helften" tex="\psi(x) = A\sin kx \quad \left(0 \le x \le \tfrac{a}{2}\right), \qquad \psi(x) = B\sin k(a - x) \quad \left(\tfrac{a}{2} \le x \le a\right)" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+Continuïteit in het midden eist $(A - B)\sin\frac{ka}{2} = 0$. Dus is $\sin\frac{ka}{2} = 0$ of $A = B$.
+
+</Step>
+
+<Step title="De sprong van de helling">
+
+Integreer $-\frac{\hbar^2}{2m}\psi'' + V_0a\,\delta\left(x - \frac{a}{2}\right)\psi = E\psi$ over een klein interval rond $a/2$. Het rechterlid geeft niets als het interval krimpt, omdat $\psi$ begrensd is, en
+
+<Formula label="Sprong van de helling bij de barrière" tex="\psi'\left(\tfrac{a}{2}^+\right) - \psi'\left(\tfrac{a}{2}^-\right) = \frac{2mV_0a}{\hbar^2}\,\psi\left(\tfrac{a}{2}\right) = \frac{2\gamma}{a}\,\psi\left(\tfrac{a}{2}\right)" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+Dit is de regel uit de les: bij een deltafunctie mag de helling springen (aantekeningen, vergelijking (4.2)).
+
+</Step>
+
+<Step title="Toestanden die in het midden nul zijn">
+
+Als $\sin\frac{ka}{2} = 0$, dan is $\psi(a/2) = 0$ en springt de helling niet: $Ak\cos\frac{ka}{2} = -Bk\cos\frac{ka}{2}$, dus $B = -A$ en $\psi = A\sin kx$ in de hele put, met $ka = 2\pi, 4\pi, \dots$ Dit zijn de toestanden van de gewone put met een knoop (node) in het midden. Een deltafunctie in een knoop doet niets, hoe sterk ze ook is.
+
+</Step>
+
+<Step title="Toestanden die in het midden niet nul zijn">
+
+Als $A = B$, is de golffunctie symmetrisch rond het midden. Haar helling is $Ak\cos\frac{ka}{2}$ net links van het midden en $-Ak\cos\frac{ka}{2}$ net rechts ervan, dus de sprongvoorwaarde luidt $-2Ak\cos\frac{ka}{2} = \frac{2\gamma}{a}A\sin\frac{ka}{2}$, of
+
+<Formula label="Voorwaarde voor de toestanden die de barrière voelen" tex="\tan\frac{ka}{2} = -\frac{ka}{\gamma}" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Zonder barrière ($\gamma \to 0$) is het rechterlid oneindig groot, dus $\frac{ka}{2} = \frac{\pi}{2}, \frac{3\pi}{2}, \dots$: de symmetrische toestanden $\sin\frac{\pi x}{a}, \sin\frac{3\pi x}{a}, \dots$ van de gewone put. Met een barrière die niet te passeren is ($\gamma \to \infty$) wordt het rechterlid nul, dus $\frac{ka}{2} = \pi, 2\pi, \dots$: elke helft bevat de toestanden van een put met breedte $a/2$. Beide limieten zijn zoals ze moeten zijn. De verdeling in twee soorten toestanden is de stelling (theorem) uit de les voor een even potentiaal, met het midden van de put als oorsprong.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Bepaal de energie $E_1$ van de grondtoestand (ground state) voor grote $\gamma$: houd de correctie van orde $1/\gamma$ en laat hogere orden weg. Typ haar als een veelvoud van $\frac{\hbar^2}{ma^2}$ maal een uitdrukking tussen haakjes van de vorm $(1 + \text{getal}/\gamma)$, met de letters `hbar`, `m`, `a` en `gam`.
+
+<Hint>
+
+De grondtoestand heeft geen knoop, dus hij is een van de toestanden die in het midden niet nul zijn: die met de kleinste $k$. Waar ligt de eerste oplossing van de voorwaarde van onderdeel (a) als het rechterlid klein en negatief is?
+
+</Hint>
+
+<Hint>
+
+Schrijf $\frac{ka}{2} = \pi - s$ met $s$ klein. Dan is $\tan\frac{ka}{2} = -\tan s \approx -s$. Los $s$ op tot op de eerste orde in $1/\gamma$, en kwadrateer daarna $k$.
+
+</Hint>
+
+<Answer id="p1-gs" label="$E_1 \approx$" expr="2*pi^2*hbar^2/(m*a^2)*(1 - 4/gam)"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], a: [0.5, 2], gam: [20, 200] }}
+  names={{ hbar: "\\hbar", gam: "\\gamma" }}
+  mistakes={[
+    { expr: "2*pi^2*hbar^2/(m*a^2)*(1 - 2/gam)", hint: "De factor (1 − 2/γ) is de verandering van k. De energie gaat als k in het kwadraat." },
+    { expr: "2*pi^2*hbar^2/(m*a^2)*(1 + 4/gam)", hint: "Dit ligt boven de energie van een put met breedte a/2. Een barrière die de golffunctie een beetje in de andere helft laat doorlekken, geeft het deeltje meer ruimte, en dat verlaagt de energie." },
+    { expr: "pi^2*hbar^2/(2*m*a^2)", hint: "Dat is de grondtoestand van de put zonder barrière. Een sterke barrière drukt de golffunctie uit het midden weg: de toestand ligt dicht bij de laagste toestand van een put met breedte a/2." },
+    { expr: "2*pi^2*hbar^2/(m*a^2)", hint: "Dat is de limiet van een oneindig sterke barrière. Houd de eerste correctie, van orde 1/γ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Voor grote $\gamma$ is het rechterlid van de voorwaarde klein, dus $\frac{ka}{2}$ ligt net onder een nulpunt van de tangens (tangent). De laagste zulke toestand is de grondtoestand.
+
+<Step title="Welke oplossing de grondtoestand is">
+
+Schrijf $\xi \equiv \frac{ka}{2}$, zodat de voorwaarde $\tan\xi = -2\xi/\gamma$ is. Het rechterlid is negatief. De tangens is positief voor $0 < \xi < \frac{\pi}{2}$ en negatief voor $\frac{\pi}{2} < \xi < \pi$, dus de eerste oplossing ligt tussen $\frac{\pi}{2}$ en $\pi$. Ze ligt onder de eerste toestand van de andere soort, die $\xi = \pi$ heeft. Ze is de grondtoestand, en ze heeft geen knoop, zoals de knopenstelling (node theorem) eist.
+
+</Step>
+
+<Step title="Ontwikkel rond het nulpunt van de tangens">
+
+Stel $\xi = \pi - s$ met $s$ klein. Dan is $\tan\xi = -\tan s = -s + \dots$, en de voorwaarde wordt $s = 2(\pi - s)/\gamma$. Tot op de eerste orde in $1/\gamma$ is dit $s = 2\pi/\gamma$:
+
+<Formula label="Golfgetal (wavenumber) van de grondtoestand" tex="\frac{ka}{2} = \pi\left(1 - \frac{2}{\gamma}\right) + \dots" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De energie">
+
+<Formula label="Grondtoestandsenergie bij een sterke barrière" tex="E_1 = \frac{\hbar^2k^2}{2m} = \frac{2\pi^2\hbar^2}{ma^2}\left(1 - \frac{2}{\gamma}\right)^2 + \dots = \frac{2\pi^2\hbar^2}{ma^2}\left(1 - \frac{4}{\gamma}\right) + \dots" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst met getallen">
+
+Neem $\gamma = 50$ (onze keuze). Numeriek oplossen van $\tan\frac{ka}{2} = -\frac{ka}{50}$ geeft $ka = 6.0426$, dus de exacte energie is $18.257\,\frac{\hbar^2}{ma^2}$. De formule geeft $2\pi^2(1 - 4/50) = 18.160$ in dezelfde eenheid: de twee verschillen een half procent, een verschil van orde $1/\gamma^2$. Beide liggen onder de limiet $2\pi^2 = 19.739$ van een put met breedte $a/2$, en ver boven de $\frac{\pi^2}{2} = 4.935$ van de put zonder barrière.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Bepaal de energie $E_2$ van de eerste aangeslagen toestand, en het verschil $E_2 - E_1$ tot op de laagste orde in $1/\gamma$ (letters `hbar`, `m`, `a`, `gam`). Wat gebeurt er met het verschil als de barrière oneindig sterk wordt?
+
+<Hint>
+
+De eerste aangeslagen toestand heeft één knoop. Door de symmetrie van de put ligt de knoop in het midden. Wat zegt onderdeel (a) over zulke toestanden?
+
+</Hint>
+
+<Answer id="p1-e2" label="$E_2 =$" expr="2*pi^2*hbar^2/(m*a^2)"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], a: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "pi^2*hbar^2/(2*m*a^2)", hint: "Dat is het laagste niveau van de gewone put, waarvan de golffunctie sin(πx/a) in het midden het grootst is. De eerste aangeslagen toestand is daar nul." },
+    { expr: "9*pi^2*hbar^2/(2*m*a^2)", hint: "Dat is het derde niveau van de gewone put. Zijn golffunctie sin(3πx/a) is in het midden niet nul, dus de barrière verschuift het." }
+  ]} />
+
+<Answer id="p1-de" label="$E_2 - E_1 \approx$" expr="8*pi^2*hbar^2/(gam*m*a^2)"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], a: [0.5, 2], gam: [20, 200] }}
+  names={{ hbar: "\\hbar", gam: "\\gamma" }}
+  mistakes={[
+    { expr: "4*pi^2*hbar^2/(gam*m*a^2)", hint: "Dit is het verschil als de energie met de factor (1 − 2/γ) veranderde. Die factor hoort bij k, en de energie gaat als k in het kwadraat." },
+    { expr: "-8*pi^2*hbar^2/(gam*m*a^2)", hint: "Dit is E₁ − E₂. De eerste aangeslagen toestand ligt boven de grondtoestand." }
+  ]} />
+
+<Answer id="p1-limit" label="Als $\gamma \to \infty$, dan" choices={["blijft het verschil vast, terwijl beide energieën onbeperkt groeien", "krimpt het verschil als 1/γ, maar de twee niveaus kunnen nooit samenvallen, zelfs niet bij een oneindig sterke barrière, omdat gebonden toestanden in één dimensie onder geen enkele omstandigheid ontaard zijn", "krimpt het verschil als 1/γ en verdwijnt het bij een oneindig sterke barrière: de put is dan twee afzonderlijke putten, en de stelling over ontaarding is niet van toepassing", "groeit het verschil als γ, omdat de barrière de grondtoestand verhoogt en de eerste aangeslagen toestand ongemoeid laat"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De eerste aangeslagen toestand heeft een knoop bij de barrière en voelt haar niet. De grondtoestand wordt van onderen naar hem toe geduwd.
+
+<Step title="De eerste aangeslagen toestand">
+
+De laagste toestand van de eerste soort in onderdeel (a) heeft $ka = 2\pi$: het is $\sin\frac{2\pi x}{a}$, het tweede niveau van de gewone put, met één knoop. Er ligt geen toestand van de tweede soort tussen hem en de grondtoestand, omdat de tweede oplossing van $\tan\xi = -2\xi/\gamma$ tussen $\frac{3\pi}{2}$ en $2\pi$ ligt. Dus
+
+<Formula label="Energie van de eerste aangeslagen toestand" tex="E_2 = \frac{\hbar^2}{2m}\left(\frac{2\pi}{a}\right)^2 = \frac{2\pi^2\hbar^2}{ma^2}" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+precies, voor elke $\gamma$.
+
+</Step>
+
+<Step title="Het verschil">
+
+<Formula label="Opsplitsing van de twee laagste niveaus" tex="E_2 - E_1 = \frac{2\pi^2\hbar^2}{ma^2}\cdot\frac{4}{\gamma} + \dots = \frac{8\pi^2\hbar^2}{\gamma\,ma^2} + \dots = \frac{8\pi^2\hbar^4}{m^2a^4\,V_0} + \dots" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+Het neemt af als $1/\gamma$ en verdwijnt bij een oneindig sterke barrière: de twee laagste niveaus worden ontaard (degenerate).
+
+</Step>
+
+<Step title="Waarom dit de stelling niet tegenspreekt">
+
+Stelling 1 uit de les zegt dat gebonden toestanden in één dimensie niet ontaard zijn. Het bewijs laat zien dat twee toestanden met dezelfde energie voldoen aan $\psi_1\psi_2' - \psi_2\psi_1' = 0$, en concludeert dat ze evenredig zijn. Die laatste stap deelt door de golffuncties. Met een oneindig sterke barrière zijn beide golffuncties in het midden nul, en de evenredigheidsconstante kan aan de twee kanten verschillen: in de limiet zijn de twee toestanden gelijk in de linkerhelft en tegengesteld in de rechterhelft. Natuurkundig is de put twee putten met breedte $a/2$ geworden zonder verbinding, elk met zijn eigen toestand met energie $\frac{2\pi^2\hbar^2}{ma^2}$. Dit is de singuliere situatie die de opgave aankondigt.
+
+</Step>
+
+<Step title="Controleer de uitkomst met een grafiek">
+
+Voor $\gamma = 50$ staan de twee golffuncties hieronder getekend. In de linkerhelft zijn ze bijna gelijk. In de rechterhelft zijn ze bijna tegengesteld. De grondtoestand heeft een knik (kink) bij de barrière en geen knoop. De eerste aangeslagen toestand gaat daar door nul.
+
+<Plot variable="x" domain={[0, 1]} range={[-1.25, 1.25]} xLabel="x / a" yLabel="ψ"
+  curves={[
+    { expr: "sin(6.0426*(x < 0.5 ? x : 1 - x))", label: "grondtoestand" },
+    { expr: "sin(2*pi*x)", label: "eerste aangeslagen", dash: true }
+  ]}
+  caption="Berekend uit de oplossingen van onderdeel (a) voor $\gamma = 50$: $\sin(kx)$ links en $\sin(k(a - x))$ rechts met $ka = 6.0426$ voor de grondtoestand, en $\sin(2\pi x/a)$ voor de eerste aangeslagen toestand. Geen van beide is genormeerd (normalized). Bij de barrière ($x = a/2$) is de grondtoestand klein maar niet nul, en zijn helling springt." />
+
+De som en het verschil van de twee zijn toestanden die bijna helemaal in één helft zitten. Met een eindige barrière zijn het geen energie-eigentoestanden: een deeltje dat in de linkerhelft wordt gezet, gaat naar de rechterhelft en terug, in een tempo dat door $E_2 - E_1$ wordt bepaald, en dat naar nul gaat als de barrière sluit.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Knopen in golffuncties" points={10} mit="Problem 2">
+
+Schrijf de tijdonafhankelijke vergelijking van Schrödinger zoals in de les, met de energie en de potentiaal vermenigvuldigd met $2m/\hbar^2$:
+
+<Formula label="De herschaalde vergelijking van Schrödinger" tex="\psi'' + \left(\tilde E - \tilde V(x)\right)\psi = 0" cite="mit" at="Problem 2, p. 1" />
+
+(Het blad van MIT schrijft een schrijfletter E en $U(x)$ voor de $\tilde E$ en $\tilde V(x)$ van de les.) Laat $\psi_k$ de reële energie-eigentoestand met energie $\tilde E_k$ zijn, en $\psi_{k+1}$ de reële eigentoestand met de volgende energie, $\tilde E_{k+1} > \tilde E_k$.
+
+<Part label="a" points={4}>
+
+Laat zien dat voor elk tweetal punten $a$ en $b$ geldt
+
+<Formula label="De identiteit die je moet aantonen" tex="\left[\psi_{k+1}\,\psi_k' - \psi_k\,\psi_{k+1}'\right]_a^b = \left(\tilde E_{k+1} - \tilde E_k\right)\int_a^b\psi_k\,\psi_{k+1}\,dx" cite="mit" at="Problem 2(a), p. 2, eq. (1)" />
+
+Test haar daarna (onze toevoeging). Neem de oneindig diepe put $0 \le x \le 1$ met $\tilde V = 0$ binnenin, de toestanden $\psi_k = \sin\pi x$ en $\psi_{k+1} = \sin 2\pi x$ met $\tilde E_k = \pi^2$ en $\tilde E_{k+1} = 4\pi^2$, en de punten $a = 0$, $b = \frac12$. Wat is de gemeenschappelijke waarde van de twee leden?
+
+<Hint>
+
+Differentieer de uitdrukking tussen haken in het linkerlid. Twee van de vier termen vallen tegen elkaar weg.
+
+</Hint>
+
+<Hint>
+
+Vervang elke tweede afgeleide met behulp van de vergelijking van Schrödinger, $\psi_k'' = \left(\tilde V - \tilde E_k\right)\psi_k$, en integreer de uitkomst van $a$ tot $b$.
+
+</Hint>
+
+<Answer id="p2-test" label="Beide leden $=$" value="6.283" tolerance="0.5%" calc="p2-test" />
+
+<Solution>
+
+**Het idee.** De afgeleide van de uitdrukking tussen haken bevat alleen tweede afgeleiden, en de vergelijking van Schrödinger maakt daar de golffuncties zelf van. De potentiaal valt weg.
+
+<Step title="Differentieer de uitdrukking tussen haken">
+
+<Formula label="Afgeleide van de uitdrukking tussen haken" tex="\frac{d}{dx}\left(\psi_{k+1}\,\psi_k' - \psi_k\,\psi_{k+1}'\right) = \psi_{k+1}\,\psi_k'' - \psi_k\,\psi_{k+1}''" cite="mit" at="Problem 2(a), p. 2 (our own solution)" />
+
+De twee termen $\psi_{k+1}'\psi_k'$ vallen tegen elkaar weg.
+
+</Step>
+
+<Step title="Gebruik de vergelijking van Schrödinger">
+
+Met $\psi_k'' = \left(\tilde V - \tilde E_k\right)\psi_k$ en $\psi_{k+1}'' = \left(\tilde V - \tilde E_{k+1}\right)\psi_{k+1}$:
+
+<Formula label="De potentiaal valt weg" tex="\psi_{k+1}\,\psi_k'' - \psi_k\,\psi_{k+1}'' = \left(\tilde V - \tilde E_k\right)\psi_k\psi_{k+1} - \left(\tilde V - \tilde E_{k+1}\right)\psi_k\psi_{k+1} = \left(\tilde E_{k+1} - \tilde E_k\right)\psi_k\,\psi_{k+1}" cite="mit" at="Problem 2(a), p. 2 (our own solution)" />
+
+Integreren van $a$ tot $b$ geeft de identiteit. Dezelfde stappen met gelijke energieën geven het bewijs uit de les dat gebonden toestanden niet ontaard zijn.
+
+</Step>
+
+<Step title="Controleer de uitkomst in de rechthoekige put">
+
+In het linkerlid is de uitdrukking tussen haken $\pi\sin 2\pi x\cos\pi x - 2\pi\sin\pi x\cos 2\pi x$. Bij $x = \frac12$ is ze $0 - 2\pi\cdot 1\cdot(-1) = 2\pi$, en bij $x = 0$ is ze nul: het linkerlid is $2\pi$. In het rechterlid geeft integreren van $\sin\pi x\sin 2\pi x = 2\sin^2\pi x\cos\pi x$ de functie $\frac{2}{3\pi}\sin^3\pi x$, die tussen $0$ en $\frac12$ gelijk is aan $\frac{2}{3\pi}$. Maal $4\pi^2 - \pi^2 = 3\pi^2$ is dit weer $2\pi$. Beide leden zijn $2\pi = 6.283$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Laat nu $a < b$ twee opeenvolgende nulpunten van $\psi_k$ zijn, en kies het teken van $\psi_k$ zo dat $\psi_k(x) > 0$ voor $a < x < b$. Gebruik de identiteit om aan te tonen dat $\psi_{k+1}$ in het interval $(a, b)$ van teken moet wisselen: tussen elk paar nulpunten van $\psi_k$ heeft hij minstens één nulpunt. De hint van MIT: stel dat $\psi_{k+1}$ in $(a, b)$ niet van teken wisselt, en kijk naar het teken van elk lid. Het vak (van ons) vraagt naar die tekens.
+
+<Hint>
+
+Bij $a$ en $b$ vallen de termen met $\psi_k$ weg. Wat in het linkerlid overblijft, bevat de hellingen $\psi_k'(a)$ en $\psi_k'(b)$. Wat zijn hun tekens, gegeven dat $\psi_k$ ertussen positief is?
+
+</Hint>
+
+<Hint>
+
+Kan $\psi_k'(a)$ nul zijn? Denk aan de les bij college 1: wat volgt er als een oplossing en haar helling allebei nul zijn in één punt?
+
+</Hint>
+
+<Answer id="p2-signs" label="Als $\psi_{k+1} > 0$ in heel $(a, b)$, dan" choices={["is het linkerlid negatief of nul en het rechterlid positief", "is het linkerlid positief en het rechterlid negatief of nul", "zijn beide leden positief, dus is er meer informatie over de potentiaal nodig voordat je iets kunt concluderen", "zijn beide leden nul"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Met $\psi_k$ positief tussen zijn nulpunten is zijn helling positief in het linker nulpunt en negatief in het rechter. Als $\psi_{k+1}$ één teken hield, zouden de twee leden van de identiteit tegengestelde tekens hebben.
+
+<Step title="De hellingen van de lagere toestand in zijn nulpunten">
+
+Omdat $\psi_k > 0$ net rechts van $a$ en $\psi_k(a) = 0$, kan de helling daar niet negatief zijn: $\psi_k'(a) \ge 0$. Ze kan ook niet nul zijn. Een oplossing van de vergelijking van Schrödinger met $\psi = 0$ en $\psi' = 0$ in één punt is overal nul (de les bij college 1). Dus $\psi_k'(a) > 0$, en op dezelfde manier $\psi_k'(b) < 0$.
+
+</Step>
+
+<Step title="Het linkerlid">
+
+Bij $a$ en $b$ vallen de termen met $\psi_k$ weg:
+
+<Formula label="Het linkerlid bij twee nulpunten van de lagere toestand" tex="\left[\psi_{k+1}\,\psi_k' - \psi_k\,\psi_{k+1}'\right]_a^b = \psi_{k+1}(b)\,\psi_k'(b) - \psi_{k+1}(a)\,\psi_k'(a)" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+Stel dat $\psi_{k+1}$ in $(a, b)$ niet van teken wisselt, en zeg dat hij daar positief is. Dan zijn $\psi_{k+1}(a) \ge 0$ en $\psi_{k+1}(b) \ge 0$ vanwege de continuïteit. De eerste term is een getal dat niet negatief is maal een negatieve helling, en de tweede wordt afgetrokken en is een getal dat niet negatief is maal een positieve helling. Het linkerlid is negatief of nul.
+
+</Step>
+
+<Step title="Het rechterlid">
+
+De factor $\tilde E_{k+1} - \tilde E_k$ is positief, en de integrand $\psi_k\psi_{k+1}$ is in het hele interval positief. Het rechterlid is positief. Dat is in tegenspraak met het linkerlid. Als $\psi_{k+1}$ in plaats daarvan overal negatief is, wisselen beide leden van teken en is de tegenspraak dezelfde. Dus wisselt $\psi_{k+1}$ in $(a, b)$ van teken, en omdat hij continu is, heeft hij daar een nulpunt.
+
+</Step>
+
+<Step title="Controleer de uitkomst, en tel">
+
+In de test van onderdeel (a) heeft de lagere toestand $\sin\pi x$ de opeenvolgende nulpunten $0$ en $1$, en $\sin 2\pi x$ heeft er inderdaad een nulpunt tussen, bij $\frac12$. De redenering werkt ook als $a$ of $b$ in het oneindige ligt voor een gebonden toestand, of bij een harde wand (hard wall): de termen aan dat uiteinde vallen weg omdat de golffuncties dat doen. Een gebonden toestand $\psi_k$ met $j$ knopen verdeelt de lijn in $j + 1$ intervallen, en $\psi_{k+1}$ heeft in elk ervan een nulpunt: minstens $j + 1$ knopen, één meer dan $\psi_k$. Dit is het deelresultaat dat de les noemt op weg naar de knopenstelling.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Het variatieprincipe uitbouwen" points={10} mit="Problem 3">
+
+Het variatieprincipe uit de les begrenst de grondtoestandsenergie $E_1$ van boven met de verwachtingswaarde (expectation value) van $\hat H$ in een willekeurige proefgolffunctie. Deze opgave gaat er twee stappen verder mee. De energie-eigentoestanden $\psi_n$, met $\hat H\psi_n = E_n\psi_n$ en $E_1 < E_2 < E_3 < \dots$, worden orthonormaal (orthonormal) genomen.
+
+<Part label="a" points={4}>
+
+Neem een genormeerde proefgolffunctie $\psi(x)$ die orthogonaal (orthogonal) is op de grondtoestand, $\int\psi_1^*(x)\,\psi(x)\,dx = 0$. Laat zien dat ze de energie van de eerste aangeslagen toestand begrenst:
+
+<Formula label="Grens voor de energie van de eerste aangeslagen toestand" tex="E_2 \le \int\psi^*(x)\,\hat H\,\psi(x)\,dx" cite="mit" at="Problem 3(a), p. 2" />
+
+MIT voegt eraan toe dat de uitkomst te veralgemenen is (er wordt geen bewijs gevraagd): een proefgolffunctie die orthogonaal is op de laagste $n$ energie-eigentoestanden, geeft een bovengrens (upper bound) voor de energie van toestand $n + 1$. Het vak (van ons) vraagt wanneer je de grens kunt gebruiken zonder $\psi_1$ te kennen.
+
+<Hint>
+
+Ontwikkel (expand) de proefgolffunctie in de energie-eigentoestanden, $\psi = \sum_n b_n\psi_n$, zoals de les doet in haar bewijs voor de grondtoestand. Wat zegt orthogonaliteit op $\psi_1$ over $b_1$?
+
+</Hint>
+
+<Hint>
+
+De verwachtingswaarde is $\sum_n|b_n|^2E_n$ en de norm is $\sum_n|b_n|^2 = 1$. Vervang elke energie in de som door de kleinste die er nog in voorkomt.
+
+</Hint>
+
+<Answer id="p3-odd" label="Voor een potentiaal met $V(-x) = V(x)$ volgt een grens voor $E_2$ uit" choices={["elke genormeerde even proeffunctie, omdat de eerste aangeslagen toestand even is", "elke genormeerde oneven proeffunctie: de grondtoestand is even, dus de twee zijn orthogonaal", "elke genormeerde proeffunctie met precies één knoop, ongeacht haar symmetrie, omdat de eerste aangeslagen toestand precies één knoop heeft", "geen enkele proeffunctie, tenzij de grondtoestand exact bekend is"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Het bewijs voor de grondtoestand vervangt elke $E_n$ door de laagste energie in de som. Zonder $\psi_1$ in de proefgolffunctie is de laagste energie in de som $E_2$.
+
+<Step title="Ontwikkel in energie-eigentoestanden">
+
+Schrijf $\psi = \sum_n b_n\psi_n$ met $b_n = \int\psi_n^*\psi\,dx$. De voorwaarde van de opgave is $b_1 = 0$, en de normering is $\sum_{n\ge2}|b_n|^2 = 1$.
+
+</Step>
+
+<Step title="Begrens de verwachtingswaarde">
+
+<Formula label="Bewijs van de grens" tex="\int\psi^*\hat H\psi\,dx = \sum_{n\ge2}|b_n|^2E_n \ge E_2\sum_{n\ge2}|b_n|^2 = E_2" cite="reading1" at="eq. (5.13), adapted to a trial wavefunction with no ground-state part" />
+
+omdat $E_n \ge E_2$ voor elke $n \ge 2$. Met $b_1 = \dots = b_n = 0$ geeft dezelfde regel de veralgemening van MIT.
+
+</Step>
+
+<Step title="Controleer de uitkomst, en wanneer ze nuttig is">
+
+Gelijkheid geldt alleen als $|b_2| = 1$, dat wil zeggen als de proefgolffunctie $\psi_2$ zelf is. In het algemeen is de exacte $\psi_1$ niet bekend, en dan kun je niet zorgen voor orthogonaliteit, met één belangrijke uitzondering. Voor een even potentiaal is de grondtoestand even: hij heeft geen knoop, en een gebonden toestand van een even potentiaal is even of oneven (odd). Het product van een even en een oneven functie integreert tot nul, dus elke oneven proeffunctie (trial function) is orthogonaal op $\psi_1$, wat $\psi_1$ ook is. Opgave 5(c) maakt hiervan gebruik. Een proeffunctie met één knoop maar zonder bepaalde symmetrie hoeft niet orthogonaal te zijn op $\psi_1$, en geeft geen grens voor $E_2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Neem reële golffuncties aan en bekijk de energiefunctionaal uit de les
+
+<Formula label="De energiefunctionaal" tex="F[\psi] = \frac{\int\psi(x)\,\hat H\,\psi(x)\,dx}{\int\psi(x)\,\psi(x)\,dx}" cite="mit" at="Problem 3(b), p. 2" />
+
+Hij is stationair in elke energie-eigentoestand. Bevestig dit in de buurt van de eerste aangeslagen toestand, met de proefgolffunctie
+
+<Formula label="De eerste aangeslagen toestand met kleine toevoegingen" tex="\psi(x) = \psi_2(x) + \sum_{n=1}^{\infty}\epsilon_n\,\psi_n(x)" cite="mit" at="Problem 3(b), p. 2, eq. (3)" />
+
+waarin alle getallen $\epsilon_n$ klein zijn. Bereken $F$ met de termen tot en met de kwadraten van de $\epsilon_n$, en laat derde machten en hogere weg. Vallen de termen die lineair zijn in de $\epsilon_n$ tegen elkaar weg? Valt er tot deze orde een $\epsilon_n$ weg? Wat voor stationair punt is $\psi_2$: een maximum, een minimum, een zadelpunt (saddle), en zijn er vlakke richtingen (flat directions)?
+
+Laat voor het formulevak (de afkapping is van ons) alleen $\epsilon_1$, $\epsilon_2$ en $\epsilon_3$ van nul verschillen, en typ $F$ als een veelterm (polynomial) in die drie tot en met de kwadraten, met de letters `E1`, `E2`, `E3`, `eps1`, `eps2`, `eps3`.
+
+<Hint>
+
+Orthonormaliteit geeft de noemer exact: de coëfficiënt van $\psi_2$ is $1 + \epsilon_2$, en de andere zijn $\epsilon_n$. De teller is dezelfde som, met elk kwadraat vermenigvuldigd met zijn energie.
+
+</Hint>
+
+<Hint>
+
+Trek $E_2$ van $F$ af voordat je ontwikkelt: $F - E_2$ is één breuk waarvan de teller al van de tweede orde is.
+
+</Hint>
+
+<Answer id="p3-f" label="$F \approx$" expr="E2 + eps1^2*(E1 - E2) + eps3^2*(E3 - E2)"
+  vars={{ E1: [1, 2], E2: [3, 4], E3: [5, 7], eps1: [0.1, 0.5], eps2: [0.1, 0.5], eps3: [0.1, 0.5] }}
+  names={{ E1: "E_1", E2: "E_2", E3: "E_3", eps1: "\\epsilon_1", eps2: "\\epsilon_2", eps3: "\\epsilon_3" }}
+  mistakes={[
+    { expr: "E2*(1 + eps2)^2 + eps1^2*E1 + eps3^2*E3", hint: "Dat is alleen de teller. De proefgolffunctie is niet genormeerd: deel door de integraal van ψ², die (1 + ε₂)² + ε₁² + ε₃² is." },
+    { expr: "E2 + eps1^2*E1 + eps3^2*E3", hint: "Hier zijn de ε₂-termen weggelaten en is de noemer 1 genomen. Tot deze orde is hij 1 + 2ε₂ + ε₁² + ε₂² + ε₃², en delen erdoor maakt van elke Eₙ de uitdrukking Eₙ − E₂." },
+    { expr: "E2 + eps1^2*(E2 - E1) + eps3^2*(E2 - E3)", hint: "De tekens zijn omgekeerd: met deze formule zou het toevoegen van een beetje van de hogere toestand ψ₃ F verlagen." },
+    { expr: "E2 + 2*eps2*E2 + eps1^2*(E1 - E2) + eps3^2*(E3 - E2)", hint: "Er blijft een term over die lineair is in ε₂. Een verandering van ε₂ verandert alleen de grootte van ψ₂ in de proefgolffunctie, en F hangt niet af van de grootte van ψ." }
+  ]} />
+
+<Answer id="p3-drop" label="Tot deze orde hangt $F$ niet af van" choices={["ε₁, omdat de grondtoestand orthogonaal is op ψ₂", "welke εₙ dan ook: ze vallen allemaal weg", "ε₂, omdat die alleen de grootte verandert van de ψ₂ die er al is", "de εₙ met n boven 2, omdat die toestanden een hogere energie hebben dan ψ₂"]} answer={2} />
+
+<Answer id="p3-kind" label="In $\psi_2$ heeft de functionaal" choices={["een minimum: F stijgt in elke richting", "een maximum: F daalt in elke richting", "een zadelpunt: F stijgt langs ε₁, daalt langs ε₃, ε₄ enzovoort, en is vlak langs ε₂, omdat toestanden met een hogere energie de waarde omlaag trekken", "een zadelpunt: F daalt langs ε₁, stijgt langs ε₃, ε₄ enzovoort, en is vlak langs ε₂"]} answer={3} />
+
+<Solution>
+
+**Het idee.** In de basis van energie-eigentoestanden zijn beide integralen sommen van kwadraten, dus je kunt $F$ exact opschrijven. Zijn verschil met $E_2$ is van de tweede orde in de kleine getallen.
+
+<Step title="De twee integralen">
+
+De coëfficiënt van $\psi_2$ in de proefgolffunctie is $1 + \epsilon_2$, en de coëfficiënt van elke andere $\psi_n$ is $\epsilon_n$. Met $\int\psi_m\psi_n\,dx = \delta_{mn}$ en $\int\psi_m\hat H\psi_n\,dx = E_n\delta_{mn}$:
+
+<Formula label="De functionaal, exact" tex="F = \frac{(1 + \epsilon_2)^2E_2 + \sum_{n\ne2}\epsilon_n^2E_n}{(1 + \epsilon_2)^2 + \sum_{n\ne2}\epsilon_n^2}" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Trek de energie van de eerste aangeslagen toestand af">
+
+<Formula label="Afstand tot de stationaire waarde" tex="F - E_2 = \frac{\sum_{n\ne2}\epsilon_n^2\left(E_n - E_2\right)}{(1 + \epsilon_2)^2 + \sum_{n\ne2}\epsilon_n^2}" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+De teller is al van de tweede orde, dus tot deze orde mag je de noemer door 1 vervangen:
+
+<Formula label="De functionaal tot op de tweede orde" tex="F = E_2 + \sum_{n\ne2}\epsilon_n^2\left(E_n - E_2\right) + \dots = E_2 - \epsilon_1^2\left(E_2 - E_1\right) + \epsilon_3^2\left(E_3 - E_2\right) + \epsilon_4^2\left(E_4 - E_2\right) + \dots" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Lees de antwoorden af">
+
+Er is geen term die lineair is in een van de $\epsilon_n$: de functionaal is stationair in $\psi_2$. Het getal $\epsilon_2$ valt weg. Het herschaalt alleen de $\psi_2$ die er al is, en $F$ verandert niet als $\psi$ met een constante wordt vermenigvuldigd: dit is een vlakke richting, en die is vlak in alle orden als de andere $\epsilon_n$ nul zijn. Langs $\epsilon_1$ daalt de functionaal, omdat $E_1 < E_2$. Langs elke $\epsilon_n$ met $n \ge 3$ stijgt hij. Het stationaire punt is een zadelpunt met één richting waarin de functionaal daalt, zoals de les voor dit huiswerk aankondigde.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Twee controles. Ten eerste onderdeel (a): een proefgolffunctie die orthogonaal is op $\psi_1$, heeft $\epsilon_1 = 0$, en dan is $F \ge E_2$, zoals het moet. Ten tweede geeft dezelfde berekening rond $\psi_1$ de uitkomst $F = E_1 + \sum_{n\ge2}\epsilon_n^2(E_n - E_1)$, waarin elke term positief is: de grondtoestand is een minimum, en dat is het variatieprincipe. Rond de toestand $\psi_k$ zijn er $k - 1$ richtingen waarin hij daalt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Aantrekkende potentialen in één dimensie hebben een gebonden toestand" points={10} mit="Problem 4">
+
+Gebruik het variatieprincipe om te bewijzen dat elke aantrekkende potentiaal in één dimensie minstens één gebonden toestand heeft. Een aantrekkende potentiaal betekent hier: $V(x)$ gaat naar nul bij plus en min oneindig, is stuksgewijs continu (piecewise continuous), is nergens positief, en is niet overal nul. Dus $V(x) = -|V(x)|$. MIT stelt de Gaussische proefgolffunctie voor
+
+<Formula label="De proefgolffunctie" tex="\psi_\alpha(x) = \left(\frac{\alpha}{\pi}\right)^{1/4}e^{-\alpha x^2/2}" cite="mit" at="Problem 4, p. 3" />
+
+die voor elke $\alpha > 0$ genormeerd is, en vraagt je aan te tonen dat de verwachtingswaarde van de energie
+
+<Formula label="De energie van de proefgolffunctie" tex="E(\alpha) = \int\psi_\alpha(x)\,\hat H\,\psi_\alpha(x)\,dx, \qquad \hat H = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} - |V(x)|" cite="mit" at="Problem 4, p. 3" />
+
+met een geschikte keuze van $\alpha$ negatief kan worden gemaakt.
+
+<Part label="a" points={3}>
+
+Bepaal het kinetische deel van $E(\alpha)$. Gebruik de letters `hbar`, `alpha` en `m`.
+
+<Hint>
+
+Integreer één keer partieel (integration by parts): het kinetische deel is $\frac{\hbar^2}{2m}\int\left(\psi_\alpha'\right)^2dx$.
+
+</Hint>
+
+<Hint>
+
+$\psi_\alpha' = -\alpha x\,\psi_\alpha$, dus de integraal is $\alpha^2$ maal het gemiddelde van $x^2$ in de Gaussische kansdichtheid (probability density) $\sqrt{\alpha/\pi}\,e^{-\alpha x^2}$.
+
+</Hint>
+
+<Answer id="p4-kin" label="Kinetisch deel $=$" expr="hbar^2*alpha/(4*m)"
+  vars={{ hbar: [0.5, 2], alpha: [0.3, 3], m: [0.5, 2] }}
+  names={{ hbar: "\\hbar", alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "hbar^2*alpha/(2*m)", hint: "Dit zou volgen als het gemiddelde van x² gelijk was aan 1/α. Voor de kansdichtheid √(α/π) e^(−αx²) is het 1/(2α)." },
+    { expr: "-hbar^2*alpha/(4*m)", hint: "Een kinetische energie kan niet negatief zijn: na partieel integreren is ze de integraal van een kwadraat." },
+    { expr: "hbar^2*alpha^2/(4*m)", hint: "Controleer de eenheden: α is één gedeeld door een lengte in het kwadraat, dus ħ²α²/m is een energie gedeeld door een lengte in het kwadraat." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Partieel integreren maakt van de tweede afgeleide het kwadraat van de eerste, en de eerste afgeleide van een Gaussische functie is $x$ maal de Gaussische functie.
+
+<Step title="Integreer partieel">
+
+De randtermen (boundary terms) vallen weg omdat de Gaussische functie dat doet, dus met $\psi_\alpha' = -\alpha x\,\psi_\alpha$
+
+<Formula label="Kinetisch deel van de energie" tex="-\frac{\hbar^2}{2m}\int\psi_\alpha\,\psi_\alpha''\,dx = \frac{\hbar^2}{2m}\int\left(\psi_\alpha'\right)^2dx = \frac{\hbar^2\alpha^2}{2m}\int x^2\,\psi_\alpha^2\,dx = \frac{\hbar^2\alpha^2}{2m}\cdot\frac{1}{2\alpha} = \frac{\hbar^2\alpha}{4m}" cite="mit" at="Problem 4, p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eenheden kloppen: $\alpha$ is één gedeeld door een lengte in het kwadraat, en $\hbar^2/(m\,\text{lengte}^2)$ is een energie. De uitkomst komt overeen met de Gaussische functie uit de les voor de deltaput (delta-function well), waarvan het kinetische deel $\beta^2\hbar^2/(4m)$ is, met $\beta^2$ in plaats van $\alpha$ (aantekeningen, vergelijking (5.24)). Een brede Gaussische functie (kleine $\alpha$) kost weinig kinetische energie, en die kosten gaan evenredig met $\alpha$ naar nul.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Het potentiële deel van $E(\alpha)$ is voor een algemene $V(x)$ niet uit te rekenen, maar een grens is genoeg. Kies een punt $x_0$ waar de potentiaal continu en negatief is (zo'n punt moet er zijn), en schrijf $|V(x_0)| = 2v_0 > 0$. Vanwege de continuïteit is er een eindig interval $[x_1, x_2]$ rond $x_0$, met breedte $\Delta \equiv x_2 - x_1$, waarop $|V(x)| \ge v_0$. Definieer de eenvoudigere potentiaal $V_b(x)$ (de $\tilde V$ van MIT): hij is gelijk aan $-v_0$ voor $x_1 \le x \le x_2$ en elders nul.
+
+Leg uit hoe het vervangen van $V$ door $V_b$ het potentiële deel begrenst. Bepaal daarna (onze toevoeging) wat het potentiële deel met $V_b$ wordt voor kleine $\alpha$, tot op de laagste orde in $\alpha$, met de letters `v0`, `Delta`, `alpha`.
+
+<Hint>
+
+Vergelijk $|V(x)|$ met $|V_b(x)|$ in elk punt: binnen het interval en erbuiten.
+
+</Hint>
+
+<Hint>
+
+Voor kleine $\alpha$ is de Gaussische functie zo breed dat de kansdichtheid over het interval nauwelijks verandert: ze ligt dicht bij haar waarde in de oorsprong, $\sqrt{\alpha/\pi}$.
+
+</Hint>
+
+<Answer id="p4-why" label="Het vervangen van $V$ door $V_b$" choices={["kan het potentiële deel niet verlagen, omdat |V(x)| in elk punt minstens |V_b(x)| is", "laat het potentiële deel ongewijzigd, omdat voor een Gaussische functie alleen het interval rond x₀ ertoe doet", "kan het potentiële deel niet verhogen, omdat V_b binnen het interval dieper is dan V, zodat het echte potentiële deel op of boven dat met V_b ligt", "geeft het potentiële deel exact in de limiet van kleine α, en zegt niets voor andere waarden van α"]} answer={0} />
+
+<Answer id="p4-pot" label="Potentieel deel met $V_b$, kleine $\alpha$: $\approx$" expr="-v0*Delta*sqrt(alpha/pi)"
+  vars={{ v0: [0.5, 3], Delta: [0.5, 3], alpha: [0.3, 3] }}
+  names={{ v0: "v_0", Delta: "\\Delta", alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "-v0*Delta*(alpha/pi)^(1/4)", hint: "De factor (α/π)^(1/4) hoort bij de golffunctie. De potentiaal wordt gewogen met de kansdichtheid, het kwadraat van de golffunctie." },
+    { expr: "-v0*sqrt(alpha/pi)", hint: "Controleer de eenheden: √α is één gedeeld door een lengte, dus dit is een energie gedeeld door een lengte. De breedte van het interval ontbreekt." },
+    { expr: "v0*Delta*sqrt(alpha/pi)", hint: "Dit is positief. Een aantrekkende potentiaal geeft een negatieve potentiële energie." },
+    { expr: "-v0", hint: "Dat is het potentiële deel als de hele Gaussische functie binnen het interval ligt. Voor kleine α is de Gaussische functie veel breder dan het interval, en ligt maar een klein deel van de kans erbinnen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De proefgolffunctie weegt de potentiaal met een positieve dichtheid. Een potentiaal die nergens dieper is dan de echte, geeft een potentieel deel dat nergens lager is.
+
+<Step title="Vergelijk de twee potentialen">
+
+Binnen het interval is $|V(x)| \ge v_0 = |V_b(x)|$. Erbuiten is $|V(x)| \ge 0 = |V_b(x)|$. Dus $|V(x)| \ge |V_b(x)|$ overal, en omdat $\psi_\alpha^2$ positief is, geldt
+
+<Formula label="Grens voor het potentiële deel" tex="-\int|V(x)|\,\psi_\alpha^2\,dx \le -\int|V_b(x)|\,\psi_\alpha^2\,dx = -v_0\int_{x_1}^{x_2}\sqrt{\frac{\alpha}{\pi}}\,e^{-\alpha x^2}\,dx" cite="mit" at="Problem 4, p. 3 (our own solution)" />
+
+Het echte potentiële deel ligt op of onder dat wat met $V_b$ is berekend. Dat is de richting die nodig is: als de energie met $V_b$ negatief is, is de echte $E(\alpha)$ ook negatief.
+
+</Step>
+
+<Step title="Een brede Gaussische functie">
+
+Laat $L$ de grootste van $|x_1|$ en $|x_2|$ zijn. Op het interval ligt $e^{-\alpha x^2}$ tussen $e^{-\alpha L^2}$ en 1, dus
+
+<Formula label="Het potentiële deel voor een brede Gaussische functie" tex="-v_0\,\Delta\sqrt{\frac{\alpha}{\pi}} \le -v_0\int_{x_1}^{x_2}\sqrt{\frac{\alpha}{\pi}}\,e^{-\alpha x^2}\,dx \le -v_0\,\Delta\sqrt{\frac{\alpha}{\pi}}\,e^{-\alpha L^2}" cite="mit" at="Problem 4, p. 3 (our own solution)" />
+
+Voor $\alpha L^2 \ll 1$ vallen het linker- en het rechterlid samen: het potentiële deel met $V_b$ is tot op de laagste orde $-v_0\Delta\sqrt{\alpha/\pi}$. Het gaat naar nul als $\sqrt\alpha$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eenheden kloppen, omdat $\Delta\sqrt\alpha$ een zuiver getal is. De grootte klopt ook: $\Delta\sqrt{\alpha/\pi}$ is de kans om het deeltje in het interval te vinden als de dichtheid daarover vlak is, en elk stukje van die kans draagt $-v_0$ bij. De deltaput $-g\,\delta(x)$ uit de les (de les noemt de sterkte $\alpha$) is de limiet van een smal, diep interval in de oorsprong met $v_0\Delta = g$, en zijn potentiële deel $-\beta g/\sqrt\pi$ met $\beta = \sqrt\alpha$ heeft precies deze vorm (aantekeningen, vergelijking (5.24)).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Maak het bewijs af: laat zien dat $E(\alpha) < 0$ voor een geschikte $\alpha$, en leg uit waarom dit betekent dat er een gebonden toestand bestaat.
+
+<Hint>
+
+Vergelijk hoe snel het kinetische deel en de grens voor het potentiële deel naar nul gaan als $\alpha \to 0$.
+
+</Hint>
+
+<Hint>
+
+Het variatieprincipe zegt $E_1 \le E(\alpha)$. Wat voor toestand heeft een negatieve energie in een potentiaal die ver weg nul wordt?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Voor een brede Gaussische functie nemen de kinetische kosten af als $\alpha$ en de winst aan potentiële energie maar als $\sqrt\alpha$. Voor een klein genoeg $\alpha$ overheerst de winst.
+
+<Step title="Een bovengrens voor de energie">
+
+Onderdelen (a) en (b) geven
+
+<Formula label="Bovengrens voor de energie van de proefgolffunctie" tex="E(\alpha) \le \frac{\hbar^2\alpha}{4m} - v_0\,\Delta\sqrt{\frac{\alpha}{\pi}}\,e^{-\alpha L^2} = \sqrt\alpha\left(\frac{\hbar^2\sqrt\alpha}{4m} - \frac{v_0\,\Delta}{\sqrt\pi}\,e^{-\alpha L^2}\right)" cite="mit" at="Problem 4, p. 3 (our own solution)" />
+
+Als $\alpha \to 0$, gaat de eerste term tussen de haakjes naar nul en de tweede naar het vaste negatieve getal $-v_0\Delta/\sqrt\pi$. Dus is de uitdrukking tussen de haakjes negatief voor een klein genoeg $\alpha$. Expliciet: voor $\alpha \le 1/L^2$ is de exponentiële factor minstens $1/e$, en dan is de uitdrukking tussen de haakjes negatief zodra $\sqrt\alpha < \frac{4m\,v_0\,\Delta}{e\sqrt\pi\,\hbar^2}$. Elke $\alpha$ onder beide grenzen geeft $E(\alpha) < 0$.
+
+</Step>
+
+<Step title="Van een negatieve energie naar een gebonden toestand">
+
+Volgens het variatieprincipe ligt de laagste energie van het systeem op of onder $E(\alpha)$, dus ze is negatief. Ver weg wordt de potentiaal nul, en een oplossing van de vergelijking van Schrödinger met $E < 0$ gedraagt zich daar als $e^{\pm\kappa x}$ met $\kappa = \sqrt{2m|E|}/\hbar$: een fysische toestand moet aan beide kanten afnemen. Toestanden die tot in het oneindige reiken, de verstrooiingstoestanden (scattering states), hebben allemaal $E \ge 0$. Dus neemt de toestand met de laagste energie aan beide uiteinden af: het is een gebonden toestand. Het bewijs van het variatieprincipe in de les nam een discreet spectrum (discrete spectrum) aan om de notatie eenvoudig te houden. Met een continu deel is de bewering dezelfde: geen genormeerde golffunctie heeft een energie onder de onderkant van het spectrum. Een spectrum dat onder nul begint, moet met een gebonden toestand beginnen, omdat het continue deel bij nul begint.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De redenering gebruikte niets over de diepte of de breedte van de potentiaal: hoe klein $v_0$ en $\Delta$ ook zijn, er bestaat een klein genoeg $\alpha$. Opgavenset 1 liet hetzelfde zien voor een ondiepe rechthoekige put, die altijd één gebonden toestand houdt. Het bewijs berust op de macht $\sqrt\alpha$ van het potentiële deel, die eigen is aan één dimensie: daar zorgt de normering van een brede golffunctie ervoor dat haar dichtheid bij de put maar afneemt als één gedeeld door haar breedte.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Variatieanalyse van de potentiaal V(x) = αx⁴" points={20} mit="Problem 5">
+
+Een deeltje met massa $m$ beweegt in een vierdemachtspotentiaal (quartic potential). Zijn energie-eigentoestanden voldoen aan
+
+<Formula label="Vergelijking van Schrödinger met een vierdemachtspotentiaal" tex="-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + \alpha\,x^4\,\psi = E\,\psi" cite="mit" at="Problem 5, p. 3" />
+
+Hierin is $\alpha > 0$ een constante met als eenheid energie gedeeld door lengte tot de vierde macht (niet de $\alpha$ van Opgave 4).
+
+<Part label="a" points={4}>
+
+Ga over op een dimensieloze coördinaat, $x = \beta u$, en kies de constante $\beta$ zo dat de vergelijking wordt
+
+<Formula label="De dimensieloze vergelijking" tex="-\frac12\frac{d^2\psi}{du^2} + \left(u^4 - e\right)\psi = 0" cite="mit" at="Problem 5(a), p. 3" />
+
+Bepaal $\beta$, en bepaal $E$ uitgedrukt in de dimensieloze constante $e$. Gebruik de letters `hbar`, `m`, `alpha`, en `en` voor $e$.
+
+<Hint>
+
+Substitueer $x = \beta u$, zodat $\frac{d^2}{dx^2} = \frac{1}{\beta^2}\frac{d^2}{du^2}$, en deel de vergelijking door de coëfficiënt van $u^4\psi$.
+
+</Hint>
+
+<Hint>
+
+Na het delen moet de coëfficiënt van de tweede afgeleide $-\frac12$ zijn. Dat legt $\beta^6$ vast.
+
+</Hint>
+
+<Answer id="p5-beta" label="$\beta =$" expr="(hbar^2/(m*alpha))^(1/6)"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], alpha: [0.3, 3] }}
+  names={{ hbar: "\\hbar", alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "(hbar^2/(2*m*alpha))^(1/6)", hint: "Met deze β wordt de vergelijking −ψ″ + (u⁴ − e)ψ = 0. De vorm van MIT houdt de factor ½ voor de tweede afgeleide." },
+    { expr: "(hbar^2/(m*alpha))^(1/4)", hint: "Controleer de eenheden: α is een energie gedeeld door een lengte tot de vierde macht, dus ħ²/(mα) is een lengte tot de zesde macht." },
+    { expr: "(m*alpha/hbar^2)^(1/6)", hint: "Dit is één gedeeld door een lengte. De coördinaat x = βu vraagt om een β die een lengte is." }
+  ]} />
+
+<Answer id="p5-e" label="$E =$" expr="en*(hbar^4*alpha/m^2)^(1/3)"
+  vars={{ en: [0.5, 3], hbar: [0.5, 2], m: [0.5, 2], alpha: [0.3, 3] }}
+  names={{ en: "e", hbar: "\\hbar", alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "en*(hbar^2*alpha/m)^(1/3)", hint: "Controleer de eenheden: ħ²α/m is een energie in het kwadraat gedeeld door een lengte in het kwadraat, dus de derdemachtswortel ervan is geen energie." },
+    { expr: "en*(hbar^4*alpha/(4*m^2))^(1/3)", hint: "Dit hoort bij de vergelijking −ψ″ + (u⁴ − e)ψ = 0, zonder de factor ½ voor de tweede afgeleide." },
+    { expr: "en*alpha", hint: "Controleer de eenheden: α is een energie gedeeld door een lengte tot de vierde macht. De factor β⁴ ontbreekt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De drie constanten $\hbar$, $m$ en $\alpha$ vormen samen precies één lengte en één energie. Als je $x$ en $E$ in die eenheden meet, houd je een vergelijking zonder constanten over.
+
+<Step title="Substitueer en deel">
+
+Met $x = \beta u$ is de vergelijking $-\frac{\hbar^2}{2m\beta^2}\frac{d^2\psi}{du^2} + \alpha\beta^4u^4\psi = E\psi$. Deel door $\alpha\beta^4$:
+
+<Formula label="De vergelijking in de nieuwe coördinaat" tex="-\frac{\hbar^2}{2m\,\alpha\,\beta^6}\frac{d^2\psi}{du^2} + u^4\,\psi = \frac{E}{\alpha\,\beta^4}\,\psi" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Lees de constanten af">
+
+De coëfficiënt van de tweede afgeleide is $-\frac12$ als $\hbar^2/(m\alpha\beta^6) = 1$, en dan is $e$ gelijk aan $E/(\alpha\beta^4)$:
+
+<Formula label="De lengte en de energie van de vierdemachtspotentiaal" tex="\beta = \left(\frac{\hbar^2}{m\,\alpha}\right)^{1/6}, \qquad E = e\,\alpha\,\beta^4 = e\left(\frac{\hbar^4\alpha}{m^2}\right)^{1/3}" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\hbar^2/m$ is een energie maal een lengte in het kwadraat en $\alpha$ is een energie gedeeld door een lengte tot de vierde, dus $\hbar^2/(m\alpha)$ is een lengte tot de zesde en $\beta$ is een lengte. Dan is $\alpha\beta^4$ een energie, en $\frac{\hbar^2}{m\beta^2}$ ook: de twee zijn gelijk door de keuze van $\beta$. Omdat de dimensieloze vergelijking geen constanten bevat, zijn de energieën zuivere getallen $e$ maal $\left(\hbar^4\alpha/m^2\right)^{1/3}$: ze groeien maar als de derdemachtswortel van de sterkte $\alpha$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bepaal de waarde van $e$ voor de grondtoestand tot op zes cijfers, door de dimensieloze vergelijking numeriek te integreren. Het recept van MIT: begin bij $u = 0$ met $\psi(0) = 1$ en $\psi'(0) = 0$ en integreer naar grote $u$. Alleen voor bijzondere waarden van $e$ groeit de oplossing niet onbeperkt. De laagste daarvan, in de buurt van 0,67, is de gezochte. Waarom is de helling in de oorsprong nul?
+
+<Hint>
+
+De potentiaal $u^4$ is even. Wat zegt de les over de gebonden toestanden van een even potentiaal, en over de knopen van de grondtoestand?
+
+</Hint>
+
+<Hint>
+
+Voor grote $u$ groeit een oplossing van de vergelijking heel snel of neemt ze heel snel af. Probeer $e = 0.66$ en $e = 0.67$ en let op het teken van $\psi$ waar die onbeperkt groeit, bij $u$ in de buurt van 3 of 4. Als de tekens verschillen, ligt de gezochte waarde ertussen: halveer het interval steeds opnieuw.
+
+</Hint>
+
+<Answer id="p5-even" label="$\psi'(0) = 0$ omdat" choices={["de potentiaal zijn minimum heeft bij u = 0, en de helling van elke oplossing nul is waar de potentiaal het laagst is", "de golffunctie genormeerd is, wat zowel haar waarde als haar helling in de oorsprong vastlegt", "de grondtoestand geen knoop heeft, dus even is, en een even functie met een continue helling vlak is bij u = 0", "de vergelijking van de tweede orde is, zodat je een van de twee beginwaarden altijd nul mag kiezen"]} answer={2} />
+
+<Answer id="p5-e0" label="Grondtoestand: $e =$ (6 significante cijfers)" value="0.667986" tolerance="0.000002" calc="p5-e0" />
+
+<Solution>
+
+**Het idee.** De vergelijking legt een oplossing vast zodra $\psi$ en $\psi'$ in één punt gegeven zijn. Symmetrie geeft die twee getallen in de oorsprong, op de grootte van $\psi$ na. Dan is $e$ de enige onbekende, en de eis dat $\psi$ eindig blijft, kiest zijn waarden uit.
+
+<Step title="De beginwaarden">
+
+De potentiaal $u^4$ is even, dus elke gebonden toestand is even of oneven (stelling 3 uit de les en het gevolg daarvan). De grondtoestand heeft geen knoop. Een oneven functie is nul in de oorsprong, dus de grondtoestand is even. De afgeleide van een even functie is oneven, en de helling is hier continu, dus $\psi'(0) = 0$. De grootte van $\psi$ is vrij, omdat de vergelijking lineair is: $\psi(0) = 1$ is even goed als elke andere keuze. Een oplossing met deze beginwaarden is even, dus integreren naar positieve $u$ is genoeg.
+
+</Step>
+
+<Step title="De schietmethode">
+
+Schrijf de vergelijking als $\psi'' = 2\left(u^4 - e\right)\psi$. Voor $u^4 > e$ buigt de golffunctie van de as af, en een algemene oplossing loopt weg naar plus of min oneindig. Integreren met een gangbare methode met hoge nauwkeurigheid tot $u = 4$ laat dat zien: voor $e = 0.66$ loopt de oplossing weg naar plus oneindig, en voor $e = 0.67$ naar min oneindig. Daartussen ligt een waarde waarvoor ze geen van beide doet en afneemt: een energie-eigentoestand. Het interval steeds halveren, en telkens de helft houden waarover het teken wisselt, geeft
+
+<Formula label="Dimensieloze grondtoestandsenergie van de vierdemachtspotentiaal" tex="e_1 = 0.667986, \qquad E_1 = 0.667986\left(\frac{\hbar^4\alpha}{m^2}\right)^{1/3}" cite="mit" at="Problem 5(b), p. 4 (our own computation)" />
+
+(de waarde verandert in haar eerste negen cijfers, 0,667986259, niet als het eindpunt van $u = 4$ naar $u = 5$ wordt verschoven). Waarden van $e$ onder deze geven oplossingen die de as nooit snijden en groeien: er is geen eigentoestand daaronder, dus dit is de grondtoestand.
+
+</Step>
+
+<Step title="Controleer de uitkomst met het variatieprincipe">
+
+Een eigen controle, met de methode van de les. De Gaussische functie $e^{-bu^2/2}$ heeft in de dimensieloze vergelijking het kinetische deel $\frac{b}{4}$ (Opgave 4(a) met $\hbar = m = 1$) en het potentiële deel $\frac{3}{4b^2}$, het gemiddelde van $u^4$. De som $\frac{b}{4} + \frac{3}{4b^2}$ is het kleinst bij $b^3 = 6$, waar ze $0.6814$ is. Deze bovengrens ligt 2% boven $0.667986$, zoals een bovengrens uit een ruwe proefgolffunctie hoort te doen. Een proefgolffunctie met meer vrijheid, dezelfde Gaussische functie maal een veelterm in even machten tot en met $u^{22}$, brengt de grens omlaag tot $0.6679863$: de eerste zes cijfers van de uitkomst van de schietmethode (shooting).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Schrijf een proefgolffunctie op voor de eerste aangeslagen toestand en bepaal een bovengrens voor zijn dimensieloze energie. Gebruik, zodat de vakken je werk kunnen controleren, de proefgolffunctie $\psi(u) = u\,e^{-bu^2/2}$ met een vrije breedteparameter $b > 0$ (ons voorstel: MIT laat de keuze aan jou over). Bepaal eerst de waarde $F(b)$ van de energiefunctionaal voor de dimensieloze vergelijking, en daarna zijn kleinste waarde, tot op 4 significante cijfers.
+
+<Hint>
+
+Waarom is deze proefgolffunctie toegestaan? Kijk naar het vak van Opgave 3(a).
+
+</Hint>
+
+<Hint>
+
+$F(b) = \dfrac{\int\left(\frac12(\psi')^2 + u^4\psi^2\right)du}{\int\psi^2\,du}$. Alle integralen hebben de vorm $\int u^{2n}e^{-bu^2}du$: $\frac{\sqrt\pi}{2}b^{-3/2}$ voor $n = 1$, $\frac{3\sqrt\pi}{4}b^{-5/2}$ voor $n = 2$ en $\frac{15\sqrt\pi}{8}b^{-7/2}$ voor $n = 3$.
+
+</Hint>
+
+<Answer id="p5-fb" label="$F(b) =$" expr="3*b/4 + 15/(4*b^2)"
+  vars={{ b: [0.8, 4] }}
+  mistakes={[
+    { expr: "b/4 + 3/(4*b^2)", hint: "Dat is de uitkomst voor de Gaussische functie zonder de factor u. Die is een even functie: ze begrenst de grondtoestand, niet de eerste aangeslagen toestand." },
+    { expr: "3*b/2 + 15/(4*b^2)", hint: "De eerste term is de hele energie 3b/2 van deze toestand in een harmonische oscillator met frequentie b. Slechts de helft daarvan is kinetisch." },
+    { expr: "3*b/4 + 15/(8*b^2)", hint: "Hier is de potentiaal u⁴/2. In de dimensieloze vergelijking staat de factor ½ alleen voor de tweede afgeleide." }
+  ]} />
+
+<Answer id="p5-bound" label="Eerste aangeslagen toestand: $e \le$ (4 significante cijfers)" value="2.424" tolerance="0.003" calc="p5-bound" />
+
+<Solution>
+
+**Het idee.** De potentiaal is even, dus de grondtoestand is even, en een oneven proefgolffunctie is daarop orthogonaal. Volgens Opgave 3(a) is haar energie dan een bovengrens voor de eerste aangeslagen toestand.
+
+<Step title="De integralen">
+
+Met $\psi = u\,e^{-bu^2/2}$ en $\psi' = \left(1 - bu^2\right)e^{-bu^2/2}$:
+
+<Formula label="Norm, kinetische en potentiële integraal van de proefgolffunctie" tex="\int\psi^2du = \frac{\sqrt\pi}{2\,b^{3/2}}, \qquad \frac12\int\left(\psi'\right)^2du = \frac12\sqrt{\frac{\pi}{b}}\left(1 - 1 + \frac34\right) = \frac{3\sqrt\pi}{8\,b^{1/2}}, \qquad \int u^4\psi^2du = \frac{15\sqrt\pi}{8\,b^{7/2}}" cite="mit" at="Problem 5(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De functionaal en zijn minimum">
+
+<Formula label="De energiefunctionaal voor de oneven proefgolffunctie" tex="F(b) = \frac{3b}{4} + \frac{15}{4b^2}, \qquad \frac{dF}{db} = \frac34 - \frac{15}{2b^3} = 0 \;\Longrightarrow\; b^3 = 10" cite="mit" at="Problem 5(c), p. 4 (our own solution)" />
+
+Bij $b = 10^{1/3} = 2.154$ is de functionaal $\frac{3b^3 + 15}{4b^2} = \frac{45}{4\cdot10^{2/3}}$:
+
+<Formula label="Bovengrens voor de eerste aangeslagen toestand" tex="e_2 \le 2.424, \qquad E_2 \le 2.424\left(\frac{\hbar^4\alpha}{m^2}\right)^{1/3}" cite="mit" at="Problem 5(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De kinetische term $\frac{3b}{4}$ is de helft van $\frac{3b}{2}$, de energie van deze golffunctie in een harmonische oscillator (harmonic oscillator) $\frac12b^2u^2$, waarvan ze de eerste aangeslagen toestand is: dat klopt, want in een toestand van een oscillator is de helft van de energie kinetisch. Voor kleine $b$ wint de potentiële term en voor grote $b$ de kinetische, dus er moet daartussen een minimum bestaan. Elke andere oneven proefgolffunctie geeft ook een geldige grens. Een andere keuze geeft een ander getal, en het laagste is het beste.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Bepaal numeriek de op een na laagste waarde van $e$, tot op drie cijfers, en vergelijk haar met de grens van onderdeel (c).
+
+<Hint>
+
+De eerste aangeslagen toestand is oneven. Welke beginwaarden bij $u = 0$ horen bij een oneven oplossing?
+
+</Hint>
+
+<Answer id="p5-e1" label="Eerste aangeslagen toestand: $e =$" value="2.394" tolerance="0.005" calc="p5-e1" />
+
+<Answer id="p5-cmp" label="De grens van onderdeel (c)" choices={["ligt ongeveer 1% onder de numerieke waarde", "ligt ongeveer 1% boven de numerieke waarde", "ligt ongeveer 10% boven de numerieke waarde, omdat een proefgolffunctie met maar één vrije parameter het nooit beter kan doen", "is in de eerste drie cijfers gelijk aan de numerieke waarde"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De eerste aangeslagen toestand heeft één knoop en is oneven, dus hij begint in de oorsprong met de waarde nul en een helling die je op 1 mag zetten.
+
+<Step title="De schietmethode voor de oneven toestand">
+
+Integreer $\psi'' = 2\left(u^4 - e\right)\psi$ vanaf $\psi(0) = 0$, $\psi'(0) = 1$. Voor $e = 2.3$ loopt de oplossing weg naar plus oneindig en voor $e = 2.5$ naar min oneindig. Het interval steeds halveren geeft
+
+<Formula label="Dimensieloze energie van de eerste aangeslagen toestand" tex="e_2 = 2.39" cite="mit" at="Problem 5(d), p. 4 (our own computation)" />
+
+tot op drie cijfers (2,393644 tot op zeven). Een oneven oplossing met een lagere $e$ bestaat niet, en de volgende even oplossing ligt hoger, bij 4,70, dus dit is het op een na laagste niveau.
+
+</Step>
+
+<Step title="Vergelijk">
+
+De grens 2,424 ligt boven de numerieke waarde, zoals Opgave 3(a) eist, en wel 1,3%. Eén vrije parameter en een gok met de juiste symmetrie en één knoop komen zo dichtbij. De volgorde van de niveaus past bij de knopenstelling: 0,668 (geen knoop); 2,394 (één knoop); 4,70 (twee knopen).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Een eigenschap van matrices" points={5} mit="Problem 6">
+
+Een functie van een matrix wordt gedefinieerd door haar machtreeks (power series): als $f(z) = \sum_{n=0}^{\infty}f_nz^n$, dan $f(\mathbf{M}) \equiv \sum_{n=0}^{\infty}f_n\mathbf{M}^n$. Laat $\mathbf{M}$ de matrix zijn
+
+<Formula label="De matrix van Opgave 6" tex="\mathbf{M} = \begin{pmatrix}0 & -i\\ i & 0\end{pmatrix}" cite="mit" at="Problem 6, p. 4" />
+
+(de Paulimatrix $\sigma_2$ uit de les). Laat zien dat, voor een reëel getal $\theta$,
+
+<Formula label="De vorm van de exponentiële functie" tex="e^{i\mathbf{M}\theta} = A(\theta)\,\mathbf{1} + B(\theta)\,\mathbf{M}" cite="mit" at="Problem 6, p. 4, eq. (4)" />
+
+waarin $\mathbf{1}$ de $2 \times 2$-eenheidsmatrix is, en bepaal de functies $A$ en $B$. Welke algebraïsche eigenschap van een matrix $\mathbf{M}$ van willekeurige grootte leidt tot deze uitkomst? Typ in het tweede vak $B$ zonder zijn factor $i$. Gebruik de letter `theta`.
+
+<Hint>
+
+Bereken $\mathbf{M}^2$. Wat zijn dan $\mathbf{M}^3$, $\mathbf{M}^4$, en elke hogere macht?
+
+</Hint>
+
+<Hint>
+
+Splits de reeks van $e^{i\mathbf{M}\theta}$ in haar even en haar oneven machten. Elk deel is een reeks die je kent.
+
+</Hint>
+
+<Answer id="p6-a" label="$A(\theta) =$" expr="cos(theta)"
+  vars={{ theta: [0.2, 3] }}
+  names={{ theta: "\\theta" }}
+  mistakes={[
+    { expr: "cosh(theta)", hint: "Dat is het even deel van de reeks van e^(Mθ), zonder de i in de exponent. Met de i wisselen de even machten van teken." },
+    { expr: "1", hint: "Dat is alleen de eerste term van de reeks. Elke even macht van M is de eenheidsmatrix en draagt bij aan A." }
+  ]} />
+
+<Answer id="p6-b" label="$B(\theta)/i =$" expr="sin(theta)"
+  vars={{ theta: [0.2, 3] }}
+  names={{ theta: "\\theta" }}
+  mistakes={[
+    { expr: "-sin(theta)", hint: "Dat is de uitkomst voor e^(−iMθ), met het tegengestelde teken in de exponent." },
+    { expr: "theta", hint: "Dat is alleen de eerste oneven term van de reeks. Elke oneven macht van M is M zelf en draagt bij aan B." },
+    { expr: "sinh(theta)", hint: "Dat is het oneven deel van de reeks van e^(Mθ), zonder de i in de exponent. Met de i wisselen de oneven machten van teken." }
+  ]} />
+
+<Answer id="p6-prop" label="De eigenschap die nodig is:" choices={["M is hermitisch", "M heeft spoor nul", "M is antisymmetrisch en zuiver imaginair, zodat de uitkomst alleen geldt voor matrices die precies zo zijn opgebouwd als deze en voor geen andere", "M in het kwadraat is de eenheidsmatrix"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Het kwadraat van deze matrix is de eenheidsmatrix, dus haar machten nemen maar twee waarden aan: de eenheidsmatrix en de matrix zelf. De reeks valt dan uiteen in twee gewone reeksen.
+
+<Step title="De machten van de matrix">
+
+<Formula label="Het kwadraat van de matrix" tex="\mathbf{M}^2 = \begin{pmatrix}0 & -i\\ i & 0\end{pmatrix}\begin{pmatrix}0 & -i\\ i & 0\end{pmatrix} = \begin{pmatrix}(-i)(i) & 0\\ 0 & (i)(-i)\end{pmatrix} = \begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix} = \mathbf{1}" cite="reading2" at="eqs. (2.29), (2.30): the matrix is the Pauli matrix with index 2" />
+
+Dus $\mathbf{M}^{2n} = \mathbf{1}$ en $\mathbf{M}^{2n+1} = \mathbf{M}$ voor elk geheel getal $n \ge 0$.
+
+</Step>
+
+<Step title="Splits de reeks">
+
+<Formula label="De exponentiële functie, gesommeerd" tex="e^{i\mathbf{M}\theta} = \sum_{n=0}^{\infty}\frac{(i\theta)^{2n}}{(2n)!}\,\mathbf{1} + \sum_{n=0}^{\infty}\frac{(i\theta)^{2n+1}}{(2n+1)!}\,\mathbf{M} = \cos\theta\;\mathbf{1} + i\sin\theta\;\mathbf{M}" cite="mit" at="Problem 6, p. 4 (our own solution)" />
+
+omdat $(i\theta)^{2n} = (-1)^n\theta^{2n}$ en $(i\theta)^{2n+1} = i\,(-1)^n\theta^{2n+1}$. Dus $A(\theta) = \cos\theta$ en $B(\theta) = i\sin\theta$.
+
+</Step>
+
+<Step title="De eigenschap">
+
+Alleen $\mathbf{M}^2 = \mathbf{1}$ is gebruikt. Elke vierkante matrix van willekeurige grootte waarvan het kwadraat de eenheidsmatrix is, voldoet aan dezelfde formule. Het is de formule van Euler (Euler's formula) $e^{i\theta} = \cos\theta + i\sin\theta$ met $\mathbf{M}$ in plaats van het getal 1. Alle drie de Paulimatrices hebben deze eigenschap, en ook elke combinatie $n_x\sigma_1 + n_y\sigma_2 + n_z\sigma_3$ met een eenheidsvector (unit vector) $(n_x, n_y, n_z)$; daarom komt deze formule later in de cursus terug bij de rotatie van spintoestanden.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Uitgeschreven voor deze matrix is
+
+<Formula label="De exponentiële functie als matrix" tex="e^{i\mathbf{M}\theta} = \begin{pmatrix}\cos\theta & \sin\theta\\ -\sin\theta & \cos\theta\end{pmatrix}" cite="mit" at="Problem 6, p. 4 (our own solution)" />
+
+een rotatie van het vlak over de hoek $\theta$. Ze is de eenheidsmatrix bij $\theta = 0$, zoals $e^0$ moet zijn. Haar determinant is $\cos^2\theta + \sin^2\theta = 1$, en haar afgeleide bij $\theta = 0$ is $i\mathbf{M}$, zoals de reeks eist. Twee zulke rotaties vermenigvuldigd geven een rotatie over de som van de hoeken, zoals exponentiële functies van dezelfde matrix moeten doen.
+
+</Step>
+
+</Solution>
+
+</Exercise>

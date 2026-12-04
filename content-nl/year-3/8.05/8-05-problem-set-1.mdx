@@ -1,0 +1,1218 @@
+---
+translatedFrom: "7b2ea51db91b"
+status: reviewed
+title: "Opgavenset 1: golffuncties, gebonden toestanden in één dimensie en de kansstroom"
+summary: "Zes opgaven over golfmechanica (wave mechanics). Verwachtingswaarden (expectation values) en de potentiaal (potential) achter een gegeven golffunctie (wavefunction); waarom de energie van een gebonden toestand (bound state) boven het laagste punt van de potentiaal ligt; de knopen (nodes) en de gebonden toestanden van drie deltaputten (delta-function wells); hoeveel toestanden een diepe rechthoekige put (square well) bevat en hoe zwak een ondiepe put bindt; wanneer de verwachtingswaarde van de impuls (momentum) nul is; en het behoud van kans (conservation of probability), met de stroom (current) als lokale snelheid (local velocity)."
+---
+
+Deze set oefent de eerste drie lessen van de cursus: [golfmechanica en energie-eigentoestanden (energy eigenstates)](/courses/8-05/wave-mechanics-eigenstates), [het spectrum in één dimensie](/courses/8-05/one-d-spectrum-variational) en [plaats (position) en impuls](/courses/8-05/position-momentum-stern-gerlach). Opgave 3 gebruikt ook [de deltaput](/courses/8-04/delta-well-node-theorem-oscillator) en Opgave 4 [de eindig diepe rechthoekige put (finite square well)](/courses/8-04/square-wells), allebei uit 8.04. De opgaven volgen Problem Set 1 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf.
+
+Op een paar punten wijkt deze set af van het opgavenblad van MIT. De mededelingen en de leesopdracht zijn weggelaten. **Opgave 7 van MIT is weggelaten**: het blad geeft alleen een verwijzing naar een opgave in het leerboek van Griffiths (2.38), zonder eigen opgavetekst, en dat leerboek wordt op deze site niet gebruikt. De 65 punten van MIT worden hier daarom 55. MIT merkt op dat Opgave 2 een variant is van een andere opgave uit dat leerboek: ze volgt de eigen opgavetekst van MIT. Opgave 4 verwijst voor de rechthoekige put, zijn vergelijkingen en een figuur naar het leerboek. De put en zijn $z_0$ staan op het blad van MIT en zijn dezelfde als in de les van 8.04, dus de vergelijkingen van de les worden gebruikt, en de vergelijking met de figuur uit het leerboek is vervangen door een vergelijking met het exacte aantal voor één waarde van $z_0$ (onze toevoeging). In Opgave 5(b) zegt het blad niet dat de golffunctie genormeerd (normalized) is: hier wordt dat aangenomen, en de uitwerking zegt wat er verandert als ze dat niet is. Sommige vakken zijn onze toevoegingen, en elk daarvan is als zodanig gemarkeerd: de keuzevakken van Opgaven 1(c), 1(e), 3(b), 3(c), 4(a), 5(b) en 6, de vorm van de antwoorden in Opgaven 3(a), 3(d) en 5(b), en de grafiek in Opgave 3(c). De pagina's van het blad zijn genummerd: "p. 1" tot en met "p. 4" hieronder zijn de gedrukte paginanummers.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat. Een formulevak neemt gewone tekst aan, bijvoorbeeld `3*hbar^2*alpha/m`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Het behandelt die letters als onafhankelijk, dus elke opgave zegt welke letters je moet gebruiken. Schrijf de symbolen precies zoals het vak ze noemt: `hbar` staat voor $\hbar$, `alpha` voor $\alpha$, `pi` voor $\pi$, `V0` voor $V_0$, `eta` voor $\eta$, `z0` voor $z_0$, `phi` voor $\phi(x)$, `da` voor $\alpha'(x)$, `A2` voor $|A|^2$ en `B2` voor $|B|^2$.
+
+MIT geeft de punten per opgave. De verdeling over de onderdelen is van ons. Onderdelen waarin je iets moet aantonen, hebben geen vak, of alleen een klein vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de lessen: $\hat p = \frac{\hbar}{i}\frac{d}{dx}$, een accent is een afgeleide naar $x$, en verwachtingswaarden worden geschreven als $\langle\hat x\rangle$. De letter $\alpha$ komt op drie plaatsen van MIT en betekent elke keer iets anders: een positieve constante met als eenheid één gedeeld door een lengte in het kwadraat in Opgave 1, een constante fase (phase) in Opgave 5, en een fase die van $x$ afhangt in Opgave 6. De letters $A$, $B$ en $C$ zijn constanten van de golffunctie in kwestie. Er zijn geen natuurconstanten (constants of nature) nodig: elk antwoord is een formule, een zuiver getal (pure number) of een keuze. Waar een uitwerking "aantekeningen van 8.05" zegt, bedoelt ze de aantekeningen *Wave Mechanics* van Zwiebach bij deze cursus.
+
+## Opgave 1
+
+<Exercise id="p1" title="Eigenschappen van een golffunctie" points={10} mit="Problem 1">
+
+Een deeltje met massa $m$ beweegt in één dimensie in een potentiaal $V(x)$. Zijn golffunctie is
+
+<Formula label="De golffunctie van Opgave 1" tex="\psi(x) = N\,x\,\exp\left(-\tfrac12\,\alpha\,x^2\right), \qquad \alpha > 0" cite="mit" at="Problem 1, p. 1" />
+
+<Part label="a" points={3}>
+
+Normeer $\psi$ om de constante $N$ te bepalen (neem haar reëel en positief). Bepaal daarna $\langle\hat x\rangle$ en $\langle\hat x^2\rangle$.
+
+<Hint>
+
+Alle drie vragen om integralen van de vorm $\int_{-\infty}^{\infty}x^{2j}e^{-\alpha x^2}dx$. De eerste is $\sqrt{\pi/\alpha}$. Elke afgeleide naar $\alpha$ brengt een factor $-x^2$ naar beneden.
+
+</Hint>
+
+<Hint>
+
+Voordat je integreert voor $\langle\hat x\rangle$: is $x\,|\psi(x)|^2$ een even of een oneven functie (odd function) van $x$?
+
+</Hint>
+
+<Answer id="p1-n" label="$N =$" expr="sqrt(2)*alpha^(3/4)/pi^(1/4)"
+  vars={{ alpha: [0.5, 3] }}
+  names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "2*alpha^(3/2)/sqrt(pi)", hint: "Dat is N in het kwadraat. Neem de vierkantswortel." },
+    { expr: "(alpha/pi)^(1/4)", hint: "Daarmee normeer je de gewone Gaussische functie exp(−αx²/2). Hier heeft de golffunctie een extra factor x, dus de integraal is die van x² exp(−αx²)." }
+  ]} />
+
+<Answer id="p1-x" label="$\langle\hat x\rangle =$" value="0" tolerance="0.01" calc="p1-x" />
+
+<Answer id="p1-x2" label="$\langle\hat x^2\rangle =$" expr="3/(2*alpha)"
+  vars={{ alpha: [0.5, 3] }}
+  names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "1/(2*alpha)", hint: "Dat is de waarde voor de gewone Gaussische functie exp(−αx²/2). De factor x duwt de kans naar buiten, dus de uitkomst is hier groter." },
+    { expr: "3*sqrt(pi)/(4*alpha^(5/2))", hint: "Dat is de kale integraal van x⁴ exp(−αx²). Vermenigvuldig haar met N²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Alles volgt uit drie Gaussische integralen (Gaussian integrals). De symmetrie van $\psi$ legt $\langle\hat x\rangle$ vast zonder enige integraal.
+
+<Step title="De Gaussische integralen">
+
+Differentieer $\int_{-\infty}^{\infty}e^{-\alpha x^2}dx = \sqrt{\pi/\alpha}$ één en twee keer naar $\alpha$:
+
+<Formula label="Drie Gaussische integralen" tex="\int_{-\infty}^{\infty}e^{-\alpha x^2}dx = \sqrt{\frac{\pi}{\alpha}}, \qquad \int_{-\infty}^{\infty}x^2e^{-\alpha x^2}dx = \frac{1}{2\alpha}\sqrt{\frac{\pi}{\alpha}}, \qquad \int_{-\infty}^{\infty}x^4e^{-\alpha x^2}dx = \frac{3}{4\alpha^2}\sqrt{\frac{\pi}{\alpha}}" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De normering">
+
+<Formula label="Normering van de golffunctie" tex="1 = N^2\int_{-\infty}^{\infty}x^2e^{-\alpha x^2}dx = N^2\,\frac{\sqrt\pi}{2\,\alpha^{3/2}} \quad\Longrightarrow\quad N^2 = \frac{2\,\alpha^{3/2}}{\sqrt\pi}, \qquad N = \frac{\sqrt2\,\alpha^{3/4}}{\pi^{1/4}}" cite="reading1" at="eq. (1.6), with the wavefunction of Problem 1" />
+
+</Step>
+
+<Step title="De twee verwachtingswaarden">
+
+De dichtheid (density) $|\psi|^2 = N^2x^2e^{-\alpha x^2}$ is even, dus $x|\psi|^2$ is oneven en de integraal ervan over alle $x$ is nul: $\langle\hat x\rangle = 0$. Voor het kwadraat:
+
+<Formula label="Gemiddeld kwadraat van de plaats" tex="\langle\hat x^2\rangle = N^2\int_{-\infty}^{\infty}x^4e^{-\alpha x^2}dx = \frac{2\,\alpha^{3/2}}{\sqrt\pi}\cdot\frac{3\sqrt\pi}{4\,\alpha^{5/2}} = \frac{3}{2\alpha}" cite="reading1" at="eq. (2.26), with the wavefunction of Problem 1" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\alpha x^2$ is een zuiver getal, dus $\alpha$ is één gedeeld door een lengte in het kwadraat. Dan is $N^2 \propto \alpha^{3/2}$ één gedeeld door een lengte tot de derde, wat van $N^2x^2$ een dichtheid per lengte maakt, en $3/(2\alpha)$ is een lengte in het kwadraat. De gewone Gaussische functie (Gaussian) $e^{-\alpha x^2/2}$ heeft $\langle\hat x^2\rangle = 1/(2\alpha)$: de factor $x$ haalt de kans uit het midden weg en maakt het gemiddelde kwadraat (mean square) drie keer zo groot.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Bepaal $\langle\hat p\rangle$ en $\langle\hat p^2\rangle$.
+
+<Hint>
+
+$\psi$ is reëel. Wat zegt dat over $\int\psi\,\frac{\hbar}{i}\psi'\,dx$, dat een reëel getal moet zijn?
+
+</Hint>
+
+<Hint>
+
+Voor $\langle\hat p^2\rangle$ kun je $\hat p^2 = -\hbar^2\frac{d^2}{dx^2}$ op $\psi$ laten werken, of één keer partieel integreren (integrate by parts) en $\hbar^2\int\left(\psi'\right)^2dx$ uitrekenen.
+
+</Hint>
+
+<Answer id="p1-p" label="$\langle\hat p\rangle =$" value="0" tolerance="0.01" calc="p1-p" />
+
+<Answer id="p1-p2" label="$\langle\hat p^2\rangle =$" expr="3*hbar^2*alpha/2"
+  vars={{ hbar: [0.5, 2], alpha: [0.5, 3] }}
+  names={{ hbar: "\\hbar", alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "hbar^2*alpha/2", hint: "Dat is de waarde voor de gewone Gaussische functie exp(−αx²/2). Deze golffunctie heeft een knoop en kronkelt meer." },
+    { expr: "-3*hbar^2*alpha/2", hint: "Het kwadraat van een hermitische operator heeft een positieve verwachtingswaarde. Controleer het teken: de operator is −ħ² d²/dx²." },
+    { expr: "3*hbar*alpha/2", hint: "Controleer de eenheden: een impuls in het kwadraat vraagt om ħ², want ħ√α is een impuls." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een reële golffunctie heeft geen gemiddelde impuls. Voor het kwadraat maakt één partiële integratie van de tweede afgeleide het kwadraat van de eerste.
+
+<Step title="De gemiddelde impuls">
+
+$\langle\hat p\rangle = \frac{\hbar}{i}\int\psi\,\psi'\,dx = \frac{\hbar}{2i}\int\left(\psi^2\right)'dx = \frac{\hbar}{2i}\Big[\psi^2\Big]_{-\infty}^{\infty} = 0$, omdat $\psi$ aan beide uiteinden nul wordt. (Opgave 5(a) is deze redenering in het algemeen.)
+
+</Step>
+
+<Step title="Het gemiddelde kwadraat van de impuls">
+
+De helling is $\psi' = N\left(1 - \alpha x^2\right)e^{-\alpha x^2/2}$. Partieel integreren, zonder randterm (boundary term):
+
+<Formula label="Gemiddeld kwadraat van de impuls" tex="\langle\hat p^2\rangle = -\hbar^2\int_{-\infty}^{\infty}\psi\,\psi''\,dx = \hbar^2\int_{-\infty}^{\infty}\left(\psi'\right)^2dx = \hbar^2N^2\int_{-\infty}^{\infty}\left(1 - 2\alpha x^2 + \alpha^2x^4\right)e^{-\alpha x^2}dx" cite="reading1" at="eq. (6.36), used twice" />
+
+Met de drie integralen van onderdeel (a) geeft de uitdrukking tussen haakjes $\sqrt{\pi/\alpha}\left(1 - 1 + \frac34\right)$, dus
+
+<Formula label="Waarde van het gemiddelde kwadraat van de impuls" tex="\langle\hat p^2\rangle = \hbar^2\cdot\frac{2\,\alpha^{3/2}}{\sqrt\pi}\cdot\frac34\sqrt{\frac{\pi}{\alpha}} = \frac32\,\hbar^2\alpha" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het product van de onbepaaldheden (uncertainties) is $\Delta x\,\Delta p = \sqrt{\frac{3}{2\alpha}}\sqrt{\frac32\hbar^2\alpha} = \frac32\hbar$, boven de kleinst mogelijke waarde $\frac12\hbar$, zoals het moet. Het is ook wat de eerste aangeslagen toestand (excited state) van een harmonische oscillator (harmonic oscillator) heeft, $\left(n + \frac12\right)\hbar$ met $n = 1$: onderdeel (e) laat zien dat dit geen toeval is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={1}>
+
+Is $\psi$ een eigentoestand van de plaats? Is ze een eigentoestand van de impuls? Leg uit. (Het keuzevak is onze toevoeging.)
+
+<Hint>
+
+Een eigentoestand van een operator is een functie die door de operator wordt omgezet in een getal maal dezelfde functie. Pas $\hat x$ en $\hat p$ toe op $\psi$ en kijk wat eruit komt.
+
+</Hint>
+
+<Answer id="p1-eig" label="$\psi$ is" choices={["een eigentoestand van de plaats met eigenwaarde 0, omdat ⟨x⟩ = 0", "een eigentoestand van de impuls met eigenwaarde 0, omdat ⟨p⟩ = 0", "een eigentoestand van geen van beide operatoren", "een eigentoestand van allebei, omdat ⟨x⟩ en ⟨p⟩ allebei nul zijn"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Een verwachtingswaarde die nul is, is een gemiddelde. Een eigentoestand vraagt meer: de operator moet dezelfde functie teruggeven.
+
+<Step title="Plaats en impuls werkend op ψ">
+
+$\hat x\,\psi = x\,\psi$ is geen constante maal $\psi$: de factor $x$ verandert van punt tot punt. En
+
+<Formula label="De impulsoperator op de golffunctie" tex="\hat p\,\psi = \frac{\hbar}{i}\,\psi' = \frac{\hbar}{i}\left(\frac1x - \alpha x\right)\psi" cite="reading1" at="eq. (6.36), with the wavefunction of Problem 1" />
+
+waarin de uitdrukking tussen haakjes weer van $x$ afhangt. Dus $\psi$ is een eigentoestand van geen van beide operatoren.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eigentoestanden uit de les zien er heel anders uit: een deltafunctie (delta function) $\delta(x - x_0)$ voor de plaats en een vlakke golf (plane wave) $e^{ipx/\hbar}$ voor de impuls (aantekeningen van 8.05, vergelijkingen (6.33) en (6.38)), en geen van beide is te normeren. Een eigentoestand heeft geen spreiding in zijn eigenwaarde, maar hier zijn $\Delta x = \sqrt{3/(2\alpha)}$ en $\Delta p = \hbar\sqrt{3\alpha/2}$ allebei eindig en niet nul.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={1}>
+
+Stel dat $V(x) = 0$. Wat is $\langle\hat H\rangle$?
+
+<Hint>
+
+Zonder potentiaal is de hamiltoniaan (Hamiltonian) alleen de kinetische energie (kinetic energy), en onderdeel (b) bevat wat je nodig hebt.
+
+</Hint>
+
+<Answer id="p1-h" label="$\langle\hat H\rangle =$" expr="3*hbar^2*alpha/(4*m)"
+  vars={{ hbar: [0.5, 2], alpha: [0.5, 3], m: [0.5, 2] }}
+  names={{ hbar: "\\hbar", alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "3*hbar^2*alpha/(2*m)", hint: "Dat is ⟨p²⟩/m. De kinetische energie is p²/(2m)." },
+    { expr: "3*hbar^2*alpha/2", hint: "Dat is ⟨p²⟩. Deel door 2m om een energie te krijgen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Voor een vrij deeltje (free particle) is $\hat H = \hat p^2/(2m)$.
+
+<Step title="De gemiddelde energie">
+
+<Formula label="Gemiddelde energie van het vrije deeltje" tex="\langle\hat H\rangle = \frac{\langle\hat p^2\rangle}{2m} = \frac{3\hbar^2\alpha}{4m}" cite="mit" at="Problem 1(d), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\hbar^2\alpha/m$ is $\hbar^2$ gedeeld door een massa maal een lengte in het kwadraat, een energie. Met $V = 0$ is de functie $\psi$ geen energie-eigentoestand (die zijn vlakke golven), dus dit is een gemiddelde over veel energieën, en $\psi$ loopt met de tijd uit.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={3}>
+
+Stel nu dat er niets bekend is over $V(x)$, behalve dat $\psi$ een energie-eigentoestand is en dat $V(0) = 0$. Bepaal de potentiaal $V(x)$ en de energie-eigenwaarde (energy eigenvalue) $E$. Zou $\psi$ de grondtoestand (ground state) van het deeltje kunnen zijn?
+
+<Hint>
+
+Vul $\psi$ in de tijdonafhankelijke vergelijking van Schrödinger (time-independent Schrödinger equation) in en los haar op naar $V(x)$: $V(x) = E + \frac{\hbar^2}{2m}\frac{\psi''}{\psi}$.
+
+</Hint>
+
+<Hint>
+
+$V(x) - E$ komt eruit als een term met $x^2$ en een constante. De voorwaarde $V(0) = 0$ legt $E$ vast.
+
+</Hint>
+
+<Hint>
+
+Tel voor de laatste vraag de knopen van $\psi$ en denk aan de knopenstelling (node theorem) uit de les.
+
+</Hint>
+
+<Answer id="p1-v" label="$V(x) =$" expr="hbar^2*alpha^2*x^2/(2*m)"
+  vars={{ hbar: [0.5, 2], alpha: [0.5, 3], m: [0.5, 2], x: [0.5, 2] }}
+  names={{ hbar: "\\hbar", alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "hbar^2*alpha^2*x^2/(2*m) - 3*hbar^2*alpha/(2*m)", hint: "Dat is V(x) − E. Het is niet nul bij x = 0, maar V(0) = 0 is gegeven: de constante hoort bij de energie." },
+    { expr: "hbar^2*alpha*x^2/(2*m)", hint: "Controleer de eenheden: ħ²α/m is al een energie, dus ħ²αx²/m is dat niet. De tweede afgeleide brengt α twee keer naar beneden." }
+  ]} />
+
+<Answer id="p1-e" label="$E =$" expr="3*hbar^2*alpha/(2*m)"
+  vars={{ hbar: [0.5, 2], alpha: [0.5, 3], m: [0.5, 2] }}
+  names={{ hbar: "\\hbar", alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "3*hbar^2*alpha/(4*m)", hint: "Dat is alleen het kinetische deel, de uitkomst van onderdeel (d). Hier is de potentiaal niet nul en draagt hij bij aan de energie." },
+    { expr: "hbar^2*alpha/(2*m)", hint: "Dat zou het laagste niveau van deze potentiaal zijn. De constante in ψ″/ψ is −3α, niet −α." },
+    { expr: "-3*hbar^2*alpha/(2*m)", hint: "Controleer het teken. De potentiaal is nul in zijn laagste punt, en Opgave 2 laat zien dat de energie daarboven moet liggen." }
+  ]} />
+
+<Answer id="p1-gs" label="Zou $\psi$ de grondtoestand kunnen zijn?" choices={["Ja: ze is normeerbaar en ze is een oplossing van de vergelijking van Schrödinger", "Ja: haar energie is de laagste die deze potentiaal toestaat", "Nee: ze is geen eigentoestand van de impuls", "Nee: ze heeft een knoop bij x = 0, en een grondtoestand heeft er geen"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Een golffunctie zonder nulpunten legt $V - E$ vast via $\psi''/\psi$. Hier heeft $\psi$ een nulpunt, maar daar is ook $\psi''$ nul, dus de verhouding is nog steeds goed gedefinieerd.
+
+<Step title="De tweede afgeleide">
+
+Uit $\psi' = N\left(1 - \alpha x^2\right)e^{-\alpha x^2/2}$ volgt:
+
+<Formula label="Tweede afgeleide van de golffunctie" tex="\psi'' = N\left(-2\alpha x - \alpha x\left(1 - \alpha x^2\right)\right)e^{-\alpha x^2/2} = \left(\alpha^2x^2 - 3\alpha\right)\psi" cite="mit" at="Problem 1(e), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Potentiaal en energie">
+
+De tijdonafhankelijke vergelijking van Schrödinger, $-\frac{\hbar^2}{2m}\psi'' + V\psi = E\psi$, luidt dan
+
+<Formula label="De vergelijking van Schrödinger voor de gegeven golffunctie" tex="V(x) - E = \frac{\hbar^2}{2m}\frac{\psi''}{\psi} = \frac{\hbar^2\alpha^2}{2m}\,x^2 - \frac{3\hbar^2\alpha}{2m}" cite="reading1" at="eq. (2.10), solved for V − E" />
+
+Bij $x = 0$ geeft dit, met $V(0) = 0$, de energie, en wat overblijft is de potentiaal:
+
+<Formula label="Energie en potentiaal" tex="E = \frac{3\hbar^2\alpha}{2m}, \qquad V(x) = \frac{\hbar^2\alpha^2}{2m}\,x^2" cite="mit" at="Problem 1(e), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Niet de grondtoestand">
+
+$\psi$ is nul bij $x = 0$ en verandert daar van teken: één knoop. Volgens de knopenstelling heeft de grondtoestand van een potentiaal in één dimensie geen knoop, en is de toestand met één knoop de eerste aangeslagen toestand. Dus $\psi$ kan niet de grondtoestand zijn. De grondtoestand van deze potentiaal is de Gaussische functie $e^{-\alpha x^2/2}$, met energie $\hbar^2\alpha/(2m)$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De potentiaal is die van een harmonische oscillator, $\frac12m\omega^2x^2$ met $\omega = \hbar\alpha/m$. Zijn niveaus zijn $\hbar\omega\left(n + \frac12\right)$, en $n = 1$ geeft $\frac32\hbar\omega = 3\hbar^2\alpha/(2m)$, de gevonden energie. De energie is twee keer het kinetische deel $3\hbar^2\alpha/(4m)$ van onderdeel (d): het potentiële deel is $\frac12m\omega^2\langle\hat x^2\rangle = \frac{\hbar^2\alpha^2}{2m}\cdot\frac{3}{2\alpha}$, evenveel, zoals altijd in een eigentoestand van een oscillator.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De energie moet boven het minimum van de potentiaal liggen" points={5} mit="Problem 2">
+
+Neem de tijdonafhankelijke vergelijking van Schrödinger voor een deeltje met energie $E$ in een potentiaal $V(x)$, op de hele lijn $-\infty < x < \infty$:
+
+<Formula label="De tijdonafhankelijke vergelijking van Schrödinger, opgelost naar de tweede afgeleide" tex="\frac{d^2\psi}{dx^2} = \frac{2m}{\hbar^2}\left[V(x) - E\right]\psi(x)" cite="mit" at="Problem 2, p. 1, eq. (1)" />
+
+De golffunctie mag zonder verlies van algemeenheid reëel worden genomen. Stel dat de potentiaal naar beneden begrensd (bounded below) is,
+
+<Formula label="Een potentiaal die naar beneden begrensd is" tex="V(x) \ge V_\text{min} \quad \text{voor alle } x" cite="mit" at="Problem 2, p. 2" />
+
+met $V_\text{min}$ de laagste waarde van de potentiaal. Bewijs dat normeerbare (normalizable) oplossingen alleen bestaan als $E > V_\text{min}$. Neem daarvoor aan dat $E \le V_\text{min}$ en gebruik de vergelijking en een integratie om tot een tegenspraak (contradiction) te komen.
+
+<Hint>
+
+Als $E \le V_\text{min}$, wat is dan het teken van $V(x) - E$? En dan het teken van het product $\psi\,\psi''$?
+
+</Hint>
+
+<Hint>
+
+Kijk naar de functie $\psi^2$. Haar tweede afgeleide is $2\left(\psi'\right)^2 + 2\psi\,\psi''$. Wat zegt het teken daarvan over haar eerste afgeleide?
+
+</Hint>
+
+<Hint>
+
+Een functie waarvan de helling nooit afneemt, en waarvan de helling ergens positief is, groeit vanaf daar minstens zo snel als een rechte lijn. Kan haar integraal eindig zijn?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Als de energie op of onder de bodem van de potentiaal ligt, laat de vergelijking $\psi$ overal van de as af krommen. Een functie die dat doet, kan niet aan beide kanten naar nul terugkomen.
+
+<Step title="Het teken van de kromming">
+
+Neem aan dat $E \le V_\text{min}$. Dan is $V(x) - E \ge 0$ voor elke $x$, en als je de vergelijking met $\psi$ vermenigvuldigt, krijg je
+
+<Formula label="De golffunctie kromt van de as af" tex="\psi\,\psi'' = \frac{2m}{\hbar^2}\left[V(x) - E\right]\psi^2 \ge 0 \quad \text{voor alle } x" cite="mit" at="Problem 2, pp. 1–2 (our own solution)" />
+
+</Step>
+
+<Step title="De dichtheid heeft een helling die nooit afneemt">
+
+Bekijk $\psi^2$. Haar tweede afgeleide is een som van twee termen die nooit negatief zijn:
+
+<Formula label="Tweede afgeleide van de dichtheid" tex="\left(\psi^2\right)'' = 2\left(\psi'\right)^2 + 2\,\psi\,\psi'' \ge 0" cite="mit" at="Problem 2 (our own solution)" />
+
+Dus de helling $\left(\psi^2\right)'$ neemt nooit af als $x$ groter wordt.
+
+</Step>
+
+<Step title="Eén keer integreren">
+
+Stel dat de helling van $\psi^2$ in een punt $x_1$ positief is, met de waarde $s > 0$. Als je de ongelijkheid van $x_1$ tot $x$ integreert, zie je dat de helling minstens $s$ blijft voor alle $x > x_1$, en nog een integratie geeft
+
+<Formula label="De dichtheid groeit minstens lineair" tex="\psi^2(x) \ge \psi^2(x_1) + s\left(x - x_1\right) \quad \text{voor } x > x_1" cite="mit" at="Problem 2 (our own solution)" />
+
+Dan is $\int\psi^2dx$ oneindig en is $\psi$ niet normeerbaar. Als de helling ergens negatief is, geeft dezelfde redenering naar links dezelfde uitkomst. De enige uitweg is dat de helling van $\psi^2$ overal nul is. Dan is $\psi^2$ een constante, en een constante heeft over de hele lijn alleen een eindige integraal als ze nul is. Dus voor $E \le V_\text{min}$ is er geen normeerbare oplossing behalve $\psi = 0$: een normeerbare oplossing vraagt $E > V_\text{min}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een kortere weg, voor een golffunctie die aan beide uiteinden naar nul gaat met een begrensde helling (de voorwaarden uit de les voor gebonden toestanden): vermenigvuldig de vergelijking met $\psi$ en integreer over alle $x$. Partiële integratie geeft
+
+<Formula label="Dezelfde uitkomst uit één partiële integratie" tex="-\int_{-\infty}^{\infty}\left(\psi'\right)^2dx = \frac{2m}{\hbar^2}\int_{-\infty}^{\infty}\left[V(x) - E\right]\psi^2\,dx" cite="mit" at="Problem 2 (our own solution)" />
+
+Het linkerlid is negatief, tenzij $\psi$ constant is. Het rechterlid is niet negatief als $E \le V_\text{min}$. Dat is de tegenspraak. Andersom gelezen zegt de formule $E = \langle\hat K\rangle + \langle V\rangle$, met een kinetische energie $\langle\hat K\rangle = \frac{\hbar^2}{2m}\int\left(\psi'\right)^2dx > 0$ en $\langle V\rangle \ge V_\text{min}$: de energie ligt minstens zoveel boven de laagste potentiële energie (potential energy) als de kinetische energie die nodig is voor de opsluiting (confinement). Voorbeelden: de harmonische oscillator van Opgave 1 heeft $V_\text{min} = 0$ en zijn laagste niveau is $\frac12\hbar\omega > 0$, en elke gebonden toestand van de rechthoekige put van Opgave 4 heeft $E > -V_0$.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Drie deltafuncties" points={15} mit="Problem 3">
+
+Een deeltje met massa $m$ beweegt in één dimensie in een potentiaal die bestaat uit drie aantrekkende (attractive) deltafuncties op gelijke afstanden:
+
+<Formula label="Drie deltaputten" tex="V(x) = -V_0\,a\sum_{n=-1}^{1}\delta(x - na), \qquad V_0 > 0, \quad a > 0" cite="mit" at="Problem 3, p. 2" />
+
+Hierin is $V_0$ een energie en $a$ een lengte, dus elke deltafunctie heeft de sterkte (strength) $V_0a$.
+
+<Part label="a" points={3}>
+
+Bepaal de discontinuïteit (discontinuity) van de eerste afgeleide van de golffunctie bij $x = -a$, $0$ en $a$. De sprong bij $x = na$ is evenredig met $\psi(na)$: geef in het vak de verhouding (de vorm van het antwoord is onze toevoeging).
+
+<Hint>
+
+Integreer de tijdonafhankelijke vergelijking van Schrödinger over een kort interval rond $x = na$ en laat het interval krimpen. De les over de deltaput doet dit voor één deltafunctie.
+
+</Hint>
+
+<Answer id="p3-jump" label="$\dfrac{\psi'(na^+) - \psi'(na^-)}{\psi(na)} =$" expr="-2*m*V0*a/hbar^2"
+  vars={{ m: [0.5, 2], V0: [0.5, 2], a: [0.5, 2], hbar: [0.5, 2] }}
+  names={{ V0: "V_0", hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "2*m*V0*a/hbar^2", hint: "Controleer het teken. Een aantrekkende deltafunctie buigt de golffunctie naar de as toe: waar ψ positief is, daalt de helling." },
+    { expr: "-2*m*V0/hbar^2", hint: "De sterkte van elke deltafunctie is V₀a, niet V₀. Controleer de eenheden: ψ′/ψ is één gedeeld door een lengte." },
+    { expr: "-m*V0*a/hbar^2", hint: "Er ontbreekt een factor 2: de vergelijking van Schrödinger heeft ħ²/(2m) vóór ψ″." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een deltafunctie in de potentiaal zet een deltafunctie in $\psi''$. Dus $\psi'$ maakt een sprong (jump), terwijl $\psi$ continu (continuous) blijft.
+
+<Step title="Integreren over een deltafunctie heen">
+
+Integreer $-\frac{\hbar^2}{2m}\psi'' + V\psi = E\psi$ van $na - \epsilon$ tot $na + \epsilon$. Als $\epsilon \to 0$, verdwijnt de term met $E$, omdat $\psi$ begrensd is, en de deltafunctie pikt $\psi(na)$ eruit:
+
+<Formula label="Sprong van de helling bij elke deltafunctie" tex="\psi'(na^+) - \psi'(na^-) = -\frac{2mV_0a}{\hbar^2}\,\psi(na), \qquad n = -1, 0, 1" cite="reading3" at="notes p. 3, eqs. (1.13)–(1.14), with strength V₀a" />
+
+De drie deltafuncties hebben dezelfde sterkte, dus de regel is in alle drie de punten dezelfde. Alleen de waarde van $\psi$ daar verschilt.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $mV_0a/\hbar^2$ is één gedeeld door een lengte, zoals $\psi'/\psi$ moet zijn. Waar $\psi(na) = 0$, is er helemaal geen sprong: een deltafunctie in een knoop heeft geen effect. Die opmerking wordt in onderdeel (b) gebruikt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Denk na over de knopen die een gebonden toestand van deze potentiaal kan hebben.
+
+1. Hoeveel knopen zijn er mogelijk in het gebied $x > a$?
+2. Hoeveel knopen zijn er mogelijk in het gebied $0 < x < a$?
+3. Kan er een knoop bij $x = a$ liggen?
+4. Kan er een knoop bij $x = 0$ liggen?
+
+<Hint>
+
+Een gebonden toestand heeft $E < 0$. Buiten de drie punten is de potentiaal nul, dus $\psi'' = \kappa^2\psi$ met $\kappa^2 = -2mE/\hbar^2 > 0$. Schrijf in elk gebied de algemene oplossing op.
+
+</Hint>
+
+<Hint>
+
+Voor $x > a$ is maar één van de twee exponentiële functies toegestaan. Tussen twee deltafuncties zijn ze het allebei. Hoe vaak kan $Be^{\kappa x} + Ce^{-\kappa x}$ nul worden?
+
+</Hint>
+
+<Hint>
+
+Voor een knoop bij $x = a$: wat zou $\psi$ dan zijn voor $x > a$? En wat zou onderdeel (a) dan zeggen over de helling net binnen $x = a$?
+
+</Hint>
+
+<Answer id="p3-out" label="1. Knopen in $x > a$:" choices={["Elk aantal: het hangt af van V₀", "Hoogstens één", "Geen"]} answer={2} />
+
+<Answer id="p3-in" label="2. Knopen in $0 < x < a$:" choices={["Geen", "Hoogstens één", "Hoogstens twee", "Elk aantal: het hangt af van V₀"]} answer={1} />
+
+<Answer id="p3-a" label="3. Een knoop bij $x = a$?" choices={["Nee: de golffunctie zou dan overal nul zijn", "Ja: de oneven toestanden hebben een knoop bij elk van de drie deltafuncties", "Ja, maar alleen voor één speciale waarde van V₀"]} answer={0} />
+
+<Answer id="p3-0" label="4. Een knoop bij $x = 0$?" choices={["Nee: de deltafunctie bij x = 0 dwingt daar een knik af, en een knik kan niet in een nulpunt zitten", "Nee: de golffunctie zou dan overal nul zijn", "Ja: elke oneven gebonden toestand is daar nul"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Tussen de deltafuncties is een gebonden toestand een som van twee reële exponentiële functies, en die is te stijf om te oscilleren.
+
+<Step title="De golffunctie per gebied">
+
+Met $E = -\hbar^2\kappa^2/(2m)$ en $\kappa > 0$ is de vergelijking buiten de deltafuncties $\psi'' = \kappa^2\psi$. Haar oplossingen zijn
+
+<Formula label="Een gebonden toestand tussen en buiten de deltafuncties" tex="\psi(x) = \begin{cases} A\,e^{-\kappa x}, & x > a \\ B\,e^{\kappa x} + C\,e^{-\kappa x}, & 0 < x < a \end{cases}" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+en net zo aan de linkerkant. Voor $x > a$ is de groeiende exponentiële functie in een normeerbare toestand niet toegestaan.
+
+</Step>
+
+<Step title="De vier antwoorden">
+
+1. **Geen.** $Ae^{-\kappa x}$ wordt nooit nul (en $A \ne 0$, zie punt 3).
+2. **Hoogstens één.** $Be^{\kappa x} + Ce^{-\kappa x} = 0$ betekent $e^{2\kappa x} = -C/B$. Het linkerlid groeit voortdurend met $x$, dus er is hoogstens één oplossing, en die ligt alleen voor geschikte $B$ en $C$ in het interval.
+3. **Nee.** Als $\psi(a) = 0$, geeft de continuïteit $A = 0$, dus $\psi = 0$ voor alle $x > a$, met helling nul. Volgens onderdeel (a) springt de helling niet waar $\psi = 0$, dus net binnen $x = a$ zijn $\psi$ en $\psi'$ allebei nul. Een oplossing van een vergelijking van de tweede orde (second-order equation) met $\psi = \psi' = 0$ in een punt is nul, dus $B = C = 0$, en op dezelfde manier is de golffunctie overal nul.
+4. **Ja.** De potentiaal is even, dus elke gebonden toestand is even of oneven (stelling 3 uit de les en het gevolg erna), en een oneven toestand heeft $\psi(0) = 0$. Die merkt helemaal niets van de middelste deltafunctie.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De antwoorden stemmen overeen met de knopenstelling. Een toestand kan hoogstens één knoop hebben in elk van de twee binnenste intervallen, of één in de oorsprong, en geen daarbuiten. Een knoop in de oorsprong sluit andere uit: een oneven toestand is $\sinh\kappa x$ tussen de middelste en de rechter deltafunctie, en die is alleen nul bij $x = 0$. Dus geen enkele gebonden toestand heeft meer dan twee knopen, en dat begrenst het aantal gebonden toestanden in onderdeel (c).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Hoeveel gebonden toestanden zijn er voor willekeurig grote $V_0$? Schets ze kwalitatief.
+
+<Hint>
+
+Volgens de knopenstelling hebben de gebonden toestanden, op volgorde van energie, 0, 1, 2, ... knopen. Onderdeel (b) zegt je hoeveel knopen een gebonden toestand van deze potentiaal hoogstens kan hebben.
+
+</Hint>
+
+<Hint>
+
+Voor de schets: de toestanden zijn even, oneven, even. Elk ervan is opgebouwd uit exponentiële functies, heeft bij elke deltafunctie waar ze niet nul is een knik (kink) naar de as toe, en neemt buiten af.
+
+</Hint>
+
+<Answer id="p3-count" label="Gebonden toestanden voor zeer grote $V_0$:" choices={["Eén", "Twee", "Drie", "Steeds meer naarmate V₀ groeit, zonder grens"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De knopenstelling maakt van de grens op de knopen een grens op de toestanden. Een potentiaal die diep genoeg is, bereikt die grens.
+
+<Step title="Hoogstens drie">
+
+Volgens onderdeel (b) heeft een gebonden toestand hoogstens twee knopen. De $j$-de gebonden toestand heeft $j - 1$ knopen (stelling 4 uit de les), dus er kan geen vierde zijn, hoe groot $V_0$ ook is. Dat is anders dan bij een rechthoekige put, die steeds meer toestanden bevat naarmate hij dieper wordt (Opgave 4): een deltafunctie heeft geen breedte waarin de golffunctie zou kunnen oscilleren.
+
+</Step>
+
+<Step title="Alle drie bestaan voor grote V₀">
+
+Als $V_0$ heel groot is, is de gebonden toestand van één deltafunctie op zichzelf heel smal: zijn grootte $1/\kappa = \hbar^2/(mV_0a)$ is veel kleiner dan de onderlinge afstand $a$. Drie zulke toestanden, één op elke deltafunctie, overlappen nauwelijks, en je kunt er drie onafhankelijke combinaties van maken. Dat zijn de drie gebonden toestanden: even zonder knoop, oneven met een knoop bij $x = 0$, en even met één knoop in elk binnenste interval. Onderdeel (d) laat zien wanneer de oneven toestand verschijnt, en de controle hieronder doet hetzelfde voor de derde.
+
+</Step>
+
+<Step title="De schets">
+
+Het zuivere getal $g \equiv 2mV_0a^2/\hbar^2$ meet de sterkte van de potentiaal. De grafiek is onze toevoeging en toont de drie toestanden voor $g = 4$, elk geschaald tot een handige hoogte, niet genormeerd.
+
+<Plot variable="x" domain={[-2.5, 2.5]} range={[-1.25, 1.25]} xLabel="x / a" yLabel="ψ"
+  curves={[
+    { expr: "abs(x) < 1 ? cosh(2.2953*x) - 0.8714*sinh(2.2953*abs(x)) : 0.7327*exp(-2.2953*(abs(x) - 1))", label: "eerste" },
+    { expr: "abs(x) < 1 ? sinh(1.9603*x)/3.4805 : sign(x)*exp(-1.9603*(abs(x) - 1))", label: "tweede", dash: true },
+    { expr: "abs(x) < 1 ? cosh(1.2996*x) - 1.5389*sinh(1.2996*abs(x)) : -0.6422*exp(-1.2996*(abs(x) - 1))", label: "derde" }
+  ]}
+  caption="Berekend uit de exponentiële oplossingen van onderdeel (b), op elkaar aangesloten bij de drie deltafuncties (bij $x/a = -1$, 0 en 1) voor $g = 4$. De eerste toestand heeft geen knoop en een knik bij elke deltafunctie. De tweede is oneven: hij gaat zonder knik door nul bij de middelste deltafunctie. De derde is even met twee knopen, bij $x = \pm 0.596a$. Buiten neemt elke toestand af zonder knoop." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Schrijf voor een even toestand $\psi = \cosh\kappa x + \beta\sinh\kappa|x|$ tussen de buitenste deltafuncties. Met $\eta \equiv \kappa a$ geeft de sprong bij $x = 0$ dat $\beta = -g/(2\eta)$, en de sprong bij $x = a$ geeft dan de voorwaarde
+
+<Formula label="Voorwaarde voor de even gebonden toestanden" tex="g^2\sinh\eta - g\,\eta\left(e^{\eta} + 2\cosh\eta\right) + 2\,\eta^2e^{\eta} = 0, \qquad \eta \equiv \kappa a, \quad g \equiv \frac{2mV_0a^2}{\hbar^2}" cite="mit" at="Problem 3(c), p. 2 (our own solution)" />
+
+Voor $g = 4$ heeft ze twee oplossingen, $\eta = 2.295$ en $\eta = 1.300$, en de oneven toestand van onderdeel (d) heeft $\eta = 1.960$ daartussenin. De energieën zijn $E = -\hbar^2\kappa^2/(2m) = -\left(\eta^2/g\right)V_0$: op volgorde $-1.317\,V_0$, $-0.961\,V_0$ en $-0.422\,V_0$, met 0, 1 en 2 knopen, zoals de knopenstelling eist. Als je de voorwaarde oplost naar $g$ en $\eta \to 0$ laat gaan, krijg je de twee drempels (thresholds) $g \to 0$ en $g \to 3$: de eerste toestand bestaat voor elke $V_0 > 0$, en de derde alleen voor $g > 3$. Voor grote $g$ naderen alle drie de waarden van $\eta$ tot $g/2$ (voor $g = 8$ zijn ze 4,095; 3,999 en 3,885), de gebonden toestand van één deltafunctie met sterkte $V_0a$: drie putten die elkaar niet meer voelen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Leid de vergelijking af die de energie van de laagste antisymmetrische (antisymmetric) gebonden toestand vastlegt. Bepaal daarna de kleinste waarde van $V_0$ waarvoor deze toestand bestaat.
+
+Schrijf de energie als $E = -\hbar^2\kappa^2/(2m)$ en neem $\eta \equiv \kappa a$. Breng je vergelijking in de vorm $2mV_0a^2/\hbar^2 = F(\eta)$ en typ $F$ in het eerste vak (deze vorm is onze toevoeging).
+
+<Hint>
+
+Een oneven toestand is nul bij $x = 0$, dus de middelste deltafunctie doet niets. Tussen $x = 0$ en $x = a$ is de oneven combinatie van de twee exponentiële functies $\sinh\kappa x$.
+
+</Hint>
+
+<Hint>
+
+Eis bij $x = a$ de continuïteit van $\psi$ en de sprong van onderdeel (a) voor $\psi'$. Als je de ene voorwaarde door de andere deelt, vallen de constanten weg.
+
+</Hint>
+
+<Hint>
+
+Voor de kleinste $V_0$: hoe klein kan $F(\eta)$ worden voor $\eta > 0$? Kijk naar $\eta \to 0$, waar de toestand nauwelijks gebonden is.
+
+</Hint>
+
+<Answer id="p3-odd" label="$\dfrac{2mV_0a^2}{\hbar^2} = F(\eta)$ met $F(\eta) =$" expr="2*eta/(1 - exp(-2*eta))"
+  vars={{ eta: [0.3, 3] }}
+  names={{ eta: "\\eta" }}
+  mistakes={[
+    { expr: "2*eta/(1 + exp(-2*eta))", hint: "Dat krijg je met cosh κx tussen de deltafuncties. Een oneven toestand is daar sinh κx." },
+    { expr: "2*eta", hint: "Dat is de limiet voor grote η, één deltafunctie op zichzelf. Houd de term met exp(−2η), die van de andere put komt." },
+    { expr: "eta/(1 - exp(-2*eta))", hint: "Er is een factor 2 verloren gegaan. Controleer de sprong van onderdeel (a): die is 2mV₀a/ħ² maal ψ(a)." }
+  ]} />
+
+<Answer id="p3-vmin" label="De toestand bestaat voor $V_0 >$" expr="hbar^2/(2*m*a^2)"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], a: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "hbar^2/(m*a^2)", hint: "F(η) nadert 1 als η → 0, niet 2: ontwikkel de exponentiële functie, 1 − exp(−2η) ≈ 2η." },
+    { expr: "0", hint: "De even grondtoestand bestaat voor elke V₀ > 0, maar F(η) van de oneven toestand zakt nooit onder haar waarde bij η = 0, en die is niet nul." },
+    { expr: "3*hbar^2/(2*m*a^2)", hint: "Dat is de drempel van de derde toestand, de even toestand met twee knopen. De oneven toestand verschijnt eerder." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bij de oneven toestand is er maar één aansluitpunt (matching point), $x = a$. De voorwaarde daar heeft alleen een oplossing als de potentiaal sterk genoeg is om de helling van $\sinh\kappa x$ om te buigen naar een afnemende exponentiële functie.
+
+<Step title="De oneven golffunctie">
+
+<Formula label="De oneven gebonden toestand" tex="\psi(x) = \begin{cases} \sinh\kappa x, & 0 \le x \le a \\ A\,e^{-\kappa x}, & x > a \end{cases} \qquad \psi(-x) = -\psi(x)" cite="mit" at="Problem 3(d), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Aansluiten bij $x = a$">
+
+De continuïteit geeft $\sinh\kappa a = Ae^{-\kappa a}$. De sprong van onderdeel (a) geeft $-\kappa Ae^{-\kappa a} - \kappa\cosh\kappa a = -\frac{2mV_0a}{\hbar^2}\sinh\kappa a$. Vul de eerste in de tweede in en gebruik $\sinh\eta + \cosh\eta = e^{\eta}$:
+
+<Formula label="Voorwaarde voor de oneven gebonden toestand" tex="\eta\,e^{\eta} = \frac{2mV_0a^2}{\hbar^2}\,\sinh\eta \quad\Longleftrightarrow\quad \frac{2mV_0a^2}{\hbar^2} = \frac{2\eta}{1 - e^{-2\eta}}, \qquad E = -\frac{\hbar^2\eta^2}{2ma^2}" cite="mit" at="Problem 3(d), p. 2 (our own solution)" />
+
+Bij een gegeven $V_0$ legt deze vergelijking $\eta$ vast, en daarmee de energie. Het is de enige oneven gebonden toestand: een oneven toestand heeft zijn knoop in de oorsprong en, volgens onderdeel (b), geen andere.
+
+</Step>
+
+<Step title="De kleinste V₀">
+
+De functie $F(\eta) = 2\eta/\left(1 - e^{-2\eta}\right)$ groeit voortdurend met $\eta$. Voor kleine $\eta$ is $1 - e^{-2\eta} \approx 2\eta - 2\eta^2$, dus $F \approx 1 + \eta$: ze begint bij 1. Een oplossing met $\eta > 0$ bestaat dus precies als het linkerlid groter is dan 1:
+
+<Formula label="Drempel voor de oneven gebonden toestand" tex="\frac{2mV_0a^2}{\hbar^2} > 1 \quad\Longleftrightarrow\quad V_0 > \frac{\hbar^2}{2ma^2}" cite="mit" at="Problem 3(d), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\hbar^2/(ma^2)$ is een energie. Bij de drempel $\eta \to 0$: de toestand heeft $E \to 0$ en zijn staart buiten neemt niet meer af, het kenmerk van een toestand die op het punt staat gebonden te worden. Voor een sterke potentiaal is $F \approx 2\eta$, dus $\kappa = mV_0a/\hbar^2$, de gebonden toestand van één deltafunctie met sterkte $V_0a$ (aantekeningen van 8.04, hoofdstuk 13, pagina 4). Voor $g = 4$ geeft de vergelijking $\eta = 1.960$, de waarde die in de grafiek van onderdeel (c) is gebruikt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Schattingen voor de eindig diepe rechthoekige put" points={10} mit="Problem 4">
+
+Neem de eindig diepe rechthoekige put uit de les van 8.04, met diepte $V_0$ en breedte $2a$:
+
+<Formula label="De eindig diepe rechthoekige put" tex="V(x) = \begin{cases} -V_0, & -a \le x \le a \\ 0, & |x| > a \end{cases}" cite="mit" at="Problem 4, p. 3" />
+
+Zijn sterkte wordt gemeten door het zuivere getal
+
+<Formula label="De sterkte van de put" tex="z_0 \equiv \frac{a}{\hbar}\sqrt{2mV_0}" cite="mit" at="Problem 4(a), p. 3" />
+
+In deze opgave zijn $V_0$ en $a$ de diepte en de halve breedte (half-width) van de put. Het zijn niet de constanten van Opgave 3. De les schrijft $\xi \equiv ka$ voor het golfgetal (wavenumber) $k$ binnen de put en $\eta \equiv \kappa a$ voor de afnameconstante (decay constant) $\kappa$ erbuiten, en vindt de gebonden toestanden uit
+
+<Formula label="Gebonden toestanden van de eindig diepe rechthoekige put" tex="\xi^2 + \eta^2 = z_0^2, \qquad \eta = \xi\tan\xi \;\;(\text{even}), \qquad \eta = -\xi\cot\xi \;\;(\text{oneven}), \qquad \frac{|E|}{V_0} = \frac{\eta^2}{z_0^2}" cite="reading2" at="notes pp. 7–8, eqs. (2.27), (2.29), (2.34) and (2.36)" />
+
+<Part label="a" points={5}>
+
+**Aantal gebonden toestanden van een diepe put.** Stel dat de put zo diep of zo breed is dat $z_0$ een groot getal is. Schat het aantal gebonden toestanden, met het feit dat de $j$-de gebonden toestand $j - 1$ knopen heeft. Geef de hoofdterm (leading term), die evenredig is met $z_0$.
+
+MIT vraagt om de schatting te bevestigen met een figuur uit een leerboek. In plaats daarvan (onze toevoeging): hoeveel gebonden toestanden heeft de put met $z_0 = 20$ precies, volgens de regels uit de les?
+
+<Hint>
+
+De hoogste gebonden toestand heeft een energie net onder nul. Wat is zijn golfgetal $k$ binnen de put, uitgedrukt in $z_0$ en $a$?
+
+</Hint>
+
+<Hint>
+
+Binnen de put is de golffunctie $\cos kx$ of $\sin kx$. Haar knopen liggen een halve golflengte uit elkaar. Hoeveel passen er in de breedte $2a$?
+
+</Hint>
+
+<Hint>
+
+Voor het exacte aantal: in het plaatje uit de les verschijnt er een even toestand telkens als $z_0$ voorbij $0, \pi, 2\pi, \dots$ gaat, en een oneven toestand telkens als het voorbij $\frac{\pi}{2}, \frac{3\pi}{2}, \dots$ gaat.
+
+</Hint>
+
+<Answer id="p4-n" label="Aantal gebonden toestanden $\approx$" expr="2*z0/pi"
+  vars={{ z0: [5, 50] }}
+  names={{ z0: "z_0" }}
+  mistakes={[
+    { expr: "z0/pi", hint: "Dat is ongeveer het aantal even toestanden alleen, of het aantal voor een put met breedte a. De put is 2a breed." },
+    { expr: "2*z0/pi + 1", hint: "Een redelijke telling, maar het vak vraagt alleen om de hoofdterm, die evenredig is met z₀. Laat de 1 weg." },
+    { expr: "2*z0", hint: "Er ontbreekt een factor π: knopen liggen een halve golflengte uit elkaar, een afstand π/k, niet 1/k." }
+  ]} />
+
+<Answer id="p4-exact" label="Exact aantal voor $z_0 = 20$:" choices={["12", "13", "14", "20"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Het aantal knopen van de hoogste gebonden toestand telt de toestanden eronder. Zijn knopen liggen binnen de put, een halve golflengte uit elkaar, en zijn golflengte is de kortste die een gebonden toestand kan hebben.
+
+<Step title="De hoogste gebonden toestand">
+
+Voor een toestand met energie $E$ geldt binnen de put $\hbar^2k^2/(2m) = E + V_0$. Gebonden toestanden hebben $E < 0$, dus de hoogste heeft vrijwel $k = \sqrt{2mV_0}/\hbar = z_0/a$. De knopen van $\cos kx$ of $\sin kx$ liggen een afstand $\pi/k$ uit elkaar, dus er passen er ongeveer $2a/(\pi/k) = 2ka/\pi$ binnen de put. Buiten de put neemt de golffunctie af en heeft ze geen knoop.
+
+</Step>
+
+<Step title="De schatting">
+
+De hoogste toestand heeft ongeveer $2z_0/\pi$ knopen, dus hij is ongeveer de $(2z_0/\pi + 1)$-de toestand. Voor grote $z_0$:
+
+<Formula label="Aantal gebonden toestanden van een diepe put" tex="\text{aantal gebonden toestanden} \approx \frac{2z_0}{\pi}" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Het exacte aantal voor $z_0 = 20$">
+
+In het plaatje uit de les snijdt de cirkel met straal $z_0$ één even kromme meer telkens als $z_0$ voorbij een veelvoud van $\pi$ gaat (te beginnen bij nul), en één oneven kromme meer telkens als het voorbij een oneven veelvoud van $\pi/2$ gaat. Voor $z_0 = 20$: $20/\pi = 6.37$, dus 7 even toestanden, en 20 ligt boven $\frac{11}{2}\pi = 17.28$ maar onder $\frac{13}{2}\pi = 20.42$, dus 6 oneven toestanden. Dat maakt 13 gebonden toestanden. De schatting geeft $2 \times 20/\pi = 12.73$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Samen zeggen de twee regels dat er een nieuwe toestand verschijnt telkens als $2z_0/\pi$ voorbij een geheel getal gaat, dus het exacte aantal is $2z_0/\pi$ naar boven afgerond: de schatting zit er nooit meer dan één toestand naast, een kleine fout als $z_0$ groot is. De hoogste toestand voor $z_0 = 20$ is even met $\xi = 19.14$, gevonden door de vergelijkingen uit de les op te lossen. Zijn $\cos(\xi x/a)$ heeft 12 knopen binnen de put, zoals de 13e toestand hoort te hebben. De schatting is ook wat de oneindig diepe put (infinite well) doet vermoeden: zijn niveaus bij een breedte $2a$ zijn $\hbar^2\pi^2j^2/(8ma^2)$, en die onder $V_0$ hebben $j < 2z_0/\pi$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+**Energie van de gebonden toestand van een ondiepe put.** Stel nu dat de put zo ondiep of zo smal is dat $z_0$ heel klein is. Dan is er precies één gebonden toestand. Schat met de vergelijkingen uit de les zijn energie $E$, uitgedrukt in $V_0$ en $z_0$: bepaal de hoofdterm als $z_0 \to 0$.
+
+<Hint>
+
+De ene gebonden toestand is even. Zowel $\xi$ als $\eta$ is kleiner dan $z_0$, dus ze zijn allebei klein: ontwikkel (expand) $\tan\xi$.
+
+</Hint>
+
+<Hint>
+
+In de laagste orde (to leading order) is $\eta \approx \xi^2$. Vergelijk de grootte van $\xi^2$ en $\eta^2$ in $\xi^2 + \eta^2 = z_0^2$: welke kan weg?
+
+</Hint>
+
+<Answer id="p4-e" label="$E \approx$" expr="-V0*z0^2"
+  vars={{ V0: [0.5, 2], z0: [0.05, 0.5] }}
+  names={{ V0: "V_0", z0: "z_0" }}
+  mistakes={[
+    { expr: "V0*z0^2", hint: "Controleer het teken. Een gebonden toestand ligt onder de bovenkant van de put, die op energie nul ligt." },
+    { expr: "-V0*z0^4", hint: "Dat is −V₀η². De energie is −V₀η²/z₀²." },
+    { expr: "-V0*(1 - z0^2)", hint: "Zo komt de toestand net boven de bodem van de put te liggen, gebonden door bijna de volle diepte. Een ondiepe put bindt zwak: de toestand ligt net onder de bovenkant." },
+    { expr: "-V0*z0", hint: "η is van de orde van ξ², niet van ξ: tan ξ ≈ ξ voor kleine ξ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In een zwakke put is de toestand nauwelijks gebonden: hij oscilleert binnen de put nauwelijks ($\xi$ klein) en neemt buiten heel langzaam af ($\eta$ nog kleiner).
+
+<Step title="Kleine ξ en η">
+
+Voor de even toestand is $\eta = \xi\tan\xi \approx \xi^2$ als $\xi$ klein is. Dan is $\eta^2 \approx \xi^4$ veel kleiner dan $\xi^2$, en de cirkel $\xi^2 + \eta^2 = z_0^2$ geeft in de laagste orde $\xi \approx z_0$. Dus
+
+<Formula label="Afnameconstante van de ondiepe put" tex="\eta \approx \xi^2 \approx z_0^2" cite="reading2" at="notes p. 8, eq. (2.34), expanded for small ξ" />
+
+</Step>
+
+<Step title="De energie">
+
+<Formula label="Energie van de gebonden toestand van een ondiepe put" tex="E = -V_0\,\frac{\eta^2}{z_0^2} \approx -V_0\,z_0^2 = -\frac{2ma^2V_0^2}{\hbar^2}" cite="reading2" at="notes p. 7, eq. (2.29), with η ≈ z₀²" />
+
+De toestand is gebonden door maar een fractie $z_0^2$ van de diepte van de put.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een smalle put lijkt op een deltafunctie. De oppervlakte van de put is $2aV_0$, en de gebonden toestand van $-\alpha\,\delta(x)$ heeft de energie $-m\alpha^2/(2\hbar^2)$ (de les over de deltaput). Met de sterkte $2aV_0$ in plaats van $\alpha$ is dat $-m\left(2aV_0\right)^2/(2\hbar^2) = -2ma^2V_0^2/\hbar^2$, dezelfde uitkomst. Een controle met getallen: voor $z_0 = 0.1$ geven de exacte vergelijkingen $|E|/V_0 = 0.009869$, tegen $z_0^2 = 0.01$, een verschil van 1,3%. Als je de volgende termen van de ontwikkeling meeneemt, krijg je $|E|/V_0 \approx z_0^2\left(1 - \frac43z_0^2\right) = 0.009867$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Verwachtingswaarde van de impuls" points={5} mit="Problem 5">
+
+<Part label="a" points={1}>
+
+De golffunctie van een deeltje is kwadratisch integreerbaar (square-integrable) en reëel op een constante fasefactor (phase factor) na:
+
+<Formula label="Een reële golffunctie maal een constante fase" tex="\psi(x) = e^{i\alpha}\,\phi(x)" cite="mit" at="Problem 5(a), p. 3" />
+
+met $\alpha$ een reële constante en $\phi(x)$ reëel. Bewijs dat de verwachtingswaarde van de impuls nul is.
+
+<Hint>
+
+De constante fase valt weg tussen $\psi^*$ en $\psi$. Wat onder de integraal overblijft, is $\phi\,\phi'$, en dat is de afgeleide van iets.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Voor een reële functie is de integrand van $\langle\hat p\rangle$ een totale afgeleide (total derivative).
+
+<Step title="De integraal">
+
+Neem $\psi$ genormeerd (deel anders door $\int\phi^2dx$, wat de conclusie niet verandert). Dan
+
+<Formula label="Gemiddelde impuls van een reële golffunctie" tex="\langle\hat p\rangle = \int_{-\infty}^{\infty}e^{-i\alpha}\phi\;\frac{\hbar}{i}\,e^{i\alpha}\phi'\,dx = \frac{\hbar}{i}\int_{-\infty}^{\infty}\phi\,\phi'\,dx = \frac{\hbar}{2i}\Big[\phi^2\Big]_{-\infty}^{\infty} = 0" cite="reading1" at="eqs. (2.26) and (6.36), with ψ = e^{iα}φ" />
+
+De randterm valt weg, omdat een kwadratisch integreerbare golffunctie van het soort dat de les toestaat, aan beide uiteinden naar nul gaat.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Zonder de laatste stap zou de uitkomst een imaginair getal zijn, $\frac{\hbar}{i}$ maal een reële integraal. De verwachtingswaarde van een hermitische (Hermitian) operator is reëel, dus nul is de enige waarde die ze kan hebben. Volgens het gevolg van stelling 2 in de les over het spectrum in één dimensie heeft elke gebonden toestand in één dimensie deze vorm, reëel op een fase na: gebonden toestanden hebben geen gemiddelde impuls. Opgave 1(b) was een voorbeeld.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Neem nu de golffunctie
+
+<Formula label="Twee reële functies met een relatieve fase" tex="\psi(x) = \phi_1(x) + e^{i\alpha}\,\phi_2(x)" cite="mit" at="Problem 5(b), p. 3" />
+
+waarin $\phi_1$ en $\phi_2$ reëel en kwadratisch integreerbaar zijn, en neem aan dat $\psi$ genormeerd is. Wat is $\langle\hat p\rangle$? Het antwoord is een functie van $\alpha$ maal een integraal van $\phi_1$ en $d\phi_2/dx$ (of van $\phi_2$ en $d\phi_1/dx$). Voor welke waarden van $\alpha$ is $\langle\hat p\rangle$ zeker nul, wat $\phi_1$ en $\phi_2$ ook zijn?
+
+Geef in het eerste vak de functie $f(\alpha)$ in $\langle\hat p\rangle = f(\alpha)\,\hbar\int\phi_1\frac{d\phi_2}{dx}dx$ (deze vorm van het antwoord en het keuzevak zijn onze toevoegingen).
+
+<Hint>
+
+Werk $\psi^*\,\frac{\hbar}{i}\,\psi'$ uit. Er zijn vier termen. Twee daarvan zijn van het soort uit onderdeel (a).
+
+</Hint>
+
+<Hint>
+
+De twee kruistermen (cross terms) bevatten $\int\phi_1\phi_2'\,dx$ en $\int\phi_2\phi_1'\,dx$. Eén partiële integratie verbindt ze met elkaar.
+
+</Hint>
+
+<Answer id="p5-f" label="$f(\alpha) =$" expr="2*sin(alpha)"
+  vars={{ alpha: [0.3, 2.8] }}
+  names={{ alpha: "\\alpha" }}
+  mistakes={[
+    { expr: "-2*sin(alpha)", hint: "Dat is de factor vóór de andere integraal, die met φ₂ en dφ₁/dx. De twee integralen verschillen in teken." },
+    { expr: "2*cos(alpha)", hint: "Voor α = 0 is de golffunctie reëel, en onderdeel (a) zegt dat ⟨p⟩ dan nul moet zijn. Deze functie is dat niet." },
+    { expr: "sin(alpha)", hint: "Beide kruistermen dragen bij, en na de partiële integratie zijn ze gelijk." }
+  ]} />
+
+<Answer id="p5-zero" label="$\langle\hat p\rangle$ is zeker nul voor" choices={["α gelijk aan een oneven veelvoud van π/2, waar cos α nul is", "α gelijk aan een geheel veelvoud van π", "alleen α = 0", "geen enkele waarde van α"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Elke functie op zichzelf heeft geen impuls. De impuls komt uit de interferentie (interference) van de twee, en daarvoor is een relatieve fase nodig die niet reëel is.
+
+<Step title="De vier termen">
+
+<Formula label="De vier termen van de gemiddelde impuls" tex="\langle\hat p\rangle = \frac{\hbar}{i}\int\left(\phi_1 + e^{-i\alpha}\phi_2\right)\left(\phi_1' + e^{i\alpha}\phi_2'\right)dx = \frac{\hbar}{i}\int\left(\phi_1\phi_1' + \phi_2\phi_2' + e^{i\alpha}\phi_1\phi_2' + e^{-i\alpha}\phi_2\phi_1'\right)dx" cite="reading1" at="eqs. (2.26) and (6.36), with the wavefunction of Problem 5(b)" />
+
+De eerste twee termen vallen weg zoals in onderdeel (a).
+
+</Step>
+
+<Step title="De kruistermen">
+
+Partieel integreren geeft $\int\phi_2\phi_1'\,dx = -\int\phi_1\phi_2'\,dx$, zonder randterm. Dus
+
+<Formula label="Gemiddelde impuls uit de interferentie van twee reële functies" tex="\langle\hat p\rangle = \frac{\hbar}{i}\left(e^{i\alpha} - e^{-i\alpha}\right)\int\phi_1\,\phi_2'\,dx = 2\hbar\,\sin\alpha\int_{-\infty}^{\infty}\phi_1\,\frac{d\phi_2}{dx}\,dx = -2\hbar\,\sin\alpha\int_{-\infty}^{\infty}\phi_2\,\frac{d\phi_1}{dx}\,dx" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Wanneer ze nul is">
+
+Zonder de twee functies te kennen is $\langle\hat p\rangle = 0$ alleen zeker als $\sin\alpha = 0$, dat wil zeggen voor $\alpha = j\pi$ met $j$ een geheel getal. Dan is $e^{i\alpha} = \pm1$ en is $\psi = \phi_1 \pm \phi_2$ reëel: het geval van onderdeel (a). Voor andere waarden van $\alpha$ kan ze nog steeds nul zijn, maar alleen als de integraal toevallig nul is (bijvoorbeeld als $\phi_1$ en $\phi_2$ allebei even zijn).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De uitkomst is reëel, zoals een verwachtingswaarde hoort te zijn. Als $\psi$ niet genormeerd is, deel dan door $\int|\psi|^2dx = \int\left(\phi_1^2 + \phi_2^2 + 2\cos\alpha\,\phi_1\phi_2\right)dx$: het antwoord is dan niet meer een functie van $\alpha$ maal één integraal, en daarom wordt de normering aangenomen. Het effect is het grootst bij $\alpha = \pm\frac{\pi}{2}$, waar $\psi = \phi_1 \pm i\phi_2$ de functies $\phi_1$ en $\phi_2$ als reëel en imaginair deel heeft.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={1}>
+
+Neem deze keer
+
+<Formula label="Een reële golffunctie maal een vlakke golf" tex="\psi(x) = e^{ikx}\,\phi(x)" cite="mit" at="Problem 5(c), p. 3" />
+
+met $k$ een reële constante en $\phi(x)$ reëel, en $\psi$ genormeerd. Bereken $\langle\hat p\rangle$.
+
+<Hint>
+
+De afgeleide van $\psi$ heeft twee termen. Een daarvan leidt terug naar onderdeel (a).
+
+</Hint>
+
+<Answer id="p5-k" label="$\langle\hat p\rangle =$" expr="hbar*k"
+  vars={{ hbar: [0.5, 2], k: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "0", hint: "φ is reëel, maar ψ is niet reëel op een constante fase na: de fase kx verandert met x." },
+    { expr: "k", hint: "Controleer de eenheden: k is één gedeeld door een lengte. Een impuls is ħ maal dat." },
+    { expr: "-hbar*k", hint: "Controleer het teken: (ħ/i) maal de afgeleide van exp(ikx) is +ħk exp(ikx)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De factor $e^{ikx}$ verschuift elke impuls in de golffunctie over $\hbar k$.
+
+<Step title="De integraal">
+
+Met $\psi' = \left(ik\phi + \phi'\right)e^{ikx}$:
+
+<Formula label="Gemiddelde impuls van een reële golffunctie met een impulsverschuiving" tex="\langle\hat p\rangle = \frac{\hbar}{i}\int_{-\infty}^{\infty}\phi\left(ik\,\phi + \phi'\right)dx = \hbar k\int_{-\infty}^{\infty}\phi^2\,dx + \frac{\hbar}{i}\int_{-\infty}^{\infty}\phi\,\phi'\,dx = \hbar k" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+De eerste integraal is 1 door de normering en de tweede valt weg zoals in onderdeel (a).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $k = 0$ is dit onderdeel (a). De uitkomst hangt niet af van de vorm van $\phi$: een reëel golfpakket (wave packet) van elke vorm, vermenigvuldigd met $e^{ikx}$, beweegt met de gemiddelde impuls $\hbar k$ van de vlakke golf. Opgave 6(c) laat hetzelfde zien, punt voor punt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Behouden kansstroom" points={10} mit="Problem 6">
+
+Laat $\Psi(x, t)$ voldoen aan de vergelijking van Schrödinger in één dimensie, met een reële potentiaal $V(x)$ (het blad zegt niet dat die reëel is, maar de uitkomst heeft het nodig):
+
+<Formula label="De vergelijking van Schrödinger in één dimensie" tex="-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\Psi(x, t) + V(x)\,\Psi(x, t) = i\hbar\frac{\partial}{\partial t}\Psi(x, t)" cite="mit" at="Problem 6, p. 4, eq. (2)" />
+
+<Part label="a" points={3}>
+
+Leid de behoudswet (conservation law) voor kans af,
+
+<Formula label="Behoud van kans" tex="\frac{\partial\rho}{\partial t} + \frac{\partial J}{\partial x} = 0" cite="mit" at="Problem 6(a), p. 4, eq. (3)" />
+
+waarin $\rho$ de kansdichtheid (probability density) is en $J$ de kansstroomdichtheid (probability current density):
+
+<Formula label="Kansdichtheid en kansstroom (probability current)" tex="\rho(x, t) = \Psi^*\Psi, \qquad J(x, t) = \frac{\hbar}{m}\,\text{Im}\left(\Psi^*\frac{\partial\Psi}{\partial x}\right)" cite="mit" at="Problem 6(a), p. 4, eq. (4)" />
+
+Wat zijn de eenheden van $\rho$ en van $J$?
+
+<Hint>
+
+Differentieer $\Psi^*\Psi$ naar de tijd, en vervang elke tijdafgeleide met behulp van de vergelijking van Schrödinger en haar complex geconjugeerde (complex conjugate).
+
+</Hint>
+
+<Hint>
+
+De termen met $V$ vallen tegen elkaar weg. Wat overblijft, $\Psi^*\Psi'' - \Psi\,\frac{\partial^2\Psi^*}{\partial x^2}$, is de afgeleide naar $x$ van $\Psi^*\Psi' - \Psi\,\frac{\partial\Psi^*}{\partial x}$.
+
+</Hint>
+
+<Hint>
+
+Voor de eenheden: de integraal van $\rho$ over $x$ is een kans, een zuiver getal.
+
+</Hint>
+
+<Answer id="p6-units" label="Eenheden van $\rho$ en $J$:" choices={["ρ: één gedeeld door een lengte; J: een lengte gedeeld door een tijd", "ρ: een zuiver getal; J: één gedeeld door een tijd", "ρ: één gedeeld door een lengte tot de derde; J: één gedeeld door (een lengte in het kwadraat maal een tijd)", "ρ: één gedeeld door een lengte; J: één gedeeld door een tijd"]} answer={3} />
+
+<Solution>
+
+**Het idee.** De vergelijking van Schrödinger geeft de verandering van $\Psi$ per tijdseenheid. Omdat de potentiaal reëel is, komt de verandering van $|\Psi|^2$ per tijdseenheid eruit als een totale afgeleide naar $x$.
+
+<Step title="De tijdafgeleide van de dichtheid">
+
+Uit de vergelijking volgt $\frac{\partial\Psi}{\partial t} = \frac{i\hbar}{2m}\Psi'' - \frac{i}{\hbar}V\Psi$, en de complex geconjugeerde vergelijking geeft $\frac{\partial\Psi^*}{\partial t} = -\frac{i\hbar}{2m}\frac{\partial^2\Psi^*}{\partial x^2} + \frac{i}{\hbar}V\Psi^*$, waarin een accent een afgeleide naar $x$ is. Dus
+
+<Formula label="Verandering van de kansdichtheid per tijdseenheid" tex="\frac{\partial\rho}{\partial t} = \Psi^*\frac{\partial\Psi}{\partial t} + \frac{\partial\Psi^*}{\partial t}\Psi = \frac{i\hbar}{2m}\left(\Psi^*\Psi'' - \Psi\,\frac{\partial^2\Psi^*}{\partial x^2}\right) = \frac{i\hbar}{2m}\frac{\partial}{\partial x}\left(\Psi^*\Psi' - \Psi\,\frac{\partial\Psi^*}{\partial x}\right)" cite="mit" at="Problem 6(a), p. 4 (our own solution)" />
+
+De termen met $V$ zijn tegen elkaar weggevallen, en daarvoor moet $V$ reëel zijn.
+
+</Step>
+
+<Step title="De stroom verschijnt">
+
+De uitdrukking tussen haakjes is een getal min zijn complex geconjugeerde: $\Psi^*\Psi' - \Psi\,\frac{\partial\Psi^*}{\partial x} = 2i\,\text{Im}\left(\Psi^*\Psi'\right)$. Daarom
+
+<Formula label="De behoudswet afgeleid" tex="\frac{\partial\rho}{\partial t} = \frac{i\hbar}{2m}\cdot2i\,\frac{\partial}{\partial x}\text{Im}\left(\Psi^*\frac{\partial\Psi}{\partial x}\right) = -\frac{\partial}{\partial x}\left[\frac{\hbar}{m}\,\text{Im}\left(\Psi^*\frac{\partial\Psi}{\partial x}\right)\right] = -\frac{\partial J}{\partial x}" cite="reading1" at="eqs. (1.9) and (1.12)" />
+
+</Step>
+
+<Step title="De eenheden">
+
+$\int\rho\,dx$ is een kans, dus $\rho$ heeft als eenheid één gedeeld door een lengte, en $\Psi$ één gedeeld door de wortel uit een lengte. $\hbar/m$ is een energie maal een tijd gedeeld door een massa, een lengte in het kwadraat gedeeld door een tijd. In $J$ staat het vóór $\Psi^*\Psi'$, en dat is één gedeeld door een lengte in het kwadraat. Dus $J$ heeft als eenheid één gedeeld door een tijd: een kans per tijdseenheid.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De twee eenheden passen bij de wet: $\partial\rho/\partial t$ en $\partial J/\partial x$ zijn allebei één gedeeld door (een lengte maal een tijd). In drie dimensies zou de dichtheid per volume zijn en de stroom per oppervlakte en per tijd. In één dimensie is het "oppervlak" waar de kans doorheen stroomt een punt, dus is de stroom gewoon een hoeveelheid per tijd.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Leg uit waarom dit een behoudswet voor kans is. Definieer daarvoor
+
+<Formula label="Kans om tussen a en b gevonden te worden" tex="P_{ab}(t) \equiv \int_a^b\rho(x, t)\,dx" cite="mit" at="Problem 6(b), p. 4" />
+
+bepaal $\frac{dP_{ab}}{dt}$ uitgedrukt in stromen, en interpreteer de uitkomst. Laat daarna zien dat een golffunctie die op één tijdstip genormeerd is, op latere tijdstippen genormeerd blijft.
+
+<Hint>
+
+Differentieer onder het integraalteken en gebruik de behoudswet. De integraal van $\partial J/\partial x$ kun je uitrekenen.
+
+</Hint>
+
+<Hint>
+
+Laat voor de normering $a \to -\infty$ en $b \to \infty$ gaan. Wat doet de stroom waar $\Psi$ naar nul gaat?
+
+</Hint>
+
+<Answer id="p6-dp" label="$\dfrac{dP_{ab}}{dt} =$" choices={["J(b, t) − J(a, t)", "J(a, t) + J(b, t)", "J(a, t) − J(b, t)", "nul, voor elke a en b"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De kans in een interval kan alleen veranderen doordat ze door de twee uiteinden stroomt.
+
+<Step title="De verandering per tijdseenheid">
+
+<Formula label="Verandering van de kans in een interval per tijdseenheid" tex="\frac{dP_{ab}}{dt} = \int_a^b\frac{\partial\rho}{\partial t}\,dx = -\int_a^b\frac{\partial J}{\partial x}\,dx = J(a, t) - J(b, t)" cite="reading1" at="eq. (1.14)" />
+
+</Step>
+
+<Step title="Interpretatie">
+
+Een positieve $J$ is een stroming van kans naar grotere $x$. Dus $J(a, t)$ is de hoeveelheid kans per tijdseenheid die het interval binnenkomt door zijn linkeruiteinde, en $J(b, t)$ de hoeveelheid per tijdseenheid die het verlaat door het rechteruiteinde. Kans wordt nergens binnenin gemaakt of vernietigd: ze verplaatst zich alleen, zoals elektrische lading. Dat is wat een lokale behoudswet betekent, en ze zegt meer dan dat het totaal constant is.
+
+</Step>
+
+<Step title="De normering blijft behouden">
+
+Laat $a \to -\infty$ en $b \to \infty$ gaan. Een normeerbare $\Psi$ gaat aan beide uiteinden naar nul terwijl haar helling begrensd blijft, dus $J = \frac{\hbar}{m}\text{Im}\left(\Psi^*\Psi'\right)$ gaat daar naar nul. Dan
+
+<Formula label="De totale kans verandert niet" tex="\frac{d}{dt}\int_{-\infty}^{\infty}|\Psi(x, t)|^2\,dx = J(-\infty, t) - J(\infty, t) = 0" cite="mit" at="Problem 6(b), p. 4 (our own solution)" />
+
+Als de integraal op één tijdstip 1 is, is ze op alle tijdstippen 1.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een controle met getallen (van ons): neem de gelijke som van de twee laagste toestanden van een harmonische oscillator, in eenheden met $\hbar = m = \omega = 1$. De dichtheid klotst heen en weer met de trillingstijd $2\pi$. Voor het interval van 0,3 tot 1,2 op het tijdstip 0,7 geeft een numerieke afgeleide van de integraal van $\rho$ de waarde $-0.1740$, en $J(0.3) - J(1.2)$, berekend uit de golffunctie, geeft hetzelfde getal.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Neem vanaf hier stationaire toestanden (stationary states), met golffuncties $\psi(x)$. Bereken de kansstroom voor
+
+<Formula label="Een golffunctie met een fase die van de plaats afhangt" tex="\psi(x) = e^{i\alpha(x)}\,\phi(x)" cite="mit" at="Problem 6(c), p. 4" />
+
+waarin $\alpha(x)$ en $\phi(x)$ reëel zijn, en laat zien dat
+
+<Formula label="De stroom gedeeld door de dichtheid" tex="\frac{J(x)}{\rho(x)} = \frac{\hbar}{m}\,\alpha'(x)" cite="mit" at="Problem 6(c), p. 4" />
+
+Leg uit waarom je de verhouding $J/\rho$ kunt zien als de lokale snelheid van het deeltje. Geef in het vak $J$, met `phi` voor $\phi(x)$ en `da` voor $\alpha'(x)$.
+
+<Hint>
+
+Differentieer $\psi$ met de productregel (product rule) en vermenigvuldig met $\psi^*$. De fasefactoren vallen weg. Welke van de twee termen is imaginair?
+
+</Hint>
+
+<Hint>
+
+Voor de interpretatie: dicht bij een punt $x_0$ is $\alpha(x) \approx \alpha(x_0) + \alpha'(x_0)\left(x - x_0\right)$. Wat voor golf is $e^{i\alpha(x)}$ daar?
+
+</Hint>
+
+<Answer id="p6-j" label="$J(x) =$" expr="hbar*phi^2*da/m"
+  vars={{ hbar: [0.5, 2], phi: [0.5, 2], da: [0.5, 2], m: [0.5, 2] }}
+  names={{ hbar: "\\hbar", phi: "\\phi", da: "\\alpha'" }}
+  mistakes={[
+    { expr: "hbar*da/m", hint: "Dat is J/ρ. Het vak vraagt om J zelf: vermenigvuldig met de dichtheid." },
+    { expr: "hbar*phi*da/m", hint: "De dichtheid is |ψ|² = φ², niet φ." },
+    { expr: "hbar*phi^2*da", hint: "Controleer de eenheden: ħ maal een golfgetal is een impuls. Deel door m om een snelheid te krijgen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De grootte van de golffunctie geeft de dichtheid, en de helling van haar fase geeft de stroming.
+
+<Step title="De stroom">
+
+$\psi' = \left(i\alpha'\phi + \phi'\right)e^{i\alpha}$, dus $\psi^*\psi' = i\alpha'\phi^2 + \phi\,\phi'$. Alleen de eerste term is imaginair:
+
+<Formula label="Stroom van een golffunctie met een fase die van de plaats afhangt" tex="J = \frac{\hbar}{m}\,\text{Im}\left(i\,\alpha'\phi^2 + \phi\,\phi'\right) = \frac{\hbar}{m}\,\alpha'(x)\,\phi^2(x), \qquad \rho = \phi^2 \quad\Longrightarrow\quad \frac{J}{\rho} = \frac{\hbar}{m}\,\alpha'(x)" cite="mit" at="Problem 6(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Een lokale snelheid">
+
+Voor een bundel klassieke deeltjes, of voor stromende lading, is de stroom de dichtheid maal de snelheid van de stroming: $J = \rho\,v$. Dus $v = J/\rho$ is de snelheid waarmee kans zich in het punt $x$ verplaatst. De uitkomst stemt overeen met De Broglie. Dicht bij een punt $x_0$ is de fase $\alpha(x_0) + \alpha'(x_0)(x - x_0)$, dus daar lijkt de golffunctie op een vlakke golf met golfgetal $\alpha'(x_0)$. Zo'n golf heeft de impuls $\hbar\alpha'(x_0)$ en de snelheid $\hbar\alpha'(x_0)/m$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\alpha$ is een zuiver getal, $\alpha'$ één gedeeld door een lengte, en $\hbar/m$ een lengte in het kwadraat gedeeld door een tijd, dus $J/\rho$ is een snelheid. Bij een constante fase is $J = 0$ overal: dat is Opgave 5(a), en gebonden toestanden hebben geen stroom. Voor $\alpha(x) = kx$ is de snelheid in elk punt $\hbar k/m$, en $m\int J\,dx = \hbar k\int\phi^2dx = \hbar k$ is de gemiddelde impuls van Opgave 5(c). (In het algemeen is $\langle\hat p\rangle = m\int J\,dx$: de gemiddelde impuls is de massa maal de totale stroming.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Neem $\psi(x) = Ae^{ipx/\hbar} + Be^{-ipx/\hbar}$, met $A$ en $B$ complexe constanten. Bereken $J(x)$. Zijn er in $J$ kruistermen tussen het naar rechts en het naar links lopende deel van $\psi$?
+
+Typ in het vak `A2` voor $|A|^2$ en `B2` voor $|B|^2$. (Het keuzevak is onze toevoeging.)
+
+<Hint>
+
+Werk $\psi^*\psi'$ uit. Twee van de vier termen bevatten $|A|^2$ en $|B|^2$. De andere twee bevatten $A^*B$ en $AB^*$.
+
+</Hint>
+
+<Hint>
+
+De twee kruistermen hebben samen de vorm $z^* - z$ voor een complex getal $z$. Is dat reëel of imaginair? Vergeet de factor $i$ ervoor niet.
+
+</Hint>
+
+<Answer id="p6-jd" label="$J =$" expr="p*(A2 - B2)/m"
+  vars={{ p: [0.5, 2], A2: [0.5, 2], B2: [0.5, 2], m: [0.5, 2] }}
+  names={{ A2: "|A|^2", B2: "|B|^2" }}
+  mistakes={[
+    { expr: "p*(A2 + B2)/m", hint: "De golf exp(−ipx/ħ) loopt naar links: zijn stroom is negatief." },
+    { expr: "p*(B2 - A2)/m", hint: "Controleer het teken: exp(ipx/ħ) heeft impuls +p en voert kans naar rechts." },
+    { expr: "p*(A2 - B2)", hint: "Controleer de eenheden: |A|² is één gedeeld door een lengte en J is één gedeeld door een tijd. Deel de impuls door m om een snelheid te krijgen." }
+  ]} />
+
+<Answer id="p6-cross" label="Kruistermen in $J$?" choices={["Nee: ze vallen tegen elkaar weg, en J is bij elke x hetzelfde", "Ja: J heeft een deel dat oscilleert als cos(2px/ħ)", "Nee: omdat A en B altijd reëel gekozen kunnen worden", "Ja, maar alleen als A en B verschillende fasen hebben"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Elke vlakke golf heeft zijn eigen stroom. De interferentie tussen de twee is te zien in de dichtheid, maar niet in de stroom.
+
+<Step title="Het product">
+
+Met $\psi' = \frac{ip}{\hbar}\left(Ae^{ipx/\hbar} - Be^{-ipx/\hbar}\right)$:
+
+<Formula label="Het product dat in de stroom voorkomt" tex="\psi^*\psi' = \frac{ip}{\hbar}\left(|A|^2 - |B|^2 + AB^*e^{2ipx/\hbar} - A^*Be^{-2ipx/\hbar}\right)" cite="mit" at="Problem 6(d), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De stroom">
+
+De laatste twee termen tussen de haakjes zijn $z - z^*$ met $z = AB^*e^{2ipx/\hbar}$, een imaginair getal. Maal $i$ is dat reëel, en het valt weg uit het imaginaire deel. Dus
+
+<Formula label="Stroom van twee tegengestelde vlakke golven" tex="J = \frac{\hbar}{m}\,\text{Im}\left(\psi^*\psi'\right) = \frac{p}{m}\left(|A|^2 - |B|^2\right)" cite="mit" at="Problem 6(d), p. 4 (our own solution)" />
+
+Er zijn geen kruistermen: de stroom is de stroom van de naar rechts lopende golf min die van de naar links lopende golf, elk een dichtheid maal de snelheid $p/m$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De kruistermen moesten wel tegen elkaar wegvallen. Voor een stationaire toestand verandert de dichtheid niet in de tijd, dus de behoudswet geeft $\partial J/\partial x = 0$: de stroom moet bij elke $x$ hetzelfde zijn, en een kruisterm zou oscilleren als $e^{\pm2ipx/\hbar}$. De dichtheid heeft wel zo'n term, $\rho = |A|^2 + |B|^2 + 2\,\text{Re}\left(A^*Be^{-2ipx/\hbar}\right)$: een staand patroon dat niet beweegt. Voor $|A| = |B|$ is de stroom nul, zoals bij de reële golffuncties $\cos(px/\hbar)$ en $\sin(px/\hbar)$. Deze formule is wat reflectie (reflection) en transmissie (transmission) bij verstrooiing (scattering) definieert: de inkomende, gereflecteerde en doorgelaten stromen kun je uit elkaar houden, omdat ze niet mengen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
