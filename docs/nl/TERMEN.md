@@ -3590,6 +3590,29 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 Decimals inside maths keep the English point (the site shows a comma); `{,}` inside maths is only the thousands separator.
 
+## Additions (Account A, 2026-12-04, 8.04 Lectures 5 and 6 and Problem Sets 2 and 3)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| Fourier integral | de integraal van Fourier | decision 1 | schrodinger-equation |
+| canonical commutation relation; matrix mechanics | de kanonieke commutatierelatie; de matrixmechanica | | schrodinger-equation |
+| conditions at infinity | de voorwaarden in het oneindige | as 8.05 | schrodinger-equation |
+| a wavefunction spreads out (in space) | uitgesmeerd / zich verspreiden | "het pakket loopt uit" for spreading in time | schrodinger-equation |
+| all space (under ∫) | `\text{all space}` stays English | subscript words under ∫ or Σ stay English on every Dutch page | schrodinger-equation |
+| overall factor | de totale factor (heeft geen natuurkundige betekenis) | as 8.05 Set 3 | probability-current |
+| conservation of probability | het behoud van waarschijnlijkheid | main list; never "behoud van kans" | probability-current |
+| boundary surface; bounded | het grensoppervlak; begrensd | | probability-current |
+| reflectivity; transmissivity | de reflectiviteit; de transmissiviteit | | 8-04-problem-set-2 |
+| linear optical element | het lineair optisch element | | 8-04-problem-set-2 |
+| geometric sequence (ratio) | de meetkundige rij (de reden) | | 8-04-problem-set-2 |
+| reduced Compton wavelength | de gereduceerde Comptongolflengte | | 8-04-problem-set-2 |
+| time dependence | de tijdafhankelijkheid | without s, as "tijdafhankelijk" | 8-04-problem-set-2 |
+| slot (of a commutator); nested commutators | de plaats (eerste, tweede plaats); geneste commutatoren | | 8-04-problem-set-3 |
+| primed variables; induction | de geaccentueerde variabelen; volledige inductie | | 8-04-problem-set-3 |
+| converse | de omkering | | 8-04-problem-set-3 |
+| Galilean phase factor | de fasefactor van de Galileitransformatie | "volgens Galilei", never "van Galilei" for his physics | 8-04-problem-set-3 |
+| permute cyclically | cyclisch verwisselen | | 8-04-problem-set-3 |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.

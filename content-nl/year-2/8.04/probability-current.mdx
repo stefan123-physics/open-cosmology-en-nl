@@ -1,0 +1,135 @@
+---
+translatedFrom: "c64932310751"
+status: reviewed
+title: Normering, hermitische operatoren en de kansstroom
+summary: "Een golffunctie die eenmaal genormeerd is, blijft genormeerd, omdat de hamiltoniaan een hermitische operator is. De kans in een willekeurig gebied verandert door een kansstroom J, die aan dezelfde behoudswet voldoet als elektrische lading."
+quiz:
+  - question: "Een golffunctie heeft $\\int |\\Psi|^2 dx = N = 4$. Wat is de kansdichtheid om het deeltje bij $x$ te vinden?"
+    choices: ["$|\\Psi|^2/4$", "$|\\Psi|^2$", "$4|\\Psi|^2$", "$|\\Psi|^2/2$"]
+    explanation: "$dP = |\\Psi|^2dx/N$ maakt het totaal 1 zonder te normeren. Anders gezegd: de genormeerde golffunctie is $\\Psi/\\sqrt N = \\Psi/2$, met als kwadraat $|\\Psi|^2/4$."
+  - question: "Welke eigenschap van de hamiltoniaan garandeert dat $\\int |\\Psi|^2 dx$ niet in de tijd verandert?"
+    choices: ["Hij is hermitisch", "Hij is lineair", "Hij bevat een tweede afgeleide", "Hij is reëel"]
+    explanation: "$dN/dt$ is evenredig met $\\int (\\hat H\\Psi)^*\\Psi\\,dx - \\int \\Psi^*\\hat H\\Psi\\,dx$, en dat is nul als je $\\hat H$ van de ene functie naar de andere kunt verplaatsen: de definitie van een hermitische operator."
+  - question: "De kansstroom bij $x = a$ is $+0.2$ per seconde en bij $x = b > a$ is hij $+0.5$ per seconde. Hoe snel verandert de kans om het deeltje tussen $a$ en $b$ te vinden?"
+    choices: ["Ze neemt af met 0,3 per seconde", "Ze neemt toe met 0,3 per seconde", "Ze neemt toe met 0,7 per seconde", "Ze verandert niet"]
+    explanation: "$dP_{ab}/dt = -J(b) + J(a) = -0.5 + 0.2 = -0.3$ per seconde: bij $b$ stroomt meer naar buiten dan er bij $a$ binnenkomt."
+  - question: "Wat zijn de eenheden van de kansstroom in één dimensie?"
+    choices: ["1/tijd", "1/lengte", "lengte/tijd", "1/(tijd × oppervlakte)"]
+    explanation: "In één dimensie heeft $\\Psi$ de eenheid lengte$^{-1/2}$, dus $\\Psi^*\\partial\\Psi/\\partial x$ heeft de eenheid 1/lengte², en $\\hbar/m$ heeft de eenheid lengte²/tijd: $J$ is een kans per tijdseenheid. In drie dimensies is het per tijdseenheid per oppervlakte-eenheid."
+flashcards:
+  - front: "Hermitische operator"
+    back: "$\\hat T$ is hermitisch als $\\int (\\hat T\\Psi_1)^*\\Psi_2\\,dx = \\int \\Psi_1^*\\,\\hat T\\Psi_2\\,dx$ voor alle toegestane $\\Psi_1$, $\\Psi_2$, dat wil zeggen $\\hat T^\\dagger = \\hat T$. Observabelen zijn hermitisch; hun eigenwaarden zijn reëel."
+  - front: "Kansstroom (één dimensie)"
+    back: "$J = \\frac{\\hbar}{m}\\,\\text{Im}\\left(\\Psi^*\\frac{\\partial\\Psi}{\\partial x}\\right)$, met $\\frac{\\partial\\rho}{\\partial t} + \\frac{\\partial J}{\\partial x} = 0$ en $\\rho = |\\Psi|^2$."
+  - front: "Normeerbare golffunctie"
+    back: "Een golffunctie met $\\int |\\Psi|^2 dx = N < \\infty$; door te delen door $\\sqrt N$ normeer je haar. Een vlakke golf is niet normeerbaar, maar superposities van vlakke golven kunnen dat wel zijn."
+leadsTo:
+  - "Golfpakketten, de onbepaaldheid in plaats en impuls, en Fouriertransformaties."
+---
+
+Door de regel van Born (Born's rule) is $|\Psi|^2$ een kansdichtheid (probability density), en kansen moeten samen 1 zijn. Maar de golffunctie (wavefunction) verandert in de tijd volgens de vergelijking van Schrödinger (Schrödinger equation): blijft een golffunctie die genormeerd (normalized) begint, genormeerd? Dit college laat zien dat dat zo is, omdat de hamiltoniaan (Hamiltonian) een hermitische operator (Hermitian operator) is, en vindt onderweg een kansstroom (probability current) die stroomt zoals elektrische lading (electric charge; aantekeningen, pagina's 1–8). (Het materiaal van MIT voor dit college bestaat uit de collegeaantekeningen van Zwiebach, hoofdstuk 6; deze pagina volgt hun volgorde in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## Normering
+
+Voor een deeltje in één dimensie is $dP = |\Psi(x, t)|^2dx$ de kans om het op tijdstip $t$ te vinden in het interval $dx$ rond $x$, dus (aantekeningen, pagina 1, vergelijkingen (1.3)–(1.4))
+
+<Formula label="Normering in één dimensie" tex="\int_{-\infty}^{\infty} \Psi^*(x, t)\,\Psi(x, t)\,dx = 1" cite="mit" at="notes p. 1, eq. (1.4)" />
+
+**Voorwaarden in het oneindige** (aantekeningen, pagina's 1–2). Als $\Psi$ een limiet ongelijk aan nul had voor $x \to \pm\infty$, zou de integraal oneindig zijn. Dus, aangenomen dat de limieten bestaan (kwadratisch integreerbare functies zonder limieten zijn mogelijk, maar lijken in de praktijk niet voor te komen), geldt $\Psi \to 0$ voor $x \to \pm\infty$. Voor de afgeleide naar de plaats is het genoeg dat die daar begrensd (bounded) blijft (vergelijkingen (1.5)–(1.6)).
+
+**De totale factor heeft geen natuurkundige betekenis** (aantekeningen, pagina 2). Als $\Psi$ aan de normering (normalization) voldoet, doet $2\Psi$ dat niet, en dat lijkt in tegenspraak met de eerdere uitspraak dat de totale factor van een golffunctie er natuurkundig niet toe doet. De uitweg: als $\int |\Psi|^2 dx = N$ eindig is maar niet 1, neem dan
+
+<Formula label="Kans met een niet-genormeerde golffunctie" tex="dP = \frac{1}{N}\left|\Psi\right|^2dx, \qquad N = \int dx\left|\Psi\right|^2" cite="mit" at="notes p. 2, eqs. (1.7)–(1.8)" />
+
+dat samen 1 is en niet verandert als je $\Psi$ met een willekeurig getal vermenigvuldigt. Een golffunctie met $N < \infty$ is **normeerbaar** (normalizable), of kwadratisch integreerbaar (square-integrable), en $\Psi/\sqrt N$ is genormeerd (vergelijkingen (1.10)–(1.11)). Sommige nuttige golffuncties zijn niet normeerbaar: de vlakke golf (plane wave) $e^{i(kx - \omega t)}$ heeft overal $|\Psi|^2 = 1$, dus haar integraal is oneindig, en op zichzelf kan ze niet één deeltje voorstellen. Gelukkig kunnen superposities (superpositions) van oneindig veel van zulke golven wel kwadratisch integreerbaar zijn (aantekeningen, pagina 2).
+
+## Blijft de normering behouden?
+
+Definieer de **kansdichtheid** en haar integraal over de hele ruimte (aantekeningen, pagina 3):
+
+<Formula label="Kansdichtheid en totale kans" tex="\rho(x, t) \equiv \Psi^*(x, t)\,\Psi(x, t) = \left|\Psi(x, t)\right|^2, \qquad N(t) \equiv \int_{-\infty}^{\infty} \rho(x, t)\,dx" cite="mit" at="notes p. 3, eqs. (2.3)–(2.4)" />
+
+Als $N(t_0) = 1$, blijft het 1 mits $dN/dt = 0$ op alle tijdstippen, het **behoud van waarschijnlijkheid** (conservation of probability; vergelijking (2.6)). Differentiëren onder het integraalteken en gebruikmaken van de vergelijking van Schrödinger en haar complex geconjugeerde (complex conjugate),
+
+<Formula label="De vergelijking en haar complex geconjugeerde" tex="\frac{\partial\Psi}{\partial t} = -\frac{i}{\hbar}\hat H\Psi, \qquad \frac{\partial\Psi^*}{\partial t} = \frac{i}{\hbar}\left(\hat H\Psi\right)^*" cite="mit" at="notes p. 3, eqs. (2.8)–(2.9)" />
+
+geeft (aantekeningen, pagina 4)
+
+<Formula label="Hoe snel de totale kans verandert" tex="\frac{dN}{dt} = \frac{i}{\hbar}\left(\int_{-\infty}^{\infty}\left(\hat H\Psi\right)^*\Psi\,dx - \int_{-\infty}^{\infty}\Psi^*\left(\hat H\Psi\right)dx\right)" cite="mit" at="notes p. 4, eq. (2.10)" />
+
+De kans blijft dus behouden als je $\hat H$ kunt verplaatsen van de eerste functie naar de tweede zonder dat de integraal verandert. Dat is precies de eigenschap die een **hermitische operator** definieert (aantekeningen, pagina 4):
+
+<Formula label="Hermitische operator" tex="\int_{-\infty}^{\infty}\left(\hat H\Psi_1\right)^*\Psi_2\,dx = \int_{-\infty}^{\infty}\Psi_1^*\left(\hat H\Psi_2\right)dx" cite="mit" at="notes p. 4, eq. (2.12)" />
+
+voor elk tweetal golffuncties dat aan de voorwaarden in het oneindige voldoet; met $\Psi_1 = \Psi_2 = \Psi$ is dat precies wat nodig is.
+
+**De hermitisch geconjugeerde** (aantekeningen, pagina 4). Voor elke lineaire operator (linear operator) $\hat T$ is de hermitisch geconjugeerde (Hermitian conjugate) $\hat T^\dagger$ de lineaire operator die je definieert door de werking naar de eerste functie te verplaatsen:
+
+<Formula label="Hermitisch geconjugeerde" tex="\int_{-\infty}^{\infty}\Psi_1^*\left(\hat T\Psi_2\right)dx = \int_{-\infty}^{\infty}\left(\hat T^\dagger\Psi_1\right)^*\Psi_2\,dx" cite="mit" at="notes p. 4, eq. (2.13)" />
+
+en $\hat T$ is hermitisch als $\hat T^\dagger = \hat T$ (vergelijking (2.14)). Hermitische operatoren zijn enorm belangrijk: hun eigenwaarden (eigenvalues) zijn reëel, hun eigentoestanden (eigenstates) kun je zo kiezen dat ze een orthonormale basis (orthonormal basis) vormen, en elke observabele (observable) in de quantummechanica (quantum mechanics) wordt door zo'n operator voorgesteld, met zijn eigenwaarden als de mogelijke uitkomsten van een meting (aantekeningen, pagina 4). De vraag of de normering behouden blijft, is geworden: is $\hat H$ hermitisch?
+
+## De kansstroom
+
+De integrand van $dN/dt$ is $\partial\rho/\partial t$. Met de expliciete hamiltoniaan vallen de termen met de potentiaal tegen elkaar weg (voor een reële potentiaal), en blijven alleen tweede afgeleiden over (aantekeningen, pagina 5, vergelijkingen (3.1)–(3.2)). Die combinatie blijkt een totale afgeleide (total derivative) te zijn:
+
+<Formula label="Een totale afgeleide" tex="\frac{\partial\rho}{\partial t} = -\frac{\hbar}{2im}\frac{\partial}{\partial x}\left(\Psi^*\frac{\partial\Psi}{\partial x} - \Psi\frac{\partial\Psi^*}{\partial x}\right) = -\frac{\partial}{\partial x}\left(\frac{\hbar}{m}\,\text{Im}\left(\Psi^*\frac{\partial\Psi}{\partial x}\right)\right)" cite="mit" at="notes p. 5, eq. (3.3)" />
+
+met $z - z^* = 2i\,\text{Im}\,z$. Dit heeft de vorm van een behoudswet (conservation law), zoals die van elektrische lading, $\partial\rho/\partial t + \partial J/\partial x = 0$, met de **kansstroom** (aantekeningen, pagina 5)
+
+<Formula label="Kansstroom" tex="J(x, t) \equiv \frac{\hbar}{m}\,\text{Im}\left(\Psi^*\frac{\partial\Psi}{\partial x}\right), \qquad \frac{\partial\rho}{\partial t} + \frac{\partial J}{\partial x} = 0" cite="mit" at="notes p. 5, eqs. (3.4)–(3.6)" />
+
+**Eenheden** (aantekeningen, pagina 6). In één dimensie heeft $\int dx\,|\Psi|^2$ geen eenheid, dus $\Psi$ heeft de eenheid $L^{-1/2}$ (in $d$ dimensies $L^{-d/2}$). Dan heeft $\Psi^*\partial\Psi/\partial x$ de eenheid $1/L^2$, en $\hbar/m$ de eenheid $L^2/T$, dus $J$ heeft de eenheid $1/T$: een kans per tijdseenheid (vergelijkingen (3.7)–(3.8)).
+
+**Eindelijk behoud** (aantekeningen, pagina 6). Integreer de behoudswet over alle $x$:
+
+<Formula label="De totale kans blijft behouden" tex="\frac{dN}{dt} = \int_{-\infty}^{\infty}\frac{\partial\rho}{\partial t}\,dx = -\int_{-\infty}^{\infty}\frac{\partial J}{\partial x}\,dx = -\left(J(\infty, t) - J(-\infty, t)\right) = 0" cite="mit" at="notes p. 6, eqs. (3.9)–(3.11)" />
+
+De stroom is nul in het oneindige, omdat $\Psi \to 0$ daar terwijl $\partial\Psi/\partial x$ begrensd blijft. Dus $dN/dt = 0$: de voorwaarde op $\hat H$ die hierboven werd gevonden, geldt voor deze golffuncties, en de normering blijft behouden.
+
+**De kans in een segment** (aantekeningen, pagina 6). De kans om het deeltje in $[a, b]$ te vinden is $P_{ab} = \int_a^b \rho\,dx$, en
+
+<Formula label="Stroming door de uiteinden van een segment" tex="\frac{dP_{ab}}{dt} = -\int_a^b\frac{\partial J}{\partial x}\,dx = -J(b, t) + J(a, t)" cite="mit" at="notes p. 6, eq. (3.13)" />
+
+De kans binnenin verandert alleen door stroming door de uiteinden: een positieve stroom bij $b$ voert kans naar buiten, en een positieve stroom bij $a$ brengt haar naar binnen.
+
+<Plot variable="x" domain={[-3, 3]} range={[0, 1.2]} xLabel="x / a" yLabel="a |Ψ|²"
+  curves={[
+    { expr: "exp(-2*abs(x))", label: "a |Ψ|²" }
+  ]}
+  points={[{ x: -1, y: 0.1353, label: "x = −a" }, { x: 1, y: 0.1353, label: "x = a" }]}
+  caption="Het eigen voorbeeld van deze pagina: de genormeerde dichtheid van $\Psi = e^{-|x|/a}/\sqrt a$, berekend uit de formule. De oppervlakte onder de kromme is 1; het deel tussen $-a$ en $a$ is $1 - e^{-2} \approx 0.865$." />
+
+## Drie dimensies, en de analogie met lading
+
+Dezelfde weg (in de cursus een huiswerkopgave) geeft in drie dimensies volgens de aantekeningen (pagina 7)
+
+<Formula label="Dichtheid en stroom in drie dimensies" tex="\rho = \left|\Psi\right|^2, \qquad \vec J = \frac{\hbar}{m}\,\text{Im}\left(\Psi^*\nabla\Psi\right), \qquad \frac{\partial\rho}{\partial t} + \nabla\cdot\vec J = 0" cite="mit" at="notes p. 7, eqs. (4.1)–(4.2)" />
+
+Nu heeft $\Psi$ de eenheid $L^{-3/2}$ en is $\vec J$ een kans per tijdseenheid per oppervlakte-eenheid (vergelijkingen (4.3)–(4.4)). Voor een vast gebied $V$ met grensoppervlak (boundary surface) $S$ verandert de kans $Q_V = \int_V \rho\,d^3x$ om het deeltje erin te vinden als (aantekeningen, pagina 7)
+
+<Formula label="Flux door de rand" tex="\frac{dQ_V}{dt} = -\int_V \nabla\cdot\vec J\,d^3x = -\oint_S \vec J\cdot d\vec a" cite="mit" at="notes p. 7, eqs. (4.6)–(4.7)" />
+
+volgens de stelling van Gauss (Gauss's theorem): kans verlaat een gebied alleen door over de rand ervan te stromen. Dit is een volmaakte analogie met het elektromagnetisme (electromagnetism), waar de ladingsdichtheid (charge density), de lading in een volume en de stroomdichtheid (current density) aan dezelfde wet voldoen; in de quantummechanica is het kans die stroomt (aantekeningen, pagina's 7–8).
+
+<WorkedExample title="Normeren en stroming meten">
+<Problem>
+(a) Normeer $\Psi(x) = Ce^{-|x|/a}$ en bepaal de kans dat het deeltje op hoogstens een afstand $a$ van de oorsprong is. (b) Bepaal de stroom van de vlakke golf $Ae^{ikx}$, en de waarde ervan voor een elektron met $|A|^2 = 1\ \text{m}^{-1}$ en $k = 1.0 \times 10^{10}\ \text{m}^{-1}$ ($\hbar = 1.0546 \times 10^{-34}$ J s, $m_e = 9.109 \times 10^{-31}$ kg). (c) Bepaal de stroom van $Ae^{ikx} + Be^{-ikx}$ met $A$ en $B$ reëel.
+</Problem>
+<Step title="(a) Normering">
+$\int_{-\infty}^{\infty} e^{-2|x|/a}dx = 2 \times \frac{a}{2} = a$, dus $|C|^2a = 1$ en $C = 1/\sqrt a$. De kans op hoogstens een afstand $a$ van de oorsprong is $\frac{2}{a}\int_0^a e^{-2x/a}dx = 1 - e^{-2} \approx 0.865$.
+</Step>
+<Step title="(b) Een vlakke golf">
+$\Psi^*\partial\Psi/\partial x = ik|A|^2$, met als imaginair deel (imaginary part) $k|A|^2$, dus $J = \frac{\hbar k}{m}|A|^2$: de dichtheid maal de snelheid $p/m$, zoals bij een stromende vloeistof. Hier is $\hbar k/m_e \approx 1.16 \times 10^6$ m/s, dus $J \approx 1.16 \times 10^6$ per seconde.
+</Step>
+<Step title="(c) Twee golven">
+$\Psi^*\partial\Psi/\partial x = ik\left(Ae^{-ikx} + Be^{ikx}\right)\left(Ae^{ikx} - Be^{-ikx}\right) = ik\left(A^2 - B^2\right) + ikAB\left(e^{2ikx} - e^{-2ikx}\right)$. De laatste term is $ik \times 2iAB\sin 2kx$, en die is reëel, dus $J = \frac{\hbar k}{m}\left(A^2 - B^2\right)$: de stroming naar rechts min de stroming naar links. Een staande golf (standing wave), $A = B$, voert geen stroom.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Golffuncties moeten in het oneindige nul worden; als $N = \int |\Psi|^2dx$ eindig is, geldt $dP = |\Psi|^2dx/N$, en de totale factor heeft geen natuurkundige betekenis.
+- De normering blijft in de tijd behouden omdat de hamiltoniaan hermitisch is: $\int (\hat H\Psi_1)^*\Psi_2\,dx = \int \Psi_1^*\hat H\Psi_2\,dx$.
+- Observabelen zijn hermitische operatoren, met reële eigenwaarden.
+- De kansstroom $J = \frac{\hbar}{m}\text{Im}\left(\Psi^*\frac{\partial\Psi}{\partial x}\right)$ voldoet aan $\frac{\partial\rho}{\partial t} + \frac{\partial J}{\partial x} = 0$; in drie dimensies aan $\frac{\partial\rho}{\partial t} + \nabla\cdot\vec J = 0$, net als elektrische lading.
