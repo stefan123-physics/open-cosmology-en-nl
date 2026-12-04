@@ -4185,7 +4185,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, Ferreras)
 
-Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 2.6. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
+Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 2.6 and Practice Set 1. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4212,3 +4212,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | MACHOs; MACHO collaboration; brown dwarfs; stellar remnants | "MACHO's genoemd, wat staat voor zware astrofysische compacte halo-objecten (…)"; het MACHO-samenwerkingsverband; bruine dwergen; restanten van sterren | | weak-lensing-and-machos |
 | microlensing event; light curve; Einstein-radius crossing time; point lens; position on the sky | de microlensgebeurtenis; de lichtkromme; de oversteektijd van de Einsteinstraal; de puntlens; de plaats (ware / waargenomen plaats) | | weak-lensing-and-machos |
 | "brighter by a factor of 1.34" | 1,34 keer zo helder | | weak-lensing-and-machos |
+| King model(s); core radius; central velocity dispersion / density; plane of the sky | het Kingmodel / de Kingmodellen; de kernstraal; de centrale snelheidsdispersie / dichtheid; het hemelvlak | | ferreras-problem-set-1 |
+| deproject; linear projection; surface term; (radial) critical curve | deprojecteren; de lineaire projectie; de oppervlakteterm; de (radiale) kritieke kromme | | ferreras-problem-set-1 |
+| magnitude difference; "1.6 magnitudes"; giant phases; low-mass / massive stars | het magnitudeverschil; 1,6 magnitude; de reuzenfasen; sterren met lage massa / zware sterren | | ferreras-problem-set-1 |
+| isothermal fall-off; upper estimate; shallow inner profile; split into two images | de isotherme afname; een schatting aan de hoge kant (naar boven afschatten); een vlak binnenprofiel; in twee beelden gesplitst | | ferreras-problem-set-1 |
