@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 13 and Problem Sets 1 to 5 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 13 and Problem Sets 1 to 6 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3700,5 +3700,14 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | canonical momentum | de kanonieke impuls | k, as every Dutch page spells kanoniek; the main-list rows "canonieke impuls" need aligning (change request to Account A) | charged-particles-em-fields-gauge-invariance |
 | Wilson loops; U(1) gauge theory; monopole problem | de Wilsonlussen; de U(1)-ijktheorie; het monopoolprobleem | | charged-particles-em-fields-gauge-invariance |
 | the converse need not hold; acquires a phase | het omgekeerde hoeft niet te gelden; krijgt een fase erbij | never "kan falen", never "verandert met een fase" | charged-particles-em-fields-gauge-invariance |
+| classical radiation damping time; Larmor formula | de klassieke stralingsdempingstijd; de formule van Larmor | | 8-06-problem-set-6 |
+| electric dipole approximation; one electric-dipole photon | de elektrische-dipoolbenadering; één foton van een elektrische-dipoolovergang | | 8-06-problem-set-6 |
+| density of final states / density of states | de dichtheid van eindtoestanden / de toestandsdichtheid | | 8-06-problem-set-6 |
+| decay route; crossover; dip (of a well) | de vervalroute ("het vervalkanaal" stays for decay channel); het omslagpunt; de kuil | | 8-06-problem-set-6 |
+| Balmer series | de reeks van Balmer | decision 1; "de Balmerlijn" for one line | 8-06-problem-set-6 |
+| pure number; heat bath; equipartition energy | het dimensieloze getal; het warmtebad; de equipartitie-energie | | 8-06-problem-set-6 |
+| prefactor; boundary terms; integrate by parts | de voorfactor; de randtermen; partieel integreren | | 8-06-problem-set-6 |
+| reduced mass; nuclear charge; X-ray range | de gereduceerde massa; de kernlading; het röntgengebied | | 8-06-problem-set-6 |
+| mean square acceleration; corner (kink) of a function | het gemiddelde kwadraat van de versnelling; de knik | never "gemiddelde kwadratische versnelling", never "hoek" for a kink | 8-06-problem-set-6 |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
