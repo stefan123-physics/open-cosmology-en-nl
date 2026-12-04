@@ -4065,7 +4065,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 6 and Problem Set 1. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 8 and Problem Sets 1 and 2. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4101,3 +4101,12 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | warped and flared (disc) | kromgetrokken en naar buiten toe dikker | | 8-902-problem-set-1 |
 | scatter by x; uncertain by x | een spreiding van x; een onzekerheid van x | never "spreiden met", "onzeker met" | 8-902-problem-set-1 |
 | arcsec in unit attributes / "mag/arcsec²" | kept as unit symbols; "boogseconden" in prose and labels | | 8-902-problem-set-1 |
+| apocentre / pericentre; radial period; turning radii | het apocentrum / het pericentrum; de radiale periode; de keerpuntstralen | | 8-902-problem-set-2 |
+| leapfrog (kick, drift, kick); error control; time step | de leapfrogmethode (tik, verschuiving, tik); de foutbeheersing; de tijdstap | | 8-902-problem-set-2 |
+| Mestel potential; epicycle approximation; Kepler ellipse; sheet (mass layer); slip (in a sheet) | de Mestelpotentiaal; de epicykelbenadering; de Keplerellips; de laag; de verschrijving | | 8-902-problem-set-2 |
+| "the potential that a mass distribution produces" | de potentiaal die door een massaverdeling wordt opgewekt | never "die een massaverdeling opwekt" (reversed) | 8-902-problem-set-2 |
+| Jeans swindle; closed box; instantaneous recycling | de Jeanszwendel; de gesloten doos / het gesloten-doosmodel; het directe hergebruik | main-list "?" rows settled | stability-jeans-toomre, stellar-populations-chemical-evolution |
+| patch (of a disc); Toomre parameter / instability; beam smearing | het schijfstuk; de Toomreparameter / de Toomre-instabiliteit; de bundelversmering | | stability-jeans-toomre |
+| star formation history; present-day mass function; clumping; coeval population | de stervormingsgeschiedenis; de huidige massafunctie; de klonterigheid; de even oude populatie | | stellar-populations-chemical-evolution |
+| turnoff mass; remnant; core-collapse supernovae; yield; return fraction | de afbuigmassa; het restant; supernovae door kerninstorting; de opbrengst; de teruggegeven fractie | | stellar-populations-chemical-evolution |
+| burning rate; mass inflow / outflow rate; return rate | de verbrandingssnelheid; de instroom / de uitstroom; de teruggave (per tijdseenheid) | never "tempo" for a rate | stellar-populations-chemical-evolution |
