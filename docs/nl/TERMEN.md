@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 17 and Problem Sets 1 to 6 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 17 and Problem Sets 1 to 7 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3732,5 +3732,14 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | energy / mass scales; electron cloud; hydrogen molecular ion | de energieschalen / de massaschalen; de elektronenwolk; het waterstofmolecuulion | | berry-phase-molecules-energy-scales |
 | unstable equilibrium; hierarchy; recitation; observation (remark) | het labiele evenwicht; de rangorde; het werkcollege; de opmerking | | berry-phase-molecules-energy-scales |
 | Born–Oppenheimer approximation | de benadering van Born en Oppenheimer | decision 2; main-list row "Born-Oppenheimerbenadering ?" needs aligning (change request to Account A) | berry-phase-molecules-energy-scales |
+| circular gauge; gauge covariant; covariant derivative identity | de cirkelvormige ijk (MIT's name); ijkcovariant; de formule voor de covariante afgeleide | | 8-06-problem-set-7 |
+| sense of an orbit | de draaizin | owner to settle against 8.05 "zin" and 8.03 "draairichting" | 8-06-problem-set-7 |
+| fractional / integer part; "from 0 up to, but not including, 1" | het gebroken / gehele deel; ten minste 0 en kleiner dan 1 | | 8-06-problem-set-7 |
+| zero of a field; hole in a trap | het nulpunt; het gat in de val | | 8-06-problem-set-7 |
+| magnetic trap / trapping force / trapping potential / trapped state; flip a spin | de magnetische val / de vangkracht / de vangpotentiaal / de gevangen toestand; omklappen | | 8-06-problem-set-7 |
+| rms speed | de wortel uit het gemiddelde kwadraat van de snelheid | "effectieve waarde" only for alternating current | 8-06-problem-set-7 |
+| precession rate / frequency | de hoeksnelheid van de precessie / de precessiefrequentie | | 8-06-problem-set-7 |
+| Aharonov–Bohm effect / interference pattern; Runge–Kutta solver | het effect / het interferentiepatroon van Aharonov en Bohm; de methode van Runge en Kutta | | 8-06-problem-set-7 |
+| diabatic basis; a crossing that is not avoided; zero-point term; companion amplitude | de diabatische basis; de niet-vermeden kruising; de nulpuntsterm; de bijbehorende amplitude | | 8-06-problem-set-7 |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
