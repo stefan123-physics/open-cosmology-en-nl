@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 13 and Problem Sets 1 to 6 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 15 and Problem Sets 1 to 6 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3709,5 +3709,16 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | prefactor; boundary terms; integrate by parts | de voorfactor; de randtermen; partieel integreren | | 8-06-problem-set-6 |
 | reduced mass; nuclear charge; X-ray range | de gereduceerde massa; de kernlading; het röntgengebied | | 8-06-problem-set-6 |
 | mean square acceleration; corner (kink) of a function | het gemiddelde kwadraat van de versnelling; de knik | never "gemiddelde kwadratische versnelling", never "hoek" for a kink | 8-06-problem-set-6 |
+| gauge parameter; flux quantization / flux quantum | de ijkparameter; de fluxquantisatie / het fluxquantum | | gauge-invariance-flux-quantization-landau-levels |
+| single-valued; magnetic length; four-vector / four-potential | eenduidig; de magnetische lengte; de viervector / de vierpotentiaal | | gauge-invariance-flux-quantization-landau-levels |
+| Dirac string; patches (Wu–Yang) | de Diracsnaar (where named; "een snaar van singuliere punten" where only described); de gebieden | | gauge-invariance-flux-quantization-landau-levels |
+| differ by a gauge transformation; fails / passes this test | door een ijktransformatie in elkaar overgaan; zakt / slaagt voor deze toets | | gauge-invariance-flux-quantization-landau-levels |
+| condensed matter physics; finite sample; superconductor; charge carriers | de fysica van de gecondenseerde materie; het eindige monster; de supergeleider; de ladingsdragers | | gauge-invariance-flux-quantization-landau-levels |
+| rate of change | de veranderingssnelheid | main list; "… per tijdseenheid" only for probabilities and counts | adiabatic-invariants-classical-quantum |
+| adiabatic invariant; instantaneous eigenstate; auxiliary states | de adiabatische invariant; de momentane eigentoestand; de hulptoestanden | | adiabatic-invariants-classical-quantum |
+| phase plane; semi-axes; contour integral; time scale | het fasevlak; de halve assen; de contourintegraal; de tijdschaal | | adiabatic-invariants-classical-quantum |
+| Bohr–Sommerfeld quantization rule / condition | de quantisatieregel / quantisatievoorwaarde van Bohr en Sommerfeld | | adiabatic-invariants-classical-quantum |
+| bob; amplitude (small oscillations); black-body spectrum | het slingergewicht; de uitslag / kleine uitwijkingen; het zwartelichaamsspectrum | | adiabatic-invariants-classical-quantum |
+| "-fold"; "goes like" | "met een factor van ongeveer …"; "verloopt als" | never "… keer uitgerekt" | adiabatic-invariants-classical-quantum |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
