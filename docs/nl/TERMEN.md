@@ -4062,3 +4062,31 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | mean square distance; Maxwell–Boltzmann statistics; dot product | het gemiddelde kwadraat van de afstand; de statistiek van Maxwell en Boltzmann; het scalair product (uninflected, the site's fixed form) | | 8-06-problem-set-9 |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
+
+## Additions (Account A, 2026-12-04, 8.07 Lecture Notes 9 and 10 and Problem Sets 5 and 6)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| balls and dividers (counting) | ballen en schotjes | "ballen in hoeden" for Guth's picture | traceless-tensors-legendre-polynomials |
+| second-order linear (differential) equation | de lineaire differentiaalvergelijking van de tweede orde | never "tweedeordevergelijking" (reads like tweedegraadsvergelijking) | traceless-tensors-legendre-polynomials |
+| vector spherical harmonics; special functions | de vectorbolfuncties; de speciale functies | | traceless-tensors-legendre-polynomials |
+| write-up | de uitgeschreven behandeling | "uitwerking" is Solution | traceless-tensors-legendre-polynomials |
+| source point; direction of observation | het bronpunt; de waarneemrichting | | multipole-expansion-traceless-tensors |
+| derivative tensor; quadrupole moment tensor | de afgeleidetensor; de quadrupoolmomenttensor | | multipole-expansion-traceless-tensors |
+| contract with (an index) | contraheren met | never "sommeren tegen" | multipole-expansion-traceless-tensors |
+| integrate against | vermenigvuldigen met … en integreren | never "integreren tegen" | magnetic-multipole-expansion-dipoles |
+| neutral hydrogen | het neutrale waterstof | het-word | magnetic-multipole-expansion-dipoles |
+| magnetostatics; current conservation | de magnetostatica; het behoud van stroom | | magnetic-multipole-expansion-dipoles |
+| volume current density; free current | de volumestroomdichtheid; de vrije stroom | | magnetic-multipole-expansion-dipoles |
+| dipole-dipole interaction; 21 cm splitting | de dipool-dipoolwisselwerking; de 21 cm-opsplitsing | | magnetic-multipole-expansion-dipoles |
+| aligned / antialigned | gelijkgericht / tegengesteld gericht | | magnetic-multipole-expansion-dipoles |
+| script letter; boxed | de schrijfletter; omkaderd | | magnetic-multipole-expansion-dipoles |
+| octopole (term, moment) | de octupool (octupoolterm, octupoolmoment) | the English pages spell "octopole" | 8-07-problem-set-5 |
+| average-field theorem; polar component | de stelling van het gemiddelde veld; de polaire component | never "poolcomponent" | 8-07-problem-set-5 |
+| bound (estimate); net charge | de afschatting; de nettolading | | 8-07-problem-set-5 |
+| polarizability; rigid electron cloud | de polariseerbaarheid; de starre elektronenwolk | | 8-07-problem-set-6 |
+| small-gap approximation | de benadering van een smalle spleet | | 8-07-problem-set-6 |
+| to balance (charges summing to zero) | compenseren | not "in evenwicht houden" | 8-07-problem-set-6 |
+| couple; lever arm; spin (of a dipole) | het krachtenpaar; de arm; het eigen impulsmoment (spin) | | 8-07-problem-set-6 |
+| hemispherical capacitor; wafer (cavity) | de halve bolcondensator; het dunne platte schijfje | | 8-07-problem-set-6 |
+| dielectric slab | de diëlektrische plaat | "de plak" is a slab of charge | 8-07-problem-set-6 |

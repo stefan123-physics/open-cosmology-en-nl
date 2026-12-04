@@ -1,0 +1,862 @@
+---
+translatedFrom: "7aeeaefb23dd"
+status: reviewed
+title: "Opgavenset 5: Een geladen schijf, quadrupool- en octupoolmomenten, bolfuncties uit spoorloze tensoren en het exacte veld van een dipool"
+summary: "Vier opgaven over de multipoolontwikkeling en haar gereedschap. De potentiaal en de capaciteit van een dunne geleidende schijf die op een vaste potentiaal gehouden wordt; de quadrupool- en octupoolterm van de multipoolontwikkeling als spoorloze symmetrische tensoren; de standaardbolfuncties en de Legendrepolynomen opgebouwd uit spoorloze symmetrische tensoren; en het veld van een ideale elektrische dipool, met de term met de deltafunctie in zijn middelpunt, eerst gevonden uit het gemiddelde veld over een bol en daarna, als bonus, uit de theorie van de distributies."
+---
+
+Deze set oefent de multipoolontwikkeling (multipole expansion) en het gereedschap erachter: de Legendrereeks (Legendre series) van [collegeaantekeningen 7](/courses/8-07/spherical-shell-circular-hole), de bolfuncties (spherical harmonics) opgebouwd uit spoorloze symmetrische tensoren (traceless symmetric tensors) in [collegeaantekeningen 8](/courses/8-07/spherical-harmonics-from-traceless-tensors), en de [multipoolontwikkeling met spoorloze symmetrische tensoren](/courses/8-07/multipole-expansion-traceless-tensors) van collegeaantekeningen 9. De opgaven volgen Problem Set 5 van MIT (het herziene blad van 11 oktober 2012, dat een factor in zijn vergelijking (4.12) verbetert), in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier hebben wij zelf geschreven.
+
+Een aantal dingen verschilt van het blad van MIT. De inleverdatum en de leesopdracht zijn weggelaten. **Opgave 1 van MIT** (een bol met tegengesteld geladen halve bollen, 15 punten) was doorgeschoven uit Problem Set 4, en onze Opgavenset 4 heeft haar al als [Opgave 5](/courses/8-07/8-07-problem-set-4#p5): ze wordt hier niet herhaald, en de opgaven hieronder houden de nummers 2 tot en met 5 van MIT. Opgaven 3 en 5 van MIT zijn alleen verwijzingen naar opgaven in een leerboek (Griffiths), met hun nummer, en een paar regels eigen advies van MIT. Het leerboek wordt hier niet gebruikt: **Opgave 3 en de onderdelen (a) en (b) van Opgave 5 zijn onze eigen opgaven** over de onderwerpen die de titels van MIT noemen (de quadrupoolterm (quadrupole term) en de octupoolterm (octopole term) van de multipoolontwikkeling, en het exacte veld van een elektrische dipool), met de punten van MIT; het advies van MIT is behouden, in onze woorden. Opgave 2 (volgens MIT gebaseerd op een opgave uit het leerboek van Jackson, dat hier ook niet gebruikt wordt), Opgave 4 en het bonusonderdeel (c) van Opgave 5 staan volledig op het blad van MIT en worden hier gegeven zoals MIT ze stelt. Waar MIT vraagt te vergelijken met een tabel in het leerboek (Opgave 4(c)), wordt hier vergeleken met de formule van Rodrigues (Rodrigues' formula) uit collegeaantekeningen 8. In Opgave 5(c) heet de testfunctie (test function) hier $g$ (MIT schrijft $\varphi$), zodat $\phi$ de azimutale hoek (azimuthal angle) kan blijven, en de langere naam die MIT gebruikt voor de afgeleide van de distributie (distribution), namelijk een F met de index ∂ᵢV_dip, is ingekort tot $F_i$.
+
+De meeste onderdelen van MIT vragen iets aan te tonen, en dat kan geen vak controleren. Om toch iets te kunnen controleren, zijn sommige vakken onze toevoeging, elk als zodanig aangegeven in zijn onderdeel: het vak voor de constante $A$ en het vak voor de potentiaal op de as in Opgave 2(a), en het getalvak van Opgave 2(b); het getalvak $d_{31}$ van Opgave 4(a) en het getalvak van Opgave 4(b); en het keuzevak van Opgave 5(c). De vakken van Opgave 3 en van Opgave 5(a) en (b) horen bij onze eigen opgaven. De andere vakken controleren wat MIT vraagt. De eerste pagina van het blad heeft geen gedrukt nummer; "p. 1" hieronder betekent die pagina, en "p. 2" tot en met "p. 5" zijn de gedrukte nummers van de andere.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de marge die ernaast staat. Een formulevak neemt gewone tekst aan, bijvoorbeeld `V0*R/(2*z)`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Schrijf de symbolen precies zoals het vak ze noemt: `pi` staat voor $\pi$, `eps0` voor $\varepsilon_0$, `th` voor $\theta$, en `V0` voor $V_0$; de andere letters (`R`, `z`, `q`, `d`, `r`, `p`, `x`) typ je zoals ze zijn.
+
+MIT geeft de punten per opgave: 20 voor Opgave 2, 20 voor Opgave 3, 20 voor Opgave 4 en 15 voor Opgave 5, samen 75 punten hier (het blad van MIT heeft er 90 met Opgave 1), plus 10 bonuspunten voor Opgave 5(c), die hier facultatief is. De verdelingen over de onderdelen zijn van ons. Onderdelen waarin je iets moet aantonen, hebben geen vak, of alleen een klein vak: open de uitwerking en kijk je werk zelf na. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de collegeaantekeningen. $V$ is de elektrische potentiaal (electric potential), $\vec E = -\nabla V$ is het veld, en $\varepsilon_0$ is de elektrische veldconstante (electric constant). In bolcoördinaten (spherical coordinates) is $r$ de afstand tot de oorsprong, $\theta$ de hoek met de $z$-as en $\phi$ de hoek eromheen; $\hat n$ is de eenheidsvector (unit vector) in de richting $(\theta, \phi)$. $P_\ell$ is het Legendrepolynoom (Legendre polynomial) van graad (degree) $\ell$ en $Y_{\ell m}$ de standaardbolfunctie (standard spherical harmonic). Accolades $\{\ \}$ om een product van vectoren betekenen het spoorloze symmetrische deel (traceless symmetric part) ervan, en over herhaalde indices wordt gesommeerd van 1 tot en met 3.
+
+## Opgave 2
+
+<Exercise id="p2" title="Een cirkelvormige schijf op een vaste potentiaal" points={20} mit="Problem 2">
+
+Een dunne, platte geleidende schijf met straal $R$ ligt in het $xy$-vlak, met haar middelpunt in de oorsprong. Ze wordt op de potentiaal $V_0$ gehouden, met $V = 0$ ver weg. Laat $s$ de afstand van een punt van de schijf tot haar middelpunt zijn, en laat $\sigma(s)$ de lading per oppervlakte-eenheid van de schijf zijn, met haar beide zijvlakken samen geteld.
+
+<Part label="a" points={14}>
+
+Je mag aannemen dat de ladingsdichtheid (charge density) van een schijf op een vaste potentiaal de vorm heeft
+
+<Formula label="De ladingsdichtheid van de schijf" tex="\sigma(s) = \frac{A}{\sqrt{R^2 - s^2}}" cite="mit" at="Problem 2(a), p. 1" />
+
+met $A$ een constante. Toon aan dat buiten de bol met straal $R$ om het middelpunt, dus voor $r > R$, de potentiaal gelijk is aan
+
+<Formula label="De potentiaal buiten de schijf" tex="V(r, \theta) = \frac{2V_0}{\pi}\,\frac{R}{r}\sum_{\ell = 0}^{\infty}\frac{(-1)^\ell}{2\ell + 1}\left(\frac{R}{r}\right)^{2\ell}P_{2\ell}(\cos\theta)" cite="mit" at="Problem 2(a), p. 1" />
+
+De hint van MIT: bepaal eerst de potentiaal (of het veld) op de $z$-as, en gebruik dan wat je weet over de algemene oplossing van de vergelijking van Laplace (Laplace's equation) om de afhankelijkheid van de hoek erbij te halen.
+
+De twee vakken zijn onze toevoeging. Het eerste vraagt $A$ uitgedrukt in $V_0$; het tweede de potentiaal op de positieve $z$-as, op de hoogte $z > 0$, in gesloten vorm.
+
+<Hint>
+
+Op de as ligt elke ring van de schijf, met straal $s$ en breedte $ds$, op dezelfde afstand $\sqrt{s^2 + z^2}$ van het punt. Tel de potentialen van de ringen op.
+
+</Hint>
+
+<Hint>
+
+In de integraal over $s$ maakt de substitutie $u = s^2$ van de integrand $1/\sqrt{(R^2 - u)(u + z^2)}$, op een constante na. De integraal daarvan is een arctangens (inverse tangent).
+
+</Hint>
+
+<Hint>
+
+Het middelpunt van de schijf, $z \to 0$, is een punt van de geleider, dus de potentiaal is daar $V_0$. Dat legt $A$ vast. Ontwikkel voor $z > R$ de arctangens in machten van $R/z$.
+
+</Hint>
+
+<Hint>
+
+Buiten de bol $r = R$ is geen lading, $V$ verdwijnt ver weg en niets hangt af van $\phi$, dus $V$ is een Legendrereeks met alleen de termen $B_\ell/r^{\ell + 1}$. Op de positieve as is elke $P_\ell(1) = 1$. Vergelijk de twee reeksen op de as term voor term.
+
+</Hint>
+
+<Answer id="p2-a" label="$A =$" expr="4*eps0*V0/pi"
+  vars={{ eps0: [0.5, 2], V0: [1, 3] }}
+  names={{ eps0: "\\varepsilon_0", V0: "V_0" }}
+  mistakes={[
+    { expr: "2*eps0*V0/pi", hint: "Met deze A komt de potentiaal in het middelpunt van de schijf, (A/2ε₀)(π/2), uit op V₀/2, niet op V₀." },
+    { expr: "eps0*V0", hint: "Met deze A komt de potentiaal in het middelpunt van de schijf, (A/2ε₀)(π/2), uit op πV₀/4, niet op V₀. De integraal over de schijf geeft een factor π/2 waardoor gedeeld moet worden." }
+  ]} />
+
+<Answer id="p2-axis" label="$V(z)$ op de positieve $z$-as $=$" expr="2*V0/pi*atan(R/z)"
+  vars={{ V0: [1, 3], R: [0.5, 2], z: [0.3, 3] }}
+  names={{ V0: "V_0", R: "R", z: "z" }}
+  mistakes={[
+    { expr: "V0/pi*atan(R/z)", hint: "Als z naar 0 gaat, gaat dit naar V₀/2, maar het middelpunt van de schijf staat op V₀." },
+    { expr: "2*V0/pi*atan(z/R)", hint: "Dit groeit met z en is nul bij de schijf. De potentiaal moet V₀ zijn bij de schijf en ver weg naar nul gaan." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Op de as is de potentiaal één integraal over ringen, die in gesloten vorm uit te rekenen is. Buiten de as legt de eenduidigheid (uniqueness) van de Legendrereeks de afhankelijkheid van de hoek vast uit de waarden op de as.
+
+<Step title="De potentiaal op de as">
+
+De potentiaal van een ladingsverdeling (charge distribution) is de integraal van de lading gedeeld door de afstand (collegeaantekeningen 9):
+
+<Formula label="De potentiaal van een ladingsverdeling" tex="V(\vec r) = \frac{1}{4\pi\varepsilon_0}\int\frac{\rho(\vec r\,')}{|\vec r - \vec r\,'|}\,d^3x'" cite="reading3" at="eq. (9.47)" />
+
+Voor de schijf zit de lading $\sigma(s)$ op ringen met oppervlakte $2\pi s\,ds$, die allemaal op de afstand $\sqrt{s^2 + z^2}$ liggen van het punt op hoogte $z$:
+
+<Formula label="De potentiaal op de as als integraal" tex="V(z) = \frac{1}{4\pi\varepsilon_0}\int_0^R\frac{A}{\sqrt{R^2 - s^2}}\,\frac{2\pi s\,ds}{\sqrt{s^2 + z^2}} = \frac{A}{2\varepsilon_0}\int_0^R\frac{s\,ds}{\sqrt{(R^2 - s^2)(s^2 + z^2)}}" cite="mit" at="Problem 2(a), p. 1 (our own solution)" />
+
+Met $u = s^2$ is de integraal $\frac12\int_0^{R^2}du/\sqrt{(R^2 - u)(u + z^2)}$. Omdat de afgeleide van $-2\arctan\sqrt{(R^2 - u)/(u + z^2)}$ precies $1/\sqrt{(R^2 - u)(u + z^2)}$ is, is de integraal $\frac12 \times 2\arctan(R/z)$, en
+
+<Formula label="De potentiaal op de as" tex="V(z) = \frac{A}{2\varepsilon_0}\,\arctan\frac{R}{z} \qquad (z > 0)" cite="mit" at="Problem 2(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De constante $A$">
+
+Als $z \to 0$, bereikt het punt het middelpunt van de schijf, waar de potentiaal $V_0$ is, en $\arctan(R/z) \to \pi/2$. Dus $A\pi/(4\varepsilon_0) = V_0$:
+
+<Formula label="De constante in de ladingsdichtheid" tex="A = \frac{4\varepsilon_0 V_0}{\pi}, \qquad V(z) = \frac{2V_0}{\pi}\,\arctan\frac{R}{z}" cite="mit" at="Problem 2(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De reeks op de as">
+
+Voor $z > R$ heeft de arctangens de convergente reeks $\arctan(R/z) = (R/z) - (R/z)^3/3 + (R/z)^5/5 - \cdots$:
+
+<Formula label="De potentiaal op de as als reeks" tex="V(z) = \frac{2V_0}{\pi}\,\frac{R}{z}\sum_{\ell = 0}^{\infty}\frac{(-1)^\ell}{2\ell + 1}\left(\frac{R}{z}\right)^{2\ell} \qquad (z > R)" cite="mit" at="Problem 2(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Buiten de as">
+
+Alle lading ligt binnen de bol $r = R$. Daarbuiten voldoet de potentiaal aan de vergelijking van Laplace, hangt hij niet af van $\phi$ en verdwijnt hij ver weg, dus volgens collegeaantekeningen 7 is hij een Legendrereeks met alleen de afnemende termen:
+
+<Formula label="De algemene oplossing bij azimutale symmetrie" tex="V(r, \theta) = \sum_{\ell = 0}^{\infty}\left[A_\ell\,r^\ell + \frac{B_\ell}{r^{\ell + 1}}\right]P_\ell(\cos\theta), \qquad A_\ell = 0 \text{ hier}" cite="reading1" at="eqs. (7.2) and (7.4), p. 1" />
+
+Op de positieve as is $\theta = 0$, en elke $P_\ell(1) = 1$ (vul $x = 1$ in in de genererende functie (generating function) van collegeaantekeningen 9, vergelijking (9.50): $1/(1 - \lambda) = \sum\lambda^\ell$). Op de as is de reeks dus $\sum B_\ell/z^{\ell + 1}$. Twee machtreeksen in $1/z$ die voor alle $z > R$ gelijk zijn, hebben dezelfde coëfficiënten, dus vergelijken met de reeks hierboven geeft
+
+<Formula label="De coëfficiënten van de Legendrereeks" tex="B_{2\ell} = \frac{2V_0}{\pi}\,\frac{(-1)^\ell}{2\ell + 1}\,R^{2\ell + 1}, \qquad B_{2\ell + 1} = 0" cite="mit" at="Problem 2(a), p. 1 (our own solution)" />
+
+en dat is de reeks die aangetoond moest worden. Alleen even $\ell$ komen voor: de schijf ziet er van boven en van onder hetzelfde uit, en $P_\ell(-\cos\theta) = (-1)^\ell P_\ell(\cos\theta)$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Ver weg blijft alleen de eerste term over, $V \approx (2V_0/\pi)(R/r)$, die in elke richting afneemt als $1/r$, zoals de potentiaal van een nettolading (net charge) hoort te doen. Bij $\theta = \pi$ (de negatieve as) is $P_{2\ell}(-1) = 1$, dus de potentiaal is even groot op dezelfde afstand onder de schijf. Voor $R = 1$, $z = 2$ en $V_0 = 1$ geeft de gesloten vorm $(2/\pi)\arctan 0.5 = 0.2952$, en een rechtstreekse numerieke integraal over de ringen geeft hetzelfde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bepaal de capaciteit (capacitance) van de schijf, gedefinieerd door $Q = CV$, waarin $Q$ de totale lading op de schijf is en $V$ haar potentiaal ten opzichte van het oneindige. Het getalvak is onze toevoeging: geef $C$ voor een schijf met straal $R = 10$ cm, in picofarad. Gebruik $\varepsilon_0 = 8.854 \times 10^{-12}$ F/m.
+
+<Hint>
+
+Integreer $\sigma(s)$ over de schijf, of lees de totale lading af uit de potentiaal ver weg.
+
+</Hint>
+
+<Answer id="p2-cap" label="$C =$" expr="8*eps0*R"
+  vars={{ eps0: [0.5, 2], R: [0.5, 2] }}
+  names={{ eps0: "\\varepsilon_0", R: "R" }}
+  mistakes={[
+    { expr: "4*pi*eps0*R", hint: "Dat is de capaciteit van een bol met straal R. Ver van de schijf is de potentiaal (2V₀/π)(R/r), kleiner dan de V₀R/r van een bol op dezelfde potentiaal, dus de schijf houdt minder lading vast." },
+    { expr: "4*eps0*R", hint: "Dat is de helft van de juiste waarde. De verre potentiaal (2V₀/π)(R/r) gelijkstellen aan Q/(4πε₀r) geeft Q = 4πε₀ × (2/π) R V₀." }
+  ]} />
+
+<Answer id="p2-capnum" label="$C$ voor $R = 10$ cm, in pF:" value="7.08" tolerance="1%" calc="p2-capnum" />
+
+<Solution>
+
+**Het idee.** De totale lading is de integraal van de dichtheid die in onderdeel (a) gevonden is; het verre veld bevestigt haar.
+
+<Step title="De totale lading">
+
+<Formula label="De totale lading op de schijf" tex="Q = \int_0^R\frac{A}{\sqrt{R^2 - s^2}}\,2\pi s\,ds = 2\pi A\left[-\sqrt{R^2 - s^2}\right]_0^R = 2\pi A R = 8\varepsilon_0 R\,V_0" cite="mit" at="Problem 2(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De capaciteit">
+
+<Formula label="De capaciteit van de schijf" tex="C = \frac{Q}{V_0} = 8\varepsilon_0 R" cite="mit" at="Problem 2(b), p. 1 (our own solution)" />
+
+Voor $R = 0.10$ m is $C = 8 \times 8.854 \times 10^{-12} \times 0.10 = 7.08 \times 10^{-12}$ F $= 7.08$ pF.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De term $\ell = 0$ van onderdeel (a) is de monopoolterm (monopole term): $(2V_0/\pi)(R/r) = Q/(4\pi\varepsilon_0 r)$ geeft opnieuw $Q = 8\varepsilon_0RV_0$. Een bol met dezelfde straal heeft $C = 4\pi\varepsilon_0R = 11.1$ pF; de schijf heeft $2/\pi = 0.64$ daarvan, en dat is aannemelijk voor een geleider die binnen de bol past.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="De quadrupool- en octupoolterm van de multipoolontwikkeling (onze eigen opgave)" points={20} mit="Problem 3">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "Quadrupole and octopole terms of the multipole expansion", met twee eigen opmerkingen. De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp, en de opmerkingen van MIT gelden ervoor. Ten eerste kunnen de quadrupoolterm en de octupoolterm op twee manieren gevonden worden: uit de multipoolontwikkeling in Legendrepolynomen, of door de integraal voor de potentiaal te ontwikkelen in machten van $1/r$ (MIT verwijst voor beide naar het leerboek; hier zijn het vergelijkingen (9.52) en (9.47) van collegeaantekeningen 9). Ten tweede zijn het quadrupoolmoment (quadrupole moment) $Q_{ij}$ en het octupoolmoment (octopole moment) die hier gevonden worden, voorbeelden van de spoorloze symmetrische tensoren uit de colleges.
+
+Een ladingsdichtheid $\rho(\vec r\,')$ is beperkt tot een begrensd gebied rond de oorsprong. Ver weg is haar potentiaal de multipoolontwikkeling van collegeaantekeningen 9:
+
+<Formula label="De multipoolontwikkeling" tex="V(\vec r) = \frac{1}{4\pi\varepsilon_0}\sum_{\ell = 0}^{\infty}\frac{1}{r^{\ell + 1}}\,C^{(\ell)}_{i_1 \cdots i_\ell}\,\hat n_{i_1}\cdots\hat n_{i_\ell}, \qquad C^{(\ell)}_{i_1 \cdots i_\ell} = \frac{(2\ell - 1)!!}{\ell\,!}\int\rho(\vec r\,')\,\{x'_{i_1}\cdots x'_{i_\ell}\}\,d^3x'" cite="reading3" at="eqs. (9.68) and (9.69)" />
+
+<Part label="a" points={5}>
+
+Definieer het quadrupoolmoment
+
+<Formula label="Het quadrupoolmoment" tex="Q_{ij} = \int\rho(\vec r\,')\left(3x'_i x'_j - r'^2\,\delta_{ij}\right)d^3x'" cite="mit" at="Problem 3, p. 1 (our own problem)" />
+
+Toon aan dat de term $\ell = 2$ van de ontwikkeling gelijk is aan
+
+<Formula label="De quadrupoolterm" tex="V_{\text{quad}}(\vec r) = \frac{1}{4\pi\varepsilon_0}\,\frac{1}{2r^3}\,Q_{ij}\,\hat n_i\hat n_j" cite="mit" at="Problem 3, p. 1 (our own problem)" />
+
+en dat $Q_{ij}$ symmetrisch en spoorloos (traceless) is. Hoe hangt de tensor $C^{(2)}_{ij}$ van de collegeaantekeningen samen met $Q_{ij}$?
+
+<Hint>
+
+$(2\ell - 1)!!/\ell\,!$ is voor $\ell = 2$ gelijk aan $3/2$. Het spoorloze symmetrische deel van $x'_ix'_j$ is $x'_ix'_j - \frac13 r'^2\delta_{ij}$, het geval van rang (rank) 2 uit de collegeaantekeningen met $\vec r\,'$ in plaats van $\hat z$.
+
+</Hint>
+
+<Hint>
+
+Voor het spoor (trace) neem je $j = i$ en sommeer je: $\delta_{ii} = 3$.
+
+</Hint>
+
+<Answer id="p3-c2" label="De tensor $C^{(2)}_{ij}$ van de collegeaantekeningen is gelijk aan" choices={["Qᵢⱼ", "Qᵢⱼ/2", "3Qᵢⱼ/2", "Qᵢⱼ/3"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Schrijf het spoorloze symmetrische deel van $x'_ix'_j$ uit en verzamel de getallen.
+
+<Step title="De tensor van rang 2">
+
+Het spoorloze symmetrische deel van rang 2 (collegeaantekeningen 9, vergelijking (9.37), voor een eenheidsvector) schaalt met het kwadraat van de lengte:
+
+<Formula label="Het spoorloze symmetrische deel van rang 2" tex="\{x'_i x'_j\} = x'_i x'_j - \frac13\,r'^2\,\delta_{ij}" cite="reading3" at="eq. (9.37), for r′ in place of ẑ" />
+
+Dus
+
+<Formula label="De quadrupooltensor van de aantekeningen" tex="C^{(2)}_{ij} = \frac32\int\rho(\vec r\,')\left(x'_i x'_j - \frac13\,r'^2\,\delta_{ij}\right)d^3x' = \frac12\int\rho(\vec r\,')\left(3x'_i x'_j - r'^2\,\delta_{ij}\right)d^3x' = \frac12\,Q_{ij}" cite="mit" at="Problem 3(a), p. 1 (our own solution)" />
+
+en de term $\ell = 2$ is $\frac{1}{4\pi\varepsilon_0}\frac{1}{r^3}C^{(2)}_{ij}\hat n_i\hat n_j$, de quadrupoolterm hierboven.
+
+</Step>
+
+<Step title="Symmetrisch en spoorloos">
+
+$Q_{ij}$ is symmetrisch omdat $x'_ix'_j$ en $\delta_{ij}$ dat zijn. Zijn spoor is $Q_{ii} = \int\rho\,(3r'^2 - 3r'^2)\,d^3x' = 0$.
+
+</Step>
+
+<Step title="De andere weg">
+
+Als je $1/|\vec r - \vec r\,'|$ tot de tweede orde in $\vec r\,'$ ontwikkelt, is de term van graad 2 in vergelijking (9.52) gelijk aan $(r'^2/r^3)P_2(\cos\theta')$, met $P_2(x) = \frac12(3x^2 - 1)$ en $r'\cos\theta' = \hat n \cdot \vec r\,'$. Hij is dus $\frac{1}{2r^3}\left[3(\hat n \cdot \vec r\,')^2 - r'^2\right] = \frac{1}{2r^3}\left(3x'_ix'_j - r'^2\delta_{ij}\right)\hat n_i\hat n_j$, met $\hat n_i\hat n_i = 1$. Integreren tegen $\rho$ geeft dezelfde term.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een spoorloze symmetrische $3 \times 3$-tensor heeft $2\ell + 1 = 5$ onafhankelijke componenten, het aantal bolfuncties van graad 2. Het spoordeel dat uit $Q_{ij}$ weggelaten is, zou alleen een constante maal $\hat n_i\hat n_i = 1$ bij de hoekfactor optellen, en zo'n constante hoort bij $\ell = 0$, niet bij $\ell = 2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Een lineaire quadrupool (linear quadrupole): drie puntladingen op de $z$-as, $+q$ bij $z = +d$, $-2q$ in de oorsprong en $+q$ bij $z = -d$. Bepaal $Q_{zz}$ en de quadrupoolterm van de potentiaal in een ver punt $(r, \theta)$. Bepaal daarna als getal, voor $q = 2.0$ nC en $d = 1.0$ cm, de quadrupoolterm op de as bij $r = 20$ cm, in volt. Gebruik $1/(4\pi\varepsilon_0) = 8.988 \times 10^9$ N m²/C².
+
+<Hint>
+
+Voor puntladingen is de integraal een som over de ladingen. De lading in de oorsprong heeft $\vec r\,' = 0$ en draagt niets bij aan $Q_{ij}$.
+
+</Hint>
+
+<Hint>
+
+De ladingen liggen op de $z$-as, dus $Q_{ij}$ is diagonaal met $Q_{xx} = Q_{yy}$, en spoorloos. Dan heeft $Q_{ij}\hat n_i\hat n_j$ alleen $\cos\theta$ nodig.
+
+</Hint>
+
+<Answer id="p3-qzz" label="$Q_{zz} =$" expr="4*q*d^2"
+  vars={{ q: [0.5, 3], d: [0.5, 2] }}
+  names={{ q: "q", d: "d" }}
+  mistakes={[
+    { expr: "2*q*d^2", hint: "Dat is de bijdrage van één van de twee buitenste ladingen, q(3d² − d²) = 2qd². Het zijn er twee." },
+    { expr: "6*q*d^2", hint: "Dat is 3 keer de som van q z², zonder de term −r′² δᵢⱼ, die voor zz bij elke buitenste lading qd² aftrekt." }
+  ]} />
+
+<Answer id="p3-vquad" label="$V_{\text{quad}}(r, \theta) =$" expr="q*d^2*(3*cos(th)^2 - 1)/(4*pi*eps0*r^3)"
+  vars={{ q: [0.5, 3], d: [0.5, 1], th: [0.1, 0.8], eps0: [0.5, 2], r: [2, 5] }}
+  names={{ q: "q", d: "d", th: "\\theta", eps0: "\\varepsilon_0", r: "r" }}
+  mistakes={[
+    { expr: "2*q*d^2*(3*cos(th)^2 - 1)/(4*pi*eps0*r^3)", hint: "Dat laat de factor 1/2 voor Qᵢⱼ n̂ᵢ n̂ⱼ in de quadrupoolterm weg." },
+    { expr: "q*d^2*(3*cos(th)^2 - 1)/(4*pi*eps0*r^2)", hint: "De term van graad ℓ neemt af als 1/r tot de macht ℓ + 1: de quadrupoolterm gaat als 1/r³." }
+  ]} />
+
+<Answer id="p3-vnum" label="Quadrupoolterm op de as bij $r = 20$ cm, in V:" value="0.449" tolerance="1%" calc="p3-vnum" />
+
+<Solution>
+
+**Het idee.** Voor puntladingen is het moment een som, en de symmetrie om de as laat één getal over.
+
+<Step title="Het moment">
+
+Alleen de twee buitenste ladingen tellen mee. Elk heeft $x' = y' = 0$, $z'^2 = d^2$ en $r'^2 = d^2$:
+
+<Formula label="Het quadrupoolmoment van de lineaire quadrupool" tex="Q_{zz} = 2\,q\left(3d^2 - d^2\right) = 4qd^2, \qquad Q_{xx} = Q_{yy} = 2\,q\left(0 - d^2\right) = -2qd^2" cite="mit" at="Problem 3(b), p. 1 (our own solution)" />
+
+en de componenten buiten de diagonaal zijn nul. Het spoor is $4qd^2 - 2qd^2 - 2qd^2 = 0$, zoals het moet.
+
+</Step>
+
+<Step title="De potentiaal">
+
+Met $\hat n = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$ is $Q_{ij}\hat n_i\hat n_j = -2qd^2\sin^2\theta + 4qd^2\cos^2\theta = 2qd^2\left(3\cos^2\theta - 1\right)$, dus
+
+<Formula label="De quadrupoolterm van de lineaire quadrupool" tex="V_{\text{quad}}(r, \theta) = \frac{1}{4\pi\varepsilon_0}\,\frac{qd^2\left(3\cos^2\theta - 1\right)}{r^3}" cite="mit" at="Problem 3(b), p. 1 (our own solution)" />
+
+Op de as, $\theta = 0$: $V = 8.988 \times 10^9 \times 2 \times 2.0 \times 10^{-9} \times (0.010)^2/(0.20)^3 = 0.449$ V.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Op de as is de exacte potentiaal $\frac{q}{4\pi\varepsilon_0}\left[\frac{1}{r - d} + \frac{1}{r + d} - \frac{2}{r}\right] = \frac{1}{4\pi\varepsilon_0}\,\frac{2qd^2}{r(r^2 - d^2)}$, en die gaat naar $2qd^2/(4\pi\varepsilon_0r^3)$, de quadrupoolterm bij $\theta = 0$. Voor de gegeven getallen is de exacte waarde $0.4505$ V, 0,25% boven de quadrupoolterm; het verschil is de volgende term, van graad 4. De totale lading en het dipoolmoment (dipole moment) van deze opstelling zijn allebei nul, dus de quadrupoolterm is de hoofdterm (leading term).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Het quadrupoolmoment wordt berekend ten opzichte van de oorsprong. Verplaats de oorsprong naar het punt $\vec a$: elke $\vec r\,'$ wordt $\vec r\,' - \vec a$. Wanneer komt $Q_{ij}$ voor elke $\vec a$ hetzelfde uit?
+
+<Hint>
+
+Werk $3(x'_i - a_i)(x'_j - a_j) - |\vec r\,' - \vec a|^2\delta_{ij}$ uit en integreer term voor term. Welke integralen van $\rho$ verschijnen naast $Q_{ij}$ zelf?
+
+</Hint>
+
+<Answer id="p3-origin" label="$Q_{ij}$ is ten opzichte van elke oorsprong hetzelfde" choices={["altijd, omdat een spoorloze tensor niet afhangt van de keuze van de oorsprong", "als de totale lading nul is, wat het dipoolmoment ook is", "als de totale lading en het dipoolmoment allebei nul zijn", "als het dipoolmoment nul is, wat de totale lading ook is"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De verschuiving haalt de lagere momenten erbij: de totale lading $q_{\text{tot}} = \int\rho\,d^3x'$ en het dipoolmoment $p_i = \int\rho\,x'_i\,d^3x'$.
+
+<Step title="Werk uit">
+
+<Formula label="Het quadrupoolmoment ten opzichte van een verschoven oorsprong" tex="Q'_{ij} = Q_{ij} - 3\left(a_i\,p_j + a_j\,p_i\right) + 2\left(\vec a \cdot \vec p\right)\delta_{ij} + q_{\text{tot}}\left(3a_i a_j - a^2\,\delta_{ij}\right)" cite="mit" at="Problem 3(c), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Wanneer de verschuiving niets doet">
+
+Wil de verandering voor elke $\vec a$ nul zijn, dan moet het deel dat kwadratisch is in $\vec a$ nul zijn, dus $q_{\text{tot}} = 0$, en moet het deel dat lineair is in $\vec a$ nul zijn; door $\vec a$ langs $\vec p$ te kiezen zie je dat daarvoor $\vec p = 0$ nodig is. Omgekeerd geldt met beide nul $Q'_{ij} = Q_{ij}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor de lagere momenten geldt hetzelfde patroon: het dipoolmoment hangt niet af van de oorsprong als de totale lading nul is. In elk van deze gevallen hangt het eerste moment dat niet nul is, niet af van de plaats van de oorsprong. De lineaire quadrupool van onderdeel (b) heeft $q_{\text{tot}} = 0$ en $\vec p = 0$, dus zijn $Q_{zz} = 4qd^2$ is ten opzichte van elke oorsprong hetzelfde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Definieer het octupoolmoment
+
+<Formula label="Het octupoolmoment" tex="O_{ijk} = \int\rho(\vec r\,')\left[5x'_i x'_j x'_k - r'^2\left(x'_i\,\delta_{jk} + x'_j\,\delta_{ik} + x'_k\,\delta_{ij}\right)\right]d^3x'" cite="mit" at="Problem 3(d), p. 1 (our own problem)" />
+
+Toon aan dat de term $\ell = 3$ van de ontwikkeling gelijk is aan $\frac{1}{4\pi\varepsilon_0}\frac{1}{2r^4}O_{ijk}\hat n_i\hat n_j\hat n_k$, en dat $O_{ijk}$ spoorloos is. Neem daarna vier ladingen op de $z$-as: $+q$ bij $z = 2d$, $-2q$ bij $z = d$, $+2q$ bij $z = -d$ en $-q$ bij $z = -2d$. Bepaal $O_{zzz}$, en de octupoolterm van de potentiaal in een ver punt $(r, \theta)$.
+
+<Hint>
+
+Het spoorloze symmetrische deel van rang 3 uit de collegeaantekeningen, vergelijking (9.39), geschreven voor $\vec r\,'$ in plaats van de eenheidsvector $\hat z$, heeft de factor $r'^2$ in zijn tweede paar haakjes. Voor $\ell = 3$ is $(2\ell - 1)!!/\ell\,! = 15/6$.
+
+</Hint>
+
+<Hint>
+
+Op de $z$-as is $O_{zzz}$ een som van $q(5z'^3 - 3z'^3)$. Voor de verre potentiaal is $\vec r\,' \cdot \hat n = z'\cos\theta$ en $\delta_{jk}\hat n_j\hat n_k = 1$.
+
+</Hint>
+
+<Answer id="p3-ozzz" label="$O_{zzz} =$" expr="24*q*d^3"
+  vars={{ q: [0.5, 3], d: [0.5, 2] }}
+  names={{ q: "q", d: "d" }}
+  mistakes={[
+    { expr: "12*q*d^3", hint: "Dat is de som van q z′³. Elke lading op de as geeft 5z′³ − 3z′³ = 2z′³ maal haar lading, dus O_zzz is twee keer die som." },
+    { expr: "60*q*d^3", hint: "Dat is 5 keer de som van q z′³, zonder de spoortermen, die bij elke lading op de as 3 r′² z′ = 3z′³ aftrekken." }
+  ]} />
+
+<Answer id="p3-voct" label="$V_{\text{oct}}(r, \theta) =$" expr="6*q*d^3*(5*cos(th)^3 - 3*cos(th))/(4*pi*eps0*r^4)"
+  vars={{ q: [0.5, 3], d: [0.5, 1], th: [0.05, 0.5], eps0: [0.5, 2], r: [2, 5] }}
+  names={{ q: "q", d: "d", th: "\\theta", eps0: "\\varepsilon_0", r: "r" }}
+  mistakes={[
+    { expr: "12*q*d^3*(5*cos(th)^3 - 3*cos(th))/(4*pi*eps0*r^4)", hint: "Dat is twee keer te groot. Op de as, θ = 0, moet de octupoolterm 12qd³/(4πε₀r⁴) zijn, de term in 1/r⁴ van de vier puntladingen." },
+    { expr: "6*q*d^3*(5*cos(th)^3 - 3*cos(th))/(4*pi*eps0*r^3)", hint: "De term van graad 3 neemt af als 1/r⁴, één macht sneller dan de quadrupoolterm." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Dezelfde stappen als in onderdeel (a), één rang hoger; daarna brengt de symmetrie om de as de tensor weer terug tot één getal.
+
+<Step title="De term van graad 3">
+
+Uit vergelijking (9.39) van collegeaantekeningen 9 met $\vec r\,'$ in plaats van $\hat z$ volgt $\{x'_ix'_jx'_k\} = x'_ix'_jx'_k - \frac15 r'^2(x'_i\delta_{jk} + x'_j\delta_{ik} + x'_k\delta_{ij})$. Vermenigvuldigen met $15/6 = \frac52$ geeft:
+
+<Formula label="De octupooltensor van de aantekeningen" tex="C^{(3)}_{ijk} = \frac52\int\rho\left[x'_ix'_jx'_k - \frac15\,r'^2\left(x'_i\,\delta_{jk} + x'_j\,\delta_{ik} + x'_k\,\delta_{ij}\right)\right]d^3x' = \frac12\,O_{ijk}" cite="mit" at="Problem 3(d), p. 1 (our own solution)" />
+
+dus de term $\ell = 3$ is $\frac{1}{4\pi\varepsilon_0}\frac{1}{r^4}C^{(3)}_{ijk}\hat n_i\hat n_j\hat n_k = \frac{1}{4\pi\varepsilon_0}\frac{1}{2r^4}O_{ijk}\hat n_i\hat n_j\hat n_k$.
+
+</Step>
+
+<Step title="Spoorloos">
+
+Neem $j = i$ en sommeer: $O_{iik} = \int\rho\left[5r'^2x'_k - r'^2(x'_k + x'_k + 3x'_k)\right]d^3x' = 0$. De andere sporen zijn wegens de symmetrie hetzelfde.
+
+</Step>
+
+<Step title="De vier ladingen">
+
+Op de as is $O_{zzz} = \sum q_a\left(5z_a^3 - 3z_a^3\right) = 2\sum q_a z_a^3$, en
+
+<Formula label="De som van de ladingen maal hun hoogte tot de derde macht" tex="\sum_a q_a z_a^3 = q(2d)^3 - 2q\,d^3 + 2q(-d)^3 - q(-2d)^3 = (8 - 2 - 2 + 8)\,qd^3 = 12\,qd^3" cite="mit" at="Problem 3(d), p. 1 (our own solution)" />
+
+dus $O_{zzz} = 24qd^3$. Voor de potentiaal telt de lading $q_a$ de term $q_a\left[5z_a^3\cos^3\theta - 3z_a^3\cos\theta\right]$ bij $O_{ijk}\hat n_i\hat n_j\hat n_k$ op, dus
+
+<Formula label="De octupoolterm van de vier ladingen" tex="V_{\text{oct}}(r, \theta) = \frac{1}{4\pi\varepsilon_0}\,\frac{12\,qd^3\left(5\cos^3\theta - 3\cos\theta\right)}{2r^4} = \frac{1}{4\pi\varepsilon_0}\,\frac{6\,qd^3\left(5\cos^3\theta - 3\cos\theta\right)}{r^4}" cite="mit" at="Problem 3(d), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De lagere momenten zijn nul: de totale lading is $1 - 2 + 2 - 1 = 0$, het dipoolmoment is $(2 - 2 - 2 + 2)qd = 0$, en $\sum q_az_a^2 = (4 - 2 + 2 - 4)qd^2 = 0$, dus ook $Q_{zz} = 0$. De octupoolterm is daarom de hoofdterm. Hij is gelijk aan $\frac{1}{4\pi\varepsilon_0}\frac{12qd^3}{r^4}P_3(\cos\theta)$ met $P_3(x) = \frac12(5x^3 - 3x)$, zoals vergelijking (9.52) van de aantekeningen direct geeft. Bij $r = 50d$ op de as verschilt de exacte som van de vier Coulombpotentialen maar 0,2% van deze term.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Bolfuncties en spoorloze symmetrische tensoren" points={20} mit="Problem 4">
+
+In de colleges werd elke som van bolfuncties van één graad $\ell$ geschreven als een spoorloze symmetrische tensor, gecontraheerd (contracted) met de eenheidsvector $\hat n$:
+
+<Formula label="Een functie van graad $\ell$" tex="F_\ell(\theta, \phi) = C^{(\ell)}_{i_1 i_2 \cdots i_\ell}\,\hat n_{i_1}\hat n_{i_2}\cdots\hat n_{i_\ell}, \qquad \hat n = \sin\theta\cos\phi\,\hat e_1 + \sin\theta\sin\phi\,\hat e_2 + \cos\theta\,\hat e_3" cite="mit" at="Problem 4, eqs. (4.1) and (4.2), p. 2" />
+
+Elke standaardbolfunctie heeft haar eigen tensor, $Y_{\ell m}(\theta, \phi) = C^{(\ell, m)}_{i_1 \cdots i_\ell}\,\hat n_{i_1}\cdots\hat n_{i_\ell}$ (vergelijking (4.3) van MIT). Om deze tensoren op te bouwen, gebruik je de complexe eenheidsvectoren (complex unit vectors)
+
+<Formula label="De complexe basis" tex="\hat u^{(1)} \equiv \hat u^{+} = \frac{1}{\sqrt2}\left(\hat e_x + i\,\hat e_y\right), \qquad \hat u^{(2)} \equiv \hat u^{-} = \frac{1}{\sqrt2}\left(\hat e_x - i\,\hat e_y\right), \qquad \hat u^{(3)} \equiv \hat z = \hat e_z" cite="mit" at="Problem 4, eq. (4.4), p. 2" />
+
+Ze zijn orthonormaal (orthonormal) in de zin $\hat u^{(i)*} \cdot \hat u^{(j)} = \delta_{ij}$, maar $\hat u^{+} \cdot \hat u^{+} = \hat u^{-} \cdot \hat u^{-} = 0$, dus een product zoals $\hat u^{+}_i\hat u^{+}_j$ is zowel spoorloos als symmetrisch (vergelijkingen (4.5) en (4.6) van MIT). Voor $m \ge 0$ geldt
+
+<Formula label="De tensor voor $Y_{\ell m}$" tex="C^{(\ell, m)}_{i_1 i_2 \cdots i_\ell} = d_{\ell m}\,\{\hat u^{+}_{i_1}\cdots\hat u^{+}_{i_m}\,\hat z_{i_{m+1}}\cdots\hat z_{i_\ell}\}, \qquad d_{\ell m} = \frac{(-1)^m\,(2\ell)!}{2^\ell\,\ell\,!}\sqrt{\frac{2^m\,(2\ell + 1)}{4\pi\,(\ell + m)!\,(\ell - m)!}}" cite="mit" at="Problem 4, eqs. (4.7) and (4.8), p. 2" />
+
+Voor negatieve $m$ nemen de vectoren $\hat u^{-}$ de plaats in van $\hat u^{+}$ (vergelijking (4.9) van MIT; zie ook [collegeaantekeningen 8](/courses/8-07/spherical-harmonics-from-traceless-tensors), vergelijkingen (8.42) en (8.43)); de onderdelen hieronder hebben alleen $m \ge 0$ nodig. (Vergelijking (4.9) van MIT heeft zoals gedrukt $2^m$ waar $2^{|m|}$ bedoeld is, en mist een factor $(-1)^m$: in de standaardconventie is de bolfunctie van $-m$ gelijk aan $(-1)^m$ maal de complex geconjugeerde (complex conjugate) van de bolfunctie van $m$. De les geeft de verbeterde vorm.)
+
+<Part label="a" points={8}>
+
+Gebruik dit formalisme om aan te tonen dat
+
+<Formula label="De bolfunctie $Y_{31}$" tex="Y_{31}(\theta, \phi) = -\frac14\sqrt{\frac{21}{4\pi}}\left(5\cos^2\theta - 1\right)\sin\theta\,e^{i\phi}" cite="mit" at="Problem 4(a), eq. (4.10), p. 3" />
+
+De hint van MIT: de formule voor $Y_{\ell m}$ kan ook geschreven worden met het spoorloze symmetrische deel genomen van de andere factor,
+
+<Formula label="Het spoorloze deel verplaatst naar $\hat n$" tex="Y_{\ell m}(\theta, \phi) = C^{(\ell, m)}_{i_1 \cdots i_\ell}\,\{\hat n_{i_1}\hat n_{i_2}\cdots\hat n_{i_\ell}\}" cite="mit" at="Problem 4(a), eq. (4.11), p. 3" />
+
+omdat $\{\hat n_{i_1}\cdots\hat n_{i_\ell}\}$ alleen in termen met Kroneckerdelta's (Kronecker deltas) verschilt van $\hat n_{i_1}\cdots\hat n_{i_\ell}$, en die geven nul tegen de spoorloze $C^{(\ell, m)}$. Is $\{\hat n_{i_1}\cdots\hat n_{i_\ell}\}$ eenmaal uitgeschreven, dan hoeft het spoorloze symmetrische deel in vergelijking (4.7) helemaal niet genomen te worden; en $\{\hat n\hat n\cdots\}$ is het makkelijkst op te schrijven, omdat het product van de $\hat n$'s al symmetrisch is.
+
+Het vak is onze toevoeging: geef de constante $d_{31}$ als decimaal getal.
+
+<Hint>
+
+$\{\hat n_i\hat n_j\hat n_k\} = \hat n_i\hat n_j\hat n_k - \frac15\left(\hat n_i\delta_{jk} + \hat n_j\delta_{ik} + \hat n_k\delta_{ij}\right)$, het geval van rang 3 uit de collegeaantekeningen met $\hat n$ in plaats van $\hat z$.
+
+</Hint>
+
+<Hint>
+
+Contraheer het met $\hat u^{+}_i\hat z_j\hat z_k$. Je hebt $\hat u^{+} \cdot \hat n$, $\hat z \cdot \hat n$, $\hat z \cdot \hat z$ en $\hat u^{+} \cdot \hat z$ nodig.
+
+</Hint>
+
+<Answer id="p4-d31" label="$d_{31} =$" value="-2.285" tolerance="1%" calc="p4-d31" />
+
+<Solution>
+
+**Het idee.** Met het spoorloze deel verplaatst naar de $\hat n$'s is de contractie een product van drie inproducten (dot products), en de termen met delta's geven eenvoudige correcties.
+
+<Step title="De inproducten">
+
+$\hat u^{+} \cdot \hat n = \frac{1}{\sqrt2}\left(\sin\theta\cos\phi + i\sin\theta\sin\phi\right) = \frac{1}{\sqrt2}\sin\theta\,e^{i\phi}$, $\hat z \cdot \hat n = \cos\theta$, $\hat z \cdot \hat z = 1$ en $\hat u^{+} \cdot \hat z = 0$.
+
+</Step>
+
+<Step title="De contractie">
+
+<Formula label="De contractie voor $Y_{31}$" tex="\hat u^{+}_i\hat z_j\hat z_k\,\{\hat n_i\hat n_j\hat n_k\} = (\hat u^{+} \cdot \hat n)(\hat z \cdot \hat n)^2 - \frac15\left[(\hat u^{+} \cdot \hat n)(\hat z \cdot \hat z) + 2\,(\hat z \cdot \hat n)(\hat u^{+} \cdot \hat z)\right] = \frac{\sin\theta\,e^{i\phi}}{\sqrt2}\left(\cos^2\theta - \frac15\right)" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De constante">
+
+Voor $\ell = 3$, $m = 1$:
+
+<Formula label="De constante $d_{31}$" tex="d_{31} = \frac{-6!}{2^3\,3!}\sqrt{\frac{2 \times 7}{4\pi \times 4! \times 2!}} = -15\sqrt{\frac{14}{192\pi}} = -2.285" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Samengevoegd">
+
+$Y_{31} = d_{31} \times \frac{1}{5\sqrt2}\left(5\cos^2\theta - 1\right)\sin\theta\,e^{i\phi}$, en $d_{31}/(5\sqrt2) = -3\sqrt{14}/(\sqrt2\sqrt{192\pi}) = -3\sqrt{7/(192\pi)} = -\sqrt{63/(192\pi)} = -\sqrt{21/(64\pi)} = -\frac14\sqrt{21/(4\pi)}$, en dat is vergelijking (4.10).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De functie is genormeerd (normalised): $\int|Y_{31}|^2\,d\Omega = \frac{21}{64\pi} \times 2\pi\int_0^\pi\left(5\cos^2\theta - 1\right)^2\sin^3\theta\,d\theta = \frac{21}{32} \times \frac{32}{21} = 1$. Haar afhankelijkheid van $\phi$ is $e^{i\phi}$, zoals $m = 1$ vereist, en ze is nul op de $z$-as, zoals elke $Y_{\ell m}$ met $m \ne 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Gebruik het formalisme om een algemene uitdrukking te vinden voor $Y_{\ell\ell}$, geldig voor elke $\ell$. Het getalvak is onze toevoeging: geef de constante $c$ in $Y_{33} = c\,\sin^3\theta\,e^{3i\phi}$ als decimaal getal.
+
+<Hint>
+
+Voor $m = \ell$ zijn er geen $\hat z$'s, en een product van $\hat u^{+}$'s is al spoorloos en symmetrisch.
+
+</Hint>
+
+<Hint>
+
+Schrijf de $(2\ell)!$ die onder het wortelteken staat als $\sqrt{(2\ell)!}\sqrt{(2\ell)!}$ om te vereenvoudigen.
+
+</Hint>
+
+<Answer id="p4-yll" label="$Y_{\ell\ell}(\theta, \phi)$ is" choices={["(−1)ˡ/(2ˡ l!) × √((2l+1)/(4π)) × sinˡθ e^(ilφ)", "1/(2ˡ l!) × √((2l+1)!/(4π)) × sinˡθ e^(ilφ)", "(−1)ˡ/(2ˡ l!) × √((2l+1)!/(4π)) × sinˡθ e^(ilφ)", "(−1)ˡ/(2ˡ l!) × √((2l+1)!/(4π)) × sinˡθ e^(ilφ)/2^(l/2)"]} answer={2} />
+
+<Answer id="p4-y33" label="$c$ in $Y_{33} = c\,\sin^3\theta\,e^{3i\phi}$:" value="-0.4172" tolerance="1%" calc="p4-y33" />
+
+<Solution>
+
+**Het idee.** Voor $m = \ell$ is de tensor een gewoon product van $\hat u^{+}$'s, dus de contractie met $\hat n$ is één enkele macht.
+
+<Step title="De tensor">
+
+$\hat u^{+}_{i_1}\cdots\hat u^{+}_{i_\ell}$ is symmetrisch, en elk spoor bevat $\hat u^{+} \cdot \hat u^{+} = 0$, dus het is zijn eigen spoorloze symmetrische deel. Dan geldt
+
+<Formula label="$Y_{\ell\ell}$ voor het vereenvoudigen" tex="Y_{\ell\ell} = d_{\ell\ell}\,\left(\hat u^{+} \cdot \hat n\right)^\ell = \frac{(-1)^\ell\,(2\ell)!}{2^\ell\,\ell\,!}\sqrt{\frac{2^\ell\,(2\ell + 1)}{4\pi\,(2\ell)!}}\;\frac{\sin^\ell\theta\,e^{i\ell\phi}}{2^{\ell/2}}" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Vereenvoudig">
+
+De $2^{\ell/2}$ valt weg tegen $\sqrt{2^\ell}$, en $(2\ell)!\sqrt{(2\ell + 1)/(2\ell)!} = \sqrt{(2\ell)!\,(2\ell + 1)} = \sqrt{(2\ell + 1)!}$:
+
+<Formula label="De bolfunctie $Y_{\ell\ell}$" tex="Y_{\ell\ell}(\theta, \phi) = \frac{(-1)^\ell}{2^\ell\,\ell\,!}\sqrt{\frac{(2\ell + 1)!}{4\pi}}\,\sin^\ell\theta\,e^{i\ell\phi}" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+Voor $\ell = 3$: $c = -\frac{1}{8 \times 6}\sqrt{5040/(4\pi)} = -20.03/48 = -0.4172$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $\ell = 1$ geeft de formule $-\frac12\sqrt{6/(4\pi)}\sin\theta\,e^{i\phi} = -\sqrt{3/(8\pi)}\sin\theta\,e^{i\phi}$, de standaard-$Y_{11}$. Voor $\ell = 3$ is de normeringsintegraal $c^2 \times 2\pi\int_0^\pi\sin^7\theta\,d\theta = 0.1741 \times 2\pi \times \frac{32}{35} = 1.000$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Bij azimutale symmetrie (azimuthal symmetry) zijn tensoren die alleen uit $\hat z$ opgebouwd zijn genoeg; ze geven de Legendrepolynomen. Het precieze verband is
+
+<Formula label="Het Legendrepolynoom uit een spoorloze tensor" tex="P_\ell(\cos\theta) = \frac{(2\ell)!}{2^\ell\,(\ell\,!)^2}\,\{\hat z_{i_1}\hat z_{i_2}\cdots\hat z_{i_\ell}\}\,\hat n_{i_1}\hat n_{i_2}\cdots\hat n_{i_\ell} = \frac{(2\ell)!}{2^\ell\,(\ell\,!)^2}\,\hat z_{i_1}\hat z_{i_2}\cdots\hat z_{i_\ell}\,\{\hat n_{i_1}\hat n_{i_2}\cdots\hat n_{i_\ell}\}" cite="mit" at="Problem 4(c), eq. (4.12), p. 3" />
+
+(Het herziene blad van MIT verbetert deze factor, die in de eerste versie van 7 oktober omgekeerd stond.) Gebruik het verband om $P_4(\cos\theta)$ te bepalen. Typ het in termen van $x = \cos\theta$. MIT vraagt te vergelijken met een tabel in het leerboek; vergelijk hier met de formule van Rodrigues uit collegeaantekeningen 8.
+
+<Hint>
+
+Het spoorloze symmetrische deel van rang 4 heeft een term met zes Kroneckerdelta's maal $\frac17$ en een term met drie paren delta's maal $\frac{1}{35}$ (collegeaantekeningen 9, vergelijking (9.43)). Contraheer elk ervan met $\hat n$'s: $\hat z \cdot \hat n = \cos\theta$ en $\hat n \cdot \hat n = 1$.
+
+</Hint>
+
+<Answer id="p4-p4" label="$P_4(x) =$" expr="(35*x^4 - 30*x^2 + 3)/8"
+  vars={{ x: [-0.9, 0.9] }}
+  names={{ x: "x" }}
+  mistakes={[
+    { expr: "8/35*(x^4 - 6/7*x^2 + 3/35)", hint: "Dat gebruikt de factor omgekeerd, zoals de eerste versie van het blad van MIT hem had. Controleer: een Legendrepolynoom heeft P(1) = 1." },
+    { expr: "35/8*x^4", hint: "Dat houdt alleen de eerste term van het spoorloze symmetrische deel over. De termen met Kroneckerdelta's voegen de machten x² en x⁰ toe." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Contraheer het spoorloze deel van rang 4 van $\hat z\hat z\hat z\hat z$ met vier $\hat n$'s en vermenigvuldig met de constante.
+
+<Step title="De contractie">
+
+Elke term van vergelijking (9.43) wordt een macht van $\cos\theta$: de eerste geeft $\cos^4\theta$, elk van de zes termen met één delta geeft $\cos^2\theta$, en elk van de drie termen met twee delta's geeft 1. Dus (collegeaantekeningen 9, vergelijking (9.45))
+
+<Formula label="De tensor van rang 4 gecontraheerd met $\hat n$" tex="\{\hat z_i\hat z_j\hat z_k\hat z_m\}\,\hat n_i\hat n_j\hat n_k\hat n_m = \cos^4\theta - \frac67\cos^2\theta + \frac{3}{35}" cite="reading3" at="eq. (9.45)" />
+
+</Step>
+
+<Step title="De constante">
+
+Voor $\ell = 4$: $8!/(2^4\,(4!)^2) = 40320/9216 = 35/8$. Dus
+
+<Formula label="Het vierde Legendrepolynoom" tex="P_4(\cos\theta) = \frac{35}{8}\left(\cos^4\theta - \frac67\cos^2\theta + \frac{3}{35}\right) = \frac18\left(35\cos^4\theta - 30\cos^2\theta + 3\right)" cite="mit" at="Problem 4(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De formule van Rodrigues (collegeaantekeningen 8, vergelijking (8.10)) met $\ell = 4$: $(x^2 - 1)^4 = x^8 - 4x^6 + 6x^4 - 4x^2 + 1$, met als vierde afgeleide $1680x^4 - 1440x^2 + 144$; gedeeld door $2^4\,4! = 384$ is dat $\frac18(35x^4 - 30x^2 + 3)$, hetzelfde. Ook is $P_4(1) = (35 - 30 + 3)/8 = 1$. Met de factor van de eerste versie, $2^4(4!)^2/8! = 8/35$, zou je $P_4(1) = 8/35 \times 8/35 = 0.052$ krijgen, en dat laat de drukfout meteen zien.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Het precieze elektrische veld van een elektrische dipool (onze eigen opgave)" points={15} mit="Problem 5(a) and (b)">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "The precise electric field of an electric dipole", en merkt op dat het leerboek de antwoorden geeft, zodat de taak is ze te verklaren. De onderdelen (a) en (b) hieronder zijn onze eigen opgave over dat onderwerp. Onderdeel (c) van MIT, een bonusonderdeel, volgt als een eigen facultatieve opgave.
+
+Een ideale dipool (ideal dipole) met moment $\vec p$ zit in de oorsprong. Zijn potentiaal is de dipoolterm (dipole term) van de multipoolontwikkeling,
+
+<Formula label="De potentiaal van een dipool" tex="V_{\text{dip}}(\vec r) = \frac{1}{4\pi\varepsilon_0}\,\frac{\vec p \cdot \hat n}{r^2} = \frac{1}{4\pi\varepsilon_0}\,\frac{p\cos\theta}{r^2}" cite="reading3" at="eq. (9.73), with p along z" />
+
+<Part label="a" points={7}>
+
+Bepaal buiten de oorsprong het veld $\vec E = -\nabla V_{\text{dip}}$, met $\vec p$ langs de $z$-as. Geef zijn radiale component en zijn polaire component (polar component). Toon daarna aan dat voor $\vec p$ in elke richting geldt
+
+<Formula label="Het veld van een dipool buiten zijn middelpunt" tex="\vec E(\vec r) = \frac{1}{4\pi\varepsilon_0}\,\frac{3\left(\vec p \cdot \hat n\right)\hat n - \vec p}{r^3} \qquad (r > 0)" cite="mit" at="Problem 5, p. 3 (our own problem)" />
+
+<Hint>
+
+In bolcoördinaten is $E_r = -\partial V/\partial r$ en $E_\theta = -(1/r)\,\partial V/\partial\theta$.
+
+</Hint>
+
+<Hint>
+
+Schrijf voor de vectorvorm $\vec p = p\cos\theta\,\hat n - p\sin\theta\,\hat\theta$, dus $p\sin\theta\,\hat\theta = (\vec p \cdot \hat n)\hat n - \vec p$.
+
+</Hint>
+
+<Answer id="p5-er" label="$E_r =$" expr="2*p*cos(th)/(4*pi*eps0*r^3)"
+  vars={{ p: [0.5, 3], th: [0.2, 1.3], eps0: [0.5, 2], r: [0.5, 3] }}
+  names={{ p: "p", th: "\\theta", eps0: "\\varepsilon_0", r: "r" }}
+  mistakes={[
+    { expr: "p*cos(th)/(4*pi*eps0*r^3)", hint: "De afgeleide van 1/r² naar r is −2/r³: de factor 2 ontbreekt." },
+    { expr: "2*p*cos(th)/(4*pi*eps0*r^2)", hint: "De potentiaal neemt af als 1/r², dus zijn afgeleide, het veld, neemt af als 1/r³." }
+  ]} />
+
+<Answer id="p5-eth" label="$E_\theta =$" expr="p*sin(th)/(4*pi*eps0*r^3)"
+  vars={{ p: [0.5, 3], th: [0.2, 1.3], eps0: [0.5, 2], r: [0.5, 3] }}
+  names={{ p: "p", th: "\\theta", eps0: "\\varepsilon_0", r: "r" }}
+  mistakes={[
+    { expr: "-p*sin(th)/(4*pi*eps0*r^3)", hint: "Het teken is omgekeerd. E_θ = −(1/r) ∂V/∂θ en ∂(cos θ)/∂θ = −sin θ: de twee mintekens heffen elkaar op." },
+    { expr: "p*sin(th)/(4*pi*eps0*r^2)", hint: "De polaire component heeft de factor 1/r voor ∂V/∂θ, en die voegt een macht van r toe: hij neemt af als 1/r³." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Differentieer in bolcoördinaten en schrijf de uitkomst daarna zonder verwijzing naar de $z$-as.
+
+<Step title="De componenten">
+
+Met $V = p\cos\theta/(4\pi\varepsilon_0r^2)$:
+
+<Formula label="De componenten van het dipoolveld" tex="E_r = -\frac{\partial V}{\partial r} = \frac{1}{4\pi\varepsilon_0}\,\frac{2p\cos\theta}{r^3}, \qquad E_\theta = -\frac1r\frac{\partial V}{\partial\theta} = \frac{1}{4\pi\varepsilon_0}\,\frac{p\sin\theta}{r^3}" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De vectorvorm">
+
+Dus $4\pi\varepsilon_0r^3\vec E = 2p\cos\theta\,\hat n + p\sin\theta\,\hat\theta$. Omdat $\hat z = \cos\theta\,\hat n - \sin\theta\,\hat\theta$, geeft $\vec p = p\hat z$ dat $p\sin\theta\,\hat\theta = p\cos\theta\,\hat n - \vec p$, en met $p\cos\theta = \vec p \cdot \hat n$ is de som $3(\vec p \cdot \hat n)\hat n - \vec p$. Deze vorm bevat geen as, dus hij geldt voor $\vec p$ in elke richting.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Op de as is het veld $2p/(4\pi\varepsilon_0r^3)$ langs $\vec p$; in het vlak $\theta = \pi/2$ is het $p/(4\pi\varepsilon_0r^3)$ tegen $\vec p$ in, half zo sterk: het bekende patroon van een dipool. De indexvorm klopt ermee: $-\partial_i(p_jx_j/r^3) = -p_i/r^3 + 3p_jx_jx_i/r^5$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+De formule van onderdeel (a) kan bij $r = 0$ niet het hele verhaal zijn. In [Opgavenset 4, Opgave 6](/courses/8-07/8-07-problem-set-4#p6) werd het gemiddelde van het veld over een bol met straal $R$ gevonden: voor willekeurige ladingen binnen de bol is het $\vec E_{\text{avg}} = -\vec p/(4\pi\varepsilon_0R^3)$, met $\vec p$ hun dipoolmoment ten opzichte van het middelpunt.
+
+Toon aan dat de formule van onderdeel (a), gemiddeld over een bol met de dipool als middelpunt (met een heel kleine bol rond het middelpunt weggelaten, die je laat krimpen), nul geeft. Het volledige veld moet dus een extra term in de oorsprong bevatten, van de vorm $c\,\vec p\,\delta^3(\vec r)$. Bepaal de constante $c$.
+
+<Hint>
+
+Integreer in het gemiddelde over de bol eerst over de richtingen. Wegens de symmetrie is $\int\hat n_i\hat n_j\,d\Omega$ een veelvoud van $\delta_{ij}$; het spoor ervan legt het veelvoud vast.
+
+</Hint>
+
+<Hint>
+
+De integraal van $c\,\vec p\,\delta^3(\vec r)$ over de bol is $c\,\vec p$. Deel door het volume van de bol en stel de uitkomst gelijk aan het gemiddelde veld dat hierboven genoemd is.
+
+</Hint>
+
+<Answer id="p5-delta" label="$c =$" expr="-1/(3*eps0)"
+  vars={{ eps0: [0.5, 2] }}
+  names={{ eps0: "\\varepsilon_0" }}
+  mistakes={[
+    { expr: "1/(3*eps0)", hint: "Het teken is omgekeerd. Het gemiddelde veld wijst tegen p in, van de positieve lading naar de negatieve binnen de dipool." },
+    { expr: "-1/(4*pi*eps0)", hint: "Hiermee wordt het gemiddelde, c p gedeeld door 4πR³/3, gelijk aan −3p/(16π²ε₀R³), niet aan −p/(4πε₀R³)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het veld in $1/r^3$ heeft over elke bol rond de dipool het gemiddelde nul, dus het hele gemiddelde veld moet van het punt zelf komen.
+
+<Step title="Het gemiddelde over de hoeken">
+
+Wegens de symmetrie is $\int\hat n_i\hat n_j\,d\Omega$ een constante maal $\delta_{ij}$. Neem je $j = i$ en sommeer je, dan geeft dat links $\int d\Omega = 4\pi$ en rechts drie keer de constante, dus
+
+<Formula label="Het gemiddelde van $\hat n_i \hat n_j$ over de richtingen" tex="\int\hat n_i\hat n_j\,d\Omega = \frac{4\pi}{3}\,\delta_{ij}" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+Dan is $\int\left[3(\vec p \cdot \hat n)\hat n_i - p_i\right]d\Omega = 3p_j\frac{4\pi}{3}\delta_{ij} - 4\pi p_i = 0$. Elke bolschil $\epsilon < r < R$ draagt nul bij, dus het gemiddelde van de formule van onderdeel (a) over de bol, met een heel kleine bol rond het middelpunt weggelaten, is nul, hoe klein die kleine bol ook is.
+
+</Step>
+
+<Step title="De puntterm">
+
+Een veld $c\,\vec p\,\delta^3(\vec r)$ telt $c\,\vec p$ op bij de integraal over de bol, en $c\,\vec p/(\frac43\pi R^3)$ bij het gemiddelde. Dit gelijkstellen aan $-\vec p/(4\pi\varepsilon_0R^3)$ geeft:
+
+<Formula label="Het volledige veld van een dipool" tex="c = -\frac{1}{3\varepsilon_0}, \qquad \vec E_{\text{dip}}(\vec r) = \frac{1}{4\pi\varepsilon_0}\,\frac{3\left(\vec p \cdot \hat n\right)\hat n - \vec p}{r^3} - \frac{1}{3\varepsilon_0}\,\vec p\,\delta^3(\vec r)" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het antwoord hangt niet af van $R$, zoals bij een eigenschap van het punt in de oorsprong hoort. Het teken is logisch: binnen een echte dipool (een $-q$ en een $+q$ op een kleine afstand van elkaar) loopt het veld van de positieve lading naar de negatieve, tegen $\vec p$ in. Onderdeel (c) hieronder vindt dezelfde term zonder een beroep te doen op de stelling van het gemiddelde veld (average-field theorem).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5(c), bonus
+
+<Exercise id="p5c" title="Het dipoolveld als distributie" points={10} mit="Problem 5(c)" optional>
+
+De gebruikelijke weg naar de term met de deltafunctie, zoals in onderdeel (b), begint bij $V_{\text{dip}}$, die bij $r = 0$ niet te differentiëren is, vindt een veld dat een algemene stelling schendt (de uitkomst over het gemiddelde veld), en repareert dat. Het bonusonderdeel van MIT laat zien hoe de theorie van de distributies (gegeneraliseerde functies) alles vanaf het begin goed gedefinieerd maakt, zoals Opgavenset 2, [Opgave 7](/courses/8-07/8-07-problem-set-2#p7), dat deed voor de laplaciaan van $1/r$.
+
+$V_{\text{dip}}$ wordt als distributie gedefinieerd door wat hij doet met een testfunctie $g(\vec r)$, die glad is en bij grote $|\vec r|$ snel afneemt:
+
+<Formula label="De dipoolpotentiaal als distributie" tex="F[g] \equiv \int g(\vec r)\,\frac{p\cos\theta}{4\pi\varepsilon_0 r^2}\,d^3x" cite="mit" at="Problem 5(c), eq. (5.1), p. 4" />
+
+De integraal is goed gedefinieerd, omdat $d^3x = r^2\,dr\,\sin\theta\,d\theta\,d\phi$ de $1/r^2$ wegdeelt. De naïeve afgeleide, de integraal van $g\,\partial_i(p\cos\theta/4\pi\varepsilon_0r^2)$, is in de oorsprong niet goed gedefinieerd (vergelijking (5.2) van MIT). De afgeleide $\partial_iV_{\text{dip}} = \partial V_{\text{dip}}/\partial x_i$ in de zin van distributies wordt in plaats daarvan gedefinieerd door een formele partiële integratie (integration by parts), per definitie zonder oppervlakteterm (surface term):
+
+<Formula label="De afgeleide als distributie" tex="F_i[g] = -\int\partial_i g(\vec r)\,\frac{p\cos\theta}{4\pi\varepsilon_0 r^2}\,d^3x" cite="mit" at="Problem 5(c), eq. (5.3), p. 4" />
+
+Dit is een gewone, goed gedefinieerde integraal. Splits haar bij een kleine straal $\epsilon > 0$, die naar nul zal gaan: $F_i = F^{(1)}_i + F^{(2)}_i$, met $F^{(1)}_i$ de integraal over $r > \epsilon$ en $F^{(2)}_i$ de integraal over $r < \epsilon$ (vergelijkingen (5.4) en (5.5) van MIT). Het binnenste stuk verdwijnt als $\epsilon \to 0$: met $|\sin\theta| \le 1$ en $|\cos\theta| \le 1$ geldt
+
+<Formula label="De afschatting van het binnenste stuk" tex="\left|F^{(2)}_i[g]\right| \le \frac{p}{4\pi\varepsilon_0}\int_0^\pi\!\!\int_0^{2\pi}\!\!\int_0^\epsilon \max_{r < \epsilon}\left|\partial_i g\right|\,dr\,d\phi\,d\theta \le \text{const}\times\epsilon" cite="mit" at="Problem 5(c), eq. (5.6), p. 4" />
+
+omdat de gladheid van $g$ ervoor zorgt dat $\max|\partial_ig|$ begrensd blijft. In het buitenste stuk ligt de ondergrens boven nul, dus daar mag partieel geïntegreerd worden. Er is geen oppervlakteterm in het oneindige, door de manier waarop $g$ afneemt, maar er is er wel een bij $r = \epsilon$:
+
+<Formula label="Het buitenste stuk na partiële integratie" tex="F^{(1)}_i[g] = -\int_{r > \epsilon}\partial_i\left[g(\vec r)\,\frac{p\cos\theta}{4\pi\varepsilon_0 r^2}\right]d^3x + \int_{r > \epsilon}g(\vec r)\,\partial_i\left(\frac{p\cos\theta}{4\pi\varepsilon_0 r^2}\right)d^3x" cite="mit" at="Problem 5(c), eq. (5.7), p. 5" />
+
+<Part label="c" points={10}>
+
+Werk het rechterlid van vergelijking (5.7) uit en toon aan dat, als $\epsilon \to 0$,
+
+<Formula label="De afgeleide van de dipoolpotentiaal als distributie" tex="F^{(1)}_i[g] \to -\int g(\vec r)\left\{\frac{1}{4\pi\varepsilon_0}\,\frac{3\left(\vec p \cdot \hat n\right)\hat n_i - p_i}{r^3} - \frac{1}{3\varepsilon_0}\,p_i\,\delta^3(\vec r)\right\}d^3x" cite="mit" at="Problem 5(c), eq. (5.8), p. 5 (with an overall minus sign added: our correction)" />
+
+waarin de integraal van de term in $1/r^3$ haar limiet over $r > \epsilon$ betekent. Tussen de accolades staat het volledige veld $E_i$ van onderdeel (b), en $\partial_iV_{\text{dip}} = -E_i$. (Vergelijking (5.8) van MIT drukt het rechterlid af zonder het minteken ervoor, en dan zou het de distributie $E_i$ zijn in plaats van $\partial_iV_{\text{dip}}$; de test met een bolsymmetrische $g$ in de uitwerking laat zien welk teken juist is.) De verdere hint van MIT: de identiteit van Opgavenset 1, [Opgave 7(a)](/courses/8-07/8-07-problem-set-1#p7), is nuttig.
+
+Het keuzevak is onze toevoeging.
+
+<Hint>
+
+Opgavenset 1, Opgave 7(a) is de gradiëntstelling (gradient theorem) $\int_V\nabla f\,d^3x = \oint_S f\,d\vec a$. Pas haar toe op de eerste integraal van vergelijking (5.7). Op de binnenrand $r = \epsilon$ wijst de naar buiten gerichte normaal (outward normal) van het gebied $r > \epsilon$ naar de oorsprong.
+
+</Hint>
+
+<Hint>
+
+Op de kleine bol gaat $g \to g(0)$, en $p\cos\theta = \vec p \cdot \hat n$. Daarna maakt het gemiddelde van $\hat n_i\hat n_j$ over de richtingen uit onderdeel (b) de oppervlakteterm af. Voor de tweede integraal is de afgeleide in onderdeel (a) gevonden.
+
+</Hint>
+
+<Answer id="p5c-surface" label="Als $\epsilon \to 0$, gaat de eerste term van vergelijking (5.7) (de oppervlakteterm) naar" choices={["nul, omdat de bol krimpt", "+g(0) pᵢ/(3ε₀)", "−g(0) pᵢ/(3ε₀)", "+g(0) pᵢ/(4πε₀)"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De volume-integraal van een afgeleide is een oppervlakte-integraal. Op de krimpende bol groeit de potentiaal als $1/\epsilon^2$ terwijl de oppervlakte krimpt als $\epsilon^2$, dus er blijft een eindig stuk over: dat is de term met de deltafunctie.
+
+<Step title="De oppervlakteterm">
+
+De gradiëntstelling maakt van de eerste integraal een integraal over de rand van het gebied $r > \epsilon$. De enige rand die bijdraagt, is de bol $r = \epsilon$, waar $d\vec a = -\hat n\,\epsilon^2\,d\Omega$ (wijzend uit het gebied, naar de oorsprong). Dus
+
+<Formula label="De oppervlakteterm" tex="-\int_{r > \epsilon}\partial_i\left[g\,V_{\text{dip}}\right]d^3x = +\oint_{r = \epsilon}g\,\frac{\vec p \cdot \hat n}{4\pi\varepsilon_0\epsilon^2}\,\hat n_i\,\epsilon^2\,d\Omega \;\to\; \frac{g(0)\,p_j}{4\pi\varepsilon_0}\int\hat n_j\hat n_i\,d\Omega = \frac{g(0)\,p_i}{3\varepsilon_0}" cite="mit" at="Problem 5(c), p. 5 (our own solution)" />
+
+De factoren $\epsilon^2$ vallen tegen elkaar weg, en $g(\epsilon\hat n)$ gaat naar $g(0)$ omdat $g$ glad is.
+
+</Step>
+
+<Step title="De volumeterm">
+
+Voor $r > 0$ is de afgeleide die van onderdeel (a), met het teken van $-\vec E$: $\partial_iV_{\text{dip}} = -\frac{1}{4\pi\varepsilon_0}\,\frac{3(\vec p \cdot \hat n)\hat n_i - p_i}{r^3}$. De tweede integraal van vergelijking (5.7) is dus $-\int_{r > \epsilon}g\,\frac{1}{4\pi\varepsilon_0}\frac{3(\vec p \cdot \hat n)\hat n_i - p_i}{r^3}\,d^3x$. Ze heeft een limiet als $\epsilon \to 0$: dicht bij de oorsprong verschilt $g$ van $g(0)$ hooguit een constante maal $r$; het deel met $g(0)$ geeft nul op elke schil (onderdeel (b)), en de rest gedraagt zich in het ergste geval als $r \times r^{-3} \times r^2\,dr$, en dat is integreerbaar.
+
+</Step>
+
+<Step title="Samengevoegd">
+
+<Formula label="De afgeleide van de dipoolpotentiaal, samengevoegd" tex="F_i[g] = \lim_{\epsilon \to 0}F^{(1)}_i[g] = \frac{g(0)\,p_i}{3\varepsilon_0} - \lim_{\epsilon \to 0}\int_{r > \epsilon}g\,\frac{1}{4\pi\varepsilon_0}\,\frac{3\left(\vec p \cdot \hat n\right)\hat n_i - p_i}{r^3}\,d^3x" cite="mit" at="Problem 5(c), p. 5 (our own solution)" />
+
+en omdat $g(0) = \int g\,\delta^3(\vec r)\,d^3x$, is dit de uitdrukking die aangetoond moest worden. Als distributie is $\partial_iV_{\text{dip}} = -E_i$, met de $E_i$ van onderdeel (b), de deltaterm inbegrepen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Neem $g = e^{-r^2/b^2}$, met $b$ een willekeurige lengte; die functie is bolsymmetrisch. Dan geeft de term in $1/r^3$ nul, en zegt de uitkomst $F_z = p\,g(0)/(3\varepsilon_0) = p/(3\varepsilon_0)$. Rechtstreeks uit vergelijking (5.3): $\partial_zg = -(2r/b^2)\cos\theta\,g$, dus $F_z = \frac{2p}{4\pi\varepsilon_0b^2}\int_0^\infty r\,e^{-r^2/b^2}\,dr\int\cos^2\theta\,d\Omega = \frac{2p}{4\pi\varepsilon_0b^2} \times \frac{b^2}{2} \times \frac{4\pi}{3} = \frac{p}{3\varepsilon_0}$. Het teken is positief, en daarom draagt de uitdrukking die aangetoond moest worden het minteken ervoor.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
