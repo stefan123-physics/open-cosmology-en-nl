@@ -1,0 +1,42 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-2/18.06/18-06-problem-set-2.mdx / content-nl/year-2/18.06/18-06-problem-set-2.mdx.
+
+What I checked first for this problem set: every statement still asks what its answer box checks. 1(a) asks for the elements $(1, 1)$, $(1, 2)$, $(2, 3)$ of $A^{-1}$ and the three labels name the same entries; 1(b) asks for $x_2$; 1(c) asks for the $t$ where the elimination "loopt vast" and for the element $(1, 1)$ of $B^{-1}$ "als formule in $t$", and both mistake notes say what the English ones say. 2(a) and 2(b) name the same entries of $(AB)^{-1}$ and $(BA)^{-1}$. 3(a) asks for $\ell_{31}$, $\ell_{32}$ and "het derde pivotelement"; 3(b) asks for the element $(3, 1)$ of $E$ for this $A$ and "als formule" for any multipliers, with the minus sign of $\ell_{31}$ kept in the mistake note; 3(c) the element $(2, 3)$ of $U'$; 3(d) $c_3$ and $x_2$. 4(a) keeps "afgerond op een geheel getal" and "hoogstens $1$ afwijkt", and the label keeps "(4 significante cijfers)"; 4(b) asks for seconds and a number of right-hand sides, with the second tolerance stated; 4(c) "Met welke factor" with the choices in English order. 5(a) keeps the four choices in order ("rij 2 en rij 3, bij het tweede pivotelement" is still answer 2), and asks for the element $(2, 1)$ of $L$ and $(2, 3)$ of $U$; 5(b) the smallest $k$ and the number of $4 \times 4$ permutation matrices equal to their own inverse; 6(a) the two entries and "de som van de diagonaalelementen"; 6(b) "Altijd symmetrisch" with choices in order; 7(a) four yes/no boxes, "Ja"/"Nee" in order; 7(b) $s$ and the column space, with the four choices in order. All match. Prose numbers and the tolerance texts follow STIJL §4; decimals inside `$…$` are left to the build step. No em dashes.
+
+The points I was asked to judge:
+- "het element $(1, 1)$ van $A^{-1}$" for "the $(1, 1)$ entry of $A^{-1}$": acceptable and clear, and the "Zo geef je antwoord" section defines it ("het element $(2, 3)$ staat in de tweede rij, derde kolom"); TERMEN lists entry = "het element". "het $(1, 1)$-element" would also be idiomatic, but the chosen form is consistent through the whole set. No finding.
+- "de quiz van de les" in 7(a) Controle: acceptable. It refers to the site's own lesson quiz, not an MIT in-class test, so "de toets" (the rule for MIT quizzes) would be wrong here; the Dutch interface itself says "quiz" ("Beste quizscore" in lib/i18n/nl.ts), and the reviewed 18.03 Set 6 uses the same phrase. "de quiz bij de les" is a slightly more natural preposition, optional.
+- Spot check: one hit ("bewerkingen (elk ongeveer ½n²)" is not at the first use) is a false positive: the bracket is ordinary text, not an English-term bracket.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | 5(b) "Laat $Q$ de $3 \times 3$-permutatiematrix zijn die …"; 7(b) "Laat $A$ de kolommen $(1, 0, 2)$ en $(0, 1, -1)$ hebben."; 7(c) "Laat $V$ en $W$ deelruimten van $\mathrm{R}^3$ zijn."; 7(c) Uitwerking "Laat $V$ de lijn van de veelvouden van $(1, 0, 0)$ zijn" | minor | "Laat … zijn" calques "Let … be" (flagged in the 18.01 and 18.03 set reviews). | "Noem $Q$ de $3 \times 3$-permutatiematrix die …"; "Neem voor $A$ de matrix met de kolommen $(1, 0, 2)$ en $(0, 1, -1)$."; "Neem twee deelruimten $V$ en $W$ van $\mathrm{R}^3$."; "Neem voor $V$ de lijn van de veelvouden van $(1, 0, 0)$ en voor $W$ …" |
+| 2 | 5(c) "Toon aan dat een permutatiematrix $P$ precies haar eigen inverse is als ze symmetrisch is."; 7(b) Uitwerking "$b$ ligt precies in $C(A)$ als $Ax = b$ oplosbaar is." | minor | "precies" before the predicate reads as "is exactly its own inverse"; TERMEN (18.06 additions) fixes "… precies als" for "exactly when". | "Toon aan dat een permutatiematrix $P$ haar eigen inverse is precies als ze symmetrisch is."; "$b$ ligt in $C(A)$ precies als $Ax = b$ oplosbaar is." |
+| 3 | 4(a) "Tel voor $n = 100$ de exacte telling $n^2 + \cdots + 1^2$ op." | minor | "Tel de telling op" is clumsy (two forms of "tellen"). | "Bereken voor $n = 100$ de exacte som $n^2 + (n - 1)^2 + \cdots + 1^2$." |
+| 4 | 1(a) Hint 1 "Voer elke rijbewerking uit op alle zes kolommen"; 5(a) Uitwerking "Een nul op een pivotpositie verhelp je" | minor | First uses in the reader text without the English bracket (row operation; pivot position). The mistake note in 1(c) uses "pivotpositie" earlier, but notes take no brackets, so the bracket goes at the first prose use. | "Voer elke rijbewerking (row operation) uit …"; "Een nul op een pivotpositie (pivot position) verhelp je …" |
+| 5 | 2(b) Hint "Pas dezelfde regel toe op $BA$: wiens inverse komt eerst?" | minor | "wiens" is for persons. | "… van welke matrix komt de inverse eerst?" |
+| 6 | 5(a) "Ontbind daarna $PA = LU$, met $P$ de permutatie …" | minor | One does not "ontbinden" an equation; the English means "find the factorization". | "Bepaal daarna de factorisatie $PA = LU$, met $P$ de permutatie …" |
+| 7 | 7(b) Step title "Los de combinatie op" | minor | "Solve for the combination" is "oplossen naar" (TERMEN); "de combinatie oplossen" is unidiomatic. | "Bepaal de combinatie" |
+| 8 | 6(c) Controle: "$R^TSR$ heeft als element $(1, 2)$ $2 \cdot 1 \cdot 0 + 1 \cdot 2 \cdot 1 = 2$ en als element $(2, 1)$ $2 \cdot 0 \cdot 1 + …$" | minor | Two maths expressions side by side with nothing between them are hard to read (and to hear). | "heeft als element $(1, 2)$ de waarde $2 \cdot 1 \cdot 0 + 1 \cdot 2 \cdot 1 = 2$ en als element $(2, 1)$ de waarde $2 \cdot 0 \cdot 1 + 1 \cdot 1 \cdot 2 = 2$" |
+| 9 | 3(b) Uitwerking "in de voorwaartse volgorde zitten de multiplicatoren elkaar in de weg" | minor | "elkaar in de weg zitten" means hinder; the English "interfere" means they mix (the same sense as "mengt ze" in "Wat je nodig hebt"). | "in de voorwaartse volgorde beïnvloeden de multiplicatoren elkaar" |
+| 10 | 7(c) "de vectoren die in minstens een van beide liggen" | minor | Without the accent "een" reads as the article. | "in minstens één van beide liggen" |
+
+Overall: a careful translation with no meaning, maths or number errors; every statement, label, choice and mistake note asks and says what its English counterpart does. The findings are language: "Laat … zijn" calques, the TERMEN word order "precies als", two missing first-use brackets, and a few unidiomatic verbs ("Tel de telling op", "Ontbind $PA = LU$", "Los de combinatie op").
+
+Note on the English page (maths as plain text, not a finding on the Dutch): the frontmatter title "Problem Set 2: inverses, A = LU, permutations and subspaces" and the 5(a) choice "no exchange: A = LU with P = I" (both known); also the mistake notes of 1(c) and 3(b) use Unicode maths ("B⁻¹", "5 − 2t", "ℓ₂₁ℓ₃₂ = 0", "E₃₁ … ℓ₃₁"), and three `at=` locations ("PA = LU", "P⁻¹ = Pᵀ", "RᵀR"); the Dutch mirrors them.
+
+## Resolution (2026-12-04, by the translator)
+
+1. Applied: "Noem $Q$ de $3 \times 3$-permutatiematrix die …"; "Neem voor $A$ de matrix met de kolommen $(1, 0, 2)$ en $(0, 1, -1)$."; "Neem twee deelruimten $V$ en $W$ van $\mathrm{R}^3$."; "Neem voor $V$ de lijn van de veelvouden van $(1, 0, 0)$ en voor $W$ de lijn …".
+2. Applied: "haar eigen inverse is precies als ze symmetrisch is"; "$b$ ligt in $C(A)$ precies als $Ax = b$ oplosbaar is."
+3. Applied: "Bereken voor $n = 100$ de exacte som $n^2 + (n - 1)^2 + \cdots + 1^2$."
+4. Applied: "Voer elke rijbewerking (row operation) uit …"; "Een nul op een pivotpositie (pivot position) verhelp je …".
+5. Applied: "van welke matrix komt de inverse eerst?"
+6. Applied: "Bepaal daarna de factorisatie $PA = LU$, …".
+7. Applied: Step title "Bepaal de combinatie".
+8. Applied: "heeft als element $(1, 2)$ de waarde … en als element $(2, 1)$ de waarde …".
+9. Applied: "in de voorwaartse volgorde beïnvloeden de multiplicatoren elkaar".
+10. Applied: "in minstens één van beide liggen".
+
+"de quiz van de les" (Problem 7a) kept, as the orchestrator decided. Earlier in this run: term rulings (rijbewerking, "van orde 4", "op met $b = …$", "er zijn $n!$ zulke $n \times n$-matrices", bracket "factorisatie (factorization)" outside the link) and the English fixes (labels "De inverse van $A$/$AB$/$BA$", Exercise title "$A = LU$ voor een $3 \times 3$-matrix"); translatedFrom f5fca7e02e78.
+
+parity.py: OK. spotcheck.py: two hits, both expected: "bewerkingen (elk ongeveer …)" is an aside, not a term bracket; "pivotpositie (pivot position)" is flagged because the 1(c) mistake note uses the word earlier, and notes take no brackets (review finding 4). status: draft.

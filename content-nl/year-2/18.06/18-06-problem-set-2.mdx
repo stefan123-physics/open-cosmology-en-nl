@@ -1,0 +1,1072 @@
+---
+translatedFrom: "f5fca7e02e78"
+status: reviewed
+title: "Opgavenset 2: inversen, A = LU, permutaties en deelruimten"
+summary: "Zeven eigen opgaven bij college 3, 4 en 5: inversen met de eliminatie van Gauss en Jordan, de inverse van een product, de factorisatie A = LU en A = LDU, de eliminatiematrix E tegenover L, de kosten van eliminatie, rijverwisselingen met PA = LU, permutatiematrices, getransponeerden en symmetrische producten, vectorruimten, deelruimten en de kolomruimte."
+---
+
+Deze set oefent drie lessen: het deel over inversen van [matrixvermenigvuldiging en inverse matrices](/courses/18-06/multiplication-and-inverse-matrices) (college 3), de [factorisatie A = LU](/courses/18-06/factorization-a-lu) (college 4) en [getransponeerden, permutaties en vectorruimten](/courses/18-06/transposes-permutations-vector-spaces) (college 5). De manieren om matrices te vermenigvuldigen uit college 3 horen bij Opgavenset 1.
+
+De opgavensets van MIT voor 18.06 geven oefeningen op uit een leerboek dat niet open gelicentieerd is, dus deze set bestaat uit eigen opgaven bij dezelfde colleges, in de volgorde van de colleges van MIT. Er is geen opgave van MIT of uit het leerboek gebruikt: elke matrix en elk getal hieronder is van ons, en dat geldt ook voor de hints en de uitwerkingen. De formules komen uit de lessen en uit de transcripten van de colleges die ze citeren.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ of kies daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Een getalvak wil een decimaal getal, geen breuk: schrijf $0.75$, niet $3/4$. Elk getalvak accepteert elke waarde die hoogstens $0.01$ van de exacte waarde afwijkt, dus geef minstens twee decimalen als het antwoord geen geheel getal is (Opgave 4 noemt haar eigen tolerantie). Tenzij een vak om meer cijfers vraagt, geef je 3 significante cijfers (significant figures) en houd je er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Een matrix kun je niet typen: een vak vraagt naar een van haar elementen (entries), of je kiest uit een lijst. De elementen worden genummerd per rij, dan per kolom, beginnend bij 1: het element $(2, 3)$ staat in de tweede rij, derde kolom.
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `(2*t - 1)/(t + 3)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ de multiplicator (multiplier) $\ell_{21}$ als `l21`, en net zo `l31` en `l32`.
+
+Sommige onderdelen vragen je iets aan te tonen. Die hebben geen antwoordvak: schrijf je redenering op, open dan de uitwerking en beoordeel jezelf. MIT geeft voor deze opgaven geen punten: de punten hier (in totaal 100) en hun verdeling over de onderdelen zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je nodig hebt uit de lessen
+
+**Inversen** (college 3). Een vierkante matrix $A$ is inverteerbaar (invertible) als er een matrix $A^{-1}$ is die geeft
+
+<Formula label="De inverse" tex="A^{-1}A = I = AA^{-1}" cite="reading1" at="p. 12" />
+
+Als $Ax = 0$ voor een $x$ ongelijk aan nul, is er geen inverse (pagina's 14–16). **De eliminatie van Gauss en Jordan** (Gauss–Jordan) vindt $A^{-1}$ door te elimineren op de aangevulde matrix (augmented matrix) $[A\;\; I]$: eerst naar beneden zoals gewoonlijk, dan naar boven, en dan elke rij delen door haar pivotelement (pivot), totdat de linkerhelft $I$ is (pagina's 19–22). Alle stappen samen zijn één matrix $E$, en $EA = I$ zegt dat $E = A^{-1}$:
+
+<Formula label="Waarom de eliminatie van Gauss en Jordan werkt" tex="E\,[A\;\; I] = [EA\;\; E] = [I\;\; A^{-1}]" cite="reading1" at="pp. 23–24" />
+
+**Producten, getransponeerden en A = LU** (college 4). Inversen en getransponeerden (transposes) van een product komen in omgekeerde volgorde, en inverteren en transponeren mag je in elke volgorde doen:
+
+<Formula label="Inverse van een product" tex="(AB)^{-1} = B^{-1}A^{-1}, \qquad (A^{-1})^T = (A^T)^{-1}" cite="reading2" at="pp. 1–3" />
+
+Eliminatie zonder rijverwisselingen (row exchanges) is $E_{32}E_{31}E_{21}A = U$, waarbij $E_{21}$ de multiplicator $\ell_{21}$ keer rij 1 aftrekt van rij 2, $E_{31}$ $\ell_{31}$ keer rij 1 aftrekt van rij 3, en $E_{32}$ $\ell_{32}$ keer rij 2 aftrekt van rij 3. Als je de inversen naar de andere kant brengt, in omgekeerde volgorde, krijg je
+
+<Formula label="$A = LU$" tex="A = E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}\,U = LU" cite="reading2" at="p. 8" />
+
+$L$ is een benedendriehoeksmatrix (lower triangular matrix) met enen op de diagonaal en de multiplicatoren eronder, onaangetast; het voorwaartse product (forward product) $E = E_{32}E_{31}E_{21}$ mengt ze (pagina's 9–12). $U$ heeft de pivotelementen op de diagonaal; als je elke rij van $U$ deelt door haar pivotelement, krijg je $A = LDU$, met de pivotelementen in de diagonaalmatrix (diagonal matrix) $D$ (pagina's 6–7). Eliminatie op een volle $n \times n$-matrix kost ongeveer
+
+<Formula label="De kosten van eliminatie" tex="n^2 + (n - 1)^2 + \cdots + 2^2 + 1^2 \approx \tfrac13n^3" cite="reading2" at="pp. 17–18" />
+
+bewerkingen (elk een vermenigvuldiging en een aftrekking), en daarna elk rechterlid (right-hand side) ongeveer $n^2$ (pagina 19).
+
+**Permutaties en getransponeerden** (college 5). Een permutatiematrix (permutation matrix) $P$ is de eenheidsmatrix (identity) met de rijen in een andere volgorde; er zijn $n!$ zulke $n \times n$-matrices (pagina's 3–4; voor het eerst aan het eind van college 4, pagina's 20–23). Met rijverwisselingen is eliminatie $PA = LU$, en elke permutatie heeft $P^TP = I$:
+
+<Formula label="Rijverwisselingen en permutaties" tex="PA = LU, \qquad P^{-1} = P^T" cite="reading3" at="pp. 2–4" />
+
+De getransponeerde klapt een matrix om over haar diagonaal, $(A^T)_{ij} = A_{ji}$; $A$ is **symmetrisch** (symmetric) als $A^T = A$, en $R^TR$ is symmetrisch voor elke rechthoekige $R$ (pagina's 5–9).
+
+**Vectorruimten** (college 5). Een vectorruimte (vector space) is gesloten (closed) onder optelling en onder vermenigvuldiging met elk reëel getal, dus elke lineaire combinatie (linear combination) blijft erin; elke vectorruimte en elke deelruimte (subspace) bevat de nulvector (zero vector) (pagina's 10–16). De deelruimten van $\mathrm{R}^3$ zijn $\mathrm{R}^3$, de vlakken en de lijnen door de oorsprong (origin), en de nulvector alleen (pagina 17). De **kolomruimte** (column space) $C(A)$ is de verzameling van alle combinaties van de kolommen van $A$ (pagina's 18–20).
+
+## Opgave 1
+
+<Exercise id="p1" title="Inversen met de eliminatie van Gauss en Jordan" points={18}>
+
+Neem
+
+<Formula label="Een matrix om te inverteren" tex="A = \begin{pmatrix} 1 & 1 & 0 \\ 2 & 3 & 1 \\ 1 & 2 & 2 \end{pmatrix}" cite="mit" at="Problem 1 (our own problem)" />
+
+<Part label="a" points={8}>
+
+Bepaal $A^{-1}$ met de eliminatie van Gauss en Jordan op $[A\;\; I]$. Geef de elementen $(1, 1)$, $(1, 2)$ en $(2, 3)$.
+
+<Hint>
+
+Maak de eerste kolom onder het eerste pivotelement schoon, en daarna de tweede kolom onder het tweede pivotelement. Voer elke rijbewerking (row operation) uit op alle zes kolommen van $[A\;\; I]$.
+
+</Hint>
+
+<Hint>
+
+Als de linkerhelft een bovendriehoeksmatrix (upper triangular matrix) is, werk je naar boven: gebruik rij 3 om het element boven het derde pivotelement schoon te maken, en daarna rij 2 voor het element boven het tweede pivotelement. Hier is elk pivotelement $1$, dus aan het eind hoef je niet te delen.
+
+</Hint>
+
+<Answer id="p1-a-11" label="Het element $(1, 1)$ van $A^{-1}$ is" value="4" tolerance="0.01" calc="p1-a-11" />
+
+<Answer id="p1-a-12" label="Het element $(1, 2)$ van $A^{-1}$ is" value="-2" tolerance="0.01" calc="p1-a-12" />
+
+<Answer id="p1-a-23" label="Het element $(2, 3)$ van $A^{-1}$ is" value="-1" tolerance="0.01" calc="p1-a-23" />
+
+<Solution>
+
+**Het idee.** Eliminatie die van $A$ de eenheidsmatrix $I$ maakt, maakt van $I$ de inverse $A^{-1}$, omdat alle stappen samen $E = A^{-1}$ zijn.
+
+<Step title="Naar beneden">
+
+Trek $2$ keer rij 1 af van rij 2 en $1$ keer rij 1 van rij 3; trek daarna rij 2 af van rij 3:
+
+<Formula label="Eliminatie naar beneden" tex="\left(\begin{array}{cccccc} 1 & 1 & 0 & 1 & 0 & 0 \\ 2 & 3 & 1 & 0 & 1 & 0 \\ 1 & 2 & 2 & 0 & 0 & 1 \end{array}\right) \to \left(\begin{array}{cccccc} 1 & 1 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & -2 & 1 & 0 \\ 0 & 1 & 2 & -1 & 0 & 1 \end{array}\right) \to \left(\begin{array}{cccccc} 1 & 1 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & -2 & 1 & 0 \\ 0 & 0 & 1 & 1 & -1 & 1 \end{array}\right)" cite="reading1" at="pp. 19–21 (the method; the numbers are our own)" />
+
+De pivotelementen zijn $1$, $1$ en $1$.
+
+</Step>
+
+<Step title="Naar boven">
+
+Trek rij 3 af van rij 2, en daarna rij 2 van rij 1:
+
+<Formula label="Eliminatie naar boven" tex="\to \left(\begin{array}{cccccc} 1 & 1 & 0 & 1 & 0 & 0 \\ 0 & 1 & 0 & -3 & 2 & -1 \\ 0 & 0 & 1 & 1 & -1 & 1 \end{array}\right) \to \left(\begin{array}{cccccc} 1 & 0 & 0 & 4 & -2 & 1 \\ 0 & 1 & 0 & -3 & 2 & -1 \\ 0 & 0 & 1 & 1 & -1 & 1 \end{array}\right)" cite="reading1" at="pp. 21–22 (the method; the numbers are our own)" />
+
+Dus
+
+<Formula label="De inverse" tex="A^{-1} = \begin{pmatrix} 4 & -2 & 1 \\ -3 & 2 & -1 \\ 1 & -1 & 1 \end{pmatrix}" cite="mit" at="Problem 1(a) (our own solution)" />
+
+Het element $(1, 1)$ is $4$, het element $(1, 2)$ is $-2$ en het element $(2, 3)$ is $-1$.
+
+</Step>
+
+<Step title="Controle">
+
+Vermenigvuldig terug. Rij 1 van $A$ maal de kolommen van $A^{-1}$: $4 - 3 = 1$, $-2 + 2 = 0$, $1 - 1 = 0$. Rij 2: $8 - 9 + 1 = 0$, $-4 + 6 - 1 = 1$, $2 - 3 + 1 = 0$. Rij 3: $4 - 6 + 2 = 0$, $-2 + 4 - 2 = 0$, $1 - 2 + 2 = 1$. Dus $AA^{-1} = I$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Gebruik $A^{-1}$ om $Ax = b$ op te lossen voor $b = (1, 0, 2)$. Geef $x_2$, de tweede component van $x$.
+
+<Hint>
+
+Vermenigvuldig beide kanten van $Ax = b$ links met $A^{-1}$. Voor $x_2$ heb je alleen rij 2 van $A^{-1}$ nodig.
+
+</Hint>
+
+<Answer id="p1-b" label="$x_2 =$" value="-5" tolerance="0.01" calc="p1-b" />
+
+<Solution>
+
+**Het idee.** $x = A^{-1}b$: elke component van $x$ is een rij van $A^{-1}$ maal $b$.
+
+<Step title="Vermenigvuldig">
+
+<Formula label="De oplossing met de inverse" tex="x = A^{-1}b = \begin{pmatrix} 4 & -2 & 1 \\ -3 & 2 & -1 \\ 1 & -1 & 1 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} = \begin{pmatrix} 4 + 2 \\ -3 - 2 \\ 1 + 2 \end{pmatrix} = \begin{pmatrix} 6 \\ -5 \\ 3 \end{pmatrix}" cite="mit" at="Problem 1(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+$Ax = (6 - 5,\; 12 - 15 + 3,\; 6 - 10 + 6) = (1, 0, 2) = b$. Voor één enkel rechterlid is eliminatie op $[A\;\; b]$ goedkoper dan eerst $A^{-1}$ bepalen; de inverse loont alleen als je haar al kent.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Neem voor een getal $t$
+
+<Formula label="Een matrix met een parameter" tex="B = \begin{pmatrix} 1 & t \\ 2 & 5 \end{pmatrix}" cite="mit" at="Problem 1(c) (our own problem)" />
+
+Voer de eliminatie van Gauss en Jordan uit op $[B\;\; I]$. Voor welke $t$ loopt ze vast, zodat $B$ geen inverse heeft? Geef voor de andere waarden van $t$ het element $(1, 1)$ van $B^{-1}$ als formule in $t$.
+
+<Hint>
+
+Na de eerste stap is het tweede pivotelement een formule in $t$. De eliminatie van Gauss en Jordan loopt vast als het nul is.
+
+</Hint>
+
+<Hint>
+
+Deel rij 2 door het tweede pivotelement, en trek daarna $t$ keer rij 2 af van rij 1. Zet de twee termen van het element $(1, 1)$ op één noemer.
+
+</Hint>
+
+<Answer id="p1-c-t" label="$B$ heeft geen inverse voor $t =$" value="2.5" tolerance="0.01" calc="p1-c-t" />
+
+<Answer id="p1-c-11" label="Het element $(1, 1)$ van $B^{-1}$ is" expr="5/(5 - 2*t)"
+  vars={{ t: [0.5, 1.5] }} names={{ t: "t" }}
+  mistakes={[
+    { expr: "1/(5 - 2*t)", hint: "Dat is het element (2, 2) van B⁻¹. Nadat rij 2 door haar pivotelement is gedeeld, moet je nog t keer rij 2 van rij 1 aftrekken." },
+    { expr: "5/(5 + 2*t)", hint: "Rij 2 min 2 keer rij 1 laat 5 − 2t op de pivotpositie achter, niet 5 + 2t." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het tweede pivotelement beslist alles: als het nul is, is er geen inverse, en anders loopt de eliminatie van Gauss en Jordan tot het eind door.
+
+<Step title="Het tweede pivotelement">
+
+Trek $2$ keer rij 1 af van rij 2:
+
+<Formula label="Eerste stap" tex="\left(\begin{array}{cccc} 1 & t & 1 & 0 \\ 2 & 5 & 0 & 1 \end{array}\right) \to \left(\begin{array}{cccc} 1 & t & 1 & 0 \\ 0 & 5 - 2t & -2 & 1 \end{array}\right)" cite="reading1" at="pp. 21–22 (the method; the matrix is our own)" />
+
+Het tweede pivotelement $5 - 2t$ is nul voor $t = 2.5$. Dan liggen de kolommen $(1, 2)$ en $(2.5, 5)$ op één lijn, en $B(2.5, -1) = (0, 0)$: een oplossing van $Bx = 0$ ongelijk aan nul, dus $B$ heeft geen inverse (transcript van college 3, pagina's 14–16).
+
+</Step>
+
+<Step title="Naar boven">
+
+Deel voor $t \neq 2.5$ rij 2 door $5 - 2t$, en trek daarna $t$ keer die rij af van rij 1:
+
+<Formula label="De inverse met een parameter" tex="B^{-1} = \begin{pmatrix} 1 + \dfrac{2t}{5 - 2t} & \dfrac{-t}{5 - 2t} \\ \dfrac{-2}{5 - 2t} & \dfrac{1}{5 - 2t} \end{pmatrix} = \frac{1}{5 - 2t}\begin{pmatrix} 5 & -t \\ -2 & 1 \end{pmatrix}" cite="mit" at="Problem 1(c) (our own solution)" />
+
+Het element $(1, 1)$ is $5/(5 - 2t)$.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $t = 0$ is de matrix een benedendriehoeksmatrix en geeft de formule het element $(1, 1)$ gelijk aan $5/5 = 1$, zoals het moet. Voor $t = 2$: $B^{-1} = \begin{pmatrix} 5 & -2 \\ -2 & 1 \end{pmatrix}$, en rij 1 van $B$ maal haar kolommen geeft $5 - 4 = 1$ en $-2 + 2 = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De inverse van een product" points={14}>
+
+Neem
+
+<Formula label="Twee matrices" tex="A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}" cite="mit" at="Problem 2 (our own problem)" />
+
+<Part label="a" points={6}>
+
+Bepaal $A^{-1}$ en $B^{-1}$, en daaruit $(AB)^{-1}$. Geef haar elementen $(2, 1)$ en $(2, 2)$.
+
+<Hint>
+
+$B$ is een eliminatiematrix (elimination matrix): haar inverse maakt haar ene rijbewerking ongedaan. $A^{-1}$ volgt uit de eliminatie van Gauss en Jordan op een $2 \times 2$-matrix.
+
+</Hint>
+
+<Hint>
+
+De volgorde van de factoren doet ertoe: maak eerst de factor ongedaan die het laatst werkte.
+
+</Hint>
+
+<Answer id="p2-a-21" label="Het element $(2, 1)$ van $(AB)^{-1}$ is" value="-4" tolerance="0.01" calc="p2-a-21" />
+
+<Answer id="p2-a-22" label="Het element $(2, 2)$ van $(AB)^{-1}$ is" value="5" tolerance="0.01" calc="p2-a-22" />
+
+<Solution>
+
+**Het idee.** $(AB)^{-1} = B^{-1}A^{-1}$, in omgekeerde volgorde.
+
+<Step title="De twee inversen">
+
+$B$ telt $3$ keer rij 1 op bij rij 2, dus $B^{-1}$ trekt die af: $B^{-1} = \begin{pmatrix} 1 & 0 \\ -3 & 1 \end{pmatrix}$. Voor $A$ trekt de eliminatie van Gauss en Jordan $\frac12$ keer rij 1 af van rij 2, wat het tweede pivotelement $\frac12$ oplevert, en ze eindigt met
+
+<Formula label="De inverse van $A$" tex="A^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}" cite="mit" at="Problem 2(a) (our own solution)" />
+
+Controle: $AA^{-1} = \begin{pmatrix} 2 - 1 & -2 + 2 \\ 1 - 1 & -1 + 2 \end{pmatrix} = I$.
+
+</Step>
+
+<Step title="Omgekeerde volgorde">
+
+<Formula label="De inverse van $AB$" tex="(AB)^{-1} = B^{-1}A^{-1} = \begin{pmatrix} 1 & 0 \\ -3 & 1 \end{pmatrix}\begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ -4 & 5 \end{pmatrix}" cite="reading2" at="pp. 1–2 (the rule; the numbers are our own)" />
+
+Het element $(2, 1)$ is $-4$ en het element $(2, 2)$ is $5$.
+
+</Step>
+
+<Step title="Controle">
+
+$AB = \begin{pmatrix} 2 + 3 & 1 \\ 1 + 3 & 1 \end{pmatrix} = \begin{pmatrix} 5 & 1 \\ 4 & 1 \end{pmatrix}$, en $AB$ maal ons antwoord is $\begin{pmatrix} 5 - 4 & -5 + 5 \\ 4 - 4 & -4 + 5 \end{pmatrix} = I$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal nu $(BA)^{-1}$. Geef haar elementen $(1, 1)$ en $(2, 1)$.
+
+<Hint>
+
+Pas dezelfde regel toe op $BA$: van welke matrix komt de inverse eerst?
+
+</Hint>
+
+<Answer id="p2-b-11" label="Het element $(1, 1)$ van $(BA)^{-1}$ is" value="4" tolerance="0.01" calc="p2-b-11" />
+
+<Answer id="p2-b-21" label="Het element $(2, 1)$ van $(BA)^{-1}$ is" value="-7" tolerance="0.01" calc="p2-b-21" />
+
+<Solution>
+
+**Het idee.** $(BA)^{-1} = A^{-1}B^{-1}$: de matrix die je met de verkeerde volgorde voor $(AB)^{-1}$ zou krijgen.
+
+<Step title="Vermenigvuldig">
+
+<Formula label="De inverse van $BA$" tex="(BA)^{-1} = A^{-1}B^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ -3 & 1 \end{pmatrix} = \begin{pmatrix} 4 & -1 \\ -7 & 2 \end{pmatrix}" cite="reading2" at="pp. 1–2 (the rule; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+$BA = \begin{pmatrix} 2 & 1 \\ 6 + 1 & 3 + 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 7 & 4 \end{pmatrix}$, en $BA$ maal ons antwoord is $\begin{pmatrix} 8 - 7 & -2 + 2 \\ 28 - 28 & -7 + 8 \end{pmatrix} = I$. $AB$ en $BA$ zijn verschillende matrices, dus hun inversen zijn ook verschillend.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Toon aan dat, als $A$, $B$ en $C$ inverteerbare $n \times n$-matrices zijn, $(ABC)^{-1} = C^{-1}B^{-1}A^{-1}$. Toon ook aan dat de inverse van een inverteerbare symmetrische matrix symmetrisch is.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Vermenigvuldig voor de eerste bewering $ABC$ met de voorgestelde inverse en verplaats de haakjes.
+
+</Hint>
+
+<Hint>
+
+Gebruik voor de tweede $(A^{-1})^T = (A^T)^{-1}$ samen met $A^T = A$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De inverse controleer je door te vermenigvuldigen; de regel voor de getransponeerde keert de volgorde om, net als de regel voor de inverse.
+
+<Step title="Drie factoren">
+
+<Formula label="Inverse van drie factoren" tex="(ABC)(C^{-1}B^{-1}A^{-1}) = AB(CC^{-1})B^{-1}A^{-1} = A(BB^{-1})A^{-1} = AA^{-1} = I" cite="mit" at="Problem 2(c) (our own solution)" />
+
+Het binnenste paar valt eerst weg, daarna het volgende. Het product in de andere volgorde geeft op dezelfde manier $I$, dus $C^{-1}B^{-1}A^{-1}$ is de inverse.
+
+</Step>
+
+<Step title="Symmetrische inverse">
+
+Stel $A^T = A$. Dan is $(A^{-1})^T = (A^T)^{-1} = A^{-1}$ (transcript van college 4, pagina 3): $A^{-1}$ is gelijk aan haar eigen getransponeerde.
+
+</Step>
+
+<Step title="Controle">
+
+De $A$ van deze opgave is symmetrisch, en haar inverse $\begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$ uit onderdeel (a) is ook symmetrisch. $B$ is niet symmetrisch, en $B^{-1}$ ook niet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="$A = LU$ voor een $3 \times 3$-matrix" points={20}>
+
+Neem
+
+<Formula label="Een matrix om te ontbinden" tex="A = \begin{pmatrix} 2 & 1 & 1 \\ 4 & 5 & 3 \\ -2 & 5 & 5 \end{pmatrix}" cite="mit" at="Problem 3 (our own problem)" />
+
+Er zijn geen rijverwisselingen nodig.
+
+<Part label="a" points={7}>
+
+Elimineer om $U$ en de multiplicatoren $\ell_{21}$, $\ell_{31}$ en $\ell_{32}$ te vinden, zoals in "Wat je nodig hebt". Geef $\ell_{31}$, $\ell_{32}$ en het derde pivotelement.
+
+<Hint>
+
+Een multiplicator is het element dat moet verdwijnen, gedeeld door het pivotelement erboven. Een negatieve multiplicator betekent dat een rij wordt opgeteld, niet afgetrokken.
+
+</Hint>
+
+<Hint>
+
+Bereken $\ell_{32}$ uit de nieuwe rij 2 en de nieuwe rij 3, nadat de eerste kolom is schoongemaakt, niet uit de oorspronkelijke rijen.
+
+</Hint>
+
+<Answer id="p3-a-l31" label="$\ell_{31} =$" value="-1" tolerance="0.01" calc="p3-a-l31" />
+
+<Answer id="p3-a-l32" label="$\ell_{32} =$" value="2" tolerance="0.01" calc="p3-a-l32" />
+
+<Answer id="p3-a-piv" label="Het derde pivotelement is" value="4" tolerance="0.01" calc="p3-a-piv" />
+
+<Solution>
+
+**Het idee.** Maak kolom 1 schoon met het eerste pivotelement, en daarna kolom 2 met het tweede; de multiplicatoren gaan rechtstreeks in $L$.
+
+<Step title="Kolom 1">
+
+$\ell_{21} = 4/2 = 2$: rij 2 min $2$ keer rij 1 is $(0, 3, 1)$. $\ell_{31} = -2/2 = -1$: rij 3 min $(-1)$ keer rij 1, dat wil zeggen rij 3 plus rij 1, is $(0, 6, 6)$.
+
+</Step>
+
+<Step title="Kolom 2">
+
+$\ell_{32} = 6/3 = 2$: $(0, 6, 6) - 2(0, 3, 1) = (0, 0, 4)$. Dus
+
+<Formula label="De factoren" tex="L = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ -1 & 2 & 1 \end{pmatrix}, \qquad U = \begin{pmatrix} 2 & 1 & 1 \\ 0 & 3 & 1 \\ 0 & 0 & 4 \end{pmatrix}" cite="reading2" at="pp. 11–12 (the multipliers go into L; the numbers are our own)" />
+
+De pivotelementen zijn $2$, $3$ en $4$.
+
+</Step>
+
+<Step title="Controle">
+
+Vermenigvuldig terug, een rij tegelijk: rij 2 van $LU$ is $2(2, 1, 1) + (0, 3, 1) = (4, 5, 3)$, en rij 3 is $-(2, 1, 1) + 2(0, 3, 1) + (0, 0, 4) = (-2, 5, 5)$. Allebei zijn het rijen van $A$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Het voorwaartse product $E = E_{32}E_{31}E_{21}$ brengt $A$ naar $U$. Bepaal voor deze $A$ zijn element $(3, 1)$. Bepaal daarna het element $(3, 1)$ van $E$ voor willekeurige multiplicatoren $\ell_{21}$, $\ell_{31}$, $\ell_{32}$, als formule.
+
+<Hint>
+
+Volg wat er met rij 3 gebeurt: eerst wordt er $\ell_{31}$ keer rij 1 van afgetrokken, daarna $\ell_{32}$ keer de nieuwe rij 2, die zelf rij 2 min $\ell_{21}$ keer rij 1 is.
+
+</Hint>
+
+<Hint>
+
+Het element $(3, 1)$ van $E$ is de coëfficiënt van de oorspronkelijke rij 1 in de uiteindelijke rij 3.
+
+</Hint>
+
+<Answer id="p3-b-num" label="Voor deze $A$ is het element $(3, 1)$ van $E$" value="5" tolerance="0.01" calc="p3-b-num" />
+
+<Answer id="p3-b-gen" label="In het algemeen is het element $(3, 1)$ van $E$" expr="l21*l32 - l31"
+  vars={{ l21: [0.5, 3], l31: [0.5, 3], l32: [0.5, 3] }} names={{ l21: "\\ell_{21}", l31: "\\ell_{31}", l32: "\\ell_{32}" }}
+  mistakes={[
+    { expr: "-l31", hint: "Dat is alleen het element (3, 1) van E als ℓ₂₁ℓ₃₂ = 0: rij 1 bereikt rij 3 ook via de nieuwe rij 2." },
+    { expr: "l21*l32 + l31", hint: "E₃₁ trekt ℓ₃₁ keer rij 1 af van rij 3, dus ℓ₃₁ komt erin met een minteken." }
+  ]} />
+
+<Solution>
+
+**Het idee.** $E$ is $L^{-1}$, en in de voorwaartse volgorde beïnvloeden de multiplicatoren elkaar: rij 1 bereikt rij 3 twee keer, rechtstreeks en via rij 2.
+
+<Step title="Volg rij 3">
+
+Na de drie stappen is rij 3
+
+<Formula label="De uiteindelijke rij 3" tex="r_3 - \ell_{31}r_1 - \ell_{32}(r_2 - \ell_{21}r_1) = (\ell_{21}\ell_{32} - \ell_{31})\,r_1 - \ell_{32}\,r_2 + r_3" cite="mit" at="Problem 3(b) (our own solution)" />
+
+waarbij $r_1, r_2, r_3$ de rijen van $A$ zijn. De coëfficiënten vormen rij 3 van $E$. Het element $(3, 1)$ is $\ell_{21}\ell_{32} - \ell_{31}$, en voor deze $A$ is het $2 \cdot 2 - (-1) = 5$.
+
+</Step>
+
+<Step title="Controle">
+
+Dus $E = \begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 5 & -2 & 1 \end{pmatrix}$, en $EL = I$: rij 3 van $E$ maal de kolommen van $L$ geeft $5 - 4 - 1 = 0$, $-2 + 2 = 0$ en $1$. Met $\ell_{31} = 0$ geeft de formule $\ell_{21}\ell_{32}$: de $10$ die de les in $E$ vindt voor de multiplicatoren $2$ en $5$ (transcript van college 4, pagina's 9–10).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Schrijf $A = LDU'$, waarbij $D$ een diagonaalmatrix is en $U'$ een bovendriehoeksmatrix met enen op de diagonaal. Geef het element $(2, 3)$ van $U'$.
+
+<Hint>
+
+$D$ bevat de pivotelementen. Deel elke rij van $U$ door haar pivotelement.
+
+</Hint>
+
+<Answer id="p3-c" label="Het element $(2, 3)$ van $U'$ is" value="0.3333" tolerance="0.01" calc="p3-c" />
+
+<Solution>
+
+**Het idee.** Als je de pivotelementen uit $U$ haalt, blijven er enen op haar diagonaal over.
+
+<Step title="Deel door de pivotelementen">
+
+<Formula label="$U = DU'$" tex="U = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 4 \end{pmatrix}\begin{pmatrix} 1 & 0.5 & 0.5 \\ 0 & 1 & 1/3 \\ 0 & 0 & 1 \end{pmatrix} = DU'" cite="reading2" at="pp. 6–7 (the method; the numbers are our own)" />
+
+Het element $(2, 3)$ van $U'$ is $1/3 \approx 0.3333$.
+
+</Step>
+
+<Step title="Controle">
+
+Rij 2 van $DU'$ is $3(0, 1, 1/3) = (0, 3, 1)$, rij 2 van $U$. $A$ is niet symmetrisch, dus $U'$ is niet $L^T$: $L$ heeft $\ell_{21} = 2$ waar $U'$ $0.5$ heeft.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Los $Ax = b$ op met $b = (3, 5, 3)$ in twee driehoekige stappen: eerst $Lc = b$, dan $Ux = c$. Geef $c_3$, de derde component van $c$, en $x_2$.
+
+<Hint>
+
+$Lc = b$ los je op van boven naar beneden: eerst $c_1$, dan $c_2$, dan $c_3$. $Ux = c$ los je op van onder naar boven.
+
+</Hint>
+
+<Answer id="p3-d-c3" label="$c_3 =$" value="8" tolerance="0.01" calc="p3-d-c3" />
+
+<Answer id="p3-d-x2" label="$x_2 =$" value="-1" tolerance="0.01" calc="p3-d-x2" />
+
+<Solution>
+
+**Het idee.** $L$ doet met $b$, in omgekeerde richting, wat eliminatie met $A$ deed; daarna blijft alleen terugsubstitutie (back substitution) over. De twee stappen samen kosten ongeveer $n^2$ bewerkingen (elk ongeveer $\frac12n^2$), en daarom dient één factorisatie (factorization) voor veel rechterleden.
+
+<Step title="Voorwaarts">
+
+$c_1 = 3$; $c_2 = 5 - 2 \cdot 3 = -1$; $c_3 = 3 - (-1) \cdot 3 - 2 \cdot (-1) = 3 + 3 + 2 = 8$.
+
+</Step>
+
+<Step title="Terug">
+
+$4x_3 = 8$ geeft $x_3 = 2$; $3x_2 + x_3 = -1$ geeft $x_2 = -1$; $2x_1 + x_2 + x_3 = 3$ geeft $x_1 = 1$:
+
+<Formula label="De twee driehoekige stelsels opgelost" tex="c = \begin{pmatrix} 3 \\ -1 \\ 8 \end{pmatrix}, \qquad x = \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}" cite="mit" at="Problem 3(d) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+$Ax = (2 - 1 + 2,\; 4 - 5 + 6,\; -2 - 5 + 10) = (3, 5, 3) = b$. En $c$ is wat eliminatie met $b$ doet: $c = Eb$, waarvan de derde component $5 \cdot 3 - 2 \cdot 5 + 3 = 8$ is, met rij 3 van $E$ uit onderdeel (b).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De kosten van eliminatie" points={10}>
+
+Tel één bewerking als één vermenigvuldiging samen met één aftrekking, zoals in het college.
+
+<Part label="a" points={3}>
+
+Bereken voor $n = 100$ de exacte som $n^2 + (n - 1)^2 + \cdots + 1^2$. Met hoeveel bewerkingen overschrijdt ze de schatting $\frac13n^3$? Geef het verschil, afgerond op een geheel getal (dit vak accepteert elke waarde die hoogstens $1$ afwijkt).
+
+<Hint>
+
+De som van de eerste $n$ kwadraten is $n(n + 1)(2n + 1)/6$.
+
+</Hint>
+
+<Answer id="p4-a" label="De exacte telling overschrijdt $\frac13n^3$ met (4 significante cijfers)" value="5017" tolerance="1" calc="p4-a" />
+
+<Solution>
+
+**Het idee.** De schatting $\frac13n^3$ is de integraal; de som is iets groter, met een term van de orde $n^2$.
+
+<Step title="De som">
+
+<Formula label="De exacte telling voor $n = 100$" tex="\sum_{k=1}^{100}k^2 = \frac{100 \cdot 101 \cdot 201}{6} = 338\,350, \qquad \tfrac13 \cdot 100^3 \approx 333\,333.3" cite="reading2" at="pp. 17–18 (the count; the sum is our own)" />
+
+Het verschil is $5016.7$, ongeveer $5017$ bewerkingen.
+
+</Step>
+
+<Step title="Controle">
+
+$n(n + 1)(2n + 1)/6 = \frac13n^3 + \frac12n^2 + \frac16n$, en $\frac12 \cdot 100^2 + \frac16 \cdot 100 = 5000 + 16.7$: het extra deel is maar $1.5$ procent van de telling, en daarom houdt het college het bij $\frac13n^3$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Een computer doet $10^9$ bewerkingen per seconde. Hoeveel seconden kost het, met de schattingen $\frac13n^3$ voor de factorisatie en $n^2$ voor elk rechterlid, om een volle matrix met $n = 3000$ te factoriseren, en hoeveel rechterleden kan de computer oplossen in de tijd van één factorisatie? (Het tweede vak accepteert elke waarde die hoogstens $1$ afwijkt.)
+
+<Hint>
+
+$3000^3 = 2.7 \times 10^{10}$. Deel voor het tweede vak de twee schattingen door elkaar voordat je getallen invult.
+
+</Hint>
+
+<Answer id="p4-b-t" label="De factorisatie kost zoveel seconden:" value="9" tolerance="0.01" calc="p4-b-t" />
+
+<Answer id="p4-b-k" label="Het aantal rechterleden in dezelfde tijd is" value="1000" tolerance="1" calc="p4-b-k" />
+
+<Solution>
+
+**Het idee.** De factorisatie kost $n^3/3$, een rechterlid $n^2$: de verhouding is $n/3$.
+
+<Step title="Factoriseren">
+
+$\frac13 \cdot 2.7 \times 10^{10} = 9 \times 10^9$ bewerkingen, dus $9$ seconden.
+
+</Step>
+
+<Step title="Rechterleden">
+
+<Formula label="Rechterleden per factorisatie" tex="\frac{\frac13n^3}{n^2} = \frac{n}{3} = \frac{3000}{3} = 1000" cite="reading2" at="pp. 18–19 (the two costs; the ratio is our own)" />
+
+Elk rechterlid kost $9 \times 10^6$ bewerkingen, $0.009$ seconde.
+
+</Step>
+
+<Step title="Controle">
+
+$1000 \times 0.009 = 9$ seconden, de tijd van de factorisatie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Met welke factor groeit de tijd voor de factorisatie als $n$ verdubbelt?
+
+<Hint>
+
+Alleen de hoogste macht van $n$ telt.
+
+</Hint>
+
+<Answer id="p4-c" label="De factor is" choices={["8", "4", "16", "2"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De kosten gaan als $n^3$, en $2^3 = 8$.
+
+<Step title="Controle">
+
+Voor $n = 6000$ is $\frac13 \cdot 6000^3 = 7.2 \times 10^{10}$ bewerkingen, $72$ seconden: $8$ keer de $9$ seconden van onderdeel (b). Elk rechterlid wordt maar $4$ keer zo duur.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Rijverwisselingen en permutatiematrices" points={16}>
+
+<Part label="a" points={7}>
+
+Neem
+
+<Formula label="Een matrix die een rijverwisseling nodig heeft" tex="A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 4 & 3 \\ 3 & 7 & 5 \end{pmatrix}" cite="mit" at="Problem 5(a) (our own problem)" />
+
+Begin met elimineren. Welke rijverwisseling is nodig, en wanneer? Bepaal daarna de factorisatie $PA = LU$, met $P$ de permutatie die die verwisseling uitvoert voordat de eliminatie begint. Geef het element $(2, 1)$ van $L$ en het element $(2, 3)$ van $U$.
+
+<Hint>
+
+Maak de eerste kolom schoon en kijk naar de nieuwe positie $(2, 2)$.
+
+</Hint>
+
+<Hint>
+
+Pas eerst $P$ toe op $A$ en elimineer $PA$ vanaf het begin. De multiplicatoren horen bij de rijen van $PA$, niet bij die van $A$.
+
+</Hint>
+
+<Answer id="p5-a-swap" label="De nodige verwisseling is"
+  choices={["rij 1 en rij 2, bij het eerste pivotelement", "rij 1 en rij 3, bij het eerste pivotelement", "rij 2 en rij 3, bij het tweede pivotelement", "geen verwisseling: A = LU met P = I"]} answer={2} />
+
+<Answer id="p5-a-l21" label="Het element $(2, 1)$ van $L$ is" value="3" tolerance="0.01" calc="p5-a-l21" />
+
+<Answer id="p5-a-u23" label="Het element $(2, 3)$ van $U$ is" value="2" tolerance="0.01" calc="p5-a-u23" />
+
+<Solution>
+
+**Het idee.** Een nul op een pivotpositie (pivot position) verhelp je door te verwisselen met een lagere rij die daar een element ongelijk aan nul heeft; $P$ voert die verwisseling vooraf uit.
+
+<Step title="Waar het vastloopt">
+
+Rij 2 min $2$ keer rij 1 is $(0, 0, 1)$; rij 3 min $3$ keer rij 1 is $(0, 1, 2)$. Op de positie $(2, 2)$ staat $0$, en rij 3 heeft daaronder een $1$: verwissel rij 2 en rij 3.
+
+</Step>
+
+<Step title="$PA = LU$">
+
+Als $P$ rij 2 en rij 3 verwisselt, heeft $PA$ de rijen $(1, 2, 1)$, $(3, 7, 5)$, $(2, 4, 3)$. De multiplicatoren zijn $\ell_{21} = 3$ en $\ell_{31} = 2$, waarna rij 2 gelijk is aan $(0, 1, 2)$ en rij 3 aan $(0, 0, 1)$, dus $\ell_{32} = 0$:
+
+<Formula label="De factorisatie met een rijverwisseling" tex="PA = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 2 & 1 \\ 2 & 4 & 3 \\ 3 & 7 & 5 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 3 & 1 & 0 \\ 2 & 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 2 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix} = LU" cite="reading3" at="p. 2 (PA = LU; the numbers are our own)" />
+
+Het element $(2, 1)$ van $L$ is $3$, en het element $(2, 3)$ van $U$ is $2$. De multiplicatoren $2$ en $3$ van de eerste poging zijn samen met hun rijen van plaats gewisseld.
+
+</Step>
+
+<Step title="Controle">
+
+Rij 2 van $LU$ is $3(1, 2, 1) + (0, 1, 2) = (3, 7, 5)$, rij 3 is $2(1, 2, 1) + (0, 0, 1) = (2, 4, 3)$: de rijen van $PA$. De pivotelementen $1, 1, 1$ zijn allemaal ongelijk aan nul, dus $A$ is inverteerbaar.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Noem $Q$ de $3 \times 3$-permutatiematrix die rij 1 naar rij 3 brengt, rij 3 naar rij 2 en rij 2 naar rij 1:
+
+<Formula label="Een cyclische permutatie" tex="Q = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{pmatrix}" cite="mit" at="Problem 5(b) (our own problem)" />
+
+Wat is de kleinste macht $k \geq 1$ met $Q^k = I$? En hoeveel van de $4 \times 4$-permutatiematrices zijn hun eigen inverse?
+
+<Hint>
+
+Volg één rij: waar staat rij 1 na één, twee, drie toepassingen van $Q$?
+
+</Hint>
+
+<Hint>
+
+$P^{-1} = P$ betekent dat twee keer $P$ uitvoeren niets verandert. Zo'n permutatie kan alleen rijen paarsgewijs verwisselen, of ze laten staan. Tel die van orde 4 naar het aantal paren dat ze verwisselen.
+
+</Hint>
+
+<Answer id="p5-b-k" label="De kleinste $k$ is" value="3" tolerance="0.01" calc="p5-b-k" />
+
+<Answer id="p5-b-inv" label="Het aantal $4 \times 4$-permutatiematrices die gelijk zijn aan hun eigen inverse, is" value="10" tolerance="0.01" calc="p5-b-inv" />
+
+<Solution>
+
+**Het idee.** Een cyclus (cycle) van drie rijen komt na drie stappen terug; een permutatie die haar eigen inverse is, bestaat uit verwisselingen die niet overlappen.
+
+<Step title="De cyclus">
+
+$Q$ brengt rij 1 naar positie 3, $Q^2$ naar positie 2, $Q^3$ terug naar positie 1, en hetzelfde geldt voor elke rij. Dus $Q^3 = I$ en geen kleinere macht werkt: $Q^2$ brengt rij 1 naar rij 2. Dus $Q^{-1} = Q^2$, en dat is gelijk aan $Q^T$, zoals $P^{-1} = P^T$ vereist (transcript van college 5, pagina's 3–4).
+
+</Step>
+
+<Step title="Tellen">
+
+Van de $4! = 24$ permutaties van vier rijen zijn de permutaties die gelijk zijn aan hun eigen inverse: de identiteit, de enkele verwisselingen en de dubbele verwisselingen:
+
+<Formula label="Permutaties die hun eigen inverse zijn" tex="1 + 6 + 3 = 10" cite="mit" at="Problem 5(b) (our own solution)" />
+
+Eén verwisseling: kies $2$ van de $4$ rijen, op $6$ manieren. Twee verwisselingen: rij 1 vormt een paar met een van de andere $3$ rijen, en de laatste twee rijen vormen samen een paar, op $3$ manieren.
+
+</Step>
+
+<Step title="Controle">
+
+De andere $14$ zijn de $8$ cycli van drie rijen (kies de rij die blijft staan, op $4$ manieren, en een van $2$ richtingen) en de $6$ cycli van vier rijen; $10 + 8 + 6 = 24$. Voor $3 \times 3$ geeft dezelfde telling $1 + 3 = 4$ van de $6$, en blijven de twee cycli $Q$ en $Q^2$ over; het college noemt ze alle zes (transcript van college 4, pagina's 20–22).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Toon aan dat een permutatiematrix $P$ haar eigen inverse is precies als ze symmetrisch is.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Je kent nog een formule voor $P^{-1}$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Voor een permutatie is $P^{-1} = P^T$, dus $P^{-1} = P$ en $P^T = P$ zeggen hetzelfde.
+
+<Step title="Beide richtingen">
+
+<Formula label="Eigen inverse betekent symmetrisch" tex="P^{-1} = P \iff P^T = P, \qquad \text{omdat } P^{-1} = P^T" cite="reading3" at="pp. 3–4 (P⁻¹ = Pᵀ; the rest is our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+De verwisseling van rij 2 en rij 3 in onderdeel (a) is symmetrisch en is haar eigen inverse. De cyclus $Q$ van onderdeel (b) is niet symmetrisch, en $Q^{-1} = Q^2 \neq Q$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Getransponeerden en symmetrische matrices" points={10}>
+
+Neem de $2 \times 3$-matrix
+
+<Formula label="Een rechthoekige matrix" tex="R = \begin{pmatrix} 1 & 0 & 2 \\ 2 & 1 & 1 \end{pmatrix}" cite="mit" at="Problem 6 (our own problem)" />
+
+<Part label="a" points={5}>
+
+Bereken $RR^T$ en $R^TR$. Geef het element $(1, 2)$ van $RR^T$, het element $(2, 3)$ van $R^TR$ en de som van de diagonaalelementen van $R^TR$.
+
+<Hint>
+
+Het element $(i, j)$ van $RR^T$ is rij $i$ van $R$ maal rij $j$ van $R$. Het element $(i, j)$ van $R^TR$ is kolom $i$ van $R$ maal kolom $j$ van $R$.
+
+</Hint>
+
+<Answer id="p6-a-12" label="Het element $(1, 2)$ van $RR^T$ is" value="4" tolerance="0.01" calc="p6-a-12" />
+
+<Answer id="p6-a-23" label="Het element $(2, 3)$ van $R^TR$ is" value="1" tolerance="0.01" calc="p6-a-23" />
+
+<Answer id="p6-a-tr" label="De som van de diagonaalelementen van $R^TR$ is" value="11" tolerance="0.01" calc="p6-a-tr" />
+
+<Solution>
+
+**Het idee.** Beide producten bestaan uit inproducten (inner products): van rijen voor $RR^T$, van kolommen voor $R^TR$.
+
+<Step title="De twee producten">
+
+<Formula label="Twee symmetrische producten" tex="RR^T = \begin{pmatrix} 1 + 0 + 4 & 2 + 0 + 2 \\ 2 + 0 + 2 & 4 + 1 + 1 \end{pmatrix} = \begin{pmatrix} 5 & 4 \\ 4 & 6 \end{pmatrix}, \qquad R^TR = \begin{pmatrix} 5 & 2 & 4 \\ 2 & 1 & 1 \\ 4 & 1 & 5 \end{pmatrix}" cite="reading3" at="pp. 6–7 (the products; the numbers are our own)" />
+
+In $R^TR$ is het element $(2, 3)$ kolom 2 maal kolom 3, $0 \cdot 2 + 1 \cdot 1 = 1$, en de diagonaal telt op tot $5 + 1 + 5 = 11$.
+
+</Step>
+
+<Step title="Controle">
+
+Beide producten zijn symmetrisch, zoals het college bewijst. De sommen van de diagonalen zijn gelijk, $5 + 6 = 11$: elk is de som van de kwadraten van alle zes elementen van $R$, $1 + 0 + 4 + 4 + 1 + 1 = 11$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Welke van deze matrices is voor elke vierkante matrix $A$ altijd symmetrisch?
+
+<Hint>
+
+Transponeer elke kandidaat, met $(A^T)^T = A$ en de regel van de omgekeerde volgorde, en kijk of hij onveranderd terugkomt.
+
+</Hint>
+
+<Answer id="p6-b" label="Altijd symmetrisch:"
+  choices={["$A - A^T$", "$A^2$", "$A^TA^2$", "$A + A^T$"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Als je een som transponeert, transponeer je elke term; als je een product transponeert, keer je het om.
+
+<Step title="Transponeer elk">
+
+$(A + A^T)^T = A^T + A$, dezelfde matrix. $(A - A^T)^T = A^T - A = -(A - A^T)$, die van teken wisselt. $(A^2)^T = (A^T)^2$ en $(A^TA^2)^T = (A^T)^2A$, en dat zijn nieuwe matrices als $A$ niet symmetrisch is.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$: $A + A^T = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ is symmetrisch, $A - A^T = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ niet, en $A^2 = 0$ is hier alleen toevallig symmetrisch: voor $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ is $A^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ dat niet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Toon aan dat, als $S$ een symmetrische $n \times n$-matrix is en $A$ een willekeurige $n \times m$-matrix, $A^TSA$ symmetrisch is.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Transponeer het product van drie factoren: keer de volgorde om en transponeer elke factor.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Hetzelfde argument als voor $R^TR$, met $S$ in het midden.
+
+<Step title="Transponeer">
+
+<Formula label="Een symmetrisch product van drie" tex="(A^TSA)^T = A^TS^T(A^T)^T = A^TSA" cite="reading3" at="pp. 8–9 (the argument for RᵀR; this product is our own)" />
+
+met $S^T = S$ en $(A^T)^T = A$. Het product is een $m \times m$-matrix.
+
+</Step>
+
+<Step title="Controle">
+
+Met $S = I$ is dit de $A^TA$ uit het college. Met $S = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ en $A = R$: $R^TSR$ heeft als element $(1, 2)$ de waarde $2 \cdot 1 \cdot 0 + 1 \cdot 2 \cdot 1 = 2$ en als element $(2, 1)$ de waarde $2 \cdot 0 \cdot 1 + 1 \cdot 1 \cdot 2 = 2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="Vectorruimten en deelruimten" points={12}>
+
+<Part label="a" points={4}>
+
+Welke van deze verzamelingen vectoren $x = (x_1, x_2, x_3)$ in $\mathrm{R}^3$ zijn deelruimten?
+
+- $S_1$: alle $x$ met $x_1 + 2x_2 - x_3 = 0$.
+- $S_2$: alle $x$ met $x_1 + x_2 + x_3 = 1$.
+- $S_3$: alle $x$ met $x_1x_2 = 0$.
+- $S_4$: alle $x$ met $x_1 = 2x_2$ en $x_3 = 0$.
+
+<Hint>
+
+Kijk eerst of de nulvector in de verzameling ligt. Zo ja, probeer dan twee vectoren uit de verzameling op te tellen, en er een met $-1$ of met $2$ te vermenigvuldigen.
+
+</Hint>
+
+<Hint>
+
+$x_1x_2 = 0$ betekent dat $x_1 = 0$ of $x_2 = 0$: twee vlakken samen.
+
+</Hint>
+
+<Answer id="p7-a-1" label="$S_1$ is een deelruimte:" choices={["Ja", "Nee"]} answer={0} />
+
+<Answer id="p7-a-2" label="$S_2$ is een deelruimte:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p7-a-3" label="$S_3$ is een deelruimte:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p7-a-4" label="$S_4$ is een deelruimte:" choices={["Ja", "Nee"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een deelruimte moet nul bevatten en elke som en elk veelvoud binnen houden.
+
+<Step title="Elke verzameling">
+
+$S_1$: als $x$ en $y$ aan de vergelijking voldoen, doen $x + y$ en elk veelvoud van $x$ dat ook, omdat het linkerlid lineair is: een vlak door de oorsprong. $S_2$ bevat $(0, 0, 0)$ niet, omdat $0 \neq 1$: een vlak dat de oorsprong mist. $S_3$ bevat nul en alle veelvouden, maar $(1, 0, 0) + (0, 1, 0) = (1, 1, 0)$ heeft $x_1x_2 = 1$: niet gesloten onder optelling. $S_4$: twee lineaire vergelijkingen, die allebei behouden blijven bij sommen en veelvouden; het is de lijn door $(2, 1, 0)$.
+
+</Step>
+
+<Step title="Controle">
+
+De twee deelruimten zijn een vlak en een lijn door de oorsprong, twee van de vier soorten deelruimten van $\mathrm{R}^3$ (transcript van college 5, pagina 17). $S_3$ lijkt op twee lijnen door de oorsprong in $\mathrm{R}^2$ samen genomen (de quiz van de les): veelvouden blijven erin, sommen niet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Neem voor $A$ de matrix met de kolommen $(1, 0, 2)$ en $(0, 1, -1)$. Voor welk getal $s$ ligt $b = (2, 3, s)$ in de kolomruimte $C(A)$? En wat is de kolomruimte van de matrix met de kolommen $(1, 0, 2)$ en $(2, 0, 4)$?
+
+<Hint>
+
+$b$ ligt in $C(A)$ als $b = x_1(1, 0, 2) + x_2(0, 1, -1)$ voor zekere getallen $x_1, x_2$. De eerste twee componenten leggen $x_1$ en $x_2$ vast.
+
+</Hint>
+
+<Hint>
+
+Vergelijk voor de tweede matrix de twee kolommen.
+
+</Hint>
+
+<Answer id="p7-b-s" label="$s =$" value="1" tolerance="0.01" calc="p7-b-s" />
+
+<Answer id="p7-b-line" label="De kolomruimte van de tweede matrix is"
+  choices={["het vlak door de oorsprong dat beide kolommen bevat", "de lijn door de oorsprong en het punt (1, 0, 2)", "de hele ruimte van vectoren met drie componenten", "de verzameling die alleen de nulvector bevat"]} answer={1} />
+
+<Solution>
+
+**Het idee.** $b$ ligt in $C(A)$ precies als $Ax = b$ oplosbaar is.
+
+<Step title="Bepaal de combinatie">
+
+De eerste componenten geven $x_1 = 2$, de tweede $x_2 = 3$. Dan moet de derde component gelijk zijn aan
+
+<Formula label="De derde component" tex="2 \cdot 2 + 3 \cdot (-1) = 1" cite="mit" at="Problem 7(b) (our own solution)" />
+
+dus $b$ ligt alleen voor $s = 1$ in $C(A)$. $C(A)$ is een vlak door de oorsprong, en voor elke andere $s$ ligt het punt $b$ ernaast.
+
+</Step>
+
+<Step title="De tweede matrix">
+
+$(2, 0, 4) = 2(1, 0, 2)$: de kolommen liggen op één lijn, dus al hun combinaties zijn de veelvouden van $(1, 0, 2)$, een lijn door de oorsprong (transcript van college 5, pagina 20).
+
+</Step>
+
+<Step title="Controle">
+
+$2(1, 0, 2) + 3(0, 1, -1) = (2, 3, 4 - 3) = (2, 3, 1)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Neem twee deelruimten $V$ en $W$ van $\mathrm{R}^3$. Toon aan dat hun doorsnede (intersection), de vectoren die in allebei liggen, een deelruimte is. Geef daarna een voorbeeld waarin hun vereniging (union), de vectoren die in minstens één van beide liggen, dat niet is.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Neem $x$ en $y$ die zowel in $V$ als in $W$ liggen. Waar liggen $x + y$ en de veelvouden van $x$?
+
+</Hint>
+
+<Hint>
+
+Probeer voor de vereniging twee verschillende lijnen door de oorsprong.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Geslotenheid controleer je in elke deelruimte apart; een vereniging faalt als een som buiten allebei valt.
+
+<Step title="De doorsnede">
+
+Als $x$ en $y$ in $V$ en in $W$ liggen, dan liggen $x + y$ en elk veelvoud van $x$ in $V$ (een deelruimte) en in $W$ (een deelruimte), dus in allebei. De nulvector ligt ook in allebei. Dus de doorsnede is een deelruimte.
+
+</Step>
+
+<Step title="De vereniging">
+
+Neem voor $V$ de lijn van de veelvouden van $(1, 0, 0)$ en voor $W$ de lijn van de veelvouden van $(0, 1, 0)$. Beide vectoren liggen in de vereniging, maar hun som $(1, 1, 0)$ ligt op geen van beide lijnen. Dit is de verzameling $S_3$ van onderdeel (a), teruggebracht tot twee lijnen.
+
+</Step>
+
+<Step title="Controle">
+
+Twee vlakken door de oorsprong snijden elkaar in een lijn door de oorsprong of zijn hetzelfde vlak: in beide gevallen een deelruimte. In onderdeel (a) is $S_4$ de doorsnede van het vlak $x_3 = 0$ met het vlak $x_1 = 2x_2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

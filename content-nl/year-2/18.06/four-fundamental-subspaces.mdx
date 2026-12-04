@@ -1,0 +1,115 @@
+---
+translatedFrom: "538a40a69fd5"
+status: reviewed
+title: "De vier fundamentele deelruimten"
+summary: "Strang begint met een verbetering van college 9: (1, 1, 2), (2, 2, 5), (3, 3, 8) zijn geen basis, omdat de matrix met deze kolommen twee gelijke rijen heeft, zodat haar rijruimte, en daarom ook haar kolomruimte, maar tweedimensionaal is. Elke m × n-matrix met rang r heeft vier fundamentele deelruimten: de kolomruimte C(A) en de linkernulruimte N(Aᵀ) in Rᵐ, en de rijruimte C(Aᵀ) en de nulruimte N(A) in Rⁿ. Hun dimensies zijn r, m − r, r en n − r, dus de dimensies van de rijruimte en de nulruimte zijn samen n, die van de andere twee samen m. Bases: de pivotkolommen van A voor C(A); de eerste r rijen van R voor de rijruimte (rijbewerkingen veranderen de kolomruimte, maar niet de rijruimte); de speciale oplossingen voor N(A). De linkernulruimte bevat de y met Aᵀy = 0, dat wil zeggen yᵀA = 0ᵀ, de combinaties van rijen die de nulrij geven. De eliminatie van Gauss en Jordan op [A I] geeft [R E] met EA = R; de rijen van E die nulrijen van R opleveren, zijn een basis van N(Aᵀ). Voor A met de kolommen (1, 1, 1), (2, 1, 2), (3, 2, 3), (1, 1, 1) is dat y = (−1, 0, 1). Ten slotte vormen de 3 × 3-matrices ook een vectorruimte, met deelruimten zoals de bovendriehoeksmatrices, de symmetrische matrices en de diagonaalmatrices; de diagonaalmatrices hebben dimensie 3."
+quiz:
+  - question: "Wat is voor een $5 \\times 8$-matrix met rang 3 de dimensie van de linkernulruimte $N(A^T)$?"
+    choices: ["5", "3", "2", "0"]
+    explanation: "$\\text{dim}\\, N(A^T) = m - r = 5 - 3 = 2$."
+  - question: "Welke deelruimte laat de eliminatie van $A$ naar $R$ ongemoeid?"
+    choices: ["De rijruimte", "De kolomruimte", "De linkernulruimte", "Geen ervan"]
+    explanation: "Elke nieuwe rij is een combinatie van de oude rijen, en de stappen kunnen worden teruggedraaid, dus de rijruimte blijft dezelfde (en de nulruimte ook). De kolomruimte verandert meestal wel."
+  - question: "Waarom heet $N(A^T)$ de linkernulruimte?"
+    choices: ["Ze ligt in de figuur links van $N(A)$", "Transponeren van $A^Ty = 0$ geeft $y^TA = 0^T$: $y$ vermenigvuldigt $A$ van links", "Ze is altijd kleiner dan $N(A)$", "Ze was in de eerdere colleges links blijven liggen"]
+    explanation: "$(A^Ty)^T = y^TA$, een rijvector die $A$ van links vermenigvuldigt."
+flashcards:
+  - front: "De vier fundamentele deelruimten van een $m \\times n$-matrix met rang $r$"
+    back: "In $\\mathrm{R}^n$: de rijruimte $C(A^T)$ (dimensie $r$) en de nulruimte $N(A)$ ($n - r$). In $\\mathrm{R}^m$: de kolomruimte $C(A)$ ($r$) en de linkernulruimte $N(A^T)$ ($m - r$)."
+  - front: "Bases van de vier deelruimten"
+    back: "$C(A)$: de pivotkolommen van $A$. $C(A^T)$: de eerste $r$ rijen van $R$. $N(A)$: de speciale oplossingen. $N(A^T)$: de laatste $m - r$ rijen van $E$, waarbij $EA = R$."
+  - front: "De eliminatie van Gauss en Jordan op een rechthoekige matrix"
+    back: "Herleid $[A\\;\\; I]$ met rijbewerkingen tot $[R\\;\\; E]$. Dan is $EA = R$; als $A$ vierkant en inverteerbaar is, is $R = I$ en $E = A^{-1}$."
+leadsTo:
+  - "Matrixruimten, matrices van rang één en kleinewereldgrafen."
+---
+
+Dit college heeft twee taken: een fout uit het vorige college verbeteren, en het beeld afmaken van de **vier deelruimten** (four subspaces) die bij elke matrix horen (transcript, pagina 1). Het sluit aan op [onafhankelijkheid, basis en dimensie](/courses/18-06/independence-basis-dimension).
+
+## College 9 verbeterd
+
+De vorige keer voegde Strang $(3, 3, 8)$ toe aan $(1, 1, 2)$ en $(2, 2, 5)$, in de verwachting een basis van $\mathrm{R}^3$ te krijgen (transcript, pagina 1). Na het college wees een student erop dat dat niet zo is: de matrix met deze drie kolommen is **niet inverteerbaar** (invertible), **omdat ze twee gelijke rijen heeft** (pagina's 1–2). Haar rijen zijn afhankelijk (dependent), dus haar rijruimte is maar tweedimensionaal, haar rang (rank) is 2, en dus kunnen maar twee van haar kolommen onafhankelijk zijn (pagina 2). De rijen zeggen iets over de kolommen, en dit college werkt dat precies uit (pagina's 2 en 8).
+
+## De vier deelruimten
+
+Voor een $m \times n$-matrix $A$ (transcript, pagina's 3–5):
+
+- de **kolomruimte** (column space) $C(A)$, alle combinaties van de kolommen;
+- de **nulruimte** (nullspace) $N(A)$, alle oplossingen van $Ax = 0$;
+- de **rijruimte** (row space), alle combinaties van de rijen. Om kolomvectoren te houden, transponeer je: ze is de kolomruimte van $A^T$, geschreven als $C(A^T)$ (pagina's 3–4);
+- de **linkernulruimte** (left nullspace) $N(A^T)$, de nulruimte van $A^T$ (pagina 4).
+
+De rijen spannen de rijruimte op; ze zijn alleen een basis als ze onafhankelijk zijn (pagina 3). Waar liggen de ruimten? Oplossingen van $Ax = 0$ en rijen van $A$ hebben $n$ componenten (components), kolommen van $A$ hebben er $m$ (pagina 5):
+
+<Formula label="Waar de vier deelruimten liggen" tex="C(A^T) \text{ en } N(A) \text{ liggen in } \mathrm{R}^n; \qquad C(A) \text{ en } N(A^T) \text{ liggen in } \mathrm{R}^m" cite="reading1" at="pp. 5–6" />
+
+Een ruimte begrijpen betekent dat je voor elk van de vier een **basis** en de **dimensie** (dimension) hebt (pagina 6).
+
+## Hun dimensies
+
+Eerst de korte antwoorden (transcript, pagina's 6–10). Voor rang $r$:
+
+<Formula label="De vier dimensies" tex="\text{dim}\, C(A) = r, \quad \text{dim}\, C(A^T) = r, \quad \text{dim}\, N(A) = n - r, \quad \text{dim}\, N(A^T) = m - r" cite="reading1" at="pp. 7–10" />
+
+De rijruimte en de kolomruimte hebben **dezelfde dimensie**, een prachtig feit (pagina 8). Het verklaart de verbetering: de rijen van de matrix uit college 9 spannen duidelijk maar een vlak op, dus de kolomruimte ook (pagina 8). In $\mathrm{R}^n$ is de som van de dimensies $r + (n - r) = n$, net zoals $n$ variabelen uiteenvallen in $r$ pivotvariabelen (pivot variables) en $n - r$ vrije variabelen (free variables; pagina 10). Dezelfde regel toegepast op $A^T$, die $m$ kolommen heeft, geeft $m - r$ voor de linkernulruimte (pagina 10).
+
+## Bases
+
+**Kolomruimte** (transcript, pagina 7): de $r$ **pivotkolommen** (pivot columns) **van $A$** (de oorspronkelijke $A$, niet $R$).
+
+**Nulruimte** (pagina's 9–10): de **speciale oplossingen** (special solutions), één voor elk van de $n - r$ vrije variabelen.
+
+**Rijruimte** (pagina's 11–15). Het voorbeeld van de vorige keer:
+
+<Formula label="Het voorbeeld herleid met rijbewerkingen" tex="A = \begin{pmatrix} 1 & 2 & 3 & 1 \\ 1 & 1 & 2 & 1 \\ 1 & 2 & 3 & 1 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 3 & 1 \\ 0 & -1 & -1 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix} \to R = \begin{pmatrix} 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}" cite="reading1" at="pp. 11–12" />
+
+Trek rij 1 af van rij 2 en rij 3, vermenigvuldig rij 2 met $-1$, en trek haar 2 keer af van rij 1 (pagina's 11–12). De **kolomruimte is veranderd**: $(1, 1, 1)$ ligt in $C(A)$, maar niet in $C(R)$, waarvan alle kolommen op 0 eindigen (pagina 12). Maar de **rijruimte niet**: elke stap verving een rij door een combinatie van rijen, dus de rijen van $R$ liggen in de rijruimte van $A$; en als je de stappen terugdraait, schrijf je de rijen van $A$ als combinaties van de rijen van $R$ (pagina's 12–15). Dus de eerste $r$ rijen van $R$ zijn een basis, de schoonst mogelijke (pagina's 13–14):
+
+<Formula label="Basis van de rijruimte" tex="C(A^T) = C(R^T), \quad \text{basis } (1, 0, 1, 1),\; (0, 1, 1, 0)" cite="reading1" at="p. 13" />
+
+Het zijn er $r$, ze zijn onafhankelijk (elk heeft een 1 waar de andere 0 hebben), en ze spannen op: de dimensie is $r$ (pagina 14). De eerste $r$ rijen van $A$ zelf zouden niet altijd volstaan (pagina 13).
+
+**Linkernulruimte** (pagina's 15–21). Ze bevat de $y$ met $A^Ty = 0$. Transponeren zet $y$ links, als een rij (pagina's 15–16):
+
+<Formula label="Waarom 'linker'" tex="A^Ty = 0 \;\Rightarrow\; y^TA = 0^T" cite="reading1" at="pp. 15–16" />
+
+Dus $N(A^T)$ bevat de **combinaties van de rijen die de nulrij geven** (pagina 20). $R$ laat ze niet rechtstreeks zien; de stappen van $A$ naar $R$ wel. Voer de **eliminatie van Gauss en Jordan** (Gauss–Jordan) uit op $[A\;\;I]$, met $I$ als $m \times m$-matrix (pagina's 16–18):
+
+<Formula label="De eliminatie van Gauss en Jordan op een rechthoekige matrix" tex="\begin{pmatrix} A & I \end{pmatrix} \to \begin{pmatrix} R & E \end{pmatrix}, \qquad EA = R" cite="reading1" at="pp. 17–18" />
+
+$E$ legt alle rijbewerkingen (row operations) vast. Als $A$ vierkant en inverteerbaar is, is $R = I$ en dus $E = A^{-1}$, zoals in hoofdstuk twee (pagina 18). Voor het voorbeeld (pagina's 19–20):
+
+<Formula label="$E$ voor het voorbeeld" tex="E = \begin{pmatrix} -1 & 2 & 0 \\ 1 & -1 & 0 \\ -1 & 0 & 1 \end{pmatrix}, \qquad EA = R" cite="reading1" at="pp. 19–20" />
+
+Hier is $m - r = 3 - 2 = 1$, dus de linkernulruimte is een lijn. De laatste rij van $E$ leverde de nulrij van $R$ op, dus $y = (-1, 0, 1)$ is een basis: $-1$ keer rij 1 plus rij 3 is nul, en dat had je vanaf het begin kunnen zien (pagina 20). Strang laat dit zien aan de hand van het voorbeeld; in het algemeen zijn de laatste $m - r$ rijen van $E$, die de nulrijen van $R$ opleveren, een basis van $N(A^T)$, gevonden zonder opnieuw te beginnen met $A^T$ (pagina 21).
+
+<Callout kind="key" title="De vier deelruimten in één oogopslag">
+De rijruimte en de nulruimte liggen in $\mathrm{R}^n$, met dimensies $r$ en $n - r$, samen $n$. De kolomruimte en de linkernulruimte liggen in $\mathrm{R}^m$, met dimensies $r$ en $m - r$, samen $m$ (pagina 21).
+</Callout>
+
+## Een nieuwe vectorruimte: matrices
+
+Alle $3 \times 3$-matrices vormen een vectorruimte (vector space) $M$: haar "vectoren" zijn matrices, die je kunt optellen en met getallen kunt vermenigvuldigen, er is een nulmatrix, en de acht regels gelden (transcript, pagina's 21–22). Dat je matrices ook met elkaar kunt vermenigvuldigen, doet hier niet ter zake (pagina 22). Deelruimten van $M$ zijn onder andere de **bovendriehoeksmatrices** (upper triangular matrices) en de **symmetrische matrices** (symmetric matrices); hun doorsnede (intersection), symmetrisch met nullen onder de diagonaal, bestaat uit de **diagonaalmatrices** (diagonal matrices; pagina's 22–23). De diagonaalmatrices hebben dimensie 3: drie diagonaalmatrices, elk met één element (entry) ongelijk aan nul op een andere plaats op de diagonaal, zijn een basis (pagina 24). De andere dimensies komen de volgende keer (pagina 23).
+
+<WorkedExample title="Alle vier deelruimten, zelf bepaald">
+<Problem>
+Bepaal bases en dimensies van de vier deelruimten van $B = \begin{pmatrix} 1 & 2 & 0 & 1 \\ 2 & 4 & 1 & 4 \\ 3 & 6 & 1 & 5 \end{pmatrix}$.
+</Problem>
+<Step title="Herleid met rijbewerkingen en houd $E$ bij">
+Trek 2 keer rij 1 af van rij 2 en 3 keer rij 1 van rij 3: allebei worden ze $(0, 0, 1, 2)$. Trek de nieuwe rij 2 af van rij 3: nul. Dus $R = \begin{pmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}$, rang $r = 2$, pivotkolommen 1 en 3. Als je hetzelfde met $I$ doet, krijg je als laatste rij van $E$: $(-3, 0, 1) - (-2, 1, 0) = (-1, -1, 1)$.
+</Step>
+<Step title="De vier bases">
+$C(B)$: kolom 1 en kolom 3 van $B$, $(1, 2, 3)$ en $(0, 1, 1)$; dimensie 2. $C(B^T)$: $(1, 2, 0, 1)$ en $(0, 0, 1, 2)$; dimensie 2. $N(B)$: de speciale oplossingen $(-2, 1, 0, 0)$ en $(-1, 0, -2, 1)$; dimensie $4 - 2 = 2$. $N(B^T)$: $(-1, -1, 1)$; dimensie $3 - 2 = 1$. Controle: $-1(1, 2, 0, 1) - (2, 4, 1, 4) + (3, 6, 1, 5) = (0, 0, 0, 0)$.
+</Step>
+<Step title="Controleer de aantallen">
+$2 + 2 = 4 = n$ en $2 + 1 = 3 = m$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Vier deelruimten: $C(A)$ en $N(A^T)$ in $\mathrm{R}^m$; $C(A^T)$ en $N(A)$ in $\mathrm{R}^n$.
+- Dimensies $r$, $m - r$, $r$, $n - r$: de rijrang is gelijk aan de kolomrang.
+- Bases: de pivotkolommen van $A$; de eerste $r$ rijen van $R$; de speciale oplossingen; de laatste $m - r$ rijen van $E$, waarbij $[A\;\;I] \to [R\;\;E]$.
+- Rijbewerkingen behouden de rijruimte en de nulruimte, en veranderen de kolomruimte.
+- Matrices zelf vormen vectorruimten, met deelruimten zoals de diagonaalmatrices (dimensie 3 voor $3 \times 3$).

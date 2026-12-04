@@ -1,0 +1,103 @@
+---
+translatedFrom: "e2d01e84093f"
+status: reviewed
+title: "Ax = b oplossen: de volledige oplossing"
+summary: "Eliminatie op de aangevulde matrix [A b] beslist of Ax = b een oplossing heeft en vindt ze allemaal. Voor de matrix van college 7, waarvan de derde rij de som is van de eerste twee, wordt de nulrij van U de voorwaarde b₃ − b₂ − b₁ = 0: als een combinatie van de rijen de nulrij geeft, moet dezelfde combinatie van de elementen van b 0 geven, en dat is hetzelfde als zeggen dat b in de kolomruimte ligt. Een particuliere oplossing krijg je door de vrije variabelen 0 te maken en op te lossen naar de pivotvariabelen: voor b = (1, 5, 6) is x_p = (−2, 0, 3/2, 0). De volledige oplossing is x_p plus een willekeurige vector uit de nulruimte, omdat A(x_p + x_n) = b + 0; hier is ze een tweedimensionaal plat vlak in R⁴ dat de oorsprong mist. De rang r van een m × n-matrix voldoet aan r ≤ m en r ≤ n. Met volle kolomrang (r = n) zijn er geen vrije variabelen en 0 of 1 oplossingen; met volle rijrang (r = m) heeft elke b een oplossing, met n − m vrije variabelen; als r = m = n is de matrix inverteerbaar en R = I; en als r kleiner is dan allebei, zijn er 0 of oneindig veel oplossingen. De rang vertelt het aantal oplossingen."
+quiz:
+  - question: "Waarom kun je de particuliere oplossing niet met een willekeurige constante vermenigvuldigen, zoals vectoren uit de nulruimte?"
+    choices: ["Ze is niet uniek", "$A(3x_p) = 3b$, niet $b$", "Ze heeft nullen in de vrije variabelen", "Dat kan wel, als $b \\ne 0$"]
+    explanation: "$Ax_p = b$, dus $A(cx_p) = cb$, en dat is alleen $b$ voor $c = 1$ (als $b \\ne 0$). Vectoren uit de nulruimte geven 0, en elk veelvoud van 0 is 0."
+  - question: "Een $5 \\times 3$-matrix heeft rang 3. Hoeveel oplossingen kan $Ax = b$ hebben?"
+    choices: ["0 of 1", "Precies 1", "Oneindig veel", "0 of oneindig veel"]
+    explanation: "Volle kolomrang: geen vrije variabelen, dus de nulruimte is $\\{0\\}$ en een oplossing is, als ze bestaat, uniek. Met meer rijen dan de rang hebben sommige $b$ geen oplossing."
+  - question: "Voor welke matrices heeft $Ax = b$ een oplossing voor elke $b$?"
+    choices: ["Volle kolomrang, $r = n$", "Vierkante matrices", "Volle rijrang, $r = m$", "Matrices met $r < m$"]
+    explanation: "Met een pivotelement in elke rij levert eliminatie geen nulrijen op, dus er is geen voorwaarde op $b$."
+flashcards:
+  - front: "Volledige oplossing van $Ax = b$"
+    back: "$x = x_p + x_n$: één particuliere oplossing (vrije variabelen 0, los op naar de pivotvariabelen) plus elke vector in de nulruimte."
+  - front: "Oplosbaarheidsvoorwaarde"
+    back: "$b$ ligt in $C(A)$; anders gezegd: elke combinatie van rijen die de nulrij geeft, geeft 0 als je haar toepast op de elementen van $b$."
+  - front: "Rang en het aantal oplossingen"
+    back: "$r = m = n$: precies 1. $r = n < m$: 0 of 1. $r = m < n$: oneindig veel. $r < m$ en $r < n$: 0 of oneindig veel."
+leadsTo:
+  - "Onafhankelijkheid, basis en dimensie: de dimensie van de nulruimte is het aantal vrije variabelen."
+---
+
+Dit is het college waarin lineaire vergelijkingen (linear equations) volledig worden opgelost: beslis of $Ax = b$ een oplossing heeft, en zo ja, vind ze allemaal (transcript, pagina 1). Het sluit aan op [Ax = 0 oplossen](/courses/18-06/solving-ax-0-special-solutions), met dezelfde matrix.
+
+## Wanneer is er een oplossing?
+
+De matrix van het vorige college heeft de rijen $(1, 2, 2, 2)$, $(2, 4, 6, 8)$ en $(3, 6, 8, 10)$; de derde rij is de som van de eerste twee (transcript, pagina 1). Dus het derde linkerlid (left-hand side) is de som van de eerste twee, en $b_3$ moet gelijk zijn aan $b_1 + b_2$: met $b_1 = 1$ en $b_2 = 5$ werkt alleen $b_3 = 6$, en $(1, 5, 17)$ zou geen oplossing hebben (pagina 1). Eliminatie (elimination) ontdekt dit. Werk op de **aangevulde matrix** (augmented matrix) $[A\;\;b]$, en doe met $b$ wat je met de rijen doet (pagina 2):
+
+<Formula label="Eliminatie op $[A\;\;b]$ (laatste kolom: het rechterlid)" tex="\begin{pmatrix} 1 & 2 & 2 & 2 & b_1 \\ 2 & 4 & 6 & 8 & b_2 \\ 3 & 6 & 8 & 10 & b_3 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 2 & 2 & b_1 \\ 0 & 0 & 2 & 4 & b_2 - 2b_1 \\ 0 & 0 & 0 & 0 & b_3 - b_2 - b_1 \end{pmatrix}" cite="reading1" at="p. 2" />
+
+De laatste vergelijking zegt $0 = b_3 - b_2 - b_1$, de **oplosbaarheidsvoorwaarde** (condition for solvability; pagina's 2–3). Voor $b = (1, 5, 6)$ wordt het rechterlid (right side) $(1, 3, 0)$, en de laatste vergelijking is $0 = 0$ (pagina 3).
+
+Er zijn twee manieren om te zeggen wanneer $Ax = b$ oplosbaar is (pagina's 3–4):
+
+- **$b$ ligt in de kolomruimte** (column space) $C(A)$: $b$ is een combinatie van de kolommen (pagina 3);
+- **als een combinatie van de rijen van $A$ de nulrij (zero row) geeft, geeft dezelfde combinatie van de elementen (entries) van $b$ 0** (pagina 4).
+
+Ze zijn gelijkwaardig, omdat ze allebei gelijkwaardig zijn aan oplosbaarheid, al zie je dat niet meteen (pagina 4).
+
+## De volledige oplossing
+
+**Stap 1, een particuliere oplossing** (particular solution; transcript, pagina 5). Maak alle **vrije variabelen** (free variables) **nul** en los op naar de pivotvariabelen (pivot variables). Hier is $x_2 = x_4 = 0$, zodat $x_1 + 2x_3 = 1$ en $2x_3 = 3$ overblijven, dus $x_3 = \frac32$ en $x_1 = -2$ (pagina's 5–6):
+
+<Formula label="Een particuliere oplossing" tex="x_p = \begin{pmatrix} -2 \\ 0 \\ 3/2 \\ 0 \end{pmatrix}" cite="reading1" at="p. 6" />
+
+Strang dringt erop aan haar te controleren in de oorspronkelijke vergelijkingen (pagina 6): $-2 + 3 = 1$, $-4 + 9 = 5$, $-6 + 12 = 6$.
+
+**Stap 2, tel de nulruimte (nullspace) erbij op** (pagina's 6–7). Je kunt elke $x_n$ met $Ax_n = 0$ erbij optellen, omdat (pagina 7)
+
+<Formula label="Particulier plus nulruimte" tex="A x_p = b, \quad A x_n = 0 \;\Rightarrow\; A(x_p + x_n) = b + 0 = b" cite="reading1" at="pp. 6–7" />
+
+Dit patroon komt overal in de wiskunde terug, overal waar vergelijkingen lineair zijn (pagina 6). Met de speciale oplossingen (special solutions) van college 7 (pagina's 7–8):
+
+<Formula label="De volledige oplossing" tex="x_{\text{complete}} = \begin{pmatrix} -2 \\ 0 \\ 3/2 \\ 0 \end{pmatrix} + c_1\begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix} + c_2\begin{pmatrix} 2 \\ 0 \\ -2 \\ 1 \end{pmatrix}" cite="reading1" at="pp. 7–8" />
+
+Er staat geen vrije constante voor $x_p$: $A(3x_p) = 3b$, niet $b$. Het deel uit de nulruimte is een hele deelruimte (subspace; pagina 8). (Strang haalt de speciale oplossingen ter plekke terug en citeert bij het controleren de eerste vergelijking net verkeerd; de waarden hierboven zijn die van college 7.)
+
+**Het beeld** (pagina's 9–10). $x$ heeft vier componenten (components), dus het beeld speelt zich af in $\mathrm{R}^4$. De nulruimte is een tweedimensionale deelruimte (twee vrije constanten), en de oplossingen vormen dat platte vlak, **verschoven** zodat het door $x_p$ gaat: plat zoals een deelruimte, maar zonder de nul, dus **geen deelruimte** (pagina's 9–10).
+
+## De rang en het aantal oplossingen
+
+Neem nu een willekeurige $m \times n$-matrix met rang (rank) $r$, het aantal pivotelementen (pivots; transcript, pagina 10). Er kunnen niet meer pivotelementen zijn dan rijen, en ook niet meer dan kolommen, omdat een rij of kolom hoogstens één pivotelement bevat (pagina's 10–11):
+
+<Formula label="Grenzen aan de rang" tex="r \le m, \qquad r \le n" cite="reading1" at="pp. 10–11" />
+
+**Volle kolomrang, $r = n$** (full column rank; pagina's 11–15). Een pivotelement in elke kolom, geen vrije variabelen, dus $N(A)$ bevat alleen de nulvector (zero vector), en $x = x_p$ is de **unieke** oplossing als ze bestaat: **0 of 1 oplossingen** (pagina's 11–12). Veel toepassingen zijn zo (pagina 12). Het voorbeeld is hoog en smal (pagina 13):
+
+<Formula label="Volle kolomrang" tex="A = \begin{pmatrix} 1 & 3 \\ 2 & 1 \\ 6 & 1 \\ 5 & 1 \end{pmatrix}, \qquad R = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 0 \\ 0 & 0 \end{pmatrix}" cite="reading1" at="pp. 13–14" />
+
+Vier vergelijkingen met twee onbekenden hebben meestal geen oplossing. Maar $b = (4, 3, 7, 6)$, de som van de twee kolommen, heeft er precies één: $x = (1, 1)$ (pagina's 14–15).
+
+**Volle rijrang, $r = m$** (full row rank; pagina's 15–17). Een pivotelement in elke rij, dus eliminatie levert geen nulrijen op en legt **geen voorwaarde op $b$**: $Ax = b$ is oplosbaar voor **elke** $b$ (pagina 15). Er zijn $n - r = n - m$ vrije variabelen (pagina 16). Het voorbeeld is de getransponeerde (transpose) van het vorige, met de rijen $(1, 2, 6, 5)$ en $(3, 1, 1, 1)$: rang 2, pivotelementen in kolom 1 en kolom 2, en $R$ heeft de eenheidsmatrix (identity) in die kolommen en daarnaast een vrij deel $F$, zonder nulrijen (pagina's 16–17).
+
+**Volle rang, $r = m = n$** (full rank; pagina's 17–18). De matrix is vierkant en **inverteerbaar** (invertible), zoals $\begin{pmatrix} 1 & 2 \\ 3 & 1 \end{pmatrix}$; haar gereduceerde vorm (reduced form) is $R = I$, haar nulruimte bevat alleen nul, elke $b$ is toegestaan, en de oplossing is uniek (pagina's 17–18).
+
+<Formula label="De vier gevallen" tex="\begin{array}{ccc} r = m = n & R = I & 1 \text{ oplossing} \\ r = n < m & R = \begin{pmatrix} I \\ 0 \end{pmatrix} & 0 \text{ of } 1 \text{ oplossing} \\ r = m < n & R = \begin{pmatrix} I & F \end{pmatrix} & \infty \text{ oplossingen} \\ r < m,\; r < n & R = \begin{pmatrix} I & F \\ 0 & 0 \end{pmatrix} & 0 \text{ of } \infty \text{ oplossingen} \end{array}" cite="reading1" at="pp. 18–19" />
+
+Als $r = m < n$, kunnen $I$ en $F$ door elkaar staan als de pivotkolommen (pivot columns) niet vooraan staan (pagina 19). (Strang zet bij de rij met $R = \begin{pmatrix} I \\ 0 \end{pmatrix}$ en 0 of 1 oplossing eerst $r = m < n$, en verbetert dat daarna in $r = n < m$; voor $r = m < n$ zegt hij eerst één of oneindig veel, en komt dan uit op oneindig veel, omdat er altijd een nulruimte is, pagina's 18–19.) **De rang vertelt alles over het aantal oplossingen**; alleen voor de oplossingen zelf heb je de matrix nodig (pagina 20).
+
+<WorkedExample title="Een eigen volledige oplossing">
+<Problem>
+Voor $B = \begin{pmatrix} 1 & 3 & 0 & 2 \\ 2 & 6 & 1 & 7 \\ 1 & 3 & 2 & 8 \end{pmatrix}$ (het voorbeeld van de vorige pagina): (a) bepaal de voorwaarde op $b$ waaronder $Bx = b$ oplosbaar is; (b) los $Bx = (1, 4, 5)$ volledig op.
+</Problem>
+<Step title="(a) De voorwaarde">
+Elimineer: rij 2 wordt $(0, 0, 1, 3)$ met rechterlid $b_2 - 2b_1$; rij 3 wordt $(0, 0, 2, 6)$ met rechterlid $b_3 - b_1$, en daarna een nulrij met rechterlid $b_3 - b_1 - 2(b_2 - 2b_1) = b_3 - 2b_2 + 3b_1$. Dus $Bx = b$ is oplosbaar precies als $b_3 = 2b_2 - 3b_1$. Inderdaad is rij 3 van $B$ gelijk aan $2(\text{rij } 2) - 3(\text{rij } 1)$.
+</Step>
+<Step title="(b) Particuliere oplossing">
+$b = (1, 4, 5)$ voldoet: $2 \cdot 4 - 3 = 5$. Het rechterlid wordt $(1, 2, 0)$. Met $x_2 = x_4 = 0$: $x_1 = 1$ en $x_3 = 2$, dus $x_p = (1, 0, 2, 0)$. Controle: $B x_p = (1, 2 + 2, 1 + 4) = (1, 4, 5)$.
+</Step>
+<Step title="(b) Volledige oplossing">
+Tel de speciale oplossingen van eerder erbij op: $x = (1, 0, 2, 0) + c_1(-3, 1, 0, 0) + c_2(-2, 0, -3, 1)$. De rang 2 is kleiner dan zowel $m = 3$ als $n = 4$, het geval "0 of oneindig veel"; deze $b$ geeft oneindig veel.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Elimineer op $[A\;\;b]$; nulrijen van $A$ geven voorwaarden op $b$. Oplosbaar precies als $b$ in $C(A)$ ligt.
+- Particuliere oplossing: vrije variabelen 0, los op naar de pivotvariabelen. Volledige oplossing: $x_p$ plus de hele nulruimte.
+- $r \le m$ en $r \le n$. Volle kolomrang: 0 of 1 oplossing. Volle rijrang: een oplossing voor elke $b$. Vierkant met volle rang: inverteerbaar, precies één. Anders 0 of oneindig veel.

@@ -3401,3 +3401,19 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | union / intersection | de vereniging / de doorsnede | | column-space-and-nullspace |
 | solve for x | oplossen naar x | | solving-ax-0-special-solutions |
 | "Ax = b is solvable exactly when" | "Ax = b is oplosbaar precies als" | not "is precies oplosbaar" | column-space-and-nullspace |
+
+## Additions (Account A, 2026-12-04, 18.06 Lectures 8 to 10 and Set 2)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| condition for solvability | de oplosbaarheidsvoorwaarde | | solving-ax-b-complete-solution |
+| full column rank / full row rank | volle kolomrang / volle rijrang | | solving-ax-b-complete-solution |
+| zero row / zero combination / free column | de nulrij / de nulcombinatie / de vrije kolom | | solving-ax-b-complete-solution |
+| span (verb / noun) | opspannen / het opspansel | decision 19 | independence-basis-dimension |
+| test (for a basis) | het criterium | "toets" is for an MIT quiz | independence-basis-dimension |
+| the (i, j) entry | het element $(i, j)$ | | 18-06-problem-set-2 |
+| closure | de geslotenheid | | 18-06-problem-set-2 |
+| the lesson's quiz (the site's own) | de quiz van de les | never "toets" | 18-06-problem-set-2 |
+| a sequence of vectors | een stelsel vectoren | not "een rij vectoren" (clashes with a matrix row) | independence-basis-dimension |
+| small-world graphs | kleinewereldgrafen | 18.06 form; main list "het kleinewereldnetwerk" | four-fundamental-subspaces |
+| goof | een blunder | | independence-basis-dimension |
