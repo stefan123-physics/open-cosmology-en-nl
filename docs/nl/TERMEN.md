@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 5 and Problem Sets 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 6.2 and Problem Sets 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3636,5 +3636,13 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | Lamb shift; pair creation; spin doublet | de Lambverschuiving; de paarvorming; het spindoublet (no bracket) | | hydrogen-fine-structure-pauli-dirac |
 | off by a factor of 2; definite values | er een factor 2 naast zitten; welbepaalde waarden | | fine-structure-darwin-relativistic-spin-orbit |
 | recitation | het werkcollege | | hydrogen-fine-structure-pauli-dirac |
+| Landé g-factor | de Landé-g-factor (Landé g-factor) | never "Landéfactor" | zeeman-effect-weak-strong |
+| projection lemma; Wigner-Eckart theorem | het projectielemma; de stelling van Wigner en Eckart | | zeeman-effect-weak-strong |
+| Zeeman term / shift / Hamiltonian; fine-structure gap | de Zeemanterm / -verschuiving / -hamiltoniaan; de fijnstructuurkloof | | zeeman-effect-weak-strong |
+| graduate (course level) | op masterniveau | | zeeman-effect-weak-strong |
+| semiclassical approximation; local momentum | de semiklassieke benadering; de lokale impuls | | semiclassical-local-de-broglie-wavelength |
+| local wavenumber; local decay constant; penetration constant | het lokale golfgetal; de lokale afnameconstante; de indringconstante | | semiclassical-local-de-broglie-wavelength |
+| decay length (of a wavefunction) | de afnamelengte | 8.044 "de vervallengte" is for decay | semiclassical-local-de-broglie-wavelength |
+| classically allowed / forbidden region | het klassiek toegestane / verboden gebied | | semiclassical-local-de-broglie-wavelength |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
