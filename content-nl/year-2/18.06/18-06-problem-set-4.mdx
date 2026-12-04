@@ -1,0 +1,1024 @@
+---
+translatedFrom: "78769dcc190d"
+status: reviewed
+title: "Opgavenset 4: onafhankelijkheid, bases en de vier deelruimten"
+summary: "Zes eigen opgaven bij college 9 en 10: vectoren testen op onafhankelijkheid, het opspansel van een verzameling vectoren en een basis daaruit, een basis aanvullen, wanneer drie vectoren een basis van R³ zijn, waarom het juiste aantal onafhankelijke vectoren een basis is, de vier fundamentele deelruimten van een matrix met hun dimensies en bases, de linkernulruimte via de eliminatie van Gauss en Jordan, dimensies tellen, en welke deelruimten rijbewerkingen behouden."
+---
+
+Deze set oefent twee lessen: [onafhankelijkheid, basis en dimensie](/courses/18-06/independence-basis-dimension) (college 9) en [de vier fundamentele deelruimten](/courses/18-06/four-fundamental-subspaces) (college 10). Opgave 1 tot en met 3 horen bij college 9, opgave 4 tot en met 6 bij college 10. Ruimten van matrices, waarmee college 10 eindigt en college 11 begint, en de vraag welke deelruimten loodrecht op welke staan, horen bij Opgavenset 5.
+
+De opgavensets van MIT voor 18.06 geven oefeningen op uit een leerboek dat niet open gelicentieerd is, dus deze set bestaat uit eigen opgaven bij dezelfde colleges, in de volgorde van de colleges van MIT. Er is geen opgave van MIT of uit het leerboek gebruikt: elke matrix en elk getal hieronder is van ons, en dat geldt ook voor de hints en de uitwerkingen. De formules komen uit de lessen en uit de transcripten van de colleges die ze citeren. De transcripten hebben geen gedrukte paginanummers, dus "pagina" betekent de pagina van de pdf van het transcript.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ of kies daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Een getalvak wil een decimaal getal, geen breuk: schrijf $0.5$, niet $1/2$. Elk getalvak accepteert elke waarde die hoogstens $0.01$ van de exacte waarde afwijkt; de antwoorden hier zijn gehele getallen. Een matrix, een vector of een deelruimte kun je niet typen: een vak vraagt naar een van de elementen (entries) of componenten (components), of naar een dimensie, of je kiest uit een lijst. De elementen van een matrix worden genummerd per rij, dan per kolom, beginnend bij 1, en de componenten van een vector $y$ zijn $y_1, y_2, \dots$.
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `(k + 2)/(k - 3)`, en accepteert elke juiste schrijfwijze van het antwoord.
+
+Sommige onderdelen vragen je iets aan te tonen. Die hebben geen antwoordvak: schrijf je redenering op, open dan de uitwerking en beoordeel jezelf. MIT geeft voor deze opgaven geen punten: de punten hier (in totaal 100) en hun verdeling over de onderdelen zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je nodig hebt uit de lessen
+
+**Onafhankelijkheid** (independence; college 9). Vectoren $v_1, \dots, v_n$ zijn onafhankelijk als de enige combinatie die de nulvector (zero vector) geeft, de combinatie is waarin alle coëfficiënten nul zijn:
+
+<Formula label="Onafhankelijkheid" tex="c_1v_1 + c_2v_2 + \cdots + c_nv_n = 0 \;\text{ alleen als }\; c_1 = c_2 = \cdots = c_n = 0" cite="reading1" at="p. 3" />
+
+Een verzameling die de nulvector bevat, is afhankelijk (dependent; pagina 5). Zet de vectoren in de kolommen van een matrix $A$; dan is een combinatie $Ac$, en
+
+<Formula label="Onafhankelijkheid en de nulruimte" tex="\text{onafhankelijk} \iff N(A) = \{0\} \iff r = n \text{ (geen vrije variabelen)}" cite="reading1" at="pp. 7–8" />
+
+Een $m \times n$-matrix met $n > m$ heeft een vrije variabele (free variable), dus meer dan $m$ vectoren in $\mathrm{R}^m$ zijn altijd afhankelijk (pagina's 2, 6).
+
+**Opspansel, basis, dimensie** (span; college 9). Vectoren spannen een ruimte op als de ruimte bestaat uit al hun combinaties (pagina 9). Een basis is een verzameling vectoren die onafhankelijk is en de ruimte opspant (pagina 10). $n$ vectoren zijn een basis van $\mathrm{R}^n$ precies als de $n \times n$-matrix met deze kolommen inverteerbaar (invertible) is (pagina 14). Elke basis van een ruimte heeft hetzelfde aantal vectoren, de dimensie van de ruimte (pagina 16), en als de dimensie bekend is, zijn evenveel onafhankelijke vectoren vanzelf een basis (pagina 21). Voor een matrix van rang (rank) $r$ met $n$ kolommen:
+
+<Formula label="Rang en dimensie" tex="\text{dim}\, C(A) = r, \qquad \text{dim}\, N(A) = n - r" cite="reading1" at="pp. 19–20, 24" />
+
+met de pivotkolommen (pivot columns) van $A$ als basis van $C(A)$ en de speciale oplossingen (special solutions) als basis van $N(A)$ (pagina's 19, 23).
+
+**De vier deelruimten** (college 10). Voor een $m \times n$-matrix $A$ van rang $r$ liggen de rijruimte (row space) $C(A^T)$ en de nulruimte (nullspace) $N(A)$ in $\mathrm{R}^n$; de kolomruimte (column space) $C(A)$ en de linkernulruimte (left nullspace) $N(A^T)$ liggen in $\mathrm{R}^m$ (pagina 5). Hun dimensies zijn
+
+<Formula label="De vier dimensies" tex="\text{dim}\, C(A) = r, \quad \text{dim}\, C(A^T) = r, \quad \text{dim}\, N(A) = n - r, \quad \text{dim}\, N(A^T) = m - r" cite="reading2" at="pp. 7–10" />
+
+Rijbewerkingen (row operations) behouden de rijruimte, dus de eerste $r$ rijen van de gereduceerde vorm $R$ zijn een basis van de rijruimte (pagina's 12–15). De linkernulruimte bevat de $y$ met $A^Ty = 0$, dat wil zeggen $y^TA = 0^T$: de combinaties van de rijen die de nulrij (zero row) geven (pagina 16). De eliminatie van Gauss en Jordan (Gauss–Jordan) op $[A\;\;I]$ legt de rijbewerkingen vast in een matrix $E$:
+
+<Formula label="Gauss en Jordan op een rechthoekige matrix" tex="\begin{pmatrix} A & I \end{pmatrix} \to \begin{pmatrix} R & E \end{pmatrix}, \qquad EA = R" cite="reading2" at="pp. 17–18" />
+
+en de rijen van $E$ die de nulrijen van $R$ voortbrengen, zijn een basis van $N(A^T)$ (pagina's 20–21).
+
+## Opgave 1
+
+<Exercise id="p1" title="Onafhankelijk of afhankelijk?" points={16}>
+
+<Part label="a" points={6}>
+
+Beslis voor elke verzameling vectoren of ze onafhankelijk is.
+
+- Verzameling 1: $(1, 2)$ en $(3, -1)$ in $\mathrm{R}^2$.
+- Verzameling 2: $(1, 2, 0)$, $(0, 0, 0)$ en $(3, -1, 1)$ in $\mathrm{R}^3$.
+- Verzameling 3: $(1, 0, 1)$, $(2, 1, 0)$, $(0, 1, 1)$ en $(1, 1, 1)$ in $\mathrm{R}^3$.
+- Verzameling 4: $(1, 2, 3)$, $(2, 1, 0)$ en $(0, 3, 6)$ in $\mathrm{R}^3$.
+- Verzameling 5: $(1, 1, 0, 0)$, $(0, 1, 1, 0)$ en $(0, 0, 1, 1)$ in $\mathrm{R}^4$.
+
+<Hint>
+
+Over twee van de verzamelingen kun je beslissen zonder te rekenen: zoek de nulvector, en vergelijk het aantal vectoren met het aantal componenten.
+
+</Hint>
+
+<Hint>
+
+Probeer bij de andere een vector te schrijven als combinatie van de andere, of zet de vectoren in de kolommen van een matrix en tel haar pivotelementen (pivots).
+
+</Hint>
+
+<Answer id="p1-a-1" label="Verzameling 1 is onafhankelijk:" choices={["Ja", "Nee"]} answer={0} />
+
+<Answer id="p1-a-2" label="Verzameling 2 is onafhankelijk:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p1-a-3" label="Verzameling 3 is onafhankelijk:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p1-a-4" label="Verzameling 4 is onafhankelijk:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p1-a-5" label="Verzameling 5 is onafhankelijk:" choices={["Ja", "Nee"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Zoek eerst de snelle redenen (een nulvector, te veel vectoren); zoek anders een combinatie die nul geeft, of laat met de pivotelementen zien dat er geen bestaat.
+
+<Step title="De snelle gevallen">
+
+Verzameling 2 bevat de nulvector: $0 \cdot (1, 2, 0) + 1 \cdot (0, 0, 0) + 0 \cdot (3, -1, 1) = 0$ is een combinatie met een coëfficiënt die niet nul is, dus de verzameling is afhankelijk (transcript van college 9, pagina 5). Verzameling 3 heeft vier vectoren in $\mathrm{R}^3$: als de kolommen van een $3 \times 4$-matrix laten ze minstens één vrije variabele over, dus ze zijn afhankelijk (pagina's 2, 6).
+
+</Step>
+
+<Step title="De andere drie">
+
+Verzameling 1: $(3, -1)$ is geen veelvoud van $(1, 2)$ (de eerste componenten zouden de factor 3 vragen, de tweede de factor $-\frac12$), dus de twee zijn onafhankelijk. Verzameling 4: twee keer de eerste vector min de tweede is $(2 - 2, 4 - 1, 6 - 0) = (0, 3, 6)$, de derde vector: een combinatie met de coëfficiënten 2, -1 en -1 geeft nul, en de verzameling is afhankelijk. Verzameling 5: in $c_1(1, 1, 0, 0) + c_2(0, 1, 1, 0) + c_3(0, 0, 1, 1) = 0$ geeft de eerste component $c_1 = 0$, de laatste $c_3 = 0$, en dan geeft de tweede $c_2 = 0$: onafhankelijk.
+
+</Step>
+
+<Step title="Controle">
+
+Verzameling 4 verbergt haar afhankelijkheid goed: geen enkele vector is een veelvoud van een andere en geen enkele is nul. De matrix met deze kolommen heeft rang 2, niet 3, en dat is het criterium uit het college (pagina's 7–8).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Neem de vier vectoren van $\mathrm{R}^3$
+
+<Formula label="Vier vectoren van $\mathrm{R}^3$" tex="v_1 = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix}, \quad v_2 = \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}, \quad v_3 = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}, \quad v_4 = \begin{pmatrix} 1 \\ 4 \\ -3 \end{pmatrix}" cite="reading1" at="pp. 6–8 (the vectors are our own)" />
+
+Er is precies één keuze van getallen $c_1, c_2, c_3$ met $c_1v_1 + c_2v_2 + c_3v_3 + v_4 = 0$. Bepaal die, en geef $c_1$ en $c_3$.
+
+<Hint>
+
+Zet de vier vectoren in de kolommen van een $3 \times 4$-matrix en elimineer. De getallen die je zoekt, vormen een vector in haar nulruimte waarvan de laatste component 1 is.
+
+</Hint>
+
+<Hint>
+
+Los na de eliminatie (elimination) op van de onderste rij naar boven, met de laatste onbekende gelijk aan 1.
+
+</Hint>
+
+<Answer id="p1-b-c1" label="$c_1 =$" value="2" tolerance="0.01" calc="p1-b-c1" />
+
+<Answer id="p1-b-c3" label="$c_3 =$" value="-3" tolerance="0.01" calc="p1-b-c3" />
+
+<Solution>
+
+**Het idee.** Een combinatie van de kolommen die nul geeft, is een vector in de nulruimte van de matrix met deze kolommen (transcript van college 9, pagina's 7–8). Vier kolommen in $\mathrm{R}^3$ laten minstens één vrije variabele over (pagina 6).
+
+<Step title="Elimineren">
+
+Trek 2 keer rij 1 af van rij 3; trek daarna rij 2 af van de nieuwe rij 3:
+
+<Formula label="Eliminatie op de vier kolommen" tex="\begin{pmatrix} 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 4 \\ 2 & 1 & 0 & -3 \end{pmatrix} \to \begin{pmatrix} 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 4 \\ 0 & 1 & -2 & -5 \end{pmatrix} \to \begin{pmatrix} 1 & 0 & 1 & 1 \\ 0 & 1 & 1 & 4 \\ 0 & 0 & -3 & -9 \end{pmatrix}" cite="reading1" at="pp. 7–8 (the test; the numbers are our own)" />
+
+De pivotelementen $1, 1, -3$ staan in kolom 1, 2 en 3, dus $v_1, v_2, v_3$ zijn onafhankelijk en kolom 4 is de enige vrije kolom (free column). De nulruimte is een lijn, en als je haar laatste component op 1 zet, kies je daaruit één vector.
+
+</Step>
+
+<Step title="Terugsubstitutie (back substitution)">
+
+Met de coëfficiënt van $v_4$ gelijk aan 1 zegt de laatste rij $-3c_3 - 9 = 0$, dus $c_3 = -3$. De tweede rij zegt $c_2 + c_3 + 4 = 0$, dus $c_2 = -1$. De eerste rij zegt $c_1 + c_3 + 1 = 0$, dus $c_1 = 2$.
+
+</Step>
+
+<Step title="Controle">
+
+$2(1, 0, 2) - (0, 1, 1) - 3(1, 1, 0) + (1, 4, -3) = (2 - 0 - 3 + 1, 0 - 1 - 3 + 4, 4 - 1 - 0 - 3) = (0, 0, 0)$. Dus $v_4 = -2v_1 + v_2 + 3v_3$: de vierde vector voegt niets toe aan het opspansel van de eerste drie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Neem aan dat $v_1, \dots, v_k$ onafhankelijk zijn en dat $w$ een vector is die geen combinatie is van $v_1, \dots, v_k$. Toon aan dat $v_1, \dots, v_k, w$ onafhankelijk zijn.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Begin met een combinatie $c_1v_1 + \cdots + c_kv_k + dw = 0$. Wat zou $d \neq 0$ zeggen over $w$?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Met een coëfficiënt van $w$ die niet nul is, zouden we kunnen oplossen naar $w$; zodra die nul is, doet de onafhankelijkheid van de $v$'s de rest.
+
+<Step title="De coëfficiënt van $w$">
+
+Stel dat $c_1v_1 + \cdots + c_kv_k + dw = 0$. Als $d \neq 0$, deel dan door $d$:
+
+<Formula label="Oplossen naar $w$" tex="w = -\frac{c_1}{d}\,v_1 - \cdots - \frac{c_k}{d}\,v_k" cite="reading1" at="p. 3 (the definition; the argument is our own solution)" />
+
+Dan is $w$ een combinatie van de $v$'s, en dat is hij niet. Dus $d = 0$.
+
+</Step>
+
+<Step title="De andere coëfficiënten">
+
+Met $d = 0$ is de combinatie $c_1v_1 + \cdots + c_kv_k = 0$, en de $v$'s zijn onafhankelijk, dus elke $c_i = 0$. Alleen de nulcombinatie van $v_1, \dots, v_k, w$ geeft nul: ze zijn onafhankelijk.
+
+</Step>
+
+<Step title="Controle">
+
+Dit is de stap achter Strangs zoektocht naar een derde vector voor een basis van $\mathrm{R}^3$: elke vector die niet in het vlak van de eerste twee ligt, mag erbij (transcript van college 9, pagina 13). De voorwaarde is nodig: in onderdeel (b) is $v_4$ een combinatie van de onafhankelijke $v_1, v_2, v_3$, en de vier samen zijn afhankelijk.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Een opspansel, een basis ervan en een basis van $\mathrm{R}^4$" points={18}>
+
+Neem de vier vectoren van $\mathrm{R}^4$
+
+<Formula label="Vier vectoren" tex="w_1 = \begin{pmatrix} 1 \\ 0 \\ 2 \\ 1 \end{pmatrix}, \quad w_2 = \begin{pmatrix} 2 \\ 1 \\ 3 \\ 0 \end{pmatrix}, \quad w_3 = \begin{pmatrix} 0 \\ 1 \\ -1 \\ -2 \end{pmatrix}, \quad w_4 = \begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \end{pmatrix}" cite="reading1" at="p. 9 (span; the vectors are our own)" />
+
+en noem $S$ de ruimte die ze opspannen.
+
+<Part label="a" points={4}>
+
+Bepaal de dimensie van $S$.
+
+<Hint>
+
+Is een van de vectoren een combinatie van twee andere? Vergelijk $w_3$ met $w_2$ en $w_1$.
+
+</Hint>
+
+<Hint>
+
+Test na het weglaten van één vector de overige drie met eliminatie op onafhankelijkheid.
+
+</Hint>
+
+<Answer id="p2-a" label="$\text{dim}\, S =$" value="3" tolerance="0.01" calc="p2-a" />
+
+<Solution>
+
+**Het idee.** De dimensie is het aantal vectoren in een basis, dus laat de vectoren weg die niets toevoegen en controleer dat de rest onafhankelijk is.
+
+<Step title="Eén vector voegt niets toe">
+
+$w_2 - 2w_1 = (2 - 2, 1 - 0, 3 - 4, 0 - 2) = (0, 1, -1, -2) = w_3$. Dus elke combinatie van alle vier is al een combinatie van $w_1, w_2, w_4$, en deze drie spannen $S$ op.
+
+</Step>
+
+<Step title="De andere drie zijn onafhankelijk">
+
+Zet $w_1, w_2, w_4$ in de kolommen van een $4 \times 3$-matrix en elimineer: trek 2 keer rij 1 af van rij 3 en rij 1 van rij 4, tel daarna de nieuwe rij 2 op bij rij 3 en 2 keer rij 2 bij rij 4:
+
+<Formula label="Drie pivotelementen" tex="\begin{pmatrix} 1 & 2 & 1 \\ 0 & 1 & 1 \\ 2 & 3 & 1 \\ 1 & 0 & 1 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 1 \\ 0 & 1 & 1 \\ 0 & -1 & -1 \\ 0 & -2 & 0 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 2 \end{pmatrix}" cite="reading1" at="pp. 7–8 (the test; the numbers are our own)" />
+
+Verwisselen van de laatste twee rijen geeft drie pivotelementen: rang 3, geen vrije variabele, dus $w_1, w_2, w_4$ zijn onafhankelijk. Ze zijn een basis van $S$, en $\text{dim}\, S = 3$.
+
+</Step>
+
+<Step title="Controle">
+
+Vier vectoren van $\mathrm{R}^4$ hadden heel $\mathrm{R}^4$ kunnen opspannen, maar de afhankelijkheid $w_3 = w_2 - 2w_1$ kost één dimensie. De dimensie is hoogstens 4 (de vectoren liggen in $\mathrm{R}^4$) en minstens 2 ($w_1$ en $w_2$ zijn geen veelvouden van elkaar).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Welke van deze verzamelingen vectoren is een basis van $S$?
+
+<Hint>
+
+Een basis van $S$ heeft precies $\text{dim}\, S$ vectoren nodig, en die moeten onafhankelijk zijn. Gebruik de afhankelijkheid die je in onderdeel (a) hebt gevonden.
+
+</Hint>
+
+<Answer id="p2-b" label="Een basis van $S$ is"
+  choices={["$w_1$, $w_2$ en $w_3$", "alle vier de vectoren $w_1$ tot en met $w_4$", "alleen $w_2$ en $w_3$", "$w_2$, $w_3$ en $w_4$"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Als de dimensie bekend is, is het juiste aantal vectoren dat opspant een basis, en het juiste aantal onafhankelijke vectoren ook (transcript van college 9, pagina 21).
+
+<Step title="Test elke verzameling">
+
+Alle vier zijn afhankelijk, omdat $w_3 = w_2 - 2w_1$, en vier is er één te veel. $w_1, w_2, w_3$ zijn afhankelijk door dezelfde vergelijking. Twee vectoren zijn te weinig voor een ruimte van dimensie 3. Blijft over $w_2, w_3, w_4$: omdat $w_1 = \frac12(w_2 - w_3)$, is elke combinatie van $w_1, w_2, w_4$ een combinatie van $w_2, w_3, w_4$, dus deze drie spannen $S$ op. Drie vectoren die een ruimte van dimensie 3 opspannen, zijn een basis.
+
+</Step>
+
+<Step title="Controle">
+
+Eerst: $\frac12(w_2 - w_3) = \frac12(2 - 0, 1 - 1, 3 + 1, 0 + 2) = (1, 0, 2, 1) = w_1$. Dan rechtstreeks: in $c_2w_2 + c_3w_3 + c_4w_4 = 0$ geeft de eerste component $2c_2 + c_4 = 0$ en de vierde $-2c_3 + c_4 = 0$, dus $c_4 = -2c_2$ en $c_3 = -c_2$; de tweede, $c_2 + c_3 + c_4 = 0$, wordt $c_2 - c_2 - 2c_2 = -2c_2 = 0$. Dus alle drie de coëfficiënten zijn nul: onafhankelijk.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+De vector $z = (3, 0, 6, 5)$ ligt in $S$, en ook $w_1, w_3, w_4$ zijn een basis van $S$. Schrijf $z = c_1w_1 + c_3w_3 + c_4w_4$ en geef $c_1$ en $c_4$.
+
+<Hint>
+
+Schrijf de vier componenten uit. De eerste twee vergelijkingen zijn kort; gebruik de andere twee om af te maken en te controleren.
+
+</Hint>
+
+<Answer id="p2-c-1" label="$c_1 =$" value="2" tolerance="0.01" calc="p2-c-1" />
+
+<Answer id="p2-c-4" label="$c_4 =$" value="1" tolerance="0.01" calc="p2-c-4" />
+
+<Solution>
+
+**Het idee.** In een basis heeft elke vector van de ruimte precies één stel coëfficiënten, dus vier vergelijkingen met drie onbekenden hebben hier één oplossing.
+
+<Step title="Oplossen">
+
+<Formula label="De vier componenten" tex="c_1 + c_4 = 3, \qquad c_3 + c_4 = 0, \qquad 2c_1 - c_3 + c_4 = 6, \qquad c_1 - 2c_3 + c_4 = 5" cite="reading1" at="p. 10 (a basis; the numbers are our own)" />
+
+Uit de eerste twee volgt $c_1 = 3 - c_4$ en $c_3 = -c_4$. De derde wordt $6 - 2c_4 + c_4 + c_4 = 6$, en dat geldt voor elke $c_4$. De vierde wordt $3 - c_4 + 2c_4 + c_4 = 3 + 2c_4 = 5$, dus $c_4 = 1$, en dan $c_1 = 2$ en $c_3 = -1$.
+
+</Step>
+
+<Step title="Controle">
+
+$2(1, 0, 2, 1) - (0, 1, -1, -2) + (1, 1, 1, 1) = (2 - 0 + 1, 0 - 1 + 1, 4 + 1 + 1, 2 + 2 + 1) = (3, 0, 6, 5)$. De coëfficiënten zijn uniek, omdat $w_1, w_3, w_4$ onafhankelijk zijn: in $c_1w_1 + c_3w_3 + c_4w_4 = 0$ geven de eerste twee componenten $c_1 = c_3 = -c_4$, en de vierde, $c_1 - 2c_3 + c_4 = 0$, wordt $-c_4 + 2c_4 + c_4 = 2c_4 = 0$. Als twee stellen coëfficiënten $z$ gaven, zou hun verschil zo'n combinatie zijn, dus is het de nulcombinatie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Welke van deze vectoren geeft, toegevoegd aan de basis $w_1, w_3, w_4$ van $S$ uit onderdeel (c), een basis van $\mathrm{R}^4$?
+
+<Hint>
+
+Een vector die al in $S$ ligt, zou de vier afhankelijk maken. Volgens opgave 1(c) houdt een vector buiten $S$ ze onafhankelijk.
+
+</Hint>
+
+<Hint>
+
+Zoek één vergelijking, een combinatie van de componenten $x_1, x_2, x_3, x_4$ gelijk aan nul, waaraan alle $w_1, \dots, w_4$ voldoen. Probeer er een zonder $x_4$.
+
+</Hint>
+
+<Answer id="p2-d" label="De vector die een basis van $\mathrm{R}^4$ compleet maakt, is"
+  choices={["$(1, 0, 0, 0)$", "$(1, 1, 1, 0)$", "$(0, 0, 0, 1)$", "$(1, 2, 0, 0)$"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Beschrijf $S$ met één vergelijking; dan ligt een vector buiten $S$ precies als hij die vergelijking schendt.
+
+<Step title="Een vergelijking voor $S$">
+
+Elke $w$ voldoet aan $2x_1 - x_2 - x_3 = 0$: voor $w_1$ is $2 - 0 - 2 = 0$; voor $w_2$ is $4 - 1 - 3 = 0$; voor $w_3$ is $0 - 1 + 1 = 0$; voor $w_4$ is $2 - 1 - 1 = 0$. Dus ook al hun combinaties voldoen eraan, en $S$ ligt binnen de ruimte $H$ van oplossingen van deze ene vergelijking. $H$ is de nulruimte van de $1 \times 4$-matrix $\begin{pmatrix} 2 & -1 & -1 & 0 \end{pmatrix}$, van rang 1, dus $\text{dim}\, H = 4 - 1 = 3$. De basis $w_1, w_3, w_4$ van $S$ bestaat uit drie onafhankelijke vectoren in $H$, dus ze is ook een basis van $H$ (transcript van college 9, pagina 21): $S = H$.
+
+</Step>
+
+<Step title="Test de kandidaten">
+
+<Formula label="De vergelijking bij de vier kandidaten" tex="(1, 0, 0, 0): 2, \qquad (1, 1, 1, 0): 2 - 1 - 1 = 0, \qquad (0, 0, 0, 1): 0, \qquad (1, 2, 0, 0): 2 - 2 = 0" cite="reading1" at="p. 21 (the dimension argument; the numbers are our own)" />
+
+Alleen $(1, 0, 0, 0)$ schendt de vergelijking, dus alleen die ligt buiten $S$. Volgens opgave 1(c) zijn $w_1, w_3, w_4, (1, 0, 0, 0)$ onafhankelijk, en vier onafhankelijke vectoren in $\mathrm{R}^4$ zijn een basis.
+
+</Step>
+
+<Step title="Controle">
+
+De andere drie liggen echt in $S$; bijvoorbeeld $w_1 + w_3 + w_4 = (1 + 0 + 1, 0 + 1 + 1, 2 - 1 + 1, 1 - 2 + 1) = (2, 2, 2, 0)$, dus $(1, 1, 1, 0) = \frac12(w_1 + w_3 + w_4)$. Het eigen criterium van het college, dat de $4 \times 4$-matrix met de vier vectoren als kolommen inverteerbaar moet zijn, geeft met eliminatie hetzelfde antwoord (transcript van college 9, pagina 14).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Wanneer zijn drie vectoren een basis van $\mathrm{R}^3$?" points={16}>
+
+Neem voor een getal $a$
+
+<Formula label="Drie vectoren met een parameter" tex="v_1 = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}, \qquad v_2 = \begin{pmatrix} 1 \\ a \\ 1 \end{pmatrix}, \qquad v_3 = \begin{pmatrix} 0 \\ 2 \\ a \end{pmatrix}" cite="reading1" at="pp. 13–14 (a basis of R³; the vectors are our own)" />
+
+en noem $A$ de $3 \times 3$-matrix met de kolommen $v_1, v_2, v_3$.
+
+<Part label="a" points={5}>
+
+Pas op de gewone manier eliminatie toe op $A$, zonder rijverwisselingen (row exchanges) en zonder een rij te herschalen: trek een veelvoud van rij 1 af van rij 2, daarna een veelvoud van de nieuwe rij 2 van rij 3. Bepaal voor $a \neq 1$ het derde pivotelement als formule in $a$.
+
+<Hint>
+
+Schrijf $A$ eerst rij voor rij uit: haar rijen bestaan uit de eerste, tweede en derde componenten van de drie vectoren.
+
+</Hint>
+
+<Hint>
+
+Na de eerste stap is het tweede pivotelement $a - 1$. De multiplicator (multiplier) voor rij 3 is het element dat weg moet, gedeeld door dat pivotelement.
+
+</Hint>
+
+<Answer id="p3-a" label="Het derde pivotelement is" expr="a - 2/(a - 1)"
+  vars={{ a: [2.5, 6] }} names={{ a: "a" }}
+  mistakes={[
+    { expr: "a - 1/(a - 1)", hint: "De multiplicator 1/(a − 1) vermenigvuldigt de hele tweede rij, en het laatste element daarvan is 2, niet 1." },
+    { expr: "a - 2*(a - 1)", hint: "De multiplicator is het element dat weg moet, gedeeld door het pivotelement, dus 1/(a − 1), niet het pivotelement zelf." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Eliminatie op de matrix waarvan de kolommen de vectoren zijn, beslist over onafhankelijkheid: drie pivotelementen, drie onafhankelijke kolommen (transcript van college 9, pagina's 7–8).
+
+<Step title="De matrix">
+
+De rijen van $A$ bevatten de eerste, tweede en derde componenten van $v_1, v_2, v_3$:
+
+<Formula label="De matrix en de eerste stap" tex="A = \begin{pmatrix} 1 & 1 & 0 \\ 1 & a & 2 \\ 0 & 1 & a \end{pmatrix} \to \begin{pmatrix} 1 & 1 & 0 \\ 0 & a - 1 & 2 \\ 0 & 1 & a \end{pmatrix}" cite="reading1" at="pp. 7–8 (the test; the numbers are our own)" />
+
+</Step>
+
+<Step title="De tweede stap">
+
+Voor $a \neq 1$ is het tweede pivotelement $a - 1$ niet nul. Trek $\frac{1}{a - 1}$ keer rij 2 af van rij 3: de 1 onder het pivotelement verdwijnt, en het laatste element wordt
+
+<Formula label="Het derde pivotelement" tex="a - \frac{1}{a - 1} \cdot 2 = a - \frac{2}{a - 1} = \frac{a^2 - a - 2}{a - 1}" cite="reading1" at="pp. 7–8 (the test; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+Bij $a = 3$: $3 - \frac22 = 2$. Rechtstreeks: de matrix na de eerste stap heeft de rijen $(0, 2, 2)$ en $(0, 1, 3)$; als je de helft van de eerste van de tweede aftrekt, blijft $(0, 0, 2)$ over.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Onderdeel (a) liet $a = 1$ weg. Wat geldt er voor $v_1, v_2, v_3$ bij $a = 1$?
+
+<Hint>
+
+Doe de eerste eliminatiestap met $a = 1$ en bekijk de rijen die overblijven.
+
+</Hint>
+
+<Answer id="p3-b" label="Bij $a = 1$ zijn de drie vectoren"
+  choices={["afhankelijk, omdat het tweede pivotelement nul is", "een basis; er is alleen een rijverwisseling nodig", "afhankelijk, omdat v₁ dan gelijk is aan v₂", "een basis, maar alleen van een vlak in R³"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Een nul op een pivotpositie (pivot position) is nog geen ontbrekend pivotelement: een rijverwisseling kan een element dat niet nul is omhoog brengen, zoals bij eliminatie op een vierkante matrix.
+
+<Step title="Eliminatie bij $a = 1$">
+
+Na de eerste stap zijn de rijen $(1, 1, 0)$, $(0, 0, 2)$ en $(0, 1, 1)$. De nul op de tweede pivotpositie verhelp je door rij 2 en 3 te verwisselen, en de pivotelementen zijn $1, 1, 2$. Drie pivotelementen: de vectoren $(1, 1, 0)$, $(1, 1, 1)$, $(0, 2, 1)$ zijn onafhankelijk, en de matrix met deze kolommen is inverteerbaar, dus ze zijn een basis van $\mathrm{R}^3$ (transcript van college 9, pagina 14).
+
+</Step>
+
+<Step title="Controle">
+
+Bij $a = 1$ verschillen $v_1 = (1, 1, 0)$ en $v_2 = (1, 1, 1)$ in de derde component, dus ze zijn niet gelijk. Drie onafhankelijke vectoren in $\mathrm{R}^3$ spannen de hele ruimte op, niet alleen een vlak (transcript van college 9, pagina 21).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Voor twee waarden van $a$ zijn de vectoren $v_1, v_2, v_3$ geen basis van $\mathrm{R}^3$. Bepaal ze allebei.
+
+<Hint>
+
+Schrijf het derde pivotelement van onderdeel (a) als één breuk en ontbind de teller in factoren. Onderdeel (b) heeft $a = 1$ al afgehandeld.
+
+</Hint>
+
+<Answer id="p3-c-hi" label="De grootste waarde is" value="2" tolerance="0.01" calc="p3-c-hi" />
+
+<Answer id="p3-c-lo" label="De kleinste waarde is" value="-1" tolerance="0.01" calc="p3-c-lo" />
+
+<Solution>
+
+**Het idee.** Drie vectoren in $\mathrm{R}^3$ zijn een basis precies als de matrix met deze kolommen inverteerbaar is, dat wil zeggen als ze drie pivotelementen heeft (transcript van college 9, pagina 14).
+
+<Step title="Waar het pivotelement nul wordt">
+
+Het derde pivotelement $\frac{a^2 - a - 2}{a - 1} = \frac{(a - 2)(a + 1)}{a - 1}$ is nul voor $a = 2$ en $a = -1$. Voor die twee waarden is de rang 2 en zijn de vectoren afhankelijk. Voor elke andere $a \neq 1$ zijn er drie pivotelementen, en $a = 1$ geeft volgens onderdeel (b) een basis. Dus alleen voor $a = 2$ en $a = -1$ zijn de vectoren geen basis.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $a = 2$: $-2v_1 + 2v_2 = (-2 + 2, -2 + 4, 0 + 2) = (0, 2, 2) = v_3$. Voor $a = -1$: $v_1 - v_2 = (1 - 1, 1 + 1, 0 - 1) = (0, 2, -1) = v_3$. Het zijn allebei afhankelijkheden, zoals het moet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Toon aan dat in een ruimte van dimensie $n$ elke $n$ onafhankelijke vectoren de ruimte opspannen, en dat elke $n$ vectoren die de ruimte opspannen, onafhankelijk zijn. In beide gevallen zijn ze dus een basis.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Stel voor de eerste bewering dat ze niet opspannen: dan is een vector van de ruimte geen combinatie ervan. Gebruik opgave 1(c).
+
+</Hint>
+
+<Hint>
+
+Stel voor de tweede dat ze afhankelijk zijn: dan is een ervan een combinatie van de andere en kan die worden weggelaten zonder dat het opspansel verandert.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Beide beweringen volgen uit het feit dat elke basis precies $n$ vectoren heeft (transcript van college 9, pagina 16): een verzameling die te klein is, kan niet opspannen, en een verzameling die te groot is, kan niet onafhankelijk zijn. Wie het feit aanhaalt dat $n + 1$ vectoren in een ruimte van dimensie $n$ afhankelijk zijn, zoals het college doet (pagina 21), krijgt de volle 4 punten; de eerste stap hieronder bewijst het ook.
+
+<Step title="$n$ onafhankelijke vectoren">
+
+Stel dat $u_1, \dots, u_n$ onafhankelijk zijn. Als ze de ruimte niet opspanden, zou een vector $w$ van de ruimte geen combinatie ervan zijn, en volgens opgave 1(c) zouden de $n + 1$ vectoren $u_1, \dots, u_n, w$ onafhankelijk zijn. Dat is onmogelijk: schrijf elk van deze $n + 1$ vectoren in een basis van $n$ vectoren, en zet de $n$ coëfficiënten van elk in een kolom. De $n \times (n + 1)$-matrix van coëfficiënten heeft meer kolommen dan rijen, dus er ligt een vector die niet nul is in haar nulruimte (transcript van college 9, pagina 2), en dezelfde combinatie van de $n + 1$ vectoren geeft nul. Dus $u_1, \dots, u_n$ spannen op, en ze zijn een basis. Strang geeft de korte vorm van dit argument voor de kolomruimte van zijn voorbeeld (transcript van college 9, pagina 21).
+
+</Step>
+
+<Step title="$n$ vectoren die opspannen">
+
+Stel dat $u_1, \dots, u_n$ de ruimte opspannen. Als ze afhankelijk waren, zou een ervan een combinatie van de andere zijn, en als je die weglaat, blijven er $n - 1$ vectoren over met hetzelfde opspansel. Blijf zo vectoren weglaten tot de rest onafhankelijk is: dat geeft een basis met minder dan $n$ vectoren, weer onmogelijk. Dus $u_1, \dots, u_n$ zijn onafhankelijk, en ze zijn een basis.
+
+</Step>
+
+<Step title="Controle">
+
+In $\mathrm{R}^3$: volgens onderdeel (c) zijn de drie vectoren met $a = 2$ afhankelijk, en inderdaad spannen ze $\mathrm{R}^3$ niet op ($v_3$ voegt niets toe aan het vlak van $v_1$ en $v_2$). Beide helften gaan samen mis, zoals het argument voorspelt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De vier deelruimten van één matrix" points={22}>
+
+Neem de $3 \times 4$-matrix
+
+<Formula label="De matrix" tex="A = \begin{pmatrix} 1 & 2 & -1 & 1 \\ 3 & 7 & -2 & 5 \\ -1 & 0 & 3 & 3 \end{pmatrix}" cite="reading2" at="pp. 11–12 (a matrix to reduce; the numbers are our own)" />
+
+<Part label="a" points={6}>
+
+Bepaal de dimensies van de vier fundamentele deelruimten van $A$.
+
+<Hint>
+
+Elimineer om de rang $r$ te vinden. Hier is $m = 3$ en $n = 4$.
+
+</Hint>
+
+<Answer id="p4-a-c" label="$\text{dim}\, C(A) =$" value="2" tolerance="0.01" calc="p4-a-c" />
+
+<Answer id="p4-a-row" label="$\text{dim}\, C(A^T) =$" value="2" tolerance="0.01" calc="p4-a-row" />
+
+<Answer id="p4-a-n" label="$\text{dim}\, N(A) =$" value="2" tolerance="0.01" calc="p4-a-n" />
+
+<Answer id="p4-a-left" label="$\text{dim}\, N(A^T) =$" value="1" tolerance="0.01" calc="p4-a-left" />
+
+<Solution>
+
+**Het idee.** De rang geeft alle vier de dimensies: $r$, $r$, $n - r$ en $m - r$ (transcript van college 10, pagina's 7–10).
+
+<Step title="De rang">
+
+Trek 3 keer rij 1 af van rij 2 en tel rij 1 op bij rij 3: de nieuwe rijen 2 en 3 zijn $(0, 1, 1, 2)$ en $(0, 2, 2, 4)$. De tweede is twee keer de eerste, dus als je 2 keer rij 2 aftrekt van rij 3, blijft er een nulrij over:
+
+<Formula label="Eliminatie" tex="A \to \begin{pmatrix} 1 & 2 & -1 & 1 \\ 0 & 1 & 1 & 2 \\ 0 & 2 & 2 & 4 \end{pmatrix} \to U = \begin{pmatrix} 1 & 2 & -1 & 1 \\ 0 & 1 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}" cite="reading2" at="pp. 11–12 (the method; the numbers are our own)" />
+
+Twee pivotelementen, in kolom 1 en 2: $r = 2$.
+
+</Step>
+
+<Step title="De vier dimensies">
+
+$\text{dim}\, C(A) = \text{dim}\, C(A^T) = r = 2$, $\text{dim}\, N(A) = n - r = 4 - 2 = 2$ (twee vrije variabelen, $x_3$ en $x_4$) en $\text{dim}\, N(A^T) = m - r = 3 - 2 = 1$.
+
+</Step>
+
+<Step title="Controle">
+
+In $\mathrm{R}^4$: $2 + 2 = 4 = n$. In $\mathrm{R}^3$: $2 + 1 = 3 = m$ (transcript van college 10, pagina 21).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Ga door tot de gereduceerde vorm $R$ en gebruik die voor een basis van de rijruimte. De rijruimte bevat precies één vector van de vorm $(1, 1, s, t)$: geef $s$ en $t$. Beslis daarna of kolom 1 van $A$ in de kolomruimte van $R$ ligt.
+
+<Hint>
+
+Maak het element boven het tweede pivotelement nul. De rijen van $R$ die niet nul zijn, vormen een basis van de rijruimte, en hun eerste twee componenten zijn een 1 en een 0, of een 0 en een 1.
+
+</Hint>
+
+<Hint>
+
+Een combinatie van de twee rijen van $R$ met de eerste componenten $1, 1$ vraagt één van elke rij.
+
+</Hint>
+
+<Answer id="p4-b-s" label="$s =$" value="-2" tolerance="0.01" calc="p4-b-s" />
+
+<Answer id="p4-b-t" label="$t =$" value="-1" tolerance="0.01" calc="p4-b-t" />
+
+<Answer id="p4-b-col" label="Kolom 1 van $A$ ligt in de kolomruimte van $R$:" choices={["Ja", "Nee"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Rijbewerkingen behouden de rijruimte, dus de rijen van $R$ die niet nul zijn, vormen een basis van de rijruimte van $A$; de kolomruimte behouden ze niet (transcript van college 10, pagina's 12–15).
+
+<Step title="De gereduceerde vorm">
+
+Trek 2 keer rij 2 van $U$ af van rij 1:
+
+<Formula label="De gereduceerde vorm" tex="R = \begin{pmatrix} 1 & 0 & -3 & -3 \\ 0 & 1 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}" cite="reading2" at="pp. 11–13 (the method; the numbers are our own)" />
+
+Dus $(1, 0, -3, -3)$ en $(0, 1, 1, 2)$ zijn een basis van $C(A^T)$.
+
+</Step>
+
+<Step title="De vector $(1, 1, s, t)$">
+
+Een vector van de rijruimte is $c(1, 0, -3, -3) + d(0, 1, 1, 2) = (c, d, -3c + d, -3c + 2d)$. De eerste componenten $1, 1$ dwingen $c = d = 1$ af, dus de vector is $(1, 1, -2, -1)$: $s = -2$ en $t = -1$.
+
+</Step>
+
+<Step title="De kolomruimte is veranderd">
+
+Elke kolom van $R$ heeft derde component $0$, en elke combinatie ervan ook. Kolom 1 van $A$ is $(1, 3, -1)$, met derde component $-1$: ze ligt in $C(A)$, maar niet in $C(R)$. Net als in het voorbeeld van het college heeft de eliminatie de kolomruimte veranderd (transcript van college 10, pagina 12).
+
+</Step>
+
+<Step title="Controle">
+
+$(1, 1, -2, -1)$ moet ook een combinatie zijn van de rijen van $A$ zelf. Rij 2 van $A$ min 2 keer rij 1 is $(3 - 2, 7 - 4, -2 + 2, 5 - 2) = (1, 3, 0, 3)$, en $(1, 3, 0, 3) - 2(0, 1, 1, 2) = (1, 1, -2, -1)$, waarbij $(0, 1, 1, 2)$ rij 2 min 3 keer rij 1 is. Beide stappen gebruiken alleen rijen van $A$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Welke hiervan is een basis van de kolomruimte $C(A)$?
+
+<Hint>
+
+De pivotkolommen zeggen welke kolommen je moet nemen, maar neem ze uit de juiste matrix.
+
+</Hint>
+
+<Answer id="p4-c" label="Een basis van $C(A)$ is"
+  choices={["kolom 1 en 2 van R", "kolom 3 en 4 van R", "kolom 1 en 2 van A", "rij 1 en 2 van R"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De pivotkolommen van de oorspronkelijke $A$ zijn een basis van $C(A)$ (transcript van college 10, pagina 7).
+
+<Step title="De pivotkolommen">
+
+De pivotelementen van $R$ staan in kolom 1 en 2, dus kolom 1 en 2 van $A$, $(1, 3, -1)$ en $(2, 7, 0)$, zijn onafhankelijk en spannen $C(A)$ op: een basis, twee vectoren voor dimensie 2.
+
+</Step>
+
+<Step title="Waarom niet de andere">
+
+Kolommen van $R$ liggen in $C(R)$, en dat is volgens onderdeel (b) een ander vlak: ze eindigen allemaal op $0$, terwijl $C(A)$ de vector $(1, 3, -1)$ bevat. De rijen van $R$ hebben vier componenten en liggen in $\mathrm{R}^4$, niet in $\mathrm{R}^3$, waar $C(A)$ ligt.
+
+</Step>
+
+<Step title="Controle">
+
+Kolom 4 van $R$ is $(-3, 2, 0)$, en dat zegt dat kolom 4 van $A$ gelijk is aan $-3$ keer kolom 1 plus 2 keer kolom 2: $-3(1, 3, -1) + 2(2, 7, 0) = (1, 5, 3)$, en dat is kolom 4 van $A$. De pivotkolommen van $A$ brengen de andere kolommen dus inderdaad voort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={7}>
+
+Voer de eliminatie van Gauss en Jordan uit op $[A\;\;I]$, waarbij je op $I$ dezelfde rijbewerkingen toepast als in onderdeel (a) en (b), tot je $[R\;\;E]$ bereikt. De rij van $E$ die de nulrij van $R$ voortbrengt, is een basis van $N(A^T)$. Schaal die zo dat haar derde component $y_3 = 1$ is; geef daarna haar eerste twee componenten $y_1$ en $y_2$, en zeg waar $N(A^T)$ ligt.
+
+<Hint>
+
+Voor de laatste rij van $E$ tellen alleen de bewerkingen die rij 3 veranderen. Volg rij 3 van $I$ door die bewerkingen, één voor één.
+
+</Hint>
+
+<Hint>
+
+Een van die bewerkingen gebruikt rij 2 nadat rij 2 zelf al veranderd is: gebruik op dat moment de veranderde rij 2 van $I$.
+
+</Hint>
+
+<Answer id="p4-d-1" label="$y_1 =$" value="7" tolerance="0.01" calc="p4-d-1" />
+
+<Answer id="p4-d-2" label="$y_2 =$" value="-2" tolerance="0.01" calc="p4-d-2" />
+
+<Answer id="p4-d-where" label="De linkernulruimte $N(A^T)$ is"
+  choices={["een lijn door de oorsprong in R⁴", "een vlak door de oorsprong in R³", "een vlak door de oorsprong in R⁴", "een lijn door de oorsprong in R³"]} answer={3} />
+
+<Solution>
+
+**Het idee.** $E$ legt elke rijbewerking vast, $EA = R$, en de laatste rij van $EA$ is de nulrij: dus de laatste rij van $E$ is een combinatie van de rijen van $A$ die nul geeft (transcript van college 10, pagina's 17–21).
+
+<Step title="Volg de eenheidsmatrix (identity matrix)">
+
+Op $I$: rij 2 min 3 keer rij 1 geeft $(-3, 1, 0)$; rij 3 plus rij 1 geeft $(1, 0, 1)$; daarna geeft rij 3 min 2 keer de nieuwe rij 2 $(1, 0, 1) - 2(-3, 1, 0) = (7, -2, 1)$. Ten slotte geeft rij 1 min 2 keer rij 2 $(7, -2, 0)$. Dus
+
+<Formula label="De matrix $E$" tex="E = \begin{pmatrix} 7 & -2 & 0 \\ -3 & 1 & 0 \\ 7 & -2 & 1 \end{pmatrix}, \qquad EA = R" cite="reading2" at="pp. 17–20 (the method; the numbers are our own)" />
+
+en $y = (7, -2, 1)$: $y_1 = 7$ en $y_2 = -2$.
+
+</Step>
+
+<Step title="Waar ze ligt">
+
+$y$ heeft $m = 3$ componenten, één voor elke rij van $A$, dus $N(A^T)$ ligt in $\mathrm{R}^3$. Haar dimensie is $m - r = 1$ (onderdeel (a)): ze is de lijn van alle veelvouden van $(7, -2, 1)$.
+
+</Step>
+
+<Step title="Controle">
+
+$y^TA = 7(1, 2, -1, 1) - 2(3, 7, -2, 5) + (-1, 0, 3, 3) = (7 - 6 - 1, 14 - 14 + 0, -7 + 4 + 3, 7 - 10 + 3) = (0, 0, 0, 0)$. Ook de eerste rij van $E$ klopt: $7(1, 2, -1, 1) - 2(3, 7, -2, 5) = (1, 0, -3, -3)$, rij 1 van $R$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Dimensies tellen" points={14}>
+
+<Part label="a" points={4}>
+
+Een $6 \times 9$-matrix $A$ heeft rang 4. Bepaal de dimensies van haar nulruimte en van haar linkernulruimte.
+
+<Hint>
+
+Beslis eerst welk van de getallen 6 en 9 $m$ is en welk $n$.
+
+</Hint>
+
+<Answer id="p5-a-n" label="$\text{dim}\, N(A) =$" value="5" tolerance="0.01" calc="p5-a-n" />
+
+<Answer id="p5-a-left" label="$\text{dim}\, N(A^T) =$" value="2" tolerance="0.01" calc="p5-a-left" />
+
+<Solution>
+
+**Het idee.** $m \times n$ betekent $m$ rijen en $n$ kolommen: hier is $m = 6$ en $n = 9$.
+
+<Step title="Tellen">
+
+$\text{dim}\, N(A) = n - r = 9 - 4 = 5$, het aantal vrije variabelen, en $\text{dim}\, N(A^T) = m - r = 6 - 4 = 2$ (transcript van college 10, pagina's 9–10).
+
+</Step>
+
+<Step title="Controle">
+
+$N(A)$ en $C(A^T)$ liggen in $\mathrm{R}^9$: $5 + 4 = 9$. $N(A^T)$ en $C(A)$ liggen in $\mathrm{R}^6$: $2 + 4 = 6$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+$A$ is een $m \times n$-matrix van rang $r$, en $b$ is een vector van $\mathrm{R}^m$. De matrix $B = [A\;\;b]$ is $A$ met $b$ als één extra kolom. Bepaal $\text{dim}\, N(B)$ als $b$ in $C(A)$ ligt, en $\text{dim}\, N(B^T)$ als $b$ niet in $C(A)$ ligt, als formules in $m$, $n$ en $r$.
+
+<Hint>
+
+Bepaal eerst in elk geval de rang van $B$: voegt de nieuwe kolom een pivotelement toe? Tel daarna de kolommen van $B$, en de rijen van $B$.
+
+</Hint>
+
+<Answer id="p5-b-n" label="Als $b$ in $C(A)$ ligt: $\text{dim}\, N(B) =$" expr="n + 1 - r"
+  vars={{ n: [3, 6], r: [1, 2] }} names={{ n: "n", r: "r" }}
+  mistakes={[
+    { expr: "n - r", hint: "B heeft n + 1 kolommen, en met b in C(A) blijft haar rang r: één vrije variabele meer dan A." },
+    { expr: "n - r - 1", hint: "Met b in C(A) is de nieuwe kolom een combinatie van de oude, dus ze voegt geen pivotelement toe: de rang blijft r." }
+  ]} />
+
+<Answer id="p5-b-left" label="Als $b$ niet in $C(A)$ ligt: $\text{dim}\, N(B^T) =$" expr="m - r - 1"
+  vars={{ m: [10, 14], n: [3, 6], r: [1, 2] }} names={{ m: "m", n: "n", r: "r" }}
+  mistakes={[
+    { expr: "m - r", hint: "Met b buiten C(A) voegt de nieuwe kolom een pivotelement toe: B heeft rang r + 1." },
+    { expr: "n - r", hint: "N(Bᵀ) ligt in Rᵐ: tel de m rijen van B, niet haar kolommen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een nieuwe kolom voegt een pivotelement toe precies als ze geen combinatie is van de oude kolommen, dat wil zeggen als $b$ niet in $C(A)$ ligt.
+
+<Step title="$b$ in $C(A)$">
+
+Dan is $C(B) = C(A)$, dus $B$ heeft rang $r$ en $n + 1$ kolommen:
+
+<Formula label="Nulruimte van $B$" tex="\text{dim}\, N(B) = (n + 1) - r" cite="reading1" at="p. 24 (the count; the matrix B is our own)" />
+
+De extra dimensie is de oplossing $(x, -1)$, waarbij $Ax = b$.
+
+</Step>
+
+<Step title="$b$ niet in $C(A)$">
+
+Dan is $b$ onafhankelijk van de kolommen van $A$ (opgave 1(c), toegepast op een basis van $C(A)$), heeft $B$ rang $r + 1$, en heeft ze nog steeds $m$ rijen:
+
+<Formula label="Linkernulruimte van $B$" tex="\text{dim}\, N(B^T) = m - (r + 1) = m - r - 1" cite="reading2" at="p. 10 (the count; the matrix B is our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+Neem $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, dus $m = n = 2$ en $r = 1$. Met $b = (1, 0)$, in $C(A)$, bevat $N(B)$ de vectoren $(1, 0, -1)$ en $(0, 1, 0)$: dimensie $2 = 2 + 1 - 1$. Met $b = (0, 1)$, niet in $C(A)$, heeft $B$ rang 2 en bevat $N(B^T)$ alleen nul: dimensie $0 = 2 - 1 - 1$. Met de $3 \times 2$-matrix $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \\ 0 & 0 \end{pmatrix}$ en $b = (0, 1, 0)$, niet in $C(A)$, is de derde rij van $B$ nul, dus $N(B^T)$ is de lijn van de veelvouden van $(0, 0, 1)$: dimensie $1 = 3 - 1 - 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Bestaat er voor elk van deze eigenschappen een matrix die haar heeft?
+
+1. Een $3 \times 4$-matrix met $\text{dim}\, N(A) = 1$ en $\text{dim}\, N(A^T) = 1$.
+2. Een $3 \times 3$-matrix waarvan de kolomruimte gelijk is aan de nulruimte.
+3. Een $4 \times 6$-matrix met $\text{dim}\, C(A^T) = 3$ en $\text{dim}\, N(A) = 3$.
+4. Een $2 \times 2$-matrix waarvan de kolomruimte gelijk is aan de nulruimte.
+
+<Hint>
+
+Elke voorwaarde legt de rang vast. Kijk of de voorwaarden het eens zijn over één rang, en of die rang mogelijk is voor de afmetingen.
+
+</Hint>
+
+<Hint>
+
+Voor een vierkante matrix vragen een gelijke kolomruimte en nulruimte $r = n - r$.
+
+</Hint>
+
+<Answer id="p5-c-1" label="Eigenschap 1:" choices={["Mogelijk", "Onmogelijk"]} answer={1} />
+
+<Answer id="p5-c-2" label="Eigenschap 2:" choices={["Mogelijk", "Onmogelijk"]} answer={1} />
+
+<Answer id="p5-c-3" label="Eigenschap 3:" choices={["Mogelijk", "Onmogelijk"]} answer={0} />
+
+<Answer id="p5-c-4" label="Eigenschap 4:" choices={["Mogelijk", "Onmogelijk"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De vier dimensies zijn $r$, $r$, $n - r$ en $m - r$ (transcript van college 10, pagina's 7–10), dus elke twee voorwaarden daarop moeten dezelfde rang geven.
+
+<Step title="Eigenschappen 1 en 3">
+
+Eigenschap 1: $\text{dim}\, N(A) = 4 - r = 1$ geeft $r = 3$, en dan is $\text{dim}\, N(A^T) = 3 - 3 = 0$, niet 1. Onmogelijk. Eigenschap 3: $\text{dim}\, C(A^T) = 3$ geeft $r = 3$, en dan is $\text{dim}\, N(A) = 6 - 3 = 3$, zoals gevraagd; rang 3 is mogelijk voor een $4 \times 6$-matrix (de rang is hoogstens 4). Bijvoorbeeld de matrix met $I$ van orde 3 in haar linkerbovenhoek en verder nullen. Mogelijk.
+
+</Step>
+
+<Step title="Eigenschappen 2 en 4">
+
+Voor een $n \times n$-matrix liggen beide ruimten in $\mathrm{R}^n$, en gelijke ruimten hebben gelijke dimensies: $r = n - r$, dus $n = 2r$. Voor $n = 3$ is dat onmogelijk, omdat $r$ dan $\frac32$ zou zijn. Voor $n = 2$ vraagt het $r = 1$, en de matrix $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ werkt: haar kolomruimte is de lijn van de veelvouden van $(1, 0)$, en haar nulruimte ook, omdat $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} x_2 \\ 0 \end{pmatrix}$ nul is precies als $x_2 = 0$.
+
+</Step>
+
+<Step title="Controle">
+
+Voor het voorbeeld bij eigenschap 3 zijn de speciale oplossingen de laatste drie kolommen van de $6 \times 6$-eenheidsmatrix: drie stuks, $n - r = 3$. Haar linkernulruimte bestaat uit de veelvouden van $(0, 0, 0, 1)$: $m - r = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Wat rijbewerkingen behouden" points={14}>
+
+Neem een $m \times n$-matrix $A$ en een inverteerbare $m \times m$-matrix $E$, en stel $B = EA$. Elke reeks rijbewerkingen geeft zo'n $B$; de gereduceerde vorm is $R = EA$ voor de $E$ van de eliminatie van Gauss en Jordan.
+
+<Part label="a" points={7}>
+
+Neem $A = \begin{pmatrix} 1 & 3 \\ 2 & 6 \\ -1 & -3 \end{pmatrix}$ en haar gereduceerde vorm $R = \begin{pmatrix} 1 & 3 \\ 0 & 0 \\ 0 & 0 \end{pmatrix}$. De linkernulruimte $N(A^T)$ bevat een vector $(p, 1, 0)$ en een vector $(q, 0, 1)$: geef $p$ en $q$. Vergelijk daarna $N(A^T)$ met $N(R^T)$.
+
+<Hint>
+
+$y$ ligt in $N(A^T)$ als $y^TA$, de combinatie van de rijen van $A$ met de coëfficiënten $y_1, y_2, y_3$, de nulrij is.
+
+</Hint>
+
+<Hint>
+
+Doe voor $N(R^T)$ hetzelfde met de rijen van $R$. Test daarna of een vector van de ene ruimte in de andere ligt.
+
+</Hint>
+
+<Answer id="p6-a-p" label="$p =$" value="-2" tolerance="0.01" calc="p6-a-p" />
+
+<Answer id="p6-a-q" label="$q =$" value="1" tolerance="0.01" calc="p6-a-q" />
+
+<Answer id="p6-a-cmp" label="$N(A^T)$ en $N(R^T)$ zijn"
+  choices={["één en hetzelfde vlak in R³", "twee verschillende vlakken in R³", "een vlak en een lijn in R³", "twee verschillende lijnen in R³"]} answer={1} />
+
+<Solution>
+
+**Het idee.** $y^TA = 0^T$ vraagt om een combinatie van de rijen die de nulrij geeft (transcript van college 10, pagina 16).
+
+<Step title="De linkernulruimte van $A$">
+
+Elke rij van $A$ is een veelvoud van $(1, 3)$: rij 1, 2, 3 zijn $1$, $2$ en $-1$ keer die rij. Dus $y^TA = (y_1 + 2y_2 - y_3)(1, 3)$, en dat is nul precies als $y_1 + 2y_2 - y_3 = 0$. Met $y = (p, 1, 0)$ geeft dat $p + 2 = 0$, dus $p = -2$; met $y = (q, 0, 1)$ geeft het $q - 1 = 0$, dus $q = 1$. De twee vectoren $(-2, 1, 0)$ en $(1, 0, 1)$ zijn een basis van $N(A^T)$, die dimensie $m - r = 3 - 1 = 2$ heeft.
+
+</Step>
+
+<Step title="De linkernulruimte van $R$">
+
+$y^TR = y_1(1, 3)$, en dat is nul precies als $y_1 = 0$: $N(R^T)$ is het vlak van de vectoren $(0, y_2, y_3)$. Het is ook een vlak in $\mathrm{R}^3$, maar een ander: $(-2, 1, 0)$ ligt in $N(A^T)$ en niet in $N(R^T)$, en $(0, 1, 0)$ ligt in $N(R^T)$, maar niet in $N(A^T)$, omdat $0 + 2 - 0 \neq 0$.
+
+</Step>
+
+<Step title="Controle">
+
+$(-2, 1, 0)^TA = -2(1, 3) + (2, 6) = (0, 0)$ en $(1, 0, 1)^TA = (1, 3) + (-1, -3) = (0, 0)$. De rijbewerkingen behielden de dimensie van de linkernulruimte, $m - r = 2$, maar verplaatsten haar naar een ander vlak.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={7}>
+
+Toon aan dat $B = EA$ dezelfde nulruimte en dezelfde rijruimte heeft als $A$.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Voor de nulruimte: als $Ax = 0$, wat is dan $Bx$? En als $Bx = 0$, vermenigvuldig dan met $E^{-1}$.
+
+</Hint>
+
+<Hint>
+
+Voor de rijruimte: elke rij van $EA$ is een combinatie van de rijen van $A$. Gebruik $A = E^{-1}B$ voor de andere richting.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Omdat $E$ ongedaan kan worden gemaakt, zijn de rijen van $A$ combinaties van de rijen van $B$, en omgekeerd.
+
+<Step title="De nulruimte">
+
+Als $Ax = 0$, dan is $Bx = E(Ax) = E0 = 0$. Als $Bx = 0$, dan is $Ax = E^{-1}(EAx) = E^{-1}0 = 0$. Dus $Ax = 0$ en $Bx = 0$ hebben dezelfde oplossingen: $N(B) = N(A)$.
+
+</Step>
+
+<Step title="De rijruimte">
+
+Elke rij van $B = EA$ is een combinatie van de rijen van $A$, met de elementen van dezelfde rij van $E$ als coëfficiënten. Dus elke rij van $B$, en elke combinatie van rijen van $B$, ligt in de rijruimte van $A$: $C(B^T)$ ligt binnen $C(A^T)$. Op dezelfde manier legt $A = E^{-1}B$ elke rij van $A$ in de rijruimte van $B$. Elke ruimte ligt binnen de andere, dus ze zijn gelijk:
+
+<Formula label="Dezelfde rijruimte" tex="C\big((EA)^T\big) = C(A^T) \quad \text{voor elke inverteerbare } E" cite="reading2" at="pp. 14–15 (reversing the steps; the general form is our own solution)" />
+
+Daarom mag je eliminatie gebruiken om beide ruimten te vinden (transcript van college 10, pagina's 12–15).
+
+</Step>
+
+<Step title="Controle">
+
+In onderdeel (a) is $R = EA$: zowel $A$ als $R$ heeft als rijruimte de veelvouden van $(1, 3)$, en als nulruimte de veelvouden van $(-3, 1)$, omdat elke rij van beide matrices de vorm $(c, 3c)$ heeft en $-3c + 3c = 0$. De kolomruimten zijn de veelvouden van $(1, 2, -1)$ en van $(1, 0, 0)$: de kolomruimte blijft niet behouden, en volgens onderdeel (a) de linkernulruimte ook niet. Hun dimensies blijven wel behouden, $r$ en $m - r$, omdat $B$ dezelfde rang heeft als $A$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

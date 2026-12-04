@@ -3431,3 +3431,16 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | trace | het spoor | | matrix-spaces-rank-one |
 | sparse | ijl | | graphs-networks-incidence-matrices |
 | clear a column (below its pivot) | onder het pivotelement nul maken | never "vrijmaken" (clashes with free variables) | 18-06-problem-set-3 |
+
+## Additions (Account A, 2026-12-04, 18.06 Lectures 15 to 17 and Set 4)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| least-squares solution | de kleinstekwadratenoplossing | | projection-matrices-least-squares |
+| squared error | de kwadratische fout | never "gekwadrateerde" | projection-matrices-least-squares |
+| error vector / error part | de fout / het foutdeel | a mistake is "de vergissing" on these pages | projections-onto-subspaces |
+| normalize / normalized | normeren / genormeerd | | orthogonal-matrices-gram-schmidt |
+| overflow / underflow | de overloop / de onderloop | | orthogonal-matrices-gram-schmidt |
+| estimation / hat (x̂) / trigonometry | de schattingstheorie / het dakje / de goniometrie | | projection-matrices-least-squares |
+| possible / impossible (answer choices) | Mogelijk / Onmogelijk | | 18-06-problem-set-4 |
+| set of vectors | de verzameling | "het stelsel" for a sequence | 18-06-problem-set-4 |

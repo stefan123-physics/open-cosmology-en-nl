@@ -1,0 +1,111 @@
+---
+translatedFrom: "6bf23e2d2238"
+status: reviewed
+title: "Orthogonale matrices en de methode van Gram-Schmidt"
+summary: "Orthonormale vectoren q₁, …, qₙ zijn loodrechte eenheidsvectoren: qᵢᵀqⱼ = 0 voor i ≠ j en 1 voor i = j. Zet ze in de kolommen van Q, en de hele bewering wordt QᵀQ = I, of Q nu vierkant of rechthoekig is. Een vierkante Q heet een orthogonale matrix, en dan is Qᵀ = Q⁻¹. Voorbeelden: permutatiematrices; de rotatie met de kolommen (cos θ, sin θ) en (−sin θ, cos θ); de matrices van ±1 die naar Hadamard zijn genoemd, gedeeld door √2 of 2; en (1, 2, 2)/3 met (−2, −1, 2)/3. Orthonormale kolommen maken projecties eenvoudig: P = QQᵀ (de eenheidsmatrix als Q vierkant is), de normaalvergelijkingen worden x̂ = Qᵀb, en elke component is een inproduct, x̂ᵢ = qᵢᵀb. De methode van Gram-Schmidt maakt van onafhankelijke vectoren a, b, c orthonormale vectoren: houd A = a, trek van b zijn projectie op A af, B = b − (Aᵀb/AᵀA)A, trek van c zijn projecties op A en B af, en deel dan elk door zijn lengte. Voor a = (1, 1, 1), b = (1, 0, 2) geeft ze B = (0, −1, 1) en q₁ = (1, 1, 1)/√3, q₂ = (0, −1, 1)/√2, die hetzelfde vlak opspannen. In matrixvorm is A = QR, met R een bovendriehoeksmatrix, omdat elke latere q loodrecht staat op de eerdere a's."
+quiz:
+  - question: "Als $Q$ orthonormale kolommen heeft en vierkant is, wat is dan $Q^{-1}$?"
+    choices: ["$Q$", "$-Q$", "$Q^T$", "Die bestaat misschien niet"]
+    explanation: "$Q^TQ = I$, en voor een vierkante matrix is een linkerinverse de inverse."
+  - question: "Met orthonormale kolommen in $Q$ is de kleinstekwadratenoplossing van $Qx = b$…"
+    choices: ["$\\hat x = Q^Tb$", "$\\hat x = (Q^TQ)^{-1}b$", "$\\hat x = Qb$", "$\\hat x = b$"]
+    explanation: "In de normaalvergelijkingen $Q^TQ\\hat x = Q^Tb$ is $Q^TQ = I$: elke component is $q_i^Tb$."
+  - question: "Waarom is $R$ in $A = QR$ een bovendriehoeksmatrix?"
+    choices: ["Omdat $Q$ orthogonaal is", "Omdat $A$ vierkant is", "Alleen volgens afspraak", "Elke latere $q$ staat loodrecht op de eerdere kolommen van $A$, dus de elementen onder de diagonaal, $q_i^Ta_j$ met $i > j$, zijn nul"]
+    explanation: "De methode van Gram-Schmidt maakt $q_2$ loodrecht op $a_1$, $q_3$ op $a_1$ en $a_2$, enzovoort."
+flashcards:
+  - front: "Orthonormale kolommen"
+    back: "$q_i^Tq_j = 0$ voor $i \\ne j$, $q_i^Tq_i = 1$; in matrixvorm $Q^TQ = I$. Vierkante $Q$: orthogonale matrix, $Q^T = Q^{-1}$."
+  - front: "Projectie met orthonormale kolommen"
+    back: "$P = QQ^T$ en $\\hat x = Q^Tb$: geen inverse nodig."
+  - front: "De methode van Gram-Schmidt"
+    back: "$A = a$; $B = b - \\frac{A^Tb}{A^TA}A$; $C = c - \\frac{A^Tc}{A^TA}A - \\frac{B^Tc}{B^TB}B$; deel dan elk door zijn lengte. In matrixvorm $A = QR$."
+leadsTo:
+  - "Eigenschappen van determinanten."
+---
+
+Het laatste college van het hoofdstuk over orthogonaliteit (orthogonality): orthogonale bases en orthogonale matrices, en hoe je een basis orthonormaal maakt (transcript, pagina 1). Het sluit aan op [projectiematrices en de kleinstekwadratenmethode](/courses/18-06/projection-matrices-least-squares).
+
+## Orthonormale vectoren en de matrix Q
+
+Vectoren $q_1, \dots, q_n$ zijn **orthonormaal** (orthonormal) als elk loodrecht (perpendicular) op de andere staat en lengte één heeft (transcript, pagina 1):
+
+<Formula label="Orthonormale vectoren" tex="q_i^Tq_j = \begin{cases} 0 & i \ne j \text{ (orthogonaal)} \\ 1 & i = j \text{ (genormeerd)} \end{cases}" cite="reading1" at="p. 1" />
+
+Een groot deel van de numerieke lineaire algebra (numerical linear algebra) is gebouwd op orthonormale vectoren, omdat ze nooit tot overloop (overflow) of onderloop (underflow) leiden (pagina 1). Zet ze in de kolommen van $Q$. Dan verzamelt $Q^TQ$ alle inproducten (dot products), en dat geeft het best mogelijke antwoord (pagina's 2–3):
+
+<Formula label="Orthonormale kolommen" tex="Q^TQ = I" cite="reading1" at="pp. 2–3" />
+
+$Q$ hoeft niet vierkant te zijn: ze kan twee kolommen met veel componenten hebben (pagina 3). Alleen als ze vierkant is, heet ze een **orthogonale matrix** (orthogonal matrix). Strang zou liever "orthonormale matrix" zeggen, maar die afspraak ligt vast (pagina's 3–4). Dan geldt (pagina 4)
+
+<Formula label="Orthogonale matrix" tex="Q \text{ vierkant: } Q^T = Q^{-1}" cite="reading1" at="p. 4" />
+
+**Voorbeelden** (pagina's 4–8). Elke permutatiematrix (permutation matrix), zoals die met de kolommen $(0, 1, 0)$, $(0, 0, 1)$, $(1, 0, 0)$; haar getransponeerde (transpose) is een andere permutatie, en het product is $I$ (pagina 4). De matrix van het rotatietype (rotation; pagina 5)
+
+<Formula label="Twee bij twee" tex="Q = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}, \qquad Q = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}" cite="reading1" at="p. 5" />
+
+waarbij de tweede orthogonale kolommen van lengte $\sqrt2$ heeft, tot je deelt door $\sqrt2$ (pagina 5). Als je haar patroon in blokken herhaalt, met een minteken in het hoekblok, krijg je een $4 \times 4$-voorbeeld (pagina 6; Strang beschrijft het in woorden, en de elementen hieronder zijn uit die beschrijving uitgeschreven):
+
+<Formula label="Vier bij vier" tex="Q = \frac{1}{2}\begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & -1 & 1 & -1 \\ 1 & 1 & -1 & -1 \\ 1 & -1 & -1 & 1 \end{pmatrix}" cite="reading1" at="p. 6" />
+
+Matrices van $\pm1$ met orthogonale kolommen zijn genoemd naar **Hadamard** (het transcript spelt het als "Adhemar"). Strang noemt de ordes 2, 4, 16, 64; de constructie met blokken geeft in feite elke macht van 2 (ook 8 en 32). Hij denkt dat er geen is van orde 5, en voor sommige ordes weet niemand het (pagina 6). (Niet uit het college: de orde moet 1, 2 of een veelvoud van 4 zijn, en of elk veelvoud van 4 mogelijk is, is nog een open vraag.) Een rechthoekig voorbeeld zonder wortels (pagina's 7–8): $(1, 2, 2)/3$ en $(-2, -1, 2)/3$ zijn orthonormaal, en ze zijn een orthonormale basis (orthonormal basis) van het vlak dat ze opspannen. Strang vindt daarna een derde kolom uit de elementen 1, 2, 2 met geschikte tekens, bijvoorbeeld $(2, -2, 1)/3$ (pagina 8). Orthonormale vectoren zijn vanzelf onafhankelijk (independent; pagina 8).
+
+## Waarom orthonormale kolommen helpen
+
+Projectie (projection) op de kolomruimte (column space) van $Q$ (transcript, pagina's 8–11). In de algemene formule staat $Q^TQ = I$ in het midden (pagina 9):
+
+<Formula label="Projectie met orthonormale kolommen" tex="P = Q(Q^TQ)^{-1}Q^T = QQ^T" cite="reading1" at="p. 9" />
+
+Als $Q$ vierkant is, is haar kolomruimte alles en is $QQ^T = I$ (pagina 10). Anders is $QQ^T$ een echte projectie: symmetrisch (symmetric), en $(QQ^T)(QQ^T) = Q(Q^TQ)Q^T = QQ^T$ (pagina's 10–11). De normaalvergelijkingen (normal equations) raken hun matrix kwijt (pagina 11):
+
+<Formula label="Normaalvergelijkingen met $Q$" tex="Q^TQ\hat x = Q^Tb \;\Rightarrow\; \hat x = Q^Tb, \qquad \hat x_i = q_i^Tb" cite="reading1" at="p. 11" />
+
+Geen inverse, geen stelsel om op te lossen: de component langs de $i$-de basisvector is gewoon een inproduct, een formule die Strang rekent tot de belangrijkste in verschillende takken van de wiskunde (pagina's 11–12).
+
+## De methode van Gram-Schmidt
+
+Begin nu met onafhankelijke vectoren die niet orthonormaal zijn, en maak ze dat wel (transcript, pagina 12). Het doel is niet een driehoeksmatrix (triangular matrix), zoals bij eliminatie (elimination), maar orthonormale kolommen (pagina 12). Met twee vectoren $a$ en $b$ maak je eerst orthogonale vectoren $A$ en $B$, en deel je die daarna door hun lengte: $q_1 = A/\|A\|$, $q_2 = B/\|B\|$ (pagina 13). (Strang grapt dat het delen door de lengte de bijdrage van Schmidt was; het transcript spelt Gram als "Graham".) Houd $A = a$. Trek voor $B$ van $b$ zijn projectie op $A$ af; dan blijft het foutdeel $e$ uit het eerste college over projecties over (pagina's 14–15):
+
+<Formula label="De tweede vector" tex="B = b - \frac{A^Tb}{A^TA}A, \qquad A^TB = A^Tb - \frac{A^Tb}{A^TA}A^TA = 0" cite="reading1" at="pp. 15–16" />
+
+$B$ is niet nul, omdat $a$ en $b$ onafhankelijk zijn (pagina 15). Trek voor een derde vector $c$ zijn componenten af in beide richtingen die je tot nu toe hebt gevonden (pagina's 16–18):
+
+<Formula label="De derde vector" tex="C = c - \frac{A^Tc}{A^TA}A - \frac{B^Tc}{B^TB}B" cite="reading1" at="pp. 17–18" />
+
+en dan $q_3 = C/\|C\|$ (pagina 18).
+
+**Voorbeeld** (pagina's 19–21). $a = (1, 1, 1)$ en $b = (1, 0, 2)$: $A^Tb = 3$ en $A^TA = 3$, dus $B = (1, 0, 2) - (1, 1, 1) = (0, -1, 1)$, loodrecht op $A$ (pagina's 19–20). Delen door de lengten $\sqrt3$ en $\sqrt2$ geeft (pagina's 20–21):
+
+<Formula label="Voorbeeld van Gram-Schmidt" tex="Q = \begin{pmatrix} 1/\sqrt{3} & 0 \\ 1/\sqrt{3} & -1/\sqrt{2} \\ 1/\sqrt{3} & 1/\sqrt{2} \end{pmatrix}" cite="reading1" at="pp. 20–21" />
+
+$Q$ en de oorspronkelijke matrix hebben **dezelfde kolomruimte**, hetzelfde vlak, omdat $B$ een combinatie van $a$ en $b$ is; de nieuwe basis is gewoon beter (pagina's 21–22).
+
+## A = QR
+
+Eliminatie in de taal van matrices was $A = LU$; de methode van Gram-Schmidt in de taal van matrices is $A = QR$ (transcript, pagina 22). Voor twee kolommen (pagina's 23–24):
+
+<Formula label="$A = QR$" tex="\begin{pmatrix} a_1 & a_2 \end{pmatrix} = \begin{pmatrix} q_1 & q_2 \end{pmatrix}\begin{pmatrix} a_1^Tq_1 & a_2^Tq_1 \\ a_1^Tq_2 & a_2^Tq_2 \end{pmatrix}, \qquad a_1^Tq_2 = 0" cite="reading1" at="pp. 23–24" />
+
+**$R$ is een bovendriehoeksmatrix** (upper triangular matrix), omdat de methode van Gram-Schmidt elke latere $q$ loodrecht maakt op alle eerdere vectoren (pagina's 23–24). Voor het voorbeeld is $R = \begin{pmatrix} \sqrt3 & \sqrt3 \\ 0 & \sqrt2 \end{pmatrix}$ (hier aangevuld; Strang schetst haar elementen alleen).
+
+<WorkedExample title="Een eigen toepassing van Gram-Schmidt">
+<Problem>
+(a) Pas de methode van Gram-Schmidt toe op $a = (1, 0, 1)$, $b = (1, 1, 0)$, $c = (1, 2, 3)$. (b) Gebruik het resultaat om $v = (2, 0, 0)$ in de orthonormale basis te schrijven.
+</Problem>
+<Step title="(a) $A$ en $B$">
+$A = (1, 0, 1)$. $A^Tb/A^TA = \frac{1}{2}$, dus $B = (1, 1, 0) - \frac{1}{2}(1, 0, 1) = (\frac{1}{2}, 1, -\frac{1}{2})$.
+</Step>
+<Step title="(a) $C$">
+$A^Tc/A^TA = \frac{4}{2} = 2$ en $B^Tc/B^TB = \frac{1}{3/2} = \frac{2}{3}$. Dus $C = (1, 2, 3) - 2(1, 0, 1) - \frac{2}{3}(\frac{1}{2}, 1, -\frac{1}{2}) = (-\frac{4}{3}, \frac{4}{3}, \frac{4}{3})$. Controle: $A^TC = 0$ en $B^TC = -\frac{2}{3} + \frac{4}{3} - \frac{2}{3} = 0$. Normeren (normalizing): $q_1 = (1, 0, 1)/\sqrt2$, $q_2 = (1, 2, -1)/\sqrt6$, $q_3 = (-1, 1, 1)/\sqrt3$.
+</Step>
+<Step title="(b) Componenten zijn inproducten">
+$q_1^Tv = \sqrt2$, $q_2^Tv = 2/\sqrt6$, $q_3^Tv = -2/\sqrt3$. Dan is $\sqrt2\,q_1 + \frac{2}{\sqrt6}q_2 - \frac{2}{\sqrt3}q_3 = (1, 0, 1) + \frac{1}{3}(1, 2, -1) + \frac{2}{3}(1, -1, -1) = (2, 0, 0)$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Orthonormale kolommen: $Q^TQ = I$; een vierkante $Q$ is een orthogonale matrix met $Q^T = Q^{-1}$.
+- Projectie: $P = QQ^T$, $\hat x = Q^Tb$, elke component een inproduct.
+- De methode van Gram-Schmidt trekt van elke nieuwe vector zijn projecties op de eerdere af, en normeert daarna. Dezelfde kolomruimte, een betere basis.
+- $A = QR$ met $R$ een bovendriehoeksmatrix.

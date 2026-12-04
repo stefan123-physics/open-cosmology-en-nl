@@ -1,0 +1,101 @@
+---
+translatedFrom: "7438f16e5a12"
+status: reviewed
+title: "Projecties op deelruimten"
+summary: "Projecteren van b op de lijn door a geeft het dichtstbijzijnde punt p = x̂a, dat je vindt met de rechte hoek: de fout e = b − x̂a staat loodrecht op a, dus aᵀ(b − x̂a) = 0 en x̂ = aᵀb/aᵀa. De projectiematrix P = aaᵀ/aᵀa heeft rang één, als kolomruimte de lijn door a, en de twee bepalende eigenschappen Pᵀ = P en P² = P (twee keer projecteren verandert niets). Als je b verdubbelt, verdubbelt p; als je a verdubbelt, verandert er niets. Projecties zijn nodig omdat Ax = b vaak geen oplossing heeft: vervang b door zijn projectie p op de kolomruimte en los Ax̂ = p op. Voor een deelruimte met basis a₁, …, aₙ, de kolommen van A, moet de fout loodrecht staan op elke kolom: Aᵀ(b − Ax̂) = 0, dus e ligt in N(Aᵀ), het orthogonale complement van C(A). Dat geeft AᵀAx̂ = Aᵀb, x̂ = (AᵀA)⁻¹Aᵀb, p = Ax̂ en P = A(AᵀA)⁻¹Aᵀ, weer symmetrisch met P² = P. De inverse mag je niet splitsen, tenzij A vierkant is, en dan is P = I. De eerste toepassing, een lijn b = C + Dt fitten aan de punten (1, 1), (2, 2), (3, 2), geeft drie vergelijkingen met twee onbekenden zonder oplossing, op te lossen met de kleinstekwadratenmethode."
+quiz:
+  - question: "Welke twee eigenschappen kenmerken een projectiematrix $P$?"
+    choices: ["$P^T = P$ en $P^2 = P$", "$P^T = P^{-1}$ en $P^2 = I$", "$P$ inverteerbaar en symmetrisch", "$P^2 = 0$"]
+    explanation: "Projecties zijn symmetrisch, en een tweede keer projecteren laat de projectie waar ze is."
+  - question: "Als de vector $a$ wordt verdubbeld, dan doet de projectie van $b$ op de lijn door $a$ het volgende:"
+    choices: ["ze verdubbelt", "ze halveert", "ze verandert niet", "ze wordt met 4 vermenigvuldigd"]
+    explanation: "De lijn is dezelfde. In $p = a\\,a^Tb/a^Ta$ komt de factor 2 twee keer boven en twee keer onder de breukstreep voor."
+  - question: "In welke deelruimte ligt de fout $e = b - A\\hat x$?"
+    choices: ["$C(A)$", "$N(A)$", "$C(A^T)$", "$N(A^T)$"]
+    explanation: "$A^Te = 0$, dus $e$ ligt in de linkernulruimte, loodrecht op de kolomruimte."
+flashcards:
+  - front: "Projectie op een lijn door $a$"
+    back: "$\\hat x = \\frac{a^Tb}{a^Ta}$, $p = a\\hat x$, $P = \\frac{aa^T}{a^Ta}$ (rang één)."
+  - front: "Projectie op $C(A)$"
+    back: "$A^TA\\hat x = A^Tb$; $\\hat x = (A^TA)^{-1}A^Tb$, $p = A\\hat x$, $P = A(A^TA)^{-1}A^T$."
+  - front: "Eigenschappen van een projectiematrix"
+    back: "$P^T = P$ en $P^2 = P$. Als $A$ vierkant en inverteerbaar is, is $P = I$."
+leadsTo:
+  - "Projectiematrices en de kleinstekwadratenmethode: de beste lijn door de drie punten."
+---
+
+Een belangrijk college, over **projecties** (projections; transcript, pagina 1). Het sluit aan op [orthogonale vectoren en deelruimten](/courses/18-06/orthogonal-vectors-and-subspaces), waar de vergelijking $A^TA\hat x = A^Tb$ werd aangekondigd.
+
+## Projecteren op een lijn
+
+Zoek het punt $p$ op de lijn door $a$ dat **het dichtst bij $b$** ligt (transcript, pagina 1). (Strang zegt één keer "het dichtst bij a"; hij bedoelt $b$.) De sleutel is de rechte hoek: de **fout** (error) $e = b - p$ staat loodrecht (perpendicular) op $a$ (pagina 1). Goniometrie (trigonometry) met hoeken zou onhandige formules geven; lineaire algebra doet het beter (pagina 2). Omdat $p$ op de lijn ligt, is $p = \hat xa$ voor een getal $\hat x$, en (pagina's 2–3)
+
+<Formula label="Projectie op een lijn" tex="a^T(b - \hat x a) = 0 \;\Rightarrow\; \hat x\,a^Ta = a^Tb \;\Rightarrow\; \hat x = \frac{a^Tb}{a^Ta}, \qquad p = a\hat x = a\,\frac{a^Tb}{a^Ta}" cite="reading1" at="pp. 2–3" />
+
+Als je $b$ verdubbelt, verdubbelt $p$; als je $a$ verdubbelt (of omkeert), verandert er niets, omdat de lijn dezelfde is: de factor komt twee keer boven en twee keer onder de breukstreep voor (pagina's 3–4).
+
+**De projectiematrix** (projection matrix; pagina's 4–5). $p$ is een matrix maal $b$:
+
+<Formula label="Projectiematrix op een lijn" tex="p = Pb, \qquad P = \frac{aa^T}{a^Ta}" cite="reading1" at="pp. 4–5" />
+
+$aa^T$ is een kolom maal een rij, een $n \times n$-matrix, gedeeld door het getal $a^Ta = \|a\|^2$ (pagina 5). Elke $Pb$ komt op de lijn terecht, dus de **kolomruimte (column space) van $P$ is de lijn door $a$** en de rang (rank) is 1 (pagina 6). Nog twee feiten (pagina's 6–8):
+
+<Formula label="Eigenschappen van $P$" tex="P^T = P, \qquad P^2 = P" cite="reading1" at="p. 7" />
+
+$P$ is symmetrisch (symmetric), en **twee keer projecteren geeft hetzelfde resultaat als één keer projecteren**: een punt dat al op de lijn ligt, blijft waar het is (pagina 7). (Het transcript drukt een hoofdletter $P$ af voor zowel de projectie als de matrix; Strang zegt "hoofdletter P" voor de matrix, pagina 8. Hier is de vector $p$.)
+
+## Waarom projecteren?
+
+$Ax = b$ heeft misschien geen oplossing, meestal als er meer vergelijkingen dan onbekenden zijn (transcript, pagina 8). $Ax$ ligt altijd in de kolomruimte, en $b$ waarschijnlijk niet. Los dus het dichtstbijzijnde probleem op dat wel op te lossen is (pagina 9):
+
+<Formula label="Het oplosbare probleem" tex="A\hat x = p, \qquad p = \text{projectie van } b \text{ op } C(A)" cite="reading1" at="p. 9" />
+
+Het dakje (hat) geeft de best mogelijke $\hat x$ aan, niet de $x$ die niet bestaat (pagina 9).
+
+## Projecteren op een deelruimte
+
+Beschrijf een vlak in $\mathrm{R}^3$ met een basis $a_1$, $a_2$, onafhankelijk (independent) maar niet noodzakelijk loodrecht op elkaar; het is de kolomruimte van $A = [a_1\;\;a_2]$, en hetzelfde werkt voor $n$ kolommen (transcript, pagina 10). Als $b$ al in de kolomruimte ligt, dan is $p = b$ en $e = 0$; anders is de projectie een combinatie van de kolommen, $p = A\hat x$ (pagina 11). De fout $e = b - A\hat x$ moet **loodrecht op het vlak** staan, dus op $a_1$ en op $a_2$ (pagina's 11–13):
+
+<Formula label="De fout staat loodrecht op de kolommen" tex="a_1^T(b - A\hat x) = 0, \quad a_2^T(b - A\hat x) = 0 \;\Longrightarrow\; A^T(b - A\hat x) = 0" cite="reading1" at="p. 13" />
+
+Met één kolom is dit weer het geval van de lijn (pagina 13). En het past bij de vier deelruimten (subspaces): $A^Te = 0$ legt $e$ in $N(A^T)$, en dat is precies de ruimte die loodrecht op $C(A)$ staat (pagina's 13–14). Herschreven luiden de sleutelvergelijking en haar drie antwoorden (pagina's 15–17):
+
+<Formula label="Projectie op $C(A)$" tex="A^TA\hat x = A^Tb; \qquad \hat x = (A^TA)^{-1}A^Tb, \qquad p = A\hat x = A(A^TA)^{-1}A^Tb, \qquad P = A(A^TA)^{-1}A^T" cite="reading1" at="pp. 15–17" />
+
+$A^TA$ is nu een $n \times n$-matrix, dus delen wordt een inverse; voor één kolom $a$ zijn dit de formules voor de lijn (pagina's 15–16).
+
+**Een verleidelijke vergissing** (pagina's 17–18). Waarom niet $(A^TA)^{-1} = A^{-1}(A^T)^{-1}$ schrijven, zodat $P = AA^{-1}(A^T)^{-1}A^T = I$? Omdat $A$ niet vierkant is en geen inverse heeft. Als $A$ vierkant en inverteerbaar (invertible) was, zou haar kolomruimte heel $\mathrm{R}^n$ zijn, en dan is inderdaad $P = I$: projecteren op de hele ruimte verandert niets (pagina 18).
+
+De algemene $P$ heeft nog steeds de twee eigenschappen (pagina's 18–19). Ze is symmetrisch omdat $A^TA$ en haar inverse dat zijn; en $P^2 = P$ omdat in het product de middelste $A^TA$ wegvalt tegen $(A^TA)^{-1}$:
+
+<Formula label="$P$ in het kwadraat" tex="P^2 = A(A^TA)^{-1}(A^TA)(A^TA)^{-1}A^T = A(A^TA)^{-1}A^T = P" cite="reading1" at="p. 19" />
+
+## De eerste toepassing: een lijn fitten
+
+De meest voorkomende toepassing is het fitten (fitting) van een lijn aan meetpunten die dicht bij een lijn liggen, maar er niet op (transcript, pagina 19). Neem de punten $(t, b) = (1, 1)$, $(2, 2)$, $(3, 2)$ en zoek de beste lijn $b = C + Dt$ (pagina 20). (Strang geeft het tweede punt eerst als $(2, 1)$ en verbetert dat.) Een lijn door alle drie de punten zou moeten voldoen aan (pagina 21)
+
+<Formula label="Drie vergelijkingen, twee onbekenden" tex="C + D = 1, \quad C + 2D = 2, \quad C + 3D = 2: \qquad \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix}\begin{pmatrix} C \\ D \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}" cite="reading1" at="p. 21" />
+
+en dat heeft geen oplossing. Vermenigvuldigen met $A^T$ geeft de vergelijking $A^TA\hat x = A^Tb$, die wel op te lossen is; de getallen komen in het volgende college (pagina's 21–22).
+
+<WorkedExample title="Eigen projecties">
+<Problem>
+(a) Projecteer $b = (3, 0, 3)$ op de lijn door $a = (1, 1, 1)$, en schrijf $P$ op. (b) Projecteer $b = (1, 2, 3)$ op het vlak dat wordt opgespannen door $a_1 = (1, 1, 0)$ en $a_2 = (0, 1, 1)$.
+</Problem>
+<Step title="(a) Een lijn">
+$\hat x = a^Tb/a^Ta = 6/3 = 2$, dus $p = (2, 2, 2)$ en $e = (1, -2, 1)$, met $a^Te = 1 - 2 + 1 = 0$. $P = \frac{1}{3}\begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$: elk element (entry) van $Pb$ is het gemiddelde van de elementen van $b$.
+</Step>
+<Step title="(b) De normaalvergelijkingen (normal equations)">
+Met $A = [a_1\;\;a_2]$: $A^TA = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ en $A^Tb = (3, 5)$. Oplossen geeft $\hat x = (\frac{1}{3}, \frac{7}{3})$.
+</Step>
+<Step title="(b) Projectie en fout">
+$p = \frac{1}{3} a_1 + \frac{7}{3} a_2 = (\frac{1}{3}, \frac{8}{3}, \frac{7}{3})$ en $e = b - p = (\frac{2}{3}, -\frac{2}{3}, \frac{2}{3})$. Controle: $a_1^Te = \frac{2}{3} - \frac{2}{3} = 0$ en $a_2^Te = -\frac{2}{3} + \frac{2}{3} = 0$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Op een lijn: $\hat x = a^Tb/a^Ta$, $p = a\hat x$, $P = aa^T/a^Ta$.
+- Op $C(A)$: $A^TA\hat x = A^Tb$, $p = A\hat x$, $P = A(A^TA)^{-1}A^T$; de fout $e$ ligt in $N(A^T)$, loodrecht op $C(A)$.
+- Elke projectiematrix heeft $P^T = P$ en $P^2 = P$; voor een vierkante, inverteerbare $A$ is $P = I$.
+- De onoplosbare $Ax = b$ wordt de oplosbare $A\hat x = p$: de kleinstekwadratenmethode (least squares), te beginnen met de beste lijn door meetpunten.

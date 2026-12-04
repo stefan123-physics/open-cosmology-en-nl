@@ -1,0 +1,101 @@
+---
+translatedFrom: "ae76774d5023"
+status: reviewed
+title: "Projectiematrices en de kleinstekwadratenmethode"
+summary: "P = A(AᵀA)⁻¹Aᵀ houdt wat in de kolomruimte ligt en maakt nul wat daar loodrecht op staat: als b = Ax, dan is Pb = b, en als b in N(Aᵀ) ligt, dan is Pb = 0. Elke b valt uiteen als b = p + e, met p = Pb in C(A) en e = (I − P)b in N(Aᵀ); I − P is de projectie op de loodrechte ruimte. De kleinstekwadratenmethode fit de lijn b = C + Dt aan de punten (1, 1), (2, 2), (3, 2) door ‖Ax − b‖² = e₁² + e₂² + e₃² minimaal te maken, de som van de kwadraten van de verticale fouten (lineaire regressie; uitschieters kunnen het resultaat vertekenen). De normaalvergelijkingen AᵀAx̂ = Aᵀb zijn 3C + 6D = 5 en 6C + 14D = 11, dezelfde vergelijkingen die de analyse geeft als je de partiële afgeleiden nul stelt. Ze geven D = 1/2, C = 2/3: de beste lijn is 2/3 + t/2. De punten op de lijn zijn p = (7/6, 5/3, 13/6), en e = b − p = (−1/6, 1/3, −1/6) staat loodrecht op p en op beide kolommen, (1, 1, 1) en (1, 2, 3). AᵀA is inverteerbaar als A onafhankelijke kolommen heeft: AᵀAx = 0 geeft xᵀAᵀAx = ‖Ax‖² = 0, dus Ax = 0 en x = 0. Kolommen die loodrechte eenheidsvectoren zijn, orthonormaal, zijn zeker onafhankelijk, en dan is AᵀA = I: het onderwerp van het volgende college."
+quiz:
+  - question: "Als $b$ loodrecht op de kolomruimte van $A$ staat, dan is $Pb$…"
+    choices: ["$b$", "$0$", "$-b$", "niet gedefinieerd"]
+    explanation: "Zo'n $b$ ligt in $N(A^T)$, dus $A^Tb = 0$ en $Pb = A(A^TA)^{-1}A^Tb = 0$."
+  - question: "Wat maakt de kleinstekwadratenmethode minimaal bij het fitten van een lijn $C + Dt$ aan de punten $(t_i, b_i)$?"
+    choices: ["De som van de loodrechte afstanden tot de lijn", "De grootste fout", "De som van de kwadraten van de verticale fouten, $\\sum (C + Dt_i - b_i)^2$", "De som van de absolute waarden van de fouten"]
+    explanation: "De fouten zijn de componenten van $e = b - Ax$; de kleinstekwadratenmethode maakt $\\|e\\|^2$ minimaal."
+  - question: "Waarom volgt in het bewijs dat $A^TA$ inverteerbaar is uit $x^TA^TAx = 0$ dat $Ax = 0$?"
+    choices: ["$A$ is vierkant", "$x^TA^TAx = \\|Ax\\|^2$, een lengte in het kwadraat", "$A^TA$ is symmetrisch", "$x$ is een eenheidsvector"]
+    explanation: "$x^TA^TAx = (Ax)^T(Ax)$, en dat is alleen nul voor de nulvector. Onafhankelijke kolommen geven dan $x = 0$."
+flashcards:
+  - front: "De twee delen van $b$"
+    back: "$b = p + e$, met $p = Pb$ in $C(A)$ en $e = (I - P)b$ in $N(A^T)$; ook $I - P$ is een projectie."
+  - front: "Normaalvergelijkingen"
+    back: "$A^TA\\hat x = A^Tb$: de kleinstekwadratenoplossing van $Ax = b$, dezelfde vergelijkingen als wanneer je de partiële afgeleiden van $\\|Ax - b\\|^2$ nul stelt."
+  - front: "Wanneer is $A^TA$ inverteerbaar?"
+    back: "Als $A$ onafhankelijke kolommen heeft: $A^TAx = 0 \\Rightarrow \\|Ax\\|^2 = 0 \\Rightarrow Ax = 0 \\Rightarrow x = 0$. (Omgekeerd geven afhankelijke kolommen $Ax = 0$ en dus $A^TAx = 0$ met $x \\ne 0$.)"
+leadsTo:
+  - "Orthonormale vectoren, orthogonale matrices en de methode van Gram-Schmidt."
+---
+
+Dit college herhaalt de projectiematrix (projection matrix) en werkt daarna de beste rechte lijn door drie punten volledig uit (transcript, pagina's 1, 4). Het sluit aan op [projecties op deelruimten](/courses/18-06/projections-onto-subspaces).
+
+## Wat P doet
+
+$P = A(A^TA)^{-1}A^T$ projecteert $b$ op het dichtstbijzijnde punt in de kolomruimte (column space; transcript, pagina 1). Controleer de twee uiterste gevallen (pagina's 1–3):
+
+<Formula label="De twee uiterste gevallen" tex="b \text{ in } N(A^T): \; Pb = A(A^TA)^{-1}A^Tb = 0; \qquad b = Ax: \; Pb = A(A^TA)^{-1}A^TAx = Ax = b" cite="reading1" at="pp. 2–3" />
+
+Vectoren die loodrecht (perpendicular) op de kolomruimte staan, zijn precies die in $N(A^T)$, dus $A^Tb = 0$ maakt ze nul; een vector in de kolomruimte heeft de vorm $Ax$, en de $A^TA$ valt weg tegen haar inverse (pagina's 2–3). Een gewone $b$ heeft een deel in elk van de twee (pagina's 3–4):
+
+<Formula label="Twee projecties" tex="b = p + e, \qquad p = Pb, \qquad e = (I - P)b" cite="reading1" at="pp. 3–4" />
+
+$I - P$ is de projectie (projection) op de loodrechte ruimte $N(A^T)$: ze is symmetrisch (symmetric), en $(I - P)^2 = I - P$ (pagina 4).
+
+## De beste rechte lijn
+
+Terug naar de punten $(t, b) = (1, 1)$, $(2, 2)$, $(3, 2)$ (transcript, pagina 4). Een lijn $C + Dt$ door alle drie zou $C + D = 1$, $C + 2D = 2$, $C + 3D = 2$ vragen: dat is $Ax = b$, waarin $A$ de kolommen $(1, 1, 1)$ en $(1, 2, 3)$ heeft, $x = (C, D)$ en $b = (1, 2, 2)$, en dat heeft geen oplossing (pagina 5). (Strang zegt op een gegeven moment dat $b$ "één, twee, drie" is; het is $(1, 2, 2)$.) De kolommen zijn onafhankelijk (independent), een basis van de kolomruimte, maar $b$ ligt er niet in (pagina 5).
+
+**Beste** betekent: maak de fouten (errors) $e_1, e_2, e_3$, de verticale afstanden van de punten tot de lijn, klein in de zin van de som van de kwadraten (pagina's 5–7):
+
+<Formula label="Kleinste kwadraten" tex="\text{minimaliseer } \|Ax - b\|^2 = \|e\|^2 = e_1^2 + e_2^2 + e_3^2" cite="reading1" at="pp. 5–7" />
+
+Dit is **lineaire regressie** (linear regression; pagina 7). Statistici zijn op hun hoede voor de kwadraten als er **uitschieters** (outliers) zijn: één punt ver weg, misschien een vergissing, heeft een gigantische kwadratische fout die de hele fit op zijn kop kan zetten (pagina's 7–8). De kleinstekwadratenmethode (least squares) is nog steeds de meest gebruikte methode (pagina 8).
+
+**Twee beelden** (pagina's 8–9). In het vlak van de gegevens liggen de punten $p_1, p_2, p_3$ op de lijn boven of onder de gegeven $b_1, b_2, b_3$, met de fouten daartussen. In $\mathrm{R}^3$ is $p = (p_1, p_2, p_3)$ het punt in de kolomruimte dat het dichtst bij $b = (1, 2, 2)$ ligt: er gaat een lijn door de $p$'s, dus $p$ is een combinatie van de kolommen (pagina's 8–9).
+
+**De getallen** (pagina's 9–12). Strang waagt het de normaalvergelijkingen (normal equations) de belangrijkste vergelijking in de statistiek en de schattingstheorie (estimation) te noemen (pagina 9):
+
+<Formula label="De normaalvergelijkingen" tex="A^TA = \begin{pmatrix} 3 & 6 \\ 6 & 14 \end{pmatrix}, \quad A^Tb = \begin{pmatrix} 5 \\ 11 \end{pmatrix}: \qquad 3C + 6D = 5, \quad 6C + 14D = 11" cite="reading1" at="pp. 9–10" />
+
+$A^TA$ is symmetrisch en inverteerbaar (invertible), en later in de cursus zal ze positief definiet (positive definite) heten (pagina 10). **De analyse (calculus) geeft dezelfde vergelijkingen** (pagina's 10–11): de totale kwadratische fout
+
+<Formula label="De fout als functie van $C$ en $D$" tex="E = (C + D - 1)^2 + (C + 2D - 2)^2 + (C + 3D - 2)^2" cite="reading1" at="pp. 10–11" />
+
+is minimaal waar $\partial E/\partial C = 0$ en $\partial E/\partial D = 0$, en deze partiële afgeleiden (partial derivatives) zijn lineair in $C$ en $D$ (pagina 11). Eliminatie (elimination) geeft $2D = 1$, dus $D = \frac{1}{2}$, en $3C + 3 = 5$ geeft $C = \frac{2}{3}$ (pagina 11):
+
+<Formula label="De beste lijn" tex="b = \frac{2}{3} + \frac{1}{2}t" cite="reading1" at="p. 11" />
+
+Bij $t = 1, 2, 3$ geeft de lijn $p = (\frac{7}{6}, \frac{5}{3}, \frac{13}{6})$, en de fouten zijn (pagina's 12–13)
+
+<Formula label="Projectie en fout" tex="b = p + e: \qquad \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix} = \begin{pmatrix} 7/6 \\ 5/3 \\ 13/6 \end{pmatrix} + \begin{pmatrix} -1/6 \\ 1/3 \\ -1/6 \end{pmatrix}" cite="reading1" at="pp. 12–13" />
+
+(Strang neemt de fouten eerst met het tegengestelde teken en verbetert ze zo dat $p + e = b$, pagina's 12–13.) Twee controles (pagina's 13–14): $p^Te = -\frac{7}{36} + \frac{20}{36} - \frac{13}{36} = 0$, en $e$ staat loodrecht op de **hele** kolomruimte, bijvoorbeeld op $(1, 1, 1)$ en op $(1, 2, 3)$: $-1 + 4 - 3 = 0$ (in zesden). De twee beelden zijn hetzelfde probleem: $C$ en $D$ zijn de combinatie van de kolommen die $p$ geeft (pagina 14).
+
+## Waarom AᵀA inverteerbaar is
+
+De bewering: **als $A$ onafhankelijke kolommen heeft, is $A^TA$ inverteerbaar** (transcript, pagina 15). Stel dat $A^TAx = 0$; het doel is $x = 0$ (pagina's 15–16). Het idee: vermenigvuldig met $x^T$ (pagina's 16–17):
+
+<Formula label="Het bewijs" tex="x^TA^TAx = (Ax)^T(Ax) = \|Ax\|^2 = 0 \;\Rightarrow\; Ax = 0 \;\Rightarrow\; x = 0" cite="reading1" at="pp. 16–17" />
+
+Een lengte in het kwadraat is alleen nul voor de nulvector (zero vector), dus $Ax = 0$; onafhankelijke kolommen laten dan alleen $x = 0$ in de nulruimte (nullspace) over (pagina 17).
+
+**Vooruitblik** (pagina's 18–19). Kolommen zijn zeker onafhankelijk als ze **loodrechte eenheidsvectoren** (unit vectors) zijn, zoals $(1, 0, 0)$, $(0, 1, 0)$, $(0, 0, 1)$; dan is $A^TA = I$. Zulke vectoren zijn **orthonormaal** (orthonormal). Strangs favoriete paar is $(\cos\theta, \sin\theta)$ en $(-\sin\theta, \cos\theta)$ (pagina 18). Waarom ze zo goed zijn, en hoe je een basis orthonormaal maakt, komt hierna (pagina 19).
+
+<WorkedExample title="Een eigen beste lijn">
+<Problem>
+Fit met de kleinstekwadratenmethode een lijn $C + Dt$ aan de punten $(t, b) = (0, 1)$, $(1, 3)$, $(2, 4)$, $(3, 4)$; bepaal $p$, $e$ en de totale kwadratische fout.
+</Problem>
+<Step title="Normaalvergelijkingen">
+$A$ heeft de kolommen $(1, 1, 1, 1)$ en $(0, 1, 2, 3)$. $A^TA = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix}$ en $A^Tb = (12, 23)$: $4C + 6D = 12$, $6C + 14D = 23$.
+</Step>
+<Step title="Oplossen">
+De determinant is $56 - 36 = 20$. $C = (12 \cdot 14 - 6 \cdot 23)/20 = \frac{30}{20} = 1.5$ en $D = (4 \cdot 23 - 6 \cdot 12)/20 = 1$. De beste lijn is $b = 1.5 + t$.
+</Step>
+<Step title="Projectie en fout">
+$p = (1.5, 2.5, 3.5, 4.5)$ en $e = b - p = (-0.5, 0.5, 0.5, -0.5)$. Controle: de som van de componenten van $e$ is 0 (loodrecht op de eerste kolom) en $0 + 0.5 + 1 - 1.5 = 0$ (tweede kolom). De totale kwadratische fout is $4 \times 0.25 = 1$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $Pb = b$ voor $b$ in $C(A)$, $Pb = 0$ voor $b$ in $N(A^T)$; $b = Pb + (I - P)b$.
+- De kleinstekwadratenmethode maakt $\|Ax - b\|^2$ minimaal; de normaalvergelijkingen $A^TA\hat x = A^Tb$ zijn ook wat de analyse geeft.
+- Voor $(1, 1)$, $(2, 2)$, $(3, 2)$ is de beste lijn $\frac{2}{3} + \frac{1}{2}t$, met $e = (-\frac{1}{6}, \frac{1}{3}, -\frac{1}{6})$ loodrecht op de kolomruimte.
+- $A^TA$ is inverteerbaar als $A$ onafhankelijke kolommen heeft (en alleen dan, omdat $Ax = 0$ ook $A^TAx = 0$ geeft: een eigen opmerking van deze pagina); orthonormale kolommen geven $A^TA = I$.
