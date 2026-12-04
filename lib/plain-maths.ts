@@ -4,7 +4,7 @@
  * Written as $a = F_{\text{net}}/m$ it is typeset, tap-to-explain works, and read-aloud reads it from TeX.
  *
  * Checked in the attributes that hold reader-facing text and accept inline maths (lib/mdx.tsx): captions of graphs
- * and diagrams, titles of worked examples, steps and callouts, and labels of formulas and answer boxes. Axis labels
+ * and diagrams, titles of worked examples, steps, callouts and exercises, and labels of formulas and answer boxes. Axis labels
  * (xLabel, yLabel) are drawn by the plotting library as SVG text and cannot hold maths, so they are not checked.
  */
 
@@ -28,6 +28,7 @@ export const MATH_TEXT_ATTRIBUTES: Record<string, string[]> = {
   Callout: ["title"],
   Formula: ["label"],
   Answer: ["label"],
+  Exercise: ["title"],
 };
 
 /** The first plain-text formula in a string (outside $…$), or null. */

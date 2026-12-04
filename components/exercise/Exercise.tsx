@@ -1,11 +1,14 @@
 import type { Reference } from "@/lib/schema";
+import { MathText } from "@/components/MathText";
 import { dictionary, fill } from "@/lib/i18n/dict";
 import type { Lang } from "@/lib/i18n/lang";
 
 export type ExerciseProps = {
   /** Unique on the page; also the anchor (#p1). */
   id: string;
+  /** Plain words (maths spoken), for labels; titleHtml shows the maths (lib/mdx.tsx). */
   title: string;
+  titleHtml?: string;
   /** MIT's points for the problem. */
   points?: number;
   /** MIT's own number, for the citation: "Problem 1". */
@@ -18,14 +21,14 @@ export type ExerciseProps = {
 const pts = (n: number, lang: Lang) => (n === 1 ? dictionary(lang)["ex.pointOne"] : fill(dictionary(lang)["ex.points"], { n }));
 
 /** One problem of a problem set (docs/PROBLEM-SETS-DESIGN.md §3): statement, hints, answer boxes and a solution. */
-export function Exercise({ id, title, points, mit, optional, children, source, lang = "en" }: ExerciseProps & { source?: Reference; lang?: Lang }) {
+export function Exercise({ id, title, titleHtml, points, mit, optional, children, source, lang = "en" }: ExerciseProps & { source?: Reference; lang?: Lang }) {
   const t = dictionary(lang);
   return (
     <section className="exercise" id={id} aria-labelledby={`${id}-title`} data-label={title} data-points={points} data-optional={optional ? "" : undefined}>
       <header className="ex-head">
         <div>
           <span className="ex-tag">{optional ? t["ex.optional"] : t["ex.problem"]}</span>
-          <h3 id={`${id}-title`}>{title}</h3>
+          <h3 id={`${id}-title`}><MathText text={title} html={titleHtml} /></h3>
         </div>
         {points !== undefined && (
           <span className="ex-points">
