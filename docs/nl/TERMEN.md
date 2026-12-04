@@ -3673,6 +3673,20 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | creation / annihilation / number / raising operator; ladder relations | de creatie- / annihilatie- / aantal- / verhogingsoperator; de ladderrelaties | as 8.05 | creation-annihilation-operators |
 | rate (of a turning phase) | de draaisnelheid | never "tempo" | 8-04-problem-set-7 |
 
+## Additions (Account A, 2026-12-04, 8.04 Lectures 16 and 17 and Problem Set 8)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| carries no current | draagt geen stroom | | step-potential-scattering |
+| nth (after a letter) | $n$-de | with a hyphen | resonant-transmission |
+| Ramsauer–Townsend effect | het effect van Ramsauer en Townsend | STIJL §2, two names | resonant-transmission |
+| time delay | de tijdvertraging | | 8-04-problem-set-8 |
+| fringes; noble gas | de interferentiestrepen; het edelgas | | resonant-transmission |
+| double well; diatomic molecule | de dubbele put; het tweeatomige molecuul | | 8-04-problem-set-8 |
+| finite-range potential; cut-off | een potentiaal met een eindige dracht; de afsnijding | | 8-04-problem-set-8 |
+| stable critical point | het stabiele kritieke punt | | 8-04-problem-set-8 |
+| over a well (passing above it) | boven de put | | resonant-transmission |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
