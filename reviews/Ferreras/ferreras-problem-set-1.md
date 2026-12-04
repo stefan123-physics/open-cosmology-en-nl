@@ -142,3 +142,7 @@ COUNTS: errors=0 warnings=6 info=2
 - Outside this page: the gravitational-lensing lesson note on Eq. (2.34) is left for a separate follow-up.
 
 - Follow-up by the page author (same day): the W1 paragraph in the 2(a) check no longer prints the isothermal sphere density, its mass formula or the factor 2, which together gave away the Problem 5(c) box; it now names the self-gravitating isothermal sphere and the surface term only. Calcs entry p2-a-sis removed.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: the Formula label "Mass inside $r$ for an isothermal fall-off". The Dutch page has the same change. No number changed.
