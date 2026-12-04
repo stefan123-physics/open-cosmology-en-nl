@@ -72,3 +72,7 @@ All formulas checked (page, physics, index placement, signs):
 - Finding 2: "posted" changed to "promised notes" (p. 8).
 - Finding 6: the Lecture 7 leadsTo now says that lecture begins the question of comparing vectors at different points, and that parallel transport itself is defined in Lecture 8.
 - Findings 3, 4, 5: no change needed (ħ and the c = 1 convention are stated; slips not repeated; the GPS and Pound–Rebka details are correct context).
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: the step titles of the worked example are now "$\Gamma^r_{\phi\phi}$" and "$\Gamma^\phi_{r\phi}$". The Dutch page has the same change. No number changed.

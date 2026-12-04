@@ -4255,7 +4255,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 
 ## Additions (Account B, 2026-12-04, 8.962)
 
-8.962 General Relativity (Year V), Lectures 1 to 4. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
+8.962 General Relativity (Year V), Lectures 1 to 6. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4276,3 +4276,11 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | number density; dust; number-flux 4-vector; charge-current 4-vector / current 4-vector | de aantaldichtheid (as 8.902; "deeltjesdichtheid" only for "particle density"); het stof, het stofdeeltje; de deeltjesstroom-4-vector; de ladingsstroom-4-vector / de stroom-4-vector (as the English words it) | | volumes-conservation-laws |
 | face; edge; edge vector; parallelepiped; triple product; oriented area; 3-volume / 4-volume / 4-area | het zijvlak; de ribbe; de ribvector; het parallellepipedum; het gemengd product (as 18.02); de georiënteerde oppervlakte; het 3-volume / het 4-volume / de 4-oppervlakte | | volumes-conservation-laws |
 | four-dimensional Gauss theorem; integral conservation law; spacetime divergence; (electromagnetic) field tensor; cyclic sum; comoving volume | de stelling van Gauss in vier dimensies; de behoudswet in integraalvorm; de ruimtetijddivergentie; de (elektromagnetische) veldtensor; de cyclische som; het meebewegend volume | | volumes-conservation-laws |
+| stress-energy tensor; rest energy density; energy flux / momentum density / momentum flux / stress; 4-momentum component | de energie-impulstensor; de rustenergiedichtheid; de energiestroom / de impulsdichtheid / de impulsstroom / de spanning (8.902 row); de 4-impulscomponent (four-momentum component) | | stress-energy-tensor |
+| divergence-free; Lagrangian density; field theory; lateral stresses; "dry water" | divergentievrij; de lagrangiaandichtheid (main-list "?" settled); de veldentheorie; de zijdelingse spanningen; "droog water" | | stress-energy-tensor |
+| torque; moment of inertia; binary; Dirac delta; Faraday tensor; Maxwell stress tensor; parallel-plate capacitor; tension (a stress) | het krachtmoment; het traagheidsmoment; het dubbelsysteem; de deltafunctie van Dirac; de Faradaytensor; de spanningstensor van Maxwell; de plaatcondensator; de trekspanning (never "spankracht", which is a force) | | stress-energy-tensor |
+| plane polar coordinates; angular basis vector; fluid equation; Friedmann acceleration equation; coordinate transformation | vlakke poolcoördinaten; de hoekbasisvector; de vloeistofvergelijking; de versnellingsvergelijking van Friedmann; de coördinatentransformatie (one form) | | stress-energy-tensor |
+| 4-vector, scalar | no English bracket (same word in Dutch) | review finding | stress-energy-tensor |
+| dot product / scalar product | het inproduct where the English says "dot product"; het scalair product where it says "scalar product" (same operation; follow the English word) | | covariant-derivative-christoffel-metric |
+| coordinate differentials; tensor equation; global / local inertial frame; sanity check; hand-waving; perpetual motion machine | de coördinaatdifferentialen; de tensorvergelijking (ze/haar); het globale / het lokale inertiaalstelsel; de plausibiliteitscontrole; "niet streng (hand-waving)"; het perpetuum mobile | | covariant-derivative-christoffel-metric |
+| Pound–Rebka experiment; Leibniz rule; Christoffel symbol; covariant derivative; parallel transport; gravitational redshift | het experiment van Pound en Rebka; de regel van Leibniz; het Christoffelsymbool (het/zijn); de covariante afgeleide; het parallel transport; de gravitationele roodverschuiving | | covariant-derivative-christoffel-metric |
