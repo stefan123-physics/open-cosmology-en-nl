@@ -1,0 +1,120 @@
+---
+translatedFrom: "1e3f4795689d"
+status: reviewed
+title: "De singulierewaardenontbinding"
+summary: "Elke matrix A, van welke afmetingen ook, is te ontbinden als A = UΣVᵀ: orthogonaal, diagonaal, orthogonaal. Voor een symmetrische positief definiete matrix is dit QΛQᵀ met één Q aan beide kanten, maar in het algemeen verschillen de twee orthogonale matrices. Het doel: een orthonormale basis v₁, …, v_r van de rijruimte die A afbeeldt op veelvouden van een orthonormale basis u₁, …, u_r van de kolomruimte, Avᵢ = σᵢuᵢ, dus AV = UΣ; orthonormale bases van de twee nulruimten vullen V en U aan en geven nullen in Σ. Om ze te vinden laat AᵀA = VΣᵀΣVᵀ de U wegvallen: de v's zijn de eigenvectoren van AᵀA en de σ²'s haar eigenwaarden; zo zijn de u's de eigenvectoren van AAᵀ, die dezelfde eigenwaarden ongelijk aan nul heeft. Het voorbeeld van Strang, (4 4; −3 3), geeft AᵀA = (25 7; 7 25) met eigenwaarden 32 en 18, v's (1, 1)/√2 en (1, −1)/√2, σ's √32 en √18, en AAᵀ = diag(32, 18); zijn product kwam uit met een verkeerd teken in de tweede rij, een raadsel dat hij voor later bewaarde (met u₂ = Av₂/σ₂ = (0, −1) is het opgelost). Het voorbeeld van rang één, (4 3; 8 6), heeft AᵀA = (80 60; 60 45) met eigenwaarden 125 en 0, σ₁ = √125, v₁ = (0,8; 0,6), u₁ = (1, 2)/√5. De SVD kiest de juiste bases voor alle vier fundamentele deelruimten: orthonormaal, en zo dat A diagonaal wordt."
+quiz:
+  - question: "Hoe vind je de vectoren $v_i$ in $A = U\\Sigma V^T$?"
+    choices: ["Als de eigenvectoren van $A$", "Als de eigenvectoren van $A^TA$", "Met Gram-Schmidt op de rijen van $A$", "Als de kolommen van $A$"]
+    explanation: "$A^TA = V\\Sigma^T\\Sigma V^T$: de $v$'s zijn haar eigenvectoren en de $\\sigma_i^2$ haar eigenwaarden. Eigenvectoren van $A$ zelf staan meestal niet loodrecht op elkaar."
+  - question: "$A^TA$ heeft eigenwaarden $49$ en $4$. Wat zijn de singuliere waarden van $A$?"
+    choices: ["$49$ en $4$", "$7$ en $2$", "$\\pm7$ en $\\pm2$", "$53$"]
+    explanation: "$\\sigma_i$ is de positieve vierkantswortel uit de eigenwaarde van $A^TA$."
+  - question: "Een $2 \\times 2$-matrix van rang één. Hoeveel singuliere waarden ongelijk aan nul heeft ze?"
+    choices: ["Geen", "Twee", "Eén", "Dat hangt af van het spoor"]
+    explanation: "Het aantal $\\sigma$'s ongelijk aan nul is de rang $r$; de vectoren van de nulruimte worden met nullen in $\\Sigma$ vermenigvuldigd."
+  - question: "Welke deelruimte spannen $u_{r+1}, \\dots, u_m$ op?"
+    choices: ["De rijruimte", "De kolomruimte", "De nulruimte van $A$", "De nulruimte van $A^T$"]
+    explanation: "$u_1, \\dots, u_r$ spannen de kolomruimte op, en de rest vult $\\mathbf{R}^m$ aan met de linkernulruimte, van dimensie $m - r$."
+flashcards:
+  - front: "Singulierewaardenontbinding"
+    back: "$A = U\\Sigma V^T$ voor elke $m \\times n$-matrix: $U$, $V$ orthogonaal, $\\Sigma$ diagonaal met $\\sigma_1, \\dots, \\sigma_r > 0$. $Av_i = \\sigma_iu_i$."
+  - front: "Hoe je de SVD berekent"
+    back: "De $v$'s: eigenvectoren van $A^TA$. De $u$'s: eigenvectoren van $AA^T$ (of $u_i = Av_i/\\sigma_i$). $\\sigma_i^2$: hun gemeenschappelijke eigenwaarden ongelijk aan nul."
+  - front: "De SVD en de vier deelruimten"
+    back: "$v_1..v_r$: rijruimte; $v_{r+1}..v_n$: nulruimte; $u_1..u_r$: kolomruimte; $u_{r+1}..u_m$: linkernulruimte. Allemaal orthonormaal."
+leadsTo:
+  - "Lineaire afbeeldingen en hun matrices: de matrix hangt af van de gekozen bases."
+  - "Basistransformatie en beeldcompressie."
+---
+
+De singulierewaardenontbinding (singular value decomposition), de SVD, is "de laatste en beste factorisatie van een matrix" (transcript, pagina 1). Haar factoren zijn een orthogonale matrix (orthogonal matrix), een diagonaalmatrix (diagonal matrix) en nog een orthogonale matrix, en **elke matrix, welke dan ook**, heeft er een (pagina 1):
+
+<Formula label="SVD" tex="A = U\Sigma V^T" cite="reading1" at="pp. 1, 5" />
+
+Ze brengt de cursus samen (pagina 1). Voor een [symmetrische positief definiete](/courses/18-06/symmetric-matrices-positive-definite) matrix (symmetric positive definite matrix) is ze $A = Q\Lambda Q^T$: orthonormale (orthonormal) eigenvectoren (eigenvectors) en positieve eigenwaarden (eigenvalues), één $Q$ voor beide kanten (pagina 1). Voor andere matrices is de eigenvectormatrix (eigenvector matrix) niet orthogonaal, dus zijn er twee verschillende orthogonale matrices nodig (pagina's 1–2).
+
+## Het doel: orthogonale bases die orthogonaal blijven
+
+Stel je voor dat $A$ de rijruimte (row space) naar de kolomruimte (column space) brengt (pagina 2). Een vector $v_1$ in de rijruimte gaat naar $Av_1$ in de kolomruimte. De methode van Gram-Schmidt geeft gemakkelijk een orthogonale basis (orthogonal basis) van de rijruimte, maar $A$ zou die in het algemeen niet orthogonaal houden (pagina 2). De SVD zoekt de bijzondere orthonormale basis die orthogonaal **blijft** (pagina's 2–3):
+
+<Formula label="Basis van de rijruimte naar basis van de kolomruimte" tex="Av_1 = \sigma_1u_1, \quad Av_2 = \sigma_2u_2, \quad \dots, \quad Av_r = \sigma_ru_r" cite="reading1" at="pp. 3–4" />
+
+De $v$'s zijn orthonormaal in de rijruimte, de $u$'s orthonormaal in de kolomruimte, en de rekfactoren (stretching numbers) heten $\sigma$, niet langer $\lambda$ (pagina 3). In de taal van matrices (pagina 4):
+
+<Formula label="Matrixvorm" tex="A\begin{pmatrix} v_1 & \cdots & v_r \end{pmatrix} = \begin{pmatrix} u_1 & \cdots & u_r \end{pmatrix}\begin{pmatrix} \sigma_1 & & \\ & \ddots & \\ & & \sigma_r \end{pmatrix}, \qquad AV = U\Sigma" cite="reading1" at="pp. 4–5" />
+
+De nulruimten geven geen moeilijkheden: orthonormale bases $v_{r+1}, \dots, v_n$ van de nulruimte (nullspace) en $u_{r+1}, \dots, u_m$ van de linkernulruimte (left nullspace) vullen $V$ en $U$ aan tot vierkante orthogonale matrices, en ze komen nullen in $\Sigma$ tegen (pagina's 3, 5). (Strang zegt "$v_{r+1}$ tot en met $v_m$" en lijkt de twee ruimten $\mathbf{R}^m$ en $\mathbf{R}^n$ even andersom te noemen; de $v$'s lopen tot $v_n$ in $\mathbf{R}^n$.) Omdat $V$ vierkant en orthogonaal is, is $V^{-1} = V^T$ en $A = U\Sigma V^T$ (pagina 5).
+
+## V en U vinden
+
+Twee onbekende orthogonale matrices tegelijk is te veel. Om $U$ te laten verdwijnen gebruik je de geweldige matrix $A^TA$, symmetrisch en positief (semi)definiet (positive semidefinite; pagina's 5–6):
+
+<Formula label="$A^TA$ laat $U$ wegvallen" tex="A^TA = V\Sigma^TU^TU\Sigma V^T = V\begin{pmatrix} \sigma_1^2 & & \\ & \ddots & \\ & & \sigma_n^2 \end{pmatrix}V^T" cite="reading1" at="pp. 6–7" />
+
+omdat $U^TU = I$ (pagina 6); hier is $\sigma_{r+1} = \cdots = \sigma_n = 0$. Dit is precies $Q\Lambda Q^T$ voor $A^TA$: de $v$'s zijn haar **eigenvectoren** en de $\sigma^2$'s haar **eigenwaarden** (pagina 7). In de andere volgorde vallen de $V$'s weg (pagina's 7, 10):
+
+<Formula label="$AA^T$ laat $V$ wegvallen" tex="AA^T = U\Sigma\Sigma^TU^T" cite="reading1" at="p. 10" />
+
+dus de $u$'s zijn de eigenvectoren van $AA^T$, en de $\sigma$'s zijn de positieve vierkantswortels (pagina 7).
+
+## Het eerste voorbeeld van Strang
+
+<Formula label="Voorbeeldmatrix" tex="A = \begin{pmatrix} 4 & 4 \\ -3 & 3 \end{pmatrix}" cite="reading1" at="p. 4" />
+
+Ze is inverteerbaar (invertible), van rang (rank) 2, en niet symmetrisch, dus je kunt de eigenvectoren van de matrix zelf niet gebruiken (pagina's 4–5). (Haar eigenwaarden zijn zelfs complex, $3.5 \pm i\sqrt{11.75}$: ze heeft helemaal geen reële eigenvectoren.) Eerst (pagina 8):
+
+<Formula label="$A^TA$ voor het voorbeeld" tex="A^TA = \begin{pmatrix} 4 & -3 \\ 4 & 3 \end{pmatrix}\begin{pmatrix} 4 & 4 \\ -3 & 3 \end{pmatrix} = \begin{pmatrix} 25 & 7 \\ 7 & 25 \end{pmatrix}" cite="reading1" at="p. 8" />
+
+Haar eigenvectoren zijn $(1, 1)$, met $A^TA(1, 1) = (32, 32)$, en $(1, -1)$, met eigenwaarde $18$; genormeerd (normalised), dus gedeeld door $\sqrt2$, zijn ze $v_1$ en $v_2$ (pagina's 8–9). Dus $\sigma_1 = \sqrt{32}$ en $\sigma_2 = \sqrt{18}$ (pagina 9). Voor $U$ (pagina's 10–11):
+
+<Formula label="$AA^T$ voor het voorbeeld" tex="AA^T = \begin{pmatrix} 32 & 0 \\ 0 & 18 \end{pmatrix}" cite="reading1" at="p. 11" />
+
+Toevallig is ze diagonaal, met eigenvectoren $(1, 0)$ en $(0, 1)$, en weer eigenwaarden 32 en 18: geen verrassing, want $AB$ en $BA$ hebben altijd dezelfde eigenwaarden (pagina 11). Bij het uitvermenigvuldigen geeft $\sqrt{32}/\sqrt2 = 4$ de eerste rij $(4, 4)$ goed, maar de tweede rij komt uit op $(3, -3)$ in plaats van $(-3, 3)$ (pagina 12). Strang overweegt het teken van een eigenvector om te keren, maar wil geen minteken in $\Sigma$, en laat het raadsel voor later liggen (pagina's 12–13); de latere transcripten komen er niet op terug. Eerder had hij opgemerkt dat $U$ ook uit de andere stukken te berekenen is (pagina 10). (De oplossing van deze pagina volgt die weg: elke eigenvector ligt maar vast op een teken na, en de keuzes voor $u$ en $v$ moeten bij elkaar passen. Met $u_2 = Av_2/\sigma_2 = (0, -6/\sqrt2)/\sqrt{18} = (0, -1)$ in plaats van $(0, 1)$ is $U\Sigma V^T = A$ precies, en houdt $\Sigma$ haar positieve elementen: het teken zit in $U$.)
+
+## Een singulier voorbeeld
+
+<Formula label="Voorbeeld van rang één" tex="A = \begin{pmatrix} 4 & 3 \\ 8 & 6 \end{pmatrix}" cite="reading1" at="p. 13" />
+
+Haar rijruimte is de lijn van de veelvouden van $(4, 3)$, met de nulruimte er loodrecht op; haar kolomruimte is de lijn door $(4, 8)$, of $(1, 2)$, met de linkernulruimte er loodrecht op (pagina's 13–14). Bij eendimensionale ruimten liggen de bases vast: $v_1 = (0.8, 0.6)$ en $u_1 = (1, 2)/\sqrt5$ (pagina's 14–15). Uit (pagina 15)
+
+<Formula label="$A^TA$, rang één" tex="A^TA = \begin{pmatrix} 80 & 60 \\ 60 & 45 \end{pmatrix}, \qquad \lambda = 125,\ 0, \qquad \sigma_1 = \sqrt{125}" cite="reading1" at="pp. 15–16" />
+
+Strang noemt de eigenwaarden 0 en 125 meteen, omdat de rang één is (pagina 16); het spoor (trace) $80 + 45$ bevestigt de eigenwaarde die niet nul is. Met de richtingen van de nulruimten vul je de bases aan: $v_2 = (0.6, -0.8)$ en $u_2 = (2, -1)/\sqrt5$ (pagina 16):
+
+<Formula label="Haar SVD" tex="\begin{pmatrix} 4 & 3 \\ 8 & 6 \end{pmatrix} = \frac{1}{\sqrt5}\begin{pmatrix} 1 & 2 \\ 2 & -1 \end{pmatrix}\begin{pmatrix} \sqrt{125} & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 0.8 & 0.6 \\ 0.6 & -0.8 \end{pmatrix}" cite="reading1" at="p. 16" />
+
+$\sqrt{125}/\sqrt5 = 5$, en 5 keer de producten van $(1, 2)$ en $(0.8, 0.6)$ geeft weer gehele getallen: $A$ (pagina 16). De vectoren van de nulruimte worden met de nul vermenigvuldigd (pagina 17).
+
+## De juiste bases voor de vier deelruimten
+
+Wat de SVD werkelijk doet, is de juiste bases kiezen voor de [vier fundamentele deelruimten](/courses/18-06/four-fundamental-subspaces) (four fundamental subspaces; pagina's 17–18):
+
+- $v_1, \dots, v_r$: een orthonormale basis van de rijruimte (dimensie $r$);
+- $u_1, \dots, u_r$: een orthonormale basis van de kolomruimte (dimensie $r$);
+- $v_{r+1}, \dots, v_n$: een orthonormale basis van de nulruimte (dimensie $n - r$);
+- $u_{r+1}, \dots, u_m$: een orthonormale basis van de nulruimte van $A^T$ (dimensie $m - r$).
+
+Gram-Schmidt kon in hoofdstuk 4 al orthonormale bases maken; de SVD heeft eigenwaarden nodig, omdat haar bases de matrix ook **diagonaal** maken: $A$ maal elke $v_i$ ligt langs de bijbehorende $u_i$, zonder koppeling (pagina 17). De SVD komt terug in de laatste colleges van de cursus (pagina 18).
+
+<WorkedExample title="Een eigen SVD">
+<Problem>
+(a) Bepaal de SVD van $A = \begin{pmatrix} 5 & 5 \\ -1 & 7 \end{pmatrix}$, met $u_i = Av_i/\sigma_i$. (b) Bepaal de SVD van de matrix van rang één $B = \begin{pmatrix} 2 & 1 \\ -4 & -2 \end{pmatrix}$.
+</Problem>
+<Step title="(a) $A^TA$">
+$A^TA = \begin{pmatrix} 25 + 1 & 25 - 7 \\ 25 - 7 & 25 + 49 \end{pmatrix} = \begin{pmatrix} 26 & 18 \\ 18 & 74 \end{pmatrix}$: spoor 100, determinant $1924 - 324 = 1600$, dus eigenwaarden $80$ en $20$. $A^TA - 80I = \begin{pmatrix} -54 & 18 \\ 18 & -6 \end{pmatrix}$ geeft $v_1 = (1, 3)/\sqrt{10}$, en $v_2 = (3, -1)/\sqrt{10}$. Singuliere waarden (singular values) $\sigma_1 = \sqrt{80} = 4\sqrt5$, $\sigma_2 = \sqrt{20} = 2\sqrt5$.
+</Step>
+<Step title="(a) De $u$'s">
+$Av_1 = (20, 20)/\sqrt{10}$, dus $u_1 = (20, 20)/(\sqrt{10} \cdot 4\sqrt5) = (1, 1)/\sqrt2$. $Av_2 = (10, -10)/\sqrt{10}$, dus $u_2 = (1, -1)/\sqrt2$. Ze zijn orthonormaal, en $\sigma_1\sigma_2 = 40 = \det A = 35 + 5$, zoals het hoort voor een $2 \times 2$-matrix met een positieve determinant.
+</Step>
+<Step title="(b) Rang één">
+De rijruimte is de lijn door $(2, 1)$ en de kolomruimte de lijn door $(1, -2)$: $v_1 = (2, 1)/\sqrt5$, $u_1 = (1, -2)/\sqrt5$. $B^TB = \begin{pmatrix} 20 & 10 \\ 10 & 5 \end{pmatrix}$ heeft spoor 25 en rang één, dus $\sigma_1 = 5$. Controle: $5u_1v_1^T = \frac55\begin{pmatrix} 2 & 1 \\ -4 & -2 \end{pmatrix} = B$. Vul aan met $v_2 = (1, -2)/\sqrt5$ (nulruimte) en $u_2 = (2, 1)/\sqrt5$ (linkernulruimte).
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Elke $m \times n$-matrix: $A = U\Sigma V^T$, $U$ en $V$ orthogonaal, $\Sigma$ diagonaal met $\sigma_1, \dots, \sigma_r > 0$.
+- $Av_i = \sigma_iu_i$: een orthonormale basis van de rijruimte gaat naar een orthogonale basis van de kolomruimte.
+- $V$: eigenvectoren van $A^TA$; $U$: eigenvectoren van $AA^T$ (tekens op elkaar afgestemd met $u_i = Av_i/\sigma_i$); $\sigma_i^2$: hun eigenwaarden ongelijk aan nul.
+- De SVD geeft orthonormale bases van alle vier fundamentele deelruimten die $A$ diagonaal maken.

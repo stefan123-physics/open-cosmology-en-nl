@@ -3517,3 +3517,13 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | fitting the initial condition | "afstemmen op de begintoestand" | neither "fitten" (data) nor "aanpassen" | markov-matrices-fourier-series |
 | move (club members between groups) | overstappen | never "verhuizen" | markov-matrices-fourier-series |
 | bold heading with a term-and-lecture bracket | put the term last in the heading | "Inverse, volume en de regel van Cramer (Cramer's rule; college 20)" | 18-06-problem-set-7 |
+
+## Additions (Account A, 2026-12-04, 18.06 Lectures 28 and 29)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| similar matrices / similarity | gelijkvormige matrices / de gelijkvormigheid | decision 19 | similar-matrices-jordan-form |
+| Jordan form / Jordan block / Jordan matrix | de Jordannormaalvorm / het Jordanblok / de Jordanmatrix | never "de Jordanvorm" | similar-matrices-jordan-form |
+| family (of similar matrices) / loner | de familie / de eenling | | similar-matrices-jordan-form |
+| singular value decomposition / singular value | de singulierewaardenontbinding / de singuliere waarde | spelling settled (one word, as kleinstekwadratenmethode): the "?" in the main list can go | singular-value-decomposition |
+| stretching numbers | de rekfactoren | | singular-value-decomposition |

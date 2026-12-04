@@ -1,0 +1,124 @@
+---
+translatedFrom: "312d5cbe49d0"
+status: reviewed
+title: "Gelijkvormige matrices en de Jordannormaalvorm"
+summary: "Eerst meer over positief definiete matrices: als A positief definiet is, dan ook A⁻¹ (eigenwaarden 1/λ), en ook A + B als B dat is (tel xᵀAx > 0 en xᵀBx > 0 op). Voor een rechthoekige m × n-matrix A is AᵀA vierkant en symmetrisch, en xᵀAᵀAx = (Ax)ᵀ(Ax) = ‖Ax‖² ≥ 0; ze is positief definiet precies als Ax = 0 alleen voor x = 0, dat wil zeggen bij rang n (onafhankelijke kolommen). Dan gelijkvormige matrices: B is gelijkvormig met A als B = M⁻¹AM voor een inverteerbare M. Diagonalisatie, S⁻¹AS = Λ, is het bijzondere geval M = S. Gelijkvormige matrices hebben dezelfde eigenwaarden: uit Ax = λx volgt B(M⁻¹x) = λ(M⁻¹x), dus de eigenvector verschuift naar M⁻¹x. Het voorbeeld van Strang: A = (2 1; 1 2) en M = (1 4; 0 1) geven B = (−2 −15; 1 6), met spoor 4 en determinant 3 zoals A, eigenwaarden 3 en 1. Bij een herhaalde eigenwaarde vallen de matrices uiteen in families: 4I is alleen met zichzelf gelijkvormig, terwijl (4 1; 0 4), (5 1; −1 3), (4 0; 17 4) en elke andere matrix met eigenwaarden 4, 4 die niet 4I is, één familie vormen, elk met maar één eigenvector. Eigenvectoren tellen is niet genoeg: twee 4 × 4-matrices met vier keer de eigenwaarde 0 en rang 2 kunnen verschillen in hun Jordanblokken (3 + 1 tegenover 2 + 2). De stelling van Jordan: elke vierkante matrix is gelijkvormig met een Jordanmatrix J, opgebouwd uit blokken met één eigenwaarde op de diagonaal en enen er net boven, één blok per eigenvector; bij verschillende eigenwaarden is J = Λ. Ze is moeilijk te berekenen, omdat de kleinste verandering in de getallen haar verandert."
+quiz:
+  - question: "Wanneer is $A^TA$ positief definiet, voor een rechthoekige $m \\times n$-matrix $A$?"
+    choices: ["Altijd", "Als $m = n$", "Als $A$ rang $n$ heeft (onafhankelijke kolommen)", "Als $A$ rang $m$ heeft"]
+    explanation: "$x^TA^TAx = \\|Ax\\|^2$, en dat is alleen nul als $Ax = 0$. Met onafhankelijke kolommen gebeurt dat alleen voor $x = 0$."
+  - question: "$B = M^{-1}AM$ en $Ax = \\lambda x$. Welke vector is een eigenvector van $B$?"
+    choices: ["$x$", "$M^{-1}x$", "$Mx$", "$M^{-1}AMx$"]
+    explanation: "$B(M^{-1}x) = M^{-1}AMM^{-1}x = M^{-1}Ax = \\lambda M^{-1}x$. De eigenwaarde blijft, de eigenvector verschuift."
+  - question: "Welke matrix is gelijkvormig met $\\begin{pmatrix} 4 & 1 \\\\ 0 & 4 \\end{pmatrix}$?"
+    choices: ["$\\begin{pmatrix} 5 & 1 \\\\ -1 & 3 \\end{pmatrix}$", "$\\begin{pmatrix} 4 & 0 \\\\ 0 & 4 \\end{pmatrix}$", "$\\begin{pmatrix} 3 & 0 \\\\ 0 & 5 \\end{pmatrix}$", "$\\begin{pmatrix} 4 & 1 \\\\ 0 & 3 \\end{pmatrix}$"]
+    explanation: "Ze heeft spoor 8 en determinant 16, dus eigenwaarden 4 en 4, en ze is niet $4I$. $4I$ is alleen met zichzelf gelijkvormig; de andere hebben andere eigenwaarden."
+  - question: "Hoeveel Jordanblokken heeft een Jordanmatrix?"
+    choices: ["Eén per verschillende eigenwaarde", "Altijd $n$", "Eén per onafhankelijke eigenvector", "Eén per ontbrekende eigenvector"]
+    explanation: "Elk blok heeft precies één eigenvector. Met $n$ onafhankelijke eigenvectoren zijn er $n$ blokken van grootte 1, en is $J = \\Lambda$."
+flashcards:
+  - front: "$A^TA$ is positief definiet als…"
+    back: "$A$ onafhankelijke kolommen heeft (rang $n$), omdat $x^TA^TAx = \\|Ax\\|^2 > 0$ voor $x \\neq 0$."
+  - front: "Gelijkvormige matrices"
+    back: "$B = M^{-1}AM$ voor een inverteerbare $M$. Dezelfde eigenwaarden; eigenvectoren $M^{-1}x$; hetzelfde aantal onafhankelijke eigenvectoren."
+  - front: "Families met eigenwaarden 4, 4"
+    back: "$4I$ alleen (alleen met zichzelf gelijkvormig), en alle andere, die gelijkvormig zijn met het Jordanblok $\\begin{pmatrix} 4 & 1 \\\\ 0 & 4 \\end{pmatrix}$ en één eigenvector hebben."
+  - front: "De stelling van Jordan"
+    back: "Elke vierkante $A$ is gelijkvormig met een Jordanmatrix $J$: blokken met één eigenwaarde op de diagonaal en enen er net boven; één blok per eigenvector. Verschillende eigenwaarden: $J = \\Lambda$."
+leadsTo:
+  - "De singulierewaardenontbinding: orthogonale matrices aan beide kanten, voor elke matrix."
+---
+
+Dit college gaat vooral over **gelijkvormige** (similar) matrices, maar eerst nog iets meer over positief definiete matrices (positive definite matrices): waar ze vandaan komen (transcript, pagina 1). Het vorige college gaf hun [criteria en betekenis](/courses/18-06/positive-definite-matrices-minima).
+
+## Meer over positief definiete matrices
+
+**De inverse** (pagina's 1–2). Als $A$ symmetrisch (symmetric) en positief definiet is, is $A^{-1}$ dat dan ook? De pivotelementen (pivots) van $A^{-1}$ helpen niet, maar haar eigenwaarden (eigenvalues) zijn $1/\lambda$, positief als de $\lambda$'s dat zijn. Dus ja (pagina 2).
+
+**Een som** (pagina's 2–3). Als $A$ en $B$ positief definiet zijn, zijn de eigenwaarden en pivotelementen van $A + B$ onbekend, maar de kwadratische vorm (quadratic form) beslist het (pagina 2):
+
+<Formula label="Som van positief definiete matrices" tex="x^T(A + B)x = x^TAx + x^TBx > 0 \quad\text{voor } x \neq 0" cite="reading1" at="p. 2" />
+
+**$A^TA$** (pagina's 3–5). Laat $A$ nu rechthoekig (rectangular) zijn, $m \times n$ (Strang verontschuldigt zich voor het opnieuw gebruiken van de letter). Zo'n matrix is nooit positief definiet, maar $A^TA$, uit de kleinstekwadratenmethode (least squares), is vierkant en symmetrisch, en zoals het kwadraat van een getal zou ze positief moeten zijn (pagina 3). Zet de haakjes op een handige plaats (pagina 4):
+
+<Formula label="Waarom $A^TA$ positief is" tex="x^TA^TAx = (Ax)^T(Ax) = \|Ax\|^2 \geq 0" cite="reading1" at="p. 4" />
+
+Het is alleen nul als $Ax = 0$ (pagina 5). Dat kan niet gebeuren voor $x \neq 0$ als de nulruimte (nullspace) van $A$ alleen de nulvector bevat, dat wil zeggen als de kolommen onafhankelijk (independent) zijn: **rang $n$** (rank). Voor een $11 \times 5$-matrix is dat rang 5 (pagina 5). Dan is $A^TA$ positief definiet en inverteerbaar (invertible), en werken de kleinstekwadratenvergelijkingen prima. Numeriek zijn zulke matrices de beste: eliminatie heeft nooit rijverwisselingen (row exchanges) nodig en komt nooit ongeschikt kleine pivotelementen tegen (pagina 5).
+
+Strang merkt op dat de cursus met positieve definietheid (positive definiteness) dicht bij het einde van "het hart van de lineaire algebra" komt, en dat de singulierewaardenontbinding (singular value decomposition), het volgende college, zo centraal is geworden dat ze in de cursus thuishoort (pagina 6).
+
+## Gelijkvormige matrices
+
+Twee $n \times n$-matrices, niet per se symmetrisch, zijn **gelijkvormig** als (pagina 6)
+
+<Formula label="Gelijkvormige matrices" tex="B = M^{-1}AM \qquad\text{voor een inverteerbare } M" cite="reading1" at="pp. 6–7" />
+
+Dit hebben we al gedaan: met een volledig stel eigenvectoren (eigenvectors) in $S$ is $S^{-1}AS = \Lambda$, dus **$A$ is gelijkvormig met $\Lambda$** (pagina 7). Elke andere inverteerbare $M$ geeft een andere gelijkvormige matrix, die niet diagonaal is. Gelijkvormigheid verdeelt matrices in families, en $\Lambda$ is het uitblinkende lid van de familie van $A$, het eenvoudigste en netste (pagina 7).
+
+**Het voorbeeld van Strang** (pagina's 7–9). $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ heeft eigenwaarden 3 en 1, dus ze is gelijkvormig met $\Lambda = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}$ (pagina's 7–8). Met een driehoeksmatrix (triangular matrix) $M$ die hij ter plekke bedenkt (pagina 8; het "één vier één nul" in het transcript is $M = \begin{pmatrix} 1 & 4 \\ 0 & 1 \end{pmatrix}$, zoals de inverse die hij opschrijft en de uitkomst laten zien):
+
+<Formula label="Nog een lid van de familie" tex="M^{-1}AM = \begin{pmatrix} 1 & -4 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}\begin{pmatrix} 1 & 4 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} -2 & -15 \\ 1 & 6 \end{pmatrix} = B" cite="reading1" at="p. 8" />
+
+$B$ ziet er niet bijzonder uit, maar haar spoor (trace) is $-2 + 6 = 4$ en haar determinant $-12 + 15 = 3$: hetzelfde als bij $A$, dus haar eigenwaarden zijn ook 3 en 1 (pagina 9). Het hoofdfeit (pagina 9):
+
+<Formula label="Hoofdfeit" tex="\text{gelijkvormige matrices hebben dezelfde eigenwaarden}" cite="reading1" at="p. 9" />
+
+De familie van $A$ bestaat uit alle matrices met eigenwaarden 3 en 1, bijvoorbeeld een driehoeksmatrix met 3 en 1 op de diagonaal (pagina 10). **Waarom** (pagina's 10–11): begin met $Ax = \lambda x$, voeg $MM^{-1}$ in en vermenigvuldig links met $M^{-1}$:
+
+<Formula label="Bewijs" tex="AMM^{-1}x = \lambda x \quad\Rightarrow\quad M^{-1}AM\,(M^{-1}x) = \lambda\,(M^{-1}x) \quad\Rightarrow\quad B(M^{-1}x) = \lambda(M^{-1}x)" cite="reading1" at="p. 11" />
+
+Dus $\lambda$ is een eigenwaarde van $B$, met eigenvector $M^{-1}x$: de eigenwaarden blijven en de eigenvectoren worden "verschoven" (pagina's 11–12). Diagonalisatie (diagonalisation) is het belangrijkste geval: ze verschuift de eigenvectoren naar $(1, 0)$ en $(0, 1)$ (pagina 12).
+
+## Herhaalde eigenwaarden: twee families
+
+Met $\lambda_1 = \lambda_2$ is de matrix misschien niet diagonaliseerbaar (diagonalisable; pagina 13). Neem eigenwaarden $4$ en $4$. De matrices met deze eigenwaarden vormen **twee** families (pagina 13). De ene is een eenling: $4I$, want voor elke $M$ geldt (pagina 14)
+
+<Formula label="De eenling" tex="M^{-1}(4I)M = 4M^{-1}M = 4I" cite="reading1" at="p. 14" />
+
+Alle andere vormen de tweede familie, met als beste lid (pagina's 14–15)
+
+<Formula label="Jordanblok" tex="J = \begin{pmatrix} 4 & 1 \\ 0 & 4 \end{pmatrix}" cite="reading1" at="pp. 13–15" />
+
+Het is niet diagonaliseerbaar (anders zou het gelijkvormig zijn met $4I$) en heeft maar één eigenvector (pagina 14). Als je de 1 vervangt door 10 of een miljoen, blijf je in de familie (pagina 15). Andere leden vind je met spoor 8 en determinant 16, zoals (pagina 16)
+
+<Formula label="Meer leden" tex="\begin{pmatrix} 5 & 1 \\ -1 & 3 \end{pmatrix}, \qquad \begin{pmatrix} 4 & 0 \\ 17 & 4 \end{pmatrix}" cite="reading1" at="p. 16" />
+
+In het algemeen $a$ en $8 - a$ op de diagonaal, met de elementen buiten de diagonaal zo gekozen dat de determinant 16 is, behalve $4I$ zelf (pagina's 16–17). Gelijkvormige matrices hebben ook hetzelfde aantal onafhankelijke eigenvectoren, hier elk één (pagina 17).
+
+**Eigenvectoren tellen is niet genoeg** (pagina's 17–20). De $4 \times 4$-matrices die Strang "nachtmerries" noemt, hebben vier keer de eigenwaarde 0. Het transcript geeft de plaatsen van de enen niet; de blokstructuren die hij beschrijft, leggen ze vast. Met enen op de plaatsen (1, 2) en (2, 3) boven de diagonaal is de rang 2, dus de nulruimte, die de eigenvectoren bevat, heeft dimensie $4 - 2 = 2$: twee eigenvectoren, twee ontbreken (pagina's 17–18). (Strang verandert dan een nul in 7 en merkt op dat de eigenwaarden nog steeds allemaal nul zijn en de rang nog steeds 2; het transcript zegt niet welke nul. Een 7 boven de diagonaal op de plaats (1, 3), bijvoorbeeld, doet precies dat en geeft een gelijkvormige matrix, maar de keuze van Jordan is die met enen: een één boven de diagonaal voor elke ontbrekende eigenvector; pagina 18.) Verplaats nu een één: enen op (1, 2) en (3, 4) (pagina 19). Weer vier keer de eigenwaarde 0, rang 2 en twee eigenvectoren, en toch zijn de twee matrices **niet gelijkvormig**. De eerste bestaat uit een $3 \times 3$-blok en een $1 \times 1$-blok, de tweede uit twee $2 \times 2$-blokken (pagina's 19–20):
+
+<Formula label="Twee Jordanstructuren" tex="\begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix} \quad\text{tegenover}\quad \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix}" cite="reading1" at="pp. 17–19" />
+
+## De stelling van Jordan
+
+Een **Jordanblok** (Jordan block) heeft één herhaalde eigenwaarde $\lambda_i$ op de diagonaal, enen er net boven en verder nullen; het heeft precies één eigenvector (pagina 19):
+
+<Formula label="Jordanblok" tex="J_i = \begin{pmatrix} \lambda_i & 1 & & \\ & \lambda_i & \ddots & \\ & & \ddots & 1 \\ & & & \lambda_i \end{pmatrix}" cite="reading1" at="p. 19" />
+
+**De stelling van Jordan** (Jordan's theorem; pagina 20): elke vierkante matrix $A$ is gelijkvormig met een **Jordanmatrix** (Jordan matrix), met Jordanblokken $J_1, \dots, J_d$ langs de diagonaal:
+
+<Formula label="Jordannormaalvorm" tex="A = MJM^{-1}, \qquad J = \begin{pmatrix} J_1 & & \\ & \ddots & \\ & & J_d \end{pmatrix}, \qquad d = \text{aantal onafhankelijke eigenvectoren}" cite="reading1" at="p. 20" />
+
+In het goede geval, $n$ verschillende eigenwaarden, is elk blok $1 \times 1$, is $d = n$ en is $J = \Lambda$ (pagina 20). Jordan voltooide de diagonalisatie door zo dicht mogelijk bij diagonaal te komen, zodat ze voor elke matrix werkt (pagina 15). Toen Strang 18.06 volgde, was dit het hoogtepunt van de cursus; dat is het niet meer, omdat de Jordannormaalvorm (Jordan form) afhangt van eigenwaarden die precies gelijk zijn en van exacte rangen, en de kleinste verandering in de getallen haar verandert. Numeriek is ze dus niet bruikbaar, al is ze voor de algebra wel de juiste (pagina's 15, 20–21). Hoe je $J$ berekent, komt niet aan bod (pagina 20).
+
+<WorkedExample title="Zelf families maken">
+<Problem>
+(a) Neem $A = \begin{pmatrix} 5 & 2 \\ 1 & 4 \end{pmatrix}$ en $M = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$. Bepaal $B = M^{-1}AM$, controleer dat de eigenwaarden overeenkomen, en verschuif een eigenvector van $A$ naar een eigenvector van $B$. (b) Is $C = \begin{pmatrix} 6 & 1 \\ -1 & 4 \end{pmatrix}$ gelijkvormig met $\begin{pmatrix} 5 & 1 \\ 0 & 5 \end{pmatrix}$? (c) Is $A^TA$ positief definiet voor de $3 \times 2$-matrix met kolommen $(1, 2, 3)$ en $(2, 4, 1)$?
+</Problem>
+<Step title="(a) De gelijkvormige matrix">
+$M^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$, $AM = \begin{pmatrix} 5 & 7 \\ 1 & 5 \end{pmatrix}$, dus $B = \begin{pmatrix} 4 & 2 \\ 1 & 5 \end{pmatrix}$. Beide hebben spoor 9 en determinant 18 ($20 - 2$ voor $A$ en voor $B$), dus eigenwaarden 6 en 3. $A - 6I = \begin{pmatrix} -1 & 2 \\ 1 & -2 \end{pmatrix}$ geeft $x = (2, 1)$; dan is $M^{-1}x = (1, 1)$, en inderdaad is $B(1, 1) = (6, 6)$.
+</Step>
+<Step title="(b) Een herhaalde eigenwaarde">
+$C$ heeft spoor 10 en determinant $24 + 1 = 25$, dus eigenwaarden 5 en 5. Ze is niet $5I$, dus ze hoort bij de grote familie met het Jordanblok: ja, gelijkvormig. ($C - 5I = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}$ heeft rang 1: één eigenvector, $(1, -1)$.)
+</Step>
+<Step title="(c) $A^TA$">
+De kolommen zijn onafhankelijk, dus ja. Rechtstreeks: $A^TA = \begin{pmatrix} 14 & 13 \\ 13 & 21 \end{pmatrix}$, met $14 > 0$ en determinant $294 - 169 = 125 > 0$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Positief definiet blijft behouden bij $A^{-1}$ en bij $A + B$; $A^TA$ is positief definiet als $A$ onafhankelijke kolommen heeft.
+- $B = M^{-1}AM$ is gelijkvormig met $A$: dezelfde eigenwaarden, eigenvectoren $M^{-1}x$, hetzelfde aantal eigenvectoren.
+- Met verschillende eigenwaarden bevat elke familie de diagonaalmatrix $\Lambda$. Met herhalingen staat $\lambda I$ alleen en groeperen de andere zich rond een Jordanblok.
+- De stelling van Jordan: elke $A$ is gelijkvormig met $J$, één blok per eigenvector; $J = \Lambda$ in het goede geval. Exact, maar numeriek kwetsbaar.
