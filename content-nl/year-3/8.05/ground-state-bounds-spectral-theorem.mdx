@@ -1,0 +1,128 @@
+---
+translatedFrom: "04376a2ac03b"
+status: reviewed
+title: Grenzen voor de grondtoestand, diagonalisatie en de spectraalstelling
+summary: "Zorgvuldig gebruikt geeft de onbepaaldheidsrelatie (uncertainty principle) een strenge ondergrens (lower bound) voor de energie van een grondtoestand (ground state): voor de vierdemachtspotentiaal (quartic potential) αx⁴ bewijst ze E ≥ 0,4724 (ħ²√α/m)^(2/3), tegenover de exacte 0,668, als aanvulling op de bovengrens (upper bound) uit de variatiemethode (variational method). Een operator is diagonaliseerbaar (diagonalisable) precies wanneer zijn eigenvectoren (eigenvectors) de ruimte opspannen (span); een 2 × 2-matrix met één enkele 1 boven de diagonaal is dat niet. Een basistransformatie (change of basis) met A maakt van T de operator A⁻¹TA, en de kolommen van A zijn de eigenvectoren. De spectraalstelling (spectral theorem) zegt dat er een orthonormale basis (orthonormal basis) van eigenvectoren bestaat precies voor normale (normal) operatoren, die commuteren (commute) met hun geadjungeerde (adjoint); daartoe behoren hermitische (Hermitian), anti-hermitische (anti-Hermitian) en unitaire (unitary) operatoren. Commuterende hermitische operatoren zijn gelijktijdig te diagonaliseren (diagonalised simultaneously); bij ontaarding (degeneracy) is de tweede operator blokdiagonaal (block diagonal) op de eigenruimten (eigenspaces) van de eerste en wordt hij daarna blok voor blok gediagonaliseerd."
+quiz:
+  - question: "Kan de matrix met rijen (0, 1) en (0, 0) worden gediagonaliseerd?"
+    choices: ["Nee: bij zijn enige eigenwaarde 0 hoort maar één onafhankelijke eigenvector", "Ja, met een unitaire matrix", "Ja, omdat zijn determinant nul is", "Alleen over de reële getallen"]
+    explanation: "De karakteristieke vergelijking is $\\lambda^2 = 0$. Een eigenvector $(a, b)$ moet $b = 0$ hebben, dus alle eigenvectoren zijn veelvouden van $(1, 0)$: ze kunnen de tweedimensionale ruimte niet opspannen."
+  - question: "Welke operatoren hebben een orthonormale basis van eigenvectoren?"
+    choices: ["Precies de normale operatoren, $[M^\\dagger, M] = 0$", "Alleen hermitische operatoren", "Alleen unitaire operatoren", "Elke operator op een complexe ruimte"]
+    explanation: "Dat is de spectraalstelling. Hermitische, anti-hermitische en unitaire operatoren zijn allemaal normaal, maar er zijn ook andere."
+  - question: "Twee hermitische operatoren commuteren niet. Kunnen ze in dezelfde basis worden gediagonaliseerd?"
+    choices: ["Nee", "Ja, altijd", "Alleen als een van beide niet ontaard is", "Alleen in oneindig veel dimensies"]
+    explanation: "Diagonaalmatrices commuteren, en of twee operatoren commuteren hangt niet van de basis af. Operatoren die niet commuteren zijn dus nooit allebei diagonaal in één basis."
+  - question: "Welke ongelijkheid vervangt in de grens voor de grondtoestand van $\\alpha x^4$ de grootheid $\\langle x^4\\rangle$ door iets dat in $\\Delta x$ is uitgedrukt?"
+    choices: ["$\\langle x^4\\rangle \\ge \\langle x^2\\rangle^2 = (\\Delta x)^4$", "$\\langle x^4\\rangle \\le \\langle x^2\\rangle^2$", "$\\langle x^4\\rangle = 3\\langle x^2\\rangle^2$", "$\\Delta x\\,\\Delta p \\ge \\hbar/2$"]
+    explanation: "$\\langle A^2\\rangle \\ge \\langle A\\rangle^2$ voor $A = x^2$, en in de grondtoestand is $\\langle x\\rangle = 0$, dus $\\langle x^2\\rangle = (\\Delta x)^2$."
+flashcards:
+  - front: "Diagonaliseerbare operator"
+    back: "Er is een basis waarin zijn matrix diagonaal is; anders gezegd: zijn eigenvectoren spannen de ruimte op. Unitair diagonaliseerbaar: er is een orthonormale basis van eigenvectoren."
+  - front: "Spectraalstelling"
+    back: "Op een complexe vectorruimte met een inproduct heeft $M$ een orthonormale basis van eigenvectoren dan en slechts dan als $M$ normaal is: $[M^\\dagger, M] = 0$."
+  - front: "Gelijktijdige diagonalisatie"
+    back: "Commuterende hermitische operatoren $S$ en $T$ hebben een gemeenschappelijke orthonormale basis van eigenvectoren. $T$ beeldt elke eigenruimte van $S$ in zichzelf af, dus hij is daar blokdiagonaal en kan blok voor blok worden gediagonaliseerd zonder $S$ te verstoren."
+leadsTo:
+  - "De harmonische oscillator opnieuw bekeken, en quantumdynamica."
+---
+
+Het college begint met een opmerking over hoe snel een toestand (state) kan veranderen, gebruikt de onbepaaldheidsrelatie om een strenge grens voor de energie te bewijzen, en gaat dan over naar wat Zwiebach de hoofdstellingen van de lineaire algebra (linear algebra) noemt: welke operatoren kunnen worden gediagonaliseerd, de spectraalstelling, en gelijktijdige diagonalisatie (simultaneous diagonalisation), zie transcript, pagina's 1–25; aantekeningen hoofdstuk 5, paragrafen 4–7. Hij merkt op dat dit vroeger het moeilijkste college van de cursus was, vol indices, en dat de abstracte aanpak het makkelijker maakt (transcript, pagina 3). (Het materiaal van MIT voor dit college bestaat uit het opgenomen college en de aantekeningen van Zwiebach; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## Hoe snel kan een toestand veranderen?
+
+De overlap van een toestand met zijn eigen beginwaarde, $|(\psi(0), \psi(t))|^2$, begint bij 1 en meet hoe ver de toestand is opgeschoven. Voor een energie-eigentoestand (energy eigenstate) verschijnt alleen een fase (phase) en blijft de overlap 1, dus voor elke verandering is een onbepaaldheid in de energie nodig; tot de tweede orde in $t$ ontwikkeld hangt de overlap alleen van $\Delta H$ af (transcript, pagina's 1–2). Het huiswerk gebruikt dit om de grens te bewijzen voor de tijd die een toestand nodig heeft om orthogonaal (orthogonal) op zichzelf te worden. Zulke grenzen hebben aandacht gekregen in het quantumrekenen (quantum computation), waar snelheid betekent dat toestanden snel veranderen; hun bedenkers beweren dat ze ruimte laten voor ongeveer 80 verdere verdubbelingen van de rekensnelheid van computers voordat de quantummechanica (quantum mechanics) de grens stelt (transcript, pagina 2).
+
+## Een strenge ondergrens voor de energie van een grondtoestand
+
+Neem een deeltje in de potentiaal $\alpha x^4$ met $\alpha > 0$ (transcript, pagina's 3–4):
+
+<Formula label="De hamiltoniaan met een vierdemachtsterm" tex="H = \frac{p^2}{2m} + \alpha x^4" cite="reading2" at="eq. (4.48)" />
+
+De variatiemethode geeft bovengrenzen voor de energie van de grondtoestand; de onbepaaldheidsrelatie zal een **ondergrens** geven, zodat ze samen de energie in een venster opsluiten (transcript, pagina 3). De grondtoestand is even en heeft geen knopen (nodes), dus $\langle x\rangle = 0$; hij is reëel en verdwijnt in het oneindige, dus $\langle p\rangle$ is $(\hbar/2i)$ maal de integraal van $d(\psi^2)/dx$, en die is nul (transcript, pagina's 4 en 8). Schrijf $E_{\text{gs}}$ voor de energie van de grondtoestand, de verwachtingswaarde (expectation value) van $H$ in de grondtoestand. Dus $\langle p^2\rangle = (\Delta p)^2$ en $\langle x^2\rangle = (\Delta x)^2$ in de grondtoestand. De vierdemachtsterm wordt behandeld met $\langle A^2\rangle \ge \langle A\rangle^2$, met $A = x^2$ (transcript, pagina's 4–5):
+
+<Formula label="Een grens voor de vierdemachtsterm" tex="\langle x^4\rangle \ge \langle x^2\rangle^2 = (\Delta x)^4" cite="reading2" at="eqs. (4.53)–(4.55)" />
+
+Daarna vervangt $\Delta p \ge \hbar/(2\Delta x)$ de kinetische term, waarbij de ongelijkheid de goede kant op blijft wijzen (transcript, pagina 5):
+
+<Formula label="Energie uitgedrukt in de onbepaaldheid in de plaats" tex="E_{\text{gs}} \ge \frac{\hbar^2}{8m(\Delta x)^2} + \alpha(\Delta x)^4" cite="reading2" at="eq. (4.58)" />
+
+We kennen $\Delta x$ in de grondtoestand niet. Maar welke waarde die ook heeft, de energie ligt boven het rechterlid bij die waarde, dus ze ligt zeker boven het **minimum** van die functie van $\Delta x$. Die functie divergeert bij kleine $\Delta x$, heeft een positief minimum en stijgt daarna weer (transcript, pagina's 5–6). Een functie $A/x^2 + Bx^4$ is het kleinst bij $x^2 = 2^{-1/3}(A/B)^{1/3}$, waar ze gelijk is aan $2^{1/3}\cdot\frac{3}{2}\,A^{2/3}B^{1/3}$ (aantekeningen, vergelijking (4.60)). Met $A = \hbar^2/8m$ en $B = \alpha$ (transcript, pagina 6):
+
+<Formula label="De ondergrens" tex="E_{\text{gs}} \ge 2^{1/3}\,\frac{3}{8}\left(\frac{\hbar^2\sqrt{\alpha}}{m}\right)^{2/3} \approx 0.4724\left(\frac{\hbar^2\sqrt{\alpha}}{m}\right)^{2/3}" cite="reading2" at="eq. (4.61)" />
+
+Het numerieke antwoord heeft $0.668$ in plaats van $0.4724$, en Zwiebach herinnerde zich de schatting uit de variatiemethode als ongeveer 0,68 of 0,69 (transcript, pagina's 6–7). De grens is niet scherp, maar elke stap is een exacte ongelijkheid, anders dan de gebruikelijke ruwe schattingen met de onbepaaldheidsrelatie, die niet meer zeggen dan dimensieanalyse (dimensional analysis). In het huiswerk komen dezelfde twee methoden samen voor de harmonische oscillator (harmonic oscillator), waarvan de grondtoestand precies aan de grens van de onbepaaldheidsrelatie ligt, en ze geven zo zijn grondtoestandsenergie exact (transcript, pagina's 3 en 8). Voor aangeslagen toestanden (excited states) wordt het argument niet beter, en het werkt voor $x^8$ net zo goed als voor $x^4$, al betwijfelde Zwiebach of het voor $x^6$ werkt. Daar geeft $\langle A^2\rangle \ge \langle A\rangle^2$ met $A = x^3$ alleen $\langle x^6\rangle \ge 0$. Oneven machten hebben sowieso geen grondtoestand (transcript, pagina's 7–9).
+
+## Een operator diagonaliseren
+
+Een operator is **diagonaliseerbaar** als zijn matrix in een of andere basis diagonaal is (transcript, pagina 10). Als $T$ diagonaal is in de basis $u_1, \dots, u_n$, dan is $Tu_i = \lambda_iu_i$ voor elke $i$ (niet gesommeerd): de basisvectoren (basis vectors) zijn eigenvectoren. Omgekeerd maakt een basis van eigenvectoren de matrix diagonaal. Dus (transcript, pagina's 10–11; aantekeningen, vergelijking (5.62))
+
+- $T$ is diagonaliseerbaar **dan en slechts dan als** (if and only if) hij een verzameling eigenvectoren heeft die de ruimte opspant.
+
+De matrix met rijen $(0, 1)$ en $(0, 0)$ is het standaardtegenvoorbeeld (transcript, pagina 11; aantekeningen, vergelijking (5.63)). (In het transcript worden de elementen eerst in een andere volgorde voorgelezen, maar de matrix in de berekening is deze.) Zijn karakteristieke vergelijking (characteristic equation) is $\lambda^2 = 0$, en een eigenvector $(a, b)$ moet voldoen aan $b = 0$, dus er is maar één richting van eigenvectoren, te weinig voor een tweedimensionale ruimte. Een student vroeg of in oneindig veel dimensies een operator waarvan de eigenvectoren de ruimte niet opspannen, toch eigenvectoren heeft, en noemde de verhogingsoperator (raising operator) $\hat a^\dagger$ van de oscillator (die in feite geen enkele eigenvector heeft). Zwiebach antwoordde dat zo'n operator nog wel enkele eigenvectoren kan hebben, maar er in het algemeen veel mist, en noemde "Jordanblokken" (Jordan blocks): de elementen boven de diagonaal die in eindig veel dimensies overblijven als een operator niet kan worden gediagonaliseerd (transcript, pagina's 11–12).
+
+Concreet: begin bij een basis $v_1, \dots, v_n$, waarin $T$ niet diagonaal is, en ga over op $u_k = Av_k$ met een inverteerbare (invertible) operator $A$ (transcript, pagina's 12–13):
+
+<Formula label="Basistransformatie" tex="T_{ij}(\{u\}) = (A^{-1})_{ik}\,T_{kp}(\{v\})\,A_{pj}" cite="reading2" at="eq. (5.65)" />
+
+met sommatie over herhaalde indices. Diagonaliseren kun je op twee manieren opvatten: passief, als het vinden van de basis $u$ waarin $T$ diagonaal is; of actief, als het vinden van een $A$ waarvoor de operator $A^{-1}TA$ diagonaal is in de oorspronkelijke basis, want $A^{-1}TAv_i = \lambda_iv_i$ (transcript, pagina 13). En de **kolommen van $A$ zijn de eigenvectoren**: $u_k = \sum_iA_{ik}v_i$, dus in de oorspronkelijke basis is de eigenvector $u_k$ de kolom $(A_{1k}, \dots, A_{nk})$ (transcript, pagina 14; aantekeningen, vergelijkingen (5.66)–(5.67)).
+
+## De spectraalstelling
+
+Voor de quantummechanica is het bruikbare begrip **unitair diagonaliseerbaar** (unitarily diagonalisable): er is een orthonormale basis van eigenvectoren (transcript, pagina 14). Vanuit een orthonormale basis leidt alleen een unitaire $U$ naar een andere orthonormale basis, dus dit betekent dat $U^\dagger MU$ een diagonaalmatrix (diagonal matrix) $D_M$ is voor een of andere unitaire $U$ (transcript, pagina 15; aantekeningen, vergelijking (5.68)).
+
+Welke operatoren hebben die eigenschap? Hermitische wel, maar dat zijn niet de meest algemene. Een operator $M$ is **normaal** als hij commuteert met zijn geadjungeerde (transcript, pagina 15):
+
+<Formula label="Normale operator" tex="[M^\dagger, M] = 0" cite="reading2" at="eq. (6.69)" />
+
+Hermitische ($M^\dagger = M$), anti-hermitische ($M^\dagger = -M$) en unitaire ($U^\dagger U = UU^\dagger = I$) operatoren zijn allemaal normaal (transcript, pagina's 15–16). Een **lemma**: als $Mw = \lambda w$ en $M$ normaal is, dan is $M^\dagger w = \lambda^*w$. Het bewijs laat zien dat de vector $(M^\dagger - \lambda^*I)w$ lengte nul heeft, de gebruikelijke manier om te bewijzen dat een vector nul is (transcript, pagina 16; aantekeningen, vergelijkingen (6.70)–(6.73)). Dan geldt (transcript, pagina 16):
+
+<Formula label="Spectraalstelling" tex="V \text{ heeft een orthonormale basis van eigenvectoren van } M \quad\text{dan en slechts dan als}\quad M \text{ normaal is}" cite="reading2" at="eq. (6.74)" />
+
+voor $M$ op een complexe vectorruimte (complex vector space) met een inproduct (inner product). De ene richting is kort (transcript, pagina's 17–18). Als $U^\dagger MU = D_M$, dan is $M = UD_MU^\dagger$ en $M^\dagger = UD_M^\dagger U^\dagger$, dus
+
+<Formula label="Unitair diagonaliseerbaar betekent normaal" tex="[M^\dagger, M] = U\left(D_M^\dagger D_M - D_MD_M^\dagger\right)U^\dagger = 0" cite="reading1" at="p. 17" />
+
+omdat diagonaalmatrices commuteren. De andere richting, in het college geschetst en in de aantekeningen bewezen, berust op het feit dat elke operator op een eindigdimensionale (finite-dimensional) complexe ruimte een eigenvector heeft (transcript, pagina 18; aantekeningen, vergelijkingen (6.75)–(6.81)). Neem die als eerste basisvector; de kolom eronder vult zich met nullen, de normaliteit vult ook de rij ernaast met nullen, en het probleem wordt één dimensie kleiner, stap voor stap.
+
+## Gelijktijdige diagonalisatie
+
+Eén operator labelt toestanden zelden volledig: ontaarde energieniveaus bevatten verschillende toestanden, en een fysische grootheid moet ze uit elkaar houden (transcript, pagina's 18–19). Twee operatoren $S$ en $T$ zijn **gelijktijdig diagonaliseerbaar** als één basis uit eigenvectoren van allebei bestaat. Ze moeten dan **commuteren**, want of ze commuteren hangt niet van de basis af, en diagonaalmatrices commuteren (transcript, pagina 19). Voor hermitische operatoren is dit ook voldoende (transcript, pagina 20):
+
+<Formula label="Commuterende hermitische operatoren" tex="S^\dagger = S, \quad T^\dagger = T, \quad [S, T] = 0 \quad\Longrightarrow\quad S \text{ en } T \text{ zijn gelijktijdig te diagonaliseren}" cite="reading2" at="p. 16" />
+
+**Geval 1: één operator, zeg $T$, is niet ontaard** (transcript, pagina's 20–21). Zijn orthonormale eigenvectoren $u_i$ hebben verschillende eigenwaarden (eigenvalues), dus elk spant zijn eigen eendimensionale invariante deelruimte (invariant subspace) op. Omdat $S$ en $T$ commuteren, is $T(Su_i) = S(Tu_i) = \lambda_i(Su_i)$: ook de vector $Su_i$ heeft de eigenwaarde $\lambda_i$, dus hij ligt op dezelfde lijn, $Su_i = \omega_iu_i$ (aantekeningen, vergelijkingen (7.88)–(7.90)). Elke $u_i$ is ook een eigenvector van $S$.
+
+**Geval 2: ontaarding** (transcript, pagina's 21–25). Stel nu dat de eigenwaarde $\lambda_k$ van $S$ een $d_k$-dimensionale eigenruimte $U_k$ heeft, waarin elke vector een eigenvector met die eigenwaarde is (aantekeningen, vergelijking (6.82); de aantekeningen geven $T$ en $S$ de omgekeerde rollen). Dan is $V = U_1 \oplus \dots \oplus U_m$, en een orthonormale basis van elke $U_k$, samengevoegd, maakt $S$ diagonaal, met elke $\lambda_k$ $d_k$ keer herhaald. Zo'n basis is verre van uniek: elke unitaire operator $V_k$ die binnen elke $U_k$ werkt, geeft een andere orthonormale basis waarin $S$ net zo diagonaal is (transcript, pagina's 23–24; aantekeningen, vergelijkingen (6.86)–(6.87)). Het sleutelfeit is dat $T$ elke $U_k$ in zichzelf afbeeldt (transcript, pagina 24):
+
+<Formula label="De eigenruimten van S zijn invariant onder T" tex="S(Tu) = T(Su) = \lambda_k\,(Tu) \quad \text{voor } u \text{ in } U_k" cite="reading2" at="eq. (7.93), with S and T swapped" />
+
+In deze basis is $T$ dus **blokdiagonaal**, met één $d_k \times d_k$-blok voor elke eigenruimte (transcript, pagina's 24–25). De blokken zijn hermitisch, dus elk kan worden gediagonaliseerd met een unitaire $V_k$ binnen zijn $U_k$, en die laat $S$ diagonaal. Beide operatoren zijn dan diagonaal in dezelfde orthonormale basis. Het argument werkt voor elk aantal commuterende hermitische operatoren (transcript, pagina 25; aantekeningen, pagina's 17–18).
+
+## Uitgewerkt voorbeeld
+
+<WorkedExample title="Een grens voor x⁸ en een normale matrix">
+<Problem>
+(a) Vind voor $H = p^2/2m + \gamma x^8$ met $\gamma > 0$ met de methode van het college een strenge ondergrens voor de energie van de grondtoestand. (b) Laat zien dat $N = \begin{pmatrix}1 & 1\\ -1 & 1\end{pmatrix}$ normaal maar niet hermitisch is, en vind een orthonormale basis van zijn eigenvectoren.
+</Problem>
+<Step title="(a) Een grens voor de term met x⁸">
+Twee keer $\langle A^2\rangle \ge \langle A\rangle^2$ gebruiken geeft $\langle x^8\rangle \ge \langle x^4\rangle^2 \ge \langle x^2\rangle^4 = (\Delta x)^8$. Met $\Delta p \ge \hbar/2\Delta x$ en $X = (\Delta x)^2$: $E_{\text{gs}} \ge \frac{\hbar^2}{8mX} + \gamma X^4$.
+</Step>
+<Step title="(a) Minimaliseren">
+Voor $f = a/X + \gamma X^4$ met $a = \hbar^2/8m$ geeft $f' = 0$ dat $X^5 = a/4\gamma$, en dan is $\gamma X^4 = a/4X$, dus $f_{\text{min}} = \frac{5}{4}\,\frac{a}{X} = \frac{5}{4}\,4^{1/5}a^{4/5}\gamma^{1/5}$. Omdat $4^{1/5}/8^{4/5} = 2^{2/5 - 12/5} = 1/4$, is dit $E_{\text{gs}} \ge \frac{5}{16}\left(\frac{\hbar^8\gamma}{m^4}\right)^{1/5}$, een coëfficiënt van $0.3125$.
+</Step>
+<Step title="(b) Normaal">
+$N^\dagger = \begin{pmatrix}1 & -1\\ 1 & 1\end{pmatrix} \ne N$, maar $N^\dagger N = NN^\dagger = 2I$, dus $N$ is normaal.
+</Step>
+<Step title="(b) Eigenvectoren">
+$N(1, i) = (1 + i,\; -1 + i) = (1 + i)(1, i)$, dus $\lambda = 1 + i$; net zo heeft $(1, -i)$ de eigenwaarde $\lambda = 1 - i$. Hun inproduct is $1 \cdot 1 + (-i)(-i) = 1 - 1 = 0$, dus $(1, i)/\sqrt{2}$ en $(1, -i)/\sqrt{2}$ vormen een orthonormale basis van eigenvectoren, zoals de spectraalstelling belooft, met complexe eigenwaarden omdat $N$ niet hermitisch is.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Voor $\alpha x^4$ geven $\langle x^4\rangle \ge (\Delta x)^4$ en $\Delta p \ge \hbar/2\Delta x$ de strenge grens $E_{\text{gs}} \ge 0.4724\,(\hbar^2\sqrt{\alpha}/m)^{2/3}$ (exacte waarde $0.668$), een ondergrens naast de bovengrens uit de variatiemethode.
+- Een operator is diagonaliseerbaar precies wanneer zijn eigenvectoren de ruimte opspannen; een $2 \times 2$-matrix met één enkele 1 boven de diagonaal is dat niet.
+- In een nieuwe basis $u_k = Av_k$ wordt de matrix $A^{-1}TA$; de kolommen van $A$ zijn de eigenvectoren.
+- Spectraalstelling: er bestaat een orthonormale basis van eigenvectoren dan en slechts dan als $M$ normaal is, $[M^\dagger, M] = 0$; hermitische, anti-hermitische en unitaire operatoren zijn normaal.
+- Commuterende hermitische operatoren kunnen samen worden gediagonaliseerd: de tweede is blokdiagonaal op de eigenruimten van de eerste, en elk blok wordt gediagonaliseerd met een unitaire operator die erbinnen werkt.

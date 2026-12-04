@@ -1,0 +1,126 @@
+---
+translatedFrom: "08045d7b17f6"
+status: reviewed
+title: De tijdsevolutie oplossen, en het Heisenbergbeeld
+summary: "De tijdsevolutieoperator (time-evolution operator) voldoet aan iħ dU/dt = H U. Voor een tijdonafhankelijke hamiltoniaan (time-independent Hamiltonian) is U = exp(−iH(t − t₀)/ħ). Als de hamiltonianen op verschillende tijdstippen commuteren (commute), wordt de exponent de integraal van H; in het algemeen is U een tijdgeordende exponentiële functie (time-ordered exponential), een reeks geneste integralen (nested integrals). In het Heisenbergbeeld (Heisenberg picture) staan de toestanden (states) stil en dragen de operatoren de tijdafhankelijkheid: A_H(t) = U†A_S U. Producten en commutatoren (commutators) behouden hun vorm, dus [x_H, p_H] = iħ op alle tijdstippen, en verwachtingswaarden (expectation values) stemmen overeen met het Schrödingerbeeld (Schrödinger picture). Heisenbergoperatoren (Heisenberg operators) voldoen aan iħ dA_H/dt = [A_H, H_H] plus een eventuele expliciete tijdafhankelijkheid (explicit time dependence), dus operatoren die met de hamiltoniaan commuteren, zijn constant. Voor de oscillator zijn de vergelijkingen de klassieke, met als resultaat x_H(t) = x̂ cos ωt + (p̂/mω) sin ωt."
+quiz:
+  - question: "Wat is $U(t, t_0)$ voor een tijdonafhankelijke hamiltoniaan?"
+    choices: ["$e^{-iH(t - t_0)/\\hbar}$", "$e^{iH(t - t_0)/\\hbar}$", "$1 - iH(t - t_0)/\\hbar$", "$e^{-iHt/\\hbar}$ voor elke $t_0$"]
+    explanation: "$e^{-iHt/\\hbar}U_0$ is een oplossing van $i\\hbar\\,dU/dt = HU$, en $U(t_0, t_0) = 1$ legt $U_0 = e^{iHt_0/\\hbar}$ vast."
+  - question: "Wanneer is $U = \\exp\\left(-\\frac{i}{\\hbar}\\int_{t_0}^tH(t')\\,dt'\\right)$ een oplossing van de evolutievergelijking voor een tijdafhankelijke $H$?"
+    choices: ["Als de hamiltonianen op verschillende tijdstippen commuteren", "Altijd", "Alleen als $H$ hermitisch is", "Nooit"]
+    explanation: "Differentiëren van de exponentiële reeks zet $\\dot R$ alleen op de goede plaats als $\\dot R$ met $R$ commuteert, en dat geldt als $H(t_1)$ en $H(t_2)$ commuteren; anders is een tijdgeordende exponentiële functie nodig."
+  - question: "Wat is $[\\hat x_H(t), \\hat p_H(t)]$?"
+    choices: ["$i\\hbar$ op alle tijdstippen", "$i\\hbar$ alleen bij $t = 0$", "$0$", "$i\\hbar\\cos\\omega t$"]
+    explanation: "Commutatoren van Schrödingeroperatoren gaan over op Heisenbergoperatoren, en de identiteitsoperator is in beide beelden dezelfde."
+  - question: "Een Schrödingeroperator zonder expliciete tijdafhankelijkheid commuteert met de hamiltoniaan. Wat kun je zeggen over zijn Heisenbergoperator?"
+    choices: ["Hij hangt niet van de tijd af", "Hij is gelijk aan de hamiltoniaan", "Hij is nul", "Hij oscilleert met de frequentie van de hamiltoniaan"]
+    explanation: "De commutator gaat over, dus $[A_H, H_H] = 0$, en de Heisenbergbewegingsvergelijking geeft $dA_H/dt = 0$."
+flashcards:
+  - front: "Drie gevallen voor de tijdsevolutieoperator"
+    back: "Tijdonafhankelijke $H$: $U = e^{-iH(t - t_0)/\\hbar}$. $H(t)$ die op verschillende tijdstippen commuteert: $U = \\exp(-\\frac{i}{\\hbar}\\int_{t_0}^tH(t')dt')$. Algemene $H(t)$: een tijdgeordende exponentiële functie, een reeks geneste integralen met de latere tijden links."
+  - front: "Heisenbergoperator"
+    back: "$A_H(t) = U^\\dagger(t, 0)\\,A_S\\,U(t, 0)$; gelijk aan $A_S$ bij $t = 0$; producten en commutatoren behouden hun vorm; $(\\psi(t), A_S\\psi(t)) = (\\psi(0), A_H(t)\\psi(0))$."
+  - front: "Heisenbergbewegingsvergelijking"
+    back: "$i\\hbar\\frac{dA_H}{dt} = [A_H, H_H] + i\\hbar\\left(\\frac{\\partial A_S}{\\partial t}\\right)_H$; voor de oscillator geeft ze $\\frac{d^2\\hat x_H}{dt^2} = -\\omega^2\\hat x_H$, de klassieke vergelijking."
+leadsTo:
+  - "Meer quantumdynamica: coherente toestanden van de oscillator."
+---
+
+Na de afleiding van de vergelijking van Schrödinger (Schrödinger equation) uit unitaire tijdsevolutie gaat Zwiebach nu de andere kant op: zoek bij een gegeven hamiltoniaan de operator $U$. Daarna introduceert hij het **Heisenbergbeeld**, waarin de operatoren in plaats van de toestanden van de tijd afhangen; het is een praktische manier van rekenen en maakt het verband met de klassieke mechanica (classical mechanics) duidelijker (transcript, pagina's 1–21; aantekeningen hoofdstuk 6, paragrafen 2.3 en 3, waarbij paragraaf 3.3 nog twee voorbeelden heeft die aan het werkcollege (recitation) worden overgelaten). De aantekeningen verbinden de hamiltoniaan ook met de klassieke Poissonhaakjes (Poisson brackets), wat het college aan de lezer overlaat (transcript, pagina 2). Toestanden worden hier geschreven als $\psi$ in plaats van als kets. (Het materiaal van MIT voor dit college bestaat uit het opgenomen college en de aantekeningen van Zwiebach; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## De vergelijking voor U
+
+Vermenigvuldig $H = i\hbar\,(\partial U/\partial t)\,U^\dagger$ van rechts met $U$, en je krijgt een differentiaalvergelijking (differential equation) van de eerste orde voor de operator zelf (transcript, pagina 2):
+
+<Formula label="Vergelijking voor de tijdsevolutieoperator" tex="i\hbar\,\frac{d}{dt}U(t, t_0) = H(t)\,U(t, t_0)" cite="reading2" at="eqs. (2.36)–(2.37)" />
+
+Werkend op $\psi(t_0)$ is dit de vergelijking van Schrödinger. Het is een stelsel vergelijkingen van de eerste orde voor de matrixelementen (matrix elements), dus de operator op het begintijdstip legt de oplossing op unieke wijze vast (transcript, pagina 8). Er zijn drie gevallen.
+
+## Geval 1: een tijdonafhankelijke hamiltoniaan
+
+Probeer $U = e^{-iHt/\hbar}U_0$ met een constante operator $U_0$. Omdat $H$ niet van de tijd afhangt, bereken je de afgeleide van de exponentiële functie alsof $H$ een getal is, en daarbij komt er een factor $-iH/\hbar$ voor te staan; $H$ mag aan beide kanten van de exponentiële functie staan, maar niet rechts van $U_0$ (transcript, pagina's 2–3). De voorwaarde $U(t_0, t_0) = 1$ legt $U_0 = e^{iHt_0/\hbar}$ vast, dus (transcript, pagina 3)
+
+<Formula label="Tijdonafhankelijke hamiltoniaan" tex="U(t, t_0) = e^{-iH(t - t_0)/\hbar}" cite="reading2" at="eq. (2.45)" />
+
+Op een energie-eigentoestand (energy eigenstate) werkt een functie van $H$ als dezelfde functie van de eigenwaarde (eigenvalue), dus elke eigentoestand krijgt alleen de fase $e^{-iE_n(t - t_0)/\hbar}$, de regel die al sinds het begin van de quantummechanica (quantum mechanics) wordt gebruikt (transcript, pagina 3).
+
+## Geval 2: hamiltonianen die op verschillende tijdstippen commuteren
+
+Soms hangt $H$ van de tijd af, maar is $[H(t_1), H(t_2)] = 0$ voor alle tijdstippen. Een voorbeeld: een spin in een magnetisch veld met een vaste richting maar een veranderende sterkte, $H = -\gamma B_z(t)S_z$, omdat $S_z$ met zichzelf commuteert (transcript, pagina 4). Een magnetisch veld dat draait, zoals later bij magnetische resonantie (magnetic resonance), is niet van deze soort. De voor de hand liggende gok vervangt $Ht$ door een integraal (transcript, pagina's 4–5):
+
+<Formula label="Commuterende hamiltonianen" tex="U(t, t_0) = \exp\left(-\frac{i}{\hbar}\int_{t_0}^{t}H(t')\,dt'\right)" cite="reading2" at="eq. (2.46)" />
+
+Noem de exponent $R(t)$ om dit te controleren. Zijn afgeleide is de integrand bij de bovengrens, $\dot R = -iH(t)/\hbar$ (transcript, pagina 5; een vraag van een student erover, pagina 7). Differentiëren van de reeks $1 + R + \frac{1}{2}RR + \dots$ geeft termen als $\frac{1}{2}(\dot RR + R\dot R)$, en omdat $\dot R$ is opgebouwd uit $H(t)$ en $R$ uit $H$ op andere tijdstippen, commuteren ze: elke $\dot R$ schuift naar links, wat $\dot R\,e^R$ geeft (transcript, pagina 5; aantekeningen, vergelijkingen (2.47)–(2.50)). Dat is de evolutievergelijking.
+
+## Geval 3: het algemene geval
+
+Voor een algemene $H(t)$ is er een formeel antwoord, de **tijdgeordende exponentiële functie** (transcript, pagina's 5–6):
+
+<Formula label="Tijdgeordende exponentiële functie" tex="U(t, t_0) = 1 + \left(-\frac{i}{\hbar}\right)\int_{t_0}^{t}dt_1H(t_1) + \left(-\frac{i}{\hbar}\right)^2\int_{t_0}^{t}dt_1H(t_1)\int_{t_0}^{t_1}dt_2H(t_2) + \dots" cite="reading2" at="eq. (2.52)" />
+
+Vergeleken met de gewone exponentiële functie stopt de tweede integraal bij $t_1$, dus $t_1 > t_2$ en de latere hamiltoniaan staat altijd links; daardoor valt de factor $\frac{1}{2}$ weg, en zo verder bij hogere ordes. Het symbool $T$ dat voor de exponentiële functie wordt geschreven, is een opdracht die deze reeks betekent, geen operator (transcript, pagina 8). Term voor term differentiëren laat zien dat ze een oplossing van de vergelijking is, maar de reeks optellen lukt zelden in de praktijk; magnetische resonantie wordt op een andere manier opgelost, en de tijdgeordende exponentiële functie komt terug in 8.06 (transcript, pagina 7).
+
+## Het Heisenbergbeeld
+
+Begin met een Schrödingeroperator $A_S$ (zoals $\hat x$, $\hat p$, een spincomponent of de hamiltoniaan) en twee evoluerende toestanden $\alpha(t)$ en $\beta(t)$. Hun matrixelement kun je herschrijven met de toestanden op tijdstip 0 (transcript, pagina 9):
+
+<Formula label="Matrixelementen in twee beelden" tex="(\alpha(t), A_S\,\beta(t)) = (\alpha(0), U^\dagger(t, 0)\,A_S\,U(t, 0)\,\beta(0))" cite="reading2" at="eq. (3.1)" />
+
+De operator in het midden is de **Heisenbergoperator** (transcript, pagina's 9–10):
+
+<Formula label="Heisenbergoperator" tex="A_H(t) = U^\dagger(t, 0)\,A_S\,U(t, 0)" cite="reading2" at="eq. (3.2)" />
+
+Operatoren werken zo, van beide kanten, op operatoren; een operator die maar van één kant werkt, zou verdacht zijn (transcript, pagina 10). Eigenschappen (transcript, pagina's 10–14):
+
+- Bij $t = 0$ is $A_H = A_S$, omdat $U(0, 0) = 1$; de identiteit (identity) is in beide beelden dezelfde (aantekeningen, vergelijkingen (3.3)–(3.4)).
+- Producten gaan over: door $UU^\dagger = 1$ in te voegen volgt uit $C_S = A_SB_S$ dat $C_H = A_HB_H$, en hetzelfde geldt voor commutatoren (aantekeningen, vergelijkingen (3.5)–(3.7)). In het bijzonder
+
+<Formula label="De canonieke commutator op alle tijdstippen" tex="[\hat x_H(t), \hat p_H(t)] = i\hbar" cite="reading2" at="eq. (3.8)" />
+
+- De Heisenberghamiltoniaan is de Schrödingerhamiltoniaan waarin elke $\hat x$ en $\hat p$ is vervangen door zijn Heisenbergversie, $H_H(t) = H_S(\hat x_H(t), \hat p_H(t), t)$. Als de Schrödingerhamiltonianen op verschillende tijdstippen commuteren, commuteert $U$ ermee en is $H_H = H_S$: een opvallende uitspraak, want dezelfde functie van verschillende argumenten is gelijk (transcript, pagina's 12–13; aantekeningen, vergelijkingen (3.10)–(3.14)). Een student merkte terecht op dat elke operator die met de hamiltoniaan commuteert, in beide beelden dezelfde is (transcript, pagina's 11–12).
+- Verwachtingswaarden stemmen overeen: $(\psi(t), A_S\psi(t)) = (\psi(0), A_H(t)\psi(0))$, kort geschreven als $\langle A_S\rangle = \langle A_H\rangle$ (transcript, pagina's 13–14; aantekeningen, vergelijking (3.15)).
+
+## De Heisenbergbewegingsvergelijking
+
+Eerst $U$ en dan $A_H$ berekenen is vaak moeilijk, dus het helpt om in plaats daarvan een differentiaalvergelijking voor $A_H$ te hebben (transcript, pagina 14). Differentieer $U^\dagger A_SU$: de afgeleiden van $U$ en $U^\dagger$ komen uit de evolutievergelijking en haar geadjungeerde (adjoint), en de $U$'s maken van alle operatoren Heisenbergoperatoren; een Schrödingeroperator met expliciete tijdafhankelijkheid voegt een derde term toe (transcript, pagina's 14–15):
+
+<Formula label="Heisenbergbewegingsvergelijking (Heisenberg equation of motion)" tex="i\hbar\,\frac{d}{dt}A_H(t) = [A_H(t), H_H(t)] + i\hbar\left(\frac{\partial A_S}{\partial t}\right)_H" cite="reading2" at="eq. (3.22)" />
+
+Voor een operator zonder expliciete tijdafhankelijkheid blijft alleen de commutator over (aantekeningen, vergelijking (3.23)). Neem je verwachtingswaarden in de toestanden op tijdstip 0, dan krijg je $i\hbar\,\frac{d}{dt}\langle A\rangle = \langle[A, H]\rangle$, het resultaat uit college 10 (zie [de onbepaaldheidsrelatie](/courses/8-05/uncertainty-principle-energy-time)), nu in beide beelden (transcript, pagina's 16–17; aantekeningen, vergelijkingen (3.25)–(3.26)). Een tijdonafhankelijke operator is **behouden** (conserved) als hij met de hamiltoniaan commuteert. Dan is ook $[A_H, H_H] = 0$, en hangt de Heisenbergoperator helemaal niet van de tijd af (transcript, pagina 17; aantekeningen, vergelijkingen (3.27)–(3.28)).
+
+## De harmonische oscillator in het Heisenbergbeeld
+
+Voor $H = \hat p^2/2m + \frac{1}{2}m\omega^2\hat x^2$ heeft de Heisenberghamiltoniaan dezelfde vorm met Heisenbergoperatoren (transcript, pagina's 17–18). Alleen de kinetische term commuteert niet met $\hat x_H$, en alleen de potentiaalterm niet met $\hat p_H$, wat de klassieke vergelijkingen geeft (transcript, pagina's 18–19):
+
+<Formula label="Bewegingsvergelijkingen van de oscillator" tex="\frac{d\hat x_H}{dt} = \frac{1}{m}\hat p_H, \qquad \frac{d\hat p_H}{dt} = -m\omega^2\hat x_H \quad\Longrightarrow\quad \frac{d^2\hat x_H}{dt^2} = -\omega^2\hat x_H" cite="reading2" at="eqs. (3.36)–(3.39)" />
+
+De oplossing is $\hat x_H = \hat A\cos\omega t + \hat B\sin\omega t$ met constante operatoren, en $\hat p_H = m\,d\hat x_H/dt$. Bij $t = 0$ zijn de Heisenbergoperatoren gelijk aan de Schrödingeroperatoren, dus $\hat A = \hat x$ en $\hat B = \hat p/m\omega$ (transcript, pagina 20):
+
+<Formula label="Plaats en impuls in het Heisenbergbeeld" tex="\hat x_H(t) = \hat x\cos\omega t + \frac{\hat p}{m\omega}\sin\omega t, \qquad \hat p_H(t) = \hat p\cos\omega t - m\omega\,\hat x\sin\omega t" cite="reading2" at="eq. (3.44)" />
+
+Elke verwachtingswaarde van machten van $\hat x$ en $\hat p$ volgt nu met de toestanden op tijdstip 0. Ter controle: vul je deze in $H_H$ in, dan vallen de kruistermen $\hat p\hat x + \hat x\hat p$ weg en geeft $\cos^2 + \sin^2 = 1$ precies $H_S$ terug, zoals het hoort voor een tijdonafhankelijke hamiltoniaan (transcript, pagina's 20–21; aantekeningen, vergelijking (3.49)).
+
+## Uitgewerkt voorbeeld
+
+<WorkedExample title="Een constante kracht, en een uitdovend veld">
+<Problem>
+(a) Een deeltje ondervindt een constante kracht $F$: $H = \hat p^2/2m - F\hat x$. Los de Heisenbergvergelijkingen op voor $\hat x_H(t)$ en $\hat p_H(t)$, en controleer dat nog steeds $[\hat x_H, \hat p_H] = i\hbar$. (b) Een spin heeft $H(t) = \omega_0e^{-t/\tau}S_z$. Schrijf $U(t, 0)$ op, en bepaal de totale hoek waarover de spin om $z$ draait voor $t \to \infty$.
+</Problem>
+<Step title="(a) Bewegingsvergelijkingen">
+$i\hbar\,d\hat p_H/dt = [\hat p_H, -F\hat x_H] = -F(-i\hbar) = i\hbar F$, dus $d\hat p_H/dt = F$, de wet van Newton. En $d\hat x_H/dt = \hat p_H/m$, net als voor de oscillator.
+</Step>
+<Step title="(a) Oplossing">
+Met de operatoren gelijk aan $\hat x$ en $\hat p$ bij $t = 0$: $\hat p_H(t) = \hat p + Ft$ en $\hat x_H(t) = \hat x + \frac{\hat p}{m}t + \frac{F}{2m}t^2$. Dan is $[\hat x_H, \hat p_H] = [\hat x, \hat p] + \frac{t}{m}[\hat p, \hat p] = i\hbar$, omdat de getallen $Ft$ en $Ft^2/2m$ met alles commuteren.
+</Step>
+<Step title="(b) Een commuterende hamiltoniaan">
+$H$ is op elk tijdstip een veelvoud van $S_z$, dus geval 2 is van toepassing: $\int_0^t\omega_0e^{-t'/\tau}dt' = \omega_0\tau(1 - e^{-t/\tau})$, en $U(t, 0) = \exp\left(-\frac{i}{\hbar}\,\omega_0\tau(1 - e^{-t/\tau})\,S_z\right)$. Dit is een rotatie om $z$ over de hoek $\omega_0\tau(1 - e^{-t/\tau})$, die naar $\omega_0\tau$ gaat: een veld dat uitdooft, draait de spin maar over een eindige hoek.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $U$ voldoet aan $i\hbar\,dU/dt = HU$. Tijdonafhankelijke $H$: $U = e^{-iH(t - t_0)/\hbar}$. Commuterende $H(t)$: de exponent is de integraal van $H$. Algemene $H(t)$: een tijdgeordende exponentiële functie.
+- Heisenbergoperatoren $A_H = U^\dagger A_SU$ zijn gelijk aan $A_S$ bij $t = 0$, behouden alle producten en commutatoren (dus $[\hat x_H, \hat p_H] = i\hbar$) en geven dezelfde verwachtingswaarden met de toestanden op tijdstip 0.
+- Ze voldoen aan $i\hbar\,dA_H/dt = [A_H, H_H] + i\hbar(\partial A_S/\partial t)_H$; een operator die met de hamiltoniaan commuteert, is constant.
+- Voor de oscillator zijn de Heisenbergvergelijkingen de klassieke: $\hat x_H(t) = \hat x\cos\omega t + (\hat p/m\omega)\sin\omega t$, en $H_H = H_S$.

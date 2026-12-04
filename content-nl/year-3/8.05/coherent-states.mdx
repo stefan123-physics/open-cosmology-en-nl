@@ -1,0 +1,138 @@
+---
+translatedFrom: "f0e0e800c578"
+status: reviewed
+title: Coherente toestanden van de harmonische oscillator
+summary: "Energie-eigentoestanden (energy eigenstates) van de oscillator doen niets in de tijd, dus bouwt Zwiebach toestanden (states) die bewegen als klassieke deeltjes. De translatieoperator (translation operator) exp(−ip̂x₀/ħ) verschuift x̂ over x₀ en verplaatst golffuncties (wavefunctions); toegepast op de grondtoestand (ground state) geeft hij een coherente toestand (coherent state), een verschoven Gaussische functie (Gaussian) waarvan de energie ħω/2 is plus de klassieke veerenergie. In het Heisenbergbeeld (Heisenberg picture) oscilleert zijn plaats als x₀ cos ωt en veranderen zijn onbepaaldheden (uncertainties) nooit, dus de Gaussische functie beweegt zonder uit te lopen. In de energiebasis (energy basis) volgen de bezettingskansen (occupation probabilities) een Poissonverdeling (Poisson distribution) met gemiddelde x₀²/2d₀², waarbij d₀² = ħ/mω. De algemene coherente toestand exp(αa† − α*a), toegepast op de grondtoestand, is een eigentoestand van de annihilatieoperator (annihilation operator); het reële en het imaginaire deel van α geven de gemiddelde plaats en impuls, en in de tijd draait α eenvoudig als αe^(−iωt)."
+quiz:
+  - question: "Een coherente toestand is de grondtoestand van de oscillator, bij $t = 0$ verschoven naar $x_0$. Wat is $\\langle\\hat x\\rangle$ op tijdstip $t$?"
+    choices: ["$x_0\\cos\\omega t$", "$x_0$", "$x_0e^{-i\\omega t}$", "$0$"]
+    explanation: "Met $\\hat x_H(t) = \\hat x\\cos\\omega t + (\\hat p/m\\omega)\\sin\\omega t$ geven $\\langle\\hat x\\rangle = x_0$ en $\\langle\\hat p\\rangle = 0$ samen $x_0\\cos\\omega t$, de klassieke beweging."
+  - question: "Hoe zijn in een coherente toestand de kansen verdeeld om de verschillende energie-eigentoestanden aan te treffen?"
+    choices: ["Volgens een Poissonverdeling", "Uniform", "Als een Gaussische functie van de energie", "Allemaal in één niveau"]
+    explanation: "$|c_n|^2 = e^{-\\lambda}\\lambda^n/n!$ met $\\lambda = x_0^2/2d_0^2$, de Poissonverdeling met gemiddelde $\\lambda$."
+  - question: "Wat doet de annihilatieoperator met de coherente toestand met parameter $\\alpha$?"
+    choices: ["Hij vermenigvuldigt hem met $\\alpha$", "Hij verlaagt zijn aantal met één", "Hij geeft nul", "Hij vermenigvuldigt hem met $\\alpha^*$"]
+    explanation: "$a$ werkend op $e^{\\alpha a^\\dagger - \\alpha^*a}\\psi_0$ kan worden vervangen door de commutator, en die is $\\alpha$ maal dezelfde exponentiële functie: coherente toestanden zijn eigentoestanden van $a$."
+  - question: "Hoe verandert de parameter $\\alpha$ van een coherente toestand in de tijd?"
+    choices: ["$\\alpha \\to \\alpha e^{-i\\omega t}$: hij draait in het complexe vlak", "Hij blijft vast", "$\\alpha \\to \\alpha e^{-\\omega t}$: hij neemt af", "Hij groeit lineair"]
+    explanation: "Op een totale fase $e^{-i\\omega t/2}$ na is de toestand op tijdstip $t$ de coherente toestand met parameter $\\alpha e^{-i\\omega t}$; het reële en het imaginaire deel beschrijven de klassieke plaats en impuls."
+flashcards:
+  - front: "Translatieoperator"
+    back: "$T_{x_0} = e^{-i\\hat px_0/\\hbar}$: unitair, $T_{x_0}T_{y_0} = T_{x_0 + y_0}$, $T_{x_0}^\\dagger\\hat xT_{x_0} = \\hat x + x_0$, $T_{x_0}^\\dagger\\hat pT_{x_0} = \\hat p$; hij verplaatst golffuncties van $\\psi(x)$ naar $\\psi(x - x_0)$."
+  - front: "Coherente toestand gebouwd door verschuiving"
+    back: "$\\tilde\\psi = T_{x_0}\\psi_0$: $\\langle\\hat x\\rangle = x_0\\cos\\omega t$, $\\langle\\hat p\\rangle = -m\\omega x_0\\sin\\omega t$, $\\Delta x\\,\\Delta p = \\hbar/2$ op alle tijdstippen; energie $\\frac{1}{2}\\hbar\\omega + \\frac{1}{2}m\\omega^2x_0^2$."
+  - front: "Algemene coherente toestand"
+    back: "$\\psi_\\alpha = e^{\\alpha a^\\dagger - \\alpha^*a}\\psi_0$, $a\\psi_\\alpha = \\alpha\\psi_\\alpha$, $\\langle\\hat x\\rangle = \\sqrt{2}\\,d_0\\,\\text{Re}\\,\\alpha$, $\\langle\\hat p\\rangle = \\frac{\\sqrt{2}\\hbar}{d_0}\\text{Im}\\,\\alpha$, $\\langle\\hat N\\rangle = |\\alpha|^2$; in de tijd $\\alpha \\to \\alpha e^{-i\\omega t}$."
+leadsTo:
+  - "Geknepen toestanden, met een vooruitblik op fotontoestanden."
+---
+
+Energie-eigentoestanden van de oscillator zijn uitgesproken quantummechanisch: in een stationaire toestand (stationary state) is elke verwachtingswaarde (expectation value) constant, dus de plaats en de impuls van het deeltje "doen niets". **Coherente toestanden** zijn quantumtoestanden die bewegen als een klassiek deeltje aan een veer, en ze beschrijven het licht van lasers (transcript, pagina's 1–2 en 9). Het college bouwt ze op met de Heisenbergoperatoren (Heisenberg operators) van het vorige college (transcript, pagina's 1–23; aantekeningen hoofdstuk 6, paragraaf 4). Toestanden worden hier geschreven als $\psi$ met labels in plaats van als kets: $\psi_0$ is de grondtoestand, $\psi_n$ zijn de aantaltoestanden (number states), $\tilde\psi$ is de verschoven grondtoestand en $\psi_\alpha$ de algemene coherente toestand. (Het materiaal van MIT voor dit college bestaat uit het opgenomen college en de aantekeningen van Zwiebach; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## Herhaling: a en a† in het Heisenbergbeeld
+
+Omdat $a$ en $a^\dagger$ combinaties zijn van $\hat x$ en $\hat p$, hebben ze ook Heisenbergversies, en dat zijn gewoon fasen (transcript, pagina's 1–2): $a_H(t) = a\,e^{-i\omega t}$ en $a^\dagger_H(t) = a^\dagger e^{i\omega t}$. Invullen in $\hat x \propto a + a^\dagger$ geeft opnieuw $\hat x_H(t) = \hat x\cos\omega t + (\hat p/m\omega)\sin\omega t$.
+
+## De translatieoperator
+
+Definieer voor een reëel getal $x_0$ (transcript, pagina 3)
+
+<Formula label="Translatieoperator" tex="T_{x_0} = e^{-i\hat px_0/\hbar}" cite="reading2" at="eq. (4.1)" />
+
+Hij is unitair (unitary), omdat $i\hat px_0/\hbar$ anti-hermitisch (anti-Hermitian) is. Twee translaties commuteren en tellen op, $T_{x_0}T_{y_0} = T_{x_0 + y_0}$, zonder correctie van Baker, Campbell en Hausdorff, omdat beide exponenten alleen $\hat p$ bevatten; en $T_{x_0}^\dagger = T_{-x_0} = T_{x_0}^{-1}$ (transcript, pagina 3; aantekeningen, vergelijkingen (4.2)–(4.4)). Een operator werkt van beide kanten op een andere operator, en dan geldt (transcript, pagina 4; voor $\hat p$ aantekeningen, pagina 29)
+
+<Formula label="x en p verschuiven" tex="T_{x_0}^\dagger\,\hat x\,T_{x_0} = \hat x + x_0, \qquad T_{x_0}^\dagger\,\hat p\,T_{x_0} = \hat p" cite="reading2" at="eq. (4.5)" />
+
+Dit maakt de definitie fysisch: in de toestand $T_{x_0}\psi$ is de verwachtingswaarde van $\hat x$ gelijk aan $(\psi, T_{x_0}^\dagger\hat xT_{x_0}\psi) = (\psi, \hat x\psi) + x_0$. De toestand is over $x_0$ verplaatst (transcript, pagina's 4–5; aantekeningen, vergelijking (4.8)). Zo wordt ook een plaatstoestand (position state) bij $x_1$ een plaatstoestand bij $x_1 + x_0$, en wordt een golffunctie $\psi(x)$ de functie $\psi(x - x_0)$, dezelfde vorm naar rechts verschoven (transcript, pagina 5; aantekeningen, vergelijkingen (4.9)–(4.13)).
+
+## De coherente toestand bij t = 0
+
+Verschuif de grondtoestand (transcript, pagina 5):
+
+<Formula label="Coherente toestand" tex="\tilde\psi = T_{x_0}\,\psi_0 = e^{-i\hat px_0/\hbar}\,\psi_0" cite="reading2" at="eq. (4.14)" />
+
+Hij is geen plaatseigentoestand; hij is genormeerd (normalised) omdat $T_{x_0}$ unitair is, en zijn golffunctie is de Gaussische functie van de grondtoestand, verschoven naar $x_0$: $\psi_0(x - x_0)$ (transcript, pagina 6; aantekeningen, vergelijkingen (4.15)–(4.16)). Om een verwachtingswaarde te berekenen, breng je de translatieoperatoren naar de operator en neem je de verwachtingswaarde in de grondtoestand. Zo is $\langle\hat x\rangle = x_0$ en $\langle\hat p\rangle = 0$: op dit moment zit de toestand bij $x_0$ zonder te bewegen (transcript, pagina's 6–7). Voor de energie verandert alleen de potentiaalterm; de kruisterm bevat $\langle\hat x\rangle$ in de grondtoestand, en die is nul, dus (transcript, pagina 7)
+
+<Formula label="Energie van de coherente toestand" tex="\langle H\rangle = \frac{1}{2}\hbar\omega + \frac{1}{2}m\omega^2x_0^2" cite="reading2" at="eq. (4.23)" />
+
+een kleine quantumterm plus de klassieke energie van een veer die tot $x_0$ is uitgerekt. (Het transcript noemt dit "1/2 van k kwadraat ... x0 kwadraat"; de veerenergie is $\frac{1}{2}kx_0^2$ met $k = m\omega^2$.) Nog drie resultaten blijven over als oefening: $\langle\hat x^2\rangle = x_0^2 + \hbar/2m\omega$, $\langle\hat p^2\rangle = m\hbar\omega/2$ en $\langle\hat x\hat p + \hat p\hat x\rangle = 0$ (transcript, pagina 8; aantekeningen, vergelijkingen (4.29)–(4.33) en (4.36)). Op de vraag naar het verschuiven van aangeslagen toestanden (excited states) zei Zwiebach dat dat kan, maar ingewikkelder is, en dat alles te begrijpen is vanuit de verschoven grondtoestand (transcript, pagina 8).
+
+## Coherente tijdsevolutie
+
+De coherente toestand is geen energie-eigentoestand, dus hij verandert in de tijd. Een niet-stationaire toestand verandert meestal van vorm, zoals een vrij golfpakket (wave packet) uitloopt. Deze niet (transcript, pagina's 8–9). Gebruik de Heisenbergoperatoren, die de hele tijdafhankelijkheid bij de operator leggen (transcript, pagina's 9–10):
+
+<Formula label="Gemiddelde plaats en impuls" tex="\langle\hat x\rangle(t) = x_0\cos\omega t, \qquad \langle\hat p\rangle(t) = -m\omega x_0\sin\omega t = m\frac{d}{dt}\langle\hat x\rangle" cite="reading2" at="eqs. (4.26)–(4.28)" />
+
+precies de klassieke beweging. Voor de breedte kwadrateer je $\hat x_H(t)$: de term met $\hat x\hat p + \hat p\hat x$ verdwijnt, de $x_0^2\cos^2\omega t$ valt weg tegen het kwadraat van het gemiddelde, en wat overblijft is $\frac{\hbar}{2m\omega}(\cos^2\omega t + \sin^2\omega t)$ (transcript, pagina's 11–12):
+
+<Formula label="Constante onbepaaldheden" tex="(\Delta x)^2(t) = \frac{\hbar}{2m\omega}, \qquad (\Delta p)^2(t) = \frac{m\hbar\omega}{2}, \qquad \Delta x\,\Delta p = \frac{\hbar}{2}" cite="reading2" at="eqs. (4.38)–(4.42)" />
+
+De onbepaaldheidsrelatie (uncertainty principle) blijft op alle tijdstippen een gelijkheid, dus de toestand blijft dezelfde Gaussische functie, die **coherent** oscilleert zonder van vorm te veranderen (transcript, pagina 12).
+
+## De coherente toestand in de energiebasis
+
+Waarom gedraagt een superpositie (superposition) van energie-eigentoestanden zich zo goed? De oscillator heeft een natuurlijke lengte (transcript, pagina 13):
+
+<Formula label="Lengte van de oscillator" tex="d_0^2 = \frac{\hbar}{m\omega}" cite="reading2" at="eq. (4.43)" />
+
+in wezen de onbepaaldheid van de plaats in de grondtoestand, op $\sqrt{2}$ na (de aantekeningen noemen haar $d$). Als je $\hat p$ schrijft met $a$ en $a^\dagger$, wordt de exponent $\frac{x_0}{\sqrt{2}d_0}(a^\dagger - a)$, die al anti-hermitisch is, dus er verschijnt geen $i$ (transcript, pagina 13; aantekeningen, vergelijking (4.48)). Om het creatiedeel (creation part) en het annihilatiedeel te scheiden, gebruik je (transcript, pagina's 13–14)
+
+<Formula label="Formule van Baker, Campbell en Hausdorff, speciaal geval" tex="e^{X + Y} = e^Xe^Ye^{-\frac{1}{2}[X, Y]} \quad \text{als } [X, Y] \text{ commuteert met } X \text{ en } Y" cite="reading2" at="eq. (4.49)" />
+
+met $X$ het creatiedeel en $Y$ het annihilatiedeel, zodat de annihilatieoperatoren naast de grondtoestand staan en die vernietigen. Hun commutator is een getal, dus de formule is van toepassing, en (transcript, pagina 15)
+
+<Formula label="Coherente toestand uit creatieoperatoren" tex="\tilde\psi = e^{-x_0^2/4d_0^2}\,e^{\frac{x_0}{\sqrt{2}d_0}a^\dagger}\psi_0 = e^{-x_0^2/4d_0^2}\sum_{n=0}^{\infty}\frac{1}{\sqrt{n!}}\left(\frac{x_0}{\sqrt{2}d_0}\right)^n\psi_n" cite="reading2" at="eqs. (4.54)–(4.56)" />
+
+(In het transcript begint de som eerst bij $n = 1$ en wordt dat daarna verbeterd tot $n = 0$, pagina 17.) De kans op het $n$-de energieniveau is het kwadraat van de coëfficiënt (transcript, pagina 16):
+
+<Formula label="Poissonverdeling van de niveaus" tex="|c_n|^2 = e^{-\lambda}\,\frac{\lambda^n}{n!}, \qquad \lambda = \frac{x_0^2}{2d_0^2}" cite="reading2" at="eqs. (4.58)–(4.59)" />
+
+Dit is de **Poissonverdeling**, die bijvoorbeeld het aantal radioactieve vervallen in een vaste tijd telt; Zwiebach geeft toe dat hij het raadselachtig vindt dat ze hier opduikt (transcript, pagina's 16–17). De kansen tellen op tot $e^{-\lambda}e^\lambda = 1$, en het gemiddelde niveau is $\langle n\rangle = \lambda$, wat ook $\langle\hat N\rangle$ in de coherente toestand is (transcript, pagina's 17–18; aantekeningen, vergelijkingen (4.60)–(4.62)). Verschuif je de Gaussische functie dus over 1000 keer $d_0$, dan zijn niveaus rond een half miljoen bezet (het college zegt, losjes, een miljoen). De spreiding in de energie is (transcript, pagina 18)
+
+<Formula label="Onbepaaldheid van de energie" tex="\Delta E = \hbar\omega\,\frac{x_0}{\sqrt{2}\,d_0}" cite="reading2" at="eq. (4.69)" />
+
+(de $\sqrt{2}$ werd in het college eerst vergeten en daarna toegevoegd). Voor een "klassieke" coherente toestand, $x_0 \gg d_0$, omvat dit veel oscillatorniveaus; toch is het, vergeleken met de gemiddelde energie boven de grondtoestand, $\frac{1}{2}m\omega^2x_0^2$, dezelfde grote factor $x_0/d_0$ kleiner (op $\sqrt{2}$ na), dus de energie is relatief scherp (transcript, pagina's 18–19).
+
+## De algemene coherente toestand
+
+Een **complexe** parameter $\alpha$ toestaan geeft de nuttigste familie (transcript, pagina 19):
+
+<Formula label="Algemene coherente toestand" tex="\psi_\alpha = D(\alpha)\,\psi_0 = e^{\alpha a^\dagger - \alpha^*a}\,\psi_0" cite="reading2" at="eq. (4.74)" />
+
+$D(\alpha)$ is unitair omdat zijn exponent anti-hermitisch is, en een reële $\alpha = x_0/\sqrt{2}d_0$ geeft de verschoven grondtoestand terug. Omdat $a$ de toestand $\psi_0$ vernietigt, is $a\psi_\alpha$ gelijk aan de commutator van $a$ met de exponentiële functie, en die is $\alpha$ maal de exponentiële functie (transcript, pagina 20):
+
+<Formula label="Eigentoestand van de annihilatieoperator" tex="a\,\psi_\alpha = \alpha\,\psi_\alpha" cite="reading2" at="eq. (4.77)" />
+
+Er is een niet-hermitische operator "gediagonaliseerd", maar de gebruikelijke stellingen gelden niet: deze eigenvectoren (eigenvectors) met verschillende eigenwaarden zijn niet orthogonaal (orthogonal) en vormen geen orthonormale basis (orthonormal basis), zie transcript, pagina 20. Het reële en het imaginaire deel van $\alpha$ geven de gemiddelde plaats en impuls (transcript, pagina's 20–21):
+
+<Formula label="Wat α vastlegt" tex="\langle\hat x\rangle = \sqrt{2}\,d_0\,\text{Re}\,\alpha, \qquad \langle\hat p\rangle = \frac{\sqrt{2}\,\hbar}{d_0}\,\text{Im}\,\alpha" cite="reading2" at="eqs. (4.80)–(4.82)" />
+
+Een complexe $\alpha$ bepaalt dus waar de Gaussische functie staat en geeft haar ook een tik. In de tijd kan $e^{-iHt/\hbar}$ door de exponentiële functie heen worden geschoven, waarbij $a$ en $a^\dagger$ Heisenbergoperatoren op tijdstip $-t$ worden, en (transcript, pagina's 22–23)
+
+<Formula label="Tijdsevolutie van een coherente toestand" tex="\psi_\alpha(t) = e^{-i\omega t/2}\,\psi_{\beta}, \qquad \beta = \alpha e^{-i\omega t}" cite="reading2" at="eq. (4.93)" />
+
+Op een totale fase na blijft de toestand coherent en **draait** zijn parameter in het complexe vlak (complex plane) met hoekfrequentie (angular frequency) $\omega$: het punt $(\text{Re}\,\alpha, \text{Im}\,\alpha)$ beschrijft de klassieke baan in (geschaalde) plaats en impuls.
+
+## Uitgewerkt voorbeeld
+
+<WorkedExample title="Een coherente toestand met $\alpha = 1 + 2i$">
+<Problem>
+Bepaal voor $\psi_\alpha$ met $\alpha = 1 + 2i$ de grootheden $\langle\hat x\rangle$ en $\langle\hat p\rangle$ uitgedrukt in $d_0$, het gemiddelde aantal $\langle\hat N\rangle = |\alpha|^2$ en zijn spreiding $\Delta N = |\alpha|$, de kans om de grondtoestand aan te treffen, en de gemiddelde plaats en impuls een kwart periode later, bij $\omega t = \pi/2$.
+</Problem>
+<Step title="Plaats en impuls">
+$\langle\hat x\rangle = \sqrt{2}\,d_0 \times 1 = \sqrt{2}\,d_0$ en $\langle\hat p\rangle = \frac{\sqrt{2}\hbar}{d_0} \times 2 = \frac{2\sqrt{2}\,\hbar}{d_0}$: naar rechts verschoven en naar rechts bewegend.
+</Step>
+<Step title="Bezetting">
+$\langle\hat N\rangle = |\alpha|^2 = 1 + 4 = 5$ en $\Delta N = \sqrt{5} \approx 2.24$ (aantekeningen, vergelijkingen (4.96)–(4.99)). De niveaus zijn Poissonverdeeld met gemiddelde 5 (aantekeningen, vergelijking (4.94) geeft de ontwikkeling voor complexe $\alpha$), dus de grondtoestand heeft kans $e^{-5} \approx 0.0067$.
+</Step>
+<Step title="Een kwart periode later">
+$\alpha e^{-i\pi/2} = (1 + 2i)(-i) = 2 - i$. Dus $\langle\hat x\rangle = 2\sqrt{2}\,d_0$ en $\langle\hat p\rangle = -\frac{\sqrt{2}\hbar}{d_0}$: het deeltje is al voorbij zijn keerpunt (turning point), bij $\omega t = \arctan 2 \approx 63.4°$ en op de amplitude $\sqrt{2}\,d_0|\alpha| = \sqrt{10}\,d_0 \approx 3.16\,d_0$, en beweegt terug naar het midden, zoals een klassieke oscillator. $|\alpha|$ en dus $\langle\hat N\rangle$ zijn niet veranderd.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $T_{x_0} = e^{-i\hat px_0/\hbar}$ is unitair, verschuift $\hat x$ over $x_0$ en verplaatst golffuncties over $x_0$.
+- De coherente toestand $T_{x_0}\psi_0$ is de verschoven Gaussische functie, met energie $\frac{1}{2}\hbar\omega + \frac{1}{2}m\omega^2x_0^2$; in de tijd is $\langle\hat x\rangle = x_0\cos\omega t$, terwijl $\Delta x$ en $\Delta p$ op hun minimale waarden blijven.
+- In de energiebasis volgen de kansen van de niveaus een Poissonverdeling met gemiddelde $x_0^2/2d_0^2$, $d_0^2 = \hbar/m\omega$; de spreiding in de energie omvat veel niveaus, maar is klein vergeleken met de energie.
+- De algemene coherente toestand $e^{\alpha a^\dagger - \alpha^*a}\psi_0$ voldoet aan $a\psi_\alpha = \alpha\psi_\alpha$; $\text{Re}\,\alpha$ en $\text{Im}\,\alpha$ geven de gemiddelde plaats en impuls, en $\alpha$ draait als $\alpha e^{-i\omega t}$.
