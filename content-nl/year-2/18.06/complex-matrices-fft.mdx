@@ -1,0 +1,120 @@
+---
+translatedFrom: "8d74a2d1241b"
+status: reviewed
+title: "Complexe matrices en de snelle Fouriertransformatie"
+summary: "Voor complexe vectoren z in Cⁿ is zᵀz de verkeerde lengte: voor z = (1, i) geeft het 1 + i² = 0. De juiste lengte in het kwadraat is z̄ᵀz = |z₁|² + ⋯ + |zₙ|², geschreven als zᴴz (H van Hermite: transponeren en conjugeren tegelijk); (1, i) heeft lengte √2. Het inproduct is yᴴx. Symmetrisch wordt hermitisch, Aᴴ = A (een reële diagonaal, met de elementen 3 + i en 3 − i aan weerszijden ervan); zulke matrices hebben reële eigenwaarden en loodrechte eigenvectoren. Orthonormale kolommen betekenen nu qᵢᴴqⱼ = 0 of 1, dat wil zeggen QᴴQ = I, en een vierkante Q van die soort is unitair. De Fouriermatrix Fₙ heeft de elementen Wⁱʲ (i, j van 0 tot n − 1), met W = e^(2πi/n), de eerste n-de machtswortel uit 1 op de eenheidscirkel; voor n = 4 is W = i. Haar kolommen zijn orthogonaal, elk met lengte √n, dus Fₙ⁻¹ is Fₙᴴ/n. De snelle Fouriertransformatie berust op W₆₄² = W₃₂: F₆₄ = [I D; I −D] [F₃₂ 0; 0 F₃₂] P, waarin P de even componenten vóór de oneven zet en D = diag(1, W, …, W³¹). Door de splitsing te herhalen dalen de kosten van vermenigvuldigen met Fₙ van n² naar ½n log₂ n: voor n = 1024 ongeveer 5 · 1024 in plaats van 1024², een factor van ongeveer 200."
+quiz:
+  - question: "Wat is de lengte van $z = (1, i)$ in $\\mathbf{C}^2$?"
+    choices: ["$\\sqrt2$", "$0$", "$2$", "$1 + i$"]
+    explanation: "$z^Hz = \\bar1\\cdot1 + \\bar i\\cdot i = 1 + (-i)(i) = 2$, dus de lengte is $\\sqrt2$. Gewoon $z^Tz = 1 + i^2 = 0$ zou fout zijn."
+  - question: "Welke matrix is hermitisch?"
+    choices: ["$\\begin{pmatrix} 2 & 3 + i \\\\ 3 - i & 5 \\end{pmatrix}$", "$\\begin{pmatrix} 2 & 3 + i \\\\ 3 + i & 5 \\end{pmatrix}$", "$\\begin{pmatrix} i & 1 \\\\ 1 & i \\end{pmatrix}$", "$\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$"]
+    explanation: "$A^H = A$ vraagt reële diagonaalelementen en geconjugeerden aan weerszijden van de diagonaal."
+  - question: "Wat is $W$ in de Fouriermatrix $F_8$, voor $n = 8$?"
+    choices: ["$e^{8\\pi i}$", "$i$", "$e^{2\\pi i/8}$, een achtste van de omtrek van de eenheidscirkel", "$2\\pi/8$"]
+    explanation: "$W = e^{2\\pi i/n}$, dus $W^8 = 1$. Voor $n = 4$ zou het $e^{i\\pi/2} = i$ zijn."
+  - question: "Waarom heeft de FFT maar ongeveer $\\frac12 n\\log_2 n$ vermenigvuldigingen nodig?"
+    choices: ["Omdat $F_n$ uiteenvalt in twee Fouriermatrices van halve grootte plus een goedkope diagonale correctie, en de splitsing zich $\\log_2 n$ keer herhaalt", "Omdat $F_n$ veel elementen gelijk aan nul heeft", "Omdat $F_n$ diagonaal is", "Omdat $F_n^{-1} = F_n$"]
+    explanation: "Elk niveau kost $n/2$ vermenigvuldigingen (de diagonaalmatrix $D$), en er zijn $\\log_2 n$ niveaus. $F_n$ zelf heeft geen elementen gelijk aan nul."
+flashcards:
+  - front: "Lengte en inproduct in $\\mathbf{C}^n$"
+    back: "$\\|z\\|^2 = z^Hz = |z_1|^2 + \\cdots + |z_n|^2$; inproduct $y^Hx$. $H$ = geconjugeerde getransponeerde."
+  - front: "Hermitisch en unitair"
+    back: "Hermitisch: $A^H = A$ (reële eigenwaarden, loodrechte eigenvectoren). Unitair: vierkant met $Q^HQ = I$."
+  - front: "Fouriermatrix"
+    back: "$(F_n)_{jk} = W^{jk}$, $j, k = 0, \\dots, n - 1$, $W = e^{2\\pi i/n}$. Orthogonale kolommen met lengte $\\sqrt n$: $F_n^{-1} = F_n^H/n$."
+  - front: "Stap van de FFT"
+    back: "$F_{64} = \\begin{pmatrix} I & D \\\\ I & -D \\end{pmatrix}\\begin{pmatrix} F_{32} & 0 \\\\ 0 & F_{32} \\end{pmatrix}P$: even en oneven, twee halve transformaties, een diagonale correctie. Kosten $\\frac12n\\log_2n$."
+leadsTo:
+  - "Terug naar reële matrices: positief definiete matrices en minima."
+---
+
+Complexe getallen zijn de cursus binnengeslopen omdat een reële matrix complexe eigenwaarden (eigenvalues) en eigenvectoren (eigenvectors) kan hebben (transcript, pagina 1). Dit college zegt wat er verandert als vectoren en matrices complex zijn, en gaat dan over naar de belangrijkste complexe matrix, de **Fouriermatrix** (Fourier matrix), en de **snelle Fouriertransformatie** (fast Fourier transform, FFT), die de $n^2$ vermenigvuldigingen voor een volle $n \times n$-matrix terugbrengt tot ongeveer $n\log_2n$ en "alles veranderde" (pagina's 1–2).
+
+## Lengte van een complexe vector
+
+Een vector $z = (z_1, \dots, z_n)$ met complexe componenten ligt in $\mathbf{C}^n$, de complexe $n$-dimensionale ruimte (pagina 2). De oude $z^Tz$ deugt niet. Voor $z = (1, i)$ geeft het $1 + i^2 = 0$, en die vector heeft geen lengte nul (pagina's 2–3). Elke component moet met haar complex geconjugeerde (complex conjugate) vermenigvuldigd worden, $\bar z_1z_1 = |z_1|^2$, zoals op de pagina over [symmetrische matrices](/courses/18-06/symmetric-matrices-positive-definite) (pagina 3):
+
+<Formula label="Lengte in het kwadraat" tex="\|z\|^2 = \bar z^Tz = z^Hz = |z_1|^2 + |z_2|^2 + \cdots + |z_n|^2" cite="reading1" at="pp. 3–5" />
+
+Voor $(1, i)$: $1 \cdot 1 + (-i)(i) = 1 + 1 = 2$, dus de lengte is $\sqrt2$, niet nul (pagina 4). De boodschap: **telkens als we transponeren, conjugeren we ook**. Eén symbool doet beide, $H$, naar Hermite (die de H niet uitsprak); $z^H$ lees je als "$z$ hermitisch" (pagina 4). Het inproduct (inner product) volgt (pagina 4):
+
+<Formula label="Inproduct" tex="y^Hx = \bar y_1x_1 + \cdots + \bar y_nx_n" cite="reading1" at="p. 4" />
+
+Het is meestal een complex getal, maar het inproduct van $z$ met zichzelf is zijn lengte in het kwadraat (length squared; pagina 4).
+
+## Hermitische en unitaire matrices
+
+**Symmetrisch wordt hermitisch** (Hermitian; pagina's 5–6). Voor complexe matrices is de juiste versie van $A^T = A$ de voorwaarde $\bar A^T = A$, geschreven als $A^H = A$. De diagonaal moet reëel zijn, en elementen aan weerszijden van de diagonaal zijn elkaars geconjugeerden. Het voorbeeld van Strang (pagina 5):
+
+<Formula label="Een hermitische matrix" tex="A = \begin{pmatrix} 2 & 3 + i \\ 3 - i & 5 \end{pmatrix} = A^H" cite="reading1" at="p. 5" />
+
+Hermitische matrices hebben reële eigenwaarden en loodrechte eigenvectoren (pagina 6).
+
+**Orthogonaal wordt unitair** (unitary; pagina's 6–7). Orthonormale vectoren (orthonormal vectors) $q_1, \dots, q_n$ voldoen nu, met de geconjugeerde in het inproduct, aan (pagina 6)
+
+<Formula label="Complexe orthonormale vectoren" tex="q_i^Hq_j = \begin{cases} 0 & i \neq j \\ 1 & i = j \end{cases} \qquad\Longleftrightarrow\qquad Q^HQ = I" cite="reading1" at="pp. 6–7" />
+
+Een vierkante matrix met zulke kolommen heet **unitair** in plaats van orthogonaal (pagina 7). Het leerboek heeft een kort woordenboek tussen de reële woorden voor $\mathbf{R}^n$ en de complexe voor $\mathbf{C}^n$ (pagina 7).
+
+## De Fouriermatrix
+
+Elektrotechnici tellen vanaf nul, en dit halfuur doet Strang dat ook (pagina 8). De $n \times n$-Fouriermatrix heeft een eerste kolom van enen en daarna kolommen van machten van één getal $W$ (pagina's 8–9):
+
+<Formula label="Fouriermatrix" tex="F_n = \begin{pmatrix} 1 & 1 & 1 & \cdots & 1 \\ 1 & W & W^2 & \cdots & W^{n-1} \\ 1 & W^2 & W^4 & \cdots & W^{2(n-1)} \\ \cdots & \cdots & \cdots & \cdots & \cdots \\ 1 & W^{n-1} & W^{2(n-1)} & \cdots & W^{(n-1)^2} \end{pmatrix}, \qquad (F_n)_{jk} = W^{jk}" cite="reading1" at="pp. 8–9" />
+
+De indices lopen van $0$ tot $n - 1$ (pagina 9). (Strang zegt dat de derde kolom eindigt op "$W$ tot de twee $n - 1$"; de exponent is $2(n - 1)$.) De matrix is symmetrisch in de oude, niet helemaal juiste betekenis, en vol: geen enkel element is nul (pagina 9). $W$ is het bijzondere getal waarvan de $n$-de macht 1 is (pagina 10):
+
+<Formula label="De eenheidswortel" tex="W = e^{2\pi i/n} = \cos\frac{2\pi}{n} + i\sin\frac{2\pi}{n}, \qquad W^n = 1" cite="reading1" at="p. 10" />
+
+Het ligt op de eenheidscirkel (unit circle), op $1/n$ van de omtrek. Voor machten is de poolvorm (polar form) de nuttige: $W^{10} = e^{20\pi i/n}$ meteen (pagina 10). Voor $n = 6$ ligt $W$ bij $60°$, en zijn machten $W^2, \dots, W^6 = 1$ lopen de cirkel rond: de zes zesdemachtswortels uit één (sixth roots of one), waarvan $W$ de **primitieve** (primitive) is (pagina's 10–11). Voor $n = 4$ is $W = e^{i\pi/2} = i$, en de exponent is het rijnummer maal het kolomnummer (pagina's 11–12):
+
+<Formula label="Vier bij vier" tex="F_4 = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & i & i^2 & i^3 \\ 1 & i^2 & i^4 & i^6 \\ 1 & i^3 & i^6 & i^9 \end{pmatrix} = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & i & -1 & -i \\ 1 & -1 & 1 & -1 \\ 1 & -i & -1 & i \end{pmatrix}" cite="reading1" at="pp. 11–12" />
+
+Vermenigvuldigen met $F_4$ of met $F_4^{-1}$ is de Fouriertransformatie in vier punten of haar inverse (pagina 12). Strang vermoedt dat Fourier de inverse kende, en dat wat Fourier niet opmerkte (hij denkt dat Gauss het wel opmerkte, zonder er een punt van te maken), is dat $F_n$ ontbindt in factoren met veel nullen (pagina's 12–13).
+
+**Orthogonale kolommen** (pagina's 13–14). Neem de tweede en de vierde kolom (Strang noemt ze eerst "twee en vier" en telt dan vanaf nul: één en drie). Zonder conjugeren zijn de producten $1 + 1 + 1 + 1$, niet nul. Met de geconjugeerde veranderen de $i$ en $-i$ van teken en is de som nul: de kolommen staan loodrecht op elkaar (pagina's 13–14). Elke kolom heeft lengte in het kwadraat $1 + 1 + 1 + 1 = 4$, dus delen door 2 maakt ze orthonormaal (pagina 14):
+
+<Formula label="Inverse van $F_4$" tex="\left(\tfrac12F_4\right)^H\left(\tfrac12F_4\right) = I, \qquad F_4^{-1} = \tfrac14F_4^H" cite="reading1" at="p. 14" />
+
+Alles wat goed is aan $F_4$, geldt dus ook voor haar inverse, die gewoon haar geconjugeerde getransponeerde (conjugate transpose) is, geschaald (pagina 14). (Strang houdt de $\frac12$ binnen de matrix en zegt dat de inverse de geconjugeerde getransponeerde is; de $\frac14$ hierboven is die bewering voor $F_4$ zelf.) Hetzelfde geldt voor elke $n$: de kolommen van $F_n$ zijn orthogonaal met lengte in het kwadraat $n$, dus $F_n^{-1} = F_n^H/n$; Strang laat het zien voor $n = 4$.
+
+## De snelle Fouriertransformatie
+
+De sleutel is een verband tussen $F_{64}$ en de half zo grote $F_{32}$, zoals tussen $F_6$ en $F_3$ of $F_8$ en $F_4$ (pagina 15). $W_{64}$ ligt op $\frac{1}{64}$ van de omtrek van de cirkel; kwadrateren verdubbelt de hoek (pagina 15):
+
+<Formula label="De wortel kwadrateren" tex="W_{64}^2 = W_{32}" cite="reading1" at="p. 15" />
+
+Dus kan $F_{64}$ opgebouwd worden uit twee exemplaren van $F_{32}$ met twee correctiefactoren (fix-up factors; pagina's 15–16):
+
+<Formula label="Factorisatie van de FFT" tex="F_{64} = \begin{pmatrix} I & D \\ I & -D \end{pmatrix}\begin{pmatrix} F_{32} & 0 \\ 0 & F_{32} \end{pmatrix}P, \qquad D = \begin{pmatrix} 1 & & & \\ & W & & \\ & & \ddots & \\ & & & W^{31} \end{pmatrix}" cite="reading1" at="pp. 15–16" />
+
+Hier is $W = W_{64}$. $P$ is de even-onevenpermutatie (odd–even permutation): ze zet de componenten met een even nummer, $x_0, x_2, x_4, \dots$, voorop en de oneven $x_1, x_3, \dots$ daarachter, wat niets kost (pagina 16). De middelste factor bestaat voor de helft uit nullen: twee transformaties van $32 \times 32$ kosten $2 \cdot 32^2$ in plaats van $64^2$ (pagina's 16–17). De correctie kost de 32 vermenigvuldigingen met $D$; de $I$'s kosten niets (pagina 16). Strang controleert de algebra hier niet; het komt erop neer dat sommen goed uitkomen (pagina 17).
+
+**Recursie** (recursion; pagina's 17–18). Elke $F_{32}$ splitst op dezelfde manier in twee $F_{16}$'s, en de permutaties samen sorteren de vector in even-even ($x_0, x_4, x_8, \dots$), even-oneven enzovoort (pagina 17). Helemaal omlaag gaan van 64 naar 32, 16, 8, 4, 2 en 1 kost zes stappen, $\log_2 64$, en de correctie op elk niveau kost 32, de helft van 64 (pagina 18):
+
+<Formula label="Kosten van de FFT" tex="n^2 \quad\text{teruggebracht tot}\quad \tfrac12\,n\log_2n" cite="reading1" at="pp. 18–19" />
+
+Voor $n = 2^{10} = 1024$: $n^2$ is meer dan een miljoen, terwijl $\frac12 \cdot 1024 \cdot 10 = 5 \cdot 1024$. Dat is een verkleining met een factor van ongeveer 200, "alleen door de matrix op de juiste manier te ontbinden" (pagina 19). Het draaide allemaal om een bijzondere matrix met orthogonale kolommen (pagina 19).
+
+<WorkedExample title="Complexe lengten en het aantal bewerkingen van een FFT">
+<Problem>
+(a) Bepaal de lengte van $z = (2 - i, 1 + 3i)$. (b) Laat zien dat $B = \begin{pmatrix} 1 & 2 + i \\ 2 - i & 5 \end{pmatrix}$ hermitisch is en bepaal haar eigenwaarden. (c) Hoeveel sneller is de FFT dan gewoon vermenigvuldigen voor $n = 4096$?
+</Problem>
+<Step title="(a) Lengte">
+$z^Hz = |2 - i|^2 + |1 + 3i|^2 = (4 + 1) + (1 + 9) = 15$, dus $\|z\| = \sqrt{15}$. (Gewoon $z^Tz = (2 - i)^2 + (1 + 3i)^2 = (3 - 4i) + (-8 + 6i) = -5 + 2i$, niet eens reëel.)
+</Step>
+<Step title="(b) Hermitisch">
+De diagonaal $1, 5$ is reëel, en $2 + i$, $2 - i$ zijn elkaars geconjugeerden, dus $B^H = B$. Spoor $6$, determinant $5 - (2 + i)(2 - i) = 5 - 5 = 0$: $\lambda^2 - 6\lambda = 0$, eigenwaarden $0$ en $6$, beide reëel, zoals beloofd.
+</Step>
+<Step title="(c) Tellen">
+$n = 2^{12}$: $n^2 = 16\,777\,216$, terwijl $\frac12n\log_2n = \frac12 \cdot 4096 \cdot 12 = 24\,576$. De FFT is ongeveer $683$ keer zo snel.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- In $\mathbf{C}^n$: transponeer en conjugeer tegelijk. $\|z\|^2 = z^Hz$, inproduct $y^Hx$.
+- Hermitisch, $A^H = A$, vervangt symmetrisch; unitair, $Q^HQ = I$, vervangt orthogonaal.
+- $F_n$ heeft de elementen $W^{jk}$, $W = e^{2\pi i/n}$; haar kolommen zijn orthogonaal met lengte $\sqrt n$, dus $F_n^{-1} = F_n^H/n$.
+- FFT: $F_{2m}$ = (correctie met $I$, $\pm D$) × (twee $F_m$) × (even-onevenpermutatie). Kosten $\frac12n\log_2n$ in plaats van $n^2$.

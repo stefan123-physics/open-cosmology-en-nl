@@ -3486,3 +3486,19 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | cross term | de kruisterm | | 18-06-problem-set-6 |
 | right triangle | de rechthoekige driehoek | | 18-06-problem-set-6 |
 | trace in `\operatorname{trace}` | left in English | parity.py allows changes only inside `\text{}`; in prose and `\text{}` it is "het spoor" | eigenvalues-and-eigenvectors |
+
+## Additions (Account A, 2026-12-04, 18.06 Lectures 25 to 27)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| upper-left (sub)determinants | de deeldeterminanten linksboven / de determinanten linksboven | | symmetric-matrices-positive-definite |
+| positive definiteness | de positieve definietheid | | symmetric-matrices-positive-definite |
+| the spectral theorem / principal axis theorem | de spectraalstelling / de hoofdassenstelling | as in 8.05 | symmetric-matrices-positive-definite |
+| conjugate transpose / Hermitian / unitary | de geconjugeerde getransponeerde / hermitisch / unitair | as in 8.05 | complex-matrices-fft |
+| the sixth roots of one | de zesdemachtswortels uit één | | complex-matrices-fft |
+| fix-up factors | de correctiefactoren | | complex-matrices-fft |
+| completing the square | kwadraatafsplitsen | as in 18.02 | positive-definite-matrices-minima |
+| bowl / saddle | de kom / het zadel | | positive-definite-matrices-minima |
+| second-difference matrix | de matrix van tweede differenties | never the hyphenated "tweede-differentiematrix" | positive-definite-matrices-minima |
+| major / middle / minor axis | de lange / middelste / korte as | settles the "?" of the main list for 18.06 | positive-definite-matrices-minima |
+| lopsided football | een ongelijkmatig platgedrukte rugbybal | all three axes differ | positive-definite-matrices-minima |

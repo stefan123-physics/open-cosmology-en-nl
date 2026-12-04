@@ -1,0 +1,123 @@
+---
+translatedFrom: "95707794036d"
+status: reviewed
+title: "Symmetrische matrices en positieve definietheid"
+summary: "Een reële symmetrische matrix (A = Aᵀ) heeft reële eigenwaarden, haar eigenvectoren kunnen loodrecht op elkaar gekozen worden (bij een herhaalde eigenwaarde is er een heel vlak om uit te kiezen), en er is een volledig stel eigenvectoren. Gemaakt tot eenheidsvectoren vormen ze een orthogonale matrix Q, zodat A = SΛS⁻¹ overgaat in A = QΛQᵀ: de spectraalstelling, of in de mechanica de hoofdassenstelling. Waarom reëel: neem in Ax = λx de complex geconjugeerde en transponeer, dan krijg je x̄ᵀA = λ̄x̄ᵀ (dit gebruikt A = Aᵀ en dat A reëel is), vermenigvuldig met x en vergelijk met x̄ᵀAx = λx̄ᵀx; omdat x̄ᵀx = |x₁|² + ⋯ + |xₙ|² > 0, is λ = λ̄. Voor complexe matrices hebben de goede (reële eigenwaarden, loodrechte eigenvectoren) Āᵀ = A. Uitgeschreven is A = λ₁q₁q₁ᵀ + λ₂q₂q₂ᵀ + ⋯: een combinatie van loodrechte projectiematrices. Voor een symmetrische matrix zijn de tekens van de pivotelementen de tekens van de eigenwaarden: evenveel positieve pivotelementen als positieve eigenwaarden, een veilige manier om ze te tellen. Positief definiete matrices zijn de symmetrische matrices met alle eigenwaarden positief, of gelijkwaardig alle pivotelementen positief, of gelijkwaardig alle deeldeterminanten linksboven positief. Het voorbeeld van Strang, (5 2; 2 3), heeft pivotelementen 5 en 11/5, deeldeterminanten 5 en 11 en eigenwaarden 4 ± √5; (−1 0; 0 −3) heeft een positieve determinant, maar is niet positief definiet."
+quiz:
+  - question: "Welke factorisatie heeft elke reële symmetrische matrix?"
+    choices: ["$A = LU$ met altijd $L = U^T$", "$A = S\\Lambda S^{-1}$ met een complexe $\\Lambda$", "$A = Q\\Lambda Q^T$ met $Q$ orthogonaal en $\\Lambda$ reëel en diagonaal", "$A = QR$ met $R$ diagonaal"]
+    explanation: "De spectraalstelling: reële eigenwaarden in $\\Lambda$ en orthonormale eigenvectoren in $Q$, dus $S^{-1} = Q^{-1} = Q^T$."
+  - question: "Waarom mogen we in het bewijs dat $\\lambda$ reëel is, $\\bar x^Tx$ wegdelen?"
+    choices: ["Omdat $x$ reëel is", "Omdat per definitie $\\bar x^Tx = 1$", "Omdat $A$ inverteerbaar is", "Omdat $\\bar x^Tx = |x_1|^2 + \\cdots + |x_n|^2 > 0$ voor $x \\neq 0$"]
+    explanation: "Elke $\\bar x_ix_i = a^2 + b^2$ voor $x_i = a + ib$: de imaginaire delen vallen tegen elkaar weg en de som is positief."
+  - question: "Een symmetrische $4 \\times 4$-matrix heeft de pivotelementen $3, -1, 2, 5$. Hoeveel van haar eigenwaarden zijn positief?"
+    choices: ["4", "1", "Dat is niet te weten zonder ze te berekenen", "3"]
+    explanation: "Bij symmetrische matrices komen de tekens van de pivotelementen overeen met de tekens van de eigenwaarden: drie positieve pivotelementen, drie positieve eigenwaarden."
+  - question: "Waarom is $\\begin{pmatrix} -1 & 0 \\\\ 0 & -3 \\end{pmatrix}$ niet positief definiet, hoewel haar determinant positief is?"
+    choices: ["Ze is niet symmetrisch", "Haar eerste deeldeterminant linksboven, $-1$, is negatief", "Haar spoor is nul", "Haar determinant is te klein"]
+    explanation: "Alle deeldeterminanten linksboven moeten positief zijn, niet alleen de hele. Hier zijn de pivotelementen en de eigenwaarden $-1$ en $-3$."
+flashcards:
+  - front: "Spectraalstelling"
+    back: "Een reële symmetrische $A$ heeft reële eigenwaarden en orthonormale eigenvectoren: $A = Q\\Lambda Q^T = \\lambda_1q_1q_1^T + \\cdots + \\lambda_nq_nq_n^T$."
+  - front: "Lengte in het kwadraat van een complexe vector"
+    back: "$\\bar x^Tx = |x_1|^2 + \\cdots + |x_n|^2$, niet $x^Tx$."
+  - front: "Goede complexe matrices"
+    back: "$\\bar A^T = A$: reële eigenwaarden en loodrechte eigenvectoren, de complexe versie van symmetrisch."
+  - front: "Pivotelementen en eigenwaarden van een symmetrische matrix"
+    back: "Dezelfde tekens: het aantal positieve pivotelementen is gelijk aan het aantal positieve eigenwaarden. Hun producten zijn allebei gelijk aan $\\det A$ (zonder rijverwisselingen)."
+  - front: "Positief definiet (drie gelijkwaardige criteria)"
+    back: "Symmetrisch met alle eigenwaarden $> 0$; of alle pivotelementen $> 0$; of alle deeldeterminanten linksboven $> 0$."
+leadsTo:
+  - "Complexe matrices: de lengte x̄ᵀx en de hermitische matrices Āᵀ = A die je hier tegenkomt, daarna de Fouriermatrix."
+  - "Positief definiete matrices, vervolg: de criteria, de kwadratische vorm xᵀAx en minima."
+---
+
+Symmetrische matrices (symmetric matrices), $A = A^T$, zijn "de belangrijkste klasse" van matrices (transcript, pagina 1). Nu je hebt geleerd een matrix te bekijken via haar [eigenwaarden en eigenvectoren](/courses/18-06/diagonalization-and-powers), is de vraag bij elke bijzondere soort wat die soort erover zegt, zoals Markovmatrices (Markov matrices) altijd de eigenwaarde (eigenvalue) 1 hebben (pagina 1).
+
+## Reële eigenwaarden, loodrechte eigenvectoren
+
+De twee hoofdfeiten voor een reële symmetrische matrix (pagina 1):
+
+1. de **eigenwaarden zijn reëel** (dus de complexe eigenwaarden van rotaties kunnen niet voorkomen);
+2. de **eigenvectoren** (eigenvectors) **staan loodrecht op elkaar** (orthogonaal).
+
+Strang bewijst het eerste en laat het tweede over aan het boek (pagina 1). Het tweede vraagt zorg. Voor de eenheidsmatrix (identity) is elke vector een eigenvector, dus "staan loodrecht op elkaar" betekent eigenlijk **kunnen loodrecht gekozen worden** (pagina's 1–2). Als de eigenwaarden allemaal verschillend zijn, heeft elke eigenwaarde één lijn van eigenvectoren, en die lijnen staan loodrecht op elkaar; als een eigenwaarde meer dan eens voorkomt, is er een heel vlak van eigenvectoren, waarin je loodrechte kunt kiezen. Er is ook een volledig stel eigenvectoren (pagina 2).
+
+## De spectraalstelling
+
+De gewone diagonalisatie (diagonalisation) is $A = S\Lambda S^{-1}$ (pagina 2). Bij een symmetrische matrix kun je de eigenvectoren niet alleen loodrecht maken, maar ook op lengte één brengen: orthonormaal (orthonormal). Dus verdient de eigenvectormatrix (eigenvector matrix) de letter $Q$, en voor orthonormale kolommen is $Q^{-1} = Q^T$ (pagina 3):
+
+<Formula label="Spectraalstelling" tex="A = Q\Lambda Q^{-1} = Q\Lambda Q^T" cite="reading1" at="pp. 3–4" />
+
+Dit is "een van de beroemde stellingen van de lineaire algebra": elke symmetrische matrix ontbindt in een orthogonale matrix (orthogonal matrix) maal een diagonaalmatrix (diagonal matrix) maal haar getransponeerde (transpose; pagina 3). Omgekeerd is elk zo'n product symmetrisch, want transponeren van $Q\Lambda Q^T$ geeft het weer terug (pagina's 3–4). De naam spectraalstelling (spectral theorem) komt van het **spectrum**, de verzameling eigenwaarden, zoals licht in zuivere kleuren uiteenvalt; in de mechanica is het de **hoofdassenstelling** (principal axis theorem): langs de juiste assen zijn de richtingen van een materiaal niet aan elkaar gekoppeld (pagina 4).
+
+## Waarom de eigenwaarden reëel zijn
+
+Begin met $Ax = \lambda x$, waarbij $\lambda$ en $x$ complex mogen zijn (pagina 4). Neem van alles de complex geconjugeerde (complex conjugate): vervang $a + ib$ door $a - ib$, en producten worden factor voor factor geconjugeerd. Gebruik verder dat $A$ reëel is: dat geeft $A\bar x = \bar\lambda\bar x$ (pagina 5). Dit laat al zien dat complexe eigenwaarden van een reële matrix in paren $\lambda$, $\bar\lambda$ voorkomen (pagina 5). Transponeer nu, en gebruik de symmetrie (symmetry), $A^T = A$ (pagina 5):
+
+<Formula label="Conjugeren en transponeren" tex="\bar x^TA^T = \bar x^T\bar\lambda \quad\Rightarrow\quad \bar x^TA = \bar\lambda\,\bar x^T" cite="reading1" at="p. 5" />
+
+Vermenigvuldig dit rechts met $x$, en vermenigvuldig de oorspronkelijke vergelijking links met $\bar x^T$ (pagina's 5–6). De linkerleden zijn gelijk, dus de rechterleden ook (pagina 7):
+
+<Formula label="Beide uitkomsten vergeleken" tex="\bar x^TAx = \lambda\,\bar x^Tx \quad\text{en}\quad \bar x^TAx = \bar\lambda\,\bar x^Tx \quad\Rightarrow\quad \lambda = \bar\lambda" cite="reading1" at="pp. 6–7" />
+
+Een getal dat gelijk is aan zijn eigen complex geconjugeerde heeft geen imaginair deel (imaginary part): $\lambda$ is reëel (pagina 7). Het wegdelen vraagt $\bar x^Tx \neq 0$. Voor een complexe vector is dit de juiste grootheid, de lengte in het kwadraat (length squared; pagina's 7–9):
+
+<Formula label="Lengte in het kwadraat van een complexe vector" tex="\bar x^Tx = \bar x_1x_1 + \bar x_2x_2 + \cdots + \bar x_nx_n, \qquad (a - ib)(a + ib) = a^2 + b^2" cite="reading1" at="pp. 8–9" />
+
+De imaginaire delen $iab$ en $-iab$ vallen tegen elkaar weg, dus de som is positief voor elke $x \neq 0$ (pagina's 8–9). Gewoon $x^Tx$ zou niet werken: "vermenigvuldig getallen met hun geconjugeerden" (pagina 9). Het volgende college bouwt hierop voort (pagina 9).
+
+**Complexe matrices** (complex matrices; pagina's 9–10). Waar is de symmetrie gebruikt? Als $A$ complex was, had de stap hierboven $\bar A^T$ opgeleverd. Het bewijs werkt zodra $\bar A^T = A$. Dus de "goede" matrices, met reële eigenwaarden en loodrechte eigenvectoren, zijn die met $A = A^T$ als ze reëel zijn en $\bar A^T = A$ als ze complex zijn; bijna alle toepassingen hebben reële matrices, en daar is dit gewoon symmetrie (pagina 10).
+
+## Een som van projecties
+
+Werk $Q\Lambda Q^T$ uit als kolommen maal rijen (pagina 11):
+
+<Formula label="Spectrale som" tex="A = \lambda_1q_1q_1^T + \lambda_2q_2q_2^T + \cdots + \lambda_nq_nq_n^T" cite="reading1" at="pp. 11–12" />
+
+Elke $q_iq_i^T$, een eenheidskolom maal haar rij, is een **projectiematrix** (projection matrix), de $aa^T/a^Ta$ van hoofdstuk 4 met $a^Ta = 1$. Ze is symmetrisch, en haar kwadraat is weer dezelfde matrix, omdat $q_i^Tq_i = 1$ (pagina 12). Elke symmetrische matrix is een combinatie van onderling loodrechte projectiematrices, een andere manier om de spectraalstelling te formuleren (pagina 12).
+
+## Tekens van pivotelementen en eigenwaarden
+
+Als vaststaat dat de eigenwaarden reëel zijn, gaat de volgende vraag over hun tekens, die bij differentiaalvergelijkingen (differential equations) de stabiliteit (stability) bepalen (pagina's 12–13). Alle 50 eigenwaarden van een $50 \times 50$-matrix berekenen is een flinke klus; de methode uit het leerboek, de wortels van $\det(A - \lambda I)$, is numeriek een heel slechte manier, prima voor $2 \times 2$ en $3 \times 3$, maar bij die grootte hoogst onbetrouwbaar (pagina 13). Strang vertelt dat zo'n 20 of 30 jaar eerder niemand echt wist hoe het moest (pagina 13). Pivotelementen (pivots) worden daarentegen veilig en snel berekend, en voor symmetrische matrices geldt (pagina 14):
+
+<Formula label="Pivotelementen en eigenwaarden" tex="\text{aantal positieve pivotelementen} = \text{aantal positieve eigenwaarden} \qquad (A = A^T)" cite="reading1" at="p. 14" />
+
+Als 28 van de 50 pivotelementen positief zijn, zijn 28 eigenwaarden positief (pagina 14). Overgaan op $A - 7I$ verlaagt elke eigenwaarde met 7, dus de pivotelementen daarvan tellen de eigenwaarden boven 7: een begin van het berekenen van eigenwaarden (pagina 14). De pivotelementen zijn niet de eigenwaarden. Hun producten zijn gelijk, omdat beide $\det A$ geven, de pivotelementen als er geen rijverwisselingen (row exchanges) nodig zijn. Maar dat zegt niets over de afzonderlijke getallen; de tekenregel wel (pagina 14).
+
+## Positief definiete matrices
+
+Positief definiete matrices (positive definite matrices) zijn een uitstekende deelklasse van de symmetrische, de volgende paragraaf van het boek (pagina 15). Ze zijn symmetrisch met **alle eigenwaarden positief**, en volgens de tekenregel **alle pivotelementen positief**, wat de goede manier is om het te controleren (pagina's 15–16). Het voorbeeld van Strang (pagina's 15–16):
+
+<Formula label="Het voorbeeld van Strang" tex="A = \begin{pmatrix} 5 & 2 \\ 2 & 3 \end{pmatrix}: \quad \text{pivotelementen } 5,\ \tfrac{11}{5}; \qquad \lambda^2 - 8\lambda + 11 = 0,\ \lambda = 4 \pm \sqrt5" cite="reading1" at="pp. 15–16" />
+
+Strang leest de matrix hardop voor als "vijf drie twee twee": op de diagonaal 5 en 3, zoals het spoor (trace) 8 bevestigt, en buiten de diagonaal 2, zoals de determinant $15 - 4 = 11$ bevestigt. Het tweede pivotelement is $\det A/5 = 11/5$, omdat het product van de pivotelementen de determinant is (pagina 16). Beide eigenwaarden zijn positief, zoals $4 - \sqrt5 \approx 1.76$ laat zien, maar de pivotelementen waren eenvoudiger (pagina 16).
+
+De determinant is ook positief, maar dat alleen is niet genoeg: $\begin{pmatrix} -1 & 0 \\ 0 & -3 \end{pmatrix}$ heeft determinant $3$, maar haar pivotelementen en eigenwaarden zijn $-1$ en $-3$ (pagina 17). Het criterium heeft alle **deeldeterminanten linksboven** (upper-left sub-determinants) nodig, te beginnen met de $1 \times 1$ in de hoek (pagina's 17–18):
+
+<Formula label="Determinantcriterium" tex="A = A^T \text{ is positief definiet dan en slechts dan als alle } n \text{ determinanten linksboven positief zijn}" cite="reading1" at="pp. 17–18" />
+
+Het voorbeeld slaagt ($5 > 0$, $11 > 0$); de diagonaalmatrix valt af bij $-1$ (pagina 18). Pivotelementen uit de eerste week, determinanten uit het midden en eigenwaarden uit de laatste weken komen hier samen, voor symmetrische matrices (pagina 18). Het hoogtepunt van de cursus, zegt Strang, brengt ze samen voor $n \times n$-matrices die niet symmetrisch hoeven te zijn (pagina 18).
+
+<WorkedExample title="Een symmetrische matrix uit elkaar gehaald">
+<Problem>
+(a) Bepaal de spectrale factorisatie $Q\Lambda Q^T$ van $A = \begin{pmatrix} 6 & 2 \\ 2 & 9 \end{pmatrix}$ en schrijf $A$ als een som van projecties. Controleer het met de pivotelementen. (b) Hoeveel positieve eigenwaarden heeft $C = \begin{pmatrix} 1 & 3 \\ 3 & 1 \end{pmatrix}$? Beantwoord de vraag met de pivotelementen en controleer daarna.
+</Problem>
+<Step title="(a) Eigenwaarden en eigenvectoren">
+Spoor $15$, determinant $54 - 4 = 50$: $\lambda^2 - 15\lambda + 50 = (\lambda - 10)(\lambda - 5)$. $A - 10I = \begin{pmatrix} -4 & 2 \\ 2 & -1 \end{pmatrix}$ geeft $(1, 2)$; $A - 5I = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ geeft $(2, -1)$. Ze staan loodrecht op elkaar; genormeerd zijn ze $q_1 = (1, 2)/\sqrt5$ en $q_2 = (2, -1)/\sqrt5$. Dus $Q = \frac{1}{\sqrt5}\begin{pmatrix} 1 & 2 \\ 2 & -1 \end{pmatrix}$ en $\Lambda = \begin{pmatrix} 10 & 0 \\ 0 & 5 \end{pmatrix}$.
+</Step>
+<Step title="(a) Som van projecties">
+$10q_1q_1^T = \frac{10}{5}\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix} = \begin{pmatrix} 2 & 4 \\ 4 & 8 \end{pmatrix}$ en $5q_2q_2^T = \begin{pmatrix} 4 & -2 \\ -2 & 1 \end{pmatrix}$. Hun som is $\begin{pmatrix} 6 & 2 \\ 2 & 9 \end{pmatrix} = A$. De pivotelementen zijn $6$ en $50/6 = 25/3$, beide positief, net als beide eigenwaarden: $A$ is positief definiet (deeldeterminanten $6$ en $50$).
+</Step>
+<Step title="(b) Tellen met pivotelementen">
+Eliminatie (elimination): eerste pivotelement $1$, tweede $1 - 3 \cdot 3 = -8$. Eén positief en één negatief pivotelement, dus één positieve eigenwaarde. Controle: $\lambda^2 - 2\lambda - 8 = (\lambda - 4)(\lambda + 2)$, eigenwaarden $4$ en $-2$; het product van de pivotelementen, $-8$, is hun product.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Reële symmetrische $A$: reële eigenwaarden, orthonormale eigenvectoren (zo gekozen als eigenwaarden herhaald worden), $A = Q\Lambda Q^T$.
+- Bewijs dat $\lambda$ reëel is: vergelijk $\bar x^TAx$ op twee manieren; het vraagt $A = A^T$ en $\bar x^Tx > 0$. Complexe tegenhanger: $\bar A^T = A$.
+- $A = \sum \lambda_iq_iq_i^T$, een combinatie van loodrechte projecties.
+- Tekens van de pivotelementen = tekens van de eigenwaarden, voor symmetrische matrices.
+- Positief definiet: alle eigenwaarden $> 0$ ⇔ alle pivotelementen $> 0$ ⇔ alle determinanten linksboven $> 0$.
