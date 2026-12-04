@@ -1,0 +1,102 @@
+---
+translatedFrom: "a7c3a73c4219"
+status: reviewed
+title: "De regel van Cramer, de inverse matrix en volume"
+summary: "De determinant geeft formules voor dingen die tot nu toe met eliminatie werden berekend. De inverse is A⁻¹ = Cᵀ/det A, waarin C de matrix van de cofactoren is; voor 2 × 2 is dat de bekende (1/(ad − bc)) keer de matrix met de rijen (d, −b) en (−c, a). De reden: ACᵀ = (det A)I. Op de diagonaal is een rij keer haar eigen cofactoren de cofactorformule voor det A; buiten de diagonaal is een rij keer de cofactoren van een andere rij de determinant van een matrix met twee gelijke rijen, dus 0. Toegepast op Ax = b geeft dit de regel van Cramer: xⱼ = det Bⱼ / det A, waarin Bⱼ de matrix A is met kolom j vervangen door b. Ze vraagt n + 1 determinanten en is een rampzalige manier van rekenen, al zijn de formules waardevol voor de algebra. Ten derde is |det A| het volume van het blok (parallellepipedum) waarvan de ribben de rijen van A zijn; het teken zegt of het blok rechtshandig of linkshandig is. De eenheidskubus en elke gedraaide kubus (A = Q, met det Q = ±1 uit QᵀQ = I) hebben volume 1, en een ribbe verdubbelen verdubbelt zowel het volume als de determinant. In twee dimensies heeft het parallellogram met de zijden (a, b) en (c, d) oppervlakte ad − bc, zonder wortels, de driehoek de helft daarvan, en een driehoek met drie willekeurige hoekpunten heeft als oppervlakte ½ keer de absolute waarde van een 3 × 3-determinant met een kolom enen."
+quiz:
+  - question: "Waarom zijn in $A^{-1} = C^T/\\det A$ de elementen van $AC^T$ buiten de diagonaal nul?"
+    choices: ["Omdat $C$ symmetrisch is", "Omdat ze gelijk zijn aan de determinant van een matrix met twee gelijke rijen", "Omdat $A$ een driehoeksmatrix is", "Omdat cofactoren klein zijn"]
+    explanation: "Rij $i$ van $A$ keer de cofactoren van rij $k$ is de cofactorontwikkeling van de matrix waarin rij $k$ is vervangen door rij $i$, en die heeft twee gelijke rijen."
+  - question: "Volgens de regel van Cramer is $x_2 = \\det B_2/\\det A$. Wat is $B_2$?"
+    choices: ["$A$ zonder rij 2", "$A$ met kolom 2 vervangen door $b$", "$A$ met rij 2 vervangen door $b$", "De cofactormatrix van $A$"]
+    explanation: "Vervang de tweede kolom van $A$ door het rechterlid $b$."
+  - question: "Wat is de oppervlakte van de driehoek met de hoekpunten $(0, 0)$, $(a, b)$, $(c, d)$?"
+    choices: ["$ad - bc$", "$\\frac{1}{2}|ad - bc|$", "$\\sqrt{(a^2 + b^2)(c^2 + d^2)}$", "$ab + cd$"]
+    explanation: "De helft van het parallellogram met de zijden $(a, b)$ en $(c, d)$, waarvan de oppervlakte $|ad - bc|$ is."
+flashcards:
+  - front: "De inverse uit cofactoren"
+    back: "$A^{-1} = \\frac{1}{\\det A}C^T$, omdat $AC^T = (\\det A)I$."
+  - front: "De regel van Cramer"
+    back: "$x_j = \\det B_j/\\det A$, met $B_j$ = $A$ met kolom $j$ vervangen door $b$. Elegant, maar veel trager dan eliminatie."
+  - front: "Determinant en volume"
+    back: "$|\\det A|$ = het volume van het blok waarvan de ribben de rijen van $A$ zijn. Parallellogram uit $(a, b)$, $(c, d)$: oppervlakte $|ad - bc|$; driehoek: de helft."
+leadsTo:
+  - "Eigenwaarden en eigenvectoren."
+---
+
+Het laatste college over determinanten gaat over hun toepassingen: één getal dat formules geeft voor dingen die tot nu toe zonder formules werden berekend (transcript, pagina 1). Het sluit aan op [formules voor de determinant en cofactoren](/courses/18-06/determinant-formulas-cofactors).
+
+## De inverse uit cofactoren
+
+De inverse van een $2 \times 2$-matrix is bekend (transcript, pagina 1):
+
+<Formula label="De inverse van twee bij twee" tex="\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}" cite="reading1" at="p. 1" />
+
+De elementen (entries) zijn cofactoren (cofactors): $d$ is de cofactor van $a$, en $-b$ is de cofactor van $c$ (het minteken omdat $2 + 1$ oneven is), en die staat op de plaats van $b$: de cofactormatrix (cofactor matrix) is **getransponeerd** (transposed; pagina's 1–3). In het algemeen (pagina 2):
+
+<Formula label="De inverse uit cofactoren" tex="A^{-1} = \frac{1}{\det A}\,C^T" cite="reading1" at="pp. 2–3" />
+
+Voor $3 \times 3$ is $\det A$ een som van producten van drie elementen en elke cofactor een product van twee, zoals $ei - fh$ voor het hoekelement $a$ van een matrix met de rijen $(a, b, c)$, $(d, e, f)$, $(g, h, i)$ (pagina's 3–4). De eliminatie van Gauss en Jordan (Gauss–Jordan) was het betere algoritme (algorithm); dit is de algebra erachter (pagina 4).
+
+**Waarom het klopt** (pagina's 4–9). Het is genoeg om na te gaan dat (pagina 5)
+
+<Formula label="De identiteit achter de inverse" tex="AC^T = (\det A)\,I" cite="reading1" at="p. 5" />
+
+Op de diagonaal is rij $i$ van $A$ keer kolom $i$ van $C^T$ (de cofactoren van rij $i$) gelijk aan $a_{i1}C_{i1} + \cdots + a_{in}C_{in}$, de cofactorformule (cofactor formula): $\det A$ (pagina's 5–6). Buiten de diagonaal moet 0 uitkomen als je rij 1 van $A$ vermenigvuldigt met de cofactoren van rij 2 (pagina 7). De reden: dat is de cofactorontwikkeling (cofactor expansion) van een matrix waarin rij 2 is vervangen door een kopie van rij 1, een matrix met **twee gelijke rijen**, dus haar determinant is nul (pagina's 8–9). Voor $2 \times 2$: de matrix met de rijen $(a, b)$ en $(a, b)$ heeft determinant $a \cdot b + b \cdot (-a) = 0$ (pagina's 8–9). De formule laat ook zien hoe $A^{-1}$ reageert als één element van $A$ verandert: via de determinant en de cofactoren (pagina's 9–10).
+
+## De regel van Cramer
+
+De oplossing van $Ax = b$ is $x = A^{-1}b = C^Tb/\det A$ (transcript, pagina 10). De producten van cofactoren met de getallen $b_1, \dots, b_n$ zijn zelf een determinant (pagina's 11–13):
+
+<Formula label="De regel van Cramer" tex="x_j = \frac{\det B_j}{\det A}, \qquad B_j = A \text{ met kolom } j \text{ vervangen door } b" cite="reading1" at="pp. 11–13" />
+
+$\det B_1$ naar de eerste kolom ontwikkelen geeft $b_1C_{11} + b_2C_{21} + \cdots$, precies het eerste element van $C^Tb$ (pagina 12). Is de regel van Cramer (Cramer's rule) in de praktijk goed? Ze vraagt $n + 1$ determinanten, en die uitrekenen duurt "ongeveer eeuwig": **een rampzalige aanpak**, terwijl eliminatie (elimination) $x$ in een oogwenk geeft (pagina 13). Strang herinnert zich een populair boek uit zijn jeugd, *Mathematics for the Million*, dat de regel van Cramer prees, en grapt dat het "voor de miljonair" had moeten heten (pagina 13). (Hij noemt Bell als auteur; het boek met die titel is van Lancelot Hogben.) De formules zijn de moeite waard voor de algebra, niet om mee te rekenen; MATLAB gebruikt ze nooit (pagina 14).
+
+## De determinant is een volume
+
+Neem de rijen van een $3 \times 3$-matrix als drie ribben (edges) vanuit de oorsprong en maak het blok (box) af, strikt genomen een **parallellepipedum** (parallelepiped), waarvan de zijvlakken parallellogrammen (parallelograms) zijn (transcript, pagina's 14–16):
+
+<Formula label="Determinant en volume" tex="|\det A| = \text{volume van het blok met als ribben de rijen van } A" cite="reading1" at="pp. 14–16" />
+
+Het teken van $\det A$ zegt of het blok rechtshandig (right-handed) of linkshandig is; twee ribben verwisselen keert het om zonder het volume te veranderen (pagina 16). Omdat $\det A^T = \det A$, zouden de kolommen net zo goed werken (pagina 17).
+
+**De controle** (pagina's 16–21). Het elegante bewijs laat zien dat het volume de drie eigenschappen heeft die de determinant definiëren.
+
+- $A = I$: de eenheidskubus (unit cube), volume 1 (pagina's 16–17).
+- $A = Q$, een orthogonale matrix (orthogonal matrix): een gedraaide eenheidskubus, volume 1 (pagina's 17–18).
+- Eén ribbe van een rechthoekig blok verdubbelen verdubbelt het volume (twee kopieën passen tegen elkaar), en een rij verdubbelen verdubbelt de determinant: eigenschap 3A (pagina's 19–20).
+- Twee rijen verwisselen verandert het blok niet: eigenschap 2, op het teken na (pagina's 20–21).
+
+Voor de gedraaide kubus klopt de determinant, volgens eigenschap 9 en 10 (pagina's 18–19):
+
+<Formula label="De determinant van een orthogonale matrix" tex="Q^TQ = I \;\Rightarrow\; (\det Q^T)(\det Q) = (\det Q)^2 = 1 \;\Rightarrow\; \det Q = \pm 1" cite="reading1" at="pp. 18–19" />
+
+Eigenschap 3B, de lineariteit in een rij (voor $2 \times 2$: de oppervlakte (area) voor de rij $(a + a', b + b')$ splitst in de oppervlakten voor $(a, b)$ en $(a', b')$), vraagt om een figuur; Strang laat het over aan het boek (pagina's 21, 24).
+
+**Oppervlakten in het vlak** (pagina's 21–24). Het parallellogram met de zijden $(a, b)$ en $(c, d)$, met als vierde hoekpunt $(a + c, b + d)$, heeft oppervlakte $|ad - bc|$ (pagina 22). De gewone manier, basis maal hoogte, brengt wortels en erger mee; de determinant heeft alleen de coördinaten nodig (pagina 22). De driehoek met de hoekpunten $(0, 0)$, $(a, b)$, $(c, d)$ is de helft ervan (pagina 23). Voor een driehoek met **willekeurige** hoekpunten (pagina 24):
+
+<Formula label="De oppervlakte van een driehoek" tex="\text{oppervlakte} = \frac{1}{2}\left|\det\begin{pmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{pmatrix}\right|" cite="reading1" at="pp. 23–24" />
+
+Rij 1 van de andere rijen aftrekken maakt twee van de enen nul en komt erop neer dat je de driehoek verschuift zodat hij in de oorsprong begint (pagina 24). (Strang schrijft de determinant op en zegt dat het de helft van een parallellogram is; de factor $\frac{1}{2}$ is hier in de formule opgenomen.) Eigenwaarden (eigenvalues) komen hierna (pagina 24).
+
+<WorkedExample title="Cofactoren, Cramer en oppervlakte, zelf uitgewerkt">
+<Problem>
+(a) Bepaal voor $A = \begin{pmatrix} 3 & 2 \\ 4 & 5 \end{pmatrix}$ de inverse $A^{-1}$ uit cofactoren, en los $Ax = (8, 13)$ op met de regel van Cramer. (b) Bepaal de oppervlakte van de driehoek met de hoekpunten $(1, 1)$, $(4, 2)$, $(2, 5)$.
+</Problem>
+<Step title="(a) De inverse">
+$\det A = 15 - 8 = 7$. Cofactoren: $C_{11} = 5$, $C_{12} = -4$, $C_{21} = -2$, $C_{22} = 3$. Dus $A^{-1} = \frac{1}{7}\begin{pmatrix} 5 & -2 \\ -4 & 3 \end{pmatrix}$.
+</Step>
+<Step title="(a) Cramer">
+$x_1 = \det\begin{pmatrix} 8 & 2 \\ 13 & 5 \end{pmatrix}/7 = (40 - 26)/7 = 2$ en $x_2 = \det\begin{pmatrix} 3 & 8 \\ 4 & 13 \end{pmatrix}/7 = (39 - 32)/7 = 1$. Controle: $3 \cdot 2 + 2 = 8$ en $4 \cdot 2 + 5 = 13$.
+</Step>
+<Step title="(b) Oppervlakte">
+$\det\begin{pmatrix} 1 & 1 & 1 \\ 4 & 2 & 1 \\ 2 & 5 & 1 \end{pmatrix} = 1(2 - 5) - 1(4 - 2) + 1(20 - 4) = 11$, dus de oppervlakte is $5.5$. Controle door $(1, 1)$ naar de oorsprong te verschuiven: de zijden $(3, 1)$ en $(1, 4)$ geven $\frac{1}{2}(12 - 1) = 5.5$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $A^{-1} = C^T/\det A$, omdat $AC^T = (\det A)I$: de eigen cofactoren geven $\det A$, de cofactoren van een andere rij geven 0.
+- De regel van Cramer: $x_j = \det B_j/\det A$. Een mooie formule, een slecht algoritme.
+- $|\det A|$ is het volume van het blok dat de rijen opspannen; $\det Q = \pm1$ voor een orthogonale $Q$.
+- De oppervlakte van het parallellogram is $|ad - bc|$; die van de driehoek de helft daarvan, of $\frac{1}{2}|\det|$ met een kolom enen bij willekeurige hoekpunten.

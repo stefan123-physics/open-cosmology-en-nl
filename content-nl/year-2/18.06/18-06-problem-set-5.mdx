@@ -1,0 +1,1140 @@
+---
+translatedFrom: "ac2655eb2b7a"
+status: reviewed
+title: "Opgavenset 5: matrixruimten, grafen en orthogonale deelruimten"
+summary: "Zes eigen opgaven bij college 11, 12 en 14: deelruimten van de ruimte van de 3 × 3-matrices met hun dimensies, doorsneden en sommen, oplossingsruimten van differentiaalvergelijkingen, matrices van rang één en de rang van een som, de incidentiematrix van een graaf met zijn potentialen, stromen, lussen en bomen, de netwerkvergelijking AᵀCAx = f, orthogonale vectoren en Pythagoras, orthogonale deelruimten, de nulruimte als het orthogonale complement van de rijruimte, en de nulruimte van AᵀA."
+---
+
+Deze set oefent drie lessen: [matrixruimten en matrices van rang één](/courses/18-06/matrix-spaces-rank-one) (college 11), [grafen, netwerken en incidentiematrices](/courses/18-06/graphs-networks-incidence-matrices) (college 12) en [orthogonale vectoren en deelruimten](/courses/18-06/orthogonal-vectors-and-subspaces) (college 14). Opgave 1 en 2 horen bij college 11, opgave 3 en 4 bij college 12, opgave 5 en 6 bij college 14. College 13 is een herhaling voor de eerste toets van MIT en heeft hier geen opgaven. Projecties (projections) en de kleinstekwadratenmethode (least squares), die college 14 aan het eind aankondigt, horen bij Opgavenset 6.
+
+De opgavensets van MIT voor 18.06 geven oefeningen op uit een leerboek dat niet open gelicentieerd is, dus deze set bestaat uit eigen opgaven bij dezelfde colleges, in de volgorde van de colleges van MIT. Er is geen opgave van MIT of uit het leerboek gebruikt: elke matrix, elke graaf en elk getal hieronder is van ons, en dat geldt ook voor de hints en de uitwerkingen. De formules komen uit de lessen en uit de transcripten van de colleges die ze citeren. De transcripten hebben geen gedrukte paginanummers, dus "pagina" betekent de pagina van de pdf van het transcript.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ of kies daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Een getalvak wil een decimaal getal, geen breuk: schrijf $0.5$, niet $1/2$. Elk getalvak accepteert elke waarde die hoogstens $0.01$ van de exacte waarde afwijkt, dus geef minstens twee decimalen als het antwoord geen geheel getal is. Een matrix, een vector of een deelruimte (subspace) kun je niet typen: een vak vraagt naar een van de elementen (entries) of componenten (components), of naar een dimensie (dimension) of een rang (rank), of je kiest uit een lijst. De elementen van een matrix worden genummerd per rij, dan per kolom, beginnend bij 1. Op een graaf horen de potentialen $x_1, x_2, \dots$ bij de knopen $1, 2, \dots$ en de stromen $y_1, y_2, \dots$ bij de kanten $1, 2, \dots$.
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `(k + 2)/(k - 3)`, en accepteert elke juiste schrijfwijze van het antwoord.
+
+Sommige onderdelen vragen je iets aan te tonen. Die hebben geen antwoordvak: schrijf je redenering op, open dan de uitwerking en beoordeel jezelf. MIT geeft voor deze opgaven geen punten: de punten hier (in totaal 100) en hun verdeling over de onderdelen zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je nodig hebt uit de lessen
+
+**Matrixruimten** (matrix spaces; college 11). Matrices van dezelfde afmetingen kun je optellen en met getallen vermenigvuldigen, dus ze vormen een vectorruimte (vector space), en basis en dimensie werken zoals in $\mathrm{R}^n$. De $3 \times 3$-matrices vormen een ruimte $M$ met dimensie 9, met als basis de negen matrices met één enkele 1; de $3 \times 3$-bovendriehoeksmatrices (upper triangular matrices) vormen een deelruimte $U$ met dimensie 6 (transcript, pagina's 1–4). Voor twee deelruimten $V$ en $W$ van dezelfde ruimte is de doorsnede (intersection; de matrices die in allebei liggen) een deelruimte, en de som (sum) $V + W$ ook: die bevat alle $v + w$ met $v$ in $V$ en $w$ in $W$ (pagina's 4–6). Hun dimensies passen bij elkaar:
+
+<Formula label="Dimensies van doorsnede en som" tex="\text{dim}\, V + \text{dim}\, W = \text{dim}(V \text{ doorsnede } W) + \text{dim}(V + W)" cite="reading1" at="p. 7" />
+
+De oplossingen van een lineaire differentiaalvergelijking (differential equation) met nul als rechterlid (right-hand side) vormen ook een vectorruimte, een nulruimte (nullspace): voor $y'' + y = 0$ is de basis $\cos x$, $\sin x$ (pagina's 7–9).
+
+**Rang één** (rank one; college 11). Elke matrix van rang één is een kolom keer een rij, en de rangen van sommen voldoen aan een ongelijkheid:
+
+<Formula label="Rang één en de rang van een som" tex="A = uv^T, \qquad \operatorname{rank}(A + B) \le \operatorname{rank}(A) + \operatorname{rank}(B)" cite="reading1" at="pp. 11–13" />
+
+**Grafen** (college 12). Een graaf heeft $n$ knopen en $m$ kanten, elk met een richting. Zijn $m \times n$-incidentiematrix (incidence matrix) $A$ heeft één rij per kant: $-1$ in de kolom van de knoop waar de kant vertrekt en $+1$ in de kolom van de knoop waar hij aankomt (transcript, pagina's 3–5). Voor potentialen $x$ in de knopen geeft $Ax$ de potentiaalverschillen (potential differences) langs de kanten (pagina 7), dus voor een samenhangende graaf (connected graph) is $N(A)$ de lijn van de constante vectoren $c(1, 1, \dots, 1)$ en is de rang $n - 1$ (pagina's 8–10). Voor stromen $y$ in de kanten is $A^Ty = 0$ de stroomwet van Kirchhoff (Kirchhoff's current law): in elke knoop is de stroom erin gelijk aan de stroom eruit (pagina's 14–15). De oplossingen zijn de stromen rond lussen (loops), en
+
+<Formula label="Lussen en de formule van Euler" tex="\text{lussen} = \text{dim}\, N(A^T) = m - r, \qquad \text{knopen} - \text{kanten} + \text{lussen} = 1" cite="reading2" at="pp. 16–21" />
+
+Onafhankelijke rijen van $A$ horen bij kanten die een boom (tree) vormen: een graaf zonder lus (pagina's 19–20). Met de geleidingswaarden (conductances) op de diagonaal van $C$ en stroombronnen (current sources) $f$ in de knopen worden de drie stappen van een netwerk samen één vergelijking (pagina's 22–23), en haar matrix is symmetrisch (symmetric; pagina 24):
+
+<Formula label="De netwerkvergelijking" tex="e = Ax, \qquad y = Ce, \qquad A^Ty = f \qquad \Rightarrow \qquad A^TCAx = f" cite="reading2" at="pp. 22–23" />
+
+**Orthogonaliteit** (orthogonality; college 14). Twee vectoren zijn orthogonaal als hun inproduct (dot product) nul is, en de stelling van Pythagoras zegt hetzelfde:
+
+<Formula label="Orthogonale vectoren" tex="x^Ty = x_1y_1 + \cdots + x_ny_n = 0 \iff \|x\|^2 + \|y\|^2 = \|x + y\|^2, \qquad \|x\|^2 = x^Tx" cite="reading3" at="pp. 2–6" />
+
+Twee deelruimten $S$ en $T$ zijn orthogonaal als elke vector van $S$ orthogonaal is op elke vector van $T$ (pagina 8). $Ax = 0$ zegt dat $x$ orthogonaal is op elke rij van $A$, en dus op elke combinatie van de rijen (pagina's 10–12):
+
+<Formula label="De nulruimte is orthogonaal op de rijruimte" tex="Ax = 0 \;\Rightarrow\; (c_1\,\text{rij}_1 + c_2\,\text{rij}_2 + \cdots)^T x = 0" cite="reading3" at="pp. 10–12" />
+
+Op dezelfde manier is de kolomruimte (column space) orthogonaal op de linkernulruimte (left nullspace; pagina 12). Meer nog: de nulruimte bevat **alle** vectoren die orthogonaal zijn op de rijruimte (row space), en de linkernulruimte alle vectoren die orthogonaal zijn op de kolomruimte. Ze zijn orthogonale complementen (orthogonal complements), met de dimensies $r$ en $n - r$ in $\mathrm{R}^n$, en $r$ en $m - r$ in $\mathrm{R}^m$ (pagina's 13–15). Ten slotte is $A^TA$ vierkant en symmetrisch, en
+
+<Formula label="Nulruimte van $A^TA$" tex="N(A^TA) = N(A), \qquad \operatorname{rank}(A^TA) = \operatorname{rank}(A)" cite="reading3" at="p. 23" />
+
+## Opgave 1
+
+<Exercise id="p1" title="Ruimten van matrices en van functies" points={16}>
+
+Neem in de ruimte $M$ van alle $3 \times 3$-matrices drie deelruimten: de antisymmetrische (skew-symmetric) matrices $K$ (die met $A^T = -A$), de matrices $Z$ waarvan de drie rijen elk optellen tot nul, en de bovendriehoeksmatrices $U$.
+
+<Part label="a" points={4}>
+
+Bepaal de dimensie van $K$ en de dimensie van $Z$.
+
+<Hint>
+
+Tel de elementen die je vrij mag kiezen. Begin bij $K$ met de diagonaal: wat zegt $A^T = -A$ over $a_{11}$?
+
+</Hint>
+
+<Hint>
+
+Bij $Z$ is elke rij een vector van $\mathrm{R}^3$ met één voorwaarde erop.
+
+</Hint>
+
+<Answer id="p1-a-k" label="$\text{dim}\, K =$" value="3" tolerance="0.01" calc="p1-a-k" />
+
+<Answer id="p1-a-z" label="$\text{dim}\, Z =$" value="6" tolerance="0.01" calc="p1-a-z" />
+
+<Solution>
+
+**Het idee.** Een dimensie is het aantal vrije keuzes; schrijf de algemene matrix van elke deelruimte op.
+
+<Step title="Antisymmetrisch">
+
+$A^T = -A$ zegt $a_{ji} = -a_{ij}$. Op de diagonaal geeft dat $a_{ii} = -a_{ii}$, dus $a_{ii} = 0$; boven de diagonaal zijn de drie elementen vrij, en ze leggen de drie eronder vast:
+
+<Formula label="De algemene antisymmetrische matrix" tex="\begin{pmatrix} 0 & p & q \\ -p & 0 & s \\ -q & -s & 0 \end{pmatrix} = p\begin{pmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} + q\begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ -1 & 0 & 0 \end{pmatrix} + s\begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & -1 & 0 \end{pmatrix}" cite="reading1" at="pp. 2–4 (counting free entries, as for the symmetric matrices; the subspace is our own)" />
+
+De drie matrices rechts zijn een basis, dus $\text{dim}\, K = 3$.
+
+</Step>
+
+<Step title="Rijen die optellen tot nul">
+
+In elke rij zijn de eerste twee elementen vrij en is het derde min hun som: $2$ vrije elementen per rij, $3 \cdot 2 = 6$ in totaal. Dus $\text{dim}\, Z = 6$.
+
+</Step>
+
+<Step title="Controle">
+
+$Z$ is de verzameling matrices met $A(1, 1, 1) = 0$: negen elementen met drie voorwaarden, $9 - 3 = 6$. En $K$ vult samen met de symmetrische matrices, die $3 + 3 = 6$ vrije elementen hebben, heel $M$: $3 + 6 = 9 = \text{dim}\, M$, omdat elke matrix de helft van $A + A^T$ plus de helft van $A - A^T$ is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de dimensie van de doorsnede $Z \text{ doorsnede } U$ en de dimensie van de som $Z + U$.
+
+<Hint>
+
+Schrijf een algemene bovendriehoeksmatrix op en eis dat elk van haar rijen optelt tot nul. Begin bij de laatste rij.
+
+</Hint>
+
+<Answer id="p1-b-int" label="$\text{dim}(Z \text{ doorsnede } U) =$" value="3" tolerance="0.01" calc="p1-b-int" />
+
+<Answer id="p1-b-sum" label="$\text{dim}(Z + U) =$" value="9" tolerance="0.01" calc="p1-b-sum" />
+
+<Solution>
+
+**Het idee.** Bepaal de doorsnede door beide voorwaarden samen te nemen; daarna geeft de dimensieformule de som.
+
+<Step title="De doorsnede">
+
+Een bovendriehoeksmatrix heeft de rijen $(a_{11}, a_{12}, a_{13})$, $(0, a_{22}, a_{23})$ en $(0, 0, a_{33})$. Rijsommen nul: $a_{33} = 0$; $a_{23} = -a_{22}$ met $a_{22}$ vrij; $a_{13} = -a_{11} - a_{12}$ met $a_{11}$, $a_{12}$ vrij. Drie vrije elementen:
+
+<Formula label="Bovendriehoeksmatrix met rijsommen nul" tex="\begin{pmatrix} a_{11} & a_{12} & -a_{11} - a_{12} \\ 0 & a_{22} & -a_{22} \\ 0 & 0 & 0 \end{pmatrix}" cite="reading1" at="pp. 4–5 (an intersection of subspaces; the subspaces are our own)" />
+
+Dus $\text{dim}(Z \text{ doorsnede } U) = 3$.
+
+</Step>
+
+<Step title="De som">
+
+<Formula label="Dimensie van de som" tex="\text{dim}(Z + U) = \text{dim}\, Z + \text{dim}\, U - \text{dim}(Z \text{ doorsnede } U) = 6 + 6 - 3 = 9" cite="reading1" at="p. 7 (the formula; the numbers are our own)" />
+
+$Z + U$ is heel $M$.
+
+</Step>
+
+<Step title="Controle">
+
+Rechtstreeks: elke matrix van $M$ is haar deel onder de diagonaal plus de rest. Het deel onder de diagonaal heeft, met geschikte elementen op de diagonaal, rijsommen nul: bijvoorbeeld $\begin{pmatrix} 0 & 0 & 0 \\ 4 & -4 & 0 \\ 1 & 2 & -3 \end{pmatrix}$ ligt in $Z$, en wat overblijft is een bovendriehoeksmatrix. Elke matrix ligt dus in $Z + U$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Bepaal de dimensie van $K \text{ doorsnede } U$. Is de vereniging (union) van $K$ en $U$ (de matrices die in $K$ liggen, in $U$, of in allebei) een deelruimte van $M$?
+
+<Hint>
+
+Een antisymmetrische matrix die ook een bovendriehoeksmatrix is, heeft nullen onder de diagonaal. Wat zegt de antisymmetrie dan over de elementen erboven, en over de diagonaal?
+
+</Hint>
+
+<Hint>
+
+Een deelruimte moet de som van elke twee van haar elementen bevatten. Probeer een matrix uit $K$ en een uit $U$.
+
+</Hint>
+
+<Answer id="p1-c-int" label="$\text{dim}(K \text{ doorsnede } U) =$" value="0" tolerance="0.01" calc="p1-c-int" />
+
+<Answer id="p1-c-union" label="De vereniging van $K$ en $U$:"
+  choices={["Nee, omdat een som van twee van haar matrices erbuiten kan vallen", "Nee, omdat de nulmatrix er niet bij hoort", "Ja, omdat K en U allebei deelruimten van de ruimte M zijn", "Ja, omdat ze elk veelvoud van elk van haar matrices bevat"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De twee voorwaarden samen laten niets vrij; een vereniging voldoet niet aan de eis voor sommen.
+
+<Step title="De doorsnede">
+
+Bovendriehoeksmatrix betekent $a_{ij} = 0$ onder de diagonaal. De antisymmetrie geeft dan ook erboven $a_{ij} = -a_{ji} = 0$, en de diagonaal van een antisymmetrische matrix is sowieso nul. Alleen de nulmatrix blijft over: $K \text{ doorsnede } U$ is de nuldeelruimte, met dimensie $0$ (haar basis is leeg).
+
+</Step>
+
+<Step title="De vereniging">
+
+Neem $k = \begin{pmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ in $K$ en de eenheidsmatrix (identity matrix) $I$ in $U$. Hun som $k + I = \begin{pmatrix} 1 & 1 & 0 \\ -1 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$ heeft onder de diagonaal een element dat niet nul is, dus ze ligt niet in $U$, en een diagonaal die niet nul is, dus ze ligt niet in $K$. De vereniging is niet gesloten onder optelling en is geen deelruimte, net als twee lijnen in een vlak (transcript van college 11, pagina 5). Ze bevat wel de nulmatrix en alle veelvouden van haar matrices; dat is niet genoeg.
+
+</Step>
+
+<Step title="Controle">
+
+De formule uit "Wat je nodig hebt" geeft $\text{dim}(K + U) = 3 + 6 - 0 = 9$: elke matrix is een antisymmetrische matrix plus een bovendriehoeksmatrix, op precies één manier, omdat het verschil met een tweede splitsing een matrix in $K \text{ doorsnede } U$ zou zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Functies $y(x)$ kun je ook optellen en met getallen vermenigvuldigen. Bepaal de dimensie van de ruimte van de oplossingen van $y'' + 4y = 0$ en van de ruimte van de oplossingen van $\frac{d^3y}{dx^3} = 0$. Beslis daarna of de oplossingen van $y'' + 4y = 8$ een vectorruimte vormen.
+
+<Hint>
+
+Zoek oplossingen van $y'' + 4y = 0$ onder de sinussen en cosinussen. Welke functies hebben een derde afgeleide die nul is?
+
+</Hint>
+
+<Hint>
+
+Elke vectorruimte bevat een nulvector (zero vector). Hier is dat de functie die voor elke $x$ nul is.
+
+</Hint>
+
+<Answer id="p1-d-osc" label="De dimensie van de oplossingsruimte van $y'' + 4y = 0$ is" value="2" tolerance="0.01" calc="p1-d-osc" />
+
+<Answer id="p1-d-cubic" label="De dimensie van de oplossingsruimte van $\frac{d^3y}{dx^3} = 0$ is" value="3" tolerance="0.01" calc="p1-d-cubic" />
+
+<Answer id="p1-d-inhom" label="De oplossingen van $y'' + 4y = 8$:"
+  choices={["Ja, omdat de som van twee oplossingen weer een oplossing is", "Nee, omdat de vergelijking helemaal geen oplossing heeft", "Nee, omdat de nulfunctie geen oplossing is", "Ja, omdat het een lineaire vergelijking in y is"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Een lineaire vergelijking met nul in het rechterlid heeft een nulruimte van oplossingen; met een rechterlid dat niet nul is niet, net als bij $Ax = b$.
+
+<Step title="$y'' + 4y = 0$">
+
+$\cos 2x$ en $\sin 2x$ zijn oplossingen: hun tweede afgeleiden zijn $-4\cos 2x$ en $-4\sin 2x$. Elke oplossing is een combinatie van de twee, en geen van beide is een veelvoud van de andere, dus ze zijn een basis:
+
+<Formula label="Oplossingen van de eerste vergelijking" tex="y = c_1\cos 2x + c_2\sin 2x" cite="reading1" at="p. 8 (the solution space as a nullspace; the equation is our own)" />
+
+De dimensie is $2$, zoals bij elke lineaire vergelijking van de tweede orde van deze soort (transcript van college 11, pagina's 8–9).
+
+</Step>
+
+<Step title="De derde afgeleide nul">
+
+Drie keer integreren: $y'' = c_3$, $y' = c_3x + c_2$, $y = \frac12c_3x^2 + c_2x + c_1$. De oplossingen zijn de veeltermen van graad hoogstens 2, met basis $1$, $x$, $x^2$: dimensie $3$.
+
+</Step>
+
+<Step title="$y'' + 4y = 8$">
+
+De constante $y = 2$ is een oplossing ($0 + 8 = 8$), dus er zijn oplossingen. Maar de nulfunctie geeft $0 + 0 = 0 \neq 8$, dus die is er geen, en de oplossingen vormen geen vectorruimte. Inderdaad geeft $2 + 2 = 4$ de uitkomst $0 + 16 = 16 \neq 8$: sommen van oplossingen zijn geen oplossingen. De oplossingen zijn $2 + c_1\cos 2x + c_2\sin 2x$, een verschoven kopie van de eerste ruimte, zoals de oplossingen van $Ax = b$.
+
+</Step>
+
+<Step title="Controle">
+
+$y = 3\cos 2x - \sin 2x$: $y'' = -12\cos 2x + 4\sin 2x = -4y$. En $y = x^2$ heeft $\frac{d^3y}{dx^3} = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Matrices van rang één en de rang van een som" points={14}>
+
+<Part label="a" points={5}>
+
+Schrijf
+
+<Formula label="Een matrix van rang één" tex="A = \begin{pmatrix} 3 & 1 & -2 \\ 12 & 4 & -8 \\ -3 & -1 & 2 \end{pmatrix}" cite="reading1" at="pp. 10–11 (a rank-one matrix; the matrix is our own)" />
+
+als $A = uv^T$ met $u = (u_1, u_2, u_3)$ en $u_1 = 1$. Geef $u_2$, $u_3$ en de derde component van $v$.
+
+<Hint>
+
+Elke rij van een matrix van rang één is een veelvoud van één rij. Rij $i$ van $uv^T$ is $u_i$ keer $v^T$.
+
+</Hint>
+
+<Answer id="p2-a-u2" label="$u_2 =$" value="4" tolerance="0.01" calc="p2-a-u2" />
+
+<Answer id="p2-a-u3" label="$u_3 =$" value="-1" tolerance="0.01" calc="p2-a-u3" />
+
+<Answer id="p2-a-v3" label="De derde component van $v$ is" value="-2" tolerance="0.01" calc="p2-a-v3" />
+
+<Solution>
+
+**Het idee.** Met $u_1 = 1$ is de eerste rij van $A$ zelf $v^T$, en $u$ bevat de veelvouden van die rij.
+
+<Step title="De rij en de veelvouden">
+
+Rij 1 van $uv^T$ is $u_1v^T = v^T$, dus $v = (3, 1, -2)$. Rij 2 is $(12, 4, -8) = 4v^T$ en rij 3 is $(-3, -1, 2) = -1 \cdot v^T$, dus $u = (1, 4, -1)$:
+
+<Formula label="Kolom keer rij" tex="A = \begin{pmatrix} 1 \\ 4 \\ -1 \end{pmatrix}\begin{pmatrix} 3 & 1 & -2 \end{pmatrix}" cite="reading1" at="p. 11 (column times row; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+Vermenigvuldig terug, element voor element: $a_{ij} = u_iv_j$, bijvoorbeeld $a_{23} = 4 \cdot (-2) = -8$ en $a_{32} = (-1) \cdot 1 = -1$. Lees je per kolom, dan is elke kolom van $A$ een veelvoud van $u$: kolom 3 is $-2u$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de rang van elk van de twee sommen van matrices van rang één
+
+<Formula label="Twee sommen van matrices van rang één" tex="B_1 = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}\begin{pmatrix} 1 & 0 & 2 \end{pmatrix} + \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}\begin{pmatrix} 2 & 0 & 4 \end{pmatrix}, \qquad B_2 = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}\begin{pmatrix} 1 & 0 & 2 \end{pmatrix} + \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}\begin{pmatrix} 0 & 1 & 1 \end{pmatrix}" cite="reading1" at="pp. 11–13 (sums of rank-one matrices; the matrices are our own)" />
+
+<Hint>
+
+Vergelijk de rijfactoren van de twee termen in elke som. Als ze veelvouden van elkaar zijn, kun je de twee termen samennemen tot één.
+
+</Hint>
+
+<Hint>
+
+Of tel de matrices op en tel de onafhankelijke rijen.
+
+</Hint>
+
+<Answer id="p2-b-1" label="$\operatorname{rank}(B_1) =$" value="1" tolerance="0.01" calc="p2-b-1" />
+
+<Answer id="p2-b-2" label="$\operatorname{rank}(B_2) =$" value="2" tolerance="0.01" calc="p2-b-2" />
+
+<Solution>
+
+**Het idee.** De rang van een som van twee matrices van rang één is hoogstens $1 + 1 = 2$; ze daalt tot 1 als de twee termen een rijrichting (of een kolomrichting) gemeen hebben.
+
+<Step title="$B_1$">
+
+De tweede rijfactor $(2, 0, 4)$ is twee keer de eerste $(1, 0, 2)$, dus
+
+<Formula label="$B_1$ als één term" tex="B_1 = \left[\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} + 2\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}\right]\begin{pmatrix} 1 & 0 & 2 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \\ 2 \end{pmatrix}\begin{pmatrix} 1 & 0 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 2 \\ 3 & 0 & 6 \\ 2 & 0 & 4 \end{pmatrix}" cite="mit" at="Problem 2(b) (our own solution)" />
+
+een kolom keer een rij: rang 1.
+
+</Step>
+
+<Step title="$B_2$">
+
+<Formula label="$B_2$ opgeteld" tex="B_2 = \begin{pmatrix} 1 & 0 & 2 \\ 1 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix} + \begin{pmatrix} 0 & 0 & 0 \\ 0 & 1 & 1 \\ 0 & 1 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 2 \\ 1 & 1 & 3 \\ 0 & 1 & 1 \end{pmatrix}" cite="reading1" at="p. 13 (the rank of a sum; the numbers are our own)" />
+
+Rij 2 is rij 1 plus rij 3, en rij 1 en 3 zijn onafhankelijk (kijk naar hun eerste twee elementen). De rang is dus 2, het meeste wat de ongelijkheid toestaat.
+
+</Step>
+
+<Step title="Controle">
+
+Elke kolom van $B_2$ is een combinatie van $(1, 1, 0)$ en $(0, 1, 1)$, dus haar kolomruimte is het vlak dat die twee opspannen: dimensie 2. De twee sommen laten ook zien dat de matrices van rang hoogstens 1 geen deelruimte vormen: $B_2$ is een som van twee ervan en heeft rang 2.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+$A$ en $B$ zijn $4 \times 6$-matrices met $\operatorname{rank}(A) = 2$ en $\operatorname{rank}(B) = 3$. Wat is de grootst mogelijke rang van $A + B$, en wat is de kleinst mogelijke rang?
+
+<Hint>
+
+De ongelijkheid uit "Wat je nodig hebt" is één grens voor de grootste rang. De afmetingen van de matrix zijn een andere.
+
+</Hint>
+
+<Hint>
+
+Pas voor de kleinste rang dezelfde ongelijkheid toe op $B = (A + B) + (-A)$.
+
+</Hint>
+
+<Answer id="p2-c-max" label="De grootst mogelijke rang van $A + B$ is" value="4" tolerance="0.01" calc="p2-c-max" />
+
+<Answer id="p2-c-min" label="De kleinst mogelijke rang van $A + B$ is" value="1" tolerance="0.01" calc="p2-c-min" />
+
+<Solution>
+
+**Het idee.** Twee ongelijkheden begrenzen de rang; daarna laat een voorbeeld zien dat elke grens wordt bereikt.
+
+<Step title="De grootste">
+
+De ongelijkheid staat $\operatorname{rank}(A + B) \le 2 + 3 = 5$ toe. Maar een $4 \times 6$-matrix heeft maar 4 rijen, dus haar rang is hoogstens 4. De grootst mogelijke rang is $4$, als een voorbeeld die bereikt.
+
+</Step>
+
+<Step title="De kleinste">
+
+<Formula label="Een ondergrens voor de rang van een som" tex="\operatorname{rank}(B) = \operatorname{rank}\big((A + B) + (-A)\big) \le \operatorname{rank}(A + B) + \operatorname{rank}(A) \;\Rightarrow\; \operatorname{rank}(A + B) \ge 3 - 2 = 1" cite="mit" at="Problem 2(c) (our own solution)" />
+
+($-A$ heeft dezelfde rang als $A$.) De kleinst mogelijke rang is $1$, als een voorbeeld die bereikt.
+
+</Step>
+
+<Step title="Twee voorbeelden">
+
+Schrijf $E_{ij}$ voor de $4 \times 6$-matrix met één enkele 1 in rij $i$, kolom $j$. Neem $A = E_{11} + E_{22}$, van rang 2. Met $B = -E_{11} - E_{22} + E_{33}$, van rang 3, heeft de som $A + B = E_{33}$ rang 1. Met $B = E_{33} + E_{44} + E_{15}$, van rang 3, heeft de som $A + B = E_{11} + E_{15} + E_{22} + E_{33} + E_{44}$ in elk van haar 4 rijen een element dat niet nul is in een nieuwe kolom, dus haar rang is 4.
+
+</Step>
+
+<Step title="Controle">
+
+Tussen de grenzen komt ook elke rang voor: $B = -E_{11} + E_{33} + E_{44}$ geeft $A + B = E_{22} + E_{33} + E_{44}$, van rang 3. In college 11 vraagt Strang of de matrices van rang hoogstens 4 onder de $5 \times 17$-matrices een deelruimte vormen: nee, want de som van twee ervan kan rang 5 hebben; de ongelijkheid geeft voor de rang van die som alleen de bovengrens 8, en de afmetingen geven 5 (transcript, pagina's 12–13).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een graaf met vijf knopen en zeven kanten" points={20}>
+
+Een graaf heeft $n = 5$ knopen en $m = 7$ kanten, met deze richtingen:
+
+- kant 1 van knoop 1 naar knoop 2, kant 2 van knoop 1 naar knoop 3, kant 3 van knoop 2 naar knoop 3,
+- kant 4 van knoop 2 naar knoop 4, kant 5 van knoop 3 naar knoop 5, kant 6 van knoop 4 naar knoop 5,
+- kant 7 van knoop 2 naar knoop 5.
+
+Noem $A$ zijn $7 \times 5$-incidentiematrix.
+
+<Part label="a" points={5}>
+
+Schrijf $A$ op (daarvoor is geen vak). Bepaal voor de potentialen $x = (0, 2, 5, 3, 4)$ in de vijf knopen element 5 en element 7 van $Ax$.
+
+<Hint>
+
+Rij 5 van $A$ hoort bij kant 5. Ze heeft $-1$ in de kolom van de knoop waar de kant vertrekt en $+1$ in de kolom van de knoop waar hij aankomt, dus rij 5 keer $x$ is een verschil van twee potentialen.
+
+</Hint>
+
+<Answer id="p3-a-5" label="Element 5 van $Ax$ is" value="-1" tolerance="0.01" calc="p3-a-5" />
+
+<Answer id="p3-a-7" label="Element 7 van $Ax$ is" value="2" tolerance="0.01" calc="p3-a-7" />
+
+<Solution>
+
+**Het idee.** Elke rij van $A$ heeft één $-1$ en één $+1$, dus elk element van $Ax$ is de potentiaal aan het eind van een kant min de potentiaal aan het begin.
+
+<Step title="De incidentiematrix">
+
+<Formula label="De incidentiematrix van de graaf" tex="A = \begin{pmatrix} -1 & 1 & 0 & 0 & 0 \\ -1 & 0 & 1 & 0 & 0 \\ 0 & -1 & 1 & 0 & 0 \\ 0 & -1 & 0 & 1 & 0 \\ 0 & 0 & -1 & 0 & 1 \\ 0 & 0 & 0 & -1 & 1 \\ 0 & -1 & 0 & 0 & 1 \end{pmatrix}" cite="reading2" at="pp. 3–5 (the rule; the graph is our own)" />
+
+</Step>
+
+<Step title="De potentiaalverschillen">
+
+<Formula label="$Ax$ voor deze potentialen" tex="Ax = \begin{pmatrix} x_2 - x_1 \\ x_3 - x_1 \\ x_3 - x_2 \\ x_4 - x_2 \\ x_5 - x_3 \\ x_5 - x_4 \\ x_5 - x_2 \end{pmatrix} = \begin{pmatrix} 2 - 0 \\ 5 - 0 \\ 5 - 2 \\ 3 - 2 \\ 4 - 5 \\ 4 - 3 \\ 4 - 2 \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \\ 3 \\ 1 \\ -1 \\ 1 \\ 2 \end{pmatrix}" cite="reading2" at="p. 7 (potential differences; the numbers are our own)" />
+
+Element 5 is $-1$ en element 7 is $2$.
+
+</Step>
+
+<Step title="Controle">
+
+Twee wegen van knoop 1 naar knoop 5 moeten dezelfde totale stijging $x_5 - x_1 = 4$ geven: langs kant 1 en 7 is dat $2 + 2 = 4$; langs kant 2 en 5 is het $5 + (-1) = 4$. Dezelfde constante bij elke potentiaal optellen zou $Ax$ ongewijzigd laten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Welke verzameling van vier kanten vormt een boom, dat wil zeggen: verbindt alle vijf knopen zonder lus?
+
+<Hint>
+
+Teken de graaf en de vier kanten van elke verzameling. Zoek een lus, en een knoop die geen kant van de verzameling bereikt.
+
+</Hint>
+
+<Answer id="p3-b" label="De boom bestaat uit"
+  choices={["de kanten 1, 2, 3 en 5", "de kanten 3, 5, 6 en 7", "de kanten 2, 4, 6 en 7", "de kanten 1, 3, 4 en 7"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Vier kanten op vijf knopen vormen een boom precies als ze geen lus bevatten; dan bereiken ze elke knoop.
+
+<Step title="Elke verzameling">
+
+De kanten 1, 2, 3 en 5 bevatten de lus van knoop 1, 2, 3. De kanten 3, 5, 6 en 7 bevatten de lus van knoop 2, 3, 5, en bereiken knoop 1 nooit. De kanten 2, 4, 6 en 7 bevatten de lus van knoop 2, 4, 5, en snijden knoop 1 en 3 af van de rest. De kanten 1, 3, 4 en 7 beginnen of eindigen allemaal in knoop 2 en bereiken de knopen 1, 3, 4 en 5 elk één keer: een ster, zonder lus. Dat is de boom.
+
+</Step>
+
+<Step title="Onafhankelijke rijen">
+
+De vier rijen van $A$ voor de kanten 1, 3, 4 en 7 zijn onafhankelijk: elk ervan is de enige van de vier met een element dat niet nul is in de kolom van respectievelijk knoop 1, 3, 4 of 5. Bij een verzameling met een lus zijn de rijen rond de lus afhankelijk; bijvoorbeeld rij 1 plus rij 3 min rij 2 is nul (transcript van college 12, pagina's 5, 19–20).
+
+</Step>
+
+<Step title="Controle">
+
+Een boom op $n$ knopen heeft $n - 1$ kanten en geen lus, en de formule van Euler klopt: $5 - 4 + 0 = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Stromen $y = (y_1, \dots, y_7)$ in de kanten voldoen aan de stroomwet van Kirchhoff $A^Ty = 0$, met $y_1 = 2$, $y_2 = -2$, $y_3 = 1$, $y_4 = 2$ en $y_6 = 2$. Bepaal $y_5$ en $y_7$.
+
+<Hint>
+
+Rij $j$ van $A^Ty = 0$ hoort bij knoop $j$: de stromen in de kanten die knoop $j$ binnenkomen, min de stromen in de kanten die hem verlaten, tellen op tot nul.
+
+</Hint>
+
+<Hint>
+
+Zoek een knoop waar maar één van de twee onbekende stromen voorkomt.
+
+</Hint>
+
+<Answer id="p3-c-5" label="$y_5 =$" value="-1" tolerance="0.01" calc="p3-c-5" />
+
+<Answer id="p3-c-7" label="$y_7 =$" value="-1" tolerance="0.01" calc="p3-c-7" />
+
+<Solution>
+
+**Het idee.** Schrijf de stroomwet knoop voor knoop op en los de vergelijkingen met één onbekende op.
+
+<Step title="De stroomwet in elke knoop">
+
+<Formula label="De stroomwet van Kirchhoff voor deze graaf" tex="-y_1 - y_2 = 0, \quad y_1 - y_3 - y_4 - y_7 = 0, \quad y_2 + y_3 - y_5 = 0, \quad y_4 - y_6 = 0, \quad y_5 + y_6 + y_7 = 0" cite="reading2" at="pp. 14–15 (the law node by node; the graph is our own)" />
+
+</Step>
+
+<Step title="Oplossen">
+
+Knoop 3: $y_5 = y_2 + y_3 = -2 + 1 = -1$. Knoop 5: $y_7 = -y_5 - y_6 = 1 - 2 = -1$. Een negatieve stroom loopt tegen de pijl in.
+
+</Step>
+
+<Step title="Controle">
+
+De andere drie knopen moeten ook in evenwicht zijn. Knoop 1: $-2 - (-2) = 0$. Knoop 2: $2 - 1 - 2 - (-1) = 0$. Knoop 4: $2 - 2 = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Bepaal de rang van $A$ en de dimensie van $N(A^T)$, en controleer de formule van Euler voor deze graaf (voor die controle is geen vak).
+
+<Hint>
+
+De graaf is samenhangend: je kunt langs kanten van elke knoop naar elke andere lopen. Wat is $N(A)$ dan?
+
+</Hint>
+
+<Answer id="p3-d-rank" label="$\operatorname{rank}(A) =$" value="4" tolerance="0.01" calc="p3-d-rank" />
+
+<Answer id="p3-d-loops" label="$\text{dim}\, N(A^T) =$" value="3" tolerance="0.01" calc="p3-d-loops" />
+
+<Solution>
+
+**Het idee.** Voor een samenhangende graaf is de nulruimte de lijn van de constante potentialen, en de linkernulruimte telt de onafhankelijke lussen.
+
+<Step title="De rang">
+
+$Ax = 0$ betekent gelijke potentialen aan de twee uiteinden van elke kant, dus, als je langs kanten loopt, overal gelijke potentialen: $N(A)$ is de lijn door $(1, 1, 1, 1, 1)$, met dimensie 1. Dan is $r = n - 1 = 5 - 1 = 4$ (transcript van college 12, pagina's 8–10).
+
+</Step>
+
+<Step title="De linkernulruimte">
+
+$\text{dim}\, N(A^T) = m - r = 7 - 4 = 3$. Drie onafhankelijke lussen dragen de stromen die aan de stroomwet voldoen:
+
+<Formula label="Drie lusstromen" tex="\begin{pmatrix} 1 \\ -1 \\ 1 \\ 0 \\ 0 \\ 0 \\ 0 \end{pmatrix}, \quad \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \\ 0 \\ 1 \\ -1 \end{pmatrix}, \quad \begin{pmatrix} 0 \\ 0 \\ 1 \\ 0 \\ 1 \\ 0 \\ -1 \end{pmatrix}" cite="reading2" at="pp. 16–17 (currents around loops; the graph is our own)" />
+
+De eerste gaat rond knoop 1, 2, 3 (op de terugweg tegen kant 2 in), de tweede rond 2, 4, 5 en de derde rond 2, 3, 5 (allebei tegen kant 7 in).
+
+</Step>
+
+<Step title="De formule van Euler">
+
+$\text{knopen} - \text{kanten} + \text{lussen} = 5 - 7 + 3 = 1$, zoals het moet.
+
+</Step>
+
+<Step title="Controle">
+
+De stromen van onderdeel (c) zijn een combinatie van de drie lussen: twee keer de eerste, plus twee keer de tweede, min de derde geeft $(2, -2, 2 - 1, 2, -1, 2, -2 + 1) = (2, -2, 1, 2, -1, 2, -1)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Een klein netwerk" points={14}>
+
+Een netwerk heeft drie knopen en drie kanten: kant 1 van knoop 2 naar knoop 1, kant 2 van knoop 2 naar knoop 3, kant 3 van knoop 3 naar knoop 1. De geleidingswaarden zijn $1$, $2$ en $3$ op de kanten 1, 2 en 3, dus $C = \operatorname{diag}(1, 2, 3)$. Noem $A$ de $3 \times 3$-incidentiematrix.
+
+<Part label="a" points={5}>
+
+Bereken de matrix $A^TCA$. Geef haar element in rij 1, kolom 1 en haar element in rij 2, kolom 3. Laat daarna zien dat $A^TCA$ symmetrisch is en dat $A^TCA\,(1, 1, 1) = 0$ (daarvoor zijn geen vakken).
+
+<Hint>
+
+Bereken eerst $CA$: dat vermenigvuldigt elke rij van $A$ met de geleidingswaarde van die kant. Vermenigvuldig daarna links met $A^T$.
+
+</Hint>
+
+<Answer id="p4-a-11" label="Element $(1, 1)$ van $A^TCA$ is" value="4" tolerance="0.01" calc="p4-a-11" />
+
+<Answer id="p4-a-23" label="Element $(2, 3)$ van $A^TCA$ is" value="-2" tolerance="0.01" calc="p4-a-23" />
+
+<Solution>
+
+**Het idee.** Schrijf $A$ op volgens de regel, schaal haar rijen met $C$, en vermenigvuldig.
+
+<Step title="$A$ en $CA$">
+
+<Formula label="De incidentiematrix en $CA$" tex="A = \begin{pmatrix} 1 & -1 & 0 \\ 0 & -1 & 1 \\ 1 & 0 & -1 \end{pmatrix}, \qquad CA = \begin{pmatrix} 1 & -1 & 0 \\ 0 & -2 & 2 \\ 3 & 0 & -3 \end{pmatrix}" cite="reading2" at="pp. 3–5 (the rule; the network is our own)" />
+
+</Step>
+
+<Step title="Het product">
+
+Element $(i, j)$ van $A^TCA$ is kolom $i$ van $A$ keer kolom $j$ van $CA$:
+
+<Formula label="De netwerkmatrix" tex="A^TCA = \begin{pmatrix} 4 & -1 & -3 \\ -1 & 3 & -2 \\ -3 & -2 & 5 \end{pmatrix}" cite="reading2" at="pp. 22–23 (the equation; the numbers are our own)" />
+
+Element $(1, 1)$ is bijvoorbeeld $1 \cdot 1 + 0 \cdot 0 + 1 \cdot 3 = 4$ en element $(2, 3)$ is $(-1) \cdot 0 + (-1) \cdot 2 + 0 \cdot (-3) = -2$.
+
+</Step>
+
+<Step title="Symmetrisch, met de constanten in haar nulruimte">
+
+$(A^TCA)^T = A^TC^TA = A^TCA$, omdat de diagonaalmatrix $C$ gelijk is aan haar getransponeerde (transpose; transcript van college 12, pagina 24). Elke rij van de matrix telt op tot nul ($4 - 1 - 3 = 0$, $-1 + 3 - 2 = 0$, $-3 - 2 + 5 = 0$), dus $(1, 1, 1)$ gaat naar nul: er geldt al $A(1, 1, 1) = 0$, omdat gelijke potentialen geen verschillen geven.
+
+</Step>
+
+<Step title="Controle">
+
+Elk diagonaalelement is de totale geleidingswaarde van de kanten in die knoop: knoop 1 heeft de kanten 1 en 3, $1 + 3 = 4$; knoop 3 heeft de kanten 2 en 3, $2 + 3 = 5$. Elk element buiten de diagonaal is min de geleidingswaarde van de kant tussen de twee knopen: kant 2 verbindt knoop 2 en 3, met geleidingswaarde 2.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+In knoop 1 wordt een stroom $1$ toegevoerd, in knoop 2 niets en in knoop 3 een stroom $f_3$, dus $f = (1, 0, f_3)$. Voor welke $f_3$ heeft $A^TCAx = f$ een oplossing?
+
+<Hint>
+
+$A^TCA$ is symmetrisch, dus haar kolomruimte is orthogonaal op haar eigen nulruimte. Welke vector uit onderdeel (a) ligt in die nulruimte?
+
+</Hint>
+
+<Answer id="p4-b" label="$f_3 =$" value="-1" tolerance="0.01" calc="p4-b" />
+
+<Solution>
+
+**Het idee.** Een rechterlid ligt in de kolomruimte precies als het orthogonaal is op de linkernulruimte, en voor een symmetrische matrix is de linkernulruimte de nulruimte.
+
+<Step title="De voorwaarde">
+
+Omdat $(A^TCA)^T = A^TCA$, is de linkernulruimte van $A^TCA$ haar nulruimte, en die bevat $(1, 1, 1)$. De kolomruimte is daar orthogonaal op (transcript van college 14, pagina 12), dus een $f$ waarvoor een oplossing bestaat, moet voldoen aan
+
+<Formula label="De bronnen moeten optellen tot nul" tex="(1, 1, 1) \cdot f = 1 + 0 + f_3 = 0 \;\Rightarrow\; f_3 = -1" cite="reading3" at="p. 12 (the column space is orthogonal to the left nullspace; the numbers are our own)" />
+
+</Step>
+
+<Step title="Genoeg">
+
+De rang van $A^TCA$ is 2 (rij 1 en 2 zijn onafhankelijk, en de drie rijen tellen op tot nul), dus de linkernulruimte is alleen de lijn door $(1, 1, 1)$ en de kolomruimte is het hele vlak dat daar orthogonaal op staat. Dus $f_3 = -1$ is niet alleen nodig maar ook genoeg. Natuurkundig: de stroom die in knoop 1 wordt toegevoerd, moet ergens weer weg, hier in knoop 3.
+
+</Step>
+
+<Step title="Controle">
+
+De drie vergelijkingen van $A^TCAx = f$ optellen geeft $0 = 1 + 0 + f_3$ voor elke $x$, omdat de kolommen van $A^TCA$ optellen tot nul.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Neem de bronnen van onderdeel (b) en aard (ground) knoop 3, dat wil zeggen: stel $x_3 = 0$. Bepaal de potentiaal $x_1$, en de stroom $y_3$ in kant 3, uit $y = CAx$.
+
+<Hint>
+
+Met $x_3 = 0$ valt de derde kolom van $A^TCA$ weg. Houd de eerste twee vergelijkingen over: twee vergelijkingen voor $x_1$ en $x_2$.
+
+</Hint>
+
+<Hint>
+
+Element 3 van $Ax$ is het potentiaalverschil langs kant 3; vermenigvuldig het met de geleidingswaarde van die kant.
+
+</Hint>
+
+<Answer id="p4-c-x1" label="$x_1 =$" value="0.2727" tolerance="0.01" calc="p4-c-x1" />
+
+<Answer id="p4-c-y3" label="$y_3 =$" value="0.8182" tolerance="0.01" calc="p4-c-y3" />
+
+<Solution>
+
+**Het idee.** Een knoop aarden haalt de constante vectoren uit de nulruimte; het overgebleven $2 \times 2$-stelsel is inverteerbaar (invertible).
+
+<Step title="Het geaarde stelsel">
+
+Met $x_3 = 0$ zijn de eerste twee vergelijkingen
+
+<Formula label="Twee vergelijkingen voor twee potentialen" tex="4x_1 - x_2 = 1, \qquad -x_1 + 3x_2 = 0" cite="reading2" at="p. 9 (grounding a node; the numbers are our own)" />
+
+De tweede geeft $x_1 = 3x_2$; dan is $12x_2 - x_2 = 1$, dus $x_2 = \frac{1}{11}$ en $x_1 = \frac{3}{11} \approx 0.2727$.
+
+</Step>
+
+<Step title="De stroom">
+
+Element 3 van $Ax$ is $x_1 - x_3 = \frac{3}{11}$, en de geleidingswaarde van kant 3 is $3$, dus $y_3 = \frac{9}{11} \approx 0.8182$.
+
+</Step>
+
+<Step title="Controle">
+
+Alle stromen: $y_1 = 1 \cdot (x_1 - x_2) = \frac{2}{11}$, $y_2 = 2 \cdot (x_3 - x_2) = -\frac{2}{11}$, $y_3 = \frac{9}{11}$. Dan is $A^Ty = (y_1 + y_3, -y_1 - y_2, y_2 - y_3) = (1, 0, -1)$, de bronnen $f$, en ook de derde vergelijking $-3x_1 - 2x_2 = -\frac{11}{11} = -1$ klopt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Orthogonale vectoren en orthogonale deelruimten" points={18}>
+
+<Part label="a" points={6}>
+
+Neem $u = (2, -1, 3, 1)$ en $w = (1, 4, 1, -1)$ in $\mathrm{R}^4$. Ga na dat ze orthogonaal zijn (geen vak). Bepaal $\|u\|^2$ en $\|u + w\|^2$, en bepaal het getal $c$ waarvoor $(1, c, 2, -3)$ orthogonaal is op $u$.
+
+<Hint>
+
+De lengte in het kwadraat is $u^Tu$, de som van de kwadraten van de componenten. Pythagoras geeft een tweede manier om $\|u + w\|^2$ te vinden.
+
+</Hint>
+
+<Answer id="p5-a-u" label="$\|u\|^2 =$" value="15" tolerance="0.01" calc="p5-a-u" />
+
+<Answer id="p5-a-sum" label="$\|u + w\|^2 =$" value="34" tolerance="0.01" calc="p5-a-sum" />
+
+<Answer id="p5-a-c" label="$c =$" value="5" tolerance="0.01" calc="p5-a-c" />
+
+<Solution>
+
+**Het idee.** Elke vraag hier is een inproduct.
+
+<Step title="Orthogonaal">
+
+$u^Tw = 2 \cdot 1 + (-1) \cdot 4 + 3 \cdot 1 + 1 \cdot (-1) = 2 - 4 + 3 - 1 = 0$.
+
+</Step>
+
+<Step title="De lengten">
+
+$\|u\|^2 = 4 + 1 + 9 + 1 = 15$ en $\|w\|^2 = 1 + 16 + 1 + 1 = 19$. Met $u + w = (3, 3, 4, 0)$:
+
+<Formula label="Pythagoras in $\mathrm{R}^4$" tex="\|u + w\|^2 = 9 + 9 + 16 + 0 = 34 = 15 + 19 = \|u\|^2 + \|w\|^2" cite="reading3" at="pp. 4–5 (the check; the numbers are our own)" />
+
+</Step>
+
+<Step title="Het getal $c$">
+
+$u^T(1, c, 2, -3) = 2 - c + 6 - 3 = 5 - c$, en dat is nul voor $c = 5$.
+
+</Step>
+
+<Step title="Controle">
+
+$(1, 5, 2, -3)$ tegen $u$: $2 - 5 + 6 - 3 = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Neem voor een getal $t$ de vectoren $x = (1, t, 2)$ en $y = (t, 1, -1)$. Bepaal $\|x + y\|^2 - \|x\|^2 - \|y\|^2$ als formule in $t$, en de waarde van $t$ waarvoor $x$ en $y$ orthogonaal zijn.
+
+<Hint>
+
+Werk $(x + y)^T(x + y)$ uit zoals in het bewijs uit het college. Twee van de vier termen blijven over.
+
+</Hint>
+
+<Answer id="p5-b-gap" label="$\|x + y\|^2 - \|x\|^2 - \|y\|^2 =$" expr="4*t - 4"
+  vars={{ t: [2, 5] }} names={{ t: "t" }}
+  mistakes={[
+    { expr: "2*t - 2", hint: "Dat is alleen xᵀy. Beide kruistermen, xᵀy en yᵀx, blijven over, en ze zijn gelijk." },
+    { expr: "4*t", hint: "Ook de derde componenten tellen mee in het inproduct: 2 · (−1) = −2." }
+  ]} />
+
+<Answer id="p5-b-t" label="$x$ en $y$ zijn orthogonaal voor $t =$" value="1" tolerance="0.01" calc="p5-b-t" />
+
+<Solution>
+
+**Het idee.** Pythagoras klopt niet, en het verschil is precies twee keer het inproduct.
+
+<Step title="Het verschil">
+
+<Formula label="Pythagoras met de kruistermen" tex="\|x + y\|^2 - \|x\|^2 - \|y\|^2 = x^Ty + y^Tx = 2x^Ty" cite="reading3" at="pp. 5–6 (the expansion)" />
+
+Hier is $x^Ty = t + t - 2 = 2t - 2$, dus het verschil is $4t - 4$.
+
+</Step>
+
+<Step title="Orthogonaal">
+
+$4t - 4 = 0$ voor $t = 1$: dan is $x = (1, 1, 2)$ en $y = (1, 1, -1)$, met $x^Ty = 1 + 1 - 2 = 0$.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $t = 2$: $x + y = (3, 3, 1)$ met $\|x + y\|^2 = 19$, $\|x\|^2 = 1 + 4 + 4 = 9$ en $\|y\|^2 = 4 + 1 + 1 = 6$; het verschil is $19 - 15 = 4 = 4 \cdot 2 - 4$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Beslis voor elk paar deelruimten van $\mathrm{R}^3$ of ze orthogonaal zijn. Paar 1: de lijn door $(1, 1, 0)$ en de lijn door $(1, -1, 5)$. Paar 2: het vlak $x_3 = 0$ en het vlak $x_1 = 0$. Paar 3: de lijn door $(1, 2, 0)$ en het vlak dat wordt opgespannen door $(2, -1, 0)$ en $(0, 1, 1)$. Paar 4: het vlak dat wordt opgespannen door $(1, 0, 1)$ en $(0, 1, 0)$, en de lijn door $(1, 0, -1)$.
+
+<Hint>
+
+Het is genoeg om de vectoren te controleren die elke deelruimte opspannen: als elke opspannende vector van de ene orthogonaal is op elke opspannende vector van de andere, dan geldt dat ook voor al hun combinaties.
+
+</Hint>
+
+<Hint>
+
+Als twee deelruimten een vector gemeen hebben die niet nul is, kunnen ze dan orthogonaal zijn?
+
+</Hint>
+
+<Answer id="p5-c-1" label="Paar 1 is orthogonaal:" choices={["Ja", "Nee"]} answer={0} />
+
+<Answer id="p5-c-2" label="Paar 2 is orthogonaal:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p5-c-3" label="Paar 3 is orthogonaal:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p5-c-4" label="Paar 4 is orthogonaal:" choices={["Ja", "Nee"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Controleer opspannende vectoren tegen opspannende vectoren; één inproduct dat niet nul is, is genoeg voor een nee.
+
+<Step title="Paar 1">
+
+$(1, 1, 0) \cdot (1, -1, 5) = 1 - 1 + 0 = 0$: de lijnen zijn orthogonaal.
+
+</Step>
+
+<Step title="Paar 2">
+
+Beide vlakken bevatten de $x_2$-as, bijvoorbeeld $(0, 1, 0)$, en die vector is niet orthogonaal op zichzelf. Niet orthogonaal: dit zijn de wand en de vloer uit het college (transcript van college 14, pagina's 8–9).
+
+</Step>
+
+<Step title="Paar 3">
+
+$(1, 2, 0) \cdot (2, -1, 0) = 0$, maar $(1, 2, 0) \cdot (0, 1, 1) = 2 \neq 0$. Niet orthogonaal: één opspannende vector is niet genoeg.
+
+</Step>
+
+<Step title="Paar 4">
+
+$(1, 0, 1) \cdot (1, 0, -1) = 1 + 0 - 1 = 0$ en $(0, 1, 0) \cdot (1, 0, -1) = 0$: orthogonaal. Elke combinatie van $(1, 0, 1)$ en $(0, 1, 0)$, het hele vlak, is dus orthogonaal op de lijn.
+
+</Step>
+
+<Step title="Controle">
+
+Bij paar 4 zijn de dimensies samen $2 + 1 = 3$: de lijn is het orthogonale complement van het vlak, alle richtingen die loodrecht op het vlak staan. Bij paar 1 zijn twee lijnen, $1 + 1 = 2$, orthogonaal zonder elkaars complement te zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Laat zien dat twee orthogonale deelruimten $S$ en $T$ alleen de nulvector gemeen hebben.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Neem een vector $v$ die in allebei ligt. Op welke vector moet hij orthogonaal zijn?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een vector die in beide deelruimten ligt, moet orthogonaal zijn op zichzelf.
+
+<Step title="De redenering">
+
+Neem $v$ in $S$ en in $T$. Omdat $v$ in $S$ ligt en $v$ in $T$ ligt, geeft de orthogonaliteit
+
+<Formula label="Orthogonaal op zichzelf" tex="v^Tv = \|v\|^2 = 0" cite="reading3" at="pp. 8–9 (the argument)" />
+
+$\|v\|^2$ is de som van de kwadraten van de componenten van $v$, en een som van kwadraten is alleen nul als elke term nul is. Dus $v = 0$.
+
+</Step>
+
+<Step title="Controle">
+
+Daarom zijn de wand en de vloer van paar 2 in onderdeel (c) niet orthogonaal: ze hebben een hele lijn gemeen. Het omgekeerde geldt niet, zoals paar 3 laat zien: de lijn en het vlak daar ontmoeten elkaar alleen in nul (de richting $(1, 2, 0)$ van de lijn is geen combinatie van $(2, -1, 0)$ en $(0, 1, 1)$, door de derde componenten) en zijn toch niet orthogonaal (transcript van college 14, pagina 9).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Orthogonale complementen" points={18}>
+
+Neem de $3 \times 4$-matrix
+
+<Formula label="Een matrix van rang 2" tex="B = \begin{pmatrix} 1 & 2 & 0 & -1 \\ 2 & 4 & 1 & 1 \\ 3 & 6 & 1 & 0 \end{pmatrix}" cite="reading3" at="pp. 10–12 (rows and nullspace; the matrix is our own)" />
+
+die rang 2 heeft.
+
+<Part label="a" points={6}>
+
+Beslis zonder eliminatie voor elk van de vectoren $v_1 = (-2, 1, 0, 0)$, $v_2 = (1, 1, 1, 1)$ en $v_3 = (3, -1, -3, 1)$ of hij in $N(B)$ ligt.
+
+<Hint>
+
+$Bv = 0$ zegt dat $v$ orthogonaal is op elke rij van $B$. Neem de inproducten.
+
+</Hint>
+
+<Answer id="p6-a-1" label="$v_1$ ligt in $N(B)$:" choices={["Ja", "Nee"]} answer={0} />
+
+<Answer id="p6-a-2" label="$v_2$ ligt in $N(B)$:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p6-a-3" label="$v_3$ ligt in $N(B)$:" choices={["Ja", "Nee"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een vector ligt in de nulruimte precies als hij orthogonaal is op elke rij.
+
+<Step title="De inproducten">
+
+Voor $v_1$: $-2 + 2 + 0 + 0 = 0$, $-4 + 4 + 0 + 0 = 0$, $-6 + 6 + 0 + 0 = 0$. Ligt in $N(B)$.
+
+Voor $v_2$: de eerste rij geeft $1 + 2 + 0 - 1 = 2 \neq 0$. Ligt niet in $N(B)$; één rij is genoeg voor een nee.
+
+Voor $v_3$: $3 - 2 + 0 - 1 = 0$, $6 - 4 - 3 + 1 = 0$, $9 - 6 - 3 + 0 = 0$. Ligt in $N(B)$.
+
+</Step>
+
+<Step title="Controle">
+
+$v_1$ en $v_3$ zijn onafhankelijk, en $N(B)$ heeft dimensie $n - r = 4 - 2 = 2$, dus ze zijn een basis van $N(B)$: het hele orthogonale complement van de rijruimte in $\mathrm{R}^4$. Met eliminatie zijn de speciale oplossingen (special solutions) $(-2, 1, 0, 0)$ en $(1, 0, -3, 1)$, en inderdaad is $v_3$ min de eerste plus de tweede.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bepaal het getal $c$ waarvoor $(1, 1, c)$ in de linkernulruimte $N(B^T)$ ligt. Gebruik daarna de orthogonaliteit om te beslissen of $b = (1, 0, 2)$ en of $b = (2, 1, 3)$ in de kolomruimte $C(B)$ ligt.
+
+<Hint>
+
+$B^Ty = 0$ zegt dat $y$ orthogonaal is op elke kolom van $B$. Schrijf dat uit voor de eerste en de derde kolom.
+
+</Hint>
+
+<Hint>
+
+$N(B^T)$ heeft dimensie $m - r$. Daarmee is de kolomruimte precies de verzameling vectoren die orthogonaal zijn op de linkernulruimte.
+
+</Hint>
+
+<Answer id="p6-b-c" label="$c =$" value="-1" tolerance="0.01" calc="p6-b-c" />
+
+<Answer id="p6-b-1" label="$b = (1, 0, 2)$ ligt in $C(B)$:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p6-b-2" label="$b = (2, 1, 3)$ ligt in $C(B)$:" choices={["Ja", "Nee"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De linkernulruimte en de kolomruimte zijn orthogonale complementen in $\mathrm{R}^3$, dus één vector $y$ van $N(B^T)$ beslist of een vector in $C(B)$ ligt.
+
+<Step title="De linkernulruimte">
+
+De eerste kolom $(1, 2, 3)$ geeft $1 + 2 + 3c = 0$, dus $c = -1$. De andere kolommen kloppen: $(2, 4, 6)$ geeft $2 + 4 - 6 = 0$, $(0, 1, 1)$ geeft $0 + 1 - 1 = 0$, $(-1, 1, 0)$ geeft $-1 + 1 + 0 = 0$. Dus $y = (1, 1, -1)$ ligt in $N(B^T)$: rij 1 plus rij 2 min rij 3 is de nulrij.
+
+</Step>
+
+<Step title="De kolomruimte">
+
+$\text{dim}\, N(B^T) = m - r = 3 - 2 = 1$, dus $N(B^T)$ is de lijn door $y$, en haar orthogonale complement in $\mathrm{R}^3$ is de kolomruimte (transcript van college 14, pagina's 12–15):
+
+<Formula label="Het criterium voor de kolomruimte" tex="b \text{ in } C(B) \iff y^Tb = b_1 + b_2 - b_3 = 0" cite="reading3" at="pp. 12–15 (the complement; the numbers are our own)" />
+
+Voor $(1, 0, 2)$: $1 + 0 - 2 = -1 \neq 0$, niet in $C(B)$. Voor $(2, 1, 3)$: $2 + 1 - 3 = 0$, in $C(B)$.
+
+</Step>
+
+<Step title="Controle">
+
+$(2, 1, 3)$ is $2$ keer kolom 1 min $3$ keer kolom 3: $(2, 4, 6) - (0, 3, 3) = (2, 1, 3)$. En $Bx = (1, 0, 2)$ heeft geen oplossing: rij 1 plus rij 2 min rij 3 van de vergelijkingen geeft $0 = 1 + 0 - 2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Noem $P$ het vlak in $\mathrm{R}^4$ dat wordt opgespannen door $(1, 1, 1, 1)$ en $(1, -1, 1, -1)$. De vector $w = (2, 3, w_3, w_4)$ ligt in het orthogonale complement van $P$. Bepaal $w_3$ en $w_4$.
+
+<Hint>
+
+Het orthogonale complement van de rijruimte van een matrix is haar nulruimte. Zet de twee opspannende vectoren in de rijen van een $2 \times 4$-matrix.
+
+</Hint>
+
+<Answer id="p6-c-3" label="$w_3 =$" value="-2" tolerance="0.01" calc="p6-c-3" />
+
+<Answer id="p6-c-4" label="$w_4 =$" value="-3" tolerance="0.01" calc="p6-c-4" />
+
+<Solution>
+
+**Het idee.** $w$ moet orthogonaal zijn op beide opspannende vectoren: twee vergelijkingen.
+
+<Step title="Twee vergelijkingen">
+
+<Formula label="Orthogonaal op het vlak" tex="2 + 3 + w_3 + w_4 = 0, \qquad 2 - 3 + w_3 - w_4 = 0" cite="reading3" at="pp. 13–15 (the complement as a nullspace; the numbers are our own)" />
+
+Optellen: $4 + 2w_3 = 0$, dus $w_3 = -2$. Aftrekken: $6 + 2w_4 = 0$, dus $w_4 = -3$.
+
+</Step>
+
+<Step title="Controle">
+
+$w = (2, 3, -2, -3)$: $2 + 3 - 2 - 3 = 0$ en $2 - 3 - 2 + 3 = 0$. Het complement heeft dimensie $4 - 2 = 2$, en het ligt binnen de ruimte uit college 11 van de vectoren waarvan de componenten optellen tot nul, en die ruimte is het orthogonale complement van alleen de lijn door $(1, 1, 1, 1)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Bepaal voor $A = \begin{pmatrix} 1 & 3 \\ 2 & 6 \\ 1 & 3 \end{pmatrix}$ het element van $A^TA$ in rij 1, kolom 2, en de vector $x$ die niet nul is, met $A^TAx = 0$ en als eerste component $3$: geef zijn tweede component.
+
+<Hint>
+
+Element $(i, j)$ van $A^TA$ is kolom $i$ van $A$ keer kolom $j$. Gebruik voor de tweede vraag $N(A^TA) = N(A)$: kijk naar de kolommen van $A$.
+
+</Hint>
+
+<Answer id="p6-d-12" label="Element $(1, 2)$ van $A^TA$ is" value="18" tolerance="0.01" calc="p6-d-12" />
+
+<Answer id="p6-d-x2" label="De tweede component van $x$ is" value="-1" tolerance="0.01" calc="p6-d-x2" />
+
+<Solution>
+
+**Het idee.** $A$ heeft rang één, dus $A^TA$ heeft ook rang één, met dezelfde nulruimte.
+
+<Step title="Het product">
+
+De kolommen van $A$ zijn $(1, 2, 1)$ en $(3, 6, 3)$:
+
+<Formula label="$A^TA$ voor een matrix van rang één" tex="A^TA = \begin{pmatrix} 1 + 4 + 1 & 3 + 12 + 3 \\ 3 + 12 + 3 & 9 + 36 + 9 \end{pmatrix} = \begin{pmatrix} 6 & 18 \\ 18 & 54 \end{pmatrix}" cite="reading3" at="pp. 21–23 (AᵀA and its rank; the matrix is our own)" />
+
+</Step>
+
+<Step title="De nulruimte">
+
+Kolom 2 van $A$ is 3 keer kolom 1, dus $A(3, -1) = 3(1, 2, 1) - (3, 6, 3) = 0$. Omdat $N(A^TA) = N(A)$, is de vector $x = (3, -1)$, met tweede component $-1$.
+
+</Step>
+
+<Step title="Controle">
+
+$A^TA(3, -1) = (18 - 18, 54 - 54) = (0, 0)$. $A^TA$ is symmetrisch en singulier, van rang 1 zoals $A$: de tweede rij is 3 keer de eerste.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

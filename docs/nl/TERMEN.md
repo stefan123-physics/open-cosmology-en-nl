@@ -3444,3 +3444,24 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | estimation / hat (x̂) / trigonometry | de schattingstheorie / het dakje / de goniometrie | | projection-matrices-least-squares |
 | possible / impossible (answer choices) | Mogelijk / Onmogelijk | | 18-06-problem-set-4 |
 | set of vectors | de verzameling | "het stelsel" for a sequence | 18-06-problem-set-4 |
+
+## Additions (Account A, 2026-12-04, 18.06 Lectures 18 to 20 and Set 5)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| big formula (of the determinant) | de grote formule | | determinant-formulas-cofactors |
+| cofactor / cofactor formula / cofactor matrix | de cofactor / de cofactorformule / de cofactormatrix | | determinant-formulas-cofactors |
+| cofactor expansion (along a row) | de cofactorontwikkeling (naar een rij) | "ontwikkelen naar" a row or column, never "langs" | determinant-formulas-cofactors |
+| minor | de minor | as in 18.02, no bracket | determinant-formulas-cofactors |
+| size of a determinant | de orde | "van orde $n - 1$", "één orde lager" | determinant-formulas-cofactors |
+| counter-diagonal | de antidiagonaal | | properties-of-determinants |
+| well defined | goed gedefinieerd | | properties-of-determinants |
+| sequence (of numbers) | de getallenrij | "de rij" is a matrix row | determinant-formulas-cofactors |
+| box / edges / faces | het blok / de ribben / de zijvlakken | never "de zijden" for edges | cramers-rule-inverse-volume |
+| right-handed / left-handed | rechtshandig / linkshandig | | cramers-rule-inverse-volume |
+| unit cube | de eenheidskubus | | cramers-rule-inverse-volume |
+| "properly" (a parallelepiped) | strikt genomen | | cramers-rule-inverse-volume |
+| skew-symmetric | antisymmetrisch | | 18-06-problem-set-5 |
+| solution space / zero function | de oplossingsruimte / de nulfunctie | | 18-06-problem-set-5 |
+| spanning vectors | opspannende vectoren | | 18-06-problem-set-5 |
+| ground (a node) | aarden | "(ground)" at first use | 18-06-problem-set-5 |

@@ -1,0 +1,97 @@
+---
+translatedFrom: "38028503b77c"
+status: reviewed
+title: "Formules voor de determinant en cofactoren"
+summary: "De drie eigenschappen die de determinant definiëren, leiden tot een formule. Elke rij splitsen in stukken met één element dat niet nul is (lineariteit in elke rij) geeft voor 2 × 2 vier stukken, waarvan er twee nul zijn, en dan blijft ad − bc over. Voor 3 × 3 zijn er 27 stukken, en alleen de 6 die één element uit elke rij en elke kolom nemen, blijven over: drie met een plusteken en drie met een min, en het teken is dat van de permutatie van de kolomnummers. De grote formule voor n × n: det A is een som van n! termen ± a₁α a₂β ⋯ aₙω, waarin (α, β, …, ω) een permutatie van (1, …, n) is en het teken + is voor een even permutatie, − voor een oneven. (De diagonaalregel voor 3 × 3 is niet uit te breiden: de antidiagonaal van een 4 × 4-matrix heeft een plusteken.) De termen met a₁ⱼ samennemen geeft de cofactorformule det A = a₁₁C₁₁ + a₁₂C₁₂ + ⋯ + a₁ₙC₁ₙ, waarin de cofactor Cᵢⱼ gelijk is aan (−1)^(i+j) keer de determinant van de matrix zonder rij i en kolom j. Voor 2 × 2 geeft ze ad + b(−c). Er zijn nu drie formules: het product van de pivotelementen, de grote formule en de cofactoren. Cofactoren passen bij matrices met veel nullen: voor de tridiagonale matrices van enen is |Aₙ| = |Aₙ₋₁| − |Aₙ₋₂|, wat 1, 0, −1, −1, 0, 1 geeft en zich daarna herhaalt met periode 6."
+quiz:
+  - question: "Hoeveel termen heeft de grote formule voor een $5 \\times 5$-determinant?"
+    choices: ["25", "120", "10", "32"]
+    explanation: "Eén term voor elke permutatie van de 5 kolommen: $5! = 120$."
+  - question: "Welk teken krijgt de cofactor $C_{23}$ vóór zijn minor?"
+    choices: ["Plus", "Het hangt af van de matrix", "Min", "Plus als de minor positief is"]
+    explanation: "Het teken is $(-1)^{i+j} = (-1)^5 = -1$."
+  - question: "Welk teken heeft het product van de elementen op de antidiagonaal van een $4 \\times 4$-matrix in de grote formule?"
+    choices: ["Plus", "Min", "Nul", "Het hangt af van de elementen"]
+    explanation: "De permutatie (4, 3, 2, 1) wordt ongedaan gemaakt door twee verwisselingen (rij 1 en 4, rij 2 en 3): even, dus plus."
+flashcards:
+  - front: "De grote formule"
+    back: "$\\det A = \\sum \\pm a_{1\\alpha}a_{2\\beta}\\cdots a_{n\\omega}$ over alle $n!$ permutaties $(\\alpha, \\beta, \\dots, \\omega)$ van de kolomnummers; $+$ voor even, $-$ voor oneven permutaties."
+  - front: "Cofactor $C_{ij}$"
+    back: "$(-1)^{i+j}$ keer de determinant van de $(n - 1) \\times (n - 1)$-matrix zonder rij $i$ en kolom $j$."
+  - front: "Cofactorformule naar rij 1"
+    back: "$\\det A = a_{11}C_{11} + a_{12}C_{12} + \\cdots + a_{1n}C_{1n}$; elke rij (of kolom) werkt."
+leadsTo:
+  - "De regel van Cramer, de inverse matrix uit cofactoren, en volume."
+---
+
+Het tweede van drie colleges over determinanten: nu de **formules**, eerst een grote en dan een met **cofactoren** (cofactors; transcript, pagina 1). Vroeger waren determinanten het grote onderwerp en de lineaire algebra het kleine; nu zijn ze een klein, overzichtelijk onderdeel (pagina 1). Het sluit aan op [eigenschappen van determinanten](/courses/18-06/properties-of-determinants).
+
+## Van de eigenschappen naar een formule
+
+Voor $2 \times 2$ (transcript, pagina's 1–3): splits de eerste rij $(a, b)$ met de lineariteit (linearity) als $(a, 0) + (0, b)$, en splits daarna de tweede rij op dezelfde manier. Er blijven vier eenvoudige determinanten over, en twee daarvan hebben een kolom nullen (pagina's 2–3):
+
+<Formula label="Twee bij twee door te splitsen" tex="\begin{vmatrix} a & b \\ c & d \end{vmatrix} = \begin{vmatrix} a & 0 \\ c & 0 \end{vmatrix} + \begin{vmatrix} a & 0 \\ 0 & d \end{vmatrix} + \begin{vmatrix} 0 & b \\ c & 0 \end{vmatrix} + \begin{vmatrix} 0 & b \\ 0 & d \end{vmatrix} = 0 + ad - bc + 0" cite="reading1" at="pp. 2–3" />
+
+De term $bc$ krijgt een minteken door één rijverwisseling (row exchange; pagina 3). Het gaat om de methode (pagina's 3–4). Voor $3 \times 3$ geeft het splitsen van elke rij in drie stukken $3^3 = 27$ stukken, maar de meeste hebben een kolom nullen (pagina's 4–5). **De stukken die overblijven, nemen één element** (entry) **uit elke rij en elke kolom**: de kolomnummers zijn een permutatie (permutation) van $1, 2, 3$ (pagina's 5–6). Haal je de elementen als factoren buiten de determinant, dan blijft een permutatiematrix (permutation matrix) over, met determinant $\pm1$ (pagina's 6–8):
+
+<Formula label="Drie bij drie" tex="\det A = a_{11}a_{22}a_{33} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31}" cite="reading1" at="pp. 5–8" />
+
+De plustermen lopen de ene kant op "naar beneden" en de mintermen de andere kant op, maar dat beeld geldt alleen voor $3 \times 3$ (pagina 9). Voor $4 \times 4$ krijgt het product op de antidiagonaal (counter-diagonal) een **plusteken**: twee verwisselingen (rij 1 en 4, rij 2 en 3) maken er de eenheidsmatrix (identity) van (pagina 9).
+
+## De grote formule
+
+Voor $n \times n$ (transcript, pagina's 9–11): het element in rij 1 kan uit elk van de $n$ kolommen komen, dat in rij 2 uit de $n - 1$ overgebleven kolommen, enzovoort. Dat geeft $n!$ termen, de helft plus en de helft min (pagina 10):
+
+<Formula label="De grote formule" tex="\det A = \sum_{n! \text{ termen}} \pm\, a_{1\alpha}\,a_{2\beta}\,a_{3\gamma} \cdots a_{n\omega}, \qquad (\alpha, \beta, \gamma, \dots, \omega) = \text{een permutatie van } (1, 2, \dots, n)" cite="reading1" at="pp. 10–11" />
+
+Het teken is $+$ voor een even permutatie en $-$ voor een oneven (odd) permutatie. Daarom begon Strang er niet mee: de eigenschappen komen eerst, al kun je ze er wel weer uit aflezen; voor de eenheidsmatrix blijft alleen de term $a_{11}a_{22}\cdots a_{nn} = 1$ over (pagina's 11–12). Er $\det AB = \det A\,\det B$ mee bewijzen zou weken duren (pagina 12).
+
+**Een voorbeeld met een $4 \times 4$-matrix** (pagina's 12–16). Strang verzint ter plekke een $4 \times 4$-matrix van enen en nullen. Van haar 24 termen zijn er maar twee niet nul: één uit de permutatie $(4, 3, 2, 1)$ met teken $+1$, één uit $(3, 2, 1, 4)$ met teken $-1$. De **determinant is dus 0** en de matrix is singulier (singular). Dat bevestigt hij op een andere manier: rij 1 en 3 zijn samen een rij enen, en rij 2 en 4 ook, dus rij 1 min rij 2 plus rij 3 min rij 4 is nul (pagina's 14–16). Nullen maken de grote formule (big formula) hanteerbaar (pagina 16).
+
+## Cofactoren
+
+Cofactoren verbinden een determinant van $n \times n$ met determinanten die **één orde lager** zijn (transcript, pagina 17). Groepeer de formule voor $3 \times 3$ naar de elementen van rij 1 (pagina's 17–20):
+
+<Formula label="Gegroepeerd naar de eerste rij" tex="\det A = a_{11}(a_{22}a_{33} - a_{23}a_{32}) + a_{12}(-a_{21}a_{33} + a_{23}a_{31}) + a_{13}(a_{21}a_{32} - a_{22}a_{31})" cite="reading1" at="pp. 17–20" />
+
+De factor bij $a_{11}$ is de determinant van de $2 \times 2$-matrix die overblijft als je rij 1 en kolom 1 weglaat: alle manieren om de overige rijen en kolommen elk één keer te gebruiken (pagina 18). Bij $a_{12}$ staat een **minteken**, en dat zit in de cofactor ingebouwd (pagina 19). In het algemeen (pagina's 20–21):
+
+<Formula label="Cofactor" tex="C_{ij} = (-1)^{i+j}\det(\text{de } (n - 1) \times (n - 1) \text{-matrix met rij } i \text{ en kolom } j \text{ geschrapt})" cite="reading1" at="pp. 20–21" />
+
+De tekens vormen een schaakbord, met $+$ in de hoek (pagina 21). (De determinant voordat het teken erbij komt, heet een minor.) De **cofactorformule** (cofactor formula) naar rij 1, of naar elke rij $i$ (pagina 21):
+
+<Formula label="Cofactorformule" tex="\det A = a_{11}C_{11} + a_{12}C_{12} + \cdots + a_{1n}C_{1n}" cite="reading1" at="p. 21" />
+
+Je zou het hele onderwerp zo kunnen beginnen, door determinanten op te bouwen uit kleinere, tot en met $1 \times 1$ (pagina 22). Voor $2 \times 2$: de cofactor van $a$ is $d$, die van $b$ is $-c$, dus $\det = ad + b(-c)$ (pagina 22).
+
+**Drie formules** (pagina 23): het **product van de pivotelementen** (pivots), waarin de eliminatie (elimination) alle complicaties efficiënt verwerkt; de **grote formule**, met haar $n!$ termen uitgespreid; en de **cofactorformule** daartussenin, eenvoudige getallen keer kleinere determinanten.
+
+## Tridiagonale matrices van enen
+
+Noem $A_n$ de $n \times n$-matrix met enen op de hoofddiagonaal (main diagonal) en op de diagonalen er net boven en onder, en elders nullen (transcript, pagina 23). Dan is $|A_1| = 1$, $|A_2| = 0$ en $|A_3| = -1$ (pagina's 24–25). Gebruik voor algemene $n$ cofactoren naar rij 1 (pagina's 26–27): de 1 in de hoek geeft $|A_{n-1}|$, en de 1 op positie (1, 2) geeft min een determinant waarvan de eigen cofactorontwikkeling (cofactor expansion) naar de eerste kolom $|A_{n-2}|$ overlaat:
+
+<Formula label="De recursie" tex="|A_n| = |A_{n-1}| - |A_{n-2}|" cite="reading1" at="p. 27" />
+
+De getallenrij is dus $1, 0, -1, -1, 0, 1$, en daarna herhaalt ze zich: de determinanten hebben **periode** (period) **6**, en $|A_{61}| = |A_1| = 1$ (pagina 28).
+
+<WorkedExample title="Eigen formules">
+<Problem>
+(a) Bepaal $\det\begin{pmatrix} 2 & 0 & 1 \\ 1 & 3 & 0 \\ 0 & 1 & 4 \end{pmatrix}$ met de grote formule en met cofactoren naar rij 1. (b) Noem $T_n$ de tridiagonale matrix met 4 op de diagonaal en 1 op de twee naburige diagonalen. Bepaal de recursie (recursion) en $|T_4|$.
+</Problem>
+<Step title="(a) De grote formule">
+Van de zes termen zijn alleen $a_{11}a_{22}a_{33} = 2 \cdot 3 \cdot 4 = 24$ (plus) en $a_{13}a_{21}a_{32} = 1 \cdot 1 \cdot 1 = 1$ (plus) niet nul: $\det = 25$.
+</Step>
+<Step title="(a) Cofactoren">
+$2\begin{vmatrix} 3 & 0 \\ 1 & 4 \end{vmatrix} - 0 + 1\begin{vmatrix} 1 & 3 \\ 0 & 1 \end{vmatrix} = 2 \cdot 12 + 1 = 25$.
+</Step>
+<Step title="(b) De recursie">
+Dezelfde stappen met cofactoren als bij $A_n$ geven $|T_n| = 4|T_{n-1}| - |T_{n-2}|$ (het element in de hoek is nu 4, de enen buiten de diagonaal hebben als product nog steeds 1). Met $|T_1| = 4$ en $|T_2| = 16 - 1 = 15$: $|T_3| = 60 - 4 = 56$ en $|T_4| = 224 - 15 = 209$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Door de lineariteit in elke rij wordt $\det A$ een som over stukken met één element uit elke rij en elke kolom.
+- De grote formule: $n!$ termen $\pm a_{1\alpha}a_{2\beta}\cdots a_{n\omega}$, met het teken van de permutatie.
+- Cofactoren: $C_{ij} = (-1)^{i+j}$ keer een determinant van orde $n - 1$; $\det A = \sum_j a_{1j}C_{1j}$.
+- Drie formules: pivotelementen, de grote formule, cofactoren. Tridiagonale matrices van enen: $|A_n| = |A_{n-1}| - |A_{n-2}|$, periode 6.

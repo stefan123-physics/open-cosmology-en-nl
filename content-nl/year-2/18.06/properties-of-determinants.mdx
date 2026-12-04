@@ -1,0 +1,107 @@
+---
+translatedFrom: "8de9b4692b0a"
+status: reviewed
+title: "Eigenschappen van determinanten"
+summary: "De tweede helft van de cursus gaat over vierkante matrices, en voor eigenwaarden is de determinant nodig. In plaats van met een grote formule wordt de determinant gedefinieerd door drie eigenschappen: det I = 1; twee rijen verwisselen keert het teken om (dus een permutatie heeft determinant ±1); en de determinant is lineair in elke rij afzonderlijk, terwijl de andere rijen vast blijven: een factor t in één rij komt ervoor te staan, en een som in één rij splitst de determinant in twee. (Het is niet waar dat det(A + B) = det A + det B.) Daaruit volgt: twee gelijke rijen geven 0; een veelvoud van een rij van een andere rij aftrekken laat de determinant ongewijzigd, dus eliminatie verandert hem niet; een rij nullen geeft 0; een driehoeksmatrix heeft determinant d₁d₂⋯dₙ, het product van haar diagonaal; en det A = 0 precies als A singulier is. De determinant is dus ± het product van de pivotelementen, en zo berekent software hem; voor 2 × 2 geven de pivotelementen a en d − (c/a)b samen ad − bc. Nog twee eigenschappen: det AB = (det A)(det B), dus det A⁻¹ = 1/det A en det A² = (det A)², terwijl verdubbelen det 2A = 2ⁿ det A geeft (volgens eigenschap 3), net als bij een volume; en det Aᵀ = det A, dus elke eigenschap van rijen geldt ook voor kolommen."
+quiz:
+  - question: "Als je elk element van een $4 \\times 4$-matrix verdubbelt, wordt haar determinant vermenigvuldigd met…"
+    choices: ["2", "4", "8", "16"]
+    explanation: "Uit elk van de 4 rijen komt een factor 2: $2^4 = 16$."
+  - question: "Welke uitspraak is in het algemeen onwaar?"
+    choices: ["$\\det(A + B) = \\det A + \\det B$", "$\\det AB = \\det A\\,\\det B$", "$\\det A^T = \\det A$", "$\\det A^{-1} = 1/\\det A$"]
+    explanation: "De determinant is lineair in elke rij afzonderlijk, niet in de hele matrix. Bijvoorbeeld $\\det(I + I) = 2^n$, niet 2."
+  - question: "Als je 5 keer rij 1 van rij 3 aftrekt, verandert de determinant…"
+    choices: ["met een factor 5", "met een factor $-5$", "niet", "van teken"]
+    explanation: "Door de lineariteit in rij 3 splitst de determinant in de oorspronkelijke plus $-5$ keer een determinant met twee gelijke rijen, en die is nul."
+flashcards:
+  - front: "De drie eigenschappen die de determinant definiëren"
+    back: "1. $\\det I = 1$. 2. Twee rijen verwisselen keert het teken om. 3. Lineair in elke rij afzonderlijk (de andere rijen vast)."
+  - front: "De determinant uit de eliminatie"
+    back: "Eliminatie verandert hem niet; een driehoeksmatrix heeft determinant $d_1d_2\\cdots d_n$. Dus $\\det A = \\pm$ het product van de pivotelementen (min bij een oneven aantal rijverwisselingen)."
+  - front: "Product, inverse, getransponeerde"
+    back: "$\\det AB = \\det A\\,\\det B$; $\\det A^{-1} = 1/\\det A$; $\\det A^T = \\det A$; $\\det 2A = 2^n\\det A$."
+leadsTo:
+  - "Formules voor de determinant en cofactoren."
+---
+
+Hier begint de tweede helft van de cursus: vierkante matrices (square matrices), determinanten en daarna eigenwaarden (eigenvalues), waarvoor de determinant nodig is (transcript, pagina 1). Dit college bouwt voort op de eliminatie (elimination) van [A = LU](/courses/18-06/factorization-a-lu) en de [permutatiematrices](/courses/18-06/transposes-permutations-vector-spaces).
+
+## Drie eigenschappen die de determinant definiëren
+
+Elke vierkante matrix heeft een getal, $\det A$ of $|A|$, waarin zoveel informatie zit als één getal maar kan bevatten; vooral: **$A$ is inverteerbaar** (invertible) **precies als $\det A \ne 0$** (transcript, pagina 1). Begin niet met een grote formule, maar met drie eigenschappen (pagina's 1–4):
+
+<Formula label="Eigenschap 1" tex="\det I = 1" cite="reading1" at="pp. 1–2" />
+
+<Formula label="Eigenschap 2: rijen verwisselen" tex="\text{verwissel twee rijen} \;\Rightarrow\; \det \text{ wisselt van teken}; \qquad \det P = \pm 1" cite="reading1" at="pp. 2–3" />
+
+Een permutatiematrix (permutation matrix) ontstaat uit $I$ door rijverwisselingen (row exchanges), dus haar determinant is $+1$ of $-1$ bij een even of oneven (odd) aantal verwisselingen (pagina's 2–3). Voor $2 \times 2$-matrices kun je elke eigenschap controleren met de bekende formule $\det = ad - bc$ (pagina 3). Eigenschap 3 is de sleutel (pagina's 3–4):
+
+<Formula label="Eigenschap 3: lineair in elke rij" tex="\begin{vmatrix} ta & tb \\ c & d \end{vmatrix} = t\begin{vmatrix} a & b \\ c & d \end{vmatrix}, \qquad \begin{vmatrix} a + a' & b + b' \\ c & d \end{vmatrix} = \begin{vmatrix} a & b \\ c & d \end{vmatrix} + \begin{vmatrix} a' & b' \\ c & d \end{vmatrix}" cite="reading1" at="pp. 3–4" />
+
+De determinant is een **lineaire functie** (linear function) **van één rij als alle andere rijen hetzelfde blijven** (pagina 4). Strang benadrukt dat dit **niet** $\det(A + B) = \det A + \det B$ betekent, waar alle rijen tegelijk veranderen (pagina's 4–5). De lineariteit (linearity) geldt voor elke rij, niet alleen voor de eerste: verwissel de rij naar boven, gebruik eigenschap 3 en verwissel terug (pagina 5).
+
+## Gevolgen
+
+**4. Twee gelijke rijen geven $\det = 0$** (pagina's 5–6). Als je de twee gelijke rijen verwisselt, blijft de matrix dezelfde, maar volgens eigenschap 2 wisselt het teken; een getal dat gelijk is aan zijn eigen tegengestelde, is 0. Dat klopt met het feit dat zo'n matrix een rang (rank) kleiner dan $n$ heeft (pagina 6).
+
+**5. Eliminatie verandert de determinant niet** (pagina's 7–8). Trek $\ell$ keer rij $i$ af van rij $k$. Volgens eigenschap 3 splitst de determinant in de oorspronkelijke plus $-\ell$ keer een determinant met twee gelijke rijen, en die is 0 volgens eigenschap 4 (pagina 8):
+
+<Formula label="Eigenschap 5 voor $2 \times 2$" tex="\begin{vmatrix} a & b \\ c - \ell a & d - \ell b \end{vmatrix} = \begin{vmatrix} a & b \\ c & d \end{vmatrix} - \ell\begin{vmatrix} a & b \\ a & b \end{vmatrix} = \begin{vmatrix} a & b \\ c & d \end{vmatrix}" cite="reading1" at="p. 8" />
+
+Dus $\det A = \det U$ voor de bovendriehoeksmatrix (upper triangular matrix) $U$ van de eliminatie (pagina 7).
+
+**6. Een rij nullen geeft $\det = 0$** (pagina's 8–10): neem $t = 0$ in eigenschap 3. (Strang vermenigvuldigt de nulrij eerst met 5 en is het dan met een student eens dat $t = 0$ eenvoudiger is; hij noemt het regel 3B, maar het is de factorregel 3A, pagina's 9–10.)
+
+**7. Driehoeksmatrices** (triangular matrices; pagina's 10–12). Voor $U$ met diagonaal (diagonal) $d_1, \dots, d_n$ en willekeurige elementen erboven:
+
+<Formula label="Eigenschap 7" tex="\det U = d_1 d_2 \cdots d_n" cite="reading1" at="pp. 10–11" />
+
+Als geen enkele $d$ nul is, haalt eliminatie naar boven alles buiten de diagonaal weg (eigenschap 5); haal je elke $d_i$ als factor uit zijn rij (eigenschap 3), dan blijft $I$ over, met determinant 1 (eigenschap 1) (pagina's 11–12). Zo berekent MATLAB of elk redelijk programma een determinant: elimineer en **vermenigvuldig dan de pivotelementen** (pivots), met een minteken bij een oneven aantal rijverwisselingen (pagina 11).
+
+**8. $\det A = 0$ precies als $A$ singulier** (singular) **is** (pagina's 12–13). Een singuliere matrix komt uit bij een rij nullen (eigenschap 6); een inverteerbare matrix heeft een volledig stel pivotelementen die niet nul zijn, en hun product is niet nul (pagina 13). Het geval $2 \times 2$ uit de pivotelementen (pagina 14):
+
+<Formula label="Twee bij twee uit de pivotelementen" tex="\begin{vmatrix} a & b \\ c & d \end{vmatrix} = \begin{vmatrix} a & b \\ 0 & d - \frac{c}{a}b \end{vmatrix} = a\left(d - \frac{c}{a}b\right) = ad - bc" cite="reading1" at="p. 14" />
+
+geldig als $a \ne 0$; verwissel anders eerst de rijen, en lukt ook dat niet, dan is de matrix singulier (pagina 14).
+
+## Producten, inverses en getransponeerden
+
+**9. De productregel** (product rule; pagina's 15–18), die enigszins uit de lucht komt vallen:
+
+<Formula label="Eigenschap 9" tex="\det AB = (\det A)(\det B)" cite="reading1" at="p. 15" />
+
+Uit $A^{-1}A = I$ volgt (pagina's 15–16):
+
+<Formula label="Gevolgen van eigenschap 9" tex="\det A^{-1} = \frac{1}{\det A}, \qquad \det A^2 = (\det A)^2" cite="reading1" at="pp. 16–17" />
+
+Voor de diagonaalmatrix (diagonal matrix) met de elementen 2 en 3 heeft de inverse de elementen $\frac{1}{2}$ en $\frac{1}{3}$: de determinanten zijn 6 en $\frac{1}{6}$ (pagina 16). Een matrix verdubbelen is iets anders: volgens eigenschap 3 komt uit elke rij een factor 2 (pagina's 17–18):
+
+<Formula label="De matrix verdubbelen (eigenschap 3)" tex="\det 2A = 2^n\det A" cite="reading1" at="pp. 17–18" />
+
+dus $2^n$, niet 2: net als bij het verdubbelen van de ribben van een blok, dat zijn volume in drie dimensies met 8 vermenigvuldigt (pagina 18). De formule voor $A^{-1}$ faalt precies als $\det A = 0$, en dan bestaat $A^{-1}$ niet (pagina 18).
+
+**10. De getransponeerde** (transpose; pagina's 18–20):
+
+<Formula label="Eigenschap 10" tex="\det A^T = \det A" cite="reading1" at="p. 18" />
+
+Alles wat over rijen gezegd is, geldt dus ook voor kolommen: een nulkolom geeft 0, twee kolommen verwisselen keert het teken om (pagina's 18–19). Het bewijs voor het gewone geval $A = LU$: $\det A = \det L\,\det U$ en $\det A^T = \det U^T\det L^T$ volgens eigenschap 9. $L$ en $L^T$ zijn driehoeksmatrices met enen op de diagonaal, dus hun determinanten zijn 1, en $U$ en $U^T$ hebben dezelfde diagonaal (pagina's 19–20).
+
+**Een verborgen feit** (pagina's 20–21). Eigenschap 2 zou zichzelf tegenspreken als dezelfde permutatie (permutation) met zeven verwisselingen te bereiken was en ook met tien. Dat kan niet: elke permutatie is **oneven** of **even**, dus de determinant is door eigenschap 1 tot en met 3 goed gedefinieerd (well defined; pagina's 20–21).
+
+<WorkedExample title="Determinanten met de eigenschappen">
+<Problem>
+Bepaal voor $A = \begin{pmatrix} 2 & 1 & 3 \\ 4 & 5 & 7 \\ -2 & 2 & 1 \end{pmatrix}$ de determinant $\det A$ met eliminatie, daarna $\det 2A$, $\det A^{-1}$, $\det A^T$, en de determinant na het verwisselen van rij 1 en 2.
+</Problem>
+<Step title="Eliminatie">
+Rij 2 min 2 keer rij 1: $(0, 3, 1)$. Rij 3 plus rij 1: $(0, 3, 4)$. Daarna rij 3 min rij 2: $(0, 0, 3)$. Geen verwisselingen, pivotelementen 2, 3, 3: $\det A = 18$. (Controle met de formule voor $3 \times 3$: $2(5 - 14) - (4 + 14) + 3(8 + 10) = 18$.)
+</Step>
+<Step title="De andere determinanten">
+$\det 2A = 2^3 \cdot 18 = 144$; $\det A^{-1} = \frac{1}{18}$; $\det A^T = 18$; één verwisseling geeft $-18$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Gedefinieerd door: $\det I = 1$; een rijverwisseling keert het teken om; lineair in elke rij afzonderlijk.
+- Dan: gelijke rijen of een nulrij geven 0; eliminatie laat de determinant ongewijzigd; bij een driehoeksmatrix is hij het product van de diagonaal; $\det A = \pm$ het product van de pivotelementen, en $\det A = 0$ precies voor singuliere $A$.
+- $\det AB = \det A\,\det B$, $\det A^{-1} = 1/\det A$, $\det 2A = 2^n\det A$, $\det A^T = \det A$.
