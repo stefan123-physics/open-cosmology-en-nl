@@ -1,0 +1,217 @@
+---
+translatedFrom: "cc533d35ea78"
+status: reviewed
+title: "Stochastische variabelen: onafhankelijkheid, de binomiale verdeling en de centrale limietstelling"
+summary: "Een stochastische variabele (random variable) wordt bepaald door haar kansverdeling (probability distribution); haar gemiddelde (average), momenten (moments) en fluctuatie (fluctuation) volgen daaruit. Twee stochastische variabelen hebben een gezamenlijke kans (joint probability), waaruit de kans op elk van beide afzonderlijk volgt, en de voorwaardelijke kans (conditional probability) op de ene gegeven de andere. Ze zijn onafhankelijk (independent) als de gezamenlijke kans het product van de twee is, en dan is het gemiddelde van het product het product van de gemiddelden; het verschil meet hun correlatie (correlation). Voor n onafhankelijke variabelen met twee waarden heeft het aantal enen de binomiale verdeling (binomial distribution), met gemiddelde np en variantie (variance) np(1 − p), en volgens de centrale limietstelling (central limit theorem) is het gemiddelde van veel onafhankelijke variabelen Gaussisch (Gaussian), met een variantie die afneemt als 1/n."
+quiz:
+  - question: "Twee stochastische variabelen die de waarden 0 en 1 aannemen, hebben de gezamenlijke kansen $P_{12}(1,1) = 0.3$, $P_{12}(1,0) = 0.2$, $P_{12}(0,1) = 0.1$, $P_{12}(0,0) = 0.4$. Wat is de kans dat $s_1 = 1$, gegeven dat $s_2 = 1$?"
+    choices: ["$0.3$", "$0.5$", "$0.6$", "$0.75$"]
+    explanation: "Houd alleen de uitkomsten met $s_2 = 1$ over en normeer: $P_{12}(1,1)/[P_{12}(1,1) + P_{12}(0,1)] = 0.3/0.4 = 0.75$. Het antwoord $0.3$ vergeet te normeren, en $0.5$ is $P_1(1) = 0.3 + 0.2$, de kans op $s_1 = 1$ ongeacht $s_2$. Omdat $0.75 \\ne 0.5$, zijn de twee variabelen niet onafhankelijk."
+  - question: "Vijftig onafhankelijke variabelen zijn elk gelijk aan 1 met kans $p = 0.2$ en anders 0. Wat zijn het gemiddelde en de fluctuatie $\\Delta k$ van het aantal enen $k$?"
+    choices: ["$\\langle k\\rangle = 10$, $\\Delta k \\approx 2.83$", "$\\langle k\\rangle = 10$, $\\Delta k = 8$", "$\\langle k\\rangle = 10$, $\\Delta k \\approx 3.16$", "$\\langle k\\rangle = 40$, $\\Delta k \\approx 2.83$"]
+    explanation: "$\\langle k\\rangle = np = 50 \\times 0.2 = 10$ en de variantie is $np(1 - p) = 10 \\times 0.8 = 8$, dus $\\Delta k = \\sqrt 8 \\approx 2.83$. Het antwoord 8 vergeet de wortel; $\\sqrt{10}$ vergeet de factor $1 - p$; 40 is het gemiddelde aantal nullen."
+  - question: "Elk van 100 onafhankelijke variabelen $x_i$ heeft variantie $\\langle(x - \\langle x\\rangle)^2\\rangle = 4$. Wat is de standaardafwijking van hun gemiddelde $X = \\frac{1}{n}\\sum_i x_i$?"
+    choices: ["$0.04$", "$0.2$", "$2$", "$20$"]
+    explanation: "De variantie van het gemiddelde is $\\frac{1}{n}\\langle(x - \\langle x\\rangle)^2\\rangle = 4/100 = 0.04$, dus de standaardafwijking is $\\sqrt{0.04} = 0.2$. De kruistermen $\\langle(x_i - \\langle x\\rangle)(x_j - \\langle x\\rangle)\\rangle$ met $i \\ne j$ vallen weg omdat de variabelen onafhankelijk zijn; 0,04 is de variantie, niet de standaardafwijking, en 20 is de standaardafwijking van de som."
+  - question: "Waarom geldt $\\langle s_1s_2\\rangle = \\langle s_1\\rangle\\langle s_2\\rangle$ voor onafhankelijke stochastische variabelen?"
+    choices: ["Omdat elke stochastische variabele gemiddelde nul heeft", "Omdat $P_{12}(s_1, s_2) = P_1(s_1)P_2(s_2)$, zodat de dubbele som $\\sum s_1s_2P_{12}$ uiteenvalt in het product van twee enkele sommen", "Omdat $s_1s_2$ alleen 0 of 1 kan zijn", "Het geldt voor elk paar stochastische variabelen"]
+    explanation: "Met een gezamenlijke kans die in factoren uiteenvalt, is $\\sum_{s_1,s_2}s_1P_1(s_1)\\,s_2P_2(s_2) = \\big(\\sum_{s_1}s_1P_1(s_1)\\big)\\big(\\sum_{s_2}s_2P_2(s_2)\\big)$. Voor gecorreleerde variabelen gaat het mis: in het tweede dobbelsteenvoorbeeld van Wen is $\\langle s_1s_2\\rangle = 1/6$, maar $\\langle s_1\\rangle\\langle s_2\\rangle = 1/4$."
+flashcards:
+  - front: "Gemiddelde, momenten en fluctuatie van een stochastische variabele"
+    back: "$\\langle s\\rangle = \\sum_s sP(s)$, $\\langle s^n\\rangle = \\sum_s s^nP(s)$, en de fluctuatie $\\Delta s = \\sqrt{\\langle(s - \\langle s\\rangle)^2\\rangle} = \\sqrt{\\langle s^2\\rangle - \\langle s\\rangle^2}$."
+  - front: "Gezamenlijke, marginale en voorwaardelijke kans"
+    back: "De gezamenlijke kans $P_{12}(s_1, s_2)$ telt op tot 1. Eén variabele alleen: $P_1(s_1) = \\sum_{s_2}P_{12}(s_1, s_2)$. Gegeven $s_2 = 1$: $P(s_1 \\mid s_2 = 1) = P_{12}(s_1, 1)/\\sum_{s_1'}P_{12}(s_1', 1)$."
+  - front: "Onafhankelijke stochastische variabelen"
+    back: "$P_{12}(s_1, s_2) = P_1(s_1)P_2(s_2)$; anders gezegd: de voorwaardelijke kans op $s_1$ is dezelfde, wat $s_2$ ook is. Dan is $\\langle s_1s_2\\rangle = \\langle s_1\\rangle\\langle s_2\\rangle$; de correlatie $\\langle s_1s_2\\rangle - \\langle s_1\\rangle\\langle s_2\\rangle$ is nul."
+  - front: "Binomiale verdeling"
+    back: "De kans op $k$ enen onder $n$ onafhankelijke variabelen die 1 zijn met kans $p$: $B(k; n, p) = \\binom{n}{k}p^k(1 - p)^{n-k}$. Gemiddelde $np$, $\\langle k^2\\rangle = n^2p^2 + np(1 - p)$, dus variantie $np(1 - p)$."
+  - front: "Centrale limietstelling (de vorm van Wen)"
+    back: "Voor $n$ onafhankelijke variabelen met dezelfde verdeling wordt het gemiddelde $X = \\frac{1}{n}\\sum_i x_i$ Gaussisch als $n \\to \\infty$, met gemiddelde $\\langle x\\rangle$ en variantie $\\frac{1}{n}\\langle(x - \\langle x\\rangle)^2\\rangle$. Zijn relatieve spreiding neemt af als $1/\\sqrt n$."
+leadsTo:
+  - "Het volgende hoofdstuk past deze gereedschappen toe op thermische fluctuaties: hoeveel de energie en andere grootheden van een systeem in evenwicht rond hun gemiddelden schommelen."
+  - "De clustering van materie in het heelal wordt beschreven door een correlatiefunctie, het gemiddelde van het product van het dichtheidscontrast in twee punten: hetzelfde soort gemiddelde als de correlatie van twee stochastische variabelen hier."
+  - "De massafunctie van Press en Schechter behandelt het uitgesmeerde dichtheidscontrast als een Gaussische stochastische variabele en telt halo's via de kans dat het boven een drempel ligt."
+---
+
+De statistische fysica voorspelt nooit wat één molecuul doet; ze voorspelt kansen, en gemiddelden over die kansen. Hoofdstuk V van de aantekeningen van Wen (pagina's 36–40) verzamelt de kansrekening die de rest van het vak nodig heeft: één stochastische variabele, twee stochastische variabelen en wat het betekent dat ze onafhankelijk zijn, de binomiale verdeling en de centrale limietstelling. 8.044 bouwde dezelfde gereedschappen voor continue variabelen met kansdichtheden (probability densities), in [één stochastische variabele](/courses/8-044/one-random-variable), [twee stochastische variabelen](/courses/8-044/two-random-variables) en [sommen en de centrale limietstelling](/courses/8-044/sums-central-limit-theorem); deze pagina volgt de kortere route van Wen, die werkt met discrete variabelen en met sommen in plaats van integralen, en verwijst naar die pagina's voor de onderdelen die daar uitgebreid aan bod komen. (Het materiaal van MIT voor dit hoofdstuk bestaat uit vijf gescande handgeschreven pagina's, rechtsboven genummerd van 36 tot 40; de verwijzingen gebruiken die nummers en de omcirkelde puntnummers van Wen. Alles hier staat in onze eigen woorden, met onze eigen voorbeelden.)
+
+## Eén stochastische variabele
+
+Een **stochastische variabele** $s$ is een grootheid waarvan de waarde niet vastligt, maar met een kans gepaard gaat: $P(s)$ is de kans dat ze de waarde $s$ aanneemt (aantekeningen, pagina 36, punt ①). De kansen van alle mogelijke waarden tellen op tot één:
+
+<Formula label="Normering" tex="\sum_s P(s) = 1" cite="reading1" at="p. 36, point ①" />
+
+De verdeling $P(s)$ zegt alles wat er over $s$ te weten valt. Twee soorten getallen vatten haar samen. Het **gemiddelde** en, algemener, de **momenten** zijn
+
+<Formula label="Gemiddelde en momenten" tex="\langle s\rangle = \sum_s s\,P(s), \qquad \langle s^n\rangle = \sum_s s^n P(s)" cite="reading1" at="p. 36, point ①" />
+
+en de **fluctuatie** $\Delta s$, de typische afstand van $s$ tot haar gemiddelde, is de wortel uit het gemiddelde van de gekwadrateerde afstand:
+
+<Formula label="Fluctuatie" tex="\Delta s = \sqrt{\langle(s - \langle s\rangle)^2\rangle} = \sqrt{\langle s^2\rangle - \langle s\rangle^2}" cite="reading1" at="p. 36, point ①" />
+
+De tweede vorm volgt door het kwadraat uit te werken: $\langle(s - \langle s\rangle)^2\rangle = \langle s^2\rangle - 2\langle s\rangle\langle s\rangle + \langle s\rangle^2$, omdat $\langle s\rangle$ een vast getal is dat je buiten het gemiddelde kunt halen. Het kwadraat $(\Delta s)^2$ is de **variantie**. Als $s$ bijvoorbeeld 1 is met kans $p$ en anders 0, dan is $\langle s\rangle = p$ en, omdat $s^2 = s$, ook $\langle s^2\rangle = p$; dus $(\Delta s)^2 = p - p^2 = p(1 - p)$. Deze variabele met twee waarden is de bouwsteen van de rest van het hoofdstuk. (Voor continue variabelen worden de sommen integralen over een kansdichtheid, zoals op de [pagina van 8.044](/courses/8-044/one-random-variable).)
+
+## Twee stochastische variabelen en hun gezamenlijke kans
+
+Neem nu twee stochastische variabelen $s_1$ en $s_2$, die elk 0 of 1 kunnen zijn (aantekeningen, pagina 36, punt ②). Elk heeft haar eigen verdeling: $P_1(1)$ is de kans dat $s_1 = 1$, en $P_1(0) = 1 - P_1(1)$; net zo $P_2(1)$ en $P_2(0) = 1 - P_2(1)$ voor $s_2$.
+
+Wat is de kans dat $s_1 = 1$ **en** $s_2 = 1$? Het ligt voor de hand om $P_1(1)P_2(1)$ te antwoorden, en Wen schrijft precies dat op, met een vraagteken, en zet er dan een kruis door: in het algemeen is het fout. De twee afzonderlijke verdelingen kennen is niet genoeg, want ze zeggen niets over de vraag of de twee variabelen de neiging hebben samen op te treden. De volledige beschrijving is de **gezamenlijke kans** $P_{12}(s_1, s_2)$, één getal voor elk paar waarden, omkaderd in de aantekeningen. Haar vier waarden tellen op tot één:
+
+<Formula label="Gezamenlijke kans" tex="P_{12}(1,1) + P_{12}(1,0) + P_{12}(0,1) + P_{12}(0,0) = 1" cite="reading1" at="p. 36, point ②" />
+
+De gezamenlijke kans bevat de afzonderlijke verdelingen. De kans dat $s_1 = 1$, wat $s_2$ ook is, is de som over beide waarden van $s_2$:
+
+<Formula label="Kans op één variabele alleen" tex="P_1(1) = P_{12}(1,1) + P_{12}(1,0)" cite="reading1" at="p. 36, point ②" />
+
+In het algemeen is $P_1(s_1) = \sum_{s_2}P_{12}(s_1, s_2)$: als je over één variabele optelt, houd je de verdeling van de andere over (in 8.044 is dit de "marginale" kansdichtheid, verkregen door te integreren in plaats van op te tellen). Andersom lukt het niet: $P_1$ en $P_2$ hebben samen twee vrije getallen, $P_{12}$ heeft er drie.
+
+## Voorwaardelijke kans
+
+Stel dat we te horen krijgen dat $s_2 = 1$. Wat is nu de kans op elke waarde van $s_1$ (aantekeningen, pagina 37)? Alleen de uitkomsten met $s_2 = 1$ blijven over, dus de nieuwe kans is evenredig met $P_{12}(s_1, 1)$. Delen door de som over $s_1$ zorgt dat ze weer optelt tot één. Dit is de **voorwaardelijke kans**, die Wen schrijft als "P als s₂ = 1" van $s_1$ en die wij op de gebruikelijke manier schrijven met een verticale streep, uitgesproken als "gegeven":
+
+<Formula label="Voorwaardelijke kans" tex="P(s_1 \mid s_2 = 1) = \frac{P_{12}(s_1, 1)}{\sum_{s_1 = 0,1}P_{12}(s_1, 1)}, \qquad P(s_1 \mid s_2 = 0) = \frac{P_{12}(s_1, 0)}{\sum_{s_1 = 0,1}P_{12}(s_1, 0)}" cite="reading1" at="p. 37" />
+
+De noemer van de eerste is $P_2(1)$ en die van de tweede $P_2(0)$, volgens de regel voor één variabele alleen. Als de twee voorwaardelijke kansen gelijk zijn, vertelt de waarde van $s_2$ ons niets over $s_1$.
+
+## Twee voorbeelden met een dobbelsteen
+
+Wen maakt dit concreet met een eerlijke dobbelsteen (aantekeningen, pagina's 37–38). Zij $m = 1, \ldots, 6$ het aantal ogen dat hij toont (de aantekeningen noemen het $n$; wij houden $n$ voor het aantal variabelen hieronder), elk met kans $1/6$, en definieer twee stochastische variabelen uit dezelfde worp.
+
+**Voorbeeld I** (pagina 37): $s_1 = 1$ als $m$ even is, $s_2 = 1$ als $m$ een veelvoud van 3 is, en anders 0. Dan is $P_1(1) = 1/2$ en $P_2(1) = 1/3$. De gezamenlijke kansen volgen uit een lijst van de zijden: $s_1 = s_2 = 1$ alleen voor $m = 6$, enzovoort.
+
+| | $s_2 = 1$ | $s_2 = 0$ |
+|---|---|---|
+| $s_1 = 1$ | $1/6$ (6) | $1/3$ (2, 4) |
+| $s_1 = 0$ | $1/6$ (3) | $1/3$ (1, 5) |
+
+Gegeven $s_2 = 1$ zijn de kansen op $s_1 = 1$ en $s_1 = 0$ gelijk aan $\frac{1/6}{1/6 + 1/6} = \frac{1}{2}$ en $\frac{1}{2}$; gegeven $s_2 = 0$ zijn ze $\frac{1/3}{2/3} = \frac{1}{2}$ en opnieuw $\frac{1}{2}$. In de andere richting zijn, gegeven $s_1 = 1$, de kansen op $s_2 = 1$ en $s_2 = 0$ gelijk aan $\frac{1}{3}$ en $\frac{2}{3}$, en gegeven $s_1 = 0$ hetzelfde. Als je de ene variabele kent, veranderen de kansen van de andere nooit: Wen concludeert dat $s_1$ en $s_2$ **onafhankelijke stochastische variabelen** zijn. Inderdaad is elk getal in de tabel het product van de afzonderlijke kansen, bijvoorbeeld $P_{12}(1,1) = \frac{1}{2} \times \frac{1}{3} = \frac{1}{6}$.
+
+**Voorbeeld II** (pagina 38): nu is $s_1 = 1$ als $m = 1, 2, 3$ en 0 als $m = 4, 5, 6$, terwijl $s_2 = 1$ als $m$ even is en 0 als het oneven is. (De aantekeningen schrijven "$s_2 = 1$" in beide helften van de definitie; de tweede moet $s_2 = 0$ zijn, en dat gebruikt de tabel in de aantekeningen ook.) Elke variabele alleen is 1 of 0 met kans $\frac{1}{2}$, maar de gezamenlijke tabel is scheef:
+
+| | $s_2 = 1$ | $s_2 = 0$ |
+|---|---|---|
+| $s_1 = 1$ | $1/6$ (2) | $1/3$ (1, 3) |
+| $s_1 = 0$ | $1/3$ (4, 6) | $1/6$ (5) |
+
+Gegeven $s_2 = 1$ zijn de kansen op $s_1 = 1$ en $s_1 = 0$ gelijk aan $\frac{1/6}{1/2} = \frac{1}{3}$ en $\frac{2}{3}$; gegeven $s_2 = 0$ zijn ze $\frac{2}{3}$ en $\frac{1}{3}$. Die zijn niet gelijk: een even worp maakt een lage worp minder waarschijnlijk, omdat maar één van de drie even zijden laag is. De variabelen zijn **niet onafhankelijk**, hoewel elk alleen een eerlijke munt is.
+
+## Onafhankelijkheid en correlatie
+
+Als $s_1$ en $s_2$ onafhankelijk zijn, kun je de gezamenlijke kans opbouwen uit de afzonderlijke kansen (aantekeningen, pagina 38, omkaderd):
+
+<Formula label="Onafhankelijke stochastische variabelen" tex="P_{12}(s_1, s_2) = P_1(s_1)\,P_2(s_2)" cite="reading1" at="p. 38 (boxed)" />
+
+Dit is dezelfde uitspraak als hiervoor: met een product hangt de voorwaardelijke kans $P_1(s_1)P_2(1)/\sum P_1(s_1')P_2(1) = P_1(s_1)$ niet af van $s_2$. Eén gevolg is dat het gemiddelde van het product het product van de gemiddelden is, omdat de dubbele som uiteenvalt:
+
+<Formula label="Gemiddelde van een product van onafhankelijke variabelen" tex="\langle s_1s_2\rangle = \sum_{s_1,s_2}s_1s_2\,P_1(s_1)P_2(s_2) = \Big(\sum_{s_1}s_1P_1(s_1)\Big)\Big(\sum_{s_2}s_2P_2(s_2)\Big) = \langle s_1\rangle\langle s_2\rangle" cite="reading1" at="p. 38" />
+
+Voor **gecorreleerde** stochastische variabelen gaat dit mis, en het verschil meet hoe sterk ze samen optreden. Wen definieert (pagina 38)
+
+<Formula label="Correlatie" tex="\langle s_1s_2\rangle - \langle s_1\rangle\langle s_2\rangle \equiv \text{correlatie tussen } s_1 \text{ en } s_2" cite="reading1" at="p. 38 (bottom)" />
+
+Ze is positief als de twee de neiging hebben samen groot te zijn, negatief als de ene de neiging heeft groot te zijn terwijl de andere klein is, en nul voor onafhankelijke variabelen. In voorbeeld II is $s_1s_2 = 1$ alleen voor $m = 2$, dus $\langle s_1s_2\rangle = \frac{1}{6}$, terwijl $\langle s_1\rangle\langle s_2\rangle = \frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$: de correlatie is $\frac{1}{6} - \frac{1}{4} = -\frac{1}{12}$, negatief omdat een even worp meestal een hoge is. (Het getal is van ons; de aantekeningen houden op bij de definitie.) Een correlatie nul bewijst in het algemeen geen onafhankelijkheid, omdat ze maar één gemiddelde toetst; voor twee variabelen die elk 0 of 1 zijn, doet ze dat wel, want dan legt het ene getal $\langle s_1s_2\rangle = P_{12}(1,1)$ de hele tabel vast zodra $P_1$ en $P_2$ bekend zijn.
+
+Wen voegt een kader toe over een **stochastische kracht** (random force) $F(t)$, zoals de stoten die een stofdeeltje krijgt van de moleculen eromheen (pagina 38; de aantekeningen noemen de tijd $s$). Haar waarde op één tijdstip en op een later tijdstip zijn twee stochastische variabelen. Het gemiddelde van hun product, $\langle F(t)F(0)\rangle$, is de correlatie van de kracht met zichzelf; bij een groot tijdsverschil worden de twee waarden onafhankelijk, dus valt het uiteen in $\langle F(t)\rangle\langle F(0)\rangle$, en dat is nul voor een kracht die gemiddeld nul is:
+
+<Formula label="Correlatie van een stochastische kracht" tex="\langle F(t)F(0)\rangle \to \langle F(t)\rangle\langle F(0)\rangle = 0 \quad\text{als } t \to \infty" cite="reading1" at="p. 38 (box)" />
+
+Hoe snel deze correlatie wegvalt, is een eigenschap van de omgeving, en dat zal ertoe doen telkens wanneer fluctuerende krachten een systeem aandrijven.
+
+## De binomiale verdeling
+
+Neem $n$ onafhankelijke stochastische variabelen $s_1, \ldots, s_n$, elk 1 met kans $p$ en 0 met kans $1 - p$ (aantekeningen, pagina 39, punt ③): $n$ worpen met een oneerlijke munt, of $n$ spins die elk met kans $p$ omhoog wijzen. Omdat ze onafhankelijk zijn, is de kans op één bepaalde reeks waarden het product $P(s_1)P(s_2)\cdots P(s_n)$. Een reeks met $k$ enen en $n - k$ nullen heeft kans $p^k(1 - p)^{n-k}$, en er zijn $\binom{n}{k} = n!/[k!(n - k)!]$ zulke reeksen, één voor elke keuze van welke $k$ variabelen 1 zijn. De kans dat $\sum_i s_i = k$ is dus de **binomiale verdeling**
+
+<Formula label="Binomiale verdeling" tex="B(k; n, p) = \frac{n!}{k!\,(n - k)!}\,p^k(1 - p)^{n-k} = \binom{n}{k}p^k(1 - p)^{n-k}" cite="reading1" at="p. 39, point ③" />
+
+Haar gemiddelde en tweede moment zijn (aantekeningen, pagina 39)
+
+<Formula label="Gemiddelde en tweede moment van de binomiale verdeling" tex="\langle k\rangle = \sum_k k\,B(k; n, p) = np, \qquad \langle k^2\rangle = n^2p^2 + np(1 - p)" cite="reading1" at="p. 39, point ③" />
+
+dus de variantie is $\langle k^2\rangle - \langle k\rangle^2 = np(1 - p)$, en dat is $n$ keer de variantie $p(1 - p)$ van één variabele met twee waarden. Het gemiddelde is intuïtief, een fractie $p$ van de $n$ variabelen; de fluctuatie $\Delta k = \sqrt{np(1 - p)}$ groeit maar als $\sqrt n$, dus de **relatieve** fluctuatie $\Delta k/\langle k\rangle = \sqrt{(1 - p)/(np)}$ neemt af als $1/\sqrt n$.
+
+<Plot variable="x" domain={[-0.5, 20.5]} range={[0, 0.4]} xLabel="k" yLabel="kans" samples={800}
+  curves={[
+    { expr: "(x <= -0.5 or x >= 20.5) ? 0 : combinations(20, round(x)) * p^round(x) * (1 - p)^(20 - round(x))", label: "binomiaal B(k; 20, p)" },
+    { expr: "exp(-(x - 20*p)^2/(2*20*p*(1 - p)))/sqrt(2*pi*20*p*(1 - p))", label: "Gauss", dash: true }
+  ]}
+  params={{ p: { value: 0.6, min: 0.1, max: 0.9, step: 0.05, label: "p" } }}
+  caption="De binomiale verdeling voor $n = 20$, getekend als treden (elke trede is de kans op één geheel getal $k$), berekend met $B(k; n, p)$, met de Gaussische functie met hetzelfde gemiddelde $np$ en dezelfde variantie $np(1 - p)$ gestreept. Bij $p = 0.6$ is de hoogste trede $k = 12$, met kans 0,180, en de piek van de Gaussische functie is 0,182. Verschuif de schuifregelaar: de verdeling schuift mee met $np$ en is het breedst bij $p = 0.5$." />
+
+## De truc van Wen voor de gemiddelden
+
+De sommen over $k$ kun je uitrekenen zonder enige algebra met faculteiten (aantekeningen, pagina 39). Stel $x = p/(1 - p)$ en definieer
+
+<Formula label="Genererende functie" tex="Z = (1 + x)^n = 1 + nx + \frac{n(n - 1)}{2}x^2 + \cdots + \binom{n}{k}x^k + \cdots" cite="reading1" at="p. 39, point ③" />
+
+(De aantekeningen schrijven de derde term als $\frac{n(n + 1)}{2}x^2$, een verschrijving: de coëfficiënt van $x^2$ is $\binom{n}{2} = \frac{n(n - 1)}{2}$.) De letter $Z$ is veelzeggend: elke term $\binom{n}{k} x^k$, gedeeld door $Z$, is precies de binomiale kans,
+
+<Formula label="Elke term is een kans" tex="\frac{1}{Z}\binom{n}{k}x^k = \binom{n}{k}\frac{(p/(1 - p))^k}{(1 + p/(1 - p))^n} = \binom{n}{k}\frac{p^k(1 - p)^{n-k}}{(1 - p + p)^n} = B(k; n, p)" cite="reading1" at="p. 39, point ③" />
+
+dus $Z$ speelt de rol van een toestandssom (partition function), met $x$ in de rol van een Boltzmannfactor (Boltzmann factor) voor elke variabele die 1 is. Net als bij een toestandssom levert differentiëren van $\ln Z$ de variabele op waarvan we het gemiddelde willen. De operator $x\,\frac{d}{dx}$ maakt van $x^k$ het product $kx^k$, dus
+
+<Formula label="Gemiddelde uit de genererende functie" tex="x\frac{d}{dx}\ln Z = \frac{1}{Z}\sum_k k\binom{n}{k}x^k = \langle k\rangle, \qquad \langle k\rangle = x\,\frac{n}{1 + x} = np" cite="reading1" at="p. 39, point ③ (bottom)" />
+
+waarbij de laatste stap $x/(1 + x) = p$ gebruikt. Wen zet een vinkje bij dit resultaat. Het tweede moment volgt op dezelfde manier (deze stap is van ons; de aantekeningen geven alleen het resultaat): als je $x\,d/dx$ nog een keer op $\ln Z$ toepast, krijg je de variantie,
+
+<Formula label="Variantie uit de genererende functie" tex="\langle k^2\rangle - \langle k\rangle^2 = x\frac{d}{dx}\Big(x\frac{d}{dx}\ln Z\Big) = x\frac{d}{dx}\frac{nx}{1 + x} = \frac{nx}{(1 + x)^2} = np(1 - p)" cite="reading1" at="p. 39, point ③ (variance not derived in the notes)" />
+
+omdat $1/(1 + x) = 1 - p$; tel je er $\langle k\rangle^2 = n^2p^2$ bij op, dan krijg je de $\langle k^2\rangle$ van Wen. Dit is hetzelfde patroon als in het kanonieke ensemble (canonical ensemble), waar één afgeleide van $\ln Z$ naar de inverse temperatuur de gemiddelde energie geeft en een tweede afgeleide haar fluctuatie.
+
+## De centrale limietstelling
+
+Het laatste punt van het hoofdstuk (aantekeningen, pagina 40, punt ④) verklaart waarom de binomiale verdeling in de grafiek zoveel lijkt op een Gaussische functie. Neem $n$ onafhankelijke stochastische variabelen $x_1, \ldots, x_n$, allemaal met dezelfde verdeling $P(x)$, en vorm hun gemiddelde
+
+<Formula label="Gemiddelde van $n$ variabelen" tex="X = \frac{1}{n}\sum_i x_i" cite="reading1" at="p. 40, point ④" />
+
+De **centrale limietstelling** zegt dat voor $n \to \infty$ de verdeling van $X$ Gaussisch is, wat $P(x)$ ook was (zolang haar variantie eindig is; zie de [pagina van 8.044](/courses/8-044/sums-central-limit-theorem) voor de voorwaarden van de stelling en het tegenvoorbeeld van de Lorentzverdeling):
+
+<Formula label="Gaussische verdeling van het gemiddelde" tex="P_G(X) = \frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-(X - \langle X\rangle)^2/2\sigma^2}" cite="reading1" at="p. 40, point ④" />
+
+(Wen schrijft $\sigma$ voor de variantie zelf, dus zijn formule heeft $\sigma$ waar deze $\sigma^2$ heeft; wij houden de gebruikelijke afspraak aan dat $\sigma$ de standaardafwijking is.) De Gaussische functie wordt bepaald door twee getallen, en Wen vindt ze allebei uit de eigenschappen die ze moet hebben: ze is genormeerd, $\int dX\,P_G(X) = 1$; haar gemiddelde is dat van $X$; en haar variantie is die van $X$. Het gemiddelde is eenvoudig. Elke $x_i$ heeft hetzelfde gemiddelde $\langle x\rangle = \int dx\,x\,P(x)$, dus het gemiddelde van $n$ ervan heeft dat ook, $\langle X\rangle = \langle x\rangle$. Schrijf voor de variantie $X - \langle X\rangle = \frac{1}{n}\sum_i(x_i - \langle x\rangle)$ en kwadrateer:
+
+<Formula label="Variantie van het gemiddelde" tex="\sigma^2 = \frac{1}{n^2}\Big\langle\Big(\sum_i(x_i - \langle x\rangle)\Big)^2\Big\rangle = \frac{1}{n^2}\sum_i\big\langle(x_i - \langle x\rangle)^2\big\rangle + \frac{1}{n^2}\sum_{i \ne j}\big\langle(x_i - \langle x\rangle)(x_j - \langle x\rangle)\big\rangle" cite="reading1" at="p. 40, point ④" />
+
+De kruistermen vallen weg: voor $i \ne j$ zijn de twee variabelen onafhankelijk, dus het gemiddelde van het product is het product van de gemiddelden, en elk gemiddelde $\langle x_i - \langle x\rangle\rangle$ is nul. Wat overblijft, zijn $n$ gelijke termen (aantekeningen, pagina 40, omkaderd):
+
+<Formula label="Breedte van de Gaussische functie" tex="\sigma^2 = \frac{1}{n}\big\langle(x - \langle x\rangle)^2\big\rangle" cite="reading1" at="p. 40 (boxed)" />
+
+Het gemiddelde van $n$ variabelen schommelt rond het ware gemiddelde, met een standaardafwijking (standard deviation) die $1/\sqrt n$ keer die van één variabele is. De binomiale verdeling is het speciale geval waarin elke $x_i = s_i$ gelijk is aan 0 of 1: $k/n$ is het gemiddelde $X$, zijn variantie is $p(1 - p)/n$, en dus is $k$ zelf bij benadering Gaussisch verdeeld, met gemiddelde $np$ en variantie $np(1 - p)$, en dat is de gestreepte kromme in de grafiek. Merk op dat de redenering voor $\sigma^2$ alleen onafhankelijkheid gebruikte, en voor elke $n$ geldt; wat $n \to \infty$ nodig heeft, is de Gaussische vorm.
+
+## Waarom grote systemen nauwelijks fluctueren
+
+(Deze paragraaf gaat verder dan de aantekeningen.) Deze $1/\sqrt n$ is de reden dat de thermodynamica werkt. Een macroscopische grootheid, zoals de energie of de magnetisatie (magnetization) van een lichaam, is een som over zo'n $10^{22}$ bijna onafhankelijke delen. Haar gemiddelde groeit als het aantal delen en haar fluctuatie maar als de wortel daaruit, dus de fluctuatie ten opzichte van het gemiddelde is van de orde $10^{-11}$, ver onder alles wat een thermometer of een magnetometer kan zien. De gemiddelden van de statistische fysica zijn dan gewoon de gemeten waarden. Het volgende hoofdstuk maakt dit precies voor systemen in thermisch evenwicht (thermal equilibrium).
+
+<WorkedExample title="Een twaalfzijdige dobbelsteen en een paramagneet">
+<Problem>
+(a) Gooi met een eerlijke twaalfzijdige dobbelsteen die $m = 1, \ldots, 12$ toont. Zij $s_1 = 1$ als $m \le 6$ en $s_2 = 1$ als $m$ een priemgetal is, en elk anders 0. Bepaal de gezamenlijke kansen, de kans op $s_1 = 1$ gegeven $s_2 = 1$ en gegeven $s_2 = 0$, en de correlatie. Zijn de variabelen onafhankelijk?
+
+(b) Een paramagneet (paramagnet) heeft $n = 400$ onafhankelijke spins, die elk met kans $p = 0.6$ omhoog wijzen. Bepaal het gemiddelde aantal spins omhoog, zijn fluctuatie, en de kans (in de Gaussische benadering) dat 260 of meer spins omhoog wijzen. Hoe groot is de relatieve fluctuatie voor $10^{22}$ spins?
+</Problem>
+<Step title="(a) De gezamenlijke tabel">
+De priemgetallen tot en met 12 zijn 2, 3, 5, 7 en 11, dus $P_2(1) = 5/12$, en $P_1(1) = 6/12 = 1/2$. Zijden tellen: $P_{12}(1,1) = 3/12$ (2, 3, 5), $P_{12}(1,0) = 3/12$ (1, 4, 6), $P_{12}(0,1) = 2/12$ (7, 11) en $P_{12}(0,0) = 4/12$ (8, 9, 10, 12). Ze tellen op tot $12/12 = 1$.
+</Step>
+<Step title="(a) Voorwaardelijke kansen en correlatie">
+Gegeven een priemgetal is $P(s_1 = 1 \mid s_2 = 1) = \frac{3/12}{5/12} = \frac{3}{5} = 0.6$; gegeven een getal dat geen priemgetal is, is $P(s_1 = 1 \mid s_2 = 0) = \frac{3/12}{7/12} = \frac{3}{7} \approx 0.429$. Die verschillen, dus de variabelen zijn niet onafhankelijk: priemgetallen komen vaker voor onder de lage zijden. De correlatie is $\langle s_1s_2\rangle - \langle s_1\rangle\langle s_2\rangle = \frac{3}{12} - \frac{1}{2} \times \frac{5}{12} = \frac{1}{24} \approx 0.042$, positief, zoals het hoort.
+</Step>
+<Step title="(b) Gemiddelde en fluctuatie">
+Het aantal spins omhoog $k$ heeft de binomiale verdeling, dus $\langle k\rangle = np = 400 \times 0.6 = 240$ en $(\Delta k)^2 = np(1 - p) = 240 \times 0.4 = 96$, zodat $\Delta k \approx 9.80$. De relatieve fluctuatie is $9.80/240 \approx 0.041$, ongeveer 4%.
+</Step>
+<Step title="(b) Een groot overschot">
+In de Gaussische benadering betekent "260 of meer" dat $k > 259.5$ (de trede van $k = 260$ begint een halve eenheid eronder), en dat is $(259.5 - 240)/9.80 \approx 1.99$ standaardafwijkingen boven het gemiddelde. De Gaussische staart voorbij dat punt is $\frac{1}{2}\,\text{erfc}(1.99/\sqrt2) \approx 0.023$: ongeveer één kans op 43.
+</Step>
+<Step title="(b) Een macroscopische magneet">
+Voor $n = 10^{22}$ spins is $\Delta k/\langle k\rangle = \sqrt{(1 - p)/(np)} = \sqrt{0.4/(0.6 \times 10^{22})} \approx 8.2 \times 10^{-12}$. Het aantal spins omhoog ligt vast tot op ongeveer elf significante cijfers.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Stochastische variabelen in de clustering van materie">
+De kosmologie kan niet voorspellen waar een bepaald sterrenstelsel zal ontstaan, alleen de statistiek van het dichtheidsveld, en daarom gebruikt ze precies deze gereedschappen. In het [college van 8.902 over het vermogensspectrum](/courses/8-902/power-spectrum) (power spectrum) wordt de clustering van materie gemeten met de tweepuntscorrelatiefunctie (two-point correlation function): het gemiddelde van het product van het dichtheidscontrast (density contrast), het relatieve overschot van de dichtheid boven het gemiddelde, in twee punten op een gegeven afstand van elkaar; dat gemiddelde is, net als bij de stochastische kracht hierboven, niet nul als de twee waarden gecorreleerd zijn. In het [college over Press en Schechter](/courses/8-902/press-schechter) wordt het over een gebied uitgesmeerde dichtheidscontrast behandeld als een Gaussische stochastische variabele met gemiddelde nul, en is de fractie van de materie in halo's boven een gegeven massa (op een beroemde factor 2 na) de kans dat deze variabele boven een drempel voor ineenstorting ligt: hetzelfde soort Gaussische staart als in het uitgewerkte voorbeeld.
+</Callout>
+
+## Samenvatting
+
+- Een stochastische variabele $s$ wordt bepaald door haar verdeling $P(s)$, met $\sum_s P(s) = 1$. Gemiddelde $\langle s\rangle = \sum sP(s)$, momenten $\langle s^n\rangle$, fluctuatie $\Delta s = \sqrt{\langle s^2\rangle - \langle s\rangle^2}$.
+- Twee stochastische variabelen hebben een **gezamenlijke kans** $P_{12}(s_1, s_2)$ nodig; optellen over de ene geeft de verdeling van de andere, en een snede delen door haar som geeft de **voorwaardelijke kans** $P(s_1 \mid s_2)$.
+- Ze zijn **onafhankelijk** als $P_{12} = P_1P_2$, of, wat op hetzelfde neerkomt, als de voorwaardelijke kans van de ene niet van de andere afhangt. Dan is $\langle s_1s_2\rangle = \langle s_1\rangle\langle s_2\rangle$; de **correlatie** $\langle s_1s_2\rangle - \langle s_1\rangle\langle s_2\rangle$ meet de afwijking daarvan.
+- Het aantal enen onder $n$ onafhankelijke variabelen die 1 zijn met kans $p$, heeft de **binomiale verdeling** $B(k; n, p) = \binom{n}{k} p^k(1 - p)^{n-k}$, met $\langle k\rangle = np$ en variantie $np(1 - p)$; Wen haalt ze uit $Z = (1 + x)^n$ met $x = p/(1 - p)$, zoals gemiddelden uit een toestandssom.
+- **Centrale limietstelling**: het gemiddelde $X$ van $n$ onafhankelijke, gelijk verdeelde variabelen wordt Gaussisch voor grote $n$, met gemiddelde $\langle x\rangle$ en variantie $\frac{1}{n}\langle(x - \langle x\rangle)^2\rangle$. Relatieve fluctuaties nemen af als $1/\sqrt n$, en daarom zijn macroscopische grootheden scherp bepaald.

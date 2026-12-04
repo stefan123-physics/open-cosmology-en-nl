@@ -4311,3 +4311,21 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | boiling curve | de kooklijn | never "de kookkromme" | 8-08-problem-set-3 |
 | dates (of MIT's sheet) | de datums | not "de data" | 8-08-problem-set-3 |
 | species (of particle); Gibbs–Duhem relation; square-root law | de deeltjessoort; de relatie van Gibbs en Duhem; de wortelwet | besluit 2 | 8-08-problem-set-4 |
+
+## Additions (Account A, 2026-12-04, 8.08 Chapters V and VI)
+
+| English | Dutch |
+|---|---|
+| random force | de stochastische kracht |
+| response | de respons (responsen) |
+| mean-field behaviour | het gemiddeldeveldgedrag |
+| fluctuation volume | het fluctuatievolume |
+| cantilever | de cantilever |
+| atomic force microscope | de atoomkrachtmicroscoop |
+| thermal deflection | de thermische uitwijking |
+| collapse threshold | de drempel voor ineenstorting |
+| fair die / coin; biased coin | een eerlijke dobbelsteen / munt; een oneerlijke munt |
+| conjugate pair | het geconjugeerde paar |
+| critical opalescence | de kritische opalescentie |
+| grand potential Ω | de grootkanonieke potentiaal (hij); "thermodynamic potential" stays "de thermodynamische potentiaal" |
+| "goes as" / scales as | "is evenredig met"; never "gaat als" |
