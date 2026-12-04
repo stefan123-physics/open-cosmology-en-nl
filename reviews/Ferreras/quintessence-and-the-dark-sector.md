@@ -107,3 +107,7 @@ The claims also match the book:
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - Eq. 8.21: the phase-transition energy scale is now ϵ, the book's symbol, which also removes the double use of Λ. The label "(8.19)" in the book marks no separate equation, so Eq. 8.20 is the right citation.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: "the $w = -1$ of a cosmological constant" in the summary. The worked example now says the density "falls to $2^{-0.29} \approx 0.82$ of its value, about 18% less" (it read as if it fell by a factor of 0.82, which is the same thing, but "falls by … 0.82, about 18%" mixed the factor and the drop); the calcs `shown` string follows. The Dutch page has the same change. No number changed.

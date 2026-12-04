@@ -4185,7 +4185,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, Ferreras)
 
-Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 3.5, 4.2, 4.6, 6.2, 6.4, 6.6, 7.2 and Practice Sets 1 to 4. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
+Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 3.5, 4.2, 4.6, 6.2, 6.4, 6.6, 7.2, 7.4, 8.3 and Practice Sets 1 to 4. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4247,3 +4247,6 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | recoil (energy); centre-of-mass frame; spin-(in)dependent; event rate; threshold energy; sensitivity curves; showers; resonant cavity | de terugslag(energie); het massamiddelpuntsstelsel; spinafhankelijk / spinonafhankelijk; het aantal gebeurtenissen per tijdseenheid; de drempelenergie; de gevoeligheidskrommen; de deeltjeslawines; de resonantieholte | | detecting-dark-matter |
 | deep-MOND regime / limit; acceleration scale; dynamical mass-to-light ratio; "fails the Tully–Fisher test"; standard fix | het diepe MOND-regime / de diepe MOND-limiet; de versnellingsschaal; de dynamische massa-lichtverhouding; "zakt voor de Tully-Fishertoets"; de gangbare oplossing | | mond |
 | words in `\text{}` inside a Formula | translated, as on earlier pages: `\text{(annihilatie)}`, `\text{(verval)}`, `\text{gaat niet op voor}` | reviewer confirmed (STIJL §3) | detecting-dark-matter, mond |
+| coincidence problem; equation-of-state parameter; stiff matter; quintessence field; energy budget; vacuum fluctuations | het toevalsprobleem; de parameter van de toestandsvergelijking; stijve materie; het kwintessensveld; de energiebalans; de vacuümfluctuaties | | quintessence-and-the-dark-sector |
+| slow-roll conditions (label) | "Voorwaarden voor slow roll" (decision 21; never "langzaam rollen" in a label; "langzaam rollend veld" in prose is fine) | review finding | quintessence-and-the-dark-sector |
+| deflection integral; Einstein metric; angular distance; tensor–vector–scalar version; field gradient; ΛCDM as the standard model | de afbuigingsintegraal; de Einsteinmetriek; de hoekafstand; de tensor-vector-scalarversie; de veldgradiënt; "het gangbare ΛCDM-model" (never "standaardmodel ΛCDM", which clashes with the particle Standaardmodel) | | mond-tests, quintessence-and-the-dark-sector |
