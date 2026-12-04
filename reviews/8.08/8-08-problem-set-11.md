@@ -140,3 +140,5 @@ COUNTS: errors=1 warnings=8 info=8
 - W7: Problem 1(e) asks "About how many stages", and the solution notes that 338 stages give 2.998 %.
 - W8: the first mistake hint of Problem 1(a) no longer attributes a speed to Wen.
 - `status: reviewed`.
+
+Later fix (2026-12-04, Dutch translation): 1(e) the flux goes as one over the square root of the mass (was 'as the square root'); 4(e) a wrong choice no longer gives the false reason 'like the effusion flux' (the effusion flux is proportional to the pressure).

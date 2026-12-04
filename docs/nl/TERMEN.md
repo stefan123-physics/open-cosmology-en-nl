@@ -1577,7 +1577,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | gapless | zonder energiekloof | ? ook: "gapless" (Engels, vaak gebruikt), kloofloos | `gapless` |
 | Gross–Pitaevskii equation | de Gross-Pitaevskiivergelijking | ? spelling ook: Gross-Pitaevskii-vergelijking | `gross-pitaevskii-equation` |
 | Hall effect | het Halleffect |  | `hall-effect` |
-| Hall resistivity | de Hallweerstand | ? precies: de Hall-soortelijke weerstand | `hall-resistivity` |
+| Hall resistivity | de soortelijke Hallweerstand | Hall resistance V_H/I: de Hallweerstand (A, 2026-12-04) | `hall-resistivity` |
 | heat conduction | de warmtegeleiding |  | `heat-conduction` |
 | heat conductivity | het warmtegeleidingsvermogen | ook: de warmtegeleidingscoëfficiënt | `heat-conductivity` |
 | helium-4 | helium-4 |  | `helium-4` |
@@ -1770,7 +1770,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | subsonic | subsonisch |  | `subsonic` |
 | shock wave | de schokgolf |  | `shock-wave` |
 | sonic boom | de supersonische knal | ? ook: de geluidsknal, de overgeluidsknal | `sonic-boom` |
-| Navier–Stokes equation | de Navier-Stokesvergelijking | ? spelling ook: Navier-Stokes-vergelijking | `navier-stokes-equation` |
+| Navier–Stokes equation | de vergelijking van Navier en Stokes | besluit 2 (A, 2026-12-04) | `navier-stokes-equation` |
 | shear viscosity | de afschuifviscositeit | ook: de dynamische viscositeit | `shear-viscosity` |
 | bulk viscosity | de volumeviscositeit |  | `bulk-viscosity` |
 | kinematic viscosity | de kinematische viscositeit |  | `kinematic-viscosity` |
@@ -4549,3 +4549,9 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | completing the square; envelope; Silk damping | het kwadraat afsplitsen; de omhullende; de Silkdemping |
 | kinetic theory (of gases); isotope separation; separation factor | de kinetische gastheorie; de isotopenscheiding; de scheidingsfactor |
 | "of the same size" (order of magnitude) | van dezelfde orde (never "even groot") |
+| relaxation rate ("at a rate 1/τ") | met de constante 1/τ (never "tempo") |
+| Navier–Stokes equation; streamline flow | de vergelijking van Navier en Stokes (main list updated); de laminaire stroming |
+| Hall coefficient / voltage / angle / field | de Hallcoëfficiënt / de Hallspanning / de Hallhoek / het Hallveld |
+| Seebeck coefficient; thermocouple; magnetoresistance | de Seebeckcoëfficiënt; het thermokoppel; de magnetoweerstand |
+| momentum (pronoun) | de impuls: hij/hem |
+| "low by a factor x" (an estimate falling short) | x keer te klein |
