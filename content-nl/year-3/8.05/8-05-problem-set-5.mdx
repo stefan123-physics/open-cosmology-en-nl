@@ -1,0 +1,1417 @@
+---
+translatedFrom: "0751c4008e65"
+status: reviewed
+title: "Opgavenset 5: translaties in plaats en impuls, projectoren en onbepaaldheid in de praktijk"
+summary: "Acht opgaven. Translatieoperatoren (translation operators) voor plaats (position) en impuls (momentum), en wanneer ze commuteren; plaats en impuls in elkaars representatie (representation); operatoren met (v, Tv) = 0 voor alle v, op complexe en op reële ruimten; wanneer P² = P een orthogonale projector (orthogonal projector) geeft; twee paren commuterende hermitische (Hermitian) matrices die gelijktijdig worden gediagonaliseerd (diagonalised together); de toestand (state) met minimale onbepaaldheid (minimum uncertainty); en een bovengrens (upper bound) en een ondergrens (lower bound) voor de grondtoestandsenergie (ground-state energy) van de harmonische oscillator (harmonic oscillator)."
+---
+
+Deze set oefent vier lessen: [geadjungeerden (adjoints) en hermitische operatoren](/courses/8-05/adjoints-hermitian-operators) (Opgaven 3 en 4), [hermitische en unitaire (unitary) operatoren, plaatstoestanden (position states) en onbepaaldheid](/courses/8-05/hermitian-unitary-position-states) (Opgaven 1 en 2), [de onbepaaldheidsrelatie (uncertainty principle)](/courses/8-05/uncertainty-principle-energy-time) (Opgave 6) en [grenzen voor de grondtoestand (ground state) en de spectraalstelling (spectral theorem)](/courses/8-05/ground-state-bounds-spectral-theorem) (Opgaven 5, 8 en 9). Opgave 8 gebruikt ook het variatieprincipe (variational principle) uit [college 2](/courses/8-05/one-d-spectrum-variational), en Opgave 1 bouwt voort op twee resultaten die in [Opgavenset 4](/courses/8-05/8-05-problem-set-4) zijn bewezen. De opgaven volgen Problem Set 5 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf.
+
+Op een paar punten wijkt deze set af van het blad van MIT. De inleverdatum en de leesopdracht zijn weggelaten. **Opgave 7 van MIT staat hier niet**: het blad geeft alleen haar titel ("Testing a version of the time-energy uncertainty relation") en het nummer van een oefening in het leerboek van Griffiths, zonder formulering van de opgave. Dat leerboek wordt op deze site niet gebruikt, dus de opgave vervalt, en daarmee 7 van de 65 punten van MIT, zodat er 58 overblijven. De andere opgaven houden de nummers van MIT, dus Opgave 8 volgt op Opgave 6. Opgaven 5, 6, 8 en 9 van MIT hebben geen onderdelen: de labels (a), (b) en (c) daar zijn van ons. In Opgave 8 laat MIT de vorm van de Gaussische proeffunctie (Gaussian trial function) open: de manier waarop ze hier is geschreven, met een breedte $a$, is onze keuze. In Opgave 9 spoort MIT je aan om een computer te gebruiken voor het rekenwerk: elk hulpmiddel is goed, maar de matrices zijn vriendelijk genoeg voor papier.
+
+De meeste onderdelen van MIT vragen om een bewijs of een uitleg, en dat kan geen vak controleren. Om toch iets te kunnen controleren, zijn sommige vakken onze toevoegingen, en elk daarvan is in zijn onderdeel als zodanig gemarkeerd: de fase (phase) $\theta$ in Opgave 1(b); de voorbeelden met de Gaussische functie in Opgave 2(a) en 2(b); in Opgave 3 het matrixelement (matrix entry) van onderdeel (a), de telling van onderdeel (b) en het keuzevak van onderdeel (c); het vak voor de eigenwaarden (eigenvalues) van Opgave 4(a) en de familie matrices in Opgave 4(c); de twee onbepaaldheden in Opgave 6(b); in Opgave 8 de vakken voor de twee minimaliserende breedten en het keuzevak van onderdeel (c); en in Opgave 9 het keuzevak van onderdeel (c). De andere vakken controleren waar MIT om vraagt. De pagina's van het blad zijn genummerd: "p. 1" tot en met "p. 4" hieronder zijn de gedrukte paginanummers.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat. Een formulevak neemt gewone tekst aan, bijvoorbeeld `hbar^2/(2*m*L^2)`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Het behandelt die letters als onafhankelijk, dus elke opgave zegt welke letters je moet gebruiken. Schrijf de symbolen precies zoals het vak ze noemt: `hbar` staat voor $\hbar$, `D` voor de breedte $\Delta$ van Opgave 6, en `d` voor de onbepaaldheid $\Delta x$ in Opgave 8.
+
+MIT geeft de punten per opgave. De verdeling over de onderdelen is van ons. Onderdelen waarin je iets moet aantonen, hebben geen vak, of alleen een klein vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van MIT. De operatoren voor plaats en impuls hebben een dakje (hat), $\hat x$ en $\hat p$, en voldoen aan $[\hat x, \hat p] = i\hbar$; andere operatoren ($T$, $S$, $P$, $A$, $B$, de matrices $A_1$ en $A_2$) worden zonder dakje geschreven. In Opgaven 3 en 4 wordt het inproduct (inner product) geschreven als $(u, v)$, zoals in de lessen over lineaire algebra (linear algebra): het is geconjugeerd lineair (conjugate-linear) in zijn eerste argument, $(au, v) = a^*(u, v)$, en lineair in zijn tweede, en de lengte van een vector is $|v| = \sqrt{(v, v)}$. Er zijn geen natuurconstanten (constants of nature) nodig: elk antwoord is een formule of een zuiver getal.
+
+## Opgave 1
+
+<Exercise id="p1" title="Translatieoperatoren" points={5} mit="Problem 1">
+
+Neem een lengte $x$ en een impuls $p$. In deze opgave zijn die twee letters gewone reële getallen, geen operatoren: de operatoren zijn $\hat x$ en $\hat p$. Bouw daarmee de twee unitaire operatoren
+
+<Formula label="De twee translatieoperatoren" tex="T_x = \exp\left(-\frac{i\,\hat p\,x}{\hbar}\right), \qquad \tilde T_p = \exp\left(\frac{i\,p\,\hat x}{\hbar}\right)" cite="mit" at="Problem 1, p. 1" />
+
+<Part label="a" points={2}>
+
+Werk $T_x^\dagger\,\hat x\,T_x$ en $\tilde T_p^\dagger\,\hat p\,\tilde T_p$ uit. Leg uit waarom de uitkomsten laten zien dat $T_x$ een translatie in de plaats geeft en $\tilde T_p$ een translatie in de impuls.
+
+<Hint>
+
+Beide producten hebben de vorm $e^A\,B\,e^{-A}$, met een commutator $[A, B]$ die een getal is. [Opgavenset 4](/courses/8-05/8-05-problem-set-4), Opgave 2(b), zegt wat dat is. Begin met het opschrijven van $T_x^\dagger$ en $\tilde T_p^\dagger$.
+
+</Hint>
+
+<Hint>
+
+Voor het tweede product is $A = -ip\,\hat x/\hbar$ en $B = \hat p$. Let op de volgorde in $[\hat x, \hat p] = i\hbar$.
+
+</Hint>
+
+<Answer id="p1-mom" label="$\tilde T_p^\dagger\,\hat p\,\tilde T_p =$" choices={["p̂ + p", "p̂ − p", "p̂ + x", "p̂"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een exponentiële functie (exponential) links en haar inverse rechts verschuiven een operator over zijn commutator met de exponent, als die commutator een getal is. Hier komen beide commutatoren uit $[\hat x, \hat p] = i\hbar$.
+
+<Step title="Het resultaat dat wordt gebruikt">
+
+Voor twee operatoren waarvan de commutator $[A, B]$ een getal is, geldt
+
+<Formula label="Een exponentiële functie verschuift B over zijn commutator" tex="e^A\,B\,e^{-A} = B + [A, B]" cite="ps4" at="Problem 2(b), eq. (1), p. 2" />
+
+</Step>
+
+<Step title="Plaats">
+
+$\hat p$ is hermitisch en $x$ is reëel, dus $T_x^\dagger = e^{+i\hat p x/\hbar}$. Neem $A = i\hat p\,x/\hbar$ en $B = \hat x$:
+
+<Formula label="De commutator voor de plaatsoperator" tex="[A, \hat x] = \frac{ix}{\hbar}\,[\hat p, \hat x] = \frac{ix}{\hbar}\,(-i\hbar) = x \quad\Longrightarrow\quad T_x^\dagger\,\hat x\,T_x = \hat x + x" cite="reading4" at="eq. (6.27), with the result of Problem Set 4; our own solution" />
+
+Dit is het resultaat van Opgavenset 4, Opgave 2(c), met $x$ als naam voor de afstand.
+
+</Step>
+
+<Step title="Impuls">
+
+$\hat x$ is hermitisch en $p$ is reëel, dus $\tilde T_p^\dagger = e^{-ip\hat x/\hbar}$. Neem $A = -ip\,\hat x/\hbar$ en $B = \hat p$:
+
+<Formula label="De commutator voor de impulsoperator" tex="[A, \hat p] = -\frac{ip}{\hbar}\,[\hat x, \hat p] = -\frac{ip}{\hbar}\,(i\hbar) = p \quad\Longrightarrow\quad \tilde T_p^\dagger\,\hat p\,\tilde T_p = \hat p + p" cite="reading4" at="eq. (6.27), with the result of Problem Set 4; our own solution" />
+
+</Step>
+
+<Step title="Waarom het translaties zijn">
+
+Neem een willekeurige genormeerde (normalized) toestand $|\psi\rangle$. In de toestand $T_x|\psi\rangle$ is de verwachtingswaarde (expectation value) van de plaats $\langle\psi|T_x^\dagger\,\hat x\,T_x|\psi\rangle = \langle\hat x\rangle + x$: $x$ groter. De impuls blijft onaangetast, omdat $T_x$ alleen een functie van $\hat p$ is en ermee commuteert. Op dezelfde manier is in de toestand $\tilde T_p|\psi\rangle$ de verwachtingswaarde van de impuls $p$ groter, en blijft de plaats onaangetast omdat $\tilde T_p$ met $\hat x$ commuteert. Dus $T_x$ verschuift een toestand over een afstand $x$ in de plaats, en $\tilde T_p$ verschuift hem over $p$ in de impuls.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Op golffuncties (wavefunctions) vermenigvuldigt $\tilde T_p$ met een vlakke golf (plane wave) met impuls $p$. Een vlakke golf maal een vlakke golf is weer een vlakke golf, met de twee impulsen opgeteld. Dus elke impulscomponent van de toestand wordt $p$ omhoog geschoven, zoals de operatoridentiteit zegt. De tekens in de twee exponenten verschillen omdat $[\hat p, \hat x]$ en $[\hat x, \hat p]$ tegengestelde tekens hebben.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Omdat $\hat x$ en $\hat p$ niet commuteren, commuteren $T_x$ en $\tilde T_p$ in het algemeen niet. Bereken de commutator $[T_x, \tilde T_p]$. Hint van MIT: gebruik de formule voor de exponentiële functie van een som als de commutator een getal is (MIT noemt haar de CBH-formule, naar Campbell, Baker en Hausdorff; het is de identiteit van Opgavenset 4, Opgave 4). Welke voorwaarde op $x$ en $p$ zorgt ervoor dat de twee operatoren commuteren?
+
+Om iets te kunnen controleren (onze toevoeging): de twee volgordes verschillen een fasefactor: $T_x\,\tilde T_p = e^{i\theta}\,\tilde T_p\,T_x$. Geef het reële getal $\theta$ uitgedrukt in $x$, $p$ en $\hbar$.
+
+<Hint>
+
+Schrijf $T_x = e^A$ en $\tilde T_p = e^B$ en werk $[A, B]$ uit. Het is een getal.
+
+</Hint>
+
+<Hint>
+
+De identiteit van Opgavenset 4 geeft $e^{A+B}$ op twee manieren, één keer met $e^A e^B$ en één keer met $e^B e^A$. Stel de twee aan elkaar gelijk.
+
+</Hint>
+
+<Hint>
+
+Een product van unitaire operatoren is nooit de nuloperator (zero operator). Dus de commutator verdwijnt alleen als een getal verdwijnt.
+
+</Hint>
+
+<Answer id="p1-theta" label="$\theta =$" expr="-x*p/hbar"
+  vars={{ x: [0.5, 2], p: [0.5, 2], hbar: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "x*p/hbar", hint: "Dat is de fase voor de andere volgorde: die krijg je als je oplost naar het product met de impulstranslatie links. Controleer het teken van [A, B]." },
+    { expr: "-x*p/(2*hbar)", hint: "Dat is de halve fase: die verbindt het product van de twee translaties met de exponentiële functie van A + B. Om helemaal van de ene volgorde naar de andere te gaan, is twee keer zoveel nodig." }
+  ]} />
+
+<Answer id="p1-cond" label="De twee operatoren commuteren als het product $xp$ gelijk is aan" choices={["nul, en in geen ander geval", "een geheel veelvoud van ħ/2", "een geheel veelvoud van 2πħ", "een geheel veelvoud van πħ"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De exponenten van de twee operatoren hebben een commutator die een getal is. Dan kost het verwisselen van de twee exponentiële functies alleen een fasefactor (phase factor), en de commutator is die fasefactor min één, maal het product.
+
+<Step title="De commutator van de exponenten">
+
+Met $A = -i\hat p\,x/\hbar$ en $B = ip\,\hat x/\hbar$:
+
+<Formula label="De commutator van de twee exponenten" tex="[A, B] = \left(-\frac{ix}{\hbar}\right)\left(\frac{ip}{\hbar}\right)[\hat p, \hat x] = \frac{xp}{\hbar^2}\,(-i\hbar) = -\frac{i\,xp}{\hbar} \equiv c" cite="reading4" at="eq. (6.27); our own solution" />
+
+</Step>
+
+<Step title="De twee exponentiële functies verwisselen">
+
+Voor een commutator $[A, B] = c$ die een getal is, geldt
+
+<Formula label="De exponentiële functie van een som als de commutator een getal is" tex="e^{A+B} = e^B\,e^A\,e^{c/2} = e^A\,e^B\,e^{-c/2}" cite="ps4" at="Problem 4, eq. (2), p. 2" />
+
+Stel je de twee vormen aan elkaar gelijk, dan krijg je $e^A\,e^B = e^B\,e^A\,e^{c}$. Dus
+
+<Formula label="De twee volgordes verschillen een fasefactor" tex="T_x\,\tilde T_p = e^{-ixp/\hbar}\;\tilde T_p\,T_x, \qquad \theta = -\frac{xp}{\hbar}" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De commutator">
+
+<Formula label="De commutator van de twee translaties" tex="[T_x, \tilde T_p] = T_x\,\tilde T_p - \tilde T_p\,T_x = \left(e^{-ixp/\hbar} - 1\right)\tilde T_p\,T_x" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Wanneer ze commuteren">
+
+$\tilde T_p\,T_x$ is een product van unitaire operatoren, dus het is unitair en kan niet nul zijn. De commutator verdwijnt precies als $e^{-ixp/\hbar} = 1$:
+
+<Formula label="De voorwaarde waaronder de translaties commuteren" tex="xp = 2\pi\hbar\,n, \qquad n = 0, \pm 1, \pm 2, \dots" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+Het geval $n = 0$ is het triviale: een van de twee operatoren is dan de identiteit (identity). De andere gevallen zijn een verrassing. Een translatie over $x$ en een translatie over $p$ commuteren steeds als het product $xp$ een geheel veelvoud is van $2\pi\hbar$, de oorspronkelijke constante van Planck.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Ontwikkel (expand) voor kleine $x$ en $p$ beide kanten tot op de laagste orde die niet verdwijnt. Links geldt $[1 - i\hat p x/\hbar,\; 1 + ip\hat x/\hbar] = \frac{xp}{\hbar^2}[\hat p, \hat x] = -ixp/\hbar$. Rechts geldt $e^{-ixp/\hbar} - 1 \approx -ixp/\hbar$ en $\tilde T_p\,T_x \approx 1$. Ze komen overeen. Een tweede controle gebruikt golffuncties: $T_x$ verschuift een golffunctie over $x$, en $\tilde T_p$ vermenigvuldigt haar met een vlakke golf. Eerst vermenigvuldigen en daarna verschuiven verschuift ook de vlakke golf, over de afstand $x$, en dat verandert haar fase met $-xp/\hbar$: de $\theta$ die hierboven is gevonden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Operatoren voor plaats en impuls" points={5} mit="Problem 2">
+
+Een toestand $|\psi\rangle$ heeft de plaatsgolffunctie (position wavefunction) $\psi(x) = \langle x|\psi\rangle$ en de impulsgolffunctie (momentum wavefunction) $\tilde\psi(p) = \langle p|\psi\rangle$, zijn componenten langs de plaatstoestanden $|x\rangle$ en de impulstoestanden (momentum states) $|p\rangle$. De les bij [college 9](/courses/8-05/hermitian-unitary-position-states) liet zien hoe de impulsoperator werkt op de plaatsgolffunctie:
+
+<Formula label="Impuls in de plaatsrepresentatie" tex="\langle x|\hat p|\psi\rangle = \frac{\hbar}{i}\,\frac{d}{dx}\,\langle x|\psi\rangle" cite="mit" at="Problem 2, p. 1" />
+
+<Part label="a" points={2}>
+
+Toon aan dat, voor $n = 1, 2, 3, \dots$,
+
+<Formula label="Machten van de impulsoperator" tex="\langle x|\hat p^{\,n}|\psi\rangle = \left(\frac{\hbar}{i}\,\frac{d}{dx}\right)^{n}\psi(x)" cite="mit" at="Problem 2(a), p. 1" />
+
+Dan een voorbeeld van onszelf. Neem $\psi(x) = e^{-x^2/(2s^2)}$ met een lengte $s$ (niet genormeerd). Dan is $\langle x|\hat p^{\,2}|\psi\rangle = g(x)\,\psi(x)$: geef de functie $g(x)$ uitgedrukt in $x$, $s$ en $\hbar$.
+
+<Hint>
+
+De regel voor $\langle x|\hat p|\psi\rangle$ geldt voor elke toestand. Dus hij geldt ook voor de toestand $\hat p^{\,n-1}|\psi\rangle$.
+
+</Hint>
+
+<Hint>
+
+Differentieer voor het voorbeeld twee keer. De eerste afgeleide haalt een factor naar voren waar de tweede afgeleide ook op werkt.
+
+</Hint>
+
+<Answer id="p2-g" label="$g(x) =$" expr="hbar^2*(1/s^2 - x^2/s^4)"
+  vars={{ hbar: [0.5, 2], s: [0.5, 2], x: [0.3, 1.5] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "hbar^2*(x^2/s^4 - 1/s^2)", hint: "Dat is ħ² maal ψ″/ψ. Twee factoren ħ/i vermenigvuldigd geven −ħ², dus het teken is andersom." },
+    { expr: "-hbar^2*x^2/s^4", hint: "De tweede afgeleide werkt ook op de factor −x/s² die bij de eerste afgeleide naar voren kwam: de productregel geeft een tweede term, zonder x." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De regel voor één macht van $\hat p$ geldt voor elke toestand, dus je kunt hem steeds opnieuw gebruiken: elke keer wordt één factor $\hat p$ afgepeld en wordt die een afgeleide.
+
+<Step title="Inductie">
+
+Voor $n = 1$ is de bewering de regel zelf. Stel dat ze geldt voor $n - 1$, voor elke toestand. Noem $|\phi\rangle = \hat p^{\,n-1}|\psi\rangle$. De regel, gebruikt voor de toestand $|\phi\rangle$, geeft
+
+<Formula label="Eén factor van de impuls afpellen" tex="\langle x|\hat p^{\,n}|\psi\rangle = \langle x|\hat p|\phi\rangle = \frac{\hbar}{i}\,\frac{d}{dx}\,\langle x|\phi\rangle = \frac{\hbar}{i}\,\frac{d}{dx}\left(\frac{\hbar}{i}\,\frac{d}{dx}\right)^{n-1}\psi(x)" cite="reading2" at="eq. (3.112), used for the state p̂ⁿ⁻¹|ψ⟩; our own solution" />
+
+en dat is de bewering voor $n$.
+
+</Step>
+
+<Step title="Het voorbeeld">
+
+Voor $\psi = e^{-x^2/(2s^2)}$ is de eerste afgeleide $\psi' = -\frac{x}{s^2}\,\psi$, en de tweede $\psi'' = \left(\frac{x^2}{s^4} - \frac{1}{s^2}\right)\psi$. Met $(\hbar/i)^2 = -\hbar^2$:
+
+<Formula label="Het kwadraat van de impuls op een Gaussische functie" tex="\langle x|\hat p^{\,2}|\psi\rangle = -\hbar^2\,\psi''(x) = \hbar^2\left(\frac{1}{s^2} - \frac{x^2}{s^4}\right)\psi(x)" cite="mit" at="Problem 2(a), p. 1 (our own addition)" />
+
+Dus $g(x) = \hbar^2\left(\frac{1}{s^2} - \frac{x^2}{s^4}\right)$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$g$ heeft de eenheid van $\hbar^2$ gedeeld door een lengte in het kwadraat, een impuls in het kwadraat, zoals het moet. De functie is positief rond het midden en negatief voor $|x| > s$: daar buigt de Gaussische functie omhoog, zoals een golffunctie doet in een gebied dat klassiek verboden (classically forbidden) is. Gemiddeld over de toestand geeft $g$ de waarde $\langle\hat p^{\,2}\rangle = \hbar^2/(2s^2)$, en die is positief.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Toon aan dat in de impulsrepresentatie (momentum representation) de plaatsoperator werkt als $i\hbar\,\frac{d}{dp}$:
+
+<Formula label="Plaats in de impulsrepresentatie" tex="\langle p|\hat x|\psi\rangle = i\hbar\,\frac{d}{dp}\,\langle p|\psi\rangle" cite="mit" at="Problem 2(b), p. 2" />
+
+Dan een voorbeeld van onszelf. De Gaussische functie van onderdeel (a) heeft de impulsgolffunctie $\tilde\psi(p) = C\,e^{-p^2s^2/(2\hbar^2)}$ met een constante $C$. Dan is $\langle p|\hat x|\psi\rangle = i\,w(p)\,\tilde\psi(p)$ met een reële functie $w(p)$: geef $w(p)$ uitgedrukt in $p$, $s$ en $\hbar$.
+
+<Hint>
+
+Voeg de plaatstoestanden in: $\langle p|\hat x|\psi\rangle = \int dx\,\langle p|\hat x|x\rangle\langle x|\psi\rangle$, en laat $\hat x$ werken op $|x\rangle$.
+
+</Hint>
+
+<Hint>
+
+Je hebt de overlap $\langle p|x\rangle$ nodig, de complex geconjugeerde (complex conjugate) van de vlakke golf $\langle x|p\rangle$. Hem vermenigvuldigen met $x$ is hetzelfde als hem differentiëren naar $p$, op een constante na.
+
+</Hint>
+
+<Answer id="p2-w" label="$w(p) =$" expr="-p*s^2/hbar"
+  vars={{ p: [0.5, 2], s: [0.5, 2], hbar: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "p*s^2/hbar", hint: "De plaatsoperator is +iħ d/dp, en de afgeleide van de Gaussische functie levert een minteken op." },
+    { expr: "-p*s^2/hbar^2", hint: "Dat is de factor die bij de afgeleide d/dp naar voren komt. De operator iħ d/dp vermenigvuldigt die met ħ: w moet een lengte zijn." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Dezelfde stappen die de regel voor $\hat p$ in de plaatsrepresentatie (position representation) gaven, met de rollen van de twee soorten toestanden verwisseld. Het teken verandert omdat $\langle p|x\rangle$ de complex geconjugeerde is van $\langle x|p\rangle$.
+
+<Step title="Plaatstoestanden invoegen">
+
+De plaatstoestanden zijn volledig (complete), en $\hat x|x\rangle = x|x\rangle$:
+
+<Formula label="Het matrixelement als een integraal over de plaats" tex="\langle p|\hat x|\psi\rangle = \int dx\,\langle p|\hat x|x\rangle\langle x|\psi\rangle = \int dx\;x\,\langle p|x\rangle\,\psi(x)" cite="reading2" at="eqs. (3.89) and (3.91); our own solution" />
+
+</Step>
+
+<Step title="Een factor x wordt een afgeleide">
+
+De overlap is $\langle p|x\rangle = \langle x|p\rangle^* = e^{-ipx/\hbar}/\sqrt{2\pi\hbar}$. Differentiëren naar $p$ haalt $-ix/\hbar$ naar voren, dus
+
+<Formula label="De overlap vermenigvuldigen met x" tex="x\,\langle p|x\rangle = i\hbar\,\frac{d}{dp}\,\langle p|x\rangle" cite="reading2" at="eq. (3.100), conjugated; our own solution" />
+
+Niets anders onder de integraal hangt van $p$ af, dus de afgeleide kan buiten de integraal worden gebracht:
+
+<Formula label="De afgeleide buiten de integraal gebracht" tex="\langle p|\hat x|\psi\rangle = i\hbar\,\frac{d}{dp}\int dx\,\langle p|x\rangle\langle x|\psi\rangle = i\hbar\,\frac{d}{dp}\,\langle p|\psi\rangle" cite="reading2" at="eq. (3.113), set there as an exercise; our own solution" />
+
+De laatste stap verwijdert de volledige verzameling plaatstoestanden.
+
+</Step>
+
+<Step title="Het voorbeeld">
+
+Voor $\tilde\psi(p) = C\,e^{-p^2s^2/(2\hbar^2)}$ is de afgeleide $\frac{d\tilde\psi}{dp} = -\frac{p\,s^2}{\hbar^2}\,\tilde\psi$, dus $\langle p|\hat x|\psi\rangle = i\hbar\left(-\frac{p\,s^2}{\hbar^2}\right)\tilde\psi = -\frac{i\,p\,s^2}{\hbar}\,\tilde\psi$, en $w(p) = -\frac{p\,s^2}{\hbar}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$w$ is een lengte, zoals een plaats moet zijn: $p\,s^2/\hbar$ is een impuls maal een lengte in het kwadraat gedeeld door een werking (action). En de plaatsgolffunctie van $\hat x|\psi\rangle$ is $x\,\psi(x)$, een oneven functie van $x$: de Fourier-getransformeerde (Fourier transform) van een reële, oneven functie is een oneven functie van $p$ maal $i$, en dat is wat $i\,w(p)\,\tilde\psi(p)$ is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={1}>
+
+Gebruik de uitkomst van onderdeel (b) om te bepalen hoe de commutator $[\hat x, \hat p]$ in de impulsrepresentatie werkt op een toestand $|\psi\rangle$: werk $\langle p|[\hat x, \hat p]|\psi\rangle$ uit. Controleer dat je vindt wat je verwacht.
+
+<Hint>
+
+Gebruik in $\langle p|\hat x\,\hat p|\psi\rangle$ onderdeel (b) voor de toestand $\hat p|\psi\rangle$. Laat in $\langle p|\hat p\,\hat x|\psi\rangle$ de operator $\hat p$ naar links werken op de bra.
+
+</Hint>
+
+<Answer id="p2-comm" label="$\langle p|[\hat x, \hat p]|\psi\rangle =$" choices={["iħ p ψ̃′(p)", "iħ ψ̃(p)", "−iħ ψ̃(p)", "nul"]} answer={1} />
+
+<Solution>
+
+**Het idee.** In de impulsrepresentatie vermenigvuldigt $\hat p$ met $p$ en differentieert $\hat x$. De productregel (product rule) laat één term over.
+
+<Step title="De twee volgordes">
+
+De bra $\langle p|$ is een eigentoestand (eigenstate) van $\hat p$: $\langle p|\hat p = p\,\langle p|$. Dus $\langle p|\hat p|\psi\rangle = p\,\tilde\psi(p)$, en met onderdeel (b):
+
+<Formula label="De twee volgordes in de impulsrepresentatie" tex="\langle p|\hat x\,\hat p|\psi\rangle = i\hbar\,\frac{d}{dp}\left(p\,\tilde\psi\right), \qquad \langle p|\hat p\,\hat x|\psi\rangle = p\;i\hbar\,\frac{d\tilde\psi}{dp}" cite="reading2" at="eq. (3.99), with part (b); our own solution" />
+
+</Step>
+
+<Step title="De commutator">
+
+<Formula label="De commutator in de impulsrepresentatie" tex="\langle p|[\hat x, \hat p]|\psi\rangle = i\hbar\left(\tilde\psi + p\,\frac{d\tilde\psi}{dp}\right) - i\hbar\,p\,\frac{d\tilde\psi}{dp} = i\hbar\,\tilde\psi(p)" cite="mit" at="Problem 2(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dit is $\langle p|\,i\hbar\,|\psi\rangle$: de commutator werkt als het getal $i\hbar$, zoals het moet, omdat $[\hat x, \hat p] = i\hbar$, welke representatie je ook gebruikt. Had de regel van onderdeel (b) het andere teken gehad, dan was de commutator $-i\hbar$ geworden: de controle legt het teken van $i\hbar\,\frac{d}{dp}$ vast.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een stelling nader bekeken" points={10} mit="Problem 3">
+
+De les bij [college 8](/courses/8-05/adjoints-hermitian-operators) bewees een stelling: op een complexe vectorruimte (complex vector space) $V$ is een operator $T$ met $(v, Tv) = 0$ voor elke vector $v$ de nuloperator. Op een reële vectorruimte kan dat niet worden bewezen. Om de twee gevallen uit elkaar te houden, schrijf je
+
+<Formula label="De twee gevallen" tex="\text{reëel geval:}\;\; (u, Su) = 0 \text{ voor alle } u, \qquad\qquad \text{complex geval:}\;\; (v, Tv) = 0 \text{ voor alle } v" cite="mit" at="Problem 3, p. 2" />
+
+De opgave kijkt eerst naar twee dimensies, om in het eenvoudigste voorbeeld te zien waarom de stelling geldt en waarom ze voor reële ruimten niet opgaat.
+
+<Part label="a" points={4}>
+
+Laat $S$ een reële $2 \times 2$-matrix zijn met elementen $S_{ij}$, en $u$ een vector met twee reële componenten $u_1$, $u_2$. Laat $T$ een complexe $2 \times 2$-matrix zijn met elementen $T_{ij}$, en $v$ een vector met twee complexe componenten $v_1$, $v_2$. Schrijf de twee kwadratische vormen (quadratic forms) $(u, Su)$ en $(v, Tv)$ uit, en eis dat ze verdwijnen voor alle $u$ en voor alle $v$. Toon aan dat je $T_{ij} = 0$ vindt. Voor wat voor matrices $S$ dwingt het verdwijnen van $(u, Su)$ af dat $S$ verdwijnt?
+
+Onze toevoeging: een reële matrix $S$ heeft $S_{12} = 2.5$ en voldoet aan $(u, Su) = 0$ voor alle reële $u$. Wat is $S_{21}$?
+
+<Hint>
+
+$(u, Su) = \sum_{i,j} u_i\,S_{ij}\,u_j$ heeft vier termen, waarvan er twee hetzelfde product $u_1u_2$ bevatten. In $(v, Tv) = \sum_{i,j} v_i^*\,T_{ij}\,v_j$ bevatten de twee gemengde termen verschillende producten.
+
+</Hint>
+
+<Hint>
+
+Probeer eenvoudige vectoren: eerst met maar één component, daarna met twee gelijke componenten. Voor het complexe geval is er nog een keuze die met een reële vector niet mogelijk is.
+
+</Hint>
+
+<Answer id="p3-kind" label="Het verdwijnen van $(u, Su)$ voor alle reële $u$ dwingt $S = 0$ af als $S$ dit is:" choices={["antisymmetrisch", "inverteerbaar", "symmetrisch", "orthogonaal"]} answer={2} />
+
+<Answer id="p3-s21" label="$S_{21} =$" value="-2.5" tolerance="0.01" calc="p3-s21" />
+
+<Solution>
+
+**Het idee.** In de reële kwadratische vorm komen de twee elementen buiten de diagonaal (off-diagonal entries) alleen als som voor, dus alleen hun som moet verdwijnen. In de complexe vorm vermenigvuldigen ze verschillende producten, $v_1^*v_2$ en $v_2^*v_1$, die je los van elkaar kunt variëren.
+
+<Step title="Het reële geval">
+
+<Formula label="De reële kwadratische vorm" tex="(u, Su) = S_{11}\,u_1^2 + \left(S_{12} + S_{21}\right)u_1u_2 + S_{22}\,u_2^2" cite="mit" at="Problem 3(a), p. 2 (our own solution)" />
+
+De vector $u = (1, 0)$ geeft $S_{11} = 0$, en $u = (0, 1)$ geeft $S_{22} = 0$. Dan geeft $u = (1, 1)$ dat $S_{12} + S_{21} = 0$. Geen andere vector levert iets nieuws op, omdat de vorm nu voor elke $u$ nul is. Dus
+
+<Formula label="Wat er van S overblijft" tex="S = S_{12}\begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}" cite="mit" at="Problem 3(a), p. 2 (our own solution)" />
+
+met $S_{12}$ vrij: $S$ is antisymmetrisch (antisymmetric) en hoeft niet te verdwijnen. Deze matrix draait elke vector over een rechte hoek (en vermenigvuldigt zijn lengte met $S_{12}$), dus $Su$ is orthogonaal (orthogonal) op $u$ voor elke $u$. Met $S_{12} = 2.5$ is het andere element $S_{21} = -2.5$.
+
+Als $S$ **symmetrisch** (symmetric) is, $S_{12} = S_{21}$, dan geeft $S_{12} + S_{21} = 0$ dat $S_{12} = S_{21} = 0$, en $S = 0$. Voor symmetrische reële matrices geldt de stelling dus wel.
+
+</Step>
+
+<Step title="Het complexe geval">
+
+<Formula label="De complexe kwadratische vorm" tex="(v, Tv) = T_{11}\,|v_1|^2 + T_{22}\,|v_2|^2 + T_{12}\,v_1^*v_2 + T_{21}\,v_2^*v_1" cite="mit" at="Problem 3(a), p. 2 (our own solution)" />
+
+Net als hiervoor geven $v = (1, 0)$ en $v = (0, 1)$ dat $T_{11} = T_{22} = 0$, en geeft $v = (1, 1)$ dat $T_{12} + T_{21} = 0$. Neem nu $v = (1, i)$: dan is $v_1^*v_2 = i$ en $v_2^*v_1 = -i$, dus
+
+<Formula label="De voorwaarde die alleen een complexe vector oplevert" tex="i\,T_{12} - i\,T_{21} = 0 \quad\Longrightarrow\quad T_{12} = T_{21}" cite="mit" at="Problem 3(a), p. 2 (our own solution)" />
+
+De som en het verschil van $T_{12}$ en $T_{21}$ verdwijnen allebei, dus beide elementen verdwijnen: $T_{ij} = 0$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Neem de matrix die in het reële geval overbleef, met $S_{12} = 1$, en laat haar werken op complexe vectoren. Voor $v = (1, i)$ geeft ze $Tv = (i, -1)$ en $(v, Tv) = 1\cdot i + (-i)(-1) = 2i$, en dat is niet nul. Deze matrix doorstaat dus de reële test en zakt voor de complexe, zoals de stelling eist.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Breid het argument uit naar $n \times n$-matrices: toon aan dat $T_{ij} = 0$, en zeg opnieuw voor wat voor matrices $S$ de stelling geldt.
+
+Onze toevoeging: de reële $n \times n$-matrices $S$ met $(u, Su) = 0$ voor alle $u$ vormen een vectorruimte. Geef haar dimensie (het aantal elementen dat je vrij kunt kiezen) als formule in $n$.
+
+<Hint>
+
+Gebruik de basisvectoren $e_i$ (een één op plek $i$, elders nullen) en sommen van twee ervan, met en zonder een factor $i$.
+
+</Hint>
+
+<Hint>
+
+Voor de telling: welke elementen moeten nul zijn, en welke paren elementen zijn aan elkaar gekoppeld?
+
+</Hint>
+
+<Answer id="p3-count" label="Dimensie $=$" expr="n*(n-1)/2"
+  vars={{ n: [2, 8] }}
+  mistakes={[
+    { expr: "n*(n+1)/2", hint: "Dat telt de symmetrische matrices, de diagonaal meegerekend. Dat zijn de matrices die moeten verdwijnen." },
+    { expr: "n^2", hint: "Dat is het aantal zonder enige voorwaarde. De voorwaarde maakt de diagonaal nul en koppelt elk element onder de diagonaal aan een element erboven." },
+    { expr: "n*(n-1)", hint: "Dat telt alle elementen buiten de diagonaal. Maar die komen in gekoppelde paren: het element onder de diagonaal is min het element erboven." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Elk paar basisvectoren spant een tweedimensionale ruimte op, en daarop kun je het argument van onderdeel (a) woord voor woord herhalen.
+
+<Step title="Het complexe geval">
+
+De vorm is $(v, Tv) = \sum_{i,j} v_i^*\,T_{ij}\,v_j$, gesommeerd over alle plekken. Neem drie soorten vectoren, voor elke twee verschillende plekken $i$ en $j$:
+
+<Formula label="Drie soorten testvectoren" tex="\begin{aligned} v = e_i: &\quad T_{ii} = 0\\ v = e_i + e_j: &\quad T_{ij} + T_{ji} = 0\\ v = e_i + i\,e_j: &\quad i\left(T_{ij} - T_{ji}\right) = 0\end{aligned}" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+(de tweede en de derde regel gebruiken de eerste). De laatste twee regels geven $T_{ij} = T_{ji} = 0$ voor $i \neq j$. Dus elk element verdwijnt: $T = 0$.
+
+</Step>
+
+<Step title="Het reële geval">
+
+Alleen de eerste twee soorten vectoren bestaan. Ze geven $S_{ii} = 0$ en $S_{ji} = -S_{ij}$: $S$ is antisymmetrisch. Meer eist de voorwaarde niet, omdat de vorm voor elke antisymmetrische $S$ verdwijnt: het verwisselen van de namen van de twee sommatie-indices geeft
+
+<Formula label="Een antisymmetrische matrix heeft een kwadratische vorm die verdwijnt" tex="(u, Su) = \sum_{i,j} u_i\,S_{ij}\,u_j = \sum_{i,j} u_j\,S_{ji}\,u_i = -\sum_{i,j} u_i\,S_{ij}\,u_j = -(u, Su)" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+In het reële geval zegt $(u, Su) = 0$ voor alle $u$ dus precies dat $S$ antisymmetrisch is. De stelling ($S = 0$) geldt voor de **symmetrische** matrices, omdat een matrix die zowel symmetrisch als antisymmetrisch is, nul is. Elke reële matrix is de som van een symmetrische en een antisymmetrische, en de kwadratische vorm ziet alleen het symmetrische deel.
+
+</Step>
+
+<Step title="De telling">
+
+Een antisymmetrische matrix heeft nullen op de diagonaal, en de elementen boven de diagonaal leggen die eronder vast. Er zijn $n^2 - n$ elementen buiten de diagonaal, en de helft daarvan ligt erboven: de dimensie is $\frac{n(n-1)}{2}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $n = 2$ is het aantal 1: het enige vrije getal $S_{12}$ van onderdeel (a). Voor $n = 3$ is het 3, en deze matrices ken je al: het uitproduct (cross product) van een vaste vector met $u$ nemen is een lineaire afbeelding (linear map), haar matrix is antisymmetrisch en gebouwd uit de drie componenten van de vaste vector, en een uitproduct met $u$ is altijd orthogonaal op $u$. De drie testvectoren van het complexe geval zijn die uit de polarisatie-identiteit (polarisation identity) van de les, die $u + v$ en $u + iv$ op dezelfde manier gebruikt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Voor elke lineaire operator (linear operator) op een complexe vectorruimte van eindige dimensie is er een basis waarin zijn matrix een bovendriehoeksmatrix (upper triangular matrix) is: alle elementen onder de diagonaal verdwijnen. (Dit is een bekend resultaat, dat je niet hoeft te bewijzen.) Leg in het licht van onderdelen (a) en (b) uit waarom hetzelfde niet geldt voor elke lineaire operator op een reële vectorruimte.
+
+Onze toevoeging, om iets te kunnen controleren: welke van de vier reële matrices in het vak heeft in geen enkele reële basis een bovendriehoeksvorm?
+
+<Hint>
+
+Kijk naar de eerste kolom van een bovendriehoeksmatrix. Wat zegt die over de eerste basisvector?
+
+</Hint>
+
+<Hint>
+
+Als $(u, Su) = 0$ voor elke $u$, wat kan dan de eigenwaarde van een eigenvector van $S$ zijn?
+
+</Hint>
+
+<Answer id="p3-tri" label="Heeft in geen enkele reële basis een bovendriehoeksvorm:" choices={["rijen (0, 1) en (1, 0)", "rijen (0, 1) en (−1, 0)", "rijen (2, −1) en (−1, 2)", "rijen (0, 0) en (1, 0)"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Een bovendriehoeksmatrix heeft minstens één eigenvector nodig. Een reële operator die elke vector over een rechte hoek draait, zoals de matrix die in onderdeel (a) overbleef, heeft er geen.
+
+<Step title="Wat een bovendriehoeksmatrix betekent">
+
+De eerste kolom van de matrix van een operator $T$ bevat de componenten van $T e_1$, met $e_1$ de eerste basisvector. Als de matrix een bovendriehoeksmatrix is, is die kolom $(T_{11}, 0, \dots, 0)$, dus $T e_1 = T_{11}\,e_1$: de eerste basisvector is een eigenvector. Dit geldt voor elke basis, orthonormaal (orthonormal) of niet. Een operator zonder eigenvectoren heeft dus geen bovendriehoeksvorm.
+
+</Step>
+
+<Step title="Een reële operator zonder eigenvectoren">
+
+Neem de reële matrix van onderdeel (a) met $S_{12} = 1$. Ze voldoet aan $(u, Su) = 0$ voor alle reële $u$. Als ze een eigenvector had, $Su = \lambda u$ met $u \neq 0$, dan
+
+<Formula label="Een eigenwaarde zou moeten verdwijnen" tex="0 = (u, Su) = \lambda\,(u, u) \quad\Longrightarrow\quad \lambda = 0 \quad\Longrightarrow\quad Su = 0" cite="mit" at="Problem 3(c), p. 2 (our own solution)" />
+
+Maar deze $S$ stuurt geen enkele vector naar nul: $S^2 = -I$, dus $Su = 0$ zou $u = -S(Su) = 0$ geven. $S$ heeft dus geen eigenvector in het reële vlak, en geen enkele reële basis maakt er een bovendriehoeksmatrix van. In een beeld: een draaiing over een rechte hoek laat geen enkele richting in het vlak waar ze was.
+
+</Step>
+
+<Step title="Waarom complexe ruimten anders zijn">
+
+Op een complexe ruimte zegt de stelling dat geen andere operator dan nul voor alle $v$ voldoet aan $(v, Tv) = 0$, dus deze manier om geen eigenvectoren te hebben is uitgesloten. Inderdaad heeft dezelfde matrix, als ze op complexe vectoren werkt, wel eigenvectoren:
+
+<Formula label="De eigenvectoren die alleen over de complexe getallen bestaan" tex="\begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}\begin{pmatrix}1\\ i\end{pmatrix} = i\begin{pmatrix}1\\ i\end{pmatrix}, \qquad \begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}\begin{pmatrix}1\\ -i\end{pmatrix} = -i\begin{pmatrix}1\\ -i\end{pmatrix}" cite="mit" at="Problem 3(c), p. 2 (our own solution)" />
+
+De vector $(1, i)$ is precies de vector die in onderdeel (a) de voorwaarde brak: daar was $(v, Tv) = 2i$, en dat is de eigenwaarde $i$ maal $(v, v) = 2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De vier matrices in het vak: de eerste en de derde zijn symmetrisch, dus ze hebben reële eigenwaarden ($\pm 1$, en 1 en 3) en kunnen zelfs diagonaal worden gemaakt. De vierde heeft de eigenvector $(0, 1)$ met eigenwaarde 0: zet je die vector als eerste in de basis, dan wordt de matrix een bovendriehoeksmatrix. De tweede is de matrix van deze uitwerking. Haar eigenwaarden zouden moeten voldoen aan $\lambda^2 + 1 = 0$, en die vergelijking heeft geen reële oplossing.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Projectoren en de voorwaarde P² = P" points={10} mit="Problem 4">
+
+Laat $V$ een vectorruimte met een inproduct zijn, en $P$ een lineaire operator daarop die voldoet aan $P^2 = P$. Ter herinnering: de nulruimte (null space) $\text{null}\,P$ is de verzameling vectoren die $P$ naar nul stuurt, en het bereik (range) $\text{range}\,P$ de verzameling vectoren van de vorm $Pv$.
+
+<Part label="a" points={3}>
+
+Toon aan dat $V$ de directe som (direct sum) is van de twee deelruimten (subspaces):
+
+<Formula label="De ruimte valt uiteen in nulruimte en bereik" tex="V = \text{null}\,P \oplus \text{range}\,P" cite="mit" at="Problem 4(a), p. 2" />
+
+Dat wil zeggen: elke vector is de som van een vector in $\text{null}\,P$ en een vector in $\text{range}\,P$, en alleen de nulvector (zero vector) ligt in beide.
+
+Onze toevoeging: welke getallen kunnen eigenwaarden van $P$ zijn?
+
+<Hint>
+
+Elke vector kun je schrijven als $v = (v - Pv) + Pv$. Waar ligt elk van de twee stukken?
+
+</Hint>
+
+<Hint>
+
+Een vector in het bereik is $P$ van iets. Laat $P$ er nog een keer op werken.
+
+</Hint>
+
+<Answer id="p4-eig" label="De enige getallen die eigenwaarden van $P$ kunnen zijn, zijn" choices={["alleen 1", "1 en −1", "elk reëel getal", "0 en 1"]} answer={3} />
+
+<Solution>
+
+**Het idee.** $P^2 = P$ zegt dat $P$ niets meer doet als hij een tweede keer werkt: op zijn eigen bereik is $P$ de identiteit. Dat splitst elke vector in een deel waaraan $P$ niets verandert en een deel dat door $P$ naar nul wordt gestuurd.
+
+<Step title="Elke vector is een som">
+
+Schrijf $v = (v - Pv) + Pv$. Het tweede stuk ligt per definitie in $\text{range}\,P$. Het eerste ligt in $\text{null}\,P$:
+
+<Formula label="Het eerste stuk ligt in de nulruimte" tex="P\,(v - Pv) = Pv - P^2v = Pv - Pv = 0" cite="mit" at="Problem 4(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Alleen nul ligt in beide">
+
+Laat $w$ in beide deelruimten liggen. Omdat hij in het bereik ligt, is $w = Pu$ voor een of andere $u$. Omdat hij in de nulruimte ligt, is $Pw = 0$. Dan
+
+<Formula label="Een vector in beide deelruimten is nul" tex="w = Pu = P^2u = P\,(Pu) = Pw = 0" cite="mit" at="Problem 4(a), p. 2 (our own solution)" />
+
+De twee deelruimten geven samen heel $V$ en hebben alleen de nulvector gemeen: de som is direct.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De splitsing past bij de eigenwaarden van $P$. Als $Pv = \lambda v$ met $v \neq 0$, dan moet $P^2v = \lambda^2v$ gelijk zijn aan $Pv = \lambda v$, dus $\lambda^2 = \lambda$: de eigenwaarde is 0 of 1. De eigenvectoren met $\lambda = 0$ vormen $\text{null}\,P$ en die met $\lambda = 1$ vormen $\text{range}\,P$ (een vector met $Pv = v$ ligt in het bereik, en voor een vector $Pu$ in het bereik is $P(Pu) = Pu$). Niets in dit onderdeel gebruikte een inproduct.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+De voorwaarde $P^2 = P$ alleen maakt van $P$ nog geen **orthogonale projector**. Daarvoor moet ook elke vector van de eerste deelruimte van de som orthogonaal zijn op elke vector van de tweede. Toon aan dat elk van de volgende twee voorwaarden dit garandeert:
+
+1. $P$ is hermitisch.
+2. $|Pv| \le |v|$ voor elke $v$ in $V$.
+
+Geval 2 is het moeilijkere. MIT stelt voor om eerst dit resultaat te bewijzen: voor twee vectoren $u$ en $v$ geldt
+
+<Formula label="Een test voor orthogonaliteit" tex="(u, v) = 0 \quad\text{dan en slechts dan als}\quad |u| \le |u + a\,v| \;\text{ voor elk getal } a" cite="mit" at="Problem 4(b), p. 3" />
+
+waarbij $a$ de reële getallen doorloopt voor een reële vectorruimte en de complexe getallen voor een complexe.
+
+<Hint>
+
+Geval 1: neem $n$ in de nulruimte en $Pw$ in het bereik, en breng $P$ naar de andere kant van het inproduct.
+
+</Hint>
+
+<Hint>
+
+Voor de test: werk $|u + av|^2$ uit. De ene richting is de stelling van Pythagoras (theorem of Pythagoras). Voor de andere mag je $a$ vrij kiezen: kies zijn fase zo dat de termen die lineair zijn in $a$ zo negatief mogelijk zijn, en maak hem klein.
+
+</Hint>
+
+<Hint>
+
+Geval 2: neem $u$ in het bereik en $n$ in de nulruimte. Wat maakt $P$ van $u + a\,n$? Gebruik nu voorwaarde 2 voor die vector.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een hermitische $P$ kun je naar de andere kant van het inproduct brengen, waar hij de vector uit de nulruimte naar nul stuurt. Voor geval 2: als je vanaf een vector van het bereik langs de nulruimte beweegt, verandert wat $P$ oplevert nooit, dus volgens de voorwaarde kan de vector daardoor nooit korter worden: dat is het kenmerk van een rechte hoek.
+
+<Step title="Geval 1: P is hermitisch">
+
+Laat $n$ in $\text{null}\,P$ liggen en laat $Pw$ een willekeurige vector van het bereik zijn. Dan
+
+<Formula label="Hermitische P: nulruimte en bereik zijn orthogonaal" tex="(n, Pw) = (P^\dagger n, w) = (Pn, w) = (0, w) = 0" cite="reading1" at="eq. (6.8), the definition of the adjoint; our own solution" />
+
+</Step>
+
+<Step title="De test, van links naar rechts">
+
+Als $(u, v) = 0$, dan zijn $u$ en $av$ orthogonaal en geeft de stelling van Pythagoras
+
+<Formula label="Orthogonale vectoren: de ene optellen maakt de andere nooit korter" tex="|u + a\,v|^2 = |u|^2 + |a|^2\,|v|^2 \ge |u|^2" cite="reading1" at="eq. (4.72)" />
+
+</Step>
+
+<Step title="De test, van rechts naar links">
+
+Stel dat $|u| \le |u + av|$ voor elke $a$. Als $v = 0$, valt er niets te bewijzen. Is dat niet zo, werk dan uit, met het inproduct lineair in zijn tweede argument en geconjugeerd lineair in zijn eerste:
+
+<Formula label="De lengte van u + av" tex="|u + a\,v|^2 = |u|^2 + a\,(u, v) + a^*\,(v, u) + |a|^2\,|v|^2" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+Kies $a = -t\,(u, v)^*$ met een reëel getal $t > 0$. Dan is $a\,(u, v) = -t\,|(u, v)|^2$ reëel, de volgende term is zijn complex geconjugeerde, en
+
+<Formula label="Een keuze van a die u korter zou maken" tex="|u + a\,v|^2 - |u|^2 = -2t\,|(u, v)|^2 + t^2\,|(u, v)|^2\,|v|^2 = t\,|(u, v)|^2\left(t\,|v|^2 - 2\right)" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+Voor $0 < t < 2/|v|^2$ is de uitdrukking tussen haakjes negatief. Het linkerlid is volgens de aanname niet negatief, dus $|(u, v)|^2$ moet nul zijn: $(u, v) = 0$.
+
+</Step>
+
+<Step title="Geval 2: P maakt een vector nooit langer">
+
+Laat $u$ in het bereik liggen, zodat $Pu = u$ (onderdeel (a)), en $n$ in de nulruimte. Voor elk getal $a$ is $P\,(u + a\,n) = u$. Voorwaarde 2, gebruikt voor de vector $u + a\,n$, zegt
+
+<Formula label="Voorwaarde 2 voor de vector u + an" tex="|u| = |P\,(u + a\,n)| \le |u + a\,n| \quad\text{voor elke } a" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+Volgens de test is $(u, n) = 0$. Het bereik en de nulruimte zijn dus orthogonaal.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Beide voorwaarden zijn ook nodig, dus er is niets aangenomen wat een orthogonale projector niet heeft. Als de twee deelruimten van de som orthogonaal zijn, dan geeft de stelling van Pythagoras voor $v = n + u$ dat $|v|^2 = |n|^2 + |u|^2 \ge |u|^2 = |Pv|^2$, en dat is voorwaarde 2. Splits verder voor twee vectoren $v$ en $w$ elk ervan in zijn deel in de nulruimte en zijn deel in het bereik. $(v, Pw)$ houdt alleen het inproduct van de twee delen in het bereik over, omdat het nulruimtedeel van $v$ orthogonaal is op $Pw$. $(Pv, w)$ houdt hetzelfde inproduct over, omdat $Pv$ orthogonaal is op het nulruimtedeel van $w$. Dus $(v, Pw) = (Pv, w)$, en dat is voorwaarde 1.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Bedenk een $2 \times 2$-matrix $P$ die voldoet aan $P^2 = P$ maar geen orthogonale projector is, en toon aan dat ze beide voorwaarden van onderdeel (b) schendt. Probeer er een te vinden voordat je verder leest.
+
+Om iets te kunnen controleren (onze toevoeging), volgt hier een familie van zulke matrices, met een reëel getal $t \neq 0$:
+
+<Formula label="Een familie matrices met P² = P" tex="P = \begin{pmatrix}1 & t\\ 0 & 0\end{pmatrix}" cite="mit" at="Problem 4(c), p. 3 (our own addition)" />
+
+Geef de grootste waarde die de verhouding $|Pv|/|v|$ aanneemt, als formule in $t$. Is die groter dan 1, dan is voorwaarde 2 geschonden.
+
+<Hint>
+
+$Pv$ heeft maar één component die niet nul is. Die component is het inproduct van $v$ met een vaste vector.
+
+</Hint>
+
+<Hint>
+
+De ongelijkheid van Cauchy-Schwarz (Schwarz inequality) zegt hoe groot een inproduct kan zijn, en voor welke $v$ het het grootst is.
+
+</Hint>
+
+<Answer id="p4-max" label="Grootste $|Pv|/|v|$ $=$" expr="sqrt(1+t^2)"
+  vars={{ t: [0.5, 3] }}
+  mistakes={[
+    { expr: "1+t", hint: "Dat is |Pv| voor v = (1, 1). Die vector heeft lengte √2, niet 1, en het is niet de richting die de grootste verhouding geeft." },
+    { expr: "t", hint: "Dat is de verhouding voor v = (0, 1). Een vector met beide componenten doet het beter." },
+    { expr: "1+t^2", hint: "Dat is |Pv| voor v = (1, t), en dat is de beste richting. Maar die vector heeft geen lengte 1: deel door zijn lengte." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een matrix die langs een schuine richting projecteert, voldoet nog steeds aan $P^2 = P$. Ze is niet hermitisch, en ze maakt de vectoren langer die naar de schuine richting overhellen.
+
+<Step title="P² = P, en P is niet hermitisch">
+
+<Formula label="Het kwadraat van de matrix" tex="P^2 = \begin{pmatrix}1 & t\\ 0 & 0\end{pmatrix}\begin{pmatrix}1 & t\\ 0 & 0\end{pmatrix} = \begin{pmatrix}1 & t\\ 0 & 0\end{pmatrix} = P" cite="mit" at="Problem 4(c), p. 3 (our own addition)" />
+
+De geadjungeerde $P^\dagger$ heeft de rijen $(1, 0)$ en $(t, 0)$, en verschilt van $P$ als $t \neq 0$: voorwaarde 1 is geschonden.
+
+</Step>
+
+<Step title="Voorwaarde 2">
+
+$Pv = (v_1 + t\,v_2,\; 0)$, dus $|Pv| = |v_1 + t\,v_2|$: de grootte van het inproduct van de vector $(1, t)$ met $v$. Volgens de ongelijkheid van Cauchy-Schwarz geldt
+
+<Formula label="De grootste uitrekking" tex="|Pv| = |v_1 + t\,v_2| \le \sqrt{1 + t^2}\;|v|" cite="reading1" at="eq. (4.73), used for the vectors (1, t) and v; our own solution" />
+
+met gelijkheid als $v$ een veelvoud is van $(1, t)$. De grootste verhouding is $\sqrt{1 + t^2}$, en die is groter dan 1 voor elke $t \neq 0$: voorwaarde 2 is geschonden. Met $t = 1$ wordt bijvoorbeeld de vector $v = (1, 1)$ met lengte $\sqrt 2$ de vector $Pv = (2, 0)$ met lengte 2.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De nulruimte bevat de veelvouden van $(t, -1)$, omdat $P\,(t, -1) = (t - t, 0)$, en het bereik de veelvouden van $(1, 0)$. Hun inproduct is $t$, niet nul: de twee deelruimten van onderdeel (a) zijn er, maar ze zijn niet orthogonaal. Voor $t \to 0$ wordt de matrix de orthogonale projector op de eerste as, en gaat de grootste verhouding naar 1, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Een oefening met matrices" points={5} mit="Problem 5">
+
+Twee hermitische matrices commuteren:
+
+<Formula label="Twee commuterende hermitische matrices" tex="A_1 = \begin{pmatrix}1 & 0 & 1\\ 0 & 0 & 0\\ 1 & 0 & 1\end{pmatrix}, \qquad A_2 = \begin{pmatrix}2 & 1 & 1\\ 1 & 0 & -1\\ 1 & -1 & 2\end{pmatrix}" cite="mit" at="Problem 5, p. 3" />
+
+$A_1$ heeft de eigenwaarden $\lambda_1 = 2$, $\lambda_2 = 0$ en $\lambda_3 = 0$, met de orthonormale eigenvectoren
+
+<Formula label="De eigenvectoren van de eerste matrix" tex="|u_1\rangle = \frac{1}{\sqrt 2}\begin{pmatrix}1\\ 0\\ 1\end{pmatrix}, \qquad |u_2\rangle = \frac{1}{\sqrt 2}\begin{pmatrix}-1\\ 0\\ 1\end{pmatrix}, \qquad |u_3\rangle = \begin{pmatrix}0\\ 1\\ 0\end{pmatrix}" cite="mit" at="Problem 5, p. 3" />
+
+In de basis $|u_1\rangle$, $|u_2\rangle$, $|u_3\rangle$ krijgt de matrix $A_2$ de vorm
+
+<Formula label="De tweede matrix in de basis van eigenvectoren van de eerste" tex="\begin{pmatrix}3 & * & *\\ 0 & * & -\sqrt 2\\ 0 & * & *\end{pmatrix}" cite="mit" at="Problem 5, eq. (1), p. 3" />
+
+waarin elk sterretje een element is dat MIT aan jou overlaat.
+
+<Part label="a" points={3}>
+
+Bepaal de vijf ontbrekende elementen. Geef er in de vakken drie: het element in rij 2, kolom 2; het element in rij 3, kolom 2; en het element in rij 3, kolom 3.
+
+<Hint>
+
+Het element in rij $i$, kolom $j$ van de nieuwe matrix is $\langle u_i|A_2|u_j\rangle$: kolom $j$ bevat de componenten van $A_2|u_j\rangle$ langs de drie basisvectoren.
+
+</Hint>
+
+<Hint>
+
+De nieuwe basis is orthonormaal, dus de nieuwe matrix is ook hermitisch. Drie van de sterretjes volgen uit de gegeven elementen.
+
+</Hint>
+
+<Answer id="p5-m22" label="Rij 2, kolom 2:" value="1" tolerance="0.01" calc="p5-m22" />
+
+<Answer id="p5-m32" label="Rij 3, kolom 2:" value="-1.414" tolerance="0.5%" calc="p5-m32" />
+
+<Answer id="p5-m33" label="Rij 3, kolom 3:" value="0" tolerance="0.01" calc="p5-m33" />
+
+<Solution>
+
+**Het idee.** Laat $A_2$ werken op elke basisvector en lees de componenten van de uitkomst langs de basis af. Omdat de twee matrices commuteren, kan $A_2$ geen eigenvectoren van $A_1$ met verschillende eigenwaarden mengen.
+
+<Step title="A₂ op de drie basisvectoren">
+
+<Formula label="De tweede matrix werkend op de basis" tex="A_2|u_1\rangle = \frac{1}{\sqrt 2}\begin{pmatrix}3\\ 0\\ 3\end{pmatrix}, \qquad A_2|u_2\rangle = \frac{1}{\sqrt 2}\begin{pmatrix}-1\\ -2\\ 1\end{pmatrix}, \qquad A_2|u_3\rangle = \begin{pmatrix}1\\ 0\\ -1\end{pmatrix}" cite="mit" at="Problem 5, p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De componenten aflezen">
+
+De eerste is $3\,|u_1\rangle$. De tweede is $|u_2\rangle - \sqrt 2\,|u_3\rangle$: zijn tweede component $-2/\sqrt 2 = -\sqrt 2$ ligt langs $|u_3\rangle$, en wat overblijft, $\frac{1}{\sqrt 2}(-1, 0, 1)$, is $|u_2\rangle$. De derde is $-\sqrt 2\,|u_2\rangle$. Dit zijn de drie kolommen:
+
+<Formula label="De tweede matrix in de nieuwe basis, volledig" tex="\begin{pmatrix}3 & 0 & 0\\ 0 & 1 & -\sqrt 2\\ 0 & -\sqrt 2 & 0\end{pmatrix}" cite="mit" at="Problem 5, eq. (1), p. 3 (our own solution)" />
+
+De gevraagde elementen zijn 1, $-\sqrt 2 \approx -1.414$ en 0.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De matrix komt overeen met de elementen die MIT afdrukte (de 3, de twee nullen eronder en de $-\sqrt 2$), en ze is hermitisch, zoals de matrix van een hermitische operator in een orthonormale basis moet zijn. Haar vorm is geen toeval. $|u_1\rangle$ is de enige eigenvector van $A_1$ met eigenwaarde 2, dus de commuterende matrix $A_2$ moet hem omzetten in een veelvoud van zichzelf. $|u_2\rangle$ en $|u_3\rangle$ hebben dezelfde eigenwaarde 0: $A_2$ beeldt hun vlak op zichzelf af, maar mag ze mengen, en dat is het $2 \times 2$-blok. Het spoor (trace) is in beide bases hetzelfde: $2 + 0 + 2 = 4$ en $3 + 1 + 0 = 4$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Gebruik de uitkomst om de drie eigenwaarden van $A_2$ te bepalen. Eén ervan kun je meteen aflezen. Geef de kleinste van de drie en de middelste.
+
+<Hint>
+
+De matrix valt uiteen in een $1 \times 1$-blok en een $2 \times 2$-blok. De eigenwaarden van een blokmatrix (block matrix) zijn de eigenwaarden van haar blokken.
+
+</Hint>
+
+<Answer id="p5-min" label="Kleinste eigenwaarde van $A_2$:" value="-1" tolerance="0.01" calc="p5-min" />
+
+<Answer id="p5-mid" label="Middelste eigenwaarde van $A_2$:" value="2" tolerance="0.01" calc="p5-mid" />
+
+<Solution>
+
+**Het idee.** Eigenwaarden hangen niet af van de basis. In de nieuwe basis is de matrix een getal en een $2 \times 2$-blok, en voor een $2 \times 2$-blok is alleen een kwadratische vergelijking (quadratic equation) nodig.
+
+<Step title="Het blok">
+
+De eerste eigenwaarde is 3. Voor het blok is de vergelijking voor de eigenwaarden $\lambda$
+
+<Formula label="De eigenwaarden van het 2 × 2-blok" tex="\det\begin{pmatrix}1 - \lambda & -\sqrt 2\\ -\sqrt 2 & -\lambda\end{pmatrix} = \lambda^2 - \lambda - 2 = (\lambda - 2)(\lambda + 1) = 0" cite="mit" at="Problem 5, p. 3 (our own solution)" />
+
+De eigenwaarden van $A_2$ zijn dus 3, 2 en $-1$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Hun som is 4, het spoor van $A_2$. Hun product is $-6$, de determinant van $A_2$: $2\,(0 - 1) - 1\,(2 + 1) + 1\,(-1 - 0) = -6$. De eigenvectoren kun je controleren in de oorspronkelijke basis: $A_2\,(1, 1, -1) = (2, 2, -2)$ en $A_2\,(-1, 2, 1) = (1, -2, -1)$, met eigenwaarden 2 en $-1$. Beide vectoren zijn ook eigenvectoren van $A_1$ met eigenwaarde 0, dus de twee matrices zijn gelijktijdig gediagonaliseerd.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Minimale onbepaaldheid" points={5} mit="Problem 6">
+
+Voor twee hermitische operatoren $A$ en $B$ en een genormeerde toestand $|\Psi\rangle$ bewees de les bij [college 10](/courses/8-05/uncertainty-principle-energy-time) de onbepaaldheidsongelijkheid (uncertainty inequality)
+
+<Formula label="De onbepaaldheidsongelijkheid" tex="(\Delta A)^2\,(\Delta B)^2 \ge \left(\langle\Psi|\,\frac{1}{2i}\,[A, B]\,|\Psi\rangle\right)^2" cite="mit" at="Problem 6, p. 3" />
+
+en ze liet zien dat de ongelijkheid met het gelijkteken geldt voor een toestand die voldoet aan
+
+<Formula label="De voorwaarde voor minimale onbepaaldheid" tex="\left(B - \langle B\rangle\right)|\Psi\rangle = i\gamma\left(A - \langle A\rangle\right)|\Psi\rangle, \qquad \gamma = \pm\frac{\Delta B}{\Delta A}" cite="mit" at="Problem 6, p. 3" />
+
+met een reëel getal $\gamma$. MIT vraagt je deze bewering te controleren voor de Gaussische toestanden
+
+<Formula label="De Gaussische toestanden" tex="\psi(x) = N\,e^{i\langle p\rangle x/\hbar}\,e^{-x^2/(2\Delta^2)}" cite="mit" at="Problem 6, p. 3" />
+
+die het product van de onbepaaldheden van $\hat x$ en $\hat p$ zo klein mogelijk maken. Hier is $N$ een normeringsconstante (normalization constant), is $\Delta$ een lengte, en is $\langle p\rangle$ een reëel getal met de eenheid van impuls, genoemd naar wat het zal blijken te zijn. Neem $A = \hat x$ en $B = \hat p$.
+
+<Part label="a" points={3}>
+
+Toon aan dat $\psi$ aan de voorwaarde voldoet, en bepaal $\gamma$ uitgedrukt in $\hbar$ en $\Delta$.
+
+<Hint>
+
+Bepaal eerst $\langle\hat x\rangle$: kijk naar de symmetrie van $|\psi|^2$. Laat daarna $\hat p = \frac{\hbar}{i}\frac{d}{dx}$ werken op $\psi$.
+
+</Hint>
+
+<Hint>
+
+$\hat p\,\psi$ is $\psi$ maal een functie van $x$ met een constant deel en een deel dat evenredig is met $x$. Het constante deel is wat je moet aftrekken.
+
+</Hint>
+
+<Answer id="p6-gamma" label="$\gamma =$" expr="hbar/D^2"
+  vars={{ hbar: [0.5, 2], D: [0.5, 2] }}
+  names={{ hbar: "\\hbar", D: "\\Delta" }}
+  mistakes={[
+    { expr: "-hbar/D^2", hint: "Controleer de tekens: ħ/i maal −x/Δ² is +iħx/Δ². Een negatieve γ zou horen bij een Gaussische functie die groeit met |x|, en die kan niet worden genormeerd." },
+    { expr: "hbar/(2*D^2)", hint: "Dat zou kloppen voor de exponent −x²/(4Δ²). Hier is de exponent −x²/(2Δ²), en zijn afgeleide is −x/Δ²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De impulsoperator differentieert. Op een Gaussische functie maal een vlakke golf geeft de afgeleide de functie terug, maal een constante (van de vlakke golf) en maal $x$ (van de Gaussische functie). Haal je de constante weg, dan blijft een veelvoud van $x\,\psi$ over, en dat is de voorwaarde.
+
+<Step title="De gemiddelde plaats">
+
+$|\psi|^2 = |N|^2\,e^{-x^2/\Delta^2}$ is een even functie van $x$, dus $\langle\hat x\rangle = 0$.
+
+</Step>
+
+<Step title="De impulsoperator op de toestand">
+
+<Formula label="De impulsoperator op de Gaussische toestand" tex="\hat p\,\psi = \frac{\hbar}{i}\,\frac{d\psi}{dx} = \frac{\hbar}{i}\left(\frac{i\langle p\rangle}{\hbar} - \frac{x}{\Delta^2}\right)\psi = \left(\langle p\rangle + \frac{i\hbar}{\Delta^2}\,x\right)\psi" cite="reading2" at="eq. (3.112), used for the Gaussian states; our own solution" />
+
+Neem je de verwachtingswaarde, dan is $\langle\hat p\rangle = \langle p\rangle + \frac{i\hbar}{\Delta^2}\langle\hat x\rangle = \langle p\rangle$: het getal in de exponent is inderdaad de gemiddelde impuls.
+
+</Step>
+
+<Step title="De voorwaarde">
+
+<Formula label="De Gaussische functie voldoet aan de voorwaarde" tex="\left(\hat p - \langle\hat p\rangle\right)\psi = i\,\frac{\hbar}{\Delta^2}\,x\,\psi = i\gamma\left(\hat x - \langle\hat x\rangle\right)\psi, \qquad \gamma = \frac{\hbar}{\Delta^2}" cite="reading3" at="eq. (2.31), checked for the Gaussian states; our own solution" />
+
+$\gamma$ is reëel, zoals de voorwaarde eist.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\gamma$ moet een lengte omzetten in een impuls: $\hbar/\Delta^2$ is een werking gedeeld door een lengte in het kwadraat, en dat is een impuls gedeeld door een lengte. Het teken doet ertoe. Met $-\hbar/\Delta^2$ leiden dezelfde stappen, achterstevoren doorlopen, naar $e^{+x^2/(2\Delta^2)}$, en die functie kan niet worden genormeerd: voor $A = \hat x$ en $B = \hat p$ geeft alleen het plusteken in $\gamma = \pm\Delta B/\Delta A$ een toestand.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Onze toevoeging, om de controle af te maken: bepaal de onbepaaldheden $\Delta x$ en $\Delta p$ van de Gaussische toestand uitgedrukt in $\hbar$ en $\Delta$. Ga na dat $\gamma = \Delta p/\Delta x$ en dat de onbepaaldheidsongelijkheid met het gelijkteken geldt.
+
+<Hint>
+
+$\Delta x$ volgt uit de kansdichtheid (probability density) $|\psi|^2$, niet uit $\psi$. Vergelijk de dichtheid met de standaardvorm $e^{-x^2/(2\sigma^2)}$, waarvan de variantie (variance) $\sigma^2$ is.
+
+</Hint>
+
+<Hint>
+
+$(\Delta p)^2$ is de lengte in het kwadraat van de vector $(\hat p - \langle\hat p\rangle)|\psi\rangle$. Onderdeel (a) zegt wat die vector is.
+
+</Hint>
+
+<Answer id="p6-dx" label="$\Delta x =$" expr="D/sqrt(2)"
+  vars={{ D: [0.5, 2] }}
+  names={{ D: "\\Delta" }}
+  mistakes={[
+    { expr: "D", hint: "Δ is de breedte in de exponent van ψ. De kansdichtheid is |ψ|², en die is smaller dan ψ." },
+    { expr: "D/2", hint: "Δ/2 zou de wortel zijn van een variantie Δ²/4. Vergelijk de dichtheid e^(−x²/Δ²) nog eens met de standaardvorm e^(−x²/(2σ²))." }
+  ]} />
+
+<Answer id="p6-dp" label="$\Delta p =$" expr="hbar/(sqrt(2)*D)"
+  vars={{ hbar: [0.5, 2], D: [0.5, 2] }}
+  names={{ hbar: "\\hbar", D: "\\Delta" }}
+  mistakes={[
+    { expr: "hbar/D", hint: "Dat is γ maal Δ. Maar γ vermenigvuldigt Δx, en die is kleiner dan Δ." },
+    { expr: "hbar/(2*D)", hint: "Dat zou de kleinste toegestane Δp zijn als Δx gelijk was aan Δ. Hier is Δx kleiner dan Δ, dus Δp is groter dan dit." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De dichtheid is een Gaussische functie waarvan je de variantie kunt aflezen. De onbepaaldheid in de impuls volgt dan uit onderdeel (a), zonder nieuwe integraal.
+
+<Step title="De onbepaaldheid in de plaats">
+
+De dichtheid $|\psi|^2 \propto e^{-x^2/\Delta^2}$ heeft de standaardvorm $e^{-x^2/(2\sigma^2)}$ met $\sigma^2 = \Delta^2/2$. Met $\langle\hat x\rangle = 0$:
+
+<Formula label="De onbepaaldheid in de plaats van de Gaussische functie" tex="(\Delta x)^2 = \langle\hat x^2\rangle = \frac{\Delta^2}{2}, \qquad \Delta x = \frac{\Delta}{\sqrt 2}" cite="reading3" at="eq. (1.9), used for the Gaussian states; our own solution" />
+
+</Step>
+
+<Step title="De onbepaaldheid in de impuls">
+
+De onbepaaldheid is de lengte van de vector $(\hat p - \langle\hat p\rangle)|\psi\rangle$, en volgens onderdeel (a) is die vector $i\gamma\,\hat x|\psi\rangle$:
+
+<Formula label="De onbepaaldheid in de impuls van de Gaussische functie" tex="\Delta p = \left|\left(\hat p - \langle\hat p\rangle\right)\psi\right| = \gamma\,\left|\hat x\,\psi\right| = \gamma\,\Delta x = \frac{\hbar}{\Delta^2}\,\frac{\Delta}{\sqrt 2} = \frac{\hbar}{\sqrt 2\,\Delta}" cite="reading3" at="eq. (1.2), with the result of part (a); our own solution" />
+
+Dus $\gamma = \Delta p/\Delta x$, met het plusteken.
+
+</Step>
+
+<Step title="De ongelijkheid">
+
+Voor $A = \hat x$ en $B = \hat p$ is het rechterlid van de ongelijkheid $\left(\frac{1}{2i}\,i\hbar\right)^2 = \frac{\hbar^2}{4}$. Het linkerlid is
+
+<Formula label="Het product van de onbepaaldheden" tex="(\Delta x)^2\,(\Delta p)^2 = \frac{\Delta^2}{2}\cdot\frac{\hbar^2}{2\Delta^2} = \frac{\hbar^2}{4}" cite="mit" at="Problem 6, p. 3 (our own solution)" />
+
+De twee leden zijn gelijk: $\Delta x\,\Delta p = \hbar/2$, de kleinste waarde die de onbepaaldheidsrelatie toelaat.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het product hangt niet af van $\Delta$ of van $\langle p\rangle$: elke toestand van de familie heeft minimale onbepaaldheid. Een smalle Gaussische functie (kleine $\Delta$) heeft een kleine $\Delta x$ en een grote $\Delta p$, en omgekeerd. Het minteken in $\gamma = \pm\Delta B/\Delta A$ van MIT verschijnt als de rollen worden verwisseld: met $A = \hat p$ en $B = \hat x$ luidt onderdeel (a) $\hat x\,\psi = -\frac{i\Delta^2}{\hbar}\left(\hat p - \langle\hat p\rangle\right)\psi$, dus dan is $\gamma = -\Delta^2/\hbar = -\Delta x/\Delta p$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 8
+
+<Exercise id="p8" title="Boven- en ondergrenzen voor een grondtoestandsenergie" points={8} mit="Problem 8">
+
+Een deeltje met massa $m$ beweegt in de potentiaal (potential) van de harmonische oscillator met veerconstante (spring constant) $k$:
+
+<Formula label="De hamiltoniaan (Hamiltonian) van de oscillator" tex="H = \frac{\hat p^2}{2m} + \frac{1}{2}\,k\,\hat x^2" cite="mit" at="Problem 8, p. 4" />
+
+De opgave bepaalt zijn grondtoestandsenergie $E_{\text{gs}}$ zonder de vergelijking van Schrödinger (Schrödinger equation) op te lossen: van boven met het variatieprincipe, en van onder met de onbepaaldheidsrelatie. Schrijf alle antwoorden met $\hbar$, $m$ en $k$ (niet met de frequentie $\omega = \sqrt{k/m}$).
+
+<Part label="a" points={3}>
+
+Gebruik een Gaussische proefgolffunctie (trial wavefunction) en het variatieprincipe om een bovengrens voor $E_{\text{gs}}$ te bepalen. Schrijf de proeffunctie als $\psi_a(x) = e^{-x^2/(2a^2)}$, met een breedte $a > 0$ die je zelf mag kiezen. Geef de verwachtingswaarde van $H$ als functie van $a$, en de waarde van $a^2$ die haar zo klein mogelijk maakt (het tweede vak is onze toevoeging).
+
+<Hint>
+
+De proeffunctie is niet genormeerd: deel door $\int|\psi_a|^2\,dx$, of gebruik wat je weet over een Gaussische dichtheid. $\langle\hat p^2\rangle$ kun je vinden als $\hbar^2\int|\psi_a'|^2\,dx$ gedeeld door dezelfde integraal.
+
+</Hint>
+
+<Hint>
+
+Elke waarde van $a$ geeft een bovengrens. De beste is de kleinste: stel de afgeleide naar $a^2$ gelijk aan nul.
+
+</Hint>
+
+<Answer id="p8-h" label="$\langle H\rangle =$" expr="hbar^2/(4*m*a^2) + k*a^2/4"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], k: [0.5, 2], a: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "hbar^2/(2*m*a^2) + k*a^2/2", hint: "Dat zijn de waarden voor ⟨p²⟩ = ħ²/a² en ⟨x²⟩ = a². De dichtheid |ψ|² = e^(−x²/a²) heeft de variantie a²/2, en ⟨p²⟩ wordt op dezelfde manier gehalveerd." },
+    { expr: "hbar^2/(4*m*a^2) + k*a^2/2", hint: "De kinetische term is goed. In de potentiaalterm is ⟨x²⟩ = a²/2, en de potentiaal heeft zijn eigen factor ½." }
+  ]} />
+
+<Answer id="p8-a2" label="Beste $a^2 =$" expr="hbar/sqrt(m*k)"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], k: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "sqrt(hbar/sqrt(m*k))", hint: "Dat is a zelf. Het vak vraagt om a²." },
+    { expr: "hbar/(2*sqrt(m*k))", hint: "Dat is de helft van de goede waarde: het is de variantie ⟨x²⟩ van de beste proeffunctie, niet haar a²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Voor elke proeftoestand (trial state) is de verwachtingswaarde van $H$ minstens de grondtoestandsenergie. Een smalle Gaussische functie kost kinetische energie en een brede kost potentiële energie: de beste breedte brengt de twee in evenwicht.
+
+<Step title="Het variatieprincipe">
+
+<Formula label="Het variatieprincipe" tex="E_{\text{gs}} \le \langle H\rangle = \frac{\int dx\,\psi^*\,H\,\psi}{\int dx\,\psi^*\,\psi}" cite="reading4" at="eq. (5.20)" />
+
+</Step>
+
+<Step title="De twee verwachtingswaarden">
+
+De dichtheid $|\psi_a|^2 = e^{-x^2/a^2}$ is een Gaussische functie met variantie $a^2/2$, dus $\langle\hat x^2\rangle = a^2/2$. Voor de impuls is $\psi_a' = -\frac{x}{a^2}\,\psi_a$, en
+
+<Formula label="Het gemiddelde kwadraat van de impuls van de proeffunctie" tex="\langle\hat p^2\rangle = \hbar^2\,\frac{\int|\psi_a'|^2\,dx}{\int|\psi_a|^2\,dx} = \frac{\hbar^2}{a^4}\,\langle\hat x^2\rangle = \frac{\hbar^2}{2a^2}" cite="mit" at="Problem 8, p. 4 (our own solution)" />
+
+Dus
+
+<Formula label="De energie van de proeffunctie" tex="\langle H\rangle = \frac{\hbar^2}{4m\,a^2} + \frac{k\,a^2}{4}" cite="mit" at="Problem 8, p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De beste breedte">
+
+De afgeleide naar $a^2$ is $-\frac{\hbar^2}{4m\,a^4} + \frac{k}{4}$. Ze verdwijnt voor $a^4 = \frac{\hbar^2}{mk}$, dat wil zeggen $a^2 = \frac{\hbar}{\sqrt{mk}}$, en dit is een minimum omdat de eerste term daalt en de tweede stijgt met $a^2$. Daar zijn de twee termen gelijk:
+
+<Formula label="De bovengrens" tex="E_{\text{gs}} \le \frac{\hbar^2}{4m}\,\frac{\sqrt{mk}}{\hbar} + \frac{k}{4}\,\frac{\hbar}{\sqrt{mk}} = \frac{\hbar}{4}\sqrt{\frac{k}{m}} + \frac{\hbar}{4}\sqrt{\frac{k}{m}} = \frac{\hbar}{2}\sqrt{\frac{k}{m}}" cite="mit" at="Problem 8, p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\hbar\sqrt{k/m}$ is $\hbar\omega$, een energie. En $a^2 = \hbar/\sqrt{mk}$ is een lengte in het kwadraat: $\hbar$ is een impuls maal een lengte, en $\sqrt{mk}$ is een impuls gedeeld door een lengte, omdat $k$ een kracht gedeeld door een lengte is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Gebruik de onbepaaldheidsrelatie, zoals in de les bij [college 11](/courses/8-05/ground-state-bounds-spectral-theorem), om een ondergrens voor $E_{\text{gs}}$ af te leiden. Onderweg vind je een functie van de onbepaaldheid in de plaats $\Delta x$ waar de energie niet onder kan komen. Geef die functie, met `d` voor $\Delta x$, en de waarde van $(\Delta x)^2$ waarbij ze het kleinst is (het tweede vak is onze toevoeging).
+
+<Hint>
+
+$\langle\hat p^2\rangle \ge (\Delta p)^2$ en $\langle\hat x^2\rangle \ge (\Delta x)^2$ in elke toestand. Daarna begrenst de onbepaaldheidsrelatie $\Delta p$ van onderen met $\Delta x$.
+
+</Hint>
+
+<Hint>
+
+Je kent $\Delta x$ in de grondtoestand niet. Maar wat die ook is, de energie is minstens de kleinste waarde die je functie kan aannemen.
+
+</Hint>
+
+<Answer id="p8-f" label="$E_{\text{gs}} \ge$" expr="hbar^2/(8*m*d^2) + k*d^2/2"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], k: [0.5, 2], d: [0.5, 2] }}
+  names={{ hbar: "\\hbar", d: "\\Delta x" }}
+  mistakes={[
+    { expr: "hbar^2/(2*m*d^2) + k*d^2/2", hint: "Dit gebruikt Δp ≥ ħ/Δx. De onbepaaldheidsrelatie heeft ħ/2 rechts." },
+    { expr: "hbar^2/(8*m*d^2) + k*d^2", hint: "De kinetische term is goed. De potentiaal is ½kx²: houd zijn factor ½." }
+  ]} />
+
+<Answer id="p8-d2" label="Minimaliserende $(\Delta x)^2 =$" expr="hbar/(2*sqrt(m*k))"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], k: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "hbar/sqrt(m*k)", hint: "Dat is de a² van onderdeel (a). De afgeleide van je functie gelijk aan nul stellen geeft (Δx)⁴ = ħ²/(4mk): verlies de 4 niet." },
+    { expr: "sqrt(hbar/(2*sqrt(m*k)))", hint: "Dat is Δx zelf. Het vak vraagt om (Δx)²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In de grondtoestand is de kinetische energie minstens $(\Delta p)^2/2m$ en de potentiële energie minstens $\frac{1}{2}k(\Delta x)^2$. De onbepaaldheidsrelatie laat niet toe dat beide tegelijk klein zijn.
+
+<Step title="Van verwachtingswaarden naar onbepaaldheden">
+
+Omdat $(\Delta p)^2 = \langle\hat p^2\rangle - \langle\hat p\rangle^2$, heeft elke toestand $\langle\hat p^2\rangle \ge (\Delta p)^2$, en op dezelfde manier $\langle\hat x^2\rangle \ge (\Delta x)^2$. Dus in de grondtoestand
+
+<Formula label="De energie begrensd door de twee onbepaaldheden" tex="E_{\text{gs}} = \frac{\langle\hat p^2\rangle}{2m} + \frac{1}{2}\,k\,\langle\hat x^2\rangle \ge \frac{(\Delta p)^2}{2m} + \frac{1}{2}\,k\,(\Delta x)^2" cite="reading3" at="eqs. (4.51), (4.54) and (4.56), used for the oscillator; our own solution" />
+
+</Step>
+
+<Step title="De onbepaaldheidsrelatie">
+
+$\Delta x\,\Delta p \ge \hbar/2$ geeft $\Delta p \ge \frac{\hbar}{2\,\Delta x}$, en dus
+
+<Formula label="De energie begrensd door een functie van de onbepaaldheid in de plaats" tex="E_{\text{gs}} \ge \frac{\hbar^2}{8m\,(\Delta x)^2} + \frac{1}{2}\,k\,(\Delta x)^2" cite="reading3" at="eqs. (4.57)–(4.58), used for the oscillator; our own solution" />
+
+Hier is $\Delta x$ de onbepaaldheid in de plaats van de grondtoestand, en die is niet bekend.
+
+</Step>
+
+<Step title="De kleinste waarde">
+
+Wat $\Delta x$ ook is, het rechterlid is minstens zijn kleinste waarde. Zijn afgeleide naar $(\Delta x)^2$ is $-\frac{\hbar^2}{8m\,(\Delta x)^4} + \frac{k}{2}$, en die verdwijnt voor $(\Delta x)^4 = \frac{\hbar^2}{4mk}$, dat wil zeggen $(\Delta x)^2 = \frac{\hbar}{2\sqrt{mk}}$. Daar zijn de twee termen weer gelijk:
+
+<Formula label="De ondergrens" tex="E_{\text{gs}} \ge \frac{\hbar^2}{8m}\,\frac{2\sqrt{mk}}{\hbar} + \frac{k}{2}\,\frac{\hbar}{2\sqrt{mk}} = \frac{\hbar}{4}\sqrt{\frac{k}{m}} + \frac{\hbar}{4}\sqrt{\frac{k}{m}} = \frac{\hbar}{2}\sqrt{\frac{k}{m}}" cite="reading3" at="eq. (4.59), used for the oscillator; our own solution" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Als de ene term daalt als $1/(\Delta x)^2$ en de andere stijgt als $(\Delta x)^2$, is de som het kleinst waar de twee termen gelijk zijn, en is haar waarde daar twee keer de wortel uit het product van de twee coëfficiënten: $2\sqrt{\frac{\hbar^2}{8m}\cdot\frac{k}{2}} = 2\sqrt{\frac{\hbar^2k}{16m}} = \frac{\hbar}{2}\sqrt{\frac{k}{m}}$, dezelfde grens.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Gebruik de twee grenzen om de grondtoestandsenergie te bepalen. Zeg daarna waarom de twee grenzen hier kunnen overeenkomen (het keuzevak is onze toevoeging).
+
+<Hint>
+
+Zet de twee uitkomsten naast elkaar: $E_{\text{gs}}$ is hoogstens de ene en minstens de andere.
+
+</Hint>
+
+<Answer id="p8-e" label="$E_{\text{gs}} =$" expr="hbar/2*sqrt(k/m)"
+  vars={{ hbar: [0.5, 2], m: [0.5, 2], k: [0.5, 2] }}
+  names={{ hbar: "\\hbar" }}
+  mistakes={[
+    { expr: "hbar*sqrt(k/m)", hint: "Dat is ħω, de afstand tussen de niveaus van de oscillator. Beide grenzen komen uit op de helft daarvan." },
+    { expr: "hbar/4*sqrt(k/m)", hint: "Dat is een van de twee gelijke termen bij het minimum, de kinetische of de potentiële. Tel ze allebei op." }
+  ]} />
+
+<Answer id="p8-why" label="De twee grenzen komen overeen omdat" choices={["een Gaussische proeffunctie voor elke potentiaal de exacte energie geeft", "de echte grondtoestand een Gaussische functie is met Δx Δp = ħ/2", "de onbepaaldheidsrelatie voor elke potentiaal de exacte grondtoestandsenergie geeft", "de potentiaal een even functie van x is"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Een getal dat tussen twee gelijke grenzen is ingeklemd, is gelijk aan die grenzen.
+
+<Step title="De grondtoestandsenergie">
+
+<Formula label="De grondtoestandsenergie tussen haar twee grenzen" tex="\frac{\hbar}{2}\sqrt{\frac{k}{m}} \le E_{\text{gs}} \le \frac{\hbar}{2}\sqrt{\frac{k}{m}} \quad\Longrightarrow\quad E_{\text{gs}} = \frac{\hbar}{2}\sqrt{\frac{k}{m}} = \frac{1}{2}\,\hbar\omega" cite="mit" at="Problem 8, p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Waarom de grenzen samenvallen">
+
+De bovengrens is exact als de familie proeffuncties de echte grondtoestand bevat. De ondergrens is exact als elke ongelijkheid uit onderdeel (b) in de grondtoestand een gelijkheid is: $\langle\hat x\rangle = \langle\hat p\rangle = 0$ en $\Delta x\,\Delta p = \hbar/2$. Voor de oscillator gebeurt allebei: zijn grondtoestand is een Gaussische functie met haar midden in de oorsprong, en volgens Opgave 6 heeft zo'n Gaussische functie minimale onbepaaldheid. Dit is bijzonder voor de oscillator. Voor de vierdemachtspotentiaal (quartic potential) uit de les bij college 11 heeft dezelfde ondergrens het getal 0,4724 waar de echte grondtoestandsenergie 0,668 heeft: daar vallen de grenzen niet samen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De twee onderdelen passen bij elkaar. De beste proeffunctie van onderdeel (a) heeft $a^2 = \hbar/\sqrt{mk}$, dus haar onbepaaldheid in de plaats is $(\Delta x)^2 = a^2/2 = \frac{\hbar}{2\sqrt{mk}}$: precies de waarde waarbij de functie van onderdeel (b) het kleinst is. De grondtoestand ligt op het enige punt waar beide argumenten scherp zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 9
+
+<Exercise id="p9" title="Gelijktijdige diagonalisatie van twee hermitische matrices" points={10} mit="Problem 9">
+
+Twee hermitische matrices:
+
+<Formula label="De twee 4 × 4-matrices" tex="A_1 = \begin{pmatrix}1 & 1 & 0 & -1\\ 1 & 1 & -1 & 0\\ 0 & -1 & 1 & 1\\ -1 & 0 & 1 & 1\end{pmatrix}, \qquad A_2 = \begin{pmatrix}1 & \frac{1}{2} & -1 & \frac{1}{2}\\ \frac{1}{2} & 1 & \frac{1}{2} & -1\\ -1 & \frac{1}{2} & 1 & \frac{1}{2}\\ \frac{1}{2} & -1 & \frac{1}{2} & 1\end{pmatrix}" cite="mit" at="Problem 9, p. 4" />
+
+Ze commuteren, dus ze kunnen gelijktijdig worden gediagonaliseerd: er is een unitaire matrix $U$ met
+
+<Formula label="Beide matrices diagonaliseren met één unitaire matrix" tex="U^{-1}A_1\,U = D_1, \qquad U^{-1}A_2\,U = D_2" cite="mit" at="Problem 9, p. 4" />
+
+waarbij $D_1$ en $D_2$ diagonaal zijn. MIT vraagt om $U$, $D_1$ en $D_2$, en om de gemeenschappelijke eigenvectoren, gelabeld als $u_{a_1, a_2}$ met hun eigenwaarde $a_1$ van $A_1$ en hun eigenwaarde $a_2$ van $A_2$.
+
+<Part label="a" points={3}>
+
+Bepaal de eigenwaarden en eigenvectoren van $A_1$. Geef in de vakken haar grootste eigenwaarde en de eigenwaarde die twee keer voorkomt.
+
+<Hint>
+
+Schrijf $A_1 = I + K$ en kijk wat $K$ doet met een vector $(v_1, v_2, v_3, v_4)$: de vier componenten van de uitkomst zijn gebouwd uit maar twee combinaties van de $v_i$.
+
+</Hint>
+
+<Hint>
+
+De vectoren die $K$ naar nul stuurt, zijn eigenvectoren van $A_1$: met welke eigenwaarde, en hoeveel onafhankelijke zijn er? Probeer voor de andere vectoren waarvan alle elementen $\pm 1$ zijn.
+
+</Hint>
+
+<Answer id="p9-max" label="Grootste eigenwaarde van $A_1$:" value="3" tolerance="0.01" calc="p9-max" />
+
+<Answer id="p9-twice" label="Eigenwaarde van $A_1$ die twee keer voorkomt:" value="1" tolerance="0.01" calc="p9-twice" />
+
+<Solution>
+
+**Het idee.** Haal je de identiteit eraf, dan blijft een matrix met een eenvoudig patroon over, waarvan je de werking kunt aflezen zonder determinant.
+
+<Step title="Het patroon">
+
+Met $A_1 = I + K$ werkt de matrix $K$ als
+
+<Formula label="De eerste matrix zonder haar diagonaal" tex="K\begin{pmatrix}v_1\\ v_2\\ v_3\\ v_4\end{pmatrix} = \begin{pmatrix}v_2 - v_4\\ v_1 - v_3\\ -(v_2 - v_4)\\ -(v_1 - v_3)\end{pmatrix}" cite="mit" at="Problem 9, p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De eigenwaarde die twee keer voorkomt">
+
+$K$ stuurt elke vector met $v_1 = v_3$ en $v_2 = v_4$ naar nul. Die vectoren vormen een vlak, opgespannen door bijvoorbeeld $(1, 0, 1, 0)$ en $(0, 1, 0, 1)$. Op dit vlak werkt $A_1$ als de identiteit: de eigenwaarde 1, twee keer.
+
+</Step>
+
+<Step title="De andere twee">
+
+De overige eigenvectoren zijn orthogonaal op dat vlak: $v_3 = -v_1$ en $v_4 = -v_2$. Proberen met elementen $\pm 1$ geeft:
+
+<Formula label="De twee eigenvectoren buiten het vlak" tex="K\begin{pmatrix}1\\ 1\\ -1\\ -1\end{pmatrix} = 2\begin{pmatrix}1\\ 1\\ -1\\ -1\end{pmatrix}, \qquad K\begin{pmatrix}1\\ -1\\ -1\\ 1\end{pmatrix} = -2\begin{pmatrix}1\\ -1\\ -1\\ 1\end{pmatrix}" cite="mit" at="Problem 9, p. 4 (our own solution)" />
+
+Tel je de identiteit erbij op, dan zijn de eigenwaarden van $A_1$ gelijk aan $3$, $1$, $1$ en $-1$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De som $3 + 1 + 1 - 1 = 4$ is het spoor van $A_1$. De vier gevonden vectoren zijn orthogonaal op elkaar, zoals eigenvectoren van een hermitische matrix met verschillende eigenwaarden moeten zijn (en de twee in het vlak zijn orthogonaal gekozen).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal de gemeenschappelijke eigenvectoren van $A_1$ en $A_2$ en hun eigenwaarden $a_2$. Geef in de vakken $a_2$ voor de eigenvector met $a_1 = 3$ en voor de eigenvector met $a_1 = -1$, en kies de gemeenschappelijke eigenvector met $a_1 = 1$ en $a_2 = -1$.
+
+<Hint>
+
+Een eigenvector van $A_1$ waarvan de eigenwaarde maar één keer voorkomt, is ook een eigenvector van $A_2$. Laat $A_2$ er gewoon op werken.
+
+</Hint>
+
+<Hint>
+
+In het vlak met $a_1 = 1$ is elke vector een eigenvector van $A_1$, maar niet van $A_2$. Laat $A_2$ werken op je twee basisvectoren van het vlak en diagonaliseer de $2 \times 2$-matrix die je vindt, zoals in Opgave 5.
+
+</Hint>
+
+<Answer id="p9-a2top" label="$a_2$ voor $a_1 = 3$:" value="2" tolerance="0.01" calc="p9-a2top" />
+
+<Answer id="p9-a2low" label="$a_2$ voor $a_1 = -1$:" value="2" tolerance="0.01" calc="p9-a2low" />
+
+<Answer id="p9-vec" label="De gemeenschappelijke eigenvector met $a_1 = 1$ en $a_2 = -1$ is $\frac{1}{2}$ maal" choices={["(1, 1, 1, 1)", "(1, −1, −1, 1)", "(1, 1, −1, −1)", "(1, −1, 1, −1)"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Waar $A_1$ een eigenwaarde maar één keer heeft, ligt haar eigenvector ook voor $A_2$ vast. Waar $A_1$ een eigenwaarde twee keer heeft, kiest $A_2$ de juiste basis binnen het vlak.
+
+<Step title="De twee vastgelegde eigenvectoren">
+
+<Formula label="De tweede matrix op de twee vastgelegde eigenvectoren" tex="A_2\begin{pmatrix}1\\ 1\\ -1\\ -1\end{pmatrix} = \begin{pmatrix}2\\ 2\\ -2\\ -2\end{pmatrix}, \qquad A_2\begin{pmatrix}1\\ -1\\ -1\\ 1\end{pmatrix} = \begin{pmatrix}2\\ -2\\ -2\\ 2\end{pmatrix}" cite="mit" at="Problem 9, p. 4 (our own solution)" />
+
+Beide hebben $a_2 = 2$.
+
+</Step>
+
+<Step title="Binnen het vlak">
+
+Op de twee vectoren die het vlak met $a_1 = 1$ opspannen:
+
+<Formula label="De tweede matrix binnen het vlak" tex="A_2\begin{pmatrix}1\\ 0\\ 1\\ 0\end{pmatrix} = \begin{pmatrix}0\\ 1\\ 0\\ 1\end{pmatrix}, \qquad A_2\begin{pmatrix}0\\ 1\\ 0\\ 1\end{pmatrix} = \begin{pmatrix}1\\ 0\\ 1\\ 0\end{pmatrix}" cite="mit" at="Problem 9, p. 4 (our own solution)" />
+
+$A_2$ verwisselt de twee vectoren. Hun som is dus een eigenvector met $a_2 = 1$ en hun verschil een eigenvector met $a_2 = -1$.
+
+</Step>
+
+<Step title="De vier gemeenschappelijke eigenvectoren">
+
+Genormeerd op lengte 1:
+
+<Formula label="De gemeenschappelijke eigenvectoren" tex="u_{3,2} = \frac{1}{2}\begin{pmatrix}1\\ 1\\ -1\\ -1\end{pmatrix}, \quad u_{1,1} = \frac{1}{2}\begin{pmatrix}1\\ 1\\ 1\\ 1\end{pmatrix}, \quad u_{1,-1} = \frac{1}{2}\begin{pmatrix}1\\ -1\\ 1\\ -1\end{pmatrix}, \quad u_{-1,2} = \frac{1}{2}\begin{pmatrix}1\\ -1\\ -1\\ 1\end{pmatrix}" cite="mit" at="Problem 9, p. 4 (our own solution)" />
+
+Elk ervan ligt vast op een teken na (in het algemeen op een fase na).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eigenwaarden van $A_2$ zijn $2$, $2$, $1$ en $-1$, met som 4, het spoor van $A_2$. Het bewijs in de les werkt op dezelfde manier: de andere operator beeldt elke eigenruimte (eigenspace) van de ene operator op zichzelf af, en kan dan binnen elk ervan worden gediagonaliseerd.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Schrijf $U$, $D_1$ en $D_2$ op. Daarna (onze toevoeging): legt het paar $(a_1, a_2)$ de vier gemeenschappelijke eigenvectoren op unieke wijze vast?
+
+<Hint>
+
+De kolommen van $U$ zijn de gemeenschappelijke eigenvectoren. De diagonaalmatrices bevatten de eigenwaarden in dezelfde volgorde als de kolommen.
+
+</Hint>
+
+<Answer id="p9-label" label="Legt het paar $(a_1, a_2)$ de eigenvectoren op unieke wijze vast?" choices={["Ja, hoewel elke matrix afzonderlijk een eigenwaarde heeft die meer dan één keer voorkomt", "Nee: twee van de gemeenschappelijke eigenvectoren hebben allebei dezelfde twee eigenwaarden", "Ja, omdat geen van beide matrices een eigenwaarde heeft die meer dan één keer voorkomt"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een matrix waarvan de kolommen een orthonormale verzameling eigenvectoren zijn, zet de standaardbasis om in de basis van eigenvectoren, en in die basis zijn beide matrices diagonaal.
+
+<Step title="De drie matrices">
+
+Met de kolommen in de volgorde $u_{3,2}$, $u_{1,1}$, $u_{1,-1}$, $u_{-1,2}$:
+
+<Formula label="De unitaire matrix en de twee diagonaalmatrices" tex="U = \frac{1}{2}\begin{pmatrix}1 & 1 & 1 & 1\\ 1 & 1 & -1 & -1\\ -1 & 1 & 1 & -1\\ -1 & 1 & -1 & 1\end{pmatrix}, \qquad D_1 = \begin{pmatrix}3 & 0 & 0 & 0\\ 0 & 1 & 0 & 0\\ 0 & 0 & 1 & 0\\ 0 & 0 & 0 & -1\end{pmatrix}, \qquad D_2 = \begin{pmatrix}2 & 0 & 0 & 0\\ 0 & 1 & 0 & 0\\ 0 & 0 & -1 & 0\\ 0 & 0 & 0 & 2\end{pmatrix}" cite="mit" at="Problem 9, p. 4 (our own solution)" />
+
+$U$ is reëel met orthonormale kolommen, dus $U^{-1}$ is haar getransponeerde (transpose). Een andere volgorde van de kolommen, of andere tekens, geeft een even goed antwoord, met de diagonaalelementen op dezelfde manier herschikt.
+
+</Step>
+
+<Step title="De labels">
+
+De vier paren $(a_1, a_2)$ zijn $(3, 2)$, $(1, 1)$, $(1, -1)$ en $(-1, 2)$: allemaal verschillend. Geen van beide matrices kan in haar eentje haar eigenvectoren uit elkaar houden, omdat $A_1$ de eigenwaarde 1 twee keer heeft en $A_2$ de eigenwaarde 2 twee keer. Samen kunnen ze het wel. Twee zulke operatoren vormen wat de collegeaantekeningen een volledige verzameling commuterende observabelen (complete set of commuting observables) noemen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$A_1U = UD_1$ kun je kolom voor kolom controleren, en dat is wat onderdelen (a) en (b) deden: elke kolom van $U$ is een eigenvector van $A_1$ met de eigenwaarde op dezelfde plek in $D_1$, en van $A_2$ met de eigenwaarde op dezelfde plek in $D_2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

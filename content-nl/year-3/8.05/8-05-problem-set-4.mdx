@@ -1,0 +1,1235 @@
+---
+translatedFrom: "12544789b740"
+status: reviewed
+title: "Opgavenset 4: identiteiten voor commutatoren, translaties, het lemma van Hadamard en beste benaderingen"
+summary: "Zes opgaven. De commutator als afgeleide (derivative), en wat die geeft voor functies van de plaats (position); hoe een exponentiële functie (exponential) van de ene operator een andere verandert, met de translatieoperator (translation operator) als voorbeeld; het lemma van Hadamard (Hadamard lemma) tot op alle ordes; de regel voor de exponentiële functie van een som als de commutator een getal is; bra's, kets en ket-bra-operatoren in drie dimensies; en de orthogonale projectie (orthogonal projection) als beste benadering (best approximation), gebruikt om sin x en cos x met veeltermen (polynomials) te benaderen."
+---
+
+Deze set oefent de vier lessen over lineaire algebra (linear algebra): [vectorruimten (vector spaces) en dimensie](/courses/8-05/vector-spaces-dimensionality), [lineaire operatoren (linear operators) en matrices](/courses/8-05/linear-operators-matrices), [inproducten (inner products) en bra's](/courses/8-05/eigenvalues-inner-products) en [geadjungeerden (adjoints) en hermitische (Hermitian) operatoren](/courses/8-05/adjoints-hermitian-operators). Opgaven 1 en 2 gebruiken ook de operatoren voor plaats en impuls (momentum) uit [college 3](/courses/8-05/position-momentum-stern-gerlach). De opgaven volgen Problem Set 4 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf.
+
+Op een paar punten wijkt deze set af van het blad van MIT. De inleverdatum is weggelaten. **Opgave 6 van MIT staat hier niet**: het blad geeft alleen haar titel ("Hermitian matrices and anticommutators") en het nummer van een oefening in het leerboek van Shankar, zonder formulering van de opgave. Dat leerboek wordt op deze site niet gebruikt, dus de opgave vervalt, en daarmee 5 van de 65 punten van MIT. De andere opgaven houden de nummers van MIT, dus Opgave 7 volgt op Opgave 5. Opgaven 1 en 7 zijn "gebaseerd op" oefeningen uit de leerboeken van Griffiths en Axler, maar het blad van MIT formuleert ze volledig: ze zijn hier alleen op basis van het blad geschreven. Opgave 3 van MIT heeft geen onderdelen: de labels (a) en (b) daar zijn van ons. Opgave 2(c) gebruikt de golffunctie (wavefunction) als de component van een toestand (state) langs een plaatstoestand (position state), die je op deze site tegenkomt in [college 9](/courses/8-05/hermitian-unitary-position-states): wat nodig is, wordt in de opgave herhaald. In Opgave 7 vraagt MIT om een programma dat integralen uitrekent: elk hulpmiddel is goed (een computeralgebrasysteem, Python), en de grafieken op deze pagina zijn getekend vanuit formules.
+
+De meeste onderdelen van MIT vragen om een bewijs, en dat kan geen vak controleren. Om toch iets te kunnen controleren, zijn sommige vakken onze toevoegingen, en elk daarvan is in zijn onderdeel als zodanig gemarkeerd: het voorbeeld met de Gaussische functie (Gaussian) in Opgave 1(e); beide vakken van Opgave 2(c); het vak van Opgave 3 (het voorbeeld met matrices); beide vakken van Opgave 4(c); in Opgave 5 het keuzevak en het getalvak van onderdeel (a), en het spoor (trace) van $Q$ in onderdeel (d); en de drie vakken van Opgave 7(d). De andere vakken controleren waar MIT om vraagt. De pagina's van het blad zijn genummerd: "p. 1" tot en met "p. 4" hieronder zijn de gedrukte paginanummers.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat. Tenzij een vak om meer cijfers vraagt, geef je 3 significante cijfers (significant figures) en reken je in tussenstappen met 4; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Een formulevak neemt gewone tekst aan, bijvoorbeeld `sqrt(3/(2*pi^3))*x`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Schrijf de symbolen precies zoals het vak ze noemt: `pi` staat voor $\pi$, `x0` voor $x_0$, `ma` voor $|a|$ en `mb` voor $|b|$.
+
+MIT geeft de punten per opgave. De verdeling over de onderdelen is van ons. Onderdelen waarin je iets moet aantonen, hebben geen vak, of maar een klein vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van MIT. Operatoren in Opgaven 1 tot en met 4 worden zonder dakje (hat) geschreven ($A$, $B$, $C$, $q$, $p$), behalve de operatoren voor plaats, impuls en translatie van Opgave 2(c). De commutator is $[A, B] = AB - BA$. De exponentiële functie van een operator wordt gedefinieerd door haar machtreeks (power series), $e^A = I + A + \frac{1}{2!}A^2 + \dots$, met $I$ de identiteitsoperator (identity operator). Er zijn geen natuurconstanten (constants of nature) nodig: elk antwoord is een formule of een zuiver getal.
+
+## Opgave 1
+
+<Exercise id="p1" title="Identiteiten voor commutatoren" points={10} mit="Problem 1">
+
+Hier zijn $A$, $B$ en $C$ lineaire operatoren, en $q$ en $p$ ook.
+
+<Part label="a" points={2}>
+
+Bewijs de identiteit (identity)
+
+<Formula label="De commutator werkt op een product als een afgeleide" tex="[A, BC] = [A, B]\,C + B\,[A, C]" cite="mit" at="Problem 1(a), p. 1" />
+
+Ze zegt dat het nemen van de commutator met $A$ op een product werkt zoals een afgeleide: eerst op $B$, dan op $C$, terwijl de andere factor op zijn plaats blijft.
+
+<Hint>
+
+Schrijf beide leden uit met de definitie $[X, Y] = XY - YX$. Houd in elk product de volgorde van de operatoren aan.
+
+</Hint>
+
+<Hint>
+
+Het rechterlid heeft vier termen. Twee daarvan zijn hetzelfde product $BAC$ met tegengestelde tekens.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Beide leden zijn sommen van producten van drie operatoren. Uitschrijven laat zien dat ze gelijk zijn.
+
+<Step title="Het rechterlid uitschrijven">
+
+<Formula label="De vier termen rechts" tex="[A, B]\,C + B\,[A, C] = ABC - BAC + BAC - BCA = ABC - BCA = [A, BC]" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+De twee middelste termen vallen tegen elkaar weg, en wat overblijft is de commutator van $A$ met het product $BC$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Als $A$ met $B$ commuteert (commutes), zegt de identiteit $[A, BC] = B\,[A, C]$: een operator die met $A$ commuteert, kan uit de commutator worden gehaald, naar de kant waar hij stond. Op dezelfde manier vind je de partneridentiteit $[AB, C] = A\,[B, C] + [A, C]\,B$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Bewijs de identiteit van Jacobi (Jacobi identity)
+
+<Formula label="De identiteit van Jacobi" tex="[[A, B], C] + [[B, C], A] + [[C, A], B] = 0" cite="mit" at="Problem 1(b), p. 1" />
+
+<Hint>
+
+Schrijf de eerste dubbele commutator (double commutator) uit: die heeft vier termen. De andere twee volgen door de letters rond te schuiven: $A \to B \to C \to A$.
+
+</Hint>
+
+<Hint>
+
+Er zijn twaalf termen, twee voor elk van de zes volgordes van $A$, $B$, $C$. Controleer dat elke volgorde één keer met een plusteken en één keer met een minteken voorkomt.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Elke dubbele commutator is een som van vier producten van de drie operatoren. In de som van alle drie komt elk product twee keer voor, met tegengestelde tekens.
+
+<Step title="De twaalf termen">
+
+<Formula label="De drie dubbele commutatoren uitgeschreven" tex="\begin{aligned}{}[[A, B], C] &= ABC - BAC - CAB + CBA\\ {}[[B, C], A] &= BCA - CBA - ABC + ACB\\ {}[[C, A], B] &= CAB - ACB - BCA + BAC\end{aligned}" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+Tel je de drie regels op, dan valt $ABC$ weg tussen de eerste en de tweede regel, $BAC$ tussen de eerste en de derde, $CAB$ tussen de eerste en de derde, $CBA$ tussen de eerste en de tweede, en $BCA$ en $ACB$ tussen de tweede en de derde. De som is nul.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De identiteit moet gelden als alle drie operatoren commuteren, en dat doet ze: elke commutator is dan nul. Ze geldt ook voor $C = A$: de eerste term is $[[A, B], A]$, de tweede is $[[B, A], A] = -[[A, B], A]$, en de derde bevat $[A, A] = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+De operatoren $q$ en $p$ voldoen aan $[q, p] = i\hbar$. Gebruik dit en onderdeel (a) om te laten zien dat, voor $n = 1, 2, 3, \dots$,
+
+<Formula label="Commutator van een macht van q met p" tex="[q^n, p] = i\hbar\,n\,q^{n-1}" cite="mit" at="Problem 1(c), p. 1" />
+
+<Hint>
+
+Onderdeel (a) heeft het product op de tweede plaats. Gebruik $[q^n, p] = -[p, q^n]$ en schrijf $q^n = q\,q^{n-1}$.
+
+</Hint>
+
+<Hint>
+
+Redeneer met volledige inductie (induction): neem het resultaat aan voor $n - 1$ en gebruik onderdeel (a) één keer om $n$ te bereiken.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Onderdeel (a) pelt één factor $q$ van de macht af, dus het resultaat voor $n$ volgt uit het resultaat voor $n - 1$.
+
+<Step title="Het eerste geval">
+
+Voor $n = 1$ is de bewering $[q, p] = i\hbar\,q^0 = i\hbar$, en dat is gegeven.
+
+</Step>
+
+<Step title="Van n − 1 naar n">
+
+Stel dat $[q^{n-1}, p] = i\hbar\,(n - 1)\,q^{n-2}$, dat wil zeggen $[p, q^{n-1}] = -i\hbar\,(n - 1)\,q^{n-2}$. Onderdeel (a) met $A = p$, $B = q$ en $C = q^{n-1}$ geeft
+
+<Formula label="De inductiestap" tex="[p, q\,q^{n-1}] = [p, q]\,q^{n-1} + q\,[p, q^{n-1}] = -i\hbar\,q^{n-1} - i\hbar\,(n - 1)\,q^{n-1} = -i\hbar\,n\,q^{n-1}" cite="mit" at="Problem 1(c), p. 1 (our own solution)" />
+
+Dus $[q^n, p] = -[p, q^n] = i\hbar\,n\,q^{n-1}$, en het resultaat geldt voor elke $n$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $n = 2$, rechtstreeks: $[q^2, p] = q\,[q, p] + [q, p]\,q = 2i\hbar\,q$, zoals de formule zegt. Het patroon is dat van een afgeleide: $n\,q^{n-1}$ is wat $d/dq$ van $q^n$ maakt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Laat $f(q)$ een willekeurige functie zijn met een machtreeks in $q$. Gebruik onderdeel (c) om te laten zien dat
+
+<Formula label="Commutator van een functie van q met p" tex="[f(q), p] = i\hbar\,f'(q)" cite="mit" at="Problem 1(d), p. 1" />
+
+waarin $f'$ de afgeleide van $f$ is.
+
+<Hint>
+
+Schrijf $f(q) = \sum_n f_n\,q^n$ met getallen $f_n$. De commutator is lineair in zijn eerste argument.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De commutator is lineair, dus je kunt hem term voor term in de reeks nemen, en onderdeel (c) handelt elke term af.
+
+<Step title="Term voor term">
+
+Met $f(q) = \sum_{n=0}^{\infty} f_n\,q^n$ (de term $n = 0$ is een getal maal de identiteit en commuteert met $p$):
+
+<Formula label="De reeks, term voor term" tex="[f(q), p] = \sum_{n=1}^{\infty} f_n\,[q^n, p] = i\hbar\sum_{n=1}^{\infty} n\,f_n\,q^{n-1} = i\hbar\,f'(q)" cite="mit" at="Problem 1(d), p. 1 (our own solution)" />
+
+De laatste som is de reeks van $f$, term voor term gedifferentieerd: dat is de reeks van $f'$, met de operator $q$ op de plaats van de variabele.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $f(q) = q^n$ is dit weer onderdeel (c). Voor een constante $f$ zijn beide leden nul.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={2}>
+
+Op functies van de plaats vermenigvuldigt de operator $f(x)$ met de functie $f(x)$, en werkt $p$ als $\frac{\hbar}{i}\frac{\partial}{\partial x}$. Bereken $[f(x), p]$ door hem te laten werken op een willekeurige golffunctie $\psi(x)$.
+
+Neem daarna (onze toevoeging) $f(x) = e^{-kx^2}$ met een constante $k$, schrijf $[f(x), p] = i\hbar\,g(x)$, en geef de functie $g(x)$.
+
+<Hint>
+
+$[f, p]\,\psi$ heeft twee termen: $f$ maal $p\,\psi$, en $p$ werkend op het product $f\psi$. Voor de tweede heb je de productregel (product rule) nodig.
+
+</Hint>
+
+<Answer id="p1-e" label="$[f(x), p]\,\psi(x) =$" choices={["−iħ f′(x) ψ(x)", "iħ f(x) ψ′(x)", "iħ f′(x) ψ(x)", "iħ (f′(x) ψ(x) + f(x) ψ′(x))"]} answer={2} />
+
+<Answer id="p1-g" label="$g(x) =$" expr="-2*k*x*exp(-k*x^2)"
+  vars={{ k: [0.5, 2], x: [0.3, 1.5] }}
+  mistakes={[
+    { expr: "2*k*x*exp(-k*x^2)", hint: "Controleer twee tekens: de kettingregel geeft f′ = −2kx f, en de commutator is +iħ f′." },
+    { expr: "-2*k*x", hint: "De kettingregel laat de exponentiële functie staan: de afgeleide van e^(−kx²) is −2kx maal e^(−kx²)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een operator ligt vast als zijn werking op elke functie bekend is. Door de productregel vallen de termen met $\psi'$ tegen elkaar weg.
+
+<Step title="Werking op een golffunctie">
+
+<Formula label="De commutator op een golffunctie" tex="[f(x), p]\,\psi = f\,\frac{\hbar}{i}\frac{\partial\psi}{\partial x} - \frac{\hbar}{i}\frac{\partial}{\partial x}\left(f\psi\right) = -\frac{\hbar}{i}\,\frac{\partial f}{\partial x}\,\psi = i\hbar\,f'(x)\,\psi" cite="reading3" at="eq. (6.36), used on the product; our own solution" />
+
+Omdat $\psi$ willekeurig is, geldt $[f(x), p] = i\hbar\,f'(x)$: de operator die met $i\hbar f'(x)$ vermenigvuldigt.
+
+</Step>
+
+<Step title="De Gaussische functie">
+
+Voor $f(x) = e^{-kx^2}$ is de afgeleide $f'(x) = -2kx\,e^{-kx^2}$, dus $g(x) = -2kx\,e^{-kx^2}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het resultaat klopt met dat van onderdeel (d), waar het alleen uit de commutator $[q, p] = i\hbar$ volgde, zonder te zeggen hoe $p$ werkt. Hier was geen machtreeks nodig: $f$ hoeft alleen differentieerbaar te zijn. Met $f(x) = x$ is het resultaat $[x, p] = i\hbar$ zelf.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Nuttige identiteiten voor operatoren, en translaties" points={10} mit="Problem 2">
+
+Laat $A$ en $B$ twee operatoren zijn die niet commuteren: $[A, B] \neq 0$.
+
+<Part label="a" points={2}>
+
+Laat $t$ een formele variabele (formal variable) zijn. Laat zien dat
+
+<Formula label="Afgeleide van een exponentiële functie" tex="\frac{d}{dt}\,e^{t(A+B)} = (A + B)\,e^{t(A+B)} = e^{t(A+B)}\,(A + B)" cite="mit" at="Problem 2(a), p. 1" />
+
+<Hint>
+
+Gebruik de machtreeks van de exponentiële functie en differentieer die term voor term. Er komt maar één operator in voor: de som $A + B$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Noem $M = A + B$. De reeks van $e^{tM}$ bevat alleen machten van $M$, en machten van één operator commuteren met elkaar. Dat $A$ en $B$ niet commuteren, speelt geen rol.
+
+<Step title="De reeks differentiëren">
+
+<Formula label="De reeks term voor term gedifferentieerd" tex="\frac{d}{dt}\,e^{tM} = \frac{d}{dt}\sum_{n=0}^{\infty}\frac{t^n}{n!}\,M^n = \sum_{n=1}^{\infty}\frac{t^{n-1}}{(n-1)!}\,M^n = M\,e^{tM} = e^{tM}\,M" cite="mit" at="Problem 2(a), p. 1 (our own solution)" />
+
+In de laatste som kun je één factor $M$ links of rechts buiten haakjes halen, omdat $M^n = M\,M^{n-1} = M^{n-1}M$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $t = 0$ zijn beide leden $M$, de coëfficiënt van $t$ in de reeks. Wat wel misgaat als $[A, B] \neq 0$, is de regel voor een product van exponentiële functies: $e^{t(A+B)}$ is in het algemeen niet $e^{tA}e^{tB}$. Opgave 4 vindt wat het wel is als $[A, B]$ een getal is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Stel nu dat $[A, B] = c$, waarin $c$ een complex getal maal de identiteitsoperator is. Bewijs dat
+
+<Formula label="Een exponentiële functie verschuift B met zijn commutator" tex="e^A\,B\,e^{-A} = B + c" cite="mit" at="Problem 2(b), eq. (1), p. 2" />
+
+De hint van MIT: definieer de operatorwaardige functie (operator-valued function) $F(t) \equiv e^{tA}\,B\,e^{-tA}$. Wat is $F(0)$? Bepaal een differentiaalvergelijking (differential equation) voor $F(t)$ en integreer die.
+
+<Hint>
+
+Differentieer $F(t)$ met de productregel, met behoud van de volgorde van de operatoren. Onderdeel (a), met $A$ alleen, geeft de afgeleide van elke exponentiële functie.
+
+</Hint>
+
+<Hint>
+
+Je zou $e^{tA}\,[A, B]\,e^{-tA}$ moeten vinden. Een getal commuteert met alles.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De afgeleide van $F$ is de commutator $[A, B]$ tussen dezelfde twee exponentiële functies. Omdat de commutator een getal is, vallen de exponentiële functies tegen elkaar weg en groeit $F$ in een constant tempo.
+
+<Step title="De differentiaalvergelijking">
+
+Onderdeel (a) met $A$ op de plaats van $A + B$ geeft $\frac{d}{dt}e^{tA} = A\,e^{tA} = e^{tA}A$ en $\frac{d}{dt}e^{-tA} = -A\,e^{-tA}$. Dus
+
+<Formula label="Afgeleide van F" tex="\frac{dF}{dt} = e^{tA}\,A\,B\,e^{-tA} - e^{tA}\,B\,A\,e^{-tA} = e^{tA}\,[A, B]\,e^{-tA} = c\,e^{tA}e^{-tA} = c" cite="mit" at="Problem 2(b), p. 2 (our own solution, with MIT's hint)" />
+
+Hier is $e^{tA}e^{-tA} = I$: de twee exponentiële functies zijn uit dezelfde operator opgebouwd, dus ze vermenigvuldigen als getallen.
+
+</Step>
+
+<Step title="Integreren">
+
+$F(0) = B$ en de afgeleide is de constante $c$, dus $F(t) = B + ct$. Bij $t = 1$ is dit $e^A\,B\,e^{-A} = B + c$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Tot op de eerste orde in $A$ is het linkerlid $(I + A)\,B\,(I - A) \approx B + AB - BA = B + [A, B]$, en dat klopt. Het resultaat zegt dat dit antwoord van de eerste orde exact is als de commutator een getal is. Opgave 3 vindt de termen die volgen als hij dat niet is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Laat $a$ een reëel getal zijn en $\hat p$ de impulsoperator. Laat zien dat de unitaire (unitary) **translatieoperator**
+
+<Formula label="De translatieoperator" tex="\hat T(a) \equiv e^{-ia\hat p/\hbar}" cite="mit" at="Problem 2(c), p. 2" />
+
+de plaatsoperator verschuift:
+
+<Formula label="De plaatsoperator wordt over a verschoven" tex="\hat T^\dagger(a)\,\hat x\,\hat T(a) = \hat x + a" cite="mit" at="Problem 2(c), p. 2" />
+
+Een toestand $|\psi\rangle$ heeft de golffunctie $\psi(x) = \langle x|\psi\rangle$, zijn component langs de plaatstoestand $|x\rangle$; in deze taal werkt de impulsoperator als $\langle x|\hat p|\psi\rangle = \frac{\hbar}{i}\frac{d\psi}{dx}$. Laat zien dat de toestand $\hat T(a)|\psi\rangle$ de golffunctie $\psi(x - a)$ heeft.
+
+Daarna twee vragen van onszelf. Als de verwachtingswaarde (expectation value) van de plaats in de toestand $|\psi\rangle$ gelijk is aan $x_0$, wat is ze dan in de toestand $\hat T(a)|\psi\rangle$? En hoe verandert de verwachtingswaarde van de impuls?
+
+<Hint>
+
+$\hat p$ is hermitisch en $a$ is reëel, dus $\hat T^\dagger(a) = e^{+ia\hat p/\hbar}$. Gebruik nu onderdeel (b): welke operator speelt de rol van $A$, en wat is zijn commutator met $\hat x$?
+
+</Hint>
+
+<Hint>
+
+Ontwikkel (expand) voor de golffunctie $\hat T(a)$ in zijn machtreeks. Elke macht van $\hat p$ wordt een afgeleide van $\psi$. Herken je de reeks die verschijnt?
+
+</Hint>
+
+<Hint>
+
+Schrijf voor de verwachtingswaarden $\langle\hat T\psi|\hat x|\hat T\psi\rangle = \langle\psi|\hat T^\dagger\hat x\,\hat T|\psi\rangle$, en hetzelfde met $\hat p$.
+
+</Hint>
+
+<Answer id="p2-mean" label="Gemiddelde plaats in $\hat T(a)|\psi\rangle$:" expr="x0 + a"
+  vars={{ x0: [-2, 2], a: [0.5, 3] }}
+  names={{ x0: "x_0" }}
+  mistakes={[
+    { expr: "x0 - a", hint: "Dat is de gemiddelde plaats voor de golffunctie ψ(x + a), die bij de geadjungeerde operator hoort, de translatie over −a." },
+    { expr: "x0", hint: "De golffunctie ψ(x − a) heeft dezelfde vorm als ψ(x), maar ligt op een andere plaats, dus haar gemiddelde plaats is anders." }
+  ]} />
+
+<Answer id="p2-p" label="De gemiddelde impuls in $\hat T(a)|\psi\rangle$ is, vergeleken met $|\psi\rangle$," choices={["ħ/a groter", "dezelfde", "a groter", "van teken omgekeerd"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De operator $\hat T^\dagger\,\hat x\,\hat T$ heeft de vorm $e^A B e^{-A}$ van onderdeel (b), met een commutator die een getal is. Op golffuncties is de exponentiële functie van een afgeleide een reeks van Taylor (Taylor series).
+
+<Step title="De translatieoperator is unitair">
+
+Neem de geadjungeerde van de reeks term voor term, met $\hat p^\dagger = \hat p$ en $a$ reëel: $\hat T^\dagger(a) = e^{+ia\hat p/\hbar} = \hat T(-a)$. De twee exponentiële functies bevatten dezelfde operator met tegengestelde tekens, dus $\hat T^\dagger\hat T = I$.
+
+</Step>
+
+<Step title="De plaatsoperator">
+
+Neem $A = ia\hat p/\hbar$ en $B = \hat x$ in onderdeel (b). De commutator is een getal:
+
+<Formula label="De commutator die nodig is" tex="[A, B] = \frac{ia}{\hbar}\,[\hat p, \hat x] = \frac{ia}{\hbar}\,(-i\hbar) = a" cite="reading3" at="eq. (6.27)" />
+
+Dus $\hat T^\dagger(a)\,\hat x\,\hat T(a) = e^{A}\,\hat x\,e^{-A} = \hat x + a$.
+
+</Step>
+
+<Step title="De golffunctie">
+
+Elke factor $-ia\hat p/\hbar$ in de reeks van $\hat T(a)$ wordt $-a\,\frac{d}{dx}$ op de golffunctie:
+
+<Formula label="De exponentiële functie van een afgeleide is een reeks van Taylor" tex="\langle x|\hat T(a)|\psi\rangle = \sum_{n=0}^{\infty}\frac{1}{n!}\left(-a\,\frac{d}{dx}\right)^n\psi(x) = \sum_{n=0}^{\infty}\frac{(-a)^n}{n!}\,\frac{d^n\psi}{dx^n} = \psi(x - a)" cite="reading2" at="eq. (3.112), used n times; our own solution" />
+
+De som is de reeks van Taylor van $\psi$ rond het punt $x$, uitgerekend op een afstand $-a$ daarvandaan. (Deze stap neemt aan dat $\psi$ een reeks van Taylor heeft. Het resultaat geldt ook voor andere golffuncties, maar om dat te laten zien heb je de impulstoestanden van college 9 nodig.)
+
+</Step>
+
+<Step title="De verwachtingswaarden">
+
+In de toestand $\hat T(a)|\psi\rangle$ geldt
+
+<Formula label="Gemiddelde plaats na de translatie" tex="\langle\psi|\hat T^\dagger(a)\,\hat x\,\hat T(a)|\psi\rangle = \langle\psi|\left(\hat x + a\right)|\psi\rangle = x_0 + a" cite="mit" at="Problem 2(c), p. 2 (our own addition)" />
+
+voor een genormeerde (normalized) toestand. $\hat T(a)$ is een functie van $\hat p$ alleen, dus hij commuteert met $\hat p$: $\hat T^\dagger\,\hat p\,\hat T = \hat p\,\hat T^\dagger\hat T = \hat p$, en de gemiddelde impuls is in beide toestanden dezelfde.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De twee resultaten kloppen met elkaar. De golffunctie $\psi(x - a)$ is $\psi(x)$, over een afstand $a$ verschoven naar grotere $x$ (voor $a > 0$): wat $\psi$ deed in het punt $x_0$, doet de nieuwe functie in $x_0 + a$. Dus de gemiddelde plaats stijgt met $a$, zoals de identiteit voor operatoren zegt. Een golfpakket (wave packet) verschuiven zonder zijn vorm te veranderen, verandert niet hoe snel het beweegt, en dat past bij de onveranderde impuls.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Bewijs van het lemma van Hadamard" points={10} mit="Problem 3">
+
+Voor twee operatoren $A$ en $B$, zonder aanname over hun commutator, zegt het **lemma van Hadamard**
+
+<Formula label="Het lemma van Hadamard" tex="e^A\,B\,e^{-A} = B + [A, B] + \frac{1}{2!}\,[A, [A, B]] + \frac{1}{3!}\,[A, [A, [A, B]]] + \cdots" cite="mit" at="Problem 3, eq. (1), p. 2" />
+
+<Part label="a" points={5}>
+
+Definieer $f(t) \equiv e^{tA}\,B\,e^{-tA}$. Bereken haar eerste drie afgeleiden bij $t = 0$, en gebruik de reeks van Taylor van $f$ om de termen van het lemma te krijgen die hierboven zijn uitgeschreven.
+
+<Hint>
+
+De eerste afgeleide werd gevonden in Opgave 2(b), voordat de commutator gelijk werd gesteld aan een getal: $f'(t) = e^{tA}\,[A, B]\,e^{-tA}$.
+
+</Hint>
+
+<Hint>
+
+$f'(t)$ heeft dezelfde vorm als $f(t)$, met $[A, B]$ op de plaats van $B$. Dus dezelfde stap geeft $f''$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Het differentiëren van $e^{tA}\,X\,e^{-tA}$ zet een commutator met $A$ om $X$ heen en laat de exponentiële functies op hun plaats. Elke volgende afgeleide voegt er nog een commutator aan toe.
+
+<Step title="Eén afgeleide">
+
+Voor elke operator $X$ die niet van $t$ afhangt, zoals in Opgave 2(b):
+
+<Formula label="De basisstap" tex="\frac{d}{dt}\left(e^{tA}\,X\,e^{-tA}\right) = e^{tA}\,(AX - XA)\,e^{-tA} = e^{tA}\,[A, X]\,e^{-tA}" cite="mit" at="Problem 3, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Drie afgeleiden">
+
+Pas dit toe met $X = B$, dan $X = [A, B]$, dan $X = [A, [A, B]]$:
+
+<Formula label="De eerste drie afgeleiden" tex="f'(t) = e^{tA}\,[A, B]\,e^{-tA}, \qquad f''(t) = e^{tA}\,[A, [A, B]]\,e^{-tA}, \qquad f^{(3)}(t) = e^{tA}\,[A, [A, [A, B]]]\,e^{-tA}" cite="mit" at="Problem 3, p. 2 (our own solution)" />
+
+Bij $t = 0$ zijn de exponentiële functies de identiteit: $f(0) = B$, $f'(0) = [A, B]$, $f''(0) = [A, [A, B]]$ en $f^{(3)}(0) = [A, [A, [A, B]]]$.
+
+</Step>
+
+<Step title="De reeks van Taylor">
+
+<Formula label="Reeks van Taylor van $f$ bij $t = 1$" tex="e^A\,B\,e^{-A} = f(1) = f(0) + f'(0) + \frac{1}{2!}\,f''(0) + \frac{1}{3!}\,f^{(3)}(0) + \cdots" cite="mit" at="Problem 3, p. 2 (our own solution)" />
+
+Het invullen van de afgeleiden geeft de vier termen van het lemma.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Als $[A, B] = c$ een getal is, verdwijnen de dubbele commutator $[A, c]$ en alle latere termen, en wordt het lemma $e^A B e^{-A} = B + c$: Opgave 2(b).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Doe het nu tot op alle ordes: bepaal de vorm van de algemene term in het rechterlid. Om die netjes op te schrijven, definieer je de operator $\text{ad}\,A$, die op operatoren werkt en operatoren oplevert:
+
+<Formula label="De operator ad A" tex="(\text{ad}\,A)(X) \equiv [A, X]" cite="mit" at="Problem 3, p. 2" />
+
+Bevestig dat het volledige lemma dan luidt
+
+<Formula label="Het lemma tot op alle ordes" tex="e^A\,B\,e^{-A} = e^{\text{ad}\,A}(B)" cite="mit" at="Problem 3, p. 2" />
+
+Daarna een voorbeeld van onszelf. Neem de $2 \times 2$-matrices
+
+<Formula label="Twee matrices om het lemma te testen" tex="A = \begin{pmatrix}0 & s\\ 0 & 0\end{pmatrix}, \qquad B = \begin{pmatrix}0 & 0\\ 1 & 0\end{pmatrix}" cite="mit" at="Problem 3, p. 2 (our own addition)" />
+
+met een getal $s$. Gebruik het lemma om de matrix $e^A\,B\,e^{-A}$ te bepalen, en geef haar element (entry) rechtsboven.
+
+<Hint>
+
+Bewijs met volledige inductie dat de $n$-de afgeleide gelijk is aan $f^{(n)}(t) = e^{tA}\,(\text{ad}\,A)^n(B)\,e^{-tA}$, waarin $(\text{ad}\,A)^n$ betekent: neem $n$ keer de commutator met $A$.
+
+</Hint>
+
+<Hint>
+
+Voor de matrices: bereken $[A, B]$, dan $[A, [A, B]]$, dan nog één. De reeks breekt af.
+
+</Hint>
+
+<Answer id="p3-entry" label="Element rechtsboven van $e^A B e^{-A}$:" expr="-s^2"
+  vars={{ s: [0.5, 2] }}
+  mistakes={[
+    { expr: "-2*s^2", hint: "Dat is het element rechtsboven van de dubbele commutator [A, [A, B]] zelf. In de reeks heeft die de factor 1/2!." },
+    { expr: "s^2", hint: "Controleer de volgorde in de dubbele commutator: die is A[A, B] − [A, B]A, en zijn element rechtsboven is negatief." },
+    { expr: "0", hint: "Dat is het element rechtsboven van B alleen. De dubbele commutator [A, [A, B]] telt erbij op." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De stap van onderdeel (a) kan zonder einde worden herhaald. De reeks van Taylor van $f$ is dan de reeks van een exponentiële functie, met "vermenigvuldigen met" vervangen door "de commutator nemen met $A$".
+
+<Step title="De n-de afgeleide">
+
+Bewering: $f^{(n)}(t) = e^{tA}\,(\text{ad}\,A)^n(B)\,e^{-tA}$. Ze geldt voor $n = 0$. Als ze geldt voor $n$, geeft de basisstap van onderdeel (a) met $X = (\text{ad}\,A)^n(B)$
+
+<Formula label="De inductiestap voor de afgeleiden" tex="f^{(n+1)}(t) = e^{tA}\,[A, (\text{ad}\,A)^n(B)]\,e^{-tA} = e^{tA}\,(\text{ad}\,A)^{n+1}(B)\,e^{-tA}" cite="mit" at="Problem 3, p. 2 (our own solution)" />
+
+Dus $f^{(n)}(0) = (\text{ad}\,A)^n(B)$: de commutator met $A$, $n$ keer genomen.
+
+</Step>
+
+<Step title="De algemene term">
+
+De reeks van Taylor bij $t = 1$ is
+
+<Formula label="Het lemma als exponentiële reeks" tex="e^A\,B\,e^{-A} = \sum_{n=0}^{\infty}\frac{1}{n!}\,f^{(n)}(0) = \sum_{n=0}^{\infty}\frac{1}{n!}\,(\text{ad}\,A)^n(B) = e^{\text{ad}\,A}(B)" cite="mit" at="Problem 3, p. 2 (our own solution)" />
+
+Term nummer $n + 1$ in het rechterlid van het lemma is $\frac{1}{n!}(\text{ad}\,A)^n(B)$: $n$ geneste commutatoren (nested commutators) met de factor $1/n!$. De laatste stap geeft de som alleen een naam: het is de reeks van de exponentiële functie, met de operator $\text{ad}\,A$ op de plaats van een getal, werkend op $B$.
+
+</Step>
+
+<Step title="De matrices">
+
+Door matrixvermenigvuldiging (matrix multiplication) vind je
+
+<Formula label="De commutatoren van de twee matrices" tex="[A, B] = \begin{pmatrix}s & 0\\ 0 & -s\end{pmatrix}, \qquad [A, [A, B]] = \begin{pmatrix}0 & -2s^2\\ 0 & 0\end{pmatrix}, \qquad [A, [A, [A, B]]] = 0" cite="mit" at="Problem 3, p. 2 (our own addition)" />
+
+De dubbele commutator is een veelvoud van $A$, dus de derde en alle latere termen verdwijnen. Het lemma geeft
+
+<Formula label="Het lemma voor de twee matrices" tex="e^A\,B\,e^{-A} = B + [A, B] + \frac{1}{2}\,[A, [A, B]] = \begin{pmatrix}s & -s^2\\ 1 & -s\end{pmatrix}" cite="mit" at="Problem 3, p. 2 (our own addition)" />
+
+Het element rechtsboven is $-s^2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Hier kun je de exponentiële functies ook rechtstreeks vinden. $A^2 = 0$, dus $e^A = I + A$ en $e^{-A} = I - A$, en
+
+<Formula label="Dezelfde matrix door rechtstreeks vermenigvuldigen" tex="\begin{pmatrix}1 & s\\ 0 & 1\end{pmatrix}\begin{pmatrix}0 & 0\\ 1 & 0\end{pmatrix}\begin{pmatrix}1 & -s\\ 0 & 1\end{pmatrix} = \begin{pmatrix}s & 0\\ 1 & 0\end{pmatrix}\begin{pmatrix}1 & -s\\ 0 & 1\end{pmatrix} = \begin{pmatrix}s & -s^2\\ 1 & -s\end{pmatrix}" cite="mit" at="Problem 3, p. 2 (our own addition)" />
+
+De twee routes geven hetzelfde. Het spoor is aan beide kanten nul, zoals het moet: $B$ heeft spoor nul, en $e^A B e^{-A}$ heeft hetzelfde spoor als $B$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Een speciaal geval van de stelling van Baker en Hausdorff" points={10} mit="Problem 4">
+
+Laat $A$ en $B$ twee operatoren zijn met $[A, B] = c\,I$, waarin $c$ een complex getal is en $I$ de identiteitsoperator. Deze opgave bewijst de identiteit
+
+<Formula label="De exponentiële functie van een som als de commutator een getal is" tex="e^{A+B} = e^B\,e^A\,e^{c/2} = e^A\,e^B\,e^{-c/2}" cite="mit" at="Problem 4, eq. (2), p. 2" />
+
+Bekijk daarvoor de operatorwaardige functie
+
+<Formula label="De functie G" tex="G(t) \equiv e^{t(A+B)}\,e^{-tA}" cite="mit" at="Problem 4, p. 2" />
+
+<Part label="a" points={4}>
+
+Laat met de identiteiten van Opgave 2 zien dat
+
+<Formula label="De vergelijking waaraan G voldoet" tex="G^{-1}\,\frac{d}{dt}\,G(t) = B + ct" cite="mit" at="Problem 4(a), eq. (3), p. 3" />
+
+<Hint>
+
+Differentieer $G$ met de productregel en Opgave 2(a). Twee termen met $A$ vallen tegen elkaar weg.
+
+</Hint>
+
+<Hint>
+
+De inverse van een product is het product van de inversen in omgekeerde volgorde: $G^{-1} = e^{tA}\,e^{-t(A+B)}$. Wat overblijft, heeft de vorm van Opgave 2(b), met $tA$ op de plaats van $A$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De afgeleide van $G$ laat één enkele $B$ over tussen de twee exponentiële functies. Vermenigvuldigen met $G^{-1}$ haalt de buitenste exponentiële functie weg, en Opgave 2(b) schuift $B$ door de binnenste heen.
+
+<Step title="De afgeleide">
+
+Volgens Opgave 2(a) is $\frac{d}{dt}e^{t(A+B)} = e^{t(A+B)}(A + B)$ en $\frac{d}{dt}e^{-tA} = -A\,e^{-tA}$:
+
+<Formula label="Afgeleide van G" tex="\frac{dG}{dt} = e^{t(A+B)}\,(A + B)\,e^{-tA} - e^{t(A+B)}\,A\,e^{-tA} = e^{t(A+B)}\,B\,e^{-tA}" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Vermenigvuldigen met de inverse">
+
+Met $G^{-1} = e^{tA}\,e^{-t(A+B)}$:
+
+<Formula label="De inverse maal de afgeleide" tex="G^{-1}\,\frac{dG}{dt} = e^{tA}\,e^{-t(A+B)}\,e^{t(A+B)}\,B\,e^{-tA} = e^{tA}\,B\,e^{-tA} = B + ct" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+De laatste stap is Opgave 2(b) voor het paar $tA$ en $B$, waarvan de commutator het getal $[tA, B] = ct$ is.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $t = 0$ zegt de bewering dat de afgeleide van $G$ daar $B$ is. Inderdaad is, tot op de eerste orde in $t$, $G \approx (I + tA + tB)(I - tA) \approx I + tB$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Het resultaat van onderdeel (a) is hetzelfde als $\frac{d}{dt}G(t) = G(t)\,(B + ct)$. Ga na dat de oplossing van deze vergelijking gelijk is aan
+
+<Formula label="De oplossing voor G" tex="G(t) = G(0)\,e^{tB}\,e^{\frac{1}{2}ct^2}" cite="mit" at="Problem 4(b), eq. (4), p. 3" />
+
+<Hint>
+
+Differentieer de voorgestelde oplossing. $e^{\frac{1}{2}ct^2}$ is een getal, dus je kunt het overal neerzetten.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Vul de voorgestelde oplossing in de vergelijking in. Het getal $e^{ct^2/2}$ commuteert met elke operator, dus je kunt zijn afgeleide neerzetten waar die nodig is.
+
+<Step title="De voorgestelde oplossing differentiëren">
+
+<Formula label="De voorgestelde oplossing voldoet aan de vergelijking" tex="\frac{d}{dt}\left(G(0)\,e^{tB}\,e^{\frac{1}{2}ct^2}\right) = G(0)\,e^{tB}\,B\,e^{\frac{1}{2}ct^2} + G(0)\,e^{tB}\,e^{\frac{1}{2}ct^2}\,ct = G(0)\,e^{tB}\,e^{\frac{1}{2}ct^2}\,(B + ct)" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+Het rechterlid is de voorgestelde $G(t)$ maal $(B + ct)$, en bij $t = 0$ is de voorgestelde oplossing $G(0)$. Ze voldoet dus aan de vergelijking en begint bij de juiste waarde.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Er is geen andere oplossing van die soort. Als $G_1$ en $G_2$ allebei aan de vergelijking voldoen, dan is $\frac{d}{dt}\left(G_2\,G_1^{-1}\right) = G_2\,(B + ct)\,G_1^{-1} - G_2\,(B + ct)\,G_1^{-1} = 0$, waarbij de tweede term $\frac{d}{dt}G_1^{-1} = -G_1^{-1}\,\frac{dG_1}{dt}\,G_1^{-1}$ gebruikt. Dus $G_2\,G_1^{-1}$ is constant, en gelijk aan $I$ als de twee bij dezelfde waarde beginnen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Bekijk $G(1)$ om de eerste gelijkheid van de identiteit te bewijzen. Hernoem daarna de operatoren om de tweede te krijgen.
+
+Er volgen twee vragen van onszelf. Ten eerste: met welke getalfactor verschilt $e^Ae^B$ van $e^Be^A$? Ten tweede een voorbeeld: neem op functies van $x$ de operatoren $A = s\,\frac{d}{dx}$ en $B = kx$ (vermenigvuldigen met $kx$), met getallen $s$ en $k$. Bepaal $c$, en daarna de functie waarin $e^{A+B}$ de constante functie 1 omzet.
+
+<Hint>
+
+Volgens de definitie is $G(0) = I$ en $G(1) = e^{A+B}e^{-A}$. Onderdeel (b) geeft $G(1)$ op een andere manier.
+
+</Hint>
+
+<Hint>
+
+Verwissel voor de tweede gelijkheid overal de namen $A$ en $B$. Wat gebeurt er met $c$?
+
+</Hint>
+
+<Hint>
+
+Voor het voorbeeld: $[A, B]$ werkt op een functie als $s\,\frac{d}{dx}(kx\,\cdot) - kx\,s\,\frac{d}{dx}$. Gebruik daarna de vorm van de identiteit waarin $e^A$ naast de functie 1 staat: elke afgeleide van een constante is nul.
+
+</Hint>
+
+<Answer id="p4-swap" label="$e^A\,e^B = e^B\,e^A\,\times$" choices={["e^c", "e^(c/2)", "e^(−c/2)", "e^(−c)"]} answer={0} />
+
+<Answer id="p4-act" label="$e^{A+B}$ werkend op 1 geeft" expr="exp(k*x + s*k/2)"
+  vars={{ k: [0.3, 1.5], x: [-1, 1], s: [0.3, 1.5] }}
+  mistakes={[
+    { expr: "exp(k*x)", hint: "Dat is e^B werkend op 1. A en B commuteren niet, dus het getal e^(c/2) met c = [A, B] mag je niet weglaten." },
+    { expr: "exp(k*x - s*k/2)", hint: "Controleer het teken van c = [A, B]: voor A = s d/dx en B = kx is het +sk, en de vorm met e^A rechts bevat e^(+c/2)." },
+    { expr: "exp(k*x + s*k)", hint: "Dat is e^A e^B werkend op 1: de translatie e^A verschuift x naar x + s in e^(kx). De exponentiële functie van de som ligt halverwege tussen de twee volgordes." }
+  ]} />
+
+<Solution>
+
+**Het idee.** $G(1)$ is op twee manieren bekend: uit de definitie van $G$ en uit de oplossing van haar differentiaalvergelijking. Ze gelijkstellen geeft de identiteit.
+
+<Step title="De eerste gelijkheid">
+
+Volgens de definitie is $G(0) = I$ en $G(1) = e^{A+B}\,e^{-A}$. Volgens onderdeel (b) is $G(1) = e^B\,e^{c/2}$. Dus
+
+<Formula label="De eerste gelijkheid" tex="e^{A+B}\,e^{-A} = e^B\,e^{c/2} \quad\Longrightarrow\quad e^{A+B} = e^B\,e^{c/2}\,e^A = e^B\,e^A\,e^{c/2}" cite="mit" at="Problem 4(c), p. 3 (our own solution)" />
+
+(vermenigvuldig rechts met $e^A$, en zet het getal achteraan).
+
+</Step>
+
+<Step title="De tweede gelijkheid">
+
+Niets in het bewijs hangt af van de namen van de operatoren. Het verwisselen van $A$ en $B$ verandert de commutator in $[B, A] = -c$, en $A + B$ blijft hetzelfde. Dus de eerste gelijkheid wordt $e^{A+B} = e^A\,e^B\,e^{-c/2}$.
+
+</Step>
+
+<Step title="De twee volgordes">
+
+Gelijkstellen van de twee vormen geeft $e^B\,e^A\,e^{c/2} = e^A\,e^B\,e^{-c/2}$, en dus $e^A\,e^B = e^B\,e^A\,e^{c}$. De exponentiële functie van de som ligt halverwege tussen de twee volgordes.
+
+</Step>
+
+<Step title="Het voorbeeld">
+
+Op elke functie $\psi$ geldt $[A, B]\,\psi = s\,(kx\,\psi)' - kx\,s\,\psi' = sk\,\psi$, dus $c = sk$. In de vorm $e^{A+B} = e^B\,e^A\,e^{c/2}$ werkt $e^A$ eerst, en op de constante 1 doet die niets: elke term van zijn reeks na de eerste bevat een afgeleide. Dan
+
+<Formula label="De exponentiële functie van de som werkend op 1" tex="e^{A+B}\,1 = e^{sk/2}\,e^{kx}\,e^{s\,d/dx}\,1 = e^{kx + sk/2}" cite="mit" at="Problem 4(c), p. 3 (our own addition)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De andere vorm moet hetzelfde geven. Volgens Opgave 2(c) is $e^{s\,d/dx}$ een translatie: die maakt van $\psi(x)$ de functie $\psi(x + s)$. Dus $e^A\,e^B\,1 = e^{k(x+s)}$, en $e^A\,e^B\,e^{-c/2}\,1 = e^{kx + sk - sk/2} = e^{kx + sk/2}$: dezelfde functie. Een tweede controle: $u(t, x) = e^{kxt + skt^2/2}$ voldoet aan $\frac{\partial u}{\partial t} = (A + B)\,u$ en is 1 bij $t = 0$, en dat moet $e^{t(A+B)}\,1$ ook doen; bij $t = 1$ is het het antwoord.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+MIT voegt een opmerking toe: voor algemene operatoren $X$ en $Y$ gaat de volledige formule van Baker en Hausdorff (Baker–Hausdorff formula) zonder einde door, en ze heeft geen eenvoudige gesloten vorm:
+
+<Formula label="Het begin van de formule van Baker en Hausdorff" tex="e^X\,e^Y = e^{X + Y + \frac{1}{2}[X, Y] + \frac{1}{12}\left([X, [X, Y]] - [Y, [X, Y]]\right) + \cdots}" cite="mit" at="Problem 4, comment, p. 3" />
+
+Als $[X, Y]$ een getal is, verdwijnen de termen na $\frac{1}{2}[X, Y]$, en dit is de tweede gelijkheid die hierboven is bewezen.
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Bra's en kets" points={5} mit="Problem 5">
+
+Een driedimensionale Hilbertruimte (Hilbert space) heeft de orthonormale basis (orthonormal basis) $|1\rangle$, $|2\rangle$, $|3\rangle$. Definieer met complexe constanten $a$ en $b$ de kets
+
+<Formula label="De twee kets" tex="|\psi\rangle = a\,|1\rangle - b\,|2\rangle + a\,|3\rangle, \qquad |\phi\rangle = b\,|1\rangle + a\,|2\rangle" cite="mit" at="Problem 5, p. 3" />
+
+<Part label="a" points={1}>
+
+Schrijf de bra's $\langle\psi|$ en $\langle\phi|$ op. Bereken $\langle\phi|\psi\rangle$ en $\langle\psi|\phi\rangle$, en controleer dat $\langle\phi|\psi\rangle = \langle\psi|\phi\rangle^*$.
+
+Twee vakken van onszelf: wat voor getal $\langle\phi|\psi\rangle$ is, en zijn waarde voor $a = 1 + i$ en $b = 2$.
+
+<Hint>
+
+De bra van de ket $a\,|1\rangle$ is $a^*\,\langle 1|$: elke constante wordt geconjugeerd.
+
+</Hint>
+
+<Hint>
+
+De basis is orthonormaal: $\langle 1|1\rangle = 1$, $\langle 1|2\rangle = 0$, enzovoort. Het resultaat heeft de vorm $z - z^*$ voor een complex getal $z$.
+
+</Hint>
+
+<Answer id="p5-ip" label="Voor willekeurige complexe $a$ en $b$ is $\langle\phi|\psi\rangle$" choices={["reëel", "nul, omdat de twee kets orthogonaal zijn", "imaginair of nul", "een complex getal zonder bijzondere eigenschap"]} answer={2} />
+
+<Answer id="p5-num" label="Voor $a = 1 + i$, $b = 2$: $\langle\phi|\psi\rangle = i\,\times$" value="4" tolerance="0.01" calc="p5-num" />
+
+<Solution>
+
+**Het idee.** Een ket omzetten in een bra conjugeert zijn constanten. De orthonormale basis laat dan alleen de producten van bij elkaar horende componenten over.
+
+<Step title="De bra's">
+
+<Formula label="De twee bra's" tex="\langle\psi| = a^*\,\langle 1| - b^*\,\langle 2| + a^*\,\langle 3|, \qquad \langle\phi| = b^*\,\langle 1| + a^*\,\langle 2|" cite="reading2" at="eq. (1.26)" />
+
+</Step>
+
+<Step title="De twee inproducten">
+
+Alleen de componenten langs $|1\rangle$ en $|2\rangle$ komen samen voor, omdat $|\phi\rangle$ er geen langs $|3\rangle$ heeft:
+
+<Formula label="De twee inproducten" tex="\langle\phi|\psi\rangle = b^*a - a^*b, \qquad \langle\psi|\phi\rangle = a^*b - b^*a" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+Het complex geconjugeerde (complex conjugate) van het tweede is $ab^* - ba^*$, en dat is het eerste: $\langle\phi|\psi\rangle = \langle\psi|\phi\rangle^*$.
+
+</Step>
+
+<Step title="Wat voor getal">
+
+Met $z = b^*a$ is het resultaat $\langle\phi|\psi\rangle = z - z^* = 2i\,\text{Im}\,z$: imaginair, of nul als $b^*a$ reëel is (bijvoorbeeld als $a$ en $b$ allebei reëel zijn). Voor $a = 1 + i$ en $b = 2$: $z = 2 + 2i$ en $\langle\phi|\psi\rangle = 4i$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Rechtstreeks: $b^*a - a^*b = 2(1 + i) - (1 - i)\,2 = 4i$. En $\langle\psi|\phi\rangle = -4i$, het complex geconjugeerde ervan.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={1}>
+
+Schrijf $|\psi\rangle$ en $|\phi\rangle$ als kolomvectoren (column vectors) in de basis $|1\rangle$, $|2\rangle$, $|3\rangle$, en herhaal onderdeel (a) daarmee.
+
+<Hint>
+
+Een bra is de rij (row) van geconjugeerde componenten, en het inproduct is een rij maal een kolom.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** In een orthonormale basis is een ket de kolom van zijn componenten en een bra de geconjugeerde rij.
+
+<Step title="Kolommen en rijen">
+
+<Formula label="De kets als kolommen en de bra's als rijen" tex="|\psi\rangle = \begin{pmatrix}a\\ -b\\ a\end{pmatrix}, \quad |\phi\rangle = \begin{pmatrix}b\\ a\\ 0\end{pmatrix}, \quad \langle\psi| = \begin{pmatrix}a^* & -b^* & a^*\end{pmatrix}, \quad \langle\phi| = \begin{pmatrix}b^* & a^* & 0\end{pmatrix}" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De inproducten">
+
+<Formula label="Rij maal kolom" tex="\langle\phi|\psi\rangle = \begin{pmatrix}b^* & a^* & 0\end{pmatrix}\begin{pmatrix}a\\ -b\\ a\end{pmatrix} = b^*a - a^*b, \qquad \langle\psi|\phi\rangle = \begin{pmatrix}a^* & -b^* & a^*\end{pmatrix}\begin{pmatrix}b\\ a\\ 0\end{pmatrix} = a^*b - b^*a" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+Hetzelfde als in onderdeel (a), en weer is elk het complex geconjugeerde van het andere.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={1}>
+
+Laat $A = |\phi\rangle\langle\psi|$. Bepaal de $3 \times 3$-matrix die $A$ in de gegeven basis voorstelt. Geef in het vak haar element in rij 1, kolom 2, met `ma` voor $|a|$ en `mb` voor $|b|$.
+
+<Hint>
+
+Het element in rij 1, kolom 2 is $\langle 1|A|2\rangle = \langle 1|\phi\rangle\langle\psi|2\rangle$: de eerste component van $|\phi\rangle$ maal het complex geconjugeerde van de tweede component van $|\psi\rangle$. De hele matrix is de kolom van $|\phi\rangle$ maal de rij van $\langle\psi|$.
+
+</Hint>
+
+<Answer id="p5-a12" label="$A_{12} =$" expr="-mb^2"
+  vars={{ ma: [0.5, 2], mb: [0.5, 2] }}
+  names={{ ma: "|a|", mb: "|b|" }}
+  mistakes={[
+    { expr: "mb^2", hint: "De ket |ψ⟩ heeft −b op zijn tweede plaats, en de bra ⟨ψ| houdt dat minteken: zijn tweede element is −b*." },
+    { expr: "ma^2", hint: "Dat is het element in rij 2, kolom 1. De rij-index hoort bij de ket |φ⟩, de kolomindex bij de bra ⟨ψ|." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een ket gevolgd door een bra is een operator. Zijn matrix is de kolom van de ket maal de rij van de bra.
+
+<Step title="De matrix">
+
+<Formula label="De matrix van de ket-bra-operator" tex="A = \begin{pmatrix}b\\ a\\ 0\end{pmatrix}\begin{pmatrix}a^* & -b^* & a^*\end{pmatrix} = \begin{pmatrix}ba^* & -|b|^2 & ba^*\\ |a|^2 & -ab^* & |a|^2\\ 0 & 0 & 0\end{pmatrix}" cite="reading2" at="eqs. (2.36) and (2.42), used for these kets; our own solution" />
+
+Het element in rij 1, kolom 2 is $b\,(-b^*) = -|b|^2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het spoor van $|\phi\rangle\langle\psi|$ moet $\langle\psi|\phi\rangle$ zijn. De diagonaal geeft $ba^* - ab^*$, en dat is de $\langle\psi|\phi\rangle$ van onderdeel (a). De derde rij is nul omdat $|\phi\rangle$ geen component langs $|3\rangle$ heeft: waar $A$ ook op werkt, het resultaat is een veelvoud van $|\phi\rangle$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Laat $Q = |\psi\rangle\langle\psi| + |\phi\rangle\langle\phi|$. Is $Q$ hermitisch? Geef zonder te rekenen een eenvoudig argument waarom $Q$ een eigenwaarde (eigenvalue) nul heeft.
+
+Onze toevoeging: geef het spoor van $Q$ (de som van zijn drie eigenwaarden), met `ma` voor $|a|$ en `mb` voor $|b|$.
+
+<Hint>
+
+De geadjungeerde van $|u\rangle\langle v|$ is $|v\rangle\langle u|$.
+
+</Hint>
+
+<Hint>
+
+Waar $Q$ ook op werkt, het resultaat is een combinatie van $|\psi\rangle$ en $|\phi\rangle$. Hoeveel dimensies heeft de ruimte?
+
+</Hint>
+
+<Answer id="p5-herm" label="Is $Q$ hermitisch?" choices={["Nee: een som van twee ket-bra-paren is niet hermitisch", "Alleen als a en b reëel zijn", "Alleen als de twee kets orthogonaal zijn", "Ja, voor elke a en b"]} answer={3} />
+
+<Answer id="p5-tr" label="Spoor van $Q$:" expr="3*ma^2 + 2*mb^2"
+  vars={{ ma: [0.5, 2], mb: [0.5, 2] }}
+  names={{ ma: "|a|", mb: "|b|" }}
+  mistakes={[
+    { expr: "2*ma^2 + 2*mb^2", hint: "Tel de elementen van |ψ⟩ opnieuw: a komt er twee keer in voor, dus ⟨ψ|ψ⟩ = 2|a|² + |b|²." },
+    { expr: "3*ma^2 + mb^2", hint: "Beide kets bevatten b: |b|² komt één keer voor in ⟨ψ|ψ⟩ en één keer in ⟨φ|φ⟩." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Elke term van $Q$ is zijn eigen geadjungeerde. En $Q$ kan alleen vectoren in het vlak van $|\psi\rangle$ en $|\phi\rangle$ opleveren, dus in drie dimensies moet een of andere vector naar nul worden gestuurd.
+
+<Step title="Hermitisch">
+
+$\left(|\psi\rangle\langle\psi|\right)^\dagger = |\psi\rangle\langle\psi|$, en hetzelfde voor $|\phi\rangle$, dus $Q^\dagger = Q$ voor elke $a$ en $b$.
+
+</Step>
+
+<Step title="Een eigenwaarde nul">
+
+De twee kets spannen een deelruimte (subspace) op van hoogstens dimensie twee. De ruimte heeft dimensie drie, dus er is een ket $|\chi\rangle$, niet nul, die orthogonaal (orthogonal) is op beide. Dan
+
+<Formula label="Een vector die Q naar nul stuurt" tex="Q\,|\chi\rangle = |\psi\rangle\langle\psi|\chi\rangle + |\phi\rangle\langle\phi|\chi\rangle = 0" cite="mit" at="Problem 5(d), p. 3 (our own solution)" />
+
+dus $|\chi\rangle$ is een eigenvector van $Q$ met eigenwaarde nul.
+
+</Step>
+
+<Step title="Het spoor">
+
+Het spoor van $|u\rangle\langle u|$ is $\langle u|u\rangle$, dus
+
+<Formula label="Spoor van Q" tex="\text{tr}\,Q = \langle\psi|\psi\rangle + \langle\phi|\phi\rangle = \left(2|a|^2 + |b|^2\right) + \left(|b|^2 + |a|^2\right) = 3|a|^2 + 2|b|^2" cite="mit" at="Problem 5(d), p. 3 (our own addition)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De diagonaal van de matrix van $Q$ geeft hetzelfde: de elementen ervan zijn $|a|^2 + |b|^2$, $|b|^2 + |a|^2$ en $|a|^2$. Omdat één eigenwaarde nul is, is het spoor de som van de andere twee. Die zijn allebei positief of nul, omdat $\langle v|Q|v\rangle = |\langle\psi|v\rangle|^2 + |\langle\phi|v\rangle|^2 \geq 0$ voor elke $|v\rangle$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="Orthogonale projecties en benaderingen" points={15} mit="Problem 7">
+
+Laat $V$ een vectorruimte met een inproduct zijn, en $U$ een deelruimte van $V$, opgespannen door een paar eenvoudige vectoren. (Stel je $V$ voor als de driedimensionale ruimte en $U$ als een vlak door de oorsprong.) Neem een vector $v$ in $V$ die niet in $U$ ligt. Welke vector van $U$ benadert $v$ het best? Met de norm kun je de vraag precies stellen: voor welke $u$ in $U$ is $|v - u|$ het kleinst? Het antwoord is de **orthogonale projectie** $P_Uv$ van $v$ op $U$. Ter herinnering uit de les: elke $v$ is op één manier te splitsen in een deel in $U$ en een deel in het orthogonale complement (orthogonal complement) $U^\perp$; $P_Uv$ is het deel in $U$, en met een orthonormale basis $(e_1, \dots, e_n)$ van $U$ is ze
+
+<Formula label="De orthogonale projectie op U" tex="P_Uv = (e_1, v)\,e_1 + \dots + (e_n, v)\,e_n" cite="reading1" at="eq. (5.83)" />
+
+<Part label="a" points={4}>
+
+Bewijs de bewering: voor elke $u$ in $U$ geldt
+
+<Formula label="De projectie is de dichtstbijzijnde vector" tex="|v - u| \geq |v - P_Uv|" cite="mit" at="Problem 7(a), p. 3" />
+
+<Hint>
+
+Schrijf $v - u = (v - P_Uv) + (P_Uv - u)$. In welke deelruimten liggen de twee delen?
+
+</Hint>
+
+<Hint>
+
+Voor orthogonale vectoren tellen de kwadraten van de normen op (de identiteit "van Pythagoras" uit de aantekeningen).
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Het verschil $v - u$ splitst in een deel dat orthogonaal is op $U$ en dat niet van $u$ afhangt, en een deel binnen $U$. De keuze van $u$ kan alleen het tweede deel laten verdwijnen.
+
+<Step title="Het verschil opsplitsen">
+
+$v - P_Uv$ is het deel van $v$ in $U^\perp$. Zowel $P_Uv$ als $u$ ligt in $U$, dus $P_Uv - u$ ligt in $U$. De twee delen zijn orthogonaal, en
+
+<Formula label="Pythagoras voor de twee delen" tex="|v - u|^2 = |v - P_Uv|^2 + |P_Uv - u|^2 \geq |v - P_Uv|^2" cite="reading1" at="eq. (4.72), used for the two orthogonal parts; our own solution" />
+
+De wortel nemen geeft de bewering.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Gelijkheid geldt alleen als $|P_Uv - u| = 0$, dat wil zeggen voor $u = P_Uv$: de beste benadering is uniek. In het plaatje: het punt van een vlak dat het dichtst bij een punt erbuiten ligt, is het voetpunt van de loodlijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+Neem als toepassing voor $V$ de oneindigdimensionale (infinite-dimensional) ruimte van reële functies op het interval $-\pi \leq x \leq \pi$, met het inproduct
+
+<Formula label="Inproduct van twee reële functies" tex="(f, g) = \int_{-\pi}^{\pi} f(x)\,g(x)\,dx" cite="mit" at="Problem 7, p. 4" />
+
+en voor $U$ de zesdimensionale deelruimte met de basis $(1, x, x^2, x^3, x^4, x^5)$: de veeltermen van graad vijf of lager. MIT raadt voor wat volgt een programma aan dat integralen uitrekent.
+
+<Part label="b" points={4}>
+
+Gebruik de methode van Gram-Schmidt (Gram–Schmidt procedure), in de volgorde van de basis hierboven, om een orthonormale basis $(e_1, \dots, e_6)$ van $U$ te bepalen. Geef in de vakken $e_2$ en $e_3$, met een positieve kopcoëfficiënt (leading coefficient), zoals de methode ze geeft.
+
+<Hint>
+
+$e_1$ is de functie 1 gedeeld door haar norm, en $|1|^2 = \int_{-\pi}^{\pi}dx = 2\pi$.
+
+</Hint>
+
+<Hint>
+
+Een even functie en een oneven (odd) functie zijn op dit interval orthogonaal. Dus $x$ hoeft alleen genormeerd te worden, en $x^2$ verliest alleen zijn component langs $e_1$.
+
+</Hint>
+
+<Answer id="p7-e2" label="$e_2(x) =$" expr="sqrt(3/(2*pi^3))*x"
+  vars={{ x: [0.5, 3] }}
+  mistakes={[
+    { expr: "x/sqrt(2*pi)", hint: "Dat deelt x door de norm van de functie 1. Deel door de norm van x zelf: de wortel uit de integraal van x² van −π tot π." },
+    { expr: "sqrt(3/2)*x", hint: "Dat is genormeerd op het interval van −1 tot 1. Hier loopt de integraal van −π tot π." }
+  ]} />
+
+<Answer id="p7-e3" label="$e_3(x) =$" expr="sqrt(45/(8*pi^5))*(x^2 - pi^2/3)"
+  vars={{ x: [0.5, 3] }}
+  mistakes={[
+    { expr: "sqrt(45/(8*pi^5))*x^2", hint: "x² is niet orthogonaal op e₁: trek zijn component langs e₁, de constante π²/3, eraf voordat je normeert." },
+    { expr: "x^2 - pi^2/3", hint: "Dit is orthogonaal op e₁ en e₂, maar nog niet genormeerd: deel het door zijn norm." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Gram-Schmidt neemt de machten van $x$ één voor één, verwijdert de componenten langs de functies die al gevonden zijn, en normeert. Even en oneven functies mengen nooit.
+
+<Step title="De eerste drie">
+
+$|1|^2 = 2\pi$, dus $e_1 = 1/\sqrt{2\pi}$. De functie $x$ is oneven, dus $(e_1, x) = 0$, en $|x|^2 = \int_{-\pi}^{\pi}x^2\,dx = \frac{2\pi^3}{3}$. Voor $x^2$: $(e_2, x^2) = 0$ en $(e_1, x^2)\,e_1 = \frac{1}{2\pi}\cdot\frac{2\pi^3}{3} = \frac{\pi^2}{3}$, en de norm van wat overblijft volgt uit $\int_{-\pi}^{\pi}\left(x^2 - \frac{\pi^2}{3}\right)^2dx = \frac{8\pi^5}{45}$:
+
+<Formula label="De eerste drie orthonormale functies" tex="e_1 = \frac{1}{\sqrt{2\pi}}, \qquad e_2 = \sqrt{\frac{3}{2\pi^3}}\;x, \qquad e_3 = \sqrt{\frac{45}{8\pi^5}}\left(x^2 - \frac{\pi^2}{3}\right)" cite="reading1" at="eq. (5.80), used for the powers of x; our own solution" />
+
+</Step>
+
+<Step title="De andere drie">
+
+Op dezelfde manier verder (hier helpt een programma):
+
+<Formula label="De laatste drie orthonormale functies" tex="e_4 = \sqrt{\frac{175}{8\pi^7}}\left(x^3 - \frac{3\pi^2}{5}\,x\right), \quad e_5 = \sqrt{\frac{11025}{128\pi^9}}\left(x^4 - \frac{6\pi^2}{7}\,x^2 + \frac{3\pi^4}{35}\right), \quad e_6 = \sqrt{\frac{43659}{128\pi^{11}}}\left(x^5 - \frac{10\pi^2}{9}\,x^3 + \frac{5\pi^4}{21}\,x\right)" cite="reading1" at="eq. (5.80), used for the powers of x; our own solution" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Elke $e_j$ heeft norm 1 en is orthogonaal op de andere: bijvoorbeeld $(e_1, e_3) \propto \int_{-\pi}^{\pi}\left(x^2 - \frac{\pi^2}{3}\right)dx = \frac{2\pi^3}{3} - \frac{2\pi^3}{3} = 0$. Uitgedrukt in $y = x/\pi$ zijn de zes functies, op hun constanten na, $1$, $y$, $3y^2 - 1$, $5y^3 - 3y$, $35y^4 - 30y^2 + 3$ en $63y^5 - 70y^3 + 15y$. Dit zijn de Legendrepolynomen (Legendre polynomials), herschaald naar dit interval.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Bepaal de beste benaderingen in $U$ van de functies $\sin x$ en $\cos x$. Bereken ze exact, als veeltermen in $x$ waarvan de coëfficiënten machten van $\pi$ en andere constanten bevatten. Schrijf de veeltermen daarna met numerieke coëfficiënten tot op zes significante cijfers, en typ die in de vakken (de vakken accepteren waarden binnen 0,1%).
+
+<Hint>
+
+Volgens onderdeel (a) is de beste benadering de projectie: $P_U\sin = \sum_j (e_j, \sin)\,e_j$, en hetzelfde voor de cosinus.
+
+</Hint>
+
+<Hint>
+
+De sinus is oneven, dus alleen $e_2$, $e_4$ en $e_6$ dragen eraan bij. De cosinus is even: alleen $e_1$, $e_3$ en $e_5$.
+
+</Hint>
+
+<Hint>
+
+De integralen die je nodig hebt, zijn $\int_{-\pi}^{\pi}x^n\sin x\,dx$ voor $n = 1, 3, 5$ en $\int_{-\pi}^{\pi}x^n\cos x\,dx$ voor $n = 0, 2, 4$: integreer partieel (integrate by parts), of laat een programma het doen.
+
+</Hint>
+
+Schrijf $P_U\sin = s_1\,x + s_3\,x^3 + s_5\,x^5$ en $P_U\cos = c_0 + c_2\,x^2 + c_4\,x^4$.
+
+<Answer id="p7-s1" label="$s_1 =$" value="0.987862" tolerance="0.1%" calc="p7-s1" />
+
+<Answer id="p7-s3" label="$s_3 =$ (6 significante cijfers)" value="-0.155271" tolerance="0.1%" calc="p7-s3" />
+
+<Answer id="p7-s5" label="$s_5 =$" value="0.00564312" tolerance="0.1%" calc="p7-s5" />
+
+<Answer id="p7-c0" label="$c_0 =$" value="0.978326" tolerance="0.1%" calc="p7-c0" />
+
+<Answer id="p7-c2" label="$c_2 =$" value="-0.452288" tolerance="0.1%" calc="p7-c2" />
+
+<Answer id="p7-c4" label="$c_4 =$ (6 significante cijfers)" value="0.0261598" tolerance="0.1%" calc="p7-c4" />
+
+<Solution>
+
+**Het idee.** De beste benadering is de orthogonale projectie op $U$, een som over de orthonormale basis van onderdeel (b). De symmetrie van elke functie laat de helft van de termen wegvallen.
+
+<Step title="De integralen">
+
+Door partieel te integreren (of met een programma):
+
+<Formula label="De integralen voor de sinus" tex="\int_{-\pi}^{\pi}x\sin x\,dx = 2\pi, \qquad \int_{-\pi}^{\pi}x^3\sin x\,dx = 2\pi^3 - 12\pi, \qquad \int_{-\pi}^{\pi}x^5\sin x\,dx = 2\pi^5 - 40\pi^3 + 240\pi" cite="mit" at="Problem 7(c), p. 4 (our own solution)" />
+
+<Formula label="De integralen voor de cosinus" tex="\int_{-\pi}^{\pi}\cos x\,dx = 0, \qquad \int_{-\pi}^{\pi}x^2\cos x\,dx = -4\pi, \qquad \int_{-\pi}^{\pi}x^4\cos x\,dx = 48\pi - 8\pi^3" cite="mit" at="Problem 7(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De sinus">
+
+Alleen de oneven functies dragen bij: $P_U\sin = (e_2, \sin)\,e_2 + (e_4, \sin)\,e_4 + (e_6, \sin)\,e_6$. Bijvoorbeeld $(e_2, \sin) = \sqrt{\frac{3}{2\pi^3}}\cdot 2\pi = \sqrt{6/\pi}$. Verzamel de machten van $x$:
+
+<Formula label="Beste benadering van sin x, exact" tex="P_U\sin = \frac{105\left(\pi^4 - 153\pi^2 + 1485\right)}{8\pi^6}\,x - \frac{315\left(\pi^4 - 125\pi^2 + 1155\right)}{4\pi^8}\,x^3 + \frac{693\left(\pi^4 - 105\pi^2 + 945\right)}{8\pi^{10}}\,x^5" cite="mit" at="Problem 7(c), p. 4 (our own solution)" />
+
+<Formula label="Beste benadering van sin x, in getallen" tex="P_U\sin \approx 0.987862\,x - 0.155271\,x^3 + 0.00564312\,x^5" cite="mit" at="Problem 7(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De cosinus">
+
+Alleen de even functies dragen bij, en $(e_1, \cos) = 0$, dus $P_U\cos = (e_3, \cos)\,e_3 + (e_5, \cos)\,e_5$:
+
+<Formula label="Beste benadering van cos x, exact" tex="P_U\cos = \frac{105\left(27 - 2\pi^2\right)}{8\pi^4} - \frac{315\left(45 - 4\pi^2\right)}{4\pi^6}\,x^2 + \frac{1575\left(21 - 2\pi^2\right)}{8\pi^8}\,x^4" cite="mit" at="Problem 7(c), p. 4 (our own solution)" />
+
+<Formula label="Beste benadering van cos x, in getallen" tex="P_U\cos \approx 0.978326 - 0.452288\,x^2 + 0.0261598\,x^4" cite="mit" at="Problem 7(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Wat overblijft, $\sin x - P_U\sin$, moet orthogonaal zijn op heel $U$: zijn integralen met $x$, $x^3$ en $x^5$ over het interval zijn nul, en die met de even machten zijn nul door symmetrie. Hetzelfde geldt voor de cosinus met $1$, $x^2$ en $x^4$. De coëfficiënten liggen dicht bij die van de reeks van Taylor ($1$, $-\frac{1}{6} \approx -0.1667$ en $\frac{1}{120} \approx 0.00833$ voor de sinus; $1$, $-\frac{1}{2}$ en $\frac{1}{24} \approx 0.0417$ voor de cosinus), maar zijn er niet gelijk aan: onderdeel (d) laat zien wat het verschil oplevert.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Teken voor elk van de twee functies de functie zelf, haar beste benadering in $U$ uit onderdeel (c), en de benadering in $U$ die je uit haar reeks van Taylor rond $x = 0$ krijgt, afgebroken na de term in $x^5$ (voor de cosinus: na $x^4$).
+
+Drie vakken van onszelf. Aan het eind van het interval, $x = \pi$, is de sinus nul. Wat geven zijn beste benadering en zijn Taylorveelterm (Taylor polynomial) daar? (Gebruik alle zes cijfers van de coëfficiënten: de drie termen vallen bijna tegen elkaar weg.) En welke uitspraak over de twee benaderingen is waar?
+
+<Hint>
+
+De Taylorveeltermen zijn $x - \frac{x^3}{6} + \frac{x^5}{120}$ en $1 - \frac{x^2}{2} + \frac{x^4}{24}$.
+
+</Hint>
+
+<Answer id="p7-end" label="Beste benadering van $\sin x$ bij $x = \pi$:" value="0.0160" tolerance="2%" calc="p7-end" />
+
+<Answer id="p7-tay" label="Taylorveelterm van $\sin x$ bij $x = \pi$:" value="0.524" tolerance="1%" calc="p7-tay" />
+
+<Answer id="p7-where" label="Wat geldt voor de twee benaderingen van $\sin x$?" choices={["De projectie ligt in elk punt van het interval dichter bij sin x, omdat ze de afstand zo klein mogelijk maakt", "Taylor ligt dichterbij in de buurt van x = 0, de projectie ligt veel dichterbij in de buurt van x = ±π", "De Taylorveelterm ligt in elk punt dichterbij, omdat hij de juiste afgeleiden heeft", "Het is dezelfde veelterm, op twee manieren geschreven"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De Taylorveelterm is zo gebouwd dat hij in één punt klopt. De projectie is zo gebouwd dat ze de afstand $|f - u|$, een integraal over het hele interval, zo klein mogelijk maakt.
+
+<Step title="De sinus">
+
+<Plot variable="x" domain={[-3.1416, 3.1416]} range={[-1.3, 1.3]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "sin(x)", label: "sin x" },
+    { expr: "0.987862*x - 0.155271*x^3 + 0.00564312*x^5", label: "projectie" },
+    { expr: "x - x^3/6 + x^5/120", label: "Taylor", dash: true }
+  ]}
+  caption="De sinus, zijn beste benadering in U en zijn Taylorveelterm van graad vijf, elk berekend uit de eigen formule. Op deze schaal is de projectie niet van de sinus te onderscheiden. Naar de uiteinden van het interval toe wijkt de Taylorveelterm ervan af." />
+
+Bij $x = \pi$ geeft de projectie $0.987862\,\pi - 0.155271\,\pi^3 + 0.00564312\,\pi^5 \approx 0.0160$, en de Taylorveelterm geeft $\pi - \frac{\pi^3}{6} + \frac{\pi^5}{120} \approx 0.524$, ongeveer 33 keer zo ver van de echte waarde 0.
+
+</Step>
+
+<Step title="De cosinus">
+
+<Plot variable="x" domain={[-3.1416, 3.1416]} range={[-1.3, 1.3]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "cos(x)", label: "cos x" },
+    { expr: "0.978326 - 0.452288*x^2 + 0.0261598*x^4", label: "projectie" },
+    { expr: "1 - x^2/2 + x^4/24", label: "Taylor", dash: true }
+  ]}
+  caption="De cosinus, zijn beste benadering in U en zijn Taylorveelterm van graad vier, elk berekend uit de eigen formule. Aan de uiteinden van het interval zit de Taylorveelterm er meer dan 1 naast. De projectie blijft binnen 0,063 van de cosinus." />
+
+Bij $x = \pi$, waar $\cos x = -1$, geeft de projectie $-0.937$ en de Taylorveelterm $+0.124$.
+
+</Step>
+
+<Step title="Dicht bij de oorsprong en ver ervandaan">
+
+Dicht bij $x = 0$ is de Taylorveelterm de betere. Bij $x = 0.5$ zit de projectie van de sinus er $0.0047$ naast en de Taylorveelterm maar $0.0000015$; de Taylorveelterm blijft dichterbij tot ongeveer $|x| = 1.2$. De projectie levert deze nauwkeurigheid bij de oorsprong in om overal dichtbij te blijven: haar grootste fout op het interval is de $0.0160$ aan de uiteinden.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De afstanden van onderdeel (a) laten zien waarvoor de projectie gebouwd is. Voor de sinus is $|\sin - P_U\sin| = 0.0108$, tegen $0.345$ voor de Taylorveelterm; voor de cosinus $0.0460$ tegen $0.800$. In beide gevallen ligt de projectie dichterbij, zoals het volgens onderdeel (a) moet: de Taylorveelterm is een van de vectoren $u$ van $U$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
