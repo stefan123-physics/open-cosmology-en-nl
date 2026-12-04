@@ -1620,7 +1620,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | action | de werking | besluit 9 (Claude, eigenaar controleert) | `action` |
 | Lagrangian | de lagrangiaan | ook: de Lagrange-functie | `lagrangian` |
 | Lagrangian density | de lagrangiaandichtheid | ? ook: de Lagrange-dichtheid | `lagrangian-density` |
-| Euler–Lagrange equation | de Euler-Lagrangevergelijking | ? spelling ook: Euler-Lagrange-vergelijking, de vergelijking van Euler en Lagrange | `euler-lagrange-equation` |
+| Euler–Lagrange equation | de vergelijking van Euler en Lagrange | besluit 2 (A, 2026-12-04; 30 uses on Dutch pages) | `euler-lagrange-equation` |
 | generalized coordinates | de gegeneraliseerde coördinaten |  | `generalized-coordinates` |
 | generalized force | de gegeneraliseerde kracht |  | `generalized-force` |
 | point transformation | de punttransformatie |  | `point-transformation` |
@@ -4580,3 +4580,31 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | phase rotation | de fasedraaiing (never "faserotatie") |
 | smooth crossover (no phase transition) | de geleidelijke overgang (a crossover point stays "het overgangspunt") |
 | Nambu–Goldstone theorem / modes; would-be Goldstone modes | de stelling van Nambu en Goldstone / de Nambu-Goldstonemodes; de modes die Goldstonemodes zouden zijn |
+
+## Additions (Account A, 2026-12-04, 8.09 Chapter 1)
+
+| English | Dutch |
+|---|---|
+| analytical mechanics | de analytische mechanica |
+| Lagrangian / Hamiltonian mechanics | de mechanica van Lagrange / de mechanica van Hamilton (both together: "de mechanica van Lagrange en die van Hamilton", not one joint name) |
+| principle of stationary action | het principe van de stationaire werking |
+| rotating frame | het roterende assenstelsel, short "het roterende stelsel" (not "draaiende") |
+| curvilinear / non-inertial coordinates | kromlijnige / niet-inertiële coördinaten |
+| half-opening angle; opening angle | de halve tophoek; de openingshoek |
+| pendulum bob | het slingergewicht |
+| helix; rise per turn | de schroeflijn; de stijging per winding |
+| graduate students | studenten op masterniveau |
+| machinery (abstract) | het gereedschap |
+| cancellation of dots | het wegstrepen van punten |
+| cyclic coordinate | de cyclische coördinaat |
+| canonical / kinetic momentum | de kanonieke / kinetische impuls |
+| homogeneous of degree k; mechanical similarity | homogeen van graad k; de mechanische gelijkvormigheid |
+| heading (of a rolling disk) | de koers |
+| semi-holonomic; non-holonomic | semiholonoom; niet-holonoom |
+| sliding friction | de glijwrijving (as 8.01; never "schuifwrijving") |
+| applied forces | de aangrijpende krachten (not "uitwendige": they include forces between particles) |
+| drag coefficient 6πηa (kg/s) | de wrijvingsconstante ("weerstandscoëfficiënt" is the dimensionless C_D of 8.01) |
+| virtual displacement / work | de virtuele verplaatsing / arbeid |
+| integrating factor; differential form | de integrerende factor; de differentiaalvorm |
+| terminal speed; time constant; to settle (to a steady speed) | de eindsnelheid; de tijdconstante; zich instellen |
+| inflaton field; slow roll | het inflatonveld; *slow roll* in italics |
