@@ -4300,3 +4300,14 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | proper size; proper path length; proper number density; "in proper units" | de eigengrootte; de eigenweglengte; de aantaldichtheid per eigenvolume; als je met eigengrootheden rekent | | 8-902-problem-set-4 |
 | horizon mass; logarithmic slope; trapezoid rule | de horizonmassa; de logaritmische helling; de trapeziumregel | | 8-902-problem-set-4 |
 | the nearer / farther galaxy | het dichterbij gelegen / het verder weg gelegen stelsel | never "het dichtere stelsel" (= denser) | 8-902-problem-set-4 |
+
+## Additions (Account A, 2026-12-04, 8.08 Problem Sets 3 and 4)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| transfer matrix; tricritical point; bisection | de transfermatrix; het trikritieke punt; de bisectie | | 8-08-problem-set-3 |
+| quartic / fourth-order coefficient | de vierdemachtscoëfficiënt | never "vierdeordecoëfficiënt" | 8-08-problem-set-3 |
+| hysteresis window; equilibrium density; seeds (nucleation) | het hysteresevenster; de evenwichtsdichtheid; de kiemen | | 8-08-problem-set-3 |
+| boiling curve | de kooklijn | never "de kookkromme" | 8-08-problem-set-3 |
+| dates (of MIT's sheet) | de datums | not "de data" | 8-08-problem-set-3 |
+| species (of particle); Gibbs–Duhem relation; square-root law | de deeltjessoort; de relatie van Gibbs en Duhem; de wortelwet | besluit 2 | 8-08-problem-set-4 |
