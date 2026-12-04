@@ -4255,7 +4255,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 
 ## Additions (Account B, 2026-12-04, 8.962)
 
-8.962 General Relativity (Year V), Lectures 1 to 6. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
+8.962 General Relativity (Year V), Lectures 1 to 8. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4284,3 +4284,14 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | dot product / scalar product | het inproduct where the English says "dot product"; het scalair product where it says "scalar product" (same operation; follow the English word) | | covariant-derivative-christoffel-metric |
 | coordinate differentials; tensor equation; global / local inertial frame; sanity check; hand-waving; perpetual motion machine | de coördinaatdifferentialen; de tensorvergelijking (ze/haar); het globale / het lokale inertiaalstelsel; de plausibiliteitscontrole; "niet streng (hand-waving)"; het perpetuum mobile | | covariant-derivative-christoffel-metric |
 | Pound–Rebka experiment; Leibniz rule; Christoffel symbol; covariant derivative; parallel transport; gravitational redshift | het experiment van Pound en Rebka; de regel van Leibniz; het Christoffelsymbool (het/zijn); de covariante afgeleide; het parallel transport; de gravitationele roodverschuiving | | covariant-derivative-christoffel-metric |
+| tangent space; tangent plane; tangent vectors | de raakruimte (mv. raakruimten); het raakvlak; de raakvectoren | | equivalence-principle-local-lorentz-frames |
+| Riemann curvature tensor; curvature tensor; Riemann curvature; Riemann tensor | de Riemannkrommingstensor; de krommingstensor; de Riemannkromming; de Riemanntensor (follow the English word) | | equivalence-principle-local-lorentz-frames |
+| curvature scale; Lorentz group; Lie transport | de krommingsschaal; de Lorentzgroep; het Lietransport (no hyphen, decision 1; "via Lietransport overgebracht", never "Lie-getransporteerd") | | equivalence-principle-local-lorentz-frames |
+| parallel axiom; uniform acceleration; uniform gravity; geostationary orbit | het parallellenaxioma (the main list's parallellenpostulaat where the English says "postulate"); de eenparige versnelling; homogene zwaartekracht; de geostationaire baan | | equivalence-principle-local-lorentz-frames |
+| constraints; degrees of freedom / freedoms; gravitational energy; patchwork | de voorwaarden; de vrijheidsgraden / de vrijheden; de gravitatie-energie; de lappendeken (no bracket) | | equivalence-principle-local-lorentz-frames |
+| no single frame; reduce to (laws of physics) | "niet één stelsel voor alles" (never "geen enkel stelsel"); "overgaan in" (never "teruggaan tot") | review error | equivalence-principle-local-lorentz-frames |
+| boost | *boost* in italics in the body, explained at first use (as 8.033); plain in quiz and flashcards | | equivalence-principle-local-lorentz-frames |
+| weight (of a tensor density); Jacobian; mixed tensor; symmetrised covariant derivative | het gewicht (weight; not decision 24's force), bracket straight after "gewicht"; de jacobiaan; de gemengde tensor; de gesymmetriseerde covariante afgeleide | | parallel-transport-lie-derivative-killing |
+| counting argument; adapted coordinates; flow velocity; fluid dynamics; script L; constant of the motion | de telredenering; aangepaste coördinaten; de stroomsnelheid; de stromingsleer; een schrijfletter L (no bracket); de bewegingsconstante | | parallel-transport-lie-derivative-killing |
+| sphere / ball; unit speed; converse; generates (a field that generates rotations) | de bol for both (context decides); eenheidssnelheid; de omkering; voortbrengen | | parallel-transport-lie-derivative-killing |
+| (a parameter) runs evenly along (a curve); the offending term | "loopt gelijkmatig langs de kromme op" (never "telt af"); "de storende term" | review finding | parallel-transport-lie-derivative-killing |
