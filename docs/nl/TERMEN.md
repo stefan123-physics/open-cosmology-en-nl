@@ -4259,7 +4259,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
-| one-form | de één-vorm / de één-vormen where the English spells "one-form"; "1-vorm" only where the English has "1-form" | decision 14 writes "de 1-vorm", but the number check counts the digit (as "viervector" for "four-vector"); for the owner to confirm | basis-vectors-metric-four-momentum |
+| one-form | de één-vorm / de één-vormen where the English spells "one-form"; "1-vorm" only where the English has "1-form" | decision 14 writes "de 1-vorm", but the number check counts the digit (as "viervector" for "four-vector"); for the owner to confirm; confirmed by the owner 2026-12-04 (decision 14 to be updated by Account A) | basis-vectors-metric-four-momentum |
 | 4-vector, 4-velocity, 4-momentum, 4-acceleration; 3-momentum | 4-vector, de 4-snelheid, de 4-impuls, de 4-versnelling (digit as in the English, Account A's 8.033 rule); de 3-impuls (three-momentum) | | basis-vectors-metric-four-momentum |
 | null / lightlike | lichtachtig (one Dutch word for both; bracket "(null)") | decision 14 | basis-vectors-metric-four-momentum |
 | geometric viewpoint; geometric object; spacetime diagram; representation | het meetkundige gezichtspunt; het meetkundig(e) object; het ruimtetijddiagram; de representatie | | spacetime-geometric-viewpoint |
