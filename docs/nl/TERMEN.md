@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 24 (all lessons) and Problem Sets 1 to 8 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 24 and Problem Sets 1 to 9, so all of 8.06 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3788,5 +3788,10 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | head-on approach; incident flux; thin target | een frontale nadering; de invallende flux; het dunne doelwit | | 8-06-problem-set-8 |
 | electric constant (ε₀) | de elektrische veldconstante | never "elektrische constante" | 8-06-problem-set-8 |
 | "away from (a value)"; "near (a value)" | ver van; rond | never "weg van" | 8-06-problem-set-8 |
+| Heisenberg Hamiltonian (spin model) | de hamiltoniaan van het Heisenbergmodel | never "Heisenberghamiltoniaan" (8.05 uses that for the Heisenberg picture) | 8-06-problem-set-9 |
+| exchange term / force / integral / constant / density; swap | de uitwisselingsterm / -kracht / -integraal / -constante / -dichtheid; verwisselen / de verwisseling | | 8-06-problem-set-9 |
+| direct term / integral; orbital Hamiltonian / state / part | de directe term / integraal; de baanhamiltoniaan / de baantoestand / het baandeel | | 8-06-problem-set-9 |
+| singly / doubly occupied; neighbouring values (differing by one); a state of its own | enkelvoudig / dubbel bezet; opeenvolgende waarden; een afzonderlijke toestand | | 8-06-problem-set-9 |
+| mean square distance; Maxwell–Boltzmann statistics; dot product | het gemiddelde kwadraat van de afstand; de statistiek van Maxwell en Boltzmann; het scalair product (uninflected, the site's fixed form) | | 8-06-problem-set-9 |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
