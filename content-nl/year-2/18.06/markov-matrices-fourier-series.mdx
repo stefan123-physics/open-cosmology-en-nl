@@ -1,0 +1,142 @@
+---
+translatedFrom: "33d84df3e363"
+status: reviewed
+title: Markovmatrices en reeksen van Fourier
+summary: "Een Markovmatrix heeft elementen ≥ 0 en elke kolom telt op tot 1, en dat geldt ook voor al haar machten. Dan is λ = 1 een eigenwaarde: de kolommen van A − I tellen op tot nul, dus de rijen van A − I tellen op tot de nulrij, (1, 1, …, 1) ligt in de nulruimte van (A − I)ᵀ, en A − I is singulier. (A en Aᵀ hebben altijd dezelfde eigenwaarden, want det(A − λI) = det(Aᵀ − λI).) De andere eigenwaarden hebben |λ| ≤ 1, gewoonlijk < 1, dus uₖ = Aᵏu₀ nadert de stationaire toestand c₁x₁, de eigenvector bij λ = 1, waarvan de componenten niet negatief zijn. Voor het 3 × 3-voorbeeld van Strang is die eigenvector (0,6; 33; 0,7). In zijn bevolkingsmodel blijft 0,9 van Californië en verhuist 0,1, blijft 0,8 van Massachusetts en verhuist 0,2: eigenwaarden 1 en 0,7, en 1000 mensen die in Massachusetts beginnen, gaan naar 2000/3 en 1000/3. Tweede onderwerp: in een orthonormale basis q₁, …, qₙ zijn de coëfficiënten van v = x₁q₁ + ⋯ + xₙqₙ eenvoudig xᵢ = qᵢᵀv (x = Qᵀv). Reeksen van Fourier doen hetzelfde in een ruimte van functies: f(x) = a₀ + a₁cos x + b₁sin x + a₂cos 2x + ⋯, met het inproduct ∫₀^(2π) f(x)g(x) dx, waarin de sinussen en cosinussen orthogonaal zijn; vermenigvuldigen met cos x en integreren geeft a₁ = (1/π)∫₀^(2π) f(x)cos x dx."
+quiz:
+  - question: "Waarom is $\\lambda = 1$ altijd een eigenwaarde van een Markovmatrix $A$?"
+    choices: ["Omdat haar elementen positief zijn", "Omdat de kolommen van $A - I$ optellen tot nul, zodat haar rijen afhankelijk zijn en $A - I$ singulier is", "Omdat $A$ symmetrisch is", "Omdat $\\det A = 1$"]
+    explanation: "De rijen van $A - I$ optellen geeft de nulrij: $(1, \\dots, 1)$ ligt in de nulruimte van $(A - I)^T$. Een vierkante matrix met afhankelijke rijen is singulier."
+  - question: "Een Markovmatrix heeft de eigenwaarden $1$ en $0.4$, met $x_1 = (1, 3)$. Waar gaat $u_k = A^ku_0$ heen als $u_0 = (100, 300)$?"
+    choices: ["Naar nul", "Hij blijft op $(100, 300)$, en dat is al de stationaire toestand"
+, "Naar $(300, 100)$", "Hij groeit onbegrensd"]
+    explanation: "$(100, 300) = 100x_1$ is zuiver eigenvector bij $\\lambda = 1$, dus $Au_0 = u_0$ bij elke stap."
+  - question: "$v = x_1q_1 + \\cdots + x_nq_n$ met $q_1, \\dots, q_n$ orthonormaal. Wat is $x_2$?"
+    choices: ["$q_2^Tv$", "$v^Tv$", "$1/(q_2^Tq_2)$", "De tweede component van $v$"]
+    explanation: "Neem het inproduct met $q_2$: elke term behalve $x_2q_2^Tq_2 = x_2$ geeft nul."
+  - question: "Welke formule geeft in de reeks van Fourier van $f$ op $[0, 2\\pi]$ de coëfficiënt $a_1$, de hoeveelheid $\\cos x$?"
+    choices: ["$\\int_0^{2\\pi} f(x)\\cos x\\,dx$", "$\\frac{1}{\\pi}\\int_0^{2\\pi} f(x)\\cos x\\,dx$", "$\\frac{1}{2\\pi}\\int_0^{2\\pi} f(x)\\,dx$", "$f(0)$"]
+    explanation: "Vermenigvuldig met $\\cos x$ en integreer: alleen $a_1\\int_0^{2\\pi}\\cos^2x\\,dx = \\pi a_1$ blijft over. De derde keuze is $a_0$, het gemiddelde."
+flashcards:
+  - front: "Markovmatrix"
+    back: "Alle elementen $\\ge 0$, elke kolom telt op tot 1. Dan is $\\lambda = 1$ een eigenwaarde en hebben alle andere $|\\lambda| \\le 1$."
+  - front: "Stationaire toestand van $u_{k+1} = Au_k$ (Markov)"
+    back: "$u_k \\to c_1x_1$: de eigenvector bij $\\lambda = 1$, zo geschaald dat het totaal van $u_0$ behouden blijft. Zijn componenten zijn niet negatief."
+  - front: "Eigenwaarden van $A^T$"
+    back: "Dezelfde als die van $A$, omdat $\\det(A^T - \\lambda I) = \\det(A - \\lambda I)$. De eigenvectoren verschillen."
+  - front: "Coëfficiënten in een orthonormale basis"
+    back: "$x_i = q_i^Tv$, dat wil zeggen $x = Q^{-1}v = Q^Tv$."
+  - front: "Fouriercoëfficiënt $a_1$"
+    back: "$a_1 = \\frac{1}{\\pi}\\int_0^{2\\pi} f(x)\\cos x\\,dx$, want $\\int_0^{2\\pi}\\cos^2x\\,dx = \\pi$ en de andere termen zijn orthogonaal op $\\cos x$."
+leadsTo:
+  - "Symmetrische matrices: reële eigenwaarden en orthonormale eigenvectoren, de eigenschap waarop reeksen van Fourier steunen."
+---
+
+Twee toepassingen (transcript, pagina 1). Eerst **Markovmatrices** (Markov matrices), de toepassing van eigenwaarden (eigenvalues), waarin de belangrijke eigenwaarde 1 is. Daarna, als de tijd het toelaat, **reeksen van Fourier** (Fourier series), een toepassing van [orthonormale bases](/courses/18-06/orthogonal-matrices-gram-schmidt) (orthonormal bases) uit het hoofdstuk over projecties (projections).
+
+## Wat een Markovmatrix is
+
+Strang verzint een typisch voorbeeld, met de kolommen $(0.1, 0.2, 0.7)$, $(0.01, 0.99, 0)$ en $(0.3, 0.3, 0.4)$ (pagina 1):
+
+<Formula label="De Markovmatrix van Strang" tex="A = \begin{pmatrix} 0.1 & 0.01 & 0.3 \\ 0.2 & 0.99 & 0.3 \\ 0.7 & 0 & 0.4 \end{pmatrix}" cite="reading1" at="p. 1" />
+
+Twee eigenschappen maken haar een Markovmatrix (pagina 1):
+
+1. elk element (entry) is $\geq 0$: Markovmatrices komen van kansen (probabilities), en die zijn nooit negatief;
+2. elke kolom (column) telt op tot $1$.
+
+Beide eigenschappen blijven gelden na kwadrateren, dus alle machten (powers) $A^k$ zijn ook Markovmatrices (pagina's 1–2).
+
+## Eigenwaarde 1 en de stationaire toestand
+
+Bij de differentiaalvergelijkingen (differential equations) van het vorige college kwam de stationaire toestand (steady state) voort uit $\lambda = 0$, omdat $e^{0t} = 1$ (pagina 2). Bij machten sterft een eigenwaarde nul meteen uit; hier is de eigenwaarde die ertoe doet $\lambda = 1$ (pagina 2). De belangrijkste feiten (pagina's 2–4):
+
+- $\lambda = 1$ is een eigenwaarde, gevonden zonder determinant;
+- elke andere eigenwaarde heeft $|\lambda| \leq 1$, en op uitzonderingsgevallen na $|\lambda| < 1$; geen enkele is groter dan 1;
+- de eigenvector $x_1$ bij $\lambda = 1$ heeft geen negatieve componenten (components), als $\lambda = 1$ niet herhaald is (dit deel bewijst Strang niet, pagina 9).
+
+Met $u_0 = c_1x_1 + c_2x_2 + \cdots$ (zoals altijd aangenomen: een volledig stel eigenvectoren) (pagina 3):
+
+<Formula label="Naar de stationaire toestand" tex="u_k = A^ku_0 = c_1\,1^k\,x_1 + c_2\lambda_2^kx_2 + \cdots \;\to\; c_1x_1" cite="reading1" at="p. 3" />
+
+Alle termen met $|\lambda| < 1$ gaan naar nul, en de stationaire toestand is het $x_1$-deel van $u_0$ (pagina 3).
+
+**Waarom $\lambda = 1$** (pagina's 4–6). Trek $I$ af: de diagonaal van het voorbeeld wordt $-0.9$, $-0.01$, $-0.6$. Elke kolom van $A - I$ telt nu op tot nul, en de bewering is dat $A - I$ singulier (singular) is (pagina 4). Kijk niet naar een determinant, maar naar de rijen: alle drie de rijen optellen geeft de nulrij, dus de rijen zijn afhankelijk en de vierkante matrix is singulier (pagina's 5–6). Anders gezegd: $(1, 1, 1)$ ligt in de nulruimte (nullspace) van $(A - I)^T$, de linkernulruimte (left nullspace; pagina 6).
+
+**$A$ en $A^T$ hebben dezelfde eigenwaarden** (pagina's 7–8). De determinant van een matrix is gelijk aan die van haar getransponeerde (transpose; eigenschap 10), en $(\lambda I)^T = \lambda I$:
+
+<Formula label="Dezelfde eigenwaarden voor de getransponeerde" tex="\det(A - \lambda I) = \det\big((A - \lambda I)^T\big) = \det(A^T - \lambda I)" cite="reading1" at="pp. 7–8" />
+
+Dus $1$ is een eigenwaarde van $A^T$, met eigenvector $(1, 1, 1)$, en daarom ook van $A$, maar met een andere eigenvector: de nulruimte van $A - I$, niet haar linkernulruimte (pagina 8). Voor het voorbeeld vindt Strang hem ter plekke: $0.6$ en $0.7$ maken de laatste rij nul ($0.42 - 0.42$), en dan vraagt de eerste rij, $-0.54 + 0.21 + 0.01y = 0$, dat $y = 33$ (pagina's 8–9):
+
+<Formula label="Eigenvector van de stationaire toestand" tex="x_1 = \begin{pmatrix} 0.6 \\ 33 \\ 0.7 \end{pmatrix}" cite="reading1" at="pp. 8–9" />
+
+Alles positief, zoals de theorie voorspelt (pagina's 8–9). (Strang verwacht eerst een component 3300 en verbetert dat dan in 33.)
+
+## Verhuizen tussen twee toestanden
+
+Waar komen Markovmatrices vandaan? Het voorbeeld van Strang: de bevolking van Californië en die van Massachusetts, waarbij elk jaar dezelfde fracties verhuizen (pagina's 9–10). De elementen zijn kansen om te verhuizen of te blijven, dus ze liggen tussen 0 en 1, en elke kolom telt op tot 1 omdat iedereen meegeteld wordt: de totale bevolking blijft behouden (pagina 10). Elk jaar blijft $0.9$ van Californië en verhuist $0.1$ naar Massachusetts; $0.8$ van Massachusetts blijft en $0.2$ verhuist naar Californië (pagina's 10–11):
+
+<Formula label="Bevolkingsmodel" tex="\begin{pmatrix} u_{\text{Cal}} \\ u_{\text{Mass}} \end{pmatrix}_{k+1} = \begin{pmatrix} 0.9 & 0.2 \\ 0.1 & 0.8 \end{pmatrix}\begin{pmatrix} u_{\text{Cal}} \\ u_{\text{Mass}} \end{pmatrix}_k" cite="reading1" at="pp. 10–11" />
+
+Strang wijst op de grote beperking: bij elke stap werkt dezelfde matrix (pagina 10). Begin met $0$ in Californië en $1000$ in Massachusetts (pagina 11). Na één stap is de bevolking $200$ en $800$, en het totaal blijft voorgoed $1000$ (pagina's 11–12).
+
+De eigenwaarden zijn $1$ en, uit het spoor (trace) $1.7$, $0.7$; de determinant $0.72 - 0.02 = 0.7$ klopt daarmee (pagina's 12–13). $A - I$ geeft $x_1 = (2, 1)$, positief, en $A - 0.7I$ geeft $x_2 = (-1, 1)$ (pagina's 13–14). Afstemmen op de begintoestand $u_0 = (0, 1000)$ geeft (pagina 14):
+
+<Formula label="Bevolking na $k$ jaar" tex="u_k = \frac{1000}{3}\,1^k\begin{pmatrix} 2 \\ 1 \end{pmatrix} + \frac{2000}{3}\,(0.7)^k\begin{pmatrix} -1 \\ 1 \end{pmatrix}" cite="reading1" at="p. 14" />
+
+Het deel met $0.7^k$ verdwijnt, en de bevolking nadert $\frac{2000}{3} \approx 667$ in Californië en $\frac{1000}{3} \approx 333$ in Massachusetts (pagina's 13–14).
+
+Veel toepassingen en andere leerboeken, bijvoorbeeld in de elektrotechniek, gebruiken rijvectoren (row vectors) en vermenigvuldigen van links. Ze werken met de getransponeerde, en dan tellen de **rijen** op tot één (pagina 15).
+
+## Ontwikkelen in een orthonormale basis
+
+Vóór Fourier eerst een opmerking over projecties met een orthonormale basis $q_1, \dots, q_n$ van de $n$-dimensionale ruimte (pagina 15). Elke $v$ is een combinatie (pagina's 15–16):
+
+<Formula label="Ontwikkeling" tex="v = x_1q_1 + x_2q_2 + \cdots + x_nq_n" cite="reading1" at="pp. 15–16" />
+
+Om $x_1$ te vinden, neem je van beide kanten het inproduct (dot product) met $q_1$: alle termen behalve de eerste geven nul, en $q_1^Tq_1 = 1$ (pagina 16):
+
+<Formula label="Coëfficiënt in een orthonormale basis" tex="x_1 = q_1^Tv" cite="reading1" at="p. 16" />
+
+In de taal van matrices is $Qx = v$, dus $x = Q^{-1}v = Q^Tv$, en de eerste component is $q_1^Tv$ (pagina 17).
+
+## Reeksen van Fourier
+
+Reeksen van Fourier zijn gebouwd op dezelfde orthogonaliteit (orthogonality; pagina 18). Een functie wordt geschreven als (pagina 18)
+
+<Formula label="Reeks van Fourier" tex="f(x) = a_0 + a_1\cos x + b_1\sin x + a_2\cos 2x + b_2\sin 2x + \cdots" cite="reading1" at="p. 18" />
+
+Het idee van Joseph Fourier was om in een ruimte van functies te werken: vectoren worden functies, en de basis $1, \cos x, \sin x, \cos 2x, \sin 2x, \dots$ is oneindig, omdat de ruimte oneindigdimensionaal (infinite-dimensional) is (pagina 18). Het werkt omdat deze functies orthogonaal (orthogonal) zijn (pagina 19).
+
+Voor vectoren is $v^Tw = v_1w_1 + \cdots + v_nw_n$. Voor functies vermenigvuldig je $f(x)g(x)$ bij elke $x$ en, omdat er een continuüm van $x$'en is, integreer je in plaats van op te tellen (pagina's 19–20). De sinussen en cosinussen hebben periode (period) $2\pi$, dus $f(x) = f(x + 2\pi)$ en het interval loopt van $0$ tot $2\pi$ (pagina 20):
+
+<Formula label="Inproduct van functies" tex="f^Tg = \int_0^{2\pi} f(x)\,g(x)\,dx" cite="reading1" at="p. 20" />
+
+Bijvoorbeeld $\int_0^{2\pi}\sin x\cos x\,dx = \left[\tfrac12\sin^2x\right]_0^{2\pi} = 0$, en goniometrische identiteiten (trigonometric identities) geven hetzelfde voor elk ander paar (pagina 20). (Strang noemt de basis orthonormaal; strikt genomen is ze orthogonaal, want $\int\cos^2x\,dx = \pi$, niet 1, en daarom verschijnt hieronder $\frac1\pi$; de constante functie heeft $\int_0^{2\pi}1\,dx = 2\pi$, en daarom is $a_0$ het gemiddelde.) De constante $a_0$ is de gemiddelde waarde (average value) van $f$ (pagina 21). Doe voor $a_1$ hetzelfde als bij vectoren: vermenigvuldig met $\cos x$ en integreer. Alles valt weg op één term na (pagina 21):
+
+<Formula label="Eerste Fouriercoëfficiënt" tex="\int_0^{2\pi} f(x)\cos x\,dx = a_1\int_0^{2\pi}\cos^2x\,dx = \pi a_1, \qquad a_1 = \frac{1}{\pi}\int_0^{2\pi} f(x)\cos x\,dx" cite="reading1" at="p. 21" />
+
+Dit is de klassieke formule voor Fouriercoëfficiënten (Fourier coefficients); Strang noemt haar "de beroemde formule van Euler", of misschien die van Fourier. Het is precies een ontwikkeling in een orthogonale basis (pagina 21). Meer over reeksen van Fourier staat in de [inleiding tot reeksen van Fourier](/courses/18-03/fourier-series-introduction) van 18.03.
+
+<WorkedExample title="Een Markovketen en een Fouriercoëfficiënt">
+<Problem>
+(a) Elk jaar blijft $0.6$ van de leden van club P en stapt $0.4$ over naar club Q; $0.7$ van club Q blijft en $0.3$ stapt over naar P. Begin met $700$ in P en niemand in Q. Bepaal $u_k$ en de stationaire toestand. (b) Bepaal $a_1$ voor $f(x) = (1 + \cos x)^2$ met de formule, en controleer het door $f$ uit te werken.
+</Problem>
+<Step title="(a) Matrix en eigenwaarden">
+$A = \begin{pmatrix} 0.6 & 0.3 \\ 0.4 & 0.7 \end{pmatrix}$: de kolommen tellen op tot 1. De eigenwaarden zijn $1$ en, uit het spoor $1.3$, $0.3$. $A - I = \begin{pmatrix} -0.4 & 0.3 \\ 0.4 & -0.3 \end{pmatrix}$ geeft $x_1 = (3, 4)$; $A - 0.3I = \begin{pmatrix} 0.3 & 0.3 \\ 0.4 & 0.4 \end{pmatrix}$ geeft $x_2 = (1, -1)$.
+</Step>
+<Step title="(a) Oplossing">
+$c_1(3, 4) + c_2(1, -1) = (700, 0)$: de vergelijkingen optellen geeft $7c_1 = 700$, dus $c_1 = 100$ en $c_2 = 400$. Dan is $u_k = 100(3, 4) + 400(0.3)^k(1, -1)$. Controle: $u_1 = (300 + 120, 400 - 120) = (420, 280)$, en rechtstreeks $A(700, 0) = (420, 280)$. Stationaire toestand: $(300, 400)$.
+</Step>
+<Step title="(b) Fouriercoëfficiënt">
+$(1 + \cos x)^2\cos x = \cos x + 2\cos^2x + \cos^3x$. Over $[0, 2\pi]$ zijn de integralen van $\cos x$ en $\cos^3x$ nul en is $\int 2\cos^2x\,dx = 2\pi$, dus $a_1 = 2\pi/\pi = 2$. Controle: $(1 + \cos x)^2 = 1 + 2\cos x + \cos^2x = \frac32 + 2\cos x + \frac12\cos 2x$, met als coëfficiënt van $\cos x$ inderdaad $2$ (en $a_0 = \frac32$ is het gemiddelde).
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Markov: elementen $\geq 0$, kolommen tellen op tot 1. Dan is $\lambda = 1$ een eigenwaarde (de rijen van $A - I$ tellen op tot nul) en hebben de andere $|\lambda| \leq 1$.
+- $A^ku_0 \to c_1x_1$, de niet-negatieve eigenvector bij $\lambda = 1$; het totaal blijft behouden.
+- $A$ en $A^T$ hebben dezelfde eigenwaarden.
+- Orthonormale basis: $x_i = q_i^Tv$. Fourier: functies als vectoren, $\int_0^{2\pi} fg\,dx$ als inproduct, $a_1 = \frac1\pi\int_0^{2\pi} f\cos x\,dx$.

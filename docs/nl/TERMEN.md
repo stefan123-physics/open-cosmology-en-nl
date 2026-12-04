@@ -3502,3 +3502,18 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | second-difference matrix | de matrix van tweede differenties | never the hyphenated "tweede-differentiematrix" | positive-definite-matrices-minima |
 | major / middle / minor axis | de lange / middelste / korte as | settles the "?" of the main list for 18.06 | positive-definite-matrices-minima |
 | lopsided football | een ongelijkmatig platgedrukte rugbybal | all three axes differ | positive-definite-matrices-minima |
+
+## Additions (Account A, 2026-12-04, 18.06 Lecture 24 and Sets 7 and 8)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| handedness (of a box) | de oriëntatie | with rechtshandig / linkshandig as in cramers-rule-inverse-volume | 18-06-problem-set-7 |
+| sheared | afgeschoven | as 18.02's "de afschuiving (shear)" | 18-06-problem-set-7 |
+| closed form | de gesloten vorm | | 18-06-problem-set-7 |
+| recurrence | de recursie | | 18-06-problem-set-7 |
+| shift (of eigenvalues) | de verschuiving | | 18-06-problem-set-7 |
+| elementary matrix | de elementaire matrix | | 18-06-problem-set-7 |
+| region (P, Q) | de regio | | markov-matrices-fourier-series |
+| fitting the initial condition | "afstemmen op de begintoestand" | neither "fitten" (data) nor "aanpassen" | markov-matrices-fourier-series |
+| move (club members between groups) | overstappen | never "verhuizen" | markov-matrices-fourier-series |
+| bold heading with a term-and-lecture bracket | put the term last in the heading | "Inverse, volume en de regel van Cramer (Cramer's rule; college 20)" | 18-06-problem-set-7 |

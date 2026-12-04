@@ -1,0 +1,1171 @@
+---
+translatedFrom: "02ef47ad65eb"
+status: reviewed
+title: "Opgavenset 7: determinanten, eigenwaarden en machten van een matrix"
+summary: "Acht eigen opgaven bij college 18 tot en met 22: de regels die de determinant definiëren, een determinant via eliminatie, via de grote formule en via cofactoren, een familie tridiagonale determinanten, de inverse uit cofactoren en de regel van Cramer, oppervlakten en volumes, eigenwaarden en eigenvectoren met een verschuiving en een parameter, machten van een matrix uit haar diagonalisatie, en een recursie en wanneer een matrix met een herhaalde eigenwaarde te diagonaliseren is."
+---
+
+Deze set oefent vijf lessen: [eigenschappen van determinanten](/courses/18-06/properties-of-determinants) (college 18), [formules voor de determinant en cofactoren](/courses/18-06/determinant-formulas-cofactors) (college 19), [de regel van Cramer, de inverse matrix en volume](/courses/18-06/cramers-rule-inverse-volume) (college 20), [eigenwaarden en eigenvectoren](/courses/18-06/eigenvalues-and-eigenvectors) (college 21) en [diagonaliseren en machten van A](/courses/18-06/diagonalization-and-powers) (college 22). Differentiaalvergelijkingen en Markovmatrices horen bij Opgavenset 8, symmetrische en positief definiete matrices bij Opgavenset 9.
+
+De opgavensets van MIT voor 18.06 geven oefeningen op uit een leerboek dat niet open gelicentieerd is, dus deze set bestaat uit eigen opgaven bij dezelfde colleges, in de volgorde van de colleges van MIT. Er is geen opgave van MIT of uit het leerboek gebruikt: elke matrix en elk getal hieronder is van ons, en dat geldt ook voor de hints en de uitwerkingen. De formules komen uit de lessen en uit de transcripten van de colleges die ze citeren.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ of kies daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Geef een getal als antwoord in 3 significante cijfers (significant figures) en houd er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+Een getalvak wil een decimaal getal, geen breuk of wortel: schrijf $0.75$, niet $3/4$. Een getalvak accepteert elke waarde die hoogstens $0.01$ van de exacte waarde afwijkt, of hoogstens $0.005$ als de exacte waarde in grootte onder 1 ligt, dus geef minstens drie decimalen als het antwoord geen geheel getal is. Een matrix kun je niet typen: een vak vraagt naar een determinant, één element (entry) of cofactor, een eigenwaarde (eigenvalue), een component, een aantal, een oppervlakte of een volume, of je kiest uit een lijst. De elementen worden genummerd per rij, dan per kolom, beginnend bij 1 (dus $C_{12}$ is de cofactor in de eerste rij, tweede kolom).
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `6*5^k + k/2`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `^` voor een macht.
+
+Sommige onderdelen vragen je iets aan te tonen. Die hebben geen antwoordvak: schrijf je redenering op, open dan de uitwerking en beoordeel jezelf. MIT geeft voor deze opgaven geen punten: de punten hier (in totaal 100) en hun verdeling over de onderdelen zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je nodig hebt uit de lessen
+
+**Eigenschappen van determinanten** (college 18). Drie regels definiëren de determinant van een $n \times n$-matrix: $\det I = 1$ (pagina's 1–2); twee rijen verwisselen keert het teken om (pagina's 2–3); en de determinant is lineair in elke rij afzonderlijk, met de andere rijen vast: een factor in één rij komt ervoor te staan, en een som in één rij splitst de determinant in twee (pagina's 3–4). Hij is niet lineair in de hele matrix (pagina's 4–5). Uit deze regels volgt: een veelvoud van een rij van een andere rij aftrekken laat de determinant ongewijzigd (pagina 8), dus hij is het product van de pivotelementen (pivots), met een minteken bij een oneven aantal rijverwisselingen (row exchanges; pagina 11); een driehoeksmatrix (triangular matrix) heeft het product van haar diagonaal als determinant (pagina's 10–11). Verdere regels:
+
+<Formula label="Producten, inversen, veelvouden en getransponeerden" tex="\det AB = (\det A)(\det B), \qquad \det A^{-1} = \frac{1}{\det A}, \qquad \det 2A = 2^n\det A, \qquad \det A^T = \det A" cite="reading1" at="pp. 15–18" />
+
+**Formules en cofactoren** (college 19). De grote formule (big formula) is een som van $n!$ termen (pagina's 10–11). Elke term is een product van $n$ elementen, één uit elke rij en elke kolom; rij voor rij gelezen vormen hun kolomnummers een permutatie (permutation) van $1, \dots, n$, en de term heeft een plusteken bij een even permutatie, een minteken bij een oneven. De cofactor $C_{ij}$ is $(-1)^{i+j}$ keer de determinant van orde $n - 1$ die overblijft na het weglaten van rij $i$ en kolom $j$ (pagina's 20–21), en bij ontwikkeling naar een willekeurige rij geldt
+
+<Formula label="Cofactorformule" tex="\det A = a_{i1}C_{i1} + a_{i2}C_{i2} + \cdots + a_{in}C_{in}" cite="reading2" at="p. 21" />
+
+**Inverse, volume en de regel van Cramer** (Cramer's rule; college 20). Met $C$ de matrix van cofactoren is
+
+<Formula label="Inverse uit cofactoren" tex="A^{-1} = \frac{1}{\det A}\,C^T, \qquad AC^T = (\det A)\,I" cite="reading3" at="pp. 2–5" />
+
+en de oplossing van $Ax = b$ is $x_j = \det B_j/\det A$, waarin $B_j$ de matrix $A$ is met kolom $j$ vervangen door $b$ (pagina's 11–13). Het volume van het blok (box) waarvan de ribben (edges) de rijen van een $3 \times 3$-matrix zijn, is $|\det A|$ (pagina's 14–16), en voor een driehoek met de hoekpunten $(x_1, y_1)$, $(x_2, y_2)$, $(x_3, y_3)$ geldt:
+
+<Formula label="Oppervlakte van een driehoek" tex="\text{oppervlakte} = \frac{1}{2}\left|\det\begin{pmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{pmatrix}\right|" cite="reading3" at="pp. 23–24" />
+
+(Strang schrijft de determinant op en zegt dat de driehoek de helft van een parallellogram is; de factor $\frac12$ is hier in de formule opgenomen, zoals in de les.)
+
+**Eigenwaarden** (college 21). $Ax = \lambda x$ met $x \neq 0$ vraagt dat $A - \lambda I$ singulier (singular) is:
+
+<Formula label="Karakteristieke vergelijking" tex="\det(A - \lambda I) = 0" cite="reading4" at="p. 10" />
+
+Elke eigenvector vind je dan in de nulruimte (nullspace) van $A - \lambda I$ (pagina's 10–11). De eigenwaarden tellen op tot het spoor (trace; pagina 8) en hun product is de determinant (pagina 20); voor $2 \times 2$ is de vergelijking $\lambda^2 - (\operatorname{trace})\lambda + \det A = 0$ (pagina 14). $3I$ optellen telt $3$ op bij elke eigenwaarde en houdt de eigenvectoren gelijk (pagina 17), en hetzelfde geldt voor elk veelvoud van $I$. Een driehoeksmatrix heeft haar eigenwaarden op de diagonaal (pagina's 24–25), en een herhaalde eigenwaarde (repeated eigenvalue) kan met te weinig eigenvectoren komen (pagina's 25–26).
+
+**Machten en diagonaliseren** (diagonalisation; college 22). Met $n$ onafhankelijke eigenvectoren in de kolommen van $S$ en de eigenwaarden in de diagonaalmatrix (diagonal matrix) $\Lambda$:
+
+<Formula label="Diagonaliseren en machten" tex="A = S\Lambda S^{-1}, \qquad A^k = S\Lambda^kS^{-1}" cite="reading5" at="pp. 4–7" />
+
+Schrijf voor een differentievergelijking (difference equation) $u_{k+1} = Au_k$ de begintoestand $u_0$ als een combinatie van eigenvectoren; elk deel wordt bij elke stap met zijn eigen eigenwaarde vermenigvuldigd:
+
+<Formula label="Oplossing via eigenvectoren" tex="u_0 = c_1x_1 + \cdots + c_nx_n \quad\Rightarrow\quad u_k = A^ku_0 = c_1\lambda_1^kx_1 + \cdots + c_n\lambda_n^kx_n" cite="reading5" at="pp. 14–15" />
+
+Verschillende eigenwaarden garanderen $n$ onafhankelijke eigenvectoren (pagina 9). Voor een herhaalde eigenwaarde telt de algebraïsche multipliciteit (algebraic multiplicity) hoe vaak ze een wortel van de karakteristieke veelterm (characteristic polynomial) is, en de meetkundige multipliciteit (geometric multiplicity) hoeveel onafhankelijke eigenvectoren ze heeft (de dimensie van de nulruimte van $A - \lambda I$); als die twee verschillen, is $A$ niet te diagonaliseren (pagina's 12–13). College 22 maakt van de regel van Fibonacci een stelsel van eerste orde met de matrix $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$, die werkt op een vector van twee opeenvolgende Fibonaccigetallen (Fibonacci numbers; pagina 18).
+
+## Opgave 1
+
+<Exercise id="p1" title="Regels zonder formule" points={12}>
+
+$A$ is een $4 \times 4$-matrix met $\det A = -2$. Haar elementen zijn niet gegeven: gebruik alleen de regels van college 18.
+
+<Part label="a" points={4}>
+
+Bepaal $\det(3A)$.
+
+<Hint>
+
+De matrix met $3$ vermenigvuldigen vermenigvuldigt elk van haar rijen met $3$. Hoe vaak komt er een factor voor de determinant te staan?
+
+</Hint>
+
+<Answer id="p1-a" label="$\det(3A) =$" value="-162" tolerance="0.01" calc="p1-a" />
+
+<Solution>
+
+**Het idee.** Lineariteit in elke rij (eigenschap 3 van college 18) haalt een factor $3$ uit elk van de vier rijen.
+
+<Step title="De factoren">
+
+<Formula label="Een $4 \times 4$-matrix verdrievoudigen" tex="\det(3A) = 3^4\det A = 81 \cdot (-2) = -162" cite="mit" at="Problem 1(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Voor $A = I$ (een $4 \times 4$-eenheidsmatrix) is $3I$ diagonaal met vier elementen $3$, met als product $81 = 3^4$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Bepaal $\det\left(A^3(2A)^{-1}\right)$.
+
+<Hint>
+
+Splits de determinant van het product in een product van determinanten, en behandel daarna de inverse en de factor $2$ één voor één.
+
+</Hint>
+
+<Answer id="p1-b" label="$\det\left(A^3(2A)^{-1}\right) =$" value="0.25" tolerance="0.005" calc="p1-b" />
+
+<Solution>
+
+**Het idee.** De productregel, de regel voor de inverse en de regel voor een veelvoud, samen gebruikt.
+
+<Step title="De stukken">
+
+$\det A^3 = (\det A)^3 = -8$. $\det(2A) = 2^4\det A = -32$, dus $\det(2A)^{-1} = -\frac{1}{32}$. Samen:
+
+<Formula label="Het product" tex="\det\left(A^3(2A)^{-1}\right) = (-8)\cdot\left(-\tfrac{1}{32}\right) = \tfrac14 = 0.25" cite="mit" at="Problem 1(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+$A^3(2A)^{-1} = \frac12A^3A^{-1} = \frac12A^2$, en $\det\left(\frac12A^2\right) = \left(\frac12\right)^4(\det A)^2 = \frac{4}{16} = 0.25$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+De matrix $B$ wordt in drie stappen uit $A$ gemaakt: verwissel rij 1 en 4; tel daarna $7$ keer rij 2 op bij rij 3; vermenigvuldig daarna rij 2 met $-3$. Bepaal $\det B$.
+
+<Hint>
+
+Neem de stappen één voor één: wat doet elke soort rijbewerking (row operation) met de determinant?
+
+</Hint>
+
+<Answer id="p1-c" label="$\det B =$" value="-6" tolerance="0.01" calc="p1-c" />
+
+<Solution>
+
+**Het idee.** Een verwisseling keert het teken om (eigenschap 2), een veelvoud van een andere rij optellen verandert niets (eigenschap 5), en een factor in één rij komt ervoor te staan (eigenschap 3).
+
+<Step title="Stap voor stap">
+
+Na de verwisseling is de determinant $+2$; $7$ keer rij 2 optellen bij rij 3 laat hem op $2$; rij 2 met $-3$ vermenigvuldigen geeft $-6$.
+
+</Step>
+
+<Step title="Controle">
+
+Elke stap is een vermenigvuldiging met een elementaire matrix (elementary matrix) $E$, met $\det E = -1$, $1$ en $-3$: $(-3)(1)(-1)(-2) = -6$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Welk van deze getallen is **niet** te bepalen uit alleen $\det A = -2$?
+
+<Hint>
+
+Probeer twee diagonaalmatrices met dezelfde determinant en vergelijk.
+
+</Hint>
+
+<Answer id="p1-d" label="Het is niet te bepalen voor"
+  choices={["de determinant van $A^5$", "de determinant van $-A$", "de determinant van $A^TA^{-1}$", "de determinant van $A + I$"]} answer={3} />
+
+<Solution>
+
+**Het idee.** De determinant is lineair in elke rij, niet in de hele matrix: voor $\det(A + B)$ bestaat geen regel.
+
+<Step title="De getallen die wel te bepalen zijn">
+
+$\det A^5 = (-2)^5 = -32$; $\det(-A) = (-1)^4\det A = -2$; $\det(A^TA^{-1}) = (-2)\cdot\left(-\frac12\right) = 1$.
+
+</Step>
+
+<Step title="Het getal dat niet te bepalen is">
+
+De diagonaalmatrices met de elementen $(-2, 1, 1, 1)$ en $(-1, 2, 1, 1)$ hebben allebei determinant $-2$. $I$ optellen geeft de diagonalen $(-1, 2, 2, 2)$ en $(0, 3, 2, 2)$, met de determinanten $-8$ en $0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Eén determinant, drie manieren" points={14}>
+
+Neem de matrix
+
+<Formula label="De matrix van opgave 2" tex="M = \begin{pmatrix} 0 & 3 & 0 & 1 \\ 2 & 1 & 0 & 0 \\ 0 & 0 & 4 & 1 \\ 1 & 0 & 2 & 0 \end{pmatrix}" cite="mit" at="Problem 2 (our own problem)" />
+
+<Part label="a" points={4}>
+
+Bepaal $\det M$ via eliminatie (elimination).
+
+<Hint>
+
+Op de eerste pivotpositie staat een nul, dus begin met een rijverwisseling, en onthoud wat die met het teken doet.
+
+</Hint>
+
+<Hint>
+
+Maak na de verwisseling de eerste kolom onder het pivotelement nul, dan de tweede en de derde. Breuken verschijnen alleen in de laatste rij.
+
+</Hint>
+
+<Answer id="p2-a" label="$\det M =$" value="8" tolerance="0.01" calc="p2-a" />
+
+<Solution>
+
+**Het idee.** Elimineer tot een bovendriehoeksmatrix, vermenigvuldig de pivotelementen, en verander het teken één keer voor de ene verwisseling (transcript van college 18, pagina 11).
+
+<Step title="Eliminatie">
+
+Verwissel rij 1 en 2: de rijen zijn $(2, 1, 0, 0)$, $(0, 3, 0, 1)$, $(0, 0, 4, 1)$, $(1, 0, 2, 0)$. Rij 4 min $\frac12$ rij 1 geeft $(0, -\frac12, 2, 0)$. $\frac16$ van rij 2 erbij optellen geeft $(0, 0, 2, \frac16)$. $\frac12$ van rij 3 aftrekken laat $(0, 0, 0, \frac16 - \frac12) = (0, 0, 0, -\frac13)$ over.
+
+</Step>
+
+<Step title="De pivotelementen">
+
+<Formula label="Determinant van $M$ via pivotelementen" tex="\det M = -\left(2 \cdot 3 \cdot 4 \cdot \left(-\tfrac13\right)\right) = -(-8) = 8" cite="mit" at="Problem 2(a) (our own solution)" />
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Hoeveel van de $24$ termen van de grote formule voor $\det M$ zijn niet nul?
+
+<Hint>
+
+Elke term gebruikt één element uit elke rij en elke kolom. Begin bij een rij met weinig elementen die niet nul zijn, en kijk wat elke keuze daar afdwingt in de andere rijen.
+
+</Hint>
+
+<Answer id="p2-b" label="Aantal termen die niet nul zijn:" value="2" tolerance="0.01" calc="p2-b" />
+
+<Solution>
+
+**Het idee.** Nullen verkleinen het aantal van $n!$ termen (transcript van college 19, pagina 16): volg de elementen die niet nul zijn, rij voor rij.
+
+<Step title="De zoektocht">
+
+Als rij 2 kolom 1 gebruikt, moet rij 4 kolom 3 gebruiken (haar enige andere element dat niet nul is), gebruikt rij 3 dan kolom 4, en rij 1 kolom 2: de term $3 \cdot 2 \cdot 1 \cdot 2 = 12$ uit de posities $(1, 2)$, $(2, 1)$, $(3, 4)$, $(4, 3)$. Als rij 2 kolom 2 gebruikt, moet rij 1 kolom 4 gebruiken, rij 3 kolom 3 en rij 4 kolom 1: de term $1 \cdot 1 \cdot 4 \cdot 1 = 4$ uit de posities $(1, 4)$, $(2, 2)$, $(3, 3)$, $(4, 1)$. Er is geen andere mogelijkheid, dus twee termen zijn niet nul.
+
+</Step>
+
+<Step title="Hun tekens">
+
+De kolomvolgorde $(2, 1, 4, 3)$ vraagt twee verwisselingen: plus. De volgorde $(4, 2, 3, 1)$ vraagt één verwisseling (kolom 1 en 4): min. Dus $\det M = 12 - 4 = 8$, zoals in onderdeel (a).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Bepaal de cofactor $C_{43}$ van $M$ (rij 4, kolom 3).
+
+<Hint>
+
+Laat rij 4 en kolom 3 weg, neem de $3 \times 3$-determinant die overblijft, en geef die het teken van het schaakbord van tekens (checkerboard of signs) op die positie.
+
+</Hint>
+
+<Answer id="p2-c" label="$C_{43} =$" value="6" tolerance="0.01" calc="p2-c" />
+
+<Solution>
+
+**Het idee.** $C_{ij} = (-1)^{i+j}$ keer de kleinere determinant (transcript van college 19, pagina's 20–21).
+
+<Step title="De minor">
+
+<Formula label="De cofactor $C_{43}$" tex="C_{43} = (-1)^{4+3}\begin{vmatrix} 0 & 3 & 1 \\ 2 & 1 & 0 \\ 0 & 0 & 1 \end{vmatrix} = -\left(1 \cdot \begin{vmatrix} 0 & 3 \\ 2 & 1 \end{vmatrix}\right) = -(0 - 6) = 6" cite="mit" at="Problem 2(c) (our own solution)" />
+
+(De $3 \times 3$-determinant is ontwikkeld naar zijn laatste rij, die één element heeft dat niet nul is.)
+
+</Step>
+
+<Step title="Controle">
+
+Ontwikkel je de $3 \times 3$-determinant in plaats daarvan naar zijn eerste kolom, waarin alleen het element $2$ in rij 2 niet nul is, dan is hij $-2 \cdot (3 \cdot 1 - 1 \cdot 0) = -6$, dus opnieuw $C_{43} = 6$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Controleer $\det M$ nog een keer met de cofactorformule naar rij 4. Je hebt nog één cofactor nodig, $C_{41}$.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je controle op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Rij 4 heeft maar twee elementen die niet nul zijn, dus er zijn maar twee cofactoren nodig.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Ontwikkel naar een rij met veel nullen.
+
+<Step title="De andere cofactor">
+
+$C_{41} = (-1)^{5}\begin{vmatrix} 3 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 4 & 1 \end{vmatrix}$. In zijn middelste kolom is het enige element dat niet nul is de $4$, met teken $-$: de $3 \times 3$-determinant is $-4\begin{vmatrix} 3 & 1 \\ 1 & 0 \end{vmatrix} = -4 \cdot (-1) = 4$, dus $C_{41} = -4$.
+
+</Step>
+
+<Step title="De ontwikkeling">
+
+<Formula label="Cofactoren naar rij 4" tex="\det M = 1 \cdot C_{41} + 0 + 2 \cdot C_{43} + 0 = 1 \cdot (-4) + 2 \cdot 6 = 8" cite="mit" at="Problem 2(d) (our own solution)" />
+
+De drie methoden komen overeen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een familie tridiagonale determinanten" points={12}>
+
+Noem voor elke $n$ de volgende $n \times n$-matrix $T_n$: $3$ op de hoofddiagonaal (main diagonal), $1$ op de diagonaal er direct boven, $2$ op de diagonaal er direct onder en verder nullen. Noem $D_n = \det T_n$.
+
+<Formula label="De matrices van opgave 3" tex="T_n = \begin{pmatrix} 3 & 1 & & & \\ 2 & 3 & 1 & & \\ & \ddots & \ddots & \ddots & \\ & & 2 & 3 & 1 \\ & & & 2 & 3 \end{pmatrix}" cite="mit" at="Problem 3 (our own problem)" />
+
+<Part label="a" points={3}>
+
+Bepaal $D_3$.
+
+<Hint>
+
+Gebruik de formule voor $3 \times 3$, of cofactoren naar de eerste rij.
+
+</Hint>
+
+<Answer id="p3-a" label="$D_3 =$" value="15" tolerance="0.01" calc="p3-a" />
+
+<Solution>
+
+**Het idee.** Een $3 \times 3$-determinant met cofactoren naar rij 1.
+
+<Step title="Cofactoren">
+
+<Formula label="De determinant $D_3$" tex="D_3 = \begin{vmatrix} 3 & 1 & 0 \\ 2 & 3 & 1 \\ 0 & 2 & 3 \end{vmatrix} = 3(9 - 2) - 1(6 - 0) + 0 = 21 - 6 = 15" cite="mit" at="Problem 3(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Eliminatie: het eerste pivotelement is $3$. Rij 2 min $\frac23$ rij 1 laat het tweede pivotelement $3 - \frac23 = \frac73$ over. Rij 3 min $\frac67$ van de nieuwe rij 2 laat het derde pivotelement $3 - \frac67 = \frac{15}{7}$ over. Het product is $3 \cdot \frac73 \cdot \frac{15}{7} = 15$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Cofactoren naar de eerste rij geven een regel $D_n = 3D_{n-1} - qD_{n-2}$ voor $n \geq 3$. Bepaal het getal $q$, en laat zien waarom de regel geldt (die stap heeft geen vak).
+
+<Hint>
+
+Het hoekelement $3$ vermenigvuldigt een determinant die je kent. Het element $1$ ernaast vermenigvuldigt min een determinant waarvan de eerste kolom één element heeft dat niet nul is: ontwikkel die naar zijn eerste kolom.
+
+</Hint>
+
+<Answer id="p3-b" label="$q =$" value="2" tolerance="0.01" calc="p3-b" />
+
+<Solution>
+
+**Het idee.** Dezelfde twee stappen met cofactoren als bij de tridiagonale (tridiagonal) matrix van enen uit college 19 (transcript, pagina's 26–27), met andere getallen.
+
+<Step title="De twee cofactoren">
+
+Rij 1 en kolom 1 van $T_n$ weglaten laat $T_{n-1}$ over: de hoek geeft $3D_{n-1}$. Rij 1 en kolom 2 weglaten laat een matrix over met als eerste kolom $(2, 0, \dots, 0)$; met het teken $(-1)^{1+2} = -1$ draagt het element $1$ bij met $-1 \cdot \det(\ldots)$. Ontwikkeld naar die eerste kolom blijft alleen de $2$ over, en zijn rij en kolom weglaten laat $T_{n-2}$ over. Dus
+
+<Formula label="De recursie" tex="D_n = 3D_{n-1} - 1 \cdot 2\,D_{n-2} = 3D_{n-1} - 2D_{n-2}" cite="mit" at="Problem 3(b) (our own solution)" />
+
+en $q = 2$, het product van de twee getallen naast de diagonaal.
+
+</Step>
+
+<Step title="Controle">
+
+$3D_2 - 2D_1 = 21 - 6 = 15 = D_3$, zoals in onderdeel (a).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Bepaal $D_n$ als formule in $n$.
+
+<Hint>
+
+Bereken de eerste vijf determinanten met de regel van onderdeel (b) en kijk naar de verschillen tussen buren.
+
+</Hint>
+
+<Answer id="p3-c" label="$D_n =$" expr="2^(n+1) - 1"
+  vars={{ n: [1, 10] }} names={{ n: "n" }}
+  mistakes={[
+    { expr: "2^n - 1", hint: "Die formule geeft 1 voor n = 1, maar D₁ = 3. Controleer je formule met D₁ en D₂." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De regel is te herschrijven als een regel voor de verschillen, die eenvoudig verdubbelen.
+
+<Step title="De verschillen">
+
+Trek $D_{n-1}$ af van beide kanten van de regel: $D_n - D_{n-1} = 2D_{n-1} - 2D_{n-2} = 2(D_{n-1} - D_{n-2})$. Het eerste verschil is $D_2 - D_1 = 7 - 3 = 4 = 2^2$, dus het verschil dat bij $D_n$ eindigt, is $2^n$. Ze optellen geeft:
+
+<Formula label="De gesloten vorm" tex="D_n = 3 + 2^2 + 2^3 + \cdots + 2^n = 1 + 2 + 2^2 + \cdots + 2^n = 2^{n+1} - 1" cite="mit" at="Problem 3(c) (our own solution)" />
+
+(De $3$ is $1 + 2$, en een som van de machten van 2 van $1$ tot $2^n$ is $2^{n+1} - 1$.) In de taal van college 22 is dit een differentievergelijking, en $1$ en $2$ zijn de eigenwaarden van haar matrix $\begin{pmatrix} 3 & -2 \\ 1 & 0 \end{pmatrix}$.
+
+</Step>
+
+<Step title="Controle">
+
+De regel geeft $3 \cdot 15 - 2 \cdot 7 = 31$ voor $n = 4$ en $3 \cdot 31 - 2 \cdot 15 = 63$ voor $n = 5$; de formule geeft $2^5 - 1 = 31$ en $2^6 - 1 = 63$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De inverse uit cofactoren en de regel van Cramer" points={14}>
+
+Neem de matrix en het rechterlid (right-hand side)
+
+<Formula label="Het stelsel van opgave 4" tex="N = \begin{pmatrix} 3 & 1 & 0 \\ 2 & 3 & 1 \\ 4 & 2 & 1 \end{pmatrix}, \qquad b = \begin{pmatrix} 5 \\ 0 \\ 5 \end{pmatrix}" cite="mit" at="Problem 4 (our own problem)" />
+
+<Part label="a" points={3}>
+
+Bepaal $\det N$.
+
+<Hint>
+
+Cofactoren naar de eerste rij: de nul bespaart één term.
+
+</Hint>
+
+<Answer id="p4-a" label="$\det N =$" value="5" tolerance="0.01" calc="p4-a" />
+
+<Solution>
+
+**Het idee.** De cofactorformule naar rij 1.
+
+<Step title="Cofactoren">
+
+<Formula label="Determinant van $N$" tex="\det N = 3(3 - 2) - 1(2 - 4) + 0 = 3 + 2 = 5" cite="mit" at="Problem 4(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Eliminatie: rij 2 min $\frac23$ rij 1 geeft $(0, \frac73, 1)$; rij 3 min $\frac43$ rij 1 geeft $(0, \frac23, 1)$; daarna laat rij 3 min $\frac27$ rij 2 het getal $1 - \frac27 = \frac57$ over. Pivotelementen $3 \cdot \frac73 \cdot \frac57 = 5$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal met cofactoren het element van $N^{-1}$ in rij 2, kolom 3.
+
+<Hint>
+
+$N^{-1} = C^T/\det N$. Welke cofactor staat in rij 2, kolom 3 van $C^T$?
+
+</Hint>
+
+<Answer id="p4-b" label="Het element $(2, 3)$ van $N^{-1}$ is" value="-0.6" tolerance="0.005" calc="p4-b" />
+
+<Solution>
+
+**Het idee.** In de inverse staat de cofactormatrix getransponeerd (transcript van college 20, pagina's 1–3): in rij 2, kolom 3 van $N^{-1}$ staat $C_{32}$.
+
+<Step title="De cofactor">
+
+Laat rij 3 en kolom 2 van $N$ weg:
+
+<Formula label="De cofactor $C_{32}$" tex="C_{32} = (-1)^{3+2}\begin{vmatrix} 3 & 0 \\ 2 & 1 \end{vmatrix} = -3, \qquad (N^{-1})_{23} = \frac{C_{32}}{\det N} = -\frac35 = -0.6" cite="mit" at="Problem 4(b) (our own solution)" />
+
+(De cofactor $C_{23}$ is $-2$: neem je die in plaats daarvan, dan krijg je $-0.4$, het element van $C/\det N$, en dat is niet de inverse.)
+
+</Step>
+
+<Step title="Controle">
+
+Rij 2 van $N^{-1}$ is $(C_{12}, C_{22}, C_{32})/5 = (2, 3, -3)/5$. Vermenigvuldigd met de drie kolommen van $N$ geeft die rij $(6 + 6 - 12)/5 = 0$, $(2 + 9 - 6)/5 = 1$ en $(0 + 3 - 3)/5 = 0$: de tweede rij van $I$, zoals $N^{-1}N = I$ vraagt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Los $Nx = b$ op naar $x_1$ met de regel van Cramer. Geef $\det B_1$ en $x_1$.
+
+<Hint>
+
+$B_1$ is $N$ met de eerste kolom vervangen door $b$.
+
+</Hint>
+
+<Answer id="p4-c-det" label="$\det B_1 =$" value="10" tolerance="0.01" calc="p4-c-det" />
+
+<Answer id="p4-c-x" label="$x_1 =$" value="2" tolerance="0.01" calc="p4-c-x" />
+
+<Solution>
+
+**Het idee.** De regel van Cramer, $x_j = \det B_j/\det A$ (transcript van college 20, pagina's 11–13).
+
+<Step title="De determinant">
+
+<Formula label="Cramer voor $x_1$" tex="\det B_1 = \begin{vmatrix} 5 & 1 & 0 \\ 0 & 3 & 1 \\ 5 & 2 & 1 \end{vmatrix} = 5(3 - 2) - 1(0 - 5) + 0 = 10, \qquad x_1 = \frac{10}{5} = 2" cite="mit" at="Problem 4(c) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Dezelfde regel, met de tweede en daarna de derde kolom vervangen door $b$, geeft twee determinanten die allebei $-5$ zijn, dus $x = (2, -1, -1)$. Dan is $Nx = (6 - 1, 4 - 3 - 1, 8 - 2 - 1) = (5, 0, 5) = b$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Laat zien dat rij 1 van $N$ keer de cofactoren van rij 3 de uitkomst $0$ geeft, en leg uit waarom dat zo moet zijn.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+De cofactoren van rij 3 worden vermenigvuldigd met de elementen van rij 1. Van welke matrix is die som de cofactorontwikkeling (cofactor expansion) naar rij 3?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Buiten de diagonaal van $AC^T = (\det A)I$ staan ontwikkelingen van matrices met twee gelijke rijen (transcript van college 20, pagina's 7–9).
+
+<Step title="De getallen">
+
+$C_{31} = \begin{vmatrix} 1 & 0 \\ 3 & 1 \end{vmatrix} = 1$, $C_{32} = -3$ (onderdeel b), $C_{33} = \begin{vmatrix} 3 & 1 \\ 2 & 3 \end{vmatrix} = 7$. Dan is $3 \cdot 1 + 1 \cdot (-3) + 0 \cdot 7 = 0$.
+
+</Step>
+
+<Step title="De reden">
+
+De cofactoren van rij 3 hangen niet van rij 3 zelf af. Dus $3C_{31} + 1C_{32} + 0C_{33}$ is de cofactorontwikkeling, naar rij 3, van de matrix waarin rij 3 vervangen is door rij 1 van $N$. Die matrix heeft twee gelijke rijen, dus haar determinant is $0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Oppervlakten en volumes" points={12}>
+
+<Part label="a" points={3}>
+
+Bepaal de oppervlakte van de driehoek met de hoekpunten $(-2, 1)$, $(3, -1)$ en $(1, 4)$.
+
+<Hint>
+
+Gebruik de determinant met een kolom enen, of verschuif eerst één hoekpunt naar de oorsprong (origin).
+
+</Hint>
+
+<Answer id="p5-a" label="Oppervlakte:" value="10.5" tolerance="0.01" calc="p5-a" />
+
+<Solution>
+
+**Het idee.** De helft van de absolute waarde (absolute value) van de determinant met een kolom enen (transcript van college 20, pagina's 23–24).
+
+<Step title="De determinant">
+
+<Formula label="Oppervlakte van de driehoek" tex="\frac12\left|\det\begin{pmatrix} -2 & 1 & 1 \\ 3 & -1 & 1 \\ 1 & 4 & 1 \end{pmatrix}\right| = \frac12\left|-2(-1 - 4) - 1(3 - 1) + 1(12 + 1)\right| = \frac12 \cdot 21 = 10.5" cite="mit" at="Problem 5(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Verschuif $(-2, 1)$ naar de oorsprong: de andere hoekpunten worden $(5, -2)$ en $(3, 3)$. Het parallellogram op deze zijden heeft oppervlakte $|5 \cdot 3 - (-2) \cdot 3| = 21$, en de driehoek is daar de helft van.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Een blok in drie dimensies heeft vanuit één hoekpunt de ribben $u = (2, 1, 0)$, $v = (1, 3, 1)$ en $w = (0, 2, 4)$. Bepaal zijn volume.
+
+<Hint>
+
+Zet de ribben in de rijen van een matrix.
+
+</Hint>
+
+<Answer id="p5-b" label="Volume:" value="16" tolerance="0.01" calc="p5-b" />
+
+<Solution>
+
+**Het idee.** Het volume is de absolute waarde van de determinant van de ribbenmatrix (transcript van college 20, pagina's 14–16).
+
+<Step title="De determinant">
+
+<Formula label="Volume van het blok" tex="\begin{vmatrix} 2 & 1 & 0 \\ 1 & 3 & 1 \\ 0 & 2 & 4 \end{vmatrix} = 2(12 - 2) - 1(4 - 0) + 0 = 16" cite="mit" at="Problem 5(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Eliminatie: rij 2 min $\frac12$ rij 1 geeft $(0, \frac52, 1)$, en rij 3 min $\frac45$ van die rij laat het derde pivotelement $4 - \frac45 = \frac{16}{5}$ over. Het product van de pivotelementen is $2 \cdot \frac52 \cdot \frac{16}{5} = 16$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Elke ribbe wordt nu van rechts vermenigvuldigd met de matrix
+
+<Formula label="De matrix van opgave 5(c)" tex="T = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 3 & 0 \\ 1 & 0 & 1 \end{pmatrix}" cite="mit" at="Problem 5(c) (our own problem)" />
+
+dus de nieuwe ribben zijn de rijen $uT$, $vT$ en $wT$. Bepaal het volume van het nieuwe blok zonder de nieuwe ribben uit te rekenen.
+
+<Hint>
+
+Als $E$ de rijen $u$, $v$, $w$ heeft, welke matrix heeft dan de rijen $uT$, $vT$, $wT$?
+
+</Hint>
+
+<Answer id="p5-c" label="Nieuw volume:" value="48" tolerance="0.01" calc="p5-c" />
+
+<Solution>
+
+**Het idee.** De nieuwe ribbenmatrix is $ET$, en $\det(ET) = (\det E)(\det T)$.
+
+<Step title="De productregel">
+
+Ontwikkeld naar de middelste kolom is $\det T = 3\begin{vmatrix} 1 & 2 \\ 1 & 1 \end{vmatrix} = 3(1 - 2) = -3$. Dus
+
+<Formula label="Het nieuwe volume" tex="|\det(ET)| = |\det E|\,|\det T| = 16 \cdot 3 = 48" cite="mit" at="Problem 5(c) (our own solution)" />
+
+Het teken van $\det T$ zegt alleen dat het nieuwe blok de andere oriëntatie (handedness) heeft (transcript van college 20, pagina 16).
+
+</Step>
+
+<Step title="Controle">
+
+De nieuwe ribben zijn $uT = (2, 3, 4)$, $vT = (2, 9, 3)$ en $wT = (4, 6, 4)$, en $\det = 2(36 - 18) - 3(8 - 12) + 4(12 - 36) = 36 + 12 - 96 = -48$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Ga terug naar het blok van onderdeel (b), en vervang de ribbe $w$ door $w + 5u$. Wat gebeurt er met het volume?
+
+<Hint>
+
+Welke rijbewerking is dit, en wat doet die met een determinant?
+
+</Hint>
+
+<Answer id="p5-d" label="Het volume"
+  choices={["wordt met 6 vermenigvuldigd", "blijft hetzelfde", "wordt met 5 vermenigvuldigd", "wordt nul"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Een veelvoud van een rij optellen bij een andere rij laat de determinant ongewijzigd (eigenschap 5).
+
+<Step title="De regel">
+
+De ribbenmatrix krijgt rij 3 plus $5$ keer rij 1: haar determinant blijft $16$. In het plaatje ondergaat het blok een afschuiving (shear): de ribbe $w$ schuift in de richting van $u$, haar hoogte boven het zijvlak dat $u$ en $v$ opspannen blijft gelijk, en het volume dus ook.
+
+</Step>
+
+<Step title="Controle">
+
+$w + 5u = (10, 7, 4)$, en $\begin{vmatrix} 2 & 1 & 0 \\ 1 & 3 & 1 \\ 10 & 7 & 4 \end{vmatrix} = 2(12 - 7) - 1(4 - 10) + 0 = 10 + 6 = 16$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Eigenwaarden, een verschuiving en een grensgeval" points={14}>
+
+Neem de matrix
+
+<Formula label="De matrix van opgave 6" tex="G = \begin{pmatrix} 4 & 2 & 0 \\ 1 & 3 & 0 \\ -1 & 2 & 6 \end{pmatrix}" cite="mit" at="Problem 6 (our own problem)" />
+
+<Part label="a" points={4}>
+
+Bepaal de drie eigenwaarden van $G$.
+
+<Hint>
+
+Ontwikkel $\det(G - \lambda I)$ naar de kolom met twee nullen.
+
+</Hint>
+
+<Answer id="p6-a-1" label="De grootste eigenwaarde is" value="6" tolerance="0.01" calc="p6-a-1" />
+
+<Answer id="p6-a-2" label="De middelste eigenwaarde is" value="5" tolerance="0.01" calc="p6-a-2" />
+
+<Answer id="p6-a-3" label="De kleinste eigenwaarde is" value="2" tolerance="0.01" calc="p6-a-3" />
+
+<Solution>
+
+**Het idee.** De karakteristieke vergelijking (characteristic equation) $\det(G - \lambda I) = 0$ (transcript van college 21, pagina 10); door de derde kolom valt ze meteen in factoren uiteen.
+
+<Step title="De karakteristieke veelterm">
+
+In kolom 3 is alleen het element $6 - \lambda$ niet nul:
+
+<Formula label="Karakteristieke vergelijking van $G$" tex="\det(G - \lambda I) = (6 - \lambda)\begin{vmatrix} 4 - \lambda & 2 \\ 1 & 3 - \lambda \end{vmatrix} = (6 - \lambda)(\lambda^2 - 7\lambda + 10) = (6 - \lambda)(\lambda - 5)(\lambda - 2)" cite="mit" at="Problem 6(a) (our own solution)" />
+
+Dus de eigenwaarden zijn $6$, $5$ en $2$.
+
+</Step>
+
+<Step title="Controle">
+
+Som $6 + 5 + 2 = 13 = 4 + 3 + 6$, het spoor. Product $60$; en $\det G = 6(12 - 2) = 60$, ontwikkeld naar kolom 3.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Bepaal een eigenvector bij de kleinste eigenwaarde, zo geschaald dat zijn eerste component $4$ is. Geef zijn derde component.
+
+<Hint>
+
+Los $(G - \lambda I)x = 0$ op: de eerste twee rijen leggen de verhouding (ratio) van de eerste twee componenten vast, de derde rij legt daarna de laatste vast.
+
+</Hint>
+
+<Answer id="p6-b" label="De derde component is" value="3" tolerance="0.01" calc="p6-b" />
+
+<Solution>
+
+**Het idee.** De eigenvector ligt in de nulruimte van $G - 2I$ (transcript van college 21, pagina's 10–11).
+
+<Step title="De nulruimte">
+
+$G - 2I$ heeft de rijen $(2, 2, 0)$, $(1, 1, 0)$ en $(-1, 2, 4)$. De eerste twee zeggen $x_1 = -x_2$, dus $x = (4, -4, x_3)$. De derde: $-4 - 8 + 4x_3 = 0$, dus $x_3 = 3$.
+
+</Step>
+
+<Step title="Controle">
+
+$Gx = (16 - 8,\ 4 - 12,\ -4 - 8 + 18) = (8, -8, 6) = 2x$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Bepaal $\det(G - 4I)$ zonder een nieuwe determinant uit te rekenen.
+
+<Hint>
+
+Wat zijn de eigenwaarden van $G - 4I$, en wat geeft hun product?
+
+</Hint>
+
+<Answer id="p6-c" label="$\det(G - 4I) =$" value="-4" tolerance="0.01" calc="p6-c" />
+
+<Solution>
+
+**Het idee.** $4I$ aftrekken trekt $4$ af van elke eigenwaarde (transcript van college 21, pagina 17), en het product van de eigenwaarden is de determinant (pagina 20).
+
+<Step title="De verschoven eigenwaarden">
+
+$6 - 4 = 2$, $5 - 4 = 1$ en $2 - 4 = -2$, dus $\det(G - 4I) = 2 \cdot 1 \cdot (-2) = -4$.
+
+</Step>
+
+<Step title="Controle">
+
+$G - 4I$ heeft de rijen $(0, 2, 0)$, $(1, -1, 0)$, $(-1, 2, 2)$; ontwikkeld naar kolom 3 is $\det = 2\begin{vmatrix} 0 & 2 \\ 1 & -1 \end{vmatrix} = 2(0 - 2) = -4$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Neem voor een getal $t$
+
+<Formula label="De matrix van opgave 6(d)" tex="H = \begin{pmatrix} 1 & t \\ -2 & 3 \end{pmatrix}" cite="mit" at="Problem 6(d) (our own problem)" />
+
+Bepaal de grootste $t$ waarvoor beide eigenwaarden van $H$ reëel zijn. Zeg daarna wat de eigenvectoren van $H$ zijn bij die $t$.
+
+<Hint>
+
+De eigenwaarden zijn de oplossingen van $\lambda^2 - (\text{spoor})\lambda + \det H = 0$. Wanneer zijn de wortels van een kwadratische vergelijking (quadratic equation) reëel?
+
+</Hint>
+
+<Hint>
+
+Bepaal voor de eigenvectoren de eigenwaarde bij die $t$ en de rang (rank) van $H - \lambda I$.
+
+</Hint>
+
+<Answer id="p6-d-t" label="Reële eigenwaarden precies voor $t \leq$" value="0.5" tolerance="0.005" calc="p6-d-t" />
+
+<Answer id="p6-d-vec" label="Bij die waarde van $t$ zijn de eigenvectoren van $H$"
+  choices={["het hele vlak, zoals bij een veelvoud van I", "twee aparte lijnen door de oorsprong", "één enkele lijn door de oorsprong", "complex, niet reëel"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De wortels zijn reëel als het getal onder het wortelteken niet negatief is; in het grensgeval (borderline case) is de eigenwaarde herhaald, en een herhaalde eigenwaarde kan te weinig eigenvectoren meebrengen (transcript van college 21, pagina's 24–26).
+
+<Step title="Het grensgeval">
+
+Het spoor is $4$ en $\det H = 3 + 2t$, dus $\lambda = 2 \pm \sqrt{4 - (3 + 2t)} = 2 \pm \sqrt{1 - 2t}$. Reële wortels vragen $1 - 2t \geq 0$:
+
+<Formula label="Grensgeval $t$" tex="(\operatorname{trace})^2 - 4\det H = 16 - 4(3 + 2t) = 4 - 8t \geq 0 \quad\Leftrightarrow\quad t \leq \tfrac12" cite="mit" at="Problem 6(d) (our own solution)" />
+
+</Step>
+
+<Step title="De eigenvectoren bij $t = 1/2$">
+
+De eigenwaarde $2$ is herhaald. $H - 2I$ heeft de rijen $(-1, \frac12)$ en $(-2, 1)$: de tweede is twee keer de eerste, dus de rang is 1 en de nulruimte is één enkele lijn, door $(1, 2)$. $H$ heeft maar één lijn van eigenvectoren.
+
+</Step>
+
+<Step title="Controle">
+
+$H(1, 2) = (1 + 1, -2 + 6) = (2, 4) = 2 \cdot (1, 2)$. Voor $t = 0$ (onder het grensgeval) is $H$ een driehoeksmatrix met de eigenwaarden $1$ en $3$, reëel; voor $t = 1$ is het spoor $4$ en de determinant $5$, dus $\lambda^2 - 4\lambda + 5$ heeft geen reële wortels.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="Machten uit de eigenvectoren" points={12}>
+
+Neem de matrix
+
+<Formula label="De matrix van opgave 7" tex="K = \begin{pmatrix} 5 & -2 \\ 3 & 0 \end{pmatrix}" cite="mit" at="Problem 7 (our own problem)" />
+
+<Part label="a" points={3}>
+
+Bepaal de eigenwaarden van $K$.
+
+<Hint>
+
+Gebruik het spoor en de determinant.
+
+</Hint>
+
+<Answer id="p7-a-big" label="De grootste eigenwaarde is" value="3" tolerance="0.01" calc="p7-a-big" />
+
+<Answer id="p7-a-small" label="De kleinste eigenwaarde is" value="2" tolerance="0.01" calc="p7-a-small" />
+
+<Solution>
+
+**Het idee.** Voor $2 \times 2$ geldt $\lambda^2 - (\operatorname{trace})\lambda + \det = 0$.
+
+<Step title="De vergelijking">
+
+<Formula label="Eigenwaarden van $K$" tex="\lambda^2 - 5\lambda + 6 = (\lambda - 3)(\lambda - 2) = 0" cite="mit" at="Problem 7(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+$3 + 2 = 5$, het spoor; $3 \cdot 2 = 6 = 5 \cdot 0 - (-2) \cdot 3$, de determinant.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Diagonaliseer $K = S\Lambda S^{-1}$ en bepaal het element in rij 2, kolom 1 van $K^k$ als formule in $k$.
+
+<Hint>
+
+Bepaal bij elke eigenwaarde een eigenvector uit de nulruimte van $K - \lambda I$, zet ze in de kolommen van $S$, en inverteer de $2 \times 2$-matrix $S$.
+
+</Hint>
+
+<Hint>
+
+Het element dat je zoekt, is rij 2 van $S$, keer $\Lambda^k$, keer kolom 1 van $S^{-1}$.
+
+</Hint>
+
+<Answer id="p7-b" label="$(K^k)_{21} =$" expr="3^(k+1) - 3*2^k"
+  vars={{ k: [1, 8] }} names={{ k: "k" }}
+  mistakes={[
+    { expr: "3^(k+1) - 2^(k+1)", hint: "Dat is het element in rij 1, kolom 1. Gebruik voor rij 2 de tweede componenten van de eigenvectoren." }
+  ]} />
+
+<Solution>
+
+**Het idee.** $K^k = S\Lambda^kS^{-1}$ (transcript van college 22, pagina 7): alleen de eigenwaarden worden tot de macht verheven.
+
+<Step title="De eigenvectoren">
+
+$K - 3I$ heeft de rijen $(2, -2)$ en $(3, -3)$: eigenvector $(1, 1)$. $K - 2I$ heeft de rijen $(3, -2)$ en $(3, -2)$: eigenvector $(2, 3)$. Dus
+
+<Formula label="$K$ diagonaliseren" tex="S = \begin{pmatrix} 1 & 2 \\ 1 & 3 \end{pmatrix}, \qquad \Lambda = \begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}, \qquad S^{-1} = \begin{pmatrix} 3 & -2 \\ -1 & 1 \end{pmatrix}" cite="mit" at="Problem 7(b) (our own solution)" />
+
+($\det S = 3 - 2 = 1$, dus $S^{-1}$ is de cofactorformule van college 20 zonder deling.)
+
+</Step>
+
+<Step title="Het element">
+
+Rij 2 van $S\Lambda^k$ is $(3^k, 3 \cdot 2^k)$. Keer kolom 1 van $S^{-1}$, dat is $(3, -1)$:
+
+<Formula label="Het element $(2, 1)$ van $K^k$" tex="(K^k)_{21} = 3 \cdot 3^k - 3 \cdot 2^k = 3^{k+1} - 3 \cdot 2^k" cite="mit" at="Problem 7(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+$k = 1$: $9 - 6 = 3$, het element van $K$. $k = 2$: $27 - 12 = 15$, en rechtstreeks is rij 2 van $K$ keer kolom 1 van $K$ gelijk aan $3 \cdot 5 + 0 \cdot 3 = 15$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Begin bij $u_0 = (4, 5)$ en zet stappen met $u_{k+1} = Ku_k$. Bepaal de tweede component van $u_5$.
+
+<Hint>
+
+Schrijf $u_0 = c_1x_1 + c_2x_2$ met de eigenvectoren van onderdeel (b).
+
+</Hint>
+
+<Answer id="p7-c" label="De tweede component van $u_5$ is" value="582" tolerance="0.01" calc="p7-c" />
+
+<Solution>
+
+**Het idee.** Ontwikkel de begintoestand in eigenvectoren; elk deel wordt bij elke stap met zijn eigen eigenwaarde vermenigvuldigd (transcript van college 22, pagina's 14–15).
+
+<Step title="De ontwikkeling">
+
+$c_1(1, 1) + c_2(2, 3) = (4, 5)$: $c_1 + 2c_2 = 4$ en $c_1 + 3c_2 = 5$, dus $c_2 = 1$ en $c_1 = 2$. Dan
+
+<Formula label="De oplossing $u_k$" tex="u_k = 2 \cdot 3^k\begin{pmatrix} 1 \\ 1 \end{pmatrix} + 2^k\begin{pmatrix} 2 \\ 3 \end{pmatrix}, \qquad \text{tweede component van } u_5 = 2 \cdot 243 + 3 \cdot 32 = 486 + 96 = 582" cite="mit" at="Problem 7(c) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Stap voor stap, vijf keer met $K$ vermenigvuldigen: $(10, 12)$, $(26, 30)$, $(70, 78)$, $(194, 210)$ en $(550, 582)$. Voor grote $k$ neemt het deel met $3^k$ het over, en draait $u_k$ naar de richting $(1, 1)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 8
+
+<Exercise id="p8" title="Een recursie, en een matrix met een herhaalde eigenwaarde" points={10}>
+
+<Part label="a" points={2}>
+
+De getallen $g_k$ beginnen met $g_0 = 0$ en $g_1 = 5$, en elk volgend getal volgt de regel $g_{k+2} = g_{k+1} + 6g_k$. Schrijf de regel als $u_{k+1} = Au_k$ met $u_k = (g_{k+1}, g_k)$, zoals college 22 doet voor de Fibonaccigetallen (deze stap heeft geen vak). Naar welk getal gaat de verhouding $g_{k+1}/g_k$ voor grote $k$?
+
+<Hint>
+
+De tweede rij van $A$ kopieert alleen $g_{k+1}$. Bepaal daarna de eigenwaarden van $A$: welke bepaalt de groei?
+
+</Hint>
+
+<Answer id="p8-a" label="$g_{k+1}/g_k$ nadert" value="3" tolerance="0.01" calc="p8-a" />
+
+<Solution>
+
+**Het idee.** Net als bij de Fibonaccigetallen (transcript van college 22, pagina's 18–22) wint de eigenwaarde met de grootste absolute waarde.
+
+
+<Step title="De matrix en haar eigenwaarden">
+
+<Formula label="De recursie als stelsel" tex="A = \begin{pmatrix} 1 & 6 \\ 1 & 0 \end{pmatrix}, \qquad \lambda^2 - \lambda - 6 = (\lambda - 3)(\lambda + 2) = 0" cite="mit" at="Problem 8(a) (our own solution)" />
+
+De eigenwaarden zijn $3$ en $-2$. Omdat $|3| > |-2|$, neemt het deel met $3^k$ het over, en is elk getal ongeveer $3$ keer het vorige.
+
+</Step>
+
+<Step title="Controle">
+
+De eerste getallen zijn $0, 5, 5, 35, 65, 275, 665, 2315$, en $2315/665 \approx 3.48$, daarna $6305/2315 \approx 2.72$ en $20195/6305 \approx 3.20$: de verhouding schommelt boven en onder $3$ en komt steeds dichterbij, omdat het deel met $(-2)^k$ bij elke stap van teken wisselt terwijl het ten opzichte van $3^k$ krimpt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Bepaal $g_k$ voor $k = 12$ uit de eigenwaarden en eigenvectoren.
+
+<Hint>
+
+Eigenvectoren van de vorm $(\lambda, 1)$ maken de tweede rij van $A - \lambda I$ nul. Ontwikkel daarna $u_0 = (g_1, g_0)$ daarin.
+
+</Hint>
+
+<Answer id="p8-b" label="$g_k$ voor $k = 12$ (een geheel getal: typ al zijn cijfers):" value="527345" tolerance="0.01" calc="p8-b" />
+
+<Solution>
+
+**Het idee.** Ontwikkel $u_0$ in eigenvectoren en lees de tweede component van $u_k$ af.
+
+<Step title="De ontwikkeling">
+
+De eigenvectoren zijn $(3, 1)$ en $(-2, 1)$. $u_0 = (5, 0) = (3, 1) - (-2, 1)$, dus $c_1 = 1$ en $c_2 = -1$:
+
+<Formula label="De getallen $g_k$" tex="u_k = 3^k\begin{pmatrix} 3 \\ 1 \end{pmatrix} - (-2)^k\begin{pmatrix} -2 \\ 1 \end{pmatrix}, \qquad g_k = 3^k - (-2)^k" cite="mit" at="Problem 8(b) (our own solution)" />
+
+Dus voor $k = 12$: $531441 - 4096 = 527345$.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $k = 2$, $3$ en $4$ geeft de formule $9 - 4 = 5$, $27 + 8 = 35$ en $81 - 16 = 65$, net als de regel. Ga je met de regel door, dan zijn de getallen voor $k = 10$ en $k = 11$ gelijk aan $58025$ en $179195$, en voor $k = 12$ geeft de regel $179195 + 6 \cdot 58025 = 527345$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Neem voor een getal $h$
+
+<Formula label="De matrix van opgave 8(c)" tex="W = \begin{pmatrix} 2 & h & 1 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}" cite="mit" at="Problem 8(c) (our own problem)" />
+
+Bepaal voor $h = 4$ de meetkundige multipliciteit van de eigenwaarde $2$. Zeg daarna voor welke $h$ de matrix $W$ te diagonaliseren is.
+
+<Hint>
+
+$W$ is een driehoeksmatrix, dus haar eigenwaarden staan op de diagonaal. De meetkundige multipliciteit is de dimensie van de nulruimte van $W - 2I$: bepaal eerst haar rang.
+
+</Hint>
+
+<Answer id="p8-c-geo" label="Voor $h = 4$ is de meetkundige multipliciteit van $2$ gelijk aan" value="1" tolerance="0.01" calc="p8-c-geo" />
+
+<Answer id="p8-c-diag" label="$W$ is te diagonaliseren"
+  choices={["precies als $h = 0$", "precies als $h$ niet nul is", "voor elk reëel getal $h$", "voor geen enkele waarde van $h$"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De eigenwaarde $2$ staat twee keer op de diagonaal (algebraïsche multipliciteit 2); $W$ is alleen te diagonaliseren als ze ook twee onafhankelijke eigenvectoren heeft (transcript van college 22, pagina's 12–13).
+
+<Step title="De rang van $W - 2I$">
+
+$W - 2I$ heeft de rijen $(0, h, 1)$, $(0, 0, 0)$ en $(0, 0, 1)$. Voor $h \neq 0$ zijn de eerste en de derde rij onafhankelijk: rang $2$, dus de nulruimte heeft dimensie $3 - 2 = 1$. Voor $h = 4$ is de meetkundige multipliciteit $1$, minder dan $2$: $W$ is niet te diagonaliseren.
+
+</Step>
+
+<Step title="Het geval $h = 0$">
+
+Voor $h = 0$ zijn de eerste en de derde rij gelijk: rang $1$, en de nulruimte heeft dimensie $2$, opgespannen door $(1, 0, 0)$ en $(0, 1, 0)$. Met een eigenvector bij $3$, die $W - 3I$ geeft als $(1, 0, 1)$, zijn er drie onafhankelijke eigenvectoren, en is $W$ te diagonaliseren.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $h = 0$: $W(1, 0, 1) = (2 + 1, 0, 3) = 3 \cdot (1, 0, 1)$. Voor $h = 4$: $W(0, 1, 0) = (4, 2, 0)$, geen veelvoud van $(0, 1, 0)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

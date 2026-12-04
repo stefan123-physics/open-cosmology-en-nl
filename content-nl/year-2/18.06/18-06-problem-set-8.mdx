@@ -1,0 +1,1140 @@
+---
+translatedFrom: "0b979eaf2e64"
+status: reviewed
+title: "Opgavenset 8: differentiaalvergelijkingen, exp(At) en Markovmatrices"
+summary: "Zeven eigen opgaven bij college 23 en 24: een stelsel du/dt = Au oplossen uit zijn eigenwaarden en eigenvectoren, stabiliteit uit het spoor en de determinant, de matrixexponentiaal en de twee reeksen waarmee hij vergeleken wordt, een vergelijking van de derde orde geschreven als stelsel, een Markovketen met twee en een met drie toestanden en hun stationaire toestanden, en coëfficiënten in een orthonormale basis en in een reeks van Fourier."
+---
+
+Deze set oefent twee lessen: [differentiaalvergelijkingen en exp(At)](/courses/18-06/differential-equations-exp-at) (college 23) en [Markovmatrices en reeksen van Fourier](/courses/18-06/markov-matrices-fourier-series) (college 24). Eigenwaarden en diagonaliseren zelf horen bij Opgavenset 7; symmetrische en positief definiete matrices bij Opgavenset 9.
+
+De opgavensets van MIT voor 18.06 geven oefeningen op uit een leerboek dat niet open gelicentieerd is, dus deze set bestaat uit eigen opgaven bij dezelfde colleges, in de volgorde van de colleges van MIT. Er is geen opgave van MIT of uit het leerboek gebruikt: elke matrix en elk getal hieronder is van ons, en dat geldt ook voor de hints en de uitwerkingen. De formules komen uit de lessen en uit de transcripten van de colleges die ze citeren.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ of kies daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Geef een getal als antwoord in 3 significante cijfers (significant figures) en houd er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+Een getalvak wil een decimaal getal, geen breuk of wortel: schrijf $0.25$, niet $1/4$. Een getalvak accepteert elke waarde die hoogstens $0.01$ van de exacte waarde afwijkt, of hoogstens $0.005$ als de exacte waarde in grootte onder 1 ligt, dus geef minstens drie decimalen als het antwoord geen geheel getal is. Een matrix kun je niet typen: een vak vraagt naar een van haar elementen (entries), een eigenwaarde (eigenvalue), een coëfficiënt of een component, of je kiest uit een lijst. De elementen worden genummerd per rij, dan per kolom, beginnend bij 1 (dus $c_{12}$ staat in de eerste rij, tweede kolom).
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `4*exp(-t/2) + sqrt(t)` of `100*0.9^k`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `exp( )` voor de exponentiële functie (exponential function) en `^` voor een macht.
+
+Sommige onderdelen vragen je iets aan te tonen. Die hebben geen antwoordvak: schrijf je redenering op, open dan de uitwerking en beoordeel jezelf. MIT geeft voor deze opgaven geen punten: de punten hier (in totaal 100) en hun verdeling over de onderdelen zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je nodig hebt uit de lessen
+
+**Differentiaalvergelijkingen** (differential equations; college 23). Elke eigenwaarde $\lambda_i$ van $A$, met eigenvector $x_i$, geeft een zuivere exponentiële oplossing (pure exponential solution) van $du/dt = Au$, en de algemene oplossing (general solution) combineert ze; de constanten komen uit het begin, $Sc = u(0)$, met de eigenvectoren in de kolommen van $S$ (pagina's 13–14 van het transcript van college 23):
+
+<Formula label="Algemene oplossing" tex="u(t) = c_1e^{\lambda_1t}x_1 + c_2e^{\lambda_2t}x_2 + \cdots + c_ne^{\lambda_nt}x_n" cite="reading1" at="p. 5" />
+
+Elke oplossing gaat naar nul als elke eigenwaarde een negatief reëel deel (real part) heeft; één eigenwaarde $0$ en de andere met negatief reëel deel geeft een stationaire toestand (steady state); een positief reëel deel laat de oplossing exploderen (blow up; pagina's 9–10). Voor een $2 \times 2$-matrix tellen de eigenwaarden op tot het spoor (trace) en is hun product de determinant, dus
+
+<Formula label="Stabiliteit voor twee bij twee" tex="\operatorname{trace} = \lambda_1 + \lambda_2 < 0 \quad\text{en}\quad \det A = \lambda_1\lambda_2 > 0" cite="reading1" at="pp. 12–13" />
+
+De matrixexponentiaal (matrix exponential) is gedefinieerd door zijn reeks, die voor elke $A$ en $t$ convergeert; met $n$ onafhankelijke eigenvectoren is hij opgebouwd uit $S$ en de diagonaalmatrix $\Lambda$, en $u(t) = e^{At}u(0)$:
+
+<Formula label="De matrixexponentiaal" tex="e^{At} = I + At + \frac{(At)^2}{2} + \frac{(At)^3}{6} + \cdots = Se^{\Lambda t}S^{-1}" cite="reading1" at="pp. 15–20" />
+
+De meetkundige reeks (geometric series) convergeert alleen als elke eigenwaarde van $At$ in grootte onder 1 ligt (pagina 18):
+
+<Formula label="Meetkundige reeks" tex="(I - At)^{-1} = I + At + (At)^2 + (At)^3 + \cdots" cite="reading1" at="pp. 17–18" />
+
+Een vergelijking van de tweede orde (second-order equation) $y'' + by' + ky = 0$ wordt een stelsel van de eerste orde voor $u = (y', y)$: de vergelijking in de bovenste rij, de triviale vergelijking $y' = y'$ eronder. Hogere ordes werken op dezelfde manier, met enen direct onder de diagonaal (pagina 23):
+
+<Formula label="Vorm van de eerste orde" tex="\frac{d}{dt}\begin{pmatrix} y' \\ y \end{pmatrix} = \begin{pmatrix} -b & -k \\ 1 & 0 \end{pmatrix}\begin{pmatrix} y' \\ y \end{pmatrix}" cite="reading1" at="p. 23" />
+
+**Markovmatrices** (Markov matrices; college 24). Een Markovmatrix heeft geen negatieve elementen en elke kolom telt op tot 1. Dan is $\lambda = 1$ een eigenwaarde, hebben de andere $|\lambda| \leq 1$ (op uitzonderingsgevallen na $|\lambda| < 1$), en naderen de machten de stationaire toestand $c_1x_1$ (pagina's 2–4 van het transcript van college 24):
+
+<Formula label="Naar de stationaire toestand" tex="u_k = A^ku_0 = c_1\,1^k\,x_1 + c_2\lambda_2^kx_2 + \cdots \;\to\; c_1x_1" cite="reading2" at="p. 3" />
+
+Een matrix en haar getransponeerde (transpose) hebben dezelfde eigenwaarden:
+
+<Formula label="Dezelfde eigenwaarden voor de getransponeerde" tex="\det(A - \lambda I) = \det(A^T - \lambda I)" cite="reading2" at="pp. 7–8" />
+
+**Orthonormale bases en reeksen van Fourier** (orthonormal bases, Fourier series; college 24). Als $q_1, \dots, q_n$ orthonormaal zijn en $v = x_1q_1 + \cdots + x_nq_n$, haalt een inproduct (dot product) met $q_i$ één coëfficiënt eruit (pagina's 15–16):
+
+<Formula label="Coëfficiënt in een orthonormale basis" tex="x_i = q_i^Tv" cite="reading2" at="p. 16" />
+
+Functies op $[0, 2\pi]$ hebben het inproduct $\int_0^{2\pi} f(x)g(x)\,dx$, waarin $1, \cos x, \sin x, \cos 2x, \sin 2x, \dots$ orthogonaal zijn (pagina's 19–20). In de reeks van Fourier van $f$ vind je de coëfficiënt van $\cos x$ door met $\cos x$ te vermenigvuldigen en te integreren:
+
+<Formula label="Reeks van Fourier en haar eerste coëfficiënt" tex="f(x) = a_0 + a_1\cos x + b_1\sin x + a_2\cos 2x + b_2\sin 2x + \cdots, \qquad a_1 = \frac{1}{\pi}\int_0^{2\pi} f(x)\cos x\,dx" cite="reading2" at="pp. 18–21" />
+
+## Opgave 1
+
+<Exercise id="p1" title="$\frac{du}{dt} = Au$ oplossen" points={16}>
+
+Los het stelsel op
+
+<Formula label="Het stelsel van opgave 1" tex="\frac{du}{dt} = Au, \qquad A = \begin{pmatrix} -3 & 1 \\ 2 & -2 \end{pmatrix}, \qquad u(0) = \begin{pmatrix} 3 \\ 0 \end{pmatrix}" cite="mit" at="Problem 1 (our own problem)" />
+
+<Part label="a" points={4}>
+
+Bepaal de twee eigenwaarden van $A$.
+
+<Hint>
+
+De eigenwaarden zijn de oplossingen van $\lambda^2 - (\operatorname{trace})\lambda + \det A = 0$.
+
+</Hint>
+
+<Answer id="p1-a-big" label="De grootste eigenwaarde is" value="-1" tolerance="0.01" calc="p1-a-big" />
+
+<Answer id="p1-a-small" label="De kleinste eigenwaarde is" value="-4" tolerance="0.01" calc="p1-a-small" />
+
+<Solution>
+
+**Het idee.** Voor een $2 \times 2$-matrix geven het spoor en de determinant de karakteristieke veelterm (characteristic polynomial).
+
+<Step title="De karakteristieke veelterm">
+
+Het spoor is $-3 - 2 = -5$ en de determinant is $(-3)(-2) - (1)(2) = 4$:
+
+<Formula label="Eigenwaarden van $A$" tex="\lambda^2 + 5\lambda + 4 = (\lambda + 1)(\lambda + 4) = 0, \qquad \lambda_1 = -1,\ \lambda_2 = -4" cite="mit" at="Problem 1(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+$-1 + (-4) = -5$ is het spoor en $(-1)(-4) = 4$ de determinant. Beide eigenwaarden zijn negatief, dus elke oplossing zal uitsterven tot nul.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bepaal eigenvectoren $x_1$ bij $\lambda_1$ en $x_2$ bij $\lambda_2$, met eerste componenten gelijk aan 1. Schrijf $u(0) = c_1x_1 + c_2x_2$ en bepaal $c_2$. Geef daarna de tweede component $u_2(t)$ van de oplossing.
+
+<Hint>
+
+$x_1$ ligt in de nulruimte (nullspace) van $A - \lambda_1I$: een matrix waarvan de twee rijen veelvouden van elkaar zijn, dus één rij is genoeg.
+
+</Hint>
+
+<Hint>
+
+$c_1x_1 + c_2x_2 = u(0)$ zijn twee vergelijkingen voor $c_1$ en $c_2$. Daarna wordt elke $c_i x_i$ vermenigvuldigd met zijn eigen $e^{\lambda_it}$.
+
+</Hint>
+
+<Answer id="p1-b-c2" label="$c_2 =$" value="2" tolerance="0.01" calc="p1-b-c2" />
+
+<Answer id="p1-b-u2" label="$u_2(t) =$" expr="2*exp(-t) - 2*exp(-4*t)"
+  vars={{ t: [0.05, 4] }} names={{ t: "t" }}
+  mistakes={[
+    { expr: "2*exp(-4*t) - 2*exp(-t)", hint: "De tekens zijn omgekeerd: dit wordt eerst negatief, maar du₂/dt = 2u₁ − 2u₂ is 6 bij t = 0, dus u₂ moet eerst groeien." },
+    { expr: "4*exp(-t) - exp(-4*t)", hint: "Dit geeft u₂(0) = 3 in plaats van 0: de twee constanten c₁ en c₂ zijn verwisseld." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Eigenvectoren uit de nulruimten, constanten uit $u(0)$, en daarna groeit of sterft elk stuk uit met zijn eigen exponentiële functie.
+
+<Step title="De eigenvectoren">
+
+$A + I = \begin{pmatrix} -2 & 1 \\ 2 & -1 \end{pmatrix}$: de eerste rij zegt $-2x + y = 0$, dus $x_1 = (1, 2)$. $A + 4I = \begin{pmatrix} 1 & 1 \\ 2 & 2 \end{pmatrix}$: $x + y = 0$, dus $x_2 = (1, -1)$.
+
+</Step>
+
+<Step title="De constanten">
+
+$c_1(1, 2) + c_2(1, -1) = (3, 0)$ betekent $c_1 + c_2 = 3$ en $2c_1 - c_2 = 0$. Optellen geeft $3c_1 = 3$: dus $c_1 = 1$ en $c_2 = 2$.
+
+</Step>
+
+<Step title="De oplossing">
+
+<Formula label="Oplossing van opgave 1" tex="u(t) = e^{-t}\begin{pmatrix} 1 \\ 2 \end{pmatrix} + 2e^{-4t}\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} e^{-t} + 2e^{-4t} \\ 2e^{-t} - 2e^{-4t} \end{pmatrix}" cite="reading1" at="p. 5 (the general solution; the numbers are our own)" />
+
+Dus $u_2(t) = 2e^{-t} - 2e^{-4t}$.
+
+</Step>
+
+<Step title="Controle">
+
+Bij $t = 0$: $u = (1 + 2, 2 - 2) = (3, 0)$. En $du_2/dt = -2e^{-t} + 8e^{-4t}$ moet gelijk zijn aan $2u_1 - 2u_2 = 2e^{-t} + 4e^{-4t} - 4e^{-t} + 4e^{-4t} = -2e^{-t} + 8e^{-4t}$. Dat klopt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+$u_2$ begint bij 0, stijgt en valt terug naar 0. Op welk tijdstip is hij het grootst, en wat is zijn grootste waarde?
+
+<Hint>
+
+Stel $du_2/dt = 0$ en los op naar $e^{3t}$.
+
+</Hint>
+
+<Answer id="p1-c-t" label="Het tijdstip van het maximum is $t =$" value="0.4621" tolerance="0.005" calc="p1-c-t" />
+
+<Answer id="p1-c-max" label="De grootste waarde van $u_2$ is" value="0.9449" tolerance="0.005" calc="p1-c-max" />
+
+<Solution>
+
+**Het idee.** Een maximum van een gladde functie ligt waar haar afgeleide nul is.
+
+<Step title="Het tijdstip">
+
+$du_2/dt = -2e^{-t} + 8e^{-4t} = 0$ geeft $e^{3t} = 4$:
+
+<Formula label="Tijdstip van het maximum" tex="t^* = \frac{\ln 4}{3} \approx 0.4621" cite="mit" at="Problem 1(c) (our own solution)" />
+
+</Step>
+
+<Step title="De waarde">
+
+Bij $t^*$ is $e^{-3t^*} = \frac14$, dus $u_2 = 2e^{-t^*}(1 - e^{-3t^*}) = \frac32e^{-t^*} = \frac32 \cdot 4^{-1/3} \approx 0.9449$.
+
+<Plot variable="t" domain={[0, 3]} range={[0, 3.2]} xLabel="t" yLabel="u"
+  curves={[
+    { expr: "exp(-t) + 2*exp(-4*t)" },
+    { expr: "2*exp(-t) - 2*exp(-4*t)", dash: true }
+  ]}
+  caption="De twee componenten van de oplossing van opgave 1, berekend uit de formule: $u_1$ (doorgetrokken) daalt vanaf 3, $u_2$ (gestreept) stijgt vanaf 0 tot zijn grootste waarde bij ongeveer $t = 0.46$ en sterft daarna samen met $u_1$ uit." />
+
+</Step>
+
+<Step title="Controle">
+
+Vóór $t^*$ wint de term $8e^{-4t}$ en stijgt $u_2$; daarna wint $-2e^{-t}$ en daalt $u_2$. Het stationaire punt (stationary point) is dus een maximum.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Laat zien dat $u_1(t) + u_2(t) = 3e^{-t}$, zonder de oplossing te gebruiken, uit de kolommen van $A$. (Dit onderdeel heeft geen vak.)
+
+<Hint>
+
+Tel de twee vergelijkingen $du_1/dt = \dots$ en $du_2/dt = \dots$ op. Waar telt elke kolom van $A$ toe op?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De kolomsommen van $A$ zeggen hoe het totaal verandert.
+
+<Step title="De vergelijkingen optellen">
+
+$du_1/dt = -3u_1 + u_2$ en $du_2/dt = 2u_1 - 2u_2$. Hun som is $d(u_1 + u_2)/dt = -u_1 - u_2$, omdat elke kolom van $A$ optelt tot $-1$. Dus het totaal $s = u_1 + u_2$ voldoet aan $ds/dt = -s$ met $s(0) = 3$, en dat geeft $s = 3e^{-t}$.
+
+</Step>
+
+<Step title="Controle">
+
+Uit onderdeel (b): $(e^{-t} + 2e^{-4t}) + (2e^{-t} - 2e^{-4t}) = 3e^{-t}$. (In het voorbeeld van college 23 tellen de kolommen op tot nul, dus daar blijft het totaal constant: transcript van college 23, pagina 1.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Stabiliteit uit het spoor en de determinant" points={16}>
+
+Neem voor een reëel getal $a$
+
+<Formula label="De matrix van opgave 2" tex="A = \begin{pmatrix} -2 & a \\ 1 & -3 \end{pmatrix}, \qquad \frac{du}{dt} = Au" cite="mit" at="Problem 2 (our own problem)" />
+
+<Part label="a" points={3}>
+
+Elke oplossing gaat naar nul precies als $a$ onder een bepaald getal ligt. Bepaal dat getal.
+
+<Hint>
+
+Het spoor hangt niet van $a$ af. Wat moet de determinant doen?
+
+</Hint>
+
+<Answer id="p2-a" label="Stabiel precies als $a$ onder dit getal ligt:" value="6" tolerance="0.01" calc="p2-a" />
+
+<Solution>
+
+**Het idee.** Het criterium voor $2 \times 2$: spoor negatief en determinant positief.
+
+<Step title="Het criterium">
+
+Het spoor is $-5 < 0$ voor elke $a$. De determinant is $6 - a$, positief precies als $a < 6$. Dus het stelsel is stabiel (stable) voor $a < 6$.
+
+</Step>
+
+<Step title="Controle">
+
+Bij $a = 6$ is de determinant nul, dus één eigenwaarde is $0$ en de andere is het spoor $-5$: een stationaire toestand, geen uitsterven. Boven 6 is de determinant negatief, hebben de eigenwaarden tegengestelde tekens en explodeert de positieve.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Voor $a \geq 0$ zijn de eigenwaarden reëel. Geef de grootste als formule in $a$.
+
+<Hint>
+
+$\lambda^2 - (\operatorname{trace})\lambda + \det A = 0$, opgelost met de abc-formule (quadratic formula). Vereenvoudig de term onder de wortel.
+
+</Hint>
+
+<Answer id="p2-b" label="De grootste eigenwaarde is" expr="(-5 + sqrt(1 + 4*a))/2"
+  vars={{ a: [0, 5] }} names={{ a: "a" }}
+  mistakes={[
+    { expr: "(5 + sqrt(1 + 4*a))/2", hint: "De eigenwaarden tellen op tot het spoor, −5, niet +5: hier staat het verkeerde teken voor de 5." },
+    { expr: "-5 + sqrt(1 + 4*a)", hint: "Probeer a = 0: de matrix is dan een driehoeksmatrix met eigenwaarden −2 en −3, maar dit geeft −4. De factor 1/2 van de abc-formule ontbreekt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De karakteristieke veelterm van een $2 \times 2$-matrix volgt uit haar spoor en determinant.
+
+<Step title="De abc-formule">
+
+<Formula label="Eigenwaarden van de matrix van opgave 2" tex="\lambda^2 + 5\lambda + (6 - a) = 0, \qquad \lambda = \frac{-5 \pm \sqrt{25 - 4(6 - a)}}{2} = \frac{-5 \pm \sqrt{1 + 4a}}{2}" cite="mit" at="Problem 2(b) (our own solution)" />
+
+De grootste hoort bij het plusteken.
+
+</Step>
+
+<Step title="Controle">
+
+Bij $a = 0$: $(-5 + 1)/2 = -2$, het grootste diagonaalelement van de driehoeksmatrix. Bij $a = 6$: $(-5 + 5)/2 = 0$, zoals onderdeel (a) vond.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Neem nu $a = -6.5$. Bepaal het reële deel van de eigenwaarden en het positieve imaginaire deel (imaginary part), en zeg wat de oplossingen doen.
+
+<Hint>
+
+Met $a = -6.5$ is de term onder de wortel negatief: zijn vierkantswortel is $i$ keer de wortel van het positieve getal.
+
+</Hint>
+
+<Hint>
+
+De grootte van $e^{\lambda t}$ hangt alleen af van het reële deel van $\lambda$.
+
+</Hint>
+
+<Answer id="p2-c-re" label="Het reële deel van de eigenwaarden is" value="-2.5" tolerance="0.01" calc="p2-c-re" />
+
+<Answer id="p2-c-im" label="Het positieve imaginaire deel is" value="2.5" tolerance="0.01" calc="p2-c-im" />
+
+<Answer id="p2-c-what" label="Elke oplossing behalve nul"
+  choices={["spiraalt naar buiten naar oneindig", "sterft uit tot nul zonder te draaien", "spiraalt naar binnen en krimpt tot nul", "draait rond met een vaste grootte"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Complexe eigenwaarden van een reële matrix komen in een complex geconjugeerd paar (conjugate pair); hun reële deel is de helft van het spoor.
+
+<Step title="De eigenwaarden">
+
+$1 + 4a = 1 - 26 = -25$, dus $\lambda = (-5 \pm 5i)/2 = -2.5 \pm 2.5i$.
+
+</Step>
+
+<Step title="Het gedrag">
+
+Elke zuivere oplossing bevat $e^{-2.5t}e^{\pm 2.5it}$. De factor $e^{\pm 2.5it} = \cos 2.5t \pm i\sin 2.5t$ heeft grootte 1 en draait; $e^{-2.5t}$ krimpt. Dus de oplossingen spiralen naar binnen naar nul.
+
+</Step>
+
+<Step title="Controle">
+
+Het criterium met spoor en determinant komt overeen: spoor $-5 < 0$ en determinant $6 + 6.5 = 12.5 > 0$. En $(-2.5)^2 + 2.5^2 = 12.5$, het product van de twee geconjugeerde eigenwaarden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Neem ter vergelijking $B = \begin{pmatrix} 0 & -3 \\ 3 & 0 \end{pmatrix}$ en $du/dt = Bu$. Zeg wat de oplossingen doen. Laat daarna zien dat $\|u(t)\|^2 = u_1^2 + u_2^2$ nooit verandert (deze stap heeft geen vak).
+
+<Hint>
+
+Spoor $0$: het stabiliteitscriterium zit op zijn grens. Bepaal de eigenwaarden.
+
+</Hint>
+
+<Hint>
+
+Differentieer $u_1^2 + u_2^2$ en gebruik de twee vergelijkingen.
+
+</Hint>
+
+<Answer id="p2-d" label="Elke oplossing behalve nul"
+  choices={["spiraalt naar binnen naar nul", "spiraalt naar buiten naar oneindig", "sterft uit tot nul zonder te draaien", "draait rond met een vaste grootte"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Zuiver imaginaire eigenwaarden geven een zuivere trilling (oscillation): reëel deel nul, dus geen uitsterven en geen groei.
+
+<Step title="De eigenwaarden">
+
+$\lambda^2 + 9 = 0$, dus $\lambda = \pm 3i$. Omdat $|e^{3it}| = 1$, krimpen en groeien de oplossingen niet: ze draaien rond met een vaste grootte.
+
+</Step>
+
+<Step title="De lengte">
+
+$du_1/dt = -3u_2$ en $du_2/dt = 3u_1$, dus
+
+<Formula label="De lengte verandert niet" tex="\frac{d}{dt}\left(u_1^2 + u_2^2\right) = 2u_1(-3u_2) + 2u_2(3u_1) = 0" cite="mit" at="Problem 2(d) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+$u(t) = (\cos 3t, \sin 3t)$ is een oplossing: haar afgeleide $(-3\sin 3t, 3\cos 3t)$ is gelijk aan $B u$. Haar lengte is altijd 1.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="De matrixexponentiaal" points={14}>
+
+Neem de matrix
+
+<Formula label="De matrix van opgave 3" tex="A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}" cite="mit" at="Problem 3 (our own problem)" />
+
+<Part label="a" points={5}>
+
+Schrijf $e^{At} = Se^{\Lambda t}S^{-1}$ en geef zijn element $(1, 2)$, het element in de eerste rij en de tweede kolom, als formule in $t$.
+
+<Hint>
+
+Het spoor is 5 en de determinant 6. Bepaal beide eigenvectoren, zet ze in de kolommen van $S$ en inverteer de $2 \times 2$-matrix $S$.
+
+</Hint>
+
+<Hint>
+
+$e^{\Lambda t}$ is diagonaal met $e^{\lambda_1t}$ en $e^{\lambda_2t}$. Vermenigvuldig de drie matrices in volgorde.
+
+</Hint>
+
+<Answer id="p3-a" label="Het element $(1, 2)$ van $e^{At}$ is" expr="2*exp(2*t) - 2*exp(3*t)"
+  vars={{ t: [0.1, 1] }} names={{ t: "t" }}
+  mistakes={[
+    { expr: "2*exp(3*t) - 2*exp(2*t)", hint: "Het teken is omgekeerd: het element (1, 2) van A is −2, dus dit element van e^(At) begint bij 0 en daalt eerst (zijn helling bij t = 0 is −2)." },
+    { expr: "2*exp(3*t)", hint: "Dit is het element (1, 2) van S e^(Λt): de factor S⁻¹ rechts ontbreekt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Diagonaliseer $A$; de exponentiaal van de diagonaalmatrix is de diagonaal van exponentiële functies.
+
+<Step title="Eigenwaarden en eigenvectoren">
+
+$\lambda^2 - 5\lambda + 6 = (\lambda - 2)(\lambda - 3)$, dus $\lambda_1 = 2$, $\lambda_2 = 3$. $A - 2I = \begin{pmatrix} 2 & -2 \\ 1 & -1 \end{pmatrix}$ geeft $x_1 = (1, 1)$; $A - 3I = \begin{pmatrix} 1 & -2 \\ 1 & -2 \end{pmatrix}$ geeft $x_2 = (2, 1)$.
+
+</Step>
+
+<Step title="De drie factoren">
+
+<Formula label="$S$ en haar inverse" tex="S = \begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix}, \qquad S^{-1} = \frac{1}{-1}\begin{pmatrix} 1 & -2 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} -1 & 2 \\ 1 & -1 \end{pmatrix}" cite="mit" at="Problem 3(a) (our own solution)" />
+
+<Formula label="De exponentiaal van $A$" tex="e^{At} = \begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} e^{2t} & 0 \\ 0 & e^{3t} \end{pmatrix}\begin{pmatrix} -1 & 2 \\ 1 & -1 \end{pmatrix} = \begin{pmatrix} -e^{2t} + 2e^{3t} & 2e^{2t} - 2e^{3t} \\ -e^{2t} + e^{3t} & 2e^{2t} - e^{3t} \end{pmatrix}" cite="reading1" at="pp. 19–21 (the formula; the numbers are our own)" />
+
+Het element $(1, 2)$ is $2e^{2t} - 2e^{3t}$.
+
+</Step>
+
+<Step title="Controle">
+
+$SS^{-1} = \begin{pmatrix} -1 + 2 & 2 - 2 \\ -1 + 1 & 2 - 1 \end{pmatrix} = I$. Onderdeel (b) controleert de uitkomst zelf.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Controleer uit de reeks dat $e^{At}$ bij $t = 0$ gelijk moet zijn aan $I$ en dat zijn afgeleide bij $t = 0$ gelijk moet zijn aan $A$. Controleer daarna beide met je matrix uit onderdeel (a). (Dit onderdeel heeft geen vak.)
+
+<Hint>
+
+Differentieer de reeks term voor term: wat blijft er van elke term over bij $t = 0$?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De eerste twee termen van de reeks, $I + At$, bepalen de waarde en de helling bij $t = 0$.
+
+<Step title="Uit de reeks">
+
+Bij $t = 0$ is elke term na $I$ nul. Term voor term differentiëren geeft $A + A^2t + \frac12A^3t^2 + \cdots$, en dat is $A$ bij $t = 0$. (In feite is de afgeleide $Ae^{At}$, dus $u = e^{At}u(0)$ is een oplossing van $du/dt = Au$.)
+
+</Step>
+
+<Step title="Met de matrix">
+
+Bij $t = 0$ zijn de vier elementen $-1 + 2 = 1$, $2 - 2 = 0$, $-1 + 1 = 0$ en $2 - 1 = 1$: de eenheidsmatrix (identity matrix). Hun afgeleiden bij $t = 0$ zijn $-2 + 6 = 4$, $4 - 6 = -2$, $-2 + 3 = 1$ en $4 - 3 = 1$: de matrix $A$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Bepaal het element $(1, 1)$ van $e^{At}$ bij $t = 0.5$.
+
+<Hint>
+
+Vul $t = 0.5$ in in het element $(1, 1)$ van de matrix die je in onderdeel (a) vond.
+
+</Hint>
+
+<Answer id="p3-c" label="Het element $(1, 1)$ bij $t = 0.5$ is" value="6.2451" tolerance="0.01" calc="p3-c" />
+
+<Solution>
+
+**Het idee.** Eén element van het product uit onderdeel (a), op één tijdstip.
+
+<Step title="Het getal">
+
+<Formula label="Een element bij $t = 0.5$" tex="-e^{1} + 2e^{1.5} \approx -2.7183 + 8.9634 = 6.2451" cite="mit" at="Problem 3(c) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Het spoor van $e^{At}$ is $e^{2t} + e^{3t}$, de som van zijn eigenwaarden. Bij $t = 0.5$ geeft de diagonaal uit onderdeel (a) $6.2451 + (2e - e^{1.5}) = 6.2451 + 0.9549 = 7.2000$, en $e + e^{1.5} = 2.7183 + 4.4817 = 7.2000$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Vergelijk de twee reeksen uit het college voor deze $A$ en $t > 0$. Voor welke $t$ convergeert de exponentiële reeks $I + At + (At)^2/2 + \cdots$? En tot welke $t$ convergeert de meetkundige reeks $I + At + (At)^2 + \cdots$?
+
+<Hint>
+
+De eigenwaarden van $At$ zijn $t$ keer de eigenwaarden van $A$.
+
+</Hint>
+
+<Answer id="p3-d-exp" label="De exponentiële reeks convergeert"
+  choices={["alleen voor t onder 1/2", "voor elke t, hoe groot ook", "alleen als elke eigenwaarde van A negatief is", "alleen voor t tussen −1 en 1"]} answer={1} />
+
+<Answer id="p3-d-geo" label="De meetkundige reeks convergeert voor $0 < t <$" value="0.3333" tolerance="0.005" calc="p3-d-geo" />
+
+<Solution>
+
+**Het idee.** Faculteiten (factorials) laten de exponentiële reeks altijd convergeren; de meetkundige reeks vraagt dat elke eigenwaarde van $At$ in grootte onder 1 ligt.
+
+<Step title="De exponentiële reeks">
+
+De $n$-de term is $(At)^n/n!$, en $n!$ groeit sneller dan elke macht: de reeks convergeert voor elke $A$ en elke $t$ (transcript van college 23, pagina 18).
+
+</Step>
+
+<Step title="De meetkundige reeks">
+
+De eigenwaarden van $At$ zijn $2t$ en $3t$. Beide liggen onder 1 als $3t < 1$, dus de meetkundige reeks convergeert voor $0 < t < \frac13 \approx 0.3333$. (Wie stopt bij $2t < 1$, dat wil zeggen $t < \frac12$, vergeet de grootste eigenwaarde.)
+
+</Step>
+
+<Step title="Controle">
+
+Bij $t = \frac13$ heeft de matrix $I - At$ de eigenwaarde $1 - 3 \cdot \frac13 = 0$: ze is singulier (singular), dus $(I - At)^{-1}$ bestaat daar niet eens.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Een vergelijking van de derde orde als stelsel" points={12}>
+
+Neem de vergelijking van de derde orde
+
+<Formula label="De vergelijking van opgave 4" tex="y^{(3)} - 2y'' - y' + 2y = 0" cite="mit" at="Problem 4 (our own problem)" />
+
+Hier is $y^{(3)}$ de derde afgeleide van $y$.
+
+<Part label="a" points={4}>
+
+Schrijf haar als $du/dt = Cu$ met $u = (y'', y', y)$, zoals in het college. Geef de elementen $c_{11}$ en $c_{13}$ van de $3 \times 3$-matrix $C$.
+
+<Hint>
+
+De bovenste rij van $du/dt$ is de derde afgeleide $y^{(3)}$: los de vergelijking daarnaar op. De andere twee rijen zijn triviale vergelijkingen.
+
+</Hint>
+
+<Answer id="p4-a-11" label="$c_{11} =$" value="2" tolerance="0.01" calc="p4-a-11" />
+
+<Answer id="p4-a-13" label="$c_{13} =$" value="-2" tolerance="0.01" calc="p4-a-13" />
+
+<Solution>
+
+**Het idee.** De vergelijking zelf komt in de bovenste rij; $y'' = y''$ en $y' = y'$ vullen de rijen eronder.
+
+<Step title="De matrix">
+
+$y^{(3)} = 2y'' + y' - 2y$, dus
+
+<Formula label="Vorm van de eerste orde bij opgave 4" tex="\frac{d}{dt}\begin{pmatrix} y'' \\ y' \\ y \end{pmatrix} = \begin{pmatrix} 2 & 1 & -2 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}\begin{pmatrix} y'' \\ y' \\ y \end{pmatrix}" cite="reading1" at="p. 23 (the method; the third-order matrix is our own)" />
+
+Dus $c_{11} = 2$ en $c_{13} = -2$.
+
+</Step>
+
+<Step title="Controle">
+
+De tweede rij zegt $d(y')/dt = y''$ en de derde $dy/dt = y'$, beide waar. De enen staan direct onder de diagonaal, zoals in de beschrijving uit het college.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Laat zien dat $\det(C - \lambda I) = -(\lambda^3 - 2\lambda^2 - \lambda + 2)$ (deze stap heeft geen vak). Bepaal daarna de grootste eigenwaarde van $C$.
+
+<Hint>
+
+Ontwikkel de determinant naar de eerste rij. Probeer voor de wortels kleine gehele getallen.
+
+</Hint>
+
+<Answer id="p4-b" label="De grootste eigenwaarde van $C$ is" value="2" tolerance="0.01" calc="p4-b" />
+
+<Solution>
+
+**Het idee.** De eigenwaarden van deze matrix zijn de wortels van de eigen veelterm van de vergelijking: probeer $y = e^{\lambda t}$ en je krijgt dezelfde veelterm.
+
+<Step title="De determinant">
+
+<Formula label="Determinant naar de eerste rij" tex="\det\begin{pmatrix} 2 - \lambda & 1 & -2 \\ 1 & -\lambda & 0 \\ 0 & 1 & -\lambda \end{pmatrix} = (2 - \lambda)\lambda^2 - 1\cdot(-\lambda) + (-2)\cdot 1 = -\lambda^3 + 2\lambda^2 + \lambda - 2" cite="mit" at="Problem 4(b) (our own solution)" />
+
+</Step>
+
+<Step title="De wortels">
+
+$\lambda^3 - 2\lambda^2 - \lambda + 2 = \lambda^2(\lambda - 2) - (\lambda - 2) = (\lambda - 2)(\lambda - 1)(\lambda + 1)$. De eigenwaarden zijn $2$, $1$ en $-1$; de grootste is $2$.
+
+</Step>
+
+<Step title="Controle">
+
+Hun som $2 + 1 - 1 = 2$ is het spoor van $C$, en hun product $-2$ is $\det C$ (vul $\lambda = 0$ in in de determinant).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Twee eigenwaarden zijn positief, dus de meeste oplossingen exploderen. Neem $y(0) = 1$ en $y'(0) = -1$. Bij welke waarde van $y''(0)$ gaat $y(t)$ naar nul als $t \to \infty$?
+
+<Hint>
+
+$y(t)$ is een combinatie van $e^{\lambda t}$ voor de drie eigenwaarden uit onderdeel (b): welke hoeveelheden moeten nul zijn?
+
+</Hint>
+
+<Answer id="p4-c" label="$y''(0) =$" value="1" tolerance="0.01" calc="p4-c" />
+
+<Solution>
+
+**Het idee.** Alleen de zuivere oplossing met de negatieve eigenwaarde sterft uit; de begintoestand mag niets van de andere twee bevatten.
+
+<Step title="De voorwaarde">
+
+Schrijf $y(t) = \alpha e^{2t} + \beta e^{t} + \gamma e^{-t}$. Voor $y \to 0$ is $\alpha = \beta = 0$ nodig, dus $y = \gamma e^{-t}$. Dan is $y(0) = \gamma = 1$, en $y'(0) = -1$ klopt al. Dus $y = e^{-t}$ en $y''(0) = 1$.
+
+</Step>
+
+<Step title="Controle">
+
+In het algemeen geven de drie beginwaarden $\alpha + \beta + \gamma = 1$, $2\alpha + \beta - \gamma = -1$ en $4\alpha + \beta + \gamma = y''(0)$. De eerste en de derde geven $3\alpha = y''(0) - 1$, en de eerste twee geven $3\alpha + 2\beta = 0$. Zowel $\alpha$ als $\beta$ is nul precies als $y''(0) = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Twee regio's" points={16}>
+
+Elk jaar blijft $0.8$ van de mensen in regio P en verhuist $0.2$ naar regio Q; $0.7$ van de mensen in Q blijft en $0.3$ verhuist naar P. Niemand komt van buiten of vertrekt. Aan het begin (jaar 0)
+ heeft regio P $1000$ inwoners en is regio Q leeg. (Zoals het voorbeeld met twee toestanden van college 24, met onze eigen getallen: transcript van college 24, pagina's 10–14.) Met $u_k = (\text{mensen in P}, \text{mensen in Q})$ in jaar $k$ geldt
+
+<Formula label="Het model van opgave 5" tex="u_{k+1} = Au_k, \qquad A = \begin{pmatrix} 0.8 & 0.3 \\ 0.2 & 0.7 \end{pmatrix}, \qquad u_0 = \begin{pmatrix} 1000 \\ 0 \end{pmatrix}" cite="mit" at="Problem 5 (our own problem)" />
+
+<Part label="a" points={4}>
+
+$A$ is een Markovmatrix, dus één eigenwaarde is 1. Bepaal de andere, en kies de eigenvector bij $\lambda = 1$.
+
+<Hint>
+
+De twee eigenwaarden tellen op tot het spoor.
+
+</Hint>
+
+<Answer id="p5-a-lam" label="De andere eigenwaarde is" value="0.5" tolerance="0.005" calc="p5-a-lam" />
+
+<Answer id="p5-a-x1" label="Een eigenvector bij $\lambda = 1$ is"
+  choices={["$(2, 3)$", "$(1, -1)$", "$(3, 2)$", "$(1, 1)$"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Bij een Markovmatrix is $\lambda = 1$ bekend; het spoor geeft meteen de andere eigenwaarde.
+
+<Step title="De eigenwaarden">
+
+Het spoor is $1.5$, dus de andere eigenwaarde is $1.5 - 1 = 0.5$. De determinant klopt daarmee: $0.56 - 0.06 = 0.5 = 1 \cdot 0.5$.
+
+</Step>
+
+<Step title="De eigenvectoren">
+
+$A - I = \begin{pmatrix} -0.2 & 0.3 \\ 0.2 & -0.3 \end{pmatrix}$: $-0.2x + 0.3y = 0$, dus $x_1 = (3, 2)$, zonder negatieve component, zoals het college zegt dat het moet. $A - 0.5I = \begin{pmatrix} 0.3 & 0.3 \\ 0.2 & 0.2 \end{pmatrix}$ geeft $x_2 = (1, -1)$.
+
+</Step>
+
+<Step title="Controle">
+
+$A(3, 2) = (2.4 + 0.6, 0.6 + 1.4) = (3, 2)$. De vector $(1, 1)$ is de eigenvector van $A^T$ bij $\lambda = 1$, niet van $A$ (transcript van college 24, pagina 8).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Laat zien dat het totale aantal mensen $1000$ blijft (deze stap heeft geen vak). Hoeveel mensen wonen er in P in de stationaire toestand?
+
+<Hint>
+
+Waar telt elke kolom van $A$ toe op? De stationaire toestand is het veelvoud van $x_1$ met het juiste totaal.
+
+</Hint>
+
+<Answer id="p5-b" label="Mensen in P in de stationaire toestand:" value="600" tolerance="0.01" calc="p5-b" />
+
+<Solution>
+
+**Het idee.** Kolommen die optellen tot 1 behouden het totaal; de stationaire toestand is de eigenvector bij $\lambda = 1$ met dat totaal.
+
+<Step title="Het totaal">
+
+Elke kolom van $A$ telt op tot 1: van de mensen in P vind je de fracties $0.8$ en $0.2$ terug in P en Q, en van de mensen in Q is $0.3 + 0.7 = 1$. Dus het totaal in jaar $k + 1$ is gelijk aan het totaal in jaar $k$, en het blijft $1000$.
+
+</Step>
+
+<Step title="De stationaire toestand">
+
+Het veelvoud van $(3, 2)$ met totaal $1000$ is $200 \cdot (3, 2) = (600, 400)$: $600$ mensen in P.
+
+</Step>
+
+<Step title="Controle">
+
+$A(600, 400) = (480 + 120, 120 + 280) = (600, 400)$: er verandert niets van jaar tot jaar.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Geef het aantal mensen in P in jaar $k$ als formule in $k$.
+
+<Hint>
+
+Schrijf $u_0 = c_1x_1 + c_2x_2$; dan is $u_k = c_1x_1 + c_2\lambda_2^kx_2$, met $\lambda_2$ uit onderdeel (a).
+
+</Hint>
+
+<Answer id="p5-c" label="Mensen in P in jaar $k$:" expr="600 + 400*0.5^k"
+  vars={{ k: [1, 10] }} names={{ k: "k" }}
+  mistakes={[
+    { expr: "600 + 400*0.7^k", hint: "0,7 is een element van A, niet haar tweede eigenwaarde: de twee eigenwaarden tellen op tot het spoor 1,5." },
+    { expr: "600 - 400*0.5^k", hint: "Dit geeft 200 mensen in P bij k = 0, maar alle 1000 beginnen in P: het teken van c₂ is fout." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Ontwikkel $u_0$ in eigenvectoren; elk deel wordt elk jaar met zijn eigen eigenwaarde vermenigvuldigd.
+
+<Step title="De constanten">
+
+$c_1(3, 2) + c_2(1, -1) = (1000, 0)$: $3c_1 + c_2 = 1000$ en $2c_1 - c_2 = 0$. Optellen geeft $5c_1 = 1000$, dus $c_1 = 200$ en $c_2 = 400$.
+
+</Step>
+
+<Step title="De oplossing">
+
+<Formula label="Bevolking in jaar $k$" tex="u_k = 200\begin{pmatrix} 3 \\ 2 \end{pmatrix} + 400\,(0.5)^k\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 600 + 400\,(0.5)^k \\ 400 - 400\,(0.5)^k \end{pmatrix}" cite="reading2" at="p. 3 (the expansion; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+Bij $k = 0$: $(1000, 0)$. Bij $k = 1$: $(800, 200)$, en rechtstreeks $A(1000, 0) = (800, 200)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+In welk jaar zakt de bevolking van regio P voor het eerst onder $610$?
+
+<Hint>
+
+Gebruik je formule uit onderdeel (c) en zoek de eerste gehele $k$ waarvoor ze onder 610 zakt.
+
+</Hint>
+
+<Answer id="p5-d" label="Jaar $k =$" value="6" tolerance="0.01" calc="p5-d" />
+
+<Solution>
+
+**Het idee.** De afstand tot de stationaire toestand halveert elk jaar.
+
+<Step title="De ongelijkheid">
+
+$400(0.5)^k < 10$ betekent $2^k > 40$, dus $k > \log_2 40 \approx 5.32$. Het eerste gehele jaar is $k = 6$.
+
+</Step>
+
+<Step title="Controle">
+
+Jaar 5: $600 + 400/32 = 612.5$. Jaar 6: $600 + 400/64 = 606.25$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Drie clubs" points={14}>
+
+Leden stappen elk jaar over tussen drie clubs volgens de Markovmatrix
+
+<Formula label="De matrix van opgave 6" tex="A = \begin{pmatrix} 0.4 & 0.2 & 0.2 \\ 0.3 & 0.6 & 0.1 \\ 0.3 & 0.2 & 0.7 \end{pmatrix}" cite="mit" at="Problem 6 (our own problem)" />
+
+<Part label="a" points={3}>
+
+Laat zien dat $(1, 1, 1)$ een eigenvector van $A^T$ is, en leg uit waarom $\lambda = 1$ daardoor een eigenwaarde van $A$ is. (Dit onderdeel heeft geen vak.)
+
+<Hint>
+
+De rijen van $A^T$ zijn de kolommen van $A$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Kolomsommen van $A$ zijn rijsommen van $A^T$, en $A$ en $A^T$ hebben dezelfde eigenwaarden.
+
+<Step title="De eigenvector van de getransponeerde">
+
+Elk element van $A^T(1, 1, 1)$ is de som van één kolom van $A$: $0.4 + 0.3 + 0.3$, $0.2 + 0.6 + 0.2$ en $0.2 + 0.1 + 0.7$, elk gelijk aan 1. Dus $A^T(1, 1, 1) = (1, 1, 1)$.
+
+</Step>
+
+<Step title="Terug naar A">
+
+$\det(A - \lambda I) = \det(A^T - \lambda I)$, dus $A$ heeft dezelfde eigenwaarde $1$, al is het met een andere eigenvector (transcript van college 24, pagina's 7–8).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de andere twee eigenwaarden van $A$.
+
+<Hint>
+
+De drie eigenwaarden tellen op tot het spoor en hun product is $\det A$. Een ervan is 1.
+
+</Hint>
+
+<Answer id="p6-b-big" label="De grootste van de andere twee is" value="0.5" tolerance="0.005" calc="p6-b-big" />
+
+<Answer id="p6-b-small" label="De kleinste van de andere twee is" value="0.2" tolerance="0.005" calc="p6-b-small" />
+
+<Solution>
+
+**Het idee.** Met $\lambda_1 = 1$ bekend laten het spoor en de determinant een kwadratische vergelijking voor de andere twee over.
+
+<Step title="Spoor en determinant">
+
+Het spoor is $0.4 + 0.6 + 0.7 = 1.7$, dus $\lambda_2 + \lambda_3 = 0.7$. Naar de eerste rij geldt
+
+<Formula label="Determinant van de matrix van opgave 6" tex="\det A = 0.4(0.42 - 0.02) - 0.2(0.21 - 0.03) + 0.2(0.06 - 0.18) = 0.16 - 0.036 - 0.024 = 0.1" cite="mit" at="Problem 6(b) (our own solution)" />
+
+dus $\lambda_2\lambda_3 = 0.1$.
+
+</Step>
+
+<Step title="De kwadratische vergelijking">
+
+$\lambda^2 - 0.7\lambda + 0.1 = (\lambda - 0.5)(\lambda - 0.2) = 0$: de andere eigenwaarden zijn $0.5$ en $0.2$, allebei in grootte onder 1.
+
+</Step>
+
+<Step title="Controle">
+
+$A - 0.5I$ heeft de rijen $(-0.1, 0.2, 0.2)$, $(0.3, 0.1, 0.1)$ en $(0.3, 0.2, 0.2)$: de laatste twee kolommen zijn gelijk, dus ze is singulier.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+De drie clubs hebben samen $2000$ leden. Hoeveel heeft elke club in de stationaire toestand? Geef de tweede en de derde club.
+
+<Hint>
+
+Los $(A - I)x = 0$ op. Twee van haar rijen zijn genoeg; schaal daarna $x$ naar het totaal 2000.
+
+</Hint>
+
+<Answer id="p6-c-2" label="Leden van de tweede club:" value="600" tolerance="0.01" calc="p6-c-2" />
+
+<Answer id="p6-c-3" label="Leden van de derde club:" value="900" tolerance="0.01" calc="p6-c-3" />
+
+<Solution>
+
+**Het idee.** De stationaire toestand is de eigenvector bij $\lambda = 1$, geschaald naar het behouden totaal.
+
+<Step title="De eigenvector">
+
+$A - I$ heeft de rijen $(-0.6, 0.2, 0.2)$, $(0.3, -0.4, 0.1)$ en $(0.3, 0.2, -0.3)$. Keer 10 zeggen de eerste twee rijen $-6x + 2y + 2z = 0$ en $3x - 4y + z = 0$. Twee keer de tweede opgeteld bij de eerste geeft $-6y + 4z = 0$, dus $z = \frac32y$; dan $6x = 2y + 3y$, dus $x = \frac56y$. Met $y = 6$: $x_1 = (5, 6, 9)$.
+
+</Step>
+
+<Step title="De stationaire toestand">
+
+$5 + 6 + 9 = 20$, dus schaal met $100$: $(500, 600, 900)$.
+
+</Step>
+
+<Step title="Controle">
+
+De derde rij: $0.3 \cdot 500 + 0.2 \cdot 600 + 0.7 \cdot 900 = 150 + 120 + 630 = 900$. Vanuit elke verdeling van de 2000 leden krimpen de delen langs de andere eigenvectoren als $0.5^k$ en $0.2^k$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Een uitzonderingsgeval: de matrix $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ is ook een Markovmatrix. Begin bij $u_0 = (1, 0)$ en zeg wat $u_k = P^ku_0$ doet.
+
+<Hint>
+
+Bepaal beide eigenwaarden van $P$. Ligt de tweede in grootte onder 1?
+
+</Hint>
+
+<Answer id="p6-d" label="Als $k$ groeit, dan geldt voor $u_k$:"
+  choices={["hij gaat naar de stationaire toestand (0,5; 0,5)", "hij blijft op (1, 0)", "hij springt heen en weer", "hij sterft uit tot (0, 0)"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De stationaire toestand wordt alleen bereikt als elke andere eigenwaarde $|\lambda| < 1$ heeft.
+
+<Step title="De eigenwaarden">
+
+$\lambda^2 - 1 = 0$: $\lambda = 1$ met $x_1 = (1, 1)$ en $\lambda = -1$ met $x_2 = (1, -1)$. Hier is $|\lambda_2| = 1$, het uitzonderingsgeval uit het college.
+
+</Step>
+
+<Step title="De machten">
+
+$u_0 = \frac12(1, 1) + \frac12(1, -1)$, dus $u_k = \frac12(1, 1) + \frac12(-1)^k(1, -1)$: $(1, 0)$ voor even $k$ en $(0, 1)$ voor oneven $k$. Hij springt voorgoed heen en weer en komt nooit tot rust.
+
+</Step>
+
+<Step title="Controle">
+
+$P$ verwisselt eenvoudig de twee componenten: $P(1, 0) = (0, 1)$ en $P(0, 1) = (1, 0)$. Alleen een begin bij $(0.5, 0.5)$, een veelvoud van $x_1$, blijft op zijn plaats.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="Coëfficiënten in een orthogonale basis" points={12}>
+
+Neem de vier vectoren $q_1 = \frac12(1, 1, 1, 1)$, $q_2 = \frac12(1, 1, -1, -1)$, $q_3 = \frac12(1, -1, 1, -1)$, $q_4 = \frac12(1, -1, -1, 1)$ in de vierdimensionale ruimte, en de blokgolf (square wave)
+
+<Formula label="De blokgolf van opgave 7" tex="f(x) = \begin{cases} 1, & 0 < x < \pi \\ -1, & \pi < x < 2\pi \end{cases}" cite="mit" at="Problem 7 (our own problem)" />
+
+<Part label="a" points={5}>
+
+Controleer dat $q_1, \dots, q_4$ orthonormaal zijn (deze controle heeft geen vak). Schrijf $v = (3, 1, 2, -2)$ als $x_1q_1 + x_2q_2 + x_3q_3 + x_4q_4$ en bepaal $x_3$ en $x_4$.
+
+<Hint>
+
+Geen vergelijkingen om op te lossen: één inproduct voor elke coëfficiënt.
+
+</Hint>
+
+<Answer id="p7-a-3" label="$x_3 =$" value="3" tolerance="0.01" calc="p7-a-3" />
+
+<Answer id="p7-a-4" label="$x_4 =$" value="-1" tolerance="0.01" calc="p7-a-4" />
+
+<Solution>
+
+**Het idee.** In een orthonormale basis is elke coëfficiënt een inproduct, $x_i = q_i^Tv$.
+
+<Step title="Orthonormaal">
+
+Elke $q_i$ heeft vier elementen $\pm\frac12$, dus $q_i^Tq_i = 4 \cdot \frac14 = 1$. Twee verschillende hebben op twee plaatsen hetzelfde teken en op twee plaatsen een verschillend teken, dus $q_i^Tq_j = \frac14(1 + 1 - 1 - 1) = 0$.
+
+</Step>
+
+<Step title="De coëfficiënten">
+
+$x_3 = q_3^Tv = \frac12(3 - 1 + 2 + 2) = 3$ en $x_4 = q_4^Tv = \frac12(3 - 1 - 2 - 2) = -1$.
+
+</Step>
+
+<Step title="Controle">
+
+De andere twee zijn $x_1 = \frac12(3 + 1 + 2 - 2) = 2$ en $x_2 = \frac12(3 + 1 - 2 + 2) = 2$. In een orthonormale basis blijven lengtes behouden: $x_1^2 + \cdots + x_4^2 = 4 + 4 + 9 + 1 = 18$, en $\|v\|^2 = 9 + 1 + 4 + 4 = 18$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={7}>
+
+Bepaal met dezelfde stappen die $a_1$ geven de coëfficiënten $b_1$ van $\sin x$ en $b_3$ van $\sin 3x$ in de reeks van Fourier van de blokgolf.
+
+<Hint>
+
+Vermenigvuldig de reeks met $\sin x$ en integreer van $0$ tot $2\pi$. Welke term blijft over, en wat is $\int_0^{2\pi}\sin^2x\,dx$?
+
+</Hint>
+
+<Hint>
+
+Splits elke integraal bij $x = \pi$, waar $f$ van teken wisselt.
+
+</Hint>
+
+<Answer id="p7-b-1" label="$b_1 =$" value="1.2732" tolerance="0.01" calc="p7-b-1" />
+
+<Answer id="p7-b-3" label="$b_3 =$" value="0.4244" tolerance="0.005" calc="p7-b-3" />
+
+<Solution>
+
+**Het idee.** De sinussen en cosinussen zijn orthogonaal, dus met $\sin nx$ vermenigvuldigen en integreren laat één term over, $b_n\int_0^{2\pi}\sin^2nx\,dx = \pi b_n$.
+
+<Step title="De formule">
+
+Zoals voor $a_1$ in het college, met $\sin nx$ in plaats van $\cos x$:
+
+<Formula label="Sinuscoëfficiënten" tex="b_n = \frac{1}{\pi}\int_0^{2\pi} f(x)\sin nx\,dx = \frac{1}{\pi}\left(\int_0^{\pi}\sin nx\,dx - \int_{\pi}^{2\pi}\sin nx\,dx\right)" cite="mit" at="Problem 7(b) (our own solution)" />
+
+</Step>
+
+<Step title="De twee coëfficiënten">
+
+$\int_0^{\pi}\sin x\,dx = 2$ en $\int_\pi^{2\pi}\sin x\,dx = -2$, dus $b_1 = 4/\pi \approx 1.2732$. Voor $n = 3$: $\int_0^\pi\sin 3x\,dx = \frac23$ en $\int_\pi^{2\pi}\sin 3x\,dx = -\frac23$, dus $b_3 = \frac{4}{3\pi} \approx 0.4244$.
+
+<Plot variable="x" domain={[0, 6.2832]} range={[-1.6, 1.6]} xLabel="x" yLabel="f"
+  curves={[
+    { expr: "abs(x - pi) > 0.03 ? (x < pi ? 1 : -1) : NaN" },
+    { expr: "(4/pi)*(sin(x) + sin(3*x)/3)", dash: true }
+  ]}
+  caption="De blokgolf (doorgetrokken) en de eerste twee termen van haar reeks van Fourier die niet nul zijn, $b_1 \sin x + b_3 \sin 3x$ (gestreept), berekend uit de formules. Twee termen volgen de sprongen van de golf al, met een rimpeling." />
+
+</Step>
+
+<Step title="Controle">
+
+Voor even $n$ heffen de twee helften elkaar op: $\int_0^\pi\sin 2x\,dx = 0$, dus $b_2 = 0$. De cosinuscoëfficiënten zijn ook nul: $\int_0^\pi\cos x\,dx = 0 = \int_\pi^{2\pi}\cos x\,dx$, en het gemiddelde $a_0$ van $f$ is $0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
