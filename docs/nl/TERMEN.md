@@ -4633,3 +4633,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | span (of a rope between pulleys); sag | het deel tussen de katrollen; de doorzakking |
 | quadrature (solution by an integral) | een oplossing in de vorm van een integraal |
 | parallel-axis theorem | de verschuivingsstelling van Steiner |
+| Euler force; Euler term | de Eulerkracht; de Eulerterm |
+| Coriolis deflection; swing plane | de coriolisafbuiging; het slingervlak |
+| northern / southern hemisphere | het noordelijk / zuidelijk halfrond |
+| operator identity; double cross product | de operatoridentiteit; het dubbele uitproduct |
