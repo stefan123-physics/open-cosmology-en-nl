@@ -3527,3 +3527,20 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | family (of similar matrices) / loner | de familie / de eenling | | similar-matrices-jordan-form |
 | singular value decomposition / singular value | de singulierewaardenontbinding / de singuliere waarde | spelling settled (one word, as kleinstekwadratenmethode): the "?" in the main list can go | singular-value-decomposition |
 | stretching numbers | de rekfactoren | | singular-value-decomposition |
+
+## Additions (Account A, 2026-12-04, 18.06 Lectures 30 and 31)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| linear transformation | de lineaire transformatie | as in 18.02 and 18.03; the title of Lecture 30 | linear-transformations-matrices |
+| map / mapping | de afbeelding | | linear-transformations-matrices |
+| input / output (space) | de invoer / de uitvoer (de invoerruimte) | | linear-transformations-matrices |
+| eigenvector basis | de eigenvectorbasis | | linear-transformations-matrices |
+| cubics / quadratics | derdegraadsveeltermen / tweedegraadsveeltermen | | linear-transformations-matrices |
+| non-examples | tegenvoorbeelden | | linear-transformations-matrices |
+| fails (a rule) | voldoet niet (aan) | never "faalt" | linear-transformations-matrices |
+| image compression / gray-scale image / pixel basis | de beeldcompressie / het grijswaardenbeeld / de pixelbasis | | change-of-basis-compression |
+| checkerboard vector / all-ones vector | de schaakbordvector / de vector met alleen enen | | change-of-basis-compression |
+| Haar wavelets / wavelet matrix / wavelet transform | de Haarwavelets / de waveletmatrix / de wavelettransformatie | | change-of-basis-compression |
+| discrete cosine transform / DC vector | de discrete cosinustransformatie / de DC-vector | | change-of-basis-compression |
+| frame (video) | het beeld | "(frame)" at first use | change-of-basis-compression |

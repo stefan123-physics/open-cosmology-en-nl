@@ -1,0 +1,112 @@
+---
+translatedFrom: "87fb3dacafb8"
+status: reviewed
+title: "Lineaire transformaties en hun matrices"
+summary: "Een lineaire transformatie T beeldt invoervectoren af op uitvoervectoren en respecteert de twee bewerkingen op vectoren: T(v + w) = T(v) + T(w) en T(cv) = cT(v), of in één regel T(cv + dw) = cT(v) + dT(w). Ze is te beschrijven zonder coördinaten. Projectie op een lijn en rotatie over 45° zijn lineair. Het vlak verschuiven over een vaste v₀ is dat niet (T(0) moet 0 zijn), en de lengte nemen ook niet, omdat T(−2v) dan −2T(v) zou moeten zijn. Vermenigvuldigen met een matrix, T(v) = Av, is altijd lineair; (1 0; 0 −1) zet een huis op zijn kop, en een 2 × 3-matrix beeldt R³ af op R². Om T te kennen is het genoeg T(v₁), …, T(vₙ) te kennen voor een basis, omdat T(c₁v₁ + ⋯ + cₙvₙ) = c₁T(v₁) + ⋯ + cₙT(vₙ). Coördinaten komen van een basis. Met een invoerbasis v₁, …, vₙ en een uitvoerbasis w₁, …, w_m heeft de matrix A van T als kolom j de coëfficiënten van T(vⱼ) in de w's; dan geeft A maal de invoercoördinaten de uitvoercoördinaten. De projectie op een lijn heeft in de basis langs en loodrecht op de lijn (haar eigenvectoren) de matrix (1 0; 0 0) = Λ; in de standaardbasis is ze, voor de lijn van 45°, (½ ½; ½ ½). De afgeleide, van c₁ + c₂x + c₃x² naar c₂ + 2c₃x, heeft de 2 × 3-matrix (0 1 0; 0 0 2)."
+quiz:
+  - question: "Welke transformatie van het vlak is lineair?"
+    choices: ["$T(v) = v + v_0$ met een vaste $v_0 \\neq 0$", "$T(v) = \\|v\\|$", "$T(v) = $ de vector met het kwadraat van beide componenten", "Rotatie over $45°$"]
+    explanation: "Een rotatie respecteert sommen en veelvouden. Een verschuiving verplaatst de nulvector, en de lengte voldoet niet voor $c = -2$."
+  - question: "Wat moet elke lineaire transformatie met de nulvector doen?"
+    choices: ["Hem afbeelden op nul", "Hem afbeelden op een vaste $v_0$", "Daar valt niets over te zeggen", "Hem afbeelden op een eenheidsvector"]
+    explanation: "Neem $v = 0$ en $c = 3$: $T(0) = T(3 \\cdot 0) = 3T(0)$, dus $T(0) = 0$."
+  - question: "Hoe vind je de eerste kolom van de matrix $A$ van $T$, bij gegeven bases $v_1, \\dots, v_n$ en $w_1, \\dots, w_m$?"
+    choices: ["Ze is $v_1$", "Ze bevat de coördinaten van $w_1$", "Ze is $T(w_1)$", "Ze bevat de coëfficiënten van $T(v_1)$ in de uitvoerbasis $w_1, \\dots, w_m$"]
+    explanation: "Schrijf $T(v_1) = a_{11}w_1 + \\cdots + a_{m1}w_m$; die getallen vormen kolom 1."
+  - question: "Wat is de matrix van $d/dx$ van de basis $1, x, x^2$ naar de basis $1, x$?"
+    choices: ["$\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 2 & 0 \\end{pmatrix}$", "$\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\\\ 2 & 0 \\end{pmatrix}$", "$\\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 2 \\end{pmatrix}$", "$\\begin{pmatrix} 0 & 0 & 2 \\\\ 0 & 1 & 0 \\end{pmatrix}$"]
+    explanation: "$c_1 + c_2x + c_3x^2$ heeft als afgeleide $c_2 + 2c_3x$: uitvoercoördinaten $(c_2, 2c_3)$."
+flashcards:
+  - front: "Lineaire transformatie"
+    back: "$T(cv + dw) = cT(v) + dT(w)$ voor alle vectoren en getallen. Gevolg: $T(0) = 0$."
+  - front: "Genoeg om een lineaire transformatie te kennen"
+    back: "Haar waarden $T(v_1), \\dots, T(v_n)$ op een basis: dan is $T(\\sum c_iv_i) = \\sum c_iT(v_i)$."
+  - front: "Matrix van $T$ in gegeven bases"
+    back: "Kolom $j$ = coëfficiënten van $T(v_j)$ in de uitvoerbasis $w_1, \\dots, w_m$. Dan: $A$ maal invoercoördinaten = uitvoercoördinaten."
+  - front: "Beste basis voor een projectie"
+    back: "Haar eigenvectoren (langs en loodrecht op de lijn): matrix $\\Lambda = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$. Standaardbasis, lijn van $45°$: $\\begin{pmatrix} \\frac12 & \\frac12 \\\\ \\frac12 & \\frac12 \\end{pmatrix}$."
+leadsTo:
+  - "Basistransformatie: hoe de matrix van één transformatie verandert als de basis verandert, en waarom goede bases beelden comprimeren."
+---
+
+Cursussen lineaire algebra begonnen vroeger *met* lineaire transformaties (linear transformations), dus in zekere zin begint dit college de cursus opnieuw (transcript, pagina 1). Een lineaire transformatie is ook zonder matrix zinvol, en sommige mensen, onder wie natuurkundigen, hebben haar liever zonder coördinaten (coordinates). Maar om te rekenen halen we coördinaten erbij, en dan leidt elke lineaire transformatie tot een matrix (pagina 1).
+
+## Lineaire transformaties zonder coördinaten
+
+**Projectie** (projection; pagina's 1–2). Neem een lijn in het vlak en projecteer elke vector $v$ erop. De uitvoer (output) is $T(v)$; transformatie en afbeelding (map of mapping) betekenen hetzelfde: een regel die invoer (input) naar uitvoer brengt, zoals een functie (pagina 2). Er zijn geen assen nodig (pagina 2). Een lineaire transformatie respecteert de twee bewerkingen op vectoren (pagina 2):
+
+<Formula label="Lineariteit" tex="T(v + w) = T(v) + T(w), \qquad T(cv) = c\,T(v)" cite="reading1" at="p. 2" />
+
+Projectie voldoet: $v$ verdubbelen verdubbelt zijn projectie, $v$ omkeren keert haar om (pagina 2). De twee regels zijn samen te voegen tot één (pagina 2):
+
+<Formula label="Lineariteit in één regel" tex="T(cv + dw) = c\,T(v) + d\,T(w)" cite="reading1" at="p. 2" />
+
+**Tegenvoorbeelden** (pagina's 2–4). Het hele vlak verschuiven over een vaste vector, $T(v) = v + v_0$, is niet lineair: $v$ verdubbelen telt maar één $v_0$ op, niet twee (pagina's 2–3). Elke lineaire $T$ houdt zelfs nul op zijn plaats: met $v = 0$ en $c = 3$ is $T(0) = 3T(0)$, dus (pagina 3)
+
+<Formula label="Nul blijft nul" tex="T(0) = 0" cite="reading1" at="p. 3" />
+
+Ook de lengte, $T(v) = \|v\|$ van $\mathbf{R}^3$ naar $\mathbf{R}^1$, voldoet niet: ze beeldt 0 af op 0 en verdubbelt als $v$ verdubbelt, maar $T(-2v)$ is $2\|v\|$, niet $-2\|v\|$ (pagina's 3–4).
+
+**Rotatie over $45°$** (rotation; pagina's 4–5) is lineair: $v$ verdubbelen verdubbelt de gedraaide vector, en $v + w$ draaien geeft de som van de gedraaide vectoren. Een transformatie werkt op alles tegelijk: draai een huis dat in het vlak getekend is (de tekening op de omslag van het boek van Strang) en het hele huis draait mee (pagina's 4–5).
+
+## Vermenigvuldigen met een matrix
+
+Elke matrix geeft een lineaire transformatie, $T(v) = Av$, omdat $A(v + w) = Av + Aw$ en $A(cv) = cAv$ (pagina 5). Bijvoorbeeld (pagina 6)
+
+<Formula label="Een spiegeling" tex="A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}" cite="reading1" at="p. 6" />
+
+laat elke $x$-component staan en keert elke $y$-component om: het huis, met de punt van het dak en de deur, komt op zijn kop te staan (pagina 6). Een transformatie van $\mathbf{R}^3$ naar $\mathbf{R}^2$ komt bijvoorbeeld van een $2 \times 3$-matrix (pagina's 7–8). Strang wil laten zien dat er geen andere voorbeelden zijn: achter elke lineaire transformatie zit een matrix (pagina 8).
+
+## Een basis is genoeg
+
+Hoeveel moet je weten om $T(v)$ te kennen voor **elke** $v$ (pagina 8)? Ken je $T(v_1)$, dan ken je $T$ op de lijn door $v_1$; ken je ook $T(v_2)$ voor een onafhankelijke (independent) $v_2$, dan ken je haar op het hele vlak van hun combinaties (pagina's 8–9). In het algemeen bepalen de waarden op een **basis** $v_1, \dots, v_n$ van de invoerruimte (input space) alles, omdat elke $v$ een combinatie van de basis is (pagina 9):
+
+<Formula label="Lineariteit op een basis" tex="v = c_1v_1 + \cdots + c_nv_n \quad\Rightarrow\quad T(v) = c_1T(v_1) + \cdots + c_nT(v_n)" cite="reading1" at="p. 9" />
+
+**Coördinaten komen van een basis** (pagina's 9–10). De getallen $c_1, \dots, c_n$ zijn de coördinaten van $v$, en er is precies één manier om ze te vinden. We gingen altijd uit van de standaardbasis (standard basis), waarin $v = (3, 2, 4)$ betekent: 3 keer de eerste coördinaatvector, enzovoort; maar een andere basis, bijvoorbeeld de eigenvectoren (eigenvectors) van een matrix, geeft andere coördinaten (pagina 10).
+
+## De matrix van een transformatie
+
+Kies voor $T$ van $\mathbf{R}^n$ naar $\mathbf{R}^m$ een invoerbasis $v_1, \dots, v_n$ en een uitvoerbasis $w_1, \dots, w_m$ (pagina's 10–11). De matrix $A$ moet de coördinaten van $v$ in de invoerbasis omzetten in de coördinaten van $T(v)$ in de uitvoerbasis (pagina 11). Strang werkt eerst het voorbeeld van de projectie hieronder uit (pagina's 11–14) en geeft dan de algemene regel (pagina's 15–16): kolom $j$ van $A$ bevat de coëfficiënten (coefficients) van $T(v_j)$,
+
+<Formula label="Kolommen van de matrix" tex="T(v_1) = a_{11}w_1 + a_{21}w_2 + \cdots + a_{m1}w_m, \qquad T(v_j) = a_{1j}w_1 + \cdots + a_{mj}w_m" cite="reading1" at="pp. 15–16" />
+
+Dan geeft $A$ maal de invoercoördinaten de uitvoercoördinaten. Het klopt voor de eerste basisvector, met coördinaten $(1, 0, \dots, 0)$, omdat $A$ maal die vector kolom 1 is; net zo voor elke basisvector, en dus, door de lineariteit (linearity), voor elke vector (pagina 16).
+
+**Projectie in een goede basis** (pagina's 11–14). Projecteer het vlak op een lijn, met dezelfde basis voor invoer en uitvoer: $v_1$ een eenheidsvector (unit vector) **op** de lijn, $v_2$ een eenheidsvector die er **loodrecht** (perpendicular) op staat (pagina 12). De projectie laat $v_1$ ongemoeid en maakt $v_2$ nul, dus invoercoördinaten $(c_1, c_2)$ geven uitvoercoördinaten $(c_1, 0)$ (pagina's 12–13):
+
+<Formula label="Projectie in haar eigenvectorbasis" tex="A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} = \Lambda, \qquad \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = \begin{pmatrix} c_1 \\ 0 \end{pmatrix}" cite="reading1" at="p. 13" />
+
+Deze basisvectoren zijn de eigenvectoren van de projectie, met eigenwaarden (eigenvalues) 1 en 0, dus de matrix is de diagonale (diagonal) $\Lambda$ (pagina's 13–14). Dat is de keuze van een natuurkundige die toch coördinaten moet gebruiken (pagina 14). **In de standaardbasis** $(1, 0)$, $(0, 1)$ geeft projecteren op de lijn van $45°$ de bekende $P = aa^T/a^Ta$ uit hoofdstuk 4 (pagina 14):
+
+<Formula label="Dezelfde projectie, standaardbasis" tex="P = \begin{pmatrix} \tfrac12 & \tfrac12 \\ \tfrac12 & \tfrac12 \end{pmatrix}" cite="reading1" at="p. 14" />
+
+Zowel $(1, 0)$ als $(0, 1)$ wordt geprojecteerd op $(\frac12, \frac12)$ (pagina 14). Deze matrix is niet diagonaal, wel symmetrisch (symmetric) met $P^2 = P$; een groot deel van de cursus werkte in "de handigste basis" en niet in de beste (pagina 14).
+
+**De afgeleide** (derivative; pagina's 16–18). Differentiëren is lineair: precies daarom kunnen we, als we de afgeleiden van een korte lijst functies kennen, ook al hun combinaties differentiëren (pagina 17). Met invoer $c_1 + c_2x + c_3x^2$ (basis $1, x, x^2$) en uitvoer $c_2 + 2c_3x$ (basis $1, x$) is de matrix $2 \times 3$ (pagina's 16–17):
+
+<Formula label="Matrix van de afgeleide" tex="A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}, \qquad A\begin{pmatrix} c_1 \\ c_2 \\ c_3 \end{pmatrix} = \begin{pmatrix} c_2 \\ 2c_3 \end{pmatrix}" cite="reading1" at="pp. 17–18" />
+
+Waar het om gaat, zegt Strang, is dat matrices zich gedragen zoals de transformaties: de inverse matrix hoort bij de inverse transformatie, het product van matrices bij het product van transformaties. In zijn woorden: "de matrixvermenigvuldiging komt eigenlijk voort uit lineaire transformaties" (pagina 18).
+
+<WorkedExample title="Matrices van je eigen transformaties">
+<Problem>
+(a) Bepaal de matrix van de spiegeling (reflection) van het vlak in de lijn $y = x$, eerst in de basis $v_1 = (1, 1)/\sqrt2$, $v_2 = (1, -1)/\sqrt2$, daarna in de standaardbasis. (b) Bepaal de matrix van $d/dx$ van derdegraadsveeltermen (cubics; basis $1, x, x^2, x^3$) naar tweedegraadsveeltermen (quadratics; basis $1, x, x^2$), en pas haar toe op $p(x) = 4 - x + 5x^2 + 2x^3$.
+</Problem>
+<Step title="(a) Eigenvectorbasis">
+De spiegeling houdt $v_1$, die op de lijn ligt, op zijn plaats en keert $v_2$, die er loodrecht op staat, om: $T(v_1) = v_1$, $T(v_2) = -v_2$. Dus $A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$, diagonaal met de eigenwaarden.
+</Step>
+<Step title="(a) Standaardbasis">
+$(1, 0)$ wordt gespiegeld op $(0, 1)$ en $(0, 1)$ op $(1, 0)$, dus de kolommen geven $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$: de permutatie (permutation) die de twee verwisselt. Dezelfde transformatie, een andere basis, een andere matrix.
+</Step>
+<Step title="(b) De afgeleide">
+$T(1) = 0$, $T(x) = 1$, $T(x^2) = 2x$, $T(x^3) = 3x^2$, dus de kolommen zijn $(0, 0, 0)$, $(1, 0, 0)$, $(0, 2, 0)$, $(0, 0, 3)$: $A = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}$. Voor $p$ is $A(4, -1, 5, 2) = (-1, 10, 6)$, dat wil zeggen $p'(x) = -1 + 10x + 6x^2$, en dat klopt.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Lineair: $T(cv + dw) = cT(v) + dT(w)$; dan is $T(0) = 0$. Projecties, rotaties en vermenigvuldigen met $A$ zijn lineair; verschuivingen en lengtes niet.
+- De waarden van $T$ op een basis bepalen $T$ overal.
+- Een keuze van invoer- en uitvoerbasis geeft een matrix: kolom $j$ = uitvoercoördinaten van $T(v_j)$.
+- De eigenvectorbasis geeft de diagonale $\Lambda$; de standaardbasis geeft de gewone, handigere matrix. Ook de afgeleide op veeltermen heeft een matrix.

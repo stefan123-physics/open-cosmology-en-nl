@@ -1,0 +1,122 @@
+---
+translatedFrom: "9283ff452419"
+status: reviewed
+title: "Basistransformatie en beeldcompressie"
+summary: "Beeldcompressie is een basistransformatie. Een grijswaardenbeeld van 512 × 512 is een vector x in Rⁿ met n = 512², elke pixel een waarde van 0 tot 255 (8 bits). De standaardbasis, één pixel tegelijk, negeert dat naburige pixels bijna gelijk zijn; een betere basis bevat de vector met alleen enen, die in zijn eentje een leeg bord weergeeft, en vectoren als (1, −1, 1, −1, …) of half enen en half min-enen. JPEG knipt het beeld in blokken van 8 × 8, van 64 pixels, en zet elk blok om naar de Fourierbasis: een verliesvrije stap x → c. De stap met verlies gooit de coëfficiënten onder een drempel weg en houdt ĉ over met veel nullen, misschien 3 van de 64, een compressie van ongeveer 21 op 1. Video gebruikt ook de correlatie tussen opeenvolgende beelden (voorspelling en correctie). Wavelets concurreren met Fourier: de 8 Haarwavelets zijn de vector met alleen enen, vier enen en vier min-enen, blokken van twee bij twee en paren (1, −1); de schaakbordvector is de som van de laatste vier. Van basis veranderen betekent P = Wc oplossen, dus c = W⁻¹P. Een goede basis moet snel zijn (FFT; de waveletkolommen zijn orthogonaal, dus W⁻¹ is Wᵀ na normeren) en goed comprimeren (een paar basisvectoren dicht bij het signaal). Dezelfde transformatie heeft matrix A in de ene basis en B in een andere, en die zijn gelijkvormig, B = M⁻¹AM, met M de matrix van de basistransformatie. Kolom j van A bevat de coëfficiënten van T(vⱼ); in een eigenvectorbasis is T(vⱼ) = λⱼvⱼ en A = Λ, de perfecte maar te dure basis."
+quiz:
+  - question: "Waarom is de standaardbasis van pixels slecht voor compressie?"
+    choices: ["Ze negeert dat naburige pixels bijna dezelfde waarde hebben, zodat geen klein aantal pixels voor het beeld kan staan", "Ze is geen basis", "Ze is niet orthogonaal", "Ze heeft complexe getallen nodig"]
+    explanation: "Gooi je 90% van de pixelwaarden weg, dan wordt het beeld donker. In een goede basis zit het grootste deel van het signaal in een paar coëfficiënten."
+  - question: "Bij welke stap van JPEG gaat informatie verloren?"
+    choices: ["Het beeld in blokken van 8 × 8 knippen", "De overgang naar de Fourierbasis", "De kleine coëfficiënten weggooien (afkappen)", "Het beeld uit de coëfficiënten opnieuw opbouwen"]
+    explanation: "De basistransformatie is verliesvrij: 64 getallen erin, 64 eruit. Bij het op nul zetten van kleine coëfficiënten gaat informatie verloren."
+  - question: "Hoe schrijf je in de Haarwaveletbasis met 8 punten de schaakbordvector $(1, -1, 1, -1, 1, -1, 1, -1)$?"
+    choices: ["Als de som van de vier kortste wavelets $(1, -1, 0, \\dots)$, $(0, 0, 1, -1, 0, \\dots)$, …", "Hij ligt niet in het opspansel", "Als de vector met alleen enen min twee keer de tweede wavelet", "Als de tweede wavelet"]
+    explanation: "Elk paar $(1, -1)$ is een van de laatste vier wavelets, en hun som geeft de schaakbordvector."
+  - question: "Een transformatie heeft matrix $A$ in de ene basis en $B$ in een andere. Hoe hangen ze samen?"
+    choices: ["$B = A^T$", "$B = A^{-1}$", "$B = M^{-1}AM$ met $M$ de matrix van de basistransformatie", "Ze zijn gelijk"]
+    explanation: "Matrices van dezelfde transformatie in verschillende bases zijn gelijkvormig."
+flashcards:
+  - front: "Basistransformatie"
+    back: "Kolommen van $W$ = de nieuwe basisvectoren. Oude coördinaten $x$, nieuwe coördinaten $c$: $x = Wc$, $c = W^{-1}x$."
+  - front: "Twee eisen aan een goede basis (compressie)"
+    back: "Snel: $W$ en $W^{-1}$ snel toe te passen (FFT, orthogonale wavelets). Goed: een paar basisvectoren komen dicht bij het signaal."
+  - front: "Verliesvrij tegenover met verlies"
+    back: "Basistransformatie $x \\to c$: verliesvrij. Afkappen $c \\to \\hat c$ (kleine coëfficiënten weglaten): met verlies, en daar gebeurt de compressie."
+  - front: "Dezelfde transformatie, twee bases"
+    back: "De matrices $A$ en $B$ zijn gelijkvormig: $B = M^{-1}AM$. In de eigenvectorbasis is de matrix $\\Lambda$."
+leadsTo:
+  - "Linker- en rechterinverse en de pseudo-inverse (college 32 is een herhaling voor de toets)."
+---
+
+Tegen het einde van de cursus combineert dit college de lineaire algebra van een **basistransformatie** (change of basis) met een toepassing waarin precies dat gebeurt: signalen en beelden comprimeren (compression; transcript, pagina 1). Daarna keert het terug naar het thema van het hoofdstuk, het verband tussen een [lineaire transformatie](/courses/18-06/linear-transformations-matrices) (linear transformation) en haar matrix in gegeven coördinaten (coordinates; pagina 1). Strang merkt op dat juist deze colleges gecomprimeerd bij de kijkers aankomen, en dat zijn bewegingen schokkerig lijken omdat bewegen veel bits vraagt en het bord niet (pagina's 1–2).
+
+## Een beeld is een lange vector
+
+Satellieten, berekeningen aan klimaat en verbranding en allerlei sensoren leveren overweldigende hoeveelheden gegevens (pagina 2). Sommige compressie is **verliesvrij** (lossless) en maakt gebruik van redundantie; het onderwerp hier is compressie **met verlies** (lossy; pagina 2). Een grijswaardenbeeld (gray-scale image) bestaat uit pixels, misschien $512 \times 512 = 2^9 \times 2^9$, elk met een grijswaarde van 0 tot 255, dat zijn $2^8$ waarden: 8 bits (pagina 2). Het beeld is dus een vector (pagina's 2–3)
+
+<Formula label="Een beeld als vector" tex="x \in \mathbf{R}^n, \qquad n = 512^2" cite="reading1" at="p. 2" />
+
+voor kleur drie keer zo lang. Het kan niet zonder compressie worden verstuurd (pagina 3).
+
+## Een betere basis dan de pixels
+
+De huidige basis is de **standaardbasis** (standard basis): één pixel tegelijk (pagina 3). Naburige pixels hebben bijna gelijke waarden, het blauw van een overhemd, het bord, en deze sterke correlaties maken compressie mogelijk (pagina 3). Voor een leeg bord heeft het geen zin elke pixel op te sommen: de standaardbasis is daar "waardeloos" (pagina 4). Betere basisvectoren (pagina's 4–5):
+
+- de vector met **alleen enen**, die in zijn eentje een egaal beeld weergeeft;
+- het **schaakbord** (checkerboard) $(1, -1, 1, -1, \dots)$, dat in zijn eentje een schaakbordbeeld weergeeft;
+- half enen en half min-enen, voor een beeld dat aan één kant donkerder is.
+
+We zijn vrij de basis te kiezen, en welke het wordt is "een beslissing van een miljard dollar" (pagina 5).
+
+## JPEG: Fourierbasis, daarna afkappen
+
+JPEG (de standaard van de Joint Photographic Experts Group) gebruikt, in de woorden van Strang, de **Fourierbasis** (Fourier basis), te beginnen met de vector met alleen enen (voor elektrotechnici de DC-vector); hij verwijst terug naar de [Fouriermatrix](/courses/18-06/complex-matrices-fft) (Fourier matrix) zonder op details in te gaan (pagina's 3, 5). (Strikt genomen gebruikt JPEG de discrete cosinustransformatie, een reële basis van cosinussen uit de Fourierfamilie.) Het knipt het beeld in blokken van $8 \times 8$ en verandert in elk blok van basis, in een ruimte van 64 dimensies (pagina's 5–6). Twee stappen (pagina's 6–7):
+
+<Formula label="Compressie in twee stappen" tex="x \;\to\; c \;\to\; \hat c \qquad (\text{eerst basistransformatie, verliesvrij; daarna afkappen, met verlies})" cite="reading1" at="pp. 6–7" />
+
+De eerste stap is verliesvrij: 64 pixels erin, 64 coëfficiënten (coefficients) eruit (pagina 6). De tweede, het **afkappen** (thresholding), zet elke coëfficiënt onder een drempel op nul, met de drempel zo gekozen dat het oog het verschil nauwelijks ziet (pagina 7). De coëfficiënt van de vector met alleen enen is meestal groot en blijft; het hoogfrequente schaakbord komt in een glad beeld nauwelijks voor (pagina 7). Het beeld wordt opnieuw opgebouwd uit de weinige overgebleven termen, elke coëfficiënt maal zijn basisvector $w_i$ (pagina 7):
+
+<Formula label="Reconstructie" tex="\hat x = \sum_{\text{kept } i} \hat c_i\,w_i" cite="reading1" at="p. 7" />
+
+Met 3 van de 64 termen over is de compressie ongeveer 21 op 1 (pagina 7). Strang voegt er twee verhalen aan toe, zoals de stand was in 1999. De FBI heeft zijn archief met vingerafdrukken gedigitaliseerd en comprimeert het, zodat het vinden van een overeenkomst minuten kost in plaats van een week (pagina 8). En video is een reeks sterk gecorreleerde beelden: je voorspelt het volgende beeld (frame) uit het vorige en codeert alleen de kleine correctie (pagina's 8–9).
+
+## Wavelets
+
+Fourier krijgt concurrentie van de **wavelets** (pagina 9). De eenvoudigste verzameling in $\mathbf{R}^8$ (pagina's 9–10):
+
+<Formula label="Haarwaveletbasis van $\mathbf{R}^8$" tex="\begin{aligned} &(1, 1, 1, 1, 1, 1, 1, 1), \quad (1, 1, 1, 1, -1, -1, -1, -1), \\ &(1, 1, -1, -1, 0, 0, 0, 0), \quad (0, 0, 0, 0, 1, 1, -1, -1), \\ &(1, -1, 0, 0, 0, 0, 0, 0) \text{ en hetzelfde paar } (1, -1) \text{ verschoven naar de posities } 3\text{–}4,\ 5\text{–}6,\ 7\text{–}8 \end{aligned}" cite="reading1" at="pp. 9–10" />
+
+De snel wisselende schaakbordvector van de Fourierbasis is de som van de laatste vier wavelets (pagina 10). De lineaire algebra zit in de transformatiestap: bepaal bij pixelwaarden $P = (P_1, \dots, P_8)$ langs een rij de getallen $c_1, \dots, c_8$ met (pagina's 10–12)
+
+<Formula label="Transformatiestap" tex="P = c_1w_1 + \cdots + c_8w_8 = Wc, \qquad c = W^{-1}P" cite="reading1" at="pp. 11–12" />
+
+waarbij de kolommen van de waveletmatrix $W$ de basisvectoren zijn (pagina 11).
+
+**Wat een basis goed maakt** (pagina's 12–14). Ten eerste moet ze **snel** zijn: snel vermenigvuldigen met $W$ en met $W^{-1}$. De Fourierbasis heeft de FFT, en wavelets hebben een snelle wavelettransformatie (pagina 12). De Haarwavelets gebruiken alleen enen, min-enen en nullen, en ze zijn **orthogonaal** (orthogonal): de eerste twee hebben bijvoorbeeld inproduct (dot product) $4 - 4 = 0$ (pagina 13). Gedeeld door hun lengtes ($\sqrt8$, $\sqrt4$, $\sqrt2$) zijn ze orthonormaal (orthonormal) en is $W^{-1} = W^T$ (pagina's 13–14). Ten tweede moet ze **goed comprimeren**: een paar basisvectoren moeten dicht bij het signaal komen. De snelste keuze, helemaal niets veranderen, voldoet hier niet aan: laat je 90% van de pixelwaarden weg, dan blijft er een donker beeld over, terwijl $c_5, \dots, c_8$ weglaten in de waveletbasis alleen kleine piekjes verwijdert (pagina 14). In dit college, opgenomen in 1999 (de video's van 18.06 op OpenCourseWare zijn uit die tijd), zegt Strang dat JPEG 2000, de toen komende standaard, wavelets zou bevatten, en dat de FBI gladdere wavelets gebruikt dan deze springerige (pagina 15).
+
+## Dezelfde transformatie, verschillende bases
+
+Met de nieuwe basisvectoren in de kolommen van $W$ heeft een vector met oude coördinaten $x$ de nieuwe coördinaten $c$ (pagina 15):
+
+<Formula label="Verandering van coördinaten" tex="x = Wc" cite="reading1" at="p. 15" />
+
+Neem nu een lineaire transformatie $T$ van de achtdimensionale ruimte, zeg een rotatie (rotation; pagina 16). In een eerste basis $v_1, \dots, v_8$ heeft ze matrix $A$; in een tweede basis $w_1, \dots, w_8$ heeft ze matrix $B$. Strang geeft toe dat dit gecomprimeerde deel van het college meteen naar het antwoord springt: de twee matrices zijn **gelijkvormig** (similar; pagina 17):
+
+<Formula label="Matrices in twee bases" tex="B = M^{-1}AM" cite="reading1" at="p. 17" />
+
+met $M$ de matrix van de basistransformatie, de $W$ hierboven (pagina's 17–18). Een andere basis geeft elke vector nieuwe coördinaten en elke transformatie een nieuwe matrix (pagina's 17–18).
+
+**De matrix nog eens** (pagina's 18–19). $T$ ligt vast zodra $T(v_1), \dots, T(v_8)$ bekend zijn, omdat elke $x$ gelijk is aan $c_1v_1 + \cdots + c_8v_8$ en $T(x) = c_1T(v_1) + \cdots + c_8T(v_8)$ (pagina's 18–19). Schrijf elke uitvoer in de basis; de coëfficiënten vullen de kolommen van $A$, 64 getallen in totaal (pagina 19):
+
+<Formula label="Kolommen van $A$" tex="T(v_1) = a_{11}v_1 + a_{21}v_2 + \cdots + a_{81}v_8, \qquad T(v_2) = a_{12}v_1 + a_{22}v_2 + \cdots + a_{82}v_8" cite="reading1" at="p. 19" />
+
+(Strang zegt "$a_{11}$ tot en met $a_{18}$" voor de eerste kolom en "$a_{21}$ tot en met $a_{28}$" voor de volgende; de eerste kolom loopt van $a_{11}$ tot $a_{81}$, de tweede van $a_{12}$ tot $a_{82}$.)
+
+**De beste basis** (pagina's 19–20). Als de basisvectoren eigenvectoren (eigenvectors) zijn, is $T(v_i) = \lambda_iv_i$: de eerste uitvoer is al $\lambda_1$ maal de eerste basisvector, dus de eerste kolom is $\lambda_1$ met verder nullen, enzovoort (pagina 20):
+
+<Formula label="Eigenvectorbasis" tex="T(v_i) = \lambda_iv_i \quad\Rightarrow\quad A = \Lambda" cite="reading1" at="p. 20" />
+
+Dat zou ook voor beeldbewerking de perfecte basis zijn, maar de eigenvectoren van de pixelgegevens bepalen zou te duur zijn, dus gebruikt men in plaats daarvan een goedkopere goede basis, wavelets of Fourier (pagina 20).
+
+<WorkedExample title="Vier pixels in een waveletbasis">
+<Problem>
+(a) Gebruik de vier Haarwavelets $w_1 = (1, 1, 1, 1)$, $w_2 = (1, 1, -1, -1)$, $w_3 = (1, -1, 0, 0)$, $w_4 = (0, 0, 1, -1)$ om de rij pixels $P = (7, 5, 2, 2)$ te transformeren, en behoud daarna alleen de twee grootste coëfficiënten. (b) De projectie (projection) op de lijn van $45°$ heeft matrix $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ in de basis $(1, 1)/\sqrt2$, $(1, -1)/\sqrt2$ (hier speelt de eigenvectorbasis de rol van de eerste basis). Bepaal haar matrix in de standaardbasis met een basistransformatie.
+</Problem>
+<Step title="(a) Coëfficiënten">
+De wavelets zijn orthogonaal, dus $c_i = w_i^TP/w_i^Tw_i$: $c_1 = 16/4 = 4$, $c_2 = (12 - 4)/4 = 2$, $c_3 = (7 - 5)/2 = 1$, $c_4 = (2 - 2)/2 = 0$. Controle: $4w_1 + 2w_2 + w_3 = (4 + 2 + 1,\ 4 + 2 - 1,\ 4 - 2,\ 4 - 2) = (7, 5, 2, 2)$.
+</Step>
+<Step title="(a) Compressie">
+Behoud $c_1 = 4$ en $c_2 = 2$: $\hat P = 4w_1 + 2w_2 = (6, 6, 2, 2)$. Twee getallen in plaats van vier (en $c_4$ was toch al nul); de fout $(1, -1, 0, 0)$ is precies $c_3w_3$, de ene weggelaten wavelet.
+</Step>
+<Step title="(b) Basistransformatie">
+Zet de nieuwe basis in $M = \frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, orthogonaal en symmetrisch (symmetric), dus $M^{-1} = M$. De matrix in de standaardbasis is $MAM^{-1} = \frac12\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, de bekende projectiematrix uit het vorige college: gelijkvormig met $A$, zoals beloofd.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een beeld is een vector met één coördinaat per pixel; naburige pixels zijn gecorreleerd, dus de pixelbasis is verspillend.
+- Compressie = verliesvrije basistransformatie ($x = Wc$) + afkappen van kleine coëfficiënten, met verlies.
+- Fourier (JPEG) en wavelets concurreren; een goede basis is snel (orthogonaal, FFT) en comprimeert goed.
+- De matrices van één transformatie in twee bases zijn gelijkvormig, $B = M^{-1}AM$; in de eigenvectorbasis is de matrix $\Lambda$.
