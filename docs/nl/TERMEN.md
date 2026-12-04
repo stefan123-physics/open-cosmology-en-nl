@@ -3366,3 +3366,24 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | wristwatch time | de tijd op het polshorloge | | 8-033-problem-set-9 |
 | clock gain / loss (accumulated) | de voorsprong / de achterstand ("loopt voor/achter") | rates stay "loopt sneller/langzamer" | 8-033-problem-set-9 |
 | standard Schwarzschild form | de standaardvorm van de Schwarzschildmetriek | | 8-033-problem-set-9 |
+
+## Additions (Account A, 2026-12-04, 18.06 Lectures 1 to 4)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| pivot | het pivotelement (het/zijn; plural pivotelementen) | resolves the main list's "?" | elimination-with-matrices |
+| pivot position / pivot row | de pivotpositie / de pivotrij | | elimination-with-matrices |
+| multiplier (elimination) | de multiplicator | as the Lagrange multiplier | elimination-with-matrices |
+| upper / lower triangular matrix | de bovendriehoeksmatrix / de benedendriehoeksmatrix | | elimination-with-matrices |
+| augmented matrix | de aangevulde matrix; verb "aanvullen" | resolves the "?" | elimination-with-matrices |
+| row picture / column picture | het rijbeeld / het kolombeeld | resolves the "?" | geometry-of-linear-equations |
+| back substitution / forward elimination | de terugsubstitutie / de voorwaartse eliminatie | | elimination-with-matrices |
+| Gauss–Jordan elimination | de eliminatie van Gauss en Jordan | | multiplication-and-inverse-matrices |
+| associative / commutative law | de associatieve / commutatieve eigenschap | | elimination-with-matrices |
+| left / right inverse | de linkerinverse / de rechterinverse | | multiplication-and-inverse-matrices |
+| block multiplication / operation count | de blokvermenigvuldiging / het aantal bewerkingen | | multiplication-and-inverse-matrices |
+| cycle (permutation) | de cyclus (plural cycli) | | factorization-a-lu |
+| shape (of a matrix) | de afmetingen (plural), or a compound "3 × 5-matrix" | | factorization-a-lu |
+| random matrix | een toevallig (aselect) gekozen matrix | never "willekeurig", which means arbitrary | geometry-of-linear-equations |
+| calculus | de analyse (calculus) | as in 18.01 and 18.02 | factorization-a-lu |
+| basic (most basic factorisation) | fundamenteel | not "elementair", a technical word here; avoid "kern-" compounds near the nullspace | factorization-a-lu |

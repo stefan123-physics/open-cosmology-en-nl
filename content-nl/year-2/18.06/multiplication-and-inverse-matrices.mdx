@@ -1,0 +1,105 @@
+---
+translatedFrom: "1383a4f3849b"
+status: reviewed
+title: "Matrixvermenigvuldiging en inverse matrices"
+summary: "Matrixvermenigvuldiging kun je op verschillende manieren bekijken, die allemaal hetzelfde antwoord geven. Het element (i, j) van AB is rij i van A maal kolom j van B, een som over k van a_ik b_kj, waarvoor A een m × n-matrix en B een n × p-matrix moet zijn, met een m × p-matrix als resultaat. Elke kolom van AB is A maal een kolom van B, dus een combinatie van de kolommen van A; elke rij van AB is een rij van A maal B, een combinatie van de rijen van B. AB is ook de som van (kolom k van A)(rij k van B), en elk zo'n product van een kolom en een rij is een volle matrix waarvan alle rijen op één lijn liggen. Matrices kun je ook per blok vermenigvuldigen. Een vierkante matrix A is inverteerbaar als er een A⁻¹ bestaat met A⁻¹A = I = AA⁻¹. Ze is niet inverteerbaar als Ax = 0 voor een x ongelijk aan nul, zoals bij [1 3; 2 6] met x = (3, −1). De eliminatie van Gauss en Jordan vindt A⁻¹ door te elimineren op [A I] totdat de linkerhelft I is; de rechterhelft is dan A⁻¹, omdat EA = I betekent dat E = A⁻¹."
+quiz:
+  - question: "Als $A$ een $3 \\times 2$-matrix is en $B$ een $2 \\times 5$-matrix, welke afmetingen heeft $AB$?"
+    choices: ["$2 \\times 2$", "$3 \\times 5$", "$5 \\times 3$", "het is niet gedefinieerd"]
+    explanation: "$(m \\times n)(n \\times p) = m \\times p$: de binnenste afmetingen moeten gelijk zijn en de buitenste blijven over."
+  - question: "De kolommen van $AB$ zijn combinaties van…"
+    choices: ["de rijen van $B$", "de kolommen van $B$", "de rijen van $A$", "de kolommen van $A$"]
+    explanation: "Kolom $j$ van $AB$ is $A$ maal kolom $j$ van $B$, een combinatie van de kolommen van $A$."
+  - question: "Waarom is $\\begin{pmatrix} 1 & 3 \\\\ 2 & 6 \\end{pmatrix}$ niet inverteerbaar?"
+    choices: ["$Ax = 0$ voor de vector $x = (3, -1)$, die niet nul is", "Haar elementen zijn positief", "Ze heeft geen elementen gelijk aan nul", "Ze is niet symmetrisch"]
+    explanation: "Als $A^{-1}$ bestond, zou $A^{-1}Ax = x$ zowel $x \\ne 0$ als $A^{-1}0 = 0$ zijn."
+flashcards:
+  - front: "Vier manieren om $AB$ te berekenen"
+    back: "Element: rij $i$ van $A$ · kolom $j$ van $B$. Kolommen: $A$ maal elke kolom van $B$. Rijen: elke rij van $A$ maal $B$. Som van (kolom $k$ van $A$)(rij $k$ van $B$)."
+  - front: "Wanneer is een vierkante matrix niet inverteerbaar?"
+    back: "Als er een $x$ ongelijk aan nul is met $Ax = 0$: een combinatie van de kolommen geeft de nulkolom."
+  - front: "De eliminatie van Gauss en Jordan"
+    back: "Elimineer op $[A\\;\\,I]$ totdat het $[I\\;\\,A^{-1}]$ is: de eliminatie $E$ met $EA = I$ is $A^{-1}$, en $EI = A^{-1}$."
+leadsTo:
+  - "Eliminatie geschreven als factorisatie, A = LU."
+---
+
+Je hebt al matrices vermenigvuldigd; dit college formuleert de regels, op verschillende manieren die allemaal hetzelfde antwoord geven en allemaal belangrijk zijn, en gaat daarna over op inverse matrices (transcript, pagina 1). Het sluit aan op [eliminatie met matrices](/courses/18-06/elimination-with-matrices).
+
+## Element voor element
+
+In $AB = C$ komt het element (entry) $c_{34}$ in rij 3, kolom 4 uit **rij 3 van $A$** en **kolom 4 van $B$**: een inproduct (dot product; transcript, pagina's 1–2), dat in indexnotatie (index notation; pagina's 2–3) gelijk is aan
+
+<Formula label="Element van een product" tex="c_{34} = a_{31}b_{14} + a_{32}b_{24} + \cdots = \sum_{k=1}^{n} a_{3k}\,b_{k4}" cite="reading1" at="pp. 2–3" />
+
+Het product bestaat alleen als het aantal kolommen van $A$ gelijk is aan het aantal rijen van $B$ (pagina 3):
+
+<Formula label="Afmetingen" tex="(m \times n)(n \times p) = m \times p" cite="reading1" at="pp. 3–4" />
+
+## Per kolom, per rij, als kolommen maal rijen
+
+**Kolommen** (pagina's 4–6). Zie $B$ als $p$ kolommen naast elkaar. $A$ maal kolom $j$ van $B$ is kolom $j$ van $C$, dus **elke kolom van $AB$ is een combinatie van de kolommen van $A$**, met de coëfficiënten uit $B$ (pagina's 5–6).
+
+**Rijen** (pagina 6). Zo is ook rij $i$ van $A$ maal $B$ gelijk aan rij $i$ van $C$: **elke rij van $AB$ is een combinatie van de rijen van $B$** (pagina 6).
+
+**Kolommen maal rijen** (pagina's 7–9). Een rij maal een kolom is een getal; een kolom maal een rij is een volle matrix (pagina 7). Bijvoorbeeld (pagina's 7–8)
+
+<Formula label="Kolom maal rij" tex="\begin{pmatrix} 2 \\ 3 \\ 4 \end{pmatrix}\begin{pmatrix} 1 & 6 \end{pmatrix} = \begin{pmatrix} 2 & 12 \\ 3 & 18 \\ 4 & 24 \end{pmatrix}" cite="reading1" at="p. 8" />
+
+een heel bijzondere matrix: haar kolommen zijn veelvouden van $(2, 3, 4)$, haar rijen veelvouden van $(1, 6)$ (pagina 8). Haar **rijruimte** (row space), de combinaties van haar rijen, is alleen de lijn door $(1, 6)$, en haar **kolomruimte** (column space) de lijn door $(2, 3, 4)$: een minimale matrix (pagina's 9–10). De vierde manier van vermenigvuldigen is dan (pagina 8)
+
+<Formula label="Som van kolommen maal rijen" tex="AB = \sum_{k=1}^{n} (\text{kolom } k \text{ van } A)(\text{rij } k \text{ van } B)" cite="reading1" at="pp. 8–9" />
+
+**Blokken** (blocks; pagina's 10–11). Verdeel $A$ en $B$ in blokken die bij elkaar passen, bijvoorbeeld elk een $20 \times 20$-matrix in vier blokken van $10 \times 10$. De blokken vermenigvuldig je als elementen, blokrijen maal blokkolommen (pagina 11):
+
+<Formula label="Blokvermenigvuldiging" tex="\begin{pmatrix} A_1 & A_2 \\ A_3 & A_4 \end{pmatrix}\begin{pmatrix} B_1 & B_2 \\ B_3 & B_4 \end{pmatrix} = \begin{pmatrix} A_1B_1 + A_2B_3 & \cdots \\ \cdots & \cdots \end{pmatrix}" cite="reading1" at="pp. 10–11" />
+
+Al deze manieren voeren dezelfde vermenigvuldigingen uit, alleen anders gegroepeerd (pagina 11).
+
+## Inverse matrices
+
+Bij een vierkante matrix is de belangrijkste vraag of ze inverteerbaar (invertible) is (transcript, pagina's 11–12). Als ze dat is (pagina's 11–12),
+
+<Formula label="Inverse" tex="A^{-1}A = I = AA^{-1}" cite="reading1" at="p. 12" />
+
+Voor vierkante matrices is een linkerinverse (left inverse) automatisch een rechterinverse (right inverse), een feit dat niet eenvoudig te bewijzen is; bij rechthoekige matrices zal het anders zijn (pagina 12). Inverteerbare matrices heten ook **niet-singulier** (non-singular; pagina 12).
+
+**Een singuliere matrix** (singular matrix; pagina's 12–16). Neem $A = \begin{pmatrix} 1 & 3 \\ 2 & 6 \end{pmatrix}$. Haar determinant is 0, maar Strang geeft andere redenen, die allemaal belangrijk zijn (pagina's 13–14). De kolommen van elk product $AB$ zijn combinaties van de kolommen van $A$, die op één lijn liggen, dus $(1, 0)$, de eerste kolom van $I$, is onbereikbaar (pagina 14). De reden die Strang het mooiste vindt (pagina's 14–16):
+
+<Formula label="Een oplossing ongelijk aan nul van $Ax = 0$" tex="\begin{pmatrix} 1 & 3 \\ 2 & 6 \end{pmatrix}\begin{pmatrix} 3 \\ -1 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}" cite="reading1" at="pp. 14–15" />
+
+Drie keer kolom 1 min één keer kolom 2 is de nulkolom. Als $A^{-1}$ bestond, zou je $Ax = 0$ ermee kunnen vermenigvuldigen en $x = 0$ krijgen; maar $x$ is niet 0 (pagina's 15–16). **Een vierkante matrix met $Ax = 0$ voor een $x$ ongelijk aan nul heeft geen inverse** (pagina 16).
+
+## De eliminatie van Gauss en Jordan
+
+Neem de inverteerbare $A = \begin{pmatrix} 1 & 3 \\ 2 & 7 \end{pmatrix}$: haar kolommen wijzen in verschillende richtingen (transcript, pagina 17). $A^{-1}$ vinden is **stelsels oplossen**: $A$ maal kolom $j$ van $A^{-1}$ is kolom $j$ van $I$ (pagina 18). Hier zijn dat twee stelsels, met rechterleden (right-hand sides) $(1, 0)$ en $(0, 1)$ (pagina's 18–19). Het idee van Jordan is om ze samen op te lossen: vul $A$ aan met beide kolommen, dat wil zeggen met $I$, en elimineer (pagina's 19–20). Trek 2 keer rij 1 af van rij 2; trek daarna 3 keer rij 2 af van rij 1. Dan werk je naar boven, en dat zou Gauss niet doen (pagina's 21–22):
+
+<Formula label="De eliminatie van Gauss en Jordan" tex="\left(\begin{array}{cccc} 1 & 3 & 1 & 0 \\ 2 & 7 & 0 & 1 \end{array}\right) \to \left(\begin{array}{cccc} 1 & 3 & 1 & 0 \\ 0 & 1 & -2 & 1 \end{array}\right) \to \left(\begin{array}{cccc} 1 & 0 & 7 & -3 \\ 0 & 1 & -2 & 1 \end{array}\right)" cite="reading1" at="pp. 21–22" />
+
+De linkerhelft is nu $I$, en de rechterhelft is $A^{-1} = \begin{pmatrix} 7 & -3 \\ -2 & 1 \end{pmatrix}$; controle: $7 - 6 = 1$, $21 - 21 = 0$, $-2 + 2 = 0$, $-6 + 7 = 1$ (pagina 22).
+
+**Waarom het werkt** (pagina's 23–24). Alle eliminatiestappen samen vormen één matrix $E$, het product van de eliminatiematrices (elimination matrices). Een rij delen door haar pivotelement (pivot) is een vermenigvuldiging met een diagonaalmatrix (diagonal matrix), dus ook dat hoort bij $E$. Die matrix veranderde $A$ in $I$, dus $EA = I$, en dat zegt dat $E = A^{-1}$; en rechts veranderde ze $I$ in $EI = A^{-1}$ (pagina 24):
+
+<Formula label="Waarom de eliminatie van Gauss en Jordan de inverse geeft" tex="E\,[A\;\; I] = [EA\;\; E] = [I\;\; A^{-1}]" cite="reading1" at="pp. 23–24" />
+
+<WorkedExample title="Producten en inverse matrices">
+<Problem>
+(a) Bereken voor $A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ en $B = \begin{pmatrix} 3 & 1 \\ 1 & 4 \end{pmatrix}$ het product $AB$ element voor element en als som van kolommen maal rijen. (b) Inverteer $\begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}$ met de eliminatie van Gauss en Jordan (Gauss–Jordan elimination). (c) Laat zien dat $\begin{pmatrix} 2 & 4 \\ 3 & 6 \end{pmatrix}$ niet inverteerbaar is.
+</Problem>
+<Step title="(a) Twee manieren">
+Element voor element: $AB = \begin{pmatrix} 3 + 2 & 1 + 8 \\ 1 & 4 \end{pmatrix} = \begin{pmatrix} 5 & 9 \\ 1 & 4 \end{pmatrix}$. Als som: $\begin{pmatrix} 1 \\ 0 \end{pmatrix}\begin{pmatrix} 3 & 1 \end{pmatrix} + \begin{pmatrix} 2 \\ 1 \end{pmatrix}\begin{pmatrix} 1 & 4 \end{pmatrix} = \begin{pmatrix} 3 & 1 \\ 0 & 0 \end{pmatrix} + \begin{pmatrix} 2 & 8 \\ 1 & 4 \end{pmatrix}$, hetzelfde.
+</Step>
+<Step title="(b) De eliminatie van Gauss en Jordan">
+Begin bij $\left(\begin{array}{cccc} 2 & 5 & 1 & 0 \\ 1 & 3 & 0 & 1 \end{array}\right)$ en trek $\frac{1}{2}$ keer rij 1 af van rij 2: $(0, \frac{1}{2})$ links en $(-\frac{1}{2}, 1)$ rechts. Trek 10 keer de nieuwe rij 2 af van rij 1: $(2, 0)$ en $(6, -10)$. Deel de rijen door de pivotelementen 2 en $\frac{1}{2}$: $A^{-1} = \begin{pmatrix} 3 & -5 \\ -1 & 2 \end{pmatrix}$. Controle: $2\cdot3 + 5\cdot(-1) = 1$.
+</Step>
+<Step title="(c) Een singuliere matrix">
+$x = (2, -1)$ geeft $2\begin{pmatrix} 2 \\ 3 \end{pmatrix} - \begin{pmatrix} 4 \\ 6 \end{pmatrix} = 0$, dus er is geen inverse.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $(AB)_{ij}$ = rij $i$ van $A$ · kolom $j$ van $B$; afmetingen $(m \times n)(n \times p) = m \times p$.
+- Kolommen van $AB$ combineren kolommen van $A$; rijen van $AB$ combineren rijen van $B$; $AB$ is een som van kolommen maal rijen; blokken vermenigvuldig je als elementen.
+- $A^{-1}A = I = AA^{-1}$; geen inverse als $Ax = 0$ voor een $x \ne 0$.
+- De eliminatie van Gauss en Jordan: elimineer $[A\;\,I]$ tot $[I\;\,A^{-1}]$.

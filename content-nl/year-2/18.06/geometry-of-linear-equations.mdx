@@ -1,0 +1,101 @@
+---
+translatedFrom: "05e4706b3c12"
+status: reviewed
+title: "De meetkunde van lineaire vergelijkingen"
+summary: "Het fundamentele probleem van de lineaire algebra is het oplossen van n lineaire vergelijkingen met n onbekenden, Ax = b. Je kunt het op drie manieren bekijken. Het rijbeeld neemt één vergelijking tegelijk: in twee dimensies is elke vergelijking een lijn en is de oplossing het punt waar de lijnen elkaar snijden; in drie dimensies is elke vergelijking een vlak. Het kolombeeld, het belangrijkste, vraagt naar de lineaire combinatie van de kolommen van A die b oplevert. Voor 2x − y = 0, −x + 2y = 3 geeft één keer kolom (2, −1) plus twee keer kolom (−1, 2) samen (0, 3). Als de kolommen onafhankelijk zijn, vullen hun combinaties de hele ruimte en is Ax = b voor elke b oplosbaar: de matrix is inverteerbaar. Als bijvoorbeeld de derde kolom in het vlak van de eerste twee ligt, zijn alleen rechterleden in dat vlak bereikbaar: de matrix is singulier. De matrixvorm vermenigvuldigt A met x per rij (inproducten) of, liever, per kolom: Ax is een combinatie van de kolommen van A."
+quiz:
+  - question: "In het kolombeeld betekent het oplossen van $Ax = b$…"
+    choices: ["bepalen waar de vlakken elkaar snijden", "de combinatie van de kolommen van $A$ vinden die gelijk is aan $b$", "$b$ met $A$ vermenigvuldigen", "de rijen van $A$ vinden"]
+    explanation: "$Ax = x_1(\\text{kolom } 1) + x_2(\\text{kolom } 2) + \\cdots$, dus $x$ geeft aan hoeveel je van elke kolom neemt."
+  - question: "Wat is $\\begin{pmatrix} 2 & 5 \\\\ 1 & 3 \\end{pmatrix}\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$?"
+    choices: ["$\\begin{pmatrix} 7 \\\\ 12 \\end{pmatrix}$", "$\\begin{pmatrix} 4 \\\\ 8 \\end{pmatrix}$", "$\\begin{pmatrix} 12 \\\\ 7 \\end{pmatrix}$", "$\\begin{pmatrix} 3 \\\\ 5 \\end{pmatrix}$"]
+    explanation: "Eén keer kolom $(2, 1)$ plus twee keer kolom $(5, 3)$: $(2 + 10, 1 + 6) = (12, 7)$."
+  - question: "Wanneer kan $Ax = b$ voor sommige $b$ geen oplossing hebben (als $A$ een $3 \\times 3$-matrix is)?"
+    choices: ["Als de drie kolommen in één vlak liggen", "Nooit", "Als $b = 0$", "Als $A$ geen elementen gelijk aan nul heeft"]
+    explanation: "Dan blijven alle combinaties in dat vlak, en rechterleden daarbuiten zijn onbereikbaar: $A$ is singulier."
+flashcards:
+  - front: "Rijbeeld en kolombeeld"
+    back: "Rijbeeld: één vergelijking tegelijk, lijnen of vlakken die elkaar in de oplossing snijden. Kolombeeld: de combinatie van de kolommen van $A$ die $b$ oplevert."
+  - front: "Matrix maal vector, per kolom"
+    back: "$Ax$ is een lineaire combinatie van de kolommen van $A$, met de elementen van $x$ als coëfficiënten."
+  - front: "Inverteerbaar tegenover singulier"
+    back: "Als de combinaties van de kolommen de hele ruimte vullen, heeft $Ax = b$ voor elke $b$ een oplossing (inverteerbaar). Als de kolommen in een vlak van lagere dimensie liggen, zijn de meeste $b$ onbereikbaar (singulier)."
+leadsTo:
+  - "Eliminatie: de systematische manier om Ax = b op te lossen."
+---
+
+Het eerste college van 18.06 formuleert het fundamentele probleem van de lineaire algebra (linear algebra), het oplossen van een stelsel lineaire vergelijkingen (system of linear equations), en bekijkt het op drie manieren: het **rijbeeld** (row picture), het **kolombeeld** (column picture) en de **matrixvorm** (matrix form; transcript, pagina 1). Het bouwt voort op de vectoren en [inproducten (dot products)](/courses/18-02/dot-product) van 18.02 en op [vlakken en lineaire stelsels](/courses/18-02/planes-and-linear-systems) daar.
+
+## Twee vergelijkingen, twee onbekenden
+
+Neem (transcript, pagina 2)
+
+<Formula label="Een $2 \times 2$-stelsel" tex="2x - y = 0, \qquad -x + 2y = 3; \qquad \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 3 \end{pmatrix}" cite="reading1" at="p. 2" />
+
+Een matrix is een rechthoekig schema van getallen; hier vermenigvuldigt de **coëfficiëntenmatrix** (coefficient matrix) $A$ de vector van onbekenden (unknowns) $x$, en dat geeft het rechterlid (right-hand side) $b$: $Ax = b$ (pagina 2).
+
+**Rijbeeld** (pagina's 2–4). Teken alle punten die aan elke vergelijking voldoen. $2x - y = 0$ gaat door $(0, 0)$ en $(1, 2)$: een lijn (line), en daar komt het woord lineair vandaan (pagina 3). $-x + 2y = 3$ gaat niet door de oorsprong; deze lijn bevat $(-3, 0)$ en $(-1, 1)$ (pagina 4). De twee lijnen snijden elkaar in de oplossing $x = 1$, $y = 2$; controle: $-1 + 4 = 3$ (pagina 4).
+
+**Kolombeeld** (pagina's 5–8), het belangrijkste. Lees de vergelijkingen kolom voor kolom (pagina 5):
+
+<Formula label="Kolombeeld" tex="x\begin{pmatrix} 2 \\ -1 \end{pmatrix} + y\begin{pmatrix} -1 \\ 2 \end{pmatrix} = \begin{pmatrix} 0 \\ 3 \end{pmatrix}" cite="reading1" at="p. 5" />
+
+Het linkerlid (left-hand side) is een **lineaire combinatie** (linear combination) van de kolommen, de meest fundamentele bewerking van de cursus: vermenigvuldig elke kolom met een getal en tel op (pagina 5). Het probleem vraagt naar de juiste getallen. Teken kolom 1, $(2, -1)$, en zet twee kopieën van kolom 2, $(-1, 2)$, aan het eind van die pijl: de pijlen eindigen in $(0, 3)$, en dat is $b$ (pagina's 6–8). Per component: $2 - 2 = 0$ en $-1 + 4 = 3$ (pagina 8). Alle combinaties van deze twee kolommen zouden het hele vlak vullen, dus elk rechterlid zou bereikbaar zijn (pagina 8).
+
+<Plot variable="x" domain={[-4, 3]} range={[-2, 4]} xLabel="x" yLabel="y"
+  curves={[
+    { expr: "2*x", label: "2x − y = 0" },
+    { expr: "(3 + x)/2", label: "−x + 2y = 3", dash: true }
+  ]}
+  points={[{ x: 1, y: 2, label: "(1, 2)" }]}
+  caption="Het rijbeeld van het $2 \times 2$-stelsel: de lijnen $y = 2x$ en $y = (3 + x)/2$, berekend uit de twee vergelijkingen, snijden elkaar in de oplossing $(1, 2)$." />
+
+## Drie vergelijkingen, drie onbekenden
+
+Nu (transcript, pagina 9)
+
+<Formula label="Een $3 \times 3$-stelsel" tex="\begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -3 & 4 \end{pmatrix}\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 0 \\ -1 \\ 4 \end{pmatrix}" cite="reading1" at="p. 9" />
+
+**Rijbeeld** (pagina's 10–12). Elke vergelijking is een vlak (plane) in drie dimensies. De tweede, $-x + 2y - z = -1$, gaat niet door de oorsprong, maar bevat $(1, 0, 0)$, $(0, 0, 1)$ en $(0, -\frac{1}{2}, 0)$ (pagina 10). Twee vlakken snijden elkaar in een lijn, en het derde vlak snijdt die lijn in een punt, de oplossing (pagina 11). Maar drie vlakken zijn veel moeilijker voor te stellen dan twee lijnen, en vier dimensies nog moeilijker (pagina 12).
+
+**Kolombeeld** (pagina's 12–14). Zoek de combinatie (pagina 12)
+
+<Formula label="Kolombeeld in drie dimensies" tex="x\begin{pmatrix} 2 \\ -1 \\ 0 \end{pmatrix} + y\begin{pmatrix} -1 \\ 2 \\ -3 \end{pmatrix} + z\begin{pmatrix} 0 \\ -1 \\ 4 \end{pmatrix} = \begin{pmatrix} 0 \\ -1 \\ 4 \end{pmatrix}" cite="reading1" at="p. 12" />
+
+In dit speciaal gekozen voorbeeld is $b$ de derde kolom zelf, dus $x = 0$, $y = 0$, $z = 1$ (pagina's 13–14). Met als nieuw rechterlid kolom 1 + kolom 2 $= (1, 1, -3)$ zou de oplossing $(1, 1, 0)$ zijn (pagina 14). In het algemeen laat geen van beide beelden het antwoord direct zien; de systematische methode is **eliminatie** (elimination), het volgende college (pagina 14).
+
+## Elk rechterlid?
+
+Is $Ax = b$ voor **elke** $b$ oplosbaar? In de taal van combinaties: **vullen de lineaire combinaties van de kolommen de driedimensionale ruimte?** (transcript, pagina 15). Voor deze matrix wel: ze is **niet-singulier** (non-singular), of **inverteerbaar** (invertible; pagina 16). Het gaat mis als de drie kolommen in één vlak liggen, bijvoorbeeld als kolom 3 gelijk is aan kolom 1 plus kolom 2: dan blijven alle combinaties in dat vlak, en rechterleden daarbuiten zijn onbereikbaar. Die matrix is **singulier** (singular; pagina 16).
+
+Hetzelfde geldt in negen dimensies: negen kolommen met elk negen componenten. Een $9 \times 9$-matrix met toevallig gekozen elementen is volgens Strang inverteerbaar (met kans één), en de combinaties van haar kolommen vullen de negendimensionale ruimte; als de negende kolom gelijk is aan de achtste, vullen ze daarbinnen alleen een soort achtdimensionaal vlak (pagina's 17–18).
+
+## Matrix maal vector
+
+Hoe vermenigvuldig je een matrix met een vector? Strangs favoriete manier is **per kolom** (transcript, pagina's 18–19):
+
+<Formula label="Vermenigvuldiging per kolom" tex="\begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}\begin{pmatrix} 1 \\ 2 \end{pmatrix} = 1\begin{pmatrix} 2 \\ 1 \end{pmatrix} + 2\begin{pmatrix} 5 \\ 3 \end{pmatrix} = \begin{pmatrix} 12 \\ 7 \end{pmatrix}" cite="reading1" at="p. 19" />
+
+Per rij zijn het twee inproducten: $(2, 5)\cdot(1, 2) = 12$ en $(1, 3)\cdot(1, 2) = 7$ (pagina 19). Beide geven hetzelfde antwoord, maar denk er zo over: **$Ax$ is een combinatie van de kolommen van $A$** (pagina 19). Als $b$ dus $(12, 7)$ was, zou $x = (1, 2)$ de oplossing van $Ax = b$ zijn (pagina 20).
+
+<WorkedExample title="Beelden van een nieuw stelsel">
+<Problem>
+(a) Los $x + 2y = 5$, $3x - y = 1$ op in beide beelden. (b) Is $b = (1, 2, 3)$ bereikbaar met de kolommen $(1, 0, 1)$, $(0, 1, 1)$, $(1, 1, 2)$? (c) Bereken $\begin{pmatrix} 3 & 1 \\ -2 & 4 \end{pmatrix}\begin{pmatrix} 2 \\ -1 \end{pmatrix}$ per kolom.
+</Problem>
+<Step title="(a) Beide beelden">
+Rijbeeld: de lijnen $y = (5 - x)/2$ en $y = 3x - 1$ snijden elkaar waar $5 - x = 6x - 2$, bij $x = 1$, $y = 2$. Kolombeeld: $1\cdot(1, 3) + 2\cdot(2, -1) = (5, 1)$.
+</Step>
+<Step title="(b) Een singulier geval">
+De derde kolom is de som van de eerste twee, dus alle combinaties liggen in één vlak: de vectoren $(p, q, p + q)$. Hier is $1 + 2 = 3$, dus $b$ ligt in het vlak en is bereikbaar, bijvoorbeeld als $1\cdot(1, 0, 1) + 2\cdot(0, 1, 1)$. Maar $(1, 2, 4)$ zou dat niet zijn.
+</Step>
+<Step title="(c) Per kolom">
+$2\cdot(3, -2) - 1\cdot(1, 4) = (6 - 1, -4 - 4) = (5, -8)$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $Ax = b$: $n$ lineaire vergelijkingen met $n$ onbekenden.
+- Rijbeeld: lijnen (of vlakken) die elkaar in de oplossing snijden. Kolombeeld: de combinatie van kolommen die $b$ oplevert.
+- $Ax = b$ is voor elke $b$ oplosbaar als de combinaties van de kolommen de ruimte vullen (inverteerbaar); niet als de kolommen in een vlak van lagere dimensie liggen (singulier).
+- $Ax$ is een combinatie van de kolommen van $A$.

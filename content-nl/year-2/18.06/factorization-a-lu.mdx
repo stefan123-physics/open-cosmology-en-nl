@@ -1,0 +1,107 @@
+---
+translatedFrom: "4eebd8c9d8bd"
+status: reviewed
+title: "Factorisatie in A = LU"
+summary: "De inverse van een product keert de volgorde om, (AB)⁻¹ = B⁻¹A⁻¹, zoals bij het weer aantrekken van sokken en schoenen; zo is ook (A⁻¹)ᵀ de inverse van Aᵀ. Eliminatie zonder rijverwisselingen brengt A naar U met eliminatiematrices, E₃₂E₃₁E₂₁A = U. Als je ze naar de andere kant brengt, krijg je A = LU met L = E₂₁⁻¹E₃₁⁻¹E₃₂⁻¹, een benedendriehoeksmatrix met enen op de diagonaal. In die volgorde hinderen de multiplicatoren elkaar niet: ze staan gewoon in L, dus L vastleggen kost niets, terwijl het voorwaartse product E ze vermengt (een 10 uit de multiplicatoren 2 en 5). Als je de pivotelementen uit U haalt, krijg je A = LDU. Eliminatie op een n × n-matrix kost ongeveer n² + (n − 1)² + … + 1² ≈ n³/3 bewerkingen, en elk rechterlid ongeveer n². Rijverwisselingen gebruiken permutatiematrices: er zijn er 6 met afmetingen 3 × 3 (n! in het algemeen), hun producten en inversen zijn weer permutaties, en P⁻¹ = Pᵀ."
+quiz:
+  - question: "Wat is $(AB)^{-1}$?"
+    choices: ["$A^{-1}B^{-1}$", "$B^{-1}A^{-1}$", "$(BA)^{-1}$ alleen als $A = B$", "$A^{-1} + B^{-1}$"]
+    explanation: "$AB\\,B^{-1}A^{-1} = A I A^{-1} = I$: inversen in omgekeerde volgorde."
+  - question: "Waarom is $L$ in $A = LU$ makkelijk op te schrijven?"
+    choices: ["Ze is de eenheidsmatrix", "Ze is altijd een diagonaalmatrix", "De multiplicatoren van de eliminatie gaan er rechtstreeks in, onder de diagonaal", "Ze is gelijk aan $U^T$"]
+    explanation: "Als je de inverse eliminatiematrices in omgekeerde volgorde neemt, hinderen de multiplicatoren elkaar niet."
+  - question: "Ongeveer hoeveel bewerkingen kost eliminatie op een $n \\times n$-matrix?"
+    choices: ["$n$", "$n^2$", "$n!$", "$\\frac{1}{3}n^3$"]
+    explanation: "$n^2 + (n - 1)^2 + \\cdots + 1^2 \\approx \\int_0^n x^2\\,dx = \\frac{1}{3}n^3$."
+flashcards:
+  - front: "$A = LU$"
+    back: "Eliminatie zonder rijverwisselingen: $U$ is een bovendriehoeksmatrix (met de pivotelementen op de diagonaal), $L$ een benedendriehoeksmatrix met enen op de diagonaal en de multiplicatoren eronder."
+  - front: "Inverse en getransponeerde van een product"
+    back: "$(AB)^{-1} = B^{-1}A^{-1}$; $(A^T)^{-1} = (A^{-1})^T$."
+  - front: "Kosten van eliminatie"
+    back: "Ongeveer $\\frac{1}{3}n^3$ bewerkingen op $A$; ongeveer $n^2$ voor elk rechterlid."
+leadsTo:
+  - "Getransponeerden, permutaties en de vectorruimten Rⁿ."
+---
+
+Dit college maakt de eliminatie (elimination) af door haar te schrijven als een **factorisatie** (factorization), $A = LU$, de meest fundamentele factorisatie van een matrix (transcript, pagina's 1, 4). Het sluit aan op [matrixvermenigvuldiging en inverse matrices](/courses/18-06/multiplication-and-inverse-matrices).
+
+## Inverse en getransponeerde van een product
+
+Als $A$ en $B$ inverteerbaar (invertible) zijn, is $AB$ dat ook, met de inversen in **omgekeerde volgorde** (transcript, pagina's 1–2):
+
+<Formula label="Inverse van een product" tex="(AB)^{-1} = B^{-1}A^{-1}, \qquad (AB)(B^{-1}A^{-1}) = A\,I\,A^{-1} = I" cite="reading1" at="pp. 1–2" />
+
+waarbij je de vrijheid gebruikt om haakjes te verschuiven. Trek je schoenen uit, en dan je sokken; om dat ongedaan te maken, gaan de sokken eerst weer aan (pagina 2). Neem voor de getransponeerde (transpose) $AA^{-1} = I$ en transponeer beide kanten: ook de getransponeerden van een product komen in omgekeerde volgorde, en $I^T = I$ (pagina's 2–3):
+
+<Formula label="Inverse van een getransponeerde" tex="(A^{-1})^T A^T = I, \qquad (A^T)^{-1} = (A^{-1})^T" cite="reading1" at="p. 3" />
+
+Transponeren en inverteren mag in willekeurige volgorde (pagina 3).
+
+## A = LU voor een 2 × 2-matrix
+
+Neem een matrix $A$ met als eerste pivotelement (pivot) 2 en als multiplicator (multiplier) 4 (transcript, pagina's 4–5). (Een 4 in de hoek rechtsonder zou geen tweede pivotelement overlaten: een singuliere matrix.) De eliminatie is één stap (pagina 5):
+
+<Formula label="Eliminatiestap" tex="E_{21}A = \begin{pmatrix} 1 & 0 \\ -4 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 8 & 7 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix} = U" cite="reading1" at="p. 5" />
+
+Vermenigvuldig met $E_{21}^{-1}$, die er weer bijtelt wat $E_{21}$ weghaalde (pagina's 5–6):
+
+<Formula label="$A = LU$" tex="\begin{pmatrix} 2 & 1 \\ 8 & 7 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 4 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix} = LU" cite="reading1" at="p. 6" />
+
+$L$ is een **benedendriehoeksmatrix** (lower triangular matrix) met enen op haar diagonaal; $U$ heeft de pivotelementen op haar diagonaal (pagina 6). Als je elke rij van $U$ deelt door haar pivotelement, krijg je een evenwichtiger vorm, met een diagonaalmatrix (diagonal matrix) $D$ van pivotelementen in het midden (pagina's 6–7):
+
+<Formula label="$A = LDU$" tex="\begin{pmatrix} 2 & 1 \\ 8 & 7 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 4 & 1 \end{pmatrix}\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}\begin{pmatrix} 1 & 1/2 \\ 0 & 1 \end{pmatrix}" cite="reading1" at="pp. 6–7" />
+
+## Drie bij drie: waarom L beter is dan E
+
+Zonder rijverwisselingen (row exchanges) is $E_{32}E_{31}E_{21}A = U$ (transcript, pagina 7). Als je de matrices naar de andere kant brengt, worden ze geïnverteerd in omgekeerde volgorde (pagina 8):
+
+<Formula label="$L$ als product van inversen" tex="A = E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}\,U = LU" cite="reading1" at="p. 8" />
+
+Waarom heeft dit product de voorkeur? Neem de multiplicatoren 2 voor $E_{21}$ en 5 voor $E_{32}$, met $E_{31} = I$ (pagina 9). Het voorwaartse product vermengt ze (pagina's 9–10):
+
+<Formula label="Voorwaarts product $E$" tex="E_{32}E_{21} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & -5 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 10 & -5 & 1 \end{pmatrix}" cite="reading1" at="pp. 9–10" />
+
+De 10 verschijnt doordat 2 keer rij 1 in rij 2 terechtkwam en daarna 5 keer die rij 2 in rij 3, zodat rij 1 rij 3 beïnvloedde (pagina 10). Zowel $E$ als $L$ is een benedendriehoeksmatrix met enen op de diagonaal, omdat rijen alleen worden afgetrokken van rijen eronder (pagina 10). In de omgekeerde volgorde zitten de stappen elkaar niet in de weg (pagina's 10–12):
+
+<Formula label="$L$" tex="L = E_{21}^{-1}E_{32}^{-1} = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 5 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 0 & 5 & 1 \end{pmatrix}" cite="reading1" at="pp. 11–12" />
+
+**Zonder rijverwisselingen gaan de multiplicatoren rechtstreeks in $L$** (pagina 12). Er valt dus niets te berekenen: noteer de multiplicatoren tijdens de eliminatie, bewaar elke nieuwe rij van $U$, en $A$ zelf kun je vergeten (pagina's 12–13). Dit is het nieuwe inzicht dat de matrixvorm oplevert (pagina 13).
+
+## Hoe duur is eliminatie?
+
+Kunnen we stelsels van orde duizend, of een miljoen, oplossen in een seconde, een uur, een week (transcript, pagina 13)? Tel één bewerking als een vermenigvuldiging plus een aftrekking, voor een volle $n \times n$-matrix zonder nullen (pagina's 14–15). Het nulmaken van de eerste kolom verandert bijna alle $n^2$ elementen; de volgende fase werkt op een $(n - 1) \times (n - 1)$-matrix, enzovoort (pagina's 16–17):
+
+<Formula label="Aantal bewerkingen" tex="n^2 + (n - 1)^2 + \cdots + 2^2 + 1^2 \approx \int_0^n x^2\,dx = \frac{1}{3}n^3" cite="reading1" at="pp. 17–18" />
+
+Niet $n$, niet $n!$ (zoals determinanten met hun formule zouden kosten), maar $\frac13n^3$: de $\frac13$ verrekent de krimpende matrices, zoals de analyse (calculus) laat zien (pagina 18). (Strang integreert van 1 tot $n$; vanaf 0 geeft het precies $\frac13n^3$, en het verschil is verwaarloosbaar voor grote $n$.) Elk rechterlid (right-hand side) $b$ kost maar ongeveer $n^2$, dus na de dure splitsing van $A$ in $L$ en $U$ zijn veel rechterleden goedkoop (pagina 19).
+
+## Permutaties
+
+Rijverwisselingen zijn nodig als er een nul op een pivotpositie verschijnt, en ze worden uitgevoerd met **permutatiematrices** (permutation matrices): de rijen van de eenheidsmatrix (identity matrix) in een andere volgorde (transcript, pagina's 20–21). Voor $3 \times 3$ zijn er zes: de eenheidsmatrix, drie enkele verwisselingen en twee cycli (cycles), zoals de cyclus die rij 2 naar rij 1, rij 3 naar rij 2 en rij 1 naar rij 3 brengt (pagina's 20–22). Ze vormen een **groep** (group): producten en inversen van permutaties zijn weer permutaties (pagina 22). Een enkele verwisseling is haar eigen inverse, de twee cycli zijn elkaars inverse, en in het algemeen geldt (pagina 23)
+
+<Formula label="Inverse van een permutatie" tex="P^{-1} = P^T" cite="reading1" at="p. 23" />
+
+Er zijn $4! = 24$ permutatiematrices met afmetingen $4 \times 4$ (pagina 23); in het algemeen zijn er $n!$ van afmeting $n$.
+
+<WorkedExample title="Een eigen LU-factorisatie">
+<Problem>
+(a) Ontbind $A = \begin{pmatrix} 3 & 1 & 2 \\ 6 & 4 & 5 \\ -3 & 3 & 4 \end{pmatrix}$ als $LU$ en bepaal haar determinant. (b) Schat de kosten van eliminatie voor $n = 1000$, en wat het verdubbelen van $n$ doet.
+</Problem>
+<Step title="(a) Multiplicatoren">
+$\ell_{21} = 2$: rij 2 wordt $(0, 2, 1)$. $\ell_{31} = -1$: rij 3 wordt $(0, 4, 6)$. $\ell_{32} = 2$: rij 3 wordt $(0, 0, 4)$.
+</Step>
+<Step title="(a) De factoren">
+$L = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ -1 & 2 & 1 \end{pmatrix}$ en $U = \begin{pmatrix} 3 & 1 & 2 \\ 0 & 2 & 1 \\ 0 & 0 & 4 \end{pmatrix}$. Controleer rij 3 van $LU$: $-1(3, 1, 2) + 2(0, 2, 1) + (0, 0, 4) = (-3, 3, 4)$. De determinant is het product van de pivotelementen (zoals in college 2), $3\cdot2\cdot4 = 24$.
+</Step>
+<Step title="(b) Kosten">
+$\frac13(1000)^3 \approx 3.3 \times 10^8$ bewerkingen. Verdubbelen van $n$ vermenigvuldigt de kosten met $2^3 = 8$, maar de kosten van elk rechterlid maar met 4.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $(AB)^{-1} = B^{-1}A^{-1}$ en $(A^T)^{-1} = (A^{-1})^T$.
+- Zonder rijverwisselingen is $A = LU$: $L$ is een benedendriehoeksmatrix met enen op de diagonaal en de multiplicatoren eronder; $A = LDU$ haalt de pivotelementen apart.
+- Eliminatie kost ongeveer $\frac13n^3$ bewerkingen; elk rechterlid ongeveer $n^2$.
+- Permutatiematrices voeren rijverwisselingen uit; er zijn er $n!$, en $P^{-1} = P^T$.

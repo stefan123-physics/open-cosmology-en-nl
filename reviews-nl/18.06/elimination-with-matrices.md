@@ -1,0 +1,25 @@
+Reviewer: Opus. Pair: content/year-2/18.06/elimination-with-matrices.mdx / content-nl/year-2/18.06/elimination-with-matrices.mdx.
+
+I checked the page paragraph by paragraph: the frontmatter (title, summary, three quiz questions with choices and explanations, three flashcards, two leadsTo lines), every heading, the eight Formula labels (free-standing `\text{row }` translated to "rij"), forward elimination, how elimination can fail, back substitution with the bracketed note on the transcript slip, rows and columns of a product, elimination matrices, permutations, the first inverse, the worked example and the summary. Meaning, order and maths match the English; quiz choices keep their order and stay right or wrong in the same way ("aan een willekeurige kant" for "either side" stays wrong in the right way). Terms: "het pivotelement (pivot; pagina's 2–3)" (merged bracket, allowed), "de pivotpositie", "de pivotrij (pivot rows)", "de multiplicator (multiplier)", "de bovendriehoeksmatrix (upper triangular matrix)", "de aangevulde matrix (augmented matrix)", "de terugsubstitutie (back substitution)", "de eliminatiematrix (elimination matrix)", "de eenheidsmatrix (identity matrix)", "de permutatiematrix (permutation matrix)", "de associatieve eigenschap (associative law)", "de commutatieve eigenschap (commutative law)", "het inproduct (dot product)", "het rechterlid (right-hand side)". The heading "Voorwaartse eliminatie" is right for "Forward elimination" (the English uses the term only in the heading, so no bracket is needed). Pronouns: "het pivotelement ... Pivotelementen ... ze", "positie (3, 1) ... haar multiplicator", "de eliminatie ... Gauss bedacht haar", "de matrix ... ze ... Haar inverse": all right. "terugsubstitutie" first appears in body prose only in the summary list, which is where its bracket is: accepted, as the English body uses the term only in headings and a Step title.
+
+Spot-check script: one hit, "after 'de matrix': …zou niet inverteerbaar zijn (pagina's 6–7)…": a false alarm, there is no pronoun there.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Hoe eliminatie kan mislukken: "Een 0 op een **pivotpositie** is niet het einde" | minor | "pivotpositie" is a subject term (Strang's "pivot position", used again in the quiz and summary) and has no English bracket on the page. | "Een 0 op een pivotpositie (pivot position) is niet het einde" |
+| 2 | Hoe eliminatie kan mislukken: "Als je de 8 in een 6 verandert, zou de tweede pivotpositie 0 worden, maar de 4 eronder zou ..." and "Als je echter de coëfficiënt ... verandert van 1 in $-4$, zou ..." | minor | Indicative "als je ... verandert" with conditional "zou" mixes moods; Dutch keeps both in the conditional (or both in the present). | "Als je de 8 in een 6 zou veranderen, werd de tweede pivotpositie 0, maar de 4 eronder maakt een verwisseling mogelijk"; "Als je echter de coëfficiënt van $z$ in de derde vergelijking van 1 in $-4$ zou veranderen, werd het derde pivotelement 0 zonder iets eronder: dan mislukt de eliminatie volledig, en de matrix is niet inverteerbaar" |
+| 3 | Voorwaartse eliminatie: "Houd de eerste vergelijking, en trek een veelvoud ervan af" | minor | "Houd" alone is a calque of "Keep"; Dutch says "laat staan" or "behoud". | "Laat de eerste vergelijking staan en trek een veelvoud ervan af van de tweede" |
+| 4 | Permutaties: "De volgorde doet ertoe, in het algemeen is $AB \ne BA$:" | minor | Comma splice copied from the English; in Dutch it reads as a run-on. | "De volgorde doet ertoe: in het algemeen is $AB \ne BA$. De commutatieve eigenschap (commutative law) geldt niet, al geldt de associatieve eigenschap wel (pagina 18)." |
+| 5 | leadsTo: "Matrixvermenigvuldiging op al haar manieren" | minor | "op al haar manieren" is a calque of "in all its ways". | "Matrixvermenigvuldiging op alle manieren, en inverse matrices." |
+
+Overall: an accurate translation with no meaning, maths or number errors; the elimination vocabulary it sets (pivotelement, pivotpositie, pivotrij, multiplicator, bovendriehoeksmatrix, aangevulde matrix, terugsubstitutie) is sound and consistent across the page. The findings are one missing bracket, mood agreement in two conditional sentences, and three small idiom points.
+
+## Resolution (2026-12-04, by the translator)
+
+1. Applied: "Een 0 op een pivotpositie (pivot position) is niet het einde".
+2. Applied: both sentences now in the conditional ("Als je de 8 in een 6 zou veranderen, werd de tweede pivotpositie 0, maar de 4 eronder maakt een verwisseling mogelijk"; "… van 1 in $-4$ zou veranderen, werd het derde pivotelement 0 zonder iets eronder: dan mislukt de eliminatie volledig, en de matrix is niet inverteerbaar").
+3. Applied: "Laat de eerste vergelijking staan en trek een veelvoud ervan af".
+4. Applied: "De volgorde doet ertoe: in het algemeen is $AB \ne BA$. De commutatieve eigenschap (commutative law) geldt niet, …".
+5. Applied: "Matrixvermenigvuldiging op alle manieren, en inverse matrices."
+
+parity.py: OK. spotcheck.py: no hits. status: draft.

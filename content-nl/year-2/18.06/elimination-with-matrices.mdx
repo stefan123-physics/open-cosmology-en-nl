@@ -1,0 +1,96 @@
+---
+translatedFrom: "e0727a6af8f8"
+status: reviewed
+title: "Eliminatie met matrices"
+summary: "Eliminatie, de methode die elk softwarepakket gebruikt, lost Ax = b op door veelvouden van een pivotrij af te trekken van de rijen eronder, zodat er onder elk pivotelement nullen komen en A verandert in een bovendriehoeksmatrix U. Voor x + 2y + z = 2, 3x + 8y + z = 12, 4y + z = 2 geven de multiplicatoren 3 en 2 de pivotelementen 1, 2, 5 (hun product, 10, is de determinant). Als je het rechterlid meeneemt in de aangevulde matrix, krijg je Ux = c met c = (2, 6, −10), en terugsubstitutie geeft z = −2, y = 1, x = 2. Een nul op een pivotpositie vraagt om een rijverwisseling; als geen rij eronder kan helpen, is de matrix niet inverteerbaar. Elke stap is een vermenigvuldiging met een eliminatiematrix zoals E₂₁, en volgens de associatieve eigenschap is E₃₂(E₂₁A) = (E₃₂E₂₁)A = U. Een rij maal een matrix combineert de rijen; matrices links werken op rijen, rechts op kolommen; in het algemeen is AB ≠ BA; en de inverse van 'trek 3 keer rij 1 af' is 'tel het weer op'."
+quiz:
+  - question: "Welke matrix trekt 3 keer rij 1 af van rij 2 (van een 3 × 3-matrix)?"
+    choices: ["$\\begin{pmatrix} 1 & 0 & 0 \\\\ 3 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$", "$\\begin{pmatrix} 1 & -3 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$", "$\\begin{pmatrix} 1 & 0 & 0 \\\\ -3 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$", "$\\begin{pmatrix} -3 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$"]
+    explanation: "Rij 2 van $E_{21}$ is $(-3, 1, 0)$: min 3 keer rij 1 plus 1 keer rij 2."
+  - question: "Om de kolommen van een matrix te verwisselen, moet een permutatiematrix haar vermenigvuldigen…"
+    choices: ["aan de linkerkant", "aan de rechterkant", "aan een willekeurige kant", "dat kan niet"]
+    explanation: "Vermenigvuldigen aan de linkerkant combineert rijen; aan de rechterkant kolommen."
+  - question: "Wanneer mislukt eliminatie volledig?"
+    choices: ["Als een pivotpositie 0 bevat en er geen element ongelijk aan nul onder staat om mee te verwisselen", "Altijd als een pivotpositie 0 bevat", "Als een multiplicator negatief is", "Als $b$ een element gelijk aan nul heeft"]
+    explanation: "Een nul met een element ongelijk aan nul eronder verhelp je met een rijverwisseling; met alleen nullen eronder is er geen pivotelement en is $A$ niet inverteerbaar."
+flashcards:
+  - front: "Eliminatie"
+    back: "Trek (multiplicator) × (pivotrij) af van elke lagere rij om de kolom onder het pivotelement nul te maken; het resultaat is een bovendriehoeksmatrix $U$, en daarna volgt terugsubstitutie."
+  - front: "Eliminatiematrix $E_{21}$"
+    back: "De eenheidsmatrix met $-\\ell$ op positie (2, 1): ze trekt $\\ell$ keer rij 1 af van rij 2. Haar inverse heeft daar $+\\ell$."
+  - front: "Rij maal matrix"
+    back: "Een rijvector maal een matrix is een combinatie van de rijen van de matrix (zoals een matrix maal een kolom een combinatie van haar kolommen is)."
+leadsTo:
+  - "Matrixvermenigvuldiging op alle manieren, en inverse matrices."
+  - "Eliminatie ongedaan maken: A = LU."
+---
+
+Het tweede college lost $Ax = b$ op door **eliminatie** (elimination), de methode die elk softwarepakket gebruikt, en drukt die uit in de taal van matrices (transcript, pagina 1). Gauss bedacht haar als eerste, zegt Strang, maar alleen omdat hij eerder geboren was (pagina 1). Het college sluit aan op [de meetkunde van lineaire vergelijkingen](/courses/18-06/geometry-of-linear-equations).
+
+## Voorwaartse eliminatie
+
+Het voorbeeld (transcript, pagina's 1–2):
+
+<Formula label="Het stelsel" tex="x + 2y + z = 2, \quad 3x + 8y + z = 12, \quad 4y + z = 2; \qquad A = \begin{pmatrix} 1 & 2 & 1 \\ 3 & 8 & 1 \\ 0 & 4 & 1 \end{pmatrix}, \quad b = \begin{pmatrix} 2 \\ 12 \\ 2 \end{pmatrix}" cite="reading1" at="pp. 1–2" />
+
+Laat de eerste vergelijking staan en trek een veelvoud ervan af van de tweede om $x$ eruit te halen (pagina 2). De 1 linksboven is het **eerste pivotelement** (pivot; pagina's 2–3). De **multiplicator** (multiplier) is 3: als je 3 keer rij 1 aftrekt van rij 2, houd je $(0, 2, -2)$ over (pagina 3). Dat maakt positie (2, 1) nul; positie (3, 1) bevat al 0, dus haar multiplicator is 0 (pagina's 3–4). Nu is $x$ verdwenen uit de laatste twee vergelijkingen, en het **tweede pivotelement** is de 2. Als je 2 keer rij 2 aftrekt van rij 3, wordt positie (3, 2) nul en blijft het **derde pivotelement** over, 5 (pagina 4):
+
+<Formula label="Resultaat in bovendriehoeksvorm" tex="A = \begin{pmatrix} 1 & 2 & 1 \\ 3 & 8 & 1 \\ 0 & 4 & 1 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 1 \\ 0 & 2 & -2 \\ 0 & 4 & 1 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 1 \\ 0 & 2 & -2 \\ 0 & 0 & 5 \end{pmatrix} = U" cite="reading1" at="pp. 3–5" />
+
+$U$ is een **bovendriehoeksmatrix** (upper triangular matrix); van $A$ naar $U$ gaan is de meest voorkomende berekening in het wetenschappelijk rekenen (pagina 5). Pivotelementen mogen niet 0 zijn, en hier zijn ze 1, 2, 5; hun product is de **determinant**, 10 (pagina 5).
+
+**Hoe eliminatie kan mislukken** (pagina's 5–7). Een 0 op een pivotpositie (pivot position) is niet het einde: **verwissel rijen** (exchange rows) met een lagere vergelijking die daar een element ongelijk aan nul heeft (pagina's 5–6). Als je de 8 in een 6 zou veranderen, werd de tweede pivotpositie 0, maar de 4 eronder maakt een verwisseling mogelijk (pagina 6). Als je echter de coëfficiënt van $z$ in de derde vergelijking van 1 in $-4$ zou veranderen, werd het derde pivotelement 0 zonder iets eronder: dan mislukt de eliminatie volledig, en de matrix is niet inverteerbaar (pagina's 6–7).
+
+## Terugsubstitutie
+
+Neem het rechterlid (right-hand side) mee als extra kolom, de **aangevulde matrix** (augmented matrix) $[A\;b]$ (transcript, pagina 7). De stappen veranderen $b = (2, 12, 2)$ in $(2, 6, 2)$ en daarna in $c = (2, 6, -10)$ (pagina 8). (Op pagina 7 zegt het transcript "2 van de eerste vergelijking"; de multiplicator is 3.) De vergelijkingen $Ux = c$ zijn (pagina 9)
+
+<Formula label="Stelsel in driehoeksvorm" tex="x + 2y + z = 2, \qquad 2y - 2z = 6, \qquad 5z = -10" cite="reading1" at="p. 9" />
+
+Los op van onder naar boven, omdat het stelsel driehoekig is: $z = -2$, dan geeft $2y + 4 = 6$ dat $y = 1$, en dan geeft $x + 2 - 2 = 2$ dat $x = 2$ (pagina 9).
+
+## Rijen en kolommen van een product
+
+Een matrix maal een kolom is een combinatie van de **kolommen** van de matrix: $A(3, 4, 5)$ is 3 keer kolom 1 plus 4 keer kolom 2 plus 5 keer kolom 3 (transcript, pagina 10). Het overeenkomstige feit voor rijen, dat ertoe doet omdat eliminatie met rijen werkt (pagina's 10–11):
+
+<Formula label="Rij maal matrix" tex="\begin{pmatrix} 1 & 2 & 7 \end{pmatrix}A = 1\,(\text{rij } 1) + 2\,(\text{rij } 2) + 7\,(\text{rij } 3)" cite="reading1" at="pp. 10–11" />
+
+## Eliminatiematrices
+
+De eerste stap, 3 keer rij 1 aftrekken van rij 2, is een vermenigvuldiging met de **eliminatiematrix** (elimination matrix) $E_{21}$ (transcript, pagina's 11–13). Rij 1 en rij 3 blijven hetzelfde, dus hun rijen in $E_{21}$ zijn $(1, 0, 0)$ en $(0, 0, 1)$; alles ongemoeid laten zou de **eenheidsmatrix** (identity matrix) $I$ geven (pagina 12). Rij 2 moet $-3$ keer rij 1 plus 1 keer rij 2 nemen (pagina's 12–13):
+
+<Formula label="Eliminatiematrices" tex="E_{21} = \begin{pmatrix} 1 & 0 & 0 \\ -3 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad E_{32} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & -2 & 1 \end{pmatrix}" cite="reading1" at="pp. 13–14" />
+
+Eén element van een product kun je met een inproduct (dot product) controleren: rij 2 van $E_{21}$ met kolom 3 van $A$ geeft $-3 + 1 + 0 = -2$ (pagina 13). De hele eliminatie is dan (pagina 15)
+
+<Formula label="Eliminatie in één regel" tex="E_{32}(E_{21}A) = U = (E_{32}E_{21})A" cite="reading1" at="pp. 15–16" />
+
+De haakjes mogen verschoven worden, de **associatieve eigenschap** (associative law), al kost het moeite om dat te bewijzen; de ene matrix $E_{32}E_{21}$ doet dus de hele eliminatie in één keer (pagina's 15–16). Strang merkt op dat er een betere manier is om het te zien, van $U$ terug naar $A$, en dat is het college na het volgende (pagina's 18–19).
+
+**Permutaties** (pagina's 16–18). Een **permutatiematrix** (permutation matrix) $P$ verwisselt rijen: voer de verwisseling uit op de eenheidsmatrix en gebruik het resultaat, $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, zodat $P\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} c & d \\ a & b \end{pmatrix}$ (pagina 17). Om **kolommen** te verwisselen, moet dezelfde matrix aan de **rechterkant** vermenigvuldigen: matrices links werken op rijen, rechts op kolommen (pagina's 17–18). De volgorde doet ertoe: in het algemeen is $AB \ne BA$. De commutatieve eigenschap (commutative law) geldt niet, al geldt de associatieve eigenschap wel (pagina 18).
+
+**Een eerste inverse** (pagina's 19–20). Wat maakt $E_{21}$ ongedaan? Die matrix trok 3 keer rij 1 af van rij 2, dus de inverse **telt het weer op** (pagina 20):
+
+<Formula label="Inverse van een eliminatiematrix" tex="E_{21}^{-1} = \begin{pmatrix} 1 & 0 & 0 \\ 3 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad E_{21}^{-1}E_{21} = I" cite="reading1" at="p. 20" />
+
+<WorkedExample title="Elimineren en terugsubstitueren">
+<Problem>
+Los $x + y + 2z = 4$, $2x + 5y + 3z = 10$, $-x + 2y + 4z = 5$ op door eliminatie; geef de pivotelementen, de eliminatiematrices en de determinant.
+</Problem>
+<Step title="Kolom 1">
+Pivotelement 1. Trek 2 keer rij 1 af van rij 2: $(0, 3, -1)$ met rechterlid 2, waarbij $E_{21}$ een $-2$ heeft op positie (2, 1). Tel rij 1 op bij rij 3 (multiplicator $-1$): $(0, 3, 6)$ met rechterlid 9, waarbij $E_{31}$ een $+1$ heeft op positie (3, 1).
+</Step>
+<Step title="Kolom 2">
+Pivotelement 3. Trek rij 2 af van rij 3: $(0, 0, 7)$ met rechterlid 7, waarbij $E_{32}$ een $-1$ heeft op positie (3, 2). De pivotelementen zijn 1, 3, 7, dus de determinant is 21.
+</Step>
+<Step title="Terugsubstitutie">
+$7z = 7$ geeft $z = 1$; $3y - 1 = 2$ geeft $y = 1$; $x + 1 + 2 = 4$ geeft $x = 1$. Controleer de derde vergelijking: $-1 + 2 + 4 = 5$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Eliminatie trekt veelvouden van pivotrijen (pivot rows) af om een bovendriehoeksmatrix $U$ te bereiken; pivotelementen kunnen niet 0 zijn. Rijverwisselingen verhelpen een nul op een pivotpositie als eronder een element ongelijk aan nul staat.
+- Neem $b$ mee (de aangevulde matrix) om $Ux = c$ te krijgen, en pas dan terugsubstitutie (back substitution) toe.
+- Elke stap is een eliminatiematrix: $E_{32}E_{21}A = U$, volgens de associatieve eigenschap; $AB \ne BA$.
+- Rijen: matrices links; kolommen: rechts. De inverse van een eliminatiestap telt weer op wat die stap aftrok.
