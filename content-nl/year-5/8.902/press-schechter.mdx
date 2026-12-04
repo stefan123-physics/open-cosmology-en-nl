@@ -1,0 +1,128 @@
+---
+translatedFrom: "e0c36afa66df"
+status: reviewed
+title: "Hoeveel halo's? De massafunctie van Press en Schechter"
+summary: Strijk het Gaussische dichtheidsveld (density field) glad (smooth) op de schaal van een massa M en vraag welke fractie van de ruimte een lineair dichtheidscontrast (density contrast) boven δ_c ≈ 1,69 heeft. Press en Schechter stelden die fractie gelijk aan de massa in halo's die zwaarder zijn dan M. Door haar te differentiëren (en een beroemde factor twee te corrigeren) krijg je het aantal halo's van elke massa bij elke roodverschuiving (redshift).
+quiz:
+  - question: "Wat is de centrale aanname van de aanpak van Press en Schechter?"
+    choices: ["Halo's zijn willekeurig verdeeld", "De fractie van de ruimte waar het gladgestreken lineaire dichtheidscontrast groter is dan $\\delta_c$, is gelijk aan de fractie van de massa in halo's met minstens die massa", "Alle halo's hebben dezelfde massa", "Het dichtheidsveld is niet-Gaussisch"]
+    explanation: "Lineaire theorie plus bolsymmetrische ineenstorting: overal waar de lineaire $\\bar\\delta$, gladgestreken op de schaal $R(M)$, boven 1,69 ligt, geldt die materie als onderdeel van een ineengestorte halo met massa ≥ M."
+  - question: "Waarom heeft de oorspronkelijke berekening van Press en Schechter een 'correctiefactor' van 2 nodig?"
+    choices: ["Vanwege de kosmologische constante", "Geïntegreerd over alle massa's brengt ze maar de helft van de massa in halo's onder: gebieden onder $\\delta_c$ op de ene schaal kunnen toch binnen een ineengestort gebied op een grotere schaal liggen", "Omdat halo's niet bolvormig zijn", "Omdat $\\delta_c$ eigenlijk 3,38 zou moeten zijn"]
+    explanation: "Als $M \\to 0$, gaat $\\sigma \\to \\infty$ en is $\\frac12\\text{erfc}(0) = \\frac12$. Het 'wolk-in-wolkprobleem' wordt opgelost door de excursieverzamelingsmethode (het uitgebreide Press-Schechterformalisme), die voor een scherp $k$-venster precies de factor 2 geeft."
+  - question: "Hoe verandert de abundantie van zeer zware halo's met de roodverschuiving?"
+    choices: ["Ze is constant", "Ze neemt toe bij hogere roodverschuiving", "Ze neemt steil (exponentieel) af bij hogere roodverschuiving, omdat $\\sigma D(z)$ kleiner is en de factor $e^{-\\delta_c^2/2\\sigma^2D^2}$ snel krimpt", "Ze neemt af als $(1+z)^{-1}$"]
+    explanation: "Halo's met $\\sigma D \\ll \\delta_c$ zijn zeldzame pieken; door die exponentiële gevoeligheid zijn tellingen van clusters een krachtige toets voor $\\sigma_8$ en $\\Omega_m$."
+  - question: "Wat doet in $\\sigma_R^2 = \\frac{1}{2\\pi^2}\\int k^2\\,dk\\,P(k)\\,|\\hat W_R(k)|^2$ de vensterfunctie $W_R$?"
+    choices: ["Ze voegt ruis toe", "Ze strijkt het dichtheidsveld glad over een gebied met grootte $R$ en verwijdert golven die veel korter zijn dan $R$", "Ze selecteert alleen de grootste schalen buiten de horizon", "Ze zet massa om in straal"]
+    explanation: "$\\bar\\delta$ is het dichtheidscontrast, gemiddeld over een bol (of een Gaussische functie) met straal $R(M)$; de variantie ervan is $\\sigma_R^2$."
+flashcards:
+  - front: "Lagrangiaanse straal van een halo met massa M"
+    back: "$R(M) = \\left(\\dfrac{3M}{4\\pi\\rho_c(z)\\Omega_m(z)}\\right)^{1/3}$"
+  - front: "Ineengestorte fractie volgens Press en Schechter"
+    back: "$F(M,z) = \\frac12\\text{erfc}\\!\\left(\\dfrac{\\delta_c}{\\sqrt2\\,\\sigma_R D(z)}\\right)$ (×2 na de correctiefactor)"
+  - front: "Massafunctie van Press en Schechter"
+    back: "$N(M,z) = \\sqrt{\\dfrac2\\pi}\\,\\dfrac{\\bar\\rho\\,\\delta_c}{\\sigma_R D}\\left|\\dfrac{d\\ln\\sigma_R}{dM}\\right| e^{-\\delta_c^2/2\\sigma_R^2D^2}\\,\\dfrac1M$, met $\\bar\\rho = \\rho_c\\Omega_m$"
+  - front: "Wolk-in-wolkprobleem"
+    back: "De eenvoudige methode van Press en Schechter mist materie die op haar eigen schaal onder $\\delta_c$ ligt, maar binnen een groter ineengestort gebied zit: slechts de helft van de massa komt in halo's terecht, vandaar de factor 2."
+leadsTo:
+  - "Dezelfde Gaussische fluctuaties, rechtstreeks gezien als temperatuuranisotropieën in de CMB."
+---
+
+De pagina over bolsymmetrische ineenstorting gaf een regel: een gebied is ineengestort tot een halo zodra zijn **lineaire** dichtheidscontrast $\delta_c \approx 1.69$ bereikt. De pagina over het vermogensspectrum (power spectrum) vertelde ons hoe groot de lineaire fluctuaties op elke schaal zijn. Als we de twee combineren, kunnen we halo's tellen. Dit is de redenering van **Press en Schechter** (William Press en Paul Schechter, 1974), en ze is het onderwerp van paragraaf 2.F van de aantekeningen van 8.902, aan het eind van de aantekeningen bij college 16. Het doel is de **halomassafunctie** (halo mass function): de aantaldichtheid (number density) van halo's met een gegeven massa bij een gegeven roodverschuiving.
+
+## Van massa naar een gladstrijkschaal
+
+Een halo met massa $M$ is ontstaan uit materie die oorspronkelijk met de gemiddelde dichtheid verspreid was. De straal van de bol die die materie bevatte, is
+
+<Formula label="Straal die bij een halomassa hoort" tex="\frac{4\pi}{3}R^3\rho_c(z)\,\Omega_m(z) = M \quad\Longrightarrow\quad R(M) = \left(\frac{3M}{4\pi\rho_c(z)\,\Omega_m(z)}\right)^{1/3}" cite="reading1" at="eq. (448), p. 96" />
+
+waarin $\rho_c\Omega_m = \bar\rho$ de gemiddelde materiedichtheid is. Om na te gaan of die massa ineengestort is, **strijken** we het dichtheidsveld **glad** over gebieden met grootte $R$: we middelen $\delta$ met een vensterfunctie (window function) $W_R$, bijvoorbeeld een bol met straal $R$:
+
+<Formula label="Gladgestreken dichtheidsveld" tex="\bar\delta(\vec x) = \int d^3y\;\delta(\vec y)\,W_R(|\vec x - \vec y|)" cite="reading1" at="eq. (449), p. 96" />
+
+[De aantekeningen schrijven $\delta(\vec x)$ in de integraal; bedoeld is $\delta(\vec y)$.] Halo's met massa $M$ ontstaan waar $\bar\delta$ de waarde $\delta_c = 1.69$ overschrijdt. Het gladgestreken veld heeft de variantie (variance)
+
+<Formula label="Variantie op de schaal R(M)" tex="\sigma_R^2 = \frac{1}{2\pi^2}\int_0^\infty k^2\,dk\;P(k)\,|\hat W_R(k)|^2" cite="reading1" at="eq. (450), p. 96" />
+
+Dit is de variantie van de pagina over het vermogensspectrum, waarin elke mode gewogen wordt met de Fourier-getransformeerde (Fourier transform) $\hat W_R$ van het venster; die verwijdert golven die veel korter zijn dan $R$. [De aantekeningen drukken de voorfactor af als $1/2\pi$ en het venster als $\hat W_R$; met vergelijking (405) is de voorfactor $1/2\pi^2$, en het venster komt in het kwadraat voor omdat $\bar\delta$ in de gewone ruimte een convolutie (convolution) is, die in de Fourierruimte het product $\hat\delta\,\hat W_R$ wordt.] Een grotere $M$ betekent een grotere $R$, meer gladstrijken en een kleinere $\sigma_R$.
+
+## Gaussische statistiek
+
+Inflatie (inflation) levert een **Gaussisch stochastisch veld** (Gaussian random field) op, dus het gladgestreken contrast in elk punt volgt een normale verdeling (normal distribution) met gemiddelde nul:
+
+<Formula label="Kansverdeling (probability distribution) van het gladgestreken contrast" tex="p(\bar\delta, z) = \frac{1}{\sqrt{2\pi\sigma_R^2(z)}}\;e^{-\bar\delta^2/2\sigma_R^2(z)}, \qquad \sigma_R(z) = \sigma_R\,D(z)" cite="reading1" at="eq. (451), p. 96–97" />
+
+waarin $\sigma_R(z)$ de lineaire $\sigma_R$ is, geëvolueerd met de groeifactor (growth factor) $D$ ($D = 1$ vandaag).
+
+## Het idee van Press en Schechter
+
+De centrale aanname: **de kans dat het gladgestreken contrast groter is dan $\delta_c$, is gelijk aan de fractie van het volume (of, wat op hetzelfde neerkomt, van de massa) in halo's met massa $M$ of meer.** Integratie van de staart van de Gaussische verdeling geeft
+
+<Formula label="Ineengestorte fractie (collapsed fraction)" tex="F(M, z) = \int_{\delta_c}^\infty d\bar\delta\;p(\bar\delta, z) = \frac12\,\text{erfc}\!\left(\frac{\delta_c}{\sqrt2\,\sigma_R(z)}\right)" cite="reading1" at="eq. (452), p. 97" />
+
+De fractie in halo's met massa's tussen $M$ en $M + dM$ is de verandering van $F$ met $M$. Omdat $M$ alleen via $\sigma_R$ voorkomt, gebruik je de kettingregel (chain rule), $\partial/\partial M = (d\sigma_R/dM)\,\partial/\partial\sigma_R$ (vergelijking 453; de aantekeningen drukken een "−" af waar "=" bedoeld is), samen met $\frac{d}{dx}\text{erfc}(x) = -\frac{2}{\sqrt\pi}e^{-x^2}$:
+
+<Formula label="Afgeleide van de ineengestorte fractie" tex="\frac{\partial F}{\partial M} = \frac{d\sigma_R}{dM}\,\frac{\delta_c}{\sqrt{2\pi}\,\sigma_R^2 D(z)}\,e^{-\delta_c^2/2\sigma_R^2D^2(z)} = \frac{1}{\sqrt{2\pi}}\,\frac{\delta_c}{\sigma_R D(z)}\,\frac{d\ln\sigma_R}{dM}\,e^{-\delta_c^2/2\sigma_R^2D^2(z)}" cite="reading1" at="eq. (454), p. 97" />
+
+zodat $(\partial F/\partial M)\,dM$ de fractie van het volume is in halo's met een massa in $[M, M + dM]$ (vergelijking 455). [In de derde regel van vergelijking (454) schrijven de aantekeningen $\sqrt{2\pi\sigma_R^2}$, waarbij een factor $1/\sigma_R$ wegvalt; de laatste regel, die vanaf dan wordt gebruikt, klopt. Verder neemt $\sigma_R$ af als $M$ groeit, dus $d\ln\sigma_R/dM < 0$ en $F$ neemt af met $M$; de fractie *in* het interval is $|\partial F/\partial M|\,dM$. Hier en hieronder is de absolute waarde bedoeld.]
+
+## Halo's tellen, en een factor twee
+
+Een volumefractie is nog geen aantal halo's. Elke halo met massa $M$ kwam voort uit een volume $M/\bar\rho = M/\rho_c\Omega_m$, dus delen door dat volume geeft de meebewegende (comoving) aantaldichtheid:
+
+<Formula label="Aantaldichtheid (vóór de correctie)" tex="\frac{1}{\sqrt{2\pi}}\,\frac{\rho_c(z)\,\Omega_m(z)\,\delta_c}{\sigma_R D(z)}\,\frac{d\ln\sigma_R}{dM}\,e^{-\delta_c^2/2\sigma_R^2D^2(z)}\,\frac{1}{M}" cite="reading1" at="eq. (456), p. 97" />
+
+(de aantekeningen houden in vergelijking 456 links het label $\partial F/\partial M$ aan; het is nu een aantaldichtheid per massa-eenheid). Nu een controle: opgeteld over alle massa's moeten de volumefracties samen 1 geven (alle materie zit in een of andere halo, hoe klein ook):
+
+<Formula label="Eis van normering (normalisation)" tex="\int_0^\infty dM\,\left|\frac{\partial F(M, z)}{\partial M}\right| = 1" cite="reading1" at="eq. (457), p. 97" />
+
+[De aantekeningen drukken de bovengrens af als 1.] Maar de berekening geeft **slechts ½**: als $M \to 0$, gaat $\sigma_R \to \infty$ en $F \to \frac12\text{erfc}(0) = \frac12$. De helft van de massa ontbreekt. De aantekeningen vermenigvuldigen gewoon met 2, de beroemde "correctiefactor" (fudge factor) van Press en Schechter, en krijgen zo de massafunctie:
+
+<Formula label="Massafunctie van Press en Schechter" tex="N(M, z) = \sqrt{\frac{2}{\pi}}\;\frac{\rho_c(z)\,\Omega_m(z)\,\delta_c}{\sigma_R D(z)}\;\frac{d\ln\sigma_R}{dM}\;e^{-\delta_c^2/2\sigma_R^2D^2(z)}\;\frac{1}{M}" cite="reading1" at="eq. (458), p. 97" />
+
+De ontbrekende helft is het **wolk-in-wolkprobleem** (cloud-in-cloud problem). Een punt kan $\bar\delta < \delta_c$ hebben als je gladstrijkt op schaal $R$, en toch $\bar\delta > \delta_c$ op een grotere schaal: het ligt binnen een grotere ineengestorte halo, maar de eenvoudige redenering telt het niet mee. De aantekeningen verwijzen naar Opgavenset 6 voor het **uitgebreide Press-Schechterformalisme** (extended Press–Schechter), ofwel de excursieverzamelingsmethode (excursion-set approach). Dat formalisme volgt $\bar\delta$ terwijl de gladstrijkschaal kleiner wordt, als een toevalsbeweging (random walk), en telt de eerste keer dat $\delta_c$ wordt overschreden; voor een scherp $k$-venster geeft het precies de factor 2. (Deze aanpak is van Bond, Cole, Efstathiou en Kaiser, ApJ 379, 440, 1991; de oorspronkelijke redenering is van Press en Schechter, ApJ 187, 425, 1974. Beide verwijzingen zijn hier toegevoegd; de aantekeningen geven ze niet.)
+
+## De vorm van de massafunctie
+
+Alles hangt af van één combinatie, $\nu = \delta_c/(\sigma_R D)$: de hoogte van de ineenstortingsdrempel (collapse threshold) in eenheden van de typische fluctuatie. Halo's met $\nu \lesssim 1$ komen **veel voor**: hun schaal is meestal al ineengestort. Halo's met $\nu \gg 1$ hebben zeldzame, hoge pieken van de Gaussische verdeling nodig, en de factor $e^{-\nu^2/2}$ maakt ze **exponentieel zeldzaam**. Omdat $\sigma_R$ afneemt met de massa, is de massafunctie bij kleine massa's ruwweg een machtswet (power law), en boven een karakteristieke massa (characteristic mass) $M_*$, waarbij $\sigma(M_*)\,D = \delta_c$, neemt ze exponentieel af. Terwijl het heelal evolueert, groeit $D$, schuift $M_*$ op naar grotere massa's en ontstaan steeds grotere halo's: **hiërarchische** (hierarchical) groei.
+
+<Plot
+  variable="x"
+  domain={[-4, 4]}
+  range={[-6, 0]}
+  xLabel="log₁₀ (M / M*,vandaag)"
+  yLabel="log₁₀ (M² N / ρ̄)"
+  curves={[
+    { expr: "log10(sqrt(2/pi)*((n+3)/6)*10^(((n+3)/6)*x)*exp(-(10^(((n+3)/6)*x))^2/2))", label: "vandaag, D = 1" },
+    { expr: "log10(sqrt(2/pi)*((n+3)/6)*(10^(((n+3)/6)*x)/D)*exp(-(10^(((n+3)/6)*x)/D)^2/2))", label: "eerder, groeifactor D", dash: true }
+  ]}
+  params={{ n: { value: -1.5, min: -2.5, max: 0, step: 0.1, label: "n_\\text{eff}" }, D: { value: 0.5, min: 0.2, max: 0.9, step: 0.05, label: "D" } }}
+  caption="Berekend uit vergelijking (458) met een illustratieve machtswet $\sigma(M) = \delta_c(M/M_*)^{-(n+3)/6}$, waarin $M_*$ de huidige karakteristieke massa is ($\sigma(M_*) = \delta_c$). Dan is $M^2N/\bar\rho = \sqrt{2/\pi}\,\alpha\,\nu\,e^{-\nu^2/2}$ met $\alpha = (n+3)/6$ en $\nu = \delta_c/(\sigma D)$: de massafractie per eenheid van $\ln M$. De echte $\sigma(M)$ volgt uit het bewerkte vermogensspectrum, met een $n_\text{eff}$ die langzaam verandert met de massa. De afsnijding (cutoff) schuift op eerdere tijdstippen (kleinere $D$) op naar kleinere massa's, en de zwaarste halo's worden het hardst getroffen."
+/>
+
+<WorkedExample title="Zware clusters zijn zeldzaam, en vroeger nog zeldzamer">
+<Problem>
+Stel dat vandaag de lineaire rms-fluctuatie op de schaal van een cluster van $10^{15}\,M_\odot$ gelijk is aan $\sigma = 0.5$ (een illustratief rond getal). Gebruik de ineengestorte fractie van Press en Schechter, met de factor 2, $F = \text{erfc}(\nu/\sqrt2)$, $\nu = \delta_c/(\sigma D)$. Welke fractie van alle massa zit in halo's die minstens zo zwaar zijn, vandaag en bij $z = 1$ in een heelal van Einstein en De Sitter?
+</Problem>
+<Step title="Vandaag">
+$\nu = 1.686/0.5 = 3.37$, dus $F = \text{erfc}(3.37/\sqrt2) = \text{erfc}(2.38) \approx 7.5\times10^{-4}$: minder dan 0,1% van de massa zit in zulke clusters.
+</Step>
+<Step title="Bij $z = 1$">
+In een heelal van Einstein en De Sitter is $D \propto a$, dus $D = 1/2$ bij $z = 1$ en $\nu = 6.74$. Dan is $F = \text{erfc}(4.77) \approx 1.5\times10^{-11}$.
+</Step>
+<Step title="De les">
+Halveren van de groeifactor deelt de abundantie (abundance) door ongeveer $5\times10^7$. Omdat het aantal zware clusters exponentieel afhangt van $\sigma_8$ en van hoe snel $D$ groeit (wat afhangt van $\Omega_m$ en Λ), is het tellen van clusters bij verschillende roodverschuivingen een gevoelige kosmologische toets.
+</Step>
+</WorkedExample>
+
+<Callout kind="note" title="Hoe goed is het?">
+De aantekeningen eindigen met een vergelijking van de massafunctie van Press en Schechter met latere fitformules die op N-deeltjessimulaties (N-body simulations) zijn gekalibreerd: die van Sheth, Mo en Tormen, van Jenkins en anderen, en van Tinker en anderen. [Het onderschrift van de figuur in de aantekeningen dateert Press en Schechter op 1973; hun artikel verscheen in 1974.] Ze hebben allemaal een vergelijkbare vorm, en volgens de aantekeningen wijkt de massafunctie van Press en Schechter iets meer af. Preciezer gezegd (dit staat niet in de aantekeningen; zie Sheth en Tormen, MNRAS 308, 119, 1999, en de eigen figuur van de aantekeningen) voorspelt de methode van Press en Schechter te veel halo's onder en rond de karakteristieke massa, en te weinig van de zeldzaamste, zwaarste halo's. Moderne overzichten van clusters (cluster surveys) gebruiken de fitformules op basis van simulaties, maar de logica van Press en Schechter, Gaussische pieken boven een ineenstortingsdrempel, ligt aan al die formules ten grondslag.
+</Callout>
+
+## Samenvatting
+
+- Een halo met massa $M$ komt uit een gebied met straal $R(M) = (3M/4\pi\bar\rho)^{1/3}$; gladstrijken van het lineaire veld op die schaal geeft een Gaussische $\bar\delta$ met variantie $\sigma_R^2 = \frac{1}{2\pi^2}\int k^2 P(k)|\hat W_R|^2 dk$; $\sigma_R$ groeit als $D(z)$.
+- **Press en Schechter**: de fractie van de ruimte met $\bar\delta > \delta_c \approx 1.69$, $F = \frac12\text{erfc}(\delta_c/\sqrt2\sigma_R D)$, is de fractie van de massa in halo's die zwaarder zijn dan $M$.
+- Differentiëren en delen door $M/\bar\rho$ geeft de aantaldichtheid; er is een factor 2 nodig om alle massa in halo's onder te brengen (het wolk-in-wolkprobleem, verklaard door de excursieverzamelingsmethode).
+- Het resultaat hangt af van $\nu = \delta_c/\sigma_R D$: een machtswet bij kleine massa's, en boven $M_*$ een exponentiële afsnijding die in de loop van de tijd naar grotere massa's opschuift. Zware clusters zijn exponentieel zeldzaam, vooral bij hoge roodverschuiving.

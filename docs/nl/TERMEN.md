@@ -4065,7 +4065,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 15 and Problem Sets 1 to 5 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 16 and Problem Sets 1 to 5 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4146,5 +4146,12 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | Silk damping / Silk mass; photon pressure; decoupling; "enter the horizon" | de Silkdemping / de Silkmassa; de fotondruk; de ontkoppeling; de horizon binnenkomen | | why-cold-dark-matter |
 | potential wells; Coulomb attraction to the electrons | de potentiaalputten; de Coulombaantrekking tussen hen en de elektronen | | why-cold-dark-matter |
 | power spectrum; transfer function; processed spectrum; Fourier pair; correlation length | het vermogensspectrum; de overdrachtsfunctie; het bewerkte vermogensspectrum; het Fourierpaar; de correlatielengte | | power-spectrum |
-| real space / wavenumber space; smoothing; tilt; S₈ tension; clustering amplitude; rms | de gewone ruimte / de golfgetalruimte; uitmiddelen; de kanteling; de "S₈-spanning"; de clusteringamplitude; de wortel uit het gemiddelde kwadraat (root mean square, rms) | | power-spectrum |
+| real space / wavenumber space; smoothing; tilt; S₈ tension; clustering amplitude; rms | de gewone ruimte / de golfgetalruimte; gladstrijken (gladgestreken, de gladstrijkschaal; never "uitmiddelen", which means average out); de kanteling; de "S₈-spanning"; de clusteringamplitude; de wortel uit het gemiddelde kwadraat (root mean square, rms) | | power-spectrum |
 | Harrison–Zel'dovich spectrum; galaxy bias | het spectrum van Harrison en Zel'dovich (decision 2); *bias* in italics (decision 21) | main-list rows to align: change request for A | power-spectrum |
+| spherical collapse model; turnaround; virialised / virialisation; virial overdensity; virial radius | het model van bolsymmetrische ineenstorting; het keerpunt; gevirialiseerd / de virialisatie; de viriaaloverdichtheid; de viriaalstraal | | spherical-collapse |
+| critical linear density contrast; "at twice the turnaround time" | het kritieke lineaire dichtheidscontrast; als het heelal twee keer zo oud is als bij het keerpunt | | spherical-collapse |
+| linear theory breaks down; "for an Einstein–de Sitter universe" | de lineaire theorie gaat niet meer op; in een heelal van Einstein en De Sitter | never "faalt" | spherical-collapse, press-schechter |
+| Press–Schechter mass function; extended Press–Schechter | de massafunctie van Press en Schechter (decision 2); het uitgebreide Press-Schechterformalisme | | press-schechter |
+| Gaussian random field; window function; collapsed fraction; collapse threshold | het Gaussische stochastische veld; de vensterfunctie; de ineengestorte fractie; de ineenstortingsdrempel | | press-schechter |
+| excursion-set approach; random walk; cloud-in-cloud problem; fudge factor | de excursieverzamelingsmethode; de toevalsbeweging; het wolk-in-wolkprobleem; de correctiefactor ("fudge factor") | | press-schechter |
+| N-body simulations; fitting formula; Lagrangian radius; mergers; et al. | N-deeltjessimulaties; de fitformule; de lagrangiaanse straal; de samensmeltingen; en anderen | | press-schechter |
