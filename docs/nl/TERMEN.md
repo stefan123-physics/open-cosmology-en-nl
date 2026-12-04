@@ -4345,3 +4345,26 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | step length; final position | de staplengte; de eindpositie |
 | dimensionless number | een zuiver getal |
 | cost (of a quadratic energy) | no noun "de kost": rephrase with the verb "kost" |
+
+## Additions (Account A, 2026-12-04, 8.08 Chapter VII)
+
+| English | Dutch |
+|---|---|
+| transition temperature | de overgangstemperatuur (also for a crossover temperature, as before) |
+| condensation temperature / density | de condensatietemperatuur / de condensatiedichtheid |
+| boson condensation | de condensatie van bosonen |
+| Gross-Pitaevskii equation | de vergelijking van Gross en Pitaevskii |
+| constraint | de nevenvoorwaarde |
+| time-of-flight method | de vliegtijdmethode |
+| gap; gapless mode | de energiekloof; de mode zonder energiekloof |
+| short-range repulsion; contact repulsion; contact strength | de afstoting met korte dracht; de contactafstoting; de contactsterkte |
+| scattering length | de verstrooiingslengte |
+| cusp (of the heat capacity) | de spits |
+| coexistence region | het coëxistentiegebied |
+| energy cost | de energiekosten |
+| Planck's law / spectrum / distribution | de wet van Planck / het Planckspectrum / de Planckverdeling |
+| Stefan's law; radiation constant | de wet van Stefan; de stralingsconstante |
+| law of Dulong and Petit; Debye function | de wet van Dulong en Petit; de Debyefunctie |
+| geometric series / distribution | de meetkundige reeks / verdeling |
+| cutoff; Brillouin zone | de afsnijding; de Brillouinzone |
+| quantum phase transition | de quantumfaseovergang |

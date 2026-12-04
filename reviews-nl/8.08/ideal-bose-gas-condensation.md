@@ -1,0 +1,35 @@
+Reviewer: Opus. Pair: content/year-4/8.08/ideal-bose-gas-condensation.mdx / content-nl/year-4/8.08/ideal-bose-gas-condensation.mdx.
+
+Read side by side, paragraph by paragraph: frontmatter (title, summary, four quiz questions with choices and explanations, five flashcards, two leadsTo strings), the intro, all nine sections, every Formula label, the three Plots (curve labels, axis labels, captions), the worked example with its three Steps, the cosmology Callout and the Summary. Every English sentence has its Dutch counterpart; quiz choices keep their order and stay right or wrong in the same way. The physics wording is right: "een positieve $\mu$ zou de bezetting van het niveau $k = 0$ negatief maken", "de knik bij $T_c$ is een singulariteit", "als $1 - z$ van $2/N$ naar $1/N$ gaat, gaat $N_0$ van $N/2$ naar $N$", "het condensaat draagt geen impuls en oefent geen druk uit", "zodat elke functie $z$ maal de afgeleide van de volgende is" (correct: $g_\nu = z\,g_{\nu+1}'$), "maar haar helling springt, dus de kromme heeft een spits", and Wen's slips (the dropped minus sign, $-\beta$ in the box, $N_0 = 1/(z - 1)$, the missing $g_{3/2}/\lambda^3$, the missing $(2\pi)^3$, 1.8 K) are all carried over. Formulas and `at=` are unchanged; the only TeX change is `\text{ or }` to `\text{ of }`, which STIJL §3 requires. Numbers in prose and labels are in Dutch notation ("2,612", "1,93", "2,17 K", "0,12 g/cm³", "40,96 u", "64 600", the curve label "2,612"); decimals inside `$…$` keep the point. Pronouns: "de chemische potentiaal ... hij", "de toestandssom ... ze", "de vergelijking ... Ze heeft", "de warmtecapaciteit ... ze / haar helling", "de impulsverdeling ... ze", "het deel ... het", "helium-4 ... zijn warmtecapaciteit", "een vloeistof en haar damp": all right. "de overgangstemperatuur" is used as decided.
+
+Term brackets, checked from the top: the summary carries bosonen, grootkanonieke ensemble, niveau, Boseverdeling, chemische potentiaal, ordeparameter, grootkanonieke potentiaal, isothermen, gecondenseerde fase and spits; the body adds kritische temperatuur, quantumtoestand, condensatie van bosonen, condensatie van Bose en Einstein (right after the link, as TERMEN asks), condensaatfractie, toestandsvergelijking, warmtecapaciteit, grootkanonieke toestandssom, bezettingsgetallen, toestandssom, meetkundige reeks, integraal van Gauss, thermische golflengte, fugaciteit, aangeslagen niveaus, deeltjesreservoir, vrije energie, Fermi-energie, singulariteit, faseovergang, gasfase, magnetisatie, energieverdeling, druk, coëxistentiegebied, val, laserkoeling, verdampingskoeling, supervloeistof, impulsverdeling, golfvector, vliegtijdmethode, interferentie and zwartelichaamsstraling. Moving the page reference before the bracket ("punt ③ van Wen (aantekeningen, pagina's 55–61), de **condensatie van bosonen** (boson condensation)") avoids two brackets in a row: good. Missing: see finding 4.
+
+Forbidden phrasings: none. The one grep hit, "de haak", is inside "tussen de haakjes" (the allowed form).
+
+spotcheck.py: no hits.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | "Toestandsvergelijking", "Samen omkadert Wen de drie vergelijkingen van het ideale Bosegas" | minor | "Samen" in front reads as "Wen, together with someone"; the English "Together" belongs to the three equations. | "Wen zet de drie vergelijkingen van het ideale Bosegas samen in een kader (aantekeningen, pagina 60):" |
+| 2 | "Warmtecapaciteit", "dus $C_V$ is **continu** en bereikt ze $\frac{15}{4}\times 1.341/2.612 = 1.93$ maal $Nk_B$" | minor | After "en" with no fronted element the verb does not come first: "en bereikt ze" is wrong word order. | "dus $C_V$ is **continu**, en ze bereikt $\frac{15}{4}\times 1.341/2.612 = 1.93$ maal $Nk_B$; maar haar helling springt" |
+| 3 | "Condensatie: de chemische potentiaal blijft steken", "denk aan $\mu$ als het energieniveau van een deeltjesreservoir" | minor | Calque of "think of μ as". | "beschouw $\mu$ als het energieniveau van een deeltjesreservoir (particle reservoir)." |
+| 4 | Brackets: caption of the second Plot "bij de helft van de overgangstemperatuur"; "Condensatie: ...", "Voor fermionen begint hij"; "Toestandsvergelijking", "het condensaat draagt geen impuls" | minor | Subject terms without their English bracket at first use: overgangstemperatuur (transition temperature), fermionen (fermions; "bosonen" has one), impuls (momentum). | "... van de overgangstemperatuur (transition temperature) bereikt het 0,65."; "Voor fermionen (fermions) begint hij"; "het condensaat draagt geen impuls (momentum)" |
+| 5 | Same section, "Als $\mu$ boven nul lag, zou elke overdracht de vrije energie verlagen, onbegrensd" | minor | The trailing ", onbegrensd" reads as an afterthought. | "Als $\mu$ boven nul lag, zou elke overdracht de vrije energie verder verlagen, zonder ondergrens: het systeem zou instabiel zijn." |
+| 6 | "Condensaten in het laboratorium", "wordt de val uitgeschakeld en laat men de wolk uiteenvliegen" | minor | "men" where the pages use "je" or a plain active sentence (STIJL §1). | "Bij de **vliegtijdmethode** (time-of-flight) wordt de val uitgeschakeld en vliegt de wolk uiteen:" |
+
+Translator's departures: the page references moved before term brackets are right; the curve label "2,612" with a decimal comma is right (it is a label, not maths).
+
+Note on the English page (not a finding on the Dutch): no plain maths in titles, labels or captions. No physics slip: recomputed $\zeta(3/2) = 2.6124$, $\zeta(5/2) = 1.3415$, $\frac{15}{4}\zeta(5/2)/\zeta(3/2) = 1.9257$, helium $n = 1.805 \times 10^{28}$ m⁻³ and $T_c = 2.76$ K, sodium at $10^{20}$ m⁻³ $T_c = 1.51$ μK, potassium $7.44 \times 10^{-20}$ K m², $7.16 \times 10^{12}$ m⁻², $T_c = 5.32 \times 10^{-7}$ K, $\lambda = 0.374$ μm, spacing 0.271 μm, $N_0 = 64\,645$, $1 - z = 1.55 \times 10^{-5}$, $\mu/k_B = -4.1 \times 10^{-12}$ K, $1.93 \times 0.354 = 0.681$, $1 - 0.9^{1.5} = 0.146$: all as printed.
+
+Overall: an accurate, fluent translation; the condensation argument, the finite-system discussion and all of Wen's corrected slips read correctly, and the term brackets are nearly complete. No errors. The fixes are one wrong word order, two calques, three missing brackets and two small phrasing points.
+
+## Resolution (2026-12-04, by the translator)
+
+1. Applied: "Wen zet de drie vergelijkingen van het ideale Bosegas samen in een kader (aantekeningen, pagina 60):".
+2. Applied: "dus $C_V$ is **continu**, en ze bereikt ... maal $Nk_B$; maar haar helling springt".
+3. Applied: "beschouw $\mu$ als het energieniveau van een deeltjesreservoir (particle reservoir)".
+4. Applied: brackets added at first use: "overgangstemperatuur (transition temperature)" in the second Plot caption, "fermionen (fermions)", "impuls (momentum)".
+5. Applied: "zou elke overdracht de vrije energie verder verlagen, zonder ondergrens: het systeem zou instabiel zijn."
+6. Applied: "wordt de val uitgeschakeld en vliegt de wolk uiteen:".
+
+parity.py: OK. spotcheck.py: no hits. No control characters. status: draft.
