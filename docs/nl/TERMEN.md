@@ -3295,3 +3295,26 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | inner product space / Cauchy sequence | de inproductruimte / de Cauchyrij | | eigenvalues-inner-products |
 | right shift | de rechtsverschuiving | | adjoints-hermitian-operators |
 | Schwarz inequality | de ongelijkheid van Cauchy-Schwarz (Schwarz inequality) | Account B uses the main-list form | eigenvalues-inner-products |
+
+## Additions (Account A, 2026-12-04, 8.033 Lectures 15 to 17 and Sets 6 and 7)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| centre-of-momentum frame / centre-of-mass frame (relativity) | het massamiddelpuntsstelsel, kortweg het CM-stelsel | not "impulsmiddelpuntstelsel" (orchestrator decision 2026-12-04; the 8.01 pages use the same word) | 8-033-problem-set-6 |
+| back to back (two particles) | in tegengestelde richtingen | never "rug aan rug" | 8-033-problem-set-6 |
+| target / fixed target | het doelwit / het vaste doelwit | "machine met een stilstaand doelwit" in Set 6 is fine | 8-033-problem-set-6 |
+| beam energy / colliding beams / available energy | de bundelenergie / botsende bundels / de beschikbare energie | | 8-033-problem-set-6 |
+| bending radius / payload / burn (rocket) | de kromtestraal / de nuttige lading / de brandfase | | 8-033-problem-set-6 |
+| stopping potential / work function / cutoff wavelength | de remspanning / de uittree-energie / de grensgolflengte | | 8-033-problem-set-6 |
+| catenoid / soap film | de catenoïde / het zeepvlies | | 8-033-problem-set-6 |
+| up quark / down quark | de upquark / de downquark | one word, like de topquark | 8-033-problem-set-7 |
+| Gaussian units | Gausseenheden | not "Gaussische eenheden" | maxwell-equations-four-potential |
+| excited state / recoil energy / soft photon | de aangeslagen toestand / de terugslagenergie / het foton energiearm | | 8-033-problem-set-7 |
+| field matrix | de veldmatrix | | 8-033-problem-set-7 |
+| current 4-vector / 4-current / 4-potential | de stroom-4-vector (current four-vector) / de 4-stroom / de 4-potentiaal | the 8.033 pages keep the digit; the main list's "de vierstroom" is not used here | electricity-implies-magnetism |
+| proper charge density / proper density / proper duration | de eigenladingsdichtheid / de eigendichtheid / de eigentijdsduur | | maxwell-equations-four-potential |
+| Lorentz gauge (the slides' name) | de Lorentzijk; "de voorwaarde van de Lorentzijk opleggen" | the main list's "Lorenz gauge: de Lorenzijk" for the physicist's spelling | maxwell-equations-four-potential |
+| runaway solution | de wegloopoplossing | main list form; not "weglopende oplossing" | maxwell-equations-four-potential |
+| locally inertial frame / general covariance | het lokale inertiaalstelsel / de algemene covariantie | | equivalence-principle-metrics |
+| gravitational acceleration (GM/r²) | de gravitatieversnelling | "de valversnelling" stays for g at the Earth | equivalence-principle-metrics |
+| fly in the ointment | een addertje onder het gras | | maxwell-equations-four-potential |
