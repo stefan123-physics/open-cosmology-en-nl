@@ -4065,7 +4065,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 11 and Problem Sets 1 to 3 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 11 and Problem Sets 1 to 4 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4130,3 +4130,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | dynamical friction | de dynamische wrijving | the main list also gives this to kinetic friction: change request for A ("de kinetische wrijving") | 8-902-problem-set-7 |
 | midterm exam; "standard model" of halos | de tussentoets (main list); het gangbare model | never "tussentijds tentamen"; avoids "Standaardmodel" | 8-902-problem-set-7 |
 | "multiply v by 0.77" | v vermenigvuldigen met 0,77 | never "met een factor 0,77 verlagen" | 8-902-problem-set-7 |
+| absorber; recombination surface; metal lines; apparent diameter | de absorbeerder; het recombinatieoppervlak; de metaallijnen; de schijnbare diameter | | 8-902-problem-set-4 |
+| proper size; proper path length; proper number density; "in proper units" | de eigengrootte; de eigenweglengte; de aantaldichtheid per eigenvolume; als je met eigengrootheden rekent | | 8-902-problem-set-4 |
+| horizon mass; logarithmic slope; trapezoid rule | de horizonmassa; de logaritmische helling; de trapeziumregel | | 8-902-problem-set-4 |
+| the nearer / farther galaxy | het dichterbij gelegen / het verder weg gelegen stelsel | never "het dichtere stelsel" (= denser) | 8-902-problem-set-4 |
