@@ -79,3 +79,7 @@ Script: Python `math.erfc`, δ_c = 1.686.
 - Info 4: the quiz Q2 explanation now says "for a sharp-k window".
 - Coverage note: the text now names Problem Set 6.
 - Info 5 (Ω_m vs Ω_M): no change.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+Summary, first bullet: "with variance $\sigma_R^2 = \dots$, growing as $D(z)$" read as if the variance grows as $D(z)$; it is $\sigma_R$ that does (the variance grows as $D^2$). It now reads "…; $\sigma_R$ grows as $D(z)$."

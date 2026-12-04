@@ -4231,7 +4231,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | Wen's English phrases in quotes | translated into Dutch inside the quotes | | equal-chemical-potentials |
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 11 and Problem Sets 1 to 4 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 21 and Problem Sets 1 to 7 (8.902 complete). Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4300,6 +4300,54 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | proper size; proper path length; proper number density; "in proper units" | de eigengrootte; de eigenweglengte; de aantaldichtheid per eigenvolume; als je met eigengrootheden rekent | | 8-902-problem-set-4 |
 | horizon mass; logarithmic slope; trapezoid rule | de horizonmassa; de logaritmische helling; de trapeziumregel | | 8-902-problem-set-4 |
 | the nearer / farther galaxy | het dichterbij gelegen / het verder weg gelegen stelsel | never "het dichtere stelsel" (= denser) | 8-902-problem-set-4 |
+| Hubble drag; slow roll; slow-roll parameters; reheating; e-folds | de Hubblewrijving; *slow roll* (waarin het veld langzaam afrolt); de slow-rollparameters; *reheating* (het opnieuw verhitten van het heelal); de e-voudigingen | decision 21 italics | inflation-scalar-field |
+| fine-tuning problem; comoving Hubble length; friction term; Lagrangian density | het probleem van fijnafstemming; de meebewegende Hubblelengte; de wrijvingsterm; de lagrangiaandichtheid | | inflation-scalar-field |
+| self-gravitating fluid; momentum equation; overdensities; Fourier modes; decaying modes | een zelfgraviterende vloeistof; de impulsvergelijking; de overdichtheden; de Fouriermodes; de afnemende modes | in cosmology "vloeistof" (main list), not the 18.02 "fluïdum" rule | linear-perturbations |
+| matter era; Fall 2023 | het materietijdperk; najaar 2023 | never "herfst 2023" | linear-perturbations |
+| timing argument; nuisance parameters; light-curve fitter; stretch (supernova) | het timingargument; de hinderparameters; het fitprogramma voor lichtkrommen; de rekfactor | | 8-902-problem-set-5 |
+| intrinsic scatter; weighted least-squares fit; Markov chain Monte Carlo; grid | de intrinsieke spreiding; de gewogen kleinstekwadratenfit; de Markovketen-Monte-Carlomethode; het rooster | | 8-902-problem-set-5 |
+| deceleration parameter; grey dust; reddening; "reddens" | de vertragingsparameter; grijs stof; de verroding; maakt … roder | never the verb "verroden" | 8-902-problem-set-5 |
+| midpoint sum; bisection; statistical bias; Local Group; Cepheids | de middelpuntsom; de bisectiemethode; de systematische vertekening; de Lokale Groep; de cepheïden (lower case) | | 8-902-problem-set-5 |
+| "more distant supernovae"; "on their own" | supernovae die verder weg staan; op zichzelf | never "verdere supernovae"; "alleen" reads as "only" | 8-902-problem-set-5 |
+| Silk damping / Silk mass; photon pressure; decoupling; "enter the horizon" | de Silkdemping / de Silkmassa; de fotondruk; de ontkoppeling; de horizon binnenkomen | | why-cold-dark-matter |
+| potential wells; Coulomb attraction to the electrons | de potentiaalputten; de Coulombaantrekking tussen hen en de elektronen | | why-cold-dark-matter |
+| power spectrum; transfer function; processed spectrum; Fourier pair; correlation length | het vermogensspectrum; de overdrachtsfunctie; het bewerkte vermogensspectrum; het Fourierpaar; de correlatielengte | | power-spectrum |
+| real space / wavenumber space; smoothing; tilt; S₈ tension; clustering amplitude; rms | de gewone ruimte / de golfgetalruimte; gladstrijken (gladgestreken, de gladstrijkschaal; never "uitmiddelen", which means average out); de kanteling; de "S₈-spanning"; de clusteringamplitude; de wortel uit het gemiddelde kwadraat (root mean square, rms) | | power-spectrum |
+| Harrison–Zel'dovich spectrum; galaxy bias | het spectrum van Harrison en Zel'dovich (decision 2); *bias* in italics (decision 21) | main-list rows to align: change request for A | power-spectrum |
+| spherical collapse model; turnaround; virialised / virialisation; virial overdensity; virial radius | het model van bolsymmetrische ineenstorting; het keerpunt; gevirialiseerd / de virialisatie; de viriaaloverdichtheid; de viriaalstraal | | spherical-collapse |
+| critical linear density contrast; "at twice the turnaround time" | het kritieke lineaire dichtheidscontrast; als het heelal twee keer zo oud is als bij het keerpunt | | spherical-collapse |
+| linear theory breaks down; "for an Einstein–de Sitter universe" | de lineaire theorie gaat niet meer op; in een heelal van Einstein en De Sitter | never "faalt" | spherical-collapse, press-schechter |
+| Press–Schechter mass function; extended Press–Schechter | de massafunctie van Press en Schechter (decision 2); het uitgebreide Press-Schechterformalisme | | press-schechter |
+| Gaussian random field; window function; collapsed fraction; collapse threshold | het Gaussische stochastische veld; de vensterfunctie; de ineengestorte fractie; de ineenstortingsdrempel | | press-schechter |
+| excursion-set approach; random walk; cloud-in-cloud problem; fudge factor | de excursieverzamelingsmethode; de toevalsbeweging; het wolk-in-wolkprobleem; de correctiefactor ("fudge factor") | | press-schechter |
+| N-body simulations; fitting formula; Lagrangian radius; mergers; et al. | N-deeltjessimulaties; de fitformule; de lagrangiaanse straal; de samensmeltingen; en anderen | | press-schechter |
+| excursion-set formalism (a set says "formalism") | het excursieverzamelingsformalisme; "approach" stays de excursieverzamelingsmethode | one word per page | 8-902-problem-set-6 |
+| spherical top hat; top-hat window; a top hat in real space | het bolvormige blokprofiel; het blokvenster; een blokfunctie in de gewone ruimte | | 8-902-problem-set-6 |
+| cooling time; cooling function; cooling rate; cooling curves | de afkoeltijd; de koelfunctie; de afkoelsnelheid; de koelkrommen | | 8-902-problem-set-6 |
+| virial temperature; dynamical time; fully ionised; gravitational potential energy | de viriaaltemperatuur; de dynamische tijd; volledig geïoniseerd; de gravitatie-energie (main list) | | 8-902-problem-set-6 |
+| plain Press–Schechter; barrier; first crossing; reflection argument; merger histories; underdense | de gewone methode van Press en Schechter; de barrière; de eerste overschrijding; het spiegelingsargument; de samensmeltingsgeschiedenissen; onderdicht | | 8-902-problem-set-6 |
+| sharp cut in Fourier space; Julian years; due date; virialised (of a sphere) | een scherpe afsnijding in de Fourierruimte; juliaanse jaren; de inleverdatum; "komt in evenwicht" (never "tot rust") | | 8-902-problem-set-6 |
+| standard ruler; baryon loading; toy model | de standaardmaatlat (then "de maatlat"); de baryonbelasting; het speelgoedmodel | main-list "?" can go: change request for A | cmb-anisotropies, cmb-cosmological-parameters |
+| photon–baryon fluid / plasma; compression / rarefaction (acoustic); compression / rarefaction peaks | de vloeistof / het plasma van fotonen en baryonen; de verdichting / de verdunning (never "indrukking"); de verdichtingspieken / de verdunningspieken | | cmb-anisotropies, cmb-cosmological-parameters |
+| adiabatic compression; damping tail; driving (of an oscillation); decaying potentials | de adiabatische samendrukking; de dempingsstaart; de aandrijving; afnemende potentialen | | cmb-anisotropies, cmb-cosmological-parameters |
+| last scattering surface; statistically isotropic; angular scale; arcminutes; degree (of a harmonic) | het oppervlak van de laatste verstrooiing; statistisch isotroop; de hoekschaal; boogminuten; de graad | | cmb-anisotropies |
+| temperature power spectrum; switch-on function; timing effect | het temperatuurvermogensspectrum; de inschakelfunctie; het timingeffect | | cmb-anisotropies, cmb-cosmological-parameters |
+| Sachs–Wolfe effect / plateau; Sunyaev–Zel'dovich effect | het effect / het plateau van Sachs en Wolfe; het effect van Sunyaev en Zel'dovich (het SZ-effect) | decision 2, no bracket | cmb-anisotropies |
+| the peak (pronoun) | de piek is masculine: hij, hem, zijn | | cmb-cosmological-parameters |
+| relic abundance; hot / cold relic | de relictabundantie; een heet / koud relict | main-list "?" row (relictdichtheid): change request for A | dark-matter-freeze-out |
+| free-streaming; free-streaming length / scale / wavenumber | *free-streaming* (decision 21; first use glossed "het vrij wegstromen van snelle deeltjes"); de *free-streaming*-lengte, -schaal, -golfgetal; plain-text fields "free-streaming-lengte" | main-list "?" row ("het vrij stromen"): change request for A | dark-matter-freeze-out |
+| annihilation / creation rate; annihilation cross section; collision rate | de annihilatiesnelheid / de creatiesnelheid; de werkzame doorsnede voor annihilatie; het aantal botsingen per tijdseenheid | | dark-matter-freeze-out |
+| expansion time; internal states; peculiar momentum; cutoff mass | de uitdijingstijd; de inwendige toestanden; de pekuliaire impuls; de afsnijmassa | | dark-matter-freeze-out |
+| Planck era; grand-unified phase transition; Peccei–Quinn transition; strong CP problem; quark–hadron transition | het Plancktijdperk; een faseovergang van de grote geünificeerde theorie (GUT); een overgang van Peccei en Quinn; het sterke CP-probleem; de overgang van quarks naar hadronen | | dark-matter-freeze-out |
+| deuterium bottleneck | de deuteriumflessenhals (main list, High School) | 8.286 Problem Set 9 has "deuteriumknelpunt": change request for A | big-bang-nucleosynthesis |
+| strong reaction; fiducial value; normalising masses; "standard model" (of cosmology) | de sterke reactie; de referentiewaarde; de normeringsmassa's; het gangbare model | | big-bang-nucleosynthesis, dark-matter-freeze-out |
+| Gunn–Peterson trough / test / optical depth | de trog / de toets / de optische diepte van Gunn en Peterson (decision 2) | main-list row "de Gunn-Petersontrog ?": change request for A | lyman-alpha-forest |
+| dark ages | de donkere eeuwen (TERMEN 8.286 row, never "de donkere periode") | | lyman-alpha-forest |
+| backlights; short-ward / blue-ward; near-zone | de achtergrondlampen; aan de kortegolfkant / aan de blauwe kant; de "nabije zone" | | lyman-alpha-forest |
+| damped Lyman-α system; Lyman-limit system; doublet; line profile; Voigt profile | het gedempte Lyman-α-systeem; het Lymanlimietsysteem; het doublet; het lijnprofiel; het Voigtprofiel | | lyman-alpha-forest |
+| recombination coefficient; epoch of reionization; collisional equilibrium; ionization / recombination timescale | de recombinatiecoëfficiënt; het tijdperk van de reïonisatie; het botsingsevenwicht; de ionisatietijdschaal / de recombinatietijdschaal | | lyman-alpha-forest |
+| photoionization rate Γ (per atom); rates per volume; transmission; filaments; clumps | "de kans per tijdseenheid"; "het aantal … per volume-eenheid en per tijdseenheid"; de doorlating; de filamenten; de klonten | | lyman-alpha-forest |
+| "10s–100s GeV" | tientallen tot honderden GeV (English changed to "Tens to hundreds of GeV": the number check reads "100s" as a century) | | dark-matter-freeze-out |
 
 ## Additions (Account A, 2026-12-04, 8.08 Problem Sets 3 and 4)
 
@@ -4384,3 +4432,47 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | excited level | het aangeslagen niveau |
 | leading term | de leidende term |
 | a slip (in the notes) | een verschrijving |
+
+## Additions (Account B, 2026-12-04, Ferreras)
+
+Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 3.2, 3.4, 3.5 and Practice Set 1. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
+
+| English | Nederlands | Note | Pages |
+|---|---|---|---|
+| pressure-supported / rotationally supported; Keplerian; long-slit spectroscopy | drukgedragen / rotatiegedragen; kepleriaans; de langespleetspectroscopie | main-list "?" rows confirmed | rotation-curves |
+| integral field units | de integraalveldspectrografen (IFU's) | main list "integralveldspectrograaf" is a typo: change request for A | rotation-curves |
+| spider pattern; systemic velocity; major / minor axis; azimuthal angle; inclinations | het spinnenpatroon; de systeemsnelheid; de lange as / de korte as; de azimutale hoek (never "azimuthoek"); de inclinaties | | rotation-curves |
+| gravitational field | het gravitatieveld (main list, never "zwaartekrachtveld") | | rotation-curves |
+| face-on / edge-on; passband; scaling law; gravothermal catastrophe | recht van voren / van opzij; de doorlaatband; de schaalwet; de gravothermische catastrofe | | rotation-curves |
+| stellar mass; biased orbits; feedback | de stermassa; "banen die eenzijdig verdeeld kunnen zijn" (not *bias*); *feedback* (terugkoppeling) | | rotation-curves, the-dark-matter-problem |
+| messengers; fact sheet; Vulcan / Planet X; companion textbook; interaction | de boodschappers; het gegevensblad (van NASA); Vulcanus / Planeet X; het begeleidende studieboek; de wisselwerking | | the-dark-matter-problem |
+| "direct evidence" | een directe aanwijzing (never "bewijs") | | rotation-curves |
+| Coma cluster; intracluster gas; luminous / gravitating mass; rich cluster | de Comacluster; het intraclustergas; de lichtgevende / de graviterende massa; de rijke cluster (hij/zijn) | | galaxy-clusters |
+| truncated isothermal sphere; orbital anisotropy; anisotropy term; collisionless test particles; steady state; bulk motions | de afgekapte isotherme bol; de baananisotropie; de anisotropieterm; botsingsloze testdeeltjes; de stationaire toestand; grootschalige stromingen | | galaxy-clusters |
+| fudge factor; "emits X-rays"; "settled in the potential" | de "correctiefactor" (fudge factor); zendt röntgenstraling uit; is in evenwicht gekomen | | galaxy-clusters |
+| bottom-heavy / top-heavy IMF; simple stellar populations; Salpeter / Chabrier IMF | bodemzware / topzware IMF; enkelvoudige sterpopulaties; de Salpeter-IMF / de Chabrier-IMF | | counting-ordinary-matter |
+| tidal radius / field; host galaxy; opacities; solar metallicity | de getijdenstraal / het getijdenveld; het gaststelsel; de opaciteiten; de metalliciteit van de Zon | | counting-ordinary-matter |
+| abundance matching; age–metallicity degeneracy | de abundantiekoppeling; de leeftijd-metalliciteitontaarding | main-list "?" rows confirmed | counting-ordinary-matter |
+| (mass) budget; upper estimate; "even this fails" | de massabalans; een schatting aan de hoge kant; schiet zelfs dit tekort | | counting-ordinary-matter |
+| "roughly flat at 220 km/s" | "ruwweg vlak, op 220 km/s" (never "vlak bij", which reads as vlakbij) | | counting-ordinary-matter, rotation-curves |
+| deflection angle; lens plane / source plane; effective index of refraction; circularly symmetric | de afbuigingshoek; het lensvlak / het bronvlak; de effectieve brekingsindex; cirkelsymmetrisch | | gravitational-lensing, weak-lensing-and-machos |
+| caustic(s); doubles / quads; lensing mass; lens galaxy; flux ratio | de caustica / de caustica's (main-list "?" can go); dubbelsystemen / viervoudige systemen; de lensmassa; het lensstelsel; de fluxverhouding | | gravitational-lensing |
+| early-type galaxies; apertures; intermediate redshift; ellipticity | sterrenstelsels van het vroege type; de aperturen; een middelgrote roodverschuiving; de ellipticiteit | | gravitational-lensing, weak-lensing-and-machos |
+| Kaiser–Squires inversion; X-ray image / gas | de inversie van Kaiser en Squires (decision 2); de röntgenopname / het röntgengas | | weak-lensing-and-machos |
+| MACHOs; MACHO collaboration; brown dwarfs; stellar remnants | "MACHO's genoemd, wat staat voor zware astrofysische compacte halo-objecten (…)"; het MACHO-samenwerkingsverband; bruine dwergen; restanten van sterren | | weak-lensing-and-machos |
+| microlensing event; light curve; Einstein-radius crossing time; point lens; position on the sky | de microlensgebeurtenis; de lichtkromme; de oversteektijd van de Einsteinstraal; de puntlens; de plaats (ware / waargenomen plaats) | | weak-lensing-and-machos |
+| "brighter by a factor of 1.34" | 1,34 keer zo helder | | weak-lensing-and-machos |
+| King model(s); core radius; central velocity dispersion / density; plane of the sky | het Kingmodel / de Kingmodellen; de kernstraal; de centrale snelheidsdispersie / dichtheid; het hemelvlak | | ferreras-problem-set-1 |
+| deproject; linear projection; surface term; (radial) critical curve | deprojecteren; de lineaire projectie; de oppervlakteterm; de (radiale) kritieke kromme | | ferreras-problem-set-1 |
+| magnitude difference; "1.6 magnitudes"; giant phases; low-mass / massive stars | het magnitudeverschil; 1,6 magnitude; de reuzenfasen; sterren met lage massa / zware sterren | | ferreras-problem-set-1 |
+| isothermal fall-off; upper estimate; shallow inner profile; split into two images | de isotherme afname; een schatting aan de hoge kant (naar boven afschatten); een vlak binnenprofiel; in twee beelden gesplitst | | ferreras-problem-set-1 |
+| assembly bias; splashback radius; backsplash galaxies; fuzzy dark matter | *assembly bias* (glossed "een vertekening door de opbouwgeschiedenis"); de *splashback*-straal; de *backsplash*-stelsels; *fuzzy dark matter* (glossed "wazige donkere materie") | main-list "?" rows (assemblagebias, splashbackstraal, backsplashstelsel, vage donkere materie): change request for A | dark-matter-halos |
+| smooth accretion; adiabatic contraction; dissipative mass; bottom-up | de gelijkmatige accretie (main-list "?" can go); de adiabatische contractie; dissipatieve massa; van klein naar groot (*bottom-up*) | | dark-matter-halos, core-cusp-problem |
+| NFW profile; Osipkov–Merritt model; cored Einasto profile; halo radius; median concentration | het profiel van Navarro, Frenk en White (NFW); het model van Osipkov en Merritt; het Einastoprofiel met een kern; de halostraal; de mediane concentratie | | dark-matter-halos, core-cusp-problem |
+| triaxiality; oblate / prolate; axis ratios; log-normal; ellipsoidal collapse; double power law | de triaxialiteit; oblaat / prolaat; de asverhoudingen; lognormaal; de ellipsoïdale ineenstorting; de dubbele machtswet | | dark-matter-halos |
+| island universes; nodes; stellar disc; two-body encounters; peak of a distribution | eilandheelallen; knooppunten; de sterrenschijf; ontmoetingen tussen twee deeltjes; het maximum (never "piek", which means cusp here) | | dark-matter-halos |
+| half-mass / half-light radius; dwarf spheroidal galaxy; ultra-faint dwarfs; anisotropy-free (estimator) | de halfmassastraal / de halflichtstraal; het sferoïdale dwergstelsel; ultrazwakke dwergstelsels; "die niet van de anisotropie afhangt" / "onafhankelijk van de anisotropie" (never "zonder anisotropie", which means isotropic) | | core-cusp-problem |
+| Lane–Emden equation; polytropic equation of state | de vergelijking van Lane en Emden (decision 2); de polytrope toestandsvergelijking | main-list row "de Lane-Emdenvergelijking ?": change request for A | halo-substructure |
+| resolution limit; gravitational softening; virial density contrast; minimum halo mass; sampling limits | de resolutiegrens; de gravitationele verzachting; het viriale dichtheidscontrast; de minimale halomassa; de bemonsteringsgrenzen | | halo-substructure |
+| dark galaxies / subhalos; colour–magnitude diagrams; closed solution | donkere stelsels / subhalo's; kleur-magnitudediagrammen; een oplossing in gesloten vorm | | halo-substructure |
+| missing satellites problem; too big to fail | het probleem van de ontbrekende satellieten; *too big to fail* (glossed letterlijk "te groot om te mislukken"), het "too big to fail"-probleem | | halo-substructure |

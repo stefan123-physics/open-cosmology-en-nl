@@ -92,3 +92,7 @@ COUNTS: errors=2 warnings=4 info=3
 9. (info) Problem 2(A) solution: "finite for a top-hat window only if $n < 1$" added after the scaling of $\sigma_R^2$.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- The step title "Our addition: the mass above M_*" in the Problem 2(A) solution had its symbol as plain text; it is now "$M_*$", as AGENTS.md asks for maths in titles.

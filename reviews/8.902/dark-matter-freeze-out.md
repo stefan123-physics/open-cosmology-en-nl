@@ -74,3 +74,7 @@ I checked every number with a Python script (radiation era, $t = 1/2H$, $\rho = 
 ## Later fix (2026-11-15, found while writing the calculation file)
 
 - Recomputing every number (`calcs/8.902/dark-matter-freeze-out.yaml`) confirmed the worked example and the keV/eV timeline values with g* = 3.36. The two GeV-scale timeline brackets (10¹⁹ GeV ↔ about 10⁻⁴⁵ s; 10–100 GeV ↔ about 10⁻⁹–10⁻¹¹ s; 10⁻⁸ s ↔ kT ≈ 4 GeV) are right only with the full count of particle species, g* ≈ 100, at those temperatures; with the worked example's 3.36 each time is about five times longer. The brackets now say g* ≈ 100 and that 3.36 applies only after electron–positron annihilation. No number changed.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- The timeline entry "10s–100s GeV" now reads "Tens to hundreds of GeV": the informal "100s" was read by the Dutch number check as a century, and the words say the same.

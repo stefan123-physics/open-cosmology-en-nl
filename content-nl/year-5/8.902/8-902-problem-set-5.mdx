@@ -1,0 +1,723 @@
+---
+translatedFrom: "e8eb407f0119"
+status: reviewed
+title: "Opgavenset 5: de massa van de Lokale Groep, en kosmologie uit type Ia-supernovae"
+summary: "Twee opgaven: het timingargument (timing argument), dat de Melkweg (Milky Way) en het Andromedastelsel (Andromeda galaxy) behandelt als een klein gesloten heelal om de Lokale Groep (Local Group) te wegen; en type Ia-supernovae (Type Ia supernovae) als standaardkaarsen (standard candles), met lichtkrachtafstanden (luminosity distances) in vlakke, open en gesloten heelallen (flat, open and closed universes), een fit van de hinderparameters (nuisance parameters) van de supernovae en van de materiedichtheid (matter density), intergalactisch stof (intergalactic dust), en de ontaarding (degeneracy) tussen materie en donkere energie (dark energy)."
+---
+
+Deze set oefent de lessen over [het kosmologisch principe (cosmological principle) en het uitdijende heelal](/courses/8-902/cosmological-principle-expansion), [de vergelijkingen van Friedmann (Friedmann equations) en de dichtheidsparameters (density parameters)](/courses/8-902/friedmann-equations-density-parameters) en [roodverschuiving (redshift) en kosmische afstanden](/courses/8-902/observational-cosmology-distances), met de vlakke rotatiekrommen (rotation curves) van [de les over het waarnemen van sterrenstelsels](/courses/8-902/galaxy-observations). De cycloïde (cycloid) van Opgave 1 is het gesloten heelal van [8.286](/courses/8-286/closed-universe-cycloid). De twee opgaven volgen Problem Set 5 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van ons.
+
+Op twee punten wijkt deze set inhoudelijk af van het blad van MIT. Ten eerste schrijft het blad van MIT in Opgave 1(e) de massa binnen een straal als $M(<R) = v_c^2R/(2G)$; voor een cirkelbaan (circular orbit) is $v_c^2 = GM(<R)/R$, dus laten we de 2 weg (onze correctie, uitgelegd in de uitwerking van dat onderdeel). Ten tweede geeft MIT bij Opgave 2 een gegevensbestand uit: de fits van de lichtkrommen (light curves) uit de driejaarssteekproef van de Supernova Legacy Survey (SNLS), van Guy en anderen (2010). Die catalogus gebruiken we hier niet. **In plaats daarvan geeft Opgave 2 een tabel van 20 supernovae die we zelf hebben gemaakt** uit een opgegeven model met toevallige spreiding (onze keuze, in plaats van het gegevensbestand van MIT). De supernovae zijn niet echt, maar ze gedragen zich als echte, en elke vraag van Opgave 2 van MIT kun je ermee beantwoorden. We geven onze aannames en waarden aan op de plek waar ze staan.
+
+Neem, zoals op het blad van MIT, $\Omega_M = 0.3$, $\Omega_\Lambda = 0.7$, $\Omega_k = \Omega_r = 0$ en $H_0 = 71$ km/s/Mpc aan, tenzij een opgave iets anders zegt. $\Omega_M$ en $\Omega_\Lambda$ zijn de $\Omega_{m,0}$ en $\Omega_{\Lambda,0}$ van de aantekeningen: de dichtheidsparameters van materie en van de kosmologische constante (cosmological constant) vandaag. $\Omega_k = 1 - \Omega_M - \Omega_\Lambda$ is de krommingsterm (curvature term).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat; typ decimale getallen, bijvoorbeeld `0,25` of `-1,5`, in de eenheid die het vak noemt. Tenzij een vak om meer cijfers vraagt, geef je 3 significante cijfers (significant figures) en houd je er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Een keuzevak vraagt één klik.
+
+Voor beide opgaven heb je bij sommige stappen een computer nodig: een nulpunt van een vergelijking, integralen die niet met de hand gaan, en een fit. Gebruik elk hulpmiddel dat je wilt (een spreadsheet, een paar regels Python, een rekenmachine die kan integreren). De hints zeggen hoe je elke stap opzet.
+
+MIT geeft Opgave 2 bij het beoordelen dubbel gewicht en verder geen punten. De punten hier zijn van ons en houden die verhouding aan: 30 voor Opgave 1 en 60 voor Opgave 2, samen 90 punten; ook elke verdeling over de onderdelen is van ons. Onderdeel (B) van Opgave 2 van MIT is hier gesplitst in drie onderdelen, (b1) tot en met (b3). Onderdelen die je iets laten afleiden, een grafiek laten maken of een fit laten inleveren, hebben geen vak: open de uitwerking en beoordeel jezelf. Als je vastzit, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+Constanten: $G = 6.674 \times 10^{-11}$ m³ kg⁻¹ s⁻², $M_\odot = 1.989 \times 10^{30}$ kg, 1 kpc $= 3.086 \times 10^{19}$ m, 1 Gyr $= 3.156 \times 10^{16}$ s en $c = 299\,792$ km/s.
+
+## Opgave 1
+
+<Exercise id="p1" title="De massa van de Lokale Groep: het timingargument" points={30} mit="Problem 1">
+
+De Lokale Groep heeft twee grote sterrenstelsels (galaxies), met ongeveer de lichtkracht (luminosity) $L^*$ van de Schechterfunctie (Schechter function): de Melkweg en het Andromedastelsel, M31. M31 is het enige grote sterrenstelsel dat naar ons toe komt: zijn licht is blauwverschoven (blueshifted). Het idee van de opgave is dat de twee stelsels na de oerknal (Big Bang) met de uitdijing (expansion) uit elkaar vlogen, totdat hun eigen zwaartekracht (gravity) ze tot stilstand bracht en weer naar elkaar toe trok.
+
+De getallen van MIT: na correctie voor de beweging van de Zon rond de Melkweg nadert M31 ons met 121 km/s, dus de relatieve snelheid (relative velocity) is $v = -121$ km/s. De cepheïden (Cepheid variables) plaatsen M31 op een afstand van ongeveer 700 kpc. Volgens de stelling van Birkhoff (Birkhoff's theorem) mag je het paar behandelen als een klein gesloten heelal, waarvan de onderlinge afstand (separation) $r$ en de tijd $t$ sinds de oerknal een cycloïde volgen:
+
+<Formula label="De onderlinge afstand als cycloïde" tex="r = A\,(1 - \cos\eta), \qquad t = B\,(\eta - \sin\eta)" cite="mit" at="Problem 1, p. 1" />
+
+Hier zijn $A$ en $B$ constanten; het zijn niet de constanten van Oort (Oort constants) van de rotatie van de Melkweg. De parameter $\eta$ loopt van 0 tot $2\pi$, van de oerknal tot het moment waarop de twee stelsels elkaar ontmoeten.
+
+<Part label="a" points={4}>
+
+Toon aan dat de relatieve snelheid gelijk is aan
+
+<Formula label="Relatieve snelheid op de cycloïde" tex="v = \frac{r}{t}\,\frac{\sin\eta\,(\eta - \sin\eta)}{(1 - \cos\eta)^2}" cite="mit" at="Problem 1(A), p. 1" />
+
+<Hint>
+
+Zowel $r$ als $t$ hangt af van $\eta$: $v = dr/dt = (dr/d\eta)/(dt/d\eta)$.
+
+</Hint>
+
+<Hint>
+
+Werk aan het eind $A$ en $B$ weg met de twee vergelijkingen van de cycloïde zelf, zodat alleen $r$, $t$ en $\eta$ overblijven.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Differentieer langs de kromme en gebruik daarna de kromme om de constanten te vervangen door de waargenomen $r$ en $t$.
+
+<Step title="De afgeleide">
+
+$dr/d\eta = A\sin\eta$ en $dt/d\eta = B(1 - \cos\eta)$, dus $v = \dfrac{A}{B}\,\dfrac{\sin\eta}{1 - \cos\eta}$.
+
+</Step>
+
+<Step title="A en B wegwerken">
+
+Uit de cycloïde volgt $A = r/(1 - \cos\eta)$ en $B = t/(\eta - \sin\eta)$. Dan is $A/B = \dfrac{r}{t}\,\dfrac{\eta - \sin\eta}{1 - \cos\eta}$, en vermenigvuldigen met $\sin\eta/(1 - \cos\eta)$ geeft de uitdrukking van MIT.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het teken volgt $\sin\eta$: positief voor $0 < \eta < \pi$ (de stelsels bewegen uit elkaar), nul bij $\eta = \pi$ (grootste afstand), negatief voor $\pi < \eta < 2\pi$ (ze vallen naar elkaar toe). Vlak na het begin is $\sin\eta \approx \eta$, $1 - \cos\eta \approx \eta^2/2$ en $\eta - \sin\eta \approx \eta^3/6$, dus $v \approx \frac{r}{t}\cdot\frac{\eta^4/6}{\eta^4/4} = \frac{2}{3}\frac{r}{t}$: het uitdijingstempo (expansion rate) $H = 2/(3t)$ van een materiegedomineerd heelal (matter-dominated universe), zoals het hoort voor een paar dat in het begin met het heelal mee uitdijt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Toon, uitgaande van de newtoniaanse mechanica (Newtonian mechanics), aan dat voor de totale massa $M_T$ van het paar geldt
+
+<Formula label="Massa van het paar" tex="GM_T = \frac{A^3}{B^2} = \frac{r^3}{t^2}\,\frac{(\eta - \sin\eta)^2}{(1 - \cos\eta)^3}" cite="mit" at="Problem 1(B), p. 1" />
+
+<Hint>
+
+Behandel de onderlinge afstand als de straal van een bol die de massa $M_T$ bevat, zoals de aantekeningen doen voor het uitdijende heelal: dan is $\ddot r = -GM_T/r^2$, en is $\tfrac12\dot r^2 - GM_T/r$ constant. Gebruik de snelheid van onderdeel (a) in de vorm met $A/B$.
+
+</Hint>
+
+<Hint>
+
+Herschrijf $\dot r^2$ met behulp van $\sin^2\eta = (1 - \cos\eta)(1 + \cos\eta)$. De energie moet bij elke $\eta$ dezelfde zijn: vergelijk de termen met $\cos\eta$ en de termen zonder.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De cycloïde lost de vergelijking van Newton maar voor één waarde van $GM_T$ op. Bepaal die waarde door te eisen dat de energie langs de kromme constant blijft.
+
+<Step title="De wet van Newton en de energie">
+
+Voor twee puntmassa's (point masses) die recht van elkaar af bewegen, is de wet van Newton voor hun onderlinge afstand $\ddot r = -GM_T/r^2$, met $M_T$ de som van de twee massa's: dezelfde wet als voor het oppervlak van de homogene bol (uniform sphere) van de aantekeningen. Vermenigvuldigen met $\dot r$ en integreren geeft de energievergelijking (energy equation) van de aantekeningen in onze letters:
+
+<Formula label="Energievergelijking van de aantekeningen" tex="\frac12\dot a^2 = \frac{4\pi G\rho_0 a_0^3}{3}\,\frac1a + \tilde\kappa" cite="reading1" at="eqs. (273)–(274), p. 63" />
+
+met $a \to r$ en $\frac43\pi\rho_0a_0^3 \to M_T$: $\tfrac12\dot r^2 - GM_T/r = E$, een constante.
+
+</Step>
+
+<Step title="De energie op de cycloïde">
+
+Uit onderdeel (a) volgt $\dot r^2 = \dfrac{A^2}{B^2}\,\dfrac{\sin^2\eta}{(1 - \cos\eta)^2} = \dfrac{A^2}{B^2}\,\dfrac{1 + \cos\eta}{1 - \cos\eta}$, en $GM_T/r = GM_T/[A(1 - \cos\eta)]$. Dus
+
+$E\,(1 - \cos\eta) = \dfrac{A^2}{2B^2}(1 + \cos\eta) - \dfrac{GM_T}{A}$.
+
+Wil dit bij elke $\eta$ gelden, dan geven de termen met $\cos\eta$ dat $-E = A^2/(2B^2)$, en de andere dat $E = A^2/(2B^2) - GM_T/A$. Samen geeft dat $GM_T/A = A^2/B^2$, dus $GM_T = A^3/B^2$. Als je $A$ en $B$ uit onderdeel (a) invult, krijg je de tweede vorm.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De energie is $E = -A^2/(2B^2) < 0$: het paar is gebonden, zoals een gesloten heelal. Eenheden: $A^3/B^2$ heeft de eenheid m³/s², de eenheid van $GM$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Neem de leeftijd van het heelal (age of the universe), $t = 13.7 \times 10^9$ jaar (de waarde van MIT), als de tijd sinds het paar uit elkaar begon te bewegen. Bepaal met het resultaat van onderdeel (a) en de waargenomen $r$ en $v$ de huidige waarde van $\eta$ (tolerantie 1%).
+
+<Hint>
+
+Vorm uit de waarnemingen het getal $vt/r$: het moet gelijk zijn aan $\sin\eta(\eta - \sin\eta)/(1 - \cos\eta)^2$. Let op de eenheden: $r$ in km en $t$ in s.
+
+</Hint>
+
+<Hint>
+
+$v$ is negatief, dus $\sin\eta < 0$: de oplossing ligt tussen $\pi$ en $2\pi$. Los de vergelijking numeriek op; de bisectiemethode (bisection) volstaat.
+
+</Hint>
+
+<Answer id="p1-eta" label="$\eta$ vandaag:" value="4.297" tolerance="1%" calc="p1-eta" />
+
+<Solution>
+
+**Het idee.** Eén vergelijking, één onbekende: de waargenomen verhouding $vt/r$ legt vast waar we op de cycloïde zitten.
+
+<Step title="De waargenomen verhouding">
+
+$t = 13.7 \times 3.156 \times 10^{16}$ s $= 4.32 \times 10^{17}$ s en $r = 700 \times 3.086 \times 10^{16}$ km $= 2.16 \times 10^{19}$ km, dus $vt/r = -121 \times 4.32 \times 10^{17}/2.16 \times 10^{19} = -2.422$.
+
+</Step>
+
+<Step title="De oplossing">
+
+De functie $\sin\eta(\eta - \sin\eta)/(1 - \cos\eta)^2$ is 0 bij $\eta = \pi$ en daalt onbegrensd als $\eta \to 2\pi$, dus daartussen neemt ze de waarde $-2.422$ precies één keer aan: bij $\eta = 4.297$ (246°).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vul $\eta = 4.297$ weer in: $\sin\eta = -0.9151$, $\eta - \sin\eta = 5.212$, $1 - \cos\eta = 1.403$, en $-0.9151 \times 5.212/1.403^2 = -2.42$. Omdat $\eta > \pi$, heeft het paar zijn grootste afstand al achter zich: de stelsels vallen naar elkaar toe, zoals de blauwverschuiving zegt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Bepaal met de $\eta$ van onderdeel (c) de totale massa van het paar, in eenheden van $10^{12}\,M_\odot$ (tolerantie 2%). De totale lichtkracht van de twee stelsels is ongeveer $3 \times 10^{10}\,L_\odot$ (de waarde van MIT). Bepaal de massa-lichtverhouding (mass-to-light ratio), in zonne-eenheden (tolerantie 3%).
+
+<Hint>
+
+Gebruik de tweede vorm van onderdeel (b), helemaal in SI-eenheden, en deel door $G M_\odot$.
+
+</Hint>
+
+<Answer id="p1-mass" scale="1e12" label="$M_T$ in $10^{12}\,M_\odot$:" value="3.99" tolerance="2%" calc="p1-mass" />
+
+<Answer id="p1-ml" label="$M_T/L$ in $M_\odot/L_\odot$:" value="133" tolerance="3%" calc="p1-ml" />
+
+<Solution>
+
+**Het idee.** Zodra $\eta$ bekend is, volgen de constanten van de cycloïde uit $r$ en $t$, en daarmee ook de massa.
+
+<Step title="De constanten">
+
+$A = r/(1 - \cos\eta) = 700/1.403 = 498.8$ kpc en $B = t/(\eta - \sin\eta) = 13.7/5.212 = 2.628$ Gyr.
+
+</Step>
+
+<Step title="De massa">
+
+$GM_T = A^3/B^2 = (1.539 \times 10^{22}\ \text{m})^3/(8.294 \times 10^{16}\ \text{s})^2 = 5.30 \times 10^{32}$ m³/s². Delen door $GM_\odot = 1.327 \times 10^{20}$ m³/s² geeft $M_T = 3.99 \times 10^{12}\,M_\odot$.
+
+</Step>
+
+<Step title="De massa-lichtverhouding">
+
+$M_T/L = 3.99 \times 10^{12}/3 \times 10^{10} = 133\,M_\odot/L_\odot$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De sterren van een sterrenstelsel leveren een paar zonsmassa's per zonnelichtkracht. Een verhouding van meer dan honderd betekent dat de meeste massa van de Lokale Groep donker is: dit is een van de klassieke argumenten voor halo's van donkere materie (dark matter halos) die veel groter zijn dan de zichtbare sterrenstelsels.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={5}>
+
+Het blad van MIT herinnert eraan dat de Melkweg een vlakke rotatiekromme heeft, zodat haar massa evenredig met de straal groeit als ze in een bolvormige halo van donkere materie zit. Neem een cirkelsnelheid (circular speed) $v_c = 220$ km/s (onze waarde) en geef de Melkweg de helft van de massa van onderdeel (d) (MIT staat gelijke massa's toe; in werkelijkheid is M31 iets zwaarder). Tot welke straal moet haar donkere materie reiken om die massa te bevatten? (Het blad van MIT schrijft $M(<R) = v_c^2R/(2G)$; voor een cirkelbaan is $v_c^2 = GM(<R)/R$, dus laten we de 2 weg: onze correctie, zie de uitwerking.) Geef de straal in kpc (tolerantie 3%). Zijn de halo's van de twee stelsels gescheiden, of overlappen ze?
+
+<Hint>
+
+Voor een cirkelbaan in een bolvormige massaverdeling stellen de aantekeningen de middelpuntzoekende versnelling (centripetal acceleration) gelijk aan die door de zwaartekracht: $v_c^2/R = GM(<R)/R^2$. (Het blad van MIT schrijft $M(<R) = v_c^2R/(2G)$; zie de uitwerking voor de reden waarom we de 2 weglaten.)
+
+</Hint>
+
+<Answer id="p1-halo" label="$R$ in kpc:" value="177" tolerance="3%" calc="p1-halo" mistakes={[{ value: "355", tolerance: "3%", calc: "p1-halo-sheet", hint: "Dat antwoord gebruikt de formule van het blad van MIT, M(<R) = v_c²R/(2G). Voor een bolvormige halo geldt v_c² = GM(<R)/R precies, zonder de 2, en dat halveert de straal." }]} />
+
+<Solution>
+
+**Het idee.** Een vlakke rotatiekromme betekent $M(<R) \propto R$, dus een massa legt een straal vast.
+
+<Step title="De straal">
+
+De cirkelbaan van de aantekeningen,
+
+<Formula label="Cirkelbaan" tex="\frac{mv_c^2}{r} = \frac{GMm}{r^2}" cite="reading3" at="eq. (22), p. 10" />
+
+geeft $M(<R) = v_c^2R/G$. Met $M = 1.997 \times 10^{12}\,M_\odot$ en $G = 4.301 \times 10^{-6}$ kpc (km/s)² $/M_\odot$: $R = GM/v_c^2 = 4.301 \times 10^{-6} \times 1.997 \times 10^{12}/220^2 = 177$ kpc.
+
+</Step>
+
+<Step title="Gescheiden of overlappend">
+
+Twee halo's van elk 177 kpc reiken samen 355 kpc ver, ongeveer de helft van de 700 kpc tussen de stelsels: volgens deze schatting zijn de halo's gescheiden, al scheelt het op de schaal van de Lokale Groep niet veel (en een zwaardere M31 heeft een grotere halo).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het blad van MIT schrijft $M(<R) = v_c^2R/(2G)$. Voor een bolvormige halo hoort de factor 2 daar niet: vergelijking (22) van de aantekeningen geeft precies $v_c^2 = GM(<R)/R$. Een factor 2 komt wel voor in $M(<R) = 2\sigma^2R/G$, geschreven met de snelheidsdispersie (velocity dispersion) $\sigma = v_c/\sqrt2$ van een isotherme halo (isothermal halo); daar komt hij misschien vandaan. Met de formule van het blad verdubbelt de straal, tot 355 kpc, en zouden de twee halo's elkaar net raken (710 kpc tegen 700). Hoe dan ook is het antwoord dat de halo's een paar honderd kpc groot zijn, vergelijkbaar met de afstand tussen de stelsels.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={5}>
+
+Wat is de grootste afstand die het paar ooit bereikte, in kpc (tolerantie 2%)? Hoe oud was het heelal toen, in Gyr (tolerantie 2%)? Hoe lang duurt het vanaf nu tot de Melkweg en M31 botsen, in Gyr (tolerantie 3%)? Schets $r(t)$ van $t = 0$ tot de botsing en geef vandaag aan.
+
+<Hint>
+
+De afstand is het grootst waar $\cos\eta = -1$. De botsing is het eind van de cycloïde.
+
+</Hint>
+
+<Answer id="p1-rmax" label="Grootste afstand in kpc:" value="998" tolerance="2%" calc="p1-rmax" />
+
+<Answer id="p1-tmax" label="Leeftijd van het heelal toen, in Gyr:" value="8.26" tolerance="2%" calc="p1-tmax" />
+
+<Answer id="p1-tcoll" label="Tijd tot de botsing, in Gyr:" value="2.81" tolerance="3%" calc="p1-tcoll" />
+
+<Solution>
+
+**Het idee.** Met $A$ en $B$ bekend is de hele geschiedenis de cycloïde.
+
+<Step title="Het keerpunt">
+
+Het keerpunt (turnaround) ligt bij $\eta = \pi$: $r_\text{max} = 2A = 998$ kpc, bij $t = \pi B = 8.26$ Gyr.
+
+</Step>
+
+<Step title="De botsing">
+
+Bij $\eta = 2\pi$: $t = 2\pi B = 16.51$ Gyr, dat is $16.51 - 13.7 = 2.81$ Gyr vanaf nu.
+
+</Step>
+
+<Plot
+  variable="t"
+  domain={[0, 17]}
+  range={[0, 1100]}
+  xLabel="tijd sinds de oerknal t (Gyr)"
+  yLabel="afstand r (kpc)"
+  curves={[
+    { x: "2.628*(s - sin(s))", y: "498.8*(1 - cos(s))", range: [0, 6.2832], label: "cycloïde" }
+  ]}
+  points={[{ x: 13.7, y: 700, label: "vandaag" }, { x: 8.26, y: 998, label: "keerpunt" }]}
+  caption="Berekend uit de cycloïde $r = A(1 - \cos\eta)$, $t = B(\eta - \sin\eta)$ met $A = 498.8$ kpc en $B = 2.628$ Gyr, de constanten van onderdeel (d). Het paar beweegt uit elkaar tot 8,26 Gyr, bereikt 998 kpc en valt terug; vandaag, bij 13,7 Gyr en 700 kpc, is het op weg naar binnen, en bij 16,5 Gyr is de afstand nul."
+/>
+
+<Step title="Controleer de uitkomst">
+
+De cycloïde is symmetrisch rond $\eta = \pi$, dus de botsing komt even lang na het keerpunt als het keerpunt na de oerknal kwam: bij twee keer 8,26 Gyr, de $2\pi B$ hierboven. Vandaag, bij $\eta = 4.297$ van $2\pi = 6.283$, is het paar al een flink eind gevallen, en daarom is de resterende tijd kort. De schatting verwaarloost de hoekbeweging van M31 langs de hemel en de kosmologische constante, dus de echte ontmoeting kan anders uitvallen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Kosmologie uit type Ia-supernovae" points={60} mit="Problem 2">
+
+De Nobelprijs voor de Natuurkunde van 2011 ging naar leden van de twee teams die met verre supernovae ontdekten dat de uitdijing versnelt. Type Ia-supernovae zijn goede standaardkaarsen: na correctie hebben ze allemaal bijna dezelfde maximale lichtkracht (peak luminosity), dus hun schijnbare helderheid (apparent brightness) meet hun lichtkrachtafstand, en de lichtkrachtafstand als functie van de roodverschuiving hangt af van de kosmologische parameters (cosmological parameters).
+
+De opgave van MIT doorloopt dit zoals een echt overzicht (survey) het doet, in twee stappen. De volledige analyse fit alle parameters tegelijk met een Markovketen-Monte-Carlomethode (Markov chain Monte Carlo). Hier fit je eerst, in een vlak heelal, een paar "hinderparameters" waarmee de supernovae worden beschreven; in dat heelal is maar één kosmologische parameter vrij ($\Omega_M$, met $\Omega_\Lambda = 1 - \Omega_M$). Daarna worden die hinderparameters vastgehouden, terwijl $\Omega_M$ en $\Omega_\Lambda$ allebei vrij zijn.
+
+<Part label="a" points={12}>
+
+Teken de lichtkrachtafstand $D_L$ tegen $z$ tot $z = 5$, en nog eens tot $z = 1$ (het bereik van de supernovagegevens), voor vijf heelallen:
+
+- $(\Omega_M, \Omega_\Lambda) = (1, 0)$: vlak, alleen materie;
+- $(0, 1)$: vlak, alleen $\Lambda$;
+- $(0.3, 0.7)$: vlak, het huidige model;
+- $(1.2, 0)$: gesloten, alleen materie;
+- $(0.3, 0)$: open, alleen materie.
+
+Gebruik de juiste vorm van $D_L$ voor vlakke, open en gesloten heelallen. Geef als controle van je code (onze toevoeging) $D_L$ bij $z = 1$ in Mpc voor $(0.3, 0.7)$, $(1.2, 0)$ en $(0.3, 0)$ (elk met tolerantie 1%).
+
+<Hint>
+
+De aantekeningen geven $D_L = (1 + z)\,f_k(\chi)$, met de meebewegende afstand (comoving distance) $\chi = (c/H_0)\int_0^z dz'/E(z')$ en $E^2(z) = \Omega_M(1 + z)^3 + \Omega_k(1 + z)^2 + \Omega_\Lambda$. Wat is de kromming (curvature) $k$, uitgedrukt in $\Omega_k$?
+
+</Hint>
+
+<Hint>
+
+Vandaag geeft $\Omega_{k,0} = -kc^2/H_0^2$ uit de aantekeningen (vergelijking (298)) dat $k = -\Omega_kH_0^2/c^2$. Dus voor $\Omega_k > 0$ (open) is $f_k$ gelijk aan $(c/H_0)\,\sinh(\sqrt{\Omega_k}\,I)/\sqrt{\Omega_k}$, waarin $I = \int_0^z dz'/E(z')$, en voor $\Omega_k < 0$ (gesloten) wordt de sinh een sin met $\sqrt{|\Omega_k|}$.
+
+</Hint>
+
+<Answer id="p2-dl-flat" label="$D_L(z = 1)$ voor $(0.3, 0.7)$, in Mpc:" value="6515" tolerance="1%" calc="p2-dl-flat" />
+
+<Answer id="p2-dl-closed" label="$D_L(z = 1)$ voor $(1.2, 0)$, in Mpc:" value="4770" tolerance="1%" calc="p2-dl-closed" />
+
+<Answer id="p2-dl-open" label="$D_L(z = 1)$ voor $(0.3, 0)$, in Mpc:" value="5790" tolerance="1%" calc="p2-dl-open" />
+
+<Solution>
+
+**Het idee.** Eén integraal, $I(z)$, en één krommingsfunctie (curvature function) dekken alle vijf gevallen.
+
+<Step title="De formules">
+
+De meebewegende afstand en de lichtkrachtafstand van de aantekeningen:
+
+<Formula label="Meebewegende afstand" tex="\chi = \frac{c}{H_0}\int_{a_\text{em}}^{a_\text{obs}}\frac{da}{a^2E(a)}" cite="reading2" at="eq. (314), p. 71" />
+
+<Formula label="Lichtkrachtafstand" tex="D_L = (1 + z)\,f_k(\chi)" cite="reading2" at="eq. (322), p. 73" />
+
+met $f_k$ uit vergelijking (315) (leestekst 2, pagina 72). Met $a = 1/(1 + z)$ wordt de integraal $(c/H_0)\,I(z)$, met $I(z) = \int_0^z dz'/E(z')$, en met $k = -\Omega_kH_0^2/c^2$ (leestekst 1, vergelijking (298), pagina 68) geldt:
+
+- vlak: $D_L = (1 + z)(c/H_0)\,I$;
+- open: $D_L = (1 + z)(c/H_0)\,\sinh(\sqrt{\Omega_k}\,I)/\sqrt{\Omega_k}$;
+- gesloten: $D_L = (1 + z)(c/H_0)\,\sin(\sqrt{|\Omega_k|}\,I)/\sqrt{|\Omega_k|}$.
+
+Hier is $c/H_0 = 299\,792/71 = 4222$ Mpc.
+
+</Step>
+
+<Step title="De getallen bij $z = 1$">
+
+Vlak $(0.3, 0.7)$: $I(1) = 0.7714$, dus $D_L = 2 \times 0.7714 \times 4222 = 6515$ Mpc.
+
+Gesloten $(1.2, 0)$, $\Omega_k = -0.2$: $I(1) = 0.5711$ en $\sin(\sqrt{0.2} \times 0.5711)/\sqrt{0.2} = 0.5649$, dus $D_L = 2 \times 0.5649 \times 4222 = 4770$ Mpc.
+
+Open $(0.3, 0)$, $\Omega_k = 0.7$: $I(1) = 0.6527$ en $\sinh(\sqrt{0.7} \times 0.6527)/\sqrt{0.7} = 0.6856$, dus $D_L = 2 \times 0.6856 \times 4222 = 5790$ Mpc.
+
+</Step>
+
+<Plot
+  variable="x"
+  domain={[0, 5]}
+  range={[0, 32]}
+  xLabel="roodverschuiving z"
+  yLabel="D_L (in eenheden c/H₀)"
+  curves={[
+    { expr: "x*(1 + x)", label: "alleen Λ (0, 1)" },
+    { expr: "(1 + x)*(x/40)*sum((0.3*(1 + x*((1:40) - 0.5)/40).^3 + 0.7).^(-1/2))", label: "vlak (0,3; 0,7)" },
+    { expr: "2*(0.3*x - 1.7*(sqrt(1 + 0.3*x) - 1))/0.09", label: "open (0,3; 0)", dash: true },
+    { expr: "2*(1 + x - sqrt(1 + x))", label: "vlak (1, 0)" },
+    { expr: "2*(1.2*x - 0.8*(sqrt(1 + 1.2*x) - 1))/1.44", label: "gesloten (1,2; 0)", dash: true }
+  ]}
+  caption="Berekend uit de formules: de vlakke kromme (0,3; 0,7) met een middelpuntsom (midpoint sum) van de integraal $I(z)$, de andere uit hun uitdrukkingen in gesloten vorm, die wij geven: $D_L = z(1 + z)\,c/H_0$ voor alleen $\Lambda$, en voor alleen materie $D_L = (2c/H_0\Omega_M^2)[\Omega_M z + (\Omega_M - 2)(\sqrt{1 + \Omega_M z} - 1)]$, wat het vlakke, het open en het gesloten geval dekt. Bij $z = 5$ lopen de krommen van $6.5\,c/H_0$ (gesloten) tot $30\,c/H_0$ (alleen $\Lambda$). Onder $z = 1$ blijven ze binnen een factor twee van elkaar; de ingezoomde grafiek beslaat het vijfde deel van deze grafiek aan de linkerkant."
+/>
+
+<Step title="Controleer de uitkomst">
+
+Elke kromme begint langs de wet van Hubble (Hubble's law), $D_L \approx cz/H_0$. Meer materie remt de uitdijing af en zet een bron met een gegeven $z$ dichterbij; een kosmologische constante duwt haar verder weg. De formule voor alleen materie in het onderschrift geeft de twee getallen voor alleen materie hierboven terug. Ze geeft ook het resultaat van de aantekeningen voor het heelal van Einstein en De Sitter (Einstein–de Sitter universe) bij $\Omega_M = 1$, $D_L = (2c/H_0)(1 + z)(1 - 1/\sqrt{1 + z})$ (leestekst 2, vergelijking (324), pagina 73).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b1" points={6}>
+
+**De gegevens (onze keuze, in plaats van het gegevensbestand van MIT).** Een fitprogramma voor lichtkrommen (light-curve fitter), zoals SALT2 of SiFTO (de set van MIT gebruikt SiFTO), zet de lichtkromme van elke supernova om in drie getallen: de schijnbare magnitude (apparent magnitude) in het maximum $m^*$, een vormparameter (shape parameter) of rekfactor (stretch) $s$, en een kleurparameter (colour parameter) $c$. Helderdere supernovae doven langzamer uit (grotere rekfactor), en rodere zien er zwakker uit, dus de afstandsmodulus (distance modulus) wordt gevormd met correcties voor beide:
+
+<Formula label="Afstandsmodulus van een supernova" tex="\mu_i(\alpha, \beta, M) = m_i^* - M + \alpha s_i - \beta c_i" cite="mit" at="Problem 2(B), p. 3" />
+
+waarin $\alpha$, $\beta$ en de absolute magnitude $M$ de hinderparameters zijn, voor elke supernova dezelfde. De tabel geeft 20 supernovae. Onze $s$ is de rekfactor min één, zodat een typische supernova een $s$ in de buurt van 0 heeft (onze afspraak). De laatste drie kolommen zijn de standaardafwijkingen (standard deviations) van $m^*$, $s$ en $c$; we nemen aan dat hun covarianties (covariances) nul zijn (onze vereenvoudiging).
+
+
+| SN | $z$ | $m^*$ | $s$ | $c$ | $\sigma_m$ | $\sigma_s$ | $\sigma_c$ |
+|---|---|---|---|---|---|---|---|
+| 1 | 0,02 | 15,63 | 0,017 | 0,051 | 0,021 | 0,021 | 0,021 |
+| 2 | 0,03 | 16,59 | −0,078 | 0,013 | 0,021 | 0,022 | 0,021 |
+| 3 | 0,04 | 17,00 | −0,030 | 0,042 | 0,022 | 0,022 | 0,022 |
+| 4 | 0,05 | 17,86 | −0,295 | 0,061 | 0,022 | 0,022 | 0,022 |
+| 5 | 0,07 | 17,49 | 0,198 | −0,086 | 0,023 | 0,024 | 0,023 |
+| 6 | 0,10 | 19,09 | 0,134 | 0,137 | 0,024 | 0,025 | 0,024 |
+| 7 | 0,15 | 20,57 | −0,064 | 0,214 | 0,026 | 0,028 | 0,026 |
+| 8 | 0,22 | 20,27 | 0,099 | −0,177 | 0,029 | 0,031 | 0,029 |
+| 9 | 0,30 | 20,89 | 0,073 | −0,113 | 0,032 | 0,035 | 0,032 |
+| 10 | 0,37 | 21,90 | −0,098 | −0,187 | 0,035 | 0,038 | 0,035 |
+| 11 | 0,40 | 22,60 | 0,174 | 0,119 | 0,036 | 0,040 | 0,036 |
+| 12 | 0,44 | 22,55 | −0,065 | −0,023 | 0,038 | 0,042 | 0,038 |
+| 13 | 0,51 | 23,36 | −0,032 | 0,122 | 0,040 | 0,046 | 0,040 |
+| 14 | 0,58 | 23,83 | −0,136 | −0,012 | 0,043 | 0,049 | 0,043 |
+| 15 | 0,65 | 23,61 | 0,043 | 0,062 | 0,046 | 0,053 | 0,046 |
+| 16 | 0,72 | 24,04 | −0,009 | 0,021 | 0,049 | 0,056 | 0,049 |
+| 17 | 0,79 | 24,18 | 0,039 | −0,067 | 0,052 | 0,060 | 0,052 |
+| 18 | 0,86 | 24,87 | −0,117 | 0,177 | 0,054 | 0,063 | 0,054 |
+| 19 | 0,93 | 24,19 | −0,030 | −0,069 | 0,057 | 0,066 | 0,057 |
+| 20 | 1,00 | 24,75 | −0,165 | −0,039 | 0,060 | 0,070 | 0,060 |
+
+Het model achter de tabel staat in de uitwerking van (b2); voer de fit uit voordat je dat model leest.
+
+De fit vergelijkt $\mu_i$ met de afstandsmodulus van het model, $\mu_\text{cosmo} = 5\log_{10}(D_L/10\ \text{pc})$. Hij minimaliseert
+
+<Formula label="Chi-kwadraat van de fit" tex="\chi^2 = \sum_{i \in \text{SN}}\frac{(\mu_i - \mu_\text{cosmo})^2}{\sigma_i^2 + \sigma_\text{int}^2}" cite="mit" at="Problem 2(B), p. 3" />
+
+waarin $\sigma_\text{int}$ de intrinsieke spreiding (intrinsic scatter) van de gecorrigeerde supernovae is en $\sigma_i^2$ de variantie (variance) van $\mu_i$, hier zonder covarianties:
+
+<Formula label="Variantie van de afstandsmodulus" tex="\sigma_i^2 = \text{Var}(m_i^*) + \alpha^2\,\text{Var}(s_i) + \beta^2\,\text{Var}(c_i) + 2\alpha\,\text{Cov}(m_i^*, s_i) - 2\beta\,\text{Cov}(m_i^*, c_i) - 2\alpha\beta\,\text{Cov}(s_i, c_i)" cite="mit" at="Problem 2(B), p. 3" />
+
+De roodverschuivingen nemen we als exact. Het blad van MIT koppelt de waarde 0,10 aan $\sigma_\text{int}^2$; wij lezen dat als $\sigma_\text{int} = 0.10$ magnitude (onze lezing), de gebruikelijke grootte van de spreiding, en onze tabel is met die spreiding gemaakt.
+
+Eerst twee getallen om de onderdelen van je code te controleren (onze toevoeging). (1) De afstandsmodulus $\mu_\text{cosmo}$ bij $z = 0.5$ in het vlakke model met $\Omega_M = 0.3$, in magnitude (tolerantie 0,02). (2) De onzekerheid $\sigma_i$ van supernova 20 bij de beginwaarden van MIT, $\alpha = \beta = 1$, in magnitude (tolerantie 2%).
+
+<Hint>
+
+De afstandsmodulus van de aantekeningen, $\mu = 5\log_{10}(D/10\ \text{pc})$ (leestekst 3, vergelijking (14), pagina 7), wordt $\mu = 5\log_{10}(D_L/\text{Mpc}) + 25$ met $D_L$ in Mpc.
+
+</Hint>
+
+<Answer id="p2-mu" label="$\mu_\text{cosmo}(z = 0.5)$ (2 decimalen):" value="42.23" tolerance="0.02" calc="p2-mu" />
+
+<Answer id="p2-sig" label="$\sigma_{20}$ bij $\alpha = \beta = 1$:" value="0.110" tolerance="2%" calc="p2-sig" />
+
+<Solution>
+
+**Het idee.** Controleer de twee bouwstenen van $\chi^2$ afzonderlijk voordat je fit.
+
+<Step title="De afstandsmodulus van het model">
+
+$I(0.5) = 0.4410$ voor $(0.3, 0.7)$, dus $D_L = 1.5 \times 0.4410 \times 4222 = 2793$ Mpc en $\mu_\text{cosmo} = 5\log_{10}(2793) + 25 = 42.23$.
+
+</Step>
+
+<Step title="De onzekerheid">
+
+Zonder covarianties is $\sigma_{20}^2 = 0.060^2 + 0.070^2 + 0.060^2 = 0.0121$, dus $\sigma_{20} = 0.110$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $z = 0.5$ zou de wet van Hubble op zichzelf $D = 2111$ Mpc en $\mu = 41.62$ geven: de factor $(1 + z)$ en de integraal voegen 0,6 magnitude toe, en daarom is de formule voor lage roodverschuiving niet genoeg voor deze gegevens.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b2" points={12}>
+
+Fit $\alpha$, $\beta$, $M$ en $\Omega_M$ in een vlak heelal ($\Omega_M + \Omega_\Lambda = 1$). Omdat $\sigma_i$ van $\alpha$ en $\beta$ afhangt, zou je $\alpha$ en $\beta$ naar grote waarden duwen als je $\chi^2$ direct minimaliseert. Gebruik in plaats daarvan het algoritme van MIT:
+
+1. Begin bij $\alpha = 1$, $\beta = 1$, $M = -20$ en een of andere waarde van $\Omega_M$.
+2. Herhaal tot er niets meer verandert: bereken elke $\sigma_i(\alpha, \beta)$; minimaliseer daarna, met die $\sigma_i$ vast, $\chi^2$ over $(\alpha, \beta, M, \Omega_M)$.
+
+Lever je best passende waarden (best-fit values) van $\alpha$, $\beta$, $M$ en $\Omega_M$ in, en een grafiek van de $\mu_i$ met hun uiteindelijke $\sigma_i$ tegen $z$, met de kromme $\mu_\text{cosmo}$ van je beste fit en nog twee voor een $\Omega_M$ die 0,2 groter of kleiner is (nog steeds vlak). Dit onderdeel heeft geen vak: vergelijk met de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Met de $\sigma_i$ vast en $\Omega_M$ vast is $\chi^2$ een kwadratische functie van $\alpha$, $\beta$ en $M$, dus die drie volgen uit een gewogen lineaire kleinstekwadratenfit (weighted linear least-squares fit). Dan blijft er een eendimensionale zoektocht naar $\Omega_M$ over.
+
+</Hint>
+
+<Hint>
+
+Waarom helpt het om de $\sigma_i$ vast te houden? $\alpha$ en $\beta$ staan ook in de noemer: als je ze laat groeien, wordt elke $\sigma_i$ groter en daalt $\chi^2$, zonder dat de fit de gegevens beter beschrijft.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Wissel af: gewichten uit de huidige $\alpha$ en $\beta$, dan een fit met die gewichten, tot de twee overeenstemmen.
+
+<Step title="Het resultaat">
+
+Met onze tabel komt de iteratie na vier rondes tot rust bij
+
+$\alpha = 1.50$, $\beta = 2.74$, $M = -19.31$, $\Omega_M = 0.29$,
+
+met $\chi^2 = 22.4$ voor 20 supernovae en 4 parameters, dus 16 vrijheidsgraden (degrees of freedom). Het bereik waarin $\chi^2$ minder dan 1 boven zijn minimum uitkomt (met $\alpha$, $\beta$ en $M$ bij elke $\Omega_M$ opnieuw gefit), is $0.21 < \Omega_M < 0.39$. Waarden die tot ongeveer 0,02 van deze afwijken, door een iets andere stopregel of door afronding, zijn goed.
+
+</Step>
+
+<Step title="Het model achter de tabel">
+
+We hebben de tabel in Python gemaakt (`default_rng(2)` van NumPy): een vlak heelal met $\Omega_M = 0.30$ en $H_0 = 71$ km/s/Mpc, $\alpha = 1.50$, $\beta = 3.10$ en $M = -19.30$; ware rekfactoren en kleuren, getrokken met standaardafwijkingen 0,12 en 0,10; een intrinsieke spreiding van 0,10 magnitude; en meetfouten met de grootten uit de tabel, opgeteld bij $m^*$, $s$ en $c$. De fit vindt $\Omega_M$, $\alpha$ en $M$ dicht bij de invoer. $\beta$ komt lager uit: de gemeten kleuren hebben hun eigen fouten, die het schijnbare verband tussen kleur en helderheid verzwakken (de systematische vertekening van een fit met fouten in de variabelen), en bij 20 supernovae verschuift het toeval alleen al $\beta$ met een paar tienden.
+
+</Step>
+
+<Plot
+  variable="x"
+  domain={[0, 1.05]}
+  range={[-0.5, 0.5]}
+  xLabel="roodverschuiving z"
+  yLabel="μ − μ_cosmo van de beste fit (mag)"
+  curves={[
+    { expr: "0", label: "beste fit, Ω_M = 0,29" },
+    { expr: "5*log10(((x/40)*sum((0.09*(1 + x*((1:40) - 0.5)/40).^3 + 0.91).^(-1/2)))/((x/40)*sum((0.29*(1 + x*((1:40) - 0.5)/40).^3 + 0.71).^(-1/2))))", label: "Ω_M = 0,09", dash: true },
+    { expr: "5*log10(((x/40)*sum((0.49*(1 + x*((1:40) - 0.5)/40).^3 + 0.51).^(-1/2)))/((x/40)*sum((0.29*(1 + x*((1:40) - 0.5)/40).^3 + 0.71).^(-1/2))))", label: "Ω_M = 0,49", dash: true }
+  ]}
+  points={[
+    { x: 0.02, y: 0.159, offCurve: true },
+    { x: 0.03, y: 0.184, offCurve: true },
+    { x: 0.04, y: -0.054, offCurve: true },
+    { x: 0.05, y: -0.144, offCurve: true },
+    { x: 0.07, y: -0.134, offCurve: true },
+    { x: 0.10, y: -0.060, offCurve: true },
+    { x: 0.15, y: -0.040, offCurve: true },
+    { x: 0.22, y: 0.052, offCurve: true },
+    { x: 0.30, y: -0.310, offCurve: true },
+    { x: 0.37, y: 0.115, offCurve: true },
+    { x: 0.40, y: 0.185, offCurve: true },
+    { x: 0.44, y: -0.080, offCurve: true },
+    { x: 0.51, y: -0.002, offCurve: true },
+    { x: 0.58, y: 0.341, offCurve: true },
+    { x: 0.65, y: -0.114, offCurve: true },
+    { x: 0.72, y: 0.078, offCurve: true },
+    { x: 0.79, y: 0.283, offCurve: true },
+    { x: 0.86, y: -0.157, offCurve: true },
+    { x: 0.93, y: -0.243, offCurve: true },
+    { x: 1.00, y: -0.163, offCurve: true }
+  ]}
+  caption="Berekend uit onze tabel met de afgeronde fit $\alpha = 1.50$, $\beta = 2.74$, $M = -19.31$: elk punt is de $\mu_i$ van een supernova min de $\mu_\text{cosmo}$ van de beste vlakke fit $\Omega_M = 0.29$, dus de beste fit is de nullijn. De gestreepte krommen zijn vlakke modellen met een $\Omega_M$ die 0,2 kleiner of groter is, op dezelfde manier getekend uit de integraal $I(z)$. Door het verschil te tekenen zie je wat een grafiek van $\mu$ zelf verbergt: bij $z = 1$ liggen de twee krommen 0,33 magnitude boven en 0,22 magnitude onder de beste fit. De uiteindelijke onzekerheden $\sigma_i$ lopen van 0,07 magnitude bij lage $z$ tot 0,20 bij $z = 1$, en bij elk daarvan komt de intrinsieke spreiding van 0,10 nog bij."
+/>
+
+<Step title="Controleer de uitkomst">
+
+De $\chi^2$ per vrijheidsgraad is $22.4/16 = 1.4$, dicht bij 1: de fouten en de intrinsieke spreiding verklaren de spreiding van de punten. (Lees je $\sigma_\text{int}^2 = 0.10$ letterlijk, dus $\sigma_\text{int} = 0.32$ magnitude, dan geeft de fit bijna dezelfde parameters maar $\chi^2 = 4.9$, ver onder 16: die spreiding zou te groot zijn voor deze gegevens.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b3" points={6}>
+
+Hoe gevoelig zijn de supernovae voor $\Omega_M$? Bepaal als maat daarvoor (onze toevoeging) met hoeveel magnitude $\mu_\text{cosmo}$ bij $z = 1$ kleiner is in een vlak heelal met $\Omega_M = 0.5$ dan in een vlak heelal met $\Omega_M = 0.3$ (tolerantie 3%). Geef daarna commentaar: wat betekent dit voor het meten van $\Omega_M$ met supernovae?
+
+<Hint>
+
+$H_0$ en $M$ zijn in beide gelijk, dus alleen de integraal $I(1)$ verandert: $\Delta\mu = 5\log_{10}$ van de verhouding van de twee integralen.
+
+</Hint>
+
+<Answer id="p2-dmu" label="$\mu_\text{cosmo}(0.3) - \mu_\text{cosmo}(0.5)$ bij $z = 1$:" value="0.222" tolerance="3%" calc="p2-dmu" />
+
+<Solution>
+
+**Het idee.** Een verandering van 0,2 in $\Omega_M$ is een verandering van een vijfde magnitude bij $z = 1$, en veel minder bij lagere roodverschuivingen.
+
+<Step title="Het getal">
+
+$I(1) = 0.7714$ voor $\Omega_M = 0.3$ en $0.6966$ voor $\Omega_M = 0.5$, dus $\Delta\mu = 5\log_{10}(0.7714/0.6966) = 0.222$ magnitude.
+
+</Step>
+
+<Step title="Het commentaar">
+
+Het verschil groeit met de roodverschuiving: het is 0,01 magnitude bij $z = 0.03$ en ongeveer 0,2 bij $z = 1$. Elke supernova heeft een spreiding van 0,1 tot 0,2 magnitude, dus één supernova alleen zegt bijna niets; $\Omega_M$ komt uit veel supernovae bij hoge roodverschuiving, en de supernovae bij lage roodverschuiving leggen het nulpunt $M$ vast. Daarom geven onze 20 supernovae $\Omega_M$ maar tot op ongeveer $\pm 0.09$, en daarom hebben echte overzichten er honderden nodig.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een grotere $\Omega_M$ betekent een kleinere $D_L$ (onderdeel (a)), dus een kleinere $\mu$: het teken klopt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={8}>
+
+Toen de versnelling van de uitdijing voor het eerst werd aangekondigd, twijfelden velen aan de kosmologische constante, en één zorg was stof tussen de sterrenstelsels. Hoe zou intergalactisch stof het vergelijken van de krommen van onderdeel (a) veranderen, en waarom was het een zorg? Kies daarna hieronder de bewering die het effect beschrijft (onze toevoeging).
+
+<Answer id="p2-dust" choices={[
+  "Stof maakt verre supernovae roder, waardoor ze helderder lijken dan ze zijn, dus hun afstanden komen te klein uit en een echte versnelling wordt verborgen.",
+  "Stof verzwakt alle supernovae even sterk, dichtbij en ver weg: dat verschuift alleen de gefitte M en kan de vorm van μ tegen z niet veranderen.",
+  "Stof verzwakt verre supernovae sterker, door hun langere weg, dus hun afstanden komen te groot uit: precies wat een kosmologische constante doet.",
+  "Stof verstrooit licht en verhoogt zo de roodverschuiving van verre supernovae: bij een gegeven helderheid lijken ze in z verder weg, wat een vertraging nabootst."
+]} answer={2} />
+
+<Solution>
+
+**Het idee.** Een kosmologische constante laat zich zien als supernovae die zwakker zijn dan een heelal met alleen materie voorspelt. Alles wat ze op een andere manier zwakker maakt, kan dat nabootsen.
+
+<Step title="Het effect">
+
+Stof absorbeert licht, dus het verhoogt elke $m^*$ met een positieve waarde, en hoe meer stof er langs de weg ligt, hoe groter die verhoging. Supernovae die verder weg staan, schijnen door meer intergalactische ruimte, dus de extra verzwakking groeit met $z$. De berekende $\mu_i$ en de daaruit afgeleide $D_L$ komen dan bij hoge $z$ te groot uit: de punten komen boven de krommen voor alleen materie van onderdeel (a) te liggen, in de richting van de krommen met $\Lambda$.
+
+</Step>
+
+<Step title="Waarom het een zorg was, en de uitweg">
+
+Zonder een toets kan een heelal met alleen materie plus wat grijs stof (grey dust) eruitzien als een heelal met $\Lambda$. Gewoon stof veroorzaakt ook verroding (reddening) van het licht, en de kleurterm $-\beta c_i$ corrigeert daarvoor, maar heel grote ("grijze") korrels zouden licht verzwakken zonder het roder te maken en zo aan de correctie ontsnappen. De zorg verdween omdat stof de supernovae alleen maar steeds zwakker kan maken naarmate $z$ groeit, terwijl een kosmologische constante voorspelt dat de supernovae voorbij een $z$ van ongeveer 1 terugkomen naar de kromme van een open heelal met alleen materie (de uitdijing vertraagde toen nog); supernovae bij $z > 1$ lieten die ommekeer zien.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De tweede keuze zou juist zijn voor stof in het eigen sterrenstelsel van de supernova, als dat stof gemiddeld bij elke $z$ hetzelfde is; intergalactisch stof groeit met de weglengte, dus het verandert de vorm wel. Verstrooiing door stof verandert de roodverschuiving niet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={16}>
+
+Laat het heelal nu gekromd zijn. Houd $\alpha$, $\beta$ en $M$ op hun waarden uit (b2), bereken $\chi^2$ op een rooster (grid) van $\Omega_M$ en $\Omega_\Lambda$, en teken de contouren (contours) waar $\chi^2$ zijn minimum met 2,3; 6,2 en 11,8 overschrijdt (voor twee parameters komen die ruwweg overeen met 1, 2 en 3 standaardafwijkingen). Hebben de gegevens een voorkeur voor een vlak heelal? De contouren zijn lange, smalle ellipsen: leg in een paar zinnen uit waarom deze ontaarding tussen materie en donkere energie bestaat en waarom de ellipsen zo hellen als ze doen. Beantwoord de twee keuzevragen (onze toevoeging) en vergelijk daarna je grafiek en je uitleg met de uitwerking.
+
+<Hint>
+
+Laat de hoek van het parametervlak weg waar het model geen oerknal heeft: daar wordt $E^2(z)$ negatief tussen vandaag en de roodverschuivingen die je nodig hebt (grote $\Omega_\Lambda$, kleine $\Omega_M$).
+
+</Hint>
+
+<Hint>
+
+De supernovae meten $D_L$ over $0 < z < 1$. Vraag je af welke combinaties van $\Omega_M$ en $\Omega_\Lambda$ daar bijna dezelfde $D_L$ geven: meer materie maakt $D_L$ kleiner, meer $\Lambda$ maakt haar groter.
+
+</Hint>
+
+<Answer id="p2-flat" choices={[
+  "De gegevens sluiten een vlak heelal uit: de vlakke lijn ligt buiten de 3σ-contour, al passen gekromde modellen langs de ellips goed.",
+  "Een vlak heelal ligt binnen het 1σ-gebied, dicht bij het minimum: de gegevens zijn ermee in overeenstemming, maar ze laten ook gekromde modellen langs de ellips toe.",
+  "Het minimum ligt precies op de vlakke lijn, dus bewijzen deze supernovae op zichzelf al dat het heelal vlak is, en er is geen andere meting nodig.",
+  "De gegevens geven de voorkeur aan een open heelal zonder donkere energie, (Ω_M, Ω_Λ) = (0,3; 0), binnen 1σ, en sluiten vlakke modellen met Λ uit."
+]} answer={1} />
+
+<Answer id="p2-tilt" choices={[
+  "Langs een lijn waarop Ω_Λ daalt als Ω_M stijgt, dicht bij de vlakke lijn Ω_M + Ω_Λ = 1.",
+  "Langs een lijn waarop Ω_Λ met Ω_M meestijgt, met ongeveer ½ per eenheid: de lijn van constante q₀ = Ω_M/2 − Ω_Λ.",
+  "Langs een lijn waarop Ω_Λ met Ω_M meestijgt, met ruwweg 1,4 per eenheid Ω_M.",
+  "De contouren zijn bijna cirkels; de uitrekking komt alleen door de afstand tussen de roosterpunten."
+]} answer={2} />
+
+<Solution>
+
+**Het idee.** Supernovae onder $z = 1$ meten in wezen één combinatie van $\Omega_M$ en $\Omega_\Lambda$: ruwweg hoeveel de uitdijing is versneld. Materie remt af en $\Lambda$ versnelt, dus meer van het ene kan worden geruild tegen meer van het andere.
+
+<Step title="Het rooster">
+
+Op een rooster met stappen van 0,01 (met $\Omega_M \ge 0$, zonder de modellen zonder oerknal) ligt het minimum bij $(\Omega_M, \Omega_\Lambda) = (0.41, 0.86)$, licht gesloten, met $\chi^2 = 22.27$. Bij het beste vlakke model, $\Omega_M = 0.29$, is $\chi^2$ maar 0,11 hoger, ruim binnen de eerste contour. Het gebied binnen 2,3 van het minimum strekt zich uit van $\Omega_M = 0$ tot 0,87, met $\Omega_\Lambda$ tussen 0,20 en 1,49. Het open model met alleen materie, $(0.3, 0)$, ligt 21,3 boven het minimum, ver buiten de contour van 11,8, en het vlakke model met alleen materie, $(1, 0)$, ligt er 78 boven: wat de kromming ook is, deze gegevens hebben $\Omega_\Lambda > 0$ nodig.
+
+</Step>
+
+<Step title="Vlak of niet">
+
+Een vlak heelal past even goed als het beste gekromde, maar dat geldt ook voor veel gekromde heelallen langs de ellips: de supernovae alleen beslissen niet over de kromming. Andere metingen heffen de ontaarding op: de plaats van de eerste akoestische piek (acoustic peak) van de kosmische achtergrondstraling (CMB) legt $\Omega_M + \Omega_\Lambda$ vast dicht bij 1, langs een lijn die dwars door de ellips van de supernovae loopt.
+
+</Step>
+
+<Step title="Waarom de ellips helt">
+
+Bij lage roodverschuiving is $D_L \approx (c/H_0)[z + \frac12(1 - q_0)z^2]$, met de vertragingsparameter (deceleration parameter) $q_0 = \Omega_M/2 - \Omega_\Lambda$ (een standaardreeksontwikkeling, door ons gegeven). In laagste orde leggen de gegevens $q_0$ vast, dat wil zeggen $\Omega_\Lambda - \Omega_M/2$: een lijn met helling $\frac12$. Bij een $z$ van 0,5 tot 1 telt materie zwaarder (haar dichtheid groeit als $(1 + z)^3$), en de lijn van constante $D_L$ wordt steiler. Rond het minimum van ons rooster verandert $\chi^2$ het minst in de richting waarin $\Omega_\Lambda$ met 1,36 stijgt per eenheid $\Omega_M$ (uit de tweede afgeleiden van $\chi^2$ daar). De lange as loopt dus van kleine $\Omega_M$ en $\Omega_\Lambda$ naar grote, bijna loodrecht op de vlakke lijn.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eerste keuze van de tweede vraag beschrijft de vlakke lijn zelf, de richting die door de kosmische achtergrondstraling wordt vastgelegd; dat de twee richtingen elkaar kruisen, is precies waarom hun combinatie zo goed werkt. De tweede keuze, de lijn van constante $q_0$ met helling $\frac12$, is alleen juist voor supernovae heel dicht bij ons; bij de roodverschuivingen van deze gegevens is de lijn steiler, zoals de stap hierboven laat zien.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

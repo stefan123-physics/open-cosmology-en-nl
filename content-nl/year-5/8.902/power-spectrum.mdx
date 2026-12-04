@@ -1,0 +1,197 @@
+---
+translatedFrom: "4631b9e26e06"
+status: reviewed
+title: "Structuur meten: het vermogensspectrum en de correlatiefunctie"
+summary: Het dichtheidsveld (density field) wordt statistisch beschreven. Het vermogensspectrum (power spectrum) P(k) zegt hoeveel fluctuatie er op elke schaal is, en de tweepuntscorrelatiefunctie (two-point correlation function) ξ(r), zijn Fourier-getransformeerde (Fourier transform), zegt hoe sterk sterrenstelsels (galaxies) clusteren. De eis dat elke mode met dezelfde sterkte de horizon binnenkomt, geeft het schaalinvariante (scale-invariant) spectrum van Harrison en Zel'dovich, P ∝ k (n ≈ 1), dat door de stagnatie van vroeg binnenkomende modes op kleine schalen wordt omgebogen.
+quiz:
+  - question: "Hoe hangt het vermogensspectrum $P(k)$ samen met de Fouriermodes $\\hat\\delta(k)$ van het dichtheidscontrast?"
+    choices: ["$P(k) = \\hat\\delta(k)$", "$P(k) = |\\hat\\delta(k)|^2$", "$P(k) = k^2\\hat\\delta(k)$", "$P(k) = \\int \\hat\\delta\\,dk$"]
+    explanation: "Dan is $\\sigma^2 = \\frac{1}{2\\pi^2}\\int P(k)\\,k^2\\,dk$: de variantie is de som van het vermogen in alle modes."
+  - question: "Sterrenstelsels hebben $\\xi(r) \\approx (r/r_0)^{-1.8}$ met $r_0 \\approx 5\\,h^{-1}$ Mpc. Hoe groot is $\\xi$ bij $r = 10\\,h^{-1}$ Mpc?"
+    choices: ["ongeveer 0,29", "ongeveer 2", "ongeveer 18", "precies 0,5"]
+    explanation: "$(10/5)^{-1.8} = 2^{-1.8} \\approx 0.287$: bij die afstand ongeveer 29% meer paren dan in een willekeurige verdeling."
+  - question: "Hoe schaalt de rms-fluctuatie op massaschaal $M$ voor een primordiaal spectrum $P \\propto k^n$?"
+    choices: ["$\\sigma \\propto M^{(n+3)/6}$", "$\\sigma \\propto M^{-(n+3)/6}$", "$\\sigma \\propto M^{-n}$", "$\\sigma$ hangt niet af van $M$"]
+    explanation: "$\\sigma^2 \\propto k^{n+3}$ en $k \\propto M^{-1/3}$, dus $\\sigma \\propto M^{-(n+3)/6}$: kleinere massa's fluctueren sterker (voor $n > -3$)."
+  - question: "Waarom is $n = 1$ (het spectrum van Harrison en Zel'dovich) bijzonder?"
+    choices: ["Het maakt het heelal vlak", "Dan heeft elke mode dezelfde fluctuatiesterkte wanneer ze de horizon binnenkomt: $\\sigma(z_h) \\propto M^{-(n-1)/6}$ hangt niet af van $M$", "Het verwijdert de afnemende mode", "Het is het enige spectrum zonder overdrachtsfunctie"]
+    explanation: "Geen enkele massaschaal wordt eruit gelicht. Inflatie voorspelt een $n$ dicht bij 1, maar iets kleiner."
+  - question: "Waarom buigt het huidige vermogensspectrum van de materie om op kleine schalen?"
+    choices: ["Silkdemping wist donkere materie uit", "Modes die vóór de gelijkheid van materie en straling de horizon binnenkwamen, stagneerden, zodat ze worden onderdrukt door de overdrachtsfunctie, $T \\propto k^{-2}$", "Sterrenstelsels hebben een bias", "Het primordiale spectrum heeft $n < 0$"]
+    explanation: "De piek ligt bij $k \\sim 1/L_0$, met $L_0$ de meebewegende horizon bij de gelijkheid; daaronder is $P \\propto k$, daarboven $P \\propto k^{n-4}$."
+flashcards:
+  - front: "Vermogensspectrum en variantie"
+    back: "$P(k) = |\\hat\\delta(k)|^2$, $\\quad\\sigma^2 = \\dfrac{1}{2\\pi^2}\\displaystyle\\int P(k)\\,k^2\\,dk$"
+  - front: "Tweepuntscorrelatiefunctie"
+    back: "Extra kans om een paar te vinden op afstand $r$: $dP = n_0^2[1 + \\xi(r)]\\,dV_1dV_2$; $\\xi(r) = \\frac{1}{(2\\pi)^3}\\int P(k)e^{i\\vec k\\cdot\\vec r}d^3k$"
+  - front: "Waargenomen correlatiefunctie van sterrenstelsels"
+    back: "$\\xi(r) \\approx (r/r_0)^{-1.8}$, $r_0 \\approx 5\\,h^{-1}$ Mpc; clusters zijn sterker geclusterd ($\\xi_{cc} \\approx 20\\,\\xi_{gg}$)"
+  - front: "Spectrum van Harrison en Zel'dovich"
+    back: "$P(k) = Ak^n$ met $n = 1$: elke mode komt de horizon binnen met dezelfde amplitude, omdat $\\sigma(z_h) \\propto M^{-(n-1)/6}$"
+  - front: "σ₈ en bias"
+    back: "rms-fluctuatie in bollen met straal $8\\,h^{-1}$ Mpc; sterrenstelsels tegenover massa: $\\sigma_{8,\\text{gal}} = b\\,\\sigma_{8,\\text{mass}}$"
+  - front: "Overdrachtsfunctie"
+    back: "$P_0(k) = Ak\\,T^2(k)$, $T \\approx 1$ voor schalen $\\gg L_0$ (horizon bij de gelijkheid), $T \\propto k^{-2}$ voor schalen $\\ll L_0$"
+leadsTo:
+  - "Wanneer δ in de buurt van 1 komt, gaat de lineaire theorie niet meer op: bolsymmetrische ineenstorting en het aantal halo's van donkere materie."
+  - "Hetzelfde primordiale spectrum, gezien in de temperatuuranisotropieën van de CMB."
+---
+
+De vorige pagina's volgden één storing (perturbation) tegelijk. Het echte heelal bevat rimpelingen op **elke** schaal tegelijk, met willekeurige fasen, dus geen theorie kan voorspellen waar een bepaald sterrenstelsel zich bevindt. Wat de theorie wel kan voorspellen, is de **statistiek**: hoe sterk de fluctuaties op elke schaal zijn. Deze pagina volgt het eind van de aantekeningen bij college 14 van 8.902 (paragraaf 2.C) en het begin van college 15 (paragraaf 2.D), waar de aantekeningen het vermogensspectrum, de correlatiefunctie en de vorm van het primordiale (primordial) spectrum invoeren. [De aantekeningen bij college 15 beginnen met een herhaling van pagina 90 van de aantekeningen bij college 14; de bronvermeldingen hieronder gebruiken telkens de pdf waarin de vergelijking het eerst staat.]
+
+## Fouriermodes en de variantie
+
+Schrijf het dichtheidscontrast (density contrast) als een som van vlakke golven (plane waves), precies zoals voor de afzonderlijke modes op de eerdere pagina's:
+
+<Formula label="Fouriertransformatiepaar" tex="\delta(\vec x) = \int\frac{d^3k}{(2\pi)^3}\,\hat\delta(\vec k)\,e^{-i\vec k\cdot\vec x}, \qquad \hat\delta(\vec k) = \int d^3x\,\delta(\vec x)\,e^{+i\vec k\cdot\vec x}" cite="reading1" at="eq. (402), p. 88" />
+
+Per constructie is het gemiddelde van $\delta$ over de ruimte nul: het dichtheidscontrast meet afwijkingen van de gemiddelde dichtheid. Het eenvoudigste niet-triviale getal is daarom de **variantie** (variance), het gemiddelde van $\delta^2$:
+
+<Formula label="Gemiddelde en variantie" tex="\langle\delta\rangle = 0, \qquad \sigma^2 = \langle\delta^2\rangle - \langle\delta\rangle^2 = \langle\delta^2\rangle = \int\frac{d^3k}{(2\pi)^3}\,|\hat\delta(\vec k)|^2" cite="reading1" at="eqs. (403)–(404), p. 88" />
+
+[De aantekeningen schrijven de gemiddelden als gewone integralen $\int d^3x$; een gemiddelde heeft een factor $1/V$ nodig, één gedeeld door het volume, dus strikt genomen is $P(k) = |\hat\delta(k)|^2/V$; hetzelfde geldt voor $\xi$ in vergelijking (408) hieronder. De overgang naar de $k$-ruimte is de stelling van Parseval.]
+
+Als het heelal statistisch **homogeen en isotroop** (homogeneous and isotropic) is, kan $|\hat\delta|^2$ alleen afhangen van de lengte $k = |\vec k|$, niet van de richting, en is $d^3k = 4\pi k^2\,dk$. Dan geldt
+
+<Formula label="Vermogensspectrum" tex="\sigma^2 = \frac{1}{2\pi^2}\int|\hat\delta(k)|^2\,k^2\,dk \;=:\; \frac{1}{2\pi^2}\int P(k)\,k^2\,dk, \qquad P(k) = |\hat\delta(k)|^2" cite="reading1" at="eq. (405), p. 89" />
+
+met $4\pi/(2\pi)^3 = 1/(2\pi^2)$. Het **vermogensspectrum** $P(k)$ zegt hoeveel van de totale variantie in golven met golfgetal (wavenumber) $k$ zit, dat wil zeggen op lengteschalen rond $2\pi/k$. Twee opmerkingen uit de aantekeningen:
+
+- $P(k)$ en $\sigma$ veranderen in de tijd, omdat elke $\hat\delta(k)$ groeit. In het lineaire regime groeien alle modes op grote schaal met dezelfde groeifactor (growth factor) $D$ van de eerdere pagina, dus $\sigma = D\,\sigma_0$.
+- Het beginpunt is het **primordiale** vermogensspectrum dat aan het eind van de inflatie (inflation) achterbleef. Zijn algemene vorm is een machtswet (power law),
+
+<Formula label="Primordiaal vermogensspectrum" tex="P(k) = A\,k^n" cite="reading1" at="eq. (406), p. 89" />
+
+die geen voorkeursschaal heeft ("schaalvrij"). Inflatie voorspelt $n \approx 1$; paragraaf 2.D hieronder laat zien waarom die waarde voor de hand ligt.
+
+## De tweepuntscorrelatiefunctie
+
+We kunnen $\delta$ voor de donkere materie (dark matter) niet rechtstreeks meten, maar we kunnen wel sterrenstelsels tellen. Stel dat sterrenstelsels **de massa volgen** (trace the mass), met een gemiddelde aantaldichtheid (number density) $n_0$. De kans (probability) om één sterrenstelsel te vinden in een klein volume $dV_1$ en een ander in $dV_2$ op een afstand $r$ daarvandaan, is
+
+<Formula label="Kans op een paar (gemiddeld over de plaatsen)" tex="dP = n_0[1 + \delta(\vec x)]\,dV_1 \cdot n_0[1 + \delta(\vec x + \vec r)]\,dV_2 = n_0^2\,[1 + \xi(r)]\,dV_1\,dV_2" cite="reading1" at="eq. (407), p. 89" />
+
+Bij het middelen vallen de termen die lineair zijn in $\delta$ weg, en blijft het product $\langle\delta(\vec x)\,\delta(\vec x + \vec r)\rangle$ over. Dat hangt alleen af van de afstand $r$ (isotropie), en heet de **tweepuntscorrelatiefunctie** $\xi(r)$. Voor een willekeurige spreiding (Poisson) van sterrenstelsels is $\xi = 0$; $\xi > 0$ betekent dat paren op die afstand **vaker** voorkomen dan bij toeval: de sterrenstelsels clusteren.
+
+Vul je de Fourierontwikkeling (Fourier expansion) twee keer in en gebruik je $\int d^3x\,e^{i(\vec k - \vec k')\cdot\vec x} = (2\pi)^3\delta_D(\vec k - \vec k')$, dan wordt de dubbele integraal één enkele integraal:
+
+<Formula label="Correlatiefunctie en vermogensspectrum" tex="\xi(r) = \langle\delta(\vec x)\,\delta(\vec x + \vec r)\rangle = \frac{1}{(2\pi)^3}\int P(k)\,e^{i\vec k\cdot\vec r}\,d^3k" cite="reading1" at="eq. (408), p. 89" />
+
+Dus **ξ en P vormen een Fourierpaar** (Fourier pair): dezelfde informatie, de ene in de gewone ruimte en de andere in de golfgetalruimte. Hier is $\delta_D$ de deltafunctie van Dirac (Dirac delta), niet het dichtheidscontrast. Bij $r = 0$ is de correlatiefunctie gewoon de variantie, $\xi(0) = \sigma^2$.
+
+Overzichten van sterrenstelsels (galaxy surveys) vinden over een groot bereik van afstanden een machtswet:
+
+<Formula label="Waargenomen correlatiefunctie van sterrenstelsels" tex="\xi(r) \approx \left(\frac{r}{r_0}\right)^{-1.8}, \qquad r_0 \approx 5\,h^{-1}\ \text{Mpc}" cite="reading1" at="eq. (409), p. 90" />
+
+De **correlatielengte** (correlation length) $r_0$ is de afstand waarbij $\xi = 1$: paren komen dan twee keer zo vaak voor als bij toeval. ($h \approx 0.7$ is de constante van Hubble in eenheden van 100 km/s/Mpc.) Verschillende soorten objecten hebben een verschillende $r_0$, en **zwaardere objecten clusteren sterker**: de aantekeningen noemen $\xi_{cc} \approx 20\,\xi_{gg}$ voor de correlatiefunctie van clusters onderling, vergeleken met die van sterrenstelsels onderling.
+
+<Plot
+  variable="x"
+  domain={[-0.5, 1.7]}
+  range={[-2.5, 2.5]}
+  xLabel="log₁₀ r  (r in h⁻¹ Mpc)"
+  yLabel="log₁₀ ξ(r)"
+  curves={[
+    { expr: "-g*(x - log10(r0))", label: "sterrenstelsels, ξ = (r/r₀)^(−γ)" },
+    { expr: "log10(20) - g*(x - log10(r0))", label: "clusters, 20 × ξ_gal", dash: true },
+    { expr: "0", label: "ξ = 1", dash: true }
+  ]}
+  params={{ r0: { value: 5, min: 2, max: 10, step: 0.5, label: "r_0" }, g: { value: 1.8, min: 1.4, max: 2.2, step: 0.05, label: "\\gamma" } }}
+  points={[{ x: 0.69897, y: 0, label: "r = r₀" }]}
+  caption="Berekend uit $\xi(r) = (r/r_0)^{-\gamma}$, met de waarden $r_0 = 5$ h⁻¹ Mpc en $\gamma = 1.8$ uit de aantekeningen als beginwaarden, en de kromme voor clusters 20 keer zo hoog. Op dubbellogaritmische assen is een machtswet een rechte lijn met helling $-\gamma$; ze snijdt $\xi = 1$ bij $r = r_0$. (Het gemarkeerde punt blijft bij de beginwaarde van $r_0$.)"
+/>
+
+<WorkedExample title="Een correlatiefunctie aflezen">
+<Problem>
+Gebruik $\xi_{gg}(r) = (r/5\,h^{-1}\,\text{Mpc})^{-1.8}$. (a) Hoeveel keer zo waarschijnlijk als bij toeval is een paar sterrenstelsels op $2\,h^{-1}$ Mpc, en op $20\,h^{-1}$ Mpc? (b) Als $\xi_{cc} = 20\,\xi_{gg}$ met dezelfde helling, wat is dan de correlatielengte van de clusters?
+</Problem>
+<Step title="(a) Kleine en grote afstanden">
+Bij $2\,h^{-1}$ Mpc: $\xi = (0.4)^{-1.8} = 5.2$, dus $1 + \xi = 6.2$ keer zo vaak als bij toeval. Bij $20\,h^{-1}$ Mpc: $\xi = 4^{-1.8} = 0.082$, maar 8% boven toeval. De clustering is sterk op kleine schalen en zwakt af op grote.
+</Step>
+<Step title="(b) Correlatielengte van de clusters">
+We hebben $20\,(r_0^{cc}/5)^{-1.8} = 1$ nodig, dus $r_0^{cc} = 5 \times 20^{1/1.8} = 5 \times 5.28 \approx 26\,h^{-1}$ Mpc. Clusters zijn gecorreleerd over afstanden die vijf keer zo groot zijn als bij sterrenstelsels.
+</Step>
+</WorkedExample>
+
+## Fluctuaties op een gegeven massaschaal
+
+Paragraaf 2.D vraagt wat $n$ en $A$ zijn. Eerst: hoe groot zijn de fluctuaties op een gegeven schaal? Als je het veld gladstrijkt (smoothing) over een gebied met grootte $R$, verdwijnen golven die korter zijn dan $R$, dus ruwweg dragen alleen modes tot $k_\text{max} \sim 1/R$ bij (kleine $k$ = grote schalen):
+
+<Formula label="Variantie tot een maximaal golfgetal" tex="\sigma^2 \approx \int_0^{k_\text{max}} P(k)\,k^2\,dk = \int_0^{k_\text{max}} A\,k^{n+2}\,dk \propto k_\text{max}^{\,n+3} \;\Rightarrow\; \sigma \propto k^{\frac12(n+3)}" cite="reading1" at="eq. (410), p. 90" />
+
+(de integraal convergeert bij $k = 0$ alleen voor $n > -3$). Een gebied met grootte $R$ bevat een massa $M \propto R^3 \propto k^{-3}$, dus $k \propto M^{-1/3}$ en
+
+<Formula label="Fluctuatieamplitude tegenover massa" tex="\sigma \propto \begin{cases} k^{\frac12(n+3)} \\[0.5ex] M^{-\frac16(n+3)} \end{cases}" cite="reading1" at="eqs. (411)–(412), p. 90" />
+
+Voor $n = 1$ is $\sigma \propto M^{-2/3}$: een gebied met 1000 keer zoveel massa heeft fluctuaties die 100 keer zo klein zijn. Kleine massa's fluctueren het sterkst. Dat is de basis van de **hiërarchische** structuurvorming (hierarchical structure formation, "bottom-up"), waarin kleine objecten het eerst ontstaan.
+
+## Waarom n ≈ 1: het spectrum van Harrison en Zel'dovich
+
+Buiten de horizon groeit elke mode. Het argument van de aantekeningen is dat geen enkele massaschaal **bijzonder** mag zijn: elke mode moet dezelfde fluctuatiesterkte $\sigma$ hebben op het moment dat ze de horizon **binnenkomt**. Wat eist dat van $n$?
+
+De massa binnen de horizon is $M_h \propto \rho_m r_h^3$, met $\rho_m \propto (1+z)^3$. De fysische horizon groeit als $r_h \propto t$, dat wil zeggen als $a^2$ in het stralingstijdperk (radiation era) en als $a^{3/2}$ in het materietijdperk (matter era), dus
+
+<Formula label="Horizonmassa" tex="M_h \propto \rho_m r_h^3, \quad \rho_m \propto (1+z)^3, \quad r_h \propto \begin{cases} a^2 = (1+z)^{-2} & \text{straling} \\ a^{3/2} = (1+z)^{-3/2} & \text{materie} \end{cases} \;\Rightarrow\; M_h \propto \begin{cases} (1+z_h)^{-3} & \text{straling} \\ (1+z_h)^{-3/2} & \text{materie} \end{cases}" cite="reading1" at="eqs. (413)–(414), p. 90" />
+
+Ondertussen groeit $\sigma$ buiten de horizon zoals $\delta$: als $a^2$ in het stralingstijdperk en als $a$ in het materietijdperk (de groei buiten de horizon van de vorige pagina):
+
+<Formula label="Groei van σ buiten de horizon" tex="\sigma \propto \delta \propto \begin{cases} a^2 = (1+z)^{-2} & \text{straling} \\ a = (1+z)^{-1} & \text{materie} \end{cases}" cite="reading2" at="eq. (415), p. 91" />
+
+[De aantekeningen geven $a^{3/2}$ voor het geval van materie; $(1+z)^{-1}$, dat ze ook geven, is $a$, in overeenstemming met $\delta \propto a$ in het materietijdperk.]
+
+Neem een mode met massa $M$ die tijdens het stralingstijdperk binnenkomt, bij roodverschuiving (redshift) $z_h$. Vanaf het eind van de inflatie, bij $z_p$, tot dat moment groeit ze als $a^2$:
+
+<Formula label="Amplitude bij het binnenkomen van de horizon (stralingstijdperk)" tex="\sigma(z_h) = \sigma(z_p)\left(\frac{1+z_p}{1+z_h}\right)^2 \propto \sigma(z_p)\,(1+z_h)^{-2}" cite="reading2" at="eq. (416), p. 91" />
+
+De primordiale amplitude is $\sigma(z_p) \propto M^{-(n+3)/6}$ volgens vergelijking (412), en de mode komt binnen wanneer $M_h = M \propto (1+z_h)^{-3}$, dus $(1+z_h)^{-2} \propto M^{2/3}$:
+
+<Formula label="Amplitude bij binnenkomst in de horizon" tex="\sigma(z_h) \propto M^{-\frac16(n+3)}\,M^{2/3} = M^{-\left(\frac12 + \frac{n-4}{6}\right)} = M^{-\frac{n-1}{6}}" cite="reading2" at="eqs. (417)–(418), p. 91" />
+
+Voor een mode die in het materietijdperk binnenkomt, zeggen de aantekeningen alleen dat de berekening hetzelfde is en hetzelfde resultaat geeft (vergelijking 419). De tussenstap ingevuld (een eigen stap van deze pagina): $M_h \propto (1+z_h)^{-3/2}$ geeft opnieuw $(1+z_h)^{-1} \propto M^{2/3}$, en de eerdere groei door het stralingstijdperk is voor al die modes dezelfde factor, dus die verandert de afhankelijkheid van $M$ niet. De laatste vorm, $M^{-(n-1)/6}$, is een vereenvoudiging die deze pagina zelf maakt van de exponent in de aantekeningen. Moet de amplitude bij binnenkomst in de horizon **voor elke massa dezelfde** zijn, dan moet de exponent nul zijn: geen bijzondere schaal betekent $n = 1$.
+
+Dit is het spectrum van **Harrison en Zel'dovich** (schaalinvariant), rond 1970 voorgesteld door Edward Harrison en Yakov Zel'dovich (en onafhankelijk door Peebles en Yu), nog vóór de inflatietheorie. [De aantekeningen zeggen dat σ(z_h) "niet van n zou moeten afhangen"; de eis is dat ze niet van $M$ afhangt, en dat legt dan $n$ vast.] Inflatie, op de pagina's van 8.286, levert bijna precies dit spectrum.
+
+## De amplitude: σ₈ en *bias*
+
+Inflatie voorspelt de vorm, maar in de praktijk wordt de amplitude $A$ gemeten. De standaardmaat is **$\sigma_8$**, de wortel uit het gemiddelde kwadraat (root mean square, rms) van de dichtheidsfluctuatie in bollen met een straal van $8\,h^{-1}$ Mpc. Sterrenstelsels hoeven de massa niet precies te volgen; hun fluctuaties verschillen een factor, de ***bias*** $b$ (de verhouding tussen de fluctuaties van de sterrenstelsels en die van de massa):
+
+<Formula label="Bias van sterrenstelsels" tex="\sigma_{8,\text{gal}} = b\,\sigma_{8,\text{mass}}" cite="reading2" at="eq. (420), p. 91" />
+
+Waargenomen sterrenstelsels hebben $\sigma_{8,\text{gal}} \approx 1$. De aantekeningen noemen de gecombineerde waarden van WMAP en SDSS
+
+<Formula label="Gemeten index en amplitude (WMAP + SDSS, zoals genoemd in de aantekeningen)" tex="n = 0.953 \pm 0.016, \qquad \sigma_8 = 0.756 \pm 0.035" cite="reading2" at="eq. (421), p. 91" />
+
+$n$ ligt dus dicht bij 1, maar is iets kleiner: een kleine "kanteling" (tilt) die eenvoudige inflatiemodellen voorspellen. Omdat de $\sigma_8$ van de massa onder 1 ligt terwijl $\sigma_{8,\text{gal}} \approx 1$, hebben deze sterrenstelsels een *bias*, $b > 1$. (Een gangbare verklaring, die niet in de aantekeningen staat: sterrenstelsels ontstaan bij voorkeur in de hogere pieken van het dichtheidsveld, en clusters, in de hoogste pieken, hebben een nog grotere *bias*.)
+
+<Callout kind="note" title="Latere metingen">
+De waarden in de aantekeningen komen uit een vroege analyse van WMAP + SDSS. De definitieve resultaten van Planck uit 2018 (Planck 2018 VI, tabel 2) geven $n_s = 0.965 \pm 0.004$ en $\sigma_8 = 0.811 \pm 0.006$ voor de fit met het ΛCDM-model, dus $n < 1$ is nu vastgesteld met een significantie van meer dan acht standaardafwijkingen (standard deviations). Sommige overzichten van zwakke lenswerking (weak lensing) vinden een wat lagere clusteringamplitude dan Planck (de "$S_8$-spanning"), waarvan de significantie nog ter discussie staat.
+</Callout>
+
+## De overdrachtsfunctie: het spectrum ombuigen
+
+Het primordiale spectrum is niet wat we vandaag zien. Op de vorige pagina **stagneerden** modes van donkere materie die tijdens het stralingstijdperk de horizon binnenkwamen, tot de gelijkheid van materie en straling (matter–radiation equality), terwijl modes die later binnenkwamen zonder onderbreking groeiden. Kleine schalen kwamen het eerst binnen en verloren de meeste groei. De aantekeningen beschrijven dit met een **overdrachtsfunctie** (transfer function) $T(k)$:
+
+<Formula label="Bewerkt vermogensspectrum" tex="P_0(k) = (A\,k)\,T^2(k), \qquad T(k) \approx \begin{cases} 1, & 1/k \gg L_0 \\[0.5ex] 1/k^2, & 1/k \ll L_0 \end{cases}" cite="reading2" at="eq. (422), p. 92" />
+
+waarin $L_0$ de meebewegende horizon (comoving horizon) bij de gelijkheid van materie en straling is, en waarin $n = 1$ is gebruikt. [De aantekeningen schrijven $T(K)$; het tweede geval geldt op de normering na, $T \propto (kL_0)^{-2}$.] Grote schalen ($k \ll 1/L_0$) kwamen na de gelijkheid binnen en houden het primordiale $P \propto k$. Kleine schalen worden onderdrukt door $T^2 \propto k^{-4}$, wat $P_0 \propto k^{-3}$ geeft. Het spectrum **stijgt dus, bereikt een piek in de buurt van $k_0 \sim 1/L_0$ en daalt**: de ombuiging is een fossiel van het moment waarop materie het overnam van straling.
+
+<Plot
+  variable="x"
+  domain={[-3, 1]}
+  range={[-6, 1]}
+  xLabel="log₁₀ (k L₀)"
+  yLabel="log₁₀ P₀(k)  (willekeurige eenheden)"
+  curves={[
+    { expr: "n*x", label: "primordiaal, P = A kⁿ", dash: true },
+    { expr: "n*x - 2*log10(1 + 10^(2*x))", label: "bewerkt, A kⁿ T²(k)" }
+  ]}
+  params={{ n: { value: 1, min: 0.8, max: 1.2, step: 0.01, label: "n" } }}
+  caption="Berekend uit $P_0 = A\,k^n T^2(k)$ met de interpolerende vorm $T = 1/(1 + (kL_0)^2)$, die de twee limieten van de aantekeningen, $T \approx 1$ en $T \approx (kL_0)^{-2}$, weergeeft. Met $n = 1$ stijgt het bewerkte spectrum als $k$, bereikt het een piek bij $kL_0 = 1/\sqrt{3} \approx 0.58$ voor deze specifieke $T$, en daalt het als $k^{-3}$. Een schets: de echte overdrachtsfunctie, numeriek berekend, buigt geleidelijker om (tijdens de stagnatie is er alleen logaritmische groei)."
+/>
+
+## Samenvatting
+
+- Het dichtheidsveld wordt statistisch beschreven: $\sigma^2 = \frac{1}{2\pi^2}\int P(k)\,k^2\,dk$ met het **vermogensspectrum** $P(k) = |\hat\delta(k)|^2$. Het groeit in de tijd als $\sigma = D\sigma_0$.
+- De **tweepuntscorrelatiefunctie** $\xi(r)$ is de extra kans om paren op afstand $r$ te vinden; ze is de Fourier-getransformeerde van $P(k)$. Sterrenstelsels laten $\xi \approx (r/5\,h^{-1}\text{Mpc})^{-1.8}$ zien; zware objecten clusteren sterker.
+- Voor $P = Ak^n$ is $\sigma \propto M^{-(n+3)/6}$, en de amplitude bij binnenkomst in de horizon is $\propto M^{-(n-1)/6}$. De eis dat geen schaal bijzonder is, geeft het spectrum van **Harrison en Zel'dovich**, $n = 1$; metingen geven een $n$ iets onder 1.
+- De amplitude wordt gemeten als **$\sigma_8$**; sterrenstelsels volgen de massa met een ***bias***: $\sigma_{8,\text{gal}} = b\,\sigma_{8,\text{mass}}$.
+- De stagnatie van modes die vóór de gelijkheid van materie en straling de horizon binnenkwamen, buigt het spectrum om: $P_0 = Ak\,T^2(k)$ stijgt als $k$ op grote schalen en daalt als $k^{-3}$ op kleine, met een piek in de buurt van de horizonschaal bij de gelijkheid.
