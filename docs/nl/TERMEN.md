@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 22 and Problem Sets 1 to 7 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 24 (all lessons) and Problem Sets 1 to 7 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3733,7 +3733,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | unstable equilibrium; hierarchy; recitation; observation (remark) | het labiele evenwicht; de rangorde; het werkcollege; de opmerking | | berry-phase-molecules-energy-scales |
 | Born–Oppenheimer approximation | de benadering van Born en Oppenheimer | decision 2; main-list row "Born-Oppenheimerbenadering ?" needs aligning (change request to Account A) | berry-phase-molecules-energy-scales |
 | circular gauge; gauge covariant; covariant derivative identity | de cirkelvormige ijk (MIT's name); ijkcovariant; de formule voor de covariante afgeleide | | 8-06-problem-set-7 |
-| sense of an orbit | de draaizin | owner to settle against 8.05 "zin" and 8.03 "draairichting" | 8-06-problem-set-7 |
+| sense of an orbit / of rotation | de draairichting | Account B decision 2026-12-04 (owner left it to B): used on 20 Dutch pages; "in positieve / negatieve zin" stays only as the fixed orientation phrase; never "draaizin" | 8-06-problem-set-7 |
 | fractional / integer part; "from 0 up to, but not including, 1" | het gebroken / gehele deel; ten minste 0 en kleiner dan 1 | | 8-06-problem-set-7 |
 | zero of a field; hole in a trap | het nulpunt; het gat in de val | | 8-06-problem-set-7 |
 | magnetic trap / trapping force / trapping potential / trapped state; flip a spin | de magnetische val / de vangkracht / de vangpotentiaal / de gevangen toestand; omklappen | | 8-06-problem-set-7 |
@@ -3773,5 +3773,14 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | product kets; candidate states / kets | de productkets; de kandidaattoestanden / de kandidaatkets | no hyphen | identical-particles-exchange-degeneracy |
 | exchange (of particles); exchange degeneracy | de verwisseling, symmetrisch onder verwisseling; de uitwisselingsontaarding | "uitwisselings-" only in uitwisselingsontaarding | identical-particles-exchange-degeneracy |
 | isospin; nucleon; doublet; approximate symmetry; effectively massless | de isospin; het nucleon; het doublet; de benaderende symmetrie; praktisch massaloos | | identical-particles-exchange-degeneracy |
+| range / null space; one to one / onto | het bereik / de nulruimte; injectief / surjectief | Zwiebach's "one to one … two to two" joke stays in English | permutation-operators |
+| inversions; parity (of a permutation); multiplication table; simultaneous eigenvector | de inversies; de pariteit; de vermenigvuldigingstabel; de gelijktijdige eigenvector | | permutation-operators |
+| symmetrizer / antisymmetrizer; projector; Young tableaux | de symmetrisator / de antisymmetrisator (settles the main-list "?"); de projector (hij); de Youngtableaus | | permutation-operators |
+| "up to scale"; one-particle space / state; state space | op een factor na; de eendeeltjesruimte / de eendeeltjestoestand; de toestandsruimte | | permutation-operators |
+| "any whole number" (occupation number) | elk niet-negatief geheel getal | never "natuurlijk getal" (ambiguous about 0) | symmetrization-postulate |
+| "from 1 to N!"; mixed symmetry; totally (anti)symmetric | van 1 tot en met N!; de gemengde symmetrie; totaal (anti)symmetrisch | | symmetrization-postulate |
+| completely symmetric observable; integer / half-integer spin | de volledig symmetrische observabele; heeltallige / halftallige spin | | symmetrization-postulate |
+| composite particle; species of fermion / boson; anyons; degeneracy pressure | het samengestelde deeltje; de fermionsoort / de bosonsoort (ze); de anyons (no bracket); de ontaardingsdruk | | symmetrization-postulate |
+| "the zero vector, which every subspace contains" | de nulvector, die in elke deelruimte ligt | never "die elke deelruimte bevat" (reversed) | symmetrization-postulate |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
