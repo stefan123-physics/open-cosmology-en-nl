@@ -1,0 +1,1183 @@
+---
+translatedFrom: "06974a59f6b2"
+status: reviewed
+title: "Opgavenset 9: symmetrische en positief definiete matrices"
+summary: "Zeven eigen opgaven bij college 25 en 27: de spectraalstelling en een som van projecties, waarom de eigenwaarden van een symmetrische matrix reëel zijn en haar eigenvectoren loodrecht op elkaar staan, eigenwaarden tellen met de tekens van pivotelementen, de criteria voor positieve definietheid bij een matrix met een parameter, kwadraatafsplitsen, de ellips van een kwadratische vorm, en het criterium met de tweede afgeleiden voor een minimum."
+---
+
+Deze set oefent twee lessen: [symmetrische matrices en positieve definietheid](/courses/18-06/symmetric-matrices-positive-definite) (college 25) en [positief definiete matrices en minima](/courses/18-06/positive-definite-matrices-minima) (college 27). College 26, over complexe matrices en de snelle Fouriertransformatie, hoort bij Opgavenset 10.
+
+De opgavensets van MIT voor 18.06 geven oefeningen op uit een leerboek dat niet open gelicentieerd is, dus deze set bestaat uit eigen opgaven bij dezelfde colleges, in de volgorde van de colleges van MIT. Er is geen opgave van MIT of uit het leerboek gebruikt: elke matrix en elk getal hieronder is van ons, en dat geldt ook voor de hints en de uitwerkingen. De formules komen uit de lessen en uit de transcripten van de colleges die ze citeren.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ of kies daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Geef een getal als antwoord in 3 significante cijfers (significant figures) en houd er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+Een getalvak wil een decimaal getal, geen breuk of wortel: schrijf $0.25$, niet $1/4$. Elk getalvak accepteert elke waarde die hoogstens $0.01$ van de exacte waarde afwijkt, dus geef minstens twee decimalen als het antwoord geen geheel getal is. Een matrix kun je niet typen: een vak vraagt naar een van haar elementen (entries), een eigenwaarde (eigenvalue), een pivotelement (pivot), een determinant of een aantal, of je kiest uit een lijst. De elementen worden genummerd per rij, dan per kolom, beginnend bij 1 (dus $p_{12}$ staat in de eerste rij, tweede kolom).
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `(a + 1)/sqrt(2*a)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ `sqrt( )` voor een vierkantswortel en `^` voor een macht.
+
+Sommige onderdelen vragen je iets aan te tonen. Die hebben geen antwoordvak: schrijf je redenering op, open dan de uitwerking en beoordeel jezelf. MIT geeft voor deze opgaven geen punten: de punten hier (in totaal 100) en hun verdeling over de onderdelen zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je nodig hebt uit de lessen
+
+**Symmetrische matrices** (symmetric matrices; college 25). Een reële symmetrische matrix, $A = A^T$, heeft reële eigenwaarden, en haar eigenvectoren (eigenvectors) kunnen orthonormaal (orthonormal) gekozen worden. Zet ze in de kolommen van $Q$; dan is $Q^{-1} = Q^T$ en
+
+<Formula label="Spectraalstelling" tex="A = Q\Lambda Q^{-1} = Q\Lambda Q^T" cite="reading1" at="pp. 3–4" />
+
+Uitgeschreven als kolommen maal rijen schrijft dit $A$ als een combinatie van projectiematrices (projection matrices) $q_iq_i^T$ op loodrechte lijnen:
+
+<Formula label="Spectrale som" tex="A = \lambda_1q_1q_1^T + \lambda_2q_2q_2^T + \cdots + \lambda_nq_nq_n^T" cite="reading1" at="pp. 11–12" />
+
+Voor een symmetrische matrix hebben de pivotelementen en de eigenwaarden dezelfde tekens; verschuiven naar $A - sI$ verlaagt elke eigenwaarde met $s$, dus de pivotelementen van $A - sI$ tellen de eigenwaarden boven $s$:
+
+<Formula label="Pivotelementen en eigenwaarden" tex="\text{aantal positieve pivotelementen} = \text{aantal positieve eigenwaarden} \qquad (A = A^T)" cite="reading1" at="p. 14" />
+
+Het product van de pivotelementen (zonder rijverwisselingen) en het product van de eigenwaarden zijn allebei $\det A$ (pagina 14).
+
+**Positief definiete matrices** (positive definite matrices; college 25 en 27). Een symmetrische matrix is positief definiet als al haar eigenwaarden positief zijn, of gelijkwaardig al haar pivotelementen, of gelijkwaardig al haar determinanten linksboven (upper-left determinants; transcript van college 25, pagina's 15–18). Voor een $2 \times 2$-matrix luiden de vier criteria
+
+<Formula label="Criteria voor positieve definietheid" tex="\text{(1) } \lambda_1 > 0,\ \lambda_2 > 0 \qquad \text{(2) } a > 0,\ ac - b^2 > 0 \qquad \text{(3) pivotelementen } a > 0,\ \frac{ac - b^2}{a} > 0 \qquad \text{(4) } x^TAx > 0 \text{ voor alle } x \neq 0" cite="reading2" at="pp. 1–2" />
+
+voor $A = \begin{pmatrix} a & b \\ b & c \end{pmatrix}$, met de kwadratische vorm (quadratic form) $x^TAx = ax^2 + 2bxy + cy^2$ (pagina 4 van het transcript van college 27). Kwadraatafsplitsen (completing the square) is eliminatie: de pivotelementen staan buiten de kwadraten en de multiplicatoren (multipliers) erbinnen (pagina's 11–14). Het voorbeeld van college 27:
+
+<Formula label="Kwadraatafsplitsen" tex="2x^2 + 12xy + 20y^2 = 2(x + 3y)^2 + 2y^2" cite="reading2" at="pp. 11–12" />
+
+Als je de grafiek van een positief definiete vorm op hoogte 1 doorsnijdt, krijg je een ellips (ellipse); een zadel (saddle) doorsnijden geeft een hyperbool (hyperbola; pagina 12). In $n$ dimensies is $x^TAx = 1$ een ellipsoïde (ellipsoid) waarvan de assen langs de eigenvectoren wijzen, met lengten die door de eigenwaarden bepaald worden (pagina 19). (Met $x = tq$ voor een eenheidseigenvector (unit eigenvector) $q$ krijg je $\lambda t^2 = 1$, dus de halve lengte langs $q$ is $1/\sqrt{\lambda}$. Strang zegt in college 27, transcript pagina 19, dat de lengten één gedeeld door de eigenwaarden zijn; voor $x^TAx = 1$ zijn ze één gedeeld door hun vierkantswortels.)
+
+**Minima** (college 27). In een punt waar de eerste afgeleiden van $f(x, y)$ nul zijn, heeft $f$ een minimum als de symmetrische matrix van tweede afgeleiden (second derivatives) positief definiet is:
+
+<Formula label="Matrix van tweede afgeleiden" tex="\begin{pmatrix} f_{xx} & f_{xy} \\ f_{yx} & f_{yy} \end{pmatrix}, \qquad f_{xy} = f_{yx}" cite="reading2" at="pp. 14–15" />
+
+## Opgave 1
+
+<Exercise id="p1" title="Een spectrale ontbinding" points={14}>
+
+Neem de symmetrische matrix
+
+<Formula label="De matrix van opgave 1" tex="A = \begin{pmatrix} 5 & 4 \\ 4 & -1 \end{pmatrix}" cite="mit" at="Problem 1 (our own problem)" />
+
+<Part label="a" points={4}>
+
+Bepaal de twee eigenwaarden van $A$.
+
+<Hint>
+
+De eigenwaarden zijn de oplossingen van $\lambda^2 - (\text{spoor})\lambda + \det A = 0$.
+
+</Hint>
+
+<Hint>
+
+Hier is de determinant negatief, dus één wortel is positief en één is negatief.
+
+</Hint>
+
+<Answer id="p1-a-big" label="De grootste eigenwaarde is" value="7" tolerance="0.01" calc="p1-a-big" />
+
+<Answer id="p1-a-small" label="De kleinste eigenwaarde is" value="-3" tolerance="0.01" calc="p1-a-small" />
+
+<Solution>
+
+**Het idee.** Voor een $2 \times 2$-matrix geven het spoor (trace) en de determinant de karakteristieke vergelijking (characteristic equation).
+
+<Step title="De karakteristieke vergelijking">
+
+Het spoor is $5 + (-1) = 4$ en de determinant is $-5 - 16 = -21$:
+
+<Formula label="Eigenwaarden van $A$" tex="\lambda^2 - 4\lambda - 21 = (\lambda - 7)(\lambda + 3) = 0" cite="mit" at="Problem 1(a) (our own solution)" />
+
+Dus de eigenwaarden zijn $7$ en $-3$, reëel, zoals het hoort voor een symmetrische matrix.
+
+</Step>
+
+<Step title="Controle">
+
+$7 + (-3) = 4$ is het spoor en $7 \cdot (-3) = -21$ is de determinant.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Zij $q_1$ de eenheidseigenvector bij de grootste eigenwaarde, met positieve componenten, en $P_1 = q_1q_1^T$. Geef het element $p_{12}$ van $P_1$. Toon daarna aan dat $A = \lambda_1P_1 + \lambda_2P_2$, met $P_2 = q_2q_2^T$ voor een eenheidseigenvector $q_2$ bij de andere eigenwaarde, en dat $P_1 + P_2 = I$ (deze twee stappen hebben geen vak).
+
+<Hint>
+
+Los $(A - \lambda I)x = 0$ op voor elke eigenwaarde: bij een $2 \times 2$-matrix is één rij van $A - \lambda I$ genoeg. Deel daarna door de lengte.
+
+</Hint>
+
+<Hint>
+
+Elk element van $q_1q_1^T$ is een product van twee componenten van $q_1$: het element in rij 1, kolom 2 is de eerste component maal de tweede. De twee eenheidseigenvectoren staan loodrecht op elkaar, dus ze zijn de kolommen van een orthogonale matrix (orthogonal matrix) $Q$, en $QQ^T = I$.
+
+</Hint>
+
+<Answer id="p1-b" label="$p_{12} =$" value="0.4" tolerance="0.01" calc="p1-b" />
+
+<Solution>
+
+**Het idee.** Eenheidseigenvectoren geven de projecties; de spectrale som (spectral sum) zet ze weer samen.
+
+<Step title="De eigenvectoren">
+
+Voor $\lambda_1 = 7$: $A - 7I = \begin{pmatrix} -2 & 4 \\ 4 & -8 \end{pmatrix}$, waarvan de eerste rij $x_1 = 2x_2$ geeft, dus de eigenvector ligt langs $(2, 1)$. Voor $\lambda_2 = -3$: $A + 3I = \begin{pmatrix} 8 & 4 \\ 4 & 2 \end{pmatrix}$ geeft $(1, -2)$. Ze staan loodrecht op elkaar, $2 - 2 = 0$. Beide hebben lengte $\sqrt5$, dus $q_1 = (2, 1)/\sqrt5$ en $q_2 = (1, -2)/\sqrt5$.
+
+</Step>
+
+<Step title="De projecties">
+
+<Formula label="De twee projectiematrices" tex="P_1 = q_1q_1^T = \frac15\begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}, \qquad P_2 = q_2q_2^T = \frac15\begin{pmatrix} 1 & -2 \\ -2 & 4 \end{pmatrix}" cite="mit" at="Problem 1(b) (our own solution)" />
+
+Dus $p_{12} = 2/5 = 0.4$. Hun som is $\frac15\begin{pmatrix} 5 & 0 \\ 0 & 5 \end{pmatrix} = I$.
+
+</Step>
+
+<Step title="De spectrale som">
+
+<Formula label="$A$ als som van projecties" tex="7P_1 - 3P_2 = \frac15\begin{pmatrix} 28 - 3 & 14 + 6 \\ 14 + 6 & 7 - 12 \end{pmatrix} = \begin{pmatrix} 5 & 4 \\ 4 & -1 \end{pmatrix} = A" cite="mit" at="Problem 1(b) (our own solution)" />
+
+Dit is de spectrale som van de les met $n = 2$ (transcript van college 25, pagina's 11–12).
+
+</Step>
+
+<Step title="Controle">
+
+$P_1^2 = P_1$: het element $(1, 2)$ van $P_1^2$ is $\frac{1}{25}(4 \cdot 2 + 2 \cdot 1) = \frac{10}{25} = \frac25$, zoals het hoort voor een projectie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Gebruik de spectrale som om het element in de eerste rij, tweede kolom van $A^3$ te bepalen.
+
+<Hint>
+
+$P_1P_2 = 0$ en $P_i^2 = P_i$. Wat wordt $(\lambda_1P_1 + \lambda_2P_2)^3$ daardoor?
+
+</Hint>
+
+<Answer id="p1-c" label="Het element $(1, 2)$ van $A^3$ is" value="148" tolerance="0.01" calc="p1-c" />
+
+<Solution>
+
+**Het idee.** Machten van $A$ verheffen alleen de eigenwaarden tot die macht: $A^3 = Q\Lambda^3Q^T = \lambda_1^3P_1 + \lambda_2^3P_2$.
+
+<Step title="De macht">
+
+De kruistermen (cross terms) vallen weg omdat $q_1^Tq_2 = 0$, en $P_i^2 = P_i$. Dus
+
+<Formula label="De derde macht van $A$" tex="A^3 = 7^3P_1 + (-3)^3P_2, \qquad (A^3)_{12} = 343 \cdot \tfrac25 + (-27)\cdot\left(-\tfrac25\right) = 137.2 + 10.8 = 148" cite="mit" at="Problem 1(c) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Rechtstreeks: $A^2 = \begin{pmatrix} 41 & 16 \\ 16 & 17 \end{pmatrix}$, en de eerste rij van $A^2$ maal de tweede kolom van $A$ is $41 \cdot 4 + 16 \cdot (-1) = 148$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Bepaal het tweede pivotelement van $A$ (zonder rijverwisselingen), en zeg wat voor matrix $A$ is.
+
+<Hint>
+
+Het product van de pivotelementen is de determinant.
+
+</Hint>
+
+<Answer id="p1-d-pivot" label="Het tweede pivotelement is" value="-4.2" tolerance="0.01" calc="p1-d-pivot" />
+
+<Answer id="p1-d-kind" label="$A$ is"
+  choices={["positief definiet", "negatief definiet", "indefiniet", "singulier"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Eliminatie geeft de pivotelementen; hun tekens zijn de tekens van de eigenwaarden.
+
+<Step title="Eliminatie">
+
+Trek $4/5$ van rij 1 af van rij 2: het tweede pivotelement is $-1 - \frac45 \cdot 4 = -1 - \frac{16}{5} = -\frac{21}{5} = -4.2$.
+
+</Step>
+
+<Step title="Het soort matrix">
+
+Eén pivotelement is positief en één negatief, net als de eigenwaarden $7$ en $-3$: $x^TAx$ neemt beide tekens aan, dus $A$ is indefiniet (indefinite). Langs $q_1$ is de vorm $7$ maal een kwadraat, langs $q_2$ is ze $-3$ maal een kwadraat: een zadel.
+
+</Step>
+
+<Step title="Controle">
+
+$5 \cdot (-4.2) = -21 = \det A = 7 \cdot (-3)$. In $x = (0, 1)$ is $x^TAx = -1 < 0$, en in $x = (1, 0)$ is ze $5 > 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Reële eigenwaarden en loodrechte eigenvectoren" points={12}>
+
+College 25 bewijst dat de eigenwaarden van een reële symmetrische matrix reëel zijn en laat de loodrechte eigenvectoren over aan het boek. Hier doe je beide met de hand voor $2 \times 2$-matrices, en daarna voor elke afmeting.
+
+<Part label="a" points={3}>
+
+Voor de symmetrische matrix $\begin{pmatrix} a & b \\ b & c \end{pmatrix}$ zijn de eigenwaarden $\lambda = \tfrac12\left(a + c \pm \sqrt{\Delta}\right)$ met $\Delta = (\text{spoor})^2 - 4\det$. Schrijf $\Delta$ als formule in $a$, $b$ en $c$.
+
+<Hint>
+
+Het spoor is $a + c$ en de determinant $ac - b^2$. Werk de haakjes weg en neem gelijksoortige termen samen.
+
+</Hint>
+
+<Answer id="p2-a" label="$\Delta =$" expr="(a - c)^2 + 4*b^2"
+  vars={{ a: [-3, 3], b: [0.5, 3], c: [-3, 3] }} names={{ a: "a", b: "b", c: "c" }}
+  mistakes={[
+    { expr: "(a - c)^2 - 4*b^2", hint: "De determinant is ac − b², dus −4 det telt er +4b² bij op en trekt het niet af." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het spoor en de determinant geven $\Delta$; daarna neem je de kruisterm $2ac$ samen met $-4ac$.
+
+<Step title="Haakjes wegwerken">
+
+<Formula label="De discriminant" tex="\Delta = (a + c)^2 - 4(ac - b^2) = a^2 + 2ac + c^2 - 4ac + 4b^2 = (a - c)^2 + 4b^2" cite="mit" at="Problem 2(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Voor $a = c$ en $b = 0$ (een veelvoud van $I$) geeft ze $0$: één dubbele eigenwaarde, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Gebruik onderdeel (a) om aan te tonen dat de eigenwaarden van een reële symmetrische $2 \times 2$-matrix altijd reëel zijn, en dat ze alleen gelijk zijn als de matrix een veelvoud van de eenheidsmatrix (identity) is.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Een som van kwadraten van reële getallen is nooit negatief. Wanneer is ze nul?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Het getal onder het wortelteken is een som van kwadraten.
+
+<Step title="Reële wortels">
+
+$(a - c)^2 \geq 0$ en $4b^2 \geq 0$, dus $\Delta \geq 0$ en $\sqrt{\Delta}$ is reëel: beide eigenwaarden zijn reëel.
+
+</Step>
+
+<Step title="Gelijke wortels">
+
+De eigenwaarden zijn gelijk precies als $\Delta = 0$, en daarvoor moeten beide kwadraten nul zijn: $a = c$ en $b = 0$. Dan is de matrix $aI$.
+
+</Step>
+
+<Step title="Controle">
+
+Bij een matrix die niet symmetrisch is, kan het misgaan: voor $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ is het spoor $0$ en de determinant $1$, dus $\Delta = -4 < 0$, en de eigenwaarden zijn niet reëel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Zij $A$ een reële symmetrische $n \times n$-matrix met $Ax = \lambda_1x$ en $Ay = \lambda_2y$, waarbij $\lambda_1 \neq \lambda_2$. Toon aan dat $y^Tx = 0$.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Bereken het getal $y^TAx$ op twee manieren: één keer met $Ax = \lambda_1x$, één keer door $A$ naar $y$ te verplaatsen.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** In $y^TAx$ kan de matrix op elk van de twee vectoren werken, omdat $A^T = A$.
+
+<Step title="Twee manieren">
+
+Aan de ene kant is $y^TAx = y^T(\lambda_1x) = \lambda_1y^Tx$. Aan de andere kant is $y^TA = y^TA^T = (Ay)^T = \lambda_2y^T$, dus $y^TAx = \lambda_2y^Tx$:
+
+<Formula label="De twee vergeleken" tex="\lambda_1\,y^Tx = \lambda_2\,y^Tx \quad\Rightarrow\quad (\lambda_1 - \lambda_2)\,y^Tx = 0" cite="mit" at="Problem 2(c) (our own solution)" />
+
+Omdat $\lambda_1 \neq \lambda_2$, is $y^Tx = 0$. Dit is dezelfde kunstgreep als in het bewijs van college 25 dat de eigenwaarden reëel zijn, dat $\bar x^TAx$ op twee manieren berekent en vergelijkt (transcript, pagina's 6–7).
+
+</Step>
+
+<Step title="Controle">
+
+In opgave 1 hebben de eigenvectoren $(2, 1)$ en $(1, -2)$ bij $7$ en $-3$ het inproduct (dot product) $2 - 2 = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+De matrix $B = \begin{pmatrix} 1 & 4 \\ 1 & 1 \end{pmatrix}$ is niet symmetrisch. Haar eigenwaarden zijn reëel (controleer dat). Bepaal bij elke eigenwaarde een eigenvector, en geef de absolute waarde van de cosinus van de hoek ertussen.
+
+<Hint>
+
+$\cos\theta = \dfrac{u^Tv}{\|u\|\,\|v\|}$. Het teken hangt af van de kant waarnaar elke eigenvector wijst, dus het vak vraagt naar de absolute waarde.
+
+</Hint>
+
+<Answer id="p2-d" label="$|\cos\theta| =$" value="0.6" tolerance="0.01" calc="p2-d" />
+
+<Solution>
+
+**Het idee.** Zonder symmetrie werkt de redenering van onderdeel (c) niet meer, en hoeven de eigenvectoren niet loodrecht op elkaar te staan.
+
+<Step title="Eigenwaarden en eigenvectoren">
+
+Het spoor is $2$ en de determinant $1 - 4 = -3$: $\lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1)$, reële eigenwaarden $3$ en $-1$. $B - 3I = \begin{pmatrix} -2 & 4 \\ 1 & -2 \end{pmatrix}$ geeft $u = (2, 1)$; $B + I = \begin{pmatrix} 2 & 4 \\ 1 & 2 \end{pmatrix}$ geeft $v = (2, -1)$.
+
+</Step>
+
+<Step title="De hoek">
+
+<Formula label="Hoek tussen de eigenvectoren" tex="\cos\theta = \frac{u^Tv}{\|u\|\,\|v\|} = \frac{4 - 1}{\sqrt5\,\sqrt5} = \frac35 = 0.6" cite="mit" at="Problem 2(d) (our own solution)" />
+
+De hoek is ongeveer $53°$, niet $90°$.
+
+</Step>
+
+<Step title="Controle">
+
+$Bu = (1 + 4, 2 + 1) = (6, 3) = 3u$ en $Bv = (2 - 4, 2 - 1) = (-2, 1) = -v$. Waar het bewijs van (c) niet meer werkt: $y^TB \neq (By)^T$ als $B^T \neq B$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Eigenwaarden tellen met pivotelementen" points={16}>
+
+Neem de symmetrische matrix
+
+<Formula label="De matrix van opgave 3" tex="S = \begin{pmatrix} 2 & 4 & -2 \\ 4 & 5 & 1 \\ -2 & 1 & 3 \end{pmatrix}" cite="mit" at="Problem 3 (our own problem)" />
+
+Bereken haar eigenwaarden pas in het laatste onderdeel: het gaat erom ze te leren kennen uit alleen de pivotelementen.
+
+<Part label="a" points={4}>
+
+Bepaal de pivotelementen van $S$ met eliminatie zonder rijverwisselingen.
+
+<Hint>
+
+Het eerste pivotelement is $2$. Maak de eerste kolom onder het pivotelement nul met de multiplicatoren $2$ en $-1$, en daarna de tweede kolom van wat overblijft.
+
+</Hint>
+
+<Answer id="p3-a-2" label="Het tweede pivotelement is" value="-3" tolerance="0.01" calc="p3-a-2" />
+
+<Answer id="p3-a-3" label="Het derde pivotelement is" value="9.33333" tolerance="0.01" calc="p3-a-3" />
+
+<Solution>
+
+**Het idee.** Gewone eliminatie, kolom voor kolom.
+
+<Step title="Eerste kolom">
+
+Rij 2 min $2 \times$ rij 1 geeft $(0, -3, 5)$; rij 3 plus rij 1 geeft $(0, 5, 1)$.
+
+</Step>
+
+<Step title="Tweede kolom">
+
+Het tweede pivotelement is $-3$. Rij 3 min $\left(-\frac53\right) \times$ rij 2 laat het derde pivotelement over:
+
+<Formula label="Het derde pivotelement" tex="1 + \tfrac53 \cdot 5 = 1 + \tfrac{25}{3} = \tfrac{28}{3} \approx 9.33" cite="mit" at="Problem 3(a) (our own solution)" />
+
+Dus de pivotelementen zijn $2$, $-3$ en $28/3$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Hoeveel eigenwaarden van $S$ zijn positief? Wat is het product van alle drie de eigenwaarden?
+
+<Hint>
+
+$S$ is symmetrisch: de tekens van haar pivotelementen zijn de tekens van haar eigenwaarden.
+
+</Hint>
+
+<Answer id="p3-b-count" label="Aantal positieve eigenwaarden:" value="2" tolerance="0.01" calc="p3-b-count" />
+
+<Answer id="p3-b-prod" label="Product van de eigenwaarden:" value="-56" tolerance="0.01" calc="p3-b-prod" />
+
+<Solution>
+
+**Het idee.** Voor een symmetrische matrix is het aantal positieve pivotelementen het aantal positieve eigenwaarden, en beide producten zijn gelijk aan de determinant.
+
+<Step title="Het aantal">
+
+Twee pivotelementen ($2$ en $28/3$) zijn positief en één ($-3$) is negatief, dus twee eigenwaarden zijn positief en één is negatief (transcript van college 25, pagina 14).
+
+</Step>
+
+<Step title="Het product">
+
+Het product van de eigenwaarden is $\det S$, en dat is het product van de pivotelementen:
+
+<Formula label="Determinant van $S$" tex="\det S = 2 \cdot (-3) \cdot \tfrac{28}{3} = -56" cite="mit" at="Problem 3(b) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Met cofactoren (cofactors), ontwikkeld naar de eerste rij: $2(15 - 1) - 4(12 + 2) + (-2)(4 + 10) = 28 - 56 - 28 = -56$. Een negatieve determinant past bij een oneven aantal negatieve eigenwaarden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Hoeveel eigenwaarden van $S$ zijn groter dan $3$? Beantwoord het met de pivotelementen van $S - 3I$.
+
+<Hint>
+
+De eigenwaarden van $S - 3I$ zijn die van $S$ min $3$. Positieve eigenwaarden van $S - 3I$ zijn dus eigenwaarden van $S$ boven $3$.
+
+</Hint>
+
+<Answer id="p3-c" label="Aantal eigenwaarden van $S$ groter dan $3$:" value="2" tolerance="0.01" calc="p3-c" />
+
+<Solution>
+
+**Het idee.** Verschuif, en tel dan de positieve pivotelementen, zoals college 25 voorstelt met $A - 7I$ (transcript, pagina 14).
+
+<Step title="Eliminatie op $S - 3I$">
+
+$S - 3I = \begin{pmatrix} -1 & 4 & -2 \\ 4 & 2 & 1 \\ -2 & 1 & 0 \end{pmatrix}$. Het eerste pivotelement is $-1$. Rij 2 plus $4 \times$ rij 1 geeft $(0, 18, -7)$; rij 3 min $2 \times$ rij 1 geeft $(0, -7, 4)$. Het tweede pivotelement is $18$, en het derde is $4 - \frac{49}{18} = \frac{23}{18}$.
+
+</Step>
+
+<Step title="Het aantal">
+
+Pivotelementen $-1$, $18$, $\frac{23}{18}$: twee positief. Dus $S - 3I$ heeft twee positieve eigenwaarden, en $S$ heeft twee eigenwaarden groter dan $3$.
+
+</Step>
+
+<Step title="Controle">
+
+Het product van de pivotelementen, $-1 \cdot 18 \cdot \frac{23}{18} = -23$, moet $\det(S - 3I)$ zijn. Cofactoren, ontwikkeld naar de eerste rij: $-1(0 - 1) - 4(0 + 2) + (-2)(4 + 4) = 1 - 8 - 16 = -23$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Eliminatie op $S + 2I$ geeft de pivotelementen $4$, $3$ en $1$. Wat zegt dat over $S + 2I$? Bereken daarna de eigenwaarden van $S$ om de onderdelen (b) tot en met (d) te controleren (deze controle heeft geen vak).
+
+<Hint>
+
+Alle pivotelementen van een symmetrische matrix positief: welk criterium is dat?
+
+</Hint>
+
+<Hint>
+
+Gebruik voor de controle de karakteristieke veelterm (characteristic polynomial) $\lambda^3 - (\operatorname{trace} S)\lambda^2 + E\lambda - \det S$, waarin $E$ de som is van de drie $2 \times 2$-determinanten op de diagonaal van $S$. Eén van de wortels is een geheel getal.
+
+</Hint>
+
+<Answer id="p3-d" label="$S + 2I$ is"
+  choices={["indefiniet", "positief definiet", "positief semidefiniet maar singulier", "negatief definiet"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Positieve pivotelementen van een symmetrische matrix betekenen positief definiet; voor $S + 2I$ zegt dat dat elke eigenwaarde van $S$ boven $-2$ ligt.
+
+<Step title="Het criterium">
+
+$S + 2I$ is symmetrisch met alle drie de pivotelementen positief, dus ze is positief definiet (transcript van college 25, pagina's 15–16). Haar eigenwaarden, die van $S$ plus $2$, zijn allemaal positief: elke eigenwaarde van $S$ is groter dan $-2$.
+
+</Step>
+
+<Step title="De eigenwaarden van $S$">
+
+Het spoor is $10$, de drie $2 \times 2$-determinanten op de diagonaal tellen op tot $E = (10 - 16) + (6 - 4) + (15 - 1) = 10$, en $\det S = -56$:
+
+<Formula label="Karakteristieke veelterm van $S$" tex="\lambda^3 - 10\lambda^2 + 10\lambda + 56 = (\lambda - 4)(\lambda^2 - 6\lambda - 14) = 0, \qquad \lambda = 4,\ 3 \pm \sqrt{23}" cite="mit" at="Problem 3(d) (our own solution)" />
+
+Numeriek is $\lambda \approx -1.80$, $4$ en $7.80$. De wortel $4$ heeft de eigenvector $(-1, 1, 3)$: $S(-1, 1, 3) = (-4, 4, 12)$.
+
+</Step>
+
+<Step title="Controle">
+
+Twee eigenwaarden zijn positief (onderdeel b); hun product is $4 \cdot (9 - 23) = -56$ (onderdeel b); twee ervan, $4$ en $7.80$, liggen boven $3$ (onderdeel c); alle drie liggen boven $-2$ (onderdeel d).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Positief definiet, tot op zekere hoogte" points={16}>
+
+Neem voor een getal $b > 0$ de symmetrische matrix
+
+<Formula label="De matrix van opgave 4" tex="T = \begin{pmatrix} 3 & b & 0 \\ b & 3 & b \\ 0 & b & 3 \end{pmatrix}" cite="mit" at="Problem 4 (our own problem)" />
+
+<Part label="a" points={4}>
+
+Bepaal de drie determinanten linksboven van $T$. Geef de derde, $\det T$, als formule in $b$.
+
+<Hint>
+
+De eerste twee zijn $3$ en een $2 \times 2$-determinant. Ontwikkel de derde naar de eerste rij: de nul scheelt één term.
+
+</Hint>
+
+<Answer id="p4-a" label="$\det T =$" expr="27 - 6*b^2"
+  vars={{ b: [0.2, 3] }} names={{ b: "b" }}
+  mistakes={[
+    { expr: "27 - 3*b^2", hint: "Dat is alleen de eerste cofactorterm, 3(9 − b²). Het element b in de eerste rij geeft een tweede term, −b(3b − 0)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Determinanten linksboven, van de hoek van $1 \times 1$ tot de hele matrix.
+
+<Step title="De drie determinanten">
+
+De eerste is $3$, de tweede $9 - b^2$. Ontwikkeld naar de eerste rij:
+
+<Formula label="Determinant van $T$" tex="\det T = 3(9 - b^2) - b(3b - 0) + 0 = 27 - 6b^2" cite="mit" at="Problem 4(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Bij $b = 0$ is $T = 3I$ en $\det T = 27$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Voor welke $b > 0$ is $T$ positief definiet? Geef de grootste zulke $b$ (de grenswaarde).
+
+<Hint>
+
+Alle drie de determinanten linksboven moeten positief zijn. Welke van de voorwaarden is de strengste?
+
+</Hint>
+
+<Answer id="p4-b" label="$T$ is positief definiet voor $0 < b <$" value="2.12132" tolerance="0.01" calc="p4-b" />
+
+<Solution>
+
+**Het idee.** Het determinantcriterium van college 25 (transcript, pagina's 17–18): elke determinant linksboven positief.
+
+<Step title="De voorwaarden">
+
+$3 > 0$ altijd. $9 - b^2 > 0$ vraagt $b < 3$. $27 - 6b^2 > 0$ vraagt $b^2 < \frac92$:
+
+<Formula label="De grens" tex="b < \sqrt{\tfrac92} = \frac{3}{\sqrt2} \approx 2.12" cite="mit" at="Problem 4(b) (our own solution)" />
+
+Dit is strenger dan $b < 3$, dus $T$ is positief definiet precies voor $0 < b < 3/\sqrt2$. Bij $b = 3/\sqrt2$ is $\det T = 0$: $T$ is positief semidefiniet (positive semidefinite) en singulier (singular).
+
+</Step>
+
+<Step title="Controle">
+
+Bij $b = 1$: de determinanten zijn $3$, $8$ en $27 - 6 = 21$, allemaal positief. Bij $b = 2.5$: $\det T = 27 - 37.5 = -10.5 < 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Het getal $3$ is altijd een eigenwaarde van $T$. Bepaal de kleinste eigenwaarde van $T$ als formule in $b$.
+
+<Hint>
+
+Kijk voor $\lambda = 3$ naar $T - 3I$: welke vector met een nul in het midden stuurt ze naar nul?
+
+</Hint>
+
+<Hint>
+
+De andere eigenvectoren zijn ook symmetrisch: probeer $x = (1, s, 1)$ en laat de eerste twee rijen van $Tx = \lambda x$ met elkaar kloppen.
+
+</Hint>
+
+<Answer id="p4-c" label="De kleinste eigenwaarde is" expr="3 - sqrt(2)*b"
+  vars={{ b: [0.2, 3] }} names={{ b: "b" }}
+  mistakes={[
+    { expr: "3 - b", hint: "s = −1 voldoet niet aan de middelste rij van Tx = λx. Schrijf beide rijen voor (1, s, 1) uit en los ze samen op." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Raad eigenvectoren uit de symmetrie van $T$ (achterstevoren gelezen ziet ze er hetzelfde uit), en laat dan twee rijen van $Tx = \lambda x$ de getallen vastleggen.
+
+<Step title="De eigenwaarde 3">
+
+$T - 3I$ heeft de rijen $(0, b, 0)$, $(b, 0, b)$ en $(0, b, 0)$, en stuurt $(1, 0, -1)$ naar $(0, b - b, 0) = 0$. Dus $3$ is een eigenwaarde met eigenvector $(1, 0, -1)$.
+
+</Step>
+
+<Step title="De andere twee">
+
+Voor $x = (1, s, 1)$ geeft de eerste rij van $Tx = \lambda x$ dat $3 + bs = \lambda$, en de tweede dat $b + 3s + b = \lambda s$, dus $2b = s(\lambda - 3) = bs^2$. Dus $s^2 = 2$, $s = \pm\sqrt2$:
+
+<Formula label="Eigenwaarden van $T$" tex="\lambda = 3 + \sqrt2\,b, \qquad \lambda = 3, \qquad \lambda = 3 - \sqrt2\,b" cite="mit" at="Problem 4(c) (our own solution)" />
+
+De kleinste, voor $b > 0$, is $3 - \sqrt2\,b$, met eigenvector $(1, -\sqrt2, 1)$.
+
+</Step>
+
+<Step title="Controle">
+
+De som is $9$, het spoor. Het product is $3(9 - 2b^2) = 27 - 6b^2$, de determinant van onderdeel (a). En $3 - \sqrt2\,b > 0$ precies als $b < 3/\sqrt2$: het criterium met de eigenwaarden komt overeen met onderdeel (b).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Bepaal voor $b = 2$ het derde pivotelement van $T$.
+
+<Hint>
+
+Elk pivotelement is de verhouding van twee opeenvolgende determinanten linksboven.
+
+</Hint>
+
+<Answer id="p4-d" label="Het derde pivotelement voor $b = 2$ is" value="0.6" tolerance="0.01" calc="p4-d" />
+
+<Solution>
+
+**Het idee.** Het product van de eerste pivotelementen is de determinant linksboven van dezelfde afmeting, dus elk pivotelement na het eerste is een determinant linksboven gedeeld door de vorige.
+
+<Step title="De pivotelementen">
+
+Voor $b = 2$ zijn de determinanten $3$, $5$ en $3$, dus de pivotelementen zijn $3$, $\frac53$ en $\frac35 = 0.6$. Allemaal positief, zoals onderdeel (b) vraagt voor $b = 2 < 2.12$.
+
+</Step>
+
+<Step title="Controle">
+
+Eliminatie: rij 2 min $\frac23$ rij 1 laat $(0, 3 - \frac43, 2) = (0, \frac53, 2)$ over; rij 3 min $\frac65$ daarvan laat $3 - \frac65 \cdot 2 = \frac35$ over.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Kwadraatafsplitsen" points={14}>
+
+Neem de kwadratische vorm
+
+<Formula label="De vorm van opgave 5" tex="f(x, y) = 4x^2 + 12xy + cy^2" cite="mit" at="Problem 5 (our own problem)" />
+
+waarin $c$ een reëel getal is.
+
+<Part label="a" points={3}>
+
+Schrijf $f$ als $x^TAx$ met een symmetrische $A$. Voor welke $c$ is $A$ positief definiet? Geef de grenswaarde van $c$.
+
+<Hint>
+
+De coëfficiënt van $xy$ is $2b$, verdeeld over de twee elementen buiten de diagonaal.
+
+</Hint>
+
+<Answer id="p5-a" label="$A$ is positief definiet voor $c >$" value="9" tolerance="0.01" calc="p5-a" />
+
+<Solution>
+
+**Het idee.** Lees $a$, $b$, $c$ af uit de vorm en gebruik criterium (2).
+
+<Step title="De matrix">
+
+$x^TAx = ax^2 + 2bxy + cy^2$ (transcript van college 27, pagina 4), dus $a = 4$ en $2b = 12$, $b = 6$:
+
+<Formula label="De matrix van $f$" tex="A = \begin{pmatrix} 4 & 6 \\ 6 & c \end{pmatrix}, \qquad a = 4 > 0, \qquad ac - b^2 = 4c - 36 > 0 \;\Leftrightarrow\; c > 9" cite="mit" at="Problem 5(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Bij $c = 10$ is de determinant $4$, positief; bij $c = 8$ is ze $-4$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Schrijf voor $c = 13$ de vorm als $f = 4(x + my)^2 + py^2$. Bepaal $m$ en $p$, en zeg hoe ze samenhangen met eliminatie op $A$.
+
+<Hint>
+
+Werk $4(x + my)^2$ uit en laat eerst de term met $xy$ kloppen.
+
+</Hint>
+
+<Answer id="p5-b-m" label="$m =$" value="1.5" tolerance="0.01" calc="p5-b-m" />
+
+<Answer id="p5-b-p" label="$p =$" value="4" tolerance="0.01" calc="p5-b-p" />
+
+<Solution>
+
+**Het idee.** Kwadraatafsplitsen is eliminatie: de multiplicator staat binnen het kwadraat, de pivotelementen erbuiten (transcript van college 27, pagina's 13–14).
+
+<Step title="Termen vergelijken">
+
+$4(x + my)^2 = 4x^2 + 8mxy + 4m^2y^2$. De term met $xy$ vraagt $8m = 12$, dus $m = \frac32 = 1.5$. Dat gebruikt $4m^2 = 9$ van de $13y^2$, en laat $p = 13 - 9 = 4$ over:
+
+<Formula label="Het kwadraat afgesplitst" tex="4x^2 + 12xy + 13y^2 = 4\left(x + \tfrac32y\right)^2 + 4y^2" cite="mit" at="Problem 5(b) (our own solution)" />
+
+</Step>
+
+<Step title="Eliminatie">
+
+Op $A = \begin{pmatrix} 4 & 6 \\ 6 & 13 \end{pmatrix}$ is de multiplicator $6/4 = \frac32 = m$, en het tweede pivotelement is $13 - \frac32 \cdot 6 = 4 = p$. Het eerste pivotelement, $4$, is het getal buiten het eerste kwadraat.
+
+</Step>
+
+<Step title="Controle">
+
+In $(x, y) = (1, 1)$: $4 + 12 + 13 = 29$ en $4 \cdot \frac{25}{4} + 4 = 29$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Bereken voor $c = 5$ de waarde $f(3, -2)$, en zeg wat voor kromme $f(x, y) = 1$ is.
+
+<Hint>
+
+Voor de kromme: is $A$ positief definiet voor $c = 5$? Wat voor grafiek heeft $f$ dan?
+
+</Hint>
+
+<Answer id="p5-c-val" label="$f(3, -2) =$" value="-16" tolerance="0.01" calc="p5-c-val" />
+
+<Answer id="p5-c-curve" label="De kromme $f(x, y) = 1$ is"
+  choices={["een ellips", "een parabool", "een paar lijnen", "een hyperbool"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Onder de grenswaarde neemt de vorm beide tekens aan: haar grafiek is een zadel.
+
+<Step title="De waarde">
+
+<Formula label="Een negatieve waarde" tex="f(3, -2) = 4 \cdot 9 + 12 \cdot 3 \cdot (-2) + 5 \cdot 4 = 36 - 72 + 20 = -16" cite="mit" at="Problem 5(c) (our own solution)" />
+
+</Step>
+
+<Step title="De kromme">
+
+De determinant $4 \cdot 5 - 36 = -16$ is negatief, dus één eigenwaarde is positief en één negatief: $f$ is een zadel, en de doorsnede op hoogte 1 is een hyperbool (transcript van college 27, pagina 12). Kwadraatafsplitsen geeft $4\left(x + \frac32y\right)^2 - 4y^2 = 1$, een verschil van kwadraten.
+
+</Step>
+
+<Step title="Controle">
+
+$f(1, 0) = 4 > 0$ en $f(3, -2) < 0$: beide tekens komen voor.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Waar is $f(x, y) = 0$ bij de grenswaarde van $c$ uit onderdeel (a)?
+
+<Hint>
+
+Splits het kwadraat opnieuw af met deze $c$: wat blijft er over na $4(x + my)^2$?
+
+</Hint>
+
+<Answer id="p5-d" label="$f = 0$ op"
+  choices={["alleen de oorsprong", "de twee assen $x = 0$ en $y = 0$", "de lijn $2x + 3y = 0$", "de lijn $3x + 2y = 0$"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Bij de grenswaarde is de matrix singulier: positief semidefiniet, met een hele lijn waarop de vorm nul is.
+
+<Step title="Het kwadraat">
+
+Met $c = 9$ blijft er niets over: $4x^2 + 12xy + 9y^2 = 4\left(x + \frac32y\right)^2 = (2x + 3y)^2$. Dat is nul precies op de lijn $2x + 3y = 0$.
+
+</Step>
+
+<Step title="Controle">
+
+$(3, -2)$ ligt op die lijn, en $f(3, -2) = 36 - 72 + 36 = 0$. De vector $(3, -2)$ ligt in de nulruimte (nullspace) van $\begin{pmatrix} 4 & 6 \\ 6 & 9 \end{pmatrix}$: $12 - 12 = 0$ en $18 - 18 = 0$, dus zijn eigenwaarde is $0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="De ellips van een kwadratische vorm" points={14}>
+
+Neem de kromme
+
+<Formula label="De ellips van opgave 6" tex="10x^2 + 12xy + 10y^2 = 16" cite="mit" at="Problem 6 (our own problem)" />
+
+<Part label="a" points={4}>
+
+Schrijf het linkerlid als $x^TAx$ met een symmetrische $A$ en bepaal de eigenwaarden van $A$.
+
+<Hint>
+
+Hier is $2b = 12$. Gebruik daarna het spoor en de determinant.
+
+</Hint>
+
+<Answer id="p6-a-big" label="De grootste eigenwaarde is" value="16" tolerance="0.01" calc="p6-a-big" />
+
+<Answer id="p6-a-small" label="De kleinste eigenwaarde is" value="4" tolerance="0.01" calc="p6-a-small" />
+
+<Solution>
+
+**Het idee.** Lees de matrix af, dan de karakteristieke vergelijking.
+
+<Step title="De matrix en haar eigenwaarden">
+
+<Formula label="De matrix van de ellips" tex="A = \begin{pmatrix} 10 & 6 \\ 6 & 10 \end{pmatrix}, \qquad \lambda^2 - 20\lambda + 64 = (\lambda - 16)(\lambda - 4) = 0" cite="mit" at="Problem 6(a) (our own solution)" />
+
+Beide zijn positief, dus $A$ is positief definiet en de kromme is een ellips.
+
+</Step>
+
+<Step title="Controle">
+
+$16 + 4 = 20$ is het spoor en $16 \cdot 4 = 64 = 100 - 36$ de determinant.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de halve lengten van de twee assen van de ellips.
+
+<Hint>
+
+Neem langs een eenheidseigenvector $q$ de vector $x = tq$: dan is $x^TAx = \lambda t^2$.
+
+</Hint>
+
+<Answer id="p6-b-major" label="Halve lengte van de langere as:" value="2" tolerance="0.01" calc="p6-b-major" />
+
+<Answer id="p6-b-minor" label="Halve lengte van de kortere as:" value="1" tolerance="0.01" calc="p6-b-minor" />
+
+<Solution>
+
+**Het idee.** De assen wijzen langs de eigenvectoren (transcript van college 27, pagina 19), en op elk ervan is de vorm gewoon $\lambda t^2$.
+
+<Step title="De halve lengten">
+
+$\lambda t^2 = 16$ geeft $t = 4/\sqrt{\lambda}$:
+
+<Formula label="Halve lengten" tex="t = \frac{4}{\sqrt4} = 2, \qquad t = \frac{4}{\sqrt{16}} = 1" cite="mit" at="Problem 6(b) (our own solution)" />
+
+De kleinste eigenwaarde geeft de langere as.
+
+</Step>
+
+<Step title="Controle">
+
+In de coördinaten van de eigenvectoren is de ellips $4X^2 + 16Y^2 = 16$, of $\frac{X^2}{4} + Y^2 = 1$: halve lengten $2$ en $1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+In welke richting wijst de langere as?
+
+<Hint>
+
+Bepaal de eigenvector bij de eigenwaarde die bij de langere as hoort.
+
+</Hint>
+
+<Answer id="p6-c" label="De langere as wijst"
+  choices={["langs $(1, 1)$", "langs de $x$-as", "langs $(2, -1)$", "langs $(1, -1)$"]} answer={3} />
+
+<Solution>
+
+**Het idee.** De langere as hoort bij de kleinste eigenwaarde, $4$.
+
+<Step title="De eigenvector">
+
+$A - 4I = \begin{pmatrix} 6 & 6 \\ 6 & 6 \end{pmatrix}$ stuurt $(1, -1)$ naar $(6 - 6, 6 - 6) = 0$. Dus de langere as ligt langs $(1, -1)$, en de kortere langs de loodrechte richting $(1, 1)$, de eigenvector bij $16$.
+
+</Step>
+
+<Step title="Controle">
+
+Het punt $2(1, -1)/\sqrt2 = (\sqrt2, -\sqrt2)$ moet op de kromme liggen. Met $x^2 = 2$, $xy = -2$ en $y^2 = 2$: $10 \cdot 2 + 12 \cdot (-2) + 10 \cdot 2 = 20 - 24 + 20 = 16$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+De oppervlakte van een ellips is $\pi$ maal het product van haar twee halve lengten. Bepaal de oppervlakte die de kromme insluit.
+
+<Hint>
+
+De halve lengten komen uit onderdeel (b).
+
+</Hint>
+
+<Answer id="p6-d" label="Oppervlakte:" value="6.28319" tolerance="0.01" calc="p6-d" />
+
+<Solution>
+
+**Het idee.** Vermenigvuldig de twee halve lengten en $\pi$.
+
+<Step title="De oppervlakte">
+
+$\pi \cdot 2 \cdot 1 = 2\pi \approx 6.28$.
+
+</Step>
+
+<Step title="Controle">
+
+In het algemeen zijn de halve lengten $4/\sqrt{\lambda_1}$ en $4/\sqrt{\lambda_2}$, dus de oppervlakte is $16\pi/\sqrt{\lambda_1\lambda_2} = 16\pi/\sqrt{\det A} = 16\pi/8 = 2\pi$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="Een minimum en een zadel" points={14}>
+
+Neem de functie
+
+<Formula label="De functie van opgave 7" tex="f(x, y) = x^3 - 6xy + 3y^2" cite="mit" at="Problem 7 (our own problem)" />
+
+<Part label="a" points={4}>
+
+Bepaal de punten waar beide eerste afgeleiden van $f$ nul zijn. Eén ervan is de oorsprong: geef de $x$-coördinaat van het andere.
+
+<Hint>
+
+$f_y = 0$ geeft een eenvoudig verband tussen $y$ en $x$. Vul het in $f_x = 0$ in.
+
+</Hint>
+
+<Answer id="p7-a" label="Het andere punt heeft $x =$" value="2" tolerance="0.01" calc="p7-a" />
+
+<Solution>
+
+**Het idee.** Stel beide eerste afgeleiden gelijk aan nul en los op.
+
+<Step title="De vergelijkingen">
+
+<Formula label="Eerste afgeleiden" tex="f_x = 3x^2 - 6y = 0, \qquad f_y = -6x + 6y = 0" cite="mit" at="Problem 7(a) (our own solution)" />
+
+De tweede geeft $y = x$; dan is $3x^2 - 6x = 3x(x - 2) = 0$, dus $x = 0$ of $x = 2$. De punten zijn $(0, 0)$ en $(2, 2)$.
+
+</Step>
+
+<Step title="Controle">
+
+In $(2, 2)$: $f_x = 12 - 12 = 0$ en $f_y = -12 + 12 = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bepaal in het punt uit (a) met $x > 0$ de matrix van tweede afgeleiden. Geef $f_{xx}$ en de determinant van die matrix, zeg wat voor punt het is, en geef daar de waarde van $f$.
+
+<Hint>
+
+$f_{xx} = 6x$; de andere twee tweede afgeleiden zijn constanten.
+
+</Hint>
+
+<Hint>
+
+Gebruik het criterium voor $2 \times 2$-matrices: eerste element en determinant.
+
+</Hint>
+
+<Answer id="p7-b-fxx" label="$f_{xx} =$" value="12" tolerance="0.01" calc="p7-b-fxx" />
+
+<Answer id="p7-b-det" label="De determinant van de matrix van tweede afgeleiden is" value="36" tolerance="0.01" calc="p7-b-det" />
+
+<Answer id="p7-b-kind" label="Het punt is"
+  choices={["een lokaal minimum", "een lokaal maximum", "een zadelpunt", "een punt waarover het criterium niet beslist"]} answer={0} />
+
+<Answer id="p7-b-val" label="De waarde van $f$ daar is" value="-4" tolerance="0.01" calc="p7-b-val" />
+
+<Solution>
+
+**Het idee.** Eerste afgeleiden gelijk aan nul plus een positief definiete matrix van tweede afgeleiden geven een minimum (transcript van college 27, pagina's 14–15).
+
+<Step title="De tweede afgeleiden">
+
+$f_{xx} = 6x$, $f_{xy} = f_{yx} = -6$ en $f_{yy} = 6$. In $(2, 2)$:
+
+<Formula label="De matrix in $(2, 2)$" tex="\begin{pmatrix} 12 & -6 \\ -6 & 6 \end{pmatrix}, \qquad 12 > 0, \qquad 12 \cdot 6 - 36 = 36 > 0" cite="mit" at="Problem 7(b) (our own solution)" />
+
+De matrix is positief definiet, dus $(2, 2)$ is een lokaal minimum (local minimum). Het is niet het laagste punt van de hele grafiek: $x^3$ gaat naar $-\infty$ als $x \to -\infty$.
+
+</Step>
+
+<Step title="De waarde">
+
+$f(2, 2) = 8 - 24 + 12 = -4$.
+
+</Step>
+
+<Step title="Controle">
+
+In de buurt is $f(2.1, 2) = 9.261 - 25.2 + 12 = -3.939$ en $f(2, 2.1) = 8 - 25.2 + 13.23 = -3.97$, beide boven $-4$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Wat voor punt is de oorsprong?
+
+<Hint>
+
+Hier is $f_{xx} = 0$, dus kijk naar de determinant van de matrix van tweede afgeleiden.
+
+</Hint>
+
+<Answer id="p7-c" label="De oorsprong is"
+  choices={["een lokaal minimum", "een lokaal maximum", "een zadelpunt", "een punt waarover het criterium niet beslist"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Een negatieve determinant betekent één positieve en één negatieve eigenwaarde: de matrix is indefiniet.
+
+<Step title="Het criterium">
+
+In $(0, 0)$ is de matrix $\begin{pmatrix} 0 & -6 \\ -6 & 6 \end{pmatrix}$, met determinant $0 - 36 = -36 < 0$. Haar eigenwaarden hebben product $-36$, dus ze hebben tegengestelde tekens: de oorsprong is een zadelpunt (saddle point).
+
+</Step>
+
+<Step title="Controle">
+
+Langs de lijn $y = x$ vlak bij de oorsprong is $f(t, t) = t^3 - 3t^2 < 0$ voor kleine $t \neq 0$; langs de $y$-as is $f(0, t) = 3t^2 > 0$. Dus $f$ gaat in de ene richting omlaag en in een andere omhoog.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

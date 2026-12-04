@@ -1,0 +1,111 @@
+---
+translatedFrom: "230aa8a8f5d4"
+status: reviewed
+title: "Linker- en rechterinversen; de pseudo-inverse"
+summary: "Voor een m × n-matrix van rang r beslist het beeld van de vier deelruimten welke inverse er bestaat. Volle rang r = m = n: een tweezijdige inverse, A⁻¹A = I = AA⁻¹. Volle kolomrang r = n: de nulruimte is alleen nul, Ax = b heeft 0 of 1 oplossingen, AᵀA is inverteerbaar, en A_left⁻¹ = (AᵀA)⁻¹Aᵀ geeft A_left⁻¹A = I (n × n); in de andere volgorde is A(AᵀA)⁻¹Aᵀ de projectie op de kolomruimte. Volle rijrang r = m: Ax = b heeft altijd oplossingen, oneindig veel met n − m vrije variabelen, AAᵀ is inverteerbaar, en A_right⁻¹ = Aᵀ(AAᵀ)⁻¹ geeft AA_right⁻¹ = I; in de andere volgorde projecteert Aᵀ(AAᵀ)⁻¹A op de rijruimte. Een rechthoekige matrix heeft nooit een tweezijdige inverse. In het algemeen (r < m, r < n) is A nog steeds één-op-één van de rijruimte op de kolomruimte: als x ≠ y in de rijruimte liggen, dan is Ax ≠ Ay, omdat x − y dan zowel in de rijruimte als in de nulruimte zou liggen, en dus nul is. De inverse van die afbeelding is de pseudo-inverse A⁺, die statistici nodig hebben voor de kleinste kwadraten als AᵀA singulier is. Uit de SVD A = UΣVᵀ: A⁺ = VΣ⁺Uᵀ, waarbij Σ⁺ de r σ's ongelijk aan nul inverteert (1/σ₁, …, 1/σ_r) en n × m is; ΣΣ⁺ en Σ⁺Σ zijn de projecties op de kolomruimte en de rijruimte van Σ, en AA⁺ = UΣΣ⁺Uᵀ en A⁺A = VΣ⁺ΣVᵀ die van A."
+quiz:
+  - question: "Een $5 \\times 3$-matrix heeft rang 3. Welke inverse heeft ze?"
+    choices: ["Een linkerinverse $(A^TA)^{-1}A^T$", "Een tweezijdige inverse", "Een rechterinverse $A^T(AA^T)^{-1}$", "Helemaal geen"]
+    explanation: "Volle kolomrang ($r = n = 3$): $A^TA$ is inverteerbaar en $(A^TA)^{-1}A^TA = I$. Een rechthoekige matrix heeft geen tweezijdige inverse."
+  - question: "Wat is $A(A^TA)^{-1}A^T$ bij volle kolomrang?"
+    choices: ["De eenheidsmatrix", "De projectie op de rijruimte", "Nul", "De projectie op de kolomruimte"]
+    explanation: "De linkerinverse aan de verkeerde kant geeft $P$, die werkt als de eenheidsmatrix op de kolomruimte en haar orthogonale complement op nul afbeeldt."
+  - question: "Waarom stuurt $A$ verschillende vectoren $x \\neq y$ van de rijruimte naar verschillende vectoren?"
+    choices: ["Omdat $A$ vierkant is", "Omdat $x - y$ dan in de nulruimte en ook in de rijruimte zou liggen, dus nul zou zijn", "Omdat $A$ symmetrisch is", "Omdat de kolommen onafhankelijk zijn"]
+    explanation: "Als $Ax = Ay$, dan is $A(x - y) = 0$. De rijruimte en de nulruimte hebben alleen de nulvector gemeen."
+  - question: "Wat is de pseudo-inverse $A^+$ als $A = U\\Sigma V^T$?"
+    choices: ["$V\\Sigma^+U^T$", "$U\\Sigma^+V^T$", "$V^T\\Sigma^{-1}U$", "Altijd $(A^TA)^{-1}A^T$"]
+    explanation: "Inverteer elke factor zo ver als het kan: $(V^T)^{-1} = V$, $U^{-1} = U^T$, en $\\Sigma^+$ heeft $1/\\sigma_1, \\dots, 1/\\sigma_r$. De laatste keuze vraagt volle kolomrang."
+flashcards:
+  - front: "Linkerinverse (volle kolomrang $r = n$)"
+    back: "$A^{-1}_{\\text{left}} = (A^TA)^{-1}A^T$; $A^{-1}_{\\text{left}}A = I_n$. Andere volgorde: $A(A^TA)^{-1}A^T$ = projectie op $C(A)$."
+  - front: "Rechterinverse (volle rijrang $r = m$)"
+    back: "$A^{-1}_{\\text{right}} = A^T(AA^T)^{-1}$; $AA^{-1}_{\\text{right}} = I_m$. Andere volgorde: projectie op de rijruimte."
+  - front: "Pseudo-inverse"
+    back: "De inverse van $A$ als afbeelding van de rijruimte op de kolomruimte. $A^+ = V\\Sigma^+U^T$, waarbij $\\Sigma^+$ de $\\sigma$'s ongelijk aan nul inverteert."
+  - front: "$\\Sigma\\Sigma^+$ en $\\Sigma^+\\Sigma$"
+    back: "$r$ enen en dan nullen ($m \\times m$ en $n \\times n$): projecties op de kolomruimte en de rijruimte van $\\Sigma$."
+leadsTo: []
+---
+
+De toets is voorbij en het eindtentamen komt eraan; dit college is een eerste stap in de herhaling, over linkerinversen (left inverses), rechterinversen (right inverses) en de **pseudo-inverse** (pseudoinverse; transcript, pagina 1). Strang zegt dat hij het nooit eerder zo heeft gebracht, en dat de pseudo-inverse zelf, uit het laatste deel van hoofdstuk 7, niet op het eindtentamen verwacht wordt; waar het om gaat, is het basisbeeld erachter: voor een $m \times n$-matrix van rang (rank) $r$ de [vier fundamentele deelruimten](/courses/18-06/four-fundamental-subspaces) (four fundamental subspaces), met aan de ene kant de rijruimte (row space) en de nulruimte (nullspace) als orthogonale complementen (orthogonal complements) en aan de andere kant de kolomruimte (column space) en de linkernulruimte (left nullspace; pagina 1).
+
+## Tweezijdige inverse: volle rang
+
+De inverse van hoofdstuk 2 werkt aan beide kanten (pagina's 1–2):
+
+<Formula label="Tweezijdige inverse" tex="A^{-1}A = I = AA^{-1} \qquad\text{als } r = m = n" cite="reading1" at="pp. 1–2" />
+
+Vierkant, volle rang (full rank), "punt uit" (pagina 2).
+
+## Linkerinverse: volle kolomrang
+
+Vervolgens, uit hoofdstuk 3, het geval van onafhankelijke kolommen (independent columns), $r = n$ (pagina's 2–3). De nulruimte bevat alleen de nulvector (zero vector), en de rijruimte is heel $\mathbf{R}^n$ (pagina 3). Dus heeft $Ax = b$ 0 of 1 oplossingen: misschien geen, omdat de rijen waarschijnlijk afhankelijk zijn, maar nooit twee, omdat er in de nulruimte niets is om erbij op te tellen (pagina 4). Dit waren de matrices van de kleinstekwadratenmethode (least squares), en daarvoor is $A^TA$, $n \times n$ en symmetrisch (symmetric), inverteerbaar (invertible; pagina 4). Dat geeft een eenzijdige inverse (one-sided inverse; pagina's 4–5):
+
+<Formula label="Linkerinverse" tex="A^{-1}_{\text{left}} = (A^TA)^{-1}A^T, \qquad A^{-1}_{\text{left}}A = (A^TA)^{-1}(A^TA) = I_n" cite="reading1" at="pp. 4–5" />
+
+Aan de rechterkant werkt ze niet: een rechthoekige (rectangular) matrix kan geen tweezijdige inverse (two-sided inverse) hebben, omdat $A$ of $A^T$ een nulruimte heeft zodra $m \neq n$, en hier is $AA^T$ de slechte, singuliere (singular) combinatie (pagina's 5–6). Wat de linkerinverse aan de verkeerde kant geeft, ken je al (pagina 8):
+
+<Formula label="Linkerinverse aan de rechterkant" tex="AA^{-1}_{\text{left}} = A(A^TA)^{-1}A^T = P" cite="reading1" at="p. 8" />
+
+de [projectie](/courses/18-06/projection-matrices-least-squares) (projection) op de kolomruimte. Ze "probeert de eenheidsmatrix te zijn": de eenheidsmatrix (identity) op de kolomruimte, nul op haar complement (pagina 8).
+
+## Rechterinverse: volle rijrang
+
+De keerzijde: onafhankelijke rijen, $r = m$ (pagina 6). Nu is de linkernulruimte alleen nul, levert eliminatie (elimination) nooit een nulrij (zero row) op, en heeft $Ax = b$ altijd een oplossing, met $n - m$ vrije variabelen (free variables), dus oneindig veel (pagina's 6–7). $AA^T$ is de matrix die je inverteert (pagina 7):
+
+<Formula label="Rechterinverse" tex="A^{-1}_{\text{right}} = A^T(AA^T)^{-1}, \qquad AA^{-1}_{\text{right}} = I_m" cite="reading1" at="p. 7" />
+
+Er bestaan ook andere linker- en rechterinversen; dit zijn de favorieten (pagina 7). Aan de verkeerde kant is $A^{-1}_{\text{right}}A = A^T(AA^T)^{-1}A$ de projectie op de **rijruimte** (pagina 9).
+
+Tot nu toe: met volle rang zijn beide nulruimten nul; met volle kolomrang (full column rank) is de nulruimte nul; met volle rijrang (full row rank) is de linkernulruimte nul. In het algemene geval, $r$ kleiner dan zowel $m$ als $n$, zijn alle vier deelruimten er, met dimensies (dimensions) $r$, $n - r$, $r$, $m - r$ (pagina's 7–8).
+
+## Het algemene geval: de pseudo-inverse
+
+De nulruimten zijn wat inversen bederft: een vector die naar nul wordt gestuurd, kun je niet meer tot leven wekken (pagina 10). Maar neem $x$ in de rijruimte. $Ax$ ligt in de kolomruimte, en de rijruimte en de kolomruimte hebben allebei dimensie $r$; daartussen is $A$ één-op-één (one-to-one; pagina's 10–11). De meeste vectoren hebben een deel in de rijruimte en een deel in de nulruimte, en $A$ beeldt het deel in de nulruimte af op nul (pagina 11). De bewering (pagina 11):
+
+<Formula label="Eén-op-één op de rijruimte" tex="x \neq y \text{ beide in de rijruimte} \quad\Rightarrow\quad Ax \neq Ay" cite="reading1" at="pp. 11–12" />
+
+**Bewijs** (pagina's 12–13): stel dat $Ax = Ay$. Dan is $A(x - y) = 0$, dus ligt $x - y$ in de nulruimte. Maar de rijruimte is een vectorruimte (vector space), dus ligt $x - y$ ook in de rijruimte. De enige vector die in beide ligt, is nul, dus $x = y$ (pagina's 12–13). Beperkt tot deze twee ruimten is $A$ dus een inverteerbare afbeelding (map), en haar inverse is de **pseudo-inverse** $A^+$ (pagina's 11–12):
+
+<Formula label="Wat de pseudo-inverse doet" tex="A^+(Ay) = y \quad\text{voor } y \text{ in de rijruimte}, \qquad A^+ = 0 \text{ op de linkernulruimte}" cite="reading1" at="pp. 11–12" />
+
+(Strang zegt eerst "$y = A^+x$" en verbetert dat tot $A^+$ toegepast op $Ay$; pagina's 11–12.) Statistici verwelkomden haar, zegt Strang, omdat ze leven van de kleinste kwadraten, $A^TA\hat x = A^Tb$, wat volle kolomrang vraagt; bij herhaalde experimenten kunnen de kolommen afhankelijk zijn, is $A^TA$ singulier, en is de pseudo-inverse de juiste grootheid (pagina's 13–14).
+
+## A⁺ berekenen uit de SVD
+
+Begin bij de [singulierewaardenontbinding](/courses/18-06/singular-value-decomposition) (singular value decomposition) $A = U\Sigma V^T$ (pagina 14). Alle moeilijkheden zitten in de diagonale $m \times n$-matrix $\Sigma$, met $r$ elementen ongelijk aan nul en verder nullen: het eenvoudigste voorbeeld van het algemene beeld (pagina's 14–15). Haar pseudo-inverse is $n \times m$ en inverteert wat er te inverteren valt (pagina 15):
+
+<Formula label="Pseudo-inverse van $\Sigma$" tex="\Sigma^+ = \begin{pmatrix} 1/\sigma_1 & & & \\ & \ddots & & \\ & & 1/\sigma_r & \\ & & & 0 \end{pmatrix}" cite="reading1" at="p. 15" />
+
+De producten geven $r$ enen en dan nullen, maar van verschillende afmetingen (pagina's 15–16):
+
+<Formula label="Twee projecties" tex="\Sigma\Sigma^+ = \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}_{m \times m}, \qquad \Sigma^+\Sigma = \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}_{n \times n}" cite="reading1" at="pp. 15–16" />
+
+projecties op de kolomruimte en de rijruimte van $\Sigma$: het beste wat de pseudo-inverse kan doen (pagina 16). Voor $A$ zelf zijn $AA^+ = U\Sigma\Sigma^+U^T$ en $A^+A = V\Sigma^+\Sigma V^T$ de projecties op de kolomruimte en de rijruimte van $A$. (Strang zegt eerst $m \times m$ voor $\Sigma^+\Sigma$ en verbetert zichzelf tot $n \times n$; pagina 16.) Dan, omdat $V^T$ en $U$ orthogonaal zijn (pagina 16):
+
+<Formula label="Pseudo-inverse uit de SVD" tex="A^+ = V\Sigma^+U^T" cite="reading1" at="p. 16" />
+
+Extra elementen in het nuldeel van $\Sigma^+$ zouden nullen vermenigvuldigen en niets veranderen; de pseudo-inverse is de minimale keuze, zonder extra's (pagina 17). De SVD is "de kampioen" om haar te berekenen, omdat de twee buitenste factoren van de SVD door transponeren te inverteren zijn (pagina 17).
+
+<WorkedExample title="Eigen inversen">
+<Problem>
+(a) Bepaal de linkerinverse van $A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 0 & 1 \end{pmatrix}$ en controleer haar. (b) Bepaal de pseudo-inverse van de matrix van rang één $B = \begin{pmatrix} 1 & 2 \\ 2 & 4 \\ 0 & 0 \end{pmatrix}$ en de projectie $B^+B$.
+</Problem>
+<Step title="(a) Linkerinverse">
+De kolommen zijn onafhankelijk. $A^TA = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, met inverse $\frac13\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$. Dus $A^{-1}_{\text{left}} = \frac13\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix} = \frac13\begin{pmatrix} 2 & 1 & -1 \\ -1 & 1 & 2 \end{pmatrix}$. Controle: rij 1 maal de kolommen van $A$ geeft $(2 + 1)/3 = 1$ en $(1 - 1)/3 = 0$; rij 2 geeft $(-1 + 1)/3 = 0$ en $(1 + 2)/3 = 1$.
+</Step>
+<Step title="(b) SVD van een matrix van rang één">
+$B = (1, 2, 0)^T(1, 2)$. Normeer: $u_1 = (1, 2, 0)/\sqrt5$, $v_1 = (1, 2)/\sqrt5$, dus $B = \sigma_1u_1v_1^T$ met $\sigma_1 = \sqrt5 \cdot \sqrt5 = 5$.
+</Step>
+<Step title="(b) Pseudo-inverse">
+$B^+ = \frac{1}{\sigma_1}v_1u_1^T = \frac15 \cdot \frac15\begin{pmatrix} 1 \\ 2 \end{pmatrix}\begin{pmatrix} 1 & 2 & 0 \end{pmatrix} = \frac{1}{25}\begin{pmatrix} 1 & 2 & 0 \\ 2 & 4 & 0 \end{pmatrix}$. Dan is $B^+B = \frac{1}{25}\begin{pmatrix} 5 & 10 \\ 10 & 20 \end{pmatrix} = \begin{pmatrix} 0.2 & 0.4 \\ 0.4 & 0.8 \end{pmatrix}$, de projectie op de rijruimte, de lijn door $(1, 2)$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $r = m = n$: tweezijdige inverse. $r = n$: linkerinverse $(A^TA)^{-1}A^T$. $r = m$: rechterinverse $A^T(AA^T)^{-1}$.
+- Een eenzijdige inverse aan de verkeerde kant geeft een projectie: op de kolomruimte, of op de rijruimte.
+- $A$ is één-op-één van de rijruimte op de kolomruimte; haar inverse daar is de pseudo-inverse $A^+$.
+- $A^+ = V\Sigma^+U^T$; $\Sigma\Sigma^+$ en $\Sigma^+\Sigma$ zijn projecties op de kolomruimte en de rijruimte van $\Sigma$ ($AA^+$ en $A^+A$ voor $A$).

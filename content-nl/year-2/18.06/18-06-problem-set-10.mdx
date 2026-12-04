@@ -1,0 +1,1261 @@
+---
+translatedFrom: "4d02531a7815"
+status: reviewed
+title: "Opgavenset 10: complexe matrices, gelijkvormige matrices en de SVD"
+summary: "Zeven eigen opgaven bij college 26, 28 en 29: lengten en inproducten van complexe vectoren, de eigenwaarden van een hermitische matrix, de Fouriermatrix voor vier punten en haar inverse, de telling achter de snelle Fouriertransformatie, gelijkvormige matrices, Jordanblokken en hoe kwetsbaar ze zijn, en de singulierewaardenontbinding van een vierkante en van een rechthoekige matrix."
+---
+
+Deze set oefent drie lessen: [complexe matrices en de snelle Fouriertransformatie](/courses/18-06/complex-matrices-fft) (college 26), [gelijkvormige matrices en de Jordannormaalvorm](/courses/18-06/similar-matrices-jordan-form) (college 28) en de [singulierewaardenontbinding](/courses/18-06/singular-value-decomposition) (college 29). College 27, over positief definiete matrices (positive definite matrices) en minima, hoort bij Opgavenset 9.
+
+De opgavensets van MIT voor 18.06 geven oefeningen op uit een leerboek dat niet open gelicentieerd is, dus deze set bestaat uit eigen opgaven bij dezelfde colleges, in de volgorde van de colleges van MIT. Er is geen opgave van MIT of uit het leerboek gebruikt: elke matrix en elk getal hieronder is van ons, en dat geldt ook voor de hints en de uitwerkingen. De formules komen uit de lessen en uit de transcripten van de colleges die ze citeren.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ of kies daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Geef een getal als antwoord in 3 significante cijfers (significant figures) en houd er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+Een getalvak wil een decimaal getal, geen breuk of wortel: schrijf $0.25$, niet $1/4$. Elk getalvak accepteert elke waarde die hoogstens $0.01$ van de exacte waarde afwijkt, dus geef minstens twee decimalen als het antwoord geen geheel getal is. Een complex getal kun je niet typen: zijn reële deel (real part) en zijn imaginaire deel (imaginary part) hebben elk een eigen vak (voor $3 - 5i$ is het reële deel $3$ en het imaginaire deel $-5$). Een matrix kun je ook niet typen: een vak vraagt naar een van haar elementen (entries), haar eigenwaarden (eigenvalues) of haar singuliere waarden (singular values), of je kiest de matrix uit een lijst. De elementen worden genummerd per rij, dan per kolom, beginnend bij 1 (dus $b_{12}$ staat in de eerste rij, tweede kolom), behalve in de Fouriermatrix (Fourier matrix), waarvan de rijen en kolommen vanaf 0 tellen, zoals in het college.
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `(a + 1)/sqrt(2*a)`, en accepteert elke juiste schrijfwijze van het antwoord. Typ $\varepsilon$ als `eps`, en `sqrt( )` voor een vierkantswortel.
+
+Sommige onderdelen vragen je iets aan te tonen. Die hebben geen antwoordvak: schrijf je redenering op, open dan de uitwerking en beoordeel jezelf. MIT geeft voor deze opgaven geen punten: de punten hier (in totaal 100) en hun verdeling over de onderdelen zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je nodig hebt uit de lessen
+
+**Complexe vectoren en matrices** (complex vectors and matrices; college 26). Bij complexe vectoren gaat transponeren (transposing) altijd samen met conjugeren (conjugating); de bovenindex $H$ doet beide. De lengte in het kwadraat en het inproduct (inner product) zijn
+
+<Formula label="Lengte en inproduct in $\mathbf{C}^n$" tex="\|z\|^2 = z^Hz = |z_1|^2 + \cdots + |z_n|^2, \qquad y^Hx = \bar y_1x_1 + \cdots + \bar y_nx_n" cite="reading1" at="pp. 3–5" />
+
+Een **hermitische** matrix (Hermitian matrix) heeft $A^H = A$: een reële diagonaal en geconjugeerde elementen aan weerszijden ervan. Haar eigenwaarden zijn reëel en haar eigenvectoren (eigenvectors) loodrecht (perpendicular) op elkaar (pagina 6 van het transcript). De **Fouriermatrix** $F_n$ heeft de elementen $W^{jk}$, met rijen en kolommen geteld vanaf 0:
+
+<Formula label="De Fouriermatrix" tex="(F_n)_{jk} = W^{jk}, \qquad W = e^{2\pi i/n}, \qquad F_4 = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & i & -1 & -i \\ 1 & -1 & 1 & -1 \\ 1 & -i & -1 & i \end{pmatrix}" cite="reading1" at="pp. 8–12" />
+
+<Formula label="Haar inverse" tex="F_4^{-1} = \tfrac14F_4^H" cite="reading1" at="p. 14" />
+
+De snelle Fouriertransformatie (fast Fourier transform) bouwt $F_{2m}$ uit twee kopieën van $F_m$, met de diagonaalmatrix (diagonal matrix) $D = \operatorname{diag}(1, W, \dots, W^{m-1})$ van $W = W_{2m}$ en de permutatie (permutation) $P$ die de componenten met een even nummer vóór die met een oneven nummer zet (in het college getoond voor $2m = 64$):
+
+<Formula label="Eén stap van de FFT" tex="F_{2m} = \begin{pmatrix} I & D \\ I & -D \end{pmatrix}\begin{pmatrix} F_m & 0 \\ 0 & F_m \end{pmatrix}P, \qquad W_{2m}^2 = W_m" cite="reading1" at="pp. 15–16" />
+
+Door de stap te herhalen dalen de kosten van $n^2$ tot $\frac12n\log_2n$ vermenigvuldigingen (pagina's 18–19).
+
+**Gelijkvormige matrices** (similar matrices; college 28). $B$ is gelijkvormig met $A$ als $B = M^{-1}AM$ voor een inverteerbare (invertible) $M$. Gelijkvormige matrices hebben dezelfde eigenwaarden; een eigenvector $x$ van $A$ wordt de eigenvector $M^{-1}x$ van $B$:
+
+<Formula label="Gelijkvormige matrices" tex="B = M^{-1}AM, \qquad Ax = \lambda x \;\Rightarrow\; B(M^{-1}x) = \lambda(M^{-1}x)" cite="reading2" at="pp. 6–11" />
+
+Elke vierkante matrix is gelijkvormig met een **Jordanmatrix** (Jordan matrix) $J$, met één Jordanblok (Jordan block) voor elke onafhankelijke eigenvector (één eigenwaarde op de diagonaal van het blok, enen er direct boven):
+
+<Formula label="Jordannormaalvorm" tex="A = MJM^{-1}, \qquad J = \begin{pmatrix} J_1 & & \\ & \ddots & \\ & & J_d \end{pmatrix}" cite="reading2" at="pp. 19–20" />
+
+Voor een rechthoekige (rectangular) $A$ is $A^TA$ positief definiet precies als $A$ onafhankelijke kolommen (independent columns) heeft, omdat $x^TA^TAx = \|Ax\|^2$ (pagina's 4–5).
+
+**De SVD** (singular value decomposition; college 29). Elke matrix is te ontbinden als $A = U\Sigma V^T$. De $v$'s zijn orthonormale (orthonormal) eigenvectoren van $A^TA$, de $\sigma^2$'s haar eigenwaarden, en elke $v_i$ gaat naar een veelvoud van $u_i$:
+
+<Formula label="De SVD" tex="A = U\Sigma V^T, \qquad A^TA = V\Sigma^T\Sigma V^T, \qquad Av_i = \sigma_iu_i" cite="reading3" at="pp. 1–7" />
+
+De $u$'s zijn de eigenvectoren van $AA^T$ (pagina 10); hun tekens worden op de $v$'s afgestemd door $u_i = Av_i/\sigma_i$ te nemen. De eerste $r$ $v$'s en $u$'s zijn orthonormale bases van de rijruimte (row space) en de kolomruimte (column space); de rest zijn orthonormale bases van de nulruimte (nullspace) en de linkernulruimte (left nullspace; pagina's 17–18).
+
+## Opgave 1
+
+<Exercise id="p1" title="Complexe vectoren en een hermitische matrix" points={14}>
+
+Neem de complexe vectoren
+
+<Formula label="Twee complexe vectoren" tex="z = \begin{pmatrix} 1 + 2i \\ 2 - i \end{pmatrix}, \qquad y = \begin{pmatrix} i \\ 1 \end{pmatrix}" cite="mit" at="Problem 1 (our own problem)" />
+
+en, voor een reëel getal $a$, de matrix
+
+<Formula label="Een matrix met een reële parameter" tex="A = \begin{pmatrix} a & 1 - i \\ 1 + i & 2 \end{pmatrix}" cite="mit" at="Problem 1 (our own problem)" />
+
+<Part label="a" points={4}>
+
+Bepaal $\|z\|^2$ en het inproduct $y^Hz$.
+
+<Hint>
+
+Elke component van $z$ wordt vermenigvuldigd met zijn eigen geconjugeerde: $|p + qi|^2 = p^2 + q^2$.
+
+</Hint>
+
+<Hint>
+
+In $y^Hz$ worden de componenten van $y$ geconjugeerd, niet die van $z$. De geconjugeerde van $i$ is $-i$.
+
+</Hint>
+
+<Answer id="p1-a-len" label="$\|z\|^2 =$" value="10" tolerance="0.01" calc="p1-a-len" />
+
+<Answer id="p1-a-re" label="Het reële deel van $y^Hz$ is" value="4" tolerance="0.01" calc="p1-a-re" />
+
+<Answer id="p1-a-im" label="Het imaginaire deel van $y^Hz$ is" value="-2" tolerance="0.01" calc="p1-a-im" />
+
+<Solution>
+
+**Het idee.** In $\mathbf{C}^n$ komt elke getransponeerde met een geconjugeerde: $\|z\|^2 = z^Hz$ en het inproduct is $y^Hz$.
+
+<Step title="De lengte">
+
+$|1 + 2i|^2 = 1 + 4 = 5$ en $|2 - i|^2 = 4 + 1 = 5$, dus
+
+<Formula label="Lengte in het kwadraat van $z$" tex="\|z\|^2 = z^Hz = 5 + 5 = 10" cite="reading1" at="pp. 3–5" />
+
+</Step>
+
+<Step title="Het inproduct">
+
+Conjugeer $y$ tot $(-i, 1)$ en vermenigvuldig:
+
+<Formula label="Het inproduct" tex="y^Hz = (-i)(1 + 2i) + (1)(2 - i) = (-i + 2) + (2 - i) = 4 - 2i" cite="reading1" at="p. 4" />
+
+Het reële deel is $4$, het imaginaire deel $-2$.
+
+</Step>
+
+<Step title="Controle">
+
+Zonder de geconjugeerde is $y^Tz = i(1 + 2i) + (2 - i) = (i - 2) + (2 - i) = 0$: de oude regel zou $y$ en $z$ ten onrechte loodrecht op elkaar noemen, net zoals hij $(1, i)$ in het college de lengte nul gaf. In de andere volgorde is $z^Hy$ de geconjugeerde $4 + 2i$, dus de volgorde doet ertoe voor het imaginaire deel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Controleer dat $A$ hermitisch is voor elke reële $a$ (deze controle heeft geen vak). Bepaal haar grootste eigenwaarde als formule in $a$, en haar kleinste eigenwaarde voor $a = 3$. Voor welke waarden van $a$ is $A$ positief definiet?
+
+<Hint>
+
+Voor een $2 \times 2$-matrix voldoen de eigenwaarden aan $\lambda^2 - (\text{spoor})\lambda + \det = 0$. Vermenigvuldig in de determinant de twee elementen buiten de diagonaal zorgvuldig met elkaar.
+
+</Hint>
+
+<Hint>
+
+Een hermitische matrix is positief definiet als haar beide eigenwaarden positief zijn: hun som is het spoor (trace) en hun product de determinant.
+
+</Hint>
+
+<Answer id="p1-b-big" label="De grootste eigenwaarde van $A$ is" expr="(a + 2 + sqrt((a - 2)^2 + 8))/2"
+  vars={{ a: [-3, 6] }} names={{ a: "a" }}
+  mistakes={[
+    { expr: "(a + 2 + sqrt((a - 2)^2 + 4))/2", hint: "Het product van de elementen buiten de diagonaal is (1 − i)(1 + i) = 1 − i² = 2, niet 1." },
+    { expr: "(a + 2 + sqrt((a - 2)^2))/2", hint: "De elementen buiten de diagonaal zijn niet nul: (1 − i)(1 + i) = 2 moet van de determinant af." }
+  ]} />
+
+<Answer id="p1-b-small" label="Voor $a = 3$ is de kleinste eigenwaarde" value="1" tolerance="0.01" calc="p1-b-small" />
+
+<Answer id="p1-b-pd" label="$A$ is positief definiet precies als"
+  choices={["$a > 0$", "$a > 2$", "$a > 1$", "$a > -1$"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Hermitisch betekent $A^H = A$. De eigenwaarden volgen uit het spoor en de determinant, en de determinant vraagt het product van twee geconjugeerden.
+
+<Step title="Hermitisch">
+
+De diagonaalelementen $a$ en $2$ zijn reëel, en $1 - i$ en $1 + i$ zijn elkaars geconjugeerden. Transponeren en conjugeren geeft dus $A$ terug: $A^H = A$ (pagina 5 van het transcript van college 26).
+
+</Step>
+
+<Step title="De eigenwaarden">
+
+Het spoor is $a + 2$ en de determinant is $2a - (1 - i)(1 + i) = 2a - 2$. Dus
+
+<Formula label="Eigenwaarden van $A$" tex="\lambda^2 - (a + 2)\lambda + (2a - 2) = 0, \qquad \lambda = \frac{a + 2 \pm \sqrt{(a + 2)^2 - 4(2a - 2)}}{2} = \frac{a + 2 \pm \sqrt{(a - 2)^2 + 8}}{2}" cite="mit" at="Problem 1(b) (our own solution)" />
+
+De term onder de wortel is minstens $8$, dus beide eigenwaarden zijn reëel voor elke $a$, zoals het hoort bij een hermitische matrix. Voor $a = 3$: $(5 \pm \sqrt{1 + 8})/2 = (5 \pm 3)/2$, dus de eigenwaarden zijn $4$ en $1$.
+
+</Step>
+
+<Step title="Positief definiet">
+
+Beide eigenwaarden zijn positief als hun product $2a - 2$ en hun som $a + 2$ positief zijn. Het eerste vraagt $a > 1$, en dan geldt het tweede ook. Dus $A$ is positief definiet precies voor $a > 1$. Bij $a = 1$ is de determinant nul en is één eigenwaarde $0$.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $a = 3$: $4 + 1 = 5$ is het spoor en $4 \cdot 1 = 4 = 2 \cdot 3 - 2$ is de determinant. En $A - 4I = \begin{pmatrix} -1 & 1 - i \\ 1 + i & -2 \end{pmatrix}$ heeft determinant $2 - 2 = 0$, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Toon aan dat voor elke hermitische matrix $A$ en elke complexe vector $x$ het getal $x^HAx$ reëel is. Toon hiermee aan dat elke eigenwaarde van een hermitische matrix reëel is.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Een getal is reëel als het gelijk is aan zijn eigen geconjugeerde. $x^HAx$ is een $1 \times 1$-matrix: wat is haar geconjugeerde getransponeerde (conjugate transpose)?
+
+</Hint>
+
+<Hint>
+
+Voor een eigenvector geldt $Ax = \lambda x$. Vermenigvuldig links met $x^H$ en bekijk beide leden.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een $1 \times 1$-matrix die gelijk is aan haar geconjugeerde getransponeerde, is een reëel getal.
+
+<Step title="$x^HAx$ is reëel">
+
+De geconjugeerde getransponeerde van een product is het product van de geconjugeerde getransponeerden in omgekeerde volgorde, en $(x^H)^H = x$:
+
+<Formula label="De kwadratische vorm is reëel" tex="(x^HAx)^H = x^HA^H(x^H)^H = x^HAx" cite="mit" at="Problem 1(c) (our own solution)" />
+
+Voor een $1 \times 1$-matrix is de geconjugeerde getransponeerde gewoon de geconjugeerde, dus $x^HAx$ is gelijk aan zijn eigen geconjugeerde: het is reëel.
+
+</Step>
+
+<Step title="De eigenwaarden zijn reëel">
+
+Stel $Ax = \lambda x$ met $x \neq 0$. Vermenigvuldig links met $x^H$:
+
+<Formula label="Een eigenwaarde als verhouding van reële getallen" tex="x^HAx = \lambda\,x^Hx, \qquad \lambda = \frac{x^HAx}{x^Hx}" cite="mit" at="Problem 1(c) (our own solution)" />
+
+De teller is reëel volgens de eerste stap, en de noemer is $\|x\|^2$, reëel en positief. Dus $\lambda$ is reëel. Dit is het feit dat het college voor hermitische matrices noemt (transcript van college 26, pagina 6).
+
+</Step>
+
+<Step title="Controle">
+
+Onderdeel (b) klopt hiermee: de eigenwaarden van $A$ kwamen voor elke $a$ reëel uit. Bij een matrix die niet hermitisch is, kan het misgaan: $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ heeft eigenwaarden $\pm i$, en haar $x^HAx$ voor $x = (1, i)$ is $2i$, niet reëel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De Fouriermatrix voor vier punten" points={16}>
+
+Gebruik de matrix $F_4$ uit "Wat je nodig hebt", met rijen en kolommen genummerd $0, 1, 2, 3$. Neem de reële vector $x = (1, 2, 0, -1)$, met componenten $x_0, x_1, x_2, x_3$.
+
+<Part label="a" points={6}>
+
+Bereken $y = F_4x$, met componenten $y_0, y_1, y_2, y_3$.
+
+<Hint>
+
+Rij $j$ van $F_4$ bevat de machten $i^{0}, i^{j}, i^{2j}, i^{3j}$. Schrijf elke rij maal $x$ uit en verzamel de reële en de imaginaire delen.
+
+</Hint>
+
+<Answer id="p2-a-y0" label="$y_0 =$" value="2" tolerance="0.01" calc="p2-a-y0" />
+
+<Answer id="p2-a-y1re" label="Het reële deel van $y_1$ is" value="1" tolerance="0.01" calc="p2-a-y1re" />
+
+<Answer id="p2-a-y1im" label="Het imaginaire deel van $y_1$ is" value="3" tolerance="0.01" calc="p2-a-y1im" />
+
+<Answer id="p2-a-y3im" label="Het imaginaire deel van $y_3$ is" value="-3" tolerance="0.01" calc="p2-a-y3im" />
+
+<Solution>
+
+**Het idee.** Vermenigvuldig rij voor rij; de elementen van $F_4$ zijn alleen $1, i, -1, -i$.
+
+<Step title="Rij voor rij">
+
+<Formula label="De transformatie van $x$" tex="y = F_4x = \begin{pmatrix} 1 + 2 + 0 - 1 \\ 1 + 2i + 0 - (-i) \\ 1 - 2 + 0 - (-1) \\ 1 - 2i + 0 - i \end{pmatrix} = \begin{pmatrix} 2 \\ 1 + 3i \\ 0 \\ 1 - 3i \end{pmatrix}" cite="reading1" at="pp. 11–12 (the matrix; the product is our own)" />
+
+In rij 1 is de laatste term $(-i)(-1) = +i$; in rij 3 is hij $i \cdot (-1) = -i$.
+
+</Step>
+
+<Step title="Controle">
+
+$y_0$ is gewoon de som van de componenten, $1 + 2 + 0 - 1 = 2$. En omdat $x$ reëel is, is $y_3$ de geconjugeerde van $y_1$: rij 3 van $F_4$ is de geconjugeerde van rij 1. Onderdeel (b) controleert de lengten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal $\|y\|^2$ voor de $y$ van onderdeel (a), en vergelijk die met $\|x\|^2$ (deze controle heeft geen vak).
+
+<Hint>
+
+Gebruik de complexe lengte: tel $|y_j|^2$ op voor de vier componenten.
+
+</Hint>
+
+<Answer id="p2-b" label="$\|y\|^2 =$" value="24" tolerance="0.01" calc="p2-b" />
+
+<Solution>
+
+**Het idee.** Elke $|y_j|^2$ is een reëel deel in het kwadraat plus een imaginair deel in het kwadraat.
+
+<Step title="De lengte">
+
+<Formula label="Lengte in het kwadraat van $y$" tex="\|y\|^2 = 2^2 + |1 + 3i|^2 + 0^2 + |1 - 3i|^2 = 4 + 10 + 0 + 10 = 24" cite="reading1" at="pp. 3–5 (the length; the numbers are our own)" />
+
+</Step>
+
+<Step title="Vergelijken">
+
+$\|x\|^2 = 1 + 4 + 0 + 1 = 6$, en $24 = 4 \cdot 6$. Dat is geen toeval: de kolommen van $F_4$ zijn orthogonaal (orthogonal) met lengte in het kwadraat $4$, dus $F_4^HF_4 = 4I$ en
+
+<Formula label="Lengten onder $F_4$" tex="\|F_4x\|^2 = x^HF_4^HF_4x = 4\,x^Hx = 4\|x\|^2" cite="reading1" at="p. 14 (orthogonal columns; the length rule is our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+Dezelfde regel met $x = (1, 0, 0, 0)$ geeft $y = (1, 1, 1, 1)$, met lengte in het kwadraat $4 = 4 \cdot 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Voor welke vector $x$ is $F_4x = (0, 2, 0, 2)$?
+
+<Hint>
+
+Los geen vier vergelijkingen op: gebruik de inverse $F_4^{-1} = \frac14F_4^H$. Omdat $F_4$ symmetrisch (symmetric) is, is $F_4^H$ gewoon $F_4$ met elk element geconjugeerd.
+
+</Hint>
+
+<Answer id="p2-c" label="$x =$"
+  choices={["$(0.5, 0, -0.5, 0)$", "$(0, 1, 0, -1)$", "$(1, 0, 1, 0)$", "$(1, 0, -1, 0)$"]} answer={3} />
+
+<Solution>
+
+**Het idee.** De inverse van $F_4$ is haar geconjugeerde getransponeerde gedeeld door $4$.
+
+<Step title="Pas de inverse toe">
+
+Alleen de componenten 1 en 3 van het rechterlid zijn niet nul, dus $x$ is $\frac24$ maal de som van de kolommen 1 en 3 van $\bar F_4$, die $(1, -i, -1, i)$ en $(1, i, -1, -i)$ zijn:
+
+<Formula label="De inverse transformatie" tex="x = \tfrac14F_4^H\begin{pmatrix} 0 \\ 2 \\ 0 \\ 2 \end{pmatrix} = \tfrac24\left[\begin{pmatrix} 1 \\ -i \\ -1 \\ i \end{pmatrix} + \begin{pmatrix} 1 \\ i \\ -1 \\ -i \end{pmatrix}\right] = \begin{pmatrix} 1 \\ 0 \\ -1 \\ 0 \end{pmatrix}" cite="reading1" at="p. 14 (the inverse; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+Weer vooruit: $F_4(1, 0, -1, 0)$ is kolom 0 min kolom 2 van $F_4$, $(1, 1, 1, 1) - (1, -1, 1, -1) = (0, 2, 0, 2)$. De lengten kloppen met onderdeel (b): $\|(0, 2, 0, 2)\|^2 = 8 = 4 \cdot 2$. De vector $(0.5, 0, -0.5, 0)$ zou de helft van het rechterlid geven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Toon aan dat de kolommen van $F_n$ voor elke $n$ orthogonaal zijn: voor twee verschillende kolommen $k$ en $l$ (allebei tussen $0$ en $n - 1$) is het inproduct van kolom $k$ met kolom $l$ nul. Toon ook aan dat elke kolom lengte in het kwadraat $n$ heeft.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+$W$ ligt op de eenheidscirkel (unit circle), dus zijn geconjugeerde is $1/W$. Schrijf het inproduct als één som van machten van één getal.
+
+</Hint>
+
+<Hint>
+
+Die som is een meetkundige reeks (geometric series). Wat is $W^n$?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Met geconjugeerden is het inproduct van twee kolommen een meetkundige reeks van een eenheidswortel (root of unity), en zo'n reeks telt op tot nul.
+
+<Step title="Eén som">
+
+Kolom $k$ heeft de elementen $W^{jk}$ voor $j = 0, \dots, n - 1$. Omdat $|W| = 1$, is $\bar W = W^{-1}$, en het inproduct van kolom $k$ met kolom $l$ is
+
+<Formula label="Inproduct van twee kolommen" tex="\sum_{j=0}^{n-1}\overline{W^{jk}}\,W^{jl} = \sum_{j=0}^{n-1}\left(W^{l-k}\right)^j" cite="mit" at="Problem 2(d) (our own solution)" />
+
+</Step>
+
+<Step title="De meetkundige reeks">
+
+Stel $q = W^{l-k}$. Voor $k \neq l$ ligt de exponent $l - k$ tussen $-(n - 1)$ en $n - 1$ en is hij niet nul, dus $q \neq 1$ ($W$ gaat in $n$ stappen één keer rond de cirkel). En $q^n = (W^n)^{l-k} = 1$. Dus
+
+<Formula label="De reeks telt op tot nul" tex="\sum_{j=0}^{n-1}q^j = \frac{q^n - 1}{q - 1} = \frac{1 - 1}{q - 1} = 0" cite="mit" at="Problem 2(d) (our own solution)" />
+
+Voor $k = l$ is elke term $q^j = 1$, en is de som $n$: elke kolom heeft lengte in het kwadraat $n$.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $n = 4$ geven de kolommen 1 en 3 $q = i^2 = -1$ en de som $1 - 1 + 1 - 1 = 0$, zoals het college voor die twee kolommen vond (transcript van college 26, pagina's 13–14). Samen zeggen de twee resultaten dat $F_n^HF_n = nI$, dus $F_n^{-1} = F_n^H/n$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="De snelle Fouriertransformatie tellen" points={12}>
+
+<Part label="a" points={4}>
+
+Voor $n = 8$ is de wortel $W_8 = e^{2\pi i/8}$. Welk getal is $W_8^2$? En wat is het reële deel van $W_8^3$, het laatste element van de diagonaal $D$ die $F_8$ uit twee kopieën van $F_4$ bouwt?
+
+<Hint>
+
+Een getal op de eenheidscirkel kwadrateren verdubbelt zijn hoek. $W_8$ ligt bij de hoek $2\pi/8$.
+
+</Hint>
+
+<Answer id="p3-a-sq" label="$W_8^2 =$"
+  choices={["$-1$", "$i$", "$-i$", "$1$"]} answer={1} />
+
+<Answer id="p3-a-re" label="Het reële deel van $W_8^3$ is" value="-0.7071" tolerance="0.01" calc="p3-a-re" />
+
+<Solution>
+
+**Het idee.** Machten van $W_8$ lopen in stappen van $45°$ rond de eenheidscirkel.
+
+<Step title="Het kwadraat">
+
+$W_8^2 = e^{4\pi i/8} = e^{i\pi/2} = i$, en dat is $W_4$: de regel $W_{2m}^2 = W_m$ met $m = 4$ (transcript van college 26, pagina 15).
+
+</Step>
+
+<Step title="De derde macht">
+
+<Formula label="De derde macht van $W_8$" tex="W_8^3 = e^{6\pi i/8} = \cos 135° + i\sin 135° = -\frac{\sqrt2}{2} + i\,\frac{\sqrt2}{2}" cite="reading1" at="p. 10 (the polar form; the numbers are our own)" />
+
+Het reële deel is $-\sqrt2/2 \approx -0.7071$. De diagonaal is $D = \operatorname{diag}(1, W_8, W_8^2, W_8^3)$.
+
+</Step>
+
+<Step title="Controle">
+
+$W_8^8 = e^{2\pi i} = 1$, en $W_8^4 = e^{i\pi} = -1$: de tweede helft van de cirkel herhaalt de eerste met een minteken, en daarom heeft de FFT-stap alleen $D$ en $-D$ nodig.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Voer met de hand één stap van de snelle Fouriertransformatie uit voor $F_4$ en de vector $x = (1, 2, 0, -1)$ van opgave 2. Hier is $D = \operatorname{diag}(1, i)$ en $F_2 = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$. Splits $x$ eerst in zijn even deel $(x_0, x_2)$ en zijn oneven deel $(x_1, x_3)$, en pas $F_2$ op elk toe. Geef het tweede element van $F_2(x_1, x_3)$. Toon daarna aan dat de ontbinding dezelfde $y$ geeft als opgave 2(a) (deze laatste stap heeft geen vak).
+
+<Hint>
+
+$F_2$ telt op en trekt af: $F_2(p, q) = (p + q, p - q)$.
+
+</Hint>
+
+<Hint>
+
+Noem de twee uitkomsten $g = F_2(x_0, x_2)$ en $h = F_2(x_1, x_3)$. De correctie geeft de bovenste helft als $g + Dh$ en de onderste helft als $g - Dh$.
+
+</Hint>
+
+<Answer id="p3-b" label="Het tweede element van $F_2(x_1, x_3)$ is" value="3" tolerance="0.01" calc="p3-b" />
+
+<Solution>
+
+**Het idee.** De permutatie sorteert de componenten, twee transformaties van halve grootte doen het meeste werk, en de diagonaal $D$ lijmt ze aan elkaar.
+
+<Step title="De twee halve transformaties">
+
+Het even deel is $(1, 0)$ en het oneven deel $(2, -1)$:
+
+<Formula label="Twee halve transformaties" tex="g = F_2\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad h = F_2\begin{pmatrix} 2 \\ -1 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \end{pmatrix}" cite="reading1" at="pp. 15–16 (the split; the numbers are our own)" />
+
+</Step>
+
+<Step title="De correctie">
+
+$Dh = (1 \cdot 1, i \cdot 3) = (1, 3i)$. De bovenste helft is $g + Dh = (2, 1 + 3i)$ en de onderste helft $g - Dh = (0, 1 - 3i)$. Samen:
+
+<Formula label="De samengestelde transformatie" tex="y = \begin{pmatrix} g + Dh \\ g - Dh \end{pmatrix} = \begin{pmatrix} 2 \\ 1 + 3i \\ 0 \\ 1 - 3i \end{pmatrix}" cite="mit" at="Problem 3(b) (our own solution)" />
+
+Dit is de $y$ van opgave 2(a).
+
+</Step>
+
+<Step title="Controle">
+
+De telling: de twee $F_2$'s kosten $2 \cdot 2^2 = 8$ vermenigvuldigingen als je ze als volle matrices uitvoert, en $D$ kost er $2$, dus in totaal $8 + 2 = 10$, tegen $4^2 = 16$ voor $F_4$ rechtstreeks. (Vermenigvuldigen met $1$ of met $i$ kost in de praktijk niets; de telling is die van het college.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Stel $n = 2^k$. Met de FFT kost het vermenigvuldigen met $F_n$ in totaal $\frac12n\log_2n$ vermenigvuldigingen. Schrijf dit aantal als formule in $k$. Bepaal daarna hoeveel keer minder vermenigvuldigingen de FFT nodig heeft dan de gewone $n^2$ voor $n = 2^{16}$.
+
+<Hint>
+
+$\log_2 2^k = k$. Er zijn $k$ niveaus van splitsen, en elk niveau kost de vermenigvuldigingen met zijn diagonalen.
+
+</Hint>
+
+<Answer id="p3-c-count" label="Het aantal vermenigvuldigingen is" expr="k*2^(k - 1)"
+  vars={{ k: [1, 20] }} names={{ k: "k" }}
+  mistakes={[
+    { expr: "k*2^k", hint: "Elk niveau kost n/2 vermenigvuldigingen, niet n: de diagonaal D heeft half zoveel elementen als de vector." },
+    { expr: "4^k", hint: "Dat is n² = 4^k, de kosten van de gewone matrixvermenigvuldiging." }
+  ]} />
+
+<Answer id="p3-c-ratio" label="Voor $n = 2^{16}$ heeft de FFT zoveel keer minder vermenigvuldigingen nodig (een geheel getal: typ al zijn cijfers):" value="8192" tolerance="0.01" calc="p3-c-ratio" />
+
+<Solution>
+
+**Het idee.** Vul $n = 2^k$ in de telling van het college in en deel.
+
+<Step title="Het aantal in $k$">
+
+<Formula label="FFT-telling voor $n = 2^k$" tex="\tfrac12\,n\log_2n = \tfrac12 \cdot 2^k \cdot k = k\,2^{k-1}" cite="reading1" at="pp. 18–19 (the count; the form in k is our own)" />
+
+</Step>
+
+<Step title="De verhouding">
+
+<Formula label="Besparing voor $n = 2^{16}$" tex="\frac{n^2}{\frac12n\log_2n} = \frac{2n}{\log_2n} = \frac{2^{17}}{16} = 2^{13} = 8192" cite="mit" at="Problem 3(c) (our own solution)" />
+
+In getallen: $n^2 = 4\,294\,967\,296$ en $16 \cdot 2^{15} = 524\,288$.
+
+</Step>
+
+<Step title="Controle">
+
+Het geval van het college, $k = 10$, geeft $10 \cdot 2^9 = 5 \cdot 1024$, zoals Strang vond (transcript van college 26, pagina 19), en de verhouding $2^{11}/10 \approx 205$, de "factor 200" van Strang.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Twee gelijkvormige matrices" points={14}>
+
+Neem
+
+<Formula label="Een matrix en een basisverandering" tex="A = \begin{pmatrix} 3 & 1 \\ 2 & 2 \end{pmatrix}, \qquad M = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}" cite="mit" at="Problem 4 (our own problem)" />
+
+<Part label="a" points={5}>
+
+Bepaal $B = M^{-1}AM$, element voor element.
+
+<Hint>
+
+De inverse van $M$ verandert alleen het teken van het element onder de diagonaal. Bereken eerst $AM$ en vermenigvuldig dan links met $M^{-1}$.
+
+</Hint>
+
+<Answer id="p4-a-11" label="$b_{11} =$" value="4" tolerance="0.01" calc="p4-a-11" />
+
+<Answer id="p4-a-12" label="$b_{12} =$" value="1" tolerance="0.01" calc="p4-a-12" />
+
+<Answer id="p4-a-21" label="$b_{21} =$" value="0" tolerance="0.01" calc="p4-a-21" />
+
+<Answer id="p4-a-22" label="$b_{22} =$" value="1" tolerance="0.01" calc="p4-a-22" />
+
+<Solution>
+
+**Het idee.** Vermenigvuldig de drie matrices; $M^{-1}$ is makkelijk op te schrijven.
+
+<Step title="Het product">
+
+$M^{-1} = \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}$, en $AM = \begin{pmatrix} 3 + 1 & 1 \\ 2 + 2 & 2 \end{pmatrix} = \begin{pmatrix} 4 & 1 \\ 4 & 2 \end{pmatrix}$. Dan
+
+<Formula label="De gelijkvormige matrix" tex="B = M^{-1}AM = \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 4 & 1 \\ 4 & 2 \end{pmatrix} = \begin{pmatrix} 4 & 1 \\ 0 & 1 \end{pmatrix}" cite="reading2" at="pp. 6–8 (similar matrices; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+$B$ is een driehoeksmatrix (triangular matrix), dus haar eigenwaarden zijn haar diagonaalelementen $4$ en $1$. $A$ heeft spoor $5$ en determinant $6 - 2 = 4$, dus $\lambda^2 - 5\lambda + 4 = 0$ en ook haar eigenwaarden zijn $4$ en $1$: gelijkvormige matrices hebben dezelfde eigenwaarden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+$x = (1, 1)$ is een eigenvector van $A$. Welke vector is een eigenvector van $B$ bij dezelfde eigenwaarde?
+
+<Hint>
+
+Bepaal eerst de eigenwaarde uit $Ax$. Begin dan bij $Ax = \lambda x$, zet $MM^{-1}$ tussen $A$ en $x$, en vermenigvuldig links met $M^{-1}$.
+
+</Hint>
+
+<Answer id="p4-b" label="Een eigenvector van $B$ bij dezelfde eigenwaarde is"
+  choices={["$(1, -1)$", "$(1, 1)$", "$(1, 0)$", "$(1, 2)$"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De eigenwaarde blijft en de eigenvector verschuift naar $M^{-1}x$.
+
+<Step title="Verschuif de eigenvector">
+
+<Formula label="De verschoven eigenvector" tex="B(M^{-1}x) = \lambda(M^{-1}x), \qquad M^{-1}x = \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}" cite="reading2" at="p. 11 (the rule; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+$B(1, 0) = (4, 0) = 4(1, 0)$. De vector $(1, 2) = Mx$ gebruikt $M$ in plaats van $M^{-1}$, en $(1, 1)$ is de eigenvector van $A$ zelf: $B(1, 1) = (5, 1)$, geen veelvoud van $(1, 1)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Is elk van deze matrices gelijkvormig met $A$?
+
+<Formula label="Drie kandidaten" tex="C_1 = \begin{pmatrix} 5 & -2 \\ 2 & 0 \end{pmatrix}, \qquad C_2 = \begin{pmatrix} 4 & 1 \\ 1 & 1 \end{pmatrix}, \qquad C_3 = \begin{pmatrix} 1 & 0 \\ 7 & 4 \end{pmatrix}" cite="mit" at="Problem 4(c) (our own problem)" />
+
+<Hint>
+
+Vergelijk de eigenwaarden via het spoor en de determinant. Als de twee eigenwaarden verschillen, zijn beide matrices gelijkvormig met dezelfde diagonaalmatrix.
+
+</Hint>
+
+<Answer id="p4-c-1" label="$C_1$ is gelijkvormig met $A$:" choices={["Ja", "Nee"]} answer={0} />
+
+<Answer id="p4-c-2" label="$C_2$ is gelijkvormig met $A$:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p4-c-3" label="$C_3$ is gelijkvormig met $A$:" choices={["Ja", "Nee"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Bij verschillende eigenwaarden is de familie van $A$ elke matrix met die eigenwaarden; een andere eigenwaarde sluit een matrix uit.
+
+<Step title="Spoor en determinant">
+
+$C_1$: spoor $5$, determinant $0 + 4 = 4$, eigenwaarden $4$ en $1$. $C_2$: spoor $5$, maar determinant $4 - 1 = 3$, dus haar eigenwaarden $(5 \pm \sqrt{13})/2$ verschillen van die van $A$. $C_3$ is een driehoeksmatrix met diagonaal $1, 4$.
+
+</Step>
+
+<Step title="De familie">
+
+$A$, $C_1$ en $C_3$ hebben de verschillende eigenwaarden $4$ en $1$, dus elk heeft twee onafhankelijke eigenvectoren en is gelijkvormig met $\Lambda = \operatorname{diag}(4, 1)$: $S_1^{-1}C_1S_1 = \Lambda = S^{-1}AS$ geeft $C_1 = (SS_1^{-1})^{-1}A\,(SS_1^{-1})$. Hetzelfde geldt voor $C_3$. Dus $C_1$ en $C_3$ zijn gelijkvormig met $A$, en $C_2$ niet, omdat gelijkvormige matrices dezelfde eigenwaarden hebben (transcript van college 28, pagina's 7–10).
+
+</Step>
+
+<Step title="Controle">
+
+Het eigen voorbeeld van het college is hetzelfde: elke matrix met eigenwaarden $3$ en $1$ hoort bij de familie van $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ (transcript van college 28, pagina 10).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Toon aan dat twee gelijkvormige matrices altijd dezelfde determinant en dezelfde karakteristieke veelterm (characteristic polynomial) $\det(A - \lambda I)$ hebben, en dus hetzelfde spoor.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+De determinant van een product is het product van de determinanten, en $\det M^{-1} = 1/\det M$. Schrijf $B - \lambda I$ als $M^{-1}(\text{iets})M$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** $\lambda I$ commuteert met $M$, dus $B - \lambda I$ is met dezelfde $M$ gelijkvormig met $A - \lambda I$.
+
+<Step title="De determinant">
+
+$\det B = \det M^{-1}\,\det A\,\det M = \det A$, omdat $\det M^{-1}\det M = \det I = 1$.
+
+</Step>
+
+<Step title="De karakteristieke veelterm">
+
+Omdat $M^{-1}(\lambda I)M = \lambda I$,
+
+<Formula label="Dezelfde karakteristieke veelterm" tex="\det(B - \lambda I) = \det\!\left(M^{-1}(A - \lambda I)M\right) = \det(A - \lambda I)" cite="mit" at="Problem 4(d) (our own solution)" />
+
+Voor een $n \times n$-matrix is de coëfficiënt van $\lambda^{n-1}$ in deze veelterm $(-1)^{n-1}$ maal het spoor, dus ook de sporen zijn gelijk.
+
+</Step>
+
+<Step title="Controle">
+
+In onderdeel (a): $\det A = 4 = 4 \cdot 1 = \det B$, en beide sporen zijn $5$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Jordanblokken" points={16}>
+
+Neem
+
+<Formula label="Een matrix met een herhaalde eigenwaarde" tex="A = \begin{pmatrix} 2 & -1 \\ 1 & 4 \end{pmatrix}" cite="mit" at="Problem 5 (our own problem)" />
+
+<Part label="a" points={5}>
+
+Bepaal de eigenwaarde van $A$ (ze is herhaald), het aantal onafhankelijke eigenvectoren en de Jordannormaalvorm (Jordan form) $J$ van $A$.
+
+<Hint>
+
+Het spoor en de determinant geven de karakteristieke veelterm. Bepaal daarna de rang (rank) van $A - \lambda I$.
+
+</Hint>
+
+<Answer id="p5-a-lam" label="De herhaalde eigenwaarde is" value="3" tolerance="0.01" calc="p5-a-lam" />
+
+<Answer id="p5-a-num" label="Het aantal onafhankelijke eigenvectoren is" value="1" tolerance="0.01" calc="p5-a-num" />
+
+<Answer id="p5-a-jordan" label="$J$ is de matrix met"
+  choices={["rijen $(3, 0)$ en $(0, 3)$", "rijen $(2, 1)$ en $(0, 4)$", "rijen $(-3, 1)$ en $(0, -3)$", "rijen $(3, 1)$ en $(0, 3)$"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Een herhaalde eigenwaarde met maar één eigenvector betekent één Jordanblok van $2 \times 2$.
+
+<Step title="De eigenwaarde">
+
+Het spoor is $6$ en de determinant $8 + 1 = 9$, dus $\lambda^2 - 6\lambda + 9 = (\lambda - 3)^2 = 0$: $\lambda = 3$, twee keer.
+
+</Step>
+
+<Step title="De eigenvectoren">
+
+$A - 3I = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix}$ heeft rang 1, dus haar nulruimte is een lijn: één onafhankelijke eigenvector, $x_1 = (1, -1)$.
+
+</Step>
+
+<Step title="De Jordannormaalvorm">
+
+$A$ is niet $3I$, de enige matrix in haar eigen familie (transcript van college 28, pagina 14). Ze hoort dus bij de andere familie, waarvan het Jordanblok het beste lid is:
+
+<Formula label="De Jordannormaalvorm van $A$" tex="J = \begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix}" cite="reading2" at="pp. 13–15 (the two families; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+Eén blok voor één eigenvector, zoals in de stelling van Jordan (Jordan's theorem). De matrix $\begin{pmatrix} -3 & 1 \\ 0 & -3 \end{pmatrix}$ heeft de juiste determinant maar het verkeerde spoor, en $\begin{pmatrix} 2 & 1 \\ 0 & 4 \end{pmatrix}$ het juiste spoor maar determinant $8$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+De stelling van Jordan belooft een inverteerbare $M$ met $AM = MJ$. Haar eerste kolom is een eigenvector $x_1$ van $A$: neem die waarvan het eerste element $1$ is. Haar tweede kolom $x_2$ moet voldoen aan $Ax_2 = \lambda x_2 + x_1$, dat wil zeggen $(A - \lambda I)x_2 = x_1$, met $\lambda$ de eigenwaarde van onderdeel (a). Bepaal de oplossing van de vorm $x_2 = (p, 0)$: geef $p$.
+
+<Hint>
+
+Bepaal $x_1$ uit de nulruimte van $A - \lambda I$. Schrijf dan de eerste rij van $(A - \lambda I)x_2 = x_1$ uit met $x_2 = (p, 0)$, en controleer de tweede rij.
+
+</Hint>
+
+<Answer id="p5-b" label="$p =$" value="-1" tolerance="0.01" calc="p5-b" />
+
+<Solution>
+
+**Het idee.** Met $\lambda = 3$ en $x_1 = (1, -1)$ uit onderdeel (a) zeggen de kolommen van $AM = MJ$ dat $Ax_1 = 3x_1$ en $Ax_2 = x_1 + 3x_2$: de één boven de diagonaal van $J$ koppelt de tweede kolom aan de eerste.
+
+<Step title="Oplossen">
+
+<Formula label="De tweede kolom" tex="(A - 3I)\begin{pmatrix} p \\ 0 \end{pmatrix} = \begin{pmatrix} -1 & -1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} p \\ 0 \end{pmatrix} = \begin{pmatrix} -p \\ p \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}" cite="mit" at="Problem 5(b) (our own solution)" />
+
+Beide rijen geven $p = -1$, dus $x_2 = (-1, 0)$.
+
+</Step>
+
+<Step title="Controle">
+
+Met $M = \begin{pmatrix} 1 & -1 \\ -1 & 0 \end{pmatrix}$ (determinant $-1$, dus inverteerbaar): $AM = \begin{pmatrix} 2 + 1 & -2 + 0 \\ 1 - 4 & -1 + 0 \end{pmatrix} = \begin{pmatrix} 3 & -2 \\ -3 & -1 \end{pmatrix}$ en ook $MJ = \begin{pmatrix} 3 & 1 - 3 \\ -3 & -1 + 0 \end{pmatrix} = \begin{pmatrix} 3 & -2 \\ -3 & -1 \end{pmatrix}$. Dus $M^{-1}AM = J$. Het berekenen van $J$ hoort niet bij het college (transcript van college 28, pagina 20); hier kost het één klein stelsel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Drie $3 \times 3$-matrices hebben allemaal de eigenwaarde $7$ drie keer:
+
+<Formula label="Drie Jordanmatrices" tex="K_1 = \begin{pmatrix} 7 & 1 & 0 \\ 0 & 7 & 0 \\ 0 & 0 & 7 \end{pmatrix}, \qquad K_2 = \begin{pmatrix} 7 & 0 & 0 \\ 0 & 7 & 1 \\ 0 & 0 & 7 \end{pmatrix}, \qquad K_3 = \begin{pmatrix} 7 & 1 & 0 \\ 0 & 7 & 1 \\ 0 & 0 & 7 \end{pmatrix}" cite="mit" at="Problem 5(c) (our own problem)" />
+
+Hoeveel onafhankelijke eigenvectoren hebben $K_1$ en $K_3$? Welke van de drie zijn gelijkvormig met elkaar?
+
+<Hint>
+
+De eigenvectoren vullen de nulruimte van $K - 7I$. Haar dimensie (dimension) is $3$ min de rang.
+
+</Hint>
+
+<Hint>
+
+Gelijkvormige matrices hebben evenveel onafhankelijke eigenvectoren. Twee matrices die uit dezelfde Jordanblokken bestaan, in een andere volgorde, zijn gelijkvormig: een permutatiematrix (permutation matrix) $M$ zet de blokken in een andere volgorde.
+
+</Hint>
+
+<Answer id="p5-c-k1" label="Onafhankelijke eigenvectoren van $K_1$:" value="2" tolerance="0.01" calc="p5-c-k1" />
+
+<Answer id="p5-c-k3" label="Onafhankelijke eigenvectoren van $K_3$:" value="1" tolerance="0.01" calc="p5-c-k3" />
+
+<Answer id="p5-c-sim" label="Welke bewering is waar?"
+  choices={["Alle drie zijn ze gelijkvormig met elkaar", "$K_1$ en $K_3$ zijn gelijkvormig, maar $K_2$ niet", "$K_1$ en $K_2$ zijn gelijkvormig, en $K_3$ niet", "Geen twee van de drie matrices zijn gelijkvormig"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Tel de blokken: elk Jordanblok brengt één eigenvector mee.
+
+<Step title="Rangen">
+
+$K_1 - 7I$ en $K_2 - 7I$ hebben elk één enkele één, dus rang 1 en een nulruimte van dimensie $3 - 1 = 2$: elk twee eigenvectoren. $K_3 - 7I$ heeft twee enen in verschillende rijen en kolommen, rang 2 en een nulruimte van dimensie 1: één eigenvector, $(1, 0, 0)$.
+
+</Step>
+
+<Step title="Blokken">
+
+$K_1$ is een blok van $2 \times 2$ gevolgd door een blok van $1 \times 1$; $K_2$ is een blok van $1 \times 1$ gevolgd door een blok van $2 \times 2$; $K_3$ is één blok van $3 \times 3$. Als je de basisvectoren herordent als $(e_2, e_3, e_1)$, met de permutatiematrix $M$ waarvan de kolommen $e_2$, $e_3$, $e_1$ zijn, wordt $K_2$ de matrix $K_1$: $M^{-1}K_2M = K_1$. $K_3$ heeft een ander aantal eigenvectoren dan beide, dus ze is met geen van beide gelijkvormig.
+
+</Step>
+
+<Step title="Controle">
+
+Dit is de waarschuwing van het college op kleinere schaal: de eigenwaarden alleen beslissen niet over gelijkvormigheid. Voor de $4 \times 4$-matrices van het college was zelfs het aantal eigenvectoren niet genoeg, en beslisten de blokgrootten: $3 + 1$ tegen $2 + 2$ (transcript van college 28, pagina's 17–20). Hier zijn de blokgrootten $2 + 1$ en $1 + 2$ hetzelfde, en is $3$ anders.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Verander nu één element van een Jordanblok met een klein getal $\varepsilon > 0$:
+
+<Formula label="Een matrix die er dichtbij ligt" tex="A_\varepsilon = \begin{pmatrix} 5 & 1 \\ \varepsilon & 5 \end{pmatrix}" cite="mit" at="Problem 5(d) (our own problem)" />
+
+Bepaal haar grootste eigenwaarde als formule in $\varepsilon$, en ga na of $A_\varepsilon$ diagonaliseerbaar (diagonalisable) is voor $\varepsilon = 10^{-6}$.
+
+<Hint>
+
+Schrijf $\det(A_\varepsilon - \lambda I) = 0$ uit en los op naar $\lambda - 5$.
+
+</Hint>
+
+<Answer id="p5-d-lam" label="De grootste eigenwaarde is" expr="5 + sqrt(eps)"
+  vars={{ eps: [0.0001, 0.5] }} names={{ eps: "\\varepsilon" }}
+  mistakes={[
+    { expr: "5 + eps", hint: "De determinant geeft (λ − 5)² = ε: de eigenwaarde verschuift met de wortel uit ε, en die is veel groter dan ε als ε klein is." },
+    { expr: "5 + eps/2", hint: "De determinant geeft (λ − 5)² = ε, een kwadraat, geen lineaire vergelijking in λ." }
+  ]} />
+
+<Answer id="p5-d-diag" label="Is $A_\varepsilon$ diagonaliseerbaar voor $\varepsilon = 10^{-6}$?"
+  choices={["Ja, want haar twee eigenwaarden verschillen", "Nee, want ze ligt nog te dicht bij het Jordanblok"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een kleine verandering in één element splitst de herhaalde eigenwaarde, en twee verschillende eigenwaarden betekenen twee eigenvectoren.
+
+<Step title="De eigenwaarden">
+
+<Formula label="Eigenwaarden van de matrix die er dichtbij ligt" tex="\det(A_\varepsilon - \lambda I) = (5 - \lambda)^2 - \varepsilon = 0, \qquad \lambda = 5 \pm \sqrt\varepsilon" cite="mit" at="Problem 5(d) (our own solution)" />
+
+</Step>
+
+<Step title="Diagonaliseerbaar">
+
+Voor $\varepsilon = 10^{-6}$ zijn de eigenwaarden $5.001$ en $4.999$. Ze verschillen, dus $A_\varepsilon$ heeft twee onafhankelijke eigenvectoren en haar Jordannormaalvorm is de diagonaalmatrix $\operatorname{diag}(5.001, 4.999)$, geen Jordanblok. Een verandering van één miljoenste deel in één element veranderde $J$ volledig: daarom noemt Strang de Jordannormaalvorm numeriek geen goede zaak (transcript van college 28, pagina 15).
+
+</Step>
+
+<Step title="Controle">
+
+Bij $\varepsilon = 0$ geeft de formule twee keer $5$: het Jordanblok is terug. De eigenwaarden tellen nog steeds op tot het spoor $10$, en hun product $25 - \varepsilon$ is de determinant.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="De SVD van een vierkante matrix" points={16}>
+
+Bepaal de singulierewaardenontbinding van
+
+<Formula label="Een vierkante matrix" tex="A = \begin{pmatrix} 6 & 2 \\ -7 & 6 \end{pmatrix}" cite="mit" at="Problem 6 (our own problem)" />
+
+<Part label="a" points={6}>
+
+Bereken $A^TA$ en bepaal de singuliere waarden $\sigma_1 \geq \sigma_2$.
+
+<Hint>
+
+De elementen van $A^TA$ zijn de inproducten van de kolommen van $A$ met elkaar.
+
+</Hint>
+
+<Hint>
+
+De eigenwaarden van $A^TA$ volgen uit haar spoor en haar determinant. De singuliere waarden zijn hun positieve vierkantswortels.
+
+</Hint>
+
+<Answer id="p6-a-off" label="Het element van $A^TA$ buiten de diagonaal is" value="-30" tolerance="0.01" calc="p6-a-off" />
+
+<Answer id="p6-a-s1" label="$\sigma_1 =$" value="10" tolerance="0.01" calc="p6-a-s1" />
+
+<Answer id="p6-a-s2" label="$\sigma_2 =$" value="5" tolerance="0.01" calc="p6-a-s2" />
+
+<Solution>
+
+**Het idee.** $A^TA = V\Sigma^T\Sigma V^T$: de eigenwaarden van $A^TA$ zijn de $\sigma^2$'s.
+
+<Step title="$A^TA$">
+
+De kolommen van $A$ zijn $(6, -7)$ en $(2, 6)$, dus
+
+<Formula label="$A^TA$ voor deze matrix" tex="A^TA = \begin{pmatrix} 36 + 49 & 12 - 42 \\ 12 - 42 & 4 + 36 \end{pmatrix} = \begin{pmatrix} 85 & -30 \\ -30 & 40 \end{pmatrix}" cite="reading3" at="pp. 6–8 (the method; the numbers are our own)" />
+
+</Step>
+
+<Step title="Haar eigenwaarden">
+
+Het spoor is $125$ en de determinant $3400 - 900 = 2500$, dus $\lambda^2 - 125\lambda + 2500 = 0$ en $\lambda = (125 \pm 75)/2 = 100$ of $25$. De singuliere waarden zijn $\sigma_1 = \sqrt{100} = 10$ en $\sigma_2 = \sqrt{25} = 5$.
+
+</Step>
+
+<Step title="Controle">
+
+$100 + 25 = 125$ en $100 \cdot 25 = 2500$. Onderdeel (d) geeft nog een controle via $\det A$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal de eigenvector $v_1$ van $A^TA$ met lengte één bij $\sigma_1^2$ (neem zijn tweede element positief), en daarna $u_1$.
+
+<Hint>
+
+$v_1$ ligt in de nulruimte van $A^TA - \sigma_1^2I$.
+
+</Hint>
+
+<Hint>
+
+Het teken van een eigenvector van $AA^T$ ligt door die matrix niet vast. Haal $u_1$ in plaats daarvan uit $v_1$, zodat de twee tekens bij elkaar passen.
+
+</Hint>
+
+<Answer id="p6-b-v1" label="$v_1 =$"
+  choices={["de eenheidsvector langs $(2, -1)$", "de eenheidsvector langs $(1, 2)$", "de eenheidsvector langs $(-2, 1)$", "de eenheidsvector langs $(-1, -2)$"]} answer={2} />
+
+<Answer id="p6-b-u1" label="$u_1 =$"
+  choices={["de eenheidsvector langs $(2, -1)$", "de eenheidsvector langs $(1, -2)$", "de eenheidsvector langs $(-2, -1)$", "de eenheidsvector langs $(-1, 2)$"]} answer={3} />
+
+<Solution>
+
+**Het idee.** De $v$'s zijn eigenvectoren van $A^TA$, en $Av_1 = \sigma_1u_1$ geeft $u_1$ met het juiste teken.
+
+<Step title="$v_1$ en $v_2$">
+
+$A^TA - 100I = \begin{pmatrix} -15 & -30 \\ -30 & -60 \end{pmatrix}$: haar rijen zeggen dat $v_1$ een veelvoud is van $(2, -1)$; met zijn tweede element positief is $v_1 = (-2, 1)/\sqrt5$. De andere eigenvector staat er loodrecht op: $v_2 = (1, 2)/\sqrt5$, en inderdaad is $A^TA(1, 2) = (85 - 60, -30 + 80) = (25, 50) = 25(1, 2)$.
+
+</Step>
+
+<Step title="$u_1$ en $u_2$">
+
+<Formula label="De $u$'s uit de $v$'s" tex="u_1 = \frac{Av_1}{\sigma_1} = \frac{1}{10\sqrt5}\begin{pmatrix} -12 + 2 \\ 14 + 6 \end{pmatrix} = \frac{1}{\sqrt5}\begin{pmatrix} -1 \\ 2 \end{pmatrix}, \qquad u_2 = \frac{Av_2}{\sigma_2} = \frac{1}{5\sqrt5}\begin{pmatrix} 10 \\ 5 \end{pmatrix} = \frac{1}{\sqrt5}\begin{pmatrix} 2 \\ 1 \end{pmatrix}" cite="reading3" at="pp. 3–4 (Av = σu; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+$u_1$ en $u_2$ zijn loodrechte eenheidsvectoren (unit vectors), en ze zijn eigenvectoren van $AA^T$ (onderdeel (c)). Maar $(1, -2)/\sqrt5$, het tegengestelde van $u_1$, is net zo goed een eigenvector van $AA^T$: die nemen bij deze $v_1$ zou het verkeerde teken geven in $U\Sigma V^T$, de puzzel van Strang in het college (transcript van college 29, pagina's 12–13). Ten slotte is $U\Sigma V^T = 10u_1v_1^T + 5u_2v_2^T = 2\begin{pmatrix} 2 & -1 \\ -4 & 2 \end{pmatrix} + \begin{pmatrix} 2 & 4 \\ 1 & 2 \end{pmatrix} = \begin{pmatrix} 6 & 2 \\ -7 & 6 \end{pmatrix} = A$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Wat is de grootste eigenwaarde van $AA^T$?
+
+<Hint>
+
+$AA^T = U\Sigma\Sigma^TU^T$. Je kunt $AA^T$ ook uit de rijen van $A$ berekenen.
+
+</Hint>
+
+<Answer id="p6-c" label="De grootste eigenwaarde van $AA^T$ is" value="100" tolerance="0.01" calc="p6-c" />
+
+<Solution>
+
+**Het idee.** $AA^T$ en $A^TA$ hebben dezelfde eigenwaarden die niet nul zijn: de $\sigma^2$'s.
+
+<Step title="De eigenwaarde">
+
+<Formula label="$AA^T$ voor deze matrix" tex="AA^T = \begin{pmatrix} 36 + 4 & -42 + 12 \\ -42 + 12 & 49 + 36 \end{pmatrix} = \begin{pmatrix} 40 & -30 \\ -30 & 85 \end{pmatrix} = U\Sigma\Sigma^TU^T" cite="reading3" at="p. 10 (AAᵀ removes V; the numbers are our own)" />
+
+Haar spoor is $125$ en haar determinant $3400 - 900 = 2500$, hetzelfde als bij $A^TA$, dus haar eigenwaarden zijn weer $100$ en $25$. De grootste is $\sigma_1^2 = 100$.
+
+</Step>
+
+<Step title="Controle">
+
+$AA^Tu_1 = \frac{1}{\sqrt5}(-40 - 60, 30 + 170) = \frac{1}{\sqrt5}(-100, 200) = 100\,u_1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Toon aan dat voor elke $2 \times 2$-matrix geldt dat $\sigma_1\sigma_2 = |\det A|$, en controleer het voor deze $A$.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Neem de determinant van beide leden van $A = U\Sigma V^T$. Wat kan de determinant van een orthogonale matrix zijn?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Orthogonale factoren hebben determinant $\pm 1$, dus alleen $\Sigma$ verandert de grootte van de determinant.
+
+<Step title="De determinanten">
+
+Uit $Q^TQ = I$ volgt $(\det Q)^2 = 1$ voor elke orthogonale $Q$, dus $\det U = \pm 1$ en $\det V^T = \pm 1$. Dan
+
+<Formula label="Determinant uit de SVD" tex="|\det A| = |\det U|\,|\det\Sigma|\,|\det V^T| = \sigma_1\sigma_2" cite="mit" at="Problem 6(d) (our own solution)" />
+
+</Step>
+
+<Step title="Controle voor deze $A$">
+
+$\det A = 36 + 14 = 50$ en $\sigma_1\sigma_2 = 10 \cdot 5 = 50$. (Hier is $\det U = \frac15(-1 - 4) = -1$ en $\det V^T = \frac15(-4 - 1) = -1$, en hun product $+1$ past bij $\det A = +50$.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="De SVD van een rechthoekige matrix van rang één" points={12}>
+
+Neem voor een reëel getal $c > 0$ de $2 \times 3$-matrix
+
+<Formula label="Een matrix van rang één" tex="A = \begin{pmatrix} 1 & 2 & 2 \\ c & 2c & 2c \end{pmatrix}" cite="mit" at="Problem 7 (our own problem)" />
+
+<Part label="a" points={4}>
+
+Bepaal haar enige singuliere waarde die niet nul is, $\sigma_1$, als formule in $c$.
+
+<Hint>
+
+Elke rij is een veelvoud van $(1, 2, 2)$ en elke kolom een veelvoud van $(1, c)$: $A$ is één kolom maal één rij. Wat zijn $v_1$ en $u_1$?
+
+</Hint>
+
+<Hint>
+
+Bereken $Av_1$ voor de eenheidsvector $v_1$ langs $(1, 2, 2)$, en neem de lengte ervan.
+
+</Hint>
+
+<Answer id="p7-a" label="$\sigma_1 =$" expr="3*sqrt(1 + c^2)"
+  vars={{ c: [0.5, 4] }} names={{ c: "c" }}
+  mistakes={[
+    { expr: "3*(1 + c)", hint: "De lengte van (1, c) is de wortel uit 1 + c², niet 1 + c." },
+    { expr: "9*(1 + c^2)", hint: "Dat is σ₁², de eigenwaarde van AᵀA die niet nul is. De singuliere waarde is de wortel daaruit." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Voor een matrix die één kolom maal één rij is, liggen de bases vast: $v_1$ langs de rij, $u_1$ langs de kolom.
+
+<Step title="Eén kolom maal één rij">
+
+$A = \begin{pmatrix} 1 \\ c \end{pmatrix}\begin{pmatrix} 1 & 2 & 2 \end{pmatrix}$. De rijruimte is de lijn door $(1, 2, 2)$, met lengte $3$, dus $v_1 = (1, 2, 2)/3$. Dan
+
+<Formula label="De singuliere waarde" tex="Av_1 = \frac{1 + 4 + 4}{3}\begin{pmatrix} 1 \\ c \end{pmatrix} = 3\begin{pmatrix} 1 \\ c \end{pmatrix} = 3\sqrt{1 + c^2}\;u_1, \qquad u_1 = \frac{(1, c)}{\sqrt{1 + c^2}}" cite="reading3" at="pp. 13–16 (a rank-one example; the numbers are our own)" />
+
+Dus $\sigma_1 = 3\sqrt{1 + c^2}$.
+
+</Step>
+
+<Step title="Controle">
+
+$A^TA = (1 + c^2)\begin{pmatrix} 1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4 \end{pmatrix}$ heeft rang één, dus haar enige eigenwaarde die niet nul is, is haar spoor, $9(1 + c^2) = \sigma_1^2$. Voor $c = 2$ is $\sigma_1 = 3\sqrt5 \approx 6.708$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Neem nu $c = 2$. Wat zijn de dimensies van de nulruimte van $A$ en van de linkernulruimte (de nulruimte van $A^T$)?
+
+<Hint>
+
+$A$ is $2 \times 3$ met rang $r = 1$. De SVD geeft $n - r$ vectoren $v$ voor de ene nulruimte en $m - r$ vectoren $u$ voor de andere.
+
+</Hint>
+
+<Answer id="p7-b-null" label="Dimensie van de nulruimte:" value="2" tolerance="0.01" calc="p7-b-null" />
+
+<Answer id="p7-b-left" label="Dimensie van de linkernulruimte:" value="1" tolerance="0.01" calc="p7-b-left" />
+
+<Solution>
+
+**Het idee.** De vier deelruimten (subspaces) hebben de dimensies $r$, $r$, $n - r$ en $m - r$, en de SVD geeft van elk een orthonormale basis.
+
+<Step title="Tellen">
+
+Hier is $m = 2$, $n = 3$ en $r = 1$. De nulruimte (in $\mathbf{R}^3$) heeft dimensie $3 - 1 = 2$, gevuld door $v_2$ en $v_3$; de linkernulruimte (in $\mathbf{R}^2$) heeft dimensie $2 - 1 = 1$, gevuld door $u_2$ (transcript van college 29, pagina's 17–18).
+
+</Step>
+
+<Step title="Controle">
+
+$u_2$ moet loodrecht staan op $u_1 = (1, 2)/\sqrt5$, dus $u_2 = (2, -1)/\sqrt5$, en inderdaad is $A^Tu_2 = \frac{1}{\sqrt5}(2 - 2, 4 - 4, 4 - 4) = 0$. De twee dimensies in elke ruimte tellen op: $1 + 2 = 3$ en $1 + 1 = 2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Welk paar vectoren zou $v_2$ en $v_3$ kunnen zijn in de SVD van $A$ voor $c = 2$?
+
+<Hint>
+
+$v_2$ en $v_3$ moeten elk loodrecht staan op de rijruimte, en ook loodrecht op elkaar, met lengte één.
+
+</Hint>
+
+<Answer id="p7-c" label="$v_2$ en $v_3$:"
+  choices={["eenheidsvectoren langs $(2, -1, 0)$ en $(2, 4, -5)$", "eenheidsvectoren langs $(2, -1, 0)$ en $(-2, -2, 3)$", "eenheidsvectoren langs $(1, 2, 2)$ en $(2, -1, 0)$", "eenheidsvectoren langs $(2, -1, 0)$ en $(0, 1, -1)$"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Controleer elk paar: beide vectoren loodrecht op $(1, 2, 2)$, loodrecht op elkaar, en met lengte één.
+
+<Step title="De voorwaarden">
+
+<Formula label="Het juiste paar" tex="(1, 2, 2) \cdot (2, -1, 0) = 0, \quad (1, 2, 2) \cdot (2, 4, -5) = 2 + 8 - 10 = 0, \quad (2, -1, 0) \cdot (2, 4, -5) = 4 - 4 = 0" cite="mit" at="Problem 7(c) (our own solution)" />
+
+De lengten zijn $\sqrt5$ en $\sqrt{4 + 16 + 25} = \sqrt{45}$, dus de geschaalde vectoren zijn eenheidsvectoren. In de andere paren: $(-2, -2, 3)$ ligt in de nulruimte, maar heeft inproduct $-4 + 2 = -2$ met $(2, -1, 0)$; $(1, 2, 2)/3$ is $v_1$ zelf, in de rijruimte; en $(0, 1, -1)$ ligt in de nulruimte, maar heeft inproduct $-1$ met $(2, -1, 0)$.
+
+</Step>
+
+<Step title="Controle">
+
+De derde vector van een orthonormale basis van $\mathbf{R}^3$ is het uitproduct (cross product) van de andere twee: $(1, 2, 2) \times (2, -1, 0) = (0 + 2, 4 - 0, -1 - 4) = (2, 4, -5)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Is voor $c = 2$ de $3 \times 3$-matrix $A^TA$ positief definiet?
+
+<Hint>
+
+Positief definiet vraagt $x^TA^TAx = \|Ax\|^2 > 0$ voor elke $x$ die niet nul is. Gebruik onderdeel (b): is dat hier zo?
+
+</Hint>
+
+<Answer id="p7-d" label="$A^TA$ is positief definiet:"
+  choices={["Ja, want ze is symmetrisch en haar diagonaalelementen zijn allemaal positief", "Nee, want $Ax = 0$ voor een zekere $x$ die niet nul is"]} answer={1} />
+
+<Solution>
+
+**Het idee.** $A^TA$ is positief definiet precies als de kolommen van $A$ onafhankelijk zijn (rang $n$).
+
+<Step title="Het criterium">
+
+De rang is $1 < 3 = n$, dus de kolommen van $A$ zijn afhankelijk. Voor $x = (2, -1, 0)$ is $Ax = 0$ en $x^TA^TAx = \|Ax\|^2 = 0$ met $x \neq 0$. Dus $A^TA$ is alleen positief semidefiniet (positive semidefinite; transcript van college 28, pagina's 4–5).
+
+</Step>
+
+<Step title="Controle">
+
+De eigenwaarden van $A^TA$ zijn $\sigma_1^2 = 45$, $0$ en $0$: twee nullen. Een symmetrische matrix met positieve diagonaalelementen hoeft niet positief definiet te zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

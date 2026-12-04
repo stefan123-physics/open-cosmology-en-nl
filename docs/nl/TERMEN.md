@@ -3545,6 +3545,23 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | discrete cosine transform / DC vector | de discrete cosinustransformatie / de DC-vector | | change-of-basis-compression |
 | frame (video) | het beeld | "(frame)" at first use | change-of-basis-compression |
 
+## Additions (Account A, 2026-12-04, 18.06 Lecture 33 and Problem Sets 9 and 10)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| two-sided / left / right inverse | de tweezijdige / linker- / rechterinverse; eenzijdige inverse | | left-right-inverses-pseudoinverse |
+| one-to-one | één-op-één | | left-right-inverses-pseudoinverse |
+| kills (a vector) | beeldt af op nul | | left-right-inverses-pseudoinverse |
+| spectral decomposition; spectral sum | de spectrale ontbinding; de spectrale som | | 18-06-problem-set-9 |
+| unit eigenvector | de eenheidseigenvector | | 18-06-problem-set-9 |
+| borderline value | de grenswaarde | kept apart from "het grensgeval" | 18-06-problem-set-9 |
+| longer / shorter axis | de langere / kortere as | "de lange / korte as" stays for major/minor axis | 18-06-problem-set-9 |
+| saddle point; indefinite | het zadelpunt; indefiniet | | 18-06-problem-set-9 |
+| device (a trick) | de kunstgreep | | 18-06-problem-set-9 |
+| shift (to A − sI) | verschuiven naar | matches "de verschuiving" | 18-06-problem-set-9 |
+| Fourier matrix for four points; root of unity | de Fouriermatrix voor vier punten; de eenheidswortel | | 18-06-problem-set-10 |
+| outer product | het uitproduct | | 18-06-problem-set-10 |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
