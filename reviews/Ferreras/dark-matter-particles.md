@@ -65,3 +65,7 @@ All formula citations check out against the printed page headers: Eq. (6.1) p. 1
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - Every <Formula> on the page agrees with the printed equation.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths in flashcard 2 ("$\Gamma \propto G_F^2T^5$ falls below $H \propto T^2$ at $T \approx 1$ MeV"; the calcs `shown` string follows), and "Harrison–Zel'dovich" spelled with its apostrophe. The Dutch page has the same change. No number changed.

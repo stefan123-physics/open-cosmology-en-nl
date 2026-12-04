@@ -1,0 +1,915 @@
+---
+translatedFrom: "99b9734bc7d4"
+status: reviewed
+title: "Opgavenset 4: thermische geschiedenis, relicten en groei in het stralingstijdperk"
+summary: "Zeven opgaven over het hete vroege heelal: de achtergronden van fotonen en neutrino's, hoe gas afkoelt als het heelal uitdijt, een schatting van de ontkoppeling (decoupling) met Thomsonverstrooiing (Thomson scattering), aantaldichtheden (number densities) en energiedichtheden (energy densities) van relativistische deeltjes, de relictdichtheid (relic density) van een heet relict (hot relic), de fotonen die de vorming van deuterium uitstellen, en de groei van storingen (perturbations) in de donkere materie (dark matter) in het stralingstijdperk (radiation era)."
+---
+
+Deze set oefent hoofdstuk 5 van Ignacio Ferreras, *Fundamentals of Dark Matter* (UCL Press, 2025, met de licentie CC BY-NC 4.0), "The Big Bang and dark matter". De site behandelt dat hoofdstuk in lessen van andere cursussen: [zwartelichaamsstraling (black-body radiation)](/courses/8-286/black-body-radiation), [neutrino's en het tellen van deeltjessoorten (particle species)](/courses/8-286/neutrinos-and-particle-counting), [het stralingsgedomineerde (radiation-dominated) heelal](/courses/8-286/radiation-dominated-universe) en [de temperatuur en de ontkoppeling](/courses/8-286/temperature-and-decoupling) uit 8.286, en [uitvriezen (freeze-out)](/courses/8-902/dark-matter-freeze-out), [oerknalnucleosynthese (Big Bang nucleosynthesis)](/courses/8-902/big-bang-nucleosynthesis), [waarom structuurvorming koude donkere materie (cold dark matter) nodig heeft](/courses/8-902/why-cold-dark-matter) en [lineaire storingen](/courses/8-902/linear-perturbations) uit 8.902. De set gebruikt alle zeven genummerde opgaven van het hoofdstuk, 5.1 tot en met 5.7, in de volgorde van het boek. De opgaven zijn in onze eigen woorden herschreven; het boek drukt geen uitwerkingen af, dus de hints, de uitwerkingen en de antwoordvakken zijn van ons. Waar het boek een getal of een conventie openlaat, kiezen we er een en zeggen we dat ("onze keuze", "onze lezing"); onderdelen die verder gaan dan het boek, zijn gemarkeerd met "(onze toevoeging)".
+
+Het uitvriezen van een zwaar, koud deeltje (een WIMP) laten we over aan de volgende set. Opgave 5.5 hier gaat over een deeltje dat nog relativistisch was toen het ontkoppelde: een heet relict.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Opgave 5.6 vraagt ook een nulpuntzoeker (root finder): een rekenmachine, een spreadsheet of een paar regels Python volstaat. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat; typ decimale getallen, bijvoorbeeld `0,25` of `1,2e5`, in de eenheid die het vak noemt. Een formulevak accepteert een uitdrukking in de letters die het noemt, bijvoorbeeld `a*b/c` of `sqrt(a)/b^2`; typ `^` voor machten.
+
+Het boek geeft geen punten: de punten zijn van ons, 100 in totaal (15, 10, 15, 15, 20, 15 en 10 voor de zeven opgaven), en ook elke verdeling over de onderdelen is van ons. Onderdelen die je iets laten aantonen of bespreken, hebben geen vak: open de uitwerking en beoordeel jezelf. Als je vastzit, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van het boek. $T$ is een temperatuur, $k_B$ de constante van Boltzmann (Boltzmann's constant), $\hbar$ de gereduceerde constante van Planck (reduced Planck constant) en $c$ de lichtsnelheid (speed of light); het boek stelt vaak $\hbar = c = k_B = 1$, en we schrijven de constanten overal uit waar een getal in SI-eenheden gevraagd wordt. $g$ is het aantal inwendige toestanden (internal states) van een deeltjessoort, hier spintoestanden (spin states), geteld zonder de fermionfactoren $\tfrac78$ en $\tfrac34$, die het boek apart schrijft. (De lessen van 8.286 nemen die factoren op in hun $g$; de uitkomsten zijn dezelfde.) $z$ is de roodverschuiving (redshift), $a$ de schaalfactor (scale factor), die vandaag 1 is, $H$ de Hubbleparameter (Hubble parameter) en $\zeta(3) \approx 1.202$ de waarde van de zetafunctie van Riemann (Riemann zeta function) bij 3.
+
+Constanten (CODATA 2018): $k_B = 1.380649 \times 10^{-23}$ J/K, $\hbar = 1.054572 \times 10^{-34}$ J s, $c = 2.997925 \times 10^8$ m/s, $G = 6.67430 \times 10^{-11}$ m³ kg⁻¹ s⁻², de protonmassa (proton mass) $m_p = 1.672622 \times 10^{-27}$ kg, de Thomsondoorsnede (Thomson cross-section) $\sigma_T = 6.652459 \times 10^{-29}$ m² (de "0,67 barn" van het boek, pagina 112), 1 eV $= 1.602177 \times 10^{-19}$ J, en 1 Mpc $= 3.0857 \times 10^{22}$ m. De kritieke dichtheid (critical density) is $\rho_c = 3H_0^2/8\pi G = 1.8783 \times 10^{-26}\,h^2$ kg/m³, waarin $H_0 = 100h$ km/s/Mpc; als energiedichtheid is $\rho_c c^2 = 10{,}537\,h^2$ eV/cm³.
+
+## Opgave 5.1
+
+<Exercise id="e1" title="Fotonen en neutrino's in de kosmische achtergrond" points={15} mit="Exercise 5.1">
+
+Behandel de kosmische achtergrondstraling (cosmic microwave background) als zwartelichaamsstraling bij $T = 2.73$ K, met de spectrale radiantie (spectral radiance), het vermogen per oppervlakte-eenheid, per eenheid van ruimtehoek (solid angle) en per frequentie-eenheid, gegeven door de stralingswet van Planck (Planck's law):
+
+<Formula label="Stralingswet van Planck voor de spectrale radiantie" tex="B(\nu; T) = \frac{2h\nu^3}{c^2}\,\frac{1}{\exp(h\nu/k_BT) - 1}" cite="mit" at="eq. (5.4), p. 106" />
+
+waarin $h = 2\pi\hbar$ en $\nu$ de frequentie is. Bepaal de aantaldichtheid en de energiedichtheid van de fotonen, en vergelijk ze met de kosmische neutrinoachtergrond (cosmic neutrino background): $N_\nu = 3$ neutrinofamilies (neutrino families) bij $T_{\nu,0} = 1.95$ K (opgave 5.1 uit het boek, pagina 106).
+
+<Part label="A" points={5}>
+
+Wat is de aantaldichtheid $n_\gamma$ van de achtergrondfotonen vandaag, in fotonen per cm³ (tolerantie 1%)?
+
+<Hint>
+
+Straling die in elke richting hetzelfde is, heeft een energiedichtheid $\frac{4\pi}{c}B\,d\nu$ in het frequentie-interval $d\nu$. Deel door de energie $h\nu$ van één foton om fotonen te tellen.
+
+</Hint>
+
+<Hint>
+
+Met $x = h\nu/k_BT$ wordt de integraal $\int_0^\infty x^2\,dx/(e^x - 1) = 2\zeta(3)$.
+
+</Hint>
+
+<Answer id="e1-ng" label="$n_\gamma$ in cm⁻³:" value="413" tolerance="1%" calc="e1-ng" />
+
+<Solution>
+
+**Het idee.** Zet de radiantie om in een energiedichtheid per frequentie-eenheid, deel door de fotonenergie en integreer over alle frequenties.
+
+<Step title="Van radiantie naar aantaldichtheid">
+
+Elke frequentieband bevat de energiedichtheid $(4\pi/c)B\,d\nu$, dus het aantal fotonen per volume-eenheid is
+
+<Formula label="Aantaldichtheid van fotonen uit de stralingswet van Planck" tex="n_\gamma = \frac{4\pi}{c}\int_0^\infty \frac{B(\nu;T)}{h\nu}\,d\nu = 8\pi\left(\frac{k_BT}{hc}\right)^3\int_0^\infty\frac{x^2\,dx}{e^x - 1} = \frac{2\zeta(3)}{\pi^2}\left(\frac{k_BT}{\hbar c}\right)^3" cite="mit" at="Exercise 5.1, p. 106 (our own solution)" />
+
+waarbij we $8\pi/(2\pi)^3 \times 2\zeta(3) = 2\zeta(3)/\pi^2$ gebruiken.
+
+</Step>
+
+<Step title="Het getal">
+
+$k_BT/\hbar c = 1192.2$ m⁻¹ bij 2,73 K, dus $(k_BT/\hbar c)^3 = 1.6945 \times 10^9$ m⁻³ en $n_\gamma = 0.24359 \times 1.6945 \times 10^9$ m⁻³ $= 4.128 \times 10^8$ m⁻³ $= 413$ fotonen per cm³.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dit is de formule uit de les [zwartelichaamsstraling](/courses/8-286/black-body-radiation) met $g = 2$ polarisaties (polarisations) van het foton: $n = 2\,\zeta(3)/\pi^2\,(k_BT/\hbar c)^3$. Elke kubieke centimeter van het heelal bevat ongeveer vierhonderd CMB-fotonen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={4}>
+
+Wat is de energiedichtheid $\rho_\gamma$ van de fotonen vandaag, in eV per cm³ (tolerantie 2%)?
+
+<Hint>
+
+Integreer nu de energie zelf: $\int_0^\infty x^3\,dx/(e^x - 1) = \pi^4/15$.
+
+</Hint>
+
+<Answer id="e1-rg" label="$\rho_\gamma$ in eV/cm³:" value="0.262" tolerance="2%" calc="e1-rg" />
+
+<Solution>
+
+**Het idee.** Dezelfde integraal, met één macht van $x$ meer.
+
+<Step title="De energiedichtheid">
+
+<Formula label="Energiedichtheid van fotonen" tex="\rho_\gamma = \frac{4\pi}{c}\int_0^\infty B(\nu;T)\,d\nu = \frac{\pi^2}{15}\,k_BT\left(\frac{k_BT}{\hbar c}\right)^3" cite="mit" at="Exercise 5.1, p. 106 (our own solution)" />
+
+$\rho_\gamma = 0.65797 \times (3.7692 \times 10^{-23}\ \text{J}) \times 1.6945 \times 10^9$ m⁻³ $= 4.202 \times 10^{-14}$ J/m³ $= 0.262$ eV/cm³.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De gemiddelde energie per foton is $\rho_\gamma/n_\gamma = 6.35 \times 10^{-4}$ eV $= 2.70\,k_BT$ (want $k_BT = 2.35 \times 10^{-4}$ eV), de bekende waarde voor een zwart lichaam (black body), $\pi^4/(30\zeta(3)) = 2.70$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={6}>
+
+Elke neutrinofamilie heeft een neutrino en een antineutrino, elk met één spintoestand, dus $g = 1$, zoals het boek op pagina 114 zegt; dit is onze lezing van "3 families". Neutrino's zijn fermionen (fermions). Wat is de totale aantaldichtheid $n_\nu$ van de drie families vandaag, in cm⁻³ (tolerantie 2%)? En wat is de verhouding $\rho_\nu/\rho_\gamma$ van hun energiedichtheid tot die van de fotonen, als je de neutrino's massaloos neemt (tolerantie 1%)?
+
+<Hint>
+
+Voor fermionen is de bezetting (occupation) $1/(e^x + 1)$. De integraal voor het aantal is dan $\tfrac34$ van die voor bosonen (bosons), en de integraal voor de energie $\tfrac78$ ervan (opgave 5.4 vraagt je dat aan te tonen).
+
+</Hint>
+
+<Hint>
+
+Tel de toestanden: drie families, elk met twee deeltjes, elk met één spintoestand. Vergelijk met de twee polarisaties van het foton.
+
+</Hint>
+
+<Answer id="e1-nn" label="$n_\nu$ in cm⁻³:" value="338" tolerance="2%" calc="e1-nn" />
+
+<Answer id="e1-ratio" label="$\rho_\nu/\rho_\gamma$:" value="0.683" tolerance="1%" calc="e1-ratio" />
+
+<Solution>
+
+**Het idee.** De neutrino's vormen een thermisch gas van massaloze fermionen met in totaal zes toestanden, bij een lagere temperatuur dan de fotonen.
+
+<Step title="Aantaldichtheid">
+
+<Formula label="Aantaldichtheid van neutrino's, drie families" tex="n_\nu = 3 \times 2 \times \frac34\,\frac{\zeta(3)}{\pi^2}\left(\frac{k_BT_{\nu,0}}{\hbar c}\right)^3 = \frac94\left(\frac{T_{\nu,0}}{T}\right)^3 n_\gamma" cite="mit" at="Exercise 5.1, p. 106 (our own solution)" />
+
+$(1.95/2.73)^3 = 0.3644$, dus $n_\nu = 2.25 \times 0.3644 \times 412.8$ cm⁻³ $= 338$ cm⁻³, ongeveer 113 per familie.
+
+</Step>
+
+<Step title="Energiedichtheid">
+
+<Formula label="Energiedichtheid van neutrino's ten opzichte van fotonen" tex="\frac{\rho_\nu}{\rho_\gamma} = \frac{3 \times 2 \times \frac78}{2}\left(\frac{T_{\nu,0}}{T}\right)^4" cite="mit" at="Exercise 5.1, p. 106 (our own solution)" />
+
+$(1.95/2.73)^4 = 0.2603$, dus $\rho_\nu/\rho_\gamma = 2.625 \times 0.2603 = 0.683$.
+
+</Step>
+
+<Step title="Contrast en controle">
+
+De neutrinoachtergrond heeft bijna evenveel deeltjes als de fotonachtergrond (338 tegen 413 per cm³), maar slechts twee derde van de energie van de fotonen, omdat elke neutrinotoestand $\tfrac34$ (aantal) of $\tfrac78$ (energie) van een bosontoestand telt en de neutrino's kouder zijn. De temperatuur 1,95 K is $(4/11)^{1/3} \times 2.73$ K, de verhouding die in de [les over neutrino's](/courses/8-286/neutrinos-and-particle-counting) wordt afgeleid; met die exacte verhouding is $\rho_\nu/\rho_\gamma = \tfrac{21}{8}(4/11)^{4/3} = 0.681$, binnen de tolerantie van het vak. (Oscillaties laten zien dat minstens twee van de neutrino's een massa hebben, van orde 0,01 tot 0,1 eV; die zijn vandaag niet meer relativistisch en hun energiedichtheid is groter; de aantaldichtheid is onveranderd.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5.2
+
+<Exercise id="e2" title="Hoe gewone materie afkoelt" points={10} mit="Exercise 5.2">
+
+Het boek leidt uit een adiabatische uitdijing (adiabatic expansion) af hoe de temperatuur van de fotonen daalt in het uitdijende heelal: straling heeft $p \propto T^4$, de adiabatische wet (adiabatic law) $pV^\gamma = $ constant geldt met $\gamma = 4/3$, en het volume groeit als $V \propto a^3$, wat het volgende geeft.
+
+<Formula label="Temperatuur van de fotonen" tex="T \propto a^{-1} \propto 1 + z" cite="mit" at="eq. (5.10), p. 109" />
+
+Pas hetzelfde argument toe op gewone materie (ordinary matter), een ideaal eenatomig gas (ideal monatomic gas) met $p \propto \rho T$, dat geen warmte meer uitwisselt met de fotonen (opgave 5.2 uit het boek, pagina 110).
+
+<Part label="A" points={5}>
+
+Een gas heeft temperatuur $T_d$ bij roodverschuiving $z_d$, het moment waarop het ophoudt warmte uit te wisselen met de fotonen. Wat is zijn temperatuur $T$ bij een latere roodverschuiving $z$? Typ die met `T` voor $T_d$, `w` voor $z_d$ en `z`.
+
+<Hint>
+
+Voor een ideaal gas is de dichtheid $\rho \propto 1/V$, dus $p \propto T/V$. Vul dat in in $pV^\gamma = $ constant.
+
+</Hint>
+
+<Hint>
+
+Een eenatomig gas heeft $\gamma = 5/3$, en $V \propto a^3 \propto (1 + z)^{-3}$.
+
+</Hint>
+
+<Answer id="e2-temp" label="$T =$" expr="T*((1+z)/(1+w))^2"
+  vars={{ T: [100, 1000], z: [0, 20], w: [100, 200] }}
+  names={{ T: "T_d", w: "z_d" }}
+  mistakes={[
+    { expr: "T*(1+z)/(1+w)", hint: "Zo koelt straling af (adiabatische exponent 4/3). Een eenatomig gas heeft γ = 5/3." },
+    { expr: "T*((1+z)/(1+w))^5", hint: "Dat houdt T V^γ constant. Met p ∝ T/V houdt de adiabatische wet p V^γ = constant in plaats daarvan T V^(γ − 1) constant." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De adiabatische wet met de eigen exponent van het gas, uitgedrukt in de temperatuur.
+
+<Step title="De adiabatische invariant">
+
+Met $p \propto \rho T \propto T/V$ is $pV^\gamma \propto TV^{\gamma - 1} = $ constant. Voor $\gamma = 5/3$ is dat $TV^{2/3} = $ constant, en met $V \propto a^3$:
+
+<Formula label="Temperatuur van een ontkoppeld eenatomig gas" tex="T \propto a^{-3(\gamma - 1)} = a^{-2} \propto (1 + z)^2, \qquad T = T_d\left(\frac{1 + z}{1 + z_d}\right)^2" cite="mit" at="Exercise 5.2, p. 110 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dezelfde weg voor straling geeft $T \propto a^{-3(4/3 - 1)} = a^{-1}$, de uitkomst van het boek. Een tweede manier om de wet voor het gas te zien: de impulsen (momenta) van de gasdeeltjes nemen door de roodverschuiving af als $1/a$, en voor niet-relativistische deeltjes verloopt de kinetische energie (kinetic energy), en dus de temperatuur, als het kwadraat van de impuls, $1/a^2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={5}>
+
+(Onze toevoeging.) Stel dat het gas de fotonen volgt, $T = 2.73\ \text{K} \times (1 + z)$, tot $z_d = 150$ (onze keuze), en daarna adiabatisch afkoelt. Wat is de temperatuur van het gas bij $z = 20$, in K (tolerantie 2%)? Vergelijk die met de temperatuur van de fotonen op dat moment.
+
+<Hint>
+
+Bij $z_d$ heeft het gas de temperatuur van de fotonen op dat moment. Gebruik daarna je uitkomst van onderdeel A.
+
+</Hint>
+
+<Answer id="e2-temp20" label="$T$ bij $z = 20$ in K:" value="7.97" tolerance="2%" calc="e2-temp20" />
+
+<Solution>
+
+**Het idee.** Begin bij de temperatuur van de fotonen bij $z_d$ en koel af met het kwadraat van de roodverschuivingsfactor.
+
+<Step title="De temperatuur">
+
+$T_d = 2.73 \times 151 = 412$ K. Dan is $T(z = 20) = 412\ \text{K} \times (21/151)^2 = 412 \times 0.01934$ K $= 7.97$ K.
+
+</Step>
+
+<Step title="Controle en vergelijking">
+
+De fotonen hebben bij $z = 20$ een temperatuur van $2.73 \times 21 = 57.3$ K, ongeveer zeven keer zo warm. Anders gezegd: $T_\text{gas}/T_\gamma = (1 + z)/(1 + z_d) = 21/151 = 0.139$, en $57.3 \times 0.139 = 7.97$ K. In het echte heelal houden een paar vrije elektronen (free electrons) die na de recombinatie (recombination) zijn overgebleven, het gas dicht bij de temperatuur van de fotonen, tot een roodverschuiving van ruwweg honderd of meer; daarna koelt het gas wel sneller af dan de straling, zoals hier, tot de eerste sterren het weer opwarmen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5.3
+
+<Exercise id="e3" title="Een eerste schatting van de ontkoppeling" points={15} mit="Exercise 5.3">
+
+Fotonen blijven aan materie gekoppeld zolang het aantal verstrooiingen per tijdseenheid (scattering rate) van een foton aan vrije elektronen groter is dan het uitdijingstempo (expansion rate) $H$; ze ontkoppelen wanneer dat aantal onder $H$ zakt (vergelijking 5.13 uit het boek, pagina 113). Neem aan dat de ontkoppeling in het materiegedomineerde tijdperk (matter-dominated era) plaatsvindt, en schat haar roodverschuiving. Behandel de gewone materie als volledig geïoniseerde (fully ionised) waterstof en helium, met massafracties (mass fractions) $X = 0.75$ en $Y = 0.25$, een baryondichtheid (baryon density) vandaag van $\Omega_{b,0}h_0^2 = 0.022$ en $h_0 = 0.67$. Onder welke voorwaarden zou de ontkoppeling in plaats daarvan in het stralingsgedomineerde tijdperk plaatsvinden (opgave 5.3 uit het boek, pagina 114)? Neem voor de verstrooiing Thomsonverstrooiing, met de Thomsondoorsnede $\sigma_T$, voor de dichtheid van materie $\Omega_{m,0} = 0.3$ en, voor het materietijdperk, $H = H_0\sqrt{\Omega_{m,0}}\,(1 + z)^{3/2}$ (onze keuzes: de opgave geeft ze niet).
+
+<Part label="A" points={4}>
+
+Wat zou de aantaldichtheid $n_{e,0}$ van de vrije elektronen vandaag zijn, in m⁻³, als het gas nog volledig geïoniseerd was (tolerantie 2%)? Neem voor de massa van een heliumkern $4m_p$ (onze keuze).
+
+<Hint>
+
+Elke waterstofkern levert één elektron per massa $m_p$; elke heliumkern levert twee elektronen per massa $4m_p$.
+
+</Hint>
+
+<Answer id="e3-ne" label="$n_{e,0}$ in m⁻³:" value="0.216" tolerance="2%" calc="e3-ne" />
+
+<Solution>
+
+**Het idee.** Tel de elektronen per massa-eenheid gas, en vermenigvuldig dan met de massadichtheid van de baryonen.
+
+<Step title="Elektronen per massa-eenheid">
+
+Waterstof geeft $X/m_p$ elektronen per massa-eenheid en helium $2 \times Y/(4m_p) = Y/(2m_p)$, dus $n_e = (X + Y/2)\,\rho_b/m_p = 0.875\,\rho_b/m_p$.
+
+</Step>
+
+<Step title="Het getal">
+
+$\rho_{b,0} = 0.022 \times 1.8783 \times 10^{-26}$ kg/m³ $= 4.132 \times 10^{-28}$ kg/m³, dus $n_{e,0} = 0.875 \times 4.132 \times 10^{-28}/1.6726 \times 10^{-27}$ m⁻³ $= 0.216$ m⁻³.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De aantaldichtheid van baryonen (baryons) is $\rho_{b,0}/m_p = 0.247$ m⁻³, en $0.875 \times 0.247 = 0.216$: iets minder dan één elektron per baryon, omdat een heliumkern twee elektronen heeft op vier baryonen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={6}>
+
+Het aantal verstrooiingen per tijdseenheid is $\Gamma = n_e\sigma_Tc$, met $n_e = n_{e,0}(1 + z)^3$ zolang het gas geïoniseerd blijft. Noem $\Gamma_0 = n_{e,0}\sigma_Tc$. Bepaal $1 + z_\text{dec}$, waarbij $\Gamma = H$ in het materietijdperk, als formule: typ `q` voor $\Gamma_0$, `H` voor $H_0$ en `W` voor $\Omega_{m,0}$. Geef daarna het getal $z_\text{dec}$ (tolerantie 2%).
+
+<Hint>
+
+$\Gamma$ groeit naar het verleden toe als $(1 + z)^3$, $H$ slechts als $(1 + z)^{3/2}$. Dus $\Gamma/H$ is een macht van $1 + z$ maal een constante.
+
+</Hint>
+
+<Hint>
+
+$H_0 = 67$ km/s/Mpc is $2.171 \times 10^{-18}$ s⁻¹.
+
+</Hint>
+
+<Answer id="e3-zf" label="$1 + z_\text{dec} =$" expr="(H*sqrt(W)/q)^(2/3)"
+  vars={{ H: [2e-18, 2.4e-18], W: [0.2, 0.4], q: [3e-21, 6e-21] }}
+  names={{ q: "\\Gamma_0", H: "H_0", W: "\\Omega_{m,0}" }}
+  mistakes={[
+    { expr: "(H*sqrt(W)/q)^(3/2)", hint: "De verhouding H₀√Ω/Γ₀ is gelijk aan (1 + z) tot de macht 3/2. Om 1 + z te vinden, verhef je de verhouding tot de macht 2/3, niet 3/2." },
+    { expr: "(H/q)^(2/3)", hint: "Dat is de uitkomst voor een heelal met Ω_m,0 = 1. Met minder materie krijgt het uitdijingstempo een factor √Ω_m,0." },
+    { expr: "(H*sqrt(W)/q)^(1/3)", hint: "Controleer de machten: Γ groeit als (1 + z)³ en H als (1 + z)^(3/2), dus Γ/H groeit als (1 + z)^(3/2)." }
+  ]} />
+
+<Answer id="e3-z" label="$z_\text{dec}$:" value="41.4" tolerance="2%" calc="e3-z" mistakes={[{ value: "62.3", tolerance: "2%", calc: "e3-z-matter-only", hint: "Dat is de uitkomst voor een heelal met Ω_m,0 = 1. Met minder materie krijgt het uitdijingstempo een factor √Ω_m,0." }]} />
+
+<Solution>
+
+**Het idee.** Stel het aantal verstrooiingen per tijdseenheid gelijk aan het uitdijingstempo, en los op naar de roodverschuiving.
+
+<Step title="De voorwaarde">
+
+<Formula label="Ontkoppeling van een volledig geïoniseerd gas in het materietijdperk" tex="\Gamma_0(1 + z)^3 = H_0\sqrt{\Omega_{m,0}}\,(1 + z)^{3/2} \quad\Longrightarrow\quad 1 + z_\text{dec} = \left(\frac{H_0\sqrt{\Omega_{m,0}}}{\Gamma_0}\right)^{2/3}" cite="mit" at="Exercise 5.3, p. 114 (our own solution)" />
+
+</Step>
+
+<Step title="De getallen">
+
+$\Gamma_0 = 0.2162 \times 6.6525 \times 10^{-29} \times 2.9979 \times 10^8$ s⁻¹ $= 4.311 \times 10^{-21}$ s⁻¹, en $H_0\sqrt{0.3} = 1.1893 \times 10^{-18}$ s⁻¹. Hun verhouding is 275,9, en $275.9^{2/3} = 42.4$, dus $z_\text{dec} = 41.4$.
+
+</Step>
+
+<Step title="Controle, en een andere lezing">
+
+Bij $z = 41.4$: $\Gamma = 4.311 \times 10^{-21} \times 42.38^3$ s⁻¹ $= 3.28 \times 10^{-16}$ s⁻¹ en $H = 1.1893 \times 10^{-18} \times 42.38^{1.5}$ s⁻¹ $= 3.28 \times 10^{-16}$ s⁻¹, gelijk. Materie domineert dan inderdaad: de straling is slechts ongeveer 1,3% daarvan ($42.4/3214$, met de roodverschuiving van de gelijkheid uit onderdeel C). Als je een heelal met alleen materie neemt, $\Omega_{m,0} = 1$, krijg je $1 + z_\text{dec} = 63.3$, $z_\text{dec} = 62$: dezelfde orde van grootte.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={5}>
+
+De ontkoppeling vindt in het stralingstijdperk plaats als $\Gamma$ al onder $H$ is gezakt op het moment van de gelijkheid van materie en straling (matter-radiation equality). Neem voor de stralingsdichtheid (radiation density) $\Omega_{r,0}h_0^2 = 4.19 \times 10^{-5}$ (fotonen plus drie neutrinofamilies, uit opgave 5.1), zodat $1 + z_\text{eq} = \Omega_{m,0}/\Omega_{r,0}$, en bij de gelijkheid $H = H_0\sqrt{2\Omega_{m,0}}\,(1 + z_\text{eq})^{3/2}$. Als je $h_0$, $\Omega_{m,0}$ en de samenstelling constant houdt (onze lezing van "onder welke voorwaarden" in het boek), onder welke waarde van $\Omega_{b,0}h_0^2$ zou het gas dan vóór de gelijkheid ontkoppelen (tolerantie 3%)? Vergelijk daarna de hele schatting met de ontkoppeling in het echte heelal.
+
+<Hint>
+
+$\Gamma$ is evenredig met de baryondichtheid. Bereken $\Gamma$ en $H$ bij de gelijkheid voor de baryondichtheid van onderdeel A, en schaal.
+
+</Hint>
+
+<Answer id="e3-obmax" label="grootste $\Omega_{b,0}h_0^2$:" value="4.71e-5" tolerance="3%" calc="e3-obmax" />
+
+<Solution>
+
+**Het idee.** Omdat $\Gamma \propto \Omega_{b,0}h_0^2$, is de voorwaarde $\Gamma(z_\text{eq}) < H(z_\text{eq})$ een bovengrens (upper limit) aan de baryondichtheid.
+
+<Step title="De gelijkheid">
+
+$\Omega_{m,0}h_0^2 = 0.3 \times 0.4489 = 0.1347$, dus $1 + z_\text{eq} = 0.1347/4.19 \times 10^{-5} = 3214$.
+
+</Step>
+
+<Step title="Verstrooiing en uitdijing bij de gelijkheid">
+
+Voor $\Omega_{b,0}h_0^2 = 0.022$: $\Gamma(z_\text{eq}) = 4.311 \times 10^{-21} \times 3214^3$ s⁻¹ $= 1.431 \times 10^{-10}$ s⁻¹, en $H(z_\text{eq}) = 2.171 \times 10^{-18}\sqrt{0.6} \times 3214^{3/2}$ s⁻¹ $= 3.064 \times 10^{-13}$ s⁻¹. $\Gamma$ is 467 keer te groot, dus
+
+<Formula label="Baryondichtheid voor ontkoppeling vóór de gelijkheid" tex="\Omega_{b,0}h_0^2 < 0.022\,\frac{H(z_\text{eq})}{\Gamma(z_\text{eq})} = \frac{0.022}{467} = 4.71 \times 10^{-5}" cite="mit" at="Exercise 5.3, p. 114 (our own solution)" />
+
+</Step>
+
+<Step title="De voorwaarden, en het echte heelal">
+
+In woorden: met ongeveer 470 keer zo weinig vrije elektronen (minder baryonen, of evenveel baryonen die grotendeels neutraal zijn) zouden de fotonen al in het stralingstijdperk vrij door het heelal bewegen. Anders gezegd: de ontkoppeling komt eerder als er minder is om aan te verstrooien of als de uitdijing sneller gaat. In het echte heelal is de baryondichtheid de gemeten waarde, en onze schatting geeft $z \approx 41$, maar dat is niet het moment waarop de CMB vrijkwam. De aanname die niet meer opgaat, is de volledige ionisatie: zodra de temperatuur tot een paar duizend kelvin zakt, binden de elektronen zich aan kernen, daalt $n_e$ veel sneller dan $(1 + z)^3$, en ontkoppelen de fotonen bij $T \approx 3000$ K (de waarde in de les [de temperatuur en de ontkoppeling](/courses/8-286/temperature-and-decoupling)), dat wil zeggen bij $1 + z \approx 3000/2.73$, $z \approx 1100$. De schatting van onderdeel B is het moment waarop de fotonen zouden ontkoppelen van een gas dat nooit recombineerde. Ze laat ook zien waarom de reïonisatie (reionisation) van het gas door de eerste sterren, bij roodverschuivingen onder ongeveer 10, de fotonen er niet opnieuw aan koppelde: tegen die tijd verstrooit zelfs een volledig geïoniseerd gas een foton minder dan één keer per uitdijingstijd (expansion time).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5.4
+
+<Exercise id="e4" title="Aantaldichtheden en energiedichtheden van relativistische deeltjes" points={15} mit="Exercise 5.4">
+
+In thermisch evenwicht (thermal equilibrium) heeft een deeltjessoort met $g$ inwendige toestanden en chemische potentiaal (chemical potential) $\mu$ de aantaldichtheid (met $\hbar = c = k_B = 1$; het bovenste teken geldt voor fermionen, het onderste voor bosonen)
+
+<Formula label="Aantaldichtheid in evenwicht" tex="n(T) = \frac{g}{2\pi^2}\int_m^\infty \frac{(E^2 - m^2)^{1/2}}{\exp[(E - \mu)/T] \pm 1}\,E\,dE" cite="mit" at="eq. (5.15), p. 115" />
+
+Neem $\mu = 0$. Toon aan dat in de ultrarelativistische limiet (ultra-relativistic limit) $m \ll T$ de aantaldichtheid en de energiedichtheid als volgt zijn, met de factor $\tfrac34$ of $\tfrac78$ voor fermionen en 1 voor bosonen:
+
+<Formula label="Ultrarelativistische aantaldichtheid en energiedichtheid" tex="n(T) = \left\{\tfrac34,\ 1\right\}\frac{g}{\pi^2}\,\zeta(3)\,T^3, \qquad \rho(T) = \left\{\tfrac78,\ 1\right\}\frac{\pi^2}{30}\,g\,T^4" cite="mit" at="eqs. (5.16) and (5.17), p. 115" />
+
+Optellen over de deeltjessoorten geeft het effectieve aantal vrijheidsgraden (effective number of degrees of freedom) $g_*(T)$, met $\rho_\text{total} \propto g_* T^4$ (opgave 5.4 uit het boek, pagina 115). Het boek schrijft "aangenomen dat de gravitationele potentiaal nul is"; uit de tekst vlak ervoor, die de chemische potentiaal nul stelt, lezen we dit als $\mu = 0$ (onze lezing).
+
+<Part label="A" points={6}>
+
+Toon de twee uitkomsten aan. Geef onderweg de waarde van de fermionintegraal $I = \int_0^\infty x^2\,dx/(e^x + 1)$ in drie decimalen (tolerantie 1%).
+
+<Hint>
+
+Voor $m \ll T$ stel je $m = 0$, zodat $(E^2 - m^2)^{1/2}E \to E^2$, en substitueer je $x = E/T$.
+
+</Hint>
+
+<Hint>
+
+$\frac{1}{e^x + 1} = \frac{1}{e^x - 1} - \frac{2}{e^{2x} - 1}$. Stel in de tweede term $u = 2x$.
+
+</Hint>
+
+<Answer id="e4-integral" label="$I =$" value="1.803" tolerance="1%" calc="e4-integral" />
+
+<Solution>
+
+**Het idee.** In de massaloze limiet zijn beide dichtheden $T^3$ of $T^4$ maal een zuiver getal; de integralen voor fermionen volgen met een eenvoudige formule uit die voor bosonen.
+
+<Step title="Bosonen">
+
+Met $m = 0$ en $x = E/T$: $n = \frac{g}{2\pi^2}T^3\int_0^\infty \frac{x^2\,dx}{e^x - 1} = \frac{g}{2\pi^2}T^3 \times 2\zeta(3) = \frac{g}{\pi^2}\zeta(3)T^3$. De energiedichtheid heeft één $E$ meer in de integrand: $\rho = \frac{g}{2\pi^2}T^4\int_0^\infty\frac{x^3\,dx}{e^x - 1} = \frac{g}{2\pi^2}T^4\frac{\pi^4}{15} = \frac{\pi^2}{30}gT^4$.
+
+</Step>
+
+<Step title="Fermionen">
+
+Met de formule uit de hint is $\int_0^\infty \frac{x^n\,dx}{e^x + 1} = \left(1 - 2^{-n}\right)\int_0^\infty\frac{x^n\,dx}{e^x - 1}$, omdat de tweede term, met $u = 2x$, $2 \times 2^{-(n+1)}$ keer de integraal voor bosonen is. Voor $n = 2$ is de factor $\tfrac34$ en voor $n = 3$ is hij $\tfrac78$: dat zijn de factoren in de formules hierboven. Dus $I = \tfrac34 \times 2\zeta(3) = \tfrac32\zeta(3) = 1.803$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een numerieke integratie van $x^2/(e^x + 1)$ van 0 tot 50 geeft 1,8031. Als je $\rho$ optelt over de relativistische deeltjessoorten, elk bij zijn eigen temperatuur $T_i$ en met gewicht $\tfrac78$ voor fermionen, krijg je de $g_*$ van het boek.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={5}>
+
+(Onze toevoeging.) Wat is de gemiddelde energie $\rho/n$ van een massaloos fermion in evenwicht bij temperatuur $T$, in eenheden van $k_BT$ (tolerantie 1%)?
+
+<Hint>
+
+Deel de twee uitkomsten van onderdeel A door elkaar, inclusief de factoren $\tfrac78$ en $\tfrac34$.
+
+</Hint>
+
+<Answer id="e4-mean" label="$\rho/n$ in eenheden van $k_BT$:" value="3.15" tolerance="1%" calc="e4-mean" />
+
+<Solution>
+
+**Het idee.** De verhouding van de twee dichtheden, voor fermionen.
+
+<Step title="De verhouding">
+
+<Formula label="Gemiddelde energie van een massaloos fermion" tex="\frac{\rho}{n} = \frac{\frac78\,\frac{\pi^2}{30}\,g\,T^4}{\frac34\,\frac{g}{\pi^2}\,\zeta(3)\,T^3} = \frac{7\pi^4}{180\,\zeta(3)}\,T" cite="mit" at="Exercise 5.4, p. 115 (our own solution)" />
+
+$7\pi^4/(180 \times 1.20206) = 681.88/216.37 = 3.15$, dus $\rho/n = 3.15\,k_BT$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor bosonen is dezelfde verhouding $\pi^4/(30\zeta(3)) = 2.70$, de waarde voor fotonen uit opgave 5.1(B). De waarde voor fermionen is $(7/8)/(3/4) = 7/6$ keer zo groot: $2.70 \times 7/6 = 3.15$. Het uitsluitingsprincipe (exclusion principle) maakt de laagste toestanden leeg, dus het gemiddelde deeltje heeft iets meer energie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={4}>
+
+(Onze toevoeging.) Het boek zegt dat op late tijden alleen fotonen en de drie neutrinofamilies ultrarelativistisch blijven, met "$g_* \sim 3$". Bereken $g_*$ vandaag, met fotonen bij $T$ en neutrino's (zes toestanden, zoals in opgave 5.1) bij $T_\nu = (4/11)^{1/3}T$ (tolerantie 1%).
+
+<Hint>
+
+Tel $g_i(T_i/T)^4$ op over de deeltjessoorten, waarin $T_i$ de temperatuur van soort $i$ is en $T$ die van de fotonen, met een extra factor $\tfrac78$ voor elke soort fermionen.
+
+</Hint>
+
+<Answer id="e4-gstar" label="$g_*$ vandaag:" value="3.36" tolerance="1%" calc="e4-gstar" />
+
+<Solution>
+
+**Het idee.** Tel de fotonen en de koudere neutrino's op, elk gewogen met de vierde macht van de eigen temperatuur.
+
+<Step title="De som">
+
+<Formula label="Effectief aantal vrijheidsgraden vandaag" tex="g_* = 2 + \frac78 \times 6 \times \left(\frac{4}{11}\right)^{4/3} = 2 + 5.25 \times 0.2596 = 3.36" cite="mit" at="Exercise 5.4, p. 115 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$g_*/2 = 1.68$ is $1 + \rho_\nu/\rho_\gamma = 1 + 0.681$, de verhouding uit opgave 5.1(C) met de exacte $(4/11)^{1/3}$. De "$\sim 3$" van het boek is dus een afronding van 3,36.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5.5
+
+<Exercise id="e5" title="De relictdichtheid van een heet relict" points={20} mit="Exercise 5.5">
+
+Nadat een deeltjessoort geen wisselwerking meer heeft, blijft haar aantaldichtheid per eenheid van entropie (entropy), $n/s$, constant, omdat zowel $n$ als de entropiedichtheid (entropy density) $s$ afnemen als $a^{-3}$ (vergelijkingen 5.32 tot en met 5.35 uit het boek, pagina's 121 en 122). Als de deeltjes ontkoppelden terwijl ze nog ultrarelativistisch waren, bij een temperatuur $T_f$ die veel groter is dan hun massa ($x_f = m/T_f \ll 1$), dan is de waarde van $n/s$ die bevriest, gelijk aan de evenwichtswaarde bij $T_f$. Bepaal de dichtheidsparameter (density parameter) $\Omega_\text{DM}h^2$ die zulke deeltjes vandaag geven, zowel wanneer ze vandaag nog ultrarelativistisch zijn als wanneer ze vandaag zwaar (niet-relativistisch) zijn (opgave 5.5 uit het boek, pagina 122).
+
+Gebruik de entropiedichtheid van relativistische deeltjessoorten (in natuurlijke eenheden)
+
+<Formula label="Entropiedichtheid" tex="s = \frac{2\pi^2}{45}\,g_{*,s}\,T^3" cite="mit" at="eqs. (5.20) and (5.21), p. 116" />
+
+waarin $g_{*,s}$ de toestanden telt zoals $g_*$, maar met de derde macht van de temperatuur van elke deeltjessoort. Neem een soort fermionen met in totaal $g = 2$ toestanden (een deeltje en zijn antideeltje, elk met één spintoestand, zoals één neutrinofamilie), $T_0 = 2.73$ K vandaag en, vandaag, $g_{*,s,0} = 2 + \tfrac78 \times 6 \times \tfrac{4}{11} = 3.91$ (onze keuzes).
+
+<Part label="A" points={7}>
+
+De deeltjes ontkoppelden toen $g_{*,s}(T_f) = 10.75$ (fotonen, elektronen, positronen en drie neutrinofamilies) en hebben vandaag een massa $m = 1$ eV, dus ze zijn nu niet-relativistisch. Wat is $\Omega h^2$ (tolerantie 2%)?
+
+<Hint>
+
+Bij de ontkoppeling is $n/s$ de verhouding van de ultrarelativistische aantaldichtheid voor fermionen uit opgave 5.4 tot de entropiedichtheid. De temperatuur valt weg.
+
+</Hint>
+
+<Hint>
+
+Vandaag is $n_0 = (n/s)\,s_0$, de massadichtheid is $m n_0$, en $\Omega h^2 = m n_0/(\rho_c/h^2)$. Reken $s_0$ bij 2,73 K uit in cm⁻³ en gebruik $\rho_c c^2 = 10{,}537\,h^2$ eV/cm³.
+
+</Hint>
+
+<Answer id="e5-cold" label="$\Omega h^2$:" value="0.0107" tolerance="2%" calc="e5-cold" />
+
+<Solution>
+
+**Het idee.** De abundantie (abundance) $n/s$ wordt bij de ontkoppeling vastgelegd en verandert daarna niet; vandaag wordt ze vermenigvuldigd met de entropiedichtheid en de massa.
+
+<Step title="De bevroren abundantie">
+
+<Formula label="Abundantie van een heet relict" tex="\frac{n}{s} = \frac{\frac34\,\frac{g}{\pi^2}\,\zeta(3)\,T_f^3}{\frac{2\pi^2}{45}\,g_{*,s}(T_f)\,T_f^3} = \frac{135\,\zeta(3)}{8\pi^4}\,\frac{g}{g_{*,s}(T_f)} = 0.208\,\frac{g}{g_{*,s}(T_f)}" cite="mit" at="Exercise 5.5, p. 122 (our own solution)" />
+
+Voor $g = 2$ en $g_{*,s} = 10.75$: $n/s = 0.03874$.
+
+</Step>
+
+<Step title="Vandaag">
+
+$s_0 = \frac{2\pi^2}{45} \times 3.909 \times (k_BT_0/\hbar c)^3 = 0.4386 \times 3.909 \times 1694.5$ cm⁻³ $= 2906$ cm⁻³. Dus $n_0 = 0.03874 \times 2906 = 112.6$ cm⁻³ en
+
+<Formula label="Dichtheid van een zwaar heet relict" tex="\Omega h^2 = \frac{m\,n_0}{\rho_c/h^2} = \frac{1\ \text{eV} \times 112.6\ \text{cm}^{-3}}{10{,}537\ \text{eV cm}^{-3}} = 0.0107" cite="mit" at="Exercise 5.5, p. 122 (our own solution)" />
+
+In het algemeen is $\Omega h^2 = 0.0574\,(g/g_{*,s}(T_f))\,(m/1\ \text{eV})$; voor deze soort is het $m/93.6$ eV.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het aantal relicten $n_0 = 112.6$ cm⁻³ is hetzelfde als dat van één neutrinofamilie in opgave 5.1 (ongeveer 113 cm⁻³): deze soort is één neutrinofamilie met een massa. Voor drie families geeft dezelfde telling $\Omega_\nu h^2 = \sum m_\nu/(93.6\ \text{eV})$, het klassieke verband tussen de massa's van de neutrino's en hun aandeel in de kosmische dichtheid.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={6}>
+
+(Onze toevoeging.) Een heet relict met dezelfde $g = 2$ ontkoppelde veel eerder, toen elk deeltje van het Standaardmodel (Standard Model) relativistisch was, $g_{*,s}(T_f) = 106.75$. Welke massa heeft het nodig voor een dichtheid $\Omega h^2 = 0.12$ (onze keuze, dicht bij de gemeten dichtheid van donkere materie), in eV (tolerantie 2%)? Zouden zulke deeltjes goede donkere materie zijn?
+
+<Hint>
+
+Gebruik de algemene vorm uit onderdeel A: $\Omega h^2$ is evenredig met $m\,g/g_{*,s}(T_f)$.
+
+</Hint>
+
+<Answer id="e5-m" label="$m$ in eV:" value="112" tolerance="2%" calc="e5-m" />
+
+<Solution>
+
+**Het idee.** Een grotere $g_{*,s}$ bij de ontkoppeling verdunt het relict meer: de andere deeltjessoorten geven hun entropie later aan de fotonen, maar niet aan het relict.
+
+<Step title="De massa">
+
+$\Omega h^2 = 0.05743 \times (2/106.75) \times m/\text{eV} = 1.076 \times 10^{-3}\,m/\text{eV}$, dus $m = 0.12/1.076 \times 10^{-3}$ eV $= 112$ eV.
+
+</Step>
+
+<Step title="Controle en bespreking">
+
+Een $g_{*,s}$ die $106.75/10.75 = 9.93$ keer zo groot is, vraagt een massa die evenveel keer zo groot is: $11.23\ \text{eV} \times 9.93 = 111.5$ eV, waarin $11.23$ eV $= 0.12 \times 93.6$ eV de massa is die de soort van onderdeel A nodig zou hebben. Zulke deeltjes zijn eerder warm dan heet. Hun eigen temperatuur is $(3.91/106.75)^{1/3} = 0.332$ keer die van de fotonen (het entropieargument van onderdeel C), dus ze worden niet-relativistisch als hun eigen temperatuur ongeveer $m/3 \approx 40$ eV is, terwijl de fotonen dan ongeveer drie keer zo heet zijn. De [les over uitvriezen](/courses/8-902/dark-matter-freeze-out) vindt een meebewegende horizon (comoving horizon) van ongeveer 160 Mpc op het moment dat een deeltje van 2 eV niet-relativistisch wordt, en een *free-streaming*-schaal $l_h \propto m^{-1}$; *free-streaming* is het vrij wegstromen van snelle deeltjes. Voor ons relict krijgt die schaal een factor $2/112$, en nog een factor $0.332$ omdat de fotonen bij de overgang heter zijn: $160\ \text{Mpc} \times (2/112) \times 0.332 \approx 0.95$ Mpc. Een relict van 112 eV strijkt structuur dus alleen glad onder ongeveer een megaparsec, de schaal van grote sterrenstelsels. Een licht relict dat de schalen van superclusters uitwiste (een paar eV), geeft veel te weinig donkere materie (onderdeel A); een relict dat zwaar genoeg is voor $\Omega h^2 = 0.12$, wist nog steeds de kleinste sterrenstelsels uit, en die worden waargenomen. Hoe dan ook kan een relict dat bij de ontkoppeling heet was, niet het grootste deel van de donkere materie zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={7}>
+
+Stel nu dat de soort van onderdeel A massaloos is, zodat ze vandaag nog ultrarelativistisch is. Haar temperatuur vandaag is lager dan die van de fotonen: $T_\chi = (g_{*,s,0}/g_{*,s}(T_f))^{1/3}\,T_0$, omdat entropie behouden is (vergelijking 5.22 uit het boek, pagina 117). Wat is haar $\Omega h^2$ (tolerantie 2%)?
+
+<Hint>
+
+Haar energiedichtheid is $\tfrac78\,\frac{\pi^2}{30}\,g\,T_\chi^4$, dezelfde vorm als die van de fotonen met $g = 2$, op de $\tfrac78$ en de temperatuur na.
+
+</Hint>
+
+<Hint>
+
+Deel de energiedichtheid van de fotonen uit opgave 5.1(B) door $\rho_cc^2/h^2 = 10{,}537$ eV/cm³ om $\Omega_\gamma h^2$ te krijgen.
+
+</Hint>
+
+<Answer id="e5-hot" label="$\Omega h^2$:" value="5.65e-6" tolerance="2%" calc="e5-hot" />
+
+<Solution>
+
+**Het idee.** Een massaloos relict is gewoon extra straling, verdund als $a^{-4}$, dus het is een heel klein deel van de dichtheid vandaag.
+
+<Step title="De temperatuur">
+
+$g_{*,s,0}/g_{*,s}(T_f) = 3.909/10.75 = 0.3636 = 4/11$, dus $T_\chi = (4/11)^{1/3}T_0 = 1.95$ K, de temperatuur van de neutrino's.
+
+</Step>
+
+<Step title="De dichtheid">
+
+<Formula label="Dichtheid van een massaloos heet relict" tex="\Omega_\chi h^2 = \frac78\left(\frac{T_\chi}{T_0}\right)^4\Omega_\gamma h^2 = 0.875 \times 0.2596 \times 2.489 \times 10^{-5} = 5.65 \times 10^{-6}" cite="mit" at="Exercise 5.5, p. 122 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het is een derde van het aandeel van de neutrino's uit opgave 5.1(C): $\Omega_\gamma h^2 \times 0.681/3 = 5.65 \times 10^{-6}$. Dat is zo'n $2 \times 10^4$ keer zo weinig als de dichtheid van donkere materie: een relict dat vandaag nog relativistisch is, kan de donkere materie niet zijn. Alleen zware relicten tellen mee, en onderdeel B laat zien dat de lichte, hete relicten om andere redenen uitgesloten zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5.6
+
+<Exercise id="e6" title="Waarom deuterium moet wachten" points={15} mit="Exercise 5.6">
+
+Een foton met meer dan $E_0 = 2.23$ MeV, de bindingsenergie (binding energy) van het deuteron, slaat een deuteron uiteen. Bepaal met de fotonverdeling van een zwart lichaam bij temperatuur $T$ welke fractie van de fotonen boven deze drempel (threshold) ligt. Bepaal met een baryon-fotonverhouding (baryon-to-photon ratio) $\eta = 10^{-9}$ de temperatuur waaronder deuterium kan overleven (opgave 5.6 uit het boek, pagina 125). Als voorwaarde nemen we dat er minder dan één foton boven de drempel per baryon is, dus de fractie moet dalen tot $\eta$ (onze lezing, dezelfde als in het uitgewerkte voorbeeld van het boek over de recombinatie, pagina's 111 en 112).
+
+<Part label="A" points={5}>
+
+Noem $x_0 = E_0/k_BT$. Laat voor $x_0 \gg 1$ de $-1$ weg, maar alleen in de staart van de Planckverdeling (Planck distribution): dat is de limiet van Wien (Wien limit). Deel door het totale aantal fotonen van de volledige Planckverdeling, zoals vergelijking (5.11) uit het boek doet, en bepaal de fractie $F(x_0)$ van de fotonen boven $E_0$. Geef haar waarde bij $k_BT = 0.2$ MeV (onze keuze; tolerantie 2%).
+
+<Hint>
+
+Het aantal fotonen met $x$ tussen $x$ en $x + dx$ is evenredig met $x^2\,dx/(e^x - 1)$, en het totaal is $2\zeta(3)$ in dezelfde eenheden.
+
+</Hint>
+
+<Hint>
+
+$\int_{x_0}^\infty x^2e^{-x}\,dx$ kun je uitrekenen door twee keer partieel te integreren.
+
+</Hint>
+
+<Answer id="e6-frac" label="$F$ bij $k_BT = 0.2$ MeV:" value="8.89e-4" tolerance="2%" calc="e6-frac" />
+
+<Solution>
+
+**Het idee.** In de staart van Wien is de verdeling een exponentiële functie maal een veelterm, en dat product kun je exact integreren.
+
+<Step title="De fractie">
+
+<Formula label="Fractie van de fotonen van een zwart lichaam boven een drempel, limiet van Wien" tex="F(x_0) = \frac{1}{2\zeta(3)}\int_{x_0}^\infty x^2e^{-x}\,dx = \frac{e^{-x_0}\left(x_0^2 + 2x_0 + 2\right)}{2\zeta(3)}" cite="mit" at="eq. (5.11), p. 111" />
+
+Dit is de formule van het uitgewerkte voorbeeld van het boek over de recombinatie, hier voor het deuteron.
+
+</Step>
+
+<Step title="Het getal">
+
+$x_0 = 2.23/0.2 = 11.15$, dus $F = e^{-11.15}(124.3 + 22.3 + 2)/2.404 = 1.438 \times 10^{-5} \times 148.6/2.404 = 8.89 \times 10^{-4}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De volledige Planckverdeling, numeriek geïntegreerd vanaf 11,15, geeft dezelfde $8.89 \times 10^{-4}$, tot op beter dan één deel op $10^5$: de $-1$ maakt zo ver in de staart nauwelijks uit. Bij 0,2 MeV kan bijna één foton op de duizend nog een deuteron uiteenslaan: van zulke fotonen zijn er ongeveer een miljoen keer zoveel als er baryonen zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={6}>
+
+Los $F(x_0) = \eta = 10^{-9}$ op naar $x_0$. Wat is $k_BT$ dan, in keV (tolerantie 2%), en de temperatuur in eenheden van $10^9$ K (tolerantie 2%)?
+
+<Hint>
+
+Neem logaritmen: $x_0 = \ln[(x_0^2 + 2x_0 + 2)/(2\zeta(3)\,\eta)]$. Begin met een schatting zoals $x_0 = 20$ en itereer.
+
+</Hint>
+
+<Answer id="e6-kt" label="$k_BT$ in keV:" value="84.2" tolerance="2%" calc="e6-kt" />
+
+<Answer id="e6-temp" scale="1e9" label="$T$ in $10^9$ K:" value="0.977" tolerance="2%" calc="e6-temp" />
+
+<Solution>
+
+**Het idee.** Er zijn zoveel fotonen boven de drempel dat de temperatuur ver onder 2,23 MeV moet zakken voordat er zelfs in de staart van de verdeling minder fotonen zijn dan baryonen.
+
+<Step title="Oplossen">
+
+Itereren van $x_0 = \ln[(x_0^2 + 2x_0 + 2)/(2.404 \times 10^{-9})]$ vanaf 20 geeft 25,94; 26,43; 26,47, en blijft dan op $x_0 = 26.47$.
+
+</Step>
+
+<Step title="De temperatuur">
+
+$k_BT = 2230\ \text{keV}/26.47 = 84.2$ keV, en $T = 84.2 \times 10^3 \times 1.6022 \times 10^{-19}/1.3806 \times 10^{-23}$ K $= 9.77 \times 10^8$ K $= 0.977 \times 10^9$ K.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$F(26.47) = e^{-26.47} \times 755.6/2.404 = 3.19 \times 10^{-12} \times 314.3 = 1.0 \times 10^{-9}$. De uitkomst klopt met "$T \sim 10^9$ K" en "ruwweg 90 keV" in het boek (pagina 125), en is zo'n 26 keer zo laag als de naïeve $2.23$ MeV ($2.6 \times 10^{10}$ K).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={4}>
+
+(Onze toevoeging.) Het boek geeft $T(\text{MeV}) = 1.3/\sqrt{t(\text{s})}$ voor deze fase. Hoe lang na de oerknal (Big Bang) wordt de temperatuur van onderdeel B bereikt, in seconden (tolerantie 3%)? Hoe verhoudt de uitkomst zich tot de [les over nucleosynthese](/courses/8-902/big-bang-nucleosynthesis)?
+
+<Hint>
+
+Keer de relatie om: $t = (1.3/T_\text{MeV})^2$ seconden.
+
+</Hint>
+
+<Answer id="e6-t" label="$t$ in s:" value="238" tolerance="3%" calc="e6-t" />
+
+<Solution>
+
+**Het idee.** In het stralingstijdperk daalt de temperatuur als $t^{-1/2}$.
+
+<Step title="De tijd">
+
+<Formula label="Tijd en temperatuur in het stralingstijdperk" tex="T(\text{MeV}) = \frac{1.3}{\sqrt{t(\text{s})}}" cite="mit" at="p. 125" />
+
+$t = (1.3/0.0842)^2$ s $= 15.43^2$ s $= 238$ s, ongeveer vier minuten, dicht bij "rond 200 s" in het boek.
+
+</Step>
+
+<Step title="Vergelijking met de les">
+
+De les gebruikt de vergelijking van Saha (Saha equation) voor de reactie waarin een proton en een neutron samen een deuteron en een foton vormen. Die vergelijking telt ook de baryondichtheid en de binding van het deuteron in evenwicht mee. De les neemt $\eta \approx 5 \times 10^{-10}$ en vindt dat deuterium ontstaat rond $k_BT \approx 0.07$ MeV, $T \approx 8 \times 10^8$ K, zo'n 200 s na de oerknal. Onze schatting door fotonen te tellen, ongeveer 84 keV, komt op dezelfde plaats uit; beide laten zien dat het enorme aantal fotonen per baryon de nucleosynthese tot ver onder de bindingsenergie uitstelt. Een kleinere $\eta$ zou de nucleosynthese nog verder uitstellen, maar slechts een beetje: $\eta$ halveren verhoogt $x_0$ met ongeveer $\ln 2 \approx 0.7$, en dat verlaagt de temperatuur met minder dan 3%.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5.7
+
+<Exercise id="e7" title="Storingen in de donkere materie in het stralingstijdperk" points={10} mit="Exercise 5.7">
+
+Vergelijking 5.42 uit het boek (pagina 128) is de lineaire groeivergelijking (growth equation) voor het dichtheidscontrast (density contrast) $\delta$. Voor botsingsloze (collisionless) donkere materie zonder drukterm luidt ze
+
+<Formula label="Lineaire groeivergelijking zonder druk" tex="\ddot\delta + 2H\dot\delta - 4\pi G\langle\rho\rangle\delta = 0" cite="mit" at="eq. (5.42), p. 128" />
+
+waarin alleen de materie samenklontert, dus $\langle\rho\rangle$ de gemiddelde dichtheid van materie $\rho_m$ is, terwijl in het uitdijingstempo $H$ zowel materie als straling meetellen. Toon aan dat, met $y \equiv \rho_m/\rho_\gamma = a/a_\text{eq}$ als variabele (hier staat $\rho_\gamma$ voor alle straling),
+
+<Formula label="Groeivergelijking in termen van $y$" tex="\frac{d^2\delta}{dy^2} + \frac{2 + 3y}{2y(1 + y)}\frac{d\delta}{dy} - \frac{3\delta}{2y(1 + y)} = 0" cite="mit" at="eq. (5.43), p. 130" />
+
+en dat ze de groeiende oplossing (growing solution) $\delta_+ \propto 1 + \tfrac32 y$ heeft (opgave 5.7 uit het boek, pagina 130; vergelijking 5.44).
+
+<Part label="A" points={4}>
+
+Leid de vergelijking in $y$ af en controleer de groeiende mode (growing mode). Beoordeel jezelf met de uitwerking.
+
+<Hint>
+
+Gebruik $\dot\delta = \dot y\,\delta' = yH\,\delta'$ (een accent is $d/dy$), en schrijf $H^2 = \frac{8\pi G}{3}\rho_m\left(1 + \frac1y\right)$ met $\rho_m \propto y^{-3}$.
+
+</Hint>
+
+<Hint>
+
+Je hebt $dH/dy$ nodig. Omdat $H^2 \propto y^{-4}(1 + y)$, is $\frac{y}{H}\frac{dH}{dy} = -\frac{4 + 3y}{2(1 + y)}$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Vervang de tijdvariabele door $y$; de materieterm en de uitdijingstermen worden dan allebei functies van $y$ alleen.
+
+<Step title="Afgeleiden">
+
+$\dot\delta = yH\delta'$ en $\ddot\delta = yH\frac{d}{dy}(yH\delta') = y^2H^2\delta'' + yH^2\delta' + y^2H\frac{dH}{dy}\delta'$. Dus $\ddot\delta + 2H\dot\delta = y^2H^2\delta'' + yH^2\left(3 + \frac{y}{H}\frac{dH}{dy}\right)\delta'$, en $3 - \frac{4 + 3y}{2(1 + y)} = \frac{2 + 3y}{2(1 + y)}$.
+
+</Step>
+
+<Step title="De zwaartekrachtterm">
+
+Uit $H^2 = \frac{8\pi G}{3}\rho_m\frac{1 + y}{y}$ volgt $4\pi G\rho_m = \frac32H^2\frac{y}{1 + y}$. Als je de hele vergelijking deelt door $y^2H^2$, krijg je de vergelijking in $y$ hierboven.
+
+</Step>
+
+<Step title="De groeiende mode">
+
+Voor $\delta = 1 + \tfrac32y$ is $\delta'' = 0$ en $\delta' = \tfrac32$, dus het linkerlid is $\frac{\frac32(2 + 3y) - 3\left(1 + \frac32y\right)}{2y(1 + y)} = \frac{3 + \frac92y - 3 - \frac92y}{2y(1 + y)} = 0$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De vergelijking heeft de aanname $y < 1$ niet nodig (het boek noemt die voor het stralingstijdperk): ze geldt zolang de straling glad blijft. Voor $y \gg 1$ wordt de groeiende mode $\delta \propto y \propto a$, de groei in het materietijdperk uit de les [lineaire storingen](/courses/8-902/linear-perturbations). Voor $y \ll 1$ is ze bijna constant: het stilvallen van de groei (het Mészároseffect) uit de les [koude donkere materie](/courses/8-902/why-cold-dark-matter).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={3}>
+
+Met welke factor groeit de groeiende mode van $y = 0.01$ tot de gelijkheid, $y = 1$ (tolerantie 1%)?
+
+<Hint>
+
+Bereken $1 + \tfrac32y$ aan beide uiteinden.
+
+</Hint>
+
+<Answer id="e7-g1" label="$\delta_+(1)/\delta_+(0.01)$:" value="2.46" tolerance="1%" calc="e7-g1" />
+
+<Solution>
+
+**Het idee.** De groeiende mode, afgelezen bij twee waarden van $y$.
+
+<Step title="De factor">
+
+$\delta_+(1)/\delta_+(0.01) = 2.5/1.015 = 2.46$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vanaf elke $y \ll 1$ nadert de factor $\tfrac52$, de "slechts $\sim 5/2$" van het boek (pagina 130): terwijl de schaalfactor honderd keer zo groot wordt of meer, wordt het dichtheidscontrast van de donkere materie minder dan drie keer zo groot. In een materiegedomineerd heelal zou dezelfde honderdvoudige groei van $a$ de waarde van $\delta$ met 100 vermenigvuldigen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={3}>
+
+(Onze toevoeging.) Met welke factor groeit de groeiende mode van $y = 1$ tot $y = 10$ (tolerantie 1%)? Vergelijk met zuivere groei in het materietijdperk, $\delta \propto a$.
+
+<Hint>
+
+Dezelfde formule. Zuivere groei in het materietijdperk zou de verhouding van de twee waarden van $a$ geven.
+
+</Hint>
+
+<Answer id="e7-g10" label="$\delta_+(10)/\delta_+(1)$:" value="6.4" tolerance="1%" calc="e7-g10" />
+
+<Solution>
+
+**Het idee.** Na de gelijkheid buigt de groeiende mode af naar $\delta \propto a$, maar de constante 1 in $1 + \tfrac32y$ houdt haar nog tegen.
+
+<Step title="De factor">
+
+$\delta_+(10)/\delta_+(1) = 16/2.5 = 6.4$, tegen $10$ voor $\delta \propto a$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De verhouding van de twee, 0,64, is de factor waarmee de overgebleven straling de groei vertraagt tijdens de eerste tienvoudige uitdijing na de gelijkheid. Bij $y = 100$ is de groeiende mode op 1% na evenredig met $y$: $151/(1.5 \times 100) = 1.007$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

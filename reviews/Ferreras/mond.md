@@ -94,3 +94,7 @@ The claims also check out:
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - Every <Formula> on the page agrees with the printed equation.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: the step title "Solve for $a_0$" and "$1/r^2$" in a quiz 1 choice. The Dutch page has the same change. No number changed.

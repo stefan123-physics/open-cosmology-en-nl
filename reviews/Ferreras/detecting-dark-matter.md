@@ -63,3 +63,7 @@ Every cited equation was compared with the book's printed page, rendered with Po
 ## Change after review (2026-11-15, by the page author, owner's request)
 
 - Section on indirect detection: one sentence added after Eq. (6.17) saying that F₀ is a photon flux (photons per unit area per unit time; photons cm⁻² s⁻¹ in gamma-ray work) and F(λ) the same per unit wavelength. The book gives no unit; the sentence is marked as the page's reading, from F₀ counting annihilations (the book's expression after Eq. 6.17). No formula or number changed.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: the step title "Speed in units of $c$", "$\mu$" and "$\mu \approx 55$ GeV" in quiz 4, "$\sigma$" and "$\omega = 2\pi$/yr" in flashcards. The Dutch page has the same change. No number changed.
