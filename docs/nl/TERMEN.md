@@ -4185,7 +4185,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, Ferreras)
 
-Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 and 2.2. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
+Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 2.4. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4197,3 +4197,11 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 an
 | stellar mass; biased orbits; feedback | de stermassa; "banen die eenzijdig verdeeld kunnen zijn" (not *bias*); *feedback* (terugkoppeling) | | rotation-curves, the-dark-matter-problem |
 | messengers; fact sheet; Vulcan / Planet X; companion textbook; interaction | de boodschappers; het gegevensblad (van NASA); Vulcanus / Planeet X; het begeleidende studieboek; de wisselwerking | | the-dark-matter-problem |
 | "direct evidence" | een directe aanwijzing (never "bewijs") | | rotation-curves |
+| Coma cluster; intracluster gas; luminous / gravitating mass; rich cluster | de Comacluster; het intraclustergas; de lichtgevende / de graviterende massa; de rijke cluster (hij/zijn) | | galaxy-clusters |
+| truncated isothermal sphere; orbital anisotropy; anisotropy term; collisionless test particles; steady state; bulk motions | de afgekapte isotherme bol; de baananisotropie; de anisotropieterm; botsingsloze testdeeltjes; de stationaire toestand; grootschalige stromingen | | galaxy-clusters |
+| fudge factor; "emits X-rays"; "settled in the potential" | de "correctiefactor" (fudge factor); zendt röntgenstraling uit; is in evenwicht gekomen | | galaxy-clusters |
+| bottom-heavy / top-heavy IMF; simple stellar populations; Salpeter / Chabrier IMF | bodemzware / topzware IMF; enkelvoudige sterpopulaties; de Salpeter-IMF / de Chabrier-IMF | | counting-ordinary-matter |
+| tidal radius / field; host galaxy; opacities; solar metallicity | de getijdenstraal / het getijdenveld; het gaststelsel; de opaciteiten; de metalliciteit van de Zon | | counting-ordinary-matter |
+| abundance matching; age–metallicity degeneracy | de abundantiekoppeling; de leeftijd-metalliciteitontaarding | main-list "?" rows confirmed | counting-ordinary-matter |
+| (mass) budget; upper estimate; "even this fails" | de massabalans; een schatting aan de hoge kant; schiet zelfs dit tekort | | counting-ordinary-matter |
+| "roughly flat at 220 km/s" | "ruwweg vlak, op 220 km/s" (never "vlak bij", which reads as vlakbij) | | counting-ordinary-matter, rotation-curves |
