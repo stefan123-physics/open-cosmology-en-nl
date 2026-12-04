@@ -1,0 +1,172 @@
+---
+translatedFrom: "30bbc629fb20"
+status: reviewed
+title: "Coördinaten van een star lichaam: de hoeken van Euler en de stelling van Euler"
+summary: "Een star lichaam (rigid body) heeft zes coördinaten (coordinates) nodig: drie voor de plaats van een referentiepunt (reference point), meestal het massamiddelpunt (centre of mass), en drie hoeken voor de oriëntatie (orientation) van assen die vastzitten aan het lichaam. De hoeken van Euler (Euler angles) φ, θ, ψ bouwen de oriëntatie op uit drie draaiingen: om z, dan om de nieuwe x-as, de knopenlijn (line of nodes), en dan om de nieuwe z-as; elke draaiing is een orthogonale matrix (orthogonal matrix), en het product U = U_ψ U_θ U_φ heeft determinant +1. De eigenwaarden (eigenvalues) van zo'n matrix hebben modulus 1, komen in complex geconjugeerde paren (complex-conjugate pairs) en hebben product 1, dus een ervan is 1: elke verplaatsing (displacement) met één vast punt is één enkele rotatie (rotation) om een as (axis): dat is de stelling van Euler (Euler's theorem). Die as en de snelheid waarmee het lichaam eromheen draait, bepalen de hoeksnelheid (angular velocity) ω(t)."
+quiz:
+  - question: "Waarom heeft een star lichaam met een willekeurig aantal $N \\ge 3$ deeltjes (niet allemaal op één lijn) precies zes coördinaten?"
+    choices: ["Elk deeltje heeft drie coördinaten, en de dwangvoorwaarden schrappen alle deeltjes op twee na", "Drie punten die niet op één lijn liggen, leggen alle andere vast; het eerste heeft 3 coördinaten nodig, het tweede 2 (het ligt op een bol om het eerste), het derde 1 (het ligt op een cirkel om de lijn door de eerste twee)", "Drie voor het massamiddelpunt en drie voor zijn snelheid", "Omdat een rotatiematrix zes onafhankelijke elementen heeft"]
+    explanation: "Zodra drie punten die niet op één lijn liggen geplaatst zijn, wordt elk ander punt bepaald door zijn afstanden tot die drie. De vrijheid van die drie punten tellen geeft $3 + 2 + 1 = 6$, wat $N$ ook is. Een rotatiematrix heeft negen elementen maar zes orthogonaliteitsvoorwaarden, zodat er drie overblijven, en die passen bij de drie hoeken."
+  - question: "De matrix die het teken van alle drie de coördinaten omkeert, $\\mathrm{diag}(-1, -1, -1)$, is orthogonaal. Waarom is ze uitgesloten bij de bewegingen van een star lichaam?"
+    choices: ["Ze verandert de lengte van vectoren", "Ze is niet inverteerbaar", "Haar determinant is $-1$, en geen continue beweging die bij de eenheidsmatrix begint (determinant $+1$), kan haar bereiken zonder de afstanden tussen de deeltjes te veranderen", "Ze commuteert niet met $U_\\phi$"]
+    explanation: "Orthogonaliteit legt $\\det W = \\pm 1$ op. Een echte beweging begint bij de eenheidsmatrix en verandert continu, dus de determinant kan niet van $+1$ naar $-1$ springen. De toegestane matrices vormen $SO(3)$, die met determinant $+1$."
+  - question: "Een rotatiematrix heeft spoor $0$. Wat is de rotatiehoek $\\Phi$, als je gebruikt dat haar eigenwaarden $1$, $e^{i\\Phi}$ en $e^{-i\\Phi}$ zijn?"
+    choices: ["$90^\\circ$", "$120^\\circ$", "$180^\\circ$", "$60^\\circ$"]
+    explanation: "Het spoor is de som van de eigenwaarden, $1 + e^{i\\Phi} + e^{-i\\Phi} = 1 + 2\\cos\\Phi$. Stel je dat gelijk aan $0$, dan vind je $\\cos\\Phi = -\\tfrac{1}{2}$, dus $\\Phi = 120^\\circ$. Dit is het geval van het uitgewerkte voorbeeld op deze pagina."
+  - question: "Om welke as wordt het lichaam over $\\theta$ gedraaid bij de tweede draaiing van Euler in de aantekeningen?"
+    choices: ["De oorspronkelijke $z$-as", "De oorspronkelijke $x$-as", "De tussenliggende $\\tilde x$-as, de knopenlijn, waar het vaste $xy$-vlak het $x'y'$-vlak van het lichaam snijdt", "De uiteindelijke lichaamsas $z'$"]
+    explanation: "De volgorde is $\\phi$ om $z$, dan $\\theta$ om de nieuwe $\\tilde x$-as (de knopenlijn), dan $\\psi$ om de nieuwe $z'$-as. Omdat de drie matrices niet commuteren, doet de volgorde ertoe."
+flashcards:
+  - front: "Hoeveel coördinaten heeft een star lichaam, en welke?"
+    back: "Zes: drie voor de plaats van een punt van het lichaam (meestal het massamiddelpunt $\\vec R$) en drie hoeken voor de oriëntatie van assen die vastzitten aan het lichaam, ten opzichte van vaste assen."
+  - front: "De hoeken van Euler (zoals in de aantekeningen van 8.09)"
+    back: "$\\phi$ om $z$; dan $\\theta$ om de nieuwe $\\tilde x$-as (de knopenlijn); dan $\\psi$ om de nieuwe $z'$-as. Totaal: $U = U_\\psi U_\\theta U_\\phi$, met $\\vec r' = U\\vec r$."
+  - front: "Orthogonale matrix"
+    back: "$W^TW = WW^T = 1$, dus $W^T = W^{-1}$ en lengtes blijven gelijk. Negen elementen min zes voorwaarden laten drie parameters over. $\\det W = \\pm 1$; rotaties zijn de matrices met $+1$ (de groep $SO(3)$)."
+  - front: "De stelling van Euler"
+    back: "Elke verplaatsing van een star lichaam met één vast punt is een rotatie om een of andere as. Bewijs: de eigenwaarden van een rotatiematrix hebben $|\\lambda| = 1$, komen in geconjugeerde paren en hebben product 1, dus een ervan is $\\lambda_1 = 1$; de bijbehorende eigenvector is de as, en het paar $e^{\\pm i\\Phi}$ geeft de hoek $\\Phi$."
+  - front: "De hoeksnelheid uit de stelling van Euler"
+    back: "Bij een kleine verplaatsing in een tijd $dt$ bepalen de as $\\vec\\xi^{(1)}$ en de hoek $d\\Phi$ samen $\\vec\\omega$: evenwijdig aan de as, met $|\\vec\\omega| = \\dot\\Phi$. De as kan van moment tot moment veranderen, dus $\\vec\\omega = \\vec\\omega(t)$."
+leadsTo:
+  - "De hoeksnelheid die aan het eind van deze paragraaf wordt gedefinieerd, verbindt de tijdafgeleide van een vector in het vaste assenstelsel met zijn afgeleide in het roterende lichaamsvaste assenstelsel."
+  - "De vergelijkingen van Euler worden in het lichaamsvaste assenstelsel opgelost, en de hoeken van Euler die hier worden gedefinieerd, vertalen de oplossing terug naar de beweging zoals je die van buitenaf ziet."
+---
+
+Hoofdstuk 2 van de aantekeningen van Stewart voor 8.09 stapt over van de algemene analytische mechanica (analytical mechanics) naar één belangrijk systeem: het **starre lichaam**, zoals een draaiend wiel, een tol (top), een tuimelend boek of de Aarde. De eerste paragraaf (aantekeningen, pagina's 29–33) vraagt hoeveel getallen je nodig hebt om te zeggen waar een star lichaam is en hoe het gedraaid is, en voert het gereedschap voor de oriëntatie in: rotatiematrices (rotation matrices), de hoeken van Euler en de stelling van Euler, die zegt dat elke verandering van oriëntatie één enkele rotatie om één as is. Uit die stelling volgt de hoeksnelheid, de grootheid waarop de rest van het hoofdstuk is gebouwd. Het begrip star lichaam en de rotatie om een vaste as (fixed axis) kwamen al aan bod in [starre lichamen en rotatiekinematica](/courses/8-01/rigid-body-kinematics); rotatiematrices in [rotaties in indexnotatie](/courses/8-07/rotations-index-notation). (De enige bron zijn de getypte aantekeningen; deze pagina volgt ze in hun volgorde, in eigen woorden, met een eigen voorbeeld.)
+
+## Zes coördinaten
+
+Een verzameling van $N$ deeltjes (particles) is star als de afstand tussen elk paar gelijk blijft (aantekeningen, pagina 29):
+
+<Formula label="Voorwaarde voor een star lichaam" tex="r_{ij} \equiv |\vec r_i - \vec r_j| = c_{ij} = \text{constant}" cite="reading1" at="Section 2.1, eq. (2.1), p. 29" />
+
+Hoeveel gegeneraliseerde coördinaten (generalised coordinates) blijven er met deze dwangvoorwaarden (constraints) over? Kies drie punten van het lichaam die niet op één lijn liggen. Elk ander punt wordt dan bepaald door zijn drie afstanden tot die punten, dus het is genoeg om te tellen hoe vrij de drie punten geplaatst kunnen worden:
+
+- het eerste punt kan overal liggen: **3** coördinaten;
+- het tweede ligt op een vaste afstand van het eerste, dus op een bol (sphere) eromheen: **2** coördinaten;
+- het derde ligt op vaste afstanden van beide, dus het kan alleen rondzwaaien op een cirkel om de lijn die ze verbindt: **1** coördinaat.
+
+Dat geeft **zes** coördinaten, en dat aantal hangt niet af van $N$, dus het geldt ook voor een continu lichaam (continuous body). Drie ervan beschrijven de translatie (translation) en drie de oriëntatie.
+
+Voor de translatie is elk punt van het lichaam goed, maar de gebruikelijke keuze is het **massamiddelpunt**. Met plaatsvectoren (position vectors) $\vec r_i$ gemeten vanaf een vaste oorsprong (origin), en $M$ de totale massa, is
+
+<Formula label="Massamiddelpunt" tex="\vec R = \frac{1}{M}\sum_i m_i\,\vec r_i" cite="reading1" at="Section 2.1, eq. (2.2), p. 30" />
+
+en voor een continu lichaam met massadichtheid (mass density) $\rho(\vec r)$ wordt de som een integraal over het volume van het lichaam:
+
+<Formula label="Massamiddelpunt van een continu lichaam" tex="\vec R = \frac{1}{M}\int_V \rho(\vec r)\,\vec r\;dV" cite="reading1" at="Section 2.1, eq. (2.3), p. 30" />
+
+Voor de oriëntatie bevestig je een stel assen aan het lichaam. De aantekeningen schrijven deze **lichaamsassen** (body axes) met accenten, $(x', y', z')$, en de vaste assen zonder, $(x, y, z)$. Drie hoeken zeggen dan hoe de assen met accent gedraaid zijn ten opzichte van de assen zonder accent.
+
+## De hoeken van Euler
+
+Het nuttigste stel van drie hoeken komt van Euler. Vanuit de vaste assen bereik je de oriëntatie met drie draaiingen, elk om een as die door de vorige draaiing is ontstaan (aantekeningen, pagina 30):
+
+1. Draai over $\phi$ om de $z$-as. De $x$-as en de $y$-as gaan over in nieuwe assen $\tilde x$ en $\tilde y$; $z$ blijft waar hij is.
+2. Draai over $\theta$ om de nieuwe $\tilde x$-as. Nu bewegen $\tilde y$ en $z$, naar $\tilde y'$ en $\tilde z'$, en $\tilde x$ blijft staan.
+3. Draai over $\psi$ om de nieuwe $\tilde z'$-as, de uiteindelijke lichaamsas $z'$. Die draaiing brengt $\tilde x$ en $\tilde y'$ naar de uiteindelijke $x'$ en $y'$.
+
+De as van de tweede draaiing, $\tilde x$, heet de **knopenlijn**: de lijn waar het oorspronkelijke $xy$-vlak het $\tilde x\tilde y'$-vlak snijdt, en dat laatste vlak is na de derde draaiing het $x'y'$-vlak van het lichaam. (De aantekeningen zeggen dat het $xy$-vlak het $\tilde x\tilde y$-vlak snijdt; na een draaiing om $z$ vallen die twee vlakken samen, dus het gekantelde vlak is bedoeld.) Zo is $\theta$ de kanteling (tilt) van de $z'$-as van het lichaam ten opzichte van de vaste $z$-as, geeft $\phi$ aan in welke richting de knopenlijn wijst, en $\psi$ hoe ver het lichaam om zijn eigen $z'$-as is gedraaid. Bij een draaiende tol worden dit de precessiehoek (precession angle), de kanteling en de eigenrotatie (spin), zoals paragraaf 2.5 laat zien.
+
+## Rotaties als matrices
+
+Elke draaiing is een $3 \times 3$-matrix die op de kolom van coördinaten werkt. Voor de eerste, met $\vec r = (x, y, z)$ de coördinaten van een punt ten opzichte van de oude assen en $\tilde{\vec r}$ zijn coördinaten ten opzichte van de nieuwe, is
+
+<Formula label="De eerste draaiing van Euler" tex="\tilde{\vec r} = U_\phi\,\vec r = \begin{pmatrix} \cos\phi & \sin\phi & 0 \\ -\sin\phi & \cos\phi & 0 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \\ z \end{pmatrix}" cite="reading1" at="Section 2.1, eq. (2.4), p. 31" />
+
+Het teken van de elementen (entries) met $\sin\phi$ is het omgekeerde van dat in de actieve rotatiematrix op de pagina van 8.07, omdat hier de **assen** over $\phi$ draaien terwijl het punt blijft staan: ten opzichte van de nieuwe assen lijkt het punt over $-\phi$ gedraaid. De tweede en de derde draaiing werken op dezelfde manier, met $U_\theta$ een draaiing om de eerste coördinaatas en $U_\psi$ weer een draaiing om de derde, en ze worden na elkaar toegepast. De hele verandering van assen is één product (aantekeningen, pagina 31):
+
+<Formula label="De totale rotatie uit de hoeken van Euler" tex="U \equiv U_\psi U_\theta U_\phi \quad\Rightarrow\quad \vec r\,' = U\,\vec r" cite="reading1" at="Section 2.1, eq. (2.5), p. 31" />
+
+<Formula label="De drie matrices van Euler" tex="U = \begin{pmatrix} \cos\psi & \sin\psi & 0 \\ -\sin\psi & \cos\psi & 0 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & \sin\theta \\ 0 & -\sin\theta & \cos\theta \end{pmatrix}\begin{pmatrix} \cos\phi & \sin\phi & 0 \\ -\sin\phi & \cos\phi & 0 \\ 0 & 0 & 1 \end{pmatrix}" cite="reading1" at="Section 2.1, eq. (2.6), p. 31" />
+
+De volgorde van de factoren doet ertoe: matrices commuteren (commute) in het algemeen niet, en wie een boek eerst om de ene as en dan om een andere draait, krijgt een andere stand dan andersom.
+
+**Orthogonaliteit.** Elk van deze matrices, en ook hun product, is **orthogonaal**: de getransponeerde (transpose) is de inverse.
+
+<Formula label="Orthogonale matrix" tex="W^TW = W W^T = 1 \quad\Leftrightarrow\quad W^T = W^{-1}" cite="reading1" at="Section 2.1, eq. (2.7), p. 31" />
+
+Dat is precies de eigenschap die lengtes ongewijzigd laat:
+
+<Formula label="Rotaties behouden lengtes" tex="\vec r\,'^{\,2} = \vec r^T\,(W^TW)\,\vec r = \vec r^{\,2}" cite="reading1" at="Section 2.1, eq. (2.8), p. 31" />
+
+Een $3 \times 3$-matrix heeft negen elementen. De voorwaarde $W^TW = 1$ is een symmetrische matrixvergelijking, dus ze geeft zes onafhankelijke voorwaarden (drie op de diagonaal, drie erboven), en er blijven **drie** vrije parameters over (aantekeningen, pagina 32). Die passen bij de drie hoeken van Euler.
+
+**Actief en passief.** Tot nu toe betekende $\vec r\,' = U\vec r$ hetzelfde punt, beschreven ten opzichte van nieuwe assen: een **passieve** transformatie (passive transformation). Je kunt dezelfde vergelijking ook lezen als het verplaatsen van de vector $\vec r$ naar een nieuwe vector $\vec r\,'$ binnen één stel assen: een **actieve** transformatie (active transformation). Beide opvattingen beschrijven dezelfde matrix.
+
+**Spiegelingen (reflections) vallen af.** Omdat $\det(W^TW) = (\det W)^2 = 1$, heeft een orthogonale matrix determinant $+1$ of $-1$. Matrices zoals
+
+<Formula label="Twee orthogonale matrices die geen rotaties zijn" tex="U = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix} \quad\text{of}\quad U = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix}" cite="reading1" at="Section 2.1, eq. (2.9), p. 32" />
+
+hebben determinant $-1$. Dit zijn de inversie (inversion) van alle drie de assen en een spiegeling in het $xy$-vlak. Rotaties zijn het niet: een lichaam dat in zijn oorspronkelijke oriëntatie begint, waar $U$ de eenheidsmatrix (identity) met determinant $+1$ is, kan ze niet bereiken door continu te bewegen, omdat de determinant niet kan verspringen; het lichaam zou binnenstebuiten gekeerd moeten worden, waarbij de afstanden tussen zijn deeltjes veranderen. De eis $\det U = 1$ sluit ze uit. In de taal van groepen (groups) vormen de orthogonale matrices $O(3)$, en die met determinant $+1$ vormen de **speciale orthogonale groep** (special orthogonal group) $SO(3)$: de rotaties.
+
+## De stelling van Euler
+
+De hoeken van Euler bouwen een oriëntatie op uit drie draaiingen, maar één draaiing is altijd genoeg. De **stelling van Euler** zegt dat elke verplaatsing van een star lichaam waarbij één punt vast blijft, een rotatie om een of andere as is (aantekeningen, pagina 32). Een as is een lijn van punten die de rotatie laat waar ze zijn, dus de stelling geldt als elke rotatiematrix een vector heeft die door de matrix niet verandert:
+
+<Formula label="Een vaste as" tex="U\,\vec r = \vec r" cite="reading1" at="Section 2.1, eq. (2.10), p. 32" />
+
+Dit is een **eigenwaardevergelijking** (eigenvalue equation) met eigenwaarde 1. In het algemeen (zie [eigenwaarden en eigenvectoren](/courses/18-06/eigenvalues-and-eigenvectors)) zoek je vectoren $\vec\xi$ en getallen $\lambda$ met
+
+<Formula label="De eigenwaardevergelijking voor een rotatie" tex="U\vec\xi = \lambda\,\vec\xi" cite="reading1" at="Section 2.1, eq. (2.11), p. 32" />
+
+<Formula label="Dezelfde vergelijking herschreven" tex="(U - \lambda 1)\,\vec\xi = 0" cite="reading1" at="Section 2.1, eq. (2.12), p. 32" />
+
+Een oplossing met $\vec\xi \ne 0$ bestaat alleen als $U - \lambda 1$ niet te inverteren is, dat wil zeggen als $\det(U - \lambda 1) = 0$. Dat is een derdegraadsvergelijking (cubic equation) in $\lambda$, met drie wortels (roots) $\lambda_\alpha$, $\alpha = 1, 2, 3$, en bij elke wortel een eigenvector (hier wordt niet over $\alpha$ gesommeerd):
+
+<Formula label="Drie eigenwaarden en eigenvectoren" tex="U\vec\xi^{(\alpha)} = \lambda_\alpha\,\vec\xi^{(\alpha)}" cite="reading1" at="Section 2.1, eq. (2.13), p. 32" />
+
+Zet de drie eigenvectoren naast elkaar als de kolommen van een matrix $X$. Dan worden de drie vergelijkingen één matrixvergelijking, die zegt dat $X$ de matrix $U$ **diagonaliseert** (diagonalises):
+
+<Formula label="$X$ diagonaliseert $U$" tex="U X = X\,\mathrm{diag}(\lambda_1, \lambda_2, \lambda_3) \;\Rightarrow\; X^{-1} U X = \mathrm{diag}(\lambda_1, \lambda_2, \lambda_3)" cite="reading1" at="Section 2.1, eqs. (2.14)–(2.15), p. 33" />
+
+De eigenwaarden en eigenvectoren kunnen complex zijn. Voor een orthogonale $U$ kun je de eigenvectoren zo kiezen dat $X$ **unitair** (unitary) is, $X^\dagger X = X X^\dagger = 1$, waarbij het kruisje (dagger) betekent dat je transponeert en tegelijk complex conjugeert. Drie feiten over de eigenwaarden bewijzen dan de stelling:
+
+1. **Hun product is 1.** De determinant is het product van de eigenwaarden, en $\det U = 1$, dus $\lambda_1\lambda_2\lambda_3 = 1$.
+2. **Elke eigenwaarde heeft modulus 1.** Neem de hermitisch geconjugeerde (Hermitian conjugate) van $U\vec\xi = \lambda\vec\xi$ (met $U$ reëel, $U^\dagger = U^T$) en vermenigvuldig de twee vergelijkingen met elkaar. Omdat $U^TU = 1$, is
+
+<Formula label="Eigenwaarden van een rotatie hebben modulus 1" tex="\vec\xi^{\,\dagger}\vec\xi = \vec\xi^{\,\dagger} U^T U\,\vec\xi = |\lambda|^2\,\vec\xi^{\,\dagger}\vec\xi" cite="reading1" at="Section 2.1, eq. (2.16), p. 33" />
+
+   en omdat $\vec\xi^{\,\dagger}\vec\xi > 0$, is $|\lambda|^2 = 1$. Dit is weer de eigenschap dat lengtes behouden blijven, nu voor complexe vectoren.
+3. **Ze komen in geconjugeerde paren.** $U$ heeft reële elementen, dus de complex geconjugeerde van de eigenwaardevergelijking is er weer een:
+
+<Formula label="Geconjugeerde eigenwaarden" tex="U\vec\xi = \lambda\vec\xi \;\Rightarrow\; U\vec\xi^{\,\star} = \lambda^{\star}\vec\xi^{\,\star}" cite="reading1" at="Section 2.1, eq. (2.17), p. 33" />
+
+Een derdegraadsvergelijking met reële coëfficiënten heeft ten minste één reële wortel, en de andere twee zijn ofwel allebei reëel, ofwel een geconjugeerd paar. Nummer ze zo dat $\lambda_2 = \lambda_3^\star$. Feit 1 samen met feit 2 geeft dan $1 = \lambda_1\lambda_2\lambda_2^\star = \lambda_1|\lambda_2|^2 = \lambda_1$. Eén eigenwaarde is precies $1$, en dat is vergelijking (2.10): de stelling van Euler is bewezen. (Als alle drie reëel zijn, is elk ervan $\pm 1$, en de indeling in paren werkt nog steeds: twee gelijke tellen als een paar.)
+
+De eigenvector $\vec\xi^{(1)}$ die bij $\lambda_1 = 1$ hoort, is de **rotatieas** (rotation axis). De andere twee eigenwaarden hebben modulus 1 en zijn elkaars complex geconjugeerde, dus je kunt ze schrijven als $\lambda_2 = \lambda_3^\star = e^{i\Phi}$, en $\Phi$ is de **rotatiehoek** (angle of rotation) om die as. Een nuttig gevolg (niet in de aantekeningen, maar direct): het spoor (trace) van een matrix is de som van haar eigenwaarden, dus
+
+<Formula label="Het spoor van een rotatiematrix (eigen stap van deze pagina)" tex="\mathrm{tr}\,U = 1 + e^{i\Phi} + e^{-i\Phi} = 1 + 2\cos\Phi" cite="reading1" at="Section 2.1, follows from eqs. (2.15)–(2.17), p. 33" />
+
+en daaruit lees je de hoek in één oogopslag af.
+
+<WorkedExample title="Twee Eulerdraaiingen van 90° vormen één draaiing van 120°">
+<Problem>
+Neem $\phi = 90^\circ$, $\theta = 90^\circ$ en $\psi = 0$. Bepaal de matrix $U$ van de hele verandering, en de as en de hoek van de enkele rotatie die hetzelfde doet.
+</Problem>
+<Step title="Stel de matrix op">
+Met $\cos 90^\circ = 0$ en $\sin 90^\circ = 1$ heeft $U_\phi$ de rijen $(0, 1, 0)$, $(-1, 0, 0)$, $(0, 0, 1)$, en heeft $U_\theta$ de rijen $(1, 0, 0)$, $(0, 0, 1)$, $(0, -1, 0)$; $U_\psi$ is de eenheidsmatrix. Na vermenigvuldigen heeft $U = U_\theta U_\phi$ de rijen $(0, 1, 0)$, $(0, 0, 1)$, $(1, 0, 0)$. Dus $U(x, y, z) = (y, z, x)$: de matrix schuift de drie coördinaten cyclisch door. Elke rij en elke kolom bevat één enkele 1, dus $U^TU = 1$, en haar determinant is $+1$.
+</Step>
+<Step title="Bepaal de as">
+De as is de eigenvector met eigenwaarde 1: $(y, z, x) = (x, y, z)$ vereist $x = y = z$. De as is de lichaamsdiagonaal (body diagonal), in de richting van $(1, 1, 1)/\sqrt{3}$.
+</Step>
+<Step title="Bepaal de hoek">
+De diagonaal van $U$ bestaat alleen uit nullen, dus $\mathrm{tr}\,U = 0 = 1 + 2\cos\Phi$, en $\cos\Phi = -\tfrac{1}{2}$: $\Phi = 120^\circ$. De andere twee eigenwaarden zijn $e^{\pm 2\pi i/3}$; samen met 1 is hun product 1 en hun som $1 + 2\cos 120^\circ = 0$, zoals het hoort. Twee kwartslagen om loodrechte assen staan gelijk aan één draaiing over een derde slag om een diagonaal: drie zulke draaiingen brengen elke as terug naar waar ze was, net zoals $3 \times 120^\circ = 360^\circ$.
+</Step>
+</WorkedExample>
+
+## Hoeksnelheid
+
+De stelling van Euler geeft een heldere definitie van hoe snel een lichaam draait. Bekijk het lichaam op de tijdstippen $t$ en $t + dt$. De verandering van oriëntatie is een rotatie om een of andere as $\vec\xi^{(1)}$ over een kleine hoek $d\Phi$. De **hoeksnelheid** $\vec\omega(t)$ is de vector langs die as met als grootte de snelheid waarmee het lichaam draait (aantekeningen, pagina 33):
+
+<Formula label="Hoeksnelheid" tex="|\vec\omega| = \dot\Phi \quad\text{en}\quad \vec\omega \parallel \vec\xi^{(1)}" cite="reading1" at="Section 2.1, eq. (2.18), p. 33" />
+
+Tijdens een langere beweging kan elke kleine stap zijn eigen as en zijn eigen draaisnelheid hebben, dus $\vec\omega$ verandert met de tijd. Op elk moment is er echter één enkele $\vec\omega(t)$ voor het hele lichaam: elk punt ervan draait om dezelfde as met dezelfde snelheid. Dit is de grootheid die in de volgende paragraaf de tijdafgeleiden in het vaste en het roterende assenstelsel (rotating frame) met elkaar verbindt.
+
+## Samenvatting
+
+- Een star lichaam houdt alle onderlinge afstanden van zijn deeltjes vast. Het heeft **zes** coördinaten: drie voor de translatie (meestal het massamiddelpunt $\vec R$) en drie voor de oriëntatie.
+- De **hoeken van Euler** draaien de assen over $\phi$ om $z$, dan over $\theta$ om de knopenlijn $\tilde x$, dan over $\psi$ om de lichaamsas $z'$; het totaal is $U = U_\psi U_\theta U_\phi$, en de volgorde doet ertoe.
+- Rotatiematrices zijn **orthogonaal**, $W^T = W^{-1}$, waardoor lengtes gelijk blijven; negen elementen min zes voorwaarden laten drie parameters over. Rotaties hebben $\det U = +1$ (de groep $SO(3)$); spiegelingen en inversies hebben $-1$ en zijn niet te bereiken door een star lichaam te bewegen.
+- **De stelling van Euler**: de eigenwaarden van een rotatiematrix hebben modulus 1, komen in geconjugeerde paren en hebben product 1, dus een ervan is gelijk aan 1. De eigenvector daarvan is de rotatieas; de andere twee zijn $e^{\pm i\Phi}$, met $\Phi$ de hoek, en $\mathrm{tr}\,U = 1 + 2\cos\Phi$.
+- De as en de draaisnelheid van een infinitesimale verplaatsing bepalen de **hoeksnelheid** $\vec\omega(t)$, die voor elk punt van het lichaam dezelfde is.

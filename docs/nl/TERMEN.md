@@ -4621,3 +4621,15 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | enlarged Lagrangian; rolling constraint | de uitgebreide lagrangiaan; de rolvoorwaarde |
 | hoop; wedge | de hoepel; de wig (haar) |
 | right side (of an equation) | het rechterlid |
+| rigid body; body axes; body frame | het starre lichaam; de lichaamsassen; het lichaamsvaste assenstelsel |
+| Euler angles; Euler turn | de hoeken van Euler; de draaiing van Euler ("Eulerdraaiing" in titles) |
+| line of nodes; precession angle; tilt; spin (of a top) | de knopenlijn; de precessiehoek; de kanteling; de eigenrotatie |
+| entries (of a matrix); dagger | de elementen; het kruisje |
+| quarter-turn; body diagonal | de kwartslag; de lichaamsdiagonaal |
+| jerk (third time derivative) | de ruk |
+| unstable (rest position) | labiel (as TERMEN equilibrium entry) |
+| natural length (of a spring); small swings | de natuurlijke lengte; kleine uitslagen |
+| equal and opposite | even groot en tegengesteld (van teken) |
+| span (of a rope between pulleys); sag | het deel tussen de katrollen; de doorzakking |
+| quadrature (solution by an integral) | een oplossing in de vorm van een integraal |
+| parallel-axis theorem | de verschuivingsstelling van Steiner |

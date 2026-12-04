@@ -128,3 +128,5 @@ COUNTS: errors=0 warnings=1 info=3
 - Info (Problem 3(b)): the rule Ḣ = −∂L/∂t now names its place in the notes (Section 1.2, eq. (1.26), p. 8).
 - Infos (covers, choice positions): no change.
 - `status: reviewed`.
+
+Later fix (2026-12-04, Account A, found by the Dutch translation): Problem 3(a), Step "The Lagrangian": "The speed in spherical coordinates is" became "The squared speed in spherical coordinates is" (the expression is v²).
