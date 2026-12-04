@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 3 and Problem Set 1 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 3 and Problem Sets 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3620,5 +3620,12 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | mean square radius; muonic hydrogen; CODATA adjustment | de gemiddelde kwadratische straal; muonisch waterstof (het); de CODATA-vereffening | | 8-06-problem-set-1 |
 | position space; rotation operator / rotations | de plaatsruimte; de rotatieoperator / rotaties | never "draaiingsoperator / draaiingen" | 8-06-problem-set-1 |
 | any two such states | elk paar van zulke toestanden | | 8-06-problem-set-1 |
+| Stark effect / Stark shift / Stark perturbation | het Starkeffect / de Starkverschuiving / de Starkstoring | | 8-06-problem-set-2 |
+| fine-structure splitting / shift | de fijnstructuuropsplitsing / de fijnstructuurverschuiving | | 8-06-problem-set-2 |
+| time-independent perturbation theory; good states | de tijdonafhankelijke storingstheorie; de goede toestanden | | 8-06-problem-set-2 |
+| first excited level; ionization threshold | het eerste aangeslagen niveau; de ionisatiedrempel | | 8-06-problem-set-2 |
+| spherically symmetric; completeness; centrifugal term | bolsymmetrisch; de volledigheid; de centrifugaalterm | | 8-06-problem-set-2 |
+| test system; hydrogen Hamiltonian | het testsysteem (no bracket); de waterstofhamiltoniaan | | 8-06-problem-set-2 |
+| gap (short form) | de kloof, after "de energiekloof (gap)" at the first use | never "hen" for things | 8-06-problem-set-2 |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
