@@ -4065,7 +4065,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 16 and Problem Sets 1 to 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 18 and Problem Sets 1 to 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4161,3 +4161,10 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | virial temperature; dynamical time; fully ionised; gravitational potential energy | de viriaaltemperatuur; de dynamische tijd; volledig geïoniseerd; de gravitatie-energie (main list) | | 8-902-problem-set-6 |
 | plain Press–Schechter; barrier; first crossing; reflection argument; merger histories; underdense | de gewone methode van Press en Schechter; de barrière; de eerste overschrijding; het spiegelingsargument; de samensmeltingsgeschiedenissen; onderdicht | | 8-902-problem-set-6 |
 | sharp cut in Fourier space; Julian years; due date; virialised (of a sphere) | een scherpe afsnijding in de Fourierruimte; juliaanse jaren; de inleverdatum; "komt in evenwicht" (never "tot rust") | | 8-902-problem-set-6 |
+| standard ruler; baryon loading; toy model | de standaardmaatlat (then "de maatlat"); de baryonbelasting; het speelgoedmodel | main-list "?" can go: change request for A | cmb-anisotropies, cmb-cosmological-parameters |
+| photon–baryon fluid / plasma; compression / rarefaction (acoustic); compression / rarefaction peaks | de vloeistof / het plasma van fotonen en baryonen; de verdichting / de verdunning (never "indrukking"); de verdichtingspieken / de verdunningspieken | | cmb-anisotropies, cmb-cosmological-parameters |
+| adiabatic compression; damping tail; driving (of an oscillation); decaying potentials | de adiabatische samendrukking; de dempingsstaart; de aandrijving; afnemende potentialen | | cmb-anisotropies, cmb-cosmological-parameters |
+| last scattering surface; statistically isotropic; angular scale; arcminutes; degree (of a harmonic) | het oppervlak van de laatste verstrooiing; statistisch isotroop; de hoekschaal; boogminuten; de graad | | cmb-anisotropies |
+| temperature power spectrum; switch-on function; timing effect | het temperatuurvermogensspectrum; de inschakelfunctie; het timingeffect | | cmb-anisotropies, cmb-cosmological-parameters |
+| Sachs–Wolfe effect / plateau; Sunyaev–Zel'dovich effect | het effect / het plateau van Sachs en Wolfe; het effect van Sunyaev en Zel'dovich (het SZ-effect) | decision 2, no bracket | cmb-anisotropies |
+| the peak (pronoun) | de piek is masculine: hij, hem, zijn | | cmb-cosmological-parameters |
