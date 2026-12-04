@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 17 and Problem Sets 1 to 7 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 19 and Problem Sets 1 to 7 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3741,5 +3741,15 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | precession rate / frequency | de hoeksnelheid van de precessie / de precessiefrequentie | | 8-06-problem-set-7 |
 | Aharonov–Bohm effect / interference pattern; Runge–Kutta solver | het effect / het interferentiepatroon van Aharonov en Bohm; de methode van Runge en Kutta | | 8-06-problem-set-7 |
 | diabatic basis; a crossing that is not avoided; zero-point term; companion amplitude | de diabatische basis; de niet-vermeden kruising; de nulpuntsterm; de bijbehorende amplitude | | 8-06-problem-set-7 |
+| nuclear skeleton / frozen skeleton; integrate out; canonical pair; complete set | het (vaste) kernskelet / het bevroren skelet; uitintegreren; het kanonieke paar; het volledige stelsel | inflect after "het" | born-oppenheimer-approximation |
+| overlap / direct / exchange integral | de overlapintegraal / de directe integraal / de uitwisselingsintegraal | | born-oppenheimer-approximation |
+| equilibrium separation; dissociate; many-body problem | de evenwichtsafstand; dissociëren; het veeldeeltjesprobleem | | born-oppenheimer-approximation |
+| vibrational wavenumber / quantum; vibrational / rotational energies | het trillingsgolfgetal / het trillingsquantum; de trillingsenergieën / de rotatie-energieën | | born-oppenheimer-approximation |
+| "funny" (terms); "clash" (of labels); "takes no derivatives" | vreemd; de verwarring; bevat geen afgeleiden | never "raar", never "botsing" | born-oppenheimer-approximation |
+| finite range; target / beam; incident / outgoing / incoming wave | de eindige dracht; het doelwit / de bundel; de invallende / uitgaande / inkomende golf | | scattering-amplitude-cross-sections-partial-waves |
+| spherical wave; scattered wave; angular factor; effective area | de bolgolf; de verstrooide golf; de hoekfactor; de effectieve oppervlakte | | scattering-amplitude-cross-sections-partial-waves |
+| geometric cross-section; forward hemisphere | de dwarsdoorsnede ("de werkzame doorsnede" for the scattering quantity); de voorste halve bol | | scattering-amplitude-cross-sections-partial-waves |
+| spherical Bessel / Neumann function; regular / singular; internal states | de sferische Bessel- / Neumannfunctie; regulier / singulier; de inwendige toestanden | | scattering-amplitude-cross-sections-partial-waves |
+| "annihilates"; "separates" (centre-of-mass motion); counting rates | "toegepast op … geeft nul"; laat zich afsplitsen; aantallen per seconde | | scattering-amplitude-cross-sections-partial-waves |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
