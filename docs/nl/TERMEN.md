@@ -4065,7 +4065,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 13 and Problem Sets 1 to 4 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 13 and Problem Sets 1 to 5 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4138,3 +4138,8 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | fine-tuning problem; comoving Hubble length; friction term; Lagrangian density | het probleem van fijnafstemming; de meebewegende Hubblelengte; de wrijvingsterm; de lagrangiaandichtheid | | inflation-scalar-field |
 | self-gravitating fluid; momentum equation; overdensities; Fourier modes; decaying modes | een zelfgraviterende vloeistof; de impulsvergelijking; de overdichtheden; de Fouriermodes; de afnemende modes | in cosmology "vloeistof" (main list), not the 18.02 "fluïdum" rule | linear-perturbations |
 | matter era; Fall 2023 | het materietijdperk; najaar 2023 | never "herfst 2023" | linear-perturbations |
+| timing argument; nuisance parameters; light-curve fitter; stretch (supernova) | het timingargument; de hinderparameters; het fitprogramma voor lichtkrommen; de rekfactor | | 8-902-problem-set-5 |
+| intrinsic scatter; weighted least-squares fit; Markov chain Monte Carlo; grid | de intrinsieke spreiding; de gewogen kleinstekwadratenfit; de Markovketen-Monte-Carlomethode; het rooster | | 8-902-problem-set-5 |
+| deceleration parameter; grey dust; reddening; "reddens" | de vertragingsparameter; grijs stof; de verroding; maakt … roder | never the verb "verroden" | 8-902-problem-set-5 |
+| midpoint sum; bisection; statistical bias; Local Group; Cepheids | de middelpuntsom; de bisectiemethode; de systematische vertekening; de Lokale Groep; de cepheïden (lower case) | | 8-902-problem-set-5 |
+| "more distant supernovae"; "on their own" | supernovae die verder weg staan; op zichzelf | never "verdere supernovae"; "alleen" reads as "only" | 8-902-problem-set-5 |
