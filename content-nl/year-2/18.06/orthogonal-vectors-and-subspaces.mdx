@@ -1,0 +1,104 @@
+---
+translatedFrom: "7edf9b57b75f"
+status: reviewed
+title: "Orthogonale vectoren en deelruimten"
+summary: "Het hoofdstuk over orthogonaliteit begint met het grote beeld: de rijruimte staat loodrecht op de nulruimte, en de kolomruimte op de linkernulruimte. Twee vectoren zijn orthogonaal als xᵀy = 0; de stelling van Pythagoras, ‖x‖² + ‖y‖² = ‖x + y‖², komt precies daarop neer, omdat de lengte in het kwadraat xᵀx is (14 voor (1, 2, 3)). De nulvector is orthogonaal op elke vector. Deelruimten S en T zijn orthogonaal als elke vector in S orthogonaal is op elke vector in T; een wand en de vloer zijn dus niet orthogonaal, omdat ze een lijn gemeen hebben. Ax = 0 zegt dat x orthogonaal is op elke rij van A, en dus op elke combinatie van rijen: de rijruimte en de nulruimte zijn orthogonaal, en omdat hun dimensies r en n − r samen n zijn, zijn ze elkaars orthogonale complement in Rⁿ; de nulruimte bevat alle vectoren die loodrecht op de rijen staan. Voor A met de rijen (1, 2, 5) en (2, 4, 10) is de nulruimte het vlak loodrecht op (1, 2, 5). De rest van het hoofdstuk lost Ax = b op als er geen oplossing is, zoals bij veel metingen met ruis, via AᵀAx̂ = Aᵀb. AᵀA is vierkant en symmetrisch, heeft dezelfde nulruimte en rang als A, en is inverteerbaar precies als de kolommen van A onafhankelijk zijn."
+quiz:
+  - question: "Kunnen de rijruimte en de nulruimte van een $3 \\times 3$-matrix allebei lijnen zijn?"
+    choices: ["Ja, als ze loodrecht op elkaar staan", "Ja, voor een matrix van rang één", "Alleen voor de nulmatrix", "Nee: hun dimensies moeten samen 3 zijn"]
+    explanation: "De dimensies zijn $r$ en $n - r$, samen $n = 3$; twee lijnen geven maar 2. De nulruimte is het hele orthogonale complement van de rijruimte."
+  - question: "Wanneer is $A^TA$ inverteerbaar?"
+    choices: ["Altijd", "Als $A$ onafhankelijke kolommen heeft", "Als $A$ vierkant is", "Als $A$ onafhankelijke rijen heeft"]
+    explanation: "$N(A^TA) = N(A)$, en die nulruimte bevat alleen nul precies als de kolommen van $A$ onafhankelijk zijn."
+  - question: "Zijn het $xz$-vlak en het $xy$-vlak in $\\mathrm{R}^3$ orthogonale deelruimten?"
+    choices: ["Nee: ze hebben de $x$-as gemeen", "Ja: ze snijden elkaar onder een rechte hoek", "Ja: hun dimensies zijn samen 4", "Alleen in de oorsprong"]
+    explanation: "Een vector op de $x$-as die niet nul is, ligt in allebei, en die is niet orthogonaal op zichzelf."
+flashcards:
+  - front: "Orthogonale vectoren"
+    back: "$x^Ty = x_1y_1 + \\cdots + x_ny_n = 0$; gelijkwaardig met de stelling van Pythagoras, $\\|x\\|^2 + \\|y\\|^2 = \\|x + y\\|^2$."
+  - front: "Orthogonale deelruimten"
+    back: "Elke vector in $S$ is orthogonaal op elke vector in $T$. Dan hebben ze alleen nul gemeen."
+  - front: "Orthogonale complementen"
+    back: "De nulruimte bevat alle vectoren die loodrecht op de rijruimte staan, en $r + (n - r) = n$. Op dezelfde manier de linkernulruimte en de kolomruimte in $\\mathrm{R}^m$."
+  - front: "Feiten over $A^TA$"
+    back: "Vierkant ($n \\times n$), symmetrisch, $N(A^TA) = N(A)$, dezelfde rang als $A$; inverteerbaar precies als $A$ onafhankelijke kolommen heeft."
+leadsTo:
+  - "Projecties op deelruimten: waar AᵀAx̂ = Aᵀb vandaan komt."
+  - "De kleinstekwadratenmethode, en het bewijs dat AᵀA inverteerbaar is als de kolommen onafhankelijk zijn."
+---
+
+Een nieuw hoofdstuk, over **orthogonaliteit** (orthogonality): van vectoren, van deelruimten, van bases (transcript, pagina 1). Het grote beeld van de vier deelruimten (subspaces) heeft al hun dimensies: $r$ en $n - r$ in $\mathrm{R}^n$, $r$ en $m - r$ in $\mathrm{R}^m$. Nu blijkt dat de twee deelruimten aan elke kant elkaar onder **negentig graden** ontmoeten (pagina 1). Het sluit aan op [de vier fundamentele deelruimten](/courses/18-06/four-fundamental-subspaces), en gebruikt [het inproduct](/courses/18-02/dot-product).
+
+## Orthogonale vectoren
+
+Orthogonaal (orthogonal) betekent loodrecht (perpendicular): in $n$ dimensies is de hoek tussen de vectoren negentig graden (transcript, pagina 2). De toets is het inproduct (dot product), geschreven als een rij maal een kolom (pagina 2):
+
+<Formula label="Toets op orthogonaliteit" tex="x^Ty = x_1y_1 + x_2y_2 + \cdots + x_ny_n = 0" cite="reading1" at="p. 2" />
+
+**Waarom, vanuit de stelling van Pythagoras** (pagina's 3–6). Voor een rechthoekige driehoek (right triangle) met zijden $x$, $y$ en schuine zijde (hypotenuse) $x + y$ geldt $\|x\|^2 + \|y\|^2 = \|x + y\|^2$, wat voor andere driehoeken niet waar is (pagina 3). De lengte in het kwadraat van een vector is $x^Tx = x_1^2 + \cdots + x_n^2$, positief tenzij $x = 0$; voor $x = (1, 2, 3)$ is ze $1 + 4 + 9 = 14$ (pagina 4). (Strang zegt dat de lengte veertien is; de lengte in het kwadraat is 14, de lengte $\sqrt{14}$.) Neem $y = (2, -1, 0)$, met $x^Ty = 0$: dan is $\|y\|^2 = 5$, heeft $x + y = (3, 1, 3)$ de waarde $\|x + y\|^2 = 19$, en inderdaad is $14 + 5 = 19$ (pagina's 4–5). In letters (pagina's 5–6):
+
+<Formula label="Pythagoras geeft de toets met het inproduct" tex="x^Tx + y^Ty = (x + y)^T(x + y) = x^Tx + y^Ty + x^Ty + y^Tx \;\Rightarrow\; 2x^Ty = 0" cite="reading1" at="pp. 5–6" />
+
+omdat $x^Ty = y^Tx$ voor reële vectoren (pagina 5). De nulvector (zero vector) is orthogonaal op elke vector (pagina's 6–7).
+
+## Orthogonale deelruimten
+
+<Formula label="Orthogonale deelruimten" tex="S \perp T: \quad s^Tt = 0 \text{ voor elke } s \text{ in } S \text{ en elke } t \text{ in } T" cite="reading1" at="p. 8" />
+
+Deelruimte $S$ is orthogonaal op deelruimte $T$ als **elke vector in $S$ orthogonaal is op elke vector in $T$** (transcript, pagina's 7–8). Zijn het vlak van het schoolbord en het vlak van de vloer (met de oorsprong in een hoek) orthogonaal? **Nee**: een vector langs de lijn waar ze elkaar ontmoeten, ligt in allebei, en die is niet orthogonaal op zichzelf (pagina's 8–9). Orthogonale deelruimten hebben alleen nul gemeen, maar dat alleen is niet genoeg (pagina 9). In het vlak: een lijn door de oorsprong is nooit orthogonaal op het hele vlak, altijd orthogonaal op de nuldeelruimte, en orthogonaal op een andere lijn precies als ze elkaar onder negentig graden snijden (pagina's 9–10).
+
+## De rijruimte is orthogonaal op de nulruimte
+
+Alles wat je weet over $x$ in de nulruimte (nullspace), is $Ax = 0$ (transcript, pagina 10). Per rij uitgeschreven (pagina's 10–11):
+
+<Formula label="$Ax = 0$ rij voor rij" tex="\begin{pmatrix} \text{rij } 1 \\ \text{rij } 2 \\ \cdots \\ \text{rij } m \end{pmatrix} x = \begin{pmatrix} 0 \\ 0 \\ \cdots \\ 0 \end{pmatrix}" cite="reading1" at="pp. 10–11" />
+
+zegt elke vergelijking dat het inproduct van een rij met $x$ nul is: **$x$ is orthogonaal op elke rij**. Dan is die vector ook orthogonaal op elke combinatie van rijen, de hele rijruimte (row space; pagina's 11–12):
+
+<Formula label="Orthogonaal op combinaties" tex="(c_1\,\text{rij}_1 + c_2\,\text{rij}_2 + \cdots)^T x = 0" cite="reading1" at="p. 12" />
+
+Hetzelfde argument voor $A^T$ laat zien dat **de kolomruimte** (column space) **orthogonaal is op de linkernulruimte** (left nullspace; pagina 12). Dus $\mathrm{R}^n$ wordt in twee loodrechte deelruimten verdeeld, en $\mathrm{R}^m$ ook (pagina's 12–13).
+
+**Orthogonale complementen** (orthogonal complements; pagina's 13–15). Twee loodrechte lijnen in $\mathrm{R}^3$ kunnen niet de rijruimte en de nulruimte van een matrix zijn, omdat $r + (n - r)$ gelijk aan 3 moet zijn (pagina 13). Neem de matrix van rang één (rank-one matrix; pagina 13)
+
+<Formula label="Een voorbeeld van rang één" tex="A = \begin{pmatrix} 1 & 2 & 5 \\ 2 & 4 & 10 \end{pmatrix}" cite="reading1" at="p. 13" />
+
+Haar rijruimte is de lijn door $(1, 2, 5)$; haar nulruimte heeft dimensie $3 - 1 = 2$: het **vlak loodrecht op $(1, 2, 5)$**. De tweede rij verandert niets: de ene vergelijking $x_1 + 2x_2 + 5x_3 = 0$ geeft het vlak, en $(1, 2, 5)$ is de normaalvector (normal vector) uit de analyse (calculus; pagina's 14–15). Dus de nulruimte bevat **alle** vectoren die loodrecht op de rijruimte staan, niet maar een paar: de twee zijn elkaars **orthogonale complement** in $\mathrm{R}^n$ (pagina 15). Strang noemt dit een deel van de hoofdstelling van de lineaire algebra (fundamental theorem of linear algebra). De dimensies zijn één deel, de orthogonaliteit een ander, en orthogonale bases komen nog (pagina 16).
+
+## Wat volgt: Ax = b oplossen als er geen oplossing is
+
+Het hoofdprobleem van het hoofdstuk is het "oplossen" van $Ax = b$ als er geen oplossing is, omdat $b$ niet in de kolomruimte ligt (transcript, pagina's 16–17). Dat gebeurt voortdurend: duizend metingen aan een satelliet met zes onbekende parameters, of een hartslag die vaak wordt gemeten, geven te veel vergelijkingen, met ruis in $b$, maar ook met informatie (pagina 17). Vergelijkingen weggooien tot het stelsel vierkant is, is niet bevredigend: alle metingen moeten worden gebruikt (pagina 18). De sleutelmatrix is $A^TA$, en de centrale vergelijking van het hoofdstuk, voor een beste oplossing $\hat x$, wordt (pagina's 19–21)
+
+<Formula label="De centrale vergelijking" tex="A^TA\hat x = A^Tb" cite="reading1" at="pp. 20–21" />
+
+$A^TA$ is **vierkant** ($n \times n$) en **symmetrisch** (symmetric), omdat $(A^TA)^T = A^TA$ (pagina's 19–20). Voor drie vergelijkingen met twee onbekenden (pagina's 21–22):
+
+<Formula label="Een voorbeeld van $A^TA$" tex="A = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 5 \end{pmatrix}, \qquad A^TA = \begin{pmatrix} 3 & 8 \\ 8 & 30 \end{pmatrix}" cite="reading1" at="pp. 21–22" />
+
+en die is inverteerbaar (invertible). Maar niet altijd: Strang verandert $A$ in een matrix van rang één en vindt de elementen (entries) 9, 9 en 27, een singuliere (singular) $A^TA$ (pagina's 22–23). Het transcript leest de nieuwe $A$ niet voor; als je de eerste kolom $(1, 1, 1)$ houdt, is $(3, 3, 3)$ de enige tweede kolom die past, wat $A^TA$ met de elementen 3, 9, 9 en 27 geeft. Een product waarin een matrix van rang één voorkomt, kan geen rang boven één hebben (pagina 23). In het algemeen (pagina 23):
+
+<Formula label="Nulruimte en rang van $A^TA$" tex="N(A^TA) = N(A), \qquad \operatorname{rank}(A^TA) = \operatorname{rank}(A)" cite="reading1" at="p. 23" />
+
+dus **$A^TA$ is inverteerbaar precies als de kolommen van $A$ onafhankelijk (independent) zijn** (pagina 23). Strang belooft de reden zo snel als hij kan; het bewijs komt in college 16.
+
+<WorkedExample title="Orthogonaliteit, zelf uitgewerkt">
+<Problem>
+(a) Bepaal voor $A = \begin{pmatrix} 1 & -1 & 2 \\ 2 & -2 & 4 \end{pmatrix}$ een basis van de nulruimte en controleer dat ze orthogonaal is op de rijruimte. (b) Controleer de stelling van Pythagoras voor $x = (2, 1, 2)$ en $y = (1, 0, -1)$. (c) Is $A^TA$ inverteerbaar voor $A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 3 \end{pmatrix}$?
+</Problem>
+<Step title="(a) Nulruimte">
+De rang is 1; de ene vergelijking is $x_1 - x_2 + 2x_3 = 0$, met vrije $x_2$, $x_3$. Speciale oplossingen: $(1, 1, 0)$ en $(-2, 0, 1)$. Beide zijn orthogonaal op $(1, -1, 2)$: $1 - 1 + 0 = 0$ en $-2 + 0 + 2 = 0$. Dimensies $1 + 2 = 3$.
+</Step>
+<Step title="(b) Een rechthoekige driehoek">
+$x^Ty = 2 + 0 - 2 = 0$. $\|x\|^2 = 9$, $\|y\|^2 = 2$, en $x + y = (3, 1, 1)$ heeft $\|x + y\|^2 = 11 = 9 + 2$.
+</Step>
+<Step title="(c) $A^TA$">
+$A^TA = \begin{pmatrix} 3 & 4 \\ 4 & 10 \end{pmatrix}$, met determinant $30 - 16 = 14 \ne 0$: inverteerbaar, zoals het moet, omdat de kolommen van $A$ onafhankelijk zijn.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $x$ en $y$ zijn orthogonaal als $x^Ty = 0$, wat de stelling van Pythagoras in vermomming is; $\|x\|^2 = x^Tx$.
+- Deelruimten zijn orthogonaal als elke vector van de ene orthogonaal is op elke vector van de andere.
+- De rijruimte en de nulruimte zijn elkaars orthogonale complement in $\mathrm{R}^n$; de kolomruimte en de linkernulruimte in $\mathrm{R}^m$.
+- $A^TA$ is vierkant en symmetrisch, met $N(A^TA) = N(A)$; inverteerbaar precies als $A$ onafhankelijke kolommen heeft. Hierna: $A^TA\hat x = A^Tb$.

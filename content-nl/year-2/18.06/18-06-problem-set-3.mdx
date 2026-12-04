@@ -1,0 +1,980 @@
+---
+translatedFrom: "a18cee3ffdc3"
+status: reviewed
+title: "Opgavenset 3: kolomruimte, nulruimte en de volledige oplossing"
+summary: "Zes eigen opgaven bij college 6, 7 en 8: welke verzamelingen deelruimten zijn, verenigingen en doorsneden, de kolomruimte en de nulruimte van een matrix, eliminatie op een rechthoekige matrix, pivotvariabelen en vrije variabelen, speciale oplossingen, de gereduceerde rijtrapvorm, de voorwaarde waaronder Ax = b oplosbaar is, de particuliere en de volledige oplossing, de rang en het aantal oplossingen, en een matrix vinden uit haar oplossingen."
+---
+
+Deze set oefent drie lessen: [kolomruimte en nulruimte](/courses/18-06/column-space-and-nullspace) (college 6), [Ax = 0 oplossen met pivotvariabelen en speciale oplossingen](/courses/18-06/solving-ax-0-special-solutions) (college 7) en [Ax = b oplossen met de gereduceerde vorm R](/courses/18-06/solving-ax-b-complete-solution) (college 8). Onafhankelijkheid (independence), bases en dimensie (dimension) komen in college 9 en horen bij Opgavenset 4, dus deze set telt speciale oplossingen (special solutions) en vrije variabelen (free variables), maar spreekt nog niet over dimensies.
+
+De opgavensets van MIT voor 18.06 geven oefeningen op uit een leerboek dat niet open gelicentieerd is, dus deze set bestaat uit eigen opgaven bij dezelfde colleges, in de volgorde van de colleges van MIT. Er is geen opgave van MIT of uit het leerboek gebruikt: elke matrix en elk getal hieronder is van ons, en dat geldt ook voor de hints en de uitwerkingen. De formules komen uit de lessen en uit de transcripten van de colleges die ze citeren.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ of kies daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Een getalvak wil een decimaal getal, geen breuk: schrijf $0.5$, niet $1/2$. Elk getalvak accepteert elke waarde die hoogstens $0.01$ van de exacte waarde afwijkt; de meeste antwoorden hier zijn gehele getallen. Een matrix of een vector kun je niet typen: een vak vraagt naar een van de elementen (entries), of je kiest uit een lijst. De elementen van een matrix worden genummerd per rij, dan per kolom, beginnend bij 1 (dus $r_{12}$ staat in de eerste rij, tweede kolom), en de componenten (components) van $x$ zijn $x_1, x_2, \dots$, zoals in de colleges.
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `(q + 1)/2 - 4*b2`, en accepteert elke juiste schrijfwijze van het antwoord. Typ $b_1$ als `b1` en $b_2$ als `b2`.
+
+Sommige onderdelen vragen je iets aan te tonen. Die hebben geen antwoordvak: schrijf je redenering op, open dan de uitwerking en beoordeel jezelf. MIT geeft voor deze opgaven geen punten: de punten hier (in totaal 100) en hun verdeling over de onderdelen zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je nodig hebt uit de lessen
+
+**Deelruimten** (subspaces; college 6). Een deelruimte is gesloten onder lineaire combinaties (linear combinations), dus ze bevat altijd de nulvector (zero vector):
+
+<Formula label="Gesloten onder lineaire combinaties" tex="v, w \text{ in de deelruimte} \;\Rightarrow\; cv + dw \text{ in de deelruimte, voor alle getallen } c, d" cite="reading1" at="p. 1" />
+
+De doorsnede (intersection) van twee deelruimten is een deelruimte; hun vereniging (union) meestal niet (pagina's 3–6 van het transcript). De **kolomruimte** (column space) $C(A)$ van een $m \times n$-matrix bevat alle combinaties van haar kolommen en ligt in $\mathrm{R}^m$; de **nulruimte** (nullspace) $N(A)$ bevat alle oplossingen van $Ax = 0$ en ligt in $\mathrm{R}^n$ (pagina's 7–8, 15–16). Het sleutelfeit:
+
+<Formula label="Wanneer $Ax = b$ oplosbaar is" tex="Ax = b \text{ heeft een oplossing} \iff b \text{ ligt in } C(A)" cite="reading1" at="pp. 12–13" />
+
+**Ax = 0 oplossen** (college 7). **Eliminatie** (elimination) verandert de nulruimte niet. Op een rechthoekige matrix slaat ze een kolom zonder pivotelement (pivot) over en eindigt ze met een matrix $U$ in rijtrapvorm (echelon form). De **rang** (rank) $r$ is het aantal pivotelementen. Kolommen met een pivotelement zijn pivotkolommen (pivot columns); de andere zijn vrij, en hun variabelen kunnen elke waarde krijgen (pagina's 2–5):
+
+<Formula label="Tellen" tex="r \text{ pivotvariabelen}, \qquad n - r \text{ vrije variabelen}" cite="reading2" at="p. 9" />
+
+Een **speciale oplossing** zet één vrije variabele op 1 en de andere op 0, en lost op naar de pivotvariabelen (pivot variables); de nulruimte bestaat uit alle combinaties van de speciale oplossingen (pagina's 5–8). Naar boven elimineren en delen door de pivotelementen geeft de gereduceerde rijtrapvorm (reduced row echelon form) $R$. Met de pivotkolommen vooraan is
+
+<Formula label="Gereduceerde vorm en nulruimtematrix" tex="R = \begin{pmatrix} I & F \\ 0 & 0 \end{pmatrix}, \qquad x_{\text{pivot}} = -F\,x_{\text{free}}, \qquad N = \begin{pmatrix} -F \\ I \end{pmatrix}" cite="reading2" at="pp. 12–14" />
+
+dus de kolommen van $N$ zijn de speciale oplossingen.
+
+**Ax = b oplossen** (college 8). Elimineer op de aangevulde matrix (augmented matrix) $[A\;\;b]$. Een nulrij (zero row) van $A$ wordt een voorwaarde op $b$: als een combinatie van de rijen van $A$ de nulrij geeft, moet dezelfde combinatie van de elementen van $b$ 0 geven (pagina's 2–4). Een **particuliere oplossing** (particular solution) $x_p$ zet elke vrije variabele op 0 en lost op naar de pivotvariabelen (pagina's 5–6). Dan
+
+<Formula label="De volledige oplossing" tex="Ax_p = b, \quad Ax_n = 0 \;\Rightarrow\; A(x_p + x_n) = b, \qquad x = x_p + (\text{elke vector in } N(A))" cite="reading3" at="pp. 6–8" />
+
+De rang voldoet aan $r \le m$ en $r \le n$ (pagina's 10–11), en hij bepaalt hoeveel oplossingen er kunnen zijn:
+
+- $r = m = n$ (vierkant en inverteerbaar, $R = I$): precies één oplossing voor elke $b$;
+- $r = n < m$ (volle kolomrang; full column rank): geen vrije variabelen, dus 0 of 1 oplossing;
+- $r = m < n$ (volle rijrang; full row rank): geen nulrijen, dus oneindig veel oplossingen voor elke $b$;
+- $r < m$ en $r < n$: 0 of oneindig veel oplossingen, afhankelijk van $b$ (pagina's 11–19).
+
+## Opgave 1
+
+<Exercise id="p1" title="Welke verzamelingen zijn deelruimten?" points={14}>
+
+Alle verzamelingen in deze opgave liggen in $\mathrm{R}^3$, en een vector daarin wordt geschreven als $x = (x_1, x_2, x_3)$.
+
+<Part label="a" points={6}>
+
+Beslis voor elke verzameling of ze een deelruimte van $\mathrm{R}^3$ is.
+
+- $S_1$: alle $x$ met $x_1 + 2x_2 - x_3 = 0$.
+- $S_2$: alle $x$ met $x_1x_2 = 0$.
+- $S_3$: alle $x$ met $x_1 - x_3 = 2$.
+- $S_4$: alle $x$ waarvan de drie componenten allemaal minstens $0$ zijn.
+- $S_5$: alle $x$ met $x_1 = 2x_2$ en $x_2 = -x_3$.
+
+<Hint>
+
+Vraag je eerst af of de nulvector in de verzameling zit. Als dat zo is, probeer de regel dan te breken met twee vectoren uit de verzameling waarvan de som, of een veelvoud, erbuiten valt.
+
+</Hint>
+
+<Hint>
+
+$x_1x_2 = 0$ betekent $x_1 = 0$ of $x_2 = 0$, dus $S_2$ bestaat uit twee vlakken: test een som van een vector uit elk vlak. Test bij een verzameling die door ongelijkheden wordt beschreven, zowel veelvouden als sommen.
+
+</Hint>
+
+<Answer id="p1-a-1" label="$S_1$ is een deelruimte:" choices={["Ja", "Nee"]} answer={0} />
+
+<Answer id="p1-a-2" label="$S_2$ is een deelruimte:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p1-a-3" label="$S_3$ is een deelruimte:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p1-a-4" label="$S_4$ is een deelruimte:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p1-a-5" label="$S_5$ is een deelruimte:" choices={["Ja", "Nee"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een deelruimte moet nul bevatten en elke combinatie $cv + dw$ binnen houden. Vergelijkingen van de vorm "combinatie van componenten $= 0$" geven altijd deelruimten; al het andere moet je controleren.
+
+<Step title="De twee deelruimten">
+
+$S_1$ is de nulruimte van de $1 \times 3$-matrix $\begin{pmatrix} 1 & 2 & -1 \end{pmatrix}$, en een nulruimte is altijd een deelruimte (transcript van college 6, pagina 20). $S_5$ is de doorsnede van de twee vlakken $x_1 - 2x_2 = 0$ en $x_2 + x_3 = 0$, die elk een deelruimte zijn, en een doorsnede van deelruimten is een deelruimte (pagina's 5–6). Het is de lijn van de veelvouden van $(2, 1, -1)$.
+
+</Step>
+
+<Step title="De drie die niet voldoen">
+
+$S_2$ bevat $(1, 0, 0)$ en $(0, 1, 0)$, maar niet hun som $(1, 1, 0)$, omdat $1 \cdot 1 \neq 0$: het is de vereniging van de vlakken $x_1 = 0$ en $x_2 = 0$, en een vereniging van twee vlakken is geen deelruimte. $S_3$ bevat de nulvector niet, omdat $0 - 0 \neq 2$. $S_4$ bevat nul en is gesloten onder optelling, maar $(1, 1, 1)$ zit erin en $(-1)(1, 1, 1)$ niet.
+
+</Step>
+
+<Step title="Controle">
+
+$S_1$, $S_3$ en $S_5$ worden alle drie door vergelijkingen beschreven, maar alleen het rechterlid (right-hand side) $0$ houdt nul in de verzameling: $S_3$ is een vlak evenwijdig aan de deelruimte $x_1 - x_3 = 0$, weggeschoven van de oorsprong (origin), zoals de oplossingen van $Ax = b$ met $b \neq 0$ in het college (pagina 22).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Noem $P$ het vlak $S_1$ van onderdeel (a), $L_1$ de lijn van alle veelvouden van $(1, 1, 3)$ en $L_2$ de lijn van alle veelvouden van $(1, 2, 1)$. Wat is de doorsnede van $P$ met $L_1$, en van $P$ met $L_2$?
+
+<Hint>
+
+Een lijn door de oorsprong ligt in het vlak, of ontmoet het alleen in de oorsprong. Vul de richtingsvector (direction vector) in de vergelijking van het vlak in.
+
+</Hint>
+
+<Answer id="p1-b-1" label="De doorsnede van $P$ en $L_1$ is"
+  choices={["alleen de nulvector", "de hele lijn L₁", "het hele vlak P", "twee punten, nul en nog een ander"]} answer={1} />
+
+<Answer id="p1-b-2" label="De doorsnede van $P$ en $L_2$ is"
+  choices={["de lijn L₂", "het hele vlak P", "alleen de nulvector", "twee punten, nul en nog een ander"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Een veelvoud $c\,v$ ligt in $P$ als $c$ maal het linkerlid (left side) van de vergelijking van $P$, genomen in $v$, nul is.
+
+<Step title="De twee lijnen">
+
+Voor $(1, 1, 3)$: $1 + 2 \cdot 1 - 3 = 0$, dus elk veelvoud ervan ligt in $P$, en de doorsnede is de hele lijn $L_1$. Voor $(1, 2, 1)$: $1 + 2 \cdot 2 - 1 = 4$, dus $c(1, 2, 1)$ ligt alleen in $P$ als $4c = 0$, dat wil zeggen $c = 0$: de doorsnede is alleen de nulvector.
+
+</Step>
+
+<Step title="Controle">
+
+Beide doorsneden zijn deelruimten, zoals het moet (transcript van college 6, pagina's 4–6): een lijn door de oorsprong en de nuldeelruimte. "Twee punten" kan niet de doorsnede van twee deelruimten zijn, omdat de doorsnede, als ze een vector bevat die niet nul is, ook al zijn veelvouden zou bevatten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Toon aan dat de vereniging van $P$ en $L_2$ (alle vectoren die in $P$ of in $L_2$ of in allebei liggen) geen deelruimte is, door een vector van $P$ en een vector van $L_2$ te vinden waarvan de som in geen van beide ligt.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Neem de richtingsvector van $L_2$ en een vector van $P$ die niet nul is en niet op $L_2$ ligt. Test de som dan tegen beide verzamelingen.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een vereniging is gesloten onder veelvouden, maar, zoals Strang laat zien voor een vlak en een lijn, meestal niet onder optelling (transcript van college 6, pagina's 3–4).
+
+<Step title="Een som die ontsnapt">
+
+$v = (1, 0, 1)$ ligt in $P$, omdat $1 + 0 - 1 = 0$, en $w = (1, 2, 1)$ ligt in $L_2$. Hun som is $v + w = (2, 2, 2)$. Die ligt niet in $P$: $2 + 4 - 2 = 4 \neq 0$. Ze ligt ook niet op $L_2$: een veelvoud $c(1, 2, 1)$ met eerste component $2$ heeft $c = 2$ en tweede component $4$, niet $2$. Dus de vereniging is niet gesloten onder optelling en is geen deelruimte.
+
+</Step>
+
+<Step title="Controle">
+
+Elke keuze werkt, zolang $v$ in $P$ ligt maar niet op $L_2$ (en $w \neq 0$): als $v + w$ in $P$ lag, zou $w = (v + w) - v$ ook in $P$ liggen, wat volgens onderdeel (b) niet zo is; als $v + w$ op $L_2$ lag, zou $v = (v + w) - w$ op $L_2$ liggen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Kolomruimte en nulruimte op het oog" points={16}>
+
+Neem de $4 \times 3$-matrix $A = \begin{pmatrix} 1 & 2 & -3 \\ 0 & 1 & -2 \\ 2 & 1 & 0 \\ 1 & -1 & 3 \end{pmatrix}$, waarvan de derde kolom een combinatie van de eerste twee is.
+
+<Part label="a" points={5}>
+
+Bepaal de vector in $N(A)$ waarvan de eerste component $1$ is. Beschrijf dan $N(A)$ en $C(A)$.
+
+<Hint>
+
+Zoek getallen $c$ en $d$ met kolom 3 $= c\,$(kolom 1) $+ d\,$(kolom 2): de tweede rij geeft meteen $d$. Breng kolom 3 dan naar de andere kant.
+
+</Hint>
+
+<Hint>
+
+Kolom 1 en kolom 2 zijn geen veelvouden van elkaar. Wat zegt dat over een combinatie van de drie kolommen die nul geeft?
+
+</Hint>
+
+<Answer id="p2-a-x2" label="De tweede component is" value="-2" tolerance="0.01" calc="p2-a-x2" />
+
+<Answer id="p2-a-x3" label="De derde component is" value="-1" tolerance="0.01" calc="p2-a-x3" />
+
+<Answer id="p2-a-n" label="De nulruimte $N(A)$ is"
+  choices={["een lijn door de oorsprong in R³", "een vlak door de oorsprong in R³", "een lijn door de oorsprong in R⁴", "een vlak door de oorsprong in R⁴"]} answer={0} />
+
+<Answer id="p2-a-c" label="De kolomruimte $C(A)$ is"
+  choices={["een lijn door de oorsprong in R⁴", "een vlak door de oorsprong in R³", "een vlak door de oorsprong in R⁴", "elke vector van R⁴, de hele ruimte"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Een afhankelijkheid tussen de kolommen is een vector in de nulruimte: $Ax$ is $x_1$ maal kolom 1 plus $x_2$ maal kolom 2 plus $x_3$ maal kolom 3.
+
+<Step title="De afhankelijkheid">
+
+Volgens de tweede rij vraagt kolom 3 $= c\,$(kolom 1) $+ d\,$(kolom 2) om $d = -2$; de eerste rij geeft dan $c + 2(-2) = -3$, dus $c = 1$. Controle op alle vier de rijen: $(1, 0, 2, 1) - 2(2, 1, 1, -1) = (-3, -2, 0, 3)$, en dat is kolom 3. Dus kolom 1 min 2 keer kolom 2 min kolom 3 is nul:
+
+<Formula label="Een vector in de nulruimte" tex="A\begin{pmatrix} 1 \\ -2 \\ -1 \end{pmatrix} = \begin{pmatrix} 1 - 4 + 3 \\ 0 - 2 + 2 \\ 2 - 2 + 0 \\ 1 + 2 - 3 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \end{pmatrix}" cite="reading1" at="pp. 16–18 (the nullspace by eye; the numbers are our own)" />
+
+</Step>
+
+<Step title="De twee deelruimten">
+
+Elke $x$ in $N(A)$ geeft $x_1\,$(kolom 1) $+ x_2\,$(kolom 2) $+ x_3\,$(kolom 1 $- 2\,$kolom 2) $= 0$, dat wil zeggen $(x_1 + x_3)\,$(kolom 1) $+ (x_2 - 2x_3)\,$(kolom 2) $= 0$. Kolom 1 en kolom 2 zijn geen veelvouden van elkaar, dus $x_1 = -x_3$ en $x_2 = 2x_3$: $x = -x_3(1, -2, -1)$. Dus $N(A)$ is de lijn van de veelvouden van $(1, -2, -1)$ in $\mathrm{R}^3$. Kolom 3 voegt niets toe aan de combinaties van kolom 1 en kolom 2, dus $C(A)$ is het vlak van de combinaties van $(1, 0, 2, 1)$ en $(2, 1, 1, -1)$ in $\mathrm{R}^4$, zoals het voorbeeld van het college (transcript van college 6, pagina's 13–15).
+
+</Step>
+
+<Step title="Controle">
+
+De nulruimte heeft drie componenten en ligt in $\mathrm{R}^3$, de kolomruimte heeft er vier en ligt in $\mathrm{R}^4$: $n = 3$ en $m = 4$ (pagina 16). Twee vectoren kunnen $\mathrm{R}^4$ niet vullen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Welke van deze vier vectoren ligt in $C(A)$?
+
+<Hint>
+
+Schrijf $b = x_1\,$(kolom 1) $+ x_2\,$(kolom 2). De tweede rij geeft $x_2$, de eerste rij geeft dan $x_1$, en de laatste twee rijen toetsen het resultaat.
+
+</Hint>
+
+<Answer id="p2-b" label="De vector in $C(A)$ is"
+  choices={["$(1, 1, 1, 1)$", "$(0, 1, -2, -2)$", "$(2, 0, 4, 3)$", "$(4, 1, 5, 1)$"]} answer={3} />
+
+<Solution>
+
+**Het idee.** $Ax = b$ is oplosbaar precies als $b$ in $C(A)$ ligt (transcript van college 6, pagina's 12–13), en volgens onderdeel (a) zijn alleen kolom 1 en kolom 2 nodig.
+
+<Step title="Test elke vector">
+
+Met $b = x_1(1, 0, 2, 1) + x_2(2, 1, 1, -1)$ zegt rij 2 dat $x_2 = b_2$ en rij 1 dat $x_1 = b_1 - 2b_2$; dan moeten rij 3 en rij 4 kloppen.
+
+- $(1, 1, 1, 1)$: $x_2 = 1$, $x_1 = -1$, rij 3 geeft $-2 + 1 = -1 \neq 1$. Niet in $C(A)$.
+- $(0, 1, -2, -2)$: $x_2 = 1$, $x_1 = -2$, rij 3 geeft $-4 + 1 = -3 \neq -2$. Niet in $C(A)$.
+- $(2, 0, 4, 3)$: $x_2 = 0$, $x_1 = 2$, rij 3 geeft $4$ (goed), maar rij 4 geeft $2 \neq 3$. Niet in $C(A)$.
+- $(4, 1, 5, 1)$: $x_2 = 1$, $x_1 = 2$, rij 3 geeft $4 + 1 = 5$ en rij 4 geeft $2 - 1 = 1$. In $C(A)$: het is 2 keer kolom 1 plus kolom 2.
+
+</Step>
+
+<Step title="Controle">
+
+$A(2, 1, 0) = (2 + 2, 0 + 1, 4 + 1, 2 - 1) = (4, 1, 5, 1)$. De vector $(2, 0, 4, 3)$ laat zien waarom je elke rij moet toetsen: hij doorstaat er drie van de vier.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={7}>
+
+Bepaal alle oplossingen van $Ax = (3, 1, 3, 0)$, en geef de oplossing waarvan de derde component $x_3 = 2$ is. Vormen de oplossingen een deelruimte?
+
+<Hint>
+
+Zoek eerst één oplossing: schrijf $(3, 1, 3, 0)$ als een combinatie van kolom 1 en kolom 2, zoals in onderdeel (b). Wat kun je erbij optellen zonder $Ax$ te veranderen?
+
+</Hint>
+
+<Hint>
+
+Tel een veelvoud $c$ van de vector in de nulruimte uit onderdeel (a) erbij op, en kies $c$ zo dat de derde component goed uitkomt.
+
+</Hint>
+
+<Answer id="p2-c-x1" label="Voor de oplossing met $x_3 = 2$: $x_1 =$" value="-1" tolerance="0.01" calc="p2-c-x1" />
+
+<Answer id="p2-c-x2" label="en $x_2 =$" value="5" tolerance="0.01" calc="p2-c-x2" />
+
+<Answer id="p2-c-sub" label="De verzameling van alle oplossingen"
+  choices={["is een deelruimte, omdat ze een lijn is", "is geen deelruimte, omdat x = 0 er niet in zit", "is een deelruimte, omdat ze de nulruimte is", "is geen deelruimte, omdat ze één enkel punt is"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Eén oplossing plus iets uit de nulruimte is weer een oplossing, omdat $A(x_p + x_n) = b + 0$ (transcript van college 6, pagina's 21–22; college 8 maakt het tot de regel).
+
+<Step title="Alle oplossingen">
+
+Zoals in onderdeel (b) is $(3, 1, 3, 0)$ kolom 1 plus kolom 2 ($x_2 = 1$, $x_1 = 3 - 2 = 1$, en rij 3 en rij 4 kloppen), dus $(1, 1, 0)$ is een oplossing, en volgens onderdeel (a) is de nulruimte de lijn van de veelvouden van $(1, -2, -1)$:
+
+<Formula label="Alle oplossingen" tex="x = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} + c\begin{pmatrix} 1 \\ -2 \\ -1 \end{pmatrix}" cite="reading3" at="pp. 6–8 (the rule; the numbers are our own)" />
+
+De derde component is $-c$, dus $x_3 = 2$ vraagt om $c = -2$: $x = (1 - 2, 1 + 4, 0 + 2) = (-1, 5, 2)$.
+
+</Step>
+
+<Step title="Geen deelruimte">
+
+De oplossingen vormen een lijn in $\mathrm{R}^3$, maar die gaat niet door de oorsprong: $A\cdot 0 = 0 \neq (3, 1, 3, 0)$. Een deelruimte moet nul bevatten, dus dit is er geen (transcript van college 6, pagina 22).
+
+</Step>
+
+<Step title="Controle">
+
+$A(1, 1, 0) = (1 + 2, 0 + 1, 2 + 1, 1 - 1) = (3, 1, 3, 0)$, en $A(-1, 5, 2) = (-1 + 10 - 6,\; 0 + 5 - 4,\; -2 + 5 + 0,\; -1 - 5 + 6) = (3, 1, 3, 0)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Speciale oplossingen van een $3 \times 5$-matrix" points={20}>
+
+Neem $A = \begin{pmatrix} 1 & 2 & 1 & 1 & 2 \\ 3 & 6 & 5 & 7 & 4 \\ 2 & 4 & 0 & -2 & 6 \end{pmatrix}$ en los $Ax = 0$ op, met $x = (x_1, x_2, x_3, x_4, x_5)$.
+
+<Part label="a" points={6}>
+
+Herleid $A$ door eliminatie tot een matrix $U$ in rijtrapvorm. Geef het tweede pivotelement (zonder rijverwisselingen) en de rang, en zeg welke variabelen vrij zijn.
+
+<Hint>
+
+Maak kolom 1 onder het eerste pivotelement nul. Kijk dan naar kolom 2 in rij 2 en rij 3: als daar geen pivotelement is, ga je door naar kolom 3, zoals in het college.
+
+</Hint>
+
+<Answer id="p3-a-piv" label="Het tweede pivotelement is" value="2" tolerance="0.01" calc="p3-a-piv" />
+
+<Answer id="p3-a-rank" label="De rang is $r =$" value="2" tolerance="0.01" calc="p3-a-rank" />
+
+<Answer id="p3-a-free" label="De vrije variabelen zijn"
+  choices={["$x_3$, $x_4$ en $x_5$", "alleen $x_2$ en $x_3$", "$x_2$, $x_4$ en $x_5$", "$x_1$, $x_2$ en $x_4$"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Eliminatie op een rechthoekige matrix: als een kolom geen pivotelement heeft, ga je door naar de volgende kolom.
+
+<Step title="Elimineren">
+
+Trek 3 keer rij 1 af van rij 2 en 2 keer rij 1 van rij 3. Beide nieuwe rijen beginnen met twee nullen: $(0, 0, 2, 4, -2)$ en $(0, 0, -2, -4, 2)$. Kolom 2 heeft geen pivotelement, dus ga naar kolom 3: het tweede pivotelement is $2$. De nieuwe rij 2 optellen bij rij 3 geeft een nulrij:
+
+<Formula label="De rijtrapvorm" tex="U = \begin{pmatrix} 1 & 2 & 1 & 1 & 2 \\ 0 & 0 & 2 & 4 & -2 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}" cite="reading2" at="pp. 2–3 (the method; the numbers are our own)" />
+
+</Step>
+
+<Step title="Rang en vrije variabelen">
+
+Er zijn twee pivotelementen, dus $r = 2$. Ze staan in kolom 1 en kolom 3, dus $x_1$ en $x_3$ zijn pivotvariabelen en $x_2$, $x_4$, $x_5$ zijn vrij: $n - r = 5 - 2 = 3$ ervan (transcript van college 7, pagina's 4, 9).
+
+</Step>
+
+<Step title="Controle">
+
+De nulrij zegt dat rij 3 van $A$ een combinatie is van rij 1 en rij 2. Inderdaad is $5\,$(rij 1) $-$ (rij 2) $= (5 - 3, 10 - 6, 5 - 5, 5 - 7, 10 - 4) = (2, 4, 0, -2, 6)$, en dat is rij 3. Kolom 2 is twee keer kolom 1, en daarom heeft ze geen pivotelement.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={7}>
+
+Bepaal de drie speciale oplossingen. Geef voor de oplossing met $x_4 = 1$ (en $x_2 = x_5 = 0$), en voor die met $x_5 = 1$ (en $x_2 = x_4 = 0$), de pivotvariabelen $x_1$ en $x_3$.
+
+<Hint>
+
+Schrijf de twee vergelijkingen van $Ux = 0$ uit. Vul de waarden van de vrije variabelen in, los de tweede vergelijking op naar $x_3$ en dan de eerste naar $x_1$.
+
+</Hint>
+
+<Answer id="p3-b-41" label="Met $x_4 = 1$: $x_1 =$" value="1" tolerance="0.01" calc="p3-b-41" />
+
+<Answer id="p3-b-43" label="Met $x_4 = 1$: $x_3 =$" value="-2" tolerance="0.01" calc="p3-b-43" />
+
+<Answer id="p3-b-51" label="Met $x_5 = 1$: $x_1 =$" value="-3" tolerance="0.01" calc="p3-b-51" />
+
+<Answer id="p3-b-53" label="Met $x_5 = 1$: $x_3 =$" value="1" tolerance="0.01" calc="p3-b-53" />
+
+<Solution>
+
+**Het idee.** Eén vrije variabele 1, de andere 0, dan terugsubstitutie (back substitution): één speciale oplossing voor elke vrije variabele.
+
+<Step title="De vergelijkingen">
+
+<Formula label="$Ux = 0$ uitgeschreven" tex="x_1 + 2x_2 + x_3 + x_4 + 2x_5 = 0, \qquad 2x_3 + 4x_4 - 2x_5 = 0" cite="reading2" at="p. 5 (the method; the numbers are our own)" />
+
+</Step>
+
+<Step title="Terugsubstitutie">
+
+- $x_2 = 1$: de tweede vergelijking geeft $x_3 = 0$, de eerste $x_1 = -2$. Speciale oplossing $(-2, 1, 0, 0, 0)$.
+- $x_4 = 1$: $2x_3 + 4 = 0$, dus $x_3 = -2$; dan $x_1 - 2 + 1 = 0$, dus $x_1 = 1$. Speciale oplossing $(1, 0, -2, 1, 0)$.
+- $x_5 = 1$: $2x_3 - 2 = 0$, dus $x_3 = 1$; dan $x_1 + 1 + 2 = 0$, dus $x_1 = -3$. Speciale oplossing $(-3, 0, 1, 0, 1)$.
+
+De nulruimte bestaat uit al hun combinaties (transcript van college 7, pagina's 7–8).
+
+</Step>
+
+<Step title="Controle">
+
+Vul ze elk in de oorspronkelijke $A$ in, rij voor rij. Voor $(1, 0, -2, 1, 0)$: $1 - 2 + 1 = 0$, $3 - 10 + 7 = 0$, $2 + 0 - 2 = 0$. Voor $(-3, 0, 1, 0, 1)$: $-3 + 1 + 2 = 0$, $-9 + 5 + 4 = 0$, $-6 + 0 + 6 = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Ga van $U$ verder naar de gereduceerde rijtrapvorm $R$. Toon aan dat de vrije kolommen van $R$, met omgekeerd teken, de pivotcomponenten van de speciale oplossingen van onderdeel (b) zijn.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Twee stappen: deel rij 2 van $U$ door haar pivotelement, en trek dan een veelvoud van de nieuwe rij 2 af van rij 1 om het element boven dat pivotelement nul te maken.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** In $R$ bevatten de pivotkolommen de eenheidsmatrix (identity matrix), dus $Rx = 0$ geeft elke pivotvariabele rechtstreeks in termen van de vrije variabelen.
+
+<Step title="De gereduceerde vorm">
+
+Halveer rij 2: $(0, 0, 1, 2, -1)$. Trek die af van rij 1: $(1, 2, 0, -1, 3)$.
+
+<Formula label="De gereduceerde vorm" tex="R = \begin{pmatrix} 1 & 2 & 0 & -1 & 3 \\ 0 & 0 & 1 & 2 & -1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}" cite="reading2" at="p. 10 (the method; the numbers are our own)" />
+
+</Step>
+
+<Step title="Het vrije deel en de speciale oplossingen">
+
+De pivotkolommen 1 en 3 bevatten de $2 \times 2$-eenheidsmatrix. De vrije kolommen 2, 4 en 5 bevatten $F = \begin{pmatrix} 2 & -1 & 3 \\ 0 & 2 & -1 \end{pmatrix}$. Volgens $x_{\text{pivot}} = -F\,x_{\text{free}}$ (transcript van college 7, pagina's 12–14) zijn de pivotcomponenten $(x_1, x_3)$ van de drie speciale oplossingen de kolommen van $-F$: $(-2, 0)$, $(1, -2)$ en $(-3, 1)$. Dat zijn de waarden die in onderdeel (b) zijn gevonden.
+
+</Step>
+
+<Step title="Controle">
+
+Met de variabelen herordend als $(x_1, x_3, x_2, x_4, x_5)$ heeft de nulruimtematrix (nullspace matrix) $N = \begin{pmatrix} -F \\ I \end{pmatrix}$ de drie speciale oplossingen als kolommen, en $RN = -F + F = 0$ in de pivotrijen. `rref(A)` van MATLAB zou dezelfde $R$ geven (transcript van college 7, pagina 10).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Zonder een bepaalde matrix: wat is het kleinst mogelijke aantal speciale oplossingen voor een $4 \times 7$-matrix, en voor een $7 \times 4$-matrix?
+
+<Hint>
+
+Een rij bevat hoogstens één pivotelement, en een kolom ook. Hoe groot kan $r$ zijn, en wat laat dat over voor $n - r$?
+
+</Hint>
+
+<Answer id="p3-d-wide" label="Voor een $4 \times 7$-matrix minstens" value="3" tolerance="0.01" calc="p3-d-wide" />
+
+<Answer id="p3-d-tall" label="Voor een $7 \times 4$-matrix minstens" value="0" tolerance="0.01" calc="p3-d-tall" />
+
+<Solution>
+
+**Het idee.** Er zijn $n - r$ speciale oplossingen, en de rang is hoogstens het aantal rijen en hoogstens het aantal kolommen (transcript van college 8, pagina's 10–11).
+
+<Step title="De brede matrix">
+
+$m = 4$, $n = 7$: $r \le 4$, dus er zijn minstens $7 - 4 = 3$ vrije variabelen en 3 speciale oplossingen. Vier vergelijkingen met zeven onbekenden laten altijd oplossingen van $Ax = 0$ over die niet nul zijn.
+
+</Step>
+
+<Step title="De hoge matrix">
+
+$m = 7$, $n = 4$: $r \le 4$, en $r = 4$ is mogelijk, bijvoorbeeld als de bovenste vier rijen de eenheidsmatrix vormen en de rest nul is. Dan zijn er $4 - 4 = 0$ vrije variabelen en geen speciale oplossingen: de nulruimte bestaat alleen uit de nulvector.
+
+</Step>
+
+<Step title="Controle">
+
+Het voorbeeld van college 7, een $3 \times 4$-matrix, moest minstens $4 - 3 = 1$ speciale oplossing hebben; het had er 2, omdat de rang 2 was, niet 3 (transcript van college 7, pagina's 4, 9).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De volledige oplossing van $Ax = b$" points={20}>
+
+Neem $A = \begin{pmatrix} 1 & -1 & 2 & 0 \\ 2 & -2 & 5 & 1 \\ -1 & 1 & 1 & 3 \end{pmatrix}$ en een rechterlid $b = (b_1, b_2, b_3)$.
+
+<Part label="a" points={6}>
+
+Elimineer op de aangevulde matrix $[A\;\;b]$. Voor welke $b_3$ is $Ax = b$ oplosbaar? Geef $b_3$ als formule in $b_1$ en $b_2$.
+
+<Hint>
+
+Doe met de laatste kolom precies wat je met de rijen doet: na de eerste stap is het rechterlid van rij 2 niet meer alleen $b_2$.
+
+</Hint>
+
+<Hint>
+
+De laatste rij van $A$ wordt nul. Haar rechterlid, een combinatie van $b_1$, $b_2$ en $b_3$, moet dan ook nul zijn.
+
+</Hint>
+
+<Answer id="p4-a" label="$Ax = b$ is oplosbaar precies als $b_3 =$" expr="3*b2 - 7*b1"
+  vars={{ b1: [1, 4], b2: [-4, -1] }} names={{ b1: "b_1", b2: "b_2" }}
+  mistakes={[
+    { expr: "3*b2 - b1", hint: "Na de eerste stap is het rechterlid van rij 2 gelijk aan b₂ − 2b₁, niet b₂: als je 3 keer die rij aftrekt, komt er ook 6b₁ bij." },
+    { expr: "7*b1 - 3*b2", hint: "Controleer de tekens als je de andere termen van het rechterlid van de nulrij naar de kant van b₃ brengt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een nulrij in de herleide $A$ wordt een voorwaarde op $b$ (transcript van college 8, pagina's 2–3).
+
+<Step title="Elimineren">
+
+Rij 2 min 2 keer rij 1, en rij 3 plus rij 1, geven $(0, 0, 1, 1)$ met rechterlid $b_2 - 2b_1$, en $(0, 0, 3, 3)$ met rechterlid $b_3 + b_1$. Dan is rij 3 min 3 keer rij 2 de nulrij, met rechterlid $b_3 + b_1 - 3(b_2 - 2b_1)$:
+
+<Formula label="Eliminatie op $[A\;\;b]$" tex="\begin{pmatrix} 1 & -1 & 2 & 0 & b_1 \\ 0 & 0 & 1 & 1 & b_2 - 2b_1 \\ 0 & 0 & 0 & 0 & b_3 - 3b_2 + 7b_1 \end{pmatrix}" cite="reading3" at="p. 2 (the method; the numbers are our own)" />
+
+</Step>
+
+<Step title="De voorwaarde">
+
+De laatste vergelijking luidt $0 = b_3 - 3b_2 + 7b_1$. Dus $Ax = b$ is oplosbaar precies als $b_3 = 3b_2 - 7b_1$; voor elke andere $b_3$ is er geen oplossing.
+
+</Step>
+
+<Step title="Controle">
+
+Elke kolom van $A$ moet de toets doorstaan, omdat een kolom gelijk is aan $A$ maal een kolom van de eenheidsmatrix. Kolom 1: $3 \cdot 2 - 7 \cdot 1 = -1$, haar derde element. Kolom 4: $3 \cdot 1 - 7 \cdot 0 = 3$. Kolom 3: $3 \cdot 5 - 7 \cdot 2 = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Neem $b = (1, 3, 2)$, die de toets van onderdeel (a) doorstaat. Bepaal de particuliere oplossing $x_p$, met elke vrije variabele op $0$.
+
+<Hint>
+
+De pivotelementen staan in kolom 1 en kolom 3, dus de vrije variabelen zijn $x_2$ en $x_4$. Gebruik de rechterleden na de eliminatie, en los de tweede rij op vóór de eerste.
+
+</Hint>
+
+<Answer id="p4-b-x1" label="$x_p$ heeft $x_1 =$" value="-1" tolerance="0.01" calc="p4-b-x1" />
+
+<Answer id="p4-b-x3" label="en $x_3 =$" value="1" tolerance="0.01" calc="p4-b-x3" />
+
+<Solution>
+
+**Het idee.** Vrije variabelen nul, dan terugsubstitutie voor de pivotvariabelen (transcript van college 8, pagina's 5–6).
+
+<Step title="Oplossen">
+
+De rechterleden na de eliminatie zijn $b_1 = 1$ en $b_2 - 2b_1 = 3 - 2 = 1$. Met $x_2 = x_4 = 0$ zegt rij 2 dat $x_3 = 1$, en rij 1 dat $x_1 + 2x_3 = 1$, dus $x_1 = -1$:
+
+<Formula label="De particuliere oplossing" tex="x_p = \begin{pmatrix} -1 \\ 0 \\ 1 \\ 0 \end{pmatrix}" cite="reading3" at="pp. 5–6 (the method; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+Controleer, zoals Strang aanraadt, in de oorspronkelijke vergelijkingen: $-1 + 2 = 1$, $-2 + 5 = 3$, $1 + 1 = 2$. En $b$ doorstaat de toets: $3 \cdot 3 - 7 \cdot 1 = 2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Schrijf de volledige oplossing (complete solution) van $Ax = (1, 3, 2)$ op. Geef de oplossing met $x_2 = 3$ en $x_4 = 1$, en zeg wat voor verzameling de oplossingen vormen.
+
+<Hint>
+
+Bepaal eerst de twee speciale oplossingen van $Ax = 0$ (uit de eliminatie van onderdeel (a) met rechterleden nul). Tel dan een combinatie ervan naar keuze op bij $x_p$.
+
+</Hint>
+
+<Hint>
+
+In $x_p$ plus $c_1$ maal de eerste speciale oplossing plus $c_2$ maal de tweede zijn de vrije variabelen $x_2$ en $x_4$ gewoon $c_1$ en $c_2$, omdat $x_p$ daar nullen heeft en elke speciale oplossing daar één enkele 1 heeft.
+
+</Hint>
+
+<Answer id="p4-c-x1" label="Voor $x_2 = 3$, $x_4 = 1$: $x_1 =$" value="4" tolerance="0.01" calc="p4-c-x1" />
+
+<Answer id="p4-c-x3" label="en $x_3 =$" value="0" tolerance="0.01" calc="p4-c-x3" />
+
+<Answer id="p4-c-set" label="De oplossingen vormen"
+  choices={["een rechte lijn in R⁴ door de oorsprong", "een plat vlak in R⁴ door de oorsprong", "een rechte lijn in R⁴ die niet door de oorsprong gaat", "een plat vlak in R⁴ dat niet door de oorsprong gaat"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Volledige oplossing $=$ één particuliere oplossing $+$ de hele nulruimte (transcript van college 8, pagina's 6–8).
+
+<Step title="De speciale oplossingen">
+
+Met rechterleden nul zijn de rijen $x_1 - x_2 + 2x_3 = 0$ en $x_3 + x_4 = 0$. Voor $x_2 = 1$, $x_4 = 0$: $x_3 = 0$ en $x_1 = 1$, dus $s_1 = (1, 1, 0, 0)$. Voor $x_2 = 0$, $x_4 = 1$: $x_3 = -1$ en $x_1 = 2$, dus $s_2 = (2, 0, -1, 1)$.
+
+</Step>
+
+<Step title="De volledige oplossing">
+
+<Formula label="De volledige oplossing" tex="x = \begin{pmatrix} -1 \\ 0 \\ 1 \\ 0 \end{pmatrix} + c_1\begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix} + c_2\begin{pmatrix} 2 \\ 0 \\ -1 \\ 1 \end{pmatrix}" cite="reading3" at="pp. 7–8 (the form; the numbers are our own)" />
+
+$x_2 = 3$ en $x_4 = 1$ betekenen $c_1 = 3$ en $c_2 = 1$: $x = (-1 + 3 + 2,\; 3,\; 1 + 0 - 1,\; 1) = (4, 3, 0, 1)$.
+
+</Step>
+
+<Step title="Het beeld">
+
+Twee vrije constanten geven een plat vlak in $\mathrm{R}^4$: het vlak van de nulruimte, verschoven zodat het door $x_p$ gaat. Het bevat nul niet, omdat $A \cdot 0 = 0 \neq b$, dus het is geen deelruimte (transcript van college 8, pagina's 9–10).
+
+</Step>
+
+<Step title="Controle">
+
+$A(4, 3, 0, 1) = (4 - 3 + 0 + 0,\; 8 - 6 + 0 + 1,\; -4 + 3 + 0 + 3) = (1, 3, 2)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Bepaal een combinatie van de drie rijen van $A$ die de nulrij geeft, en toon aan dat de voorwaarde van onderdeel (a) precies zegt dat dezelfde combinatie van $b_1$, $b_2$, $b_3$ nul is.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+De eliminatie van onderdeel (a) bouwde de nulrij op uit de rijen van $A$. Houd bij hoeveel van elke oorspronkelijke rij erin is gegaan.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Dit is Strangs tweede vorm van de oplosbaarheidsvoorwaarde (transcript van college 8, pagina 4).
+
+<Step title="De combinatie">
+
+De nulrij was (rij 3 $+$ rij 1) $- 3\,$(rij 2 $- 2\,$rij 1) $= 7\,$(rij 1) $- 3\,$(rij 2) $+$ (rij 3). Controle: $7(1, -1, 2, 0) - 3(2, -2, 5, 1) + (-1, 1, 1, 3) = (7 - 6 - 1, -7 + 6 + 1, 14 - 15 + 1, 0 - 3 + 3) = (0, 0, 0, 0)$. Dus de combinatie is 7, $-3$ en 1 keer rij 1, 2 en 3 (of een veelvoud daarvan).
+
+</Step>
+
+<Step title="Dezelfde combinatie van $b$">
+
+Dezelfde stappen werken op het rechterlid en geven $7b_1 - 3b_2 + b_3$, dat nul moet zijn: dat is $b_3 = 3b_2 - 7b_1$ uit onderdeel (a). De reden dat het nul moet zijn: als $Ax = b$, dan is $7b_1 - 3b_2 + b_3$ dezelfde combinatie van de rijen van $A$, toegepast op $x$, en die combinatie is de nulrij.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $b = (1, 3, 2)$: $7 - 9 + 2 = 0$. Voor $b = (1, 3, 0)$: $7 - 9 + 0 = -2 \neq 0$, dus die $b$ heeft geen oplossing.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="De rang en het aantal oplossingen" points={16}>
+
+Neem voor een getal $q$ de vierkante matrix $A = \begin{pmatrix} 1 & 1 & 2 \\ 1 & 2 & -1 \\ 3 & 4 & q \end{pmatrix}$.
+
+<Part label="a" points={4}>
+
+Elimineer. Geef het derde pivotelement als formule in $q$, en de waarde van $q$ waarvoor $A$ rang 2 heeft.
+
+<Hint>
+
+Nadat kolom 1 onder het eerste pivotelement nul is gemaakt, heeft rij 3 nog een 1 in kolom 2: er is nog één aftrekking nodig voordat je het derde pivotelement kunt aflezen.
+
+</Hint>
+
+<Answer id="p5-a-piv" label="Het derde pivotelement is" expr="q - 3"
+  vars={{ q: [-5, 10] }} names={{ q: "q" }}
+  mistakes={[
+    { expr: "q - 6", hint: "Dat is het element nadat alleen kolom 1 onder het pivotelement nul is gemaakt. Rij 3 heeft nog een 1 onder het tweede pivotelement: trek rij 2 er nog een keer van af." },
+    { expr: "q", hint: "Rij 3 verandert als je kolom 1 onder het pivotelement nul maakt: er gaat 3 keer rij 1 af, en later ook rij 2." }
+  ]} />
+
+<Answer id="p5-a-q" label="$A$ heeft rang 2 als $q =$" value="3" tolerance="0.01" calc="p5-a-q" />
+
+<Solution>
+
+**Het idee.** De rang is het aantal pivotelementen; een pivotelement dat nul is, zonder iets eronder om mee te verwisselen, gaat verloren.
+
+<Step title="Elimineren">
+
+Rij 2 min rij 1 geeft $(0, 1, -3)$; rij 3 min 3 keer rij 1 geeft $(0, 1, q - 6)$. Dan geeft rij 3 min rij 2 $(0, 0, q - 3)$:
+
+<Formula label="De rijtrapvorm" tex="U = \begin{pmatrix} 1 & 1 & 2 \\ 0 & 1 & -3 \\ 0 & 0 & q - 3 \end{pmatrix}" cite="reading2" at="pp. 2–4 (elimination and rank; the numbers are our own)" />
+
+</Step>
+
+<Step title="De rang">
+
+Voor $q \neq 3$ zijn er drie pivotelementen: rang 3, en $A$ is inverteerbaar (invertible). Voor $q = 3$ is de derde rij van $U$ nul: rang 2.
+
+</Step>
+
+<Step title="Controle">
+
+Bij $q = 3$ is de derde rij van $A$ gelijk aan $(3, 4, 3) = 2(1, 1, 2) + (1, 2, -1)$, twee keer rij 1 plus rij 2, en daarom maakt de eliminatie haar nul.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Beslis hoeveel oplossingen $Ax = b$ heeft voor $q = 3$ met $b = (1, 1, 3)$, voor $q = 3$ met $b = (1, 1, 1)$, en voor $q = 5$ met $b = (1, 1, 1)$. Geef voor het laatste geval ook $x_1$.
+
+<Hint>
+
+Neem voor $q = 3$ de vector $b$ mee in de eliminatie van onderdeel (a), en bepaal de voorwaarde die de nulrij aan $b$ oplegt.
+
+</Hint>
+
+<Hint>
+
+Voor $q = 5$ is de rang 3, met $m = n = 3$. Los $Ux = c$ op met terugsubstitutie, waarbij $c$ de vector $b$ is na dezelfde eliminatiestappen.
+
+</Hint>
+
+<Answer id="p5-b-1" label="$q = 3$, $b = (1, 1, 3)$:"
+  choices={["Geen oplossing", "Precies één oplossing", "Oneindig veel oplossingen"]} answer={2} />
+
+<Answer id="p5-b-2" label="$q = 3$, $b = (1, 1, 1)$:"
+  choices={["Geen oplossing", "Precies één oplossing", "Oneindig veel oplossingen"]} answer={0} />
+
+<Answer id="p5-b-3" label="$q = 5$, $b = (1, 1, 1)$:"
+  choices={["Geen oplossing", "Precies één oplossing", "Oneindig veel oplossingen"]} answer={1} />
+
+<Answer id="p5-b-x1" label="Voor $q = 5$, $b = (1, 1, 1)$: $x_1 =$" value="6" tolerance="0.01" calc="p5-b-x1" />
+
+<Solution>
+
+**Het idee.** Met $r < m$ en $r < n$ zijn er 0 of oneindig veel oplossingen, afhankelijk van $b$; met $r = m = n$ is er precies één (transcript van college 8, pagina's 17–19).
+
+<Step title="$q = 3$">
+
+Het rechterlid gaat mee als $b_1$, dan $b_2 - b_1$, dan $(b_3 - 3b_1) - (b_2 - b_1) = b_3 - b_2 - 2b_1$, en de nulrij vraagt dat dit $0$ is. Voor $(1, 1, 3)$: $3 - 1 - 2 = 0$, oplosbaar, en met één vrije variabele zijn er oneindig veel oplossingen. Voor $(1, 1, 1)$: $1 - 1 - 2 = -2 \neq 0$, geen oplossing.
+
+</Step>
+
+<Step title="$q = 5$">
+
+De pivotelementen zijn $1$, $1$, $2$: rang 3, dus precies één oplossing. Het rechterlid wordt $(1, 0, -2)$. Terugsubstitutie: $2x_3 = -2$ geeft $x_3 = -1$; $x_2 - 3x_3 = 0$ geeft $x_2 = -3$; $x_1 + x_2 + 2x_3 = 1$ geeft $x_1 = 1 + 3 + 2 = 6$.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $q = 5$: $A(6, -3, -1) = (6 - 3 - 2,\; 6 - 6 + 1,\; 18 - 12 - 5) = (1, 1, 1)$. Voor $q = 3$, $b = (1, 1, 3)$: een particuliere oplossing is $(1, 0, 0)$, kolom 1 zelf, omdat kolom 1 gelijk is aan $(1, 1, 3)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Neem nu de $2 \times 4$-matrix $B = \begin{pmatrix} 1 & 2 & 0 & 3 \\ 2 & 5 & 1 & 7 \end{pmatrix}$ en haar getransponeerde (transpose) $B^T$, een $4 \times 2$-matrix. Geef de rang van $B$, en kies wat waar is over $Bx = b$ (voor $b$ in $\mathrm{R}^2$) en over $B^Ty = d$ (voor $d$ in $\mathrm{R}^4$).
+
+<Hint>
+
+Eén eliminatiestap op $B$ laat haar rang zien. Zijn de twee kolommen van $B^T$ veelvouden van elkaar?
+
+</Hint>
+
+<Answer id="p5-c-rank" label="De rang van $B$ is" value="2" tolerance="0.01" calc="p5-c-rank" />
+
+<Answer id="p5-c-b" label="$Bx = b$ heeft"
+  choices={["precies één oplossing voor elke b", "0 of 1 oplossing, afhankelijk van b", "oneindig veel oplossingen voor elke b", "0 of oneindig veel oplossingen, afhankelijk van b"]} answer={2} />
+
+<Answer id="p5-c-bt" label="$B^Ty = d$ heeft"
+  choices={["precies één oplossing voor elke d", "0 of 1 oplossing, afhankelijk van d", "oneindig veel oplossingen voor elke d", "0 of oneindig veel oplossingen, afhankelijk van d"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Volle rijrang ($r = m$) betekent een oplossing voor elk rechterlid; volle kolomrang ($r = n$) betekent geen vrije variabelen en hoogstens één oplossing (transcript van college 8, pagina's 11–17).
+
+<Step title="$B$">
+
+Rij 2 min 2 keer rij 1 is $(0, 1, 1, 1)$: twee pivotelementen, in kolom 1 en kolom 2, dus $r = 2 = m$. Er is geen nulrij, dus geen voorwaarde op $b$, en er zijn $n - r = 4 - 2 = 2$ vrije variabelen: oneindig veel oplossingen voor elke $b$.
+
+</Step>
+
+<Step title="De getransponeerde">
+
+$B^T$ heeft de kolommen $(1, 2, 0, 3)$ en $(2, 5, 1, 7)$, die geen veelvouden van elkaar zijn, dus de eliminatie vindt twee pivotelementen: $r = 2 = n$. Geen vrije variabelen, dus de nulruimte is nul en een oplossing, als die er is, is uniek. Maar vier vergelijkingen met twee onbekenden laten twee nulrijen en twee voorwaarden op $d$ over: voor de meeste $d$ is er geen oplossing. Dus 0 of 1.
+
+</Step>
+
+<Step title="Controle">
+
+$B^Ty = d$ met $d = (3, 7, 1, 10)$, de som van de twee kolommen van $B^T$, heeft de oplossing $y = (1, 1)$; met $d = (1, 0, 0, 0)$ dwingt de derde rij $y_2 = 0$ af, de eerste dan $y_1 = 1$, en de tweede rij klopt niet ($2 \neq 0$). Net als de hoge en de brede voorbeelden van het college (pagina's 13–17).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Een matrix uit haar oplossingen" points={14}>
+
+<Part label="a" points={6}>
+
+Een $2 \times 4$-matrix $R$ staat in gereduceerde rijtrapvorm, en de speciale oplossingen van $Rx = 0$ zijn $(-3, 1, 0, 0)$ en $(2, 0, -4, 1)$. Bepaal $R$: geef haar elementen $r_{12}$, $r_{14}$ en $r_{24}$.
+
+<Hint>
+
+De vrije variabelen zijn die waar een speciale oplossing haar enige 1 heeft. Dus je weet welke kolommen van $R$ pivotkolommen zijn, en wat er in die kolommen staat.
+
+</Hint>
+
+<Hint>
+
+Elke rij van $R$ maal elke speciale oplossing moet nul geven. Schrijf de vier producten uit.
+
+</Hint>
+
+<Answer id="p6-a-12" label="$r_{12} =$" value="3" tolerance="0.01" calc="p6-a-12" />
+
+<Answer id="p6-a-14" label="$r_{14} =$" value="-2" tolerance="0.01" calc="p6-a-14" />
+
+<Answer id="p6-a-24" label="$r_{24} =$" value="4" tolerance="0.01" calc="p6-a-24" />
+
+<Solution>
+
+**Het idee.** De nulruimtematrix is $N = \begin{pmatrix} -F \\ I \end{pmatrix}$, dus je kunt $F$ achterstevoren uit de speciale oplossingen aflezen (transcript van college 7, pagina's 12–14).
+
+<Step title="Pivotkolommen en vrije kolommen">
+
+De speciale oplossingen hebben hun 1 in component 2 en component 4, dus $x_2$ en $x_4$ zijn vrij, en kolom 1 en kolom 3 zijn de pivotkolommen, met $(1, 0)$ en $(0, 1)$:
+
+<Formula label="De vorm van $R$" tex="R = \begin{pmatrix} 1 & r_{12} & 0 & r_{14} \\ 0 & r_{22} & 1 & r_{24} \end{pmatrix}" cite="reading2" at="pp. 10–13 (the form; the problem is our own)" />
+
+In rijtrapvorm heeft rij 2 alleen nullen vóór haar pivotelement, dus $r_{22} = 0$.
+
+</Step>
+
+<Step title="De vrije elementen">
+
+De pivotcomponenten van de speciale oplossingen zijn $(x_1, x_3) = (-3, 0)$ en $(2, -4)$; het zijn de kolommen van $-F$. Dus $F = \begin{pmatrix} 3 & -2 \\ 0 & 4 \end{pmatrix}$, en $r_{12} = 3$, $r_{14} = -2$, $r_{24} = 4$:
+
+<Formula label="De gereduceerde vorm" tex="R = \begin{pmatrix} 1 & 3 & 0 & -2 \\ 0 & 0 & 1 & 4 \end{pmatrix}" cite="reading2" at="pp. 12–14 (N = [−F; I] read backwards; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+$R(-3, 1, 0, 0) = (-3 + 3, 0) = (0, 0)$ en $R(2, 0, -4, 1) = (2 - 2, -4 + 4) = (0, 0)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Een $3 \times 3$-matrix $A$ is niet gegeven, maar van de volledige oplossing van $Ax = (2, -1, 4)$ is bekend dat ze $x = (1, 2, 0) + c\,(1, -1, 1)$ is, voor alle getallen $c$, en niets anders. Bepaal de rang van $A$, bepaal de eerste component van $A(3, 3, 1)$, en beslis of $Ax = b$ oplosbaar is voor elke $b$ in $\mathrm{R}^3$.
+
+<Hint>
+
+De nulruimte is wat bij de particuliere oplossing wordt opgeteld. Hoeveel speciale oplossingen, en dus hoeveel vrije variabelen, betekent dat?
+
+</Hint>
+
+<Hint>
+
+Schrijf $(3, 3, 1)$ als een veelvoud van $(1, 2, 0)$ plus een veelvoud van $(1, -1, 1)$: de derde component legt het tweede veelvoud vast.
+
+</Hint>
+
+<Answer id="p6-b-rank" label="De rang van $A$ is" value="2" tolerance="0.01" calc="p6-b-rank" />
+
+<Answer id="p6-b-first" label="De eerste component van $A(3, 3, 1)$ is" value="4" tolerance="0.01" calc="p6-b-first" />
+
+<Answer id="p6-b-every" label="Is $Ax = b$ oplosbaar voor elke $b$?"
+  choices={["Ja, omdat deze b oplossingen heeft", "Nee, omdat de eliminatie een nulrij overlaat"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De volledige oplossing laat de nulruimte rechtstreeks zien, en $A$ is lineair: $A$ van een combinatie van $x_p$ en een vector uit de nulruimte is dezelfde combinatie van $b$ en $0$.
+
+<Step title="De rang">
+
+De nulruimte is de lijn van de veelvouden van $(1, -1, 1)$: één speciale oplossing, dus één vrije variabele, en $r = n - 1 = 3 - 1 = 2$ (transcript van college 7, pagina 9).
+
+</Step>
+
+<Step title="$A(3, 3, 1)$">
+
+$(3, 3, 1) = 2(1, 2, 0) + 1\cdot(1, -1, 1)$: de derde component geeft de tweede coëfficiënt $1$, de eerste geeft dan $2$, en de tweede component klopt, $4 - 1 = 3$. Dus
+
+<Formula label="Lineariteit gebruiken" tex="A\begin{pmatrix} 3 \\ 3 \\ 1 \end{pmatrix} = 2A\begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + A\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix} = 2\begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix} + 0 = \begin{pmatrix} 4 \\ -2 \\ 8 \end{pmatrix}" cite="reading3" at="pp. 6–8 (particular plus nullspace; the numbers are our own)" />
+
+De eerste component is $4$.
+
+</Step>
+
+<Step title="Niet elke $b$">
+
+$r = 2 < m = 3$, dus de eliminatie laat een nulrij over en een voorwaarde op $b$: sommige $b$ hebben geen oplossing. Hier is $r < m$ en $r < n$, het geval "0 of oneindig veel", en deze $b$ is er een met oneindig veel (transcript van college 8, pagina's 18–19).
+
+</Step>
+
+<Step title="Controle">
+
+Zo'n matrix bestaat. Neem de kolommen $a_1 = (2, -1, 2)$, $a_2 = (0, 0, 1)$ en $a_3 = a_2 - a_1 = (-2, 1, -1)$. Dan is $a_1 - a_2 + a_3 = 0$, dus $(1, -1, 1)$ ligt in de nulruimte; $a_1 + 2a_2 = (2, -1, 4)$; en $a_1$, $a_2$ zijn geen veelvouden van elkaar, dus de rang is 2. Rechtstreeks is $A(3, 3, 1) = 3a_1 + 3a_2 + a_3 = (6 + 0 - 2, -3 + 0 + 1, 6 + 3 - 1) = (4, -2, 8)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

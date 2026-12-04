@@ -3417,3 +3417,17 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | a sequence of vectors | een stelsel vectoren | not "een rij vectoren" (clashes with a matrix row) | independence-basis-dimension |
 | small-world graphs | kleinewereldgrafen | 18.06 form; main list "het kleinewereldnetwerk" | four-fundamental-subspaces |
 | goof | een blunder | | independence-basis-dimension |
+
+## Additions (Account A, 2026-12-04, 18.06 Lectures 11 to 14 and Set 3)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| matrix space | de matrixruimte | | matrix-spaces-rank-one |
+| connected graph / incidence matrix / loop current | de samenhangende graaf / de incidentiematrix / de lusstroom | network loop "de lus" as in 8.02 | graphs-networks-incidence-matrices |
+| conductance | de geleidingswaarde | provisional: owner to decide (alternative "de geleidbaarheid", with conductivity then "de soortelijke geleidbaarheid") | graphs-networks-incidence-matrices |
+| current source | de stroombron | | graphs-networks-incidence-matrices |
+| orthogonal complement | het orthogonale complement | inflected, everywhere | orthogonal-vectors-and-subspaces |
+| fundamental theorem of linear algebra | de hoofdstelling van de lineaire algebra | | orthogonal-vectors-and-subspaces |
+| trace | het spoor | | matrix-spaces-rank-one |
+| sparse | ijl | | graphs-networks-incidence-matrices |
+| clear a column (below its pivot) | onder het pivotelement nul maken | never "vrijmaken" (clashes with free variables) | 18-06-problem-set-3 |

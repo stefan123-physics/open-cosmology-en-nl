@@ -1,0 +1,103 @@
+---
+translatedFrom: "77a840908327"
+status: reviewed
+title: "Grafen, netwerken en incidentiematrices"
+summary: "Echte matrices komen uit toepassingen en hebben structuur. Een graaf met n knopen en m kanten, waarbij elke kant een richting heeft gekregen, heeft een m × n-incidentiematrix A: rij k heeft −1 bij de knoop waar kant k vertrekt en +1 bij de knoop waar ze aankomt. Voor Strangs graaf met 4 knopen en 5 kanten geeft Ax de potentiaalverschillen over de kanten, dus Ax = 0 precies als alle potentialen gelijk zijn: N(A) is de lijn door (1, 1, 1, 1), potentialen liggen alleen vast op een constante na (een knoop aarden haalt die weg), en de rang is n − 1 = 3. Rijen van A langs een lus zijn afhankelijk. Stromen y op de kanten voldoen aan de stroomwet van Kirchhoff Aᵀy = 0, een balans in elke knoop; haar oplossingen zijn stromen rond lussen, en N(Aᵀ) heeft dimensie m − r = 2, met één basisvector voor elke onafhankelijke lus. De pivotrijen van A (hier de kanten 1, 2 en 4) vormen een boom, een graaf zonder lussen. De telling dim N(Aᵀ) = m − (n − 1) geeft de formule van Euler: knopen − kanten + lussen = 1. Met de wet van Ohm y = Ce en stroombronnen f combineren de drie stappen e = Ax, y = Ce, Aᵀy = f tot AᵀCAx = f, de fundamentele vergelijking van de toegepaste wiskunde in evenwicht; AᵀA is altijd symmetrisch."
+quiz:
+  - question: "Een samenhangende graaf heeft 6 knopen en 9 kanten. Hoeveel onafhankelijke lussen heeft hij?"
+    choices: ["3", "4", "15", "5"]
+    explanation: "De formule van Euler: knopen − kanten + lussen = 1, dus lussen = 1 − 6 + 9 = 4. Op dezelfde manier: $m - r = 9 - 5$."
+  - question: "Wat zit er in de nulruimte van de incidentiematrix van een samenhangende graaf?"
+    choices: ["Alleen nul", "Stromen rond lussen", "Constante potentialen $c(1, 1, \\dots, 1)$", "De rijen van $A$"]
+    explanation: "$Ax$ geeft de potentiaalverschillen over de kanten, en die zijn allemaal nul precies als de potentialen gelijk zijn."
+  - question: "Wat zegt de stroomwet van Kirchhoff $A^Ty = 0$?"
+    choices: ["De potentialen zijn constant", "De stroom is evenredig met het potentiaalverschil", "De rang is $n - 1$", "In elke knoop is de stroom die binnenkomt gelijk aan de stroom die weggaat"]
+    explanation: "Elke rij van $A^T$ hoort bij een knoop en telt de stromen op de kanten van die knoop op, met tekens voor binnenkomen en weggaan."
+flashcards:
+  - front: "Incidentiematrix van een graaf"
+    back: "Eén rij per kant, één kolom per knoop: $-1$ waar de kant begint, $+1$ waar ze eindigt. $Ax$ = de potentiaalverschillen over de kanten."
+  - front: "Dimensies voor een samenhangende graaf"
+    back: "$\\text{dim}\\, N(A) = 1$ (constante potentialen), rang $r = n - 1$, $\\text{dim}\\, N(A^T) = m - n + 1$ = het aantal onafhankelijke lussen."
+  - front: "De formule van Euler"
+    back: "Knopen − kanten + lussen = 1, voor elke samenhangende graaf."
+  - front: "Het raamwerk van de toegepaste wiskunde"
+    back: "$e = Ax$ (potentiaalverschillen), $y = Ce$ (de wet van Ohm), $A^Ty = f$ (de stroomwet van Kirchhoff met bronnen): $A^TCAx = f$."
+leadsTo:
+  - "Orthogonale vectoren en deelruimten: de rijruimte staat loodrecht op de nulruimte."
+---
+
+Strang bekent dat de matrices in zijn voorbeelden ter plekke verzonnen zijn, terwijl echte lineaire algebra matrices gebruikt die ergens vandaan komen en structuur hebben; scheikundigen passen bijvoorbeeld rijbewerkingen toe op matrices die reacties beschrijven (transcript, pagina 1). Dit college behandelt het belangrijkste model van de toegepaste wiskunde, waarvan de discrete versie een **graaf** (graph) is (pagina 2). Het sluit aan op [de vier fundamentele deelruimten](/courses/18-06/four-fundamental-subspaces).
+
+## De incidentiematrix
+
+Een graaf heeft **knopen** (nodes) en **kanten** (edges; transcript, pagina 2). Strangs graaf heeft $n = 4$ knopen en $m = 5$ kanten, die elk met een pijl een richting hebben gekregen, naar keuze, om aan te geven in welke richting een stroom als positief telt (pagina's 2–3). De woorden zullen die van een elektrisch netwerk zijn (potentialen, stromen), maar hetzelfde model past bij netwerken van water of olie en bij constructies zoals bruggen en koepels (pagina 3).
+
+De **incidentiematrix** (incidence matrix) heeft een rij voor elke kant en een kolom voor elke knoop: $-1$ waar de kant vertrekt, $+1$ waar ze aankomt (pagina's 3–5). Met kant 1 van knoop 1 naar 2, kant 2 van 2 naar 3, kant 3 van 1 naar 3, kant 4 van 1 naar 4 en kant 5 van 3 naar 4 (pagina's 4–5):
+
+<Formula label="De incidentiematrix" tex="A = \begin{pmatrix} -1 & 1 & 0 & 0 \\ 0 & -1 & 1 & 0 \\ -1 & 0 & 1 & 0 \\ -1 & 0 & 0 & 1 \\ 0 & 0 & -1 & 1 \end{pmatrix}" cite="reading1" at="pp. 3–5" />
+
+De kanten 1, 2 en 3 vormen een **lus** (loop), en hun rijen zijn afhankelijk (dependent): rij 1 plus rij 2 geeft rij 3 (pagina 5). Lussen zullen overeenkomen met afhankelijke rijen. Een grote graaf geeft een grote maar **ijle** (sparse) matrix: elke rij heeft precies twee elementen ongelijk aan nul, $2m$ in totaal (pagina's 5–6).
+
+## De nulruimte: potentialen
+
+Zie $x = (x_1, x_2, x_3, x_4)$ als **potentialen** (potentials) in de knopen (transcript, pagina 7). Dan berekent $A$ de **potentiaalverschillen** (potential differences) over de kanten (pagina 7):
+
+<Formula label="Potentiaalverschillen" tex="Ax = \begin{pmatrix} x_2 - x_1 \\ x_3 - x_2 \\ x_3 - x_1 \\ x_4 - x_1 \\ x_4 - x_3 \end{pmatrix}" cite="reading1" at="p. 7" />
+
+Die zijn allemaal nul precies als de potentialen gelijk zijn, dus (pagina 8)
+
+<Formula label="Nulruimte van A" tex="N(A) = \left\{\, c\begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \end{pmatrix} \,\right\}, \qquad \text{dim}\, N(A) = 1" cite="reading1" at="p. 8" />
+
+Natuurkundig liggen potentialen alleen vast op een constante na: verschillen laten stroom lopen, en er beweegt niets als alle potentialen gelijk zijn, net zoals je temperatuur vanaf elk nulpunt kunt meten, of zoals een onbepaalde integraal (indefinite integral) een $+C$ bevat (pagina's 8–9). In de praktijk wordt één knoop **geaard** (grounded): zijn potentiaal wordt nul gesteld; zijn kolom valt weg, en de andere drie kolommen zijn onafhankelijk (pagina 9). Dus de **rang** (rank) **is 3**; elke drie kolommen zijn onafhankelijk, dus elke knoop kan worden geaard (pagina 10).
+
+## De linkernulruimte: de stroomwet van Kirchhoff
+
+$A^Ty = 0$ is misschien wel de meest fundamentele vergelijking van de toegepaste wiskunde (transcript, pagina 10). $A^T$ is $4 \times 5$, en haar nulruimte (nullspace) heeft dimensie $m - r = 5 - 3 = 2$ (pagina's 11–12). Het beeld (pagina's 12–13): potentialen $x$ geven potentiaalverschillen $e = Ax$; de **wet van Ohm** (Ohm's law) geeft de stromen (currents) op de kanten, $y = Ce$, waarbij $C$ de geleidingswaarden (conductances) bevat (één gedeeld door de weerstanden); en $A^Ty = 0$ is de **stroomwet van Kirchhoff** (Kirchhoff's current law; pagina 13). Uitgeschreven (pagina's 14–15):
+
+<Formula label="De stroomwet van Kirchhoff" tex="A^Ty = 0: \qquad -y_1 - y_3 - y_4 = 0, \quad y_1 - y_2 = 0, \quad y_2 + y_3 - y_5 = 0, \quad y_4 + y_5 = 0" cite="reading1" at="pp. 14–15" />
+
+Elke vergelijking hoort bij een knoop en zegt dat **de stroom die binnenkomt gelijk is aan de stroom die weggaat**: een balans, een behoudswet (conservation law); lading hoopt zich niet op in de knopen (pagina's 14–15). Eliminatie op $A^T$ zou eindigen met een nulrij, want de rang is 3 (pagina's 15–16). Maar de oplossingen kun je vinden door over de graaf na te denken: stuur één eenheid stroom **rond een lus** (pagina's 16–17):
+
+<Formula label="Lusstromen" tex="y = \begin{pmatrix} 1 \\ 1 \\ -1 \\ 0 \\ 0 \end{pmatrix}, \qquad y = \begin{pmatrix} 0 \\ 0 \\ 1 \\ -1 \\ 1 \end{pmatrix}" cite="reading1" at="pp. 16–17" />
+
+Deze twee zijn een basis van $N(A^T)$. Stroom rond de grote buitenste lus, $(1, 1, 0, -1, 1)$, voldoet ook aan de wet, maar dat is hun som: op kant 3 heffen de twee stromen elkaar op (pagina's 17–18).
+
+## De rijruimte en bomen
+
+De rijruimte (row space) van $A$ heeft dimensie 3 (transcript, pagina 18). De eerste drie kolommen van $A^T$ zijn niet onafhankelijk, omdat ze uit een lus komen; de pivotkolommen (pivot columns) zijn 1, 2 en 4, dus **de kanten 1, 2 en 4** geven onafhankelijke rijen (pagina 19). Die drie kanten verbinden alle vier de knopen **zonder lus**: zo'n graaf is een **boom** (tree; pagina's 19–20). Afhankelijkheden komen van lussen.
+
+## De formule van Euler
+
+De dimensietelling voor $N(A^T)$ is een telling van lussen (transcript, pagina's 20–21). Met $r = n - 1$ (één afhankelijkheid tussen de kolommen, de constante vector):
+
+<Formula label="Lussen en de formule van Euler" tex="\text{lussen} = \text{dim}\, N(A^T) = m - r = \text{kanten} - (\text{knopen} - 1) \;\Rightarrow\; \text{knopen} - \text{kanten} + \text{lussen} = 1" cite="reading1" at="pp. 20–21" />
+
+De **formule van Euler** (Euler's formula) geldt voor elke samenhangende graaf (connected graph): punten, lijnen en vlakken, met dimensie 0, 1 en 2 (pagina 21). (Strang zegt elke graaf; een graaf die uit meerdere losse stukken bestaat, heeft meer constante vectoren in $N(A)$, en het rechterlid (right-hand side) wordt dan het aantal stukken.) Hier is $4 - 5 + 2 = 1$; Strang tekent nog een graaf met 5 knopen, 7 kanten en 3 lussen: weer $5 - 7 + 3 = 1$ (pagina's 21–22). Lineaire algebra bewijst een feit uit de topologie (pagina 21).
+
+## De fundamentele vergelijking van de toegepaste wiskunde
+
+Als je **stroombronnen** (current sources) $f$ van buitenaf in de knopen toevoegt (batterijen in de kanten zouden de andere manier zijn om het netwerk aan te drijven), krijgt de stroomwet een rechterlid (transcript, pagina's 22–23). Samen geven de drie stappen (pagina's 22–23):
+
+<Formula label="Het raamwerk" tex="e = Ax, \qquad y = Ce, \qquad A^Ty = f \qquad \Rightarrow \qquad A^TCAx = f" cite="reading1" at="pp. 22–23" />
+
+Dit is het evenwichtsprobleem, zonder tijd en zonder de wet van Newton, en het oplossen ervan is de fundamentele taak van de numerieke lineaire algebra (pagina 24). Strangs slotvraag: wat is er bijzonder aan $A^TA$? Ze is **altijd symmetrisch** (symmetric; pagina 24). (Strangs symbolen zijn $E$ voor de potentiaalverschillen en $F$ voor de bronnen; hier worden kleine letters gebruikt. Met deze $A$ is $Ax$ de stijging van de potentiaal langs elke pijl, terwijl stroom van hoog naar laag loopt; Strang laat het minteken weg, en deze pagina ook.)
+
+<WorkedExample title="Een eigen vierkant netwerk">
+<Problem>
+Vier knopen vormen een vierkant met kanten $1 \to 2$, $2 \to 3$, $3 \to 4$ en $4 \to 1$. (a) Schrijf $A$ op, bepaal haar rang en een basis van $N(A^T)$, en controleer de formule van Euler. (b) Bepaal voor de potentialen $x = (3, 1, 0, 0)$ de vector $Ax$ en tel zijn elementen op. Waarom is de som 0?
+</Problem>
+<Step title="(a) Matrix en deelruimten">
+$A = \begin{pmatrix} -1 & 1 & 0 & 0 \\ 0 & -1 & 1 & 0 \\ 0 & 0 & -1 & 1 \\ 1 & 0 & 0 & -1 \end{pmatrix}$. $N(A)$ bestaat nog steeds uit de constante vectoren, dus $r = 4 - 1 = 3$, en $\text{dim}\, N(A^T) = 4 - 3 = 1$: één lus, met een stroom $y = (1, 1, 1, 1)$ die de hele lus rondgaat. Euler: $4 - 4 + 1 = 1$.
+</Step>
+<Step title="(b) Verschillen rond een lus">
+$Ax = (1 - 3, 0 - 1, 0 - 0, 3 - 0) = (-2, -1, 0, 3)$, en de som daarvan is 0. De elementen optellen is $y^TAx$ met de lusstroom $y = (1, 1, 1, 1)$, en $y^TA = 0^T$: als je een lus rondgaat, heffen de potentiaalverschillen elkaar op.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- De incidentiematrix van een graaf heeft één rij per kant ($-1$, $+1$) en één kolom per knoop; ze is ijl en heeft structuur.
+- $Ax$ = de potentiaalverschillen; $N(A)$ = de constante potentialen; rang $n - 1$ voor een samenhangende graaf.
+- $A^Ty = 0$ is de stroomwet van Kirchhoff; haar oplossingen zijn lusstromen, en $\text{dim}\, N(A^T)$ is het aantal onafhankelijke lussen.
+- Onafhankelijke rijen vormen een boom. Euler: knopen − kanten + lussen = 1.
+- $e = Ax$, $y = Ce$, $A^Ty = f$ geven $A^TCAx = f$; $A^TA$ is symmetrisch.

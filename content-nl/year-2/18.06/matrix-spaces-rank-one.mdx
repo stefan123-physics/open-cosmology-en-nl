@@ -1,0 +1,106 @@
+---
+translatedFrom: "b2d69a60fd50"
+status: reviewed
+title: "Matrixruimten, rang één en kleinewereldgrafen"
+summary: "De begrippen basis en dimensie werken in elke vectorruimte, niet alleen in Rⁿ. Alle 3 × 3-matrices vormen een ruimte M met dimensie 9; de symmetrische matrices S en de bovendriehoeksmatrices U zijn deelruimten met elk dimensie 6. Hun doorsnede bestaat uit de diagonaalmatrices, met dimensie 3; hun vereniging is geen deelruimte, maar hun som S + U (elke symmetrische matrix plus elke bovendriehoeksmatrix) is heel M, en dim S + dim U = dim(S ∩ U) + dim(S + U), 6 + 6 = 3 + 9. De oplossingen van y″ + y = 0 vormen een vectorruimte met basis cos x en sin x (of e^{ix} en e^{−ix}): dimensie 2, een nulruimte van een differentiaaloperator. Een matrix van rang één is een kolom maal een rij, A = uvᵀ, zoals (1, 2) maal (1, 4, 5); matrices van rang één zijn de bouwstenen van alle matrices, maar ze vormen geen deelruimte, omdat de rang van een som kan groeien (rang(A + B) ≤ rang A + rang B). De vectoren in R⁴ met v₁ + v₂ + v₃ + v₄ = 0 vormen de nulruimte van de 1 × 4-matrix met enen: dimensie 4 − 1 = 3, met drie speciale oplossingen als basis; haar kolomruimte is R¹ en haar linkernulruimte bevat alleen nul, met dimensie 0 en een lege basis. Ten slotte grafen (knopen en kanten) en de kleinewereldvraag: hoeveel stappen liggen er tussen twee willekeurige mensen in een vriendschapsgraaf?"
+quiz:
+  - question: "Wat is de dimensie van de ruimte van de symmetrische $3 \\times 3$-matrices?"
+    choices: ["3", "9", "6", "5"]
+    explanation: "Kies de 3 elementen op de diagonaal en de 3 erboven; de elementen eronder liggen dan vast."
+  - question: "Vormen de $5 \\times 17$-matrices van rang één (met de nulmatrix erbij) een deelruimte?"
+    choices: ["Ja", "Nee: een som van twee ervan heeft meestal rang 2", "Ja, met dimensie 22", "Alleen als ze vierkant zijn"]
+    explanation: "Als je twee matrices van rang één optelt, krijg je meestal rang 2, dus de verzameling is niet gesloten onder optelling."
+  - question: "Wat is de dimensie van de oplossingsruimte van $y'' + y = 0$?"
+    choices: ["2", "1", "oneindig", "0"]
+    explanation: "Elke oplossing is $c_1\\cos x + c_2\\sin x$: twee basisfuncties voor een vergelijking van de tweede orde."
+flashcards:
+  - front: "Matrix van rang één"
+    back: "Een kolom maal een rij, $A = uv^T$. Haar rijruimte is de lijn door $v$, haar kolomruimte de lijn door $u$."
+  - front: "Dimensies van een som en een doorsnede van deelruimten"
+    back: "$\\text{dim}\\, S + \\text{dim}\\, U = \\text{dim}(S \\text{ doorsnede } U) + \\text{dim}(S + U)$, waarbij $S + U$ alle sommen $s + u$ bevat."
+  - front: "De nuldeelruimte"
+    back: "Bevat alleen de nulvector; haar dimensie is 0 en haar basis is de lege verzameling."
+leadsTo:
+  - "Grafen, netwerken en incidentiematrices."
+---
+
+Het vorige college eindigde met vectorruimten (vector spaces) waarvan de "vectoren" matrices zijn. Dit college gaat daarmee verder, bekijkt daarna matrices van rang één (rank-one matrices) en eindigt met een eerste blik op grafen (graphs; transcript, pagina's 1, 10, 18). Het sluit aan op [de vier fundamentele deelruimten](/courses/18-06/four-fundamental-subspaces).
+
+## Matrixruimten
+
+De ruimte $M$ van alle $3 \times 3$-matrices is een vectorruimte: matrices kun je optellen en met getallen vermenigvuldigen. Je kunt ze ook met elkaar vermenigvuldigen, maar dat hoort niet bij het beeld van de vectorruimte (transcript, pagina 1). De symmetrische matrices (symmetric matrices) vormen een deelruimte (subspace) $S$ (een som van symmetrische matrices is symmetrisch, al hoeft een product dat niet te zijn), en de bovendriehoeksmatrices (upper triangular matrices) $U$ ook (pagina's 1–2).
+
+Een basis van $M$: de negen matrices met één enkele 1 en verder nullen. Dus $\text{dim}\, M = 9$; $M$ is in feite $\mathrm{R}^9$, met de getallen in een vierkant geschreven (pagina's 2–3). Slechts drie van die negen zijn symmetrisch, dus een basis van de grote ruimte hoeft geen basis van een deelruimte te bevatten (pagina's 3–4). Voor $U$ zijn er toevallig zes die een basis vormen (pagina 4). Tel de vrije elementen (entries; pagina's 3–4):
+
+<Formula label="Dimensies van matrixruimten" tex="\text{dim}\, M = 9, \qquad \text{dim}\, S = 6, \qquad \text{dim}\, U = 6" cite="reading1" at="pp. 2–4" />
+
+Een symmetrische bovendriehoeksmatrix heeft nullen aan beide kanten van de diagonaal: de doorsnede (intersection) $S \text{ doorsnede } U$ bestaat uit de diagonaalmatrices (diagonal matrices) $D$, met dimensie (dimension) 3 (pagina's 4–5). De **vereniging** (union) van $S$ en $U$ is geen deelruimte, net als twee lijnen in het vlak (pagina 5). Neem in plaats daarvan de **som** (sum) $S + U$: alle matrices $s + u$ met $s$ in $S$ en $u$ in $U$. Hier is dat heel $M$ (pagina 6). De dimensies passen in een mooie formule (pagina 7):
+
+<Formula label="Dimensies van doorsnede en som" tex="\text{dim}\, S + \text{dim}\, U = \text{dim}(S \text{ doorsnede } U) + \text{dim}(S + U): \qquad 6 + 6 = 3 + 9" cite="reading1" at="p. 7" />
+
+(Op pagina 5 noemt Strang $S$ even driedimensionaal en verbetert dat in zes.)
+
+## Functies als vectoren: een differentiaalvergelijking
+
+Nog een ruimte zonder kolomvectoren: de oplossingen van (transcript, pagina 7)
+
+<Formula label="De differentiaalvergelijking" tex="\frac{d^2y}{dx^2} + y = 0" cite="reading1" at="p. 7" />
+
+$\cos x$ en $\sin x$ zijn oplossingen, en $e^{ix}$ ook, maar die voegt niets nieuws toe (pagina's 7–8). De oplossingen vormen een vectorruimte, een **nulruimte** (nullspace) van de differentiaaloperator (differential operator), waarin elke oplossing een combinatie is (pagina 8):
+
+<Formula label="De oplossingsruimte" tex="y = c_1\cos x + c_2\sin x" cite="reading1" at="p. 8" />
+
+$\cos x$ en $\sin x$ zijn een basis, zoals de speciale oplossingen (special solutions) van $Ax = 0$, en de dimensie is 2, zoals bij elke lineaire homogene vergelijking van de tweede orde; $e^{ix}$ en $e^{-ix}$ zijn, als je complexe coëfficiënten toelaat, een andere basis (pagina's 8–9). Strang grapt dat hier vijf minuten 18.06 het werk van [18.03](/courses/18-03/second-order-constant-coefficients) doen (pagina 9). Functies zijn hier vectoren, omdat je ze kunt optellen en met constanten kunt vermenigvuldigen (pagina 9).
+
+## Matrices van rang één
+
+Matrices van rang één zijn eenvoudig: elke rij is een veelvoud van één rij (transcript, pagina 10). Met eerste rij $(1, 4, 5)$ en tweede rij $(2, 8, 10)$ heeft de rijruimte (row space) de basis $(1, 4, 5)$, heeft de kolomruimte (column space) ook dimensie 1, en is de matrix haar pivotkolom (pivot column) maal die rij (pagina's 10–11):
+
+<Formula label="Een matrix van rang één" tex="A = \begin{pmatrix} 1 & 4 & 5 \\ 2 & 8 & 10 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}\begin{pmatrix} 1 & 4 & 5 \end{pmatrix}" cite="reading1" at="pp. 10–11" />
+
+**Elke matrix van rang één is een kolom maal een rij**, $A = uv^T$ (pagina 11). Het zijn de bouwstenen: een $5 \times 17$-matrix met rang (rank) 4 is een combinatie van vier matrices van rang één (pagina's 11–12).
+
+Vormen de matrices met rang 4 (of minder) in de ruimte van de $5 \times 17$-matrices een deelruimte? Nee: een som van twee ervan kan rang 5 hebben (pagina's 12–13). In het algemeen geldt (pagina 13)
+
+<Formula label="Rang van een som" tex="\operatorname{rank}(A + B) \le \operatorname{rank}(A) + \operatorname{rank}(B)" cite="reading1" at="p. 13" />
+
+en de matrices van rang één vormen ook geen deelruimte: een som van twee ervan heeft meestal rang 2 (pagina 13).
+
+## Een deelruimte van R⁴ en haar vier deelruimten
+
+Noem $S$ de verzameling vectoren in $\mathrm{R}^4$ waarvan de componenten opgeteld nul geven (transcript, pagina 13):
+
+<Formula label="De deelruimte $S$" tex="S = \{\, v \text{ in } \mathrm{R}^4 : v_1 + v_2 + v_3 + v_4 = 0 \,\} = N(A), \qquad A = \begin{pmatrix} 1 & 1 & 1 & 1 \end{pmatrix}" cite="reading1" at="pp. 13–15" />
+
+Het is een deelruimte: van veelvouden en sommen zijn de componenten samen nog steeds nul (pagina 14). Het is de nulruimte van de $1 \times 4$-matrix met enen, die rang 1 heeft, dus $\text{dim}\, S = n - r = 4 - 1 = 3$ (pagina's 14–15). (Strang noemt de vector op pagina 15 even $b$; het is $v$.) De vrije variabelen (free variables) zijn $v_2, v_3, v_4$, en de speciale oplossingen zijn een basis (pagina 16):
+
+<Formula label="Basis van $S$" tex="\begin{pmatrix} -1 \\ 1 \\ 0 \\ 0 \end{pmatrix}, \quad \begin{pmatrix} -1 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \quad \begin{pmatrix} -1 \\ 0 \\ 0 \\ 1 \end{pmatrix}" cite="reading1" at="p. 16" />
+
+De andere drie deelruimten van $A$ (pagina's 15–18): de rijruimte is de lijn van de veelvouden van $(1, 1, 1, 1)$, met dimensie 1; de kolomruimte is heel $\mathrm{R}^1$, met dimensie 1; en de linkernulruimte (left nullspace) $N(A^T)$ bevat alleen nul, omdat een combinatie van die ene rij alleen nul is als de coëfficiënt nul is. Haar dimensie is 0 en haar basis is de **lege verzameling** (empty set). De aantallen kloppen: $3 + 1 = 4 = n$ en $1 + 0 = 1 = m$ (pagina's 17–18).
+
+## Grafen en de kleine wereld
+
+Een **graaf** is hier geen kromme: het is een verzameling **knopen** (nodes) en **kanten** (edges) die sommige ervan verbinden, bijvoorbeeld vijf knopen en zes kanten, die de volgende keer door een matrix worden beschreven (transcript, pagina 18). (Strang noemt het vijf bij zes; met één rij per kant, zoals in college 12, is het $6 \times 5$.) Neem elke persoon in de zaal als een knoop, met een kant tussen vrienden; of het hele land, zo'n 260 miljoen knopen volgens Strangs getal uit 1999 (pagina's 18–19). Hoeveel stappen scheiden de twee mensen die het verst uit elkaar liggen? Strang telt zijn eigen afstand tot de toenmalige president als twee, dus die van zijn studenten is hoogstens drie (pagina's 19–21). "Six degrees of separation" (zes stappen afstand) is het populaire antwoord, en een paar kanten die een kortere weg vormen, brengen de afstanden drastisch omlaag: een kleine wereld (small world; pagina 20). Het web, met websites als knopen en links als kanten, is nog zo'n graaf (pagina 21). De lineaire algebra van grafen is het onderwerp van het volgende college (pagina 20).
+
+<WorkedExample title="Matrixruimten en rang één, zelf uitgewerkt">
+<Problem>
+(a) Noem in de ruimte van de $2 \times 2$-matrices $T$ de verzameling matrices met spoor (trace; de som van de elementen op de diagonaal) 0, en $S$ die van de symmetrische matrices. Bepaal de dimensies van $T$, $S$, $T \text{ doorsnede } S$ en $T + S$. (b) Schrijf $\begin{pmatrix} 2 & -1 & 3 \\ -4 & 2 & -6 \\ 6 & -3 & 9 \end{pmatrix}$ als $uv^T$.
+</Problem>
+<Step title="(a) $T$ en $S$">
+$T$: matrices $\begin{pmatrix} a & b \\ c & -a \end{pmatrix}$, drie vrije getallen, dus $\text{dim}\, T = 3$. $S$: $\begin{pmatrix} a & b \\ b & d \end{pmatrix}$, ook 3.
+</Step>
+<Step title="(a) Doorsnede en som">
+$T \text{ doorsnede } S$: $\begin{pmatrix} a & b \\ b & -a \end{pmatrix}$, dimensie 2. Dan is $\text{dim}(T + S) = 3 + 3 - 2 = 4$: alle $2 \times 2$-matrices.
+</Step>
+<Step title="(b) Kolom maal rij">
+Rij 2 en rij 3 zijn $-2$ en $3$ keer rij 1, dus $u = (1, -2, 3)$ en $v = (2, -1, 3)$. De rang is 1.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Matrices en functies kunnen vectoren zijn: basis en dimensie werken op dezelfde manier. $\text{dim}\, M = 9$ voor $3 \times 3$-matrices, 6 voor de symmetrische en voor de bovendriehoeksmatrices, 3 voor de diagonaalmatrices.
+- $\text{dim}\, S + \text{dim}\, U = \text{dim}(S \text{ doorsnede } U) + \text{dim}(S + U)$.
+- De oplossingen van $y'' + y = 0$ hebben de basis $\cos x$, $\sin x$: dimensie 2.
+- Rang één betekent $A = uv^T$; matrices van rang één bouwen alle matrices op, maar vormen geen deelruimte.
+- De nuldeelruimte heeft dimensie 0. Grafen van knopen en kanten komen hierna.
