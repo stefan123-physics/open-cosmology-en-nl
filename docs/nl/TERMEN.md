@@ -3687,6 +3687,27 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | stable critical point | het stabiele kritieke punt | | 8-04-problem-set-8 |
 | over a well (passing above it) | boven de put | | resonant-transmission |
 
+## Additions (Account A, 2026-12-04, 8.04 Lectures 18 to 23 and Problem Set 9)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| target (scattering) | de trefplaat | never "het doel" | phase-shifts-time-delay |
+| free transit time; time delay | de vrije doorlooptijd; de tijdvertraging | | phase-shifts-time-delay |
+| finite range; canonical solution | de eindige dracht; de kanonieke oplossing | | phase-shifts-time-delay |
+| well strength | de sterkte van de put | | 8-04-problem-set-9 |
+| near (a resonance, a value) | rond; in de buurt van | not "bij" | levinson-resonances-breit-wigner |
+| causality; lifetime; pole; mass shell | de causaliteit; de levensduur; de pool; de massaschil | | levinson-resonances-breit-wigner |
+| analytic continuation; jump condition | de analytische voortzetting; de sprongvoorwaarde | | 8-04-problem-set-9 |
+| definite (parity, value) | welbepaald | "bepaald" reads as "a certain" | angular-momentum-central-potentials |
+| script letter | een schrijfletter (V, ℓ, N) | never "sierletter" | angular-momentum-central-potentials |
+| unit-free | zonder eenheid | not "zonder eenheden" | phase-shifts-time-delay |
+| joint eigenstates | de gemeenschappelijke eigentoestanden | | spherical-harmonics-radial-equation |
+| half-line | de halve lijn | "de halfrechte" only for a ray | spherical-harmonics-radial-equation |
+| two-body / two-particle problem | het tweedeeltjesprobleem | | spherical-harmonics-radial-equation |
+| angular momentum number; radial probability density | het impulsmomentgetal; de radiale kansdichtheid | | hydrogen-atom |
+| relative position | de relatieve plaats | | hydrogen-atom |
+| peel off (a factor) | afpellen | | hydrogen-atom |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.

@@ -1,0 +1,1435 @@
+---
+translatedFrom: "630364506f2b"
+status: reviewed
+title: "Opgavenset 9: Stationaire fase, faseverschuivingen en de stelling van Levinson, en impulsmoment"
+summary: "Zes opgaven. Een numerieke test van de benadering van de stationaire fase op een Gaussische integraal; de faseverschuiving van een put tegen een wand, gevolgd van energie nul tot hoge energie om de stelling van Levinson te toetsen; de faseverschuivingen van een trede en van een deltafunctie voor een wand, met hun resonanties en tijdvertragingen; de commutatoren van de impulsmomentcomponent Lz met plaatsen en impulsen; en de operatoren van het impulsmoment geschreven in bolcoördinaten."
+---
+
+Deze set oefent drie lessen: [faseverschuivingen en tijdvertraging](/courses/8-04/phase-shifts-time-delay) (phase shifts, time delay), [de stelling van Levinson en resonanties](/courses/8-04/levinson-resonances-breit-wigner) (Levinson's theorem, resonances) en [centrale potentialen en impulsmoment](/courses/8-04/angular-momentum-central-potentials) (central potentials, angular momentum). Opgave 1 gaat terug naar het argument van de stationaire fase (stationary phase) uit [materiegolven en de groepssnelheid](/courses/8-04/de-broglie-waves-group-velocity) (group velocity). De opgaven volgen Problem Set 9 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier hebben wij zelf geschreven.
+
+Een paar dingen verschillen van het blad van MIT. De leesopdracht ervan is weggelaten. MIT vraagt om grafieken en numerieke integralen gemaakt met Mathematica: elk hulpmiddel is goed (Python, een rekenblad, een online grafiekprogramma), en de grafieken op deze pagina zijn uit formules getekend. Voor de grafieken van Opgave 2 stelt het blad van MIT voor de arctangens te differentiëren en weer te integreren, en het vraagt om een eenvoudiger manier: de uitwerking hier geeft er een, een formule voor de continue faseverschuiving, en controleert die met de route van MIT. Sommige antwoordvakken zijn onze toevoeging, en die zijn als zodanig gemarkeerd: de helling bij lage energie in Opgave 2(a), de twee getallen van Opgave 3(c), de amplitude in Opgave 4(a) en het vak van Opgave 6(c). De pagina's van het blad zijn genummerd: "p. 1" tot en met "p. 4" hieronder zijn de gedrukte paginanummers.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de marge die ernaast staat. Een formulevak neemt gewone tekst aan, bijvoorbeeld `hbar*k^2/(2*m)`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Het behandelt die letters als onafhankelijk, dus waar twee ervan samenhangen (zoals $k$ en $k'$ via de energie), zegt de opgave welke letters je moet gebruiken. Schrijf de symbolen precies zoals het vak ze noemt: `u` staat voor $ka$, `z0` voor $z_0$, `kp` voor $k'$, `kappa` voor $\kappa$, `lam` voor $\lambda$, `theta` voor $\theta$, `phi` voor $\phi$, en `px`, `py` voor $\hat p_x$, $\hat p_y$. De vakken kennen `sin`, `cos`, `tan`, `tanh`, `sqrt` en `exp`, maar niet `cot` of `coth`: typ `1/tan(...)` en `1/tanh(...)`.
+
+MIT geeft de punten per opgave. De verdelingen over de onderdelen zijn van ons. Onderdelen waarin je iets moet aantonen of uitleggen, hebben geen vak, of alleen een klein vak: open de uitwerking en kijk je werk zelf na. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de lessen. In Opgaven 2 tot en met 4 is de letter $m$ de massa van het deeltje. In Opgave 5 is ze het gehele getal in de eigenwaarde (eigenvalue) $\hbar m$ van $\hat L_z$, zoals in de les. De letter $\phi$ is de fase van de integrand in Opgave 1 en de hoek rond de $z$-as in Opgave 6. Er zijn geen natuurconstanten nodig: elk antwoord is een formule of een zuiver getal. Waar een uitwerking alleen "aantekeningen" zegt, zijn de collegeaantekeningen bedoeld van de les die de opgave oefent: hoofdstuk 18 in Opgaven 2 tot en met 4 en de aantekeningen van de colleges 20 en 21 in Opgaven 5 en 6. Andere hoofdstukken worden genoemd.
+
+## Opgave 1
+
+<Exercise id="p1" title="Een numerieke test van de stationaire fase" points={10} mit="Problem 1">
+
+De stationaire fase vertelde ons waar de top van een golfpakket (wave packet) ligt, en hoe die beweegt. Hetzelfde idee kan ook de waarde van een integraal geven. Neem een smalle Gaussische functie (Gaussian) met een piek bij $x = 2$, vermenigvuldigd met een fasefactor (phase factor):
+
+<Formula label="Een Gaussische functie geïntegreerd tegen een fasefactor" tex="f(\lambda) = \int_{-\infty}^{\infty}dx\;e^{-100(x - 2)^2}\,e^{i\phi(\lambda, x)}, \qquad \phi(\lambda, x) = 50\left(x - \frac{1}{32}\,\lambda\,x^4\right)" cite="mit" at="Problem 1, p. 1" />
+
+met $\lambda$ een reëel getal. Het doel is te bevestigen dat $|f(\lambda)|$ het grootst is bij de waarde $\lambda_*$ die de stationaire fase kiest, en de waarde van $f(\lambda_*)$ op drie manieren te bepalen.
+
+<Part label="a" points={2}>
+
+Wat is de breedte $\Delta$ van de Gaussische functie op de helft van haar maximum? Dat wil zeggen: wat is de grootste $\Delta$ waarvoor de Gaussische functie minstens de helft van haar maximum is voor alle $x$ met $|x - 2| \le \frac12\Delta$? Als je de integraal numeriek zou moeten uitrekenen, zou het dan veilig zijn alleen van $x = 1$ tot $x = 3$ te integreren? Leg uit.
+
+<Hint>
+
+Stel $e^{-100(x - 2)^2} = \frac12$ en los op naar $x - 2$. De breedte is twee keer die afstand.
+
+</Hint>
+
+<Hint>
+
+Reken voor de tweede vraag de grootte van de Gaussische functie bij $x = 1$ en $x = 3$ uit. De fasefactor heeft overal grootte 1.
+
+</Hint>
+
+<Answer id="p1-width" label="$\Delta =$" value="0.1665" tolerance="1%" calc="p1-width" />
+
+<Answer id="p1-safe" label="Integreren van 1 tot 3 is" choices={["veilig: bij x = 1 en x = 3 is de Gaussische functie gedaald tot ongeveer 10⁻⁴³ of minder, en de fasefactor heeft grootte 1", "alleen veilig voor λ = 0: voor andere λ groeit de fasefactor met x", "niet veilig: het bereik van 1 tot 3 is maar ongeveer twee keer de breedte Δ", "niet veilig: de fase oscilleert steeds sneller bij grote x, dus de verre staarten tellen op"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De breedte volgt uit één logaritme. Of het bereik veilig is, hangt af van hoe klein de integrand erbuiten is.
+
+<Step title="De breedte">
+
+De Gaussische functie daalt tot de helft van haar maximum waar $100(x - 2)^2 = \ln 2$, dus op een afstand $\sqrt{\ln 2}/10 = 0.0833$ van de piek, aan beide kanten:
+
+<Formula label="Breedte van de Gaussische functie op halve hoogte" tex="\Delta = 2\,\frac{\sqrt{\ln 2}}{10} = 0.1665" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Het bereik van 1 tot 3">
+
+Bij $x = 1$ en bij $x = 3$ is de Gaussische functie $e^{-100} \approx 3.7\times10^{-44}$, en daarbuiten daalt ze verder. De fasefactor $e^{i\phi}$ heeft grootte 1 voor elke reële $x$ en $\lambda$, dus hij kan de staarten niet groter maken. Wat wordt afgesneden, ligt ver onder de afrondingsfout van elke computer: het bereik is veilig. Het zou zelfs veel korter kunnen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het bereik van 1 tot 3 is ongeveer 12 keer de breedte $\Delta$. De Gaussische functie is smal, en daardoor werkt de opgave: alleen het gedrag van de fase dicht bij $x = 2$ kan ertoe doen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Gebruik de stationaire fase om de kritieke waarde $\lambda_*$ van $\lambda$ te bepalen, waarvoor $f(\lambda)$ de grootste absolute waarde zou moeten hebben. Schrijf voor die waarde $\phi(\lambda_*, x)$ als een ontwikkeling van Taylor (Taylor expansion) rond $x = 2$, tot en met de term die kwadratisch is in $(x - 2)$.
+
+<Hint>
+
+De Gaussische functie laat alleen het gebied rond $x = 2$ bijdragen. De bijdragen tellen het best op als de fase daar in eerste orde niet verandert: $\partial\phi/\partial x = 0$ bij $x = 2$.
+
+</Hint>
+
+<Hint>
+
+Voor de ontwikkeling heb je $\phi$, $\partial\phi/\partial x$ en $\partial^2\phi/\partial x^2$ bij $x = 2$ nodig, met $\lambda = \lambda_*$.
+
+</Hint>
+
+<Answer id="p1-lam" label="$\lambda_* =$" value="1" tolerance="1%" calc="p1-lam" />
+
+<Answer id="p1-taylor" label="$\phi(\lambda_*, x) \simeq$" expr="75 - 37.5*(x - 2)^2"
+  vars={{ x: [1.5, 2.5] }}
+  mistakes={[
+    { expr: "75 - 75*(x - 2)^2", hint: "De tweede afgeleide bij x = 2 is −75, maar de term van Taylor is de helft daarvan maal (x − 2)²." },
+    { expr: "100 - 37.5*(x - 2)^2", hint: "Controleer de constante: die is de hele fase bij x = 2, met beide termen: 50(2 − 16/32)." },
+    { expr: "75 + 37.5*(x - 2)^2", hint: "Controleer het teken: de term met x⁴ komt met een minteken in de fase, dus de fase heeft een maximum bij x = 2." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Als de fase snel verandert over de Gaussische functie, oscilleert de integrand en heft hij zichzelf op. De grootte is het grootst als de fase stationair is bij de piek van de Gaussische functie.
+
+<Step title="De kritieke waarde">
+
+<Formula label="Stationaire fase bij de piek van de Gaussische functie" tex="\left.\frac{\partial\phi}{\partial x}\right|_{x = 2} = 50\left(1 - \frac{\lambda\,x^3}{8}\right)_{x = 2} = 50\left(1 - \lambda\right) = 0 \quad\Longrightarrow\quad \lambda_* = 1" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De ontwikkeling">
+
+Met $\lambda = 1$: $\phi(1, 2) = 50\left(2 - \frac{16}{32}\right) = 75$, de eerste afgeleide is nul, en $\partial^2\phi/\partial x^2 = -50\cdot\frac{12x^2}{32} = -75$ bij $x = 2$. Dus
+
+<Formula label="De fase rond de piek, bij de kritieke waarde" tex="\phi(\lambda_*, x) \simeq 75 - \frac{75}{2}\left(x - 2\right)^2 = 75 - 37.5\left(x - 2\right)^2" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $\lambda = 0$ is de fase $50x$, en die doorloopt $50\Delta \approx 8.3$ radialen over de breedte van de Gaussische functie, meer dan een volle omwenteling: sterke uitdoving. Bij $\lambda = 1$ is de lineaire term weg. Onderdeel (e) laat zien hoeveel verschil dat maakt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Wat is de uitslag van de fase $\phi(\lambda_*, x)$ voor $|x - 2| < \frac12\Delta$, dat wil zeggen: hoeveel verandert ze over de breedte van de Gaussische functie? Gebruik de ontwikkeling van onderdeel (b), en geef de uitkomst in eenheden van $\pi$. Ze zou klein genoeg moeten zijn om het verwaarlozen van de verandering van de fase bij de kritieke $\lambda$ een redelijke benadering te maken. Doe dat, en reken de integraal uit die overblijft. De uitkomst is een complex getal: schrijf het als een fasefactor maal een grootte.
+
+<Hint>
+
+De kwadratische term is het grootst aan de rand, $|x - 2| = \frac12\Delta$. Uit onderdeel (a) volgt $\left(\frac12\Delta\right)^2 = \ln 2/100$.
+
+</Hint>
+
+<Hint>
+
+Met de fase vastgezet op haar waarde bij $x = 2$ komt de fasefactor buiten de integraal, en wat overblijft is $\int e^{-100(x - 2)^2}dx$.
+
+</Hint>
+
+<Answer id="p1-exc" label="Uitslag van de fase, in eenheden van $\pi$:" value="0.0827" tolerance="5%" calc="p1-exc" />
+
+<Answer id="p1-mag0" label="Grootte met de fase vastgezet:" value="0.1772" tolerance="1%" calc="p1-mag0" />
+
+<Solution>
+
+**Het idee.** Over de breedte van de Gaussische functie verandert de fase met een klein deel van een halve omwenteling, dus als eerste schatting kun je haar als constant behandelen.
+
+<Step title="De uitslag">
+
+<Formula label="Verandering van de fase over de breedte van de Gaussische functie" tex="37.5\left(\tfrac12\Delta\right)^2 = 37.5\,\frac{\ln 2}{100} = 0.260 = 0.0827\,\pi" cite="mit" at="Problem 1(c), p. 1 (our own solution)" />
+
+Dit is een twaalfde van $\pi$. (Met de volledige fase, niet alleen haar kwadratische term, is de verandering 0,253 aan de ene kant van de piek en 0,267 aan de andere. Het vak accepteert die waarden ook.)
+
+</Step>
+
+<Step title="De integraal met de fase vastgezet">
+
+<Formula label="Eerste schatting: constante fase" tex="f(\lambda_*) \simeq e^{75i}\int_{-\infty}^{\infty}dx\;e^{-100(x - 2)^2} = e^{75i}\sqrt{\frac{\pi}{100}} = 0.1772\;e^{75i}" cite="mit" at="Problem 1(c), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De grootte is de oppervlakte onder de Gaussische functie, de grootste waarde die $|f|$ ooit zou kunnen hebben: helemaal geen uitdoving. De fase van 75 radialen is twaalf volle omwentelingen min 0,398 radialen, dus de fasefactor kun je ook schrijven als $e^{-0.398i}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Houd nu de kwadratische term van de fase en reken de integraal exact uit. Schrijf de uitkomst als een fasefactor maal een grootte.
+
+Geef in het tweede vak de fase als het getal dat bij 75 moet worden opgeteld, in radialen.
+
+<Hint>
+
+De integraal is nog steeds een Gaussische integraal, $\int e^{-c\,(x - 2)^2}dx = \sqrt{\pi/c}$, nu met een complex getal $c$. De formule geldt zolang het reële deel van $c$ positief is.
+
+</Hint>
+
+<Hint>
+
+Schrijf $c$ in de poolvorm, $c = |c|\,e^{i\gamma}$. Dan is $\sqrt{\pi/c} = \sqrt{\pi/|c|}\;e^{-i\gamma/2}$.
+
+</Hint>
+
+<Answer id="p1-mag2" label="Grootte:" value="0.1715" tolerance="1%" calc="p1-mag2" />
+
+<Answer id="p1-ph2" label="Fase $= 75\; +$" value="-0.179" tolerance="2%" calc="p1-ph2" />
+
+<Solution>
+
+**Het idee.** Een kwadratische fase maakt van de reële Gaussische functie een Gaussische functie met een complexe coëfficiënt, en die kun je nog steeds in gesloten vorm integreren.
+
+<Step title="De integraal">
+
+<Formula label="Tweede schatting: kwadratische fase" tex="f(\lambda_*) \simeq e^{75i}\int_{-\infty}^{\infty}dx\;e^{-(100 + 37.5i)(x - 2)^2} = e^{75i}\sqrt{\frac{\pi}{100 + 37.5i}}" cite="mit" at="Problem 1(d), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Fase en grootte">
+
+De complexe coëfficiënt heeft de grootte $\sqrt{100^2 + 37.5^2} = 106.8$ en de hoek $\tan^{-1}0.375 = 0.359$. De wortel halveert de hoek:
+
+<Formula label="Tweede schatting als een fase maal een grootte" tex="f(\lambda_*) \simeq \sqrt{\frac{\pi}{106.8}}\;e^{i\left(75 - 0.179\right)} = 0.1715\;e^{74.82i}" cite="mit" at="Problem 1(d), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Als je de 37,5 op nul zet, komt de uitkomst van onderdeel (c) terug. De kromming van de fase verlaagt de grootte met 3,2% en draait de fase 0,179 radialen terug, ongeveer 10 graden: kleine correcties, zoals de kleine uitslag van onderdeel (c) beloofde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={2}>
+
+Reken de integraal numeriek uit als functie van $\lambda$ voor $\lambda$ tussen 0 en 1, en zet $|f(\lambda)|$ in een grafiek. Wat is de waarde van $f(\lambda)$ bij de kritieke $\lambda$? Vergelijk die met de twee schattingen. Welke $\lambda$ geeft de grootste $|f(\lambda)|$? (Kijk ook een beetje voorbij $\lambda = 1$.)
+
+<Hint>
+
+Integreer het reële deel, $e^{-100(x - 2)^2}\cos\phi$, en het imaginaire deel, $e^{-100(x - 2)^2}\sin\phi$, apart. Een eenvoudige som met stappen van 0,02 in $x$ van 1,6 tot 2,4 is al heel nauwkeurig, omdat de integrand glad is en aan beide uiteinden verwaarloosbaar klein wordt.
+
+</Hint>
+
+<Hint>
+
+Maak voor de grootste $|f|$ een tabel in stappen van 0,001 in $\lambda$ rond de kritieke waarde.
+
+</Hint>
+
+<Answer id="p1-num" label="Numeriek is $|f(\lambda_*)| =$" value="0.1715" tolerance="0.5%" calc="p1-num" />
+
+<Answer id="p1-max" label="$|f|$ is het grootst bij $\lambda =$" value="0.992" tolerance="0.5%" calc="p1-max" />
+
+<Solution>
+
+**Het idee.** De numerieke integraal houdt elke term van de fase, dus ze toetst beide schattingen, en ze laat zien hoe scherp de stationaire fase $\lambda_*$ uitkiest.
+
+<Step title="De waarde bij de kritieke $\lambda$">
+
+Het reële en het imaginaire deel numeriek integreren bij $\lambda = 1$ geeft:
+
+<Formula label="Numerieke waarde bij de kritieke $\lambda$" tex="f(\lambda_*) = 0.14367 - 0.09363\,i = 0.17149\;e^{-0.5776i}" cite="mit" at="Problem 1(e), p. 1 (our own solution)" />
+
+De schatting van onderdeel (d), $0.1715\,e^{74.82i}$, is hetzelfde getal tot op de getoonde cijfers: 74,82 radialen is twaalf volle omwentelingen min 0,578. Haar grootte, 0,17151, verschilt ongeveer één op 10 000 van de numerieke. De ruwere schatting van onderdeel (c) is 3,4% te groot in grootte, en haar fase zit er 0,18 radialen naast.
+
+</Step>
+
+<Step title="De grafiek">
+
+<Plot variable="L" domain={[0, 1.3]} range={[0, 0.2]} xLabel="λ" yLabel="|f(λ)|"
+  curves={[
+    { expr: "abs(sum(map(-0.4:0.02:0.4, g(t) = 0.02*exp(-100*t^2 + i*50*((2 + t) - L*(2 + t)^4/32)))))", label: "numeriek" },
+    { expr: "sqrt(pi)/(10000 + 1406.25*L^2)^(1/4)*exp(-62500*(1 - L)^2/(10000 + 1406.25*L^2))", label: "kwadratische fase", dash: true }
+  ]}
+  points={[{ x: 1, y: 0.1715, label: "λ* = 1" }]}
+  caption="Berekend uit de integraal zelf: de doorgetrokken kromme is de som van de integrand over $x$ van 1,6 tot 2,4 in stappen van 0,02, voor elke $\lambda$. De gestreepte kromme is de gesloten formule hieronder, die de fase voor elke $\lambda$ tot de tweede orde rond $x = 2$ ontwikkelt. De twee liggen op elkaar. De grootte is heel klein bij $\lambda = 0$ en klimt tot haar maximum vlak bij de kritieke waarde $\lambda_* = 1$." />
+
+Enkele waarden van de doorgetrokken kromme:
+
+| $\lambda$ | 0 | 0,25 | 0,5 | 0,75 | 0,9 | 1 |
+|---|---|---|---|---|---|---|
+| grootte van $f(\lambda)$ | 0,00034 | 0,0054 | 0,0389 | 0,1218 | 0,1636 | 0,1715 |
+
+Bij $\lambda = 0$ is de grootte 500 keer kleiner dan bij $\lambda = 1$: door de fase $50x$ heft de integrand zichzelf bijna volledig op.
+
+</Step>
+
+<Step title="De grootste absolute waarde">
+
+Een fijne tabel rond de top geeft het maximum bij $\lambda = 0.992$, waar $|f| = 0.17156$. Dat ligt minder dan 1% van $\lambda_* = 1$ af, en de kromme is daar zo vlak dat $|f(1)|$ maar 0,04% lager is. De stationaire fase vindt de piek.
+
+</Step>
+
+<Step title="Waarom het maximum iets onder 1 ligt">
+
+Deze stap is onze toevoeging. Ontwikkel de fase voor elke $\lambda$ tot de tweede orde rond $x = 2$: de helling daar is $50(1 - \lambda)$ en de krommingsterm is $-37.5\,\lambda\,(x - 2)^2$. De Gaussische integraal met een lineaire term, $\int e^{-ct^2 + ibt}\,dt = \sqrt{\pi/c}\;e^{-b^2/(4c)}$, geeft dan
+
+<Formula label="Grootte met de fase tot de tweede orde ontwikkeld" tex="\left|f(\lambda)\right| \simeq \frac{\sqrt\pi}{\left(100^2 + \left(37.5\,\lambda\right)^2\right)^{1/4}}\;\exp\left(-\frac{62500\left(1 - \lambda\right)^2}{100^2 + \left(37.5\,\lambda\right)^2}\right)" cite="mit" at="Problem 1(e), p. 1 (our own solution)" />
+
+de gestreepte kromme van de grafiek. De exponentiële functie is het effect van de stationaire fase: ze is het grootst bij $\lambda = 1$ en drukt de grootte aan beide kanten omlaag. De factor ervoor groeit langzaam als $\lambda$ daalt, omdat een kleinere $\lambda$ minder kromming van de fase betekent. Dat trekt het maximum iets onder 1.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $\lambda = 1$ is de formule van de vorige stap de schatting van onderdeel (d). Bij $\lambda = 0.5$ geeft ze 0,03884, tegen 0,03887 uit de numerieke integraal.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De stelling van Levinson toetsen in een voorbeeld" points={10} mit="Problem 2">
+
+Neem de aantrekkende put (well) tegen een wand (wall) uit de les: $V(x) = -V_0$ voor $0 < x < a$, $V(x) = 0$ voor $x > a$, en $V(x) = \infty$ voor $x < 0$. Zijn faseverschuiving $\delta(E)$ werd in het college gevonden:
+
+<Formula label="Faseverschuiving van de put tegen een wand" tex="\tan\delta = \frac{1 - \frac{k'}{k}\cot k'a\,\tan ka}{\tan ka + \frac{k'}{k}\cot k'a}, \qquad k^2 = \frac{2mE}{\hbar^2}, \quad k'^2 = \frac{2m\left(E + V_0\right)}{\hbar^2}, \quad z_0^2 = \frac{2mV_0a^2}{\hbar^2}" cite="mit" at="Problem 2, p. 2" />
+
+(Het is vergelijking (1.31) van de collegeaantekeningen, pagina 6, omgekeerd.)
+
+<Part label="a" points={2}>
+
+Als de energie $E$ naar nul gaat, gaat $ka \to 0$. Wat gebeurt er met $k'a$? Laat zien dat $\tan\delta$ naar nul gaat, zodat we $\delta \to 0$ mogen nemen als $ka \to 0$.
+
+Het tweede vak is onze toevoeging: voor kleine $ka$ is $\tan\delta \simeq ka$ maal een getal dat van $z_0$ afhangt. Geef dat getal.
+
+<Hint>
+
+$(k'a)^2 = (ka)^2 + z_0^2$.
+
+</Hint>
+
+<Hint>
+
+Gebruik voor kleine $ka$ dat $\tan ka \simeq ka$. Welke termen in de teller en in de noemer blijven eindig, en welke groeien als $1/ka$?
+
+</Hint>
+
+<Answer id="p2-ka" label="$k'a \to$" expr="z0"
+  vars={{ z0: [0.5, 5] }}
+  names={{ z0: "z_0" }}
+  mistakes={[
+    { expr: "0", hint: "Binnen de put houdt het deeltje de kinetische energie V₀, ook als E naar nul gaat." },
+    { expr: "z0^2", hint: "z₀² is de limiet van (k′a)². Neem de wortel." }
+  ]} />
+
+<Answer id="p2-slope" label="$\tan\delta \simeq ka\;\times$" expr="tan(z0)/z0 - 1"
+  vars={{ z0: [0.3, 1.3] }}
+  names={{ z0: "z_0" }}
+  mistakes={[
+    { expr: "1 - tan(z0)/z0", hint: "Controleer het teken. Voor een ondiepe put is tan z₀ groter dan z₀, en een aantrekkende put trekt de golf naar binnen: δ is positief." },
+    { expr: "z0/tan(z0) - 1", hint: "Dat is min de teller, 1 − z₀ cot z₀. Die moet nog gedeeld worden door de grote term van de noemer, z₀ cot z₀ / ka." },
+    { expr: "tan(z0)/z0", hint: "De teller is 1 − z₀ cot z₀, niet 1: de tweede term van de teller blijft eindig als ka naar nul gaat." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bij energie nul wordt de golf buiten de put oneindig lang, terwijl ze binnen de put een eindige golflengte (wavelength) houdt. Dat verschil stuurt één term van de noemer naar oneindig.
+
+<Step title="Het golfgetal binnen">
+
+Uit de definities volgt $(k'a)^2 = (ka)^2 + z_0^2$ (aantekeningen, pagina 6, vergelijking (1.33)), dus $k'a \to z_0$.
+
+</Step>
+
+<Step title="De limiet van $\tan\delta$">
+
+Voor kleine $ka$ is $\tan ka \simeq ka$ en $\frac{k'}{k} = \frac{k'a}{ka} \simeq \frac{z_0}{ka}$. In de teller vallen de twee factoren $ka$ tegen elkaar weg. In de noemer groeit de tweede term als $1/ka$:
+
+<Formula label="De faseverschuiving bij lage energie" tex="\tan\delta \simeq \frac{1 - z_0\cot z_0}{ka + \dfrac{z_0\cot z_0}{ka}} \simeq ka\;\frac{1 - z_0\cot z_0}{z_0\cot z_0} = ka\left(\frac{\tan z_0}{z_0} - 1\right) \to 0" cite="mit" at="Problem 2(a), p. 2 (our own solution)" />
+
+Een faseverschuiving ligt alleen vast op veelvouden van $\pi$ na (aantekeningen, pagina 3, onder vergelijking (1.8)). Omdat $\tan\delta \to 0$, mogen we $\delta = 0$ kiezen bij energie nul, en $\delta$ vanaf daar continu volgen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor een heel ondiepe put is $\tan z_0/z_0 - 1 \simeq z_0^2/3$ klein en positief: een zwakke aantrekking trekt de golf een beetje naar binnen, zoals volgens de les een positieve $\delta$ doet. Het argument werkt niet als $\cot z_0 = 0$, dus voor $z_0 = \frac{\pi}{2}, \frac{3\pi}{2}, \dots$: dan is de tweede term van de noemer niet meer groot (hij is ongeveer $-ka/2$), de noemer is ongeveer $ka/2$, en $\tan\delta \simeq 2/ka$ gaat naar oneindig, dus $\delta$ nadert $\frac{\pi}{2}$ in plaats van 0. Dat zijn precies de diepten waarbij de put op het punt staat een nieuwe gebonden toestand (bound state) te krijgen. Onderdeel (d) blijft daar ver van.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Wat is de limiet van $\tan\delta$ als $E \to \infty$? Leg uitgebreid uit.
+
+<Hint>
+
+Bij hoge energie gaat $k'/k \to 1$. Maar $\tan ka$ en $\cot k'a$ blijven oscilleren, dus bekijk de termen niet één voor één. Vermenigvuldig teller en noemer met $ka\,\cos ka\,\sin k'a$ en verzamel sinussen en cosinussen van $k'a - ka$.
+
+</Hint>
+
+<Hint>
+
+Hoe groot is $k'a - ka$ bij hoge energie? Gebruik $(k'a)^2 - (ka)^2 = z_0^2$.
+
+</Hint>
+
+<Answer id="p2-inf" label="Voor $E \to \infty$ geldt voor $\tan\delta$:" choices={["ze gaat naar 0, en neemt af als z₀²/(2ka)", "ze gaat naar 0, en neemt exponentieel af in ka", "ze heeft geen limiet: tan ka en cot k′a blijven oscilleren", "ze gaat naar −tan z₀"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Bij hoge energie is de put een kleine correctie: de golf binnen is bijna de golf buiten. De faseverschuiving is de kleine extra fase die de golf oploopt bij het oversteken van de put.
+
+<Step title="Een vorm zonder polen">
+
+Schrijf $u = ka$ en $w = k'a$. Vermenigvuldig teller en noemer met $u\cos u\,\sin w$:
+
+<Formula label="De faseverschuiving geschreven met sinussen en cosinussen" tex="\tan\delta = \frac{u\cos u\,\sin w - w\sin u\,\cos w}{u\sin u\,\sin w + w\cos u\,\cos w} = \frac{u\sin\left(w - u\right) - \left(w - u\right)\sin u\,\cos w}{w\cos\left(w - u\right) - \left(w - u\right)\sin u\,\sin w}" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De limiet">
+
+Omdat $w^2 - u^2 = z_0^2$, gaat het verschil $w - u = z_0^2/(w + u) \simeq z_0^2/(2u)$ naar nul. Dan gaat de teller naar $u\cdot\frac{z_0^2}{2u} = \frac{z_0^2}{2}$, een vast getal (de tweede term ervan valt weg), terwijl de noemer groeit als $w \simeq u$:
+
+<Formula label="De faseverschuiving bij hoge energie" tex="\tan\delta \simeq \frac{z_0^2}{2\,ka} \to 0 \qquad (E \to \infty)" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+De afzonderlijke termen $\tan ka$ en $\cot k'a$ van de oorspronkelijke formule hebben geen limiet, maar ze worden samen oneindig en hun effecten heffen elkaar op.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De limiet zegt dat $\delta \simeq k'a - ka$, op een veelvoud van $\pi$ na: de extra fase die een snellere golf oploopt over de breedte $a$ van de put. Voor $z_0 = 2$ en $ka = 200$ geeft de volledige formule $\tan\delta = 0.01002$, en $z_0^2/(2ka) = 0.01$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Noem $u \equiv ka$ en schrijf $\tan\delta$ als functie van $u$ en $z_0$:
+
+<Formula label="De faseverschuiving als functie van $u$" tex="\tan\delta = f(u; z_0) \quad\Longrightarrow\quad \delta = \tan^{-1}\left[f(u; z_0)\right]" cite="mit" at="Problem 2(c), p. 2" />
+
+Bepaal de functie $f(u; z_0)$. (Ze heeft niets te maken met de $f(\lambda)$ van Opgave 1.)
+
+<Hint>
+
+Alleen $ka$, $k'a$ en de verhouding $k'/k = k'a/ka$ komen voor. Vervang $k'a$ door zijn uitdrukking in $u$ en $z_0$.
+
+</Hint>
+
+<Answer id="p2-f" label="$f(u; z_0) =$" expr="(1 - sqrt(z0^2 + u^2)*tan(u)/(u*tan(sqrt(z0^2 + u^2))))/(tan(u) + sqrt(z0^2 + u^2)/(u*tan(sqrt(z0^2 + u^2))))"
+  vars={{ u: [0.2, 0.45], z0: [0.5, 1] }}
+  names={{ z0: "z_0" }}
+  mistakes={[
+    { expr: "(tan(u) + sqrt(z0^2 + u^2)/(u*tan(sqrt(z0^2 + u^2))))/(1 - sqrt(z0^2 + u^2)*tan(u)/(u*tan(sqrt(z0^2 + u^2))))", hint: "Dat is cot δ, de vorm van de collegeaantekeningen. De vraag is naar tan δ." },
+    { expr: "(1 - sqrt(z0^2 - u^2)*tan(u)/(u*tan(sqrt(z0^2 - u^2))))/(tan(u) + sqrt(z0^2 - u^2)/(u*tan(sqrt(z0^2 - u^2))))", hint: "Binnen de put is de kinetische energie E + V₀, dus (k′a)² = z₀² + u², met een plusteken." },
+    { expr: "(1 - z0*tan(u)/(u*tan(z0)))/(tan(u) + z0/(u*tan(z0)))", hint: "k′a is alleen bij energie nul gelijk aan z₀. In het algemeen is (k′a)² = z₀² + u²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In eenheden van $1/a$ zijn de twee golfgetallen (wavenumbers) $u$ en $\sqrt{z_0^2 + u^2}$, en verder blijft er niets in de formule over.
+
+<Step title="De functie">
+
+Met $k'a = \sqrt{z_0^2 + u^2}$ en $k'/k = \sqrt{z_0^2 + u^2}/u$:
+
+<Formula label="De functie $f$" tex="f(u; z_0) = \frac{1 - \dfrac{\sqrt{z_0^2 + u^2}}{u}\,\cot\sqrt{z_0^2 + u^2}\;\tan u}{\tan u + \dfrac{\sqrt{z_0^2 + u^2}}{u}\,\cot\sqrt{z_0^2 + u^2}}" cite="mit" at="Problem 2(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De vorm van onderdeel (b) met $w = \sqrt{z_0^2 + u^2}$ is dezelfde functie, en het vak accepteert die ook. Voor $z_0 = 0$ zijn de twee golfgetallen gelijk en is $f = \frac{1 - \cot u\tan u}{\tan u + \cot u} = 0$: geen put, geen faseverschuiving.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+De arctangens van een computer geeft alleen waarden tussen $-\frac{\pi}{2}$ en $\frac{\pi}{2}$, dus een grafiek van $\tan^{-1}f$ heeft sprongen waar de echte faseverschuiving continu is. Het blad van MIT geeft een manier door om dat te omzeilen (voorgesteld door W. Taylor): differentieer de arctangens en integreer hem weer. Omdat $\delta = 0$ bij $u = 0$,
+
+<Formula label="De continue faseverschuiving als integraal" tex="\delta(u; z_0) = \int_0^u du'\,\frac{d}{du'}\tan^{-1}\left[f(u'; z_0)\right]" cite="mit" at="Problem 2, p. 2" />
+
+Het blad voegt eraan toe: als je een eenvoudiger manier vindt, laat het ons weten. De uitwerking van onderdeel (d) biedt er een.
+
+<Part label="d" points={4}>
+
+Zet de faseverschuiving $\delta(u; z_0)$ in een grafiek als functie van $u$ voor $z_0 = 2$, $5$ en $9$: voor $z_0 = 2$ tot $u = 15$, voor $z_0 = 5$ tot $u = 20$ en voor $z_0 = 9$ tot $u = 30$. Leg in elk geval uit hoe de uitkomst klopt met de stelling van Levinson, en geef aan hoe dicht $\delta$ bij de grootste $u$ ligt bij de waarde die je voor $\delta(E = \infty)$ verwacht.
+
+Geef in de vakken voor elke $z_0$ de afstand tussen $\delta$ bij de grootste $u$ en de verwachte $\delta(\infty)$, in radialen, en voor $z_0 = 5$ het aantal gebonden toestanden.
+
+<Hint>
+
+De afgeleide van $\tan^{-1}f$ is $f'/(1 + f^2)$, en die heeft geen sprongen. Integreer haar numeriek van 0 tot $u$. Of reken $\tan^{-1}f$ uit op een fijn rooster in $u$ en tel bij elke sprong $\pi$ of $-\pi$ op.
+
+</Hint>
+
+<Hint>
+
+De stelling van Levinson heeft het aantal gebonden toestanden nodig. Met de wand bij $x = 0$ zijn de gebonden toestanden van deze put de oneven gebonden toestanden van een eindig diepe rechthoekige put (finite square well) met breedte $2a$. Hoe diep moet die put zijn om er één, twee, drie te hebben?
+
+</Hint>
+
+<Hint>
+
+Onderdeel (b) vertelt je hoe $\delta$ haar eindwaarde nadert.
+
+</Hint>
+
+<Answer id="p2-gap2" label="$z_0 = 2$: $\delta(15) - \delta(\infty) =$" value="0.137" tolerance="0.5%" calc="p2-gap2" />
+
+<Answer id="p2-gap5" label="$z_0 = 5$: $\delta(20) - \delta(\infty) =$" value="0.621" tolerance="0.5%" calc="p2-gap5" />
+
+<Answer id="p2-gap9" label="$z_0 = 9$: $\delta(30) - \delta(\infty) =$" value="1.325" tolerance="0.5%" calc="p2-gap9" />
+
+<Answer id="p2-n5" label="Gebonden toestanden voor $z_0 = 5$:" value="2" tolerance="0.1" calc="p2-n5" />
+
+<Solution>
+
+**Het idee.** De stelling van Levinson zegt dat de faseverschuiving tussen energie nul en oneindige energie met $\pi$ daalt voor elke gebonden toestand. De grafieken moeten dus eindigen bij $-\pi$, $-2\pi$ en $-3\pi$.
+
+<Step title="Een formule voor de continue faseverschuiving">
+
+Ga één stap terug, naar de aansluitvoorwaarde (matching condition) waaruit $\tan\delta$ kwam (aantekeningen, pagina 6, vergelijking (1.28)): $k\cot(ka + \delta) = k'\cot k'a$. Met $w = \sqrt{z_0^2 + u^2}$ luidt die $\tan(u + \delta) = \frac{u}{w}\tan w$. De twee tangensen hebben hetzelfde teken en worden samen oneindig, dus de hoek $u + \delta$ ligt altijd in dezelfde halve omwenteling als $w$. Laat $n(w)$ het gehele getal zijn dat het dichtst bij $w/\pi$ ligt. Dan
+
+<Formula label="De continue faseverschuiving in gesloten vorm" tex="\delta(u; z_0) = -u + \tan^{-1}\left(\frac{u}{w}\tan w\right) + \pi\,n(w) - \pi\,n(z_0), \qquad w = \sqrt{z_0^2 + u^2}" cite="reading1" at="notes p. 6, eq. (1.28), solved for δ (our own solution)" />
+
+Ze is continu: telkens als $w$ een oneven veelvoud van $\frac{\pi}{2}$ passeert, springt de arctangens $\pi$ omlaag en neemt $n(w)$ met één toe. De laatste term maakt $\delta = 0$ bij $u = 0$. Dit is de eenvoudiger manier: geen afgeleide en geen integraal.
+
+</Step>
+
+<Step title="De grafieken">
+
+<Plot variable="u" domain={[0, 30]} range={[-10, 1]} xLabel="u = ka" yLabel="δ"
+  curves={[
+    { expr: "-u + pi*round(sqrt(4 + u^2)/pi) + atan(u/sqrt(4 + u^2)*tan(sqrt(4 + u^2))) - pi*round(2/pi)", label: "z₀ = 2" },
+    { expr: "-u + pi*round(sqrt(25 + u^2)/pi) + atan(u/sqrt(25 + u^2)*tan(sqrt(25 + u^2))) - pi*round(5/pi)", label: "z₀ = 5" },
+    { expr: "-u + pi*round(sqrt(81 + u^2)/pi) + atan(u/sqrt(81 + u^2)*tan(sqrt(81 + u^2))) - pi*round(9/pi)", label: "z₀ = 9" },
+    { expr: "-pi", label: "−π", dash: true },
+    { expr: "-2*pi", label: "−2π", dash: true },
+    { expr: "-3*pi", label: "−3π", dash: true }
+  ]}
+  caption="Berekend uit de gesloten formule hierboven, voor alle drie putten tot $u = 30$. Elke faseverschuiving begint bij 0 en daalt naar een veelvoud van $-\pi$ (gestreept): $-\pi$ voor $z_0 = 2$, $-2\pi$ voor $z_0 = 5$ en $-3\pi$ voor $z_0 = 9$. Ze daalt eerst snel en daarna steeds langzamer, en binnen het getekende bereik blijft ze boven haar eindwaarde." />
+
+</Step>
+
+<Step title="De gebonden toestanden">
+
+Een gebonden toestand van deze potentiaal (potential) moet bij de wand nul zijn. De gebonden toestanden zijn dus de oneven toestanden van de eindig diepe rechthoekige put met breedte $2a$ en dezelfde diepte, en er verschijnt een nieuwe oneven toestand telkens als $z_0$ een oneven veelvoud van $\frac{\pi}{2}$ passeert: bij 1,571; 4,712; 7,854; 10,996. Dat geeft $N_b = 1$ voor $z_0 = 2$, $N_b = 2$ voor $z_0 = 5$ en $N_b = 3$ voor $z_0 = 9$. Het aantal is het gehele getal dat het dichtst bij $z_0/\pi$ ligt, de $n(z_0)$ van de formule.
+
+</Step>
+
+<Step title="De stelling van Levinson">
+
+Voor $u \to \infty$ geeft de formule $\tan^{-1}\left(\frac{u}{w}\tan w\right) + \pi\,n(w) \to w$ en $w - u \to 0$, dus
+
+<Formula label="De uitslag van de faseverschuiving" tex="\delta(\infty) = -\pi\,n(z_0) = -\pi N_b, \qquad N_b = \frac{1}{\pi}\left(\delta(0) - \delta(\infty)\right)" cite="reading2" at="notes p. 1, eq. (1.1)" />
+
+en dat is de stelling van Levinson. De getekende waarden bij de grootste $u$:
+
+| $z_0$ | grootste $u$ | $\delta$ daar | verwachte $\delta(\infty)$ | afstand | $z_0^2/(2u)$ daar |
+|---|---|---|---|---|---|
+| 2 | 15 | −3,005 | $-\pi$ | 0,137 | 0,133 |
+| 5 | 20 | −5,662 | $-2\pi$ | 0,621 | 0,625 |
+| 9 | 30 | −8,100 | $-3\pi$ | 1,325 | 1,350 |
+
+In elk geval is $\delta$ nog niet aangekomen, en de resterende afstand ligt dicht bij de $z_0^2/(2u)$ van onderdeel (b). Ze neemt maar af als $1/u$: voor de diepste put ligt de faseverschuiving zelfs bij $u = 30$ nog 14% van haar volledige uitslag van $-3\pi$ af.
+
+</Step>
+
+<Step title="Controleer de uitkomst: de route van MIT">
+
+Differentiëren van de gesloten formule geeft de gladde functie die de methode van MIT integreert:
+
+<Formula label="Afgeleide van de faseverschuiving" tex="\frac{d\delta}{du} = \frac{\dfrac{u^2}{w^2} + \dfrac{z_0^2}{w^3}\sin w\cos w}{\cos^2w + \dfrac{u^2}{w^2}\sin^2w} - 1" cite="mit" at="Problem 2(d), p. 2 (our own solution)" />
+
+Die numeriek integreren van 0 tot de grootste $u$ geeft dezelfde drie waarden van $\delta$ als de tabel. Bij lage energie laat de grafiek ook onderdeel (a) zien: voor $z_0 = 2$ is de helling $\tan z_0/z_0 - 1$ negatief, en voor $z_0 = 5$ en $9$ ook, dus alle drie krommen beginnen dalend.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Verstrooiing aan een trede en een wand" points={10} mit="Problem 3">
+
+Maak nu van de put een trede (step): een gebied met positieve potentiaal voor de wand.
+
+<Formula label="Een trede voor een wand" tex="V(x) = \begin{cases} \infty, & x \le 0 \\ V_0, & 0 < x < a \\ 0, & x > a \end{cases} \qquad V_0 > 0" cite="mit" at="Problem 3, p. 3" />
+
+Bereken de faseverschuiving $\delta(k)$ als functie van $k$. Er zijn twee gevallen.
+
+<Part label="a" points={4}>
+
+$E > V_0$. Noem $k'$ het golfgetal voor $0 < x < a$. Je mag van voren af aan beginnen, om te oefenen, of de uitkomst van de les voor de put op een geschikte manier aanpassen. Geef je antwoord in de vorm $\cot\delta = \dots$, geschreven met $k$, $k'$ en $a$.
+
+<Hint>
+
+Binnen is de oplossing die bij de wand nul is $A\sin k'x$. Buiten is het de $e^{i\delta}\sin(kx + \delta)$ van de les. Sluit de functie en haar afgeleide aan bij $x = a$, en deel de twee voorwaarden op elkaar.
+
+</Hint>
+
+<Hint>
+
+Je krijgt $k\cot(ka + \delta) = k'\cot k'a$. Werk $\cot(ka + \delta)$ uit met de somformule (addition formula) en los op naar $\cot\delta$.
+
+</Hint>
+
+<Answer id="p3-above" label="$\cot\delta =$" expr="(tan(k*a) + kp/(k*tan(kp*a)))/(1 - kp*tan(k*a)/(k*tan(kp*a)))"
+  vars={{ k: [1, 1.4], kp: [0.3, 0.8], a: [0.5, 1] }}
+  names={{ kp: "k'" }}
+  mistakes={[
+    { expr: "(1 - kp*tan(k*a)/(k*tan(kp*a)))/(tan(k*a) + kp/(k*tan(kp*a)))", hint: "Dat is tan δ. De vraag is naar cot δ." },
+    { expr: "(tan(k*a) + k/(kp*tan(kp*a)))/(1 - k*tan(k*a)/(kp*tan(kp*a)))", hint: "De verhouding van de golfgetallen staat op zijn kop. De aansluitvoorwaarde is k cot(ka + δ) = k′ cot k′a, dus cot k′a komt met k′/k." },
+    { expr: "(tan(k*a) - kp/(k*tan(kp*a)))/(1 + kp*tan(k*a)/(k*tan(kp*a)))", hint: "Controleer de tekens in de somformule: cot(A + B) = (cot A cot B − 1)/(cot A + cot B)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Boven de trede beweegt het deeltje vrij aan beide kanten van $x = a$, alleen binnen langzamer. De algebra is die van de put, met een andere $k'$.
+
+<Step title="De golffunctie">
+
+<Formula label="Energie-eigentoestand boven de trede" tex="\psi(x) = \begin{cases} A\sin k'x, & 0 < x < a \\ e^{i\delta}\sin\left(kx + \delta\right), & x > a \end{cases} \qquad k'^2 = \frac{2m\left(E - V_0\right)}{\hbar^2}" cite="reading1" at="notes p. 5, eq. (1.24), with the step in place of the well" />
+
+</Step>
+
+<Step title="Aansluiten bij $x = a$">
+
+Continuïteit van $\psi$ en van $\psi'$ geeft $A\sin k'a = e^{i\delta}\sin(ka + \delta)$ en $k'A\cos k'a = k\,e^{i\delta}\cos(ka + \delta)$. De tweede delen door de eerste geeft:
+
+<Formula label="Aansluitvoorwaarde voor de trede" tex="k\cot\left(ka + \delta\right) = k'\cot k'a" cite="reading1" at="notes p. 6, eq. (1.28)" />
+
+</Step>
+
+<Step title="Oplossen naar $\cot\delta$">
+
+Met $\cot(ka + \delta) = \frac{\cot ka\cot\delta - 1}{\cot ka + \cot\delta}$ (aantekeningen, pagina 6, vergelijking (1.29)):
+
+<Formula label="Faseverschuiving boven de trede" tex="\cot\delta = \frac{\tan ka + \frac{k'}{k}\cot k'a}{1 - \frac{k'}{k}\cot k'a\,\tan ka}, \qquad E > V_0" cite="reading1" at="notes p. 6, eq. (1.31), with k′ of the step" />
+
+De formule is dezelfde als voor de put. Alleen de betekenis van $k'$ is veranderd: voor de put is $k' > k$, voor de trede $k' < k$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Als $V_0 = 0$, dan is $k' = k$, wordt de noemer nul, is $\cot\delta = \infty$ en $\delta = 0$: geen trede, geen faseverschuiving. Uitgedrukt in $u = ka$ en $z_0$ is het golfgetal binnen $k'a = \sqrt{u^2 - z_0^2}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+$E < V_0$. Begin opnieuw van voren af aan, of zet de uitkomst van onderdeel (a) voort naar imaginaire $k'$. Geef je antwoord in de vorm $\cot\delta = \dots$, geschreven met $k$, $a$ en $\kappa$, waarin $\kappa^2 = 2m\left(V_0 - E\right)/\hbar^2$.
+
+<Hint>
+
+Binnen is het gebied nu verboden, en de oplossing die bij de wand nul is, is $A\sinh\kappa x$.
+
+</Hint>
+
+<Hint>
+
+Zet voor de andere route $k' = i\kappa$ in onderdeel (a) en gebruik $\cot(i\kappa a) = -i\coth\kappa a$.
+
+</Hint>
+
+<Answer id="p3-below" label="$\cot\delta =$" expr="(tan(k*a) + kappa/(k*tanh(kappa*a)))/(1 - kappa*tan(k*a)/(k*tanh(kappa*a)))"
+  vars={{ k: [0.5, 1.2], kappa: [0.5, 2], a: [0.5, 1] }}
+  names={{ kappa: "\\kappa" }}
+  mistakes={[
+    { expr: "(tan(k*a) + kappa/(k*tan(kappa*a)))/(1 - kappa*tan(k*a)/(k*tan(kappa*a)))", hint: "In het verboden gebied is de golffunctie een sinus hyperbolicus, dus het aansluiten levert een cotangens hyperbolicus op: coth κa = 1/tanh κa." },
+    { expr: "(tan(k*a) - kappa/(k*tanh(kappa*a)))/(1 + kappa*tan(k*a)/(k*tanh(kappa*a)))", hint: "Controleer de tekens: k′ cot k′a met k′ = iκ is iκ · (−i coth κa) = +κ coth κa." },
+    { expr: "(1 - kappa*tan(k*a)/(k*tanh(kappa*a)))/(tan(k*a) + kappa/(k*tanh(kappa*a)))", hint: "Dat is tan δ. De vraag is naar cot δ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Onder de top van de trede is het gebied binnen verboden. Sinussen en cosinussen van $k'x$ worden hyperbolische functies van $\kappa x$, en de rest gaat ongewijzigd door.
+
+<Step title="De golffunctie en het aansluiten">
+
+Binnen is $\psi = A\sinh\kappa x$, met $\psi'/\psi = \kappa\coth\kappa a$ bij $x = a$. Buiten verandert er niets. Dus
+
+<Formula label="Aansluitvoorwaarde onder de top van de trede" tex="k\cot\left(ka + \delta\right) = \kappa\coth\kappa a, \qquad \kappa^2 = \frac{2m\left(V_0 - E\right)}{\hbar^2}" cite="mit" at="Problem 3(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Oplossen naar $\cot\delta$">
+
+Dezelfde stappen als in onderdeel (a), met $k'\cot k'a$ vervangen door $\kappa\coth\kappa a$:
+
+<Formula label="Faseverschuiving onder de top van de trede" tex="\cot\delta = \frac{\tan ka + \frac{\kappa}{k}\coth\kappa a}{1 - \frac{\kappa}{k}\coth\kappa a\,\tan ka}, \qquad E < V_0" cite="mit" at="Problem 3(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Analytische voortzetting (analytic continuation) geeft hetzelfde: met $k' = i\kappa$ is $k'\cot k'a = i\kappa\cdot(-i\coth\kappa a) = \kappa\coth\kappa a$. Voor een heel hoge trede gaat $\kappa \to \infty$ en wordt de formule $\cot\delta = -\cot ka$, dus $\delta = -ka$: de golf $\sin(kx + \delta) = \sin k(x - a)$ is nul bij $x = a$, zoals moet als de trede een tweede harde wand is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Zet $\delta$ in een grafiek als functie van $u = ka$, van $u = 0$ tot grote $u$, voor een trede met $z_0 = 5$ (zoals eerder is $z_0^2 = 2mV_0a^2/\hbar^2$).
+
+De twee vakken zijn onze toevoeging, om je grafiek te controleren. Wat is $\delta$ bij de energie $E = V_0$, in radialen? En voor lage energieën is $\delta \simeq s\,u$: wat is het getal $s$?
+
+<Hint>
+
+In eenheden van $1/a$: $\kappa a = \sqrt{z_0^2 - u^2}$ onder de top en $k'a = \sqrt{u^2 - z_0^2}$ erboven. Werk, net als in Opgave 2, met $\tan(u + \delta)$ om een continue $\delta$ te krijgen die bij 0 begint.
+
+</Hint>
+
+<Hint>
+
+Bij $E = V_0$ gaan zowel $\kappa a$ als $k'a$ naar nul. Gebruik $\tanh q \simeq q$ voor kleine $q$.
+
+</Hint>
+
+<Answer id="p3-top" label="$\delta$ bij $E = V_0$:" value="-3.627" tolerance="1%" calc="p3-top" />
+
+<Answer id="p3-slope" label="$s =$" value="-0.800" tolerance="1%" calc="p3-slope" />
+
+<Solution>
+
+**Het idee.** Een afstotende potentiaal duwt de golf naar buiten, dus $\delta$ is negatief. Er zijn geen gebonden toestanden, dus volgens de stelling van Levinson moet $\delta$ bij hoge energie terugkeren naar nul.
+
+<Step title="De continue faseverschuiving">
+
+De twee aansluitvoorwaarden luiden $\tan(u + \delta) = \frac{u}{q}\tanh q$ met $q = \sqrt{z_0^2 - u^2}$ onder de top, en $\tan(u + \delta) = \frac{u}{w}\tan w$ met $w = \sqrt{u^2 - z_0^2}$ erboven. Onder de top is het rechterlid eindig en positief, dus de hoek $u + \delta$ blijft tussen 0 en $\frac{\pi}{2}$. Erboven geldt de redenering van Opgave 2(d), met $n(w)$ weer het gehele getal dat het dichtst bij $w/\pi$ ligt:
+
+<Formula label="De continue faseverschuiving van de trede" tex="\delta(u) = \begin{cases} -u + \tan^{-1}\left(\dfrac{u}{q}\tanh q\right), & u < z_0 \\[2ex] -u + \tan^{-1}\left(\dfrac{u}{w}\tan w\right) + \pi\,n(w), & u > z_0 \end{cases}" cite="mit" at="Problem 3(c), p. 3 (our own solution)" />
+
+<Plot variable="u" domain={[0, 30]} range={[-4, 0.5]} xLabel="u = ka" yLabel="δ"
+  curves={[
+    { expr: "u < 5 ? -u + atan(u/sqrt(25 - u^2)*tanh(sqrt(25 - u^2))) : (u == 5 ? -5 + atan(5) : -u + pi*round(sqrt(u^2 - 25)/pi) + atan(u/sqrt(u^2 - 25)*tan(sqrt(u^2 - 25))))", label: "trede, z₀ = 5" },
+    { expr: "u < 4 ? -u : NaN", label: "harde wand bij x = a", dash: true }
+  ]}
+  caption="Berekend uit de formule hierboven voor $z_0 = 5$. De faseverschuiving daalt bijna even snel als voor een harde wand bij $x = a$ (gestreept, $\delta = -u$), bereikt haar laagste waarde net boven de top van de trede ($u = 5$), en klimt daarna terug naar nul." />
+
+</Step>
+
+<Step title="De gevraagde waarden">
+
+Bij $E = V_0$ is $u = z_0$ en gaat $q \to 0$, dus $\frac{u}{q}\tanh q \to z_0$:
+
+<Formula label="Faseverschuiving bij de top van de trede" tex="\delta\left(u = z_0\right) = -z_0 + \tan^{-1}z_0 = -5 + 1.373 = -3.627" cite="mit" at="Problem 3(c), p. 3 (our own solution)" />
+
+Voor kleine $u$ is $q \simeq z_0$ en is de arctangens $\simeq u\tanh z_0/z_0$:
+
+<Formula label="Faseverschuiving van de trede bij lage energie" tex="\delta \simeq -u\left(1 - \frac{\tanh z_0}{z_0}\right) = -0.800\,u" cite="mit" at="Problem 3(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De grafiek lezen">
+
+Bij lage energie dringt de golf nauwelijks in de trede door: ze dringt maar een fractie $\tanh z_0/z_0 = 0.2$ van $a$ in de trede door, en wordt gereflecteerd alsof door een wand bij $x = 0.8\,a$. Het gereflecteerde pakket komt vroeg terug, met $\frac1a\frac{d\delta}{dk} = -0.8$, binnen de grens $\frac{d\delta}{dk} \gtrsim -a$ uit de les (hoofdstuk 19 van de aantekeningen, pagina 3, vergelijking (2.3)). De laagste waarde, $\delta = -3.670$, wordt bereikt bij $u = 5.241$, iets boven de top (precies waar $k'a = \frac{\pi}{2}$). Vanaf daar stijgt $\delta$: het deeltje steekt de trede nu over, langzaam, en komt laat terug. Enkele waarden onderweg omhoog: $\delta = -1.412$ bij $u = 10$, $-0.621$ bij $u = 20$ en $-0.317$ bij $u = 40$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij hoge energie geeft het argument van Opgave 2(b) $\delta \simeq k'a - ka \simeq -z_0^2/(2u)$, en dat is $-0.3125$ bij $u = 40$: dicht bij de waarde hierboven. Dus $\delta(\infty) = 0 = \delta(0)$, en de stelling van Levinson telt geen gebonden toestanden. Dat klopt: een potentiaal die nergens negatief is, kan niets binden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Verstrooiing aan een deltafunctie en een wand" points={15} mit="Problem 4">
+
+Houd de wand bij $x = 0$, met $V(x) = \infty$ voor $x \le 0$, en zet een afstotende deltafunctie (delta function) bij $x = a$:
+
+<Formula label="Een deltafunctie voor een wand" tex="V(x) = g\,\delta(x - a), \qquad g > 0, \qquad x > 0" cite="mit" at="Problem 4, p. 3" />
+
+(Hier is $\delta(x - a)$ de deltafunctie. Overal elders op deze pagina is $\delta$ de faseverschuiving.) Deeltjes met massa $m$ en energie $E > 0$ verstrooien aan deze potentiaal. Twee zuivere getallen beschrijven het probleem:
+
+<Formula label="Energie en sterkte zonder eenheid" tex="\left(ka\right)^2 = \frac{2mEa^2}{\hbar^2}, \qquad \lambda \equiv \frac{mag}{\hbar^2}" cite="mit" at="Problem 4, p. 3" />
+
+(Deze $\lambda$ heeft niets te maken met de $\lambda$ van Opgave 1.)
+
+<Part label="a" points={6}>
+
+Bereken de faseverschuiving $\delta(k)$. Schrijf het antwoord in de vorm
+
+<Formula label="Vorm van het antwoord" tex="\tan\delta = -\frac{\sin^2\left(ka\right)}{h\left(ka; \lambda\right)}" cite="mit" at="Problem 4(a), p. 3" />
+
+en bepaal de functie $h$. Leg uit hoe je, als $\delta$ bekend is, gemakkelijk de amplitude $A(k)$ vindt die de sinus in de golffunctie (wavefunction) voor $0 < x < a$ vermenigvuldigt.
+
+Het tweede vak is onze toevoeging: geef $|A|^2$ als functie van $u = ka$ en $\lambda$.
+
+<Hint>
+
+De golffunctie is $A\sin kx$ voor $0 < x < a$ en $e^{i\delta}\sin(kx + \delta)$ voor $x > a$. Ze is continu bij $x = a$, maar haar afgeleide springt daar. Integreer de vergelijking van Schrödinger over een heel klein interval rond $x = a$ om de sprong te vinden, zoals in de les over de deltaput.
+
+</Hint>
+
+<Hint>
+
+Deel de sprongvoorwaarde door de continuïteitsvoorwaarde. Je krijgt $\cot(ka + \delta) = \cot ka + 2\lambda/(ka)$.
+
+</Hint>
+
+<Hint>
+
+Om de gevraagde vorm te bereiken, schrijf je $\tan\delta = \tan\left((ka + \delta) - ka\right)$ en gebruik je de verschilformule voor de tangens.
+
+</Hint>
+
+<Answer id="p4-h" label="$h(u; \lambda) =$" expr="u/(2*lam) + sin(u)*cos(u)"
+  vars={{ u: [0.3, 3], lam: [0.5, 5] }}
+  names={{ lam: "\\lambda" }}
+  mistakes={[
+    { expr: "u/lam + sin(u)*cos(u)", hint: "Er ontbreekt een factor 2. De sprong van de helling is (2mg/ħ²) ψ(a), en dat is (2λ/a) ψ(a)." },
+    { expr: "u/(2*lam) + sin(2*u)", hint: "sin u cos u is de helft van sin 2u." },
+    { expr: "u/(2*lam) - sin(u)*cos(u)", hint: "Controleer het teken van de tweede term: delen door 2λ/u laat 1/(2λ/u) + sin u cos u in de noemer staan." }
+  ]} />
+
+<Answer id="p4-amp" label="$|A|^2 =$" expr="1/(sin(u)^2 + (cos(u) + 2*lam*sin(u)/u)^2)"
+  vars={{ u: [0.3, 3], lam: [0.5, 5] }}
+  names={{ lam: "\\lambda" }}
+  mistakes={[
+    { expr: "1/(sin(u)^2 + (cos(u) + lam*sin(u)/u)^2)", hint: "Er ontbreekt een factor 2: de sprong van de helling is (2λ/a) ψ(a)." },
+    { expr: "sin(u)^2 + (cos(u) + 2*lam*sin(u)/u)^2", hint: "Dat is 1/|A|². Continuïteit geeft A sin ka = e^(iδ) sin(ka + δ), dus |A|² = sin²(ka + δ)/sin² ka." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De deltafunctie laat de golf aan beide kanten vrij. Het enige wat ze doet, is een knik in de golffunctie zetten bij $x = a$, en de grootte van de knik legt de faseverschuiving vast.
+
+<Step title="De twee voorwaarden bij $x = a$">
+
+Binnen is $\psi = A\sin kx$. Buiten is $\psi = e^{i\delta}\sin(kx + \delta)$ (aantekeningen, pagina 3, vergelijking (1.8)). Continuïteit:
+
+<Formula label="Continuïteit bij de deltafunctie" tex="A\sin ka = e^{i\delta}\sin\left(ka + \delta\right)" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+Integreren van $-\frac{\hbar^2}{2m}\psi'' + g\,\delta(x - a)\,\psi = E\psi$ van net onder tot net boven $x = a$ geeft de sprong van de helling:
+
+<Formula label="Sprong van de helling bij de deltafunctie" tex="\psi'\left(a^+\right) - \psi'\left(a^-\right) = \frac{2mg}{\hbar^2}\,\psi(a) = \frac{2\lambda}{a}\,\psi(a)" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+dat wil zeggen $k\,e^{i\delta}\cos(ka + \delta) - kA\cos ka = \frac{2\lambda}{a}A\sin ka$.
+
+</Step>
+
+<Step title="De aansluitvoorwaarde">
+
+Deel de sprongvoorwaarde door de continuïteitsvoorwaarde en door $k$, en schrijf $u = ka$:
+
+<Formula label="Aansluitvoorwaarde voor de deltafunctie" tex="\cot\left(u + \delta\right) = \cot u + \frac{2\lambda}{u}" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Oplossen naar $\tan\delta$">
+
+Dus $\tan(u + \delta) = \frac{\tan u}{1 + (2\lambda/u)\tan u}$. Met de verschilformule geldt
+
+<Formula label="Faseverschuiving van de deltafunctie voor een wand" tex="\tan\delta = \frac{\tan\left(u + \delta\right) - \tan u}{1 + \tan\left(u + \delta\right)\tan u} = -\frac{\frac{2\lambda}{u}\tan^2u}{1 + \frac{2\lambda}{u}\tan u + \tan^2u} = -\frac{\sin^2u}{\dfrac{u}{2\lambda} + \sin u\cos u}" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+(de laatste stap vermenigvuldigt teller en noemer met $\frac{u}{2\lambda}\cos^2u$). Dus
+
+<Formula label="De functie $h$" tex="h\left(ka; \lambda\right) = \frac{ka}{2\lambda} + \sin ka\,\cos ka" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De amplitude binnen">
+
+De continuïteitsvoorwaarde geeft haar meteen: $A = e^{i\delta}\,\frac{\sin(ka + \delta)}{\sin ka}$. Haar grootte volgt uit $\sin^2(u + \delta) = 1/\left(1 + \cot^2(u + \delta)\right)$ en de aansluitvoorwaarde:
+
+<Formula label="Amplitude tussen de wand en de deltafunctie" tex="|A|^2 = \frac{\sin^2\left(u + \delta\right)}{\sin^2u} = \frac{1}{\sin^2u + \left(\cos u + \dfrac{2\lambda}{u}\sin u\right)^2}" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $\lambda = 0$ is de functie $h$ oneindig en $\tan\delta = 0$, en $|A| = 1$: geen deltafunctie, de vrije oplossing $\sin kx$. Als $ka$ een veelvoud van $\pi$ is, is $\tan\delta = 0$ en $|A| = 1$ voor elke $\lambda$: de vrije oplossing heeft een knoop (node) bij $x = a$ en merkt een deltafunctie op die plaats niet op.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal, om $\tan\delta$ te begrijpen, de eerste benadering ervan voor $ka \ll 1$, en bespreek hoe de uitkomst van $\lambda$ afhangt. Waar wordt $\tan\delta$ bij willekeurige $ka$ toe als $\lambda \to \infty$?
+
+<Hint>
+
+Voor kleine $u$: $\sin u \simeq u$ en $\cos u \simeq 1$. Beide termen van $h$ zijn dan evenredig met $u$.
+
+</Hint>
+
+<Hint>
+
+Voor $\lambda \to \infty$ valt de eerste term van $h$ weg. Op welke potentiaal komt een deltafunctie met oneindige sterkte neer?
+
+</Hint>
+
+<Answer id="p4-low" label="Voor $ka \ll 1$: $\tan\delta \simeq$" expr="-2*lam*u/(1 + 2*lam)"
+  vars={{ u: [0.05, 0.5], lam: [0.5, 5] }}
+  names={{ lam: "\\lambda" }}
+  mistakes={[
+    { expr: "-2*lam*u", hint: "Dat houdt alleen de eerste term van h. Voor kleine u is de tweede term, sin u cos u ≃ u, van dezelfde orde." },
+    { expr: "-u", hint: "Dat is de limiet van een heel sterke deltafunctie. Houd λ in de uitkomst." },
+    { expr: "2*lam*u/(1 + 2*lam)", hint: "Controleer het teken: een afstotende potentiaal duwt de golf naar buiten, dus δ is negatief." }
+  ]} />
+
+<Answer id="p4-wall" label="Voor $\lambda \to \infty$ gaat $\tan\delta \to$" choices={["−tan ka: δ = −ka, de faseverschuiving van een harde wand bij x = a", "0: een oneindig sterke deltafunctie doet niets", "−sin²ka: de deltafunctie reflecteert alles", "tan ka: δ = ka, zoals voor een heel diepe put"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Twee limieten laten zien wat de formule betekent. Bij lage energie werkt de deltafunctie als een wand die een stuk naar binnen is geschoven. Bij oneindige sterkte is ze een wand.
+
+<Step title="Lage energie">
+
+Met $\sin^2u \simeq u^2$ en $h \simeq \frac{u}{2\lambda} + u = u\,\frac{1 + 2\lambda}{2\lambda}$:
+
+<Formula label="Faseverschuiving van de deltafunctie bij lage energie" tex="\tan\delta \simeq -\frac{2\lambda}{1 + 2\lambda}\,ka \qquad (ka \ll 1)" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+De faseverschuiving is negatief, zoals bij elke afstoting, en evenredig met $ka$. Voor een zwakke deltafunctie, $\lambda \ll 1$, is ze $-2\lambda\,ka$, klein en evenredig met de sterkte. Voor een sterke gaat de factor $\frac{2\lambda}{1 + 2\lambda}$ naar 1 en is $\delta \simeq -ka$. Daartussen wordt de golf met lage energie gereflecteerd alsof door een harde wand op de afstand $\frac{2\lambda}{1 + 2\lambda}\,a$ van de oorsprong.
+
+</Step>
+
+<Step title="Oneindige sterkte">
+
+Voor $\lambda \to \infty$ gaat $h \to \sin ka\cos ka$ en
+
+<Formula label="Faseverschuiving voor een oneindig sterke deltafunctie" tex="\tan\delta \to -\frac{\sin^2ka}{\sin ka\cos ka} = -\tan ka \quad\Longrightarrow\quad \delta = -ka" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+bij elke energie. De oplossing buiten is dan $\sin(kx - ka)$, en die is nul bij $x = a$: de deltafunctie is een harde wand geworden, en het gebied $0 < x < a$ is afgesneden.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De amplitude van onderdeel (a) klopt hiermee: voor $\lambda \to \infty$ gaat $|A|^2 \to 0$, tenzij $\sin ka = 0$. Er komt niets binnen, behalve bij de energieën $ka = n\pi$ van de oneindig diepe put met breedte $a$. Onderdeel (c) laat zien wat er van die energieën overblijft als $\lambda$ groot maar eindig is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Zet voor $\lambda = 5$ de grootheden $\delta$, de tijdvertraging $\frac1a\frac{d\delta}{dk}$ en $|A|$ in een grafiek als functie van $ka$ van 0 tot 10. Zie je resonanties? Zo ja, geef voor elke resonantie de waarde van $ka$, de tijdvertraging $\frac1a\frac{d\delta}{dk}$ en de grootte $|A|$. Klopt de grafiek van $\delta$ met de stelling van Levinson?
+
+Geef in de vakken de drie getallen voor de eerste resonantie, genomen bij de piek van de tijdvertraging.
+
+<Hint>
+
+Gebruik voor een continue $\delta$ de aansluitvoorwaarde van onderdeel (a): de hoek $u + \delta$ waarvan de cotangens $\cot u + 2\lambda/u$ is, ligt in dezelfde halve omwenteling als $u$. Merk op dat $\frac1a\frac{d\delta}{dk} = \frac{d\delta}{du}$.
+
+</Hint>
+
+<Hint>
+
+Een resonantie toont zich als een snelle stijging van $\delta$, een piek van de tijdvertraging en een piek van $|A|$, allemaal bij bijna dezelfde $ka$. Onderdeel (b) vertelt je ongeveer waar je moet zoeken.
+
+</Hint>
+
+<Answer id="p4-u1" label="Eerste resonantie bij $ka =$" value="2.878" tolerance="0.5%" calc="p4-u1" />
+
+<Answer id="p4-delay1" label="Daar is $\frac1a\frac{d\delta}{dk} =$" value="14.13" tolerance="1%" calc="p4-delay1" />
+
+<Answer id="p4-a1" label="en $|A| =$" value="3.74" tolerance="1%" calc="p4-a1" />
+
+<Answer id="p4-lev" label="De stelling van Levinson:" choices={["klopt: δ begint bij 0 en keert bij hoge energie terug naar 0, en een afstotende deltafunctie heeft geen gebonden toestanden", "klopt: δ daalt met π voor elke resonantie, en elke resonantie telt als een gebonden toestand", "klopt niet: δ zakt drie keer ver onder nul, dus er zouden drie gebonden toestanden moeten zijn", "is niet te toetsen, omdat de stelling niet geldt voor deltafuncties"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Tussen de wand en een sterke deltafunctie zit een deeltje bijna opgesloten, bij bijna de energieën van een oneindig diepe put. Het lekt langzaam weg: dat zijn resonanties.
+
+<Step title="De drie functies">
+
+De aansluitvoorwaarde legt $u + \delta$ in dezelfde halve omwenteling als $u$. Laat $n$ het aantal hele halve omwentelingen in $u$ zijn (het grootste gehele getal dat niet groter is dan $u/\pi$). Dan
+
+<Formula label="De continue faseverschuiving van de deltafunctie" tex="\delta(u) = -u + \pi\,n + \frac{\pi}{2} - \tan^{-1}\left(\cot u + \frac{2\lambda}{u}\right)" cite="mit" at="Problem 4(c), p. 3 (our own solution)" />
+
+Differentiëren, met de $|A|^2$ van onderdeel (a), geeft:
+
+<Formula label="Tijdvertraging van de deltafunctie in eenheden van de vrije doorlooptijd" tex="\frac1a\frac{d\delta}{dk} = \frac{d\delta}{du} = |A|^2\left(1 + \frac{2\lambda\sin^2u}{u^2}\right) - 1" cite="mit" at="Problem 4(c), p. 3 (our own solution)" />
+
+<Plot variable="u" domain={[0, 10]} range={[-3.5, 0.5]} xLabel="u = ka" yLabel="δ"
+  curves={[
+    { expr: "-u + pi*floor(u/pi) + pi/2 - atan(cot(u) + 10/u)", label: "δ, λ = 5" }
+  ]}
+  caption="Berekend uit de formule voor $\delta$ hierboven, met $\lambda = 5$. De faseverschuiving daalt bijna lineair, zoals die van een harde wand bij $x = a$, en schiet dan kort voor $ka = \pi$ terug omhoog naar nul, en opnieuw voor $2\pi$ en $3\pi$. Elke snelle stijging is een resonantie, minder scherp dan de vorige." />
+
+<Plot variable="u" domain={[0.01, 10]} range={[-2, 15]} xLabel="u = ka" yLabel="(1/a) dδ/dk"
+  curves={[
+    { expr: "(1 + 10*sin(u)^2/u^2)/(sin(u)^2 + (cos(u) + 10*sin(u)/u)^2) - 1", label: "tijdvertraging, λ = 5" }
+  ]}
+  caption="Berekend uit de formule voor de tijdvertraging hierboven, met $\lambda = 5$. Tussen de resonanties is de vertraging negatief: het pakket kaatst terug op de deltafunctie zonder naar binnen te gaan. Bij elke resonantie heeft ze een positieve piek, de eerste 14 keer de vrije doorlooptijd." />
+
+<Plot variable="u" domain={[0.01, 10]} range={[0, 4]} xLabel="u = ka" yLabel="|A|"
+  curves={[
+    { expr: "1/sqrt(sin(u)^2 + (cos(u) + 10*sin(u)/u)^2)", label: "|A|, λ = 5" }
+  ]}
+  caption="Berekend uit de formule voor $|A|^2$ van onderdeel (a), met $\lambda = 5$. Buiten de resonanties is de golf tussen de wand en de deltafunctie zwakker dan de golf buiten ($|A|$ onder 1). Bij elke resonantie is ze sterker, bij de eerste bijna vier keer." />
+
+</Step>
+
+<Step title="De resonanties">
+
+Ja: er zijn er drie in dit bereik. Bij de pieken van de tijdvertraging:
+
+| resonantie | $ka$ | $\frac1a\frac{d\delta}{dk}$ | grootte van $A$ | oneindig diepe put, $n\pi$ |
+|---|---|---|---|---|
+| 1 | 2,878 | 14,13 | 3,74 | 3,142 |
+| 2 | 5,841 | 3,96 | 2,17 | 6,283 |
+| 3 | 8,881 | 2,02 | 1,71 | 9,425 |
+
+(De pieken van $|A|$ liggen bij $ka = 2.879$, $5.847$ en $8.888$, bijna op dezelfde plaatsen.) Elke resonantie ligt iets onder een niveau $ka = n\pi$ van de oneindig diepe put met breedte $a$: de deltafunctie is geen volmaakte wand, dus de opgesloten golf reikt er een beetje voorbij en past met een iets langere golflengte. Bij de eerste resonantie wordt het gereflecteerde pakket 14 keer de vrije doorlooptijd (free transit time) $2a/v_0$ van de les lang vastgehouden (aantekeningen, pagina 5, vergelijking (1.22), met $R = a$). Bij hogere energie is de deltafunctie gemakkelijker te passeren, dus het deeltje lekt sneller weg: de pieken worden lager en breder.
+
+</Step>
+
+<Step title="De stelling van Levinson">
+
+De faseverschuiving begint bij $\delta(0) = 0$. Voor grote $ka$ wint de eerste term van $h$ en is $\tan\delta \simeq -\frac{2\lambda}{ka}\sin^2ka \to 0$, en de continue $\delta$ keert bij elke $ka = n\pi$ terug naar 0, dus $\delta(\infty) = 0$. De uitslag is nul, en de stelling van Levinson telt geen gebonden toestanden. Dat klopt voor een potentiaal die nergens negatief is. De drie dalen tellen niet mee: na elk ervan komt $\delta$ weer terug tot nul.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij lage energie begint de grafiek van $\delta$ met de helling $-\frac{2\lambda}{1 + 2\lambda} = -\frac{10}{11} = -0.909$ van onderdeel (b). Dus de tijdvertraging begint bij deze waarde, en in het getekende bereik komt ze er nooit onder. Ze respecteert de grens $\frac{d\delta}{dk} \gtrsim -a$ uit de les (hoofdstuk 19 van de aantekeningen, pagina 3, vergelijking (2.3)). Aan het eind van het getekende bereik is $\delta(10) = -0.200$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Een paar commutatoren en een paar verwachtingswaarden" points={10} mit="Problem 5">
+
+De operator van het impulsmoment langs $z$ uit de les is $\hat L_z = \hat x\hat p_y - \hat y\hat p_x$ (aantekeningen, pagina 3, vergelijking (2.2)).
+
+<Part label="a" points={3}>
+
+Bereken de commutatoren (commutators) $\left[\hat L_z, \hat x\right]$, $\left[\hat L_z, \hat y\right]$ en $\left[\hat L_z, \hat z\right]$.
+
+De vakken nemen de eerste twee, elk met de factor $i\hbar$ buiten haakjes gehaald.
+
+<Hint>
+
+Gebruik $[\hat A\hat B, \hat C] = \hat A[\hat B, \hat C] + [\hat A, \hat C]\hat B$. De enige commutatoren die niet nul zijn, zijn die van een coördinaat met haar eigen impuls, $[\hat x, \hat p_x] = i\hbar$ enzovoort.
+
+</Hint>
+
+<Answer id="p5-x" label="$[\hat L_z, \hat x] = i\hbar\;\times$" expr="y"
+  vars={{ x: [0.5, 2], y: [0.5, 2] }}
+  mistakes={[
+    { expr: "-y", hint: "Controleer het teken: −ŷ [p̂x, x̂] = −ŷ (−iħ) = +iħ ŷ." },
+    { expr: "x", hint: "x̂ commuteert met x̂ en met p̂y, dus de eerste term van L̂z geeft niets. Alleen −ŷ p̂x draagt bij." },
+    { expr: "0", hint: "De term −ŷ p̂x van L̂z bevat p̂x, en die commuteert niet met x̂." }
+  ]} />
+
+<Answer id="p5-y" label="$[\hat L_z, \hat y] = i\hbar\;\times$" expr="-x"
+  vars={{ x: [0.5, 2], y: [0.5, 2] }}
+  mistakes={[
+    { expr: "x", hint: "Controleer het teken: x̂ [p̂y, ŷ] = x̂ (−iħ) = −iħ x̂." },
+    { expr: "-y", hint: "Alleen de term x̂ p̂y van L̂z commuteert niet met ŷ, en die laat x̂ achter." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In elke commutator ontmoet maar één coördinaat haar eigen impuls.
+
+<Step title="De drie commutatoren">
+
+<Formula label="Commutatoren van $\hat L_z$ met de coördinaten" tex="\left[\hat L_z, \hat x\right] = -\hat y\left[\hat p_x, \hat x\right] = i\hbar\,\hat y, \qquad \left[\hat L_z, \hat y\right] = \hat x\left[\hat p_y, \hat y\right] = -i\hbar\,\hat x, \qquad \left[\hat L_z, \hat z\right] = 0" cite="reading3" at="notes p. 2, eq. (1.5), and p. 3, eq. (2.2) (our own solution)" />
+
+De laatste is nul omdat $\hat L_z$ noch $\hat z$ noch $\hat p_z$ bevat.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Laat de commutator op een testfunctie werken: in de plaatsruimte (position space) is $\hat L_z = \frac{\hbar}{i}\left(x\frac{\partial}{\partial y} - y\frac{\partial}{\partial x}\right)$, en $\hat L_z(x\psi) - x\hat L_z\psi = \frac{\hbar}{i}\left(-y\,\psi\right) = i\hbar\,y\,\psi$. Het patroon is dat van een kleine rotatie om de $z$-as, die $x$ verandert met een hoeveelheid die evenredig is met $y$, en $y$ met een hoeveelheid die evenredig is met $-x$, en $z$ met rust laat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Bereken de commutatoren $\left[\hat L_z, \hat p_x\right]$, $\left[\hat L_z, \hat p_y\right]$ en $\left[\hat L_z, \hat p_z\right]$.
+
+<Hint>
+
+Dezelfde regel als in onderdeel (a). Nu zijn het de coördinaten in $\hat L_z$ die niet commuteren.
+
+</Hint>
+
+<Answer id="p5-px" label="$[\hat L_z, \hat p_x] = i\hbar\;\times$" expr="py"
+  vars={{ px: [0.5, 2], py: [0.5, 2] }}
+  names={{ px: "p_x", py: "p_y" }}
+  mistakes={[
+    { expr: "-py", hint: "Controleer het teken: [x̂, p̂x] p̂y = +iħ p̂y." },
+    { expr: "px", hint: "Alleen de term x̂ p̂y van L̂z commuteert niet met p̂x, en die laat p̂y achter." }
+  ]} />
+
+<Answer id="p5-py" label="$[\hat L_z, \hat p_y] = i\hbar\;\times$" expr="-px"
+  vars={{ px: [0.5, 2], py: [0.5, 2] }}
+  names={{ px: "p_x", py: "p_y" }}
+  mistakes={[
+    { expr: "px", hint: "Controleer het teken: −[ŷ, p̂y] p̂x = −iħ p̂x." },
+    { expr: "-py", hint: "Alleen de term −ŷ p̂x van L̂z commuteert niet met p̂y, en die laat p̂x achter." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De impuls is ook een vector, dus hij moet onder rotaties precies zo draaien als de plaats.
+
+<Step title="De drie commutatoren">
+
+<Formula label="Commutatoren van $\hat L_z$ met de impulsen" tex="\left[\hat L_z, \hat p_x\right] = \left[\hat x, \hat p_x\right]\hat p_y = i\hbar\,\hat p_y, \qquad \left[\hat L_z, \hat p_y\right] = -\left[\hat y, \hat p_y\right]\hat p_x = -i\hbar\,\hat p_x, \qquad \left[\hat L_z, \hat p_z\right] = 0" cite="reading3" at="notes p. 2, eq. (1.5), and p. 3, eq. (2.2) (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De uitkomsten zijn die van onderdeel (a) met $(\hat x, \hat y, \hat z)$ vervangen door $(\hat p_x, \hat p_y, \hat p_z)$. Hetzelfde patroon komt terug in de algebra uit de les, $\left[\hat L_z, \hat L_x\right] = i\hbar\,\hat L_y$ (aantekeningen, pagina 4, vergelijking (2.9)): het impulsmoment is ook een vector.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Laat $\psi_0$ een eigenfunctie (eigenfunction) van $\hat L_z$ zijn. Laat zien dat $\hat p_y$ en $\hat p_x$ in de toestand $\psi_0$ verwachtingswaarde (expectation value) nul hebben.
+
+<Hint>
+
+Onderdeel (b) schrijft $\hat p_y$ als een commutator met $\hat L_z$. Neem de verwachtingswaarde van die commutator, en laat $\hat L_z$ werken op de $\psi_0$ ernaast: naar rechts in de ene term, naar links in de andere.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De verwachtingswaarde van een commutator met $\hat L_z$ is nul in een eigentoestand (eigenstate) van $\hat L_z$, omdat $\hat L_z$ hermitisch (Hermitian) is en naar beide kanten kan werken.
+
+<Step title="Een commutator heeft geen verwachtingswaarde in een eigentoestand">
+
+Laat $\hat L_z\psi_0 = \hbar m\,\psi_0$, met $\psi_0$ genormeerd. De eigenwaarde is reëel omdat $\hat L_z$ hermitisch is (aantekeningen, pagina 4, vergelijking (2.5)). Voor elke operator $\hat B$ geldt:
+
+<Formula label="Verwachtingswaarde van een commutator met $\hat L_z$" tex="\left(\psi_0, \left[\hat L_z, \hat B\right]\psi_0\right) = \left(\hat L_z\psi_0, \hat B\,\psi_0\right) - \left(\psi_0, \hat B\,\hat L_z\psi_0\right) = \hbar m\,\langle\hat B\rangle - \hbar m\,\langle\hat B\rangle = 0" cite="mit" at="Problem 5(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De impulsen">
+
+Volgens onderdeel (b) is $\hat p_y = \frac{1}{i\hbar}\left[\hat L_z, \hat p_x\right]$ en $\hat p_x = -\frac{1}{i\hbar}\left[\hat L_z, \hat p_y\right]$. Dus
+
+<Formula label="Gemiddelde impulsen in een eigentoestand van $\hat L_z$" tex="\langle\hat p_y\rangle = \frac{1}{i\hbar}\left(\psi_0, \left[\hat L_z, \hat p_x\right]\psi_0\right) = 0, \qquad \langle\hat p_x\rangle = -\frac{1}{i\hbar}\left(\psi_0, \left[\hat L_z, \hat p_y\right]\psi_0\right) = 0" cite="mit" at="Problem 5(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het is logisch: een toestand met een welbepaalde $\hat L_z$ krijgt alleen een fase als hij om de $z$-as wordt gedraaid, dus een gemiddelde impuls in het $xy$-vlak zou een vector moeten zijn die er uit elke richting in dat vlak hetzelfde uitziet. Alleen de nulvector doet dat. Het gemiddelde van $\hat p_z$ is niet beperkt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Laat $\psi_0$ een eigenfunctie van $\hat L_z$ zijn. Laat zien dat $\hat y$ en $\hat x$ in de toestand $\psi_0$ verwachtingswaarde nul hebben.
+
+<Hint>
+
+Het argument van onderdeel (c), met de commutatoren van onderdeel (a).
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Hetzelfde argument als in onderdeel (c).
+
+<Step title="De plaatsen">
+
+Volgens onderdeel (a) is $\hat y = \frac{1}{i\hbar}\left[\hat L_z, \hat x\right]$ en $\hat x = -\frac{1}{i\hbar}\left[\hat L_z, \hat y\right]$. De verwachtingswaarde van een commutator met $\hat L_z$ is nul in $\psi_0$, dus
+
+<Formula label="Gemiddelde plaatsen in een eigentoestand van $\hat L_z$" tex="\langle\hat y\rangle = \frac{1}{i\hbar}\left(\psi_0, \left[\hat L_z, \hat x\right]\psi_0\right) = 0, \qquad \langle\hat x\rangle = -\frac{1}{i\hbar}\left(\psi_0, \left[\hat L_z, \hat y\right]\psi_0\right) = 0" cite="mit" at="Problem 5(d), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+In bolcoördinaten (spherical coordinates) hangt een eigenfunctie van $\hat L_z$ alleen via de factor $e^{im\phi}$ af van de hoek $\phi$ rond de $z$-as (aantekeningen, pagina 7, vergelijking (3.5)). Haar kansdichtheid (probability density) hangt helemaal niet van $\phi$ af, dus die is overal rond de $z$-as dezelfde, en haar gemiddelde plaats ligt op die as: $\langle\hat x\rangle = \langle\hat y\rangle = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Impulsmoment in bolcoördinaten" points={10} mit="Problem 6">
+
+De les noemt $\hat L_z$ en $\hat L^2$ in bolcoördinaten en laat de langere berekening weg. Hier voer je die uit. De coördinaten zijn die van de les (aantekeningen, pagina 6, vergelijking (2.15)): $x = r\sin\theta\cos\phi$, $y = r\sin\theta\sin\phi$, $z = r\cos\theta$.
+
+<Part label="a" points={3}>
+
+Bereken de negen partiële afgeleiden (partial derivatives) van de bolcoördinaten $(r, \theta, \phi)$ naar de cartesische coördinaten $(x, y, z)$, en druk ze uit in bolcoördinaten.
+
+De vakken nemen er twee van de negen.
+
+<Hint>
+
+Begin bij $r^2 = x^2 + y^2 + z^2$, $\cos\theta = z/r$ en $\tan\phi = y/x$, en differentieer elke betrekking achtereenvolgens naar $x$, $y$ en $z$.
+
+</Hint>
+
+<Answer id="p6-thx" label="$\partial\theta/\partial x =$" expr="cos(theta)*cos(phi)/r"
+  vars={{ r: [0.5, 2], theta: [0.3, 1.3], phi: [0.2, 1.3] }}
+  names={{ theta: "\\theta", phi: "\\phi" }}
+  mistakes={[
+    { expr: "cos(theta)*cos(phi)", hint: "Controleer de eenheden: θ is een zuiver getal en x is een lengte, dus de afgeleide moet 1/r bevatten." },
+    { expr: "r*cos(theta)*cos(phi)", hint: "Dat is ∂x/∂θ, de afgeleide andersom. De twee zijn niet elkaars omgekeerde, omdat er verschillende dingen worden vastgehouden." },
+    { expr: "-cos(theta)*cos(phi)/r", hint: "Controleer het teken: voor φ = 0 en θ onder π/2 brengt een stap in de +x-richting een punt verder van de z-as, dus θ groeit." }
+  ]} />
+
+<Answer id="p6-phy" label="$\partial\phi/\partial y =$" expr="cos(phi)/(r*sin(theta))"
+  vars={{ r: [0.5, 2], theta: [0.3, 1.3], phi: [0.2, 1.3] }}
+  names={{ theta: "\\theta", phi: "\\phi" }}
+  mistakes={[
+    { expr: "cos(phi)/r", hint: "De hoek φ wordt rond de z-as gemeten, dus wat telt is de afstand tot die as, r sin θ, niet r." },
+    { expr: "1/(r*sin(theta)*cos(phi))", hint: "Dat is 1/x, de afgeleide van tan φ. Vermenigvuldig met cos²φ om de afgeleide van φ zelf te krijgen." },
+    { expr: "-sin(phi)/(r*sin(theta))", hint: "Dat is ∂φ/∂x." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Differentieer de drie betrekkingen die $r$, $\theta$ en $\phi$ geven in termen van $x$, $y$ en $z$, en vul daarna de uitdrukkingen in bolcoördinaten weer in.
+
+<Step title="De straal">
+
+Uit $r^2 = x^2 + y^2 + z^2$: $\frac{\partial r}{\partial x} = \frac{x}{r}$, en evenzo voor $y$ en $z$.
+
+</Step>
+
+<Step title="De poolhoek">
+
+Uit $\cos\theta = z/r$: $-\sin\theta\,\frac{\partial\theta}{\partial x} = -\frac{zx}{r^3}$, dus $\frac{\partial\theta}{\partial x} = \frac{zx}{r^3\sin\theta} = \frac{\cos\theta\cos\phi}{r}$, en hetzelfde met $y$. Voor $z$: $-\sin\theta\,\frac{\partial\theta}{\partial z} = \frac1r - \frac{z^2}{r^3} = \frac{\sin^2\theta}{r}$.
+
+</Step>
+
+<Step title="De hoek rond de $z$-as">
+
+Uit $\tan\phi = y/x$: $\frac{1}{\cos^2\phi}\frac{\partial\phi}{\partial x} = -\frac{y}{x^2}$ en $\frac{1}{\cos^2\phi}\frac{\partial\phi}{\partial y} = \frac1x$, en $\phi$ hangt niet van $z$ af.
+
+</Step>
+
+<Step title="Alle negen">
+
+<Formula label="Afgeleiden van de bolcoördinaten" tex="\begin{aligned} \frac{\partial r}{\partial x} &= \sin\theta\cos\phi, & \frac{\partial r}{\partial y} &= \sin\theta\sin\phi, & \frac{\partial r}{\partial z} &= \cos\theta, \\ \frac{\partial\theta}{\partial x} &= \frac{\cos\theta\cos\phi}{r}, & \frac{\partial\theta}{\partial y} &= \frac{\cos\theta\sin\phi}{r}, & \frac{\partial\theta}{\partial z} &= -\frac{\sin\theta}{r}, \\ \frac{\partial\phi}{\partial x} &= -\frac{\sin\phi}{r\sin\theta}, & \frac{\partial\phi}{\partial y} &= \frac{\cos\phi}{r\sin\theta}, & \frac{\partial\phi}{\partial z} &= 0 \end{aligned}" cite="mit" at="Problem 6(a), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De drie afgeleiden van $r$ zijn de componenten van de eenheidsvector (unit vector) die van de oorsprong af wijst, en hun kwadraten tellen op tot 1. De afgeleiden van de hoeken bevatten $1/r$, zoals hun eenheden eisen. Een stap langs die eenheidsvector verandert geen van beide hoeken: bijvoorbeeld $\frac{\partial\theta}{\partial x}\sin\theta\cos\phi + \frac{\partial\theta}{\partial y}\sin\theta\sin\phi + \frac{\partial\theta}{\partial z}\cos\theta = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Gebruik de uitkomsten van onderdeel (a) om $\hat L_x$, $\hat L_y$ en $\hat L_z$ te schrijven als differentiaaloperatoren (differential operators) in bolcoördinaten.
+
+De vakken nemen $\hat L_x$: deel die door $i\hbar$ en geef de functie die voor elke afgeleide staat.
+
+<Hint>
+
+In de plaatsruimte is $\hat L_x = \frac{\hbar}{i}\left(y\frac{\partial}{\partial z} - z\frac{\partial}{\partial y}\right)$. De kettingregel (chain rule) schrijft $\frac{\partial}{\partial z}$ als $\frac{\partial r}{\partial z}\frac{\partial}{\partial r} + \frac{\partial\theta}{\partial z}\frac{\partial}{\partial\theta} + \frac{\partial\phi}{\partial z}\frac{\partial}{\partial\phi}$, en hetzelfde voor $x$ en $y$.
+
+</Hint>
+
+<Hint>
+
+Verzamel de termen voor $\frac{\partial}{\partial r}$, $\frac{\partial}{\partial\theta}$ en $\frac{\partial}{\partial\phi}$ apart. De radiale termen moeten tegen elkaar wegvallen.
+
+</Hint>
+
+<Answer id="p6-lx-th" label="In $\hat L_x/(i\hbar)$, voor $\partial/\partial\theta$:" expr="sin(phi)"
+  vars={{ phi: [0.2, 1.3] }}
+  names={{ phi: "\\phi" }}
+  mistakes={[
+    { expr: "-sin(phi)", hint: "Dat is de functie voor L̂x gedeeld door ħ/i. Delen door iħ verandert het teken, omdat 1/i = −i." },
+    { expr: "cos(phi)", hint: "Die hoort (met een minteken) bij L̂y. Voor L̂x zijn de termen −y sin θ/r − z cos θ sin φ/r." }
+  ]} />
+
+<Answer id="p6-lx-ph" label="In $\hat L_x/(i\hbar)$, voor $\partial/\partial\phi$:" expr="cos(phi)/tan(theta)"
+  vars={{ theta: [0.3, 1.3], phi: [0.2, 1.3] }}
+  names={{ theta: "\\theta", phi: "\\phi" }}
+  mistakes={[
+    { expr: "-cos(phi)/tan(theta)", hint: "Dat is de functie voor L̂x gedeeld door ħ/i. Delen door iħ verandert het teken, omdat 1/i = −i." },
+    { expr: "cos(phi)*tan(theta)", hint: "De verhouding staat op zijn kop: −z ∂φ/∂y = −r cos θ · cos φ/(r sin θ)." },
+    { expr: "sin(phi)/tan(theta)", hint: "Die hoort bij L̂y. Voor L̂x is de benodigde afgeleide ∂φ/∂y, en die bevat cos φ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Elke cartesische afgeleide is een som van drie afgeleiden in bolcoördinaten, met de coëfficiënten van onderdeel (a). In de combinaties die het impulsmoment vormen, vallen de radiale afgeleiden tegen elkaar weg.
+
+<Step title="De component langs $x$">
+
+In $y\frac{\partial}{\partial z} - z\frac{\partial}{\partial y}$ zijn de drie soorten termen:
+
+<Formula label="De termen van $\hat L_x$ verzamelen" tex="\begin{aligned} \frac{\partial}{\partial r}&: \quad y\cos\theta - z\sin\theta\sin\phi = 0, \\ \frac{\partial}{\partial\theta}&: \quad -\frac{y\sin\theta}{r} - \frac{z\cos\theta\sin\phi}{r} = -\sin\phi, \\ \frac{\partial}{\partial\phi}&: \quad -\frac{z\cos\phi}{r\sin\theta} = -\cot\theta\cos\phi \end{aligned}" cite="mit" at="Problem 6(b), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De andere twee">
+
+Voor $\hat L_y$, in $z\frac{\partial}{\partial x} - x\frac{\partial}{\partial z}$: de radiale termen vallen weer weg, de termen met $\frac{\partial}{\partial\theta}$ tellen op tot $\cos\phi$, en de term met $\frac{\partial}{\partial\phi}$ is $-\cot\theta\sin\phi$. Voor $\hat L_z$, in $x\frac{\partial}{\partial y} - y\frac{\partial}{\partial x}$: de radiale termen en de termen met $\frac{\partial}{\partial\theta}$ vallen weg, en de termen met $\frac{\partial}{\partial\phi}$ tellen op tot $\cos^2\phi + \sin^2\phi = 1$. Vermenigvuldigen met $\frac{\hbar}{i} = -i\hbar$ geeft:
+
+<Formula label="Operatoren van het impulsmoment in bolcoördinaten" tex="\hat L_x = i\hbar\left(\sin\phi\,\frac{\partial}{\partial\theta} + \cot\theta\cos\phi\,\frac{\partial}{\partial\phi}\right), \qquad \hat L_y = i\hbar\left(-\cos\phi\,\frac{\partial}{\partial\theta} + \cot\theta\sin\phi\,\frac{\partial}{\partial\phi}\right), \qquad \hat L_z = \frac{\hbar}{i}\frac{\partial}{\partial\phi}" cite="mit" at="Problem 6(b), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\hat L_z$ is de uitkomst van de les (aantekeningen, pagina 6, vergelijking (2.18)). Geen enkele operator bevat $r$ of $\frac{\partial}{\partial r}$: het impulsmoment werkt alleen op de hoeken, en daarom commuteert het met elke functie van $r$, en dus met een centrale potentiaal. Op de $x$-as ($\theta = \frac{\pi}{2}$, $\phi = 0$) is de operator $\hat L_x$ nul, zoals het hoort: een rotatie om de $x$-as verplaatst een punt op die as niet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Bereken $\hat L_x^2$, $\hat L_y^2$ en $\hat L_z^2$ als differentiaaloperatoren in bolcoördinaten, en gebruik ze om de verwachte vorm van $\hat L^2$ af te leiden.
+
+Het vak is onze toevoeging, een controle onderweg: welke functie staat in $\hat L_x^2/(-\hbar^2)$ voor de eerste afgeleide $\partial/\partial\theta$?
+
+<Hint>
+
+Laat de operator twee keer op een functie werken, en bedenk dat de eerste operator ook de coëfficiënten van de tweede differentieert: $\frac{\partial}{\partial\theta}$ werkt op $\cot\theta$, en $\frac{\partial}{\partial\phi}$ op $\sin\phi$ en $\cos\phi$.
+
+</Hint>
+
+<Hint>
+
+Elk kwadraat heeft vijf soorten termen: $\frac{\partial^2}{\partial\theta^2}$, $\frac{\partial^2}{\partial\phi^2}$, $\frac{\partial^2}{\partial\theta\,\partial\phi}$, $\frac{\partial}{\partial\theta}$ en $\frac{\partial}{\partial\phi}$. In de som vallen de gemengde termen en de termen met één $\frac{\partial}{\partial\phi}$ tegen elkaar weg.
+
+</Hint>
+
+<Answer id="p6-lx2" label="In $\hat L_x^2/(-\hbar^2)$, voor $\partial/\partial\theta$:" expr="cos(phi)^2/tan(theta)"
+  vars={{ theta: [0.3, 1.3], phi: [0.2, 1.3] }}
+  names={{ theta: "\\theta", phi: "\\phi" }}
+  mistakes={[
+    { expr: "0", hint: "Er komt wel een eerste afgeleide voor: in de tweede term van de operator werkt ∂/∂φ op de sin φ voor ∂/∂θ." },
+    { expr: "1/tan(theta)", hint: "Dat is de functie in de som L̂². In L̂x² alleen komt ze met cos²φ. De sin²φ komt uit L̂y²." },
+    { expr: "sin(phi)^2/tan(theta)", hint: "Die hoort bij L̂y². In L̂x² komt de term uit cot θ cos φ ∂/∂φ werkend op sin φ, en dat geeft nog een cos φ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een differentiaaloperator kwadrateren betekent hem twee keer toepassen. De afgeleide in de eerste factor raakt ook de coëfficiënten van de tweede, en daar komen de termen met één afgeleide vandaan.
+
+<Step title="De kwadraten">
+
+Volgens onderdeel (b) is $\hat L_x/(i\hbar) = \sin\phi\,\frac{\partial}{\partial\theta} + \cot\theta\cos\phi\,\frac{\partial}{\partial\phi}$, en $\hat L_x^2$ is $-\hbar^2$ maal deze operator twee keer toegepast. Dat uitvoeren, met $\frac{d}{d\theta}\cot\theta = -\frac{1}{\sin^2\theta}$, geeft:
+
+<Formula label="Het kwadraat van $\hat L_x$" tex="\frac{\hat L_x^2}{-\hbar^2} = \sin^2\phi\,\frac{\partial^2}{\partial\theta^2} + \cot^2\theta\cos^2\phi\,\frac{\partial^2}{\partial\phi^2} + 2\cot\theta\sin\phi\cos\phi\,\frac{\partial^2}{\partial\theta\,\partial\phi} + \cot\theta\cos^2\phi\,\frac{\partial}{\partial\theta} - \sin\phi\cos\phi\left(\frac{1}{\sin^2\theta} + \cot^2\theta\right)\frac{\partial}{\partial\phi}" cite="mit" at="Problem 6(c), p. 4 (our own solution)" />
+
+Dezelfde stappen voor $\hat L_y$, waar $\sin\phi \to -\cos\phi$ en $\cos\phi \to \sin\phi$:
+
+<Formula label="Het kwadraat van $\hat L_y$" tex="\frac{\hat L_y^2}{-\hbar^2} = \cos^2\phi\,\frac{\partial^2}{\partial\theta^2} + \cot^2\theta\sin^2\phi\,\frac{\partial^2}{\partial\phi^2} - 2\cot\theta\sin\phi\cos\phi\,\frac{\partial^2}{\partial\theta\,\partial\phi} + \cot\theta\sin^2\phi\,\frac{\partial}{\partial\theta} + \sin\phi\cos\phi\left(\frac{1}{\sin^2\theta} + \cot^2\theta\right)\frac{\partial}{\partial\phi}" cite="mit" at="Problem 6(c), p. 4 (our own solution)" />
+
+En $\hat L_z^2 = -\hbar^2\,\frac{\partial^2}{\partial\phi^2}$.
+
+</Step>
+
+<Step title="De som">
+
+De gemengde termen en de termen met één $\frac{\partial}{\partial\phi}$ vallen tegen elkaar weg. De andere combineren met $\sin^2\phi + \cos^2\phi = 1$ en $\cot^2\theta + 1 = \frac{1}{\sin^2\theta}$:
+
+<Formula label="Het kwadraat van het impulsmoment in bolcoördinaten" tex="\hat L^2 = \hat L_x^2 + \hat L_y^2 + \hat L_z^2 = -\hbar^2\left(\frac{\partial^2}{\partial\theta^2} + \cot\theta\,\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right) = -\hbar^2\left(\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\sin\theta\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)" cite="reading3" at="notes p. 6, eq. (2.19) (our own derivation)" />
+
+Dit is de vorm die de les noemt, en het hoekdeel (angular part) van de laplaciaan (Laplacian) (aantekeningen, pagina 3, vergelijking (1.10)).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Probeer het op de functie $\cos\theta$, die gelijk is aan $z/r$: $\hat L^2\cos\theta = -\hbar^2\left(-\cos\theta - \cot\theta\sin\theta\right) = 2\hbar^2\cos\theta$. Dat is een eigenfunctie met eigenwaarde $\hbar^2\,l(l + 1)$ voor $l = 1$, zoals het Legendrepolynoom $P_1 = \cos\theta$ uit de les hoort te zijn. En $\hat L_z\cos\theta = 0$: het is de toestand met $m = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

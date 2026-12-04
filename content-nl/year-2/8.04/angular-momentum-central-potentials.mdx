@@ -1,0 +1,143 @@
+---
+translatedFrom: "72748cf4b9f0"
+status: reviewed
+title: Centrale potentialen en impulsmoment
+summary: "In een centrale potentiaal is het hoekdeel van de vergelijking van Schrödinger het kwadraat van het impulsmoment. De componenten van het impulsmoment voldoen aan [L̂x, L̂y] = iħL̂z en de cyclische varianten daarvan, dus geen twee ervan zijn samen te meten, maar L̂² commuteert met elk ervan. Hun gemeenschappelijke eigentoestanden hebben L̂z = ħm met gehele m, en de hoekvergelijking voor m = 0 is de vergelijking van Legendre, waarvan de polynoomoplossingen L̂² quantiseren als ħ²ℓ(ℓ + 1)."
+quiz:
+  - question: "Wat is $[\\hat L_y, \\hat L_z]$?"
+    choices: ["$i\\hbar\\hat L_x$", "$-i\\hbar\\hat L_x$", "$0$", "$i\\hbar\\hat L_y$"]
+    explanation: "De algebra is cyclisch: $[\\hat L_x, \\hat L_y] = i\\hbar\\hat L_z$ wordt $[\\hat L_y, \\hat L_z] = i\\hbar\\hat L_x$ onder $x \\to y \\to z \\to x$."
+  - question: "Kan een toestand een gemeenschappelijke eigentoestand van $\\hat L_x$ en $\\hat L_y$ zijn met eigenwaarden die niet nul zijn?"
+    choices: ["Nee: de commutatoren dwingen af dat alle drie componenten hem op nul afbeelden", "Ja, altijd", "Alleen voor spin", "Alleen als de potentiaal centraal is"]
+    explanation: "Als je $[\\hat L_x, \\hat L_y] = i\\hbar\\hat L_z$ op zo'n toestand laat werken, krijg je $\\hat L_z\\psi = 0$, en de andere twee commutatoren geven dan ook voor $\\hat L_x$ en $\\hat L_y$ eigenwaarde nul."
+  - question: "Waarom moet $m$ in $e^{im\\phi}$ een geheel getal zijn?"
+    choices: ["De eigenfunctie moet naar haar waarde terugkeren als $\\phi$ met $2\\pi$ toeneemt", "Omdat $\\hat L_z$ hermitisch is", "Door de vergelijking van Legendre", "Omdat $l$ een geheel getal is"]
+    explanation: "$\\phi$ en $\\phi + 2\\pi$ zijn hetzelfde punt, dus $e^{2\\pi im} = 1$."
+  - question: "Hoe verhoudt de grootte van het impulsmoment zich in een toestand met $l = 2$ tot de grootst mogelijke $L_z$?"
+    choices: ["$\\sqrt6\\,\\hbar \\approx 2.45\\hbar$, meer dan de grootste $L_z = 2\\hbar$", "Beide zijn $2\\hbar$", "$\\sqrt6\\,\\hbar$, minder dan $L_z$", "$6\\hbar$"]
+    explanation: "$\\hat L^2 = \\hbar^2l(l + 1) = 6\\hbar^2$; het impulsmoment wijst nooit precies langs $z$, omdat $L_x$ en $L_y$ niet allebei nul kunnen zijn."
+flashcards:
+  - front: "De algebra van het impulsmoment"
+    back: "$[\\hat L_x, \\hat L_y] = i\\hbar\\hat L_z$, $[\\hat L_y, \\hat L_z] = i\\hbar\\hat L_x$, $[\\hat L_z, \\hat L_x] = i\\hbar\\hat L_y$; $\\hat L^2$ commuteert met alle drie."
+  - front: "L̂z en L̂² in bolcoördinaten"
+    back: "$\\hat L_z = \\frac{\\hbar}{i}\\frac{\\partial}{\\partial\\phi}$ en $\\hat L^2 = -\\hbar^2\\left(\\frac{1}{\\sin\\theta}\\frac{\\partial}{\\partial\\theta}\\sin\\theta\\frac{\\partial}{\\partial\\theta} + \\frac{1}{\\sin^2\\theta}\\frac{\\partial^2}{\\partial\\phi^2}\\right)$."
+  - front: "Legendrepolynomen"
+    back: "Oplossingen van $\\frac{d}{dx}\\left((1 - x^2)\\frac{dP_l}{dx}\\right) + l(l + 1)P_l = 0$ die regulier zijn bij $x = \\pm1$, met $l = 0, 1, 2, \\dots$; $P_0 = 1$, $P_1 = x$, $P_2 = \\frac12(3x^2 - 1)$."
+leadsTo:
+  - "Geassocieerde Legendrefuncties, bolfuncties en de radiale vergelijking."
+---
+
+De quantummechanica gaat nu naar drie dimensies. Als de potentiaal (potential) alleen afhangt van de afstand tot een centrum, wordt het hoekdeel (angular part) van het probleem beheerst door het impulsmoment (angular momentum), een nieuwe observabele (observable) met verrassende eigenschappen. Deze pagina behandelt de eerste drie paragrafen van de aantekeningen, tot en met de Legendrepolynomen (Legendre polynomials) (aantekeningen, pagina's 1–9); de volgende pagina gaat verder met de geassocieerde Legendrefuncties (associated Legendre functions) en de radiale vergelijking (radial equation). (Het materiaal van MIT voor de colleges 20 en 21 bestaat uit één stel collegeaantekeningen van Zwiebach; deze pagina volgt hun volgorde in eigen woorden, met een eigen uitgewerkt voorbeeld. De figuur uit de aantekeningen is niet overgenomen. De aantekeningen schrijven het impulsmomentgetal als een schrijfletter ℓ; in formules schrijft deze pagina het als $l$, dat de voorleesfunctie kan uitspreken.)
+
+## Impuls genereert translaties
+
+Het impulsmoment zal rotaties (rotations) genereren, net zoals de impuls (momentum) translaties (translations) genereert. Om dat laatste te zien, pas je de exponentiële functie van $\hat p = \frac{\hbar}{i}\frac{d}{dx}$ toe op een golffunctie (wavefunction) en herken je de reeks van Taylor (Taylor series) (aantekeningen, pagina 1):
+
+<Formula label="Impuls genereert translaties" tex="e^{i\hat pa/\hbar}\psi(x) = e^{a\frac{d}{dx}}\psi(x) = \psi(x) + a\psi'(x) + \frac{a^2}{2!}\psi''(x) + \cdots = \psi(x + a)" cite="mit" at="notes p. 1, eqs. (1.1)–(1.3)" />
+
+De operator verschuift de hele golffunctie, over $-a$. Er zijn twee soorten impulsmoment: het **baanimpulsmoment** (orbital angular momentum), afkomstig van beweging rond een punt, en de **spin**, die zelfs puntdeeltjes hebben; een groot deel van de wiskunde is gemeenschappelijk (aantekeningen, pagina 2).
+
+## Centrale potentialen
+
+In drie dimensies is $\hat{\vec x} = (\hat x, \hat y, \hat z)$ en $\hat{\vec p} = \frac{\hbar}{i}\nabla$, met $[\hat x, \hat p_x] = [\hat y, \hat p_y] = [\hat z, \hat p_z] = i\hbar$ en alle andere commutatoren (commutators) van coördinaten en impulsen nul (aantekeningen, pagina 2, vergelijkingen (1.4)–(1.5)). Een potentiaal is **centraal** (central) als hij alleen afhangt van de afstand $r$ tot de oorsprong, $V(\vec r) = V(r)$: hij is bolsymmetrisch (spherically symmetric) (aantekeningen, pagina 2). De vergelijking $-\frac{\hbar^2}{2m}\nabla^2\psi + V(r)\psi = E\psi$ vraagt dan om bolcoördinaten (spherical coordinates), waarin (aantekeningen, pagina 2)
+
+<Formula label="De laplaciaan in bolcoördinaten" tex="\nabla^2 = \frac1r\frac{\partial^2}{\partial r^2}r + \frac{1}{r^2}\left(\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\sin\theta\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)" cite="mit" at="notes p. 2, eq. (1.8)" />
+
+De aantekeningen stellen twee doelen (aantekeningen, pagina 3). Ten eerste is de uitdrukking tussen haakjes voor de hoeken gelijk aan $-\hat L^2/\hbar^2$, met $\hat L^2 = \hat L_x^2 + \hat L_y^2 + \hat L_z^2$, zodat de vergelijking wordt (vergelijkingen (1.10)–(1.13))
+
+<Formula label="Vergelijking van Schrödinger in een centrale potentiaal" tex="-\frac{\hbar^2}{2m}\frac1r\frac{\partial^2}{\partial r^2}\left(r\psi\right) + \frac{\hat L^2}{2mr^2}\psi + V(r)\psi = E\psi" cite="mit" at="notes p. 3, eq. (1.13)" />
+
+Ten tweede beschrijft dezelfde vergelijking twee deeltjes waarvan de wisselwerking alleen van hun onderlinge afstand afhangt, $V(|\vec r_1 - \vec r_2|)$, zoals het proton en het elektron van waterstof (vergelijking (1.14)); die herleiding wordt in deze aantekeningen niet uitgevoerd.
+
+## De operatoren van het impulsmoment
+
+Klassiek is $\vec L = \vec r \times \vec p$. De quantumoperatoren nemen dat over (aantekeningen, pagina 3):
+
+<Formula label="Operatoren van het impulsmoment" tex="\hat L_x = \hat y\hat p_z - \hat z\hat p_y, \qquad \hat L_y = \hat z\hat p_x - \hat x\hat p_z, \qquad \hat L_z = \hat x\hat p_y - \hat y\hat p_x" cite="mit" at="notes p. 3, eq. (2.2)" />
+
+Er is geen dubbelzinnigheid in de volgorde, omdat elk product een coördinaat koppelt aan een impuls langs een andere as, en die commuteren. Elke component is hermitisch (Hermitian): $(\hat y\hat p_z)^\dagger = \hat p_z\hat y = \hat y\hat p_z$, enzovoort, dus alle drie zijn observabelen (aantekeningen, pagina 4, vergelijkingen (2.3)–(2.5)).
+
+**Commutatoren** (aantekeningen, pagina 4). In $[\hat L_x, \hat L_y]$ commuteren alleen $\hat z$ en $\hat p_z$ niet, dus blijven er maar twee termen over: $\hat y[\hat p_z, \hat z]\hat p_x + \hat x[\hat z, \hat p_z]\hat p_y = i\hbar(\hat x\hat p_y - \hat y\hat p_x)$ (vergelijkingen (2.6)–(2.7)). Cyclisch verwisselen, $x \to y \to z \to x$, geeft de rest, de **algebra van het impulsmoment** (algebra of angular momentum) (aantekeningen, pagina 4):
+
+<Formula label="Algebra van het impulsmoment" tex="\left[\hat L_x, \hat L_y\right] = i\hbar\hat L_z, \qquad \left[\hat L_y, \hat L_z\right] = i\hbar\hat L_x, \qquad \left[\hat L_z, \hat L_x\right] = i\hbar\hat L_y" cite="mit" at="notes p. 4, eq. (2.9)" />
+
+Commutatoren van impulsmomenten geven impulsmomenten, zonder dat er coördinaten of impulsen overblijven. Spinoperatoren kun je niet met coördinaten en impulsen schrijven (hun eenvoudigste vorm is die van twee-bij-tweematrices), en toch voldoen ze aan precies dezelfde algebra (aantekeningen, pagina 5, vergelijking (2.10)).
+
+**Geen twee componenten tegelijk** (aantekeningen, pagina's 5–6). Stel dat $\psi_0$ een eigentoestand (eigenstate) was van zowel $\hat L_x$ als $\hat L_y$, met eigenwaarden (eigenvalues) $\lambda_x$ en $\lambda_y$. De eerste commutator geeft, werkend op deze toestand, $i\hbar\hat L_z\psi_0 = (\lambda_x\lambda_y - \lambda_y\lambda_x)\psi_0 = 0$; daarna geven de andere twee $\lambda_x = \lambda_y = 0$ (vergelijkingen (2.11)–(2.13)). Alleen de triviale toestand die door alle drie componenten op nul wordt afgebeeld, ontsnapt hieraan, dus geen twee componenten zijn samen te meten.
+
+**$\hat L^2$ commuteert met elke component** (aantekeningen, pagina 6). Met $[A, BC] = [A, B]C + B[A, C]$ geldt
+
+<Formula label="$\hat L^2$ commuteert met $\hat L_z$" tex="\left[\hat L_z, \hat L^2\right] = \left[\hat L_z, \hat L_x\right]\hat L_x + \hat L_x\left[\hat L_z, \hat L_x\right] + \left[\hat L_z, \hat L_y\right]\hat L_y + \hat L_y\left[\hat L_z, \hat L_y\right] = 0" cite="mit" at="notes p. 6, eq. (2.14)" />
+
+omdat de vier termen samen $i\hbar(\hat L_y\hat L_x + \hat L_x\hat L_y - \hat L_x\hat L_y - \hat L_y\hat L_x)$ zijn. (In de laatste regel van vergelijking (2.14) van de aantekeningen staan de twee operatoren van de vierde term in de verkeerde volgorde; de uitkomst, nul, blijft staan.) $\hat L^2$ is een **Casimiroperator** (Casimir operator): hij commuteert met alle drie componenten. Dus kunnen $\hat L_z$ en $\hat L^2$ eigentoestanden delen.
+
+**In bolcoördinaten** (aantekeningen, pagina 6). Met $x = r\sin\theta\cos\phi$, $y = r\sin\theta\sin\phi$, $z = r\cos\theta$ (vergelijking (2.15)) geeft de kettingregel (chain rule) $\frac{\partial}{\partial\phi} = x\frac{\partial}{\partial y} - y\frac{\partial}{\partial x}$, dus (vergelijkingen (2.16)–(2.18))
+
+<Formula label="$\hat L_z$ en $\hat L^2$ in bolcoördinaten" tex="\hat L_z = \frac{\hbar}{i}\frac{\partial}{\partial\phi}, \qquad \hat L^2 = -\hbar^2\left(\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\sin\theta\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)" cite="mit" at="notes p. 6, eqs. (2.18)–(2.19)" />
+
+$\hat L_z$ is als een impuls langs de cirkel van $\phi$, wat bevestigt dat hij rotaties om de $z$-as genereert; $\hat L^2$ is het hoekdeel van de laplaciaan (Laplacian), zoals beloofd.
+
+## Eigentoestanden van L̂z en L̂²
+
+Zoek functies $\psi_{l m}(\theta, \phi)$ met (aantekeningen, pagina 7)
+
+<Formula label="Gemeenschappelijke eigenwaardevergelijkingen" tex="\hat L_z\psi_{l m} = \hbar m\,\psi_{l m}, \qquad \hat L^2\psi_{l m} = \hbar^2l(l + 1)\,\psi_{l m}" cite="mit" at="notes p. 7, eq. (3.1)" />
+
+met $m$ en $l$ reëel en zonder eenheid. De eigenwaarden van $\hat L^2$ kunnen niet negatief zijn, omdat $(\psi, \hat L^2\psi) = (\hat L_x\psi, \hat L_x\psi) + (\hat L_y\psi, \hat L_y\psi) + (\hat L_z\psi, \hat L_z\psi) \ge 0$ (vergelijkingen (3.2)–(3.3)), en $l(l + 1)$ doorloopt alle niet-negatieve waarden als $l \ge 0$ (aantekeningen, pagina 7).
+
+**Het deel in $\phi$** (aantekeningen, pagina 7). $\frac{\hbar}{i}\frac{\partial\psi}{\partial\phi} = \hbar m\psi$ geeft $\psi_{l m} = e^{im\phi}P_l^m(\theta)$. De hoeken $\phi$ en $\phi + 2\pi$ zijn hetzelfde punt, dus $e^{2\pi im} = 1$ en (vergelijkingen (3.4)–(3.8))
+
+<Formula label="$m$ is een geheel getal" tex="\psi_{l m}(\theta, \phi) = e^{im\phi}\,P_l^m(\theta), \qquad m \in \mathbb{Z}" cite="mit" at="notes p. 7, eqs. (3.5) and (3.8)" />
+
+(Een voetnoot in de aantekeningen voegt eraan toe dat de eis van een tekenwisseling na $2\pi$ geen consistente verzameling toestanden oplevert.)
+
+**Het deel in $\theta$** (aantekeningen, pagina 8). Als je $e^{im\phi}$ invult in de vergelijking voor $\hat L^2$ en $x = \cos\theta$ schrijft, zodat $\sin\theta\frac{d}{d\theta} = -(1 - x^2)\frac{d}{dx}$, krijg je de vergelijking voor de **geassocieerde Legendrefuncties** (vergelijkingen (3.9)–(3.15)):
+
+<Formula label="Geassocieerde vergelijking van Legendre" tex="\frac{d}{dx}\left(\left(1 - x^2\right)\frac{dP_l^m}{dx}\right) + \left(l(l + 1) - \frac{m^2}{1 - x^2}\right)P_l^m(x) = 0" cite="mit" at="notes p. 8, eq. (3.15)" />
+
+## De vergelijking van Legendre en de quantisatie van ℓ
+
+Voor $m = 0$ is dit de **vergelijking van Legendre** (Legendre's equation) voor $P_l(x)$ (aantekeningen, pagina 8, vergelijking (3.16)). Met een machtreeks (power series) $\sum a_kx^k$, regulier bij $x = 0$, geeft de coëfficiënt van $x^k$ (aantekeningen, pagina 9)
+
+<Formula label="Recursie voor de vergelijking van Legendre" tex="a_{k+2} = -\frac{l(l + 1) - k(k + 1)}{(k + 1)(k + 2)}\,a_k" cite="mit" at="notes p. 9, eqs. (3.18)–(3.19)" />
+
+Als de reeks niet stopt, divergeert ze bij $x = \pm1$, dat wil zeggen bij $\theta = 0$ of $\pi$. Ze stopt als $l(l + 1) = k(k + 1)$ voor een geheel getal $k \ge 0$: neem $l = k$, en $P_l$ is een polynoom van graad $l$. Dus (aantekeningen, pagina 9)
+
+<Formula label="Quantisatie van $l$" tex="l = 0, 1, 2, 3, \dots" cite="mit" at="notes p. 9, eq. (3.20)" />
+
+net zoals $m$ gequantiseerd was. De **Legendrepolynomen** volgen uit de formule van Rodrigues (Rodrigues' formula) (de aantekeningen spellen de naam "Rodriguez") of uit een genererende functie (generating function), en hebben een welbepaalde pariteit (parity) (aantekeningen, pagina 9):
+
+<Formula label="De formule van Rodrigues en de eerste Legendrepolynomen" tex="P_l(x) = \frac{1}{2^l\,l!}\frac{d^l}{dx^l}\left(x^2 - 1\right)^l; \qquad P_0 = 1, \quad P_1 = x, \quad P_2 = \frac12\left(3x^2 - 1\right)" cite="mit" at="notes p. 9, eqs. (3.21) and (3.23)" />
+
+<Plot variable="x" domain={[-1, 1]} range={[-1.2, 1.4]} xLabel="x = cos θ" yLabel="P_ℓ(x)"
+  curves={[
+    { expr: "x", label: "ℓ = 1" },
+    { expr: "(3*x^2 - 1)/2", label: "ℓ = 2", dash: true },
+    { expr: "(5*x^3 - 3*x)/2", label: "ℓ = 3" }
+  ]}
+  caption="De Legendrepolynomen $P_1$, $P_2$ en $P_3$, berekend uit de formule van Rodrigues ($P_3 = (5x^3 - 3x)/2$ is de toevoeging van deze pagina). Elke $P_l$ heeft $l$ nulpunten tussen −1 en 1 en pariteit $(-1)^l$; allemaal zijn ze gelijk aan 1 bij $x = 1$." />
+
+<WorkedExample title="Het rekenwerk met Legendrepolynomen controleren">
+<Problem>
+(a) Controleer dat $P_2 = \frac12(3x^2 - 1)$ een oplossing is van de vergelijking van Legendre met $l = 2$. (b) Bouw de oplossing voor $l = 2$ op uit de recursie, te beginnen met $a_0 = 1$. (c) Bepaal $P_2$ uit de formule van Rodrigues. (d) Vergelijk voor $l = 2$ de waarde $\sqrt{\langle\hat L^2\rangle}$ met de grootst mogelijke $L_z$.
+</Problem>
+<Step title="(a) Rechtstreekse controle">
+Uitgeschreven luidt de vergelijking $(1 - x^2)P'' - 2xP' + l(l + 1)P = 0$. Met $P_2' = 3x$ en $P_2'' = 3$: $3(1 - x^2) - 6x^2 + 6 \cdot \frac12(3x^2 - 1) = 3 - 9x^2 + 9x^2 - 3 = 0$.
+</Step>
+<Step title="(b) Recursie">
+Met $a_1 = 0$ (de even reeks) is $a_2 = -\frac{6 - 0}{1 \times 2}a_0 = -3$, en $a_4 = -\frac{6 - 6}{3 \times 4}a_2 = 0$: de reeks stopt bij $1 - 3x^2 = -2P_2$.
+</Step>
+<Step title="(c) Rodrigues">
+$\frac{1}{8}\frac{d^2}{dx^2}(x^4 - 2x^2 + 1) = \frac18(12x^2 - 4) = \frac12(3x^2 - 1)$.
+</Step>
+<Step title="(d) Nooit langs de as">
+$\hat L^2 = \hbar^2l(l + 1) = 6\hbar^2$, dus de grootte is $\sqrt6\,\hbar \approx 2.45\hbar$, meer dan de grootste $L_z = l\hbar = 2\hbar$ (de volgende pagina laat zien dat $|m| \le l$). Het impulsmoment ligt nooit precies langs $z$: dan zouden $L_x$ en $L_y$ allebei nul zijn, en dat verbiedt de algebra.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Impuls genereert translaties, $e^{i\hat pa/\hbar}\psi(x) = \psi(x + a)$; impulsmoment genereert rotaties.
+- In een centrale potentiaal is het hoekdeel van $\nabla^2$ gelijk aan $-\hat L^2/(\hbar^2r^2)$.
+- $[\hat L_x, \hat L_y] = i\hbar\hat L_z$ en de cyclische varianten: geen twee componenten delen niet-triviale eigentoestanden, maar $\hat L^2$ commuteert met alle drie.
+- Gemeenschappelijke eigentoestanden van $\hat L_z$ en $\hat L^2$ zijn $e^{im\phi}P_l^m(\cos\theta)$ met gehele $m$; de eis dat de oplossingen van de vergelijking van Legendre regulier zijn, dwingt $l = 0, 1, 2, \dots$ en de Legendrepolynomen af.
