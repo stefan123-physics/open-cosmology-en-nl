@@ -4065,7 +4065,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 8 and Problem Sets 1 and 2. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 10a and Problem Sets 1 to 3. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4110,3 +4110,11 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | star formation history; present-day mass function; clumping; coeval population | de stervormingsgeschiedenis; de huidige massafunctie; de klonterigheid; de even oude populatie | | stellar-populations-chemical-evolution |
 | turnoff mass; remnant; core-collapse supernovae; yield; return fraction | de afbuigmassa; het restant; supernovae door kerninstorting; de opbrengst; de teruggegeven fractie | | stellar-populations-chemical-evolution |
 | burning rate; mass inflow / outflow rate; return rate | de verbrandingssnelheid; de instroom / de uitstroom; de teruggave (per tijdseenheid) | never "tempo" for a rate | stellar-populations-chemical-evolution |
+| frame (axes fixed to the Sun); sign convention; best-fit values; standard error | het assenstelsel; de tekenafspraak (never "tekenconventie"); de best passende waarden; de standaardfout | | 8-902-problem-set-3 |
+| epicycle period 2π/κ; radial period T_r of an eccentric orbit | de trillingstijd; de radiale periode | | 8-902-problem-set-3, 8-902-problem-set-2 |
+| solid body; shell (of a sphere); squeezed-flat Kepler ellipse | het starre lichaam; de schil (ze); de platgedrukte Keplerellips | | 8-902-problem-set-3 |
+| unified model; Seyfert galaxy; broad-line / narrow-line region | het geünificeerde model; het Seyfertstelsel (capital S, decision 1); het brede-lijnengebied / het smalle-lijnengebied | main-list "?" / lower-case rows: change request for A | g-dwarf-problem-agn |
+| radio quiet / radio loud; lobes; radiative efficiency; accretion rate; enrichment history | radiostil / radioluid; de lobben; het stralingsrendement; de accretiesnelheid; de verrijkingsgeschiedenis | | g-dwarf-problem-agn |
+| looking straight down the jet | recht in de jet kijken | never "langs de jet" | g-dwarf-problem-agn |
+| expansion rate H | het uitdijingstempo (decision 26) | the one allowed "tempo" | cosmological-principle-expansion |
+| de Sitter / Einstein–de Sitter model; model universes; recollapse | het De Sitter-model; het model van Einstein en De Sitter; de modelheelallen; weer ineenstorten | | cosmological-principle-expansion |
