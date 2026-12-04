@@ -85,3 +85,7 @@ Formula checks (equation numbers and printed pages checked against the running p
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - Every <Formula> on the page agrees with the printed equation.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: "$1/r^2$" in quiz 2, "the softening length $\epsilon$" in its explanation and in a flashcard; the Eddington flashcard now writes $M_\text{BH}$, as Eq. (4.12) on the page does. The Dutch page has the same change. No number changed.

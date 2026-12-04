@@ -1,0 +1,611 @@
+---
+translatedFrom: "adea8e6ecf40"
+status: reviewed
+title: "Opgavenset 2: grootte en profiel van halo's, spin en adiabatische contractie"
+summary: "Vijf opgaven over halo's van donkere materie (dark matter halos): de grootte van een halo zoals die van de Melkweg (Milky Way) uit zijn dichtheidscontrast (density contrast), de logaritmische helling (logarithmic slope) van het Einastoprofiel (Einasto profile) en het NFW-profiel, de ingesloten massa (enclosed mass) en de karakteristieke stralen (characteristic radii) van het NFW-profiel en het Hernquistprofiel (Hernquist profile), de spinparameter (spin parameter) van een roterende bol, en de adiabatische contractie (adiabatic contraction) van een NFW-halo rond een sterrenstelsel met een Hernquistprofiel."
+---
+
+Deze set oefent hoofdstuk 3 van Ignacio Ferreras, *Fundamentals of Dark Matter* (UCL Press, 2025, met de licentie CC BY-NC 4.0): de lessen [Halo's van donkere materie](/courses/fundamentals-of-dark-matter/dark-matter-halos) (paragrafen 3.1 en 3.2) en [Kernen of pieken?](/courses/fundamentals-of-dark-matter/core-cusp-problem) (het deel daarvan over adiabatische contractie, paragraaf 3.3), met [bolsymmetrische ineenstorting (spherical collapse)](/courses/8-902/spherical-collapse) en de [viriaalstelling (virial theorem)](/courses/8-902/virial-theorem) uit 8.902. De set gebruikt alle vijf genummerde opgaven van het hoofdstuk, 3.1 tot en met 3.5, in de volgorde van het boek. De opgaven zijn in onze eigen woorden herschreven; het boek drukt geen uitwerkingen af, dus de hints, de uitwerkingen en de antwoordvakken zijn van ons. Waar het boek een getal of een conventie openlaat, kiezen we er een en zeggen we dat ("onze keuze", "onze lezing"); onderdelen die verder gaan dan het boek, zijn gemarkeerd met "(onze toevoeging)".
+
+Twee opgaven verwijzen naar ander materiaal. Opgave 3.1 gaat uit van een resultaat uit het eerdere boek van de auteur over de dynamica van sterrenstelsels; dat boek wordt hier niet gebruikt. Het resultaat zelf, dat de gemiddelde dichtheid van een halo bij zijn ineenstorting ongeveer 180 keer de achtergronddichtheid (background density) is, is het resultaat uit de les en uit de pagina over bolsymmetrische ineenstorting van 8.902. Opgave 3.5 vraagt de lezer te vergelijken met een figuur uit het boek; we nemen de figuur niet over, en de vergelijking hier is tussen onze eigen berekende krommen. Opgave 3.3 wordt al uitgewerkt in de les [Halo's van donkere materie](/courses/fundamentals-of-dark-matter/dark-matter-halos) (het uitgewerkte voorbeeld "Massa en rotatiekromme van een NFW-halo"): ze blijft in de set, en er volgt een onderdeel van onszelf op.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier (opgaven 3.2, 3.3 en 3.5 vragen ook een kleine numerieke berekening: een rekenmachine met een nulpuntzoeker (root finder), een spreadsheet of een paar regels Python volstaat). Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat; typ decimale getallen, bijvoorbeeld `0,25` of `1,2e5`, in de eenheid die het vak noemt. Een formulevak accepteert een uitdrukking in de letters die het noemt, bijvoorbeeld `a*b/c` of `sqrt(a)/b^2`; typ `^` voor machten.
+
+Het boek geeft geen punten: de punten zijn van ons, 100 in totaal (20, 20, 15, 20 en 25 voor de vijf opgaven), en ook elke verdeling over de onderdelen is van ons. Onderdelen die je iets laten aantonen of bespreken, hebben geen vak: open de uitwerking en beoordeel jezelf. Als je vastzit, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de lessen. $r$ is de afstand tot het centrum van een halo, $r_S$ zijn schaalstraal (scale radius), $x = r/r_S$, $r_h$ de halostraal (halo radius), $c = r_h/r_S$ de concentratie (concentration), $\rho$ de dichtheid en $\gamma = d\ln\rho/d\ln r$ haar logaritmische helling, $M(r)$ de massa binnen straal $r$ en $v_c$ de cirkelsnelheid (circular velocity). $G$ is de gravitatieconstante (gravitational constant).
+
+Constanten en kosmologie (onze keuze waar het boek ze openlaat): $G = 6.67430 \times 10^{-11}$ m³ kg⁻¹ s⁻² (CODATA 2018), de zonsmassa (solar mass) $M_\odot = 1.98841 \times 10^{30}$ kg (uit de nominale waarde van $GM_\odot$ van de IAU uit 2015, resolutie B3, gedeeld door $G$), 1 Mpc $= 3.0857 \times 10^{22}$ m, en de waarden die het boek in dit hoofdstuk gebruikt: $H_0 = 70$ km/s/Mpc en $\Omega_{m,0} = 0.3$.
+
+## Opgave 3.1
+
+<Exercise id="e1" title="Hoe ver reikt een halo zoals die van de Melkweg?" points={20} mit="Exercise 3.1">
+
+Een halo van donkere materie van $10^{12}\,M_\odot$ herbergt een sterrenstelsel zoals de Melkweg. Gebruik het resultaat van bolsymmetrische ineenstorting dat de gemiddelde dichtheid binnen de halo ongeveer 180 keer de gemiddelde dichtheid van materie in het heelal (de achtergronddichtheid) is op het moment dat de halo ineenstortte. Schat de straal van de halo, vergelijk die met de grootte van het lichtgevende deel van onze Melkweg, en bespreek wat je hebt aangenomen over het kosmologische model (cosmological model) en de roodverschuiving (redshift) van de ineenstorting (opgave 3.1 uit het boek, pagina 52).
+
+<Part label="A" points={8}>
+
+Stel dat de halo vandaag is ineengestort, bij roodverschuiving $z_c = 0$ (onze keuze). Wat is zijn straal $R$, in kpc (tolerantie 2%)?
+
+<Hint>
+
+De gemiddelde dichtheid van materie vandaag is $\Omega_{m,0}$ keer de kritieke dichtheid (critical density) $3H_0^2/8\pi G$. Als je in zonsmassa's en Mpc rekent, blijven de getallen klein.
+
+</Hint>
+
+<Hint>
+
+De halo is een bol met massa $M$ waarvan de gemiddelde dichtheid 180 keer die achtergrond is: los $M = \frac43\pi R^3 \times 180\,\bar\rho$ op naar $R$.
+
+</Hint>
+
+<Answer id="e1-r0" label="$R$ in kpc:" value="319" tolerance="2%" calc="e1-r0" />
+
+<Solution>
+
+**Het idee.** De massa en de gemiddelde dichtheid van de halo leggen zijn volume vast, en de gemiddelde dichtheid is een vast veelvoud van de achtergronddichtheid.
+
+<Step title="De achtergronddichtheid">
+
+$H_0 = 70$ km/s/Mpc geeft de kritieke dichtheid $\rho_c = 3H_0^2/8\pi G = 1.360 \times 10^{11}\,M_\odot$ per Mpc³, dus de gemiddelde dichtheid van materie vandaag is $\bar\rho_0 = 0.3\rho_c = 4.080 \times 10^{10}\,M_\odot$ per Mpc³.
+
+</Step>
+
+<Step title="De straal">
+
+<Formula label="Straal van een halo die bij roodverschuiving $z_c$ ineenstortte" tex="R = \left[\frac{3M}{4\pi \times 180\,\bar\rho_0\,(1 + z_c)^3}\right]^{1/3}" cite="mit" at="Exercise 3.1, p. 52 (our own solution)" />
+
+Voor $z_c = 0$: $R = [3 \times 10^{12}/(4\pi \times 180 \times 4.080 \times 10^{10})]^{1/3}$ Mpc $= 0.319$ Mpc $= 319$ kpc.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het uitgewerkte voorbeeld van de les neemt een halo van $3 \times 10^{11}\,M_\odot$ bij 200 keer de huidige gemiddelde dichtheid en vindt ongeveer 0,21 Mpc (0,206 Mpc voor het afronden). Onze halo is 3,33 keer zo zwaar en zit op 180 in plaats van 200 keer de achtergrond: $206 \times (3.33 \times 200/180)^{1/3}$ kpc $= 319$ kpc, hetzelfde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={8}>
+
+Stel nu dat de halo eerder ineenstortte, bij $z_c = 1$ (onze keuze). Wat is zijn straal in kpc (tolerantie 2%)? En (onze toevoeging) bij welke roodverschuiving van ineenstorting $z_c$ zou zijn straal 200 kpc zijn, de bovenkant van het bereik dat het boek voor de halo van de Melkweg geeft (tolerantie 2%)?
+
+<Hint>
+
+De gemiddelde dichtheid van materie groeit naar het verleden toe als $(1 + z)^3$. Hoe schaalt $R$ bij vaste massa met $1 + z_c$?
+
+</Hint>
+
+<Answer id="e1-r1" label="$R$ in kpc voor $z_c = 1$:" value="160" tolerance="2%" calc="e1-r1" />
+
+<Answer id="e1-zc" label="$z_c$ voor $R = 200$ kpc:" value="0.596" tolerance="2%" calc="e1-zc" />
+
+<Solution>
+
+**Het idee.** Bij vaste massa is $R \propto \bar\rho^{-1/3} \propto (1 + z_c)^{-1}$: een halo die ineenstortte toen het heelal half zo groot was als nu, is half zo groot.
+
+<Step title="Ineenstorting bij $z_c = 1$">
+
+$R = 319\ \text{kpc}/(1 + 1) = 160$ kpc.
+
+</Step>
+
+<Step title="De roodverschuiving van ineenstorting voor 200 kpc">
+
+$1 + z_c = 319/200 = 1.596$, dus $z_c = 0.596$, ongeveer 0,6.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $z_c = 1$ is de achtergronddichtheid van materie $8 \times 4.080 \times 10^{10} = 3.264 \times 10^{11}\,M_\odot$ per Mpc³, en $[3 \times 10^{12}/(4\pi \times 180 \times 3.264 \times 10^{11})]^{1/3}$ Mpc $= 0.160$ Mpc, zoals hierboven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={4}>
+
+Vergelijk deze stralen met de afmeting van de lichtgevende schijf van de Melkweg (ongeveer 10 tot 20 kpc, zoals het boek op pagina 52 zegt), en bespreek de aannamen: de roodverschuiving van de ineenstorting, het kosmologische model en de factor 180 zelf. Beoordeel jezelf met de uitwerking.
+
+<Solution>
+
+**Het idee.** De schatting is robuust tot op een factor van ongeveer twee; wat de details ook zijn, de halo is tien of meer keer zo groot als de schijf.
+
+<Step title="Halo tegenover schijf">
+
+Tussen $z_c = 0$ en $z_c = 1$ loopt de straal van 319 tot 160 kpc, dezelfde schaal als de 100 tot 200 kpc die het boek voor de halo van de Melkweg geeft (een eerdere ineenstorting past beter bij dat bereik). De lichtgevende schijf reikt tot 10 à 20 kpc: de straal van de halo is ruwweg 10 tot 30 keer zo groot ($160/15 \approx 11$, $319/15 \approx 21$), en zijn volume duizenden keren zo groot. Dat is het beeld van het hoofdstuk: gas koelde af en zakte naar het centrum van een veel grotere donkere halo.
+
+</Step>
+
+<Step title="De roodverschuiving van de ineenstorting">
+
+$R \propto (1 + z_c)^{-1}$, dus de roodverschuiving telt het zwaarst. Een halo heeft niet één moment van ineenstorting: hij groeit door samensmeltingen (mergers) en accretie (accretion), dus "de" roodverschuiving van ineenstorting is een afspraak (bijvoorbeeld het moment waarop de helft van de huidige massa aanwezig was). Halo's die eerder ineenstortten, zijn dichter en kleiner, zoals de les zegt.
+
+</Step>
+
+<Step title="Het kosmologische model">
+
+Alleen de achtergronddichtheid van **materie** komt erin voor, $\bar\rho = \Omega_{m,0}\rho_c(1 + z_c)^3$, en die hangt af van $\Omega_{m,0}h^2$, niet van de kosmologische constante (cosmological constant). In een heelal van Einstein en De Sitter (Einstein–de Sitter universe), met $\Omega_{m,0} = 1$ en dezelfde $H_0$, is de achtergrond vandaag $1/0.3$ keer zo dicht, en wordt $R$ vermenigvuldigd met $0.3^{1/3} = 0.67$: 214 kpc voor $z_c = 0$. Het kosmologische model speelt nog op twee andere plaatsen een rol. Het bepaalt **wanneer** een halo met deze massa doorgaans ineenstort (met een kosmologische constante gaat de groei van structuur op late tijden langzamer). En de factor 180 is de uitkomst van bolsymmetrische ineenstorting in een heelal van Einstein en De Sitter ($18\pi^2 \approx 178$); met een kosmologische constante geeft dezelfde berekening een grotere factor voor halo's die laat ineenstorten, waardoor ze iets kleiner worden (onze opmerking; $R$ verandert alleen met de derdemachtswortel van die factor). De les merkt ook op dat andere afspraken (200 keer de kritieke dichtheid, bijvoorbeeld) andere stralen geven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3.2
+
+<Exercise id="e2" title="De logaritmische helling van het Einastoprofiel" points={20} mit="Exercise 3.2">
+
+Het Einastoprofiel is
+
+<Formula label="Einastoprofiel" tex="\rho(x; \alpha) = \rho_S\,\exp\left[-\frac{2}{\alpha}\left(x^\alpha - 1\right)\right], \qquad x = \frac{r}{r_S}" cite="mit" at="Eq. (3.3), p. 56" />
+
+en de logaritmische helling van een dichtheidsprofiel (density profile) is
+
+<Formula label="Logaritmische helling" tex="\gamma(r) = \frac{d\ln\rho}{d\ln r}" cite="mit" at="Eq. (3.1), p. 55" />
+
+die voor de isotherme bol (isothermal sphere) bij elke straal gelijk is aan $-2$. Toon aan dat het Einastoprofiel deze isotherme helling voor elke $\alpha$ bij de schaalstraal bereikt, en controleer numeriek dat zijn helling zich gedraagt als die van het NFW-profiel, $\rho = \rho_0/[x(1+x)^2]$, voor $\alpha$ in de buurt van 0,2 (opgave 3.2 uit het boek, pagina 56).
+
+<Part label="A" points={8}>
+
+Bepaal de logaritmische helling $\gamma$ van het Einastoprofiel als functie van $x$, en toon aan dat ze bij $r = r_S$ voor elke $\alpha$ gelijk is aan $-2$. (De les noemt het resultaat; leid het af.)
+
+<Hint>
+
+Omdat $d\ln r = d\ln x$, heb je $d\ln\rho/d\ln x = x\,d\ln\rho/dx$ nodig. Neem eerst de logaritme van $\rho$.
+
+</Hint>
+
+<Answer id="e2-gamma" label="$\gamma =$" expr="-2*x^a"
+  vars={{ x: [5, 10], a: [0.1, 0.5] }}
+  names={{ a: "\\alpha" }}
+  mistakes={[
+    { expr: "-2*x^(a - 1)", hint: "Dat is de afgeleide van ln ρ naar x. De helling is de afgeleide naar ln r, en daarvoor is nog een factor x nodig." },
+    { expr: "-(2/a)*x^a", hint: "Differentieer ook de macht: de afgeleide van x tot de macht α levert een factor α op, die tegen de 1/α vooraan wegvalt." },
+    { expr: "-(2/a)*(x^a - 1)", hint: "Dat is ln(ρ/ρ_S) zelf. Je hebt nog de afgeleide daarvan naar ln r nodig." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Voor een exponentieel profiel is de logaritme eenvoudig, en de helling is één afgeleide daarvan.
+
+<Step title="De helling">
+
+$\ln\rho = \ln\rho_S - \frac{2}{\alpha}(x^\alpha - 1)$, en $d(x^\alpha)/d\ln x = \alpha x^\alpha$, dus
+
+<Formula label="Helling van het Einastoprofiel" tex="\gamma = \frac{d\ln\rho}{d\ln x} = -\frac{2}{\alpha}\,\alpha x^\alpha = -2x^\alpha" cite="mit" at="Exercise 3.2, p. 56 (our own solution)" />
+
+Bij $r = r_S$ is $x = 1$ en $x^\alpha = 1$ voor elke $\alpha$, dus $\gamma = -2$: de isotherme waarde.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De exponent van het profiel is hiervoor gemaakt: de factor $2/\alpha$ vooraan zorgt ervoor dat de helling bij $x = 1$ gelijk is aan $-2$, wat $\alpha$ ook is. Voor $x \to 0$ gaat de helling naar 0: een vlak centrum, anders dan de piek (cusp) van NFW. Naarmate $x$ groeit, wordt ze onbegrensd steiler.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={12}>
+
+Bepaal de logaritmische helling van het NFW-profiel. Bepaal daarna (onze keuze van vergelijking) de waarde van $\alpha$ waarvoor de Einastohelling gelijk is aan de NFW-helling bij $x = 0.1$, en de waarde waarvoor ze gelijk zijn bij $x = 10$ (tolerantie elk 1%). Is "$\alpha \approx 0.2$" een redelijke samenvatting?
+
+<Hint>
+
+Voor NFW is $\ln\rho = \ln\rho_0 - \ln x - 2\ln(1 + x)$. Differentieer naar $\ln x$.
+
+</Hint>
+
+<Hint>
+
+Als je $-2x^\alpha$ bij een gegeven $x$ gelijkstelt aan een getal $\gamma_\text{NFW}$, krijg je $\alpha = \ln(\gamma_\text{NFW}/(-2))/\ln x$.
+
+</Hint>
+
+<Answer id="e2-a01" label="$\alpha$ met gelijke helling bij $x = 0.1$:" value="0.228" tolerance="1%" calc="e2-a01" />
+
+<Answer id="e2-a10" label="$\alpha$ met gelijke helling bij $x = 10$:" value="0.149" tolerance="1%" calc="e2-a10" />
+
+<Solution>
+
+**Het idee.** Beide profielen hebben door hun constructie helling $-2$ bij $r_S$; de vraag is hoe snel ze er aan weerszijden van afwijken.
+
+<Step title="De NFW-helling">
+
+$x\,d/dx$ van $-\ln x - 2\ln(1 + x)$ geeft
+
+<Formula label="Helling van het NFW-profiel" tex="\gamma_\text{NFW} = -1 - \frac{2x}{1 + x} = -\frac{1 + 3x}{1 + x}" cite="mit" at="Exercise 3.2, p. 56 (our own solution)" />
+
+Ze loopt van $-1$ in het centrum tot $-3$ ver naar buiten, en is $-2$ bij $x = 1$.
+
+</Step>
+
+<Step title="Gelijke helling bij $x = 0.1$ en $x = 10$">
+
+Bij $x = 0.1$: $\gamma_\text{NFW} = -1.3/1.1 = -1.182$, en $-2(0.1)^\alpha = -1.182$ geeft $\alpha = \ln(0.591)/\ln(0.1) = 0.228$.
+
+Bij $x = 10$: $\gamma_\text{NFW} = -31/11 = -2.818$, en $-2(10)^\alpha = -2.818$ geeft $\alpha = \log_{10}(1.409) = 0.149$.
+
+</Step>
+
+<Step title="Is $\alpha \approx 0.2$ redelijk?">
+
+Over de twee decaden van $0.1\,r_S$ tot $10\,r_S$, waar halo's het best gemeten zijn, ligt de passende $\alpha$ tussen 0,15 en 0,23: "vergelijkbaar voor $\alpha \approx 0.2$" is een redelijke samenvatting, zoals het boek zegt. Met precies $\alpha = 0.2$ is de Einastohelling $-1.26$ bij $x = 0.1$ (NFW $-1.18$) en $-3.17$ bij $x = 10$ (NFW $-2.82$). Ver van $r_S$ verschillen de twee van aard: NFW nadert de vaste hellingen $-1$ en $-3$, terwijl de Einastohelling blijft veranderen (0 in het centrum, daarbuiten steeds steiler). In de grafiek van de hellingen in de les kun je $\alpha$ verschuiven en dit zien.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3.3
+
+<Exercise id="e3" title="Ingesloten massa en karakteristieke stralen van het NFW-profiel en het Hernquistprofiel" points={15} mit="Exercise 3.3">
+
+In de dubbele machtswet (double power law) $\rho = \rho_0/[x^\alpha(1 + x)^\beta]$ met $x = r/r_S$ (vergelijking 3.2 uit het boek, pagina 55) heeft het NFW-profiel $(\alpha, \beta) = (1, 2)$ en het Hernquistprofiel $(1, 3)$. Toon aan dat de ingesloten massa van het NFW-profiel bij grote straal logaritmisch divergeert, terwijl die van het Hernquistprofiel naar een eindige totale massa gaat, en bepaal in beide gevallen de straal $r_{v,\text{max}}$ waar de cirkelsnelheid haar maximum heeft (opgave 3.3 uit het boek, pagina 56). De opgave van het boek (hier onderdeel A) wordt uitgewerkt in de les [Halo's van donkere materie](/courses/fundamentals-of-dark-matter/dark-matter-halos), uitgewerkt voorbeeld "Massa en rotatiekromme van een NFW-halo".
+
+<Part label="A" points={5}>
+
+Maak de opgave van het boek, en geef daarna $r_{v,\text{max}}/r_S$ voor het NFW-profiel (tolerantie 0,5%) en voor het Hernquistprofiel (tolerantie 1%).
+
+<Hint>
+
+$M(r) = 4\pi\int_0^r\rho\,r'^2\,dr'$; met $r' = r_S x'$ wordt de integrand $x'/(1 + x')^\beta$. De cirkelsnelheid is maximaal waar $M(r)/r$ dat is.
+
+</Hint>
+
+<Answer id="e3-nfw" label="NFW, $r_{v,\text{max}}/r_S$:" value="2.163" tolerance="0.5%" calc="e3-xmax-nfw" />
+
+<Answer id="e3-hern" label="Hernquist, $r_{v,\text{max}}/r_S$:" value="1" tolerance="1%" calc="e3-xmax-hern" />
+
+<Solution>
+
+**Het idee.** De helling aan de buitenkant geeft de doorslag: $r^{-3}$ legt evenveel massa in elk interval waarin $r$ met dezelfde factor groeit (een logaritme), $r^{-4}$ steeds minder (een eindig totaal).
+
+<Step title="De ingesloten massa's">
+
+Met $M_0 = 4\pi\rho_0 r_S^3$:
+
+<Formula label="Ingesloten massa, NFW en Hernquist" tex="M_\text{NFW}(x) = M_0\left[\ln(1 + x) - \frac{x}{1 + x}\right], \qquad M_\text{H}(x) = \frac{M_0}{2}\,\frac{x^2}{(1 + x)^2}" cite="mit" at="Exercise 3.3, p. 56 (our own solution)" />
+
+Voor $x \to \infty$ groeit de NFW-uitdrukking tussen haakjes als $\ln x - 1$: onbegrensd, maar langzaam. De Hernquistmassa gaat naar $M_0/2 = 2\pi\rho_0 r_S^3$.
+
+</Step>
+
+<Step title="De maxima">
+
+$v_c^2 = GM(r)/r$. Voor NFW is $d/dx$ van $[\ln(1 + x) - x/(1 + x)]/x$ nul waar $\ln(1 + x) = x/(1 + x) + x^2/(1 + x)^2$, bij $x = 2.163$ (met een nulpuntzoeker). Voor Hernquist is $v_c^2 \propto x/(1 + x)^2$, waarvan de afgeleide $(1 - x)/(1 + x)^3$ nul is bij $x = 1$: precies $r_{v,\text{max}} = r_S$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Differentiëren van $M_\text{NFW}$ levert weer $M_0\,x/(1 + x)^2$ op, en dat is $4\pi r^2\rho$ in deze eenheden; net zo is $d M_\text{H}/dx = M_0\,x/(1 + x)^3$. Bij $x = 2.163$ is de NFW-uitdrukking tussen haakjes 0,4677, en gedeeld door $x$ is ze 0,2162: groter dan bij $x = 2$ (0,2160) of $x = 2.5$ (0,2154).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={10}>
+
+(Onze toevoeging.) Het boek definieert ook de effectieve straal (effective radius) $r_e$, de straal waarbinnen de helft van de massa ligt. Bepaal $r_e/r_S$ voor het Hernquistprofiel (de helft van zijn totale massa; tolerantie 0,5%). Het NFW-profiel heeft geen totale massa, dus neem een halo die bij $r_h = c\,r_S$ is afgekapt, met $c = 5$ (de concentratie van opgave 3.5), en bepaal $r_e/r_S$ voor de helft van de massa binnen $r_h$ (tolerantie 1%).
+
+<Hint>
+
+Voor Hernquist is $x^2/(1 + x)^2 = \frac12$ een vermomde kwadratische vergelijking (quadratic equation): neem eerst de wortel.
+
+</Hint>
+
+<Hint>
+
+Voor NFW: los $\ln(1 + x) - x/(1 + x) = \frac12\left[\ln 6 - \frac56\right]$ op met een nulpuntzoeker, of met de hand met de bisectiemethode (bisection), tussen $x = 1$ en $x = 5$.
+
+</Hint>
+
+<Answer id="e3-re-hern" label="Hernquist, $r_e/r_S$:" value="2.414" tolerance="0.5%" calc="e3-re-hern" />
+
+<Answer id="e3-re-nfw" label="NFW met $c = 5$, $r_e/r_S$:" value="2.217" tolerance="1%" calc="e3-re-nfw" />
+
+<Solution>
+
+**Het idee.** Stel de ingesloten massa gelijk aan de helft van de totale massa, of aan de helft van de massa binnen de afkapstraal (truncation radius), en los op naar $x$.
+
+<Step title="Hernquist">
+
+$x/(1 + x) = 1/\sqrt2$ geeft $x = 1/(\sqrt2 - 1) = 1 + \sqrt2 = 2.414$.
+
+</Step>
+
+<Step title="NFW afgekapt bij $c = 5$">
+
+De massa binnen $r_h$ is $M_0[\ln 6 - 5/6] = 0.9584\,M_0$; de helft daarvan is $0.4792\,M_0$, en die wordt bereikt bij $x = 2.217$, dus $r_e = 2.217\,r_S = 0.443\,r_h$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Hernquist: $2.414^2/3.414^2 = 5.828/11.657 = 0.500$. NFW: de NFW-waarde van $r_e$ voor $c = 5$ ligt dicht bij $r_{v,\text{max}} = 2.163\,r_S$; dat is toeval bij deze concentratie, want $r_{v,\text{max}}$ hangt niet van $c$ af, maar $r_e$ wel. Bij een sterker geconcentreerde halo, in eenheden van $r_S$ verder naar buiten afgekapt, ligt ook de halfmassastraal (half-mass radius) verder naar buiten. De halfmassastraal van NFW hangt af van waar de halo wordt afgekapt, die van Hernquist niet: nog een kant van de logaritmische divergentie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3.4
+
+<Exercise id="e4" title="Hoe snel draait een halo met spinparameter $\lambda$?" points={20} mit="Exercise 3.4">
+
+De spinparameter van een halo met impulsmoment (angular momentum) $L$, energie $E$ en massa $M$ is
+
+<Formula label="Spinparameter" tex="\lambda = \frac{L\,|E|^{1/2}}{G\,M^{5/2}}" cite="mit" at="Eq. (3.6), p. 62" />
+
+Modelleer een halo als een homogene bol (uniform sphere) met massa $M$ en straal $R$, die als een star lichaam (rigid body) draait met hoeksnelheid (angular velocity) $\omega$. Bepaal de verhouding van $\omega$ tot de hoeksnelheid $\omega_0$ die de bol zou hebben als hij volledig door rotatie werd gedragen, en vergelijk die verhouding met $\lambda$ (opgave 3.4 uit het boek, pagina 62).
+
+<Part label="A" points={6}>
+
+Onze lezing van "volledig door rotatie gedragen": aan de evenaar is de centrifugale versnelling (centrifugal acceleration) in evenwicht met de zwaartekracht (gravity). Druk $\omega_0$ uit in $G$, $M$ en $R$.
+
+<Hint>
+
+Aan het oppervlak geeft de zwaartekracht een versnelling $GM/R^2$ naar het centrum. Welke centripetale versnelling (centripetal acceleration) heeft een punt op de evenaar nodig dat met hoeksnelheid $\omega_0$ een cirkel met straal $R$ beschrijft?
+
+</Hint>
+
+<Answer id="e4-w0" label="$\omega_0 =$" expr="sqrt(G*M/R^3)"
+  vars={{ G: [0.5, 2], M: [1, 10], R: [3, 5] }}
+  mistakes={[
+    { expr: "sqrt(G*M/R)", hint: "Controleer de eenheden: dat is een snelheid (de cirkelsnelheid aan het oppervlak). Deel door R om er een hoeksnelheid van te maken." },
+    { expr: "sqrt(2*G*M/R^3)", hint: "Er is een factor 2 ingeslopen: dat zou de ontsnappingssnelheid gedeeld door R zijn. Een cirkelbaan heeft alleen de snelheid nodig waarvan het kwadraat GM/R is." },
+    { expr: "G*M/R^3", hint: "Controleer de eenheden: dit is het kwadraat van een hoeksnelheid. Neem de wortel." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De evenaar van een lichaam dat draait op de grens waarbij het uiteenvalt (break-up rate), beschrijft een cirkelbaan (circular orbit).
+
+<Step title="Het evenwicht">
+
+$\omega_0^2R = GM/R^2$, dus
+
+<Formula label="Hoeksnelheid bij volledige ondersteuning door rotatie" tex="\omega_0 = \sqrt{\frac{GM}{R^3}}" cite="mit" at="Exercise 3.4, p. 62 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Binnen een homogene bol groeit de zwaartekracht evenredig met de afstand tot het centrum, $g = GMr/R^3$, dus $\omega_0^2r = GMr/R^3$ geldt op elke afstand in het equatorvlak (equatorial plane), niet alleen aan het oppervlak: starre rotatie bij $\omega_0$ draagt het hele equatorvlak. Buiten dat vlak wijst de centrifugale kracht van de rotatieas af en niet van het centrum af, dus de bol zou nooit overal alleen door rotatie gedragen kunnen worden. De eenheden: $\sqrt{\text{m}^3\,\text{s}^{-2}/\text{m}^3}$ = 1/s.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={10}>
+
+Onze lezing van $E$: de halo is in evenwicht (equilibrium), dus volgens de viriaalstelling is zijn totale energie de helft van zijn potentiële energie (potential energy). Toon aan dat $\lambda$ dan een vast getal $C$ keer $\omega/\omega_0$ is, en geef $C$ (tolerantie 1%). Voor de typische gesimuleerde halo is $\lambda \approx 0.04$ (volgens het boek, pagina 62): wat is $\omega/\omega_0$ (tolerantie 1%)?
+
+<Hint>
+
+Een homogene bol heeft het traagheidsmoment (moment of inertia) $\frac25MR^2$ en de potentiële energie $-\frac35GM^2/R$ (door ons gegeven).
+
+</Hint>
+
+<Hint>
+
+Vul $L = \frac25MR^2\omega$ en $|E| = \frac3{10}GM^2/R$ in de definitie in, en breng de factoren samen tot $\omega R^{3/2}/\sqrt{GM}$.
+
+</Hint>
+
+<Answer id="e4-c" label="$C =$" value="0.219" tolerance="1%" calc="e4-c" />
+
+<Answer id="e4-ratio" label="$\omega/\omega_0$ voor $\lambda = 0.04$:" value="0.183" tolerance="1%" calc="e4-ratio" mistakes={[{ value: "0.129", tolerance: "1%", calc: "e4-ratio-w", hint: "Dan neem je voor E de potentiële energie zelf. Onze lezing van E is de totale energie van de halo in evenwicht, volgens de viriaalstelling de helft van zijn potentiële energie." }]} />
+
+<Solution>
+
+**Het idee.** Elke grootheid in $\lambda$ is een macht van $G$, $M$ en $R$ keer $\omega$; de machten vormen samen $\omega/\omega_0$.
+
+<Step title="De spinparameter van de bol">
+
+$L = \frac25MR^2\omega$ en $|E| = \frac12 \cdot \frac35\frac{GM^2}{R} = \frac3{10}\frac{GM^2}{R}$. Dan
+
+<Formula label="Spinparameter van een homogene bol die als een star lichaam draait" tex="\lambda = \frac{\frac25MR^2\omega\,\sqrt{\frac{3}{10}}\,G^{1/2}MR^{-1/2}}{GM^{5/2}} = \frac25\sqrt{\frac{3}{10}}\;\omega\sqrt{\frac{R^3}{GM}} = \frac25\sqrt{\frac{3}{10}}\;\frac{\omega}{\omega_0}" cite="mit" at="Exercise 3.4, p. 62 (our own solution)" />
+
+dus $C = \frac25\sqrt{0.3} = 0.219$.
+
+</Step>
+
+<Step title="Een typische halo">
+
+$\omega/\omega_0 = \lambda/C = 0.04/0.219 = 0.183$: de halo draait met minder dan een vijfde van de hoeksnelheid waarbij hij uiteen zou vallen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\lambda$ is dimensieloos, en $\omega/\omega_0$ ook, dus er moest een zuiver getal uitkomen. Als we voor $E$ de potentiële energie zelf hadden gebruikt (niet het viriale totaal), dan was $C$ gelijk geweest aan $\frac25\sqrt{0.6} = 0.310$ en $\omega/\omega_0 = 0.129$: de conclusie, een langzaam draaiende halo, hangt niet van die keuze af.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={4}>
+
+Vergelijk: welke $\lambda$ komt er in dit model uit voor een bol die volledig door rotatie wordt gedragen, en hoe verhoudt dat zich tot de opmerking van het boek dat rotatiegedragen (rotationally supported) systemen $\lambda \sim 1$ hebben? Bepaal daarna (onze toevoeging) welke fractie van de kinetische energie (kinetic energy) van de halo in rotatie zit als $\lambda = 0.04$, als decimaal getal (tolerantie 1%). Volgens de viriaalstelling is de totale kinetische energie $\frac3{10}GM^2/R$.
+
+<Hint>
+
+De kinetische rotatie-energie (rotational kinetic energy) van een star lichaam is $\frac12I\omega^2$. Schrijf $\omega^2$ als $(\omega/\omega_0)^2\,GM/R^3$.
+
+</Hint>
+
+<Answer id="e4-krot" label="Fractie van de kinetische energie in rotatie:" value="0.0222" tolerance="1%" calc="e4-krot" />
+
+<Solution>
+
+**Het idee.** $\lambda$ is ruwweg de verhouding van de werkelijke rotatie tot de rotatie die voor ondersteuning nodig is, op een factor van orde één na die van de vorm en de massaverdeling afhangt.
+
+<Step title="Volledige ondersteuning">
+
+Met $\omega = \omega_0$ is $\lambda = C = 0.22$ in dit model. Dat is "van orde één" in de ruime zin waarin het boek het bedoelt: het is ongeveer 5,5 keer zo groot als de 0,04 van de typische halo, en 1 is ongeveer 4,6 keer zo groot als deze waarde; de verhouding $\omega/\omega_0$ is de zinvolle vergelijking. (Een roterende schijf, waarin alle massa op cirkelbanen beweegt, heeft voor volledige ondersteuning een grotere $\lambda$ nodig dan een homogene bol; ons model is het eenvoudige model van het boek.)
+
+</Step>
+
+<Step title="De energie in rotatie">
+
+$K_\text{rot} = \frac12 \cdot \frac25MR^2\omega^2 = \frac15\frac{GM^2}{R}\left(\frac{\omega}{\omega_0}\right)^2$. Gedeeld door de totale kinetische energie $\frac3{10}GM^2/R$:
+
+<Formula label="Aandeel van de rotatie in de kinetische energie" tex="\frac{K_\text{rot}}{K} = \frac23\left(\frac{\omega}{\omega_0}\right)^2 = \frac23\left(\frac{\lambda}{C}\right)^2" cite="mit" at="Exercise 3.4, p. 62 (our own addition)" />
+
+Voor $\lambda = 0.04$: $(\lambda/C)^2 = 0.0016/0.048 = 0.0333$, en $K_\text{rot}/K = 0.0222$, ongeveer 2%.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Zelfs bij $\omega = \omega_0$ is het aandeel maar $\frac23$: de rest van de kinetische energie moet willekeurige beweging (random motion) zijn, omdat starre rotatie alleen het equatorvlak draagt (onderdeel A). Voor een typische halo is ongeveer 98% van de kinetische energie willekeurige beweging: halo's zijn "hete", drukgedragen (pressure-supported) systemen, zoals de les zegt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3.5
+
+<Exercise id="e5" title="Adiabatische contractie van een NFW-halo rond een sterrenstelsel met een Hernquistprofiel" points={25} mit="Exercise 3.5">
+
+Als baryonen (baryons) langzaam naar het centrum van een halo zakken, blijft $r\,M(r)$ voor elke bolvormige schil (shell) van donkere materie gelijk (cirkelbanen, geen schillen die elkaar kruisen). Het gangbare recept vergelijkt de begintoestand met de eindtoestand:
+
+<Formula label="Adiabatische contractie" tex="r_i\,M_i(r_i) = r_f\left[M_g(r_f) + M_\text{dm}(r_f)\right], \qquad M_\text{dm}(r_f) = (1 - f_d)\,M_i(r_i)" cite="mit" at="Eq. (3.7), p. 63" />
+
+waarin $M_i$ de ingesloten beginmassa is (donkere materie en baryonen gemengd), $M_g$ en $M_\text{dm}$ de ingesloten eindmassa's van het sterrenstelsel en van de donkere materie (dark matter), en $f_d$ de fractie dissipatieve massa (dissipative mass), dat wil zeggen baryonische massa. Pas dit toe op een NFW-halo met eenheidsmassa en concentratie $c = 5$, met een sterrenstelsel dat een Hernquistprofiel met dezelfde schaalstraal volgt, en $f_d = 0.1$. Los de vergelijking numeriek op en vergelijk de rotatiekrommen (rotation curves) voor en na de contractie (opgave 3.5 uit het boek, pagina 64).
+
+Onze lezing van de eenheden en van het sterrenstelsel: $G = 1$, $r_h = 1$, en de beginmassa binnen $r_h$ is 1, dus $r_S = 0.2$ en
+
+<Formula label="Ingesloten beginmassa van de halo" tex="M_i(r) = \frac{\ln(1 + r/r_S) - \dfrac{r/r_S}{1 + r/r_S}}{\ln(1 + c) - \dfrac{c}{1 + c}}" cite="mit" at="Exercise 3.5, p. 64 (our own normalisation)" />
+
+Alle baryonen komen terecht in het sterrenstelsel, waarvan de totale massa $f_d$ is: $M_g(r) = f_d\,r^2/(r + a)^2$, met $a = r_S$; die normering (normalisation) is onze keuze. Cirkelsnelheden zijn dan $v_c = \sqrt{M(r)/r}$, in eenheden van $\sqrt{GM_h/r_h}$ (1 bij $r_h$ voor de contractie).
+
+<Part label="A" points={15}>
+
+Een schil van donkere materie begint bij $r_i = 0.1$. Waar komt ze terecht, $r_f$ (tolerantie 1%)? Bepaal daarna de verhouding van de eindcirkelsnelheid tot de begincirkelsnelheid, $v_f/v_i$, bij de straal $r = 0.05$ (tolerantie 0,5%) en bij $r = 0.7$ (tolerantie 0,5%). Beschrijf hoe de contractie de rotatiekromme verandert.
+
+<Hint>
+
+Voor een gegeven $r_i$ is vergelijking (3.7) één vergelijking met één onbekende, $r_f$: $r_f[M_g(r_f) + (1 - f_d)M_i(r_i)] - r_iM_i(r_i) = 0$. Ze heeft een nulpunt tussen 0 en $r_i$ als de schil krimpt. Hier convergeert ook een vastepuntiteratie (fixed-point iteration): vul een schatting voor $r_f$ in $M_g$ in, bereken $r_iM_i(r_i)/[M_g(r_f) + (1 - f_d)M_i(r_i)]$ als de volgende schatting, en herhaal.
+
+</Hint>
+
+<Hint>
+
+Om de eindsnelheid bij een gegeven straal $r$ te vinden, los je dezelfde vergelijking op naar de $r_i$ waarvan de schil bij $r_f = r$ terechtkomt. Dan is de eindmassa binnen $r$ gelijk aan $r_iM_i(r_i)/r$.
+
+</Hint>
+
+<Answer id="e5-rf" label="$r_f$ voor $r_i = 0.1$:" value="0.0961" tolerance="1%" calc="e5-rf" />
+
+<Answer id="e5-v005" label="$v_f/v_i$ bij $r = 0.05$:" value="1.071" tolerance="0.5%" calc="e5-v005" />
+
+<Answer id="e5-v07" label="$v_f/v_i$ bij $r = 0.7$:" value="0.983" tolerance="0.5%" calc="e5-v07" />
+
+<Solution>
+
+**Het idee.** Het sterrenstelsel is geconcentreerder dan de baryonen waren toen ze met de halo gemengd waren, dus binnenste schillen voelen meer massa en bewegen naar binnen; $rM$ blijft vast, dus $v_c^2 = rM/r^2$ stijgt waar schillen naar binnen bewegen.
+
+<Step title="De schil vanaf 0,1">
+
+$M_i(0.1) = [\ln 1.5 - 1/3]/[\ln 6 - 5/6] = 0.07213/0.9584 = 0.07526$. Oplossen van $r_f[0.1\,r_f^2/(r_f + 0.2)^2 + 0.9 \times 0.07526] = 0.1 \times 0.07526$ geeft $r_f = 0.0961$: de schil krimpt met ongeveer 4%.
+
+</Step>
+
+<Step title="De rotatiekromme">
+
+De schil die bij $r = 0.05$ terechtkomt, begon bij $r_i = 0.0526$; de eindmassa binnen 0,05 is $r_iM_i(r_i)/0.05$, en $v_f = 0.744$ tegenover $v_i = 0.695$: een verhouding van 1,071. Bij $r = 0.7$ begon de schil bij $r_i = 0.687$, iets verder naar binnen: ze is naar **buiten** bewogen, en $v_f/v_i = 0.983$.
+
+</Step>
+
+<Step title="Wat er verandert">
+
+Het binnendeel van de rotatiekromme stijgt steiler (7% sneller bij $0.05\,r_h$, 2% bij $0.2\,r_h$), en het buitendeel daalt een beetje. Het maximum schuift naar binnen, van $0.43\,r_h$ (de $2.163\,r_S$ van NFW uit opgave 3.3) naar ongeveer $0.36\,r_h$, met bijna dezelfde hoogte. De buitenste schillen bewegen naar buiten omdat het sterrenstelsel met een Hernquistprofiel, met totale massa $f_d$, een deel van zijn massa buiten $r_h$ heeft (slechts $(5/6)^2$, ofwel 69%, ervan ligt binnen $r_h$), zodat de buitenste schillen minder massa omsluiten dan eerst. Met deze normering is het effect bescheiden: het sterrenstelsel, met $a = r_S$, is niet veel geconcentreerder dan de baryonen waren. Hoe groot het effect is, hangt af van hoe compact het sterrenstelsel is (onderdeel B) en van hoe de "eenheidsmassa" wordt genormeerd, wat het boek niet uitschrijft; verwacht niet dat onze getallen overeenkomen met de figuur van het boek.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vul $r_f = 0.0961$ weer in: $0.0961 \times [0.1 \times 0.0961^2/0.2961^2 + 0.06773] = 0.0961 \times 0.07827 = 0.00752 = 0.1 \times 0.07526$. Ver naar buiten, als $r_i$ groeit, geldt $M_g \to f_d$ en $M_i \to 1$ in de buurt van $r_h$, en $r_f/r_i \to 1$, op de paar procent na die de massa van het sterrenstelsel buiten $r_h$ veroorzaakt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={10}>
+
+(Onze toevoeging.) Herhaal dit met een sterrenstelsel dat vijf keer zo compact is: een schaalstraal van het Hernquistprofiel van $a = 0.04$, nog steeds met totale massa $f_d = 0.1$. Waar komt de schil vanaf $r_i = 0.1$ nu terecht (tolerantie 1%)? Bij welke straal heeft de uiteindelijke rotatiekromme haar maximum (tolerantie 3%), en wat is de maximale snelheid $v_f$ in de eenheden hierboven (tolerantie 1%)?
+
+<Hint>
+
+Alleen $M_g$ verandert. Bereken voor het maximum $v_f$ op een rooster (grid) van stralen tussen 0,02 en 0,3, en verfijn rond de grootste waarde.
+
+</Hint>
+
+<Answer id="e5-rf-compact" label="$r_f$ voor $r_i = 0.1$:" value="0.0696" tolerance="1%" calc="e5-rf-compact" />
+
+<Answer id="e5-rpeak" label="Straal van het maximum:" value="0.086" tolerance="3%" calc="e5-rpeak" />
+
+<Answer id="e5-vpeak" label="Maximale $v_f$:" value="1.249" tolerance="1%" calc="e5-vpeak" />
+
+<Solution>
+
+**Het idee.** Een compact sterrenstelsel maakt de centrale potentiaal (central potential) veel dieper, dus de binnenste schillen vallen verder naar binnen.
+
+<Step title="De schil vanaf 0,1">
+
+Oplossen van $r_f[0.1\,r_f^2/(r_f + 0.04)^2 + 0.9 \times 0.07526] = 0.007526$ geeft $r_f = 0.0696$: de schil krimpt met 30%, tegenover 4% in onderdeel (A).
+
+</Step>
+
+<Step title="De nieuwe rotatiekromme">
+
+De uiteindelijke kromme heeft haar maximum nu bij $r \approx 0.086\,r_h$, met $v_f \approx 1.249$, tegenover het beginmaximum van 1,062 bij $0.43\,r_h$: een rotatiekromme die snel stijgt en daarna daalt, zoals de krommen van veel schijfstelsels (disc galaxies) met een dichte centrale verdikking (bulge). Bij $r = 0.05$ is $v_f/v_i = 1.76$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De maximale snelheid kun je met een ruwe grens controleren: zonder enige contractie zouden de halo en dit sterrenstelsel samen bij $r = 0.086$ de waarde $v_c^2 = [0.9M_i(0.086) + 0.1 \times 0.086^2/0.126^2]/0.086$ hebben, met $M_i(0.086) = 0.0594$, dus $v_c = 1.08$. De contractie voegt donkere materie toe binnen die straal en verhoogt de snelheid tot 1,249. Ook de eigen donkere materie van de halo wordt naar binnen getrokken: na de contractie levert de donkere materie op zichzelf 65% van $v_f^2$ in het maximum, het sterrenstelsel 35%.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

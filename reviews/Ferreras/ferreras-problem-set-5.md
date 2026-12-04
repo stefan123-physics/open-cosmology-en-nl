@@ -142,3 +142,7 @@ Status set to `reviewed`.
 - 7.2(B): the statement now says to type only the number in front of 10⁻¹¹; the box also answers 5.54e-11 with a power-of-ten hint (site-wide, Step 4).
 - 7.3(C): the comparison step now gives our reading of the book's 0.3 arcsec: half of our limit, 0.263 arcsec, the deflection without the factor 2 of general relativity, close to the plateau of Figure 7.4; new calcs entry e7-arcsec-newton.
 - The typed-formula preview of 7.3(B) and 6.4(B) (red `\cdota_0`, `\cdotm_N`) is fixed in shared code for every page (Steps 1-3).
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: the step titles "The equation for $x$", "The quadratic in $x$ squared" and "Solve for $a_0$", the Exercise 8.1 title "… equation of state $w$ dilutes" and the last word of the summary. The Dutch page has the same change. No number changed.

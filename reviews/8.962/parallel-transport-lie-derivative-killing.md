@@ -75,3 +75,9 @@ Every `at=` page citation matches the transcript page where the equation is said
 - Finding 5: the frontmatter summary no longer uses "£"; it writes "the Lie derivative L_U A^α".
 - Finding 6: the unclear clause in the radial-field example was replaced by a plain image (a turning wheel's spokes stay radial).
 - Findings 3 and 4: no change needed.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Summary: the formulas (parallel transport, the Lie derivative, the Lie-transported metric, Killing's equation, the conserved quantity, √g) are now maths between dollar signs instead of plain text; the doubled "the Lie derivative, the Lie derivative" is now said once; Killing's equation is written out as in the page's formula.
+- Formula labels "The shift along $U$ …" and "… the field at $Q$", the WorkedExample title "Volume of a ball from $\sqrt{g}$" and the step titles "The $r$ equation" and "The $\phi$ equation" now set their symbols as maths.
+- leadsTo (Lecture 9): "the geodesic equation, the curve that …" called the equation a curve; now "the geodesic equation, which describes the curve that …".

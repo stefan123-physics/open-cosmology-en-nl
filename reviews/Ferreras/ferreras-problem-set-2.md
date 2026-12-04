@@ -108,3 +108,7 @@ COUNTS: errors=0 warnings=1 info=5
 - Info 4–6: no change (both readings of 3.4 are already discussed; the 3.5 normalisation is stated).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: the Exercise 3.4 title now reads "How fast does a halo with spin parameter $\lambda$ rotate?". The Dutch page has the same change. No number changed.

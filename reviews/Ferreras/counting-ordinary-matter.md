@@ -69,3 +69,7 @@ The page has no `<Formula>` blocks: every equation is inline. So there are no di
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - Every <Formula> on the page agrees with the printed equation.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: the flashcard now says "$1/(1-Y) \approx 1.3$ for helium ($Y \approx 0.24$)"; the calcs `shown` string follows. The Dutch page has the same change. No number changed.

@@ -62,3 +62,7 @@ Formula checks (equation numbers and printed pages verified against page headers
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - Every <Formula> on the page agrees with the printed equation.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: the step title "Solve for $\alpha$", the flashcard "$\alpha$ of order one ($\alpha = 3$ …, $\sigma$ the one-dimensional dispersion)" and "the global $\alpha = 3$" in the cluster example. The Dutch page has the same change. No number changed.

@@ -108,3 +108,7 @@ COUNTS: errors=0 warnings=5 info=3
 - I3: added to Problem 3(B), "The idea": rv is conserved for a loss at any rate; what slowness adds is that each orbit stays circular, so v² = GM/r still holds at the end.
 
 - Follow-up by the page author (same day): the quoted peak position "k ≈ 0.02 h per Mpc" and its calcs fact `p4-peak` were removed, because no source on the site gives that number; the solution now says the peak lies near the horizon scale at matter–radiation equality, with a link to the 8.902 power-spectrum lesson.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: the Problem 3C Formula label now reads "Size after a sudden loss of a fraction $f$". The Dutch page has the same change. No number changed.

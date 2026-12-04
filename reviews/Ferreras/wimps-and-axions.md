@@ -54,3 +54,7 @@ Formula citation: Eq. (6.10) is on printed p. 144 ✓. The supersymmetry text ru
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - Eq. 6.10 now in the book's form, Ω h² ~ 10⁻²⁶ cm³ s⁻¹/⟨σv⟩ ≃ 0.1(0.01/α)²(m/100 GeV). The book writes m to the first power, but its own ⟨σv⟩ ∝ α²/m² gives m², so the square is kept with a bracketed note. Quiz 1, flashcard 1 and the summary use the book's 10⁻²⁶ benchmark. A new calc (wimp-weak-cross-section) checks that α = 0.01 and m = 100 GeV give about 0.1.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths in quiz 4: "the CP-violating parameter $\theta$ of QCD" and "made $\theta$ a field". The Dutch page has the same change. No number changed.

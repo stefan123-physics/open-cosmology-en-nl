@@ -1,0 +1,768 @@
+---
+translatedFrom: "793c09240304"
+status: reviewed
+title: "Opgavenset 3: deeltjes in een gesimuleerd heelal, de fout van de multipoolontwikkeling, opgeblazen sterrenstelsels en de bias van sterrenstelsels"
+summary: "Vier opgaven uit hoofdstuk 4 van het boek: de massaresolutie (mass resolution) en de krachtresolutie (force resolution) van een simulatie van donkere materie (dark matter), de fout van de monopoolbenadering (monopole approximation) in een boomcode (tree code), hoe een sterrenstelsel (galaxy) groeit als zijn gas snel of langzaam wordt weggeblazen, en de *bias* (vertekening) van sterrenstelsels, met het verband tussen het vermogensspectrum (power spectrum) en de correlatiefunctie (correlation function)."
+---
+
+Deze set oefent hoofdstuk 4 van Ignacio Ferreras, *Fundamentals of Dark Matter* (UCL Press, 2025, met de licentie CC BY-NC 4.0): de lessen [Simulaties van de vorming van sterrenstelsels](/courses/fundamentals-of-dark-matter/simulating-galaxy-formation) en [Sterrenstelsels in halo's](/courses/fundamentals-of-dark-matter/galaxies-in-halos), met [bolsymmetrische ineenstorting (spherical collapse)](/courses/8-902/spherical-collapse), [de viriaalstelling (virial theorem)](/courses/8-902/virial-theorem) en [het vermogensspectrum](/courses/8-902/power-spectrum) uit 8.902. De vier opgaven zijn opgaven 4.1 tot en met 4.4 uit het boek, in de volgorde van het boek, in onze eigen woorden herschreven. Het boek drukt geen uitwerkingen van zijn opgaven af, dus de hints en de uitwerkingen hier zijn van ons.
+
+Een aantal dingen wijkt af van het boek. De vier opgaven van het boek zijn kort, dus elke opgave heeft een of twee onderdelen van onszelf, gemarkeerd met "(onze toevoeging)"; ook elk antwoordvak is van ons. Waar het boek een getal openlaat, kiezen we er een en zeggen we dat ("onze keuze"). Opgave 4.2 uit het boek verwijst naar een kleine schets in het boek: wij beschrijven de opstelling in plaats daarvan in woorden. Opgave 4.4 verwijst voor het Fourierpaar (Fourier pair) van het vermogensspectrum en de correlatiefunctie naar het andere boek van de auteur, en naar een figuur van gemeten vermogensspectra die het boek overneemt van het Planck-samenwerkingsverband (Planck collaboration); geen van beide wordt hier gebruikt. We geven wat nodig is uit de lessen van 8.902, en de hellingen van het spectrum zijn de hellingen die de opgave noemt.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat; typ decimale getallen, bijvoorbeeld `0,25` of `1,2e5`, in de eenheid die het vak noemt. Een formulevak accepteert elke formule die gelijk is aan de juiste: typ haar met `*`, `/`, `^` en haakjes, bijvoorbeeld `a*b/c` of `(x + 1)^2/sqrt(x)`. Een keuzevak vraagt één klik.
+
+Het boek geeft geen punten. De punten zijn van ons: 26 voor opgave 1, elk 24 voor opgaven 2 en 3 en 26 voor opgave 4, 100 punten in totaal, en ook elke verdeling over de onderdelen is van ons. Onderdelen die je iets laten aantonen, hebben geen vak: open de uitwerking en beoordeel jezelf. Als je vastzit, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+Constanten en eenheden: $G = 6.67430 \times 10^{-11}$ m³ kg⁻¹ s⁻² (CODATA 2018), $M_\odot = 1.98841 \times 10^{30}$ kg (de nominale zonsmassaparameter van de IAU uit 2015, gedeeld door $G$), 1 Mpc $= 3.0857 \times 10^{22}$ m.
+
+## Opgave 1
+
+<Exercise id="p1" title="Hoe fijn kan een simulatie krachten oplossen?" points={26} mit="Exercise 4.1">
+
+Een simulatie volgt de donkere materie van een vlak ΛCDM-heelal met $\Omega_{m,0} = 0.3$ en $h = 0.7$ (dus $H_0 = 70$ km/s/Mpc), allebei waarden uit het boek. Elk synthetisch deeltje (synthetic particle) heeft de massa $m_1 = 10^7\,M_\odot$. Nauwe ontmoetingen (close encounters) worden getemd door de verzachte Plummerpotentiaal (softened Plummer potential), met verzachtingslengte (softening length) $\epsilon$:
+
+<Formula label="Verzachte potentiaal van één deeltje" tex="\Phi(r; \epsilon) = -\frac{G\,m_1}{\sqrt{r^2 + \epsilon^2}}" cite="mit" at="Eq. (4.2), p. 78" />
+
+Het boek vraagt om een ruwe schatting van de krachtresolutie $\epsilon$ die past bij de gemiddelde dichtheid van een halo volgens het model van bolsymmetrische ineenstorting (opgave 4.1 uit het boek, pagina 78). Voor die dichtheid noemt het boek (pagina 71) een gemiddelde dichtheid binnen een halo van $\Delta \approx 178$ keer de achtergronddichtheid van materie (background matter density) voor halo's die zijn gevormd bij de roodverschuivingen (redshifts) waarbij de meeste sterrenstelsels zijn gevormd, en $\Delta \approx 330$ voor halo's die vandaag ontstaan.
+
+<Part label="A" points={4}>
+
+Wat is de gemiddelde dichtheid van materie $\bar\rho_{m,0}$ van dit heelal vandaag? Geef haar in eenheden van $10^{10}\,M_\odot$ per Mpc³ (tolerantie 2%).
+
+<Hint>
+
+De dichtheid van materie is de fractie $\Omega_{m,0}$ van de kritieke dichtheid (critical density) $3H_0^2/8\pi G$. Reken $H_0$ om naar s⁻¹ voordat je begint.
+
+</Hint>
+
+<Answer id="p1-rhom" scale="1e10" label="$\bar\rho_{m,0}$ in $10^{10}\,M_\odot$ per Mpc³:" value="4.08" tolerance="2%" calc="p1-rhom" />
+
+<Solution>
+
+**Het idee.** De kritieke dichtheid volgt alleen uit $H_0$; de materie is 30% daarvan.
+
+<Step title="De kritieke dichtheid">
+
+$H_0 = 70$ km/s/Mpc $= 2.269 \times 10^{-18}$ s⁻¹, dus $\rho_{c,0} = 3H_0^2/8\pi G = 9.20 \times 10^{-27}$ kg/m³. Eén Mpc³ is $2.938 \times 10^{67}$ m³, dus $\rho_{c,0} = 1.360 \times 10^{11}\,M_\odot$ per Mpc³.
+
+</Step>
+
+<Step title="De dichtheid van materie">
+
+$\bar\rho_{m,0} = 0.3\,\rho_{c,0} = 4.08 \times 10^{10}\,M_\odot$ per Mpc³.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een handige vorm om te onthouden is $\rho_{c,0} = 2.775 \times 10^{11}\,h^2\,M_\odot$ per Mpc³; met $h^2 = 0.49$ geeft die dezelfde $1.36 \times 10^{11}$. Hetzelfde getal staat in het uitgewerkte voorbeeld van de les [Halo's van donkere materie](/courses/fundamentals-of-dark-matter/dark-matter-halos).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={8}>
+
+Neem een halo die vandaag ontstaat, met een gemiddelde dichtheid van $\Delta = 330$ keer $\bar\rho_{m,0}$. Hoe ver liggen naburige synthetische deeltjes daarin gemiddeld uit elkaar? Gebruik de gemiddelde onderlinge afstand $d = (m_1/\rho_h)^{1/3}$, waarin $\rho_h$ de gemiddelde dichtheid van de halo is. Geef $d$ in kpc (tolerantie 2%).
+
+<Hint>
+
+Elk deeltje heeft gemiddeld een volume $m_1/\rho_h$ voor zichzelf. Een kubus met dat volume heeft de ribbe $d$.
+
+</Hint>
+
+<Answer id="p1-d0" label="$d$ in kpc:" value="9.06" tolerance="2%" calc="p1-d0" />
+
+<Solution>
+
+**Het idee.** De halo is $\Delta$ keer zo dicht als het gemiddelde, dus zijn deeltjes liggen $\Delta^{1/3}$ keer zo dicht bij elkaar als gemiddeld.
+
+<Step title="De dichtheid van de halo">
+
+<Formula label="Gemiddelde dichtheid binnen een halo" tex="\rho_h = \Delta\,\bar\rho_m(z) = \Delta\,\bar\rho_{m,0}\,(1+z)^3" cite="mit" at="Exercise 4.1, p. 78, with Δ from p. 71 (our own solution)" />
+
+Vandaag ($z = 0$): $\rho_h = 330 \times 4.08 \times 10^{10} = 1.346 \times 10^{13}\,M_\odot$ per Mpc³.
+
+</Step>
+
+<Step title="De onderlinge afstand">
+
+<Formula label="Gemiddelde onderlinge afstand van de deeltjes" tex="d = \left(\frac{m_1}{\rho_h}\right)^{1/3}" cite="mit" at="Exercise 4.1, p. 78 (our own solution)" />
+
+$d = (10^7/1.346 \times 10^{13})^{1/3}$ Mpc $= (7.43 \times 10^{-7})^{1/3}$ Mpc $= 9.06 \times 10^{-3}$ Mpc $= 9.06$ kpc.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De gemiddelde onderlinge afstand in het hele heelal is $(10^7/4.08 \times 10^{10})^{1/3}$ Mpc $= 62.6$ kpc, en $62.6/330^{1/3} = 62.6/6.91 = 9.06$ kpc. Een halo van $10^{12}\,M_\odot$, zoals die van de Melkweg, bevat bij deze massaresolutie $10^{12}/10^7 = 10^5$ deeltjes, en bij deze dichtheid is zijn straal $(3 \times 10^{12}/4\pi\rho_h)^{1/3} = 261$ kpc: zijn straal is ongeveer 29 onderlinge afstanden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={5}>
+
+Welke verzachtingslengte past bij deze massaresolutie en deze dichtheid van de halo?
+
+<Answer id="p1-eps" label="De verzachtingslengte moet" choices={["veel groter zijn dan de onderlinge afstand, tientallen kpc, zodat elke halo één gladde klont wordt", "ver onder één parsec liggen, zodat nauwe ontmoetingen van twee deeltjes precies worden gevolgd", "een fractie van de onderlinge afstand in een halo zijn, een paar tot tien keer zo klein: ongeveer 1 tot een paar kpc", "de gemiddelde onderlinge afstand in de hele doos zijn, ongeveer 60 kpc, bij elke roodverschuiving en in elke halo"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Een synthetisch deeltje staat voor een enorm aantal echte deeltjes donkere materie, die niet aan elkaar verstrooien. Elke kracht die de simulatie berekent op schalen onder de onderlinge afstand van de deeltjes, komt voort uit de korreligheid van het model, niet uit de echte donkere materie.
+
+<Step title="Waarom niet veel kleiner">
+
+Binnen een halo heeft een deeltje buren op ongeveer $d \approx 9$ kpc afstand. Onder die afstand wordt de kracht op het deeltje gedomineerd door zijn naaste buur, en nauwe passages van twee synthetische deeltjes zouden ze alle kanten op tikken: tweedeeltjesrelaxatie (two-body relaxation), een effect dat de echte, botsingsloze (collisionless) donkere materie niet heeft. De verzachting (softening) is er om dit uit te schakelen, dus $\epsilon$ mag niet vele ordes van grootte onder $d$ liggen. Een $\epsilon$ ter grootte van een parsec zou alleen de tijdstappen (time steps) piepklein maken en de ruis erger.
+
+</Step>
+
+<Step title="Waarom niet veel groter">
+
+De kracht moet nog steeds de structuur van de halo volgen, en de deeltjes lossen die structuur op tot op schalen van orde $d$. Met een $\epsilon$ van tientallen kpc (of de gemiddelde onderlinge afstand in de doos, 62,6 kpc) zou een halo zoals die van de Melkweg, met een straal van 261 kpc, over een groot deel van zijn straal vervaagd worden, en kleinere halo's zouden helemaal worden uitgesmeerd.
+
+</Step>
+
+<Step title="De schatting">
+
+Dus is $\epsilon$ een fractie van $d$: van orde 1 tot 3 kpc, een paar tot tien keer zo klein als $d \approx 9$ kpc, voor $m_1 = 10^7\,M_\odot$. Ze ligt onder de onderlinge afstand van een typische halo, omdat halo's in hun centrum dichter zijn, waar de onderlinge afstand kleiner is, en halo's die vroeg zijn gevormd, nog dichter zijn (onderdeel D). De beste krachtresolutie die het boek noemt, ongeveer 100 pc (pagina 78), vraagt kleinere deeltjesmassa's of zoomsimulaties (zoom-in runs): $d \propto m_1^{1/3}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="D" points={5}>
+
+(Onze toevoeging.) Een halo die bij $z = 2$ (onze keuze) is gevirialiseerd (virialised), met de dichtheid uit het boek, $\Delta = 178$ keer de achtergronddichtheid bij die roodverschuiving, houdt daarna zijn dichtheid. Wat is de gemiddelde onderlinge afstand $d$ van de deeltjes daarin, als fysische afstand (physical distance)? Geef $d$ in kpc (tolerantie 2%).
+
+<Hint>
+
+De achtergronddichtheid van materie was bij $z = 2$ hoger. Met welke factor?
+
+</Hint>
+
+<Answer id="p1-d2" label="$d$ in kpc:" value="3.71" tolerance="2%" calc="p1-d2" />
+
+<Solution>
+
+**Het idee.** Bij $z = 2$ was de achtergrond $(1+z)^3 = 27$ keer zo dicht, en dat maakt de kleinere $\Delta$ ruimschoots goed.
+
+<Step title="De dichtheid">
+
+$\rho_h = 178 \times 27 \times 4.08 \times 10^{10} = 1.961 \times 10^{14}\,M_\odot$ per Mpc³: 14,6 keer de dichtheid van de halo van onderdeel B.
+
+</Step>
+
+<Step title="De onderlinge afstand">
+
+$d = (10^7/1.961 \times 10^{14})^{1/3}$ Mpc $= 3.71 \times 10^{-3}$ Mpc $= 3.71$ kpc.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De verhouding tot onderdeel B is $(14.6)^{1/3} = 2.44$, en $9.06/2.44 = 3.71$ kpc. Halo's die vroeg zijn gevormd, en waarin de meeste sterrenstelsels zitten, zijn het dichtst, en zij bepalen hoe klein $\epsilon$ moet zijn. In meebewegende eenheden (comoving units) zou de onderlinge afstand 3 keer zo groot zijn; de verzachting van een simulatie ligt meestal vast in meebewegende eenheden op vroege tijden en in fysische eenheden later.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="E" points={4}>
+
+(Onze toevoeging.) Het voorbeeld van de les is een doos met zijden van 100 Mpc (meebewegend). Hoeveel deeltjes met massa $m_1$ zijn er nodig om haar bij de gemiddelde dichtheid van materie te vullen? Geef het aantal deeltjes langs één ribbe van de kubus, $N^{1/3}$ (tolerantie 1%).
+
+<Hint>
+
+De totale massa in de doos is $\bar\rho_{m,0}$ keer haar meebewegende volume.
+
+</Hint>
+
+<Answer id="p1-nside" label="$N^{1/3}$:" value="1598" tolerance="1%" calc="p1-nside" />
+
+<Solution>
+
+**Het idee.** De massa in de doos gedeeld door de massa per deeltje.
+
+<Step title="Het aantal">
+
+$N = \bar\rho_{m,0}\,(100\ \text{Mpc})^3/m_1 = 4.08 \times 10^{10} \times 10^6/10^7 = 4.08 \times 10^9$, dus $N^{1/3} = 1598$: een simulatie met ongeveer $1600^3$ deeltjes.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$1598 \times 62.6$ kpc $= 100$ Mpc: het aantal langs een ribbe keer de gemiddelde onderlinge afstand is de ribbe van de doos. Met directe sommatie (direct summation) zou zo'n simulatie per tijdstap $N^2 \approx 1.7 \times 10^{19}$ paarkrachten (pair forces) nodig hebben; daarom worden de boomcodes van de volgende opgave gebruikt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Hoe fout is de monopoolbenadering?" points={24} mit="Exercise 4.2">
+
+Een boomcode vervangt de aantrekking van een verre groep deeltjes door die van één deeltje met de totale massa van de groep, in het massamiddelpunt (centre of mass) van de groep: de monopoolbenadering, de laagste term van een multipoolontwikkeling (multipole expansion). Het boek vraagt naar de fout ervan in een eenvoudige opstelling, die wij in woorden beschrijven (het boek toont haar in een schets). Vier deeltjes, elk met massa $m$, zitten op de hoekpunten van een vierkant waarvan de diagonalen langs de $x$-as en de $y$-as liggen: twee bij $(\pm s, y)$ en twee bij $(0, y \pm s)$, met $s > 0$. Hun massamiddelpunt is het punt $(0, y)$. Een testdeeltje (test particle) met massa $m_t$ zit in de oorsprong, op een afstand $y > s$ onder het midden van het vierkant. (Het boek noemt de halve diagonaal $\Delta$; wij schrijven $s$, omdat opgave 1 $\Delta$ gebruikt voor het dichtheidscontrast. Alle vier deeltjes liggen in één vlak, maar de krachten zijn die van de gewone driedimensionale zwaartekracht, die omgekeerd evenredig is met het kwadraat van de afstand.)
+
+In de monopoolbenadering voelt het testdeeltje de aantrekking van een massa $4m$ op de afstand $y$:
+
+<Formula label="Kracht in de monopoolbenadering" tex="F_\text{mono} = \frac{4\,G\,m\,m_t}{y^2}" cite="mit" at="Exercise 4.2, p. 81 (our own statement)" />
+
+<Part label="A" points={8}>
+
+Bepaal de exacte kracht op het testdeeltje, in eenheden van $G\,m\,m_t$: bepaal dus $F_\text{exact}/(G\,m\,m_t)$ als functie van $y$ en $s$. (Door de symmetrie wijst de totale kracht langs $+y$.)
+
+<Hint>
+
+De twee deeltjes op de $y$-as staan op de afstanden $y - s$ en $y + s$, en trekken recht langs $+y$.
+
+</Hint>
+
+<Hint>
+
+Elk van de twee zijdeeltjes staat op de afstand $\sqrt{y^2 + s^2}$. Slechts een deel van zijn aantrekking ligt langs $y$: welke fractie?
+
+</Hint>
+
+<Answer id="p2-exact" label="$F_\text{exact}/(G\,m\,m_t) =$" expr="1/(y - s)^2 + 1/(y + s)^2 + 2*y/(y^2 + s^2)^(3/2)"
+  vars={{ y: [3, 6], s: [0.3, 1] }}
+  mistakes={[
+    { expr: "4/y^2", hint: "Dat is de monopoolkracht zelf. De vraag is naar de som van de vier afzonderlijke aantrekkingen." },
+    { expr: "1/(y - s)^2 + 1/(y + s)^2 + 2/(y^2 + s^2)", hint: "De twee zijdeeltjes trekken langs de lijnen ernaartoe, en die lijnen staan schuin ten opzichte van de y-as. Alleen de y-component van elke aantrekking telt mee in de som." },
+    { expr: "1/(y - s)^2 + 1/(y + s)^2 + 2*s/(y^2 + s^2)^(3/2)", hint: "Die factor s gedeeld door de afstand projecteert de aantrekking van een zijdeeltje op de x-as, en de x-componenten van de aantrekkingen van de twee zijdeeltjes heffen elkaar op. Welke projectie geeft de y-component?" },
+    { expr: "1/(y - s)^2 + 1/(y + s)^2", hint: "De twee deeltjes op de y-as kloppen, maar de twee zijdeeltjes bij (±s, y) trekken ook." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Tel de vier aantrekkingen op als vectoren. De $x$-componenten heffen elkaar paarsgewijs op; de $y$-componenten tellen op.
+
+<Step title="De deeltjes op de as">
+
+Ze staan op de afstanden $y - s$ en $y + s$, recht boven het testdeeltje: $G\,m\,m_t\left[(y - s)^{-2} + (y + s)^{-2}\right]$ langs $+y$.
+
+</Step>
+
+<Step title="De zijdeeltjes">
+
+Elk staat op de afstand $\sqrt{y^2 + s^2}$, en zijn aantrekking maakt met de $y$-as een hoek waarvan de cosinus $y/\sqrt{y^2 + s^2}$ is. Samen geven ze $2\,G\,m\,m_t\,y/(y^2 + s^2)^{3/2}$ langs $+y$.
+
+</Step>
+
+<Step title="Het totaal">
+
+<Formula label="Exacte kracht op het testdeeltje" tex="\frac{F_\text{exact}}{G\,m\,m_t} = \frac{1}{(y - s)^2} + \frac{1}{(y + s)^2} + \frac{2y}{\left(y^2 + s^2\right)^{3/2}}" cite="mit" at="Exercise 4.2, p. 81 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $s \to 0$ worden de vier termen elk $1/y^2$, samen $4/y^2$: de monopoolkracht, zoals het hoort als de vier deeltjes samenvallen. De eenheden zijn die van $1/y^2$, net als voor $4/y^2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={7}>
+
+Ontwikkel voor een verre groep, $y \gg s$, de relatieve fout (relative error) in machten van $s/y$. Laat zien dat er geen term is die lineair is in $s/y$, en bepaal de coëfficiënt $C$ van de hoofdterm (leading term):
+
+<Formula label="Hoofdterm van de relatieve fout" tex="\frac{F_\text{exact} - F_\text{mono}}{F_\text{mono}} \approx C\left(\frac{s}{y}\right)^2" cite="mit" at="Exercise 4.2, p. 81 (our own statement)" />
+
+Geef $C$ (tolerantie 1%).
+
+<Hint>
+
+Druk elke term uit in $x = s/y$ en ontwikkel: $(1 \pm x)^{-2}$ en $(1 + x^2)^{-3/2}$ tot op de tweede orde in $x$.
+
+</Hint>
+
+<Answer id="p2-c" label="$C =$" value="0.75" tolerance="1%" calc="p2-c" />
+
+<Solution>
+
+**Het idee.** Haal $1/y^2$ buiten haakjes en gebruik de binomiaalreeks (binomial series).
+
+<Step title="De ontwikkelingen">
+
+Met $x = s/y$: $(1 - x)^{-2} + (1 + x)^{-2} = 2 + 6x^2$ plus termen in $x^4$ en hoger, omdat de oneven termen $\pm 2x$ elkaar opheffen. En $2(1 + x^2)^{-3/2} = 2 - 3x^2$, opnieuw plus termen in $x^4$ en hoger. Dus
+
+<Formula label="Exacte kracht voor een verre groep" tex="\frac{F_\text{exact}}{G\,m\,m_t} = \frac{1}{y^2}\left[4 + 3\left(\frac{s}{y}\right)^2 + \dots\right]" cite="mit" at="Exercise 4.2, p. 81 (our own solution)" />
+
+en de relatieve fout is $\frac34(s/y)^2$: $C = 0.75$.
+
+</Step>
+
+<Step title="Waarom er geen lineaire term is">
+
+Een term die lineair is in $s/y$, zou de dipoolterm (dipole term) zijn. Een dipoolmoment (dipole moment) gemeten vanuit het massamiddelpunt is nul per definitie van het massamiddelpunt, voor elke groep deeltjes. Doordat je rond het massamiddelpunt ontwikkelt, is de monopoolbenadering goed tot op de tweede orde: de hoofdterm van de fout is de quadrupoolterm (quadrupole term).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het teken klopt: op de as neemt de aantrekking van het nabije deeltje toe met $(2x + 3x^2)/y^2$ en verandert die van het verre deeltje met $(-2x + 3x^2)/y^2$, dus het paar op de as trekt harder dan $2/y^2$, en het verschil is $6x^2/y^2$; het paar aan de zijkanten, verder weg en schuin trekkend, trekt minder dan $2/y^2$, en het verschil is $3x^2/y^2$. Netto is dat $+3x^2/y^2$: de monopool onderschat de kracht hier iets.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={5}>
+
+Hoe groot is de exacte relatieve fout, $(F_\text{exact} - F_\text{mono})/F_\text{mono}$, als de groep op $y = 5s$ staat (onze keuze)? Geef haar in procenten (tolerantie 1%).
+
+<Hint>
+
+Gebruik de exacte kracht van onderdeel A met $s = 1$ en $y = 5$, niet de ontwikkeling.
+
+</Hint>
+
+<Answer id="p2-y5" scale="0.01" label="Relatieve fout, in procenten:" value="3.57" tolerance="1%" calc="p2-y5" />
+
+<Solution>
+
+**Het idee.** Vul de getallen in in de exacte kracht.
+
+<Step title="De termen">
+
+Met $s = 1$, $y = 5$: $1/16 = 0.06250$, $1/36 = 0.02778$, $2 \times 5/26^{3/2} = 10/132.57 = 0.07543$. De som is $0.16571$, terwijl $4/25 = 0.16$.
+
+</Step>
+
+<Step title="De fout">
+
+$0.16571/0.16 - 1 = 0.0357$: 3,57%.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De hoofdterm van onderdeel B geeft $0.75/25 = 0.030$, ofwel 3,0%: dichtbij, en iets lager, omdat de volgende term, van orde $(s/y)^4$, hier positief is. Bij $y = 5s$ beslaat de groep, gezien vanaf het testdeeltje, een hoek van ongeveer $2s/y = 0.4$ radiaal (23°), en de monopool zit er al een paar procent naast.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="D" points={4}>
+
+(Onze toevoeging.) Een boomcode "opent" een groep, en telt haar deeltjes dan één voor één op, als de monopool te onnauwkeurig zou zijn. Bij welke kleinste $y/s$ is de exacte relatieve fout hier 1%? Geef $y/s$ (tolerantie 1%).
+
+<Hint>
+
+De hoofdterm van onderdeel B geeft een eerste schatting. De fout van onderdeel C laat zien aan welke kant daarvan het exacte antwoord ligt; los dan op met de exacte kracht, bijvoorbeeld door waarden te proberen.
+
+</Hint>
+
+<Answer id="p2-open" label="$y/s$:" value="8.91" tolerance="1%" calc="p2-open" />
+
+<Solution>
+
+**Het idee.** Begin met de ontwikkeling en verfijn dan met de exacte kracht.
+
+<Step title="Eerste schatting">
+
+$\frac34(s/y)^2 = 0.01$ geeft $y/s = \sqrt{75} = 8.66$.
+
+</Step>
+
+<Step title="Verfijn">
+
+Bij $y/s = 8.66$ is de exacte fout 1,06%, iets te groot, dus de groep moet verder weg staan. Numeriek oplossen van $F_\text{exact}/F_\text{mono} - 1 = 0.01$ geeft $y/s = 8.91$ (bij $y/s = 8.91$ is de exacte fout 1,00%).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De groep beslaat dan ongeveer $2s/y = 0.22$ radiaal (13°). Boomcodes gebruiken precies dit soort regel: een cel wordt als één deeltje aanvaard als haar grootte gedeeld door haar afstand onder een openingshoek (opening angle) van een paar tienden radiaal ligt, en de fout is evenredig met het kwadraat van die hoek als je rond het massamiddelpunt ontwikkelt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een sterrenstelsel opblazen door zijn gas weg te blazen" points={24} mit="Exercise 4.3">
+
+Een manier om een sterrenstelsel groter te maken is een groot deel van zijn gas weg te werpen, bijvoorbeeld door de energie van een actieve kern (active nucleus, AGN): "opblazen" (puffing up). Modelleer het sterrenstelsel als een zelfgraviterend (self-gravitating) systeem met massa $M_i$ en grootte $R_i$ in viriaalevenwicht (virial equilibrium), dat gas verliest tot zijn massa $M_f$ is, en daarna een nieuw evenwicht bereikt met grootte $R_f$. Stel $\alpha \equiv M_i/M_f$. Eenvoudige argumenten (de woorden van het boek) zijn genoeg: neem voor de potentiële energie (potential energy) $W = -c\,GM^2/R$, waarin de constante $c$ alleen afhangt van de vorm van de massaverdeling (mass distribution), en neem aan dat de vorm gelijk blijft, zodat het gas gelijkmatig uit het hele sterrenstelsel verdwijnt.
+
+<Part label="A" points={6}>
+
+Laat zien dat $R_i/R_f = 2 - \alpha$ als het gas veel sneller verloren gaat dan in een dynamische tijd (dynamical time): de tijd die een ster nodig heeft om het sterrenstelsel over te steken. Wat gebeurt er als $\alpha \geq 2$?
+
+<Hint>
+
+Vlak na een plotseling verlies staan de overgebleven sterren nog waar ze stonden, en bewegen ze nog even snel als ervoor. Wat zijn dan hun kinetische energie (kinetic energy) en hun potentiële energie?
+
+</Hint>
+
+<Hint>
+
+Het nieuwe evenwicht heeft dezelfde totale energie als het systeem vlak na het verlies, en voldoet aan de viriaalstelling $2K + W = 0$, dus zijn energie is $E = W/2$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een plotseling verlies laat de plaatsen en snelheden zoals ze zijn, maar haalt massa weg: het overgebleven systeem heeft de oude kinetische energie per massa-eenheid in een minder diepe potentiaal, dus het is minder sterk gebonden en zet uit.
+
+<Step title="Ervoor">
+
+Volgens de viriaalstelling, $2K + W = 0$, is de kinetische energie per massa-eenheid $K/M_i = c\,GM_i/(2R_i)$.
+
+</Step>
+
+<Step title="Vlak na het verlies">
+
+De massa $M_f$ blijft over, met dezelfde kinetische energie per massa-eenheid en dezelfde grootte: $K' = M_f\,c\,GM_i/(2R_i)$ en $W' = -c\,GM_f^2/R_i$. De energie ervan is
+
+<Formula label="Energie vlak na een plotseling verlies" tex="E = K' + W' = \frac{c\,G\,M_f}{R_i}\left(\frac{M_i}{2} - M_f\right)" cite="mit" at="Exercise 4.3, p. 91 (our own solution)" />
+
+</Step>
+
+<Step title="Het nieuwe evenwicht">
+
+Nadat het systeem in evenwicht is gekomen, is $E = W_f/2 = -c\,GM_f^2/(2R_f)$, met dezelfde $E$. Deel beide leden door $c\,GM_f^2$:
+
+<Formula label="Grootte na een plotseling verlies" tex="-\frac{1}{2R_f} = \frac{1}{R_i}\left(\frac{\alpha}{2} - 1\right) \quad\Longrightarrow\quad \frac{R_i}{R_f} = 2 - \alpha" cite="mit" at="Exercise 4.3, p. 91" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Zonder verlies, $\alpha = 1$, blijft de grootte gelijk. Als $\alpha \geq 2$, dat wil zeggen als de helft van de massa of meer in één keer verloren gaat, is $E \geq 0$: het overgebleven systeem is niet meer gebonden en vliegt uit elkaar. Een derde van de massa verliezen ($\alpha = 1.5$) verdubbelt de grootte al.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={5}>
+
+Laat zien dat $R_i/R_f = 1/\alpha$ als het gas langzaam verloren gaat, over vele dynamische tijden. Bij welk soort verlies wordt een sterrenstelsel sterker opgeblazen?
+
+<Hint>
+
+Als de potentiaal langzaam verandert, veranderen de banen ook langzaam, en blijven sommige grootheden van elke baan constant: de adiabatische invarianten (adiabatic invariants). Welke behouden grootheid kun je gebruiken voor een ster op een cirkelbaan (circular orbit)?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Bij een langzame verandering past elke baan zich geleidelijk aan, en behoudt ze haar adiabatische invarianten. Voor een cirkelbaan is het impulsmoment (angular momentum) per massa-eenheid, $rv$, behouden, omdat de kracht centraal blijft (dat geldt hoe snel het verlies ook gaat; wat het langzame verloop toevoegt, is dat elke baan cirkelvormig blijft, zodat $v^2 = GM/r$ aan het eind nog steeds geldt).
+
+<Step title="Cirkelbanen">
+
+Op een cirkelbaan met straal $r$ rond een massa $M$ is $v^2 = GM/r$, dus $(rv)^2 = GMr$. Een constante $rv$ betekent een constante $Mr$ voor elke ster, en dus voor het sterrenstelsel als geheel:
+
+<Formula label="Grootte na een langzaam verlies" tex="M_i R_i = M_f R_f \quad\Longrightarrow\quad \frac{R_i}{R_f} = \frac{M_f}{M_i} = \frac{1}{\alpha}" cite="mit" at="Exercise 4.3, p. 91" />
+
+</Step>
+
+<Step title="De twee vergeleken">
+
+Voor $\alpha > 1$ is $2 - \alpha < 1/\alpha$, omdat $\alpha(2 - \alpha) = 1 - (\alpha - 1)^2 < 1$. Een plotseling verlies blaast het sterrenstelsel dus altijd sterker op. Voor een klein verlies, $\alpha = 1 + \eta$, geeft het snelle geval $R_f/R_i \approx 1 + \eta$ en het langzame geval ook $1 + \eta$: ze verschillen pas in de tweede orde. Bij grote verliezen verschillen ze sterk: het langzame geval geeft een eindige grootte voor elke $\alpha$, het snelle geval maakt het sterrenstelsel ongebonden bij $\alpha = 2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een langzaam verlies kan het sterrenstelsel nooit ongebonden maken: elke ster blijft op een (wijdere) gebonden baan. De twee gevallen vormen de grenzen van wat echte uitstromen (outflows) doen: zulke uitstromen duren een tijd die vergelijkbaar kan zijn met de dynamische tijd.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={5}>
+
+(Onze toevoeging.) Noem $f = 1 - M_f/M_i$ de fractie van de massa die verloren gaat. Bepaal voor een plotseling verlies $R_f/R_i$ als functie van $f$.
+
+<Hint>
+
+Druk eerst $\alpha$ uit in $f$, en gebruik dan onderdeel A.
+
+</Hint>
+
+<Answer id="p3-fast" label="$R_f/R_i =$" expr="(1 - f)/(1 - 2*f)"
+  vars={{ f: [0.05, 0.4] }}
+  mistakes={[
+    { expr: "1/(1 - f)", hint: "Dat is het langzame verlies van onderdeel B. Gebruik voor een plotseling verlies de uitkomst van onderdeel A." },
+    { expr: "(1 - 2*f)/(1 - f)", hint: "Dat is R_i/R_f, de verhouding andersom. De vraag is naar R_f/R_i." }
+  ]} />
+
+<Solution>
+
+**Het idee.** $\alpha = M_i/M_f = 1/(1 - f)$.
+
+<Step title="Invullen">
+
+$R_i/R_f = 2 - 1/(1 - f) = (1 - 2f)/(1 - f)$, dus
+
+<Formula label="Grootte na een plotseling verlies van een fractie $f$" tex="\frac{R_f}{R_i} = \frac{1 - f}{1 - 2f}" cite="mit" at="Exercise 4.3, p. 91 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $f = 0$ verandert de grootte niet; als $f \to 1/2$, groeit de grootte onbegrensd: het sterrenstelsel wordt ongebonden, zoals in onderdeel A. Voor kleine $f$ is $R_f/R_i \approx 1 + f$, in eerste orde hetzelfde als het langzame geval $1/(1 - f) \approx 1 + f$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="D" points={8}>
+
+(Onze toevoeging.) Neem nu donkere materie mee. Binnen de straal van het sterrenstelsel vormt donkere materie 60% van de massa, en sterren en gas 40% (onze keuze). De AGN blaast de helft van deze baryonen (baryons) weg; de donkere materie blijft. Behandel sterren, gas en donkere materie samen als één systeem zoals hierboven (een ruw model: in werkelijkheid reageert de halo op zijn eigen tijdschaal). Bepaal $R_f/R_i$ voor een plotseling verlies en voor een langzaam verlies (tolerantie elk 1%).
+
+<Hint>
+
+Welke fractie $f$ van de totale massa gaat verloren?
+
+</Hint>
+
+<Answer id="p3-dm-fast" label="Plotseling verlies, $R_f/R_i$:" value="1.333" tolerance="1%" calc="p3-dm-fast" />
+
+<Answer id="p3-dm-slow" label="Langzaam verlies, $R_f/R_i$:" value="1.25" tolerance="1%" calc="p3-dm-slow" />
+
+<Solution>
+
+**Het idee.** De donkere materie draagt bij aan de massa die het sterrenstelsel bij elkaar houdt, maar wordt niet weggeblazen, dus dezelfde uitstroom is een kleinere fractie van het totaal.
+
+<Step title="De verloren fractie">
+
+De helft van 40%: $f = 0.2$, dus $\alpha = 1/0.8 = 1.25$.
+
+</Step>
+
+<Step title="De groottes">
+
+Plotseling: $R_f/R_i = 0.8/0.6 = 1.333$. Langzaam: $R_f/R_i = 1/0.8 = 1.25$.
+
+</Step>
+
+<Step title="De rol van donkere materie">
+
+Zonder de donkere materie is het verlies van de helft van de baryonen $f = 0.5$, $\alpha = 2$: een plotseling verlies zou het overgebleven deel ongebonden maken, en zelfs een langzaam verlies zou de grootte verdubbelen. Met de donkere materie groeit het sterrenstelsel maar met een derde, of met een kwart. De donkere materie domineert de potentiaal en verankert het sterrenstelsel, dus opblazen werkt het best waar baryonen de massa domineren, zoals in de centra van compacte sterrenstelsels; voor die stelsels is het voorgesteld als een manier om in grootte te groeien.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De bias van sterrenstelsels en de helling van de correlatiefunctie" points={26} mit="Exercise 4.4">
+
+Het dichtheidscontrast (density contrast) van een component is $\delta = \rho/\langle\rho\rangle - 1$, en het boek definieert de *bias* van sterrenstelsels daarmee, als de verhouding van het dichtheidscontrast van de sterrenstelsels tot dat van de donkere materie:
+
+<Formula label="Bias uit het dichtheidscontrast" tex="b(r) \equiv \frac{\delta_g(r)}{\delta_\text{DM}(r)}" cite="mit" at="Exercise 4.4, p. 98" />
+
+De tweepuntscorrelatiefunctie (two-point correlation function) van een component is het gemiddelde $\xi(r) = \langle\delta(\vec x)\,\delta(\vec x + \vec r)\rangle$ over alle plaatsen $\vec x$ ([het vermogensspectrum](/courses/8-902/power-spectrum)). Het vermogensspectrum $P(k)$ en $\xi(r)$ vormen een Fourierpaar: voor een isotroop veld (isotropic field) geldt, met de afspraak van die les,
+
+<Formula label="Correlatiefunctie uit het vermogensspectrum" tex="\xi(r) = \frac{1}{2\pi^2}\int_0^\infty P(k)\,\frac{\sin kr}{kr}\,k^2\,dk" cite="vogelsberger14" at="eq. (408), p. 89 (there in three dimensions; this form follows after the angular integral)" />
+
+Voor sterrenstelsels wordt een correlatiefunctie gemeten die een machtswet (power law) is:
+
+<Formula label="Correlatiefunctie van sterrenstelsels" tex="\xi(r) = \left(\frac{r}{r_0}\right)^{-\gamma}" cite="mit" at="Eq. (4.14), p. 96" />
+
+<Part label="A" points={4}>
+
+Laat zien dat de definitie van $b$ via het dichtheidscontrast het verband tussen de *bias* en de correlatiefuncties geeft dat het boek gebruikt (vergelijking 4.15 uit het boek, pagina 97): $b = (\xi_g/\xi_\text{DM})^{1/2}$. Wat moet je aannemen over $b$?
+
+<Hint>
+
+Vul $\delta_g = b\,\delta_\text{DM}$ in in het gemiddelde dat $\xi_g$ definieert.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De correlatiefunctie is kwadratisch in $\delta$, dus een factor $b$ in $\delta$ wordt $b^2$ in $\xi$.
+
+<Step title="De stap">
+
+Als $\delta_g(\vec x) = b\,\delta_\text{DM}(\vec x)$, met dezelfde $b$ in $\vec x$ en in $\vec x + \vec r$, dan
+
+<Formula label="Bias en de correlatiefuncties" tex="\xi_g(r) = \langle b\,\delta_\text{DM}(\vec x)\; b\,\delta_\text{DM}(\vec x + \vec r)\rangle = b^2\,\xi_\text{DM}(r) \quad\Longrightarrow\quad b = \left(\frac{\xi_g}{\xi_\text{DM}}\right)^{1/2}" cite="mit" at="Eq. (4.15), p. 97" />
+
+</Step>
+
+<Step title="De aanname">
+
+$b$ moet een constante zijn (of slechts langzaam met de schaal variëren), overal dezelfde, zodat je die constante buiten het gemiddelde kunt halen. Deze "lineaire, deterministische" *bias* geldt goed op grote schalen; op kleine schalen, binnen halo's, waar de 1-haloterm heerst, gaat hij niet meer op, en hangt $b$ dan af van $r$. De positieve wortel wordt genomen omdat sterrenstelsels zitten waar de donkere materie dicht is: $\delta_g$ heeft het teken van $\delta_\text{DM}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={6}>
+
+Stel dat het vermogensspectrum een machtswet is, $P(k) \propto k^n$. Bepaal de helling $\gamma$ van de correlatiefunctie, $\xi \propto r^{-\gamma}$, uitgedrukt in $n$.
+
+<Hint>
+
+Ga in de integraal over op de variabele $u = kr$. Welke macht van $r$ komt er dan voor te staan?
+
+</Hint>
+
+<Answer id="p4-gamma" label="$\gamma =$" expr="n + 3"
+  vars={{ n: [-2.8, -1.2] }}
+  mistakes={[
+    { expr: "n + 2", hint: "Tel de machten van k opnieuw: naast P(k) levert het volume-element k², en dk zelf is nog een macht van k." },
+    { expr: "-(n + 3)", hint: "Het minteken zit al in de definitie ξ ∝ r^(−γ). Een spectrum met meer vermogen op kleine schalen (grotere n) geeft een steilere correlatiefunctie: γ hoort met n te groeien." },
+    { expr: "3 - n", hint: "Controleer de richting: een spectrum met meer vermogen op kleine schalen (grotere n) geeft een steilere correlatiefunctie, dus γ hoort met n te groeien, niet af te nemen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een machtswet heeft geen eigen schaal, dus de enige lengte is $r$, en de integraal geeft een macht van $r$ maal een zuiver getal.
+
+<Step title="Substitutie">
+
+Met $P = A\,k^n$ en $u = kr$ is $k = u/r$ en $dk = du/r$:
+
+<Formula label="Correlatiefunctie voor een machtswetspectrum" tex="\xi(r) = \frac{A}{2\pi^2}\,r^{-(n+3)}\int_0^\infty u^{\,n+1}\sin u\;du \;\propto\; r^{-(n+3)}" cite="mit" at="Exercise 4.4, p. 98 (our own solution)" />
+
+dus $\gamma = n + 3$.
+
+</Step>
+
+<Step title="Wanneer het geldt">
+
+De integraal convergeert alleen voor $-3 < n < -1$ (bij kleine $u$ gedraagt ze zich als $u^{n+2}$, bij grote $u$ oscilleert ze met de amplitude $u^{n+1}$, en die moet afnemen). Voor $n = -2$ bijvoorbeeld is ze $\int_0^\infty \sin u/u\,du = \pi/2$, en $\xi \propto 1/r$. Buiten dat bereik is de zuivere machtswet geen consistent spectrum op alle schalen, en hangt de vorm van $\xi$ af van waar het spectrum buigt.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De dimensies kloppen: in drie dimensies is $P(k)\,k^3$ dimensieloos (het is de variantie per logaritmisch interval van $k$), dus $\xi(r)$ schaalt als $P(1/r)\,r^{-3} \propto r^{-n-3}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={5}>
+
+Welke helling $n$ van het vermogensspectrum hoort bij de waargenomen $\gamma = 1.8$? Geef $n$ (tolerantie 1%).
+
+<Answer id="p4-n" label="$n =$" value="-1.2" tolerance="1%" calc="p4-n" />
+
+<Solution>
+
+**Het idee.** Keer onderdeel B om.
+
+<Step title="Omkeren">
+
+$n = \gamma - 3 = 1.8 - 3 = -1.2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$-1.2$ ligt in het bereik $-3 < n < -1$ waarin het verband van onderdeel B geldt, dus de omkering is consistent.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="D" points={5}>
+
+(Onze toevoeging.) Een steekproef van rode sterrenstelsels heeft de correlatielengte (correlation length) $r_0 = 5$ Mpc, terwijl de donkere materie op dezelfde schalen een machtswet volgt met dezelfde $\gamma = 1.8$ en $r_0 = 4$ Mpc (onze getallen). Wat is de *bias* van deze sterrenstelsels (tolerantie 1%)?
+
+<Hint>
+
+Bij dezelfde helling is de verhouding $\xi_g/\xi_\text{DM}$ bij elke $r$ hetzelfde. Druk haar uit in de twee correlatielengtes.
+
+</Hint>
+
+<Answer id="p4-bias" label="$b =$" value="1.222" tolerance="1%" calc="p4-bias" />
+
+<Solution>
+
+**Het idee.** De verhouding van twee machtswetten met dezelfde helling is een constante.
+
+<Step title="De verhouding">
+
+$\xi_g/\xi_\text{DM} = (r/5)^{-1.8}/(r/4)^{-1.8} = (5/4)^{1.8} = 1.494$, bij elke $r$ hetzelfde.
+
+</Step>
+
+<Step title="De bias">
+
+$b = (1.494)^{1/2} = (5/4)^{0.9} = 1.222$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De sterrenstelsels clusteren sterker dan de donkere materie ($r_0$ groter), dus $b > 1$, zoals je verwacht voor rode sterrenstelsels: die zijn ontstaan in de zeldzamere, hogere pieken van het dichtheidsveld (density field). Zonder de wortel zou je 1,494 krijgen, en dat is $b^2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="E" points={6}>
+
+Het boek vermeldt dat het gemeten vermogensspectrum van de donkere materie op heel grote schalen $n \approx 1$ heeft, en op kleinere schalen omslaat naar $n \approx -2$. Hoe verhouden die hellingen zich tot de $\gamma \approx 1.8$ van de sterrenstelsels, gemeten op schalen van een paar Mpc?
+
+<Answer id="p4-confront" label="De beste lezing is:" choices={["sterrenstelsels volgen het deel op grote schalen, met n ongeveer 1, dus hun correlatiefunctie zou een γ van ongeveer 4 moeten hebben", "paren sterrenstelsels op een paar Mpc van elkaar zien een effectieve helling die tussen de twee genoemde grenzen in ligt", "geen enkele helling van het spectrum kan γ = 1,8 geven, dus de gemeten waarde sluit koude donkere materie uit", "de helling van de correlatiefunctie wordt alleen door de bias bepaald en bevat geen informatie over P(k)"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Elke helling van het spectrum hoort bij een helling van $\xi$ op de bijbehorende schalen, $r \sim 1/k$; de waargenomen helling vertelt ons waar op het spectrum de clustering van sterrenstelsels zit.
+
+<Step title="De twee grenzen">
+
+Met $\gamma = n + 3$: de helling op kleine schalen, $n \approx -2$, geeft $\gamma \approx 1$, vlakker dan waargenomen. De helling op grote schalen, $n \approx 1$, zou formeel $\gamma = 4$ geven, maar ligt buiten het bereik waarin onderdeel B geldt: op de grootste schalen is $\xi$ helemaal geen machtswet (ze wordt klein en verandert zelfs van teken). Geen van beide grenzen geeft 1,8.
+
+</Step>
+
+<Step title="De lezing">
+
+De waargenomen $\gamma \approx 1.8$ hoort bij een effectieve helling $n \approx -1.2$ (onderdeel C), tussen de twee grenzen in. Het maximum van het spectrum, waar het omslaat, ligt bij de horizonschaal (horizon scale) ten tijde van de gelijkheid van materie en straling (matter–radiation equality), bij golflengten van honderden Mpc (zie [de les over het vermogensspectrum](/courses/8-902/power-spectrum)), ver boven de paar Mpc die hier worden afgetast. Op schalen van een paar Mpc is het spectrum van koude donkere materie (cold dark matter) voorbij zijn maximum, maar buigt het nog langzaam af naar $n \approx -2$, en niet-lineaire groei maakt het daar nog vlakker, dus de effectieve helling ligt daar tussen de grenzen in. Een fit met een zuivere machtswet op deze schalen is een benadering. De overeenkomst is om nog twee redenen niet exact: op schalen onder 1 tot 2 Mpc wordt de clustering van sterrenstelsels bepaald door sterrenstelsels binnen één halo, niet door het lineaire spectrum, en op alle schalen zijn sterrenstelsels tracers met een *bias* (biased tracers), en die *bias* kan met de schaal veranderen. Halobezettingsmodellen (halo occupation models) zijn gemaakt om juist deze effecten te beschrijven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

@@ -80,3 +80,7 @@ The lecture is a video with board work and no slides. Equations are reconstructe
 - Finding 3: "Lecture 10 found" now reads "this site's Lecture 10 page found".
 - Finding 4: the double comma in the summary is removed.
 - Finding 5: no change.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Summary, Plot caption (and its calcs `shown` string) and the cosmology Callout: the formulas and symbols ($n^2(n^2 - 1)/12$, $R_{\mu\nu}$, $R$, the geodesic deviation equation, $\nabla_\lambda R_{\alpha\beta\mu\nu}$, the Einstein tensor, $3.08 \times 10^{-6}$, $(\dot a/a)^2$, $k/a^2$, $6k/a^2$, $2/a^2$) are now maths between dollar signs instead of plain text. No wording changed.

@@ -64,3 +64,7 @@ The lecture has no slides; every equation was written on the board and is recons
 - Finding 5: the opening now says only that teaching was about to be disrupted, naming the pandemic as context stated in the next lecture.
 - Finding 8: the callout no longer claims that 8.286 discusses the CMB angular-size test; it states the idea in general terms.
 - Findings 6 and 7: no change.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Summary, both leadsTo lines, the WorkedExample title "How small is $\Phi$ at the Earth's surface?", the step title "The size of $\Phi$" and the Plot caption: the formulas and symbols (the geodesic equation, the lowered form, $C^\beta p_\beta$, $g_{00}$, Newton's law, the commutator, $n^2(n^2 - 1)/12$, $\Phi$, $R^\theta{}_{\phi\theta\phi} = \sin^2\theta$, $1/a^2$) are now maths between dollar signs instead of plain text. No wording changed.

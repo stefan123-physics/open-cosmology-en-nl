@@ -74,3 +74,10 @@ Formula-by-formula check (all `cite="reading1"`):
 - Finding 2: the callout now says only that Guth derives the geodesic equation in 8.286 and that, applied to the Robertson–Walker metric, it makes a massive particle's momentum fall as 1/a, the counterpart for matter of the redshift of light.
 - Finding 3: "diffeomorphism" replaced by "isometry, a diffeomorphism that leaves the metric unchanged".
 - Info: the minus sign of the raised Levi-Civita tensor is now marked as the page's addition; the volume element is said to hold in any coordinates; the "modern research" quote is paraphrased; the qibla sentence now follows Hughes's wording ("Muslim astronomers long ago").
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Summary: the formulas (weight −2, |g|^(w/2), √|g|, the coordinate differentials, the determinant identity, the contracted Christoffel symbol, the divergence and the geodesic equation) are now maths between dollar signs instead of plain text.
+- Formula label "… a density of weight $-2$" sets the number as maths.
+- Flashcard front "The 'party trick' contracted Christoffel symbol" read awkwardly; now "The contracted Christoffel symbol by the 'party trick'".
+- "take the trace in the tensorial way, by contracting the two indices with the metric": the trace of $M^{-1}\delta M$ contracts the indices of $\delta g_{\beta\mu}$ with the inverse metric $g^{\mu\beta}$, as the next formula shows; the sentence now says so.

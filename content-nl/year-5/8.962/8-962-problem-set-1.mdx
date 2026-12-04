@@ -1,0 +1,1234 @@
+---
+translatedFrom: "da5d0da6b478"
+status: reviewed
+title: "Opgavenset 1: viervectoren, afgeleiden van velden, de projectietensor en relativistische kinematica"
+summary: "Zes opgaven over de speciale relativiteitstheorie (special relativity) in meetkundige taal. Tijdachtige (timelike), lichtachtige (null) en ruimteachtige (spacelike) vectoren en wanneer ze orthogonaal (orthogonal) kunnen zijn; een veld van 4-snelheden (four-velocity), zijn afgeleiden (derivatives), een divergentie (divergence) en richtingsafgeleiden (directional derivatives) van een scalar; de tensor die een vector projecteert op de ruimte die orthogonaal staat op een 4-snelheid; vier kleine boosts die samen een rotatie (rotation) geven; klonten plasma die sneller dan het licht langs de hemel lijken te bewegen; en de energie waarboven een nucleon uit de kosmische straling (cosmic ray) pionen maakt op de fotonen van de kosmische achtergrondstraling (cosmic microwave background)."
+---
+
+Deze set oefent de eerste vier lessen van de cursus: [ruimtetijd (spacetime) en het meetkundige gezichtspunt](/courses/8-962/spacetime-geometric-viewpoint), [basisvectoren (basis vectors), de metriek (metric) en de 4-impuls (four-momentum)](/courses/8-962/basis-vectors-metric-four-momentum), [tensoren, één-vormen (one-forms) en het verhogen en verlagen van indices](/courses/8-962/tensors-one-forms-index-gymnastics) en [stof (dust), volume-elementen (volume elements) en behoudswetten (conservation laws)](/courses/8-962/volumes-conservation-laws). De opgaven volgen Problem Set 1 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van ons.
+
+Een paar dingen die je over de bron moet weten. Bovenaan het blad staat "8.962 Spring 2006": voor de cursus van 2020 gebruikte MIT een ouder blad opnieuw, en onze bron is de pagina die de cursus van 2020 daarvoor heeft. MIT plaatste ook een tweede blad bij deze set, dat het als hints vermeldt. Dat bevat één verduidelijking, voor Opgave 2: de letters $t$, $x$ en $y$ in de componenten (components) van de velden (fields) zijn de gewone cartesische coördinaten (Cartesian coordinates) van het stelsel (frame). Die verduidelijking is hier verwerkt in de opgave en de eerste hint van Opgave 2; alle andere hints zijn van ons. Beide bladen hebben gedrukte paginanummers, die hieronder als "p. 1" tot en met "p. 3" voorkomen. De transcripten van de colleges hebben geen gedrukte paginanummers, dus een transcriptpagina hieronder is een pagina van de pdf.
+
+Sommige vakken zijn onze toevoeging, elk gemarkeerd waar het staat: het spoor (trace) van de projectietensor (projection tensor) in Opgave 3(b), de snelheid waarboven een klont sneller dan het licht kan lijken te bewegen in Opgave 5(b), en de fotonenergie in Opgave 6(a). Opgave 6 gebruikt de constante van Boltzmann (Boltzmann constant) van NIST (CODATA 2018), $k = 8.617333\times 10^{-5}$ eV/K, die het blad van MIT niet geeft. In Opgave 6(c) spelt het blad de eerste naam van de afsnijding (cutoff) als "Griesen"; het is Greisen. De opmerkingen over metingen na 2006 in Opgave 6(c) zijn latere ontwikkelingen en zijn als zodanig gemarkeerd.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie die ernaast staat, in de eenheid die de vraag noemt. Een formulevak neemt gewone tekst aan, bijvoorbeeld `2*t*x + sqrt(2)*y` of `v/sqrt(1 - v^2)`, en accepteert elke juiste schrijfwijze van het antwoord. Het behandelt zijn letters als onafhankelijk: typ in Opgave 2 de coördinaten als `t`, `x` en `y`, typ in Opgave 4 `v1` en `v2` voor de twee snelheden $v_1$ en $v_2$, en typ in Opgave 5 `v`.
+
+Geef een getalantwoord in 3 significante cijfers (significant figures) en houd er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel, misschien niet geaccepteerd. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+De punten zijn die van MIT, per onderdeel. Alleen Opgave 4 heeft op het blad van MIT geen onderdelen: de verdeling in drie onderdelen is van ons. Het grootste deel van deze set vraagt je iets te laten zien. Die onderdelen hebben geen vak, of alleen een klein vak: open de uitwerking en beoordeel jezelf. Als je vastzit, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De conventies zijn die van de lessen. De lichtsnelheid (speed of light) is 1, dus een snelheid is een fractie van de lichtsnelheid, en tijd en lengte hebben dezelfde eenheid. De metriek van de speciale relativiteitstheorie is $\eta_{\alpha\beta} = \mathrm{diag}(-1, 1, 1, 1)$, met het minteken bij de tijdcomponent. Griekse indices lopen over $t, x, y, z$ (of 0 tot en met 3), over een herhaalde index, één keer boven en één keer beneden, wordt gesommeerd, en $\partial_\alpha$ betekent $\partial/\partial x^\alpha$. Een vector met een pijl, zoals $\vec U$, is een 4-vector; zijn componenten zijn $U^\alpha$ en de componenten met verlaagde index zijn $U_\alpha = \eta_{\alpha\beta}U^\beta$. De kleine letters $\vec v$, $\vec v_1$ en $\vec v_2$ zijn gewone snelheden met drie componenten, zoals in de lessen; $v$, $v_1$ en $v_2$ zijn hun groottes. Verschillende antwoorden hangen af van de tekenafspraak (sign convention) van de metriek; de uitwerkingen zeggen waar.
+
+## Opgave 1
+
+<Exercise id="p1" title="Tijdachtige, lichtachtige en ruimteachtige vectoren" points={10} mit="Problem 1">
+
+Een 4-vector $\vec A$ is tijdachtig als $\vec A\cdot\vec A < 0$, ruimteachtig als $\vec A\cdot\vec A > 0$ en lichtachtig als $\vec A\cdot\vec A = 0$. Twee vectoren zijn orthogonaal als hun scalair product (scalar product) nul is.
+
+<Part label="a" points={5}>
+
+Laat zien dat de som van twee willekeurige orthogonale ruimteachtige vectoren ruimteachtig is.
+
+<Hint>
+
+Schrijf het scalair product van de som met zichzelf uit. Het scalair product is lineair in elk van zijn twee vectoren.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Het kwadraat van een som is de twee kwadraten plus twee keer de kruisterm (cross term), en hier is de kruisterm nul.
+
+<Step title="Het kwadraat van de som">
+
+Laat $\vec A$ en $\vec B$ ruimteachtig zijn, met $\vec A\cdot\vec B = 0$. Het scalair product is lineair in beide vectoren en symmetrisch, dus (zoals Hughes opmerkt als hij laat zien dat $\vec A\cdot\vec B$ invariant is)
+
+<Formula label="Kwadraat van een som van twee 4-vectoren" tex="\left(\vec A + \vec B\right)\cdot\left(\vec A + \vec B\right) = \vec A\cdot\vec A + \vec B\cdot\vec B + 2\,\vec A\cdot\vec B" cite="reading2" at="transcript p. 10" />
+
+De laatste term is nul, en de eerste twee zijn positief omdat beide vectoren ruimteachtig zijn. Het linkerlid is dus positief: $\vec A + \vec B$ is ruimteachtig.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Neem $\vec A$ met componenten $(0, 3, 0, 0)$ en $\vec B$ met componenten $(1, 0, 2, 0)$. Dan is $\vec A\cdot\vec A = 9$, $\vec B\cdot\vec B = -1 + 4 = 3$ en $\vec A\cdot\vec B = 0$. De som $(1, 3, 2, 0)$ heeft het kwadraat $-1 + 9 + 4 = 12 = 9 + 3$, en dat is positief. Orthogonaliteit is nodig: de ruimteachtige vectoren $(2, 3, 0, 0)$ en $(2, -3, 0, 0)$, met kwadraten 5 en 5, zijn niet orthogonaal (hun product is $-13$), en hun som $(4, 0, 0, 0)$ is tijdachtig.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Laat zien dat een tijdachtige vector en een lichtachtige vector niet orthogonaal kunnen zijn. De lichtachtige vector is hier niet de nulvector (zero vector), die op alles orthogonaal staat.
+
+<Hint>
+
+Een scalair product heeft in elk inertiaalstelsel (inertial frame) dezelfde waarde, dus je mag het stelsel kiezen. Voor een tijdachtige vector is er een stelsel waarin alleen zijn tijdcomponent niet nul is.
+
+</Hint>
+
+<Hint>
+
+In dat stelsel bevat het scalair product van de twee vectoren alleen de tijdcomponent van de lichtachtige vector. Kan een lichtachtige vector die niet nul is, een tijdcomponent nul hebben?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Werk in het ruststelsel (rest frame) van de tijdachtige vector. Daar pikt het product de tijdcomponent van de lichtachtige vector eruit, en die kan niet nul zijn.
+
+<Step title="Kies het stelsel">
+
+Laat $\vec T$ tijdachtig zijn en $\vec N$ lichtachtig en niet nul. Een tijdachtige vector wijst langs de tijdas van een of andere waarnemer (observer); zie het transcript van college 2, pagina 10. In het stelsel van die waarnemer heeft $\vec T$ de componenten $(T^0, 0, 0, 0)$ met $T^0 \ne 0$. Met het scalair product uit de les,
+
+<Formula label="Scalair product van twee 4-vectoren" tex="\vec A\cdot\vec B = -A^0B^0 + A^1B^1 + A^2B^2 + A^3B^3" cite="reading2" at="transcript p. 10" />
+
+is het product van de twee vectoren in dit stelsel $\vec T\cdot\vec N = -T^0N^0$.
+
+</Step>
+
+<Step title="De tijdcomponent van een lichtachtige vector">
+
+Voor de lichtachtige vector zegt $\vec N\cdot\vec N = 0$ dat $(N^0)^2 = (N^1)^2 + (N^2)^2 + (N^3)^2$. Als $N^0$ nul was, zouden alle drie de ruimtecomponenten ook nul zijn en zou $\vec N$ de nulvector zijn. Dus $N^0 \ne 0$, en $\vec T\cdot\vec N = -T^0N^0 \ne 0$. Het product is invariant, dus het is in geen enkel stelsel nul: de twee vectoren zijn niet orthogonaal.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dezelfde redenering zonder een stelsel te kiezen: in elk stelsel is het product van de ruimtedelen hoogstens het product van hun groottes. Het ruimtedeel van de lichtachtige vector heeft de grootte $|N^0|$, en dat van de tijdachtige vector is kleiner dan $|T^0|$. Het ruimtedeel van het product is dus in grootte kleiner dan $|T^0N^0|$ en kan het tijddeel niet opheffen. Het teken van $\vec T\cdot\vec N$ wordt daarom alleen door de tijdcomponenten bepaald. Met de signatuur (signature) $(+, -, -, -)$ verandert elk scalair product van teken, en de uitkomst is dezelfde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Twee vectorvelden en een scalair veld" points={24} mit="Problem 2">
+
+In een of ander inertiaalstelsel, met cartesische coördinaten $t, x, y, z$, hebben twee vectorvelden (vector fields) $\vec U$ en $\vec D$ de componenten
+
+<Formula label="Opgave 2: de twee vectorvelden" tex="U^\alpha = \left(1 + t^2,\ t^2,\ \sqrt 2\,t,\ 0\right), \qquad D^\alpha = \left(x,\ 5tx,\ \sqrt 2\,t,\ 0\right)" cite="mit" at="Problem 2, p. 1" />
+
+en een scalair veld (scalar field) $\rho$ heeft de waarde
+
+<Formula label="Opgave 2: het scalaire veld" tex="\rho = x^2 + t^2 - y^2" cite="mit" at="Problem 2, p. 1" />
+
+De componenten staan in de volgorde $t, x, y, z$. Het blad van MIT schrijft deze regels met een punt op het gelijkteken, dat het leest als "wordt, in het genoemde stelsel, voorgesteld door": het linkerlid hoort bij een meetkundig object (geometric object) en het rechterlid somt zijn componenten op voor één waarnemer. Op deze pagina staat een gewoon gelijkteken, en een lijst componenten is altijd bedoeld in het stelsel van de opgave.
+
+<Part label="a" points={3}>
+
+Laat zien dat $\vec U$ geschikt is als 4-snelheid. Is $\vec D$ dat ook? Typ $\vec D\cdot\vec D$ in het eerste vak, uitgedrukt in `t` en `x`.
+
+<Hint>
+
+Het verduidelijkingsblad van MIT zegt dat $t$, $x$ en $y$ in de componenten de cartesische coördinaten van het stelsel zijn. De componenten veranderen dus van gebeurtenis (event) tot gebeurtenis, en een voorwaarde voor een 4-snelheid moet bij elke gebeurtenis gelden.
+
+</Hint>
+
+<Hint>
+
+Een 4-snelheid heeft met zichzelf het scalair product $-1$, en ze wijst naar de toekomst: haar tijdcomponent is positief.
+
+</Hint>
+
+<Answer id="p2a-dd" label="$\vec D\cdot\vec D =$" expr="-x^2 + 25*t^2*x^2 + 2*t^2"
+  vars={{ t: [0.5, 2], x: [0.5, 2] }}
+  mistakes={[
+    { expr: "x^2 - 25*t^2*x^2 - 2*t^2", hint: "Elk teken is omgekeerd. Dat is het product voor een metriek diag(+1, −1, −1, −1). Deze cursus gebruikt diag(−1, 1, 1, 1): de tijdcomponent komt erin met een minteken." },
+    { expr: "x^2 + 25*t^2*x^2 + 2*t^2", hint: "Dat is de som van de kwadraten van alle componenten, zoals in de gewone ruimte. In de ruimtetijd komt het kwadraat van de tijdcomponent erin met een minteken." }
+  ]} />
+
+<Answer id="p2a-d" label="Is $\vec D$ geschikt als 4-snelheid?" choices={["ja, want elk veld met vier componenten wordt een 4-snelheid zodra zijn tijdcomponent positief is", "nee, want D·D verandert van gebeurtenis tot gebeurtenis, en is alleen bij bijzondere gebeurtenissen gelijk aan −1", "ja, want D·D = −1 bij elke gebeurtenis, net als bij U", "nee, want zijn z-component is nul, en een 4-snelheid heeft vier componenten nodig die niet nul zijn"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Een 4-snelheid $\vec u$ voldoet aan $\vec u\cdot\vec u = -1$ en heeft een positieve tijdcomponent. Test beide velden.
+
+<Step title="Het veld U">
+
+De 4-snelheid uit de les heeft de componenten $(\gamma, \gamma\vec v)$ en de normering (normalisation)
+
+<Formula label="Normering van een 4-snelheid" tex="\vec u\cdot\vec u = -\gamma^2 + \gamma^2 v^2 = -1" cite="reading2" at="transcript p. 16" />
+
+Voor $\vec U$:
+
+<Formula label="Opgave 2(a): het kwadraat van U" tex="\vec U\cdot\vec U = -\left(1 + t^2\right)^2 + t^4 + 2t^2 = -1 - 2t^2 - t^4 + t^4 + 2t^2 = -1" cite="mit" at="Problem 2(a), p. 1 (our own solution)" />
+
+Dit geldt bij elke gebeurtenis, en de tijdcomponent $1 + t^2$ is overal positief. $\vec U$ kan dus bij elke gebeurtenis de 4-snelheid van een deeltje (of van een vloeistof van deeltjes) zijn.
+
+</Step>
+
+<Step title="Het veld D">
+
+<Formula label="Opgave 2(a): het kwadraat van D" tex="\vec D\cdot\vec D = -x^2 + 25\,t^2x^2 + 2t^2" cite="mit" at="Problem 2(a), p. 1 (our own solution)" />
+
+Dit is in het algemeen niet $-1$. Bij $t = 0$ is het $-x^2$, en dat is alleen bij $x = \pm 1$ gelijk aan $-1$. In de oorsprong is het 0, en bij $t = 1$, $x = 1$ is het $-1 + 25 + 2 = 26$: daar is $\vec D$ ruimteachtig. $\vec D$ is dus geen veld van 4-snelheden.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De tijdcomponent van een 4-snelheid is $\gamma \ge 1$, en $U^t = 1 + t^2 \ge 1$ past daarbij. De tijdcomponent van $\vec D$ is $x$, en die is kleiner dan 1 voor $|x| < 1$ en negatief voor $x < 0$: een tweede aanwijzing dat $\vec D$ niet voldoet. De tekens hierboven horen bij de metriek $\mathrm{diag}(-1, 1, 1, 1)$. Met de andere conventie heeft een 4-snelheid het kwadraat $+1$, en de conclusie is dezelfde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Bepaal de ruimtelijke snelheid $\vec v$ van een deeltje met 4-snelheid $\vec U$, voor elke $t$. Typ haar $x$- en $y$-component in de vakken. Beschrijf daarna de beweging in de limieten $t = 0$ en $t \to \infty$.
+
+<Hint>
+
+De componenten van een 4-snelheid zijn $(\gamma, \gamma\vec v)$. Welke combinatie van componenten geeft $\vec v$ zonder $\gamma$?
+
+</Hint>
+
+<Answer id="p2b-vx" label="$v_x =$" expr="t^2/(1 + t^2)"
+  vars={{ t: [0.3, 3] }}
+  mistakes={[
+    { expr: "t^2", hint: "Dat is de component U^x, en die is γ maal v_x. Deel door γ, de tijdcomponent van U." },
+    { expr: "(1 + t^2)/t^2", hint: "Dat is groter dan 1, sneller dan het licht. Deel de x-component door de tijdcomponent, niet andersom." }
+  ]} />
+
+<Answer id="p2b-vy" label="$v_y =$" expr="sqrt(2)*t/(1 + t^2)"
+  vars={{ t: [0.3, 3] }}
+  mistakes={[
+    { expr: "sqrt(2)*t", hint: "Dat is de component U^y, en die is γ maal v_y. Deel door γ, de tijdcomponent van U." }
+  ]} />
+
+<Answer id="p2b-lim" label="De beweging in de twee limieten:" choices={["bij t = 0 beweegt het deeltje met de lichtsnelheid langs y; voor t → ∞ komt het tot stilstand", "bij t = 0 is het deeltje in rust; voor t → ∞ groeit zijn snelheid onbeperkt, langs de x-as", "bij t = 0 is het deeltje in rust; voor t → ∞ nadert zijn snelheid 1, langs een lijn halverwege de x-as en de y-as", "bij t = 0 is het deeltje in rust; voor t → ∞ nadert zijn snelheid 1, de lichtsnelheid, langs x"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Deel de ruimtecomponenten van de 4-snelheid door haar tijdcomponent: $\gamma$ valt weg.
+
+<Step title="De snelheid">
+
+Uit de les: $u^\mu = (\gamma, \gamma\vec v)$ (transcript van college 2, pagina 15). Dus $\gamma = U^t = 1 + t^2$ en
+
+<Formula label="Opgave 2(b): de ruimtelijke snelheid" tex="\vec v = \frac{1}{U^t}\left(U^x,\ U^y,\ U^z\right) = \left(\frac{t^2}{1 + t^2},\ \frac{\sqrt 2\,t}{1 + t^2},\ 0\right)" cite="mit" at="Problem 2(b), p. 1 (our own solution)" />
+
+Haar grootte volgt uit $\gamma$:
+
+<Formula label="Opgave 2(b): de grootte van de snelheid" tex="|\vec v|^2 = \frac{t^4 + 2t^2}{\left(1 + t^2\right)^2} = 1 - \frac{1}{\left(1 + t^2\right)^2}" cite="mit" at="Problem 2(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De twee limieten">
+
+Bij $t = 0$ is de snelheid nul: het deeltje is even in rust, en $\vec U$ is $(1, 0, 0, 0)$. Voor kleine $t$ groeit eerst de $y$-component, $\sqrt 2\,t$. Voor $t \to \infty$ gaat $v_x \to 1$ en $v_y \approx \sqrt 2/t \to 0$: het deeltje beweegt langs $x$ met een snelheid die de lichtsnelheid nadert en nooit bereikt.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De formule voor de grootte van de snelheid klopt met $\gamma = 1/\sqrt{1 - v^2}$: ze geeft $1 - v^2 = 1/(1 + t^2)^2 = 1/\gamma^2$. Bij $t = 1$: $\vec v = (0.5, 0.707, 0)$, grootte $\sqrt{0.75} = 0.866$, en $\gamma = 2$. Delen door de tijdcomponent hangt niet af van de tekenafspraak van de metriek.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Bepaal $\partial_\beta U^\alpha$ voor alle $\alpha$ en $\beta$. Laat daarna zien dat $U_\alpha\,\partial_\beta U^\alpha = 0$, door de som uit te schrijven. (MIT merkt op dat er een slimme manier is en vraagt om de directe manier.) Typ $\partial_t U^t$ in het vak.
+
+<Hint>
+
+De componenten van $\vec U$ hangen maar van één coördinaat af. Voor drie van de vier waarden van $\beta$ valt er dus niets te berekenen.
+
+</Hint>
+
+<Hint>
+
+Voor de tweede helft heb je $U_\alpha$ nodig. Het verlagen van de index verandert het teken van de tijdcomponent en laat de andere ongemoeid.
+
+</Hint>
+
+<Answer id="p2c-dtut" label="$\partial_t U^t =$" expr="2*t"
+  vars={{ t: [0.3, 3] }}
+  mistakes={[
+    { expr: "-2*t", hint: "Het minteken hoort bij de verlaagde component U_t = −(1 + t²). Het vak vraagt om de afgeleide van U^t, met de index boven." },
+    { expr: "1 + 2*t", hint: "De afgeleide van de constante 1 is nul." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Alleen de afgeleide naar $t$ is niet nul. Verlaag de index van $\vec U$ met de metriek en tel de vier termen op.
+
+<Step title="De zestien afgeleiden">
+
+De componenten van $\vec U$ bevatten alleen $t$, dus $\partial_x U^\alpha = \partial_y U^\alpha = \partial_z U^\alpha = 0$ voor elke $\alpha$. Wat overblijft, is
+
+<Formula label="Opgave 2(c): de afgeleiden van U" tex="\partial_t U^\alpha = \left(2t,\ 2t,\ \sqrt 2,\ 0\right), \qquad \partial_x U^\alpha = \partial_y U^\alpha = \partial_z U^\alpha = 0" cite="mit" at="Problem 2(c), p. 1 (our own solution)" />
+
+Van de zestien getallen zijn er drie niet nul.
+
+</Step>
+
+<Step title="De contractie">
+
+Een index verlaag je met de metriek:
+
+<Formula label="Een index verlagen" tex="A_\alpha = \eta_{\alpha\beta}\,A^\beta" cite="reading3" at="transcript p. 14" />
+
+dus $U_\alpha = \left(-(1 + t^2),\ t^2,\ \sqrt 2\,t,\ 0\right)$. Voor $\beta = t$:
+
+<Formula label="Opgave 2(c): de contractie" tex="U_\alpha\,\partial_t U^\alpha = -\left(1 + t^2\right)2t + t^2\cdot 2t + \sqrt 2\,t\cdot\sqrt 2 = -2t - 2t^3 + 2t^3 + 2t = 0" cite="mit" at="Problem 2(c), p. 1 (our own solution)" />
+
+Voor de andere drie waarden van $\beta$ is elke term nul. Dus $U_\alpha\,\partial_\beta U^\alpha = 0$ voor alle $\beta$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De slimme manier: $U_\alpha U^\alpha = -1$ bij elke gebeurtenis, volgens onderdeel (a). De afgeleide van een constante is nul, en $\partial_\beta\left(U_\alpha U^\alpha\right) = 2\,U_\alpha\,\partial_\beta U^\alpha$, omdat je de constante metriek door de afgeleide heen kunt schuiven. De contractie (contraction) is dus nul voor elk veld van 4-snelheden. Het is de veldversie van het resultaat uit de les dat de 4-versnelling (four-acceleration) orthogonaal staat op de 4-snelheid.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Bepaal $\partial_\alpha D^\alpha$, en typ het in het vak.
+
+<Hint>
+
+Over de herhaalde index wordt gesommeerd: dit is bij elke gebeurtenis één getal, de som van vier afgeleiden. Elke component wordt gedifferentieerd naar zijn eigen coördinaat.
+
+</Hint>
+
+<Answer id="p2d-div" label="$\partial_\alpha D^\alpha =$" expr="5*t"
+  vars={{ t: [0.3, 3], x: [0.3, 3] }}
+  mistakes={[
+    { expr: "5*x", hint: "De x-component 5tx wordt gedifferentieerd naar x, niet naar t." },
+    { expr: "5*t + 1", hint: "De tijdcomponent is x, en haar afgeleide naar t is nul, niet 1." },
+    { expr: "5*t + sqrt(2)", hint: "De y-component is √2 t. Ze wordt gedifferentieerd naar y, en dat geeft nul." },
+    { expr: "5*t - 1", hint: "De tijdcomponent is x, en haar afgeleide naar t is nul. Er komt ook geen teken van de metriek bij: één index staat boven en één beneden." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Dit is de divergentie uit de les over behoudswetten, met $\partial_\alpha = \partial/\partial x^\alpha$.
+
+<Step title="De vier termen">
+
+<Formula label="De afgeleide met een benedenindex" tex="\partial_\alpha \equiv \frac{\partial}{\partial x^\alpha}" cite="reading4" at="transcript p. 10" />
+
+<Formula label="Opgave 2(d): de divergentie van D" tex="\partial_\alpha D^\alpha = \frac{\partial x}{\partial t} + \frac{\partial (5tx)}{\partial x} + \frac{\partial\left(\sqrt 2\,t\right)}{\partial y} + \frac{\partial\,0}{\partial z} = 0 + 5t + 0 + 0 = 5t" cite="mit" at="Problem 2(d), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Er verschijnt geen minteken: de contractie van een bovenindex (upper index) met een benedenindex (lower index) heeft geen metriek nodig, dus dit antwoord is in beide tekenafspraken hetzelfde. Als $\vec D$ de deeltjesstroomvector (number-flux vector) van een of ander stof was, zou $\partial_\alpha D^\alpha = 0$ zeggen dat deeltjes behouden blijven. Hier is de divergentie $5t$, niet nul, dus $\vec D$ is geen behouden stroom.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={3}>
+
+Bepaal $\partial_\beta\left(U^\alpha D^\beta\right)$ voor alle $\alpha$. Typ de $t$-, $x$- en $y$-component in de vakken.
+
+<Hint>
+
+Over de index $\beta$ wordt gesommeerd en $\alpha$ is vrij, dus de uitkomst heeft vier componenten. Gebruik de productregel (product rule).
+
+</Hint>
+
+<Hint>
+
+De productregel geeft twee termen: $D^\beta\,\partial_\beta U^\alpha$ en $U^\alpha\,\partial_\beta D^\beta$. Onderdelen (c) en (d) bevatten het meeste van wat je nodig hebt.
+
+</Hint>
+
+<Answer id="p2e-t" label="$\alpha = t$:" expr="2*t*x + 5*t + 5*t^3"
+  vars={{ t: [0.3, 3], x: [0.3, 3] }}
+  mistakes={[
+    { expr: "5*t + 5*t^3", hint: "Dat is alleen U^t maal de divergentie van D. De productregel geeft een tweede term, waarin D^β ∂_β op U^t werkt." },
+    { expr: "2*t*x", hint: "Dat is alleen de term waarin de afgeleide op U^t werkt. De productregel geeft een tweede term, U^t maal de divergentie van D." }
+  ]} />
+
+<Answer id="p2e-x" label="$\alpha = x$:" expr="2*t*x + 5*t^3"
+  vars={{ t: [0.3, 3], x: [0.3, 3] }}
+  mistakes={[
+    { expr: "5*t^3", hint: "Dat is alleen U^x maal de divergentie van D. De productregel geeft een tweede term, waarin D^β ∂_β op U^x werkt." }
+  ]} />
+
+<Answer id="p2e-y" label="$\alpha = y$:" expr="sqrt(2)*x + 5*sqrt(2)*t^2"
+  vars={{ t: [0.3, 3], x: [0.3, 3] }}
+  mistakes={[
+    { expr: "5*sqrt(2)*t^2", hint: "Dat is alleen U^y maal de divergentie van D. De productregel geeft een tweede term, waarin D^β ∂_β op U^y werkt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De productregel, en dan onderdelen (c) en (d).
+
+<Step title="De productregel">
+
+<Formula label="Opgave 2(e): de productregel" tex="\partial_\beta\left(U^\alpha D^\beta\right) = D^\beta\,\partial_\beta U^\alpha + U^\alpha\,\partial_\beta D^\beta" cite="mit" at="Problem 2(e), p. 1 (our own solution)" />
+
+In de eerste term blijft alleen $\beta = t$ over, omdat $\vec U$ alleen van $t$ afhangt: $D^\beta\,\partial_\beta U^\alpha = D^t\,\partial_t U^\alpha = x\,\partial_t U^\alpha$. In de tweede term is $\partial_\beta D^\beta = 5t$ volgens onderdeel (d).
+
+</Step>
+
+<Step title="De vier componenten">
+
+<Formula label="Opgave 2(e): de uitkomst" tex="\partial_\beta\left(U^\alpha D^\beta\right) = x\left(2t,\ 2t,\ \sqrt 2,\ 0\right) + 5t\left(1 + t^2,\ t^2,\ \sqrt 2\,t,\ 0\right) = \left(2tx + 5t + 5t^3,\ 2tx + 5t^3,\ \sqrt 2\,x + 5\sqrt 2\,t^2,\ 0\right)" cite="mit" at="Problem 2(e), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bereken de $x$-component zonder de productregel. De producten zijn $U^xD^t = t^2x$, $U^xD^x = 5t^3x$, $U^xD^y = \sqrt 2\,t^3$ en $U^xD^z = 0$. Hun afgeleiden naar achtereenvolgens $t$, $x$, $y$ en $z$ zijn $2tx$, $5t^3$, 0 en 0, met als som $2tx + 5t^3$, zoals hierboven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={3}>
+
+Bepaal $U_\alpha\,\partial_\beta\left(U^\alpha D^\beta\right)$, en typ het in het vak. Waarom lijkt het antwoord zo op dat van onderdeel (d)?
+
+<Hint>
+
+Je kunt de vier componenten van onderdeel (e) direct contraheren met $U_\alpha$. Om de reden voor de uitkomst te zien, contraheer je de twee termen van de productregel één voor één.
+
+</Hint>
+
+<Answer id="p2f" label="$U_\alpha\,\partial_\beta\left(U^\alpha D^\beta\right) =$" expr="-5*t"
+  vars={{ t: [0.3, 3] }}
+  mistakes={[
+    { expr: "5*t", hint: "Het teken is fout voor de metriek van deze cursus: U_α U^α = −1, niet +1, dus de divergentie van D krijgt een minteken." },
+    { expr: "0", hint: "Maar één van de twee termen van de productregel is nul, die met U_α ∂_β U^α. De andere bevat U_α U^α, en dat is niet nul." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Contraheer de productregel van onderdeel (e) met $U_\alpha$. Eén term is nul volgens onderdeel (c); de andere is $\vec U\cdot\vec U$ maal onderdeel (d).
+
+<Step title="De contractie">
+
+<Formula label="Opgave 2(f): de contractie" tex="U_\alpha\,\partial_\beta\left(U^\alpha D^\beta\right) = D^\beta\left(U_\alpha\,\partial_\beta U^\alpha\right) + \left(U_\alpha U^\alpha\right)\partial_\beta D^\beta = 0 + (-1)\,(5t) = -5t" cite="mit" at="Problem 2(f), p. 1 (our own solution)" />
+
+Het antwoord is min de divergentie van onderdeel (d). De reden: $\vec U$ heeft het constante kwadraat $-1$, dus zijn afgeleide heeft geen deel langs $\vec U$ (onderdeel c), en contraheren met $U_\alpha$ haalt $U^\alpha$ van het product af en laat $-\partial_\beta D^\beta$ over. Niets in deze redenering gebruikt de vorm van $\vec D$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De directe manier, met $U_\alpha = \left(-(1 + t^2),\ t^2,\ \sqrt 2\,t,\ 0\right)$ en de componenten van onderdeel (e): de tijdterm is $-(1 + t^2)(2tx + 5t + 5t^3) = -2tx - 5t - 10t^3 - 2t^3x - 5t^5$, de $x$-term is $2t^3x + 5t^5$, en de $y$-term is $2tx + 10t^3$. De som is $-5t$. Met de signatuur $(+, -, -, -)$ is het kwadraat van een 4-snelheid $+1$, en zou de uitkomst $+5t$ zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="g" points={3}>
+
+Bereken $\partial_\alpha\rho$ voor alle $\alpha$. Bereken daarna $\partial^\alpha\rho$. Typ de tijdcomponent $\partial^t\rho$ in het vak.
+
+<Hint>
+
+$\partial_\alpha\rho$ zijn de vier partiële afgeleiden (partial derivatives) van $\rho$: de componenten van een één-vorm, de gradiënt (gradient). De index van $\partial^\alpha\rho$ wordt verhoogd met de inverse metriek (inverse metric).
+
+</Hint>
+
+<Answer id="p2g-up" label="$\partial^t\rho =$" expr="-2*t"
+  vars={{ t: [0.3, 3] }}
+  mistakes={[
+    { expr: "2*t", hint: "Dat is ∂_t ρ, met de index beneden. Een tijdindex verhogen met de metriek diag(−1, 1, 1, 1) verandert het teken." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Differentieer, en verhoog dan de index met $\eta^{\alpha\beta}$.
+
+<Step title="De gradiënt">
+
+<Formula label="Opgave 2(g): de gradiënt van ρ" tex="\partial_\alpha\rho = \left(2t,\ 2x,\ -2y,\ 0\right)" cite="mit" at="Problem 2(g), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De index verhogen">
+
+De inverse metriek heeft dezelfde componenten als de metriek, $\mathrm{diag}(-1, 1, 1, 1)$, en verhoogt een index:
+
+<Formula label="Een index verhogen" tex="A^\alpha = \eta^{\alpha\beta}A_\beta" cite="reading3" at="transcript p. 15" />
+
+<Formula label="Opgave 2(g): de gradiënt met verhoogde index" tex="\partial^\alpha\rho = \eta^{\alpha\beta}\,\partial_\beta\rho = \left(-2t,\ 2x,\ -2y,\ 0\right)" cite="mit" at="Problem 2(g), p. 1 (our own solution)" />
+
+Alleen de tijdcomponent verandert van teken. Het minteken van de $y$-component komt van $\rho$ zelf, niet van de metriek.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het kwadraat van de gradiënt kun je op twee manieren vormen, en beide geven $\partial_\alpha\rho\,\partial^\alpha\rho = -4t^2 + 4x^2 + 4y^2$. Met de signatuur $(+, -, -, -)$ zouden de verhoogde componenten $(2t, -2x, 2y, 0)$ zijn: de benedencomponenten zijn in beide conventies hetzelfde, de bovencomponenten niet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="h" points={3}>
+
+Bepaal $\nabla_{\vec U}\rho$ en $\nabla_{\vec D}\rho$, de afgeleiden van $\rho$ langs de twee vectorvelden. Typ ze in de vakken, uitgedrukt in `t`, `x` en `y`.
+
+<Hint>
+
+De afgeleide van een scalar langs een vector is de gradiënt-één-vorm (gradient one-form) gecontraheerd met de vector: bij elke gebeurtenis één getal.
+
+</Hint>
+
+<Answer id="p2h-u" label="$\nabla_{\vec U}\rho =$" expr="2*t*(1 + t^2) + 2*x*t^2 - 2*sqrt(2)*t*y"
+  vars={{ t: [0.3, 3], x: [0.3, 3], y: [0.3, 3] }}
+  mistakes={[
+    { expr: "-2*t*(1 + t^2) + 2*x*t^2 - 2*sqrt(2)*t*y", hint: "De tijdterm heeft het verkeerde teken. U^α (index boven) wordt gecontraheerd met ∂_α ρ (index beneden), dus de metriek komt er niet aan te pas." },
+    { expr: "2*t*(1 + t^2) + 2*x*t^2 + 2*sqrt(2)*t*y", hint: "Controleer de y-term: ρ bevat −y², dus ∂ρ/∂y is negatief." }
+  ]} />
+
+<Answer id="p2h-d" label="$\nabla_{\vec D}\rho =$" expr="2*t*x + 10*t*x^2 - 2*sqrt(2)*t*y"
+  vars={{ t: [0.3, 3], x: [0.3, 3], y: [0.3, 3] }}
+  mistakes={[
+    { expr: "-2*t*x + 10*t*x^2 - 2*sqrt(2)*t*y", hint: "De tijdterm heeft het verkeerde teken. D^α (index boven) wordt gecontraheerd met ∂_α ρ (index beneden), dus de metriek komt er niet aan te pas." },
+    { expr: "2*t*x + 10*t*x^2 + 2*sqrt(2)*t*y", hint: "Controleer de y-term: ρ bevat −y², dus ∂ρ/∂y is negatief." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De richtingsafgeleide uit de les: contraheer de vector met de gradiënt.
+
+<Step title="De definitie">
+
+Voor een 4-snelheid $\vec u$ bepaalt de les de veranderingssnelheid (rate of change) van een veld $\phi$ per eenheid eigentijd (proper time) $\tau$ langs de wereldlijn (world line):
+
+<Formula label="Veranderingssnelheid van een veld langs een wereldlijn" tex="\frac{d\phi}{d\tau} = u^\alpha\,\partial_\alpha\phi" cite="reading3" at="transcript p. 10" />
+
+Dit is de afgeleide van $\phi$ langs $\vec u$, geschreven als $\nabla_{\vec u}\phi$. Dezelfde contractie definieert de afgeleide langs elk vectorveld, of het nu een 4-snelheid is of niet.
+
+</Step>
+
+<Step title="De twee afgeleiden">
+
+Met $\partial_\alpha\rho = (2t, 2x, -2y, 0)$ uit onderdeel (g):
+
+<Formula label="Opgave 2(h): de afgeleide van ρ langs U" tex="\nabla_{\vec U}\rho = U^\alpha\,\partial_\alpha\rho = 2t\left(1 + t^2\right) + 2x\,t^2 - 2\sqrt 2\,t\,y" cite="mit" at="Problem 2(h), p. 1 (our own solution)" />
+
+<Formula label="Opgave 2(h): de afgeleide van ρ langs D" tex="\nabla_{\vec D}\rho = D^\alpha\,\partial_\alpha\rho = 2tx + 10\,t\,x^2 - 2\sqrt 2\,t\,y" cite="mit" at="Problem 2(h), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Omdat $\vec U$ een 4-snelheid is, is $\nabla_{\vec U}\rho$ wat een deeltje dat met $\vec U$ meebeweegt, op zijn eigen klok meet als $d\rho/d\tau$. Bij $t = 0$ zijn beide afgeleiden nul: $\vec U$ is dan $(1, 0, 0, 0)$, dus de afgeleide erlangs is $\partial_t\rho = 2t = 0$. Dezelfde getallen volgen uit de verhoogde gradiënt en de verlaagde vectoren, $U_\alpha\,\partial^\alpha\rho$: twee tekenwisselingen heffen elkaar op, dus de uitkomst hangt niet af van de tekenafspraak.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="De projectietensor" points={20} mit="Problem 3">
+
+Laat $\vec U$ een tijdachtige eenheids-4-vector zijn, $\vec U\cdot\vec U = -1$, en definieer de tensor
+
+<Formula label="Opgave 3: de projectietensor" tex="P_{\alpha\beta} = \eta_{\alpha\beta} + U_\alpha U_\beta" cite="mit" at="Problem 3, p. 2" />
+
+De bewering is dat hij elke vector $\vec V$ projecteert op een vector die orthogonaal staat op $\vec U$. De geprojecteerde vector $\vec V_\perp$ heeft de componenten
+
+<Formula label="Opgave 3: de geprojecteerde vector" tex="V_\perp^\alpha = P^\alpha{}_\beta\,V^\beta" cite="mit" at="Problem 3, p. 2" />
+
+Hier is $P^\alpha{}_\beta = \eta^{\alpha\gamma}P_{\gamma\beta} = \delta^\alpha{}_\beta + U^\alpha U_\beta$, waarin $\delta^\alpha{}_\beta$ gelijk is aan 1 voor $\alpha = \beta$ en anders aan 0.
+
+<Part label="a" points={5}>
+
+Laat zien dat $\vec V_\perp$ orthogonaal staat op $\vec U$.
+
+<Hint>
+
+Schrijf $V_\perp^\alpha$ uit met $P^\alpha{}_\beta = \delta^\alpha{}_\beta + U^\alpha U_\beta$ en contraheer met $U_\alpha$. Gebruik $U_\alpha U^\alpha = -1$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De tensor haalt uit $\vec V$ zijn deel langs $\vec U$ weg.
+
+<Step title="De geprojecteerde vector">
+
+<Formula label="Opgave 3(a): de geprojecteerde vector uitgeschreven" tex="V_\perp^\alpha = \left(\delta^\alpha{}_\beta + U^\alpha U_\beta\right)V^\beta = V^\alpha + \left(\vec U\cdot\vec V\right)U^\alpha" cite="mit" at="Problem 3(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Zijn product met U">
+
+<Formula label="Opgave 3(a): de geprojecteerde vector staat orthogonaal op U" tex="\vec U\cdot\vec V_\perp = U_\alpha V^\alpha + \left(\vec U\cdot\vec V\right)U_\alpha U^\alpha = \vec U\cdot\vec V - \vec U\cdot\vec V = 0" cite="mit" at="Problem 3(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+In het ruststelsel van $\vec U$ heeft deze vector de componenten $(1, 0, 0, 0)$ en is $U_\alpha = (-1, 0, 0, 0)$, dus $P_{\alpha\beta} = \mathrm{diag}(-1, 1, 1, 1) + \mathrm{diag}(1, 0, 0, 0) = \mathrm{diag}(0, 1, 1, 1)$. De projectie schrapt de tijdcomponent en behoudt de ruimtecomponenten: $\vec V_\perp$ is het deel van $\vec V$ dat in de ruimte ligt van de waarnemer met 4-snelheid $\vec U$. Het plusteken in $P_{\alpha\beta}$ hoort bij de metriek $\mathrm{diag}(-1, 1, 1, 1)$. Met de andere conventie is $\vec U\cdot\vec U = +1$ en is de projectietensor $\eta_{\alpha\beta} - U_\alpha U_\beta$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Laat zien dat een tweede keer projecteren niets verandert:
+
+<Formula label="Opgave 3(b): twee keer projecteren" tex="V_{\perp\perp}^\alpha \equiv P^\alpha{}_\beta\,V_\perp^\beta = V_\perp^\alpha" cite="mit" at="Problem 3(b), p. 2" />
+
+Onze toevoeging: bepaal het spoor $P^\alpha{}_\alpha$ en typ het in het vak. Het is een zuiver getal.
+
+<Hint>
+
+Pas $P^\alpha{}_\beta$ toe op $V_\perp^\beta$ en gebruik onderdeel (a), of vermenigvuldig de tensor met zichzelf.
+
+</Hint>
+
+<Hint>
+
+Voor het spoor is $\delta^\alpha{}_\alpha$ een som van vier enen.
+
+</Hint>
+
+<Answer id="p3b-trace" label="$P^\alpha{}_\alpha =$" value="3" tolerance="0.01" calc="p3b-trace" />
+
+<Solution>
+
+**Het idee.** $\vec V_\perp$ heeft geen deel langs $\vec U$ meer dat weggehaald kan worden.
+
+<Step title="Twee keer projecteren">
+
+Volgens onderdeel (a) is $U_\beta V_\perp^\beta = 0$. Dus
+
+<Formula label="Opgave 3(b): de tweede projectie" tex="P^\alpha{}_\beta\,V_\perp^\beta = V_\perp^\alpha + U^\alpha\left(U_\beta V_\perp^\beta\right) = V_\perp^\alpha" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+Hetzelfde feit als eigenschap van alleen de tensor:
+
+<Formula label="Opgave 3(b): de tensor maal zichzelf" tex="P^\alpha{}_\beta\,P^\beta{}_\gamma = \left(\delta^\alpha{}_\beta + U^\alpha U_\beta\right)\left(\delta^\beta{}_\gamma + U^\beta U_\gamma\right) = \delta^\alpha{}_\gamma + 2\,U^\alpha U_\gamma + \left(U_\beta U^\beta\right)U^\alpha U_\gamma = \delta^\alpha{}_\gamma + U^\alpha U_\gamma = P^\alpha{}_\gamma" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Het spoor">
+
+<Formula label="Opgave 3(b): het spoor" tex="P^\alpha{}_\alpha = \delta^\alpha{}_\alpha + U^\alpha U_\alpha = 4 - 1 = 3" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een matrix die gelijk is aan haar eigen kwadraat, heeft alleen de eigenwaarden (eigenvalues) 0 en 1, en haar spoor telt de eigenwaarden 1. Het spoor 3 zegt dat de projectie drie onafhankelijke richtingen behoudt, de drie ruimterichtingen van de waarnemer, en er één schrapt. In het ruststelsel is dat duidelijk te zien: $P^\alpha{}_\beta = \mathrm{diag}(0, 1, 1, 1)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Laat zien dat $P_{\alpha\beta}$ de metriek is voor de ruimte van vectoren die orthogonaal staan op $\vec U$: voor willekeurige vectoren $\vec V$ en $\vec W$ geldt
+
+<Formula label="Opgave 3(c): de projectietensor als metriek" tex="P_{\alpha\beta}\,V_\perp^\alpha W_\perp^\beta = \vec V_\perp\cdot\vec W_\perp" cite="mit" at="Problem 3(c), p. 2" />
+
+<Hint>
+
+Vul de definitie van $P_{\alpha\beta}$ in. Een van de twee termen bevat $U_\alpha V_\perp^\alpha$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Op vectoren die orthogonaal staan op $\vec U$ levert de extra term $U_\alpha U_\beta$ niets op, dus $P_{\alpha\beta}$ werkt als $\eta_{\alpha\beta}$.
+
+<Step title="De contractie">
+
+<Formula label="Opgave 3(c): de contractie" tex="P_{\alpha\beta}\,V_\perp^\alpha W_\perp^\beta = \eta_{\alpha\beta}\,V_\perp^\alpha W_\perp^\beta + \left(U_\alpha V_\perp^\alpha\right)\left(U_\beta W_\perp^\beta\right) = \vec V_\perp\cdot\vec W_\perp + 0" cite="mit" at="Problem 3(c), p. 2 (our own solution)" />
+
+De eerste term is het scalair product uit de les, $\eta_{\alpha\beta}A^\alpha B^\beta$ (transcript van college 2, pagina 11). Beide factoren tussen haakjes in de tweede term zijn nul volgens onderdeel (a).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Er geldt meer: $P_{\alpha\beta}V^\alpha W^\beta = \vec V_\perp\cdot\vec W_\perp$ ook voor de vectoren vóór de projectie, omdat $P_{\alpha\beta}V^\alpha W^\beta = \vec V\cdot\vec W + (\vec U\cdot\vec V)(\vec U\cdot\vec W)$, en $\vec V_\perp\cdot\vec W_\perp$ uitschrijven met onderdeel (a) geeft dezelfde uitdrukking. In het ruststelsel van $\vec U$ is de tensor $\mathrm{diag}(0, 1, 1, 1)$: de gewone metriek van de driedimensionale ruimte, en die is positief. Elke vector die orthogonaal staat op een tijdachtige vector, is daarom ruimteachtig (of nul).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Laat zien dat voor elke vector $\vec q$ die niet lichtachtig is, de tensor die projecteert op de ruimte die orthogonaal staat op $\vec q$, gelijk is aan
+
+<Formula label="Opgave 3(d): de projectietensor voor elke vector die niet lichtachtig is" tex="P_{\alpha\beta}(q^\alpha) = \eta_{\alpha\beta} - \frac{q_\alpha q_\beta}{q^\gamma q_\gamma}" cite="mit" at="Problem 3(d), p. 2" />
+
+Hebben we een projectietensor nodig voor lichtachtige vectoren? Kies in het vak de beste beschrijving.
+
+<Hint>
+
+Herhaal onderdelen (a) en (b) met deze tensor: contraheer hem met $q^\beta$, en vermenigvuldig hem met zichzelf. Vergelijk daarna met de tensor voor $\vec U$ door $\vec q = \vec U$ te stellen.
+
+</Hint>
+
+<Hint>
+
+Kijk voor de laatste vraag naar de noemer (denominator), en vraag je af welke vectoren orthogonaal staan op een lichtachtige vector. Hoort de lichtachtige vector zelf daarbij?
+
+</Hint>
+
+<Answer id="p3d-null" label="De formule, voor een lichtachtige vector $\vec q$:" choices={["werkt niet, omdat q·q = 0: q staat orthogonaal op zichzelf en ligt dus in zijn eigen orthogonale ruimte", "werkt in de meeste stelsels nog wel, omdat de componenten van q daar niet nul zijn en de breuk dus eindig blijft", "werkt nadat q is vervangen door de eenheidsvector langs q, zoals bij tijdachtige vectoren", "werkt alleen niet bij de metriek diag(−1, 1, 1, 1); met de omgekeerde tekens is de breuk eindig"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Delen door $q^\gamma q_\gamma$ zorgt voor zowel de lengte als het teken van $\vec q\cdot\vec q$. Voor een lichtachtige vector is er niets om door te delen, en het idee van projectie zelf gaat niet meer op.
+
+<Step title="Orthogonaal op q">
+
+Verhoog de eerste index, $P^\alpha{}_\beta = \delta^\alpha{}_\beta - q^\alpha q_\beta/(q^\gamma q_\gamma)$, en projecteer een vector $\vec V$:
+
+<Formula label="Opgave 3(d): de geprojecteerde vector" tex="V_\perp^\alpha = V^\alpha - \frac{\vec q\cdot\vec V}{\vec q\cdot\vec q}\,q^\alpha, \qquad \vec q\cdot\vec V_\perp = \vec q\cdot\vec V - \frac{\vec q\cdot\vec V}{\vec q\cdot\vec q}\,\vec q\cdot\vec q = 0" cite="mit" at="Problem 3(d), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Een projectie, en dezelfde tensor als eerder">
+
+Twee keer projecteren verandert niets, omdat door $\vec q\cdot\vec V_\perp = 0$ de afgetrokken term de tweede keer nul is. Een vector die al orthogonaal staat op $\vec q$, verandert helemaal niet, en $\vec q$ zelf wordt op nul afgebeeld. De tensor projecteert dus op de ruimte die orthogonaal staat op $\vec q$. De stappen van onderdeel (c) gaan ook op. Voor $\vec q = \vec U$ met $\vec U\cdot\vec U = -1$ geeft de formule $\eta_{\alpha\beta} + U_\alpha U_\beta$, de tensor van deze opgave. Voor een ruimteachtige eenheidsvector (unit vector) $\vec n$ geeft ze $\eta_{\alpha\beta} - n_\alpha n_\beta$. De tensor verandert niet als $\vec q$ met een getal wordt vermenigvuldigd, dus alleen de richting van $\vec q$ doet ertoe.
+
+</Step>
+
+<Step title="Lichtachtige vectoren">
+
+Voor een lichtachtige vector is $q^\gamma q_\gamma = 0$ en heeft de formule geen betekenis. Dit is geen gebrek dat een betere formule zou kunnen herstellen. Een lichtachtige vector staat orthogonaal op zichzelf, dus $\vec q$ ligt in de ruimte van vectoren die orthogonaal staan op $\vec q$. Een projectie moet het deel van $\vec V$ langs $\vec q$ weghalen en het deel dat orthogonaal staat op $\vec q$ behouden, en hier staat het deel langs $\vec q$ zelf orthogonaal op $\vec q$: de splitsing is niet gedefinieerd. De vraag van MIT is open. Onze lezing is dat geen enkele tensor die alleen uit een lichtachtige $\vec q$ is opgebouwd, dit werk kan doen. Waar voor lichtstralen een projectie nodig is, voert men een tweede vector in. Neem bijvoorbeeld een tweede lichtachtige vector $\vec\ell$, zo gekozen dat $\vec\ell\cdot\vec q = -1$. Dan beeldt de tensor $\eta_{\alpha\beta} + q_\alpha\ell_\beta + \ell_\alpha q_\beta$ zowel $\vec q$ als $\vec\ell$ op nul af, en projecteert hij op de tweedimensionale ruimte die orthogonaal staat op beide.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+In het stelsel waarin een ruimteachtige eenheidsvector $\vec n$ langs $x$ wijst, is de tensor $\eta_{\alpha\beta} - n_\alpha n_\beta$ gelijk aan $\mathrm{diag}(-1, 0, 1, 1)$: hij schrapt de $x$-component en behoudt de tijdcomponent met haar minteken. Zijn spoor met één verhoogde index is weer $4 - 1 = 3$. Neem voor het lichtachtige geval $\vec q = (1, 1, 0, 0)$ en $\vec\ell = \tfrac12(1, -1, 0, 0)$: dan is $\vec\ell\cdot\vec q = \tfrac12(-1 - 1) = -1$, en de tensor met $\vec\ell$ wordt $\mathrm{diag}(0, 0, 1, 1)$, de metriek van het $y$-$z$-vlak. De vorm van de formule in dit onderdeel, met $q^\gamma q_\gamma$ in de noemer, is in beide tekenafspraken dezelfde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Vier boosts geven een rotatie" points={15} mit="Problem 4">
+
+Laat $\Lambda_B(\vec v)$ de Lorentz-*boost* (Lorentz boost) voor de snelheid $\vec v$ zijn: de matrix uit de les die de componenten van een vector in het ene stelsel omzet in zijn componenten in een stelsel dat ten opzichte van het eerste met snelheid $\vec v$ beweegt. Neem twee snelheden die loodrecht op elkaar staan, $\vec v_1\cdot\vec v_2 = 0$, allebei veel kleiner dan de lichtsnelheid: $v_1 \ll 1$ en $v_2 \ll 1$, waarin $v_1$ en $v_2$ hun groottes zijn. Bekijk het product van vier boosts
+
+<Formula label="Opgave 4: het product van vier boosts" tex="\Lambda \equiv \Lambda_B(\vec v_1)\cdot\Lambda_B(\vec v_2)\cdot\Lambda_B(-\vec v_1)\cdot\Lambda_B(-\vec v_2)" cite="mit" at="Problem 4, p. 2" />
+
+De puntjes in de formule staan voor matrixproducten. MIT geeft 15 punten voor de hele opgave. De drie onderdelen zijn van ons.
+
+<Part label="a" points={8}>
+
+Laat zien dat $\Lambda$ een rotatie is, in de laagste orde in de twee snelheden waarin dit product van de eenheidsmatrix (unit matrix) verschilt.
+
+<Hint>
+
+Leg de $x$-as langs $\vec v_1$ en de $y$-as langs $\vec v_2$. Schrijf elke boost als de eenheidsmatrix plus kleine termen, en houd alles tot en met de tweede orde: termen met $v_1^2$, $v_2^2$ en $v_1v_2$.
+
+</Hint>
+
+<Hint>
+
+Tot en met de tweede orde is een boost $1 - A + \tfrac12A^2$, waarin $A$ een matrix is die lineair is in de snelheid en $t$ koppelt aan de richting van de boost. Vermenigvuldig de vier factoren en sorteer op orde. De termen van de eerste orde vallen weg. Wat blijft er in de tweede orde over?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Elke boost is de eenheidsmatrix plus een kleine matrix. De kleine matrices van de vier boosts heffen elkaar in de eerste orde op. In de tweede orde blijft de commutator van de twee kleine matrices over, en die mengt alleen $x$ met $y$.
+
+<Step title="Eén boost tot en met de tweede orde">
+
+De boost langs $x$ uit de les is
+
+<Formula label="De Lorentzmatrix voor een boost langs x" tex="\Lambda^{\bar\mu}{}_{\nu} = \begin{pmatrix} \gamma & -\gamma v & 0 & 0 \\ -\gamma v & \gamma & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \qquad \gamma = \frac{1}{\sqrt{1 - v^2}}" cite="reading1" at="transcript pp. 15–16" />
+
+Voor kleine $v$ is $\gamma = 1 + \tfrac12v^2$, op termen van de orde $v^4$ na. Laat $K_x$ de matrix zijn met een 1 op de twee plaatsen die $t$ en $x$ koppelen en elders nullen, en $K_y$ dezelfde voor $t$ en $y$:
+
+<Formula label="Opgave 4: de twee matrices die de boosts voortbrengen" tex="K_x = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \qquad K_y = \begin{pmatrix} 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}" cite="mit" at="Problem 4, p. 2 (our own solution)" />
+
+Het kwadraat van $K_x$ is $\mathrm{diag}(1, 1, 0, 0)$. Dus, met $A = v_1K_x$ en op termen van de derde orde na,
+
+<Formula label="Opgave 4: een boost tot en met de tweede orde" tex="\Lambda_B(\vec v_1) = 1 - A + \tfrac12A^2, \qquad \Lambda_B(-\vec v_1) = 1 + A + \tfrac12A^2" cite="mit" at="Problem 4, p. 2 (our own solution)" />
+
+Vergelijk met de matrix hierboven: de hoekelementen $-\gamma v$ zijn in deze orde $-v$, en de diagonaalelementen $\gamma$ zijn $1 + \tfrac12v^2$. Op dezelfde manier is $\Lambda_B(\pm\vec v_2) = 1 \mp B + \tfrac12B^2$ met $B = v_2K_y$.
+
+</Step>
+
+<Step title="Het product van de vier">
+
+Vermenigvuldig $(1 - A + \tfrac12A^2)(1 - B + \tfrac12B^2)(1 + A + \tfrac12A^2)(1 + B + \tfrac12B^2)$ en sorteer op orde. Eerste orde: $-A - B + A + B = 0$. Tweede orde: de vier kwadraten geven $A^2 + B^2$, en de zes producten van twee termen van de eerste orde, elk paar in de volgorde waarin het staat, geven $AB - A^2 - AB - BA - B^2 + AB$. Samen:
+
+<Formula label="Opgave 4: het product tot en met de tweede orde" tex="\Lambda = 1 + AB - BA = 1 + v_1v_2\left(K_xK_y - K_yK_x\right)" cite="mit" at="Problem 4, p. 2 (our own solution)" />
+
+op termen van de derde orde na. De matrices $A$ en $B$ commuteren niet, en dat is het enige wat overblijft.
+
+</Step>
+
+<Step title="De commutator is een rotatie">
+
+Het product $K_xK_y$ heeft één enkele 1, in de $x$-rij en de $y$-kolom (het pad is $x \to t \to y$). $K_yK_x$ heeft één enkele 1 in de $y$-rij en de $x$-kolom. Dus
+
+<Formula label="Opgave 4: de uitkomst" tex="\Lambda = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & v_1v_2 & 0 \\ 0 & -v_1v_2 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}" cite="mit" at="Problem 4, p. 2 (our own solution)" />
+
+tot en met de tweede orde. Tijd wordt helemaal niet met ruimte gemengd: in deze orde blijft er geen boost over. Het ruimtelijke deel is de eenheidsmatrix plus een kleine antisymmetrische matrix (antisymmetric matrix), en dat is een kleine rotatie: het is de matrix $x' = x\cos\psi + y\sin\psi$, $y' = -x\sin\psi + y\cos\psi$ voor een kleine hoek $\psi$, waarin bij deze nauwkeurigheid $\cos\psi$ gelijk is aan 1 en $\sin\psi$ aan $\psi$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De vier boosts kun je ook exact vermenigvuldigen. Met $\gamma_1$ en $\gamma_2$ de Lorentzfactoren (Lorentz factors) van de twee snelheden zijn drie van de elementen van het exacte product (de eerste index noemt de rij, de tweede de kolom)
+
+<Formula label="Opgave 4: drie exacte elementen van het product" tex="\Lambda_{yx} = -\gamma_1\gamma_2\,v_1v_2, \qquad \Lambda_{xy} = \gamma_1\gamma_2\,v_1v_2\left(\gamma_1 + \gamma_2 - \gamma_1\gamma_2\right), \qquad \Lambda_{tx} = \gamma_1^2\,v_1\left(\gamma_2 - 1\right)" cite="mit" at="Problem 4, p. 2 (our own solution)" />
+
+Voor $v_1 = v_2 = 0.1$ zijn ze $-0.010101$, $0.010101$ en $0.000509$. De eerste twee zijn op ongeveer 1% na gelijk aan $\mp v_1v_2 = \mp 0.01$. De derde ligt dicht bij $\tfrac12v_1v_2^2 = 0.0005$: in de derde orde blijft een kleine boost over, dus $\Lambda$ is alleen tot en met de tweede orde een zuivere rotatie, en dat is wat de opgave vraagt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Wat is de as van de rotatie?
+
+<Hint>
+
+Welke coördinaten laat de matrix van onderdeel (a) ongemoeid?
+
+</Hint>
+
+<Answer id="p4-axis" label="De rotatieas ligt langs:" choices={["v₁, de eerste boost in het product", "v₁ + v₂, de diagonaal tussen de twee boosts", "v₁ × v₂, loodrecht op beide boosts", "v₂, de richting van de laatst toegepaste boost"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Een rotatie draait het vlak dat loodrecht op haar as staat.
+
+<Step title="De as">
+
+De matrix van onderdeel (a) mengt $x$ en $y$, de richtingen van $\vec v_1$ en $\vec v_2$, en laat $z$ en $t$ ongemoeid. De rotatie ligt in het vlak van de twee snelheden, dus haar as staat loodrecht op beide: langs $\vec v_1\times\vec v_2$, de $z$-as.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vanwege de symmetrie is niets anders mogelijk: de twee snelheden leggen hun vlak vast, en de enige richting die ze loodrecht daarop bepalen, is $\vec v_1\times\vec v_2$. In een vorm die de assen niet nodig heeft: het element van $\Lambda - 1$ in de rij van de ene ruimterichting en de kolom van een andere is het product van de component van $\vec v_1$ langs de eerste en die van $\vec v_2$ langs de tweede, min hetzelfde met de twee snelheden verwisseld. Dat zijn de componenten van het uitproduct (cross product) $\vec v_1\times\vec v_2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Wat is de rotatiehoek, in radialen, in de laagste orde? Typ hem met `v1` en `v2`.
+
+<Hint>
+
+Vergelijk de matrix van onderdeel (a) met een rotatie over een kleine hoek $\psi$, waarvoor $\sin\psi$ gelijk is aan $\psi$.
+
+</Hint>
+
+<Answer id="p4-angle" label="hoek $=$" expr="v1*v2"
+  vars={{ v1: [0.01, 0.2], v2: [0.01, 0.2] }}
+  names={{ v1: "v_1", v2: "v_2" }}
+  mistakes={[
+    { expr: "v1*v2/2", hint: "Een factor 2 te klein. De elementen buiten de diagonaal van de matrix zijn ±v₁v₂, en bij een kleine rotatie zijn die elementen de hoek zelf." },
+    { expr: "2*v1*v2", hint: "Een factor 2 te groot. AB en BA zetten elk één element ±v₁v₂ in de matrix; die komen niet op dezelfde plaats terecht en tellen dus niet op." },
+    { expr: "sqrt(v1^2 + v2^2)", hint: "Dat is van de eerste orde in de snelheden. De termen van de eerste orde van de vier boosts vallen weg; de rotatie komt van de kruisterm van de tweede orde." },
+    { expr: "v1^2 + v2^2", hint: "De termen met v₁² en v₂² vallen in het product weg. De rotatie heeft beide boosts nodig: ze komt van de kruisterm." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Lees de hoek af uit de elementen buiten de diagonaal.
+
+<Step title="De hoek">
+
+Als je de matrix van onderdeel (a) vergelijkt met de rotatie over een kleine hoek, vind je
+
+<Formula label="Opgave 4: de rotatiehoek" tex="\psi = v_1v_2 \quad \left(\text{met } c \text{ weer ingevoerd: } \psi = \frac{v_1v_2}{c^2}\right)" cite="mit" at="Problem 4, p. 2 (our own solution)" />
+
+in radialen. De draaizin hangt af van hoe je de matrices leest. Met de lezing van de les (de matrix geeft de componenten in het nieuwe stelsel) zijn $x' = x + \psi y$ en $y' = y - \psi x$ de componenten langs assen die over $\psi$ gedraaid zijn van $\vec v_1$ naar $\vec v_2$, en dat is tegen de klok in om $\vec v_1\times\vec v_2$. Lees je dezelfde matrix als iets dat de vectoren zelf in één vast stelsel draait, dan draaien de vectoren de andere kant op, over $\psi$ van $\vec v_2$ naar $\vec v_1$. De tekenafspraak van de boost omkeren, $\Lambda_B(\vec v) \to \Lambda_B(-\vec v)$, verandert het teken van zowel $A$ als $B$ en laat $AB - BA$ zoals het is.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De hoek heeft geen eenheid, zoals het hoort voor een hoek in radialen: elke snelheid is een fractie van de lichtsnelheid. Hij is nul als een van beide boosts ontbreekt, en hij verandert van teken als de twee boosts worden verwisseld, zoals bij een commutator hoort. Voor $v_1 = v_2 = 0.1$ is hij 0,01 rad, ongeveer 0,57 graden. De natuurkunde: boosts in verschillende richtingen commuteren niet, en een gesloten lus van boosts brengt een waarnemer terug bij de oorspronkelijke snelheid, met gedraaide assen. Dit is de oorsprong van de Thomasprecessie (Thomas precession) van een deeltje met spin op een gekromde baan.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Beweging die sneller lijkt dan het licht" points={15} mit="Problem 5">
+
+De quasar 3C 273 stoot klonten snel plasma uit vanuit het gebied rond het zware zwarte gat (black hole) in zijn centrum. Een klont beweegt met snelheid $v$ langs een jet die de hoek $\theta$ maakt met de gezichtslijn (line of sight) van de quasar naar de waarnemer. Aan de hemel gezien beweegt de klont dwars op de gezichtslijn met de hoeksnelheid (angular speed) $v_\text{app}/r$, waarin $r$ de afstand tot 3C 273 is; $v_\text{app}$ heet de schijnbare snelheid (apparent speed). Alle snelheden zijn in eenheden van de lichtsnelheid.
+
+<Part label="a" points={7}>
+
+Laat zien dat
+
+<Formula label="Opgave 5: de schijnbare snelheid" tex="v_\text{app} = \frac{v\sin\theta}{1 - v\cos\theta}" cite="mit" at="Problem 5(a), p. 3" />
+
+<Hint>
+
+Laat de klont twee lichtflitsen uitzenden, in het stelsel van de waarnemer een tijd $\Delta t$ na elkaar. Hoe ver is de klont tussen die twee flitsen dwars over de hemel bewogen? En hoeveel dichter bij de waarnemer is hij bij de tweede flits?
+
+</Hint>
+
+<Hint>
+
+De waarnemer deelt de zijwaartse afstand door de tijd tussen de aankomsten van de twee flitsen, niet door $\Delta t$. De tweede flits heeft een kortere weg af te leggen.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Er is geen Lorentztransformatie (Lorentz transformation) nodig: alles wordt gemeten in het stelsel van de waarnemer. De klont zit zijn eigen licht achterna, dus de flitsen komen korter na elkaar aan dan ze werden uitgezonden.
+
+<Step title="Twee flitsen">
+
+De klont zendt een flits uit bij tijdstip 0 en een tweede bij tijdstip $\Delta t$. Daartussen legt hij de afstand $v\,\Delta t$ langs de jet af: $v\,\Delta t\sin\theta$ dwars op de gezichtslijn en $v\,\Delta t\cos\theta$ naar de waarnemer toe. De quasar staat zo ver weg dat de twee lichtpaden evenwijdig zijn. De tweede flits vertrekt $\Delta t$ later en heeft een pad dat $v\,\Delta t\cos\theta$ korter is, een stuk dat het licht aflegt in de tijd $v\,\Delta t\cos\theta$ (de lichtsnelheid is 1). Tussen de aankomsten van de flitsen zit dus
+
+<Formula label="Opgave 5(a): de tijd tussen de aankomsten" tex="\Delta t_\text{obs} = \Delta t - v\,\Delta t\cos\theta = \Delta t\left(1 - v\cos\theta\right)" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De schijnbare snelheid">
+
+De waarnemer ziet de klont aan de hemel verschuiven over de hoek $v\,\Delta t\sin\theta/r$ in de tijd $\Delta t_\text{obs}$. De hoeksnelheid vermenigvuldigd met $r$ geeft:
+
+<Formula label="Opgave 5(a): de schijnbare snelheid afgeleid" tex="v_\text{app} = \frac{v\,\Delta t\sin\theta}{\Delta t_\text{obs}} = \frac{v\sin\theta}{1 - v\cos\theta}" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor een jet dwars op de gezichtslijn, $\theta = 90°$, geeft de formule $v_\text{app} = v$: geen effect van de reistijd van het licht. Voor een jet recht naar de waarnemer toe, $\theta = 0$, geeft ze nul: geen zijwaartse beweging. Voor langzame klonten is de noemer 1 en is $v_\text{app} = v\sin\theta$, het gewone zijwaartse deel van de snelheid. Met $c$ weer ingevoerd luidt de formule $v_\text{app} = v\sin\theta/(1 - (v/c)\cos\theta)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Welke hoek $\theta$ maakt $v_\text{app}$ bij een gegeven snelheid $v$ het grootst? Typ $\cos\theta$ voor die hoek in het eerste vak en de grootste schijnbare snelheid, $v_\text{max}$, in het tweede, allebei uitgedrukt in `v`. Kan de grootste $v_\text{app}$ groter zijn dan de lichtsnelheid? Zo ja, wordt de speciale relativiteitstheorie dan geschonden? Onze toevoeging: geef in het derde vak de snelheid $v$ waarboven $v_\text{max}$ groter is dan 1 (een getal, als fractie van de lichtsnelheid).
+
+<Hint>
+
+Differentieer $v_\text{app}$ naar $\theta$ bij vaste $v$ en stel de uitkomst gelijk aan nul. De noemer van de afgeleide doet er niet toe.
+
+</Hint>
+
+<Hint>
+
+Vul de hoek die je gevonden hebt weer in de formule in, met $\sin\theta = \sqrt{1 - \cos^2\theta}$. De uitkomst heeft een bekende naam. Stel haar voor het derde vak gelijk aan 1.
+
+</Hint>
+
+<Answer id="p5b-cos" label="$\cos\theta =$" expr="v"
+  vars={{ v: [0.1, 0.95] }}
+  mistakes={[
+    { expr: "0", hint: "Dat is een jet dwars op de gezichtslijn, θ = 90°. Die geeft de grootste zijwaartse beweging, maar het voordeel van de kortere tijd tussen de aankomsten gaat verloren. Differentieer de hele breuk." },
+    { expr: "1", hint: "Dat is een jet recht naar de waarnemer toe. Die maakt de noemer zo klein mogelijk, maar de zijwaartse beweging in de teller is dan nul." },
+    { expr: "sqrt(1 - v^2)", hint: "Dat is sin θ bij de beste hoek, niet cos θ." }
+  ]} />
+
+<Answer id="p5b-max" label="$v_\text{max} =$" expr="v/sqrt(1 - v^2)"
+  vars={{ v: [0.1, 0.95] }}
+  mistakes={[
+    { expr: "v", hint: "Dat is de waarde bij θ = 90°, en dat is niet de beste hoek. Vul cos θ = v in de formule in." },
+    { expr: "1/sqrt(1 - v^2)", hint: "Dat is γ alleen. Er ontbreekt een factor v: voor langzame klonten moet de schijnbare snelheid klein zijn." },
+    { expr: "v/(1 - v^2)", hint: "Bij de beste hoek is sin θ = √(1 − v²), en dat heft één wortel van de noemer op. Er moet een wortel overblijven." },
+    { expr: "v/(1 - v)", hint: "Dat stelt sin θ = 1 en cos θ = 1 tegelijk, en dat kan bij geen enkele hoek. Vul cos θ = v en sin θ = √(1 − v²) in de formule in." }
+  ]} />
+
+<Answer id="p5b-vmin" label="$v >$" value="0.7071" tolerance="1%" calc="p5b-vmin" />
+
+<Solution>
+
+**Het idee.** Een maximum in $\theta$: een compromis tussen een grote zijwaartse beweging (grote $\sin\theta$) en een korte tijd tussen de aankomsten (grote $\cos\theta$).
+
+<Step title="De beste hoek">
+
+<Formula label="Opgave 5(b): de afgeleide naar de hoek" tex="\frac{\partial v_\text{app}}{\partial\theta} = \frac{v\cos\theta\left(1 - v\cos\theta\right) - v\sin\theta\cdot v\sin\theta}{\left(1 - v\cos\theta\right)^2} = \frac{v\left(\cos\theta - v\right)}{\left(1 - v\cos\theta\right)^2}" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+Ze is positief voor $\cos\theta > v$ en negatief voor $\cos\theta < v$, dus de schijnbare snelheid is het grootst bij $\cos\theta = v$.
+
+</Step>
+
+<Step title="De grootste schijnbare snelheid">
+
+Daar is $\sin\theta = \sqrt{1 - v^2}$ en $1 - v\cos\theta = 1 - v^2$:
+
+<Formula label="Opgave 5(b): de grootste schijnbare snelheid" tex="v_\text{max} = \frac{v\sqrt{1 - v^2}}{1 - v^2} = \frac{v}{\sqrt{1 - v^2}} = \gamma v" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+Dit is het ruimtelijke deel van de 4-snelheid van de klont, en het heeft geen bovengrens. Het is groter dan 1 als $v^2 > 1 - v^2$, en dat is $v > 1/\sqrt 2 = 0.7071$.
+
+</Step>
+
+<Step title="Wordt de relativiteitstheorie geschonden?">
+
+Nee. Hier beweegt niets sneller dan het licht: de klont beweegt met $v < 1$, en zijn licht met 1. De schijnbare snelheid is een afstand dwars over de hemel bij het uitzenden, gedeeld door een tijd tussen aankomsten: twee grootheden die niet bij één bewegend ding horen. De aankomsttijden worden samengedrukt omdat de klont zijn eigen licht op de voet volgt. Geen enkel signaal gaat met $v_\text{app}$ van de ene plaats naar de andere.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $v = 0.6$: de beste hoek heeft $\cos\theta = 0.6$, dus $\theta = 53.13°$ en $v_\text{app} = 0.6 \times 0.8/(1 - 0.36) = 0.75 = \gamma v$ met $\gamma = 1.25$. Bij $\theta = 90°$ heeft dezelfde klont $v_\text{app} = 0.6$, en dat is minder. Voor $v \to 1$ krimpt de beste hoek tot nul en groeit $\gamma v$ onbeperkt: de snelste jets lijken het snelst als ze bijna recht op ons af wijzen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Voor 3C 273 is de schijnbare snelheid ongeveer 10 keer zo groot als de lichtsnelheid: $v_\text{app} \approx 10$. Wat is de grootst mogelijke waarde van $\theta$? Geef het antwoord in graden.
+
+<Hint>
+
+Groeit of krimpt $v_\text{app}$ bij een vaste hoek als $v$ groeit? Welke snelheid laat dus de grootste hoek toe?
+
+</Hint>
+
+<Hint>
+
+Laat $v \to 1$ en eis $v_\text{app} = 10$. Met de halvehoekformules (half-angle formulas) $\sin\theta = 2\sin\tfrac{\theta}{2}\cos\tfrac{\theta}{2}$ en $1 - \cos\theta = 2\sin^2\tfrac{\theta}{2}$ is de vergelijking makkelijk op te lossen.
+
+</Hint>
+
+<Answer id="p5c-theta" label="grootste $\theta =$" value="11.42" unit="graden" tolerance="1%" calc="p5c-theta" />
+
+<Solution>
+
+**Het idee.** Bij een vaste hoek lijkt een snellere klont altijd sneller. De grootste hoek die nog $v_\text{app} = 10$ toelaat, hoort dus bij de limiet $v \to 1$.
+
+<Step title="De schijnbare snelheid groeit met v">
+
+<Formula label="Opgave 5(c): de afgeleide naar de snelheid" tex="\frac{\partial v_\text{app}}{\partial v} = \frac{\sin\theta}{\left(1 - v\cos\theta\right)^2} > 0" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+Bij een gegeven $\theta$ blijft de schijnbare snelheid dus onder haar waarde voor $v \to 1$:
+
+<Formula label="Opgave 5(c): de bovengrens bij een gegeven hoek" tex="v_\text{app} < \frac{\sin\theta}{1 - \cos\theta} = \cot\frac{\theta}{2}" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De grootste hoek">
+
+Een schijnbare snelheid van 10 vraagt $\cot(\theta/2) > 10$:
+
+<Formula label="Opgave 5(c): de grootste hoek" tex="\theta < 2\arctan\frac{1}{10} = 11.42°" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+De jet van 3C 273 maakt met onze gezichtslijn een hoek van hoogstens ongeveer 11 graden. De hoek van 11,42° zelf wordt niet bereikt, omdat daarvoor $v = 1$ nodig zou zijn.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Onderdeel (b) geeft een tweede grens: $\gamma v \ge 10$ vraagt $v \ge 10/\sqrt{101} = 0.9950$, en bij precies die snelheid werkt alleen de beste hoek, $\cos\theta = v$, en dat is $\theta = 5.71°$. Dat is precies de helft van de grootste hoek ($\cos\theta = 10/\sqrt{101}$ betekent $\tan\theta = \tfrac1{10}$), en deze hoek ligt binnen het toegestane bereik, zoals het moet. Bij $\theta = 11.42°$ en $v = 0.999$ geeft de formule $v_\text{app} = 9.52$, net onder 10.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="De GZK-afsnijding in het spectrum van de kosmische straling" points={16} mit="Problem 6">
+
+Kosmische straling bestaat uit snelle deeltjes uit de ruimte, voor een groot deel protonen. Een nucleon $N$ (een proton of een neutron) met een zeer hoge energie kan een neutraal pion maken als het een foton $\gamma$ van de kosmische achtergrondstraling raakt:
+
+<Formula label="Opgave 6: de reactie" tex="\gamma + N \to N + \pi^0" cite="mit" at="Problem 6(a), p. 3" />
+
+Neem aan dat het foton de energie $kT$ heeft, met $T = 2.73$ K, de temperatuur die het blad van MIT voor de achtergrondstraling geeft, en $k$ de constante van Boltzmann. Neem aan dat de botsing frontaal is, en dat de massa's van het nucleon en het pion 938 MeV en 135 MeV zijn. (In deze opgave staat $\gamma$ voor het foton, niet voor een Lorentzfactor, en $N$ voor het nucleon.)
+
+<Part label="a" points={8}>
+
+Bereken de drempelenergie (threshold energy) van het nucleon: de laagste energie waarbij de reactie kan plaatsvinden. Onze toevoeging: geef eerst de fotonenergie $kT$ in eenheden van $10^{-4}$ eV, met $k = 8.617333\times 10^{-5}$ eV/K. Geef daarna de drempelenergie in GeV.
+
+<Hint>
+
+Het kwadraat van de totale 4-impuls is in elk stelsel hetzelfde, en vóór en na de botsing hetzelfde. Bereken het vóór de botsing in het stelsel van de opgave, en na de botsing in het stelsel waarin de totale impuls (momentum) nul is.
+
+</Hint>
+
+<Hint>
+
+Bij de drempel worden het nucleon en het pion in rust gemaakt in het stelsel met totale impuls nul, dus de totale 4-impuls is daar $(m_N + m_\pi, 0, 0, 0)$. Vóór de botsing is het nucleon zo snel dat zijn impuls met zeer grote nauwkeurigheid gelijk is aan zijn energie.
+
+</Hint>
+
+<Answer id="p6a-kt" scale="1e-4" label="$kT =$" value="2.353" unit="× 10⁻⁴ eV" tolerance="1%" calc="p6a-kt" />
+
+<Answer id="p6a-eth" label="$E_\text{th} =$" value="2.885e11" unit="GeV" tolerance="2%" calc="p6a-eth" />
+
+<Solution>
+
+**Het idee.** Behoud van 4-impuls, en de invariantie van zijn kwadraat. Het kwadraat van de totale 4-impuls moet minstens dat zijn van een nucleon en een pion die samen in rust zijn.
+
+<Step title="De invariant vóór de botsing">
+
+Laat het nucleon langs $+x$ bewegen met energie $E$ en impuls $p$, en het foton langs $-x$ met energie $E_\gamma$. Uit de lessen: een deeltje met massa $m$ heeft $\vec p\cdot\vec p = -m^2$, en een foton heeft de 4-impuls $E_\gamma(1, \hat n)$ met $\hat n$ een eenheidsvector (transcript van college 4, pagina 3):
+
+<Formula label="Normering van de 4-impuls" tex="\vec p\cdot\vec p = -m^2 = -E^2 + |p|^2" cite="reading2" at="transcript pp. 16–17" />
+
+Dus $\vec p_N = (E, p, 0, 0)$ en $\vec p_\gamma = (E_\gamma, -E_\gamma, 0, 0)$, met $\vec p_\gamma\cdot\vec p_\gamma = 0$, en
+
+<Formula label="Opgave 6(a): het kwadraat van de totale 4-impuls" tex="-\left(\vec p_N + \vec p_\gamma\right)\cdot\left(\vec p_N + \vec p_\gamma\right) = m_N^2 - 2\,\vec p_N\cdot\vec p_\gamma = m_N^2 + 2E_\gamma\left(E + p\right)" cite="mit" at="Problem 6(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De drempel">
+
+Na de botsing is in het stelsel met totale impuls nul de kleinste energie die van de twee deeltjes in rust, $m_N + m_\pi$. De totale 4-impuls is behouden (transcript van college 2, pagina 17) en zijn kwadraat is invariant, dus bij de drempel geldt
+
+<Formula label="Opgave 6(a): de drempelvoorwaarde" tex="m_N^2 + 2E_\gamma\left(E + p\right) = \left(m_N + m_\pi\right)^2 \quad\Longrightarrow\quad E + p = \frac{m_\pi\left(2m_N + m_\pi\right)}{2E_\gamma}" cite="mit" at="Problem 6(a), p. 3 (our own solution)" />
+
+Het nucleon blijkt een energie te hebben die enorm veel groter is dan zijn massa, dus $p = E$ met zeer grote nauwkeurigheid, en
+
+<Formula label="Opgave 6(a): de drempelenergie" tex="E_\text{th} = \frac{m_\pi\left(2m_N + m_\pi\right)}{4E_\gamma}" cite="mit" at="Problem 6(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De getallen">
+
+De fotonenergie is $kT = 8.617333\times 10^{-5}\ \text{eV/K} \times 2.73\ \text{K} = 2.353\times 10^{-4}$ eV. De massa's geven $m_\pi(2m_N + m_\pi) = 135 \times 2011\ \text{MeV}^2 = 2.715\times 10^{17}\ \text{eV}^2$. Dus
+
+<Formula label="Opgave 6(a): de drempelenergie in getallen" tex="E_\text{th} = \frac{2.715\times 10^{17}\ \text{eV}^2}{4 \times 2.353\times 10^{-4}\ \text{eV}} = 2.885\times 10^{20}\ \text{eV} = 2.885\times 10^{11}\ \text{GeV}" cite="mit" at="Problem 6(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De Lorentzfactor van het nucleon is $E_\text{th}/m_N = 3.08\times 10^{11}$, dus $p = E$ stellen was veilig. In het ruststelsel van het nucleon is het foton met twee keer die factor blauwverschoven (blueshifted), tot $2 \times 3.08\times 10^{11} \times 2.353\times 10^{-4}\ \text{eV} = 144.7$ MeV. Dat klopt met de drempel voor het maken van een pion op een nucleon in rust, $m_\pi + m_\pi^2/(2m_N) = 144.7$ MeV: iets meer dan de massa van het pion, omdat het nucleon een terugslag (recoil) krijgt. In alledaagse eenheden is de drempelenergie 46 J, en dat voor één enkel deeltje. Een botsing die niet frontaal is, heeft minder energie beschikbaar en een hogere drempel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Leg uit waarom je zou kunnen verwachten dat er heel weinig deeltjes uit de kosmische straling te zien zijn met energieën boven ongeveer $10^{11}$ GeV.
+
+<Hint>
+
+Waar zijn de fotonen van de kosmische achtergrondstraling, en hoe ver reist een deeltje uit de kosmische straling om ons te bereiken? Wat gebeurt er met zijn energie telkens als de reactie van onderdeel (a) plaatsvindt?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Boven de drempel is de ruimte niet doorzichtig voor nucleonen: de achtergrondstraling is een doelwit dat het hele heelal vult.
+
+<Step title="De redenering">
+
+Fotonen van de kosmische achtergrondstraling zijn overal, tussen de sterrenstelsels in even grote aantallen als hier. Een nucleon met meer energie dan de drempel van onderdeel (a) kan op elk van die fotonen een pion maken, en elke keer dat het dat doet, gaat een deel van zijn energie naar het pion. Zo blijft het energie verliezen tot het onder de drempel zit. Een deeltje uit de kosmische straling dat een groot genoeg stuk intergalactische ruimte heeft doorkruist, komt daarom aan met minder dan ongeveer de drempelenergie, hoeveel het er bij het vertrek ook had. Alleen bronnen die dicht bij ons staan, op de schaal van het heelal, zouden deeltjes boven de drempel kunnen leveren, en zulke deeltjes zouden zeldzaam moeten zijn. Het spectrum van de kosmische straling zou rond $10^{11}$ GeV, en dat is $10^{20}$ eV, steil moeten dalen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Onderdeel (a) gaf $2.885\times 10^{11}$ GeV, van dezelfde orde als de $10^{11}$ GeV van MIT. De echte daling wordt iets lager verwacht dan ons getal, omdat onderdeel (a) één typisch foton nam. Het zwartelichaamsspectrum (black-body spectrum) bevat ook fotonen met een paar keer $kT$ (de gemiddelde fotonenergie is $2.70\,kT$), en voor die fotonen is de drempel evenredig lager: voor een foton van $2.70\,kT$ is hij $1.07\times 10^{11}$ GeV.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Deze verwachte daling heet de afsnijding van Greisen, Zatsepin en Kuzmin (de GZK-afsnijding). Het blad van MIT, geschreven in 2006, zegt dat de waarnemingen van toen geen scherpe afsnijding lieten zien, en misschien zelfs een stijging van de flux bij deze energieën. Kun je een manier bedenken waarop de GZK-afsnijding vermeden zou kunnen worden?
+
+<Hint>
+
+De redenering van onderdeel (b) berust op een paar aannames: wat de deeltjes zijn, hoe ver ze gereisd hebben, en dat de kinematica (kinematics) van onderdeel (a) bij deze energieën geldt. Laat er een vallen.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De afsnijding volgt uit drie aannames. Aan elk ervan kun je twijfelen.
+
+<Step title="Uitwegen">
+
+De vraag van MIT is open. Elk van deze antwoorden is redelijk:
+
+- **Nabije bronnen.** De afsnijding vraagt een lange weg. Als de deeltjes dicht bij ons gemaakt worden, bijvoorbeeld bij het verval van zeer zware onbekende deeltjes in of vlak bij onze eigen Melkweg, komen ze aan voordat ze hun energie verloren hebben.
+- **Andere deeltjes.** De redenering geldt voor nucleonen. Een deeltje dat bij deze energieën geen pionen maakt op fotonen van de achtergrondstraling, zoals een neutrino, zou het heelal kunnen doorkruisen en langs een andere weg de waargenomen deeltjeslawines (showers) kunnen veroorzaken.
+- **Nieuwe natuurkunde in de kinematica.** Onderdeel (a) gebruikt Lorentzinvariantie (Lorentz invariance) bij een Lorentzfactor van $3\times 10^{11}$, ver voorbij elke test in een laboratorium. Een kleine schending van de Lorentzinvariantie bij zulke factoren zou de drempel kunnen verschuiven of laten verdwijnen.
+- **De metingen.** De energieën van deze zeldzame gebeurtenissen zijn moeilijk te meten. Een fout in de energieschaal zou een afsnijding kunnen verbergen die er in werkelijkheid wel is.
+
+</Step>
+
+<Step title="Een latere ontwikkeling">
+
+Nadat het blad van MIT geschreven was, vonden grotere experimenten de daling wel. In 2008 meldde het HiRes-experiment een onderdrukking (suppression) van de flux bij $6\times 10^{19}$ eV, met een significantie van vijf standaarddeviaties, en noemde die in overeenstemming met de verwachte afsnijding. In hetzelfde jaar meldde het Pierre Auger Observatory dat de flux boven $4\times 10^{19}$ eV onderdrukt is. Dit zijn latere ontwikkelingen, geen onderdeel van het blad van MIT.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

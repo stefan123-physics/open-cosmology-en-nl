@@ -116,3 +116,7 @@ COUNTS: errors=1 warnings=2 info=6
 - I5: no change needed.
 - I6: done. 5.1(C) now says oscillations show that at least two neutrinos have masses of order 0.01 to 0.1 eV, and those are no longer relativistic today.
 - Calcs unit labels: e1-rg now in eV/cm³ and e6-temp dimensionless (units of 10⁹ K); e3-rhoc-ev also given in eV/cm³.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: the Exercise 5.7 Formula label now reads "Growth equation in terms of $y$". The Dutch page has the same change. No number changed.

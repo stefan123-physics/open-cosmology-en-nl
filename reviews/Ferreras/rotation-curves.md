@@ -67,3 +67,7 @@ Formula checks (equation numbers and printed pages verified against the page hea
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - Eq. 2.2 now in the book's form, Φ = −G∫ρ/|r′−r| d³r′ = −GM(<r)/r, with a note that the last form holds where no mass lies outside r (the general form, −G∫_r^∞ M/r′² dr′, is given in the note). The earlier "uncertain" finding is settled.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+- Plain-text maths put in maths: the flashcard "Mass inside radius $r$ …" and the step title "A convenient value of $G$". The Dutch page has the same change. No number changed.

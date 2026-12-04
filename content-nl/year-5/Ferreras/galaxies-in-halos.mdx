@@ -1,0 +1,135 @@
+---
+translatedFrom: "7edc43d9c3ec"
+status: reviewed
+title: "Sterrenstelsels in halo's: massafuncties, halobezetting en abundantiekoppeling"
+summary: "Simulaties moeten de sterrenstelsels (galaxies) nabootsen die we zien, dus worden ze gekalibreerd op de stellaire massafunctie van sterrenstelsels (galaxy stellar mass function) en op schaalrelaties (scaling relations). Eenvoudigere statistische modellen koppelen sterrenstelsels direct aan halo's, via halobezetting (halo occupation) en abundantiekoppeling (abundance matching), en laten zien dat stervorming (star formation) opmerkelijk inefficiënt is: op zijn best komt ongeveer een zesde van de baryonen (baryons) van een halo in sterren terecht."
+quiz:
+  - question: "Wat is de meest basale waarneming die een simulatie van de vorming van sterrenstelsels moet nabootsen?"
+    choices: ["De kleur van de Zon", "De stellaire massafunctie van sterrenstelsels: hoeveel sterrenstelsels er per volume-eenheid zijn bij elke stermassa", "Het aantal planeten", "De temperatuur van de kosmische achtergrondstraling"]
+    explanation: "Ze wordt meestal beschreven met een Schechterfunctie en wordt het best gemeten bij lage roodverschuiving, uit grote overzichten zoals SDSS."
+  - question: "Wat meet de *bias* van sterrenstelsels?"
+    choices: ["Hoe helder sterrenstelsels zijn", "Hoeveel sterker (of zwakker) sterrenstelsels clusteren dan de onderliggende donkere materie: $b = (\\xi_g/\\xi_\\text{DM})^{1/2}$", "Hoe snel sterrenstelsels roteren", "De fout van een overzicht"]
+    explanation: "Zware en rode sterrenstelsels hebben een grotere *bias*: ze zijn ontstaan in zeldzamere, hogere pieken van het dichtheidsveld."
+  - question: "Hoeveel centrale sterrenstelsels heeft een halo met precies massa $M_\\text{min}$ gemiddeld, in een halobezettingsmodel met $N_\\text{cen} = \\tfrac12[1 + \\text{erf}((\\log M - \\log M_\\text{min})/\\sigma_{\\log M})]$?"
+    choices: ["0", "0,5", "1", "2"]
+    explanation: "$\\text{erf}(0) = 0$, dus $N_\\text{cen} = 1/2$: de helft van zulke halo's heeft een centraal sterrenstelsel boven de drempel van het overzicht."
+  - question: "Abundantiekoppeling laat zien dat de verhouding tussen stermassa en massa aan donkere materie vandaag een maximum van ongeveer 3% heeft, terwijl de kosmische verhouding tussen baryonen en donkere materie 18,6% is. Welk deel van de baryonen in zo'n halo is in sterren omgezet?"
+    choices: ["Allemaal", "Ongeveer een zesde", "Ongeveer 3%", "Ongeveer de helft"]
+    explanation: "$3/18.6 \\approx 0.16$. Stervorming is heel inefficiënt, door *feedback* van supernova's in kleine halo's en *feedback* van AGN's in grote."
+flashcards:
+  - front: "Schechterfunctie"
+    back: "$\\Phi(M) = \\Phi_0\\,(M/M_*)^{\\alpha}\\,e^{-M/M_*}$: een machtswet bij lage massa, een exponentiële afsnijding boven $M_*$"
+  - front: "1-haloterm en 2-haloterm"
+    back: "Op kleine schalen telt de correlatiefunctie paren sterrenstelsels binnen één halo (fysica van baryonen); op grote schalen paren in verschillende halo's (donkere materie). De overgang ligt bij ongeveer 1–2 Mpc."
+  - front: "Resultaat van abundantiekoppeling"
+    back: "$M_\\star/M_\\text{DM}$ heeft vandaag een maximum van ongeveer 3% (tegen 18,6%, de kosmische verhouding tussen baryonen en donkere materie); de verhouding daalt aan beide kanten: *feedback* door supernova's bij lage massa, *feedback* door AGN's bij hoge massa"
+leadsTo: ["Hoe MOND kijkt naar de schaalrelaties, zoals de baryonische Tully-Fisherrelatie, waaraan simulaties moeten voldoen."]
+---
+
+De vorige pagina beschreef hoe simulaties werken. Deze pagina volgt de paragrafen 4.5–4.7 van Ferreras en vraagt hoe simulaties aan echte sterrenstelsels worden getoetst, en hoe eenvoudigere statistische modellen sterrenstelsels koppelen aan de halo's waarin ze leven.
+
+## Waarnemingen als toets voor de simulaties
+
+Het deel van een simulatie dat over donkere materie (dark matter) gaat, is betrouwbaar: de beginvoorwaarden (initial conditions) zijn eenvoudig en de evolutie is pure zwaartekracht. Daarbij zie je af van de terugwerking (back-reaction) van de baryonen, zoals de adiabatische contractie (adiabatic contraction), en neem je aan dat donkere materie echt botsingsloos is. Het zwakke punt is de **subgridfysica** (subgrid physics): hoe efficiënt gas in sterren wordt omgezet en hoe sterk sterren en zwarte gaten (black holes) terugduwen. En elke toets moet zichtbare materie gebruiken, en juist de modellering daarvan is onzeker. Daarom worden simulaties op waarnemingen **gekalibreerd** (calibrated).
+
+De meest basale beperking (constraint) is de **stellaire massafunctie van sterrenstelsels** (GSMF): het aantal sterrenstelsels per eenheid van meebewegend volume in elk interval van stermassa (stellar mass), gemeten uit grote overzichten (surveys) zoals SDSS. Ze wordt goed beschreven door een **Schechterfunctie** (Schechter function):
+
+<Formula label="Schechterfunctie" tex="\Phi(M) = \Phi_0\left(\frac{M}{M_*}\right)^{\alpha} e^{-M/M_*}" cite="mit" at="Eq. (4.13), p. 94" />
+
+met een karakteristieke massa (characteristic mass) $M_*$ waarboven sterrenstelsels exponentieel zeldzaam worden, een helling $\alpha$ van de machtswet (power law) bij lage massa's, en een normering (normalisation) $\Phi_0$. Sterrenstelsels leven in halo's, dus de halomassafunctie (halo mass function) is het vertrekpunt, maar de stermassa volgt de halomassa **niet** zomaar, omdat stervorming in halo's met zowel lage als hoge massa heel inefficiënt is. Verschillende recepten voor de subgridfysica kunnen dezelfde GSMF opleveren: het probleem is ontaard (degenerate). Er zijn dus meer toetsen nodig, meestal bij lage roodverschuiving (redshift), waar de gegevens het best zijn:
+
+- de **grootte-massarelatie** (size–mass relation) en de **morfologie-massarelatie** (morphology–mass relation), die toetsen hoe het impulsmoment (angular momentum) stroomt. Vroege simulaties zonder *feedback* (terugkoppeling) maakten schijven die te klein en te compact waren;
+- de **Tully-Fisherrelatie** (Tully–Fisher relation) en haar baryonische versie, waar ook aanhangers van MOND zich op beroepen (hoofdstuk 7);
+- de **leeftijd-massarelatie** (age–mass relation) en de **metalliciteit-massarelatie** (metallicity–mass relation), en het **kleur-magnitudediagram** (colour–magnitude diagram) met zijn twee populaties: de **blauwe wolk** (blue cloud) van sterrenstelsels die sterren vormen, meestal van het late type, en de **rode reeks** (red sequence) van passieve (quiescent) sterrenstelsels, meestal van het vroege type.
+
+## Halobezetting
+
+Simulaties zijn duur, dus eenvoudigere **fenomenologische** modellen zijn nuttig. Modellen van de **halobezettingsverdeling** (halo occupation distribution, HOD) beschrijven statistisch hoe sterrenstelsels over halo's verdeeld zijn. Ze mikken op steekproeven van sterrenstelsels zoals die van echte overzichten, die in helderheid begrensd zijn en zwakke dwergstelsels missen, dus wordt er een drempel in stermassa of lichtkracht (luminosity) opgelegd. Sterrenstelsels worden verdeeld in **centrale stelsels** (centrals), het belangrijkste sterrenstelsel van een halo, en **satellietstelsels** (satellites), sterrenstelsels die eerder met hun eigen halo's naar binnen zijn gevallen en nu om het centrale stelsel draaien.
+
+De grootste moeilijkheid is ***bias*** (vertekening): sterrenstelsels zijn niet precies zo verdeeld als de massa. Clustering wordt gemeten met de **tweepuntscorrelatiefunctie** (two-point correlation function) $\xi(r)$, de extra kans om twee sterrenstelsels op afstand $r$ van elkaar te vinden, vergeleken met een willekeurige verdeling. Overzichten vinden een machtswet:
+
+<Formula label="Correlatiefunctie van sterrenstelsels" tex="\xi(r) = \left(\frac{r}{r_0}\right)^{-\gamma}" cite="mit" at="Eq. (4.14), p. 96" />
+
+met een **correlatielengte** (correlation length) $r_0 \approx 3$–5 Mpc en $\gamma \approx 1.8$, afhankelijk van de steekproef. Op kleine schalen telt $\xi$ paren sterrenstelsels binnen één halo: de **1-haloterm**, die door de fysica van baryonen wordt bepaald. Op grote schalen telt ze paren in verschillende halo's: de **2-haloterm**, die door de donkere materie wordt bepaald. De overgang ligt bij de grootte van grote halo's, ongeveer 1–2 Mpc. De ***bias*** vergelijkt sterrenstelsels met donkere materie:
+
+<Formula label="Bias" tex="b(r) = \left[\frac{\xi_g(r)}{\xi_\text{DM}(r)}\right]^{1/2}" cite="mit" at="Eq. (4.15), p. 97" />
+
+(de wortel, omdat de *bias* is gedefinieerd via het dichtheidscontrast (density contrast), $\delta_g = b\,\delta_\text{DM}$, en $\xi$ kwadratisch is in $\delta$). Rode, oude, zware sterrenstelsels hebben een grotere *bias* dan blauwe schijven, dat wil zeggen dat ze sterker clusteren: ze zijn ontstaan in zeldzamere pieken van het dichtheidsveld (density field). Halo's zijn zelf ook tracers van de donkere materie met een *bias*, omdat zware halo's bij voorkeur in overdichte gebieden zitten.
+
+Een HOD-model geeft de kans $P(N\,|\,M_h)$ dat een halo met massa $M_h$ in totaal $N$ sterrenstelsels bevat, gefit aan semianalytische of hydrodynamische simulaties. Het gemiddelde ervan,
+
+<Formula label="Gemiddelde halobezetting" tex="\langle N\rangle(M_h) = \sum_{N=0}^{\infty} N\,P(N\,|\,M_h)" cite="mit" at="Eq. (4.16), p. 98" />
+
+is ongeveer 1 in de buurt van de drempelmassa en groeit met de halomassa; het tweede moment geeft de spreiding. Een gangbare vorm met vijf parameters splitst $\langle N\rangle = N_\text{cen} + N_\text{sat}$, met
+
+<Formula label="Centrale stelsels" tex="N_\text{cen} = \frac12\left[1 + \operatorname{erf}\left(\frac{\log M - \log M_\text{min}}{\sigma_{\log M}}\right)\right]" cite="mit" at="Eq. (4.17), p. 98" />
+
+<Formula label="Satellietstelsels" tex="N_\text{sat} = \begin{cases}\left(\dfrac{M}{M_1}\right)^{\alpha} & M > M_0\\[1ex] 0 & M \leq M_0\end{cases}" cite="mit" at="Eq. (4.18), p. 98" />
+
+Om een nagebootste catalogus (mock catalogue) te maken, zet je een centraal stelsel in het centrum van elke halo en verspreid je satellieten volgens het dichtheidsprofiel van de halo. Centrale stelsels worden meestal getrokken uit een Bernoulliverdeling (Bernoulli distribution) en satellieten uit een Poissonverdeling (Poisson distribution).
+
+<Plot variable="lm" domain={[11, 15]} range={[0, 12]} xLabel="log₁₀(M_h / M⊙)" yLabel="gemiddeld aantal sterrenstelsels"
+  curves={[
+    { expr: "0.5 * (1 + erf((lm - lmin) / sig))", label: "centrale stelsels" },
+    { expr: "lm > lmin ? (10^lm / 10^lm1)^as : 0", label: "satellieten", dash: true },
+    { expr: "0.5 * (1 + erf((lm - lmin) / sig)) + (lm > lmin ? (10^lm / 10^lm1)^as : 0)", label: "totaal ⟨N⟩" }
+  ]}
+  params={{
+    lmin: { value: 12, min: 11, max: 13, step: 0.1, label: "\\log M_\\text{min} = \\log M_0" },
+    sig: { value: 0.2, min: 0.05, max: 0.6, step: 0.05, label: "\\sigma_{\\log M}" },
+    lm1: { value: 13.3, min: 12.5, max: 14.5, step: 0.1, label: "\\log M_1" },
+    as: { value: 1, min: 0.6, max: 1.4, step: 0.05, label: "\\alpha" }
+  }}
+  caption="Halobezetting berekend uit vergelijkingen (4.17)–(4.18), hier voor het gemak met $M_0 = M_\text{min}$ (sommige auteurs gebruiken in plaats daarvan $(M - M_0)/M_1$; boven een paar keer $M_0$ komen de twee overeen). Centrale stelsels komen geleidelijk op rond $M_\text{min}$, over een breedte $\sigma_{\log M}$; satellieten verschijnen boven $M_0$ en groeien ruwweg evenredig met de halomassa. De waarden van de parameters zijn ter illustratie." />
+
+<WorkedExample title="Hoeveel sterrenstelsels in een halo met de massa van een cluster?">
+<Problem>
+Bepaal met $\log M_\text{min} = \log M_0 = 12$, $\sigma_{\log M} = 0.2$, $\log M_1 = 13.3$ en $\alpha = 1$ de waarde van $\langle N\rangle$ voor halo's van $10^{12}$ en $10^{14}\,M_\odot$.
+</Problem>
+<Step title="Een halo bij de drempel">
+Voor $M = 10^{12}\,M_\odot$: $N_\text{cen} = \tfrac12[1 + \text{erf}(0)] = 0.5$ en $N_\text{sat} = 0$, dus $\langle N\rangle = 0.5$.
+</Step>
+<Step title="Een halo met de massa van een cluster">
+Voor $M = 10^{14}\,M_\odot$: $N_\text{cen} = \tfrac12[1 + \text{erf}(10)] = 1$, en $N_\text{sat} = 10^{14}/10^{13.3} \approx 5.0$. Dus $\langle N\rangle \approx 6$ sterrenstelsels boven de drempel van het overzicht.
+</Step>
+</WorkedExample>
+
+Hier wordt aangenomen dat de massa de enige "omgevingsvariabele" is. Halo's met dezelfde massa kunnen een verschillende geschiedenis hebben: een **fossiele groep** (fossil group) bijvoorbeeld is anders opgebouwd dan een gewone groep. Daarom voegen uitbreidingen de concentratie, het vormingstijdstip of de spin toe: opnieuw ***assembly bias*** (een vertekening door de opbouwgeschiedenis). Een volgende stap, de **voorwaardelijke lichtkrachtfunctie** (conditional luminosity function) $\Phi(L\,|\,M_h)$, voorspelt naast de aantallen ook de lichtkrachten van sterrenstelsels:
+
+<Formula label="Voorwaardelijke lichtkrachtfunctie" tex="\Phi(L) = \int_0^\infty \Phi(L\,|\,M_h)\,n(M_h)\,dM_h, \qquad \langle N\rangle(M_h) = \int_{L_\text{min}}^\infty \Phi(L\,|\,M_h)\,dL" cite="mit" at="Eqs. (4.19)–(4.20), p. 99" />
+
+met $n(M_h)$ de halomassafunctie en $L_\text{min}$ de drempel van het overzicht. Ook zij splitst zich in centrale stelsels (lognormaal) en satellieten (zoals een Schechterfunctie).
+
+## Abundantiekoppeling
+
+**Abundantiekoppeling** gaat ervan uit dat elke halo een sterrenstelsel in zijn centrum heeft, en dat halo's en sterrenstelsels samen groeien. Je koppelt de **waargenomen** stellaire massafunctie aan de **theoretische** halomassafunctie (uit de methode van Press en Schechter of, beter, uit simulaties): de zwaarste sterrenstelsels aan de zwaarste halo's, en zo verder naar beneden. Dat geeft een één-op-éénverband tussen halomassa en stermassa. Beide verdelingen hebben een machtswet bij lage massa en een exponentiële afsnijding bij hoge massa, en door hun verschillende vormen heeft de verhouding $M_\star/M_\text{DM}$ bij één massa een maximum en daalt ze aan beide kanten.
+
+De resultaten (Ferreras gebruikt het verband van Moster en medewerkers uit 2010) zijn opvallend:
+
+- Zelfs op haar maximum ligt de stermassa ver onder de **kosmologische grens** (cosmological limit): wat je zou krijgen als elk baryon een ster werd, gegeven de kosmische verhouding tussen baryonen en donkere materie. Vandaag ligt het maximum bij ongeveer **3%** van de massa aan donkere materie, tegen een kosmische verhouding tussen baryonen en donkere materie van **18,6%**: slechts ongeveer **een zesde** van de baryonen is in sterren omgezet.
+- Bij roodverschuiving 1,5, toen het heelal maar ongeveer 4 miljard jaar oud was, lag het maximum nog lager.
+- Het maximum verschuift in de loop van de tijd naar lagere halomassa's: de stervorming is verschoven naar kleinere sterrenstelsels, een trend die ***downsizing*** heet (letterlijk "inkrimping").
+
+De dalende takken weerspiegelen *feedback*: **supernova's** onderdrukken de stervorming in kleine halo's, **actieve galactische kernen** (active galactic nuclei, AGN's) in grote. De meeste baryonen zitten helemaal niet in sterrenstelsels, maar in warm-heet intergalactisch gas (warm-hot intergalactic gas), en in clusters in het hete intraclustermedium (intracluster medium) dat in röntgenstraling te zien is. Halo's van donkere materie groeien ongehinderd, door de zwaartekracht alleen; sterrenstelsels groeien maar zo snel als de instroom van gas, de afkoeling en de *feedback* toelaten.
+
+<WorkedExample title="Waar zijn de baryonen van een halo?">
+<Problem>
+Een halo van $10^{12}\,M_\odot$ ligt dicht bij het maximum van de verhouding tussen stermassa en halomassa, met sterren die samen 3% van zijn massa aan donkere materie uitmaken. Hoeveel massa zit er in sterren, met hoeveel baryonische massa begon de halo (kosmische verhouding tussen baryonen en donkere materie: 18,6%), en welk deel is in sterren omgezet?
+</Problem>
+<Step title="Sterren">
+$0.03 \times 10^{12} = 3 \times 10^{10}\,M_\odot$, ongeveer de helft van de stermassa van de Melkweg.
+</Step>
+<Step title="Beschikbare baryonen">
+$0.186 \times 10^{12} \approx 1.9 \times 10^{11}\,M_\odot$.
+</Step>
+<Step title="Efficiëntie">
+$3 \times 10^{10} / 1.86 \times 10^{11} \approx 0.16$: ongeveer een zesde. De rest is heet gas in de halo, gas dat door *feedback* is weggeblazen, of gas dat nooit naar binnen is gevallen.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Simulaties worden gekalibreerd op de stellaire massafunctie van sterrenstelsels (een Schechterfunctie), de grootte-massarelatie en de morfologie-massarelatie, de (baryonische) Tully-Fisherrelatie, en relaties voor leeftijd, metalliciteit en kleur. Verschillende recepten voor de subgridfysica kunnen bij dezelfde gegevens passen.
+- Sterrenstelsels clusteren als $\xi(r) = (r/r_0)^{-\gamma}$ met $r_0 \approx 3$–5 Mpc; de *bias* $b = (\xi_g/\xi_\text{DM})^{1/2}$ verbindt ze met de donkere materie; de 1-haloterm en de 2-haloterm sluiten bij ongeveer 1–2 Mpc op elkaar aan.
+- Halobezettingsmodellen geven het gemiddelde aantal centrale stelsels en satellieten als functie van de halomassa; de voorwaardelijke lichtkrachtfunctie voegt de lichtkrachten toe.
+- Abundantiekoppeling geeft een verhouding tussen stermassa en halomassa met vandaag een maximum van ongeveer 3%, tegen een kosmische verhouding tussen baryonen en donkere materie van 18,6%: stervorming is bij alle massa's inefficiënt, door *feedback*, en het maximum verschuift in de loop van de tijd naar lagere massa's (*downsizing*).
