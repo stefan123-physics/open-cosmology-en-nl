@@ -1,0 +1,56 @@
+Reviewer: Opus. Pair: content/year-3/8.06/permutation-operators.mdx / content-nl/year-3/8.06/permutation-operators.mdx.
+
+I checked the page paragraph by paragraph: the frontmatter (title, summary, four quiz questions with choices and explanations, four flashcards, one leadsTo string), every heading, all 22 Formula labels, the opening with its aside, "Twee deeltjes en de operator P₂₁", "P₂₁ is hermitisch en unitair", "De projectoren S en A", "Permutatieoperatoren die op operatoren werken" with the page's own remark, "N deeltjes: de symmetrische groep" with the slip bracket about "p213", "Drie deeltjes en transposities" with the board-slip aside, "Even en oneven permutaties" with the theorem and its proof, "Symmetrische en antisymmetrische toestanden", the worked example (problem and three steps) and the summary. Meaning, order, physics and numbers match the English; no sentence is left out or added.
+
+Directions and contrasts are kept. Symmetric/antisymmetric: "$S|\psi\rangle$ blijft onder $P_{21}$ onveranderd (symmetrisch) en verandert $A|\psi\rangle$ van teken (antisymmetrisch)", step (c) "laat $S|\psi\rangle$ onveranderd en keert het teken van $A|\psi\rangle$ om". Even/odd: "In $S_3$ zijn de identiteit … en de twee cycli … even; de drie transposities zijn oneven", "beeldt elke even permutatie af op een oneven", step (a) "Beide resultaten zijn transposities, dus oneven, zoals het moet voor een even permutatie maal een oneven", step (b) "$P_{2341}$ is oneven, en zijn inverse ook", the \text{} words "als $P_\alpha$ even is" / "oneven is" with +1 / −1 in the right places. Injective/surjective: "injectief (one to one): twee verschillende even permutaties gaan naar twee verschillende oneven" and "surjectief (onto): elke oneven permutatie wordt bereikt"; the Formula labels follow ("De afbeelding is injectief" / "surjectief"). Position/state: "de toestand die op positie 2 stond, gaat naar positie 1", "De deeltjes zelf worden nooit herschikt …; het zijn de toestanden die verschuiven", quiz 1 explanation "de vierde toestand $d$ naar positie 1 …". Hermitian/unitary: quiz 2 right choice "unitair maar niet hermitisch" stays right, "Hij is een transpositie, dus hij is hermitisch" and "Hij is een oneven permutatie" stay wrong; flashcard 3 "de transposities zijn ook hermitisch, maar een algemene permutatie niet". Range/null space: "elke vector van het bereik orthogonaal is op elke vector van de nulruimte", "Het eerste deel ligt in het bereik van $P$. Het tweede ligt in zijn nulruimte". Quiz 3 ("$\frac12$" right) and quiz 4 (first choice right) keep their status; the choices are in the English order.
+
+Relative clauses checked for reversal: "de **permutatieoperatoren**, die de toestanden van deeltjes herschikken" (operators rearrange: right), "de hulpmiddelen die het oplossen", "de vectoren die hij op nul afbeeldt", "$B_1$, die alleen op het eerste deeltje werkt", "$u_j$, die nu op positie 1 staat", "een stelling (theorem), die het college en de aantekeningen zonder bewijs geven", "operatoren die niet commuteren, kunnen geen volledige basis … delen", "**symmetrische toestanden** $|\psi_S\rangle$, die onder elke permutatie onveranderd blijven", "een kleinere ruimte, die later met een projector wordt bereikt", leadsTo "het symmetrisatiepostulaat, dat de uitwisselingsontaarding wegneemt" (postulate removes degeneracy: right). One clause attaches to the wrong noun on the natural reading (finding 1).
+
+Script compare (python3): the 22 tex, 22 cite and 22 at values are identical and in the same order, apart from the allowed \text{} words: `\text{implies}` → `\text{impliceert}` (eq. 8.2.32), `\text{for all }` → `\text{voor alle }` (symmetric states), `\text{ if } … \text{ is even}` → `\text{ als } … \text{ even is}` and likewise for odd (eq. 8.2.33); each reads correctly in its formula ("$\epsilon_\alpha = +1$ als $P_\alpha$ even is"). The inline formulas are the same multiset as in English. Recomputed: quiz 1 ($P_{4312}$ gives $d,c,a,b$), $P_{2413}P_{3142} = 1$, step (a) $P_{231}P_{213} = P_{132}$ and $P_{213}P_{231} = P_{321}$, step (b) inverse $P_{4123}$, odd, 12 of 24 even, step (c) 0,7 and 0,1, inner product 0, squared norms 0,98 and 0,02 (all inside maths, unchanged).
+
+parity.py: `permutation-operators: OK`. spotcheck.py: three warnings. Two ("bracket 'onveranderd (symmetrisch)'", "'teken (antisymmetrisch)'", line 86) are false positives: these brackets are the English page's own "(symmetric)" / "(antisymmetric)" glosses, not term brackets. The third (line 84, label "S en A zijn gelijk aan hun kwadraat") is maths as plain text, mirroring the English label "S and A square to themselves" (note 6). No em dashes; "Bepaal" throughout (no "Vind"); no "hen"; no decimals in prose; "slechts" not needed (English has no "only" in prose that needs it; "alleen" used for "alone", which is right). Pronouns: de operator/projector hij, de permutatie/groep/afbeelding/tabel ze/haar, het label/inproduct het: right, except finding 3.
+
+Terms asked about:
+- **"de projector (hij)"**: "Een projector beeldt de ruimte af op zijn **bereik** (range), en hij heeft een **nulruimte** (null space)": masculine, as the main list's "de projector" (common gender, read as masculine like "de operator"). Accepted.
+- **"injectief (one to one)" / "surjectief (onto)"**: main-list terms; the English bracket makes the joke that follows readable.
+- **The "one to one … two to two" joke kept in English**: right. The joke is about the English phrase Zwiebach uses, and the reader has just seen "injectief (one to one)". A Dutch rendering ("één-op-één … twee-op-twee") would also work but would hide what the lecturer said. Accepted.
+- **"de symmetrische groep (symmetric group)"**, **"de transpositie (transposition)"**, **"de cyclus / de cycli (cycles)"** (bracket at line 148, the first use outside the quiz and outside the board-slip aside of line 134: right), **"de pariteit (parity)"**, **"de inversies (inversions)"**, **"de vermenigvuldigingstabel (multiplication table)"**, **"de gelijktijdige eigenvector (simultaneous eigenvector)"**, **"de eendeeltjesruimte (single-particle space)"**, **"de toestandsruimte (state space)"**, **"de hermiticiteit (Hermiticity)"**, **"de identiteit (identity)"** for the operator $P_{123}$, **"de deelruimte (subspace)"**, **"het N-voudige tensorproduct (tensor product)"**: accepted.
+- "het omgekeerde" for "the converse" (line 106): the main list allows it ("de omkering", "ook: het omgekeerde"). Accepted.
+- Brackets: at the first use from the top (summary first: permutatieoperatoren, toestanden, hermitisch, unitair, orthogonale projectoren, symmetrisch, symmetrische groep, transposities, oneven, antisymmetrische, teken); none in quiz choices; none in asides; none stacked before a citation (lines 32, 38, 90 recast with "; zie transcript …"). Exceptions in findings 2, 5.
+
+| # | Line | Kind | Dutch text | Problem | Suggested Dutch |
+|---|---|---|---|---|---|
+| 1 | 178 | error | "De symmetrische toestanden vormen een deelruimte (subspace) van deze ruimte van $N$ deeltjes, die $\text{Sym}^N V$ heet, en de antisymmetrische toestanden een deelruimte die $\text{Anti}^N V$ heet" | Two de-nouns before "die": the natural reading attaches "die $\text{Sym}^N V$ heet" to the nearest one, "deze ruimte van $N$ deeltjes", so the whole $N$-particle space would be called $\text{Sym}^N V$. The English names the subspace. | "De symmetrische toestanden vormen een deelruimte (subspace) van deze ruimte van $N$ deeltjes, $\text{Sym}^N V$ genoemd, en de antisymmetrische toestanden een deelruimte die $\text{Anti}^N V$ heet" (or: "vormen de deelruimte (subspace) $\text{Sym}^N V$ van deze ruimte van $N$ deeltjes, en de antisymmetrische toestanden de deelruimte $\text{Anti}^N V$") |
+| 2 | 5 | minor | "elke permutatie is even of oneven (odd)" | "de permutatie" is a subject term (main list) that differs from the English word, but it has no bracket anywhere on the page; "permutatieoperatoren (permutation operators)" does not cover the bare noun. | "elke permutatie (permutation) is even of oneven (odd)" |
+| 3 | 134 | minor | "(In het college loopt de eerste lijst op het bord mis en verbetert een student hem: …)" | "de lijst" is feminine: "haar", not "hem". | "… en verbetert een student haar: …" |
+| 4 | 114 | minor | "er zijn $N$ keuzes voor het nieuwe eerste, $N - 1$ voor het tweede" | "het nieuwe eerste" lacks its noun and reads oddly in Dutch ("the new first" works in English, not here). | "er zijn $N$ keuzes voor het nieuwe eerste object, $N - 1$ voor het tweede" |
+| 5 | 32 | minor | "daarmee "een beetje groepentheorie (group theory)"; zie transcript L23.1, pagina 1" | The term bracket stands inside Zwiebach's quoted words, as if he said it. | "daarmee "een beetje groepentheorie" (group theory); zie transcript L23.1, pagina 1" |
+| 6 | 84 (and headings 34, 48, 64) | note (owner, English page) | label "S en A zijn gelijk aan hun kwadraat"; headings "Twee deeltjes en de operator P₂₁", "P₂₁ is hermitisch en unitair", "De projectoren S en A" | spotcheck: maths as plain text. The English label "S and A square to themselves" and the headings have the same form; not a translation fault. | Owner: decide whether the English label should be "$S$ and $A$ square to themselves"; then mirror it. |
+
+Totals: 1 error, 4 minor (plus 1 note for the owner about the English page).
+
+## Proposed term-list additions (Account B section)
+
+| English | Nederlands | Note | Page |
+|---|---|---|---|
+| range / null space (of a projector) | het bereik / de nulruimte | main list "nullspace"; `\text{range}` / `\text{null}` stay notation | permutation-operators |
+| one to one / onto (a map) | injectief / surjectief | Zwiebach's "two to two" joke stays English, after "injectief (one to one)" | permutation-operators |
+| inversions (of a permutation); parity of a permutation | de inversies; de pariteit | | permutation-operators |
+| multiplication table (of a group) | de vermenigvuldigingstabel | | permutation-operators |
+| simultaneous eigenvector | de gelijktijdige eigenvector | | permutation-operators |
+| single-particle space / state | de eendeeltjesruimte / de eendeeltjestoestand | | permutation-operators |
+| space of states | de toestandsruimte | | permutation-operators |
+| Hermiticity | de hermiticiteit | | permutation-operators |
+| converse (logic) | het omgekeerde (main list: de omkering) | | permutation-operators |
+| projector | de projector (hij/zijn) | | permutation-operators |
+
+## Resolution (2026-12-04, by the translator)
+
+1. Applied: "een deelruimte (subspace) van deze ruimte van $N$ deeltjes, $\text{Sym}^N V$ genoemd, en de antisymmetrische toestanden een deelruimte die $\text{Anti}^N V$ heet".
+2. Applied: summary "elke permutatie (permutation) is even of oneven (odd)".
+3. Applied: "verbetert een student haar".
+4. Applied: "voor het nieuwe eerste object, $N - 1$ voor het tweede".
+5. Applied: "een beetje groepentheorie" (group theory); the bracket now stands outside the quotation.
+6. Note for the owner (English label and headings); nothing changed.
+
+parity.py: OK. spotcheck.py: the plain-maths label of note 6 (same as English) and two false hits on ordinary asides ("onveranderd (symmetrisch)", "teken (antisymmetrisch)"). status: draft.
