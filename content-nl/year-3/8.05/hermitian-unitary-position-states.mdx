@@ -1,0 +1,139 @@
+---
+translatedFrom: "20656b93c07e"
+status: reviewed
+title: Hermitische en unitaire operatoren, plaatstoestanden en onbepaaldheid
+summary: "Hermitische operatoren (Hermitian operators) hebben reële eigenwaarden (eigenvalues), en eigenvectoren (eigenvectors) met verschillende eigenwaarden zijn orthogonaal (orthogonal). Unitaire operatoren (unitary operators) behouden lengten; ze zijn inverteerbaar (invertible) met inverse U†, behouden inproducten (inner products) en beelden orthonormale bases (orthonormal bases) af op orthonormale bases. Plaatstoestanden (position states), één voor elk punt van de lijn, vormen een overaftelbare (non-denumerable) basis met deltafuncties (delta functions) als inproducten; de golffunctie (wavefunction) is de component van een toestand (state) langs die basis, en impulstoestanden (momentum states) hangen er via vlakke golven (plane waves) mee samen, zodat de golffunctie in de impulsruimte (momentum-space wavefunction) de Fourier-getransformeerde (Fourier transform) is en p̂ werkt als (ħ/i) d/dx. De onbepaaldheid (uncertainty) van een hermitische operator in een toestand is de lengte van (A − ⟨A⟩)ψ: ze is precies voor eigentoestanden (eigenstates) nul, is in het kwadraat gelijk aan ⟨A²⟩ − ⟨A⟩², en is het deel van Aψ dat loodrecht op ψ staat."
+quiz:
+  - question: "Wat kun je zeggen over de eigenwaarden van een hermitische operator?"
+    choices: ["Ze zijn reëel", "Ze zijn allemaal gelijk", "Ze zijn zuiver imaginair", "Ze hebben absolute waarde 1"]
+    explanation: "Voor $Tv = \\lambda v$ met $v \\ne 0$ is $(v, Tv)$ gelijk aan zowel $\\lambda(v, v)$ als $(Tv, v) = \\lambda^*(v, v)$, dus $\\lambda = \\lambda^*$. (Eigenwaarden met absolute waarde 1 horen bij unitaire operatoren, wat hier niet wordt aangetoond.)"
+  - question: "Een operator $S$ behoudt de lengte van elke vector van een eindigdimensionale complexe ruimte. Wat volgt daaruit?"
+    choices: ["$S^\\dagger S = I$", "$S^\\dagger = S$", "$S^2 = I$", "$S$ is diagonaal in elke basis"]
+    explanation: "Kwadrateren van $|Su| = |u|$ geeft $(u, (S^\\dagger S - I)u) = 0$ voor elke $u$, en op een complexe ruimte dwingt dat $S^\\dagger S = I$ af: $S$ is unitair."
+  - question: "Is de plaatstoestand in het punt $2x$ hetzelfde als twee keer de plaatstoestand in $x$?"
+    choices: ["Nee: de eerste is een deeltje in 2x, de tweede een deeltje in x met een verdubbelde amplitude", "Ja, door de lineariteit", "Alleen voor x > 0", "Alleen als de toestanden genormeerd zijn"]
+    explanation: "Het label in de ket is een plaats, geen vector van de toestandsruimte, dus het label schalen verplaatst het deeltje. De ket met 2 vermenigvuldigen verandert alleen zijn amplitude."
+  - question: "Wanneer is de onbepaaldheid van een hermitische operator $A$ in een genormeerde toestand nul?"
+    choices: ["Precies wanneer de toestand een eigentoestand van $A$ is", "Alleen voor de grondtoestand", "Wanneer $\\langle A\\rangle = 0$", "Nooit"]
+    explanation: "De onbepaaldheid is de lengte van $(A - \\langle A\\rangle I)\\psi$. Ze is alleen nul als die vector nul is, dat wil zeggen $A\\psi = \\langle A\\rangle\\psi$, een eigentoestand; omgekeerd is in een eigentoestand de eigenwaarde gelijk aan $\\langle A\\rangle$ en is de vector nul."
+flashcards:
+  - front: "Twee stellingen over hermitische operatoren"
+    back: "Hun eigenwaarden zijn reëel; eigenvectoren met verschillende eigenwaarden zijn orthogonaal. Beide volgen door één inproduct, zoals $(v_2, Tv_1)$, op twee manieren uit te werken."
+  - front: "Unitaire operator"
+    back: "$|Su| = |u|$ voor alle $u$. Dan is de nulruimte nul, $S^\\dagger S = I$ (dus $S^\\dagger$ is de inverse), $(Su, Sv) = (u, v)$, en een orthonormale basis wordt afgebeeld op een orthonormale basis. (In oneindig veel dimensies moet $S$ ook surjectief zijn.)"
+  - front: "Onbepaaldheid van A in de toestand ψ"
+    back: "$\\Delta A(\\psi) = |(A - \\langle A\\rangle I)\\psi|$ voor genormeerde $\\psi$; ze is precies voor eigentoestanden nul, $(\\Delta A)^2 = \\langle A^2\\rangle - \\langle A\\rangle^2$, en ze is de lengte van het deel van $A\\psi$ dat loodrecht op $\\psi$ staat."
+leadsTo:
+  - "De onbepaaldheidsrelatie, bewezen met de ongelijkheid van Cauchy-Schwarz."
+---
+
+Het college heet "Dirac's bra and ket notation", maar het behandelt meer: twee korte stellingen over hermitische operatoren, unitaire operatoren, de plaats- en impulsbases waar de Diracnotatie (Dirac notation) op haar best is, en de definitie van de onbepaaldheid (transcript, pagina's 1–22; aantekeningen hoofdstuk 3, vergelijkingen (7.31)–(7.45); hoofdstuk 4, paragraaf 3; hoofdstuk 5, paragraaf 1). Zwiebach schuift het diagonaliseren (diagonalisation) op naar een later college, om de wiskunde te spreiden. In het huiswerk controleren de studenten de stelling (theorem) van het vorige college met $2 \times 2$ matrices: als $(v, Tv) = 0$ voor elke $v$, dan is $T = 0$ op een complexe ruimte, maar niet op een reële (transcript, pagina 1). (Het materiaal van MIT voor dit college bestaat uit het opgenomen college en de aantekeningen van Zwiebach; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld. De haakjes van Dirac staan hier in de lopende tekst, en de formules gebruiken het inproduct $(u, v)$ van de aantekeningen, zodat voorlezen ze kan uitspreken.)
+
+## Hermitische operatoren: reële eigenwaarden
+
+Een hermitische operator ($T^\dagger = T$) heeft reële verwachtingswaarden (expectation values), $(v, Tv)$, die Dirac schrijft als ⟨v|T|v⟩ (transcript, pagina's 1–2). Zijn eigenwaarden zijn ook reëel. Neem $Tv = \lambda v$ met $v \ne 0$, en werk $(v, Tv)$ op twee manieren uit: een keer met de eigenwaardevergelijking (eigenvalue equation) in het tweede argument, een keer door $T$ naar het eerste argument te brengen, waar het getal geconjugeerd uitkomt (transcript, pagina's 2–3):
+
+<Formula label="Eigenwaarden van een hermitische operator zijn reëel" tex="(v, Tv) = \lambda\,(v, v), \qquad (v, Tv) = (Tv, v) = \lambda^*(v, v) \quad\Longrightarrow\quad (\lambda - \lambda^*)(v, v) = 0" cite="reading2" at="eqs. (7.31)–(7.32)" />
+
+Omdat $(v, v) \ne 0$, is $\lambda = \lambda^*$.
+
+## Hermitische operatoren: orthogonale eigenvectoren
+
+Als $Tv_1 = \lambda_1v_1$ en $Tv_2 = \lambda_2v_2$ met $\lambda_1 \ne \lambda_2$, dan zijn $v_1$ en $v_2$ orthogonaal (transcript, pagina's 3–4). Een eigenwaarde kan een hele deelruimte (subspace) van eigenvectoren hebben. Dat heet **ontaarding** (degeneracy), en die "maakt het leven interessant" in de quantummechanica (quantum mechanics). De stelling zegt dan dat elke eigenvector van de ene eigenwaarde orthogonaal is op elke eigenvector van de andere. Het bewijs werkt $(v_2, Tv_1)$ op twee manieren uit, en gebruikt dat al bekend is dat de eigenwaarden reëel zijn (transcript, pagina 4):
+
+<Formula label="Orthogonaliteit van eigenvectoren" tex="(v_2, Tv_1) = \lambda_1(v_2, v_1), \qquad (v_2, Tv_1) = (Tv_2, v_1) = \lambda_2(v_2, v_1) \quad\Longrightarrow\quad (\lambda_1 - \lambda_2)(v_1, v_2) = 0" cite="reading2" at="eqs. (7.34)–(7.36)" />
+
+## Unitaire operatoren
+
+Een operator $S$ is **unitair** als hij de lengte van geen enkele vector verandert (transcript, pagina 5). Wiskundigen noemen dit een isometrie (isometry). De aantekeningen eisen ook dat hij surjectief (surjective) is, zodat de definitie in oneindig veel dimensies werkt. De definitie luidt:
+
+<Formula label="Unitaire operator" tex="|Su| = |u| \quad \text{voor alle } u" cite="reading2" at="eq. (7.37)" />
+
+Een eenvoudig voorbeeld is $\lambda I$ met $|\lambda| = 1$, een zuivere fase. Een unitaire operator maakt alleen de nulvector nul, omdat elke andere vector een lengte heeft die behouden moet blijven, dus hij is inverteerbaar (transcript, pagina's 5–6). De definitie kwadrateren en één $S$ naar de andere kant brengen geeft $(u, (S^\dagger S - I)u) = 0$ voor elke $u$, en de stelling van het vorige college maakt daarvan (transcript, pagina 6)
+
+<Formula label="De geadjungeerde is de inverse" tex="S^\dagger S = I" cite="reading2" at="eqs. (7.39)–(7.40)" />
+
+(Zwiebach neemt aan dat de linkerinverse (left inverse) in oneindig veel dimensies ook een rechterinverse (right inverse) is, wat in de voorbeelden van de cursus klopt.) Unitaire operatoren behouden niet alleen lengten maar alle inproducten, $(Su, Sv) = (u, S^\dagger Sv) = (u, v)$ (transcript, pagina 7). Als $e_1, \dots, e_n$ een orthonormale basis is en $U$ unitair is (Zwiebach gaat hier over op de gebruikelijke letter $U$, transcript, pagina 6), dan is $f_i = Ue_i$ dus ook een orthonormale basis (transcript, pagina 7):
+
+<Formula label="Een unitaire operator beeldt orthonormale bases af op orthonormale bases" tex="(f_i, f_j) = (Ue_i, Ue_j) = (e_i, e_j) = \delta_{ij}" cite="reading2" at="eq. (7.43)" />
+
+Een curiositeit: de matrixelementen (matrix elements) van $U$ in de nieuwe basis zijn gelijk aan die in de oude, omdat $(f_k, Uf_i) = (Ue_k, Uf_i) = (e_k, f_i) = (e_k, Ue_i)$; Zwiebach laat de reden als puzzel over (transcript, pagina 7; aantekeningen, vergelijking (7.45)). Een student vroeg of twee willekeurige orthonormale bases altijd door een unitaire operator met elkaar verbonden zijn; het antwoord is ja (transcript, pagina 8).
+
+## Plaatstoestanden
+
+Iedereen gebruikt de Diracnotatie voor plaats (position) en impuls (momentum), omdat ze daar een echte verwarring voorkomt (transcript, pagina 8). Bij elk punt $x$ van de lijn hoort een **plaatstoestand** |x⟩, een deeltje in $x$. Het label $x$ is een reëel getal, maar de ket is een vector in een oneindigdimensionale (infinite-dimensional) complexe vectorruimte. Dus |ax⟩, een deeltje in het punt $ax$, heeft niets te maken met $a$|x⟩, een deeltje in $x$ met een andere amplitude, en |−x⟩ is niet −|x⟩ (transcript, pagina's 8–9; aantekeningen hoofdstuk 4, na vergelijking (3.87)). In drie dimensies is het label een gewone vector van de ruimte, en de ket een vector van de toestandsruimte. De basis is **overaftelbaar**: je kunt haar toestanden niet een voor een opsommen. Het inproduct is (transcript, pagina's 9–10)
+
+<Formula label="Inproduct van plaatstoestanden" tex="(x, y) = \delta(x - y)" cite="reading3" at="eq. (3.88)" />
+
+dus verschillende plaatsen zijn orthogonaal, en plaatstoestanden kunnen niet genormeerd worden: het zijn idealisaties. De identiteit (identity) is de integraal over $x$ van |x⟩⟨x|, zonder extra factor, zoals je ziet door haar op een toestand |y⟩ te laten werken (transcript, pagina 10; aantekeningen, vergelijkingen (3.89)–(3.90)). De plaatsoperator (position operator) is gedefinieerd door $\hat x$|x⟩ = $x$|x⟩, dus zijn de plaatstoestanden de eigentoestanden van deze operator (transcript, pagina 10; aantekeningen, vergelijking (3.91)).
+
+Een toestand $\psi$ heeft de **golffunctie** (transcript, pagina's 10–11)
+
+<Formula label="De golffunctie als component" tex="\psi(x) = (x, \psi)" cite="reading3" at="eq. (3.94)" />
+
+Het invoegen van de identiteit laat zien dat de toestand de superpositie (superposition) is van plaatstoestanden met gewichten $\psi(x)$: de golffunctie is de component van de toestand langs elke basistoestand (transcript, pagina 11; aantekeningen, vergelijking (3.95)). Haar nog een keer invoegen geeft de bekende overlap en het bekende matrixelement (transcript, pagina's 11–12):
+
+<Formula label="Overlap en matrixelement van de plaats" tex="(\phi, \psi) = \int dx\,\phi^*(x)\,\psi(x), \qquad (\phi, \hat x\psi) = \int dx\,\phi^*(x)\,x\,\psi(x)" cite="reading3" at="eqs. (3.96)–(3.97)" />
+
+## Impulstoestanden
+
+Impulstoestanden |p⟩ werken precies zo: $(p', p) = \delta(p - p')$, de identiteit is de integraal over $p$ van |p⟩⟨p|, en $\hat p$|p⟩ = $p$|p⟩ (transcript, pagina 12; aantekeningen, vergelijking (3.98)). De natuurkunde zit alleen in de manier waarop de twee bases samenhangen. Een deeltje met impuls $p$ heeft als golffunctie een vlakke golf (transcript, pagina 12):
+
+<Formula label="Overlap van plaats en impuls" tex="(x, p) = \frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}" cite="reading3" at="eq. (3.100)" />
+
+met de normering zo gekozen dat ze bij de deltafuncties past. De component van een toestand langs |p⟩ is dan de Fourier-getransformeerde van de golffunctie, de **golffunctie in de impulsruimte** (transcript, pagina's 12–13):
+
+<Formula label="Golffunctie in de impulsruimte" tex="\tilde\psi(p) = (p, \psi) = \int dx\,\frac{e^{-ipx/\hbar}}{\sqrt{2\pi\hbar}}\,\psi(x)" cite="reading3" at="eq. (3.107)" />
+
+Wat is ten slotte $(x, \hat p\psi)$? Voeg impulstoestanden in zodat $\hat p$ op zijn eigentoestanden werkt, merk op dat $p$ maal $(x, p)$ gelijk is aan $(\hbar/i)\,d/dx$ van $(x, p)$, haal de afgeleide buiten de integraal over $p$ (niets anders daarin hangt van $x$ af), en verwijder de identiteit (transcript, pagina's 13–14):
+
+<Formula label="Impuls in de plaatsrepresentatie" tex="(x, \hat p\psi) = \frac{\hbar}{i}\frac{d}{dx}\,\psi(x)" cite="reading3" at="eq. (3.112)" />
+
+Zo wordt de regel $\hat p = (\hbar/i)\,d/dx$ afgeleid in plaats van aangenomen. De omgekeerde oefening geeft $i\hbar\,d\tilde\psi/dp$ voor $\hat x$ in de impulsruimte (aantekeningen, vergelijking (3.113)). Op de vraag hoe de basisvectoren "eruitzien" antwoordde Zwiebach dat het deltafuncties zijn; wiskundigen die die willen vermijden, zetten het systeem op een grote cirkel, waar integralen sommen van Fourier worden. Plaats en impuls zijn geen begrensde operatoren (bounded operators) in de zin van de wiskundigen, maar natuurkundigen weten hoe ze er veilig mee werken (transcript, pagina's 14–15).
+
+## Onbepaaldheid
+
+Als een toestand een eigentoestand is van een observabele (observable), geeft een meting met zekerheid de eigenwaarde. Anders is de uitkomst onbepaald, en de onbepaaldheid moet bij een toestand horen (transcript, pagina 16). Voor een hermitische operator $A$ en een genormeerde toestand $\psi$ is de verwachtingswaarde $\langle A\rangle = (\psi, A\psi)$, en die is reëel. De onbepaaldheid moet reëel zijn, nooit negatief, en precies voor eigentoestanden nul. Een norm doet dat allemaal (transcript, pagina 17):
+
+<Formula label="Definitie van de onbepaaldheid" tex="\Delta A(\psi) = \left|\left(A - \langle A\rangle I\right)\psi\right|" cite="reading4" at="eq. (1.2)" />
+
+Als $\Delta A = 0$, is de vector nul en $A\psi = \langle A\rangle\psi$: $\psi$ is een eigentoestand, met eigenwaarde $\langle A\rangle$. Omgekeerd geeft in een eigentoestand $A\psi = \lambda\psi$ het inproduct met $\psi$ dat $\lambda = \langle A\rangle$, dus is de vector nul. De onbepaaldheid is nul **dan en slechts dan als** de toestand een eigentoestand is; de stap van onbepaaldheid nul naar een eigentoestand gebruikt dat alleen de nulvector lengte nul heeft (transcript, pagina's 17–18). (De toestand moet genormeerd zijn: hem herschalen zou de onbepaaldheid herschalen.)
+
+Kwadrateren, de hermitische operator $A - \langle A\rangle I$ naar de andere kant brengen en uitwerken geeft de bekendere vorm (transcript, pagina's 18–19):
+
+<Formula label="Onbepaaldheid in het kwadraat" tex="(\Delta A)^2 = \langle A^2\rangle - \langle A\rangle^2" cite="reading4" at="eq. (1.9)" />
+
+Omdat het linkerlid niet negatief is, geldt altijd $\langle A^2\rangle \ge \langle A\rangle^2$; de formule is een standaardafwijking (standard deviation), zoals in de statistiek (transcript, pagina 20).
+
+**Een beeld** (transcript, pagina's 20–21). Tenzij $\psi$ een eigentoestand is, wijst $A\psi$ in een andere richting. Projecteer $A\psi$ loodrecht op de lijn door $\psi$, met de projector |ψ⟩⟨ψ|: de projectie is $\langle A\rangle\psi$. Wat overblijft staat loodrecht op $\psi$, zoals het inproduct ervan met $\psi$ bevestigt (aantekeningen, vergelijkingen (1.11)–(1.12), en de tekst na (1.13); transcript, pagina 21):
+
+<Formula label="Het loodrechte deel" tex="A\psi - \langle A\rangle\psi = \psi_\perp, \qquad (\psi, \psi_\perp) = \langle A\rangle - \langle A\rangle = 0" cite="reading4" at="eq. (1.13)" />
+
+en zijn lengte is precies de onbepaaldheid. Om de onbepaaldheid te laten verdwijnen, moet $A\psi$ langs $\psi$ liggen. Zwiebach vindt dit beeld suggestief, al vermoedt hij dat het niet algemeen bekend is.
+
+Het college eindigt met een vooruitblik op de onbepaaldheidsrelatie (uncertainty principle) voor twee hermitische operatoren $A$ en $B$. Onbepaaldheden zijn normen, en de enige ongelijkheid die normen met een inproduct verbindt, is de ongelijkheid van Cauchy-Schwarz (Schwarz inequality); haar toepassen op $f = (A - \langle A\rangle)\psi$ en $g = (B - \langle B\rangle)\psi$ is het volgende college (transcript, pagina 22).
+
+## Uitgewerkt voorbeeld
+
+<WorkedExample title="Onbepaaldheid van een observabele met twee toestanden">
+<Problem>
+Neem $A = \begin{pmatrix}1 & 0\\ 0 & -1\end{pmatrix}$ en $\psi = (3/5, 4/5)$. Bepaal $\langle A\rangle$, $\Delta A$ uit $\langle A^2\rangle - \langle A\rangle^2$, en controleer het resultaat met het loodrechte deel $\psi_\perp$.
+</Problem>
+<Step title="Normering en verwachtingswaarde">
+$(\psi, \psi) = 9/25 + 16/25 = 1$. Dan is $A\psi = (3/5, -4/5)$ en $\langle A\rangle = 9/25 - 16/25 = -7/25$.
+</Step>
+<Step title="Onbepaaldheid uit de formule">
+$A^2 = I$, dus $\langle A^2\rangle = 1$, en $(\Delta A)^2 = 1 - 49/625 = 576/625$: $\Delta A = 24/25$.
+</Step>
+<Step title="Controle met het beeld">
+$\langle A\rangle\psi = (-21/125, -28/125)$, dus $\psi_\perp = A\psi - \langle A\rangle\psi = (96/125, -72/125)$. Deze vector staat loodrecht op $\psi$: $(3 \times 96 - 4 \times 72)/625 = 0$. Zijn lengte in het kwadraat is $(9216 + 5184)/15625 = 14400/15625$, en $\sqrt{14400}/125 = 120/125 = 24/25$, dezelfde onbepaaldheid.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Hermitische operatoren hebben reële eigenwaarden, en eigenvectoren met verschillende eigenwaarden zijn orthogonaal; ontaarde eigenwaarden hebben hele deelruimten van eigenvectoren.
+- Unitaire operatoren behouden lengten; dan is $S^\dagger S = I$, en ze behouden inproducten en beelden orthonormale bases af op orthonormale bases.
+- Plaatstoestanden vormen een overaftelbare basis met $(x, y) = \delta(x - y)$; het label is een getal, geen vector van de toestandsruimte; $\psi(x) = (x, \psi)$ is de component van de toestand langs |x⟩.
+- Met $(x, p) = e^{ipx/\hbar}/\sqrt{2\pi\hbar}$ is de golffunctie in de impulsruimte de Fourier-getransformeerde, en $(x, \hat p\psi) = (\hbar/i)\,d\psi/dx$ volgt door volledige verzamelingen toestanden in te voegen.
+- De onbepaaldheid $\Delta A(\psi) = |(A - \langle A\rangle I)\psi|$ is precies voor eigentoestanden nul, voldoet aan $(\Delta A)^2 = \langle A^2\rangle - \langle A\rangle^2$, en is de lengte van het deel van $A\psi$ dat loodrecht op $\psi$ staat.

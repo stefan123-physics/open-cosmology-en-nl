@@ -1,0 +1,147 @@
+---
+translatedFrom: "31192ee7e89b"
+status: reviewed
+title: Verstrengelde toestanden, de Bellbasis en quantumteleportatie
+summary: "Het tensorproduct (tensor product) krijgt een inproduct (inner product), opgebouwd uit die van de twee factoren, waarmee de toestand met spin nul van twee spins genormeerd wordt. Een toestand van twee deeltjes is verstrengeld (entangled) als hij niet te schrijven is als één product v ⊗ w; voor twee tweedimensionale ruimten gebeurt dat precies wanneer de 2 × 2-matrix van zijn coëfficiënten een determinant heeft die niet nul is. De vier Belltoestanden (Bell states), Φ₀ = (|+⟩|+⟩ + |−⟩|−⟩)/√2 en Φᵢ = (1 ⊗ σᵢ)Φ₀, vormen een orthonormale basis (orthonormal basis) van verstrengelde toestanden. Met een gedeeld Bellpaar (Bell pair), een meting in de Bellbasis (Bell basis) en twee bits gewone informatie kan Alice een onbekende spintoestand naar Bob teleporteren. Bob past daarna een van vier unitaire bewerkingen (unitary operations) toe: niets, σ₁, σ₂ of σ₃. Het origineel wordt vernietigd, dus er wordt geen kopie gemaakt."
+quiz:
+  - question: "Wanneer is de toestand van twee spins $a_{11}|+\\rangle|+\\rangle + a_{12}|+\\rangle|-\\rangle + a_{21}|-\\rangle|+\\rangle + a_{22}|-\\rangle|-\\rangle$ verstrengeld?"
+    choices: ["Als $a_{11}a_{22} - a_{12}a_{21} \\neq 0$", "Als $a_{11}a_{22} - a_{12}a_{21} = 0$", "Als alle vier coëfficiënten niet nul zijn", "Als hij genormeerd is"]
+    explanation: "Een product $(a_1e_1 + a_2e_2) \\otimes (b_1f_1 + b_2f_2)$ heeft $a_{ij} = a_ib_j$, dus zijn determinant is nul; omgekeerd laat een determinant die nul is altijd zo'n factorisatie toe. Verstrengeld betekent: geen product, dus een determinant die niet nul is."
+  - question: "Wat is de Belltoestand $\\Phi_1 = (1 \\otimes \\sigma_1)\\Phi_0$?"
+    choices: ["$\\frac{1}{\\sqrt{2}}\\left(|+\\rangle|-\\rangle + |-\\rangle|+\\rangle\\right)$", "$\\frac{1}{\\sqrt{2}}\\left(|+\\rangle|+\\rangle - |-\\rangle|-\\rangle\\right)$", "$|+\\rangle|-\\rangle$", "$\\frac{1}{\\sqrt{2}}\\left(|+\\rangle|+\\rangle + |-\\rangle|-\\rangle\\right)$"]
+    explanation: "$\\sigma_1$ werkt alleen op de tweede spin en verwisselt $|+\\rangle$ en $|-\\rangle$, waardoor $|+\\rangle|+\\rangle + |-\\rangle|-\\rangle$ overgaat in $|+\\rangle|-\\rangle + |-\\rangle|+\\rangle$."
+  - question: "Bij teleportatie laat de meting van Alice lampje 3 oplichten. Wat moet Bob doen?"
+    choices: ["$\\sigma_3$ op zijn deeltje toepassen", "Niets", "$\\sigma_1$ toepassen", "Zijn deeltje langs z meten"]
+    explanation: "Als Alice Belltoestand 3 vindt, is het deeltje van Bob in $\\sigma_3\\psi$; omdat $\\sigma_3^2 = 1$, geeft het toepassen van $\\sigma_3$ weer $\\psi$."
+  - question: "Waarom kopieert teleportatie de toestand niet?"
+    choices: ["Alice houdt een Belltoestand over die geen spoor van de oorspronkelijke amplitudes meer bevat", "Het deeltje van Bob vervalt", "De twee bits gaan verloren", "Ze kopieert hem wel"]
+    explanation: "Na haar meting zijn de twee deeltjes van Alice in een van de vier Belltoestanden, die niet van α en β afhangen: de oorspronkelijke toestand is weg, zoals het verbod op klonen eist."
+flashcards:
+  - front: "Inproduct op V ⊗ W"
+    back: "$(v \\otimes w,\\, \\tilde v \\otimes \\tilde w) = (v, \\tilde v)\\,(w, \\tilde w)$, uitgebreid via lineariteit rechts en antilineariteit links; dan is $\\frac{1}{\\sqrt{2}}\\left(|+\\rangle|-\\rangle - |-\\rangle|+\\rangle\\right)$ genormeerd."
+  - front: "Toets voor verstrengeling bij twee systemen met 2 toestanden"
+    back: "Schrijf de toestand als $\\sum a_{ij}\\,e_i \\otimes f_j$; hij is een producttoestand dan en slechts dan als $\\det(a_{ij}) = 0$, en anders verstrengeld."
+  - front: "De Bellbasis"
+    back: "$\\Phi_0 = \\frac{1}{\\sqrt{2}}(|+\\rangle|+\\rangle + |-\\rangle|-\\rangle)$, $\\Phi_i = (1 \\otimes \\sigma_i)\\Phi_0$: een orthonormale basis van vier verstrengelde toestanden."
+  - front: "De teleportatie-identiteit"
+    back: "$\\Phi_0^{\\text{AB}} \\otimes \\psi_{\\text{C}} = \\frac{1}{2}\\sum_{\\mu=0}^{3}\\Phi_\\mu^{\\text{AC}} \\otimes \\sigma_\\mu\\psi_{\\text{B}}$ met $\\sigma_0 = 1$: de Bellmeting van Alice op A en C laat Bob achter met $\\sigma_\\mu\\psi$."
+leadsTo:
+  - "Het argument van EPR en de ongelijkheden van Bell, getoetst met verstrengelde spins, en daarna het impulsmoment."
+---
+
+Het vorige college bouwde het tensorproduct $V \otimes W$ voor twee deeltjes. Dit college (transcript, pagina's 1–23; aantekeningen hoofdstuk 8, paragrafen 1–4) geeft het een inproduct, maakt het begrip **verstrengeling** (entanglement) precies, bouwt een basis die geheel uit verstrengelde toestanden bestaat, de **Bellbasis**, en gebruikt die voor **quantumteleportatie** (quantum teleportation). (Het materiaal van MIT voor dit college bestaat uit het opgenomen college en de aantekeningen van Zwiebach; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## De nulvector en het inproduct
+
+Een algemeen element van $V \otimes W$ is een som $\sum_{i,j} a_{ij}\,v_i \otimes w_j$ (transcript, pagina 1). Eerst een kleine verrassing: zet je de nulvector (zero vector) op een van beide plekken, dan krijg je de nulvector van het tensorproduct, $0 \otimes w = v \otimes 0 = 0$. Dat volgt uit de schaalregel (scaling rule) met $a = 0$: $0 \otimes w = (0\cdot v) \otimes w = 0\,(v \otimes w)$, en dat is nul (transcript, pagina's 1–2; aantekeningen, pagina 2).
+
+Voor het inproduct eis je lineariteit (linearity) in het rechterargument en antilineariteit (antilinearity) in het linker, zodat je sommen en getallen buiten het inproduct kunt halen, en gebruik je daarna de inproducten die $V$ en $W$ al hebben (transcript, pagina's 2–3):
+
+<Formula label="Inproduct op een tensorproduct" tex="\left(v\otimes w,\; \tilde v\otimes\tilde w\right) = \left(v, \tilde v\right)\left(w, \tilde w\right)" cite="reading2" at="eq. (1.28)" />
+
+In orthonormale bases maakt dit de producten $e_i \otimes f_j$ orthonormaal (aantekeningen, vergelijking (1.26)). Het klopt met de opmerking over nul: als een van de vectoren nul is, is het product van de inproducten nul (transcript, pagina 3). In bra-ketnotatie (bra-ket notation) is $\langle v \otimes w|\tilde v \otimes \tilde w\rangle = \langle v|\tilde v\rangle\langle w|\tilde w\rangle$, waarbij deeltje 1 altijd als eerste wordt geschreven (aantekeningen, vergelijkingen (1.32)–(1.33)). Met deeltjeslabels op de kets doet de volgorde van de factoren er niet toe; zonder labels hoort de eerste ket altijd bij de eerste ruimte (transcript, pagina 3).
+
+Normeer nu de toestand $\alpha\left(|+\rangle|-\rangle - |-\rangle|+\rangle\right)$ die het vorige college vond. Alleen termen met overeenkomende spins voor beide deeltjes blijven over, en elk daarvan geeft 1, dus $\langle\psi|\psi\rangle = 2|\alpha|^2$ en $\alpha = 1/\sqrt{2}$ (transcript, pagina 4):
+
+<Formula label="Toestand met totale spin nul" tex="\psi = \frac{1}{\sqrt{2}}\left(|+\rangle|-\rangle - |-\rangle|+\rangle\right)" cite="reading2" at="eqs. (1.34)–(1.38)" />
+
+Zijn totale $S_x$, $S_y$ en $S_z$ zijn alle drie nul, en (een resultaat uit het huiswerk) hij blijft ongewijzigd onder elke rotatie die op beide spins wordt toegepast (transcript, pagina 5): hij draagt helemaal geen impulsmoment (angular momentum).
+
+## Verstrengelde toestanden
+
+Een toestand van twee deeltjes is **niet verstrengeld** als je hem kunt schrijven als één product $v \otimes w$: dan is deeltje 1 in $v$ en deeltje 2 in $w$, en kun je elk afzonderlijk beschrijven. Als zulke vectoren niet bestaan, is de toestand **verstrengeld** (transcript, pagina 5). Dat uitzoeken kan wat werk kosten, maar het antwoord hangt niet af van de gebruikte basis (transcript, pagina's 5–6; aantekeningen, pagina 8).
+
+Schrijf voor tweedimensionale ruimten met bases $e_1, e_2$ en $f_1, f_2$ de algemene toestand als (transcript, pagina 6)
+
+<Formula label="Algemene toestand van twee systemen met 2 toestanden" tex="\Psi = a_{11}\,e_1\otimes f_1 + a_{12}\,e_1\otimes f_2 + a_{21}\,e_2\otimes f_1 + a_{22}\,e_2\otimes f_2" cite="reading2" at="eqs. (2.39)–(2.40)" />
+
+Hij is alleen een product $(a_1e_1 + a_2e_2) \otimes (b_1f_1 + b_2f_2)$ als elke coëfficiënt factoriseert, $a_{ij} = a_ib_j$ (aantekeningen, vergelijking (2.42)). Dan zijn $a_{11}a_{22}$ en $a_{12}a_{21}$ allebei gelijk aan $a_1a_2b_1b_2$, en dat geeft een voorwaarde voor consistentie (transcript, pagina's 6–7):
+
+<Formula label="Toets voor verstrengeling" tex="\Psi\ \text{is niet verstrengeld} \iff \det\begin{pmatrix}a_{11} & a_{12}\\ a_{21} & a_{22}\end{pmatrix} = a_{11}a_{22} - a_{12}a_{21} = 0" cite="reading2" at="eqs. (2.43)–(2.49)" />
+
+De voorwaarde is nodig, en de aantekeningen laten zien dat ze ook voldoende is. Als $a_{11} \neq 0$, neem dan $a_1 = b_1 = \sqrt{a_{11}}$, $b_2 = a_{12}/\sqrt{a_{11}}$ en $a_2 = a_{21}/\sqrt{a_{11}}$; de laatste vergelijking, $a_{22} = a_2b_2$, geldt dan juist doordat de determinant nul is. Als $a_{11} = 0$, is een van $a_{12}$, $a_{21}$ nul en factoriseert de toestand direct (aantekeningen, pagina's 8–9). Een toestand is dus verstrengeld precies wanneer de determinant **niet nul** is. (In het college zei Zwiebach in één zin het omgekeerde, een verspreking; de rest van de passage en de aantekeningen hebben het goed, transcript, pagina 7. Ook werd in die passage $a_{21}$ voorgelezen als $a_2b_2$ in plaats van $a_2b_1$, transcript, pagina 6.) De vectoren zelf liggen niet op unieke wijze vast: $v \otimes w = (cv) \otimes (w/c)$ voor elke $c \neq 0$ (aantekeningen, pagina 8). Schrödinger noemde verstrengeling het wezenlijke kenmerk van de quantummechanica (aantekeningen, pagina 9).
+
+Wat verstrengeling fysisch betekent: in een producttoestand (product state) is wat deeltje 2 doet onafhankelijk van deeltje 1. In een verstrengelde toestand zijn de twee gecorreleerd (correlated): als deeltje 1 het ene doet, doet deeltje 2 het andere, zelfs als ze heel ver uit elkaar zijn (transcript, pagina's 7–8).
+
+## De Bellbasis
+
+Er zijn genoeg verstrengelde toestanden om een hele basis van de ruimte van twee spins te vormen. Begin bij (transcript, pagina's 8–9)
+
+<Formula label="Eerste Belltoestand" tex="\Phi_0 = \frac{1}{\sqrt{2}}\left(|+\rangle|+\rangle + |-\rangle|-\rangle\right)" cite="reading2" at="eq. (3.52)" />
+
+Zijn coëfficiëntenmatrix (coefficient matrix) is diagonaal met twee gelijke elementen die niet nul zijn, dus zijn determinant is niet nul en hij is verstrengeld, en hij is genormeerd (transcript, pagina 9; aantekeningen, vergelijking (3.53)). Nog drie krijg je door een Paulimatrix (Pauli matrix) op de tweede spin te laten werken (transcript, pagina 9):
+
+<Formula label="De andere Belltoestanden" tex="\Phi_i = \left(1\otimes\sigma_i\right)\Phi_0, \qquad i = 1, 2, 3" cite="reading2" at="eq. (3.54)" />
+
+Omdat $\sigma_1$ de twee spintoestanden verwisselt, $\sigma_2$ ze verwisselt met factoren $\pm i$, en $\sigma_3$ het teken van $|-\rangle$ omdraait, geeft dit (transcript, pagina's 9–10)
+
+<Formula label="Bellbasis" tex="\Phi_1 = \frac{1}{\sqrt{2}}\left(|+\rangle|-\rangle + |-\rangle|+\rangle\right), \quad \Phi_2 = \frac{i}{\sqrt{2}}\left(|+\rangle|-\rangle - |-\rangle|+\rangle\right), \quad \Phi_3 = \frac{1}{\sqrt{2}}\left(|+\rangle|+\rangle - |-\rangle|-\rangle\right)" cite="reading2" at="eq. (3.56)" />
+
+Je ziet direct dat $\Phi_1$ en $\Phi_2$ alleen gemengde termen bevatten, dus ze zijn orthogonaal (orthogonal) op $\Phi_0$, en in $\Phi_3$ heffen de twee termen die van $\Phi_0$ op door het relatieve minteken (transcript, pagina 10). (Het transcript noemt op die plek $\Phi_2$ waar $\Phi_3$ bedoeld is, en noemt ze later "phi 1 up to phi 4"; de toestanden zijn genummerd van 0 tot 3, transcript, pagina's 10 en 12.) De orthonormaliteit van de andere drie gebruikt dat de Paulimatrices hermitisch (Hermitian) zijn, zodat je $(1 \otimes \sigma_i)$ naar de rechterkant kunt verplaatsen, en de Pauli-identiteit (Pauli identity) $\sigma_i\sigma_j = \delta_{ij}1 + i\epsilon_{ijk}\sigma_k$. De term met $\delta_{ij}$ geeft $\delta_{ij}(\Phi_0, \Phi_0) = \delta_{ij}$, en de andere term geeft overlappen van $\Phi_0$ met de andere Belltoestanden, die nul zijn (transcript, pagina's 10–11):
+
+<Formula label="Orthonormaliteit" tex="\left(\Phi_i, \Phi_j\right) = \left(\Phi_0, \left(1\otimes\sigma_i\sigma_j\right)\Phi_0\right) = \delta_{ij}" cite="reading2" at="eq. (3.57)" />
+
+Alle vier basistoestanden zijn verstrengeld: hun coëfficiëntenmatrices hebben determinanten die niet nul zijn (transcript, pagina 11). Keer je dit om, dan zijn de gewone producttoestanden combinaties van Belltoestanden (transcript, pagina's 11–12):
+
+<Formula label="Producttoestanden in de Bellbasis" tex="|+\rangle|+\rangle = \frac{\Phi_0 + \Phi_3}{\sqrt{2}}, \quad |-\rangle|-\rangle = \frac{\Phi_0 - \Phi_3}{\sqrt{2}}, \quad |+\rangle|-\rangle = \frac{\Phi_1 - i\Phi_2}{\sqrt{2}}, \quad |-\rangle|+\rangle = \frac{\Phi_1 + i\Phi_2}{\sqrt{2}}" cite="reading2" at="eq. (3.58)" />
+
+## Twee feiten vóór het teleporteren
+
+**Meten in een willekeurige orthonormale basis.** Gegeven een orthonormale basis $e_1, \dots, e_n$ kan een experiment vaststellen in welke basistoestand een toestand $\psi$ zich bevindt: de kans op $e_i$ is $|\langle e_i|\psi\rangle|^2$, en daarna is de toestand die basisvector. Een apparaat van Stern en Gerlach (Stern–Gerlach device) doet dit voor $|+\rangle$, $|-\rangle$; hetzelfde geldt voor de Bellbasis van twee deeltjes (transcript, pagina's 12–13; aantekeningen, pagina 11).
+
+**Paulimatrices zijn tijdsevoluties (time evolutions).** Ze zijn hermitisch en hun kwadraat is 1, dus ze zijn ook unitair, en een of andere hamiltoniaan (Hamiltonian), zoals een magnetisch veld (magnetic field) dat een paar picoseconden werkt, brengt elk ervan voort. Bijvoorbeeld (transcript, pagina's 13–14; de aantekeningen schrijven dezelfde identiteit voor elke σᵢ):
+
+<Formula label="Een Paulimatrix als exponentiële functie" tex="\exp\left(\frac{i\pi}{2}\left(-1 + \sigma_1\right)\right) = e^{-i\pi/2}\,e^{i\pi\sigma_1/2} = (-i)\left(\cos\frac{\pi}{2} + i\sigma_1\sin\frac{\pi}{2}\right) = \sigma_1" cite="reading2" at="eq. (3.67)" />
+
+## Teleportatie: het probleem
+
+Teleportatie, een voorwerp op de ene plek uit elkaar halen en het op een andere plek opnieuw maken, heeft geen klassieke grondslag. De quantumversie werd in 1993 ontdekt door Charles Bennett bij IBM, Gilles Brassard, Claude Crépeau en Richard Jozsa in Montreal, Asher Peres aan het Technion en William Wootters aan Williams College (transcript, pagina 14; aantekeningen, pagina 13). Zoals gebruikelijk heten de twee personen Alice en Bob. Alice heeft één spin-$\frac{1}{2}$-deeltje, C, in de toestand (transcript, pagina's 14–16)
+
+<Formula label="De te teleporteren toestand" tex="\psi_{\text{C}} = \alpha\,|+\rangle_{\text{C}} + \beta\,|-\rangle_{\text{C}}" cite="reading2" at="eq. (4.68)" />
+
+een **qubit**, en ze wil dat Bob, ver weg, hem krijgt. De voor de hand liggende wegen falen (transcript, pagina's 15–16):
+
+- Ze kan geen kopie maken en die opsturen: de quantummechanica verbiedt het klonen (cloning) van een onbekende toestand.
+- Ze kan $\alpha$ en $\beta$ niet meten: één doorgang door een apparaat van Stern en Gerlach met haar enige deeltje geeft alleen omhoog of omlaag, en dan is de toestand weg.
+- Zelfs als ze $\alpha$ en $\beta$ kende, zou een getal als $0.53782106\ldots$ met eindeloos veel cijfers oneindig veel informatie vergen om te versturen.
+
+Het hulpmiddel is een **verstrengeld paar**. Een bron maakt twee deeltjes A en B in de Belltoestand $\Phi_0$; Alice krijgt A en Bob krijgt B (transcript, pagina 16). Verstrengeling alleen kan geen informatie versturen (transcript, pagina 17). Alice heeft een bedieningspaneel met vier lampjes, 0 tot en met 3; ze doet één meting waarbij A en C betrokken zijn, één lampje knippert, en ze vertelt Bob welk: twee bits gewone informatie. Bob heeft vier kastjes, vooraf gebouwde unitaire tijdsevoluties, en stuurt B door het kastje met dat nummer (transcript, pagina 17). De kastjes hangen niet af van de te teleporteren toestand, dus dezelfde apparatuur teleporteert elke toestand (transcript, pagina 19). Een mens teleporteren zou een enorm reservoir van verstrengelde paren vergen, één voor elke quantumtoestand in het lichaam (transcript, pagina 17).
+
+## Teleportatie: hoe het werkt
+
+De drie deeltjes beginnen in $\Phi_0^{\text{AB}} \otimes \psi_{\text{C}}$, al kunnen A en B 200 kilometer uit elkaar liggen (transcript, pagina 20). Werk de haakjes uit en zet in elke term de factoren in de volgorde A, C, B; met labels doet de volgorde van de factoren er niet toe (transcript, pagina's 20–21; aantekeningen, vergelijking (4.71)):
+
+<Formula label="Totale toestand, uitgewerkt" tex="\Phi_0^{\text{AB}}\otimes\psi_{\text{C}} = \frac{1}{\sqrt{2}}\left(\alpha|+\rangle_{\text{A}}|+\rangle_{\text{C}}|+\rangle_{\text{B}} + \beta|+\rangle_{\text{A}}|-\rangle_{\text{C}}|+\rangle_{\text{B}} + \alpha|-\rangle_{\text{A}}|+\rangle_{\text{C}}|-\rangle_{\text{B}} + \beta|-\rangle_{\text{A}}|-\rangle_{\text{C}}|-\rangle_{\text{B}}\right)" cite="reading2" at="eq. (4.71)" />
+
+Er is nog niets fysisch gebeurd; schrijf nu elk A-C-paar in de Bellbasis van A en C, met de omkeerformules hierboven, en verzamel termen (transcript, pagina's 21–22; aantekeningen, vergelijkingen (4.72)–(4.73)). Wat elke Belltoestand vermenigvuldigt, is de oorspronkelijke toestand, waarop eventueel een Paulimatrix heeft gewerkt, nu op deeltje B (transcript, pagina 22):
+
+<Formula label="De teleportatie-identiteit" tex="\Phi_0^{\text{AB}}\otimes\psi_{\text{C}} = \frac{1}{2}\sum_{\mu=0}^{3}\Phi_\mu^{\text{AC}}\otimes\sigma_\mu\,\psi_{\text{B}}, \qquad \sigma_0 = 1" cite="reading2" at="eqs. (4.74)–(4.75)" />
+
+waarbij $\psi_{\text{B}} = \alpha|+\rangle_{\text{B}} + \beta|-\rangle_{\text{B}}$. Nu de natuurkunde. Alice meet A en C in de Bellbasis, en de toestand stort ineen (collapses) tot één term. Als lampje 0 knippert, is B al in $\psi$ en doet kastje 0 van Bob niets. Als lampje $\mu = 1, 2, 3$ knippert, is B in $\sigma_\mu\psi$, en past kastje $\mu$ van Bob de operator $\sigma_\mu$ toe; omdat $\sigma_\mu^2 = 1$, komt er $\psi$ uit (transcript, pagina's 22–23; aantekeningen, pagina 15). Elk lampje knippert met kans $\frac{1}{4}$, wat $\alpha$ en $\beta$ ook zijn: elke term van de identiteit heeft amplitude $\frac{1}{2}$ maal een genormeerde toestand (aantekeningen, vergelijkingen (3.66) en (4.75)). Alice houdt een Belltoestand van A en C over die geen spoor van $\alpha$ en $\beta$ bevat. Het origineel wordt vernietigd, dus er wordt geen kopie gemaakt: de toestand wordt verplaatst, zoals bij teleportatie hoort (transcript, pagina 18; aantekeningen, pagina 15). Een opmerking van deze pagina, in overeenstemming met het punt van Zwiebach dat verstrengeling alleen geen informatie verstuurt (transcript, pagina 17): zolang Bob niet hoort welk lampje knipperde, is zijn deeltje met gelijke kans in $\psi$, $\sigma_1\psi$, $\sigma_2\psi$ of $\sigma_3\psi$, een mengsel (mixture) dat hetzelfde is wat $\psi$ ook is. Er bereikt hem dus niets bruikbaars vóór de twee bits van Alice, en die reizen niet sneller dan het licht.
+
+## Uitgewerkt voorbeeld
+
+<WorkedExample title="Verstrengeling toetsen en een reële toestand teleporteren">
+<Problem>
+(a) Is $\frac{1}{2}\left(|+\rangle|+\rangle + |+\rangle|-\rangle + |-\rangle|+\rangle + |-\rangle|-\rangle\right)$ verstrengeld? (b) Laat zien dat $\chi = \frac{1}{5}\left(3|+\rangle|+\rangle + 4i|-\rangle|-\rangle\right)$ genormeerd en verstrengeld is, en bepaal de kansen op de vier uitkomsten als hij in de Bellbasis wordt gemeten. (c) Alice teleporteert $\psi = 0.6|+\rangle + 0.8|-\rangle$ en lampje 2 knippert. Wat heeft Bob vóór en na zijn kastje?
+</Problem>
+<Step title="(a) Een producttoestand">
+Alle elementen van de coëfficiëntenmatrix zijn $\frac{1}{2}$, dus de determinant is $\frac{1}{4} - \frac{1}{4} = 0$: niet verstrengeld. Het is inderdaad $\frac{1}{\sqrt{2}}(|+\rangle + |-\rangle) \otimes \frac{1}{\sqrt{2}}(|+\rangle + |-\rangle)$, met beide spins langs $+x$.
+</Step>
+<Step title="(b) Norm en determinant">
+$\langle\chi|\chi\rangle = (9 + 16)/25 = 1$. De matrix is diagonaal met elementen $\frac{3}{5}$ en $\frac{4i}{5}$, met determinant $\frac{12i}{25} \neq 0$: verstrengeld.
+</Step>
+<Step title="(b) Kansen in de Bellbasis">
+Met $|+\rangle|+\rangle = (\Phi_0 + \Phi_3)/\sqrt{2}$ en $|-\rangle|-\rangle = (\Phi_0 - \Phi_3)/\sqrt{2}$ is $\chi = \frac{1}{5\sqrt{2}}\left((3 + 4i)\Phi_0 + (3 - 4i)\Phi_3\right)$. Voor elke coëfficiënt is $|3 \pm 4i|^2/50 = 25/50 = \frac{1}{2}$: de uitkomsten 0 en 3 elk met kans $\frac{1}{2}$, nooit 1 of 2.
+</Step>
+<Step title="(c) De correctie van Bob">
+Lampje 2 betekent dat B in $\sigma_2\psi$ is. Met $\sigma_2|+\rangle = i|-\rangle$ en $\sigma_2|-\rangle = -i|+\rangle$ is dat $-0.8i\,|+\rangle + 0.6i\,|-\rangle$, een andere toestand. Kastje 2 past $\sigma_2$ opnieuw toe: $-0.8i\,(i|-\rangle) + 0.6i\,(-i|+\rangle) = 0.6|+\rangle + 0.8|-\rangle = \psi$. Alice zag lampje 2 met kans $\frac{1}{4}$, zoals elk lampje.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Het inproduct op $V \otimes W$ is $(v \otimes w, \tilde v \otimes \tilde w) = (v, \tilde v)(w, \tilde w)$, uitgebreid via lineariteit; de toestand met spin nul $\frac{1}{\sqrt{2}}(|+\rangle|-\rangle - |-\rangle|+\rangle)$ is genormeerd.
+- Een toestand is verstrengeld als hij niet één product $v \otimes w$ is; voor twee systemen met 2 toestanden betekent dat een coëfficiëntenmatrix met een determinant die niet nul is. Verstrengeling hangt niet af van de basis.
+- De Belltoestanden $\Phi_0 = \frac{1}{\sqrt{2}}(|+\rangle|+\rangle + |-\rangle|-\rangle)$ en $\Phi_i = (1 \otimes \sigma_i)\Phi_0$ vormen een orthonormale basis van verstrengelde toestanden.
+- Teleportatie (1993): met een gedeeld paar in $\Phi_0$ laat de Bellmeting van Alice op haar deeltje en het onbekende deeltje het deeltje van Bob achter in $\sigma_\mu\psi$; twee bits vertellen hem welke $\sigma_\mu$ hij moet toepassen. Het origineel wordt vernietigd, en zonder de twee bits komt Bob niets te weten.

@@ -1,0 +1,127 @@
+---
+translatedFrom: "3522964d2a84"
+status: reviewed
+title: Het spectrum van de oscillator en unitaire tijdsevolutie
+summary: "Als je de hamiltoniaan (Hamiltonian) van de oscillator schrijft als V†V plus een constante, zie je meteen dat geen energie onder ħω/2 ligt. Met a en a† wordt de hamiltoniaan ħω(N + 1/2), en de normen (norms) van toestanden (states) die met a en a† zijn gebouwd, bepalen het spectrum: verhogen is altijd veilig, maar een niet-gehele eigenwaarde verlagen zou uiteindelijk een negatieve norm geven, dus de eigenwaarden (eigenvalues) van de aantaloperator (number operator) zijn 0, 1, 2, …, met als laatste een Gaussische grondtoestand (ground state) die door a wordt vernietigd. Daarna leidt Zwiebach de vergelijking van Schrödinger (Schrödinger equation) af op de manier van Dirac: als één unitaire (unitary) operator U(t, t0) elke toestand laat evolueren, dan is U de identiteit (identity) bij gelijke tijden, wordt hij samengesteld zoals bij matrixvermenigvuldiging (matrix multiplication) en wordt hij geïnverteerd door zijn tijden te verwisselen; zijn afgeleide maal U† is anti-hermitisch (anti-Hermitian) en hangt niet van t0 af, en iħ maal dat product is een hermitische (Hermitian) operator met de eenheid van energie: de hamiltoniaan."
+quiz:
+  - question: "Wat bewijst de factorisatie $H = \\frac{1}{2}m\\omega^2V^\\dagger V + \\frac{1}{2}\\hbar\\omega$ meteen?"
+    choices: ["Elke energie is minstens $\\hbar\\omega/2$", "Elke energie is een veelvoud van $\\hbar\\omega$", "De grondtoestand is een Gaussische functie", "Het spectrum is ontaard"]
+    explanation: "In een genormeerde toestand is de eerste term $\\frac{1}{2}m\\omega^2$ maal het kwadraat van de lengte van $V\\psi$, nooit negatief, dus $\\langle H\\rangle \\ge \\hbar\\omega/2$; voor een energie-eigentoestand is dat een grens voor $E$."
+  - question: "Waarom kan er geen energie-eigentoestand zijn met een niet-gehele eigenwaarde van de aantaloperator?"
+    choices: ["Herhaald verlagen zou een toestand geven waarvan het kwadraat van de norm negatief is", "Verhogen zou een negatieve norm geven", "Hij zou niet als Gaussische functie te normeren zijn", "Zijn energie zou onder nul liggen"]
+    explanation: "$(a\\psi, a\\psi) = N(\\psi, \\psi)$. Het verlagen stopt nooit bij een toestand die door $a$ wordt vernietigd (daarvoor is $N = 0$ nodig), dus de eigenwaarde zakt uiteindelijk onder nul en de volgende norm wordt negatief."
+  - question: "Welke eigenschap van $\\Lambda = \\frac{dU}{dt}U^\\dagger$ maakt $i\\hbar\\Lambda$ tot een kandidaat voor de hamiltoniaan?"
+    choices: ["$\\Lambda$ is anti-hermitisch, dus $i\\hbar\\Lambda$ is hermitisch", "$\\Lambda$ is unitair", "$\\Lambda$ is hermitisch", "$\\Lambda$ commuteert met $U$"]
+    explanation: "Differentiëren van $UU^\\dagger = 1$ geeft $\\Lambda + \\Lambda^\\dagger = 0$. Vermenigvuldigen met $i$ maakt hem hermitisch, en de $\\hbar$ maakt van de eenheid 1/tijd de eenheid van energie."
+  - question: "Hoe hangt $U(t_0, t)$ samen met $U(t, t_0)$?"
+    choices: ["$U(t_0, t) = U(t, t_0)^\\dagger$", "$U(t_0, t) = U(t, t_0)$", "$U(t_0, t) = -U(t, t_0)$", "$U(t_0, t) = U(t, t_0)^2$"]
+    explanation: "De samenstelling geeft $U(t_0, t)U(t, t_0) = U(t_0, t_0) = 1$, dus het verwisselen van de tijden geeft de inverse, en die is voor een unitaire operator de geadjungeerde."
+flashcards:
+  - front: "Oscillator uitgedrukt in a en a†"
+    back: "$H = \\hbar\\omega(\\hat N + \\frac{1}{2})$, $\\hat N = a^\\dagger a$, $[a, a^\\dagger] = 1$; de genormeerde eigentoestanden zijn $\\psi_n = (a^\\dagger)^n\\psi_0/\\sqrt{n!}$ met energieën $\\hbar\\omega(n + \\frac{1}{2})$."
+  - front: "Eigenschappen van de tijdsevolutieoperator"
+    back: "$U(t_0, t_0) = 1$; $U(t_2, t_0) = U(t_2, t_1)U(t_1, t_0)$; $U(t_0, t) = U(t, t_0)^{-1} = U(t, t_0)^\\dagger$."
+  - front: "De vergelijking van Schrödinger uit unitariteit"
+    back: "$\\frac{d}{dt}\\psi(t) = \\Lambda(t)\\psi(t)$ met $\\Lambda = \\frac{dU}{dt}U^\\dagger$ anti-hermitisch en onafhankelijk van $t_0$; $H = i\\hbar\\Lambda$ geeft $i\\hbar\\frac{d\\psi}{dt} = H\\psi$."
+leadsTo:
+  - "U vinden uit de hamiltoniaan, en het Heisenbergbeeld."
+---
+
+De helft van dit college herhaalt de harmonische oscillator (harmonic oscillator) uit de aantekeningen van Zwiebach, die nodig is voor het huiswerk; de andere helft begint aan de dynamica met de afleiding van de vergelijking van Schrödinger die Dirac in zijn leerboek geeft. Zwiebach vindt die afleiding buitengewoon verhelderend, al is ze misschien niet de manier om de vergelijking voor het eerst te leren kennen; ze laat zien hoe moeilijk het zou zijn om de vergelijking ook maar iets te veranderen (transcript, pagina's 1 en 16–24; aantekeningen hoofdstuk 6, paragraaf 1 en paragrafen 2.1–2.2 tot en met vergelijking (2.27)). Aantaltoestanden (number states) worden hier geschreven als $\psi_n$, bij Dirac |n⟩. (Het materiaal van MIT voor dit college bestaat uit het opgenomen college en de aantekeningen van Zwiebach; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## De quantumoscillator, gefactoriseerd
+
+De klassieke oscillator heeft de energie $p^2/2m + \frac{1}{2}m\omega^2x^2$, met $m\omega^2$ de veerconstante (spring constant) $k$. (In het college heet die "$k$ kwadraat"; de veerconstante is $k = m\omega^2$.) Het quantumsysteem wordt gedefinieerd door dezelfde uitdrukking met operatoren, $[\hat x, \hat p] = i\hbar$, die werken op kwadratisch integreerbare (square-integrable) complexe functies op de lijn (transcript, pagina's 1–2; aantekeningen, vergelijkingen (1.1)–(1.3)).
+
+Het beste wat een hamiltoniaan kan overkomen is een **factorisatie** (factorisation) $H = V^\dagger V + E_0$ (transcript, pagina's 2–3; aantekeningen, vergelijking (1.4)). Voor een genormeerde (normalised) toestand is $(\psi, V^\dagger V\psi) = |V\psi|^2 \ge 0$, dus $\langle H\rangle \ge E_0$, en elke energie-eigenwaarde is minstens $E_0$ (transcript, pagina 4; aantekeningen, vergelijkingen (1.5)–(1.7)). Probeer voor de oscillator $a^2 + b^2 = (a - ib)(a + ib)$; omdat $\hat x$ en $\hat p$ niet commuteren, laten de kruistermen een constante over (transcript, pagina's 3–4):
+
+<Formula label="De oscillator factoriseren" tex="H = \frac{1}{2}m\omega^2\,V^\dagger V + \frac{1}{2}\hbar\omega, \qquad V = \hat x + \frac{i\hat p}{m\omega}" cite="reading2" at="eqs. (1.10)–(1.12)" />
+
+Elke energie is dus minstens $\hbar\omega/2$ (aantekeningen, vergelijking (1.13)). Een student vroeg of $VV$ ook zou werken; Zwiebach hield vast aan $V^\dagger V$, en de sandwichredenering (sandwich argument) laat zien waarom: alleen die combinatie is het kwadraat van een lengte (transcript, pagina's 3–4). Zulke factorisaties zijn het proberen waard voor elke hamiltoniaan; het waterstofatoom heeft er ook een (transcript, pagina 4).
+
+Herschalen geeft de annihilatieoperator (annihilation operator) $a = \sqrt{m\omega/2\hbar}\,V$ en de creatieoperator (creation operator) $a^\dagger$, met $[a, a^\dagger] = 1$, en de hamiltoniaan uitgedrukt in de **aantaloperator** $\hat N = a^\dagger a$ (transcript, pagina's 5–6):
+
+<Formula label="Hamiltoniaan van de oscillator" tex="H = \hbar\omega\left(\hat N + \frac{1}{2}\right), \qquad [a, a^\dagger] = 1" cite="reading2" at="eqs. (1.16)–(1.20)" />
+
+Hier is $\hat x$ evenredig met $a + a^\dagger$ en $\hat p$ met $i(a^\dagger - a)$ (aantekeningen, vergelijking (1.18)). Energie-eigentoestanden (energy eigenstates) en eigentoestanden van de aantaloperator zijn dezelfde, en $N \ge 0$. Twee commutatoren (commutators) doen het werk: $[H, a] = -\hbar\omega\,a$ en $[H, a^\dagger] = \hbar\omega\,a^\dagger$ (transcript, pagina's 6–7; aantekeningen, vergelijking (1.25)).
+
+## Het spectrum uit de normen
+
+Neem aan dat er een energie-eigentoestand $\psi_E$ bestaat, niet nul, met eigenwaarde $N_E$ van de aantaloperator (transcript, pagina 7). Dan heeft $a^\dagger\psi_E$ de energie $E + \hbar\omega$ en $a\psi_E$ de energie $E - \hbar\omega$ (aantekeningen, vergelijkingen (1.28)–(1.30)). Zijn dat aanvaardbare toestanden? Een toestand kan nul zijn, of erger, een **negatief** kwadraat van de norm hebben, wat geen golffunctie (wavefunction) kan hebben. Hun normen volgen uit $aa^\dagger = 1 + \hat N$ (transcript, pagina's 8–9):
+
+<Formula label="Normen van de verhoogde en verlaagde toestanden" tex="(a^\dagger\psi_E, a^\dagger\psi_E) = (N_E + 1)(\psi_E, \psi_E), \qquad (a\psi_E, a\psi_E) = N_E\,(\psi_E, \psi_E)" cite="reading2" at="eqs. (1.31)–(1.32)" />
+
+Verhogen is **veilig**: de eigenwaarde groeit, de factor blijft positief, en elke toestand $a^\dagger a^\dagger\cdots\psi_E$ heeft een positieve norm (transcript, pagina 10). Verlagen is **gevaarlijk** (transcript, pagina's 10–13):
+
+- Als $N_E$ een geheel getal is, gaat het verlagen stap voor stap omlaag via $N_E - 1, \dots, 1, 0$. De toestand met aantal 0 is goed, maar de norm van $a$ werkend op die toestand is $0$ maal zijn norm, dus de volgende toestand is de nulvector (zero vector): helemaal geen toestand. De ladder stopt voordat hij een negatieve eigenwaarde bereikt.
+- Als $N_E$ geen geheel getal is, bijvoorbeeld 2,5, dan geeft verlagen positieve normen bij 1,5 en 0,5 en een toestand bij −0,5 met een positieve norm, maar bij de volgende stap is het kwadraat van de norm −0,5 maal een positief getal: tegenstrijdig. De enige uitweg zou een toestand bij een niet-gehele eigenwaarde zijn die door $a$ wordt vernietigd, maar uit $a\psi = 0$ volgt $\hat N\psi = a^\dagger a\psi = 0$, dus alleen bij $N = 0$ kan een toestand worden vernietigd.
+
+De eigenwaarden van de aantaloperator zijn dus $0, 1, 2, \dots$, en de onderste toestand voldoet aan $a\psi_0 = 0$. In de plaatsrepresentatie (position representation) is dat een differentiaalvergelijking (differential equation) van de eerste orde (transcript, pagina's 12–13):
+
+<Formula label="De grondtoestand" tex="\left(x + \frac{\hbar}{m\omega}\frac{d}{dx}\right)\psi_0(x) = 0 \quad\Longrightarrow\quad \psi_0(x) = N_0\,e^{-m\omega x^2/2\hbar}" cite="reading2" at="eqs. (1.37)–(1.39)" />
+
+met een unieke oplossing op de constante $N_0$ na; de keuze $N_0 = (m\omega/\pi\hbar)^{1/4}$ normeert die oplossing. Twee waarschuwingen: $\psi_0$ is niet de nulvector, en hij heeft niet de energie nul; zijn aantal is 0 en zijn energie $\hbar\omega/2$ (transcript, pagina's 13–14). Omdat $\hat Na^\dagger\psi_0 = a^\dagger\psi_0$, heeft de toestand $a^\dagger\psi_0$ het aantal 1, en in het algemeen geldt (transcript, pagina 14)
+
+<Formula label="Aantaltoestanden" tex="\psi_n = \frac{1}{\sqrt{n!}}\,(a^\dagger)^n\psi_0, \qquad (\psi_m, \psi_n) = \delta_{mn}" cite="reading2" at="eq. (1.52)" />
+
+Ze zijn orthogonaal (orthogonal) omdat ze eigentoestanden zijn van de hermitische $\hat N$ met verschillende eigenwaarden, en er is nergens ontaarding (degeneracy), zie transcript, pagina's 14–15. De toestandsruimte (state space) valt uiteen in eendimensionale orthogonale deelruimten, één per aantal (aantekeningen, vergelijking (1.54)). Verwachtingswaarden (expectation values) zoals $\Delta x$ in $\psi_n$ kosten met $a$ en $a^\dagger$ een paar minuten, in plaats van een half uur integralen (transcript, pagina's 15–16).
+
+## Unitaire tijdsevolutie
+
+In de toestandsruimte zit geen tijd: het is een ruimte van vectoren, en de tijd komt binnen via klokken (transcript, pagina's 16–17). Op elk tijdstip is het systeem een vector; later is het een andere vector. Een genormeerde toestand moet genormeerd blijven, dus de vector beweegt over de eenheidssfeer (unit sphere), en een operator die alle lengten behoudt, is unitair. Het **postulaat van unitaire tijdsevolutie** (postulate of unitary time evolution), zie transcript, pagina's 17–18:
+
+<Formula label="Unitaire tijdsevolutie" tex="\psi(t) = U(t, t_0)\,\psi(t_0) \quad \text{voor alle } t, t_0, \qquad U(t, t_0)^\dagger\,U(t, t_0) = 1" cite="reading2" at="eqs. (2.3)–(2.7)" />
+
+Dezelfde $U$ laat **elke** toestand evolueren: daar zit de natuurkunde verborgen. Op de vraag of de tijd aan de vectorruimte kan worden toegevoegd, betwijfelt Zwiebach of dat zelfs maar iets zou betekenen; niemand is er tot nu toe in geslaagd de quantummechanica (quantum mechanics) te veranderen (transcript, pagina 18). Gevolgen (transcript, pagina's 19–20):
+
+- $U$ is uniek: twee operatoren die op elke toestand hetzelfde doen, zijn gelijk.
+- $U(t_0, t_0) = 1$, omdat de enige operator die elke toestand onveranderd laat, de identiteit is (aantekeningen, vergelijking (2.9)).
+- Samenstelling werkt als matrixvermenigvuldiging (aantekeningen, vergelijking (2.11)):
+
+<Formula label="Samenstelling" tex="U(t_2, t_0) = U(t_2, t_1)\,U(t_1, t_0)" cite="reading2" at="eq. (2.11)" />
+
+- De keuze $t_2 = t_0$ geeft de inverse: het verwisselen van de tijden inverteert $U$, en omdat $U$ unitair is, levert het ook de geadjungeerde (adjoint) op, zie aantekeningen, vergelijking (2.14):
+
+<Formula label="Inverse en geadjungeerde" tex="U(t_0, t) = U(t, t_0)^{-1} = U(t, t_0)^\dagger" cite="reading2" at="eq. (2.14)" />
+
+Het transcript zegt hier op pagina 20 "omdat de operator hermitisch is"; de eigenschap die wordt gebruikt is unitariteit (unitarity).
+
+## De vergelijking van Schrödinger
+
+Differentieer $\psi(t) = U(t, t_0)\psi(t_0)$: alleen de operator hangt van $t$ af. Schrijf $\psi(t_0) = U(t_0, t)\psi(t) = U(t, t_0)^\dagger\psi(t)$ (transcript, pagina 20):
+
+<Formula label="Evolutie als differentiaalvergelijking" tex="\frac{d}{dt}\psi(t) = \Lambda(t, t_0)\,\psi(t), \qquad \Lambda(t, t_0) = \frac{\partial U(t, t_0)}{\partial t}\,U(t, t_0)^\dagger" cite="reading2" at="eqs. (2.18)–(2.19)" />
+
+Twee feiten over $\Lambda$ (transcript, pagina's 21–23). Hij is **anti-hermitisch**: $UU^\dagger = 1$ naar $t$ differentiëren geeft $\Lambda + \Lambda^\dagger = 0$, waarbij de geadjungeerde door de tijdsafgeleide heen gaat (aantekeningen, vergelijkingen (2.21)–(2.23)). En hij hangt **niet af van $t_0$**: $1 = U(t_0, t_1)U(t_0, t_1)^\dagger$ invoegen en de samenstelling gebruiken maakt van $\Lambda(t, t_0)$ de operator $\Lambda(t, t_1)$, voor elke $t_1$ (aantekeningen, vergelijking (2.24)). Hij is dus een functie $\Lambda(t)$ van alleen $t$. Unitaire operatoren hebben geen eenheid, dus $\Lambda$ heeft de eenheid 1/tijd; $i\hbar\Lambda$ is dan hermitisch met de eenheid van energie, en heet de hamiltoniaan (transcript, pagina 23):
+
+<Formula label="De hamiltoniaan uit U" tex="H(t) = i\hbar\,\frac{\partial U(t, t_0)}{\partial t}\,U(t, t_0)^\dagger" cite="reading2" at="eq. (2.26)" />
+
+Vermenigvuldig de differentiaalvergelijking met $i\hbar$:
+
+<Formula label="Vergelijking van Schrödinger" tex="i\hbar\,\frac{d}{dt}\psi(t) = H(t)\,\psi(t)" cite="reading2" at="eq. (2.27)" />
+
+De vergelijking van Schrödinger bevat niet meer en niet minder dan unitaire tijdsevolutie (transcript, pagina's 23–24). Je kunt de twee in beide richtingen lezen: wie $U$ kent, krijgt $H$ door te differentiëren; in de praktijk ken je de energie van een systeem, bedenk je $H$ en moet je een matrixdifferentiaalvergelijking van de eerste orde voor $U$ oplossen, het onderwerp van het volgende college.
+
+## Uitgewerkt voorbeeld
+
+<WorkedExample title="Een superpositie van de twee laagste toestanden, en H uit U">
+<Problem>
+(a) Vind met $\hat x = \sqrt{\hbar/2m\omega}\,(a + a^\dagger)$ de grootheden $\langle\hat x\rangle$ en $\Delta x$ in de genormeerde toestand $\chi = (\psi_0 + \psi_1)/\sqrt{2}$, en vergelijk met de grondtoestand. (b) Een systeem met twee toestanden evolueert met $U(t, 0) = \begin{pmatrix}e^{-i\omega_1t} & 0\\ 0 & e^{-i\omega_2t}\end{pmatrix}$. Vind zijn hamiltoniaan.
+</Problem>
+<Step title="(a) Verwachtingswaarde van x">
+$a\psi_0 = 0$ en $a\psi_1 = \psi_0$, dus $a\chi = \psi_0/\sqrt{2}$ en $\langle a\rangle = (\chi, a\chi) = \frac{1}{2}$; net zo is $\langle a^\dagger\rangle = \frac{1}{2}$. Dus $\langle\hat x\rangle = \sqrt{\frac{\hbar}{2m\omega}}\,(\frac{1}{2} + \frac{1}{2}) = \sqrt{\frac{\hbar}{2m\omega}}$: anders dan elke afzonderlijke aantaltoestand is deze toestand verschoven.
+</Step>
+<Step title="(a) Onbepaaldheid">
+$\hat x^2 = \frac{\hbar}{2m\omega}(a^2 + a^{\dagger 2} + 2\hat N + 1)$. In $\chi$ geven $a^2$ en $a^{\dagger 2}$ nul en is $\langle\hat N\rangle = \frac{1}{2}$, dus $\langle\hat x^2\rangle = \frac{\hbar}{2m\omega}(1 + 1) = \frac{\hbar}{m\omega}$. Dan is $(\Delta x)^2 = \frac{\hbar}{m\omega} - \frac{\hbar}{2m\omega} = \frac{\hbar}{2m\omega}$, hetzelfde als in de grondtoestand, hoewel de energie hoger is.
+</Step>
+<Step title="(b) De hamiltoniaan">
+$\partial U/\partial t$ heeft de diagonaalelementen $-i\omega_1e^{-i\omega_1t}$ en $-i\omega_2e^{-i\omega_2t}$, en $U^\dagger$ heeft $e^{i\omega_1t}$ en $e^{i\omega_2t}$. Dus $i\hbar\,\frac{\partial U}{\partial t}U^\dagger = \begin{pmatrix}\hbar\omega_1 & 0\\ 0 & \hbar\omega_2\end{pmatrix}$: een tijdonafhankelijke hamiltoniaan met energieën $\hbar\omega_1$ en $\hbar\omega_2$, zoals je verwacht voor toestanden die alleen een fase krijgen.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- De factorisatie $H = \frac{1}{2}m\omega^2V^\dagger V + \frac{1}{2}\hbar\omega$ bewijst dat elke energie van de oscillator minstens $\hbar\omega/2$ is; met $a$, $a^\dagger$ is $H = \hbar\omega(\hat N + \frac{1}{2})$.
+- De normen bepalen het spectrum: $(a\psi_E, a\psi_E) = N_E(\psi_E, \psi_E)$ dwingt gehele aantallen $0, 1, 2, \dots$ af en een Gaussische grondtoestand met $a\psi_0 = 0$; de $\psi_n = (a^\dagger)^n\psi_0/\sqrt{n!}$ zijn orthonormaal.
+- Unitaire tijdsevolutie: één $U(t, t_0)$ laat elke toestand evolueren; $U(t_0, t_0) = 1$, $U(t_2, t_0) = U(t_2, t_1)U(t_1, t_0)$, $U(t_0, t) = U(t, t_0)^\dagger$.
+- $\Lambda = (\partial U/\partial t)U^\dagger$ is anti-hermitisch en onafhankelijk van $t_0$; $H = i\hbar\Lambda$ geeft $i\hbar\,d\psi/dt = H\psi$, dus de vergelijking van Schrödinger is gelijkwaardig aan unitaire tijdsevolutie.

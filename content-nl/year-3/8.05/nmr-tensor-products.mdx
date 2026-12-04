@@ -1,0 +1,165 @@
+---
+translatedFrom: "bd085eec0741"
+status: reviewed
+title: Kernspinresonantie opgelost in het roterende assenstelsel, en tensorproducten
+summary: "In het assenstelsel dat meedraait met het radiofrequente veld (radio-frequency field), hangt de hamiltoniaan (Hamiltonian) van kernspinresonantie (nuclear magnetic resonance, NMR) niet meer van de tijd af: hij wordt −γB_R·S met B_R = B₀(1 − ω/ω₀)ẑ + B₁x̂, dus de beweging van de spin is een precessie (precession) om B_R die met ω rond de z-as wordt meegevoerd. Bij resonantie (resonance) kantelt de spin in een spiraal van de z-as naar het vlak, en een puls die π/(2γB₁) duurt, laat hem in het vlak ronddraaien: de 90°-puls waarop MRI berust. Een systeem van twee deeltjes leeft in het tensorproduct (tensor product) V ⊗ W, opgespannen door de producten eᵢ ⊗ fⱼ, dus dimensies vermenigvuldigen zich; zijn algemene toestanden zijn superposities (superpositions) van producten, de oorsprong van verstrengeling (entanglement). Operatoren van één deeltje worden opgewaardeerd (upgraded) tot T ⊗ 1 of 1 ⊗ S, die commuteren, en de totale S_z van twee spins is S_z ⊗ 1 + 1 ⊗ S_z."
+quiz:
+  - question: "Wat is de hamiltoniaan van kernspinresonantie in het assenstelsel dat meedraait met het radiofrequente veld?"
+    choices: ["$-\\gamma\\vec B_R\\cdot\\vec S$ met $\\vec B_R = B_1\\hat x + B_0(1 - \\omega/\\omega_0)\\hat z$, onafhankelijk van de tijd", "$-\\gamma B_0S_z$", "Dezelfde tijdafhankelijke hamiltoniaan als eerst", "Alleen $\\omega S_z$"]
+    explanation: "De getransformeerde veldterm $M(t)$ heeft tijdsafgeleide nul, dus hij is gelijk aan zijn waarde bij $t = 0$, en die is $S_x$; samen met de extra $\\omega S_z$ geeft dit een constant effectief veld."
+  - question: "Hoe lang moet het radiofrequente veld bij resonantie, $\\omega = \\omega_0$, ingeschakeld blijven om een spin van de z-as naar het xy-vlak te kantelen?"
+    choices: ["$T = \\pi/(2\\gamma B_1)$", "$T = \\pi/(2\\gamma B_0)$", "$T = 2\\pi/\\omega_0$", "$T = \\pi/\\omega$"]
+    explanation: "Bij resonantie is $\\vec B_R = B_1\\hat x$, dus in het roterende assenstelsel draait de spin om de x-as met $\\omega_1 = \\gamma B_1$; een kwartslag vraagt $\\omega_1T = \\pi/2$."
+  - question: "Een deeltje met een 4-dimensionale toestandsruimte en een deeltje met een 10-dimensionale toestandsruimte hebben samen een toestandsruimte met dimensie"
+    choices: ["40", "14", "10", "4"]
+    explanation: "De producten $e_i \\otimes f_j$ vormen een basis, en dat zijn er $4 \\times 10$: in een tensorproduct vermenigvuldigen dimensies zich."
+  - question: "Waarom commuteren $T \\otimes 1$ en $1 \\otimes S$?"
+    choices: ["Elk werkt alleen op zijn eigen factor, dus beide volgorden geven $Tv \\otimes Sw$", "Omdat $T$ en $S$ hermitisch zijn", "Omdat de identiteit met alles commuteert", "In het algemeen commuteren ze niet"]
+    explanation: "Op $v \\otimes w$ geven beide volgorden $Tv \\otimes Sw$, en de producten spannen de ruimte op: operatoren van verschillende deeltjes commuteren."
+flashcards:
+  - front: "Kernspinresonantie in het roterende assenstelsel"
+    back: "Met $\\psi_R = e^{-i\\omega tS_z/\\hbar}\\psi$ is $H_R = -\\gamma\\vec B_R\\cdot\\vec S$ met $\\vec B_R = B_1\\hat x + B_0(1 - \\omega/\\omega_0)\\hat z$, dus $\\psi(t) = e^{i\\omega tS_z/\\hbar}e^{i\\gamma\\vec B_R\\cdot\\vec S\\,t/\\hbar}\\psi(0)$."
+  - front: "De 90°-puls"
+    back: "Bij resonantie kantelt de spin met $\\omega_1 = \\gamma B_1$ van z naar het vlak, terwijl hij met $\\omega_0$ om z draait, een spiraal; een puls met lengte $\\pi/(2\\gamma B_1)$ laat hem in het xy-vlak ronddraaien."
+  - front: "Het tensorproduct V ⊗ W"
+    back: "Lineaire combinaties van $v \\otimes w$ met $(av) \\otimes w = v \\otimes (aw) = a(v \\otimes w)$ en distributieve regels; basis $e_i \\otimes f_j$, dus $\\dim(V \\otimes W) = \\dim V \\cdot \\dim W$."
+  - front: "Totale S_z van twee spins"
+    back: "$S_z^{T} = S_z^{(1)} \\otimes 1 + 1 \\otimes S_z^{(2)}$; op een product van eigentoestanden van $S_z$ geeft hij de som van de twee eigenwaarden."
+leadsTo:
+  - "Verstrengelde toestanden, de Bellbasis, teleportatie en de ongelijkheden van Bell, allemaal gebouwd op het tensorproduct."
+---
+
+Dit college rondt kernspinresonantie af, het laatste voorbeeld van de dynamica van systemen met twee toestanden, en begint dan aan een nieuw onderwerp: toestanden van meer deeltjes en het **tensorproduct** van vectorruimten (vector spaces); zie transcript, pagina's 1–24, aantekeningen hoofdstuk 7, paragraaf 6, en hoofdstuk 8, paragraaf 1. Zwiebach voerde het tensorproduct hier in, een paar weken voordat impulsmomenten (angular momenta) worden opgeteld, zodat de wiskunde dan al vertrouwd is (transcript, pagina 1). (Het materiaal van MIT voor dit college bestaat uit het opgenomen college en de aantekeningen van Zwiebach; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## Het roterende assenstelsel
+
+De opstelling van de vorige keer: een groot statisch veld $B_0$ langs $z$ en een veel kleiner veld $B_1$ dat met hoekfrequentie (angular frequency) $\omega$ met de klok mee draait in het $xy$-vlak (transcript, pagina 1). De spinhamiltoniaan is (transcript, pagina 2)
+
+<Formula label="Hamiltoniaan van kernspinresonantie" tex="H_S(t) = -\gamma\vec B(t)\cdot\vec S = -\gamma\left(B_0S_z + B_1\left(\cos\omega t\,S_x - \sin\omega t\,S_y\right)\right)" cite="reading2" at="eq. (6.24)" />
+
+Hij hangt van de tijd af en commuteert op verschillende tijdstippen niet met zichzelf, dus het enige algemene gereedschap is de tijdgeordende exponentiële functie (time-ordered exponential), een eindeloze reeks die in de praktijk zelden helpt (transcript, pagina 2). Ga in plaats daarvan over op een assenstelsel dat met het veld meedraait, in de hoop dat de hamiltoniaan daar constant is. In een assenstelsel dat met $\omega$ om $z$ draait, lijken stilstaande spins te precesseren, zoals ze zouden doen onder de hamiltoniaan $H_U = \omega S_z$ (transcript, pagina's 2–3). Definieer dus
+
+<Formula label="Toestand in het roterende assenstelsel (rotating frame)" tex="\psi_R(t) = U(t)\,\psi(t), \qquad U(t) = \exp\left(-\frac{i\omega t\,S_z}{\hbar}\right)" cite="reading2" at="eqs. (6.25)–(6.26)" />
+
+Deze keer vond Zwiebach de nieuwe hamiltoniaan op een snellere manier dan in het vorige college. Schrijf $\psi_R(t) = U(t)\,U_S(t)\,\psi(0)$, waarbij $U_S$ de (onbekende) tijdsevolutie (time evolution) onder $H_S$ is. Voor elke tijdsevolutieoperator (time-evolution operator) is de hamiltoniaan $i\hbar\,(dU/dt)\,U^\dagger$; pas je dat toe op het product $UU_S$, dan geeft de afgeleide van $U$ één term en geeft de afgeleide van $U_S$ de operator $H_S$, ingeklemd tussen $U$ en $U^\dagger$ (transcript, pagina's 3–4):
+
+<Formula label="Hamiltoniaan in het roterende assenstelsel" tex="H_R = i\hbar\,\frac{d}{dt}\left(UU_S\right)\left(UU_S\right)^\dagger = H_U + U H_S U^\dagger" cite="reading2" at="eq. (6.28)" />
+
+(Een student merkte op dat de hamiltoniaan van $U$ alleen niet $H_R$ moet heten; Zwiebach was het daarmee eens en noemde hem $H_U$, transcript, pagina 5.) De nieuwe hamiltoniaan is de getransformeerde oude plus de hamiltoniaan van de transformatie.
+
+## De tijdafhankelijkheid verdwijnt
+
+Omdat $S_z$ met $U$ commuteert, komt de term met $B_0$ ongewijzigd door en voegt hij zich bij $\omega S_z$ (transcript, pagina 5):
+
+<Formula label="De overgebleven operator" tex="H_R = \left(\omega - \gamma B_0\right)S_z - \gamma B_1 M(t), \qquad M(t) = e^{-i\omega tS_z/\hbar}\left(\cos\omega t\,S_x - \sin\omega t\,S_y\right)e^{i\omega tS_z/\hbar}" cite="reading2" at="eq. (6.29)" />
+
+In plaats van de exponentiële functies uit te werken, stelde Zwiebach een truc voor die het onthouden waard is: als een operator er ingewikkeld uitziet, neem dan zijn tijdsafgeleide (transcript, pagina 6). Differentiëren van de buitenste exponentiële functies geeft een commutator met $S_z$, via $\frac{d}{dt}\left(e^{tA}Be^{-tA}\right) = e^{tA}[A, B]e^{-tA}$ (transcript, pagina 9), en differentiëren van het middelste deel geeft $-\omega\sin\omega t\,S_x - \omega\cos\omega t\,S_y$. Met $[S_z, S_x] = i\hbar S_y$ en $[S_z, S_y] = -i\hbar S_x$ is de commutatorterm $\omega\cos\omega t\,S_y + \omega\sin\omega t\,S_x$, en die heft de rest precies op (transcript, pagina's 6–7):
+
+<Formula label="M verandert niet" tex="\frac{dM}{dt} = 0 \quad\Longrightarrow\quad M(t) = M(0) = S_x" cite="reading2" at="eqs. (6.30)–(6.31)" />
+
+In het roterende assenstelsel blijft het draaiende veld gewoon langs $x$ staan, waar het bij $t = 0$ was (transcript, pagina's 7–8). Met de Larmorfrequentie (Larmor frequency) $\omega_0 = \gamma B_0$ van het statische veld wordt de hamiltoniaan die van een spin in een constant effectief veld (effective field), zie transcript, pagina's 7–8:
+
+<Formula label="Effectief veld" tex="H_R = -\gamma\vec B_R\cdot\vec S, \qquad \vec B_R = B_1\,\hat x + B_0\left(1 - \frac{\omega}{\omega_0}\right)\hat z" cite="reading2" at="eqs. (6.32)–(6.33)" />
+
+Omdat $H_R$ niet van de tijd afhangt, evolueert $\psi_R$ met $e^{-iH_Rt/\hbar}$, en $\psi_R(0) = \psi(0)$ omdat $U(0) = 1$. De rotatie ongedaan maken geeft de volledige oplossing (transcript, pagina 8):
+
+<Formula label="Volledige oplossing" tex="\psi(t) = \exp\left(\frac{i\omega t\,S_z}{\hbar}\right)\exp\left(\frac{i\gamma\,\vec B_R\cdot\vec S\;t}{\hbar}\right)\psi(0)" cite="reading2" at="eq. (6.36)" />
+
+Op het bord werd het effectieve veld eerst geschreven met de eenheidsvectoren (unit vectors) verwisseld; een student zag het (transcript, pagina 9). Met $B_1 = 0$ vallen de twee exponentiële functies samen tot $e^{i\omega_0tS_z/\hbar}$, gewone precessie om $z$ met de Larmorfrequentie, zoals het hoort (aantekeningen, pagina 19).
+
+## Wat de spin doet
+
+In de praktijk is $B_1 \ll B_0$. Neem een spin die langs $+z$ begint (transcript, pagina 10).
+
+- **Ver van resonantie, $\omega \ll \omega_0$.** Dan is $\vec B_R \approx B_0\hat z + B_1\hat x$, een veld dat vooral langs $z$ wijst en een beetje naar $x$ gekanteld is. De rechter exponentiële functie laat de spin snel precesseren, met ongeveer $\omega_0$, op een smalle kegel om $\vec B_R$; de linker voert de hele kegel langzaam met $\omega$ rond de $z$-as mee (transcript, pagina's 10–11; aantekeningen, vergelijking (6.38)). De spin komt nooit ver van $z$ af.
+- **Bij resonantie, $\omega = \omega_0$.** Het $z$-deel van het effectieve veld verdwijnt en $\vec B_R = B_1\hat x$. In het roterende assenstelsel draait de spin nu om de $x$-as met $\omega_1 = \gamma B_1$ (in negatieve zin, om $-\hat x$, door het minteken in $-\gamma\vec B\cdot\vec S$) en beweegt hij van $z$ naar $y$, terwijl de linker exponentiële functie hem snel om $z$ laat draaien met $\omega_0$. De punt van de spin beschrijft een spiraal omlaag over de bol (transcript, pagina's 11–12; aantekeningen, vergelijking (6.39) en pagina 20).
+
+Natuurkundigen kennen $\omega_0$ en stemmen de radiofrequentie erop af (transcript, pagina 11). Het veld een tijd $T$ ingeschakeld laten met (transcript, pagina 12)
+
+<Formula label="De 90°-puls" tex="\omega_1T = \frac{\pi}{2} \quad\Longrightarrow\quad T = \frac{\pi}{2\gamma B_1}" cite="reading2" at="eq. (6.40)" />
+
+brengt de spin omlaag naar de evenaar. Dan wordt $B_1$ uitgeschakeld, en de spin blijft in het $xy$-vlak om het statische veld draaien. (Zwiebach noemde het eerst een "halve puls" voordat hij uitkwam bij de gebruikelijke naam, de 90°-puls.) De vergelijking van de spiraal vinden bleef over als huiswerkopgave (transcript, pagina 13).
+
+## Beeldvorming met magnetische resonantie
+
+Dit is de techniek achter MRI (magnetic resonance imaging), een van de grote technologische toepassingen van de quantummechanica, waarmee artsen zachte weefsels van elkaar kunnen onderscheiden op een manier die met röntgenstraling (X-rays) niet kan (transcript, pagina 13; aantekeningen, pagina 20). Edward Purcell en Felix Bloch deelden de Nobelprijs van 1952 voor kernspinresonantie, en de eerste MRI-onderzoeken bij mensen vonden plaats in 1977 (aantekeningen, pagina 20).
+
+- **De magneet.** Een typische scanner heeft een $B_0$ van ongeveer 2 tesla (20 000 gauss), van een supergeleidende solenoïde (superconducting solenoid) die met vloeibaar helium (liquid helium) wordt gekoeld. (Het college zegt 3 kelvin; vloeibaar helium kookt bij ongeveer 4,2 kelvin bij atmosferische druk.) "Open" scanners voor patiënten met claustrofobie gebruiken zwakkere velden (transcript, pagina 13; aantekeningen, pagina 21).
+- **Het signaal.** De protonen van de waterstof in water hebben magnetische momenten (magnetic moments), en bij lichaamstemperatuur richt maar een heel klein overschot ervan, in de schatting van Zwiebach van de orde één op een miljoen, zich naar $B_0$, en dat is genoeg (transcript, pagina 14). Een 90°-puls laat ze met $\omega_0$ in het vlak ronddraaien; een draaiende magnetische dipool straalt, en ontvangers vangen een signaal op dat evenredig is met de protondichtheid (proton density), wat weefsels al van elkaar onderscheidt (transcript, pagina 14; aantekeningen, pagina 20).
+- **Twee relaxatietijden (relaxation times).** De rotatie dooft uit met een tijd $T_2$, meestal ruim onder een seconde, door wisselwerkingen tussen spins; de oriëntatie langs $B_0$ herstelt zich met een tijd $T_1$, van de orde van een seconde, door wisselwerkingen met de omringende atomen (transcript, pagina 14; aantekeningen, pagina's 20–21). Deze processen zijn geen evolutie van één spin volgens de vergelijking van Schrödinger; de tijden worden gemeten, niet berekend; tabellen van ($T_1$, $T_2$) voor bekende stoffen helpen bepalen wat je ziet (transcript, pagina's 14–16). (In het college zei Zwiebach dat $T_2$ alleen de witte stof, de grijze stof en het vocht in de hersenen onderscheidt; de aantekeningen schrijven dit toe aan $T_1$, omdat die weefsels ongeveer dezelfde protondichtheid hebben.)
+- **Waar het signaal vandaan komt.** Gradiëntmagneten (gradient magnets), de bron van het luide geklop, laten $B_0$ en dus $\omega_0$ met de plaats (position) variëren, zodat de frequentie van het signaal vertelt waar het vandaan kwam. Er worden resoluties van ongeveer een halve millimeter gehaald (transcript, pagina 15; aantekeningen, pagina 21).
+
+## Toestanden van twee deeltjes
+
+Nu een nieuw onderwerp. Deeltje 1 wordt beschreven door een complexe vectorruimte $V$, met zijn operatoren: plaats, impuls (momentum), spin, hamiltoniaan enzovoort. Deeltje 2 wordt beschreven door een complexe vectorruimte $W$ met zijn eigen operatoren (transcript, pagina 16). Een eerste gok zou het paar beschrijven door een toestand $v$ van het eerste en een toestand $w$ van het tweede deeltje op te sommen. Dat is een mogelijke toestand, maar niet de algemene. Schrijf hem in plaats daarvan als $v \otimes w$, een element van een nieuwe complexe vectorruimte, het **tensorproduct** $V \otimes W$; er wordt niets vermenigvuldigd, het symbool zet de twee vectoren alleen naast elkaar (transcript, pagina 17; aantekeningen, vergelijking (1.1)). Twee regels maken het fysisch (transcript, pagina's 17–19):
+
+<Formula label="Schalen" tex="(av)\otimes w = v\otimes(aw) = a\,(v\otimes w)" cite="reading3" at="eq. (1.2)" />
+
+De amplitude voor één deeltje verdubbelen verdubbelt de amplitude voor het paar, en het getal komt naar buiten zonder complexe conjugatie (complex conjugation). Superposities van één deeltje geven superposities van het paar:
+
+<Formula label="Distributieve regels" tex="(v_1 + v_2)\otimes w = v_1\otimes w + v_2\otimes w, \qquad v\otimes(w_1 + w_2) = v\otimes w_1 + v\otimes w_2" cite="reading3" at="eq. (1.3)" />
+
+Zonder deze regels zouden $\alpha v \otimes w$ en $v \otimes w$ vectoren die niets met elkaar te maken hebben zijn en zou de ruimte veel te groot zijn. (Zwiebach merkte op dat sommige leerboeken het resultaat een "direct product" noemen, wat niet de naam is die wiskundigen ervoor gebruiken, transcript, pagina 18.) Omdat $V \otimes W$ een vectorruimte is, bevat ze ook sommen zoals $\alpha_1\,v_1 \otimes w_1 + \alpha_2\,v_2 \otimes w_2$: deeltje 1 doet het ene terwijl deeltje 2 iets anders doet, **plus** deeltje 1 doet weer iets anders terwijl deeltje 2 ook iets anders doet. Zo'n toestand kun je niet beschrijven door voor elk deeltje een toestand op te geven. Dit is de oorsprong van **verstrengeling**, het onderwerp van het volgende college (transcript, pagina's 18–19; aantekeningen, vergelijking (1.4)).
+
+## Basis en dimensie
+
+Als $e_1, \dots, e_n$ een basis van $V$ is en $f_1, \dots, f_m$ een basis van $W$, dan geeft het ontwikkelen van $v = \sum_i v_ie_i$ en $w = \sum_j w_jf_j$ met de regels hierboven $v \otimes w = \sum_{i,j} v_iw_j\,e_i \otimes f_j$. De $nm$ producten vormen dus een basis (transcript, pagina 20; aantekeningen, vergelijking (1.5)):
+
+<Formula label="Dimensies vermenigvuldigen zich" tex="\dim\left(V\otimes W\right) = \dim V\cdot\dim W" cite="reading3" at="eq. (1.6)" />
+
+Een 4-dimensionale ruimte en een 10-dimensionale ruimte geven een 40-dimensionaal tensorproduct, niet 14: dimensies vermenigvuldigen zich, ze tellen niet op (transcript, pagina 20). Beide factoren, en het product, zijn complexe vectorruimten (transcript, pagina 20).
+
+## Operatoren op het tensorproduct
+
+Als $T$ werkt op $V$ en $S$ op $W$, laat de natuurlijke definitie elk op zijn eigen vector werken (transcript, pagina 21):
+
+<Formula label="Productoperator" tex="\left(T\otimes S\right)\left(v\otimes w\right) = Tv\otimes Sw" cite="reading3" at="eqs. (1.7)–(1.8)" />
+
+Een operator van één deeltje alleen wordt **opgewaardeerd** door hem te combineren met de identiteit (identity) op de andere factor: $T \to T \otimes 1$ en $S \to 1 \otimes S$ (transcript, pagina's 21–22; aantekeningen, vergelijking (1.9)). Werken op $v \otimes w$ in beide volgorden geeft $Tv \otimes Sw$, dus (transcript, pagina 22)
+
+<Formula label="Operatoren van verschillende deeltjes commuteren" tex="\left[\,T\otimes 1,\; 1\otimes S\,\right] = 0" cite="reading3" at="eqs. (1.10)–(1.11)" />
+
+Hierop berust het grootste deel van onze intuïtie over twee deeltjes: ze "weten niets van elkaar". Voor twee deeltjes zonder wisselwerking is de totale hamiltoniaan $H_1 \otimes 1 + 1 \otimes H_2$ (transcript, pagina 22; aantekeningen, vergelijking (1.12)).
+
+## Twee spins
+
+Voor twee spin-$\frac{1}{2}$-deeltjes, elk met basis $|+\rangle$, $|-\rangle$, heeft het tensorproduct de vier basistoestanden (basis states) $|+\rangle\otimes|+\rangle$, $|+\rangle\otimes|-\rangle$, $|-\rangle\otimes|+\rangle$ en $|-\rangle\otimes|-\rangle$: twee spins vormen een 4-dimensionale complexe vectorruimte (transcript, pagina's 22–23; aantekeningen, vergelijking (1.14)). De eerste ket hoort altijd bij deeltje 1 en de tweede bij deeltje 2. De algemene toestand is (transcript, pagina 23)
+
+<Formula label="Algemene toestand van twee spins" tex="\psi = \alpha_1|+\rangle\otimes|+\rangle + \alpha_2|+\rangle\otimes|-\rangle + \alpha_3|-\rangle\otimes|+\rangle + \alpha_4|-\rangle\otimes|-\rangle" cite="reading3" at="eq. (1.15)" />
+
+De totale $z$-component van de spin is niet zomaar "$S_z$ van de ene plus $S_z$ van de andere": het is een nieuwe operator op het tensorproduct, opgebouwd uit de opgewaardeerde operatoren (transcript, pagina 23):
+
+<Formula label="Totale $S_z$" tex="S_z^{T} = S_z^{(1)}\otimes 1 + 1\otimes S_z^{(2)}" cite="reading3" at="eq. (1.16)" />
+
+De eerste term vermenigvuldigt elke component met $\pm\frac{\hbar}{2}$ afhankelijk van de eerste spin, de tweede afhankelijk van de tweede spin. Tel je ze op, dan heffen de gemengde termen elkaar op (transcript, pagina 24):
+
+<Formula label="Totale $S_z$ op de algemene toestand" tex="S_z^{T}\,\psi = \hbar\left(\alpha_1|+\rangle\otimes|+\rangle - \alpha_4|-\rangle\otimes|-\rangle\right)" cite="reading3" at="eqs. (1.17)–(1.18)" />
+
+Een toestand met totale $S_z = 0$ vraagt dus $\alpha_1 = \alpha_4 = 0$. Ook de totale $S_x$ en $S_y$ berekenen bleef over voor het werkcollege (recitation), zie transcript, pagina 24; de aantekeningen doen het en vinden dat alleen de combinatie $|+\rangle|-\rangle - |-\rangle|+\rangle$ langs elke as totale spin nul heeft (aantekeningen, vergelijkingen (1.20)–(1.25)).
+
+## Uitgewerkt voorbeeld
+
+<WorkedExample title="Een 90°-puls in een ziekenhuisscanner, en drie spins">
+<Problem>
+(a) Protonen hebben $\gamma = 2.675 \times 10^{8}$ rad s⁻¹ T⁻¹. Bepaal in een scanner met $B_0 = 2.0$ T de hoekfrequentie $\omega_0$ en de resonantiefrequentie $f_0 = \omega_0/2\pi$. (b) Hoe lang duurt de 90°-puls met een draaiend veld $B_1 = 1.0 \times 10^{-5}$ T, en ongeveer hoeveel omwentelingen om $z$ maakt de spin terwijl hij omlaag spiraalt? (c) Er komt een gradiënt van 10 mT per meter langs $z$ bij. Hoeveel verschilt $f_0$ tussen twee plakken die 0,5 mm uit elkaar liggen? (d) Wat is de dimensie van de toestandsruimte van drie spin-$\frac{1}{2}$-deeltjes?
+</Problem>
+<Step title="(a) Larmorfrequentie">
+$\omega_0 = \gamma B_0 = 2.675 \times 10^{8} \times 2.0 = 5.350 \times 10^{8}$ rad/s, dus $f_0 = 5.350 \times 10^{8}/2\pi \approx 85.1$ MHz, een radiofrequentie.
+</Step>
+<Step title="(b) Lengte van de puls en aantal omwentelingen">
+$\omega_1 = \gamma B_1 = 2.675 \times 10^{8} \times 10^{-5} = 2675$ rad/s, dus $T = \pi/(2\omega_1) = \pi/5350 \approx 5.87 \times 10^{-4}$ s, ongeveer 0,6 ms. In die tijd draait de spin zo'n $f_0T \approx 85.1 \times 10^{6} \times 5.87 \times 10^{-4} \approx 5.0 \times 10^{4}$ keer om $z$: de spiraal heeft ongeveer vijftigduizend windingen.
+</Step>
+<Step title="(c) Ruimtelijke resolutie">
+Het veld verschilt $0.010 \times 0.0005 = 5 \times 10^{-6}$ T tussen de plakken, dus $f_0$ verschilt $\gamma\,\Delta B/2\pi = 2.675 \times 10^{8} \times 5 \times 10^{-6}/2\pi \approx 213$ Hz, zodat een ontvanger die signalen kan onderscheiden die een paar honderd hertz uit elkaar liggen, de twee plakken van elkaar scheidt.
+</Step>
+<Step title="(d) Drie spins">
+Elke spin heeft een 2-dimensionale ruimte, en dimensies vermenigvuldigen zich: $2 \times 2 \times 2 = 8$. Een lijst van drie losse spintoestanden zou maar $2 + 2 + 2 = 6$ componenten nodig hebben; in de extra ruimte passen de verstrengelde toestanden.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- In het assenstelsel dat meedraait met het radiofrequente veld, is $H_R = H_U + UH_SU^\dagger$ tijdonafhankelijk: $H_R = -\gamma\vec B_R\cdot\vec S$ met $\vec B_R = B_1\hat x + B_0(1 - \omega/\omega_0)\hat z$, en $\psi(t) = e^{i\omega tS_z/\hbar}e^{i\gamma\vec B_R\cdot\vec S\,t/\hbar}\psi(0)$.
+- Bij resonantie spiraalt de spin van de $z$-as naar het vlak; een 90°-puls duurt $\pi/(2\gamma B_1)$. MRI leest het signaal van de draaiende protonspins en de relaxatietijden $T_1$ en $T_2$, en gebruikt veldgradiënten om te bepalen waar het vandaan komt.
+- Twee deeltjes leven in $V \otimes W$: lineaire combinaties van $v \otimes w$, waarbij getallen naar buiten komen en distributieve regels gelden. De basis is $e_i \otimes f_j$, dus dimensies vermenigvuldigen zich; superposities van producten maken verstrengeling mogelijk.
+- Operatoren werken als $(T \otimes S)(v \otimes w) = Tv \otimes Sw$; de operatoren van één deeltje worden opgewaardeerd tot $T \otimes 1$ of $1 \otimes S$, en die commuteren. De totale $S_z$ van twee spins is $S_z^{(1)} \otimes 1 + 1 \otimes S_z^{(2)}$.
