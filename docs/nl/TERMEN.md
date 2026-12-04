@@ -4065,7 +4065,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 4. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 6 and Problem Set 1. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4087,3 +4087,17 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | core–cusp problem; cusp | het kern-pieprobleem; de piek (cusp) | | potential-density-pairs |
 | log–log axes; one-parameter family | dubbellogaritmische assen; de familie met één parameter | | potential-density-pairs |
 | "by mistake" | bij vergissing | never "per vergissing" | all |
+| integral of motion; circular frequency (Ω = v_c/r); epicycle frequency; guiding centre | de bewegingsconstante; de omloopfrequentie (never "cirkelfrequentie", which is ω); de epicykelfrequentie; het gidscentrum | | orbits-and-epicycles |
+| Galactic centre; galactic longitude / latitude; proper motion; solid-body rotation | het galactische centrum; de galactische lengte / breedte; de eigenbeweging; starre rotatie | | orbits-and-epicycles |
+| retrograde; post-Newtonian correction; meridional plane; rosette | in tegengestelde zin, dus retrograad; de postnewtoniaanse correctie; het meridiaanvlak; de rozet | | orbits-and-epicycles |
+| "solution / orbit equation for Kepler" (labels) | … voor een Keplerbaan | never "van Kepler" (reads as found by Kepler) | orbits-and-epicycles |
+| velocity moments; streaming term; tracer population; singular isothermal sphere | de snelheidsmomenten; de stromingsterm; een populatie van tracers; de singuliere isotherme bol | | jeans-equations |
+| Jeans mass estimate (plot) | massaschatting (Jeans) | never "massa volgens Jeans"; not de Jeansmassa | jeans-equations |
+| anisotropy parameter (β) "measures that" | de anisotropieparameter meet dat | never "en dat meet de anisotropieparameter" (reversed) | jeans-equations |
+| sky level; pixel scale; bin / binned counts; residuals; foreground star | het hemelniveau; de pixelschaal; de bin / tellingen in bins; de residuen; de voorgrondster | | 8-902-problem-set-1 |
+| cosmic ray (one hit) | een deeltje uit de kosmische straling (cosmic ray) | never "kosmisch deeltje" | 8-902-problem-set-1 |
+| seeing; (well) resolved; scale length; disc galaxy | de vervaging door de atmosfeer (seeing); (goed) opgelost; de schaallengte; het schijfstelsel | | 8-902-problem-set-1 |
+| rest wavelength; velocity width; line width; virial estimate / virial mass | de rustgolflengte; de snelheidsbreedte; de lijnbreedte; de viriaalschatting / de viriaalmassa | | 8-902-problem-set-1 |
+| warped and flared (disc) | kromgetrokken en naar buiten toe dikker | | 8-902-problem-set-1 |
+| scatter by x; uncertain by x | een spreiding van x; een onzekerheid van x | never "spreiden met", "onzeker met" | 8-902-problem-set-1 |
+| arcsec in unit attributes / "mag/arcsec²" | kept as unit symbols; "boogseconden" in prose and labels | | 8-902-problem-set-1 |
