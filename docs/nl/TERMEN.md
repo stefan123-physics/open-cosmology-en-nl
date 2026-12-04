@@ -4065,7 +4065,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 18 and Problem Sets 1 to 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 21 and Problem Sets 1 to 7 (8.902 complete). Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4168,3 +4168,17 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | temperature power spectrum; switch-on function; timing effect | het temperatuurvermogensspectrum; de inschakelfunctie; het timingeffect | | cmb-anisotropies, cmb-cosmological-parameters |
 | Sachs–Wolfe effect / plateau; Sunyaev–Zel'dovich effect | het effect / het plateau van Sachs en Wolfe; het effect van Sunyaev en Zel'dovich (het SZ-effect) | decision 2, no bracket | cmb-anisotropies |
 | the peak (pronoun) | de piek is masculine: hij, hem, zijn | | cmb-cosmological-parameters |
+| relic abundance; hot / cold relic | de relictabundantie; een heet / koud relict | main-list "?" row (relictdichtheid): change request for A | dark-matter-freeze-out |
+| free-streaming; free-streaming length / scale / wavenumber | *free-streaming* (decision 21; first use glossed "het vrij wegstromen van snelle deeltjes"); de *free-streaming*-lengte, -schaal, -golfgetal; plain-text fields "free-streaming-lengte" | main-list "?" row ("het vrij stromen"): change request for A | dark-matter-freeze-out |
+| annihilation / creation rate; annihilation cross section; collision rate | de annihilatiesnelheid / de creatiesnelheid; de werkzame doorsnede voor annihilatie; het aantal botsingen per tijdseenheid | | dark-matter-freeze-out |
+| expansion time; internal states; peculiar momentum; cutoff mass | de uitdijingstijd; de inwendige toestanden; de pekuliaire impuls; de afsnijmassa | | dark-matter-freeze-out |
+| Planck era; grand-unified phase transition; Peccei–Quinn transition; strong CP problem; quark–hadron transition | het Plancktijdperk; een faseovergang van de grote geünificeerde theorie (GUT); een overgang van Peccei en Quinn; het sterke CP-probleem; de overgang van quarks naar hadronen | | dark-matter-freeze-out |
+| deuterium bottleneck | de deuteriumflessenhals (main list, High School) | 8.286 Problem Set 9 has "deuteriumknelpunt": change request for A | big-bang-nucleosynthesis |
+| strong reaction; fiducial value; normalising masses; "standard model" (of cosmology) | de sterke reactie; de referentiewaarde; de normeringsmassa's; het gangbare model | | big-bang-nucleosynthesis, dark-matter-freeze-out |
+| Gunn–Peterson trough / test / optical depth | de trog / de toets / de optische diepte van Gunn en Peterson (decision 2) | main-list row "de Gunn-Petersontrog ?": change request for A | lyman-alpha-forest |
+| dark ages | de donkere eeuwen (TERMEN 8.286 row, never "de donkere periode") | | lyman-alpha-forest |
+| backlights; short-ward / blue-ward; near-zone | de achtergrondlampen; aan de kortegolfkant / aan de blauwe kant; de "nabije zone" | | lyman-alpha-forest |
+| damped Lyman-α system; Lyman-limit system; doublet; line profile; Voigt profile | het gedempte Lyman-α-systeem; het Lymanlimietsysteem; het doublet; het lijnprofiel; het Voigtprofiel | | lyman-alpha-forest |
+| recombination coefficient; epoch of reionization; collisional equilibrium; ionization / recombination timescale | de recombinatiecoëfficiënt; het tijdperk van de reïonisatie; het botsingsevenwicht; de ionisatietijdschaal / de recombinatietijdschaal | | lyman-alpha-forest |
+| photoionization rate Γ (per atom); rates per volume; transmission; filaments; clumps | "de kans per tijdseenheid"; "het aantal … per volume-eenheid en per tijdseenheid"; de doorlating; de filamenten; de klonten | | lyman-alpha-forest |
+| "10s–100s GeV" | tientallen tot honderden GeV (English changed to "Tens to hundreds of GeV": the number check reads "100s" as a century) | | dark-matter-freeze-out |
