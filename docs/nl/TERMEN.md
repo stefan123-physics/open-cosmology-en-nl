@@ -4101,3 +4101,15 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | localized (current, charge) | begrensd | | ideal-magnetic-dipole-current |
 | box function; spike; physical dipole; external field | de blokfunctie; de piek; de fysische dipool; het uitwendige veld | | ideal-magnetic-dipole-current |
 | to align (a moment with a field) | langs het veld richten | never "gelijkrichten" (rectifying a current) | magnetic-dipole-force-torque-maxwell |
+
+## Additions (Account A, 2026-12-04, 8.07 Lecture Notes 14)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| third-last lecture; research talk | het op twee na laatste college; de onderzoekslezing | | wave-equation-group-velocity |
+| second space derivative; crossing time; time slider | de tweede plaatsafgeleide; de oversteektijd; de tijdschuifregelaar | | wave-equation-group-velocity |
+| crest; crests are born and die | de golftop; ontstaan en verdwijnen | | wave-equation-group-velocity |
+| travels at (a speed) | plant zich voort met snelheid / beweegt met de snelheid | never "gaat met c" | electromagnetic-plane-waves-reflection |
+| momentum flux; interface | de impulsstroomdichtheid; het grensvlak | | electromagnetic-plane-waves-reflection |
+| vice versa | en omgekeerd | only for "vice versa"; an inverted field is "omgekeerd" without "en" | electromagnetic-plane-waves-reflection |
+| lenses are coated; slip (on a slide) | lenzen krijgen een antireflectielaag; een verschrijving | | electromagnetic-plane-waves-reflection |
