@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 12 and Problem Sets 1 to 5 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 13 and Problem Sets 1 to 5 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3687,5 +3687,18 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | populations; pump level; amplification; upper / lower level | de bezettingen; het pompniveau; de versterking; het bovenste / onderste niveau | | ionization-rate-two-level-atoms-einstein |
 | dipole operator / interaction / term / perturbation | de dipooloperator / dipoolwisselwerking / dipoolterm / dipoolstoring | | ionization-rate-two-level-atoms-einstein |
 | Planck spectrum; black body | het Planckspectrum; het zwarte lichaam | never "zwarte straler" | ionization-rate-two-level-atoms-einstein |
+| dipole matrix element; dipole selection rules | het dipoolmatrixelement; de selectieregels voor dipoolovergangen | | thermal-transition-rates-einstein-coefficients |
+| Einstein A / B coefficient; Einstein relation | de A-/B-coëfficiënt van Einstein; de relatie van Einstein | | thermal-transition-rates-einstein-coefficients |
+| lifetime / partial lifetimes; decay channel | de levensduur / de partiële levensduren; het vervalkanaal | | thermal-transition-rates-einstein-coefficients |
+| absorption rate | de absorptiekans per tijdseenheid | | thermal-transition-rates-einstein-coefficients |
+| stimulus; weight (plot weighting function); time average | de stimulus (no bracket); de weegfactor; het tijdgemiddelde | | thermal-transition-rates-einstein-coefficients |
+| Kronecker delta; Lyman alpha | de Kroneckerdelta; Lyman-alfa | | thermal-transition-rates-einstein-coefficients |
+| gauge transformation / invariance / function; gauge equivalent | de ijktransformatie / ijkinvariantie / ijkfunctie; ijkequivalent | "de ijk / de ijken" for a gauge | charged-particles-em-fields-gauge-invariance |
+| gauge-invariant operators; physically equivalent | ijkinvariante operatoren; fysisch equivalent | | charged-particles-em-fields-gauge-invariance |
+| vector / scalar potential; curl; velocity operator | de vectorpotentiaal / scalaire potentiaal; de rotatie; de snelheidsoperator | | charged-particles-em-fields-gauge-invariance |
+| Heisenberg equation of motion; Faraday's law | de Heisenbergbewegingsvergelijking; de inductiewet van Faraday | | charged-particles-em-fields-gauge-invariance |
+| canonical momentum | de kanonieke impuls | k, as every Dutch page spells kanoniek; the main-list rows "canonieke impuls" need aligning (change request to Account A) | charged-particles-em-fields-gauge-invariance |
+| Wilson loops; U(1) gauge theory; monopole problem | de Wilsonlussen; de U(1)-ijktheorie; het monopoolprobleem | | charged-particles-em-fields-gauge-invariance |
+| the converse need not hold; acquires a phase | het omgekeerde hoeft niet te gelden; krijgt een fase erbij | never "kan falen", never "verandert met een fase" | charged-particles-em-fields-gauge-invariance |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
