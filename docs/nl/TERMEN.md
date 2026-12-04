@@ -4169,3 +4169,29 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | ampere-metre | ampère maal meter | never "ampèremeter" (an instrument) | 8-07-problem-set-10 |
 | momentum flux; time-averaged quantities; mid-plane | de impulsstroomdichtheid; tijdgemiddelde grootheden; het middenvlak | | 8-07-problem-set-10 |
 | gain (energy) | erbij krijgen | not "winnen" | 8-07-problem-set-10 |
+
+## Additions (Account A, 2026-12-04, 8.08 Chapters I and II)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| Chapter N (8.08 notes); handwritten notes | hoofdstuk N; de handgeschreven aantekeningen | `at=` stays English | canonical-ensemble-free-energy |
+| partition function | de toestandssom | besluit 10, as 8.044 | canonical-ensemble-free-energy |
+| heat bath; ideal heat bath; heat reservoir; thermal contact | het warmtebad; het ideale warmtebad; het warmtereservoir; het thermisch contact | | canonical-ensemble-free-energy |
+| heat capacity; specific heat (Wen's name) | de warmtecapaciteit; de soortelijke warmte (only as Wen's name for it) | | information-equipartition-ideal-gas |
+| Stirling's formula / approximation | de formule van Stirling / de benadering van Stirling | follows the English word | canonical-ensemble-free-energy |
+| flexible chain; link; link length; freely jointed | de flexibele keten; de schakel; de schakellengte; vrij scharnierend | | information-equipartition-ideal-gas |
+| relative extension; rubber-band tension | de relatieve verlenging; de spankracht | | information-equipartition-ideal-gas |
+| logically irreversible; thermal wavelength; level spacing | logisch onomkeerbaar; de thermische golflengte; de niveauafstand | | information-equipartition-ideal-gas |
+| crossover (8.08); crossover temperature | het overgangspunt; de overgangstemperatuur | "de overgang" reads as a phase transition | information-equipartition-ideal-gas |
+| room temperature and pressure | kamertemperatuur en normale druk | | information-equipartition-ideal-gas |
+| van der Waals equation; … equation of state | de vergelijking van Van der Waals; de toestandsvergelijking van Van der Waals | besluit 1; replaces "de vanderwaalsvergelijking (?)" | van-der-waals-equation |
+| van der Waals gas / constants / model / pressure / isotherms | het vanderwaalsgas; de vanderwaalsconstanten; het vanderwaalsmodel; de vanderwaalsdruk; de vanderwaalsisothermen | one lower-case word, as 8.044 | van-der-waals-equation |
+| mean field; mean-field approximation; mean-field theory | het gemiddelde veld; de gemiddeldeveldbenadering; de gemiddeldeveldtheorie | | van-der-waals-equation |
+| Gibbs potential | de Gibbspotentiaal (hij) | Wen's word; same quantity as "de vrije enthalpie van Gibbs" | van-der-waals-phase-transitions |
+| critical point; critical temperature / pressure / volume / isotherm | het kritieke punt; kritisch (de kritische temperatuur …) | as 8.044 | van-der-waals-phase-transitions |
+| wiggle (of an isotherm); kink; well (attractive) | de kronkel; de knik; de put | never "de slinger" (a pendulum) | van-der-waals-phase-transitions |
+| coexist; coexistence line / pressure | coëxisteren; de coëxistentielijn / de coëxistentiedruk | | van-der-waals-phase-transitions |
+| nucleation; supercooled; scaling | de kiemvorming; onderkoeld; het schaalgedrag | | van-der-waals-phase-transitions |
+| Maxwell's equal-area rule; law of corresponding states | de regel van Maxwell voor gelijke oppervlakten; de wet van de overeenstemmende toestanden | | van-der-waals-phase-transitions |
+| cubic (equation); reduced variables; volume jump | de derdegraadsvergelijking; de gereduceerde variabelen; de volumesprong | | van-der-waals-phase-transitions |
+| excluded volume; hard core; hard balls; Lennard-Jones potential | het uitgesloten volume; de harde kern; de harde bollen; de Lennard-Jonespotentiaal | | van-der-waals-equation |
