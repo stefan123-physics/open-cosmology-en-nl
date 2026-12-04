@@ -4185,7 +4185,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, Ferreras)
 
-Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 3.2, 3.4 and Practice Set 1. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
+Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 3.2, 3.4, 3.5 and Practice Set 1. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4222,3 +4222,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | triaxiality; oblate / prolate; axis ratios; log-normal; ellipsoidal collapse; double power law | de triaxialiteit; oblaat / prolaat; de asverhoudingen; lognormaal; de ellipsoïdale ineenstorting; de dubbele machtswet | | dark-matter-halos |
 | island universes; nodes; stellar disc; two-body encounters; peak of a distribution | eilandheelallen; knooppunten; de sterrenschijf; ontmoetingen tussen twee deeltjes; het maximum (never "piek", which means cusp here) | | dark-matter-halos |
 | half-mass / half-light radius; dwarf spheroidal galaxy; ultra-faint dwarfs; anisotropy-free (estimator) | de halfmassastraal / de halflichtstraal; het sferoïdale dwergstelsel; ultrazwakke dwergstelsels; "die niet van de anisotropie afhangt" / "onafhankelijk van de anisotropie" (never "zonder anisotropie", which means isotropic) | | core-cusp-problem |
+| Lane–Emden equation; polytropic equation of state | de vergelijking van Lane en Emden (decision 2); de polytrope toestandsvergelijking | main-list row "de Lane-Emdenvergelijking ?": change request for A | halo-substructure |
+| resolution limit; gravitational softening; virial density contrast; minimum halo mass; sampling limits | de resolutiegrens; de gravitationele verzachting; het viriale dichtheidscontrast; de minimale halomassa; de bemonsteringsgrenzen | | halo-substructure |
+| dark galaxies / subhalos; colour–magnitude diagrams; closed solution | donkere stelsels / subhalo's; kleur-magnitudediagrammen; een oplossing in gesloten vorm | | halo-substructure |
+| missing satellites problem; too big to fail | het probleem van de ontbrekende satellieten; *too big to fail* (glossed letterlijk "te groot om te mislukken"), het "too big to fail"-probleem | | halo-substructure |
