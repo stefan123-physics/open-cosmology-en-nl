@@ -3424,7 +3424,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 |---|---|---|---|
 | matrix space | de matrixruimte | | matrix-spaces-rank-one |
 | connected graph / incidence matrix / loop current | de samenhangende graaf / de incidentiematrix / de lusstroom | network loop "de lus" as in 8.02 | graphs-networks-incidence-matrices |
-| conductance | de geleidingswaarde | provisional: owner to decide (alternative "de geleidbaarheid", with conductivity then "de soortelijke geleidbaarheid") | graphs-networks-incidence-matrices |
+| conductance | de geleidingswaarde | settled 2026-12-04 (owner left it to Account A): "de geleidbaarheid" stays conductivity | graphs-networks-incidence-matrices |
 | current source | de stroombron | | graphs-networks-incidence-matrices |
 | orthogonal complement | het orthogonale complement | inflected, everywhere | orthogonal-vectors-and-subspaces |
 | fundamental theorem of linear algebra | de hoofdstelling van de lineaire algebra | | orthogonal-vectors-and-subspaces |
@@ -3767,7 +3767,7 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 
 | English | Dutch | Note | First page |
 |---|---|---|---|
-| the potential (pronoun) | de potentiaal: hij / zijn / hem | masculine on the 8.07 pages; older 8.02 pages mix "ze" | method-of-images-uniqueness |
+| the potential (pronoun) | de potentiaal: hij / zijn / hem | settled 2026-12-04 for every Dutch page (owner left it to Account A); the few "ze/haar" were changed | method-of-images-uniqueness |
 | the term; the sine (pronoun) | hij / zijn | | separation-of-variables-cartesian |
 | separation of variables; separation constant | het scheiden van variabelen; de scheidingsconstante | | separation-of-variables-cartesian |
 | leading term | de hoofdterm | never "hoofdvorm" | 8-07-problem-set-3 |
