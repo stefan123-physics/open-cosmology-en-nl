@@ -1,0 +1,124 @@
+---
+translatedFrom: "f3c5a28db9d6"
+status: reviewed
+title: "Hoe kleine rimpelingen groeien: de lineaire storingstheorie"
+summary: Voeg een klein dichtheidscontrast (density contrast) δ toe aan het gladde, uitdijende heelal en volg het met de vergelijkingen van de vloeistofdynamica (fluid dynamics) en de zwaartekracht (gravity). Rimpelingen die groter zijn dan de Jeanslengte (Jeans length), groeien evenredig met a in het materietijdperk (matter era) en met a² in het stralingstijdperk (radiation era), terwijl kleinere alleen oscilleren.
+quiz:
+  - question: "Wat is het dichtheidscontrast δ?"
+    choices: ["De dichtheid van donkere materie", "$\\delta = (\\rho - \\bar\\rho)/\\bar\\rho$, het relatieve overschot ten opzichte van de gladde achtergronddichtheid", "De Hubbleparameter", "De temperatuur van de CMB"]
+    explanation: "δ = 0 betekent een gemiddelde dichtheid; δ > 0 een overdicht gebied."
+  - question: "Wat stelt in $\\ddot\\delta + 2H\\dot\\delta = 4\\pi G\\bar\\rho\\,\\delta + v_s^2\\nabla^2\\delta/a^2$ de term $2H\\dot\\delta$ voor?"
+    choices: ["Druk", "Hubblewrijving: de uitdijing remt de groei af", "Zwaartekracht", "Straling"]
+    explanation: "In een statische achtergrond (H = 0) zou hij verdwijnen en zou de groei exponentieel zijn."
+  - question: "Welke storingen groeien?"
+    choices: ["Allemaal", "Die met een golflengte groter dan de Jeanslengte, waar de zwaartekracht het wint van de druk", "Alleen die kleiner dan de Jeanslengte", "Geen enkele in een uitdijend heelal"]
+    explanation: "Onder $\\lambda_J$ wint de druk en oscilleert de storing als een geluidsgolf."
+  - question: "Hoe hangt de groeiende mode af van de schaalfactor in een vlak heelal dat door materie wordt gedomineerd?"
+    choices: ["$\\delta \\propto a^2$", "$\\delta \\propto a$", "$\\delta \\propto e^{Ht}$", "$\\delta$ is constant"]
+    explanation: "Met $\\delta \\propto t^n$ vind je $n = 2/3$ (of de afnemende $-1$), en $a \\propto t^{2/3}$, dus $\\delta \\propto a$."
+flashcards:
+  - front: "Dichtheidscontrast"
+    back: "$\\delta = \\dfrac{\\rho - \\bar\\rho}{\\bar\\rho}$"
+  - front: "Groeivergelijking (niet-relativistisch, Fouriermode)"
+    back: "$\\ddot{\\hat\\delta} + 2H\\dot{\\hat\\delta} = \\hat\\delta\\left(4\\pi G\\bar\\rho - \\dfrac{v_s^2k^2}{a^2}\\right)$"
+  - front: "Jeanslengte"
+    back: "$\\lambda_J = 2\\pi/\\tilde k_J \\propto v_s/\\sqrt{\\pi G\\bar\\rho}$: grotere storingen groeien, kleinere oscilleren"
+  - front: "Groeiende modes (Ω = 1)"
+    back: "Materietijdperk: $\\delta \\propto t^{2/3} \\propto a$. Stralingstijdperk: $\\delta \\propto t \\propto a^2$."
+leadsTo:
+  - "Waarom gewone materie op zichzelf de structuur die we zien niet kan laten groeien, en waarom koude donkere materie nodig is."
+---
+
+De dynamica van 8.286 ging uit van een glad heelal: ze verklaarde waar de rimpelingen vandaan komen, niet hoe ze groeien. De CMB (kosmische achtergrondstraling) laat rimpelingen zien van ongeveer één deel op $10^5$, en vandaag zit het heelal vol sterrenstelsels en clusters. Deze pagina begint een korte reeks die gebaseerd is op de collegeaantekeningen van **MIT 8.902 Astrophysics II** (prof. Mark Vogelsberger, najaar 2023). Die aantekeningen voegen kleine storingen (perturbations) toe aan de gladde kosmologie en volgen hun groei. Anders dan bij 8.286 bestaat de bron hier uit geschreven aantekeningen met genummerde vergelijkingen, en daarnaar verwijzen de bronvermeldingen hieronder.
+
+## De ingrediënten
+
+De aantekeningen bij college 13 beginnen halverwege een overzicht van de kosmische geschiedenis, met een tijdlijn van NASA/WMAP uit het publieke domein: de vroegste fasen zijn ondoorzichtig voor fotonen, de latere doorzichtig en in principe waarneembaar. Op vroege tijdstippen bevat het heelal **materie**, namelijk donkere materie (dark matter) en baryonen, en **straling** (radiation); de kosmologische constante (cosmological constant) en de kromming (curvature) spelen nog geen rol.
+
+Niet-relativistische materie gehoorzaamt aan de vergelijkingen van een zelfgraviterende vloeistof (self-gravitating fluid):
+
+<Formula label="Vloeistofvergelijkingen voor niet-relativistische materie" tex="\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\vec v) = 0, \qquad \frac{\partial\vec v}{\partial t} + (\vec v\cdot\nabla)\vec v = -\frac{\nabla p}{\rho} - \nabla\phi, \qquad \nabla^2\phi = 4\pi G\rho" cite="reading1" at="eq. (376), p. 82" />
+
+Dit zijn de continuïteitsvergelijking (continuity equation), de impulsvergelijking (momentum equation), ook de vergelijking van Euler genoemd, en de vergelijking van Poisson (Poisson's equation). [De aantekeningen schrijven $+\nabla\phi$ in de impulsvergelijking, hier en in vergelijking (377); met $\nabla^2\phi = 4\pi G\rho$ is de zwaartekracht per massa-eenheid $-\nabla\phi$, zoals hier.] Voor straling telt de druk (pressure) mee naast de dichtheid: $\rho$ wordt $\rho + p/c^2$ in de continuïteitsvergelijking en de impulsvergelijking, en $\rho + 3p/c^2$ in de vergelijking van Poisson, met $p = \rho c^2/3$ voor zuivere straling (vergelijking 377).
+
+Enkele waarschuwingen uit de aantekeningen. Donkere materie is **botsingsloos** (collisionless): ze gehoorzaamt eigenlijk aan de botsingsloze vergelijking van Boltzmann (collisionless Boltzmann equation), en de vloeistofvergelijkingen gelden alleen voor haar gemiddelden, de vergelijkingen van Jeans (Jeans equations). Er is in een punt niet één enkele snelheid, omdat stromen van deeltjes elkaar kunnen kruisen. Toch geeft de beschrijving als vloeistof de juiste groei op grote schalen, waar de druk, of de snelheidsdispersie (velocity dispersion), verwaarloosd kan worden.
+
+## De storingsvergelijking
+
+Schrijf de dichtheid als een gladde achtergrond $\bar\rho$ plus een klein **dichtheidscontrast**
+
+<Formula label="Dichtheidscontrast" tex="\delta = \frac{\Delta\rho}{\bar\rho} = \frac{\rho - \bar\rho}{\bar\rho}" cite="reading1" at="eq. (378), p. 83" />
+
+Lineariseer je de vloeistofvergelijkingen in een uitdijende achtergrond, met meebewegende coördinaten (comoving coordinates) $\vec x$, waarbij de fysische plaats $\vec r = a\vec x$ is, dan krijg je
+
+<Formula label="Storingsvergelijkingen" tex="\ddot\delta + 2H\dot\delta = 4\pi G\bar\rho\,\delta + \frac{v_s^2\nabla^2\delta}{a^2} \quad\text{(niet-relativistisch)}, \qquad \ddot\delta + 2H\dot\delta = \frac{32\pi}{3}G\bar\rho\,\delta + \frac{v_s^2\nabla^2\delta}{a^2} \quad\text{(relativistisch)}" cite="reading1" at="eq. (379), p. 83" />
+
+waarin $v_s$ de geluidssnelheid (sound speed) $c_s$ is voor baryonen, de snelheidsdispersie $\sigma$ voor donkere materie, en $c/\sqrt3$ voor straling (vergelijking 380). Elke term heeft een betekenis: de **zwaartekracht** ($4\pi G\bar\rho\,\delta$) laat overdichtheden (overdensities) groeien; de **druk** ($v_s^2\nabla^2\delta$) werkt dat tegen; en de **Hubblewrijving** (Hubble drag), de term $2H\dot\delta$ van de uitdijing, remt alles af.
+
+Splits je $\delta$ in Fouriermodes (Fourier modes) $\hat\delta(\vec k, t)$ met het meebewegende golfgetal (comoving wavenumber) $k$ (vergelijking 381), dan verandert $\nabla^2$ in $-k^2$:
+
+<Formula label="Vergelijking voor één Fouriermode" tex="\ddot{\hat\delta} + 2H\dot{\hat\delta} = \hat\delta\left(4\pi G\bar\rho - \frac{v_s^2k^2}{a^2}\right) \quad\text{(niet-relativistisch)}" cite="reading1" at="eq. (382), p. 84" />
+
+met $\frac{32\pi}{3}G\bar\rho$ in plaats van $4\pi G\bar\rho$ voor straling. [Vergelijking (381) van de aantekeningen schrijft $\hat\delta(\vec k, \delta)$; bedoeld is $\hat\delta(\vec k, t)$.]
+
+## De Jeanslengte
+
+In een statische achtergrond ($H = 0$) is de vergelijking $\ddot{\hat\delta} + \omega_0^2\hat\delta = 0$ met $\omega_0^2 = v_s^2k^2/a^2 - 4\pi G\bar\rho$ (vergelijkingen 383–384). Als $\omega_0^2 > 0$, **oscilleert** de mode (een geluidsgolf); als $\omega_0^2 < 0$, **groeit** ze. Met het fysische golfgetal (physical wavenumber) $\tilde k = k/a$ ligt de grens bij
+
+<Formula label="Jeanslengte" tex="\tilde k_J = \frac{2\sqrt{\pi G\bar\rho}}{v_s}, \qquad \lambda_J = \frac{2\pi}{\tilde k_J} = \frac{\pi\,v_s}{\sqrt{\pi G\bar\rho}} \propto \frac{v_s}{\sqrt{\pi G\bar\rho}}" cite="reading1" at="eqs. (385)–(386), p. 84" />
+
+(voor straling $\sqrt{32/3}\,\sqrt{\pi G\bar\rho}/v_s$). Storingen die **groter** zijn dan de Jeanslengte $\lambda_J$, storten ineen onder de zwaartekracht; kleinere worden door de druk tegengehouden en oscilleren. (De expliciete vorm $\pi v_s/\sqrt{\pi G\bar\rho}$ is een eigen stap van deze pagina; de aantekeningen geven de evenredigheid.) De bijbehorende massa is de **Jeansmassa** (Jeans mass), $M_J = \frac{4}{3}\pi\bar\rho\lambda_J^3$ (aantekeningen, pagina 85).
+
+## Groei in een uitdijend heelal
+
+Op schalen ruim boven $\lambda_J$ kan de drukterm worden weggelaten. Voor een vlak heelal is $\bar\rho$ de kritieke dichtheid (critical density) $3H^2/8\pi G$ (vergelijking 388), dus
+
+<Formula label="Groeivergelijkingen voor $\Omega = 1$" tex="\ddot{\hat\delta} + 2H\dot{\hat\delta} = \frac{3}{2}H^2\hat\delta \quad\text{(materiegedomineerd)}, \qquad \ddot{\hat\delta} + 2H\dot{\hat\delta} = 4H^2\hat\delta \quad\text{(stralingsgedomineerd)}" cite="reading1" at="eq. (389), p. 85" />
+
+met $H = 2/(3t)$ in het materietijdperk en $H = 1/(2t)$ in het stralingstijdperk (vergelijking 390). Probeer $\hat\delta \propto t^n$:
+
+<Formula label="Oplossingen in de vorm van een machtswet (power law)" tex="n^2 + \frac{n}{3} - \frac{2}{3} = 0 \;\Rightarrow\; n = -1,\ \tfrac{2}{3} \quad\text{(materie)}, \qquad n^2 - 1 = 0 \;\Rightarrow\; n = -1,\ +1 \quad\text{(straling)}" cite="reading1" at="eqs. (391)–(392), p. 85" />
+
+De oplossingen met $n = -1$ zijn **afnemende modes** (decaying modes), die wegsterven en er niet toe doen. De **groeiende modes** (growing modes) geven
+
+<Formula label="Groeiende modes" tex="\hat\delta \propto \begin{cases} a & \text{materiegedomineerd} \\ a^2 & \text{stralingsgedomineerd} \end{cases}" cite="reading1" at="eq. (393), p. 85" />
+
+omdat respectievelijk $a \propto t^{2/3}$ en $a \propto t^{1/2}$. In het algemeen schrijf je $\delta = D\,\delta_0$ met de **groeifactor** (growth factor) $D$, genormeerd op $D = 1$ vandaag. Let op het opvallende contrast met een statisch heelal: daar groeit de gravitationele instabiliteit (gravitational instability) **exponentieel**; in een uitdijend heelal beperkt de Hubblewrijving haar tot een **machtswet**.
+
+<Plot
+  variable="x"
+  domain={[0.2, 5]}
+  range={[0, 4]}
+  xLabel="tijd t (willekeurige eenheden)"
+  yLabel="dichtheidscontrast δ (willekeurige eenheden)"
+  curves={[
+    { expr: "A*x^(2/3) + B/x", label: "groeiende + afnemende mode" },
+    { expr: "A*x^(2/3)", label: "groeiende mode alleen, ∝ t^(2/3) ∝ a", dash: true }
+  ]}
+  params={{ A: { value: 1, min: 0.2, max: 2, step: 0.05, label: "A" }, B: { value: 0.5, min: 0, max: 1, step: 0.05, label: "B" } }}
+  caption="Berekend uit de twee machtswetoplossingen in het materietijdperk, $\delta = A\,t^{2/3} + B\,t^{-1}$. Welke combinatie de beginvoorwaarden ook geven, de afnemende mode ($B$) dooft uit en de groeiende mode, evenredig met de schaalfactor (scale factor), gaat al snel overheersen."
+/>
+
+<WorkedExample title="Exponentiële groei tegenover groei als machtswet">
+<Problem>
+In een statisch medium met $\omega_0^2 = -4\pi G\bar\rho$ (geen druk) groeit een storing als $e^{t/\tau}$ met $\tau = 1/\sqrt{4\pi G\bar\rho}$. In een vlak heelal dat door materie wordt gedomineerd, groeit ze als $t^{2/3}$. Vergelijk de groei in de tijd van $t_1$ tot $8t_1$, en neem voor het statische geval $\bar\rho$ bij $t_1$. (Gebruik $\bar\rho = 1/(6\pi Gt^2)$ voor het materietijdperk.)
+</Problem>
+<Step title="De statische tijdschaal">
+Bij $t_1$: $4\pi G\bar\rho = 4\pi G/(6\pi Gt_1^2) = 2/(3t_1^2)$, dus $\tau = t_1\sqrt{3/2} = 1.22\,t_1$.
+</Step>
+<Step title="Statische groei">
+Over een tijdsduur van $7t_1$: $e^{7/1.22} = e^{5.72} \approx 300$.
+</Step>
+<Step title="Uitdijend heelal">
+$(8t_1/t_1)^{2/3} = 8^{2/3} = 4$. De schaalfactor groeit met dezelfde factor 4, en δ ook.
+</Step>
+<Step title="De les">
+De uitdijing brengt de groei terug van een factor van ~300 naar 4. Deze langzame groei als machtswet is de reden dat de rimpelingen een voorsprong nodig hebben, het onderwerp van de volgende pagina.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Een storing wordt beschreven door haar dichtheidscontrast $\delta = (\rho - \bar\rho)/\bar\rho$; het lineariseren van de vloeistofvergelijkingen geeft $\ddot\delta + 2H\dot\delta = 4\pi G\bar\rho\,\delta + v_s^2\nabla^2\delta/a^2$ (met $\frac{32\pi}{3}G\bar\rho$ voor straling).
+- De zwaartekracht drijft de groei aan, de druk werkt die tegen, en de Hubblewrijving remt die af. Modes die groter zijn dan de Jeanslengte $\lambda_J \propto v_s/\sqrt{\pi G\bar\rho}$, groeien; kleinere oscilleren.
+- Als je de druk verwaarloost, is de groeiende mode $\delta \propto a$ in het materietijdperk en $\delta \propto a^2$ in het stralingstijdperk: machtswetten, geen exponentiële functies. Je schrijft $\delta = D\delta_0$ met de groeifactor $D$.

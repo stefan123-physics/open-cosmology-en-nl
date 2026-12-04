@@ -4065,7 +4065,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, 8.902)
 
-8.902 Astrophysics II (Year V), Lessons 1 to 11 and Problem Sets 1 to 4 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+8.902 Astrophysics II (Year V), Lessons 1 to 13 and Problem Sets 1 to 4 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -4134,3 +4134,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | proper size; proper path length; proper number density; "in proper units" | de eigengrootte; de eigenweglengte; de aantaldichtheid per eigenvolume; als je met eigengrootheden rekent | | 8-902-problem-set-4 |
 | horizon mass; logarithmic slope; trapezoid rule | de horizonmassa; de logaritmische helling; de trapeziumregel | | 8-902-problem-set-4 |
 | the nearer / farther galaxy | het dichterbij gelegen / het verder weg gelegen stelsel | never "het dichtere stelsel" (= denser) | 8-902-problem-set-4 |
+| Hubble drag; slow roll; slow-roll parameters; reheating; e-folds | de Hubblewrijving; *slow roll* (waarin het veld langzaam afrolt); de slow-rollparameters; *reheating* (het opnieuw verhitten van het heelal); de e-voudigingen | decision 21 italics | inflation-scalar-field |
+| fine-tuning problem; comoving Hubble length; friction term; Lagrangian density | het probleem van fijnafstemming; de meebewegende Hubblelengte; de wrijvingsterm; de lagrangiaandichtheid | | inflation-scalar-field |
+| self-gravitating fluid; momentum equation; overdensities; Fourier modes; decaying modes | een zelfgraviterende vloeistof; de impulsvergelijking; de overdichtheden; de Fouriermodes; de afnemende modes | in cosmology "vloeistof" (main list), not the 18.02 "fluïdum" rule | linear-perturbations |
+| matter era; Fall 2023 | het materietijdperk; najaar 2023 | never "herfst 2023" | linear-perturbations |
