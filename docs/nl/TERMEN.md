@@ -4568,3 +4568,15 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | second-quantized description; annihilation operator | de beschrijving in tweede quantisatie; de annihilatieoperator |
 | raising and lowering operators; density operator | de verhogings- en verlagingsoperatoren; de dichtheidsoperator |
 | superfluid (noun); brane | de supervloeistof (never "het superfluïdum"); de braan |
+| negative temperature; inverse temperature (β) | de negatieve temperatuur (never "een temperatuur onder nul"); de inverse temperatuur |
+| ensemble reading / time reading | de ensemblelezing / de tijdlezing |
+| solid angle; Sackur–Tetrode entropy | de ruimtehoek; de entropie van Sackur en Tetrode |
+| bulk term (cut-off part growing with the system) | de volumeterm |
+| soft / sharp cut-off | de zachte / scherpe afsnijding |
+| Casimir force / effect | de Casimirkracht / het Casimireffect |
+| brane picture; bare energy | het braanbeeld; de kale energie (as de kale massa) |
+| density-density interaction | de dichtheid-dichtheidwisselwerking |
+| lone boson; definite (number, momentum) | een enkel boson (never "eenzaam"); welbepaald |
+| phase rotation | de fasedraaiing (never "faserotatie") |
+| smooth crossover (no phase transition) | de geleidelijke overgang (a crossover point stays "het overgangspunt") |
+| Nambu–Goldstone theorem / modes; would-be Goldstone modes | de stelling van Nambu en Goldstone / de Nambu-Goldstonemodes; de modes die Goldstonemodes zouden zijn |
