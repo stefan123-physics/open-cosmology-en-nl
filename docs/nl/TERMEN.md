@@ -4255,7 +4255,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 
 ## Additions (Account B, 2026-12-04, 8.962)
 
-8.962 General Relativity (Year V), Lectures 1 to 9. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
+8.962 General Relativity (Year V), Lectures 1 to 10 and Problem Set 1. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4300,3 +4300,13 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | inverse-square field; leading description; reparameterisation; (affine parameters) tick uniformly; extremal aging | het omgekeerd kwadratische veld (no hyphen, no bracket); de beschrijving in eerste benadering; de herparametrisering; lopen gelijkmatig op; de extremale veroudering | | geodesic-equation-tensor-densities |
 | null paths; massive particle; qibla; advanced books | lichtachtige paden; een deeltje met massa; "de richting naar Mekka (de qibla)"; boeken op een hoger niveau | | geodesic-equation-tensor-densities |
 | (transport) depends on the path because of curvature | "hangt van het pad af, vanwege de kromming" (never "vanwege de kromming van het pad") | review error | geodesic-equation-tensor-densities |
+| clarification sheet; "with c restored"; "the dots are matrix products"; Lorentz boost | het verduidelijkingsblad; "met $c$ weer ingevoerd"; "De puntjes in de formule staan voor matrixproducten"; de Lorentz-*boost* (Lorentz boost) at first use, then plain boost(s) | | 8-962-problem-set-1 |
+| timelike unit 4-vector; number-flux vector; corners (of a matrix); off-diagonal entries; sense of rotation | tijdachtige eenheids-4-vector; de deeltjesstroomvector; de hoekelementen; de elementen buiten de diagonaal; de draaizin | | 8-962-problem-set-1 |
+| cutoff; GZK cutoff; threshold condition; blob; showers; recoil; half-angle formulas; cross product | de afsnijding; "de afsnijding van Greisen, Zatsepin en Kuzmin (de GZK-afsnijding)"; de drempelvoorwaarde; de klont; de deeltjeslawines; de terugslag; de halvehoekformules; het uitproduct (cross product only; outer product stays het tensorproduct) | | 8-962-problem-set-1 |
+| keep (components); before the collision; the same argument; for any two vectors | behouden; "vóór de botsing" (accent, never "voor"); "Dezelfde redenering"; "voor willekeurige vectoren" | review finding | 8-962-problem-set-1 |
+| degrees (Answer unit) | unit="graden", as on the Dutch 8.03, 8.033 and 8.04 sets | | 8-962-problem-set-1 |
+| conserved momenta; momentum form; time–time term; smaller by factors of v/c; coordinate time; weak-field limit | behouden impulsen; de impulsvorm; de tijd-tijdterm; "met factoren $v/c$ onderdrukt"; de coördinaattijd; de limiet van een zwak veld | | conserved-momenta-riemann-tensor |
+| angle excess; geodesic triangle; Gauss–Bonnet theorem; turning angle; coordinate parallelogram; non-tensorial; nonlinearity | het hoekoverschot; de geodetische driehoek; de stelling van Gauss en Bonnet; de draaihoek; het coördinatenparallellogram; niet-tensorieel; de niet-lineariteit | | conserved-momenta-riemann-tensor |
+| review article; future PhD supervisor; first edition; pedant; bulge; precession of the equinoxes | het overzichtsartikel; zijn latere promotor; de eerste druk; de muggenzifter; de uitstulping; de precessie van de equinoxen | | conserved-momenta-riemann-tensor |
+| radius of curvature; spatial sections; Robertson–Walker universe; three-sphere | de kromtestraal; de ruimtelijke doorsneden; "een heelal met de metriek van Robertson en Walker"; de driesfeer where the English spells "three" (3-sfeer where it has the digit) | | conserved-momenta-riemann-tensor |
+| survives the limit; world line; contractions | "blijft … geldig in de limiet" (never "overleeft"); de wereldlijn (world line) and de contractie (contraction) keep their first-use brackets on every page | review finding | conserved-momenta-riemann-tensor |
