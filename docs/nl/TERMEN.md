@@ -4476,3 +4476,24 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | resolution limit; gravitational softening; virial density contrast; minimum halo mass; sampling limits | de resolutiegrens; de gravitationele verzachting; het viriale dichtheidscontrast; de minimale halomassa; de bemonsteringsgrenzen | | halo-substructure |
 | dark galaxies / subhalos; colour–magnitude diagrams; closed solution | donkere stelsels / subhalo's; kleur-magnitudediagrammen; een oplossing in gesloten vorm | | halo-substructure |
 | missing satellites problem; too big to fail | het probleem van de ontbrekende satellieten; *too big to fail* (glossed letterlijk "te groot om te mislukken"), het "too big to fail"-probleem | | halo-substructure |
+
+## Additions (Account A, 2026-12-04, 8.08 Chapter 7.5 and Problem Set 8)
+
+| English | Dutch |
+|---|---|
+| superflow | de superfluïde stroming (never "superstroming") |
+| superfluidity; superfluid velocity | de superfluïditeit; de superfluïde snelheid |
+| solid-body rotation | de draaiing als een star lichaam ("de rotatie" stays for the curl) |
+| vortex; vortices; vortex core | vortex (no bracket); vortices; de vortexkern |
+| quantum (quanta) of circulation; circulation | het circulatiequantum (de circulatiequanta); de circulatie |
+| winding number; topological defect; line defect | het windingsgetal; het topologische defect; het lijndefect |
+| Bose condensate; condensate density | het Bosecondensaat; de condensaatdichtheid |
+| Ginzburg–Landau free energy | de Ginzburg-Landauvrije energie (as de Ginzburg-Landautheorie) |
+| Mexican hat; U(1) symmetry; gauge symmetry | de Mexicaanse hoed; de U(1)-symmetrie (plain text); de ijksymmetrie |
+| lambda peak; roton minimum | de lambdapiek; het rotonminimum |
+| Thomas–Fermi approximation | de benadering van Thomas en Fermi (besluit 2) |
+| harmonic trap | de harmonische val (hij) |
+| interaction strength | de wisselwerkingssterkte |
+| root-mean-square radius; peak density | de wortel uit het gemiddelde kwadraat van de straal; de piekdichtheid |
+| bulk density (far from a vortex) | de gewone dichtheid ver van de vortex (never "de dichtheid van het inwendige") |
+| potential well; Laplacian | de potentiaalput; de laplaciaan (bracket at first use) |
