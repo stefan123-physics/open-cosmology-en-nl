@@ -3708,6 +3708,23 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | relative position | de relatieve plaats | | hydrogen-atom |
 | peel off (a factor) | afpellen | | hydrogen-atom |
 
+## Additions (Account A, 2026-12-04, 8.04 Lectures 23b and 24 and Problem Set 10)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| Rydberg atom; virial theorem | het Rydbergatoom; de viriaalstelling | | rydberg-atoms-virial-theorem |
+| the bracket (a bracketed factor in a formula) | de factor tussen haakjes | never "de haak" | rydberg-atoms-virial-theorem |
+| loosely bound | zwak gebonden | not "los gebonden" | rydberg-atoms-virial-theorem |
+| radio recombination lines; H II regions | de radiorecombinatielijnen; H II-gebieden | | rydberg-atoms-virial-theorem |
+| Jensen's inequality; interstellar gas | de ongelijkheid van Jensen; het interstellaire gas | | rydberg-atoms-virial-theorem |
+| semi-major axis; focus (of an ellipse) | de halve lange as; het brandpunt | | hydrogen-orbits-turning-points |
+| spin up / spin down; precesses | spin omhoog / omlaag; precesseert | | simplest-quantum-system-spin |
+| Bell inequalities; conjugate transpose | de ongelijkheden van Bell; de geconjugeerde getransponeerde | | simplest-quantum-system-spin |
+| a flip (of a spin) | het omklappen | not "een omklap" | simplest-quantum-system-spin |
+| overall constant (factor) | de constante factor | | 8-04-problem-set-10 |
+| hard wall; centre of mass | de harde wand; het massamiddelpunt | | 8-04-problem-set-10 |
+| unit-free (also in labels) | zonder eenheid | repeats the rule above | hydrogen-orbits-turning-points |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
