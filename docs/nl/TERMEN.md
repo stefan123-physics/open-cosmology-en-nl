@@ -3798,6 +3798,20 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | latitude; equatorial plane; lopsided | de breedtegraad; het equatorvlak; scheef verdeeld | | separation-of-variables-spherical |
 | a step in θ | de stapfunctie van θ | | spherical-shell-circular-hole |
 
+## Additions (Account A, 2026-12-04, 8.07 Lecture Notes 8 and Problem Set 4)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| uniqueness (theorem), in 8.07 | de eenduidigheid; de eenduidigheidsstelling | "de uniciteit" only for the 18.03 ODE theorem | spherical-harmonics-from-traceless-tensors |
+| standard spherical harmonics; associated Legendre function | de standaardbolfuncties; de geassocieerde Legendrefunctie | | spherical-harmonics-from-traceless-tensors |
+| rank (of a tensor); order m; leading coefficient; normalizing constant | de rang; orde m; de kopcoëfficiënt; de normeringsconstante | | spherical-harmonics-from-traceless-tensors |
+| dictionary (two languages); addendum; written up | het woordenboek; de aanvulling; uitgeschreven | | spherical-harmonics-from-traceless-tensors |
+| worked case | een doorgerekend geval | "uitwerking" is Solution | spherical-harmonics-from-traceless-tensors |
+| mirror charge; mirror rule; fictitious ball | de gespiegelde lading; de spiegelregel; de denkbeeldige bol | | 8-07-problem-set-4 |
+| point multipole; decay constant; antiderivative | de puntmultipool; de afnameconstante; de primitieve | | 8-07-problem-set-4 |
+| just outside (the sphere) | net buiten | not "vlak buiten" next to a plane | 8-07-problem-set-4 |
+| even / odd about x = a | even / oneven ten opzichte van x = a | not "rond" | 8-07-problem-set-4 |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 13 and Problem Sets 1 to 6 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
