@@ -1,0 +1,113 @@
+---
+translatedFrom: "bd972d40977c"
+status: reviewed
+title: "Getransponeerden, permutaties en vectorruimten"
+summary: "Met rijverwisselingen geeft eliminatie PA = LU: de permutatie P zet de rijen in een volgorde waarin geen nul op een pivotpositie terechtkomt. Er zijn n! permutatiematrices van orde n, en voor elk ervan geldt PᵀP = I, dus P⁻¹ = Pᵀ. De getransponeerde spiegelt een matrix in haar hoofddiagonaal, (Aᵀ)ᵢⱼ = Aⱼᵢ; een matrix is symmetrisch als Aᵀ = A, en RᵀR is symmetrisch voor elke rechthoekige R, omdat (RᵀR)ᵀ = RᵀRᵀᵀ = RᵀR. Dan de stap naar echte lineaire algebra: een vectorruimte is een verzameling vectoren die gesloten is onder optellen en vermenigvuldigen met getallen, zodat elke lineaire combinatie erbinnen blijft. Rⁿ, alle reële kolomvectoren met n componenten, is het belangrijkste voorbeeld; die ruimte moet de nulvector bevatten. Een kwart van het vlak is geen vectorruimte, maar een lijn door de oorsprong is een deelruimte. De deelruimten van R² zijn R² zelf, de lijnen door de oorsprong en de nulvector alleen; in R³ komen daar de vlakken door de oorsprong bij. Alle combinaties van de kolommen van A vormen een deelruimte, de kolomruimte C(A); twee onafhankelijke kolommen in R³ vullen een vlak."
+quiz:
+  - question: "Welke hiervan is een deelruimte van R³?"
+    choices: ["Alle vectoren met niet-negatieve componenten", "Een vlak dat niet door de oorsprong gaat", "Een lijn door de oorsprong", "Twee lijnen door de oorsprong samen"]
+    explanation: "Een deelruimte moet nul bevatten en gesloten zijn onder optellen en scalaire veelvouden. Niet-negatieve vectoren vallen af bij veelvouden met −1; een vlak dat de oorsprong mist, bevat geen nul; twee lijnen zijn niet gesloten onder optellen."
+  - question: "Als $R$ een $3 \\times 2$-matrix is, is $R^TR$…"
+    choices: ["$3 \\times 3$ en symmetrisch", "$2 \\times 2$ en symmetrisch", "$2 \\times 2$ maar niet altijd symmetrisch", "niet gedefinieerd"]
+    explanation: "$(2 \\times 3)(3 \\times 2)$ is $2 \\times 2$, en $(R^TR)^T = R^T R$."
+  - question: "Hoeveel $5 \\times 5$-permutatiematrices zijn er?"
+    choices: ["25", "60", "120", "3125"]
+    explanation: "$5! = 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120$."
+flashcards:
+  - front: "$PA = LU$"
+    back: "Eliminatie met rijverwisselingen: de permutatie $P$ zet de rijen van $A$ eerst in een goede volgorde. Voor een permutatie geldt $P^{-1} = P^T$."
+  - front: "Symmetrische matrix"
+    back: "$A^T = A$. Voor elke matrix $R$ is $R^TR$ symmetrisch: $(R^TR)^T = R^T(R^T)^T = R^TR$."
+  - front: "Vectorruimte; deelruimte"
+    back: "Een verzameling vectoren die gesloten is onder optellen en vermenigvuldigen met elk getal (zodat ze alle lineaire combinaties bevat, en nul). Een deelruimte is een vectorruimte binnen een andere."
+  - front: "Kolomruimte $C(A)$"
+    back: "Alle lineaire combinaties van de kolommen van $A$: een deelruimte van $\\mathrm{R}^m$ als $A$ $m$ rijen heeft."
+leadsTo:
+  - "De kolomruimte en de nulruimte, en wat ze zeggen over Ax = b."
+---
+
+Dit college maakt het hoofdstuk over eliminatie (elimination) af met permutaties en getransponeerden (transposes), en begint dan aan wat Strang echte lineaire algebra noemt: **ruimten** van vectoren (transcript, pagina 1). Het sluit aan op [de factorisatie A = LU](/courses/18-06/factorization-a-lu).
+
+## Rijverwisselingen: PA = LU
+
+Een heel gewone inverteerbare (invertible) matrix kan toch rijverwisselingen (row exchanges) nodig hebben, als er een nul op een pivotpositie (pivot position) opduikt (transcript, pagina 1). $A = LU$ ging ervan uit dat er geen nodig waren (pagina 2). MATLAB verwisselt in feite vaker rijen dan de algebra vereist: het vermijdt kleine pivotelementen (pivots), die slecht zijn voor de numerieke nauwkeurigheid (pagina 2). De algebra heeft alleen een verwisseling nodig bij een nul, en de algemene beschrijving van eliminatie is dan (pagina 2)
+
+<Formula label="Eliminatie met rijverwisselingen" tex="PA = LU" cite="reading1" at="p. 2" />
+
+waarbij $P$ de rijen in een volgorde zet waarin geen nul op een pivotpositie terechtkomt. Dit geldt voor elke inverteerbare $A$; voor bijna alle matrices is $P = I$, en de formule geldt ook voor de paar matrices die verwisselingen nodig hebben (pagina 3).
+
+Een **permutatiematrix** (permutation matrix) is de eenheidsmatrix (identity matrix) met haar rijen in een andere volgorde, inclusief de volgorde die niets doet, $I$ zelf (pagina 3). Er zijn er $n! = n(n - 1)\cdots(2)(1)$ van afmetingen $n \times n$: 24 van orde 4, en $5! = 120$ van orde 5 (pagina 4). Elke permutatiematrix is inverteerbaar, en haar inverse is haar getransponeerde: in $P^TP$ ontmoeten de enen de enen (pagina's 3–4):
+
+<Formula label="Inverse van een permutatie" tex="P^TP = I, \qquad P^{-1} = P^T" cite="reading1" at="pp. 3–4" />
+
+Matrices met $Q^TQ = I$ worden later belangrijk; de permutaties vormen een kleine groep (group) midden tussen die matrices (pagina 4).
+
+## Getransponeerden en symmetrische matrices
+
+Transponeren maakt van kolommen rijen (transcript, pagina's 4–5). De $3 \times 2$-matrix met de kolommen $(1, 2, 4)$ en $(3, 3, 1)$ wordt een $2 \times 3$-matrix:
+
+<Formula label="Een getransponeerde" tex="R = \begin{pmatrix} 1 & 3 \\ 2 & 3 \\ 4 & 1 \end{pmatrix}, \qquad R^T = \begin{pmatrix} 1 & 2 & 4 \\ 3 & 3 & 1 \end{pmatrix}" cite="reading1" at="pp. 4–5" />
+
+In symbolen: het element (entry) in rij $i$ en kolom $j$ van $A^T$ is het element in rij $j$ en kolom $i$ van $A$, een spiegeling in de hoofddiagonaal (main diagonal; pagina 5):
+
+<Formula label="Elementen van de getransponeerde" tex="(A^T)_{ij} = A_{ji}" cite="reading1" at="p. 5" />
+
+Een matrix is **symmetrisch** (symmetric) als transponeren haar niet verandert, $A^T = A$: wat boven de diagonaal staat, staat gespiegeld eronder (pagina's 5–6). Symmetrische matrices duiken op in heel veel toepassingen, en hier zie je waar ze vandaan komen (pagina's 6–9): **voor elke rechthoekige $R$ is $R^TR$ symmetrisch.** Strang vermenigvuldigt het voorbeeld uit en leest 10, 11 en 7 af in de eerste rij, en daaronder de symmetrische 11 en 7 (pagina 7). Als $R$ de $3 \times 2$-matrix hierboven is, is dat $3 \times 3$-product $RR^T$; de rest ervan en het $2 \times 2$-product $R^TR$ zijn hier aangevuld:
+
+<Formula label="Een symmetrisch product (hier aangevuld)" tex="RR^T = \begin{pmatrix} 10 & 11 & 7 \\ 11 & 13 & 11 \\ 7 & 11 & 17 \end{pmatrix}, \qquad R^TR = \begin{pmatrix} 21 & 13 \\ 13 & 19 \end{pmatrix}" cite="reading1" at="p. 7" />
+
+(Op pagina 7 noemt Strang de $3 \times 2$-factor $R^T$ in plaats van $R$, zodat hij zijn product $R^TR$ noemt; tussen pagina 6 en 7 wisselen de namen, niet de getallen. Beide producten zijn symmetrisch, en daar gaat het hem om.) De 11 op positie (1, 2) en de 11 op positie (2, 1) komen van dezelfde twee rijen, vermenigvuldigd in de ene of de andere volgorde, dus ze moeten gelijk zijn (pagina 7). Het bewijs zonder getallen gebruikt de regel dat de getransponeerden van een product in omgekeerde volgorde komen, en dat twee keer transponeren de matrix teruggeeft (pagina's 8–9):
+
+<Formula label="Waarom $R^TR$ symmetrisch is" tex="(R^TR)^T = R^T(R^T)^T = R^TR" cite="reading1" at="pp. 8–9" />
+
+## Vectorruimten
+
+Wat doen we met vectoren? We **tellen ze op** en **vermenigvuldigen ze met getallen**, scalairen (scalars); zo vormen we **lineaire combinaties** (linear combinations; transcript, pagina 9). Een **vectorruimte** (vector space) is een verzameling vectoren waarin die bewerkingen altijd mogelijk zijn zonder de verzameling te verlaten, waarbij een paar redelijke regels gelden (pagina 10). (Het boek noemt acht regels; in de praktijk staat het binnen blijven ter discussie, niet de regels, pagina 13.)
+
+Het eerste voorbeeld is $\mathrm{R}^2$: alle vectoren met twee reële componenten (components), zoals $(3, 2)$, $(0, 0)$ en $(\pi, e)$ (pagina 10). Ze worden component voor component opgeteld, $(3, 2) + (\pi, e) = (3 + \pi, 2 + e)$, en de tekening is het hele $xy$-vlak (pagina 11). De **nulvector** (zero vector) kun je niet weglaten: $(3, 2)$ vermenigvuldigen met 0, of $(3, 2)$ en $(-3, -2)$ optellen, geeft hem, dus **elke vectorruimte bevat nul** (pagina 12). Zo bevat $\mathrm{R}^3$ alle vectoren met drie reële componenten; $(3, 2, 0)$ hoort bij $\mathrm{R}^3$, niet bij $\mathrm{R}^2$ (pagina 12). In het algemeen (pagina 13):
+
+<Formula label="De ruimte $\mathrm{R}^n$" tex="\mathrm{R}^n = \text{alle kolomvectoren met } n \text{ reële componenten}" cite="reading1" at="p. 13" />
+
+**Geen vectorruimte** (pagina's 13–14). Neem het kwart van het vlak waar beide componenten niet-negatief zijn. Sommen blijven erbinnen, maar $(3, 2)$ vermenigvuldigen met $-5$ brengt je erbuiten: het is niet **gesloten** (closed) onder vermenigvuldiging met alle reële getallen (pagina 14).
+
+## Deelruimten
+
+Een **deelruimte** (subspace) is een vectorruimte binnen een andere (transcript, pagina 14). Als een deelruimte van $\mathrm{R}^2$ één vector ongelijk aan nul bevat, bevat ze al zijn veelvouden, de hele lijn, en sommen van punten op de lijn blijven erop (pagina 15). Maar de lijn moet door de oorsprong (origin) gaan: een lijn die de oorsprong mist, verliest de vector als je die met 0 vermenigvuldigt (pagina's 15–16). **Elke deelruimte bevat de nulvector** (pagina 16).
+
+De deelruimten van $\mathrm{R}^2$ zijn (pagina's 16–17):
+
+- heel $\mathrm{R}^2$;
+- elke lijn door de oorsprong (die lijkt op $\mathrm{R}^1$ maar het niet is: haar vectoren hebben twee componenten);
+- de nulvector alleen (gesloten, omdat $0 + 0 = 0$ en $17 \cdot 0 = 0$).
+
+In $\mathrm{R}^3$ zijn het $\mathrm{R}^3$, vlakken door de oorsprong, lijnen door de oorsprong en de nulvector alleen (pagina 17).
+
+## De kolomruimte
+
+Deelruimten komen uit matrices voort (transcript, pagina 18). Neem $A$ met de kolommen $(1, 2, 4)$ en $(3, 3, 1)$, vectoren in $\mathrm{R}^3$. Een deelruimte die ze bevat, moet ook hun som $(4, 5, 5)$ bevatten, nul, en elke combinatie ervan (pagina 18). Alle lineaire combinaties van de kolommen vormen de **kolomruimte** (column space; pagina 19):
+
+<Formula label="Kolomruimte" tex="C(A) = \{\, x_1(\text{kolom } 1) + x_2(\text{kolom } 2) : x_1, x_2 \text{ willekeurige getallen} \,\}" cite="reading1" at="pp. 18–19" />
+
+Meetkundig wordt de ruimte tussen de twee lijnen van veelvouden opgevuld, en $C(A)$ is een **vlak door de oorsprong** in $\mathrm{R}^3$ (pagina's 19–20). Hadden de twee kolommen op één lijn gelegen, dan was $C(A)$ alleen die lijn geweest (pagina 20). Vijf vectoren in $\mathrm{R}^{10}$ zouden een vlakke deelruimte door de oorsprong vullen, met een dimensie (dimension) van ten hoogste vijf, maar niet $\mathrm{R}^5$, omdat haar vectoren tien componenten hebben (pagina 20). Het volgende college vraagt wat dit zegt over $Ax = b$ (pagina 21).
+
+<WorkedExample title="Rijverwisselingen, symmetrie en deelruimten">
+<Problem>
+(a) Bepaal $P$, $L$ en $U$ met $PA = LU$ voor $A = \begin{pmatrix} 0 & 2 & 1 \\ 1 & 1 & 3 \\ 2 & 4 & 8 \end{pmatrix}$. (b) Bereken $R^TR$ voor $R = \begin{pmatrix} 1 & 0 \\ 2 & 1 \\ 0 & 3 \end{pmatrix}$. (c) Welke van deze deelverzamelingen van $\mathrm{R}^3$ zijn deelruimten: de vectoren met $v_1 + v_2 + v_3 = 0$; die met $v_1 + v_2 + v_3 = 1$; de vereniging van de lijnen door $(1, 2, 0)$ en $(2, -1, 0)$?
+</Problem>
+<Step title="(a) Eerst verwisselen, dan elimineren">
+Op de eerste pivotpositie staat 0, dus verwissel rij 1 en rij 2: $P = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}$, $PA = \begin{pmatrix} 1 & 1 & 3 \\ 0 & 2 & 1 \\ 2 & 4 & 8 \end{pmatrix}$. Multiplicator (multiplier) 2 voor rij 3: $(0, 2, 2)$; daarna multiplicator 1: $(0, 0, 1)$. Dus $U = \begin{pmatrix} 1 & 1 & 3 \\ 0 & 2 & 1 \\ 0 & 0 & 1 \end{pmatrix}$ en $L = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 2 & 1 & 1 \end{pmatrix}$. Controleer rij 3 van $LU$: $2(1, 1, 3) + (0, 2, 1) + (0, 0, 1) = (2, 4, 8)$.
+</Step>
+<Step title="(b) Een symmetrisch product">
+De elementen zijn inproducten (dot products) van de kolommen $(1, 2, 0)$ en $(0, 1, 3)$: $R^TR = \begin{pmatrix} 5 & 2 \\ 2 & 10 \end{pmatrix}$, symmetrisch zoals het moet.
+</Step>
+<Step title="(c) Controleer nul en geslotenheid">
+De eerste verzameling is een vlak door de oorsprong: sommen en veelvouden houden de som van de componenten 0, dus het is een deelruimte. De tweede bevat geen nul, dus die is het niet. De derde bevat nul en alle veelvouden, maar $(1, 2, 0) + (2, -1, 0) = (3, 1, 0)$ ligt op geen van beide lijnen: niet gesloten onder optellen, dus geen deelruimte.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Met rijverwisselingen geldt $PA = LU$. Er zijn $n!$ permutatiematrices van orde $n$, en $P^{-1} = P^T$.
+- $(A^T)_{ij} = A_{ji}$; symmetrisch betekent $A^T = A$; $R^TR$ is symmetrisch voor elke $R$.
+- Een vectorruimte is gesloten onder optellen en scalaire vermenigvuldiging, dus ze bevat elke lineaire combinatie en de nulvector. $\mathrm{R}^n$ is het belangrijkste voorbeeld.
+- Deelruimten van $\mathrm{R}^2$: $\mathrm{R}^2$, lijnen door de oorsprong, de nulvector. De kolomruimte $C(A)$ bevat alle combinaties van de kolommen van $A$.

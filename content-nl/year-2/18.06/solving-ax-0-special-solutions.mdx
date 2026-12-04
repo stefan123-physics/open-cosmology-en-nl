@@ -1,0 +1,111 @@
+---
+translatedFrom: "a8c7046ecb8d"
+status: reviewed
+title: "Ax = 0 oplossen: pivotvariabelen en speciale oplossingen"
+summary: "De nulruimte vind je met eliminatie, nu op rechthoekige matrices: als een kolom geen pivotelement heeft, ga je door naar de volgende. Eliminatie verandert de oplossingen van Ax = 0 niet. Voor A met de rijen (1, 2, 2, 2), (2, 4, 6, 8), (3, 6, 8, 10) geeft ze een matrix U in rijtrapvorm met twee pivotelementen, dus de rang is r = 2. Kolom 1 en kolom 3 zijn pivotkolommen; x₂ en x₄ zijn vrij. Als je één vrije variabele 1 maakt en de andere 0 en terugsubstitueert, krijg je de speciale oplossingen (−2, 1, 0, 0) en (2, 0, −2, 1); de nulruimte bestaat uit al hun combinaties. Een m × n-matrix met rang r heeft n − r vrije variabelen, met voor elk ervan één speciale oplossing. Als je verder gaat, met nullen boven de pivotelementen en pivotelementen gelijk aan 1, krijg je de gereduceerde rijtrapvorm R = [I F; 0 0]. Dan zegt Rx = 0 dat x_pivot = −F x_free, dus de nulruimtematrix N, met de speciale oplossingen als kolommen, is [−F; I]. Voor de getransponeerde van het voorbeeld is de rang weer 2, en de nulruimte is de lijn door (−1, −1, 1)."
+quiz:
+  - question: "Een $3 \\times 5$-matrix heeft rang 3. Hoeveel speciale oplossingen heeft $Ax = 0$?"
+    choices: ["0", "2", "3", "5"]
+    explanation: "Er zijn $n - r = 5 - 3 = 2$ vrije variabelen, met voor elk ervan één speciale oplossing."
+  - question: "In een speciale oplossing krijgen de vrije variabelen de waarden…"
+    choices: ["allemaal nul", "allemaal één", "één vrije variabele gelijk aan 1, de andere 0", "de pivotelementen"]
+    explanation: "Allemaal nul zou alleen $x = 0$ geven. Als je elke vrije variabele om de beurt 1 maakt, de andere 0, en oplost naar de pivotvariabelen, krijg je één speciale oplossing per vrije variabele."
+  - question: "Als $R = \\begin{pmatrix} I & F \\\\ 0 & 0 \\end{pmatrix}$, is de nulruimtematrix…"
+    choices: ["$\\begin{pmatrix} F \\\\ I \\end{pmatrix}$", "$\\begin{pmatrix} I \\\\ -F \\end{pmatrix}$", "$\\begin{pmatrix} I & F \\end{pmatrix}$", "$\\begin{pmatrix} -F \\\\ I \\end{pmatrix}$"]
+    explanation: "$Rx = 0$ betekent $x_{\\text{pivot}} + F x_{\\text{free}} = 0$; met $x_{\\text{free}} = I$ is $x_{\\text{pivot}} = -F$."
+flashcards:
+  - front: "Rang $r$"
+    back: "Het aantal pivotelementen dat eliminatie vindt. Een $m \\times n$-matrix met rang $r$ heeft $r$ pivotvariabelen en $n - r$ vrije variabelen."
+  - front: "Speciale oplossingen"
+    back: "Maak één vrije variabele 1 en de andere 0, en los $Ux = 0$ op naar de pivotvariabelen. De nulruimte bestaat uit alle combinaties van de speciale oplossingen."
+  - front: "Gereduceerde rijtrapvorm"
+    back: "Nullen boven en onder de pivotelementen, pivotelementen gelijk aan 1: $R = \\begin{pmatrix} I & F \\\\ 0 & 0 \\end{pmatrix}$ (na het herordenen van de kolommen). Nulruimtematrix $N = \\begin{pmatrix} -F \\\\ I \\end{pmatrix}$."
+leadsTo:
+  - "Ax = b oplossen: een particuliere oplossing plus de nulruimte, en de rol van de rang."
+---
+
+Het vorige college definieerde de nulruimte (nullspace); dit college maakt van de definitie een **algoritme** om $Ax = 0$ op te lossen (transcript, pagina 1). Het sluit aan op [kolomruimte en nulruimte](/courses/18-06/column-space-and-nullspace).
+
+## Eliminatie op een rechthoekige matrix
+
+Het voorbeeld heeft drie rijen en vier kolommen (transcript, pagina's 1–2):
+
+<Formula label="Het voorbeeld" tex="A = \begin{pmatrix} 1 & 2 & 2 & 2 \\ 2 & 4 & 6 & 8 \\ 3 & 6 & 8 & 10 \end{pmatrix}" cite="reading1" at="pp. 1–2" />
+
+Op het oog is kolom 2 twee keer kolom 1, en rij 1 plus rij 2 geeft rij 3; eliminatie (elimination) zou allebei moeten ontdekken (pagina 1). Eliminatie **verandert de nulruimte niet**: een veelvoud van de ene vergelijking aftrekken van een andere houdt de oplossingen gelijk, met de hele tijd nullen rechts. De kolomruimte (column space) verandert wel (pagina 2).
+
+Als je 2 keer en 3 keer rij 1 aftrekt, worden de elementen onder het pivotelement in kolom 1 nul en blijft in beide onderste rijen $(0, 0, 2, 4)$ over (pagina 2). Kolom 2 heeft nu nullen op en onder de pivotpositie (pivot position): geen rijverwisseling (row exchange) kan helpen, en dat geeft aan dat kolom 2 afhangt van de eerdere kolommen. Eliminatie **gaat** gewoon **door** naar kolom 3, vindt het tweede pivotelement (pivot) 2, en rij 2 aftrekken van rij 3 geeft een rij nullen (pagina 3):
+
+<Formula label="Rijtrapvorm" tex="U = \begin{pmatrix} 1 & 2 & 2 & 2 \\ 0 & 0 & 2 & 4 \\ 0 & 0 & 0 & 0 \end{pmatrix}" cite="reading1" at="pp. 2–3" />
+
+$U$ staat in **rijtrapvorm** (echelon form, staircase form; pagina 3). De rij nullen verscheen omdat rij 3 een combinatie was van rij 1 en rij 2 (pagina 9). Het belangrijkste getal is al verschenen (pagina's 3–4):
+
+<Formula label="Rang" tex="\text{rang van } A = r = \text{aantal pivotelementen} = 2" cite="reading1" at="p. 4" />
+
+## Pivotvariabelen, vrije variabelen, speciale oplossingen
+
+$Ux = 0$ heeft dezelfde oplossingen als $Ax = 0$ (transcript, pagina 4). Kolom 1 en kolom 3 zijn de **pivotkolommen** (pivot columns); kolom 2 en kolom 4 zijn **vrije kolommen** (free columns), omdat je $x_2$ en $x_4$ elke waarde kunt geven, waarna $x_1$ en $x_3$ volgen door terugsubstitutie (back substitution; pagina 4). De vergelijkingen zijn (pagina 5)
+
+<Formula label="$Ux = 0$" tex="x_1 + 2x_2 + 2x_3 + 2x_4 = 0, \qquad 2x_3 + 4x_4 = 0" cite="reading1" at="p. 5" />
+
+Kies $x_2 = 1$, $x_4 = 0$: dan is $x_3 = 0$ en $x_1 = -2$ (pagina 5). Dat zegt dat $-2$ keer kolom 1 plus kolom 2 nul is, zoals je aan het begin zag (pagina's 5–6). Kies $x_2 = 0$, $x_4 = 1$: dan is $x_3 = -2$ en $x_1 = 2$, wat zegt dat 2 keer kolom 1 min 2 keer kolom 3 plus kolom 4 nul is (pagina's 6–7). Dit zijn de **speciale oplossingen** (special solutions), speciaal vanwege de waarden 0 en 1 die de vrije variabelen (free variables) krijgen (pagina's 7–8). De nulruimte bestaat precies uit al hun combinaties (pagina 8):
+
+<Formula label="De nulruimte" tex="x = c\begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix} + d\begin{pmatrix} 2 \\ 0 \\ -2 \\ 1 \end{pmatrix}" cite="reading1" at="pp. 6–8" />
+
+Er is één speciale oplossing per vrije variabele (pagina 8). Met drie vergelijkingen met vier onbekenden moesten er wel oplossingen ongelijk aan nul bestaan (pagina 4). Voor een $m \times n$-matrix met rang (rank) $r$ (pagina's 8–9):
+
+<Formula label="Tellen" tex="r \text{ pivotvariabelen}, \qquad n - r \text{ vrije variabelen}" cite="reading1" at="p. 9" />
+
+Hier $4 - 2 = 2$: de drie vergelijkingen waren eigenlijk maar twee onafhankelijke (pagina 9). Dat is een volledig algoritme voor $Ax = 0$ (pagina 9).
+
+## De gereduceerde rijtrapvorm R
+
+Nog één opruimstap (transcript, pagina's 9–10): elimineer **naar boven** om nullen boven de pivotelementen te krijgen, en deel elke pivotrij door haar pivotelement om de pivotelementen 1 te maken. Geen van beide verandert de oplossingen (pagina 10). Rij 2 aftrekken van rij 1 en rij 2 halveren geeft (pagina 10):
+
+<Formula label="Gereduceerde rijtrapvorm" tex="R = \begin{pmatrix} 1 & 2 & 0 & -2 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}" cite="reading1" at="p. 10" />
+
+MATLAB maakt deze gereduceerde rijtrapvorm (reduced row echelon form) met het commando `rref(A)` (pagina 10). $R$ laat alles zien: pivotrijen 1 en 2, pivotkolommen 1 en 3, een **eenheidsmatrix** (identity matrix) in de pivotrijen en pivotkolommen, en een nulrij voor elke rij die een combinatie van andere was (pagina's 10–11). De vrije kolommen bevatten $(2, 0)$ en $(-2, 2)$, en die getallen komen terug in de speciale oplossingen **met omgekeerd teken**, omdat terugsubstitutie ze naar de andere kant brengt (pagina's 11–12).
+
+**Waarom, in het algemeen** (pagina's 12–14). Zet de pivotkolommen vooraan (een herordening van de variabelen). Dan heeft $R$ een eenheidsmatrix van $r \times r$, een vrij deel $F$ met $n - r$ kolommen, en nulrijen eronder (pagina's 12–13):
+
+<Formula label="Blokvorm van $R$" tex="R = \begin{pmatrix} I & F \\ 0 & 0 \end{pmatrix}, \qquad Rx = 0 \;\Rightarrow\; x_{\text{pivot}} + F\,x_{\text{free}} = 0 \;\Rightarrow\; x_{\text{pivot}} = -F\,x_{\text{free}}" cite="reading1" at="pp. 12–14" />
+
+Als je voor de vrije variabelen de eenheidsmatrix kiest, krijg je alle speciale oplossingen tegelijk, als de kolommen van de **nulruimtematrix** (nullspace matrix) $N$, met $RN = 0$ (pagina 13):
+
+<Formula label="Nulruimtematrix" tex="N = \begin{pmatrix} -F \\ I \end{pmatrix}" cite="reading1" at="p. 13" />
+
+Strang noemt een commando van MATLAB of van de lescode dat deze nulruimtematrix maakt; het werkt precies zo: bereken $R$, zet dan enen en nullen in de vrije variabelen en kopieer $-F$ naar de pivotvariabelen (pivot variables; pagina's 13–14).
+
+## Een tweede voorbeeld: de getransponeerde
+
+Neem de getransponeerde (transpose) van de eerste matrix (transcript, pagina 14). Haar derde kolom is de som van de eerste twee, dus je verwacht twee pivotkolommen en één vrije kolom (pagina 15). Eliminatie maakt kolom 1 onder het pivotelement nul en laat een nulrij en de rijen $(0, 2, 2)$ en $(0, 4, 4)$ over; kolom 2 heeft een 0 op de pivotpositie maar een 2 eronder, dus **verwissel rijen** en ga door; kolom 3 heeft dan geen pivotelement (pagina's 15–16):
+
+<Formula label="De getransponeerde en haar $U$" tex="A^T = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 2 & 6 & 8 \\ 2 & 8 & 10 \end{pmatrix} \;\to\; U = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 2 & 2 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}" cite="reading1" at="pp. 14–16" />
+
+De rang is weer 2, en dat is geen toeval: een matrix en haar getransponeerde hebben evenveel pivotkolommen, een prachtig feit dat Strang hier noemt (pagina 16). Er is $3 - 2 = 1$ vrije kolom (pagina 16). Maak de vrije variabele $x_3 = 1$: $2x_2 + 2x_3 = 0$ geeft $x_2 = -1$, en $x_1 + 2x_2 + 3x_3 = 0$ geeft $x_1 = -1$ (pagina 17). Min kolom 1 min kolom 2 plus kolom 3 is nul. De hele nulruimte is de lijn $c(-1, -1, 1)$; Strang wil de $c$ in een antwoord zien, als herinnering dat het een hele ruimte is (pagina's 17–18). Door naar $R$ (pagina 18):
+
+<Formula label="$R$ voor de getransponeerde" tex="R = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = \begin{pmatrix} I & F \\ 0 & 0 \end{pmatrix}, \qquad N = \begin{pmatrix} -F \\ I \end{pmatrix} = \begin{pmatrix} -1 \\ -1 \\ 1 \end{pmatrix}" cite="reading1" at="pp. 18–19" />
+
+Daarna komt het oplossen van $Ax = b$ (pagina 19).
+
+<WorkedExample title="Eigen speciale oplossingen">
+<Problem>
+(a) Bepaal de rang, $R$ en de speciale oplossingen van $B = \begin{pmatrix} 1 & 3 & 0 & 2 \\ 2 & 6 & 1 & 7 \\ 1 & 3 & 2 & 8 \end{pmatrix}$. (b) Waarom moet elke $3 \times 5$-matrix een vector ongelijk aan nul in haar nulruimte hebben?
+</Problem>
+<Step title="(a) Elimineer">
+Rij 2 min 2 keer rij 1 is $(0, 0, 1, 3)$; rij 3 min rij 1 is $(0, 0, 2, 6)$, en min 2 keer de nieuwe rij 2 is dat nul. De pivotelementen staan in kolom 1 en kolom 3, dus de rang is 2. Het pivotelement in kolom 3 heeft al een nul erboven en is gelijk aan 1, dus $R = \begin{pmatrix} 1 & 3 & 0 & 2 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 0 \end{pmatrix}$, met $F = \begin{pmatrix} 3 & 2 \\ 0 & 3 \end{pmatrix}$.
+</Step>
+<Step title="(a) Speciale oplossingen">
+Vrij $x_2 = 1$, $x_4 = 0$: $x_1 = -3$, $x_3 = 0$, wat $(-3, 1, 0, 0)$ geeft. Vrij $x_2 = 0$, $x_4 = 1$: $x_3 = -3$, $x_1 = -2$, wat $(-2, 0, -3, 1)$ geeft. De pivotcomponenten van deze oplossingen (de waarden van de pivotvariabelen) vormen de kolommen van $-F$. Controleer de tweede met rij 3 van $B$: $-2 + 0 - 6 + 8 = 0$.
+</Step>
+<Step title="(b) Tellen">
+Er zijn ten hoogste 3 pivotelementen (één per rij), dus minstens $5 - 3 = 2$ vrije variabelen, en elk ervan geeft een speciale oplossing ongelijk aan nul.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Eliminatie behoudt de nulruimte; op een rechthoekige matrix slaat ze kolommen zonder pivotelement over en eindigt ze in rijtrapvorm $U$.
+- De rang $r$ is het aantal pivotelementen; er zijn $n - r$ vrije variabelen.
+- Speciale oplossingen: één vrije variabele 1, de andere 0, dan terugsubstitutie. De nulruimte bestaat uit al hun combinaties.
+- $R = \begin{pmatrix} I & F \\ 0 & 0 \end{pmatrix}$ geeft rechtstreeks de nulruimtematrix $N = \begin{pmatrix} -F \\ I \end{pmatrix}$.

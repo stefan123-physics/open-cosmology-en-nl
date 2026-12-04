@@ -1,0 +1,107 @@
+---
+translatedFrom: "2d7d3cc1b41c"
+status: reviewed
+title: "Kolomruimte en nulruimte"
+summary: "Een deelruimte is gesloten onder lineaire combinaties, dus ze bevat nul. De vereniging van een vlak en een lijn door de oorsprong is geen deelruimte (sommen vallen erbuiten), maar de doorsnede van twee willekeurige deelruimten is dat wel. De kolomruimte C(A) bevat alle combinaties van de kolommen van A; voor de 4 × 3-matrix met de kolommen (1, 2, 3, 4), (1, 1, 1, 1) en (2, 3, 4, 5) is ze maar een vlak in R⁴, omdat kolom 3 de som is van de eerste twee. Ax = b is oplosbaar precies als b in de kolomruimte ligt, omdat Ax een combinatie van de kolommen is. De nulruimte N(A) bevat alle oplossingen van Ax = 0; hier is ze de lijn van de veelvouden van (1, 1, −1) in R³. Ze is een deelruimte omdat A(v + w) = Av + Aw en A(cv) = cAv. De oplossingen van Ax = b met b ≠ 0 vormen geen deelruimte, omdat nul er niet bij zit: voor b = (1, 2, 3, 4) vormen ze een lijn die de oorsprong mist. Kolomruimte en nulruimte laten de twee manieren zien om een deelruimte te beschrijven: met vectoren om te combineren, of met vergelijkingen waaraan de vectoren moeten voldoen."
+quiz:
+  - question: "$Ax = b$ heeft een oplossing precies als…"
+    choices: ["$b = 0$", "$A$ vierkant is", "$b$ in de nulruimte van $A$ ligt", "$b$ in de kolomruimte van $A$ ligt"]
+    explanation: "$Ax$ is een combinatie van de kolommen van $A$, dus de bereikbare rechterleden vormen precies de kolomruimte."
+  - question: "Voor een $m \\times n$-matrix is de nulruimte een deelruimte van…"
+    choices: ["$\\mathrm{R}^m$", "$\\mathrm{R}^n$", "$\\mathrm{R}^{m+n}$", "$\\mathrm{R}^{mn}$"]
+    explanation: "De nulruimte bevat vectoren $x$, die één component hebben voor elk van de $n$ kolommen."
+  - question: "Als $S$ en $T$ deelruimten zijn, wat is dan altijd een deelruimte?"
+    choices: ["Hun doorsnede", "Hun vereniging", "Allebei", "Geen van beide"]
+    explanation: "Vectoren die in allebei liggen, blijven na optellen of schalen in allebei. Een vereniging is dat niet: een vector uit $S$ plus een uit $T$ ligt meestal in geen van beide."
+flashcards:
+  - front: "Kolomruimte $C(A)$"
+    back: "Alle lineaire combinaties van de kolommen van $A$, een deelruimte van $\\mathrm{R}^m$. $Ax = b$ is oplosbaar precies als $b$ in $C(A)$ ligt."
+  - front: "Nulruimte $N(A)$"
+    back: "Alle oplossingen van $Ax = 0$, een deelruimte van $\\mathrm{R}^n$: $A(v + w) = Av + Aw = 0$ en $A(cv) = cAv = 0$."
+  - front: "Twee manieren om een deelruimte te beschrijven"
+    back: "Geef vectoren en neem al hun combinaties (zoals de kolomruimte), of geef vergelijkingen waaraan de vectoren moeten voldoen (zoals de nulruimte)."
+leadsTo:
+  - "De nulruimte bepalen met eliminatie: pivotvariabelen en speciale oplossingen."
+---
+
+Dit college is officieel het begin van vectorruimten (vector spaces) en deelruimten (subspaces), en van de twee deelruimten waar Strang het meest om geeft: de **kolomruimte** (column space) en de **nulruimte** (nullspace) van een matrix (transcript, pagina 1). Het sluit aan op [getransponeerden, permutaties en vectorruimten](/courses/18-06/transposes-permutations-vector-spaces).
+
+## Deelruimten, verenigingen en doorsneden
+
+Een vectorruimte staat twee bewerkingen toe, optellen en vermenigvuldigen met getallen; samen betekenen ze dat **alle lineaire combinaties (linear combinations) in de ruimte blijven** (transcript, pagina 1):
+
+<Formula label="Gesloten onder lineaire combinaties" tex="v, w \text{ in de ruimte} \;\Rightarrow\; cv + dw \text{ in de ruimte, voor alle getallen } c, d" cite="reading1" at="p. 1" />
+
+$\mathrm{R}^3$ is er een; daarbinnen zijn een vlak $P$ en een lijn $L$ door de oorsprong (origin) **deelruimten**, vectorruimten binnen een vectorruimte (pagina 2). Elke deelruimte bevat de nulvector (zero vector; pagina 2).
+
+Is de **vereniging** (union) van $P$ en $L$, alle vectoren in $P$ of $L$ of allebei, een deelruimte? **Nee**: een vector van $P$ optellen bij een van $L$ geeft normaal gesproken een vector buiten allebei (pagina's 3–4). De **doorsnede** (intersection), de vectoren die in allebei liggen, is een deelruimte; voor een lijn die niet in het vlak ligt, is ze de nulvector alleen, en dat is een deelruimte (pagina's 4–5). Dit geldt voor elke twee deelruimten $S$ en $T$ (pagina's 5–6): als $v$ en $w$ in allebei liggen, dan ligt $v + w$ in $S$ (omdat $S$ een deelruimte is) en in $T$ (omdat $T$ er een is), en hetzelfde geldt voor $7v$. De doorsnede is meestal kleiner, maar ze is een deelruimte (pagina 6).
+
+## De kolomruimte
+
+Het voorbeeld (transcript, pagina 7):
+
+<Formula label="De voorbeeldmatrix" tex="A = \begin{pmatrix} 1 & 1 & 2 \\ 2 & 1 & 3 \\ 3 & 1 & 4 \\ 4 & 1 & 5 \end{pmatrix}" cite="reading1" at="p. 7" />
+
+Haar kolommen hebben vier componenten (components), dus haar **kolomruimte** $C(A)$ is een deelruimte van $\mathrm{R}^4$: het aantal rijen beslist (pagina's 7–8). Drie vectoren alleen vormen geen deelruimte; $C(A)$ bestaat uit **al hun lineaire combinaties**, de kleinste ruimte die de kolommen bevat (pagina 8). Drie vectoren kunnen niet de hele vierdimensionale ruimte vullen, zoals de klas vermoedt, dus het is iets kleiners (pagina 9).
+
+**Welke $b$ zijn bereikbaar?** $Ax = b$ bestaat uit vier vergelijkingen met drie onbekenden, en voor de meeste $b$ is er geen oplossing (pagina 10):
+
+<Formula label="$Ax = b$ uitgeschreven" tex="\begin{pmatrix} 1 & 1 & 2 \\ 2 & 1 & 3 \\ 3 & 1 & 4 \\ 4 & 1 & 5 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} b_1 \\ b_2 \\ b_3 \\ b_4 \end{pmatrix}" cite="reading1" at="p. 10" />
+
+Maar sommige rechterleden (right-hand sides) werken: $b = 0$ (neem $x = 0$), $b = (1, 2, 3, 4)$ (neem $x = (1, 0, 0)$, één keer de eerste kolom), $b = (1, 1, 1, 1)$ (neem $x = (0, 1, 0)$) (pagina's 11–12). Kies een willekeurige $x$ en kijk welke $b$ eruit komt: de bereikbare $b$ zijn precies de combinaties van de kolommen (pagina 12).
+
+<Callout kind="key" title="Wanneer is $Ax = b$ oplosbaar?">
+$Ax = b$ heeft een oplossing **precies als $b$ in de kolomruimte** $C(A)$ ligt. De coëfficiënten van de combinatie die $b$ geeft, vormen de oplossing $x$ (pagina's 12–13).
+</Callout>
+
+Hoe groot is $C(A)$ hier? Kolom 3 is de som van kolom 1 en kolom 2, dus ze voegt niets nieuws toe: twee kolommen geven dezelfde kolomruimte (pagina's 13–14). Strang behoudt de eerste kolommen die niet afhankelijk (dependent) zijn en zal ze **pivotkolommen** (pivot columns) noemen; je had ook kolom 1 kunnen weglaten (pagina 14). Dus $C(A)$ is een **tweedimensionale deelruimte van $\mathrm{R}^4$**, een vlak (pagina's 14–15).
+
+## De nulruimte
+
+De **nulruimte** $N(A)$ bevat geen rechterleden maar oplossingen: alle $x$ met $Ax = 0$ (transcript, pagina 15). Haar vectoren hebben drie componenten, dus voor dit voorbeeld ligt ze in $\mathrm{R}^3$, terwijl de kolomruimte in $\mathrm{R}^4$ lag. Voor een $m \times n$-matrix ligt $C(A)$ in $\mathrm{R}^m$ en $N(A)$ in $\mathrm{R}^n$ (pagina 16).
+
+Voor een klein voorbeeld kun je de nulruimte op het oog vinden (eliminatie doet het in het algemeen, pagina 16). Nul zit er altijd in (pagina 17). Ook $(1, 1, -1)$: kolom 1 plus kolom 2 min kolom 3 geeft nul (pagina 17). Ook $(2, 2, -2)$, en in feite elk veelvoud (pagina 18):
+
+<Formula label="De nulruimte van het voorbeeld" tex="N(A) = \left\{\, c\begin{pmatrix} 1 \\ 1 \\ -1 \end{pmatrix} : c \text{ een willekeurig getal} \,\right\}" cite="reading1" at="p. 18" />
+
+een **lijn door de oorsprong in $\mathrm{R}^3$** (pagina 19).
+
+**Waarom de nulruimte altijd een deelruimte is** (pagina's 19–20). Als $Av = 0$ en $Aw = 0$, dan geldt volgens de distributieve eigenschap (distributive law) van de matrixvermenigvuldiging (pagina 20)
+
+<Formula label="Gesloten onder optellen en veelvouden" tex="A(v + w) = Av + Aw = 0 + 0 = 0, \qquad A(12v) = 12\,Av = 0" cite="reading1" at="p. 20" />
+
+## Oplossingen van Ax = b vormen geen deelruimte
+
+Verander het rechterlid in $b = (1, 2, 3, 4)$ (transcript, pagina 21). Er zijn oplossingen, $(1, 0, 0)$ en ook $(0, -1, 1)$ (min kolom 2 plus kolom 3) (pagina's 21–22). Maar **ze vormen geen deelruimte: nul is geen oplossing** (pagina 22). Strang zegt dat ze zoiets als een lijn of vlak vormen dat de oorsprong mist, en laat het in dit geval bij "misschien een lijn" (pagina's 22–23). (Niet in het college: omdat de nulruimte hier een lijn is, is deze verzameling dat ook, de lijn door $(1, 0, 0)$ in de richting van de nulruimte; college 8 laat dit in het algemeen zien.) Elke oplossing is $(1, 0, 0) + c(1, 1, -1)$; met $c = -1$ geeft dat $(0, -1, 1)$.
+
+## Twee manieren om een deelruimte te beschrijven
+
+De twee deelruimten van dit college laten de twee natuurlijke manieren zien (transcript, pagina 23):
+
+- **geef een paar vectoren en neem al hun combinaties**, zoals bij de kolomruimte;
+- **geef vergelijkingen waaraan de vectoren moeten voldoen**, zoals bij de nulruimte, die je dan nog moet uitwerken.
+
+Het volgende college bepaalt de nulruimte systematisch voor matrices die te groot zijn om op het oog te zien (pagina 23).
+
+<WorkedExample title="Een eigen kolomruimte en nulruimte">
+<Problem>
+Neem $B = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & -1 \\ 2 & 0 & 4 \\ 1 & 3 & -1 \end{pmatrix}$. (a) Bepaal $N(B)$. (b) Los $Bx = (3, 1, 4, 5)$ volledig op. (c) Ligt $(1, 0, 0, 0)$ in $C(B)$?
+</Problem>
+<Step title="(a) Een afhankelijke kolom">
+Kolom 3 is $2(\text{kolom } 1) - (\text{kolom } 2)$: $2(1, 0, 2, 1) - (1, 1, 0, 3) = (1, -1, 4, -1)$. Dus $x = (2, -1, -1)$ geeft $Bx = 0$. Kolom 1 en kolom 2 zijn geen veelvouden van elkaar, dus dit is de enige afhankelijkheid: $N(B)$ is de lijn van de veelvouden van $(2, -1, -1)$, en $C(B)$ is een vlak in $\mathrm{R}^4$.
+</Step>
+<Step title="(b) Een particuliere oplossing (particular solution) plus de nulruimte">
+$(3, 1, 4, 5) = 2(1, 0, 2, 1) + (1, 1, 0, 3)$, dus $x = (2, 1, 0)$ werkt. Een vector uit de nulruimte erbij optellen verandert $Bx$ niet: alle oplossingen zijn $(2, 1, 0) + c(2, -1, -1)$, een lijn die de oorsprong mist.
+</Step>
+<Step title="(c) Niet in de kolomruimte">
+Elke $b$ in $C(B)$ is $x_1(1, 0, 2, 1) + x_2(1, 1, 0, 3)$. Een tweede component 0 dwingt $x_2 = 0$ af, en daarna dwingt een derde component 0 $x_1 = 0$ af, zodat $b = 0$ overblijft, niet $(1, 0, 0, 0)$. Dus $Bx = (1, 0, 0, 0)$ heeft geen oplossing.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- De doorsnede van twee deelruimten is een deelruimte; de vereniging meestal niet.
+- $C(A)$, alle combinaties van de kolommen, ligt in $\mathrm{R}^m$; $Ax = b$ is oplosbaar precies als $b$ in $C(A)$ ligt.
+- $N(A)$, alle oplossingen van $Ax = 0$, ligt in $\mathrm{R}^n$ en is een deelruimte door $A(v + w) = Av + Aw$ en $A(cv) = cAv$.
+- De oplossingen van $Ax = b \ne 0$ vormen geen deelruimte; in het voorbeeld zijn ze één oplossing plus de lijn van de nulruimte.
+- Deelruimten worden beschreven door vectoren om te combineren of door vergelijkingen waaraan de vectoren moeten voldoen.

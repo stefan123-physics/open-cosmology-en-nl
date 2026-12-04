@@ -3387,3 +3387,17 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | random matrix | een toevallig (aselect) gekozen matrix | never "willekeurig", which means arbitrary | geometry-of-linear-equations |
 | calculus | de analyse (calculus) | as in 18.01 and 18.02 | factorization-a-lu |
 | basic (most basic factorisation) | fundamenteel | not "elementair", a technical word here; avoid "kern-" compounds near the nullspace | factorization-a-lu |
+
+## Additions (Account A, 2026-12-04, 18.06 Lectures 5 to 7 and Set 1)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| echelon form / reduced row echelon form | de rijtrapvorm / de gereduceerde rijtrapvorm | for all of 18.06; the main list's "de trapvorm" is the "ook" form | solving-ax-0-special-solutions |
+| row operation | de rijbewerking | not "rijoperatie" | 18-06-problem-set-1 |
+| size of a square matrix | van orde n | "van afmetingen m × n" when both are given | transposes-permutations-vector-spaces |
+| pivot entries (of a solution vector) | de pivotcomponenten | | solving-ax-0-special-solutions |
+| nullspace matrix / main diagonal | de nulruimtematrix / de hoofddiagonaal | | solving-ax-0-special-solutions |
+| distributive law / closed under | de distributieve eigenschap / gesloten onder | | transposes-permutations-vector-spaces |
+| union / intersection | de vereniging / de doorsnede | | column-space-and-nullspace |
+| solve for x | oplossen naar x | | solving-ax-0-special-solutions |
+| "Ax = b is solvable exactly when" | "Ax = b is oplosbaar precies als" | not "is precies oplosbaar" | column-space-and-nullspace |

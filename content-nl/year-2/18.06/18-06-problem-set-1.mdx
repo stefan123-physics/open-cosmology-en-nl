@@ -1,0 +1,1028 @@
+---
+translatedFrom: "4fa0d4ad9644"
+status: reviewed
+title: "Opgavenset 1: lineaire vergelijkingen, eliminatie en matrixvermenigvuldiging"
+summary: "Zes eigen opgaven bij college 1 tot en met 3: het rijbeeld en het kolombeeld van een stelsel, singuliere en inverteerbare matrices, eliminatie met multiplicatoren en pivotelementen, terugsubstitutie, eliminatiematrices en permutatiematrices, de vier manieren om matrices te vermenigvuldigen, vermenigvuldigen met blokken, en het idee van de inverse."
+---
+
+Deze set oefent drie lessen: [de meetkunde van lineaire vergelijkingen](/courses/18-06/geometry-of-linear-equations) (college 1), [eliminatie met matrices](/courses/18-06/elimination-with-matrices) (college 2) en de eerste helft van [matrixvermenigvuldiging en inverse matrices](/courses/18-06/multiplication-and-inverse-matrices) (college 3): de manieren om te vermenigvuldigen, en wat een inverse is. Inversen berekenen met de eliminatie van Gauss en Jordan (Gauss–Jordan elimination) hoort bij Opgavenset 2.
+
+De opgavensets van MIT voor 18.06 geven oefeningen op uit een leerboek dat niet open gelicentieerd is, dus deze set bestaat uit eigen opgaven bij dezelfde colleges, in de volgorde van de colleges van MIT. Er is geen opgave van MIT of uit het leerboek gebruikt: elke matrix en elk getal hieronder is van ons, en dat geldt ook voor de hints en de uitwerkingen. De formules komen uit de lessen en uit de transcripten van de colleges die ze citeren.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ of kies daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Een getalvak wil een decimaal getal, geen breuk: schrijf $0.25$, niet $1/4$. Elk getalvak accepteert elke waarde die hoogstens $0.01$ van de exacte waarde afwijkt. Een matrix kun je niet typen: een vak vraagt naar een van haar elementen (entries), of je kiest de matrix uit een lijst. De elementen worden genummerd per rij, dan per kolom, beginnend bij 1: "het element in rij 2, kolom 3" is het derde getal van de tweede rij.
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `(2*s - 1)/(s + 4)`, en accepteert elke juiste schrijfwijze van het antwoord.
+
+Sommige onderdelen vragen je iets aan te tonen. Die hebben geen antwoordvak: schrijf je redenering op, open dan de uitwerking en beoordeel jezelf. De punten hier (in totaal 100) en hun verdeling over de onderdelen zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je nodig hebt uit de lessen
+
+**De twee beelden** (college 1). Een stelsel lineaire vergelijkingen (system of linear equations) is $Ax = b$. In het rijbeeld (row picture) is elke vergelijking een lijn (in twee dimensies) of een vlak (in drie), en de oplossing is waar ze elkaar snijden. In het kolombeeld (column picture) is $Ax$ een combinatie van de kolommen van $A$, met de elementen van $x$ als hoeveelheden:
+
+<Formula label="Matrix maal vector, per kolom" tex="\begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}\begin{pmatrix} 1 \\ 2 \end{pmatrix} = 1\begin{pmatrix} 2 \\ 1 \end{pmatrix} + 2\begin{pmatrix} 5 \\ 3 \end{pmatrix} = \begin{pmatrix} 12 \\ 7 \end{pmatrix}" cite="reading1" at="p. 19" />
+
+Als de combinaties van de kolommen de hele ruimte vullen, is $Ax = b$ voor elke $b$ oplosbaar en is $A$ inverteerbaar (invertible). Als de kolommen in één vlak liggen (bij een $3 \times 3$-matrix), zijn alleen de rechterleden (right-hand sides) in dat vlak bereikbaar, en is $A$ singulier (singular; pagina's 15–16).
+
+**Eliminatie** (elimination; college 2). Trek een veelvoud $\ell$ van een pivotrij (pivot row) af van elke rij eronder, om nullen onder het pivotelement (pivot) te krijgen; het resultaat is een bovendriehoeksmatrix (upper triangular matrix) $U$, en dezelfde stappen maken van $b$ een $c$. Dan los je $Ux = c$ op met terugsubstitutie (back substitution), van onder naar boven (pagina's 2–9). Een nul op een pivotpositie (pivot position) verhelp je met een rijverwisseling (row exchange) met een lagere rij die daar een element ongelijk aan nul heeft; als geen rij eronder kan helpen, is de matrix niet inverteerbaar (pagina's 5–7). De stap "trek $\ell$ keer rij 1 af van rij 2" is een vermenigvuldiging met de eliminatiematrix (elimination matrix) $E_{21}$, de eenheidsmatrix (identity matrix) met $-\ell$ in rij 2, kolom 1, en alle stappen samen zijn (pagina's 13–16)
+
+<Formula label="Eliminatie in één regel" tex="E_{32}(E_{21}A) = U = (E_{32}E_{21})A" cite="reading2" at="pp. 15–16" />
+
+Een rijverwisseling is een vermenigvuldiging met een permutatiematrix (permutation matrix) $P$: voer de verwisseling uit op de eenheidsmatrix en gebruik het resultaat. Links werkt een matrix op de rijen, rechts op de kolommen, en in het algemeen is $AB \neq BA$ (pagina's 17–18). De inverse van "trek $\ell$ keer rij 1 af van rij 2" telt het er weer bij op (pagina 20).
+
+**Matrixvermenigvuldiging** (matrix multiplication; college 3). Voor een $m \times n$-matrix $A$ en een $n \times p$-matrix $B$ is het element in rij $i$, kolom $j$ van $AB$ rij $i$ van $A$ maal kolom $j$ van $B$ (pagina's 1–4):
+
+<Formula label="Element van een product" tex="(AB)_{ij} = \sum_{k=1}^{n} a_{ik}\,b_{kj}, \qquad (m \times n)(n \times p) = m \times p" cite="reading3" at="pp. 2–4" />
+
+Elke kolom van $AB$ is een combinatie van de kolommen van $A$, en elke rij van $AB$ een combinatie van de rijen van $B$ (pagina's 4–7). $AB$ is ook een som van kolommen maal rijen, en passende blokken (blocks) vermenigvuldig je zoals elementen (pagina's 7–11):
+
+<Formula label="Kolommen maal rijen" tex="AB = \sum_{k=1}^{n} (\text{kolom } k \text{ van } A)(\text{rij } k \text{ van } B)" cite="reading3" at="pp. 8–9" />
+
+**De inverse** (college 3). Een vierkante matrix $A$ is inverteerbaar als een matrix $A^{-1}$ bestaat met (pagina 12)
+
+<Formula label="De inverse" tex="A^{-1}A = I = AA^{-1}" cite="reading3" at="p. 12" />
+
+Als $Ax = 0$ voor een $x$ ongelijk aan nul, dan heeft $A$ geen inverse (pagina's 14–16).
+
+## Opgave 1
+
+<Exercise id="p1" title="Twee beelden van een $2 \times 2$-stelsel" points={16}>
+
+Neem het stelsel $2x + 3y = 4$, $\;x - y = -3$.
+
+<Part label="a" points={4}>
+
+Los het stelsel op: bepaal $x$ en $y$.
+
+<Hint>
+
+Elimineer: trek een veelvoud van de eerste vergelijking af van de tweede, zodat $x$ wegvalt. Substitueer daarna terug.
+
+</Hint>
+
+<Answer id="p1-a-x" label="$x =$" value="-1" tolerance="0.01" calc="p1-a-x" />
+
+<Answer id="p1-a-y" label="$y =$" value="2" tolerance="0.01" calc="p1-a-y" />
+
+<Solution>
+
+**Het idee.** In het rijbeeld is het antwoord het punt waar de twee lijnen elkaar snijden; eliminatie vindt dat punt.
+
+<Step title="Elimineren en substitueren">
+
+Trek $\frac12$ van de eerste vergelijking af van de tweede: $(1 - 1)x + (-1 - \frac32)y = -3 - 2$, dus $-\frac52y = -5$ en $y = 2$. Dan geeft $2x + 6 = 4$ dat $x = -1$.
+
+</Step>
+
+<Step title="Controle">
+
+Beide vergelijkingen: $2(-1) + 3(2) = 4$ en $-1 - 2 = -3$. In het kolombeeld is $-1$ keer de kolom $(2, 1)$ plus $2$ keer de kolom $(3, -1)$ gelijk aan $(-2 + 6, -1 - 2) = (4, -3)$, en dat is $b$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Houd dezelfde linkerleden (left-hand sides). Bij welk rechterlid $b = (b_1, b_2)$ hoort de oplossing $x = 2$, $y = 1$?
+
+<Hint>
+
+Lees het stelsel als $x$ keer kolom 1 plus $y$ keer kolom 2 van de matrix. Hier ken je de hoeveelheden.
+
+</Hint>
+
+<Answer id="p1-b-1" label="$b_1 =$" value="7" tolerance="0.01" calc="p1-b-1" />
+
+<Answer id="p1-b-2" label="$b_2 =$" value="1" tolerance="0.01" calc="p1-b-2" />
+
+<Solution>
+
+**Het idee.** $Ax$ is een combinatie van de kolommen van $A$: hier twee keer de eerste kolom en één keer de tweede.
+
+<Step title="Per kolom">
+
+<Formula label="De combinatie" tex="2\begin{pmatrix} 2 \\ 1 \end{pmatrix} + 1\begin{pmatrix} 3 \\ -1 \end{pmatrix} = \begin{pmatrix} 7 \\ 1 \end{pmatrix}" cite="reading1" at="p. 19 (multiplication by columns; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+Per rij zijn de twee inproducten (dot products) $(2, 3)\cdot(2, 1) = 7$ en $(1, -1)\cdot(2, 1) = 1$: dezelfde $b$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Vervang nu de coëfficiënt $-1$ van $y$ in de tweede vergelijking door een getal $a$, zodat de matrix $\begin{pmatrix} 2 & 3 \\ 1 & a \end{pmatrix}$ wordt. Voor welke $a$ is deze matrix singulier? Wat laat het rijbeeld zien voor die $a$, met het rechterlid $(4, -3)$ van het oorspronkelijke stelsel?
+
+<Hint>
+
+De matrix is singulier als haar twee kolommen op één lijn door de oorsprong (origin) liggen: als de ene kolom een veelvoud van de andere is.
+
+</Hint>
+
+<Hint>
+
+Vergelijk voor het rijbeeld de twee vergelijkingen: is de tweede een veelvoud van de eerste, linkerlid en rechterlid?
+
+</Hint>
+
+<Answer id="p1-c-a" label="De matrix is singulier voor $a =$" value="1.5" tolerance="0.01" calc="p1-c-a" />
+
+<Answer id="p1-c-pic" label="Voor die $a$ en het rechterlid $(4, -3)$ laat het rijbeeld zien:"
+  choices={["twee lijnen die elkaar in één punt snijden", "één lijn die twee keer is getekend: elk punt ervan is een oplossing", "twee evenwijdige lijnen, dus er is geen oplossing", "twee lijnen die elkaar in de oorsprong snijden"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Singulier betekent dat de kolommen evenwijdig zijn. Dan hebben de twee lijnen van het rijbeeld dezelfde helling (slope), en het rechterlid beslist of ze samenvallen.
+
+<Step title="Evenwijdige kolommen">
+
+De kolom $(3, a)$ is alleen een veelvoud van $(2, 1)$ als ze $\frac32$ keer die kolom is: $a = \frac32 = 1.5$. Dan ligt elke combinatie van de kolommen op de lijn door $(2, 1)$, dus de meeste rechterleden zijn niet bereikbaar.
+
+</Step>
+
+<Step title="Het rijbeeld">
+
+Met $a = 1.5$ zijn de vergelijkingen $2x + 3y = 4$ en $x + 1.5y = -3$. Twee keer de tweede is $2x + 3y = -6$: hetzelfde linkerlid als de eerste vergelijking, met een ander rechterlid. De twee lijnen zijn evenwijdig en snijden elkaar nooit, dus er is geen oplossing.
+
+</Step>
+
+<Step title="Controle">
+
+In het kolombeeld: $(4, -3)$ is geen veelvoud van $(2, 1)$, dus het is niet bereikbaar. Een rechterlid zoals $(4, 2)$, op de lijn door $(2, 1)$, zou één lijn geven die twee keer is getekend, en oneindig veel oplossingen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Houd het rechterlid $(4, -3)$ en de matrix van onderdeel (c), met $a \neq 1.5$. Los op met eliminatie en geef $y$ als formule in $a$.
+
+<Hint>
+
+Trek $\frac12$ van rij 1 af van rij 2, aan beide kanten. Het tweede pivotelement hangt dan af van $a$.
+
+</Hint>
+
+<Answer id="p1-d" label="$y =$" expr="-10/(2*a - 3)"
+  vars={{ a: [-1, 1] }} names={{ a: "a" }}
+  mistakes={[
+    { expr: "-2/(2*a - 3)", hint: "Ook aan de rechterkant moet je de helft van rij 1 aftrekken, niet optellen: het nieuwe rechterlid is −3 − ½ · 4 = −5, niet −1." },
+    { expr: "10/(2*a - 3)", hint: "Er is een minteken verloren gegaan: voor a = −1 geeft dit y = −2, maar onderdeel (a) vond y = 2." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Eén eliminatiestap laat een driehoeksstelsel over; het tweede pivotelement daarvan is $a - \frac32$.
+
+<Step title="Elimineren">
+
+Rij 2 min $\frac12$ rij 1 geeft $(a - \frac32)y = -3 - 2 = -5$. Dus
+
+<Formula label="$y$ als functie van $a$" tex="y = \frac{-5}{a - \frac32} = -\frac{10}{2a - 3}" cite="mit" at="Problem 1(d) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Voor $a = -1$: $y = -10/(-5) = 2$, zoals in onderdeel (a). Als $a$ naar $1.5$ gaat, gaat het tweede pivotelement naar nul en groeit $y$ onbegrensd: de twee lijnen worden evenwijdig en hun snijpunt loopt weg, zoals onderdeel (c) vond.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Kolommen in drie dimensies" points={14}>
+
+Neem de matrix met de kolommen $(1, 0, 1)$, $(2, 1, 0)$ en $(0, 1, 3)$:
+
+<Formula label="Een $3 \times 3$-matrix" tex="A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 3 \end{pmatrix}" cite="reading1" at="pp. 9–12 (the column picture; the matrix is our own)" />
+
+<Part label="a" points={5}>
+
+Bepaal de combinatie $x = (x_1, x_2, x_3)$ van de kolommen die $b = (5, 3, 4)$ geeft.
+
+<Hint>
+
+Schrijf de drie vergelijkingen uit: de tweede rij bevat alleen $x_2$ en $x_3$, de derde alleen $x_1$ en $x_3$. Druk $x_1$ en $x_2$ uit in $x_3$ en vul ze in in de eerste rij.
+
+</Hint>
+
+<Answer id="p2-a-1" label="$x_1 =$" value="1" tolerance="0.01" calc="p2-a-1" />
+
+<Answer id="p2-a-2" label="$x_2 =$" value="2" tolerance="0.01" calc="p2-a-2" />
+
+<Answer id="p2-a-3" label="$x_3 =$" value="1" tolerance="0.01" calc="p2-a-3" />
+
+<Solution>
+
+**Het idee.** Het kolombeeld vraagt naar de hoeveelheid van elke kolom; de drie vergelijkingen zeggen hetzelfde, rij voor rij.
+
+<Step title="Oplossen">
+
+De rijen zijn $x_1 + 2x_2 = 5$, $x_2 + x_3 = 3$ en $x_1 + 3x_3 = 4$. Uit de laatste twee volgt $x_2 = 3 - x_3$ en $x_1 = 4 - 3x_3$. De eerste rij wordt $4 - 3x_3 + 6 - 2x_3 = 5$, dus $5x_3 = 5$ en $x_3 = 1$. Dan is $x_2 = 2$ en $x_1 = 1$.
+
+</Step>
+
+<Step title="Controle">
+
+<Formula label="De combinatie" tex="1\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix} + 2\begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix} + 1\begin{pmatrix} 0 \\ 1 \\ 3 \end{pmatrix} = \begin{pmatrix} 5 \\ 3 \\ 4 \end{pmatrix}" cite="reading1" at="p. 12 (the column picture; the numbers are our own)" />
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Vervang nu de derde kolom door $(4, 3, -2)$. Toon aan dat de nieuwe derde kolom een combinatie $\alpha\,(1, 0, 1) + \beta\,(2, 1, 0)$ van de eerste twee is, en geef $\alpha$ en $\beta$.
+
+<Hint>
+
+De middelste component van $\alpha(1, 0, 1) + \beta(2, 1, 0)$ bevat alleen $\beta$, de laatste alleen $\alpha$.
+
+</Hint>
+
+<Answer id="p2-b-alpha" label="$\alpha =$" value="-2" tolerance="0.01" calc="p2-b-alpha" />
+
+<Answer id="p2-b-beta" label="$\beta =$" value="3" tolerance="0.01" calc="p2-b-beta" />
+
+<Solution>
+
+**Het idee.** Vergelijk de componenten (components) één voor één, te beginnen met die waarin maar één onbekende staat.
+
+<Step title="Componenten vergelijken">
+
+De middelste componenten geven $\beta = 3$, de laatste $\alpha = -2$. De eerste component is dan $\alpha + 2\beta = -2 + 6 = 4$, en dat klopt met het eerste element van $(4, 3, -2)$. Dus de nieuwe derde kolom is $-2$ keer kolom 1 plus $3$ keer kolom 2.
+
+</Step>
+
+<Step title="Controle">
+
+$-2(1, 0, 1) + 3(2, 1, 0) = (-2 + 6, 3, -2) = (4, 3, -2)$. Alle drie de kolommen liggen nu in één vlak door de oorsprong: de nieuwe matrix is singulier (transcript van college 1, pagina 16).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Met de nieuwe derde kolom van onderdeel (b) is het rechterlid $b = (5, 3, b_3)$ maar voor één waarde van $b_3$ bereikbaar. Bepaal die. Hoeveel oplossingen $x$ heeft $Ax = b$ dan?
+
+<Hint>
+
+Elke combinatie van de drie kolommen is een combinatie van de eerste twee. Bij welke $b_3$ is $(5, 3, b_3)$ een combinatie van $(1, 0, 1)$ en $(2, 1, 0)$?
+
+</Hint>
+
+<Hint>
+
+Voor het aantal: begin bij één oplossing en tel er een combinatie van de kolommen bij op die de nulvector (zero vector) geeft.
+
+</Hint>
+
+<Answer id="p2-c-b3" label="$b_3 =$" value="-1" tolerance="0.01" calc="p2-c-b3" />
+
+<Answer id="p2-c-count" label="Voor die $b_3$ is het aantal oplossingen"
+  choices={["nul", "precies één", "precies drie", "oneindig veel"]} answer={3} />
+
+<Solution>
+
+**Het idee.** De bereikbare rechterleden vormen het vlak van de eerste twee kolommen; binnen dat vlak kun je een punt op veel manieren bereiken, omdat de derde kolom niets nieuws toevoegt.
+
+<Step title="De bereikbare $b$">
+
+Van de eerste twee kolommen heeft alleen $(2, 1, 0)$ een middelste component, dus die neem je $3$ keer om de middelste $3$ te krijgen. De eerste component heeft dan $5 - 6 = -1$ keer $(1, 0, 1)$ nodig, en dat legt de laatste component vast: $b_3 = -1$. Elke andere $b_3$ ligt buiten het vlak.
+
+</Step>
+
+<Step title="Hoeveel oplossingen">
+
+Eén oplossing is $x = (-1, 3, 0)$. Volgens onderdeel (b) geeft $x = (-2, 3, -1)$ dat $Ax = 0$, dus als je een willekeurig veelvoud van $(-2, 3, -1)$ bij $(-1, 3, 0)$ optelt, krijg je weer een oplossing: oneindig veel.
+
+</Step>
+
+<Step title="Controle">
+
+$-1(1, 0, 1) + 3(2, 1, 0) = (5, 3, -1)$. Met $t = 1$: $x = (-3, 6, -1)$ geeft $-3(1, 0, 1) + 6(2, 1, 0) - (4, 3, -2) = (-3 + 12 - 4, 6 - 3, -3 + 2) = (5, 3, -1)$ ook.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Eliminatie en terugsubstitutie" points={20}>
+
+Los op met eliminatie:
+
+<Formula label="Het stelsel" tex="2x + y + z = 3, \qquad 4x - y + 3z = 11, \qquad -2x + 5y + z = -5" cite="reading2" at="pp. 1–2 (the method; the system is our own)" />
+
+Zijn matrix is $A = \begin{pmatrix} 2 & 1 & 1 \\ 4 & -1 & 3 \\ -2 & 5 & 1 \end{pmatrix}$ en zijn rechterlid $b = (3, 11, -5)$. De multiplicator (multiplier) $\ell_{21}$ is het aantal keren dat rij 1 van rij 2 wordt afgetrokken, enzovoort.
+
+<Part label="a" points={7}>
+
+Bepaal de drie multiplicatoren $\ell_{21}$, $\ell_{31}$, $\ell_{32}$ en het tweede en derde pivotelement. (Het eerste pivotelement is de $2$ linksboven.)
+
+<Hint>
+
+Een multiplicator is het element dat weg moet, gedeeld door het pivotelement erboven. Een multiplicator kan negatief zijn: een negatief veelvoud van rij 1 aftrekken betekent optellen.
+
+</Hint>
+
+<Hint>
+
+Nadat de elementen onder het eerste pivotelement nul zijn gemaakt, is het tweede pivotelement het nieuwe element in rij 2, kolom 2; $\ell_{32}$ gebruikt dat nieuwe element, niet de oude $-1$.
+
+</Hint>
+
+<Answer id="p3-a-l21" label="$\ell_{21} =$" value="2" tolerance="0.01" calc="p3-a-l21" />
+
+<Answer id="p3-a-l31" label="$\ell_{31} =$" value="-1" tolerance="0.01" calc="p3-a-l31" />
+
+<Answer id="p3-a-l32" label="$\ell_{32} =$" value="-2" tolerance="0.01" calc="p3-a-l32" />
+
+<Answer id="p3-a-p2" label="Het tweede pivotelement is" value="-3" tolerance="0.01" calc="p3-a-p2" />
+
+<Answer id="p3-a-p3" label="Het derde pivotelement is" value="4" tolerance="0.01" calc="p3-a-p3" />
+
+<Solution>
+
+**Het idee.** Maak kolom 1 onder het eerste pivotelement nul, en dan kolom 2 onder het tweede.
+
+<Step title="Kolom 1">
+
+$\ell_{21} = 4/2 = 2$: rij 2 min 2 keer rij 1 is $(0, -3, 1)$. $\ell_{31} = -2/2 = -1$: rij 3 min $(-1)$ keer rij 1, dat wil zeggen rij 3 plus rij 1, is $(0, 6, 2)$. Het tweede pivotelement is $-3$.
+
+</Step>
+
+<Step title="Kolom 2">
+
+$\ell_{32} = 6/(-3) = -2$: de nieuwe rij 3 min $(-2)$ keer de nieuwe rij 2 is $(0, 6 - 6, 2 + 2) = (0, 0, 4)$. Het derde pivotelement is $4$:
+
+<Formula label="De bovendriehoeksmatrix $U$" tex="A \to \begin{pmatrix} 2 & 1 & 1 \\ 0 & -3 & 1 \\ 0 & 6 & 2 \end{pmatrix} \to \begin{pmatrix} 2 & 1 & 1 \\ 0 & -3 & 1 \\ 0 & 0 & 4 \end{pmatrix} = U" cite="reading2" at="pp. 3–5 (the steps; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+Geen enkel pivotelement is nul, dus er was geen rijverwisseling nodig en $A$ is inverteerbaar. De regel uit de les dat het product van de pivotelementen de determinant is, geeft $2 \cdot (-3) \cdot 4 = -24$; een latere set berekent determinanten rechtstreeks.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Voer dezelfde stappen uit op het rechterlid om $c$ te krijgen, met $Ux = c$. Geef het laatste element van $c$, en los daarna op met terugsubstitutie.
+
+<Hint>
+
+Neem $b$ mee als vierde kolom; zo krijg je de aangevulde matrix (augmented matrix). Elke rijbewerking (row operation) van onderdeel (a) werkt er ook op.
+
+</Hint>
+
+<Answer id="p3-b-c3" label="Het laatste element van $c$ is" value="8" tolerance="0.01" calc="p3-b-c3" />
+
+<Answer id="p3-b-x" label="$x =$" value="1" tolerance="0.01" calc="p3-b-x" />
+
+<Answer id="p3-b-y" label="$y =$" value="-1" tolerance="0.01" calc="p3-b-y" />
+
+<Answer id="p3-b-z" label="$z =$" value="2" tolerance="0.01" calc="p3-b-z" />
+
+<Solution>
+
+**Het idee.** Het rechterlid doorloopt dezelfde stappen; daarna los je het driehoeksstelsel van onder naar boven op.
+
+<Step title="Het rechterlid">
+
+$11 - 2 \cdot 3 = 5$ en $-5 + 3 = -2$ na kolom 1; daarna $-2 + 2 \cdot 5 = 8$ na kolom 2. Dus $c = (3, 5, 8)$ en
+
+<Formula label="Het driehoeksstelsel" tex="2x + y + z = 3, \qquad -3y + z = 5, \qquad 4z = 8" cite="reading2" at="p. 9 (back substitution; the numbers are our own)" />
+
+</Step>
+
+<Step title="Terugsubstitutie">
+
+$4z = 8$ geeft $z = 2$. Dan geeft $-3y + 2 = 5$ dat $y = -1$. Dan geeft $2x - 1 + 2 = 3$ dat $x = 1$.
+
+</Step>
+
+<Step title="Controle">
+
+Vul $(1, -1, 2)$ in in de oorspronkelijke vergelijkingen: $2 - 1 + 2 = 3$, $4 + 1 + 6 = 11$, $-2 - 5 + 2 = -5$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={7}>
+
+Twee veranderingen aan $A$, één voor één. Verander eerst het element in rij 3, kolom 3 (de coëfficiënt van $z$ in de derde vergelijking) van $1$ in een getal $q$: voor welke $q$ loopt de eliminatie definitief vast? Ga daarna terug naar $A$ en verander het element in rij 2, kolom 2 van $-1$ in een getal $s$: voor welke $s$ staat er een nul op de tweede pivotpositie, en wat gebeurt er dan?
+
+<Hint>
+
+Doe onderdeel (a) opnieuw, met de letter in plaats van het getal. Slechts een paar van de elementen die het oplevert, veranderen.
+
+</Hint>
+
+<Hint>
+
+Een nul op een pivotpositie is onschuldig als een rij eronder in die kolom een element ongelijk aan nul heeft.
+
+</Hint>
+
+<Answer id="p3-c-q" label="De eliminatie loopt definitief vast als $q =$" value="-3" tolerance="0.01" calc="p3-c-q" />
+
+<Answer id="p3-c-s" label="Op de tweede pivotpositie staat een nul als $s =$" value="2" tolerance="0.01" calc="p3-c-s" />
+
+<Answer id="p3-c-what" label="Voor die $s$:"
+  choices={["geen rij eronder kan helpen: de matrix is singulier", "een rijverwisseling geeft drie pivotelementen ongelijk aan nul", "de eliminatie gaat zonder enige verandering door", "alleen een verwisseling van twee kolommen kan helpen"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Volg het veranderde element door de eliminatiestappen en kijk in welk pivotelement het terechtkomt.
+
+<Step title="Het element $q$">
+
+De stappen van onderdeel (a) hangen niet af van het element in rij 3, kolom 3; ze tellen er alleen iets bij op. Na kolom 1 is het $q + 1$; na kolom 2 is het $q + 1 + 2 \cdot 1 = q + 3$. Dat is het derde pivotelement, en eronder staat niets om mee te verwisselen: de eliminatie loopt definitief vast bij $q = -3$, en de matrix is dan singulier.
+
+</Step>
+
+<Step title="Het element $s$">
+
+Na kolom 1 is rij 2 gelijk aan $(4, s, 3) - 2(2, 1, 1) = (0, s - 2, 1)$, terwijl rij 3 nog $(0, 6, 2)$ is. Dus $s = 2$ zet een nul op de tweede pivotpositie. Rij 3 heeft daar een $6$, dus verwissel rij 2 en rij 3:
+
+<Formula label="Na de verwisseling" tex="\begin{pmatrix} 2 & 1 & 1 \\ 0 & 6 & 2 \\ 0 & 0 & 1 \end{pmatrix}" cite="reading2" at="pp. 5–6 (a row exchange; the numbers are our own)" />
+
+Dit is al een bovendriehoeksmatrix, met de pivotelementen $2$, $6$, $1$: de veranderde matrix is inverteerbaar.
+
+</Step>
+
+<Step title="Controle">
+
+Met $q = -3$ stuurt de veranderde matrix $x = (-2, 1, 3)$ naar $(-4 + 1 + 3, -8 - 1 + 9, 4 + 5 - 9) = (0, 0, 0)$: een $x$ ongelijk aan nul met uitvoer nul, dus die matrix heeft geen inverse (transcript van college 3, pagina 16).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Eliminatiematrices en permutatiematrices" points={16}>
+
+Gebruik de matrix $A$ van Opgave 3 en de eliminatiematrices $E_{21}$, $E_{31}$, $E_{32}$ van haar eliminatie: elk ervan is de $3 \times 3$-eenheidsmatrix met $-\ell$ op de plaats van haar multiplicator, zodat $E_{32}E_{31}E_{21}A = U$.
+
+<Part label="a" points={5}>
+
+Vermenigvuldig de drie tot één matrix $E = E_{32}E_{31}E_{21}$, met $EA = U$. Wat is het element van $E$ in rij 3, kolom 1?
+
+<Hint>
+
+Schrijf eerst de drie matrices uit. Bereken dan $E_{31}E_{21}$, en laat $E_{32}$ op de rijen ervan werken: links verandert $E_{32}$ alleen rij 3.
+
+</Hint>
+
+<Hint>
+
+Het element is geen van de multiplicatoren. Rij 3 van $E$ houdt alles bij wat er met rij 3 is gebeurd, ook de kopie van rij 1 die met rij 2 meekwam.
+
+</Hint>
+
+<Answer id="p4-a" label="Het element van $E$ in rij 3, kolom 1 is" value="-3" tolerance="0.01" calc="p4-a" />
+
+<Solution>
+
+**Het idee.** Elke eliminatiematrix is de eenheidsmatrix met één veranderd element, en een matrix links combineert rijen.
+
+<Step title="De drie matrices">
+
+Met $\ell_{21} = 2$, $\ell_{31} = -1$, $\ell_{32} = -2$ uit Opgave 3:
+
+<Formula label="De eliminatiematrices" tex="E_{21} = \begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \quad E_{31} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}, \quad E_{32} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 2 & 1 \end{pmatrix}" cite="reading2" at="pp. 13–14 (the form; the numbers are our own)" />
+
+</Step>
+
+<Step title="Het product">
+
+$E_{31}E_{21}$ is de eenheidsmatrix met $-2$ in rij 2, kolom 1 en $1$ in rij 3, kolom 1. Dan telt $E_{32}$ 2 keer rij 2 op bij rij 3: $(1, 0, 1) + 2(-2, 1, 0) = (-3, 2, 1)$. Dus
+
+<Formula label="De hele eliminatie in één matrix" tex="E = E_{32}E_{31}E_{21} = \begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ -3 & 2 & 1 \end{pmatrix}" cite="mit" at="Problem 4(a) (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Rij 3 van $EA$ is $-3(2, 1, 1) + 2(4, -1, 3) + 1(-2, 5, 1) = (-6 + 8 - 2, -3 - 2 + 5, -3 + 6 + 1) = (0, 0, 4)$, de laatste rij van $U$. En $E$ toegepast op $b = (3, 11, -5)$ geeft als laatste element $-9 + 22 - 5 = 8$, zoals in Opgave 3(b).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Doet de volgorde van twee eliminatiematrices ertoe? Bepaal het element in rij 3, kolom 1 van $E_{32}E_{21}$, en dat van $E_{21}E_{32}$.
+
+<Hint>
+
+In $E_{32}E_{21}$ werkt de matrix $E_{32}$ op de rijen van $E_{21}$; in $E_{21}E_{32}$ werkt de matrix $E_{21}$ op de rijen van $E_{32}$. Welke rij verandert elk ervan?
+
+</Hint>
+
+<Answer id="p4-b-1" label="In $E_{32}E_{21}$ is het element in rij 3, kolom 1" value="-4" tolerance="0.01" calc="p4-b-1" />
+
+<Answer id="p4-b-2" label="In $E_{21}E_{32}$ is het element in rij 3, kolom 1" value="0" tolerance="0.01" calc="p4-b-2" />
+
+<Solution>
+
+**Het idee.** Een matrix links verandert rijen: het resultaat hangt af van wat er al in de rijen staat die ze gebruikt.
+
+<Step title="$E_{32}E_{21}$">
+
+$E_{32}$ telt 2 keer rij 2 van $E_{21}$ op bij rij 3 van $E_{21}$: $(0, 0, 1) + 2(-2, 1, 0) = (-4, 2, 1)$. Het element is $-4$.
+
+</Step>
+
+<Step title="$E_{21}E_{32}$">
+
+$E_{21}$ trekt 2 keer rij 1 van $E_{32}$ af van rij 2, en laat rij 3 van $E_{32}$ met rust: rij 3 blijft $(0, 2, 1)$. Het element is $0$.
+
+</Step>
+
+<Step title="Controle">
+
+Dus $E_{32}E_{21} \neq E_{21}E_{32}$: de commutatieve eigenschap (commutative law) geldt niet, zelfs niet voor deze eenvoudige matrices (transcript van college 2, pagina 18). In $E_{32}E_{21}$ komt de stap op rij 2 eerst, en het deel van rij 1 daarin wordt meegenomen naar rij 3; in de andere volgorde verandert rij 3 voordat rij 2 iets van rij 1 heeft overgenomen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Neem voor $P$ de permutatiematrix die rij 2 en rij 3 van de $3 \times 3$-eenheidsmatrix verwisselt. Bepaal het element in rij 2, kolom 3 van $PA$, en dat van $AP$.
+
+<Hint>
+
+$P$ links werkt op de rijen van $A$; $P$ rechts werkt op haar kolommen.
+
+</Hint>
+
+<Answer id="p4-c-1" label="In $PA$ is het element in rij 2, kolom 3" value="1" tolerance="0.01" calc="p4-c-1" />
+
+<Answer id="p4-c-2" label="In $AP$ is het element in rij 2, kolom 3" value="-1" tolerance="0.01" calc="p4-c-2" />
+
+<Solution>
+
+**Het idee.** Links verwisselt $P$ rijen, rechts verwisselt ze kolommen.
+
+<Step title="$PA$">
+
+$PA$ is $A$ met rij 2 en rij 3 verwisseld: haar rij 2 is $(-2, 5, 1)$, en het element in kolom 3 is $1$.
+
+</Step>
+
+<Step title="$AP$">
+
+$AP$ is $A$ met kolom 2 en kolom 3 verwisseld: haar rij 2 is $(4, 3, -1)$, en het element in kolom 3 is $-1$.
+
+</Step>
+
+<Step title="Controle">
+
+Met de regel voor elementen: rij 2 van $P$ is $(0, 0, 1)$, en het inproduct ervan met kolom 3 van $A$, $(1, 3, 1)$, is $1$. Rij 2 van $A$, $(4, -1, 3)$, met kolom 3 van $P$, $(0, 1, 0)$, geeft $-1$. Dit is de regel uit het college: rijen links, kolommen rechts (transcript van college 2, pagina's 17–18).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Welke matrix maakt $E_{32}$ ongedaan, zodat ze maal $E_{32}$ de eenheidsmatrix is?
+
+<Hint>
+
+Zeg in woorden wat $E_{32}$ met de rijen doet. De inverse stap doet het omgekeerde.
+
+</Hint>
+
+<Answer id="p4-d" label="De inverse van $E_{32}$ is de eenheidsmatrix met"
+  choices={["$-2$ in rij 3, kolom 2", "$2$ in rij 3, kolom 2", "$-2$ in rij 2, kolom 3", "$0.5$ in rij 3, kolom 2"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Wat de ene stap aftrekt, telt de inverse stap er weer bij op (transcript van college 2, pagina 20).
+
+<Step title="De stap ongedaan maken">
+
+$E_{32}$ telt 2 keer rij 2 op bij rij 3 (ze trekt $\ell_{32} = -2$ keer rij 2 af). Om dat ongedaan te maken, trek je 2 keer rij 2 af van rij 3: de eenheidsmatrix met $-2$ in rij 3, kolom 2.
+
+</Step>
+
+<Step title="Controle">
+
+Rij 3 van het product is $-2$ keer rij 2 van $E_{32}$ plus rij 3 van $E_{32}$: $-2(0, 1, 0) + (0, 2, 1) = (0, 0, 1)$. Rij 1 en rij 2 veranderen niet, dus het product is $I$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Vier manieren om te vermenigvuldigen, en blokken" points={18}>
+
+Neem
+
+<Formula label="Twee rechthoekige matrices" tex="A = \begin{pmatrix} 1 & 2 & 0 \\ -1 & 1 & 3 \end{pmatrix}, \qquad B = \begin{pmatrix} 2 & 1 \\ 0 & -1 \\ 1 & 4 \end{pmatrix}" cite="reading3" at="pp. 3–4 (the shapes; the matrices are our own)" />
+
+<Part label="a" points={4}>
+
+Als je een product element voor element berekent, is elk element ervan een som van producten van getallen. Hoeveel vermenigvuldigingen van getallen kost $AB$, en hoeveel kost $BA$?
+
+<Hint>
+
+Bepaal eerst de afmetingen van elk product, en tel dan de termen in de som voor één element.
+
+</Hint>
+
+<Answer id="p5-a-ab" label="Zoveel vermenigvuldigingen kost $AB$:" value="12" tolerance="0.01" calc="p5-a-ab" />
+
+<Answer id="p5-a-ba" label="Zoveel vermenigvuldigingen kost $BA$:" value="18" tolerance="0.01" calc="p5-a-ba" />
+
+<Solution>
+
+**Het idee.** Een product $(m \times n)(n \times p)$ heeft $mp$ elementen, elk een som van $n$ producten.
+
+<Step title="Tellen">
+
+$A$ is $2 \times 3$ en $B$ is $3 \times 2$. $AB$ is $2 \times 2$: $4$ elementen van elk $3$ producten, $12$ in totaal. $BA$ is $3 \times 3$: $9$ elementen van elk $2$ producten, $18$ in totaal.
+
+</Step>
+
+<Step title="Controle">
+
+Beide aantallen zijn $m \cdot n \cdot p$: $2 \cdot 3 \cdot 2 = 12$ en $3 \cdot 2 \cdot 3 = 18$. De twee producten hebben niet eens dezelfde afmetingen, laat staan dat ze gelijk zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal het element in rij 2, kolom 2 van $AB$, en het element in rij 3, kolom 1 van $BA$.
+
+<Hint>
+
+Eén element heeft één rij van de linkerfactor en één kolom van de rechterfactor nodig.
+
+</Hint>
+
+<Answer id="p5-b-ab" label="In $AB$ is het element in rij 2, kolom 2" value="10" tolerance="0.01" calc="p5-b-ab" />
+
+<Answer id="p5-b-ba" label="In $BA$ is het element in rij 3, kolom 1" value="-3" tolerance="0.01" calc="p5-b-ba" />
+
+<Solution>
+
+**Het idee.** Element $(i, j)$ van een product is rij $i$ van de linkerfactor maal kolom $j$ van de rechterfactor.
+
+<Step title="De twee elementen">
+
+Rij 2 van $A$, $(-1, 1, 3)$, maal kolom 2 van $B$, $(1, -1, 4)$: $-1 - 1 + 12 = 10$. Rij 3 van $B$, $(1, 4)$, maal kolom 1 van $A$, $(1, -1)$: $1 - 4 = -3$.
+
+</Step>
+
+<Step title="Controle per rij">
+
+Rij 3 van $BA$ is een combinatie van de rijen van $A$, met de hoeveelheden uit rij 3 van $B$: $1(1, 2, 0) + 4(-1, 1, 3) = (-3, 6, 12)$. Het eerste element is weer $-3$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Schrijf $AB$ als een som van drie producten kolom maal rij. Wat is het element in rij 1, kolom 2 van de tweede ervan, (kolom 2 van $A$)(rij 2 van $B$)?
+
+<Hint>
+
+Een kolom met twee elementen maal een rij met twee elementen is een $2 \times 2$-matrix: element $(i, j)$ is element $i$ van de kolom maal element $j$ van de rij.
+
+</Hint>
+
+<Answer id="p5-c" label="Het element in rij 1, kolom 2 van (kolom 2 van $A$)(rij 2 van $B$) is" value="-2" tolerance="0.01" calc="p5-c" />
+
+<Solution>
+
+**Het idee.** Elke term van de som is een volledige matrix; als je de drie optelt, krijg je $AB$.
+
+<Step title="De drie termen">
+
+<Formula label="$AB$ als kolommen maal rijen" tex="\begin{pmatrix} 1 \\ -1 \end{pmatrix}\begin{pmatrix} 2 & 1 \end{pmatrix} + \begin{pmatrix} 2 \\ 1 \end{pmatrix}\begin{pmatrix} 0 & -1 \end{pmatrix} + \begin{pmatrix} 0 \\ 3 \end{pmatrix}\begin{pmatrix} 1 & 4 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ -2 & -1 \end{pmatrix} + \begin{pmatrix} 0 & -2 \\ 0 & -1 \end{pmatrix} + \begin{pmatrix} 0 & 0 \\ 3 & 12 \end{pmatrix}" cite="reading3" at="pp. 8–9 (the rule; the numbers are our own)" />
+
+De tweede term heeft $2 \cdot (-1) = -2$ in rij 1, kolom 2.
+
+</Step>
+
+<Step title="Controle">
+
+De som is $\begin{pmatrix} 2 & -1 \\ 1 & 10 \end{pmatrix}$, en dat is $AB$, element voor element: bijvoorbeeld rij 1 van $A$ maal kolom 2 van $B$ is $1 - 2 + 0 = -1$, en het element in rij 2, kolom 2 is de $10$ van onderdeel (b).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Neem voor $u$ een kolom ongelijk aan nul met $m$ elementen en voor $v$ een rij ongelijk aan nul met $p$ elementen. Toon aan dat elke rij van de $m \times p$-matrix $uv$ een veelvoud van $v$ is, en elke kolom een veelvoud van $u$. Wat zegt dit over de rijen van elk van de drie termen in onderdeel (c)?
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Schrijf het element in rij $i$, kolom $j$ van $uv$ uit. Houd $i$ vast en laat $j$ lopen.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Het element van $uv$ in rij $i$, kolom $j$ is element $i$ van $u$ maal element $j$ van $v$.
+
+<Step title="Rijen en kolommen">
+
+Houd $i$ vast: rij $i$ van $uv$ is element $i$ van $u$ maal achtereenvolgens elk element van $v$, dus ze is dat getal maal $v$, een veelvoud van $v$. Houd $j$ vast: kolom $j$ is element $j$ van $v$ maal $u$, een veelvoud van $u$. Dus alle rijen liggen op de lijn door $v$ en alle kolommen op de lijn door $u$, zoals bij de kolom maal rij uit het college (transcript van college 3, pagina's 8–9).
+
+</Step>
+
+<Step title="De drie termen">
+
+In onderdeel (c) zijn de rijen van de eerste term veelvouden van $(2, 1)$, die van de tweede veelvouden van $(0, -1)$, die van de derde veelvouden van $(1, 4)$. $AB$ is een som van drie zulke matrices, elk zo eenvoudig als een matrix kan zijn zonder nul te zijn.
+
+</Step>
+
+<Step title="Controle">
+
+De tweede term heeft de rijen $(0, -2) = 2(0, -1)$ en $(0, -1) = 1(0, -1)$, waarbij de hoeveelheden $2$ en $1$ de elementen van kolom 2 van $A$ zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={4}>
+
+Blokken. Neem $C = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ en voor $M$ de $4 \times 4$-matrix met de blokken $\begin{pmatrix} I & 0 \\ C & I \end{pmatrix}$, waarin $I$ en $0$ de $2 \times 2$-eenheidsmatrix en -nulmatrix zijn. Bepaal het element in rij 4, kolom 1 van $M^2 = MM$. Toon daarna aan dat de blokmatrix $N = \begin{pmatrix} I & 0 \\ -C & I \end{pmatrix}$ voldoet aan $NM = I$ (deze laatste stap heeft geen vak).
+
+<Hint>
+
+Vermenigvuldig blokrijen met blokkolommen, alsof de blokken getallen zijn, maar houd hun volgorde in elk product aan. Rij 4, kolom 1 van $M^2$ ligt in het blok linksonder.
+
+</Hint>
+
+<Answer id="p5-e" label="Het element van $M^2$ in rij 4, kolom 1 is" value="6" tolerance="0.01" calc="p5-e" />
+
+<Solution>
+
+**Het idee.** Blokken vermenigvuldig je zoals elementen (transcript van college 3, pagina's 10–11).
+
+<Step title="$M$ in het kwadraat">
+
+<Formula label="Het kwadraat per blok" tex="M^2 = \begin{pmatrix} I & 0 \\ C & I \end{pmatrix}\begin{pmatrix} I & 0 \\ C & I \end{pmatrix} = \begin{pmatrix} I \cdot I + 0 \cdot C & I \cdot 0 + 0 \cdot I \\ C \cdot I + I \cdot C & C \cdot 0 + I \cdot I \end{pmatrix} = \begin{pmatrix} I & 0 \\ 2C & I \end{pmatrix}" cite="reading3" at="pp. 10–11 (block multiplication; the matrices are our own)" />
+
+Rij 4 van $M^2$ is de tweede rij van haar onderste blokken, en kolom 1 de eerste kolom van haar linkerblokken: het element is $2 \cdot 3 = 6$, het element van $2C$ in rij 2, kolom 1.
+
+</Step>
+
+<Step title="De inverse">
+
+Op dezelfde manier heeft $NM$ als blok linksonder $-C \cdot I + I \cdot C = 0$, en als andere blokken $I$, $0$, $I$, zoals eerder. Dus $NM$ is de $4 \times 4$-eenheidsmatrix, en $MN$ ook. $N$ is de inverse van $M$: wat $M$ bij de onderste rijen optelt, haalt $N$ weer weg, net als bij de eliminatiematrices van Opgave 4.
+
+</Step>
+
+<Step title="Controle">
+
+Element voor element: rij 4 van $M$ is $(3, 4, 0, 1)$ en kolom 1 van $M$ is $(1, 0, 1, 3)$, dus het element is $3 + 0 + 0 + 3 = 6$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Welke matrices hebben een inverse?" points={16}>
+
+<Part label="a" points={3}>
+
+Neem $A = \begin{pmatrix} 3 & -6 \\ -1 & 2 \end{pmatrix}$. Bepaal een $x = (x_1, 1)$ ongelijk aan nul met $Ax = 0$: geef $x_1$.
+
+<Hint>
+
+Zoek een combinatie van de twee kolommen die de nulkolom geeft. Hoe hangt kolom 2 samen met kolom 1?
+
+</Hint>
+
+<Answer id="p6-a" label="$x_1 =$" value="2" tolerance="0.01" calc="p6-a" />
+
+<Solution>
+
+**Het idee.** $Ax = x_1(\text{kolom } 1) + 1\,(\text{kolom } 2)$, en kolom 2 is $-2$ keer kolom 1.
+
+<Step title="Oplossen">
+
+$x_1(3, -1) + (-6, 2) = (3x_1 - 6, -x_1 + 2)$ is nul voor $x_1 = 2$.
+
+</Step>
+
+<Step title="Controle">
+
+$A(2, 1) = (6 - 6, -2 + 2) = (0, 0)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Toon op twee manieren aan dat deze $A$ geen inverse heeft: eerst met de kolommen van een product $AB$, daarna met de vector $x$ van onderdeel (a).
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Elke kolom van $AB$ is een combinatie van de kolommen van $A$. Waar liggen die combinaties, en waar ligt $(1, 0)$?
+
+</Hint>
+
+<Hint>
+
+Als $A^{-1}$ zou bestaan, vermenigvuldig dan beide kanten van $Ax = 0$ ermee.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Beide redeneringen zijn die uit het college, hier voor onze matrix (transcript van college 3, pagina's 13–16).
+
+<Step title="Per kolom">
+
+Beide kolommen van $A$ zijn veelvouden van $(3, -1)$, dus elke combinatie ervan ligt op de lijn door $(3, -1)$. Elke kolom van $AB$ is zo'n combinatie. Maar de eerste kolom van $I$, $(1, 0)$, is geen veelvoud van $(3, -1)$. Dus geen enkele $B$ geeft $AB = I$.
+
+</Step>
+
+<Step title="Met $Ax = 0$">
+
+Als $A^{-1}A = I$, vermenigvuldig $Ax = 0$ dan links met $A^{-1}$:
+
+<Formula label="Een inverse zou $x = 0$ afdwingen" tex="A^{-1}(Ax) = (A^{-1}A)x = Ix = x, \qquad A^{-1}0 = 0" cite="reading3" at="pp. 15–16" />
+
+dus $x = 0$. Maar $x = (2, 1)$ is niet nul. Dus $A^{-1}$ kan niet bestaan.
+
+</Step>
+
+<Step title="Controle">
+
+Eliminatie bevestigt dit: $-\frac13$ keer rij 1 aftrekken van rij 2 geeft de rij $(0, 2 - 2) = (0, 0)$, een nul op de tweede pivotpositie zonder rij eronder om mee te verwisselen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Neem voor een getal $t$ de matrix $A_t = \begin{pmatrix} 1 & 2 & t \\ 0 & 1 & 1 \\ 2 & 1 & 0 \end{pmatrix}$. Bepaal de $t$ waarvoor $A_t$ geen inverse heeft. Bepaal voor die $t$ de $x$ ongelijk aan nul met $A_tx = 0$ waarvan het derde element $2$ is, en geef het tweede element ervan.
+
+<Hint>
+
+Elimineer, en houd $t$ als letter. De matrix is niet inverteerbaar als een pivotelement nul blijkt te zijn en er niets onder staat om mee te verwisselen.
+
+</Hint>
+
+<Hint>
+
+Voor $x$: met het derde element vastgelegd geeft de tweede rij van $U$ het tweede element, en de eerste rij het eerste.
+
+</Hint>
+
+<Answer id="p6-c-t" label="$A_t$ heeft geen inverse voor $t =$" value="1.5" tolerance="0.01" calc="p6-c-t" />
+
+<Answer id="p6-c-x2" label="Het tweede element van $x$ is" value="-2" tolerance="0.01" calc="p6-c-x2" />
+
+<Solution>
+
+**Het idee.** Eliminatie laat de pivotelementen zien; een derde pivotelement nul betekent dat de derde kolom een combinatie van de eerste twee is, en die combinatie is $x$.
+
+<Step title="Elimineren">
+
+$\ell_{31} = 2$: rij 3 min 2 keer rij 1 is $(0, -3, -2t)$. $\ell_{32} = -3$: 3 keer rij 2 erbij optellen geeft $(0, 0, 3 - 2t)$. Het derde pivotelement is $3 - 2t$, nul voor $t = \frac32 = 1.5$.
+
+</Step>
+
+<Step title="De vector $x$">
+
+Los voor $t = 1.5$ het stelsel $Ux = 0$ op, met als derde element $2$. Rij 2 van $U$, $(0, 1, 1)$, geeft $x_2 + 2 = 0$, dus $x_2 = -2$. Rij 1, $(1, 2, 1.5)$, geeft $x_1 - 4 + 3 = 0$, dus $x_1 = 1$. Dus $x = (1, -2, 2)$.
+
+</Step>
+
+<Step title="Controle">
+
+<Formula label="Een oplossing van $Ax = 0$ ongelijk aan nul" tex="\begin{pmatrix} 1 & 2 & 1.5 \\ 0 & 1 & 1 \\ 2 & 1 & 0 \end{pmatrix}\begin{pmatrix} 1 \\ -2 \\ 2 \end{pmatrix} = \begin{pmatrix} 1 - 4 + 3 \\ -2 + 2 \\ 2 - 2 + 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}" cite="reading3" at="pp. 14–16 (the test; the numbers are our own)" />
+
+Dus voor $t = 1.5$ heeft de matrix geen inverse, volgens de redenering van onderdeel (b).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Neem nu voor $P$ de permutatiematrix $\begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$. Welke matrix is haar inverse?
+
+<Hint>
+
+Zeg in woorden wat $P$ doet met de rijen van een matrix die ze links vermenigvuldigt. Hoe vaak moet je dat doen om elke rij terug op haar plaats te krijgen?
+
+</Hint>
+
+<Answer id="p6-d" label="De inverse van $P$ is"
+  choices={["$P$ zelf", "$P^2 = PP$", "$-P$", "er is er geen: $P$ is singulier"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Een permutatie kun je altijd ongedaan maken met een andere permutatie; hier door dezelfde nog twee keer uit te voeren.
+
+<Step title="Wat $P$ doet">
+
+$PA$ heeft rij 3 van $A$ bovenaan, dan rij 1, dan rij 2: de rijen schuiven één plaats omlaag, en de laatste komt bovenaan terug. Als je dit drie keer doet, komt elke rij terug, dus $P^3 = I$, en dat zegt dat $P^2 \cdot P = I = P \cdot P^2$. De inverse is $P^2$.
+
+</Step>
+
+<Step title="Controle">
+
+$P^2 = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{pmatrix}$, en $P^2P$: rij 1 van $P^2$ kiest rij 2 van $P$, $(1, 0, 0)$; rij 2 kiest rij 3, $(0, 1, 0)$; rij 3 kiest rij 1, $(0, 0, 1)$. Dat is $I$. $P$ is niet haar eigen inverse, omdat $PP = P^2$ niet $I$ is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
