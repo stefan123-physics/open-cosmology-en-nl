@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 6.2 and Problem Sets 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 6.2 and Problem Sets 1 to 3 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3644,5 +3644,10 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | local wavenumber; local decay constant; penetration constant | het lokale golfgetal; de lokale afnameconstante; de indringconstante | | semiclassical-local-de-broglie-wavelength |
 | decay length (of a wavefunction) | de afnamelengte | 8.044 "de vervallengte" is for decay | semiclassical-local-de-broglie-wavelength |
 | classically allowed / forbidden region | het klassiek toegestane / verboden gebied | | semiclassical-local-de-broglie-wavelength |
+| CSCO | de volledige verzameling commuterende observabelen (CSCO kept as the abbreviation) | | 8-06-problem-set-3 |
+| Landau levels; rest frame; current loop | de Landauniveaus; het ruststelsel; de stroomlus | | 8-06-problem-set-3 |
+| identities with … (title); medley | formules met …; gemengde vragen over … | | 8-06-problem-set-3 |
+| screened; normalization constant | afgeschermd; de normeringsconstante | | 8-06-problem-set-3 |
+| of the same size (order) | van dezelfde grootte-orde | "even groot" only when equal | 8-06-problem-set-3 |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
