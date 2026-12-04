@@ -1,0 +1,139 @@
+---
+translatedFrom: "86ee5d494bf3"
+status: reviewed
+title: Niet-ontaarde storingstheorie
+summary: "De meeste echte systemen bestaan uit een goed begrepen hamiltoniaan (Hamiltonian) H⁽⁰⁾ plus een klein extra stuk δH. Voer een parameter λ in die de storing (perturbation) aanzet, en ontwikkel de toestanden en energieën van H(λ) = H⁽⁰⁾ + λδH in machten van λ: dat geeft een toren van vergelijkingen die orde voor orde kunnen worden opgelost. Voor een niet-ontaard (non-degenerate) niveau is de eerste energiecorrectie de verwachtingswaarde (expectation value) van δH in de ongestoorde toestand (unperturbed state). De eerste toestandscorrectie mengt elke andere toestand erbij met gewicht δH_kn/(E_n⁽⁰⁾ − E_k⁽⁰⁾), en de tweede energiecorrectie is −Σ|δH_kn|²/(E_k⁽⁰⁾ − E_n⁽⁰⁾)."
+quiz:
+  - question: "Wat is de eersteordecorrectie $E_n^{(1)}$ op een niet-ontaard energieniveau?"
+    choices: ["$\\langle n^{(0)}|\\delta H|n^{(0)}\\rangle$", "$\\langle n^{(1)}|\\delta H|n^{(0)}\\rangle$", "$-\\sum_{k\\neq n}|\\delta H_{kn}|^2/(E_k^{(0)} - E_n^{(0)})$", "Altijd nul"]
+    explanation: "Laat je $\\langle n^{(0)}|$ werken op de vergelijking van orde $\\lambda$, dan wordt het linkerlid nul en blijft $E_n^{(1)} = \\langle n^{(0)}|\\delta H|n^{(0)}\\rangle$ over: de verwachtingswaarde van de storing in de ongestoorde toestand. De toestandscorrectie is daarvoor niet nodig."
+  - question: "Waarom mogen we elke correctie $|n^{(k)}\\rangle$, $k \\ge 1$, orthogonaal op $|n^{(0)}\\rangle$ kiezen?"
+    choices: ["Tel je $c|n^{(0)}\\rangle$ op bij een oplossing $|n^{(k)}\\rangle$, dan krijg je weer een oplossing, dus elke component langs $|n^{(0)}\\rangle$ kan worden weggehaald", "Omdat de toestanden genormeerd moeten blijven", "Omdat $\\delta H$ geen diagonaalelementen heeft", "Omdat $H^{(0)}$ met $\\delta H$ commuteert"]
+    explanation: "$|n^{(k)}\\rangle$ komt alleen links voor, vermenigvuldigd met $H^{(0)} - E_n^{(0)}$, en die operator beeldt $|n^{(0)}\\rangle$ af op nul. De toestanden zijn niet genormeerd, en dat hoeft ook niet."
+  - question: "Wat gaat er mis in de formule voor $|n^{(1)}\\rangle$ als een andere toestand dezelfde ongestoorde energie heeft als $|n^{(0)}\\rangle$?"
+    choices: ["Een energienoemer $E_k^{(0)} - E_n^{(0)}$ wordt nul", "De energie in eerste orde wordt complex", "De reeks in $\\lambda$ breekt af", "Niets: ontaarding doet er pas in derde orde toe"]
+    explanation: "De coëfficiënt van $|k^{(0)}\\rangle$ is $-\\delta H_{kn}/(E_k^{(0)} - E_n^{(0)})$, en die wordt oneindig als de twee energieën gelijk zijn (tenzij $\\delta H_{kn} = 0$). Daarom hebben ontaarde niveaus een eigen methode nodig."
+  - question: "Welk teken heeft de tweedeordecorrectie $E_0^{(2)}$ voor de grondtoestand?"
+    choices: ["Negatief of nul", "Positief of nul", "Ze kan elk teken hebben", "Altijd precies nul"]
+    explanation: "$E_0^{(2)} = -\\sum_{k\\neq0}|\\delta H_{k0}|^2/(E_k^{(0)} - E_0^{(0)})$, en voor de grondtoestand is elke noemer positief, dus elke term is negatief of nul."
+flashcards:
+  - front: "De opzet van de storingstheorie"
+    back: "$H(\\lambda) = H^{(0)} + \\lambda\\,\\delta H$ met $\\lambda \\in [0, 1]$; ontwikkel $|n(\\lambda)\\rangle = |n^{(0)}\\rangle + \\lambda|n^{(1)}\\rangle + \\lambda^2|n^{(2)}\\rangle + \\dots$ en $E_n(\\lambda) = E_n^{(0)} + \\lambda E_n^{(1)} + \\lambda^2E_n^{(2)} + \\dots$, en stel de coëfficiënt van elke macht van λ gelijk aan nul."
+  - front: "Niet-ontaarde storingstheorie: de resultaten"
+    back: "$E_n^{(1)} = \\delta H_{nn}$; $|n^{(1)}\\rangle = -\\sum_{k\\neq n}\\frac{\\delta H_{kn}}{E_k^{(0)} - E_n^{(0)}}|k^{(0)}\\rangle$; $E_n^{(2)} = -\\sum_{k\\neq n}\\frac{|\\delta H_{kn}|^2}{E_k^{(0)} - E_n^{(0)}}$; in het algemeen $E_n^{(k)} = \\langle n^{(0)}|\\delta H|n^{(k-1)}\\rangle$."
+leadsTo:
+  - "Wanneer de reeks te vertrouwen is, de anharmonische oscillator, en wat te doen als het niveau ontaard is."
+---
+
+8.06 begint met het meest gebruikte gereedschap van de toegepaste quantummechanica: de **storingstheorie** (perturbation theory), een manier om de energieën en toestanden te bepalen van een hamiltoniaan die een beetje verschilt van een hamiltoniaan die we al hebben opgelost (transcript L1.1, pagina's 1–6; aantekeningen hoofdstuk 1, inleiding en paragraaf 1.1). (Het materiaal van MIT voor dit college bestaat uit het opgenomen college van Zwiebach, in vier korte video's met elk een transcript, en zijn collegeaantekeningen, hoofdstuk 1; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## Waarom storingstheorie
+
+8.04 en 8.05 losten een paar hamiltonianen exact op: de harmonische oscillator, het waterstofatoom (hydrogen atom), een spin in een magneetveld. Echte systemen zijn zelden zo eenvoudig, maar veel ervan zijn **bijna** zo eenvoudig (transcript L1.1, pagina's 1–2):
+
+- dicht bij het minimum van elke potentiaal is de potentiaal kwadratisch, plus kleine termen van de derde en vierde graad, dus een tweeatomig molecuul trilt als een licht **anharmonische** (anharmonic) oscillator;
+- een experimenteel natuurkundige onderzoekt waterstof door het in een zwak magnetisch of elektrisch veld te plaatsen, wat kleine termen toevoegt aan de hamiltoniaan van waterstof;
+- twee neutrale atomen ver uit elkaar wekken in elkaar dipoolmomenten (dipole moments) op, een heel klein effect dat de **vanderwaalskracht** (van der Waals force) veroorzaakt.
+
+In elk van deze gevallen is de hamiltoniaan een bekende, $H^{(0)}$, plus een extra stuk $\delta H$. Alle drie moeten hermitisch (Hermitian) zijn. Zwiebach voegt dan een parameter $\lambda$ zonder eenheid in, tussen $0$ en $1$:
+
+<Formula label="De gestoorde hamiltoniaan" tex="H(\lambda) = H^{(0)} + \lambda\,\delta H, \qquad 0 \le \lambda \le 1" cite="reading5" at="eq. (1.0.2)" />
+
+Bij $\lambda = 0$ is dit het systeem dat we kennen; bij $\lambda = 1$ is het het systeem dat we zoeken. De parameter heeft twee taken (transcript L1.1, pagina's 2–3). Fysisch is hij als de sterkte van een aangelegd veld, die vanaf nul kan worden opgevoerd. Wiskundig ordent hij de berekening naar machten van $\lambda$, en hij legt vast wat "klein" betekent: wat $\delta H$ ook is, $\lambda\,\delta H$ is klein voor een voldoende kleine $\lambda$. (Wat het betekent dat de ene operator klein is ten opzichte van de andere, blijkt subtieler dan het vergelijken van matrixelementen; het volgende college komt hierop terug.)
+
+## Wat er met het spectrum kan gebeuren
+
+Stel je de energieën van $H(\lambda)$ voor als functie van $\lambda$ (transcript L1.1, pagina's 3–5; aantekeningen, figuur 1.1). Bij $\lambda = 0$ zien we het spectrum van $H^{(0)}$: bijvoorbeeld één grondtoestand (ground state), dan twee toestanden met dezelfde energie, dan vier. Als $\lambda$ groeit, verschuift elk niveau, en ook de eigentoestanden (eigenstates) veranderen, omdat een eigentoestand van $H^{(0)}$ meestal geen eigentoestand van $H(\lambda)$ is. Een enkelvoudig niveau gaat gewoon omhoog of omlaag. Een ontaard (degenerate) paar **splitst** meestal op: zijn twee energieën vertrekken bij $\lambda = 0$ met verschillende hellingen. Een groep van vier kan in eerste orde opsplitsen in drie plus één, waarbij de drie pas in hogere orde uit elkaar gaan, net zoals $x^2$, $x^4$ en $x^8$ dicht bij nul op elkaar lijken en pas later van elkaar loskomen.
+
+Om één geïsoleerd niveau te volgen is **niet-ontaarde storingstheorie** (non-degenerate perturbation theory) nodig, het onderwerp van deze pagina. Om een ontaarde groep te volgen is **ontaarde storingstheorie** (degenerate perturbation theory) nodig, het onderwerp van de volgende twee colleges, en het geval waarin de opsplitsing pas in hogere orde verschijnt, vraagt om een zorgvuldiger versie daarvan.
+
+## De storingsvergelijkingen
+
+Neem aan dat $H^{(0)}$ is opgelost: hij heeft een orthonormale (orthonormal) basis van eigentoestanden $|k^{(0)}\rangle$ met energieën $E_k^{(0)}$, zo geordend dat $E_0^{(0)} \le E_1^{(0)} \le E_2^{(0)} \le \dots$ (de gelijktekens laten ontaarding toe) (transcript L1.1, pagina 5):
+
+<Formula label="Het ongestoorde probleem" tex="H^{(0)}|k^{(0)}\rangle = E_k^{(0)}|k^{(0)}\rangle, \qquad \langle k^{(0)}|l^{(0)}\rangle = \delta_{kl}" cite="reading5" at="eq. (1.1.1)" />
+
+Kies een **niet-ontaarde** toestand $|n^{(0)}\rangle$: zijn energie ligt strikt boven die van de toestand eronder en strikt onder die van de toestand erboven (transcript L1.1, pagina's 5–6). Als $\lambda$ wordt aangezet, wordt hij een eigentoestand $|n(\lambda)\rangle$ van $H(\lambda)$ met energie $E_n(\lambda)$, gelijk aan $|n^{(0)}\rangle$ en $E_n^{(0)}$ bij $\lambda = 0$. De belangrijkste aanname is dat beide kunnen worden geschreven als **machtreeksen** (power series) **in $\lambda$** (transcript L1.1, pagina 6):
+
+<Formula label="De storingsansatz (perturbative ansatz)" tex="|n(\lambda)\rangle = |n^{(0)}\rangle + \lambda|n^{(1)}\rangle + \lambda^2|n^{(2)}\rangle + \dots, \qquad E_n(\lambda) = E_n^{(0)} + \lambda E_n^{(1)} + \lambda^2E_n^{(2)} + \dots" cite="reading5" at="eq. (1.1.7)" />
+
+Het superscript is de orde: $|n^{(1)}\rangle$ en $E_n^{(1)}$ zijn de eersteordecorrecties, enzovoort. Geen van hen hangt van $\lambda$ af; alle afhankelijkheid van $\lambda$ zit in de expliciete machten. Dit zijn de onbekenden.
+
+Substitueer de reeksen in de vergelijking van Schrödinger (Schrödinger equation) $(H^{(0)} + \lambda\,\delta H - E_n(\lambda))|n(\lambda)\rangle = 0$. Het linkerlid is een reeks in $\lambda$ die voor elke $\lambda$ nul moet zijn, dus de coëfficiënt van elke macht moet afzonderlijk nul zijn (transcript L1.2, pagina's 1–2):
+
+<Formula label="Orde voor orde" tex="\begin{aligned} \lambda^0:&\quad (H^{(0)} - E_n^{(0)})|n^{(0)}\rangle = 0 \\ \lambda^1:&\quad (H^{(0)} - E_n^{(0)})|n^{(1)}\rangle = (E_n^{(1)} - \delta H)|n^{(0)}\rangle \\ \lambda^k:&\quad (H^{(0)} - E_n^{(0)})|n^{(k)}\rangle = (E_n^{(1)} - \delta H)|n^{(k-1)}\rangle + E_n^{(2)}|n^{(k-2)}\rangle + \dots + E_n^{(k)}|n^{(0)}\rangle \end{aligned}" cite="reading5" at="eq. (1.1.13)" />
+
+De vergelijking van de nulde orde zegt niets nieuws: $|n^{(0)}\rangle$ is een eigentoestand van $H^{(0)}$. Elke volgende vergelijking heeft twee onbekenden, één toestandscorrectie en één energiecorrectie, terwijl al het andere erin al bekend is uit lagere orden. De toren kan dus **recursief** (recursively) worden opgelost, sport voor sport (transcript L1.2, pagina 3). Een snelle controle op elke vergelijking: de superscripts in elke term tellen op tot de macht van $\lambda$, als je $\delta H$ als één telt.
+
+**Een handige keuze.** We mogen elke correctie orthogonaal (orthogonal) op de ongestoorde toestand kiezen (transcript L1.2, pagina's 3–4):
+
+<Formula label="Correcties orthogonaal op de oorspronkelijke toestand" tex="\langle n^{(0)}|n^{(1)}\rangle = \langle n^{(0)}|n^{(2)}\rangle = \dots = 0" cite="reading5" at="eq. (1.1.14)" />
+
+Zwiebach geeft eerst de intuïtieve reden (elk stuk langs $|n^{(0)}\rangle$ kan worden opgenomen door de hele toestand te herschalen) en daarna een scherpere. In de vergelijking van orde $k$ komt de onbekende $|n^{(k)}\rangle$ alleen links voor, vermenigvuldigd met $H^{(0)} - E_n^{(0)}$, en die operator beeldt $|n^{(0)}\rangle$ af op nul. Als $|n^{(k)}\rangle$ een oplossing is, dan is $|n^{(k)}\rangle + c|n^{(0)}\rangle$ dat dus ook, voor elk getal $c$, en $c$ kan zo worden gekozen dat de component langs $|n^{(0)}\rangle$ wegvalt. De prijs is dat $|n(\lambda)\rangle$ niet meer genormeerd (normalized) is; hij is wel normeerbaar (normalizable), en meer hebben we niet nodig.
+
+## De energiecorrecties
+
+Laat de bra $\langle n^{(0)}|$ werken op de vergelijking van orde $\lambda$ (transcript L1.2, pagina 4; transcript L1.3, pagina 1). Links is $\langle n^{(0)}|(H^{(0)} - E_n^{(0)}) = 0$, omdat ook de bra een eigenvector is. Rechts is $E_n^{(1)}$ een getal en is $\langle n^{(0)}|n^{(0)}\rangle = 1$. Dus:
+
+<Formula label="Energie in eerste orde" tex="E_n^{(1)} = \langle n^{(0)}|\,\delta H\,|n^{(0)}\rangle" cite="reading5" at="eq. (1.1.21)" />
+
+**De eerste correctie op de energie is de verwachtingswaarde van de storing in de ongestoorde toestand.** Om te weten hoe de energie verandert, hoeven we in deze orde niet te weten hoe de toestand verandert.
+
+Dezelfde stap op de vergelijking van orde $k$ maakt het linkerlid weer nul, en rechts maakt de keuze voor orthogonaliteit elke term $E_n^{(j)}\langle n^{(0)}|n^{(k-j)}\rangle$ nul behalve de laatste (transcript L1.3, pagina's 1–2):
+
+<Formula label="Energie in orde k" tex="E_n^{(k)} = \langle n^{(0)}|\,\delta H\,|n^{(k-1)}\rangle" cite="reading5" at="eq. (1.1.26)" />
+
+De energie in elke orde volgt uit de toestand in de orde eronder. Voor $k = 1$ is dit de formule hierboven.
+
+## De eerste correctie op de toestand
+
+Een vectorvergelijking geldt als al haar componenten gelden. De component langs $\langle n^{(0)}|$ gaf de energie; de rest van de vergelijking van orde $\lambda$ zit in haar componenten langs de andere basistoestanden, $\langle k^{(0)}|$ met $k \neq n$ (transcript L1.4, pagina 1). Links werkt $H^{(0)}$ op de bra en geeft $E_k^{(0)}$; rechts haalt $\langle k^{(0)}|n^{(0)}\rangle = 0$ de term met $E_n^{(1)}$ weg. Schrijf de matrixelementen (matrix elements) van de storing in de ongestoorde basis als
+
+<Formula label="Matrixelementen van de storing" tex="\delta H_{kn} \equiv \langle k^{(0)}|\,\delta H\,|n^{(0)}\rangle, \qquad \delta H_{nk} = (\delta H_{kn})^*" cite="reading5" at="eqs. (1.1.30), (1.1.31)" />
+
+(de tweede betrekking omdat $\delta H$ hermitisch is); dan zijn de componenten van $|n^{(1)}\rangle$
+
+<Formula label="Componenten van de toestand in eerste orde" tex="\langle k^{(0)}|n^{(1)}\rangle = -\frac{\delta H_{kn}}{E_k^{(0)} - E_n^{(0)}}, \qquad k \neq n" cite="reading5" at="eq. (1.1.32)" />
+
+Hier verschijnen de **energienoemers** (energy denominators), die het leven volgens Zwiebach zowel interessant als moeilijk maken (transcript L1.4, pagina 2). Als een andere toestand dezelfde energie had als $|n^{(0)}\rangle$, zou één noemer nul zijn en zou de vergelijking niet op te lossen zijn: precies daarom hebben ontaarde niveaus een andere aanpak nodig. Ontaardingen tussen de andere toestanden onderling kunnen geen kwaad; alleen ontaarding **met de toestand die we volgen** doet ertoe.
+
+Voeg de identiteit (identity) $\sum_k|k^{(0)}\rangle\langle k^{(0)}|$ in en laat $k = n$ weg (door de keuze voor orthogonaliteit):
+
+<Formula label="Toestand in eerste orde" tex="|n^{(1)}\rangle = -\sum_{k\neq n}\frac{\delta H_{kn}}{E_k^{(0)} - E_n^{(0)}}\,|k^{(0)}\rangle" cite="reading5" at="eq. (1.1.34)" />
+
+De storing mengt een beetje van elke andere toestand bij $|n^{(0)}\rangle$. De hoeveelheid $|k^{(0)}\rangle$ is evenredig met het matrixelement $\delta H_{kn}$ dat de twee toestanden verbindt (matrixelement nul, dan geen bijmenging) en omgekeerd evenredig met hun energieverschil.
+
+## De energie in tweede orde
+
+Nu $|n^{(1)}\rangle$ bekend is, geeft de formule voor de energie in orde $k$, met $k = 2$ (transcript L1.4, pagina 3):
+
+<Formula label="Energie in tweede orde" tex="E_n^{(2)} = \langle n^{(0)}|\,\delta H\,|n^{(1)}\rangle = -\sum_{k\neq n}\frac{|\delta H_{kn}|^2}{E_k^{(0)} - E_n^{(0)}}" cite="reading5" at="eqs. (1.1.35), (1.1.36)" />
+
+(In de afleiding op het bord schrijft Zwiebach het matrixelement eerst met verwisselde indices over en verbetert dat ter plekke; omdat $\delta H_{nk} = (\delta H_{kn})^*$, is het product $|\delta H_{kn}|^2$.) In deze vorm is de energie in tweede orde zichtbaar reëel, zoals een energie hoort te zijn. De resultaten samen:
+
+<Formula label="Resultaten tot deze orde" tex="E_n(\lambda) = E_n^{(0)} + \lambda\,\delta H_{nn} - \lambda^2\sum_{k\neq n}\frac{|\delta H_{kn}|^2}{E_k^{(0)} - E_n^{(0)}} + O(\lambda^3)" cite="reading5" at="eq. (1.1.37)" />
+
+Voor de **grondtoestand** is elke noemer $E_k^{(0)} - E_0^{(0)}$ positief, dus de tweedeordecorrectie is nooit positief: in tweede orde wordt de grondtoestand nooit omhooggeduwd. Het volgende college legt uit waarom, en wat de formule in het algemeen over de niveaus zegt.
+
+<WorkedExample title="Een geladen oscillator in een zwak elektrisch veld">
+<Problem>
+Een deeltje met massa $m$ en lading $q$ zit in een harmonische potentiaal met hoekfrequentie $\omega$ en wordt in een zwak homogeen elektrisch veld (electric field) $\mathcal{E}$ langs $x$ geplaatst, dus $\delta H = -q\mathcal{E}\hat x$ (neem $\lambda = 1$). (a) Bepaal de correcties in eerste en tweede orde op de energie van de grondtoestand, met $\hat x = \sqrt{\hbar/2m\omega}\,(\hat a + \hat a^\dagger)$. (b) Vergelijk met het exacte antwoord, dat volgt uit het afsplitsen van het kwadraat (complete the square). (c) Hoe groot is de verschuiving voor een elektron met $\hbar\omega = 1$ eV in een veld van $10^7$ V/m?
+</Problem>
+<Step title="(a) De correcties">
+Eerste orde: $E_0^{(1)} = -q\mathcal{E}\langle0|\hat x|0\rangle = 0$, omdat de grondtoestand symmetrisch is. Tweede orde: $\hat x|0\rangle = \sqrt{\hbar/2m\omega}\,|1\rangle$, dus alleen $k = 1$ draagt bij, met $|\delta H_{10}|^2 = q^2\mathcal{E}^2\hbar/2m\omega$ en noemer $E_1^{(0)} - E_0^{(0)} = \hbar\omega$. Deel het ene door het andere: $E_0^{(2)} = -\frac{q^2\mathcal{E}^2}{2m\omega^2}$.
+</Step>
+<Step title="(b) Het exacte antwoord">
+$\frac{1}{2}m\omega^2x^2 - q\mathcal{E}x = \frac{1}{2}m\omega^2\left(x - \frac{q\mathcal{E}}{m\omega^2}\right)^2 - \frac{q^2\mathcal{E}^2}{2m\omega^2}$: dezelfde oscillator, verschoven in plaats (position) en precies $q^2\mathcal{E}^2/2m\omega^2$ lager. De tweede orde is hier al exact; alle energiecorrecties van hogere orde zijn nul (de toestandscorrecties niet).
+</Step>
+<Step title="(c) Getallen">
+$\omega = 1\text{ eV}/\hbar \approx 1.52 \times 10^{15}$ s⁻¹. Met $q = 1.602 \times 10^{-19}$ C, een veld van $10^7$ V/m en $m = 9.109 \times 10^{-31}$ kg is de verschuiving $q^2\mathcal{E}^2/2m\omega^2$ ongeveer $6.1 \times 10^{-25}$ J, of $3.8 \times 10^{-6}$ eV: enkele miljoensten van de afstand tussen de niveaus, dus het veld is inderdaad een kleine storing.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- Schrijf $H(\lambda) = H^{(0)} + \lambda\,\delta H$, ontwikkel de toestanden en energieën in machten van $\lambda$ en eis dat elke macht nul is: een toren van vergelijkingen die orde voor orde wordt opgelost.
+- De correcties $|n^{(k)}\rangle$ mogen orthogonaal op $|n^{(0)}\rangle$ worden gekozen; de toestand is dan niet genormeerd, wat geen kwaad kan.
+- $E_n^{(1)} = \langle n^{(0)}|\delta H|n^{(0)}\rangle$, en in het algemeen $E_n^{(k)} = \langle n^{(0)}|\delta H|n^{(k-1)}\rangle$.
+- $|n^{(1)}\rangle = -\sum_{k\neq n}\frac{\delta H_{kn}}{E_k^{(0)} - E_n^{(0)}}|k^{(0)}\rangle$ en $E_n^{(2)} = -\sum_{k\neq n}\frac{|\delta H_{kn}|^2}{E_k^{(0)} - E_n^{(0)}}$.
+- Energienoemers vereisen dat het niveau niet ontaard is; ontaarde niveaus hebben een eigen methode nodig.

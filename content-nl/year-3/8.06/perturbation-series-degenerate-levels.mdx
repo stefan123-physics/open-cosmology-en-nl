@@ -1,0 +1,163 @@
+---
+translatedFrom: "2dfecee6f9cb"
+status: reviewed
+title: De storingsreeks, de anharmonische oscillator en ontaarde niveaus
+summary: "In eerste orde is de energie van de grondtoestand (ground state) altijd een overschatting, en in tweede orde stoten niveaus elkaar af: hogere toestanden duwen een niveau omlaag, lagere duwen het omhoog. Een voorbeeld met twee toestanden laat zien dat een storing (perturbation) klein moet zijn ten opzichte van energieverschillen, niet alleen ten opzichte van energieën, wil de reeks convergeren. De anharmonische oscillator (anharmonic oscillator) met een vierdemachtsterm geeft E₀ = ½ħω(1 + 3λ/2 − 21λ²/4 + …), een reeks waarvan Bender en Wu lieten zien dat ze nooit convergeert, maar als asymptotische ontwikkeling (asymptotic expansion) toch bruikbaar is. Voor een ontaard (degenerate) niveau falen de niet-ontaarde formules; de vergelijking van de eerste orde laat zien dat de basis van de ontaarde deelruimte (degenerate subspace) zo moet worden gekozen dat δH daar diagonaal is, en de energieën in eerste orde zijn dan de diagonaalelementen van δH daar."
+quiz:
+  - question: "Waarom overschat $E_0^{(0)} + \\lambda E_0^{(1)}$ de werkelijke energie $E_0(\\lambda)$ van de grondtoestand?"
+    choices: ["Die som is gelijk aan $\\langle 0^{(0)}|H(\\lambda)|0^{(0)}\\rangle$, en volgens het variatieprincipe is elke verwachtingswaarde van $H(\\lambda)$ minstens gelijk aan de energie van de grondtoestand", "Omdat $\\delta H$ altijd positief is", "Omdat de term van de tweede orde altijd positief is", "Dat doet die som niet; ze kan zowel boven als onder liggen"]
+    explanation: "$E_0^{(0)} + \\lambda\\,\\delta H_{00} = \\langle 0^{(0)}|(H^{(0)} + \\lambda\\,\\delta H)|0^{(0)}\\rangle$, de verwachtingswaarde van de volledige hamiltoniaan in een proeftoestand, en die kan nooit onder de werkelijke energie van de grondtoestand liggen."
+  - question: "Voor $H(\\lambda) = \\text{diag}(E_1^{(0)}, E_2^{(0)}) + \\lambda V$ met elementen buiten de diagonaal $V$ en $V^*$: wanneer convergeert de storingsreeks van de energieën?"
+    choices: ["Als $|\\lambda V| < \\frac12|E_1^{(0)} - E_2^{(0)}|$", "Als $|\\lambda V| < |E_1^{(0)}|$", "Voor elke $\\lambda$", "Als $|\\lambda V| < |E_1^{(0)} + E_2^{(0)}|$"]
+    explanation: "De exacte energieën bevatten $\\sqrt{1 + z^2}$ met $z = 2\\lambda|V|/(E_1^{(0)} - E_2^{(0)})$, en de reeks daarvan convergeert alleen voor $|z| < 1$. Het energieverschil telt, niet de grootte van de energieën."
+  - question: "Wat is voor de storing $\\lambda\\,\\delta H = \\frac{\\lambda\\hbar\\omega}{4}(\\hat a + \\hat a^\\dagger)^4$ de verschuiving in eerste orde van de energie van de grondtoestand van de oscillator?"
+    choices: ["$\\frac34\\lambda\\hbar\\omega$", "$\\frac14\\lambda\\hbar\\omega$", "$\\frac32\\lambda\\hbar\\omega$", "Nul"]
+    explanation: "$\\langle0|(\\hat a + \\hat a^\\dagger)^4|0\\rangle = 3$, dus $E_0^{(1)} = \\frac{\\hbar\\omega}{4}\\times3$."
+  - question: "Wat eist de vergelijking van orde $\\lambda$ in de ontaarde storingstheorie, geprojecteerd op de ontaarde deelruimte, van de basis $|n^{(0)};k\\rangle$?"
+    choices: ["Dat $\\delta H$ daarin diagonaal is", "Dat $H^{(0)}$ daarin diagonaal is", "Dat het de basis van eigentoestanden van de plaatsoperator is", "Niets: elke orthonormale basis werkt"]
+    explanation: "Projecteren geeft $\\langle n^{(0)};l|\\delta H|n^{(0)};k\\rangle = E_{n,k}^{(1)}\\delta_{lk}$: de storing moet binnen de ontaarde deelruimte diagonaal zijn, en haar diagonaalelementen zijn de energieverschuivingen in eerste orde."
+flashcards:
+  - front: "Niveauafstoting in tweede orde"
+    back: "$E_n^{(2)} = -\\sum_{k>n}\\frac{|\\delta H_{kn}|^2}{E_k^{(0)} - E_n^{(0)}} + \\sum_{k<n}\\frac{|\\delta H_{kn}|^2}{E_n^{(0)} - E_k^{(0)}}$: hogere niveaus duwen een niveau omlaag, lagere niveaus duwen het omhoog."
+  - front: "Wanneer is een storing klein?"
+    back: "Haar matrixelementen moeten klein zijn ten opzichte van de energieverschillen tussen de niveaus die ze verbindt, niet alleen ten opzichte van de energieën zelf."
+  - front: "Grondtoestand van de anharmonische oscillator, $\\lambda\\frac{\\hbar\\omega}{4}(\\hat a + \\hat a^\\dagger)^4$"
+    back: "$E_0 = \\frac{\\hbar\\omega}{2}(1 + \\frac32\\lambda - \\frac{21}{4}\\lambda^2 + \\frac{333}{8}\\lambda^3 - \\dots)$; de reeks heeft convergentiestraal nul, maar is een bruikbare asymptotische ontwikkeling."
+  - front: "Ontaarde storingstheorie: de eerste stap"
+    back: "Kies de basis van de ontaarde deelruimte die $\\delta H$ daar diagonaal maakt (de goede basis); de energieën in eerste orde zijn de diagonaalelementen $\\delta H_{nk,nk}$."
+leadsTo:
+  - "De rest van de ontaarde storingstheorie: de toestanden in eerste orde, en wat te doen als de ontaarding de eerste orde overleeft."
+---
+
+Dit college sluit de bespreking van de niet-ontaarde storingstheorie (non-degenerate perturbation theory) af met twee algemene opmerkingen, een toets van wanneer de reeks te vertrouwen is en een klassiek voorbeeld (transcripten L2.1–L2.4; aantekeningen, paragrafen 1.1–1.2). Daarna begint het aan de **ontaarde storingstheorie** (degenerate perturbation theory). (Het materiaal van MIT bestaat uit het opgenomen college van Zwiebach, in vier korte video's, en zijn collegeaantekeningen, hoofdstuk 1; deze pagina volgt ze in eigen woorden, met een eigen uitgewerkt voorbeeld.)
+
+## Twee opmerkingen over de energieformules
+
+**De grondtoestand ligt in eerste orde te hoog** (transcript L2.1, pagina's 1–2). Neem de grondtoestand, $n = 0$. Zijn energie in eerste orde is de verwachtingswaarde (expectation value) van de volledige hamiltoniaan (Hamiltonian) in de ongestoorde (unperturbed) grondtoestand:
+
+<Formula label="Eerste orde als verwachtingswaarde" tex="E_0^{(0)} + \lambda E_0^{(1)} = \langle 0^{(0)}|H^{(0)}|0^{(0)}\rangle + \lambda\langle 0^{(0)}|\delta H|0^{(0)}\rangle = \langle 0^{(0)}|H(\lambda)|0^{(0)}\rangle" cite="reading5" at="eq. (1.1.38)" />
+
+Volgens het variatieprincipe (variational principle) is de verwachtingswaarde van een hamiltoniaan in elke genormeerde toestand minstens gelijk aan de energie van zijn grondtoestand, dus
+
+<Formula label="Eerste orde overschat de grondtoestand" tex="E_0^{(0)} + \lambda E_0^{(1)} \ge E_0(\lambda)" cite="reading5" at="eq. (1.1.39)" />
+
+voor elke $\lambda$. Dit past bij de term van de tweede orde: voor de grondtoestand is elke noemer $E_k^{(0)} - E_0^{(0)}$ positief, dus de correctie in $\lambda^2$ is negatief of nul en kan de schatting alleen omlaag brengen. (Zwiebach verbetert hier een verschrijving op het bord: de tweede term moet $\delta H$ bevatten.)
+
+**Niveaus stoten elkaar af** (transcript L2.1, pagina 3). Splits voor een algemeen niveau $n$ de som van de tweede orde in de toestanden erboven en de toestanden eronder, en draai voor de tweede groep het teken van de noemer om:
+
+<Formula label="Niveauafstoting (level repulsion)" tex="E_n^{(2)} = -\sum_{k>n}\frac{|\delta H_{kn}|^2}{E_k^{(0)} - E_n^{(0)}} + \sum_{k<n}\frac{|\delta H_{kn}|^2}{E_n^{(0)} - E_k^{(0)}}" cite="reading5" at="eq. (1.1.41)" />
+
+Elke noemer is nu positief. De toestanden boven $n$ duwen zijn energie omlaag, de toestanden eronder duwen die omhoog: de niveaus **stoten elkaar af**, zoals gewoonlijk wordt gezegd.
+
+## Wanneer is de reeks te vertrouwen?
+
+We zeiden dat $\delta H$ "klein" moet zijn ten opzichte van $H^{(0)}$, maar beide zijn operatoren. Kleine matrixelementen (matrix elements) zijn nodig, maar niet genoeg (transcript L2.1, pagina's 3–6). Een voorbeeld met twee toestanden maakt duidelijk waar het om gaat. Neem een bekende hamiltoniaan, diagonaal in zijn eigen eigenbasis, en een storing met alleen elementen buiten de diagonaal (off-diagonal entries):
+
+<Formula label="Voorbeeld met twee toestanden" tex="H(\lambda) = \begin{pmatrix} E_1^{(0)} & 0 \\ 0 & E_2^{(0)} \end{pmatrix} + \lambda\begin{pmatrix} 0 & V \\ V^* & 0 \end{pmatrix}" cite="reading5" at="eqs. (1.1.43), (1.1.44)" />
+
+De eigenwaarden van deze hamiltoniaan zijn exact bekend:
+
+<Formula label="Exacte energieën" tex="E_\pm(\lambda) = \frac{E_1^{(0)} + E_2^{(0)}}{2} \pm \frac{E_1^{(0)} - E_2^{(0)}}{2}\sqrt{1 + \frac{\lambda^2|V|^2}{\frac14(E_1^{(0)} - E_2^{(0)})^2}}" cite="reading5" at="eq. (1.1.45)" />
+
+De storingstheorie komt neer op het ontwikkelen van de wortel in machten van $\lambda$. De diagonaalelementen van de storing zijn nul, dus er is geen verschuiving in eerste orde, zoals $\sqrt{1 + \epsilon} \approx 1 + \epsilon/2$ bevestigt. De benodigde reeks is
+
+<Formula label="De reeks van de wortel" tex="f(z) = \sqrt{1 + z^2} = 1 + \frac{z^2}{2} - \frac{z^4}{8} + \frac{z^6}{16} - \frac{5z^8}{128} + O(z^{10})" cite="reading5" at="eq. (1.1.46)" />
+
+(Zowel het college als de aantekeningen geven de coëfficiënt van $z^6$ als een zesde, en de aantekeningen drukken de term met $z^8$ af met een plusteken; de juiste waarden, die hier worden gebruikt, zijn een zestiende en min vijf gedeeld door 128.) Als functie van een complexe $z$ heeft $\sqrt{1 + z^2}$ vertakkingspunten (branch points) bij $z = \pm i$, dus de reeks convergeert alleen voor $|z| < 1$ (transcript L2.1, pagina 5). Hier is $z = 2\lambda|V|/(E_1^{(0)} - E_2^{(0)})$, dus convergentie vereist
+
+<Formula label="Voorwaarde voor convergentie" tex="|\lambda V| < \tfrac12\left|E_1^{(0)} - E_2^{(0)}\right|" cite="reading5" at="eq. (1.1.47)" />
+
+**De storing moet klein zijn ten opzichte van de energieverschillen**, niet alleen ten opzichte van de energieën. In het voorbeeld van Zwiebach worden twee niveaus bij 100 en 101 (in een of andere energie-eenheid) niet zachtjes gestoord door een koppeling van 2 of 3, ook al is 2 of 3 klein vergeleken met 100. Ook daarom hebben ontaarde niveaus, met energieverschil nul, een aparte behandeling nodig.
+
+## De anharmonische oscillator
+
+In een harmonische oscillator liggen alle niveaus op gelijke afstanden; een anharmonische term verstoort dat (transcript L2.2, pagina's 1–2). Hier voegen we een term met $x^4$ toe, waardoor de potentiaal sneller groeit dan $x^2$. De natuurlijke lengte van de oscillator is
+
+<Formula label="Lengteschaal van de oscillator" tex="d^2 = \frac{\hbar}{m\omega}, \qquad \frac{\hat x}{d} = \frac{1}{\sqrt2}\left(\hat a + \hat a^\dagger\right)" cite="reading5" at="eqs. (1.1.49), (1.1.50)" />
+
+en een vierdemachtsstoring met de eenheid van energie, maal de $\lambda$ zonder eenheid, is
+
+<Formula label="Vierdemachtsstoring" tex="\lambda\,\delta H = \lambda\,\hbar\omega\,\frac{\hat x^4}{d^4} = \lambda\,\frac{\hbar\omega}{4}\left(\hat a + \hat a^\dagger\right)^4" cite="reading5" at="eqs. (1.1.51), (1.1.52)" />
+
+De ongestoorde toestanden zijn de aantaltoestanden (number states) $|k\rangle$, met $E_k^{(0)} = \hbar\omega(k + \frac12)$.
+
+**Eerste orde** (transcript L2.2, pagina's 2–3). Met $[\hat a, \hat a^\dagger] = 1$ volgt $\langle0|(\hat a + \hat a^\dagger)^4|0\rangle = 3$, dus
+
+<Formula label="Energie van de grondtoestand in eerste orde" tex="E_0^{(1)} = \frac34\hbar\omega, \qquad E_0(\lambda) = \frac{\hbar\omega}{2}\left(1 + \frac32\lambda\right) + O(\lambda^2)" cite="reading5" at="eqs. (1.1.54)–(1.1.56)" />
+
+De energie stijgt, zoals het hoort: de term met $x^4$ drukt de grondtoestand samen.
+
+**Tweede orde** (transcript L2.2, pagina's 3–4). $(\hat a + \hat a^\dagger)^4$ op de grondtoestand laten werken is, op constanten na, de golffunctie (wavefunction) van de grondtoestand vermenigvuldigen met $x^4$, wat een even functie geeft. Met hoogstens vier verhogingsoperatoren (raising operators) kunnen alleen $|0\rangle$, $|2\rangle$ en $|4\rangle$ voorkomen:
+
+<Formula label="De vierdemachtsterm werkend op het vacuüm" tex="(\hat a + \hat a^\dagger)^4|0\rangle = 3|0\rangle + 6\sqrt2\,|2\rangle + \sqrt{4!}\,|4\rangle" cite="reading5" at="eq. (1.1.59)" />
+
+De som over $k$ heeft dus maar twee termen, met $\delta H_{20} = \frac{3\sqrt2}{2}\hbar\omega$, $\delta H_{40} = \frac{\sqrt6}{2}\hbar\omega$ en noemers $2\hbar\omega$ en $4\hbar\omega$:
+
+<Formula label="Energie van de grondtoestand in tweede orde" tex="E_0^{(2)} = -\frac{|\delta H_{20}|^2}{2\hbar\omega} - \frac{|\delta H_{40}|^2}{4\hbar\omega} = -\frac94\hbar\omega - \frac38\hbar\omega = -\frac{21}{8}\hbar\omega" cite="reading5" at="eq. (1.1.61)" />
+
+**De volledige reeks** (transcript L2.2, pagina 5). Er is geen exacte oplossing van dit probleem bekend, en het is in honderden artikelen bestudeerd. Bender en Wu zetten de ontwikkeling in 1969 voort tot zeer hoge orde:
+
+<Formula label="De reeks van Bender en Wu" tex="E_0(\lambda) = \frac{\hbar\omega}{2}\left(1 + \frac32\lambda - \frac{21}{4}\lambda^2 + \frac{333}{8}\lambda^3 - \frac{30885}{64}\lambda^4 + O(\lambda^5)\right)" cite="benderwu" at="as quoted in the 8.06 notes, eq. (1.1.63)" />
+
+(In het opgenomen college wordt de vierde coëfficiënt uitgesproken als 30 855/64; de aantekeningen geven 30 885/64, en de voetnoot in de aantekeningen voegt eraan toe dat de coëfficiënten van Bender en Wu zelf moeten worden verdubbeld, omdat zij de energie van de grondtoestand anders normeren.) Ze lieten ook zien dat de coëfficiënten zo snel groeien dat **de reeks voor geen enkele $\lambda$ ongelijk aan nul convergeert**: haar convergentiestraal (radius of convergence) is nul. Toch is ze bruikbaar, als **asymptotische ontwikkeling**. Voor kleine $\lambda$ worden de termen eerst kleiner en uiteindelijk weer groter; stoppen waar ze het kleinst zijn, geeft een goede benadering. De formule van Stirling voor de faculteit en de ontwikkeling in Feynmandiagrammen (Feynman diagrams) van de quantumelektrodynamica (quantum electrodynamics) zijn ook asymptotische reeksen: weinig reeksen in de natuurkunde convergeren echt.
+
+De correctie in eerste orde op de toestand volgt uit dezelfde matrixelementen; Zwiebach laat haar als oefening over, en de aantekeningen werken haar uit (aantekeningen, vergelijkingen (1.1.64)–(1.1.66)).
+
+<WorkedExample title="Waar je een asymptotische reeks afbreekt">
+<Problem>
+Neem $\lambda = 0.1$ in de reeks van Bender en Wu. (a) Bereken de termen tussen de haakjes tot en met $\lambda^4$. (b) Waar moet de som worden afgebroken, en welke schatting voor $E_0$ geeft dat?
+</Problem>
+<Step title="(a) De termen">
+$\frac32\lambda = 0.15$; $\frac{21}{4}\lambda^2 = 0.0525$; $\frac{333}{8}\lambda^3 \approx 0.0416$; $\frac{30885}{64}\lambda^4 \approx 0.0483$. De termen worden drie stappen lang kleiner en beginnen dan weer te groeien; de volgende, met de coëfficiënt $916731/128$ van $\lambda^5$ uit de aantekeningen, is ongeveer $0.0716$.
+</Step>
+<Step title="(b) Stoppen bij de kleinste term">
+De kleinste term is die met $\lambda^3$, dus stop daar: de uitdrukking tussen haakjes is $1 + 0.15 - 0.0525 + 0.0416 \approx 1.139$, en $E_0 \approx 1.139 \times \frac{\hbar\omega}{2} \approx 0.570\,\hbar\omega$. De fout is kleiner dan de eerste weggelaten term, hier dus enkele procenten. Voor $\lambda = 0.01$ worden de termen veel kleiner voordat ze omkeren, en is de reeks veel nauwkeuriger.
+</Step>
+</WorkedExample>
+
+## Ontaarde niveaus: waarom de formules falen
+
+Begin met het eenvoudigste geval (transcript L2.3, pagina's 1–2): twee toestanden met dezelfde energie en een storing buiten de diagonaal,
+
+<Formula label="Ontaard speelgoedmodel (toy model)" tex="H(\lambda) = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} + \lambda\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & \lambda \\ \lambda & 1 \end{pmatrix}" cite="reading5" at="eqs. (1.2.1)–(1.2.3)" />
+
+Pas je het niet-ontaarde resultaat $E_n = E_n^{(0)} + \lambda\,\delta H_{nn}$ toe op de toestanden $(1, 0)$ en $(0, 1)$, dan krijg je helemaal geen verschuiving, omdat de diagonaalelementen van $\delta H$ nul zijn. Maar de exacte eigenwaarden zijn $1 \pm \lambda$, met eigenvectoren $\frac{1}{\sqrt2}(1, 1)$ en $\frac{1}{\sqrt2}(1, -1)$ (transcript L2.3, pagina 1). De formule van de eerste orde faalde volledig, en de formule voor de toestand deelt $\delta H_{21} = 1$ door een energieverschil van nul. (De aantekeningen noemen dit resultaat dubbelzinnig, alsof de teller ook nul was; dat is hij niet, de formule wordt gewoon oneindig.)
+
+Het lijkt alsof de eigenvectoren, zodra $\lambda$ ongelijk aan nul is, hoe klein ook, van $(1, 0)$ en $(0, 1)$ overspringen naar de nieuwe. Dat doen ze niet (transcript L2.3, pagina 2). Voor een ontaarde $H^{(0)}$ is **elke** combinatie van de twee toestanden een eigenvector; $(1, 0)$ en $(0, 1)$ waren maar één willekeurige keuze. De storing heft de ontaarding op en **kiest** een bepaalde basis uit, en dat is de basis waarmee we al bij $\lambda = 0$ hadden moeten beginnen. De opgave is die basis te bepalen.
+
+## De systematische opzet
+
+Neem aan dat $N$ orthonormale (orthonormal) toestanden van $H^{(0)}$ dezelfde energie $E_n^{(0)}$ hebben (transcript L2.3, pagina's 2–3). Geef ze twee labels, $|n^{(0)};k\rangle$ met $k = 1, \dots, N$, zodat ze niet met andere toestanden kunnen worden verward:
+
+<Formula label="De ontaarde deelruimte" tex="H^{(0)}|n^{(0)};k\rangle = E_n^{(0)}|n^{(0)};k\rangle, \qquad \langle n^{(0)};p|n^{(0)};l\rangle = \delta_{pl}, \qquad V_N = \text{span}\{|n^{(0)};k\rangle\}" cite="reading5" at="eqs. (1.2.12)–(1.2.14)" />
+
+Alle andere eigentoestanden (eigenstates), $|p^{(0)}\rangle$ met één label, spannen de rest van de toestandsruimte (state space) op, $\hat V$, die orthogonaal (orthogonal) is op $V_N$. Dit is geen exotische situatie: het niveau $n = 2$ van waterstof (hydrogen) heeft al vier ontaarde toestanden (transcript L2.3, pagina 3).
+
+Elke ontaarde toestand verandert nu met zijn eigen energie, dus de energiecorrecties krijgen het label $k$ (transcript L2.3, pagina 4):
+
+<Formula label="Ontwikkeling in het ontaarde geval" tex="|n;k(\lambda)\rangle = |n^{(0)};k\rangle + \lambda|n^{(1)};k\rangle + \dots, \qquad E_{n,k}(\lambda) = E_n^{(0)} + \lambda E_{n,k}^{(1)} + \lambda^2E_{n,k}^{(2)} + \dots" cite="reading5" at="eq. (1.2.17)" />
+
+Als de $E_{n,k}^{(1)}$ verschillen, splitsen de toestanden in eerste orde op. Net als eerder kan elke correctie $|n^{(p)};k\rangle$ orthogonaal op haar eigen begintoestand $|n^{(0)};k\rangle$ worden gekozen, maar ze kan nog steeds componenten hebben langs de **andere** toestanden van $V_N$, en die zullen het moeilijke deel zijn. De vergelijkingen orde voor orde hebben dezelfde vorm als eerder:
+
+<Formula label="De vergelijking van de eerste orde" tex="(H^{(0)} - E_n^{(0)})|n^{(1)};k\rangle = (E_{n,k}^{(1)} - \delta H)|n^{(0)};k\rangle" cite="reading5" at="eq. (1.2.21)" />
+
+Het plan heeft drie stappen (transcript L2.4, pagina 1): de vergelijking van orde $\lambda$ geeft de energiecorrecties en daarna het deel van $|n^{(1)};k\rangle$ in $\hat V$; voor het deel in $V_N$ is de vergelijking van orde $\lambda^2$ nodig. Dit college zet de eerste stap.
+
+## Stap één: de goede basis
+
+Laat $\langle n^{(0)};l|$ werken op de vergelijking van de eerste orde (transcript L2.4, pagina's 1–2). Het linkerlid wordt nul, omdat ook die bra energie $E_n^{(0)}$ heeft, en de orthonormaliteit laat over
+
+<Formula label="De storing moet diagonaal zijn in de ontaarde deelruimte" tex="\langle n^{(0)};l|\,\delta H\,|n^{(0)};k\rangle = E_{n,k}^{(1)}\,\delta_{lk}" cite="reading5" at="eq. (1.2.24)" />
+
+voor alle $k$ en $l$ van 1 tot $N$. Dit is een opmerkelijke uitspraak: **de basis van de ontaarde deelruimte moet zo worden gekozen dat $\delta H$ daar diagonaal is.** Buiten $V_N$ hoeft hij niet diagonaal te zijn; daarbinnen moet hij dat wel, anders kan de storingstheorie niet eens beginnen. In het speelgoedmodel was de juiste basis $\frac{1}{\sqrt2}(1, \pm1)$, de eigenvectoren van $\delta H$. Met $l = k$ zijn de energieën in eerste orde de diagonaalelementen:
+
+<Formula label="Energieën in eerste orde, ontaard geval" tex="E_{n,k}^{(1)} = \langle n^{(0)};k|\,\delta H\,|n^{(0)};k\rangle \equiv \delta H_{nk,nk}" cite="reading5" at="eq. (1.2.25)" />
+
+Als deze $N$ getallen allemaal verschillen, wordt de ontaarding in eerste orde **opgeheven** (lifted), en is de basis waarin $\delta H$ in $V_N$ diagonaal is de **goede basis** (good basis): de toestanden die continu vervormen als $\lambda$ wordt aangezet. Als sommige ervan samenvallen, moet de goede basis in tweede orde worden bepaald, het onderwerp van het volgende college.
+
+## Samenvatting
+
+- In eerste orde is de energie van de grondtoestand een verwachtingswaarde van $H(\lambda)$, dus ze ligt nooit onder de werkelijke waarde; in tweede orde stoten niveaus elkaar af.
+- De storingsreeks (perturbation series) convergeert alleen als de storing klein is ten opzichte van de **energieverschillen** die ze verbindt.
+- Anharmonische oscillator met vierdemachtsterm: $E_0 = \frac{\hbar\omega}{2}(1 + \frac32\lambda - \frac{21}{4}\lambda^2 + \dots)$, een asymptotische reeks met convergentiestraal nul, die bij haar kleinste term moet worden afgebroken.
+- Voor een ontaard niveau moet de basis van $V_N$ zo zijn gekozen dat $\delta H$ daar diagonaal is; de verschuivingen in eerste orde zijn de diagonaalelementen ervan, en als die allemaal verschillen, is die basis de goede basis.
