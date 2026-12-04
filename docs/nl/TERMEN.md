@@ -1175,7 +1175,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | Born approximation | de Bornbenadering | ook: de benadering van Born | `born-approximation` |
 | Born series | de reeks van Born |  | `born-series` |
 | Born–Oppenheimer approximation | de Born-Oppenheimerbenadering | ? spelling ook: Born-Oppenheimer-benadering, de benadering van Born en Oppenheimer | `born-oppenheimer-approximation` |
-| canonical momentum | de canonieke impuls | ook: de gegeneraliseerde impuls | `canonical-momentum` |
+| canonical momentum | de kanonieke impuls | ook: de gegeneraliseerde impuls | `canonical-momentum` |
 | configuration space | de configuratieruimte |  | `configuration-space` |
 | connection formula | de aansluitformule | ? ook: de verbindingsformule, de overgangsformule | `connection-formula` |
 | continuum | het continuüm |  | `continuum` |
@@ -1631,20 +1631,20 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | dissipation function | de dissipatiefunctie | ook: de dissipatiefunctie van Rayleigh | `dissipation-function` |
 | velocity-dependent potential | de snelheidsafhankelijke potentiaal |  | `velocity-dependent-potential` |
 | Noether's theorem | de stelling van Noether | ook: het theorema van Noether | `noethers-theorem` |
-| canonical momentum | de canonieke impuls | ook: de gegeneraliseerde impuls | `canonical-momentum` |
+| canonical momentum | de kanonieke impuls | ook: de gegeneraliseerde impuls | `canonical-momentum` |
 | Hamiltonian | de hamiltoniaan | ook: de Hamilton-functie; in de quantummechanica ook: de hamiltonoperator | `hamiltonian` |
 | Legendre transformation | de Legendretransformatie |  | `legendre-transformation` |
-| Hamilton's equations | de vergelijkingen van Hamilton | ook: de canonieke vergelijkingen | `hamiltons-equations` |
+| Hamilton's equations | de vergelijkingen van Hamilton | ook: de kanonieke vergelijkingen | `hamiltons-equations` |
 | phase space | de faseruimte |  | `phase-space` |
 | configuration space | de configuratieruimte |  | `configuration-space` |
 | degree of freedom | de vrijheidsgraad |  | `degree-of-freedom` |
 | Poisson bracket | het Poissonhaakje | ? ook: de Poisson-haak | `poisson-bracket` |
 | symplectic | symplectisch |  | `symplectic` |
-| canonical transformation | de canonieke transformatie |  | `canonical-transformation` |
+| canonical transformation | de kanonieke transformatie |  | `canonical-transformation` |
 | generating function | de genererende functie | ook: de voortbrengende functie | `generating-function` |
 | Liouville's theorem | de stelling van Liouville |  | `liouvilles-theorem` |
 | Poisson's theorem | de stelling van Poisson |  | `poissons-theorem` |
-| Hamilton–Jacobi equation | de Hamilton-Jacobivergelijking | ? spelling ook: Hamilton-Jacobi-vergelijking | `hamilton-jacobi-equation` |
+| Hamilton–Jacobi equation | de vergelijking van Hamilton en Jacobi | besluit 2 (A, 2026-12-04); de theorie van Hamilton en Jacobi | `hamilton-jacobi-equation` |
 | Hamilton's principal function | de hoofdfunctie van Hamilton | ? ook: de principale functie van Hamilton | `hamiltons-principal-function` |
 | Hamilton's characteristic function | de karakteristieke functie van Hamilton |  | `hamiltons-characteristic-function` |
 | action-angle variables | de werking-hoekvariabelen | ? ook: de actie-hoekvariabelen | `action-angle-variables` |
@@ -1784,7 +1784,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | Stokes' theorem | de stelling van Stokes |  | `stokes-theorem` |
 | Young's modulus | de elasticiteitsmodulus | ook: de modulus van Young | `youngs-modulus` |
 | dimensional analysis | de dimensieanalyse |  | `dimensional-analysis` |
-| canonical variables | de canonieke variabelen |  | `canonical-variables` |
+| canonical variables | de kanonieke variabelen | with a k, as on all Dutch pages (A, 2026-12-04) | `canonical-variables` |
 | rolling friction | de rolweerstand |  | `rolling-friction` |
 | lift | de lift | ook: de draagkracht, de liftkracht | `lift` |
 | bottleneck | de flessenhals | ? Engels "bottleneck" ook gebruikt | `bottleneck` |
@@ -3964,7 +3964,7 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | gauge-invariant operators; physically equivalent | ijkinvariante operatoren; fysisch equivalent | | charged-particles-em-fields-gauge-invariance |
 | vector / scalar potential; curl; velocity operator | de vectorpotentiaal / scalaire potentiaal; de rotatie; de snelheidsoperator | | charged-particles-em-fields-gauge-invariance |
 | Heisenberg equation of motion; Faraday's law | de Heisenbergbewegingsvergelijking; de inductiewet van Faraday | | charged-particles-em-fields-gauge-invariance |
-| canonical momentum | de kanonieke impuls | k, as every Dutch page spells kanoniek; the main-list rows "canonieke impuls" need aligning (change request to Account A) | charged-particles-em-fields-gauge-invariance |
+| canonical momentum | de kanonieke impuls | k, as every Dutch page spells kanoniek; main-list rows aligned (A, 2026-12-04) | charged-particles-em-fields-gauge-invariance |
 | Wilson loops; U(1) gauge theory; monopole problem | de Wilsonlussen; de U(1)-ijktheorie; het monopoolprobleem | | charged-particles-em-fields-gauge-invariance |
 | the converse need not hold; acquires a phase | het omgekeerde hoeft niet te gelden; krijgt een fase erbij | never "kan falen", never "verandert met een fase" | charged-particles-em-fields-gauge-invariance |
 | classical radiation damping time; Larmor formula | de klassieke stralingsdempingstijd; de formule van Larmor | | 8-06-problem-set-6 |
@@ -4608,3 +4608,16 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | integrating factor; differential form | de integrerende factor; de differentiaalvorm |
 | terminal speed; time constant; to settle (to a steady speed) | de eindsnelheid; de tijdconstante; zich instellen |
 | inflaton field; slow roll | het inflatonveld; *slow roll* in italics |
+| spherical / conical pendulum | de sferische / conische slinger |
+| sliding support; fixed pivot | het glijdende ophangpunt; het vaste ophangpunt |
+| velocity matrix (T_jk) | de snelheidsmatrix |
+| to circle steadily | een eenparige cirkelbeweging maken, eenparig rondgaan (never "gestaag": that means gradually) |
+| summation convention | de sommatieconventie |
+| colatitude; 60° N | de poolhoek; 60° NB ("op 60° NB") |
+| spherical angles θ, φ | de hoeken θ en φ van de bolcoördinaten |
+| spherical trigonometry; great-circle route | de boldriehoeksmeting; de grootcirkelroute |
+| Lagrange multiplier | de multiplicator van Lagrange (hij) |
+| generalized force of constraint; constraint surface | de gegeneraliseerde dwangkracht; het dwangoppervlak |
+| enlarged Lagrangian; rolling constraint | de uitgebreide lagrangiaan; de rolvoorwaarde |
+| hoop; wedge | de hoepel; de wig (haar) |
+| right side (of an equation) | het rechterlid |
