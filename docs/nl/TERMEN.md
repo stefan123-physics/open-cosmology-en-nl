@@ -4113,3 +4113,28 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | momentum flux; interface | de impulsstroomdichtheid; het grensvlak | | electromagnetic-plane-waves-reflection |
 | vice versa | en omgekeerd | only for "vice versa"; an inverted field is "omgekeerd" without "en" | electromagnetic-plane-waves-reflection |
 | lenses are coated; slip (on a slide) | lenzen krijgen een antireflectielaag; een verschrijving | | electromagnetic-plane-waves-reflection |
+
+## Additions (Account A, 2026-12-04, 8.07 Lecture Notes 15)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| gauge choices; gauge condition; Lorenz condition | de ijkkeuzes; de ijkvoorwaarde; de Lorenzvoorwaarde | | potentials-gauges-retarded-solutions |
+| source-free; field point; trial solution | bronvrij; het veldpunt; de proefoplossing | "veldpunt" pairs with "bronpunt" | potentials-gauges-retarded-solutions |
+| (seen) late, i.e. with a delay | met vertraging | never "te laat" (too late) | potentials-gauges-retarded-solutions |
+| double curl; instantaneously (responding at once); time symmetric | de dubbele rotatie; ogenblikkelijk; tijdsymmetrisch | "momentaan" stays for instantaneous velocity | potentials-gauges-retarded-solutions |
+| point particle; velocity term / acceleration term; acceleration field | het puntdeeltje; de snelheidsterm / de versnellingsterm; het versnellingsveld | | lienard-wiechert-point-charge-fields |
+| X determines Y (fields fix potentials) | X legt Y vast | never "Y ligt vast door X" | lienard-wiechert-point-charge-fields |
+
+## Additions (Account A, 2026-12-04, 8.07 Problem Sets 7 and 8)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| magnetic constant (μ₀) | de magnetische veldconstante | next to "de elektrische veldconstante" | 8-07-problem-set-7 |
+| crossed fields; helix; constant of the motion | gekruiste velden; de schroeflijn; de bewegingsconstante | | 8-07-problem-set-7 |
+| outward unit normal | de naar buiten gerichte eenheidsnormaal | | 8-07-problem-set-7 |
+| test (a distribution with a test function) | toepassen op een testfunctie | never "toetsen" | 8-07-problem-set-7 |
+| LHS / RHS (in formulas) | het linkerlid / het rechterlid, `\text{LL}` / `\text{RL}` | | 8-07-problem-set-7 |
+| charge-to-mass ratio; per unit length; unit point charge | de specifieke lading; per lengte-eenheid; de eenheidspuntlading | never "per lengte" | 8-07-problem-set-7 |
+| X is determined by Y alone | X wordt alleen door Y bepaald | never "ligt vast door" | 8-07-problem-set-7 |
+| current per unit width; ampere-turns; current sheet | stroom per breedte-eenheid; ampèrewindingen; de stroomlaag | | 8-07-problem-set-8 |
+| ring magnets; gap; end face; right circular cylinder | de ringmagneten; de tussenruimte; het eindvlak; de rechte cirkelcilinder | | 8-07-problem-set-8 |

@@ -1,0 +1,60 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-4/8.07/8-07-problem-set-8.mdx / content-nl/year-4/8.07/8-07-problem-set-8.mdx.
+
+**Answer boxes first.** Part by part, every Dutch statement asks what its box checks: 2(a) the $z$ component of the field at $(0, 0, z)$; 2(b) the leading term of $B_z$ for $z \gg a$; 2(c) exact over dipole field at $z = 2a$ as a decimal; 3(a) why the term vanishes (choice order kept, "ze de veranderingen van 1/R één keer rond een gesloten weg optelt" third); 3(c) the force of piece 1 on piece 2 (order kept, "nul, terwijl stukje 1 een kracht langs −y voelt" second); 4(a) $B_y$ inside ($|z| < b$) and above ($z > b$); 4(b) $F_z$ for $\vec m = m\,\hat y$ and the choice for $\vec m = m\,\hat z$ (order kept; the label and the four choices form one sentence with the verb inverted, "Voor ... binnen de plak zijn beide nul" / "is ∇(m · B) = 0, ...", which reads correctly); 4(c) which expression gives the force on a small loop (order kept); 5(a) $B_z(z)$ on the whole axis and $H_z(z)$ inside; 5(b) $B_z/\mu_0 M_0$ at the centre and $|\vec H|/M_0$ just inside an end face, as decimals; 5(c) the bound current (order kept); 5(d) $m_z$; 6(a) $B_\phi$ inside and the choice for outside (order kept); 6(b) $J_{b,z}$ and $K_{b,z}$ at $s = R$; 7(a) the size of the repulsive force; 7(b) $x$ in terms of $W$ and the gap in cm; 7(c) $x_2/x_1$ as a decimal; 7(d) $x_1$ in cm. Ids, values, units, tolerances, expr, vars, names, choice order and mistake expressions are unchanged; every mistake note still explains its own wrong expression and carries no English-term bracket. "Zo geef je antwoord" keeps the typing names (`pi`, `mu0`, `M0`, `chi`). The weight $W$ is "de zwaartekracht" throughout (decision 24), and every statement still asks the same quantity.
+
+Then the language: frontmatter, the two introductory paragraphs, "Zo geef je antwoord", the notation paragraph, every Exercise and Step title, the Formula labels, the Plot (yLabel "veld / M₀" translated, curve labels left as they are) and its caption, hints, solutions and mistake notes. Terms follow the term extract, the 8.02 pages and the earlier 8.07 pages: "de magnetostatica", "de wet van Biot en Savart", "de magnetisatie (magnetization)", "de gebonden stromen (bound currents)", "het hulpveld (auxiliary field)" (8.07 term list), "de stroomdichtheid", "de oppervlaktestroom (surface current)", "de oppervlaktevector (vector area)", "de hoofdterm (leading term)", "de rechterhandregel", "het dubbele uitproduct (double cross product)", "de eenduidige (single-valued) functie", "het inproduct", "de omloopzin" (Problem Set 1), "de staafmagneet (bar magnet)", "de naar buiten gerichte normaal (outward normal)", "de eindvlakken", "de gebogen zijkant", "de vrije stroom", "de susceptibiliteit", "diamagnetisch", "de volumestroomdichtheid" (8.07 term list), "de nettostroom", "de magnetische puntdipool", "de vierdemachtswortel", "gestreept" and "doorgetrokken" in the caption, "compenseren" (8.07 term list), "de factor tussen haakjes" and "valt weg". Numbers in prose and the caption use the decimal comma (2,5; 0,928; −0,510; 20,0 g; 0,1%); numbers inside maths keep the point. `B_{\text{side}}`, `B_{\text{dip}}`, `\vec J_{\text{dip}}` are subscript labels and stay.
+
+The translator's choices asked about:
+- "de tussenruimte wordt $2^{-1/4} = 0.84$ keer zo groot, 16% kleiner" for "doubling the weight lowers the magnet by a factor $2^{-1/4} = 0.84$, by 16%": the meaning is right. The English "lowers the magnet by a factor" can only mean that the gap (the magnet's height above the lower one) is multiplied by 0.84, a 16% reduction, as $x \propto W^{-1/4}$ gives; the Dutch keeps "laat de magneet zakken" and states the factor on the gap explicitly, which is clearer than the English. Only the punctuation needs a fix (finding 13).
+- "stroom per breedte-eenheid" for "current per unit width" (4(a) mistake note and Step "Controleer de uitkomst"): right, and it follows the English switch from "per unit length across the direction of flow" in the notation paragraph to "per unit width" for a sheet.
+- "ampèrewindingen" for "ampere-turns": right, the Dutch unit name.
+- "de magnetische veldconstante (magnetic constant)": right, as in Set 7.
+- "de naar buiten gerichte normaal (outward normal)": right.
+- The rewritten introduction (MIT's bracketed lists turned into apposition with "over" and into a sentence after a colon): the Opgave 1 sentence and the Opgave 5 sentence read well and keep every item; the colon sentence for Problems 2, 3, 4, 6 and 7 has an attachment problem (finding 1).
+
+Plain maths in the English labels, titles and captions: none found.
+
+spotcheck.py hits, judged:
+- "bracket 'continu (geen vrije oppervlaktestroom)' is not at the first use": the bracket is the English page's own aside ("(no free surface current)"), not a term bracket; a false hit.
+- "bracket 'onderste (evenwijdige momenten trekken elkaar aan)' is not at the first use": the English page's own aside; a false hit.
+- line 491 "De dipolen van de collegeaantekeningen zijn opgebouwd" after "de kracht": "zijn" is the verb; a false hit.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Introduction, second paragraph, "zijn onze eigen opgaven over de onderwerpen die de titels van MIT noemen, met de punten van MIT: een vierkante stroomlus ..." | minor | The colon follows "met de punten van MIT", so the list of subjects reads as if it listed MIT's points. | "**Opgaven 2, 3, 4, 6 en 7 zijn onze eigen opgaven**, met de punten van MIT, over de onderwerpen die de titels van MIT noemen: een vierkante stroomlus op haar as en de dipoolbenadering (dipole approximation), ..." |
+| 2 | Introduction, second paragraph, "die houden we aan", and Opgave 3, intro, "MIT voegt een eigen hint toe, die we aanhouden" | minor | "aanhouden" (keep on, retain, detain) is unidiomatic for taking over a hint. | "die nemen we over"; "MIT voegt een eigen hint toe, die we overnemen (in onderdeel (a))" |
+| 3 | Opgave 3, intro, "waarin de gradiënt (gradient) op $\vec r$ werkt" | minor | Bracket not at the first use: "de gradiënt" already stands in the introduction ("een identiteit voor de gradiënt van één gedeeld door de afstand"). | Move the bracket: "een identiteit voor de gradiënt (gradient) van één gedeeld door de afstand"; drop it in Opgave 3. |
+| 4 | Opgave 3(a), Step "De gesloten lus", "tot de waarde aan het eind min de waarde aan het begin, en dat is hetzelfde punt: nul" | minor | "dat is hetzelfde punt" makes the difference of the values the point; the English says that end and start are the same point. | "... min de waarde aan het begin; eind en begin zijn hetzelfde punt, dus de som is nul." |
+| 5 | Opgave 4(a), first mistake note, "boven een laag stroom die langs +x loopt" | minor | "een laag stroom" can be read as "a low current" ("laag" as adjective). | "boven een stroomlaag die langs +x loopt" |
+| 6 | Opgave 4(a), Step "Buiten", "De divergentie $\partial_y B_y = 0$ overal, zoals het moet." | minor | No verb; reads as a fragment in Dutch. | "De divergentie $\partial_y B_y$ is overal nul, zoals het moet." |
+| 7 | Opgave 4(b), "Een heel kleine stroomlus (current loop)" | minor | Bracket not at the first use: "stroomlus" is in the introduction and the summary (first body use "een vierkante stroomlus op haar as" in the second paragraph). | "een vierkante stroomlus (current loop) op haar as" in the introduction; drop the bracket in 4(b). |
+| 8 | Opgave 4(c), Step "Een vierkante lus", "$-\hat x$ (onderste zijde) ($\hat z \times \hat x = \hat y$ legt de omloopzin vast)" and "Het veld verschilt tussen de twee zijden $-\mu_0 J\ell$" | minor | Two brackets in a row; and "verschilt ... $-\mu_0 J\ell$" without "met" or "een bedrag" reads oddly. Also "met zijn middelpunt op hoogte $z_0$, met $\vec m = ...$" doubles "met". | "... en $-\hat x$ (onderste zijde); $\hat z \times \hat x = \hat y$ legt de omloopzin vast." ... "Het verschil in veld tussen de twee zijden is $-\mu_0 J\ell$, dus ..."; "met zijn middelpunt op hoogte $z_0$ en met $\vec m = I\ell^2\,\hat y$" |
+| 9 | Opgave 5(a), Step "De gebonden stroom", "die tegen de klok in rondloopt, zoals $nI = M_0$" | minor | "zoals" calques "like"; meant is "as if". | "..., alsof $nI = M_0$." |
+| 10 | Opgave 5(b), "Het idee", "en verschilt binnenin de magnetisatie ervan" | minor | Hard to parse ("ervan" at the end, "verschilt de magnetisatie"). | "... is buiten gelijk aan $|\vec B|/\mu_0$; binnenin verschillen ze precies de magnetisatie." |
+| 11 | Opgave 6(a), "Het idee", "$\vec H$ ligt vast door alleen de vrije stroom" | minor | "vastliggen door" is not idiomatic for "is fixed by" (same point as in Set 7). | "$\vec H$ wordt alleen door de vrije stroom bepaald, met dezelfde stappen als ..." |
+| 12 | Opgave 6(c), Step "Controleer de uitkomst", "en de oppervlaktestroom loopt met haar mee" | minor | "haar" refers to "de vrije stroom", which is masculine ("de stroom": hij/hem; the page itself uses "Hij is homogeen" for the volume current and "zijn grootte" for the surface current). | "en de oppervlaktestroom loopt met hem mee." |
+| 13 | Opgave 7(b), Step "Controleer de uitkomst", "een twee keer zo grote zwaartekracht laat de magneet zakken, de tussenruimte wordt $2^{-1/4} = 0.84$ keer zo groot, 16% kleiner" | minor | Meaning right, but two main clauses joined by a comma (comma splice). | "een twee keer zo grote zwaartekracht laat de magneet zakken: de tussenruimte wordt $2^{-1/4} = 0.84$ keer zo groot, 16% kleiner." |
+
+The bracket "tussenruimte (gap)" sits in 7(b), although "tussenruimtes" first appears in the Opgave 7 intro; that first use is inside a bracketed aside, where a term bracket may not stand, so 7(b) is the right place. No finding.
+
+Overall: an accurate translation; every statement asks exactly what its box checks, and the physics of the solutions (the signs of the slab field and of the bound surface current, the two force formulas inside the current, the jump of $H_z$ at the end faces, the floating-magnet balances) is intact. The rewritten introduction keeps every item but its colon sentence attaches the list to the wrong phrase; the other findings are calques, two misplaced term brackets, one pronoun and one comma splice in the 0.84 sentence, whose meaning is right.
+
+## Resolution (2026-12-04, by the translator)
+
+| # | What I did |
+|---|---|
+| 1 | Applied: "**Opgaven 2, 3, 4, 6 en 7 zijn onze eigen opgaven**, met de punten van MIT, over de onderwerpen die de titels van MIT noemen: een vierkante stroomlus (current loop) op haar as ..." |
+| 2 | Applied: "die nemen we over" (introduction); "MIT voegt een eigen hint toe, die we overnemen (in onderdeel (a))". |
+| 3 | Applied: bracket moved to "de gradiënt (gradient) van één gedeeld door de afstand" in the introduction; removed in Opgave 3. |
+| 4 | Applied: "... min de waarde aan het begin; eind en begin zijn hetzelfde punt, dus de som is nul." |
+| 5 | Applied: "boven een stroomlaag die langs +x loopt". |
+| 6 | Applied in a parity-safe form: "De divergentie is overal $\partial_y B_y = 0$, zoals het moet." (the suggested "$\partial_y B_y$ is overal nul" changes the inline maths, which parity.py rejects). |
+| 7 | Applied: bracket "(current loop)" moved to the introduction (see 1); removed in 4(b). |
+| 8 | Applied: "(onderste zijde); $\hat z \times \hat x = \hat y$ legt de omloopzin vast."; "Het verschil in veld tussen de twee zijden is $-\mu_0 J\ell$, dus ..."; "met zijn middelpunt op hoogte $z_0$ en met $\vec m = I\ell^2\,\hat y$". |
+| 9 | Applied: "..., alsof $nI = M_0$." |
+| 10 | Applied: "$|\vec H|$ is buiten gelijk aan $|\vec B|/\mu_0$; binnenin verschillen ze precies de magnetisatie." |
+| 11 | Applied: "$\vec H$ wordt alleen door de vrije stroom bepaald, met dezelfde stappen als ..." |
+| 12 | Applied: "en de oppervlaktestroom loopt met hem mee." |
+| 13 | Applied: "laat de magneet zakken: de tussenruimte wordt $2^{-1/4} = 0.84$ keer zo groot, 16% kleiner." |
+
+parity.py: OK. spotcheck.py: only the false hits judged in the review ("continu (…)", "onderste (…)", line 491). status: draft.
