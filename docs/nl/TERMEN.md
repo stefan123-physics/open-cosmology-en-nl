@@ -4255,7 +4255,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 
 ## Additions (Account B, 2026-12-04, 8.962)
 
-8.962 General Relativity (Year V), Lectures 1 to 8. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
+8.962 General Relativity (Year V), Lectures 1 to 9. Translator and reviewer choices, binding for later 8.962 pages. The 8.902 and Ferreras additions above and Account A's 8.033 rows apply here too. Source references: "(transcript, pagina 5)", "Hughes", "college 3".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4295,3 +4295,8 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | counting argument; adapted coordinates; flow velocity; fluid dynamics; script L; constant of the motion | de telredenering; aangepaste coördinaten; de stroomsnelheid; de stromingsleer; een schrijfletter L (no bracket); de bewegingsconstante | | parallel-transport-lie-derivative-killing |
 | sphere / ball; unit speed; converse; generates (a field that generates rotations) | de bol for both (context decides); eenheidssnelheid; de omkering; voortbrengen | | parallel-transport-lie-derivative-killing |
 | (a parameter) runs evenly along (a curve); the offending term | "loopt gelijkmatig langs de kromme op" (never "telt af"); "de storende term" | review finding | parallel-transport-lie-derivative-killing |
+| party trick; Jacobian determinant; connection terms; promoted (partial to covariant; local to global law) | het feesttrucje; de jacobiaandeterminant / de jacobiaan; de connectietermen; opgewaardeerd | | geodesic-equation-tensor-densities |
+| almost tensors; both sides (of an equation); Levi-Civita tensor; covariant four-volume element; contracted Christoffel symbol | bijna-tensoren; beide leden; de Levi-Civitatensor; het covariante viervolume-element; het gecontraheerde Christoffelsymbool | | geodesic-equation-tensor-densities |
+| inverse-square field; leading description; reparameterisation; (affine parameters) tick uniformly; extremal aging | het omgekeerd kwadratische veld (no hyphen, no bracket); de beschrijving in eerste benadering; de herparametrisering; lopen gelijkmatig op; de extremale veroudering | | geodesic-equation-tensor-densities |
+| null paths; massive particle; qibla; advanced books | lichtachtige paden; een deeltje met massa; "de richting naar Mekka (de qibla)"; boeken op een hoger niveau | | geodesic-equation-tensor-densities |
+| (transport) depends on the path because of curvature | "hangt van het pad af, vanwege de kromming" (never "vanwege de kromming van het pad") | review error | geodesic-equation-tensor-densities |
