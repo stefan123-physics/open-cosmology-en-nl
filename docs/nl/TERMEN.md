@@ -4185,7 +4185,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, Ferreras)
 
-Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 3.2, 3.4, 3.5 and Practice Set 1. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
+Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 3.5 and Practice Sets 1 and 2. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4226,3 +4226,6 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | resolution limit; gravitational softening; virial density contrast; minimum halo mass; sampling limits | de resolutiegrens; de gravitationele verzachting; het viriale dichtheidscontrast; de minimale halomassa; de bemonsteringsgrenzen | | halo-substructure |
 | dark galaxies / subhalos; colour–magnitude diagrams; closed solution | donkere stelsels / subhalo's; kleur-magnitudediagrammen; een oplossing in gesloten vorm | | halo-substructure |
 | missing satellites problem; too big to fail | het probleem van de ontbrekende satellieten; *too big to fail* (glossed letterlijk "te groot om te mislukken"), het "too big to fail"-probleem | | halo-substructure |
+| root finder; fixed-point iteration; truncation radius; grid; double power law | de nulpuntzoeker; de vastepuntiteratie; de afkapstraal; het rooster; de dubbele machtswet | | ferreras-problem-set-2 |
+| peak of $v_c$; break-up rate; standard prescription; convention; normalisation | het maximum (never "de piek", which is the cusp); "de grens waarbij het uiteenvalt"; het gangbare recept; de afspraak; de normering | | ferreras-problem-set-2 |
+| collapse redshift; no shell crossing; Einasto slope / NFW slope; scale radius | de roodverschuiving van de ineenstorting; geen schillen die elkaar kruisen; de Einastohelling / de NFW-helling; de schaalstraal (never "schaallengte" for a halo) | | ferreras-problem-set-2 |
