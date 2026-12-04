@@ -4185,7 +4185,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 
 ## Additions (Account B, 2026-12-04, Ferreras)
 
-Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 2.4. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
+Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to 2.6. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
 
 | English | Nederlands | Note | Pages |
 |---|---|---|---|
@@ -4205,3 +4205,10 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | abundance matching; age–metallicity degeneracy | de abundantiekoppeling; de leeftijd-metalliciteitontaarding | main-list "?" rows confirmed | counting-ordinary-matter |
 | (mass) budget; upper estimate; "even this fails" | de massabalans; een schatting aan de hoge kant; schiet zelfs dit tekort | | counting-ordinary-matter |
 | "roughly flat at 220 km/s" | "ruwweg vlak, op 220 km/s" (never "vlak bij", which reads as vlakbij) | | counting-ordinary-matter, rotation-curves |
+| deflection angle; lens plane / source plane; effective index of refraction; circularly symmetric | de afbuigingshoek; het lensvlak / het bronvlak; de effectieve brekingsindex; cirkelsymmetrisch | | gravitational-lensing, weak-lensing-and-machos |
+| caustic(s); doubles / quads; lensing mass; lens galaxy; flux ratio | de caustica / de caustica's (main-list "?" can go); dubbelsystemen / viervoudige systemen; de lensmassa; het lensstelsel; de fluxverhouding | | gravitational-lensing |
+| early-type galaxies; apertures; intermediate redshift; ellipticity | sterrenstelsels van het vroege type; de aperturen; een middelgrote roodverschuiving; de ellipticiteit | | gravitational-lensing, weak-lensing-and-machos |
+| Kaiser–Squires inversion; X-ray image / gas | de inversie van Kaiser en Squires (decision 2); de röntgenopname / het röntgengas | | weak-lensing-and-machos |
+| MACHOs; MACHO collaboration; brown dwarfs; stellar remnants | "MACHO's genoemd, wat staat voor zware astrofysische compacte halo-objecten (…)"; het MACHO-samenwerkingsverband; bruine dwergen; restanten van sterren | | weak-lensing-and-machos |
+| microlensing event; light curve; Einstein-radius crossing time; point lens; position on the sky | de microlensgebeurtenis; de lichtkromme; de oversteektijd van de Einsteinstraal; de puntlens; de plaats (ware / waargenomen plaats) | | weak-lensing-and-machos |
+| "brighter by a factor of 1.34" | 1,34 keer zo helder | | weak-lensing-and-machos |
