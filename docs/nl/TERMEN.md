@@ -4514,3 +4514,21 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | unit cell; band structure | de eenheidscel; de bandenstructuur |
 | de chemische potentiaal (pronoun) | hij, as de grootkanonieke potentiaal |
 | dashed curve | gestreept, never "gestippeld" |
+
+## Additions (Account A, 2026-12-04, 8.08 Problem Sets 9 and 10)
+
+| English | Dutch |
+|---|---|
+| solar mass | de zonsmassa (never "zonnemassa") |
+| quadratic equation | de kwadratische vergelijking (never "vierkantsvergelijking") |
+| mildly relativistic | matig relativistisch (never "licht relativistisch") |
+| trial form / profile / length (a trial profile, not a solution) | de proefvorm / het proefprofiel / de proeflengte |
+| Sommerfeld expansion; coherence length | de Sommerfeldontwikkeling; de coherentielengte |
+| Fermi wave number | het Fermigolfgetal |
+| diode law | de diodeformule |
+| built-in voltage; minority carriers | de ingebouwde spanning; de minderheidsladingsdragers |
+| spin magnetization; spin-polarized; spinless fermions | de spinmagnetisatie; spingepolariseerd; fermionen zonder spin |
+| typing examples in "Zo geef je antwoord" | decimal comma (`0,25`): number boxes read a comma as the decimal mark |
+| "keep" (in mistake notes) | "laat … staan", never "aanhouden" |
+| Pauli principle | het uitsluitingsprincipe van Pauli (never "het principe van Pauli") |
+| reverse current | de stroom in de sperrichting (never "de omgekeerde stroom") |
