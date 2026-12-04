@@ -4182,3 +4182,18 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | recombination coefficient; epoch of reionization; collisional equilibrium; ionization / recombination timescale | de recombinatiecoëfficiënt; het tijdperk van de reïonisatie; het botsingsevenwicht; de ionisatietijdschaal / de recombinatietijdschaal | | lyman-alpha-forest |
 | photoionization rate Γ (per atom); rates per volume; transmission; filaments; clumps | "de kans per tijdseenheid"; "het aantal … per volume-eenheid en per tijdseenheid"; de doorlating; de filamenten; de klonten | | lyman-alpha-forest |
 | "10s–100s GeV" | tientallen tot honderden GeV (English changed to "Tens to hundreds of GeV": the number check reads "100s" as a century) | | dark-matter-freeze-out |
+
+## Additions (Account B, 2026-12-04, Ferreras)
+
+Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 and 2.2. Translator and reviewer choices, binding for later Ferreras pages. The 8.902 additions above apply here too. Book references: "het boek", "paragraaf 2.3", "vergelijking (2.21)", "opgave 2.1 uit het boek", "tabel 1.1 uit het boek".
+
+| English | Nederlands | Note | Pages |
+|---|---|---|---|
+| pressure-supported / rotationally supported; Keplerian; long-slit spectroscopy | drukgedragen / rotatiegedragen; kepleriaans; de langespleetspectroscopie | main-list "?" rows confirmed | rotation-curves |
+| integral field units | de integraalveldspectrografen (IFU's) | main list "integralveldspectrograaf" is a typo: change request for A | rotation-curves |
+| spider pattern; systemic velocity; major / minor axis; azimuthal angle; inclinations | het spinnenpatroon; de systeemsnelheid; de lange as / de korte as; de azimutale hoek (never "azimuthoek"); de inclinaties | | rotation-curves |
+| gravitational field | het gravitatieveld (main list, never "zwaartekrachtveld") | | rotation-curves |
+| face-on / edge-on; passband; scaling law; gravothermal catastrophe | recht van voren / van opzij; de doorlaatband; de schaalwet; de gravothermische catastrofe | | rotation-curves |
+| stellar mass; biased orbits; feedback | de stermassa; "banen die eenzijdig verdeeld kunnen zijn" (not *bias*); *feedback* (terugkoppeling) | | rotation-curves, the-dark-matter-problem |
+| messengers; fact sheet; Vulcan / Planet X; companion textbook; interaction | de boodschappers; het gegevensblad (van NASA); Vulcanus / Planeet X; het begeleidende studieboek; de wisselwerking | | the-dark-matter-problem |
+| "direct evidence" | een directe aanwijzing (never "bewijs") | | rotation-curves |
