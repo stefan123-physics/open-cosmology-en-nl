@@ -3725,6 +3725,24 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | hard wall; centre of mass | de harde wand; het massamiddelpunt | | 8-04-problem-set-10 |
 | unit-free (also in labels) | zonder eenheid | repeats the rule above | hydrogen-orbits-turning-points |
 
+## Additions (Account A, 2026-12-04, 8.07 Lecture Notes 1 and 2 and Problem Set 1)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| Lecture Notes N (8.07 source) | collegeaantekeningen N | in prose and link text; `at="p. N"` stays | vector-analysis |
+| vector algebra; vector calculus | de vectoralgebra; de vectorcalculus | "vectoranalyse" for vector analysis | vector-analysis |
+| head to tail; right-handed screw | kop aan staart; de rechtsdraaiende schroef | | vector-analysis |
+| half-turn; quarter-turn; a third of a turn | de halve slag; de kwartslag; een derde van een omwenteling | never "een derde slag" (reads as an ordinal) | rotations-index-notation |
+| triple cross product | het dubbele uitproduct | never shortened to "dubbel product" (school algebra's 2ab); a·(b×c) stays "het gemengd product" | 8-07-problem-set-1 |
+| expansion (writing out) | het uitschrijven | "uitwerking" is reserved for Solution | vector-analysis |
+| summation convention; dummy index | de sommatieconventie; de dummy-index | | rotations-index-notation |
+| active / passive rotation; rotation matrix | de actieve / passieve rotatie; de rotatiematrix | "rotatie" is both curl (∇×) and turning, as in 18.02 | rotations-index-notation |
+| totally antisymmetric; contraction (contract) | volledig antisymmetrisch; de contractie (contraheren) | | rotations-index-notation |
+| direction round a curve | de omloopzin | | 8-07-problem-set-1 |
+| gradient theorem; curl theorem | de gradiëntstelling; de rotatiestelling | | 8-07-problem-set-1 |
+| volume charge density; slab | de volumeladingsdichtheid; de plak | | 8-07-problem-set-1 |
+| rise per metre (a slope) | de stijging per meter | not "snelheid" | 8-07-problem-set-1 |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.

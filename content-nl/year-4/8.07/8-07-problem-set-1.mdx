@@ -1,0 +1,1402 @@
+---
+translatedFrom: "504dbaa24a42"
+status: reviewed
+title: "Opgavenset 1: Indexnotatie, rotaties, de gradiënt, deltafuncties en de integraalstellingen"
+summary: "Zeven opgaven over de wiskunde waar de rest van de cursus op leunt. Het Levi-Civitasymbool en de vijf vectoridentiteiten die je ermee bewijst; dubbele uitproducten; wat een matrix tot een rotatie maakt, en waarom de gradiënt een vector is; de gradiënt gebruiken; een gladde functie die overgaat in de driedimensionale deltafunctie; ladingsdichtheden geschreven met deltafuncties; en vier gevolgen van de divergentiestelling en de stelling van Stokes."
+---
+
+Deze set oefent de vectoralgebra (vector algebra) van [collegeaantekeningen 1](/courses/8-07/vector-analysis) en de indexnotatie (index notation) en rotatiematrices (rotation matrices) van [collegeaantekeningen 2](/courses/8-07/rotations-index-notation), en voegt de vectorcalculus (vector calculus) toe die de cursus als bekend aanneemt: de gradiënt (gradient), de divergentie (divergence) en de rotatie (curl), de [divergentiestelling](/courses/18-02/divergence-theorem) (divergence theorem) en de [stelling van Stokes](/courses/18-02/stokes-theorem) (Stokes' theorem). Opgaven 5 en 6 introduceren de deltafunctie van Dirac (Dirac delta function) in drie dimensies, het gereedschap waarmee je een puntlading (point charge) als ladingsdichtheid (charge density) kunt schrijven. De opgaven volgen Problem Set 1 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier hebben wij zelf geschreven.
+
+Een aantal dingen verschilt van het blad van MIT. De inleverdatum en de leesopdracht (een hoofdstuk uit een leerboek) zijn weggelaten. Opgaven 2 en 4 van MIT zijn alleen verwijzingen naar opgaven in een leerboek (Griffiths), met hun nummer. Het leerboek wordt hier niet gebruikt: **Opgaven 2 en 4 zijn onze eigen opgaven** over de onderwerpen die de titels van MIT noemen (dubbele uitproducten, en het gebruik van de gradiënt), met de punten van MIT. Opgave 3 begint op het blad van MIT bij een vergelijking uit dat leerboek; hier begint ze bij dezelfde vergelijking in collegeaantekeningen 2. Opgave 7 staat volledig op het blad van MIT, dat eraan toevoegt dat er hints in het leerboek te vinden zijn: de hints hier zijn van ons, en haar scalaire functie (scalar function) heet hier $f$ (MIT schrijft $\psi$), in lijn met Opgaven 3 en 4. De meeste onderdelen van MIT vragen je iets te laten zien, en dat kan geen vak controleren. Om toch iets te kunnen controleren, zijn sommige vakken onze toevoeging, telkens in het onderdeel zelf aangegeven: beide vakken van Opgave 1(a) en de vakken van Opgaven 1(b) en 1(d); de drie vakken van Opgave 3; de getalvakken van Opgave 5 en het keuzevak van Opgave 5(c); en de twee vakken van Opgave 7. De andere vakken controleren wat MIT vraagt. Waar MIT om een schets vraagt, heeft de uitwerking een grafiek die uit de formule berekend is. De pagina's van het blad zijn genummerd: "p. 1" tot en met "p. 4" hieronder zijn de gedrukte paginanummers.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de marge die ernaast staat. Een formulevak neemt gewone tekst aan, bijvoorbeeld `Q/(4*pi*R^2)`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Schrijf de symbolen precies zoals het vak ze noemt: `pi` staat voor $\pi$, `w` voor $\omega$, `th` voor $\theta$, `lam` voor $\lambda$; de andere letters (`k`, `x`, `r`, `L`, `a`, `Q`, `R`, `b`) typ je zoals ze zijn.
+
+MIT geeft de punten per opgave: 20 voor Opgave 1, 10 voor Opgave 2, 15 voor Opgave 3, 10 voor Opgave 4, 20 voor Opgave 5, 10 voor Opgave 6 en 15 voor Opgave 7, in totaal 100 punten. De verdelingen over de onderdelen zijn van ons. Onderdelen die je iets laten zien, hebben geen vak, of alleen een klein vak: open de uitwerking en kijk je werk zelf na. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de collegeaantekeningen. Een index $i$, $j$, $k$, $n$ of $m$ loopt over 1, 2, 3, en die staan voor $x$, $y$, $z$, dus $A_i$ is een van de componenten van $\vec A$ en $x_i$ is een van de coördinaten. Een index die twee keer in één term voorkomt, wordt gesommeerd van 1 tot 3: de sommatieconventie (summation convention). Het blad van MIT gebruikt deze conventie vanaf Opgave 1, en deze pagina ook. De Kroneckerdelta (Kronecker delta) $\delta_{ij}$ is 1 als $i = j$ en anders 0. Het symbool $\partial_i$ is een afkorting van $\partial/\partial x_i$, dus de gradiënt van een functie $f$ heeft de componenten $\partial_i f$ en de divergentie van $\vec A$ is $\partial_i A_i$. De eenheidsvectoren (unit vectors) langs de assen zijn $\hat e_x$, $\hat e_y$, $\hat e_z$, en $r$ is de afstand tot de oorsprong.
+
+## Opgave 1
+
+<Exercise id="p1" title="Vectoridentiteiten met uitproducten" points={20} mit="Problem 1">
+
+Met het Levi-Civitasymbool (Levi-Civita symbol) $\epsilon_{ijk}$ zijn uitproducten (cross products) makkelijk te hanteren. Het is gedefinieerd door
+
+<Formula label="Het Levi-Civitasymbool" tex="\epsilon_{ijk} = \begin{cases} +1 & \text{als } ijk \text{ gelijk is aan } 123,\ 231 \text{ of } 312 \\ -1 & \text{als } ijk \text{ gelijk is aan } 213,\ 321 \text{ of } 132 \\ 0 & \text{anders} \end{cases}" cite="mit" at="Problem 1, eq. (1.1.1), p. 1" />
+
+Dus $\epsilon_{ijk}$ is nul tenzij zijn drie indices allemaal verschillend zijn. Het is $+1$ als ze 123 in cyclische volgorde zijn en $-1$ in de omgekeerde volgorde. Het is volledig antisymmetrisch (totally antisymmetric): twee indices verwisselen keert zijn teken om, en de indices cyclisch doorschuiven verandert niets.
+
+<Formula label="Antisymmetrie van het Levi-Civitasymbool" tex="\epsilon_{ijk} = -\epsilon_{ikj} = \epsilon_{kij}" cite="mit" at="Problem 1, eq. (1.1.2), p. 1" />
+
+Daarmee is component $i$ van een uitproduct een dubbele som, met de sommatieconventie geschreven als
+
+<Formula label="Het uitproduct in indexnotatie" tex="\left(\vec A\times\vec B\right)_i = \epsilon_{ijk}\,A_j\,B_k" cite="mit" at="Problem 1, eq. (1.1.3), p. 1" />
+
+<Part label="a" points={6}>
+
+Laat vanuit de definitie van $\epsilon_{ijk}$ zien dat
+
+<Formula label="Het product van twee Levi-Civitasymbolen" tex="\epsilon_{ijk}\,\epsilon_{inm} = \delta_{jn}\,\delta_{km} - \delta_{jm}\,\delta_{kn}" cite="mit" at="Problem 1(a), eq. (1.1.4), p. 1" />
+
+Hier wordt over $i$ gesommeerd, en $j$, $k$, $n$ en $m$ zijn vrije indices (free indices): de vergelijking geldt voor elk van hun $3^4 = 81$ combinaties van waarden.
+
+De twee vakken zijn onze toevoeging. Gebruik de identiteit om het getal $\epsilon_{ijk}\epsilon_{ijk}$ (alle drie de indices gesommeerd) te vinden en de grootheid $\epsilon_{ijk}\epsilon_{ijm}$ (gesommeerd over $i$ en $j$).
+
+<Hint>
+
+Je hoeft de 81 gevallen niet één voor één na te gaan. Deel ze in: wat gebeurt er met beide kanten als $j = k$? En als $j \neq k$, hoeveel waarden van $i$ geven een term die niet nul is?
+
+</Hint>
+
+<Hint>
+
+Voor $j \neq k$ draagt alleen de ene waarde van $i$ bij die van allebei verschilt. Dan is $\epsilon_{inm}$ alleen niet nul als $n$ en $m$ hetzelfde paar zijn als $j$ en $k$, in dezelfde volgorde of verwisseld.
+
+</Hint>
+
+<Hint>
+
+Voor de vakken: neem $n = j$ in de identiteit en sommeer over $j$. Bedenk dat $\delta_{jj}$ een som van drie termen is.
+
+</Hint>
+
+<Answer id="p1-full" label="$\epsilon_{ijk}\,\epsilon_{ijk} =$" value="6" tolerance="1%" calc="p1-full" />
+
+<Answer id="p1-two" label="$\epsilon_{ijk}\,\epsilon_{ijm} =$" choices={["δₖₘ", "3 δₖₘ", "2 δₖₘ", "6 δₖₘ"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Beide kanten zijn kleine tabellen met getallen. Deel je de gevallen in naar het paar $(j, k)$, dan blijven er maar weinig gevallen over om te vergelijken.
+
+<Step title="Het geval $j = k$">
+
+Als $j = k$, heeft elke $\epsilon_{ijk}$ links twee gelijke indices, dus de linkerkant is nul. De rechterkant is ook $\delta_{jn}\delta_{jm} - \delta_{jm}\delta_{jn} = 0$.
+
+</Step>
+
+<Step title="Het geval $j \neq k$">
+
+Nu is $\epsilon_{ijk}$ nul tenzij $i$ de ene waarde is die van zowel $j$ als $k$ verschilt. De som over $i$ heeft dus één enkele term, met $\epsilon_{ijk} = \pm 1$. De andere factor, $\epsilon_{inm}$ met diezelfde $i$, is alleen niet nul als $n$ en $m$ de twee waarden zijn die niet gelijk zijn aan $i$, en dat zijn $j$ en $k$. Er zijn drie mogelijkheden:
+
+- $n = j$ en $m = k$. De linkerkant is $(\epsilon_{ijk})^2 = 1$. De rechterkant is $1\cdot 1 - \delta_{jk}\delta_{kj} = 1$, omdat $j \neq k$.
+- $n = k$ en $m = j$. De linkerkant is $\epsilon_{ijk}\,\epsilon_{ikj} = -(\epsilon_{ijk})^2 = -1$. De rechterkant is $\delta_{jk}\delta_{kj} - 1\cdot 1 = -1$.
+- Elke andere $n$, $m$. De linkerkant is nul. Rechts heeft $\delta_{jn}\delta_{km}$ nodig dat $n = j$ en $m = k$, en $\delta_{jm}\delta_{kn}$ dat $m = j$ en $n = k$; geen van beide geldt, dus ook de rechterkant is nul.
+
+De twee kanten komen in elk geval overeen, en dat bewijst de identiteit.
+
+</Step>
+
+<Step title="De twee contracties">
+
+Neem $n = j$ en sommeer over $j$. Omdat $\delta_{jj} = 3$ en $\delta_{jm}\delta_{kj} = \delta_{km}$, is
+
+<Formula label="Twee indices gesommeerd" tex="\epsilon_{ijk}\,\epsilon_{ijm} = \delta_{jj}\,\delta_{km} - \delta_{jm}\,\delta_{kj} = 3\,\delta_{km} - \delta_{km} = 2\,\delta_{km}" cite="mit" at="Problem 1(a), p. 1 (our own addition)" />
+
+Neem je $m = k$ en sommeer je nog een keer, dan krijg je $\epsilon_{ijk}\epsilon_{ijk} = 2\,\delta_{kk} = 6$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het getal 6 kun je rechtstreeks tellen: $\epsilon_{ijk}\epsilon_{ijk}$ is de som van de kwadraten van alle 27 elementen, en precies zes daarvan (de zes volgordes van 1, 2, 3) zijn $\pm 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Gebruik de indexvorm van het uitproduct en de identiteit van onderdeel (a) om te laten zien dat voor elke drie vectoren geldt
+
+<Formula label="Het dubbele uitproduct" tex="\vec A\times\left(\vec B\times\vec C\right) = \vec B\left(\vec A\cdot\vec C\right) - \vec C\left(\vec A\cdot\vec B\right)" cite="mit" at="Problem 1(b), eq. (1.1.5), p. 1" />
+
+Het getalvak is onze toevoeging. Neem $\vec A = (1, 2, -1)$, $\vec B = (3, 0, 2)$ en $\vec C = (-2, 1, 4)$ en geef de $x$-component van $\vec A\times(\vec B\times\vec C)$.
+
+<Hint>
+
+Schrijf component $i$ van de linkerkant met twee Levi-Civitasymbolen. Geef het binnenste uitproduct eigen indexnamen, zodat geen index meer dan twee keer voorkomt.
+
+</Hint>
+
+<Hint>
+
+De identiteit van onderdeel (a) heeft de gesommeerde index op de eerste plaats van beide symbolen nodig. Een cyclische verschuiving, $\epsilon_{ijk} = \epsilon_{kij}$, zet hem daar.
+
+</Hint>
+
+<Answer id="p1-bx" label="$x$-component van $\vec A\times(\vec B\times\vec C)$:" value="-10" tolerance="1%" calc="p1-bx" />
+
+<Solution>
+
+**Het idee.** Twee uitproducten geven twee Levi-Civitasymbolen die één gesommeerde index delen. Onderdeel (a) maakt er Kroneckerdelta's van, en elke delta geeft alleen een index een andere naam.
+
+<Step title="Schrijf het met indices">
+
+Het binnenste product is $(\vec B\times\vec C)_k = \epsilon_{knm}B_nC_m$, dus
+
+<Formula label="Het dubbele uitproduct met indices" tex="\left[\vec A\times\left(\vec B\times\vec C\right)\right]_i = \epsilon_{ijk}\,A_j\,\epsilon_{knm}\,B_n\,C_m = \epsilon_{kij}\,\epsilon_{knm}\,A_j\,B_n\,C_m" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Gebruik de identiteit">
+
+Met $k$ als gesommeerde index geeft onderdeel (a) $\epsilon_{kij}\epsilon_{knm} = \delta_{in}\delta_{jm} - \delta_{im}\delta_{jn}$. Dus
+
+<Formula label="De delta's hernoemen de indices" tex="\left[\vec A\times\left(\vec B\times\vec C\right)\right]_i = \left(\delta_{in}\,\delta_{jm} - \delta_{im}\,\delta_{jn}\right)A_j\,B_n\,C_m = B_i\,A_j\,C_j - C_i\,A_j\,B_j" cite="mit" at="Problem 1(b), p. 1 (our own solution)" />
+
+Omdat $A_jC_j = \vec A\cdot\vec C$ en $A_jB_j = \vec A\cdot\vec B$, is dit component $i$ van $\vec B(\vec A\cdot\vec C) - \vec C(\vec A\cdot\vec B)$.
+
+</Step>
+
+<Step title="De getallen">
+
+Hier is $\vec A\cdot\vec C = -2 + 2 - 4 = -4$ en $\vec A\cdot\vec B = 3 + 0 - 2 = 1$, dus
+
+<Formula label="Het dubbele uitproduct voor de drie gegeven vectoren" tex="\vec A\times\left(\vec B\times\vec C\right) = -4\,(3, 0, 2) - (-2, 1, 4) = (-10, -1, -12)" cite="mit" at="Problem 1(b), p. 1 (our own numbers)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Rechtstreeks: $\vec B\times\vec C = (-2, -16, 3)$, en de $x$-component van $\vec A\times(\vec B\times\vec C)$ is $A_y\cdot 3 - A_z\cdot(-16) = 6 - 16 = -10$. Bovendien moet de uitkomst loodrecht op $\vec A$ staan: $(1, 2, -1)\cdot(-10, -1, -12) = -10 - 2 + 12 = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Laat op dezelfde manier zien dat voor elke twee vectorvelden (vector fields) geldt
+
+<Formula label="De divergentie van een uitproduct" tex="\nabla\cdot\left(\vec A\times\vec B\right) = \vec B\cdot\left(\nabla\times\vec A\right) - \vec A\cdot\left(\nabla\times\vec B\right)" cite="mit" at="Problem 1(c), eq. (1.1.6), p. 2" />
+
+<Hint>
+
+De divergentie is $\partial_i$ die op component $i$ werkt. De afgeleide werkt op een product $A_jB_k$: gebruik de productregel (product rule). De getallen $\epsilon_{ijk}$ zijn constanten.
+
+</Hint>
+
+<Hint>
+
+In indexnotatie is een rotatie $(\nabla\times\vec A)_k = \epsilon_{kij}\,\partial_iA_j$. Schuif of verwissel de indices van elke $\epsilon$ tot je er een herkent, en houd het teken bij.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De productregel geeft twee termen. In elk ervan vormen de $\epsilon$ en de afgeleide samen een rotatie.
+
+<Step title="Productregel">
+
+<Formula label="De divergentie van een uitproduct met indices" tex="\nabla\cdot\left(\vec A\times\vec B\right) = \partial_i\left(\epsilon_{ijk}\,A_j\,B_k\right) = \epsilon_{ijk}\left(\partial_iA_j\right)B_k + \epsilon_{ijk}\,A_j\left(\partial_iB_k\right)" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Herken de rotaties">
+
+In de eerste term is $\epsilon_{ijk} = \epsilon_{kij}$, en $\epsilon_{kij}\,\partial_iA_j = (\nabla\times\vec A)_k$. Verwissel in de tweede term de eerste twee indices, $\epsilon_{ijk} = -\epsilon_{jik}$, en $\epsilon_{jik}\,\partial_iB_k = (\nabla\times\vec B)_j$. Dus
+
+<Formula label="De twee rotaties" tex="\nabla\cdot\left(\vec A\times\vec B\right) = B_k\left(\nabla\times\vec A\right)_k - A_j\left(\nabla\times\vec B\right)_j = \vec B\cdot\left(\nabla\times\vec A\right) - \vec A\cdot\left(\nabla\times\vec B\right)" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Verwissel je $\vec A$ en $\vec B$, dan keert het teken van de linkerkant om, omdat het uitproduct van teken verandert. De rechterkant keert ook van teken om. De identiteit van onderdeel (a) was niet nodig: één $\epsilon$ is genoeg voor één uitproduct.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Laat zien dat voor elk vectorveld $\vec A$, met $A^2 = \vec A\cdot\vec A$, geldt
+
+<Formula label="Een veld in het uitproduct met zijn eigen rotatie" tex="\vec A\times\left(\nabla\times\vec A\right) = \frac12\,\nabla\left(A^2\right) - \left(\vec A\cdot\nabla\right)\vec A" cite="mit" at="Problem 1(d), eq. (1.1.7), p. 2" />
+
+Het vak is onze toevoeging. Geef voor het veld $\vec A = (-ky,\ kx,\ 0)$, met een constante $k$, de $x$-component van $\vec A\times(\nabla\times\vec A)$.
+
+<Hint>
+
+Ga te werk als in onderdeel (b), met $\vec B$ vervangen door $\nabla$. De enige nieuwe regel: een afgeleide werkt op wat er rechts van staat, dus schuif $A_j$ niet voorbij $\partial_n$, tenzij de afgeleide er niet op hoort te werken.
+
+</Hint>
+
+<Hint>
+
+Een van de twee termen is $A_j\,\partial_iA_j$. Vergelijk die met $\partial_i(A_jA_j)$.
+
+</Hint>
+
+<Answer id="p1-dx" label="$x$-component van $\vec A\times(\nabla\times\vec A)$:" expr="2*k^2*x"
+  vars={{ k: [0.5, 2], x: [0.3, 2] }}
+  names={{ k: "k", x: "x" }}
+  mistakes={[
+    { expr: "k^2*x", hint: "Dat is een van de twee termen alleen. Voor dit veld geven de gradiëntterm en de (A·∇)A-term elk k²x, en het minteken voor de tweede term komt samen met het minteken erin." },
+    { expr: "-2*k^2*x", hint: "Het teken is omgekeerd. De rotatie van dit veld is 2k langs z, en A × ẑ heeft de x-component A_y = kx, die positief is voor positieve x." },
+    { expr: "0", hint: "Het veld is niet evenwijdig aan zijn rotatie: A ligt in het xy-vlak en zijn rotatie wijst langs z, dus het uitproduct kan niet nul zijn." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Dezelfde stappen als in onderdeel (b), waarbij de volgorde van de factoren blijft staan, zodat de afgeleide nog steeds alleen op de laatste $\vec A$ werkt.
+
+<Step title="Met indices">
+
+<Formula label="Een veld in het uitproduct met zijn rotatie, met indices" tex="\left[\vec A\times\left(\nabla\times\vec A\right)\right]_i = \epsilon_{kij}\,\epsilon_{knm}\,A_j\,\partial_nA_m = \left(\delta_{in}\,\delta_{jm} - \delta_{im}\,\delta_{jn}\right)A_j\,\partial_nA_m = A_j\,\partial_iA_j - A_j\,\partial_jA_i" cite="mit" at="Problem 1(d), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Benoem de twee termen">
+
+Volgens de productregel is $\partial_i(A_jA_j) = 2A_j\,\partial_iA_j$, dus de eerste term is $\frac12\partial_i(A^2)$, component $i$ van $\frac12\nabla(A^2)$. De tweede term is de operator $A_j\partial_j = \vec A\cdot\nabla$ die op $A_i$ werkt. Dat is de identiteit.
+
+</Step>
+
+<Step title="Het voorbeeld">
+
+Voor $\vec A = (-ky, kx, 0)$ is de rotatie $(0, 0, 2k)$, en
+
+<Formula label="Het voorbeeld, rechtstreeks" tex="\vec A\times\left(\nabla\times\vec A\right) = \left(A_y\cdot 2k,\ -A_x\cdot 2k,\ 0\right) = \left(2k^2x,\ 2k^2y,\ 0\right)" cite="mit" at="Problem 1(d), p. 2 (our own example)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De identiteit geeft hetzelfde. Hier is $A^2 = k^2(x^2 + y^2)$, dus $\frac12\nabla(A^2) = (k^2x, k^2y, 0)$. En $\vec A\cdot\nabla = -ky\,\partial_x + kx\,\partial_y$, werkend op $(-ky, kx, 0)$, geeft $(-k^2x, -k^2y, 0)$. Het verschil is $(2k^2x, 2k^2y, 0)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={3}>
+
+Laat zien dat voor elke twee vectorvelden geldt
+
+<Formula label="De rotatie van een uitproduct" tex="\nabla\times\left(\vec A\times\vec B\right) = \left(\vec B\cdot\nabla\right)\vec A - \left(\vec A\cdot\nabla\right)\vec B + \vec A\left(\nabla\cdot\vec B\right) - \vec B\left(\nabla\cdot\vec A\right)" cite="mit" at="Problem 1(e), eq. (1.1.8), p. 2" />
+
+<Hint>
+
+Weer twee Levi-Civitasymbolen en de identiteit van onderdeel (a). Deze keer staat de afgeleide vooraan en werkt hij op het product van een component van $\vec A$ en een component van $\vec B$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De identiteit van onderdeel (a) geeft twee termen, en de productregel splitst elk ervan in tweeën.
+
+<Step title="Met indices">
+
+<Formula label="De rotatie van een uitproduct met indices" tex="\left[\nabla\times\left(\vec A\times\vec B\right)\right]_i = \epsilon_{kij}\,\epsilon_{knm}\,\partial_j\left(A_n\,B_m\right) = \partial_j\left(A_i\,B_j\right) - \partial_j\left(A_j\,B_i\right)" cite="mit" at="Problem 1(e), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Productregel">
+
+<Formula label="De vier termen" tex="\left[\nabla\times\left(\vec A\times\vec B\right)\right]_i = B_j\,\partial_jA_i + A_i\,\partial_jB_j - B_i\,\partial_jA_j - A_j\,\partial_jB_i" cite="mit" at="Problem 1(e), p. 2 (our own solution)" />
+
+Dit zijn, in deze volgorde, component $i$ van $(\vec B\cdot\nabla)\vec A$, van $\vec A(\nabla\cdot\vec B)$, van $\vec B(\nabla\cdot\vec A)$ met een minteken, en van $(\vec A\cdot\nabla)\vec B$ met een minteken.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Verwissel je $\vec A$ en $\vec B$, dan keert het teken van beide kanten om. En voor constante vectoren bevat elke term een afgeleide van een constante, dus beide kanten zijn nul.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Dubbele uitproducten (onze eigen opgave)" points={10} mit="Problem 2">
+
+Het blad van MIT geeft hier alleen de nummers van twee opgaven uit het leerboek, onder de titel "Triple cross products". De opgave hieronder is van ons, over hetzelfde onderwerp. Ze gebruikt de uitkomst van Opgave 1(b).
+
+<Part label="a" points={4}>
+
+In een dubbel uitproduct (triple cross product) doen de haakjes ertoe. Neem de drie vectoren van Opgave 1(b), $\vec A = (1, 2, -1)$, $\vec B = (3, 0, 2)$ en $\vec C = (-2, 1, 4)$, waarvoor $\vec A\times(\vec B\times\vec C) = (-10, -1, -12)$. Zet de haakjes nu andersom en reken $(\vec A\times\vec B)\times\vec C$ uit. Geef de $x$-component ervan.
+
+<Hint>
+
+Je kunt twee uitproducten na elkaar uitrekenen. Of gebruik Opgave 1(b): omdat $\vec P\times\vec C = -\vec C\times\vec P$, geeft de regel voor $\vec C\times(\vec A\times\vec B)$ het antwoord met twee inproducten.
+
+</Hint>
+
+<Answer id="p2-ax" label="$x$-component van $(\vec A\times\vec B)\times\vec C$:" value="-14" tolerance="1%" calc="p2-ax" />
+
+<Solution>
+
+**Het idee.** Draai het product om, zodat Opgave 1(b) van toepassing is.
+
+<Step title="De regel voor de andere haakjeszetting">
+
+<Formula label="De andere haakjeszetting" tex="\left(\vec A\times\vec B\right)\times\vec C = -\vec C\times\left(\vec A\times\vec B\right) = -\vec A\left(\vec C\cdot\vec B\right) + \vec B\left(\vec C\cdot\vec A\right) = \vec B\left(\vec A\cdot\vec C\right) - \vec A\left(\vec B\cdot\vec C\right)" cite="mit" at="Problem 2, p. 2 (our own problem)" />
+
+</Step>
+
+<Step title="De getallen">
+
+Met $\vec A\cdot\vec C = -4$ en $\vec B\cdot\vec C = -6 + 0 + 8 = 2$ is
+
+<Formula label="De andere haakjeszetting voor de drie gegeven vectoren" tex="\left(\vec A\times\vec B\right)\times\vec C = -4\,(3, 0, 2) - 2\,(1, 2, -1) = (-14, -4, -6)" cite="mit" at="Problem 2, p. 2 (our own problem)" />
+
+Dat is niet $(-10, -1, -12)$: het uitproduct is niet associatief (associative).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Rechtstreeks: $\vec A\times\vec B = (4, -5, -6)$, en de $x$-component van $(4, -5, -6)\times(-2, 1, 4)$ is $(-5)(4) - (-6)(1) = -14$. De uitkomst staat loodrecht op $\vec C$: $(-14)(-2) + (-4)(1) + (-6)(4) = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Laat zien dat voor elke drie vectoren het verschil tussen de twee haakjeszettingen een derde dubbel uitproduct is:
+
+<Formula label="Het verschil van de twee haakjeszettingen" tex="\vec A\times\left(\vec B\times\vec C\right) - \left(\vec A\times\vec B\right)\times\vec C = \vec B\times\left(\vec A\times\vec C\right)" cite="mit" at="Problem 2, p. 2 (our own problem)" />
+
+Zeg daarna voor welke vectoren (geen ervan nul) de twee haakjeszettingen dezelfde uitkomst geven.
+
+<Hint>
+
+Schrijf alle drie de dubbele uitproducten met de regel van Opgave 1(b). De term $\vec B(\vec A\cdot\vec C)$ komt in beide haakjeszettingen voor.
+
+</Hint>
+
+<Hint>
+
+Een uitproduct van twee vectoren die niet nul zijn, is alleen nul als ze evenwijdig zijn. Pas dat twee keer toe op $\vec B\times(\vec A\times\vec C)$.
+
+</Hint>
+
+<Answer id="p2-when" label="De twee haakjeszettingen komen precies overeen als" choices={["nooit, tenzij een van de drie vectoren nul is", "de drie vectoren in één vlak liggen", "A evenwijdig is aan B, of C loodrecht staat op zowel A als B", "A evenwijdig is aan C, of B loodrecht staat op zowel A als C"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Elk dubbel uitproduct is een combinatie van twee van de drie vectoren. Trek je ze af, dan valt één vector weg.
+
+<Step title="Trek af">
+
+Uit Opgave 1(b) en onderdeel (a) volgt
+
+<Formula label="De twee haakjeszettingen van elkaar afgetrokken" tex="\vec A\times\left(\vec B\times\vec C\right) - \left(\vec A\times\vec B\right)\times\vec C = \left[\vec B\left(\vec A\cdot\vec C\right) - \vec C\left(\vec A\cdot\vec B\right)\right] - \left[\vec B\left(\vec A\cdot\vec C\right) - \vec A\left(\vec B\cdot\vec C\right)\right] = \vec A\left(\vec B\cdot\vec C\right) - \vec C\left(\vec A\cdot\vec B\right)" cite="mit" at="Problem 2, p. 2 (our own problem)" />
+
+Volgens Opgave 1(b) met andere letters is $\vec B\times(\vec A\times\vec C) = \vec A(\vec B\cdot\vec C) - \vec C(\vec B\cdot\vec A)$, en dat is dezelfde vector.
+
+</Step>
+
+<Step title="Wanneer het nul is">
+
+De haakjeszettingen komen overeen als $\vec B\times(\vec A\times\vec C) = 0$. Ofwel is $\vec A\times\vec C = 0$, wat betekent dat $\vec A$ evenwijdig (of tegengesteld gericht) is aan $\vec C$; ofwel is $\vec B$ evenwijdig aan $\vec A\times\vec C$, wat betekent dat $\vec B$ loodrecht staat op zowel $\vec A$ als $\vec C$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor de vectoren van onderdeel (a) is het verschil $(-10, -1, -12) - (-14, -4, -6) = (4, 3, -6)$, en $\vec A(\vec B\cdot\vec C) - \vec C(\vec A\cdot\vec B) = 2\,(1, 2, -1) - (-2, 1, 4) = (4, 3, -6)$. Drie vectoren in één vlak zijn niet genoeg: $\hat e_x\times(\hat e_x\times\hat e_y) = -\hat e_y$, maar $(\hat e_x\times\hat e_x)\times\hat e_y = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Een star lichaam (rigid body) draait om een vaste as door de oorsprong met de constante hoeksnelheid (angular velocity) $\vec\omega$. Een punt van het lichaam op de plaats $\vec r$ heeft de snelheid $\vec\omega\times\vec r$ en de versnelling $\vec\omega\times(\vec\omega\times\vec r)$. Laat $\theta$ de hoek tussen $\vec\omega$ en $\vec r$ zijn. Gebruik Opgave 1(b) om de grootte van de versnelling uit te drukken in $\omega$, $r$ en $\theta$, en laat zien dat de versnelling recht naar de as wijst. Geef daarna het getal voor $\omega = 3\ \text{rad/s}$, $r = 0.5\ \text{m}$ en $\theta = 40°$, in m/s².
+
+<Hint>
+
+Opgave 1(b) geeft $\vec\omega(\vec\omega\cdot\vec r) - \omega^2\,\vec r$. Splits $\vec r$ in een deel langs de as en een deel loodrecht erop.
+
+</Hint>
+
+<Answer id="p2-acc" label="$|\vec\omega\times(\vec\omega\times\vec r)| =$" expr="w^2*r*sin(th)"
+  vars={{ w: [0.5, 3], r: [0.2, 2], th: [0.3, 1.4] }}
+  names={{ w: "\\omega", r: "r", th: "\\theta" }}
+  mistakes={[
+    { expr: "w^2*r", hint: "Dat geldt voor een punt in het vlak door de oorsprong loodrecht op de as (θ = 90°). Een punt op de as (θ = 0) beweegt helemaal niet, dus zijn versnelling moet nul zijn." },
+    { expr: "w^2*r*cos(th)", hint: "Dat is de lengte van ω²r langs de as, en dat is het deel dat wegvalt. Voor θ = 0 ligt het punt op de as en moet de versnelling nul zijn." },
+    { expr: "w*r*sin(th)", hint: "Dat is de grootte van de snelheid |ω × r|. De versnelling heeft nog een uitproduct met ω, en staat loodrecht op de snelheid." }
+  ]} />
+
+<Answer id="p2-accnum" label="Versnelling voor deze getallen, in m/s²:" value="2.89" tolerance="1%" calc="p2-accnum" />
+
+<Solution>
+
+**Het idee.** De regel van Opgave 1(b) haalt uit $-\omega^2\vec r$ precies het deel langs de as weg.
+
+<Step title="Gebruik de regel">
+
+Laat $\hat n$ de eenheidsvector langs $\vec\omega$ zijn, dus $\vec\omega = \omega\,\hat n$. Dan is
+
+<Formula label="De versnelling van een punt van een draaiend lichaam" tex="\vec\omega\times\left(\vec\omega\times\vec r\right) = \vec\omega\left(\vec\omega\cdot\vec r\right) - \omega^2\,\vec r = -\omega^2\left[\vec r - \hat n\left(\hat n\cdot\vec r\right)\right]" cite="mit" at="Problem 2, p. 2 (our own problem)" />
+
+</Step>
+
+<Step title="Lees het af">
+
+Tussen de haakjes staat $\vec r$ min zijn deel langs de as: de vector van de as recht naar het punt. Zijn lengte is $r\sin\theta$, de afstand tot de as. De versnelling wijst dus vanuit het punt recht naar de as, en haar grootte is $\omega^2r\sin\theta$. Dit is de centripetale versnelling (centripetal acceleration) van een cirkelbeweging met straal $r\sin\theta$.
+
+</Step>
+
+<Step title="Het getal">
+
+$3^2\times 0.5\times\sin 40° = 4.5\times 0.6428 = 2.89\ \text{m/s}^2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De grootte van de snelheid is $|\vec\omega\times\vec r| = \omega r\sin\theta$, en voor een cirkel met straal $r\sin\theta$ is de centripetale versnelling die grootte in het kwadraat gedeeld door de straal: $(\omega r\sin\theta)^2/(r\sin\theta) = \omega^2r\sin\theta$. De eenheden kloppen: $\text{s}^{-2}\times\text{m}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Eigenschappen van de rotatiematrix $R$" points={15} mit="Problem 3">
+
+Onder een rotatie veranderen de componenten van een vector zoals in [collegeaantekeningen 2](/courses/8-07/rotations-index-notation):
+
+<Formula label="Hoe een rotatie de componenten verandert" tex="A'_i = R_{ij}\,A_j" cite="reading2" at="eq. (2.8), p. 2" />
+
+(Het blad van MIT haalt deze vergelijking uit het leerboek aan en nummert haar (1.2.1); met de sommatieconventie wordt de som over $j$ niet geschreven. Het blad van MIT geeft de gedraaide grootheden een streep, $\bar A_i$, $\bar f$, $\bar x_i$; deze pagina gebruikt accenten, zoals collegeaantekeningen 2 doen.)
+
+<Part label="a" points={5}>
+
+Een rotatie verandert de lengte van geen enkele vector. Laat zien dat daarvoor nodig is dat
+
+<Formula label="De orthogonaliteitsvoorwaarde" tex="R_{ij}\,R_{ik} = \delta_{jk}" cite="mit" at="Problem 3(a), eq. (1.2.2), p. 2" />
+
+Matrices met deze eigenschap heten orthogonaal (orthogonal).
+
+Het vak is onze toevoeging: wat zegt de voorwaarde in de taal van matrices?
+
+<Hint>
+
+Schrijf $A'_iA'_i$ met twee exemplaren van de rotatieregel. De twee gesommeerde indices hebben verschillende namen nodig.
+
+</Hint>
+
+<Hint>
+
+Je krijgt een voorwaarde van de vorm $M_{jk}A_jA_k = 0$ voor elke vector $\vec A$, met een symmetrische $M_{jk}$. Kies eenvoudige vectoren om de elementen af te lezen: eerst een basisvector, daarna de som van twee basisvectoren.
+
+</Hint>
+
+<Answer id="p3-mat" label="In de taal van matrices zegt $R_{ij}R_{ik} = \delta_{jk}$" choices={["R R = 1: de matrix R is haar eigen inverse", "RᵀR = 1: de getransponeerde van R is haar inverse", "Rᵀ = R: de matrix R is symmetrisch", "de determinant van R is 1, en verder niets"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De gekwadrateerde lengte na de rotatie is een kwadratische uitdrukking in de componenten van $\vec A$. Ze kan alleen voor elke $\vec A$ gelijk zijn aan $A_jA_j$ als de coëfficiënten overeenkomen.
+
+<Step title="De lengte na de rotatie">
+
+<Formula label="De gekwadrateerde lengte van de gedraaide vector" tex="A'_i\,A'_i = R_{ij}\,A_j\,R_{ik}\,A_k = \left(R_{ij}\,R_{ik}\right)A_j\,A_k" cite="mit" at="Problem 3(a), p. 2 (our own solution)" />
+
+De oude gekwadrateerde lengte is $A_jA_j = \delta_{jk}A_jA_k$. De twee zijn voor alle $\vec A$ gelijk dan en slechts dan als
+
+<Formula label="De voorwaarde voor de coëfficiënten" tex="M_{jk}\,A_j\,A_k = 0 \ \text{ voor alle } \vec A, \qquad M_{jk} \equiv R_{ij}\,R_{ik} - \delta_{jk}" cite="mit" at="Problem 3(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Elk element van $M$ is nul">
+
+$M_{jk}$ is symmetrisch, want $j$ en $k$ verwisselen verwisselt alleen de twee factoren $R_{ij}$ en $R_{ik}$. Neem $\vec A = \hat e_x$: de som wordt $M_{11} = 0$. Op dezelfde manier is $M_{22} = M_{33} = 0$. Neem $\vec A = \hat e_x + \hat e_y$: de som is $M_{11} + M_{22} + M_{12} + M_{21} = 2M_{12} = 0$. Hetzelfde werkt voor elk paar, dus alle elementen van $M$ zijn nul, en dat is de orthogonaliteitsvoorwaarde. (De symmetrie doet ertoe: een antisymmetrische $M_{jk}$ zou $M_{jk}A_jA_k = 0$ geven voor elke vector zonder zelf nul te zijn.)
+
+</Step>
+
+<Step title="Als matrices">
+
+$R_{ij}R_{ik} = (R^T)_{ji}R_{ik}$ is het element $jk$ van het matrixproduct $R^TR$, en $\delta_{jk}$ is het element van de eenheidsmatrix (identity matrix). De voorwaarde is dus $R^TR = 1$: de getransponeerde (transpose) is de inverse. Daaruit volgt dan dat $(\det R)^2 = 1$, maar dat is een gevolg en niet de hele voorwaarde.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor de rotatie om de $z$-as uit collegeaantekeningen 2 zijn de eerste twee kolommen $(\cos\phi, \sin\phi, 0)$ en $(-\sin\phi, \cos\phi, 0)$. Hun inproduct is nul en elk heeft lengte 1, zoals $R_{ij}R_{ik} = \delta_{jk}$ eist van de kolommen $j$ en $k$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Gebruik de orthogonaliteitsvoorwaarde om te laten zien dat de rotatie ongedaan wordt gemaakt door
+
+<Formula label="De inverse rotatie" tex="A_i = R_{ji}\,A'_j" cite="mit" at="Problem 3(b), eq. (1.2.3), p. 2" />
+
+(MIT voegt eraan toe dat je uit deze betrekking $R_{ji}R_{ki} = \delta_{jk}$ kunt afleiden met de methode van onderdeel (a); dat hoeft niet.)
+
+Het vak is onze toevoeging. Neem de rotatie over $30°$ om de $z$-as,
+
+<Formula label="Rotatie om de $z$-as" tex="R_z(\phi) = \begin{pmatrix} \cos\phi & -\sin\phi & 0 \\ \sin\phi & \cos\phi & 0 \\ 0 & 0 & 1 \end{pmatrix}" cite="reading2" at="eq. (2.5), p. 2" />
+
+met $\phi = 30°$. De gedraaide vector is $\vec A' = (2, 1, 5)$. Bepaal $A_1$, de eerste component van de vector voor de rotatie.
+
+<Hint>
+
+Vermenigvuldig de rotatieregel, geschreven als $A'_j = R_{jk}A_k$, met $R_{ji}$ en sommeer over $j$.
+
+</Hint>
+
+<Hint>
+
+Voor het vak: in $R_{ji}A'_j$ is de gesommeerde index de eerste index van $R$. Je gaat kolom $i$ van de matrix af, niet rij $i$.
+
+</Hint>
+
+<Answer id="p3-a1" label="$A_1 =$" value="2.23" tolerance="1%" calc="p3-a1" />
+
+<Solution>
+
+**Het idee.** Contraheer de rotatieregel met nog een $R$, zodat je de orthogonaliteitsvoorwaarde kunt gebruiken.
+
+<Step title="Contraheer">
+
+<Formula label="De rotatie ongedaan maken" tex="R_{ji}\,A'_j = R_{ji}\,R_{jk}\,A_k = \delta_{ik}\,A_k = A_i" cite="mit" at="Problem 3(b), p. 2 (our own solution)" />
+
+De middelste stap is de orthogonaliteitsvoorwaarde, waarbij de gesommeerde index $j$ heet.
+
+</Step>
+
+<Step title="Het getal">
+
+$A_1 = R_{11}A'_1 + R_{21}A'_2 + R_{31}A'_3 = 2\cos 30° + 1\cdot\sin 30° + 0 = 1.732 + 0.5 = 2.23$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De tweede component is $A_2 = R_{12}A'_1 + R_{22}A'_2 = -2\sin 30° + \cos 30° = -0.134$. Draai je $(2.232, -0.134, 5)$ vooruit, dan krijg je $A'_1 = 2.232\cos 30° + 0.134\sin 30° = 2.00$, zoals het hoort. Rij 1 in plaats van kolom 1 gebruiken zou $2\cos 30° - \sin 30° = 1.23$ geven, en dat is de vector nog eens $30°$ verder gedraaid, niet teruggedraaid.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Laat $f$ een scalaire functie van de plaats $\vec r = (x_1, x_2, x_3)$ zijn. In de gedraaide coördinaten $x'_i = R_{ij}x_j$ wordt dezelfde functie beschreven door $f'$, met
+
+<Formula label="Een scalaire functie in gedraaide coördinaten" tex="f'(x'_1, x'_2, x'_3) = f(x_1, x_2, x_3)" cite="mit" at="Problem 3(c), eq. (1.2.4), p. 2" />
+
+Gebruik de kettingregel (chain rule) en onderdeel (b) om te laten zien dat de gradiënt van $f$ transformeert zoals een vector dat doet:
+
+<Formula label="De gradiënt transformeert als een vector" tex="\frac{\partial f'}{\partial x'_i} = R_{ij}\,\frac{\partial f}{\partial x_j}" cite="mit" at="Problem 3(c), eq. (1.2.5), p. 2" />
+
+Het vak is onze toevoeging. Neem $f = x_1^2 + 3x_2$, de rotatie over $30°$ om de $z$-as uit onderdeel (b), en het punt met de oude coördinaten $(1, 2, 0)$. Bepaal $\partial f'/\partial x'_2$ in dat punt.
+
+<Hint>
+
+De kettingregel heeft $\partial x_j/\partial x'_i$ nodig: de oude coördinaten als functies van de nieuwe. Onderdeel (b) geeft precies dat.
+
+</Hint>
+
+<Hint>
+
+Voor het vak heb je $f'$ helemaal niet nodig: reken de oude gradiënt in het punt uit en draai hem.
+
+</Hint>
+
+<Answer id="p3-grad" label="$\partial f'/\partial x'_2 =$" value="3.60" tolerance="1%" calc="p3-grad" />
+
+<Solution>
+
+**Het idee.** De waarde van $f'$ bij de nieuwe coördinaten is $f$ bij de oude, en onderdeel (b) zegt hoe de oude coördinaten van de nieuwe afhangen.
+
+<Step title="De oude coördinaten uitgedrukt in de nieuwe">
+
+De coördinaten zijn de componenten van $\vec r$, dus onderdeel (b) geeft $x_j = R_{ij}x'_i$. De matrix is constant, dus
+
+<Formula label="De afgeleide die de kettingregel nodig heeft" tex="\frac{\partial x_j}{\partial x'_i} = R_{ij}" cite="mit" at="Problem 3(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Kettingregel">
+
+<Formula label="De kettingregel voor de gedraaide functie" tex="\frac{\partial f'}{\partial x'_i} = \frac{\partial f}{\partial x_j}\,\frac{\partial x_j}{\partial x'_i} = R_{ij}\,\frac{\partial f}{\partial x_j}" cite="mit" at="Problem 3(c), p. 2 (our own solution)" />
+
+Dit is de regel $A'_i = R_{ij}A_j$ met $A_j = \partial f/\partial x_j$: de drie afgeleiden van een scalar zijn de componenten van een vector.
+
+</Step>
+
+<Step title="Het getal">
+
+De oude gradiënt is $(2x_1, 3, 0) = (2, 3, 0)$ in het punt. Dus $\partial f'/\partial x'_2 = R_{21}\cdot 2 + R_{22}\cdot 3 = 2\sin 30° + 3\cos 30° = 1 + 2.598 = 3.60$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Uitgeschreven is $x_1 = x'_1\cos 30° + x'_2\sin 30°$ en $x_2 = -x'_1\sin 30° + x'_2\cos 30°$, dus $f' = x_1^2 + 3x_2$ heeft $\partial f'/\partial x'_2 = 2x_1\sin 30° + 3\cos 30°$, en dat is bij $x_1 = 1$ weer $3.60$. De lengte van de gradiënt is ervoor en erna dezelfde: $\sqrt{2^2 + 3^2} = 3.61$, en de nieuwe componenten zijn $(0.232, 3.598, 0)$ met $\sqrt{0.232^2 + 3.598^2} = 3.61$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Gebruik van de gradiënt (onze eigen opgave)" points={10} mit="Problem 4">
+
+Het blad van MIT geeft hier alleen de nummers van twee opgaven uit het leerboek, onder de titel "Use of the gradient". De opgave hieronder is van ons, over hetzelfde onderwerp.
+
+<Part label="a" points={6}>
+
+De temperatuur in een blok materiaal is
+
+<Formula label="Een temperatuurveld" tex="T(x, y, z) = 20 + 2xy - z^2" cite="mit" at="Problem 4, p. 3 (our own problem)" />
+
+met $x$, $y$, $z$ in meter en $T$ in graden Celsius. Een sonde zit in het punt $P = (1, 2, 1)$.
+
+1. Hoe snel stijgt de temperatuur per meter in de richting waarin ze in $P$ het snelst stijgt?
+2. Hoe snel stijgt ze in $P$ per meter in de richting van de eenheidsvector $\hat n = \frac13(2, -1, 2)$?
+3. In de oorsprong is de gradiënt nul. Wat voor punt is de oorsprong?
+
+<Hint>
+
+De gradiënt wijst in de richting van de snelste stijging, en zijn lengte is de stijging per meter in die richting.
+
+</Hint>
+
+<Hint>
+
+De verandering per lengte-eenheid langs een eenheidsvector is het inproduct van de gradiënt met die eenheidsvector.
+
+</Hint>
+
+<Hint>
+
+Voor de oorsprong: kijk naar $T - 20$ langs de lijn $y = x$ in het vlak $z = 0$, en daarna langs de lijn $y = -x$.
+
+</Hint>
+
+<Answer id="p4-max" label="Snelste stijging in $P$, in °C per meter:" value="4.90" tolerance="1%" calc="p4-max" />
+
+<Answer id="p4-dir" label="Stijging langs $\hat n$ in $P$, in °C per meter:" value="0.667" tolerance="1%" calc="p4-dir" />
+
+<Answer id="p4-origin" label="De oorsprong is" choices={["noch het warmste noch het koudste punt in de buurt", "het warmste punt van het hele blok", "het koudste punt van het hele blok", "een punt waar de temperatuur zelf nul is"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Bij een kleine stap $d\vec l$ verandert de temperatuur met $dT = \nabla T\cdot d\vec l$. Alles wat gevraagd wordt, volgt uit deze ene uitspraak.
+
+<Step title="De gradiënt in $P$">
+
+<Formula label="De gradiënt van de temperatuur" tex="\nabla T = \left(2y,\ 2x,\ -2z\right), \qquad \nabla T = (4, 2, -2) \ \text{ in } P" cite="mit" at="Problem 4, p. 3 (our own problem)" />
+
+in °C per meter.
+
+</Step>
+
+<Step title="Snelste stijging">
+
+Bij een stap van vaste lengte is $\nabla T\cdot d\vec l$ het grootst als de stap langs $\nabla T$ gaat. De stijging per meter is dan de lengte van de gradiënt: $\sqrt{16 + 4 + 4} = \sqrt{24} = 4.90$ °C per meter.
+
+</Step>
+
+<Step title="Langs de gegeven richting">
+
+$\nabla T\cdot\hat n = \frac13(8 - 2 - 4) = 0.667$ °C per meter. Dat is veel minder dan het maximum, omdat $\hat n$ een grote hoek met de gradiënt maakt.
+
+</Step>
+
+<Step title="De oorsprong">
+
+Langs de lijn $y = x$, $z = 0$ is het veld $20 + 2x^2$, dat in de oorsprong een minimum heeft. Langs $y = -x$, $z = 0$ is het $20 - 2x^2$, dat daar een maximum heeft. De oorsprong is dus een zadelpunt (saddle point): noch het warmste noch het koudste punt. Een gradiënt die nul is, zegt alleen dat het veld in eerste orde vlak is.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Zet vanuit $P$ een echte kleine stap langs $\hat n$ met lengte $0.03$ m, naar $(1.02, 1.99, 1.02)$. Daar is $T = 20 + 2(1.02)(1.99) - 1.02^2 = 23.0192$, en $T(P) = 23$. De stijging is $0.0192$ °C, dicht bij $0.667\times 0.03 = 0.0200$; het kleine verschil is de tweede-ordeterm.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Veel velden in deze cursus hangen alleen af van de afstand $r$ tot de oorsprong. Laat zien dat de gradiënt van zo'n functie radiaal is,
+
+<Formula label="De gradiënt van een functie van de afstand" tex="\nabla f(r) = \frac{df}{dr}\,\hat r" cite="mit" at="Problem 4, p. 3 (our own problem)" />
+
+waarin $\hat r = \vec r/r$ de eenheidsvector is die van de oorsprong af wijst. Pas het daarna toe op de functie $f(r) = e^{-r/L}/r$, met een constante lengte $L$, en geef de radiale component $df/dr$ van haar gradiënt.
+
+<Hint>
+
+Volgens de kettingregel is $\partial_i f(r) = \frac{df}{dr}\,\partial_i r$. Bepaal $\partial_i r$ uit $r^2 = x_jx_j$.
+
+</Hint>
+
+<Answer id="p4-yuk" label="$\nabla f\cdot\hat r =$" expr="-(1/r^2 + 1/(L*r))*exp(-r/L)"
+  vars={{ r: [0.3, 3], L: [0.5, 3] }}
+  names={{ r: "r", L: "L" }}
+  mistakes={[
+    { expr: "-exp(-r/L)/r^2", hint: "Dat differentieert alleen de factor 1/r. De exponentiële functie hangt ook van r af: de productregel geeft een tweede term." },
+    { expr: "(1/r^2 + 1/(L*r))*exp(-r/L)", hint: "Het teken is omgekeerd. Beide factoren van f nemen af als r groeit, dus f neemt af, en haar gradiënt wijst naar binnen." },
+    { expr: "-(1/r^2 - 1/(L*r))*exp(-r/L)", hint: "De twee termen moeten hetzelfde teken hebben: de afgeleide van 1/r en de afgeleide van de exponentiële functie zijn allebei negatief." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Zo'n functie hangt alleen via $r$ van $x_i$ af.
+
+<Step title="De gradiënt van $r$">
+
+Differentieer $r^2 = x_jx_j$: $2r\,\partial_ir = 2x_j\,\delta_{ij} = 2x_i$. Dus $\partial_ir = x_i/r$, en dat is component $i$ van $\hat r$.
+
+</Step>
+
+<Step title="Kettingregel">
+
+$\partial_if(r) = \frac{df}{dr}\,\partial_ir = \frac{df}{dr}\,\frac{x_i}{r}$, en dat is de bewering.
+
+</Step>
+
+<Step title="Het voorbeeld">
+
+<Formula label="De gradiënt van de afgeschermde potentiaal" tex="\frac{d}{dr}\left(\frac{e^{-r/L}}{r}\right) = -\frac{e^{-r/L}}{r^2} - \frac{e^{-r/L}}{L\,r} = -\left(\frac{1}{r^2} + \frac{1}{L\,r}\right)e^{-r/L}" cite="mit" at="Problem 4, p. 3 (our own problem)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $L \to \infty$ wordt de functie $1/r$ en wordt de gradiënt $-\hat r/r^2$, de vorm van het veld van een puntlading die Opgave 5 gebruikt. De gradiënt is overal negatief: de functie neemt in elke richting af, van de oorsprong af.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="De deltafunctie van Dirac en de laplaciaan van $1/(4\pi r)$" points={20} mit="Problem 5">
+
+Een van de meest gebruikte identiteiten van de cursus is
+
+<Formula label="De laplaciaan van $1/(4\pi r)$" tex="-\nabla^2\,\frac{1}{4\pi r} = -\nabla\cdot\nabla\,\frac{1}{4\pi r} = \nabla\cdot\frac{\hat r}{4\pi r^2} = \delta^3(\vec r) = \delta(x)\,\delta(y)\,\delta(z)" cite="mit" at="Problem 5, eq. (1.5.1), p. 3" />
+
+Hier is $\delta^3(\vec r)$ de driedimensionale deltafunctie: overal nul behalve in de oorsprong, en met integraal 1 over elk volume dat de oorsprong bevat. Een directe berekening laat zien dat $-\nabla^2\frac{1}{4\pi r}$ overal nul is behalve in de oorsprong, waar het niet gedefinieerd is. Om te zien waarom het een deltafunctie is, vervang je $-\frac{1}{4\pi r}$ door een functie die er dicht bij ligt, maar overal glad is:
+
+<Formula label="Een gladde vervanger" tex="f_a(r) = -\frac{1}{4\pi}\,\frac{1}{\sqrt{r^2 + a^2}}, \qquad \lim_{a\to 0}f_a(r) = -\frac{1}{4\pi r}" cite="mit" at="Problem 5, eqs. (1.5.2) and (1.5.3), p. 3" />
+
+Voor $a$ ongelijk aan nul gedraagt $f_a$ zich overal netjes, ook in de oorsprong.
+
+<Part label="a" points={8}>
+
+Bereken $g_a(r) = \nabla^2f_a(r)$ en laat zien dat ook die zich voor alle $r$ netjes gedraagt. Schets $g_a$ als functie van $r/a$.
+
+Het getalvak is onze toevoeging: geef de waarde in de oorsprong, $g_a(0)$, in eenheden van $1/a^3$.
+
+<Hint>
+
+In cartesische indexnotatie is de laplaciaan (Laplacian) $\partial_i\partial_i$, en $\partial_i(r^2 + a^2) = 2x_i$.
+
+</Hint>
+
+<Hint>
+
+Na de tweede afgeleide kom je $\partial_ix_i = 3$ en $x_ix_i = r^2$ tegen. Zet de twee termen op één noemer.
+
+</Hint>
+
+<Answer id="p5-g" label="$g_a(r) =$" expr="3*a^2/(4*pi*(r^2+a^2)^(5/2))"
+  vars={{ r: [0.3, 2], a: [0.5, 2] }}
+  names={{ r: "r", a: "a" }}
+  mistakes={[
+    { expr: "-3*a^2/(4*pi*(r^2+a^2)^(5/2))", hint: "Het teken is omgekeerd. f_a is negatief en het diepst in de oorsprong, daar een minimum, dus haar laplaciaan in de oorsprong is positief." },
+    { expr: "(a^2-2*r^2)/(4*pi*(r^2+a^2)^(5/2))", hint: "Dat is alleen de tweede afgeleide van f_a naar r. In drie dimensies heeft de laplaciaan van een functie van r nog een term: 2/r maal de eerste afgeleide." },
+    { expr: "3*a^2/(4*pi*(r^2+a^2)^(3/2))", hint: "Controleer de macht: elke afgeleide verlaagt de macht van (r² + a²) met één, van −1/2 naar −3/2 naar −5/2. Met de macht 3/2 zou de integraal over de hele ruimte niet convergeren." }
+  ]} />
+
+<Answer id="p5-g0" label="$g_a(0)$, in eenheden van $1/a^3$:" value="0.239" tolerance="1%" calc="p5-g0" />
+
+<Solution>
+
+**Het idee.** Twee afgeleiden van een macht van $r^2 + a^2$, uitgevoerd met indices.
+
+<Step title="Eerste afgeleide">
+
+<Formula label="De gradiënt van de gladde functie" tex="\partial_if_a = -\frac{1}{4\pi}\left(-\frac12\right)\frac{2x_i}{\left(r^2 + a^2\right)^{3/2}} = \frac{1}{4\pi}\,\frac{x_i}{\left(r^2 + a^2\right)^{3/2}}" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Tweede afgeleide">
+
+<Formula label="De laplaciaan van de gladde functie" tex="g_a = \partial_i\partial_if_a = \frac{1}{4\pi}\left[\frac{3}{\left(r^2 + a^2\right)^{3/2}} - \frac{3\,x_i\,x_i}{\left(r^2 + a^2\right)^{5/2}}\right] = \frac{3a^2}{4\pi\left(r^2 + a^2\right)^{5/2}}" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+De laatste stap gebruikt $3(r^2 + a^2) - 3r^2 = 3a^2$.
+
+</Step>
+
+<Step title="Netjes, en de schets">
+
+De noemer is nooit kleiner dan $a^5$, dus $g_a$ is overal eindig en glad. Ze is positief, het grootst in de oorsprong, waar $g_a(0) = \frac{3}{4\pi a^3} = 0.239/a^3$, en ze valt ver weg af als $1/r^5$. In eenheden van $1/a^3$ hangt ze alleen van $r/a$ af:
+
+<Plot variable="x" domain={[0, 3]} range={[0, 0.26]} xLabel="r / a" yLabel="a³ g"
+  curves={[
+    { expr: "3/(4*pi*(1 + x^2)^(5/2))" }
+  ]}
+  points={[{ x: 0, y: 0.2387 }, { x: 1, y: 0.0422 }]}
+  caption="Berekend uit $g_a = 3a^2/(4\pi(r^2 + a^2)^{5/2})$, met $r$ in eenheden van $a$ en $g_a$ in eenheden van $1/a^3$. De kromme begint bij $3/(4\pi) = 0.239$ met helling nul (eerste stip) en is bij $r = a$ gedaald tot 0,042, minder dan een vijfde daarvan (tweede stip)." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De radiale vorm van de laplaciaan geeft hetzelfde: met $f_a' = \frac{1}{4\pi}\,r\,(r^2 + a^2)^{-3/2}$ en $f_a'' = \frac{1}{4\pi}\,(a^2 - 2r^2)(r^2 + a^2)^{-5/2}$ is de som $f_a'' + \frac{2}{r}f_a'$ gelijk aan $\frac{1}{4\pi}\left(a^2 - 2r^2 + 2r^2 + 2a^2\right)(r^2 + a^2)^{-5/2}$, weer met $3a^2$ in de teller. Ook de eenheden kloppen: $f_a$ is één gedeeld door een lengte, en twee afgeleiden maken daar één gedeeld door een lengte tot de derde van.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={7}>
+
+Laat zien dat
+
+<Formula label="De integraal over de hele ruimte" tex="\int_{\text{all space}}g_a(r)\,d^3x = 1" cite="mit" at="Problem 5(b), eq. (1.5.4), p. 3" />
+
+Het getalvak is onze toevoeging: welk deel van deze integraal komt uit de bol $r < a$?
+
+<Hint>
+
+$g_a$ hangt alleen van $r$ af, dus gebruik schillen: $d^3x = 4\pi r^2\,dr$.
+
+</Hint>
+
+<Hint>
+
+Zoek een primitieve van de vorm $r^3$ maal een macht van $r^2 + a^2$, of substitueer $r = a\tan u$. Een derde manier gebruikt helemaal geen integraal van $g_a$: de divergentiestelling met $\nabla f_a$ op een grote bol.
+
+</Hint>
+
+<Answer id="p5-frac" label="Deel van de integraal binnen $r < a$:" value="0.354" tolerance="1%" calc="p5-frac" />
+
+<Solution>
+
+**Het idee.** De integrand in schillen is een exacte afgeleide.
+
+<Step title="Een primitieve">
+
+<Formula label="De integrand is een afgeleide" tex="\frac{d}{dr}\,\frac{r^3}{\left(r^2 + a^2\right)^{3/2}} = \frac{3r^2}{\left(r^2 + a^2\right)^{3/2}} - \frac{3r^4}{\left(r^2 + a^2\right)^{5/2}} = \frac{3a^2r^2}{\left(r^2 + a^2\right)^{5/2}} = 4\pi r^2\,g_a(r)" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De integraal">
+
+<Formula label="De integraal binnen een bol met straal $r$" tex="\int_{r' < r}g_a\,d^3x = \int_0^r4\pi r'^2\,g_a(r')\,dr' = \frac{r^3}{\left(r^2 + a^2\right)^{3/2}}" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+Voor $r \to \infty$ gaat dit naar 1, wat de waarde van $a$ ook is. Voor $r = a$ is het $2^{-3/2} = 0.354$: ongeveer een derde van de integraal ligt binnen $r = a$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Volgens de divergentiestelling is de integraal van $g_a = \nabla\cdot\nabla f_a$ over een bol met straal $r$ de flux van $\nabla f_a$ door zijn oppervlak. Onderdeel (a) gaf $\nabla f_a = \frac{1}{4\pi}\,r\,(r^2 + a^2)^{-3/2}\,\hat r$, en de oppervlakte is $4\pi r^2$: de flux is $r^3/(r^2 + a^2)^{3/2}$, dezelfde uitdrukking. Ver weg is $\nabla f_a$ het veld $\hat r/(4\pi r^2)$ volgens de omgekeerde-kwadratenwet (inverse-square law), waarvan de flux door elke bol 1 is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Laat zien dat
+
+<Formula label="De limiet buiten de oorsprong" tex="\lim_{a\to 0}g_a(r) = 0 \quad \text{als } r \neq 0" cite="mit" at="Problem 5(c), eq. (1.5.5), p. 3" />
+
+In de limiet $a \to 0$ heeft de gladde functie $g_a$ dus de eigenschappen die je van een driedimensionale deltafunctie verwacht.
+
+De twee vakken zijn onze toevoeging. Hoe hangt $g_a(r)$ bij een vaste $r \neq 0$ van $a$ af zodra $a$ veel kleiner is dan $r$? En wat is $r^3g_a(r)$ als $a = r/10$?
+
+<Hint>
+
+Voor $a \ll r$ doet de $a^2$ in de noemer er niet meer toe. Die in de teller wel.
+
+</Hint>
+
+<Answer id="p5-scale" label="Bij vaste $r \neq 0$ en $a \ll r$ is $g_a(r)$ evenredig met" choices={["1/a³", "a²", "a", "1/a"]} answer={1} />
+
+<Answer id="p5-small" label="$r^3g_a(r)$ voor $a = r/10$:" value="0.00233" tolerance="1%" calc="p5-small" />
+
+<Solution>
+
+**Het idee.** Buiten de oorsprong blijft de noemer eindig als $a \to 0$, en de teller gaat naar nul.
+
+<Step title="De limiet">
+
+Voor $r \neq 0$ is $(r^2 + a^2)^{5/2} \geq r^5$, dus
+
+<Formula label="Een bovengrens buiten de oorsprong" tex="0 < g_a(r) \leq \frac{3a^2}{4\pi r^5} \to 0 \quad \text{als } a \to 0" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+Voor $a \ll r$ is de bovengrens ook de waarde, dus $g_a$ neemt af als $a^2$.
+
+</Step>
+
+<Step title="Het getal">
+
+Met $a = r/10$: $r^3g_a = \frac{3\times 0.01}{4\pi\,(1.01)^{5/2}} = \frac{0.03}{12.566\times 1.0252} = 0.00233$. Vergelijk dat met de oorsprong, waar $g_a(0) = 0.239/a^3$ onbegrensd groeit.
+
+</Step>
+
+<Step title="Waarom dit een deltafunctie is">
+
+Als $a \to 0$, gaat $g_a$ naar nul in elk punt behalve de oorsprong (dit onderdeel), groeit de waarde in de oorsprong als $1/a^3$ (onderdeel a), en blijft de integraal over de hele ruimte 1 (onderdeel b). Volgens onderdeel (b) gaat ook de integraal binnen elke vaste straal $r$, $r^3/(r^2 + a^2)^{3/2}$, naar 1. Dat zijn de bepalende eigenschappen van $\delta^3(\vec r)$. Omdat $f_a \to -\frac{1}{4\pi r}$, is dit de identiteit bovenaan de opgave: $-\nabla^2\frac{1}{4\pi r} = \delta^3(\vec r)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Oefeningen met deltafuncties" points={10} mit="Problem 6">
+
+Bolcoördinaten (spherical coordinates) zijn $(r, \theta, \phi)$, met het volume-element (volume element) $r^2\sin\theta\,dr\,d\theta\,d\phi$. Cilindercoördinaten (cylindrical coordinates) zijn $(s, \phi, z)$, met $s$ de afstand tot de $z$-as en het volume-element $s\,ds\,d\phi\,dz$.
+
+<Part label="a" points={4}>
+
+Een lading $Q$ is gelijkmatig verdeeld over een bolschil (spherical shell) met straal $R$ en middelpunt in de oorsprong. Schrijf haar volumeladingsdichtheid (volume charge density) met een deltafunctie in bolcoördinaten, als $\rho = C_1\,\delta(r - R)$, en geef $C_1$. Doe daarna hetzelfde voor een dunne ring met straal $R$ en lading $Q$ in het $xy$-vlak, met middelpunt in de oorsprong, als $\rho = C_2\,\delta(r - R)\,\delta(\theta - \frac{\pi}{2})$ in bolcoördinaten, en geef $C_2$.
+
+<Hint>
+
+De deltafuncties zetten de lading op de goede plaats. De constante ervoor volgt uit één voorwaarde: de integraal van $\rho$ over de hele ruimte is $Q$.
+
+</Hint>
+
+<Hint>
+
+Integreer met het volledige volume-element. Elke deltafunctie haalt één integraal weg en legt haar coördinaat vast; de factoren $r^2\sin\theta$ blijven staan.
+
+</Hint>
+
+<Answer id="p6-shell" label="$C_1 =$" expr="Q/(4*pi*R^2)"
+  vars={{ Q: [0.5, 3], R: [0.5, 2.5] }}
+  names={{ Q: "Q", R: "R" }}
+  mistakes={[
+    { expr: "Q/(4/3*pi*R^3)", hint: "Dat is de dichtheid van een bol die gelijkmatig met de lading Q gevuld is. Hier vermenigvuldigt de constante δ(r − R), die zelf de eenheid één gedeeld door lengte heeft." },
+    { expr: "Q", hint: "Integreer Q δ(r − R) over de hele ruimte: de factor r² en de hoeken geven 4πR² maal Q, niet Q." },
+    { expr: "Q/(4*pi*R)", hint: "Controleer de eenheden: δ(r − R) is één gedeeld door een lengte, dus de constante moet een lading per oppervlakte zijn." }
+  ]} />
+
+<Answer id="p6-ring" label="$C_2 =$" expr="Q/(2*pi*R^2)"
+  vars={{ Q: [0.5, 3], R: [0.5, 2.5] }}
+  names={{ Q: "Q", R: "R" }}
+  mistakes={[
+    { expr: "Q/(2*pi*R)", hint: "Dat is de lading per lengte van de ring, de juiste constante in cilindercoördinaten met δ(s − R) δ(z). De functie δ(θ − π/2) heeft geen eenheid, en het volume-element levert hier een factor R²." },
+    { expr: "Q/(4*pi*R^2)", hint: "Dat is de schil. Voor de ring haalt de deltafunctie de integraal over θ weg, dus de hoeken geven 2π en niet 4π." },
+    { expr: "Q/(2*pi)", hint: "Het volume-element heeft een factor r², die de deltafunctie gelijk maakt aan R². Door die factor moet je nog delen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een deltafunctie in een coördinaat beperkt de lading tot een oppervlak of een lijn. De constante ligt vast door de totale lading.
+
+<Step title="De schil">
+
+<Formula label="Totale lading van de schil" tex="\int\rho\,d^3x = C_1\int_0^\infty\delta(r - R)\,r^2\,dr\int_0^\pi\sin\theta\,d\theta\int_0^{2\pi}d\phi = 4\pi R^2\,C_1 = Q" cite="mit" at="Problem 6(a), p. 4 (our own solution)" />
+
+Dus $\rho = \frac{Q}{4\pi R^2}\,\delta(r - R)$. De constante is de lading per oppervlakte van de schil, zoals het hoort.
+
+</Step>
+
+<Step title="De ring">
+
+<Formula label="Totale lading van de ring" tex="\int\rho\,d^3x = C_2\int_0^\infty\delta(r - R)\,r^2\,dr\int_0^\pi\delta\left(\theta - \frac{\pi}{2}\right)\sin\theta\,d\theta\int_0^{2\pi}d\phi = 2\pi R^2\,C_2 = Q" cite="mit" at="Problem 6(a), p. 4 (our own solution)" />
+
+Dus $\rho = \frac{Q}{2\pi R^2}\,\delta(r - R)\,\delta(\theta - \frac{\pi}{2})$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dicht bij de ring is een kleine verandering $d\theta$ een afstand $R\,d\theta$, dus daar is $\delta(\theta - \frac{\pi}{2}) = R\,\delta(z)$, en de dichtheid wordt $\frac{Q}{2\pi R}\,\delta(s - R)\,\delta(z)$: de lading per lengte $Q/(2\pi R)$ maal deltafuncties in de twee richtingen dwars op de ring. Dat is dezelfde ring in cilindercoördinaten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+In cartesische coördinaten (Cartesian coordinates) is $\delta^3(\vec r - \vec r') = \delta(x - x')\,\delta(y - y')\,\delta(z - z')$. Hoe schrijf je $\delta^3(\vec r - \vec r')$ in cilindercoördinaten $(s, \phi, z)$? (Neem een punt $\vec r'$ dat niet op de $z$-as ligt.)
+
+<Hint>
+
+De bepalende eigenschap is dat de integraal over een volume dat $\vec r'$ bevat, gelijk is aan 1. Integreer je kandidaat met het volume-element $s\,ds\,d\phi\,dz$.
+
+</Hint>
+
+<Answer id="p6-cyl" label="$\delta^3(\vec r - \vec r') =$" choices={["δ(s − s′) δ(φ − φ′) δ(z − z′)", "s δ(s − s′) δ(φ − φ′) δ(z − z′)", "(1/s) δ(s − s′) δ(φ − φ′) δ(z − z′)", "(1/(2πs)) δ(s − s′) δ(z − z′)"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Drie deltafuncties leggen de drie coördinaten vast. Een factor ervoor moet de factor $s$ van het volume-element opheffen.
+
+<Step title="Integreer">
+
+<Formula label="De deltafunctie in cilindercoördinaten" tex="\int\frac{1}{s}\,\delta(s - s')\,\delta(\phi - \phi')\,\delta(z - z')\;s\,ds\,d\phi\,dz = 1, \qquad \delta^3(\vec r - \vec r') = \frac{1}{s}\,\delta(s - s')\,\delta(\phi - \phi')\,\delta(z - z')" cite="mit" at="Problem 6(b), p. 4 (our own solution)" />
+
+De factor mag net zo goed $1/s'$ geschreven worden, omdat de deltafunctie $s = s'$ maakt.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eenheden kloppen: $\delta(s - s')$ en $\delta(z - z')$ zijn elk één gedeeld door een lengte, $\delta(\phi - \phi')$ heeft geen eenheid, en $1/s$ levert de derde. De laatste keuze heeft ook de goede eenheden en integraal 1, maar ze spreidt de lading uit over een hele ring rond de as, in plaats van haar in één punt te zetten. Op de as zelf ($s' = 0$) heeft de hoek $\phi'$ geen betekenis en kun je de formule niet gebruiken zoals ze er staat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Een lading $\lambda$ per lengte-eenheid is gelijkmatig verdeeld over het oppervlak van een lange cilinder met straal $b$ rond de $z$-as. Schrijf de volumeladingsdichtheid als $\rho = C_3\,\delta(s - b)$ in cilindercoördinaten en geef $C_3$.
+
+<Hint>
+
+De lading in een plak van de cilinder met hoogte $h$ is $\lambda h$. Integreer $\rho$ over die plak.
+
+</Hint>
+
+<Answer id="p6-line" label="$C_3 =$" expr="lam/(2*pi*b)"
+  vars={{ lam: [0.5, 3], b: [0.5, 2.5] }}
+  names={{ lam: "\\lambda", b: "b" }}
+  mistakes={[
+    { expr: "lam/(pi*b^2)", hint: "Dat is de dichtheid van een massieve cilinder die gelijkmatig gevuld is. Hier zit de lading alleen op het oppervlak, en δ(s − b) heeft al de eenheid één gedeeld door lengte." },
+    { expr: "lam", hint: "Integreer over een plak met hoogte h: het volume-element geeft een factor 2πb, dus dit zou 2πb keer te veel lading bevatten." },
+    { expr: "lam/(2*pi*b^2)", hint: "Controleer de eenheden: lading per lengte, maal δ(s − b), heeft nog één factor één gedeeld door lengte nodig, niet twee." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Zoals in onderdeel (a), met de lading van een plak met hoogte $h$.
+
+<Step title="Integreer over een plak">
+
+<Formula label="De lading van een plak van de cilinder" tex="\int\rho\,d^3x = C_3\int_0^\infty\delta(s - b)\,s\,ds\int_0^{2\pi}d\phi\int_0^hdz = 2\pi b\,h\,C_3 = \lambda\,h \quad\Rightarrow\quad \rho = \frac{\lambda}{2\pi b}\,\delta(s - b)" cite="mit" at="Problem 6(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De constante is de lading per oppervlakte van het cilinderoppervlak: de lading $\lambda h$ van de plak gedeeld door zijn oppervlakte $2\pi bh$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Wat is $\nabla^2\ln r$ in twee dimensies, waarin $r = \sqrt{x^2 + y^2}$?
+
+<Hint>
+
+Volg Opgave 5: eerst buiten de oorsprong, met indices die nu alleen over 1 en 2 lopen, zodat $\partial_ix_i = 2$.
+
+</Hint>
+
+<Hint>
+
+Dan de oorsprong: de tweedimensionale divergentiestelling maakt van de integraal van $\nabla\cdot\nabla\ln r$ over een schijf de flux van $\nabla\ln r$ door de rand ervan, een cirkel.
+
+</Hint>
+
+<Answer id="p6-ln" label="$\nabla^2\ln r =$" choices={["0 overal, ook in de oorsprong", "δ²(r), met de factor 1", "−4π δ²(r)", "2π δ²(r)"]} answer={3} />
+
+<Solution>
+
+**Het idee.** In twee dimensies speelt $\ln r$ de rol die $-1/r$ in drie dimensies speelt: zijn gradiënt is het veld waarvan de flux door elke cirkel rond de oorsprong dezelfde is.
+
+<Step title="Buiten de oorsprong">
+
+<Formula label="De laplaciaan van $\ln r$ buiten de oorsprong" tex="\partial_i\ln r = \frac{x_i}{r^2}, \qquad \partial_i\,\frac{x_i}{r^2} = \frac{2}{r^2} - \frac{2\,x_i\,x_i}{r^4} = 0 \quad (r \neq 0)" cite="mit" at="Problem 6(d), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De oorsprong">
+
+De gradiënt is $\hat r/r$. Zijn flux door een cirkel met straal $r$ is $\frac{1}{r}\times 2\pi r = 2\pi$, voor elke straal. De integraal van $\nabla^2\ln r$ over elke schijf rond de oorsprong is dus $2\pi$, terwijl de functie buiten de oorsprong nul is:
+
+<Formula label="De laplaciaan van $\ln r$ in twee dimensies" tex="\nabla^2\ln r = 2\pi\,\delta^2(\vec r) = 2\pi\,\delta(x)\,\delta(y)" cite="mit" at="Problem 6(d), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vergelijk met drie dimensies, waar de flux van $\hat r/r^2$ door een bol $4\pi$ is en $\nabla^2(-1/r) = 4\pi\,\delta^3(\vec r)$, de identiteit van Opgave 5. Het getal ervoor is hier de grootte van de eenheidscirkel en daar die van de eenheidsbol. Dezelfde gladmaking werkt ook: $\nabla^2\frac12\ln(r^2 + a^2) = 2a^2/(r^2 + a^2)^2$ in twee dimensies, en dat integreert voor elke $a$ tot $2\pi$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="Gevolgen van de fundamentele integraalstellingen" points={15} mit="Problem 7">
+
+De twee stellingen zijn de divergentiestelling, $\int_V\nabla\cdot\vec v\,d^3x = \oint_S\vec v\cdot d\vec a$ voor een volume $V$ met het gesloten oppervlak $S$ (zie [de divergentiestelling](/courses/18-02/divergence-theorem)), en de stelling van Stokes, $\int_S(\nabla\times\vec v)\cdot d\vec a = \oint_\Gamma\vec v\cdot d\vec l$ voor een oppervlak $S$ met de rand $\Gamma$ (zie [de stelling van Stokes](/courses/18-02/stokes-theorem)). Hier is $d\vec a$ een klein stukje oppervlak als vector langs zijn normaal (naar buiten voor een gesloten oppervlak), en de omloopzin van $\Gamma$ en de normaal van $S$ hangen samen volgens de rechterhandregel (right-hand rule). Hieronder is $f$ een willekeurige gladde scalaire functie en $\vec A$ een willekeurig glad vectorveld.
+
+<Part label="a" points={5}>
+
+Laat zien dat
+
+<Formula label="De gradiëntstelling voor een volume" tex="\int_V\nabla f\;d^3x = \oint_S f\;d\vec a" cite="mit" at="Problem 7(a), p. 4" />
+
+waarin $S$ het oppervlak is dat $V$ begrenst. Laat zien dat daaruit volgt dat $\oint_Sd\vec a = 0$ voor elk gesloten oppervlak.
+
+Het getalvak is onze toevoeging. Een open halve bol (hemisphere), alleen het gekromde oppervlak zonder het platte grondvlak, heeft de straal $2\ \text{m}$ en staat op het $xy$-vlak met zijn pool op de positieve $z$-as. Geef de $z$-component van $\int d\vec a$ erover, in m², met de normaal van het middelpunt af gericht.
+
+<Hint>
+
+Een vectorvergelijking geldt als haar inproduct met elke constante vector $\vec c$ geldt. Pas de divergentiestelling toe op het veld $\vec v = \vec c\,f$.
+
+</Hint>
+
+<Hint>
+
+Voor het vak: de halve bol en zijn platte grondvlak vormen samen een gesloten oppervlak.
+
+</Hint>
+
+<Answer id="p7-hemi" label="$z$-component van $\int d\vec a$, in m²:" value="12.57" tolerance="1%" calc="p7-hemi" />
+
+<Solution>
+
+**Het idee.** De divergentiestelling is één vergelijking tussen getallen. Pas je haar toe op $\vec c\,f$ met een willekeurige constante vector $\vec c$, dan worden het er drie.
+
+<Step title="Pas de divergentiestelling toe">
+
+Omdat $\vec c$ constant is, is $\nabla\cdot(\vec c\,f) = \vec c\cdot\nabla f$. De stelling geeft
+
+<Formula label="De divergentiestelling voor een constante vector maal een scalar" tex="\vec c\cdot\int_V\nabla f\;d^3x = \oint_S f\,\vec c\cdot d\vec a = \vec c\cdot\oint_S f\;d\vec a" cite="mit" at="Problem 7(a), p. 4 (our own solution)" />
+
+Dit geldt voor elke $\vec c$. Neem je achtereenvolgens $\vec c = \hat e_x$, $\hat e_y$, $\hat e_z$, dan zie je dat de twee vectoren component voor component gelijk zijn.
+
+</Step>
+
+<Step title="Een gesloten oppervlak heeft geen netto oppervlaktevector">
+
+Neem $f = 1$. Zijn gradiënt is nul, dus $\oint_Sd\vec a = 0$.
+
+</Step>
+
+<Step title="De halve bol">
+
+Het gekromde oppervlak en het platte grondvlak (een schijf met straal 2 m) vormen een gesloten oppervlak, dus hun oppervlaktevectoren tellen op tot nul. De naar buiten gerichte normaal van het grondvlak is $-\hat e_z$, en zijn oppervlakte is $\pi\times 2^2 = 12.57\ \text{m}^2$. Voor het gekromde deel is dus $\int d\vec a = +12.57\ \text{m}^2\,\hat e_z$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Rechtstreeks: op de halve bol is $d\vec a = \hat r\,R^2\sin\theta\,d\theta\,d\phi$ en de $z$-component van $\hat r$ is $\cos\theta$, dus de integraal is $2\pi R^2\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta = \pi R^2$. Het is de oppervlakte van de schaduw van het oppervlak, niet zijn echte oppervlakte $2\pi R^2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Laat zien dat
+
+<Formula label="De rotatiestelling voor een volume" tex="\int_V\nabla\times\vec A\;d^3x = -\oint_S\vec A\times d\vec a" cite="mit" at="Problem 7(b), p. 4" />
+
+waarin $S$ het oppervlak is dat $V$ begrenst.
+
+<Hint>
+
+Pas de divergentiestelling toe op $\vec A\times\vec c$ met een constante $\vec c$. Opgave 1(c) geeft de divergentie ervan.
+
+</Hint>
+
+<Hint>
+
+In een gemengd product (triple product) $\vec a\cdot(\vec b\times\vec c)$ mag je de drie vectoren cyclisch doorschuiven. Gebruik dat om $\vec c$ aan de kant van het oppervlak naar voren te halen.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Dezelfde truc als in onderdeel (a), met een uitproduct in plaats van het product met een scalar.
+
+<Step title="De divergentie">
+
+Volgens Opgave 1(c) is $\nabla\cdot(\vec A\times\vec c) = \vec c\cdot(\nabla\times\vec A) - \vec A\cdot(\nabla\times\vec c) = \vec c\cdot(\nabla\times\vec A)$, omdat $\vec c$ constant is.
+
+</Step>
+
+<Step title="De kant van het oppervlak">
+
+$(\vec A\times\vec c)\cdot d\vec a = \vec c\cdot(d\vec a\times\vec A) = -\vec c\cdot(\vec A\times d\vec a)$, door een cyclische verschuiving en daarna een verwisseling.
+
+</Step>
+
+<Step title="Samengevoegd">
+
+<Formula label="De divergentiestelling voor een veld in het uitproduct met een constante vector" tex="\vec c\cdot\int_V\nabla\times\vec A\;d^3x = -\vec c\cdot\oint_S\vec A\times d\vec a" cite="mit" at="Problem 7(b), p. 4 (our own solution)" />
+
+voor elke constante $\vec c$, en dat geeft de bewering.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Neem $\vec A = (-ky, kx, 0)$ uit Opgave 1(d) en een bol met straal $R$ rond de oorsprong. De rotatie is $2k\,\hat e_z$, dus de linkerkant is $2k\cdot\frac43\pi R^3\,\hat e_z$. Rechts is $d\vec a = \hat r\,da$, en $-\vec A\times\hat r = \hat r\times\vec A$ heeft de $z$-component $(x\,kx + y\,ky)/R = k(x^2 + y^2)/R$. Het gemiddelde van $x^2 + y^2$ over de bol is $\frac23R^2$, dus de integraal is $\frac{k}{R}\cdot\frac23R^2\cdot 4\pi R^2 = \frac83\pi kR^3$. De twee kanten komen overeen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Laat zien dat
+
+<Formula label="De gradiëntstelling voor een oppervlak" tex="\int_S\nabla f\times d\vec a = -\oint_\Gamma f\;d\vec l" cite="mit" at="Problem 7(c), p. 4" />
+
+waarin $\Gamma$ de rand van het oppervlak $S$ is.
+
+Het getalvak is onze toevoeging. Neem $f = x$ en voor $S$ de platte schijf met straal $1.5\ \text{m}$ in het $xy$-vlak, met middelpunt in de oorsprong en zijn normaal langs $+\hat e_z$. Beide kanten zijn dan een vector langs $\hat e_y$. Geef zijn $y$-component, in m².
+
+<Hint>
+
+Nu is het de stelling van Stokes die het veld $\vec c\,f$ krijgt. Je hebt de rotatie van een constante vector maal een scalar nodig.
+
+</Hint>
+
+<Hint>
+
+$\nabla\times(\vec c\,f) = \nabla f\times\vec c$. Schuif daarna $\vec c$ naar voren in het gemengd product, zoals in onderdeel (b).
+
+</Hint>
+
+<Answer id="p7-disk" label="$y$-component van beide kanten, in m²:" value="-7.07" tolerance="1%" calc="p7-disk" />
+
+<Solution>
+
+**Het idee.** Weer onderdeel (a), één dimensie lager: de stelling van Stokes toegepast op $\vec c\,f$.
+
+<Step title="De rotatie">
+
+Component $i$ van $\nabla\times(\vec c\,f)$ is $\epsilon_{ijk}\,\partial_j(c_k f) = \epsilon_{ijk}(\partial_j f)c_k$, en dat is component $i$ van $\nabla f\times\vec c$.
+
+</Step>
+
+<Step title="Pas de stelling van Stokes toe">
+
+<Formula label="De stelling van Stokes voor een constante vector maal een scalar" tex="\int_S\left(\nabla f\times\vec c\right)\cdot d\vec a = \oint_\Gamma f\,\vec c\cdot d\vec l" cite="mit" at="Problem 7(c), p. 4 (our own solution)" />
+
+Links is $(\nabla f\times\vec c)\cdot d\vec a = \vec c\cdot(d\vec a\times\nabla f) = -\vec c\cdot(\nabla f\times d\vec a)$. Dus $-\vec c\cdot\int_S\nabla f\times d\vec a = \vec c\cdot\oint_\Gamma f\,d\vec l$ voor elke constante $\vec c$, en dat is de bewering.
+
+</Step>
+
+<Step title="De schijf">
+
+Met $f = x$ is de gradiënt $\hat e_x$, en $d\vec a = \hat e_z\,da$. Omdat $\hat e_x\times\hat e_z = -\hat e_y$, is de linkerkant $-\hat e_y$ maal de oppervlakte van de schijf: de $y$-component daarvan is $-\pi\times 1.5^2 = -7.07\ \text{m}^2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De rechterkant, rechtstreeks: op de cirkel is $x = R\cos\phi$ en $d\vec l = R\,(-\sin\phi, \cos\phi, 0)\,d\phi$, tegen de klok in van boven gezien, zoals de rechterhandregel eist bij een normaal langs $+\hat e_z$. Dan is $\oint x\,d\vec l = R^2\left(-\int_0^{2\pi}\cos\phi\sin\phi\,d\phi,\ \int_0^{2\pi}\cos^2\phi\,d\phi,\ 0\right) = (0, \pi R^2, 0)$, en met het minteken is de $y$-component $-\pi R^2 = -7.07\ \text{m}^2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Laat zien dat voor een gesloten oppervlak $S$ geldt
+
+<Formula label="De flux van een rotatie door een gesloten oppervlak" tex="\oint_S\left(\nabla\times\vec A\right)\cdot d\vec a = 0" cite="mit" at="Problem 7(d), p. 4" />
+
+<Hint>
+
+Er zijn twee manieren, één met elke stelling. Met de stelling van Stokes: wat is de rand van een gesloten oppervlak? Met de divergentiestelling: wat is de divergentie van een rotatie?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een gesloten oppervlak heeft geen rand, en een rotatie heeft geen divergentie.
+
+<Step title="Met de divergentiestelling">
+
+De flux is de integraal van $\nabla\cdot(\nabla\times\vec A)$ over het volume binnenin. Met indices is $\nabla\cdot(\nabla\times\vec A) = \epsilon_{ijk}\,\partial_i\partial_jA_k$. De namen $i$ en $j$ verwisselen keert het teken van $\epsilon_{ijk}$ om, maar niet dat van $\partial_i\partial_j$, dus de som is gelijk aan min zichzelf en is nul.
+
+</Step>
+
+<Step title="Met de stelling van Stokes">
+
+Snijd het gesloten oppervlak langs een gesloten kromme $\Gamma$ in twee stukken. Elk stuk heeft $\Gamma$ als rand, maar met de naar buiten gerichte normalen geeft de rechterhandregel de twee een tegengestelde omloopzin langs $\Gamma$. De twee fluxen zijn dus $+\oint_\Gamma\vec A\cdot d\vec l$ en $-\oint_\Gamma\vec A\cdot d\vec l$, en ze tellen op tot nul.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor het veld uit de controle van onderdeel (b) is de rotatie de constante vector $2k\,\hat e_z$, en zijn flux door een gesloten oppervlak is $2k\,\hat e_z\cdot\oint d\vec a$, en dat is nul volgens onderdeel (a).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
