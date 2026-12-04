@@ -4368,3 +4368,19 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | geometric series / distribution | de meetkundige reeks / verdeling |
 | cutoff; Brillouin zone | de afsnijding; de Brillouinzone |
 | quantum phase transition | de quantumfaseovergang |
+
+## Additions (Account A, 2026-12-04, 8.08 Problem Sets 6 and 7)
+
+| English | Dutch |
+|---|---|
+| Schottky heat capacity | de Schottkywarmtecapaciteit (eponym compounds are one word, except laws, constants, equations) |
+| relative fluctuation; mean square fluctuation | de relatieve fluctuatie; de gemiddelde kwadratische fluctuatie |
+| volume fluctuations | de volumefluctuaties |
+| sliding wall | de schuivende wand (hij) |
+| cosmic background radiation | de kosmische achtergrondstraling |
+| spinless bosons | bosonen zonder spin |
+| sound quanta; longitudinal sound | de geluidsquanta; longitudinaal geluid |
+| (magnetic or optical) traps | (magnetische of optische) vallen |
+| excited level | het aangeslagen niveau |
+| leading term | de leidende term |
+| a slip (in the notes) | een verschrijving |
