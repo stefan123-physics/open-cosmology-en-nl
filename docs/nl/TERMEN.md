@@ -4124,3 +4124,9 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | curvature function; proper area; comoving volume element; comoving depth | de krommingsfunctie; de eigenoppervlakte; het meebewegende volume-element; de meebewegende diepte | | observational-cosmology-distances |
 | "reduced by a factor a_em/a_obs" (< 1) | krijgt een factor a_em/a_obs | never "wordt een factor … kleiner" | observational-cosmology-distances |
 | "reduces to (Hubble's law)" | gaat over in | never "herleidt tot" | observational-cosmology-distances |
+| two-body relaxation; star galaxy / cluster galaxy; radial epicyclic frequency | de tweedeeltjesrelaxatie; het stelsel van sterren / het stelsel van bolhopen; de radiale epicykelfrequentie | | 8-902-problem-set-7 |
+| spin term; spin-up; metallicity distribution; peak metallicity | de draaiterm; het sneller draaien; de metalliciteitsverdeling; de piekmetalliciteit | | 8-902-problem-set-7 |
+| giant molecular clouds; the disc fragments; closure assumption; self-gravitating | reusachtige moleculaire wolken; de schijf fragmenteert; de sluitingsaanname; zelfgraviterend | never "reuzenmoleculaire wolken" | 8-902-problem-set-7 |
+| dynamical friction | de dynamische wrijving | the main list also gives this to kinetic friction: change request for A ("de kinetische wrijving") | 8-902-problem-set-7 |
+| midterm exam; "standard model" of halos | de tussentoets (main list); het gangbare model | never "tussentijds tentamen"; avoids "Standaardmodel" | 8-902-problem-set-7 |
+| "multiply v by 0.77" | v vermenigvuldigen met 0,77 | never "met een factor 0,77 verlagen" | 8-902-problem-set-7 |
