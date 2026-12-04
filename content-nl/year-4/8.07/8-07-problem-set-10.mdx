@@ -1,0 +1,1161 @@
+---
+translatedFrom: "f53ec352a381"
+status: reviewed
+title: "Opgavenset 10: Behoudswetten: de spanningstensor van Maxwell, de impuls van het veld, een draaiende geladen bolschil, de druk van zonlicht, reflectie en magnetische monopolen"
+summary: "Zeven opgaven over de energie, de impuls en het impulsmoment van elektromagnetische velden. De kracht tussen twee puntladingen, gevonden met de spanningstensor van Maxwell op het vlak tussen hen; de impuls die opgeslagen is in een geladen condensator in een magnetisch veld, en hoe die terugkomt als een stoot; een draaiende geladen bolschil, waarvan de velden werken als een extra traagheidsmoment dat de veldenergie en het impulsmoment van het veld bevat; de druk van zonlicht; de spanningstensor van een vlakke golf; de gereflecteerde en de doorgelaten fractie van het vermogen bij loodrechte inval; en, als bonus, de stelling van Poynting met magnetische monopolen."
+---
+
+Deze set oefent de behoudswetten (conservation laws) van de elektrodynamica: de energie, de impuls (momentum) en het impulsmoment (angular momentum) die de velden zelf meedragen, de spanningstensor van Maxwell (Maxwell stress tensor) die de impulsstroom beschrijft, en de [vlakke golven](/courses/8-07/electromagnetic-plane-waves-reflection) (plane waves) van collegeaantekeningen 14, met hun energie, impuls en reflectie. De opgaven volgen Problem Set 10 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier hebben wij zelf geschreven. OpenCourseWare heeft geen collegeaantekeningen van 8.07 over de behoudswetten (de colleges daarover vallen tussen collegeaantekeningen 11 en 14), dus de definities die deze set nodig heeft, staan in de opgaven.
+
+Een aantal dingen verschilt van het blad van MIT. De inleverdatum en de leesopdracht (hoofdstukken uit een leerboek) zijn weggelaten. Opgaven 1, 2, 4, 5 en 6 van MIT zijn alleen verwijzingen naar opgaven in een leerboek (Griffiths), met hun nummer. Het leerboek wordt hier niet gebruikt: **Opgaven 1, 2, 4, 5 en 6 zijn onze eigen opgaven** over de onderwerpen die de titels van MIT noemen, met de punten van MIT. Twee van deze verwijzingen hebben een opmerking van MIT, die we overnemen: in Opgave 4 dat de energiestroom van zonlicht groot is, hoewel de druk ervan heel klein is, en in Opgave 5 dat elke berekening met tijdgemiddelde grootheden (time-averaged quantities) gedaan moet worden. Opgaven 3 en 7 staan volledig op het blad van MIT en worden hier gegeven zoals MIT ze stelt, herschreven. Onze toevoegingen staan aangegeven waar ze staan: het vak voor het dipoolmoment in Opgave 3(a), de aanname van een langzame verandering in Opgave 3(b) en de drie keuzevakken van Opgave 7.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de marge die ernaast staat. Een formulevak neemt gewone tekst aan, bijvoorbeeld `mu0*q*w/(8*pi*R)`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Schrijf de symbolen precies zoals het vak ze noemt: `pi` staat voor $\pi$, `eps0` voor $\varepsilon_0$, `mu0` voor $\mu_0$, `w` voor $\omega$, `wd` voor $\dot\omega$, `th` voor $\theta$, `b` voor $\beta$ en `E0` voor $E_0$; de andere letters (`q`, `Q`, `s`, `d`, `B`, `I`, `R`, `A`) typ je zoals ze zijn.
+
+MIT geeft de punten per opgave: elk 15 voor Opgaven 1 en 2, 25 voor Opgave 3, 10 voor Opgave 4 en elk 15 voor Opgaven 5 en 6, in totaal 95 punten, plus 15 bonuspunten voor Opgave 7, die hier facultatief is. MIT verdeelt geen enkele opgave in punten per onderdeel; alle verdelingen over de onderdelen zijn van ons. Onderdelen waarin je iets moet aantonen, hebben geen vak, of alleen een klein vak: open de uitwerking en kijk je werk zelf na. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de collegeaantekeningen, in SI-eenheden. $\vec E$ en $\vec B$ zijn het elektrisch veld (electric field) en het magnetisch veld (magnetic field), $\varepsilon_0$ en $\mu_0$ de elektrische veldconstante (electric constant) en de magnetische veldconstante (magnetic constant), met $\mu_0\varepsilon_0 = 1/c^2$. $u$ is de energiedichtheid (energy density) van de velden en $\vec S$ de Poyntingvector (Poynting vector). In de indexnotatie (index notation) zijn $E_i$ de componenten van $\vec E$ en is $\delta_{ij}$ de Kroneckerdelta (Kronecker delta). In bolcoördinaten (spherical coordinates) is $\theta$ de hoek met de $z$-as en wijst $\hat\phi$ eromheen. Punthaken $\langle\ \rangle$ zijn gemiddelden over één trillingstijd van een golf.
+
+## Opgave 1
+
+<Exercise id="p1" title="De kracht tussen twee puntladingen uit de spanningstensor van Maxwell (onze eigen opgave)" points={15} mit="Problem 1">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "Calculating the force between two point charges using the Maxwell stress tensor". De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp.
+
+De **spanningstensor van Maxwell** wordt opgebouwd uit de velden in een punt: $T_{ij} = \varepsilon_0\left(E_iE_j - \frac12\,\delta_{ij}\,E^2\right) + \frac{1}{\mu_0}\left(B_iB_j - \frac12\,\delta_{ij}\,B^2\right)$. Voor statische velden is de totale elektromagnetische kracht op alle ladingen binnen een gesloten oppervlak de oppervlakte-integraal van de tensor, $F_i = \oint T_{ij}\,n_j\,da$, met $\hat n$ de naar buiten gerichte normaal (outward normal) van het gebied. (Dit zijn standaarddefinities, door ons gegeven: het blad van MIT noemt alleen de naam van de tensor, en de aantekeningen van 8.07 op OpenCourseWare geven hem niet.)
+
+De kracht kan dus gevonden worden uit de velden op elk oppervlak dat de ladingen scheidt, zonder te weten hoe de velden er ergens anders uitzien.
+
+<Part label="a" points={4}>
+
+Twee gelijke puntladingen (point charges) $q$ zitten op de $z$-as bij $z = +d$ en $z = -d$. Bepaal de grootte van het elektrisch veld op het vlak $z = 0$, op de afstand $s$ tot de as, en zijn richting.
+
+<Hint>
+
+Tel de twee velden op als vectoren. Wegens de symmetrie heffen hun $z$-componenten op het vlak elkaar op.
+
+</Hint>
+
+<Answer id="p1-e" label="$E(s) =$" expr="q*s/(2*pi*eps0*(s^2+d^2)^(3/2))"
+  vars={{ q: [0.5, 2], s: [0.2, 3], d: [0.5, 2], eps0: [0.5, 2] }}
+  names={{ q: "q", s: "s", d: "d", eps0: "\\varepsilon_0" }}
+  mistakes={[
+    { expr: "q*s/(4*pi*eps0*(s^2+d^2)^(3/2))", hint: "Dat is het deel langs het vlak van het veld van één lading. De andere lading geeft hetzelfde deel in dezelfde richting, dus de twee tellen op." },
+    { expr: "q/(2*pi*eps0*(s^2+d^2))", hint: "Dat telt de groottes van de twee velden op. Hun componenten langs z heffen elkaar op; alleen de componenten langs het vlak tellen op, en elk daarvan is een fractie s/√(s² + d²) van zijn veld." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Op het middenvlak ligt elke lading op de afstand $\sqrt{s^2 + d^2}$; de delen van de twee velden langs $z$ zijn tegengesteld, en de delen langs het vlak zijn gelijk.
+
+<Step title="Tel de twee velden op">
+
+De lading bij $z = +d$ geeft in het punt $(s, 0, 0)$ het veld $\frac{q}{4\pi\varepsilon_0}\,\frac{(s, 0, -d)}{(s^2 + d^2)^{3/2}}$, de lading bij $z = -d$ het veld $\frac{q}{4\pi\varepsilon_0}\,\frac{(s, 0, +d)}{(s^2 + d^2)^{3/2}}$. De som is
+
+<Formula label="Het veld op het middenvlak, gelijke ladingen" tex="\vec E = \frac{q}{2\pi\varepsilon_0}\,\frac{s}{\left(s^2 + d^2\right)^{3/2}}\,\hat s" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+van de as af gericht, langs $\hat s$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $s = 0$ is het veld nul, zoals het moet halverwege twee gelijke ladingen. Ver weg, $s \gg d$, nadert het $2q/(4\pi\varepsilon_0 s^2)$, het veld van de totale lading $2q$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Neem als gesloten oppervlak het vlak $z = 0$ samen met een halve bol (hemisphere) met een heel grote straal erboven, zodat het de bovenste lading omsluit. Gebruik de spanningstensor om de $z$-component van de kracht op de bovenste lading te vinden.
+
+<Hint>
+
+Op de halve bol nemen de velden af als $1/r^2$, dus $T_{ij}$ neemt af als $1/r^4$, terwijl de oppervlakte maar groeit als $r^2$: dat deel van het oppervlak geeft in de limiet niets.
+
+</Hint>
+
+<Hint>
+
+Op het vlak is de naar buiten gerichte normaal van het bovenste gebied $-\hat z$, dus je hebt alleen $T_{zz}$ nodig. Het veld daar heeft geen $z$-component, en dat maakt $T_{zz}$ eenvoudig. Integreer daarna over ringen met straal $s$ en breedte $ds$.
+
+</Hint>
+
+<Answer id="p1-f" label="$F_z =$" expr="q^2/(16*pi*eps0*d^2)"
+  vars={{ q: [0.5, 2], d: [0.5, 2], eps0: [0.5, 2] }}
+  names={{ q: "q", d: "d", eps0: "\\varepsilon_0" }}
+  mistakes={[
+    { expr: "-q^2/(16*pi*eps0*d^2)", hint: "Controleer het teken van de normaal. Het gebied boven het vlak heeft op het vlak zijn naar buiten gerichte normaal langs −z, en T_zz is daar negatief, dus de kracht wijst langs +z: de ladingen stoten elkaar af." },
+    { expr: "q^2/(8*pi*eps0*d^2)", hint: "Dat is twee keer het goede antwoord. T_zz op het vlak is −ε₀E²/2, niet −ε₀E²: met E langs het vlak is E_z E_z nul en blijft alleen de term −½δ_zz E² over." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De impuls stroomt door het vlak tussen de ladingen. Omdat daar $E_z = 0$, is $T_{zz}$ gewoon min de helft van $\varepsilon_0 E^2$.
+
+<Step title="De spanning op het vlak">
+
+Er is geen magnetisch veld. Op het vlak is $E_z = 0$, dus
+
+<Formula label="De $zz$-component op het middenvlak" tex="T_{zz} = \varepsilon_0\left(E_z^2 - \frac12\,E^2\right) = -\frac{\varepsilon_0}{2}\,E^2" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+Met $\hat n = -\hat z$ is $F_z = \int T_{zj}n_j\,da = -\int T_{zz}\,da = +\frac{\varepsilon_0}{2}\int E^2\,da$.
+
+</Step>
+
+<Step title="De integraal">
+
+Met $da = 2\pi s\,ds$ en het veld van onderdeel (a):
+
+<Formula label="De kracht op de bovenste lading" tex="F_z = \frac{\varepsilon_0}{2}\left(\frac{q}{2\pi\varepsilon_0}\right)^2 2\pi\int_0^\infty \frac{s^3\,ds}{\left(s^2 + d^2\right)^3} = \frac{q^2}{4\pi\varepsilon_0}\cdot\frac{1}{4d^2} = \frac{q^2}{16\pi\varepsilon_0 d^2}" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+De integraal is $1/(4d^2)$: neem $x = s^2 + d^2$, dan is $s^3\,ds = \frac12(x - d^2)\,dx$, en $\frac12\int_{d^2}^\infty (x - d^2)x^{-3}\,dx = \frac12\left(\frac{1}{d^2} - \frac{1}{2d^2}\right)$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dit is de wet van Coulomb (Coulomb's law), $q^2/(4\pi\varepsilon_0(2d)^2)$, voor twee ladingen op afstand $2d$ van elkaar, en de kracht wijst langs $+z$: ze stoten elkaar af. De spanningstensor heeft nooit naar de ladingen zelf gekeken, alleen naar het veld op een vlak ertussen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Maak nu de onderste lading $-q$, en houd $+q$ bij $z = +d$. Bepaal de $z$-component van de kracht op de bovenste lading, weer uit de spanningstensor op het vlak $z = 0$.
+
+<Hint>
+
+Tel de twee velden weer op. Deze keer heffen de componenten langs het vlak elkaar op, en het veld op het vlak ligt langs $z$. Wat is $T_{zz}$ dan?
+
+</Hint>
+
+<Answer id="p1-fopp" label="$F_z =$" expr="-q^2/(16*pi*eps0*d^2)"
+  vars={{ q: [0.5, 2], d: [0.5, 2], eps0: [0.5, 2] }}
+  names={{ q: "q", d: "d", eps0: "\\varepsilon_0" }}
+  mistakes={[
+    { expr: "q^2/(16*pi*eps0*d^2)", hint: "Met het veld langs z op het vlak is T_zz = ε₀(E_z² − ½E_z²) = +ε₀E²/2 positief: een trekspanning, geen druk. Met de normaal −z wijst de kracht op de bovenste lading omlaag, naar de andere lading toe." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bij tegengestelde ladingen gaat het veld loodrecht door het vlak. De veldlijnen trekken de twee kanten dan naar elkaar toe, zoals gespannen snaren.
+
+<Step title="Het veld op het vlak">
+
+De lading $+q$ bij $z = d$ geeft $\frac{q}{4\pi\varepsilon_0}\frac{(s, 0, -d)}{(s^2 + d^2)^{3/2}}$, en $-q$ bij $z = -d$ geeft $-\frac{q}{4\pi\varepsilon_0}\frac{(s, 0, d)}{(s^2 + d^2)^{3/2}}$. De som is
+
+<Formula label="Het veld op het middenvlak, tegengestelde ladingen" tex="\vec E = -\frac{q}{2\pi\varepsilon_0}\,\frac{d}{\left(s^2 + d^2\right)^{3/2}}\,\hat z" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De kracht">
+
+Nu is $T_{zz} = \varepsilon_0(E_z^2 - \frac12 E_z^2) = +\frac{\varepsilon_0}{2}E^2$, en $F_z = -\int T_{zz}\,da$:
+
+<Formula label="De kracht op de bovenste lading, tegengestelde ladingen" tex="F_z = -\frac{\varepsilon_0}{2}\left(\frac{q\,d}{2\pi\varepsilon_0}\right)^2 2\pi\int_0^\infty \frac{s\,ds}{\left(s^2 + d^2\right)^3} = -\frac{q^2 d^2}{4\pi\varepsilon_0}\cdot\frac{1}{4d^4} = -\frac{q^2}{16\pi\varepsilon_0 d^2}" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Weer de wet van Coulomb voor de afstand $2d$, nu aantrekkend. Langs een veldlijn is de spanningstensor een trekspanning (tension) $\frac{\varepsilon_0}{2}E^2$; dwars op de veldlijnen is hij een druk van dezelfde grootte. Onderdeel (b) gebruikte de druk, onderdeel (c) de trekspanning.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Impuls opgeslagen in een plaatcondensator in een homogeen magnetisch veld (onze eigen opgave)" points={15} mit="Problem 2">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "Momentum storage in a parallel-plate capacitor in a uniform magnetic field". De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp.
+
+Velden dragen impuls mee. De dichtheid ervan is de Poyntingvector gedeeld door $c^2$:
+
+<Formula label="De impulsdichtheid van de velden" tex="\vec{\mathcal P}_{\text{EM}} = \frac{1}{c^2}\,\vec S = \varepsilon_0\,\vec E \times \vec B" cite="reading1" at="slide 12, eq. (25)" />
+
+(de tweede vorm gebruikt $\vec S = \vec E \times \vec B/\mu_0$ en $\mu_0\varepsilon_0 = 1/c^2$). Een plaatcondensator (parallel-plate capacitor) heeft platen met oppervlakte $A$, op een afstand $d$ van elkaar, met $A$ zo groot vergeleken met $d^2$ dat de randen verwaarloosd kunnen worden. De onderste plaat, bij $z = 0$, draagt de lading $+Q$ en de bovenste plaat, bij $z = d$, de lading $-Q$. De condensator staat in een homogeen magnetisch veld $\vec B = B\,\hat x$, evenwijdig aan de platen, dat gemaakt wordt door een magneet ver weg.
+
+<Part label="a" points={5}>
+
+Bepaal de totale impuls in de velden tussen de platen: de richting ervan, en de $y$-component uitgedrukt in $Q$, $B$ en $d$. Vul daarna getallen in: platen met oppervlakte $A = 0.0100$ m² op een afstand $d = 1.00$ mm van elkaar, opgeladen tot $V = 1.00$ kV, in een veld $B = 2.00$ T. Geef de impuls in eenheden van $10^{-10}$ kg m/s.
+
+<Hint>
+
+Tussen de platen is $\vec E = (\sigma/\varepsilon_0)\,\hat z$ met $\sigma = Q/A$. Reken $\hat z \times \hat x$ uit, en vermenigvuldig de dichtheid met het volume $A\,d$.
+
+</Hint>
+
+<Answer id="p2-p" label="$\mathcal P_y =$" expr="Q*B*d"
+  vars={{ Q: [0.5, 2], B: [0.5, 2], d: [0.5, 2] }}
+  names={{ Q: "Q", B: "B", d: "d" }}
+  mistakes={[
+    { expr: "-Q*B*d", hint: "Controleer de richting: E wijst van de positieve onderste plaat naar de negatieve bovenste, langs +z, en ẑ × x̂ = +ŷ." }
+  ]} />
+
+<Answer id="p2-num" scale="1e-10" label="$\mathcal P_y$ in eenheden van $10^{-10}$ kg m/s:" value="1.771" tolerance="1%" calc="p2-num" />
+
+<Solution>
+
+**Het idee.** De velden zijn homogeen tussen de platen en nul erbuiten, dus de impuls is de dichtheid maal het volume.
+
+<Step title="De impuls">
+
+$\vec E = \frac{Q}{\varepsilon_0 A}\,\hat z$, dus $\varepsilon_0\,\vec E \times \vec B = \frac{Q B}{A}\,(\hat z \times \hat x) = \frac{QB}{A}\,\hat y$. Maal het volume $A\,d$:
+
+<Formula label="De impuls die in de condensator opgeslagen is" tex="\vec{\mathcal P} = Q\,B\,d\;\hat y" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+De oppervlakte is weggevallen.
+
+</Step>
+
+<Step title="De getallen">
+
+$Q = CV = \varepsilon_0 A V/d = 8.854\times10^{-12} \times 0.0100 \times 1000/0.00100 = 8.854\times10^{-8}$ C, en
+
+<Formula label="De opgeslagen impuls in getallen" tex="\mathcal P_y = Q\,B\,d = 8.854\times10^{-8} \times 2.00 \times 1.00\times10^{-3}\ \text{kg m/s} = 1.771\times10^{-10}\ \text{kg m/s}" cite="mit" at="Problem 2, p. 1 (our own numbers)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: C T m = C (kg/(C s)) m = kg m/s, een impuls. Hetzelfde getal volgt uit $\varepsilon_0 E B$ maal het volume: $8.854\times10^{-12} \times 10^6 \times 2.00 \times 10^{-5} = 1.771\times10^{-10}$ kg m/s.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Nu worden de platen verbonden door een dunne draad met weerstand die recht langs $z$ van de ene plaat naar de andere loopt, binnen de condensator. Wat is, terwijl de stroom $I$ loopt, de $y$-component van de magnetische kracht op de draad? Toon aan dat de totale stoot (impulse) op de draad, tegen de tijd dat de condensator leeg is, gelijk is aan de impuls die in de velden opgeslagen was.
+
+<Hint>
+
+De kracht op een rechte draad is $I\,\vec L \times \vec B$. Welke kant op loopt de stroom, van welke plaat naar welke?
+
+</Hint>
+
+<Answer id="p2-f" label="$F_y =$" expr="I*B*d"
+  vars={{ I: [0.5, 2], B: [0.5, 2], d: [0.5, 2] }}
+  names={{ I: "I", B: "B", d: "d" }}
+  mistakes={[
+    { expr: "-I*B*d", hint: "De stroom loopt van de positieve plaat bij z = 0 naar de negatieve bij z = d, langs +z, en ẑ × x̂ = +ŷ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De ontladingsstroom gaat dwars door het magnetisch veld, dus de draad wordt opzij geduwd. Opgeteld over de ontlading voert die duw precies de impuls af die de velden verliezen.
+
+<Step title="De kracht">
+
+De stroom loopt van $+Q$ naar $-Q$, langs $+\hat z$, over de lengte $d$:
+
+<Formula label="De kracht op de draad" tex="\vec F = I\,d\,\hat z \times B\,\hat x = I\,B\,d\;\hat y" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De stoot">
+
+Met $I = -dQ/dt$ is de stoot $\int F_y\,dt = B\,d\int I\,dt = Q\,B\,d$, omdat de hele lading door de draad gestroomd is. Hij wijst langs $+\hat y$, zoals de opgeslagen impuls van onderdeel (a). Terwijl de lading wegvloeit, gaan $\vec E$ en daarmee de impuls van het veld naar nul, en de condensator met zijn draad krijgt dezelfde impuls.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Hoe snel de condensator geleegd wordt, maakt niet uit: een grote stroom gedurende korte tijd en een kleine stroom gedurende lange tijd geven dezelfde $\int I\,dt = Q$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Ga terug naar de geladen condensator, zonder draad. Deze keer wordt de magneet uitgeschakeld: $B$ neemt langzaam af van zijn waarde tot nul. Het veranderende veld induceert een elektrisch veld, dat op de ladingen van de platen duwt. Welke totale stoot krijgt de condensator?
+
+<Hint>
+
+De inductiewet van Faraday (Faraday's law) met $\vec B = B(t)\,\hat x$: probeer een geïnduceerd veld $E_y(z)$ dat alleen van $z$ afhangt. Zijn rotatie heeft een $x$-component $-\partial E_y/\partial z$.
+
+</Hint>
+
+<Hint>
+
+Alleen het verschil $E_y(0) - E_y(d)$ doet ertoe voor de resulterende kracht op $+Q$ bij $z = 0$ en $-Q$ bij $z = d$.
+
+</Hint>
+
+<Answer id="p2-off" label="De stoot op de condensator is" choices={["nul: er loopt geen stroom, dus er is geen kracht op de condensator", "Q d B langs +ŷ, de impuls die in het veld opgeslagen was", "Q d B langs −ŷ, tegengesteld aan de opgeslagen impuls", "de helft van de opgeslagen impuls; de rest blijft in het veld"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Hoe de impuls van het veld ook verdwijnt, dezelfde impuls moet in de materie terechtkomen. Hier levert het geïnduceerde elektrische veld hem af.
+
+<Step title="Het geïnduceerde veld">
+
+$\nabla \times \vec E = -\partial\vec B/\partial t$ heeft de $x$-component $-\partial E_y/\partial z = -\dot B$, dus $E_y = \dot B\,z + \text{const}$. (Andere geïnduceerde velden zijn mogelijk, maar voor elk veld dat niet verandert langs $y$ legt de inductiewet van Faraday, op een rechthoek in het $yz$-vlak met zijden bij $z = 0$ en $z = d$, het verschil $E_y(0) - E_y(d) = -\dot B\,d$ vast, en alleen dit verschil komt voor in de kracht op de platen.)
+
+</Step>
+
+<Step title="De stoot">
+
+De resulterende kracht op de platen is
+
+<Formula label="De kracht terwijl het veld verandert" tex="F_y = Q\,E_y(0) - Q\,E_y(d) = -Q\,\dot B\,d" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+en over het uitschakelen is $\int F_y\,dt = -Q\,d\,\Delta B = Q\,B\,d$, omdat $\Delta B = -B$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Weer $Q\,B\,d$ langs $+\hat y$, de impuls van onderdeel (a). In onderdelen (b) en (c) verdwijnen de velden op verschillende manieren, via $\vec E$ en via $\vec B$, en beide keren krijgt de materie wat de velden bevatten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Impulsmoment en een draaiende bolschil met lading" points={25} mit="Problem 3">
+
+Een lading $Q$ is gelijkmatig verdeeld over een boloppervlak met straal $R$, dat om de $z$-as draait met hoeksnelheid (angular velocity) $\omega$.
+
+<Part label="a" points={4}>
+
+Schrijf het magnetisch veld binnen en buiten de bol op, en het elektrostatische veld binnen en buiten. (MIT zegt dat je ze uit een boek, de aantekeningen of eerder huiswerk mag overnemen.) In de vakken: het magnetisch dipoolmoment (magnetic dipole moment) $m$ van de draaiende bolschil (dit vak is onze toevoeging, een stap naar het veld buiten), en de grootte van het magnetisch veld binnenin.
+
+<Hint>
+
+De oppervlaktestroom (surface current) is $\vec K = \sigma\,\vec v$ met $\sigma = Q/4\pi R^2$ en $\vec v = \omega R\sin\theta\,\hat\phi$. Zijn dipoolmoment is $\frac12\int\vec r \times \vec K\,da$.
+
+</Hint>
+
+<Hint>
+
+Probeer buiten een zuiver dipoolveld en binnenin een homogeen veld. De normale component van $\vec B$ moet aan beide kanten van de schil dezelfde zijn.
+
+</Hint>
+
+<Answer id="p3-m" label="$m =$" expr="Q*w*R^2/3"
+  vars={{ Q: [0.5, 2], w: [0.5, 2], R: [0.5, 2] }}
+  names={{ Q: "Q", w: "\\omega", R: "R" }}
+  mistakes={[
+    { expr: "Q*w*R^2/5", hint: "Dat is het moment van een gelijkmatig geladen massieve bol. Op een schil zit alle lading op de straal R, dus ze draagt meer bij." },
+    { expr: "Q*w*R^2/2", hint: "Dat zou het moment zijn als alle lading langs de evenaar rondging. Op de bol zit veel ervan dichter bij de as, op R sin θ." }
+  ]} />
+
+<Answer id="p3-bin" label="$B_{\text{in}} =$" expr="mu0*Q*w/(6*pi*R)"
+  vars={{ mu0: [0.5, 2], Q: [0.5, 2], w: [0.5, 2], R: [0.5, 2] }}
+  names={{ mu0: "\\mu_0", Q: "Q", w: "\\omega", R: "R" }}
+  mistakes={[
+    { expr: "mu0*Q*w/(4*pi*R)", hint: "Dat is het veld in het middelpunt van een ring met straal R die alle lading langs de evenaar ronddraagt, met de stroom Qω/2π. De lading van de schil is verspreid naar de polen toe." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een draaiende bolschil is een stel stroomlussen waarvan het veld buiten precies dat van een dipool is en binnenin homogeen. De twee hangen samen via de randvoorwaarden (boundary conditions) bij de schil.
+
+<Step title="Het dipoolmoment">
+
+Met $\vec K = \sigma\omega R\sin\theta\,\hat\phi$ en $\vec r \times \hat\phi = -R\,\hat\theta$ op de schil is de $z$-component van $\vec r \times \vec K$ gelijk aan $\sigma\omega R^2\sin^2\theta$. Dus
+
+<Formula label="Het moment van de draaiende bolschil" tex="m = \frac12\,\sigma\omega R^4\int\sin^2\theta\,d\Omega = \frac12\,\sigma\omega R^4\cdot\frac{8\pi}{3} = \frac{Q\,\omega R^2}{3}" cite="reading2" at="p. 4 (boxed), m = ½ ∫ r × J d³x, applied by us to the shell" />
+
+langs $\hat z$.
+
+</Step>
+
+<Step title="Het magnetisch veld">
+
+Buiten is het veld dat van de dipool,
+
+<Formula label="Het veld buiten de bolschil" tex="\vec B_{\text{out}} = \frac{\mu_0}{4\pi}\,\frac{3(\vec m \cdot \hat r)\hat r - \vec m}{r^3} = \frac{\mu_0 m}{4\pi r^3}\left(2\cos\theta\,\hat r + \sin\theta\,\hat\theta\right)" cite="reading2" at="p. 7 (boxed; the spherical components are ours)" />
+
+en binnenin is het homogeen, $\vec B_{\text{in}} = B_{\text{in}}\,\hat z$. De radiale component moet bij $r = R$ continu zijn: $\mu_0 m\cos\theta/(2\pi R^3) = B_{\text{in}}\cos\theta$, dus
+
+<Formula label="Het veld binnen de bolschil" tex="\vec B_{\text{in}} = \frac{\mu_0 m}{2\pi R^3}\,\hat z = \frac{\mu_0 Q\,\omega}{6\pi R}\,\hat z" cite="mit" at="Problem 3(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Het elektrisch veld">
+
+Volgens de wet van Gauss (Gauss's law) is het veld van een gelijkmatig geladen bolschil $\vec E = 0$ binnenin en $\vec E = \frac{Q}{4\pi\varepsilon_0 r^2}\,\hat r$ buiten. De draaiing verandert het niet.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het tangentiële veld moet over een stroomlaag (current sheet) een sprong $\mu_0 K$ maken. Bij $r = R$ zijn de $\hat\theta$-componenten $\frac{\mu_0 m}{4\pi R^3}\sin\theta$ buiten en $-B_{\text{in}}\sin\theta$ binnen (omdat $\hat z = \cos\theta\,\hat r - \sin\theta\,\hat\theta$), een sprong van $\frac{3\mu_0 m}{4\pi R^3}\sin\theta = \mu_0\sigma\omega R\sin\theta = \mu_0 K$. Beide velden hebben ook een divergentie nul en een rotatie nul buiten de schil, dus ze zijn de oplossing.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Laat de draaiing nu versnellen of vertragen, $\dot\omega \neq 0$, langzaam genoeg dat de velden van onderdeel (a) op elk moment nog gelden (een aanname die wij toevoegen; het blad laat haar onuitgesproken). Bepaal het geïnduceerde elektrische veld (van Faraday) op het oppervlak van de bol als functie van $\theta$, en het krachtmoment (torque) dat het op de bol uitoefent.
+
+<Hint>
+
+Neem een breedtecirkel (circle of latitude) op de bol, met straal $R\sin\theta$, en de vlakke schijf die hij begrenst. De schijf ligt binnen de bol, waar het veld homogeen is.
+
+</Hint>
+
+<Hint>
+
+De lading op een bolzone (band) is $\sigma\,2\pi R^2\sin\theta\,d\theta$, en haar arm (lever arm) ten opzichte van de as is $R\sin\theta$.
+
+</Hint>
+
+<Answer id="p3-ephi" label="$E_\phi =$" expr="-mu0*Q*wd*sin(th)/(12*pi)"
+  vars={{ mu0: [0.5, 2], Q: [0.5, 2], wd: [0.5, 2], th: [0.3, 1.3] }}
+  names={{ mu0: "\\mu_0", Q: "Q", wd: "\\dot\\omega", th: "\\theta" }}
+  mistakes={[
+    { expr: "mu0*Q*wd*sin(th)/(12*pi)", hint: "Controleer het teken met de wet van Lenz: als de draaiing versnelt, werkt het geïnduceerde veld de verandering tegen, dus het duwt de ladingen achteruit, tegen φ̂ in." }
+  ]} />
+
+<Answer id="p3-tau" label="$\tau_z =$" expr="-mu0*Q^2*R*wd/(18*pi)"
+  vars={{ mu0: [0.5, 2], Q: [0.5, 2], R: [0.5, 2], wd: [0.5, 2] }}
+  names={{ mu0: "\\mu_0", Q: "Q", R: "R", wd: "\\dot\\omega" }}
+  mistakes={[
+    { expr: "-mu0*Q^2*R*wd/48", hint: "Dat gebruikt overal R als arm. De afstand van een punt op de bol tot de as is R sin θ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een veranderend homogeen veld binnen de bol induceert een rondgaand elektrisch veld. Op het geladen oppervlak werkt het de verandering van de draaiing tegen.
+
+<Step title="Het geïnduceerde veld">
+
+Wegens de symmetrie is $\vec E = E_\phi\,\hat\phi$. Rond de breedtecirkel geeft de inductiewet van Faraday, met de flux van het homogene binnenveld door de vlakke schijf met straal $R\sin\theta$,
+
+<Formula label="De inductiewet van Faraday op een breedtecirkel" tex="E_\phi\,2\pi R\sin\theta = -\frac{d}{dt}\left(B_{\text{in}}\,\pi R^2\sin^2\theta\right) = -\frac{\mu_0 Q\,\dot\omega}{6\pi R}\,\pi R^2\sin^2\theta" cite="mit" at="Problem 3(b), p. 1 (our own solution)" />
+
+dus
+
+<Formula label="Het geïnduceerde veld op het oppervlak" tex="E_\phi = -\frac{\mu_0 Q\,\dot\omega}{12\pi}\,\sin\theta" cite="mit" at="Problem 3(b), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Het krachtmoment">
+
+Elke bolzone met lading $dq = \sigma\,2\pi R^2\sin\theta\,d\theta$ voelt de kracht $E_\phi\,dq$ langs $\hat\phi$, met de arm $R\sin\theta$:
+
+<Formula label="Het krachtmoment van het geïnduceerde veld" tex="\tau_z = \int_0^\pi R\sin\theta\,E_\phi\,\sigma\,2\pi R^2\sin\theta\,d\theta = -\frac{\mu_0 Q\,\dot\omega}{12\pi}\,\frac{Q}{4\pi R^2}\,2\pi R^3\int_0^\pi\sin^3\theta\,d\theta = -\frac{\mu_0 Q^2 R}{18\pi}\,\dot\omega" cite="mit" at="Problem 3(b), p. 1 (our own solution)" />
+
+met $\int_0^\pi\sin^3\theta\,d\theta = 4/3$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Binnen de bol is $\vec E = -\partial\vec A/\partial t$ met $\vec A = \frac12\vec B_{\text{in}} \times \vec r$, waarvan de $\phi$-component aan het oppervlak $\frac12 B_{\text{in}}R\sin\theta$ is; de tijdsafgeleide daarvan geeft dezelfde $E_\phi$. Eenheden: $\mu_0 Q^2/R = (Q^2/\varepsilon_0 R)/c^2$ is een energie gedeeld door $c^2$, een massa, dus $\mu_0 Q^2 R$ is een massa maal een lengte in het kwadraat, kg m², en maal $\dot\omega$ is het een krachtmoment.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+De bol heeft het mechanische traagheidsmoment (moment of inertia) $I$ ten opzichte van de $z$-as. Toon aan dat een uitwendig krachtmoment $\vec\tau$ hem een hoekversnelling (angular acceleration) geeft alsof hij door de magnetische effecten een extra traagheidsmoment $I_{\text{mag}}$ had, en bepaal $I_{\text{mag}}$.
+
+<Hint>
+
+Schrijf de bewegingsvergelijking van de draaiing op met beide krachtmomenten, het uitwendige en dat van onderdeel (b).
+
+</Hint>
+
+<Answer id="p3-imag" label="$I_{\text{mag}} =$" expr="mu0*Q^2*R/(18*pi)"
+  vars={{ mu0: [0.5, 2], Q: [0.5, 2], R: [0.5, 2] }}
+  names={{ mu0: "\\mu_0", Q: "Q", R: "R" }}
+  mistakes={[
+    { expr: "-mu0*Q^2*R/(18*pi)", hint: "Het geïnduceerde krachtmoment werkt de verandering van de draaiing tegen, dus het maakt de bol moeilijker op gang te brengen: het extra traagheidsmoment is positief." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het geïnduceerde krachtmoment is evenredig met $\dot\omega$ en werkt het tegen, precies zoals traagheid doet.
+
+<Step title="De bewegingsvergelijking">
+
+<Formula label="De draaiing met het geïnduceerde krachtmoment" tex="I\,\dot\omega = \tau_z^{\text{ext}} - \frac{\mu_0 Q^2 R}{18\pi}\,\dot\omega \quad\Longrightarrow\quad \tau_z^{\text{ext}} = \left(I + I_{\text{mag}}\right)\dot\omega, \qquad I_{\text{mag}} = \frac{\mu_0 Q^2 R}{18\pi}" cite="mit" at="Problem 3(c), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$I_{\text{mag}}$ hangt niet af van $\omega$ of van de mechanische $I$, alleen van de lading en de grootte, en het groeit als $Q^2$: het teken van de lading doet er niet toe. Onderdelen (d) en (e) controleren het nog twee keer.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Vanaf nu is $\omega$ weer constant. Bepaal de energie die in het magnetisch veld opgeslagen is. Toon aan dat twee derde ervan binnen de bol zit en een derde erbuiten, en dat het totaal gelijk is aan $\frac12 I_{\text{mag}}\,\omega^2$.
+
+<Hint>
+
+De energiedichtheid van een magnetisch veld is $B^2/2\mu_0$. Binnenin is het veld homogeen. Buiten heeft $B^2$ de hoekfactor $3\cos^2\theta + 1$; integreer die eerst over de richtingen.
+
+</Hint>
+
+<Answer id="p3-u" label="$U_{\text{mag}} =$" expr="mu0*Q^2*w^2*R/(36*pi)"
+  vars={{ mu0: [0.5, 2], Q: [0.5, 2], w: [0.5, 2], R: [0.5, 2] }}
+  names={{ mu0: "\\mu_0", Q: "Q", w: "\\omega", R: "R" }}
+  mistakes={[
+    { expr: "mu0*Q^2*w^2*R/(54*pi)", hint: "Dat is alleen de energie binnen de bol, twee derde van het geheel. Het dipoolveld buiten bevat de rest." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De energie is de integraal van $B^2/2\mu_0$; het homogene veld binnen en de dipool buiten zijn elk eenvoudig te integreren.
+
+<Step title="Binnenin">
+
+<Formula label="De energie binnenin" tex="U_{\text{in}} = \frac{B_{\text{in}}^2}{2\mu_0}\cdot\frac43\pi R^3 = \frac{1}{2\mu_0}\left(\frac{\mu_0 Q\,\omega}{6\pi R}\right)^2\frac{4\pi R^3}{3} = \frac{\mu_0 Q^2\omega^2 R}{54\pi}" cite="mit" at="Problem 3(d), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Buiten">
+
+$B_{\text{out}}^2 = \left(\frac{\mu_0 m}{4\pi r^3}\right)^2(4\cos^2\theta + \sin^2\theta) = \left(\frac{\mu_0 m}{4\pi r^3}\right)^2(3\cos^2\theta + 1)$, en $\int(3\cos^2\theta + 1)\,d\Omega = 4\pi + 4\pi = 8\pi$. Met $\int_R^\infty r^{-6}\,r^2\,dr = 1/3R^3$:
+
+<Formula label="De energie buiten" tex="U_{\text{out}} = \frac{1}{2\mu_0}\left(\frac{\mu_0 m}{4\pi}\right)^2\frac{8\pi}{3R^3} = \frac{\mu_0 m^2}{12\pi R^3} = \frac{\mu_0 Q^2\omega^2 R}{108\pi}" cite="mit" at="Problem 3(d), p. 1 (our own solution)" />
+
+met $m = Q\omega R^2/3$. Dat is de helft van $U_{\text{in}}$: binnenin zit twee derde, buiten een derde.
+
+</Step>
+
+<Step title="Het totaal">
+
+<Formula label="De totale magnetische energie" tex="U_{\text{mag}} = \frac{\mu_0 Q^2\omega^2 R}{54\pi} + \frac{\mu_0 Q^2\omega^2 R}{108\pi} = \frac{\mu_0 Q^2\omega^2 R}{36\pi} = \frac12\cdot\frac{\mu_0 Q^2 R}{18\pi}\,\omega^2 = \frac12\,I_{\text{mag}}\,\omega^2" cite="mit" at="Problem 3(d), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De overeenkomst is behoud van energie: terwijl de bol op gang komt, verricht het uitwendige krachtmoment de arbeid $\int\tau^{\text{ext}}\omega\,dt$, en het deel $\int I_{\text{mag}}\dot\omega\,\omega\,dt = \frac12 I_{\text{mag}}\omega^2$ daarvan gaat naar het magnetisch veld.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={5}>
+
+Bepaal het impulsmoment dat in de velden opgeslagen is, met de impulsdichtheid (momentum density) $\varepsilon_0\,\vec E \times \vec B$ van Opgave 2. Leg uit waarom het langs $z$ wijst, en controleer dat de grootte ervan $I_{\text{mag}}\,\omega$ is.
+
+<Hint>
+
+Binnen de bol is $\vec E = 0$, dus alleen het gebied buiten de bol telt. Daar is $\hat r \times \hat\theta = \hat\phi$, en de impulsmomentdichtheid is $\vec r \times (\varepsilon_0\,\vec E \times \vec B)$.
+
+</Hint>
+
+<Hint>
+
+$\vec r \times \hat\phi = -r\,\hat\theta$, en de $z$-component van $\hat\theta$ is $-\sin\theta$.
+
+</Hint>
+
+<Answer id="p3-l" label="$L_z =$" expr="mu0*Q^2*w*R/(18*pi)"
+  vars={{ mu0: [0.5, 2], Q: [0.5, 2], w: [0.5, 2], R: [0.5, 2] }}
+  names={{ mu0: "\\mu_0", Q: "Q", w: "\\omega", R: "R" }}
+  mistakes={[
+    { expr: "mu0*Q^2*w*R/48", hint: "Dat telt de groottes van de impulsmomentdichtheid op. Elk wijst langs −θ̂, en alleen de z-component, een fractie sin θ, blijft over als je over de richtingen rond de as optelt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Buiten staat het radiale elektrische veld dwars op het $\hat\theta$-deel van het dipoolveld, dus de impuls stroomt rond de as, en die rondstroming draagt impulsmoment.
+
+<Step title="De impulsdichtheid">
+
+Met $E = Q/(4\pi\varepsilon_0 r^2)$ langs $\hat r$ en de $\hat\theta$-component van $\vec B_{\text{out}}$ uit onderdeel (a):
+
+<Formula label="De impulsdichtheid buiten" tex="\varepsilon_0\,\vec E \times \vec B = \varepsilon_0\,\frac{Q}{4\pi\varepsilon_0 r^2}\,\frac{\mu_0 m\sin\theta}{4\pi r^3}\,\hat\phi = \frac{\mu_0 m\,Q\sin\theta}{16\pi^2 r^5}\,\hat\phi" cite="mit" at="Problem 3(e), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Het impulsmoment">
+
+$\vec r \times \hat\phi = -r\,\hat\theta$, met de $z$-component $r\sin\theta$. Dus
+
+<Formula label="Het impulsmoment van de velden" tex="L_z = \int_R^\infty\!\!\int\frac{\mu_0 m\,Q\sin^2\theta}{16\pi^2 r^4}\,r^2\,dr\,d\Omega = \frac{\mu_0 m\,Q}{16\pi^2}\cdot\frac1R\cdot\frac{8\pi}{3} = \frac{\mu_0 m\,Q}{6\pi R} = \frac{\mu_0 Q^2\omega R}{18\pi}" cite="mit" at="Problem 3(e), p. 1 (our own solution)" />
+
+en dat is $I_{\text{mag}}\,\omega$.
+
+</Step>
+
+<Step title="Waarom langs $z$">
+
+De velden veranderen niet bij een draaiing om de $z$-as, en het totale impulsmoment dus ook niet. Een component langs $x$ of $y$ zou een richting in het $xy$-vlak aanwijzen en zou met zo'n draaiing meedraaien, dus die moet nul zijn. In de integraal zie je dat aan de componenten van $\hat\theta$ langs $x$ en $y$, die evenredig zijn met $\cos\phi$ en $\sin\phi$ en rond de as gemiddeld nul zijn.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Terwijl de bol op gang komt, haalt het geïnduceerde krachtmoment van onderdeel (b), $-I_{\text{mag}}\dot\omega$, impulsmoment uit de bol in het tempo waarin de velden het krijgen, $I_{\text{mag}}\dot\omega$. Het totale impulsmoment van bol en velden groeit alleen door het uitwendige krachtmoment.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De druk van zonlicht (onze eigen opgave)" points={10} mit="Problem 4">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "The pressure of sunlight", met een opmerking die we hieronder overnemen. De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp.
+
+Licht dat loodrecht op een oppervlak valt, duwt erop. Als het oppervlak het licht absorbeert, is de druk de intensiteit (intensity) gedeeld door $c$; als het het licht weerkaatst, twee keer zoveel:
+
+<Formula label="De stralingsdruk" tex="P = \frac{I}{c}\ \ (\text{volledige absorptie}), \qquad P = \frac{2I}{c}\ \ (\text{volledige reflectie})" cite="mit802-ch13" at="Eqs. (13.7.4) and (13.7.5), p. 21" />
+
+Buiten de atmosfeer, op de gemiddelde afstand van de Aarde tot de Zon, heeft zonlicht de intensiteit $I = 1361$ W/m² (de huidige waarde op het Earth Fact Sheet van NASA).
+
+<Part label="a" points={4}>
+
+Welke druk oefent zonlicht uit op een zwart oppervlak dat naar de Zon gericht is, buiten de atmosfeer? Geef hem in μPa.
+
+<Hint>
+
+Deel de intensiteit door $c$, en reken pascal om naar micropascal.
+
+</Hint>
+
+<Answer id="p4-abs" label="$P$ in μPa:" value="4.540" tolerance="1%" calc="p4-abs" />
+
+<Solution>
+
+**Het idee.** Het licht brengt per oppervlakte-eenheid per seconde de impuls $I/c$ aan, en het zwarte oppervlak houdt die.
+
+<Step title="Het getal">
+
+<Formula label="De druk van zonlicht op een zwart oppervlak" tex="P = \frac{I}{c} = \frac{1361}{2.998\times10^8}\ \text{Pa} = 4.540\times10^{-6}\ \text{Pa} = 4.540\ \mu\text{Pa}" cite="mit" at="Problem 4, p. 2 (our own numbers)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: (W/m²)/(m/s) = J/m³ = N/m², een druk. De luchtdruk op zeeniveau is $1.013\times10^5$ Pa, dus dit is ongeveer $4.5\times10^{-11}$ daarvan.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Wat is de druk op een ideale spiegel die naar de Zon gericht is? Geef hem in μPa.
+
+<Hint>
+
+Het weerkaatste licht vertrekt met omgekeerde impuls.
+
+</Hint>
+
+<Answer id="p4-ref" label="$P$ in μPa:" value="9.080" tolerance="1%" calc="p4-ref" />
+
+<Solution>
+
+**Het idee.** De spiegel keert de impuls van het licht om, dus hij krijgt twee keer de impuls die hij bij absorptie zou krijgen.
+
+<Step title="Het getal">
+
+$P = 2I/c = 2 \times 4.540$ μPa $= 9.080$ μPa.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dit is de grootste druk die zonlicht kan uitoefenen op een vlak oppervlak dat ernaar gericht is: een gedeeltelijk weerkaatsend oppervlak krijgt een druk tussen 4,54 en 9,08 μPa.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+MIT voegt eraan toe dat de energiestroom van zonlicht eigenlijk heel groot is, hoewel de druk heel klein is. Om beide te zien, behandel je de Aarde als een zwarte schijf met straal $R_\oplus = 6371$ km (de gemiddelde straal volgens NASA) die naar de Zon gericht is. Welke kracht oefent zonlicht erop uit? Geef die in eenheden van $10^8$ N. Hoeveel vermogen vangt de Aarde op?
+
+<Hint>
+
+De oppervlakte van de schijf is $\pi R_\oplus^2$. Vermenigvuldig die met de druk van onderdeel (a), en met de intensiteit voor het vermogen.
+
+</Hint>
+
+<Answer id="p4-earth" scale="1e8" label="Kracht in eenheden van $10^8$ N:" value="5.789" tolerance="1%" calc="p4-earth" />
+
+<Solution>
+
+**Het idee.** De impulsstroomdichtheid (momentum flux) van licht is zijn energiestroomdichtheid gedeeld door $c$. Delen door een snelheid zo groot als $c$ maakt van een grote energiestroom een kleine duw.
+
+<Step title="De getallen">
+
+De oppervlakte van de schijf is $\pi(6.371\times10^6)^2 = 1.275\times10^{14}$ m², dus
+
+<Formula label="De kracht en het vermogen van zonlicht op de Aarde" tex="F = \frac{I}{c}\,\pi R_\oplus^2 = 4.540\times10^{-6} \times 1.275\times10^{14}\ \text{N} = 5.789\times10^8\ \text{N}, \qquad I\,\pi R_\oplus^2 = 1.735\times10^{17}\ \text{W}" cite="mit" at="Problem 4, p. 2 (our own numbers)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$F\,c$ geeft het vermogen terug: $5.789\times10^8 \times 2.998\times10^8 = 1.735\times10^{17}$ W. Het vermogen is enorm; de kracht is in newton weliswaar groot, maar verdeeld over een heel halfrond van de planeet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="De spanningstensor van Maxwell van een monochromatische, lineair gepolariseerde vlakke golf (onze eigen opgave)" points={15} mit="Problem 5">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "The Maxwell stress tensor for a monochromatic linearly polarized plane wave", met de aanwijzing dat elke berekening met tijdgemiddelde grootheden gedaan moet worden. De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp, en houdt zich aan die aanwijzing.
+
+Een vlakke golf loopt in vacuüm langs $z$ en is lineair gepolariseerd (linearly polarized) langs $x$:
+
+<Formula label="Een lineair gepolariseerde vlakke golf" tex="\vec E = E_0\cos(kz - \omega t)\,\hat x, \qquad \vec B = \frac{1}{c}\,\hat z \times \vec E = \frac{E_0}{c}\cos(kz - \omega t)\,\hat y" cite="reading1" at="slide 10, eq. (18), and slide 11, eq. (23)" />
+
+Haar gemiddelde energiedichtheid is $\langle u\rangle = \frac12\varepsilon_0 E_0^2$ (dia 12 van collegeaantekeningen 14). Gebruik de spanningstensor $T_{ij}$ zoals hij in Opgave 1 gedefinieerd is.
+
+<Part label="a" points={6}>
+
+Bepaal het tijdgemiddelde $\langle T_{zz}\rangle$, uitgedrukt in $\varepsilon_0$ en $E_0$. Wat zijn de andere componenten?
+
+<Hint>
+
+Schrijf $T_{zz}$ uit: geen van beide velden heeft een $z$-component, dus alleen de termen met $-\frac12\delta_{zz}$ blijven over. Gebruik daarna $B^2/\mu_0 = \varepsilon_0 E^2$ en $\langle\cos^2\rangle = \frac12$.
+
+</Hint>
+
+<Answer id="p5-tzz" label="$\langle T_{zz}\rangle =$" expr="-eps0*E0^2/2"
+  vars={{ eps0: [0.5, 2], E0: [0.5, 2] }}
+  names={{ eps0: "\\varepsilon_0", E0: "E_0" }}
+  mistakes={[
+    { expr: "-eps0*E0^2/4", hint: "Dat is alleen het elektrische deel. Het magnetische deel, −B²/2μ₀, is even groot, omdat in een vlakke golf B²/μ₀ = ε₀E²." },
+    { expr: "eps0*E0^2/2", hint: "Controleer het teken: zonder veld langs z zijn beide termen van T_zz −½ maal een kwadraat, dus T_zz is negatief." }
+  ]} />
+
+<Answer id="p5-other" label="De andere componenten, gemiddeld:" choices={["⟨T_xx⟩ = −ε₀E₀²/2 en ⟨T_yy⟩ = +ε₀E₀²/2", "⟨T_xx⟩ = ⟨T_yy⟩ = −ε₀E₀²/4, een druk die zijwaarts dwars op de bundel duwt", "alleen ⟨T_xy⟩ is niet nul", "allemaal nul: dwars op de bundel heffen de elektrische en magnetische spanningen elkaar op"]} answer={3} />
+
+<Solution>
+
+**Het idee.** In een vlakke golf zijn de elektrische en de magnetische energiedichtheid gelijk. Dwars op de bundel heffen hun spanningen elkaar op; erlangs tellen ze op.
+
+<Step title="De componenten">
+
+Met $E_x = E$, $B_y = B$ en $B^2/\mu_0 = \varepsilon_0 E^2$:
+
+<Formula label="De spanningstensor van de vlakke golf" tex="T_{xx} = \frac{\varepsilon_0}{2}E^2 - \frac{1}{2\mu_0}B^2 = 0, \qquad T_{yy} = -\frac{\varepsilon_0}{2}E^2 + \frac{1}{2\mu_0}B^2 = 0, \qquad T_{zz} = -\frac{\varepsilon_0}{2}E^2 - \frac{1}{2\mu_0}B^2 = -\varepsilon_0 E^2" cite="mit" at="Problem 5, p. 2 (our own solution)" />
+
+De componenten buiten de diagonaal bevatten producten zoals $E_xE_y$ of $B_xB_z$, en elk daarvan heeft een factor die nul is. Dus $T_{zz} = -u$ is de enige component, en gemiddeld is
+
+<Formula label="De gemiddelde spanning" tex="\left\langle T_{zz}\right\rangle = -\varepsilon_0 E_0^2\left\langle\cos^2(kz - \omega t)\right\rangle = -\frac12\,\varepsilon_0 E_0^2" cite="mit" at="Problem 5, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\langle T_{zz}\rangle = -\langle u\rangle$, een energiedichtheid, en die heeft de eenheid van een druk, zoals een spanning hoort te hebben.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+De golf valt op een zwart scherm met oppervlakte $A$ in het vlak $z = 0$ en wordt volledig geabsorbeerd. Sluit het scherm in een gesloten oppervlak in en bepaal met de spanningstensor de gemiddelde kracht erop.
+
+<Hint>
+
+Voor een golf heeft de krachtformule van Opgave 1 een extra term met de tijdsafgeleide van de impuls van het veld binnen het oppervlak. Gemiddeld is die term nul, omdat het veld periodiek is.
+
+</Hint>
+
+<Hint>
+
+Alleen het voorvlak van het oppervlak, vóór het scherm, waar de golf aankomt, heeft velden. Wat is zijn naar buiten gerichte normaal?
+
+</Hint>
+
+<Answer id="p5-f" label="$\langle F_z\rangle =$" expr="eps0*E0^2*A/2"
+  vars={{ eps0: [0.5, 2], E0: [0.5, 2], A: [0.5, 2] }}
+  names={{ eps0: "\\varepsilon_0", E0: "E_0", A: "A" }}
+  mistakes={[
+    { expr: "eps0*E0^2*A", hint: "Dat is twee keer het geval van absorptie: de kracht op een ideale spiegel, die de impuls terugstuurt." },
+    { expr: "-eps0*E0^2*A/2", hint: "De naar buiten gerichte normaal van het voorvlak is −ẑ, en T_zz is negatief: de kracht wijst langs +z, de richting waarin de golf loopt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** $-T_{zz}$ is de stroom van $z$-impuls langs $z$. Alles wat het doosje in stroomt, blijft in het scherm.
+
+<Step title="De kracht">
+
+Neem een plat doosje rond het scherm. Achter het scherm is er geen veld. Op het voorvlak, met oppervlakte $A$, is de naar buiten gerichte normaal $-\hat z$, dus $F_z = \int T_{zj}n_j\,da = -T_{zz}A$, en gemiddeld is
+
+<Formula label="De gemiddelde kracht op het absorberende scherm" tex="\left\langle F_z\right\rangle = -\left\langle T_{zz}\right\rangle A = \frac12\,\varepsilon_0 E_0^2\,A" cite="mit" at="Problem 5, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De intensiteit is $I = \frac12 c\,\varepsilon_0 E_0^2$ (dia 12 van collegeaantekeningen 14 schrijft $\frac12\varepsilon_0 E_0^2$, en dat is de gemiddelde energiedichtheid; de energiestroom is $c$ maal die), dus de druk is $\langle F_z\rangle/A = I/c$, de stralingsdruk (radiation pressure) op een zwart oppervlak die in Opgave 4 gebruikt is. Het is ook de impulsdichtheid $\langle u\rangle/c$ die met de snelheid $c$ aankomt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Een laserbundel heeft de amplitude $E_0 = 1000$ V/m. Wat is de grootte van de gemiddelde impulsstroomdichtheid $|\langle T_{zz}\rangle|$? Geef haar in μPa.
+
+<Hint>
+
+$\frac12\varepsilon_0 E_0^2$, met $\varepsilon_0 = 8.854\times10^{-12}$ F/m.
+
+</Hint>
+
+<Answer id="p5-num" label="$|\langle T_{zz}\rangle|$ in μPa:" value="4.427" tolerance="1%" calc="p5-num" />
+
+<Solution>
+
+**Het idee.** Vul het getal in in onderdeel (a).
+
+<Step title="Het getal">
+
+<Formula label="De impulsstroomdichtheid van de bundel" tex="\left|\left\langle T_{zz}\right\rangle\right| = \frac12 \times 8.854\times10^{-12} \times 1000^2\ \text{Pa} = 4.427\times10^{-6}\ \text{Pa} = 4.427\ \mu\text{Pa}" cite="mit" at="Problem 5, p. 2 (our own numbers)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De intensiteit van de bundel is $c$ maal dat, $1327$ W/m², dicht bij die van zonlicht, en zijn druk op een zwart oppervlak ligt dicht bij de 4,54 μPa van Opgave 4, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Reflectie en transmissie van een vlakke golf bij loodrechte inval (onze eigen opgave)" points={15} mit="Problem 6">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "Reflection and transmission of a plane wave at normal incidence". De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp.
+
+Een vlakke golf in materiaal 1 treft een plat grensvlak (interface) met materiaal 2 bij loodrechte inval (normal incidence). Beide materialen zijn lineair en verliesvrij (lossless), met permittiviteiten (permittivities) $\varepsilon_1, \varepsilon_2$, permeabiliteiten (permeabilities) $\mu_1, \mu_2$ en golfsnelheden $v_1 = 1/\sqrt{\mu_1\varepsilon_1}$, $v_2 = 1/\sqrt{\mu_2\varepsilon_2}$. Collegeaantekeningen 14 geven de twee randvoorwaarden voor de amplitudes (dia 18):
+
+<Formula label="De randvoorwaarden voor de amplitudes" tex="\tilde E_{0,I} + \tilde E_{0,R} = \tilde E_{0,T}, \qquad \frac{1}{\mu_1}\left(\frac{1}{v_1}\,\tilde E_{0,I} - \frac{1}{v_1}\,\tilde E_{0,R}\right) = \frac{1}{\mu_2}\,\frac{1}{v_2}\,\tilde E_{0,T}" cite="reading1" at="slide 18, eqs. (34) and (35)" />
+
+Schrijf $\beta = \mu_1 v_1/\mu_2 v_2$, zoals de [les over deze aantekeningen](/courses/8-07/electromagnetic-plane-waves-reflection) doet. De intensiteit van een golf met amplitude $E_0$ in een materiaal is $\frac12\varepsilon v E_0^2$, volgens (dia 14)
+
+<Formula label="Energiedichtheid en Poyntingvector in materie" tex="u = \frac12\left[\varepsilon|\vec E|^2 + \frac{1}{\mu}|\vec B|^2\right], \qquad \vec S = \frac{1}{\mu}\,\vec E \times \vec B = \frac{uc}{n}\,\hat z" cite="reading1" at="slide 14, eq. (28)" />
+
+met $c/n = v$. De les rekent de fracties van het vermogen alleen uit voor $\mu_1 = \mu_2$; hier mag $\mu$ verschillen.
+
+<Part label="a" points={5}>
+
+Bepaal de reflectiecoëfficiënt (reflection coefficient) $R$, de gereflecteerde intensiteit gedeeld door de invallende, uitgedrukt in $\beta$.
+
+<Hint>
+
+Los de twee voorwaarden op naar $\tilde E_{0,R}/\tilde E_{0,I}$. Beide golven zijn in materiaal 1, dus de factor $\frac12\varepsilon_1 v_1$ valt weg in de verhouding van de intensiteiten.
+
+</Hint>
+
+<Answer id="p6-r" label="$R =$" expr="((1-b)/(1+b))^2"
+  vars={{ b: [1.5, 4] }}
+  names={{ b: "\\beta" }}
+  mistakes={[
+    { expr: "(1-b)/(1+b)", hint: "Dat is de verhouding van de amplitudes. De intensiteit is evenredig met het kwadraat van de amplitude." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Twee lineaire vergelijkingen geven de twee onbekende amplitudes. De gereflecteerde en de invallende golf zitten in hetzelfde materiaal, dus hun intensiteiten verhouden zich als de kwadraten van hun amplitudes.
+
+<Step title="De amplitudes">
+
+De tweede voorwaarde luidt $\tilde E_{0,I} - \tilde E_{0,R} = \beta\,\tilde E_{0,T}$. Optellen bij de eerste geeft $2\tilde E_{0,I} = (1 + \beta)\tilde E_{0,T}$, en dan
+
+<Formula label="De amplitudes voor een algemene $\mu$" tex="\tilde E_{0,T} = \frac{2}{1 + \beta}\,\tilde E_{0,I}, \qquad \tilde E_{0,R} = \frac{1 - \beta}{1 + \beta}\,\tilde E_{0,I}" cite="mit" at="Problem 6, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De reflectiecoëfficiënt">
+
+<Formula label="De reflectiecoëfficiënt" tex="R = \frac{\frac12\varepsilon_1 v_1\left|\tilde E_{0,R}\right|^2}{\frac12\varepsilon_1 v_1\left|\tilde E_{0,I}\right|^2} = \left(\frac{1 - \beta}{1 + \beta}\right)^2" cite="mit" at="Problem 6, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $\mu_1 = \mu_2$ is $\beta = v_1/v_2 = n_2/n_1$ en $R = \left(\frac{n_1 - n_2}{n_1 + n_2}\right)^2$, de uitkomst van de les. Voor $\beta = 1$ wordt er niets gereflecteerd.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bepaal de transmissiecoëfficiënt (transmission coefficient) $T$, de doorgelaten intensiteit gedeeld door de invallende, uitgedrukt in $\beta$. Toon aan dat $R + T = 1$.
+
+<Hint>
+
+De doorgelaten golf is in materiaal 2: zijn intensiteit heeft de factor $\frac12\varepsilon_2 v_2$. Omdat in elk materiaal $\varepsilon v = 1/\mu v$, kun je $\varepsilon_2 v_2/\varepsilon_1 v_1$ schrijven met $\beta$.
+
+</Hint>
+
+<Answer id="p6-t" label="$T =$" expr="4*b/(1+b)^2"
+  vars={{ b: [1.5, 4] }}
+  names={{ b: "\\beta" }}
+  mistakes={[
+    { expr: "(2/(1+b))^2", hint: "Dat is de verhouding van de gekwadrateerde amplitudes. De intensiteit in materiaal 2 heeft ε₂v₂ in plaats van ε₁v₁, en de verhouding van de twee is β." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De doorgelaten intensiteit heeft de $\varepsilon v$ van het andere materiaal ervoor, en precies die factor zorgt ervoor dat de energie klopt.
+
+<Step title="De factor">
+
+Uit $v^2 = 1/\mu\varepsilon$ volgt $\varepsilon v = 1/\mu v$, dus $\varepsilon_2 v_2/\varepsilon_1 v_1 = \mu_1 v_1/\mu_2 v_2 = \beta$.
+
+</Step>
+
+<Step title="De transmissiecoëfficiënt">
+
+<Formula label="De transmissiecoëfficiënt" tex="T = \frac{\varepsilon_2 v_2}{\varepsilon_1 v_1}\left|\frac{\tilde E_{0,T}}{\tilde E_{0,I}}\right|^2 = \beta\left(\frac{2}{1 + \beta}\right)^2 = \frac{4\beta}{(1 + \beta)^2}" cite="mit" at="Problem 6, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Behoud van energie">
+
+<Formula label="Gereflecteerd plus doorgelaten" tex="R + T = \frac{(1 - \beta)^2 + 4\beta}{(1 + \beta)^2} = \frac{(1 + \beta)^2}{(1 + \beta)^2} = 1" cite="mit" at="Problem 6, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor $\mu_1 = \mu_2$ is dit de $T = 4n_1n_2/(n_1 + n_2)^2$ van de les. En $T$ verandert niet bij $\beta \to 1/\beta$: licht dat het grensvlak in de andere richting passeert, wordt even goed doorgelaten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Een golf in lucht ($\varepsilon_1 = \varepsilon_0$, $\mu_1 = \mu_0$) treft een geïdealiseerd verliesvrij materiaal met $\varepsilon_2 = 9.00\,\varepsilon_0$ en $\mu_2 = 4.00\,\mu_0$. Welke fractie van het vermogen wordt gereflecteerd? Geef haar als decimaal getal.
+
+<Hint>
+
+Eerst $v_2 = 1/\sqrt{\mu_2\varepsilon_2}$ als fractie van $c$, daarna $\beta$.
+
+</Hint>
+
+<Answer id="p6-num" label="$R =$" value="0.0400" tolerance="1%" calc="p6-num" />
+
+<Solution>
+
+**Het idee.** Wat telt, is $\beta$, niet alleen de brekingsindex (index of refraction).
+
+<Step title="De getallen">
+
+$v_2 = c/\sqrt{4.00 \times 9.00} = c/6.00$, dus de brekingsindex is $n_2 = 6.00$. Dan is $\beta = \mu_0 c/(4.00\,\mu_0 \times c/6.00) = 1.50$ en
+
+<Formula label="De gereflecteerde fractie voor het magnetische materiaal" tex="R = \left(\frac{1 - 1.50}{1 + 1.50}\right)^2 = 0.0400, \qquad T = \frac{4 \times 1.50}{2.50^2} = 0.960" cite="mit" at="Problem 6, p. 2 (our own numbers)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$R + T = 1$. Glas met $n = 1.50$ en $\mu = \mu_0$ reflecteert dezelfde 4%, hoewel dit materiaal vier keer zijn brekingsindex heeft. Voor $\mu_2 = \mu_0$ en $\varepsilon_2 = 9.00\,\varepsilon_0$, met brekingsindex 3,00, zou $\beta$ gelijk zijn aan 3,00 en $R = 0.25$: de magnetische respons verlaagt de reflectie. Met $\varepsilon_2/\varepsilon_0 = \mu_2/\mu_0$ is $\beta = 1$ en zou er helemaal niets gereflecteerd worden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="Behoud van energie in aanwezigheid van magnetische monopolen" points={15} mit="Problem 7" optional>
+
+Dit is de bonusopgave van MIT. Als magnetische ladingen bestonden, met dichtheid $\rho_m$ en stroomdichtheid $\vec J_m$, zouden de vergelijkingen van Maxwell (Maxwell's equations) de meer symmetrische vorm krijgen die het blad van MIT geeft. De elektrische ladings- en stroomdichtheid worden nu $\rho_e$ en $\vec J_e$ geschreven, en in deze eenheden wordt de magnetische lading $q_m$ gemeten in ampère maal meter:
+
+<Formula label="De vergelijkingen van Maxwell met magnetische monopolen" tex="\nabla \cdot \vec E = \frac{\rho_e}{\varepsilon_0}, \qquad \nabla \cdot \vec B = \mu_0\rho_m, \qquad \nabla \times \vec E = -\mu_0\vec J_m - \frac{\partial\vec B}{\partial t}, \qquad \nabla \times \vec B = \mu_0\vec J_e + \mu_0\varepsilon_0\,\frac{\partial\vec E}{\partial t}" cite="mit" at="Problem 7, p. 2" />
+
+en een monopool met magnetische lading $q_m$ die met snelheid $\vec v$ beweegt, zou de kracht voelen (ook op het blad)
+
+<Formula label="De kracht op een magnetische monopool" tex="\vec F = q_m\left(\vec B - \frac{1}{c^2}\,\vec v \times \vec E\right)" cite="mit" at="Problem 7, p. 2" />
+
+MIT merkt op dat de factor $1/c^2$, of iets met dezelfde eenheden, nodig is om de tweede term dezelfde eenheden te geven als de eerste. De opdracht is de stelling van Poynting (Poynting's theorem) uit te breiden tot dit geval. De energiedichtheid en de Poyntingvector hoeven niet te veranderen (dia 12 van collegeaantekeningen 14):
+
+<Formula label="Energiedichtheid en Poyntingvector" tex="u = \frac12\left[\varepsilon_0|\vec E|^2 + \frac{1}{\mu_0}|\vec B|^2\right], \qquad \vec S = \frac{1}{\mu_0}\,\vec E \times \vec B" cite="reading1" at="slide 12, eqs. (24) and (25)" />
+
+<Part label="a" points={6}>
+
+Gebruik de rotatievergelijkingen hierboven om $\partial u/\partial t + \nabla \cdot \vec S$ uit te rekenen. Zonder monopolen is het $-\vec J_e \cdot \vec E$: min de arbeid die per volume-eenheid en per tijdseenheid op de elektrische ladingen verricht wordt. Welke term voegen de monopolen toe? (Het vak is onze toevoeging.)
+
+<Hint>
+
+Gebruik $\nabla \cdot (\vec E \times \vec B) = \vec B \cdot (\nabla \times \vec E) - \vec E \cdot (\nabla \times \vec B)$, en vul de twee rotatievergelijkingen in.
+
+</Hint>
+
+<Answer id="p7-term" label="Met monopolen is $\partial u/\partial t + \nabla \cdot \vec S = -\vec J_e \cdot \vec E\ +$" choices={["+Jₘ · B: de monopoolstromen voeren energie toe aan het veld", "−Jₘ · E, dezelfde vorm als voor elektrische ladingen", "−Jₘ · B, het tempo waarin het veld arbeid verricht op de monopolen", "niets: de twee monopooltermen van de vergelijkingen van Maxwell heffen elkaar op"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Herhaal de afleiding van de stelling van Poynting. De nieuwe term in de inductiewet van Faraday brengt een nieuwe term in de balans.
+
+<Step title="De divergentie van de Poyntingvector">
+
+<Formula label="De divergentie van $\vec S$" tex="\nabla \cdot \vec S = \frac{1}{\mu_0}\left[\vec B \cdot \left(-\mu_0\vec J_m - \frac{\partial\vec B}{\partial t}\right) - \vec E \cdot \left(\mu_0\vec J_e + \mu_0\varepsilon_0\,\frac{\partial\vec E}{\partial t}\right)\right] = -\vec J_m \cdot \vec B - \vec J_e \cdot \vec E - \frac{\partial u}{\partial t}" cite="mit" at="Problem 7, p. 2 (our own solution)" />
+
+omdat $\partial u/\partial t = \varepsilon_0\vec E \cdot \partial\vec E/\partial t + \vec B \cdot \partial\vec B/\partial t/\mu_0$.
+
+</Step>
+
+<Step title="De stelling van Poynting met monopolen">
+
+<Formula label="De stelling van Poynting met magnetische monopolen" tex="\frac{\partial u}{\partial t} + \nabla \cdot \vec S = -\vec J_e \cdot \vec E - \vec J_m \cdot \vec B" cite="mit" at="Problem 7, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Met $\rho_m = 0$ en $\vec J_m = 0$ komt de gewone stelling terug. De eenheden kloppen: $\vec J_m = \rho_m\vec v$ heeft de eenheid A m⁻¹ s⁻¹, en maal tesla, N/(A m), geeft dat N/(m² s) = W/m³, de eenheid van $\vec J_e \cdot \vec E$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal het vermogen dat de kracht hierboven aan één monopool levert, en daaruit de arbeid per volume-eenheid en per tijdseenheid op een verdeling van monopolen met stroomdichtheid $\vec J_m = \rho_m\vec v$. Toon aan dat energie behouden blijft: de energie van velden en deeltjes samen verandert alleen met wat de Poyntingvector door het oppervlak voert. (Het vak is onze toevoeging.)
+
+<Hint>
+
+Het vermogen is $\vec F \cdot \vec v$. Wat is $\vec v \cdot (\vec v \times \vec E)$?
+
+</Hint>
+
+<Answer id="p7-power" label="Het vermogen dat aan één monopool geleverd wordt, is" choices={["qₘ v · B, omdat de term v × E loodrecht op v staat", "qₘ (v · B − v · (v × E)/c²), waarbij beide termen arbeid verrichten", "qₘ v · E/c²", "nul, zoals voor een elektrische lading in een magnetisch veld"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Een monopool wordt langs $\vec B$ geduwd, net zoals een elektrische lading langs $\vec E$ geduwd wordt, en die duw verricht de arbeid. Het deel dat van de snelheid afhangt, werkt zijwaarts en verricht geen arbeid.
+
+<Step title="Het vermogen">
+
+$\vec v \cdot (\vec v \times \vec E) = 0$, dus $\vec F \cdot \vec v = q_m\,\vec v \cdot \vec B$. Opgeteld over de monopolen in een volume-eenheid is de arbeid per tijdseenheid $\rho_m\vec v \cdot \vec B = \vec J_m \cdot \vec B$; voor de elektrische ladingen is ze $\vec J_e \cdot \vec E$, zoals eerder.
+
+</Step>
+
+<Step title="De balans">
+
+Met $u_{\text{mech}}$ de energiedichtheid van de deeltjes is $\partial u_{\text{mech}}/\partial t = \vec J_e \cdot \vec E + \vec J_m \cdot \vec B$. Optellen bij onderdeel (a) geeft:
+
+<Formula label="Behoud van energie met monopolen" tex="\frac{\partial}{\partial t}\left(u + u_{\text{mech}}\right) + \nabla \cdot \vec S = 0" cite="mit" at="Problem 7, p. 2 (our own solution)" />
+
+Geïntegreerd over een volume verandert de totale energie erbinnen alleen met de flux van $\vec S$ door het oppervlak ervan.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De arbeid die op de monopolen verricht wordt, is precies de term die onderdeel (a) in de veldenergie zag ontbreken: wat het veld verliest, krijgen de monopolen erbij.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Zou energie nog behouden blijven als de kracht op een monopool $q_m(\vec B + \vec v \times \vec E/c^2)$ was, met een plusteken (MIT noemt deze vorm fout)? (Het vak is onze toevoeging.)
+
+<Answer id="p7-wrong" label="Met het plusteken geldt voor het behoud van energie:" choices={["het faalt: met het plusteken zou het vermogen qₘ v · B een extra term krijgen die de veldvergelijkingen niet in evenwicht kunnen brengen", "het werkt nog steeds: de term v × E verricht geen arbeid, wat zijn teken ook is, dus de energiebalans verandert niet", "het werkt nog steeds, maar alleen voor monopolen in rust", "het faalt, tenzij c² negatief was"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Behoud van energie toetst alleen de arbeid, en de term $\vec v \times \vec E$ verricht geen arbeid.
+
+<Step title="Het antwoord">
+
+Met elk van beide tekens is $\vec v \cdot (\vec v \times \vec E) = 0$, het vermogen is $q_m\vec v \cdot \vec B$, en het bewijs van onderdeel (b) gaat ongewijzigd door. Behoud van energie kan het teken dus niet bepalen.
+
+</Step>
+
+<Step title="Wat het teken wel vastlegt">
+
+Een opmerking van ons. Voor een monopool die langzaam door een veld beweegt, is het magnetisch veld in zijn eigen ruststelsel, in de eerste orde in $v/c$, gelijk aan $\vec B - \vec v \times \vec E/c^2$, en in dat stelsel is de kracht $q_m$ maal het veld daar. Dat geeft het minteken. Behoud van impuls, waarin de volledige kracht meetelt en niet alleen haar arbeid, vereist het ook.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor elektrische ladingen geldt hetzelfde: het magnetische deel $q\,\vec v \times \vec B$ van de Lorentzkracht verricht geen arbeid, en de stelling van Poynting zou gelden wat zijn teken ook was.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

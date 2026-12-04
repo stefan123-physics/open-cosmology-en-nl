@@ -4151,3 +4151,21 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | cyclotron angular frequency; cyclotron radiation | de cyclotronhoekfrequentie; de cyclotronstraling | | larmor-formula-radiation-reaction |
 | no single frequency | niet één vaste frequentie | never "geen enkele ω" (= no ω at all) | larmor-formula-radiation-reaction |
 | inconclusive | levert geen uitsluitsel op | | larmor-formula-radiation-reaction |
+
+## Additions (Account A, 2026-12-04, 8.07 Problem Sets 9 and 10)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| emf; motional emf | de emk; de emk door beweging | as 8.02 | 8-07-problem-set-9 |
+| perfect conductor; superconductor; Meissner effect | de ideale geleider; de supergeleider; het Meissnereffect | | 8-07-problem-set-9 |
+| surface current density; jump condition; magnetic pressure | de oppervlaktestroomdichtheid; de sprongvoorwaarde; de magnetische druk | | 8-07-problem-set-9 |
+| transmission line; strip line; characteristic impedance | de transmissielijn; de striplijn; de karakteristieke impedantie | | 8-07-problem-set-9 |
+| Alfvén's theorem; frozen flux; fluid (plasma) | de stelling van Alfvén; de ingevroren flux; het fluïdum | | 8-07-problem-set-9 |
+| the bulk (of a conductor); magnetic twin | het inwendige; de magnetische tegenhanger | | 8-07-problem-set-9 |
+| to guide (wires guide a current) | leiden | "geleiden" is to conduct | 8-07-problem-set-9 |
+| keep (a remark, a structure); follow (an instruction) | overnemen; zich houden aan | never "aanhouden" | 8-07-problem-set-9 |
+| Maxwell stress tensor; tension (field-line stress) | de spanningstensor van Maxwell; de trekspanning | | 8-07-problem-set-10 |
+| band of a sphere; circle of latitude | de bolzone; de breedtecirkel | | 8-07-problem-set-10 |
+| ampere-metre | ampère maal meter | never "ampèremeter" (an instrument) | 8-07-problem-set-10 |
+| momentum flux; time-averaged quantities; mid-plane | de impulsstroomdichtheid; tijdgemiddelde grootheden; het middenvlak | | 8-07-problem-set-10 |
+| gain (energy) | erbij krijgen | not "winnen" | 8-07-problem-set-10 |

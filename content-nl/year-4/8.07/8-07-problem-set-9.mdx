@@ -1,0 +1,1504 @@
+---
+translatedFrom: "3693b703245d"
+status: reviewed
+title: "Opgavenset 9: Elektrodynamica: een bewegende spoel, wederzijdse inductie, supergeleiders, een baan in een toenemend veld, een transmissielijn, ingevroren flux, de Poyntingvector en meer deltafuncties"
+summary: "Zeven opgaven over elektrodynamica en één over deltafuncties. De emk van een spoel die van een lange draad wegbeweegt; de wederzijdse inductie van twee coaxiale lussen, in beide richtingen berekend; ideale geleiders en supergeleiders, met een supergeleidende bol in een homogeen veld en, als bonus, de magnetische druk erop; wat een langzaam toenemend magnetisch veld met de baan van een elektron in een atoom doet; de capaciteit, zelfinductie en impedantie van een lijn van twee vlakke stroken; de stelling van Alfvén over ingevroren flux in een ideaal geleidend fluïdum; de Poyntingvector in een coaxiale kabel en in een draad met weerstand; en, als bonus, wat wel en niet mag met deltafuncties en stapfuncties als distributies."
+---
+
+Deze set oefent de elektrodynamica (electrodynamics): de [inductiewet van Faraday](/courses/8-02/faradays-law) (Faraday's law), [zelfinductie](/courses/8-02/inductance-and-lr-circuits) (self-inductance) en [wederzijdse inductie](/courses/8-02/transformers-and-magnetic-materials) (mutual inductance), geleiders in veranderende velden, en de energiestroom die gegeven wordt door de Poyntingvector (Poynting vector) van [collegeaantekeningen 14](/courses/8-07/electromagnetic-plane-waves-reflection). Ze gebruikt ook de magnetische dipool (magnetic dipole) van [collegeaantekeningen 10](/courses/8-07/magnetic-multipole-expansion-dipoles), en haar laatste opgave komt terug op de deltafuncties (delta functions) van [collegeaantekeningen 11](/courses/8-07/magnetic-dipole-force-torque-maxwell). De opgaven volgen Problem Set 9 van MIT (het herziene blad van 25 november 2012), in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier hebben wij zelf geschreven. De collegeaantekeningen op deze site hebben geen pagina over inductie (OpenCourseWare heeft geen aantekeningen bij de colleges daarover), dus de opgaven geven de paar resultaten die ze nodig hebben, met hun bronnen.
+
+Een aantal dingen verschilt van het blad van MIT. De inleverdatum, de leesopdracht (hoofdstukken uit een leerboek) en de opmerking over de herziening zijn weggelaten; de herziening verbeterde een ontbrekende $dx$ in vergelijking (8.4), en de verbeterde vorm wordt hier gebruikt. Opgaven 1 tot en met 7 van MIT zijn alleen verwijzingen naar opgaven in een leerboek (Griffiths), elk met een titel. Het leerboek wordt hier niet gebruikt: **Opgaven 1 tot en met 7 zijn onze eigen opgaven**, met de punten van MIT, over de onderwerpen die de titels van MIT noemen: een spoel (coil) die beweegt in het veld van een draad, de wederzijdse inductie van twee lussen (loops), ideale geleiders (perfect conductors) en supergeleiders (superconductors), een zwak veld en de straal van de baan van een elektron, een eenvoudige transmissielijn (transmission line), de stelling van Alfvén (Alfvén's theorem) over ingevroren flux (frozen flux), en de Poyntingvector in een transmissielijn. Bij Opgave 3 maakt MIT drie onderdelen verplicht en een vierde onderdeel een bonusopgave (extra credit); onze Opgave 3 neemt die opbouw over, met eigen onderdelen, en het facultatieve onderdeel is de aparte oefening "Opgave 3(d)" hieronder. Opgave 8 staat volledig op het blad van MIT en wordt hier gegeven zoals MIT haar stelt, in onze woorden. Onze toevoegingen staan aangegeven waar ze staan: het keuzevak van Opgave 8(c) en de testfunctie (test function) en het getalvak van Opgave 8(f). Opgave 8 verwijst naar het deel over deltafuncties van een formuleblad bij de toetsen van de cursus; de definities die ze nodig heeft, staan in de opgave. De eerste pagina van het blad heeft geen gedrukt nummer; "p. 1" hieronder betekent die pagina, en "p. 2" en "p. 3" zijn de gedrukte nummers van de andere.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de marge die ernaast staat. Een formulevak neemt gewone tekst aan, bijvoorbeeld `mu0*I/(2*pi*r)`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Schrijf de symbolen precies zoals het vak ze noemt: `pi` staat voor $\pi$, `mu0` voor $\mu_0$, `eps0` voor $\varepsilon_0$, `th` voor $\theta$, `B0` voor $B_0$, `I2` voor $I_2$, `me` voor $m_e$, en `log` is de natuurlijke logaritme; de andere letters (`I`, `N`, `a`, `b`, `s`, `v`, `z`, `R`, `B`, `e`, `w`, `h`, `r`, `V`, `L`) typ je zoals ze zijn.
+
+MIT geeft de punten per opgave: elk 15 voor Opgaven 1, 2 en 3, 10 voor Opgave 4, elk 15 voor Opgaven 5 en 6 en 20 voor Opgave 7, in totaal 105 punten, plus 30 bonuspunten: 10 voor Opgave 3(d) en 20 voor Opgave 8, die hier facultatief zijn. MIT geeft 15 punten aan de onderdelen (a) tot en met (c) van Opgave 3 samen en 10 aan onderdeel (d); elke andere verdeling over de onderdelen is van ons. Onderdelen waarin je iets moet aantonen, hebben geen vak: open de uitwerking en kijk je werk zelf na. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de collegeaantekeningen. $\vec E$ en $\vec B$ zijn het elektrisch veld (electric field) en het magnetisch veld (magnetic field), $\mu_0$ de magnetische veldconstante (magnetic constant) en $\varepsilon_0$ de elektrische veldconstante (electric constant), met $\mu_0\varepsilon_0 = 1/c^2$. $\Phi$ is een magnetische flux (magnetic flux), $\int\vec B \cdot d\vec a$ over een oppervlak, en $\mathcal{E}$ een emk (emf), de lijnintegraal (line integral) van de kracht per eenheid van lading rond een stroomkring. In cilindercoördinaten (cylindrical coordinates) is $s$ de afstand tot de as en zijn $\hat s$, $\hat\phi$, $\hat z$ de eenheidsvectoren (unit vectors); in bolcoördinaten (spherical coordinates) is $\theta$ de hoek met de $z$-as. $\delta(x)$ is de deltafunctie in één dimensie en $\theta(x)$, alleen in Opgave 8, de stapfunctie (step function).
+
+## Opgave 1
+
+<Exercise id="p1" title="Een spoel die beweegt in het veld van een lange draad (onze eigen opgave)" points={15} mit="Problem 1">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "Moving coil in the field of a wire". De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp.
+
+Een lange rechte draad voert een constante stroom $I$. Een vlakke rechthoekige spoel met $N$ windingen (turns) ligt in een vlak door de draad. Haar zijden met lengte $a$ lopen evenwijdig aan de draad, haar zijden met lengte $b$ wijzen ervan af, en haar dichtstbijzijnde zijde ligt op de afstand $s$ van de draad. De spoel beweegt recht van de draad af, in haar eigen vlak, met de constante snelheid $v$, dus $s$ neemt toe. Het veld van de draad op de afstand $r$ is
+
+<Formula label="Het veld van een lange rechte draad" tex="B = \frac{\mu_0 I}{2\pi r}" cite="mit802-ch10" at="Eq. (10.9.2), p. 17" />
+
+gericht rond de draad, en de emk van een spoel waarvan de $N$ windingen elk de flux $\Phi$ omsluiten, is
+
+<Formula label="De inductiewet van Faraday voor een spoel" tex="\mathcal{E} = -N\,\frac{d\Phi}{dt}" cite="mit802-ch10" at="Eq. (10.1.4), p. 2" />
+
+<Part label="a" points={4}>
+
+Bepaal de flux $\Phi$ door één winding van de spoel als haar dichtstbijzijnde zijde op de afstand $s$ ligt.
+
+<Hint>
+
+Het veld is hetzelfde langs een lijn evenwijdig aan de draad, maar het verandert over de breedte van de spoel. Verdeel de spoel in dunne stroken evenwijdig aan de draad.
+
+</Hint>
+
+<Hint>
+
+Een strook op de afstand $r$, met breedte $dr$, heeft de oppervlakte $a\,dr$ en het veld $\mu_0 I/2\pi r$, loodrecht op de spoel. Tel de stroken op van $r = s$ tot $r = s + b$.
+
+</Hint>
+
+<Answer id="p1-flux" label="$\Phi =$" expr="mu0*I*a/(2*pi)*log((s + b)/s)"
+  vars={{ mu0: [1, 2], I: [1, 3], a: [0.5, 2], b: [0.5, 2], s: [0.5, 2] }}
+  names={{ mu0: "\\mu_0", I: "I", a: "a", b: "b", s: "s" }}
+  mistakes={[
+    { expr: "mu0*I*a*b/(2*pi*s)", hint: "Dat neemt het veld bij de dichtstbijzijnde zijde, μ₀I/2πs, alsof het de hele spoel vulde. Het veld neemt over de spoel af als 1/r, dus integreer over haar breedte." },
+    { expr: "mu0*I*a/(2*pi)*log(b/s)", hint: "De spoel loopt van r = s tot r = s + b, niet van s tot b: controleer de bovengrens van de integraal." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het veld staat overal loodrecht op de spoel en hangt alleen af van de afstand tot de draad, dus de flux is een eendimensionale integraal over de breedte van de spoel.
+
+<Step title="Tel de stroken op">
+
+<Formula label="De flux door één winding" tex="\Phi = \int_s^{s+b}\frac{\mu_0 I}{2\pi r}\,a\,dr = \frac{\mu_0 I a}{2\pi}\,\ln\frac{s + b}{s}" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor een smalle spoel, $b \ll s$, is $\ln(1 + b/s) \approx b/s$ en $\Phi \approx (\mu_0 I/2\pi s)\,ab$: het veld bij de spoel maal haar oppervlakte, zoals het hoort als het veld er nauwelijks over verandert.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de grootte van de emk die in de spoel geïnduceerd wordt terwijl ze met de snelheid $v$ wegbeweegt, voor de positie $s$.
+
+<Hint>
+
+De flux hangt alleen via $s$ van de tijd af, en $ds/dt = v$. Gebruik de kettingregel (chain rule).
+
+</Hint>
+
+<Hint>
+
+Differentieer $\ln(s + b) - \ln s$ naar $s$ en breng de twee termen op één noemer. Vergeet de $N$ windingen niet.
+
+</Hint>
+
+<Answer id="p1-emf" label="$|\mathcal{E}| =$" expr="N*mu0*I*a*b*v/(2*pi*s*(s + b))"
+  vars={{ N: [1, 100], mu0: [1, 2], I: [1, 3], a: [0.5, 2], b: [0.5, 2], s: [0.5, 2], v: [0.5, 3] }}
+  names={{ N: "N", mu0: "\\mu_0", I: "I", a: "a", b: "b", s: "s", v: "v" }}
+  mistakes={[
+    { expr: "mu0*I*a*b*v/(2*pi*s*(s + b))", hint: "Dat is de emk van één winding. De spoel heeft N windingen in serie, die elk dezelfde flux omsluiten, dus hun emk's tellen op." },
+    { expr: "N*mu0*I*a*v/(2*pi*s)", hint: "Dat telt alleen de dichtstbijzijnde zijde van de spoel, waar de emk door beweging van elke winding vBa is. De verste zijde beweegt ook door het veld, een zwakker veld, en haar emk werkt die van de dichtstbijzijnde zijde tegen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Terwijl de spoel wegbeweegt, laat ze aan haar dichtstbijzijnde zijde sterker veld achter en komt ze aan haar verste zijde in zwakker veld, dus de flux neemt af. De snelheid waarmee hij afneemt, is de emk.
+
+<Step title="Differentieer">
+
+$\dfrac{d\Phi}{ds} = \dfrac{\mu_0 I a}{2\pi}\left(\dfrac{1}{s + b} - \dfrac1s\right) = -\dfrac{\mu_0 I a}{2\pi}\,\dfrac{b}{s(s + b)}$, en $d\Phi/dt = v\,d\Phi/ds$. Dus
+
+<Formula label="De emk van de bewegende spoel" tex="\mathcal{E} = -N\,\frac{d\Phi}{dt} = \frac{N\mu_0 I a b\,v}{2\pi s(s + b)}" cite="mit" at="Problem 1, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Dezelfde uitkomst uit de magnetische kracht">
+
+Als emk door beweging (motional emf) bekeken, beweegt elke lading in de spoel met $v$ van de draad af, en de kracht $q\,\vec v \times \vec B$ wijst langs de zijden met lengte $a$. Aan de dichtstbijzijnde zijde geeft ze $vB(s)\,a$ per winding, aan de verste zijde $vB(s + b)\,a$ in de andere richting rond de lus; de zijden met lengte $b$ geven niets, omdat de kracht er dwars op staat. De netto-emk per winding is $va\,\dfrac{\mu_0 I}{2\pi}\left(\dfrac1s - \dfrac{1}{s + b}\right)$, hetzelfde als hierboven.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\mu_0 I/s$ is een veld in tesla, maal $ab/(s + b)$ een lengte, maal een snelheid geeft T m²/s = V. Ver weg, $s \gg b$, neemt de emk af als $1/s^2$, zoals de gradiënt van het veld van de draad.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Welke kant op loopt de inductiestroom (induced current)?
+
+<Hint>
+
+De flux door de spoel neemt af. Volgens de wet van Lenz (Lenz's law) maakt de inductiestroom een eigen veld dat de afname tegenwerkt.
+
+</Hint>
+
+<Hint>
+
+Evenwijdige stromen trekken elkaar aan en tegengestelde stromen stoten elkaar af. Welke van de twee zou de beweging van de spoel van de draad af tegenwerken?
+
+</Hint>
+
+<Answer id="p1-dir" label="In de zijde van de spoel die het dichtst bij de draad ligt, loopt de inductiestroom" choices={["tegen de stroom van de draad in, zodat de draad de spoel verder wegduwt", "met de stroom van de draad mee, zodat de draad de spoel terugtrekt", "nergens: het veld bij de spoel verandert niet in de tijd", "beurtelings in beide richtingen, terwijl de spoel verder beweegt"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De inductiestroom moet de flux die verloren gaat op peil houden, en hij moet de beweging die het verlies veroorzaakt, afremmen. Beide gezichtspunten geven dezelfde richting.
+
+<Step title="De wet van Lenz">
+
+De flux van de draad door de spoel neemt af terwijl de spoel wegbeweegt. Om de afname tegen te werken, moet de stroom in de spoel een veld door de spoel maken in dezelfde richting als dat van de draad. Binnen de spoel heeft het veld van de draad de richting die een stroom in de dichtstbijzijnde zijde, met de stroom van de draad mee, daar ook zou geven. Dus in de dichtstbijzijnde zijde loopt de inductiestroom met de stroom van de draad mee.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Evenwijdige stromen trekken elkaar aan: de draad trekt de dichtstbijzijnde zijde terug, terwijl hij de verste zijde, die de tegengestelde stroom voert, met een kleinere kracht wegduwt, omdat het veld daar zwakker is. De resulterende kracht trekt de spoel terug naar de draad. Iets moet aan de spoel blijven trekken om haar snelheid te behouden, en die arbeid wordt de warmte van de inductiestroom, zoals het behoud van energie vereist.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Een spoel van $N = 50$ windingen heeft de zijden $a = 20.0$ cm en $b = 10.0$ cm. De draad voert $I = 20.0$ A, en de spoel beweegt weg met $v = 2.00$ m/s. Wat is de emk als de dichtstbijzijnde zijde op $s = 10.0$ cm van de draad ligt, in millivolt? (Onze eigen getallen.)
+
+<Hint>
+
+Vul de getallen in in de uitkomst van onderdeel (b), in SI-eenheden. $\mu_0/2\pi = 2.00\times10^{-7}$ T m/A.
+
+</Hint>
+
+<Answer id="p1-num" label="$|\mathcal{E}|$ in mV:" value="0.400" tolerance="1%" calc="p1-num" />
+
+<Solution>
+
+**Het idee.** Vul de getallen in in de formule van onderdeel (b).
+
+<Step title="Het getal">
+
+$\mathcal{E} = 50 \times 2.00\times10^{-7}\ \text{T m/A} \times 20.0\ \text{A} \times \dfrac{0.200\ \text{m} \times 0.100\ \text{m} \times 2.00\ \text{m/s}}{0.100\ \text{m} \times 0.200\ \text{m}} = 4.00\times10^{-4}$ V, dat is 0,400 mV.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het veld is $4.00\times10^{-5}$ T bij de dichtstbijzijnde zijde en $2.00\times10^{-5}$ T bij de verste zijde. Elke winding heeft de emk door beweging $va$ maal hun verschil, $2.00 \times 0.200 \times 2.00\times10^{-5} = 8.0\times10^{-6}$ V, en 50 windingen geven 0,400 mV.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De wederzijdse inductie van twee coaxiale lussen (onze eigen opgave)" points={15} mit="Problem 2">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "Mutual inductance between two current loops". De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp.
+
+Een cirkelvormige lus met straal $b$ ligt in het vlak $z = 0$, met haar middelpunt op de $z$-as. Een veel kleinere lus met straal $a \ll b$ ligt evenwijdig eraan, met haar middelpunt op de as op de hoogte $z$. Een stroom $I_1$ in de ene lus stuurt een flux $\Phi_{21}$ door de andere, en de wederzijdse inductie is
+
+<Formula label="De wederzijdse inductie" tex="M_{21} = \frac{N_2\,\Phi_{21}}{I_1}, \qquad M_{12} = M_{21} \equiv M" cite="mit802-ch11" at="Eqs. (11.1.3) and (11.1.8), pp. 2–3" />
+
+met hier $N_2 = 1$. De tweede betrekking zegt dat de twee richtingen dezelfde $M$ geven; deze opgave controleert dat voor deze lussen.
+
+<Part label="a" points={6}>
+
+Laat de stroom $I$ in de grote lus lopen. Haar veld op de as, op de hoogte $z$, is
+
+<Formula label="Het veld op de as van een ring" tex="B_z = \frac{\mu_0 I b^2}{2\left(b^2 + z^2\right)^{3/2}}" cite="mit802-ch9" at="Eq. (9.1.15), p. 8" />
+
+Omdat $a \ll b$, mag je dit veld over de kleine lus als homogeen beschouwen. Bepaal de wederzijdse inductie $M$.
+
+<Hint>
+
+De flux door de kleine lus is het veld op de as maal de oppervlakte van de kleine lus.
+
+</Hint>
+
+<Answer id="p2-m" label="$M =$" expr="mu0*pi*a^2*b^2/(2*(b^2 + z^2)^(3/2))"
+  vars={{ mu0: [1, 2], a: [0.1, 0.5], b: [1, 2], z: [0.5, 2] }}
+  names={{ mu0: "\\mu_0", a: "a", b: "b", z: "z" }}
+  mistakes={[
+    { expr: "mu0*pi*a^2/(2*b)", hint: "Dat is alleen de waarde bij z = 0, met beide lussen in één vlak. Het veld op de as wordt zwakker als de kleine lus er langs wegbeweegt." },
+    { expr: "mu0*a^2*b^2/(2*(b^2 + z^2)^(3/2))", hint: "De flux is het veld maal de oppervlakte van de kleine lus, en die oppervlakte is πa², niet a²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Over de kleine lus is het veld van de grote lus bijna homogeen, dus de flux is gewoon veld maal oppervlakte.
+
+<Step title="De flux en $M$">
+
+<Formula label="De wederzijdse inductie uit het veld van de grote lus" tex="\Phi_{21} = \pi a^2\,\frac{\mu_0 I b^2}{2\left(b^2 + z^2\right)^{3/2}}, \qquad M = \frac{\Phi_{21}}{I} = \frac{\mu_0\pi a^2 b^2}{2\left(b^2 + z^2\right)^{3/2}}" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\mu_0$ heeft de eenheid H/m, en maal een lengte geeft dat henry. Bij $z = 0$ is $M = \mu_0\pi a^2/2b$: het veld $\mu_0 I/2b$ in het middelpunt van een ring maal $\pi a^2$, gedeeld door $I$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Laat nu in plaats daarvan de stroom $I_2$ in de kleine lus lopen. Gezien vanaf de grote lus is de kleine lus een magnetische dipool met moment $m = I_2\pi a^2$ langs $\hat z$ (het moment $\vec m = \tfrac12 I\oint\vec r \times d\vec\ell$ van een lus, collegeaantekeningen 10, pagina 5), met de vectorpotentiaal (vector potential)
+
+<Formula label="De vectorpotentiaal van een magnetische dipool" tex="\vec A(\vec r) = \frac{\mu_0}{4\pi}\,\frac{\vec m \times \hat r}{r^2}" cite="reading2" at="p. 5 (boxed)" />
+
+gemeten vanuit het middelpunt van de kleine lus. Bepaal de grootte $A_\phi$ van de vectorpotentiaal op de grote lus. Toon daarna aan dat de flux van de kleine lus door de grote lus, $\oint\vec A \cdot d\vec\ell$ rond de grote lus, dezelfde $M$ geeft als onderdeel (a).
+
+<Hint>
+
+Elk punt van de grote lus ligt op dezelfde afstand $r = \sqrt{b^2 + z^2}$ van de kleine lus, en voor de hoek $\theta$ tussen $\hat z$ en de richting naar dat punt geldt $\sin\theta = b/r$.
+
+</Hint>
+
+<Hint>
+
+$\vec m \times \hat r$ wijst rond de as, langs $\hat\phi$, en de grootte ervan is $m\sin\theta$. De lijnintegraal rond de grote lus is dan $2\pi b\,A_\phi$.
+
+</Hint>
+
+<Answer id="p2-a" label="$A_\phi$ op de grote lus $=$" expr="mu0*I2*a^2*b/(4*(b^2 + z^2)^(3/2))"
+  vars={{ mu0: [1, 2], I2: [1, 3], a: [0.1, 0.5], b: [1, 2], z: [0.5, 2] }}
+  names={{ mu0: "\\mu_0", I2: "I_2", a: "a", b: "b", z: "z" }}
+  mistakes={[
+    { expr: "mu0*I2*a^2/(4*(b^2 + z^2))", hint: "Dat is μ₀m/(4πr²) zonder de hoek. Het uitproduct m × r̂ heeft de grootte m sin θ, en op de grote lus is sin θ = b/r." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De flux door een gesloten lus is de lijnintegraal van $\vec A$ eromheen, omdat $\vec B = \nabla \times \vec A$ en de stelling van Stokes (Stokes' theorem) de oppervlakte-integraal omzet in een lijnintegraal. Op de grote lus heeft de $\vec A$ van de dipool overal dezelfde grootte en wijst hij langs de lus.
+
+<Step title="De vectorpotentiaal op de grote lus">
+
+Met $\vec m = m\hat z$ is $\hat z \times \hat r = \sin\theta\,\hat\phi$, dus $A_\phi = \dfrac{\mu_0}{4\pi}\dfrac{m\sin\theta}{r^2}$. Met $m = I_2\pi a^2$, $r^2 = b^2 + z^2$ en $\sin\theta = b/r$:
+
+<Formula label="De vectorpotentiaal van de dipool op de grote lus" tex="A_\phi = \frac{\mu_0}{4\pi}\,\frac{I_2\pi a^2\,b}{\left(b^2 + z^2\right)^{3/2}} = \frac{\mu_0 I_2 a^2 b}{4\left(b^2 + z^2\right)^{3/2}}" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De flux en $M$">
+
+<Formula label="De wederzijdse inductie uit het veld van de kleine lus" tex="\Phi_{12} = \oint\vec A \cdot d\vec\ell = 2\pi b\,A_\phi = \frac{\mu_0\pi I_2 a^2 b^2}{2\left(b^2 + z^2\right)^{3/2}}, \qquad \frac{\Phi_{12}}{I_2} = \frac{\mu_0\pi a^2 b^2}{2\left(b^2 + z^2\right)^{3/2}}" cite="mit" at="Problem 2, p. 1 (our own solution)" />
+
+Dit is de $M$ van onderdeel (a), zoals de gelijkheid $M_{12} = M_{21}$ vereist.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De twee routes zijn heel verschillend: onderdeel (a) gebruikte het veld van een ring op zijn as en de kleine oppervlakte van de andere lus; dit onderdeel gebruikte het verre veld van een kleine lus over een grote cirkel. Dat ze overeenkomen, controleert ze allebei. Beide gebruiken $a \ll b$: onderdeel (a) om het veld over de kleine lus als homogeen te nemen, dit onderdeel om de kleine lus als puntdipool te behandelen, omdat elk punt van de grote lus minstens de afstand $b$ ervan af ligt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+De grote lus heeft $b = 30.0$ cm, de kleine $a = 2.00$ cm, en hun middelpunten liggen $z = 40.0$ cm uit elkaar. Wat is $M$, in nanohenry? (Onze eigen getallen.)
+
+<Hint>
+
+Met deze getallen is $\sqrt{b^2 + z^2}$ een rond getal.
+
+</Hint>
+
+<Answer id="p2-num" label="$M$ in nH:" value="0.568" tolerance="1%" calc="p2-num" />
+
+<Solution>
+
+**Het idee.** Vul de getallen in in de uitkomst van onderdelen (a) en (b).
+
+<Step title="Het getal">
+
+$\sqrt{b^2 + z^2} = 0.500$ m, dus $M = \dfrac{4\pi\times10^{-7} \times \pi \times (0.0200)^2 \times (0.300)^2}{2 \times (0.500)^3}$ H $= 5.68\times10^{-10}$ H, dat is 0,568 nH.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een stroom die met 200 A/s verandert in een van beide lussen, induceert $M \times 200$ A/s $= 0.114$ μV in de andere: twee lussen van deze grootte, zo ver uit elkaar, zijn maar zwak gekoppeld.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Ideale geleiders en supergeleiders (onze eigen opgave)" points={15} mit="Problem 3">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "Perfect conductors and superconductors", met drie verplichte onderdelen voor 15 punten en een vierde onderdeel voor 10 bonuspunten. De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp, met dezelfde opbouw: hier de onderdelen (a) tot en met (c), en het bonusonderdeel als "Opgave 3(d)" erna.
+
+Een **ideale geleider** heeft een oneindige geleidbaarheid (conductivity). Omdat de wet van Ohm (Ohm's law) $\vec J = \sigma\vec E$ een eindige stroomdichtheid (current density) moet geven als $\sigma \to \infty$, is het elektrisch veld erbinnen nul. De inductiewet van Faraday, de tweede van de vergelijkingen van Maxwell (Maxwell's equations),
+
+<Formula label="De inductiewet van Faraday" tex="\nabla \times \vec E = -\frac{\partial\vec B}{\partial t}" cite="reading1" at="slide 8, eq. (14)" />
+
+zegt dan iets over $\vec B$ erbinnen. Een **supergeleider** is meer dan een ideale geleider: experimenten laten zien dat hij, als hij in een magnetisch veld door zijn overgang heen afgekoeld wordt, het veld verdrijft, zodat binnenin $\vec B = 0$. Dat is het Meissnereffect (Meissner effect), hier als feit gegeven. Aan een oppervlak met de oppervlaktestroomdichtheid (surface current density) $\vec K$, de stroom per breedte-eenheid, springt het veld:
+
+<Formula label="De sprong van het veld bij een stroomlaag" tex="\vec B_{\text{out}} - \vec B_{\text{in}} = \mu_0\,\vec K \times \hat n" cite="mit802-ch9" at="follows from Eq. (9.3.12), p. 19 (the sheet's own field is ∓μ₀K/2 on the two sides); the standard boundary condition, stated here" />
+
+waarin $\hat n$ de normaal is die uit de geleider wijst.
+
+<Part label="a" points={5}>
+
+Toon aan dat het magnetisch veld in een ideale geleider niet in de tijd kan veranderen. Beantwoord daarna: een bol van een ideale geleider (geen supergeleider) wordt ideaal geleidend gemaakt terwijl een homogeen veld $B_0$ aanstaat, en daarna wordt het veld buiten uitgeschakeld. Wat is het veld in de bol daarna?
+
+<Hint>
+
+Vul $\vec E = 0$ in in de inductiewet van Faraday.
+
+</Hint>
+
+<Hint>
+
+Het veld binnenin kan niet veranderen, wat er buiten ook gebeurt. Wat moeten de stromen in de bol doen als het veld buiten wordt uitgeschakeld?
+
+</Hint>
+
+<Answer id="p3-frozen" label="Het veld in de bol is daarna" choices={["nul, omdat een ideale geleider het veld verdrijft", "eerst B₀, daarna uitdovend terwijl de stromen afnemen", "−B₀, omgekeerd door de geïnduceerde stromen", "nog steeds B₀, daar gehouden door geïnduceerde oppervlaktestromen"]} answer={3} />
+
+<Solution>
+
+**Het idee.** In een ideale geleider is $\vec E = 0$, dus de inductiewet van Faraday bevriest $\vec B$: geen verandering van het veld kan erin of eruit.
+
+<Step title="Het veld is bevroren">
+
+Met $\vec E = 0$ binnenin is $\nabla \times \vec E = 0$, dus $\partial\vec B/\partial t = 0$ in elk punt binnenin: $\vec B$ houdt de waarde die het had toen het materiaal ideaal geleidend werd.
+
+</Step>
+
+<Step title="De bol">
+
+Het veld binnenin was $B_0$ toen de bol ideaal geleidend werd, dus het blijft $B_0$ nadat het veld buiten is uitgeschakeld. Aan het oppervlak worden stromen geïnduceerd die binnenin precies dit veld maken; zonder weerstand nemen ze nooit af. Een homogeen veld binnenin heeft geen rotatie (curl), dus volgens de wet van Ampère (Ampère's law) loopt er geen stroom in het inwendige, alleen aan het oppervlak.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Hier verschillen een ideale geleider en een supergeleider. Een supergeleider die in het veld afgekoeld werd, zou het veld al verdreven hebben, met $\vec B = 0$ binnenin zowel ervoor als erna; een ideale geleider houdt het veld dat hij had, dus zijn eindtoestand hangt af van zijn voorgeschiedenis.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Toon aan dat in een supergeleider alle stroom aan het oppervlak loopt, en dat het veld net buiten het oppervlak geen component langs de normaal heeft.
+
+<Hint>
+
+Binnenin is $\vec B = 0$ op elk moment. Gebruik binnenin de wet van Ampère, $\nabla \times \vec B = \mu_0\vec J$ voor stationaire velden.
+
+</Hint>
+
+<Hint>
+
+Voor de normale component neem je het inproduct (dot product) van de sprongvoorwaarde (jump condition) met $\hat n$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een veld dat nul is, heeft geen rotatie en geen flux, dus het inwendige voert geen stroom en geen veldlijn kan naar binnen.
+
+<Step title="Geen stroom in het inwendige">
+
+Binnenin is $\vec B = 0$, dus $\nabla \times \vec B = 0 = \mu_0\vec J$: de stroomdichtheid is nul in het inwendige. Elke stroom is een oppervlaktestroom $\vec K$.
+
+</Step>
+
+<Step title="Geen normaal veld buiten">
+
+$\vec K \times \hat n$ staat loodrecht op $\hat n$, dus de sprongvoorwaarde zegt dat de normale component van $\vec B$ continu is. Binnenin is die nul, dus net buiten is $\vec B \cdot \hat n = 0$: de veldlijnen lopen langs het oppervlak.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Hetzelfde volgt uit $\nabla \cdot \vec B = 0$: de flux uit een dun doosje dat het oppervlak doorsnijdt, moet nul zijn, en door het binnenvlak komt geen flux.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Een supergeleidende bol met straal $R$ wordt in een homogeen veld $B_0\hat z$ geplaatst. Buiten is het veld het homogene veld plus het veld van een magnetische dipool $\vec m = m\hat z$ in het middelpunt,
+
+<Formula label="Het veld van een magnetische dipool" tex="\vec B_{\text{dip}}(\vec r) = \frac{\mu_0}{4\pi}\,\frac{3(\vec m \cdot \hat r)\hat r - \vec m}{r^3}" cite="reading2" at="p. 7 (boxed, without its delta-function term, which sits at the centre)" />
+
+Bepaal $m$ uit de voorwaarde van onderdeel (b), en daarna de oppervlaktestroomdichtheid op de bol, $K_\phi$, de component langs $\hat\phi$, als functie van $\theta$.
+
+<Hint>
+
+Schrijf $\hat z = \cos\theta\,\hat r - \sin\theta\,\hat\theta$ en bepaal de radiale component van het totale veld buiten. Die moet bij $r = R$ nul zijn voor elke $\theta$.
+
+</Hint>
+
+<Hint>
+
+Neem voor de stroom de sprongvoorwaarde met $\vec B_{\text{in}} = 0$ en $\hat n = \hat r$, en neem van links het uitproduct met $\hat r$: $\hat r \times (\vec K \times \hat r) = \vec K$ voor een stroom langs het oppervlak. Je hebt $B_\theta$ net buiten nodig.
+
+</Hint>
+
+<Answer id="p3-m" label="$m =$" expr="-2*pi*R^3*B0/mu0"
+  vars={{ R: [0.5, 2], B0: [0.5, 2], mu0: [1, 2] }}
+  names={{ R: "R", B0: "B_0", mu0: "\\mu_0" }}
+  mistakes={[
+    { expr: "2*pi*R^3*B0/mu0", hint: "Het teken is fout. De stromen van de bol moeten het veld binnenin opheffen, dus zijn moment wijst tegen B₀ in, zoals dat van een diamagnetische stof." },
+    { expr: "-4*pi*R^3*B0/mu0", hint: "Dat geeft het radiale deel van het dipoolveld zonder zijn factor 2. Het radiale deel is (μ₀/4π)·2m cos θ/r³." }
+  ]} />
+
+<Answer id="p3-k" label="$K_\phi =$" expr="-3*B0*sin(th)/(2*mu0)"
+  vars={{ B0: [0.5, 2], th: [0.2, 2.9], mu0: [1, 2] }}
+  names={{ B0: "B_0", th: "\\theta", mu0: "\\mu_0" }}
+  mistakes={[
+    { expr: "-B0*sin(th)/mu0", hint: "Dat houdt aan het oppervlak alleen het tangentiële deel van het homogene veld over, −B₀ sin θ. Het eigen dipoolveld van de bol telt daar nog eens de helft daarvan bij op." },
+    { expr: "3*B0*sin(th)/(2*mu0)", hint: "Het teken is fout. Om B₀ẑ binnenin op te heffen, moet de stroom, van bovenaf gezien, met de klok mee rond de z-as lopen, dus langs −φ̂." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Het dipoolveld is het veld dat de oppervlaktestromen buiten maken; de voorwaarde dat geen veldlijn de bol binnengaat, legt zijn sterkte vast. De stroom volgt dan uit het tangentiële veld net buiten.
+
+<Step title="Het radiale veld">
+
+$\vec m \cdot \hat r = m\cos\theta$, dus het dipoolveld heeft $B_r = \dfrac{\mu_0}{4\pi}\dfrac{2m\cos\theta}{r^3}$ en $B_\theta = \dfrac{\mu_0}{4\pi}\dfrac{m\sin\theta}{r^3}$. Het homogene veld heeft $B_r = B_0\cos\theta$ en $B_\theta = -B_0\sin\theta$. Bij $r = R$:
+
+<Formula label="Geen radiaal veld aan het oppervlak" tex="B_0\cos\theta + \frac{\mu_0}{4\pi}\,\frac{2m\cos\theta}{R^3} = 0 \quad\Longrightarrow\quad m = -\frac{2\pi R^3 B_0}{\mu_0}" cite="mit" at="Problem 3, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Het tangentiële veld en de stroom">
+
+Met deze $m$ voegt de dipool $\dfrac{\mu_0}{4\pi}\dfrac{m}{R^3}\sin\theta = -\tfrac12 B_0\sin\theta$ toe aan $B_\theta$, dus net buiten is $B_\theta = -\tfrac32 B_0\sin\theta$. Met $\vec B_{\text{in}} = 0$ en $\hat n = \hat r$ geeft de sprongvoorwaarde $\vec K = \hat r \times \vec B_{\text{out}}/\mu_0$, en $\hat r \times \hat\theta = \hat\phi$:
+
+<Formula label="De oppervlaktestroom op de supergeleidende bol" tex="\vec K = \frac{B_\theta}{\mu_0}\,\hat\phi = -\frac{3B_0}{2\mu_0}\,\sin\theta\,\hat\phi" cite="mit" at="Problem 3, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $B_0/\mu_0$ heeft de eenheid T/(T m/A) = A/m, een stroom per breedte-eenheid, zoals een oppervlaktestroomdichtheid moet hebben. De stroom loopt rond langs $-\hat\phi$, van bovenaf gezien met de klok mee, en dat maakt binnenin een veld langs $-\hat z$, tegen $B_0$ in. Aan de evenaar is het veld buiten $\tfrac32 B_0$: de veldlijnen die uit de bol verdreven zijn, dringen zich langs zijn zijkanten samen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3(d)
+
+<Exercise id="p3d" title="De magnetische druk op een supergeleidende bol (onze eigen opgave)" points={10} mit="Problem 3(d)" optional>
+
+Dit is het bonusonderdeel van Opgave 3; net als de onderdelen (a) tot en met (c) is het van ons. Een stroomlaag (current sheet) voelt een kracht per oppervlakte-eenheid die gelijk is aan het uitproduct van $\vec K$ met het **gemiddelde** van de velden aan haar twee kanten. Dat is een standaardresultaat, hier gegeven; het eigen veld van de laag is aan de twee kanten even groot en tegengesteld, dus het valt weg uit het gemiddelde:
+
+<Formula label="De kracht op een stroomlaag" tex="\vec f = \vec K \times \vec B_{\text{avg}}, \qquad \vec B_{\text{avg}} = \tfrac12\left(\vec B_{\text{out}} + \vec B_{\text{in}}\right)" cite="mit802-ch11" at="Eqs. (11.9.6) and (11.9.7), pp. 33–34 (force per area K × B and magnetic pressure B²/2μ₀); a standard result, stated here" />
+
+<Part label="d" points={10}>
+
+Toon aan dat deze kracht op de supergeleidende bol van Opgave 3(c) een druk is, $\vec f = -\dfrac{B_{\text{out}}^2}{2\mu_0}\,\hat r$, die naar binnen duwt. Bepaal de grootste druk voor $B_0 = 0.200$ T, in kilopascal (ons eigen getal), en de totale kracht waarmee het veld de noordelijke helft van de bol ($z > 0$) tegen de zuidelijke helft drukt.
+
+<Hint>
+
+Gebruik $\vec K = \hat r \times \vec B_{\text{out}}/\mu_0$ uit onderdeel (c), $\vec B_{\text{in}} = 0$, en de regel $(\vec a \times \vec b) \times \vec c = \vec b\,(\vec a \cdot \vec c) - \vec a\,(\vec b \cdot \vec c)$. Bedenk dat $\vec B_{\text{out}}$ geen radiaal deel heeft.
+
+</Hint>
+
+<Hint>
+
+Voor de totale kracht blijft op de noordelijke helft alleen de $z$-component van de duw naar binnen over: op een oppervlakte-element is ze de druk maal $\cos\theta$, naar beneden gericht. Integreer over $0 \le \theta \le \pi/2$.
+
+</Hint>
+
+<Answer id="p3d-p" label="De grootste druk, in kPa:" value="35.8" tolerance="1%" calc="p3d-p" />
+
+<Answer id="p3d-f" label="De grootte van de totale kracht op de noordelijke helft $=$" expr="9*pi*R^2*B0^2/(16*mu0)"
+  vars={{ R: [0.5, 2], B0: [0.5, 2], mu0: [1, 2] }}
+  names={{ R: "R", B0: "B_0", mu0: "\\mu_0" }}
+  mistakes={[
+    { expr: "3*pi*R^2*B0^2/(2*mu0)", hint: "Dat telt de grootte van de drukkracht over de helft op zonder er de z-component van te nemen. De duw is langs −r̂ gericht, en alleen zijn deel langs z, een factor cos θ, telt op; de zijwaartse delen heffen elkaar op." },
+    { expr: "9*pi*R^2*B0^2/(8*mu0)", hint: "Dat gebruikt het volle veld buiten in K × B. De stroomlaag voelt het gemiddelde van de velden aan haar twee kanten, hier de helft van het veld buiten." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De stroomlaag zit tussen een veld en geen veld, dus ze voelt de helft van het veld buiten. De kracht blijkt langs de normaal gericht te zijn: een magnetische druk (magnetic pressure) $B^2/2\mu_0$, de energiedichtheid (energy density) van het veld naast het oppervlak.
+
+<Step title="De druk">
+
+$\vec f = \dfrac{1}{\mu_0}(\hat r \times \vec B_{\text{out}}) \times \dfrac{\vec B_{\text{out}}}{2} = \dfrac{1}{2\mu_0}\left[\vec B_{\text{out}}(\hat r \cdot \vec B_{\text{out}}) - \hat r\,B_{\text{out}}^2\right]$. De eerste term is nul, omdat het veld buiten geen radiaal deel heeft (onderdeel (b)), dus
+
+<Formula label="De magnetische druk op de bol" tex="\vec f = -\frac{B_{\text{out}}^2}{2\mu_0}\,\hat r = -\frac{9B_0^2\sin^2\theta}{8\mu_0}\,\hat r" cite="mit" at="Problem 3(d), p. 1 (our own solution)" />
+
+met $B_{\text{out}} = \tfrac32 B_0\sin\theta$ uit onderdeel (c).
+
+</Step>
+
+<Step title="De grootste druk">
+
+Aan de evenaar is $\sin\theta = 1$: $\dfrac{9B_0^2}{8\mu_0} = \dfrac{9 \times (0.200)^2}{8 \times 4\pi\times10^{-7}}$ Pa $= 3.58\times10^4$ Pa, dat is 35,8 kPa.
+
+</Step>
+
+<Step title="De kracht op de noordelijke helft">
+
+Op de oppervlakte $dA = 2\pi R^2\sin\theta\,d\theta$ heeft de duw naar binnen de $z$-component $-f\cos\theta\,dA$. Dus
+
+<Formula label="De kracht die de twee helften tegen elkaar drukt" tex="F_z = -\int_0^{\pi/2}\frac{9B_0^2\sin^2\theta}{8\mu_0}\,\cos\theta\,2\pi R^2\sin\theta\,d\theta = -\frac{9\pi R^2 B_0^2}{4\mu_0}\int_0^{\pi/2}\sin^3\theta\cos\theta\,d\theta = -\frac{9\pi R^2 B_0^2}{16\mu_0}" cite="mit" at="Problem 3(d), p. 1 (our own solution)" />
+
+omdat de laatste integraal $\tfrac14$ is. Het veld drukt de noordelijke helft omlaag, naar de zuidelijke helft, en wegens de symmetrie de zuidelijke helft omhoog: het verdreven veld knijpt de bol samen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $B^2/\mu_0$ is een energiedichtheid, J/m³ = N/m², en maal een oppervlakte geeft dat newton. Voor een bol met straal 5,00 cm in 0,200 T is de kracht 141 N. Over de hele bol heffen de krachten elkaar op, zoals ze moeten in een homogeen veld, waarin een bol zonder nettostroom geen resulterende kracht voelt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Een zwak magnetisch veld en de straal van de baan van een elektron (onze eigen opgave)" points={10} mit="Problem 4">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "The effect of a weak magnetic field on the radius of the orbit of an atomic electron". De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp, in een eenvoudig klassiek model.
+
+Een elektron (lading $-e$, massa $m_e$) beweegt op een cirkel met straal $R$ met de snelheid $v$, vastgehouden door de elektrische aantrekking van een kern in het middelpunt. Daarna wordt langzaam een magnetisch veld loodrecht op het vlak van de baan aangezet, van 0 tot $B$. Terwijl het toeneemt, induceert het een elektrisch veld rond de baan,
+
+<Formula label="De inductiewet van Faraday rond een cirkel" tex="\oint\vec E \cdot d\vec s = -\frac{d\Phi}{dt}" cite="mit802-ch10" at="Eq. (10.3.3), p. 9" />
+
+dat het elektron versnelt of afremt. Neem voorlopig aan dat de straal $R$ blijft.
+
+<Part label="a" points={4}>
+
+Bepaal de grootte van de verandering van de snelheid, $|\Delta v|$, als het veld $B$ bereikt heeft.
+
+<Hint>
+
+Op de cirkel is het geïnduceerde veld tangentieel en overal even groot. Bepaal het uit de flux $\pi R^2 B$ door de baan.
+
+</Hint>
+
+<Hint>
+
+De tangentiële kracht $eE$ verandert de impuls (momentum): $m_e\,dv/dt = eE$ in grootte. Integreer over de tijd waarin het veld toeneemt.
+
+</Hint>
+
+<Answer id="p4-dv" label="$|\Delta v| =$" expr="e*R*B/(2*me)"
+  vars={{ e: [1, 2], R: [0.5, 2], B: [0.5, 2], me: [1, 2] }}
+  names={{ e: "e", R: "R", B: "B", me: "m_e" }}
+  mistakes={[
+    { expr: "e*R*B/me", hint: "Dat gebruikt een geïnduceerd veld van R dB/dt. Uit de lijnintegraal rond de baan volgt 2πR E = πR² dB/dt, dus E = (R/2) dB/dt: een factor ½." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De toenemende flux door de baan drijft het elektron eromheen, zoals de secundaire spoel van een transformator. De totale verandering van de snelheid hangt alleen af van het eindveld, niet van hoe snel het toeneemt.
+
+<Step title="Het geïnduceerde veld">
+
+Wegens de symmetrie is $E$ overal op de cirkel hetzelfde, dus $2\pi R\,E = \pi R^2\,dB/dt$ in grootte, en
+
+<Formula label="Het geïnduceerde veld op de baan" tex="E = \frac{R}{2}\,\frac{dB}{dt}" cite="mit802-ch10" at="Eq. (10.3.6), p. 10 (the field inside a region of changing uniform B, at r = R)" />
+
+</Step>
+
+<Step title="De verandering van de snelheid">
+
+$m_e\,\dfrac{dv}{dt} = eE = \dfrac{eR}{2}\,\dfrac{dB}{dt}$ in grootte, dus integreren terwijl het veld toeneemt van 0 tot $B$ geeft:
+
+<Formula label="De verandering van de snelheid van het elektron" tex="|\Delta v| = \frac{eRB}{2m_e}" cite="mit" at="Problem 4, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: C m T/kg; met T = kg/(C s) is dat m/s.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Controleer nu de aanname. Het elektron heeft de centripetale kracht (centripetal force) $m_e v^2/R$ nodig; aan het begin levert de elektrische aantrekking die. Als het veld aanstaat, is de snelheid van het elektron veranderd en voelt het ook een magnetische kracht. Neem het geval waarin het elektron versnelt (of het versnelt of afremt, hangt af van de richting van $B$ ten opzichte van de baan; het andere geval is hetzelfde met alle tekens omgedraaid). Verandert de straal van de baan, in de eerste orde in $B$?
+
+<Hint>
+
+In de eerste orde in $B$ verandert de benodigde centripetale kracht met $2m_e v\,\Delta v/R$. Vergelijk dat met de magnetische kracht $evB$.
+
+</Hint>
+
+<Hint>
+
+Als het elektron versnelt, welke kant op wijst de magnetische kracht erop: naar het middelpunt of ervan af? Werk het uit voor een elektron dat van bovenaf gezien tegen de klok in beweegt, met $B$ langs $+\hat z$ dat toeneemt.
+
+</Hint>
+
+<Answer id="p4-r" label="De straal van de baan, in de eerste orde in $B$," choices={["wordt groter, omdat het elektron versneld is", "wordt kleiner, omdat de magnetische kracht naar binnen wijst", "blijft gelijk: de twee veranderingen van de eerste orde zijn even groot", "wordt groter of kleiner, afhankelijk van de richting van B"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Er veranderen twee dingen tegelijk: het elektron is sneller, dus het heeft meer centripetale kracht nodig, en het voelt nu een magnetische kracht. In de eerste orde zijn die precies even groot, en de straal blijft $R$.
+
+<Step title="De richtingen">
+
+Laat het elektron van bovenaf gezien tegen de klok in bewegen, langs $\hat\phi$, en laat $B$ toenemen langs $+\hat z$. Rond de cirkel, tegen de klok in, is $\oint\vec E \cdot d\vec s = -\pi R^2\,dB/dt$, dus $E_\phi < 0$, en de kracht $-e\vec E$ op het elektron wijst langs $+\hat\phi$: het versnelt. De magnetische kracht $-e\,\vec v \times \vec B = -evB\,(\hat\phi \times \hat z) = -evB\,\hat s$ wijst naar het middelpunt.
+
+</Step>
+
+<Step title="Het evenwicht">
+
+De benodigde centripetale kracht neemt toe met $\dfrac{m_e}{R}\left[(v + \Delta v)^2 - v^2\right] \approx \dfrac{2m_e v\,\Delta v}{R} = \dfrac{2m_e v}{R}\,\dfrac{eRB}{2m_e} = evB$, en de extra kracht naar binnen is de magnetische kracht $evB$, in dezelfde orde. De elektrische aantrekking is bij dezelfde straal onveranderd, dus de baan met straal $R$ werkt nog steeds: de straal verandert niet in de eerste orde in $B$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Met $B$ de andere kant op remt het elektron evenveel af en wijst de magnetische kracht evenveel naar buiten, dus de straal blijft weer gelijk. In beide gevallen verandert de verandering van de snelheid het magnetisch moment van de baan, $-\tfrac12 e v R$ langs $\hat z$ voor deze omloopzin, met $\Delta m_z = -\tfrac12 eR\,\Delta v = -e^2R^2B/4m_e$, telkens tegen het veld in: het klassieke beeld van het diamagnetisme (diamagnetism).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Neem voor $R$ de Bohrstraal (Bohr radius), $5.292\times10^{-11}$ m, en $B = 2.00$ T (onze eigen getallen; $e = 1.602\times10^{-19}$ C, $m_e = 9.109\times10^{-31}$ kg, CODATA 2018). Bepaal $|\Delta v|$ in meter per seconde.
+
+<Hint>
+
+Vul de getallen in in de uitkomst van onderdeel (a).
+
+</Hint>
+
+<Answer id="p4-num" label="$|\Delta v|$ in m/s:" value="9.31" tolerance="1%" calc="p4-num" />
+
+<Solution>
+
+**Het idee.** Vul de getallen in in onderdeel (a) en vergelijk daarna met de snelheid in de baan.
+
+<Step title="Het getal">
+
+$|\Delta v| = \dfrac{1.602\times10^{-19} \times 5.292\times10^{-11} \times 2.00}{2 \times 9.109\times10^{-31}}$ m/s $= 9.31$ m/s.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De snelheid in deze baan, uit $m_e v^2/R = e^2/4\pi\varepsilon_0 R^2$, is $2.19\times10^6$ m/s, dus zelfs een sterk laboratoriumveld verandert haar maar met een fractie $4.3\times10^{-6}$: daarom heet het effect zwak, en daarom is de eerste orde in $B$ genoeg.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="De capaciteit en zelfinductie van een striplijn (onze eigen opgave)" points={15} mit="Problem 5">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "Capacitance and inductance for a simple transmission line". De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp.
+
+Een transmissielijn bestaat uit twee lange, vlakke metalen stroken met breedte $w$, boven elkaar, op een kleine afstand $h \ll w$ van elkaar, met lege ruimte ertussen. Verwaarloos de velden aan de randen van de stroken. De twee stroken voeren ladingen $+\lambda$ en $-\lambda$ per lengte-eenheid, of stromen $I$ in tegengestelde richtingen. Behandel elke strook als een dunne laag.
+
+<Part label="a" points={5}>
+
+Bepaal de capaciteit (capacitance) per lengte-eenheid, $\mathcal{C}$.
+
+<Hint>
+
+Tussen de stroken is de lijn een plaatcondensator (parallel-plate capacitor). Bepaal het veld uit de oppervlakteladingsdichtheid (surface charge density) $\lambda/w$.
+
+</Hint>
+
+<Answer id="p5-c" label="$\mathcal{C} =$" expr="eps0*w/h"
+  vars={{ eps0: [1, 2], w: [1, 3], h: [0.1, 0.5] }}
+  names={{ eps0: "\\varepsilon_0", w: "w", h: "h" }}
+  mistakes={[
+    { expr: "eps0*h/w", hint: "Omgekeerd. Een condensator bevat meer lading per volt als zijn platen breder zijn en dichter bij elkaar staan." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een striplijn is een plaatcondensator die steeds doorloopt; per lengte-eenheid is de plaatoppervlakte $w$.
+
+<Step title="Veld, spanning en capaciteit">
+
+De oppervlaktelading is $\lambda/w$, dus tussen de stroken is $E = \lambda/(\varepsilon_0 w)$ en de spanning is $V = Eh = \lambda h/(\varepsilon_0 w)$:
+
+<Formula label="De capaciteit per lengte-eenheid" tex="\mathcal{C} = \frac{\lambda}{V} = \frac{\varepsilon_0 w}{h}" cite="mit" at="Problem 5, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\varepsilon_0$ heeft de eenheid F/m, en maal de verhouding $w/h$ geeft dat farad per meter.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal de zelfinductie per lengte-eenheid, $\mathcal{L}$: de flux tussen de stroken per lengte-eenheid, gedeeld door de stroom.
+
+<Hint>
+
+Elke strook is een laag met de oppervlaktestroom $K = I/w$, en een laag maakt het veld $\mu_0K/2$ aan elke kant. Tellen de velden van de twee stroken tussen de stroken op of heffen ze elkaar op? En buiten?
+
+</Hint>
+
+<Hint>
+
+Een lengte $\ell$ van de lijn omsluit de oppervlakte $h\ell$ tussen de stroken.
+
+</Hint>
+
+<Answer id="p5-l" label="$\mathcal{L} =$" expr="mu0*h/w"
+  vars={{ mu0: [1, 2], w: [1, 3], h: [0.1, 0.5] }}
+  names={{ mu0: "\\mu_0", w: "w", h: "h" }}
+  mistakes={[
+    { expr: "mu0*w/h", hint: "Omgekeerd. Het veld tussen de stroken is μ₀I/w, dus een bredere strook maakt een zwakker veld, en de flux per lengte-eenheid is dat veld maal de spleet h." },
+    { expr: "mu0*h/(2*w)", hint: "Dat gebruikt het veld van één strook alleen, μ₀I/(2w). Tussen de stroken tellen de velden van de twee tegengestelde stromen op; buiten heffen ze elkaar op." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Twee lagen met tegengestelde stromen zijn de magnetische tegenhanger van een plaatcondensator: het veld is homogeen ertussen en nul erbuiten.
+
+<Step title="Het veld">
+
+Tussen de stroken wijzen de twee velden $\mu_0K/2$ dezelfde kant op en tellen ze op tot $B = \mu_0K = \mu_0 I/w$; buiten heffen ze elkaar op.
+
+</Step>
+
+<Step title="De flux en de zelfinductie">
+
+Door de oppervlakte $h\ell$ tussen de stroken is de flux $\Phi = \mu_0 I h\ell/w$, dus
+
+<Formula label="De zelfinductie per lengte-eenheid" tex="\mathcal{L} = \frac{\Phi}{I\ell} = \frac{\mu_0 h}{w}" cite="mit" at="Problem 5, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controle via de energie">
+
+De energiedichtheid van het veld is
+
+<Formula label="De energiedichtheid van een magnetisch veld" tex="u_B = \frac{B^2}{2\mu_0}" cite="mit802-ch11" at="Eq. (11.3.8), p. 10" />
+
+Per lengte-eenheid vult het veld het volume $wh$, dus de energie is $\dfrac{(\mu_0 I/w)^2}{2\mu_0}\,wh = \dfrac12\,\dfrac{\mu_0 h}{w}\,I^2$, en dat is $\tfrac12\mathcal{L}I^2$ met dezelfde $\mathcal{L}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Toon aan dat $\mathcal{L}\mathcal{C} = \mu_0\varepsilon_0$. In de theorie van transmissielijnen geldt, als standaardresultaat dat hier gegeven wordt, dat signalen zich langs zo'n lijn voortplanten met de snelheid $1/\sqrt{\mathcal{L}\mathcal{C}}$, hier dus met $c$, en dat de karakteristieke impedantie (characteristic impedance) van de lijn $Z = \sqrt{\mathcal{L}/\mathcal{C}}$ is. Bepaal $Z$, in ohm, voor $w = 12.0$ mm en $h = 1.50$ mm (onze eigen getallen; $\sqrt{\mu_0/\varepsilon_0} = 376.7$ Ω).
+
+<Hint>
+
+Vermenigvuldig en deel de uitkomsten van onderdelen (a) en (b); in een van de twee vallen $w$ en $h$ weg.
+
+</Hint>
+
+<Answer id="p5-z" label="$Z$ in Ω:" value="47.1" tolerance="1%" calc="p5-z" />
+
+<Solution>
+
+**Het idee.** De geometrie komt in $\mathcal{C}$ voor als $w/h$ en in $\mathcal{L}$ als $h/w$, dus ze valt weg in het product en telt dubbel in de verhouding.
+
+<Step title="Het product en de verhouding">
+
+<Formula label="De snelheid en de impedantie van de striplijn" tex="\mathcal{L}\mathcal{C} = \frac{\mu_0 h}{w}\,\frac{\varepsilon_0 w}{h} = \mu_0\varepsilon_0 = \frac{1}{c^2}, \qquad Z = \sqrt{\frac{\mathcal{L}}{\mathcal{C}}} = \frac{h}{w}\sqrt{\frac{\mu_0}{\varepsilon_0}}" cite="mit" at="Problem 5, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Het getal">
+
+$Z = \dfrac{1.50}{12.0} \times 376.7\ \Omega = 47.1\ \Omega$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het product hangt niet af van de vorm: een lege lijn voert signalen met de lichtsnelheid. Met deze getallen is $\mathcal{C} = 70.8$ pF/m en $\mathcal{L} = 157$ nH/m, en de wortel uit hun verhouding is 47,1 Ω.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="De stelling van Alfvén: ingevroren flux in een ideaal geleidend fluïdum (onze eigen opgave)" points={15} mit="Problem 6">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "Alfvén's theorem: frozen flux in a perfectly conducting fluid". De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp.
+
+Een geleidend fluïdum (fluid), zoals het hete geïoniseerde gas van een ster, beweegt met het snelheidsveld (velocity field) $\vec u(\vec r, t)$, langzaam vergeleken met het licht. In het stelsel dat met een klein stukje van het fluïdum meebeweegt, geldt de wet van Ohm; terug in het laboratoriumstelsel (lab frame) luidt ze, als standaardresultaat dat hier gegeven wordt,
+
+<Formula label="De wet van Ohm in een bewegende geleider" tex="\vec J = \sigma\left(\vec E + \vec u \times \vec B\right)" cite="mit" at="Problem 6, p. 1 (our own problem; a standard result, stated here)" />
+
+waarin $\sigma$ de geleidbaarheid is. Laat het fluïdum een ideale geleider zijn, $\sigma \to \infty$, met eindige stromen.
+
+<Part label="a" points={4}>
+
+Toon aan dat $\vec E = -\vec u \times \vec B$ in het fluïdum, en dat het magnetisch veld dan voldoet aan
+
+<Formula label="De veldvergelijking van een ideaal geleidend fluïdum" tex="\frac{\partial\vec B}{\partial t} = \nabla \times \left(\vec u \times \vec B\right)" cite="mit" at="Problem 6, p. 1 (our own problem)" />
+
+<Hint>
+
+Deel de wet van Ohm door $\sigma$ en laat $\sigma \to \infty$.
+
+</Hint>
+
+<Hint>
+
+De inductiewet van Faraday, $\nabla \times \vec E = -\partial\vec B/\partial t$, geldt in het laboratoriumstelsel.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Door de oneindige geleidbaarheid moet het elektrisch veld dat het bewegende fluïdum voelt, $\vec E + \vec u \times \vec B$, nul zijn, en de inductiewet van Faraday maakt daar een vergelijking voor alleen $\vec B$ van.
+
+<Step title="Het elektrisch veld">
+
+$\vec E + \vec u \times \vec B = \vec J/\sigma \to 0$ als $\sigma \to \infty$ met eindige $\vec J$, dus $\vec E = -\vec u \times \vec B$.
+
+</Step>
+
+<Step title="De veldvergelijking">
+
+De inductiewet van Faraday (collegeaantekeningen 14, dia 8, vergelijking (14)) geeft $\partial\vec B/\partial t = -\nabla \times \vec E = \nabla \times (\vec u \times \vec B)$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor een fluïdum in rust, $\vec u = 0$, kan het veld niet veranderen: de uitkomst van Opgave 3(a) voor een ideale geleider.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Neem een willekeurig oppervlak $S(t)$ waarvan de randkromme $C(t)$ met het fluïdum meebeweegt, elk punt van $C$ met de plaatselijke snelheid $\vec u$. Toon aan dat de flux $\Phi = \int_S\vec B \cdot d\vec a$ erdoor niet in de tijd verandert: de veldlijnen zijn in het fluïdum ingevroren.
+
+<Hint>
+
+De flux verandert om twee redenen: het veld verandert in vaste punten, en het oppervlak beweegt. In de tijd $dt$ bestrijkt een kort stukje $d\vec\ell$ van de rand de kleine oppervlakte $(\vec u\,dt) \times d\vec\ell$. Welke flux gaat daardoorheen?
+
+</Hint>
+
+<Hint>
+
+Schrijf de flux door de bestreken strook als een lijnintegraal van $\vec u \times \vec B$ rond $C$, met $\vec B \cdot (\vec u \times d\vec\ell) = -(\vec u \times \vec B) \cdot d\vec\ell$. Gebruik daarna onderdeel (a) en de stelling van Stokes voor het eerste deel.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De verandering van de flux door een bewegende lus heeft een deel door het veranderende veld en een deel door de bewegende rand. In een ideale geleider heffen die twee elkaar precies op.
+
+<Step title="De twee delen">
+
+Omdat $\nabla \cdot \vec B = 0$, is de flux door het nieuwe oppervlak $S(t + dt)$ gelijk aan de flux door $S(t)$ op het nieuwe tijdstip plus de flux door de strook die de rand bestrijkt. Het oppervlakte-element van de strook is $(\vec u\,dt) \times d\vec\ell$, met de oriëntatie van $S$, dus
+
+<Formula label="De verandering van de flux door een bewegend oppervlak" tex="\frac{d\Phi}{dt} = \int_S\frac{\partial\vec B}{\partial t} \cdot d\vec a + \oint_C\vec B \cdot \left(\vec u \times d\vec\ell\right) = \int_S\frac{\partial\vec B}{\partial t} \cdot d\vec a - \oint_C\left(\vec u \times \vec B\right) \cdot d\vec\ell" cite="mit" at="Problem 6, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De delen heffen elkaar op">
+
+Volgens onderdeel (a) en de stelling van Stokes is $\int_S\dfrac{\partial\vec B}{\partial t} \cdot d\vec a = \int_S\left[\nabla \times (\vec u \times \vec B)\right] \cdot d\vec a = \oint_C(\vec u \times \vec B) \cdot d\vec\ell$, en dat heft de tweede term op. Dus $d\Phi/dt = 0$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+In een homogene stroming, $\vec u$ constant, wordt een homogeen veld gewoon onveranderd meegevoerd, $\nabla \times (\vec u \times \vec B) = 0$, en elke lus die met het fluïdum meedrijft, houdt zijn flux, zoals het moet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Neem als ruw model een bol van ideaal geleidend fluïdum met straal $R$, met een veld van grootte $B$ dwars door zijn midden, die krimpt tot de straal $r$ en daarbij zijn vorm houdt, zodat elke lengte in dezelfde verhouding krimpt. Wat is het veld $B'$ daarna?
+
+<Hint>
+
+Neem een lus die met het fluïdum meebeweegt, rond de evenaar van de bol. Zijn flux blijft hetzelfde; hoe verandert de oppervlakte die hij omsluit?
+
+</Hint>
+
+<Answer id="p6-b" label="$B' =$" expr="B*R^2/r^2"
+  vars={{ B: [0.5, 2], R: [2, 5], r: [0.5, 1.5] }}
+  names={{ B: "B", R: "R", r: "r" }}
+  mistakes={[
+    { expr: "B*R^3/r^3", hint: "Dan zou het veld schalen als de dichtheid van de materie, als het omgekeerde van het volume. De ingevroren flux is het veld maal een oppervlakte, dus het kwadraat van de straal telt." },
+    { expr: "B*R/r", hint: "Dat schaalt het veld als een lengte. De ingevroren grootheid is een flux, een veld maal een oppervlakte, en een oppervlakte krimpt als het kwadraat van de straal." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De flux door elke lus die met het fluïdum meebeweegt, is constant, en de oppervlakte van zo'n lus krimpt als het kwadraat van de lengtes.
+
+<Step title="Het veld">
+
+Een lus rond de evenaar omsluit ervoor de flux $B\pi R^2$ en erna $B'\pi r^2$. Met behoud van $\Phi$:
+
+<Formula label="Het veld van een gekrompen bol" tex="B' = B\,\frac{R^2}{r^2}" cite="mit" at="Problem 6, p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De energie van het veld, $\frac{B^2}{2\mu_0}$ maal het volume, groeit als $R^4/r^4 \times r^3/R^3 = R/r$: er moet arbeid tegen het veld verricht worden om het samen te drukken, zoals bij een gas.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+In dit model krimpt een bol met straal $7.0\times10^8$ m en een veld van 0,010 T tot de straal 12 km (onze eigen getallen). Bepaal $B'$ in eenheden van $10^7$ T.
+
+<Hint>
+
+De verhouding van de stralen is groot; kwadrateer haar.
+
+</Hint>
+
+<Answer id="p6-num" scale="1e7" label="$B'$ in eenheden van $10^7$ T:" value="3.40" tolerance="1%" calc="p6-num" />
+
+<Solution>
+
+**Het idee.** Vul de getallen in in onderdeel (c).
+
+<Step title="Het getal">
+
+$R/r = 7.0\times10^8/1.2\times10^4 = 5.83\times10^4$, waarvan het kwadraat $3.40\times10^9$ is, dus $B' = 0.010\ \text{T} \times 3.40\times10^9 = 3.40\times10^7$ T.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het veld groeit met de factor waarmee de oppervlakte krimpt, meer dan drie miljard. Het model van een homogene, ideaal geleidende samentrekking is maar ruw.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="De Poyntingvector en de energiestroom in een transmissielijn (onze eigen opgave)" points={20} mit="Problem 7">
+
+Het blad van MIT geeft hier alleen het nummer van een opgave uit een leerboek, onder de titel "The Poynting vector and the flow of energy in a transmission line". De opgave hieronder is onze eigen opgave, over hetzelfde onderwerp.
+
+De energiedichtheid van het elektromagnetische veld en de energiestroom per oppervlakte-eenheid en per tijdseenheid, de Poyntingvector, zijn
+
+<Formula label="Energiedichtheid en Poyntingvector" tex="u = \frac12\left[\varepsilon_0|\vec E|^2 + \frac{1}{\mu_0}|\vec B|^2\right], \qquad \vec S = \frac{1}{\mu_0}\,\vec E \times \vec B" cite="reading1" at="slide 12, eqs. (24) and (25)" />
+
+Een coaxiale kabel (coaxial cable) heeft een massieve binnendraad met straal $a$ en een dunne buitencilinder met straal $b$, met lege ruimte ertussen; beide geleiders zijn ideaal. Aan het ene uiteinde is tussen de twee een batterij met spanning $V$ aangesloten, en aan het andere uiteinde een weerstand (resistor) $R$, zodat een constante stroom $I = V/R$ heen door de binnendraad loopt en terug door de buitencilinder.
+
+<Part label="a" points={6}>
+
+Bepaal de Poyntingvector tussen de geleiders, $a < s < b$, uitgedrukt in $V$, $I$, $s$, $a$ en $b$. Geef zijn component $S_z$ langs de kabel, met $\hat z$ van de batterij naar de weerstand.
+
+<Hint>
+
+De binnendraad draagt een lading $\lambda$ per lengte-eenheid. Bepaal $E$ met de wet van Gauss (Gauss's law), en leg daarna $\lambda$ vast met de spanning tussen de geleiders, de integraal van $E$ van $a$ tot $b$.
+
+</Hint>
+
+<Hint>
+
+$B$ tussen de geleiders volgt uit de wet van Ampère met de stroom $I$ van de binnendraad. Neem daarna $\vec E \times \vec B/\mu_0$, met $\hat s \times \hat\phi = \hat z$.
+
+</Hint>
+
+<Answer id="p7-s" label="$S_z =$" expr="V*I/(2*pi*s^2*log(b/a))"
+  vars={{ V: [1, 3], I: [1, 3], s: [1.2, 1.8], a: [0.5, 1], b: [2, 3] }}
+  names={{ V: "V", I: "I", s: "s", a: "a", b: "b" }}
+  mistakes={[
+    { expr: "V*I/(2*pi*s^2)", hint: "Dat gebruikt E = V/s. De spanning tussen de geleiders is de integraal van E = λ/(2πε₀s) van a tot b, en daar komt ln(b/a) uit." },
+    { expr: "V*I/(pi*(b^2 - a^2))", hint: "Dat verdeelt het vermogen gelijkmatig over de spleet. E en B nemen allebei af als 1/s, dus S neemt af als 1/s² en is het grootst naast de binnendraad." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Tussen de geleiders wijst het elektrisch veld van de binnendraad af en cirkelt het magnetisch veld eromheen, dus hun uitproduct wijst langs de kabel.
+
+<Step title="De velden">
+
+Volgens de wet van Gauss is $E = \lambda/(2\pi\varepsilon_0 s)$, en $V = \int_a^b E\,ds = \dfrac{\lambda}{2\pi\varepsilon_0}\ln\dfrac ba$. Volgens de wet van Ampère is $B = \mu_0 I/(2\pi s)$. Dus
+
+<Formula label="De velden in de coaxiale kabel" tex="\vec E = \frac{V}{s\ln(b/a)}\,\hat s, \qquad \vec B = \frac{\mu_0 I}{2\pi s}\,\hat\phi" cite="mit" at="Problem 7, p. 2 (our own solution)" />
+
+met de binnendraad op de hogere potentiaal en zijn stroom naar de weerstand gericht.
+
+</Step>
+
+<Step title="De Poyntingvector">
+
+<Formula label="De Poyntingvector in de coaxiale kabel" tex="\vec S = \frac{1}{\mu_0}\,\vec E \times \vec B = \frac{VI}{2\pi s^2\ln(b/a)}\,\hat z" cite="mit" at="Problem 7, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: V A/m² = W/m², een vermogen per oppervlakte-eenheid. Hij wijst van de batterij naar de weerstand, waar de energie heen gaat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Integreer $S_z$ over de doorsnede van de spleet om het vermogen te vinden dat langs de kabel getransporteerd wordt, en toon aan dat het gelijk is aan $VI$. Zeg daarna waar de energie stroomt.
+
+<Hint>
+
+Het oppervlakte-element van een ring met straal $s$ is $2\pi s\,ds$.
+
+</Hint>
+
+<Hint>
+
+Binnen een ideale geleider is het elektrisch veld nul. Wat maakt dat van de Poyntingvector daar?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De velden transporteren precies het vermogen dat de batterij levert, en ze transporteren het in de ruimte tussen de draden.
+
+<Step title="Het vermogen">
+
+<Formula label="Het vermogen dat de kabel transporteert" tex="P = \int_a^b\frac{VI}{2\pi s^2\ln(b/a)}\,2\pi s\,ds = \frac{VI}{\ln(b/a)}\int_a^b\frac{ds}{s} = VI" cite="mit" at="Problem 7, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Waar het stroomt">
+
+In de ideale geleiders is $\vec E = 0$, dus daar is $\vec S = 0$: er gaat geen energie door de draden zelf. Alle energie gaat door de spleet, in de velden, en de draden leiden haar alleen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$VI = I^2R$ is het vermogen dat de weerstand in warmte omzet, dus de energie die bij de batterij de kabel binnengaat, komt volledig aan bij de weerstand.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Kijk nu naar een weerstand zelf: een rechte draad met straal $a$, lengte $L$ en weerstand $R$ die de stroom $I$ voert, gelijkmatig verdeeld over zijn doorsnede. Bepaal de grootte van de Poyntingvector aan het oppervlak van de draad, en de richting ervan.
+
+<Hint>
+
+Binnen de draad is $E = IR/L$ langs de draad, en de component van $\vec E$ langs een oppervlak is continu over dat oppervlak heen. Bepaal $B$ aan het oppervlak met de wet van Ampère.
+
+</Hint>
+
+<Hint>
+
+Reken $\hat z \times \hat\phi$ uit om de richting te vinden.
+
+</Hint>
+
+<Answer id="p7-wire" label="$|\vec S|$ aan het oppervlak $=$" expr="I^2*R/(2*pi*a*L)"
+  vars={{ I: [1, 3], R: [1, 3], a: [0.5, 1], L: [1, 3] }}
+  names={{ I: "I", R: "R", a: "a", L: "L" }}
+  mistakes={[
+    { expr: "I^2*R/(pi*a^2*L)", hint: "Dat is de warmte per volume-eenheid, I²R gedeeld door het volume πa²L van de draad, in W/m³. De Poyntingvector is een vermogen per oppervlakte-eenheid van het oppervlak dat hij doorsnijdt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In een weerstand wijst het elektrisch veld langs de draad en cirkelt het magnetisch veld eromheen, dus de energie stroomt door de zijkanten naar binnen, niet erlangs.
+
+<Step title="De velden en de flux">
+
+Aan het oppervlak is $\vec E = (IR/L)\,\hat z$ en $\vec B = \mu_0 I/(2\pi a)\,\hat\phi$, en $\hat z \times \hat\phi = -\hat s$:
+
+<Formula label="De Poyntingvector aan het oppervlak van een weerstand" tex="\vec S = \frac{1}{\mu_0}\,\frac{IR}{L}\,\frac{\mu_0 I}{2\pi a}\left(\hat z \times \hat\phi\right) = -\frac{I^2R}{2\pi aL}\,\hat s" cite="mit" at="Problem 7, p. 2 (our own solution)" />
+
+Hij wijst de draad in, naar de as van de draad.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Maal de zijoppervlakte $2\pi aL$ is de instroom $I^2R$, precies de warmte die de weerstand maakt. De energie die in onderdeel (b) door de spleet van de kabel liep, gaat de weerstand door zijn zijkanten binnen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+De kabel van onderdelen (a) en (b) heeft $a = 0.50$ mm en $b = 2.0$ mm, met $V = 12.0$ V en $R = 50.0$ Ω (onze eigen getallen). Bepaal $S_z$ bij $s = 1.00$ mm, in kilowatt per vierkante meter.
+
+<Hint>
+
+Eerst de stroom, daarna onderdeel (a). $\ln 4 = 1.386$.
+
+</Hint>
+
+<Answer id="p7-num" label="$S_z$ in kW/m²:" value="331" tolerance="1%" calc="p7-num" />
+
+<Solution>
+
+**Het idee.** Vul de getallen in in onderdeel (a).
+
+<Step title="Het getal">
+
+$I = 12.0/50.0 = 0.240$ A, dus $S_z = \dfrac{12.0 \times 0.240}{2\pi \times (1.00\times10^{-3})^2 \times 1.386}$ W/m² $= 3.31\times10^5$ W/m², dat is 331 kW/m².
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Rechtstreeks uit de velden: $E = 12.0/(10^{-3} \times 1.386) = 8.66\times10^3$ V/m en $B = 2\times10^{-7} \times 0.240/10^{-3} = 4.80\times10^{-5}$ T, en $EB/\mu_0 = 3.31\times10^5$ W/m². Groot, maar over een heel kleine oppervlakte: de hele spleet transporteert maar $VI = 2.88$ W.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 8
+
+<Exercise id="p8" title="Nog meer plezier met $\delta$-functies" points={20} mit="Problem 8" optional>
+
+Deze opgave is de bonusopgave van MIT, hier facultatief. Ze oefent wat wel en niet mag met deltafuncties. Behandel ze, en de functies in deze opgave, als **distributies** (distributions): objecten die alleen gedefinieerd zijn door wat ze geven als je ze met een testfunctie $\varphi(x)$ vermenigvuldigt en over alle $x$ integreert. Een testfunctie is glad en neemt snel af als $|x| \to \infty$. (Wiskundigen nemen vaak de Schwartzfuncties: oneindig vaak differentieerbaar, waarbij de functie en al haar afgeleiden sneller afnemen dan elke macht. Strengheid wordt hier niet verwacht: vertrouw op de gewone rekenregels van de analyse.) Twee objecten zijn gelijk als distributies als ze voor elke testfunctie dezelfde integraal geven. De afgeleide van een distributie $\Psi(x)$ is gedefinieerd door de afgeleide naar de testfunctie te verplaatsen, zoals bij partiële integratie (integration by parts):
+
+<Formula label="De afgeleide van een distributie" tex="\int_{-\infty}^{\infty}\varphi(x)\,\frac{d\Psi(x)}{dx}\,dx \equiv -\int_{-\infty}^{\infty}\frac{d\varphi(x)}{dx}\,\Psi(x)\,dx" cite="mit" at="Problem 8(a), Eq. (8.3), p. 2" />
+
+<Part label="a" points={3}>
+
+De stapfunctie is
+
+<Formula label="De stapfunctie" tex="\theta(x) = \begin{cases} 1 & \text{als } x > 0 \\ 0 & \text{als } x < 0 \end{cases}" cite="mit" at="Problem 8(a), Eq. (8.1), p. 2" />
+
+waarbij $\theta(0)$ vaak op $\tfrac12$ gezet wordt; als distributie doet haar waarde in het ene punt $x = 0$ er niet toe. Bewijs, als distributies,
+
+<Formula label="De afgeleide van de stapfunctie" tex="\frac{d\theta(x)}{dx} = \delta(x)" cite="mit" at="Problem 8(a), Eq. (8.2), p. 2 (boxed)" />
+
+dat wil zeggen, toon aan dat voor elke testfunctie
+
+<Formula label="Hetzelfde, getest" tex="\int_{-\infty}^{\infty}\varphi(x)\,\frac{d\theta(x)}{dx}\,dx = \int_{-\infty}^{\infty}\varphi(x)\,\delta(x)\,dx" cite="mit" at="Problem 8(a), Eq. (8.4), p. 2" />
+
+Dit onderdeel heeft geen vak.
+
+<Hint>
+
+De hint van MIT: als je ziet wat er werkelijk gevraagd wordt, kost het een of twee regels.
+
+</Hint>
+
+<Hint>
+
+Gebruik de definitie van de afgeleide. De stapfunctie beperkt de integraal dan alleen tot $x > 0$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Volgens de definitie is de linkerkant een gewone integraal van $\varphi'$, die de hoofdstelling van de integraalrekening (fundamental theorem of calculus) meteen uitrekent.
+
+<Step title="Twee regels">
+
+$\displaystyle\int_{-\infty}^{\infty}\varphi\,\frac{d\theta}{dx}\,dx \equiv -\int_{-\infty}^{\infty}\frac{d\varphi}{dx}\,\theta\,dx = -\int_0^{\infty}\frac{d\varphi}{dx}\,dx = -\left[\varphi(\infty) - \varphi(0)\right] = \varphi(0)$, omdat $\varphi$ op oneindig nul is. En $\int\varphi\,\delta\,dx = \varphi(0)$ volgens de definitie van de deltafunctie. De twee kanten zijn gelijk voor elke testfunctie.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De waarde $\theta(0)$ kwam nergens in voor: één punt verandert een integraal niet, en daarom doet die waarde er voor een distributie niet toe.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Toon aan dat, als distributies,
+
+<Formula label="Machten van de stapfunctie" tex="\theta^n(x) = \theta(x)" cite="mit" at="Problem 8(b), Eq. (8.5), p. 3 (boxed)" />
+
+voor elk positief geheel getal $n$: vermenigvuldigd met een willekeurige testfunctie en geïntegreerd van $-\infty$ tot $\infty$ geven de twee kanten hetzelfde getal. Dit onderdeel heeft geen vak.
+
+<Hint>
+
+Wat is $\theta^n(x)$ voor $x > 0$, en voor $x < 0$?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** $1^n = 1$ en $0^n = 0$; de twee functies kunnen alleen bij $x = 0$ verschillen.
+
+<Step title="Vergelijk de integralen">
+
+Voor $x \ne 0$ is $\theta^n(x) = \theta(x)$, dus beide integralen zijn gelijk aan $\int_0^{\infty}\varphi(x)\,dx$. Bij $x = 0$ kunnen ze verschillen (met $\theta(0) = \tfrac12$ is $\theta^n(0) = 2^{-n}$), maar één punt verandert een integraal niet.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Als gewone functies zijn de twee kanten bij $x = 0$ niet gelijk, en dat is precies het soort verschil dat gelijkheid als distributies negeert.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+De afgeleide van een distributie is altijd gedefinieerd, door de definitie hierboven. Het lijkt dus alsof we de identiteit van onderdeel (b) zouden kunnen differentiëren tot
+
+<Formula label="Een verleidelijke afgeleide" tex="n\,\theta^{n-1}(x)\,\delta(x) = \delta(x) \quad (?)" cite="mit" at="Problem 8(c), Eq. (8.6), p. 3 (MIT puts the question mark over the equals sign)" />
+
+Toon aan dat dit samen met onderdeel (b) tot een tegenspraak leidt. De les: de afgeleide van een distributie is altijd goed gedefinieerd, maar een product van twee distributies, zoals $\theta(x)\delta(x)$ of $\delta^2(x)$, in het algemeen niet. ($\delta^3(\vec r) \equiv \delta(x)\delta(y)\delta(z)$ is wel in orde, omdat de drie factoren van onafhankelijke coördinaten afhangen: het is één deltafunctie op de driedimensionale ruimte.) Beantwoord daarna de vraag van MIT hieronder; het keuzevak is onze toevoeging.
+
+<Hint>
+
+Gebruik onderdeel (b) voor $\theta^{n-1}$ in de verleidelijke vergelijking, met $n = 2$ en daarna met $n = 3$. Wat zou $\theta(x)\delta(x)$ moeten zijn?
+
+</Hint>
+
+<Hint>
+
+De definitie van de afgeleide heeft $\theta^n$ alleen als distributie nodig. Kun je die distributie eenvoudiger schrijven voordat je differentieert?
+
+</Hint>
+
+<Answer id="p8-d" label="Als distributie is $\frac{d}{dx}\theta^n(x)$" choices={["n δ(x), volgens de kettingregel", "δ(x), de afgeleide van θ(x)", "nul, omdat θⁿ buiten x = 0 constant is", "(n/2) δ(x), met θ(0) = 1/2"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Als de verleidelijke vergelijking voor elke $n$ gold, zou het ene product $\theta(x)\delta(x)$ tegelijk gelijk moeten zijn aan verschillende dingen.
+
+<Step title="De tegenspraak">
+
+Volgens onderdeel (b) is $\theta^{n-1} = \theta$ voor $n \ge 2$, dus de verleidelijke vergelijking zou zeggen dat $n\,\theta(x)\delta(x) = \delta(x)$. Voor $n = 2$ geeft dat $\theta\delta = \tfrac12\delta$, voor $n = 3$ geeft het $\theta\delta = \tfrac13\delta$: die kunnen niet allebei gelden. De stap die misging, is de kettingregel toegepast op een product van distributies, dat geen vaste betekenis heeft: $\theta(x)\delta(x)$ vraagt naar de waarde van $\theta$ in precies het punt waar ze springt.
+
+</Step>
+
+<Step title="De afgeleide">
+
+Als distributie is $\theta^n = \theta$, en de afgeleide van een distributie is gedefinieerd, dus $\dfrac{d}{dx}\theta^n(x) = \dfrac{d\theta(x)}{dx} = \delta(x)$ volgens onderdeel (a).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Rechtstreeks: $\int\varphi\,\dfrac{d\theta^n}{dx}\,dx \equiv -\int\varphi'\,\theta^n\,dx = -\int_0^{\infty}\varphi'\,dx = \varphi(0)$, hetzelfde als voor $\delta(x)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Toon aan dat voor elke gladde functie $f(x)$, als distributies,
+
+<Formula label="Een gladde factor bij een deltafunctie" tex="f(x)\,\delta(x - x_0) = f(x_0)\,\delta(x - x_0)" cite="mit" at="Problem 8(d), Eq. (8.7), p. 3 (boxed)" />
+
+Dit onderdeel heeft geen vak.
+
+<Hint>
+
+Vermenigvuldig beide kanten met $\varphi(x)$ en integreer. Links is $f\varphi$ zelf een gladde functie.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een deltafunctie pikt van wat ermee vermenigvuldigd wordt alleen de waarde in één punt op.
+
+<Step title="Test beide kanten">
+
+Links: $\int\varphi(x)f(x)\,\delta(x - x_0)\,dx = \varphi(x_0)f(x_0)$. Rechts: $f(x_0)\int\varphi(x)\,\delta(x - x_0)\,dx = f(x_0)\varphi(x_0)$. Ze zijn gelijk voor elke testfunctie.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dit is een product van een distributie met een gladde functie, niet met een andere distributie, dus het is goed gedefinieerd, anders dan de producten van onderdeel (c).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={3}>
+
+Differentiëren van de identiteit van onderdeel (d) geeft
+
+<Formula label="De identiteit gedifferentieerd" tex="\frac{df(x)}{dx}\,\delta(x - x_0) + f(x)\,\frac{d\delta(x - x_0)}{dx} = f(x_0)\,\frac{d\delta(x - x_0)}{dx}" cite="mit" at="Problem 8(e), Eq. (8.8), p. 3" />
+
+De twee kanten zien er niet gelijk uit. Toon aan dat ze het wel zijn. Dit onderdeel heeft geen vak.
+
+<Hint>
+
+Test beide kanten met $\varphi$. Gebruik voor de termen met $d\delta/dx$ de definitie van de afgeleide: de afgeleide gaat over op al het andere in de integrand.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een afgeleide van een deltafunctie pikt de afgeleide op van wat ermee vermenigvuldigd wordt, en de productregel (product rule) levert dan een term op die de eerste term opheft.
+
+<Step title="De linkerkant">
+
+$\int\varphi f'\,\delta(x - x_0)\,dx = \varphi(x_0)f'(x_0)$, en $\int\varphi f\,\dfrac{d\delta(x - x_0)}{dx}\,dx = -\int(\varphi f)'\,\delta(x - x_0)\,dx = -\varphi'(x_0)f(x_0) - \varphi(x_0)f'(x_0)$. Hun som is $-\varphi'(x_0)f(x_0)$.
+
+</Step>
+
+<Step title="De rechterkant">
+
+$f(x_0)\int\varphi\,\dfrac{d\delta(x - x_0)}{dx}\,dx = -f(x_0)\varphi'(x_0)$. De twee kanten zijn gelijk voor elke testfunctie.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De term $f'\delta$ links wordt opgeheven door het deel van $f\,\delta'$ waarin de afgeleide op $f$ valt; wat overblijft, kent alleen de waarde $f(x_0)$, zoals de rechterkant zegt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={4}>
+
+Bereken
+
+<Formula label="Een deltafunctie van een functie" tex="G[\varphi(x)] \equiv \int_{-\infty}^{\infty}\varphi(x)\,\delta\!\left(x^2 - a^2\right)dx" cite="mit" at="Problem 8(f), Eq. (8.9), p. 3" />
+
+waarin $a$ een positieve constante is. Bepaal daarna, als onze toevoeging, het getal $G$ voor de testfunctie $\varphi(x) = e^{-(x - 1/2)^2}$ en $a = 1$, als decimaal getal.
+
+<Hint>
+
+Het argument $x^2 - a^2$ is nul in twee punten. Ga bij elk ervan over op de variabele $y = x^2 - a^2$.
+
+</Hint>
+
+<Hint>
+
+Bij $x = \pm a$ is $dy = 2x\,dx$, dus een deltafunctie van $y$ wordt daar een deltafunctie van $x$ gedeeld door $|2x|$.
+
+</Hint>
+
+<Answer id="p8-g" label="$G$ voor $\varphi(x) = e^{-(x - 1/2)^2}$, $a = 1$:" value="0.442" tolerance="1%" calc="p8-g" />
+
+<Solution>
+
+**Het idee.** Een deltafunctie van een functie pikt elk nulpunt van die functie op, elk met als gewicht één gedeeld door de grootte van de helling van de functie daar.
+
+<Step title="De twee nulpunten">
+
+$x^2 - a^2 = 0$ bij $x = a$ en $x = -a$, met hellingen $2x = \pm 2a$. Bij elk nulpunt is $\delta(x^2 - a^2) = \delta(x \mp a)/|2a|$, dus
+
+<Formula label="De deltafunctie van $x^2 - a^2$" tex="\delta\!\left(x^2 - a^2\right) = \frac{\delta(x - a) + \delta(x + a)}{2a}, \qquad G[\varphi] = \frac{\varphi(a) + \varphi(-a)}{2a}" cite="mit" at="Problem 8(f), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Het getal">
+
+Met $\varphi(x) = e^{-(x - 1/2)^2}$ en $a = 1$: $G = \tfrac12\left[e^{-1/4} + e^{-9/4}\right] = \tfrac12(0.7788 + 0.1054) = 0.442$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Als je de deltafunctie vervangt door een smalle Gaussfunctie met breedte $10^{-2}$ en numeriek integreert, krijg je ook 0,442. Eenheden: $\delta(x^2 - a^2)$ heeft de eenheid van $1/a^2$, en $G$ die van $\varphi/a$, zoals de uitkomst laat zien.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
