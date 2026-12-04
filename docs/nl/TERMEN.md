@@ -3547,7 +3547,7 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 
 ## Additions (Account B, 2026-12-04)
 
-8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 to 3 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
 
 | English | Nederlands | Note | Page |
 |---|---|---|---|
@@ -3611,5 +3611,9 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | branch point; radius of convergence; asymptotic expansion | het vertakkingspunt; de convergentiestraal; de asymptotische ontwikkeling | | perturbation-series-degenerate-levels |
 | number states; toy model; state space | de aantaltoestanden; het speelgoedmodel (toy model); de toestandsruimte | | perturbation-series-degenerate-levels |
 | one rung at a time; unit-free | sport voor sport; zonder eenheid | | perturbation-series-degenerate-levels |
+| resolution of the identity; master equation; admixture | de ontbinding van de identiteit; de hoofdvergelijking; de bijmenging | | degeneracy-lifted-first-second-order |
+| perturbation parameter; gap (between levels) | de storingsparameter; de energiekloof (gap) | | degeneracy-lifted-first-second-order |
+| survive first order; the basis that diagonalizes δH | in eerste orde blijven bestaan; de basis waarin δH diagonaal is | never "de eerste orde overleven" / "de basis die δH diagonaliseert" | degeneracy-lifted-first-second-order |
+| words inside \text{} of a Formula | translated (STIJL §3) | the one allowed change inside tex | degeneracy-lifted-first-second-order |
 
 Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
