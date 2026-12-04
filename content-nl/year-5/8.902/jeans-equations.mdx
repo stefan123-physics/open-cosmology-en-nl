@@ -1,0 +1,160 @@
+---
+translatedFrom: "ad0b56b297e2"
+status: reviewed
+title: "De verdelingsfunctie, de botsingsloze vergelijking van Boltzmann en de vergelijkingen van Jeans"
+summary: "De sterren van een sterrenstelsel (galaxy) worden beschreven door hun faseruimteverdelingsfunctie (phase-space distribution function) f(x, v, t). Omdat sterren noch ontstaan noch verdwijnen en zonder botsingen bewegen, voldoet f aan een zesdimensionale continuïteitsvergelijking (continuity equation): de botsingsloze vergelijking van Boltzmann (collisionless Boltzmann equation), ook de vergelijking van Vlasov (Vlasov equation) genoemd. De snelheidsmomenten (velocity moments) ervan geven vergelijkingen zoals die van een vloeistof: de continuïteitsvergelijking en de vergelijkingen van Jeans (Jeans equations), waarin de snelheidsdispersie (velocity dispersion) de rol van de druk (pressure) speelt. Voor een stationair (steady), bolsymmetrisch (spherically symmetric) systeem zet de radiale vergelijking van Jeans gemeten dichtheden en snelheidsdispersies om in de massa M(<r), op de onzekere anisotropie (anisotropy) β na."
+leadsTo:
+  - "Stabiliteit van stersystemen: wanneer een evenwicht dat door deze vergelijkingen wordt beschreven stabiel is, en het criterium van Jeans."
+quiz:
+  - question: "Waarom voldoet de verdelingsfunctie aan een continuïteitsvergelijking in de zesdimensionale faseruimte?"
+    choices: ["Omdat de energie behouden is", "Omdat sterren noch ontstaan noch verdwijnen en zonder botsingen vloeiend door de faseruimte bewegen, zodat de kans stroomt als een vloeistof", "Omdat de potentiaal statisch is", "Omdat het systeem bolsymmetrisch is"]
+    explanation: "Met $\\dot{\\vec x} = \\vec v$ en $\\dot{\\vec v} = -\\nabla\\phi$ wordt de 6D-continuïteitsvergelijking de botsingsloze vergelijking van Boltzmann."
+  - question: "Welke term speelt in de vergelijking van Jeans de rol van de druk?"
+    choices: ["$\\partial\\bar v_j/\\partial t$", "$\\sum_i\\bar v_i\\,\\partial\\bar v_j/\\partial x_i$", "$-\\frac1n\\sum_i\\partial(n\\sigma_{ij}^2)/\\partial x_i$", "$-\\partial\\phi/\\partial x_j$"]
+    explanation: "Willekeurige bewegingen van sterren duwen naar buiten, zoals de thermische bewegingen van gasmoleculen; $n\\sigma^2$ werkt als een druk: met de massadichtheid $\\rho = mn$ is $P = \\rho\\sigma^2$."
+  - question: "Een bolvormig sterrenstelsel heeft isotrope banen ($\\beta = 0$), een constante snelheidsdispersie $\\sigma$ en een dichtheid van tracers $n \\propto r^{-2}$. Welke massa ligt binnen $r$?"
+    choices: ["$M = \\sigma^2r/G$", "$M = 2\\sigma^2r/G$", "$M = 3\\sigma^2r/G$", "$M = \\sigma^2r/(2G)$"]
+    explanation: "$M = -\\frac{r\\sigma^2}{G}\\left(\\frac{d\\ln n}{d\\ln r} + \\frac{d\\ln\\sigma^2}{d\\ln r} + 2\\beta\\right) = -\\frac{r\\sigma^2}{G}(-2 + 0 + 0) = 2\\sigma^2r/G$: de singuliere isotherme bol, met $v_c^2 = 2\\sigma^2$."
+  - question: "Wat betekent een anisotropieparameter $\\beta$ dicht bij 1?"
+    choices: ["Bijna cirkelvormige banen", "Bijna radiale banen: de radiale snelheidsdispersie is veel groter dan de tangentiële", "Isotrope banen", "Een roterend systeem"]
+    explanation: "$\\beta = 1 - \\sigma_t^2/\\sigma_{rr}^2$: $\\beta = 0$ is isotroop, $\\beta \\to 1$ radiaal, $\\beta < 0$ tangentieel (bijna cirkelvormig)."
+flashcards:
+  - front: "Botsingsloze vergelijking van Boltzmann"
+    back: "$\\dfrac{\\partial f}{\\partial t} + \\vec v\\cdot\\dfrac{\\partial f}{\\partial\\vec x} - \\dfrac{\\partial\\phi}{\\partial\\vec x}\\cdot\\dfrac{\\partial f}{\\partial\\vec v} = 0$: de 6D-continuïteitsvergelijking voor sterren in een gladde potentiaal."
+  - front: "Vergelijking van Jeans"
+    back: "$\\dfrac{\\partial\\bar v_j}{\\partial t} + \\sum_i\\bar v_i\\dfrac{\\partial\\bar v_j}{\\partial x_i} = -\\dfrac1n\\sum_i\\dfrac{\\partial(n\\sigma_{ij}^2)}{\\partial x_i} - \\dfrac{\\partial\\phi}{\\partial x_j}$"
+  - front: "Massa uit de bolsymmetrische vergelijking van Jeans"
+    back: "$M(<r) = -\\dfrac{r\\sigma_{rr}^2}{G}\\left(\\dfrac{d\\ln n}{d\\ln r} + \\dfrac{d\\ln\\sigma_{rr}^2}{d\\ln r} + 2\\beta\\right)$, met $\\beta = 1 - \\sigma_t^2/\\sigma_{rr}^2$."
+---
+
+Afzonderlijke banen (orbits), het onderwerp van de vorige pagina, zijn niet genoeg om een sterrenstelsel van $10^{11}$ sterren te beschrijven. Wat je nodig hebt, is hoe **alle** sterren over plaatsen (positions) en snelheden verdeeld zijn. College 6 van 8.902 (paragraaf 3.C van de aantekeningen) voert die verdeling in, leidt de vergelijking af waaraan ze voldoet en haalt daaruit vergelijkingen zoals die van een vloeistof, die je met waarnemingen kunt vergelijken. (De aantekeningen openen met de verbanden tussen lichtkracht (luminosity) en snelheid, die op de vorige pagina aan bod kwamen, en sluiten af met het begin van paragraaf 3.D over stabiliteit, die op de volgende pagina aan bod komt.)
+
+## De faseruimteverdelingsfunctie
+
+Elke ster heeft een plaats $\vec x$ en een snelheid $\vec v$: een punt in de zesdimensionale **faseruimte** (phase space). De **faseruimteverdelingsfunctie** $f$ is zo gedefinieerd dat
+
+<Formula label="Faseruimteverdelingsfunctie" tex="f(\vec x, \vec v, t)\,d^3\vec x\,d^3\vec v" cite="reading1" at="eq. (164), p. 37" />
+
+de kans (probability) is dat een willekeurig gekozen ster zich op tijdstip $t$ binnen $d^3\vec x$ van $\vec x$ en binnen $d^3\vec v$ van $\vec v$ bevindt. Als kans is de verdelingsfunctie op elk tijdstip genormeerd:
+
+<Formula label="Normering" tex="\int f(\vec x, \vec v, t)\,d^3\vec x\,d^3\vec v = 1" cite="reading1" at="eq. (165), p. 38" />
+
+## De botsingsloze vergelijking van Boltzmann
+
+Sterren ontstaan noch verdwijnen, en zonder botsingen bewegen ze vloeiend door de faseruimte. De kans blijft daarom behouden terwijl ze stroomt, dus $f$ voldoet aan een continuïteitsvergelijking in zes dimensies. Met de faseruimtevector $\vec w = (\vec x, \vec v)$,
+
+<Formula label="Zesdimensionale continuïteitsvergelijking" tex="\vec w = (\vec x, \vec v), \qquad \frac{\partial f}{\partial t} + \frac{\partial}{\partial\vec w}\cdot\left(f\dot{\vec w}\right) = 0" cite="reading1" at="eqs. (166)–(167), p. 38" />
+
+dezelfde vorm als de continuïteitsvergelijking van een 3D-vloeistof. Splits $\vec w$ in zijn delen, met $\dot{\vec x} = \vec v$ en $\dot{\vec v} = -\nabla\phi$ (de gradiënt hangt niet van $\vec v$ af, terwijl $\vec v$ niet van $\vec x$ afhangt, zodat je beide buiten de afgeleiden kunt halen):
+
+<Formula label="De continuïteitsvergelijking uitgeschreven" tex="0 = \frac{\partial f}{\partial t} + \frac{\partial}{\partial\vec x}\cdot(f\vec v) + \frac{\partial}{\partial\vec v}\cdot\left(f(-\nabla\phi)\right) = \frac{\partial f}{\partial t} + \vec v\cdot\frac{\partial f}{\partial\vec x} - \frac{\partial\phi}{\partial\vec x}\cdot\frac{\partial f}{\partial\vec v}" cite="reading1" at="eq. (168), p. 38" />
+
+Dit is de **botsingsloze vergelijking van Boltzmann** (CBE), ook de vergelijking van Vlasov genoemd:
+
+<Formula label="Botsingsloze vergelijking van Boltzmann" tex="\frac{\partial f}{\partial t} + \vec v\cdot\frac{\partial f}{\partial\vec x} - \frac{\partial\phi}{\partial\vec x}\cdot\frac{\partial f}{\partial\vec v} = 0" cite="reading1" at="eq. (169), p. 38" />
+
+Anders gezegd is $df/dt = 0$ langs de baan van elke ster: de faseruimtedichtheid rond een ster verandert nooit terwijl die ster beweegt. (De vergelijking beschrijft sterren in de gladde potentiaal, en de pagina over relaxatietijden liet zien dat precies dat de situatie in sterrenstelsels is.)
+
+## Momenten van de verdeling
+
+De CBE volledig oplossen is moeilijk. In plaats daarvan neem je gemiddelden over de snelheid, **momenten** (moments), en dat zijn de grootheden die waarnemingen echt meten. De aantaldichtheid (number density), de gemiddelde snelheid (mean velocity) en de snelheidsdispersie zijn
+
+<Formula label="Dichtheid" tex="n = \int f\,d^3\vec v" cite="reading1" at="eq. (170), p. 38" />
+
+<Formula label="Gemiddelde snelheid" tex="\bar v_i = \frac1n\int v_if\,d^3\vec v" cite="reading1" at="eq. (171), p. 39" />
+
+<Formula label="Snelheidsdispersie" tex="\overline{v_iv_j} = \frac1n\int v_iv_jf\,d^3\vec v, \qquad \sigma_{ij}^2 = \overline{v_iv_j} - \bar v_i\bar v_j = \overline{(v_i - \bar v_i)(v_j - \bar v_j)}" cite="reading1" at="eq. (172), p. 39" />
+
+(Hier telt $f$ sterren in plaats van kans, zodat $n$ een aantaldichtheid is. De aantekeningen noemen dit het eerste, tweede en derde moment; in de gebruikelijke telling zijn dat het nulde, eerste en tweede moment.)
+
+## De continuïteitsvergelijking
+
+Integreer de CBE over alle snelheden, term voor term:
+
+<Formula label="De CBE over de snelheid integreren" tex="\int d^3\vec v\,\frac{\partial f}{\partial t} + \int d^3\vec v\,\vec v\cdot\frac{\partial f}{\partial\vec x} - \int d^3\vec v\,\frac{\partial\phi}{\partial\vec x}\cdot\frac{\partial f}{\partial\vec v} = 0" cite="reading1" at="eq. (173), p. 39" />
+
+De eerste term is $\partial n/\partial t$. De tweede, met de afgeleide naar $\vec x$ buiten de integraal gehaald, is $\nabla\cdot(n\bar{\vec v})$. De derde is een totale afgeleide (total derivative) naar $\vec v$; die term is nul omdat $f \to 0$ bij zeer grote snelheden (vergelijking 174). Wat overblijft, is de gewone **continuïteitsvergelijking**:
+
+<Formula label="Continuïteitsvergelijking" tex="\frac{\partial n}{\partial t} + \frac{\partial}{\partial\vec x}\cdot\left(n\bar{\vec v}\right) = 0" cite="reading1" at="eq. (175), p. 39" />
+
+## De vergelijkingen van Jeans
+
+Vermenigvuldig de CBE met een snelheidscomponent $v_j$ en integreer opnieuw (vergelijking 176). De drie termen worden (vergelijking 177):
+
+- de afgeleide naar de tijd: $\partial(n\bar v_j)/\partial t = n\,\partial\bar v_j/\partial t - \bar v_j\sum_i\partial(n\bar v_i)/\partial x_i$, met behulp van de continuïteitsvergelijking;
+- de stromingsterm (streaming term): $\sum_i\partial\left(n\overline{v_iv_j}\right)/\partial x_i = \sum_i\partial\left[n(\sigma_{ij}^2 + \bar v_i\bar v_j)\right]/\partial x_i$;
+- de krachtterm (force term), partieel geïntegreerd naar de snelheid: de integraal is gelijk aan $-n\,\partial\phi/\partial x_j$, en omdat de term met een minteken in de CBE staat, draagt hij $+n\,\partial\phi/\partial x_j$ bij.
+
+Alles samen:
+
+<Formula label="De termen verzamelen" tex="n\frac{\partial\bar v_j}{\partial t} - \bar v_j\sum_i\frac{\partial}{\partial x_i}(n\bar v_i) + \sum_i\frac{\partial}{\partial x_i}\left[n\left(\sigma_{ij}^2 + \bar v_i\bar v_j\right)\right] + n\frac{\partial\phi}{\partial x_j} = 0" cite="reading1" at="eqs. (178)–(179), pp. 40–41" />
+
+[Vergelijking (178) van de aantekeningen heeft $x_i$ in de laatste afgeleide; dat moet $x_j$ zijn, zoals in hun volgende regel.] Als je de afgeleide van $n\bar v_i\bar v_j$ uitwerkt, valt één stuk weg tegen de tweede term, en blijft over
+
+<Formula label="De vergelijking van Jeans, vermenigvuldigd met n" tex="n\frac{\partial\bar v_j}{\partial t} + \sum_i(n\bar v_i)\frac{\partial\bar v_j}{\partial x_i} + \sum_i\frac{\partial}{\partial x_i}\left(n\sigma_{ij}^2\right) + n\frac{\partial\phi}{\partial x_j} = 0" cite="reading1" at="eq. (180), p. 41" />
+
+en na delen door $n$ de **vergelijking van Jeans**:
+
+<Formula label="De vergelijking van Jeans" tex="\frac{\partial\bar v_j}{\partial t} + \sum_i\bar v_i\frac{\partial\bar v_j}{\partial x_i} = -\frac1n\sum_i\frac{\partial\left(n\sigma_{ij}^2\right)}{\partial x_i} - \frac{\partial\phi}{\partial x_j}" cite="reading1" at="eq. (181), p. 41" />
+
+Ze lijkt precies op de vergelijking van Euler (Euler equation) uit de vloeistofdynamica (fluid dynamics). Term voor term (vergelijking 182): de versnelling van de "vloeistof" van sterren; de verandering van de snelheid doordat de stroming de sterren meevoert (de aantekeningen noemen die term "kinematic viscosity/shear"; het is de advectieve term van de vloeistofvergelijkingen); een term voor de **druk**, waarin de willekeurige bewegingen $n\sigma_{ij}^2$ duwen zoals gasdruk, maar in verschillende richtingen verschillend kunnen zijn; en de **zwaartekracht**.
+
+## Bolsymmetrische systemen
+
+In bolcoördinaten (spherical coordinates) worden de vergelijkingen van Jeans ingewikkeld. Voor een **stationair**, **bolsymmetrisch** systeem vallen de meeste termen echter weg:
+
+- $\partial/\partial t = 0$ (stationaire toestand);
+- $\bar v_r = 0$ (geen netto instroming of uitstroming);
+- $\bar v_\theta = \bar v_\phi = 0$ (geen rotatie, want die zou de symmetrie breken);
+- $\sigma_{r\phi}^2 = \sigma_{r\theta}^2 = 0$ en $\sigma_{\phi\phi}^2 = \sigma_{\theta\theta}^2 \equiv \sigma_t^2$ (symmetrie).
+
+Alleen de radiale vergelijking blijft over:
+
+<Formula label="Radiale vergelijking van Jeans" tex="\frac1n\frac{\partial}{\partial r}\left(n\sigma_{rr}^2\right) + \frac{2\left(\sigma_{rr}^2 - \sigma_t^2\right)}{r} = -\frac{\partial\phi}{\partial r} = -\frac{GM(<r)}{r^2}" cite="reading1" at="eq. (183), p. 42" />
+
+De banen kunnen bijna cirkelvormig zijn ($\sigma_{rr}^2 \ll \sigma_t^2$), bijna radiaal ($\sigma_{rr}^2 \gg \sigma_t^2$) of isotroop ($\sigma_{rr}^2 = \sigma_t^2$); de **anisotropieparameter** (anisotropy parameter) meet dat:
+
+<Formula label="Anisotropieparameter" tex="\beta = 1 - \frac{\sigma_t^2}{\sigma_{rr}^2}" cite="reading1" at="eq. (184), p. 42" />
+
+<Formula label="Radiale vergelijking van Jeans met anisotropie" tex="\frac1n\frac{\partial}{\partial r}\left(n\sigma_{rr}^2\right) + \frac{2\beta\sigma_{rr}^2}{r} = -\frac{GM(<r)}{r^2}" cite="reading1" at="eq. (185), p. 42" />
+
+## Een sterrenstelsel wegen met de vergelijking van Jeans
+
+Los de vergelijking op naar de ingesloten massa (enclosed mass) en schrijf de afgeleiden logaritmisch:
+
+<Formula label="Massa uit de vergelijking van Jeans" tex="M(<r) = -\frac{r^2}{G}\left(\frac1n\frac{\partial}{\partial r}\left(n\sigma_{rr}^2\right) + \frac{2\beta\sigma_{rr}^2}{r}\right) = -\frac{r\sigma_{rr}^2}{G}\left(\frac{d\ln n}{d\ln r} + \frac{d\ln\sigma_{rr}^2}{d\ln r} + 2\beta\right)" cite="reading1" at="eq. (186), p. 42" />
+
+Volgens de aantekeningen is het rechterlid meetbaar: het dichtheidsprofiel (density profile) van een populatie van tracers (tracer population), zoals sterren, bolhopen (globular clusters) of satellietstelsels (satellite galaxies), en haar radiale snelheidsdispersie $\sigma_{rr}$. In de praktijk meten telescopen de dispersie langs de gezichtslijn (line of sight), een mengsel van $\sigma_{rr}$ en $\sigma_t$, en de omzetting naar $\sigma_{rr}$ zelf hangt af van $\beta$. Daardoor is $\beta$ moeilijk vast te leggen, en die parameter is de grootste onzekerheid van zulke massaschattingen: de **massa-anisotropieontaarding** (mass–anisotropy degeneracy). De methode neemt bolsymmetrie en een stationaire toestand aan.
+
+<Plot
+  variable="x"
+  domain={[-0.5, 1]}
+  range={[0, 6]}
+  xLabel="anisotropie β"
+  yLabel="M(<r) in eenheden van σ²r/G"
+  curves={[
+    { expr: "-(s + g + 2*x) >= 0 ? -(s + g + 2*x) : NaN", label: "massaschatting (Jeans)" }
+  ]}
+  params={{ s: { value: -3, min: -4, max: -2, step: 0.1, label: "d\\ln n/d\\ln r" }, g: { value: 0, min: -0.5, max: 0.5, step: 0.05, label: "d\\ln\\sigma^2/d\\ln r" } }}
+  points={[{ x: 0, y: 3, label: "isotroop" }]}
+  caption="Berekend met vergelijking (186): $M(<r) = -(\sigma^2 r/G)(d\ln n/d\ln r + d\ln\sigma^2/d\ln r + 2\beta)$, weergegeven in eenheden van $\sigma^2 r/G$ als functie van de anisotropie. Met de beginwaarden (een dichtheid van tracers die afneemt als $r^{-3}$, een constante dispersie) loopt de schatting van $4\,\sigma^2 r/G$ voor tangentiële banen ($\beta = -0.5$) tot 1 voor sterk radiale banen ($\beta = 1$): de massa-anisotropieontaarding. (Het gemarkeerde punt blijft bij de beginwaarden.)"
+/>
+
+<WorkedExample title="Een isotherme bol en een elliptisch sterrenstelsel">
+<Problem>
+(a) Een populatie van tracers heeft isotrope banen ($\beta = 0$), een constante snelheidsdispersie $\sigma = 150$ km/s en een dichtheid $n \propto r^{-2}$. Wat is $M(<10\ \text{kpc})$? Gebruik $G = 0.0043$ pc (km/s)² $M_\odot^{-1}$. (b) Hoe verandert het antwoord als in plaats daarvan $n \propto r^{-3}$ geldt?
+</Problem>
+<Step title="(a) De isotherme bol (isothermal sphere)">
+De uitdrukking tussen haakjes is $-2 + 0 + 0$, dus $M = 2\sigma^2r/G = 2 \times 150^2 \times 10^4/0.0043 = 1.05\times10^{11}M_\odot$. De bijbehorende cirkelsnelheid (circular speed) is $v_c = \sqrt{GM/r} = \sqrt2\,\sigma = 212$ km/s: een vlakke rotatiekromme (rotation curve).
+</Step>
+<Step title="(b) Een steilere verdeling van tracers">
+De uitdrukking tussen haakjes is nu $-3$, dus $M = 3\sigma^2r/G = 1.6\times10^{11}M_\odot$, 50% meer. Dezelfde snelheden leiden tot verschillende massa's, afhankelijk van hoe de tracers verdeeld zijn; daarom moet je zowel $n(r)$ als $\beta$ kennen.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- De faseruimteverdelingsfunctie $f(\vec x, \vec v, t)$ geeft de kans om een ster op elke plaats en met elke snelheid aan te treffen.
+- Sterren bewegen zonder botsingen, dus $f$ voldoet aan een 6D-continuïteitsvergelijking, de **botsingsloze vergelijking van Boltzmann** $\partial f/\partial t + \vec v\cdot\partial f/\partial\vec x - \nabla\phi\cdot\partial f/\partial\vec v = 0$.
+- Snelheidsmomenten geven de dichtheid $n$, de gemiddelde snelheid $\bar v_i$ en de dispersie $\sigma_{ij}^2$. Integratie van de CBE geeft de continuïteitsvergelijking; eerst vermenigvuldigen met $v_j$ geeft de **vergelijking van Jeans**, een vergelijking van Euler waarin $n\sigma_{ij}^2$ werkt als een anisotrope druk.
+- Voor een stationair bolsymmetrisch systeem geeft de radiale vergelijking van Jeans met anisotropie $\beta = 1 - \sigma_t^2/\sigma_{rr}^2$ de massa $M(<r) = -\frac{r\sigma_{rr}^2}{G}\left(\frac{d\ln n}{d\ln r} + \frac{d\ln\sigma_{rr}^2}{d\ln r} + 2\beta\right)$: een manier om sterrenstelsels te wegen uit de bewegingen van hun sterren, begrensd door de onzekerheid in $\beta$.

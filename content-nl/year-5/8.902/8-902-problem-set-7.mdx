@@ -1,0 +1,766 @@
+---
+translatedFrom: "827dff440925"
+status: reviewed
+title: "Opgavenset 7 (de Midterm Problem Set van MIT): een roterende schijf, de gesloten doos, relaxatie en de viriaalstelling"
+summary: "Vier opgaven en vier korte antwoorden over de eerste helft van de cursus: de radiale stabiliteit (radial stability) van een roterende gasschijf (gas disc) en waarom de schijf van de Melkweg (Milky Way) blijft bestaan; de metalliciteitsverdeling (metallicity distribution) van sterren in het gesloten-doosmodel (closed-box model); tweedeeltjesrelaxatie (two-body relaxation) in een sterrenstelsel (galaxy) dat uit sterrenhopen (star clusters) bestaat; de typische snelheid van sterren volgens de viriaalstelling (virial theorem); en korte antwoorden over het NFW-profiel (NFW profile), heftige relaxatie (violent relaxation), de botsingsloze vergelijking van Boltzmann (collisionless Boltzmann equation) en de vergelijkingen van Jeans (Jeans equations), en sterke ontmoetingen (strong encounters) tussen sterren."
+---
+
+Deze set oefent de eerste helft van de aantekeningen van 8.902, over sterrenstelsels: [de viriaalstelling](/courses/8-902/virial-theorem), [relaxatietijden](/courses/8-902/relaxation-times) (relaxation times), [potentiaal-dichtheidsparen](/courses/8-902/potential-density-pairs) (potential–density pairs) en het NFW-profiel, [banen en epicykels](/courses/8-902/orbits-and-epicycles) (orbits and epicycles), [de botsingsloze vergelijking van Boltzmann en de vergelijkingen van Jeans](/courses/8-902/jeans-equations), [de criteria van Jeans en Toomre](/courses/8-902/stability-jeans-toomre) (Jeans and Toomre criteria), en [chemische evolutie](/courses/8-902/stellar-populations-chemical-evolution) (chemical evolution) met [het G-dwergprobleem](/courses/8-902/g-dwarf-problem-agn) (G-dwarf problem). De opgaven volgen de Midterm Problem Set van MIT (herfst 2023), in onze eigen woorden. MIT gaf deze set in plaats van een tussentoets (midterm exam), als een gewone opgavenset; in de cursus van MIT kwam ze tussen Problem Sets 3 en 4, en hier heeft ze nummer 7, na de zes genummerde sets van MIT. MIT publiceert geen uitwerkingen, dus de hints en de uitwerkingen hier zijn van ons.
+
+Op een aantal punten wijkt deze pagina af van het blad van MIT. De inleverdatum en de opmerkingen over hoe de set gebruikt werd, zijn weggelaten. Op verschillende plaatsen vraagt MIT om korte geschreven antwoorden; die onderdelen beoordeel je zelf aan de hand van onze uitwerking, en elke opgave heeft ook antwoordvakken die een deel ervan controleren. Verschillende vakken vragen om getallen waar het blad van MIT niet om vraagt (een schijf in de buurt van de Zon, de massa en de afmeting van de Melkweg, een sterrenstelsel met een gegeven massa): bij elk ervan staat "onze toevoeging", en elk getal dat ervoor nodig is, staat erbij als "onze keuze". Het blad van MIT schrijft de gasfractie (gas fraction) van de gesloten doos als $\mu$; wij gebruiken de letter $u$ van de aantekeningen.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat; typ decimale getallen, bijvoorbeeld `0,25` of `1,5e3`, in de eenheid die het vak noemt. Een formulevak neemt gewone tekst aan, bijvoorbeeld `sqrt(c*x/(d + y))^3`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Schrijf de symbolen precies zoals het vak ze noemt: `Sigma` staat voor $\Sigma$, `Omega` voor $\Omega$, `Z0` voor $Z_0$, `pi` is π, `sqrt` de wortel (square root), `exp` de exponentiële functie en `log` de natuurlijke logaritme (natural logarithm). Een keuzevak vraagt één klik.
+
+De punten zijn die van MIT: elk 25 voor Opgaven 1 en 2, elk 15 voor Opgaven 3 en 4, en 5 voor elk van de vier korte antwoorden, samen 100 punten. Elke verdeling over de onderdelen is van ons. Onderdelen die je iets laten uitleggen of afleiden, hebben geen vak: open de uitwerking en beoordeel jezelf. Als je vastzit, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de lessen. $G$ is de gravitatieconstante (gravitational constant). In Opgave 1 is $\Sigma$ de oppervlaktedichtheid (surface density) van de schijf, $R$ haar straal, $\Omega$ haar hoeksnelheid (angular speed), $\kappa$ de radiale epicykelfrequentie (radial epicyclic frequency), $a_g$ en $a_c$ de gravitatieversnelling (gravitational acceleration) en de centrifugale versnelling (centrifugal acceleration) aan de rand, $\sigma$ een snelheidsdispersie (velocity dispersion) en $\lambda_J$ de Jeanslengte (Jeans length). In Opgave 2 is $Z$ de metalliciteit (de massafractie van zware elementen), $y$ de opbrengst (yield), $u$ de gasfractie van de doos, $Z_0$ en $u_0$ de waarden van vandaag, en $M_s$ de stermassa (stellar mass). In Opgaven 3 en 4 en de korte antwoorden is $M$ de massa van een sterrenstelsel, $R$ zijn straal, $N$ het aantal lichamen erin, $m$ de massa van één lichaam, $v$ een typische snelheid, $n$ een aantaldichtheid (number density), $T$ en $U$ de kinetische en de potentiële energie (kinetic and potential energies), $\rho$ een dichtheid (density), $\phi$ de potentiaal (potential), $f$ de verdelingsfunctie (distribution function) en $b$ een botsingsparameter (impact parameter).
+
+Constanten: $G = 6.67430 \times 10^{-11}$ m³ kg⁻¹ s⁻² (CODATA 2018); de zonsmassa (solar mass) uit de nominale waarde van de IAU 2015, $GM_\odot = 1.3271244 \times 10^{20}$ m³/s², zodat $G = 0.0043009$ pc (km/s)² $M_\odot^{-1}$; 1 pc $= 3.0857 \times 10^{16}$ m, 1 AU $= 1.495978707 \times 10^{11}$ m, en 1 jaar $= 3.15576 \times 10^7$ s (juliaans).
+
+## Opgave 1
+
+<Exercise id="q1" title="Een roterende gasschijf: epicykels, ineenstorting en waarom de Melkweg blijft bestaan" points={25} mit="Question 1">
+
+Een gasschijf heeft oppervlaktedichtheid $\Sigma$ en straal $R$ en draait met hoeksnelheid $\Omega$. Volg een testdeeltje (test particle) aan de rand van de schijf. Zoals in de aantekeningen blijven de massa van de schijf, $\pi R^2\Sigma$, en het impulsmoment (angular momentum) per massa-eenheid van het deeltje, $\Omega R^2$, gelijk als het deeltje een beetje naar binnen of naar buiten beweegt (leestekst 6, pagina 46).
+
+<Part label="A" points={8}>
+
+Bepaal het kwadraat van de radiale epicykelfrequentie, $\kappa^2$, voor bijna cirkelvormige banen aan de rand $R$: het deeltje, dat radiaal over een kleine afstand $x$ is verplaatst, voldoet aan $\ddot x = -\kappa^2x$. Typ $\kappa^2$ in het vak, met `G`, `Sigma`, `Omega` en `R`.
+
+<Hint>
+
+Schrijf de naar buiten gerichte versnelling bij een straal $R'$ vlak bij $R$ als de centrifugale term min de gravitatieterm. De zwaartekracht van de schijf aan haar rand: behandel haar massa alsof die in het centrum zit, zoals de aantekeningen doen.
+
+</Hint>
+
+<Hint>
+
+Met een vast impulsmoment is de hoeksnelheid bij $R'$ gelijk aan $\Omega R^2/R'^2$, dus de centrifugale versnelling is $\Omega^2R^4/R'^3$. Differentieer beide termen naar $R'$ en stel $R' = R$.
+
+</Hint>
+
+<Answer id="q1-kappa" label="$\kappa^2 =$" expr="3*Omega^2 - 2*pi*G*Sigma/R"
+  vars={{ G: [0.5, 2], Sigma: [0.5, 2], Omega: [1.2, 3], R: [1, 3] }}
+  names={{ Sigma: "\\Sigma", Omega: "\\Omega" }}
+  mistakes={[
+    { expr: "4*Omega^2 - 2*pi*G*Sigma/R", hint: "Dat neemt de 4Ω² over uit de epicykelformule voor een vaste rotatiekromme. Hier verandert de hoeksnelheid van het deeltje met zijn straal: differentieer Ω²R⁴/R'³ zelf." },
+    { expr: "3*Omega^2 - pi*G*Sigma/R", hint: "De gravitatieversnelling neemt af als 1/R'². Haar afgeleide levert een factor 2 op." },
+    { expr: "3*Omega^2 + 2*pi*G*Sigma/R", hint: "Controleer het teken van de gravitatieterm: als het deeltje naar binnen beweegt, wordt de zwaartekracht sterker, en die duwt het deeltje verder naar binnen." },
+    { expr: "-Omega^2 - 2*pi*G*Sigma/R", hint: "Daarmee blijft Ω vast terwijl het deeltje beweegt. Het is het impulsmoment ΩR² dat behouden blijft, dus Ω wordt groter als R' kleiner wordt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Verplaats het deeltje van $R$ naar een nabije $R'$ en vergelijk hoe de naar buiten gerichte centrifugale versnelling en de naar binnen gerichte aantrekking van de zwaartekracht veranderen: het verschil is de terugdrijvende kracht (restoring force) per eenheid van verplaatsing.
+
+<Step title="De twee versnellingen">
+
+De massa van de schijf, $\pi R^2\Sigma$, trekt het deeltje bij $R'$ naar binnen met $a_g = G\pi R^2\Sigma/R'^2$ (leestekst 6, vergelijking 207, pagina 46). Het impulsmoment per massa-eenheid van het deeltje ligt vast, $\Omega R^2 = \Omega'R'^2$, dus zijn centrifugale versnelling is $a_c = \Omega'^2R' = \Omega^2R^4/R'^3$ (vergelijkingen 208 en 209).
+
+</Step>
+
+<Step title="De bewegingsvergelijking">
+
+De naar buiten gerichte versnelling is $\ddot R' = a_c - a_g$. Stel $R' = R + x$ en ontwikkel tot de eerste orde in $x$:
+
+<Formula label="Radiale epicykelfrequentie aan de rand van de schijf" tex="\ddot x = \left(\frac{da_c}{dR'} - \frac{da_g}{dR'}\right)_{R} x = \left(-3\Omega^2 + \frac{2\pi G\Sigma}{R}\right)x \;\Rightarrow\; \kappa^2 = 3\Omega^2 - \frac{2\pi G\Sigma}{R}" cite="mit" at="Question 1(A), p. 1 (our own solution, from eqs. (207)–(209) of reading 6)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $G\Sigma$ is een versnelling (m/s²), dus $G\Sigma/R$ heeft de eenheid s⁻², net als $\Omega^2$. De draaiterm (spin term) is positief: als het deeltje naar binnen beweegt, draait het sneller en wordt het weer naar buiten geslingerd. (Onze opmerking: als alleen de eigen zwaartekracht van de schijf het deeltje in zijn baan hield, $\Omega^2R = \pi G\Sigma$, dan was $\kappa^2 = \Omega^2$, positief bij elke $R$; hetzelfde volgt ook uit de epicykelformule voor een ster in een vaste potentiaal, $\kappa^2 = R\,d\Omega^2/dR + 4\Omega^2$ (leestekst 4, vergelijking 151, pagina 35), rond een puntmassa (point mass), waar $\Omega^2 \propto R^{-3}$. Het argument van de aantekeningen, en de vraag van MIT, behandelen $\Omega$ en $\Sigma$ als onafhankelijk: de schijf, die door de zwaartekracht van het sterrenstelsel wordt rondgevoerd en met $\Omega$ draait, is een schijfstuk (patch) van een sterrenstelsel.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={6}>
+
+Wat is de kleinste straal $R_\text{min}$ waarvoor $\kappa^2 > 0$? Typ hem met `G`, `Sigma` en `Omega`. Bereken hem daarna (onze toevoeging) voor een schijfstuk van koud gas in de buurt van de Zon, met onze keuzes $\Sigma = 10\,M_\odot$/pc² en $\Omega = 27.2$ km/s/kpc (de hoeksnelheid van de Zon die op de [pagina over epicykels](/courses/8-902/orbits-and-epicycles) werd gevonden). Geef $R_\text{min}$ in pc (tolerantie 2%).
+
+<Hint>
+
+Stel $\kappa^2 = 0$ in onderdeel (A) en los op naar $R$.
+
+</Hint>
+
+<Hint>
+
+In de eenheden van de sterrenkunde is $G = 0.0043009$ pc (km/s)² $M_\odot^{-1}$ en $\Omega = 0.0272$ km/s per pc.
+
+</Hint>
+
+<Answer id="q1-rmin" label="$R_\text{min} =$" expr="2*pi*G*Sigma/(3*Omega^2)"
+  vars={{ G: [0.5, 2], Sigma: [0.5, 2], Omega: [1.2, 3] }}
+  names={{ Sigma: "\\Sigma", Omega: "\\Omega" }}
+  mistakes={[
+    { expr: "2*pi*G*Sigma/(3*Omega^3)", hint: "Dat is vergelijking (211) van de aantekeningen zoals ze is afgedrukt, met Ω³: controleer de eenheden, of los vergelijking (210) opnieuw op." },
+    { expr: "pi*G*Sigma/(2*Omega^2)", hint: "Dat volgt uit 4Ω² in onderdeel (A). Ga terug naar de centrifugale term met behouden impulsmoment." },
+    { expr: "2*pi*G*Sigma/Omega^2", hint: "Controleer de factor 3: die komt van het differentiëren van de centrifugale term Ω²R⁴/R'³." }
+  ]} />
+
+<Answer id="q1-rmin-pc" label="$R_\text{min}$ in pc:" value="122" tolerance="2%" calc="q1-rmin-pc" />
+
+<Solution>
+
+**Het idee.** De gravitatieterm in $\kappa^2$ groeit als de schijf kleiner wordt, de rotatieterm niet: onder een bepaalde straal wint de zwaartekracht.
+
+<Step title="De straal">
+
+$\kappa^2 > 0$ als $3\Omega^2 > 2\pi G\Sigma/R$:
+
+<Formula label="Kleinste straal die door rotatie wordt gestabiliseerd" tex="R > R_\text{min} = \frac{2\pi G\Sigma}{3\Omega^2}" cite="reading6" at="eqs. (210)–(211), p. 46" />
+
+Dit is de $R_\text{rot}$ van de aantekeningen. (De aantekeningen drukken $\Omega^3$ af in vergelijking (211); vergelijking (210) en de eenheden laten zien dat het $\Omega^2$ is.)
+
+</Step>
+
+<Step title="Onze toevoeging: een schijfstuk in de buurt van de Zon">
+
+$G\Sigma = 0.0043009 \times 10 = 0.043009$ (km/s)²/pc en $3\Omega^2 = 3 \times 0.0272^2 = 2.2195 \times 10^{-3}$ (km/s/pc)², dus $R_\text{min} = 2\pi \times 0.043009/2.2195 \times 10^{-3}$ pc $= 122$ pc.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $R = R_\text{min}$ heffen de twee termen elkaar op en is $\kappa^2 = 0$. Een grotere $\Sigma$ (meer massa) of een langzamere draaiing maakt $R_\text{min}$ groter: dan blijven meer van de kleine schalen zonder de bescherming van de rotatie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="C" points={4}>
+
+Wat gebeurt er als $R < R_\text{min}$? Kies de beste beschrijving.
+
+<Answer id="q1-collapse" label="Als $R < R_\text{min}$:" choices={["wordt de baan alleen een wijdere epicykel rond R, omdat een negatieve κ² de frequentie verandert maar niet de begrensde beweging", "groeit een kleine verplaatsing naar binnen exponentieel: het schijfstuk blijft samentrekken en stort ineen tot een dichte klont", "wordt het deeltje naar buiten geslingerd, omdat het sneller draaien van het samentrekkende schijfstuk nu sterker is dan zijn zwaartekracht", "verandert er niets, omdat alleen al het behoud van impulsmoment een cirkelbaan bij elke straal stabiel houdt"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Met $\kappa^2 < 0$ heeft de vergelijking $\ddot x = -\kappa^2x = |\kappa^2|\,x$ groeiende oplossingen, $x \propto e^{|\kappa|t}$.
+
+<Step title="Wat het betekent">
+
+Als een schijfstuk dat kleiner is dan $R_\text{min}$ een beetje wordt samengedrukt, neemt de aantrekking naar binnen door de zwaartekracht meer toe dan de duw naar buiten doordat het sneller gaat draaien. Het blijft dus samentrekken: de rotatie kan het niet tegenhouden, en het gas stort ineen tot een dichte klont. De schijf fragmenteert op die schalen. Dit is de helft van het argument van Toomre die over de grote schalen gaat (leestekst 6, pagina 46).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De groeitijd is $1/|\kappa|$; bij $R = R_\text{min}/2$ is bijvoorbeeld $\kappa^2 = 3\Omega^2 - 6\Omega^2 = -3\Omega^2$, dus een storing (perturbation) groeit met een factor $e$ in $1/(\sqrt3\,\Omega)$, een deel van een omlooptijd (rotation period).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="D" points={7}>
+
+Waarom gebeurt dit in de Melkweg niet voortdurend bij structuren in de schijf die kleiner zijn dan $R_\text{min}$? Antwoord eerst in een paar zinnen, en kies daarna de beste reden in het vak. Bereken daarna (onze toevoeging) de Jeanslengte van een dunne schijf uit de aantekeningen, $\lambda_J = \frac{\pi}{8}\,\sigma^2/(G\Sigma)$, voor het gas van onderdeel (B), met onze keuze van de snelheidsdispersie $\sigma = 8$ km/s, in pc (tolerantie 2%).
+
+<Hint>
+
+Rotatie is niet het enige wat zich tegen ineenstorting verzet. Wat zegt het criterium van Jeans over kleine schalen?
+
+</Hint>
+
+<Answer id="q1-why" label="De belangrijkste reden:" choices={["de schijf draait op kleine schalen sneller dan Ω, dus het sneller draaien van een klein schijfstuk wint altijd van zijn zwaartekracht", "de halo van donkere materie telt op bij de Σ van de schijf, en dat maakt R_min kleiner dan elk echt schijfstuk", "willekeurige bewegingen van gas en sterren gaan ineenstorting tegen onder de Jeanslengte, en die lengte is groter dan R_min", "kleine schijfstukken geven hun impulsmoment sneller door aan de rest van de schijf dan ze kunnen samentrekken"]} answer={2} />
+
+<Answer id="q1-lamj" label="$\lambda_J$ in pc:" value="584" tolerance="2%" calc="q1-lamj" />
+
+<Solution>
+
+**Het idee.** Rotatie beschermt de grote schalen en willekeurige bewegingen beschermen de kleine; een schijf is alleen instabiel op schalen tussen die twee, en in de Melkweg is dat bereik leeg.
+
+<Step title="De reden">
+
+Ons testdeeltje had geen willekeurige beweging. Echt gas heeft een geluidssnelheid (sound speed) en turbulente bewegingen, en sterren hebben een snelheidsdispersie. Die werken als een druk (pressure): deze bewegingen doorkruisen een gebied dat kleiner is dan de Jeanslengte sneller dan het gebied kan invallen, en het veert terug (leestekst 6, pagina 45). Kleine schalen, $R < \lambda_J$, zijn dus om deze reden stabiel, en grote schalen, $R > R_\text{min}$, zijn stabiel door de rotatie. De schijf is alleen instabiel als $\lambda_J < R < R_\text{min}$, en ze is op alle schalen stabiel als $\lambda_J \geq R_\text{min}$; dat is het criterium van Toomre, $Q > 1$ (leestekst 6, vergelijkingen 212 en 217, pagina 47). De schijf van de Melkweg heeft een $Q$ iets boven 1, dus het gevaarlijke bereik bestaat niet.
+
+</Step>
+
+<Step title="Onze toevoeging: de getallen">
+
+<Formula label="Jeanslengte van een dunne schijf" tex="\lambda_J = \frac{\pi}{8}\,\frac{\sigma^2}{G\Sigma}" cite="reading6" at="eq. (212), p. 47" />
+
+$\lambda_J = (\pi/8) \times 64/0.043009$ pc $= 584$ pc, groter dan $R_\text{min} = 122$ pc: het gas in de buurt van de Zon is op alle schalen stabiel.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dezelfde vergelijking van de twee schalen, in de vorm van de aantekeningen: $\sigma_\text{crit} = \frac{4}{\sqrt3}\,G\Sigma/\Omega = 4 \times 0.043009/(1.7321 \times 0.0272)$ km/s $= 3.65$ km/s, en $\sigma/\sigma_\text{crit} = 2.2 > 1$. Gelijkwaardig daarmee is $\lambda_J/R_\text{min} = (\sigma/\sigma_\text{crit})^2 = 4.8$. Waar het gas dichter of kouder is, in reusachtige moleculaire wolken (giant molecular clouds) en spiraalarmen (spiral arms), daalt $Q$ plaatselijk en stort het gas wel ineen: daar ontstaan sterren.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="q2" title="De metalliciteitsverdeling van de sterren in de gesloten doos" points={25} mit="Question 2">
+
+In het gesloten-doosmodel van chemische evolutie, met een constante opbrengst $y$ en de benadering van direct hergebruik (instantaneous recycling approximation), hangt de metalliciteit van het gas alleen af van de gasfractie $u$ van de doos (het deel van de totale massa van sterren plus gas dat zich in het gas bevindt):
+
+<Formula label="Metalliciteit van het gas in de gesloten doos" tex="Z = -y\ln u" cite="mit" at="Question 2, p. 1" />
+
+Hier kijken we naar de metalliciteiten van alle sterren die de doos heeft gemaakt.
+
+<Part label="A" points={13}>
+
+Leid af, en leg in twee of drie zinnen uit, waarom de fractie van de stermassa met een metalliciteit onder $Z$ gelijk is aan
+
+<Formula label="Cumulatieve metalliciteitsverdeling van de sterren" tex="M_s(<Z) = \frac{1 - e^{-Z/y}}{1 - e^{-Z_0/y}}" cite="mit" at="Question 2(A), p. 1" />
+
+waarin $Z_0$ de metalliciteit van het gas van vandaag is. Beoordeel jezelf: MIT gaf alleen met de uitleg erbij alle punten, en de helft voor de formule alleen.
+
+<Hint>
+
+De metalliciteit van het gas neemt alleen toe naarmate het gas opraakt. Welke sterren hebben een metalliciteit onder $Z$?
+
+</Hint>
+
+<Hint>
+
+In een gesloten doos blijft de totale massa $M$ vast, dus de stermassa die gevormd is tegen de tijd dat de gasfractie tot $u$ is gedaald, is $(1 - u)M$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** In een gesloten doos wordt het gas voortdurend rijker aan metalen, dus de metalliciteit van een ster vertelt wanneer ze ontstond: de sterren onder $Z$ zijn precies de sterren die gevormd werden voordat het gas $Z$ bereikte.
+
+<Step title="De afleiding">
+
+Elke ster houdt de metalliciteit van het gas waaruit ze ontstond. Met direct hergebruik groeit de stermassa naarmate het gas wordt verbruikt, $M_s = M - M_g = (1 - u)M$, en $Z = -y\ln u$ neemt gestaag toe terwijl $u$ daalt. De sterren met een metalliciteit onder $Z$ ontstonden dus terwijl de gasfractie boven $u = e^{-Z/y}$ lag, en hun massa is $(1 - e^{-Z/y})M$. Vandaag is de gasfractie $u_0 = e^{-Z_0/y}$ en hebben alle sterren samen de massa $(1 - u_0)M$. Delen geeft de formule van MIT:
+
+<Formula label="Stermassa onder Z als fractie van alle sterren" tex="\frac{M_s(<Z)}{M_{s,0}} = \frac{(1 - e^{-Z/y})M}{(1 - e^{-Z_0/y})M} = \frac{1 - e^{-Z/y}}{1 - e^{-Z_0/y}}" cite="reading8" at="eqs. (254)–(256), p. 56" />
+
+</Step>
+
+<Step title="De uitleg, in drie zinnen">
+
+In een gesloten doos stijgt de metalliciteit van het gas monotoon terwijl gas in sterren wordt omgezet, $Z = y\ln(1/u)$, dus de metalliciteit van een ster is een klok voor het moment waarop ze ontstond. De sterren met een metalliciteit onder $Z$ zijn daarom alle sterren die ontstonden terwijl de gasfractie nog boven $e^{-Z/y}$ lag, en die sterren hebben samen de massa $M(1 - e^{-Z/y})$, omdat de totale massa behouden blijft. Delen door de massa van alle sterren die tot vandaag zijn gemaakt, $M(1 - e^{-Z_0/y})$, geeft de fractie.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $Z = 0$ is de fractie 0, en bij $Z = Z_0$ is ze 1: geen ster is rijker dan het gas van vandaag. Voor $Z \ll y$ is de fractie $\approx (Z/y)/(1 - u_0)$, een rechte lijn: de doos maakt veel sterren met een lage metalliciteit, de oorsprong van het G-dwergprobleem ([de les over het G-dwergprobleem](/courses/8-902/g-dwarf-problem-agn)).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={12}>
+
+Waarnemers meten metalliciteiten op een logaritmische schaal. Bepaal de differentiële verdeling (differential distribution) $dM_s/d(\ln Z)$, met $M_s$ de fractie van onderdeel (A) (onze keuze van logaritme: de natuurlijke), en typ haar met `Z`, `y` en `Z0`. Schets haar. Bij welke $Z$ ligt haar piek? Neem aan (onze aanname) dat $Z_0 > y$, wat geldt bij een gasfractie vandaag onder $1/e$. Geef daarna (onze toevoeging) de piekmetalliciteit als fractie van $Z_0$ voor een doos met vandaag $u_0 = 0.1$ (tolerantie 1%).
+
+<Hint>
+
+$dM_s/d\ln Z = Z\,dM_s/dZ$.
+
+</Hint>
+
+<Hint>
+
+Schrijf de verdeling als functie van $x = Z/y$ en stel haar afgeleide naar $x$ gelijk aan nul.
+
+</Hint>
+
+<Answer id="q2-dist" label="$dM_s/d\ln Z =$" expr="(Z/y)*exp(-Z/y)/(1 - exp(-Z0/y))"
+  vars={{ Z: [0.002, 0.02], y: [0.005, 0.02], Z0: [0.025, 0.05] }}
+  names={{ Z0: "Z_0" }}
+  mistakes={[
+    { expr: "exp(-Z/y)/(y*(1 - exp(-Z0/y)))", hint: "Dat is dM_s/dZ. Vermenigvuldig op een logaritmische schaal met Z." },
+    { expr: "(Z/y)*exp(-Z/y)", hint: "Houd de normering: M_s van onderdeel (A) is een fractie van de stermassa van vandaag." },
+    { expr: "log(10)*(Z/y)*exp(-Z/y)/(1 - exp(-Z0/y))", hint: "Dat is per eenheid van log₁₀ Z. Het vak vraagt om de natuurlijke logaritme." }
+  ]} />
+
+<Answer id="q2-peak" label="$Z_\text{peak} =$" expr="y"
+  vars={{ y: [0.005, 0.02], Z0: [0.025, 0.05] }}
+  names={{ Z0: "Z_0" }}
+  mistakes={[
+    { expr: "Z0", hint: "De verdeling loopt tot Z₀, maar heeft daar geen piek als Z₀ > y: zoek waar haar afgeleide nul wordt." },
+    { expr: "y*log(10)", hint: "De logaritme schaalt alleen de hoogte van de kromme: per eenheid van ln Z of van log₁₀ Z ligt de piek bij dezelfde Z." }
+  ]} />
+
+<Answer id="q2-peak-ratio" label="$Z_\text{peak}/Z_0$ voor $u_0 = 0.1$:" value="0.434" tolerance="1%" calc="q2-peak-ratio" />
+
+<Solution>
+
+**Het idee.** Op een logaritmische as is de verdeling de helling van de cumulatieve fractie maal $Z$; de opbrengst van de doos bepaalt waar de piek ligt.
+
+<Step title="De verdeling">
+
+Differentiëren van het resultaat van onderdeel (A) geeft:
+
+<Formula label="Differentiële metalliciteitsverdeling" tex="\frac{dM_s}{d\ln Z} = Z\,\frac{dM_s}{dZ} = \frac{(Z/y)\,e^{-Z/y}}{1 - e^{-Z_0/y}}, \qquad 0 < Z \leq Z_0" cite="mit" at="Question 2(B), p. 2 (our own solution)" />
+
+Ze stijgt evenredig met $Z$ bij een lage metalliciteit, bereikt een piek en valt exponentieel af; ze houdt abrupt op bij $Z_0$, waar de stervorming (star formation) vandaag is aangekomen.
+
+</Step>
+
+<Step title="De piek">
+
+$\frac{d}{dZ}\left[(Z/y)e^{-Z/y}\right] = \frac1y\,e^{-Z/y}(1 - Z/y) = 0$ bij $Z = y$. De piek van de verdeling ligt dus bij de opbrengst, $Z_\text{peak} = y$, zolang $Z_0 > y$; anders blijft ze stijgen tot $Z_0$ en ligt haar piek daar, aan de rand. Per eenheid van $\log_{10}Z$ is de kromme overal $\ln 10$ keer zo hoog, met de piek bij dezelfde $Z$.
+
+</Step>
+
+<Step title="Onze toevoeging: de getallen">
+
+$u_0 = e^{-Z_0/y} = 0.1$ geeft $Z_0 = y\ln 10$, dus $Z_\text{peak}/Z_0 = y/Z_0 = 1/\ln 10 = 0.434$.
+
+<Plot variable="x" domain={[-2, 0]} range={[0, 1]} xLabel="log₁₀ (Z/Z₀)" yLabel="dM_s / d(log₁₀ Z)"
+  curves={[
+    { expr: "log(10)*(10^x*log(10))*exp(-10^x*log(10))/0.9", label: "u₀ = 0,1" }
+  ]}
+  caption="Berekend uit de formule hierboven met $u_0 = 0.1$, dus $Z_0 = y\ln 10$, per eenheid van $\log_{10} Z$. De kromme heeft haar piek bij $Z = y = 0.434\,Z_0$, met een hoogte van $\ln 10 \times e^{-1}/0.9 = 0.94$, en houdt op bij de metalliciteit van het gas van vandaag, $Z_0$." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De oppervlakte onder $dM_s/d\ln Z$ van $\ln Z \to -\infty$ tot $\ln Z_0$ is $M_s(<Z_0) = 1$, zoals het hoort. De gesloten doos legt de piek van de metalliciteiten van de sterren bij de opbrengst, met een lange staart van metaalarme (metal-poor) sterren aan de linkerkant: de staart die de G-dwergen (G dwarfs) in de buurt van de Zon niet laten zien.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="q3" title="Relaxatie in een sterrenstelsel dat uit bolhopen bestaat" points={15} mit="Question 3">
+
+Twee sterrenstelsels hebben dezelfde massa en dezelfde afmeting. Het ene bestaat uit afzonderlijke sterren, het andere uit bolhopen (globular clusters) van elk $10^6$ zonsmassa's. Welk sterrenstelsel relaxeert sneller als je alleen tweedeeltjesrelaxatie meeneemt? Neem voor de getallen (onze keuze) een massa van het sterrenstelsel $M = 10^{11}M_\odot$ en sterren van één zonsmassa, en gebruik de schatting van de aantekeningen $t_\text{relax}/t_\text{cross} \approx N/(6\ln N)$, met $N$ het aantal lichamen.
+
+<Part label="A" points={10}>
+
+Bepaal de verhouding van de relaxatietijd van het stelsel van bolhopen tot die van het stelsel van sterren, in eenheden van $10^{-6}$ (tolerantie 1%), en (onze toevoeging) het aantal oversteektijden (crossing times) dat het stelsel van bolhopen nodig heeft om te relaxeren (tolerantie 1%).
+
+<Hint>
+
+De twee sterrenstelsels hebben dezelfde massa en afmeting, dus volgens de viriaalstelling dezelfde snelheden en dezelfde oversteektijd.
+
+</Hint>
+
+<Hint>
+
+$N_* = 10^{11}$ sterren tegenover $N_c = 10^5$ bolhopen.
+
+</Hint>
+
+<Answer id="q3-ratio" scale="1e-6" label="Stelsel van bolhopen gedeeld door stelsel van sterren, in $10^{-6}$:" value="2.20" tolerance="1%" calc="q3-ratio" />
+
+<Answer id="q3-ncross" label="Stelsel van bolhopen, in oversteektijden:" value="1448" tolerance="1%" calc="q3-ncross" />
+
+<Solution>
+
+**Het idee.** Bij een vaste massa en afmeting is de oversteektijd dezelfde, en de relaxatietijd in oversteektijden groeit bijna evenredig met het aantal lichamen: minder en zwaardere lichamen laten het systeem sneller relaxeren.
+
+<Step title="De relaxatietijden">
+
+<Formula label="Relaxatietijd in oversteektijden" tex="\frac{t_\text{relax}}{t_\text{cross}} \approx \frac{N}{6\ln N}" cite="reading2" at="eq. (74), p. 19" />
+
+Het stelsel van sterren heeft $N_* = 10^{11}$, het stelsel van bolhopen $N_c = 10^{11}/10^6 = 10^5$, en $t_\text{cross} = R/v$ is voor beide dezelfde. Dus
+
+<Formula label="Verhouding van de relaxatietijden" tex="\frac{t_\text{relax}(\text{bolhopen})}{t_\text{relax}(\text{sterren})} = \frac{N_c/\ln N_c}{N_*/\ln N_*} = 10^{-6}\,\frac{\ln 10^{11}}{\ln 10^5} = 10^{-6} \times \frac{11}{5} = 2.2\times10^{-6}" cite="mit" at="Question 3, p. 2 (our own solution)" />
+
+Het stelsel van bolhopen relaxeert ongeveer $4.5 \times 10^5$ keer zo snel. Het heeft $10^5/(6\ln 10^5) = 10^5/69.1 = 1448$ oversteektijden nodig, tegenover $6.6 \times 10^8$ voor de sterren.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+In jaren (onze toevoeging): met de snelheid van Opgave 4, $v = 207$ km/s, en $R = 10$ kpc is $t_\text{cross} = 47$ miljoen jaar, dus het stelsel van bolhopen relaxeert in ongeveer 68 miljard jaar en het stelsel van sterren in $3 \times 10^{16}$ jaar. Ook als het uit bolhopen bestaat, zou zo'n sterrenstelsel binnen de leeftijd van het heelal niet door ontmoetingen tussen twee lichamen gerelaxeerd zijn (68 miljard jaar is ongeveer vijf keer die leeftijd), al komt het veel dichterbij dan een stelsel van sterren, dat nooit gerelaxeerd raakt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={5}>
+
+Leg in een paar zinnen uit waarom de uitkomst zo uitvalt, en kies de beste reden.
+
+<Answer id="q3-why" label="Het stelsel van bolhopen relaxeert sneller omdat" choices={["elke snelheidstik met de massa van het passerende lichaam groeit, zodat de som van de gekwadrateerde tikken, n m² = ρ m, bij vaste ρ groeit", "zwaardere lichamen in dezelfde potentiaal sneller bewegen, zodat ze het sterrenstelsel vaker oversteken en meer partners per jaar ontmoeten", "bolhopen uitgebreide objecten zijn die echt met elkaar botsen, terwijl sterren punten zijn die elkaar nooit raken", "een stelsel van bolhopen een grotere Coulomblogaritme heeft, en de relaxatietijd evenredig is met die logaritme"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Relaxatie is de toevalsbeweging (random walk) van de snelheid van een lichaam onder veel kleine tikken (kicks); de tik van één ontmoeting groeit met de massa van het lichaam dat passeert.
+
+<Step title="De reden">
+
+Eén ontmoeting bij botsingsparameter $b$ geeft een snelheidsverandering $\delta v = 2Gm/(bv)$ (leestekst 2, vergelijking 61, pagina 17), evenredig met de massa $m$ van het passerende lichaam. De tikken tellen kwadratisch op (add in quadrature), dus de gekwadrateerde snelheidsverandering per tijdseenheid is evenredig met $n m^2 \ln\Lambda$ (vergelijking 69, pagina 18). Bij een vaste massadichtheid $\rho = nm$ is dat $\rho\,m\ln\Lambda$: als je sterren vervangt door bolhopen die $10^6$ keer zo zwaar zijn, met $10^6$ keer zo weinig ervan, wordt elke tik $10^6$ keer zo groot, en de som van de gekwadrateerde tikken ook $10^6$ keer zo groot. De gladde potentiaal, en dus de snelheden en de oversteektijd, veranderen niet. De zwakke afhankelijkheid van $\ln N$ verschuift de factor een beetje, van $10^{-6}$ naar $2.2 \times 10^{-6}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De tweede keuze is fout omdat de viriaalsnelheid $\sqrt{GM/R}$ niet afhangt van de massa van de lichamen; de derde omdat tweedeeltjesrelaxatie, zoals die hier gedefinieerd is, afbuiging door de zwaartekracht is en geen contact; de vierde omdat $\ln N$ kleiner is voor de bolhopen (11,5 tegenover 25,3), en $t_\text{relax}$ omgekeerd evenredig is met die logaritme.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="q4" title="De typische snelheid van sterren in de Melkweg" points={15} mit="Question 4">
+
+Gebruik de viriaalstelling om de typische snelheid van sterren in de Melkweg te bepalen.
+
+<Part label="A" points={9}>
+
+Bepaal de typische snelheid $v$ voor een sterrenstelsel met massa $M$ en afmeting $R$. Neem, zoals in de aantekeningen, voor de kinetische energie $\frac12Mv^2$ en voor de potentiële energie $-GM^2/R$. Typ $v$ met `G`, `M` en `R`.
+
+<Hint>
+
+De viriaalstelling voor de zwaartekracht, gemiddeld over de tijd: $2\langle T\rangle + \langle U\rangle = 0$.
+
+</Hint>
+
+<Answer id="q4-v" label="$v =$" expr="sqrt(G*M/R)"
+  vars={{ G: [0.5, 2], M: [1, 3], R: [1, 3] }}
+  mistakes={[
+    { expr: "sqrt(2*G*M/R)", hint: "Dat stelt T + U = 0, de snelheid die nodig is om te ontsnappen. De viriaalstelling heeft 2T." },
+    { expr: "sqrt(G*M/(2*R))", hint: "Controleer de kinetische energie: die is (1/2)Mv², niet Mv²." },
+    { expr: "sqrt(3*G*M/(5*R))", hint: "Dat gebruikt de −(3/5)GM²/R van de homogene bol. Het vak vraagt om de ruwe −GM²/R van de aantekeningen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In een sterrenstelsel in evenwicht is min de potentiële energie twee keer zo groot als de kinetische energie; beide liggen vast door zijn massa, zijn afmeting en zijn snelheid.
+
+<Step title="De viriaalstelling">
+
+<Formula label="Viriaalstelling voor een zelfgraviterend systeem" tex="2\langle T\rangle + \langle U\rangle = 0" cite="reading1" at="eq. (48), p. 14" />
+
+Met $T = \frac12Mv^2$ en $U = -GM^2/R$ (leestekst 1, vergelijkingen 50 en 51, pagina 15):
+
+<Formula label="Typische snelheid van de sterren" tex="Mv^2 - \frac{GM^2}{R} = 0 \;\Rightarrow\; v = \sqrt{\frac{GM}{R}}" cite="reading1" at="eq. (52), p. 15" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $GM/R$ is een potentiaal, een snelheid in het kwadraat. Het is ook de cirkelsnelheid (circular speed) bij $R$ rond een puntmassa $M$, de juiste orde van grootte voor sterren die in de potentiaal van het sterrenstelsel rondgaan. Een zorgvuldiger gekozen potentiële energie, $-\frac35GM^2/R$ voor een homogene bol (uniform sphere), zou $v$ vermenigvuldigen met $\sqrt{3/5} = 0.77$: de schatting klopt tot op een factor van orde één.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="B" points={6}>
+
+Bereken $v$ voor de Melkweg met de ronde getallen van de aantekeningen (onze keuze): $M = 10^{11}M_\odot$ en $R = 10$ kpc. Geef $v$ in km/s (tolerantie 2%).
+
+<Hint>
+
+$G = 0.0043009$ pc (km/s)² $M_\odot^{-1}$ en $R = 10^4$ pc.
+
+</Hint>
+
+<Answer id="q4-vnum" label="$v$ in km/s:" value="207" tolerance="2%" calc="q4-vnum" />
+
+<Solution>
+
+**Het idee.** Vul de getallen in, in de eenheden van de sterrenkunde.
+
+<Step title="Het getal">
+
+$v = \sqrt{0.0043009 \times 10^{11}/10^4}$ km/s $= \sqrt{4.30 \times 10^4}$ km/s $= 207$ km/s, wat de aantekeningen afronden op 200 km/s (leestekst 1, vergelijking 53, pagina 15).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De Zon draait met iets meer dan 200 km/s om het galactische centrum (Galactic centre), dus de schatting klopt. Met $10^{11}M_\odot$ als de massa binnen 10 kpc en in plaats daarvan een homogene bol is $v = 0.77 \times 207 = 161$ km/s. Dezelfde schatting, omgekeerd gebruikt vanuit de gemeten snelheden, is de manier waarop de massa's van sterrenstelsels en van clusters van sterrenstelsels worden gewogen ([de les over de viriaalstelling](/courses/8-902/virial-theorem)).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Korte antwoorden
+
+MIT vraagt bij elk ervan om een paar zinnen tot een alinea, met een tekening waar die helpt. Elk kort antwoord heeft hier een onderdeel met antwoordvakken (onze toevoeging, 2 punten) en een geschreven onderdeel dat je zelf beoordeelt (3 punten).
+
+### A. Het profiel van Navarro, Frenk en White
+
+<Exercise id="sa" title="Wat is het profiel van Navarro, Frenk en White (NFW)?" points={5} mit="Short answer A">
+
+<Part label="a" points={2}>
+
+(Onze toevoeging.) De NFW-dichtheid valt ver binnen en ver buiten haar schaalstraal (scale radius) $a$ af als een macht van $r$. Kies de twee machtswetten (power laws), en geef de logaritmische helling (logarithmic slope) $d\ln\rho/d\ln r$ precies bij $r = a$ (tolerantie 1%).
+
+<Hint>
+
+$\ln\rho = \ln\rho_0 - \ln(r/a) - 2\ln(1 + r/a)$: differentieer naar $\ln r$.
+
+</Hint>
+
+<Answer id="sa-slopes" label="Binnen en buiten de schaalstraal:" choices={["ρ ∝ r⁻² overal, zoals bij een isotherme bol", "ρ vlak (een kern) bij kleine r en ρ ∝ r⁻³ bij grote r", "ρ ∝ r⁻¹ bij kleine r en ρ ∝ r⁻² ver naar buiten", "ρ ∝ r⁻¹ bij kleine r en ρ ∝ r⁻³ bij grote r"]} answer={3} />
+
+<Answer id="sa-slope" label="$d\ln\rho/d\ln r$ bij $r = a$:" value="-2" tolerance="1%" calc="sa-slope" />
+
+<Solution>
+
+**Het idee.** Het profiel is het product van twee machtswetten die bij de schaalstraal in elkaar overgaan.
+
+<Step title="De hellingen">
+
+<Formula label="NFW-profiel" tex="\rho(r) = \frac{\rho_0}{\left(\frac{r}{a}\right)\left(1 + \frac{r}{a}\right)^2}" cite="reading3" at="eq. (99), p. 25" />
+
+$d\ln\rho/d\ln r = -1 - 2(r/a)/(1 + r/a) = -(1 + 3r/a)/(1 + r/a)$: $-1$ voor $r \ll a$, $-3$ voor $r \gg a$, en $-4/2 = -2$ bij $r = a$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $r = a$ is de dichtheid $\rho_0/4$, en de lokale helling $-2$ is die van een isotherme bol (isothermal sphere). De rotatiekromme (rotation curve), die afhangt van alle massa binnen $r$, heeft haar piek iets verder naar buiten, bij ongeveer $2.16\,a$, en bij $r = a$ ligt haar snelheid al maar ongeveer 5,5 procent onder die piek: rond de schaalstraal is de rotatiekromme van een NFW-halo bijna vlak.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Beantwoord nu de vraag van MIT in een paar zinnen: wat is het NFW-profiel, waar komt het vandaan, en waarom is het belangrijk? Beoordeel jezelf.
+
+<Solution>
+
+**Het idee.** Een goed antwoord geeft de formule, haar twee hellingen, haar oorsprong in simulaties en één gevolg.
+
+<Step title="Een modelantwoord">
+
+Het NFW-profiel is het dichtheidsprofiel (density profile) dat simulaties van koude donkere materie (cold dark matter) vinden voor halo's van alle massa's: $\rho = \rho_0/[(r/a)(1 + r/a)^2]$, met een centrale dichtheidsschaal $\rho_0$ en een schaalstraal $a$ (leestekst 3, vergelijking 99, pagina 25). Het is empirisch: een fit aan gesimuleerde halo's, geen oplossing van een vergelijking. Het heeft een centrale piek (cusp), $\rho \propto r^{-1}$, en valt buiten de schaalstraal af als $r^{-3}$, zodat zijn massa logaritmisch groeit en moet worden afgekapt, meestal bij de viriaalstraal (virial radius). Het is belangrijk omdat het het gangbare model is voor de halo's van donkere materie rond sterrenstelsels en clusters van sterrenstelsels, en omdat het wordt gebruikt om rotatiekrommen en lenswerking (lensing) te fitten; waarnemingen van sommige kleine sterrenstelsels wijzen eerder op een vlakkere kern (core), het kern-pieprobleem (cusp–core problem). Een schets: $\log\rho$ tegen $\log r$, een rechte lijn met helling $-1$ die rond $r = a$ overgaat in helling $-3$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+### B. Heftige relaxatie
+
+<Exercise id="sb" title="Wat is heftige relaxatie? Hoe werkt ze? Waarom is ze belangrijk?" points={5} mit="Short answer B">
+
+<Part label="a" points={2}>
+
+(Onze toevoeging.) Kies wat de energie van een ster verandert tijdens heftige relaxatie, en op welke tijdschaal (time scale) dat gebeurt.
+
+<Hint>
+
+Kijk hoe de energie per massa-eenheid $E = \frac12v^2 + \phi$ van een ster langs haar baan verandert.
+
+</Hint>
+
+<Answer id="sb-cause" label="De energie van een ster verandert omdat" choices={["nauwe ontmoetingen met afzonderlijke naburige sterren haar een lange reeks kleine snelheidstikken geven", "de collectieve potentiaal met de tijd verandert, waardoor de energie per massa-eenheid van elke ster op dezelfde manier verandert", "dynamische wrijving de ster naar het centrum van het sterrenstelsel in wording trekt", "straling van jonge sterren het gas verhit, en het gas daarna aan de ster trekt"]} answer={1} />
+
+<Answer id="sb-time" label="Ze werkt in ongeveer" choices={["een vrijevaltijd (dynamische tijd) van het ineenstortende systeem", "de relaxatietijd voor tweedeeltjesrelaxatie, N/(6 ln N) oversteektijden", "de leeftijd van het heelal, wat het systeem ook is", "de levensduur op de hoofdreeks van de betrokken sterren"]} answer={0} />
+
+<Solution>
+
+**Het idee.** In een botsingsloos systeem kan alleen een veranderende potentiaal de energie van een ster veranderen.
+
+<Step title="De oorzaak en de tijd">
+
+Langs een baan is $dE/dt = \partial\phi/\partial t$ (leestekst 2, vergelijking 76, pagina 20): in een statische potentiaal is de energie behouden. Tijdens de ineenstorting van een sterrenstelsel of een halo verandert de potentiaal snel, dus veranderen de energieën, op de tijdschaal waarop de potentiaal verandert (vergelijking 77, pagina 21): de vrijevaltijd (free-fall time).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De verandering per massa-eenheid, $\partial\phi/\partial t$, hangt niet af van de massa van de ster, dus heftige relaxatie behandelt sterren van alle massa's gelijk: anders dan tweedeeltjesrelaxatie sorteert ze de sterren niet naar massa (onze opmerking, uit vergelijking 76).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Beantwoord nu de vraag van MIT in een paar zinnen. Beoordeel jezelf.
+
+<Solution>
+
+**Het idee.** Een goed antwoord zegt wat ze is, hoe ze werkt en waarom ze nodig is.
+
+<Step title="Een modelantwoord">
+
+Heftige relaxatie is de manier waarop een botsingsloos systeem van sterren of donkere materie na zijn ineenstorting tot evenwicht komt. Omdat ontmoetingen tussen twee lichamen veel te langzaam werken (Opgave 3), kunnen sterren alleen energie uitwisselen via de collectieve potentiaal (collective potential): de energie van een ster verandert alleen als de potentiaal met de tijd verandert, $dE/dt = \partial\phi/\partial t$ (leestekst 2, vergelijking 76, pagina 20). Bij een ineenstorting verandert de potentiaal sterk binnen een vrijevaltijd; een ster die een steeds diepere put doorkruist, verliest energie, een ster die een steeds ondiepere put doorkruist, krijgt er energie bij, en de energieën worden door elkaar gehusseld tot de potentiaal niet meer verandert (vergelijking 77, pagina 21). Ze is belangrijk omdat ze verklaart waarom sterrenstelsels en halo's van donkere materie gerelaxeerd zijn, met gladde, op elkaar lijkende profielen, hoewel ze veel te jong zijn voor tweedeeltjesrelaxatie, en omdat ze op alle massa's even sterk werkt, zodat ze de zware sterren niet van de lichte scheidt. Een schets: een ster die een potentiaalput (potential well) doorkruist waarvan de diepte verandert terwijl de ster erin zit.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+### C. De botsingsloze vergelijking van Boltzmann en de vergelijkingen van Jeans
+
+<Exercise id="sc" title="De botsingsloze vergelijking van Boltzmann, en hoe je er de vergelijkingen van Jeans uit krijgt" points={5} mit="Short answer C">
+
+<Part label="a" points={2}>
+
+(Onze toevoeging.) Kies hoe de vergelijking van Jeans uit de botsingsloze vergelijking van Boltzmann volgt, en waarom ze niet op zichzelf kan worden opgelost.
+
+<Hint>
+
+De dichtheid, de gemiddelde snelheid en de dispersie zijn integralen van $f$ over de snelheid, gewogen met $1$, $v_i$ en $v_iv_j$.
+
+</Hint>
+
+<Answer id="sc-how" label="De vergelijking van Jeans volgt door" choices={["de vergelijking over alle plaatsen te integreren, wat de evolutie van de snelheidsverdeling overlaat", "de vergelijking met f te vermenigvuldigen en over de hele faseruimte te integreren", "de vergelijking met een snelheidscomponent v_j te vermenigvuldigen en over alle snelheden te integreren", "∂f/∂t = 0 te stellen en f op te lossen als functie van de energie"]} answer={2} />
+
+<Answer id="sc-closure" label="Ze kan niet op zichzelf worden opgelost omdat" choices={["ze de onbekende dispersies σ²ᵢⱼ bevat: meer onbekenden dan vergelijkingen", "ze niet-lineair is in de potentiaal φ, waarvoor geen oplossing in gesloten vorm bestaat", "ze alleen geldt voor systemen waarin botsingen tussen sterren vaak voorkomen", "ze op elk tijdstip de volledige verdelingsfunctie f als invoer nodig heeft"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Door snelheidsmomenten (velocity moments) van de vergelijking te nemen, wordt één vergelijking in zes dimensies een stel vergelijkingen in drie dimensies die op die van een vloeistof lijken.
+
+<Step title="De momenten">
+
+Het nulde moment (integreer over de snelheid; de aantekeningen tellen dit als het eerste) geeft de continuïteitsvergelijking (continuity equation); het eerste (vermenigvuldig met $v_j$ en integreer dan) geeft de vergelijking van Jeans, die $n$, $\bar v_j$ en de dispersies $\sigma_{ij}^2$ bevat (leestekst 5, vergelijkingen 173–181, pagina's 39–41).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vier vergelijkingen (de continuïteitsvergelijking en drie vergelijkingen van Jeans) kunnen de dichtheid, drie gemiddelde snelheden en zes onafhankelijke dispersies niet vastleggen: je hebt een aanname nodig, zoals isotropie (isotropy) of een gegeven anisotropie $\beta$, om het stelsel vergelijkingen te sluiten (leestekst 5, pagina's 41–42).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Schrijf nu de botsingsloze vergelijking van Boltzmann op en leg in een paar zinnen uit hoe de vergelijking van Jeans eruit volgt. Beoordeel jezelf.
+
+<Solution>
+
+**Het idee.** Een goed antwoord schrijft de vergelijking op met haar betekenis en noemt de stappen van de momentenmethode (moment method).
+
+<Step title="Een modelantwoord">
+
+Voor een verdelingsfunctie $f(\vec x, \vec v, t)$ van sterren die zonder ontmoetingen in een gladde potentiaal $\phi$ bewegen, is het aantal sterren in een volume in de faseruimte (phase space) dat met de stroming meebeweegt, behouden:
+
+<Formula label="Botsingsloze vergelijking van Boltzmann" tex="\frac{\partial f}{\partial t} + \vec v\cdot\frac{\partial f}{\partial\vec x} - \frac{\partial\phi}{\partial\vec x}\cdot\frac{\partial f}{\partial\vec v} = 0" cite="reading5" at="eq. (169), p. 38" />
+
+Ze is de continuïteitsvergelijking van $f$ in de zesdimensionale faseruimte. Vermenigvuldigen met $v_j$, integreren over alle snelheden (de term met $\partial f/\partial\vec v$ wordt partieel geïntegreerd, en $f$ verdwijnt bij oneindige snelheid) en $\bar v_j$ maal de continuïteitsvergelijking aftrekken geeft de vergelijking van Jeans
+
+<Formula label="De vergelijking van Jeans" tex="\frac{\partial\bar v_j}{\partial t} + \sum_i\bar v_i\frac{\partial\bar v_j}{\partial x_i} = -\frac1n\sum_i\frac{\partial\left(n\sigma_{ij}^2\right)}{\partial x_i} - \frac{\partial\phi}{\partial x_j}" cite="reading5" at="eq. (181), p. 41" />
+
+de tegenhanger van de vergelijking van Euler (Euler equation), met de "druk" $n\sigma_{ij}^2$ van de willekeurige bewegingen. Ze heeft een sluitingsaanname (closure assumption) nodig, en ze wordt gebruikt om sterrenstelsels te wegen met gemeten dispersies.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+### D. Sterke ontmoetingen
+
+<Exercise id="sd" title="Hoe waarschijnlijk is een sterke ontmoeting tussen twee sterren in de Melkweg?" points={5} mit="Short answer D">
+
+<Part label="a" points={2}>
+
+(Onze toevoeging.) Neem voor de Melkweg $N = 10^{11}$ sterren van één zonsmassa binnen een straal $R = 10$ kpc, met de snelheid $v = \sqrt{GM/R}$ van Opgave 4 (onze keuzes). Geef de botsingsparameter $b_\text{strong}$ voor een sterke ontmoeting in AU (tolerantie 2%), en het verwachte aantal sterke ontmoetingen van één ster in 10 miljard jaar, in eenheden van $10^{-9}$ (tolerantie 2%).
+
+<Hint>
+
+Een ontmoeting is sterk als haar tik $2Gm/(bv)$ even groot is als $v$ zelf. Met $v^2 = GNm/R$ geeft dat $b$ uitgedrukt in $R$ en $N$.
+
+</Hint>
+
+<Hint>
+
+De aantekeningen vinden de kans (probability) op een sterke ontmoeting per oversteek van het sterrenstelsel: $3/N$. Hoeveel oversteken van een tijd $R/v$ passen er in 10 miljard jaar?
+
+</Hint>
+
+<Answer id="sd-b" label="$b_\text{strong}$ in AU:" value="0.0413" tolerance="2%" calc="sd-b" />
+
+<Answer id="sd-number" scale="1e-9" label="Verwacht aantal in 10 miljard jaar, in $10^{-9}$:" value="6.36" tolerance="2%" calc="sd-number" />
+
+<Solution>
+
+**Het idee.** Een sterke ontmoeting vraagt dat de sterren elkaar op een haar na missen; het trefoppervlak is piepklein vergeleken met de ruimte tussen de sterren.
+
+<Step title="De botsingsparameter">
+
+<Formula label="Botsingsparameter voor een sterke ontmoeting" tex="\frac{2Gm}{b\,v} \sim v \;\Rightarrow\; b_\text{strong} = \frac{2Gm}{v^2} = \frac{2R}{N}" cite="reading2" at="eqs. (62)–(64), p. 17" />
+
+$b_\text{strong} = 2 \times 10^4\ \text{pc}/10^{11} = 2 \times 10^{-7}$ pc $= 6.17 \times 10^9$ m $= 0.0413$ AU, ongeveer negen zonsstralen.
+
+</Step>
+
+<Step title="Het verwachte aantal">
+
+Per oversteek is $p = n\,\pi b_\text{strong}^2\,R = 3/N = 3 \times 10^{-11}$ (leestekst 2, vergelijking 66, pagina 17). Eén oversteek duurt $R/v = 3.0857 \times 10^{20}\ \text{m}/207.4$ km/s $= 47.1$ miljoen jaar, dus in 10 miljard jaar passen 212 oversteken, en het verwachte aantal is $212 \times 3 \times 10^{-11} = 6.36 \times 10^{-9}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$2Gm/v^2$ met $GM_\odot = 1.327 \times 10^{20}$ m³/s² en $v = 207.4$ km/s geeft ook $6.17 \times 10^9$ m. Voor alle $10^{11}$ sterren samen zijn dat een paar honderd sterke ontmoetingen in het leven van de Melkweg, dus voor een bepaalde ster gebeuren ze in wezen nooit.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Beantwoord nu de vraag van MIT in een paar zinnen. Beoordeel jezelf.
+
+<Solution>
+
+**Het idee.** Een goed antwoord definieert een sterke ontmoeting, schat de kans erop en trekt de conclusie.
+
+<Step title="Een modelantwoord">
+
+Een ontmoeting is sterk als ze de snelheid van de ster ongeveer evenveel verandert als de grootte van die snelheid zelf, en daarvoor is een botsingsparameter onder $b_\text{strong} = 2Gm/v^2 \approx 2R/N$ nodig (leestekst 2, vergelijkingen 62–64, pagina 17). Voor de Melkweg is dat ongeveer 0,04 AU, terwijl de sterren in de buurt van de Zon ongeveer een parsec van elkaar staan. De kans op één sterke ontmoeting per oversteek is $3/N \sim 3 \times 10^{-11}$ (vergelijking 66), en met ongeveer 200 oversteken in de leeftijd van de Melkweg heeft een ster een kans van de orde $10^{-8}$ om er ooit een mee te maken: sterke ontmoetingen komen in een sterrenstelsel praktisch nooit voor, en daarom zijn sterrenstelsels botsingsloos. In dichte bolhopen, met $N \sim 10^4$ tot $10^6$ en veel meer oversteken, komen ze veel vaker voor (leestekst 2, pagina 17).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

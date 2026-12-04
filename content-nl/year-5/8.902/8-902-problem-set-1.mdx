@@ -1,0 +1,769 @@
+---
+translatedFrom: "56d195fa6fde"
+status: reviewed
+title: "Opgavenset 1: lichtprofielen, roodverschuivingen, lichtkrachten en de massa van twee sterrenstelsels"
+summary: "Drie opgaven over twee zelfgemaakte sterrenstelsels (galaxies), gemeten zoals een sterrenkundige echte sterrenstelsels meet. Zet tellingen in bins (binned counts) om in profielen van de oppervlaktehelderheid (surface brightness) en fit de twee standaardwetten voor profielen. Lees de roodverschuivingen (redshifts) af uit een spectraallijn (spectral line) van elk sterrenstelsel, zet ze om in afstanden en afmetingen, en tel het licht op tot een lichtkracht (luminosity). Meet daarna de breedte van een absorptielijn (absorption line) en gebruik de viriaalschatting (virial estimate) om een van de sterrenstelsels te wegen."
+---
+
+Deze set oefent de eerste twee colleges: [magnituden, oppervlaktehelderheid, profielwetten en roodverschuivingen](/courses/8-902/galaxy-observations) (college 1) en [de viriaalstelling (virial theorem)](/courses/8-902/virial-theorem) (college 2). Ze volgt Problem Set 1 van MIT in onze eigen woorden en in de volgorde van MIT: de lichtprofielen van twee sterrenstelsels (Opgave 1), hun roodverschuivingen, afstanden, afmetingen en lichtkrachten (Opgave 2), en de breedte van een spectraallijn en de massa die daaruit volgt (Opgave 3). MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van ons.
+
+**Onze eigen sterrenstelsels.** Het blad van MIT werkt met de opnamen en spectra van twee echte sterrenstelsels uit de Sloan Digital Sky Survey. OpenCourseWare markeert de opnamen van de sterrenstelsels als auteursrechtelijk eigendom van de Sloan Digital Sky Survey, die alle rechten voorbehoudt, en sluit ze uit van zijn Creative Commons-licentie. Noch de opnamen noch de spectra worden hier gebruikt, in welke vorm dan ook. In plaats daarvan geeft deze pagina de gegevens van twee sterrenstelsels die we zelf met Python hebben gemaakt (onze keuze): van elk een opname, opgebouwd uit een profielformule plus een gelijkmatige hemelachtergrond en toevallige ruis (noise), en van elk een spectrum, opgebouwd uit een glad continuüm (continuum), één spectraallijn bij een roodverschuiving die we kozen, en toevallige ruis. De opnamen zelf heb je niet nodig: de tabellen hieronder geven alles wat elk onderdeel gebruikt, al gemeten uit onze opnamen op de manier die het blad van MIT beschrijft. Hoe elk sterrenstelsel is gemaakt, staat in de uitwerkingen, nadat je het hebt gemeten. Elk getal in de tabellen is van ons; alleen de stappen, hun volgorde en een paar constanten van het blad zijn van MIT.
+
+Een paar dingen over de bron. Het blad heeft gedrukte paginanummers; de opgaven staan op pagina 1 tot en met 3, hieronder aangehaald als "p. 1" enzovoort. De aantekeningen worden aangehaald met hun gedrukte paginanummer en vergelijkingsnummer. Het blad vraagt je de gegevensbestanden met je eigen software in te lezen (het stelt ds9 of Astropy voor) en de profielen uit te zetten; hier zijn de gegevens tabellen, en je mag ze uitzetten met elk hulpmiddel dat je wilt. Twee stappen van Opgave 1(A) van het blad zijn weggelaten. De eerste is de grafiek met bins van één pixel breed: onze tabel begint bij bins van 2 boogseconden (arcseconds) breed, onderdeel B van het blad. De tweede is het verfijnen van het centrum van elk sterrenstelsel (onze sterrenstelsels liggen precies op het centrum van de bins; onze keuze). Twee grafieken van het blad hebben hier geen antwoordvak: de profielen opnieuw uitzetten in magnituden per vierkante boogseconde (square arcsecond) in Opgave 1(C), en elk gefit model over de punten tekenen in Opgave 1(D); maak ze met elk hulpmiddel dat je wilt. Het blad schrijft de straal van De Vaucouleurs als $r_\text{eff}$; deze pagina schrijft $r_e$, zoals de aantekeningen. Voor de calciumlijn geeft het blad een rustgolflengte (rest wavelength) van 8545 Å; de sterkste lijn van het Ca II-triplet, de lijn die bedoeld is, ligt bij 8542 Å, en die gebruikt deze pagina.
+
+Sommige keuzes zijn van ons; we markeren ze waar ze voorkomen:
+
+- elk getal in de tabellen, de roodverschuivingen, de kalibraties (calibrations) van de opnamen en de sterkte van de lijnen;
+- de precieze regels voor het hemelniveau (sky level), de fits en de lijncentra, zodat iedereen die ze volgt dezelfde getallen krijgt;
+- de absolute magnitude van de Zon in de band van de opnamen, nodig voor de lichtkracht van Opgave 2(d);
+- de breedte van de lijnen van nabije sterren in Opgave 3(b): 90 km/s, waar het blad van MIT 95 km/s heeft voor zijn eigen spectrograaf (spectrograph);
+- de verdeling van de punten over de opgaven en hun onderdelen (het blad geeft geen punten).
+
+Sommige antwoordvakken zijn toevoegingen van ons; we markeren ze waar ze voorkomen: het aantal pixels in een bin in Opgave 1(b), de schijnbare magnituden (apparent magnitudes) in Opgave 2(d), en de verhouding van massa tot licht in Opgave 3(c).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier of in je eigen code. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat, in de eenheid die de vraag noemt. De meeste onderdelen volgen een precieze regel uit de opgavetekst, toegepast op de getallen in de tabellen, dus een juiste berekening komt uit op onze waarde; de toleranties laten ruimte voor afronding. Waar een stap maar ruw is (een piek aflezen uit een grove tabel), is de tolerantie ruimer, en dat staat erbij.
+
+Geef een getal als antwoord in 3 significante cijfers (significant figures) en houd er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel en misschien niet geaccepteerd. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+De punten zijn van ons: het blad geeft er geen. Opgave 1 heeft er 40, Opgave 2 heeft er 35 en Opgave 3 heeft er 25. Sommige onderdelen vragen je iets te vergelijken of uit te leggen: hun antwoordvakken zijn meerkeuzevragen, en de uitwerking geeft de redenen. Als je vastzit, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De hulpmiddelen komen uit de aantekeningen. Magnituden zijn logaritmen van de flux, waarbij helderder een kleinere waarde betekent:
+
+<Formula label="Magnitudeverschil" tex="m_1 - m_2 = -2.5\log_{10}\frac{F_1}{F_2}" cite="reading1" at="Section 1.A, eq. (6), p. 5" />
+
+De absolute magnitude $M_G$ is de magnitude die het object op 10 pc zou hebben, en het verschil is de afstandsmodulus (distance modulus):
+
+<Formula label="Afstandsmodulus" tex="m - M_G = 5\log_{10}\frac{d}{10\ \text{pc}}" cite="reading1" at="Section 1.A, eqs. (14) and (15), pp. 7 and 8" />
+
+De oppervlaktehelderheid $I$ is licht per oppervlakte-eenheid van de hemel, opgegeven in magnituden per vierkante boogseconde, $\mu = -2.5\log_{10} I + \text{constante}$ (aantekeningen, vergelijking (17), pagina 8). De roodverschuiving van een lijn is $z = (\lambda_\text{obs} - \lambda_0)/\lambda_0$, en voor $z \ll 1$ is de terugwijksnelheid (recession velocity) $v \approx cz$ (aantekeningen, vergelijkingen (24) en (26), pagina 11). Het subscript $G$ in $M_G$ noemt de band van de opnamen, de "G-band" van MIT.
+
+## Opgave 1
+
+<Exercise id="p1" title="Profielen van sterrenstelsels" points={40} mit="Problem 1">
+
+Elk van onze twee sterrenstelsels is in één band "gefotografeerd" met een camera met een schaal van 0,394 boogseconde per pixel, de schaal die het blad geeft. Elke pixel bevat een aantal tellingen (DN, van het Engelse digital number) dat evenredig is met het licht dat erop viel. Het licht van het sterrenstelsel ligt bovenop dat van de hemel, en de hemel is niet donker: hij voegt aan elke pixel een ruwweg constant aantal tellingen toe.
+
+We hebben de pixels van elke opname naar hun afstand $r$ tot het centrum van het sterrenstelsel gegroepeerd in ringen van 2 boogseconden breed, en van de tellingen in elke ring de **mediaan** (median) genomen. De tabel geeft het resultaat. De eerste zestien rijen bestrijken het sterrenstelsel tot 32 boogseconden; de laatste vijf zijn ringen veel verder naar buiten, waar weinig van het sterrenstelsel over is.
+
+| Bin (boogseconden) | Pixels in de bin | Sterrenstelsel 1 (DN) | Sterrenstelsel 2 (DN) |
+|---|---|---|---|
+| 0 tot 2 | 81 | 729,4 | 473,4 |
+| 2 tot 4 | 244 | 328,4 | 316,8 |
+| 4 tot 6 | 400 | 224,0 | 263,4 |
+| 6 tot 8 | 580 | 178,3 | 230,2 |
+| 8 tot 10 | 720 | 158,2 | 207,6 |
+| 10 tot 12 | 892 | 146,2 | 188,0 |
+| 12 tot 14 | 1068 | 137,7 | 175,0 |
+| 14 tot 16 | 1208 | 133,3 | 163,8 |
+| 16 tot 18 | 1364 | 130,6 | 155,3 |
+| 18 tot 20 | 1528 | 128,1 | 148,3 |
+| 20 tot 22 | 1692 | 126,8 | 142,8 |
+| 22 tot 24 | 1876 | 125,8 | 137,7 |
+| 24 tot 26 | 2016 | 124,2 | 134,2 |
+| 26 tot 28 | 2208 | 123,3 | 131,9 |
+| 28 tot 30 | 2336 | 123,0 | 129,3 |
+| 30 tot 32 | 2508 | 122,5 | 127,2 |
+| 40 tot 42 | 3324 | 121,2 | 122,4 |
+| 50 tot 52 | 4116 | 120,4 | 120,6 |
+| 60 tot 62 | 4924 | 120,2 | 120,0 |
+| 70 tot 72 | 5732 | 120,3 | 120,1 |
+| 78 tot 80 | 6448 | 120,0 | 120,2 |
+
+Hieronder betekent "het profiel" van een sterrenstelsel: de tellingen van de eerste vijftien rijen (bins van 0 tot 30 boogseconden) met de hemel eraf getrokken, elk geplaatst in het midden van zijn bin: $r = 1, 3, 5, \dots, 29$ boogseconden.
+
+<Part label="a" points={6}>
+
+Voordat je de tellingen kunt lezen als het licht van het sterrenstelsel, moet de hemel eraf. Schat het hemelniveau $S$ van elke opname als het gemiddelde van de tellingen in de drie buitenste ringen (60 tot 62, 70 tot 72 en 78 tot 80 boogseconden; onze regel), in DN per pixel. Zet daarna voor elk sterrenstelsel $\log_{10}$ van de tellingen min $S$ uit tegen $r$ (geen antwoordvak voor de grafiek).
+
+<Hint>
+
+Ver van het centrum dalen de tellingen niet meer: wat daar overblijft, is de hemel. Neem het gemiddelde van de drie buitenste waarden van elke kolom.
+
+</Hint>
+
+<Answer id="p1a-s1" label="Hemelniveau van Sterrenstelsel 1, $S$ (DN per pixel, 2 decimalen):" value="120.17" unit="DN" tolerance="0.02" calc="p1a-s1" />
+
+<Answer id="p1a-s2" label="Hemelniveau van Sterrenstelsel 2, $S$ (DN per pixel, 2 decimalen):" value="120.10" unit="DN" tolerance="0.02" calc="p1a-s2" />
+
+<Solution>
+
+**Het idee.** De hemel voegt aan elke pixel hetzelfde aantal tellingen toe, dus hij verschijnt als het niveau waarnaar het profiel ver van het sterrenstelsel afvlakt.
+
+<Step title="De hemelniveaus">
+
+Voor Sterrenstelsel 1: $(120.2 + 120.3 + 120.0)/3 = 120.17$ DN per pixel. Voor Sterrenstelsel 2: $(120.0 + 120.1 + 120.2)/3 = 120.10$ DN per pixel.
+
+</Step>
+
+<Step title="Waarom het ertoe doet">
+
+Dicht bij het centrum is de hemel een klein deel van de tellingen (120 van de 729 DN in de eerste bin van Sterrenstelsel 1), maar bij 30 boogseconden voegt het sterrenstelsel slechts ongeveer 3 DN toe aan een hemel van 120 DN. Een fout van 1 DN in $S$ verandert daar het licht van het sterrenstelsel met een derde, en hij buigt het buitenste profiel in een logaritmische grafiek. Daarom staat het blad erop dat de hemel eraf wordt getrokken voordat er iets wordt gefit.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De ringen bij 40 tot 42 en 50 tot 52 boogseconden liggen nog iets boven $S$ (121,2 en 120,4 DN voor Sterrenstelsel 1): het sterrenstelsel is daar nog niet helemaal verdwenen, en daarom gebruikt de regel alleen de drie buitenste ringen. Zelfs die kunnen nog een spoor van licht van het sterrenstelsel bevatten; Opgave 1(e) komt hierop terug.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+De tabel is al ingedeeld in ringen van 2 boogseconden breed, zoals onderdeel B van het blad vraagt. Ongeveer hoeveel pixels bevat een ring van 10 tot 12 boogseconden? Bereken het uit de oppervlakte van de ring en de pixelschaal (pixel scale), en vergelijk met de tabel (onze toevoeging). Zeg daarna, in het tweede vak, waarom elke bin de mediaan van zijn pixels geeft en niet hun gemiddelde.
+
+<Hint>
+
+Een ring van $r_1$ tot $r_2$ heeft een oppervlakte $\pi(r_2^2 - r_1^2)$ in vierkante boogseconden; één pixel beslaat $0.394^2$ vierkante boogseconde.
+
+</Hint>
+
+<Hint>
+
+Bedenk wat één heldere pixel in de ring met elk van de twee gemiddelden doet: een voorgrondster (foreground star), of een deeltje uit de kosmische straling (cosmic ray) dat de camera trof.
+
+</Hint>
+
+<Answer id="p1b-npix" label="Pixels in de ring van 10 tot 12 boogseconden (ongeveer hoeveel, uit de oppervlakte):" value="890" tolerance="2%" calc="p1b-npix" />
+
+<Answer id="p1b-median" label="De mediaan wordt gebruikt omdat:" choices={["De mediaan van veel pixels helemaal geen ruis heeft, terwijl het gemiddelde van dezelfde pixels altijd ruis behoudt", "Een paar zeer heldere pixels, van een ster of een deeltje uit de kosmische straling, het gemiddelde omhoogtrekken maar de mediaan nauwelijks verschuiven", "De mediaan altijd gelijk is aan het licht precies in het midden van de bin, waar de straal bekend is", "De mediaan de hemel vanzelf weghaalt, zodat het hemelniveau S daarna niet meer hoeft te worden afgetrokken"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Het aantal pixels is een oppervlakte gedeeld door de oppervlakte van één pixel; de mediaan wordt gekozen omdat ze uitschieters (outliers) negeert.
+
+<Step title="Pixels in de ring">
+
+<Formula label="Opgave 1(b): pixels in een ring" tex="N_\text{pix} = \frac{\pi(r_2^2 - r_1^2)}{(0.394'')^2} = \frac{\pi(144 - 100)}{0.1552} \approx 890" cite="mit" at="Problem 1(B), p. 2 (our own solution)" />
+
+De tabel heeft 892: een ring die op een rooster van vierkante pixels is getekend, bevat een geheel aantal pixels, dicht bij de oppervlakte.
+
+</Step>
+
+<Step title="Waarom de mediaan">
+
+Veel pixels samen in een bin nemen verkleint de ruis, en daar gaat het om in onderdeel B van het blad. Een mediaan doet dat ook, en bovendien kan een handvol zeer heldere pixels (een voorgrondster in de ring, een deeltje uit de kosmische straling) haar niet omhoogtrekken, omdat ze alleen vraagt welke waarde in het midden zit. Het gemiddelde zou door die pixels omhoog worden getrokken. De mediaan haalt de ruis niet weg (ze verkleint hem, ongeveer als $1/\sqrt{N_\text{pix}}$), ze haalt de hemel niet weg, en ze is de waarde van de middelste pixel in helderheid, niet het licht in het midden van de bin.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De buitenste ringen bevatten duizenden pixels, dus hun medianen hebben een spreiding van maar een paar tienden van een DN, ook al heeft één pixel een spreiding van ongeveer 11 DN (de wortel uit de 120 tellingen van de hemel). Daarom komen de drie buitenste ringen van elke opname, gebruikt in (a), tot op 0,3 DN overeen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Zet de profielen om in de gebruikelijke eenheid van oppervlaktehelderheid, magnituden per vierkante boogseconde. Onze kalibratie (onze keuze van getallen, de vorm van het blad): in de opname van Sterrenstelsel 1 geeft een ster van magnitude 20 in totaal $N_{20} = 2400$ tellingen boven de hemel, opgeteld over haar hele beeld; in de opname van Sterrenstelsel 2 geeft ze $N_{20} = 2550$ tellingen. Geef de oppervlaktehelderheid $\mu$ van elk sterrenstelsel in de bin van 10 tot 12 boogseconden, met de hemelniveaus van (a).
+
+<Hint>
+
+Een bron die in totaal $N$ tellingen geeft, heeft magnitude $m = 20 - 2.5\log_{10}(N/N_{20})$. Pas dat toe op de tellingen die op één vierkante boogseconde vallen.
+
+</Hint>
+
+<Hint>
+
+Tellingen per pixel gedeeld door de oppervlakte van een pixel in vierkante boogseconden geven tellingen per vierkante boogseconde.
+
+</Hint>
+
+<Answer id="p1c-mu1" label="Sterrenstelsel 1, $\mu$ bij 10 tot 12 boogseconden (mag/arcsec²):" value="22.89" unit="mag/arcsec²" tolerance="0.02" calc="p1c-mu1" />
+
+<Answer id="p1c-mu2" label="Sterrenstelsel 2, $\mu$ bij 10 tot 12 boogseconden (mag/arcsec²):" value="21.91" unit="mag/arcsec²" tolerance="0.02" calc="p1c-mu2" />
+
+<Solution>
+
+**Het idee.** De magnitudeschaal van vergelijking (6) vergelijkt elke flux met de flux van de kalibratiester; de oppervlaktehelderheid past die schaal toe op het licht van één vierkante boogseconde.
+
+<Step title="De formule">
+
+Met $I - S$ de tellingen per pixel van het sterrenstelsel en $(0.394'')^2$ de oppervlakte van een pixel is
+
+<Formula label="Opgave 1(c): oppervlaktehelderheid uit tellingen" tex="\mu = 20 - 2.5\log_{10}\frac{I - S}{(0.394)^2 N_{20}}" cite="mit" at="Problem 1(C), p. 2 (our own solution)" />
+
+in magnituden per vierkante boogseconde.
+
+</Step>
+
+<Step title="De getallen">
+
+Sterrenstelsel 1: $I - S = 146.2 - 120.17 = 26.03$ DN, en $26.03/(0.1552 \times 2400) = 0.0699$, dus $\mu = 20 + 2.89 = 22.89$ mag/arcsec². Sterrenstelsel 2: $188.0 - 120.10 = 67.9$ DN, en $67.9/(0.1552 \times 2550) = 0.172$, dus $\mu = 20 + 1.91 = 21.91$ mag/arcsec².
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een zwakker stukje hemel heeft een grotere $\mu$: Sterrenstelsel 1 is bij deze straal zwakker dan Sterrenstelsel 2 (26 tegen 68 DN), en zijn $\mu$ is groter, met $2.5\log_{10}(67.9 \times 2400/(26.03 \times 2550)) = 0.98$ magnituden. In de opnieuw uitgezette profielen neemt $\mu$ naar buiten toe, en daarom tekenen sterrenkundigen die as vaak ondersteboven.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={14}>
+
+Het blad vergelijkt elk profiel met de twee standaardwetten uit de aantekeningen:
+
+<Formula label="Exponentieel profiel (exponential profile)" tex="I(r) = I_0\,e^{-r/r_s}" cite="mit" at="Problem 1(D), eq. (1), p. 2" />
+
+<Formula label="De Vaucouleurs-profiel" tex="I(r) = I_0\,e^{-7.67\,(r/r_e)^{1/4}}" cite="mit" at="Problem 1(D), eq. (2), p. 2" />
+
+Fit beide wetten aan beide sterrenstelsels volgens deze regel (onze keuze): neem $y = \log_{10}(I - S)$ voor de vijftien punten van het profiel, en fit met de gewone kleinstekwadratenmethode (ordinary least squares) een rechte lijn aan $y$, tegen $r$ voor de exponentiële wet en tegen $r^{1/4}$ voor de wet van De Vaucouleurs, met $r$ in boogseconden. Geef uit de hellingen de schaallengte (scale length) $r_s$ en de effectieve straal (effective radius) $r_e$ van elk sterrenstelsel, in boogseconden. Zeg daarna, in het laatste vak, welke wet elk sterrenstelsel beter beschrijft.
+
+<Hint>
+
+Neem $\log_{10}$ van elke wet. Elke wet wordt een rechte lijn: in $r$ voor de eerste, in $r^{1/4}$ voor de tweede. Wat bevat de helling (slope) van elke lijn?
+
+</Hint>
+
+<Hint>
+
+De exponentiële wet geeft een helling $-1/(r_s \ln 10)$ in een grafiek van $\log_{10} I$ tegen $r$. De wet van De Vaucouleurs geeft $-7.67/(r_e^{1/4}\ln 10)$ tegen $r^{1/4}$. Om te beoordelen welke wet beter past, kijk je hoe groot de spreiding van de punten rond elke lijn is.
+
+</Hint>
+
+<Answer id="p1d-rs1" label="Sterrenstelsel 1, $r_s$ (boogseconden):" value="5.80" unit="arcsec" tolerance="2%" calc="p1d-rs1" />
+
+<Answer id="p1d-re1" label="Sterrenstelsel 1, $r_e$ (boogseconden):" value="11.5" unit="arcsec" tolerance="2%" calc="p1d-re1" />
+
+<Answer id="p1d-rs2" label="Sterrenstelsel 2, $r_s$ (boogseconden):" value="8.28" unit="arcsec" tolerance="2%" calc="p1d-rs2" />
+
+<Answer id="p1d-re2" label="Sterrenstelsel 2, $r_e$ (boogseconden):" value="58.2" unit="arcsec" tolerance="2%" calc="p1d-re2" />
+
+<Answer id="p1d-which" label="De betere beschrijving is:" choices={["Sterrenstelsel 1 exponentieel en Sterrenstelsel 2 De Vaucouleurs", "Beide sterrenstelsels De Vaucouleurs", "Sterrenstelsel 1 De Vaucouleurs en Sterrenstelsel 2 exponentieel", "Beide sterrenstelsels exponentieel"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Elke wet is een rechte lijn in de juiste variabelen, dus een rechte-lijnfit aan de logaritme van de tellingen geeft haar twee getallen, en de spreiding rond de lijn zegt hoe goed ze past.
+
+<Step title="De wetten als rechte lijnen">
+
+Neem $\log_{10}$ van vergelijkingen (1) en (2):
+
+<Formula label="Opgave 1(d): de twee wetten als rechte lijnen" tex="\log_{10} I = \log_{10} I_0 - \frac{r}{r_s\ln 10}, \qquad \log_{10} I = \log_{10} I_0 - \frac{7.67}{\ln 10}\left(\frac{r}{r_e}\right)^{1/4}" cite="mit" at="Problem 1(D), p. 2 (our own solution)" />
+
+Een gefitte helling $\beta$ geeft dus $r_s = -1/(\beta\ln 10)$ voor de eerste wet en $r_e = \left(-7.67/(\beta\ln 10)\right)^4$ voor de tweede.
+
+</Step>
+
+<Step title="Sterrenstelsel 1">
+
+Tegen $r$ is de helling $\beta = -0.0748$ per boogseconde, dus $r_s = 1/(0.0748 \times 2.3026) = 5.80$ boogseconden. Tegen $r^{1/4}$ is de helling $\beta = -1.808$, dus $r_e = (7.67/(1.808 \times 2.3026))^4 = 11.5$ boogseconden. De spreiding van de punten rond de exponentiële lijn is 0,17 in $\log_{10}$ (als wortel uit het gemiddelde kwadraat, root mean square), een factor van ongeveer 1,5, met een duidelijke kromming: te hoog aan beide uiteinden en te laag in het midden. Rond de De Vaucouleurs-lijn is de spreiding maar 0,036. Sterrenstelsel 1 volgt de wet van De Vaucouleurs.
+
+</Step>
+
+<Step title="Sterrenstelsel 2">
+
+Tegen $r$ is de helling $\beta = -0.0524$ per boogseconde, dus $r_s = 8.28$ boogseconden; tegen $r^{1/4}$ is ze $\beta = -1.206$, dus $r_e = 58.2$ boogseconden. Nu past de exponentiële lijn beter (spreiding 0,047 tegen 0,093), en de De Vaucouleurs-fit geeft een "effectieve straal" ver voorbij het licht dat we hebben gemeten, een teken dat de wet dit sterrenstelsel niet beschrijft. Sterrenstelsel 2 volgt de exponentiële wet: het ziet eruit als een schijfstelsel (disc galaxy), en Sterrenstelsel 1 als een elliptisch stelsel (elliptical); zie de aantekeningen, paragraaf 1.B, pagina 9.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+In het midden van het profiel, bij $r = 15$ boogseconden, voorspelt de De Vaucouleurs-fit van Sterrenstelsel 1 $10^{4.678 - 1.808 \times 15^{1/4}} = 13.2$ DN; de tabel heeft $133.3 - 120.17 = 13.1$ DN. De exponentiële fit van Sterrenstelsel 2 voorspelt $10^{2.451 - 0.0524 \times 15} = 46.2$ DN bij $r = 15$; de tabel heeft $163.8 - 120.10 = 43.7$ DN, iets lager, een eerste aanwijzing van waar (e) over gaat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={8}>
+
+Beschrijft één wet (één De Vaucouleurs-wet of één exponentiële wet) het hele profiel van elk sterrenstelsel? Bekijk bin voor bin de punten min de betere van je twee lijnen. Waar schiet de enkele wet tekort, en wat zou de oorzaak kunnen zijn? Kies in het vak.
+
+<Hint>
+
+Zet voor elk sterrenstelsel het verschil uit tussen $\log_{10}(I - S)$ en de beter passende gefitte lijn. Welke bins vallen op, en met hoeveel, vergeleken met de spreiding elders?
+
+</Hint>
+
+<Hint>
+
+Schijfstelsels hebben in hun centrum vaak een tweede, rondere component van oude sterren. Welk profiel zou die component hebben, en waar zou ze licht toevoegen?
+
+</Hint>
+
+<Answer id="p1e-break" label="De enkele wet schiet tekort:" choices={["Voor Sterrenstelsel 1, waarvan de buitenste bins een factor 1,4 boven zijn lijn liggen, omdat zijn buitenste schijf kromgetrokken is en naar buiten toe dikker wordt", "Voor beide sterrenstelsels bij alle stralen, omdat geen van beide wetten echte sterrenstelsels beschrijft", "Alleen ver naar buiten, waar de hemel overheerst, dus het hemelniveau was voor beide verkeerd", "Voor Sterrenstelsel 2, waarvan de binnenste bin een factor 1,4 boven zijn lijn ligt, door een centrale verdikking"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Een enkele wet laat een patroon achter in de residuen (residuals) waar een tweede component licht toevoegt. Schijfstelsels hebben een centrale verdikking (bulge), met een profiel dat dicht bij De Vaucouleurs ligt (aantekeningen, paragraaf 1.B, pagina 9).
+
+<Step title="Sterrenstelsel 2">
+
+De binnenste bin van Sterrenstelsel 2 ligt $0.149$ boven de exponentiële lijn in $\log_{10}$, een factor $10^{0.149} = 1.41$, terwijl de andere bins maar een paar honderdsten afwijken. De lijn wordt bovendien door die bin omhooggetrokken, zodat de meeste bins tot 15 boogseconden er iets onder liggen (tot 0,04). Het sterrenstelsel heeft in zijn centrum meer licht dan zijn schijf levert: een **centrale verdikking**, een kleine, dichte, ronde component van vooral oude sterren. Een fit met twee componenten, een exponentiële schijf plus een De Vaucouleurs-verdikking, zou het hele profiel beschrijven; de exponentiële wet alleen aan de buitenste bins fitten zou dichter bij de schijf alleen uitkomen.
+
+</Step>
+
+<Step title="Sterrenstelsel 1">
+
+De De Vaucouleurs-lijn past in elke bin tot op 0,09 in $\log_{10}$ bij Sterrenstelsel 1, dus één wet volstaat. Zijn binnenste bin ligt 0,085 onder de lijn: de wet is in het centrum heel steil, en de mediaan van een bin van 2 boogseconden kan de piek niet volgen. De laatste bins liggen tot 0,06 onder de lijn: het hemelniveau van (a) bevat nog een beetje licht van de zwakke, ver reikende buitengebieden van het sterrenstelsel, dus wie het aftrekt, haalt er iets te veel af waar het sterrenstelsel het zwakst is. Bij echte opnamen versterkt de vervaging van het centrum door de atmosfeer (seeing) het eerste effect nog.
+
+</Step>
+
+<Step title="Hoe we de sterrenstelsels hebben gemaakt (onze keuze)">
+
+Sterrenstelsel 1 is een zuivere De Vaucouleurs-wet met $r_e = 10.0$ boogseconden en 31,0 DN per pixel bij $r_e$. Sterrenstelsel 2 is een exponentiële schijf met $I_0 = 230$ DN per pixel en $r_s = 9.0$ boogseconden, plus een De Vaucouleurs-verdikking met $r_e = 2.0$ boogseconden en 80 DN per pixel bij haar $r_e$. Beide liggen op een hemel van 120,0 DN per pixel, en elke pixel kreeg toevallige ruis van ongeveer de wortel uit zijn tellingen. Je fits kwamen uit op 11,5 en 8,28 boogseconden in plaats van 10,0 en 9,0: de kleine fout in het hemelniveau, de medianen van brede bins en, voor Sterrenstelsel 2, de centrale verdikking verschuiven allemaal een fit. Echte metingen hebben dezelfde problemen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Spectra van sterrenstelsels: roodverschuivingen, afstanden en lichtkrachten" points={35} mit="Problem 2">
+
+Onze spectra gebruiken het golflengterooster van het blad: pixel $i$ van een spectrum heeft de golflengte (wavelength)
+
+<Formula label="Golflengte van pixel i" tex="\lambda_i = 10^{\,w + 0.0001\,i}\ \text{Å}" cite="mit" at="Problem Set 1, p. 1" />
+
+met $w = 3.5810$ voor Sterrenstelsel 1 en $w = 3.5815$ voor Sterrenstelsel 2 (onze keuze). Het continuüm van elk spectrum, het gladde licht van al zijn sterren, staat om de 200 Å in de eerste tabel, geschaald zodat de hoogste waarde 1 is.
+
+| λ (Å) | Sterrenstelsel 1 | Sterrenstelsel 2 |
+|---|---|---|
+| 3800 | 0,334 | 0,923 |
+| 4000 | 0,407 | 0,961 |
+| 4200 | 0,480 | 0,986 |
+| 4400 | 0,553 | 0,998 |
+| 4600 | 0,622 | 1,000 |
+| 4800 | 0,687 | 0,993 |
+| 5000 | 0,747 | 0,979 |
+| 5200 | 0,800 | 0,958 |
+| 5400 | 0,847 | 0,934 |
+| 5600 | 0,887 | 0,906 |
+| 5800 | 0,921 | 0,876 |
+| 6000 | 0,948 | 0,844 |
+| 6200 | 0,969 | 0,811 |
+| 6400 | 0,984 | 0,777 |
+| 6600 | 0,994 | 0,744 |
+| 6800 | 0,999 | 0,711 |
+| 7000 | 1,000 | 0,679 |
+| 7200 | 0,997 | 0,647 |
+| 7400 | 0,990 | 0,617 |
+| 7600 | 0,981 | 0,587 |
+| 7800 | 0,969 | 0,559 |
+| 8000 | 0,955 | 0,532 |
+| 8200 | 0,939 | 0,505 |
+| 8400 | 0,921 | 0,481 |
+| 8600 | 0,902 | 0,457 |
+| 8800 | 0,883 | 0,434 |
+| 9000 | 0,862 | 0,413 |
+| 9200 | 0,841 | 0,393 |
+
+De flux in deze tabellen is per golflengte-eenheid. Rond zijn ene sterke lijn staat elk spectrum pixel voor pixel gegeven, gedeeld door het continuüm daar, zodat het continuüm 1 is:
+
+| Sterrenstelsel 1: $i$ | $\lambda_i$ (Å) | Flux | | Sterrenstelsel 2: $i$ | $\lambda_i$ (Å) | Flux |
+|---|---|---|---|---|---|---|
+| 3616 | 8761,9 | 0,985 | | 2424 | 6666,5 | 0,985 |
+| 3617 | 8764,0 | 1,012 | | 2425 | 6668,1 | 0,987 |
+| 3618 | 8766,0 | 1,012 | | 2426 | 6669,6 | 0,961 |
+| 3619 | 8768,0 | 0,986 | | 2427 | 6671,1 | 1,034 |
+| 3620 | 8770,0 | 0,988 | | 2428 | 6672,7 | 1,231 |
+| 3621 | 8772,0 | 0,979 | | 2429 | 6674,2 | 1,732 |
+| 3622 | 8774,0 | 1,000 | | 2430 | 6675,7 | 2,465 |
+| 3623 | 8776,1 | 0,979 | | 2431 | 6677,3 | 2,757 |
+| 3624 | 8778,1 | 0,940 | | 2432 | 6678,8 | 2,305 |
+| 3625 | 8780,1 | 0,885 | | 2433 | 6680,4 | 1,652 |
+| 3626 | 8782,1 | 0,844 | | 2434 | 6681,9 | 1,211 |
+| 3627 | 8784,2 | 0,793 | | 2435 | 6683,4 | 0,991 |
+| 3628 | 8786,2 | 0,750 | | 2436 | 6685,0 | 0,940 |
+| 3629 | 8788,2 | 0,690 | | 2437 | 6686,5 | 1,006 |
+| 3630 | 8790,2 | 0,664 | | 2438 | 6688,1 | 0,995 |
+| 3631 | 8792,2 | 0,643 | | | | |
+| 3632 | 8794,3 | 0,662 | | | | |
+| 3633 | 8796,3 | 0,682 | | | | |
+| 3634 | 8798,3 | 0,724 | | | | |
+| 3635 | 8800,4 | 0,805 | | | | |
+| 3636 | 8802,4 | 0,857 | | | | |
+| 3637 | 8804,4 | 0,916 | | | | |
+| 3638 | 8806,4 | 0,930 | | | | |
+| 3639 | 8808,5 | 0,963 | | | | |
+| 3640 | 8810,5 | 0,951 | | | | |
+| 3641 | 8812,5 | 0,995 | | | | |
+| 3642 | 8814,5 | 1,012 | | | | |
+| 3643 | 8816,6 | 0,997 | | | | |
+| 3644 | 8818,6 | 1,006 | | | | |
+| 3645 | 8820,6 | 1,009 | | | | |
+| 3646 | 8822,7 | 1,007 | | | | |
+
+<Part label="a" points={8}>
+
+Behandel het licht van een typische ster van elk sterrenstelsel als een zwart lichaam (blackbody), zoals het blad zegt (een ruw beeld: echte sterspectra zijn geen zwarte lichamen). Neem de golflengte van de hoogste waarde in de tabel van het continuüm als de piek (onze regel), en gebruik de verschuivingswet van Wien (Wien's displacement law) om de temperatuur van de typische ster van elk sterrenstelsel te schatten (de vakken accepteren 5%, omdat de tabel grof is). Kies daarna in het derde vak bij welk spectraaltype (spectral type) deze temperaturen ruwweg horen.
+
+<Hint>
+
+De wet van Wien zegt dat de flux per golflengte-eenheid van een zwart lichaam piekt bij een golflengte $\lambda_\text{max}$ die omgekeerd evenredig is met zijn temperatuur: $\lambda_\text{max} T = 2.898\times10^{-3}$ m K.
+
+</Hint>
+
+<Hint>
+
+In ångström maal kelvin is de constante $2.898\times10^{7}$ Å K. Voor de typen: de Zon (een G-ster) zit bij ongeveer 5800 K; hetere sterren zijn achtereenvolgens F, A, B, O, koelere K en M.
+
+</Hint>
+
+<Answer id="p2a-t1" label="Sterrenstelsel 1, $T$ (K):" value="4140" unit="K" tolerance="5%" calc="p2a-t1" />
+
+<Answer id="p2a-t2" label="Sterrenstelsel 2, $T$ (K):" value="6300" unit="K" tolerance="5%" calc="p2a-t2" />
+
+<Answer id="p2a-type" label="De spectraaltypen zijn ruwweg:" choices={["Sterrenstelsel 1 type G, Sterrenstelsel 2 type B", "Sterrenstelsel 1 type M, Sterrenstelsel 2 type A", "Sterrenstelsel 1 type F, Sterrenstelsel 2 type K", "Sterrenstelsel 1 type K, Sterrenstelsel 2 type F"]} answer={3} />
+
+<Solution>
+
+**Het idee.** De piekgolflengte van een zwart lichaam is omgekeerd evenredig met zijn temperatuur, dus de piek van het continuüm geeft een typische temperatuur.
+
+<Step title="De wet van Wien">
+
+<Formula label="Verschuivingswet van Wien" tex="T = \frac{2.898\times10^{7}\ \text{Å K}}{\lambda_\text{max}}" cite="mit" at="Problem 2(A), p. 2 (the sheet names the law; the constant is its standard value)" />
+
+Het continuüm van Sterrenstelsel 1 piekt bij 7000 Å, dus $T \approx 2.898\times10^{7}/7000 = 4140$ K. Dat van Sterrenstelsel 2 piekt bij 4600 Å, dus $T \approx 6300$ K.
+
+</Step>
+
+<Step title="De spectraaltypen">
+
+Ruwweg hebben sterren van type K ongeveer 3700 tot 5200 K, type G ongeveer 5200 tot 6000 K en type F ongeveer 6000 tot 7500 K. De typische ster van Sterrenstelsel 1 is dus een K-ster, koeler en roder dan de Zon, en die van Sterrenstelsel 2 een F-ster, iets heter. Het past bij de profielen van Opgave 1: elliptische stelsels bevatten oude, rode sterren, schijven hebben jonge, blauwe (aantekeningen, paragraaf 1.B, pagina 9).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De tabel loopt in stappen van 200 Å, en rond de piek zijn de waarden bijna gelijk (0,999; 1,000; 0,997 voor Sterrenstelsel 1), dus de piek heeft een onzekerheid van ongeveer 100 Å, of 1,5%. De piek wordt ook roodverschoven gezien: in het ruststelsel (rest frame) van elk sterrenstelsel ligt hij bij een golflengte die korter is met de factor $1 + z$ van (b), ongeveer 3% en 2%, dus de temperaturen zijn eigenlijk ongeveer 3% en 2% hoger. Geen van beide verandert de typen. (We hebben de continua gemaakt als zwarte lichamen van 4300 K en 6500 K, gezien bij de roodverschuivingen van (b); onze keuze.)
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={10}>
+
+De sterke lijn van Sterrenstelsel 2 is een emissielijn (emission line): Hα, uitgezonden wanneer elektronen en protonen recombineren (recombine) in de wolken van geïoniseerd waterstof rond jonge sterren, met rustgolflengte 6563 Å. Sterrenstelsel 1 heeft geen emissielijn, maar wel een sterke absorptielijn van geïoniseerd calcium (Ca II), die we nemen bij rustgolflengte 8542 Å. Bepaal voor elke lijn het zwaartepunt (centroid) $\bar\lambda$, de gemiddelde golflengte gewogen met de flux van de lijn, volgens deze regel (onze keuze): gebruik elke rij van de tabel van de lijn, met gewicht $F_i - 1$ voor de emissielijn en $1 - F_i$ voor de absorptielijn. Geef daarna de terugwijksnelheid van elk sterrenstelsel, $v = cz$.
+
+<Hint>
+
+Het zwaartepunt is de som van elke $\lambda_i$ maal haar gewicht, gedeeld door de som van de gewichten. Rijen ver van de lijn hebben gewichten dicht bij nul, positief of negatief: houd ze allemaal.
+
+</Hint>
+
+<Hint>
+
+De roodverschuiving is $z = \bar\lambda/\lambda_0 - 1$, met $\lambda_0$ de rustgolflengte; neem $c = 2.998\times10^5$ km/s.
+
+</Hint>
+
+<Answer id="p2b-lc2" label="Sterrenstelsel 2, $\bar\lambda$ van Hα (Å, 1 decimaal):" value="6677.2" unit="Å" tolerance="0.3" calc="p2b-lc2" />
+
+<Answer id="p2b-v2" label="Sterrenstelsel 2, $v$ (km/s):" value="5215" unit="km/s" tolerance="1%" calc="p2b-v2" />
+
+<Answer id="p2b-lc1" label="Sterrenstelsel 1, $\bar\lambda$ van Ca II (Å, 1 decimaal):" value="8792.1" unit="Å" tolerance="0.3" calc="p2b-lc1" />
+
+<Answer id="p2b-v1" label="Sterrenstelsel 1, $v$ (km/s):" value="8776" unit="km/s" tolerance="1%" calc="p2b-v1" />
+
+<Solution>
+
+**Het idee.** Het zwaartepunt van een lijn is de plaats waar haar licht (of haar ontbrekende licht) gecentreerd is; de verhouding daarvan tot de rustgolflengte geeft de roodverschuiving, en $v = cz$ de terugwijksnelheid.
+
+<Step title="De zwaartepunten">
+
+<Formula label="Opgave 2(b): het zwaartepunt van een lijn" tex="\bar\lambda = \frac{\sum_i \lambda_i\,(F_i - 1)}{\sum_i (F_i - 1)}" cite="mit" at="Problem 2(B), pp. 2 and 3 (our own solution)" />
+
+voor de emissielijn, en hetzelfde met $1 - F_i$ voor de absorptielijn. Voor Sterrenstelsel 2 tellen de gewichten op tot $\sum_i (F_i - 1) = 6.252$, en het zwaartepunt is $\bar\lambda = 6677.2$ Å. Voor Sterrenstelsel 1 tellen ze op tot $\sum_i (1 - F_i) = 3.334$, en $\bar\lambda = 8792.1$ Å.
+
+</Step>
+
+<Step title="Roodverschuivingen en snelheden">
+
+<Formula label="Roodverschuiving en terugwijksnelheid" tex="z = \frac{\lambda_\text{obs} - \lambda_0}{\lambda_0}, \qquad v = H_0 d \approx cz" cite="reading1" at="Section 1.B, eqs. (24) and (26), p. 11" />
+
+Sterrenstelsel 2: $z = 6677.16/6563 - 1 = 0.01739$, dus $v = 2.998\times10^5 \times 0.01739 = 5215$ km/s. Sterrenstelsel 1: $z = 8792.05/8542 - 1 = 0.02927$, dus $v = 8776$ km/s.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Elk zwaartepunt ligt naast de diepste of hoogste pixel van zijn tabel (8792,2 Å en 6677,3 Å), zoals het hoort bij een lijn die bijna symmetrisch is. Beide roodverschuivingen zijn klein, dus $v = cz$ klopt tot op ongeveer 1% (de relativistische formule zou $v$ met ongeveer een fractie $z/2$ verlagen, 1,5% en 0,9%). We hebben de lijnen gemaakt bij $z = 0.0293$ en $z = 0.0174$ (onze keuze); de ruis verschuift de zwaartepunten een paar honderdsten van een ångström.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={8}>
+
+De wet van Hubble (Hubble's law), $v = H_0 d$, met $H_0 = 71$ km/s/Mpc zoals op het blad, zet elke snelheid om in een afstand. Geef de afstand van elk sterrenstelsel in Mpc. Zet daarna, zonder rekening te houden met correcties voor de uitdijing (expansion), de karakteristieke straal van elk sterrenstelsel uit 1(d) om in een fysieke straal in kpc: gebruik voor elk sterrenstelsel de straal van de wet die het beter beschrijft.
+
+<Hint>
+
+De afstand is $d = v/H_0$. Een hoek $\theta$, gezien op afstand $d$, overspant de lengte $R = \theta d$, met $\theta$ in radialen.
+
+</Hint>
+
+<Hint>
+
+Eén radiaal is 206 265 boogseconden, en 1 Mpc is 1000 kpc.
+
+</Hint>
+
+<Answer id="p2c-d1" label="Sterrenstelsel 1, $d$ (Mpc):" value="123.6" unit="Mpc" tolerance="1%" calc="p2c-d1" />
+
+<Answer id="p2c-d2" label="Sterrenstelsel 2, $d$ (Mpc):" value="73.4" unit="Mpc" tolerance="1%" calc="p2c-d2" />
+
+<Answer id="p2c-r1" label="Sterrenstelsel 1, $R$ uit $r_e$ (kpc):" value="6.91" unit="kpc" tolerance="2%" calc="p2c-r1" />
+
+<Answer id="p2c-r2" label="Sterrenstelsel 2, $R$ uit $r_s$ (kpc):" value="2.95" unit="kpc" tolerance="2%" calc="p2c-r2" />
+
+<Solution>
+
+**Het idee.** De wet van Hubble geeft de afstand; een kleine hoek maal de afstand geeft een lengte.
+
+<Step title="Afstanden">
+
+<Formula label="De wet van Hubble" tex="v = H_0\,d" cite="mit" at="Problem 2(C), p. 3" />
+
+Sterrenstelsel 1: $d = 8776/71 = 123.6$ Mpc. Sterrenstelsel 2: $d = 5215/71 = 73.4$ Mpc.
+
+</Step>
+
+<Step title="Fysieke stralen">
+
+<Formula label="Opgave 2(c): een fysieke straal uit een hoek" tex="R = \frac{\theta}{206265}\,d \quad (\theta \text{ in boogseconden})" cite="mit" at="Problem 2(C), p. 3 (our own solution)" />
+
+Sterrenstelsel 1, met $r_e = 11.53$ boogseconden: $R = 11.53/206265 \times 123.6$ Mpc $= 6.91$ kpc. Sterrenstelsel 2, met $r_s = 8.28$ boogseconden: $R = 8.28/206265 \times 73.4$ Mpc $= 2.95$ kpc.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Beide zijn een paar kiloparsec, de grootte van het heldere deel van een sterrenstelsel als de Melkweg, waarvan de schijf een schaallengte van een paar kpc heeft. Het licht van een schijf reikt tot meerdere schaallengten, dus de sterren van Sterrenstelsel 2 reiken tot 10 kpc of verder. De stralen schalen met $1/H_0$: met een andere waarde van $H_0$ verandert elke afstand en afmeting hier evenredig.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={9}>
+
+Integreer de gefitte wet van elk sterrenstelsel uit 1(d) (de betere) over de hele hemel om zijn totale aantal tellingen boven de hemel te krijgen, en zet dat om in een schijnbare magnitude met de kalibratie van 1(c); geef de schijnbare magnituden in de eerste twee vakken (onze toevoeging). Gebruik daarna de afstanden van (c) om de lichtkracht van elk sterrenstelsel in de band te bepalen. Neem voor de absolute magnitude van de Zon in deze band $M_{\odot,G} = 5.1$ (onze keuze; het blad geeft er geen), en neem, zoals het blad, aan dat 90% van de lichtkracht van de Zon in de band valt. Geef de lichtkracht van elk sterrenstelsel in de band in eenheden van de totale lichtkracht van de Zon, $L_\odot$.
+
+<Hint>
+
+Integreer $I(r)\,2\pi r\,dr$ van 0 tot oneindig. Substitueer voor de wet van De Vaucouleurs $u = 7.67\,(r/r_e)^{1/4}$; de integraal wordt dan een faculteit (factorial). Denk eraan dat $I$ in tellingen per pixel is en $r$ in boogseconden.
+
+</Hint>
+
+<Hint>
+
+Een totaal aantal tellingen $N$ geeft $m = 20 - 2.5\log_{10}(N/N_{20})$. De afstandsmodulus geeft $M_G$, en $L = 10^{-0.4(M_G - M_{\odot,G})}$ in eenheden van de lichtkracht van de Zon in de band, die $0.9\,L_\odot$ is.
+
+</Hint>
+
+<Answer id="p2d-m1" label="Sterrenstelsel 1, $m$ (2 decimalen):" value="14.36" tolerance="0.02" calc="p2d-m1" />
+
+<Answer id="p2d-m2" label="Sterrenstelsel 2, $m$ (2 decimalen):" value="13.78" tolerance="0.02" calc="p2d-m2" />
+
+<Answer id="p2d-l1" label="Sterrenstelsel 1, $L$ (in $L_\odot$):" value="2.71e10" tolerance="3%" calc="p2d-l1" />
+
+<Answer id="p2d-l2" label="Sterrenstelsel 2, $L$ (in $L_\odot$):" value="1.64e10" tolerance="3%" calc="p2d-l2" />
+
+<Solution>
+
+**Het idee.** Het totale licht is het profiel, geïntegreerd over de oppervlakte van het sterrenstelsel. De magnitude daarvan, gecorrigeerd voor de afstand, geeft de absolute magnitude, en de absolute magnitude van de Zon in dezelfde band zet die om in zonseenheden.
+
+<Step title="Totale tellingen">
+
+Voor de exponentiële wet is $\int_0^\infty I_0 e^{-r/r_s}\,2\pi r\,dr = 2\pi I_0 r_s^2$. Voor de wet van De Vaucouleurs geeft de substitutie $u = 7.67\,(r/r_e)^{1/4}$, zodat $r = r_e (u/7.67)^4$,
+
+<Formula label="Opgave 2(d): totaal licht van de twee wetten" tex="N = 2\pi I_0 r_s^2 \ \text{(exponentieel)}, \qquad N = \frac{8!}{7.67^8}\,\pi I_0 r_e^2 = 0.003366\,\pi I_0 r_e^2 \ \text{(De Vaucouleurs)}" cite="mit" at="Problem 2(D), p. 3 (our own solution)" />
+
+met $I_0$ in tellingen per pixel en de stralen in pixels ($r$ in boogseconden gedeeld door 0,394). De fits van 1(d) hebben als snijpunten met de verticale as (intercepts) $\log_{10} I_0 = 4.678$ (Sterrenstelsel 1, De Vaucouleurs) en $2.451$ (Sterrenstelsel 2, exponentieel), dus $I_0 = 47600$ en $282.8$ DN per pixel. Sterrenstelsel 1: $r_e = 11.53/0.394 = 29.26$ pixels en $N = 0.003366\,\pi \times 47600 \times 29.26^2 = 4.31\times10^5$ tellingen. Sterrenstelsel 2: $r_s = 8.285/0.394 = 21.03$ pixels en $N = 2\pi \times 282.8 \times 21.03^2 = 7.86\times10^5$ tellingen.
+
+</Step>
+
+<Step title="Magnituden">
+
+Sterrenstelsel 1: $m = 20 - 2.5\log_{10}(4.31\times10^5/2400) = 14.36$. Sterrenstelsel 2: $m = 20 - 2.5\log_{10}(7.86\times10^5/2550) = 13.78$. De afstandsmodulus (aantekeningen, vergelijkingen (14) en (15)) geeft dan $M_G = 14.36 - 5\log_{10}(1.236\times10^7) = -21.10$ voor Sterrenstelsel 1 en $M_G = 13.78 - 5\log_{10}(7.34\times10^6) = -20.55$ voor Sterrenstelsel 2.
+
+</Step>
+
+<Step title="Lichtkrachten">
+
+<Formula label="Opgave 2(d): lichtkracht in zonseenheden" tex="L = 0.9 \times 10^{-0.4\,(M_G - M_{\odot,G})}\,L_\odot" cite="mit" at="Problem 2(D), p. 3 (our own solution)" />
+
+Sterrenstelsel 1: $L = 0.9 \times 10^{0.4 \times 26.20}\,L_\odot = 2.71\times10^{10}\,L_\odot$. Sterrenstelsel 2: $L = 0.9 \times 10^{0.4 \times 25.65}\,L_\odot = 1.64\times10^{10}\,L_\odot$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Beide zijn een paar keer $10^{10}\,L_\odot$, dicht bij de karakteristieke lichtkracht (characteristic luminosity) $L_*$ van de Schechterfunctie (Schechter function). Die lichtkracht (aantekeningen, vergelijking (21), pagina 10) is voor $H_0 = 71$ km/s/Mpc ongeveer $2\times10^{10}\,L_\odot$: dit zijn twee gewone, tamelijk heldere sterrenstelsels. De wetten waarmee we de sterrenstelsels hebben gemaakt (Opgave 1(e)), bevatten in totaal $4.53\times10^5$ en $8.01\times10^5$ tellingen, dus de fits vinden 95% en 98% van het licht terug: de gefitte wetten verschillen van de onze, maar hun totale licht ligt er dicht bij.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Spectra van sterrenstelsels: lijnbreedten en een massa" points={25} mit="Problem 3">
+
+Opgave 3 gebruikt de Ca II-absorptielijn van Sterrenstelsel 1 uit de tabel van Opgave 2.
+
+<Part label="a" points={9}>
+
+Fit een Gaussische functie (Gaussian) aan de absorptielijn, $F(\lambda) = 1 - A\,e^{-(\lambda - \lambda_c)^2/2\sigma_\lambda^2}$, met de kleinstekwadratenmethode over alle 31 rijen van haar tabel, met de diepte $A$, het centrum $\lambda_c$ en de breedte $\sigma_\lambda$ vrij en het continuüm vast op 1 (onze regel). Geef $\sigma_\lambda$ in ångström en de bijbehorende snelheidsbreedte (velocity width) $\sigma_v$ in km/s.
+
+<Hint>
+
+Elke routine voor niet-lineaire kleinste kwadraten volstaat (bijvoorbeeld `curve_fit` in SciPy, voor Python). Laat de fit beginnen bij de diepste pixel, met een beginbreedte van een paar pixels.
+
+</Hint>
+
+<Hint>
+
+Voor $\sigma_v \ll c$ hangen een breedte in golflengte en een breedte in snelheid samen via $\sigma_\lambda/\lambda = \sigma_v/c$, met $\lambda$ het centrum van de lijn.
+
+</Hint>
+
+<Answer id="p3a-sl" label="$\sigma_\lambda$ (Å):" value="7.63" unit="Å" tolerance="2%" calc="p3a-sl" />
+
+<Answer id="p3a-sv" label="$\sigma_v$ (km/s):" value="260" unit="km/s" tolerance="2%" calc="p3a-sv" />
+
+<Solution>
+
+**Het idee.** Een Gaussische functie heeft één breedteparameter; de Dopplerformule zet een breedte in golflengte om in een spreiding van snelheden langs de gezichtslijn (line of sight).
+
+<Step title="De fit">
+
+Onze fit geeft de diepte $A = 0.356$, het centrum $\lambda_c = 8792.3$ Å en de breedte $\sigma_\lambda = 7.63$ Å (ongeveer 3,8 pixels van elk 2,0 Å).
+
+</Step>
+
+<Step title="In snelheid">
+
+<Formula label="Lijnbreedte in snelheid" tex="\frac{\sigma_\lambda}{\lambda} = \frac{\sigma_v}{c}" cite="mit" at="Problem 3(A), p. 3" />
+
+dus $\sigma_v = 2.998\times10^5 \times 7.63/8792.3 = 260$ km/s.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het centrum van de Gaussische functie, 8792,3 Å, komt overeen met het zwaartepunt van Opgave 2(b), 8792,1 Å. Een breedte van 260 km/s is typisch voor een groot elliptisch stelsel (aantekeningen, paragraaf 1.B, pagina 11: 200 tot 300 km/s), en ze is veel groter dan de 69 km/s die één pixel van het rooster beslaat ($c\ln 10 \times 0.0001$), dus de lijn is goed opgelost (resolved).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+De lijn wordt verbreed door de banen van de sterren in het sterrenstelsel, maar ook door de bewegingen van atomen in elke ster en door de spectrograaf zelf. Nabije sterren van dezelfde soort, waargenomen met dezelfde spectrograaf, laten lijnen zien met breedte $\sigma_c = 90$ km/s (ons getal). Het blad neemt aan dat alle drie de effecten Gaussisch zijn, zodat hun breedten kwadratisch optellen (add in quadrature). Bepaal de snelheidsdispersie (velocity dispersion) $\sigma_\star$ van de sterren van Sterrenstelsel 1, met $\sigma_v$ uit (a).
+
+<Hint>
+
+Kwadratisch optellen betekent $\sigma_v^2 = \sigma_\star^2 + \sigma_c^2$: de nabije sterren hebben de verbreding door de atomen en de spectrograaf, zonder enige banen.
+
+</Hint>
+
+<Answer id="p3b-ss" label="$\sigma_\star$ (km/s):" value="244" unit="km/s" tolerance="2%" calc="p3b-ss" />
+
+<Solution>
+
+**Het idee.** Onafhankelijke Gaussische verbredingen combineren tot één Gaussische functie waarvan de variantie de som van hun varianties is; haal het deel eraf dat niet van de banen komt.
+
+<Step title="Kwadratisch aftrekken">
+
+<Formula label="Opgave 3(b): de dispersie van de banen" tex="\sigma_\star = \sqrt{\sigma_v^2 - \sigma_c^2}" cite="mit" at="Problem 3(B), p. 3 (our own solution)" />
+
+dus $\sigma_\star = \sqrt{260.3^2 - 90^2} = 244$ km/s.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De correctie is klein, 6%, omdat de breedten als kwadraten optellen: 90 km/s is een derde van 260 km/s, maar slechts een negende van het kwadraat daarvan. (De lijn is gemaakt met $\sigma_\star = 250$ km/s en $\sigma_c = 90$ km/s, onze keuze; de ruis verschoof de fit 2%.) Op het blad worden de breedten van de nabije sterren gemeten aan natriumlijnen, terwijl de lijn van het sterrenstelsel een calciumlijn is; deze pagina gebruikt voor beide dezelfde lijn, want alleen dan kun je ze eerlijk vergelijken.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={10}>
+
+Stel dat $\sigma_\star$ de typische baansnelheid van de sterren is bij de straal $R$ die in Opgave 2(c) uit $r_e$ volgde. Gebruik de viriaalschatting uit de aantekeningen om de massa van Sterrenstelsel 1 binnen die straal te bepalen, in zonsmassa's. Vergelijk die daarna met het aantal sterren dat je uit de lichtkracht van Opgave 2(d) zou verwachten als elke ster zoals de Zon was: geef de verhouding van de massa tot die lichtkracht, in zonseenheden (onze toevoeging), en kies wat die verhouding suggereert.
+
+<Hint>
+
+De viriaalstelling zegt dat tweemaal de kinetische energie (kinetic energy) plus de potentiële energie (potential energy) nul is. Met een kinetische energie $\frac12 Mv^2$ en een potentiële energie $-GM^2/R$ geeft ze een snelheid, uitgedrukt in $M$ en $R$; los daaruit $M$ op.
+
+</Hint>
+
+<Hint>
+
+Gebruik $G = 0.0043\ M_\odot^{-1}$ pc (km/s)², zoals de aantekeningen, met $R$ in pc. Een sterrenstelsel van zonachtige sterren heeft $1/0.9 \approx 1.1$ zonsmassa's per zonslichtkracht aan bandlicht.
+
+</Hint>
+
+<Answer id="p3c-m" label="Massa binnen $R$ (in $M_\odot$):" value="9.58e10" tolerance="4%" calc="p3c-m" />
+
+<Answer id="p3c-ml" label="Massa gedeeld door lichtkracht (in $M_\odot/L_\odot$):" value="3.54" tolerance="5%" calc="p3c-ml" />
+
+<Answer id="p3c-means" label="De verhouding suggereert:" choices={["Meer massa dan zonachtige sterren zouden geven: veel zwakke sterren met een lage massa, mogelijk met wat donkere materie", "Precies de verwachte sterren, dus het sterrenstelsel bevat alleen zonachtige sterren en verder niets", "Minder massa dan de sterren alleen, dus de viriaalstelling kan niet op dit sterrenstelsel van toepassing zijn", "Dat de afstand van Opgave 2 een factor 3,5 fout is, omdat massa en licht moeten overeenkomen"]} answer={0} />
+
+<Solution>
+
+**Het idee.** In een stationaire toestand (steady state) houdt de zwaartekracht de bewegingen van de sterren in evenwicht, dus een snelheid en een afmeting geven een massa.
+
+<Step title="De viriaalmassa">
+
+De aantekeningen passen de viriaalstelling toe op een sterrenstelsel met massa $M$ en afmeting $R$, en vinden
+
+<Formula label="Viriaalsnelheid van een sterrenstelsel" tex="v = \sqrt{\frac{GM}{R}}" cite="reading2" at="Section 2.A, eq. (52), p. 15" />
+
+Dus $M = \sigma_\star^2 R/G$. Met $R = 6.91$ kpc $= 6907$ pc is
+
+<Formula label="Opgave 3(c): de massa van Sterrenstelsel 1" tex="M = \frac{\sigma_\star^2 R}{G} = \frac{(244.2)^2 \times 6907}{0.0043}\,M_\odot = 9.58\times10^{10}\,M_\odot" cite="mit" at="Problem 3(C), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Vergeleken met de sterren">
+
+De massa per eenheid bandlicht is $9.58\times10^{10}/2.71\times10^{10} = 3.54$ in zonseenheden. De lichtkracht van Opgave 2(d) telt bandlicht in eenheden van de totale lichtkracht van de Zon, en elke zon geeft daarvan maar 0,9 in de band. Als elke ster zoals de Zon was, zou de lichtkracht dus $2.71\times10^{10}/0.9 = 3.0\times10^{10}$ sterren betekenen, samen $3.0\times10^{10}\,M_\odot$: zo'n populatie heeft in deze eenheden $M/L = 1/0.9 = 1.11$, en de viriaalmassa (virial mass) is $3.54/1.11 = 3.2$ keer zo groot. Ofwel is de typische ster voor zijn massa zwakker dan de Zon (een oude populatie, rijk aan zwakke sterren met een lage massa, zoals het koele continuüm van Opgave 2(a) suggereert), ofwel is er massa die geen licht geeft, of allebei. Oude sterpopulaties (stellar populations) geven alleen al een paar zonsmassa's per zonslichtkracht, dus deze verhouding vereist op zichzelf geen donkere materie (dark matter) binnen $r_e$; het sterke bewijs voor donkere materie komt van grotere stralen, zoals de vlakke rotatiekrommen (rotation curves) uit de aantekeningen (vergelijking (23), pagina 10).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het voorbeeld van de aantekeningen, $10^{11}\,M_\odot$ binnen 10 kpc, geeft ongeveer 200 km/s (vergelijking (53), pagina 15); ons sterrenstelsel, met iets minder massa binnen een kleinere straal, heeft een iets grotere snelheid, zoals $v = \sqrt{GM/R}$ zegt. De schatting is ruw, tot op een factor van een paar: $\sigma_\star$ is de spreiding langs één gezichtslijn, en een volledige behandeling met drie richtingen zou $v^2 \approx 3\sigma_\star^2$ gebruiken en de massa tot 3 keer zo groot maken.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

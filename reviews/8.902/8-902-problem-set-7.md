@@ -117,3 +117,7 @@ COUNTS: errors=0 warnings=1 info=8
 - Other info items: no change (0.0413 AU is the unrounded value of the notes' estimate; the remark that the Milky Way's Q is somewhat above 1 is a qualitative statement of the notes' stability discussion).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-04, Account B, from the Dutch translation)
+
+Problem 4(A), solution, "The idea": the sentence said a galaxy in equilibrium "has twice as much kinetic energy as minus its potential energy", which reverses the virial theorem (2T + U = 0 gives −U = 2T). It now reads "In a galaxy in equilibrium, minus the potential energy is twice the kinetic energy". The formulas and the answer were already right.

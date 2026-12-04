@@ -4229,3 +4229,74 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | Fermi-Dirac occupation; Langmuir isotherm; enrichment | de bezetting van Fermi en Dirac; de Langmuirisotherm; de verrijking | | equal-chemical-potentials |
 | rotating frame | het roterende assenstelsel | main list; not "het meedraaiende stelsel" | equal-chemical-potentials |
 | Wen's English phrases in quotes | translated into Dutch inside the quotes | | equal-chemical-potentials |
+## Additions (Account B, 2026-12-04, 8.902)
+
+8.902 Astrophysics II (Year V), Lessons 1 to 11 and Problem Sets 1 to 4 and 7. Translator and reviewer choices, binding for later 8.902 pages (and Ferreras, 8.962 where they fit).
+
+| English | Nederlands | Note | Page |
+|---|---|---|---|
+| survey(s) | het overzicht / de overzichten (surveys) | as "galaxy survey" in the main list; never "hemelkartering" | relaxation-times |
+| luminosity; number density; faint-end slope; exponential cutoff | de lichtkracht; de aantaldichtheid; de helling aan de zwakke kant; de exponentiële afsnijding | | galaxy-observations |
+| specific intensity; solid angle; extended source; radiative transfer; flux density; transmission (filter) | de specifieke intensiteit; de ruimtehoek; de uitgebreide bron; het stralingstransport; de fluxdichtheid; de doorlaatfunctie | | galaxy-observations |
+| calibrated; normalization; supernova remnant; band magnitude | gekalibreerd; de normering; de supernovarest; de bandmagnitude | never "geijkt" | galaxy-observations |
+| de Vaucouleurs profile; stellar population synthesis | het De Vaucouleurs-profiel; de sterpopulatiesynthese | | galaxy-observations |
+| circular speed; rotation curve; enclosed mass; bulge | de cirkelsnelheid; de rotatiekromme; de ingesloten massa; de centrale verdikking | | galaxy-observations |
+| MACHOs; brief brightenings (microlensing); microlensing surveys | zware compacte halo-objecten; de korte oplichtingen; overzichten van microlenswerking | never "massieve", never "opheldering" | galaxy-observations |
+| cosmological dimming; Coma cluster | de kosmologische verzwakking; de Comacluster | | galaxy-observations |
+| pair force / pair potential; self-force; wall term; collisional gas | de paarkracht / de paarpotentiaal (hij); de zelfkracht; de wandterm; gas dat wel botst | | virial-theorem |
+| "the two combine" (sums) | je kunt de twee samenvoegen | never "vallen samen" (= coincide) | virial-theorem |
+| weak / close / strong encounter; subject star / field star | de zwakke / nauwe / sterke ontmoeting; de proefster / de veldster | | relaxation-times |
+| crossing time; velocity kick; fine-grained / coarse-grained; collisionless | de oversteektijd; de (snelheids)tik; fijnkorrelig / grofkorrelig; botsingsloos | | relaxation-times |
+| violent relaxation; Maxwellian distribution | de heftige relaxatie; de Maxwellverdeling | | relaxation-times |
+| "globular clusters are shaped by encounters" | de structuur van bolhopen wordt bepaald door ontmoetingen | never "gevormd door" (= created) | relaxation-times |
+| scale radius; satellite galaxies; subhalos; stellar streams | de schaalstraal; de satellietstelsels; de subhalo's; de sterrenstromen | | potential-density-pairs |
+| core–cusp problem; cusp | het kern-pieprobleem; de piek (cusp) | | potential-density-pairs |
+| log–log axes; one-parameter family | dubbellogaritmische assen; de familie met één parameter | | potential-density-pairs |
+| "by mistake" | bij vergissing | never "per vergissing" | all |
+| integral of motion; circular frequency (Ω = v_c/r); epicycle frequency; guiding centre | de bewegingsconstante; de omloopfrequentie (never "cirkelfrequentie", which is ω); de epicykelfrequentie; het gidscentrum | | orbits-and-epicycles |
+| Galactic centre; galactic longitude / latitude; proper motion; solid-body rotation | het galactische centrum; de galactische lengte / breedte; de eigenbeweging; starre rotatie | | orbits-and-epicycles |
+| retrograde; post-Newtonian correction; meridional plane; rosette | in tegengestelde zin, dus retrograad; de postnewtoniaanse correctie; het meridiaanvlak; de rozet | | orbits-and-epicycles |
+| "solution / orbit equation for Kepler" (labels) | … voor een Keplerbaan | never "van Kepler" (reads as found by Kepler) | orbits-and-epicycles |
+| velocity moments; streaming term; tracer population; singular isothermal sphere | de snelheidsmomenten; de stromingsterm; een populatie van tracers; de singuliere isotherme bol | | jeans-equations |
+| Jeans mass estimate (plot) | massaschatting (Jeans) | never "massa volgens Jeans"; not de Jeansmassa | jeans-equations |
+| anisotropy parameter (β) "measures that" | de anisotropieparameter meet dat | never "en dat meet de anisotropieparameter" (reversed) | jeans-equations |
+| sky level; pixel scale; bin / binned counts; residuals; foreground star | het hemelniveau; de pixelschaal; de bin / tellingen in bins; de residuen; de voorgrondster | | 8-902-problem-set-1 |
+| cosmic ray (one hit) | een deeltje uit de kosmische straling (cosmic ray) | never "kosmisch deeltje" | 8-902-problem-set-1 |
+| seeing; (well) resolved; scale length; disc galaxy | de vervaging door de atmosfeer (seeing); (goed) opgelost; de schaallengte; het schijfstelsel | | 8-902-problem-set-1 |
+| rest wavelength; velocity width; line width; virial estimate / virial mass | de rustgolflengte; de snelheidsbreedte; de lijnbreedte; de viriaalschatting / de viriaalmassa | | 8-902-problem-set-1 |
+| warped and flared (disc) | kromgetrokken en naar buiten toe dikker | | 8-902-problem-set-1 |
+| scatter by x; uncertain by x | een spreiding van x; een onzekerheid van x | never "spreiden met", "onzeker met" | 8-902-problem-set-1 |
+| arcsec in unit attributes / "mag/arcsec²" | kept as unit symbols; "boogseconden" in prose and labels | | 8-902-problem-set-1 |
+| apocentre / pericentre; radial period; turning radii | het apocentrum / het pericentrum; de radiale periode; de keerpuntstralen | | 8-902-problem-set-2 |
+| leapfrog (kick, drift, kick); error control; time step | de leapfrogmethode (tik, verschuiving, tik); de foutbeheersing; de tijdstap | | 8-902-problem-set-2 |
+| Mestel potential; epicycle approximation; Kepler ellipse; sheet (mass layer); slip (in a sheet) | de Mestelpotentiaal; de epicykelbenadering; de Keplerellips; de laag; de verschrijving | | 8-902-problem-set-2 |
+| "the potential that a mass distribution produces" | de potentiaal die door een massaverdeling wordt opgewekt | never "die een massaverdeling opwekt" (reversed) | 8-902-problem-set-2 |
+| Jeans swindle; closed box; instantaneous recycling | de Jeanszwendel; de gesloten doos / het gesloten-doosmodel; het directe hergebruik | main-list "?" rows settled | stability-jeans-toomre, stellar-populations-chemical-evolution |
+| patch (of a disc); Toomre parameter / instability; beam smearing | het schijfstuk; de Toomreparameter / de Toomre-instabiliteit; de bundelversmering | | stability-jeans-toomre |
+| star formation history; present-day mass function; clumping; coeval population | de stervormingsgeschiedenis; de huidige massafunctie; de klonterigheid; de even oude populatie | | stellar-populations-chemical-evolution |
+| turnoff mass; remnant; core-collapse supernovae; yield; return fraction | de afbuigmassa; het restant; supernovae door kerninstorting; de opbrengst; de teruggegeven fractie | | stellar-populations-chemical-evolution |
+| burning rate; mass inflow / outflow rate; return rate | de verbrandingssnelheid; de instroom / de uitstroom; de teruggave (per tijdseenheid) | never "tempo" for a rate | stellar-populations-chemical-evolution |
+| frame (axes fixed to the Sun); sign convention; best-fit values; standard error | het assenstelsel; de tekenafspraak (never "tekenconventie"); de best passende waarden; de standaardfout | | 8-902-problem-set-3 |
+| epicycle period 2π/κ; radial period T_r of an eccentric orbit | de trillingstijd; de radiale periode | | 8-902-problem-set-3, 8-902-problem-set-2 |
+| solid body; shell (of a sphere); squeezed-flat Kepler ellipse | het starre lichaam; de schil (ze); de platgedrukte Keplerellips | | 8-902-problem-set-3 |
+| unified model; Seyfert galaxy; broad-line / narrow-line region | het geünificeerde model; het Seyfertstelsel (capital S, decision 1); het brede-lijnengebied / het smalle-lijnengebied | main-list "?" / lower-case rows: change request for A | g-dwarf-problem-agn |
+| radio quiet / radio loud; lobes; radiative efficiency; accretion rate; enrichment history | radiostil / radioluid; de lobben; het stralingsrendement; de accretiesnelheid; de verrijkingsgeschiedenis | | g-dwarf-problem-agn |
+| looking straight down the jet | recht in de jet kijken | never "langs de jet" | g-dwarf-problem-agn |
+| expansion rate H | het uitdijingstempo (decision 26) | the one allowed "tempo" | cosmological-principle-expansion |
+| de Sitter / Einstein–de Sitter model; model universes; recollapse | het De Sitter-model; het model van Einstein en De Sitter; de modelheelallen; weer ineenstorten | | cosmological-principle-expansion |
+| Einstein's field equations; Newtonian limit; space-time interval; Minkowski space-time | de veldvergelijkingen van Einstein; de newtoniaanse limiet; het ruimtetijdinterval; de Minkowskiruimtetijd | | friedmann-equations-density-parameters |
+| energy flux; momentum density; stresses; shear; radiation parameter | de energiestroom; de impulsdichtheid; de spanningen; de schuifspanning; de stralingsparameter | | friedmann-equations-density-parameters |
+| equality epochs | de momenten van gelijke dichtheid | | friedmann-equations-density-parameters |
+| curvature function; proper area; comoving volume element; comoving depth | de krommingsfunctie; de eigenoppervlakte; het meebewegende volume-element; de meebewegende diepte | | observational-cosmology-distances |
+| "reduced by a factor a_em/a_obs" (< 1) | krijgt een factor a_em/a_obs | never "wordt een factor … kleiner" | observational-cosmology-distances |
+| "reduces to (Hubble's law)" | gaat over in | never "herleidt tot" | observational-cosmology-distances |
+| two-body relaxation; star galaxy / cluster galaxy; radial epicyclic frequency | de tweedeeltjesrelaxatie; het stelsel van sterren / het stelsel van bolhopen; de radiale epicykelfrequentie | | 8-902-problem-set-7 |
+| spin term; spin-up; metallicity distribution; peak metallicity | de draaiterm; het sneller draaien; de metalliciteitsverdeling; de piekmetalliciteit | | 8-902-problem-set-7 |
+| giant molecular clouds; the disc fragments; closure assumption; self-gravitating | reusachtige moleculaire wolken; de schijf fragmenteert; de sluitingsaanname; zelfgraviterend | never "reuzenmoleculaire wolken" | 8-902-problem-set-7 |
+| dynamical friction | de dynamische wrijving | the main list also gives this to kinetic friction: change request for A ("de kinetische wrijving") | 8-902-problem-set-7 |
+| midterm exam; "standard model" of halos | de tussentoets (main list); het gangbare model | never "tussentijds tentamen"; avoids "Standaardmodel" | 8-902-problem-set-7 |
+| "multiply v by 0.77" | v vermenigvuldigen met 0,77 | never "met een factor 0,77 verlagen" | 8-902-problem-set-7 |
+| absorber; recombination surface; metal lines; apparent diameter | de absorbeerder; het recombinatieoppervlak; de metaallijnen; de schijnbare diameter | | 8-902-problem-set-4 |
+| proper size; proper path length; proper number density; "in proper units" | de eigengrootte; de eigenweglengte; de aantaldichtheid per eigenvolume; als je met eigengrootheden rekent | | 8-902-problem-set-4 |
+| horizon mass; logarithmic slope; trapezoid rule | de horizonmassa; de logaritmische helling; de trapeziumregel | | 8-902-problem-set-4 |
+| the nearer / farther galaxy | het dichterbij gelegen / het verder weg gelegen stelsel | never "het dichtere stelsel" (= denser) | 8-902-problem-set-4 |

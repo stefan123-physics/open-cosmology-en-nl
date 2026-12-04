@@ -1,0 +1,529 @@
+---
+translatedFrom: "c6b0c2ed52ef"
+status: reviewed
+title: "Opgavenset 4: afstanden tussen absorbeerders in een quasarspectrum, absorbeerders tellen langs een gezichtslijn, en afmetingen op het recombinatieoppervlak"
+summary: "Drie opgaven over afstanden in een vlak heelal (flat universe) met materie (matter) en een kosmologische constante (cosmological constant): de meebewegende afstand (comoving distance) tussen twee absorberende sterrenstelsels in het spectrum van een quasar, en de roodverschuiving (redshift) waarmee het ene stelsel het andere ziet; het aantal absorbeerders (absorbers) per eenheid roodverschuiving langs een gezichtslijn (line of sight), en de grootte van de halo's van sterrenstelsels die daaruit volgt; en hoekgrootten (angular sizes) en horizonmassa's (horizon masses) bij de recombinatie (recombination) en bij de gelijkheid van materie en straling (matter–radiation equality)."
+---
+
+Deze set oefent de lessen over [de vergelijkingen van Friedmann (Friedmann equations) en de dichtheidsparameters (density parameters)](/courses/8-902/friedmann-equations-density-parameters) en over [roodverschuiving en kosmische afstanden](/courses/8-902/observational-cosmology-distances). De drie opgaven volgen Problem Set 4 van MIT uit het najaar van 2023, in onze eigen woorden en in de volgorde van MIT. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van ons.
+
+Een aantal dingen is van ons. Het blad van MIT geeft geen punten, dus de punten zijn van ons. In Opgave 1 verdelen we de onderdelen van MIT over antwoordvakken, en voegen we de roodverschuivingen en $H(z_1)$ toe als getallen die je onderweg kunt controleren. In Opgave 2 is de straal van de halo in onderdeel (b) onze toevoeging. In Opgave 3 laat MIT een aantal getallen open: de massa van een sterrenstelsel, de roodverschuiving van de recombinatie, de stralingsdichtheid (radiation density) en wat "totale massa" precies omvat. Wij kiezen ze, vermelden dat op de plek waar ze staan, en de vakken controleren onze keuzes.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier; voor Opgaven 1 en 3 heb je een numerieke integraal nodig, die je met elk hulpmiddel kunt uitrekenen (een kort programma, een spreadsheet, een rekenmachine die kan integreren). Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat; typ decimale getallen, bijvoorbeeld `0,25`, in de eenheid die het vak noemt. Een formulevak neemt gewone tekst aan, bijvoorbeeld `n*c/(H0*sqrt(Om))`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Schrijf de symbolen precies zoals het vak ze noemt: `H0` staat voor $H_0$, `Om` voor $\Omega_{m,0}$, `OL` voor $\Omega_{\Lambda,0}$ en `sigma` voor $\sigma$; `n`, `c` en `z` typ je zoals ze zijn, en `sqrt` is de vierkantswortel.
+
+Het blad van MIT geeft geen punten. De punten zijn van ons: 35 voor Opgave 1, 25 voor Opgave 2 en 40 voor Opgave 3, samen 100 punten; ook elke verdeling over de onderdelen is van ons. Een onderdeel dat je iets laat aantonen, heeft geen eigen vak: open de uitwerking en beoordeel jezelf. Als je vastzit, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Het modelheelal
+
+Zoals op het blad van MIT gebruikt elke opgave een vlak heelal met
+
+<Formula label="De parameters van MIT voor de set" tex="\Omega_{m,0} = 0.3, \qquad \Omega_{\Lambda,0} = 0.7, \qquad H_0 = 71\ \text{km/s/Mpc}" cite="mit" at="Introduction, p. 1" />
+
+tenzij een opgave iets anders zegt. De notatie is die van de aantekeningen bij de colleges. Het uitdijingstempo (expansion rate) bij roodverschuiving $z$ is $H(z) = H_0E(z)$, met de vergelijking van Friedmann in de vorm
+
+<Formula label="De vergelijking van Friedmann met dichtheidsparameters" tex="E^2(a) = \Omega_{r,0}a^{-4} + \Omega_{m,0}a^{-3} + \Omega_{k,0}a^{-2} + \Omega_{\Lambda,0}" cite="reading1" at="eq. (302), p. 69" />
+
+en $a = 1/(1+z)$ (leestekst 2, vergelijking (311), pagina 70). In Opgaven 1 en 2 gebruiken we alleen de twee parameters van MIT: $\Omega_{r,0} = 0$ en $\Omega_{k,0} = 0$. Straling zou de antwoorden daar met minder dan 0,1% veranderen. Opgave 3 neemt straling wel mee (onze keuze), omdat een van haar onderdelen gaat over het moment waarop straling plaatsmaakte voor materie.
+
+Licht beweegt met $c = 299\,792$ km/s, dus $c/H_0 = 4222$ Mpc. Een lichtstraal legt de meebewegende afstand
+
+<Formula label="Meebewegende afstand" tex="\chi = \int_{t_\text{em}}^{t_\text{obs}}\frac{c\,dt}{a(t)} = \frac{c}{H_0}\int_{a_\text{em}}^{a_\text{obs}}\frac{da}{a^2E(a)}" cite="reading2" at="eq. (314), p. 71" />
+
+af, en in een vlak heelal zie je een object met eigengrootte (proper size) $l$ bij roodverschuiving $z$ onder de hoek $l/D_A$, met de hoekdiameterafstand (angular diameter distance) $D_A = \chi/(1+z)$ (leestekst 2, vergelijking (318), pagina 72, met $f_k(\chi) = \chi$).
+
+## Opgave 1
+
+<Exercise id="p1" title="Relatieve roodverschuivingen en afstanden langs de gezichtslijn" points={35} mit="Problem 1">
+
+Het spectrum van een quasar toont twee absorptielijnen (absorption lines) van dubbel geïoniseerd silicium, Si⁺⁺, waarvan de rustgolflengte (rest wavelength) 1206 Å is. Elke lijn wordt veroorzaakt door een sterrenstelsel dat op de gezichtslijn tussen ons en de quasar ligt. We nemen de twee lijnen waar bij 4711 Å en 4836 Å. Noem het dichterbij gelegen stelsel (met de kleinere roodverschuiving) stelsel 1, met roodverschuiving $z_1$, en het verder weg gelegen stelsel stelsel 2, met roodverschuiving $z_2$. Beide stelsels bewegen mee met de Hubblestroming (Hubble flow): hun roodverschuivingen komen alleen door de uitdijing (expansion).
+
+<Part label="a" points={12}>
+
+Bepaal de twee roodverschuivingen (tolerantie 0,5%), en de afstand tussen de twee stelsels in meebewegende megaparsec, $\Delta\chi$ (tolerantie 1%).
+
+<Hint>
+
+De verhouding van de waargenomen golflengte tot de rustgolflengte is $1 + z$.
+
+</Hint>
+
+<Hint>
+
+Beide stelsels liggen op dezelfde gezichtslijn, dus de meebewegende afstand tussen hen is het verschil van hun meebewegende afstanden tot ons: één integraal van $1/E(z)$ van $z_1$ tot $z_2$. Het interval is kort en $E(z)$ verloopt glad, dus elke integratieregel met een paar punten volstaat.
+
+</Hint>
+
+<Answer id="p1-z1" label="$z_1 =$" value="2.906" tolerance="0.5%" calc="p1-z1" />
+
+<Answer id="p1-z2" label="$z_2 =$" value="3.010" tolerance="0.5%" calc="p1-z2" />
+
+<Answer id="p1-dchi" label="$\Delta\chi =$" value="99.6" unit="Mpc" tolerance="1%" calc="p1-dchi" />
+
+<Solution>
+
+**Het idee.** De roodverschuivingen volgen uit de golflengten. De meebewegende afstand van ons tot elk stelsel is een integraal over de roodverschuiving; de afstand tussen de stelsels is het deel van die integraal tussen $z_1$ en $z_2$.
+
+<Step title="De roodverschuivingen">
+
+$1 + z_1 = 4711/1206 = 3.9063$, dus $z_1 = 2.906$; en $1 + z_2 = 4836/1206 = 4.0100$, dus $z_2 = 3.010$.
+
+</Step>
+
+<Step title="De afstand als integraal over de roodverschuiving">
+
+Met $a = 1/(1+z)$ is $da = -dz/(1+z)^2$, dus $da/(a^2E) = -dz/E(z)$, zoals in het vlakke geval van de aantekeningen:
+
+<Formula label="Meebewegende afstand tussen de twee stelsels" tex="\Delta\chi = \chi(z_2) - \chi(z_1) = \frac{c}{H_0}\int_{z_1}^{z_2}\frac{dz}{\sqrt{\Omega_{m,0}(1+z)^3 + \Omega_{\Lambda,0}}}" cite="reading2" at="eqs. (334)–(335), p. 74, with Ω_r,0 = 0" />
+
+</Step>
+
+<Step title="De integraal">
+
+Aan de twee uiteinden is $E(z_1) = \sqrt{0.3 \times 3.9063^3 + 0.7} = 4.3107$ en $E(z_2) = \sqrt{0.3 \times 4.0100^3 + 0.7} = 4.4770$. Een numerieke integratie, bijvoorbeeld met de regel van Simpson (Simpson's rule), geeft
+
+$\displaystyle\int_{z_1}^{z_2}\frac{dz}{E(z)} = 0.023593$, dus $\Delta\chi = 4222 \times 0.023593 = 99.6$ Mpc.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Zelfs de trapeziumregel (trapezoid rule) met alleen de twee eindpunten geeft $0.10365 \times \frac12(1/4.3107 + 1/4.4770) \times 4222 = 99.64$ Mpc: de integrand verandert over het interval maar 4%. Ter vergelijking: de meebewegende afstanden vanaf ons zijn 6176 Mpc tot stelsel 1 en 6276 Mpc tot stelsel 2 (dezelfde integraal vanaf 0).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Een waarnemer in stelsel 1 ontvangt het licht van de quasar op het moment dat het door stelsel 1 gaat, en dat is wanneer stelsel 1 het absorbeert. Welke roodverschuiving $z_{21}$ meet die waarnemer voor de absorptielijn van stelsel 2? (Tolerantie 1%.)
+
+<Hint>
+
+Het licht dat stelsel 2 heeft geabsorbeerd, komt op weg naar ons langs stelsel 1. Vergelijk de golflengte van de lijn van stelsel 2 bij stelsel 1 met haar rustgolflengte. Hoeveel rekt het heelal uit tussen stelsel 2 en stelsel 1?
+
+</Hint>
+
+<Answer id="p1-z21" label="$z_{21} =$" value="0.02653" tolerance="1%" calc="p1-z21" />
+
+<Solution>
+
+**Het idee.** Roodverschuivingen vermenigvuldigen zich, ze tellen niet op. De golflengte rekt uit met een factor $a_1/a_2$ van stelsel 2 tot stelsel 1, en daarna met een factor $1/a_1$ van stelsel 1 tot ons.
+
+<Step title="Uitrekken in twee etappes">
+
+Het licht dat stelsel 2 absorbeerde, had daar de rustgolflengte $\lambda_\text{em}$. Tegen de tijd dat het stelsel 1 bereikt, is het uitgerekt met de verhouding van de schaalfactoren (scale factors), zoals in leestekst 2, vergelijking (311), pagina 70, dus
+
+<Formula label="Roodverschuiving van stelsel 2, gezien vanuit stelsel 1" tex="1 + z_{21} = \frac{a_1}{a_2} = \frac{1 + z_2}{1 + z_1} = \frac{4836}{4711}" cite="mit" at="Problem 1(B), p. 1 (our own solution)" />
+
+$1 + z_{21} = 1.026534$, dus $z_{21} = 0.02653$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De rustgolflengte valt weg: de waarnemer in stelsel 1 heeft alleen de twee waargenomen lijnen nodig. Gewoon de roodverschuivingen van elkaar aftrekken, $z_2 - z_1 = 0.1036$, geeft een waarde die vier keer te groot is: bij stelsel 1 was het heelal 3,9 keer zo klein als nu, en het verdere uitrekken met die factor op weg naar ons vermenigvuldigt elk verschil in golflengte.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={15}>
+
+Toon aan dat $\Delta\chi$ uit onderdeel (a) en $z_{21}$ uit onderdeel (b) bij een klein verschil in roodverschuiving eenvoudig samenhangen via de Hubbleparameter (Hubble parameter) $H(z)$ in het tijdperk (epoch) van stelsel 1. Geef $H(z)$ voor dit model als formule in $H_0$, $\Omega_{m,0}$, $\Omega_{\Lambda,0}$ en $z$. Bepaal daarna $H(z_1)$ in km/s/Mpc (tolerantie 1%), en gebruik het verband met $z_{21}$ uit onderdeel (b) om $\Delta\chi$ opnieuw te schatten (tolerantie 1%).
+
+<Hint>
+
+Over een kort interval verandert de integrand van onderdeel (a) nauwelijks: haal hem bij $z_1$ buiten de integraal.
+
+</Hint>
+
+<Hint>
+
+Druk $z_2 - z_1$ exact uit in $z_{21}$ en $z_1$, met behulp van onderdeel (b).
+
+</Hint>
+
+<Answer id="p1-hz" label="$H(z) =$" expr="H0*sqrt(Om*(1 + z)^3 + OL)"
+  vars={{ H0: [50, 100], Om: [0.1, 0.5], OL: [0.5, 0.9], z: [0.5, 5] }}
+  names={{ H0: "H_0", Om: "\\Omega_{m,0}", OL: "\\Omega_{\\Lambda,0}", z: "z" }}
+  mistakes={[
+    { expr: "H0*(Om*(1 + z)^3 + OL)", hint: "Dat is H₀E², niet H₀E: de vergelijking van Friedmann geeft H², dus neem de wortel." },
+    { expr: "H0*(1 + z)", hint: "Dat is het uitdijingstempo van een leeg heelal, waarvan de schaalfactor evenredig met de tijd groeit. Hier bepalen materie en de kosmologische constante het uitdijingstempo via E(z)." },
+    { expr: "H0*sqrt(Om*(1 + z)^2 + OL)", hint: "De materiedichtheid groeit als (1 + z)³, zoals bij een aantal deeltjes in een krimpend volume. Een term met (1 + z)² hoort bij de kromming; in dit model is de kromming nul." }
+  ]} />
+
+<Answer id="p1-hz1" label="$H(z_1) =$" value="306.1" unit="km/s/Mpc" tolerance="1%" calc="p1-hz1" />
+
+<Answer id="p1-dchi-approx" label="$\Delta\chi \approx$" value="101.5" unit="Mpc" tolerance="1%" calc="p1-dchi-approx" />
+
+<Solution>
+
+**Het idee.** Over een kort stuk van de gezichtslijn is het uitdijingstempo bijna constant, en de twee stelsels volgen de wet van Hubble (Hubble's law) met de Hubbleparameter van hun eigen tijdperk.
+
+<Step title="De Hubbleparameter">
+
+Uit de vergelijking van Friedmann met $\Omega_{r,0} = \Omega_{k,0} = 0$ (leestekst 1, vergelijking (302), pagina 69):
+
+<Formula label="Hubbleparameter van het model" tex="H(z) = H_0\sqrt{\Omega_{m,0}(1+z)^3 + \Omega_{\Lambda,0}}" cite="reading2" at="eq. (334), p. 74 (the integrand, with Ω_r,0 = 0)" />
+
+</Step>
+
+<Step title="Het verband voor een klein interval">
+
+Haal $1/H$ bij $z_1$ buiten de integraal van onderdeel (a), en gebruik $z_2 - z_1 = (1 + z_2) - (1 + z_1) = (1 + z_1)z_{21}$, wat exact is:
+
+<Formula label="Meebewegende afstand bij een klein verschil in roodverschuiving" tex="\Delta\chi = \int_{z_1}^{z_2}\frac{c\,dz}{H(z)} \approx \frac{c\,(z_2 - z_1)}{H(z_1)} = (1 + z_1)\,\frac{c\,z_{21}}{H(z_1)}" cite="mit" at="Problem 1(C), p. 1 (our own solution)" />
+
+De eigenafstand (proper separation) in het tijdperk van stelsel 1 is $a_1\Delta\chi = \Delta\chi/(1 + z_1)$, dus
+
+<Formula label="De wet van Hubble in het tijdperk van stelsel 1" tex="c\,z_{21} \approx H(z_1)\,\frac{\Delta\chi}{1 + z_1}" cite="mit" at="Problem 1(C), p. 1 (our own solution)" />
+
+Dit is de wet van Hubble, $v = Hd$, zoals de waarnemer in stelsel 1 haar zou opschrijven: een kleine roodverschuiving $z_{21}$ betekent een terugwijksnelheid (recession speed) $cz_{21}$, en $H(z_1)$ is de Hubbleparameter van die tijd.
+
+</Step>
+
+<Step title="De getallen">
+
+$E(z_1) = 4.3107$ (onderdeel (a)), dus $H(z_1) = 71 \times 4.3107 = 306.1$ km s⁻¹ Mpc⁻¹. Dan is $cz_{21} = 299\,792 \times 0.026534 = 7955$ km/s, de eigenafstand is $7955/306.1 = 25.99$ Mpc, en $\Delta\chi \approx 3.9063 \times 25.99 = 101.5$ Mpc.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De schatting ligt 1,9% boven de integraal van onderdeel (a), 99,6 Mpc, omdat $H$ over het interval met $z$ toeneemt en de schatting de kleinste waarde van de Hubbleparameter gebruikt. Neem je $H$ in plaats daarvan bij de roodverschuiving van het midden, $(z_1 + z_2)/2$, dan krijg je 99,61 Mpc, binnen 0,01% van de integraal: voor kleine intervallen is de integraal zo eenvoudig.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="De grootte van uitgebreide baryonische halo's uit absorptiestatistiek" points={25} mit="Problem 2">
+
+Absorberende objecten zijn willekeurig door het heelal verspreid, met een constante meebewegende aantaldichtheid (number density) $n$, en elk object heeft dezelfde constante werkzame doorsnede (cross-section) $\sigma$ voor het absorberen van het licht van een verre quasar. Met "constant" bedoelen we, in onze lezing, een vaste eigenoppervlakte (proper area): de objecten zijn gebonden systemen die niet met het heelal mee uitdijen.
+
+<Part label="a" points={12}>
+
+Hoeveel absorbeerders per eenheid roodverschuiving, $dN/dz$, kruist een typische gezichtslijn? Geef $dN/dz$ als formule in $n$, $\sigma$, $c$, $H_0$, $\Omega_{m,0}$, $\Omega_{\Lambda,0}$ en $z$. Zeg daarna hoe dit aantal in dit model met $z$ verandert.
+
+<Hint>
+
+Zie de gezichtslijn als een dunne buis. De meebewegende lengte van de buis per eenheid roodverschuiving volgt uit de meebewegende afstand. Welke meebewegende oppervlakte wordt door één absorbeerder met eigenoppervlakte $\sigma$ bij roodverschuiving $z$ bedekt?
+
+</Hint>
+
+<Hint>
+
+De aantekeningen rekenen meebewegende oppervlakten en eigenoppervlakten in elkaar om wanneer ze het meebewegende volume-element (comoving volume element) opbouwen.
+
+</Hint>
+
+<Answer id="p2-dndz" label="$\dfrac{dN}{dz} =$" expr="n*sigma*c*(1 + z)^2/(H0*sqrt(Om*(1 + z)^3 + OL))"
+  vars={{ n: [0.5, 2], sigma: [0.5, 2], c: [1, 3], H0: [0.5, 2], Om: [0.1, 0.5], OL: [0.5, 0.9], z: [0.5, 4] }}
+  names={{ n: "n", sigma: "\\sigma", c: "c", H0: "H_0", Om: "\\Omega_{m,0}", OL: "\\Omega_{\\Lambda,0}", z: "z" }}
+  mistakes={[
+    { expr: "n*sigma*c/(H0*sqrt(Om*(1 + z)^3 + OL))", hint: "Dat is nσ dχ/dz, en dat zou juist zijn als σ een meebewegende oppervlakte was. Een vaste eigenoppervlakte σ bedekt een meebewegende oppervlakte σ(1 + z)², dus er ontbreekt een factor (1 + z)²." },
+    { expr: "n*sigma*c*(1 + z)^3/(H0*sqrt(Om*(1 + z)^3 + OL))", hint: "Daarin staat de aantaldichtheid per eigenvolume, n(1 + z)³, samen met de meebewegende weglengte c dz/H. De eigenweglengte is 1 + z keer zo klein: c dz/[(1 + z)H]." }
+  ]} />
+
+<Answer id="p2-trend" label="Hoe verandert $dN/dz$ als $z$ toeneemt (voor het model van deze set)?"
+  choices={["Het neemt bij elke roodverschuiving af", "Het neemt bij elke roodverschuiving toe", "Het blijft bij elke roodverschuiving gelijk", "Het stijgt tot een piek rond z = 1 en daalt daarna"]}
+  answer={1} />
+
+<Solution>
+
+**Het idee.** Tel de absorbeerders in een dunne buis langs de gezichtslijn. In meebewegende coördinaten (comoving coordinates) houden de absorbeerders hun dichtheid $n$; de meebewegende dwarsdoorsnede van de buis is de absorberende oppervlakte, omgerekend naar meebewegende eenheden, en de meebewegende lengte van de buis per eenheid roodverschuiving is $c/H(z)$.
+
+<Step title="Meebewegende lengte en meebewegende oppervlakte">
+
+Uit de meebewegende afstand volgt $d\chi = c\,dz/[H_0E(z)]$ (leestekst 2, vergelijking (341), pagina 75). Een oppervlakte bij roodverschuiving $z$ reken je zo om:
+
+<Formula label="Meebewegende oppervlakte en eigenoppervlakte" tex="A_\text{comoving} = \frac{1}{a^2}A_\text{proper} = (1 + z)^2A_\text{proper}" cite="reading2" at="eqs. (339)–(340), p. 75" />
+
+dus één absorbeerder bedekt de meebewegende oppervlakte $\sigma(1 + z)^2$.
+
+</Step>
+
+<Step title="De telling">
+
+De absorbeerders waarvan het middelpunt ligt in een buis met die meebewegende dwarsdoorsnede en met meebewegende lengte $d\chi$, worden geraakt, dus
+
+<Formula label="Absorbeerders per eenheid roodverschuiving" tex="\frac{dN}{dz} = n\,\sigma(1 + z)^2\,\frac{d\chi}{dz} = \frac{n\,\sigma\,c\,(1 + z)^2}{H_0\sqrt{\Omega_{m,0}(1 + z)^3 + \Omega_{\Lambda,0}}}" cite="mit" at="Problem 2(A), p. 1 (our own solution)" />
+
+Hetzelfde resultaat volgt als je met eigengrootheden rekent: de aantaldichtheid per eigenvolume $n(1 + z)^3$ maal $\sigma$ maal de eigenweglengte $c\,|dt| = c\,dz/[(1 + z)H]$.
+
+</Step>
+
+<Step title="Hoe het met z verandert">
+
+Er geldt $dN/dz \propto (1 + z)^2/E(z)$. De logaritmische helling (logarithmic slope) daarvan is
+
+$\dfrac{d\ln(dN/dz)}{d\ln(1 + z)} = 2 - \dfrac{3}{2}\,\dfrac{\Omega_{m,0}(1 + z)^3}{E^2(z)},$
+
+en de breuk is nooit groter dan 1, dus de helling is minstens $\frac12$: $dN/dz$ **neemt bij elke roodverschuiving toe**. Van $z = 0$ tot $z = 2$ wordt het 3,03 keer zo groot. Bij grote $z$, waar materie domineert, groeit het als $(1 + z)^{1/2}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eenheden: Mpc⁻³ × Mpc² × (km/s)/(km/s/Mpc) is een zuiver getal, zoals een aantal moet zijn. Voor $z \to 0$ wordt het resultaat $n\sigma\,c/H_0$: de absorbeerders in een buis met oppervlakte $\sigma$ en een lengte van één Hubblelengte (Hubble length), zoals in een statisch heelal.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={13}>
+
+Absorptiesystemen van zware elementen in quasarspectra, de zogenoemde metaallijnen (metal lines), komen bij $z \sim 1.5$–2,5 voor met $dN/dz \sim 2$. Men denkt dat ze horen bij typische heldere sterrenstelsels, met lichtkracht (luminosity) $L^\star$, waarvan de meebewegende aantaldichtheid $n \sim 0.001$ Mpc⁻³ is. Neem $z = 2$ en bepaal de werkzame doorsnede $\sigma$ die elk sterrenstelsel nodig heeft, als eigenoppervlakte in Mpc² (tolerantie 2%). (Onze toevoeging:) als die oppervlakte een schijf (disc) is, wat is dan haar straal in kpc (tolerantie 2%)?
+
+<Hint>
+
+Los onderdeel (a) op naar $\sigma$. Bereken eerst $E(2)$.
+
+</Hint>
+
+<Answer id="p2-sigma" label="$\sigma =$" value="0.156" unit="Mpc²" tolerance="2%" calc="p2-sigma" />
+
+<Answer id="p2-radius" label="$R_\text{halo} =$" value="223" unit="kpc" tolerance="2%" calc="p2-radius" />
+
+<Solution>
+
+**Het idee.** Draai onderdeel (a) om: het waargenomen aantal absorbeerders per eenheid roodverschuiving en het bekende aantal sterrenstelsels leggen vast welke oppervlakte elk stelsel moet bedekken.
+
+<Step title="Het uitdijingstempo bij $z = 2$">
+
+$E(2) = \sqrt{0.3 \times 27 + 0.7} = \sqrt{8.8} = 2.9665$, dus $H(2) = 210.6$ km s⁻¹ Mpc⁻¹ en $c/H(2) = 1423.4$ Mpc.
+
+</Step>
+
+<Step title="De werkzame doorsnede">
+
+<Formula label="Werkzame doorsnede uit het aantal absorbeerders" tex="\sigma = \frac{dN/dz}{n\,(1 + z)^2}\,\frac{H(z)}{c}" cite="mit" at="Problem 2(B), p. 1 (our own solution)" />
+
+$\sigma = 2/(0.001 \times 9 \times 1423.4)$ Mpc² $= 2/12.810$ Mpc² $= 0.156$ Mpc².
+
+</Step>
+
+<Step title="De straal">
+
+$R_\text{halo} = \sqrt{\sigma/\pi} = \sqrt{0.04970}$ Mpc $= 0.223$ Mpc $= 223$ kpc.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dat is meer dan tien keer de straal van de heldere sterrenschijf van een sterrenstelsel als de Melkweg (ongeveer 15 kpc, onze waarde): het absorberende gas moet een grote, uitgebreide halo vullen, en daar doelt de titel van MIT op. Zonder de factor $(1 + z)^2 = 9$ zou de oppervlakte negen keer zo groot zijn, 1,41 Mpc², en de straal drie keer zo groot.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Babyfoto's: het recombinatieoppervlak en de horizon" points={40} mit="Problem 3">
+
+De kosmische achtergrondstraling (cosmic microwave background) toont het heelal bij de recombinatie, een "babyfoto" ervan. Bereken de vier grootheden hieronder.
+
+Onze waarden voor deze opgave, omdat het blad van MIT ze openlaat. De recombinatie vindt plaats bij $z_\text{rec} = 1100$, de waarde in de aantekeningen (leestekst 3, vergelijking (396), pagina 86). Straling wordt meegenomen: fotonen (photons) bij de huidige temperatuur $T = 2.725$ K plus drie soorten neutrino's (neutrinos) geven $\Omega_{r,0} = 8.24 \times 10^{-5}$ voor $H_0 = 71$ km/s/Mpc. We houden de ruimte vlak en verwaarlozen dat $\Omega_{m,0} + \Omega_{\Lambda,0} + \Omega_{r,0}$ dan 1,00008 is. De kritieke dichtheid (critical density) vandaag is $\rho_\text{crit,0} = 3H_0^2/(8\pi G) = 1.399 \times 10^{11}\,M_\odot$ Mpc⁻³ (leestekst 1, vergelijking (295), pagina 68).
+
+<Part label="a" points={12}>
+
+Bepaal de meebewegende afstand tot het recombinatieoppervlak (recombination surface), $\chi_\text{rec}$, in Mpc (tolerantie 1%). Bepaal daarna de hoek die een bol met de massa van een sterrenstelsel op het recombinatieoppervlak beslaat, in boogminuten (tolerantie 2%). Neem voor de massa van een sterrenstelsel $M_\text{gal} = 10^{12}\,M_\odot$. Dat is onze waarde: een groot sterrenstelsel met zijn halo van donkere materie (dark matter). Neem aan dat de bol de gemiddelde dichtheid van materie heeft.
+
+<Hint>
+
+De meebewegende afstand is een integraal van 0 tot 1100. Als je over $a$ integreert in plaats van over $z$, vermenigvuldig dan teller en noemer van de integrand met $a^2$: dan blijft hij eindig, helemaal tot $a = 0$.
+
+</Hint>
+
+<Hint>
+
+De massa legt de meebewegende straal van de bol vast via de huidige gemiddelde dichtheid van materie, omdat materie behouden blijft. In een vlak heelal geeft een meebewegende grootte gedeeld door de meebewegende afstand de hoek.
+
+</Hint>
+
+<Answer id="p3-chirec" label="$\chi_\text{rec} =$" value="13430" unit="Mpc" tolerance="1%" calc="p3-chirec" />
+
+<Answer id="p3-theta-gal" label="$\theta =$" value="0.914" unit="arcmin" tolerance="2%" calc="p3-theta-gal" mistakes={[{ value: "0.457", tolerance: "2%", calc: "p3-theta-gal-radius", hint: "Dat is de hoek van de straal van de bol. De hoek die een bol beslaat, is die van zijn diameter, twee keer zo groot." }]} />
+
+<Solution>
+
+**Het idee.** Een gebied met een vaste massa aan materie heeft een vaste meebewegende grootte. Op het recombinatieoppervlak zie je het onder een hoek gelijk aan zijn meebewegende diameter gedeeld door de meebewegende afstand, omdat $l/D_A = [2R/(1 + z)]/[\chi/(1 + z)]$.
+
+<Step title="De afstand tot de recombinatie">
+
+<Formula label="Meebewegende afstand tot de recombinatie" tex="\chi_\text{rec} = \frac{c}{H_0}\int_0^{z_\text{rec}}\frac{dz}{\sqrt{\Omega_{r,0}(1 + z)^4 + \Omega_{m,0}(1 + z)^3 + \Omega_{\Lambda,0}}} = \frac{c}{H_0}\int_{a_\text{rec}}^{1}\frac{da}{\sqrt{\Omega_{r,0} + \Omega_{m,0}a + \Omega_{\Lambda,0}a^4}}" cite="reading2" at="eqs. (314) and (334), pp. 71 and 74" />
+
+Numeriek is de integraal 3,1802, dus $\chi_\text{rec} = 4222 \times 3.1802 = 13\,430$ Mpc.
+
+</Step>
+
+<Step title="De grootte van de bol">
+
+De huidige materiedichtheid is $\rho_{m,0} = 0.3 \times 1.399 \times 10^{11} = 4.197 \times 10^{10}\,M_\odot$ Mpc⁻³ (leestekst 1, pagina 68), dus
+
+<Formula label="Meebewegende straal van een bol met de massa van een sterrenstelsel" tex="R = \left(\frac{3M_\text{gal}}{4\pi\rho_{m,0}}\right)^{1/3}" cite="mit" at="Problem 3(A), p. 1 (our own solution)" />
+
+$R = (3 \times 10^{12}/(4\pi \times 4.197 \times 10^{10}))^{1/3}$ Mpc $= 1.785$ Mpc, een diameter van 3,570 Mpc.
+
+</Step>
+
+<Step title="De hoek">
+
+$\theta = 3.570/13\,430 = 2.659 \times 10^{-4}$ rad $= 0.914$ boogminuut, ofwel 55 boogseconden.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Zonder straling zou de afstand 13 491 Mpc zijn, 0,5% meer: straling telt alleen mee in het laatste stuk, vlak bij $z_\text{rec}$. Neem je de straal in plaats van de diameter, dan krijg je de halve hoek, 0,457 boogminuut. De hoek is veel kleiner dan een graad: de kiemen van afzonderlijke sterrenstelsels liggen ver onder het oplossend vermogen (resolution) van de meeste CMB-kaarten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bepaal de hoek, in graden, die een gebied van 200 meebewegende Mpc breed op het recombinatieoppervlak beslaat (tolerantie 2%). MIT merkt op dat dit ongeveer de grootste schaal is waarop het heelal vandaag structuur vertoont.
+
+<Answer id="p3-theta-200" label="$\theta =$" value="0.853" unit="graden" tolerance="2%" calc="p3-theta-200" />
+
+<Solution>
+
+**Het idee.** De grootte is al meebewegend, dus deel haar door $\chi_\text{rec}$.
+
+<Step title="De hoek">
+
+$\theta = 200/13\,430 = 0.01489$ rad $= 0.853°$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De grootste structuren van het huidige heelal beslaan aan de CMB-hemel dus minder dan een graad, ongeveer 1,7 keer de schijnbare diameter (apparent diameter) van de Maan (0,5°).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={12}>
+
+Bepaal de totale massa binnen de horizon bij de recombinatie. Zoals MIT voorschrijft, is de horizon hier de eigenafstand $d_H$ die het licht heeft afgelegd vanaf het begin van het heelal tot roodverschuiving $z$. Geef $d_H$ in kpc (tolerantie 2%) en de massa in eenheden van $10^{18}\,M_\odot$ (tolerantie 2%). Met "totale massa" bedoelen we, in onze lezing, alle massa-energie (mass-energy) binnen een bol met straal $d_H$, materie en straling samen, met $\rho_\text{tot} = \rho_\text{crit,0}E^2(z)$.
+
+<Hint>
+
+De horizonafstand (horizon distance) is de meebewegende afstand van $a = 0$ tot $a_\text{rec}$, vermenigvuldigd met $a_\text{rec}$ om er een eigenafstand van te maken. De integraal over $a$ uit onderdeel (a) werkt hier ook.
+
+</Hint>
+
+<Hint>
+
+Zonder de kosmologische constante, die zo vroeg te verwaarlozen is, kun je de integraal over $a$ exact uitrekenen. Probeer het, als controle van je numerieke waarde.
+
+</Hint>
+
+<Answer id="p3-dh-rec" label="$d_H =$" value="249.6" unit="kpc" tolerance="2%" calc="p3-dh-rec" />
+
+<Answer id="p3-mass-rec" scale="1e18" label="$M_H =$" value="4.75" unit="10¹⁸ M☉" tolerance="2%" calc="p3-mass-rec" />
+
+<Solution>
+
+**Het idee.** De horizon is de meebewegende afstand die het licht sinds het begin heeft afgelegd, maal de schaalfactor van dat moment. De massa erbinnen is de dichtheid van dat moment maal het volume van een bol met die straal.
+
+<Step title="De horizon">
+
+<Formula label="Horizonafstand als eigenafstand" tex="d_H(z) = a\int_0^{t}\frac{c\,dt'}{a(t')} = \frac{1}{1 + z}\,\frac{c}{H_0}\int_0^{a}\frac{da'}{\sqrt{\Omega_{r,0} + \Omega_{m,0}a' + \Omega_{\Lambda,0}a'^4}}" cite="reading2" at="eq. (314), p. 71, with a_em = 0 (our own solution)" />
+
+Voor $a_\text{rec} = 1/1101$ is de integraal 0,06507, dus de meebewegende horizon is $4222 \times 0.06507 = 274.8$ Mpc en $d_H = 274.8/1101$ Mpc $= 0.2496$ Mpc $= 249.6$ kpc.
+
+</Step>
+
+<Step title="De dichtheid en de massa">
+
+$E^2(1100) = 0.3 \times 1101^3 + 8.24 \times 10^{-5} \times 1101^4 + 0.7 = 5.215 \times 10^8$, dus $\rho_\text{tot} = 1.399 \times 10^{11} \times 5.215 \times 10^8 = 7.296 \times 10^{19}\,M_\odot$ Mpc⁻³. Dan
+
+<Formula label="Massa binnen de horizon" tex="M_H = \frac{4\pi}{3}\,d_H^3\,\rho_\text{crit,0}\,E^2(z)" cite="mit" at="Problem 3(C), p. 2 (our own solution)" />
+
+$M_H = \frac{4\pi}{3} \times 0.2496^3 \times 7.296 \times 10^{19}\,M_\odot = 4.75 \times 10^{18}\,M_\odot$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Zonder $\Omega_{\Lambda,0}$ is de integraal $\frac{2}{\Omega_{m,0}}\left(\sqrt{\Omega_{m,0}a + \Omega_{r,0}} - \sqrt{\Omega_{r,0}}\right) = 0.06507$, hetzelfde in alle getoonde cijfers. Materie alleen levert 77% van de massa, $3.65 \times 10^{18}\,M_\odot$. Als je straling helemaal weglaat, komt de horizon 1,7 keer zo groot uit en de massa ongeveer vier keer zo groot, $1.8 \times 10^{19}\,M_\odot$: bij $z = 1100$ had het heelal het stralingstijdperk (radiation era) nog maar kort achter zich. De horizonmassa komt overeen met een paar miljoen sterrenstelsels, en de straal van de horizon beslaat vandaag aan de hemel $274.8/13\,430$ rad $= 1.2°$ (de hele horizonbol ongeveer $2.3°$).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={10}>
+
+Bepaal de roodverschuiving $z_\text{eq}$ waarbij het heelal voor het eerst materiegedomineerd (matter dominated) werd (tolerantie 1%), en de totale massa binnen de horizon op dat moment, in eenheden van $10^{17}\,M_\odot$ (tolerantie 2%), met dezelfde betekenis van horizon en totale massa als in onderdeel (c).
+
+<Hint>
+
+Materie neemt het over wanneer haar dichtheid gelijk is aan die van straling. De aantekeningen geven de voorwaarde uitgedrukt in de dichtheidsparameters.
+
+</Hint>
+
+<Answer id="p3-zeq" label="$z_\text{eq} =$" value="3640" tolerance="1%" calc="p3-zeq" />
+
+<Answer id="p3-mass-eq" scale="1e17" label="$M_H =$" value="4.17" unit="10¹⁷ M☉" tolerance="2%" calc="p3-mass-eq" />
+
+<Solution>
+
+**Het idee.** De gelijkheid legt de roodverschuiving vast. Herhaal daarna onderdeel (c) bij die roodverschuiving; bij de gelijkheid is de totale dichtheid twee keer de materiedichtheid.
+
+<Step title="De roodverschuiving van de gelijkheid">
+
+<Formula label="Gelijkheid van materie en straling" tex="\Omega_{r,0}a^{-4} = \Omega_{m,0}a^{-3} \;\Rightarrow\; a_\text{eq} = \frac{\Omega_{r,0}}{\Omega_{m,0}}" cite="reading1" at="eqs. (304)–(305), p. 69" />
+
+$1 + z_\text{eq} = 0.3/(8.24 \times 10^{-5}) = 3641$, dus $z_\text{eq} = 3640$.
+
+</Step>
+
+<Step title="De horizon">
+
+Bij $a_\text{eq}$ is de kosmologische constante te verwaarlozen, en de exacte integraal van onderdeel (c) wordt $\frac{2}{\Omega_{m,0}}\sqrt{\Omega_{r,0}}\left(\sqrt2 - 1\right) = 0.02507$. De meebewegende horizon is $4222 \times 0.02507 = 105.8$ Mpc, en $d_H = 105.8/3641$ Mpc $= 29.07$ kpc.
+
+</Step>
+
+<Step title="De massa">
+
+De totale dichtheid is $2\rho_{m,0}(1 + z_\text{eq})^3 = 2 \times 4.197 \times 10^{10} \times 3641^3 = 4.05 \times 10^{21}\,M_\odot$ Mpc⁻³, dus $M_H = \frac{4\pi}{3} \times 0.02907^3 \times 4.05 \times 10^{21}\,M_\odot = 4.17 \times 10^{17}\,M_\odot$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De helft daarvan, $2.1 \times 10^{17}\,M_\odot$, is materie: de massa van een grote cluster van sterrenstelsels. De aantekeningen noemen voor de gelijkheid $z \approx 3700$ (leestekst 1, pagina 69), met hun eigen parameters; onze waarde ligt 1,6% lager. De horizon bij de gelijkheid is belangrijk voor de structuurvorming (structure formation): storingen (perturbations) die kleiner zijn dan de horizon, kwamen binnen de horizon terwijl straling nog domineerde, en de aantekeningen leggen uit dat een storing anders groeit zodra ze binnen de horizon is (leestekst 3, pagina 86).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
