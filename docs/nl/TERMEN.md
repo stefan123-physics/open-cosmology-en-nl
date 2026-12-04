@@ -3743,6 +3743,26 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | volume charge density; slab | de volumeladingsdichtheid; de plak | | 8-07-problem-set-1 |
 | rise per metre (a slope) | de stijging per meter | not "snelheid" | 8-07-problem-set-1 |
 
+## Additions (Account A, 2026-12-04, 8.07 Lecture Notes 3 and 4 and Problem Set 2)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| loop integral (∮) | de kringintegraal | | integral-form-electrostatics |
+| closed path; reference point | de gesloten weg; het referentiepunt | | integral-form-electrostatics |
+| uniform (charge density, ball) | gelijkmatig | "homogeen" only for a field | electrostatic-energy-self-energy |
+| self-energy; self-force; field energy | de zelfenergie; de zelfkracht; de veldenergie | | electrostatic-energy-self-energy |
+| bare mass; charge radius | de kale massa; de ladingsstraal | | electrostatic-energy-self-energy |
+| Abraham–Lorentz formula | de formule van Abraham en Lorentz | the force stays "de Abraham-Lorentzkracht" | electrostatic-energy-self-energy |
+| surface charge layer; its thin sheets | de oppervlakteladingslaag; de laagjes | | conductor-surface-forces-capacitance |
+| breakdown field | het doorslagveld | | conductor-surface-forces-capacitance |
+| Green's reciprocity theorem | de reciprociteitsstelling van Green | | 8-07-problem-set-2 |
+| space charge; space-charge limited | de ruimtelading; door ruimtelading begrensd | | 8-07-problem-set-2 |
+| vacuum diode; anode voltage; Child–Langmuir law | de vacuümdiode; de anodespanning; de wet van Child en Langmuir | | 8-07-problem-set-2 |
+| distribution; generalized function; rule (of a distribution) | de distributie; de gegeneraliseerde functie; het voorschrift | | 8-07-problem-set-2 |
+| lump; lumpiness; anti-lumpiness operator | de klont; de klonterigheid; de anti-klonterigheidsoperator | Guth's pudding picture | 8-07-problem-set-2 |
+| weight function; mutual capacitance | de gewichtsfunctie; de wederzijdse capaciteit | | 8-07-problem-set-2 |
+| Gauss sphere; cylindrical capacitor | de Gaussbol; de cilindercondensator | | 8-07-problem-set-2 |
+
 ## Additions (Account B, 2026-12-04)
 
 8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.

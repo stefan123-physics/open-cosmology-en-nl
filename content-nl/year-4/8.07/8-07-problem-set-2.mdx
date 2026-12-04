@@ -1,0 +1,1463 @@
+---
+translatedFrom: "11bb75ae6b08"
+status: reviewed
+title: "Opgavenset 2: De laplaciaan en gemiddelden, condensatoren, elektrostatische energie, virtuele arbeid en ruimtelading"
+summary: "Zeven opgaven over elektrostatica. Waarom de laplaciaan meet hoe ver een functie in een punt boven het gemiddelde van haar omgeving uitsteekt; de cilindercondensator; het veld, de potentiaal en de energie van een gelijkmatig geladen bol, met de energie op twee manieren gevonden; de kracht tussen condensatorplaten met virtuele arbeid, bij vaste lading en bij vaste spanning; de capaciteitsmatrix en de gewone capaciteit; de stroom die ruimtelading door een vacuümdiode toelaat (de wet van Child en Langmuir); en, als bonusopgave, de laplaciaan van 1/r als distributie."
+---
+
+Deze set oefent de elektrostatica van collegeaantekeningen 3 en 4: [de wet van Gauss en de potentiaal](/courses/8-07/integral-form-electrostatics), [de energie van een ladingsverdeling](/courses/8-07/electrostatic-energy-self-energy) (charge distribution), en [virtuele arbeid en de capaciteitsmatrix](/courses/8-07/conductor-surface-forces-capacitance) (virtual work, capacitance matrix). Opgave 1 bewijst een uitspraak over de laplaciaan (Laplacian) die in de colleges werd aangehaald, en Opgave 7 komt terug op de deltafunctie (delta function) van [Opgavenset 1](/courses/8-07/8-07-problem-set-1). De opgaven volgen Problem Set 2 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier hebben wij zelf geschreven.
+
+Een aantal dingen verschilt van het blad van MIT. De inleverdatum, de leesopdracht (een hoofdstuk uit een leerboek) en de lange toelichting op hoe bonusopgaven (extra credit) beoordeeld worden, zijn weggelaten. Opgave 6 van MIT is alleen een verwijzing naar een opgave in een leerboek (Griffiths), met een titel en twee zinnen advies. Het leerboek wordt hier niet gebruikt: **Opgave 6 is onze eigen opgave** over het onderwerp dat de titel van MIT noemt: ruimtelading (space charge) in een vacuümdiode (vacuum diode) en de wet van Child en Langmuir (Child–Langmuir law). Hij krijgt de punten van MIT. Opgaven 2 en 5 eindigen op het blad van MIT met een vergelijking met een formule en een voorbeeld uit dat leerboek; hier wordt vergeleken met dezelfde resultaten in de collegeaantekeningen van 8.02. De schets van MIT bij Opgave 2 wordt in woorden beschreven. De scalaire functie (scalar function) van Opgaven 1 en 7 heet hier $f$ (MIT schrijft $\varphi$), zoals in Opgavenset 1, zodat $\phi$ de azimuthoek (azimuthal angle) kan blijven. De meeste onderdelen van MIT vragen je iets te laten zien of een formule af te leiden. Om toch iets te kunnen controleren, zijn sommige vakken onze toevoeging, telkens in het onderdeel zelf aangegeven: de vakken van Opgave 1; de getalvakken van Opgaven 2, 3, 4 en 5 en het keuzevak van Opgave 4; het vak van Opgave 5(a); en de vakken van Opgave 7. De andere vakken controleren wat MIT vraagt. De pagina's van het blad zijn genummerd: "p. 1" tot en met "p. 7" hieronder zijn de gedrukte paginanummers.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de marge die ernaast staat. Een formulevak neemt gewone tekst aan, bijvoorbeeld `q/(2*pi*eps0*L*r)`, en accepteert elke juiste schrijfwijze van het antwoord met de letters van dat vak. Schrijf de symbolen precies zoals het vak ze noemt: `pi` staat voor $\pi$, `eps0` voor $\varepsilon_0$, `rho` voor $\rho$, `L` voor de lengte $\ell$, `be` voor $\beta$, `V0` voor $V_0$, en `C11`, `Pji`, `Qi` en dergelijke voor $C_{11}$, $P_{ji}$, $Q_i$. Typ `sqrt(...)` voor een vierkantswortel en `ln(...)` voor de natuurlijke logaritme. Gebruik voor de getalvakken $\varepsilon_0 = 8.854\times10^{-12}$ F/m (CODATA 2018, afgerond).
+
+MIT geeft de punten per opgave: 15 voor Opgave 1, 10 voor Opgave 2, 15 voor Opgave 3, 10 voor Opgave 4, 15 voor Opgave 5 en 20 voor Opgave 6, in totaal 85 punten, plus 20 bonuspunten voor Opgave 7, die hier facultatief is. De verdelingen over de onderdelen zijn van ons. Onderdelen die vragen iets aan te tonen, hebben geen vak, of alleen een klein vak: open de uitwerking en kijk je werk zelf na. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De notatie is die van de collegeaantekeningen. De potentiaal $V$ is nul in het oneindige, tenzij een opgave iets anders zegt, en $\vec E = -\nabla V$. Een index $i$ of $j$ bij een coördinaat of een afgeleide loopt over 1, 2, 3, en over een index die twee keer in één term voorkomt, wordt gesommeerd: dat is de sommatieconventie (summation convention); $\partial_i$ is een afkorting van $\partial/\partial x_i$. In bolcoördinaten (spherical coordinates) is $r$ de afstand tot de oorsprong, $\theta$ de hoek met de $z$-as en $\phi$ de azimuthoek. Alleen in Opgave 2 is $r$ de afstand tot de as van de cilinders, zoals op het blad van MIT.
+
+## Opgave 1
+
+<Exercise id="p1" title="De laplaciaan als anti-klonterigheidsoperator" points={15} mit="Problem 1">
+
+Laat $f(\vec r)$ een willekeurige gladde scalaire functie van de plaats zijn. Deze opgave vergelijkt haar waarde in een punt met haar gemiddelde over een bol met dat punt als middelpunt. Het punt kan elk punt zijn, dus kies de coördinaten zo dat het de oorsprong is. De te bewijzen relatie is
+
+<Formula label="De waarde in het middelpunt en het gemiddelde over een bol" tex="f(\vec 0) - \bar f(R) = -\frac{1}{4\pi}\int_{r<R} d^3x\,\left(\frac1r - \frac1R\right)\nabla^2 f" cite="mit" at="Problem 1, eq. (1.1), p. 1" />
+
+De integraal loopt over het inwendige van een bol met straal $R$ en de oorsprong als middelpunt, en $\bar f(R)$ is het gemiddelde van $f$ over het oppervlak van die bol:
+
+<Formula label="Het gemiddelde over de bol" tex="\bar f(R) = \frac{1}{4\pi}\int_0^{2\pi}\!\!\int_0^{\pi} f(R, \theta, \phi)\,\sin\theta\,d\theta\,d\phi" cite="mit" at="Problem 1, eq. (1.2), p. 1" />
+
+Het beeld van Guth: denk aan $f$ als de dichtheid van een pudding. De factor $1/r - 1/R$ is positief binnen de bol. Dus als $\nabla^2 f = 0$ overal binnenin, is de waarde in het middelpunt gelijk aan het gemiddelde over de bol, en heeft de pudding daar geen klont. Als $\nabla^2 f < 0$ binnenin, ligt het middelpunt boven het gemiddelde van zijn omgeving: een klont. De laplaciaan meet klonterigheid met een minteken, vandaar de titel.
+
+<Part label="a" points={4}>
+
+Schrijf kortweg
+
+<Formula label="De gewichtsfunctie" tex="g(r) \equiv \frac1r - \frac1R" cite="mit" at="Problem 1(a), eq. (1.3), p. 2" />
+
+Gebruik de divergentiestelling (divergence theorem) om te laten zien dat
+
+<Formula label="Een integraal die nul is" tex="\int_{r<R} d^3x\;\nabla\cdot\left(g\,\nabla f\right) = 0" cite="mit" at="Problem 1(a), eq. (1.4), p. 2" />
+
+Het vak is onze toevoeging.
+
+<Hint>
+
+De divergentiestelling maakt van de volume-integraal de flux van $g\,\nabla f$ door de rand. Wat is $g$ op de bol $r = R$?
+
+</Hint>
+
+<Hint>
+
+Het vectorveld $g\,\nabla f$ is niet glad in de oorsprong, waar $g$ zonder grens groeit. Snijd voor de zekerheid een kleine bol met straal $\epsilon$ weg en kijk wat zijn oppervlak bijdraagt als $\epsilon \to 0$. Vergelijk hoe snel $g$ groeit met hoe snel de oppervlakte van de kleine bol krimpt.
+
+</Hint>
+
+<Answer id="p1-why" label="De flux door de buitenste bol $r = R$ is nul, omdat" choices={["de gradiënt van f op de bol nul is", "f constant is op de bol", "het gewicht g op de bol nul is", "de flux naar buiten en de flux naar binnen elkaar opheffen"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De integrand is een divergentie, dus alleen de rand telt, en het gewicht $g$ is zo gemaakt dat het daar nul is.
+
+<Step title="De buitenste rand">
+
+Volgens de divergentiestelling is de integraal gelijk aan de flux van $g\,\nabla f$ naar buiten door de bol $r = R$. Op die bol is $g(R) = 1/R - 1/R = 0$, dus de flux is nul, wat $f$ ook is.
+
+</Step>
+
+<Step title="De oorsprong">
+
+De divergentiestelling vraagt een glad vectorveld, en $g$ is oneindig in de oorsprong. Pas haar daarom toe op het gebied $\epsilon < r < R$, dat een tweede rand heeft, de kleine bol $r = \epsilon$. Daarop is $|g\,\nabla f|$ hoogstens $(1/\epsilon)$ maal de grootste waarde van $|\nabla f|$ in de buurt, en die is eindig omdat $f$ glad is. De oppervlakte is $4\pi\epsilon^2$. De flux door de kleine bol is dus hoogstens van de orde
+
+<Formula label="De flux door de kleine bol" tex="\frac{1}{\epsilon}\cdot 4\pi\epsilon^2\cdot\left|\nabla f\right|_{\max} = 4\pi\epsilon\left|\nabla f\right|_{\max} \;\to\; 0 \quad\text{als } \epsilon \to 0" cite="mit" at="Problem 1(a), p. 2 (our own solution)" />
+
+De volume-integraal over de weggesneden bol verdwijnt in dezelfde limiet: onderdeel (b) laat zien dat de integrand ervan in de buurt van de oorsprong niet sneller groeit dan $1/r^2$, terwijl het volume-element $4\pi r^2\,dr$ is. De integraal over de hele bol $r < R$ is dus nul.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Neem $f = z$, dus $\nabla f = \hat z$. Dan is $\nabla\cdot(g\,\hat z) = \partial g/\partial z = -z/r^3$, en dat is oneven in $z$: de integraal ervan over de bol is nul, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Gebruik indexnotatie (index notation), waarin de gradiënt de componenten $\partial_i$ heeft, om te laten zien dat voor elke twee gladde scalaire functies $g(\vec r)$ en $f(\vec r)$ geldt
+
+<Formula label="De divergentie van een functie maal een gradiënt" tex="\nabla\cdot\left(g\,\nabla f\right) = \nabla g\cdot\nabla f + g\,\nabla^2 f" cite="mit" at="Problem 1(b), eq. (1.5), p. 2" />
+
+<Hint>
+
+Component $i$ van $g\,\nabla f$ is $g\,\partial_i f$. De divergentie past $\partial_i$ toe en sommeert over $i$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Met indices is dit de productregel en niets meer.
+
+<Step title="De productregel">
+
+<Formula label="De identiteit met indices" tex="\nabla\cdot\left(g\,\nabla f\right) = \partial_i\left(g\,\partial_i f\right) = \left(\partial_i g\right)\left(\partial_i f\right) + g\,\partial_i\partial_i f" cite="mit" at="Problem 1(b), p. 2 (our own solution)" />
+
+De eerste term is het inproduct van de twee gradiënten. In de tweede is $\partial_i\partial_i f$ de som van de drie tweede afgeleiden, en dat is $\nabla^2 f$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Neem $g = x$ en $f = x^2$. De linkerkant is $\partial_x(x\cdot 2x) = 4x$. De rechterkant is $1\cdot 2x + x\cdot 2 = 4x$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={8}>
+
+Splits met de identiteit van onderdeel (b) de integraal van onderdeel (a) in twee integralen, en werk die met $\nabla g\cdot\nabla f$ uit in bolcoördinaten. Laat zien dat het resultaat van onderdeel (a) dan overgaat in de relatie bovenaan deze opgave.
+
+De twee vakken zijn onze toevoeging. Pas de relatie eerst toe op een potentiaal $V$ in een gebied dat gevuld is met een gelijkmatige ladingsdichtheid (charge density) $\rho$, waar $\nabla^2 V = -\rho/\varepsilon_0$: geef $V(\vec 0) - \bar V(R)$. Ten tweede is een potentiaal $V = 5 + 2x + 3(x^2 - y^2) + 4z^2$, in volt met de coördinaten in meter: geef het gemiddelde ervan over de bol met straal 0,50 m en de oorsprong als middelpunt.
+
+<Hint>
+
+De functie $g$ hangt alleen van $r$ af, dus haar gradiënt wijst langs $\hat r$. Wat is de component van $\nabla f$ langs $\hat r$?
+
+</Hint>
+
+<Hint>
+
+In bolcoördinaten bevat het volume-element een factor $r^2$. Kijk wat die met de integrand doet, en doe eerst de integraal over $r$, bij vaste hoeken.
+
+</Hint>
+
+<Hint>
+
+Voor het tweede vak hoef je niet over de bol te integreren: bepaal $\nabla^2 V$, dat een constante is, en gebruik je eerste vak.
+
+</Hint>
+
+<Answer id="p1-rho" label="$V(\vec 0) - \bar V(R) =$" expr="rho*R^2/(6*eps0)"
+  vars={{ rho: [0.5, 2], R: [0.5, 2], eps0: [0.5, 2] }}
+  names={{ rho: "\\rho", R: "R", eps0: "\\varepsilon_0" }}
+  mistakes={[
+    { expr: "-rho*R^2/(6*eps0)", hint: "Het teken is omgekeerd. Positieve lading maakt de laplaciaan van V negatief, dus het middelpunt ligt boven het gemiddelde van zijn omgeving: een klont." },
+    { expr: "rho*R^2/(2*eps0)", hint: "Dat neemt alleen het 1/r-deel van het gewicht mee, en dat geeft R²/2. Het −1/R-deel haalt daar R²/3 vanaf." },
+    { expr: "rho*R^2/(3*eps0)", hint: "Dat is de grootte van het −1/R-deel alleen. Het 1/r-deel geeft R²/2 en het 1/R-deel R²/3; het antwoord is hun verschil." }
+  ]} />
+
+<Answer id="p1-avg" label="Gemiddelde van $V$ over de bol, in volt:" value="5.33" tolerance="1%" calc="p1-avg" />
+
+<Solution>
+
+**Het idee.** Na het splitsen kun je de integraal met de twee gradiënten exact uitrekenen, omdat de $r^2$ van het volume-element de $1/r^2$ van $\nabla g$ wegdeelt en er een totale afgeleide naar $r$ overblijft.
+
+<Step title="Splits de integraal">
+
+Volgens onderdelen (a) en (b) is
+
+<Formula label="De twee stukken" tex="0 = \int_{r<R} d^3x\;\nabla g\cdot\nabla f + \int_{r<R} d^3x\;g\,\nabla^2 f" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+Het tweede stuk is al de integraal uit de relatie die we zoeken.
+
+</Step>
+
+<Step title="Het stuk met de gradiënten">
+
+Omdat $g = 1/r - 1/R$, is haar gradiënt $\nabla g = -\hat r/r^2$, en $\hat r\cdot\nabla f = \partial f/\partial r$. Met $d^3x = r^2\,dr\,\sin\theta\,d\theta\,d\phi$ is
+
+<Formula label="Het gradiëntstuk in bolcoördinaten" tex="\int_{r<R} d^3x\;\nabla g\cdot\nabla f = -\int\sin\theta\,d\theta\,d\phi\int_0^R \frac{\partial f}{\partial r}\,dr = -\int\sin\theta\,d\theta\,d\phi\,\left[f(R, \theta, \phi) - f(\vec 0)\right]" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+De integraal over de hoeken van $f(R, \theta, \phi)$ is $4\pi\bar f(R)$, volgens de definitie van het gemiddelde, en de integraal van de constante $f(\vec 0)$ is $4\pi f(\vec 0)$. Dit stuk is dus gelijk aan $4\pi\left[f(\vec 0) - \bar f(R)\right]$.
+
+</Step>
+
+<Step title="Zet de stukken samen">
+
+<Formula label="De relatie, bewezen" tex="4\pi\left[f(\vec 0) - \bar f(R)\right] = -\int_{r<R} d^3x\;g\,\nabla^2 f \quad\Longrightarrow\quad f(\vec 0) - \bar f(R) = -\frac{1}{4\pi}\int_{r<R} d^3x\left(\frac1r - \frac1R\right)\nabla^2 f" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De twee vakken">
+
+Voor $\nabla^2 V = -\rho/\varepsilon_0$, een constante, is de integraal over de bol
+
+<Formula label="Een gelijkmatig geladen gebied" tex="V(\vec 0) - \bar V(R) = \frac{\rho}{4\pi\varepsilon_0}\int_0^R\left(\frac1r - \frac1R\right)4\pi r^2\,dr = \frac{\rho}{\varepsilon_0}\left(\frac{R^2}{2} - \frac{R^2}{3}\right) = \frac{\rho R^2}{6\varepsilon_0}" cite="mit" at="Problem 1(c), p. 2 (our own addition)" />
+
+Voor het tweede vak is $\nabla^2 V = 6 - 6 + 8 = 8$ V/m², en dat speelt de rol van $-\rho/\varepsilon_0$. Dus $\bar V(R) = V(\vec 0) + 8R^2/6 = 5 + 8\times 0.25/6 = 5.33$ V.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het tweede vak kun je ook direct uitrekenen. Op een bol zijn de gemiddelden van $x$ en van $x^2 - y^2$ nul, en het gemiddelde van $z^2$ is $R^2/3$. Dus $\bar V = 5 + 4R^2/3 = 5 + 4\times 0.25/3 = 5.33$ V, hetzelfde. Het eerste vak komt terug in Opgave 3: bij een gelijkmatig geladen bol met straal $R$ is de potentiaal in het middelpunt precies $\rho R^2/(6\varepsilon_0)$ hoger dan aan het oppervlak.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Capaciteit van een cilindercondensator" points={10} mit="Problem 2">
+
+Een lange geleidende cilinder met straal $a$ en lengte $\ell$ draagt een totale lading $+q$. Eromheen, op dezelfde as, zit een dunne geleidende cilinderschil (cylindrical shell) met straal $b$ en dezelfde lengte, met totale lading $-q$. (De schets van MIT toont de doorsnede: een gevulde cirkel met straal $a$ binnen een dunne ring met straal $b$, allebei met de oorsprong van het $xy$-vlak als middelpunt.) De cilinders zijn lang genoeg om de effecten van hun uiteinden te verwaarlozen. In deze opgave is $r$ de afstand tot de as.
+
+<Part label="a" points={3}>
+
+Bepaal met de wet van Gauss (Gauss's law) het elektrisch veld tussen de cilinders, $a < r < b$. Het veld wijst recht van de as af; geef zijn grootte.
+
+<Hint>
+
+Kies een gesloten oppervlak waarop het veld overal waar het erdoorheen gaat even groot is: een cilinder met straal $r$ op dezelfde as. Door welke delen ervan gaat het veld?
+
+</Hint>
+
+<Hint>
+
+Hoeveel lading draagt een stuk met lengte $h$ van de binnenste cilinder, als de lading $q$ gelijkmatig over de lengte $\ell$ verdeeld is?
+
+</Hint>
+
+<Answer id="p2-e" label="$E(r) =$" expr="q/(2*pi*eps0*L*r)"
+  vars={{ q: [0.5, 2], eps0: [0.5, 2], L: [1.5, 4], r: [0.3, 1.2] }}
+  names={{ q: "q", eps0: "\\varepsilon_0", L: "\\ell", r: "r" }}
+  mistakes={[
+    { expr: "q/(4*pi*eps0*r^2)", hint: "Dat is het veld van een puntlading. Hier is de lading langs een lijn verdeeld, en het Gaussoppervlak is een cilinder, waarvan de mantel een oppervlakte heeft die evenredig is met r, niet met r²." },
+    { expr: "q/(2*pi*eps0*r)", hint: "Dat heeft de eenheid van een potentiaal, niet van een veld. De wet van Gauss vraagt de lading per lengte-eenheid van de binnenste cilinder, q/ℓ." },
+    { expr: "q/(pi*eps0*L*r)", hint: "Er ontbreekt een factor 2 in de noemer: de mantel van een cilinder met straal r en lengte h heeft de oppervlakte 2πrh." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bij een lange cilinder kan het veld alleen van de as af wijzen en van $r$ afhangen, dus een coaxiale cilinder is het natuurlijke Gaussoppervlak (Gaussian surface).
+
+<Step title="De wet van Gauss">
+
+Neem een cilinder met straal $r$ en lengte $h$ op dezelfde as, met $a < r < b$. Het veld is evenwijdig aan zijn twee platte eindvlakken, dus alleen de mantel, met oppervlakte $2\pi rh$, draagt flux. De ingesloten lading is de lading op een lengte $h$ van de binnenste cilinder, $qh/\ell$. Dus
+
+<Formula label="De wet van Gauss voor het coaxiale oppervlak" tex="E(r)\cdot 2\pi r h = \frac{1}{\varepsilon_0}\,\frac{q\,h}{\ell} \quad\Longrightarrow\quad \vec E = \frac{q}{2\pi\varepsilon_0\,\ell\,r}\,\hat r" cite="mit" at="Problem 2(a), p. 2 (our own solution)" />
+
+waarin $\hat r$ hier recht van de as af wijst.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De lengte $h$ is weggevallen, zoals het hoort. De eenheid is die van een lading gedeeld door $\varepsilon_0$ maal een oppervlakte, en dat is een veld. Binnen de binnenste cilinder, een geleider (conductor), is het veld nul, en buiten de schil is de ingesloten lading $q - q = 0$, dus daar is het veld ook nul: het bestaat alleen in de spleet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Bepaal uit het veld van onderdeel (a) het potentiaalverschil (potential difference) tussen de buitenste schil en de binnenste cilinder. De binnenste cilinder staat op de hogere potentiaal: geef $V(a) - V(b)$, dat positief is voor positieve $q$. (Het blad van MIT legt het teken van $\Delta V$ niet vast; genomen als $V(b) - V(a)$, zoals in de collegeaantekeningen van 8.02, is het hiervan het tegengestelde.)
+
+<Hint>
+
+Het potentiaalverschil is een lijnintegraal van het veld. Ga recht naar buiten van $r = a$ naar $r = b$, langs het veld.
+
+</Hint>
+
+<Answer id="p2-dv" label="$V(a) - V(b) =$" expr="q*log(b/a)/(2*pi*eps0*L)"
+  vars={{ q: [0.5, 2], eps0: [0.5, 2], L: [1.5, 4], a: [0.3, 0.8], b: [1.2, 3] }}
+  names={{ q: "q", eps0: "\\varepsilon_0", L: "\\ell", a: "a", b: "b" }}
+  mistakes={[
+    { expr: "q*log(a/b)/(2*pi*eps0*L)", hint: "Het teken is omgekeerd: ln(a/b) is negatief. Het veld wijst van de positieve binnenste cilinder naar de schil, dus de potentiaal daalt op weg naar buiten en V(a) is de grootste." },
+    { expr: "q*(1/a - 1/b)/(2*pi*eps0*L)", hint: "Dat integreert 1/r² in plaats van 1/r. Het veld van een geladen lijn neemt af als 1/r, en de integraal daarvan is een logaritme." },
+    { expr: "q*(b - a)/(2*pi*eps0*L*a)", hint: "Dat behandelt het veld als constant over de spleet, met zijn waarde bij r = a. Dat geldt alleen voor een smalle spleet, en dat is onderdeel (d)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Integreer het veld langs een radiale lijn.
+
+<Step title="De lijnintegraal">
+
+<Formula label="Het potentiaalverschil over de spleet" tex="V(a) - V(b) = \int_a^b E(r)\,dr = \frac{q}{2\pi\varepsilon_0\,\ell}\int_a^b\frac{dr}{r} = \frac{q}{2\pi\varepsilon_0\,\ell}\,\ln\frac{b}{a}" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+Dus $\Delta V = V(b) - V(a) = -\dfrac{q}{2\pi\varepsilon_0\,\ell}\ln\dfrac{b}{a}$: de schil staat op de lagere potentiaal.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De logaritme werkt op een verhouding, een zuiver getal, dus de eenheid is die van $q/(\varepsilon_0\ell)$: een lading gedeeld door $\varepsilon_0$ maal een lengte, en dat is een potentiaal. Voor $b = a$ is het verschil nul.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Bepaal de capaciteit (capacitance) van deze condensator (capacitor) in de gegeven grootheden, en zijn capaciteit per lengte-eenheid.
+
+Het getalvak is onze toevoeging. Een kabel heeft een binnendraad met straal 0,50 mm en een schil met straal 1,75 mm, met lege ruimte ertussen: geef zijn capaciteit per meter.
+
+<Hint>
+
+De capaciteit is de lading op één geleider gedeeld door de grootte van het potentiaalverschil tussen de twee.
+
+</Hint>
+
+<Answer id="p2-c" label="$C =$" expr="2*pi*eps0*L/log(b/a)"
+  vars={{ eps0: [0.5, 2], L: [1.5, 4], a: [0.3, 0.8], b: [1.2, 3] }}
+  names={{ eps0: "\\varepsilon_0", L: "\\ell", a: "a", b: "b" }}
+  mistakes={[
+    { expr: "2*pi*eps0/log(b/a)", hint: "Dat is de capaciteit per lengte-eenheid. Het vak vraagt de capaciteit van de hele condensator, met lengte ℓ." },
+    { expr: "log(b/a)/(2*pi*eps0*L)", hint: "Dat is omgekeerd: het is het potentiaalverschil per eenheid van lading. De capaciteit is de lading per eenheid van potentiaalverschil." },
+    { expr: "2*pi*eps0*L/log(a/b)", hint: "Dat is negatief, omdat ln(a/b) negatief is. Een capaciteit gebruikt de grootte van het potentiaalverschil." }
+  ]} />
+
+<Answer id="p2-num" label="Capaciteit per meter, in pF/m:" value="44.4" tolerance="1%" calc="p2-num" />
+
+<Solution>
+
+**Het idee.** Deel de lading door het potentiaalverschil van onderdeel (b); de lading valt weg.
+
+<Step title="De capaciteit">
+
+<Formula label="De cilindercondensator" tex="C = \frac{q}{V(a) - V(b)} = \frac{2\pi\varepsilon_0\,\ell}{\ln(b/a)}, \qquad \frac{C}{\ell} = \frac{2\pi\varepsilon_0}{\ln(b/a)}" cite="mit" at="Problem 2(c), p. 2 (our own solution)" />
+
+Ze hangt alleen van de geometrie af, en van de stralen alleen via hun verhouding.
+
+</Step>
+
+<Step title="De kabel">
+
+Hier is $b/a = 3.5$ en $\ln 3.5 = 1.253$. Met $2\pi\varepsilon_0 = 5.563\times10^{-11}$ F/m is de capaciteit per meter $5.563\times10^{-11}/1.253 = 4.44\times10^{-11}$ F/m, of 44,4 pF/m.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De capaciteit groeit met de lengte, zoals het hoort bij meer plaatoppervlak, en ze groeit zonder grens als $b \to a$, als de spleet dichtgaat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Laat de spleet $d = b - a$ klein zijn vergeleken met de stralen. Laat zien dat de capaciteit van onderdeel (c) dan overgaat in die van een plaatcondensator (parallel-plate capacitor),
+
+<Formula label="De plaatcondensator" tex="C = \frac{\varepsilon_0 A}{d}" cite="mit802-ch5" at="Section 5.2, Eq. (5.2.4), p. 5" />
+
+met $A$ de oppervlakte van een plaat. (Het blad van MIT verwijst voor dit resultaat naar een leerboek; hier wordt het aangehaald uit de collegeaantekeningen van 8.02, en het staat in de les [Geleiders, condensatoren en opgeslagen energie](/courses/8-02/conductors-and-capacitors).)
+
+Het getalvak is onze toevoeging. Hoeveel procent is de exacte capaciteit voor $d = a/10$ groter dan $\varepsilon_0 A/d$, als $A$ de oppervlakte van de binnenste cilinder is?
+
+<Hint>
+
+Schrijf $b/a = 1 + d/a$ en gebruik de eerste term van de reeks van $\ln(1 + u)$ voor kleine $u$.
+
+</Hint>
+
+<Answer id="p2-pct" scale="0.01" label="Overschot van de exacte $C$, in procent:" value="4.92" tolerance="1%" calc="p2-pct" />
+
+<Solution>
+
+**Het idee.** Een smalle spleet is bijna vlak: de logaritme wordt de verhouding van de spleet tot de straal.
+
+<Step title="Ontwikkel de logaritme">
+
+Voor $d \ll a$ is $\ln(b/a) = \ln(1 + d/a) \approx d/a$. Dan
+
+<Formula label="De limiet van een smalle spleet" tex="C \approx \frac{2\pi\varepsilon_0\,\ell\,a}{d} = \frac{\varepsilon_0 A}{d}, \qquad A = 2\pi a\,\ell" cite="mit" at="Problem 2(d), p. 2 (our own solution)" />
+
+en $A = 2\pi a\ell$ is de oppervlakte van de mantel van de binnenste cilinder (bij deze nauwkeurigheid ook die van de schil): de twee cilinders zijn de platen.
+
+</Step>
+
+<Step title="Het getal">
+
+De verhouding van de exacte capaciteit tot $\varepsilon_0 A/d$, met $A = 2\pi a\ell$, is $(d/a)/\ln(1 + d/a)$. Voor $d/a = 0.1$ is dat $0.1/0.09531 = 1.0492$: de exacte waarde is 4,92% groter.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De volgende term van de reeks, $\ln(1 + u) \approx u - u^2/2$, geeft de verhouding $1 + u/2 = 1.05$ voor $u = 0.1$, dicht bij de exacte 1,0492. Hij zegt ook wat de beste keuze van $A$ is: de oppervlakte van een cilinder halverwege tussen de twee.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Het elektrisch veld, de potentiaal en de energie van een gelijkmatig geladen bol" points={15} mit="Problem 3">
+
+Een bol met straal $R$ draagt een totale lading $Q$, gelijkmatig verdeeld over zijn volume. In deze opgave is $r$ weer de afstand tot het middelpunt.
+
+<Part label="a" points={3}>
+
+Bepaal met de wet van Gauss het elektrisch veld overal. Het veld is radiaal; het vak vraagt zijn radiale component binnen de bol, $r < R$.
+
+<Hint>
+
+Een bol met straal $r < R$ sluit maar een deel van de lading in. Bij een gelijkmatige dichtheid is dat deel de verhouding van twee volumes.
+
+</Hint>
+
+<Answer id="p3-ein" label="$E(r)$ voor $r < R$:" expr="Q*r/(4*pi*eps0*R^3)"
+  vars={{ Q: [0.5, 2], eps0: [0.5, 2], R: [1.5, 3], r: [0.3, 1.2] }}
+  names={{ Q: "Q", eps0: "\\varepsilon_0", R: "R", r: "r" }}
+  mistakes={[
+    { expr: "Q/(4*pi*eps0*r^2)", hint: "Dat is het veld buiten de bol. Binnen de bol sluit een bol met straal r maar de fractie r³/R³ van de lading in." },
+    { expr: "Q*r^2/(4*pi*eps0*R^3)", hint: "Controleer de machten van r: de ingesloten lading groeit als r³ en de oppervlakte van de Gaussbol als r², dus er blijft één macht van r over." },
+    { expr: "Q*r/(4*pi*eps0*R^2)", hint: "Dat heeft niet de eenheid van een veld: lading gedeeld door ε₀ moet gedeeld worden door een lengte in het kwadraat. De ingesloten fractie is r³/R³, met R tot de derde." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Door de symmetrie is het veld radiaal en hangt het alleen van $r$ af, dus de wet van Gauss op een concentrische bol geeft het meteen.
+
+<Step title="Buiten en binnen">
+
+Voor een bol met straal $r$ is de flux $E(r)\cdot 4\pi r^2$. Buiten de bol sluit hij heel $Q$ in; binnen de bol sluit hij $Q\,r^3/R^3$ in. Dus
+
+<Formula label="Het veld van de gelijkmatig geladen bol" tex="\vec E = \frac{Q}{4\pi\varepsilon_0\,r^2}\,\hat r \;\text{ voor } r > R, \qquad \vec E = \frac{Q\,r}{4\pi\varepsilon_0\,R^3}\,\hat r \;\text{ voor } r < R" cite="mit" at="Problem 3(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De twee vormen komen overeen bij $r = R$, waar beide $Q/(4\pi\varepsilon_0R^2)$ geven: er is geen oppervlaktelading, dus het veld maakt geen sprong. In het middelpunt is het veld nul, zoals de symmetrie eist.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal uit het veld van onderdeel (a) de potentiaal overal, met $V = 0$ in het oneindige. Het vak vraagt de potentiaal binnen de bol.
+
+<Hint>
+
+Buiten is het veld dat van een puntlading, en de potentiaal ook. Binnen zet je de lijnintegraal van het veld vanaf het oppervlak naar binnen voort.
+
+</Hint>
+
+<Hint>
+
+De potentiaal moet continu zijn bij $r = R$: begin de integraal binnenin bij de waarde $V(R)$ die je buiten vond.
+
+</Hint>
+
+<Answer id="p3-vin" label="$V(r)$ voor $r < R$:" expr="Q*(3*R^2 - r^2)/(8*pi*eps0*R^3)"
+  vars={{ Q: [0.5, 2], eps0: [0.5, 2], R: [1.5, 3], r: [0.3, 1.2] }}
+  names={{ Q: "Q", eps0: "\\varepsilon_0", R: "R", r: "r" }}
+  mistakes={[
+    { expr: "Q/(4*pi*eps0*R)", hint: "Dat is de potentiaal aan het oppervlak. Die zou alleen helemaal naar binnen gelden als het veld binnenin nul was, zoals in een geleider; hier is het veld binnenin niet nul." },
+    { expr: "-Q*r^2/(8*pi*eps0*R^3)", hint: "De afhankelijkheid van r klopt, maar er ontbreekt een constante: deze potentiaal sluit bij r = R niet aan op de potentiaal buiten, Q/(4πε₀R)." },
+    { expr: "Q*(R^2 + r^2)/(8*pi*eps0*R^3)", hint: "Dit sluit bij r = R aan op de potentiaal buiten, maar het stijgt met r. Het veld wijst naar buiten, dus de potentiaal moet dalen als r groeit." },
+    { expr: "Q/(4*pi*eps0*r)", hint: "Dat is de potentiaal buiten de bol. Binnenin zou die in het middelpunt oneindig zijn, terwijl het veld daar nul is en de potentiaal eindig." }
+  ]} />
+
+<Solution>
+
+**Het idee.** $V(r)$ is de lijnintegraal van het veld van $r$ naar het oneindige, in twee stukken uitgerekend.
+
+<Step title="Buiten">
+
+Voor $r > R$ is het veld dat van een puntlading, dus $V(r) = Q/(4\pi\varepsilon_0 r)$, en aan het oppervlak $V(R) = Q/(4\pi\varepsilon_0R)$.
+
+</Step>
+
+<Step title="Binnen">
+
+<Formula label="De potentiaal binnen de bol" tex="V(r) = V(R) + \int_r^R\frac{Q\,r'}{4\pi\varepsilon_0R^3}\,dr' = \frac{Q}{4\pi\varepsilon_0R} + \frac{Q\left(R^2 - r^2\right)}{8\pi\varepsilon_0R^3} = \frac{Q\left(3R^2 - r^2\right)}{8\pi\varepsilon_0R^3}" cite="mit" at="Problem 3(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij $r = R$ geeft dit $2QR^2/(8\pi\varepsilon_0R^3) = Q/(4\pi\varepsilon_0R)$, de waarde buiten. De helling, $-Qr/(4\pi\varepsilon_0R^3)$, is min het veld van onderdeel (a). In het middelpunt is $V(0) = \frac32 V(R)$, en het verschil $V(0) - V(R) = Q/(8\pi\varepsilon_0R)$ is gelijk aan $\rho R^2/(6\varepsilon_0)$ met $\rho = 3Q/(4\pi R^3)$: het eerste vak van Opgave 1(c).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+De totale arbeid die nodig is om een ladingsverdeling samen te stellen, kun je schrijven als een integraal over het veld,
+
+<Formula label="De energie uit het veld" tex="W = \frac12\,\varepsilon_0\int_{\text{all space}}\left|\vec E\right|^2\,d^3x" cite="mit" at="Problem 3(c), eq. (3.1), p. 3" />
+
+Bereken $W$ voor de bol met deze uitdrukking.
+
+Het getalvak is onze toevoeging: geef $W$ voor een bol met straal 2,0 cm en een lading van 30 nC.
+
+<Hint>
+
+Het veld hangt alleen van $r$ af, dus integreer over dunne schillen met volume $4\pi r^2\,dr$. Er zijn twee integralen, één voor binnen en één voor buiten.
+
+</Hint>
+
+<Answer id="p3-w" label="$W =$" expr="3*Q^2/(20*pi*eps0*R)"
+  vars={{ Q: [0.5, 2], eps0: [0.5, 2], R: [0.5, 2] }}
+  names={{ Q: "Q", eps0: "\\varepsilon_0", R: "R" }}
+  mistakes={[
+    { expr: "Q^2/(8*pi*eps0*R)", hint: "Dat is alleen de energie van het veld buiten de bol, en dat is ook de energie van een geladen schil. Het veld binnen de bol slaat ook energie op." },
+    { expr: "Q^2/(40*pi*eps0*R)", hint: "Dat is alleen de energie van het veld binnen de bol. De integraal loopt over de hele ruimte, en het grootste deel van de energie ligt buiten." },
+    { expr: "3*Q^2/(10*pi*eps0*R)", hint: "Een factor 2 te groot: controleer de ½ voor de integraal." }
+  ]} />
+
+<Answer id="p3-wnum" label="$W$, in microjoule:" value="243" tolerance="1%" calc="p3-wnum" />
+
+<Solution>
+
+**Het idee.** Kwadrateer het veld van onderdeel (a) en integreer het schil voor schil, binnen en buiten.
+
+<Step title="Binnen de bol">
+
+<Formula label="De veldenergie binnen" tex="W_{\text{in}} = \frac12\,\varepsilon_0\int_0^R\left(\frac{Q\,r}{4\pi\varepsilon_0R^3}\right)^2 4\pi r^2\,dr = \frac{Q^2}{8\pi\varepsilon_0R^6}\cdot\frac{R^5}{5} = \frac{Q^2}{40\pi\varepsilon_0R}" cite="mit" at="Problem 3(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Buiten de bol">
+
+<Formula label="De veldenergie buiten" tex="W_{\text{out}} = \frac12\,\varepsilon_0\int_R^\infty\left(\frac{Q}{4\pi\varepsilon_0r^2}\right)^2 4\pi r^2\,dr = \frac{Q^2}{8\pi\varepsilon_0}\int_R^\infty\frac{dr}{r^2} = \frac{Q^2}{8\pi\varepsilon_0R}" cite="mit" at="Problem 3(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Het totaal">
+
+<Formula label="De energie van de gelijkmatig geladen bol" tex="W = W_{\text{in}} + W_{\text{out}} = \frac{Q^2}{\pi\varepsilon_0R}\left(\frac{1}{40} + \frac{5}{40}\right) = \frac{3\,Q^2}{20\pi\varepsilon_0R} = \frac35\,\frac{Q^2}{4\pi\varepsilon_0R}" cite="mit" at="Problem 3(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Het getal">
+
+Met $1/(4\pi\varepsilon_0) = 8.988\times10^9$ m/F is $Q^2/(4\pi\varepsilon_0R) = 8.988\times10^9\times(30\times10^{-9})^2/0.020 = 4.044\times10^{-4}$ J, en drie vijfde daarvan is $2.43\times10^{-4}$ J, of 243 μJ.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eenheid is een lading in het kwadraat gedeeld door $\varepsilon_0$ maal een lengte: een energie. Het resultaat is groter dan de $Q^2/(8\pi\varepsilon_0R)$ van een schil met dezelfde lading en straal (collegeaantekeningen 4), zoals het hoort: de velden buiten zijn gelijk, en de bol heeft ook binnenin een veld.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Dezelfde arbeid kun je schrijven als een integraal over de lading,
+
+<Formula label="De energie uit de lading en de potentiaal" tex="W = \frac12\int_{\text{all space}}\rho\,V\,d^3x" cite="mit" at="Problem 3(d), eq. (3.2), p. 3" />
+
+waarin $\rho$ de ladingsdichtheid is. Bereken $W$ opnieuw met deze uitdrukking en laat zien dat ze overeenkomt met onderdeel (c).
+
+Het getalvak is onze toevoeging. De integrand van deze tweede uitdrukking is nul buiten de bol. Welke fractie van de eerste integraal, die over het veld in onderdeel (c), komt van buiten de bol?
+
+<Hint>
+
+De dichtheid is constant binnen de bol en nul erbuiten, dus je hebt alleen de potentiaal binnenin van onderdeel (b) nodig.
+
+</Hint>
+
+<Answer id="p3-out" label="Fractie van de veldenergie buiten de bol:" value="0.833" tolerance="1%" calc="p3-out" />
+
+<Solution>
+
+**Het idee.** Alleen de bol zelf draagt bij, met zijn constante dichtheid en de potentiaal van onderdeel (b).
+
+<Step title="De integraal">
+
+Binnen de bol is $\rho = 3Q/(4\pi R^3)$. Met de potentiaal van onderdeel (b) is
+
+<Formula label="De energie uit de lading, uitgewerkt" tex="W = \frac12\cdot\frac{3Q}{4\pi R^3}\cdot\frac{Q}{8\pi\varepsilon_0R^3}\int_0^R\left(3R^2 - r^2\right)4\pi r^2\,dr = \frac{3\,Q^2}{16\pi\varepsilon_0R^6}\left(R^5 - \frac{R^5}{5}\right) = \frac{3\,Q^2}{20\pi\varepsilon_0R}" cite="mit" at="Problem 3(d), p. 3 (our own solution)" />
+
+hetzelfde als in onderdeel (c).
+
+</Step>
+
+<Step title="Waar de energie zit">
+
+Uit onderdeel (c) volgt $W_{\text{out}}/W = \frac{5}{40}\big/\frac{6}{40} = \frac56 = 0.833$. De twee uitdrukkingen geven hetzelfde totaal, maar ze verdelen het heel verschillend over de ruimte: de eerste legt vijf zesde ervan buiten de bol, de tweede alles erbinnen. Alleen het totaal heeft in de elektrostatica betekenis.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Een ruwe schatting van de tweede integraal: de potentiaal binnenin ligt tussen $V(R)$ en $\frac32V(R)$, dus $W = \frac12 Q\times$ (een gemiddelde potentiaal) moet liggen tussen $\frac12QV(R)$ en $\frac34QV(R)$, dat wil zeggen tussen 0,5 en 0,75 maal $Q^2/(4\pi\varepsilon_0R)$. De uitkomst, 0,6, ligt daartussen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Krachten berekenen met virtuele arbeid" points={10} mit="Problem 4">
+
+Een plaatcondensator heeft platen met oppervlakte $A$ op een afstand $d$ van elkaar, met $d$ zo klein dat het veld tussen de platen homogeen is en erbuiten nul. Bepaal de kracht waarmee de platen elkaar aantrekken met de methode van de virtuele arbeid van [collegeaantekeningen 4](/courses/8-07/conductor-surface-forces-capacitance): laat één plaat over een heel kleine afstand bewegen, gebruik behoud van energie (conservation of energy) om de arbeid te vinden die dat kost, en lees de kracht af. Doe het op twee manieren.
+
+<Part label="a" points={5}>
+
+Houd de ladingen $\pm Q$ op de platen vast (de platen zijn geïsoleerd). Geef de grootte van de aantrekkende kracht.
+
+<Hint>
+
+Schrijf de opgeslagen energie in termen van $Q$ en de spleet $d$. Als de spleet een klein stukje groeit terwijl $Q$ hetzelfde blijft, hoeveel verandert de energie dan, en wie levert die?
+
+</Hint>
+
+<Hint>
+
+Met geïsoleerde platen is de enige energie die erbij komt de arbeid van degene die aan de plaat trekt, tegen de elektrische kracht in.
+
+</Hint>
+
+<Answer id="p4-fq" label="$F =$" expr="Q^2/(2*eps0*A)"
+  vars={{ Q: [0.5, 2], eps0: [0.5, 2], A: [0.5, 2], d: [0.3, 0.8] }}
+  names={{ Q: "Q", eps0: "\\varepsilon_0", A: "A", d: "d" }}
+  mistakes={[
+    { expr: "Q^2/(eps0*A)", hint: "Dat is de lading maal het volle veld tussen de platen. Een plaat voelt haar eigen veld niet: ze voelt alleen het veld van de andere plaat, en dat is de helft van het totaal." },
+    { expr: "Q^2*d/(2*eps0*A)", hint: "Dat is de opgeslagen energie, niet de kracht. De kracht is de mate waarin deze energie verandert met de spleet." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bij vaste lading wisselt niets anders dan de hand die de plaat beweegt energie uit met de condensator, dus de arbeid van de hand is gelijk aan de verandering van de veldenergie.
+
+<Step title="De energie bij vaste lading">
+
+Het veld tussen de platen is $E = Q/(\varepsilon_0A)$, wat de spleet ook is, en het vult het volume $Ad$. Dus
+
+<Formula label="De opgeslagen energie in termen van de lading" tex="W = \frac12\,\varepsilon_0E^2\cdot A\,d = \frac{Q^2\,d}{2\,\varepsilon_0A}" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Virtuele arbeid">
+
+Trek de platen een klein stukje uit elkaar, van $d$ naar $d + \delta$. De energie stijgt met $Q^2\delta/(2\varepsilon_0A)$. De hand leverde die, door over de afstand $\delta$ te trekken met een kracht die even groot is als de elektrische kracht en er tegengesteld aan. Dus
+
+<Formula label="De kracht bij vaste lading" tex="F\,\delta = \frac{Q^2}{2\,\varepsilon_0A}\,\delta \quad\Longrightarrow\quad F = \frac{Q^2}{2\,\varepsilon_0A}" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+De energie stijgt als de spleet groeit, dus de elektrische kracht werkt die groei tegen: de platen trekken elkaar aan.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De kracht per oppervlakte-eenheid is $F/A = \sigma^2/(2\varepsilon_0)$ met $\sigma = Q/A$: de druk $\frac12\sigma E$ op het oppervlak van een geleider die collegeaantekeningen 4 voor een bol vonden. De kracht hangt niet van de spleet af, zoals je bij een homogeen veld verwacht.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Houd nu de spanning $V$ tussen de platen vast (er blijft een batterij aangesloten). Geef de grootte van de aantrekkende kracht in termen van $V$.
+
+Het keuzevak en het getalvak zijn onze toevoeging. Voor het getalvak: de platen hebben een oppervlakte van 400 cm² en staan 1,5 mm uit elkaar, met 300 V ertussen.
+
+<Hint>
+
+Bij vaste spanning verandert de lading op de platen als de spleet verandert. De batterij verplaatst die lading over de spanning $V$, dus ze verricht ook arbeid: er staan nu drie termen in de energiebalans.
+
+</Hint>
+
+<Hint>
+
+Schrijf de opgeslagen energie en de lading in termen van de capaciteit $C$ en $V$. Als $C$ een klein beetje verandert, vergelijk dan de verandering van de opgeslagen energie met de arbeid die de batterij verricht.
+
+</Hint>
+
+<Answer id="p4-batt" label="Als de spleet bij vaste spanning een beetje kleiner wordt, dan" choices={["daalt de opgeslagen energie, en die daling is de arbeid die de elektrische kracht verricht", "stijgt de opgeslagen energie, en levert de batterij het dubbele van die stijging", "blijft de opgeslagen energie gelijk, omdat de spanning vastligt", "stijgt de opgeslagen energie, en levert de elektrische kracht die hele stijging"]} answer={1} />
+
+<Answer id="p4-fv" label="$F =$" expr="eps0*A*V^2/(2*d^2)"
+  vars={{ V: [0.5, 2], eps0: [0.5, 2], A: [0.5, 2], d: [0.3, 0.8] }}
+  names={{ V: "V", eps0: "\\varepsilon_0", A: "A", d: "d" }}
+  mistakes={[
+    { expr: "eps0*A*V^2/(2*d)", hint: "Dat is de opgeslagen energie, niet de kracht. De kracht volgt uit hoe de energie met de spleet verandert, en dat geeft nog een factor 1/d." },
+    { expr: "eps0*A*V^2/d^2", hint: "Er ontbreekt een factor ½. Van de arbeid V²·dC die de batterij verricht, gaat de helft naar het veld; alleen de andere helft is mechanische arbeid." }
+  ]} />
+
+<Answer id="p4-num" label="$F$, in millinewton:" value="7.08" tolerance="1%" calc="p4-num" />
+
+<Solution>
+
+**Het idee.** Bij vaste spanning doet de batterij mee in de energiebalans. Ze levert het dubbele van de stijging van de veldenergie, en de andere helft is de mechanische arbeid.
+
+<Step title="Energie, lading en capaciteit">
+
+Met $C = \varepsilon_0A/d$ is de opgeslagen energie $W = \frac12CV^2$ en de lading $Q = CV$. Laat de spleet een klein beetje veranderen, zodat de capaciteit met $dC$ verandert. Dan is bij vaste $V$
+
+<Formula label="De veranderingen bij vaste spanning" tex="dW = \frac12\,V^2\,dC, \qquad dQ = V\,dC, \qquad dW_{\text{battery}} = V\,dQ = V^2\,dC" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+De batterij verricht de arbeid $V\,dQ$ omdat ze de lading $dQ$ over het potentiaalverschil $V$ omhoog brengt.
+
+</Step>
+
+<Step title="De balans">
+
+De arbeid van de batterij gaat naar het veld en naar mechanische arbeid die de elektrische kracht op de plaat verricht:
+
+<Formula label="De mechanische arbeid bij vaste spanning" tex="dW_{\text{mech}} = dW_{\text{battery}} - dW = V^2\,dC - \frac12\,V^2\,dC = \frac12\,V^2\,dC" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+Als de spleet kleiner wordt, groeit $C$, dus $dW_{\text{mech}}$ is positief: de elektrische kracht verricht positieve arbeid op een plaat die naar de andere toe beweegt. De kracht is weer aantrekkend. Voor een spleet die met $\delta$ kleiner wordt, is $dC = \varepsilon_0A\,\delta/d^2$, dus
+
+<Formula label="De kracht bij vaste spanning" tex="F\,\delta = \frac12\,V^2\,\frac{\varepsilon_0A}{d^2}\,\delta \quad\Longrightarrow\quad F = \frac{\varepsilon_0A\,V^2}{2\,d^2}" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Het getal">
+
+$F = 8.854\times10^{-12}\times0.040\times300^2/(2\times0.0015^2) = 7.08\times10^{-3}$ N, of 7,08 mN, ongeveer de zwaartekracht op 0,7 g.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De twee onderdelen moeten overeenkomen, omdat de kracht op een plaat afhangt van de ladingen die er op dat moment zijn, en niet van wat er vastgehouden zou worden. Vul $V = Qd/(\varepsilon_0A)$ in het resultaat in: $\varepsilon_0A\,Q^2d^2/(2d^2\varepsilon_0^2A^2) = Q^2/(2\varepsilon_0A)$, het resultaat van onderdeel (a). In getallen: de lading is $Q = \varepsilon_0AV/d = 70.8$ nC, en $Q^2/(2\varepsilon_0A) = 7.08$ mN ook. Was je de batterij vergeten, dan had de stijgende energie gesuggereerd dat de platen elkaar afstoten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Wederzijdse capaciteit" points={15} mit="Problem 5">
+
+Bij $n$ geleiders, met de potentiaal nul in het oneindige, hangen de ladingen en de potentialen lineair samen:
+
+<Formula label="De capaciteitsmatrix" tex="Q_i = \sum_{j=1}^{n} C_{ij}\,V_j, \qquad i, j = 1, 2, \ldots, n" cite="mit" at="Problem 5, eq. (5.1), p. 3" />
+
+Hier is $Q_i$ de lading op geleider $i$ en $V_i$ zijn potentiaal. Collegeaantekeningen 4 komen tot deze relatie door de relatie om te keren die de potentialen in termen van de ladingen geeft,
+
+<Formula label="De potentialen in termen van de ladingen" tex="V_i = \sum_j P_{ij}\,Q_j, \qquad C = P^{-1}" cite="reading1" at="eqs. (4.15) and (4.17), pp. 4–5" />
+
+waarin de getallen $P_{ij}$ alleen afhangen van de vormen en plaatsen van de geleiders.
+
+<Part label="a" points={6}>
+
+Bewijs dat $C_{ij} = C_{ji}$.
+
+De hint van MIT: begin met alle geleiders ongeladen, zet een lading $Q_i$ op geleider $i$, en daarna een lading $Q_j$ op geleider $j$; bepaal de energie die dat kost. Doe het daarna nog eens in de omgekeerde volgorde, en vergelijk.
+
+Het vak is onze toevoeging. Geef in de eerste volgorde de arbeid die alleen de tweede stap kost: de lading $Q_j$ op geleider $j$ zetten terwijl geleider $i$ al $Q_i$ draagt en alle andere geleiders ongeladen zijn. Schrijf haar met $P_{ji}$ en $P_{jj}$.
+
+<Hint>
+
+Het is makkelijker te werken met de matrix $P_{ij}$ dan met $C_{ij}$, omdat de stappen beschreven worden door hun ladingen. Een kleine lading $dq$ vanuit het oneindige naar een geleider op potentiaal $V$ brengen kost de arbeid $V\,dq$.
+
+</Hint>
+
+<Hint>
+
+Terwijl de lading op geleider $j$ groeit van 0 tot $Q_j$, heeft zijn potentiaal twee delen: één van de lading die al op geleider $i$ zit, en die hetzelfde blijft, en één van zijn eigen lading tot dan toe, en die groeit.
+
+</Hint>
+
+<Hint>
+
+De eindtoestand is voor beide volgorden dezelfde, en elektrostatische krachten zijn conservatief. Heb je eenmaal een uitspraak over $P_{ij}$, vraag je dan af wat die betekent voor de inverse matrix.
+
+</Hint>
+
+<Answer id="p5-step" label="Arbeid van de tweede stap:" expr="Pji*Qi*Qj + Pjj*Qj^2/2"
+  vars={{ Pji: [0.5, 2], Pjj: [0.5, 2], Qi: [0.5, 2], Qj: [0.5, 2] }}
+  names={{ Pji: "P_{ji}", Pjj: "P_{jj}", Qi: "Q_i", Qj: "Q_j" }}
+  mistakes={[
+    { expr: "Pjj*Qj^2/2", hint: "Dat is de arbeid om geleider j op te laden als alle andere ongeladen zijn. Hier draagt geleider i al Q_i, en dat verhoogt de potentiaal van geleider j voordat er lading aankomt." },
+    { expr: "Pji*Qi*Qj + Pjj*Qj^2", hint: "De tweede term heeft een factor ½ nodig: het eigen deel van de potentiaal van de geleider groeit vanaf nul terwijl de lading aankomt, dus gemiddeld is het de helft van zijn eindwaarde." },
+    { expr: "Pji*Qi*Qj/2 + Pjj*Qj^2/2", hint: "De eerste term heeft geen factor ½: de potentiaal die Q_i bij geleider j maakt, is er vanaf het begin helemaal, voor elk stukje lading dat aankomt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De energie van de eindtoestand kan niet afhangen van de volgorde waarin de ladingen werden aangevoerd. Reken je de energie voor beide volgorden uit, dan krijg je twee uitdrukkingen die maar in één term verschillen.
+
+<Step title="Eerst $i$, dan $j$">
+
+Als alleen geleider $i$ geladen is, tot een hoeveelheid $q$, is zijn potentiaal $P_{ii}\,q$. De volgende $dq$ aanvoeren kost de arbeid $P_{ii}\,q\,dq$, dus de eerste stap kost $\frac12P_{ii}Q_i^2$. In de tweede stap draagt geleider $j$ de lading $q$, die groeit van 0 tot $Q_j$, en zijn potentiaal is $V_j = P_{ji}Q_i + P_{jj}\,q$. Dus
+
+<Formula label="De arbeid van de tweede stap" tex="\int_0^{Q_j}\left(P_{ji}\,Q_i + P_{jj}\,q\right)dq = P_{ji}\,Q_i\,Q_j + \frac12\,P_{jj}\,Q_j^2" cite="mit" at="Problem 5(a), pp. 3–4 (our own solution)" />
+
+en het totaal is
+
+<Formula label="De energie, eerste volgorde" tex="W = \frac12\,P_{ii}\,Q_i^2 + \frac12\,P_{jj}\,Q_j^2 + P_{ji}\,Q_i\,Q_j" cite="mit" at="Problem 5(a), pp. 3–4 (our own solution)" />
+
+(In dit onderdeel wordt niet over $i$ of $j$ gesommeerd: het zijn twee vaste geleiders.)
+
+</Step>
+
+<Step title="Eerst $j$, dan $i$">
+
+Dezelfde stappen met de twee geleiders verwisseld geven
+
+<Formula label="De energie, omgekeerde volgorde" tex="W' = \frac12\,P_{jj}\,Q_j^2 + \frac12\,P_{ii}\,Q_i^2 + P_{ij}\,Q_j\,Q_i" cite="mit" at="Problem 5(a), pp. 3–4 (our own solution)" />
+
+</Step>
+
+<Step title="Vergelijk">
+
+Beide volgorden eindigen in dezelfde toestand: dezelfde ladingen op dezelfde geleiders, en dus (de ladingen op geleiders rangschikken zich op maar één manier) hetzelfde veld. De energie van een toestand is $\frac12\varepsilon_0\int|\vec E|^2\,d^3x$, vastgelegd door het veld. Dus $W = W'$, en omdat $Q_i$ en $Q_j$ willekeurig zijn, is
+
+<Formula label="De matrix $P$ is symmetrisch" tex="P_{ij} = P_{ji}" cite="mit" at="Problem 5(a), pp. 3–4 (our own solution)" />
+
+</Step>
+
+<Step title="Van $P$ naar $C$">
+
+$C$ is de inverse van $P$, en de inverse van een symmetrische matrix is symmetrisch: de getransponeerde van $PC = 1$ geeft $C^{T}P^{T} = C^{T}P = 1$, dus $C^{T}$ is ook de inverse van $P$, en een inverse is uniek. Dus $C^{T} = C$, dat wil zeggen $C_{ij} = C_{ji}$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De concentrische schillen van onderdeel (c) zijn een voorbeeld: daar is $P_{12} = P_{21} = 1/(4\pi\varepsilon_0b)$. Het resultaat zegt iets wat niet voor de hand ligt: de potentiaal die een lading op geleider $i$ op geleider $j$ maakt, is gelijk aan de potentiaal die dezelfde lading op $j$ op $i$ zou maken, wat de twee vormen ook zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Neem nu twee geleiders die als condensator gebruikt worden: ze dragen de ladingen $Q_1 = Q$ en $Q_2 = -Q$, en de gewone capaciteit $C$ is gedefinieerd met het potentiaalverschil tussen beide,
+
+<Formula label="De gewone capaciteit" tex="Q = C\,V, \qquad V = V_1 - V_2" cite="reading1" at="eq. (4.18), p. 5" />
+
+Bepaal $C$ in termen van $C_{11}$, $C_{12}$, $C_{21}$ en $C_{22}$. Houd $C_{12}$ en $C_{21}$ in het vak als aparte letters, zoals MIT vraagt, ook al laat onderdeel (a) zien dat ze gelijk zijn.
+
+<Hint>
+
+Schrijf de relatie met de capaciteitsmatrix als twee vergelijkingen voor de twee onbekende potentialen $V_1$ en $V_2$, met $Q$ en $-Q$ links.
+
+</Hint>
+
+<Hint>
+
+Los het paar lineaire vergelijkingen op naar $V_1$ en $V_2$, en neem het verschil.
+
+</Hint>
+
+<Answer id="p5-c" label="$C =$" expr="(C11*C22 - C12*C21)/(C11 + C12 + C21 + C22)"
+  vars={{ C11: [2, 4], C22: [2.5, 4.5], C12: [-1.2, -0.4], C21: [-1.4, -0.5] }}
+  names={{ C11: "C_{11}", C12: "C_{12}", C21: "C_{21}", C22: "C_{22}" }}
+  mistakes={[
+    { expr: "C11", hint: "C₁₁ is de lading op geleider 1 per eenheid van zijn potentiaal als geleider 2 op potentiaal nul staat. Met de lading −Q op geleider 2 is zijn potentiaal in het algemeen niet nul, dus doen de andere elementen ook mee." },
+    { expr: "(C11 + C12 + C21 + C22)/(C11*C22 - C12*C21)", hint: "Dat is omgekeerd: het is (V₁ − V₂)/Q. De capaciteit is Q/(V₁ − V₂)." },
+    { expr: "(C11*C22 - C12*C21)/(C11 - C12 - C21 + C22)", hint: "Controleer de tekens als je V₂ van V₁ aftrekt met Q₂ = −Q: alle vier de elementen komen met een plusteken in de som." },
+    { expr: "-C12", hint: "Dat geldt alleen als geleider 2 geleider 1 omsluit, zoals in onderdeel (c). Voor twee geleiders in het algemeen zijn alle vier de elementen nodig." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Twee lineaire vergelijkingen, twee onbekende potentialen; de capaciteit is de lading gedeeld door hun verschil.
+
+<Step title="Los op naar de potentialen">
+
+De vergelijkingen zijn $Q = C_{11}V_1 + C_{12}V_2$ en $-Q = C_{21}V_1 + C_{22}V_2$. Met de determinant $D = C_{11}C_{22} - C_{12}C_{21}$ is
+
+<Formula label="De twee potentialen" tex="V_1 = \frac{\left(C_{22} + C_{12}\right)Q}{D}, \qquad V_2 = -\frac{\left(C_{11} + C_{21}\right)Q}{D}" cite="mit" at="Problem 5(b), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De capaciteit">
+
+<Formula label="De gewone capaciteit uit de matrix" tex="C = \frac{Q}{V_1 - V_2} = \frac{C_{11}\,C_{22} - C_{12}\,C_{21}}{C_{11} + C_{12} + C_{21} + C_{22}}" cite="mit" at="Problem 5(b), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vul de potentialen weer in de eerste vergelijking in: $C_{11}(C_{22} + C_{12}) - C_{12}(C_{11} + C_{21}) = C_{11}C_{22} - C_{12}C_{21} = D$, dus de rechterkant is $Q$. De eenheden kloppen ook: een capaciteit in het kwadraat gedeeld door een capaciteit. In termen van de andere matrix is het resultaat eenvoudiger: $V_1 - V_2 = (P_{11} - P_{12} - P_{21} + P_{22})\,Q$, dus $1/C = P_{11} - P_{12} - P_{21} + P_{22}$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Twee dunne concentrische geleidende bolschillen hebben de stralen $a$ en $b$, met $a < b$. De binnenste schil is geleider 1 en de buitenste schil geleider 2. Bepaal de matrix $C_{ij}$, en daaruit en uit onderdeel (b) de gewone capaciteit $C$. (Het blad van MIT vraagt je te vergelijken met een voorbeeld in een leerboek; vergelijk in plaats daarvan met de bolcondensator (spherical capacitor) uit de collegeaantekeningen van 8.02, die in de uitwerking wordt aangehaald.)
+
+Het getalvak is onze toevoeging: geef $C$ voor $a = 3.0$ cm en $b = 5.0$ cm.
+
+<Hint>
+
+Begin met de potentialen bij gegeven ladingen, die zijn makkelijk: een geladen schil werkt erbuiten als een puntlading in zijn middelpunt, en maakt binnen zichzelf een constante potentiaal.
+
+</Hint>
+
+<Hint>
+
+Dat geeft de matrix $P_{ij}$. Inverteer de 2 × 2-matrix om $C_{ij}$ te krijgen.
+
+</Hint>
+
+<Answer id="p5-c11" label="$C_{11} =$" expr="4*pi*eps0*a*b/(b - a)"
+  vars={{ eps0: [0.5, 2], a: [0.3, 0.8], b: [1.2, 3] }}
+  names={{ eps0: "\\varepsilon_0", a: "a", b: "b" }}
+  mistakes={[
+    { expr: "4*pi*eps0*a", hint: "Dat is de capaciteit van de binnenste schil alleen in de lege ruimte. C₁₁ is gedefinieerd met de buitenste schil aanwezig en op potentiaal nul gehouden, en die trekt meer lading naar de binnenste schil." },
+    { expr: "4*pi*eps0*b^2/(b - a)", hint: "Dat is C₂₂, het element van de buitenste schil." }
+  ]} />
+
+<Answer id="p5-c22" label="$C_{22} =$" expr="4*pi*eps0*b^2/(b - a)"
+  vars={{ eps0: [0.5, 2], a: [0.3, 0.8], b: [1.2, 3] }}
+  names={{ eps0: "\\varepsilon_0", a: "a", b: "b" }}
+  mistakes={[
+    { expr: "4*pi*eps0*a*b/(b - a)", hint: "Dat is C₁₁. De buitenste schil op eenheidspotentiaal, met de binnenste op nul, draagt lading aan haar binnenkant en aan haar buitenkant." },
+    { expr: "4*pi*eps0*b", hint: "Dat is de capaciteit van de buitenste schil alleen. Met de binnenste schil op potentiaal nul is er ook een veld in de spleet, en extra lading aan de binnenkant van de buitenste schil." }
+  ]} />
+
+<Answer id="p5-cnum" label="$C$, in picofarad:" value="8.34" tolerance="1%" calc="p5-cnum" />
+
+<Solution>
+
+**Het idee.** Bepaal $P_{ij}$ uit de potentialen van geladen schillen, inverteer de matrix, en gebruik onderdeel (b).
+
+<Step title="De matrix $P$">
+
+Een lading $Q_1$ op de binnenste schil geeft de potentiaal $Q_1/(4\pi\varepsilon_0a)$ op zichzelf en $Q_1/(4\pi\varepsilon_0b)$ bij de buitenste schil. Een lading $Q_2$ op de buitenste schil maakt binnen zichzelf geen veld, dus ze brengt beide schillen op $Q_2/(4\pi\varepsilon_0b)$. Dus
+
+<Formula label="De matrix $P$ voor twee concentrische schillen" tex="P_{11} = \frac{1}{4\pi\varepsilon_0\,a}, \qquad P_{12} = P_{21} = P_{22} = \frac{1}{4\pi\varepsilon_0\,b}" cite="mit" at="Problem 5(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Inverteer de matrix">
+
+De determinant van $P$ is $\dfrac{1}{(4\pi\varepsilon_0)^2}\left(\dfrac{1}{ab} - \dfrac{1}{b^2}\right) = \dfrac{b - a}{(4\pi\varepsilon_0)^2\,a\,b^2}$. De inverse van een 2 × 2-matrix verwisselt de diagonaalelementen, keert het teken van de andere om en deelt door de determinant:
+
+<Formula label="De capaciteitsmatrix van twee concentrische schillen" tex="C_{11} = \frac{4\pi\varepsilon_0\,a\,b}{b - a}, \qquad C_{12} = C_{21} = -\frac{4\pi\varepsilon_0\,a\,b}{b - a}, \qquad C_{22} = \frac{4\pi\varepsilon_0\,b^2}{b - a}" cite="mit" at="Problem 5(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De gewone capaciteit">
+
+In de formule van onderdeel (b) is de som van de vier elementen $C_{22} - C_{11} = 4\pi\varepsilon_0\,b$, en de determinant is $C_{11}C_{22} - C_{11}^2 = C_{11}\cdot 4\pi\varepsilon_0\,b$. Dus $C = C_{11}$:
+
+<Formula label="De bolcondensator" tex="C = 4\pi\varepsilon_0\,\frac{a\,b}{b - a}" cite="mit802-ch5" at="Section 5.2, Eq. (5.2.11), p. 7" />
+
+en dat is de bolcondensator uit de collegeaantekeningen van 8.02. Voor $a = 3.0$ cm en $b = 5.0$ cm is $ab/(b - a) = 0.075$ m en $C = 1.113\times10^{-10}\times0.075 = 8.34\times10^{-12}$ F, of 8,34 pF.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De matrix is symmetrisch, zoals onderdeel (a) eist. $C_{12} = -C_{11}$ zegt dat als de binnenste schil op een potentiaal wordt gehouden en de buitenste op nul, de buitenste schil precies de tegengestelde lading draagt: alle veldlijnen van de binnenste schil eindigen erop. En $C_{22} = C_{11} + 4\pi\varepsilon_0b$: de buitenste schil op eenheidspotentiaal draagt aan haar binnenkant de lading van de spleetcondensator, plus aan haar buitenkant de lading $4\pi\varepsilon_0b$ van een geïsoleerde bol. Voor deze stralen is $C_{22} = 13.9$ pF.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Ruimtelading, vacuümdiodes en de wet van Child en Langmuir (onze eigen opgave)" points={20} mit="Problem 6">
+
+Dit is onze eigen opgave. Het blad van MIT geeft bij deze opgave alleen een verwijzing naar een leerboek, de titel hierboven, en het advies dat in onderdeel (e) gebruikt wordt.
+
+Een vacuümdiode heeft twee platte evenwijdige metalen platen met oppervlakte $A$, op een kleine afstand $d$ van elkaar, in vacuüm. De kathode (cathode), bij $x = 0$, wordt verhit zodat er vrij elektronen uit komen, met een snelheid die je als nul kunt nemen. Ze staat op de potentiaal $V = 0$. De anode, bij $x = d$, wordt op de potentiaal $V_0 > 0$ gehouden. De elektronen (lading $-e$, massa $m$) worden naar de overkant getrokken, en na korte tijd ontstaat een stationaire toestand (steady state), waarin een stroom met grootte $I$ loopt en niets van de tijd afhangt. De spleet bevat dan een wolk bewegende elektronen, de **ruimtelading**, waarvan het eigen veld ertoe doet. De spleet is smal, dus alles hangt alleen van $x$ af: de potentiaal $V(x)$, de ladingsdichtheid $\rho(x)$, die negatief is, en de snelheid $v(x)$ van de elektronen.
+
+<Part label="a" points={2}>
+
+Welke van deze grootheden heeft in de stationaire toestand dezelfde waarde bij elke $x$ tussen de platen?
+
+<Hint>
+
+In een stationaire toestand verandert de hoeveelheid lading tussen twee willekeurige vlakken niet met de tijd. Wat zegt dat over de lading die per seconde binnenkomt en de lading die per seconde vertrekt?
+
+</Hint>
+
+<Answer id="p6-const" label="Dezelfde bij elke $x$:" choices={["de ladingsdichtheid van de elektronenwolk", "de snelheid van de elektronen", "het elektrisch veld", "de lading die per seconde een vlak passeert"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Behoud van lading in een stationaire toestand.
+
+<Step title="Lading kan zich niet ophopen">
+
+Neem de plak tussen twee vlakken $x_1$ en $x_2$. Als er per seconde meer lading binnenkwam dan er vertrok, zou de lading in de plak groeien, en dan was de toestand niet stationair. Dus passeert per seconde dezelfde lading elk vlak: de stroom $I$ is bij elke $x$ dezelfde. De elektronen versnellen onderweg, dus hun dichtheid moet afnemen om de stroom gelijk te houden; noch $v$ noch $\rho$ is constant. En omdat $\rho \neq 0$, zegt de wet van Gauss dat het veld ook met $x$ verandert.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Bepaal de snelheid van een elektron in een punt waar de potentiaal $V$ is.
+
+<Hint>
+
+Het elektron begint in rust waar $V = 0$. Zijn potentiële energie in een punt met potentiaal $V$ is zijn lading maal $V$.
+
+</Hint>
+
+<Answer id="p6-v" label="$v =$" expr="sqrt(2*e*V/m)"
+  vars={{ e: [0.5, 2], V: [0.5, 2], m: [0.5, 2] }}
+  names={{ e: "e", V: "V", m: "m" }}
+  mistakes={[
+    { expr: "sqrt(e*V/m)", hint: "Onder de wortel ontbreekt een factor 2: de kinetische energie is ½mv², met de factor ½." },
+    { expr: "2*e*V/m", hint: "Dat is v², het kwadraat van de snelheid." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Behoud van energie voor één elektron.
+
+<Step title="Energie">
+
+De potentiële energie van het elektron is $-eV$. Het begint met kinetische en potentiële energie nul, dus
+
+<Formula label="De snelheid van een elektron" tex="\frac12\,m\,v^2 - e\,V = 0 \quad\Longrightarrow\quad v = \sqrt{\frac{2\,e\,V}{m}}" cite="mit" at="Problem 6, p. 4 (our own problem)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$eV$ is een energie, en een energie gedeeld door een massa is een snelheid in het kwadraat. Bij $V = 200$ V is de snelheid $8.39\times10^6$ m/s, minder dan 3% van de lichtsnelheid, dus newtoniaanse mechanica is goed genoeg bij spanningen van deze grootte.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Leg het verband tussen de ladingsdichtheid, de stroom en de snelheid, en geef met onderdeel (b) de grootte $|\rho|$ van de ladingsdichtheid in een punt waar de potentiaal $V$ is, in termen van $I$, $A$, $e$, $m$ en $V$.
+
+<Hint>
+
+In één seconde gaan alle elektronen die binnen een afstand $v$ van een vlak zitten, door dat vlak heen. Hoeveel lading is dat, bij een vlak met oppervlakte $A$?
+
+</Hint>
+
+<Answer id="p6-rho" label="$|\rho| =$" expr="I/A*sqrt(m/(2*e*V))"
+  vars={{ I: [0.5, 2], A: [0.5, 2], e: [0.5, 2], V: [0.5, 2], m: [0.5, 2] }}
+  names={{ I: "I", A: "A", e: "e", V: "V", m: "m" }}
+  mistakes={[
+    { expr: "I/A*sqrt(2*e*V/m)", hint: "Dat vermenigvuldigt de stroom per oppervlakte-eenheid met de snelheid. Bij een vaste stroom betekenen snellere elektronen een dunnere wolk: deel door de snelheid." },
+    { expr: "I*sqrt(m/(2*e*V))", hint: "Dat is de lading per lengte-eenheid van de spleet. De ladingsdichtheid is per volume-eenheid: deel ook door de oppervlakte A." },
+    { expr: "I/A", hint: "Dat is de stroomdichtheid, de lading die per seconde en per oppervlakte-eenheid passeert. Deel door de snelheid om de lading per volume-eenheid te krijgen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Stroom is ladingsdichtheid maal snelheid maal oppervlakte.
+
+<Step title="De stroom">
+
+In een tijd $dt$ passeert de lading in een plak met dikte $v\,dt$ een vlak: $|\rho|\,A\,v\,dt$. Dus
+
+<Formula label="Stroom, dichtheid en snelheid" tex="I = |\rho|\,A\,v \quad\Longrightarrow\quad |\rho| = \frac{I}{A\,v} = \frac{I}{A}\sqrt{\frac{m}{2\,e\,V}}" cite="mit" at="Problem 6, p. 4 (our own problem)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eenheden: ampère gedeeld door vierkante meter gedeeld door meter per seconde is coulomb per kubieke meter. De wolk is het dichtst waar de elektronen het langzaamst zijn, bij de kathode, en de formule geeft bij $V = 0$ zelfs een oneindige dichtheid. Onderdeel (e) laat zien dat de totale lading in de spleet toch eindig is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+De potentiaal voldoet aan de vergelijking van Poisson (Poisson's equation), die in één dimensie luidt $d^2V/dx^2 = -\rho/\varepsilon_0$. Laat zien dat ze de vorm aanneemt
+
+<Formula label="De vergelijking voor de potentiaal in de spleet" tex="\frac{d^2V}{dx^2} = \beta\,V^{-1/2}" cite="mit" at="Problem 6, p. 4 (our own problem)" />
+
+met een constante $\beta$, en geef $\beta$.
+
+<Hint>
+
+De ladingsdichtheid is negatief, dus $-\rho = |\rho|$. Vul het resultaat van onderdeel (c) in en neem alles samen wat niet van $x$ afhangt.
+
+</Hint>
+
+<Answer id="p6-beta" label="$\beta =$" expr="I/(eps0*A)*sqrt(m/(2*e))"
+  vars={{ I: [0.5, 2], A: [0.5, 2], e: [0.5, 2], eps0: [0.5, 2], m: [0.5, 2] }}
+  names={{ I: "I", A: "A", e: "e", eps0: "\\varepsilon_0", m: "m" }}
+  mistakes={[
+    { expr: "I/A*sqrt(m/(2*e))", hint: "De ε₀ van de vergelijking van Poisson ontbreekt: de rechterkant is de ladingsdichtheid gedeeld door ε₀." },
+    { expr: "-I/(eps0*A)*sqrt(m/(2*e))", hint: "Het teken is omgekeerd. De ladingsdichtheid is negatief, dus −ρ/ε₀ is positief: de grafiek van V tegen x buigt omhoog." },
+    { expr: "I/(eps0*A)*sqrt(2*e/m)", hint: "De wortel is omgekeerd. De dichtheid is de stroom per oppervlakte-eenheid gedeeld door de snelheid, en de snelheid heeft e/m onder de wortel." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Onderdelen (b) en (c) geven de ladingsdichtheid in termen van de potentiaal zelf, dus de vergelijking van Poisson wordt een vergelijking voor $V$ alleen.
+
+<Step title="De vergelijking van Poisson">
+
+Met $-\rho = |\rho|$ uit onderdeel (c) is
+
+<Formula label="De vergelijking van Poisson met de ruimtelading" tex="\frac{d^2V}{dx^2} = \frac{|\rho|}{\varepsilon_0} = \frac{I}{\varepsilon_0A}\sqrt{\frac{m}{2\,e}}\;V^{-1/2}, \qquad \beta = \frac{I}{\varepsilon_0A}\sqrt{\frac{m}{2\,e}}" cite="mit" at="Problem 6, p. 4 (our own problem)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\beta$ is positief, dus $V(x)$ buigt omhoog: hij ligt onder de rechte lijn van een lege spleet, zoals het hoort met negatieve lading ertussen. Zonder stroom is $\beta = 0$ en is $V$ de rechte lijn $V_0x/d$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={6}>
+
+Los de vergelijking van onderdeel (d) op. Bij de kathode gelden twee voorwaarden. De eerste is $V(0) = 0$. De tweede hoort speciaal bij deze opgave: de kathode kan zoveel elektronen leveren als er gevraagd worden, en de wolk groeit tot haar eigen veld het veld aan het oppervlak van de kathode opheft, zodat $dV/dx = 0$ bij $x = 0$. (Als daar nog veld over was, zouden er nog meer elektronen uitgetrokken worden.) Men zegt dan dat de stroom door ruimtelading begrensd is (space-charge limited).
+
+Het advies van MIT voor deze stap: raad een oplossing en laat zien dat ze werkt, of zoek een eerste integraal (first integral), zoals je in de mechanica van de bewegingsvergelijking van Newton, van de tweede orde, naar de vergelijking van de eerste orde voor het behoud van energie gaat.
+
+Geef $V(x)$ in termen van $\beta$ en $x$. Geef daarna de potentiaal halverwege de spleet als fractie van $V_0$.
+
+<Hint>
+
+Om te raden: probeer een macht, $V = c\,x^p$, en vergelijk de machten van $x$ aan beide kanten van de vergelijking.
+
+</Hint>
+
+<Hint>
+
+Voor een eerste integraal: vermenigvuldig beide kanten met $dV/dx$. Elke kant is dan de afgeleide van iets naar $x$.
+
+</Hint>
+
+<Hint>
+
+De eerste integraal laat een vergelijking van de eerste orde over waarin je $V$ en $x$ kunt scheiden. Gebruik de twee voorwaarden bij de kathode om de twee integratieconstanten vast te leggen.
+
+</Hint>
+
+<Answer id="p6-vx" label="$V(x) =$" expr="(9*be/4)^(2/3)*x^(4/3)"
+  vars={{ be: [0.5, 2], x: [0.3, 2] }}
+  names={{ be: "\\beta", x: "x" }}
+  mistakes={[
+    { expr: "(9*be/4)^(2/3)*x^(2/3)", hint: "Vergelijk de machten van x: twee afgeleiden verlagen de macht p met 2, en dat moet gelijk zijn aan −p/2, de macht van V^(−1/2)." },
+    { expr: "(3*be/2)^(2/3)*x^(4/3)", hint: "De macht van x klopt, maar de constante niet. In de eerste integraal is (dV/dx)² gelijk aan 4β maal de wortel uit V; controleer die factor." },
+    { expr: "be*x^2/2", hint: "Dat lost d²V/dx² = β op, met een constante rechterkant. Hier hangt de rechterkant van V af." }
+  ]} />
+
+<Answer id="p6-half" label="$V(d/2)/V_0 =$" value="0.397" tolerance="1%" calc="p6-half" />
+
+<Solution>
+
+**Het idee.** De vergelijking heeft de vorm van de wet van Newton voor een "plaats" $V$ op "tijdstip" $x$, met een kracht die alleen van de plaats afhangt. Vermenigvuldigen met de "snelheid" $dV/dx$ geeft haar energievergelijking.
+
+<Step title="De eerste integraal">
+
+Vermenigvuldig met $dV/dx$. De linkerkant wordt de afgeleide van $\frac12(dV/dx)^2$ en de rechterkant de afgeleide van $2\beta V^{1/2}$:
+
+<Formula label="De eerste integraal" tex="\frac{d}{dx}\left[\frac12\left(\frac{dV}{dx}\right)^2\right] = \frac{d}{dx}\left[2\,\beta\,V^{1/2}\right] \quad\Longrightarrow\quad \frac12\left(\frac{dV}{dx}\right)^2 = 2\,\beta\,V^{1/2}" cite="mit" at="Problem 6, p. 4 (our own problem)" />
+
+De integratieconstante is nul, omdat zowel $V$ als $dV/dx$ bij de kathode nul zijn.
+
+</Step>
+
+<Step title="Scheid en integreer">
+
+Neem de positieve wortel (de potentiaal stijgt naar de anode toe): $dV/dx = 2\beta^{1/2}V^{1/4}$. Dan
+
+<Formula label="De tweede integratie" tex="\int_0^V u^{-1/4}\,du = 2\,\beta^{1/2}\,x \quad\Longrightarrow\quad \frac43\,V^{3/4} = 2\,\beta^{1/2}\,x" cite="mit" at="Problem 6, p. 4 (our own problem)" />
+
+waarin $u$ de integratievariabele is, en de ondergrens $V(0) = 0$ gebruikt. Oplossen naar $V$ geeft
+
+<Formula label="De potentiaal in de spleet" tex="V(x) = \left(\frac{9\,\beta}{4}\right)^{2/3} x^{4/3}" cite="mit" at="Problem 6, p. 4 (our own problem)" />
+
+</Step>
+
+<Step title="In termen van de anodespanning">
+
+Bij $x = d$ is de potentiaal $V_0$, dus $V_0 = (9\beta/4)^{2/3}d^{4/3}$ en
+
+<Formula label="De potentiaal in termen van de anodespanning" tex="V(x) = V_0\left(\frac{x}{d}\right)^{4/3}" cite="mit" at="Problem 6, p. 4 (our own problem)" />
+
+Halverwege is $V = V_0\times 0.5^{4/3} = 0.397\,V_0$, minder dan de helft bij een lege spleet.
+
+<Plot variable="x" domain={[0, 1]} range={[0, 1]} xLabel="x / d" yLabel="V / V₀"
+  curves={[
+    { expr: "x^(4/3)", label: "met ruimtelading" },
+    { expr: "x", label: "lege spleet", dash: true }
+  ]}
+  points={[{ x: 0.5, y: 0.397 }]}
+  caption="Berekend uit $V/V_0 = (x/d)^{4/3}$ (doorgetrokken) en uit de rechte lijn $V/V_0 = x/d$ van een spleet zonder lading (gestreept). De ruimtelading verlaagt de potentiaal overal in de spleet; de stip markeert 0,397 in het midden. De doorgetrokken kromme begint met helling nul: geen veld bij de kathode." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Vul het resultaat weer in de vergelijking van onderdeel (d) in. Twee afgeleiden van $x^{4/3}$ geven $\frac43\cdot\frac13\,x^{-2/3} = \frac49x^{-2/3}$, dus de linkerkant is $\frac49\left(\frac{9\beta}{4}\right)^{2/3}x^{-2/3}$. De rechterkant is $\beta\left(\frac{9\beta}{4}\right)^{-1/3}x^{-2/3}$. Hun verhouding is $\frac49\cdot\frac{9\beta}{4}\cdot\frac1\beta = 1$. Raden met $V = c\,x^p$ geeft hetzelfde: de machten geven $p - 2 = -p/2$, dus $p = \frac43$. De ladingsdichtheid is evenredig met $V^{-1/2}$, dat wil zeggen met $x^{-2/3}$: oneindig bij de kathode, maar haar integraal over $x$ vanaf 0 is eindig, zoals onderdeel (c) beloofde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="f" points={4}>
+
+Laat zien dat de stroom evenredig is met de macht 3/2 van de spanning,
+
+<Formula label="De wet van Child en Langmuir" tex="I = K\,V_0^{3/2}" cite="mit" at="Problem 6, p. 4 (our own problem; the name of the law is in MIT's title)" />
+
+en geef de constante $K$ in termen van $\varepsilon_0$, $A$, $d$, $e$ en $m$. Geef daarna de stroom bij platen met oppervlakte 2,0 cm², op 4,0 mm van elkaar, met 200 V ertussen. Gebruik $e = 1.602\times10^{-19}$ C en $m = 9.109\times10^{-31}$ kg (CODATA 2018, afgerond).
+
+<Hint>
+
+Onderdeel (e) gaf twee uitdrukkingen voor $V(x)$. Stel je ze gelijk bij $x = d$, dan ligt $\beta$ vast in termen van $V_0$ en $d$, en onderdeel (d) verbindt $\beta$ met de stroom.
+
+</Hint>
+
+<Answer id="p6-k" label="$K =$" expr="4*eps0*A/(9*d^2)*sqrt(2*e/m)"
+  vars={{ eps0: [0.5, 2], A: [0.5, 2], d: [0.5, 2], e: [0.5, 2], m: [0.5, 2] }}
+  names={{ eps0: "\\varepsilon_0", A: "A", d: "d", e: "e", m: "m" }}
+  mistakes={[
+    { expr: "4*eps0*A/(9*d^2)*sqrt(m/(2*e))", hint: "De wortel is omgekeerd. Lichtere deeltjes bewegen sneller en dragen meer stroom, dus de massa hoort in de noemer." },
+    { expr: "4*eps0*A/(9*d)*sqrt(2*e/m)", hint: "Controleer de macht van d: β is gelijk aan (4/9)·V₀^(3/2)/d², met d in het kwadraat." },
+    { expr: "9*eps0*A/(4*d^2)*sqrt(2*e/m)", hint: "De factor 9/4 is omgekeerd: uit V₀ = (9β/4)^(2/3)·d^(4/3) volgt dat β 4/9 is van V₀^(3/2)/d²." }
+  ]} />
+
+<Answer id="p6-inum" label="$I$, in milliampère:" value="82.5" tolerance="1%" calc="p6-inum" />
+
+<Solution>
+
+**Het idee.** De voorwaarde bij de anode verbindt $\beta$, en daarmee de stroom, met de spanning.
+
+<Step title="Van $\beta$ naar de stroom">
+
+Uit onderdeel (e) volgt $(9\beta/4)^{2/3}d^{4/3} = V_0$, dus $\beta = \frac49V_0^{3/2}/d^2$. Uit onderdeel (d) volgt $I = \varepsilon_0A\,\beta\sqrt{2e/m}$. Dus
+
+<Formula label="De stroom door de diode" tex="I = \frac{4\,\varepsilon_0\,A}{9\,d^2}\sqrt{\frac{2\,e}{m}}\;V_0^{3/2}, \qquad K = \frac{4\,\varepsilon_0\,A}{9\,d^2}\sqrt{\frac{2\,e}{m}}" cite="mit" at="Problem 6, p. 4 (our own problem)" />
+
+</Step>
+
+<Step title="Het getal">
+
+$\sqrt{2e/m} = \sqrt{3.518\times10^{11}} = 5.931\times10^5$ in SI-eenheden. Dan is $K = 4\times8.854\times10^{-12}\times2.0\times10^{-4}/(9\times0.0040^2)\times5.931\times10^5 = 2.917\times10^{-5}$ A/V$^{3/2}$. Met $200^{3/2} = 2828$ is de stroom $I = 0.0825$ A, of 82,5 mA.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De diode volgt de wet van Ohm (Ohm's law) niet: de spanning verdubbelen vermenigvuldigt de stroom met $2^{3/2} = 2.83$, niet met 2. De reden staat in onderdelen (b) en (c): een hogere spanning maakt de elektronen sneller en laat de spleet er ook meer van bevatten. Een tweede controle gebruikt de wet van Gauss. De totale lading in de spleet is $-\varepsilon_0A$ maal het verschil van $dV/dx$ tussen anode en kathode, en $dV/dx$ bij de anode is $\frac43V_0/d$. De wolk bevat dus de lading $-\frac43\varepsilon_0AV_0/d$, een eindige hoeveelheid, en het veld bij de anode is 4/3 van het veld van de lege spleet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 7
+
+<Exercise id="p7" title="De laplaciaan van $1/r$ in de taal van distributies" points={20} mit="Problem 7" optional>
+
+Deze opgave is op het blad van MIT een bonusopgave. Ze heeft een lange inleiding, omdat de aanpak in het college behandeld werd en niet in het leerboek van de cursus. Hier is die inleiding in het kort.
+
+**Het probleem met limieten.** In Opgave 5 van [Opgavenset 1](/courses/8-07/8-07-problem-set-1) werd de functie $1/r$ gladgemaakt tot $1/\sqrt{r^2 + a^2}$, en werd van $g_a(r) \equiv -\nabla^2\left(1/(4\pi\sqrt{r^2 + a^2})\right)$ aangetoond dat haar integraal over de hele ruimte 1 is voor elke $a > 0$, en dat ze in elke $r \neq 0$ naar nul gaat als $a \to 0$. Dat is de intuïtie achter
+
+<Formula label="De relatie die precies gemaakt moet worden" tex="-\nabla^2\,\frac{1}{4\pi r} = \delta^3(\vec r)" cite="mit" at="Problem 7, eq. (7.1), p. 4" />
+
+Maar de volgorde van de limieten doet ertoe. Eerst integreren en dan $a \to 0$ nemen geeft 1. Eerst de limiet nemen geeft een functie die overal nul is behalve in één punt, en de integraal van zo'n functie, als oppervlakte onder een kromme, is nul. Dus $g_a$ gaat niet naar een functie die zich als een deltafunctie gedraagt: geen gewone functie doet dat. Je moet eerst integreren en daarna de limiet nemen.
+
+**Distributies.** Wiskundigen behandelen de deltafunctie daarom als een **distributie** (distribution), of gegeneraliseerde functie (generalized function). Wat gegeneraliseerd wordt, is het integreren. Een gewone integraal $\int_{-\infty}^{\infty}f(x)\,dx$ maakt van een functie $f$ een getal, en dat doet ze lineair. Een distributie is elk lineair voorschrift dat van elke gladde **testfunctie** (test function) $f(x)$ een getal maakt; van de testfuncties wordt ook geëist dat ze bij grote $|x|$ snel afnemen. De deltafunctie is het voorschrift dat de waarde van de testfunctie in één punt geeft:
+
+<Formula label="De deltafunctie als voorschrift" tex="\int f(x)\,\delta(x - x_0)\,dx \equiv f(x_0)" cite="mit" at="Problem 7, eq. (7.6), p. 5" />
+
+Het integraalteken is hier geen oppervlakte onder een kromme. Het is alleen een manier om het voorschrift op te schrijven.
+
+**Afgeleiden.** De afgeleide van een distributie is zo gedefinieerd dat partiële integratie (integration by parts) blijft werken. Er zijn geen randtermen, omdat de testfunctie ver weg snel genoeg verdwijnt:
+
+<Formula label="De afgeleide van de deltafunctie" tex="\int f(x)\,\frac{d}{dx}\delta(x - x_0)\,dx \equiv -\int\frac{df}{dx}\,\delta(x - x_0)\,dx = -\frac{df}{dx}(x_0)" cite="mit" at="Problem 7, eq. (7.7), p. 6" />
+
+**De functie 1/r als distributie.** Als functie is $\nabla^2(1/r)$ niet gedefinieerd bij $r = 0$, waar $1/r$ niet differentieerbaar is. Maar $1/r$ zelf is een prima distributie: het voorschrift dat een testfunctie $f(\vec r)$ afbeeldt op de gewone integraal $\int f(\vec r)\,(1/r)\,d^3x$, die convergeert omdat $d^3x/r = r\,dr\,\sin\theta\,d\theta\,d\phi$. Haar laplaciaan wordt dan gedefinieerd door de twee afgeleiden naar de testfunctie over te brengen, met twee keer partiële integratie:
+
+<Formula label="De laplaciaan van $1/r$ als distributie" tex="\int f(\vec r)\,\nabla^2\!\left(\frac1r\right)d^3x \;\equiv\; -\int\partial_i f(\vec r)\;\partial_i\!\left(\frac1r\right)d^3x \;\equiv\; \int\nabla^2 f(\vec r)\,\left(\frac1r\right)d^3x" cite="mit" at="Problem 7, eqs. (7.10a) to (7.10c), p. 6" />
+
+De laatste vorm is een gewone integraal. Ze definieert een getal voor elke testfunctie, dat MIT $F[f]$ noemt; de vierkante haken zeggen dat $F$ een functionaal (functional) is, een functie van een functie:
+
+<Formula label="De functionaal $F$" tex="F[f] \equiv \int\nabla^2 f(\vec r)\,\left(\frac1r\right)d^3x" cite="mit" at="Problem 7, eq. (7.11), p. 6" />
+
+<Part label="a" points={12}>
+
+Bereken $F[f]$ voor een willekeurige gladde testfunctie die bij grote $r$ snel afneemt, en laat zien dat
+
+<Formula label="De waarde van de functionaal" tex="F[f] = -4\pi\,f(\vec 0)" cite="mit" at="Problem 7(a), eq. (7.12), p. 7" />
+
+Omdat de driedimensionale deltafunctie het voorschrift $\int f(\vec r)\,\delta^3(\vec r)\,d^3x = f(\vec 0)$ is, is dit hetzelfde als
+
+<Formula label="De laplaciaan van $1/r$" tex="\nabla^2\!\left(\frac1r\right) = -4\pi\,\delta^3(\vec r)" cite="mit" at="Problem 7(a), eq. (7.14), p. 7" />
+
+in de zin van distributies.
+
+De hint van MIT: hoewel de laatste vorm hierboven de definitie is, belet niets je om één keer partieel te integreren, terug naar de middelste vorm met één afgeleide op elke factor. Schrijf die integraal in bolcoördinaten.
+
+Het vak is onze toevoeging: geef $F[f]$ voor de testfunctie $f = 3\,e^{-r^2/b^2}$, met $b$ een constante lengte.
+
+<Hint>
+
+In de middelste vorm heb je $\partial_i(1/r)$ nodig, de gradiënt van $1/r$. Die wijst langs $\hat r$. Wat pikt zijn inproduct met $\nabla f$ eruit?
+
+</Hint>
+
+<Hint>
+
+De integraal is die van Opgave 1(c), met de bovengrens in het oneindige. Het volume-element levert precies de factor die de gradiënt van $1/r$ mist.
+
+</Hint>
+
+<Hint>
+
+Om zorgvuldig te zijn met het punt $r = 0$: integreer partieel over het gebied $r > \epsilon$ en laat zien dat de oppervlakteterm op de kleine bol met $\epsilon$ naar nul gaat.
+
+</Hint>
+
+<Answer id="p7-f" label="$F[f]$ voor $f = 3\,e^{-r^2/b^2}$:" value="-37.7" tolerance="1%" calc="p7-f" />
+
+<Solution>
+
+**Het idee.** Eén keer partieel integreren geeft een integrand die een totale afgeleide naar $r$ is, net als in Opgave 1(c); het enige wat overblijft is de waarde van $f$ in de oorsprong.
+
+<Step title="Terug naar de middelste vorm, met zorg">
+
+$F[f]$ is een gewone convergente integraal, dus ze is de limiet van de integraal over $r > \epsilon$. Op dat gebied is alles glad, en met de identiteit van Opgave 1(b) met $g = 1/r$ is
+
+<Formula label="Eén keer partieel integreren" tex="\int_{r>\epsilon}\frac1r\,\nabla^2 f\,d^3x = \int_{r>\epsilon}\nabla\cdot\left(\frac1r\,\nabla f\right)d^3x - \int_{r>\epsilon}\nabla\!\left(\frac1r\right)\cdot\nabla f\,d^3x" cite="mit" at="Problem 7(a), p. 7 (our own solution)" />
+
+De eerste integraal rechts is een oppervlakteterm. In het oneindige verdwijnt hij omdat $f$ snel afneemt. Op de kleine bol is hij hoogstens $(1/\epsilon)\cdot4\pi\epsilon^2\cdot|\nabla f|_{\max}$, en dat gaat met $\epsilon$ naar nul.
+
+</Step>
+
+<Step title="Bolcoördinaten">
+
+Met $\nabla(1/r) = -\hat r/r^2$ en $d^3x = r^2\,dr\,\sin\theta\,d\theta\,d\phi$ is
+
+<Formula label="De integraal die overblijft" tex="-\int_{r>\epsilon}\nabla\!\left(\frac1r\right)\cdot\nabla f\,d^3x = \int\sin\theta\,d\theta\,d\phi\int_\epsilon^\infty\frac{\partial f}{\partial r}\,dr = -\int\sin\theta\,d\theta\,d\phi\;f(\epsilon, \theta, \phi)" cite="mit" at="Problem 7(a), p. 7 (our own solution)" />
+
+omdat $f$ in het oneindige verdwijnt. Als $\epsilon \to 0$, gaat $f(\epsilon, \theta, \phi) \to f(\vec 0)$ in elke richting, en de integraal over de hoeken geeft $4\pi$. Dus $F[f] = -4\pi f(\vec 0)$.
+
+</Step>
+
+<Step title="Het vak, en een controle">
+
+Voor $f = 3e^{-r^2/b^2}$ is $f(\vec 0) = 3$ en $F = -12\pi = -37.7$, wat $b$ ook is. Controleer het met de definitie. Voor een functie van alleen $r$ is $\nabla^2f = f'' + 2f'/r$, en dat is hier $3\left(4r^2/b^4 - 6/b^2\right)e^{-r^2/b^2}$. Dan
+
+<Formula label="De functionaal voor een Gaussische functie, direct" tex="F = \int_0^\infty 3\left(\frac{4r^2}{b^4} - \frac{6}{b^2}\right)e^{-r^2/b^2}\,\frac1r\,4\pi r^2\,dr = 12\pi\left(\frac{4}{b^4}\cdot\frac{b^4}{2} - \frac{6}{b^2}\cdot\frac{b^2}{2}\right) = 12\pi\,(2 - 3) = -12\pi" cite="mit" at="Problem 7(a), p. 7 (our own addition)" />
+
+met $\int_0^\infty r^3e^{-r^2/b^2}dr = b^4/2$ en $\int_0^\infty r\,e^{-r^2/b^2}dr = b^2/2$. De gewone integraal voelt de hele functie, en toch hangt haar waarde alleen van $f(\vec 0)$ af: dat is wat het betekent dat $\nabla^2(1/r)$ een deltafunctie is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Bereken in de taal van distributies $\nabla^2\ln r$ in twee dimensies, waarin $r = \sqrt{x^2 + y^2}$. (Opgave 6(d) van [Opgavenset 1](/courses/8-07/8-07-problem-set-1) vond het antwoord langs een andere weg.)
+
+Het vak is onze toevoeging: het resultaat heeft de vorm $\nabla^2\ln r = c\,\delta^2(\vec r)$; geef het getal $c$.
+
+<Hint>
+
+Definieer de functionaal op dezelfde manier, met de twee afgeleiden op een testfunctie $f(x, y)$ en met $d^2x = r\,dr\,d\phi$ in poolcoördinaten. Is de integraal van $\ln r$ maal een gladde functie eindig in de buurt van $r = 0$?
+
+</Hint>
+
+<Hint>
+
+Integreer één keer partieel, zoals in onderdeel (a). De gradiënt van $\ln r$ is $\hat r/r$, en het oppervlakte-element bevat een factor $r$.
+
+</Hint>
+
+<Answer id="p7-c" label="$c =$" value="6.28" tolerance="1%" calc="p7-c" />
+
+<Solution>
+
+**Het idee.** Dezelfde stappen als in onderdeel (a), één dimensie lager: $\ln r$ neemt de plaats in van $1/r$, en een cirkel die van de bol.
+
+<Step title="De definitie">
+
+$\ln r$ is in twee dimensies een goede distributie: $\int f\,\ln r\;r\,dr\,d\phi$ convergeert bij $r = 0$, omdat daar $r\ln r \to 0$. Haar laplaciaan is het voorschrift
+
+<Formula label="De laplaciaan van $\ln r$ als distributie" tex="\int f\,\nabla^2\ln r\;d^2x \;\equiv\; \int\nabla^2 f\;\ln r\;d^2x" cite="mit" at="Problem 7(b), p. 7 (our own solution)" />
+
+</Step>
+
+<Step title="Eén keer partieel integreren">
+
+Op het gebied $r > \epsilon$ is $\int\ln r\,\nabla^2 f\,d^2x = \int\nabla\cdot(\ln r\,\nabla f)\,d^2x - \int\nabla\ln r\cdot\nabla f\,d^2x$. De eerste term is een randterm. Ver weg verdwijnt hij; op de kleine cirkel is hij hoogstens $|\ln\epsilon|\cdot2\pi\epsilon\cdot|\nabla f|_{\max}$, en dat gaat met $\epsilon$ naar nul. In de tweede is $\nabla\ln r = \hat r/r$:
+
+<Formula label="De integraal die overblijft, in twee dimensies" tex="-\int_{r>\epsilon}\frac1r\,\frac{\partial f}{\partial r}\;r\,dr\,d\phi = -\int_0^{2\pi}d\phi\int_\epsilon^\infty\frac{\partial f}{\partial r}\,dr = \int_0^{2\pi}f(\epsilon, \phi)\,d\phi \;\to\; 2\pi\,f(\vec 0)" cite="mit" at="Problem 7(b), p. 7 (our own solution)" />
+
+</Step>
+
+<Step title="Het resultaat">
+
+Het voorschrift beeldt elke testfunctie af op $2\pi$ maal haar waarde in de oorsprong, dus
+
+<Formula label="De laplaciaan van $\ln r$ in twee dimensies" tex="\nabla^2\ln r = 2\pi\,\delta^2(\vec r)" cite="mit" at="Problem 7(b), p. 7 (our own solution)" />
+
+en $c = 2\pi = 6.28$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Probeer $f = e^{-r^2}$, waarvoor $f(\vec 0) = 1$. In twee dimensies is $\nabla^2f = f'' + f'/r = (4r^2 - 4)e^{-r^2}$, en $\int_0^\infty(4r^2 - 4)e^{-r^2}\ln r\;2\pi r\,dr = 2\pi$, zoals een numerieke integratie bevestigt (die geeft 6,2832). Het resultaat klopt ook met Opgavenset 1, en met de elektrostatica: $-\ln r/(2\pi\varepsilon_0)$ maal $\lambda$ is de potentiaal van een lijnlading met $\lambda$ per lengte-eenheid, en zijn laplaciaan moet $-\lambda\,\delta^2(\vec r)/\varepsilon_0$ zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

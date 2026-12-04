@@ -1,0 +1,50 @@
+Reviewer: Claude Opus 5.5. Pair: content/year-4/8.07/8-07-problem-set-2.mdx / content-nl/year-4/8.07/8-07-problem-set-2.mdx.
+
+I first checked, part by part, that every Dutch statement asks exactly what its answer box checks. All 32 boxes (p1-why, p1-rho, p1-avg, p2-e, p2-dv, p2-c, p2-num, p2-pct, p3-ein, p3-vin, p3-w, p3-wnum, p3-out, p4-fq, p4-batt, p4-fv, p4-num, p5-step, p5-c, p5-c11, p5-c22, p5-cnum, p6-const, p6-v, p6-rho, p6-beta, p6-vx, p6-half, p6-k, p6-inum, p7-f, p7-c) keep id, value, tolerance, scale, expr, vars, names, choice order, answer index and listed mistakes; the unit words in the labels are Dutch ("in volt", "in pF/m", "in procent", "in microjoule", "in millinewton", "in picofarad", "in milliampère"). In p4-batt the subject "de opgeslagen energie" moved from the label into the four choices; order and truth of the choices are unchanged. The statements ask the same quantity, sign and form: 2(b) $V(a) - V(b)$ positive, 2(d) the excess in per cent with $A$ the inner cylinder's area, 3(a) the radial component inside, 3(d) the fraction outside, 5(a) the second step only with $P_{ji}$ and $P_{jj}$, 5(b) $C_{12}$ and $C_{21}$ kept apart, 6(c) $|\rho|$, 7(a) $F[f]$ for the Gaussian. Hints, solutions and mistake notes say what the English says. Then the language, paragraph by paragraph: frontmatter, the two introduction paragraphs, "Zo geef je antwoord", all seven exercises, every Formula label, Step title, both Plots and their captions. `\text{all space}` stays English (settled); `\text{ voor }`, `\text{als }` are translated; `dW_{\text{battery}}`, `W_{\text{in}}`, `W_{\text{out}}` are subscript labels. Numbers in prose use the decimal comma; numbers inside maths keep the point (settled).
+
+parity.py: OK. plain-maths.mts (English and Dutch): 0 plain-text formulas, 0 TeX errors. No English maths left as plain text in Formula labels, captions or Step/Exercise titles.
+
+spotcheck.py hits, judged:
+- bracket "eerste integraal (first integral)" not at first use: the earlier "de eerste integraal, die over het veld" in 3(d) means "the first of the two integrals", a different sense: false positive.
+- lines 761, 783, 808, 876 "zijn potentiaal" after "de lading op geleider ...": "zijn" refers to "geleider": correct.
+- line 328 label "Capaciteit per meter, in pF/m:" with 'm': the unit: false positive.
+
+The translator's open questions:
+- (2) "de anti-klonterigheidsoperator", "de klont", "de klonterigheid": accepted. A lump in a pudding is "een klont" in Dutch, so Guth's picture survives, and "klonterigheid" is already in TERMEN ("de kosmische klonterigheid"). Add the three to the 8.07 section.
+- (3) "gelijkmatige ladingsdichtheid" / "gelijkmatig geladen bol" for uniform charge, "homogeen veld" for a uniform field: accepted; it matches 8.07 Set 1 and the 8.02 pages.
+- (4) Not used on this page.
+- Terms chosen: "de ruimtelading", "de vacuümdiode", "de wet van Child en Langmuir", "door ruimtelading begrensd", "de stationaire toestand", "de kathode / anode", "de anodespanning", "de distributie", "de gegeneraliseerde functie", "de testfunctie", "de functionaal", "het voorschrift", "de gewichtsfunctie", "de wederzijdse capaciteit", "de cilindercondensator", "het Gaussoppervlak / de Gaussbol", "de plak", "de spleetcondensator", "ongeveer de zwaartekracht op 0,7 g" (decision 24): all good.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Introduction, second paragraph: "over het onderwerp dat de titel van MIT noemt (ruimtelading (space charge) in een vacuümdiode (vacuum diode) en de wet van Child en Langmuir (Child–Langmuir law)), met de punten van MIT" | minor | Three English-term brackets inside a bracketed aside, ending in a stacked "law))" (orchestrator rule). | "over het onderwerp dat de titel van MIT noemt: ruimtelading (space charge) in een vacuümdiode (vacuum diode) en de wet van Child en Langmuir (Child–Langmuir law). Hij krijgt de punten van MIT." |
+| 2 | Zo geef je antwoord, last paragraph: "wordt gesommeerd (de sommatieconventie (summation convention))" | minor | Nested brackets. | "en over een index die twee keer in één term voorkomt, wordt gesommeerd: dat is de sommatieconventie (summation convention)." |
+| 3 | Zo geef je antwoord, second paragraph: "Onderdelen die je iets laten zien, hebben geen vak" | minor | Reads first as "parts that show you something"; the English means parts that ask you to show something (the paragraph above says it correctly: "vragen je iets te laten zien"). | "Onderdelen die vragen iets aan te tonen, hebben geen vak, of alleen een klein vak" |
+| 4 | Several first uses without the English bracket: "de deltafunctie" in the introduction (bracket only in Problem 7); "de capaciteitsmatrix" (link text in the introduction, then 5(b) hint; no bracket anywhere); "een ladingsverdeling" (link text, then 3(c)); "het potentiaalverschil" (2(b)); "de geleider" (2(a) hint area, "Binnen de binnenste cilinder is het veld nul (een geleider)") | minor | STIJL §2: every subject term gets its bracket at its first use, after link text where the first use is a link. | "... en Opgave 7 komt terug op de deltafunctie (delta function) van Opgavenset 1"; "[virtuele arbeid en de capaciteitsmatrix](...) (virtual work, capacitance matrix)"; "het potentiaalverschil (potential difference) tussen de buitenste schil en de binnenste cilinder"; drop the later "(delta function)" in Problem 7. |
+| 5 | 2(c): "Bepaal de capaciteit (capacitance) van deze condensator (capacitor) ..., en haar capaciteit per lengte-eenheid" | minor | Pronoun gender: "de condensator" is masculine. | "en zijn capaciteit per lengte-eenheid" |
+| 6 | Other pronouns: 1(a) Step "De oorsprong": "onderdeel (b) laat zien dat zijn integrand" (de volume-integraal); 1(c) Step "Het stuk met de gradiënten": "Omdat $g = 1/r - 1/R$, is zijn gradiënt" (the hint above says "haar gradiënt" for "De functie $g$"); 6(d) check: "dus $V(x)$ buigt omhoog: het ligt onder de rechte lijn" (de potentiaal); 7(a) first hint: "Die wijst langs $\hat r$. Wat pikt haar inproduct ... eruit?" (de gradiënt); 7(b) check: "en haar laplaciaan moet ..." (de potentiaal) | minor | Pronoun gender: de integraal and de functie take "haar"; de gradiënt and de potentiaal take "zijn/hij". | "dat de integrand ervan"; "is haar gradiënt"; "hij ligt onder de rechte lijn"; "Wat pikt zijn inproduct met $\nabla f$ eruit?"; "en zijn laplaciaan moet" |
+| 7 | Problem 6 statement: "De anode (anode), bij $x = d$" | minor | Bracket with the same word in both languages (orchestrator rule). | "De anode, bij $x = d$" |
+| 8 | 2(b): "De binnenste cilinder staat op de hoogste potentiaal"; Step "De lijnintegraal": "de schil staat op de laagste potentiaal" | minor | Of two conductors Dutch uses the comparative. | "staat op de hogere potentiaal"; "staat op de lagere potentiaal" |
+| 9 | 5(b) Step title: "Los de potentialen op" | minor | "iets oplossen" of a quantity reads as "dissolve"; the page elsewhere says "oplossen naar". | "Los op naar de potentialen" |
+| 10 | 6(b) first mistake note: "de kinetische energie is ½mv², met een half" | minor | "met een half" is not idiomatic. | "de kinetische energie is ½mv², met de factor ½" |
+| 11 | 6(c) hint: "In één seconde passeren de elektronen binnen een afstand $v$ van een vlak dat vlak." | minor | "van een vlak dat vlak" is hard to parse ("vlak" is also an adjective). | "In één seconde gaan alle elektronen die binnen een afstand $v$ van een vlak zitten, door dat vlak heen." |
+| 12 | 6(e): "zoals je in de mechanica van de tweedeordebewegingsvergelijking van Newton naar de eersteordevergelijking van het behoud van energie gaat"; third hint: "laat een eersteordevergelijking over" | minor | The long compounds are hard to read. | "zoals je in de mechanica van de bewegingsvergelijking van Newton, van de tweede orde, naar de vergelijking van de eerste orde voor het behoud van energie gaat"; "laat een vergelijking van de eerste orde over" |
+
+Overall: every answer box, value, expression and mistake note is intact and every statement asks what its box checks; hints, solutions and the long Problem 7 introduction are faithful and correct physics and maths. The findings are language only: brackets inside asides and missing at first use, several pronoun genders, and a few stiff or ambiguous phrasings.
+
+## Resolution (2026-12-04, by the translator)
+
+1. Introduction: the aside is now "... de titel van MIT noemt: ruimtelading (space charge) in een vacuümdiode (vacuum diode) en de wet van Child en Langmuir (Child–Langmuir law). Hij krijgt de punten van MIT."
+2. "wordt gesommeerd: dat is de sommatieconventie (summation convention);".
+3. "Onderdelen die vragen iets aan te tonen, hebben geen vak, of alleen een klein vak".
+4. Brackets added at first use: "de deltafunctie (delta function)" in the introduction (the later one in Problem 7 dropped); "(virtual work, capacitance matrix)" after the link; "(charge distribution)" after the link "de energie van een ladingsverdeling"; "het potentiaalverschil (potential difference)" in 2(b); "Binnen de binnenste cilinder, een geleider (conductor), is het veld nul" (taken out of the bracketed aside).
+5. 2(c): "en zijn capaciteit per lengte-eenheid".
+6. Pronouns: "dat de integrand ervan"; "is haar gradiënt"; "hij ligt onder de rechte lijn"; "Wat pikt zijn inproduct met $\nabla f$ eruit?"; "en zijn laplaciaan moet".
+7. "De anode, bij $x = d$".
+8. "op de hogere potentiaal" / "op de lagere potentiaal".
+9. Step title: "Los op naar de potentialen".
+10. Mistake note: "met de factor ½".
+11. 6(c) hint: "In één seconde gaan alle elektronen die binnen een afstand $v$ van een vlak zitten, door dat vlak heen."
+12. 6(e): "van de bewegingsvergelijking van Newton, van de tweede orde, naar de vergelijking van de eerste orde voor het behoud van energie"; third hint: "laat een vergelijking van de eerste orde over".
+
+parity.py: OK. spotcheck.py: only the hits judged false positive or correct above. plain-maths.mts: 0. Control characters: 0. translatedFrom matches nl:hash. status: draft.

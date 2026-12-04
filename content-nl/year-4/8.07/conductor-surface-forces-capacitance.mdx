@@ -1,0 +1,193 @@
+---
+translatedFrom: "7895f40e1b73"
+status: reviewed
+title: "Geleiders: krachten op het oppervlak en de capaciteitsmatrix"
+summary: "De kracht naar buiten op het oppervlak van een geleider volgt uit virtuele arbeid: laat een geladen bol groeien met dR, en de afname van zijn veldenergie moet gelijk zijn aan de arbeid die het veld op het oppervlak verricht. Het resultaat is een druk P = σ²/(2ε₀) = ½σE_out, de helft van wat het volle veld buiten zou geven, omdat de ladingslaag zit waar het veld van nul tot E_out stijgt en er gemiddeld de helft van voelt. Bij N geleiders maakt de lineariteit van de elektrostatica elke potentiaal een lineaire combinatie van de ladingen, Vᵢ = Σⱼ Pᵢⱼ Qⱼ; de inverse matrix C = P⁻¹ is de capaciteitsmatrix, en een gewone condensator, twee geleiders met ladingen ±Q, heeft Q = CV met V het potentiaalverschil."
+quiz:
+  - question: "Een geleider draagt de oppervlakteladingsdichtheid $\\sigma$, en het veld vlak erbuiten is $\\vec E_{\\text{out}} = (\\sigma/\\varepsilon_0)\\hat n$. Wat is de elektrische kracht per oppervlakte-eenheid op het oppervlak?"
+    choices: ["$\\sigma\\vec E_{\\text{out}}$, naar buiten", "Nul, omdat het veld binnen een geleider nul is", "$\\frac12\\sigma\\vec E_{\\text{out}}$, naar buiten", "$\\frac12\\sigma\\vec E_{\\text{out}}$, naar binnen"]
+    explanation: "De lading voelt het gemiddelde van het veld buiten en het nulveld binnen, dus de kracht per oppervlakte-eenheid is $\\frac12\\sigma\\vec E_{\\text{out}} = (\\sigma^2/2\\varepsilon_0)\\hat n$. Ze wijst altijd naar buiten, wat het teken van $\\sigma$ ook is: de ladingen stoten elkaar af en trekken het oppervlak naar buiten."
+  - question: "Vlak buiten een metalen oppervlak is het elektrisch veld 2,0 MV/m. Hoe groot is de elektrostatische druk naar buiten op het oppervlak?"
+    choices: ["Ongeveer 17,7 Pa", "Ongeveer 35,4 Pa", "Ongeveer 8,85 Pa", "Ongeveer 101 kPa, één atmosfeer"]
+    explanation: "$P = \\frac12\\varepsilon_0E_{\\text{out}}^2 = \\frac12 \\times 8.854 \\times 10^{-12} \\times (2.0 \\times 10^6)^2$ Pa, ongeveer 17,7 Pa. Vergeet je de factor $\\frac12$, dan krijg je 35,4 Pa. Zelfs in de buurt van het doorslagveld van lucht is de druk duizenden keren kleiner dan die van de atmosfeer."
+  - question: "Waarom voelt de lading op het oppervlak van een geleider maar de helft van het veld vlak erbuiten?"
+    choices: ["Omdat de helft van de lading binnen de geleider zit", "Omdat de geleider de helft van het veld afschermt", "Omdat de factor ½ alleen bij bollen voorkomt", "Omdat de ladingslaag een kleine dikte heeft, waarover het veld van nul tot zijn waarde buiten stijgt, en de lading gemiddeld de waarde halverwege ziet"]
+    explanation: "Binnen de laag voelt elk stukje lading het veld van de lading eronder. Verdeel de laag in veel dunne laagjes: het $n$-de voelt het veld van de eerste $n-1$, dus gemiddeld voelt een laagje de helft van het volle veld. Dat geldt voor elk profiel van de lading, zolang de laag dun is."
+  - question: "Wat vertelt het element $C_{21}$ van de capaciteitsmatrix je bij een stel geleiders?"
+    choices: ["De potentiaal van geleider 2 als geleider 1 een eenheidslading draagt en de andere geen lading", "De lading op geleider 2 als geleider 1 op eenheidspotentiaal wordt gehouden en elke andere geleider op potentiaal nul", "De capaciteit van geleiders 1 en 2, gebruikt als condensator", "De lading op geleider 1 als geleider 2 op eenheidspotentiaal staat en de andere geen lading dragen"]
+    explanation: "Uit $Q_i = \\sum_j C_{ij}V_j$ blijft met $V_1 = 1$ en elke andere $V_j = 0$ over: $Q_2 = C_{21}$. De eerste keuze beschrijft $P_{21}$, de inverse matrix. De capaciteit van een paar dat als condensator gebruikt wordt, is een ingewikkelder combinatie van de matrixelementen."
+flashcards:
+  - front: "Virtuele arbeid"
+    back: "Behoud van energie gebruiken om een kracht te vinden in een statisch systeem: vraag hoeveel de energie zou veranderen als een oppervlak over $dR$ zou bewegen; de arbeid die de kracht zou verrichten is min die verandering. Er beweegt niets echt."
+  - front: "Druk op het oppervlak van een geleider"
+    back: "$P = \\dfrac{\\sigma^2}{2\\varepsilon_0} = \\dfrac12|\\sigma|\\,|\\vec E_{\\text{out}}| = \\dfrac12\\varepsilon_0|\\vec E_{\\text{out}}|^2$, naar buiten gericht. De lading voelt het gemiddelde van het veld buiten en het nulveld binnen."
+  - front: "Elastantiematrix en capaciteitsmatrix"
+    back: "Voor $N$ geleiders met potentiaal nul in het oneindige is $V_i = \\sum_j P_{ij}Q_j$ (de elastantiematrix, of inverse capaciteitsmatrix, vastgelegd door de geometrie) en $Q_i = \\sum_j C_{ij}V_j$, met $C = P^{-1}$, dat wil zeggen $\\sum_j C_{ij}P_{jk} = \\delta_{ik}$."
+  - front: "Capaciteit van een condensator"
+    back: "Twee geleiders met ladingen $+Q$ en $-Q$: $Q = CV$, met $V = V_1 - V_2$ het potentiaalverschil. $C$ wordt uitgedrukt in farad, 1 F = 1 C/V. Het verband met de matrix $C_{ij}$ is niet eenvoudig, omdat $V$ een verschil van potentialen is."
+leadsTo:
+  - "De aantekeningen beloven een bewijs dat de ladingen op geleiders zich op maar één manier rangschikken; de volgende aantekeningen geven het als de eenduidigheidsstelling, en gebruiken die als vergunning om oplossingen te raden met de spiegelladingsmethode."
+---
+
+Ladingen op een geleider (conductor) duwen tegen elkaar, en omdat ze het oppervlak niet kunnen verlaten, duwen ze tegen het oppervlak. Hoe groot is die duw? En als meerdere geleiders dezelfde ruimte delen, hoe hangen hun ladingen en potentialen dan van elkaar af? Collegeaantekeningen 4 van Guth beantwoorden beide vragen. Ze zijn een aanvulling op college 7, over twee onderwerpen waar hij in de les geen tijd voor had, en ze ronden het werk van de cursus aan hoofdstuk 2 van Griffiths af (aantekeningen, pagina 1). De energie van een ladingsverdeling (charge distribution), $W = \frac12\int\rho V\,d^3x$, komt van de [vorige pagina](/courses/8-07/electrostatic-energy-self-energy); de basisfeiten over geleiders en condensatoren (capacitors) kwam je tegen in [8.02](/courses/8-02/conductors-and-capacitors). (De eenheden zijn SI, zoals in de aantekeningen. Deze pagina volgt de aantekeningen in volgorde, in eigen woorden, met eigen voorbeelden.)
+
+## De methode van de virtuele arbeid
+
+**Virtuele arbeid** (virtual work) is behoud van energie (conservation of energy), gebruikt om een kracht te vinden (aantekeningen, pagina 1). Het systeem is statisch, dus er wordt niet echt arbeid verricht: we vragen alleen hoeveel de energie *zou* veranderen *als* een oppervlak over een heel kleine afstand bewoog, en lezen de kracht uit die verandering af.
+
+Het voorbeeld van Guth is een massieve geleidende bol met straal $R$ en lading $Q$. De lading gaat naar het oppervlak en verdeelt zich daar door de bolsymmetrie (spherical symmetry) gelijkmatig over:
+
+<Formula label="Oppervlakteladingsdichtheid van de bol" tex="\sigma = \frac{Q}{4\pi R^2}" cite="reading1" at="eq. (4.1), p. 1" />
+
+De krachten hangen alleen af van waar de ladingen zitten, dus het antwoord geldt voor elke geladen bolschil (spherical shell), geleider of niet.
+
+## De energie van een geladen bol
+
+De wet van Gauss (Gauss's law) geeft het veld buiten en binnen (aantekeningen, pagina 1):
+
+<Formula label="Veld van een geladen bol" tex="\vec E = \frac{Q}{4\pi\varepsilon_0 r^2}\,\hat r \;\text{ voor } r > R, \qquad \vec E = 0 \;\text{ voor } r < R" cite="reading1" at="eq. (4.2), p. 1" />
+
+Met $V = 0$ in het oneindige is de potentiaal buiten een lijnintegraal (line integral) van het veld vanuit het oneindige naar binnen:
+
+<Formula label="Potentiaal buiten" tex="V(r) = -\int_{\infty}^{r}\vec E \cdot d\vec\ell = \int_{r}^{\infty}\vec E \cdot d\vec\ell = \frac{Q}{4\pi\varepsilon_0}\int_{r}^{\infty}\frac{dr'}{r'^2} = \frac{Q}{4\pi\varepsilon_0 r}" cite="reading1" at="eq. (4.3), p. 1" />
+
+Binnen is het veld nul, dus de potentiaal verandert niet ten opzichte van zijn waarde aan het oppervlak (aantekeningen, pagina 2):
+
+<Formula label="Potentiaal binnen" tex="V(r) = V(R) - \int_{R}^{r}\vec E \cdot d\vec\ell = V(R) = \frac{Q}{4\pi\varepsilon_0 R}" cite="reading1" at="eq. (4.4), p. 2" />
+
+Alle lading zit op deze ene potentiaal, dus de energieformule van de vorige pagina is makkelijk uit te rekenen:
+
+<Formula label="Energie van de geladen bol" tex="W = \frac12\int\rho V\,d^3x = \frac12 V(R)\int\rho\,d^3x = \frac12 V(R)\,Q = \frac{Q^2}{8\pi\varepsilon_0 R}" cite="reading1" at="eq. (4.5), p. 2" />
+
+## De druk op het oppervlak
+
+Neem een klein stukje van het oppervlak, met oppervlakte $da$ (aantekeningen, pagina 2). Door de symmetrie wijst de kracht erop langs $\hat r$, en ze moet evenredig zijn met $da$, omdat de lading erop $dq = \sigma\,da$ is. Noem de evenredigheidsconstante $P$; het is een kracht per oppervlakte-eenheid, een **druk** (pressure):
+
+<Formula label="Kracht op een oppervlakte-element" tex="d\vec F = P\,da\,\hat r" cite="reading1" at="eq. (4.6), p. 2" />
+
+Stel je nu voor dat de bol groeit van $R$ tot $R + dR$. Het stukje verschuift over $\hat r\,dR$, en het veld verricht er mechanische arbeid (mechanical work) op:
+
+<Formula label="Arbeid op één stukje" tex="dW_{\text{mech}} = d\vec F \cdot \left(\hat r\,dR\right) = P\,da\,dR" cite="reading1" at="eq. (4.7), p. 2" />
+
+Opgeteld over het hele oppervlak (Guth houdt de naam $dW_{\text{mech}}$ aan, omdat het resultaat nog steeds evenredig is met de kleine $dR$):
+
+<Formula label="Arbeid op het hele oppervlak" tex="dW_{\text{mech}} = P\,dR\int da = 4\pi R^2 P\,dR" cite="reading1" at="eq. (4.8), p. 2" />
+
+Intussen verandert de opgeslagen energie, volgens de energieformule hierboven, met
+
+<Formula label="Verandering van de opgeslagen energie" tex="dW = \frac{dW}{dR}\,dR = -\frac{Q^2}{8\pi\varepsilon_0 R^2}\,dR" cite="reading1" at="eq. (4.9), p. 2" />
+
+Energie is behouden, dus de afname van de opgeslagen energie is de arbeid die op het oppervlak verricht wordt: $dW = -dW_{\text{mech}}$, of
+
+<Formula label="Behoud van energie" tex="-\frac{Q^2}{8\pi\varepsilon_0 R^2}\,dR = -4\pi R^2 P\,dR" cite="reading1" at="eq. (4.10), p. 2" />
+
+Oplossen naar $P$, en het antwoord schrijven met $\sigma$ en het veld vlak buiten het oppervlak, $\vec E_{\text{out}} = (\sigma/\varepsilon_0)\hat r$, geeft het omkaderde resultaat van de aantekeningen:
+
+<Formula label="Druk op een geladen oppervlak" tex="P = \frac{Q^2}{2(4\pi)^2\varepsilon_0 R^4} = \frac12\,\frac{\sigma^2}{\varepsilon_0} = \frac12\,\sigma\,|\vec E_{\text{out}}|" cite="reading1" at="eq. (4.11), p. 2" />
+
+(De laatste vorm, zoals hij in de aantekeningen staat, klopt alleen voor positieve lading: voor elk teken moet je hem lezen als $\frac12|\sigma|\,|\vec E_{\text{out}}|$, een kleine vergissing in de aantekeningen. De eerste twee vormen zijn altijd positief.) De druk is positief, dus de kracht wijst **naar buiten**, wat het teken van de lading ook is: gelijknamige ladingen stoten elkaar af, en ze trekken het oppervlak met zich mee naar buiten. In woorden: de lading voelt een kracht alsof ze in het veld $\frac12\vec E_{\text{out}}$ zat, het **gemiddelde** van het veld buiten en het nulveld binnen (aantekeningen, pagina 3).
+
+## Waarom de helft
+
+De factor $\frac12$ heeft een eenvoudige microscopische verklaring (aantekeningen, pagina 3). Een ideale geleider heeft een oppervlakteladingslaag (surface charge layer) zonder dikte, maar die idealisering gaat op de schaal van atomen niet op: een echte laag heeft een kleine dikte. Stel dat de lading gelijkmatig over die dikte verdeeld is. Volgens de wet van Gauss is het veld op elke diepte evenredig met de lading die je al gepasseerd bent, dus het stijgt lineair van nul aan de binnenrand van de laag tot $E_{\text{out}}$ aan de buitenrand. (De laag is zo dun vergeleken met $R$ dat je het oppervlak als plat kunt behandelen.) Het gemiddelde stukje lading zit halverwege en voelt de helft van $E_{\text{out}}$, precies zoals virtuele arbeid opleverde.
+
+De gelijkmatige verdeling diende alleen voor het beeld; het antwoord hangt er niet van af. Verdeel de laag in $N$ dunne laagjes, elk met lading $\sigma/N$ per oppervlakte-eenheid. Volgens de wet van Gauss voelt het $n$-de laagje het veld van de $n-1$ laagjes eronder, $(n-1)\sigma/(N\varepsilon_0)$, hoe de laagjes ook verdeeld liggen. Tel de krachten per oppervlakte-eenheid op (de manier waarop deze pagina de redenering van de aantekeningen opschrijft):
+
+<Formula label="Som over dunne lagen" tex="\sum_{n=1}^{N}\frac{\sigma}{N}\cdot\frac{(n-1)\,\sigma}{N\varepsilon_0} = \frac{\sigma^2}{\varepsilon_0}\cdot\frac{N(N-1)}{2N^2} \;\to\; \frac{\sigma^2}{2\varepsilon_0} \;\text{ als } N \to \infty" cite="reading1" at="p. 3" />
+
+De kracht hangt dus niet af van hoe de lading over de laag verdeeld is, zolang de laag dun is vergeleken met $R$, zodat het beeld van een plat vlak opgaat.
+
+<Plot variable="x" domain={[-0.5, 2]} range={[0, 1.25]} xLabel="diepte / laagdikte" yLabel="E / E_out" samples={400}
+  curves={[
+    { expr: "x < 0 ? 0 : (x < 1 ? x : 1)", label: "gelijkmatige laag" },
+    { expr: "x < 0 ? 0 : (x < 1 ? 1 - (1 - x)^3 : 1)", label: "dichter aan de binnenkant", dash: true }
+  ]}
+  caption="Het veld door de oppervlakteladingslaag, berekend met de wet van Gauss: $E/E_{\text{out}}$ is de fractie van de lading van de laag tussen de geleider (links van 0) en het punt. Doorgetrokken: lading gelijkmatig over de laag verdeeld. Gestreept: ladingsdichtheid evenredig met $(1 - x)^2$, opgehoopt tegen de geleider aan. Buiten de laag is het veld vlak getekend, omdat het oppervlak als een plat vlak behandeld wordt (de laag is veel dunner dan de straal van de bol). In beide gevallen is het veld, gemiddeld over de lading, precies $\frac{1}{2}E_{\text{out}}$." />
+
+## Uitgewerkt voorbeeld: hoe hard duwt lading?
+
+<WorkedExample title="De druk op een geladen metalen bol">
+<Problem>
+Een metalen bol met straal 10 cm, ver van al het andere, wordt opgeladen tot een potentiaal van 30 kV. Bepaal zijn lading, zijn oppervlakteladingsdichtheid en de druk naar buiten op zijn oppervlak. Controleer de stap met virtuele arbeid, en bepaal de kracht waarmee de lading de twee helften van de bol uit elkaar probeert te duwen.
+</Problem>
+<Step title="Lading en veld">
+Uit $V = Q/(4\pi\varepsilon_0R)$ volgt $Q = 4\pi\varepsilon_0RV = 1.113 \times 10^{-11}\ \text{F} \times 3 \times 10^4\ \text{V}$, ongeveer 334 nC. Het veld vlak buiten de bol is $V/R = 3.0 \times 10^5$ V/m (een tiende van het veld waarbij droge lucht doorslaat, ongeveer 3 MV/m volgens de collegeaantekeningen van 8.02, voorbeeld 5.5), en $\sigma = \varepsilon_0E_{\text{out}} \approx 2.66 \times 10^{-6}$ C/m².
+</Step>
+<Step title="De druk">
+$P = \frac12\varepsilon_0E_{\text{out}}^2 = \frac12 \times 8.854 \times 10^{-12} \times (3.0 \times 10^5)^2$ Pa, ongeveer 0,398 Pa. Hetzelfde getal volgt uit $\sigma^2/(2\varepsilon_0)$.
+</Step>
+<Step title="De virtuele arbeid controleren">
+De opgeslagen energie is $W = \frac12QV \approx 5.01$ mJ. Omdat bij vaste lading $W \propto 1/R$, is $|dW/dR| = W/R$, ongeveer 0,0501 J/m. De totale kracht naar buiten, $4\pi R^2P$, is dezelfde 0,0501 N, zoals behoud van energie eist.
+</Step>
+<Step title="De helften uit elkaar trekken">
+Op een halve bol (hemisphere) heffen de zijwaartse delen van de druk elkaar op, en wat overblijft is de druk maal de oppervlakte van de platte cirkel die hem afsluit: $P\,\pi R^2 \approx 0.0125$ N, ongeveer 12,5 millinewton. Klein: zelfs bij het doorslagveld (breakdown field) van lucht, 3 MV/m, zou de druk maar ongeveer 39,8 Pa zijn, ruwweg 2500 keer kleiner dan die van de atmosfeer.
+</Step>
+</WorkedExample>
+
+## Capaciteit: veel geleiders
+
+Om de capaciteit (capacitance) zo algemeen mogelijk te behandelen, neemt Guth $N$ afzonderlijke geleiders met willekeurige vormen en plaatsen (aantekeningen, pagina 4). Elke geleider is een equipotentiaal (equipotential); noem de potentiaal van de $i$-de geleider $V_i$, met de potentiaal nul in het oneindige.
+
+Als de lading $Q_i$ op elke geleider gegeven is, en de vormen bekend zijn, ligt het veld overal in principe vast. Tussen de geleiders is het veld rotatievrij (curl-free):
+
+<Formula label="Rotatievrij veld buiten de geleiders" tex="\nabla \times \vec E = 0" cite="reading1" at="eq. (4.12), p. 4" />
+
+(De aantekeningen noemen hier alleen deze vergelijking. Omdat er tussen de geleiders geen lading is, geldt daar ook $\nabla \cdot \vec E = 0$, en die is nodig: een rotatievrij veld alleen ligt niet vast door de randvoorwaarden.) Aan het oppervlak van elke geleider staat het veld er loodrecht op, zonder deel langs het oppervlak:
+
+<Formula label="Veld aan het oppervlak van een geleider" tex="\vec E_{\perp} = \frac{\sigma}{\varepsilon_0}\,\hat n, \qquad \vec E_{\parallel} = 0" cite="reading1" at="eq. (4.13), p. 4" />
+
+waarin $\hat n$ de naar buiten gerichte eenheidsnormaalvector (outward unit normal) is, $\vec E_{\perp}$ het deel van het veld erlangs en $\vec E_{\parallel}$ het deel langs het oppervlak. De lading op geleider $i$ legt het totaal van zijn oppervlaktelading vast, geïntegreerd over zijn oppervlak $S_i$:
+
+<Formula label="Totale lading van geleider $i$" tex="\int_{S_i}\sigma\,da = Q_i" cite="reading1" at="eq. (4.14), p. 4" />
+
+De ladingen rangschikken zich zo dat het veld binnen elke geleider nul is, en (de aantekeningen beloven later een bewijs) dat legt hun rangschikking eenduidig vast. Zodra alle $Q_i$ gegeven zijn, volgen dus alle potentialen.
+
+## Lineariteit en de capaciteitsmatrix
+
+Zet een lading $Q_1$ op geleider 1 en geen lading op de andere (aantekeningen, pagina 4). De andere geleiders blijven als geheel neutraal, maar op hun oppervlak wordt lading **geïnduceerd** (induced), zodat het veld binnen elk ervan nul blijft. Verdubbel $Q_1$, en omdat de vergelijkingen van de elektrostatica lineair (linear) zijn, verdubbelt elk veld, elke potentiaal en elke geïnduceerde oppervlaktedichtheid. Zet ladingen op twee geleiders, en het veld is de som van de velden die elk alleen zou maken. Elke potentiaal is dus een lineaire combinatie (linear combination) van de ladingen:
+
+<Formula label="Potentialen zijn lineair in de ladingen" tex="V_i = \sum_j P_{ij}\,Q_j" cite="reading1" at="eq. (4.15), p. 4" />
+
+waarin de getallen $P_{ij}$ alleen van de geometrie afhangen (aantekeningen, pagina 5). De matrix is inverteerbaar, en dat geeft de ladingen in termen van de potentialen:
+
+<Formula label="Ladingen zijn lineair in de potentialen" tex="Q_i = \sum_j C_{ij}\,V_j" cite="reading1" at="eq. (4.16), p. 5" />
+
+met
+
+<Formula label="De twee matrices zijn elkaars inverse" tex="C = P^{-1}, \qquad \sum_j C_{ij}\,P_{jk} = \delta_{ik}" cite="reading1" at="eq. (4.17), p. 5" />
+
+$C_{ij}$ is de **capaciteitsmatrix** (capacitance matrix). $P_{ij}$ heet de **elastantiematrix** (elastance matrix), of gewoon de inverse capaciteitsmatrix (reciprocal capacitance matrix); Guth merkt op dat "elastantie" zelden gebruikt wordt. Kolom voor kolom gelezen: $P_{ij}$ is de potentiaal van geleider $i$ als geleider $j$ een eenheidslading draagt en de andere geen lading, en $C_{ij}$ is de lading op geleider $i$ als geleider $j$ op eenheidspotentiaal wordt gehouden en alle andere op nul.
+
+## De gewone condensator
+
+Het gebruikelijke geval is twee geleiders met even grote, tegengestelde ladingen, en $V$ betekent nu het potentiaal**verschil** tussen beide. Zo'n paar is een **condensator**, en zijn capaciteit $C$ is gedefinieerd door (aantekeningen, pagina 5)
+
+<Formula label="Capaciteit van een condensator" tex="Q = CV" cite="reading1" at="eq. (4.18), p. 5" />
+
+In de algemene notatie is $Q_1 = Q$ en $Q_2 = -Q$, eenvoudig genoeg, maar $V = V_1 - V_2$, dus $C$ is niet zomaar één element van de matrix $C_{ij}$: het verband ertussen kost wat werk (Guth laat het over aan Opgave 5 van Opgavenset 2 van de cursus). De eenheid van capaciteit, één coulomb per volt, is de **farad**.
+
+<WorkedExample title="De matrices van twee concentrische schillen">
+<Problem>
+Een dunne metalen schil met straal $a = 4.0$ cm zit in het midden van een tweede schil met straal $b = 10.0$ cm. Bepaal $P_{ij}$ en $C_{ij}$, en de capaciteit van het paar, gebruikt als condensator.
+</Problem>
+<Step title="De elastantiematrix">
+Een lading $Q_1$ op de binnenste schil maakt erbuiten het veld van een puntlading. Een lading $Q_2$ op de buitenste schil maakt binnen die schil geen veld, dus ze verhoogt de potentiaal van beide schillen met $Q_2/(4\pi\varepsilon_0b)$. Schrijf $k = 1/(4\pi\varepsilon_0) = 8.988 \times 10^9$ m/F: $V_1 = k(Q_1/a + Q_2/b)$ en $V_2 = k(Q_1 + Q_2)/b$. Dus $P_{11} = k/a \approx 2.247 \times 10^{11}$ per farad, en $P_{12} = P_{21} = P_{22} = k/b \approx 8.988 \times 10^{10}$ per farad. (De matrix is symmetrisch. Dat geldt voor elk stel geleiders, een resultaat dat bekendstaat als de reciprociteitsstelling van Green, die de aantekeningen niet bespreken.)
+</Step>
+<Step title="De capaciteitsmatrix">
+De 2 × 2-matrix inverteren geeft $C_{11} = 4\pi\varepsilon_0\,ab/(b-a) \approx 7.42$ pF, $C_{12} = C_{21} = -C_{11}$, en $C_{22} = 4\pi\varepsilon_0\,b^2/(b-a) \approx 18.5$ pF. Controleer één element van $CP = 1$: $C_{11}P_{11} + C_{12}P_{21} = \frac{ab}{b-a}\left(\frac1a - \frac1b\right) = 1$.
+</Step>
+<Step title="Gebruik ervan">
+Aard (earth) de buitenste schil ($V_2 = 0$) en houd de binnenste op $V_1 = 100$ V: dan is $Q_1 = C_{11}V_1 \approx 742$ pC en $Q_2 = C_{21}V_1 \approx -742$ pC. De geïnduceerde lading op de buitenste schil compenseert de binnenste precies. In de andere beschrijving geeft 1 nC op de binnenste schil, met de buitenste neutraal, $V_1 \approx 225$ V en $V_2 \approx 89.9$ V.
+</Step>
+<Step title="Als condensator">
+Met $Q_1 = Q$ en $Q_2 = -Q$ is $V_1 - V_2 = Q(P_{11} - P_{21}) = kQ(1/a - 1/b)$, dus $C = 4\pi\varepsilon_0\,ab/(b-a) \approx 7.42$ pF, de bolcondensator (spherical capacitor) van 8.02. Hier is die toevallig gelijk aan $C_{11}$, omdat $C_{12} = -C_{11}$; voor de meeste paren geleiders is het verband minder eenvoudig.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- **Virtuele arbeid** vindt een kracht uit behoud van energie: stel je voor dat een oppervlak een klein stukje verschuift, en vergelijk de verandering van de opgeslagen energie met de arbeid die de kracht zou verrichten.
+- Voor een bol met lading $Q$ en straal $R$ is $W = Q^2/(8\pi\varepsilon_0R)$; laat je hem groeien met $dR$, dan volgt een druk naar buiten $P = \sigma^2/(2\varepsilon_0) = \frac12\varepsilon_0|\vec E_{\text{out}}|^2$ op zijn oppervlak, wat het teken van de lading ook is.
+- De factor $\frac12$: de lading zit in een dunne laag waarin het veld van nul tot $E_{\text{out}}$ stijgt, dus gemiddeld voelt ze de helft van het veld buiten, wat het profiel van de laag ook is.
+- Bij $N$ geleiders geeft de lineariteit $V_i = \sum_j P_{ij}Q_j$ en $Q_i = \sum_j C_{ij}V_j$ met $C = P^{-1}$: de capaciteitsmatrix en de elastantiematrix (inverse capaciteitsmatrix), beide vastgelegd door de geometrie.
+- Een condensator bestaat uit twee geleiders met ladingen $\pm Q$; $Q = CV$ met $V$ het potentiaalverschil, uitgedrukt in farad (coulomb per volt). Zijn $C$ hangt samen met de matrix $C_{ij}$, maar niet eenvoudig.
