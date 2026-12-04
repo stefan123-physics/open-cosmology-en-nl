@@ -4138,3 +4138,16 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | X is determined by Y alone | X wordt alleen door Y bepaald | never "ligt vast door" | 8-07-problem-set-7 |
 | current per unit width; ampere-turns; current sheet | stroom per breedte-eenheid; ampèrewindingen; de stroomlaag | | 8-07-problem-set-8 |
 | ring magnets; gap; end face; right circular cylinder | de ringmagneten; de tussenruimte; het eindvlak; de rechte cirkelcilinder | | 8-07-problem-set-8 |
+
+## Additions (Account A, 2026-12-04, 8.07 Lecture Notes 16)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| radiation pattern; doughnut; current element | het stralingspatroon; de donut; het stroomelement | | electric-magnetic-dipole-radiation |
+| electric / magnetic dipole radiation; near fields | de elektrische / magnetische dipoolstraling; de nabije velden | | electric-magnetic-dipole-radiation |
+| dipole order; doubly infinite series | de dipoolorde; de dubbel oneindige reeks | | electric-magnetic-dipole-radiation |
+| Liénard's generalization; radiation-reaction force | de veralgemening van Liénard; de kracht van de stralingsreactie | | larmor-formula-radiation-reaction |
+| drag (radiation reaction) | de remkracht; de Abraham-Lorentzremkracht | "de weerstandskracht" is for fluids | larmor-formula-radiation-reaction |
+| cyclotron angular frequency; cyclotron radiation | de cyclotronhoekfrequentie; de cyclotronstraling | | larmor-formula-radiation-reaction |
+| no single frequency | niet één vaste frequentie | never "geen enkele ω" (= no ω at all) | larmor-formula-radiation-reaction |
+| inconclusive | levert geen uitsluitsel op | | larmor-formula-radiation-reaction |
