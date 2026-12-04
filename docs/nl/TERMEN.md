@@ -4497,3 +4497,20 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), Sections 1.1 to
 | root-mean-square radius; peak density | de wortel uit het gemiddelde kwadraat van de straal; de piekdichtheid |
 | bulk density (far from a vortex) | de gewone dichtheid ver van de vortex (never "de dichtheid van het inwendige") |
 | potential well; Laplacian | de potentiaalput; de laplaciaan (bracket at first use) |
+
+## Additions (Account A, 2026-12-04, 8.08 Chapter VIII)
+
+| English | Dutch |
+|---|---|
+| Fermi pressure; degeneracy pressure | de Fermidruk; de ontaardingsdruk |
+| plane-wave states; step function; step (of the Fermi–Dirac function) | de vlakkegolftoestanden; de stapfunctie; de sprong |
+| Boltzmann average energy | een gemiddelde energie met Boltzmanngewichten |
+| spin imbalance; spin band | de spinonbalans; de spinband |
+| Pauli (spin) susceptibility | de Paulisusceptibiliteit (one form; never "spinsusceptibiliteit van Pauli") |
+| bulk modulus; Fermi momentum | de compressiemodulus; de Fermi-impuls |
+| forward / reverse bias | de voorspanning in de doorlaatrichting / in de sperrichting (never italic *bias*: decision 21 is the cosmological bias) |
+| saturation current; electron–hole pair; charge layer | de verzadigingsstroom; het elektron-gatpaar; de ladingslaag |
+| Boltzmann tail; band edge; rectifier | de Boltzmannstaart; de bandrand; de gelijkrichter |
+| unit cell; band structure | de eenheidscel; de bandenstructuur |
+| de chemische potentiaal (pronoun) | hij, as de grootkanonieke potentiaal |
+| dashed curve | gestreept, never "gestippeld" |
