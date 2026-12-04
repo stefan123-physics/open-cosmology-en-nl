@@ -3544,3 +3544,72 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | Haar wavelets / wavelet matrix / wavelet transform | de Haarwavelets / de waveletmatrix / de wavelettransformatie | | change-of-basis-compression |
 | discrete cosine transform / DC vector | de discrete cosinustransformatie / de DC-vector | | change-of-basis-compression |
 | frame (video) | het beeld | "(frame)" at first use | change-of-basis-compression |
+
+## Additions (Account B, 2026-12-04)
+
+8.05 Quantum Physics II, Lessons 9 to 26 and Problem Sets 1 to 11, and 8.06 Lessons 1 and 2 (Year III). Orchestrator and reviewer choices, binding for later 8.05 and 8.06 pages.
+
+| English | Nederlands | Note | Page |
+|---|---|---|---|
+| uncertainty (quantum) / uncertainty principle | de onbepaaldheid / de onbepaaldheidsrelatie | | uncertainty-principle-energy-time |
+| saturate (a bound) | een gelijkheid zijn / de grens bereiken | | uncertainty-principle-energy-time |
+| wave packet; a packet spreads | het golfpakket; het pakket loopt uit | | uncertainty-principle-energy-time |
+| Gaussian | de Gaussische functie | | coherent-states |
+| Recall: / Find | Ter herinnering: / Bepaal | never "Vind" | all |
+| canonical | kanoniek (with k) | | position-momentum-stern-gerlach |
+| left-hand side / right-hand side | het linkerlid / het rechterlid | | all |
+| false for every … | is onwaar voor elke … | never "geldt niet voor elke" | 8-05-problem-set-2 |
+| single lines (spectrum) | enkelvoudige lijnen | never "enkele lijnen" | radial-equation-free-particle |
+| time-dependent | tijdafhankelijk | without s | all |
+| at different times | op verschillende tijdstippen | | all |
+| delta-function well | de deltaput | | 8-05-problem-set-1 |
+| leading term | de hoofdterm | | all |
+| quartic potential | de vierdemachtspotentiaal | | 8-05-problem-set-2 |
+| power law / complete the square | de machtswet / het kwadraat afsplitsen | | |
+| rate of turning (precession) | de hoeksnelheid | | photon-states-spin-precession |
+| per unit length | per lengte-eenheid | never "tempo" | |
+| quadratic equation | de kwadratische vergelijking | never "vierkantsvergelijking" | |
+| differ by a phase | verschillen een fasefactor | never "verschillen met" | |
+| eigenvalue of N | het aantal | | oscillator-unitary-time-evolution |
+| left/right quanta, ladder operators | linkerquanta, rechterladderoperatoren | never "linkse/rechtse" | 8-05-problem-set-6 |
+| upper-left block | het blok linksboven | | |
+| unit matrix / identity (operator) | de eenheidsmatrix / de identiteit | a formula identity is "de formule" | |
+| tunnelling crossing | de oversteek | never "overgang" | 8-05-problem-set-8 |
+| period | de trillingstijd ("een kwart trillingstijd") | "omlooptijd" for a full turn round a circle | coherent-states, 8-05-problem-set-9 |
+| dashed / out of phase | gestreept / uit fase | | 8-05-problem-set-8 |
+| oscillator length | de oscillatorlengte | | 8-05-problem-set-8 |
+| nuclear magnetic resonance (NMR) | kernspinresonantie | | ammonia-maser-nmr |
+| squeezed state / squeeze operator | de geknepen toestand / de knijpoperator | | squeezed-states |
+| mode | de mode (ze/haar) | | photon-states-spin-precession |
+| sense of rotation | in positieve/negatieve zin | never "richting" | 8-05-problem-set-9 |
+| in effect | praktisch | never "in feite" | 8-05-problem-set-9 |
+| bracketed factor | de factor/uitdrukking tussen haakjes | never "het haakje" | 8-05-problem-set-10 |
+| equivalent to | gelijkwaardig aan | never "met" | 8-05-problem-set-10 |
+| triplet of operators / vector operator | een drietal operatoren / de vectoroperator | "triplet" only for the spin-1 multiplet | 8-05-problem-set-10 |
+| Hermitization; correlation coefficient; anticorrelation | de hermitisering; de correlatiecoëfficiënt; de anticorrelatie | | 8-05-problem-set-10 |
+| winning probability; input pair; swapping rule | de winkans; het invoerpaar; de verwisselregel | | 8-05-problem-set-10 |
+| ε symbol / contracted ε identity | het ε-symbool / de gecontraheerde ε-formule | | 8-05-problem-set-10 |
+| half-integer | halftallig | | |
+| kill (a state) | op nul afbeelden | | 8-05-problem-set-6 |
+| half line | de halve lijn | never "halve rechte" | 8-05-problem-set-11 |
+| pure number; natural energy | het dimensieloze getal; de natuurlijke energie | | 8-05-problem-set-11 |
+| matching conditions; threshold | de aansluitvoorwaarden; de drempel | | 8-05-problem-set-11 |
+| regulated delta function / regulation / regulator | de geregulariseerde deltafunctie / de regularisatie / de regulator | | 8-05-problem-set-11 |
+| angular momentum barrier | de centrifugaalbarrière | | 8-05-problem-set-11 |
+| bump; node theorem; turning points | de bult; de knopenstelling; de keerpunten | | 8-05-problem-set-11 |
+| hyperfine coupling; field term, ladder terms, flip term | de hyperfijnkoppeling; de veldterm, de laddertermen, de omklapterm | | 8-05-problem-set-11 |
+| off-diagonal entry; Gaussian units | het element buiten de diagonaal; Gaussische eenheden | | 8-05-problem-set-11 |
+| nuclear charge; beta decay; Yukawa potential | de kernlading; het bètaverval; de Yukawapotentiaal (hij) | | 8-05-problem-set-11 |
+| spot check / died out | ter controle / weggevallen | never "steekproef" / "uitgestorven" | 8-05-problem-set-11 |
+| perturbation theory (non-degenerate / degenerate) | de (niet-)ontaarde storingstheorie | 8.06 | nondegenerate-perturbation-theory |
+| perturbation; unperturbed state; perturbation series | de storing; de ongestoorde toestand; de storingsreeks | | nondegenerate-perturbation-theory |
+| first-order (energy, correction) | in eerste orde; de eersteordecorrectie | one word as a compound | nondegenerate-perturbation-theory |
+| degenerate subspace; the degeneracy is lifted; good basis | de ontaarde deelruimte; de ontaarding wordt opgeheven; de goede basis | | perturbation-series-degenerate-levels |
+| off-diagonal entries | de elementen buiten de diagonaal | never "buitendiagonaalelementen" | perturbation-series-degenerate-levels |
+| quartic (perturbation, oscillator) | vierdemachts- (de vierdemachtsstoring) | never "kwartisch", as 8.05 | perturbation-series-degenerate-levels |
+| energy denominators; level repulsion | de energienoemers; de niveauafstoting | | perturbation-series-degenerate-levels |
+| branch point; radius of convergence; asymptotic expansion | het vertakkingspunt; de convergentiestraal; de asymptotische ontwikkeling | | perturbation-series-degenerate-levels |
+| number states; toy model; state space | de aantaltoestanden; het speelgoedmodel (toy model); de toestandsruimte | | perturbation-series-degenerate-levels |
+| one rung at a time; unit-free | sport voor sport; zonder eenheid | | perturbation-series-degenerate-levels |
+
+Bracket rules confirmed this window: "kans (probability)" and "energieniveau/grondniveau (energy level/ground level)" get a bracket at the first use on every page; no term bracket stacked before a source bracket; when the first use is a heading, the bracket goes in the next label.
