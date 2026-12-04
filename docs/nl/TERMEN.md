@@ -3465,3 +3465,24 @@ Terms settled in the eleventh run (review files in `reviews-nl/8.03/` of that da
 | solution space / zero function | de oplossingsruimte / de nulfunctie | | 18-06-problem-set-5 |
 | spanning vectors | opspannende vectoren | | 18-06-problem-set-5 |
 | ground (a node) | aarden | "(ground)" at first use | 18-06-problem-set-5 |
+
+## Additions (Account A, 2026-12-04, 18.06 Lectures 21 to 23 and Set 6)
+
+| English | Dutch | Note | First page |
+|---|---|---|---|
+| eigenvector matrix / eigenvalue matrix | de eigenvectormatrix / de eigenwaardematrix | | diagonalization-and-powers |
+| difference equation | de differentievergelijking | | diagonalization-and-powers |
+| Fibonacci numbers | de Fibonaccigetallen | | diagonalization-and-powers |
+| grows by a factor of about … | "wordt ongeveer … keer zo groot", "groeit met een factor van ongeveer …" | never "neemt toe met …" (reads as adding) | diagonalization-and-powers |
+| complex conjugate pair | het complex geconjugeerde paar | | eigenvalues-and-eigenvectors |
+| rotation (matrix) | de rotatie | as in orthogonal-matrices-gram-schmidt; "gedraaid", "een draai" for the turning itself | eigenvalues-and-eigenvectors |
+| stretch factor | de rekfactor | | eigenvalues-and-eigenvectors |
+| blow up | exploderen | the "ook" form of "onbegrensd groeien", as in 18.03 | differential-equations-exp-at |
+| uncouple | ontkoppelen | | differential-equations-exp-at |
+| unit disc / left half-plane / complex plane | de eenheidsschijf / het linkerhalfvlak / het complexe vlak | | differential-equations-exp-at |
+| power series / geometric series / factorials | de machtreeks / de meetkundige reeks / de faculteiten | | differential-equations-exp-at |
+| reflection / reflect (in a line) | de spiegeling / spiegelen in de lijn | | 18-06-problem-set-6 |
+| slope / intercept (of a fitted line) | de helling / het snijpunt met de verticale as | | 18-06-problem-set-6 |
+| cross term | de kruisterm | | 18-06-problem-set-6 |
+| right triangle | de rechthoekige driehoek | | 18-06-problem-set-6 |
+| trace in `\operatorname{trace}` | left in English | parity.py allows changes only inside `\text{}`; in prose and `\text{}` it is "het spoor" | eigenvalues-and-eigenvectors |

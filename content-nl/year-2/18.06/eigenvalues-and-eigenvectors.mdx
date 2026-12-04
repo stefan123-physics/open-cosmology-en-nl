@@ -1,0 +1,147 @@
+---
+translatedFrom: "c2ec76e5d198"
+status: reviewed
+title: "Eigenwaarden en eigenvectoren"
+summary: "Een eigenvector van een vierkante matrix A is een vector die niet nul is en die uit A komt in zijn eigen richting: Ax = λx, en het getal λ is zijn eigenwaarde. Eigenwaarde 0 betekent dat x in de nulruimte ligt, dus A is singulier. Een projectie heeft de eigenwaarden 1 (vectoren in het vlak) en 0 (vectoren loodrecht erop); de 2 × 2-permutatie die verwisselt heeft 1 voor (1, 1) en −1 voor (−1, 1). Om ze te vinden schrijf je (A − λI)x = 0: een x die niet nul is, bestaat alleen als A − λI singulier is, dus det(A − λI) = 0, de karakteristieke vergelijking, geeft eerst de n eigenwaarden, en daarna komt elke x uit de nulruimte van A − λI. De som van de eigenwaarden is het spoor en hun product de determinant; voor 2 × 2 luidt de vergelijking λ² − (spoor)λ + det = 0. 3I erbij optellen telt 3 op bij elke eigenwaarde en houdt de eigenvectoren, maar de eigenwaarden van A + B of AB volgen niet uit die van A en B. Een rotatie over 90° heeft de eigenwaarden i en −i, een complex geconjugeerd paar, en een driehoeksmatrix zoals (3 1; 0 3) heeft een herhaalde eigenwaarde met maar één onafhankelijke eigenvector."
+quiz:
+  - question: "Een projectiematrix $P$ op een vlak in drie dimensies. Welke eigenwaarden heeft ze?"
+    choices: ["Alleen 1", "1 en $-1$", "0 (twee keer) en 1", "1 (twee keer) en 0"]
+    explanation: "Elke vector in het vlak blijft onveranderd ($\\lambda = 1$, een heel vlak vol), en een vector loodrecht op het vlak wordt op nul afgebeeld ($\\lambda = 0$)."
+  - question: "Een $2 \\times 2$-matrix heeft spoor 7 en determinant 10. Wat zijn haar eigenwaarden?"
+    choices: ["2 en 5", "3 en 4", "1 en 10", "$-2$ en $-5$"]
+    explanation: "De eigenwaarden zijn de oplossingen van $\\lambda^2 - 7\\lambda + 10 = 0$: hun som is 7 en hun product 10, dus ze zijn 2 en 5."
+  - question: "$A$ heeft eigenvector $x$ met eigenwaarde 4. Wat kun je zeggen over $A + 3I$?"
+    choices: ["Niets zonder $A$ te kennen", "$x$ is een eigenvector met eigenwaarde 12", "Haar eigenvectoren zijn allemaal nieuw", "$x$ is een eigenvector met eigenwaarde 7"]
+    explanation: "$(A + 3I)x = 4x + 3x = 7x$. Een veelvoud van $I$ erbij optellen verschuift elke eigenwaarde en houdt de eigenvectoren."
+  - question: "Waarom heeft de rotatie $Q$ over $90°$ geen reële eigenvector?"
+    choices: ["Omdat $\\det Q = 0$", "Omdat geen enkele richting na een draai over $90°$ evenwijdig aan zichzelf uitkomt", "Omdat $Q$ symmetrisch is", "Omdat haar spoor 1 is"]
+    explanation: "Elke vector wordt over $90°$ gedraaid. De eigenwaarden zijn de oplossingen van $\\lambda^2 + 1 = 0$, dus ze zijn $i$ en $-i$."
+flashcards:
+  - front: "Eigenvector en eigenwaarde"
+    back: "Een $x$ die niet nul is, met $Ax = \\lambda x$: $A$ vermenigvuldigt hem alleen met $\\lambda$ (dat 0, negatief of complex mag zijn)."
+  - front: "Zo vind je eigenwaarden"
+    back: "Los $\\det(A - \\lambda I) = 0$ op; zoek daarna elke $x$ in de nulruimte van $A - \\lambda I$."
+  - front: "Spoor en determinant"
+    back: "Som van de eigenwaarden = spoor $a_{11} + \\cdots + a_{nn}$; product van de eigenwaarden = $\\det A$."
+  - front: "Twee waarschuwingen"
+    back: "Een reële matrix kan complexe eigenwaarden hebben (rotatie: $\\pm i$), en bij een herhaalde eigenwaarde kunnen er te weinig eigenvectoren zijn ($\\begin{pmatrix} 3 & 1 \\\\ 0 & 3 \\end{pmatrix}$)."
+leadsTo:
+  - "Met n onafhankelijke eigenvectoren kan een matrix worden gediagonaliseerd, en haar machten worden eenvoudig."
+---
+
+Dit is het eerste college over eigenwaarden (eigenvalues) en eigenvectoren (eigenvectors), het onderwerp van het grootste deel van de rest van de cursus (transcript, pagina 1). De matrices zijn vierkant (square). Dit college gaat over wat deze bijzondere getallen en vectoren zijn; de volgende colleges laten zien waarvoor ze dienen. Determinanten, uit [de laatste drie colleges](/courses/18-06/cramers-rule-inverse-volume), zijn het gereedschap om ze te vinden.
+
+## Vectoren die hun richting houden
+
+Een matrix werkt op vectoren zoals een functie: $x$ gaat erin, $Ax$ komt eruit (transcript, pagina 1). De meeste vectoren komen eruit met een nieuwe richting. Een paar komen eruit **evenwijdig** (parallel) aan de richting waarin ze erin gingen, en dat zijn de eigenvectoren (pagina's 1–2):
+
+<Formula label="De eigenwaardevergelijking" tex="Ax = \lambda x" cite="reading1" at="p. 2" />
+
+De vermenigvuldigingsfactor $\lambda$ is de **eigenwaarde**. "Evenwijdig" laat ook de precies tegengestelde richting toe: $\lambda$ mag negatief zijn, nul, of zelfs een imaginair (imaginary) getal (pagina 2). De eigenvector mag niet de nulvector (zero vector) zijn.
+
+Eigenwaarde $0$ is vanuit dit oogpunt niets bijzonders. Ze betekent $Ax = 0x = 0$: de eigenvectoren bij $\lambda = 0$ zijn de vectoren in de [nulruimte](/courses/18-06/column-space-and-nullspace) (nullspace) die niet nul zijn. Dus als $A$ singulier (singular) is, is $\lambda = 0$ een van haar eigenwaarden (pagina's 2–3).
+
+## Twee voorbeelden die je kunt zien
+
+Voor er formules komen, neemt Strang matrices waarvan we de werking al kennen (pagina 3).
+
+**Een projectie** (projection) $P$ op een vlak (pagina's 3–5). Een typische vector $b$ is geen eigenvector: zijn projectie $Pb$ wijst een andere kant op. Maar een vector $x$ die al in het vlak ligt, wordt op zichzelf geprojecteerd, $Px = x$: elke vector in het vlak is een eigenvector met $\lambda = 1$, een heel vlak vol (pagina 4). Een vector loodrecht (perpendicular) op het vlak wordt op nul geprojecteerd, $Px = 0x$, dus $\lambda = 0$ (pagina 5). In drie dimensies geeft dat drie onafhankelijke (independent) eigenvectoren, twee in het vlak en één dwars erop, met de eigenwaarden $1$, $1$ en $0$. Dit alles volgt uit de figuur, zonder $P = A(A^TA)^{-1}A^T$ op te schrijven (pagina 5).
+
+**Een permutatie** (permutation; pagina's 6–7). De matrix
+
+<Formula label="De verwisselpermutatie" tex="A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}" cite="reading1" at="p. 6" />
+
+verwisselt de twee componenten van een vector. De vector $(1, 1)$ verandert niet, dus hij is een eigenvector met $\lambda = 1$ (pagina 6). De vector $(-1, 1)$ komt eruit als $(1, -1)$, min zichzelf, dus $\lambda = -1$ (pagina 7). Een matrix zonder negatieve elementen (entries) kan een negatieve eigenwaarde hebben.
+
+## Het spoor: de som van de eigenwaarden
+
+Een $n \times n$-matrix heeft $n$ eigenwaarden, en voor $n = 3$ of meer zijn ze niet gemakkelijk te vinden: ze zijn de wortels (roots) van een vergelijking van graad $n$ (pagina 8). Eén feit helpt meteen (pagina 8):
+
+<Formula label="De som van de eigenwaarden" tex="\lambda_1 + \lambda_2 + \cdots + \lambda_n = a_{11} + a_{22} + \cdots + a_{nn}" cite="reading1" at="p. 8" />
+
+De som langs de diagonaal (diagonal) is het **spoor** (trace). Voor de permutatie is het $0$, dus toen $\lambda = 1$ eenmaal gevonden was, moest de andere eigenwaarde $-1$ zijn: in het $2 \times 2$-geval geven één eigenwaarde en het spoor de andere (pagina 8).
+
+## De karakteristieke vergelijking
+
+Zowel $\lambda$ als $x$ is onbekend, en ze worden met elkaar vermenigvuldigd, dus eliminatie (elimination) is niet direct bruikbaar (pagina 3). De truc is $\lambda x$ naar links te brengen (pagina 9):
+
+<Formula label="De verschoven vergelijking" tex="(A - \lambda I)\,x = 0" cite="reading1" at="p. 9" />
+
+Alleen als $A - \lambda I$ **singulier** is, heeft deze vergelijking een oplossing $x$ die niet nul is, en singuliere matrices hebben determinant nul (pagina's 9–10):
+
+<Formula label="De karakteristieke vergelijking" tex="\det(A - \lambda I) = 0" cite="reading1" at="p. 10" />
+
+Dit is de karakteristieke vergelijking (characteristic equation), of eigenwaardevergelijking. Er komt geen $x$ meer in voor, dus de eigenwaarden worden **eerst** gevonden (pagina 10). Het zijn er $n$, al kunnen sommige herhaald zijn, en "een herhaalde lambda is de bron van alle ellende" in 18.06, zoals Strang het zegt (pagina 10). Daarna is voor elke $\lambda$ de matrix $A - \lambda I$ singulier en ligt $x$ in haar nulruimte, die je vindt met eliminatie, met de vrije variabele (free variable) gelijk aan 1 (pagina's 10–11).
+
+## Een symmetrisch voorbeeld
+
+Strang maakt het voorbeeld gemakkelijk: $2 \times 2$, symmetrisch (symmetric) en constant langs de diagonaal (pagina 11),
+
+<Formula label="Het voorbeeld uit het college" tex="A = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}" cite="reading1" at="p. 11" />
+
+Trek $\lambda$ alleen van de diagonaal af, niet van elk element (pagina 13):
+
+<Formula label="Haar karakteristieke vergelijking" tex="\det\begin{pmatrix} 3 - \lambda & 1 \\ 1 & 3 - \lambda \end{pmatrix} = (3 - \lambda)^2 - 1 = \lambda^2 - 6\lambda + 8 = 0" cite="reading1" at="p. 13" />
+
+De $6$ is het spoor, $3 + 3$, en de $8$ is de determinant (pagina's 13–14). Voor elke $2 \times 2$-matrix luidt de vergelijking
+
+<Formula label="Twee bij twee" tex="\lambda^2 - (\operatorname{trace})\,\lambda + \det A = 0" cite="reading1" at="p. 14" />
+
+Ontbonden in factoren is ze $(\lambda - 4)(\lambda - 2) = 0$, dus $\lambda_1 = 4$ en $\lambda_2 = 2$ (pagina 14). Het **product** van de eigenwaarden is de determinant, $4 \cdot 2 = 8$, in het algemeen en ook hier (pagina's 16, 20):
+
+<Formula label="Het product van de eigenwaarden" tex="\lambda_1 \lambda_2 \cdots \lambda_n = \det A" cite="reading1" at="p. 20" />
+
+**De eigenvectoren** (pagina's 15–16). $A - 4I$ heeft $-1$ op de diagonaal en $1$ daarbuiten; ze is singulier, zoals het moet (was ze dat niet, dan was 4 fout), en haar nulruimte bevat $x_1 = (1, 1)$. $A - 2I$ heeft alle vier elementen gelijk aan 1, en haar nulruimte bevat $x_2 = (-1, 1)$. Elke nulruimte is een hele lijn vol eigenvectoren; "de" eigenvector betekent één redelijke basisvector (basis vector) voor die lijn (pagina 16).
+
+Twee dingen vallen op, en Strang wijst ze aan voordat hij iets uitrekent. De eigenwaarden zijn reëel (real), zoals hij aankondigt dat ze voor elke symmetrische matrix zullen zijn, en de eigenvectoren $(1, 1)$ en $(-1, 1)$ staan **loodrecht** op elkaar: hun inproduct (dot product) is nul (pagina's 11–12). De verwisselpermutatie, ook symmetrisch, had dezelfde eigenvectoren.
+
+## Een veelvoud van I erbij optellen, en wat niet werkt
+
+Deze $A$ is de permutatie plus $3I$ (pagina 16). Haar eigenwaarden $4$ en $2$ zijn de $1$ en $-1$ van de permutatie plus 3, en de eigenvectoren zijn helemaal niet veranderd (pagina 17). De reden past op één regel: als $Ax = \lambda x$, dan
+
+<Formula label="Verschuiving met $3I$" tex="(A + 3I)\,x = \lambda x + 3x = (\lambda + 3)\,x" cite="reading1" at="p. 17" />
+
+Het is verleidelijk verder te gaan (pagina's 18–19): als $Ax = \lambda x$ en $B$ eigenwaarde $\alpha$ heeft, dan "$(A + B)x = (\lambda + \alpha)x$". Die redenering is fout. Ze neemt aan dat $x$ ook een eigenvector van $B$ is, en normaal heeft $B$ andere eigenvectoren. In het algemeen zijn de eigenwaarden van $A + B$ geen sommen van eigenwaarden van $A$ en $B$, en die van $AB$ geen producten: eigenwaarden zijn niet lineair (pagina 19). $B = 3I$ werkte alleen omdat elke vector een eigenvector van $I$ is.
+
+## Een rotatie: complexe eigenwaarden
+
+De rotatie (rotation) over $90°$, $Q$ genoemd omdat rotaties orthogonale matrices (orthogonal matrices) zijn, is (pagina 20)
+
+<Formula label="Rotatie over negentig graden" tex="Q = \begin{pmatrix} \cos 90° & -\sin 90° \\ \sin 90° & \cos 90° \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}" cite="reading1" at="p. 20" />
+
+Er komen problemen aan (pagina's 20–21). Elke vector wordt over $90°$ gedraaid, dus geen enkele reële vector komt evenwijdig aan zichzelf uit. En de twee feiten hierboven botsen: het spoor is $0$, dus de eigenwaarden hebben tegengestelde tekens, maar de determinant is $+1$, dus hun product is positief. De karakteristieke vergelijking brengt uitsluitsel (pagina 22):
+
+<Formula label="De eigenwaarden van de rotatie" tex="\det\begin{pmatrix} -\lambda & -1 \\ 1 & -\lambda \end{pmatrix} = \lambda^2 + 1 = 0, \qquad \lambda_1 = i,\ \lambda_2 = -i" cite="reading1" at="p. 22" />
+
+Een volkomen reële matrix kan complexe eigenwaarden hebben, en hier komen de complexe getallen de cursus binnen (pagina 22). Ze komen als een **complex geconjugeerd paar** (complex conjugate pair): verander het teken van het imaginaire deel (imaginary part) van de ene en je krijgt de andere (pagina's 22–23). Symmetrische matrices doen dit nooit. $Q$ is het andere uiterste, **antisymmetrisch** (antisymmetric; $Q^T = -Q$), en antisymmetrische matrices hebben zuiver imaginaire eigenwaarden. Matrices die bijna symmetrisch zijn, houden reële eigenwaarden; die ertussenin hebben een symmetrisch deel en een antisymmetrisch deel (pagina 23).
+
+## Een herhaalde eigenwaarde en te weinig eigenvectoren
+
+Nog één slecht geval (pagina 24). Maak één element van het eerdere voorbeeld nul:
+
+<Formula label="Een driehoeksvoorbeeld" tex="A = \begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix}, \qquad \det(A - \lambda I) = (3 - \lambda)^2" cite="reading1" at="pp. 24–25" />
+
+Bij een **driehoeksmatrix** (triangular matrix) staan de eigenwaarden op de diagonaal, omdat de determinant van een driehoeksmatrix het product van haar diagonaalelementen is (pagina's 24–25). Hier is $\lambda = 3$ twee keer. Het probleem zit in de eigenvectoren: $A - 3I$ heeft één enkel element dat niet nul is, $1$, in de hoek, en haar nulruimte is de lijn door $(1, 0)$ (pagina 25). De tweede $\lambda = 3$ zou een tweede onafhankelijke eigenvector moeten meebrengen, en die is er niet (pagina 26). De matrix is **ontaard** (degenerate): een herhaalde eigenwaarde zet de deur open voor een tekort aan eigenvectoren. Voor alle andere matrices geeft het volgende college "het volledige verhaal" (pagina 26).
+
+<WorkedExample title="Eigenwaarden, zelf uitgewerkt">
+<Problem>
+(a) Bepaal de eigenwaarden en eigenvectoren van $A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$, en controleer het spoor, de determinant en de hoek tussen de eigenvectoren. (b) Doe hetzelfde voor de driehoeksmatrix $B = \begin{pmatrix} 1 & 4 \\ 0 & 3 \end{pmatrix}$.
+</Problem>
+<Step title="(a) Eigenwaarden">
+Spoor $7$, determinant $10 - 4 = 6$, dus $\lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1) = 0$: $\lambda_1 = 6$, $\lambda_2 = 1$. Som $7$, product $6$.
+</Step>
+<Step title="(a) Eigenvectoren">
+$A - 6I = \begin{pmatrix} -1 & 2 \\ 2 & -4 \end{pmatrix}$ is singulier; haar nulruimte bevat $x_1 = (2, 1)$. Controle: $Ax_1 = (12, 6) = 6x_1$. $A - I = \begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}$ geeft $x_2 = (1, -2)$, en $Ax_2 = (1, -2)$. Het inproduct $2 \cdot 1 + 1 \cdot (-2) = 0$: loodrecht, zoals bij elke symmetrische matrix.
+</Step>
+<Step title="(b) Driehoeksmatrix">
+De eigenwaarden zijn de diagonaalelementen, $1$ en $3$ (som $4$ = spoor, product $3$ = det). $B - I = \begin{pmatrix} 0 & 4 \\ 0 & 2 \end{pmatrix}$ geeft $x_1 = (1, 0)$; $B - 3I = \begin{pmatrix} -2 & 4 \\ 0 & 0 \end{pmatrix}$ geeft $x_2 = (2, 1)$. Controle: $Bx_2 = (6, 3) = 3x_2$. De eigenwaarden zijn verschillend, dus er is geen tekort, maar $B$ is niet symmetrisch en $x_1 \cdot x_2 = 2$: de eigenvectoren staan niet loodrecht op elkaar.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $Ax = \lambda x$ met $x \neq 0$: eigenvectoren houden hun richting, en $\lambda$ is de rekfactor (stretch factor). $\lambda = 0$ betekent dat $A$ singulier is.
+- Zoek eerst $\lambda$ uit $\det(A - \lambda I) = 0$, daarna elke $x$ uit de nulruimte van $A - \lambda I$.
+- De som van de eigenwaarden is het spoor en hun product de determinant; voor $2 \times 2$ geldt $\lambda^2 - (\text{spoor})\lambda + \det = 0$.
+- $cI$ erbij optellen telt $c$ op bij elke eigenwaarde en houdt de eigenvectoren; voor $A + B$ en $AB$ bestaat zo'n regel niet.
+- Symmetrische matrices hebben reële eigenwaarden en loodrechte eigenvectoren (hier aangekondigd, later aangetoond); een rotatie heeft complexe ($\pm i$), en een herhaalde eigenwaarde kan te weinig eigenvectoren overlaten.

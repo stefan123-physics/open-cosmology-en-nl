@@ -1,0 +1,124 @@
+---
+translatedFrom: "0d4f8c32cd1c"
+status: reviewed
+title: "Diagonaliseren en machten van A"
+summary: "Zet n onafhankelijke eigenvectoren van A in de kolommen van S. Dan geldt AS = SΛ, waarin Λ de diagonaalmatrix van de eigenwaarden is, dus S⁻¹AS = Λ en A = SΛS⁻¹: een nieuwe factorisatie naast LU en QR. Machten worden eenvoudig: A² = SΛ²S⁻¹ en Aᵏ = SΛᵏS⁻¹, dezelfde eigenvectoren met de eigenwaarden tot de k-de macht. Dus Aᵏ → 0 precies als elke eigenwaarde |λ| < 1 heeft. Een matrix is zeker diagonaliseerbaar als haar n eigenwaarden allemaal verschillend zijn; met een herhaalde eigenwaarde kan ze het zijn (de eenheidsmatrix) of niet ((2 1; 0 2), waarvan de eigenwaarde 2 algebraïsche multipliciteit 2 heeft maar slechts één eigenvector). De differentievergelijking u_(k+1) = Auₖ heeft de oplossing uₖ = Aᵏu₀: schrijf u₀ = c₁x₁ + ⋯ + cₙxₙ, en elk stuk wordt bij elke stap met zijn eigen λ vermenigvuldigd. De regel van Fibonacci, omgezet in een stelsel van eerste orde met uₖ = (F_(k+1), Fₖ) en A = (1 1; 1 0), heeft de eigenwaarden (1 ± √5)/2 ≈ 1,618 en −0,618: de getallen groeien met een factor van ongeveer 1,618 per stap, en F₁₀₀ ≈ c₁(1,618)¹⁰⁰."
+quiz:
+  - question: "$A = S\\Lambda S^{-1}$. Wat is $A^{3}$?"
+    choices: ["$S^3\\Lambda^3 S^{-3}$", "$S\\Lambda^3 S^{-1}$", "$3S\\Lambda S^{-1}$", "$S^{-1}\\Lambda^3 S$"]
+    explanation: "In $S\\Lambda S^{-1}S\\Lambda S^{-1}S\\Lambda S^{-1}$ is elke binnenste $S^{-1}S$ gelijk aan $I$: de eigenvectoren blijven, de eigenwaarden worden tot de derde macht verheven."
+  - question: "Een diagonaliseerbare matrix heeft de eigenwaarden $0.9$ en $-0.5$. Wat gebeurt er met $A^k$ als $k$ groeit?"
+    choices: ["Ze groeit onbegrensd", "Ze nadert de nulmatrix", "Ze nadert $I$", "Ze blijft eeuwig heen en weer springen"]
+    explanation: "Beide hebben $|\\lambda| < 1$, dus $\\Lambda^k \\to 0$ en $A^k = S\\Lambda^k S^{-1} \\to 0$."
+  - question: "Welke matrix is zeker diagonaliseerbaar?"
+    choices: ["Een $3 \\times 3$-matrix met de eigenwaarden $1$, $4$, $-2$", "$\\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$", "Elke matrix met een herhaalde eigenwaarde", "Elke driehoeksmatrix"]
+    explanation: "Drie verschillende eigenwaarden geven drie onafhankelijke eigenvectoren. De eerste matrix heeft eigenwaarde 2 twee keer, maar slechts één eigenvector."
+  - question: "Waarom groeien de Fibonaccigetallen per stap met een factor van ongeveer $1.618$?"
+    choices: ["Omdat $F_{k+2} = 2F_k$", "Omdat het spoor van de matrix $1.618$ is", "Omdat de determinant $-1$ is", "Omdat $1.618$ de grootste eigenwaarde is van $\\begin{pmatrix} 1 & 1 \\\\ 1 & 0 \\end{pmatrix}$, en het deel van de andere eigenwaarde uitsterft"]
+    explanation: "$u_k = c_1\\lambda_1^k x_1 + c_2\\lambda_2^k x_2$ met $\\lambda_1 = (1 + \\sqrt5)/2$ en $|\\lambda_2| < 1$, dus de eerste term neemt het over."
+flashcards:
+  - front: "Diagonaliseren"
+    back: "Met $n$ onafhankelijke eigenvectoren in de kolommen van $S$: $S^{-1}AS = \\Lambda$ (diagonaal, eigenwaarden), $A = S\\Lambda S^{-1}$."
+  - front: "Machten van $A$"
+    back: "$A^k = S\\Lambda^k S^{-1}$: dezelfde eigenvectoren, eigenwaarden $\\lambda^k$. $A^k \\to 0$ als elke $|\\lambda| < 1$."
+  - front: "Wanneer is $A$ diagonaliseerbaar?"
+    back: "Zeker als alle $n$ eigenwaarden verschillend zijn. Met herhalingen: in het algemeen alleen als elke eigenwaarde evenveel onafhankelijke eigenvectoren heeft (meetkundige multipliciteit) als haar multipliciteit als wortel (algebraïsch)."
+  - front: "$u_{k+1} = Au_k$ oplossen"
+    back: "Schrijf $u_0 = c_1x_1 + \\cdots + c_nx_n$; dan is $u_k = c_1\\lambda_1^kx_1 + \\cdots + c_n\\lambda_n^kx_n$."
+leadsTo:
+  - "Dezelfde ontwikkeling naar eigenvectoren lost differentiaalvergelijkingen du/dt = Au op, met e^(λt) in plaats van λᵏ."
+---
+
+In het [eerste college over eigenwaarden](/courses/18-06/eigenvalues-and-eigenvectors) (eigenvalues) heb je ze gevonden. Dit college gebruikt ze: de eigenvectoren (eigenvectors) **diagonaliseren** (diagonalise) de matrix, en dat maakt van machten van $A$, en van vergelijkingen die stap voor stap in de tijd vooruitgaan, eenvoudige sommen (transcript, pagina 1).
+
+## De eigenvectormatrix S
+
+Stel dat de matrix $A$ in totaal $n$ lineair onafhankelijke (linearly independent) eigenvectoren $x_1, \dots, x_n$ heeft, en zet ze in de kolommen van de **eigenvectormatrix** (eigenvector matrix) $S$ (pagina's 1–2). Vermenigvuldig kolom voor kolom: $A$ keer kolom $i$ is $Ax_i = \lambda_i x_i$ (pagina 2). Om de getallen $\lambda_i$ uit de kolommen te halen, vermenigvuldig je $S$ rechts met een diagonaalmatrix (diagonal matrix; pagina's 2–3):
+
+<Formula label="$A$ keer haar eigenvectoren" tex="AS = A\begin{pmatrix} x_1 & \cdots & x_n \end{pmatrix} = \begin{pmatrix} \lambda_1x_1 & \cdots & \lambda_nx_n \end{pmatrix} = S\Lambda, \qquad \Lambda = \begin{pmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{pmatrix}" cite="reading1" at="pp. 2–3" />
+
+$\Lambda$ (hoofdletter lambda) is de **eigenwaardematrix** (eigenvalue matrix), met de eigenwaarden op haar diagonaal (pagina 3). Omdat de eigenvectoren onafhankelijk zijn, is $S$ inverteerbaar (invertible), en links of rechts vermenigvuldigen met $S^{-1}$ geeft (pagina's 4–5)
+
+<Formula label="Diagonaliseren" tex="S^{-1}AS = \Lambda \qquad\text{en}\qquad A = S\Lambda S^{-1}" cite="reading1" at="pp. 4–5" />
+
+Dit is de nieuwe factorisatie (factorisation) van het hoofdstuk, naast $A = LU$ uit eliminatie (elimination) en $A = QR$ uit de methode van Gram-Schmidt (pagina 5). Om de volgorde goed te houden: "$A$ vermenigvuldigt haar eigenvectoren", dus $A$ staat naast $S$ in $AS$ (pagina 4). Een paar matrices hebben geen $n$ onafhankelijke eigenvectoren, en daarvoor werkt dit allemaal niet (pagina 4).
+
+## Machten van A
+
+Als $Ax = \lambda x$, vermenigvuldig dan nog eens met $A$: $A^2x = \lambda Ax = \lambda^2x$ (pagina's 5–6). Hetzelfde volgt uit de factorisatie, waarbij $S^{-1}S = I$ in het midden wegvalt (pagina 6):
+
+<Formula label="Het kwadraat" tex="A^2 = S\Lambda S^{-1}\,S\Lambda S^{-1} = S\Lambda^2S^{-1}" cite="reading1" at="p. 6" />
+
+De eigenvectoren zijn dezelfde en de eigenwaarden worden gekwadrateerd. Met $k$ factoren vallen alle binnenste paren weg (pagina 7):
+
+<Formula label="De $k$-de macht" tex="A^k = S\Lambda^kS^{-1}" cite="reading1" at="p. 7" />
+
+Pivotelementen (pivots) zeggen niets over $A^{100}$: honderd factoren $LU$ laten zich niet vereenvoudigen. Eigenwaarden zeggen alles (pagina 7). Wanneer gaan de machten bijvoorbeeld naar nul, het geval dat Strang **stabiel** (stable) noemt? $S$ en $S^{-1}$ veranderen niet, dus $\Lambda^k$ moet naar nul gaan (pagina's 7–8):
+
+<Formula label="Machten die naar nul gaan" tex="A^k \to 0 \quad\text{voor } k \to \infty \qquad\text{als alle } |\lambda_i| < 1" cite="reading1" at="p. 8" />
+
+De absolute waarde (absolute value) is nodig omdat eigenwaarden negatief of complex kunnen zijn (pagina 8). De redenering steunt op $n$ onafhankelijke eigenvectoren (pagina 8).
+
+## Welke matrices diagonaliseerbaar zijn
+
+**Verschillende eigenwaarden zijn genoeg** (pagina's 9–10). Als alle $n$ eigenwaarden verschillend zijn, zijn de eigenvectoren vanzelf onafhankelijk, en is $A$ diagonaliseerbaar; Strang laat het bewijs over aan het boek (pagina 9). Dit is het typische geval: een toevallig gekozen (random) $10 \times 10$-matrix (in MATLAB `eig(rand(10))`) heeft tien verschillende eigenwaarden (pagina 9).
+
+**Herhaalde eigenwaarden: kijk beter** (pagina's 10–13). Met een herhaalde eigenwaarde (repeated eigenvalue) kunnen er genoeg eigenvectoren zijn of niet (pagina 10). De $10 \times 10$-eenheidsmatrix (identity matrix) heeft eigenwaarde 1 tien keer, maar elke vector is een eigenvector, dus er is geen tekort; en $S^{-1}IS = I$ is al diagonaal (pagina's 10–11). Het lastige geval is een driehoeksmatrix (triangular matrix; pagina 11):
+
+<Formula label="Niet diagonaliseerbaar" tex="A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}, \qquad \det(A - \lambda I) = (2 - \lambda)^2, \qquad \lambda = 2, 2" cite="reading1" at="pp. 11–12" />
+
+$A - 2I$ heeft nullen behalve de 1 in de hoek, en haar nulruimte (nullspace) is alleen de lijn door $(1, 0)$; $(0, 1)$ ligt er niet in (pagina 12). Strang geeft de twee aantallen een naam (pagina 12):
+
+- de **algebraïsche multipliciteit** (algebraic multiplicity) van $\lambda$: hoe vaak ze een wortel is van de karakteristieke veelterm (characteristic polynomial), hier 2;
+- de **meetkundige multipliciteit** (geometric multiplicity): hoeveel onafhankelijke eigenvectoren ze heeft, de dimensie van de nulruimte van $A - \lambda I$ (hier 1).
+
+In het algemeen kan $A$ niet worden gediagonaliseerd als de twee aantallen voor een eigenwaarde verschillen. Met verschillende eigenwaarden zijn beide aantallen 1 voor elke eigenwaarde (pagina 13). De stabiliteitsregel hierboven is voor zulke matrices niet bewezen (pagina 13). (Ze geldt er wel voor, zoals de Jordannormaalvorm later laat zien.)
+
+## Differentievergelijkingen
+
+Begin met een vector $u_0$ en vermenigvuldig bij elke stap met $A$ (pagina's 13–14):
+
+<Formula label="Differentievergelijking van de eerste orde" tex="u_{k+1} = Au_k, \qquad u_k = A^ku_0" cite="reading1" at="pp. 13–14" />
+
+Strang noemt dit een stelsel van eerste orde (first-order system): van de eerste orde omdat het één stap tegelijk vooruitgaat, een stelsel omdat $u$ een vector is (pagina 14). De formule $u_{100} = A^{100}u_0$ is compact, maar om haar echt uit te rekenen schrijf je $u_0$ als een combinatie van eigenvectoren (pagina 14). Elk stuk gaat dan "vrolijk zijn eigen gang" (pagina's 14–15):
+
+<Formula label="Oplossing met eigenvectoren" tex="u_0 = c_1x_1 + \cdots + c_nx_n \quad\Rightarrow\quad A^ku_0 = c_1\lambda_1^kx_1 + \cdots + c_n\lambda_n^kx_n" cite="reading1" at="pp. 14–15" />
+
+In matrixtaal is $u_0 = Sc$, en $A^ku_0 = S\Lambda^kc$: hetzelfde diagonaliseren (pagina's 15–16). In het volgende college lost hetzelfde idee differentiaalvergelijkingen op (pagina's 14, 25).
+
+## Fibonaccigetallen
+
+De Fibonaccigetallen (Fibonacci numbers) beginnen met $F_0 = 0$, $F_1 = 1$, en elk is de som van de twee ervoor: $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \dots$ (pagina's 16–17, 22). Hoe snel groeien ze, en wat is $F_{100}$ (pagina 17)? De regel $F_{k+2} = F_{k+1} + F_k$ is één vergelijking van de tweede orde. De truc is er een stelsel van eerste orde van te maken door de vergelijking $F_{k+1} = F_{k+1}$ toe te voegen (pagina's 17–18):
+
+<Formula label="Fibonacci als stelsel" tex="u_k = \begin{pmatrix} F_{k+1} \\ F_k \end{pmatrix}, \qquad u_{k+1} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}u_k" cite="reading1" at="p. 18" />
+
+De matrix is symmetrisch (symmetric), dus haar eigenwaarden zijn reëel en haar eigenvectoren zullen orthogonaal (orthogonal) zijn (pagina 19). Hun som is het spoor (trace) $1$ en hun product de determinant $-1$ (pagina 20). De karakteristieke vergelijking herhaalt de regel van Fibonacci zelf (pagina 20):
+
+<Formula label="De eigenwaarden bij Fibonacci" tex="\lambda^2 - \lambda - 1 = 0, \qquad \lambda_1 = \frac{1 + \sqrt5}{2} \approx 1.618, \qquad \lambda_2 = \frac{1 - \sqrt5}{2} \approx -0.618" cite="reading1" at="pp. 20–21" />
+
+De eigenwaarden zijn verschillend, dus $A$ is diagonaliseerbaar (pagina 22). De grootste bepaalt de groei: de Fibonaccigetallen worden bij elke stap ongeveer $1.618$ keer zo groot, en $F_{100} \approx c_1\lambda_1^{100}$ (pagina 22). De andere term, ongeveer $(-0.618)^{100}$, is praktisch niets (pagina 23). Voor een $2 \times 2$-matrix zie je de eigenvectoren zo: $(\lambda, 1)$ maakt de tweede rij van $A - \lambda I$ nul, en de eerste rij geeft $-\lambda^2 + \lambda + 1 = 0$, wat voor deze $\lambda$ klopt (pagina's 23–24). Dus $x_1 = (\lambda_1, 1)$ en $x_2 = (\lambda_2, 1)$, en $u_0 = (F_1, F_0) = (1, 0)$ (pagina 24).
+
+Strang komt tijd tekort voordat hij $c_1$ en $c_2$ vindt (pagina 24). (Hier afgemaakt, als eigen stap van deze pagina: $(1, 0) = (x_1 - x_2)/(\lambda_1 - \lambda_2)$, dus $c_1 = 1/\sqrt5$, en $F_k = (\lambda_1^k - \lambda_2^k)/\sqrt5$. Dat geeft $F_{100} \approx 3.54 \times 10^{20}$.) Het idee is waar het om gaat: voor alles wat zich in de tijd ontwikkelt volgens een stelsel van eerste orde, zeggen de eigenwaarden of het explodeert of uitsterft, en $u_0$ ontwikkelen naar eigenvectoren geeft het exacte antwoord (pagina's 24–25).
+
+<WorkedExample title="Honderd stappen zonder honderd vermenigvuldigingen">
+<Problem>
+Neem $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$ en $u_0 = (3, 0)$. Diagonaliseer $A$, zoek een formule voor $u_k = A^ku_0$, en controleer haar voor $k = 1$ en $k = 2$.
+</Problem>
+<Step title="Eigenwaarden en eigenvectoren">
+Spoor $7$, determinant $12 - 2 = 10$: $\lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)$, dus $\lambda_1 = 5$, $\lambda_2 = 2$. $A - 5I = \begin{pmatrix} -1 & 1 \\ 2 & -2 \end{pmatrix}$ geeft $x_1 = (1, 1)$; $A - 2I = \begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix}$ geeft $x_2 = (1, -2)$. Dus $S = \begin{pmatrix} 1 & 1 \\ 1 & -2 \end{pmatrix}$ en $\Lambda = \begin{pmatrix} 5 & 0 \\ 0 & 2 \end{pmatrix}$.
+</Step>
+<Step title="Ontwikkel de beginvector">
+$c_1(1, 1) + c_2(1, -2) = (3, 0)$: $c_1 + c_2 = 3$ en $c_1 - 2c_2 = 0$, dus $c_2 = 1$ en $c_1 = 2$. Daarmee is $u_k = 2 \cdot 5^k(1, 1) + 2^k(1, -2)$.
+</Step>
+<Step title="Controle">
+$k = 1$: $(10 + 2, 10 - 4) = (12, 6)$, en rechtstreeks $Au_0 = (12, 6)$. $k = 2$: $(50 + 4, 50 - 8) = (54, 42)$, en $A(12, 6) = (48 + 6, 24 + 18) = (54, 42)$. Voor grote $k$ neemt de term met $5^k$ het over: $u_k$ draait naar de richting $(1, 1)$ en wordt per stap ongeveer vijf keer zo groot.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $n$ onafhankelijke eigenvectoren in $S$: $AS = S\Lambda$, dus $S^{-1}AS = \Lambda$ en $A = S\Lambda S^{-1}$.
+- $A^k = S\Lambda^kS^{-1}$; de machten gaan naar nul als elke $|\lambda| < 1$.
+- Verschillende eigenwaarden garanderen dat diagonaliseren lukt; een herhaalde eigenwaarde heeft evenveel eigenvectoren nodig als haar multipliciteit, en die eigenvectoren heeft $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ niet.
+- $u_{k+1} = Au_k$: ontwikkel $u_0$ naar eigenvectoren, en elk deel wordt bij elke stap met zijn eigen $\lambda$ vermenigvuldigd.
+- Fibonacci: $\lambda = (1 \pm \sqrt5)/2$; de getallen groeien met een factor van ongeveer $1.618$ per stap.

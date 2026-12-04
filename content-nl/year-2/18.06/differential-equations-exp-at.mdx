@@ -1,0 +1,145 @@
+---
+translatedFrom: "052406993f54"
+status: reviewed
+title: "Differentiaalvergelijkingen en exp(At)"
+summary: "Een stelsel du/dt = Au met constante coëfficiënten wordt opgelost met exponentiële functies: elke eigenwaarde λ met eigenvector x geeft een zuivere oplossing e^(λt)x, en u(t) = c₁e^(λ₁t)x₁ + ⋯ + cₙe^(λₙt)xₙ, waarbij de c's vastliggen door u(0) = Sc. Dit is de tegenhanger van de λᵏ van het vorige college voor machten. In het voorbeeld van Strang, A = (−1 2; 1 −2), u(0) = (1, 0), zijn de eigenwaarden 0 en −3, is de oplossing ⅓(2, 1) + ⅓e^(−3t)(1, −1), en komt ze tot rust in de stationaire toestand (⅔, ⅓). Stabiliteit (u → 0) vraagt dat elke eigenwaarde een negatief reëel deel heeft, want |e^(6it)| = 1; een stationaire toestand vraagt één eigenwaarde 0 en de rest met negatieve reële delen; een positief reëel deel laat de oplossing exploderen. Voor 2 × 2 is het criterium spoor < 0 en determinant > 0. De keuze u = Sv ontkoppelt de vergelijkingen tot dvᵢ/dt = λᵢvᵢ, wat u(t) = Se^(Λt)S⁻¹u(0) = e^(At)u(0) geeft. De matrixexponentiaal is de reeks I + At + (At)²/2! + ⋯, die altijd convergeert; e^(Λt) is diagonaal met de elementen e^(λᵢt). Stabiliteit betekent voor machten |λ| < 1, voor exponentiële functies Re λ < 0. Een vergelijking van de tweede orde y″ + by′ + ky = 0 wordt een 2 × 2-stelsel met u = (y′, y)."
+quiz:
+  - question: "Bij welke eigenwaarden gaat elke oplossing van $du/dt = Au$ naar nul?"
+    choices: ["Alle $|\\lambda| < 1$", "Alle reële delen van $\\lambda$ negatief", "Alle $\\lambda$ reëel", "Eén $\\lambda = 0$, de rest negatief"]
+    explanation: "$|e^{\\lambda t}| = e^{(\\text{Re}\\,\\lambda)t}$, en dat gaat naar nul precies als het reële deel negatief is. $|\\lambda| < 1$ is het criterium voor machten $A^k$."
+  - question: "Een $2 \\times 2$-matrix heeft spoor $-3$ en determinant $-6$. Is $du/dt = Au$ stabiel?"
+    choices: ["Nee: een negatieve determinant betekent dat één eigenwaarde positief is", "Ja, omdat het spoor negatief is", "Ja, omdat beide getallen negatief zijn", "Dat is niet te beslissen"]
+    explanation: "Het product van de eigenwaarden is $-6$, dus ze zijn reëel met tegengestelde tekens; de positieve laat de oplossing exploderen. Stabiliteit vraagt spoor $< 0$ en determinant $> 0$."
+  - question: "In het voorbeeld van Strang zijn de eigenwaarden $0$ en $-3$. Wat gebeurt er als $t \\to \\infty$?"
+    choices: ["De oplossing explodeert", "De oplossing nadert een stationaire toestand langs de eigenvector bij $\\lambda = 0$", "De oplossing gaat naar nul", "De oplossing oscilleert"]
+    explanation: "Het deel met $e^{-3t}$ sterft uit en $e^{0t} = 1$ blijft: $u \\to c_1x_1 = \\frac13(2, 1)$."
+  - question: "Waarom convergeert de reeks $e^{At} = I + At + \\frac{(At)^2}{2!} + \\cdots$ altijd?"
+    choices: ["Omdat $A$ diagonaliseerbaar is", "Omdat de faculteiten in de noemers sneller groeien dan de machten", "Omdat de eigenwaarden van $At$ onder 1 liggen", "Omdat $t$ klein is"]
+    explanation: "Delen door $n!$ wint van $(At)^n$, voor elke $A$ en $t$. De meetkundige reeks voor $(I - At)^{-1}$, zonder faculteiten, vraagt dat de eigenwaarden van $At$ onder 1 liggen."
+flashcards:
+  - front: "Zuivere exponentiële oplossingen van $du/dt = Au$"
+    back: "$u = e^{\\lambda t}x$ met $Ax = \\lambda x$. Algemene oplossing: $c_1e^{\\lambda_1t}x_1 + \\cdots + c_ne^{\\lambda_nt}x_n$, met $Sc = u(0)$."
+  - front: "Stabiliteit bij differentiaalvergelijkingen"
+    back: "$u(t) \\to 0$ als elke $\\text{Re}\\,\\lambda < 0$. Stationaire toestand: één $\\lambda = 0$, de andere $\\text{Re}\\,\\lambda < 0$. Exploderen: een $\\text{Re}\\,\\lambda > 0$."
+  - front: "Stabiliteitscriterium voor $2 \\times 2$"
+    back: "Spoor $< 0$ en determinant $> 0$."
+  - front: "Matrixexponentiaal"
+    back: "$e^{At} = I + At + \\frac{(At)^2}{2!} + \\cdots = Se^{\\Lambda t}S^{-1}$, met $e^{\\Lambda t}$ diagonaal: $e^{\\lambda_1t}, \\dots, e^{\\lambda_nt}$."
+leadsTo:
+  - "Markovmatrices: een eigenwaarde 1 geeft een stationaire toestand voor machten, zoals eigenwaarde 0 dat hier doet."
+---
+
+Dit college is de lancering van de differentiaalvergelijkingen (differential equations): stelsels lineaire vergelijkingen van de eerste orde met constante coëfficiënten (constant coefficients; transcript, pagina 1). Hun oplossingen zijn **exponentiële functies** (exponentials), en uitzoeken wat er in de exponent staat en waarmee ze vermenigvuldigd worden, is lineaire algebra. Alles loopt parallel aan [machten van een matrix](/courses/18-06/diagonalization-and-powers), met exponentiële functies in plaats van machten (pagina 1). Hetzelfde onderwerp vanuit de kant van de differentiaalvergelijkingen staat in [stelsels van eerste orde](/courses/18-03/eigenvalues-linear-systems) van 18.03.
+
+## Het voorbeeld van Strang
+
+Twee onbekenden $u_1, u_2$, met bij het begin alles in $u_1$ (pagina 1):
+
+<Formula label="Het stelsel" tex="\frac{du}{dt} = Au, \qquad A = \begin{pmatrix} -1 & 2 \\ 1 & -2 \end{pmatrix}, \qquad u(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}" cite="reading1" at="p. 1" />
+
+Door de term met $u_1$ is $du_2/dt$ eerst positief: de stroom gaat van $u_1$ naar $u_2$ (pagina 1). Eerste taak, vóór al het andere: de eigenwaarden (eigenvalues) en eigenvectoren (eigenvectors) van $A$ (pagina's 1–2).
+
+$A$ is singulier (singular; haar tweede kolom is $-2$ keer de eerste), dus één eigenwaarde is $0$. Het spoor (trace) is $-3$, dus de andere is $-3$ (pagina 2). De karakteristieke veelterm (characteristic polynomial) bevestigt het (pagina 2):
+
+<Formula label="Eigenwaarden" tex="\det(A - \lambda I) = \lambda^2 + 3\lambda = \lambda(\lambda + 3), \qquad \lambda_1 = 0,\ \lambda_2 = -3" cite="reading1" at="pp. 2–3" />
+
+De eigenwaarden zeggen al veel (pagina 3). Het antwoord krijgt een deel met $e^{-3t}$, dat heel klein wordt, en een deel met $e^{0t} = 1$, dat niet verandert: een **stationaire toestand** (steady state), die van de eigenwaarde nul komt. De eigenvectoren zijn $x_1 = (2, 1)$, in de nulruimte (nullspace) van $A$, en $x_2 = (1, -1)$, in de nulruimte van $A + 3I$ (pagina's 4–5).
+
+## Zuivere exponentiële oplossingen
+
+Elke eigenwaarde geeft een zuivere exponentiële oplossing, en de algemene oplossing (general solution) combineert ze (pagina 5):
+
+<Formula label="Algemene oplossing" tex="u(t) = c_1e^{\lambda_1t}x_1 + c_2e^{\lambda_2t}x_2" cite="reading1" at="p. 5" />
+
+Controle van $u = e^{\lambda_1t}x_1$: de afgeleide naar de tijd brengt $\lambda_1$ naar voren, dus het linkerlid is $\lambda_1e^{\lambda_1t}x_1$, en het rechterlid is $Ae^{\lambda_1t}x_1 = e^{\lambda_1t}\lambda_1x_1$ omdat $Ax_1 = \lambda_1x_1$ (pagina 6). Deze zuivere exponentiële functies zijn de tegenhanger van de zuivere machten $c_1\lambda_1^kx_1 + c_2\lambda_2^kx_2$ van het vorige college voor $u_{k+1} = Au_k$ (pagina's 6–7).
+
+In het voorbeeld is $e^{0t} = 1$ (pagina 7):
+
+<Formula label="De oplossing van het voorbeeld" tex="u(t) = c_1\begin{pmatrix} 2 \\ 1 \end{pmatrix} + c_2e^{-3t}\begin{pmatrix} 1 \\ -1 \end{pmatrix}" cite="reading1" at="p. 7" />
+
+De constanten komen uit de beginvoorwaarde (initial condition). Bij $t = 0$: $c_1(2, 1) + c_2(1, -1) = (1, 0)$. Met beide $c$'s gelijk aan 1 is de som $(3, 0)$, dus $c_1 = c_2 = \frac13$ (pagina's 7–8). Als $t \to \infty$ verdwijnt het tweede deel (pagina 8):
+
+<Formula label="Stationaire toestand" tex="u(\infty) = \frac13\begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 2/3 \\ 1/3 \end{pmatrix}" cite="reading1" at="p. 8" />
+
+De vergelijkingen voor $c$ zijn $Sc = u(0)$, met de eigenvectormatrix (eigenvector matrix) $S$ (pagina's 13–14; Strang komt hierop terug na het stabiliteitscriterium hieronder). Zet de hoeveelheid van elke zuivere exponentiële functie bij het begin goed, en elke gaat voorgoed haar eigen weg (pagina 14).
+
+## Stabiliteit, stationaire toestand, exploderen
+
+Niet elk stelsel heeft een stationaire toestand; oplossingen kunnen naar nul gaan of exploderen (blow up), en de eigenwaarden beslissen (pagina's 8–9). Eigenwaarden kunnen complex zijn, dus neem $\lambda = -3 + 6i$ (pagina's 9–10):
+
+<Formula label="De grootte van een complexe exponentiële functie" tex="\left|e^{(-3 + 6i)t}\right| = e^{-3t}\left|e^{6it}\right| = e^{-3t}, \qquad e^{6it} = \cos 6t + i\sin 6t" cite="reading1" at="pp. 9–10" />
+
+$e^{6it}$ loopt rond over de eenheidscirkel (unit circle), met $\cos^2 + \sin^2 = 1$; het imaginaire deel (imaginary part) laat de oplossing alleen oscilleren, en het **reële deel** (real part) beslist (pagina 10). Dus (pagina's 9–10):
+
+- **Stabiliteit** (stability), $u(t) \to 0$: elke eigenwaarde heeft $\text{Re}\,\lambda < 0$.
+- **Stationaire toestand**: één eigenwaarde $\lambda_1 = 0$ en alle andere met $\text{Re}\,\lambda < 0$.
+- **Exploderen**: een eigenwaarde heeft $\text{Re}\,\lambda > 0$.
+
+$A$ vervangen door $-A$ keert elke eigenwaarde om: het voorbeeld zou $e^{+3t}$ krijgen en exploderen, terwijl de eigenwaarde nul nul blijft (pagina 11).
+
+**Het criterium voor $2 \times 2$** (pagina's 11–13). Voor $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ betekent stabiliteit dat beide eigenwaarden een negatief reëel deel hebben. Hun som is het spoor $a + d$, dus het spoor moet negatief zijn (complexe eigenwaarden komen met $\pm$ hetzelfde imaginaire deel, dat wegvalt) (pagina's 11–12). Dat is niet genoeg: $\begin{pmatrix} -2 & 0 \\ 0 & 1 \end{pmatrix}$ heeft spoor $-1$ maar eigenwaarde $+1$, en explodeert (pagina 12). De tweede voorwaarde gaat over de determinant, het product van de eigenwaarden, dat positief is als beide negatief zijn (pagina 13):
+
+<Formula label="Stabiliteit voor twee bij twee" tex="\operatorname{trace} = \lambda_1 + \lambda_2 < 0 \quad\text{en}\quad \det A = \lambda_1\lambda_2 > 0" cite="reading1" at="pp. 12–13" />
+
+## Ontkoppelen met S
+
+$A$ koppelt $u_1$ en $u_2$; de eigenvectoren ontkoppelen (uncouple) ze (pagina 14). Neem $u = Sv$. Dan is $S\,dv/dt = ASv$, en vermenigvuldigen met $S^{-1}$ geeft het diagonale stelsel (pagina 15):
+
+<Formula label="Ontkoppeld stelsel" tex="\frac{dv}{dt} = S^{-1}AS\,v = \Lambda v, \qquad \frac{dv_i}{dt} = \lambda_iv_i" cite="reading1" at="p. 15" />
+
+Elke vergelijking wordt apart opgelost, $v(t) = e^{\Lambda t}v(0)$, en teruggaan naar $u$ geeft (pagina 15):
+
+<Formula label="Oplossing met de exponentiaal" tex="u(t) = Se^{\Lambda t}S^{-1}u(0) = e^{At}u(0)" cite="reading1" at="pp. 15–16" />
+
+## De matrixexponentiaal
+
+Wat betekent $e$ tot de macht een matrix (pagina 16)? De machtreeks (power series) voor $e^x$ werkt ook voor matrices, met $I$ voor 1 en $At$ voor $x$ (pagina's 16–17):
+
+<Formula label="Exponentiële reeks" tex="e^{At} = I + At + \frac{(At)^2}{2} + \frac{(At)^3}{6} + \cdots + \frac{(At)^n}{n!} + \cdots" cite="reading1" at="pp. 16–17" />
+
+Strang noemt haar een van de twee mooie reeksen van Taylor (Taylor series). De andere is de meetkundige reeks (geometric series) $1 + x + x^2 + \cdots = 1/(1 - x)$, die voor matrices geeft (pagina's 17–18)
+
+<Formula label="Meetkundige reeks" tex="(I - At)^{-1} = I + At + (At)^2 + (At)^3 + \cdots" cite="reading1" at="pp. 17–18" />
+
+Voor kleine $t$ is $(I - At)^{-1} \approx I + At$ (pagina 17). De exponentiële reeks is de betere: door de faculteiten (factorials) gaan haar termen naar nul voor **elke** $A$ en $t$, dus ze convergeert altijd. De meetkundige reeks convergeert alleen als alle eigenwaarden van $At$ in grootte onder 1 liggen (pagina 18).
+
+Om de reeks te verbinden met $S$ en $\Lambda$ schrijf je $A = S\Lambda S^{-1}$, dus $A^2 = S\Lambda^2S^{-1}$ enzovoort, en $I = SS^{-1}$ (pagina's 19–20):
+
+<Formula label="De exponentiaal via diagonaliseren" tex="e^{At} = S\left(I + \Lambda t + \frac{(\Lambda t)^2}{2} + \cdots\right)S^{-1} = Se^{\Lambda t}S^{-1}" cite="reading1" at="pp. 19–20" />
+
+De reeks werkt altijd; deze formule neemt aan dat $A$ te diagonaliseren (diagonalised) is, met $n$ onafhankelijke eigenvectoren (pagina 20). (Voor de paar matrices zonder die eigenvectoren merkt Strang op dat je ze nog wel driehoekig kunt maken.) De exponentiaal van de diagonaalmatrix $\Lambda$ is diagonaal (pagina 21):
+
+<Formula label="De exponentiaal van een diagonaalmatrix" tex="e^{\Lambda t} = \begin{pmatrix} e^{\lambda_1t} & & \\ & \ddots & \\ & & e^{\lambda_nt} \end{pmatrix}" cite="reading1" at="p. 21" />
+
+Dus $e^{At} \to 0$ precies als elke $\text{Re}\,\lambda < 0$ (pagina's 21–22). In het complexe vlak (complex plane) verschillen de twee stabiliteitsgebieden (pagina 22): voor differentiaalvergelijkingen het **linkerhalfvlak** (left half-plane) $\text{Re}\,\lambda < 0$; voor machten $A^k$ de **eenheidsschijf** (unit disc) $|\lambda| < 1$.
+
+## Een vergelijking van de tweede orde als stelsel
+
+Een laatste voorbeeld: $y'' + by' + ky = 0$ (pagina 22). Voeg, net als bij Fibonacci, de triviale vergelijking $y' = y'$ toe en gebruik de vector $u = (y', y)$ (pagina 23):
+
+<Formula label="Vorm van de eerste orde" tex="u = \begin{pmatrix} y' \\ y \end{pmatrix}, \qquad u' = \begin{pmatrix} y'' \\ y' \end{pmatrix} = \begin{pmatrix} -b & -k \\ 1 & 0 \end{pmatrix}\begin{pmatrix} y' \\ y \end{pmatrix}" cite="reading1" at="p. 23" />
+
+De eerste rij is de vergelijking, de tweede rij de triviale (pagina 23). (Strang zegt hier "een enkele vergelijking van de eerste orde"; hij bedoelt die van de tweede orde.) Een vergelijking van de vijfde orde wordt op dezelfde manier een $5 \times 5$-stelsel: haar coëfficiënten (met mintekens, zoals $-b$ en $-k$) in de bovenste rij en vier triviale vergelijkingen die enen geven net onder de diagonaal, de andere elementen nul (pagina 23). De eigenwaarden van zo'n matrix blijken vanzelf verbonden met de differentiaalvergelijking (pagina's 23–24).
+
+<WorkedExample title="Een eigen stroming">
+<Problem>
+(a) Los $du/dt = Au$ op met $A = \begin{pmatrix} -1 & 3 \\ 1 & -3 \end{pmatrix}$ en $u(0) = (0, 4)$, en bepaal de stationaire toestand. (b) Beslis zonder eigenwaarden te zoeken of $B = \begin{pmatrix} -2 & 1 \\ -3 & 1 \end{pmatrix}$ en $C = \begin{pmatrix} -4 & 1 \\ 2 & 1 \end{pmatrix}$ stabiel zijn.
+</Problem>
+<Step title="(a) Eigenwaarden en eigenvectoren">
+$A$ is singulier (kolom 2 is $-3$ keer kolom 1), en het spoor is $-4$: $\lambda_1 = 0$, $\lambda_2 = -4$. De nulruimte van $A$ bevat $x_1 = (3, 1)$; $A + 4I = \begin{pmatrix} 3 & 3 \\ 1 & 1 \end{pmatrix}$ geeft $x_2 = (1, -1)$.
+</Step>
+<Step title="(a) Constanten en oplossing">
+$c_1(3, 1) + c_2(1, -1) = (0, 4)$: $3c_1 + c_2 = 0$ en $c_1 - c_2 = 4$, dus $c_1 = 1$, $c_2 = -3$. Dan is $u(t) = (3, 1) - 3e^{-4t}(1, -1) = (3 - 3e^{-4t},\ 1 + 3e^{-4t})$. Bij $t = 0$ is dit $(0, 4)$. Het totaal $u_1 + u_2 = 4$ verandert nooit (de som van elke kolom van $A$ is nul), en $u \to (3, 1)$.
+</Step>
+<Step title="(b) Spoor en determinant">
+$B$: spoor $-1 < 0$, determinant $-2 + 3 = 1 > 0$: stabiel. (Haar eigenwaarden zijn complex, $(-1 \pm i\sqrt3)/2$, met reëel deel $-\frac12$.) $C$: spoor $-3 < 0$ maar determinant $-4 - 2 = -6 < 0$: instabiel, met één positieve eigenwaarde $(-3 + \sqrt{33})/2 \approx 1.37$.
+</Step>
+</WorkedExample>
+
+## Samenvatting
+
+- $du/dt = Au$: zuivere oplossingen $e^{\lambda t}x$; $u(t) = \sum c_ie^{\lambda_it}x_i$ met $Sc = u(0)$.
+- Re $\lambda < 0$ voor alle: verval. Eén $\lambda = 0$, de rest Re $< 0$: stationaire toestand. Een Re $\lambda > 0$: exploderen. Voor $2 \times 2$: spoor $< 0$, det $> 0$.
+- $u = Sv$ ontkoppelt het stelsel; $u(t) = e^{At}u(0) = Se^{\Lambda t}S^{-1}u(0)$.
+- $e^{At} = I + At + (At)^2/2! + \cdots$ convergeert altijd; $e^{\Lambda t}$ is diagonaal.
+- Machten: stabiel binnen de eenheidsschijf. Exponentiële functies: stabiel in het linkerhalfvlak.

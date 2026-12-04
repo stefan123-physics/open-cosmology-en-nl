@@ -1,0 +1,1025 @@
+---
+translatedFrom: "79f3fb737cb1"
+status: reviewed
+title: "Opgavenset 6: projecties, de kleinstekwadratenmethode en Gram-Schmidt"
+summary: "Zes eigen opgaven bij college 15, 16 en 17: projecteren op een lijn en op een vlak, de projectiematrix en haar twee eigenschappen, het dichtstbijzijnde punt, een rechte lijn fitten met de kleinstekwadratenmethode en het effect van een uitschieter, de projectie op de loodrechte ruimte, spiegelingen, wanneer AᵀA inverteerbaar is, de methode van Gram-Schmidt en A = QR, projecties met orthonormale vectoren, en orthogonale matrices."
+---
+
+Deze set oefent drie lessen: [projecties op deelruimten](/courses/18-06/projections-onto-subspaces) (college 15), [projectiematrices en de kleinstekwadratenmethode](/courses/18-06/projection-matrices-least-squares) (college 16) en [orthogonale matrices en Gram-Schmidt](/courses/18-06/orthogonal-matrices-gram-schmidt) (college 17). Orthogonale deelruimten (orthogonal subspaces) en complementen (college 14) horen bij Opgavenset 5, en determinanten beginnen in Opgavenset 7, dus niets hier gebruikt een determinant.
+
+De opgavensets van MIT voor 18.06 geven oefeningen op uit een leerboek dat niet open gelicentieerd is, dus deze set bestaat uit eigen opgaven bij dezelfde colleges, in de volgorde van de colleges van MIT. Er is geen opgave van MIT of uit het leerboek gebruikt: elke matrix en elk getal hieronder is van ons, en dat geldt ook voor de hints en de uitwerkingen. De formules komen uit de lessen en uit de transcripten van de colleges die ze citeren.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ of kies daarna je uitkomst in het antwoordvak en druk op Controleren.
+
+Een getalvak wil een decimaal getal, geen breuk of wortel: schrijf $0.25$, niet $1/4$. Elk getalvak accepteert elke waarde die hoogstens $0.01$ van de exacte waarde afwijkt, dus geef minstens twee decimalen als het antwoord geen geheel getal is. Een matrix of een vector kun je niet typen: een vak vraagt naar een van de elementen (entries), een lengte of een enkel getal, of je kiest uit een lijst. De elementen worden genummerd per rij, dan per kolom, beginnend bij 1: "rij 1, kolom 2" is het element in de eerste rij en de tweede kolom. Een vector wordt geschreven als een lijst, $(1, 2, 2)$, en zijn "tweede component" is het tweede getal in die lijst.
+
+Een formulevak neemt gewone tekst aan, bijvoorbeeld `(5 + beta^2)/3`, en accepteert elke juiste schrijfwijze van het antwoord. Typ $\beta$ als `beta`.
+
+Sommige onderdelen vragen je iets aan te tonen. Die hebben geen antwoordvak: schrijf je redenering op, open dan de uitwerking en beoordeel jezelf. MIT geeft voor deze opgaven geen punten: de punten hier (in totaal 100) en hun verdeling over de onderdelen zijn van ons. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+## Wat je nodig hebt uit de lessen
+
+**Projecteren op een lijn** (college 15). Het punt $p = \hat xa$ op de lijn door $a$ dat het dichtst bij $b$ ligt, laat een fout (error) $e = b - p$ over die loodrecht (perpendicular) staat op $a$. Die rechte hoek geeft $\hat x$, en $p$ is een matrix $P$ keer $b$:
+
+<Formula label="Projectie op een lijn" tex="a^T(b - \hat xa) = 0, \qquad \hat x = \frac{a^Tb}{a^Ta}, \qquad p = Pb, \qquad P = \frac{aa^T}{a^Ta}" cite="reading1" at="pp. 2–5" />
+
+**Projecteren op een deelruimte** (subspace; college 15). Zet een basis van de deelruimte in de kolommen van $A$. De fout moet loodrecht staan op elke kolom, en dat geeft de **normaalvergelijkingen** (normal equations) en drie antwoorden:
+
+<Formula label="Projectie op de kolomruimte" tex="A^T(b - A\hat x) = 0, \qquad A^TA\hat x = A^Tb, \qquad p = A\hat x, \qquad P = A(A^TA)^{-1}A^T" cite="reading1" at="pp. 13–17" />
+
+Elke projectiematrix (projection matrix) heeft de twee eigenschappen
+
+<Formula label="De twee eigenschappen" tex="P^T = P, \qquad P^2 = P" cite="reading1" at="pp. 7, 18–19" />
+
+**De twee projecties** (projections; college 16). $Pb = b$ voor $b$ in de kolomruimte (column space) en $Pb = 0$ voor $b$ in $N(A^T)$, de ruimte die daar loodrecht op staat. Elke $b$ valt uiteen in de twee delen, en $I - P$ is de projectie op de loodrechte ruimte:
+
+<Formula label="$b = p + e$" tex="b = Pb + (I - P)b = p + e" cite="reading2" at="pp. 3–4" />
+
+**De kleinstekwadratenmethode** (least squares; college 16). Om punten $(t, b)$ te fitten (fit) met een lijn $C + Dt$, schrijf je de vergelijkingen $C + Dt = b$ voor alle punten als $Ax = b$ met $x = (C, D)$; de eerste kolom van $A$ bestaat uit enen en de tweede bevat de tijden $t$. De beste lijn maakt $\|Ax - b\|^2 = \|e\|^2$, de som van de kwadraten van de verticale fouten, zo klein mogelijk. Ze is de oplossing van de normaalvergelijkingen $A^TA\hat x = A^Tb$ (pagina's 5–11 van het transcript). $A^TA$ is inverteerbaar (invertible) als de kolommen van $A$ onafhankelijk (independent) zijn, omdat
+
+<Formula label="Waarom $A^TA$ inverteerbaar is" tex="A^TAx = 0 \;\Rightarrow\; x^TA^TAx = \|Ax\|^2 = 0 \;\Rightarrow\; Ax = 0 \;\Rightarrow\; x = 0" cite="reading2" at="pp. 15–17" />
+
+**Orthonormale vectoren** (orthonormal vectors; college 17). Orthonormale kolommen $q_1, \dots, q_n$ van $Q$ geven $Q^TQ = I$. Een vierkante $Q$ met orthonormale kolommen is een **orthogonale matrix** (orthogonal matrix), en dan is $Q^T = Q^{-1}$ (pagina's 2–4). Met orthonormale kolommen heeft de projectie geen inverse nodig, en elke component is een inproduct (dot product):
+
+<Formula label="Projectie met orthonormale kolommen" tex="P = QQ^T, \qquad \hat x = Q^Tb, \qquad \hat x_i = q_i^Tb" cite="reading3" at="pp. 9–11" />
+
+**Gram-Schmidt** (college 17). Begin met onafhankelijke $a, b, c$, neem $A = a$ en trek van elke volgende vector zijn componenten langs de eerdere richtingen af; deel daarna elke vector door zijn lengte:
+
+<Formula label="Gram-Schmidt" tex="B = b - \frac{A^Tb}{A^TA}A, \qquad C = c - \frac{A^Tc}{A^TA}A - \frac{B^Tc}{B^TB}B, \qquad q_1 = \frac{A}{\|A\|}, \; q_2 = \frac{B}{\|B\|}, \; q_3 = \frac{C}{\|C\|}" cite="reading3" at="pp. 13–18" />
+
+In matrixtaal is de oorspronkelijke matrix $QR$, met $R$ een bovendriehoeksmatrix (upper triangular matrix); het element van $R$ in rij $i$ en kolom $j$ is $q_i^T$ keer kolom $j$ (pagina's 22–24).
+
+## Opgave 1
+
+<Exercise id="p1" title="Projecteren op een lijn" points={14}>
+
+Neem $a = (1, 2, 2)$ en $b = (4, 1, 6)$ in $\mathrm{R}^3$.
+
+<Part label="a" points={5}>
+
+Projecteer $b$ op de lijn door $a$: bepaal $\hat x$, de projectie $p$ en de fout $e = b - p$. Geef $\hat x$ en de tweede component van $e$.
+
+<Hint>
+
+Twee inproducten geven $\hat x$: een van $a$ met $b$, een van $a$ met zichzelf.
+
+</Hint>
+
+<Hint>
+
+Daarna is $p$ gelijk aan $\hat x$ keer $a$, en $e$ is wat er van $b$ overblijft. Controleer dat $e$ loodrecht staat op $a$.
+
+</Hint>
+
+<Answer id="p1-a-x" label="$\hat x =$" value="2" tolerance="0.01" calc="p1-a-x" />
+
+<Answer id="p1-a-e2" label="De tweede component van $e$ is" value="-3" tolerance="0.01" calc="p1-a-e2" />
+
+<Solution>
+
+**Het idee.** De fout moet loodrecht staan op de lijn, en die ene voorwaarde legt $\hat x$ vast.
+
+<Step title="Het getal $\hat x$">
+
+$a^Tb = 4 + 2 + 12 = 18$ en $a^Ta = 1 + 4 + 4 = 9$, dus
+
+<Formula label="$\hat x$ voor de lijn" tex="\hat x = \frac{a^Tb}{a^Ta} = \frac{18}{9} = 2, \qquad p = 2a = (2, 4, 4), \qquad e = b - p = (2, -3, 2)" cite="reading1" at="pp. 2–3 (the method; the numbers are our own)" />
+
+</Step>
+
+<Step title="Controle">
+
+$a^Te = 2 - 6 + 4 = 0$: de fout staat loodrecht op $a$. En $\|p\|^2 + \|e\|^2 = 36 + 17 = 53 = \|b\|^2$, de rechthoekige driehoek (right triangle) uit de figuur van het college.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Schrijf de projectiematrix $P$ op de lijn door $a$ op. Geef haar element in rij 2, kolom 3 en haar element in rij 1, kolom 1. Bepaal daarna $Pw$ voor $w = (2, -1, 0)$.
+
+<Hint>
+
+$aa^T$ is een kolom keer een rij: het element in rij $i$, kolom $j$ is de $i$-de component van $a$ keer de $j$-de. Vergeet het delen niet.
+
+</Hint>
+
+<Hint>
+
+Kijk voor $Pw$ naar $a^Tw$ voordat je uitvermenigvuldigt.
+
+</Hint>
+
+<Answer id="p1-b-23" label="Rij 2, kolom 3 van $P$:" value="0.4444" tolerance="0.01" calc="p1-b-23" />
+
+<Answer id="p1-b-11" label="Rij 1, kolom 1 van $P$:" value="0.1111" tolerance="0.01" calc="p1-b-11" />
+
+<Answer id="p1-b-pw" label="$Pw$ is"
+  choices={["de vector $(1, 2, 2)$", "de vector $(0, 0, 0)$", "de vector $(2, -1, 0)$", "de vector $(4, -2, 0)$"]} answer={1} />
+
+<Solution>
+
+**Het idee.** $P = aa^T/a^Ta$ is een matrix van rang één (rank one), en ze stuurt elke vector naar een veelvoud van $a$.
+
+<Step title="De matrix">
+
+<Formula label="$P$ voor de lijn door $a$" tex="P = \frac{aa^T}{a^Ta} = \frac19\begin{pmatrix} 1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4 \end{pmatrix}" cite="reading1" at="pp. 4–5 (the method; the numbers are our own)" />
+
+Rij 2, kolom 3 is $4/9 \approx 0.4444$, en rij 1, kolom 1 is $1/9 \approx 0.1111$.
+
+</Step>
+
+<Step title="$Pw$">
+
+$a^Tw = 2 - 2 + 0 = 0$, dus $Pw = a\,(a^Tw)/a^Ta = 0$: $w$ staat loodrecht op de lijn, en zijn projectie is de nulvector (zero vector).
+
+</Step>
+
+<Step title="Controle">
+
+$Pb = a\,(a^Tb)/9 = 2a = (2, 4, 4)$, de $p$ van onderdeel (a). $P$ is symmetrisch (symmetric), elke kolom is een veelvoud van $a$ (rang één), en de som van de diagonaal is $(1 + 4 + 4)/9 = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Toon aan, zonder de $3 \times 3$-matrices uit te vermenigvuldigen, dat $P^2 = P$ voor de $P$ van onderdeel (b). Toon ook aan dat de lijn door $-3a$ dezelfde projectiematrix heeft.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Neem in $P^2 = \frac{aa^T}{a^Ta}\frac{aa^T}{a^Ta}$ de middelste $a^Ta$ samen: dat is een getal.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Een rij keer een kolom in het midden van een product is een getal, en dat valt weg.
+
+<Step title="$P$ in het kwadraat">
+
+<Formula label="$P^2 = P$ voor een lijn" tex="P^2 = \frac{a\,(a^Ta)\,a^T}{(a^Ta)^2} = \frac{aa^T}{a^Ta} = P" cite="reading1" at="p. 7 (the property; the grouping is our own solution)" />
+
+Een tweede keer projecteren laat $p$ waar hij is: $p$ ligt al op de lijn.
+
+</Step>
+
+<Step title="De lijn door $-3a$">
+
+Met $-3a$ in plaats van $a$ wordt de teller $(-3a)(-3a)^T = 9aa^T$ en de noemer $(-3a)^T(-3a) = 9a^Ta$. De $9$ valt weg, dus de matrix is dezelfde $P$: de lijn is niet veranderd (transcript van college 15, pagina's 3–4).
+
+</Step>
+
+<Step title="Controle">
+
+Met getallen: $P^2$ heeft in rij 1, kolom 1 het element $(1 \cdot 1 + 2 \cdot 2 + 2 \cdot 2)/81 = 9/81 = 1/9$, hetzelfde element als $P$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Projecteren op een vlak" points={18}>
+
+De kolommen $a_1 = (1, 0, 1)$ en $a_2 = (0, 1, 2)$ van $A = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 1 & 2 \end{pmatrix}$ spannen een vlak op in $\mathrm{R}^3$. Neem $b = (0, -5, 2)$.
+
+<Part label="a" points={7}>
+
+Los de normaalvergelijkingen op naar $\hat x$, en bepaal daarna $p = A\hat x$ en de fout $e = b - p$. Geef beide componenten van $\hat x$ en het kwadraat van de lengte $\|e\|^2$.
+
+<Hint>
+
+De elementen van $A^TA$ zijn de inproducten van de kolommen met elkaar; de elementen van $A^Tb$ zijn de inproducten van de kolommen met $b$.
+
+</Hint>
+
+<Hint>
+
+De twee normaalvergelijkingen vormen een $2 \times 2$-stelsel: elimineer één onbekende.
+
+</Hint>
+
+<Answer id="p2-a-x1" label="De eerste component van $\hat x$ is" value="2" tolerance="0.01" calc="p2-a-x1" />
+
+<Answer id="p2-a-x2" label="De tweede component van $\hat x$ is" value="-1" tolerance="0.01" calc="p2-a-x2" />
+
+<Answer id="p2-a-e" label="$\|e\|^2 =$" value="24" tolerance="0.01" calc="p2-a-e" />
+
+<Solution>
+
+**Het idee.** De fout staat loodrecht op beide kolommen, $A^T(b - A\hat x) = 0$, en dat is een vierkant stelsel voor $\hat x$.
+
+<Step title="De normaalvergelijkingen">
+
+<Formula label="De normaalvergelijkingen voor het vlak" tex="A^TA = \begin{pmatrix} 2 & 2 \\ 2 & 5 \end{pmatrix}, \quad A^Tb = \begin{pmatrix} 2 \\ -1 \end{pmatrix}: \qquad 2\hat x_1 + 2\hat x_2 = 2, \quad 2\hat x_1 + 5\hat x_2 = -1" cite="reading1" at="pp. 15–16 (the method; the numbers are our own)" />
+
+De eerste vergelijking van de tweede aftrekken laat $3\hat x_2 = -3$ over, dus $\hat x_2 = -1$, en dan is $\hat x_1 = 1 - \hat x_2 = 2$.
+
+</Step>
+
+<Step title="Projectie en fout">
+
+$p = 2a_1 - a_2 = (2, -1, 0)$ en $e = b - p = (-2, -4, 2)$, dus $\|e\|^2 = 4 + 16 + 4 = 24$.
+
+</Step>
+
+<Step title="Controle">
+
+$a_1^Te = -2 + 0 + 2 = 0$ en $a_2^Te = 0 - 4 + 4 = 0$: $e$ staat loodrecht op het vlak, dus ligt in $N(A^T)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={7}>
+
+Bepaal de projectiematrix $P$ op het vlak. Doe het op de korte manier: zoek een vector $n$ die niet nul is en loodrecht staat op beide kolommen, schrijf de projectie op de lijn door $n$ op, en gebruik dat de projectie op het vlak gelijk is aan $I$ min die projectie. Geef het element van $P$ in rij 1, kolom 1 en het element in rij 1, kolom 2.
+
+<Hint>
+
+$n$ is een oplossing van $A^Tn = 0$: twee vergelijkingen met drie onbekenden. Kies zijn laatste component en los de andere twee op.
+
+</Hint>
+
+<Hint>
+
+De projectie op de lijn door $n$ is $nn^T/n^Tn$. Het vlak en die lijn staan loodrecht op elkaar, dus de som van de twee projecties is $I$.
+
+</Hint>
+
+<Answer id="p2-b-11" label="Rij 1, kolom 1 van $P$:" value="0.8333" tolerance="0.01" calc="p2-b-11" />
+
+<Answer id="p2-b-12" label="Rij 1, kolom 2 van $P$:" value="-0.3333" tolerance="0.01" calc="p2-b-12" />
+
+<Solution>
+
+**Het idee.** In $\mathrm{R}^3$ is de ruimte loodrecht op een vlak een lijn, en $b = Pb + (I - P)b$ verdeelt $b$ over de twee.
+
+<Step title="De loodrechte lijn">
+
+$A^Tn = 0$ zegt $n_1 + n_3 = 0$ en $n_2 + 2n_3 = 0$. Met $n_3 = 1$: $n = (-1, -2, 1)$, en $n^Tn = 6$.
+
+</Step>
+
+<Step title="De matrix">
+
+<Formula label="$P$ uit de loodrechte lijn" tex="P = I - \frac{nn^T}{n^Tn} = I - \frac16\begin{pmatrix} 1 & 2 & -1 \\ 2 & 4 & -2 \\ -1 & -2 & 1 \end{pmatrix} = \frac16\begin{pmatrix} 5 & -2 & 1 \\ -2 & 2 & 2 \\ 1 & 2 & 5 \end{pmatrix}" cite="reading2" at="pp. 3–4 (I − P; the numbers are our own)" />
+
+Rij 1, kolom 1 is $5/6 \approx 0.8333$ en rij 1, kolom 2 is $-2/6 \approx -0.3333$.
+
+</Step>
+
+<Step title="Controle">
+
+De lange manier geeft dezelfde matrix: eliminatie geeft $(A^TA)^{-1} = \frac16\begin{pmatrix} 5 & -2 \\ -2 & 2 \end{pmatrix}$ (vermenigvuldig terug: $\begin{pmatrix} 2 & 2 \\ 2 & 5 \end{pmatrix}$ keer deze matrix is $I$), en $A(A^TA)^{-1}A^T$ heeft in rij 1, kolom 1 het element $5/6$. Ook is $Pb = \frac16(0 + 10 + 2, 0 - 10 + 4, 0 - 10 + 10) = (2, -1, 0) = p$, en $Pa_1 = a_1$, $Pn = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Toon aan dat $p$ echt het punt van het vlak is dat het dichtst bij $b$ ligt: voor elke $x$ geldt
+
+<Formula label="Het dichtstbijzijnde punt" tex="\|b - Ax\|^2 = \|b - A\hat x\|^2 + \|A(\hat x - x)\|^2" cite="reading1" at="p. 1 (the closest point; the identity is our own solution)" />
+
+dus geen enkele $Ax$ ligt dichter bij $b$ dan $p = A\hat x$.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Schrijf $b - Ax = (b - A\hat x) + A(\hat x - x)$ en werk het kwadraat van de lengte van een som uit.
+
+</Hint>
+
+<Hint>
+
+De kruisterm (cross term) bevat $(A(\hat x - x))^Te$. Wat zeggen de normaalvergelijkingen over $A^Te$?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De fout staat loodrecht op de hele kolomruimte, dus de stelling van Pythagoras is van toepassing.
+
+<Step title="Uitwerken">
+
+Met $e = b - A\hat x$ en $v = A(\hat x - x)$ is $\|e + v\|^2 = \|e\|^2 + 2v^Te + \|v\|^2$. En $v^Te = (\hat x - x)^TA^Te = 0$, omdat de normaalvergelijkingen zeggen dat $A^T(b - A\hat x) = 0$ (transcript van college 15, pagina 13).
+
+</Step>
+
+<Step title="Conclusie">
+
+Dus $\|b - Ax\|^2 = \|e\|^2 + \|v\|^2 \ge \|e\|^2$, met gelijkheid alleen als $A(\hat x - x) = 0$, dat wil zeggen (omdat de kolommen onafhankelijk zijn) alleen voor $x = \hat x$.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $x = (0, 0)$: $\|b\|^2 = 0 + 25 + 4 = 29$, en $\|e\|^2 + \|p\|^2 = 24 + 5 = 29$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="De beste rechte lijn" points={20}>
+
+Vier metingen $(t, b)$ zijn $(-1, 0)$, $(0, 1)$, $(1, 3)$ en $(2, 2)$. Fit ze met een rechte lijn $b = C + Dt$ volgens de kleinstekwadratenmethode.
+
+<Part label="a" points={7}>
+
+Schrijf de vier vergelijkingen als $Ax = b$ met $x = (C, D)$. Bereken $A^TA$ en $A^Tb$, en los de normaalvergelijkingen op. Geef het element van $A^TA$ in rij 2, kolom 2, de tweede component van $A^Tb$, en de beste $C$ en $D$.
+
+<Hint>
+
+$A$ heeft een kolom enen en een kolom tijden. Dus $A^TA$ bevat het aantal punten, de som van de tijden en de som van hun kwadraten; $A^Tb$ bevat de som van de $b$'s en de som van de producten $tb$.
+
+</Hint>
+
+<Hint>
+
+Elimineer $C$ uit de twee normaalvergelijkingen om eerst $D$ te vinden.
+
+</Hint>
+
+<Answer id="p3-a-ata" label="Rij 2, kolom 2 van $A^TA$:" value="6" tolerance="0.01" calc="p3-a-ata" />
+
+<Answer id="p3-a-atb" label="De tweede component van $A^Tb$ is" value="7" tolerance="0.01" calc="p3-a-atb" />
+
+<Answer id="p3-a-c" label="$C =$" value="1.1" tolerance="0.01" calc="p3-a-c" />
+
+<Answer id="p3-a-d" label="$D =$" value="0.8" tolerance="0.01" calc="p3-a-d" />
+
+<Solution>
+
+**Het idee.** Vier vergelijkingen met twee onbekenden hebben geen oplossing; de normaalvergelijkingen $A^TA\hat x = A^Tb$ geven de beste.
+
+<Step title="De matrices">
+
+<Formula label="De vier vergelijkingen en hun normaalvergelijkingen" tex="A = \begin{pmatrix} 1 & -1 \\ 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}, \quad b = \begin{pmatrix} 0 \\ 1 \\ 3 \\ 2 \end{pmatrix}, \qquad A^TA = \begin{pmatrix} 4 & 2 \\ 2 & 6 \end{pmatrix}, \quad A^Tb = \begin{pmatrix} 6 \\ 7 \end{pmatrix}" cite="reading2" at="pp. 4–5, 9–10 (the method; the numbers are our own)" />
+
+De som van de kwadraten van de tijden is $1 + 0 + 1 + 4 = 6$, en de som van de producten $tb$ is $0 + 0 + 3 + 4 = 7$.
+
+</Step>
+
+<Step title="Oplossen">
+
+De normaalvergelijkingen zijn $4C + 2D = 6$ en $2C + 6D = 7$. Twee keer de tweede min de eerste geeft $10D = 8$, dus $D = 0.8$, en dan is $4C = 6 - 1.6 = 4.4$, dus $C = 1.1$. De beste lijn is $b = 1.1 + 0.8t$.
+
+</Step>
+
+<Step title="Controle">
+
+Vul de getallen in: $4(1.1) + 2(0.8) = 6$ en $2(1.1) + 6(0.8) = 7$. Onderdeel (b) controleert dat de fouten loodrecht staan op beide kolommen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal de hoogten $p$ van de beste lijn op de vier tijdstippen en de fouten $e = b - p$. Geef de fout bij $t = 2$ en de totale kwadratische fout $\|e\|^2$.
+
+<Hint>
+
+$p = A\hat x$: vul elk tijdstip in $C + Dt$ in, met de $C$ en $D$ van onderdeel (a).
+
+</Hint>
+
+<Answer id="p3-b-e4" label="De fout bij $t = 2$ is" value="-0.7" tolerance="0.01" calc="p3-b-e4" />
+
+<Answer id="p3-b-ee" label="$\|e\|^2 =$" value="1.8" tolerance="0.01" calc="p3-b-ee" />
+
+<Solution>
+
+**Het idee.** $b = p + e$ met $p$ in de kolomruimte en $e$ loodrecht erop.
+
+<Step title="Hoogten en fouten">
+
+<Formula label="Projectie en fout voor de vier punten" tex="p = A\hat x = \begin{pmatrix} 0.3 \\ 1.1 \\ 1.9 \\ 2.7 \end{pmatrix}, \qquad e = b - p = \begin{pmatrix} -0.3 \\ -0.1 \\ 1.1 \\ -0.7 \end{pmatrix}" cite="reading2" at="pp. 12–13 (the method; the numbers are our own)" />
+
+De fout bij $t = 2$ is $2 - 2.7 = -0.7$, en $\|e\|^2 = 0.09 + 0.01 + 1.21 + 0.49 = 1.8$.
+
+</Step>
+
+<Step title="Controle">
+
+$e$ staat loodrecht op de kolom enen, $-0.3 - 0.1 + 1.1 - 0.7 = 0$, en op de kolom tijden, $0.3 + 0 + 1.1 - 1.4 = 0$, zoals in het voorbeeld van het college (transcript van college 16, pagina's 13–14).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Stel nu dat de laatste meting $\beta$ was geweest in plaats van $2$, met de andere drie onveranderd. Bepaal de beste helling (slope) $D$ als formule in $\beta$. Neem daarna de uitschieter (outlier) $\beta = 12$ en geef de fout van de nieuwe beste lijn bij $t = 2$.
+
+<Hint>
+
+Alleen $A^Tb$ verandert: zijn componenten worden de som van de $b$'s en de som van de producten $tb$, nu met $\beta$ erin. $A^TA$ is dezelfde als in onderdeel (a).
+
+</Hint>
+
+<Hint>
+
+Los op dezelfde manier op als in onderdeel (a). Voor de fout bij $t = 2$ heb je ook $C$ voor $\beta = 12$ nodig.
+
+</Hint>
+
+<Answer id="p3-c-d" label="$D =$" expr="(2 + 3*beta)/10"
+  vars={{ beta: [4, 20] }} names={{ beta: "\\beta" }}
+  mistakes={[
+    { expr: "(9 + beta)/10", hint: "Dat is het snijpunt C met de verticale as. De helling D is de andere onbekende van de normaalvergelijkingen." },
+    { expr: "(2 + 3*beta)/2", hint: "Rij 2, kolom 2 van AᵀA is de som van de kwadraten van de tijden, niet de som van de tijden." }
+  ]} />
+
+<Answer id="p3-c-e4" label="Voor $\beta = 12$ is de fout bij $t = 2$" value="2.3" tolerance="0.01" calc="p3-c-e4" />
+
+<Solution>
+
+**Het idee.** Een verandering in $b$ verandert alleen het rechterlid van de normaalvergelijkingen; de matrix $A^TA$ blijft.
+
+<Step title="De nieuwe normaalvergelijkingen">
+
+Nu is $A^Tb = (0 + 1 + 3 + \beta,\; 0 + 0 + 3 + 2\beta) = (4 + \beta, 3 + 2\beta)$:
+
+<Formula label="Normaalvergelijkingen met een uitschieter" tex="4C + 2D = 4 + \beta, \qquad 2C + 6D = 3 + 2\beta" cite="reading2" at="pp. 9–11 (the method; the numbers are our own)" />
+
+Twee keer de tweede min de eerste: $10D = 2 + 3\beta$, dus $D = (2 + 3\beta)/10$; dan is $C = (4 + \beta - 2D)/4 = (9 + \beta)/10$.
+
+</Step>
+
+<Step title="De uitschieter">
+
+Voor $\beta = 12$: $D = 3.8$ en $C = 2.1$. De lijn geeft $2.1 + 2(3.8) = 9.7$ bij $t = 2$, dus de fout daar is $12 - 9.7 = 2.3$. Het punt ging $10$ omhoog, maar zijn fout nam alleen toe van $-0.7$ tot $2.3$: de lijn zelf kantelde om de uitschieter te volgen, met een helling die van $0.8$ naar $3.8$ ging. Dit is de zorg over uitschieters in het college (transcript van college 16, pagina's 7–8).
+
+</Step>
+
+<Step title="Controle">
+
+Bij $\beta = 2$ geven de formules $D = 0.8$ en $C = 1.1$, de lijn van onderdeel (a). Voor $\beta = 12$ geeft de lijn $2.1 + 3.8t$ de hoogten $(-1.7, 2.1, 5.9, 9.7)$ en de fouten $(1.7, -1.1, -2.9, 2.3)$: hun som is nul, en die van de fouten keer de tijden ook, $-1.7 + 0 - 2.9 + 4.6 = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Toon aan dat voor elke kleinstekwadratenlijn $C + Dt$, door een willekeurig aantal punten, de som van de fouten nul is, en ook de som van de fouten die elk met hun tijdstip $t$ vermenigvuldigd zijn.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Wat zeggen de normaalvergelijkingen $A^T(b - A\hat x) = 0$, één rij van $A^T$ tegelijk?
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De normaalvergelijkingen zeggen dat $e$ loodrecht staat op elke kolom van $A$.
+
+<Step title="Rij voor rij">
+
+De rijen van $A^T$ zijn de kolommen van $A$: allemaal enen, en de tijden. Dus $A^Te = 0$ zegt
+
+<Formula label="De fouten staan loodrecht op de kolommen" tex="(1, 1, \dots, 1)\,e = 0, \qquad (t_1, t_2, \dots, t_m)\,e = 0" cite="reading2" at="pp. 13–14 (the perpendicular error; the general form is our own solution)" />
+
+De eerste is de som van de fouten, de tweede de som van de fouten keer hun tijden.
+
+</Step>
+
+<Step title="Controle">
+
+Onderdeel (b) vond beide sommen nul voor de vier punten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De andere projectie en een spiegeling" points={16}>
+
+Laat $P$ de projectiematrix zijn op de lijn door $a = (3, 4)$ in $\mathrm{R}^2$.
+
+<Part label="a" points={4}>
+
+Bepaal $I - P$. Op welke lijn projecteert $I - P$? Geef het element van $I - P$ in rij 1, kolom 2.
+
+<Hint>
+
+$a^Ta = 25$. $I - P$ houdt het deel van een vector dat $P$ weghaalt, het deel loodrecht op $a$.
+
+</Hint>
+
+<Answer id="p4-a-line" label="$I - P$ projecteert op"
+  choices={["de lijn door $(3, 4)$", "de lijn door $(4, 3)$", "de lijn door $(-4, 3)$", "de lijn door $(4, 4)$"]} answer={2} />
+
+<Answer id="p4-a-12" label="Rij 1, kolom 2 van $I - P$:" value="-0.48" tolerance="0.01" calc="p4-a-12" />
+
+<Solution>
+
+**Het idee.** $b = Pb + (I - P)b$: het tweede deel is de fout, loodrecht op $a$.
+
+<Step title="De matrices">
+
+<Formula label="$P$ en $I - P$ voor de lijn door $(3, 4)$" tex="P = \frac{1}{25}\begin{pmatrix} 9 & 12 \\ 12 & 16 \end{pmatrix}, \qquad I - P = \frac{1}{25}\begin{pmatrix} 16 & -12 \\ -12 & 9 \end{pmatrix}" cite="reading2" at="pp. 3–4 (I − P; the numbers are our own)" />
+
+Rij 1, kolom 2 van $I - P$ is $-12/25 = -0.48$.
+
+</Step>
+
+<Step title="De lijn">
+
+$I - P$ is $nn^T/n^Tn$ voor $n = (-4, 3)$: $nn^T = \begin{pmatrix} 16 & -12 \\ -12 & 9 \end{pmatrix}$ en $n^Tn = 25$. En $a^Tn = -12 + 12 = 0$, dus het is de lijn loodrecht op $a$.
+
+</Step>
+
+<Step title="Controle">
+
+$(I - P)a = \frac1{25}(48 - 48, -36 + 36) = 0$ en $(I - P)n = n$. De lijn door $(4, 3)$ staat niet loodrecht op $a$: $12 + 12 \neq 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+De matrix $R = 2P - I$ spiegelt (reflects) elke vector in de lijn door $a$. Geef haar element in rij 1, kolom 2, en de tweede component van $Rw$ voor $w = (1, 2)$. Neem daarna in plaats daarvan de lijn door $(1, m)$, voor een getal $m > 0$, en geef het element van haar $R = 2P - I$ in rij 1, kolom 2 als formule in $m$.
+
+<Hint>
+
+Schrijf $w = Pw + (I - P)w$. Dan houdt $Rw = 2Pw - w$ het deel langs de lijn en keert het andere deel om.
+
+</Hint>
+
+<Hint>
+
+Voor de lijn door $(1, m)$ is het inproduct van de vector met zichzelf $1 + m^2$. De $-I$ in $R$ verandert alleen de diagonaal.
+
+</Hint>
+
+<Answer id="p4-b-12" label="Rij 1, kolom 2 van $R$:" value="0.96" tolerance="0.01" calc="p4-b-12" />
+
+<Answer id="p4-b-rw" label="De tweede component van $Rw$ is" value="1.52" tolerance="0.01" calc="p4-b-rw" />
+
+<Answer id="p4-b-m" label="Voor de lijn door $(1, m)$ is rij 1, kolom 2 van $R$" expr="2*m/(1 + m^2)"
+  vars={{ m: [0.1, 5] }} names={{ m: "m" }}
+  mistakes={[
+    { expr: "m/(1 + m^2)", hint: "Dat is het element van P. De spiegeling 2P − I verdubbelt de elementen buiten de diagonaal." },
+    { expr: "2*m/(1 + m^2) - 1", hint: "De −I in 2P − I verandert alleen de elementen op de diagonaal; rij 1, kolom 2 ligt buiten de diagonaal." }
+  ]} />
+
+<Solution>
+
+**Het idee.** $R = P - (I - P)$: houd de projectie, keer de fout om.
+
+<Step title="De spiegeling">
+
+<Formula label="De spiegeling in de lijn door $(3, 4)$" tex="R = 2P - I = \frac{1}{25}\begin{pmatrix} 18 - 25 & 24 \\ 24 & 32 - 25 \end{pmatrix} = \frac{1}{25}\begin{pmatrix} -7 & 24 \\ 24 & 7 \end{pmatrix}" cite="reading2" at="pp. 3–4 (b = p + e; the reflection is our own solution)" />
+
+Rij 1, kolom 2 is $24/25 = 0.96$, en $Rw = \frac1{25}(-7 + 48, 24 + 14) = (1.64, 1.52)$.
+
+</Step>
+
+<Step title="Een algemene lijn">
+
+Met $a = (1, m)$ is $P = \frac{1}{1 + m^2}\begin{pmatrix} 1 & m \\ m & m^2 \end{pmatrix}$, dus rij 1, kolom 2 van $R = 2P - I$ is $2m/(1 + m^2)$.
+
+</Step>
+
+<Step title="Controle">
+
+De lijn door $(3, 4)$ is de lijn door $(1, 4/3)$, en $2(4/3)/(1 + 16/9) = (8/3)/(25/9) = 24/25$. Lengten blijven gelijk: $\|Rw\|^2 = 1.64^2 + 1.52^2 = 2.6896 + 2.3104 = 5 = \|w\|^2$. En $Ra = 2a - a = a$: de lijn zelf beweegt niet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Toon aan dat voor elke projectiematrix $P$ de matrix $R = 2P - I$ voldoet aan $R^T = R$ en $R^2 = I$, en concludeer dat $R$ een orthogonale matrix is.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Gebruik alleen $P^T = P$ en $P^2 = P$. Werk $(2P - I)(2P - I)$ uit.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De twee eigenschappen van een projectie zijn alles wat nodig is.
+
+<Step title="Symmetrisch">
+
+$R^T = 2P^T - I = 2P - I = R$.
+
+</Step>
+
+<Step title="Haar kwadraat">
+
+<Formula label="Twee keer spiegelen" tex="R^2 = 4P^2 - 4P + I = 4P - 4P + I = I" cite="reading1" at="p. 7 (P² = P; the reflection is our own solution)" />
+
+</Step>
+
+<Step title="Orthogonaal">
+
+Dus $R^TR = R^2 = I$: de kolommen van $R$ zijn orthonormaal en $R$ is vierkant, en daarmee is ze een orthogonale matrix met $R^{-1} = R^T = R$ (transcript van college 17, pagina's 3–4). Twee keer spiegelen brengt elke vector terug.
+
+</Step>
+
+<Step title="Controle">
+
+Voor onderdeel (b) hebben de kolommen $(-7, 24)/25$ en $(24, 7)/25$ lengte $\sqrt{49 + 576}/25 = 1$ en inproduct $(-168 + 168)/625 = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Laat $A$ de $3 \times 2$-matrix zijn met de kolommen $(1, 1, 1)$ en $(1, c, c^2)$, voor een getal $c$. Voor welke $c$ is $A^TA$ inverteerbaar?
+
+<Hint>
+
+$A^TA$ is inverteerbaar precies als de kolommen van $A$ onafhankelijk zijn. Wanneer is de tweede kolom een veelvoud van de eerste?
+
+</Hint>
+
+<Answer id="p4-d" label="$A^TA$ is inverteerbaar"
+  choices={["voor elk getal $c$", "voor elke $c$ behalve $c = 0$ en $c = 1$", "voor elke $c$ behalve $c = 1$", "voor elke $c$ behalve $c = -1$ en $c = 1$"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Onafhankelijke kolommen maken $A^TA$ inverteerbaar, en afhankelijke kolommen maken haar singulier.
+
+<Step title="Onafhankelijkheid">
+
+Twee kolommen die niet nul zijn, zijn alleen afhankelijk als de ene een veelvoud is van de andere. $(1, c, c^2)$ is alleen een veelvoud van $(1, 1, 1)$ als zijn drie componenten gelijk zijn: $c = 1$ en $c^2 = 1$, dus $c = 1$. Voor elke andere $c$ zijn de kolommen onafhankelijk en is $A^TA$ inverteerbaar (transcript van college 16, pagina's 15–17).
+
+</Step>
+
+<Step title="Het geval $c = 1$">
+
+Dan is $Ax = 0$ voor $x = (1, -1)$, en dus $A^TAx = 0$ met $x \neq 0$: $A^TA$ is niet inverteerbaar.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $c = 0$ zijn de kolommen $(1, 1, 1)$ en $(1, 0, 0)$ onafhankelijk; voor $c = -1$ zijn de kolommen $(1, 1, 1)$ en $(1, -1, 1)$ dat ook. Bij $c = 1$ is $A^TA = \begin{pmatrix} 3 & 3 \\ 3 & 3 \end{pmatrix}$, waarvan de tweede rij weer de eerste is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Gram-Schmidt en $A = QR$" points={18}>
+
+Pas de methode van Gram-Schmidt toe op de kolommen $a = (1, 1, 1, 1)$, $b = (1, 3, 1, 3)$ en $c = (2, 2, 0, 4)$ van de $4 \times 3$-matrix $M$. Net als in het college zijn $A$, $B$ en $C$ de orthogonale vectoren voordat ze door hun lengte worden gedeeld. (De matrix heet hier $M$ omdat de letter $A$ al in gebruik is voor de eerste van die vectoren.)
+
+<Part label="a" points={7}>
+
+Bepaal $A$, $B$ en $C$, en de orthonormale vectoren $q_1, q_2, q_3$. Geef de eerste component van $B$, de vierde component van $C$, en de lengte $\|C\|$.
+
+<Hint>
+
+$A = a$. Trek voor $B$ van $b$ zijn projectie op $A$ af. Trek voor $C$ van $c$ zijn projecties op $A$ en op $B$ af, met de $B$ die je gevonden hebt.
+
+</Hint>
+
+<Hint>
+
+Controleer elke nieuwe vector met zijn inproducten met de eerdere: die moeten nul zijn.
+
+</Hint>
+
+<Answer id="p5-a-b1" label="De eerste component van $B$ is" value="-1" tolerance="0.01" calc="p5-a-b1" />
+
+<Answer id="p5-a-c4" label="De vierde component van $C$ is" value="1" tolerance="0.01" calc="p5-a-c4" />
+
+<Answer id="p5-a-cl" label="$\|C\|=$" value="2" tolerance="0.01" calc="p5-a-cl" />
+
+<Solution>
+
+**Het idee.** Elke nieuwe vector verliest zijn componenten langs de richtingen die al gekozen zijn; wat overblijft, staat er loodrecht op.
+
+<Step title="$A$ en $B$">
+
+$A = (1, 1, 1, 1)$ en $A^TA = 4$. $A^Tb = 8$, dus
+
+<Formula label="De tweede orthogonale vector" tex="B = b - \frac{A^Tb}{A^TA}A = (1, 3, 1, 3) - 2(1, 1, 1, 1) = (-1, 1, -1, 1)" cite="reading3" at="pp. 15–16 (the method; the numbers are our own)" />
+
+</Step>
+
+<Step title="$C$">
+
+$A^Tc = 8$, dus de coëfficiënt van $A$ is $8/4 = 2$; $B^Tc = -2 + 2 - 0 + 4 = 4$ en $B^TB = 4$, dus de coëfficiënt van $B$ is $1$:
+
+<Formula label="De derde orthogonale vector" tex="C = c - \frac{A^Tc}{A^TA}A - \frac{B^Tc}{B^TB}B = (2, 2, 0, 4) - (2, 2, 2, 2) - (-1, 1, -1, 1) = (1, -1, -1, 1)" cite="reading3" at="pp. 17–18 (the method; the numbers are our own)" />
+
+</Step>
+
+<Step title="Normeren">
+
+Alle drie de vectoren hebben lengte $\sqrt4 = 2$, dus $q_1 = \frac12(1, 1, 1, 1)$, $q_2 = \frac12(-1, 1, -1, 1)$, $q_3 = \frac12(1, -1, -1, 1)$.
+
+</Step>
+
+<Step title="Controle">
+
+$A^TC = 1 - 1 - 1 + 1 = 0$ en $B^TC = -1 - 1 + 1 + 1 = 0$. $C \neq 0$, zoals het moet voor onafhankelijke $a, b, c$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Schrijf $M = QR$ met $Q = [\,q_1\;\;q_2\;\;q_3\,]$ en $R$ een bovendriehoeksmatrix. Geef het element van $R$ in rij 1, kolom 2 en het element in rij 2, kolom 3.
+
+<Hint>
+
+Omdat $Q^TQ = I$, vind je $R = Q^TM$ door $M = QR$ links met $Q^T$ te vermenigvuldigen: elk element is een inproduct van een $q$ met een kolom van $M$.
+
+</Hint>
+
+<Answer id="p5-b-12" label="Rij 1, kolom 2 van $R$:" value="4" tolerance="0.01" calc="p5-b-12" />
+
+<Answer id="p5-b-23" label="Rij 2, kolom 3 van $R$:" value="2" tolerance="0.01" calc="p5-b-23" />
+
+<Solution>
+
+**Het idee.** Kolom $j$ van $M$ is een combinatie van alleen $q_1, \dots, q_j$, en de coëfficiënten zijn de inproducten.
+
+<Step title="De elementen">
+
+<Formula label="$R$ voor deze matrix" tex="R = Q^TM = \begin{pmatrix} q_1^Ta & q_1^Tb & q_1^Tc \\ 0 & q_2^Tb & q_2^Tc \\ 0 & 0 & q_3^Tc \end{pmatrix} = \begin{pmatrix} 2 & 4 & 4 \\ 0 & 2 & 2 \\ 0 & 0 & 2 \end{pmatrix}" cite="reading3" at="pp. 23–24 (the method; the numbers are our own)" />
+
+Bijvoorbeeld $q_1^Tb = \frac12(1 + 3 + 1 + 3) = 4$ en $q_2^Tc = \frac12(-2 + 2 - 0 + 4) = 2$. De nullen onder de diagonaal staan er omdat $a$ langs $q_1$ ligt en $b$ een combinatie is van $q_1$ en $q_2$, die allebei loodrecht staan op de latere $q$'s.
+
+</Step>
+
+<Step title="Controle">
+
+Kolom 3 van $QR$ is $4q_1 + 2q_2 + 2q_3 = (2, 2, 2, 2) + (-1, 1, -1, 1) + (1, -1, -1, 1) = (2, 2, 0, 4) = c$. Kolom 2 is $4q_1 + 2q_2 = (2, 2, 2, 2) + (-1, 1, -1, 1) = (1, 3, 1, 3) = b$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Projecteer $d = (1, 2, 3, 4)$ op de kolomruimte van $M$, met $q_1, q_2, q_3$: de coëfficiënten zijn $\hat x_i = q_i^Td$. Geef $q_2^Td$, de vierde component van de projectie $p$, en $\|d - p\|^2$.
+
+<Hint>
+
+$p = (q_1^Td)\,q_1 + (q_2^Td)\,q_2 + (q_3^Td)\,q_3$. Er hoeft geen stelsel te worden opgelost.
+
+</Hint>
+
+<Answer id="p5-c-x2" label="$q_2^Td =$" value="1" tolerance="0.01" calc="p5-c-x2" />
+
+<Answer id="p5-c-p4" label="De vierde component van $p$ is" value="3" tolerance="0.01" calc="p5-c-p4" />
+
+<Answer id="p5-c-err" label="$\|d - p\|^2 =$" value="4" tolerance="0.01" calc="p5-c-err" />
+
+<Solution>
+
+**Het idee.** Met orthonormale kolommen is $Q^TQ = I$ en worden de normaalvergelijkingen $\hat x = Q^Td$.
+
+<Step title="De coëfficiënten">
+
+<Formula label="Componenten via inproducten" tex="\hat x = Q^Td = \tfrac12\begin{pmatrix} 1 + 2 + 3 + 4 \\ -1 + 2 - 3 + 4 \\ 1 - 2 - 3 + 4 \end{pmatrix} = \begin{pmatrix} 5 \\ 1 \\ 0 \end{pmatrix}" cite="reading3" at="p. 11 (the method; the numbers are our own)" />
+
+</Step>
+
+<Step title="De projectie">
+
+$p = 5q_1 + q_2 + 0\,q_3 = (2.5, 2.5, 2.5, 2.5) + (-0.5, 0.5, -0.5, 0.5) = (2, 3, 2, 3)$. Dan is $d - p = (-1, -1, 1, 1)$ en $\|d - p\|^2 = 4$.
+
+</Step>
+
+<Step title="Controle">
+
+$d - p$ staat loodrecht op alle drie de $q$'s: $-1 - 1 + 1 + 1 = 0$, $1 - 1 - 1 + 1 = 0$ en $-1 + 1 - 1 + 1 = 0$ (keer $\frac12$). Dezelfde $p$ komt uit $P = QQ^T$ toegepast op $d$, zonder enige inverse (transcript van college 17, pagina 9).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Een orthogonale matrix" points={14}>
+
+Neem $Q = \frac17\begin{pmatrix} 2 & 6 & 3 \\ 3 & 2 & -6 \\ 6 & -3 & 2 \end{pmatrix}$.
+
+<Part label="a" points={4}>
+
+Controleer dat de kolommen van $Q$ orthonormaal zijn (voor deze controle is er geen vak). Geef daarna het element van $Q^{-1}$ in rij 1, kolom 2.
+
+<Hint>
+
+De elementen van elke kolom zijn zevenden: tel hun kwadraten op. Vermenigvuldig voor de inproducten twee kolommen element voor element.
+
+</Hint>
+
+<Hint>
+
+Voor een vierkante matrix met orthonormale kolommen heeft de inverse geen eliminatie nodig.
+
+</Hint>
+
+<Answer id="p6-a" label="Rij 1, kolom 2 van $Q^{-1}$:" value="0.4286" tolerance="0.01" calc="p6-a" />
+
+<Solution>
+
+**Het idee.** $Q^TQ = I$ verzamelt alle inproducten van de kolommen; voor een vierkante $Q$ maakt het $Q^T$ tot de inverse.
+
+<Step title="Orthonormaal">
+
+Voor elke kolom is de som van de kwadraten van haar elementen $4 + 9 + 36 = 49$, vóór de factor $1/49$: lengte $1$. De inproducten: kolom 1 en 2, $12 + 6 - 18 = 0$; kolom 1 en 3, $6 - 18 + 12 = 0$; kolom 2 en 3, $18 - 12 - 6 = 0$.
+
+</Step>
+
+<Step title="De inverse">
+
+<Formula label="De inverse van een orthogonale matrix" tex="Q^{-1} = Q^T = \frac17\begin{pmatrix} 2 & 3 & 6 \\ 6 & 2 & -3 \\ 3 & -6 & 2 \end{pmatrix}" cite="reading3" at="p. 4 (the rule; the numbers are our own)" />
+
+Rij 1, kolom 2 van $Q^{-1}$ is rij 2, kolom 1 van $Q$: $3/7 \approx 0.4286$.
+
+</Step>
+
+<Step title="Controle">
+
+Rij 1 van $Q^T$ keer kolom 2 van $Q$ is $\frac1{49}(2 \cdot 6 + 3 \cdot 2 + 6 \cdot (-3)) = 0$, en rij 1 keer kolom 1 is $49/49 = 1$, zoals $Q^TQ = I$ vraagt. Rij 1, kolom 2 van $Q$ zelf, $6/7$, is een ander getal: $Q$ is niet symmetrisch.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Los $Qx = (0, 7, 0)$ op. Geef de derde component van $x$.
+
+<Hint>
+
+Vermenigvuldig beide kanten met $Q^{-1}$, die je in onderdeel (a) zonder enig werk hebt gevonden.
+
+</Hint>
+
+<Answer id="p6-b" label="De derde component van $x$ is" value="-6" tolerance="0.01" calc="p6-b" />
+
+<Solution>
+
+**Het idee.** $x = Q^Tb$: één matrix keer een vector, geen eliminatie.
+
+<Step title="Oplossen">
+
+$x = Q^T(0, 7, 0)$ is $7$ keer kolom 2 van $Q^T$, en dat is $7$ keer rij 2 van $Q$: $x = (3, 2, -6)$.
+
+</Step>
+
+<Step title="Controle">
+
+$Qx = \frac17(6 + 12 - 18, 9 + 4 + 36, 18 - 6 - 12) = (0, 7, 0)$. En $\|x\|^2 = 9 + 4 + 36 = 49 = \|(0, 7, 0)\|^2$: onderdeel (c) legt uit waarom de lengten gelijk zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Toon aan dat elke orthogonale matrix lengten behoudt: $\|Qx\| = \|x\|$ voor elke vector $x$.
+
+Dit onderdeel heeft geen antwoordvak. Schrijf je redenering op, open dan de uitwerking en beoordeel jezelf.
+
+<Hint>
+
+Schrijf het kwadraat van de lengte als de getransponeerde van een vector keer de vector, en gebruik $(Qx)^T = x^TQ^T$.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** $Q^TQ = I$ staat in het midden van $\|Qx\|^2$.
+
+<Step title="De lengte">
+
+<Formula label="Orthogonale matrices behouden lengten" tex="\|Qx\|^2 = (Qx)^T(Qx) = x^TQ^TQx = x^Tx = \|x\|^2" cite="reading3" at="pp. 2–3 (QᵀQ = I; the length rule is our own solution)" />
+
+Beide lengten zijn positief of nul, dus $\|Qx\| = \|x\|$. Alleen $Q^TQ = I$ is gebruikt, dus dit geldt ook voor orthonormale kolommen in een rechthoekige $Q$.
+
+</Step>
+
+<Step title="Controle">
+
+Met $y = (1, 1, 1)$: $Qy = \frac17(11, -1, 5)$ en $\|Qy\|^2 = (121 + 1 + 25)/49 = 147/49 = 3 = \|y\|^2$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Welke van deze matrices zijn orthogonale matrices?
+
+<Formula label="Drie kandidaten" tex="M_1 = \begin{pmatrix} 0.6 & 0.8 \\ 0.8 & -0.6 \end{pmatrix}, \qquad M_2 = \frac12\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \qquad M_3 = \frac13\begin{pmatrix} 2 & 1 \\ 1 & 2 \\ 2 & -2 \end{pmatrix}" cite="reading3" at="pp. 3–5 (the definition; the matrices are our own)" />
+
+<Hint>
+
+Een orthogonale matrix is vierkant en heeft orthonormale kolommen. Bereken $M^TM$ voor elk.
+
+</Hint>
+
+<Answer id="p6-d-1" label="$M_1$ is een orthogonale matrix:" choices={["Ja", "Nee"]} answer={0} />
+
+<Answer id="p6-d-2" label="$M_2$ is een orthogonale matrix:" choices={["Ja", "Nee"]} answer={1} />
+
+<Answer id="p6-d-3" label="$M_3$ is een orthogonale matrix:" choices={["Ja", "Nee"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Controleer de twee voorwaarden: vierkant, en $M^TM = I$.
+
+<Step title="Elke matrix">
+
+$M_1$: kolommen van lengte $\sqrt{0.36 + 0.64} = 1$ en inproduct $0.48 - 0.48 = 0$, en ze is vierkant: orthogonaal. $M_2$: de kolommen staan loodrecht op elkaar, maar hebben lengte $\sqrt{1/4 + 1/4} = 1/\sqrt2$, dus $M_2^TM_2 = \frac12I$: niet orthogonaal (ze zou de factor $1/\sqrt2$ nodig hebben, transcript van college 17, pagina 5). $M_3$: de kolommen hebben lengte $\sqrt{4 + 1 + 4}/3 = 1$ en inproduct $(2 + 2 - 4)/9 = 0$, dus $M_3^TM_3 = I$, maar ze is $3 \times 2$, niet vierkant: ze heeft orthonormale kolommen, en $M_3M_3^T$ is een projectie op een vlak, niet $I$.
+
+</Step>
+
+<Step title="Controle">
+
+$M_1$ is een spiegeling zoals de $R$ van opgave 4: ze is symmetrisch met $M_1^2 = I$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
