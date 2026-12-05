@@ -4863,3 +4863,16 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | partial sums | de partiële sommen | |
 | celestial mechanics | de hemelmechanica | |
 | period τ = dJ/dE (non-harmonic) | de periode | "trillingstijd" only for a harmonic oscillation |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 5.2 and 5.3)
+
+| English | Dutch | Note |
+|---|---|---|
+| periodic / secular perturbation | de periodieke / seculiere storing | also "verandering", "effect" |
+| quartic correction | de vierdemachtscorrectie | never "kwartisch" |
+| net increment (signed) | de netto verandering | not "toename" when it may be a decrease |
+| to precess | precesseren | never "precederen" |
+| precession rate | de precessiesnelheid | not "precessietempo" |
+| centrifugal term | de centrifugaalterm | |
+| massive particle | een deeltje met massa | "massief" means solid |
+| aside, digression (a short section) | de uitweiding | "de kanttekening" is a caveat |
