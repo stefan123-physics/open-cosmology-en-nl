@@ -4892,3 +4892,20 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | fractional rate of volume growth | de relatieve volumetoename per tijdseenheid; uitzetten | never "opzwellen" |
 | physical distance | de fysische afstand | not "fysieke" |
 | Jeans instability | de Jeansinstabiliteit | |
+
+### Additions (Account A, 2026-12-05, 8.09 Section 6.3 and Problem Set 7)
+
+| English | Dutch | Note |
+|---|---|---|
+| flux tensor (of a conservation law) | de fluxtensor | the English pages say "flux tensor"; the 6.1/6.2 row "impulsstroomtensor" is not used on the pages |
+| angular momentum flux tensor | de fluxtensor van het impulsmoment | |
+| source term | de bronterm | |
+| path line | de baanlijn | |
+| hydrostatics | de hydrostatica | |
+| siphon | de hevel | |
+| exit speed (of a siphon or tube) | de uitstroomsnelheid | a speed; allowed here besides the rocket's exhaust speed, never for a rate of outflow (volume per time: "de volumestroom") |
+| volume flux | de volumestroom | |
+| angular momentum density | de impulsmomentdichtheid | |
+| torque density | de krachtmomentdichtheid | |
+| wind tunnel | de windtunnel | |
+| very nearly incompressible | vrijwel onsamendrukbaar | |

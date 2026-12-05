@@ -1,0 +1,962 @@
+---
+translatedFrom: "19898d67a87b"
+status: reviewed
+title: "Opgavenset 7: storingstheorie voor twee veren en een slinger, een straal uit een hevel en een vortex zonder vorticiteit"
+summary: "Vier opgaven, twee over storingstheorie (perturbation theory) en twee over ideale vloeistoffen (ideal fluids). Bepaal met storingstheorie in eerste orde de frequentieverschuiving (frequency shift) van een massa die tussen twee veren (springs) wordt gehouden. Werk de slinger (pendulum) met eindige uitslag uit tot in tweede orde in werking-hoekvariabelen (action-angle variables). Volg het water van een hevel (siphon) naar buiten, de vrije straal (free jet) in. Leid een behoudswet (conservation law) af voor het impulsmoment (angular momentum) van een fluïdum (fluid) en pas haar toe op een vortex die in een gat wegloopt."
+---
+
+Deze set oefent twee delen van de cursus. Opgaven 1 en 2 gebruiken [de storingstheorie met de vergelijking van Hamilton en Jacobi](/courses/8-09/perturbation-theory-hamilton-jacobi) (paragraaf 5.1) en haar voorbeeld, [de slinger met eindige uitslag](/courses/8-09/pendulum-periodic-secular-perturbations) (paragraaf 5.2), met de [werking-hoekvariabelen](/courses/8-09/action-angle-variables) van paragraaf 4.6. Opgaven 3 en 4 gebruiken de eerste paragrafen over ideale vloeistoffen: [euleriaanse variabelen en de convectieve afgeleide](/courses/8-09/continuum-limit-fluid-variables) (paragraaf 6.1), [de continuïteitsvergelijking en de vorticiteit](/courses/8-09/continuity-equation-vorticity) en [de vergelijking van Euler en de impulsstroom](/courses/8-09/euler-equation-fluid-conservation) (paragraaf 6.2), en [de vergelijking van Bernoulli voor stationaire stromingen](/courses/8-09/static-fluids-steady-flows) (paragraaf 6.3). De opgaven volgen Problem Set 7 van MIT, in onze eigen woorden en in de volgorde van MIT. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf.
+
+Een paar dingen om te weten over de bron. Het blad heeft gedrukte paginanummers; de opgaven staan op pagina 2 tot en met 5, hieronder geciteerd als "p. 2" enzovoort. De aantekeningen worden geciteerd met hun gedrukte pagina en vergelijkingsnummer. In de titels van Opgaven 1 en 2 verwijst het blad naar een leerboek over mechanica; die verwijzingen zijn weggelaten, omdat beide opgaven ook zonder ze volledig gegeven zijn. Het blad heeft twee figuren (Image by MIT OpenCourseWare), bij Opgaven 1 en 3; ze zijn hier niet overgenomen, en elke opstelling wordt in plaats daarvan in woorden beschreven. Het blad schrijft de atmosferische druk als $p_a$; hier is dat $P_a$, met $P$ voor de druk zoals in de aantekeningen, omdat $p$ in Opgaven 1 en 2 een impuls is. In de aantekeningen is de frequentie van de ongestoorde slinger $\Omega$; Opgave 2 houdt de $\omega$ van het blad aan. De cursuspagina van MIT biedt ook een Mathematica-notebook aan over de slinger in werking-hoekvariabelen; voor de integralen en reeksen van Opgave 2 mag je elk hulpmiddel gebruiken dat je wilt.
+
+Sommige keuzes zijn van ons, elk gemarkeerd waar ze staan:
+
+- in Opgave 1 verricht de zwaartekracht geen arbeid langs de lijn (onze lezing van de figuur van MIT), gaat de constante term van de hamiltoniaan (Hamiltonian) in $H_0$, en wordt de frequentieverschuiving gevraagd als een frequentie $\nu$ in cycli per tijdseenheid, zoals in de aantekeningen;
+- in Opgave 2 zijn de schommelende delen $\beta_1$ en $J_1$ nul bij $t = 0$, en in onderdeel (d) vraagt het vak alleen naar de nieuwe term van tweede orde;
+- in Opgave 3 de assen ($y$ omhoog vanaf het niveau van de uitstroomopening, $x$ horizontaal vanaf de uitstroomopening in de richting waarin de straal beweegt) en de getallen in onderdeel (b);
+- in Opgave 4 de volgorde van de indices van de fluxtensor (flux tensor), de oorsprong op de as van het gat in onderdeel (c), en de getallen in onderdeel (c).
+
+Sommige vakken zijn onze toevoegingen, elk gemarkeerd waar ze staan: de frequentie van $H_0$ in Opgave 1(b), de frequentieverschuiving geschreven met de energie in Opgave 1(c), de aparte vakken voor $\nu_1$, $\beta_1$ en $J_1$ in Opgave 2(b), de gemiddelden van $\dot J$ in Opgaven 2(c) en 2(d), de hoogste hevel in Opgave 3(b), een voorbeeldcomponent van de fluxtensor en de bronterm (source term) in Opgave 4(a), de hoeksnelheid (angular velocity) bij een andere straal in Opgave 4(b), en een getal in Opgave 4(c).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie die ernaast staat, in de eenheid die de vraag noemt. Een formulevak neemt gewone tekst aan, bijvoorbeeld `k*(a - b)^2`, en accepteert elke juiste schrijfwijze van het antwoord. Het behandelt zijn letters als onafhankelijk, dus elke vraag zegt welke letters je typt: bijvoorbeeld `theta` voor $\theta$, `omega` voor $\omega$, `rho` voor $\rho$, `pi` voor $\pi$, `H1` voor $H_1$, `AT` voor $A_T$.
+
+Geef een getalantwoord in 3 significante cijfers (significant figures) en reken in tussenstappen met 4; een antwoord met maar 2 significante cijfers wordt misschien geaccepteerd, misschien niet. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+De punten per opgave zijn die van MIT, en hun verdeling over de onderdelen ook. Een aantal onderdelen vraagt je iets te laten zien. Die onderdelen hebben geen vak, of maar een klein vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De afspraken zijn die van de aantekeningen en de lessen. De storingstheorie neemt de constanten $(\alpha, \beta)$ van de ongestoorde beweging als nieuwe kanonieke variabelen (canonical variables), met de storing (perturbation) $\Delta H$ als hun hamiltoniaan, en vindt ze orde na orde door de vorige orde in het rechterlid te zetten:
+
+<Formula label="Orde $n$ van de storingstheorie" tex="\dot\alpha_i^{(n)} = -\Big(\frac{\partial \Delta H}{\partial \beta_i}\Big)_{n-1}, \qquad \dot\beta_i^{(n)} = \Big(\frac{\partial \Delta H}{\partial \alpha_i}\Big)_{n-1}" cite="reading1" at="Section 5.1, eq. (5.13), p. 94" />
+
+Voor een harmonische oscillator (harmonic oscillator) $H_0 = p^2/(2I) + I\Omega^2\theta^2/2$ is het nieuwe paar de werking (action) $J$ en de fase (phase) $\beta$, met $H_0 = \nu J$, $\nu = \Omega/2\pi$, en
+
+<Formula label="Een oscillator in werking-hoekvariabelen" tex="\theta = \sqrt{\frac{J}{\pi I \Omega}}\,\sin\big[2\pi(\nu t + \beta)\big], \qquad p = \sqrt{\frac{I J \Omega}{\pi}}\,\cos\big[2\pi(\nu t + \beta)\big]" cite="reading1" at="Section 5.2, eq. (5.22), p. 96" />
+
+(De middelste vorm van vergelijking (5.22) van de aantekeningen schrijft $\omega$ voor de frequentie $\Omega$; de vorm die hier staat, is die rechts in die vergelijking.) Een verandering die periode na periode oploopt, is **seculier** (secular); een verandering die na elke periode naar haar beginwaarde terugkeert, is **periodiek** (periodic). Het seculiere deel vind je uit het gemiddelde over één periode, zoals in vergelijking (5.25) van de aantekeningen (pagina 97). Een punt boven een symbool betekent $d/dt$.
+
+## Opgave 1
+
+<Exercise id="p1" title="Storingstheorie voor twee veren" points={10} mit="Problem 1">
+
+Een massa $m$ kan alleen langs een rechte lijn bewegen. Twee ideale veren houden haar vast, elk met veerconstante (force constant) $k$ en natuurlijke lengte (unstretched length) $b$. Het vaste uiteinde van de ene veer ligt op een afstand $a$ aan de ene kant van de lijn, dat van de andere veer op een afstand $a$ aan de andere kant, beide op dezelfde loodlijn op de lijn, en $a > b$. Als de massa niet op die loodlijn staat, maakt elke veer dezelfde hoek $\theta$ ermee; $\theta = 0$ is het midden. De lijn is horizontaal, dus de zwaartekracht verricht er geen arbeid langs (onze lezing van de figuur van MIT).
+
+<Part label="a" points={3}>
+
+Wat is de hamiltoniaan $H$ van dit systeem in de kanonieke coördinaten $\theta$ en $p_\theta$? Typ hem met `theta`, `p` (voor $p_\theta$), `m`, `a`, `k` en `b`.
+
+<Hint>
+
+Schrijf de plaats van de massa langs de lijn, en de lengte van elke veer, als functies van $\theta$.
+
+</Hint>
+
+<Hint>
+
+De kinetische energie is $\frac12 m\dot x^2$ met $x(\theta)$. Bepaal $p_\theta = \partial L/\partial\dot\theta$ en los die op naar $\dot\theta$ voordat je $H = p_\theta\dot\theta - L$ opschrijft.
+
+</Hint>
+
+<Answer id="p1a-h" label="$H(\theta, p_\theta) =$" expr="p^2*cos(theta)^4/(2*m*a^2) + k*(a/cos(theta) - b)^2"
+  vars={{ theta: [0.1, 0.6], p: [0.5, 2], m: [0.5, 2], a: [2, 3], k: [0.5, 2], b: [0.5, 1.5] }} names={{ theta: "\\theta", p: "p_\\theta" }}
+  mistakes={[
+    { expr: "p^2*cos(theta)^4/(2*m*a^2) + k*(a/cos(theta) - b)^2/2", hint: "Dit telt de energie van maar één veer. Er zijn twee veren, elk uitgerekt tot dezelfde lengte." },
+    { expr: "p^2/(2*m*a^2) + k*(a/cos(theta) - b)^2", hint: "Dit neemt de snelheid langs de lijn als aθ̇. De massa beweegt langs de lijn, niet over een cirkel: haar snelheid heeft een extra factor die van θ afhangt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Schrijf de plaats en de lengte van de veer met $\theta$, stel de lagrangiaan (Lagrangian) op en pas er een Legendretransformatie (Legendre transformation) op toe.
+
+<Step title="Plaats en lengte van de veer">
+
+De massa staat op $x = a\tan\theta$ langs de lijn, gemeten vanaf de loodlijn. Elke veer heeft dan lengte $a/\cos\theta$, dus elke veer is $a/\cos\theta - b$ uitgerekt. De snelheid is $\dot x = a\dot\theta/\cos^2\theta$.
+
+</Step>
+
+<Step title="Lagrangiaan en impuls">
+
+<Formula label="Opgave 1(a): de lagrangiaan" tex="L = \frac{ma^2\dot\theta^2}{2\cos^4\theta} - 2\cdot\frac{k}{2}\left(\frac{a}{\cos\theta} - b\right)^2, \qquad p_\theta = \frac{\partial L}{\partial\dot\theta} = \frac{ma^2\dot\theta}{\cos^4\theta}" cite="mit" at="Problem 1(a), p. 2 (our own solution)" />
+
+De lagrangiaan hangt niet expliciet van de tijd af en zijn kinetische energie is kwadratisch in $\dot\theta$, dus $H$ is de energie, geschreven met $p_\theta$:
+
+<Formula label="Opgave 1(a): de hamiltoniaan" tex="H = \frac{p_\theta^2\cos^4\theta}{2ma^2} + k\left(\frac{a}{\cos\theta} - b\right)^2" cite="mit" at="Problem 1(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Eenheden: $p_\theta$ is een impulsmoment, dus $p_\theta^2/(ma^2)$ is een energie, net als $k$ maal een lengte in het kwadraat. De vergelijking van Hamilton $\dot\theta = \partial H/\partial p_\theta = p_\theta\cos^4\theta/(ma^2)$ geeft de impuls van de lagrangiaan terug. Bij $\theta = 0$ heeft elke veer lengte $a$ en is ze $a - b > 0$ uitgerekt: zelfs in het midden staan de veren onder spanning.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Ontwikkel je resultaat van (a) rond $\theta = 0$ en splits het als $H = H_0 + \Delta H$, waarin $H_0$ de hamiltoniaan van een harmonische oscillator is (met de constante term erin, onze keuze). Houd voor $\Delta H$ alleen de eerste correctie, waarbij je $\theta$ en $p_\theta$ als grootheden van dezelfde orde telt. Typ $\Delta H$ met `theta`, `p`, `m`, `a`, `k` en `b`. Geef ook (onze toevoeging) het kwadraat van de hoekfrequentie (angular frequency) $\omega_0$ van $H_0$, getypt met `m`, `a`, `k` en `b`.
+
+<Hint>
+
+Je hebt $1/\cos\theta$ nodig tot orde $\theta^4$ en $\cos^4\theta$ tot orde $\theta^2$. Met $\theta \sim p_\theta$ klein bevat $H_0$ de termen van tweede orde, en de eerste correctie is alles van vierde orde.
+
+</Hint>
+
+<Hint>
+
+Vergelijk $H_0$ met $p_\theta^2/(2I) + I\omega_0^2\theta^2/2$ om $I$ en $\omega_0$ af te lezen.
+
+</Hint>
+
+<Answer id="p1b-dh" label="$\Delta H =$" expr="-theta^2*p^2/(m*a^2) + k*a*(8*a - 5*b)*theta^4/12"
+  vars={{ theta: [0.1, 0.6], p: [0.5, 2], m: [0.5, 2], a: [2, 3], k: [0.5, 2], b: [0.5, 1.5] }} names={{ theta: "\\theta", p: "p_\\theta" }}
+  mistakes={[
+    { expr: "k*a*(8*a - 5*b)*theta^4/12", hint: "Dit houdt alleen de potentiaal over. De kinetische term heeft ook een deel van vierde orde, uit de ontwikkeling van cos⁴θ, en dat telt in dezelfde orde mee." },
+    { expr: "-theta^2*p^2/(m*a^2) + k*a^2*theta^4/4", hint: "Dit neemt 1/cos θ maar tot orde θ². Zijn θ⁴-term, vermenigvuldigd met de uitrekking a − b in het kwadraat, telt op bij de θ⁴-term van de potentiaal." }
+  ]} />
+
+<Answer id="p1b-w0" label="$\omega_0^2 =$" expr="2*k*(a - b)/(m*a)"
+  vars={{ m: [0.5, 2], a: [2, 3], k: [0.5, 2], b: [0.5, 1.5] }}
+  mistakes={[
+    { expr: "2*k/m", hint: "Dit is de waarde voor veren met natuurlijke lengte nul (b = 0). Met b > 0 is de terugdrijvende kracht opzij zwakker." },
+    { expr: "k*(a - b)/(m*a)", hint: "Dit is de helft van de juiste waarde: beide veren voegen een θ²-term aan de potentiaal toe." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Ontwikkel tot in vierde orde in de kleine grootheden. De termen van tweede orde vormen de oscillator; de termen van vierde orde vormen $\Delta H$.
+
+<Step title="De ontwikkelingen">
+
+Met $1/\cos\theta = 1 + \theta^2/2 + 5\theta^4/24 + \ldots$ is de uitrekking van elke veer $(a - b) + a\theta^2/2 + 5a\theta^4/24$, en haar kwadraat $(a - b)^2 + a(a - b)\theta^2 + \left[a^2/4 + 5a(a - b)/12\right]\theta^4$. Met $\cos^4\theta = 1 - 2\theta^2 + \ldots$ is de kinetische term $p_\theta^2/(2ma^2) - \theta^2p_\theta^2/(ma^2)$. Omdat $a^2/4 + 5a(a - b)/12 = a(8a - 5b)/12$:
+
+<Formula label="Opgave 1(b): de splitsing" tex="H_0 = k(a - b)^2 + \frac{p_\theta^2}{2ma^2} + ka(a - b)\,\theta^2, \qquad \Delta H = -\frac{\theta^2p_\theta^2}{ma^2} + \frac{ka(8a - 5b)}{12}\,\theta^4" cite="mit" at="Problem 1(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De oscillator">
+
+$H_0$ is een constante plus $p_\theta^2/(2I) + I\omega_0^2\theta^2/2$ met $I = ma^2$ en $I\omega_0^2/2 = ka(a - b)$:
+
+<Formula label="Opgave 1(b): de frequentie van $H_0$" tex="I = ma^2, \qquad \omega_0^2 = \frac{2k(a - b)}{ma}" cite="mit" at="Problem 1(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Uitgedrukt in $x = a\tan\theta$ is de potentiaal $k(\sqrt{a^2 + x^2} - b)^2$, met kromming (curvature) $2k(1 - b/a)$ bij $x = 0$; gedeeld door $m$ is dat weer $\omega_0^2$. Voor $b = 0$ is de potentiaal $k(a^2 + x^2)$, exact harmonisch in $x$, met $\omega_0^2 = 2k/m$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Gebruik storingstheorie in eerste orde met de werking-hoekvariabelen $(J, \beta)$ van $H_0$ om de seculiere verandering van de frequentie te vinden die $\Delta H$ veroorzaakt, en laat zien dat de amplitude geen seculiere verandering heeft. Geef de frequentieverschuiving $\nu' - \nu$ (in cycli per tijdseenheid, onze keuze) uitgedrukt in de beginwerking $J_0$, getypt met `J` (voor $J_0$), `m`, `a`, `b` en `pi`. Geef daarna (onze toevoeging) de relatieve verschuiving $(\nu' - \nu)/\nu$ uitgedrukt in de energie $E = \nu J_0$ van de trilling boven de bodem van de put, getypt met `E`, `k`, `a` en `b`.
+
+<Hint>
+
+Schrijf $\Delta H$ met $\theta$ en $p_\theta$ uit de werking-hoekvorm in de afspraken hierboven, met $\Omega \to \omega_0$ en $I = ma^2$. Je komt $\sin^2\cos^2$ en $\sin^4$ van de hoek $2\pi(\nu t + \beta)$ tegen.
+
+</Hint>
+
+<Hint>
+
+De seculiere delen zijn de gemiddelden over één periode van $\partial\Delta H/\partial J$ en $-\partial\Delta H/\partial\beta$. De gemiddelden van $\sin^2\cos^2$ en $\sin^4$ over een periode zijn $1/8$ en $3/8$.
+
+</Hint>
+
+<Answer id="p1c-dnu" label="$\nu' - \nu =$" expr="3*b*J/(32*pi^2*m*a^2*(a - b))"
+  vars={{ J: [0.5, 2], m: [0.5, 2], a: [2, 3], b: [0.5, 1.5] }} names={{ J: "J_0" }}
+  mistakes={[
+    { expr: "(8*a - 5*b)*J/(32*pi^2*m*a^2*(a - b))", hint: "Dit laat het kinetische deel van ΔH weg, de term met θ²p_θ². Zijn gemiddelde is negatief en heft het grootste deel van de verschuiving door de potentiaal op." },
+    { expr: "3*b*J/(16*pi*m*a^2*(a - b))", hint: "Dit is 2π keer te groot: het is de verschuiving van de hoekfrequentie ω, niet van ν = ω/2π." }
+  ]} />
+
+<Answer id="p1c-rel" label="$(\nu' - \nu)/\nu =$" expr="3*b*E/(16*k*a*(a - b)^2)"
+  vars={{ E: [0.5, 2], a: [2, 3], k: [0.5, 2], b: [0.5, 1.5] }} />
+
+<Solution>
+
+**Het idee.** In werking-hoekvariabelen is de storing een functie van $J$ en van de fase. Haar gemiddelde over een periode geeft de drift van de fase, en dat is de frequentieverschuiving; de afgeleide naar de fase is gemiddeld nul.
+
+<Step title="De storing in werking-hoekvariabelen">
+
+Schrijf $\phi = 2\pi(\nu t + \beta)$. Met $\theta^2 = J\sin^2\phi/(\pi I\omega_0)$, $p_\theta^2 = IJ\omega_0\cos^2\phi/\pi$ en $I\omega_0^2 = 2ka(a - b)$:
+
+<Formula label="Opgave 1(c): $\Delta H$ in werking-hoekvariabelen" tex="\Delta H = \frac{J^2}{\pi^2 I}\left[-\sin^2\phi\cos^2\phi + \frac{8a - 5b}{24(a - b)}\,\sin^4\phi\right]" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De frequentie">
+
+In eerste orde is $\dot\beta^{(1)} = (\partial\Delta H/\partial J)_0$. Voor het gemiddelde ervan over een periode gebruik je $\overline{\sin^2\phi\cos^2\phi} = 1/8$ en $\overline{\sin^4\phi} = 3/8$: de factor tussen haakjes heeft het gemiddelde $-\frac18 + \frac{3(8a - 5b)}{192(a - b)} = \frac{3b}{64(a - b)}$. Dus
+
+<Formula label="Opgave 1(c): de frequentieverschuiving" tex="\nu' - \nu = \overline{\dot\beta^{(1)}} = \frac{2J_0}{\pi^2 I}\cdot\frac{3b}{64(a - b)} = \frac{3b\,J_0}{32\pi^2 ma^2(a - b)}" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+De fase verschuift gelijkmatig bovenop $\nu t$, dus de massa trilt met $\nu' = \nu + \overline{\dot\beta^{(1)}}$, zoals in het slingervoorbeeld van de aantekeningen. Deel door $\nu$ en gebruik $J_0 = E/\nu$, $I\nu^2 = I\omega_0^2/4\pi^2 = ka(a - b)/2\pi^2$:
+
+<Formula label="Opgave 1(c): de relatieve verschuiving" tex="\frac{\nu' - \nu}{\nu} = \frac{3bE}{16ka(a - b)^2}" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+Voor $a > b > 0$ stijgt de frequentie met de energie: de veren worden stijver naarmate de massa verder naar buiten gaat.
+
+</Step>
+
+<Step title="De amplitude">
+
+$\dot J^{(1)} = -(\partial\Delta H/\partial\beta)_0 = -2\pi\,\partial\Delta H/\partial\phi$. $\Delta H$ is een periodieke functie van $\phi$, en de afgeleide van een periodieke functie heeft over haar periode het gemiddelde nul. Dus $J$, en daarmee de amplitude $\sqrt{J/(\pi I\omega_0)}$, schommelt alleen rond $J_0$: geen seculiere verandering.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $b = 0$ valt de verschuiving weg, zoals het moet: de potentiaal $k(a^2 + x^2)$ is dan exact harmonisch in $x$ en de frequentie kan niet van de amplitude afhangen, ook al is $\Delta H$ zelf in de coördinaat $\theta$ niet nul. Een onafhankelijke weg in $x$: $\sqrt{a^2 + x^2} = a + x^2/2a - x^4/8a^3$ geeft $V = \text{constante} + \frac12 m\omega_0^2x^2 + \frac{kb}{4a^3}x^4$, en de standaardverschuiving in eerste orde van een oscillator met een $x^4$-term, $\Delta\omega/\omega_0 = 3\lambda A^2/(2m\omega_0^2)$ voor $\lambda x^4$ en amplitude $A$, geeft dezelfde relatieve verschuiving als je $E = \frac12 m\omega_0^2A^2$ invult. Een numeriek berekende periode van de volledige potentiaal bij kleine energie geeft dezelfde relatieve verschuiving (calcs-bestand).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Storingstheorie in tweede orde" points={18} mit="Problem 2">
+
+Een mathematische slinger (simple pendulum) is een massa $m$ aan een starre staaf met lengte $a$, onder een hoek $\theta$ met de verticaal. Met $I = ma^2$ en $\omega^2 = g/a$ is zijn hamiltoniaan
+
+<Formula label="Opgave 2: de slinger" tex="H = \frac{p_\theta^2}{2I} - I\omega^2\cos\theta = -I\omega^2 + \left(\frac{p_\theta^2}{2I} + \frac{I\omega^2\theta^2}{2}\right) + \Delta H = -I\omega^2 + H_0 + \Delta H" cite="mit" at="Problem 2, p. 2" />
+
+De les over [paragraaf 5.2](/courses/8-09/pendulum-periodic-secular-perturbations) vond de resultaten in eerste orde $\beta^{(1)}$ en $J^{(1)}$ in de werking-hoekvariabelen $(J, \beta)$ van $H_0$, met $\nu = \omega/2\pi$. Deze opgave gaat door tot de tweede orde. Neem overal $\beta^{(0)} = 0$ om de algebra kort te houden, en schrijf $J_0 = J^{(0)}$. Een computeralgebraprogramma (computer algebra program) is welkom voor de integralen en reeksen; bewaar je tussenresultaten.
+
+<Part label="a" points={2}>
+
+Splits $\Delta H = \Delta H_1 + \Delta H_2$, waarin de twee termen evenredig zijn met $\theta^4$ en met $\theta^6$. Typ elke term met `theta`, `I` en `omega`.
+
+<Hint>
+
+Ontwikkel $\cos\theta$ tot orde $\theta^6$ en haal weg wat al in $-I\omega^2 + H_0$ zit.
+
+</Hint>
+
+<Answer id="p2a-dh1" label="$\Delta H_1 =$" expr="-I*omega^2*theta^4/24"
+  vars={{ I: [0.5, 2], omega: [0.5, 2], theta: [0.1, 0.5] }} names={{ omega: "\\omega", theta: "\\theta" }}
+  mistakes={[
+    { expr: "I*omega^2*theta^4/24", hint: "Controleer het teken: −cos θ = −1 + θ²/2 − θ⁴/24 + …, dus de θ⁴-term van −Iω² cos θ is negatief." }
+  ]} />
+
+<Answer id="p2a-dh2" label="$\Delta H_2 =$" expr="I*omega^2*theta^6/720"
+  vars={{ I: [0.5, 2], omega: [0.5, 2], theta: [0.1, 0.5] }} names={{ omega: "\\omega", theta: "\\theta" }}
+  mistakes={[
+    { expr: "-I*omega^2*theta^6/720", hint: "Controleer het teken: de θ⁶-term van cos θ is −θ⁶/720, en H bevat −Iω² cos θ." },
+    { expr: "I*omega^2*theta^6/360", hint: "Onder de θ⁶-term van cos θ staat 6! = 720. (Vergelijking (5.20) van de aantekeningen toont 360 binnen een haakje dat met θ²/2 wordt vermenigvuldigd.)" }
+  ]} />
+
+<Solution>
+
+**Het idee.** De termen van $\cos\theta$ voorbij $\theta^2$ vormen de storing.
+
+<Step title="De ontwikkeling">
+
+$\cos\theta = 1 - \theta^2/2 + \theta^4/24 - \theta^6/720 + \ldots$, dus $-I\omega^2\cos\theta = -I\omega^2 + I\omega^2\theta^2/2 - I\omega^2\theta^4/24 + I\omega^2\theta^6/720 - \ldots$ De eerste twee termen zitten in $-I\omega^2 + H_0$:
+
+<Formula label="Opgave 2(a): de twee storingen" tex="\Delta H_1 = -\frac{I\omega^2}{24}\,\theta^4, \qquad \Delta H_2 = \frac{I\omega^2}{720}\,\theta^6" cite="mit" at="Problem 2(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Met $I\omega^2 = mga$ zijn dit de termen van vergelijking (5.20) van de aantekeningen (pagina 95), die ze schrijft als $\frac{mga}{2}\theta^2\left(-\frac{\theta^2}{12} + \frac{\theta^4}{360}\right)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Herhaal met $\Delta H_1$ de analyse in eerste orde van de les, maar los nu $\beta^{(1)}(t) = \beta^{(0)} + \nu_1 t + \beta_1(t)$ en $J^{(1)}(t) = J^{(0)} + J_1(t)$ op zonder een tijdgemiddelde te nemen. Hier is $\nu_1$ een constante en schommelen $\beta_1(t)$ en $J_1(t)$; neem $\beta_1(0) = J_1(0) = 0$ (onze keuze), zodat $J_0$ en $\beta^{(0)} = 0$ de waarden bij $t = 0$ zijn. Geef (onze toevoeging, in aparte vakken) $\nu_1$, $\beta_1(t)$ en $J_1(t)$, getypt met `J` (voor $J_0$), `I`, `omega`, `t` en `pi`.
+
+<Hint>
+
+De vergelijkingen in eerste orde zijn die van vergelijking (5.24) van de aantekeningen met $\beta_0 = 0$ en $2\pi\nu = \omega$: in de rechterleden staan $\sin^4(\omega t)$ en $\sin^3(\omega t)\cos(\omega t)$.
+
+</Hint>
+
+<Hint>
+
+Schrijf $\sin^4 x$ als een constante plus termen met $\cos 2x$ en $\cos 4x$. De constante geeft $\nu_1$; de rest integreer je tot $\beta_1$. Voor $J$: $\sin^3 x\cos x$ is de afgeleide van $\sin^4 x/4$.
+
+</Hint>
+
+<Answer id="p2b-nu1" label="$\nu_1 =$" expr="-J/(32*pi^2*I)"
+  vars={{ J: [0.5, 2], I: [0.5, 2] }} names={{ J: "J_0" }}
+  mistakes={[
+    { expr: "-J/(12*pi^2*I)", hint: "Dit is de coëfficiënt van sin⁴ in de veranderingssnelheid. De gelijkmatige drift is alleen het constante deel van sin⁴, zijn gemiddelde over een periode." }
+  ]} />
+
+<Answer id="p2b-beta1" label="$\beta_1(t) =$" expr="J/(384*pi^2*I*omega)*(8*sin(2*omega*t) - sin(4*omega*t))"
+  vars={{ J: [0.5, 2], I: [0.5, 2], omega: [0.5, 2], t: [0.1, 1.2] }} names={{ J: "J_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "-J/(384*pi^2*I*omega)*(8*sin(2*omega*t) - sin(4*omega*t))", hint: "Controleer het teken net na t = 0: daar ligt sin⁴(ωt) onder zijn gemiddelde, dus de veranderingssnelheid van β ligt boven haar gemiddelde drift ν₁ en β₁ begint te groeien." }
+  ]} />
+
+<Answer id="p2b-j1" label="$J_1(t) =$" expr="J^2*sin(omega*t)^4/(12*pi*I*omega)"
+  vars={{ J: [0.5, 2], I: [0.5, 2], omega: [0.5, 2], t: [0.1, 1.2] }} names={{ J: "J_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "J^2*sin(omega*t)^4/(24*pi^2*I*omega)", hint: "Vergelijking (5.26) van de aantekeningen deelt door ν, de frequentie in cycli per tijdseenheid; dit deelt in plaats daarvan door ω = 2πν." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Zet de oplossing van nulde orde in de rechterleden en integreer exact, waarbij je het constante deel van de veranderingssnelheid scheidt van het schommelende deel.
+
+<Step title="De veranderingssnelheden">
+
+Met $\beta^{(0)} = 0$ is de hoek $2\pi\nu t = \omega t$, en de veranderingssnelheden in eerste orde van de aantekeningen zijn
+
+<Formula label="Opgave 2(b): de veranderingssnelheden in eerste orde" tex="\dot\beta^{(1)} = -\frac{J_0}{12\pi^2 I}\,\sin^4(\omega t), \qquad \dot J^{(1)} = \frac{J_0^2}{3\pi I}\,\sin^3(\omega t)\cos(\omega t)" cite="reading1" at="Section 5.2, eq. (5.24), p. 96" />
+
+</Step>
+
+<Step title="De fase">
+
+$\sin^4 x = \frac38 - \frac12\cos 2x + \frac18\cos 4x$. Het constante deel geeft $\nu_1 = -\frac{3}{8}\cdot\frac{J_0}{12\pi^2 I}$; de andere twee integreer je tot sinussen die bij $t = 0$ nul zijn:
+
+<Formula label="Opgave 2(b): de fase in eerste orde" tex="\nu_1 = -\frac{J_0}{32\pi^2 I}, \qquad \beta_1(t) = \frac{J_0}{384\pi^2 I\omega}\Big[8\sin(2\omega t) - \sin(4\omega t)\Big]" cite="mit" at="Problem 2(b), pp. 2–3 (our own solution)" />
+
+</Step>
+
+<Step title="De werking">
+
+$\sin^3(\omega t)\cos(\omega t) = \frac{d}{dt}\frac{\sin^4(\omega t)}{4\omega}$, dus
+
+<Formula label="Opgave 2(b): de werking in eerste orde" tex="J_1(t) = \frac{J_0^2}{12\pi I\omega}\,\sin^4(\omega t)" cite="mit" at="Problem 2(b), pp. 2–3 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+$\nu_1$ is vergelijking (5.27) van de aantekeningen, en $J_1$ is vergelijking (5.26) met $\beta_0 = 0$ en $24\pi^2 I\nu = 12\pi I\omega$. Vlak bij $t = 0$ is $\beta_1 \approx J_0t/(32\pi^2 I) = -\nu_1 t$: aan het begin is $\dot\beta^{(1)} \approx 0$, zoals $\sin^4(\omega t)$ zegt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+In tweede orde zijn er twee soorten correcties. De ene komt van $\Delta H_1$ in tweede orde; de andere van $\Delta H_2$ in eerste orde. Je kunt ze apart vinden en optellen: $\beta^{(2)} = \beta^{(2)}_a + \beta^{(2)}_b$ en $J^{(2)} = J^{(2)}_a + J^{(2)}_b$, waarin $a$ de termen van $\Delta H_1$ aangeeft en $b$ die van $\Delta H_2$.
+
+<Part label="c" points={4}>
+
+Leid uit $\Delta H_2$ de vergelijkingen voor $\dot\beta^{(2)}_b$ en $\dot J^{(2)}_b$ af. Neem hun tijdgemiddelde en ga na of er seculiere veranderingen zijn. Geef het gemiddelde van $\dot\beta^{(2)}_b$, getypt met `J` (voor $J_0$), `I`, `omega` en `pi`, en zeg (onze toevoeging) wat het gemiddelde van $\dot J^{(2)}_b$ is.
+
+<Hint>
+
+Schrijf $\Delta H_2$ in $J$ en $\beta$, zoals de aantekeningen in vergelijking (5.23) doen voor $\Delta H_1$. Het is evenredig met $J^3\sin^6$.
+
+</Hint>
+
+<Hint>
+
+Het gemiddelde van $\sin^6$ over een periode is $5/16$.
+
+</Hint>
+
+<Answer id="p2c-betab" label="Gemiddelde van $\dot\beta^{(2)}_b$:" expr="J^2/(768*pi^3*I^2*omega)"
+  vars={{ J: [0.5, 2], I: [0.5, 2], omega: [0.5, 2] }} names={{ J: "J_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "J^2/(640*pi^3*I^2*omega)", hint: "Dit gebruikt 3/8, het gemiddelde van sin⁴, in plaats van het gemiddelde van sin⁶." },
+    { expr: "J^2/(2304*pi^3*I^2*omega)", hint: "Hier ontbreekt de factor 3 die ontstaat als je J³ naar J differentieert." }
+  ]} />
+
+<Answer id="p2c-jb" label="Gemiddelde van $\dot J^{(2)}_b$:" choices={["positief, ∝ J₀³", "nul in deze orde", "negatief, ∝ J₀³", "∝ J₀³, teken bepaald door het begintijdstip"]} answer={1} />
+
+<Solution>
+
+**Het idee.** $\Delta H_2$ is al klein, dus om in totaal de tweede orde te halen heb je het alleen in eerste orde nodig: vul de oplossing van nulde orde in.
+
+<Step title="De storing">
+
+Met $\theta^2 = J\sin^2\phi/(\pi I\omega)$ en $\phi = 2\pi(\nu t + \beta)$:
+
+<Formula label="Opgave 2(c): $\Delta H_2$ in werking-hoekvariabelen" tex="\Delta H_2 = \frac{I\omega^2}{720}\,\theta^6 = \frac{J^3}{720\pi^3 I^2\omega}\,\sin^6\phi" cite="mit" at="Problem 2(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De vergelijkingen">
+
+<Formula label="Opgave 2(c): de veranderingssnelheden" tex="\dot\beta^{(2)}_b = \Big(\frac{\partial\Delta H_2}{\partial J}\Big)_0 = \frac{J_0^2}{240\pi^3 I^2\omega}\,\sin^6(\omega t), \qquad \dot J^{(2)}_b = -\Big(\frac{\partial\Delta H_2}{\partial\beta}\Big)_0 = -\frac{J_0^3}{60\pi^2 I^2\omega}\,\sin^5(\omega t)\cos(\omega t)" cite="mit" at="Problem 2(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De gemiddelden">
+
+$\overline{\sin^6} = 5/16$, en $\sin^5\cos$ is de afgeleide van $\sin^6/6$, met gemiddelde nul:
+
+<Formula label="Opgave 2(c): de seculiere veranderingssnelheden" tex="\overline{\dot\beta^{(2)}_b} = \frac{5}{16}\cdot\frac{J_0^2}{240\pi^3 I^2\omega} = \frac{J_0^2}{768\pi^3 I^2\omega}, \qquad \overline{\dot J^{(2)}_b} = 0" cite="mit" at="Problem 2(c), p. 3 (our own solution)" />
+
+Dus de fase heeft een seculiere verandering door $\Delta H_2$ (een positieve: de $\theta^6$-term maakt de slinger een beetje stijver), en de werking heeft er geen.
+
+</Step>
+
+<Step title="Controle">
+
+De verhouding tot de drift in eerste orde is $\overline{\dot\beta^{(2)}_b}/\nu_1 = -\frac{J_0}{24\pi I\omega}$, een klein getal van de orde van $\theta^2$, zoals het hoort bij een correctie van de volgende orde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={8}>
+
+Leid uit $\Delta H_1$ de vergelijkingen voor $\dot\beta^{(2)}_a$ en $\dot J^{(2)}_a$ af, nu met de oplossing van eerste orde in het rechterlid. Om een eventuele verdere seculiere verandering te vinden, middel je met inachtneming van de drift die je al gevonden hebt: zet in je uitdrukkingen $\nu t + \beta^{(1)}(t) = \nu^{(1)}t + \beta_1(t)$, met $\nu^{(1)} = \nu + \nu_1$, ontwikkel de rechterleden tot in eerste orde in $\beta_1(t)$ en $J_1(t)$, en gebruik onderdeel (b). Middel alleen in dit onderdeel met $\frac{1}{\tau^{(1)}}\int_0^{\tau^{(1)}}dt$, waarin $\tau^{(1)} = 1/\nu^{(1)}$. Zet voor de gemiddelden $2\pi\nu^{(1)}t = \Phi$; binnen $\beta_1$ en $J_1$ mag je ook $2\pi\nu t = \Phi$ zetten, omdat het verschil voorbij de tweede orde ligt. Tel daarna onderdeel (c) erbij op om de seculiere veranderingssnelheden van $\beta^{(2)}$ en $J^{(2)}$ te vinden.
+
+Het gemiddelde van $\dot\beta^{(2)}_a$ bevat opnieuw de drift in eerste orde $\nu_1$, plus een nieuwe term van orde $J_0^2$. Geef die nieuwe term (onze keuze), en daarna de totale nieuwe term van orde $J_0^2$ in het gemiddelde van $\dot\beta^{(2)}$, na het optellen van onderdeel (c), beide getypt met `J` (voor $J_0$), `I`, `omega` en `pi`. Zeg daarna (onze toevoeging) wat het gemiddelde van $\dot J^{(2)}$ is.
+
+<Hint>
+
+$\dot\beta^{(2)}_a = -\frac{J^{(1)}}{12\pi^2 I}\sin^4\big(2\pi(\nu t + \beta^{(1)})\big)$. Tot in eerste orde in de kleine correcties is dit $-\frac{1}{12\pi^2 I}\left[(J_0 + J_1)\sin^4\Phi + J_0\cdot 2\pi\beta_1\cdot 4\sin^3\Phi\cos\Phi\right]$.
+
+</Hint>
+
+<Hint>
+
+Je hebt de gemiddelden $\overline{\sin^8} = 35/128$, $\overline{\sin^4\cos^2} = 1/16$, $\overline{\sin^4\cos^4} = 3/128$ en $\overline{\sin^6\cos^2} = 5/128$ nodig. Schrijf $\sin 2\Phi$ en $\sin 4\Phi$ in machten van $\sin\Phi$ en $\cos\Phi$.
+
+</Hint>
+
+<Hint>
+
+Kijk voor $\dot J^{(2)}_a$ eerst hoe elke term zich gedraagt onder $\Phi \to -\Phi$, voordat je iets integreert.
+
+</Hint>
+
+<Answer id="p2d-betaa" label="Nieuwe term van orde $J_0^2$ in het gemiddelde van $\dot\beta^{(2)}_a$:" expr="-23*J^2/(6144*pi^3*I^2*omega)"
+  vars={{ J: [0.5, 2], I: [0.5, 2], omega: [0.5, 2] }} names={{ J: "J_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "-35*J^2/(18432*pi^3*I^2*omega)", hint: "Dit neemt de verandering J₁ van de werking mee, maar niet de verschuiving β₁ van de fase binnen sin⁴. Beide zijn correcties van eerste orde en beide tellen mee." },
+    { expr: "-17*J^2/(9216*pi^3*I^2*omega)", hint: "Dit neemt de verschuiving β₁ van de fase mee, maar niet de verandering J₁ van de werking vóór sin⁴. Beide zijn correcties van eerste orde en beide tellen mee." }
+  ]} />
+
+<Answer id="p2d-beta" label="Totale nieuwe term van orde $J_0^2$ in het gemiddelde van $\dot\beta^{(2)}$:" expr="-5*J^2/(2048*pi^3*I^2*omega)"
+  vars={{ J: [0.5, 2], I: [0.5, 2], omega: [0.5, 2] }} names={{ J: "J_0", omega: "\\omega" }}
+  mistakes={[
+    { expr: "-31*J^2/(6144*pi^3*I^2*omega)", hint: "Dit trekt het resultaat van onderdeel (c) af in plaats van het op te tellen." }
+  ]} />
+
+<Answer id="p2d-j" label="Gemiddelde van $\dot J^{(2)}$:" choices={["negatief, ∝ J₀³", "positief, ∝ J₀³", "∝ J₀³, teken bepaald door het begintijdstip", "nul in deze orde"]} answer={3} />
+
+<Solution>
+
+**Het idee.** De oplossing van eerste orde verschuift zowel de werking vóór $\sin^4$ als de fase erin. Als je tot in eerste orde in die verschuivingen ontwikkelt en over de gecorrigeerde periode middelt, krijg je de nieuwe seculiere termen.
+
+<Step title="De vergelijkingen">
+
+De tweede orde gebruikt de oplossing van eerste orde in het rechterlid (vergelijking (5.13) van de aantekeningen met $n = 2$). Met $\psi = 2\pi(\nu t + \beta^{(1)}) = \Phi + 2\pi\beta_1$:
+
+<Formula label="Opgave 2(d): de veranderingssnelheden" tex="\dot\beta^{(2)}_a = -\frac{J^{(1)}}{12\pi^2 I}\,\sin^4\psi, \qquad \dot J^{(2)}_a = \frac{\big(J^{(1)}\big)^2}{3\pi I}\,\sin^3\psi\cos\psi" cite="mit" at="Problem 2(d), p. 3 (our own solution)" />
+
+Ontwikkeld tot in eerste orde in $\beta_1$ en $J_1$:
+
+<Formula label="Opgave 2(d): de ontwikkelde veranderingssnelheden" tex="\dot\beta^{(2)}_a \approx -\frac{1}{12\pi^2 I}\Big[(J_0 + J_1)\sin^4\Phi + 8\pi J_0\,\beta_1\sin^3\Phi\cos\Phi\Big], \qquad \dot J^{(2)}_a \approx \frac{1}{3\pi I}\Big[(J_0^2 + 2J_0J_1)\sin^3\Phi\cos\Phi + 2\pi J_0^2\,\beta_1\big(3\sin^2\Phi\cos^2\Phi - \sin^4\Phi\big)\Big]" cite="mit" at="Problem 2(d), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De gemiddelden voor de fase">
+
+De term $J_0\sin^4\Phi$ heeft over de periode $\tau^{(1)}$ het gemiddelde $\frac38 J_0$, en dat geeft opnieuw $\nu_1$: de drift in eerste orde, nu met de gecorrigeerde periode. De nieuwe termen, met $J_1 = \frac{J_0^2}{12\pi I\omega}\sin^4\Phi$ en $\beta_1 = \frac{J_0}{384\pi^2 I\omega}(8\sin 2\Phi - \sin 4\Phi)$:
+
+- $\overline{J_1\sin^4\Phi} = \frac{J_0^2}{12\pi I\omega}\cdot\frac{35}{128}$;
+- $\sin^3\Phi\cos\Phi\sin 2\Phi = 2\sin^4\Phi\cos^2\Phi$, gemiddelde $\frac18$; $\sin^3\Phi\cos\Phi\sin 4\Phi = 4\left(\sin^4\Phi\cos^4\Phi - \sin^6\Phi\cos^2\Phi\right)$, gemiddelde $-\frac1{16}$; dus $\overline{8\pi J_0\beta_1\sin^3\Phi\cos\Phi} = \frac{8\pi J_0^2}{384\pi^2 I\omega}\left(1 + \frac1{16}\right) = \frac{17J_0^2}{768\pi I\omega}$.
+
+Samen $\frac{J_0^2}{\pi I\omega}\left(\frac{35}{1536} + \frac{34}{1536}\right) = \frac{23J_0^2}{512\pi I\omega}$, en
+
+<Formula label="Opgave 2(d): de nieuwe seculiere veranderingssnelheid door $\Delta H_1$" tex="\overline{\dot\beta^{(2)}_a} = \nu_1 - \frac{1}{12\pi^2 I}\cdot\frac{23J_0^2}{512\pi I\omega} = \nu_1 - \frac{23J_0^2}{6144\pi^3 I^2\omega}" cite="mit" at="Problem 2(d), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Het totaal">
+
+Tel onderdeel (c) erbij op, $\frac{J_0^2}{768\pi^3 I^2\omega} = \frac{8J_0^2}{6144\pi^3 I^2\omega}$:
+
+<Formula label="Opgave 2(d): de frequentie tot in tweede orde" tex="\nu^{(2)} = \nu + \nu_1 + \nu_2, \qquad \nu_1 = -\frac{J_0}{32\pi^2 I}, \qquad \nu_2 = -\frac{15J_0^2}{6144\pi^3 I^2\omega} = -\frac{5J_0^2}{2048\pi^3 I^2\omega}" cite="mit" at="Problem 2(d), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De werking">
+
+Elke term van $\dot J^{(2)}_a$ is oneven onder $\Phi \to -\Phi$: $\sin^3\Phi\cos\Phi$ is oneven, $J_1$ is even, en $\beta_1$ is oneven terwijl $3\sin^2\Phi\cos^2\Phi - \sin^4\Phi$ even is. Dus het gemiddelde over een periode is nul, en samen met onderdeel (c) heeft de werking in tweede orde geen seculiere verandering: de amplitude schommelt nog steeds alleen.
+
+</Step>
+
+<Step title="Controle">
+
+Bij $t = 0$ is $\theta = 0$ en $p_\theta^2/(2I) = \nu J_0$, dus $\nu J_0$ is de energie $E$ boven de bodem. Met $u = E/(I\omega^2) = J_0/(2\pi I\omega)$ luidt het resultaat $\nu^{(2)}/\nu = 1 - u/8 - 5u^2/256$. De exacte frequentie van de slinger is $\nu\,\pi/(2K(\kappa))$, met $K$ de volledige elliptische integraal (complete elliptic integral) en $\kappa^2 = \sin^2(\theta_{\max}/2) = u/2$; haar ontwikkeling $1 - \kappa^2/4 - 5\kappa^4/64$ is dezelfde. Een numerieke controle bij kleine $J_0$ klopt (calcs-bestand).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Een hevel die een straal maakt" points={18} mit="Problem 3">
+
+Een buis met constante doorsnede $A_T$ werkt als hevel: ze zuigt water, opgevat als een ideale onsamendrukbare (incompressible) vloeistof met dichtheid $\rho$, stationair aan uit een heel groot open reservoir. De buis stijgt vanuit het reservoir over een muur naar haar hoogste punt, een hoogte $H_2$ boven het wateroppervlak, en daalt aan de buitenkant naar haar open uiteinde, de uitstroomopening, een hoogte $H_1$ onder het oppervlak. Bij de uitstroomopening wijst de buis schuin omhoog onder een hoek $\theta$ boven de horizontaal, en het water vertrekt met snelheid $v_e$ in een smalle, stationaire straal die door de lucht stijgt en weer daalt. De lucht heeft overal druk $P_a$. Meet $y$ omhoog vanaf het niveau van de uitstroomopening, en $x$ horizontaal vanaf de uitstroomopening in de richting waarin de straal beweegt (onze keuze).
+
+<Part label="a" points={3}>
+
+Wat is de uitstroomsnelheid $v_e$ uitgedrukt in $g$ en $H_1$? Typ haar met `g` en `H1`.
+
+<Hint>
+
+Volg een stroomlijn (streamline) van het oppervlak van het reservoir, waar het water bijna in rust is, naar de uitstroomopening. Wat is de druk aan elk uiteinde?
+
+</Hint>
+
+<Answer id="p3a-ve" label="$v_e =$" expr="sqrt(2*g*H1)"
+  vars={{ g: [9, 10], H1: [0.5, 2] }} names={{ H1: "H_1" }}
+  mistakes={[
+    { expr: "sqrt(g*H1)", hint: "Hier ontbreekt de factor 2: Bernoulli stelt ½v² gelijk aan gH₁." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De vergelijking van Bernoulli voor een stationaire onsamendrukbare stroming geldt langs een stroomlijn.
+
+<Step title="Bernoulli">
+
+<Formula label="Bernoulli voor een stationaire onsamendrukbare stroming" tex="\frac{v^2}{2} + \Phi + \frac{P}{\rho} = B'" cite="reading2" at="Section 6.3, eq. (6.58), p. 116" />
+
+Aan het oppervlak: $v \approx 0$ (het reservoir is heel groot), $P = P_a$, $\Phi = 0$. Bij de uitstroomopening: $v = v_e$, $P = P_a$ (de straal staat in open verbinding met de lucht), $\Phi = -gH_1$. Dus $\frac12 v_e^2 = gH_1$:
+
+<Formula label="Opgave 3(a): de uitstroomsnelheid" tex="v_e = \sqrt{2gH_1}" cite="mit" at="Problem 3(a), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Dit is het resultaat van Torricelli voor een gat op een diepte $H_1$ onder het oppervlak, vergelijking (6.62) van de aantekeningen (pagina 117): de buis leidt het water alleen, en de snelheid hangt alleen van het hoogteverschil af. Voor $H_1 = 1$ m is ze $4.4$ m/s.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Wat is bovenin de hevel de snelheid van het water, en wat is zijn druk? Typ de snelheid met `g`, `H1` en `H2` voor zover nodig, en de druk met `g`, `H1`, `H2`, `rho` en `Pa`. Neem daarna (onze toevoeging) water ($\rho = 1000$ kg/m³), $P_a = 101\,325$ Pa, $g = 9.81$ m/s² en $H_1 = 1.00$ m: hoe hoog, in meter, kan in dit ideale model de top van de hevel boven het oppervlak liggen voordat de druk daar tot nul daalt?
+
+<Hint>
+
+Het water is onsamendrukbaar en de buis heeft overal dezelfde doorsnede. Wat zegt de continuïteit over de snelheid langs de buis?
+
+</Hint>
+
+<Hint>
+
+Gebruik daarna Bernoulli tussen het oppervlak en de top, of tussen de top en de uitstroomopening.
+
+</Hint>
+
+<Answer id="p3b-v" label="Snelheid bovenin:" expr="sqrt(2*g*H1)"
+  vars={{ g: [9, 10], H1: [0.5, 2], H2: [0.5, 2] }} names={{ H1: "H_1", H2: "H_2" }}
+  mistakes={[
+    { expr: "sqrt(2*g*(H1 + H2))", hint: "Dit is de snelheid na een vrije val van de top naar de uitstroomopening. Binnen de buis legt de continuïteit de snelheid vast: de doorsnede is overal dezelfde." }
+  ]} />
+
+<Answer id="p3b-p" label="Druk bovenin:" expr="Pa - rho*g*(H1 + H2)"
+  vars={{ g: [9, 10], H1: [0.5, 2], H2: [0.5, 2], rho: [900, 1100], Pa: [90000, 110000] }} names={{ H1: "H_1", H2: "H_2", rho: "\\rho", Pa: "P_a" }}
+  mistakes={[
+    { expr: "Pa - rho*g*H2", hint: "Dit is de druk van water in rust bovenin. Het water beweegt daar, en zijn kinetische energie verlaagt de druk nog verder." },
+    { expr: "Pa + rho*g*(H1 + H2)", hint: "Controleer het teken: de top ligt boven het oppervlak en het water beweegt daar, en beide verlagen de druk tot onder P_a." }
+  ]} />
+
+<Answer id="p3b-h2max" label="Hoogste top van de hevel (m):" value="9.33" unit="m" tolerance="1%" calc="p3b-h2max" />
+
+<Solution>
+
+**Het idee.** De continuïteit legt de snelheid vast in een buis met constante doorsnede; Bernoulli geeft dan de druk.
+
+<Step title="De snelheid">
+
+Voor een onsamendrukbaar fluïdum is de volumestroom (volume flux) $A_Tv$ door elke doorsnede dezelfde (de voorwaarde voor een stationaire stroming in vergelijking (6.56) van de aantekeningen, pagina 116, met constante $\rho$). De doorsnede is overal dezelfde, dus de snelheid ook: bovenin is ze $v_e = \sqrt{2gH_1}$.
+
+</Step>
+
+<Step title="De druk">
+
+Bernoulli van het oppervlak ($v = 0$, $P = P_a$, hoogte 0) naar de top (snelheid $v_e$, hoogte $H_2$): $P_a/\rho = v_e^2/2 + gH_2 + P_{\text{top}}/\rho$, dus
+
+<Formula label="Opgave 3(b): de druk bovenin" tex="P_{\text{top}} = P_a - \tfrac12\rho v_e^2 - \rho gH_2 = P_a - \rho g\left(H_1 + H_2\right)" cite="mit" at="Problem 3(b), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De hoogste hevel">
+
+$P_{\text{top}}$ wordt nul als $H_1 + H_2 = P_a/(\rho g) = 101\,325/(1000 \times 9.81) = 10.33$ m, dus $H_2 = 10.33 - 1.00 = 9.33$ m. (Echt water kookt of laat zijn opgeloste lucht vrij voordat de druk nul wordt, dus een echte hevel houdt al iets lager op met werken.)
+
+</Step>
+
+<Step title="Controle">
+
+Dezelfde druk volgt uit Bernoulli tussen de top en de uitstroomopening, waar de snelheden gelijk zijn: $P_{\text{top}} + \rho gH_2 = P_a - \rho gH_1$. De druk bovenin ligt onder de atmosferische druk, en dat is wat de waterkolom over de muur omhoog houdt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Wat is de oppervlakte van de doorsnede $A$ van de straal op hoogte $y$, als functie van $A_T$, $H_1$ en $y$? Typ haar met `AT`, `H1` en `y`. Verwaarloos in de onderdelen (c) tot en met (e) de dikte van de straal ten opzichte van $y$, en neem $\nabla\cdot\vec v = 0$ binnen de straal.
+
+<Hint>
+
+De druk binnen een dunne vrije straal is de druk van de lucht eromheen. Wat geeft Bernoulli dan voor de snelheid op hoogte $y$?
+
+</Hint>
+
+<Hint>
+
+Met $\nabla\cdot\vec v = 0$ is de volumestroom $Av$ door elke doorsnede van de straal dezelfde.
+
+</Hint>
+
+<Answer id="p3c-area" label="$A(y) =$" expr="AT*sqrt(H1/(H1 - y))"
+  vars={{ AT: [0.5, 2], H1: [2, 3], y: [0.1, 1.5] }} names={{ AT: "A_T", H1: "H_1" }}
+  mistakes={[
+    { expr: "AT*sqrt((H1 - y)/H1)", hint: "Dit maakt de straal smaller als hij stijgt. Het water wordt langzamer als het klimt, en dezelfde volumestroom bij een lagere snelheid vraagt een grotere doorsnede." },
+    { expr: "AT*H1/(H1 - y)", hint: "Dit maakt de oppervlakte omgekeerd evenredig met v², maar de volumestroom is de oppervlakte maal v, niet maal v²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bernoulli langs de straal geeft de snelheid op elke hoogte; de constante volumestroom geeft de oppervlakte.
+
+<Step title="De snelheid">
+
+Binnen de dunne straal is $P = P_a$, dus langs een stroomlijn is $\frac12 v^2 + gy$ constant: $v^2 = v_e^2 - 2gy = 2g(H_1 - y)$.
+
+</Step>
+
+<Step title="De oppervlakte">
+
+Bij de uitstroomopening heeft de straal de doorsnede $A_T$ van de buis en de snelheid $v_e$. Met $Av = A_Tv_e$:
+
+<Formula label="Opgave 3(c): de oppervlakte van de straal" tex="A(y) = A_T\,\frac{v_e}{v(y)} = A_T\sqrt{\frac{H_1}{H_1 - y}}" cite="mit" at="Problem 3(c), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Bij $y = 0$ is $A = A_T$, zoals het moet. Onder de uitstroomopening ($y < 0$) versnelt het water en wordt de straal smaller. De straal bereikt $y = H_1$ nooit: onderdeel (d) laat zien dat zijn top lager ligt, omdat het water zijn horizontale snelheid houdt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={2}>
+
+Wat is de grootste hoogte $H_3$ van de straal, uitgedrukt in de grootheden die in de opgave gegeven zijn? Typ haar met `H1` en `theta`.
+
+<Hint>
+
+In de lucht werkt er geen horizontale kracht op het water, dus zijn horizontale snelheid blijft wat ze bij de uitstroomopening was. Wat is zijn snelheid in de top van de straal?
+
+</Hint>
+
+<Answer id="p3d-h3" label="$H_3 =$" expr="H1*sin(theta)^2"
+  vars={{ H1: [0.5, 2], theta: [0.2, 1.2] }} names={{ H1: "H_1", theta: "\\theta" }}
+  mistakes={[
+    { expr: "H1", hint: "Dan zou het water in de top van de straal stil moeten staan, maar zijn horizontale snelheid blijft zoals ze bij de uitstroomopening was." },
+    { expr: "H1*cos(theta)^2", hint: "Dit haalt de hoogte waarover het water stijgt uit de kinetische energie die in de top overblijft. Die stijging komt uit de kinetische energie die verloren gaat." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In de top van de straal is de snelheid horizontaal; Bernoulli langs de straal geeft de hoogte.
+
+<Step title="De top">
+
+De druk in de straal is uniform, dus duwt ze geen enkel vloeistofelement opzij, en de zwaartekracht werkt alleen naar beneden: de horizontale snelheid blijft $v_e\cos\theta$. In het hoogste punt is de snelheid horizontaal, dus $v^2 = v_e^2\cos^2\theta$. Bernoulli langs de straal, $v^2 = v_e^2 - 2gH_3$, geeft dan $2gH_3 = v_e^2\sin^2\theta$:
+
+<Formula label="Opgave 3(d): de hoogte van de straal" tex="H_3 = \frac{v_e^2\sin^2\theta}{2g} = H_1\sin^2\theta" cite="mit" at="Problem 3(d), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Een straal die recht omhoog gericht is ($\theta = 90°$), stijgt tot $H_1$, het niveau van het oppervlak van het reservoir, zoals energiebehoud zonder verliezen zegt. Een horizontale straal ($\theta = 0$) stijgt helemaal niet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={5}>
+
+Leid een formule $y = y(x)$ af voor een stroomlijn van de straal (in deze stationaire stroming is een stroomlijn ook een baanlijn). Er mogen parameters in je antwoord voorkomen. Typ het met `x`, `H1` en `theta`.
+
+<Hint>
+
+Een baanlijn (path line) volgt één stukje water. Schrijf zijn horizontale en verticale beweging als functie van de tijd, en elimineer dan de tijd.
+
+</Hint>
+
+<Answer id="p3e-path" label="$y(x) =$" expr="x*tan(theta) - x^2/(4*H1*cos(theta)^2)"
+  vars={{ x: [0.1, 2], H1: [1, 3], theta: [0.2, 1.2] }} names={{ H1: "H_1", theta: "\\theta" }}
+  mistakes={[
+    { expr: "x*tan(theta) - x^2/(2*H1*cos(theta)^2)", hint: "Dit zet v_e² = gH₁ in de baan. Onderdeel (a) geeft v_e² = 2gH₁." },
+    { expr: "x*tan(theta) - x^2/(4*H1)", hint: "Hier ontbreekt cos²θ: de tijd om x te bereiken is x/(v_e cos θ), niet x/v_e." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In een stationaire stroming bewegen de stroomlijnen niet, dus volgt een vloeistofelement er één; binnen de vrije straal beweegt elk element alleen onder invloed van de zwaartekracht.
+
+<Step title="Stroomlijn en baanlijn">
+
+Een baanlijn is een oplossing van $d\vec x/dt = \vec v(\vec x, t)$; een stroomlijn ligt overal langs $\vec v$ (vergelijkingen (6.63) tot en met (6.65) van de aantekeningen, pagina 118). Als $\vec v$ niet van de tijd afhangt, hebben de twee vergelijkingen dezelfde oplossingen.
+
+<Formula label="Definitie van een baanlijn" tex="\frac{d\vec x}{dt} = \vec v(\vec x, t)" cite="reading2" at="Section 6.3, eq. (6.65), p. 118" />
+
+</Step>
+
+<Step title="De beweging">
+
+De druk is aan alle kanten van elk element dezelfde, dus de vergelijking van Euler wordt $d\vec v/dt = -g\hat y$. Vanaf de uitstroomopening is $x = v_et\cos\theta$ en $y = v_et\sin\theta - \frac12 gt^2$. Elimineer $t = x/(v_e\cos\theta)$ en gebruik $v_e^2 = 2gH_1$:
+
+<Formula label="Opgave 3(e): de stroomlijn" tex="y = x\tan\theta - \frac{g\,x^2}{2v_e^2\cos^2\theta} = x\tan\theta - \frac{x^2}{4H_1\cos^2\theta}" cite="mit" at="Problem 3(e), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+De top van deze parabool ligt bij $x = 2H_1\sin\theta\cos\theta$, waar $y = H_1\sin^2\theta$, de hoogte $H_3$ van onderdeel (d). De helling bij $x = 0$ is $\tan\theta$, de richting van de buis bij de uitstroomopening.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Het impulsmoment van een fluïdum en een vortex zonder vorticiteit" points={14} mit="Problem 4">
+
+Deze opgave gebruikt de behoudswet voor de impuls van een ideale vloeistof met een uitwendige krachtdichtheid (external force density) $\vec f$,
+
+<Formula label="Impulsbehoud" tex="\frac{\partial}{\partial t}\left(\rho v_i\right) + \frac{\partial T_{ij}}{\partial x_j} = f_i, \qquad T_{ij} = P\delta_{ij} + \rho v_iv_j" cite="reading2" at="Section 6.2.3, eqs. (6.41) and (6.42), pp. 113–114" />
+
+met sommatie over de herhaalde index $j$, en het Levi-Civitasymbool (Levi-Civita symbol) $\epsilon_{ijk}$, waarmee je een uitproduct (cross product) schrijft als $(\vec r\times\vec f)_i = \epsilon_{ijk}x_jf_k$.
+
+<Part label="a" points={5}>
+
+Neem de impulsmomentdichtheid (angular momentum density) $\vec\ell = \vec r\times(\rho\vec v)$, waarin $\vec r$ loopt van een vaste oorsprong naar een vast punt $(x, y, z)$ in het fluïdum. Leid uit het resultaat hierboven een behoudswet af voor $\vec\ell$, met de zwaartekracht als uitwendige kracht, in dezelfde vorm als voor de impuls:
+
+<Formula label="Opgave 4(a): de vorm van de wet" tex="\frac{\partial\vec\ell}{\partial t} + \nabla\cdot\hat J = \vec Q" cite="mit" at="Problem 4(a), p. 4" />
+
+Bepaal de fluxtensor van het impulsmoment (angular momentum flux tensor) $J_{ij}$ en de bronterm $\vec Q$. Neem $(\nabla\cdot\hat J)_i = \partial J_{ij}/\partial x_j$ (onze keuze van de volgorde van de indices, zoals voor $T_{ij}$ hierboven) en de zwaartekracht langs $-\hat z$. Geef als voorbeeld (onze toevoeging) de component $J_{xy}$, getypt met `x`, `y`, `z`, `P`, `rho`, `vx`, `vy` en `vz`, en kies (onze toevoeging) $\vec Q$.
+
+<Hint>
+
+Schrijf $\ell_i = \epsilon_{ijk}x_j\rho v_k$. De plaats $\vec r$ ligt vast, dus alleen $\rho v_k$ verandert met de tijd: gebruik de impulswet voor $\partial(\rho v_k)/\partial t$.
+
+</Hint>
+
+<Hint>
+
+Breng $x_j$ binnen de afgeleide $\partial/\partial x_m$. De extra term die daardoor ontstaat, bevat $\epsilon_{ijk}T_{kj}$: wat doet de symmetrie van $T$ daarmee?
+
+</Hint>
+
+<Answer id="p4a-jxy" label="$J_{xy} =$" expr="-z*P + rho*(y*vz - z*vy)*vy"
+  vars={{ x: [0.5, 2], y: [0.5, 2], z: [0.5, 2], P: [0.5, 2], rho: [0.5, 2], vx: [0.5, 2], vy: [0.5, 2], vz: [0.5, 2] }} names={{ rho: "\\rho", vx: "v_x", vy: "v_y", vz: "v_z" }}
+  mistakes={[
+    { expr: "z*P + rho*(z*vx - x*vz)*vx", hint: "Dit is J_yx, met de indices in de andere volgorde. Hier is (∇·Ĵ)ᵢ = ∂J_ij/∂x_j, dus de eerste index is de component van het impulsmoment." },
+    { expr: "z*P + rho*(y*vz - z*vy)*vy", hint: "Controleer het teken van de drukterm: het is P maal de x-component van r × ŷ, en die component is −z." }
+  ]} />
+
+<Answer id="p4a-q" label="De bronterm $\vec Q$ is:" choices={["ρg (r × ẑ)", "nul, zoals voor de impuls", "ρg (ẑ × r)", "−ρg z ẑ"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Neem het uitproduct van $\vec r$ met de impulswet en breng $\vec r$ daarna binnen de divergentie; de symmetrie van $T_{ij}$ verwijdert de term die overblijft.
+
+<Step title="De tijdafgeleide">
+
+$\frac{\partial\ell_i}{\partial t} = \epsilon_{ijk}x_j\frac{\partial(\rho v_k)}{\partial t} = \epsilon_{ijk}x_jf_k - \epsilon_{ijk}x_j\frac{\partial T_{km}}{\partial x_m}$.
+
+</Step>
+
+<Step title="Naar een divergentie">
+
+$\epsilon_{ijk}x_j\,\partial_mT_{km} = \partial_m\left(\epsilon_{ijk}x_jT_{km}\right) - \epsilon_{ijk}\delta_{jm}T_{km}$, en de laatste term is $\epsilon_{ijk}T_{kj} = 0$, omdat $T$ symmetrisch is en $\epsilon$ antisymmetrisch in $j, k$. Dus de flux is $J_{im} = \epsilon_{ijk}x_jT_{km}$. Met $T_{km} = P\delta_{km} + \rho v_kv_m$, en na het hernoemen van de indices:
+
+<Formula label="Opgave 4(a): de wet voor het impulsmoment" tex="\frac{\partial\ell_i}{\partial t} + \frac{\partial J_{ij}}{\partial x_j} = Q_i, \qquad J_{ij} = \epsilon_{ikj}\,x_kP + \ell_i\,v_j, \qquad \vec Q = \vec r\times\vec f = \rho g\,\hat z\times\vec r" cite="mit" at="Problem 4(a), p. 4 (our own solution)" />
+
+waarbij $\vec f = -\rho g\hat z$ is gebruikt, dus $\vec r\times\vec f = -\rho g\,\vec r\times\hat z = \rho g\,\hat z\times\vec r$.
+
+</Step>
+
+<Step title="De voorbeeldcomponent">
+
+$J_{xy} = \epsilon_{xky}x_kP + \ell_xv_y = -zP + \rho(yv_z - zv_y)v_y$, omdat alleen $k = z$ bijdraagt en $\epsilon_{xzy} = -1$.
+
+</Step>
+
+<Step title="Controle">
+
+De flux heeft de twee delen die je verwacht: impulsmoment dat met de stroming wordt meegevoerd, $\ell_iv_j$, en het moment van de drukkracht, $\epsilon_{ikj}x_kP$, de tegenhanger van $P\delta_{ij}$ voor de impuls. De bron is de krachtmomentdichtheid (torque density) van de zwaartekracht, $\vec r\times\vec f$. Geïntegreerd over een volume zegt de wet dat het impulsmoment binnenin verandert door de stroming door het oppervlak, het krachtmoment van de druk op het oppervlak en het krachtmoment van de zwaartekracht, zoals voor een systeem van deeltjes.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+Neem nu een horizontale tank met een klein gat in het midden van zijn bodem. Een onsamendrukbare ideale vloeistof draait snel rond het gat over bijna cirkelvormige banen, en kruipt langzaam naar binnen in een nauwe spiraal. Buiten de omgeving van het gat mag je de stroming als stationair behandelen; vlak bij het gat speelt de viscositeit (viscosity) een rol, dus dat gebied wordt uit de opgave weggelaten. Neem aan dat het stationaire fluïdum vorticiteit (vorticity) nul heeft, $\nabla\times\vec v = 0$. Laat $r$ de afstand tot de verticale as door het gat zijn en $\theta$ de hoek eromheen.
+
+<Part label="b" points={4}>
+
+Laat met de stelling van Stokes (Stokes' theorem) en een geschikte gesloten kromme $C$ zien dat de hoeksnelheid $\dot\theta \propto 1/r^2$ is. Het gebied binnen $C$ mag alleen de stationaire stroming bevatten: een cirkel met het gat als middelpunt zou het gat omsluiten, waar wel vorticiteit is. Als het fluïdum bij straal $r_1$ ronddraait met hoeksnelheid $\dot\theta_1$, wat is dan (onze toevoeging) $\dot\theta$ bij straal $r$? Typ het met `w1` (voor $\dot\theta_1$), `r1` en `r`.
+
+<Hint>
+
+Kies een kromme die bestaat uit twee cirkelbogen om het gat, bij stralen $r_1$ en $r_2$, verbonden door twee radiale stukken. Ze gaat niet om het gat heen.
+
+</Hint>
+
+<Hint>
+
+De stroming ziet er bij elke hoek rond het gat hetzelfde uit. Wat zegt dat over de twee radiale stukken?
+
+</Hint>
+
+<Answer id="p4b-w" label="$\dot\theta(r) =$" expr="w1*r1^2/r^2"
+  vars={{ w1: [0.5, 2], r1: [0.5, 1], r: [1.5, 3] }} names={{ w1: "\\dot\\theta_1", r1: "r_1" }}
+  mistakes={[
+    { expr: "w1*r1/r", hint: "Dit houdt de snelheid rθ̇ bij elke straal gelijk. Het argument met de circulatie legt een ander product van r en de snelheid vast." },
+    { expr: "w1*r^2/r1^2", hint: "Hierdoor draait het fluïdum verder naar buiten sneller. Water dat in een gat wegloopt, draait sneller vlak bij het gat." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Zonder vorticiteit binnen $C$ is de circulatie (circulation) langs $C$ nul; een kromme van twee bogen en twee radiale stukken vergelijkt dan de circulatie bij twee stralen.
+
+<Step title="De stelling van Stokes">
+
+<Formula label="De stelling van Stokes voor de snelheid" tex="\int_S\left(\nabla\times\vec v\right)\cdot\hat n\,dS = \oint_{\partial S}\vec v\cdot d\vec l" cite="reading2" at="Section 6.2.1, eq. (6.29), p. 111" />
+
+Binnen $C$ is de vorticiteit nul, dus $\oint_C\vec v\cdot d\vec l = 0$.
+
+</Step>
+
+<Step title="De kromme">
+
+Neem voor $C$ de rand van het gebied $r_1 < r < r_2$, $\theta_a < \theta < \theta_b$: ze omsluit geen enkel deel van het gat. Langs de buitenste boog is $\vec v\cdot d\vec l = v_\theta(r_2)\,r_2\,d\theta$; langs de binnenste boog, die in de andere richting wordt doorlopen, $-v_\theta(r_1)\,r_1\,d\theta$. De twee radiale stukken hebben dezelfde integraal van $v_r\,dr$, omdat de stroming bij elke hoek dezelfde is, en worden in tegengestelde richtingen doorlopen: ze heffen elkaar op. Dus
+
+<Formula label="Opgave 4(b): circulatie nul" tex="\left[r_2\,v_\theta(r_2) - r_1\,v_\theta(r_1)\right](\theta_b - \theta_a) = 0 \quad\Rightarrow\quad r\,v_\theta = r^2\dot\theta = \text{constante}" cite="mit" at="Problem 4(b), p. 5 (our own solution)" />
+
+Dus $\dot\theta \propto 1/r^2$, en $\dot\theta(r) = \dot\theta_1 r_1^2/r^2$.
+
+</Step>
+
+<Step title="Controle">
+
+De stroming $v_\theta = C/r$ heeft bij elke $r > 0$ vorticiteit nul: in cilindercoördinaten (cylindrical coordinates) is $(\nabla\times\vec v)_z = \frac1r\frac{d}{dr}(rv_\theta) = 0$. Een cirkel rond het gat heeft daarentegen circulatie $2\pi C$, die de stelling van Stokes in het gat legt: alle vorticiteit zit in het weggelaten gebied.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Laat zien dat voor dit stationaire onsamendrukbare fluïdum het resultaat van onderdeel (a) betekent dat $d(\hat z\cdot\vec\ell)/dt = 0$, met $d/dt$ de afgeleide die het fluïdum volgt, en de oorsprong op de as van het gat (onze keuze). Gebruik dit om de evenredigheidsconstante $C$ in $\dot\theta = C/r^2$ te vinden; typ haar met `lz` (voor $\ell_z = \hat z\cdot\vec\ell$) en `rho`. Daarna (onze toevoeging): water komt een tank met straal $0.50$ m binnen aan de rand, waar het met $0.20$ m/s ronddraait. Wat is zijn hoeksnelheid op $r = 2.0$ cm van de as, in rad/s?
+
+<Hint>
+
+Schrijf de divergentie van $J_{ij} = \epsilon_{ikj}x_kP + \ell_iv_j$ term voor term uit, met $\nabla\cdot\vec v = 0$. De stromingsterm wordt $(\vec v\cdot\nabla)\ell_i$.
+
+</Hint>
+
+<Hint>
+
+De afgeleide die het fluïdum volgt, is $\partial/\partial t + \vec v\cdot\nabla$. Kijk in de $z$-component naar de drukterm $(\vec r\times\nabla P)_z$ en de zwaartekrachtterm voor een stroming die bij elke hoek rond de as hetzelfde is.
+
+</Hint>
+
+<Answer id="p4c-c" label="$C =$" expr="lz/rho"
+  vars={{ lz: [0.5, 2], rho: [1.5, 3] }} names={{ lz: "\\ell_z", rho: "\\rho" }}
+  mistakes={[
+    { expr: "lz", hint: "ℓ is impulsmoment per volume-eenheid, terwijl r²θ̇ impulsmoment per massa-eenheid is." }
+  ]} />
+
+<Answer id="p4c-num" label="Hoeksnelheid bij $r = 2.0$ cm (rad/s):" value="250" unit="rad/s" tolerance="1%" calc="p4c-num" />
+
+<Solution>
+
+**Het idee.** Voor een stationaire onsamendrukbare stroming wordt de behoudswet een wet voor één vloeistofelement, en de krachtmomenten om de as vallen door de symmetrie weg.
+
+<Step title="De divergentie">
+
+Met $\nabla\cdot\vec v = 0$: $\partial_j(\ell_iv_j) = v_j\partial_j\ell_i$, en $\partial_j(\epsilon_{ikj}x_kP) = \epsilon_{ikj}x_k\partial_jP = (\vec r\times\nabla P)_i$ (de term die ontstaat als je $x_k$ differentieert, geeft $\epsilon$ twee gelijke indices en valt weg). Dus de wet van onderdeel (a) luidt
+
+<Formula label="Opgave 4(c): het fluïdum volgen" tex="\frac{d\vec\ell}{dt} = \frac{\partial\vec\ell}{\partial t} + \left(\vec v\cdot\nabla\right)\vec\ell = -\vec r\times\nabla P + \vec r\times\vec f" cite="mit" at="Problem 4(c), p. 5 (our own solution)" />
+
+met de afgeleide die het fluïdum volgt, zoals in de aantekeningen:
+
+<Formula label="De totale (convectieve) tijdafgeleide" tex="\frac{d}{dt} = \frac{\partial}{\partial t} + \vec v\cdot\nabla" cite="reading2" at="Section 6.1, eq. (6.19), p. 109" />
+
+</Step>
+
+<Step title="De z-component">
+
+Met de oorsprong op de as is $\hat z\cdot(\vec r\times\hat z) = 0$, dus de zwaartekracht geeft geen krachtmoment om de as. En $\hat z\cdot(\vec r\times\nabla P) = x\,\partial_yP - y\,\partial_xP = \partial P/\partial\theta = 0$, omdat de stroming, en dus de druk, bij elke hoek dezelfde is. Dus $d\ell_z/dt = 0$: elk element van het fluïdum houdt $\ell_z = \rho r v_\theta = \rho r^2\dot\theta$ terwijl het naar binnen spiraalt.
+
+</Step>
+
+<Step title="De constante">
+
+De stroming is stationair en bij elke hoek dezelfde, dus het fluïdum bij elke straal kwam met dezelfde $\ell_z$ van de rand:
+
+<Formula label="Opgave 4(c): de vortex" tex="r^2\dot\theta = \frac{\ell_z}{\rho} \quad\Rightarrow\quad \dot\theta = \frac{\ell_z}{\rho\,r^2}, \qquad C = \frac{\ell_z}{\rho}" cite="mit" at="Problem 4(c), p. 5 (our own solution)" />
+
+Voor de tank: $C = 0.50 \times 0.20 = 0.10$ m²/s, en bij $r = 0.020$ m is $\dot\theta = 0.10/0.020^2 = 250$ rad/s; het water draait daar rond met $5.0$ m/s.
+
+</Step>
+
+<Step title="Controle">
+
+Onderdeel (b) vond dat $r^2\dot\theta$ constant is uit alleen de afwezigheid van vorticiteit; onderdeel (c) vindt dezelfde constante uit het impulsmoment, en geeft haar een betekenis: het impulsmoment per massa-eenheid dat het water van de rand heeft meegebracht. Daarom draait water dat uit een bad wegloopt, snel rond vlak bij het afvoergat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
