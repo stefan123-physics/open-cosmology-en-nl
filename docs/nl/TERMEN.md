@@ -4817,3 +4817,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | equivalent to | gelijkwaardig aan (never "met") | review finding | frw-redshift-distances |
 | (energy) reduced by the factor a (a < 1, i.e. multiplied) | "een energie die a keer zo groot is"; never "met de factor a verlaagd" (reads as a subtraction or division) | review finding (English reworded too) | frw-redshift-distances |
 | radiation era; matter era | het stralingstijdperk; het materietijdperk (brackets at first use on 8.962 pages too) | | frw-redshift-distances |
+| traceless quadrupole tensor; multipole order; spin weight; circularly polarized; pair symmetry; cyclic identity | de spoorloze quadrupooltensor; de multipoolorde; het spingewicht; circulair gepolariseerd; de paarsymmetrie; de cyclische identiteit | | 8-962-problem-set-8 |
+| past light cone; nearly inertial coordinates; TT gauge; two-body problem; pure plus / cross wave; random coefficients | de lichtkegel naar het verleden; bijna-inertiaalcoördinaten; de TT-ijk; het tweelichamenprobleem; de zuivere plusgolf / kruisgolf; willekeurig gekozen coëfficiënten (never "toevallig") | review finding | 8-962-problem-set-8 |
+| leading order | "(van) laagste orde" on the problem sets; "leidende orde" stays where a lesson already has it | | 8-962-problem-set-8 |
+| both sides (of an equation); only (weakly) | in beide leden (never "aan beide kanten"); slechts | review finding | 8-962-problem-set-8 |
