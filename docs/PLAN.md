@@ -15,7 +15,7 @@ Last updated 2026-11-17. This document gathers every plan and decision for the s
 | 9. Year IV: the advanced core (8.07, 8.08, 8.09) | **built** (runs 14 and 15, 2026-11-18/19): 8.07 21 pages, 8.08 and 8.09 complete | [YEAR-IV-PLAN.md](YEAR-IV-PLAN.md) |
 | 10. Completing the programme: stars, statistics, complex analysis, 8.223, particle physics | **proposed** 2026-11-18, owner to decide | [COMPLETENESS-PLAN.md](COMPLETENESS-PLAN.md) |
 | 11. Glossary of difficult words (physics, maths and academic English) | **built** (2026-11-19 onwards); Dutch glossary complete (every word, 2026-12-05) | [GLOSSARY-PLAN.md](GLOSSARY-PLAN.md) |
-| 12. Dutch site (`/nl`) | **built** (2026-11-30 onwards): every lesson and problem set in Dutch; Dutch glossary, Review page, About, Privacy, Accessibility; still English: the symbol pages (`/nl/symbols`). Maths in summaries, quiz text, answer choices, flashcards and mistake hints is TeX in every course (2026-12-05). One account (B) does all work from 2026-12-05 | [DUTCH-PLAN.md](DUTCH-PLAN.md), [TASKS.md](../TASKS.md) |
+| 12. Dutch site (`/nl`) | **built** (2026-11-30 onwards): every lesson and problem set in Dutch; Dutch glossary, Review page, About, Privacy, Accessibility; still English: the course and year texts and the symbol meanings and pages, see [FINISH-PLAN.md](FINISH-PLAN.md). Maths in summaries, quiz text, answer choices, flashcards and mistake hints is TeX in every course (2026-12-05). One account (B) does all work from 2026-12-05 | [DUTCH-PLAN.md](DUTCH-PLAN.md), [FINISH-PLAN.md](FINISH-PLAN.md), [TASKS.md](../TASKS.md) |
 
 ---
 

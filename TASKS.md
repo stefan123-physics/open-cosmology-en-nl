@@ -1,5 +1,7 @@
 # Tasks
 
+**What is left of the Dutch site (2026-12-05): [docs/FINISH-PLAN.md](docs/FINISH-PLAN.md).** Phase 1 course and year texts, Phase 2 symbol meanings and symbol pages, Phase 3 checks and leftovers, Phase 4 owner checks. Start there.
+
 ## Two accounts again from 2026-12-03 (owner decision)
 
 The owner works with two Claude Code accounts again, on two computers. They cannot see each other; they coordinate only through Git and this section.
