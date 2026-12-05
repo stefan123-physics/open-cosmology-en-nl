@@ -125,3 +125,4 @@ Problem 4(A), solution, "The idea": the sentence said a galaxy in equilibrium "h
 ## Later fix (2026-12-05, Account B)
 
 - Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).
+- Plain maths put in $…$ in the mistake hints (English and Dutch; no change of meaning).

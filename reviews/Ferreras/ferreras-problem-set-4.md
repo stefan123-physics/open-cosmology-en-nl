@@ -120,3 +120,7 @@ COUNTS: errors=1 warnings=2 info=6
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 - Plain-text maths put in maths: the Exercise 5.7 Formula label now reads "Growth equation in terms of $y$". The Dutch page has the same change. No number changed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch; no change of meaning).

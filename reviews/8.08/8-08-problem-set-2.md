@@ -105,3 +105,7 @@ COUNTS: errors=0 warnings=2 info=8
 - Warning 2: the Problem 3(b) statement now says "We take the particles monatomic and V fixed (our reading; MIT's sheet does not say)."
 - Info items left as they are (`lecture: 1` kept, as for Set 1).
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints

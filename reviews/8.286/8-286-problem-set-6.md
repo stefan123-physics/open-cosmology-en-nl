@@ -116,3 +116,7 @@ COUNTS: errors=0 warnings=5 info=4
 - Row 8: the citation of g = 10¾ is now "pp. 9–11 (board)" (page and calcs).
 - Row 9: the hint of the listed mistake 6GM/c² in 3(d) now says that closer in than this circular orbits are unstable but still exist.
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints

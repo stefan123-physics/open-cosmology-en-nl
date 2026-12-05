@@ -97,3 +97,7 @@ COUNTS: errors=1 warnings=1 info=4
 - Warning 2 (Problem 1 has no parts on the sheet): the four Formula citations now read "Problem 1, p. 1 (our part (a); our own solution)" (and (b)), and every calcs `at:` for Problem 1 reads "Problem 1, our part (x) (…)".
 - Info 3: the apocentre sentence now says "247.9° further round than the one before, 112.1° short of a full turn".
 - Other info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch; no change of meaning).

@@ -128,3 +128,4 @@ Later fix (2026-12-05, Account A): 6(b) answer label says horizontal distance.
 ## Later fix (2026-12-05, Account B)
 
 - plain maths put in $…$ in the answer choices
+- plain maths put in $…$ in the mistake hints

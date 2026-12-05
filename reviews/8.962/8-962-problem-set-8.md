@@ -143,3 +143,4 @@ Maths that stood as plain text put in `$...$` (found while translating the page 
 - Problem 2(b), "Check the result": the calcs comparison is now described as it is done: "with $(G/5)(2\Omega)^2$ times the sum of squares of numerical second derivatives of the quadrupole components, which are built from the bodies' positions" (was "... of numerical second derivatives of the bodies' positions"; finding 3 of the Dutch review).
 - No `shown:` or `where:` line of the calcs file quotes either sentence (only comments describe the comparison, already correctly); calcs unchanged.
 - Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).
+- plain maths put in $…$ in the mistake hints

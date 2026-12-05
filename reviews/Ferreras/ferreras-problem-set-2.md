@@ -112,3 +112,7 @@ Status set to `reviewed`.
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 - Plain-text maths put in maths: the Exercise 3.4 title now reads "How fast does a halo with spin parameter $\lambda$ rotate?". The Dutch page has the same change. No number changed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch; no change of meaning).

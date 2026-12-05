@@ -126,3 +126,4 @@ Maths that stood as plain text put in `$...$` (found while translating the page 
 - Problem 3(a), second hint: "Work out the derivative of each of the four products and take $\partial_\gamma$ of it. Three of the results are symmetric ..." (was "... products. Three of them are symmetric ..."): the derivative of the first product is symmetric only after $\partial_\gamma$ (finding 14 of the Dutch review).
 - No `shown:` or `where:` line of the calcs file quotes either sentence; calcs unchanged.
 - Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).
+- plain maths put in $…$ in the mistake hints

@@ -142,3 +142,7 @@ COUNTS: errors=1 warnings=8 info=8
 - `status: reviewed`.
 
 Later fix (2026-12-04, Dutch translation): 1(e) the flux goes as one over the square root of the mass (was 'as the square root'); 4(e) a wrong choice no longer gives the false reason 'like the effusion flux' (the effusion flux is proportional to the pressure).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints

@@ -133,3 +133,4 @@ Found while translating the page into Dutch (reviews-nl/8.962/8-962-problem-set-
 - Problem 2(a), solution "The idea": "a density $\rho$ in g/cm³ stands for the length scale $G\rho/c^2$" is now "... stands for $G\rho/c^2$" ($G\rho/c^2$ is an inverse area, as the next sentence says).
 - No maths written as plain text was found in titles, labels or captions.
 - calcs/8.962/8-962-problem-set-10.yaml: the only `shown:` line touching these texts quotes 'About 8% of the star' and 'It is 8%.', which still match; no `shown:` or `where:` line quotes the other sentences. Calcs unchanged.
+- plain maths put in $…$ in the mistake hints

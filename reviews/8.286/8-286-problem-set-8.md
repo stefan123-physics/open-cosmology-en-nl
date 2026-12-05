@@ -84,3 +84,7 @@ COUNTS: errors=0 warnings=1 info=5
 - Info 5: H₀ = 66 in `calcs/values.yaml` is now labelled `Guth 2013` (his own fit value), not `example`.
 - Info 2, 3, 4 and 6: no change (the Problem 3 slip note stands; the Lecture 20 slide citations were checked by the writer against the slides).
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints

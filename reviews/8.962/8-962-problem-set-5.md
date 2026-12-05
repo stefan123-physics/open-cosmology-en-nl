@@ -112,3 +112,4 @@ Maths that stood as plain text put in `$...$` (found while translating the page 
 - Formula labels "Problem 1(a): the coefficients with upper index theta", "Problem 1(a): the theta equation" and "Problem 1(b): the r equation" are now "... upper index $\theta$", "Problem 1(a): the $\theta$ equation" and "Problem 1(b): the $r$ equation"; the `shown:` and `where:` lines of `p1a-gamma-rtheta` in calcs/8.962/8-962-problem-set-5.yaml changed to match.
 - Answer labels "The coefficients with upper index θ that are not zero:" (p1a-kinds) and "How is the angle shared between the factor on dt² and the factor on the spatial part?" (p2-share) now have $\theta$ and $dt^2$.
 - Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).
+- plain maths put in $…$ in the mistake hints

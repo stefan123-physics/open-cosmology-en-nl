@@ -134,3 +134,4 @@ COUNTS: errors=0 warnings=0 info=5
 ## Later fix (2026-12-05, Account B)
 
 - plain maths put in $…$ in the answer choices (the word "drag" in the Problem 6(a) choices is now the page's own symbol $F_D$)
+- plain maths put in $…$ in the mistake hints

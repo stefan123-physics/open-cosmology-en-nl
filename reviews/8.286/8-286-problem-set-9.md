@@ -87,3 +87,7 @@ COUNTS: errors=1 warnings=4 info=7
 - Warning 5: the 2(c) box is now centred on 124.07 (calcs `expected` likewise), tolerance 0.1.
 - Info notes: left as they are.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints

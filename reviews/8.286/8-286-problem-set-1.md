@@ -91,3 +91,7 @@ Problem 1: the sentence "only the listener's speed is below the line" (unclear, 
 ## Change (2026-11-28, by Account A, from reader feedback)
 
 Problem 2(d), step "Equal trips": a generated `<VectorDiagram>` after the first paragraph (the source path with v, crests 1 and 2 sent at mirror-image points, the dashed distance b, with a caption that is also its text alternative), and one sentence: the two travel times are equal and drop out, so the crests arrive $\Delta t$ apart. The reader's proposed second sentence (the source clock ticks $\Delta t/\gamma$, so $1 + z = \gamma$) agrees with the page but repeats the next two steps, so it was left out. Result and numbers unchanged; part (e) unchanged.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints

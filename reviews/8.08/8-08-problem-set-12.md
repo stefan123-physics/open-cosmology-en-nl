@@ -110,3 +110,7 @@ COUNTS: errors=1 warnings=6 info=6
 - W6: the krypton mean free path in Set 11 Problem 4 uses the same estimate as MIT's Problem 4(a) here, for another gas and towards another question (heat through a window); accepted as practice of the same method, not changed.
 - W7: the page-scoped meaning of ρ names aluminium and copper.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints

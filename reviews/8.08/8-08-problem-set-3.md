@@ -103,3 +103,4 @@ COUNTS: errors=0 warnings=1 info=5
 ## Later fix (2026-12-05, Account B)
 
 - plain maths put in $…$ in the Answer choices
+- plain maths put in $…$ in the mistake hints

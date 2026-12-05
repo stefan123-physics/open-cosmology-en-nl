@@ -110,3 +110,4 @@ Maths that stood as plain text put in `$...$` (found while translating the page 
 - Problem 5(d), "Check the result": "needs about a year of its own time to reach speeds near that of light" is now "... to reach a large fraction of the speed of light" (with constant proper acceleration $g$ the speed after one year of proper time is about 0.77c; finding 16 of the Dutch review).
 - No `shown:` or `where:` line of calcs/8.962/8-962-problem-set-6.yaml quotes these labels or this sentence, so the calcs file is unchanged.
 - Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).
+- plain maths put in $…$ in the mistake hints

@@ -111,3 +111,4 @@ Under the second-readings audit (`audits/answer-boxes/second-readings.md`, secti
 ## Later fix (2026-12-05, Account B)
 
 - Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).
+- plain maths put in $…$ in the mistake hints

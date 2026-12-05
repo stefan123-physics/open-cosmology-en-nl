@@ -105,3 +105,4 @@ Status set to `reviewed`.
 ## Later fix (2026-12-05, Account B)
 
 - plain maths put in $…$ in the summary / choices / flashcards
+- Plain maths put in $…$ in the mistake hints (English and Dutch; no change of meaning).

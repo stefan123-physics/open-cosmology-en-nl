@@ -89,3 +89,7 @@ COUNTS: errors=0 warnings=1 info=5
 - Warning 1 (Problem 3(a), third hint): now says that the redshift lesson gives the stretching of times between arrivals, and that the lower energy of each photon follows because its energy is proportional to its frequency, as in Problem 6 of Problem Set 2.
 - Info notes: no change needed (the reviewer agreed with the handling of MIT's "Problem 1" slip, the closed-form box in 4(c), and `covers: [10, 11, 12]`).
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints

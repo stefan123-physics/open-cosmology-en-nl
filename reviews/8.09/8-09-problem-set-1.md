@@ -134,3 +134,4 @@ Later fix (2026-12-04, Account A, found by the Dutch translation): Problem 3(a),
 ## Later fix (2026-12-05, Account B)
 
 - plain maths put in $…$ in the answer choices
+- plain maths put in $…$ in the mistake hints

@@ -106,3 +106,4 @@ COUNTS: errors=0 warnings=4 info=1
 ## Later fix (2026-12-05, Account B)
 
 - plain maths put in $…$ in the summary / choices / flashcards
+- Plain maths put in $…$ in the mistake hints (English and Dutch; no change of meaning).

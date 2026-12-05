@@ -122,3 +122,4 @@ Status set to `reviewed`.
 ## Later fix (2026-12-05, Account B)
 
 - plain maths put in $…$ in the summary and the Answer choices
+- plain maths put in $…$ in the mistake hints

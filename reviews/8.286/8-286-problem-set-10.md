@@ -83,3 +83,7 @@ COUNTS: errors=0 warnings=1 info=4
 - Info: the hint for the mistake `E16*(g/300)^(-1/4)/beta` now says "That is the power of g in the reheating temperature, carried straight into Z."
 - Other info notes: no change needed.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints

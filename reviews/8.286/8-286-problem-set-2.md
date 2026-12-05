@@ -129,3 +129,7 @@ This set was written on 2026-11-21 in a pilot that compared two writer models on
 - Row 7: the scale-factor citation is now "Introduction, p. 1" (page and calcs).
 - Row 8: no change.
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints

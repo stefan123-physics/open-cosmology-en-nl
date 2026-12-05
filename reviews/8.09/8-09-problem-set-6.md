@@ -123,3 +123,4 @@ COUNTS: errors=1 warnings=1 info=4 (info: table rows 3 and 4, the p1a-wr vars ra
 ## Later fix (2026-12-05, Account B)
 
 - plain maths put in $…$ in the answer choices
+- plain maths put in $…$ in the mistake hints

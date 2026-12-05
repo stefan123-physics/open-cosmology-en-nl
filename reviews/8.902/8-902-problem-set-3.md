@@ -106,3 +106,4 @@ COUNTS: errors=2 warnings=3 info=8
 ## Later fix (2026-12-05, Account B)
 
 - Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).
+- Plain maths put in $…$ in the mistake hints (English and Dutch; no change of meaning).

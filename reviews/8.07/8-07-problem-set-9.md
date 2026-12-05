@@ -141,3 +141,4 @@ COUNTS: errors=0 warnings=5 info=9
 ## Later fix (2026-12-05, Account B)
 
 - plain maths put in $…$ in the Answer choices
+- plain maths put in $…$ in the mistake hints
