@@ -64,3 +64,7 @@ Formulas checked and found correct (content and citation): response functions (s
 9. The example now shows 12.47 × 176.2 ≈ 2.20 kJ.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

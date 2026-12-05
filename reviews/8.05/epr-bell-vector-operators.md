@@ -66,3 +66,7 @@ All other citations were checked and are correct:
 - Warning 2: the Bohm exchange is framed as Zwiebach's view, with a bracketed note that Bell's theorem excludes only local hidden variables and that Bohm's non-local theory reproduces non-relativistic quantum mechanics.
 - Warning 3: the L_z slip now reads "In the lecture L_z was given as …".
 - Info: the violation range reads 0 < θ < π/2 in the body (with the trivial equality at θ = 0), summary and flashcard; the θ = 120° step notes that θ_ab = 240° gives the same sin². The other omissions are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

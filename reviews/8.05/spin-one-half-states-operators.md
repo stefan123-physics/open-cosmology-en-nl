@@ -71,3 +71,7 @@ Recomputed in Python/NumPy:
 - Warning 1: the y-state sentence now says the x pair already uses the real equal-weight combinations, and the factor i allows a second such pair.
 - Warning 2: the χ_{n±} section now adds that the pair is orthonormal (4.84), and that along x and y it gives χ_{x+}, −χ_{x−} and χ_{y+}, iχ_{y−}, equal up to phases (4.85)–(4.87). It also notes that the φ ambiguity returns at the south pole (footnote 3), so the rephased form is described as well behaved at the north pole.
 - Info: χ₁, χ₂ and the ket correspondence are explained; the Sz eigenvalue citation is now p. 2; the calcs entries for the x states cite eq. (2.32). The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -76,3 +76,7 @@ Derivations checked: (192) and (196) linearisation; (197)–(199): ∂²ρ₁/�
 7. Info: kept as in the notes ("up to a factor of π" refers to r²).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

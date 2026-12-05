@@ -85,3 +85,7 @@ All recomputed independently (Python/NumPy/SciPy, scratch script outside the rep
 11. Fixed: `t-prime` has its own page-scoped meaning ("running from 0 to t₀") and the slug was removed from the shared meaning.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

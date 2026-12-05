@@ -133,3 +133,7 @@ COUNTS: errors=0 warnings=2 info=5
 - Warning 2 (Problem 6(c), "the 3 of the root-mean-square speed"): now "the √3 of the root-mean-square speed √(3k_BT/m)".
 - Info items: no change needed (the 6(a) citation is a fair reading; 3(d) and 3(e) kept as they are).
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

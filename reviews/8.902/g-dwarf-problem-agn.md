@@ -73,3 +73,7 @@ Bracketed slip notes, each verified against the PDF:
 Info: quiz 3's explanation and the summary use M_BH; worked example (a) now gives 1.26 × 10³⁹ W, the value used in (b). Other info items need no change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the a flashcard back (English and Dutch; no change of meaning).

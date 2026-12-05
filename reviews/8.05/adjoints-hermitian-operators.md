@@ -67,3 +67,7 @@ Recomputed by hand and with NumPy:
 - Error: the definition of T†u now cites transcript pp. 5–6.
 - Warning: the remark on length-preserving operators is restricted to finite dimensions, noting that the notes also require surjectivity and that the right shift is the counterexample.
 - Info: the opening line now says "a central construction" and "section 6 and the start of section 7"; the rules for adjoints cite pp. 7–8; the remark on eq. (6.1) is reworded; the polarisation identity is named as a usual name not used in the lecture; the Hermitian criterion and its summary bullet say "on a complex space"; the calcs description no longer calls A symmetric. The Dirac-notation results stay in words, because read-aloud cannot say kets inside formulas. The other calcs entries and the leadsTo text are unchanged.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

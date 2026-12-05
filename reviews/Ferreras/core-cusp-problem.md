@@ -63,3 +63,7 @@ Formula checks (equation numbers and printed pages verified against the running 
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - Switched to the book's sign convention, γ_ρ = −d ln ρ⋆/d ln r and γ_σ = −d ln σ_r²/d ln r, so Eq. 3.11 reads M = (rσ_r²/G)(γ_ρ + γ_σ − 2β). The anisotropy is now β = 1 − (σ_⊥/σ_r)², as in the book. The book's Eq. 3.13 prints a minus where its own definitions give a plus; noted on the page, and recomputed in calcs (mass-total-identity).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the quiz choices (English and Dutch; no change of meaning).

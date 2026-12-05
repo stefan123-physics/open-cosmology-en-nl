@@ -74,3 +74,7 @@ All other citations were checked against the transcript footers and are correct:
 - Warning 2: the hyperfine formula cites pp. 6–7, 10 and 12, and the bracket says plainly that the closed form is the page's own working, with ΔE_HF (not the coefficient of S_e · S_p) equal to ħ² times the expression.
 - Warning 3: the spiral-arms claim is attributed to the lecturer and softened ("the first map of them across the whole disc").
 - Info: the callout no longer adds "where the visible stars thin out". The other info items (1/19,000, α⁵ ln(1/α), lifetime vs half-life, collisional excitation, the top-state page range, the Ferreras page not naming 21 cm) are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

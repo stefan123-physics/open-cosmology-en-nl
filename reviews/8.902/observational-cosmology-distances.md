@@ -79,3 +79,7 @@ Status set to `reviewed`.
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 "Light arrives dimmer, twice over": the page said the time between arriving photons "is stretched by the same factor" as $a_\text{em}/a_\text{obs}$. It is stretched by the inverse factor, $a_\text{obs}/a_\text{em}$ (eq. 312 of the notes: $\delta t_\text{obs}/\delta t_\text{em} = a_\text{obs}/a_\text{em}$). The sentence now says the time "grows by the inverse factor, so the luminosity loses that factor twice". No number or formula changed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

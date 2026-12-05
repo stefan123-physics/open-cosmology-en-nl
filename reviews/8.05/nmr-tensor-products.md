@@ -66,3 +66,7 @@ Recomputed in Python:
 - Warning: the summary no longer calls the precession about B_R "fast" (true only off resonance).
 - Warning: the end of "Two spins" now says that the total S_x and S_y were left for recitation, and that the notes find |+⟩|−⟩ − |−⟩|+⟩ (eqs. (1.20)–(1.25)).
 - Info: the pulse length in the summary is written π/(2γB₁); tuning to ω₀ cites transcript p. 11; the turn about −x̂ at resonance is mentioned; example (c) now speaks of the receiver's frequency resolution; the calcs entry commutator-cancels now checks the commutator algebra on the S_y coefficient instead of a trivial difference.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

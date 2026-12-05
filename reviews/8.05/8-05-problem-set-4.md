@@ -95,3 +95,7 @@ COUNTS: errors=0 warnings=3 info=3
 - Warning 2 (p3-term given away by the lemma): the box is dropped; the intro now lists only the matrix example as our box in Problem 3.
 - Warning 3 (citation of the ket-to-bra rule): "The two bras" now cites eq. (1.26).
 - Info items: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

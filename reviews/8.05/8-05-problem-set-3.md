@@ -94,3 +94,7 @@ COUNTS: errors=0 warnings=1 info=3
 
 - Warning 1 (5(a) statement gave the answer away): the example with W the x axis and U₂ the line y = x, and its number box, now come after the choice box `p5-same`, introduced with "After you have answered:".
 - Info items: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

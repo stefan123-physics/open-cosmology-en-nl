@@ -75,3 +75,7 @@ Recomputed by hand and with the repository's calc suite (`pytest tests/calc/test
   - The list of brachistochrone solvers now says "among others".
   - The delta-well example is credited to Griffiths, as in the notes.
 - No change needed for the p. 13 announcement of the variational problem.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

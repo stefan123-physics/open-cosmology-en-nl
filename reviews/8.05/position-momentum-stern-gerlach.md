@@ -69,3 +69,7 @@ Recomputed in Python:
 
 - Warning: the force sentence now says a moment along the field is pushed towards the stronger field and one against it towards the weaker, which is why the two spin states separate.
 - Info: the Fourier formula cites (6.41), (6.40) in display order; x̂ = iħ d/dp is marked as an exercise; the ring argument needs charge and mass distributed alike; the two-dimensional space is called a bold physical assumption, as in the transcript; the measured g ≈ 2.002 is mentioned. The "space quantization" naming, the closed-subshell wording and other minor omissions are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

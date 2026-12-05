@@ -98,3 +98,7 @@ Info:
 - The bracket on the eigenvalue letter now says that both the board and the notes use λ.
 - The (1.2.28) step now adds that the bra form, notes eqs. (1.2.34), (1.2.35), is what lets δH act as the number E_n,l⁽¹⁾.
 - |δH_p,nk|² for δH_nk,p δH_p,nk (equal by Hermiticity) and the double use of p (as in the notes) are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -102,3 +102,7 @@ COUNTS: errors=0 warnings=4 info=1
 - Warning 3 (p3-f mistake hint): now "Here the ε₂ terms were dropped and the denominator taken to be 1. …", true of that formula.
 - Warning 4 (β unit): the unit "m" removed from the β meaning scoped to this page, since β is also √α (1/m) in Problem 4.
 - Info 5: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

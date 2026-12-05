@@ -81,3 +81,7 @@ Slide numbering (checked on the images): PDF pages 1–2 = L21B1–B2; 3–7 = B
 - Warning 2: a cosmology callout (zero-point energy of quantum fields as vacuum energy) and a `leadsTo` to 8.286 Lecture 20 are added.
 - Warning 3: the slide 10 and slide 9 sentences are reworded.
 - Info: the equilibrium formula now cites slides 6–8 and the fluctuation formula slides 12–13. The Grüneisen rule is marked as approximate and the name as the page's. The Ξ (script Z) and Φ/Φ_G notation is stated. The critical-opalescence sentence now speaks of the size of the fluctuating regions. The helium-3 answer gives its conditions (about 30 atm, below about 0.3 K, the Pomeranchuk effect). The N in U_zp follows the slide.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary, quiz and flashcards

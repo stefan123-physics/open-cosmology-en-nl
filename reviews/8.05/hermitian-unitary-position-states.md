@@ -70,3 +70,7 @@ Recomputed by hand:
 - Warning 1: the uncertainty proof now names the step explicitly: "the step from zero uncertainty to an eigenstate uses that only the zero vector has zero length".
 - Warning 2: the switch from S to U is now announced (transcript p. 6).
 - Info: the opening line cites notes chapter 3 eqs. (7.31)–(7.45); quiz 1's remark about unitary eigenvalues is marked as not shown here; the unitary flashcard mentions surjectivity in infinite dimensions; the |ax⟩ remark cites "after eq. (3.87)"; the orthogonality check cites the text after (1.13) and transcript p. 21. The calcs file is unchanged.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -72,3 +72,7 @@ Recomputed in Python (`.venv`):
 4. Info: the Schechter caption now says the marked point lies at −0.43 for every α; the JWST sentence now says "somewhat longer, infrared wavelengths". The (10)–(11) citation is kept because the sentence before the formula states eq. (10). The "far more numerous" remark is left as is (true per unit L).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the quiz choices (English and Dutch; no change of meaning).

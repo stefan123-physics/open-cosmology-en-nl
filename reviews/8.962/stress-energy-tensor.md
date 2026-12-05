@@ -80,3 +80,7 @@ Verdict: **pass-with-notes** (no errors; four warnings).
 7. The graph domain now ends at v = 0.89, so the γ² curve stays inside the range.
 8. Added a bracket for the "four-momentum" slip (he means the 4-velocity); the other two corrections need no note.
 9. No change (T is symmetric).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and three flashcard fronts (keys added) (English and Dutch; no change of meaning).

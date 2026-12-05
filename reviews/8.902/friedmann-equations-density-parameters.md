@@ -83,3 +83,7 @@ Recomputed in Python (`.venv`, SciPy `quad`):
 Info: "about right" → "a little high" for 5.8 Gyr; "the notes round to 1.8" → "the notes give 1.8"; the critical density is defined via the total density including ρ_Λ; Planck 2018 VI is now named in the body; `mr-planck` gives 3402 ± 26 (and 3387 ± 21 with BAO). Other info items need no change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

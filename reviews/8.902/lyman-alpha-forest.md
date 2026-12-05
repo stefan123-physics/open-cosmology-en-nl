@@ -74,3 +74,7 @@ Recomputed with the project venv (NumPy/SciPy):
 4. Info: the forest range now starts at an observed 1216 Å; Lyman-β is described as overlapping below 4103 Å (clean forest 4103–4864 Å); the near-zone next to the Lyα line is mentioned. Other info items need no change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

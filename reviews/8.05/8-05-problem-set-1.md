@@ -130,3 +130,7 @@ COUNTS: errors=0 warnings=1 info=8
 
 - Warning 1 (incomplete list of our choice boxes): the intro now lists "the choice boxes of Problems 1(c), 1(e), 3(b), 3(c), 4(a), 5(b) and 6".
 - Info: 3(b) point 4 now cites "the lesson's Theorem 3 and the corollary after it"; the 5(a) check names "the corollary of Theorem 2 in the lesson on the one-dimensional spectrum"; `delta-well-node-theorem-oscillator` added to the prerequisites. Other info items: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -110,3 +110,7 @@ Verdict: pass-with-notes (no errors).
 4. Added the launch-frame figure: after a year of launch-frame time the speed is about 0.72c (new calcs entry one-g-year-coordinate).
 5. Graph 1 caption no longer compares a squared length with a pure number at r = 1; it says r is in a fixed unit.
 6. No change needed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and a flashcard front (key added) (English and Dutch; no change of meaning).

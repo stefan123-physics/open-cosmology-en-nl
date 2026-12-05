@@ -67,3 +67,7 @@ The reviewer could not run the calc tests because the page and its calcs file we
 5. The cmb-anisotropies caption already points to this page.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

@@ -91,3 +91,7 @@ Verdict: **pass-with-notes**. There are no errors. Findings 1 and 2 should be fi
 6. No change; the indices distinguish the tensor from its components.
 7. Added a calcs entry for the C–D midpoint value 3.2 and a comment on the "plus 1" convention in ex1-eta01. The contour count (three) is checked by the reviewer and in the where-text; the calcs harness has no floor function.
 8. Added the motivation of the inner product by the invariant interval (p. 2). The "shut up and calculate" aside is represented by the sentence that it is fine to calculate first.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and a flashcard front (key added) (English and Dutch; no change of meaning).

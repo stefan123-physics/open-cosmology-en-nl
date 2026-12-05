@@ -102,3 +102,7 @@ COUNTS: errors=2 warnings=3 info=8
 - Warning 4 (Solar System age without a source): the sentence is removed, with its calcs entries `solar-system-age` and `p1b-check-orbits`.
 - Warning 5 (Hipparcos dates attributed to the sheet): the parenthesis "(a mission of 1989 to 1993)" is removed, and `sheet-values` no longer names the dates.
 - Info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).

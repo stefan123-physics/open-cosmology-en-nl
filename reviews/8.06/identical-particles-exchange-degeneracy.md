@@ -90,3 +90,7 @@ Transcript p. 5: "And this gives you 1/2 of alpha plus beta squared … this is 
 7. Info 7: the slip bracket now cites L22.4 transcript p. 5; the calcs entry `lecture-slip` has `origin: page-own`.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -119,3 +119,7 @@ COUNTS: errors=0 warnings=2 info=6
 - Warning 1: the CODATA reference now links NIST's 2018 archive (`archive2018.html`).
 - Warning 2: the Formula "The perturbed state and its energy" now cites the notes, `cite="reading1" at="eq. (1.1.7)"`.
 - Info: the intro's list of textbook pointers now names Schiff too. The other info items are left as they are (optional).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

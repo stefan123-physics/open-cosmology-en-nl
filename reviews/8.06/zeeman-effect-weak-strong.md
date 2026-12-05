@@ -71,3 +71,7 @@ Info:
 - "Where weak ends" now says the 7,800 G figure is only a rough scale: the outermost 2P3/2 levels reach the gap at half that field, only fields of tens of tesla are clearly strong, and in between both terms must be diagonalized together. The claim that a few tesla is already strong is removed.
 - The 8.05 remark is hedged as in the lecture ("Zwiebach recalls that 8.05 may have shown …").
 - (2.5.11) and the general matrix-element form are left out, as in the lecture.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

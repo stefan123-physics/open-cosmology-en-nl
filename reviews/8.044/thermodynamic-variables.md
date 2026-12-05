@@ -106,3 +106,7 @@ The following were checked and agree with the source:
 9. Example (a) now says the gas is dilute (ideal).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

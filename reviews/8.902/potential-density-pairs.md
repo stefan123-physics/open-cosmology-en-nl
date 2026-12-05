@@ -73,3 +73,7 @@ Mestel-disc derivation: the radial term $\frac{1}{r^2}\partial_r(r^2\cdot\frac1r
 3, 4, 6: no change needed.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and a quiz question and explanation (English and Dutch; no change of meaning).

@@ -66,3 +66,7 @@ Derivations checked: (168) with $\dot{\vec x} = \vec v$ independent of $\vec x$ 
 4. Info: the plot now hides negative (unphysical) masses.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

@@ -69,3 +69,7 @@ Recomputed by hand and with NumPy/SciPy:
 - Warning 3: the page now says the method works for x⁸ as well as x⁴, that Zwiebach doubted it for x⁶, and why (⟨x⁶⟩ ≥ ⟨x³⟩² gives only ⟨x⁶⟩ ≥ 0).
 - Warning 4: the student question is rewritten. It now gives the actual question, marks "a† has no eigenvectors" as the page's own remark, includes Zwiebach's first answer, and describes Jordan blocks as the finite-dimensional idea he mentioned.
 - Info: the (7.93) citation adds "with S and T swapped"; the variational estimate is given as Zwiebach's recollection (0.68 or 0.69); the extension to many operators also cites notes pp. 17–18.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

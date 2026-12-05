@@ -103,3 +103,7 @@ COUNTS: errors=0 warnings=3 info=2
 - Warning 3 (calcs p1b-sa-matrix): split into `p1b-s-matrix` and `p1b-a-matrix`, each checking D_S or D_A on its own, with samples for m_b = m_a + 1 added (s = 1, m_a = 0, m_b = 1: 2 and 6; s = 2, m_a = −2, m_b = −1: 4 and 12, the reviewer's numpy values).
 - Info: 2(a) wording left as it is (the full wavefunctions asked for are the eigenvectors); `covers: [23, 24]` kept.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

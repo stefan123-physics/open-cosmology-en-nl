@@ -77,3 +77,7 @@ Recomputed with Python, using $k=1.381\times10^{-23}$, $m_p=1.673\times10^{-27}$
 - Warning 3: added a bracket for the notes' typo p = ρ/(mkT).
 - Warning 4: the near-verbatim sentences are rephrased; one short phrase is quoted.
 - Info: eq. (396) now uses z ≫ 1100; the horizon citation is eq. (399), p. 86; the Mészáros stagnation is noted as really a slow logarithmic growth; the callout is retitled "Names and later developments"; the Lecture 15 leadsTo says the power spectrum starts at the end of Lecture 14. Sections 2.C–2.D of Lecture 14 will get their own page (lecture 14, order 2).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, quiz choices and explanation, and a flashcard back (English and Dutch; no change of meaning).

@@ -82,3 +82,7 @@ Recomputed in Python (scipy), independent of the calcs file:
 5. (info) E_rot: the page is removed from the shared meaning ("L²/2I", I being the overlap integral here) and has its own meaning, "E_rot = ħ²ℓ(ℓ + 1)/2μR₀²: the rotational energy of H₂⁺ in the worked example".
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

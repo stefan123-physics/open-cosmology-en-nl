@@ -142,3 +142,7 @@ COUNTS: errors=0 warnings=2 info=3
 - Info 3: the intro now says that MIT's Problem 1 is one question and has two parts here.
 - Info 4: no change (the note in Problem 4's intro already covers MIT's off-by-one references).
 - Info 5: "in units of k" removed from the third mistake hint of `p2-einstein`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

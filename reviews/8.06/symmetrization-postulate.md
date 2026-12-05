@@ -76,3 +76,7 @@ No other differences. Every formula matches its cited equation and page, and eve
 - 6: no change (optional; the page's (8.2.47) follows the notes).
 - 7: the composite rule is now marked as the page's sharper form, not the lecture's.
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

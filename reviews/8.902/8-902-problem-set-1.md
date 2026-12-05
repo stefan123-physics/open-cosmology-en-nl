@@ -125,3 +125,7 @@ COUNTS: errors=1 warnings=1 info=6
 - Error 1 (Problem 3(c), stars against band light): the step now says the luminosity counts band light, each Sun gives 0.9 of its luminosity in the band, so the light means 2.71 × 10¹⁰/0.9 = 3.0 × 10¹⁰ Sun-like stars; such a population has M/L = 1.11 in these units and the virial mass is 3.2 times more. The box stays M/L = 3.54. The hint now says 1/0.9 ≈ 1.1 solar masses per solar luminosity of band light. New calcs entries `p3c-nstars`, `p3c-ml-sun`, `p3c-ratio-suns`; the old quote in `p3c-stars` removed.
 - Warning 2 (dropped plots): the introduction now says that re-plotting the profiles in magnitudes per square arcsecond (1(C)) and drawing the fitted models over the points (1(D)) have no box.
 - Info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).

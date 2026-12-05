@@ -111,3 +111,7 @@ COUNTS: errors=0 warnings=3 info=7
 - Warning 2: in the boxes p4-a1 to p4-a5 the CSCO choice now reads "a CSCO: the operators commute and each list of eigenvalues names one state", as long as the other choices.
 - Warning 3: calcs entry p4-n2-384 now quotes the −11/384 text it computes; two new entries (p4-n2-p-plus, p4-n2-fraction) check the neighbouring sentence P₊ = ⅓ and the fraction ⅚.
 - Info items left as they are (optional).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

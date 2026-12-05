@@ -99,3 +99,7 @@ Formula-by-formula check (content and citation):
 - Black-hole remark: now exact. A water ball of that radius has 2GM/c² equal to a third of its radius (new calcs identity `water-ball`).
 - Added a leadsTo entry to 8.286 Lecture 20 (vacuum-energy puzzle).
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

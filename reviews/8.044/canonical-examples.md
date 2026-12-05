@@ -90,3 +90,7 @@ Slide numbering (checked on the images): PDF page n = slide L13Bn for n = 1–23
 - Warning 2: the slide 9 slip (V/T^{3/2} in one step) is noted in brackets.
 - Warning 3: the remark on p(E) rising and falling is now marked as the page's own, limited to systems with many degrees of freedom, and the single one-dimensional oscillator is given as the exception.
 - Info: λ³ ∝ T^{-3/2} now cites slide 7; the peak positions are given (about 0.32ε for g = 5 to 0.42ε for g = 1); the remark that N! makes S extensive is marked as the page's own; the slide 12 sentence is reworded. T₀ now has its own meaning on this page (a reference temperature). The plot order and slide 16 wording are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and quiz

@@ -86,3 +86,7 @@ Info:
 - 8: a bracket now says why n cannot be negative.
 - The DLMF location now names Table 9.9.1.
 - 6, 7 and 12 are left as they are (the page writes p = iħκ correctly, uses the notes' two arrowed formulae, and leaves out the minor items).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -94,3 +94,7 @@ Slips the page attributes (all checked, all real and fairly stated):
 - Symbols: the `a-l-partial` meaning now gives both forms, √(4π)√(2l + 1)iˡ with Y_l0 and (2l + 1)iˡ with P_l.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

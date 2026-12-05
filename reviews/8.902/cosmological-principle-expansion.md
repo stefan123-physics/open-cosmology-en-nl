@@ -74,3 +74,7 @@ The page and calcs file were moved out of the working tree for a few minutes whi
 5–6. No change needed. 7. Plot zeros added to the calcs file.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

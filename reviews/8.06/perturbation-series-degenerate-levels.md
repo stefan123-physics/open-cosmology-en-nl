@@ -83,3 +83,7 @@ Info:
 - The 100/101 illustration is now attributed to Zwiebach.
 - The λ² equation (1.2.22) is left out on purpose. It is used in Lecture 3, whose page will state it.
 - Worked example: the sentence now says the error is smaller than the first term left out (true here: 0.010 ħω against 0.024 ħω). The exact value 0.5591 ħω is not quoted, because the calc tests cannot recompute it.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

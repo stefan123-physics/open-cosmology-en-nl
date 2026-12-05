@@ -79,3 +79,7 @@ All findings fixed in the page; `status: reviewed` set.
 6. The "one over 2π" bracket now cites L20.3 transcript pp. 1–2.
 7. The (7.2.42) sign bracket adds that the notes' own boxed (7.2.48), p. 143, has the minus sign.
 8. The cosmology callout now limits the constant cross section to short-range, contact-like forces away from a resonance, and says that models with a light force carrier give a speed-dependent cross section.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

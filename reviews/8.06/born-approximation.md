@@ -93,3 +93,7 @@ The meanings scoped to this page in data/symbols.json were checked: β (Yukawa s
 7. Calcs: `ex-mu2-4k2` now points at the 4.49 expression; a new entry `ex-mu2-4k2-half` covers 1.49, and `ex-g-squared` points at the low-energy expression so each `shown` string is unique.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

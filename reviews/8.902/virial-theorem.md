@@ -69,3 +69,7 @@ Physics of the derivation re-derived independently: $\vec F_{jk} = -\nabla_k V =
 3, 4, 6: no change needed.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

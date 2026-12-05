@@ -111,3 +111,7 @@ COUNTS: errors=0 warnings=2 info=4
 - Warning 2 (symbol a): the page-scoped meaning now adds "(The lessons use a for the range of the potential; on this page the range is b or R.)".
 - Info: 4(c) now asks "to three or four digits"; the δ₀ graph caption now says the phase shift "starts down along the hard-sphere line −kR (dashed) and stays near it". The other two info items need no change.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

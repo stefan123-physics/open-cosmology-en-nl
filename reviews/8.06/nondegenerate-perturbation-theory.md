@@ -84,3 +84,7 @@ Lecturer slip: the page's bracketed note on L1.4 is accurate. In L1.4 p. 2 Zwieb
 6. No change needed (the 3 + 1 split is from the notes, which the page cites).
 
 Calcs: `second-order-matrix` is now `origin: page-own`. The `complete-square` entry keeps its source citation (the second-order formula it supports) and is already marked `page-own`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

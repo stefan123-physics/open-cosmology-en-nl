@@ -78,3 +78,7 @@ Notes page numbering (printed footers): p. 1 = introduction and the subsystem/re
 
 - Error 1: the "Normalization and the free energy" formula now cites slides 13–14.
 - Info: the slide 2 sentence about T = 0 is reworded; the two remarks from notes p. 2 (the expansion is only a mathematical step; the bath is large enough) now credit the notes; slide 4's "subsurface" is rendered as "the ground below the surface"; "homework" is dropped for the inserted oscillator solution. The other info items need no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

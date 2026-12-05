@@ -55,3 +55,7 @@ No "rights reserved" or "courtesy" notices in either PDF. Both plots generated f
 - Also, from an earlier interim note by the reviewer: the pair-probability formula is labelled "averaged over positions", and the matter-era horizon-entry step is marked as the page's own (with the M-independent radiation-era growth factor mentioned).
 - Info 4, 6, 7 and the S₈ wording: no change ("still debated" covers the mixed recent results). The "Lecture 15 page starts at 2.E" note is recorded in AGENTS.md.
 - Later (2026-11-15): info 4 acted on — the page is now `lecture: 15, order: 1`, so Lecture 15 has a page and the Lecture 16 spherical-collapse page starts at section 2.E.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and a flashcard front (key added) (English and Dutch; no change of meaning).

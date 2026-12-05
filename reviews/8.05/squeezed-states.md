@@ -83,3 +83,7 @@ Quiz and flashcards:
   - The opening clause is reworded.
   - The later-development note gives GEO600 (from 2010) and LIGO (from the 2019 observing run), with sources recorded as `later-data` facts in the calcs file.
   - The Wigner placement is kept.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -80,3 +80,7 @@ All other citations were checked against the transcript footers and the notes an
 
 - Warning: the Schwinger sentence now stays inside Zwiebach's attribution, in his words ("invented the trick of using three-dimensional angular momentum for the two-dimensional oscillator").
 - Info: the page says the calculation fixing the scalar in R × R is shown neither in the lecture nor in the notes; the summary credits the parity argument to Schwinger "as the lecture credits"; the notes pages are given as pp. 9–16; the worked example notes R² = 1 − 1/n² for l = 0; spherical-well-oscillator-hydrogen is added to the prerequisites. leadsTo stays empty for the last lecture.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -114,3 +114,7 @@ COUNTS: errors=0 warnings=3 info=2
 - Warning 3 (P2(b) origin dependence): the check step now says that the plane waves are not orthogonal to the bound state, that the result uses MIT's coordinates (x from the left wall), that from the centre the leading term would be π² sin²(ka/2)/k⁴, and that a careful treatment needs continuum states orthogonal to the bound state.
 - Info: P1(b) check now says ωτ = 4/α³ holds exactly with the exact Rydberg and differs in the fourth figure with MIT's 13.6 eV; the τ = 1/A citation now reads "text before eq. (4.5.29)". Symbols: our own meaning of p now says "In 2p" (no 3p on the page); \simeq and ψ₁₀₀ are existing lesson meanings that this page only joined, left unchanged (add-only rule for this run).
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

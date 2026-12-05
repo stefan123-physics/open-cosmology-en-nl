@@ -95,3 +95,7 @@ All three page citations are correct.
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - Every <Formula> on the page agrees with the printed equation.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the a flashcard back (English and Dutch; no change of meaning).

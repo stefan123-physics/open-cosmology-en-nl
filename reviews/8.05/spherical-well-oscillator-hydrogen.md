@@ -70,3 +70,7 @@ All other citations were checked and are correct:
 - Warning 3: the hydrogen-spectrum formula cites transcript p. 21, with the notes' equations noted as using ν from 1.
 - Warning 4: (6.74) is now cited for the notes' operator K = a_R† a_L, stated as such.
 - Info: Jackiw named as in the lecture (no first name); D(N) is tied to the notes' #(N); "rather singular" as in the transcript. The notes' truncated zero digits, the u'' sign slip and the bracket on "angular momentum is 0" are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

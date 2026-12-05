@@ -131,3 +131,7 @@ COUNTS: errors=1 warnings=2 info=6
 - Warning 2 (where μ turns down, 3(c)): the remark now says μ turns down once α(T) reaches about 0.22 N_D (where ln(N_D/α) = 3/2) and falls below Δ/2 once α(T) has grown past N_D; new calcs entry `p3-mu-turn` (e^(−3/2) = 0.22).
 - Warning 3 (rounding in 4(c)): the sentence and both formulas now use the unrounded constant 4.224 × 10⁻⁵⁴, with "(MIT's solutions p. 8 round it to 4.22)"; `p4-coefficient` expects 4.224 with the new shown text.
 - Info items: no change (optional).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

@@ -67,3 +67,7 @@ Summary of findings: 2 errors (a repeated lecturer slip about ∇g = 0 holding o
 - #4: the LIGO limits are now attributed to Hughes in 2020 ("among the most stringent recent limits"). A bracket notes that Cassini still bounds Brans–Dicke more tightly. The flashcard and summary now mention solar-system tests as well.
 - Info: the introduction says that board equations are given in their standard forms and normalisations. Added Hughes's remark that Carroll's section is a little out of date. The Palatini statement now assumes a torsion-free connection. The 8.902 leadsTo is kept. The weak calcs entries are left as they are; they are not wrong.
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

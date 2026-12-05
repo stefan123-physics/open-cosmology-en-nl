@@ -63,3 +63,7 @@ Recomputed in Python with the page's constants:
 - Error 1: the probability-current formula now cites eqs. (1.9), (1.12), (1.14).
 - Warning: quiz 1's explanation now says both sides must vanish, leaving only a static zero-energy state rather than a general solution.
 - Info: the ρ notation is attributed to the notes; the ψ = ψ′ = 0 result now cites transcript pp. 11–12; hard walls are added to the allowed potentials; the n = 0 labelling (lecture) versus n = 1 (notes) is stated. The transcript-only citations for the Schrödinger equation and stationary state are kept.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

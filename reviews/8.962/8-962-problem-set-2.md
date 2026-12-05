@@ -107,3 +107,7 @@ COUNTS: errors=0 warnings=1 info=4
 ## Later change (2026-11-28, answer-box fix, owner decision)
 
 Under the second-readings audit (`audits/answer-boxes/second-readings.md`, section A, #4 and #5): p3b-rho0 and p3b-tt now accept the diameter reading of δa through `alsoAccept`, with a note; the diameter reading was a listed mistake on p3b-rho0 only, so the two boxes now treat it the same way.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).

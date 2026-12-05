@@ -75,3 +75,7 @@ Slide numbering (checked on the images): PDF page n = slide L11B n for n = 1–1
 
 - Warning 1: the Carnot efficiency step now uses ΔS, the entropy gained along the hot isotherm, instead of unlabelled points 1 and 2. It says that the reversible adiabats leave S unchanged, and notes that the slides label the corners 1, 1′, 2, 2′.
 - Info items: no change needed. The slide 4 C_V/T for C_L/T is handled silently, as the page uses C_L throughout; the lip remark stays as the page's own illustration.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and quiz

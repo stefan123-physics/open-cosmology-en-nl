@@ -130,3 +130,7 @@ COUNTS: errors=0 warnings=2 info=3
 - Info 2 and 3: kept as they are (same practice as the reviewed Set 4; the box statement fixes θ by the condition it must satisfy).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

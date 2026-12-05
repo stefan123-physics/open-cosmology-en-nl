@@ -105,3 +105,4 @@ Maths that stood as plain text put in `$...$` (found while translating the page 
 - Step titles "The part along U" and "The part orthogonal to U" (Problem 2(a)) are now "The part along $\vec U$" and "The part orthogonal to $\vec U$".
 - Formula label "Problem 2(b): the extra terms of the r equation" is now "Problem 2(b): the extra terms of the $r$ equation".
 - Formula label "Problem 2(c): the density profile for constant w" is now "Problem 2(c): the density profile for constant $w$"; the `shown:` and `where:` lines of `p2c-ode` in calcs/8.962/8-962-problem-set-4.yaml changed to match.
+- Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).

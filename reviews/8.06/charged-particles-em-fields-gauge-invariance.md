@@ -65,3 +65,7 @@ Verified and correct:
 
 - 8.286 Lecture 22 was taught by a substitute lecturer (Scott Hughes) from Guth's notes, not by Guth (8.286 Lecture 22 transcript p. 1; as `higgs-field.mdx` says). The cosmology callout and the 8.286 Lecture 22 `leadsTo` reason now credit it that way; Lecture 21 stays attributed to Guth. (Found in the review of the Lecture 14 page.)
 - The Wilson-loop bracket said that which constant potentials are equivalent "is a question for the next lecture"; Lecture 14 does not take it up, so it now says the question is one "this lecture leaves open".
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

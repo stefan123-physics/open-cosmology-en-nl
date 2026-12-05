@@ -79,3 +79,7 @@ All numbers were recomputed with a Python script.
 ## Later change (2026-11-15, from the calculation audit, reviews/calc-audit.md)
 
 - Callout "Beyond the simple model": "roughly 330" → "roughly 340". The cited Bryan & Norman fit, Δ_c = 18π² + 82x − 39x² with x = Ω_m − 1, divided by Ω_m = 0.3 for the mean density, gives 337. The calcs entry `bryan-norman-mean` now expects 340 with the tolerance of the printed digits (it had needed ±10 to accept 330).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and a quiz explanation (English and Dutch; no change of meaning).

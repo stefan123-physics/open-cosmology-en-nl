@@ -103,3 +103,7 @@ COUNTS: errors=0 warnings=0 info=4
 
 - No errors or warnings. The four info notes need no change (the p3d-null label and the 6(b) distance scale are optional and left as they are).
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).

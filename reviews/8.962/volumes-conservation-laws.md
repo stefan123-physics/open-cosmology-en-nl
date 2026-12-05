@@ -88,3 +88,7 @@ All numbers, quiz answers and flashcards verified correct; all formula citations
 5. Changed to "13 terms".
 6. The permutation-slip note now only says that 231 was listed among the odd permutations.
 7. No change: maxwell-ampere-x tests the matrix signs; maxwell-gauss stays as a check of the μ = 0 reading.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

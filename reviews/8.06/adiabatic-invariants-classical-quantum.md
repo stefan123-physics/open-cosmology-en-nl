@@ -81,3 +81,7 @@ Recomputed independently (Python):
 8. No change: the slip was verified.
 9. No change: the gloss is correct.
 Notes (callout): added that ω ∝ 1/a is exact for free radiation (Maxwell's equations), so slowness is sufficient but not needed; added the fixed-species condition for Guth's entropy route. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -85,3 +85,8 @@ Status set to `reviewed`.
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 "The story so far": the page said "The first five stages are hidden behind the opaque early universe; from recombination on, the universe is transparent". Recombination is stage 5 itself, so only the first four stages are hidden. It now reads "The first four stages".
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).
+- Plain maths put in $…$ in the a flashcard back (English and Dutch; no change of meaning).

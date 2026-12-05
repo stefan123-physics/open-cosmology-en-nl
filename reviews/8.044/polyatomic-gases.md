@@ -81,3 +81,7 @@ Slide numbering (checked on the images): PDF pages 1–8 = L14B1–B8; PDF 9 = L
 - Error 1: "Distribution of quanta" now cites slides 5–6.
 - Warning 2: the Lecture 15 `leadsTo` now names black-body radiation and the Bose–Einstein occupation of each cavity mode.
 - Info: the notation note now describes the vertical evaluation bar; hydrogen's 175 K is identified as the l = 0 → 1 gap, 2Θ_R; the 6320 K figure now carries the direct value 6335 K; the calcs `mean-n` description now says it checks the closed form. The vibration Hamiltonian, the Raman stick spectrum and a cosmology callout are left out (the next lecture's page carries the cosmology link).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary, quiz and flashcards
