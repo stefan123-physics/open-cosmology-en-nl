@@ -73,3 +73,7 @@ verdict: needs-changes
 ## Change after review (2026-11-15, by the page author, owner's request)
 
 - Section on the inverse-square law: one sentence added before the force graph defining R as a fixed reference distance (the graph's axes are "in units of R" and "in units of F at r = R"). Not from the MIT source; it only explains the graph's axes. No formula or number changed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

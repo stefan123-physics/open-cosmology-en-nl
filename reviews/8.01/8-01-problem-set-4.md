@@ -92,3 +92,7 @@ COUNTS: errors=0 warnings=1 info=4
 - Finding 2 (info): Problem 1(c) now asks for "the acceleration a1 of block 1, taken positive up the incline" instead of "the size a1", which fits the signed formula in the answer box.
 - Findings 3 to 5 (info): no change needed, as the reviewer says.
 - No number or formula on the page changed, so the calcs file is unchanged. `content:check`, `calc:test -k 8-01-problem-set-4` and `test:answers` pass. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

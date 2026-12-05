@@ -70,3 +70,7 @@ I found no errors. The remaining findings are warnings (one citation, the scope 
 - **Warning 2:** the callout now limits the statement to nearby galaxies and speeds well below that of light, and mentions the stretching of space for distant ones.
 - **Warning 3:** the 8.286 Lecture 3 leadsTo now reads "how a redshift measures a velocity along the line of sight".
 - Info: the A_zB_z term is credited to the notes (the transcript works in 2D); Section 13.8.1 is cited as pp. 13-21–13-22; the ramp sentence now says the equation relates whichever quantities are unknown to the others. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

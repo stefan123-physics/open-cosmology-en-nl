@@ -141,3 +141,7 @@ COUNTS: errors=0 warnings=3 info=5
 - Info (typing example `Q*r^2/(3*a)`): replaced by the neutral `a*b/c`.
 - Info (listed mistakes on p5-c and p3-e1): not done; number boxes do not support `mistakes` (only formula boxes, `FormulaSpec` in lib/answers.ts).
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

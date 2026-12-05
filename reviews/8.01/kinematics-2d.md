@@ -61,3 +61,7 @@ All `<Formula>` equation numbers were checked against the chapter text: (5.1.1)-
 
 ## Status
 - Marked `reviewed` on 2026-11-14: the owner decided that review against MIT's notes, slides and transcripts (with all findings resolved) is sufficient; the lecture videos are not compared.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards (English and Dutch; words unchanged)

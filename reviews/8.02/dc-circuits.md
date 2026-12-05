@@ -70,3 +70,7 @@ Prose citations checked and correct: current range "mega-amperes in lightning to
 - Info 2: the drift-speed figure now cites slide 10 only; the erratic motion stays with notes p. 2.
 - Info 3: the remark on negative currents now cites notes Section 7.8, p. 16.
 - Info 4–7: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

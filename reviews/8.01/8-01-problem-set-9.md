@@ -86,3 +86,7 @@ COUNTS: errors=0 warnings=2 info=4
 1. Warning fixed: the typing examples in "How to answer" are now `-u0 - 3*w0`, `m*u/(m + 4*M)` and `u*sqrt(M/k)`, which answer no box and match no listed mistake.
 2. Warning fixed: the intro now says "in three of the problems".
 Info items need no change. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

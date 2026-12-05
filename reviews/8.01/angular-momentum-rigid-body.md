@@ -66,3 +66,7 @@ The transcripts have no printed page numbers, so "p. n" is the PDF page. I check
 - **Error 1:** quiz 4's explanation, flashcard 2 and Summary bullet 3 now say the perpendicular part depends on S only in general, not when the centre of mass is on the axis; the first 33.3 bullet gets the same bracket.
 - **Warning 2:** a bracket says the "parallel only at the crossing point" statement holds for a flat body turning in its own plane.
 - Info: "tilted" now describes L_S,1 as a whole, with the extra term called perpendicular; the bearing remark adds the rotating force mRω² = 1.6 N (new calcs `rotor-force`); `flywheel-i` no longer cites 33.2 for the disc's ½MR². The 33.5 and notes slips are left unmentioned since the page writes the correct forms.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards (English and Dutch; words unchanged)

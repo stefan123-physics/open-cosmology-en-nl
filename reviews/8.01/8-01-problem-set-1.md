@@ -113,3 +113,7 @@ COUNTS: errors=0 warnings=0 info=6
 - Info 2: not done; number boxes have no per-mistake hints in the answer component.
 - Info 3: not done; the statement already gives both assumptions plainly.
 - No errors or warnings. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

@@ -81,3 +81,7 @@ COUNTS: errors=0 warnings=1 info=4
 ## Resolution (2026-11-21, by the page author)
 - Warning 1: the hint for the mistake `5*L/4` in box `p4-b-x` now reads "The centre of mass of a rod cannot lie beyond its end. The ratio is (L^5/5)/(L^4/4) = 4L/5: check that your fraction is not upside down."
 - Info items: no change needed. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

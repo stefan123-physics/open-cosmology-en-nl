@@ -137,3 +137,7 @@ COUNTS: errors=1 warnings=2 info=7
 - Info items: no change (the three-slit hint points at the method without stating φ; 2(d)'s cos²(φ/2) does not give the factor 2; choice lengths and positions are balanced).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

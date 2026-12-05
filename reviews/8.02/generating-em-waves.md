@@ -65,3 +65,7 @@ Every page citation in the prose and both `<Formula>` citations were checked aga
 - Error: the spark gap now reads 4ℓ = 12.4 cm (rods about 3.1 cm), giving c/4ℓ ≈ 2.4 GHz.
 - Warnings: added the far-field 1/r fields and the sin²θ/r² intensity pattern (p. 23); noted that the notes call the antenna a half-wavelength antenna; the polarization explanation is marked as the page's own, and the grid passes the component perpendicular to the wires.
 - Info: the shaking velocity is described without the sign problem; node spacing λ/2 added for Experiment 12. Other info items: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

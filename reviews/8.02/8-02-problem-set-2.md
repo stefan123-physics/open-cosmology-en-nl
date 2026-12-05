@@ -108,3 +108,7 @@ COUNTS: errors=0 warnings=4 info=6
 - Warning 3: Problem 7 now writes k_e q₁q₂ = −0.1079 J m (in (a), the work formula, U₀ and U_f), so −0.1079/0.020 = −5.39 J holds as printed; calcs `p7-kqq` updated.
 - Warning 4: the page meaning of q now covers any charge placed in a potential (What you need, Problem 10) and the eight charges of Problem 8.
 - Info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

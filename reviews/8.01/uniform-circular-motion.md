@@ -95,3 +95,7 @@ All recomputed independently (Python):
 - Info: the unused reference `seg92` was replaced by `seg93`. The three calcs entries using g = 9.81 m/s² remain page-own comparisons. Notes page numbers stay as printed (p. 10 for the 6-10 footer).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

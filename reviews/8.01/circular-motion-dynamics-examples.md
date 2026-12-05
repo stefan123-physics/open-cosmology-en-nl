@@ -74,3 +74,7 @@ All recomputed independently (Python):
 - **Rope graph:** the fixed "18 N at 1 m" point is replaced by a point on the curve that follows an r slider, so it stays on the curve when m or ω change; the caption says so.
 - **Symbols:** added page-scoped meanings for r_s (radius of the stationary orbit) and θ (the cone's half-angle from the vertical axis); the T meaning now also names the marble's period.
 - Minor notes (cone result mg cot θ, a second leadsTo to Lesson 13) left as they are: the page states both force components, and Lesson 13 follows directly as the next page.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the quiz and the flashcards (English and Dutch; words unchanged)

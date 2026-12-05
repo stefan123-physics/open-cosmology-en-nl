@@ -60,3 +60,7 @@ verdict: pass-with-notes
 
 - **Warning 1:** the callout now says the orbital speeds stay roughly constant or keep rising far out, so the angular velocity falls no faster than 1/r and the enclosed mass grows at least in proportion to r; it adds that only the inner parts of a galaxy turn roughly like a rigid disc.
 - Info: the 28.1 sentence no longer claims the notes cover the same ground as the video; the coordinate set-up also cites notes p. 16-3; "where a force acts will matter" is no longer attributed to the notes; fluids and gases are "only loosely bound"; the angle formula cites pp. 1–2. The constant-α formulas and worked example (b) are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and the flashcards (English and Dutch; words unchanged)

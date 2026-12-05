@@ -115,3 +115,7 @@ Verdict after re-check: **pass** (no open errors or warnings).
 - Re-check info 2: the roundabout's ω is now described as pointing upwards (out of the page in a map view).
 - Also: plot labels and caption use words instead of r̂/θ̂, whose combining hats rendered badly in the graph legend.
 - Not changed: the notes' introductory examples (conic orbits, Rutherford scattering, tangential acceleration) belong to later lessons.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary, the quiz and the flashcards (English and Dutch; words unchanged)

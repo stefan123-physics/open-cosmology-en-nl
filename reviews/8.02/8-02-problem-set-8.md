@@ -138,3 +138,7 @@ COUNTS: errors=2 warnings=1 info=4
 - Info: the second hint of 1(g) no longer states the answer of (d); the intro now says MIT publishes no worked solutions (the notes print only a few final numbers); ℓ has a meaning scoped to this page. Other info items: no change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

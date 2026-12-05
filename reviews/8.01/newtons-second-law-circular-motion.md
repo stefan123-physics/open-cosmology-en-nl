@@ -80,3 +80,7 @@ I recomputed every number with Python (independently of `calcs/`). `npm run calc
 - Info: plot range now [0, 65]; the R meaning covers the orbit radius of quiz 4 and flashcard 3. The callout's overlap with Lesson 9 is kept (this one weighs the mass inside the orbit). The pairing of 229 km/s with 8178 pc is kept with "about" (under 1% effect).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and the quiz (English and Dutch; words unchanged)

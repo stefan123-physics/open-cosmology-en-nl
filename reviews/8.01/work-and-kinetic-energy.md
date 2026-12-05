@@ -85,3 +85,7 @@ There is one **error**, and it is outside the page: the change to `content/year-
 - **Warning 5:** the falling ball's powers are now 13.7 W and 27.4 W (calcs updated).
 - **Warning 6:** the `M` meaning is reworded.
 - Info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

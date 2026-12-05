@@ -78,3 +78,7 @@ verdict: needs-changes
 - **Warning 5:** "The notes analyse the same effect … for a ship's capstan".
 - **Warning 6:** the page-scoped g meaning now also covers g(r) in the callout.
 - Info notes 7–9 left as they are (the î meaning is the general one; the others need no change).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards (English and Dutch; words unchanged)

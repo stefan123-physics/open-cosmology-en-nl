@@ -81,3 +81,7 @@ Every formula and prose citation checked against its location:
 - Warning 2: worked example (d) now states that the field points along +z.
 - Warning 3: added a leadsTo to Session 18 (levitation of diamagnets).
 - Info: the opening cites slides 1 and 5; added the notes' dip-needle and angular-momentum remark (pp. 11–12). Other info notes: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

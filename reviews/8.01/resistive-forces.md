@@ -73,3 +73,7 @@ All other formula citations checked and correct:
 ## Correction (2026-11-15, after the independent cross-check)
 
 `npm run calc:crosscheck` (scripts/calc-crosscheck.py) recomputed the skydiver's terminal speed as 155.6 km/h. The page said "about 155 km/h", accepted only because the calcs entry allowed ±1 km/h. The page now says "about 156 km/h", and the calcs entry checks 156 with the usual rounding tolerance.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

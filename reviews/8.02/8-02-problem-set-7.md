@@ -126,3 +126,7 @@ COUNTS: errors=0 warnings=4 info=5
 - I3: fixed. p2-c `l: [1.5, 3]`; the mistake `J*d` was replaced by `J*d/2`, which equals the new answer only at l = 1, outside the range.
 - I4: fixed. This page's `z` meaning now adds "In Problem 2, the direction of the current in the slab." (and its `ℓ` meaning now says "the sides of the rectangular Amperian loop along x").
 - I5: fixed. "Above the midpoint of two opposite currents their fields add along y".
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

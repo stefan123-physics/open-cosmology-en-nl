@@ -69,3 +69,7 @@ No errors found. Every formula citation, equation number and page number checks 
 - **Warning 1:** quiz 4's explanation now says the pushes (impulses) on skater and sled are equal, 36 kg·m/s each, and that the sled takes 2.4 of the 3.0 m/s of relative speed.
 - **Warning 2:** the callout now says "wherever A is", and that subtracting velocities this way holds for speeds well below the speed of light.
 - Info: the body text now says the cart takes the share m_p/(m_c + m_p) of the relative speed; the rain example says the rain comes from ahead of the car; the `r` and `v` meanings mention their use in the cosmology note. Example 11.2 and the heavy-ball limit of Example 11.3 are left out, as optional extras; the v_car > v_apple assumption is left as in MIT.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

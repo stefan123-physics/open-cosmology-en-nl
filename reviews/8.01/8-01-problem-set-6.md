@@ -122,3 +122,7 @@ COUNTS: errors=0 warnings=0 info=6
 
 ## Resolution (2026-11-21, by the page author)
 - No errors or warnings. The info items record labelled departures from MIT and need no change. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

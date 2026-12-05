@@ -69,3 +69,7 @@ The transcripts carry no printed page numbers, so "p. n" is the PDF page ("=== P
 - **Warning 1:** a bracket after τ = Iα now says that the notes derive it for a fixed axis, in components along the axis, τ_S,z = I_S α_z (Eq. (17.3.14), p. 17-17).
 - **Warning 2:** the torque section now gives the notes' sign convention for torques in a plane (counterclockwise positive), Section 17.3.2, pp. 17-11–17-12.
 - Info: the scalar and distributive properties (Eqs. (17.2.5)–(17.2.8)) are stated; r̂ × θ̂ = k̂ (Eq. (17.2.21)) is mentioned; the sine warning now refers to the lecture's example; the callout now bridges from the uniform-field result, says the tidal torques act before turnaround, and no longer quotes a spin value. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

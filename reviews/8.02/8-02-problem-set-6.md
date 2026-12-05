@@ -105,3 +105,7 @@ COUNTS: errors=1 warnings=1 info=7
 - Info items: no change (the folded 8.11.2 parts, citation wording, choice positions and lengths are acceptable as they stand).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

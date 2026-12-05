@@ -65,3 +65,7 @@ All transcript page citations were checked against the PDF pages: 12.1 system p.
 - **12.5 layout (info 3):** the page now says the equations contain no gravity or friction (hence horizontal and frictionless), drops "short", and states that the figure is not reproduced and the layout is read from the transcript's length terms.
 - **Flashcard 1 (info 5):** now says a weighted sum of the accelerations is zero (2a_B + a₁ = 0).
 - Optional extra calcs not added; the existing 25 entries cover every number shown.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards (English and Dutch; words unchanged)

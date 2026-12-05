@@ -69,3 +69,7 @@ Prose citations checked: Sections 5.3.1/5.3.2 (pp. 9, 10), generalisations Eqs. 
 - Info 3: the Chapter 4 citation is replaced by a link to the Session 7 page.
 - Info 4: the ice-pail explanation is marked as the page's own (slide 11 is a title slide).
 - Info 7: added a calcs entry for the starting energy 4.43 × 10⁻⁷ J. Info 5 and 6: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

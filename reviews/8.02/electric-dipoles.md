@@ -66,3 +66,7 @@ All six formulas are at the cited place: Eq. (2.6.2) p. 10; Eq. (2.7.1) p. 10; E
 - Finding 3: added "unless the total is zero" to the far-field rule.
 - Finding 4: the 1/r³ statement now cites only the notes, pp. 11–12.
 - Findings 5 and 6: no change (optional omissions).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

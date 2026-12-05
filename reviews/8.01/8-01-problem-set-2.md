@@ -88,3 +88,7 @@ COUNTS: errors=1 warnings=1 info=5
 - Finding 4 (info): the sentence "The wedge does not move" in the statement of Problem 3 is now marked as our remark, like the additions in Problems 1(a) and 2(c).
 - Findings 3, 5, 6 and 7 (info): no change. In Problem 2 the parts keep naming only the quantities their answers use; the reviewer judged this acceptable.
 - The calcs file needed no change: no number or formula on the page changed. `content:check` (0 errors), `calc:test -k 8-01-problem-set-2` and `test:answers` pass. `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

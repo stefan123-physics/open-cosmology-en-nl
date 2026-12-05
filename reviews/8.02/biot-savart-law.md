@@ -73,3 +73,7 @@ Every other formula and prose citation was checked against its location and is c
 
 - Warning 1: the opening citation now gives slides 1, 4–12 and 13–33.
 - Info: the pressure/tension paragraph now includes the pulling (tension) half and slide 32's electric example; the perpendicularity remark cites slide 20; the parallel-currents result cites notes p. 13; the 1/z³ remark is marked as the page's own; the long-wire direction now states the current direction and side; the worked example's title no longer says 10 amperes. Coverage gaps: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

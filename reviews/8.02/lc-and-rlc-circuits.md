@@ -66,3 +66,7 @@ Every formula and page/slide reference was checked:
 - Error: the plotted charge is now exp(−0.1u) cos(√0.99 u), so it oscillates at ω′ as the caption says.
 - Warnings: the analogy now pairs I with ±v (sign set by the current convention), in the text and flashcard; added the condition R < 2√(L/C) for oscillation and that larger R gives critical or overdamping (pp. 25–26).
 - Info: the time constant of a real inductor is L/(R + R_L); added a calcs entry for "half a percent lower". Other info notes: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

@@ -64,3 +64,7 @@ verdict: needs-changes
 - **Warning 2:** "loses the most kinetic energy" now carries the qualifier (for given masses and initial velocities, with momentum conserved), also in flashcard 2.
 - **Warning 3:** the callout no longer says the gas glows more strongly; it says the gas is heated, forms a shock and lags behind.
 - Info: the callout gives the 2006 date of the lensing map; the bullet example says why horizontal momentum is conserved; `pendulum-height` now cites the notes. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

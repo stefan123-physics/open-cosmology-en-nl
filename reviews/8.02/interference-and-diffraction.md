@@ -80,3 +80,7 @@ Every formula and prose citation was checked at its cited location:
 - Error: the wavelength ratio is now about 2 × 10⁵, with a bracket noting the slide's "ten thousand"; added a calcs entry.
 - Warnings: the opening now asks about lengths below a ten-thousandth of a centimetre; thin films now give the near-normal-incidence rule with a bracket on λ/n and the half-cycle flip at reflection; the central band is 2y₁, twice the others for small angles (Fig. 14.5.2; slide 31); Experiment 13 lists all four parts; added the diffraction grating (Section 14.8, Eq. 14.8.1).
 - leadsTo: now links to 8.286 Lecture 3 (spectral lines and redshifts).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

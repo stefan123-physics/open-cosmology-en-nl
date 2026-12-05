@@ -79,3 +79,7 @@ Internal links `/courses/8-02/ampere-law`, `/courses/8-02/gauss-law`, `/courses/
 - Errors 1–3: notes page numbers corrected (Section 13.1 pp. 2–4, Eqs. 13.1.3–13.1.4 on p. 3; Maxwell's equations table and Eq. 13.3.1 on p. 5, no monopoles on p. 4; Eq. 13.6.8 on p. 16, Example 13.1 pp. 16–17, Eq. 13.6.13 on p. 17), in the page and the calcs file.
 - Error 4: c is now ≈ 2.998 × 10⁸ m/s, with a bracket noting the notes' 2.997; the calcs entry checks 2.998 with a tight tolerance.
 - Warnings: the properties paragraph cites pp. 6, 10–11; the radio wave number is now 2.10 rad/m.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the quiz (English and Dutch; words unchanged)

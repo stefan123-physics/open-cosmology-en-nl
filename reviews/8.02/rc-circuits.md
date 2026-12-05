@@ -67,3 +67,7 @@ Every formula and prose reference was checked against its cited location:
 - Warning 1: the ohmmeter bullet now says the element must not be powered (slide 7); disconnecting it from the rest of the circuit is marked as the page's own advice.
 - Warning 2: added the notes' practical details from Section 7.5 (1 Ω meter on the 250 mA range and its 0.25 V drop, ammeter to voltmeter with a series resistor, the colour code), with calcs entries.
 - Info: separation of variables cited to p. 10; V_C(t) for charging (Eqs. 7.6.10–7.6.12) and discharging (Eq. 7.6.23) now stated; slide 20's "exclude data at both ends" added; the trivial plot-points calcs entry removed; part (c) now starts from 9 V.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and the quiz (English and Dutch; words unchanged)

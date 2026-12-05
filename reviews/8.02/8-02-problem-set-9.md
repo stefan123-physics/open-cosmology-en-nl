@@ -135,3 +135,7 @@ COUNTS: errors=0 warnings=5 info=5
 - Info 7: stray comma before "is connected" deleted.
 - Info 8 to 10: no change needed.
 - Notes: a short "Check" step added to the solutions of 2(a), 2(c), 2(e), 3(a), 4(a), 4(b), 4(d), 5(a), 5(b) and 5(c) (the 5(a) check's 1000 Ω reactances have calcs entries p5-XL0 and p5-XC0); the page is added to the existing Δω meaning "width of the resonance peak" (pages: driven-rlc-circuits). Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

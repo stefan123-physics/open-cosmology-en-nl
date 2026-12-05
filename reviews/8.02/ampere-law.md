@@ -75,3 +75,7 @@ Every other formula and prose citation was checked against its location and is c
 - Warning 2: the half-field at the ends of a finite solenoid is now marked as the page's own check of Eq. 9.4.6.
 - Warning 3: added the toroid's field B = μ₀NI/2πr (Example 9.5, pp. 22–23), not uniform.
 - Info: z defined for the current sheet; "tend to line up"; the frog floats stably; "parallel to its axis"; the sheet formula cites the text below Eq. 9.3.8; added that this form of Ampère's law holds for steady currents, with a pointer to Session 28. Other coverage items: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

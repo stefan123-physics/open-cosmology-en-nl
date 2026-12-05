@@ -56,3 +56,7 @@ I found no errors. One warning: the page calls the 24.3 phrase "W external" a sl
 
 - **Warning 1:** the bracket no longer calls "W external" a slip: it explains that with the block alone as the system friction is external (notes, Section 14.7.1), and keeps the note about the ½ dropped for one line on p. 3.
 - Info: the heat paragraph now says the heat is shared between object and surface and that the system boundary decides what is external (notes, Section 14.8, p. 14-22); the calcs entry `ramp-friction` takes μ₀ as an input; the `W_nc` and `d` meanings are tightened. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards (English and Dutch; words unchanged)

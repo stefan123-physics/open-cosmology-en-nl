@@ -65,3 +65,7 @@ Every other formula and prose citation was checked against its location and is c
 - Physics of the poles and monopoles: verified correct (row 1 is about wording, not physics). Zero net magnetic flux follows from the absence of magnetic charge, as stated.
 - Uncertain: whether Guth himself, rather than the Lecture 22 substitute, says in 8.286 that monopoles motivated inflation; the existing `horizon-problem` page reports him naming the monopole problem as one of three motivations in Lecture 21, which supports the `why` text. The 8.286 transcripts were not re-read for this review.
 - Verdict pass-with-notes: no errors; rows 1 and 2 are worth fixing before `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary (English and Dutch; words unchanged)

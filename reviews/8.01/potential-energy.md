@@ -63,3 +63,7 @@ I found no errors. All findings are info items: wording, coverage of notes subse
 ## Resolution (2026-11-16, by the page author)
 
 No errors or warnings. Info items applied: "anywhere outside a planet" for the inverse-square law; the second minus sign is attributed to the scalar product; U = −GMm/r is stated for r ≥ r_p (the transcript says r > r_p); the cosmology callout says it is for a universe of matter alone, with a note on dark energy. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and the quiz (English and Dutch; words unchanged)

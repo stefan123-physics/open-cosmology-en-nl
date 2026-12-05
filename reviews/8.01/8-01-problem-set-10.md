@@ -108,3 +108,7 @@ No errors or warnings.
 2. Done: Problem 2 now gives MIT's labels "side view" and "top view" for its two drawings.
 3, 4. No change.
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

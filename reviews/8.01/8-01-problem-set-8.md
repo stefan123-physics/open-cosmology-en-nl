@@ -97,3 +97,7 @@ COUNTS: errors=0 warnings=2 info=4
 1. Warning fixed: Problem 4(c) now refers to the Moon's orbit in the lesson on Newton's second law and circular motion.
 2. Warning fixed: the Problem 4(d) check now says why V is smaller here (the mass doubles and the momenta are at right angles), without "as it should be".
 Info items need no change. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

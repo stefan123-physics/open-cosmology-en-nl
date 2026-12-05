@@ -73,3 +73,7 @@ The transcripts carry no printed page numbers, so "p. n" is the PDF page ("=== P
 - **Error 2:** Example 17.10 is no longer cited for the Atwood result, and the notes' `location` now lists Section 17.4.1 and Example 17.11 only.
 - **Warnings:** the torque and power now follow from the stated I = 1 × 10³⁸ kg m² (2.4 × 10²⁹ N m, 4.5 × 10³¹ W) with 2% tolerances in calcs; the source of I links to Lesson 29; a bracket says the page takes 31.6 and 31.5 before 31.3 and 31.4; the derivation now splits the vector from S into a part along the axis and r_j r̂ (notes Eq. (17.3.1)) instead of calling the radial force parallel to r_S,j.
 - Info: "Energy is often quicker" is no longer attributed to the transcript, and the page says the notes' Example 16.4 uses an incline; the torque formula cites pp. 3–4. The ½MR² check is left out.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the quiz (English and Dutch; words unchanged)

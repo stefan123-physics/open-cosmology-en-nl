@@ -73,3 +73,7 @@ All other formula citations were checked and are correct: Eq. (6.3.1) p. 5 (note
 - New symbol meanings for v_θ, v₀, A, B, t′ and s on this page.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and the quiz (English and Dutch; words unchanged)

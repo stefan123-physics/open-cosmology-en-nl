@@ -106,3 +106,7 @@ COUNTS: errors=0 warnings=6 info=6
 - Warning 3: "How to answer" now says the 0.1 tolerance is for the count of regions in Problem 1(c).
 - Warnings 4–6: the page meanings of A (start point of a path), Q (net charge of the hollow conductor, Problem 8) and a (the notes' name for β in Problem 4) now cover those uses.
 - Info: the `vars` ranges of p1-e (r up to 1.5) and p1-h (L from 8) are narrowed, so no listed mistake equals the answer anywhere in the range. Other info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

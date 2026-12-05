@@ -96,3 +96,7 @@ Citations verified:
 - **Warning 3:** the callout now says 8.286 uses photon momentum to explain why radiation has pressure.
 - **Warnings 4–5:** the page-scoped meanings of a (also the scale factor in the callout) and N (also the number of particles) are extended; the j meaning no longer mentions ĵ.
 - Info: "as for any triangular pulse". Other info notes left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the quiz (English and Dutch; words unchanged)

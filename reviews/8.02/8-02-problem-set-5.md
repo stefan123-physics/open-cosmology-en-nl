@@ -107,3 +107,7 @@ COUNTS: errors=0 warnings=2 info=3
 - Info items: no change (the page already notes 52.6 against the notes' 52.5 min; the box labels name what is asked; E₂ follows from E₁ in the solution).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

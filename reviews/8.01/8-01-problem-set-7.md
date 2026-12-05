@@ -75,3 +75,7 @@ COUNTS: errors=0 warnings=1 info=3
 
 1. Warning fixed: the intro now says "MIT's set comes with a drawing for each problem."
 Info items need no change. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

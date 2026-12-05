@@ -109,3 +109,7 @@ COUNTS: errors=1 warnings=2 info=6
 - Warning 2: Problem 13(d) now says the notes ask about any dielectric and that taking a polar one is our choice.
 - Warning 3: the `vars` range of a in p5-c1 and p5-d1 is now [0.2, 0.4], so b/a ≥ 2.5 and the listed mistakes 2 and 1/2 never equal the answer.
 - Info 1: the sheet's words are now quoted exactly ("from questions 4 above"). Other info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

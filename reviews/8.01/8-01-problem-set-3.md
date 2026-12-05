@@ -116,3 +116,7 @@ COUNTS: errors=0 warnings=1 info=6
 - Row 7 (info), answer p4-a: the hint of the mistake `4*m2*d*omega^2` now says the result is twice too large and names both causes (squaring the 2, or dividing v² by d instead of 2d).
 - Rows 2 to 5 (info): no change needed.
 - No number or answer changed, so the calcs file is unchanged. content:check 0 errors, calc:test -k 8-01-problem-set-3 and test:answers pass. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)

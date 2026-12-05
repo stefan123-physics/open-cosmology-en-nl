@@ -130,3 +130,7 @@ COUNTS: errors=1 warnings=6 info=5
 - Warning 5: the right choice of p8-c is shortened to "add no torque: their forces on each other cancel along one line".
 - Warning 6: θ now has a page-scoped meaning for Problems 3, 4, 7 and 9.
 - Info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the mistake hints (English and Dutch; words unchanged)
