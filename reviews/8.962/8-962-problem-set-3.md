@@ -109,3 +109,8 @@ COUNTS: errors=0 warnings=2 info=6
 - Info on the symbol x taken: this page's meaning now begins "A Cartesian coordinate x (of the inertial frame in Problems 1–3)".
 - Other info items: no change needed.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain-text maths put in maths, from the Dutch translation: the Formula labels "Problem 1(b): $t - x$ on the worldline", "Problem 2: a fluid with a different pressure along $x$", "Problem 3(a): the electric field is orthogonal to $\vec U$", "Problem 3(b): the field tensor rebuilt from $\vec E$ and $\vec B$", "Problem 3(c): the dual of the wedge product of $\vec U$ and $\vec B$" and "Problem 7(f): the box of a power of $r$"; the step titles "The electric field of $G$", "The magnetic field of $G$", "The symbols with a derivative of $g_{\theta\theta}$", "The symbols with a derivative of $g_{\phi\phi}$" and "The power of $r$". The two calcs `shown` strings that quote the labels of Problems 1(b) and 7(f) were changed to match. No wording or number changed.
+- Box p6b-ap, first mistake note (`-sin(ph*cos(th))`): it said the coordinate component is "smaller by the length sin θ₀ of the basis vector", but $A^\phi = A^{\hat\phi}/\sin\theta_0$ is larger. Now "The coordinate component is larger: divide by the length sin θ₀ of the basis vector." (error found by the review of the Dutch translation).

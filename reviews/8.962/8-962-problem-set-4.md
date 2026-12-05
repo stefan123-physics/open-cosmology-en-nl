@@ -98,3 +98,10 @@ COUNTS: errors=1 warnings=2 info=4
 - Warning 2 fixed: this page's meanings of x, y and z now also name "a Cartesian coordinate of flat space in the check of Problem 4(b)".
 - Info items: no change needed.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Step titles "The part along U" and "The part orthogonal to U" (Problem 2(a)) are now "The part along $\vec U$" and "The part orthogonal to $\vec U$".
+- Formula label "Problem 2(b): the extra terms of the r equation" is now "Problem 2(b): the extra terms of the $r$ equation".
+- Formula label "Problem 2(c): the density profile for constant w" is now "Problem 2(c): the density profile for constant $w$"; the `shown:` and `where:` lines of `p2c-ode` in calcs/8.962/8-962-problem-set-4.yaml changed to match.

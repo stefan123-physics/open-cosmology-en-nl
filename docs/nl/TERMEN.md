@@ -4755,3 +4755,24 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | metric compatible; torsion-free; Christoffel connection; Palatini variation; extrinsic curvature; slice; Gibbons–Hawking–York term | metriekcompatibel (settles the main-list "?" row); torsievrij; de Christoffelconnectie; de Palatinivariatie; de extrinsieke kromming; de doorsnede; de term van Gibbons, Hawking en York | | einstein-hilbert-action |
 | modified gravity; scalar-tensor theories; quantum gravity; Planck length / curvature; effective theory; numerical relativity | gewijzigde zwaartekracht (as Ferreras; never "gemodificeerde"); scalair-tensortheorieën; de quantumzwaartekracht; de Plancklengte / Planckkromming; de effectieve theorie; de numerieke relativiteit | | einstein-hilbert-action |
 | (a frame) cannot remove the curvature; collaborators; tension; knob; glib | "zo'n stelsel kan de kromming niet wegwerken" (review error: the order was reversed); coauteurs; de trekspanning; de instelknop; "te gemakkelijk" | review error / finding | einstein-hilbert-action |
+
+## Additions (Account B, 2026-12-05, 8.962 Problem Sets 3 to 5)
+
+8.962 Problem Sets 3 to 5. Translator and reviewer choices, binding for later 8.962 pages, together with "Additions (Account B, 2026-12-04, 8.962)" above.
+
+| English | Nederlands | Note | Pages |
+|---|---|---|---|
+| wedge product; Hodge dual; box (□, where the English says "box") | het wigproduct (never "uitproduct", which is the cross product); de Hodge-duale; de box ("de d'alembertiaan" only where the English says "d'Alembertian") | | 8-962-problem-set-3 |
+| unit sphere (the surface) | het boloppervlak met straal één (never "eenheidsbol", which is the solid ball) | review finding | 8-962-problem-set-3 |
+| rotation (the motion) on a page that also uses curl | de draaiing, de draaiingsmatrix; "de rotatie" only for curl there; rigid rotation = de starre draaiing | review finding | 8-962-problem-set-3 |
+| light travel time; arrival time; flash; null line | de reistijd van het licht (never "looptijd"); de aankomsttijd; de lichtflits; de lichtachtige lijn | review finding | 8-962-problem-set-3 |
+| Rindler horizon; causally disconnected; isotropic stress; even permutation | de Rindlerhorizon; causaal losgekoppeld; de isotrope spanning; de even permutatie | | 8-962-problem-set-3 |
+| (a field) grows by a factor γ | "wordt een factor γ groter" (never "groeit met γ", which reads as an amount) | review finding | 8-962-problem-set-3 |
+| Rindler spacetime; Rindler metric; Rindler coordinates | de Rindlerruimtetijd; de Rindlermetriek; Rindlercoördinaten (decision 1) | | 8-962-problem-set-4 |
+| relativistic Euler equation; fluid element; pressure gradient; density profile; equation of equilibrium; scale height; power law | de relativistische vergelijking van Euler; het vloeistofelement; de drukgradiënt; het dichtheidsprofiel; de evenwichtsvergelijking; de schaalhoogte; de machtswet | | 8-962-problem-set-4 |
+| stiff / stiffer (fluid, equation of state) | stijf / stijver ("een stijvere vloeistof"; never "stug") | review finding | 8-962-problem-set-4 |
+| hint sheet; pure number; mean molecular weight; atomic mass constant; sign convention | het hintblad; een onbenoemd getal; het gemiddelde molecuulgewicht; de atomaire massaconstante; de tekenafspraak | | 8-962-problem-set-4 |
+| Killing vector field; time translation; force law; angular rates; inertia term | het Killingvectorveld; de tijdtranslatie; de krachtwet; hoeksnelheden; de traagheidsterm | | 8-962-problem-set-4 |
+| "the comparison" (as a step title) | "Het vergelijken" (avoids "de vergelijking", the equation) | | 8-962-problem-set-4 |
+| (the equation of motion) stays the same | "blijft ongewijzigd" (never "blijft behouden" on a page about conservation) | review finding | 8-962-problem-set-4 |
+| "(transcript of Lecture N, p. M)" on a set that cites several lectures | "(transcript van college N, pagina M)" | | 8-962-problem-set-4 |
