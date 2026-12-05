@@ -1,0 +1,43 @@
+Reviewer: Opus. Pair: content/year-4/8.09/8-09-problem-set-9.mdx / content-nl/year-4/8.09/8-09-problem-set-9.mdx.
+
+I first checked, part by part, that every Dutch statement still asks exactly what its box checks: 1(a) the reduced Navier–Stokes equation (choice), 1(b) symmetry and boundary conditions (choices), 1(c) $v_x(y)$, $p(y)$ and the surface speed in m/s; 2(a) $\dot w$ for $n$ even and odd; 2(b) $w(t)$ for the given start and the saddle directions; 2(c) the amplitude decay rate, the angular frequency and the slower overdamped rate; 2(d) $\kappa$, the angle to the $\theta$ axis in radians and in degrees for $q = 1$; 3(a) the divergence and the shrinking rate; 3(b) $x^2$, $z$ and the positive $x$; 3(c) $\lambda_+$, the two behaviour choices and the number; 4(a) $\dot v$ and the motion at $B = 9.6$; 4(b) the quadrupling value; 5(a) to 5(c) $r_c$, the type and the extra formula. All match the English in quantity, sign, unit and form. A script comparison of every `id`, `points`, `value`, `expr`, `vars`, `names`, `tolerance`, `calc`, `answer` and `mit` attribute found them identical; the only differences are `unit="1/tijd"` (twice, orchestrator decision). Choice order is unchanged in every Answer; decimal commas in choice texts ("B = 9,60") and tables follow the orchestrator's decision, points inside `$…$`. Hints, solutions and every mistake note are translated faithfully and still describe the same wrong answer. parity.py: OK. No em dashes, no control characters. Terms follow the term extract: "de vergelijking van Navier en Stokes", "de afschuifviscositeit / de volumeviscositeit", "het vrije oppervlak", "het zadelpunt", "de stabiele knoop", "de instabiele spiraal", "labiel" for unstable fixed points, "het inschakelverschijnsel", "de groeisnelheid", "de hooivorkbifurcatie", "de zadel-knoopbifurcatie", "de transkritische bifurcatie", "de normaalvorm", "het fasebeeld", "de Poincarédoorsnede", "de methode van Runge en Kutta", "de niveaulijn", "de berekening" for a run, "Controle" as Step title.
+
+spotcheck.py hits, judged: "viscositeit (shear viscosity)" is the bracket of the new term "(afschuif)viscositeit", not of "viscositeit", so fine; "s² (onze getallen)" and "Kies als controle (onze toevoeging)" are source/aside brackets, not term brackets; "positief (labiel)" and "negatief (stabiel)" are content brackets as in English; "de snelheid van het water aan zijn oppervlak" ("zijn" = het water) is correct; the label "Snelheid aan het oppervlak (m/s)" has a unit, not maths, as in English. The "(Lyapunov exponent)" bracket correctly skips the first use inside a bracketed aside in 4(c).
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Opgave 1(a), Step "Controle", "Zonder viscositeit gaat ze terug naar de vergelijking van Euler met zwaartekracht" | minor | "gaat terug naar" is a calque of "falls back to". | "Zonder viscositeit gaat ze over in de vergelijking van Euler met zwaartekracht" |
+| 2 | Opgave 1(b), second Hint, "Aan het vlak blijft het water eraan vastzitten." | minor | "Aan het vlak ... eraan" says the same thing twice. | "Het water blijft aan het vlak vastzitten." |
+| 3 | Opgave 2(c), mistake note of `1/q`, "De energie gaat als het kwadraat van de amplitude" | minor | "gaat als" is a calque of "goes as". | "De energie is evenredig met het kwadraat van de amplitude" |
+| 4 | Opgave 2(c), statement "die de nadering op late tijden bepaalt", mistake note "op late tijden blijft de langzaamste over", solution "dus op late tijden loopt het punt ..." | minor | "op late tijden" is a calque of "at late times". | "die de nadering na lange tijd bepaalt"; "na lange tijd blijft de langzaamste over"; "dus na lange tijd loopt het punt ..." |
+| 5 | Opgave 2(d), statement "bepaal de groeiende en de afnemende modus", mistake note of the `+` root, Step "De richtingen" | minor | TERMEN's main list has "growing mode: de groeiende mode" (and "de afnemende modes" in 8.902); "modus" is not used elsewhere on the Dutch pages. | "bepaal de groeiende en de afnemende mode (growing and decaying modes)"; "de afnemende mode ... De groeiende mode hoort bij ..."; "De groeiende mode ligt langs ..." |
+| 6 | Opgave 3, aside after 3(c), "Lorenz (afgestudeerd aan en hoogleraar bij MIT)" and "Het blad schrijft hem toe dat zijn werk de weersvoorspelling veranderde" | minor | Two prepositions sharing one object reads awkwardly; "iemand toeschrijven dat" is not idiomatic. | "Lorenz (oud-student en hoogleraar van MIT) ..."; "Volgens het blad heeft zijn werk de weersvoorspelling veranderd, en het blad merkt op dat hij het "vlindereffect" (butterfly effect) zijn naam gaf." |
+| 7 | Opgave 4, intro, "In de aantekeningen luidt de gedempte, aangedreven slinger, in dimensieloze eenheden," | minor | A pendulum does not "luiden"; an equation does. | "In de aantekeningen luidt de vergelijking van de gedempte, aangedreven slinger, in dimensieloze eenheden," |
+| 8 | Opgave 4, intro, "Je lost haar numeriek op." | minor | No feminine antecedent in reach ("de stroom" is masculine; the equation is not named in the sentence). | "Je lost deze vergelijking numeriek op." |
+| 9 | Opgave 4 intro "met $x$ vastgelegd op de stroboscooptijden" and 4(c) Step "Onze getallen", "op de stroboscooptijden" | minor | Moments in time take "bij", never "op" (STIJL §4). | "met $x$ vastgelegd bij de stroboscooptijden"; "bij de stroboscooptijden" |
+| 10 | Opgave 4(b), statement "periodeverdubbeling (period doubling), periodeverviervoudiging en minstens twee ..." | minor | First use of the subject term "periodeverviervoudiging" has no English bracket. | "periodeverdubbeling (period doubling), periodeverviervoudiging (period quadrupling) en minstens twee verschillende gevallen van chaos" |
+| 11 | Opgave 5, statement "of een hooivorkbifurcatie is, en zo ja, of die superkritisch (supercritical) of subkritisch (subcritical) is" | minor | After a three-way choice "zo ja" does not say which option it refers to; the English says "if pitchfork". | "of een hooivorkbifurcatie is, en bij een hooivorkbifurcatie of die superkritisch (supercritical) of subkritisch (subcritical) is" |
+| 12 | Opgave 5(b), Step "De figuren", "Voor $r < 0$ snijdt de U de nul twee keer, voor $r = 0$ raakt ze haar" | minor | "de nul ... haar" is unclear; the curve crosses the zero line. | "Voor $r < 0$ snijdt de U de nullijn twee keer, voor $r = 0$ raakt ze die, voor $r > 0$ blijft ze erboven ..." |
+
+Overall: a careful translation; every box still asks for exactly what it checks, all fixed attributes and choice orders are intact, and the physics of hints, solutions and mistake notes is unchanged. The findings are idiom and pronoun points, two term brackets/terms ("periodeverviervoudiging", "mode") and the "op/bij" rule for moments.
+
+Note on the English page: no maths as plain text in Formula labels, Step/Exercise titles or Answer labels; only the Formula label "Eigenvalues of a 2 × 2 system" has a plain "2 × 2" (a size, borderline; `$2 \times 2$` would be safe).
+
+## Resolution (2026-12-05, by the translator)
+
+1. Applied: "Zonder viscositeit gaat ze over in de vergelijking van Euler met zwaartekracht".
+2. Applied: "Het water blijft aan het vlak vastzitten."
+3. Applied: "De energie is evenredig met het kwadraat van de amplitude".
+4. Applied: "na lange tijd" in the statement of 2(c), the mistake note and the overdamped Step.
+5. Applied, with the orchestrator's term "mode" (not "modus"): "bepaal de groeiende en de afnemende mode (growing and decaying modes)"; "de afnemende mode ... De groeiende mode hoort bij ..."; "De groeiende mode ligt langs ...".
+6. Applied: "Lorenz (oud-student en hoogleraar van MIT)"; "Volgens het blad heeft zijn werk de weersvoorspelling veranderd, en het blad merkt op dat hij het "vlindereffect" (butterfly effect) zijn naam gaf."
+7. Applied: "In de aantekeningen luidt de vergelijking van de gedempte, aangedreven slinger, ...".
+8. Applied: "Je lost deze vergelijking numeriek op."
+9. Applied: "bij de stroboscooptijden" in the Opgave 4 intro and in 4(c) "Onze getallen" (the list of choices in the intro already had no "op").
+10. Applied: "periodeverviervoudiging (period quadrupling)" at its first use in 4(b).
+11. Applied: "en bij een hooivorkbifurcatie of die superkritisch (supercritical) of subkritisch (subcritical) is".
+12. Applied: "Voor $r < 0$ snijdt de U de nullijn twee keer, voor $r = 0$ raakt ze die, ...".
+
+English note: "2 × 2" stays (orchestrator decision).
+
+parity.py: OK. No control characters, no em dashes. translatedFrom "01a67a7ab096" (unchanged, equals nl:hash). status: draft.

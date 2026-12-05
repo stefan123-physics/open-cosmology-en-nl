@@ -1,0 +1,1026 @@
+---
+translatedFrom: "01a67a7ab096"
+status: reviewed
+title: "Opgavenset 9: een laag die langs een helling stroomt, vaste punten van een gedempte slinger, de vergelijkingen van Lorenz, een chaotische schakeling en drie bifurcaties"
+summary: "Vijf opgaven, één over viskeuze fluïda (viscous fluids) en vier over chaos. Los de vergelijking van Navier en Stokes (Navier-Stokes equation) op voor een laag water die langs een helling naar beneden stroomt. Lineariseer een gedempte slinger (damped pendulum) rond zijn vaste punten (fixed points) en volg de beweging in de buurt van elk punt. Laat zien dat de vergelijkingen van Lorenz (Lorenz equations) volumes in de faseruimte (phase space) laten krimpen, en bestudeer hun vaste punt in de oorsprong. Onderzoek numeriek een aangedreven schakeling met een niet-lineaire condensator (nonlinear capacitor). Bepaal en benoem de bifurcaties (bifurcations) van drie eendimensionale stromingen (flows)."
+---
+
+Deze set oefent het einde van het hoofdstuk over fluïda en het begin van het hoofdstuk over chaos. Opgave 1 gebruikt [de vergelijking van Navier en Stokes en haar randvoorwaarden](/courses/8-09/viscous-fluid-equations) (paragraaf 6.6) en de [stationaire stromingen tussen platen en in buizen](/courses/8-09/viscous-pipe-flow-reynolds) (paragraaf 6.7). Opgaven 2 tot 4 gebruiken [faseruimte, vaste punten en Poincarédoorsneden](/courses/8-09/chaos-phase-space-poincare-sections) (paragraaf 7.1) en [vaste punten in twee dimensies](/courses/8-09/fixed-points-two-dimensions) (paragraaf 7.3); Opgave 3 gaat over [de vergelijkingen van Lorenz](/courses/8-09/strange-attractors-fractals-turbulence) (paragraaf 7.6). Opgave 5 gebruikt [bifurcaties in één dimensie](/courses/8-09/one-dimensional-bifurcations) (paragraaf 7.2). De opgaven volgen Problem Set 9 van MIT, in onze eigen woorden en in de volgorde van MIT. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf.
+
+Een paar dingen om te weten over de bron. Het blad heeft gedrukte paginanummers; de opgaven staan op pagina 2 tot 5, hieronder geciteerd als "p. 2" enzovoort. De aantekeningen worden geciteerd met hun gedrukte pagina en vergelijkingsnummer. De leeslijst van het blad (een leerboek over fluïda en hoofdstukken uit twee boeken over chaos) is weggelaten. Het blad heeft twee afbeeldingen: een figuur van de hellende laag water (Image by MIT OpenCourseWare) en een afbeelding van de attractor van Lorenz; geen van beide wordt hier overgenomen, en de opzet van Opgave 1 wordt in plaats daarvan in woorden beschreven. Opgave 4 op het blad vraagt je de Mathematica-democode van MIT voor de gedempte, aangedreven slinger (damped driven pendulum) aan te passen; hier mag je elk hulpmiddel gebruiken dat differentiaalvergelijkingen oplost, en onze eigen getallen zijn berekend met SciPy van Python. Opgave 1 schrijft de druk als $p$, zoals het blad doet (de aantekeningen gebruiken een hoofdletter P). In Opgave 2 schrijft het blad $w$ voor de hoeksnelheid (angular velocity), die de aantekeningen $\omega$ noemen; deze pagina houdt de $w$ van het blad aan. In Opgave 4 schrijft het blad de aandrijffrequentie (drive frequency) ook met een $w$; deze pagina schrijft $\omega_D$, zoals de aantekeningen doen.
+
+Sommige keuzes zijn van ons, elk gemarkeerd waar ze staan:
+
+- in Opgave 1 de assen ($x$ de helling af, $y$ omhoog vanaf het vlak, $z$ dwars erop), dat de lucht alleen haar druk op het water uitoefent, en de getallen van het laatste onderdeel;
+- in Opgave 2 de letter $\psi$ voor de afstand tot een vast punt;
+- in Opgave 4 het beginpunt $x = \dot x = 0$ bij $t = 0$, de stroboscooptijden $t = 2\pi k/\omega_D$, en de waarden van $B$ waarnaar de vakken vragen;
+- de verdeling van de punten van elke opgave over haar onderdelen.
+
+Sommige vakken zijn onze toevoegingen, elk gemarkeerd waar ze staan: de snelheid aan het oppervlak van een waterlaag in Opgave 1(c), de beweging vanuit een gegeven begin in Opgave 2(b), de afnamesnelheden (decay rates) en de frequentie in Opgave 2(c), het getal in Opgave 2(d), de getallen voor de parameters van Lorenz in Opgave 3, de vragen over onze eigen berekende resultaten in Opgave 4, en de formulevakken in Opgave 5.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie die ernaast staat, in de eenheid die de vraag noemt. Een formulevak neemt gewone tekst aan, bijvoorbeeld `g*sin(theta)/nu`, en accepteert elke juiste schrijfwijze van het antwoord. Het behandelt zijn letters als onafhankelijk, dus elke vraag zegt welke letters je typt: bijvoorbeeld `theta` voor $\theta$, `nu` voor $\nu$, `rho` voor $\rho$, `psi` voor $\psi$, `sigma` voor $\sigma$, `qc` voor $q_c$, `phi` voor $\varphi$.
+
+Geef een getalantwoord in 3 significante cijfers (significant figures) en reken in tussenstappen met 4; een antwoord met maar 2 significante cijfers wordt misschien geaccepteerd, misschien niet. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+De punten per opgave zijn die van MIT. MIT verdeelt ze over de onderdelen van Opgaven 1 tot 4 en geeft elk geval van Opgave 5 vier punten; de verdeling van die vier punten over de vakken van een geval is van ons. Een aantal onderdelen vraagt je iets te laten zien of te schetsen. Die onderdelen hebben geen vak, of maar een klein vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De opgaven over chaos gebruiken de taal van paragraaf 7.1. Een stelsel eerste-ordevergelijkingen (first-order equations) $\dot{\vec x} = \vec f(\vec x)$ is een stroming in de faseruimte. Een volume van beginpunten verandert met een snelheid die bepaald wordt door de divergentie (divergence) van $\vec f$:
+
+<Formula label="De veranderingssnelheid van een volume in de faseruimte" tex="\dot V = \int dV\,\nabla\cdot\vec f" cite="reading2" at="Section 7.1.2, eq. (7.11), p. 145" />
+
+Een vast punt $\vec x^\star$ heeft $\vec f(\vec x^\star) = 0$. In de buurt ervan voldoet $\vec\eta = \vec x - \vec x^\star$ aan een lineair stelsel, waarvan de oplossingen groeien of afnemen als $e^{\lambda t}$, met $\lambda$ een eigenwaarde (eigenvalue) van zijn matrix. In twee dimensies volgen de eigenwaarden uit het spoor (trace) $\tau$ en de determinant $\Delta$ van de matrix:
+
+<Formula label="Eigenwaarden van een 2 × 2-stelsel" tex="\lambda_\pm = \frac{\tau \pm \sqrt{\tau^2 - 4\Delta}}{2}" cite="reading2" at="Section 7.3.1, eqs. (7.42) and (7.43), p. 166" />
+
+Een punt boven een grootheid is $d/dt$.
+
+## Opgave 1
+
+<Exercise id="p1" title="Viskeuze stroming op een hellend vlak" points={10} mit="Problem 1">
+
+Een laag water met constante diepte $h$ stroomt langs een zeer groot vlak dat onder een hoek $\theta$ met de horizontaal helt. Het water heeft dichtheid $\rho$ en kinematische viscositeit (kinematic viscosity) $\nu$. De stroming is stationair (steady), onsamendrukbaar (incompressible) en laminair (laminar), en de zwaartekracht drijft haar aan. Boven het water is lucht met druk $p_\text{atm}$. Neem $x$ langs het vlak, de helling af wijzend, $y$ loodrecht op het vlak, met $y = 0$ op het vlak en $y = h$ aan het vrije oppervlak (open surface), en $z$ dwars op de helling (onze keuze van assen; de figuur van het blad heeft $x$ de helling af). De valversnelling $\vec g$ heeft dan de componenten $g\sin\theta$ langs $x$ en $-g\cos\theta$ langs $y$.
+
+<Part label="a" points={2}>
+
+Welke vorm van de vergelijking van Navier en Stokes past bij deze opgave? Kies haar in het vak.
+
+<Hint>
+
+Begin met de algemene vergelijking van de aantekeningen en streep weg wat je in deze opgave mag weglaten: verandert er iets met de tijd, wordt de stroming samengedrukt, werkt er een kracht op elk stukje water?
+
+</Hint>
+
+<Answer id="p1a-ns" label="De vergelijking voor deze stroming is:" choices={["∂v/∂t + (v·∇)v = −∇p/ρ + ν∇²v", "(v·∇)v = −∇p/ρ + ν∇²v + g", "(v·∇)v = −∇p/ρ + g", "(v·∇)v = −∇p/ρ − ν∇²v + g"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Neem de vergelijking van Navier en Stokes met een uitwendige kracht en houd alleen over wat deze stroming nodig heeft.
+
+<Step title="De algemene vergelijking">
+
+Met een krachtdichtheid (force density) $\vec f$ schrijven de aantekeningen
+
+<Formula label="De vergelijking van Navier en Stokes" tex="\frac{\partial\vec v}{\partial t} + (\vec v\cdot\nabla)\vec v + \frac{\nabla p}{\rho} - \frac{\eta}{\rho}\nabla^2\vec v - \frac{1}{\rho}\Big(\zeta + \frac{\eta}{3}\Big)\nabla(\nabla\cdot\vec v) = \frac{\vec f}{\rho}" cite="reading1" at="Section 6.6, eq. (6.112), p. 128" />
+
+met $\eta = \rho\nu$ de (afschuif)viscositeit (shear viscosity) en $\zeta$ de volumeviscositeit (bulk viscosity).
+
+</Step>
+
+<Step title="Wat deze stroming toelaat">
+
+De stroming is stationair, dus $\partial\vec v/\partial t = 0$. Ze is onsamendrukbaar, dus $\nabla\cdot\vec v = 0$ en de term met de volumeviscositeit valt weg, zoals in vergelijking (6.113) van de aantekeningen (pagina 129). De kracht is de zwaartekracht, $\vec f = \rho\vec g$. Wat overblijft is
+
+<Formula label="Opgave 1(a): de vergelijking voor de laag" tex="(\vec v\cdot\nabla)\vec v = -\frac{\nabla p}{\rho} + \nu\nabla^2\vec v + \vec g, \qquad \nabla\cdot\vec v = 0" cite="mit" at="Problem 1(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Elke term heeft de eenheid van een versnelling: $\nu\nabla^2\vec v$ is (m²/s)(m/s)/m² = m/s². Zonder viscositeit gaat ze over in de vergelijking van Euler met zwaartekracht; zonder zwaartekracht is het de vergelijking die de aantekeningen voor buizen gebruiken, vergelijking (6.120) (pagina 130).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Wat zegt de symmetrie over de snelheid $\vec v$ en de druk $p$? Kies het in het eerste vak. Kies daarna in het tweede vak de randvoorwaarden (boundary conditions) voor $x̂\cdot\vec v = v_x$ aan het vlak en aan het vrije oppervlak.
+
+<Hint>
+
+Het vlak is onbegrensd en de diepte is overal dezelfde. Van welke coördinaten kan de stroming dan afhangen? Gebruik daarna $\nabla\cdot\vec v = 0$ voor de component $v_y$.
+
+</Hint>
+
+<Hint>
+
+Het water blijft aan het vlak vastzitten. Aan het vrije oppervlak moet de kracht op het water passen bij wat de lucht kan uitoefenen; lucht in rust oefent haar druk uit en niets langs het oppervlak (onze keuze).
+
+</Hint>
+
+<Answer id="p1b-sym" label="De symmetrie geeft:" choices={["v = vₓ(x, y) x̂ en p = p(x, y)", "v = vₓ(y) x̂ + v_y(y) ŷ en p = p(y)", "v = vₓ(y) x̂ en p = p(y)", "v = vₓ(y) x̂, p constant"]} answer={2} />
+
+<Answer id="p1b-bc" label="De randvoorwaarden zijn:" choices={["vₓ = 0 bij y = 0 en ∂vₓ/∂y = 0 bij y = h", "vₓ = 0 bij y = 0 en bij y = h", "∂vₓ/∂y = 0 bij y = 0 en vₓ = 0 bij y = h", "vₓ = 0 bij y = 0 en helemaal geen voorwaarde bij y = h"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Niets verandert langs de helling of dwars erop, dus de stroming kan alleen afhangen van de afstand tot het vlak. Onsamendrukbaarheid en het vlak leggen dan de richting van de stroming vast.
+
+<Step title="De snelheid">
+
+Het hele plaatje verschuiven langs $x$ of $z$ verandert niets, dus $\vec v$ en $p$ hangen alleen van $y$ af. Dan is $\nabla\cdot\vec v = dv_y/dy = 0$, dus $v_y$ is op elke hoogte hetzelfde; het is nul aan het vlak, waar water niet doorheen kan, dus $v_y = 0$ overal. Niets duwt het water dwars op de helling, en de spiegelsymmetrie $z \to -z$ verbiedt een $v_z$. Dus $\vec v = v_x(y)\,\hat x$. De convectieve term (convective term) valt dan weg, $(\vec v\cdot\nabla)\vec v = v_x\,\partial\vec v/\partial x = 0$, zoals voor de platen in de aantekeningen (vergelijking (6.121), pagina 131).
+
+</Step>
+
+<Step title="De druk">
+
+Dezelfde symmetrie maakt $p = p(y)$. (Een druk die langs $x$ veranderde, zou ook de voorwaarde $p = p_\text{atm}$ schenden, die langs het hele vrije oppervlak geldt.)
+
+</Step>
+
+<Step title="Randvoorwaarden">
+
+Een viskeus fluïdum blijft aan een wand vastzitten: $\vec v = \vec v_\text{wall}$ (aantekeningen, paragraaf 6.6, pagina 129). Het vlak is in rust, dus $v_x = 0$ bij $y = 0$. De kracht per oppervlakte-eenheid op een oppervlak met normaal $\hat n$ is
+
+<Formula label="Kracht per oppervlakte-eenheid op een oppervlak" tex="F_i = -p\,n_i + \sigma_{ij}n_j" cite="reading1" at="Section 6.6, eq. (6.117), p. 129" />
+
+Aan het vrije oppervlak is $\hat n = \hat y$, en het tangentiële deel is $\sigma_{xy} = \eta\,(\partial v_x/\partial y + \partial v_y/\partial x) = \eta\,dv_x/dy$. De lucht oefent geen tangentiële kracht uit (onze keuze), dus
+
+<Formula label="Opgave 1(b): de randvoorwaarden" tex="v_x = 0 \text{ bij } y = 0, \qquad \frac{dv_x}{dy} = 0 \text{ en } p = p_\text{atm} \text{ bij } y = h" cite="mit" at="Problem 1(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Drie voorwaarden voor één tweede-ordevergelijking (voor $v_x$) en één eerste-ordevergelijking (voor $p$): precies zoveel als de oplossing in (c) nodig heeft. Zou je in plaats daarvan $v_x = 0$ bij $y = h$ eisen, dan behandel je de lucht als een tweede wand, en dat is de stroming tussen twee platen van vergelijking (6.125).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Los de vergelijking op om $\vec v$ en $p$ in het water te vinden. Typ $v_x(y)$ met `g`, `theta`, `nu`, `h` en `y`, en $p(y)$ met `patm`, `rho`, `g`, `theta`, `h` en `y`. Neem daarna (onze toevoeging) een laag van $h = 0.50$ mm diep op een vlak dat helt onder $\theta = 10°$, met $\nu = 1.0\times10^{-6}$ m²/s (water bij ongeveer kamertemperatuur) en $g = 9.81$ m/s² (onze getallen), en geef de snelheid van het water aan zijn oppervlak in m/s.
+
+<Hint>
+
+Splits de vergelijking van (a) in haar $x$- en $y$-component. De ene geeft alleen $p(y)$; de andere geeft een tweede afgeleide van $v_x$.
+
+</Hint>
+
+<Hint>
+
+Integreer $d^2v_x/dy^2 = \text{constante}$ twee keer en leg de twee constanten vast met de twee voorwaarden voor $v_x$ uit (b).
+
+</Hint>
+
+<Answer id="p1c-v" label="$v_x(y) =$" expr="g*sin(theta)*y*(2*h - y)/(2*nu)"
+  vars={{ g: [9, 10], theta: [0.1, 0.6], nu: [0.5, 2], h: [1, 2], y: [0.1, 0.9] }} names={{ theta: "\\theta", nu: "\\nu" }}
+  mistakes={[
+    { expr: "g*sin(theta)*y*(h - y)/(2*nu)", hint: "Dit is nul aan het vrije oppervlak en ook aan het vlak: het behandelt de lucht als een tweede wand. De lucht oefent geen schuifspanning uit, dus bij y = h is de helling dvₓ/dy nul, niet de snelheid." },
+    { expr: "g*cos(theta)*y*(2*h - y)/(2*nu)", hint: "Dit drijft de stroming aan met g cos θ, het deel van de zwaartekracht dat het water tegen het vlak drukt. Het deel langs de helling is g sin θ." }
+  ]} />
+
+<Answer id="p1c-p" label="$p(y) =$" expr="patm + rho*g*cos(theta)*(h - y)"
+  vars={{ patm: [0.9, 1.1], rho: [0.5, 2], g: [9, 10], theta: [0.1, 0.6], h: [1, 2], y: [0.1, 0.9] }} names={{ patm: "p_\\text{atm}", rho: "\\rho", theta: "\\theta" }}
+  mistakes={[
+    { expr: "patm + rho*g*(h - y)", hint: "Dit is de druk onder een horizontaal oppervlak. Alleen het deel van de zwaartekracht loodrecht op het vlak, g cos θ, wordt door de druk gedragen." },
+    { expr: "patm - rho*g*cos(theta)*(h - y)", hint: "Controleer het teken: de druk neemt toe met de diepte onder het oppervlak, dus hij is het grootst aan het vlak." }
+  ]} />
+
+<Answer id="p1c-us" label="Snelheid aan het oppervlak (m/s):" value="0.213" unit="m/s" tolerance="1%" calc="p1c-us" />
+
+<Solution>
+
+**Het idee.** Met $\vec v = v_x(y)\hat x$ en $p = p(y)$ wordt de vergelijking twee gewone differentiaalvergelijkingen, één voor elke component.
+
+<Step title="De twee componenten">
+
+In de $y$-component is geen snelheidsterm meer over: $0 = -\frac{1}{\rho}\frac{dp}{dy} - g\cos\theta$. De $x$-component heeft geen drukterm, omdat $p$ niet van $x$ afhangt: $0 = \nu\frac{d^2v_x}{dy^2} + g\sin\theta$. De zwaartekracht langs de helling wordt in evenwicht gehouden door viskeuze wrijving, zoals de drukval in een buis (vergelijking (6.123), pagina 131).
+
+</Step>
+
+<Step title="De druk">
+
+Integreren vanaf het oppervlak naar beneden, met $p(h) = p_\text{atm}$:
+
+<Formula label="Opgave 1(c): de druk" tex="p(y) = p_\text{atm} + \rho g\cos\theta\,(h - y)" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De snelheid">
+
+Twee keer integreren geeft $v_x = -\frac{g\sin\theta}{2\nu}y^2 + Cy + D$. Het vlak geeft $D = 0$; het vrije oppervlak geeft $-\frac{g\sin\theta}{\nu}h + C = 0$. Dus
+
+<Formula label="Opgave 1(c): de snelheid" tex="\vec v = \frac{g\sin\theta}{2\nu}\,y(2h - y)\,\hat x" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+een halve parabool, met de grootste snelheid aan het vrije oppervlak.
+
+</Step>
+
+<Step title="De getallen">
+
+Bij $y = h$ is de snelheid $g\sin\theta\,h^2/(2\nu) = 9.81 \times 0.1736 \times (0.50\times10^{-3})^2/(2.0\times10^{-6}) = 0.213$ m/s.
+
+</Step>
+
+<Step title="Controle">
+
+Eenheden: $g h^2/\nu$ is (m/s²)(m²)/(m²/s) = m/s. Het profiel is de helft van het profiel tussen twee platen van vergelijking (6.125) voor platen op afstand $2h$, met het vrije oppervlak op de middellijn, waar ook de stroming tussen twee platen geen schuifspanning heeft. De stroming stopt als het vlak horizontaal is ($\theta = 0$), en de druk aan het vlak, $p_\text{atm} + \rho gh\cos\theta$, is het gewicht per oppervlakte-eenheid van de waterkolom die op het vlak drukt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Gedempte niet-lineaire oscillator" points={15} mit="Problem 2">
+
+Een gedempte slinger voldoet, in dimensieloze eenheden, aan
+
+<Formula label="De gedempte niet-lineaire oscillator" tex="\dot\theta = w, \qquad \dot w = -\frac{1}{q}\,w - \sin\theta" cite="mit" at="Problem 2, p. 2" />
+
+waarin de kwaliteitsfactor (quality factor) $q$ positief is. Zijn vaste punten hebben $w = 0$ en $\theta = n\pi$, met $n$ een willekeurig geheel getal. Schrijf in de buurt van een vast punt $\theta = n\pi + \psi$ (onze letter), met $\psi$ klein.
+
+<Part label="a" points={2}>
+
+Ontwikkel de niet-lineaire term rond een vast punt om lineaire vergelijkingen voor $\psi$ en $w$ te krijgen. Typ $\dot w$ in de buurt van een vast punt met $n$ even, en in de buurt van een vast punt met $n$ oneven, met `w`, `psi` en `q`.
+
+<Hint>
+
+$\sin(n\pi + \psi) = \sin(n\pi)\cos\psi + \cos(n\pi)\sin\psi$. Wat is $\cos(n\pi)$?
+
+</Hint>
+
+<Answer id="p2a-even" label="$n$ even: $\dot w =$" expr="-w/q - psi"
+  vars={{ w: [-1, 1], psi: [0.1, 1], q: [0.5, 5] }} names={{ psi: "\\psi" }}
+  mistakes={[
+    { expr: "-w/q + psi", hint: "Dit is de vergelijking in de buurt van het hoogste punt (n oneven). Onderaan is cos(nπ) = +1 en trekt de kracht ψ terug." }
+  ]} />
+
+<Answer id="p2a-odd" label="$n$ oneven: $\dot w =$" expr="-w/q + psi"
+  vars={{ w: [-1, 1], psi: [0.1, 1], q: [0.5, 5] }} names={{ psi: "\\psi" }}
+  mistakes={[
+    { expr: "-w/q - psi", hint: "Dit is de vergelijking in de buurt van het laagste punt (n even). Voor n oneven is cos(nπ) = −1, dus het teken van de ψ-term klapt om." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Alleen $\sin\theta$ is niet-lineair; vervang die door haar eerste-ordeontwikkeling rond $n\pi$.
+
+<Step title="De ontwikkeling">
+
+$\sin(n\pi + \psi) = (-1)^n\sin\psi \approx (-1)^n\psi$. De vergelijking $\dot\theta = w$ is al lineair en wordt $\dot\psi = w$. Dus
+
+<Formula label="Opgave 2(a): de lineaire vergelijkingen" tex="\dot\psi = w, \qquad \dot w = -\frac{1}{q}\,w - (-1)^n\,\psi" cite="mit" at="Problem 2(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+De matrix van het stelsel is $\begin{pmatrix} 0 & 1 \\ -(-1)^n & -1/q\end{pmatrix}$, met spoor $\tau = -1/q$ en determinant $\Delta = (-1)^n$. Voor $n$ even is $\Delta > 0$ en $\tau < 0$, de tekens van een stabiel punt; voor $n$ oneven is $\Delta < 0$, het teken van een zadelpunt (saddle), zoals in de aantekeningen (paragraaf 7.3.1, pagina's 166–168). Dit is de slinger die naar beneden hangt en die rechtop staat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Neem $q = \infty$ (geen demping). In de buurt van de vaste punten met $n$ even is de beweging een trilling, een ellips in de faseruimte; bij die met $n$ oneven is het vaste punt een zadelpunt. Los je vergelijkingen uit (a) in beide gevallen op. Typ als voorbeeld (onze toevoeging) $w(t)$ in de buurt van een even vast punt voor het begin $\psi(0) = \psi_0$, $w(0) = 0$, met `psi0` en `t`. Zoek voor het zadelpunt de richtingen in de faseruimte $(w, \theta)$ waarlangs een oplossing zuiver groeit of zuiver afneemt, en kies ze in het tweede vak.
+
+<Hint>
+
+Voor $n$ even combineren de twee vergelijkingen tot $\ddot\psi = -\psi$. Voor $n$ oneven combineren ze tot $\ddot\psi = +\psi$: probeer $e^{t}$ en $e^{-t}$.
+
+</Hint>
+
+<Hint>
+
+Voor een zuivere exponentiële functie $\psi = Ce^{\lambda t}$ geeft de eerste vergelijking $w = \lambda\psi$. Dat is een rechte lijn door het vaste punt.
+
+</Hint>
+
+<Answer id="p2b-w" label="$w(t) =$" expr="-psi0*sin(t)"
+  vars={{ psi0: [0.05, 0.5], t: [0.1, 3] }} names={{ psi0: "\\psi_0" }}
+  mistakes={[
+    { expr: "psi0*sin(t)", hint: "Controleer het teken: als de slinger in rust aan de positieve kant begint, zwaait hij eerst terug naar ψ = 0, dus w is eerst negatief." }
+  ]} />
+
+<Answer id="p2b-dir" label="In de buurt van het zadelpunt:" choices={["groeit ze langs w = −ψ en neemt ze af langs w = ψ", "groeit ze langs de θ-as en neemt ze af langs de w-as", "groeit ze langs w = ψ en neemt ze af langs w = −ψ", "groeit ze langs w = 2ψ en neemt ze af langs w = −ψ/2"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Zonder demping zijn beide gevallen tweede-ordevergelijkingen met constante coëfficiënten; hun oplossingen zijn sinussen en cosinussen of reële exponentiële functies.
+
+<Step title="Onderaan: trillingen">
+
+Voor $n$ even is $\ddot\psi = \dot w = -\psi$, dus $\psi = A\cos(t + \delta)$ en $w = \dot\psi = -A\sin(t + \delta)$, met $A$ en $\delta$ bepaald door het begin. Dan is $\psi^2 + w^2 = A^2$: een gesloten kromme rond het vaste punt, een cirkel in deze eenheden en een ellips zodra de twee assen op verschillende schalen worden getekend. Voor $\psi(0) = \psi_0$, $w(0) = 0$: $A = \psi_0$, $\delta = 0$, dus $w = -\psi_0\sin t$.
+
+</Step>
+
+<Step title="Bovenaan: een zadelpunt">
+
+Voor $n$ oneven is $\ddot\psi = +\psi$, dus
+
+<Formula label="Opgave 2(b): in de buurt van het zadelpunt" tex="\psi = C_+e^{t} + C_-e^{-t}, \qquad w = \dot\psi = C_+e^{t} - C_-e^{-t}" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+De zuiver groeiende oplossing ($C_- = 0$) heeft $w = \psi$, de lijn onder 45° tussen de $w$-as en de $\theta$-as. De zuiver afnemende ($C_+ = 0$) heeft $w = -\psi$, de lijn onder 45° de andere kant op.
+
+</Step>
+
+<Step title="Controle">
+
+Beide zijn wat behoud van energie voorspelt: met $q = \infty$ is de energie $\frac12 w^2 - \cos\theta$ behouden, en in de buurt van het hoogste punt is ze $\frac12(w^2 - \psi^2) + 1$, waarvan de niveaulijnen (level curves) hyperbolen zijn met de asymptoten $w = \pm\psi$. De afnemende richting $w = -\psi$ is de slinger die omhoog zwaait naar het hoogste punt, net snel genoeg om daar stil te komen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Laat de demping nu eindig zijn, $q > 0$. De vaste punten met $n$ even zijn attractoren (attractors). Zoek de oplossingen in hun buurt voor $q > 1/2$, ondergedempt (underdamped), en $q < 1/2$, overgedempt (overdamped), en schets voor elk geval een baan in de faseruimte. Typ voor $q > 1/2$ (onze toevoegingen) de snelheid waarmee de amplitude afneemt en de hoekfrequentie van de trilling, met `q`. Typ voor $q < 1/2$ (onze toevoeging) de langzaamste van de twee afnamesnelheden, die de nadering na lange tijd bepaalt.
+
+<Hint>
+
+Vul $\psi = e^{\lambda t}$ in in $\ddot\psi + \dot\psi/q + \psi = 0$ en los de vierkantsvergelijking voor $\lambda$ op.
+
+</Hint>
+
+<Hint>
+
+De twee gevallen zijn de twee tekens van $1/(4q^2) - 1$ onder de wortel.
+
+</Hint>
+
+<Answer id="p2c-decay" label="$q > 1/2$, afnamesnelheid van de amplitude:" expr="1/(2*q)"
+  vars={{ q: [0.6, 5] }}
+  mistakes={[
+    { expr: "1/q", hint: "Dit is de snelheid waarmee de energie afneemt. De energie is evenredig met het kwadraat van de amplitude, dus de amplitude neemt half zo snel af." }
+  ]} />
+
+<Answer id="p2c-freq" label="$q > 1/2$, hoekfrequentie:" expr="sqrt(1 - 1/(4*q^2))"
+  vars={{ q: [0.6, 5] }}
+  mistakes={[
+    { expr: "1", hint: "Dit is de frequentie zonder demping. Demping maakt de trilling iets langzamer." },
+    { expr: "sqrt(1 + 1/(4*q^2))", hint: "Controleer het teken onder de wortel: de discriminant van de vierkantsvergelijking is 1/q² − 4, dus onder de wortel staat 1 − 1/(4q²)." }
+  ]} />
+
+<Answer id="p2c-slow" label="$q < 1/2$, langzaamste afnamesnelheid:" expr="1/(2*q) - sqrt(1/(4*q^2) - 1)"
+  vars={{ q: [0.1, 0.45] }}
+  mistakes={[
+    { expr: "1/(2*q) + sqrt(1/(4*q^2) - 1)", hint: "Dit is de snelste van de twee afnamesnelheden. Haar deel van de beweging valt het eerst weg; na lange tijd blijft de langzaamste over." },
+    { expr: "1/(2*q)", hint: "Dit is de afnamesnelheid van het ondergedempte geval. Voor q < 1/2 is de wortel reëel en splitst ze die in twee snelheden." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In de buurt van een attractor is de lineaire vergelijking die van de gedempte harmonische oscillator (damped harmonic oscillator), $\ddot\psi + \dot\psi/q + \psi = 0$, waarvan de oplossingen exponentiële functies $e^{\lambda t}$ zijn.
+
+<Step title="De snelheden">
+
+$\lambda^2 + \lambda/q + 1 = 0$ geeft
+
+<Formula label="Opgave 2(c): de eigenwaarden in de buurt van een attractor" tex="\lambda_\pm = -\frac{1}{2q} \pm \sqrt{\frac{1}{4q^2} - 1}" cite="mit" at="Problem 2(c), p. 3 (our own solution)" />
+
+de eigenwaarden van de matrix van (a) met $\tau = -1/q$, $\Delta = 1$.
+
+</Step>
+
+<Step title="Ondergedempt, $q > 1/2$">
+
+De wortel is imaginair. Met $\Omega_q = \sqrt{1 - 1/(4q^2)}$:
+
+<Formula label="Opgave 2(c): de ondergedempte oplossing" tex="\psi = A\,e^{-t/(2q)}\cos(\Omega_q t + \delta), \qquad w = \dot\psi" cite="mit" at="Problem 2(c), p. 3 (our own solution)" />
+
+De amplitude neemt af met de snelheid $1/(2q)$ en de hoek draait met $\Omega_q$: in de faseruimte draait het punt in een spiraal naar het vaste punt, met de klok mee als $\psi$ horizontaal en $w$ verticaal wordt uitgezet. Dit is het inschakelverschijnsel (transient) van vergelijking (7.16) van de aantekeningen (pagina 148).
+
+</Step>
+
+<Step title="Overgedempt, $q < 1/2$">
+
+Beide wortels zijn reëel en negatief. Met $s_\pm = \frac{1}{2q} \pm \sqrt{\frac{1}{4q^2} - 1}$ is $\psi = C_1e^{-s_-t} + C_2e^{-s_+t}$. Het snelle deel $e^{-s_+t}$ valt het eerst weg, dus na lange tijd loopt het punt rechtstreeks het vaste punt in langs de langzame richting $w = -s_-\psi$, zonder eromheen te draaien: een stabiele knoop (stable node).
+
+</Step>
+
+<Step title="Controle">
+
+Bij $q = 1/2$ komen de twee gevallen samen, bij kritische demping (critical damping): $\Omega_q = 0$ en $s_+ = s_- = 1$. Voor $q \to \infty$ gaat de afnamesnelheid naar nul en $\Omega_q \to 1$, de trilling van (b). Voor $q = 0.2$: $s_\pm = 2.5 \pm \sqrt{5.25}$, dat wil zeggen $0.209$ en $4.79$, met product 1 en som $1/q = 5$, zoals de vierkantsvergelijking eist.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Zoek de oplossing in de buurt van een zadelpunt (met demping) en bepaal de groeiende en de afnemende mode (growing and decaying modes). Typ de groeisnelheid (growth rate) $\kappa > 0$ (de $\kappa$ in $e^{\kappa t}$), en de hoek in radialen tussen de richting van een zuiver groeiende oplossing en de $\theta$-as, beide met `q`. Geef daarna (onze toevoeging) die hoek in graden voor $q = 1$.
+
+<Hint>
+
+In de buurt van $n$ oneven is de vergelijking $\ddot\psi + \dot\psi/q - \psi = 0$. De vierkantsvergelijking voor $\lambda$ heeft nu één positieve en één negatieve wortel.
+
+</Hint>
+
+<Hint>
+
+Op een zuiver groeiende oplossing is $\psi = Ce^{\kappa t}$. De eerste vergelijking van (a) legt dan de verhouding $w/\psi$ vast, de helling van een rechte lijn door het vaste punt.
+
+</Hint>
+
+<Answer id="p2d-kappa" label="$\kappa =$" expr="sqrt(1 + 1/(4*q^2)) - 1/(2*q)"
+  vars={{ q: [0.2, 5] }}
+  mistakes={[
+    { expr: "sqrt(1 + 1/(4*q^2)) + 1/(2*q)", hint: "Dit is de afnamesnelheid van de afnemende mode, de grootte van de negatieve wortel. De groeiende mode hoort bij de positieve wortel." },
+    { expr: "1", hint: "Dit is de snelheid zonder demping. Demping vertraagt de val weg van het hoogste punt." }
+  ]} />
+
+<Answer id="p2d-angle" label="Hoek met de $\theta$-as (rad):" expr="atan(sqrt(1 + 1/(4*q^2)) - 1/(2*q))"
+  vars={{ q: [0.2, 5] }}
+  mistakes={[
+    { expr: "atan(1/(sqrt(1 + 1/(4*q^2)) - 1/(2*q)))", hint: "Dit is de hoek met de w-as. De hoek met de θ-as heeft als tangens w/ψ = κ." }
+  ]} />
+
+<Answer id="p2d-deg" label="Hoek voor $q = 1$ (graden):" value="31.7" unit="°" tolerance="1%" calc="p2d-deg" />
+
+<Solution>
+
+**Het idee.** In de buurt van het hoogste punt heeft het lineaire stelsel eigenwaarden met tegengesteld teken. Bij elke eigenwaarde hoort een oplossing langs een rechte lijn door het vaste punt, $w = \lambda\psi$.
+
+<Step title="De snelheden">
+
+$\lambda^2 + \lambda/q - 1 = 0$ ($\tau = -1/q$, $\Delta = -1$) geeft
+
+<Formula label="Opgave 2(d): de eigenwaarden in de buurt van een zadelpunt" tex="\lambda_\pm = -\frac{1}{2q} \pm \sqrt{\frac{1}{4q^2} + 1}, \qquad \kappa = \lambda_+ = \sqrt{1 + \frac{1}{4q^2}} - \frac{1}{2q}" cite="mit" at="Problem 2(d), p. 3 (our own solution)" />
+
+De wortel is altijd reëel en groter dan $1/(2q)$, dus $\lambda_+ > 0$ groeit en $\lambda_- < 0$ neemt af, wat $q$ ook is.
+
+</Step>
+
+<Step title="De richtingen">
+
+De oplossing is $\psi = C_+e^{\kappa t} + C_-e^{\lambda_-t}$, $w = \kappa C_+e^{\kappa t} + \lambda_-C_-e^{\lambda_-t}$. De groeiende mode ligt langs $w = \kappa\psi$, de afnemende langs $w = \lambda_-\psi$, met $\lambda_- = -\big(\sqrt{1 + 1/(4q^2)} + 1/(2q)\big)$. De hoek van de groeiende richting met de $\theta$-as is $\arctan\kappa$, kleiner dan 45° en kleiner wordend naarmate de demping toeneemt.
+
+</Step>
+
+<Step title="Het getal">
+
+Voor $q = 1$: $\kappa = \sqrt{5}/2 - 1/2 = 0.618$, en $\arctan 0.618 = 0.554$ rad $= 31.7°$.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $q \to \infty$ gaat $\kappa \to 1$ en de hoek naar 45°, het zadelpunt van (b). Het product van de wortels is $\kappa\lambda_- = -1 = \Delta$, en hun som is $-1/q = \tau$, zoals het moet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Vergelijkingen van Lorenz" points={10} mit="Problem 3">
+
+Lorenz bestudeerde deze drie vergelijkingen als een model van convectie (convection) in de atmosfeer:
+
+<Formula label="De vergelijkingen van Lorenz" tex="\dot x = \sigma y - \sigma x, \qquad \dot y = rx - y - xz, \qquad \dot z = -bz + xy" cite="mit" at="Problem 3, p. 3" />
+
+met positieve constanten $\sigma$, $r$ en $b$. Hier beschrijft $x$ de stroming van het fluïdum rond een convectierol (convection roll), en $y$ en $z$ temperatuurverschillen in verschillende delen van de rol (de aantekeningen, vergelijking (7.86), pagina 189, schrijven de eerste vergelijking als $\dot x = \sigma(y - x)$).
+
+<Part label="a" points={2}>
+
+Neem een verzameling beginpunten die een volume in de faseruimte vult. Laat zien dat het volume dat ze vullen krimpt terwijl elk punt zijn baan volgt. Typ de divergentie $\nabla\cdot\vec f$ van de stroming met `sigma` en `b`. Geef daarna (onze toevoeging) de snelheid $-\nabla\cdot\vec f$ waarmee het volume krimpt voor de waarden van Lorenz, $\sigma = 10$, $b = 8/3$, als decimaal getal (in eenheden van 1/tijd).
+
+<Hint>
+
+Hier is $\vec f = (\dot x, \dot y, \dot z)$. Voor de divergentie zijn maar drie afgeleiden nodig: $\partial\dot x/\partial x$, $\partial\dot y/\partial y$ en $\partial\dot z/\partial z$.
+
+</Hint>
+
+<Answer id="p3a-div" label="$\nabla\cdot\vec f =$" expr="-(sigma + 1 + b)"
+  vars={{ sigma: [1, 15], b: [0.5, 5] }} names={{ sigma: "\\sigma" }}
+  mistakes={[
+    { expr: "-(sigma + b)", hint: "Hier ontbreekt één term: de tweede vergelijking bevat −y, dus ∂ẏ/∂y = −1." }
+  ]} />
+
+<Answer id="p3a-rate" label="Krimpsnelheid voor de waarden van Lorenz:" value="13.67" unit="1/tijd" tolerance="1%" calc="p3a-rate" />
+
+<Solution>
+
+**Het idee.** Een volume in de faseruimte verandert met de snelheid $\int dV\,\nabla\cdot\vec f$ (vergelijking (7.11)); een divergentie die overal negatief is, betekent dat elk volume krimpt.
+
+<Step title="De divergentie">
+
+<Formula label="Opgave 3(a): de divergentie van de stroming van Lorenz" tex="\nabla\cdot\vec f = \frac{\partial\dot x}{\partial x} + \frac{\partial\dot y}{\partial y} + \frac{\partial\dot z}{\partial z} = -\sigma - 1 - b" cite="reading2" at="Section 7.6.1, p. 190" />
+
+Ze is overal dezelfde constante, dus $\dot V = -(\sigma + 1 + b)V$ en $V(t) = V_0\,e^{-(\sigma + 1 + b)t}$: elk volume krimpt, exponentieel, omdat $\sigma$ en $b$ positief zijn.
+
+</Step>
+
+<Step title="Het getal">
+
+$\sigma + 1 + b = 10 + 1 + 8/3 = 13.67$. In één tijdseenheid krimpt een volume met een factor $e^{-13.67}$, ongeveer een miljoenste.
+
+</Step>
+
+<Step title="Controle">
+
+De niet-lineaire termen $-xz$ en $xy$ tellen niet mee: $xz$ bevat geen $y$, en $xy$ bevat geen $z$. Het systeem is dissipatief (dissipative) in de zin van de aantekeningen (paragraaf 7.1.2, pagina 145), dus zijn attractor moet volume nul hebben.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Zoek alle vaste punten van de vergelijkingen van Lorenz. Typ, naast de oorsprong, $x^2$ en $z$ in een vast punt met `b` en `r` (voor $r > 1$). Geef daarna (onze toevoeging) de positieve waarde van $x$ daar voor $r = 28$, $b = 8/3$.
+
+<Hint>
+
+De eerste vergelijking geeft in een vast punt $y = x$. Vul dat in in de andere twee.
+
+</Hint>
+
+<Answer id="p3b-x2" label="$x^2 =$" expr="b*(r - 1)"
+  vars={{ b: [0.5, 5], r: [1.5, 30] }}
+  mistakes={[
+    { expr: "r - 1", hint: "Dit is z in het vaste punt. De derde vergelijking, bz = xy = x², vermenigvuldigt het met b." }
+  ]} />
+
+<Answer id="p3b-z" label="$z =$" expr="r - 1"
+  vars={{ b: [0.5, 5], r: [1.5, 30] }}
+  mistakes={[
+    { expr: "b*(r - 1)", hint: "Dit is x². De tweede vergelijking, met y = x en x ≠ 0, geeft z direct." }
+  ]} />
+
+<Answer id="p3b-num" label="Positieve $x$ voor $r = 28$, $b = 8/3$:" value="8.49" tolerance="1%" calc="p3b-num" />
+
+<Solution>
+
+**Het idee.** Stel alle drie rechterleden gelijk aan nul en los op, te beginnen met de eenvoudigste vergelijking.
+
+<Step title="Oplossen">
+
+$\dot x = 0$ geeft $y = x$. Dan geeft $\dot y = 0$ dat $x(r - 1 - z) = 0$, dus $x = 0$ of $z = r - 1$. Als $x = 0$, dan is $y = 0$ en geeft $\dot z = 0$ dat $z = 0$: de oorsprong. Anders geeft $\dot z = 0$ dat $bz = x^2$, dus $x^2 = b(r - 1)$, waarvoor $r > 1$ nodig is:
+
+<Formula label="Opgave 3(b): de vaste punten" tex="(0, 0, 0), \qquad x = y = \pm\sqrt{b(r - 1)}, \quad z = r - 1 \ \ (r > 1)" cite="reading2" at="Section 7.6.1, p. 189" />
+
+</Step>
+
+<Step title="Het getal">
+
+$x = \sqrt{(8/3)(27)} = \sqrt{72} = 8.49$.
+
+</Step>
+
+<Step title="Controle">
+
+Het paar is symmetrisch onder $x \to -x$, $y \to -y$, wat de vergelijkingen ongewijzigd laat. Als $r \to 1$ van boven, schuiven beide punten de oorsprong in: de twee nieuwe vaste punten ontstaan bij $r = 1$ uit de oorsprong, de hooivorkbifurcatie (pitchfork bifurcation) van de aantekeningen (pagina 189). Het punt bij $x = y = 8.49$, $z = 27$ geeft $\dot y = 28(8.49) - 8.49 - 8.49(27) = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Lineariseer de vergelijkingen rond de oorsprong $x = y = z = 0$ en los ze op om te vinden hoe banen zich in de buurt ervan gedragen voor verschillende waarden van de parameters. Typ de grootste eigenwaarde van het $x$–$y$-deel met `sigma` en `r`, en kies in de twee vakken het gedrag voor $r < 1$ en voor $r > 1$. Geef daarna (onze toevoeging) die eigenwaarde voor $\sigma = 10$, $r = 28$.
+
+<Hint>
+
+In de buurt van de oorsprong zijn de producten $xz$ en $xy$ van de tweede orde. Laat ze weg: $z$ ontkoppelt van $x$ en $y$.
+
+</Hint>
+
+<Hint>
+
+De $x$–$y$-matrix is $\begin{pmatrix} -\sigma & \sigma \\ r & -1\end{pmatrix}$. Bepaal haar spoor en determinant.
+
+</Hint>
+
+<Answer id="p3c-lam" label="$\lambda_+ =$" expr="(-(sigma + 1) + sqrt((sigma - 1)^2 + 4*sigma*r))/2"
+  vars={{ sigma: [2, 15], r: [0.2, 30] }} names={{ sigma: "\\sigma" }}
+  mistakes={[
+    { expr: "(-(sigma + 1) + sqrt((sigma + 1)^2 + 4*sigma*r))/2", hint: "Hier staat (σ + 1)² + 4σr onder de wortel. De determinant is σ(1 − r), dus τ² − 4Δ = (σ + 1)² − 4σ(1 − r) = (σ − 1)² + 4σr." }
+  ]} />
+
+<Answer id="p3c-below" label="Voor $r < 1$ is de oorsprong:" choices={["een zadelpunt met één groeiende richting", "een stabiele spiraal", "een centrum, omringd door een familie gesloten banen", "een stabiele knoop: elke richting neemt af"]} answer={3} />
+
+<Answer id="p3c-above" label="Voor $r > 1$ is de oorsprong:" choices={["een stabiele knoop: elke richting neemt af", "een zadelpunt met één groeiende richting", "een instabiele spiraal", "een zadelpunt met twee groeiende richtingen"]} answer={1} />
+
+<Answer id="p3c-num" label="$\lambda_+$ voor $\sigma = 10$, $r = 28$:" value="11.83" unit="1/tijd" tolerance="1%" calc="p3c-num" />
+
+<Solution>
+
+**Het idee.** Houd alleen de termen over die lineair zijn in $x$, $y$, $z$. De vergelijking voor $z$ ontkoppelt; het paar $x$–$y$ is een tweedimensionaal lineair stelsel, in te delen naar zijn spoor en determinant.
+
+<Step title="De lineaire vergelijkingen">
+
+<Formula label="Opgave 3(c): de vergelijkingen van Lorenz in de buurt van de oorsprong" tex="\dot x = \sigma(y - x), \qquad \dot y = rx - y, \qquad \dot z = -bz" cite="mit" at="Problem 3(c), p. 3 (our own solution)" />
+
+Dus $z = z_0e^{-bt}$ neemt altijd af.
+
+</Step>
+
+<Step title="Het paar $x$–$y$">
+
+De matrix heeft $\tau = -(\sigma + 1)$ en $\Delta = \sigma - \sigma r = \sigma(1 - r)$, dus
+
+<Formula label="Opgave 3(c): de eigenwaarden" tex="\lambda_\pm = \frac{-(\sigma + 1) \pm \sqrt{(\sigma - 1)^2 + 4\sigma r}}{2}" cite="mit" at="Problem 3(c), p. 3 (our own solution)" />
+
+De grootheid onder de wortel, $(\sigma - 1)^2 + 4\sigma r$, is altijd positief, dus beide eigenwaarden zijn reëel: in de oorsprong is er geen spiraal. Een oplossing is $(x, y) = C_+\vec a_+e^{\lambda_+t} + C_-\vec a_-e^{\lambda_-t}$ met eigenvectoren (eigenvectors) $\vec a_\pm = (\sigma, \sigma + \lambda_\pm)$ (uit de eerste vergelijking).
+
+</Step>
+
+<Step title="De gevallen">
+
+Voor $r < 1$: $\Delta > 0$ en $\tau < 0$, dus beide eigenwaarden zijn negatief, en met $-b$ nemen alle drie richtingen af. De oorsprong is een stabiele knoop: elke naburige baan loopt erin. Voor $r > 1$: $\Delta < 0$, dus $\lambda_+ > 0 > \lambda_-$. De oorsprong is een zadelpunt met één groeiende richting (en twee afnemende, $\lambda_-$ en $-b$). Bij $r = 1$ is $\lambda_+ = 0$: hier ontstaan de twee vaste punten van (b).
+
+</Step>
+
+<Step title="Het getal">
+
+$\lambda_+ = \big(-11 + \sqrt{81 + 1120}\big)/2 = (-11 + 34.66)/2 = 11.83$.
+
+</Step>
+
+<Step title="Controle">
+
+De drie eigenwaarden tellen op tot $\tau - b = -(\sigma + 1 + b)$, de divergentie van (a), zoals het moet: het spoor van de volledige matrix is de divergentie. Voor de waarden van Lorenz, $\sigma = 10$, $b = 8/3$, $r = 28$: $11.83 + (-22.83) + (-2.67) = -13.67$, de snelheid van (a).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+Een uitweiding op het blad: Lorenz (oud-student en hoogleraar van MIT) bestudeerde deze vergelijkingen numeriek voor $\sigma = 10$, $r = 28$, $b = 8/3$ en vond chaotische beweging: banen komen terecht op een "vreemde attractor" (strange attractor) met volume nul. Volgens het blad heeft zijn werk de weersvoorspelling veranderd, en het blad merkt op dat hij het "vlindereffect" (butterfly effect) zijn naam gaf. De attractor wordt beschreven in [de les over vreemde attractoren](/courses/8-09/strange-attractors-fractals-turbulence).
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Chaos in een niet-lineaire schakeling" points={13} mit="Problem 4">
+
+In de aantekeningen luidt de vergelijking van de gedempte, aangedreven slinger, in dimensieloze eenheden,
+
+<Formula label="De gedempte, aangedreven slinger" tex="\ddot\theta + \frac{1}{q}\,\dot\theta + \sin\theta = a\cos(\omega_D t)" cite="reading2" at="Section 7.1.1, eq. (7.8), p. 144" />
+
+In een schakeling met een weerstand (resistor), een spoel (inductor) en een condensator voldoet de stroom aan een oscillatorvergelijking. Met een niet-lineaire condensator voldoet de dimensieloze stroom $x$ van deze opgave aan
+
+<Formula label="De niet-lineaire schakeling" tex="\ddot x + \frac{1}{q_c}\,\dot x + x^3 = B\cos(\omega_D t)" cite="mit" at="Problem 4, p. 4" />
+
+en de interessante gebieden zijn $0 < q_c < 20$ en $0 < B < 12$. Je lost deze vergelijking numeriek op. Het blad vraagt je de Mathematica-demonstratie van MIT voor de slinger aan te passen (met schuifregelaars over $0 < q < 4$, $0 < a < 2$ en $-4 < \omega_D < 4$), waarbij je alleen de regels met de vergelijkingen verandert en de parameters ervan afbeeldt op die van de schakeling, $q_c \propto q$ en $B \propto a$. Elk hulpmiddel dat differentiaalvergelijkingen integreert, is goed. Onze eigen resultaten hieronder komen uit SciPy van Python (een methode van Runge en Kutta van de achtste orde met een relatieve tolerantie van $10^{-10}$), met als begin $x = \dot x = 0$ bij $t = 0$ en met $x$ vastgelegd bij de stroboscooptijden $t = 2\pi k/\omega_D$ (onze keuzes), nadat de eerste 400 perioden van de aandrijving zijn weggelaten (300 in de grove doorloop en in onderdeel (c), zoals daar vermeld).
+
+<Part label="a" points={3}>
+
+Schrijf de vergelijking als een stelsel eerste-ordevergelijkingen, met $v = \dot x$ en de fase van de aandrijving $\varphi = \omega_D t$, zoals de aantekeningen doen voor de slinger. Typ $\dot v$ met `v`, `x`, `qc`, `B` en `phi`. Neem daarna $\omega_D = 2/3$ en $q_c = 10$ en maak een bifurcatiediagram (bifurcation plot) over minstens $6 < B < 11$, met ongeveer 300 stappen in $B$. Kies als controle van je diagram (onze toevoeging) in het tweede vak wat de beweging doet bij $B = 9.6$.
+
+<Hint>
+
+De aantekeningen maken van de slinger drie vergelijkingen voor $(\theta, \omega, \varphi)$ (vergelijking (7.9)). Doe hetzelfde met $x$ op de plaats van $\theta$.
+
+</Hint>
+
+<Hint>
+
+Een bifurcatiediagram neemt de punten van de Poincarédoorsnede (Poincaré section), nadat het inschakelverschijnsel is weggevallen, en zet één coördinaat (hier $x$ of $\dot x$) uit tegen de parameter $B$. Eén punt per waarde van $B$ betekent beweging met de periode van de aandrijving; twee punten, het dubbele van die periode; een uitgesmeerde band, chaos.
+
+</Hint>
+
+<Answer id="p4a-vdot" label="$\dot v =$" expr="-v/qc - x^3 + B*cos(phi)"
+  vars={{ v: [-2, 2], x: [0.2, 2], qc: [1, 20], B: [1, 12], phi: [0, 6] }} names={{ qc: "q_c", phi: "\\varphi" }}
+  mistakes={[
+    { expr: "-v/qc - sin(x) + B*cos(phi)", hint: "Hier staat nog de sin θ van de slinger. De terugdrijvende term van de schakeling is x³." }
+  ]} />
+
+<Answer id="p4a-b96" label="Bij $B = 9.6$ komt de beweging terecht in:" choices={["beweging met de periode van de aandrijving", "beweging met twee keer de periode van de aandrijving", "beweging met vier keer de periode van de aandrijving", "chaos"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Net als bij de slinger wordt de fase van de aandrijving een derde variabele, zodat het systeem geen expliciete tijd meer bevat; het bifurcatiediagram herhaalt de Poincarédoorsnede voor veel waarden van $B$.
+
+<Step title="De eerste-ordevergelijkingen">
+
+<Formula label="Opgave 4(a): de schakeling als stroming" tex="\dot x = v, \qquad \dot v = -\frac{1}{q_c}\,v - x^3 + B\cos\varphi, \qquad \dot\varphi = \omega_D" cite="mit" at="Problem 4(a), p. 4 (our own solution)" />
+
+In de code van MIT, met de gebieden van de slinger, bereik je de gebieden van de schakeling met $q_c = 5q$ en $B = 6a$.
+
+</Step>
+
+<Step title="Onze bifurcatieresultaten">
+
+Voor $\omega_D = 2/3$, $q_c = 10$ volgden we de beweging voor $B$ van 6 tot 11 in stappen van 0,1 (in deze grove doorloop met maar 300 weggelaten perioden), en fijner (stappen van 0,01) van 9,80 tot 10,02, en telden we de verschillende punten in 64 stroboscoopwaarnemingen:
+
+| $B$ | Punten in de doorsnede | Beweging |
+|---|---|---|
+| 6,0 | 1 | periode van de aandrijving |
+| 7,6 | 58 van 64 verschillend | chaos |
+| 8,5 | 1 | periode van de aandrijving |
+| 9,6 | 2 | twee keer de periode |
+| 9,87 | 4 | vier keer de periode |
+| 10,3 | 62 van 64 verschillend | chaos |
+| 10,8 | 3 | drie keer de periode |
+
+In onze doorloop houdt beweging met de periode van de aandrijving stand over het grootste deel van $8.2 \le B \le 9.3$; twee punten verschijnen tussen 9,3 en 9,4 en blijven tot ongeveer 9,83; vier punten van ongeveer 9,85 tot 9,89; dan 8 punten bij 9,90 en 16 bij 9,91, en chaos van ongeveer 9,92 tot 10,6, waarna een venster met periode 3 opengaat (10,7 tot 11,0). Een andere band van chaos ligt tussen ongeveer 7,4 en 8,1. Dit is de periodeverdubbelingsroute naar chaos (period-doubling route to chaos) die de aantekeningen voor de slinger laten zien (figuur 7.7, pagina 152). De randen zijn bij benadering: in de buurt van een verdubbeling valt het inschakelverschijnsel langzaam weg, en een fijnere doorloop verschuift ze een beetje.
+
+</Step>
+
+<Step title="Controle">
+
+De divergentie van de stroming is $\partial\dot x/\partial x + \partial\dot v/\partial v + \partial\dot\varphi/\partial\varphi = -1/q_c$, negatief zoals voor de slinger (vergelijking (7.12), pagina 146): de schakeling is dissipatief, dus haar beweging komt terecht op een attractor en een bifurcatiediagram heeft zin. Onze tabel hangt enigszins af van het begin: bij sommige waarden van $B$ bestaan twee verschillende attractoren naast elkaar (zie de opmerkingen onder de tabel).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Maak Poincarédoorsneden en fasebeelden (phase portraits), dat wil zeggen de baan in het $x$–$\dot x$-vlak, die periodeverdubbeling (period doubling), periodeverviervoudiging (period quadrupling) en minstens twee verschillende gevallen van chaos laten zien, met $\omega_D = 2/3$ en $q_c = 10$. Maak de tijdstap kleiner en de berekening langer om de fasebeelden scherp te maken. Kies als controle (onze toevoeging) in het vak welke van de genoemde waarden van $B$ periodeverviervoudiging geeft.
+
+<Hint>
+
+Kijk in je bifurcatiediagram in de buurt van het einde van een reeks periodeverdubbelingen: de takken splitsen opnieuw, en kort daarna begint de band van chaos.
+
+</Hint>
+
+<Answer id="p4b-four" label="Periodeverviervoudiging (vier punten in de doorsnede) bij:" choices={["B = 9,60", "B = 10,30", "B = 9,87", "B = 10,80"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Kies waarden van $B$ uit je bifurcatiediagram: waar het twee takken heeft, vier takken, en een gevulde band.
+
+<Step title="Onze doorsneden">
+
+Uit onze berekeningen (begin $x = \dot x = 0$, $\omega_D = 2/3$, $q_c = 10$):
+
+- **periodeverdubbeling**, $B = 9.6$: de doorsnede bestaat uit twee punten, $x = 1.898$ en $x = 2.527$, die om de beurt bezocht worden; het fasebeeld is een gesloten kromme die twee keer rondgaat voordat ze zich herhaalt;
+- **periodeverviervoudiging**, $B = 9.87$: vier punten ($x = 1.623$, $1.817$, $2.529$, $2.572$), twee dicht bij elkaar liggende paren waarin elk punt van $B = 9.6$ in tweeën is gesplitst;
+- **chaos**, $B = 10.3$ en $B = 7.6$: bijna geen van de 64 stroboscooppunten herhaalt zich (62 en 58 verschillende waarden van $x$), dus de doorsnede is een wolk punten in plaats van een paar stippen; verwacht dat het fasebeeld een groot deel van het vlak vult, zoals de aantekeningen voor de slinger beschrijven (pagina 149). De twee banden liggen in verschillende chaotische gebieden van het bifurcatiediagram, gescheiden door het periodieke venster $8.2 \le B \le 9.3$.
+
+</Step>
+
+<Step title="Controle">
+
+De punten zijn een eigenschap van de attractor, niet van het begin, maar bij dezelfde $B$ kan meer dan één attractor bestaan. Vanuit vier andere beginpunten vonden we bij $B = 9.6$ ofwel dezelfde twee punten ofwel een tweede paar ($x = 0.769$ en $0.892$); bij $B = 9.87$ weer vier punten, op een van twee attractoren; bij $B = 8.5$ één punt op een van twee attractoren. Het aantal punten, waarnaar het vak vraagt, was vanuit elk begin hetzelfde. Bij $B = 10.3$ gaf elk begin chaos.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Maak voor een chaotisch geval een reeks figuren die de gevoeligheid voor de beginvoorwaarden laat zien.
+
+<Hint>
+
+Laat de vergelijkingen twee keer lopen vanuit beginpunten die een heel klein beetje verschillen, en zet beide, of hun afstand, uit tegen de tijd.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Bij chaotische beweging lopen twee naburige banen ruwweg exponentieel uiteen, tot de afstand zo groot is als de attractor zelf; bij periodieke beweging krimpt de afstand.
+
+<Step title="Onze getallen">
+
+We rekenden vanuit $x = \dot x = 0$ gedurende 300 perioden van de aandrijving, zodat de beweging op haar attractor is, startten daarna een tweede kopie met $x$ groter met $10^{-8}$ en volgden beide. De afstand tussen de twee in het $x$–$\dot x$-vlak, bij de stroboscooptijden:
+
+| Perioden van de aandrijving later | $B = 10.3$ (chaos) | $B = 9.6$ (periode 2) |
+|---|---|---|
+| 0 | 1,0 × 10⁻⁸ | 1,0 × 10⁻⁸ |
+| 5 | 1,3 × 10⁻⁶ | 2,4 × 10⁻⁹ |
+| 10 | 3,0 × 10⁻⁴ | 1,4 × 10⁻¹⁰ |
+| 20 | 0,34 | 4,8 × 10⁻¹² |
+| 25 | 4,2 | 7,7 × 10⁻¹² |
+
+In onze chaotische berekening groeide de afstand elke 5 perioden met een factor van ongeveer 100, tot hij na ongeveer 20 perioden zo groot was als de attractor. Gemiddeld over de attractor is de factor ongeveer 30 per 5 perioden (een grootste Lyapunovexponent van ongeveer 0,7 per periode van de aandrijving). Jouw berekening geeft andere getallen, omdat de beweging chaotisch is, maar dezelfde regelmatige exponentiële groei gevolgd door verzadiging; vanaf dan hebben de twee berekeningen niets meer met elkaar te maken. In het periodieke geval krimpt de afstand tot hij de nauwkeurigheid van de integratie bereikt, ongeveer $10^{-11}$.
+
+</Step>
+
+<Step title="Figuren om te maken">
+
+Zet $x(t)$ van beide berekeningen uit in één grafiek: ze liggen veel perioden lang op elkaar en gaan dan uiteen. Of zet de twee Poincarédoorsneden uit, gekleurd naar het nummer van de stroboscoopwaarneming, en zie de bij elkaar horende punten uit elkaar drijven. Een grafiek van de logaritme van de afstand tegen de tijd is ruwweg een rechte lijn zolang de afstand klein is; haar helling is, volgens paragraaf 7.6.1 van de aantekeningen, de grootste Lyapunovexponent (Lyapunov exponent).
+
+</Step>
+
+<Step title="Controle">
+
+Zodra de afstand van de orde 1 is, groeit hij niet meer: hij kan niet groter worden dan de attractor, die een paar eenheden in $x$ en $\dot x$ beslaat, dus na 20 perioden gaat hij alleen nog op en neer (0,53 na 30 perioden, 1,7 na 40). Zonder chaos (de rechterkolom) laat dezelfde test zien dat de twee berekeningen samenvloeien, en zo trekt een stabiele periodieke baan haar buren aan.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Bifurcaties" points={12} mit="Problem 5">
+
+Elk geval hieronder is een stroming $\dot x = f(x, r)$ voor een variabele $x$ en een reële parameter $r$. Bepaal voor elk geval de kritische waarde $r_c$ waarbij een bifurcatie optreedt, schets $\dot x$ tegen $x$ voor elke waarde van $r$ die een ander beeld geeft, schets het bifurcatiediagram (de vaste punten tegen $r$), en zeg of de bifurcatie een zadel-knoopbifurcatie (saddle-node bifurcation), een transkritische bifurcatie (transcritical bifurcation) of een hooivorkbifurcatie is, en bij een hooivorkbifurcatie of die superkritisch (supercritical) of subkritisch (subcritical) is. Geef $r_c$ en de soort in de vakken. Je mag de krommen met een computer tekenen. Elk geval is 4 punten waard.
+
+De vier soorten hebben, zoals de aantekeningen ze invoeren (paragraaf 7.2, pagina's 155–160), de eenvoudigste vormen
+
+<Formula label="De normaalvormen van de vier bifurcaties" tex="\dot x = r + x^2, \qquad \dot x = x(r - x), \qquad \dot x = rx - x^3, \qquad \dot x = rx + x^3" cite="reading2" at="Section 7.2, eqs. (7.20), (7.26), (7.32) and (7.33), pp. 155, 157, 159 and 160" />
+
+voor de zadel-knoopbifurcatie, de transkritische bifurcatie, de superkritische hooivorkbifurcatie en de subkritische hooivorkbifurcatie.
+
+<Part label="a" points={4}>
+
+Geval (a):
+
+<Formula label="Geval (a)" tex="\dot x = x\,(r - e^{x})" cite="mit" at="Problem 5(a), p. 5" />
+
+Geef $r_c$, de soort, en (onze toevoeging) de helling $f'(x^\star)$ in het vaste punt $x^\star \ne 0$, getypt met `r` (voor $r > 0$).
+
+<Hint>
+
+Zoek de vaste punten: het ene is er voor elke $r$, het andere alleen voor $r > 0$. Waar ontmoeten ze elkaar?
+
+</Hint>
+
+<Hint>
+
+Het teken van $f'(x)$ in een vast punt zegt of het stabiel is. $f'(x) = r - e^x - xe^x$.
+
+</Hint>
+
+<Answer id="p5a-rc" label="$r_c =$" value="1" tolerance="0.01" calc="p5a-rc" />
+
+<Answer id="p5a-type" label="Soort:" choices={["zadel-knoop: twee vaste punten ontmoeten elkaar en verdwijnen", "transkritisch: twee vaste punten kruisen elkaar en ruilen van stabiliteit", "superkritische hooivork: één stabiel punt splitst in twee stabiele punten en een labiel punt", "subkritische hooivork: twee labiele punten schuiven naar een stabiel punt toe", "Hopf: er ontstaat een limietcyclus"]} answer={1} />
+
+<Answer id="p5a-slope" label="$f'(x^\star) =$" expr="-r*log(r)"
+  vars={{ r: [1.2, 3] }}
+  mistakes={[
+    { expr: "-log(r)", hint: "Hier valt een factor weg: bij x = ln r is de laatste term van f′(x) = r − eˣ − x eˣ gelijk aan x eˣ = r ln r." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Zoek de vaste punten, en daarna hun stabiliteit uit het teken van $f'$, aan beide kanten van de plaats waar ze elkaar ontmoeten.
+
+<Step title="Vaste punten">
+
+$\dot x = 0$ voor $x = 0$ (elke $r$) en voor $e^x = r$, dat wil zeggen $x^\star = \ln r$ (alleen voor $r > 0$). De twee vallen samen als $\ln r = 0$: $r_c = 1$.
+
+</Step>
+
+<Step title="Stabiliteit">
+
+$f'(0) = r - 1$: de oorsprong is stabiel voor $r < 1$ en labiel voor $r > 1$. In $x^\star = \ln r$: $f'(x^\star) = r - r - r\ln r = -r\ln r$, positief (labiel) voor $0 < r < 1$ en negatief (stabiel) voor $r > 1$. De twee takken kruisen elkaar dus bij $r = 1$ en ruilen hun stabiliteit:
+
+<Formula label="Opgave 5(a): vaste punten en hun hellingen" tex="x^\star = 0:\ f' = r - 1, \qquad x^\star = \ln r:\ f' = -r\ln r, \qquad r_c = 1" cite="mit" at="Problem 5(a), p. 5 (our own solution)" />
+
+een transkritische bifurcatie.
+
+</Step>
+
+<Step title="De figuren">
+
+Er zijn verschillende beelden voor $r \le 0$ (alleen $x = 0$, stabiel; $\dot x$ is positief voor $x < 0$ en negatief voor $x > 0$), $0 < r < 1$ ($\ln r < 0$ labiel, $0$ stabiel), $r = 1$ (één punt waar de kromme nul van onderaf raakt) en $r > 1$ ($0$ labiel, $\ln r > 0$ stabiel). Het bifurcatiediagram heeft de lijn $x = 0$ (doorgetrokken voor $r < 1$, gestippeld voor $r > 1$), bij $r = 1$ gekruist door de kromme $x = \ln r$ (gestippeld ervoor, doorgetrokken erna).
+
+</Step>
+
+<Step title="Controle">
+
+Neem in de buurt van de kruising $x$ klein en $r = 1 + \epsilon$: $\dot x = x(1 + \epsilon - 1 - x - \ldots) \approx x(\epsilon - x)$, de normaalvorm van de transkritische bifurcatie, vergelijking (7.26).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Geval (b), voor $x > -1$:
+
+<Formula label="Geval (b)" tex="\dot x = r + x - \ln(1 + x)" cite="mit" at="Problem 5(b), p. 5" />
+
+Geef $r_c$, de soort, en (onze toevoeging) de helling $f'(x)$ als functie van $x$, getypt met `x`.
+
+<Hint>
+
+Schrijf de voorwaarde voor een vast punt als $r = \ln(1 + x) - x$, en schets het rechterlid. Wat is de grootste waarde ervan?
+
+</Hint>
+
+<Answer id="p5b-rc" label="$r_c =$" value="0" tolerance="0.01" calc="p5b-rc" />
+
+<Answer id="p5b-type" label="Soort:" choices={["transkritisch: twee vaste punten kruisen elkaar en ruilen van stabiliteit", "zadel-knoop: twee vaste punten ontmoeten elkaar en verdwijnen", "superkritische hooivork: één stabiel punt splitst in twee stabiele punten en een labiel punt", "Hopf: er ontstaat een limietcyclus", "subkritische hooivork: twee labiele punten schuiven naar een stabiel punt toe"]} answer={1} />
+
+<Answer id="p5b-slope" label="$f'(x) =$" expr="x/(1 + x)"
+  vars={{ x: [0.1, 3] }}
+  mistakes={[
+    { expr: "1 + 1/(1 + x)", hint: "Controleer het teken: de afgeleide van −ln(1 + x) is −1/(1 + x)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Er zijn vaste punten waar de kromme $\ln(1 + x) - x$ het niveau $r$ bereikt; ze ontstaan waar $r$ gelijk is aan haar grootste waarde.
+
+<Step title="Vaste punten">
+
+De functie $g(x) = \ln(1 + x) - x$ heeft $g'(x) = 1/(1 + x) - 1 = -x/(1 + x)$, dus ze stijgt voor $-1 < x < 0$, heeft haar grootste waarde $g(0) = 0$, en daalt voor $x > 0$. Dus: twee vaste punten voor $r < 0$, één (bij $x = 0$) voor $r = 0$, geen voor $r > 0$. Dat geeft $r_c = 0$.
+
+</Step>
+
+<Step title="Stabiliteit">
+
+$f'(x) = 1 - 1/(1 + x) = x/(1 + x)$. Het vaste punt met $x < 0$ is stabiel en het punt met $x > 0$ labiel; ze ontmoeten elkaar bij $x = 0$ als $r = 0$ en verdwijnen: een zadel-knoopbifurcatie.
+
+<Formula label="Opgave 5(b): de bifurcatie" tex="f'(x) = \frac{x}{1 + x}, \qquad r_c = 0 \text{ bij } x = 0" cite="mit" at="Problem 5(b), p. 5 (our own solution)" />
+
+</Step>
+
+<Step title="De figuren">
+
+De kromme $\dot x(x)$ is $r$ plus de U-vormige $x - \ln(1 + x)$, die nooit negatief is en nul raakt bij $x = 0$. Voor $r < 0$ snijdt de U de nullijn twee keer, voor $r = 0$ raakt ze die, voor $r > 0$ blijft ze erboven en stroomt elke $x$ naar rechts. Het bifurcatiediagram is een parabolachtige kromme die naar links opent in het $(r, x)$-vlak, doorgetrokken onder $x = 0$, gestippeld erboven, met haar top in $(0, 0)$.
+
+</Step>
+
+<Step title="Controle">
+
+In de buurt van $x = 0$ is $\ln(1 + x) = x - x^2/2 + \ldots$, dus $\dot x \approx r + x^2/2$: de normaalvorm $r + x^2$ van de zadel-knoopbifurcatie, vergelijking (7.20), met een andere schaal voor $x$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Geval (c):
+
+<Formula label="Geval (c)" tex="\dot x = x + \tanh(rx)" cite="mit" at="Problem 5(c), p. 5" />
+
+Geef $r_c$, de soort, en (onze toevoeging) de coëfficiënt $c$ van $x^3$ in de ontwikkeling $\dot x = (1 + r)x + cx^3 + \ldots$ rond $x = 0$, getypt met `r`.
+
+<Hint>
+
+$x = 0$ is altijd een vast punt. Wanneer verandert het van stabiliteit? Ontwikkel daarna $\tanh u = u - u^3/3 + \ldots$ om te zien wat er vlak ernaast gebeurt.
+
+</Hint>
+
+<Hint>
+
+In de buurt van de kritische waarde beslist het teken van $c$ tussen de twee soorten hooivorkbifurcatie: vergelijk met $rx - x^3$ en $rx + x^3$.
+
+</Hint>
+
+<Answer id="p5c-rc" label="$r_c =$" value="-1" tolerance="0.01" calc="p5c-rc" />
+
+<Answer id="p5c-type" label="Soort:" choices={["zadel-knoop: twee vaste punten ontmoeten elkaar en verdwijnen", "Hopf: er ontstaat een limietcyclus", "transkritisch: twee vaste punten kruisen elkaar en ruilen van stabiliteit", "subkritische hooivork: twee labiele punten schuiven naar een stabiel punt toe", "superkritische hooivork: één stabiel punt splitst in twee stabiele punten en een labiel punt"]} answer={3} />
+
+<Answer id="p5c-c" label="$c =$" expr="-r^3/3"
+  vars={{ r: [-2, -0.5] }}
+  mistakes={[
+    { expr: "r^3/3", hint: "Controleer het teken: tanh u = u − u³/3 + …, en met u = rx is de derdemachtsterm −r³x³/3." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De stroming is oneven in $x$ ($x \to -x$ verandert het teken van $\dot x$), dus vaste punten anders dan $0$ komen in paren: een hooivorkbifurcatie. Ontwikkel tot de derde orde om te zien welke soort.
+
+<Step title="De oorsprong">
+
+$f'(0) = 1 + r$: $x = 0$ is stabiel voor $r < -1$ en labiel voor $r > -1$, dus $r_c = -1$.
+
+</Step>
+
+<Step title="Vlak naast de oorsprong">
+
+Met $\tanh(rx) = rx - r^3x^3/3 + \ldots$:
+
+<Formula label="Opgave 5(c): de ontwikkeling" tex="\dot x = (1 + r)\,x - \frac{r^3}{3}\,x^3 + \ldots" cite="mit" at="Problem 5(c), p. 5 (our own solution)" />
+
+In de buurt van $r = -1$ is $c = -r^3/3 \approx +1/3 > 0$: de derdemachtsterm duwt weg van de oorsprong, zoals in $rx + x^3$. De andere vaste punten, $x^2 \approx 3(1 + r)/r^3$, bestaan voor $r < -1$ (waar $1 + r < 0$ en $r^3 < 0$), aan de kant waar de oorsprong stabiel is, en ze zijn labiel: een subkritische hooivorkbifurcatie.
+
+</Step>
+
+<Step title="De figuren">
+
+Voor $r < -1$ snijdt de kromme $\dot x(x)$ de nul drie keer: labiel, stabiel bij $0$, labiel (voor $r = -2$ bij $x = \pm 0.96$). Voor $r \ge -1$ snijdt ze alleen bij $0$, nu labiel, en elke andere $x$ loopt weg naar $\pm\infty$. Het bifurcatiediagram heeft de lijn $x = 0$ doorgetrokken voor $r < -1$ en gestippeld voor $r > -1$, en twee gestippelde takken die vanuit $(-1, 0)$ naar links openen.
+
+</Step>
+
+<Step title="Controle">
+
+Voor grote $|x|$ wint de term $x$ het van $\tanh$, die tussen $-1$ en $1$ blijft, dus banen lopen weg naar oneindig als de oorsprong labiel is: de sprong die typisch is voor een subkritische hooivorkbifurcatie. Voor $r = -1.2$ geeft een numerieke wortel $x^\star = 0.659$, waar $f' = 1 + r\,\text{sech}^2(rx^\star) = 0.32 > 0$, labiel zoals beweerd.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

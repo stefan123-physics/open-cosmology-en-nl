@@ -5056,3 +5056,23 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | past light cone; nearly inertial coordinates; TT gauge; two-body problem; pure plus / cross wave; random coefficients | de lichtkegel naar het verleden; bijna-inertiaalcoördinaten; de TT-ijk; het tweelichamenprobleem; de zuivere plusgolf / kruisgolf; willekeurig gekozen coëfficiënten (never "toevallig") | review finding | 8-962-problem-set-8 |
 | leading order | "(van) laagste orde" on the problem sets; "leidende orde" stays where a lesson already has it | | 8-962-problem-set-8 |
 | both sides (of an equation); only (weakly) | in beide leden (never "aan beide kanten"); slechts | review finding | 8-962-problem-set-8 |
+
+### Additions (Account A, 2026-12-05, 8.09 Section 7.6 and Problem Set 9)
+
+| English | Dutch | Note |
+|---|---|---|
+| map (dynamical) | de afbeelding | bracket "(maps)" at the first use |
+| growing / decaying mode | de groeiende / afnemende mode | main list; never "modus" |
+| period quadrupling | de periodeverviervoudiging | |
+| convection roll | de convectierol | |
+| capacity dimension | de capaciteitsdimensie | |
+| Hausdorff dimension | de Hausdorffdimensie | |
+| box counting | het tellen van hokjes | |
+| Koch snowflake | de sneeuwvlok van Koch | |
+| uncountable | overaftelbaar | |
+| dissipation scale | de dissipatieschaal | |
+| energy flux (Kolmogorov ε) | de energiestroom | |
+| butterfly effect | het vlindereffect | |
+| to contract onto a point | zich tot een punt samentrekken | never "ineenkrimpen" |
+| at late times | na lange tijd | not "op late tijden" |
+| at the strobe times | bij de stroboscooptijden | |
