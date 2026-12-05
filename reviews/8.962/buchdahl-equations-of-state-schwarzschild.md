@@ -87,3 +87,4 @@ Maths that stood as plain text put in `$...$` (found while translating the page 
 - Section "Real stars: cold equations of state" and Summary bullet 3: the $T_F \approx 10^{13}$ K figure is now attributed to Hughes, with a bracket that a Fermi energy of tens to a few hundred MeV gives about $10^{12}$ K (Writing rule 4; Dutch review finding 2). The conclusion (cold) is unchanged.
 - calcs/8.962/buchdahl-equations-of-state-schwarzschild.yaml: `fermi-temps` `shown:` follows the new wording; new `fermi-temp-mev` fact for the $10^{12}$ K note.
 - calcs (earlier changes): no `shown:` or `where:` line needed a change (the `shown:` string 'from $2.001GM$ to $1.999GM$' is still in the page).
+- Flashcard id kept (2026-12-05, Account B): `key:` with the old front text added under the front changed to put its maths in $…$, so readers keep their saved schedule (lib/page-cards.ts).
