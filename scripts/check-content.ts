@@ -13,6 +13,7 @@ import rawSymbolsForNl from "../data/symbols.json";
 import { resolveCiteKeys } from "./cite-keys";
 import { loadSymbols, meaningFor, pageSpoken, usesSymbol } from "../lib/symbols";
 import { buildMatcher, loadGlossary, proseOf, termMeaningFor } from "../lib/glossary";
+import { checkGlossaryNl } from "../lib/glossary-nl";
 import { pageNotation, pageTex } from "../lib/tex-scan";
 import { groupingLost, pageCapitals, speechGaps, symbolReadAsUnit, texToSpeech } from "../lib/speech";
 import { checkAllPlots } from "../lib/plot-check";
@@ -219,6 +220,8 @@ for (const page of site.pages) {
 {
   const { entries, errors } = loadGlossary();
   for (const e of errors) err(e.file, e.message);
+  // The Dutch glossary (data/glossary-nl/, lib/glossary-nl.ts): every record names an English word and meaning.
+  for (const p of checkGlossaryNl(entries)) problems.push(p);
   const ids = new Set(entries.map((e) => e.id));
   const symbolIds = new Set(loadSymbols().map((s) => s.id));
   const courseIds = new Set(site.courses.map((c) => c.id));
