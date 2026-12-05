@@ -5087,3 +5087,4 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | to contract onto a point | zich tot een punt samentrekken | never "ineenkrimpen" |
 | at late times | na lange tijd | not "op late tijden" |
 | at the strobe times | bij de stroboscooptijden | |
+| Bell state; spin-½ in compounds (glossary 8.05) | de Belltoestand; "spin ½" in prose, "spin-½-" in compounds (spin-½-deeltje, spin-½-toestand); change request for A: main-list row `spin-half` to read "spin ½; spin-½- in samenstellingen", as line "spin ½ (prose); spin-½ (adjective)" | review finding | glossary 8.05 |
