@@ -74,3 +74,16 @@ Recomputed with GM_sun = 1.32712e20 m^3/s^2, c = 299792458 m/s (GM_sun/c^2 = 147
 Info items: the constant of integration note added ("the constant multiplies rho_0; Hughes says plus a constant"); Buchdahl's assumptions (isotropic fluid, density not increasing outwards, non-singular pressure) added; "two to three times the bound"; `ns-radii` fact now names NICER and GW170817 papers with arXiv links; the tide across 2 m is now "several times 10^8 m/s^2"; Hughes's "nature and analysis conspire and a miracle occurs" is in quotation marks; plot range raised to 6 so the curve stays visible up to C = 0.43.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Summary: "$GM/R$ reaches $4/9$", "$9/4$ of $GM/c^2$", "$\rho = \rho_0 + P/(\Gamma - 1)$", "$r = 2GM$" (twice) and "$r = 0$".
+- `leadsTo` (Lecture 22): "coordinates that cross $r = 2GM$".
+- Summary and flashcard 1: "$GM/r_\star$" instead of "$GM/R$" (the body's symbol; R is the Riemann tensor on this page).
+- Section "Which radii are singular?": "$I$ changes smoothly as $r$ goes from $2.001GM$ to $1.999GM$" (was "$I$ changes smoothly from …", which read as values of $I$).
+- Flashcard 5 front: "Schwarzschild time $t$" (the card's stored schedule resets once; accepted).
+- Worked example, step "Reading the result": "two to three times the bound at 1.4 solar masses and up to twice it at 2.0" (was "two to three times the bound", which does not hold at 2.0 solar masses; Dutch review finding 1).
+- Section "Real stars: cold equations of state" and Summary bullet 3: the $T_F \approx 10^{13}$ K figure is now attributed to Hughes, with a bracket that a Fermi energy of tens to a few hundred MeV gives about $10^{12}$ K (Writing rule 4; Dutch review finding 2). The conclusion (cold) is unchanged.
+- calcs/8.962/buchdahl-equations-of-state-schwarzschild.yaml: `fermi-temps` `shown:` follows the new wording; new `fermi-temp-mev` fact for the $10^{12}$ K note.
+- calcs (earlier changes): no `shown:` or `where:` line needed a change (the `shown:` string 'from $2.001GM$ to $1.999GM$' is still in the page).
