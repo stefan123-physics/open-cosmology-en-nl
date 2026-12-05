@@ -4971,3 +4971,23 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | predator–prey | roofdier en prooi | |
 | forecast horizon | de voorspellingshorizon | |
 | \text{} in a subscript or limit of Formula tex | stays English | content:check fails otherwise |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 7.4 and 7.5 and Problem Set 10)
+
+| English | Dutch | Note |
+|---|---|---|
+| unstable node / spiral | de instabiele knoop / spiraal | fixed compounds; never "labiele knoop/spiraal" |
+| unstable direction (at a saddle) | de instabiele richting | as "instabiele variëteit" |
+| trapping region | het vanggebied | |
+| multiplier (of a map) | de vermenigvuldigingsfactor | |
+| flip / period-doubling bifurcation | de flipbifurcatie / de periodeverdubbelingsbifurcatie | |
+| Poincaré map | de Poincaréafbeelding | |
+| periodic window | het periodieke venster | |
+| n-cycle | de 2-cyclus, 3-cyclus | no English bracket (parity counts the digit) |
+| stretching and folding | uitrekken en vouwen | |
+| difference equation | de differentievergelijking | |
+| Jacobi integral | de integraal van Jacobi | |
+| quasi-periodic | quasi-periodiek | |
+| control parameter | de regelparameter | |
+| run (of a computation) | de berekening | not English "run" |
+| Lyapunov exponent | de Lyapunovexponent (hij) | |

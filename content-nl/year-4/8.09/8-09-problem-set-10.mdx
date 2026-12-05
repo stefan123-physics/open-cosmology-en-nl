@@ -1,0 +1,1032 @@
+---
+translatedFrom: "11a4875e32a0"
+status: reviewed
+title: "Opgavenset 10: vaste punten, een kraal op een draaiende hoepel, een aangedreven slinger zonder demping, een limietcyclus en chaotische afbeeldingen"
+summary: "Vijf opgaven over niet-lineaire dynamica en chaos (nonlinear dynamics and chaos). Bepaal en classificeer de vaste punten (fixed points) van een stroming (flow) in twee dimensies. Volg een kraal op een ronddraaiende hoepel met en zonder wrijving, via haar vaste punten en een behouden grootheid (conserved quantity). Onderzoek numeriek een aangedreven slinger zonder demping. Bestudeer een systeem waarvan de limietcyclus (limit cycle) en het vaste punt van stabiliteit ruilen. Onderzoek de logistische afbeelding (logistic map) en drie andere afbeeldingen in één dimensie."
+---
+
+Deze set oefent het hoofdstuk over chaos en niet-lineaire dynamica. Opgave 1 gebruikt [vaste punten in twee dimensies](/courses/8-09/fixed-points-two-dimensions) (paragraaf 7.3). Opgave 2 brengt de kraal op een ronddraaiende hoepel uit [bifurcaties in één dimensie](/courses/8-09/one-dimensional-bifurcations) (paragraaf 7.2) naar twee dimensies, met de hulpmiddelen van paragraaf 7.3. Opgave 3 is een numeriek experiment met de aangedreven slinger uit [faseruimte en Poincarédoorsneden](/courses/8-09/chaos-phase-space-poincare-sections) (paragraaf 7.1). Opgave 4 gebruikt [limietcycli en Hopfbifurcaties](/courses/8-09/limit-cycles-hopf-bifurcations) (paragraaf 7.4), en Opgave 5 [de logistische afbeelding](/courses/8-09/chaos-logistic-map) (paragraaf 7.5). De opgaven volgen Problem Set 10 van MIT, in onze eigen woorden en in de volgorde van MIT. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf.
+
+Een paar dingen om te weten over de bron. Het blad heeft gedrukte paginanummers; de opgaven staan op pagina 2 tot 5, hieronder geciteerd als "p. 2" enzovoort. De aantekeningen worden geciteerd met hun gedrukte pagina en vergelijkingsnummer. De leeslijst van het blad (paragrafen uit twee leerboeken) is weggelaten. Opgaven 3 en 5 vragen je de Mathematica-notebooks van MIT van de website van de cursus te gebruiken (voor de aangedreven slinger en voor de logistische afbeelding); hier mag je elk hulpmiddel gebruiken dat differentiaalvergelijkingen integreert of een afbeelding itereert, en onze eigen getallen zijn berekend met Python (NumPy, SciPy en mpmath). Het blad toont een bifurcatiediagram (bifurcation plot) van de logistische afbeelding (aangeduid als behorend tot het publieke domein); het wordt hier niet overgenomen, en het begin van hetzelfde diagram is hieronder in plaats daarvan uit exacte formules getekend. Het blad schrijft de hoeksnelheid (angular velocity) als $w$, en deze pagina houdt die letter aan. Verschillende onderdelen vragen om een grafiek of een schets: die onderdelen beoordeel je zelf aan de hand van de uitwerking, en waar we konden, hebben we een vak toegevoegd dat één getal controleert dat je uit je grafiek kunt aflezen.
+
+Sommige keuzes zijn van ons, elk gemarkeerd waar ze staan:
+
+- in Opgave 2 het begin in de stabiele positie $\theta = \pi/3$ voor de getallen van (c) en (d), en "over de top" in de betekenis dat de kraal $\theta = \pi$ bereikt;
+- in Opgave 3 het begin $\theta = 0$, $w = 0$, $\varphi = 0$, de stroboscooptijden, het gebruik van de grootste Lyapunovexponent (Lyapunov exponent) als toets voor chaos, en de waarden van $a$ die de vakken aanbieden;
+- in Opgave 5 de waarden $r = 3.2$ en $r = 4$ en het begin $x_0 = 0.3$ in (a), en de bereiken van $r$ in (d);
+- de verdeling van de 8 punten van Opgave 1 over drie onderdelen.
+
+Sommige vakken zijn onze toevoegingen, elk gemarkeerd waar ze staan: een hoekfrequentie (angular frequency) en de hellingen van de eigenvectoren (eigenvectors) in Opgave 1, de demping waarbij een spiraal (spiral) een knoop (node) wordt in Opgave 2(b), de beginsnelheden en de vorm van een baan in Opgave 2(c) en (d), het venster in Opgave 3(a), de waarde van $a$ waarbij de soort van het vaste punt verandert in Opgave 4(b), het grootste punt van de 2-cyclus en de derde wortel in Opgave 5(c), en de eerste periodeverdubbelingen (period doublings) in Opgave 5(d).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie die ernaast staat, in de eenheid die de vraag noemt. Een formulevak neemt gewone tekst aan, bijvoorbeeld `a*omega0^2/g`, en accepteert elke juiste schrijfwijze van het antwoord. Het behandelt zijn letters als onafhankelijk, dus elke vraag zegt welke letters je typt: bijvoorbeeld `theta` voor $\theta$, `gamma` voor $\gamma$, `beta` voor $\beta$, `omega0` voor $\omega_0$.
+
+Geef een getalantwoord in 3 significante cijfers (significant figures) en reken in tussenstappen met 4; een antwoord met maar 2 significante cijfers wordt misschien geaccepteerd, misschien niet. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+De punten per opgave zijn die van MIT, en hun verdeling over de onderdelen van Opgaven 2 tot 5 ook. Opgave 1 heeft op het blad geen onderdelen; haar verdeling in drie onderdelen is van ons. Een aantal onderdelen vraagt je iets te laten zien of te schetsen. Die onderdelen hebben geen vak, of maar een klein vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+Alle vijf opgaven gebruiken de taal van paragraaf 7.3. Een stroming $\dot{\vec x} = \vec f(\vec x)$ heeft vaste punten waar $\vec f = 0$. Dicht bij zo'n punt voldoet de kleine verplaatsing $\vec u$ aan een lineair stelsel waarvan de matrix de afgeleiden van $\vec f$ daar bevat:
+
+<Formula label="Linearisering rond een vast punt" tex="\dot{\vec u} = M\vec u, \qquad M_{ij} = \left.\frac{\partial f_i}{\partial x_j}\right|_{\vec x = \vec x_*}" cite="reading1" at="Section 7.3.1, eq. (7.47), p. 170" />
+
+In twee dimensies volgen de eigenwaarden (eigenvalues) van $M$ uit het spoor (trace) $\tau$ en de determinant $\Delta$:
+
+<Formula label="Eigenwaarden van een 2 × 2-stelsel" tex="\lambda_\pm = \frac{\tau \pm \sqrt{\tau^2 - 4\Delta}}{2}" cite="reading1" at="Section 7.3.1, eqs. (7.42) and (7.43), p. 166" />
+
+$\Delta < 0$ geeft een zadelpunt (saddle). Voor $\Delta > 0$: een knoop als $\tau^2 > 4\Delta$, een spiraal als $\tau^2 < 4\Delta$, stabiel als $\tau < 0$ en labiel als $\tau > 0$, en een centrum (centre) als $\tau = 0$ (pagina's 166–168). Een punt boven een grootheid is $d/dt$.
+
+## Opgave 1
+
+<Exercise id="p1" title="Vaste punten classificeren" points={8} mit="Problem 1">
+
+Een stroming in het $(x, y)$-vlak is
+
+<Formula label="De stroming van Opgave 1" tex="\dot x = x\,(4 + y - x^2), \qquad \dot y = y\,(x - 1)" cite="mit" at="Problem 1, p. 2" />
+
+Bepaal al haar vaste punten, hun stabiliteit en soort, en de eigenvectoren waar die helpen; schets daarna de banen. Het blad geeft dit als één taak; wij splitsen het in drie onderdelen (onze keuze).
+
+<Part label="a" points={2}>
+
+Bepaal alle vaste punten. Geef hun aantal in het eerste vak. Precies één ervan ligt buiten beide assen: geef zijn $y$-coördinaat in het tweede vak.
+
+<Hint>
+
+$\dot y = 0$ vraagt $y = 0$ of $x = 1$. Vul elk geval in $\dot x = 0$ in.
+
+</Hint>
+
+<Answer id="p1a-n" label="Aantal vaste punten:" value="4" tolerance="0.1" calc="p1a-n" />
+
+<Answer id="p1a-y" label="$y$ van het vaste punt buiten de assen:" value="-3" tolerance="0.01" calc="p1a-y" />
+
+<Solution>
+
+**Het idee.** Beide rechterleden zijn producten, dus elk wordt nul als een van zijn factoren nul is.
+
+<Step title="De gevallen">
+
+Als $y = 0$, dan geeft $\dot x = x(4 - x^2) = 0$ dat $x = 0$ of $x = \pm 2$. Als $x = 1$, dan geeft $\dot x = 1\cdot(4 + y - 1) = 0$ dat $y = -3$. Dus
+
+<Formula label="Opgave 1(a): de vaste punten" tex="(0, 0), \qquad (2, 0), \qquad (-2, 0), \qquad (1, -3)" cite="mit" at="Problem 1, p. 2 (our own solution)" />
+
+vier vaste punten, en $(1, -3)$ is het punt buiten de assen.
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+Bij $(1, -3)$: $\dot x = 1\cdot(4 - 3 - 1) = 0$ en $\dot y = -3\cdot 0 = 0$. Het geval $x = 0$ levert niets nieuws op: dan geeft $\dot y = -y = 0$ opnieuw de oorsprong.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Lineariseer rond elk vast punt en geef zijn stabiliteit en soort, één vak per punt. Geef daarna (onze toevoeging) de hoekfrequentie, het imaginaire deel van de eigenwaarden, bij elk vast punt waarvan de eigenwaarden complex zijn, als decimaal getal (in eenheden van 1/tijd).
+
+<Hint>
+
+De matrix is $M = \begin{pmatrix} 4 + y - 3x^2 & x \\ y & x - 1\end{pmatrix}$. Vul elk vast punt in en gebruik dan $\tau$ en $\Delta$.
+
+</Hint>
+
+<Hint>
+
+Bij drie van de punten is $M$ driehoekig, dus haar eigenwaarden zijn de getallen op haar diagonaal.
+
+</Hint>
+
+<Answer id="p1b-00" label="$(0, 0)$ is:" choices={["een zadelpunt", "een stabiele knoop", "een instabiele knoop", "een stabiele spiraal", "een centrum"]} answer={0} />
+
+<Answer id="p1b-20" label="$(2, 0)$ is:" choices={["een stabiele knoop", "een stabiele spiraal", "een zadelpunt", "een instabiele knoop", "een centrum"]} answer={2} />
+
+<Answer id="p1b-m20" label="$(-2, 0)$ is:" choices={["een zadelpunt", "een stabiele knoop", "een stabiele spiraal", "een instabiele spiraal", "een centrum"]} answer={1} />
+
+<Answer id="p1b-13" label="$(1, -3)$ is:" choices={["een stabiele knoop", "een zadelpunt", "een instabiele spiraal", "een centrum", "een stabiele spiraal"]} answer={4} />
+
+<Answer id="p1b-freq" label="Hoekfrequentie van de spiraal:" value="1.414" unit="1/tijd" tolerance="1%" calc="p1b-freq" />
+
+<Solution>
+
+**Het idee.** Bereken de matrix van afgeleiden in elk vast punt en lees haar eigenwaarden af, of haar spoor en determinant.
+
+<Step title="De matrix">
+
+Met $f_x = 4x + xy - x^3$ en $f_y = xy - y$:
+
+<Formula label="Opgave 1(b): de matrix van de gelineariseerde stroming" tex="M = \begin{pmatrix} 4 + y - 3x^2 & x \\ y & x - 1 \end{pmatrix}" cite="mit" at="Problem 1, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De vier punten">
+
+- $(0, 0)$: $M = \mathrm{diag}(4, -1)$. Eigenwaarden $4$ en $-1$, met tegengesteld teken: een **zadelpunt** (labiel).
+- $(2, 0)$: $M = \begin{pmatrix} -8 & 2 \\ 0 & 1\end{pmatrix}$. Eigenwaarden $-8$ en $1$: een **zadelpunt**.
+- $(-2, 0)$: $M = \begin{pmatrix} -8 & -2 \\ 0 & -3\end{pmatrix}$. Eigenwaarden $-8$ en $-3$, beide negatief: een **stabiele knoop**.
+- $(1, -3)$: $M = \begin{pmatrix} -2 & 1 \\ -3 & 0\end{pmatrix}$, met $\tau = -2$, $\Delta = 3$. Omdat $\tau^2 - 4\Delta = -8 < 0$, zijn de eigenwaarden complex, $\lambda = -1 \pm i\sqrt2$, met een negatief reëel deel: een **stabiele spiraal**.
+
+De spiraal dooft uit met de snelheid 1 per tijdseenheid en draait met de hoekfrequentie $\sqrt2 = 1.414$.
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+Bij elk punt is de som van de eigenwaarden $\tau$ en hun product $\Delta$: bijvoorbeeld $(-8)(1) = -8 = \Delta$ bij $(2, 0)$, en $(-1 + i\sqrt2)(-1 - i\sqrt2) = 3$ bij $(1, -3)$. Geen van de vier punten is een grensgeval ($\Delta = 0$, $\tau = 0$ of $\tau^2 = 4\Delta$), dus de lineaire indeling geldt voor de volledige niet-lineaire stroming (pagina 169).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Bepaal de eigenvectoren die bij de schets helpen, en schets de banen in het $(x, y)$-vlak. Geef als controle (onze toevoegingen) de helling $dy/dx$ van de instabiele richting bij het zadelpunt $(2, 0)$, en de helling van de langzame richting (de eigenwaarde $-3$) bij de knoop $(-2, 0)$, beide als decimaal getal.
+
+<Hint>
+
+De $x$-as en de $y$-as bestaan allebei uit hele banen: op $y = 0$ heeft de stroming $\dot y = 0$, en op $x = 0$ heeft ze $\dot x = 0$. Eén eigenvector van elk punt op een as ligt dus langs die as.
+
+</Hint>
+
+<Hint>
+
+Voor de andere eigenvector $(1, s)$ van $\begin{pmatrix} p & q \\ 0 & d\end{pmatrix}$ met eigenwaarde $d$ geeft de eerste rij $p + qs = d$.
+
+</Hint>
+
+<Answer id="p1c-s1" label="Helling van de instabiele richting bij $(2, 0)$:" value="4.5" tolerance="1%" calc="p1c-s1" />
+
+<Answer id="p1c-s2" label="Helling van de langzame richting bij $(-2, 0)$:" value="-2.5" tolerance="1%" calc="p1c-s2" />
+
+<Solution>
+
+**Het idee.** De assen dragen eigen banen, wat bij elk punt op een as één eigenvector vastlegt; de andere volgt uit de eerste rij van $M$.
+
+<Step title="De eigenvectoren">
+
+- $(0, 0)$: de instabiele richting is de $x$-as (eigenwaarde 4), de stabiele de $y$-as (eigenwaarde $-1$).
+- $(2, 0)$: eigenwaarde $-8$ langs de $x$-as; voor de eigenwaarde 1 geeft $-8 + 2s = 1$ dat $s = 9/2$, de richting $(2, 9)$, helling $4.5$.
+- $(-2, 0)$: eigenwaarde $-8$ langs de $x$-as; voor $-3$ geeft $-8 - 2s = -3$ dat $s = -5/2$, de richting $(2, -5)$, helling $-2.5$. Omdat $|-3| < |-8|$, naderen banen deze knoop langs $(2, -5)$, rakend aan die lijn, nadat het snelle deel langs $x$ is uitgedoofd.
+- $(1, -3)$: complexe eigenvectoren, dus geen bijzondere rechte richtingen: banen draaien in een spiraal naar binnen.
+
+<Formula label="Opgave 1(c): de reële eigenvectoren" tex="(2, 0):\ \lambda = 1 \text{ langs } (2, 9), \qquad (-2, 0):\ \lambda = -3 \text{ langs } (2, -5)" cite="mit" at="Problem 1, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De schets">
+
+Op de $x$-as loopt de stroming weg van de oorsprong, van beide kanten naar $x = -2$, en aan beide kanten weg van $x = 2$. Op de $y$-as loopt ze de oorsprong in. In het bovenste halfvlak ($y > 0$) bewegen punten met $x > 1$ omhoog en punten met $x < 1$ omlaag, en $\dot x = 0$ op de parabool $y = x^2 - 4$. Banen verlaten het zadelpunt $(2, 0)$ langs $(2, 9)$: de ene tak stijgt onbegrensd naar rechtsboven, de andere gaat omlaag het onderste halfvlak in en draait in een spiraal naar $(1, -3)$. Omdat beide assen banen zijn, snijdt geen baan ze, en elk kwadrant heeft zijn eigen lot. Punten links van de $y$-as eindigen in de knoop $(-2, 0)$. Punten met $x > 0$, $y < 0$ eindigen in de spiraal, en punten met $x > 0$, $y > 0$ lopen weg naar oneindig (in onze numerieke controle deed elk begin dat we in deze kwadranten probeerden dat).
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+$M\,(2, 9) = (-16 + 18,\ 9) = (2, 9)$ bij $(2, 0)$, en $M\,(2, -5) = (-16 + 10,\ 15) = (-6, 15) = -3\,(2, -5)$ bij $(-2, 0)$. Beide zijn eigenvectoren met de genoemde eigenwaarden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Kraal op een ronddraaiende hoepel" points={15} mit="Problem 2">
+
+Een kraal met massa $m$ glijdt over een hoepel met straal $a$, met wrijvingscoëfficiënt (friction coefficient) $\beta > 0$. De hoepel staat verticaal en draait om zijn verticale middellijn (de $z$-as) met de constante hoeksnelheid $\omega_0$. Met $\theta$ de hoek van de kraal vanaf het laagste punt van de hoepel is haar bewegingsvergelijking (equation of motion)
+
+<Formula label="De kraal op een ronddraaiende hoepel" tex="m a\,\ddot\theta = -\beta\,\dot\theta + m a\,\omega_0^2\sin\theta\left(\cos\theta - \frac{g}{a\omega_0^2}\right)" cite="mit" at="Problem 2, p. 2" />
+
+De aantekeningen bestuderen dezelfde vergelijking (vergelijking (7.35), pagina 162) in de overgedempte limiet, waarin $\ddot\theta$ wordt weggelaten. Hier houd je die term, dus de beweging speelt zich af in de tweedimensionale faseruimte (phase space) $(\theta, w)$.
+
+<Part label="a" points={2}>
+
+Laat zien dat nieuwe variabelen de vergelijking in de dimensieloze vorm brengen
+
+<Formula label="De dimensieloze kraal" tex="\dot\theta = w, \qquad \dot w = \sin\theta\left(\cos\theta - \frac{1}{\gamma}\right) - b\,w" cite="mit" at="Problem 2(a), p. 2" />
+
+met $\gamma > 0$ en $b > 0$, waarin de punt nu de afgeleide naar de dimensieloze tijd $s = \omega_0 t$ betekent. Typ $\gamma$ met `a`, `omega0` en `g`, en $b$ met `beta`, `m`, `a` en `omega0`. Kies daarna in het derde vak een symmetrie van het systeem waarbij beide variabelen betrokken zijn.
+
+<Hint>
+
+Deel de vergelijking door $ma\omega_0^2$. Welke tijdseenheid maakt dan de coëfficiënt van $\sin\theta\cos\theta$ gelijk aan 1?
+
+</Hint>
+
+<Answer id="p2a-gamma" label="$\gamma =$" expr="a*omega0^2/g"
+  vars={{ a: [0.1, 2], omega0: [1, 10], g: [9, 10] }} names={{ omega0: "\\omega_0" }}
+  mistakes={[
+    { expr: "g/(a*omega0^2)", hint: "Dit is 1/γ, het getal dat tussen haakjes naast cos θ staat." }
+  ]} />
+
+<Answer id="p2a-b" label="$b =$" expr="beta/(m*a*omega0)"
+  vars={{ beta: [0.1, 2], m: [0.1, 2], a: [0.1, 2], omega0: [1, 10] }} names={{ beta: "\\beta", omega0: "\\omega_0" }}
+  mistakes={[
+    { expr: "beta/(m*a*omega0^2)", hint: "Hierin zit één factor ω₀ te veel. Door de tijd te veranderen in s = ω₀t wordt θ̇ gelijk aan ω₀ dθ/ds, waardoor een van de twee wegvalt." },
+    { expr: "beta/(m*a)", hint: "Dit is een grootheid per tijdseenheid, in 1/s, geen zuiver getal. Gemeten in de tijdseenheid 1/ω₀ wordt het β/(maω₀)." }
+  ]} />
+
+<Answer id="p2a-sym" label="Het systeem verandert niet onder:" choices={["θ → −θ met w ongewijzigd", "θ → θ + π met w ongewijzigd", "θ → −θ, w → −w", "w → −w met θ ongewijzigd"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Deel door $ma\omega_0^2$ en meet de tijd in eenheden van $1/\omega_0$.
+
+<Step title="De verandering van variabelen">
+
+Delen door $ma\omega_0^2$:
+
+$\ddot\theta/\omega_0^2 = -\frac{\beta}{ma\omega_0^2}\,\dot\theta + \sin\theta\left(\cos\theta - \frac{g}{a\omega_0^2}\right)$.
+
+Met $s = \omega_0 t$ is $d\theta/ds = \dot\theta/\omega_0$ en $d^2\theta/ds^2 = \ddot\theta/\omega_0^2$, dus met $w = d\theta/ds$:
+
+<Formula label="Opgave 2(a): de dimensieloze getallen" tex="\gamma = \frac{a\omega_0^2}{g}, \qquad b = \frac{\beta}{ma\omega_0}" cite="mit" at="Problem 2(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De symmetrie">
+
+Vervang $\theta \to -\theta$ en $w \to -w$. De eerste vergelijking wordt $-\dot\theta = -w$, dezelfde. In de tweede verandert $\sin\theta$ van teken en $\cos\theta$ niet, dus het rechterlid verandert van teken, net als het linkerlid. Het is het spiegelbeeld van de kraal in de draaias: een kraal aan de linkerkant die naar links beweegt, gedraagt zich als een kraal aan de rechterkant die naar rechts beweegt.
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+Eenheden: $a\omega_0^2/g$ is een versnelling gedeeld door een versnelling, en $\beta$ heeft de eenheid van $ma\ddot\theta/\dot\theta$, kg·m/s, dus $\beta/(ma\omega_0)$ is ook een zuiver getal. De andere keuzes falen: $\theta \to -\theta$ alleen keert het teken van $\dot w$ om, maar niet dat van $w$ in $\dot\theta = w$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal de vaste punten voor $b = 0$ en voor $b \neq 0$, en classificeer de stabiliteit en soort van elk punt met alleen een lineaire analyse. Typ de positieve hoek $\theta_*$ van het vaste punt dat alleen voor $\gamma > 1$ bestaat, met `gamma`. Kies wat $\theta = 0$ is voor $\gamma > 1$, en wat $\theta = \pm\theta_*$ zijn als $b = 0$. Typ daarna (onze toevoeging) de waarde van $b$, met `gamma`, waaronder $\pm\theta_*$ spiralen zijn en waarboven ze knopen zijn.
+
+<Hint>
+
+Een vast punt heeft $w = 0$ en $\sin\theta\,(\cos\theta - 1/\gamma) = 0$. Demping komt alleen via $w$ binnen, dus ze verschuift de vaste punten niet.
+
+</Hint>
+
+<Hint>
+
+De matrix is $\begin{pmatrix} 0 & 1 \\ F'(\theta_*) & -b\end{pmatrix}$ met $F(\theta) = \sin\theta\cos\theta - \sin\theta/\gamma$ en $F'(\theta) = \cos 2\theta - \cos\theta/\gamma$. Dus $\tau = -b$ en $\Delta = -F'(\theta_*)$.
+
+</Hint>
+
+<Answer id="p2b-th" label="$\theta_* =$" expr="acos(1/gamma)"
+  vars={{ gamma: [1.2, 5] }} names={{ gamma: "\\gamma" }}
+  mistakes={[
+    { expr: "asin(1/gamma)", hint: "Voor deze hoek is sin θ = 1/γ. Het vaste punt vraagt cos θ = 1/γ (de factor cos θ − 1/γ wordt nul)." }
+  ]} />
+
+<Answer id="p2b-0" label="Voor $\gamma > 1$ is $\theta = 0$:" choices={["een stabiele spiraal", "een zadelpunt", "een centrum", "een stabiele knoop"]} answer={1} />
+
+<Answer id="p2b-c" label="Voor $b = 0$ zijn $\theta = \pm\theta_*$:" choices={["centra", "zadelpunten", "stabiele spiralen", "instabiele knopen"]} answer={0} />
+
+<Answer id="p2b-bc" label="$b$ bij de overgang van spiraal naar knoop:" expr="2*sqrt(1 - 1/gamma^2)"
+  vars={{ gamma: [1.2, 5] }} names={{ gamma: "\\gamma" }}
+  mistakes={[
+    { expr: "sqrt(1 - 1/gamma^2)", hint: "Dit is √Δ. De spiraal wordt een knoop waar τ² = 4Δ, dus b = 2√Δ." },
+    { expr: "2*sqrt(1 - 1/gamma)", hint: "Dit gebruikt Δ = 1 − 1/γ, de waarde bij θ = 0 voor γ < 1. Bij θ = ±θ_* is de determinant sin²θ_* = 1 − 1/γ²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De vaste punten hangen niet van $b$ af; hun soort wel, via het spoor $\tau = -b$.
+
+<Step title="De vaste punten">
+
+$w = 0$ en $\sin\theta = 0$ of $\cos\theta = 1/\gamma$. Dus $\theta = 0$ (onderaan) en $\theta = \pi$ (bovenaan) voor elke $\gamma$, en voor $\gamma > 1$ ook $\theta = \pm\theta_*$ met
+
+<Formula label="Opgave 2(b): de vaste punten opzij" tex="\theta_* = \arccos\frac{1}{\gamma} \quad (\gamma > 1)" cite="reading1" at="Section 7.2.4, p. 162" />
+
+zoals in de overgedempte analyse van de aantekeningen (die $g/(a\omega^2)$ schrijven voor $1/\gamma$). Dezelfde punten gelden voor $b = 0$ en $b \neq 0$.
+
+</Step>
+
+<Step title="De determinant in elk punt">
+
+$\Delta = -F'(\theta_*) = \cos\theta_*/\gamma - \cos 2\theta_*$:
+
+- onderaan, $\theta = 0$: $\Delta = 1/\gamma - 1$, positief voor $\gamma < 1$ en negatief voor $\gamma > 1$;
+- bovenaan, $\theta = \pi$: $\Delta = -1/\gamma - 1 < 0$ altijd;
+- opzij, $\cos\theta_* = 1/\gamma$: $\Delta = 1/\gamma^2 - (2/\gamma^2 - 1) = 1 - 1/\gamma^2 = \sin^2\theta_* > 0$.
+
+</Step>
+
+<Step title="De soorten">
+
+<Formula label="Opgave 2(b): spoor en determinant" tex="\tau = -b, \qquad \Delta(0) = \frac{1}{\gamma} - 1, \qquad \Delta(\pi) = -1 - \frac{1}{\gamma}, \qquad \Delta(\pm\theta_*) = 1 - \frac{1}{\gamma^2}" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+- $\theta = \pi$: een **zadelpunt** voor elke $\gamma$ en $b$.
+- $\theta = 0$, $\gamma > 1$: een **zadelpunt**. Voor $\gamma < 1$: een **centrum** als $b = 0$; als $b > 0$ een stabiele spiraal wanneer $b^2 < 4(1/\gamma - 1)$ en een stabiele knoop wanneer $b^2 > 4(1/\gamma - 1)$.
+- $\theta = \pm\theta_*$ ($\gamma > 1$): **centra** als $b = 0$; als $b > 0$ stabiel, spiralen voor $b < 2\sqrt{1 - 1/\gamma^2}$ en daarboven knopen.
+
+(Bij $\gamma = 1$ heeft het laagste punt $\Delta = 0$, een grensgeval waarover de lineaire analyse niets zegt: dit is de hooivorkbifurcatie van de aantekeningen.)
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+Voor $\gamma = 2$: $\theta_* = \arccos(1/2) = \pi/3$, $\Delta = 3/4$, en de overgang van spiraal naar knoop ligt bij $b = 2\sqrt{3/4} = \sqrt3 = 1.73$. Voor $b = 1$ in onderdeel (d) zijn de punten opzij dus stabiele spiralen. De centra voor $b = 0$ zijn een lineair oordeel; onderdeel (c) bevestigt ze met een behouden grootheid.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={5}>
+
+Neem $b = 0$. Laat zien dat het systeem conservatief is en bepaal een behouden grootheid $H(\theta, w)$. Typ haar in de vorm $\frac12 w^2 + U(\theta)$ met $U(0) = 0$, met `theta`, `w` en `gamma`. Is $H$ de energie? Kies in het tweede vak. Teken daarna het fasebeeld (phase portrait) uit krommen met constante $H$ en geef de vaste punten aan. Neem tot slot (onze toevoeging) $\gamma = 2$ en laat de kraal beginnen in haar stabiele positie $\theta = \pi/3$ (onze keuze): geef de kleinste $w(0) > 0$ die haar over de top brengt, naar $\theta = \pi$, als decimaal getal (in eenheden van $\omega_0$).
+
+<Hint>
+
+Vermenigvuldig $\dot w = F(\theta)$ met $w = \dot\theta$: dan zijn beide leden tijdafgeleiden.
+
+</Hint>
+
+<Hint>
+
+In het laboratoriumstelsel is de kinetische energie van de kraal $\frac12 ma^2(\dot\theta^2 + \omega_0^2\sin^2\theta)$: ze beweegt langs de hoepel en wordt met hem rondgedragen. Vergelijk het teken van de term met $\sin^2\theta$ met je $H$.
+
+</Hint>
+
+<Hint>
+
+De kraal komt over de top als haar $H$ groter is dan de waarde van $H$ in het vaste punt bovenaan.
+
+</Hint>
+
+<Answer id="p2c-h" label="$H =$" expr="w^2/2 - sin(theta)^2/2 + (1 - cos(theta))/gamma"
+  vars={{ w: [-2, 2], theta: [0.2, 2.8], gamma: [0.5, 5] }} names={{ theta: "\\theta", gamma: "\\gamma" }}
+  mistakes={[
+    { expr: "w^2/2 + sin(theta)^2/2 + (1 - cos(theta))/gamma", hint: "Controleer het teken van de term met sin²θ: ẇ = −dU/dθ, en de term sin θ cos θ in ẇ komt van U = −½ sin²θ." },
+    { expr: "w^2/2 - sin(theta)^2/2 - (1 - cos(theta))/gamma", hint: "Controleer het teken van de zwaartekrachtterm: de kracht −sin θ/γ trekt de kraal omlaag, dus U groeit als de kraal stijgt, zoals +(1 − cos θ)/γ." }
+  ]} />
+
+<Answer id="p2c-e" label="Is $H$ de energie?" choices={["Ja: het is de kinetische en zwaarte-energie van de kraal, gedeeld door ma²ω₀²", "Ja, op een constante na: alleen de rotatie-energie van de hoepel is weggelaten", "Nee: het is de energie in het roterende stelsel; de hoepel verricht arbeid", "Nee: H is niet behouden zodra de hoepel draait"]} answer={2} />
+
+<Answer id="p2c-w" label="Kleinste $w(0)$, zonder demping:" value="1.5" unit="ω₀" tolerance="1%" calc="p2c-w" />
+
+<Solution>
+
+**Het idee.** Met $b = 0$ is de vergelijking $\dot w = F(\theta)$, een deeltje in een potentiaal; de potentiaal bevat de centrifugaalterm van de draaiende hoepel.
+
+<Step title="Een behouden grootheid">
+
+De divergentie van de stroming is $\partial\dot\theta/\partial\theta + \partial\dot w/\partial w = 0 + 0 = 0$, dus de stroming behoudt oppervlakten in de faseruimte: ze is conservatief, en in twee dimensies heeft ze een hamiltoniaan (Hamiltonian; paragraaf 7.3.2, pagina 172). Rechtstreeks: met $U(\theta) = -\int F\,d\theta$ is
+
+<Formula label="Opgave 2(c): de behouden grootheid" tex="H(\theta, w) = \frac12 w^2 - \frac12\sin^2\theta + \frac{1 - \cos\theta}{\gamma}, \qquad \dot\theta = \frac{\partial H}{\partial w}, \quad \dot w = -\frac{\partial H}{\partial\theta}" cite="mit" at="Problem 2(c), p. 2 (our own solution)" />
+
+en $\dot H = w\dot w - F(\theta)\,w = 0$.
+
+</Step>
+
+<Step title="Is het de energie?">
+
+In fysische eenheden is $ma^2\omega_0^2\,H = \frac12 ma^2\dot\theta^2 - \frac12 ma^2\omega_0^2\sin^2\theta + mga(1 - \cos\theta)$. De energie in het laboratoriumstelsel is $\frac12 ma^2\dot\theta^2 + \frac12 ma^2\omega_0^2\sin^2\theta + mga(1 - \cos\theta)$, met een plusteken voor de beweging waarmee de hoepel de kraal rondvoert. Het verschil tussen de twee is $ma^2\omega_0^2\sin^2\theta$, en dat verandert als de kraal beweegt, dus de energie in het laboratoriumstelsel is niet behouden: de hoepel duwt de kraal zijwaarts en de motor die $\omega_0$ vasthoudt, verricht arbeid op haar. $H$ is de energie in het stelsel dat met de hoepel meedraait, waarin $-\frac12 ma^2\omega_0^2\sin^2\theta$ de centrifugale potentiële energie is (de integraal van Jacobi van een lagrangiaan die niet van de tijd afhangt).
+
+</Step>
+
+<Step title="Het fasebeeld">
+
+Voor $\gamma > 1$ heeft de potentiaal $U$ minima bij $\pm\theta_*$ (gesloten banen rond centra), een kleine bult bij $\theta = 0$ met $U = 0$, en zijn grootste waarde $U(\pi) = 2/\gamma$ bovenaan. De niveaukrommen $H = 0$ en $H = 2/\gamma$ gaan door de zadelpunten en zijn separatrices: binnen $H = 0$ twee families lussen, één rond elk centrum; daartussen lussen die door het laagste punt en om beide centra heen zwaaien; boven $H = 2/\gamma$ krommen die langs de hele $\theta$-as lopen, terwijl de kraal steeds opnieuw over de top gaat. Voor $\gamma < 1$ is er alleen een centrum onderaan en een zadelpunt bovenaan, zoals bij een slinger.
+
+<Plot variable="x" domain={[-3.1416, 3.1416]} range={[-2.2, 2.2]} xLabel="θ" yLabel="w" samples={800}
+  curves={[
+    { expr: "-0.06 - (-sin(x)^2/2 + (1 - cos(x))/2) >= 0 ? sqrt(2*(-0.06 - (-sin(x)^2/2 + (1 - cos(x))/2))) : NaN" },
+    { expr: "-0.06 - (-sin(x)^2/2 + (1 - cos(x))/2) >= 0 ? -sqrt(2*(-0.06 - (-sin(x)^2/2 + (1 - cos(x))/2))) : NaN" },
+    { expr: "0 - (-sin(x)^2/2 + (1 - cos(x))/2) >= 0 ? sqrt(2*(0 - (-sin(x)^2/2 + (1 - cos(x))/2))) : NaN", dash: true },
+    { expr: "0 - (-sin(x)^2/2 + (1 - cos(x))/2) >= 0 ? -sqrt(2*(0 - (-sin(x)^2/2 + (1 - cos(x))/2))) : NaN", dash: true },
+    { expr: "0.5 - (-sin(x)^2/2 + (1 - cos(x))/2) >= 0 ? sqrt(2*(0.5 - (-sin(x)^2/2 + (1 - cos(x))/2))) : NaN" },
+    { expr: "0.5 - (-sin(x)^2/2 + (1 - cos(x))/2) >= 0 ? -sqrt(2*(0.5 - (-sin(x)^2/2 + (1 - cos(x))/2))) : NaN" },
+    { expr: "sqrt(2*max(0, 1 - (-sin(x)^2/2 + (1 - cos(x))/2)))", dash: true },
+    { expr: "-sqrt(2*max(0, 1 - (-sin(x)^2/2 + (1 - cos(x))/2)))", dash: true },
+    { expr: "sqrt(2*(1.6 - (-sin(x)^2/2 + (1 - cos(x))/2)))" },
+    { expr: "-sqrt(2*(1.6 - (-sin(x)^2/2 + (1 - cos(x))/2)))" }
+  ]}
+  points={[{ x: 0, y: 0 }, { x: 1.0472, y: 0 }, { x: -1.0472, y: 0 }]}
+  caption="Fasebeeld van de kraal zonder demping voor $\gamma = 2$, berekend uit de krommen met constante $H = w^2/2 - \sin^2\theta/2 + (1 - \cos\theta)/2$, dat wil zeggen $w = \pm\sqrt{2(H - U(\theta))}$, voor $H = -0.06$, 0 (gestreept), 0.5, 1 (gestreept) en 1.6. De gestreepte krommen zijn de separatrices door de zadelpunten bij $\theta = 0$ (de middelste stip) en $\theta = \pm\pi$ (bovenaan, aan de linker- en rechterrand); de twee buitenste stippen zijn de centra bij $\theta = \pm\pi/3$." />
+
+</Step>
+
+<Step title="Het getal">
+
+Voor $\gamma = 2$: $H(\pi/3, w_0) = \frac12 w_0^2 - \frac38 + \frac14 = \frac12 w_0^2 - \frac18$, en het punt bovenaan heeft $H(\pi, 0) = 2/\gamma = 1$. Over de top komen vraagt $\frac12 w_0^2 - \frac18 > 1$, dus $w_0 > \sqrt{9/4} = 1.5$.
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+De stationaire punten van $H$ zijn de vaste punten: $\partial H/\partial w = w = 0$ en $\partial H/\partial\theta = -F(\theta) = 0$. Minima van $H$ ($\pm\theta_*$) zijn centra en zadelpunten van $H$ ($0$ en $\pi$ voor $\gamma > 1$) zijn zadelpunten, zoals onderdeel (b) vond. Voor $\omega_0 \to 0$ ($\gamma \to 0$) valt de centrifugaalterm weg en wordt $\gamma H$ de energie $1 - \cos\theta$ van de slinger plus een kinetische term.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={3}>
+
+Neem nu $b = 1$ en $\gamma = 2$. Schets een baan die dicht bij elk stabiel vast punt begint, en een met een beginwaarde $w(0)$ die groot genoeg is om de kraal over de top van de hoepel te laten gaan. Kies in het eerste vak (onze toevoeging) wat een baan dicht bij een stabiel vast punt doet. Geef daarna (onze toevoeging, numeriek opgelost) de kleinste $w(0) > 0$ die de kraal van $\theta = \pi/3$ over de top brengt, naar $\theta = \pi$, als decimaal getal (in eenheden van $\omega_0$). Het blad stelt voor om ook $b = 1/2$ te nemen als je numeriek oplost.
+
+<Hint>
+
+Onderdeel (b) geeft de soort van de punten opzij voor $\gamma = 2$: vergelijk $b = 1$ met $\sqrt3$.
+
+</Hint>
+
+<Hint>
+
+Met wrijving verliest de kraal onderweg $H$, $\dot H = -bw^2$, dus ze heeft meer nodig dan de 1,5 van onderdeel (c). Integreer de vergelijkingen vanaf $(\pi/3, w_0)$ en pas bisectie (bisection) toe op $w_0$: bereikt $\theta$ ooit $\pi$?
+
+</Hint>
+
+<Answer id="p2d-near" label="Dicht bij $\theta = \pi/3$ gaat een baan:" choices={["recht het vaste punt in zonder eromheen te draaien", "op een gesloten lus om het vaste punt heen", "langs één richting van het vaste punt weg", "in een spiraal het vaste punt in"]} answer={3} />
+
+<Answer id="p2d-w" label="Kleinste $w(0)$ met $b = 1$:" value="3.06" unit="ω₀" tolerance="1%" calc="p2d-w" />
+
+<Solution>
+
+**Het idee.** Met wrijving worden de centra van onderdeel (c) stabiele spiralen, en $H$ neemt af langs elke bewegende baan, dus elke kraal eindigt in rust in een van de twee punten opzij (of, bij uitzondering, op een zadelpunt).
+
+<Step title="Dicht bij de stabiele punten">
+
+Bij $\theta = \pm\pi/3$: $\tau = -1$, $\Delta = 3/4$, dus $\lambda = -\frac12 \pm i\frac{1}{\sqrt2}$. Omdat $b = 1 < \sqrt3$, zijn de punten stabiele spiralen: een baan in de buurt draait eenmaal per $2\pi\sqrt2 = 8.9$ tijdseenheden om het punt, terwijl haar afstand krimpt als $e^{-s/2}$. Door de symmetrie van (a) is de spiraal rond $-\pi/3$ het spiegelbeeld van die rond $+\pi/3$.
+
+</Step>
+
+<Step title="Over de top">
+
+$\dot H = w\dot w + U'(\theta)\,w = -bw^2 \le 0$: wrijving neemt $H$ weg. Begint de kraal bij $\theta = \pi/3$ met $w_0 > 0$, dan moet ze bovenaan aankomen met $H > 1$. Onze getallen (SciPy, DOP853, relatieve tolerantie $10^{-11}$, bisectie op $w_0$):
+
+<Formula label="Opgave 2(d): de kleinste beginsnelheid" tex="b = 1:\ w_0 = 3.056, \qquad b = \tfrac12:\ w_0 = 2.238, \qquad b = 0:\ w_0 = 1.500" cite="mit" at="Problem 2(d), p. 2 (our own computation)" />
+
+Een baan die iets sneller begint, passeert $\theta = \pi$, komt aan de andere kant omlaag ($\theta$ voorbij $\pi$ is hetzelfde als de linkerhelft van de hoepel, bij $-\pi/3$) en draait in een spiraal naar het vaste punt bij $\theta = -\pi/3 + 2\pi$, dezelfde positie van de kraal als $-\pi/3$. Een baan net onder de drempel valt terug en draait in een spiraal naar $+\pi/3$.
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+De waarde $1.500$ zonder demping uit het rekenprogramma klopt precies met onderdeel (c), een test van de methode. De waarden met demping zijn groter, meer naarmate $b$ groter is, zoals het hoort. In het fasevlak is de grens tussen de twee uitkomsten de stabiele richting van het zadelpunt bovenaan: begint de kraal precies met $w_0 = 3.056$, dan kruipt ze omhoog naar $\theta = \pi$ en blijft daar staan.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Chaos in een niet-lineaire oscillator zonder demping" points={10} mit="Problem 3">
+
+Is demping nodig voor chaos in de aangedreven slinger? In de aantekeningen is de gedempte, aangedreven slinger de stroming
+
+<Formula label="De gedempte, aangedreven slinger als stroming" tex="\dot\theta = \omega, \qquad \dot\omega = -\frac{1}{q}\,\omega - \sin\theta + a\cos\varphi, \qquad \dot\varphi = \omega_D" cite="reading1" at="Section 7.1.1, eq. (7.9), p. 144" />
+
+Haal de demping weg ($q = \infty$), en schrijf $w$ voor de hoeksnelheid, zoals het blad doet:
+
+<Formula label="De aangedreven slinger zonder demping" tex="\dot\theta = w, \qquad \dot w = -\sin\theta - a\cos\varphi, \qquad \dot\varphi = \omega_D" cite="mit" at="Problem 3, p. 3" />
+
+met $\omega_D = 0.7$. (Het teken van de aandrijving verschilt van de aantekeningen; dat verschuift alleen de fase van de aandrijving met een halve periode.) Het blad vraagt je de demping uit te zetten in het Mathematica-notebook van MIT voor de aangedreven slinger; elk hulpmiddel dat de vergelijkingen integreert, volstaat. Onze getallen komen van een methode van Runge en Kutta van de vierde orde met 256 stappen per periode van de aandrijving, bij verschillende waarden van $a$ gecontroleerd met de DOP853-methode van SciPy (relatieve tolerantie $10^{-10}$). Ons begin is $\theta = 0$, $w = 0$, $\varphi = 0$ bij $t = 0$ (onze keuze), en de Poincarédoorsnede (Poincaré section) legt $(\theta, w)$ vast op de stroboscooptijden $t = 2\pi k/\omega_D$ (onze keuze). Zonder demping dooft niets uit, dus er is geen inschakelverschijnsel (transient) om weg te laten, en de doorsnede hangt af van het begin. Als toets voor chaos gebruiken we de grootste Lyapunovexponent $\lambda$ (paragraaf 7.5, pagina 186, en paragraaf 7.6), geschat over 400 perioden van de aandrijving uit de groei van een kleine verplaatsing die met de gelineariseerde vergelijkingen wordt gevolgd: chaos heeft $\lambda > 0$, terwijl regelmatige beweging een schatting geeft die naar nul krimpt naarmate de berekening langer loopt (onze keuze van toets).
+
+<Part label="a" points={4}>
+
+Maak een bifurcatiediagram van $w$ op de stroboscooptijden tegen $a$, voor minstens $0.1 < a < 2$, met ongeveer 300 stappen in $a$. Zoek een waarde van $a$ in een periodiek venster tussen chaotische gebieden, en toon Poincarédoorsneden die dat bewijzen. Kies als controle (onze toevoeging) in het vak welke van de genoemde waarden vanuit ons begin in zo'n venster ligt.
+
+<Hint>
+
+In het bifurcatiediagram vult chaos een verticale band met verspreide punten; regelmatige beweging geeft bij elke $a$ een paar punten of een dunne lijn. Zoek een gat met dunne lijnen tussen twee banden.
+
+</Hint>
+
+<Answer id="p3a-win" label="Een regelmatig venster tussen chaotische gebieden ligt bij:" choices={["a = 0,60", "a = 1,00", "a = 1,40", "a = 1,90"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Chaos toont zich in het bifurcatiediagram als een brede band en in een Poincarédoorsnede als een wolk van punten; regelmatige beweging als een paar punten of een gladde gesloten kromme.
+
+<Step title="Onze scan">
+
+Vanuit ons begin de grootste Lyapunovexponent over 400 perioden van de aandrijving:
+
+| $a$ | $\lambda$ | Grootste absolute waarde van $w$ op de stroboscooptijden | Beweging |
+|---|---|---|---|
+| 0,10 | 0,0008 | 0,20 | regelmatig |
+| 0,25 | 0,0017 | 0,51 | regelmatig |
+| 0,30 | 0,11 | 2,3 | chaos |
+| 0,60 | 0,15 | 2,9 | chaos |
+| 1,00 | 0,17 | 3,3 | chaos |
+| 1,25 | 0,17 | 3,9 | chaos |
+| 1,40 | 0,0002 | 3,04 | regelmatig |
+| 1,50 | 0,17 | 4,1 | chaos |
+| 1,90 | 0,17 | 4,7 | chaos |
+
+De beweging is chaotisch over bijna het hele bereik van $a \approx 0.29$ tot 2, met een regelmatig venster van ongeveer $a = 1.30$ tot $1.43$, zelf onderbroken door dunne chaotische strookjes (bij 1,33 tot 1,34 en bij 1,38 in onze scan met stappen van 0,01).
+
+</Step>
+
+<Step title="De doorsneden">
+
+Bij $a = 1.40$ vallen de stroboscooppunten om de beurt in drie kleine groepjes, bij $(\theta, w) \approx (-0.5, 3.0)$, $(-0.5, -3.0)$ en $(0, 0)$ (met $\theta$ genomen tussen $-\pi$ en $\pi$): de baan draait om een periodieke baan die zich elke drie perioden van de aandrijving herhaalt, en elk groepje is een kleine gesloten kromme rond een van haar drie punten. In het bifurcatiediagram is dat te zien als drie dunne lijnen bij elke $a$. Bij $a = 1.00$ verspreiden de stroboscooppunten zich daarentegen zonder enige orde over een groot gebied van het $(\theta, w)$-vlak: chaos. Een doorsnede bij 1,25 of 1,50, aan weerszijden van het venster, ziet eruit als die bij 1,00.
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+De stroming heeft divergentie $\partial\dot\theta/\partial\theta + \partial\dot w/\partial w + \partial\dot\varphi/\partial\varphi = 0$: ze behoudt volumes in de faseruimte, dus er zijn geen attractoren en een bifurcatiediagram toont de baan van één begin, geen limiet. Daarom is ons venster een eigenschap van het begin: een ander begin bij $a = 1.40$ kan in de chaotische zee belanden. De berekeningen met DOP853 bij $a = 0.3$, 1.0 en 1.5 gaven Lyapunovexponenten 0,10; 0,17 en 0,18, en bij 0,1 en 0,2 regelmatige beweging, in overeenstemming met de tabel.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Kijk nauwkeurig naar kleine aandrijvingen. Maak een bifurcatiediagram voor $0 < a < 0.1$, en andere grafieken naar keuze. Is er daar chaos? Bij welke waarde in $0 < a < 1$ verschijnt chaos voor het eerst? Toets en onderbouw je antwoord. Kies in het eerste vak wat de beweging vanuit ons begin doet voor $0 < a < 0.1$, en geef in het tweede vak, vanuit ons begin, de kleinste $a$ waarbij de beweging chaotisch is, in drie decimalen.
+
+<Hint>
+
+Bij een kleine aandrijving komt de slinger nauwelijks van het laagste punt weg, dus $\sin\theta \approx \theta$: wat doet een aangedreven harmonische oscillator zonder demping?
+
+</Hint>
+
+<Hint>
+
+Scan $a$ in kleine stappen vanaf 0,2 omhoog en let tegelijk op de grootste absolute waarde van $w$ en op je toets voor chaos. Er gebeurt iets plotselings.
+
+</Hint>
+
+<Answer id="p3b-small" label="Voor $0 < a < 0.1$ is de beweging vanuit ons begin:" choices={["chaotisch bij elke a", "periodiek, precies eenmaal per periode van de aandrijving herhaald", "regelmatig: een mengsel van twee frequenties dat zich nooit precies herhaalt", "alleen chaotisch in een paar smalle vensters"]} answer={2} />
+
+<Answer id="p3b-onset" label="Kleinste chaotische $a$:" value="0.287" tolerance="2%" calc="p3b-onset" />
+
+<Solution>
+
+**Het idee.** Bij een kleine aandrijving blijft de beweging dicht bij het laagste punt, waar de slinger bijna lineair is; chaos vraagt dat de beweging het gebied bij de top bereikt, waar de niet-lineariteit sterk is.
+
+<Step title="Kleine aandrijvingen">
+
+Met $\sin\theta \approx \theta$ is de vergelijking $\ddot\theta + \theta = -a\cos(\omega_D t)$. Vanuit rust bij $\theta = 0$ is haar oplossing
+
+<Formula label="Opgave 3(b): de lineaire respons vanuit rust" tex="\theta(t) = \frac{a}{1 - \omega_D^2}\bigl[\cos t - \cos(\omega_D t)\bigr]" cite="mit" at="Problem 3(b), p. 3 (our own solution)" />
+
+een som van de vrije trilling (frequentie 1) en de gedwongen trilling (frequentie $\omega_D = 0.7$). De verhouding van de twee frequenties is voor deze beweging geen eenvoudige breuk, dus de stroboscooppunten vullen een gladde gesloten kromme: regelmatige, quasi-periodieke (quasi-periodic) beweging, die zich nooit precies herhaalt maar niet chaotisch is. Haar grootte is ongeveer $2a/(1 - \omega_D^2) = 3.9a$, dus voor $a < 0.1$ slingert de slinger minder dan $0.4$ rad uit. Onze schattingen van de Lyapunovexponent liggen daar onder 0,001 en krimpen naarmate de berekening langer loopt: geen chaos.
+
+</Step>
+
+<Step title="Het begin van chaos">
+
+Bij een scan in stappen van 0,0005 over 2000 perioden van de aandrijving blijft de beweging regelmatig tot $a = 0.2870$, met $w$ tussen $-0.59$ en $0.59$. Bij $a = 0.2875$ wordt ze plotseling chaotisch: $\lambda \approx 0.11$ en $w$ bereikt $\pm 2.4$, waarbij de slinger nu op onregelmatige tijdstippen over de top gaat. Vanuit ons begin verschijnt chaos dus voor het eerst bij
+
+<Formula label="Opgave 3(b): het begin van chaos vanuit ons begin" tex="a \approx 0.287" cite="mit" at="Problem 3(b), p. 3 (our own computation)" />
+
+Dit antwoord hoort bij ons begin. Begint de slinger in plaats daarvan dicht bij de top, bij $\theta = 3.0$ of $3.1$ met $w = 0$, dan is de beweging zelfs voor $a = 0.02$ chaotisch (onze schattingen van de Lyapunovexponent 0,04 tot 0,08 over 1500 perioden van de aandrijving, voor $a = 0.02$, 0.05 en 0.1): dicht bij de separatrix van de slinger, waar een slingering lang duurt, beslist de kleinste aandrijving of de slinger over de top gaat of terugvalt. Zonder demping bestaat zo'n dunne chaotische laag rond de separatrix voor elke $a > 0$, dus ook bij kleine $a$ is er chaos, alleen niet voor beginpunten bij het laagste punt.
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+De sprong is plotseling omdat het begin niet op een attractor ligt: bij $a = 0.287$ is de gesloten kromme waarop onze baan ligt nog intact, en net daarboven is de kromme uiteengevallen en ontsnapt de baan naar het chaotische gebied rond de separatrix van de slinger. Een langere berekening kan het begin niet omlaag brengen: onze berekeningen over 400 en 2000 perioden zijn het erover eens dat elke waarde onder 0,2870 regelmatig is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Bifurcatie van een limietcyclus en een vast punt" points={12} mit="Problem 4">
+
+Een systeem voldoet aan
+
+<Formula label="De vergelijking van Opgave 4" tex="\ddot x + a\,\dot x\,(x^2 + \dot x^2 - 1) + x = 0" cite="mit" at="Problem 4, p. 3" />
+
+met een reële constante $a$. Schrijf $w = \dot x$.
+
+<Part label="a" points={4}>
+
+Stel de vergelijkingen van de eerste orde op; typ $\dot w$ met `x`, `w` en `a`. Laat zien dat het systeem voor $a \neq 0$ een cirkelvormige limietcyclus heeft, en geef zijn amplitude (in eenheden van $x$) en zijn periode, beide als decimaal getal (in de dimensieloze tijd van de vergelijking). Dat hij geïsoleerd is, volgt uit onderdeel (c).
+
+<Hint>
+
+Op de cirkel $x^2 + w^2 = 1$ is de factor tussen haakjes nul. Wat blijft er over?
+
+</Hint>
+
+<Answer id="p4a-wdot" label="$\dot w =$" expr="-x - a*w*(x^2 + w^2 - 1)"
+  vars={{ x: [-1.5, 1.5], w: [0.2, 1.5], a: [0.2, 2] }}
+  mistakes={[
+    { expr: "-x + a*w*(x^2 + w^2 - 1)", hint: "Controleer het teken: als je elke term behalve ẍ naar het rechterlid brengt, wordt de dempingsterm negatief." }
+  ]} />
+
+<Answer id="p4a-amp" label="Amplitude:" value="1" tolerance="1%" calc="p4a-amp" />
+
+<Answer id="p4a-per" label="Periode:" value="6.283" tolerance="1%" calc="p4a-per" />
+
+<Solution>
+
+**Het idee.** Op de eenheidscirkel in het $(x, w)$-vlak valt de niet-lineaire term weg, en de beweging is die van een harmonische oscillator, die op de cirkel blijft.
+
+<Step title="De vergelijkingen">
+
+<Formula label="Opgave 4(a): het stelsel van de eerste orde" tex="\dot x = w, \qquad \dot w = -x - a\,w\,(x^2 + w^2 - 1)" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De cirkel">
+
+Probeer $x = \cos t$, $w = -\sin t$. Dan is $x^2 + w^2 = 1$, de factor tussen haakjes is nul, en $\dot w = -\cos t = -x$ klopt. De eenheidscirkel is dus een gesloten baan: een trilling met amplitude 1 en periode $2\pi = 6.283$, met de klok mee doorlopen in het $(x, w)$-vlak.
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+Langs elke baan is $\frac{d}{dt}(x^2 + w^2) = 2x w + 2w\dot w = -2a\,w^2(x^2 + w^2 - 1)$, en dat is nul op de cirkel: een baan die erop begint, blijft erop. Buiten de cirkel is het niet nul (behalve waar $w = 0$), dus naburige cirkels zijn geen banen als $a \neq 0$: de cyclus is geïsoleerd, een limietcyclus. Voor $a = 0$ is het systeem de harmonische oscillator en is elke cirkel een gesloten baan.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal en classificeer alle vaste punten voor $a > 0$, $a < 0$ en $a = 0$, met hun stabiliteit (alleen een lineaire analyse voor grensgevallen). Kies de soort voor $0 < a < 2$ in het eerste vak, en geef (onze toevoeging) in het tweede vak de positieve waarde van $a$ waarbij de soort opnieuw verandert. Stel daarna, op grond van de stabiliteit van het vaste punt en het gedrag van $\dot w$ buiten de cyclus, voor wanneer de limietcyclus stabiel, instabiel of halfstabiel (half-stable) is: kies voor $a > 0$ in het derde vak.
+
+<Hint>
+
+Het enige vaste punt is de oorsprong. Lineariseer: de derdegraadstermen vallen weg, en $a\,w(x^2 + w^2 - 1) \approx -a\,w$.
+
+</Hint>
+
+<Hint>
+
+Buiten de cirkel is $x^2 + w^2 - 1 > 0$, dus voor $a > 0$ werkt de term $-a\,w(\ldots)$ altijd tegen $w$ in: hij werkt als wrijving.
+
+</Hint>
+
+<Answer id="p4b-type" label="Voor $0 < a < 2$ is de oorsprong:" choices={["een stabiele spiraal", "een centrum", "een instabiele knoop", "een instabiele spiraal"]} answer={3} />
+
+<Answer id="p4b-a2" label="$a$ waarbij hij een knoop wordt:" value="2" tolerance="1%" calc="p4b-a2" />
+
+<Answer id="p4b-cyc" label="Voor $a > 0$ is de limietcyclus:" choices={["stabiel", "instabiel", "halfstabiel: aantrekkend van binnen, afstotend van buiten", "halfstabiel: aantrekkend van buiten, afstotend van binnen"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De oorsprong is het enige vaste punt; zijn lineaire matrix heeft spoor $a$. Binnen de cirkel pompt de niet-lineaire term voor $a > 0$ energie erin, buiten de cirkel haalt hij energie eruit.
+
+<Step title="Het vaste punt">
+
+$\dot x = 0$ geeft $w = 0$; dan geeft $\dot w = -x = 0$. Dus alleen de oorsprong. Gelineariseerd:
+
+<Formula label="Opgave 4(b): het gelineariseerde stelsel" tex="M = \begin{pmatrix} 0 & 1 \\ -1 & a \end{pmatrix}, \qquad \tau = a, \quad \Delta = 1, \qquad \lambda_\pm = \frac{a \pm \sqrt{a^2 - 4}}{2}" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De soorten">
+
+- $a > 0$: labiel; een **instabiele spiraal** voor $0 < a < 2$, een instabiele ontaarde knoop (degenerate node) bij $a = 2$ ($\tau^2 = 4\Delta$), een instabiele knoop voor $a > 2$.
+- $a < 0$: stabiel; een stabiele spiraal voor $-2 < a < 0$, een stabiele knoop voor $a < -2$.
+- $a = 0$: een centrum (een grensgeval voor de lineaire analyse, maar hier is het volledige systeem de harmonische oscillator, waarvan de banen precies cirkels zijn).
+
+</Step>
+
+<Step title="Een voorstel voor de cyclus">
+
+Voor $a > 0$ verlaten banen de oorsprong, dus ze moeten ergens eindigen; buiten de cirkel is de term $-a\,w(x^2 + w^2 - 1)$ een wrijving, die ze naar binnen trekt. Van beide kanten worden ze naar de cirkel geduwd: de cyclus zou **stabiel** moeten zijn. Voor $a < 0$ keert alles om: de oorsprong trekt aan, buiten de cirkel pompt de term energie erin, en de cyclus is **instabiel**. Niets maakt hem halfstabiel, wat aan beide kanten dezelfde richting van de beweging zou vragen.
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+$\lambda_+\lambda_- = 1 = \Delta$ en $\lambda_+ + \lambda_- = a = \tau$. Bij $a = 2$ wordt de wortel nul: tweemaal $\lambda = 1$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Ga over op poolcoördinaten (polar coordinates), $x = r\cos\theta$ en $w = r\sin\theta$. Leid de vergelijking van de eerste orde voor $\dot r$ af en typ haar met `a`, `r` en `theta`. Gebruik haar om je voorstel uit (b) te bewijzen, bepaal het bifurcatiepunt, en kies in het tweede vak een redelijke naam voor de bifurcatie.
+
+<Hint>
+
+Differentieer $r^2 = x^2 + w^2$: $r\dot r = x\dot x + w\dot w$.
+
+</Hint>
+
+<Answer id="p4c-rdot" label="$\dot r =$" expr="-a*r*sin(theta)^2*(r^2 - 1)"
+  vars={{ a: [0.2, 2], r: [0.2, 0.9], theta: [0.3, 2.8] }} names={{ theta: "\\theta" }}
+  mistakes={[
+    { expr: "-a*r*cos(theta)^2*(r^2 - 1)", hint: "De dempingsterm vermenigvuldigt w = r sin θ, en hij komt via w ẇ in r ṙ terecht: twee factoren sin θ, niet cos θ." },
+    { expr: "-a*r^2*sin(theta)^2*(r^2 - 1)", hint: "Dit is r ṙ. Deel nog eens door r om ṙ te krijgen." }
+  ]} />
+
+<Answer id="p4c-name" label="Een redelijke naam:" choices={["een zadel-knoopbifurcatie van cycli: twee limietcycli ontmoeten elkaar, smelten samen en verdwijnen", "een superkritische Hopfbifurcatie, met een cyclus die vanaf grootte nul groeit als √a", "een ontaarde Hopfbifurcatie: vast punt en cyclus wisselen van stabiliteit", "een superkritische hooivorkbifurcatie van het vaste punt"]} answer={2} />
+
+<Solution>
+
+**Het idee.** In poolcoördinaten heeft de afstand tot de oorsprong een eigen vergelijking, en haar teken laat direct zien in welke richting banen elke cirkel kruisen.
+
+<Step title="De radiale vergelijking">
+
+$r\dot r = x w + w\big(-x - a\,w(r^2 - 1)\big) = -a\,w^2(r^2 - 1)$, dus met $w = r\sin\theta$:
+
+<Formula label="Opgave 4(c): de vorm in poolcoördinaten" tex="\dot r = -a\,r\sin^2\theta\,(r^2 - 1), \qquad \dot\theta = -1 - a\sin\theta\cos\theta\,(r^2 - 1)" cite="mit" at="Problem 4(c), p. 3 (our own solution)" />
+
+(de tweede uit $r^2\dot\theta = x\dot w - w\dot x$).
+
+</Step>
+
+<Step title="Het bewijs">
+
+Neem $a > 0$. Voor $0 < r < 1$ is $\dot r \ge 0$, en voor $r > 1$ is $\dot r \le 0$, met gelijkheid alleen waar $\sin\theta = 0$. Dicht bij de cirkel is $\dot\theta \approx -1$, dus een baan passeert die twee punten snel en blijft gemiddeld naar $r = 1$ bewegen: gemiddeld over één omloop is $\dot r \approx -\frac{a}{2}r(r^2 - 1)$. De cyclus is stabiel en wordt van beide kanten genaderd. Voor $a < 0$ keren de tekens om en is de cyclus instabiel. Dit bewijst het voorstel van (b), en laat ook zien dat de cyclus geïsoleerd is: geen andere cirkel is een baan.
+
+</Step>
+
+<Step title="De bifurcatie">
+
+Bij $a = 0$ verandert het vaste punt van een stabiele in een instabiele spiraal, waarbij zijn eigenwaarden $\frac{a}{2} \pm i\sqrt{1 - a^2/4}$ de imaginaire as kruisen, en op hetzelfde moment verandert de limietcyclus van instabiel in stabiel. Dat is het kenmerk van een Hopfbifurcatie (Hopf bifurcation; paragraaf 7.4.2, pagina 178), maar hier groeit de cyclus niet vanaf grootte nul: hij ligt bij $r = 1$ voor elke $a \neq 0$, en bij $a = 0$ is het hele vlak gevuld met cirkels. Een redelijke naam is een **ontaarde Hopfbifurcatie**: het vaste punt en de cyclus wisselen hun stabiliteit, enigszins zoals de twee vaste punten van een transkritische bifurcatie (transcritical bifurcation).
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+Vergelijk de normaalvorm van de superkritische Hopfbifurcatie uit de aantekeningen,
+
+<Formula label="Normaalvorm van de superkritische Hopfbifurcatie" tex="\dot r = \mu r - r^3, \qquad \dot\theta = \omega + br^2" cite="reading1" at="Section 7.4.2, eq. (7.64), p. 178" />
+
+waarvan de cyclus straal $\sqrt\mu$ heeft en op het vaste punt krimpt als $\mu \to 0$. Hier heeft de gemiddelde vergelijking $\dot r \approx \frac{a}{2}r(1 - r^2)$ haar cyclus bij $r = 1$ voor elke $a$, en de factor $a$ ervoor bepaalt alleen hoe snel banen hem naderen. Voor $a = 2$ is de gemiddelde vergelijking het systeem $\dot r = r(1 - r^2)$ van vergelijking (7.57) van de aantekeningen (pagina 174).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Chaos in afbeeldingen" points={15} mit="Problem 5">
+
+Chaos in een stroming van differentiaalvergelijkingen van de eerste orde vraagt drie variabelen en niet-lineariteit. Een afbeelding, $x_{n+1} = f(x_n)$, die een discrete rij punten geeft, kan met één variabele chaotisch zijn. (De Poincarédoorsnede van de aangedreven slinger wijst hier al op: ook zij is een rij punten.) Het eenvoudigste voorbeeld is de logistische afbeelding,
+
+<Formula label="De logistische afbeelding" tex="x_{n+1} = r\,x_n(1 - x_n)" cite="mit" at="Problem 5, p. 4" />
+
+met een vaste regelparameter (control parameter) $r$. Het blad toont haar bifurcatiediagram, gemaakt door de eerste 300 waarden van $x_n$ weg te laten en de volgende 301 uit te zetten voor veel waarden van $r$: als de inschakelverschijnselen zijn uitgedoofd, liggen de punten op een attractor die niet van $x_0$ afhangt, en naarmate $r$ groeit, doorloopt de attractor een reeks periodeverdubbelingen naar chaos, zoals de gedempte, aangedreven slinger. Het blad stelt het Mathematica-notebook van MIT voor de afbeelding voor; elk hulpmiddel volstaat. Het begin van het diagram, waar het eenvoudige formules heeft, is hier getekend:
+
+<Plot variable="r" domain={[2.6, 4]} range={[0, 1]} xLabel="r" yLabel="xₙ voor grote n" samples={600}
+  curves={[
+    { expr: "r <= 3 ? 1 - 1/r : NaN", label: "vast punt" },
+    { expr: "r >= 3 and r <= 3.4495 ? (r + 1 + sqrt((r - 3)*(r + 1)))/(2*r) : NaN", label: "2-cyclus" },
+    { expr: "r >= 3 and r <= 3.4495 ? (r + 1 - sqrt((r - 3)*(r + 1)))/(2*r) : NaN" },
+    { expr: "r > 3 ? 1 - 1/r : NaN", dash: true }
+  ]}
+  caption="De eerste takken van het bifurcatiediagram van de logistische afbeelding, berekend uit de exacte formules: het vaste punt $x = 1 - 1/r$ (stabiel tot $r = 3$, gestreept waar het labiel is) en de twee punten van de 2-cyclus, $[r + 1 \pm \sqrt{(r - 3)(r + 1)}]/2r$, stabiel tot $r = 1 + \sqrt{6} = 3.449$. De 4-cyclus en hogere cycli, en de chaotische banden voorbij $r \approx 3.57$, hebben geen eenvoudige formule; een numeriek diagram laat ze zien." />
+
+<Part label="a" points={3}>
+
+Toets de gevoeligheid voor de beginvoorwaarden: bereken $\{x_n\}$ en $\{x'_n\}$ vanuit twee naburige beginwaarden $x_0$ en $x'_0$, eenmaal voor een waarde van $r$ waarbij de afbeelding periodiek is en eenmaal waarbij ze chaotisch is, en zet $x_n - x'_n$ uit tot een voldoende grote $n$. Neem $r = 3.2$ en $r = 4$, met $x_0 = 0.3$ en $x'_0 = x_0 + \delta$ (onze keuzes). Hoe klein moet $\delta$ voor $r = 4$ zijn om zeker te weten dat $|x_n - x'_n| < 10^{-6}$ bij $n = 15$? Geef de grootste zulke $\delta$ (voor kleine $\delta$ groeit het verschil evenredig met $\delta$), getypt als bijvoorbeeld `2.5e-9`.
+
+<Hint>
+
+Voor een kleine $\delta$ is $x_n - x'_n \approx -\frac{dx_n}{dx_0}\,\delta$, en volgens de kettingregel is $\frac{dx_n}{dx_0}$ het product van de factoren $f'(x_j)$ langs de baan, voor $j = 0$ tot $n - 1$.
+
+</Hint>
+
+<Hint>
+
+$f'(x) = r(1 - 2x)$. Vermenigvuldig de vijftien factoren op een computer, of itereer beide beginwaarden en maak $\delta$ kleiner tot aan de voorwaarde voldaan is.
+
+</Hint>
+
+<Answer id="p5a-d" label="Grootste $\delta$:" value="3.66e-11" tolerance="2%" calc="p5a-d" />
+
+<Solution>
+
+**Het idee.** Bij chaotische beweging wordt een klein verschil bij elke stap vermenigvuldigd met de grootte van $f'$, gemiddeld met $e^\lambda$, met $\lambda$ de Lyapunovexponent; bij periodieke beweging krimpt het.
+
+<Step title="Het periodieke geval">
+
+Bij $r = 3.2$ is de attractor de 2-cyclus ($3 < r < 3.449$). Met $\delta = 10^{-6}$ is ons verschil $4.0\times10^{-6}$ bij $n = 10$ (de baan komt eerst dicht langs het labiele vaste punt), $5.4\times10^{-8}$ bij $n = 20$ en $5.8\times10^{-12}$ bij $n = 30$: elke twee stappen wordt het vermenigvuldigd met de vermenigvuldigingsfactor (multiplier) van de 2-cyclus, $f'(p)f'(q) = 4 + 2r - r^2 = 0.16$ (het product van vergelijking (7.77), pagina 185), dus het krimpt elke twee stappen met een factor van ongeveer 6: geen gevoeligheid.
+
+</Step>
+
+<Step title="Het chaotische geval">
+
+Bij $r = 4$ is het product van de vijftien factoren $4(1 - 2x_n)$ langs de baan vanaf $x_0 = 0.3$
+
+<Formula label="Opgave 5(a): het uitrekken na vijftien stappen" tex="\frac{dx_n}{dx_0} = \prod_{j=0}^{n-1} f'(x_j) = -2.729\times10^{4} \ \ (n = 15), \qquad \delta < \frac{10^{-6}}{2.729\times10^{4}} = 3.66\times10^{-11}" cite="reading1" at="Section 7.5, eq. (7.79), p. 186" />
+
+Beide beginwaarden rechtstreeks itereren klopt hiermee: $\delta = 3\times10^{-11}$ geeft $|x_n - x'_n| = 8.2\times10^{-7}$ bij $n = 15$, en $\delta = 4\times10^{-11}$ geeft $1.09\times10^{-6}$. Om 15 stappen in de hand te houden, heb je ongeveer elf cijfers nodig.
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+Bij $r = 4$ maakt de substitutie $x = \sin^2(\pi u)$ van de afbeelding de verdubbeling $u \to 2u$, dus de Lyapunovexponent is $\ln 2$ en een verschil groeit in 15 stappen gemiddeld met een factor $2^{15} = 32768$; dat geeft $\delta \approx 3.1\times10^{-11}$, dicht bij maar niet gelijk aan de exacte waarde voor dit begin, die het vak controleert. Dezelfde substitutie geeft de afgeleide exact, $dx_n/dx_0 = 2^n\sin(2^{n+1}\pi u_0)/\sin(2\pi u_0)$ met $\sin^2(\pi u_0) = x_0$, en voor $n = 15$ heeft die dezelfde waarde.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal door in te zoomen op het bifurcatiediagram de eerste vier waarden van $r$ waarbij periodeverdubbelingen optreden (het blad noemt ze a₁ tot a₄; wij schrijven $r_1$ tot $r_4$, zoals de aantekeningen). Twee ervan zijn $r_1 = 3$ en $r_2 = 1 + \sqrt6 = 3.4495$. Geef $r_3$ en $r_4$ in vier decimalen, en de twee verhoudingen $(r_2 - r_1)/(r_3 - r_2)$ en $(r_3 - r_2)/(r_4 - r_3)$, die in ongeveer twee significante cijfers zouden moeten overeenkomen.
+
+<Hint>
+
+Bij een verdubbeling splitsen de takken langzaam, dus een bifurcatiediagram geeft de verdubbelingspunten maar tot op ongeveer drie decimalen. Voor betere waarden zoek je waar de vermenigvuldigingsfactor van de $2^k$-cyclus, het product van $f'$ over de cyclus, $-1$ bereikt.
+
+</Hint>
+
+<Answer id="p5b-r3" label="$r_3 =$ (4 decimalen)" value="3.5441" tolerance="0.0005" calc="p5b-r3" />
+
+<Answer id="p5b-r4" label="$r_4 =$ (4 decimalen)" value="3.5644" tolerance="0.0005" calc="p5b-r4" />
+
+<Answer id="p5b-q1" label="$(r_2 - r_1)/(r_3 - r_2) =$" value="4.751" tolerance="3%" calc="p5b-q1" />
+
+<Answer id="p5b-q2" label="$(r_3 - r_2)/(r_4 - r_3) =$" value="4.656" tolerance="3%" calc="p5b-q2" />
+
+<Solution>
+
+**Het idee.** Een $2^k$-cyclus wordt instabiel als zijn vermenigvuldigingsfactor $-1$ passeert; de afstand tussen opeenvolgende verdubbelingen krimpt met een bijna constante factor.
+
+<Step title="De verdubbelingspunten">
+
+Door $f^{(2^k)}(x) = x$ samen met $\prod f'(x_j) = -1$ over de cyclus op te lossen (de methode van Newton in mpmath), vinden we
+
+<Formula label="Opgave 5(b): de eerste vier periodeverdubbelingen" tex="r_1 = 3, \qquad r_2 = 3.449490, \qquad r_3 = 3.544090, \qquad r_4 = 3.564407" cite="mit" at="Problem 5(b), p. 4 (our own computation)" />
+
+</Step>
+
+<Step title="De verhoudingen">
+
+$(r_2 - r_1)/(r_3 - r_2) = 0.449490/0.094600 = 4.751$ en $(r_3 - r_2)/(r_4 - r_3) = 0.094600/0.020317 = 4.656$. Ze komen in twee significante cijfers overeen, 4,7, en naderen het getal van Feigenbaum (Feigenbaum number)
+
+<Formula label="Het getal van Feigenbaum" tex="\delta_F = \lim_{\alpha\to\infty}\frac{r_\alpha - r_{\alpha-1}}{r_{\alpha+1} - r_\alpha} \approx 4.669201" cite="reading1" at="Section 7.5, eq. (7.81), p. 187" />
+
+(de volgende verhouding, met de vijfde verdubbeling bij $r = 3.568759$, is 4,668).
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+De eerste twee waarden zijn exact: het vaste punt $1 - 1/r$ heeft vermenigvuldigingsfactor $2 - r$ (aantekeningen, vergelijking (7.74), pagina 184), die $-1$ is bij $r = 3$, en de vermenigvuldigingsfactor $4 + 2r - r^2$ van de 2-cyclus is $-1$ bij $r = 1 + \sqrt6$. Als de afstanden met $\delta_F$ krimpen, hopen de verdubbelingen zich op bij $3 + 0.4495/(1 - 1/4.669) = 3.572$ (vergelijking (7.83)), dicht bij het werkelijke begin van chaos, 3,5699.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Laat zien dat tussen de eerste en de tweede bifurcatie de twee waarden van $x$ op de attractor voldoen aan
+
+<Formula label="De derdegraadsvergelijking voor de 2-cyclus" tex="r^3x^2(2 - x) - r^2(r + 1)\,x + (r^2 - 1) = 0" cite="mit" at="Problem 5(c), p. 5" />
+
+De derdegraadsvergelijking heeft een derde wortel. Typ als controle (onze toevoegingen) de grootste van de twee waarden op de attractor en de derde wortel, met `r`.
+
+<Hint>
+
+De twee waarden zijn elk een vast punt van $f(f(x))$, maar niet van $f$. Schrijf $f(f(x)) = x$ uit en haal de wortel weg die je al kent.
+
+</Hint>
+
+<Answer id="p5c-p" label="Grootste waarde op de attractor:" expr="(r + 1 + sqrt((r - 3)*(r + 1)))/(2*r)"
+  vars={{ r: [3.05, 3.44] }}
+  mistakes={[
+    { expr: "(r + 1 - sqrt((r - 3)*(r + 1)))/(2*r)", hint: "Dit is de kleinste van de twee waarden: de wortel staat er met een minteken in." }
+  ]} />
+
+<Answer id="p5c-third" label="Derde wortel:" expr="1 - 1/r"
+  vars={{ r: [3.05, 3.44] }}
+  mistakes={[
+    { expr: "0", hint: "x = 0 is een vast punt van de afbeelding, maar geen wortel van de derdegraadsvergelijking: die heeft de constante term r² − 1, en die is niet nul. Die wortel is weggehaald bij het delen door x." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een punt van de 2-cyclus keert na twee stappen terug: $f(f(x)) = x$. Die vergelijking geldt ook voor de vaste punten, $0$ en $1 - 1/r$; haal je de wortel $x = 0$ weg, dan blijft de derdegraadsvergelijking over.
+
+<Step title="De derdegraadsvergelijking">
+
+$f(f(x)) = r\,f(x)\,(1 - f(x))$ met $f(x) = rx(1 - x)$. Deel voor $x \neq 0$ de vergelijking $f(f(x)) = x$ door $x$:
+
+<Formula label="Opgave 5(c): de derdegraadsvergelijking uit $f(f(x)) = x$" tex="r^2(1 - x)\bigl[1 - rx(1 - x)\bigr] - 1 = (r^2 - 1) - r^2(r + 1)\,x + r^3x^2(2 - x) = 0" cite="mit" at="Problem 5(c), p. 5 (our own solution)" />
+
+en dat is de derdegraadsvergelijking van het blad. Uitwerken: $r^2 - r^2x - r^3x(1 - x)^2 - 1$, en $-r^3x(1 - 2x + x^2) - r^2x = -r^2(r + 1)x + 2r^3x^2 - r^3x^3$.
+
+</Step>
+
+<Step title="Haar drie wortels">
+
+Het vaste punt $1 - 1/r$ voldoet ook aan $f(f(x)) = x$, dus $rx - (r - 1)$ is een factor:
+
+$r^3x^2(2 - x) - r^2(r + 1)x + (r^2 - 1) = -\big(rx - r + 1\big)\big(r^2x^2 - r(r + 1)x + (r + 1)\big)$.
+
+De tweedegraadsfactor geeft de twee punten van de cyclus,
+
+<Formula label="Opgave 5(c): de 2-cyclus" tex="x = \frac{r + 1 \pm \sqrt{(r - 3)(r + 1)}}{2r}" cite="mit" at="Problem 5(c), p. 5 (our own solution)" />
+
+reëel voor $r > 3$. Tussen $r = 3$ en $1 + \sqrt6$ vormen ze de attractor, en de derde wortel, $1 - 1/r$, is het labiele vaste punt.
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+Bij $r = 3$ wordt de wortel nul en zijn beide punten gelijk aan $2/3 = 1 - 1/3$: de cyclus ontstaat uit het vaste punt, zoals bij een periodeverdubbeling hoort. Bij $r = 3.2$: $x = 0.7995$ en $0.5130$, en $3.2 \times 0.7995 \times 0.2005 = 0.5130$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Maak bifurcatiediagrammen voor nog drie afbeeldingen:
+
+<Formula label="Nog drie afbeeldingen" tex="\text{(i)}\ x_{n+1} = r\cos x_n, \qquad \text{(ii)}\ x_{n+1} = r x_n - x_n^3, \qquad \text{(iii)}\ x_{n+1} = e^{-r x_n}" cite="mit" at="Problem 5(d), p. 5" />
+
+Alle drie vertonen periodeverdubbeling; twee ervan zijn chaotisch, en kies voor die twee een bereik van $r$ dat zowel chaotische als regelmatige gebieden laat zien. Kies in het eerste vak de afbeelding die niet chaotisch is. Geef daarna (onze toevoegingen) voor elke afbeelding de waarde van $r$ van de eerste periodeverdubbeling, in drie decimalen.
+
+<Hint>
+
+Een vast punt van een afbeelding verdubbelt zijn periode waar zijn vermenigvuldigingsfactor $f'(x_*)$ door $-1$ gaat. Voor (i) betekent dat $x_* = r\cos x_*$ en $r\sin x_* = 1$ tegelijk.
+
+</Hint>
+
+<Hint>
+
+Afbeelding (iii) is dalend in $x$. Wat betekent dat voor $f(f(x))$, en voor de cycli die ze kan hebben?
+
+</Hint>
+
+<Answer id="p5d-not" label="De afbeelding die niet chaotisch is:" choices={["(i) r cos x", "(iii) exp(−r x)", "(ii) r x − x³"]} answer={1} />
+
+<Answer id="p5d-i" label="(i), eerste verdubbeling bij $r =$" value="1.319" tolerance="1%" calc="p5d-i" />
+
+<Answer id="p5d-ii" label="(ii), eerste verdubbeling bij $r =$" value="2" tolerance="1%" calc="p5d-ii" />
+
+<Answer id="p5d-iii" label="(iii), eerste verdubbeling bij $r =$" value="2.718" tolerance="1%" calc="p5d-iii" />
+
+<Solution>
+
+**Het idee.** Zoek het vaste punt waarvan de vermenigvuldigingsfactor als eerste $-1$ bereikt; laat daarna de afbeelding lopen om te zien wat er volgt.
+
+<Step title="(i) $r\cos x$">
+
+$x_* = r\cos x_*$ en $f'(x_*) = -r\sin x_* = -1$ geven $x_*\tan x_* = 1$, dus $x_* = 0.8603$ en $r = \sqrt{x_*^2 + 1} = 1.319$. Onze berekeningen (begin $x_0 = 0.5$, 1000 stappen weggelaten, Lyapunovexponent over 4000 stappen): een 2-cyclus bij $r = 1.4$ tot 1.8, een 4-cyclus bij 1,9, chaos vanaf ongeveer $r = 2.0$ (exponent 0,16 bij $r = 2.0$, 0,36 bij 2,2), met een periodiek venster bij 2,6 en opnieuw een stabiel vast punt dicht bij $x = -r$ vanaf $r \approx 3$. Een bereik zoals $1 < r < 3$ laat alles zien.
+
+</Step>
+
+<Step title="(ii) $r x - x^3$">
+
+De vaste punten zijn $0$ (vermenigvuldigingsfactor $r$) en $x_* = \pm\sqrt{r - 1}$ voor $r > 1$, met vermenigvuldigingsfactor $r - 3x_*^2 = 3 - 2r$, die $-1$ is bij $r = 2$. Onze berekeningen: een 2-cyclus bij 2,05 tot 2,2, een 4-cyclus bij 2,25, chaos vanaf ongeveer $r = 2.35$, een venster bij 2,7, en chaos tot $r = 3$, waarboven banen naar oneindig ontsnappen. De afbeelding is oneven, $f(-x) = -f(x)$, dus elke attractor onder ongeveer $r = 2.6$ heeft een spiegelbeeldige tweeling bij negatieve $x$; de twee banden smelten samen tot één bij $r = 2.6$. Een bereik $1.5 < r < 3$ laat het zien.
+
+</Step>
+
+<Step title="(iii) $e^{-r x}$">
+
+Het vaste punt $x_* = e^{-rx_*}$ heeft vermenigvuldigingsfactor $-rx_*$, die $-1$ is als $rx_* = 1$: dan is $x_* = e^{-1}$ en $r = e = 2.718$. Daarna een 2-cyclus, en verder niets: onze berekeningen tot $r = 20$ tonen de 2-cyclus met negatieve Lyapunovexponenten. De reden is dat $f$ dalend is, dus $f(f(x))$ is stijgend, en een stijgende afbeelding van een lijn verplaatst elk punt monotoon naar een vast punt ervan. De baan van $f$ zet zich dus vast op een vast punt of een 2-cyclus, en nooit op iets langers of op chaos.
+
+<Formula label="Opgave 5(d): de eerste periodeverdubbelingen" tex="\text{(i)}\ r = 1.319, \qquad \text{(ii)}\ r = 2, \qquad \text{(iii)}\ r = e = 2.718" cite="mit" at="Problem 5(d), p. 5 (our own solution)" />
+
+</Step>
+
+<Step title="Controle van het resultaat">
+
+Bij elke verdubbeling is de vermenigvuldigingsfactor precies $-1$: voor (i) is $-1.319\sin(0.8603) = -1.000$; voor (ii) $3 - 2(2) = -1$; voor (iii) $-e\cdot e^{-1} = -1$. Afbeelding (iii) vertoont wel één periodeverdubbeling, zoals het blad zegt, en daarom passen "alle drie vertonen periodeverdubbeling" en "twee zijn chaotisch" bij elkaar.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
