@@ -4784,3 +4784,8 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | rotation on a page without curl | "de rotatie" is fine; "de draaiing" only where the page also uses curl, or for "turn" | | 8-962-problem-set-5 |
 | wedge (geometry); proper acceleration; uniformly accelerated observers; connection coefficients | de wig; de eigenversnelling; eenparig versnelde waarnemers; de connectiecoëfficiënten ("De connectiecoëfficiënten, ofwel Christoffelsymbolen (Christoffel symbols)") | | 8-962-problem-set-5 |
 | only (two kinds, a few terms) | "slechts" (never "maar" where it can read as "but") | review finding | 8-962-problem-set-5 |
+| tedious | omslachtig (never "langdradig", which is long-winded) | review finding (twice) | linearized-gravity-static-limit |
+| metric perturbation; trace-reversed perturbation; nearly Lorentz coordinates; nearly flat | de storing (van de metriek); de storing met omgekeerd spoor; de bijna-Lorentzcoördinaten; bijna vlak | | linearized-gravity-static-limit |
+| pure gauge; gauge generators; infinitesimal coordinate shift; Lorenz gauge (Hughes: "Lorentz gauge") | zuiver ijk / een zuivere ijk; de ijkgeneratoren; de infinitesimale coördinatenverschuiving; de Lorenzijk (de Lorentzijk where Hughes says it) | | linearized-gravity-static-limit |
+| weak-field metric; retarded Green's function; grazing ray; gravito-electric / gravitomagnetic | de metriek van een zwak veld; de vertraagde Greenfunctie; een scherende lichtstraal; gravito-elektrisch / gravitomagnetisch | | linearized-gravity-static-limit |
+| spherical-like coordinates; (a geodesic) feels | coördinaten van het type bolcoördinaten; "voelt" (never "merkt") | review finding | linearized-gravity-static-limit |
