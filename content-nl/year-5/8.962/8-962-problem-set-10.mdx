@@ -1,0 +1,559 @@
+---
+translatedFrom: "e2a8a500da31"
+status: reviewed
+title: "Opgavenset 10: isotrope coördinaten voor de Schwarzschildmetriek, neutronensterren uit de TOV-vergelijkingen en de zwaarste stabiele ster"
+summary: "Drie opgaven over bolvormige lichamen in de algemene relativiteitstheorie (general relativity). Een verandering van de radiale coördinaat (radial coordinate) brengt de Schwarzschildmetriek (Schwarzschild metric) in isotrope vorm (isotropic form), en ver van het lichaam wordt ze de metriek van een zwak veld (weak-field metric) uit de gelineariseerde zwaartekracht (linearized gravity). Dan een numeriek project: neutronensterren (neutron stars) opgebouwd met de vergelijkingen van Tolman, Oppenheimer en Volkoff (Tolman–Oppenheimer–Volkoff equations) en een polytrope toestandsvergelijking (polytropic equation of state), in eenheden waarin massa's en dichtheden machten van een kilometer zijn. De straal, de massa en de roodverschuiving aan het oppervlak (surface redshift) van één ster, de massa die je vindt door de vloeistof over het eigenvolume (proper volume) op te tellen, en de bindingsenergie (binding energy). Tot slot een reeks sterren met toenemende centrale dichtheid (central density), de overgang van stabiel (stable) naar instabiel (unstable), en de grootste massa die deze toestandsvergelijking toestaat."
+---
+
+Deze set oefent twee lessen: [de Schwarzschildmetriek, de stelling van Birkhoff en de TOV-vergelijkingen](/courses/8-962/schwarzschild-birkhoff-tov) en [sterren met constante dichtheid, de limiet van Buchdahl en toestandsvergelijkingen](/courses/8-962/buchdahl-equations-of-state-schwarzschild). De opgaven volgen Problem Set 10 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van ons. Opgave 2 is het numerieke project dat Hughes een van zijn favoriete huiswerkopgaven noemt (transcript van college 21, pagina 2).
+
+Een paar dingen die je over de bron moet weten. Bovenaan het blad staat "8.962 Spring 2006": voor de cursus van 2020 gebruikte MIT een ouder blad opnieuw, en onze bron is de pagina die de cursus van 2020 daarvoor heeft. Het blad heeft gedrukte paginanummers, die hieronder als "p. 1" tot en met "p. 4" voorkomen. De transcripten van de colleges hebben geen gedrukte paginanummers, dus een transcriptpagina hieronder is een pagina van de pdf. Een transcript legt vast wat er gezegd is, niet wat er op het bord geschreven is, dus een formule die naar een transcriptpagina verwijst, staat hier in de vorm van de les bij dat college. Het blad heeft geen figuur. Voor het stabiliteitscriterium (stability criterion) noemt het een leerboek, dat hier niet nodig is.
+
+Twee details van het blad worden als volgt behandeld. In Opgave 2(c) definieert het blad de roodverschuiving aan het oppervlak als $(E_\text{ob} - E_\text{em})/E_\text{ob}$. Licht dat uit een ster omhoog klimt, verliest energie, dus deze grootheid is negatief; bij de gewone roodverschuiving staan de twee energieën andersom, en wij vragen naar dat positieve getal (het heeft dezelfde grootte). In Opgave 2 raadt het blad de routine van Mathematica voor differentiaalvergelijkingen (differential equations) aan en zegt het dat MIT een voorbeeld zou publiceren; elk hulpmiddel is goed, en de uitwerkingen zeggen wat wij gebruikten.
+
+Sommige vakken zijn onze toevoeging, elk gemarkeerd waar het staat: de componenten in eerste orde in Opgave 1(b), de omrekeningsfactor (conversion factor) van $K$ in Opgave 2(a), de formule voor de waargenomen energie in Opgave 2(c), het keuzevak van Opgave 3(a) en de centrale dichtheid van de zwaarste ster in Opgave 3(b).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier (Opgave 1) of op een computer (Opgaven 2 en 3). Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie die ernaast staat, in de eenheid die de vraag noemt. Een formulevak neemt gewone tekst aan, bijvoorbeeld `G*M/rbar` of `E*(1 - M/R)`, en accepteert elke juiste schrijfwijze van het antwoord. Het behandelt zijn letters als onafhankelijk, dus elke vraag zegt welke letters je typt: `rbar` voor $\bar r$, en in Opgave 2(c) `E` voor $E_\text{em}$, `M` voor $M_\star$ en `R` voor $R_\star$.
+
+Geef een getalantwoord in 3 significante cijfers (significant figures) en houd er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel, misschien niet geaccepteerd. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+Het blad van MIT geeft geen punten. De punten hier, en hun verdeling over de onderdelen, zijn van ons. Als je vastzit, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De conventies zijn die van de lessen. De metriek (metric) heeft de signatuur (signature) $(-,+,+,+)$. In Opgave 1 is de lichtsnelheid (speed of light) 1 en blijft de gravitatieconstante van Newton (Newton's constant) $G$ staan. In Opgaven 2 en 3 zijn zowel $G$ als $c$ gelijk aan 1 en is elke grootheid een macht van een kilometer, behalve waar een getal in grammen en centimeters gegeven is. $d\Omega^2 = d\theta^2 + \sin^2\theta\,d\phi^2$ is de metriek van het boloppervlak met straal één. Voor de getallen gebruiken we de waarden van CODATA 2018: $G = 6.67430\times 10^{-8}$ cm³ g⁻¹ s⁻² (gemeten), $c = 2.99792458\times 10^{10}$ cm/s (exact), $\hbar = 1.054571817\times 10^{-27}$ erg s (exact) en $m_n = 1.67492749804\times 10^{-24}$ g (gemeten). Voor de massa van de Zon als lengte gebruiken we $GM_\odot/c^2 = 1.4766$ km, uit de zonsmassaparameter (solar mass parameter) $GM_\odot = 1.3271244\times 10^{20}$ m³ s⁻², die ook in [Opgavenset 5](/courses/8-962/8-962-problem-set-5) wordt gebruikt.
+
+## Opgave 1
+
+<Exercise id="p1" title="Isotrope coördinaten voor de Schwarzschildmetriek" points={20} mit="Problem 1">
+
+In Schwarzschildcoördinaten (Schwarzschild coordinates) is de metriek buiten een bolvormig lichaam met massa $M$
+
+<Formula label="Opgave 1: de Schwarzschildmetriek" tex="ds^2 = -\left(1 - \frac{2GM}{r}\right)dt^2 + \frac{dr^2}{1 - 2GM/r} + r^2\,d\Omega^2" cite="mit" at="Problem 1(a), p. 1" />
+
+Hier is $r$ een oppervlaktestraal (areal radius): de bol met label $r$ heeft de oppervlakte $4\pi r^2$. De les liet een andere nuttige keuze zien, isotrope coördinaten (isotropic coordinates), waarin de drie ruimtelijke richtingen op dezelfde manier voorkomen.
+
+<Part label="a" points={12}>
+
+Definieer een nieuwe radiale coördinaat $\bar r$ door
+
+<Formula label="Opgave 1(a): de isotrope straal" tex="r = \bar r\left(1 + \frac{GM}{2\bar r}\right)^2" cite="mit" at="Problem 1(a), p. 1" />
+
+Laat zien dat de metriek dan de vorm
+
+<Formula label="Opgave 1(a): de isotrope vorm" tex="ds^2 = g_{tt}(\bar r)\,dt^2 + g(\bar r)\left(d\bar r^2 + \bar r^2\,d\Omega^2\right)" cite="mit" at="Problem 1(a), p. 1" />
+
+aanneemt, en bepaal de twee functies $g_{tt}(\bar r)$ en $g(\bar r)$. Typ ze in termen van `G`, `M` en `rbar`.
+
+<Hint>
+
+Er veranderen drie dingen: $1 - 2GM/r$, $dr$ en $r^2$. Schrijf elk ervan in termen van $\bar r$. De korte naam $x = GM/(2\bar r)$ houdt de algebra overzichtelijk.
+
+</Hint>
+
+<Hint>
+
+$1 - 2GM/r$ met $r = \bar r(1 + x)^2$ wordt $1 - 4x/(1 + x)^2$. Zet het op een gemeenschappelijke noemer: de teller is een volkomen kwadraat.
+
+</Hint>
+
+<Answer id="p1a-gtt" label="$g_{tt}(\bar r) =$" expr="-((1 - G*M/(2*rbar))/(1 + G*M/(2*rbar)))^2"
+  vars={{ G: [1, 1.5], M: [0.5, 1], rbar: [1, 4] }} names={{ rbar: "\\bar r" }}
+  mistakes={[
+    { expr: "((1 - G*M/(2*rbar))/(1 + G*M/(2*rbar)))^2", hint: "Het teken is omgekeerd. Met de signatuur (−, +, +, +) is de tijdcomponent buiten het lichaam negatief, zoals in Schwarzschildcoördinaten." },
+    { expr: "-(1 - 2*G*M/rbar)", hint: "Dit is de Schwarzschildcomponent met r̄ in plaats van r. De coördinatentransformatie werkt ook op 2GM/r: vul r = r̄(1 + GM/2r̄)² in." },
+    { expr: "-(1 - G*M/(2*rbar))/(1 + G*M/(2*rbar))", hint: "De verhouding moet gekwadrateerd worden. Op een gemeenschappelijke noemer heeft 1 − 2GM/r het kwadraat van 1 − GM/2r̄ boven en het kwadraat van 1 + GM/2r̄ onder." }
+  ]} />
+
+<Answer id="p1a-g" label="$g(\bar r) =$" expr="(1 + G*M/(2*rbar))^4"
+  vars={{ G: [1, 1.5], M: [0.5, 1], rbar: [1, 4] }} names={{ rbar: "\\bar r" }}
+  mistakes={[
+    { expr: "(1 + G*M/(2*rbar))^2", hint: "Dat is r/r̄. Het hoekdeel r² dΩ² moet g r̄² dΩ² worden, dus g is het kwadraat van r/r̄." },
+    { expr: "1/(1 - 2*G*M/rbar)", hint: "Dit is de radiale Schwarzschildcomponent met r̄ in plaats van r. Transformeer ook dr: dr/dr̄ is niet 1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Schrijf elk stuk van de Schwarzschildmetriek in termen van $\bar r$. Het hoekdeel bepaalt $g$ meteen; het radiale deel moet dan dezelfde $g$ geven, en dat maakt de coördinaten isotroop.
+
+<Step title="De tijdcomponent">
+
+Neem $x = GM/(2\bar r)$, dus $r = \bar r(1 + x)^2$ en $2GM/r = 4x/(1 + x)^2$. Dan
+
+<Formula label="Opgave 1(a): de tijdcomponent" tex="1 - \frac{2GM}{r} = \frac{(1 + x)^2 - 4x}{(1 + x)^2} = \left(\frac{1 - x}{1 + x}\right)^2, \qquad g_{tt} = -\left(\frac{1 - GM/2\bar r}{1 + GM/2\bar r}\right)^2" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="Het ruimtelijke deel">
+
+Het hoekdeel is $r^2 d\Omega^2 = (1 + x)^4\,\bar r^2 d\Omega^2$. Differentieer voor het radiale deel $r = \bar r + GM + G^2M^2/(4\bar r)$:
+
+<Formula label="Opgave 1(a): het radiale deel" tex="\frac{dr}{d\bar r} = 1 - \frac{G^2M^2}{4\bar r^2} = (1 - x)(1 + x), \qquad \frac{dr^2}{1 - 2GM/r} = \frac{(1 - x)^2(1 + x)^2}{(1 - x)^2/(1 + x)^2}\,d\bar r^2 = (1 + x)^4\,d\bar r^2" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+Beide delen hebben dezelfde factor, dus
+
+<Formula label="Opgave 1(a): de isotrope metriek" tex="ds^2 = -\left(\frac{1 - GM/2\bar r}{1 + GM/2\bar r}\right)^2 dt^2 + \left(1 + \frac{GM}{2\bar r}\right)^4\left(d\bar r^2 + \bar r^2\,d\Omega^2\right)" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+Dit is de vorm van de les, $-e^{2\Phi}dt^2 + e^{2\mu}[d\bar r^2 + \bar r^2 d\Omega^2]$ (transcript van college 20, pagina 3), met $e^{2\mu} = (1 + GM/2\bar r)^4$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Ver weg gaat $x \to 0$: $g_{tt} \to -1$ en $g \to 1$, de vlakke ruimte in bolcoördinaten (spherical coordinates). De horizon $r = 2GM$ ligt bij $x = 1$, dat wil zeggen $\bar r = GM/2$, en daar is $g_{tt} = 0$, zoals het hoort. In ons rekenbestand worden beide componenten ook gecontroleerd door $r(\bar r)$ numeriek in de Schwarzschildcomponenten in te vullen, met $dr/d\bar r$ uit een numerieke afgeleide.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Neem $\bar r \gg GM$ en houd de metriek aan tot op eerste orde in $GM/\bar r$. Laat zien dat ze overgaat in de metriek buiten een bolvormig lichaam in de gelineariseerde zwaartekracht. Typ voor de vakken (onze toevoeging) de vormen in eerste orde van $g_{tt}$ en $g$, in termen van `G`, `M` en `rbar`.
+
+<Hint>
+
+In eerste orde is $(1 + \epsilon)^n \approx 1 + n\epsilon$ voor elke macht $n$, ook voor negatieve.
+
+</Hint>
+
+<Hint>
+
+Vergelijk met de metriek van een zwak veld uit de lessen, $-(1 + 2\Phi)\,dt^2 + (1 - 2\Phi)(dx^2 + dy^2 + dz^2)$. Wat is de newtoniaanse potentiaal (Newtonian potential) van een bol, en hoe schrijf je $d\bar r^2 + \bar r^2 d\Omega^2$ in cartesische coördinaten (Cartesian coordinates)?
+
+</Hint>
+
+<Answer id="p1b-gtt" label="In eerste orde, $g_{tt} =$" expr="-(1 - 2*G*M/rbar)"
+  vars={{ G: [1, 1.5], M: [0.5, 1], rbar: [10, 40] }} names={{ rbar: "\\bar r" }}
+  mistakes={[
+    { expr: "-(1 - G*M/rbar)", hint: "Er ontbreekt een factor 2. Het kwadraat van 1 − GM/2r̄ verliest GM/r̄, en het omgekeerde kwadraat van 1 + GM/2r̄ verliest nog eens GM/r̄: de twee verliezen tellen op." },
+    { expr: "1 - 2*G*M/rbar", hint: "Het teken is omgekeerd. De tijdcomponent blijft negatief: ver weg is ze −1." }
+  ]} />
+
+<Answer id="p1b-g" label="In eerste orde, $g =$" expr="1 + 2*G*M/rbar"
+  vars={{ G: [1, 1.5], M: [0.5, 1], rbar: [10, 40] }} names={{ rbar: "\\bar r" }}
+  mistakes={[
+    { expr: "1 + G*M/(2*rbar)", hint: "De vierde macht ontbreekt: (1 + GM/2r̄)⁴ vermenigvuldigt de term van eerste orde met vier." },
+    { expr: "1 - 2*G*M/rbar", hint: "Het teken is omgekeerd. De factor (1 + GM/2r̄)⁴ is groter dan 1, dus het ruimtelijke deel groeit dicht bij het lichaam." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Ontwikkel beide factoren tot op eerste orde, en herken de newtoniaanse potentiaal $\Phi = -GM/\bar r$.
+
+<Step title="Ontwikkelen">
+
+Met $x = GM/(2\bar r) \ll 1$ is $(1 - x)^2 \approx 1 - 2x$ en $(1 + x)^{-2} \approx 1 - 2x$, dus $g_{tt} \approx -(1 - 4x) = -(1 - 2GM/\bar r)$. En $(1 + x)^4 \approx 1 + 4x = 1 + 2GM/\bar r$.
+
+</Step>
+
+<Step title="De metriek van een zwak veld">
+
+Schrijf $\Phi = -GM/\bar r$, de newtoniaanse potentiaal van een lichaam met massa $M$, en $d\bar r^2 + \bar r^2 d\Omega^2 = dx^2 + dy^2 + dz^2$ met $\bar r^2 = x^2 + y^2 + z^2$ (hier zijn $x, y, z$ cartesische coördinaten, niet de korte naam uit onderdeel (a)). Dan
+
+<Formula label="Opgave 1(b): de limiet van een zwak veld" tex="ds^2 \approx -\left(1 + 2\Phi\right)dt^2 + \left(1 - 2\Phi\right)\left(dx^2 + dy^2 + dz^2\right), \qquad \Phi = -\frac{GM}{\bar r}" cite="reading1" at="transcript p. 3 (the form of the metric; the potential of the sphere is our step)" />
+
+Dit is de metriek van de gelineariseerde zwaartekracht buiten een bolvormig lichaam, die de les op dezelfde pagina in herinnering brengt: ze staat in isotrope coördinaten, met $\mu = -\Phi$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Op grote afstand is $r = \bar r + GM + \ldots$, dus $r$ en $\bar r$ verschillen een vaste lengte $GM$ van elkaar; in eerste orde zijn $2GM/r$ en $2GM/\bar r$ gelijk, en is de tijdcomponent in beide coördinaten dezelfde. De ruimtelijke delen verschillen: in Schwarzschildcoördinaten wordt alleen de radiale richting uitgerekt, terwijl hier alle drie de richtingen gelijk worden uitgerekt. Voor de Zon is $2GM/\bar r$ aan haar oppervlak ongeveer $4\times 10^{-6}$, dus de metriek in eerste orde is daar uitstekend.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Neutronensterren uit de TOV-vergelijkingen" points={50} mit="Problem 2">
+
+Een redelijke benadering voor de materie van een neutronenster is een polytroop (polytrope),
+
+<Formula label="Opgave 2: de toestandsvergelijking" tex="P = K\rho_0^{\Gamma}, \qquad \Gamma = \frac{5}{3}, \qquad K = \frac{3^{2/3}\pi^{4/3}\hbar^2}{5\,m_n^{8/3}} = 5.38\times 10^{9}\ \text{g}^{-2/3}\,\text{cm}^4\,\text{s}^{-2}" cite="mit" at="Problem 2, p. 1" />
+
+waarin $P$ de druk (pressure) is, $\rho_0$ de rustmassadichtheid (rest-mass density) en $m_n$ de neutronenmassa (neutron mass). (Het blad schrijft de eenheid van $K$ ook als (dyne/cm²)(g/cm³)⁻⁵ᐟ³, en dat is hetzelfde.) De TOV-vergelijkingen hebben de energiedichtheid (energy density) $\rho$ nodig, en die bevat de inwendige energie (internal energy) van de samengedrukte vloeistof:
+
+<Formula label="Opgave 2: de energiedichtheid" tex="\rho = \rho_0 + \frac{P}{\Gamma - 1} = \rho_0 + \frac{K\rho_0^{\Gamma}}{\Gamma - 1}" cite="mit" at="Problem 2, p. 2" />
+
+De les leidt dit af uit de eerste hoofdwet (first law); zie het transcript van college 21, pagina's 8–9. Met $G = c = 1$ zijn de vergelijkingen die je integreert
+
+<Formula label="Opgave 2: de TOV-vergelijkingen" tex="\frac{dm}{dr} = 4\pi\rho\,r^2, \qquad \frac{dP}{dr} = -\frac{(\rho + P)\left(m + 4\pi r^3 P\right)}{r\,(r - 2m)}" cite="mit" at="Problem 2, p. 2" />
+
+uitgaande van $m = 0$ en $P = P_c = K\rho_{0,c}^{\Gamma}$ bij $r = 0$, waarin $\rho_{0,c}$ de centrale rustmassadichtheid is. Integreer naar buiten tot de druk nul wordt: die straal is het oppervlak $R_\star$, en de massa daar is $M_\star = m(R_\star)$. Dicht bij het oppervlak daalt de druk steil, en een oplosser (solver) kan dan steeds kleinere stappen nemen; de straal waar dat begint, is nog steeds met grote nauwkeurigheid het oppervlak. De getallen werken het best als ze binnen een paar machten van tien van 1 liggen, dus meet alles in machten van een kilometer: een neutronenster heeft dan een massa van ongeveer 1 km en een straal van ongeveer 10 km.
+
+<Part label="a" points={10}>
+
+Reken met $G = c = 1$ om naar machten van een kilometer: (i) een dichtheid van 1 g/cm³, in km⁻²; (ii) een druk van 1 dyne/cm² = 1 g cm⁻¹ s⁻², in km⁻²; (iii) een constante $K$ van 1 g⁻²ᐟ³ cm⁴ s⁻², in km⁴ᐟ³ (deze factor is het derde vak, onze toevoeging). Reken daarna de $K$ van de toestandsvergelijking om naar km⁴ᐟ³.
+
+<Hint>
+
+Een massa wordt een lengte als je haar met $G/c^2$ vermenigvuldigt, en een energie (of een massa maal $c^2$) wordt een lengte als je haar met $G/c^4$ vermenigvuldigt. Een dichtheid is een massa per volume; een druk is een energie per volume.
+
+</Hint>
+
+<Hint>
+
+Voor $K$: dat is een druk gedeeld door een dichtheid tot de macht 5/3. Reken beide op deze manier om en kijk welke machten van $G$ en $c$ overblijven.
+
+</Hint>
+
+<Answer id="p2a-rho" scale="1e-19" label="1 g/cm³ $=$" value="7.43" unit="× 10⁻¹⁹ km⁻²" tolerance="1%" calc="p2a-rho" />
+
+<Answer id="p2a-p" scale="1e-40" label="1 dyne/cm² $=$" value="8.26" unit="× 10⁻⁴⁰ km⁻²" tolerance="1%" calc="p2a-p" />
+
+<Answer id="p2a-kfac" scale="1e-9" label="1 g⁻²ᐟ³ cm⁴ s⁻² $=$" value="1.36" unit="× 10⁻⁹ km⁴ᐟ³" tolerance="1%" calc="p2a-kfac" />
+
+<Answer id="p2a-k" label="$K =$" value="7.30" unit="km⁴ᐟ³" tolerance="1%" calc="p2a-k" />
+
+<Solution>
+
+**Het idee.** In eenheden met $G = c = 1$ staat een dichtheid $\rho$ in g/cm³ voor $G\rho/c^2$, en een druk voor $GP/c^4$. Allebei zijn ze één gedeeld door een oppervlakte.
+
+<Step title="Dichtheid en druk">
+
+<Formula label="Opgave 2(a): dichtheid en druk als één gedeeld door een oppervlakte" tex="\frac{G}{c^2}\times 1\ \frac{\text{g}}{\text{cm}^3} = 7.426\times 10^{-29}\ \text{cm}^{-2} = 7.426\times 10^{-19}\ \text{km}^{-2}, \qquad \frac{G}{c^4}\times 1\ \frac{\text{dyne}}{\text{cm}^2} = 8.263\times 10^{-40}\ \text{km}^{-2}" cite="mit" at="Problem 2(a), p. 2 (our own solution)" />
+
+(1 cm⁻² is $10^{10}$ km⁻².)
+
+</Step>
+
+<Step title="De constante van de polytroop">
+
+$K = P/\rho_0^{5/3}$, dus in deze eenheden krijgt ze de factor $(G/c^4)/(G/c^2)^{5/3} = (Gc)^{-2/3}$. In cgs-getallen is $(Gc)^{-2/3} = 6.298\times 10^{-3}$ cm⁴ᐟ³, en met $1\ \text{cm}^{4/3} = 10^{-20/3}$ km⁴ᐟ³ is dat
+
+<Formula label="Opgave 2(a): de constante van de polytroop" tex="1\ \text{g}^{-2/3}\,\text{cm}^4\,\text{s}^{-2} \to 1.357\times 10^{-9}\ \text{km}^{4/3}, \qquad K = 5.38\times 10^{9}\times 1.357\times 10^{-9}\ \text{km}^{4/3} = 7.30\ \text{km}^{4/3}" cite="mit" at="Problem 2(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $K\rho_0^{5/3}$ is km⁴ᐟ³ maal (km⁻²)⁵ᐟ³ = km⁻², een druk, zoals het hoort. De formule van het blad voor $K$ geeft met de CODATA-waarden van $\hbar$ en $m_n$ in cgs-eenheden $5.380\times 10^{9}$, de waarde van het blad. Met de afgeronde waarden $G = 6.67\times 10^{-8}$ en $c = 3.00\times 10^{10}$ komen de factoren voor de dichtheid en de druk 0,2% en 0,3% kleiner uit, en verandert de factor voor $K$ nauwelijks, binnen de tolerantie.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={12}>
+
+Neem de centrale rustmassadichtheid $\rho_{0,c} = 10^{15}$ g/cm³. Integreer de TOV-vergelijkingen en bepaal de straal $R_\star$ en de massa $M_\star$ van deze ster, allebei in km.
+
+<Hint>
+
+De onbekenden zijn $m$ en $P$. Bepaal bij elke straal $\rho_0 = (P/K)^{1/\Gamma}$ en daarna $\rho$. De rechterleden worden oneindig bij $r = 0$: begin bij een kleine straal $r_1$ met $m = \tfrac{4\pi}{3}\rho_c r_1^3$, waarin $\rho_c$ de centrale energiedichtheid is.
+
+</Hint>
+
+<Hint>
+
+Stop als $P$ nul bereikt (de meeste oplossers kunnen stoppen bij een gebeurtenis, zoals $P$ die onder een heel kleine fractie van $P_c$ daalt). Controleer dat de straal nauwelijks verandert als je de tolerantie van de oplosser of de beginstraal kleiner maakt.
+
+</Hint>
+
+<Answer id="p2b-r" label="$R_\star =$" value="12.68" unit="km" tolerance="2%" calc="p2b-r" />
+
+<Answer id="p2b-m" label="$M_\star =$" value="1.002" unit="km" tolerance="2%" calc="p2b-m" />
+
+<Solution>
+
+**Het idee.** Een standaardoplosser voor gewone differentiaalvergelijkingen (ordinary differential equations) doet het werk; de zorg zit in het begin bij het centrum en het stoppen aan het oppervlak.
+
+<Step title="Het begin">
+
+In km-eenheden is $\rho_{0,c} = 7.426\times 10^{-4}$ km⁻² en $P_c = K\rho_{0,c}^{5/3} = 4.45\times 10^{-5}$ km⁻². De centrale energiedichtheid is
+
+<Formula label="Opgave 2(b): de centrale energiedichtheid" tex="\rho_c = \rho_{0,c} + \frac{P_c}{\Gamma - 1} = \rho_{0,c} + \tfrac32 P_c" cite="reading2" at="transcript pp. 8–9" />
+
+Dat is $8.093\times 10^{-4}$ km⁻², of $1.090\times 10^{15}$ g/cm³: de inwendige energie voegt in het centrum 9% aan de rustmassa toe.
+
+</Step>
+
+<Step title="De integratie">
+
+We gebruikten `solve_ivp` van SciPy (een methode van Runge en Kutta van achtste orde, relatieve tolerantie $10^{-10}$), met als begin $r_1 = 10^{-6}$ km, en we stopten toen $P$ tot $10^{-14}P_c$ was gedaald. De uitkomst:
+
+<Formula label="Opgave 2(b): straal en massa" tex="R_\star = 12.68\ \text{km}, \qquad M_\star = 1.002\ \text{km} = 0.679\,M_\odot" cite="mit" at="Problem 2(b), p. 2 (our own numerical solution)" />
+
+Als je in plaats daarvan bij $10^{-8}P_c$ stopt, verschuift de straal 0,1% en de massa minder dan een miljoenste: dicht bij het oppervlak daalt de druk als $(R_\star - r)^{5/2}$, en de laatste lagen bevatten bijna geen massa. (De afgeronde $G$ en $c$ van MIT geven ook 12,68 km en 1,002 km.)
+
+[Het voorbeeldnotebook in Mathematica van MIT](https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/resources/ps10/) bij deze set drukt voor deze ster $R_\star \approx 14.16$ km en $M_\star \approx 0.995$ km af. Het integreert $\rho_0$ in plaats van $P$ en rekent door voorbij het punt waar $\rho_0$ nul wordt (12,68 km), tot in complexe waarden, dus zijn straal ligt voorbij het oppervlak. Het oppervlak is waar $\rho_0$, en daarmee $P$, voor het eerst nul wordt.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De compactheid (compactness) is $2M_\star/R_\star = 0.158$, ruim onder de grens $8/9$ van de stelling van Buchdahl (Buchdahl's theorem). Bij lage dichtheid moet de TOV-ster overgaan in een newtoniaanse polytroop met $n = 1/(\Gamma - 1) = 3/2$, waarvan de straal $\xi_1 a$ is, met $\xi_1 = 3.65375$, het eerste nulpunt van de functie van Lane en Emden (Lane–Emden function) voor deze $n$ (een waarde uit onze eigen integratie van de vergelijking van Lane en Emden). Hier is $a^2 = \tfrac52 K\rho_{0,c}^{-1/3}/(4\pi)$, en bij deze centrale dichtheid zou de newtoniaanse ster $R = 14.6$ km en $M = 1.63$ km hebben. De algemene relativiteitstheorie maakt deze ster 13% kleiner en 38% lichter: bij deze dichtheid is ze verre van newtoniaans. Bij $\rho_{0,c} = 10^{12}$ g/cm³ komen de twee berekeningen in massa tot op 0,6% overeen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={10}>
+
+Een foton (photon) verlaat het oppervlak van deze ster radiaal met de energie $E_\text{em}$, gemeten door een waarnemer die daar in rust is. Bepaal de energie $E_\text{ob}$ die waarnemers ver weg meten (dit formulevak is onze toevoeging; typ het met `E`, `M` en `R`). Bepaal daarna de roodverschuiving aan het oppervlak, die wij nemen als
+
+<Formula label="Opgave 2(c): de roodverschuiving aan het oppervlak" tex="z_\text{surf} = \frac{E_\text{em} - E_\text{ob}}{E_\text{ob}}" cite="mit" at="Problem 2(c), p. 3 (with the energies in the usual order; the sheet writes the numerator the other way round)" />
+
+<Hint>
+
+Buiten de ster is de metriek die van Schwarzschild. De les over zwarte gaten (black holes) geeft de energie die vanaf een statische waarnemer (static observer) op de straal $r$ het oneindige bereikt.
+
+</Hint>
+
+<Answer id="p2c-e" label="$E_\text{ob} =$" expr="E*sqrt(1 - 2*M/R)"
+  vars={{ E: [1, 5], M: [0.5, 1.5], R: [4, 20] }} names={{ E: "E_\\text{em}", M: "M_\\star", R: "R_\\star" }}
+  mistakes={[
+    { expr: "E/sqrt(1 - 2*M/R)", hint: "Dat is een winst aan energie. Licht dat uit de ster omhoog klimt, verliest energie: de factor is de wortel uit 1 − 2M/R, niet het omgekeerde ervan." },
+    { expr: "E*(1 - 2*M/R)", hint: "De wortel ontbreekt. De verhouding van de energieën is de verhouding van de tempo's van de klokken, en het tempo van een klok is de wortel uit −g_tt." },
+    { expr: "E*(1 - M/R)", hint: "Dat is de benadering van de wortel voor een zwak veld. Voor deze ster is M/R daar niet klein genoeg voor; geef de exacte factor." }
+  ]} />
+
+<Answer id="p2c-z" label="$z_\text{surf} =$" value="0.0899" tolerance="2%" calc="p2c-z" />
+
+<Solution>
+
+**Het idee.** De vector $\partial_t$ is een Killingvector (Killing vector) van de Schwarzschildmetriek, dus $-p_t$ blijft langs het pad van het foton behouden. Een statische waarnemer op de straal $r$ meet $-p_\mu U^\mu = -p_t U^t$ met $U^t = 1/\sqrt{1 - 2M/r}$.
+
+<Step title="De energieën">
+
+<Formula label="De roodverschuiving naar oneindig" tex="\frac{E_\infty}{E_r} = \sqrt{1 - \frac{2GM}{r}}" cite="reading3" at="transcript pp. 4–5" />
+
+Met $G = 1$ en $r = R_\star$: $E_\text{ob} = E_\text{em}\sqrt{1 - 2M_\star/R_\star}$.
+
+</Step>
+
+<Step title="Het getal">
+
+<Formula label="Opgave 2(c): de roodverschuiving van deze ster" tex="\frac{E_\text{ob}}{E_\text{em}} = \sqrt{1 - 0.158} = 0.9175, \qquad z_\text{surf} = \frac{1}{\sqrt{1 - 2M_\star/R_\star}} - 1 = 0.0899" cite="mit" at="Problem 2(c), p. 3 (our own solution)" />
+
+Met de volgorde van de energieën van het blad komt hetzelfde getal eruit met een minteken, $-0.0899$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De schatting voor een zwak veld, $z \approx M_\star/R_\star = 0.079$, is 12% te laag: bij deze compactheid doen de hogere ordes ertoe. Een spectraallijn die aan het oppervlak wordt uitgezonden, komt aan met een golflengte (wavelength) die 9% langer is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={8}>
+
+De massa $M_\star$ is niet wat je krijgt als je de vloeistof over het eigenvolume van de ster optelt. Noem die som $M_p$. Integreer de TOV-vergelijkingen opnieuw voor $\rho_{0,c} = 10^{15}$ g/cm³, samen met
+
+<Formula label="Opgave 2(d): de massa uit het eigenvolume" tex="\frac{dm_p}{dr} = 4\pi\rho\,r^2\sqrt{g_{rr}} = \frac{4\pi\rho\,r^2}{\sqrt{1 - 2m(r)/r}}" cite="mit" at="Problem 2(d), p. 3" />
+
+en bepaal $M_p = m_p(R_\star)$ in km.
+
+<Hint>
+
+Voeg $m_p$ toe als derde onbekende, met $m_p = m$ bij de beginstraal. Het oppervlak ligt waar het eerst lag.
+
+</Hint>
+
+<Answer id="p2d-mp" label="$M_p =$" value="1.082" unit="km" tolerance="2%" calc="p2d-mp" />
+
+<Solution>
+
+**Het idee.** Het eigenvolume van een schil is $4\pi r^2\sqrt{g_{rr}}\,dr$ (transcript van college 20, pagina's 12–13), groter dan de vlakke $4\pi r^2 dr$ die de massafunctie (mass function) gebruikt.
+
+<Step title="De integratie">
+
+Dezelfde berekening als in onderdeel (b), met de derde vergelijking, geeft
+
+<Formula label="Opgave 2(d): de massa uit het eigenvolume van deze ster" tex="M_p = 1.082\ \text{km}" cite="mit" at="Problem 2(d), p. 3 (our own numerical solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$M_p > M_\star$, zoals het moet, want $1/\sqrt{1 - 2m/r} > 1$ overal binnenin. In onze berekening is $m/r$ het grootst bij $r = 9.2$ km, waar het 0,094 is, dus de factor is nooit meer dan 1,110: het overschot moet onder 11% liggen. Het is 8%.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={10}>
+
+Het verschil tussen $M_p$ en $M_\star$ kun je lezen als de gravitationele bindingsenergie van de ster. Bepaal de fractie
+
+<Formula label="Opgave 2(e): de bindingsfractie" tex="\Delta = \frac{M_p - M_\star}{M_\star}" cite="mit" at="Problem 2(e), p. 3" />
+
+voor deze centrale dichtheid, als decimaal getal.
+
+<Hint>
+
+Gebruik de getallen van onderdelen (b) en (d), met alle cijfers die je oplosser geeft: het verschil van twee getallen die dicht bij elkaar liggen, verliest nauwkeurigheid.
+
+</Hint>
+
+<Answer id="p2e-delta" label="$\Delta =$" value="0.0794" tolerance="2%" calc="p2e-delta" />
+
+<Solution>
+
+**Het idee.** De zwaartekracht bindt de ster, en een gebonden systeem weegt minder dan zijn delen: de massa $M_\star$ die de buitenwereld voelt, is kleiner dan de som $M_p$.
+
+<Step title="Het getal">
+
+<Formula label="Opgave 2(e): de bindingsfractie van deze ster" tex="\Delta = \frac{1.0818 - 1.0022}{1.0022} = 0.0794" cite="mit" at="Problem 2(e), p. 3 (our own solution)" />
+
+Ongeveer 8% van de massa van de ster is gravitationele bindingsenergie. Niet alles daarvan is bij de vorming van de ster verloren gegaan: de volgende stap splitst het in het deel dat verloren ging en de inwendige energie van de samengedrukte vloeistof.
+
+</Step>
+
+<Step title="Rustmassa of energie (onze opmerking)">
+
+Het blad telt de energiedichtheid $\rho$ op. De les merkt op dat je voor het tellen van de deeltjes in plaats daarvan de rustmassadichtheid $\rho_0$ gebruikt (transcript van college 20, pagina's 12–13). Met $\rho_0$ in plaats van $\rho$ is de som de baryonische massa (baryonic mass), 1,034 km, en haar overschot boven $M_\star$ is 3,2%. Het verschil tussen de twee sommen, 4,8% van $M_\star$, is de inwendige energie van de samengedrukte vloeistof, dus de $\Delta$ van het blad telt de energie die bij de vorming van de ster verloren ging samen met de inwendige energie, die een samengedrukte ster moet bevatten.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\Delta$ is van de orde van $M_\star/R_\star = 0.079$, de gravitatie-energie (gravitational energy) per massa-eenheid in deze eenheden. Ze groeit met de compactheid: onze berekeningen geven 0,020 bij $\rho_{0,c} = 10^{14}$ g/cm³ en 0,228 bij $10^{16}$ g/cm³.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Stabiliteit van een TOV-ster" points={30} mit="Problem 3">
+
+Een reeks TOV-modellen laat zien of een ster stabiel is tegen zuiver radiale (bolsymmetrische) veranderingen. Het blad geeft het criterium
+
+<Formula label="Opgave 3: het stabiliteitscriterium" tex="\frac{dM_\star}{d\rho_c} > 0 \ \ \text{(stabiel)}, \qquad \frac{dM_\star}{d\rho_c} < 0 \ \ \text{(instabiel)}" cite="mit" at="Problem 3, p. 4" />
+
+langs de reeks sterren met toenemende centrale dichtheid. De afgeleide wordt genomen naar de centrale energiedichtheid $\rho_c$, niet naar de rustmassadichtheid $\rho_{0,c}$. De redenering van het blad in het kort, in onze woorden: druk een ster een beetje samen, zodat haar centrale dichtheid stijgt. Als de ster terugduwt, verricht het samendrukken arbeid op haar, die arbeid voegt energie toe, en haar massa neemt toe. Als haar massa in plaats daarvan afneemt, is de kleinere ster energetisch gunstiger, is verder samendrukken opnieuw gunstiger, en stort de ster onstuitbaar ineen tot een zwart gat.
+
+<Part label="a" points={12}>
+
+Bouw de modellen met $\rho_{0,c} = 10^{14}$, $10^{15}$, $10^{16}$, $10^{17}$ en $10^{18}$ g/cm³. Zet $M_\star$ uit tegen $\rho_c$ (een logaritmische as voor $\rho_c$ helpt). Is er een teken van een overgang van stabiele naar instabiele sterren?
+
+<Hint>
+
+Maak van je code van Opgave 2 een functie van $\rho_{0,c}$ die $\rho_c$, $R_\star$ en $M_\star$ teruggeeft. Controleer bij de dichtere sterren of de oplosser nog steeds aan het oppervlak stopt.
+
+</Hint>
+
+<Answer id="p3a-choice" label="De vijf modellen laten zien (ons vak):" choices={["geen overgang: de massa groeit bij elke stap met de centrale dichtheid, zoals bij een newtoniaanse polytroop", "al een overgang bij de lichtste sterren: de massa daalt tussen het eerste en het tweede model", "een overgang: het model van 10¹⁶ is het zwaarste van de vijf en dat van 10¹⁷ is lichter, dus de massa gaat tussen 10¹⁵ en 10¹⁷ door een maximum", "geen blijvende overgang: de massa stijgt weer van het model van 10¹⁷ naar het model van 10¹⁸, dus de dichtste sterren van de reeks zijn weer stabiel"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De modellen zijn die van Opgave 2(b) met andere centrale dichtheden. Lees af waar $M_\star$ ophoudt te groeien.
+
+<Step title="De vijf modellen">
+
+Onze eigen numerieke oplossing, zoals in Opgave 2(b):
+
+| $\rho_{0,c}$ (g/cm³) | $\rho_c$ (g/cm³) | $R_\star$ (km) | $M_\star$ (km) | $M_\star$ ($M_\odot$) |
+|---|---|---|---|---|
+| $10^{14}$ | $1.019\times 10^{14}$ | 20,72 | 0,4575 | 0,310 |
+| $10^{15}$ | $1.090\times 10^{15}$ | 12,68 | 1,0022 | 0,679 |
+| $10^{16}$ | $1.417\times 10^{16}$ | 6,658 | 1,0953 | 0,742 |
+| $10^{17}$ | $2.935\times 10^{17}$ | 4,608 | 0,6502 | 0,440 |
+| $10^{18}$ | $9.979\times 10^{18}$ | 5,939 | 0,7096 | 0,481 |
+
+</Step>
+
+<Step title="De reeks lezen">
+
+De massa groeit van het eerste naar het derde model en is bij het vierde veel lager. Dus verandert $dM_\star/d\rho_c$ minstens één keer van teken tussen $\rho_c \approx 10^{15}$ en $3\times 10^{17}$ g/cm³: de lichte sterren zijn stabiel, en voorbij een maximum zijn de sterren instabiel. Vijf punten kunnen niet uitmaken of het maximum vóór of na het model van $10^{16}$ ligt; onderdeel (b) vindt het.
+
+</Step>
+
+<Step title="Het dichtste model (onze opmerking)">
+
+Van het vierde naar het vijfde model stijgt de massa weer. Letterlijk gelezen zou het criterium de dichtste sterren weer stabiel noemen. De redenering van het blad begint bij een stabiele ster en vraagt naar de eerste overgang; ze zegt niet wat er gebeurt als de reeks haar maximum voorbij is, en een volgend keerpunt (hier een minimum van $M_\star$ in de buurt van $\rho_c = 7.7\times 10^{17}$ g/cm³) vereist de volledige studie van radiale trillingen (radial oscillations), en die valt buiten deze set. De opgave vraagt alleen naar de overgang van stabiel naar instabiel, bij het maximum.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Bij lage dichtheid zouden de massa's de newtoniaanse polytroop moeten volgen, waarvoor $M \propto \rho_{0,c}^{1/2}$ als $n = 3/2$: van $10^{14}$ naar $10^{15}$ is dat een factor $\sqrt{10} = 3.16$. De TOV-massa's worden slechts 2,19 keer zo groot, omdat de algemene relativiteitstheorie steeds meer meetelt; al bij $10^{14}$ g/cm³ ligt de TOV-massa 11% onder de newtoniaanse.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={18}>
+
+Zoom in op het gebied waar de sterren instabiel worden en bepaal, zo goed als je kunt, de marginaal stabiele ster (marginally stable star), waar $dM_\star/d\rho_c = 0$. Ze heeft de grootste massa die deze toestandsvergelijking in de algemene relativiteitstheorie toestaat. Geef die massa in km en in zonsmassa's (solar masses), en (onze toevoeging) de centrale energiedichtheid $\rho_c$ van die ster in g/cm³. Omdat de massa bij haar maximum nauwelijks verandert, accepteert het vak voor $\rho_c$ 10%.
+
+<Hint>
+
+Bereken $M_\star$ op een fijner rooster (grid) van $\rho_{0,c}$ tussen de modellen die het keerpunt insluiten, bijvoorbeeld in stappen van een tiende van een macht van tien. Verfijn daarna rond de grootste waarde, of pas een parabool (parabola) aan de drie hoogste punten aan.
+
+</Hint>
+
+<Hint>
+
+Reken om naar zonsmassa's met $GM_\odot/c^2 = 1.4766$ km. Geef $\rho_c$, de energiedichtheid, niet $\rho_{0,c}$.
+
+</Hint>
+
+<Answer id="p3b-m" label="$M_\text{max} =$" value="1.174" unit="km" tolerance="2%" calc="p3b-m" />
+
+<Answer id="p3b-msun" label="$M_\text{max} =$" value="0.795" unit="M☉" tolerance="2%" calc="p3b-msun" />
+
+<Answer id="p3b-rho" scale="1e15" label="$\rho_c =$" value="4.89" unit="× 10¹⁵ g/cm³" tolerance="10%" calc="p3b-rho" />
+
+<Solution>
+
+**Het idee.** Bepaal het maximum van $M_\star$ als functie van de centrale dichtheid. Dicht bij een maximum verandert de massa slechts in tweede orde, dus de massa wordt nauwkeurig gevonden, ook waar de dichtheid dat niet is.
+
+<Step title="Inzoomen">
+
+Een paar van onze modellen tussen $10^{15}$ en $10^{16}$ g/cm³:
+
+| $\rho_{0,c}$ (g/cm³) | $\rho_c$ (g/cm³) | $M_\star$ (km) |
+|---|---|---|
+| $2\times 10^{15}$ | $2.285\times 10^{15}$ | 1,1275 |
+| $3\times 10^{15}$ | $3.560\times 10^{15}$ | 1,1660 |
+| $4\times 10^{15}$ | $4.905\times 10^{15}$ | 1,1741 |
+| $5\times 10^{15}$ | $6.313\times 10^{15}$ | 1,1691 |
+| $7\times 10^{15}$ | $9.300\times 10^{15}$ | 1,1434 |
+
+Het maximum ligt in de buurt van het model van $4\times 10^{15}$. Een eendimensionale zoektocht naar de grootste massa (de begrensde minimalisatieroutine van SciPy, toegepast op $-M_\star$) plaatst het bij $\rho_{0,c} = 3.99\times 10^{15}$ g/cm³.
+
+</Step>
+
+<Step title="De marginaal stabiele ster">
+
+<Formula label="Opgave 3(b): de zwaarste stabiele ster" tex="M_\text{max} = 1.174\ \text{km} = \frac{1.174}{1.4766}\,M_\odot = 0.795\,M_\odot, \qquad \rho_c = 4.89\times 10^{15}\ \frac{\text{g}}{\text{cm}^3}, \qquad R_\star = 8.73\ \text{km}" cite="mit" at="Problem 3(b), p. 4 (our own numerical solution)" />
+
+Sterren net daarvoorbij zijn instabiel tegen ineenstorting, en geen stabiele ster met deze toestandsvergelijking is zwaarder dan ongeveer 0,8 zonsmassa's.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Als je $\rho_{0,c}$ een tiende van een macht van tien naar een van beide kanten verschuift, naar $3.17\times 10^{15}$ of $5.03\times 10^{15}$ g/cm³, daalt de massa slechts 0,5%: daarom is de massa van het maximum scherp bepaald en de dichtheid niet. De zwaarste ster heeft $2M_\star/R_\star = 0.269$, nog ruim binnen de limiet van Buchdahl van $8/9$: het is de zachtheid (softness) van deze toestandsvergelijking die de grootste massa bepaalt, niet de grens van Buchdahl. Echte neutronensterren hebben toestandsvergelijkingen nodig die uit de kernfysica (nuclear physics) berekend zijn, zoals de [les](/courses/8-962/buchdahl-equations-of-state-schwarzschild) uitlegt; deze polytroop van vrije neutronen is een model om mee te oefenen.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

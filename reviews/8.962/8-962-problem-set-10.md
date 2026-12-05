@@ -124,3 +124,12 @@ COUNTS: errors=0 warnings=2 info=2
 - Info 3: Problem 2(a) now says the density and pressure factors come out 0.2% and 0.3% smaller and the factor for K hardly changes (calcs `shown:` updated).
 - Info 4: the pressure near the surface is now said to fall like (R⋆ − r)^{5/2}.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Found while translating the page into Dutch (reviews-nl/8.962/8-962-problem-set-10.md, findings 1 and 2):
+- Problem 2(e), step "The number": "About 8% of the star's mass is binding energy (with a minus sign: it is energy the star has lost while forming)." is now "About 8% of the star's mass is gravitational binding energy. Not all of it was lost while the star formed: the next step splits it into the part that was lost and the internal energy of the compressed fluid." The energy lost while forming is $M_b - M_\star$ (3.2%); the other 4.8% is internal energy still in the star, so the old sentence contradicted the next step.
+- Problem 2(e), step "Rest mass or energy (our remark)", last sentence: "... so the sheet's $\Delta$ counts the binding energy together with the internal energy, ..." is now "... counts the energy lost while the star formed together with the internal energy, ...".
+- Problem 2(a), solution "The idea": "a density $\rho$ in g/cm³ stands for the length scale $G\rho/c^2$" is now "... stands for $G\rho/c^2$" ($G\rho/c^2$ is an inverse area, as the next sentence says).
+- No maths written as plain text was found in titles, labels or captions.
+- calcs/8.962/8-962-problem-set-10.yaml: the only `shown:` line touching these texts quotes 'About 8% of the star' and 'It is 8%.', which still match; no `shown:` or `where:` line quotes the other sentences. Calcs unchanged.
