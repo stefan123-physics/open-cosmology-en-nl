@@ -24,10 +24,15 @@ export const QuizQuestion = z.object({
   /** zero-based index into choices */
   answer: z.number().int().min(0),
   explanation: z.string().optional(),
+  /** The text this question's derived flashcard id is made from, when it is not the question itself: set it to the old
+   * question text when changing a question, so readers keep the card's saved schedule (lib/page-cards.ts) */
+  key: z.string().optional(),
 });
 export type QuizQuestion = z.infer<typeof QuizQuestion>;
 
-export const Flashcard = z.object({ front: z.string(), back: z.string() });
+/** `key`: the text the card id is made from, when it is not the front. Set it to the old front text when changing a
+ * front, so readers keep the card's saved schedule (lib/page-cards.ts). */
+export const Flashcard = z.object({ front: z.string(), back: z.string(), key: z.string().optional() });
 export type Flashcard = z.infer<typeof Flashcard>;
 
 /** Points at a lecture in some course's syllabus, e.g. { course: "8.286", lecture: 4 }. */

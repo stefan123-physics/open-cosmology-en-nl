@@ -112,6 +112,17 @@ for (const page of site.pages) {
   page.quiz.forEach((q, i) => {
     if (q.answer >= q.choices.length) err(page.file, `quiz[${i}].answer is out of range`);
   });
+  // Flashcard ids come from `key ?? front` (lib/page-cards.ts): two cards of a page may not share one, or readers'
+  // schedules would mix; a key equal to its own front is left out.
+  {
+    const keys = new Set<string>();
+    for (const [i, c] of (page.flashcards ?? page.quiz.map((q) => ({ front: q.question, key: q.key }))).entries()) {
+      if (c.key !== undefined && c.key === c.front) err(page.file, `flashcard ${i + 1}: key is the same as the front; leave it out`);
+      const k = c.key ?? c.front;
+      if (keys.has(k)) err(page.file, `flashcard ${i + 1}: same id text as an earlier card (front or key); give one a different key`);
+      keys.add(k);
+    }
+  }
   if (page.kind === "lesson") {
     if (page.quiz.length === 0) warn(page.file, "no quiz questions");
   } else {

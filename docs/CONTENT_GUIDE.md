@@ -23,7 +23,7 @@
 | `courtesy` | no | "Courtesy of …" lines that must be kept |
 | `leadsTo` | no | `{ course, lecture, why }` forward links into cosmology lectures |
 | `quiz` | no | `{ question, choices, answer (0-based), explanation }`; `$…$` maths allowed |
-| `flashcards` | no | `{ front, back }`; derived from the quiz if omitted |
+| `flashcards` | no | `{ front, back, key? }`; derived from the quiz if omitted. A card's id (and so the reader's saved schedule) is made from its front: when you change a front, add `key:` with the **old** front text, so the id stays the same (lib/page-cards.ts; a quiz question takes `key:` the same way). Never on Dutch pages: they take their ids from the English page |
 | `status` | no | `draft` (default) or `reviewed` |
 
 ## Writing rules
