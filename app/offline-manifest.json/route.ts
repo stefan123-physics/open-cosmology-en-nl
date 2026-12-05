@@ -4,6 +4,7 @@ import { getSite } from "@/lib/content";
 import { localSim } from "@/lib/phet";
 import { glossary, symbolYearPath } from "@/lib/symbols";
 import { entriesByLetter } from "@/lib/glossary-site";
+import { dutchLetterLists, dutchLetters } from "@/lib/glossary-nl";
 import { localHref } from "@/lib/i18n/lang";
 
 /**
@@ -29,6 +30,11 @@ export function GET() {
   const shellNl = [
     ...shell.map((u) => (u === "/wonder" || /\.(json|webmanifest)$/.test(u) || u.startsWith("/glossary-more/") ? u : localHref(u, "nl"))),
     "/nl/search-index.json",
+    // The Dutch glossary (lib/glossary-nl.ts): its data with Dutch words and lesson titles, the "More" text of the Dutch
+    // words by their Dutch letter, and any letter that only a Dutch word starts with.
+    "/nl/glossary-usage.json",
+    ...dutchLetters().map((l) => `/nl/glossary-more/${l}`),
+    ...[...dutchLetterLists().counts].filter(([l, n]) => n > 0 && !entriesByLetter().has(l)).map(([l]) => `/nl/glossary/${l}`),
   ];
   const courses = site.courses.map((c) => {
     const pages = c.pages.map((p) => p.href);
