@@ -74,16 +74,20 @@ export function pageEntries(ids: string[]): TermEntry[] {
 
 
 /** Where a meaning applies, for the glossary pages: "In 8.286", "In 8.08 and 8.09", "In 2 lessons of 8.044", "Generally". */
-export function senseLabel(site: Site, entry: TermEntry, index: number): string {
+export function senseLabel(site: Site, entry: TermEntry, index: number, lang: "en" | "nl" = "en"): string {
   const m = entry.meanings[index];
-  const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+  const nl = lang === "nl";
+  const and = nl ? "en" : "and";
+  const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${and} ${xs[xs.length - 1]}`);
   if (m.pages?.length) {
     const courses = [...new Set(m.pages.map((s) => site.pageBySlug.get(s)?.course).filter((c): c is string => !!c))];
+    if (nl) return m.pages.length === 1 ? `In één les van ${list(courses)}` : `In ${m.pages.length} lessen van ${list(courses)}`;
     return m.pages.length === 1
       ? `In one lesson of ${list(courses)}`
       : `In ${m.pages.length} lessons of ${list(courses)}`;
   }
   if (m.courses?.length) return `In ${list(m.courses)}`;
+  if (nl) return entry.meanings.length > 1 ? "Elders" : "Algemeen";
   return entry.meanings.length > 1 ? "Elsewhere" : "Generally";
 }
 

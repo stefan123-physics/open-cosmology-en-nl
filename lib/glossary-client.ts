@@ -15,14 +15,19 @@ export type GlossaryData = {
   senses: Record<string, number[][]>;
 };
 
-let data: Promise<GlossaryData> | undefined;
-export function loadGlossaryData(): Promise<GlossaryData> {
-  data ??= fetch("/glossary-usage.json").then((r) => {
-    if (!r.ok) throw new Error(String(r.status));
-    return r.json() as Promise<GlossaryData>;
-  });
-  data.catch(() => (data = undefined)); // allow a retry (offline, say)
-  return data;
+const data = new Map<string, Promise<GlossaryData>>();
+/** `lang` "nl": /nl/glossary-usage.json, the same data with Dutch lesson titles and addresses and Dutch words where translated. */
+export function loadGlossaryData(lang: "en" | "nl" = "en"): Promise<GlossaryData> {
+  let p = data.get(lang);
+  if (!p) {
+    p = fetch(lang === "nl" ? "/nl/glossary-usage.json" : "/glossary-usage.json").then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json() as Promise<GlossaryData>;
+    });
+    p.catch(() => data.delete(lang)); // allow a retry (offline, say)
+    data.set(lang, p);
+  }
+  return p;
 }
 
 /** Lower case, no accents, and no plural or -ing ending, so "Spectra" ≈ "spectrum" is not claimed but "redshifts" ≈ "redshift". */

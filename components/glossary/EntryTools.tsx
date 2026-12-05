@@ -2,9 +2,12 @@
 import { useState } from "react";
 import { loadGlossaryData, type GlossaryData } from "@/lib/glossary-client";
 import { showToast } from "@/components/ui/Toast";
+import { useLang, useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
 
 /** "Copy link" for a glossary entry: copies the full address of its anchor. */
 export function CopyLink({ href, term }: { href: string; term: string }) {
+  const t = useT();
   return (
     <button
       type="button"
@@ -14,13 +17,13 @@ export function CopyLink({ href, term }: { href: string; term: string }) {
         const url = location.origin + href;
         try {
           await navigator.clipboard.writeText(url);
-          showToast(`Link to “${term}” copied.`);
+          showToast(fill(t["gl.copied"], { term }));
         } catch {
-          showToast(`Copying is not allowed here. The link is ${url}`);
+          showToast(fill(t["gl.copyBlocked"], { url }));
         }
       }}
     >
-      Copy link<span className="sr-only"> to {term}</span>
+      {t["gl.copy"]}<span className="sr-only">{fill(t["gl.copyTo"], { term })}</span>
     </button>
   );
 }
@@ -30,24 +33,27 @@ export function CopyLink({ href, term }: { href: string; term: string }) {
  * it are loaded on demand from /glossary-usage.json when the disclosure is first opened (as /symbols does), which
  * keeps the letter pages small.
  */
-export function Senses({ id, term, senses }: { id: string; term: string; senses: { label: string; short: string; long?: string; here?: string }[] }) {
+/** `index`: the meaning's index in the English entry, when the list shows only some meanings (Dutch pages). */
+export function Senses({ id, term, senses }: { id: string; term: string; senses: { label: string; short: string; long?: string; here?: string; index?: number }[] }) {
+  const t = useT();
+  const lang = useLang();
   const [data, setData] = useState<GlossaryData | null>(null);
   const [failed, setFailed] = useState(false);
   const onToggle = (e: React.SyntheticEvent<HTMLDetailsElement>) => {
     if (!e.currentTarget.open || data) return;
     setFailed(false);
-    loadGlossaryData()
+    loadGlossaryData(lang)
       .then(setData)
       .catch(() => setFailed(true));
   };
   return (
     <details className="gl-senses" onToggle={onToggle}>
       <summary>
-        All meanings and where they are used<span className="sr-only">: {term}</span>
+        {t["gl.allMeanings"]}<span className="sr-only">: {term}</span>
       </summary>
       <ol>
         {senses.map((s, i) => {
-          const lessons = data?.senses[id]?.[i]?.map((n) => data.lessons[n]) ?? null;
+          const lessons = data?.senses[id]?.[s.index ?? i]?.map((n) => data.lessons[n]) ?? null;
           return (
             <li key={i}>
               <p>
@@ -56,14 +62,14 @@ export function Senses({ id, term, senses }: { id: string; term: string; senses:
               {s.long && <p className="gl-long">{s.long}</p>}
               {s.here && (
                 <p className="gl-long">
-                  <span className="gl-sense-label">Here:</span> {s.here}
+                  <span className="gl-sense-label">{t["gl.here"]}</span> {s.here}
                 </p>
               )}
               {lessons ? (
                 lessons.length ? (
                   <details className="gl-lessons">
                     <summary>
-                      Used in {lessons.length} {lessons.length === 1 ? "lesson" : "lessons"}
+                      {lessons.length === 1 ? t["gl.usedOne"] : fill(t["gl.usedMany"], { n: lessons.length })}
                     </summary>
                     <ul>
                       {lessons.map(([href, title, course]) => (
@@ -74,15 +80,15 @@ export function Senses({ id, term, senses }: { id: string; term: string; senses:
                     </ul>
                   </details>
                 ) : (
-                  <p className="muted small">Not used in a lesson yet.</p>
+                  <p className="muted small">{t["gl.notUsed"]}</p>
                 )
               ) : failed ? (
                 <p className="muted small" role="status">
-                  The list of lessons could not be loaded. Close and open this again to retry.
+                  {t["gl.lessonsFailed"]}
                 </p>
               ) : (
                 <p className="muted small" role="status">
-                  Loading the lessons…
+                  {t["gl.lessonsLoading"]}
                 </p>
               )}
             </li>

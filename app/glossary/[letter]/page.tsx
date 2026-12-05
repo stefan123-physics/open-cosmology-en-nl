@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSite } from "@/lib/content";
-import { glossaryHref, KIND_LABEL, loadGlossary } from "@/lib/glossary";
-import { entriesByLetter, LETTERS, senseLabel } from "@/lib/glossary-site";
+import { loadGlossary } from "@/lib/glossary";
+import { entriesByLetter, LETTERS } from "@/lib/glossary-site";
 import { shareMetadata } from "@/lib/share";
 import { LetterBar } from "@/components/glossary/LetterBar";
-import { CopyLink, Senses } from "@/components/glossary/EntryTools";
-import { SaveWord } from "@/components/terms/SaveWord";
+import { englishItem, LetterEntries } from "@/components/glossary/LetterEntries";
 import { TermPanel } from "@/components/terms/TermPanel";
 import { LinkBar } from "@/components/LinkBar";
 
@@ -60,62 +59,7 @@ export default async function GlossaryLetterPage({ params }: { params: Promise<P
             {entries.length} {entries.length === 1 ? "word" : "words"}. Each gives its usual meaning on this site first; a word
             with more than one meaning lists them all, with the courses where each applies.
           </p>
-          <dl className="gl-list">
-            {entries.map((e) => {
-              const main = e.meanings.find((m) => !m.pages && !m.courses) ?? e.meanings[0];
-              return (
-                <div key={e.id} className="gl-entry">
-                  <dt>
-                    <dfn id={e.id} lang={e.lang}>
-                      {e.term}
-                    </dfn>
-                    {e.say && (
-                      <span className="gl-say">
-                        <span className="sr-only">Say it: </span>
-                        {e.say}
-                      </span>
-                    )}
-                    <span className="gl-kind">{KIND_LABEL[e.kind]}</span>
-                  </dt>
-                  <dd>
-                    <p className="gl-short">{main.short}</p>
-                    {e.everyday && (
-                      <p>
-                        <span className="gl-sense-label">Not the everyday meaning:</span> {e.everyday}
-                      </p>
-                    )}
-                    {e.origin && (
-                      <p className="gl-origin">
-                        <span className="gl-sense-label">Origin:</span> {e.origin}
-                      </p>
-                    )}
-                    <Senses
-                      id={e.id}
-                      term={e.term}
-                      senses={e.meanings.map((m, k) => ({ label: senseLabel(site, e, k), short: m.short, long: m.long, here: m.here }))}
-                    />
-                    {e.related.length > 0 && (
-                      <p className="gl-related">
-                        <span className="gl-sense-label">Related:</span>{" "}
-                        {e.related.flatMap((r) => byId.get(r) ?? []).map((r, k) => (
-                          <span key={r.id}>
-                            {k > 0 && ", "}
-                            <a href={glossaryHref(r)} data-open-term={r.id}>
-                              {r.term}
-                            </a>
-                          </span>
-                        ))}
-                      </p>
-                    )}
-                    <p className="gl-tools" data-noread>
-                      <SaveWord id={e.id} term={e.term} compact />
-                      <CopyLink href={`/glossary/${letter}#${e.id}`} term={e.term} />
-                    </p>
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
+          <LetterEntries items={entries.map((e) => englishItem(site, e, byId, letter))} />
         </>
       )}
       <nav aria-label="Other letters" className="sym-year-nav">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useT } from "@/lib/i18n/use-lang";
+import { useLang, useT } from "@/lib/i18n/use-lang";
 import { fill } from "@/lib/i18n/dict";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -68,6 +68,7 @@ type More = { long?: string; example?: string; origin?: string; related: [string
  *  (the glossary pages, which carry no definitions of their own for the panel). */
 export function TermPanel({ terms, lookup = false }: { terms: PanelTerm[]; lookup?: boolean }) {
   const tr = useT();
+  const lang = useLang();
   const [stack, setStack] = useState<View[]>([]);
   const [phone, setPhone] = useState(false);
   const anchor = useRef<HTMLElement | null>(null);
@@ -99,7 +100,7 @@ export function TermPanel({ terms, lookup = false }: { terms: PanelTerm[]; looku
       setPhone(window.matchMedia(PHONE).matches);
       if (t) setStack([t]);
       else
-        loadGlossaryData()
+        loadGlossaryData(lang)
           .then((d) => {
             const w = d.words[id];
             if (w && anchor.current === from) setStack([{ id, term: w[0], short: w[1], href: w[2], kind: w[3], partial: true }]);
@@ -246,10 +247,8 @@ export function TermPanel({ terms, lookup = false }: { terms: PanelTerm[]; looku
     const p = terms.find((x) => x.id === id);
     const t = p && fromList(p);
     if (t) return setStack((s) => [...s, t]);
-    // The short meanings of words not on the page exist in English only (/glossary-usage.json): a Dutch word opens
-    // its entry in the Dutch glossary instead.
-    if (href.startsWith("/nl/")) return location.assign(href);
-    loadGlossaryData()
+    // Words not on the page: from /glossary-usage.json, or /nl/glossary-usage.json (Dutch words) on a Dutch page.
+    loadGlossaryData(lang)
       .then((d) => {
         const w = d.words[id];
         if (w) setStack((s) => [...s, { id, term: w[0], short: w[1], href: w[2], kind: w[3], partial: true }]);

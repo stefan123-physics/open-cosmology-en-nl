@@ -17,8 +17,8 @@ import {
   type TermEntry,
   type TermMeaning,
 } from "./glossary";
-import type { Page, Site } from "./content";
-import { localPage } from "./content-nl";
+import { pageHref, type Page, type Site } from "./content";
+import { getDutch } from "./content-nl";
 
 /**
  * The Dutch glossary (docs/DUTCH-PLAN.md §3.8): data/glossary-nl/*.json. Server only.
@@ -250,7 +250,10 @@ export function dutchPageTerms(site: Site, page: Page): PageTerm[] {
     const t = m && terms.get(nl.id)?.meanings[termMeaningKey(m)];
     if (!m || !t) continue;
     const intro = introductionOf(site, en, m);
-    const introNl = intro && intro.slug !== page.slug ? localPage(site, intro, "nl").page : undefined;
+    const introNl =
+      intro && intro.slug !== page.slug
+        ? { title: getDutch(site).bySlug.get(intro.slug)?.fm.title ?? intro.title, href: pageHref(intro.courseSlug, intro.slug, intro.yearNumber, "nl") }
+        : undefined;
     out.push({
       id: nl.id,
       term: nl.term,
