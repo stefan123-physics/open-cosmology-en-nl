@@ -101,3 +101,11 @@ COUNTS: errors=0 warnings=1 info=3
 - Note on Problem 5(g) taken: 22 micrograms is now "the mass of a grain of fine sand".
 - Other info items: no change needed.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Formula label "Problem 1: the time derivative of the 0ν components" is now "Problem 1: the time derivative of the $0\nu$ components".
+- Formula label "Problem 4(d): the matrix A" is now "Problem 4(d): the matrix $A$".
+- Problem 5(d), "Check the result": "needs about a year of its own time to reach speeds near that of light" is now "... to reach a large fraction of the speed of light" (with constant proper acceleration $g$ the speed after one year of proper time is about 0.77c; finding 16 of the Dutch review).
+- No `shown:` or `where:` line of calcs/8.962/8-962-problem-set-6.yaml quotes these labels or this sentence, so the calcs file is unchanged.
