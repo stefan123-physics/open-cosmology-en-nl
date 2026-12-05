@@ -4903,7 +4903,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | path line | de baanlijn | |
 | hydrostatics | de hydrostatica | |
 | siphon | de hevel | |
-| exit speed (of a siphon or tube) | de uitstroomsnelheid | a speed; allowed here besides the rocket's exhaust speed, never for a rate of outflow (volume per time: "de volumestroom") |
+| exit speed (of a siphon or tube) | de uitstroomsnelheid | owner decision 2026-12-05: allowed for any exit speed of a fluid, besides the rocket's exhaust speed; never for a rate of outflow (volume per time: "de volumestroom") |
 | volume flux | de volumestroom | |
 | angular momentum density | de impulsmomentdichtheid | |
 | torque density | de krachtmomentdichtheid | |
