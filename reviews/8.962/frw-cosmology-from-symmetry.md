@@ -79,3 +79,12 @@ Slips checked and not repeated (no action needed): p. 9 "there's no bounds on ch
 7. Info items: the 1920s date is attributed to Hughes with Robertson 1929 and Walker's 1930s papers in brackets (10); quiz 2 starts "Suppose ... were 10% above" (11); the close paraphrase on p. 9 is rewritten (12). Items 7–9 need no change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Formula labels "The radial coordinate χ" and "Robertson–Walker line element with a(t)" now have $\chi$ and $a(t)$.
+- Step title "Solve for κ" in the worked example now has $\kappa$.
+- The heading "Only the sign of k matters" is now "Only the sign of the curvature constant matters" (headings take no maths).
+- calcs/8.962/frw-cosmology-from-symmetry.yaml: the `where:` lines of the two $\chi$ checks and of the $a(t)$ line-element check quote the new labels; no `shown:` line quoted the changed text.
+- Section "Three spatial geometries", closed case: "Distances between points grow until $\chi = \pi/2$ and then shrink again" is now "The spheres around the origin grow until $\chi = \pi/2$ and then shrink again" (the distance from the origin keeps growing up to $\chi = \pi$; what peaks at $\pi/2$ is the size of the sphere at $\chi$, as the plot caption says; Dutch review finding 1). No calcs line quoted the sentence.
