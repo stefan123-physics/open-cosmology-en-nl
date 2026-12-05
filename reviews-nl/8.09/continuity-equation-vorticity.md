@@ -1,0 +1,31 @@
+Reviewer: Opus. Pair: content/year-4/8.09/continuity-equation-vorticity.mdx / content-nl/year-4/8.09/continuity-equation-vorticity.mdx.
+
+I checked the page paragraph by paragraph: the frontmatter (title, summary, four quiz questions with choices and explanations, five flashcards, three leadsTo lines), the intro, the three sections, all thirteen Formula labels, both worked examples (problems and steps), the Plot label and caption, the cosmology Callout and the summary. Meaning, order and maths match the English; quiz choices keep their order and stay right or wrong in the same way ("Tot ongeveer 0,30 van de beginwaarde" keeps the "to a fraction" reading of "fallen ... to about 0.30 of the start"); numbers in prose use the decimal comma, numbers inside maths keep the point. Terms follow the term extract and the 18.02 pages: "de divergentiestelling (divergence theorem)", "het vloeistofelement (fluid element)", "onsamendrukbaar (incompressible)", "de continuïteitsvergelijking", "de rotatie (curl)" for the operator and "de plaatselijke draaiing" for local rotation (TERMEN 18.02 row: the motion is "de draaiing"; accepted), "de vorticiteit (vorticity)" (main list), "de stelling van Stokes", "de circulatie", "de massastroomdichtheid (mass flux density)", "rotatievrij (irrotational)", "het roterende assenstelsel (rotating frame)" with "het roterende stelsel" after it, "de afschuifstroming (shear flows)", "het linkerlid / het rechterlid", "Beide leden". Pronouns are right: "de vorticiteit ... ze / haar flux", "de gaswolk ... haar middelpunt", "de stroming ... haar snelheid", "het volume ... zijn oppervlak". "fluïdum" for fluid in general is the accepted mix. No "tempo" anywhere; "per tijdseenheid" is used for the rates ("De relatieve verandering van zijn volume per tijdseenheid": good).
+
+The phrase the orchestrator asked about: "geeft dus aan hoe snel vloeistofelementen relatief opzwellen" and "Elk element zwelt relatief op met 0,6 per seconde" (findings 1 and 2). The meaning is right (a fractional rate), but "opzwellen" is a word for a body part swelling, not for a volume increasing in physics, and "relatief opzwellen" is not idiomatic; Dutch physics says "uitzetten" (TERMEN row 628: expansion "de uitzetting"), and the clearest form is "de relatieve volumetoename per tijdseenheid", matching quiz 1.
+
+Spot-check script: one hit, "caption has maths as plain text ['s']": a false alarm, the unit s in "bij $t = 2$ s" stands outside the maths as on the English page. Parity: OK. Control characters: none. Em dashes: none.
+
+| # | Place (section, sentence start) | Kind | Problem | Suggested Dutch |
+|---|---|---|---|---|
+| 1 | Hoe een vloeistofelement zijn volume verandert, last paragraph: "De divergentie (divergence) van de snelheid geeft dus aan hoe snel vloeistofelementen relatief opzwellen." | minor | "opzwellen" is the word for a swelling body part; "relatief opzwellen" is not idiomatic for a fractional rate of volume growth. | "De divergentie (divergence) van de snelheid is dus de relatieve snelheid waarmee vloeistofelementen uitzetten: de relatieve volumetoename per tijdseenheid." |
+| 2 | Worked example "Een gelijkmatig uitdijend gas", Step "De divergentie": "Elk element zwelt relatief op met 0,6 per seconde." | minor | Same problem as #1. | "Het volume van elk element neemt per seconde relatief met 0,6 toe." (or "Elk element zet uit met een relatieve volumetoename van 0,6 per seconde.") |
+| 3 | Summary (frontmatter): "een gelijkmatig uitdijend gas, waarvan de dichtheid afneemt als ..." | minor | "dichtheid" (density) is a subject term and gets no English bracket anywhere on the page; this is its first use. | "waarvan de dichtheid (density) afneemt als $e^{-3\alpha t}$" |
+| 4 | Summary (frontmatter): "De rotatie (curl) van de snelheid, de vorticiteit (vorticity) ..." | minor | "snelheid" (velocity) has no English bracket on the page (STIJL §2: basic terms too); this is its first use. | "De rotatie (curl) van de snelheid (velocity), de vorticiteit (vorticity) $\vec\Omega = \nabla\times\vec v$, meet ..." |
+| 5 | De continuïteitsvergelijking: "Uitwerken met de productregel (product rule) en (6.22) gebruiken geeft (pagina 110):" | minor | Two infinitives as the subject read stiffly. | "Werk je dit uit met de productregel (product rule) en gebruik je (6.22), dan krijg je (pagina 110):" |
+| 6 | Samenvatting, bullet 1: "groeit een meebewegend volume als $dV/dt = \ldots$" | minor | "groeit als" reads as "grows like / in proportion to"; the English "grows at" gives the rate. | "verandert een meebewegend volume volgens $dV/dt = \oint\vec v\cdot d\vec S = \int\nabla\cdot\vec v\,dV$" |
+
+Note on the English page: no maths written as plain text in Formula labels, the caption, or the WorkedExample, Step and Callout titles.
+
+Overall: a faithful and clear translation with no meaning, physics or number errors; the volume argument, the continuity equation and the rotating-frame argument for $\vec\Omega/2$ read well, and the terms match the term extract and the 18.02 pages. The findings are the unidiomatic "opzwellen" in two places, two missing English brackets for basic terms (density, velocity) and two stiff phrasings.
+
+## Resolution (2026-12-05, by the translator)
+
+1. Applied, with the orchestrator's wording: "De divergentie (divergence) van de snelheid geeft dus aan hoe snel vloeistofelementen uitzetten: ze is de relatieve volumetoename per tijdseenheid." ("opzwellen" removed.)
+2. Applied: "Elk element zet uit met een relatieve volumetoename van 0,6 per seconde." (matches quiz 1's "relatieve verandering van zijn volume per tijdseenheid").
+3. Applied: "waarvan de dichtheid (density) afneemt als $e^{-3\alpha t}$" (first use from the top).
+4. Applied: "De rotatie (curl) van de snelheid (velocity), de vorticiteit (vorticity) ..." (first use from the top; no bracket directly before another bracket).
+5. Applied: "Werk je dit uit met de productregel (product rule) en gebruik je (6.22), dan krijg je (pagina 110):".
+6. Applied: "verandert een meebewegend volume volgens $dV/dt = \ldots$".
+
+parity.py: OK. spotcheck.py: one hit, the unit "s" in the caption ("bij $t = 2$ s"), a false alarm as noted in the review. status: draft.

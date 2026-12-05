@@ -4876,3 +4876,19 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | centrifugal term | de centrifugaalterm | |
 | massive particle | een deeltje met massa | "massief" means solid |
 | aside, digression (a short section) | de uitweiding | "de kanttekening" is a caveat |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 6.1 and 6.2)
+
+| English | Dutch | Note |
+|---|---|---|
+| fluid (in general) | het fluïdum | "vloeistof" for liquids; the main-list rows "het vloeistofelement" and "de ideale vloeistof" stay |
+| Lagrangian / Eulerian (description) | lagrangiaans / euleriaans | lower case |
+| strain | de rek | |
+| local rotation (of a fluid element) | de plaatselijke draaiing | "de rotatie" is kept for curl |
+| surface terms | de randtermen | |
+| convective time derivative | de convectieve tijdafgeleide | |
+| momentum flux tensor | de impulsstroomtensor | |
+| pressure force | de drukkracht | |
+| fractional rate of volume growth | de relatieve volumetoename per tijdseenheid; uitzetten | never "opzwellen" |
+| physical distance | de fysische afstand | not "fysieke" |
+| Jeans instability | de Jeansinstabiliteit | |
