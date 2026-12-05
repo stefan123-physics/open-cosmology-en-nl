@@ -76,3 +76,7 @@ Prose page references checked against the sources:
 - Info 3: the page now says a weighted average with uniform density is the plain average, and that the centre of mass is where all the mass could be concentrated.
 - Info 5: the calcs anchor for the rim result no longer includes the attribute quote.
 - Info 2 and 4 are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

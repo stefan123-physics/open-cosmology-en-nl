@@ -69,3 +69,7 @@ Checked and found correct (no finding):
 5. No change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

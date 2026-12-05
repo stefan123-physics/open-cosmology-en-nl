@@ -70,3 +70,7 @@ Prose slide numbers checked: slides 1–2 (Doppler, summary), 3 (Today), 4–7 (
 1. The cosmology callout now says the first galaxy measurements used the small-speed form z ≈ v/c, that the special-relativity formula is the no-gravity special case, and that it agrees with the cosmological redshift for nearby galaxies to first order; it also says which sign is which.
 2. "by 2×2 matrices" replaced by "by matrix multiplication (slide 5 notes it is simpler with 2×2 matrices)".
 Info: not changed.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in a flashcard front (old text kept as key); words unchanged, Dutch twin likewise.

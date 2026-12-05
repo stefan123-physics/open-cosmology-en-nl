@@ -89,3 +89,7 @@ The Rodrigues formula 1/(2^l l!) d^l/dx^l (x² − 1)^l and the recursion (3.19)
 8.–9. No change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

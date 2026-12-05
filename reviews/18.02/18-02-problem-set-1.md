@@ -99,3 +99,7 @@ No errors or warnings. Of the info items:
 3. Left as it is: Part A is not scored, and the list only links to MIT's exercises.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints and the answer-box choices (English and Dutch).

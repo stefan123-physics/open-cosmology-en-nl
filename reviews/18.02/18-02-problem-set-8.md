@@ -102,3 +102,7 @@ No errors. The three warnings and one info item are fixed in the page:
 5. (info) No change needed.
 
 `content:check`, `calc:test -k 18-02-problem-set-8` and `test:answers` pass. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints and the answer-box choices (English and Dutch).

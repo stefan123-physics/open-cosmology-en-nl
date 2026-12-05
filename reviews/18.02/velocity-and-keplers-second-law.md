@@ -78,3 +78,7 @@ Every formula and prose page reference was checked against its cited location:
 - Info 2: the z-component of r × v in worked example (a) now shows x v_y − y v_x with its signs (calcs updated).
 - Info 3: the callout adds that the central pull sets the speed of a circular orbit, which is what rotation curves measure.
 - Info 4–6 are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

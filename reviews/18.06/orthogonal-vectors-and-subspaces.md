@@ -73,3 +73,7 @@ All the prose page citations (p. 1 opening, pp. 3–6, pp. 6–7 zero vector, pp
 - Other info items left as they are.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

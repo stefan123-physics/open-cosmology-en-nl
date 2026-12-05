@@ -107,3 +107,7 @@ COUNTS: errors=1 warnings=1 info=4
 - Warning 2 (box `p5-ratio`): tolerance tightened to 0.5%, so the box no longer accepts the predicted 0.952; the statement says why.
 - Info: Problem 6(b) now compares with "the real ion" (NIST's 2.65 eV is a calculated value, as the page says). Left as they are: z₀² = 1.7403 (unrounded, same E to the quoted digits), the 5(a) box (MIT asks for that energy), and the unit of k (the general meaning; k in the unit-free Problem 6 solution is plain).
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

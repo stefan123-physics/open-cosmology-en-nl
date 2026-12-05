@@ -122,3 +122,7 @@ No errors or warnings. Info items fixed:
 - 4: the wrong option of the 1(c) choice box now says "about 0.3%".
 - 3 and 5 need no change.
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

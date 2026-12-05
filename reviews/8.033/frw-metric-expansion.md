@@ -74,3 +74,7 @@ Formula checks (all against the slide images):
 - Warning 5: the survey is no longer named ("a galaxy redshift survey").
 - Warning 6: slide 19 "credits" the Lineweaver figure, which is not in the OCW file.
 - Info: the Friedmann sentence now says the slide gives both forms; R and r defined in the slide-4 answers.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary and two flashcard fronts (old text kept as key); words unchanged, Dutch twin likewise.

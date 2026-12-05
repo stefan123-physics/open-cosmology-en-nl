@@ -143,3 +143,7 @@ No errors. Warnings:
 Info items need no change: the 5(a) reading, its hint, the 4(b) argument, the 7(b) box and `covers` were all confirmed correct; the wording stays as it is.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

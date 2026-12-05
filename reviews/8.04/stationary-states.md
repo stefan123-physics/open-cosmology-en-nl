@@ -64,3 +64,7 @@ All formula citations were checked against the printed footer pages of the PDF (
 6. The plot's slider parameter is renamed `s` (labelled t / T).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

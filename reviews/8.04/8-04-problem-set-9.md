@@ -124,3 +124,7 @@ COUNTS: errors=1 warnings=2 info=5
 - Info items need no change (the time-delay plot, the second meaning of m, the 4(c) box, the partly independent 6(c) check and the poles in the p3-above ranges were all found harmless).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

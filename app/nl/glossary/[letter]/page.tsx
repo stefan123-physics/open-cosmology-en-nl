@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!LETTERS.includes(l)) return {};
   const title = `Woordenlijst: ${show(l)}`;
   const description = `Moeilijke woorden met de letter ${show(l)} op Open Cosmology, in gewone taal uitgelegd, met de lessen waarin elke betekenis voorkomt.`;
-  return { title, description, ...shareMetadata(title, description, "website"), robots: { index: false } };
+  return { title, description, ...shareMetadata(title, description, "website") };
 }
 
 export default async function DutchGlossaryLetterPage({ params }: { params: Promise<Params> }) {

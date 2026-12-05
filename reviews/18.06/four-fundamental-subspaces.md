@@ -70,3 +70,7 @@ All inline page citations checked as well (p. 1 two jobs; pp. 1–2 the (3, 3, 8
 2–5. Info notes left as they are (the nullspace remark is standard and correct; the regrouping of dimensions and bases is deliberate; the calcs are checked by hand in the review).
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

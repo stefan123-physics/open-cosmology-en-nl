@@ -105,3 +105,7 @@ COUNTS: errors=3 warnings=5 info=2
 - Info (3(d)): added to the solution that quoting the lecture's fact (n + 1 vectors in a space of dimension n are dependent, p. 21) earns the full 4 points.
 - Info (6(a) pointer to 6(c)): no longer applies after the reorder.
 - Rechecked after the changes: points 16 + 18 + 16 + 22 + 14 + 14 = 100 and every part adds up; every box is named in its statement; the listed mistakes of 3(a) and 5(b) (unchanged) differ from their answers over the whole `vars` ranges; every calcs `shown:` string occurs on the page.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, the mistake hints and the answer-box choices (English and Dutch).

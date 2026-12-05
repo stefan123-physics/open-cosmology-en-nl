@@ -128,3 +128,7 @@ COUNTS: errors=0 warnings=7 info=7
 - Info 13: the reminder before Problem 6 now notes that Strang says in Lecture 27 (transcript p. 19) the lengths are one over the eigenvalues; for xᵀAx = 1 they are one over their square roots.
 - Info 14: calcs `p3-d-pivots` now squares the first difference.
 - Other info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

@@ -114,3 +114,7 @@ COUNTS: errors=1 warnings=1 info=3
 - Info: the row-way citation in "What you need" now reads pp. 4–7. Other info items: no change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

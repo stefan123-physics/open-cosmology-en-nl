@@ -72,3 +72,7 @@ No "rights reserved" or "courtesy" notice in the Lecture 32 transcript text or t
 - Warning 2: the leadsTo reason now has the right direction (div and curl laws become flux and loop laws via the theorems) and mentions torque.
 - Warning 3: added the review topic "finding a potential" (p. 5; notes p. 4) with a link to the Lecture 30 page.
 - Info: the callout now adds that r̂/r² on space without the origin has zero divergence but is not a curl (flux 4π through a sphere), and links div B = 0 to surface independence. Other info notes: no change.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

@@ -110,3 +110,7 @@ COUNTS: errors=1 warnings=1 info=5
 - Warning 2 (calcs `p1-nr`): the check now builds the slow wavelength as h/√(2mK) with h = ℓmc and K = (γ − 1)mc², sampled over ℓ, γ, m and c; its comment matches.
 - Info: the introduction now speaks of MIT's hand-drawn sketches for Problem 4 (not "two figures"); Problem 2(b)'s check names the reduced Compton wavelength as the length at which confining an electron would make it relativistic; the out-of-date comment above `p3-first-guess` is replaced. `p4-boom` and `p4-p1` are left as they are (the reviewer accepted them).
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

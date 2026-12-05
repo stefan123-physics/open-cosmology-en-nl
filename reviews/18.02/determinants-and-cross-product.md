@@ -74,3 +74,7 @@ Every formula and every prose page reference was checked against its cited locat
 - Info 2: the ĵ coefficient in the î × ĵ check now carries the minus sign of the expansion.
 - Info 4: the triple-product section now says it can be negative and is plus or minus the volume.
 - Info 3 and 5 are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

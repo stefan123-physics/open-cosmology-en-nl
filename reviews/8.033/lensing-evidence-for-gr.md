@@ -73,3 +73,7 @@ I recomputed everything independently (NumPy/SciPy in a scratch script), and `np
 - Warning 4: a `courtesy` entry now credits Andrew Hamilton's simulations and NASA's images (neither reproduced).
 - Licensing: the slide-10 caption, the slide-30 paragraph and the slide-39 Gödel/Tipler items are reworded.
 - Info: slide 15 is the plot and slide 16 the list; slide 31's 250 million years is noted.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary and a quiz explanation; words unchanged, Dutch twin likewise.

@@ -14,12 +14,12 @@ import { MyWords } from "@/components/glossary/MyWords";
 const DESCRIPTION =
   "Moeilijke woorden op Open Cosmology in gewone taal uitgelegd: termen uit de natuurkunde en wiskunde, academisch Engels en afkortingen, met de betekenis die elk woord in elk vak heeft.";
 
-/** Not indexed until most words are translated (docs/DUTCH-PLAN.md §3.3). */
+/** Indexed since every word has a Dutch version (2026-12-05, Account B; docs/DUTCH-PLAN.md §3.3). */
 export const metadata: Metadata = {
   title: "Woordenlijst",
   description: DESCRIPTION,
   ...shareMetadata("Woordenlijst", DESCRIPTION, "website"),
-  robots: { index: false },
+  alternates: { languages: { en: "/glossary", nl: "/nl/glossary" } },
 };
 
 /**

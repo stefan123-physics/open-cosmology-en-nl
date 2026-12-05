@@ -149,3 +149,6 @@ COUNTS: errors=1 warnings=3 info=10
 - **Other info items** (points of Problem 2, Problem 7(b), Problem 10(a), the spelling Stilwell, page numbers, the Problem 15 calcs workaround, the simplified Penrose–Terrell remark, the Problem 12(c) hint): left as they are; the review found them acceptable.
 - `status: reviewed`. `content:check`, `calc:test -k 8-033-problem-set-3` and `test:answers` pass.
 
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints and Answer choices; words unchanged, Dutch twin likewise.

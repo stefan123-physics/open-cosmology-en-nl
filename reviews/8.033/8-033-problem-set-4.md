@@ -118,3 +118,7 @@ COUNTS: errors=1 warnings=4 info=6
 - Note on p11-curve: `sqrt(1 + t^2)` is now a listed mistake with the hint to keep c.
 - Findings 7, 8 and 9 (info) need no change. The units of T and T′ in the symbol list were left as they are.
 - `status: reviewed`. `content:check` 0 errors, `calc:test -k 8-033-problem-set-4` and `test:answers` pass.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints and Answer choices; words unchanged, Dutch twin likewise.

@@ -135,3 +135,7 @@ COUNTS: errors=2 warnings=3 info=4
 - Finding 9 (info): 8(a) says "(this step has no box)".
 - Weak calcs routes: `p5-c-ut/vt/wt` and `p5-d-w` replaced by one entry per component (row vector times each column of T; each component of w + 5u); `p8-c-geo` gets entry `p8-c-minor` (the nonzero 2 × 2 minor, 4) and its `where` says the rank is entered by hand; `p2-b` kept (the harness cannot enumerate permutations), its `where` says so and records the reviewer's SymPy enumeration.
 - Other info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

@@ -67,3 +67,7 @@ verdict: needs-changes
 - Warning 7: V404 Cygni's 12 ± 2 and the 3-solar-mass bound are marked as 2006 values with later notes.
 - Warning 8: the callout is marked as the page's own remark and reworded.
 - Info: Wheeler's naming of black holes marked as the page's addition; slide 26's list completed.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary and a flashcard back; words unchanged, Dutch twin likewise.

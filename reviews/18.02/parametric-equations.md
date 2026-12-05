@@ -77,3 +77,7 @@ Every formula and prose page reference was checked against its cited location:
 - **Warning 1:** the two Summary bullets no longer write the plane as ax + by + cz = d (so a and c keep this page's meanings); the meanings for b and d were removed.
 - Info: y/x → ∞ is now marked θ → 0⁺; the notes' word "cusp" is added; `source.title` is now "MIT 18.02 Lecture 5: Parametric Equations"; the callout says that in 8.286 the wheel's radius is α and a is the scale factor.
 - The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

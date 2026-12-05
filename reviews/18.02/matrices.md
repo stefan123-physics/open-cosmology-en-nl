@@ -73,3 +73,7 @@ Every formula and prose page reference was checked against its cited location:
 - Info 3: the callout now says the Lorentz transformation is linear when both observers take the same event as origin.
 - Info 5: the oranges, bananas and carrots analogy is now credited to the lecture.
 - Info 2, 4 and 6 need no change; the other calcs anchors are left as they are (they pass and point to the right section).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and a quiz question (English and Dutch).

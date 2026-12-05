@@ -85,3 +85,7 @@ COUNTS: errors=0 warnings=1 info=4
 Status set to `reviewed`.
 
 3. Added after the review: a link from Problem 1 to Problem 3 of Problem Set 3, now that that set is on the site.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints and the answer-box choices (English and Dutch).

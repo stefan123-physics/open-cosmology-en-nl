@@ -103,3 +103,7 @@ COUNTS: errors=0 warnings=2 info=4
 - Other info notes: no change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints; words unchanged, Dutch twin likewise.

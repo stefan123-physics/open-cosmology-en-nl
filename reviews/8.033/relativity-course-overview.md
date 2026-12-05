@@ -63,3 +63,7 @@ Writer: Opus. Reviewer: Opus (same model).
 - Warning 3: the mapping of slide 4's plan now reads kinematics 4–7, the calculus of variations 8, …, with Lectures 11 and 21 marked as quizzes.
 - Warning 4: "that is what we feel as gravity" is now "that deflection is what we call gravity".
 - Info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary; words unchanged, Dutch twin likewise.

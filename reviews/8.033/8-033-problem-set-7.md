@@ -128,3 +128,7 @@ COUNTS: errors=0 warnings=1 info=10
 - Info (`covers`): left as [12, 14, 15]; Lecture 13 is practised by Problem Set 6, and it stays a prerequisite here.
 - The other info items need no change.
 - `status: reviewed`. `calc:test -k 8-033-problem-set-7` (75 passed) passes; `content:check` run after the merge onto `main`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary, mistake hints and Answer choices; words unchanged, Dutch twin likewise.

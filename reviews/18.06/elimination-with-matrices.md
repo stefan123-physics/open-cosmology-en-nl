@@ -82,3 +82,7 @@ Lecturer slips and transcript garbles checked:
 4. The MATLAB remark (p. 3) left out as optional.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

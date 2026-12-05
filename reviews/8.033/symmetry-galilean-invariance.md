@@ -72,3 +72,7 @@ Prose slide citations checked: slide 5 (translation), 6 (rotation, MIT/Australia
 3. The opening now says Lecture 2 opens with the question (after the course overview).
 4. Noether is cited to slides 1–2 by name only; her theorem is marked as not on the slides.
 Info: not changed.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary; words unchanged, Dutch twin likewise.

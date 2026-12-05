@@ -135,3 +135,7 @@ COUNTS: errors=0 warnings=2 info=4
 - Info items: no change (the reviewer judges the 5(a) and 6(a) solutions and the 4(a) hint acceptable; the R in "R³" taking the matrix meaning is a site-wide scanner point, noted for the answer-box and symbol fix plan).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and the mistake hints (English and Dutch).

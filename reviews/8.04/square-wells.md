@@ -64,3 +64,7 @@ All `<Formula>` citations checked against printed footers (pdftotext -f N -l N):
 6. `_course.json` is outside this run's scope (new lesson files only); noted in the run summary for the owner. The Lecture 13 URL pointing to `lecnotes12` is intended: MIT's notes 12 cover both Lecture 12 and the shooting method of Lecture 13.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

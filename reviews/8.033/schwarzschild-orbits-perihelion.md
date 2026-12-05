@@ -60,3 +60,7 @@ verdict: needs-changes
 - Slide 4 wording rewritten; γ_r defined.
 - 5.7% now says "non-rotating", with the 42% of a spinning hole mentioned.
 - `leadsTo` Lecture 26 reason now matches that deck; GPS remark marked as the page's own; slide 11 titled "general orbits"; the Newtonian-anomaly remark marked as the page's.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary and a flashcard front (old text kept as key); words unchanged, Dutch twin likewise.

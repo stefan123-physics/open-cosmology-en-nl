@@ -63,3 +63,7 @@ All other formula citations were checked and are correct in content, equation nu
 7. No change. (The callout says the change of the Higgs value is one of the phase transitions cosmology studies; whether it is a sharp transition or a smooth crossover is left to the 8.286 page.)
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

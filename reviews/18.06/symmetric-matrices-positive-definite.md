@@ -75,3 +75,7 @@ Lecturer slips: on p. 13 Strang says "If I had a real matrix, I could find those
 8. Calcs: added the cancelling imaginary parts; the page-own entries keep the transcript page of the method they illustrate.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

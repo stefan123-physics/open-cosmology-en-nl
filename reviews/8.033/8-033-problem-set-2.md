@@ -126,3 +126,6 @@ COUNTS: errors=0 warnings=3 info=10
 - Hints of 2(b) and 11(a) (info): left as they are.
 - `status: reviewed` set. content:check, calc:test -k 8-033-problem-set-2 and test:answers pass.
 
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints and Answer choices; words unchanged, Dutch twin likewise.

@@ -101,3 +101,7 @@ All findings with a suggested fix were taken.
 Not taken: a label on the −2 curve (Notes). A third label failed the label layout check for a 320 px phone at the largest text size when the page was written, so the caption describes the levels.
 
 Checks after the changes: `content:check` 0 errors, `calc:test -k 18-02-problem-set-3` 137 passed, `test:answers` 65 passed. `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

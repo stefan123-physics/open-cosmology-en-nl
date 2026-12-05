@@ -77,3 +77,7 @@ Prose page references checked against the sources:
 - Info 2: a bracket says the evaluation to 1/6 is the page's own, with the direct check.
 - Info 3: the callout now says the a³ Jacobian is the three-dimensional version of the lecture's rule.
 - The coverage omissions are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

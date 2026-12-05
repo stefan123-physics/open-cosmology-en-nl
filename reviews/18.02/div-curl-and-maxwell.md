@@ -76,3 +76,7 @@ No em dash on the page (grep: 0). Internal links `/courses/18-02/divergence-theo
 - Note 5: quiz 1's explanation now says "twice the torque per unit moment of inertia".
 - Note 6: added that for a whole solid the torques are summed as a triple integral (notes, p. 1).
 - Notes 2 and 7, and the calcs citation of the speed of light: no change (the page is right; the calcs entry is marked page-own).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

@@ -91,3 +91,7 @@ Status set to `reviewed`.
 ## Change (2026-11-28, by Account A)
 
 The intro sentence about the virial theorem, circular orbits and eccentricity now links to the new Lecture 23 page `rydberg-atoms-virial-theorem` (written and reviewed by Account B) instead of saying they are not covered. No other change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

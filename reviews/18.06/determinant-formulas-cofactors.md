@@ -67,3 +67,7 @@ No errors found. Every formula matches the transcript, every sign in the 3 × 3 
 4. Other info items left as they are.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

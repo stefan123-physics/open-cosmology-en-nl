@@ -73,3 +73,7 @@ Other claims checked and supported: elimination keeps the nullspace and changes 
 3. Other info notes (calcs coverage, the "basis" remark) left as they are.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

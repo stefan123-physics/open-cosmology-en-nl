@@ -61,3 +61,7 @@ All recomputed independently in Python:
 6. No change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -124,3 +124,7 @@ No errors or warnings. Info items:
 - 2, 3 and 5 need no change; `covers` stays [12, 13, 14, 15].
 - 8 (the shared P₀ entry's name) concerns other pages and is left for a separate change.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

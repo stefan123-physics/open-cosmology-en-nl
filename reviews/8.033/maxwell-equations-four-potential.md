@@ -89,3 +89,7 @@ All formulas checked against the slide images:
 - Warning (callout): now says a moving observer sees a direction-dependent black-body temperature T₀/(γ(1 − β cos θ)), the CMB dipole, and that the fall over cosmic time comes from the expansion.
 - Warning (close paraphrase): the six passages from slides 7, 8, 17 and 19 are rewritten.
 - Info: the slide's condition that ψ obey the wave equation is mentioned; slide 12's opposite sign convention for □ is noted; calcs `doubling-time` tolerance widened slightly (the page shows 4.3 × 10⁻²⁴ s).
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in quiz choices; words unchanged, Dutch twin likewise.

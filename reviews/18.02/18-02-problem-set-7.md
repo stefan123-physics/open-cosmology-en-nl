@@ -127,3 +127,7 @@ No errors or warnings. Of the four info items:
 4. Calcs p5-outer-lower and p5-outer-upper: kept; they record the corner values the boxes expect and pass.
 
 `content:check`, `calc:test -k 18-02-problem-set-7` and `test:answers` pass. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and the mistake hints (English and Dutch).

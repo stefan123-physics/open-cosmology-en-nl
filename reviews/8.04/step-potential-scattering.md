@@ -66,3 +66,7 @@ No formula, citation or physics errors found. Every `<Formula>` and prose citati
 6.–7. No change (tunnelling comes in later lectures).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

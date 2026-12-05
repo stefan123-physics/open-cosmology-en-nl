@@ -63,3 +63,7 @@ verdict: needs-changes
 - Rows 2–4: the slide 11, 13 and 29 sentences are rewritten in the page's own words.
 - Row 5: "counting both directions" is marked as the page's reading, with the one-way value 2.5 × 10⁻¹⁵ (new calcs entry).
 - Info: the "xy²" note now says it repeats the Lecture 8 typo; the light-bending argument is marked as the page's own; "the Hubble Space Telescope's image"; the stray `" cite` fragment removed from the calcs `shown` string.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary and a flashcard front (old text kept as key); words unchanged, Dutch twin likewise.

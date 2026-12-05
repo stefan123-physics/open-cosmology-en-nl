@@ -63,3 +63,7 @@ Formula citations, all checked against the printed footers:
 3.–6. No change (the delay and |A| are described in words).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

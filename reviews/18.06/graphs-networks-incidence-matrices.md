@@ -74,3 +74,7 @@ Prose citations also checked: chemistry professors (p. 1); most important model,
 4. The `loop2` calcs entry now points at the sentence it checks.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

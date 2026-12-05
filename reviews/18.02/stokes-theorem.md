@@ -72,3 +72,7 @@ No "rights reserved" or "courtesy" notice in the transcript text, the Week 13 su
 - Warning 3: the "Circulation" callout now says circulation measures the net rotation passing through, notes that opposite eddies can cancel and that a shear flow has curl without a visible eddy.
 - Info: citation ranges corrected (orientation pp. 3–4; proof step 2 notes pp. 2–3; step 3 pp. 11–12); added Auroux's remark that the proof sketch cheats a little (p. 12); "football" replaced by "the panels of a ball"; "decides whether a field is conservative" now adds "on a simply connected region".
 - Info not changed: the other optional remarks, and the calcs citations (harmless). The φ meaning for this page is in data/symbols.json (content:check passes).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

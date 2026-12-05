@@ -66,3 +66,7 @@ All other formulas checked and found correct in content and citation: (1.1)–(1
 9. The Lecture 23 page states 0 ≤ l ≤ n − 1 (eq. (2.29)).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

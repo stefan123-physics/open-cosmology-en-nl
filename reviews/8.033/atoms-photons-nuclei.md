@@ -106,3 +106,7 @@ The page adds (all marked as its own):
 - Warning 4: the page notes that the earlier page wrote the wave 4-vector as k.
 - Warning 5: the measured 492.3 MeV now cites AME 2020 (new `references` entry; calcs entries use it, origin later-data).
 - Info: "agree exactly" softened; Geiger and Marsden named; nickel-62 noted; worked example (b) reworded.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary and flashcards (front changed, old text kept as key); words unchanged, Dutch twin likewise.

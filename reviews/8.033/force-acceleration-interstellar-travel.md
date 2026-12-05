@@ -81,3 +81,7 @@ Formulas checked against the slides (all correct, citations correct):
 - Worked example (b): no longer compares a mass ratio with a mass; it says the propellant would be some 10¹³⁰ kg or more, as absurd as the slide's 10¹³⁷ kg.
 - Cosmology callout reworded; the callout and `leadsTo` now point to 8.286 Lecture 17 (`temperature-and-decoupling`).
 - Info: slide 20's title noted; "Centauri Cluster" and the specific-impulse reading marked; the $62.5 trillion figure attributed as an older estimate quoted on the slides; slide 7's "X, U, P, K" restored; slide 11 sentence reworded; deck numbering explained; `ke-correction` now uses β = 0.01.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary; words unchanged, Dutch twin likewise.

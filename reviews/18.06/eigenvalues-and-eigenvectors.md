@@ -79,3 +79,7 @@ No lecturer slips needed correcting.
 Calcs: added the quiz's λ² − 7λ + 10 factorisation and the trace and determinant of B in part (b).
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

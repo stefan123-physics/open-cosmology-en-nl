@@ -150,3 +150,7 @@ Problems 2 and 3 were swapped (finding 6), so the problem numbers in the review 
 - Info 1: "How to answer" now says 0.005 applies when the exact value is "below 1 in size".
 - Info 2: 1(d)'s remark on Lecture 23's example now cites "Lecture 23 transcript, p. 1" (checked: the matrix with rows (−1, 2) and (1, −2) is set up there).
 - Other info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, the mistake hints and the answer-box choices (English and Dutch).

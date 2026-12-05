@@ -77,3 +77,7 @@ Warnings:
 3. The summary now includes the division by 1 + u′ₓv/c² for perpendicular components.
 4. Slide 7's naive argument (x′ = γx at t = 0) is now given.
 Info: the light-clock explanation is marked as the page's own; the callout also links the 8.286 cosmic-time page. Others not changed.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary; words unchanged, Dutch twin likewise.

@@ -88,3 +88,7 @@ COUNTS: errors=0 warnings=1 info=3
 - Warning 1 (box `p3-omegaprime`): the statement now asks for ω′ written with ω, because the box treats ω and k as independent, and the box lists `(hbar*k - m*v)^2/(2*m*hbar)` as a mistake whose hint says the physics is right but ω must be kept.
 - Info: Problem 3 now says the lesson "argued that Ψ′ need not equal Ψ"; the "Momentum and energy in the primed frame" formula also cites Lecture 4 notes p. 3, eq. (1.17). The Pauli-matrix check of Problem 1(c) is left as it is (it is a check, not a proof).
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

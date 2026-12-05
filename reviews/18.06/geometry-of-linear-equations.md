@@ -82,3 +82,7 @@ Lecturer slips and transcript garbles checked:
 3. The closing remark of p. 20 is added: with b = (12, 7), x = (1, 2).
 
 The plot stays as the row picture. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

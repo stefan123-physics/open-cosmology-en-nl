@@ -75,3 +75,7 @@ Other claims checked: compressed lectures, jerky motion, board clear (p. 1); dat
 7. The pixel row is now (7, 5, 2, 2), with coefficients (4, 2, 1, 0) and compressed row (6, 6, 2, 2); calcs updated to match.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

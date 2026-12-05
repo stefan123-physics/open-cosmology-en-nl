@@ -80,3 +80,7 @@ Prose page references checked against the sources:
 
 - **Warning 1:** the closing note now says the θ remark is the page's own.
 - Info: "every counterclockwise curve enclosing the origin" now says "going once around the origin". The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

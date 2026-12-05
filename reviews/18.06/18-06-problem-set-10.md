@@ -118,3 +118,7 @@ COUNTS: errors=2 warnings=6 info=6 (table #9–#12, the −0.7071 tolerance, the
 - p3-b-count (info): the page now prints "8 + 2 = 10 in all, against 4² = 16", and the calcs `shown:` quotes it, so expected 10 and shown agree.
 
 Info items left as they are: #9 (the second 5(c) hint is kept as a second-level hint), #10 and #11 (no change needed), and the −0.7071 tolerance of 0.01 (harmless).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

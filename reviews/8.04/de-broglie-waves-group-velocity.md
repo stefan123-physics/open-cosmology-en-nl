@@ -78,3 +78,7 @@ Each formula's content matches the notes. One small difference: in (1.8) the pag
 6. No change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

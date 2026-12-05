@@ -77,3 +77,7 @@ Prose page references checked against the sources:
 - Info 3: a sentence now says x and y vary independently and only the bounds for y depend on x (p. 2).
 - Info 4: the caption now says the region is for 0 ≤ x ≤ 1 and that the curves swap beyond x = 1.
 - Info 2 and 5 are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

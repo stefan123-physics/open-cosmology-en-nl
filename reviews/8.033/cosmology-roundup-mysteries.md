@@ -66,3 +66,7 @@ I rendered all 70 slides and compared each slide reference on the page with the 
 - Warning 3: the Bullet Cluster explanation is marked as the page's own and softened.
 - Warning 4: h = 0.73 in the worked example is marked as an assumed value close to WMAP3, with the slides' 0.70 noted.
 - Info: slide 54 credited to Tegmark & Zaldarriaga with updates; "older still" given its comparison; simulations described as of our neighbourhood; Guth's wording changed; slide 66 quoted, with reheating mentioned; the dark-energy sentence marked as the page's.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in a flashcard front (old text kept as key); words unchanged, Dutch twin likewise.

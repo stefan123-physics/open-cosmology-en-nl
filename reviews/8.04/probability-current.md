@@ -57,3 +57,7 @@ verdict: needs-changes
 9. The Lecture 7 notes (read for the next page) cover wave packets, uncertainty and Fourier transforms; Parseval's theorem is in the Lecture 8 notes, so the leadsTo wording stands.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

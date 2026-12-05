@@ -83,3 +83,7 @@ None of these is the page's own formula, and none is mis-cited.
 - Warning 4: the current paragraph (slides 19, 21) now comes before the invariants table (slide 20), closer to MIT's order; the section is renamed.
 - Warning 5: the four close sentences (slides 16 and 21) are rewritten.
 - Info: deck numbering explained; the worked example says "≈ 400 (exactly 400 with γ = 5/3)".
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary, a quiz explanation and a flashcard front (old text kept as key); words unchanged, Dutch twin likewise.

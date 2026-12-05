@@ -121,3 +121,7 @@ No errors. Warning and info items:
 - Info (Problem 4(f) model caption): "to within a few per cent" is now "to within about 6 per cent", matching the largest difference found (5.7% at τ = −5).
 - Info (Problem 1(e) hint): the hint's constants are renamed b₁ and b₂, so they no longer share names with c₁ and c₂ of Problem 4(b).
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

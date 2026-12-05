@@ -71,3 +71,7 @@ Lecturer slips: the page correctly notes that the transcript gives $b$ as "one, 
 3–4. Notation differences (e = b − p, b = C + Dt) kept; they do not change the results.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

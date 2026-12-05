@@ -108,3 +108,7 @@ COUNTS: errors=1 warnings=2 info=4
 - Warning 2: the box `p6-h` now has `value="6.605e-34"` with `tolerance="0.2%"` (accepts 6.60 and 6.61, rejects 6.626); the calcs entry `p6-h` expects 6.605e-34.
 - The info items need no change.
 - `status: reviewed`. `calc:test -k 8-033-problem-set-6` (91 passed) passes; `content:check` run after the merge onto `main`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints and Answer choices; words unchanged, Dutch twin likewise.

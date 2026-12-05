@@ -67,3 +67,7 @@ verdict: needs-changes
 - Warning 4: "fade" removed from the callout.
 - Warning 5: the gallery is now attributed to Lecture 17 (slide 30), also in the formula citation.
 - Info: slide 15 wording rewritten, with the Hamilton & Lisle (2008) reference; Schwarzschild's metric dated end of 1915 (published 1916); slide 9's figure described as two joined funnels.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary and two flashcard fronts (old text kept as key); words unchanged, Dutch twin likewise.

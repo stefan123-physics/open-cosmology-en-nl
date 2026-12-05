@@ -70,3 +70,7 @@ No errors or warnings found: no wrong physics or mathematics, no wrong number, n
 6. Determinant as product of pivots now points back to Lecture 2.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

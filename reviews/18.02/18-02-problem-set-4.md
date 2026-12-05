@@ -92,3 +92,7 @@ COUNTS: errors=0 warnings=1 info=4
 2. Info items left as they are.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints and the answer-box choices (English and Dutch).

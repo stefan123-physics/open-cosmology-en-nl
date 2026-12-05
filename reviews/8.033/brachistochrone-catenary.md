@@ -66,3 +66,7 @@ Recomputed independently with SciPy (brentq, quad, ellipk). The page's calcs fil
 - "Worked on the board" removed: the intro now only says the solutions are not on the slides (the Lecture 8 page was changed the same way).
 - Slide 1: "opens with a portrait of Joseph Louis Lagrange".
 - Info: the callout says "turned upside down"; `arc-vs-cycloid` in the calcs file now subtracts the computed cycloid time.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary; words unchanged, Dutch twin likewise.

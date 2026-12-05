@@ -69,3 +69,7 @@ All 14 formula citations were checked against the PDF: (1.1), (1.2), (1.3) p. 2;
 6. The cosmology callout now names Thomson scattering.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

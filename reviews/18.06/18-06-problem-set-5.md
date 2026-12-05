@@ -101,3 +101,7 @@ COUNTS: errors=0 warnings=3 info=6
 - Info (1(a) check wording): reworded to "$K$ together with the symmetric matrices, which have $3 + 3 = 6$ free entries, fills $M$" (calcs `p1-a-check` shown string updated to match).
 - Info (calcs `p3-d-rank`): now an independent route from the entries of A: a nonzero 4 × 4 minor (rows 1, 2, 4, 5, columns 2 to 5, lower triangular, determinant 1) gives rank ≥ 4, and the seven zero row sums give rank ≤ 4; no use of n − 1.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, the mistake hints and the answer-box choices (English and Dutch).

@@ -96,3 +96,7 @@ The prose slide numbers also match the slides: postulates and "special relativit
 1. The rapidity bullet now says what slide 19 shows (Λ(−v) with cosh η, sinh η, η = tanh⁻¹β) and marks the name "rapidity" and the adding of rapidities as not on the slide.
 2. The slide 23 quotation is now attributed to Walter Fox Smith and kept to his own experience.
 Info: quiz answer positions varied (correct answers unchanged). Others not changed.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary and a flashcard front (old text kept as key); words unchanged, Dutch twin likewise.

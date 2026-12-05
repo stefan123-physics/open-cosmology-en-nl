@@ -71,3 +71,7 @@ No momentum or energy formula appears on any of the 18 slides; slide 4 is a topi
 - "The reverse reaction": rephrased as the slide's "inverse β-decay", with a note that it is today called β⁺ decay and that "inverse beta decay" usually means ν̄ₑ + p → n + e⁺.
 - Close wording (slides 12 and 14): both sentences rewritten.
 - Info (notation): left as is; this lesson follows the slides, which write 4-vectors in plain upper case.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary; words unchanged, Dutch twin likewise.

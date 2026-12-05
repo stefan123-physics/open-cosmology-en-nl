@@ -72,3 +72,7 @@ Every formula and prose page reference was checked against its cited location:
 - **Warning 1:** the 8.286 leadsTo now says that black-body radiation uses thermal distributions, which statistical physics derives as a constrained maximum with multiplier 1/(kT); it no longer suggests Lecture 16 does the derivation.
 - Info: the callout says 1/(kT) holds when entropy is counted in units of k; the page now says why λ is called a multiplier (p. 9).
 - The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

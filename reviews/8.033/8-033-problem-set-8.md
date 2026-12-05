@@ -142,3 +142,7 @@ COUNTS: errors=0 warnings=1 info=5
 - Warning 1: the note under "Expansion speed squared" in Optional Problem 7 now also says that MIT's sheet prints the last term as Ω_Λ a³, a slip, and that Problem 5's H(a) times a² gives Ω_Λ a²; the citation reads "Optional Problem 7, p. 4 (corrected: see the note)".
 - The info items need no change.
 - `status: reviewed`. `calc:test -k 8-033-problem-set-8` (136 passed) passes; `content:check` run after the merge onto `main`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints and Answer choices; words unchanged, Dutch twin likewise.

@@ -67,3 +67,7 @@ Other claims checked against the cited pages: "the guy to watch" and the three g
 Calcs: added the 3 × 3 pivot product and the worked example's pivot product.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

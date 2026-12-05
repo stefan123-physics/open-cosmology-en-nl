@@ -81,3 +81,7 @@ Lecturer slips: p. 1 "x transpose I x" for $x^TAx$ (not repeated on the page; fi
 8. Calcs: added AᵀA (2, 2) = 21, B's second row, M⁻¹x and the trace of C. The combined entries are kept (each combination has a unique decoding).
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

@@ -99,3 +99,7 @@ COUNTS: errors=2 warnings=3 info=6
 6. (info) Problem 3(c): "If a closed surface does not enclose the origin". The other info items need no change.
 
 `content:check`, `calc:test -k 18-02-problem-set-11` and `test:answers` pass. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, the mistake hints and the answer-box choices (English and Dutch).

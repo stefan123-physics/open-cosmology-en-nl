@@ -65,3 +65,7 @@ All other citations were checked and are correct in equation number and printed 
 9.–12. No change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

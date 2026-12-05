@@ -77,3 +77,7 @@ Other claims checked: complex numbers entered via eigenvalues (p. 1); "changed e
 8. No callout added (no 18.06 page has one so far; left to the owner).
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

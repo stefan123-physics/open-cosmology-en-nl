@@ -152,3 +152,7 @@ COUNTS: errors=0 warnings=3 info=4
 - Finding 5 (info): the bracket in Problem 7 now says what the lesson explains (why fusion needs the hot core) and adds the weak-interaction first step as the reason for the long wait.
 - Findings 6 and 7 (info): no change.
 - `status: reviewed`. `calc:test -k 8-033-problem-set-5` (129 passed) and `test:answers` pass; `content:check` run after the merge onto `main`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints; words unchanged, Dutch twin likewise.

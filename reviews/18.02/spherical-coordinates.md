@@ -88,3 +88,7 @@ Prose page references checked against the sources:
 - **Warning 1:** the statement of Newton's theorem, flashcard 3, the summary and the Summary bullet now say it holds for a mass outside the sphere or on its surface.
 - **Warning 2 (read-aloud of integrals with grouped upper limits):** a bug in lib/speech.ts, site code this run may not change; recorded as an owner note in docs/RUN-lessons-run-2.md.
 - Info: the Newton computation now says "uniform density δ"; the callout says the shell theorem is not proved in this lecture. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

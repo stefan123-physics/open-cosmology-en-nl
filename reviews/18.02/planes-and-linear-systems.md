@@ -69,3 +69,7 @@ Every formula and prose page reference was checked against its cited location:
 - Info 3: the text, flashcard and both summaries now say N₁ × N₂ works when N₁ and N₂ are not parallel.
 - Info 5: "planes parallel to one line" now cites pp. 3–4.
 - Info 4 and 6 are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

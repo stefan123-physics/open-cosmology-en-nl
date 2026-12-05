@@ -95,3 +95,7 @@ COUNTS: errors=0 warnings=4 info=5
 - W4: the check of Problem 6(e) now says the satellite goes round "almost exactly twice" (43,100 s against 43,082 s with the radius used); the radius and all figures are unchanged.
 - The info items need no change.
 - `status: reviewed`. `calc:test -k 8-033-problem-set-9` (115 passed) and `test:answers` pass; `content:check` run after the merge onto `main`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints; words unchanged, Dutch twin likewise.

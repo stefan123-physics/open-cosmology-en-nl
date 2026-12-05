@@ -70,3 +70,7 @@ COUNTS: errors=0 warnings=0 info=3
 ## Resolution (2026-11-21, by the page author)
 
 No errors or warnings; the info items need no change. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and the mistake hints (English and Dutch).

@@ -131,3 +131,7 @@ COUNTS: errors=0 warnings=1 info=7
 - Info: that list now names "the uncertainty product of the ground state in Problem 3(d)" and follows the problem order; calcs `p7-level` cites notes p. 8 only. The other info items need no change (MIT's short sentence in Problem 4 stays; the variance is defined in prose only; the reviewer's own complex-arithmetic check covers the 2(a) Δx calcs entry).
 - Problem 2(d) links Set 4, which is already on `main`.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

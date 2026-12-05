@@ -126,3 +126,7 @@ COUNTS: errors=0 warnings=5 info=7
 - Info (cite="mit" for our own statements): kept as it is, following the model Set 10, for the owner to settle across sets.
 - Info (7(a) second hint, 5(a) first hint): kept, as the review finds them acceptable.
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, the mistake hints and the answer-box choices (English and Dutch).

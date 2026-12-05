@@ -67,3 +67,7 @@ Citations checked one by one against the transcript:
 - Other info items left as they are.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

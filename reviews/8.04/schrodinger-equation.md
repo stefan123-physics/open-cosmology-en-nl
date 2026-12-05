@@ -63,3 +63,7 @@ All equation numbers and printed page numbers were checked against `pdftotext -f
 5. Added "(here V is the wave's speed, not a potential)" after eq. (1.20).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

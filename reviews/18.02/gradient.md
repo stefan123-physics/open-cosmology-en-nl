@@ -81,3 +81,7 @@ Every formula and prose page reference was checked against its cited location:
 - Info 2: Example 3, w = x² − y² on the applet, is now a bullet.
 - Info 5: the notes citation in the bracket is now set off with a semicolon.
 - Info 3, 4 and 6 are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the Dutch summary (English unchanged).

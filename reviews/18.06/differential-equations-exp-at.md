@@ -74,3 +74,7 @@ Lecturer slip: on p. 23 Strang says "What's the matrix in case I have a single f
 5. Added Strang's closing remark that the eigenvalues come out connected to the differential equation (pp. 23–24).
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

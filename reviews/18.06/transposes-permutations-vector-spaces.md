@@ -117,3 +117,7 @@ The prose citations also check out:
 - QᵀQ = I kept as a renaming; the rtr, ex-b and ex-c calcs entries strengthened (each entry of RᵀR and of the example's RᵀR checked; both lines tested in ex-c).
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and a quiz question (English and Dutch).

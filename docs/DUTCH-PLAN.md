@@ -148,7 +148,7 @@ With this check, a translator can change words but cannot change physics. It als
 - Only voices installed on the device are used. If the site ever prefers the browser's **online** voices (Edge's and Chrome's natural voices), those send the text to Microsoft or Google: the Privacy page must say so before that ships (AGENTS.md rule on `/privacy`).
 
 ### 3.8 Glossary and symbols
-- `data/glossary-nl/*.json`: the same word ids as English (so saved words and their flashcards keep working), with the Dutch word, its forms for marking in the text, a short meaning and the "More" text. `lib/rehype-terms.ts` marks Dutch words on Dutch pages. `/nl/glossary/<letter>` is sorted by the Dutch word.
+- `data/glossary-nl/*.json`: the same word ids as English (so saved words and their flashcards keep working), with the Dutch word, its forms for marking in the text, a short meaning and the "More" text. `lib/rehype-terms.ts` marks Dutch words on Dutch pages. `/nl/glossary/<letter>` is sorted by the Dutch word. Since 2026-12-05 every English word has a Dutch version, so `/nl/glossary` and its letter pages are indexed (no `noindex`) and in the sitemap; the overview names `/glossary` as its English alternate, the letter pages none (their words differ). `/nl/review` is in Dutch too: its texts are `rv.*` in the dictionaries, its cards come from `/nl/flashcards.json` (`app/nl/flashcards.json/route.ts`, Dutch cards with the English card ids).
 - Symbols: a separate file `data/symbols-nl.json`, keyed by the English entry id and meaning, holding the Dutch meaning and spoken name. A separate file keeps the very large `symbols.json` free of merge conflicts between the two accounts.
 
 ### 3.9 Search, offline, flashcards, progress

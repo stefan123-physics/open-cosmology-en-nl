@@ -69,3 +69,7 @@ Lecturer slips:
 5. The `inv-2x2` calcs entry now also tests an off-diagonal entry.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

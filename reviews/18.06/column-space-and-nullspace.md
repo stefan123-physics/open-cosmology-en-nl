@@ -67,3 +67,7 @@ Lecturer slips: none in the physics or maths. The transcript's "scale of multipl
 - Calcs coverage left as is: A(0, −1, 1) = (1, 2, 3, 4) is checked in full; the remaining items are info only.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

@@ -76,3 +76,7 @@ Every formula and every prose page reference was checked against its cited locat
 - **Warning 1:** the formula "An angle in space" now cites transcript pp. 9–10 (page and calcs).
 - **Warning 2:** the opening now links 8.01's scalar product (work in two and three dimensions) and says the page takes the dot product further.
 - Info: calcs `length-321` now checks the 14 the page shows. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

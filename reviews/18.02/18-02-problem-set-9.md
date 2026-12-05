@@ -82,3 +82,7 @@ COUNTS: errors=0 warnings=1 info=3
 3. (info) The other two info items need no change.
 
 `content:check`, `calc:test -k 18-02-problem-set-9` and `test:answers` pass. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

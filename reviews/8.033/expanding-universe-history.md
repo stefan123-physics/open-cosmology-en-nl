@@ -86,3 +86,7 @@ Formula citations checked:
 - Warning 4: the fluctuation generator/amplifier labels are given as on the slide, with the physics marked as the page's own reading; the hot-to-cool arrow is described as a trend over time.
 - Warning 5: slide 3's 9.7846 Gyr is mentioned in the worked example; the calcs entries now cite slide 3.
 - Info: question 7 restored with "10 billion years", linking the 3ct horizon; the bungee-cord demonstration mentioned; the thirteen questions framed as the slide's; "WMAP-era value", with a check that h = 0.71, Ω_m = 0.27 give 13.7 Gyr (new calcs entry; Ω_m 0.27 added to the values registry); inflation link added.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary, a quiz choice and a quiz explanation; words unchanged, Dutch twin likewise.

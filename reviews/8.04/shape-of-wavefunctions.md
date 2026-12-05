@@ -60,3 +60,7 @@ No formula differs from the notes in content or notation: (1.1), (1.4), (1.10), 
 5. No change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

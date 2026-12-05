@@ -79,3 +79,7 @@ No errors or warnings. Of the info items:
 2. and 3. Left as they are (the additions are correct and marked as ours; Part A is not scored).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

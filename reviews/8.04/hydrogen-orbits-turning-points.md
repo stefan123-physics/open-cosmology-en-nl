@@ -60,3 +60,7 @@ Writer: Opus. Reviewer: Opus (same model).
 - Warning 1: the introduction now says that this calculation finishes what Lecture 23 began in its video segments "Rydberg atoms" and "Orbits in the hydrogen atom", which have no page on this site yet.
 - Warning 2: the page meaning of m now also covers m as the magnetic quantum number.
 - Info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

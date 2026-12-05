@@ -156,3 +156,7 @@ COUNTS: errors=1 warnings=4 info=4
 7. Info, no change (the four vectors stay in the choice box).
 8. Info, fixed. 3(a) now asks for "the second pivot (no row exchanges)".
 9. Info, no change (citation style kept). Also from the arithmetic notes: calcs `p6-b-rank` now has an independent route, the rank of the example matrix of the check found by elimination (two nonzero pivots, a zero third row), instead of repeating the page's count 3 − 1.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, the mistake hints and the answer-box choices (English and Dutch).

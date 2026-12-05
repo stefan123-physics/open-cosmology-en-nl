@@ -104,3 +104,7 @@ COUNTS: errors=0 warnings=1 info=4
 - Info, symbols: the f₀ meaning no longer says "positive"; N′ now has its unit, (kg·m/s)^(−3/2).
 - Info left as they are: the 1(a) estimate stays in the statement (it fixes what the boxes compare against), the 3D delta function needs no second citation, the 7(c) remark and the unit of J stand.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards
