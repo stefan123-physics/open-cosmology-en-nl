@@ -104,3 +104,10 @@ COUNTS: errors=0 warnings=2 info=3
 - Warning 2 fixed: the 6(b) check now says x = x₀ is mapped to the corner of the wedge, and its edges x̄ = ±t̄ are reached only as t → ±∞, so they are a horizon of these coordinates.
 - Info items: no change needed.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Step titles "The θ component of the geodesic equation", "The r component" and "From D/dτ to d/dt" (Problem 1(a) to 1(c)) are now "The $\theta$ component of the geodesic equation", "The $r$ component" and "From $D/d\tau$ to $d/dt$".
+- Formula labels "Problem 1(a): the coefficients with upper index theta", "Problem 1(a): the theta equation" and "Problem 1(b): the r equation" are now "... upper index $\theta$", "Problem 1(a): the $\theta$ equation" and "Problem 1(b): the $r$ equation"; the `shown:` and `where:` lines of `p1a-gamma-rtheta` in calcs/8.962/8-962-problem-set-5.yaml changed to match.
+- Answer labels "The coefficients with upper index θ that are not zero:" (p1a-kinds) and "How is the angle shared between the factor on dt² and the factor on the spatial part?" (p2-share) now have $\theta$ and $dt^2$.

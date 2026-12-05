@@ -4776,3 +4776,11 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | "the comparison" (as a step title) | "Het vergelijken" (avoids "de vergelijking", the equation) | | 8-962-problem-set-4 |
 | (the equation of motion) stays the same | "blijft ongewijzigd" (never "blijft behouden" on a page about conservation) | review finding | 8-962-problem-set-4 |
 | "(transcript of Lecture N, p. M)" on a set that cites several lectures | "(transcript van college N, pagina M)" | | 8-962-problem-set-4 |
+| space garbage; bag of garbage; space shuttle; orbital frequency | het ruimteafval; de zak afval; de spaceshuttle / de shuttle; de baanfrequentie | | 8-962-problem-set-5 |
+| tide; tidal equations; stretching/squeezing rate (tidal) | de getijdenwerking (never "het getij" for the effect); de getijdenvergelijkingen; de sterkte (van de uitrekking), as "de getijdensterkte" | | 8-962-problem-set-5 |
+| sideways kick; kicks; bending angle; bending of light; eclipse | de zijwaartse duw; de duwtjes; de afbuigingshoek; de afbuiging van licht; de zonsverduistering | | 8-962-problem-set-5 |
+| cap; loop; turning angle; three-term symmetry; simply connected | de bolkap; de lus; de draaihoek; de symmetrie met drie termen; enkelvoudig samenhangend | | 8-962-problem-set-5 |
+| sense (of rotation or of a loop) | de draairichting (every use, as the 2026-12-04 decision; never "zin" or "draaizin") | review finding | 8-962-problem-set-5 |
+| rotation on a page without curl | "de rotatie" is fine; "de draaiing" only where the page also uses curl, or for "turn" | | 8-962-problem-set-5 |
+| wedge (geometry); proper acceleration; uniformly accelerated observers; connection coefficients | de wig; de eigenversnelling; eenparig versnelde waarnemers; de connectiecoëfficiënten ("De connectiecoëfficiënten, ofwel Christoffelsymbolen (Christoffel symbols)") | | 8-962-problem-set-5 |
+| only (two kinds, a few terms) | "slechts" (never "maar" where it can read as "but") | review finding | 8-962-problem-set-5 |
