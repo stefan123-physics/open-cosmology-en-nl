@@ -44,6 +44,15 @@ The split follows DUTCH-PLAN.md §7.5 (Years I, II, IV to A; High School, Years 
 
 ---
 
+**Proposed split of the remaining work (Account B, 2026-12-05, asked by the owner; for Account A to confirm or change in its own resume note):** all 835 lesson pages are now in Dutch (A's last two 8.09 pages on `nl/a`, the rest on `nl/b`). Left, and who does it:
+1. **A first, before anything else: merge** `origin/nl/b` into `nl/a`, full checks and `npm run build`, then `nl/a` into `main` (the owner deploys by hand on Vercel Pro).
+2. **A: fix the `pageTex` scanner bug** (lib/tex-scan.ts, see the seventh-window note below) **before** the planned "maths in $…$ in flashcards and answer choices" pass: until then any `\\hat`, `\\le`, `\\ln` in a choice string becomes stray letters and fails the symbols and read-aloud checks. After the fix, B doubles the backslash of `$\ln 2$` in 8.962 Set 9 (both languages).
+3. **A: the format and loader of `data/glossary-nl/`** (code: lib/glossary.ts and the Dutch Glossary pages), with one small sample file, so both accounts translate into the same shape.
+4. **Glossary translation, split by the existing files** (2,349 entries): **A** the Year I, II and IV course files (18.01, 18.02, 18.03, 18.06, 8.01, 8.02, 8.03, 8.033, 8.04, 8.07, 8.08, 8.09: 1,199 entries) plus `academic.json` (286), as the stronger PC can run more agents; **B** the Year III and V files (8.044, 8.05, 8.06, 8.902, Ferreras, 8.962: 694) plus `8.286.json` (170). Terms from docs/nl/TERMEN.md; each file translated and independently reviewed like a page.
+5. **Plain maths in English summaries, flashcards and choices:** each account on its own courses (A: Years I, II, IV and the High School; B: Years III and V, starting with B's 8.962 Lectures 1 to 13 and Sets 1 and 2), after item 2.
+6. **A only (code):** the remaining interface texts in `lib/i18n/nl.ts`, the Dutch Glossary, Symbols and Review pages, the glossary panel texts, and checking the Dutch About, Privacy and Accessibility texts.
+7. **Owner:** device and screen-reader tests on the Dutch pages (OWNER-TODO.md).
+
 **Resume here (Account B, 2026-12-05, seventh window; Max account, Linux PC with 8 GB RAM):** branch `nl/b`, everything committed and pushed, `content:check` 0 errors and calc:test passed before every commit. Done this window: **8.962 Lectures 20 to 23 and Problem Sets 10 and 11**, so **8.962 is complete in Dutch**. Same method as the sixth window (Opus translator, independent Opus reviewer, fixes by the translator with a Resolution section, parity.py, em-dash and control-character checks before `status: reviewed`; at most 2 agents; commits from the `../oc-commit-b` worktree).
 
 Findings per commit (errors/minor): 71926d4 Lecture 20: 0/10; 5cfed58 Lecture 21: 0/9; 610347a Set 10: 1/7; 4ad72d4 Lecture 22: 0/10 (plus one orchestrator fix: "van het type Kerr-Newman" in a quiz explanation); 3d08acf Lecture 23: 0/9; Set 11 (committed with this update): 0/11.
