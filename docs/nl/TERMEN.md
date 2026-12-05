@@ -4756,6 +4756,241 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | modified gravity; scalar-tensor theories; quantum gravity; Planck length / curvature; effective theory; numerical relativity | gewijzigde zwaartekracht (as Ferreras; never "gemodificeerde"); scalair-tensortheorieën; de quantumzwaartekracht; de Plancklengte / Planckkromming; de effectieve theorie; de numerieke relativiteit | | einstein-hilbert-action |
 | (a frame) cannot remove the curvature; collaborators; tension; knob; glib | "zo'n stelsel kan de kromming niet wegwerken" (review error: the order was reversed); coauteurs; de trekspanning; de instelknop; "te gemakkelijk" | review error / finding | einstein-hilbert-action |
 
+## Additions (Account A, 2026-12-05, 8.09 Sections 3.1 and 3.2)
+
+| English | Dutch | Note |
+|---|---|---|
+| normal mode frequency | de eigenfrequentie | as on the Dutch 8.03 pages |
+| mode shape | de trillingsvorm | see the 8.03 row "de vorm (van de eigentrilling)" |
+| kinetic matrix / potential matrix | de kinetische matrix / de potentiaalmatrix | T and V of small oscillations; not Chapter 1's "snelheidsmatrix" |
+| mode vector / mode matrix | de modevector / de modematrix | |
+| generalised eigenvalue problem | het gegeneraliseerde eigenwaardeprobleem | |
+| weight (of an inner product) | het gewicht | maths, not decision 24's force |
+| orthogonality relation | de orthogonaliteitsrelatie | |
+| normalised / normalisation | genormeerd / de normering | |
+| displacement (about a minimum) | de uitwijking | as on 8.03 and 8.08 |
+| unit matrix | de eenheidsmatrix | bracket "(unit matrix)" where the English says so; 18.06 has "identity matrix" |
+| symmetric / antisymmetric stretch | de symmetrische / antisymmetrische strektrilling | as on Dutch 8.06 Set 5 |
+| bending mode / bending stiffness | de buigtrilling / de buigstijfheid | |
+| bond length / bond angle | de bindingslengte / de bindingshoek | |
+| reflection symmetry | de spiegelsymmetrie | |
+| quartic term | de vierdemachtsterm | as for Ginzburg-Landau |
+| slip (in the notes) | de verschrijving | not "vergissing" |
+| in step (oscillations) | in fase | never "in de pas" (8.03 row) |
+
+## Additions (Account A, 2026-12-05, 8.09 Sections 4.1 and 4.2 and Problem Set 4)
+
+| English | Dutch | Note |
+|---|---|---|
+| extended / restricted canonical (transformation) | uitgebreid kanoniek / beperkt kanoniek | |
+| identity transformation | de identieke transformatie | |
+| total time derivative | de totale tijdafgeleide | |
+| canonical quantization | de kanonieke quantisatie | |
+| fundamental Poisson brackets | de fundamentele Poissonhaakjes | |
+| Jacobi identity | de identiteit van Jacobi | already on many Dutch pages |
+| Jacobian determinant | de jacobiaandeterminant | |
+| subscript (variable label of a bracket) | de onderindex | benedenindex stays for tensor indices |
+| canonical invariants | kanonieke invarianten | |
+| if and only if | dan en slechts dan als | |
+| at the steady rate ω | in het constante tempo ω | a rate, so not "eenparig" |
+| steady precession | de eenparige precessie | |
+| heavy symmetric top | de zware symmetrische tol | |
+| tip (of a top) | de punt | |
+| leading term (of a polynomial) | de hoogstegraadsterm | "de hoofdterm" is the dominant term of an expansion |
+| simple pendulum | de mathematische slinger | as in TERMEN and 8.09 Set 1, never "enkelvoudige slinger" |
+| pattern matrix | de patroonmatrix | |
+| joint (double pendulum) | het scharnier | |
+| bounce / swing / rock (modes) | op en neer veren / zwaaien / wippen (de wipbeweging) | |
+| T̂ as weight (orthogonality) | met T̂ als gewichtsmatrix | avoids "gewicht" = weight (decision 24) |
+
+## Additions (Account A, 2026-12-05, 8.09 Sections 2.5, 4.3 and 4.4)
+
+| English | Dutch | Note |
+|---|---|---|
+| wavy precession / loops / cusps | de golvende precessie / de lussen / de spitsen | |
+| prolate / oblate | langgerekt / afgeplat | |
+| instantaneous rotation axis | de momentane draaias | |
+| nodding (nutation) | het knikken | |
+| rate of turning (φ̇, ψ̇, Ω) | de hoeksnelheid, "in een constant tempo" | never a bare "snelheid" |
+| wobble | de schommelbeweging | as on euler-equations-rigid-body |
+| observable | de observabele | the main-list row, never "waarneembare grootheid" |
+| explicit time dependence | de expliciete tijdafhankelijkheid | |
+| H-J equation | de HJ-vergelijking, after "(kort: de HJ-vergelijking)" | |
+| complete solution (H-J) | de volledige oplossing | |
+| leading term (WKB) | de hoofdterm | |
+| test case | het proefgeval | |
+| branch | de tak | |
+| "in its own right" | zelfstandig | not "op zichzelf" |
+
+## Additions (Account A, 2026-12-05, 8.09 Problem Set 5)
+
+| English | Dutch | Note |
+|---|---|---|
+| Laplace-Runge-Lenz vector | de Laplace-Runge-Lenzvector | |
+| range (of a projectile) | de worpafstand | "dracht" stays for the range of a potential |
+| launch point / launch height | het lanceerpunt / de lanceerhoogte | |
+| commutation rule / relation | de commutatierelatie | |
+| warm-up | de opwarmoefening ("als opwarmoefening") | existing row |
+| partial fractions | breuksplitsing | |
+| a common slip (by a student) | een veelgemaakte fout | "verschrijving" is for slips in the notes |
+
+## Additions (Account A, 2026-12-05, 8.09 Sections 4.5 and 4.6)
+
+| English | Dutch | Note |
+|---|---|---|
+| two-body problem (classical) | het tweelichamenprobleem | "tweedeeltjesprobleem" is the quantum wording |
+| perigee / apogee | het perigeum / het apogeum | |
+| conic section | de kegelsnede | |
+| inverse-square force | de omgekeerd kwadratische kracht / de kracht die omgekeerd evenredig is met het kwadraat van de afstand | never "de potentiaal met het omgekeerde kwadraat" |
+| libration / to librate | de libratie / libreren | |
+| action-angle constants | de werking-hoekconstanten | |
+| drift (of orbital constants) | langzaam verschuiven | never "verlopen" |
+| period (general periodic motion) | de periode | "trillingstijd" only for a pure oscillation |
+| pure number | een zuiver getal | not "onbenoemd getal" |
+| dashed (curve) | gestreept | never "gestippeld" (that is dotted) |
+
+## Additions (Account A, 2026-12-05, 8.09 Section 5.1 and Problem Set 6)
+
+| English | Dutch | Note |
+|---|---|---|
+| polar action (J_θ) | de werking van de poolhoek | as on the Kepler page; not "polaire werking" |
+| additive constant | de additieve constante | not "optelconstante" |
+| signed distance | een afstand met teken | |
+| cyclotron frequency | de cyclotronfrequentie | |
+| rosette (orbit) | de rozet | |
+| key observation | het belangrijkste inzicht | |
+| variation of constants | variatie van constanten | existing row |
+| partial sums | de partiële sommen | |
+| celestial mechanics | de hemelmechanica | |
+| period τ = dJ/dE (non-harmonic) | de periode | "trillingstijd" only for a harmonic oscillation |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 5.2 and 5.3)
+
+| English | Dutch | Note |
+|---|---|---|
+| periodic / secular perturbation | de periodieke / seculiere storing | also "verandering", "effect" |
+| quartic correction | de vierdemachtscorrectie | never "kwartisch" |
+| net increment (signed) | de netto verandering | not "toename" when it may be a decrease |
+| to precess | precesseren | never "precederen" |
+| precession rate | de precessiesnelheid | not "precessietempo" |
+| centrifugal term | de centrifugaalterm | |
+| massive particle | een deeltje met massa | "massief" means solid |
+| aside, digression (a short section) | de uitweiding | "de kanttekening" is a caveat |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 6.1 and 6.2)
+
+| English | Dutch | Note |
+|---|---|---|
+| fluid (in general) | het fluïdum | "vloeistof" for liquids; the main-list rows "het vloeistofelement" and "de ideale vloeistof" stay |
+| Lagrangian / Eulerian (description) | lagrangiaans / euleriaans | lower case |
+| strain | de rek | |
+| local rotation (of a fluid element) | de plaatselijke draaiing | "de rotatie" is kept for curl |
+| surface terms | de randtermen | |
+| convective time derivative | de convectieve tijdafgeleide | |
+| momentum flux tensor | de impulsstroomtensor | |
+| pressure force | de drukkracht | |
+| fractional rate of volume growth | de relatieve volumetoename per tijdseenheid; uitzetten | never "opzwellen" |
+| physical distance | de fysische afstand | not "fysieke" |
+| Jeans instability | de Jeansinstabiliteit | |
+
+### Additions (Account A, 2026-12-05, 8.09 Section 6.3 and Problem Set 7)
+
+| English | Dutch | Note |
+|---|---|---|
+| flux tensor (of a conservation law) | de fluxtensor | the English pages say "flux tensor"; the 6.1/6.2 row "impulsstroomtensor" is not used on the pages |
+| angular momentum flux tensor | de fluxtensor van het impulsmoment | |
+| source term | de bronterm | |
+| path line | de baanlijn | |
+| hydrostatics | de hydrostatica | |
+| siphon | de hevel | |
+| exit speed (of a siphon or tube) | de uitstroomsnelheid | a speed; allowed here besides the rocket's exhaust speed, never for a rate of outflow (volume per time: "de volumestroom") |
+| volume flux | de volumestroom | |
+| angular momentum density | de impulsmomentdichtheid | |
+| torque density | de krachtmomentdichtheid | |
+| wind tunnel | de windtunnel | |
+| very nearly incompressible | vrijwel onsamendrukbaar | |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 6.4 to 6.6)
+
+| English | Dutch | Note |
+|---|---|---|
+| rigid rotation (on a page that also has curl) | de starre draaiing | "de rotatie" is then kept for curl; elsewhere "de starre rotatie" stays |
+| velocity potential | de snelheidspotentiaal | |
+| d'Alembert's paradox | de paradox van d'Alembert | |
+| disturbance (flow, sound) | de verstoring | |
+| Mach cone | de Machkegel | |
+| shock cone | de schokkegel | |
+| half-angle of a cone | de halve tophoek | |
+| shear rate | de afschuifsnelheid | |
+| traceless / trace | spoorloos / het spoor | as in Dutch 8.07 |
+| internal friction | de inwendige wrijving | |
+| entropy production | de entropieproductie | |
+| photon-baryon fluid | de vloeistof van fotonen en baryonen | as on the Dutch 8.902 pages |
+| wake(s) | het zog | |
+| random walk | de toevalsbeweging | |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 6.7 and 6.8 and Problem Set 8)
+
+| English | Dutch | Note |
+|---|---|---|
+| Poiseuille profile | het Poiseuilleprofiel | |
+| parabolic profile | het paraboolvormige profiel | |
+| scale model | het schaalmodel | |
+| similarity (of flows) | de gelijkvormigheid | |
+| Stokes' drag / formula | de weerstandskracht van Stokes / de formule van Stokes | |
+| Stokes flow | de Stokesstroming | |
+| Stokes regime | het Stokesgebied | |
+| vortex shedding | het loslaten van vortices | |
+| stream function | de stroomfunctie | |
+| vector Laplacian | de vectorlaplaciaan | |
+| buoyancy | de opwaartse kracht | |
+| spin rate / spin ratio | de draaisnelheid / de spinverhouding | |
+| Strouhal number | het getal van Strouhal | as "het getal van Reynolds" |
+| downstream | stroomafwaarts | not "de buis af" |
+| golf drive | de afslag bij golf | "golfslag" is the beating of waves |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 7.1 to 7.3)
+
+| English | Dutch | Note |
+|---|---|---|
+| unstable fixed point / branch | labiel | the fixed compounds "instabiele knoop", "instabiele spiraal", "instabiele variëteit" stay |
+| half-stable | halfstabiel | |
+| degenerate node | de ontaarde knoop | |
+| star (fixed point) | de ster | |
+| centre (fixed point) | het centrum | |
+| phase portrait | het fasebeeld | as Dutch 18.03 |
+| trace–determinant diagram | het spoor-determinantdiagram | |
+| normal form | de normaalvorm | |
+| Jacobian matrix | de Jacobimatrix | |
+| growth rate | de groeisnelheid | as Dutch 18.03 |
+| phase lag | de faseachterstand | |
+| transient | het inschakelverschijnsel | as Dutch 8.03 |
+| topological mixing | de topologische menging | |
+| damped driven pendulum | de gedempte, aangedreven slinger | |
+| bead on a spinning hoop | de kraal op een ronddraaiende hoepel | |
+| predator–prey | roofdier en prooi | |
+| forecast horizon | de voorspellingshorizon | |
+| \text{} in a subscript or limit of Formula tex | stays English | content:check fails otherwise |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 7.4 and 7.5 and Problem Set 10)
+
+| English | Dutch | Note |
+|---|---|---|
+| unstable node / spiral | de instabiele knoop / spiraal | fixed compounds; never "labiele knoop/spiraal" |
+| unstable direction (at a saddle) | de instabiele richting | as "instabiele variëteit" |
+| trapping region | het vanggebied | |
+| multiplier (of a map) | de vermenigvuldigingsfactor | |
+| flip / period-doubling bifurcation | de flipbifurcatie / de periodeverdubbelingsbifurcatie | |
+| Poincaré map | de Poincaréafbeelding | |
+| periodic window | het periodieke venster | |
+| n-cycle | de 2-cyclus, 3-cyclus | no English bracket (parity counts the digit) |
+| stretching and folding | uitrekken en vouwen | |
+| difference equation | de differentievergelijking | |
+| Jacobi integral | de integraal van Jacobi | |
+| quasi-periodic | quasi-periodiek | |
+| control parameter | de regelparameter | |
+| run (of a computation) | de berekening | not English "run" |
+| Lyapunov exponent | de Lyapunovexponent (hij) | |
 ## Additions (Account B, 2026-12-05, 8.962 Problem Sets 3 to 5)
 
 8.962 Problem Sets 3 to 5. Translator and reviewer choices, binding for later 8.962 pages, together with "Additions (Account B, 2026-12-04, 8.962)" above.

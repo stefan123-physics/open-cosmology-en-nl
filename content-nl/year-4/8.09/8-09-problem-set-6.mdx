@@ -1,0 +1,865 @@
+---
+translatedFrom: "b09f201aef6e"
+status: reviewed
+title: "Opgavenset 6: een lading in een magneetveld, een tijdafhankelijke kracht, de |x|- en csc²-potentiaal en een oscillator in drie dimensies"
+summary: "Vijf opgaven over de vergelijking van Hamilton en Jacobi (Hamilton-Jacobi equation) en werking-hoekvariabelen (action-angle variables). Een lading (charge) aan een veer (spring) in een vlak, met een magneetveld (magnetic field) dwars erop: de karakteristieke functie (characteristic function) in poolcoördinaten (polar coordinates), en de beweging als het kanonieke impulsmoment (canonical angular momentum) nul is. Een deeltje dat geduwd wordt door een kracht die met de tijd groeit, opgelost met de hoofdfunctie van Hamilton (Hamilton's principal function). De periode (period) van een deeltje in de potentiaal $F|x|$. De trillingsfrequentie in een csc²-potentiaal, wanneer de methode werkt, en haar limiet bij kleine uitslagen. Een driedimensionale oscillator met drie veerconstanten (spring constants): zijn frequenties (frequencies), een controle met Poissonhaakjes (Poisson brackets) dat zijn werking-hoekvariabelen kanoniek zijn, en nieuwe hoekvariabelen (angle variables) die passen bij gelijke veerconstanten."
+---
+
+Deze set oefent [de vergelijking van Hamilton en Jacobi](/courses/8-09/hamilton-jacobi-equation), haar scheiding in poolcoördinaten zoals bij [het Keplerprobleem](/courses/8-09/kepler-problem-hamilton-jacobi), en [werking-hoekvariabelen](/courses/8-09/action-angle-variables), in één dimensie en [in meer dimensies](/courses/8-09/action-angle-variables-kepler). De opgaven volgen Problem Set 6 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf.
+
+Een paar dingen om te weten over de bron. Het blad heeft gedrukte paginanummers; zijn opgaven staan op "p. 2" en "p. 3". Zijn leeslijst (paragrafen uit een leerboek over mechanica) en zijn mededelingen over de cursus zijn weggelaten. MIT zegt dat alle vijf de opgaven uit dat leerboek komen of verwant zijn aan opgaven daaruit, maar het blad geeft elke opgave volledig, dus ze zijn hier alleen vanuit het blad geschreven. De hint bij Opgave 4(c) verwees naar integralen in het leerboek; hier verwijst hij in plaats daarvan naar dezelfde integraal in de aantekeningen van de cursus. Het blad heeft geen figuren.
+
+Onze toevoegingen, elk gemarkeerd waar ze staan: elk antwoordvak; de splitsing van de Opgaven 2 en 3, die MIT als één vraag geeft, in elk twee onderdelen; en de grafiek in de uitwerking van Opgave 1(b). Sommige keuzes zijn ook van ons, elk gemarkeerd met "onze keuze" waar ze staan: SI-eenheden, de lading $e$ en het teken van $B$ in Opgave 1; de nieuwe impuls $\alpha$ en de additieve constante van $S$ in Opgave 2; de cel $0 < x < \pi x_0$ in Opgave 4; en, in Opgave 5, de letter $\nu_i$ voor de frequenties.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een formulevak neemt gewone tekst aan, bijvoorbeeld `sqrt(2*m*E)/F`, en accepteert elke juiste schrijfwijze van het antwoord. Het behandelt zijn letters als onafhankelijk, dus elke vraag zegt welke letters je typt: `al` voor $\alpha$, `x0` voor $x_0$, `v0` voor $v_0$, `w1` voor $w_1$, enzovoort.
+
+Geef een getalantwoord in 3 significante cijfers (significant figures) en reken in tussenstappen met 4; een antwoord met maar 2 significante cijfers wordt misschien geaccepteerd, misschien niet. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+MIT geeft de punten per opgave (12, 10, 10, 18 en 10, samen 60), en de punten van de onderdelen van de Opgaven 1, 4 en 5. De verdeling van de Opgaven 2 en 3 over hun onderdelen is van ons. Een aantal onderdelen vraagt meer dan hun vakken controleren, zoals een afleiding of een bewijs, en in Opgave 5(b) moet je iets laten zien: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De afspraken zijn die van de lessen. Een punt boven een symbool betekent $d/dt$. De hoofdfunctie van Hamilton is $S(q, \alpha, t)$; voor een hamiltoniaan (Hamiltonian) zonder expliciete tijd is $S = W - \alpha_1 t$, met $W$ de karakteristieke functie van Hamilton. De werkingsvariabele (action variable) is $J = \oint p\,dq$ over één cyclus, en $\nu = \partial H/\partial J$ is de frequentie in cycli per tijdseenheid. De aantekeningen schrijven de hoekvariabele als $\omega$; het blad schrijft haar als $w$, en wij ook, zodat $\omega$ vrij blijft voor hoekfrequenties (angular frequencies). Met beide letters groeit de hoekvariabele in elke cyclus met 1.
+
+## Opgave 1
+
+<Exercise id="p1" title="Een geladen deeltje in een vlak" points={12} mit="Problem 1">
+
+Een deeltje met massa $m$ en lading $e$ is gebonden aan een vlak. Een kracht die niet elektromagnetisch is, trekt het naar een vast punt van het vlak, met potentiaal
+
+<Formula label="Opgave 1: de centrale potentiaal" tex="V = \frac{1}{2}k r^2, \qquad k > 0" cite="mit" at="Problem 1, p. 2" />
+
+waarin $r$ de afstand tot dat punt is. Een constant magneetveld $\vec B$ staat loodrecht op het vlak; het komt van de vectorpotentiaal (vector potential)
+
+<Formula label="Opgave 1: de vectorpotentiaal" tex="\vec A = \frac{1}{2}\vec B \times \vec r" cite="mit" at="Problem 1, eq. (1), p. 2" />
+
+Onze keuze: SI-eenheden, zoals in de aantekeningen; vlakke poolcoördinaten $(r, \theta)$ om het vaste punt, met $\theta$ tegen de wijzers van de klok in gezien vanaf de kant waar de eenheidsvector (unit vector) $\hat z$ van de normaal naartoe wijst, en $\vec B = B\hat z$, waarin $B$ en $e$ elk beide tekens mogen hebben.
+
+<Part label="a" points={6}>
+
+Stel de vergelijking van Hamilton en Jacobi op voor de karakteristieke functie $W$ van Hamilton in vlakke poolcoördinaten. Scheid haar en breng haar terug tot een integraal.
+
+Het vak is onze toevoeging. Geef, met $E$ de energie en $\alpha_\theta$ de constante waarde van $p_\theta$, $(\partial W_r/\partial r)^2$, waarin $W = \alpha_\theta\theta + W_r(r)$; typ `m`, `E`, `k`, `e`, `B`, `r` en `al` voor $\alpha_\theta$.
+
+<Hint>
+
+Begin bij de hamiltoniaan van een lading in de aantekeningen. In poolcoördinaten heeft $\vec A$ alleen een $\theta$-component; zoek die, en schrijf $(\vec p - e\vec A)^2$ met $p_r$ en $p_\theta/r$.
+
+</Hint>
+
+<Hint>
+
+$\theta$ komt niet voor in $H$. Wat betekent dat voor het $\theta$-deel van $W$?
+
+</Hint>
+
+<Answer id="p1a-wr" label="$(\partial W_r/\partial r)^2 =$" expr="2*m*E + e*B*al - al^2/r^2 - (m*k + e^2*B^2/4)*r^2"
+  vars={{ m: [0.5, 2], E: [5, 10], k: [0.5, 2], e: [0.5, 1.5], B: [0.5, 1.5], r: [0.5, 1.5], al: [0.5, 2] }} names={{ al: "\\alpha_\\theta" }}
+  mistakes={[
+    { expr: "2*m*E - e*B*al - al^2/r^2 - (m*k + e^2*B^2/4)*r^2", hint: "Controleer het teken van de kruisterm: het kwadraat (α_θ/r − eBr/2)² bevat −eBα_θ, en als je dat naar de andere kant van 2m(E − …) brengt, wordt het +eBα_θ." },
+    { expr: "2*m*E - al^2/r^2 - (m*k + e^2*B^2/4)*r^2", hint: "Het uitwerken van (α_θ/r − eBr/2)² geeft een kruisterm, −eBα_θ, die een constante is: hij verschuift de energie en mag niet wegvallen." },
+    { expr: "2*m*E + e*B*al - al^2/r^2 - m*k*r^2", hint: "Het kwadraat van eA_θ, e²B²r²/4, telt op bij de veerterm: het magneetveld maakt de radiale beweging stijver." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Schrijf $H$ in poolcoördinaten. De hoek $\theta$ is cyclisch (cyclic), dus $W$ is $\alpha_\theta\theta$ plus een functie van alleen $r$, en de vergelijking van Hamilton en Jacobi wordt een gewone differentiaalvergelijking voor die functie.
+
+<Step title="De hamiltoniaan in poolcoördinaten">
+
+De aantekeningen geven, voor een lading $e$ in een vectorpotentiaal $\vec A$ en een scalaire potentiaal (scalar potential) $\phi$,
+
+<Formula label="Hamiltoniaan van een lading" tex="H = \frac{1}{2m}\left(\vec p - e\vec A\right)^2 + e\phi" cite="reading2" at="Section 1.2, eq. (1.36), p. 10" />
+
+Hier is er geen $\phi$, en komt de veerpotentiaal $V$ erbij. Met $\vec B = B\hat z$ en $\vec r = r\hat r$ is $\vec A = \frac12 Br\,\hat z \times \hat r = \frac12 Br\,\hat\theta$. De kanonieke impuls (canonical momentum) heeft de poolcomponenten $p_r$ en $p_\theta/r$, dus
+
+<Formula label="Opgave 1(a): de hamiltoniaan in poolcoördinaten" tex="H = \frac{1}{2m}\left[p_r^2 + \left(\frac{p_\theta}{r} - \frac{eBr}{2}\right)^2\right] + \frac{1}{2}kr^2" cite="mit" at="Problem 1(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De vergelijking van Hamilton en Jacobi en haar scheiding">
+
+$H$ hangt niet expliciet van de tijd af, dus $S = W - Et$ en $W$ voldoet aan de tijdonafhankelijke vergelijking van de aantekeningen,
+
+<Formula label="Tijdonafhankelijke vergelijking van Hamilton en Jacobi" tex="H\left(q_1, \ldots, q_n, \frac{\partial W}{\partial q_1}, \ldots, \frac{\partial W}{\partial q_n}\right) = \alpha_1" cite="reading1" at="Section 4.4, eq. (4.130), p. 77" />
+
+met $\alpha_1 = E$. Omdat $\theta$ cyclisch is, is $W = \alpha_\theta\theta + W_r(r)$, zoals de aantekeningen het bij het Keplerprobleem (Kepler problem) doen, en
+
+<Formula label="Opgave 1(a): de vergelijking van Hamilton en Jacobi" tex="\frac{1}{2m}\left[\left(\frac{\partial W_r}{\partial r}\right)^2 + \left(\frac{\alpha_\theta}{r} - \frac{eBr}{2}\right)^2\right] + \frac{1}{2}kr^2 = E" cite="mit" at="Problem 1(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De integraal">
+
+Werk het kwadraat uit:
+
+<Formula label="Opgave 1(a): de karakteristieke functie" tex="W = \alpha_\theta\theta + \int\sqrt{2mE + eB\alpha_\theta - \frac{\alpha_\theta^2}{r^2} - \left(mk + \frac{e^2B^2}{4}\right)r^2}\;dr" cite="mit" at="Problem 1(a), p. 2 (our own solution)" />
+
+Schrijf $\omega_L = eB/(2m)$ en $\Omega^2 = k/m + \omega_L^2$. Dan is de integrand $\sqrt{2m(E + \omega_L\alpha_\theta) - \alpha_\theta^2/r^2 - m^2\Omega^2r^2}$: dezelfde integraal als voor een oscillator in een vlak met hoekfrequentie $\Omega$, met de energie verschoven over $\omega_L\alpha_\theta$. De beweging volgt uit $t + \beta_1 = \partial W/\partial E$ en $\beta_2 = \partial W/\partial\alpha_\theta$.
+
+</Step>
+
+<Step title="Controle">
+
+Voor $B = 0$ is de integrand die van het probleem met een centrale kracht (central force) in de aantekeningen, $\sqrt{2m(E - V) - \alpha_\theta^2/r^2}$, met $V = \frac12kr^2$. De eenheden: $evB$ is een kracht, dus $eB$ is een massa per tijdseenheid en $eBr$ een impuls; dan zijn $eB\alpha_\theta$ en $e^2B^2r^2$ kwadraten van een impuls, net als $2mE$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={6}>
+
+Bepaal de beweging als de kanonieke impuls $p_\theta = 0$ is op het tijdstip $t = 0$.
+
+De drie vakken zijn onze toevoegingen. Geef in het eerste de hoeksnelheid $\dot\theta$ waarmee de richting van het deeltje vanuit het centrum draait; typ `e`, `B` en `m`. Geef in het tweede de hoekfrequentie van zijn radiale trilling; typ `k`, `m`, `e` en `B`. Kies in het derde de vorm van de baan.
+
+<Hint>
+
+$p_\theta$ is behouden, dus $\alpha_\theta = 0$ op elk tijdstip. Vul $\alpha_\theta = 0$ pas in de afgeleiden van $W$ in nadat je ze hebt genomen.
+
+</Hint>
+
+<Hint>
+
+$\partial W/\partial E$ geeft de integraal van een oscillator. Voor $\partial W/\partial\alpha_\theta$ bij $\alpha_\theta = 0$ draagt alleen de term $eB\alpha_\theta$ onder de wortel bij.
+
+</Hint>
+
+<Answer id="p1b-rate" label="$\dot\theta =$" expr="-e*B/(2*m)"
+  vars={{ e: [0.5, 2], B: [0.5, 2], m: [0.5, 2] }}
+  mistakes={[
+    { expr: "e*B/(2*m)", hint: "Met p_θ = mr²θ̇ + eBr²/2 = 0 heeft θ̇ het tegengestelde teken van eB." },
+    { expr: "-e*B/m", hint: "Dat is de cyclotronfrequentie (cyclotron frequency) van een vrije lading. Hier legt p_θ = 0 vast dat mr²θ̇ = −eBr²/2: de helft daarvan." }
+  ]} />
+
+<Answer id="p1b-freq" label="Hoekfrequentie van de radiale trilling:" expr="sqrt(k/m + e^2*B^2/(4*m^2))"
+  vars={{ k: [0.5, 2], m: [0.5, 2], e: [0.5, 2], B: [0.5, 2] }}
+  mistakes={[
+    { expr: "sqrt(k/m)", hint: "De A²-term van de hamiltoniaan telt e²B²r²/(8m) op bij de potentiaal: het veld maakt de veer stijver." },
+    { expr: "sqrt(k/m + e^2*B^2/m^2)", hint: "De extra stijfheid is (eB/2)²/m, uit A_θ = Br/2: de helft komt gekwadrateerd binnen, wat e²B²/(4m²) geeft, niet e²B²/m²." }
+  ]} />
+
+<Answer id="p1b-path" label="De baan in het vlak is:" choices={["een cirkel om het centrum, doorlopen met de cyclotronfrequentie", "een vaste ellips met het centrum als middelpunt", "een rozet (rosette): heen-en-weergaande bewegingen door het centrum langs een draaiende lijn", "een recht lijnstuk door het centrum, op elk tijdstip hetzelfde"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Met $\alpha_\theta = 0$ is de radiale integraal die van een gewone oscillator met hoekfrequentie $\Omega$, en de hoekvergelijking zegt dat de richting in een constant tempo draait. Het deeltje gaat heen en weer door het centrum langs een lijn die zelf draait.
+
+<Step title="De twee transformatievergelijkingen">
+
+Uit $S = W - Et$ zijn de nieuwe coördinaten $\beta_i = \partial S/\partial\alpha_i$; zoals in de aantekeningen:
+
+<Formula label="Variabelen uit $W$" tex="p_i = \frac{\partial W}{\partial q_i}, \qquad Q_1 = \beta_1 = \frac{\partial S}{\partial\alpha_1} = \frac{\partial W}{\partial\alpha_1} - t, \qquad Q_j = \beta_j = \frac{\partial W}{\partial\alpha_j} \;\; (j = 2, \ldots, n)" cite="reading1" at="Section 4.4, eq. (4.131), p. 77" />
+
+Met $\alpha_\theta = 0$ na het differentiëren:
+
+<Formula label="Opgave 1(b): de tijdvergelijking" tex="t + \beta_1 = \frac{\partial W}{\partial E} = \int\frac{m\,dr}{\sqrt{2mE - m^2\Omega^2r^2}} = \frac{1}{\Omega}\arcsin\left(\sqrt{\frac{m\Omega^2}{2E}}\;r\right)" cite="mit" at="Problem 1(b), p. 2 (our own solution)" />
+
+<Formula label="Opgave 1(b): de hoekvergelijking" tex="\beta_2 = \frac{\partial W}{\partial\alpha_\theta} = \theta + \int\frac{(eB/2)\,dr}{\sqrt{2mE - m^2\Omega^2r^2}} = \theta + \frac{eB}{2m}\,(t + \beta_1)" cite="mit" at="Problem 1(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De beweging">
+
+Keer beide om:
+
+<Formula label="Opgave 1(b): de beweging bij kanoniek impulsmoment nul" tex="r = \sqrt{\frac{2E}{m\Omega^2}}\,\sin\big(\Omega(t + \beta_1)\big), \qquad \theta = \theta_0 - \frac{eB}{2m}\,t, \qquad \Omega = \sqrt{\frac{k}{m} + \frac{e^2B^2}{4m^2}}" cite="mit" at="Problem 1(b), p. 2 (our own solution)" />
+
+met $\theta_0$ en $\beta_1$ vastgelegd door het begin. Lees $r$ als een afstand met teken langs de lijn met hoek $\theta$: als $r$ van teken wisselt, gaat het deeltje door het centrum naar de andere kant. Het deeltje gaat dus heen en weer door het centrum langs een lijn, met hoekfrequentie $\Omega$, terwijl de lijn draait met $\dot\theta = -eB/(2m)$, de helft van de cyclotronfrequentie. Zijn baan is een rozet van lussen door het centrum; ze sluit alleen als $\Omega$ en $eB/(2m)$ een rationale verhouding hebben.
+
+<Plot variable="s" domain={[-1.2, 1.2]} range={[-1.2, 1.2]} xLabel="x / amplitude" yLabel="y / amplitude" samples={900}
+  curves={[
+    { x: "sin(s)*cos(-0.15*s)", y: "sin(s)*sin(-0.15*s)", range: [0, 20.944] }
+  ]}
+  caption="De baan van Opgave 1(b), berekend uit de formules hierboven met een eigen gekozen verhouding, $eB/(2m) = 0.15\,\Omega$ en $eB > 0$, tot de lijn een halve slag gedraaid is; lengtes in eenheden van de amplitude. Elke doorgang door het centrum komt terug langs een lijn die een beetje met de wijzers van de klok mee gedraaid is." />
+
+</Step>
+
+<Step title="Controle">
+
+De impuls $p_\theta = mr^2\dot\theta + eBr^2/2$ is nul precies als $\dot\theta = -eB/(2m)$, zoals gevonden. Voor $B = 0$ staat de lijn stil en gaat het deeltje erlangs heen en weer met $\sqrt{k/m}$: een veer zonder impulsmoment (angular momentum). In een stelsel dat met de lijn meedraait, met $-eB/(2m)$, heft de corioliskracht (Coriolis force) de magnetische kracht door de beweging langs de lijn op, en wat overblijft is de veer plus een extra stijfheid $m(eB/2m)^2$ (de magnetische kracht min de centrifugaalkracht), en daar komt $\Omega^2 = k/m + (eB/2m)^2$ vandaan. Een directe numerieke oplossing van de vergelijking van Newton met de Lorentzkracht (Lorentz force) stemt overeen met deze formules (onze controle, in het calcs-bestand).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Een tijdafhankelijke hamiltoniaan" points={10} mit="Problem 2">
+
+Een systeem met één vrijheidsgraad (degree of freedom) heeft een potentiaal die lineair met de tijd groeit, zodat zijn hamiltoniaan gelijk is aan
+
+<Formula label="Opgave 2: de hamiltoniaan" tex="H = \frac{p^2}{2m} - mA\,t\,x" cite="mit" at="Problem 2, eq. (2), p. 2" />
+
+waarin $m$ de massa is en $A$ een constante. Bij $t = 0$ is het deeltje in $x = 0$, met impuls $p = mv_0$. Los het probleem op met de hoofdfunctie $S$ van Hamilton. Kom je vast te zitten, los het dan eerst op een andere manier op, en laat die oplossing de vorm van $S$ ingeven; los het daarna op zoals gevraagd.
+
+<Part label="a" points={6}>
+
+Bepaal de hoofdfunctie van Hamilton.
+
+Het vak is onze toevoeging. Onze keuze: neem als nieuwe impuls $\alpha$ de constante waartoe $\partial S/\partial x$ zich bij $t = 0$ herleidt, en leg de additieve constante van $S$ zo vast dat $S = 0$ in $x = 0$, $t = 0$. Geef $S(x, \alpha, t)$; typ `x`, `al` voor $\alpha$, `t`, `m` en `A`.
+
+<Hint>
+
+$H$ hangt van de tijd af, dus $S = W - Et$ werkt niet. De kracht $mAt$ hangt niet van $x$ af, dus probeer een $S$ die lineair is in $x$, met coëfficiënten die van $t$ afhangen.
+
+</Hint>
+
+<Hint>
+
+Vul $S = x\,f(t) + g(t)$ in de vergelijking van Hamilton en Jacobi in en verzamel de termen met $x$ en die zonder.
+
+</Hint>
+
+<Answer id="p2a-s" label="$S =$" expr="x*(al + m*A*t^2/2) - (al^2*t + al*m*A*t^3/3 + m^2*A^2*t^5/20)/(2*m)"
+  vars={{ x: [1, 2], al: [0.5, 1], t: [0.2, 0.6], m: [1, 2], A: [0.5, 1] }} names={{ al: "\\alpha" }}
+  mistakes={[
+    { expr: "x*(al + m*A*t^2/2) - al^2*t/(2*m)", hint: "∂S/∂t moet heel p²/2m opheffen, met p = α + mAt²/2: de kruisterm en het kwadraat van mAt²/2 hebben ook hun integralen nodig." },
+    { expr: "x*(al + m*A*t) - (al^2*t + al*m*A*t^2 + m^2*A^2*t^3/3)/(2*m)", hint: "De x-termen van de vergelijking geven df/dt = mAt, dus f groeit als t²/2, niet als t." },
+    { expr: "x*al - al^2*t/(2*m)", hint: "Dit is het vrije deeltje. De term −mAtx van H moet worden opgeheven door een deel van ∂S/∂t dat van x afhangt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De vergelijking van Hamilton en Jacobi met expliciete tijd is een partiële differentiaalvergelijking (partial differential equation) in $x$ en $t$. Omdat de kracht niet van $x$ afhangt, lost een hoofdfunctie die lineair is in $x$ haar op, en volgen de twee coëfficiënten uit gewone integralen.
+
+<Step title="De vergelijking van Hamilton en Jacobi">
+
+De vergelijking van de aantekeningen voor $S(q, \alpha, t)$,
+
+<Formula label="Tijdafhankelijke vergelijking van Hamilton en Jacobi" tex="H\left(q_1, \ldots, q_n, \frac{\partial F_2}{\partial q_1}, \ldots, \frac{\partial F_2}{\partial q_n}, t\right) + \frac{\partial F_2}{\partial t} = 0" cite="reading1" at="Section 4.4, eq. (4.104), p. 73" />
+
+luidt hier, met $F_2 = S$,
+
+<Formula label="Opgave 2(a): de vergelijking van Hamilton en Jacobi" tex="\frac{1}{2m}\left(\frac{\partial S}{\partial x}\right)^2 - mA\,t\,x + \frac{\partial S}{\partial t} = 0" cite="mit" at="Problem 2, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Een hoofdfunctie die lineair is in $x$">
+
+Met $S = x f(t) + g(t)$: $\frac{f^2}{2m} - mAtx + x\,\frac{df}{dt} + \frac{dg}{dt} = 0$ voor elke $x$, dus $df/dt = mAt$ en $dg/dt = -f^2/(2m)$. Dan is $f = \alpha + \frac12mAt^2$, met $\alpha$ de integratieconstante, onze nieuwe impuls. Integreer $-f^2/(2m)$, met $g(0) = 0$:
+
+<Formula label="Opgave 2(a): de hoofdfunctie van Hamilton" tex="S(x, \alpha, t) = x\left(\alpha + \frac{1}{2}mAt^2\right) - \frac{1}{2m}\left(\alpha^2 t + \frac{1}{3}\alpha mAt^3 + \frac{1}{20}m^2A^2t^5\right)" cite="mit" at="Problem 2(a), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+$\partial S/\partial x = \alpha + \frac12mAt^2$, en $\partial S/\partial t = mAtx - (\alpha + \frac12mAt^2)^2/(2m)$: samen maken ze de vergelijking nul. Voor $A = 0$ is $S = \alpha x - \alpha^2t/(2m)$, de hoofdfunctie van het vrije deeltje, met $\alpha$ zijn impuls.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de beweging $x(t)$ en $p(t)$ bij het gegeven begin.
+
+Het vak is onze toevoeging. Geef $x(t)$; typ `v0` voor $v_0$, `A` en `t`.
+
+<Hint>
+
+De nieuwe coördinaat $\beta = \partial S/\partial\alpha$ is een constante. Los die vergelijking op naar $x$, en gebruik daarna het begin om $\alpha$ en $\beta$ vast te leggen.
+
+</Hint>
+
+<Answer id="p2b-x" label="$x(t) =$" expr="v0*t + A*t^3/6"
+  vars={{ v0: [0.5, 2], A: [0.5, 2], t: [0.5, 2] }} names={{ v0: "v_0" }}
+  mistakes={[
+    { expr: "v0*t + A*t^2/2", hint: "Dat is een constante versnelling A. Hier groeit de kracht mAt met de tijd, dus de versnelling is At en x krijgt er At³/6 bij." },
+    { expr: "v0*t + A*t^3/3", hint: "Integreer twee keer: de snelheid is v0 + At²/2, en haar integraal is v0 t + At³/6." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De constanten $\alpha$ en $\beta = \partial S/\partial\alpha$ zijn de nieuwe impuls en de nieuwe coördinaat; het omkeren van $\beta = \partial S/\partial\alpha$ geeft $x(t)$, en $p = \partial S/\partial x$ geeft de impuls.
+
+<Step title="De transformatievergelijkingen">
+
+Zoals in de aantekeningen:
+
+<Formula label="Oplossing voor coördinaten en impulsen" tex="\beta_i = \frac{\partial S}{\partial\alpha_i} \;\Rightarrow\; q_i = q_i(\alpha, \beta, t), \qquad p_i = \frac{\partial S}{\partial q_i} \;\Rightarrow\; p_i = p_i(\alpha, \beta, t)" cite="reading1" at="Section 4.4, eq. (4.107), p. 73" />
+
+Hier is $\beta = x - \alpha t/m - At^3/6$ en $p = \alpha + \frac12mAt^2$.
+
+</Step>
+
+<Step title="Het begin">
+
+Bij $t = 0$: $x = \beta = 0$ en $p = \alpha = mv_0$. Dus
+
+<Formula label="Opgave 2(b): de beweging" tex="x(t) = v_0 t + \frac{1}{6}At^3, \qquad p(t) = mv_0 + \frac{1}{2}mAt^2" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+De vergelijkingen van Hamilton (Hamilton's equations) geven hetzelfde: $\dot x = \partial H/\partial p = p/m = v_0 + \frac12At^2$ en $\dot p = -\partial H/\partial x = mAt$. Dit is de andere route die het blad voorstelt: ze laat zien dat $p$ op elk tijdstip onafhankelijk is van $x$, en daarom werkt een $S$ die lineair is in $x$. De eenheden: $A$ is een versnelling per tijdseenheid, dus $At^3$ is een lengte.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="De $|x|$-potentiaal" points={10} mit="Problem 3">
+
+Een deeltje met massa $m$ beweegt heen en weer langs een lijn in de potentiaal
+
+<Formula label="Opgave 3: de potentiaal" tex="V(x) = F\,|x|, \qquad F > 0 \text{ een constante}" cite="mit" at="Problem 3, p. 2" />
+
+Bepaal met werking-hoekvariabelen de periode van de beweging als functie van de energie $E$, en controleer dat ze de juiste dimensies heeft.
+
+<Part label="a" points={5}>
+
+Bepaal de werkingsvariabele $J$ als functie van $E$.
+
+Het vak is onze toevoeging. Geef $J(E)$; typ `m`, `E` en `F`.
+
+<Hint>
+
+$J = \oint p\,dx$ over één volledige cyclus. Waar liggen de keerpunten (turning points), en in hoeveel gelijke stukken valt de cyclus uiteen?
+
+</Hint>
+
+<Answer id="p3a-j" label="$J =$" expr="8*sqrt(2*m)*E^(3/2)/(3*F)"
+  vars={{ m: [0.5, 2], E: [0.5, 2], F: [0.5, 2] }}
+  mistakes={[
+    { expr: "4*sqrt(2*m)*E^(3/2)/(3*F)", hint: "De cyclus loopt van −E/F naar E/F en terug: vier gelijke kwarten, niet twee." },
+    { expr: "2*sqrt(2*m)*E^(3/2)/(3*F)", hint: "Dit is één kwart van de lus. ∮ p dx beslaat beide kanten van x = 0, heen en terug: vier kwarten." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De werking (action) is de oppervlakte van de gesloten baan in de faseruimte (phase space). De baan is symmetrisch in $x$ en in $p$, dus ze is vier keer de oppervlakte van één kwart.
+
+<Step title="De werking">
+
+De aantekeningen definiëren
+
+<Formula label="Werkingsvariabele" tex="J = \oint p\,dq" cite="reading1" at="Section 4.6, eq. (4.173), p. 85" />
+
+Hier is $p = \pm\sqrt{2m(E - F|x|)}$ en liggen de keerpunten in $x = \pm E/F$, dus
+
+<Formula label="Opgave 3(a): de werking van de $|x|$-potentiaal" tex="J = 4\int_0^{E/F}\sqrt{2m(E - Fx)}\,dx = \frac{8\sqrt{2m}}{3F}\,E^{3/2}" cite="mit" at="Problem 3, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+De eenheden: $\sqrt{mE}$ is een impuls en $E/F$ een lengte, dus $J$ is een impuls maal een lengte, een werking, zoals het moet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+Bepaal uit $J(E)$ de periode $\tau$ als functie van $E$, en controleer haar dimensies.
+
+Het vak is onze toevoeging. Geef $\tau(E)$; typ `m`, `E` en `F`.
+
+<Hint>
+
+De frequentie is $\nu = \partial H/\partial J$. Je hebt $J(E)$, de inverse functie.
+
+</Hint>
+
+<Answer id="p3b-tau" label="$\tau =$" expr="4*sqrt(2*m*E)/F"
+  vars={{ m: [0.5, 2], E: [0.5, 2], F: [0.5, 2] }}
+  mistakes={[
+    { expr: "2*sqrt(2*m*E)/F", hint: "Dit is een halve periode: de tijd om van het ene keerpunt naar het andere te gaan. τ = dJ/dE telt de volledige lus." },
+    { expr: "sqrt(2*m*E)/F", hint: "Dit is de tijd van het centrum naar één keerpunt, een kwart van de periode." }
+  ]} />
+
+<Solution>
+
+**Het idee.** $\nu = dE/dJ$, dus de periode is $\tau = 1/\nu = dJ/dE$: differentieer de werking.
+
+<Step title="De periode">
+
+De aantekeningen geven
+
+<Formula label="Frequentie uit de werking" tex="\nu = \frac{\partial H(J)}{\partial J}" cite="reading1" at="Section 4.6, eq. (4.179), p. 85" />
+
+dus
+
+<Formula label="Opgave 3(b): de periode in de $|x|$-potentiaal" tex="\tau = \frac{1}{\nu} = \frac{dJ}{dE} = \frac{4\sqrt{2m}}{F}\,E^{1/2} = \frac{4\sqrt{2mE}}{F}" cite="mit" at="Problem 3, p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Dimensies: $\sqrt{mE}$ is een impuls (kg m/s) en $F$ een kracht (kg m/s²), dus $\tau$ is in seconden. Rechtstreeks: het deeltje vertrekt uit het centrum met snelheid $v = \sqrt{2E/m}$ en wordt afgeremd door een constante kracht $F$, dus het staat stil na $mv/F = \sqrt{2mE}/F$; de volledige cyclus bestaat uit vier zulke stukken. Anders dan bij de harmonische oscillator (harmonic oscillator) groeit de periode met de energie, als $\sqrt E$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="De csc²-potentiaal" points={18} mit="Problem 4">
+
+Een deeltje met massa $m$ en energie $E$ beweegt in één dimensie in de potentiaal
+
+<Formula label="Opgave 4: de potentiaal" tex="V(x) = \frac{a}{\sin^2(x/x_0)}" cite="mit" at="Problem 4, eq. (3), p. 3" />
+
+waarin $a$ en $x_0$ constanten zijn. (Het blad schrijft $V$ met de cosecans, csc = 1/sin, als $a$ csc²$(x/x_0)$.) $V$ is oneindig in elk veelvoud van $\pi x_0$; onze keuze: het deeltje zit in de cel $0 < x < \pi x_0$ (elke andere cel is daar een kopie van).
+
+<Part label="a" points={2}>
+
+Schrijf de karakteristieke functie van Hamilton als een integraal.
+
+Het vak is onze toevoeging. Geef de integrand $\partial W/\partial x$ voor een deeltje dat naar grotere $x$ beweegt; typ `m`, `E`, `a`, `x` en `x0` voor $x_0$.
+
+<Hint>
+
+$H$ hangt niet expliciet van de tijd af, dus $W$ voldoet aan $H(x, \partial W/\partial x) = E$. Los die op naar $\partial W/\partial x$.
+
+</Hint>
+
+<Answer id="p4a-dw" label="$\partial W/\partial x =$" expr="sqrt(2*m*(E - a/sin(x/x0)^2))"
+  vars={{ m: [1.5, 3], E: [3, 5], a: [0.5, 1], x: [1.2, 1.4], x0: [1, 1.05] }} names={{ x0: "x_0" }}
+  mistakes={[
+    { expr: "sqrt(2*m*(E - a*sin(x/x0)^2))", hint: "csc u is 1/sin u, dus csc²(x/x0) is 1/sin²(x/x0)." },
+    { expr: "sqrt(2*(E - a/sin(x/x0)^2)/m)", hint: "Dat is de snelheid. De impuls is m keer zo groot, √(2m(E − V))." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De tijdonafhankelijke vergelijking van Hamilton en Jacobi in één dimensie wordt opgelost door één integraal.
+
+<Step title="De karakteristieke functie">
+
+Met $H = p^2/(2m) + V(x)$ en $p = \partial W/\partial x$ luidt vergelijking (4.130) van de aantekeningen $\frac{1}{2m}(\partial W/\partial x)^2 + a/\sin^2(x/x_0) = E$, dus
+
+<Formula label="Opgave 4(a): de karakteristieke functie" tex="W(x, E) = \pm\int\sqrt{2m\left(E - \frac{a}{\sin^2(x/x_0)}\right)}\;dx" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+met het bovenste teken zolang het deeltje naar grotere $x$ beweegt.
+
+</Step>
+
+<Step title="Controle">
+
+$\partial W/\partial x$ is de impuls, $\sqrt{2m(E - V)}$, zoals voor elk deeltje in een potentiaal. Hij is alleen reëel waar $E \ge V$: dat bepaalt waar de beweging kan plaatsvinden, en dat is onderdeel (b).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Onder welke voorwaarden zijn werking-hoekvariabelen te gebruiken?
+
+Het vak is onze toevoeging. Kies de voorwaarden voor $a$ en $E$.
+
+<Hint>
+
+Werking-hoekvariabelen hebben een periodieke beweging nodig. Schets $V$ in de cel voor $a > 0$ en voor $a < 0$.
+
+</Hint>
+
+<Answer id="p4b-cond" label="Werking-hoekvariabelen zijn te gebruiken als:" choices={["a > 0 en E > a", "a < 0, bij elke energie", "a > 0 en E < a", "elke a, zolang E > |a|"]} answer={0} />
+
+<Solution>
+
+**Het idee.** De methode heeft een begrensde, periodieke beweging nodig: een libratie (libration) tussen twee keerpunten (of een rotatie, die deze potentiaal niet kan geven).
+
+<Step title="De twee tekens van $a$">
+
+Voor $a > 0$ is $V$ in elke cel een put (well): oneindig bij beide wanden en het kleinst in het midden, $x = \pi x_0/2$, waar $V = a$. Elke energie $E > a$ geeft een libratie tussen twee keerpunten, bij $\sin^2(x/x_0) = a/E$; voor $E < a$ is er helemaal geen beweging, en $E = a$ is rust op de bodem.
+
+Voor $a < 0$ is $V$ een berg (hill): het grootst, $V = a$, in het midden, en dalend tot $-\infty$ bij de wanden. Het deeltje loopt tegen een wand aan: het bereikt die in een eindige tijd met oneindige snelheid, en er is geen periodieke beweging.
+
+</Step>
+
+<Step title="De voorwaarden">
+
+<Formula label="Opgave 4(b): wanneer werking-hoekvariabelen te gebruiken zijn" tex="a > 0 \quad\text{en}\quad E > a" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Dicht bij de wand in $x = 0$ is $V \approx a x_0^2/x^2$. Voor $a < 0$ is dat een aantrekking die onbegrensd groeit, en het deeltje valt erin. Voor $a > 0$ is dezelfde term een afstotende wand die elk deeltje terugstuurt, en daarom geeft elke energie boven de bodemwaarde $a$ een gesloten baan.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={8}>
+
+Neem aan dat aan deze voorwaarden is voldaan. Bepaal met de werking-hoekmethode de trillingsfrequentie als functie van de energie, en laat je stappen zien. Hint van ons, in plaats van die van het blad: de integraal die je nodig hebt, is de integraal die de aantekeningen uitrekenen voor de werking van de poolhoek van het Keplerprobleem.
+
+De twee vakken zijn onze toevoegingen. Geef in het eerste de werking $J(E)$; in het tweede de frequentie $\nu$ in cycli per tijdseenheid. Typ in beide `m`, `E`, `a` en `x0`.
+
+<Hint>
+
+Substitueer $u = x/x_0$. De werking wordt $x_0\sqrt{2m}\oint\sqrt{E - a/\sin^2u}\;du$.
+
+</Hint>
+
+<Hint>
+
+Vergelijk met de $J_\theta = \oint\sqrt{\alpha_\theta^2 - \alpha_\varphi^2/\sin^2\theta}\;d\theta$ van de aantekeningen, waarvan ze de waarde vinden. Welke grootheden spelen de rol van $\alpha_\theta$ en $\alpha_\varphi$?
+
+</Hint>
+
+<Answer id="p4c-j" label="$J =$" expr="2*pi*x0*sqrt(2*m)*(sqrt(E) - sqrt(a))"
+  vars={{ m: [0.5, 2], E: [2, 4], a: [0.5, 1.5], x0: [0.5, 2] }} names={{ x0: "x_0" }}
+  mistakes={[
+    { expr: "2*pi*x0*sqrt(2*m)*sqrt(E - a)", hint: "De integraal van de aantekeningen geeft een verschil van wortels, √E − √a, niet de wortel van een verschil." },
+    { expr: "pi*x0*sqrt(2*m)*(sqrt(E) - sqrt(a))", hint: "Dit is de halve lus: J = ∮ p dx loopt tussen de keerpunten heen en terug, dus het is twee keer de integraal van het ene keerpunt naar het andere." }
+  ]} />
+
+<Answer id="p4c-nu" label="$\nu =$" expr="sqrt(E/(2*m))/(pi*x0)"
+  vars={{ m: [0.5, 2], E: [2, 4], a: [0.5, 1.5], x0: [0.5, 2] }} names={{ x0: "x_0" }}
+  mistakes={[
+    { expr: "sqrt(2*E/m)/x0", hint: "Dit is de hoekfrequentie 2πν. Het vak vraagt naar ν = ∂H/∂J, in cycli per tijdseenheid." },
+    { expr: "sqrt((E - a)/(2*m))/(pi*x0)", hint: "Differentieer E(J) = (J/(2πx0√(2m)) + √a)²: de afgeleide bevat √E, niet √(E − a)." },
+    { expr: "sqrt(a/(2*m))/(pi*x0)", hint: "Dat is de limiet van kleine trillingen, onderdeel (d). De frequentie van deze potentiaal hangt af van de energie." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Schrijf $J = \oint p\,dx$, herken de integraal van de werking van de poolhoek van het Keplerprobleem, keer de betrekking om, zodat je $E(J)$ krijgt, en differentieer.
+
+<Step title="De werking als integraal">
+
+Met $u = x/x_0$ en $p = \sqrt{2m(E - a/\sin^2u)}$ loopt het deeltje tussen $u_1$ en $\pi - u_1$, met $\sin^2u_1 = a/E$, en terug:
+
+<Formula label="Opgave 4(c): de werking als integraal" tex="J = \oint p\,dx = x_0\sqrt{2m}\oint\sqrt{E - \frac{a}{\sin^2u}}\;du" cite="mit" at="Problem 4(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De integraal van de aantekeningen">
+
+Voor het Keplerprobleem in bolcoördinaten (spherical coordinates) rekenen de aantekeningen uit:
+
+<Formula label="Werking van de poolhoek" tex="J_\theta = \oint p_\theta\,d\theta = \oint\pm\sqrt{\alpha_\theta^2 - \frac{\alpha_\varphi^2}{\sin^2\theta}}\,d\theta" cite="reading1" at="Section 4.6, eq. (4.202), p. 88" />
+
+en ze vinden
+
+<Formula label="Werking van de poolhoek, uitgerekend" tex="J_\theta = 2\pi(\alpha_\theta - \alpha_\varphi)" cite="reading1" at="Section 4.6, eq. (4.207), p. 89" />
+
+voor $0 < \alpha_\varphi < \alpha_\theta$, met de keerpunten bij $\sin\theta_0 = \alpha_\varphi/\alpha_\theta$. Onze integraal is dezelfde met $\alpha_\theta = \sqrt E$ en $\alpha_\varphi = \sqrt a$, en de voorwaarden van (b) zijn precies $0 < \sqrt a < \sqrt E$. Dus
+
+<Formula label="Opgave 4(c): de werking van de csc²-potentiaal" tex="J = 2\pi x_0\sqrt{2m}\left(\sqrt E - \sqrt a\right)" cite="mit" at="Problem 4(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De frequentie">
+
+Omkeren geeft $E = \left(\dfrac{J}{2\pi x_0\sqrt{2m}} + \sqrt a\right)^2$, en met $\nu = \partial H/\partial J$:
+
+<Formula label="Opgave 4(c): de frequentie van de csc²-potentiaal" tex="\nu = \frac{\partial E}{\partial J} = \frac{2\sqrt E}{2\pi x_0\sqrt{2m}} = \frac{1}{\pi x_0}\sqrt{\frac{E}{2m}}" cite="mit" at="Problem 4(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+$J$ is nul bij $E = a$, het deeltje in rust op de bodem, zoals het moet. De eenheden: $\sqrt{E/m}$ is een snelheid, en een snelheid gedeeld door een lengte is een aantal per tijdseenheid. Als controle die niet op de aantekeningen steunt, geeft een numerieke integratie van $\oint dx/\dot x$ dezelfde periode (onze controle, in het calcs-bestand). De frequentie groeit met de energie: de wanden worden steiler dan een parabool, dus een bredere slingering is sneller voltooid.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Controleer het resultaat van (c) in de limiet van kleine trillingen.
+
+Het vak is onze toevoeging. Geef de frequentie $\nu_0$, in cycli per tijdseenheid, van kleine trillingen om de bodem van de put, gevonden uit de vorm van $V$ dicht bij zijn minimum; typ `m`, `a` en `x0`.
+
+<Hint>
+
+Ontwikkel $V$ tot de tweede orde om $x = \pi x_0/2$. Welke veerconstante geeft dat?
+
+</Hint>
+
+<Answer id="p4d-nu0" label="$\nu_0 =$" expr="sqrt(a/(2*m))/(pi*x0)"
+  vars={{ m: [0.5, 2], a: [0.5, 1.5], x0: [0.5, 2] }} names={{ x0: "x_0" }}
+  mistakes={[
+    { expr: "sqrt(a/m)/(2*pi*x0)", hint: "Met ε = x/x0 − π/2 is csc² ≈ 1/(1 − ε²) ≈ 1 + ε², dus V ≈ a + aε²: de veerconstante is 2a/x0², niet a/x0²." },
+    { expr: "sqrt(2*a/m)/x0", hint: "Dit is de hoekfrequentie. Deel door 2π om ν in cycli per tijdseenheid te krijgen." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Dicht bij zijn minimum is elke gladde potentiaal een parabool, waarvan de frequentie niet van de amplitude afhangt. Het resultaat van (c) moet daarin overgaan als $E \to a$.
+
+<Step title="De parabool op de bodem">
+
+Met $x = \pi x_0/2 + x_0\varepsilon$ is $\sin(x/x_0) = \cos\varepsilon \approx 1 - \varepsilon^2/2$, dus $1/\sin^2(x/x_0) \approx 1 + \varepsilon^2$ en
+
+<Formula label="Opgave 4(d): de potentiaal dicht bij zijn minimum" tex="V \approx a + \frac{a}{x_0^2}\left(x - \frac{\pi x_0}{2}\right)^2 = a + \frac{1}{2}\,\frac{2a}{x_0^2}\left(x - \frac{\pi x_0}{2}\right)^2" cite="mit" at="Problem 4(d), p. 3 (our own solution)" />
+
+een veer met constante $2a/x_0^2$. Voor een oscillator vinden de aantekeningen $\partial E/\partial J = \Omega/(2\pi)$, met $\Omega$ de hoekfrequentie:
+
+<Formula label="Frequentie van de oscillator" tex="\frac{\partial E}{\partial J} = \frac{\Omega}{2\pi}" cite="reading1" at="Section 4.6, eq. (4.191), p. 87" />
+
+dus hier
+
+<Formula label="Opgave 4(d): de frequentie bij kleine uitslagen" tex="\nu_0 = \frac{1}{2\pi}\sqrt{\frac{2a}{m x_0^2}} = \frac{1}{\pi x_0}\sqrt{\frac{a}{2m}}" cite="mit" at="Problem 4(d), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De kruiscontrole">
+
+Vul je $E = a$ in het resultaat van (c) in, dan krijg je $\nu = \sqrt{a/(2m)}/(\pi x_0)$, hetzelfde. Dicht bij de bodem is $J \approx 2\pi(E - a)/\Omega_0$ met $\Omega_0 = 2\pi\nu_0$, de werking van de oscillator: het ontwikkelen van $\sqrt E - \sqrt a \approx (E - a)/(2\sqrt a)$ in het resultaat van (c) geeft precies dat.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Een driedimensionale oscillator" points={10} mit="Problem 5">
+
+Een deeltje met massa $m$ wordt vastgehouden door veren met verschillende constanten $k_1$, $k_2$, $k_3$ langs de richtingen $x$, $y$ en $z$, genummerd 1, 2, 3, zodat $H = \sum_i \left[p_i^2/(2m) + \frac12 k_i x_i^2\right]$ met $(x_1, x_2, x_3) = (x, y, z)$.
+
+<Part label="a" points={3}>
+
+Scheid de variabelen, voer werking-hoekvariabelen $J_i$ en $w_i$ ($i = 1, 2, 3$) in, en bepaal de frequenties van de oscillator. Je mag de oplossing in werking-hoekvariabelen van de eendimensionale oscillator gebruiken.
+
+Het vak is onze toevoeging. Geef $H$ als functie van de werkingen; typ `J1`, `J2`, `J3`, `k1`, `k2`, `k3` en `m`. Onze keuze: de frequenties worden geschreven als $\nu_i$, in cycli per tijdseenheid, zoals in de aantekeningen.
+
+<Hint>
+
+$H$ is een som van drie eendimensionale oscillatoren, dus $W = W_1(x) + W_2(y) + W_3(z)$. Wat is de werking van één oscillator in termen van zijn energie?
+
+</Hint>
+
+<Answer id="p5a-h" label="$H =$" expr="(J1*sqrt(k1/m) + J2*sqrt(k2/m) + J3*sqrt(k3/m))/(2*pi)"
+  vars={{ J1: [0.5, 2], J2: [0.5, 2], J3: [0.5, 2], k1: [0.5, 2], k2: [0.5, 2], k3: [0.5, 2], m: [0.5, 2] }} names={{ J1: "J_1", J2: "J_2", J3: "J_3", k1: "k_1", k2: "k_2", k3: "k_3" }}
+  mistakes={[
+    { expr: "J1*sqrt(k1/m) + J2*sqrt(k2/m) + J3*sqrt(k3/m)", hint: "J = ∮ p dq is 2π keer de energie gedeeld door de hoekfrequentie, dus H = Σ J_i ω_i/(2π)." },
+    { expr: "2*pi*(J1*sqrt(k1/m) + J2*sqrt(k2/m) + J3*sqrt(k3/m))", hint: "J = 2πE/Ω, dus E = JΩ/(2π): door 2π wordt gedeeld, niet ermee vermenigvuldigd." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De hamiltoniaan is een som van drie onafhankelijke oscillatoren. Elk heeft zijn eigen werking en hoek, en $H$ is lineair in de werkingen.
+
+<Step title="Scheiding">
+
+$H$ is een som van termen die elk in één paar $(x_i, p_i)$ staan, dus $W = \sum_j W_j(x_j, \alpha)$, zoals in de aantekeningen,
+
+<Formula label="Een volledig gescheiden karakteristieke functie" tex="W = \sum_j W_j(q_j, \alpha)" cite="reading1" at="Section 4.6, eq. (4.192), p. 87" />
+
+met $\frac{1}{2m}(\partial W_i/\partial x_i)^2 + \frac12k_ix_i^2 = E_i$ en $E = E_1 + E_2 + E_3$.
+
+</Step>
+
+<Step title="De werkingen en de frequenties">
+
+Elk is de oscillator van de aantekeningen, met $\Omega_i = \sqrt{k_i/m}$:
+
+<Formula label="Werking van de oscillator" tex="J = \frac{2\pi E}{\Omega}" cite="reading1" at="Section 4.6, eq. (4.190), p. 87" />
+
+Dus $E_i = J_i\Omega_i/(2\pi)$ en
+
+<Formula label="Opgave 5(a): de hamiltoniaan in werkingsvariabelen" tex="H = \frac{1}{2\pi}\left(J_1\sqrt{\frac{k_1}{m}} + J_2\sqrt{\frac{k_2}{m}} + J_3\sqrt{\frac{k_3}{m}}\right), \qquad \nu_i = \frac{\partial H}{\partial J_i} = \frac{1}{2\pi}\sqrt{\frac{k_i}{m}}" cite="mit" at="Problem 5(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+De frequenties hangen niet van de werkingen af: de trillingstijd van een harmonische oscillator hangt niet af van zijn amplitude. Elke hoekvariabele neemt toe als $w_i = \nu_it + \beta_i$, met 1 in elke cyclus van haar eigen richting.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+De werking-hoekvariabelen van één richting hangen samen met $(x, p)$ zoals in één dimensie (vul voor richting $i$ in: $k_i$, $x_i$, $p_i$, $w_i$, $J_i$):
+
+<Formula label="Opgave 5(b): de oscillator in werking-hoekvariabelen" tex="x = \left(\frac{J}{\pi\sqrt{km}}\right)^{1/2}\sin(2\pi w), \qquad p = \left(\frac{J\sqrt{km}}{\pi}\right)^{1/2}\cos(2\pi w)" cite="mit" at="Problem 5(b), p. 3" />
+
+Laat met Poissonhaakjes zien, gebruikmakend van het feit dat de $(x_i, p_i)$ kanoniek zijn, dat ook de $(w_i, J_i)$ kanoniek zijn. (Dit volgt ook uit het feit dat $W$, die de hoekvariabelen bepaalt, een genererende functie (generating function) van type 2 is.)
+
+Het vak is onze toevoeging. Geef de werking van één richting in termen van haar $x$ en $p$; typ `x`, `p`, `k` en `m`.
+
+<Hint>
+
+Keer de twee betrekkingen om: $\sin^2 + \cos^2 = 1$ geeft $J(x, p)$, en hun verhouding geeft $\tan(2\pi w)$.
+
+</Hint>
+
+<Hint>
+
+Bereken daarna $\{w, J\}$ met afgeleiden naar $x$ en $p$. Haakjes tussen verschillende richtingen zijn meteen nul. Waarom?
+
+</Hint>
+
+<Answer id="p5b-j" label="$J =$" expr="pi*(sqrt(k*m)*x^2 + p^2/sqrt(k*m))"
+  vars={{ x: [0.5, 2], p: [0.5, 2], k: [2, 4], m: [1, 2] }}
+  mistakes={[
+    { expr: "p^2/(2*m) + k*x^2/2", hint: "Dat is de energie E. De werking is 2πE/Ω, met Ω = √(k/m)." },
+    { expr: "pi*(sqrt(k*m)*x^2 + p^2*sqrt(k*m))", hint: "Uit de formule voor p volgt p² = J√(km)/π · cos²(2πw), dus cos² is πp²/(J√(km)): p² wordt gedeeld door √(km)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Schrijf $w$ en $J$ als functies van $(x, p)$ en bereken hun haakjes ten opzichte van het kanonieke paar $(x, p)$. Een transformatie is kanoniek als de nieuwe variabelen de fundamentele haakjes hebben.
+
+<Step title="De toets">
+
+De voorwaarde van de aantekeningen is
+
+<Formula label="Toets met Poissonhaakjes voor een kanonieke transformatie" tex="\{Q_i, Q_j\}_{q,p} = \{P_i, P_j\}_{q,p} = 0, \qquad \{Q_i, P_j\}_{q,p} = \delta_{ij}" cite="reading1" at="Section 4.2, eq. (4.52), p. 66" />
+
+met het haakje
+
+<Formula label="Poissonhaakje" tex="\{u, v\}_{q,p} = \sum_i\left(\frac{\partial u}{\partial q_i}\frac{\partial v}{\partial p_i} - \frac{\partial v}{\partial q_i}\frac{\partial u}{\partial p_i}\right)" cite="reading1" at="Section 4.2, eq. (4.43), p. 66" />
+
+Hier is $Q_i = w_i$ en $P_i = J_i$.
+
+</Step>
+
+<Step title="$w$ en $J$ in termen van $x$ en $p$">
+
+Schrijf $s = \sqrt{km}$. Uit de gegeven betrekkingen volgt $\pi s x^2/J = \sin^2(2\pi w)$ en $\pi p^2/(Js) = \cos^2(2\pi w)$, dus
+
+<Formula label="Opgave 5(b): werking en hoek in termen van $x$ en $p$" tex="J = \pi\left(s\,x^2 + \frac{p^2}{s}\right), \qquad \tan(2\pi w) = \frac{s\,x}{p}, \qquad s = \sqrt{km}" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De haakjes">
+
+Uit $w = \frac{1}{2\pi}\arctan(sx/p)$: $\partial w/\partial x = \frac{1}{2\pi}\,sp/(p^2 + s^2x^2)$ en $\partial w/\partial p = -\frac{1}{2\pi}\,sx/(p^2 + s^2x^2)$. Uit $J$: $\partial J/\partial x = 2\pi sx$ en $\partial J/\partial p = 2\pi p/s$. Dus, in één richting,
+
+<Formula label="Opgave 5(b): het haakje van $w$ en $J$" tex="\{w, J\} = \frac{\partial w}{\partial x}\frac{\partial J}{\partial p} - \frac{\partial J}{\partial x}\frac{\partial w}{\partial p} = \frac{sp}{2\pi(p^2 + s^2x^2)}\cdot\frac{2\pi p}{s} + 2\pi sx\cdot\frac{sx}{2\pi(p^2 + s^2x^2)} = 1" cite="mit" at="Problem 5(b), p. 3 (our own solution)" />
+
+Ook is $\{w, w\} = \{J, J\} = 0$, zoals voor elke functie met zichzelf. Tussen verschillende richtingen hangen $w_i$ en $J_i$ alleen af van $(x_i, p_i)$ en $w_j$, $J_j$ alleen van $(x_j, p_j)$, dus elke term van de som heeft een factor nul: $\{w_i, w_j\} = \{J_i, J_j\} = \{w_i, J_j\} = 0$ voor $i \ne j$. Samen: $\{w_i, J_j\} = \delta_{ij}$ en de rest is nul, dus de $(w_i, J_i)$ zijn kanoniek.
+
+</Step>
+
+<Step title="Controle">
+
+$J = 2\pi E/\Omega$ met $E = p^2/(2m) + \frac12kx^2$ en $\Omega = \sqrt{k/m}$, zoals in (a). Het haakje 1 zegt dat de afbeelding oppervlakten in de faseruimte behoudt: de ellips met werking $J$ heeft oppervlakte $J$, door de hoek verdeeld in plakken met gelijke oppervlakte.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Als de oscillator een ontaarding (degeneracy) heeft, is het handiger om andere kanonieke paren $(w_a, J_a)$, $(w_b, J_b)$ en $(w_c, J_c)$ te gebruiken. Neem
+
+<Formula label="Opgave 5(c): de nieuwe werkingen" tex="J_a = J_1 + J_2 + J_3, \qquad J_b = J_1 + J_2, \qquad J_c = J_1" cite="mit" at="Problem 5(c), p. 3" />
+
+en bepaal $w_a$, $w_b$ en $w_c$ als lineaire combinaties van $w_1$, $w_2$, $w_3$ door te eisen dat de nieuwe paren kanoniek zijn. Controleer dat voor $k_1 = k_2$ één van de nieuwe hoekvariabelen behouden is, en voor $k_1 = k_2 = k_3$ twee ervan.
+
+De vijf vakken zijn onze toevoegingen. Geef in de eerste drie $w_a$, $w_b$ en $w_c$; typ `w1`, `w2` en `w3`. Kies in het vierde welke nieuwe hoekvariabele behouden is als $k_1 = k_2$; in het vijfde welke twee behouden zijn als $k_1 = k_2 = k_3$.
+
+<Hint>
+
+De nieuwe werkingen zijn vaste lineaire combinaties van de $J_i$. Een genererende functie van type 2, $F_2 = \sum_i w_i\,J_i(J_a, J_b, J_c)$, met de oude hoeken als coördinaten, geeft elke nieuwe hoek als een afgeleide: $w_a = \partial F_2/\partial J_a$, enzovoort.
+
+</Hint>
+
+<Hint>
+
+Of, wat op hetzelfde neerkomt: eis dat $w_1J_1 + w_2J_2 + w_3J_3 = w_aJ_a + w_bJ_b + w_cJ_c$. Controleer daarna met de haakjes van (b) dat elke nieuwe hoek haakje 1 heeft met zijn eigen werking en 0 met de andere twee.
+
+</Hint>
+
+<Answer id="p5c-wa" label="$w_a =$" expr="w3"
+  vars={{ w1: [0.1, 0.3], w2: [0.4, 0.6], w3: [0.7, 0.9] }} names={{ w1: "w_1", w2: "w_2", w3: "w_3" }}
+  mistakes={[
+    { expr: "w1 + w2 + w3", hint: "Dan is {w_a, J_a} = 1 + 1 + 1 = 3, niet 1." },
+    { expr: "w1", hint: "w1 heeft ook haakje 1 met J_b en J_c, omdat die allebei J1 bevatten; w_a moet met die twee haakje nul hebben." }
+  ]} />
+
+<Answer id="p5c-wb" label="$w_b =$" expr="w2 - w3"
+  vars={{ w1: [0.1, 0.3], w2: [0.4, 0.6], w3: [0.7, 0.9] }} names={{ w1: "w_1", w2: "w_2", w3: "w_3" }}
+  mistakes={[
+    { expr: "w1 + w2", hint: "Dan is {w_b, J_b} = 2, niet 1, en {w_b, J_c} = 1, niet 0." },
+    { expr: "w2", hint: "w2 heeft haakje 1 met J_a en ook met J_b; trek de hoek af die dat opheft." }
+  ]} />
+
+<Answer id="p5c-wc" label="$w_c =$" expr="w1 - w2"
+  vars={{ w1: [0.1, 0.3], w2: [0.4, 0.6], w3: [0.7, 0.9] }} names={{ w1: "w_1", w2: "w_2", w3: "w_3" }}
+  mistakes={[
+    { expr: "w1", hint: "w1 heeft ook haakje 1 met J_a en J_b, omdat die allebei J1 bevatten; w_c moet met die twee haakje nul hebben." },
+    { expr: "w1 - w3", hint: "Dan is {w_c, J_b} = {w1, J1 + J2} = 1, niet 0." }
+  ]} />
+
+<Answer id="p5c-one" label="Als $k_1 = k_2$, is de behouden nieuwe hoekvariabele:" choices={["$w_b$", "$w_a$", "geen van alle", "$w_c$"]} answer={3} />
+
+<Answer id="p5c-two" label="Als $k_1 = k_2 = k_3$, zijn de twee behouden nieuwe hoekvariabelen:" choices={["$w_a$ en $w_b$", "$w_b$ en $w_c$", "$w_a$ en $w_c$", "geen: ontaarding zet geen enkele hoek stil"]} answer={1} />
+
+<Solution>
+
+**Het idee.** Bij een lineaire verandering van de werkingen hoort de getransponeerde inverse verandering van de hoeken. De som $\sum w J$ gelijk houden is de eenvoudigste manier om die te vinden.
+
+<Step title="De nieuwe hoeken">
+
+Keer de werkingen om: $J_1 = J_c$, $J_2 = J_b - J_c$, $J_3 = J_a - J_b$. Met $F_2 = w_1J_c + w_2(J_b - J_c) + w_3(J_a - J_b)$ geven $w_a = \partial F_2/\partial J_a$, $w_b = \partial F_2/\partial J_b$ en $w_c = \partial F_2/\partial J_c$
+
+<Formula label="Opgave 5(c): de nieuwe hoekvariabelen" tex="w_a = w_3, \qquad w_b = w_2 - w_3, \qquad w_c = w_1 - w_2" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+Controleer met de haakjes van (b): $\{w_b, J_b\} = \{w_2 - w_3, J_1 + J_2\} = 1$, $\{w_b, J_a\} = 1 - 1 = 0$, $\{w_b, J_c\} = 0$; de andere gaan op dezelfde manier, en de nieuwe hoeken hebben onderling haakjes nul, net als de nieuwe werkingen.
+
+</Step>
+
+<Step title="Hoe snel ze toenemen">
+
+Elke $w_i$ neemt toe in het tempo $\nu_i$, dus
+
+<Formula label="Opgave 5(c): hoe snel de nieuwe hoeken toenemen" tex="\frac{dw_a}{dt} = \nu_3, \qquad \frac{dw_b}{dt} = \nu_2 - \nu_3, \qquad \frac{dw_c}{dt} = \nu_1 - \nu_2" cite="mit" at="Problem 5(c), p. 3 (our own solution)" />
+
+Hetzelfde volgt uit $H = \nu_3J_a + (\nu_2 - \nu_3)J_b + (\nu_1 - \nu_2)J_c$ en de vergelijking van Hamilton $dw_a/dt = \partial H/\partial J_a$, en net zo voor $b$ en $c$.
+
+</Step>
+
+<Step title="Ontaarding">
+
+Voor $k_1 = k_2$ is $\nu_1 = \nu_2$ en is $w_c$ behouden. Voor $k_1 = k_2 = k_3$ is ook $\nu_2 = \nu_3$, en zijn $w_b$ en $w_c$ allebei behouden; $w_a$ neemt nog steeds toe in het tempo $\nu_3$. $H$ hangt dan alleen van $J_a$ af.
+
+</Step>
+
+<Step title="Controle">
+
+$w_aJ_a + w_bJ_b + w_cJ_c = w_3(J_1 + J_2 + J_3) + (w_2 - w_3)(J_1 + J_2) + (w_1 - w_2)J_1 = w_1J_1 + w_2J_2 + w_3J_3$. Het patroon is dat van het Keplerprobleem in de aantekeningen, waar $J_1 = J_\varphi$, $J_2 = J_\theta + J_\varphi$, $J_3 = J_r + J_\theta + J_\varphi$ en twee van de nieuwe hoeken constanten van de baan zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

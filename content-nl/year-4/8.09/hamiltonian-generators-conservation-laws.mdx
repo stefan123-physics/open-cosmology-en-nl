@@ -1,0 +1,154 @@
+---
+translatedFrom: "41ad0f22602c"
+status: reviewed
+title: "Bewegingsvergelijkingen, behoudswetten en infinitesimale kanonieke transformaties"
+summary: "Elke grootheid $u(q, p, t)$ verandert in de tijd als $\\dot u = \\{u, H\\} + \\partial u/\\partial t$, de klassieke tegenhanger van de Heisenbergvergelijking (Heisenberg equation); met $u = q_i$ of $p_i$ geeft dit de vergelijkingen van Hamilton (Hamilton's equations) terug. Een grootheid zonder expliciete tijdafhankelijkheid (explicit time dependence) is behouden (conserved) precies als haar Poissonhaakje (Poisson bracket) met $H$ nul is, en volgens de identiteit van Jacobi (Jacobi identity) is het haakje van twee behouden grootheden ook behouden: de stelling van Poisson (Poisson's theorem). Een kanonieke transformatie (canonical transformation) die met $\\epsilon G$ verschilt van de identieke transformatie (identity), verplaatst punten in de faseruimte (phase space) over $\\delta\\vec\\eta = \\epsilon\\{\\vec\\eta, G\\}$: de impuls (momentum) genereert translaties (translations), het impulsmoment (angular momentum) rotaties (rotations), en de hamiltoniaan (Hamiltonian), met $\\epsilon = dt$, de beweging zelf. Aaneengeregen maken deze stappen van de hele beweging een kanonieke transformatie, en een grootheid $G$ is behouden precies als de transformatie die ze genereert $H$ onveranderd laat: bij elke behoudswet (conservation law) hoort een symmetrie (symmetry)."
+quiz:
+  - question: "Een grootheid $u(q, p)$ hangt niet expliciet van de tijd af. Wanneer is ze behouden?"
+    choices: ["Als $\\{u, H\\} = 0$", "Als $\\partial u/\\partial t = 0$", "Als $\\{u, u\\} = 0$", "Als $\\{u, q\\} = 0$"]
+    explanation: "$\\dot u = \\{u, H\\} + \\partial u/\\partial t$. Met $\\partial u/\\partial t = 0$ is $u$ behouden precies als haar haakje met de hamiltoniaan nul is. $\\{u, u\\} = 0$ geldt voor elke functie."
+  - question: "Voor een deeltje zijn $L_x$ en $L_y$ allebei behouden. Wat voegt de stelling van Poisson toe?"
+    choices: ["Niets nieuws", "$L_z$ is behouden, omdat $\\{L_x, L_y\\} = L_z$", "De energie is behouden", "$L_x + L_y$ is nul"]
+    explanation: "Het haakje van twee behouden grootheden is behouden, en $\\{L_x, L_y\\} = L_z$, dus ook $L_z$ is behouden: twee behouden componenten van het impulsmoment dwingen de derde af."
+  - question: "De generator $G = L_z$ met $\\epsilon = \\delta\\theta = 0.01$ werkt op een deeltje in $(x, y, z) = (1, 2, 0)$ m. Wat is $\\delta x$?"
+    choices: ["$-0.02$ m", "$0.01$ m", "$-0.01$ m", "$0$"]
+    explanation: "$\\delta x = \\epsilon\\{x, L_z\\} = \\epsilon\\,\\partial L_z/\\partial p_x = -y\\,\\delta\\theta = -2 \\times 0.01 = -0.02$ m. De $y$-coördinaat verschuift over $x\\,\\delta\\theta = 0.01$ m: een kleine draaiing om de $z$-as."
+  - question: "Welke generator maakt van de infinitesimale kanonieke transformatie de werkelijke beweging gedurende een tijd $dt$?"
+    choices: ["De impuls, met $\\epsilon = dt$", "De hamiltoniaan, met $\\epsilon = dt$", "Het impulsmoment, met $\\epsilon = d\\theta$", "Elke behouden grootheid"]
+    explanation: "$\\delta\\vec\\eta = dt\\,\\{\\vec\\eta, H\\} = \\dot{\\vec\\eta}\\,dt$, en dat is precies hoe ver het punt in de faseruimte in de tijd $dt$ beweegt: de hamiltoniaan genereert de tijdsevolutie."
+flashcards:
+  - front: "Tijdafgeleide van een willekeurige grootheid $u(q, p, t)$"
+    back: "$\\dot u = \\{u, H\\} + \\partial u/\\partial t$. Met $u = q_i$ en $u = p_i$ geeft dit de vergelijkingen van Hamilton; met $u = H$ geldt $\\dot H = \\partial H/\\partial t$. Quantiseren geeft de Heisenbergvergelijking."
+  - front: "De stelling van Poisson"
+    back: "Als $u$ en $v$ behouden zijn, dan is $\\{u, v\\}$ dat ook. Bewijs: de identiteit van Jacobi geeft $\\{\\{u, v\\}, H\\} = -\\partial\\{u, v\\}/\\partial t$, dus $d\\{u, v\\}/dt = 0$."
+  - front: "Infinitesimale kanonieke transformatie"
+    back: "$F_2 = q_iP_i + \\epsilon G(q, P, t)$ geeft $\\delta q_j = \\epsilon\\,\\partial G/\\partial p_j$, $\\delta p_j = -\\epsilon\\,\\partial G/\\partial q_j$, dat wil zeggen $\\delta\\vec\\eta = \\epsilon\\{\\vec\\eta, G\\}$, tot de eerste orde in $\\epsilon$."
+  - front: "Wat genereren $p$, $L_z$ en $H$?"
+    back: "De impuls $p_i$ genereert translaties langs $q_i$; $L_z$ genereert rotaties om de $z$-as; de hamiltoniaan, met $\\epsilon = dt$, genereert de tijdsevolutie."
+  - front: "Symmetrie en behoud in de vorm van Hamilton"
+    back: "Onder de transformatie die $G$ genereert, is $\\Delta H = -\\epsilon\\{G, H\\} - \\epsilon\\,\\partial G/\\partial t = -\\epsilon\\dot G$. Dus $G$ is behouden precies als de transformatie die deze generator genereert $H$ onveranderd laat."
+leadsTo:
+  - "De paragraaf eindigt met de suggestie van een kanonieke transformatie naar variabelen die allemaal constant zijn; de vergelijking van Hamilton en Jacobi is de vergelijking voor haar genererende functie."
+---
+
+Paragraaf 4.2 voerde het Poissonhaakje in als toets voor kanonieke transformaties. Deze pagina volgt paragraaf 4.3 van de aantekeningen (pagina's 69–72), waar het haakje een gereedschap voor de natuurkunde wordt: het geeft de tijdsevolutie (time evolution) van elke grootheid, herkent behouden grootheden, en koppelt elke behoudswet aan een symmetrie, via transformaties die maar weinig van de identieke transformatie verschillen. Paragraaf 1.3 van de aantekeningen kwam tot dat verband in de taal van Lagrange, met de stelling van Noether (Noether's theorem); hier keert het terug in de vorm van Hamilton.
+
+## De tijdafgeleide van een willekeurige grootheid
+
+Neem een willekeurige functie op de faseruimte, die ook van de tijd mag afhangen, $u = u(q, p, t)$ (vergelijking (4.76)). Langs de beweging volgt haar veranderingssnelheid (rate of change) uit de kettingregel (chain rule), en de vergelijkingen van Hamilton vervangen $\dot q_i$ en $\dot p_i$ (aantekeningen, pagina 69):
+
+<Formula label="De kettingregel langs de beweging" tex="\dot u = \frac{\partial u}{\partial q_i}\dot q_i + \frac{\partial u}{\partial p_i}\dot p_i + \frac{\partial u}{\partial t} = \frac{\partial u}{\partial q_i}\frac{\partial H}{\partial p_i} - \frac{\partial u}{\partial p_i}\frac{\partial H}{\partial q_i} + \frac{\partial u}{\partial t}" cite="reading1" at="Section 4.3, eq. (4.77), p. 69" />
+
+De eerste twee termen vormen precies een Poissonhaakje:
+
+<Formula label="Bewegingsvergelijking van een willekeurige grootheid" tex="\dot u = \{u, H\} + \frac{\partial u}{\partial t}" cite="reading1" at="Section 4.3, eq. (4.78), p. 69" />
+
+De afleiding gebruikte alleen de vergelijkingen van Hamilton, dus het resultaat geldt in elk stel kanonieke variabelen (canonical variables), met de hamiltoniaan die erbij hoort. Kanonieke quantisatie (canonical quantization) uit paragraaf 4.2 maakt er de **Heisenbergvergelijking** van de quantummechanica van, $d\hat u/dt = (i/\hbar)[\hat H, \hat u] + \partial\hat u/\partial t$, die je tegenkwam op de 8.05-pagina over [het Heisenbergbeeld](/courses/8-05/time-evolution-heisenberg-picture).
+
+Drie speciale gevallen controleren de formule (aantekeningen, pagina's 69–70). Met $u = q_i$ is $\{q_i, H\} = \partial H/\partial p_i$, en met $u = p_i$ is $\{p_i, H\} = -\partial H/\partial q_i$: dat zijn de vergelijkingen van Hamilton (vergelijkingen (4.79)–(4.80)). Met $u = H$ is het haakje $\{H, H\}$ nul, dus
+
+<Formula label="Veranderingssnelheid van de hamiltoniaan" tex="\dot H = \{H, H\} + \frac{\partial H}{\partial t} = \frac{\partial H}{\partial t}" cite="reading1" at="Section 4.3, eq. (4.81), p. 70" />
+
+de bekende uitspraak dat de hamiltoniaan behouden is, tenzij hij expliciet van de tijd afhangt.
+
+## Behouden grootheden
+
+Voor een behouden grootheid is $\dot u = 0$, dus volgens vergelijking (4.78) is $\{u, H\} + \partial u/\partial t = 0$ (vergelijking (4.82)). Het gebruikelijke geval is een grootheid zonder expliciete tijdafhankelijkheid, $\partial u/\partial t = 0$ (vergelijking (4.83)); dan is de toets één enkel haakje (aantekeningen, pagina 70):
+
+<Formula label="Toets voor een behouden grootheid" tex="\{u, H\} = 0 \quad\Rightarrow\quad u \text{ is behouden}" cite="reading1" at="Section 4.3, eq. (4.84), p. 70" />
+
+De quantumversie: een observabele (observable) is behouden als ze commuteert (commutes) met de hamiltoniaan.
+
+**De stelling van Poisson** (de gebruikelijke naam; de aantekeningen noemen het gewoon nog een feit). Als $u$ en $v$ allebei behouden zijn, dan is hun haakje $\{u, v\}$ dat ook. Soms levert dit gratis een nieuwe bewegingsconstante (constant of the motion) op. De aantekeningen bewijzen het in twee stappen. Als geen van beide expliciet van de tijd afhangt (vergelijking (4.85)), dan is $\{v, H\} = \{H, u\} = 0$ en maakt de identiteit van Jacobi het af:
+
+<Formula label="De stelling van Poisson, zonder expliciete tijdafhankelijkheid" tex="\{H, \{u, v\}\} = -\{u, \{v, H\}\} - \{v, \{H, u\}\} = -\{u, 0\} - \{v, 0\} = 0" cite="reading1" at="Section 4.3, eq. (4.86), p. 70" />
+
+In het algemeen betekent behoud dat $\{v, H\} = -\partial v/\partial t$ en $\{H, u\} = \partial u/\partial t$. Vul deze in de identiteit van Jacobi in:
+
+<Formula label="De stelling van Poisson in het algemeen" tex="\{\{u, v\}, H\} = \{u, \{v, H\}\} + \{v, \{H, u\}\} = -\left\{u, \frac{\partial v}{\partial t}\right\} + \left\{v, \frac{\partial u}{\partial t}\right\} = -\frac{\partial}{\partial t}\{u, v\}" cite="reading1" at="Section 4.3, eq. (4.87), p. 70" />
+
+De laatste stap is de productregel (product rule) voor $\partial/\partial t$ die op een haakje werkt (de tijdafgeleide gaat door de afgeleiden naar $q$ en $p$ heen). Dus $d\{u, v\}/dt = \{\{u, v\}, H\} + \partial\{u, v\}/\partial t = 0$.
+
+<WorkedExample title="Twee behouden componenten van het impulsmoment dwingen de derde af">
+<Problem>
+Voor één deeltje is $L_x = yp_z - zp_y$, $L_y = zp_x - xp_z$ en $L_z = xp_y - yp_x$. Laat zien dat $\{L_x, L_y\} = L_z$, en concludeer met de stelling van Poisson dat, als $L_x$ en $L_y$ behouden zijn, ook $L_z$ behouden is. Bereken daarna het haakje in het punt $\vec r = (1, 2, 0)$ m, $\vec p = (0, 1, 3)$ kg m/s.
+</Problem>
+<Step title="Alleen sommige afgeleiden blijven over">
+$L_x$ bevat $y, z, p_y, p_z$ en $L_y$ bevat $z, x, p_z, p_x$. In het haakje $\{L_x, L_y\}$ van vergelijking (4.43), gesommeerd over $x$, $y$ en $z$, blijft een term alleen over als de ene functie van een coördinaat afhangt en de andere van de bijbehorende impuls. De paren zijn $(z, p_z)$, in beide volgordes.
+</Step>
+<Step title="Het haakje">
+Uit $q_i = z$: $\partial L_x/\partial z \cdot \partial L_y/\partial p_z - \partial L_y/\partial z \cdot \partial L_x/\partial p_z = (-p_y)(-x) - (p_x)(y) = xp_y - yp_x = L_z$. De andere coördinaten geven nul, omdat steeds als $\partial L_x/\partial q_i \neq 0$, $\partial L_y/\partial p_i = 0$ is, en omgekeerd, behalve voor $z$.
+</Step>
+<Step title="De stelling van Poisson">
+Als $L_x$ en $L_y$ behouden zijn, is hun haakje $L_z$ ook behouden. (De quantumversie, $[\hat L_x, \hat L_y] = i\hbar\hat L_z$, is het vertrekpunt van [de algebra van het impulsmoment](/courses/8-05/angular-momentum-algebra) in 8.05.)
+</Step>
+<Step title="Getallen">
+In het gegeven punt is $L_x = 2 \times 3 - 0 \times 1 = 6$, $L_y = 0 \times 0 - 1 \times 3 = -3$ en $L_z = 1 \times 1 - 2 \times 0 = 1$, alle in kg m²/s. Het haakje van de eerste twee is gelijk aan de derde, $1$ kg m²/s.
+</Step>
+</WorkedExample>
+
+## Infinitesimale kanonieke transformaties
+
+Paragraaf 4.1 vond dat $F_2 = q_iP_i$ de identieke transformatie genereert. Tel er een klein stuk bij op (aantekeningen, pagina 70):
+
+<Formula label="Een transformatie dicht bij de identieke transformatie" tex="F_2(q, P, t) = q_iP_i + \epsilon\,G(q, P, t)" cite="reading1" at="Section 4.3, eq. (4.88), p. 70" />
+
+met $|\epsilon| \ll 1$. De functie $G$ is de **generator** van een infinitesimale kanonieke transformatie (infinitesimal canonical transformation). De regels van type 2 uit paragraaf 4.1 geven de verandering van elke impuls en elke coördinaat:
+
+<Formula label="Verandering van de impuls" tex="p_j = \frac{\partial F_2}{\partial q_j} = P_j + \epsilon\frac{\partial G}{\partial q_j} \quad\Rightarrow\quad \delta p_j = P_j - p_j = -\epsilon\frac{\partial G}{\partial q_j}" cite="reading1" at="Section 4.3, eq. (4.89), p. 71" />
+
+en $Q_j = \partial F_2/\partial P_j = q_j + \epsilon\,\partial G/\partial P_j$ (vergelijking (4.90)). Omdat $P_j$ en $p_j$ pas in de orde $\epsilon$ verschillen, geldt dat ook voor $\partial G/\partial P_j$ en $\partial G/\partial p_j$, en tot de eerste orde is
+
+<Formula label="Verandering van de coördinaat" tex="Q_j = q_j + \epsilon\frac{\partial G}{\partial p_j} + O(\epsilon^2) \quad\Rightarrow\quad \delta q_j = Q_j - q_j = \epsilon\frac{\partial G}{\partial p_j}" cite="reading1" at="Section 4.3, eq. (4.91), p. 71" />
+
+dus $G$ mag worden behandeld als een functie $G(q, p, t)$ van de oude variabelen. In de vectornotatie van paragraaf 4.2, met alle coördinaten en impulsen in één vector, zijn beide veranderingen één haakje:
+
+<Formula label="De generator verplaatst punten in de faseruimte" tex="\delta\vec\eta = \epsilon\,\{\vec\eta, G\}" cite="reading1" at="Section 4.3, eq. (4.92), p. 71" />
+
+Drie generatoren laten zien wat dit betekent (aantekeningen, pagina's 71–72).
+
+- **De impuls genereert translaties.** Met $G = p_i$ is $\delta p_j = 0$ en $\delta q_j = \epsilon\,\delta_{ij}$: alleen $q_i$ verschuift, over $\epsilon$.
+- **Het impulsmoment genereert rotaties.** Met $G = L_z = \sum_i(x_ip_{iy} - y_ip_{ix})$, gesommeerd over de deeltjes, en $\epsilon = \delta\theta$ (vergelijking (4.93)):
+
+<Formula label="Rotatie gegenereerd door $L_z$" tex="\delta x_i = -y_i\,\delta\theta, \quad \delta y_i = x_i\,\delta\theta, \quad \delta z_i = 0; \qquad \delta p_{ix} = -p_{iy}\,\delta\theta, \quad \delta p_{iy} = p_{ix}\,\delta\theta, \quad \delta p_{iz} = 0" cite="reading1" at="Section 4.3, eqs. (4.94)–(4.95), p. 71" />
+
+  Plaatsen en impulsen draaien allebei over de kleine hoek $\delta\theta$ om de $z$-as. Voor het deeltje van het uitgewerkte voorbeeld en $\delta\theta = 0.01$: $\delta x = -0.02$ m, $\delta y = 0.01$ m, $\delta p_x = -0.01$ kg m/s, $\delta p_y = 0$.
+
+- **De hamiltoniaan genereert de beweging.** Met $G = H$ en $\epsilon = dt$ is
+
+<Formula label="De hamiltoniaan genereert de tijdsevolutie" tex="\epsilon\,\{\vec\eta, G\} = \{\vec\eta, H\}\,dt = \dot{\vec\eta}\,dt = d\vec\eta" cite="reading1" at="Section 4.3, p. 71 (unnumbered)" />
+
+  Het linkerlid is de verandering die de transformatie veroorzaakt; het rechterlid is hoe ver het systeem in de tijd $dt$ werkelijk beweegt. Ze zijn gelijk.
+
+## De beweging als kanonieke transformatie
+
+Tot nu toe was een kanonieke transformatie een **passieve** hernummering (passive relabelling), $(q, p) \to (Q, P)$, van hetzelfde punt. Het laatste voorbeeld nodigt uit tot een **actieve** opvatting (active reading): de transformatie die $H$ genereert, verplaatst het punt binnen één vast stel coördinaten van de faseruimte. Gebruik de tijd als parameter, begin bij $\vec\eta_0(t_0) = \vec\eta_0$ (vergelijking (4.96)), en pas de stap met $\epsilon = dt$ steeds opnieuw toe (vergelijking (4.97)): $\vec\eta_0 \to \vec\eta_1 \to \cdots \to \vec\eta_n$, tot de eindtijd $t_n = t$. Aaneengeregen maken oneindig veel infinitesimale stappen een eindige transformatie (aantekeningen, pagina 72):
+
+<Formula label="De beweging als eindige kanonieke transformatie" tex="\vec\eta = \vec\eta(\vec\eta_0, t) \quad\text{of}\quad \vec\eta_0 = \vec\eta_0(\vec\eta, t)" cite="reading1" at="Section 4.3, eq. (4.98), p. 72" />
+
+Elke stap is kanoniek, dus de hele afbeelding van de beginwaarden naar de huidige waarden is kanoniek, en ze **is** de oplossing van de beweging. Dit is onze opmerking, niet die van de aantekeningen. Daarom volgt de stelling van Liouville (Liouville's theorem) uit paragraaf 4.2: de beweging behoudt het volume in de faseruimte. De grafiek laat het idee zien voor een oscillator: de punten zijn momentopnamen van één punt in de faseruimte, elk verkregen uit het vorige door de transformatie die $H$ genereert.
+
+<Plot variable="s" domain={[-1.6, 1.6]} range={[-2.6, 2.6]} xLabel="q (m)" yLabel="p (kg m/s)"
+  curves={[
+    { x: "cos(s)", y: "-2*sin(s)", range: [0, 6.2832], label: "baan" }
+  ]}
+  points={[{ x: 1, y: 0 }, { x: 0.921, y: -0.779, offCurve: true }, { x: 0.697, y: -1.435, offCurve: true }, { x: 0.362, y: -1.864, offCurve: true }]}
+  caption="Een oscillator met $m = 1$ kg en $\omega = 2$ per seconde, gestart bij $q = 1$ m, $p = 0$: de baan $q = \cos 2t$, $p = -2\sin 2t$, en het punt in de faseruimte bij $t = 0$; 0,2; 0,4 en 0,6 s. De hamiltoniaan, gebruikt als generator met $\epsilon = dt$, brengt elk punt via veel kleine stappen naar het volgende." />
+
+Kan de transformatie direct worden gevonden, zonder infinitesimale stappen op te tellen? Zoek een kanonieke transformatie waarvan de nieuwe coördinaten en impulsen allemaal **constanten** zijn, een vergelijking van de vorm $\vec\eta_0 = \vec\eta_0(\vec\eta, t)$ (vergelijking (4.99)); door die om te keren vind je de beweging. Dat is het programma van de vergelijking van Hamilton en Jacobi (Hamilton-Jacobi equation) in paragraaf 4.4. De aantekeningen vermelden ook, met een verwijzing naar Goldstein, dat deze actieve kijk het bewijs voltooit van de stelling uit paragraaf 4.2 voor transformaties die van de tijd afhangen.
+
+## Symmetrieën en behoudswetten
+
+Hoe verandert de hamiltoniaan ten slotte onder de actieve transformatie die $G$ genereert? Met $K = H + \epsilon\,\partial G/\partial t$ laat Goldstein zien (de aantekeningen citeren het resultaat, pagina 72)
+
+<Formula label="Verandering van de hamiltoniaan onder een generator" tex="\Delta H = -\epsilon\,\{G, H\} - \epsilon\frac{\partial G}{\partial t} = -\epsilon\,\dot G" cite="reading1" at="Section 4.3, eq. (4.100), p. 72" />
+
+Omdat $\epsilon$ niet nul is, is $\Delta H$ nul precies als $\dot G$ dat is: **$G$ is een bewegingsconstante precies als de transformatie die deze generator genereert $H$ onveranderd laat**. Elke behoudswet gaat dus samen met een symmetrie van de hamiltoniaan, en omgekeerd hoort bij elke symmetrie van die soort een behouden grootheid. De impuls is behouden als $H$ niet verandert onder translaties, het impulsmoment als hij niet verandert onder rotaties. Neem bijvoorbeeld één deeltje in een centrale potentiaal (central potential), $H = |\vec p|^2/2m + V(|\vec r|)$; een rotatie verandert de lengte van $\vec r$ niet en die van $\vec p$ ook niet, dus $\{L_z, H\} = 0$ en $L_z$ is behouden.
+
+## Samenvatting
+
+- Elke $u(q, p, t)$ ontwikkelt zich als $\dot u = \{u, H\} + \partial u/\partial t$; dit bevat de vergelijkingen van Hamilton en $\dot H = \partial H/\partial t$, en wordt na quantisatie de Heisenbergvergelijking.
+- Een grootheid zonder expliciete tijdafhankelijkheid is behouden precies als $\{u, H\} = 0$. Volgens de identiteit van Jacobi is het haakje van twee behouden grootheden behouden (de stelling van Poisson); bijvoorbeeld $\{L_x, L_y\} = L_z$.
+- $F_2 = q_iP_i + \epsilon G$ genereert $\delta\vec\eta = \epsilon\{\vec\eta, G\}$: de impuls genereert translaties, het impulsmoment rotaties, en $H$ met $\epsilon = dt$ de beweging.
+- De beweging is een kanonieke transformatie van de beginwaarden naar de huidige waarden; haar direct vinden, als een transformatie naar constante variabelen, is het programma van Hamilton en Jacobi.
+- $\Delta H = -\epsilon\dot G$: een generator is behouden precies als hij een symmetrie van $H$ is.

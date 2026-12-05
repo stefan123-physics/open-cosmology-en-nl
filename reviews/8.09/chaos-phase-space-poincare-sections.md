@@ -85,3 +85,5 @@ Compared with Stewart's typed 8.09 notes, Chapter 7: chapter opening (pp. 142-14
 7. Added a bracket: the notes' "E = 0" measures energy from the top, where the page's E is 1.
 8. Added a bracket: the notes put the resonance "at" ω_D = 1, exactly true only for very weak damping.
 9–10. No change needed.
+
+Later fix (2026-12-05, Account A, Dutch translation): the limit-cycle caption wrote $\phi_0 = 0$; it now has $\varphi_0 = 0$, as eq. (7.16) and the text.

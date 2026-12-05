@@ -2,12 +2,14 @@ import type React from "react";
 import type { Course, Page } from "@/lib/content";
 
 /** Auto-inserted footer on every content page: MIT, instructors, source lecture, license. */
-export function Credit({ page, course }: { page: Page; course: Course }) {
-  if (course.kind === "textbook") return <TextbookCredit page={page} course={course} />;
-  if (course.kind === "highschool") return <HighSchoolCredit page={page} />;
+/** `heading` replaces "Credits and license" (the Dutch page passes its own, marked lang="nl"; the rest stays English). */
+export function Credit({ page, course, heading }: { page: Page; course: Course; heading?: React.ReactNode }) {
+  const h = heading ?? "Credits and license";
+  if (course.kind === "textbook") return <TextbookCredit page={page} course={course} heading={h} />;
+  if (course.kind === "highschool") return <HighSchoolCredit page={page} heading={h} />;
   return (
     <footer className="credit" data-noread>
-      <h2>Credits and license</h2>
+      <h2>{h}</h2>
       <p>
         This page is a rewritten explanation based on{" "}
         <a href={page.source.url} target="_blank" rel="noopener noreferrer">
@@ -57,10 +59,10 @@ export function Credit({ page, course }: { page: Page; course: Course }) {
 
 /** Credits for a page rewritten from an openly licensed textbook (e.g. Ferreras, UCL Press, CC BY-NC 4.0): the
  *  publisher's attribution wording, the licence, and the changes made, as the licence requires. */
-function TextbookCredit({ page, course }: { page: Page; course: Course }) {
+function TextbookCredit({ page, course, heading }: { page: Page; course: Course; heading: React.ReactNode }) {
   return (
     <footer className="credit" data-noread>
-      <h2>Credits and license</h2>
+      <h2>{heading}</h2>
       <p>
         This page is a rewritten explanation based on {page.source.title} of {joinNames(course.instructors)},{" "}
         <em>{course.title}</em> ({course.publisher}, {course.term}), an open textbook licensed under{" "}
@@ -108,11 +110,11 @@ function TextbookCredit({ page, course }: { page: Page; course: Course }) {
 
 /** Credits for a High School lesson: its main source and any other readings. Sources: docs/HIGHSCHOOL-PLAN.md §2.0;
  *  OpenStax may not be used (AGENTS.md, Writing rules 10). */
-function HighSchoolCredit({ page }: { page: Page }) {
+function HighSchoolCredit({ page, heading }: { page: Page; heading: React.ReactNode }) {
   const sources = [{ title: page.source.title, url: page.source.url, location: undefined as string | undefined }, ...page.source.readings];
   return (
     <footer className="credit" data-noread>
-      <h2>Credits and license</h2>
+      <h2>{heading}</h2>
       <p>
         This High School lesson is written in our own words from:{" "}
         {sources.map((r, i) => (

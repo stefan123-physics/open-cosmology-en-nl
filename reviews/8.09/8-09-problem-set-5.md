@@ -122,3 +122,5 @@ COUNTS: errors=0 warnings=3 info=5
 - Warning 3: the 1(d) question about K is now marked "(our addition)".
 - Infos: no change.
 - `status: reviewed`.
+
+Later fix (2026-12-05, Account A): 6(b) answer label says horizontal distance.

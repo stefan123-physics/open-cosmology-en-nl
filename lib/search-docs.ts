@@ -2,6 +2,7 @@ import { getSite } from "@/lib/content";
 import { getDutch } from "@/lib/content-nl";
 import { localHref, type Lang } from "@/lib/i18n/lang";
 import { type SearchDoc } from "@/lib/search";
+import { summaryPlain } from "@/lib/summary";
 import { glossary } from "@/lib/symbols";
 import { glossaryHref, KIND_LABEL, loadGlossary } from "@/lib/glossary";
 
@@ -23,7 +24,7 @@ export function searchDocs(lang: Lang): SearchDoc[] {
           course.kind === "highschool"
             ? `High School · ${course.ocwNumber} ${course.title} · ${course.unit} ${course.block}.${p.lecture}`
             : `${course.ocwNumber} ${course.title} · ${course.unit} ${p.lecture}`,
-        summary: dutch?.bySlug.get(p.slug)?.fm.summary ?? p.summary ?? "",
+        summary: summaryPlain(dutch?.bySlug.get(p.slug)?.fm.summary ?? p.summary, dutch?.bySlug.has(p.slug) ? "nl" : "en"),
         // The lesson text is searched by the full-text index (public/pagefind, scripts/build-search.mts).
         headings: [],
         body: "",

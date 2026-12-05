@@ -1,0 +1,179 @@
+---
+translatedFrom: "21cb8126253f"
+status: reviewed
+title: "Fluïda in rust en stationaire stromingen: hydrostatica, Bernoulli en de pitotbuis"
+summary: "Bijzondere gevallen van de vergelijkingen voor een ideale vloeistof (ideal fluid). In een fluïdum (fluid) in rust wordt de vergelijking van Euler (Euler equation) $\\nabla P = -\\rho g\\hat z$: de druk (pressure) daalt lineair met de hoogte in een vloeistof met constante dichtheid (density), en exponentieel, $P_0e^{-gz/R'T}$, in een isotherme atmosfeer (isothermal atmosphere); de wet van Archimedes (Archimedes' principle) volgt hieruit. In een stationaire stroming (steady flow) verandert niets in een vast punt, dus zegt de continuïteit (continuity) dat wat een gesloten oppervlak binnenstroomt er ook weer uitstroomt, en zegt de vergelijking van Bernoulli (Bernoulli's equation) dat $v^2/2 + \\Phi + P/\\rho + U$ constant is langs de baan van elk element. Stroomlijnen (stream lines), die op één moment aan de snelheid raken, en baanlijnen (flow lines), de banen van elementen, vallen samen in een stationaire stroming. Toepassingen: een buis die nauwer wordt, waarin het snellere fluïdum een lagere druk heeft; de straal (jet) uit een gat in een tank, met snelheid $\\sqrt{2g\\Delta z}$; het stuwpunt (stagnation point), waar de druk het hoogst is; en de pitotbuis (Pitot tube), die een snelheid ten opzichte van de lucht (airspeed) meet uit de hoogte van een kolom."
+quiz:
+  - question: "Hoe hangt in een isotherme atmosfeer ($P = \\rho R'T$) de druk af van de hoogte?"
+    choices: ["Ze daalt lineair, $P_0 - \\rho gz$", "Ze daalt exponentieel, $P_0e^{-gz/R'T}$", "Ze blijft constant", "Ze daalt als $1/z^2$"]
+    explanation: "Het hydrostatisch evenwicht $dP/dz = -\\rho g$ met $\\rho = P/R'T$ geeft $dP/dz = -(g/R'T)P$, en de oplossing daarvan is een exponentiële functie met schaalhoogte $R'T/g$. De lineaire wet geldt voor een vloeistof met constante dichtheid."
+  - question: "Water stroomt stationair door een horizontale buis die nauwer wordt, van 20 cm² naar 5 cm². In het wijde deel is de snelheid 1 m/s. Hoeveel lager is de druk in het nauwe deel?"
+    choices: ["0,5 kPa", "4,5 kPa", "7,5 kPa", "8 kPa"]
+    explanation: "Continuïteit: $v_2 = v_1A_1/A_2 = 4$ m/s. Bernoulli: $P_1 - P_2 = \\tfrac12\\rho(v_2^2 - v_1^2) = \\tfrac12 \\times 1000 \\times (16 - 1) = 7500$ Pa $= 7.5$ kPa."
+  - question: "Een grote open tank heeft een klein gat 1,8 m onder het wateroppervlak. Met welke snelheid verlaat het water het gat?"
+    choices: ["Ongeveer 3,5 m/s", "Ongeveer 5,9 m/s", "Ongeveer 8,4 m/s", "Ongeveer 18 m/s"]
+    explanation: "Beide punten staan op atmosferische druk en het oppervlak beweegt nauwelijks, dus Bernoulli geeft $v = \\sqrt{2g\\Delta z} = \\sqrt{2 \\times 9.81 \\times 1.8} \\approx 5.9$ m/s, de snelheid van een steen die van 1,8 m hoogte valt."
+  - question: "Waar is de druk het hoogst in een stationaire stroming van een ideale onsamendrukbare vloeistof tegen een obstakel (zonder zwaartekracht)?"
+    choices: ["Ver stroomopwaarts", "Waar de stroming het snelst is", "In het stuwpunt, waar de snelheid nul is", "Ze is overal even groot"]
+    explanation: "Langs een stroomlijn is $\\tfrac12\\rho v^2 + P$ constant, dus de druk is het grootst waar $v = 0$: $P_o = P_\\infty + \\tfrac12\\rho v_\\infty^2$."
+flashcards:
+  - front: "Hydrostatisch evenwicht"
+    back: "Met $\\vec v = 0$ en $\\Phi = gz$ geeft de vergelijking van Euler $\\nabla P/\\rho = -g\\hat z$. Constante dichtheid: $P = P_0 - \\rho gz$. Isotherm ideaal gas: $P = P_0e^{-gz/R'T}$."
+  - front: "De vergelijking van Bernoulli voor een stationaire stroming"
+    back: "$\\frac{v^2}{2} + \\Phi + \\frac{P}{\\rho} + U = B$, constant langs de baan van elk vloeistofelement (langs een stroomlijn). Voor een onsamendrukbaar fluïdum: $\\frac{v^2}{2} + \\Phi + \\frac{P}{\\rho} = B'$."
+  - front: "Stroomlijnen en baanlijnen"
+    back: "Stroomlijnen raken op één moment overal aan de snelheid ($d\\vec x/ds \\times \\vec v = 0$) en snijden elkaar nooit. Baanlijnen zijn de banen van vloeistofelementen ($d\\vec x/dt = \\vec v$) en kunnen elkaar wel snijden. In een stationaire stroming vallen ze samen."
+  - front: "Snelheid van een straal uit een gat op een hoogte Δz onder het oppervlak van een grote tank"
+    back: "$v = \\sqrt{2g\\Delta z}$ (Torricelli), de snelheid van een lichaam dat vanuit rust over $\\Delta z$ valt, maar zijwaarts gericht."
+  - front: "Hoe meet een pitotbuis de snelheid ten opzichte van de lucht?"
+    back: "De lucht komt tot stilstand bij de opening van de buis (stuwpunt, druk $P_\\infty + \\tfrac12\\rho_av_\\infty^2$); een vloeistofkolom vergelijkt dit met de statische druk. De hydrostatica geeft $\\tfrac12\\rho_av_\\infty^2 = g(\\rho_l - \\rho_a)\\Delta h$, dus $v_\\infty^2 \\approx 2g(\\rho_l/\\rho_a)\\Delta h$."
+leadsTo:
+  - "De potentiaalstroming lost het hele snelheidsveld van een rotatievrije, onsamendrukbare stroming op en haalt de druk daarna uit de vergelijking van Euler in de vorm van Bernoulli (voor een stationaire stroming dezelfde vergelijking van Bernoulli)."
+  - "Van het hete gas in een cluster van sterrenstelsels wordt aangenomen dat het in hydrostatisch evenwicht is, met een drukgradiënt die de zwaartekracht in evenwicht houdt; zo worden röntgenmetingen van zijn dichtheid en temperatuur omgezet in de massa van de cluster."
+---
+
+Met de bewegingsvergelijkingen en behoudswetten uit [paragraaf 6.2](/courses/8-09/euler-equation-fluid-conservation) op zak gaan de aantekeningen over naar twee belangrijke bijzondere gevallen van ideale vloeistoffen: fluïda in rust en stromingen die niet met de tijd veranderen (pagina's 115–120). De figuren van de aantekeningen (een tank, een buis die nauwer wordt, stroomlijnen en baanlijnen, een pitotbuis) zijn niet overgenomen; de uitgewerkte voorbeelden en getallen zijn van onszelf.
+
+## Fluïda in rust
+
+Een **statisch** fluïdum (static fluid) heeft overal $\vec v = 0$: het is in rust, volgens pagina 115 in mechanisch evenwicht (mechanical equilibrium). De continuïteit geeft dan $\partial\rho/\partial t = 0$, dus $\rho$ en $P$ veranderen niet met de tijd. Met de zwaartekracht, $\Phi = gz$, houdt de vergelijking van Euler (6.34) alleen de druk en de potentiaal over (pagina 115):
+
+<Formula label="Hydrostatisch evenwicht" tex="\frac{\nabla P}{\rho} = -g\hat z" cite="reading1" at="Section 6.3, eq. (6.52), p. 115" />
+
+De $x$- en $y$-component zeggen dat $P$ horizontaal niet kan veranderen, dus hangt $P$ alleen van $z$ af; de vergelijking maakt dan ook $\rho$ een functie van alleen $z$, en de combinatie $(1/\rho)\,\partial P/\partial z = -g$ is op elke hoogte dezelfde (pagina 115).
+
+**Een vloeistof.** Als de dichtheid constant is, geeft integreren (pagina 115)
+
+<Formula label="Druk in een vloeistof met constante dichtheid" tex="P(z) = P_0 - \rho gz" cite="reading1" at="Section 6.3, eq. (6.53), p. 115" />
+
+dus de druk daalt gelijkmatig als je omhoog gaat, en neemt naar beneden toe met $\rho g$ per eenheid van diepte.
+
+**Een isotherme atmosfeer.** Behandel de lucht als een ideaal gas (ideal gas) met één uniforme temperatuur $T$, dus $P = \rho R'T$ (pagina 116). Dan is $\rho = P/R'T$ en
+
+<Formula label="Hydrostatica van een isotherm gas" tex="\frac{\partial P}{\partial z} = -\frac{g}{R'T}\,P" cite="reading1" at="Section 6.3, eq. (6.54), p. 116" />
+
+met een exponentieel dalende oplossing (pagina 116):
+
+<Formula label="De isotherme atmosfeer" tex="P(z) = P_0\,e^{-gz/R'T}" cite="reading1" at="Section 6.3, eq. (6.55), p. 116" />
+
+De druk daalt met een factor $e$ over de **schaalhoogte** (scale height) $R'T/g$ (die naam is van ons).
+
+<Plot variable="z" domain={[0, 20]} range={[0, 1.05]} xLabel="z (km)" yLabel="P/P₀"
+  curves={[
+    { expr: "exp(-z*1000*9.81/(287*T))", label: "isotherm gas" },
+    { expr: "(1 - z*1000*9.81/(287*T)) >= 0 ? 1 - z*1000*9.81/(287*T) : NaN", label: "constante dichtheid", dash: true }
+  ]}
+  params={{ T: { value: 250, min: 200, max: 300, step: 5, label: "T" } }}
+  caption="De druk tegen de hoogte, berekend uit (6.55) voor een isotherm ideaal gas met $R' = 287$ J/(kg K) (lucht) en $g = 9.81$ m/s², en uit (6.53) voor een fluïdum dat de dichtheid aan de grond zou houden (gestreept), dat zou ophouden bij één schaalhoogte $R'T/g$. De schuifregelaar stelt de temperatuur $T$ in kelvin in." />
+
+**De wet van Archimedes.** De opwaartse kracht van een fluïdum op een drijvend of ondergedompeld lichaam is gelijk aan het gewicht van het fluïdum dat het verplaatst (pagina 116). Ze volgt uit het resultaat voor constante dichtheid: voor een blok dat rechtop drijft met zijn onderkant op een diepte $z$ onder het oppervlak, is de extra druk op de onderkant $\rho gz$; maal de oppervlakte van de onderkant is dat $\rho g$ maal het verplaatste volume, het gewicht van het verplaatste fluïdum.
+
+De aantekeningen voegen een waarschuwing toe (pagina 116): een fluïdum waarvan de temperatuur niet uniform is, is niet in stabiel mechanisch evenwicht, omdat temperatuurverschillen **convectiestromen** (convection currents) aandrijven die het omroeren. Het isotherme voorbeeld steunde erop dat het fluïdum ideaal is en één temperatuur heeft.
+
+<WorkedExample title="De schaalhoogte van een koude atmosfeer">
+<Problem>
+Behandel de lucht als een isotherm ideaal gas bij 250 K, met $R' = 287$ J/(kg K) en $g = 9.81$ m/s². Bepaal de schaalhoogte, en de druk op 8,8 km (ongeveer de hoogte van de Mount Everest) als fractie van de waarde aan de grond.
+</Problem>
+<Step title="Schaalhoogte">
+$R'T/g = 287 \times 250/9.81 \approx 7310$ m, ongeveer 7,3 km.
+</Step>
+<Step title="Druk op 8,8 km">
+$P/P_0 = e^{-8800/7314} = e^{-1.20} \approx 0.30$. In dit model heeft de lucht op de top van de Everest minder dan een derde van de druk op zeeniveau; de echte atmosfeer is niet isotherm, dus dit is maar een ruwe schatting.
+</Step>
+</WorkedExample>
+
+## Stationaire stromingen
+
+Een **stationaire** stroming heeft $\partial\rho/\partial t = 0$, $\partial P/\partial t = 0$ en $\partial\vec v/\partial t = 0$ in elk punt $\vec r$ (pagina 116): het fluïdum beweegt, maar het patroon verandert niet. De continuïteit wordt $\nabla\cdot(\rho\vec v) = 0$, en dat zegt dat wat een gebied binnenstroomt er ook weer uitstroomt. In integraalvorm, voor elk gesloten oppervlak $S$ (pagina 116):
+
+<Formula label="Stationaire stroming: geen netto flux" tex="\oint_S d\vec S\cdot\left(\rho\vec v\right) = 0" cite="reading1" at="Section 6.3, eq. (6.56), p. 116" />
+
+Zonder expliciete tijdafhankelijkheid zegt de vergelijking van Bernoulli (6.51) dat de energie per massa-eenheid van elk element gelijk blijft terwijl het beweegt (pagina 116):
+
+<Formula label="De vergelijking van Bernoulli voor een stationaire stroming" tex="\frac{v^2}{2} + \Phi + \frac{P}{\rho} + U = B" cite="reading1" at="Section 6.3, eq. (6.57), p. 116" />
+
+waarin $B$ constant is langs de baan van elk element (en van baan tot baan kan verschillen). Meestal is $\Phi = gz$.
+
+Voor een **stationaire onsamendrukbare** stroming (steady incompressible flow) geldt $\nabla\cdot\vec v = 0$ en is $U$ constant (pagina 116). De continuïteit geeft dan $\vec v\cdot\nabla\rho = 0$, dus de dichtheid verandert niet langs de stroming; de aantekeningen schrijven $\nabla\rho = 0$ en nemen haar overal constant. Als je de constante $U$ in de constante opneemt, wordt de vergelijking van Bernoulli (pagina 116)
+
+<Formula label="Bernoulli voor een stationaire onsamendrukbare stroming" tex="\frac{v^2}{2} + \Phi + \frac{P}{\rho} = B'" cite="reading1" at="Section 6.3, eq. (6.58), p. 116" />
+
+**Een buis die nauwer wordt.** Water op kamertemperatuur is vrijwel onsamendrukbaar (pagina 117). Laat het door een horizontale buis stromen die nauwer wordt, van oppervlakte $A_1$ naar $A_2$; met beide uiteinden op bijna dezelfde hoogte valt de term $gz$ weg. Over elke doorsnede mag je de snelheid uniform en langs de buis gericht nemen, en Bernoulli verbindt de twee uiteinden (pagina 117):
+
+<Formula label="Bernoulli tussen de uiteinden van de buis" tex="\frac{\rho v_1^2}{2} + P_1 = \frac{\rho v_2^2}{2} + P_2" cite="reading1" at="Section 6.3, eq. (6.59), p. 117" />
+
+De continuïteit over een oppervlak dat begrensd wordt door de wand van de buis en de twee doorsneden zegt dat het volume dat per seconde binnenkomt, er per seconde ook uitgaat, $A_1v_1 = A_2v_2$. Elimineer $v_1$ (pagina 117):
+
+<Formula label="Drukval in een buis die nauwer wordt" tex="P_1 = P_2 + \frac{1}{2}\rho v_2^2\left(1 - \left(\frac{A_2}{A_1}\right)^2\right)" cite="reading1" at="Section 6.3, eq. (6.60), p. 117" />
+
+Met $A_1 > A_2$ versnelt het fluïdum in het nauwe deel, $v_2 > v_1$, en is zijn druk daar lager, $P_1 > P_2$ (pagina 117). Het drukverschil is wat het fluïdum de vernauwing in versnelt.
+
+**Een straal uit een tank.** Een tank is gevuld tot hoogte $z_1$ en heeft een klein gat op hoogte $z_2 < z_1$ (pagina 117). Als de tank veel wijder is dan het gat, beweegt het oppervlak nauwelijks, $v_1 \approx 0$, en luidt Bernoulli tussen het oppervlak en de straal (pagina 117)
+
+<Formula label="Bernoulli van het oppervlak naar het gat" tex="\frac{1}{2}\rho v_2^2 + P_2 + \rho gz_2 = P_1 + \rho gz_1" cite="reading1" at="Section 6.3, eq. (6.61), p. 117" />
+
+Het oppervlak en de straal staan allebei in open verbinding met de lucht, $P_1 = P_2 = P_{\text{atm}}$, dus (pagina 117)
+
+<Formula label="Snelheid van de straal" tex="v_2 = \sqrt{2g\left(z_1 - z_2\right)}" cite="reading1" at="Section 6.3, eq. (6.62), p. 117" />
+
+de snelheid die een lichaam krijgt als het vanuit rust over $z_1 - z_2$ valt, maar zijwaarts gericht in plaats van naar beneden.
+
+## Stroomlijnen en baanlijnen
+
+Twee beelden van een stroming komen veel voor (pagina's 118–119). **Stroomlijnen** worden op één moment getekend, overal rakend aan de snelheid. Met $s$ als afstand langs de lijn (pagina 118),
+
+<Formula label="Definitie van een stroomlijn" tex="\frac{d\vec x(s)}{ds}\times\vec v = 0" cite="reading1" at="Section 6.3, eq. (6.63), p. 118" />
+
+Ze snijden elkaar nooit, omdat elk punt maar één snelheid heeft. Werk je het uitproduct (cross product) uit, dan is de $z$-component $v_y\,dx/ds - v_x\,dy/ds = 0$, en zo ook voor de andere, wat geeft (pagina 118)
+
+<Formula label="Stroomlijnen als verhoudingen" tex="\frac{dy}{dx} = \frac{v_y}{v_x}, \qquad \frac{dz}{dx} = \frac{v_z}{v_x} \qquad \left(\text{of}\ \frac{dz}{dy} = \frac{v_z}{v_y}\right)" cite="reading1" at="Section 6.3, eq. (6.64), p. 118" />
+
+geldig waar $x$ de plaats van $s$ kan innemen als parameter langs de kromme. **Baanlijnen** zijn de werkelijke banen van vloeistofelementen (pagina 118):
+
+<Formula label="Definitie van een baanlijn" tex="\frac{d\vec x}{dt} = \vec v(\vec x, t)" cite="reading1" at="Section 6.3, eq. (6.65), p. 118" />
+
+Ze hangen van de tijd af en kunnen elkaar snijden: een element dat later door een punt gaat, kan een andere baan volgen dan een element dat er eerder doorheen ging.
+
+In een **stationaire** stroming vallen de twee samen (pagina's 118–119). De vergelijkingen van de baanlijn $dx/dt = v_x$, $dy/dt = v_y$ hebben rechterleden die niet van de tijd afhangen, dus als je ze op elkaar deelt, valt $t$ weg en krijg je $dy/dx = v_y/v_x$, de vergelijking van de stroomlijn; omgekeerd geldt, met $s = t$ als parameter op een stroomlijn, $d\vec x/dt \times \vec v = \vec v\times\vec v = 0$. Dus in een stationaire stroming is de constante van Bernoulli (6.57), die constant is langs de banen van elementen, ook constant langs stroomlijnen; de aantekeningen schrijven de vergelijking daar opnieuw op als (6.66) (pagina 119).
+
+## Stuwpunten en de pitotbuis
+
+Laat een bijna uniforme stationaire stroming van een ideale onsamendrukbare vloeistof tegen een wand stromen (pagina 119). Bij de wand moet de stroming afbuigen langs de wand, en vaak gaat een deel de ene kant op en een deel de andere. Daartussen ligt een **stuwpunt** $o$ waar $v_o = 0$. Op de stroomlijn die daar eindigt, geeft Bernoulli (zonder zwaartekracht) $P_o = P_\infty + \tfrac12\rho v_\infty^2$, met $v_\infty$ en $P_\infty$ de snelheid en de druk ver stroomopwaarts. Het stuwpunt heeft de **hoogste druk** van de hele stroming: alle energie is daar druk, niets is kinetisch (pagina 119).
+
+Een **pitotbuis** gebruikt dit om een snelheid te meten, bijvoorbeeld bij vliegtuigen (pagina's 119–120). Lucht met dichtheid $\rho_a$ stroomt langs een opening die stroomopwaarts gericht is; achter de opening is de buis naar beneden gebogen tot een U met een vloeistof met dichtheid $\rho_l$, waarvan de andere poot via een zijopening $s$ in verbinding staat met de bewegende lucht, waar de lucht met de snelheid van de vrije stroming (free-stream speed) langsstroomt. De lucht in de buis is in rust, dus de opening $o$ is een stuwpunt. De aantekeningen vergelijken vier punten (pagina 120): ver stroomopwaarts, het stuwpunt $o$, het punt $s$ vlak bij het vloeistofoppervlak in de open poot, en de bovenkant $m$ van de vloeistof in de poot die met $o$ verbonden is. Neem $s$ een diepte $z_o + z_s$ onder $o$ en $m$ nog eens $\Delta h$ onder $s$. Bernoulli op de stroomlijn naar $o$ geeft $P_o$; Bernoulli van ver stroomopwaarts naar $s$, waar de snelheid dezelfde is, laat alleen een hoogteterm van hydrostatische vorm over; en de hydrostatica (hydrostatics) in de stilstaande lucht van de buis en in de vloeistof geeft $P_m$ op twee manieren (pagina 120):
+
+<Formula label="Drukken in de pitotbuis" tex="P_o = P_\infty + \tfrac{1}{2}\rho_av_\infty^2, \qquad P_s = P_\infty + \rho_ag\left(z_o + z_s\right), \qquad P_m = P_o + \rho_ag\left(z_o + z_s + \Delta h\right) = P_s + \rho_lg\,\Delta h" cite="reading1" at="Section 6.3, unnumbered, p. 120" />
+
+[De aantekeningen drukken de tweede regel af als $P_\infty + \tfrac12\rho_ag(z_o + z_s)$. De helft hoort alleen bij de kinetische term: met gelijke snelheden ver stroomopwaarts en in $s$ geeft Bernoulli de volle $\rho_ag(z_o + z_s)$, en alleen zonder de helft vallen de luchttermen weg en krijg je (6.67).] Stel je de twee uitdrukkingen voor $P_o - P_s$ aan elkaar gelijk, dan valt elke druk weg (pagina 120):
+
+<Formula label="Pitotbuis: snelheid en hoogte van de kolom" tex="\frac{1}{2}\rho_av_\infty^2 = g\left(\rho_l - \rho_a\right)\Delta h" cite="reading1" at="Section 6.3, eq. (6.67), p. 120" />
+
+of, omdat de vloeistof veel dichter is dan lucht (pagina 120),
+
+<Formula label="Snelheid ten opzichte van de lucht uit een pitotbuis" tex="v_\infty^2 = 2g\left(\frac{\rho_l}{\rho_a} - 1\right)\Delta h \approx 2g\,\frac{\rho_l}{\rho_a}\,\Delta h" cite="reading1" at="Section 6.3, eq. (6.68), p. 120" />
+
+Als je de verhouding van de dichtheden kent, geeft één gemeten hoogteverschil $\Delta h$ de snelheid ten opzichte van de lucht.
+
+<WorkedExample title="Een pitotbuis in een windtunnel">
+<Problem>
+Een pitotbuis gevuld met water ($\rho_l = 1000$ kg/m³) staat in de luchtstroom van een windtunnel (wind tunnel), met $\rho_a = 1.2$ kg/m³, en geeft een hoogteverschil van 10 cm. Bepaal de snelheid van de lucht, met en zonder de benadering in (6.68).
+</Problem>
+<Step title="Exacte vorm">
+$\rho_l/\rho_a = 833.3$, dus $v_\infty^2 = 2 \times 9.81 \times (833.3 - 1) \times 0.10 \approx 1633$ m²/s² en $v_\infty \approx 40.4$ m/s, ongeveer 145 km/h.
+</Step>
+<Step title="Benaderde vorm">
+Laat de 1 weg: $v_\infty^2 \approx 2 \times 9.81 \times 833.3 \times 0.10 \approx 1635$ m²/s², $v_\infty \approx 40.4$ m/s. De correctie is één deel op ongeveer 830 in $v^2$ (de helft daarvan in $v$), onzichtbaar bij deze nauwkeurigheid.
+</Step>
+</WorkedExample>
+
+<Callout kind="cosmology" title="Hydrostatisch evenwicht in een cluster van sterrenstelsels">
+Hetzelfde evenwicht $\nabla P = -\rho\nabla\Phi$, met de gravitatiepotentiaal (gravitational potential) van de hele cluster als $\Phi$, wordt in *Fundamentals of Dark Matter* van Ferreras aangenomen voor het hete röntgengas (X-ray gas) in [clusters van sterrenstelsels](/courses/fundamentals-of-dark-matter/galaxy-clusters). Als je de dichtheid en de temperatuur van het gas meet, krijg je de massa binnen elke straal, veel meer dan het gas en de sterrenstelsels leveren: een aanwijzing voor donkere materie (dark matter).
+</Callout>
+
+## Samenvatting
+
+- **Fluïda in rust** ($\vec v = 0$): $\nabla P/\rho = -g\hat z$. Constante dichtheid geeft $P = P_0 - \rho gz$; een isotherm ideaal gas geeft $P = P_0e^{-gz/R'T}$. De wet van Archimedes volgt hieruit, en een niet-uniforme temperatuur drijft convectie aan.
+- **Stationaire stromingen** (geen $\partial/\partial t$): $\oint d\vec S\cdot(\rho\vec v) = 0$, en $v^2/2 + \Phi + P/\rho + U = B$ langs elke baan; voor een onsamendrukbare stroming $v^2/2 + \Phi + P/\rho = B'$.
+- Een buis die nauwer wordt: $A_1v_1 = A_2v_2$, en het snellere fluïdum heeft een lagere druk, $P_1 - P_2 = \tfrac12\rho v_2^2(1 - (A_2/A_1)^2)$. Een straal uit een tank vertrekt met $\sqrt{2g(z_1 - z_2)}$.
+- **Stroomlijnen** (op één moment rakend aan $\vec v$) en **baanlijnen** (banen van elementen) vallen samen in een stationaire stroming.
+- Het **stuwpunt** heeft de hoogste druk, $P_\infty + \tfrac12\rho v_\infty^2$; de **pitotbuis** zet die om in een snelheid, $v_\infty^2 \approx 2g(\rho_l/\rho_a)\Delta h$.

@@ -76,3 +76,5 @@ Slip remarks verified:
 4. Fixed: the introduction says the notes write the angle variables as ω_i and the page uses w_i.
 5. Fixed: the introduction states the point of Fig. 5.3 (centre versus focus) in words.
 6. Fixed: "exactly an inverse-cube term" is softened to apply to slowly moving planets, and the reason for holding h fixed is given in one sentence.
+
+Later fix (2026-12-05, Account A): intro says a 1/r potential, not a 1/r force.

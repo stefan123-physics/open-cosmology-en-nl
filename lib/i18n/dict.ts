@@ -17,6 +17,16 @@ export function localUnit(unit: string, lang: Lang): string {
   return key in t ? t[key] : unit;
 }
 
+/** A syllabus or chapter label from _course.json in the page's language: "Chapter I" / "Hoofdstuk I", "Unit 2" / "Deel 2".
+ *  Only the first word is translated; a label whose first word has no entry stays as it is. */
+export function localLabel(label: string, lang: Lang): string {
+  if (lang === "en") return label;
+  const [first, ...rest] = label.split(" ");
+  const key = `label.${first}` as keyof Dict;
+  const t = dictionary(lang);
+  return key in t ? [t[key], ...rest].join(" ") : label;
+}
+
 /** "Year II" / "Jaar II", or the High School's name for year 0 (lib/roman.ts yearName in English). */
 export function localYearName(n: number, lang: Lang): string {
   const t = dictionary(lang);

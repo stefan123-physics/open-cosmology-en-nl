@@ -1,0 +1,1104 @@
+---
+translatedFrom: "ebec9d169d88"
+status: reviewed
+title: "Opgavenset 5: genererende functies, Poissonhaakjes, de Laplace-Runge-Lenzvector, een exponentiële potentiaal en een projectiel"
+summary: "Zes opgaven over de mechanica van Hamilton (Hamiltonian mechanics). Zoek genererende functies (generating functions) bij gegeven kanonieke transformaties (canonical transformations), waaronder een ijktransformatie (gauge transformation) van de elektromagnetische potentialen (electromagnetic potentials). Toets een complexe transformatie van de harmonische oscillator (harmonic oscillator) met Poissonhaakjes (Poisson brackets) en los de oscillator op in de nieuwe variabelen. Laat zien dat twee gegeven grootheden bewegingsconstanten (constants of the motion) zijn. Bereken de Poissonhaakjes van het impulsmoment (angular momentum) en bewijs dat de Laplace-Runge-Lenzvector (Laplace-Runge-Lenz vector) van het Keplerprobleem (Kepler problem) behouden is. Zoek een genererende functie die een deeltje in een exponentiële potentiaal (exponential potential) de nieuwe hamiltoniaan (Hamiltonian) $P^2$ geeft, en bepaal daarmee de beweging. Los de beweging van een projectiel (projectile) op met de methode van Hamilton en Jacobi (Hamilton-Jacobi method)."
+---
+
+Deze set oefent de vier lessen over de eerste paragrafen van hoofdstuk 4 van de aantekeningen: [kanonieke transformaties en hun genererende functies](/courses/8-09/canonical-transformations-generating-functions) (paragraaf 4.1), [Poissonhaakjes en de symplectische voorwaarde](/courses/8-09/poisson-brackets-symplectic-condition) (paragraaf 4.2), [bewegingsvergelijkingen, behoudswetten en infinitesimale kanonieke transformaties](/courses/8-09/hamiltonian-generators-conservation-laws) (paragraaf 4.3) en [de vergelijking van Hamilton en Jacobi](/courses/8-09/hamilton-jacobi-equation) (paragraaf 4.4). Opgave 4 raakt ook aan het Keplerprobleem van [paragraaf 4.5](/courses/8-09/kepler-problem-hamilton-jacobi). De opgaven volgen Problem Set 5 van MIT, in onze eigen woorden en in de volgorde van MIT. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van onszelf. Zoals het blad over de laatste opgave zegt, past die de methode van Hamilton en Jacobi toe op een beweging waarvan je de uitkomst al kent, en daardoor is ze een goede toets van de methode.
+
+Een paar dingen om te weten over de bron. Het blad heeft gedrukte paginanummers; de opgaven staan op pagina's 2 tot en met 4 en worden hieronder aangehaald als "p. 2" enzovoort. De aantekeningen worden aangehaald met hun gedrukte pagina en hun vergelijkingsnummer. Het blad heeft geen figuren. Het verwijst naar een leerboek over mechanica in de Opgaven 1, 2 en 4 en in de titel van Opgave 6; die verwijzingen zijn weggelaten, omdat elke opgave ook zonder die verwijzingen volledig gegeven is. Het blad schrijft een Poissonhaakje met rechte haken, $[u, v]$; hier staat het met accolades, $\{u, v\}$, zoals in de aantekeningen en de lessen. De twee betekenen hetzelfde.
+
+Sommige keuzes zijn van ons, elk gemarkeerd waar ze staan:
+
+- in Opgave 1 gaan de vakken uit van één vrijheidsgraad (degree of freedom), en in onderdeel (d) één dimensie, worden de genererende functies getypt zonder toegevoegde constante, en neemt onderdeel (c) $q > 0$ en $p > 0$;
+- in Opgave 2 het teken van de constante $a$ (het positieve), en het schrijven van $q(t)$ en $p(t)$ met de waarden $q_0$ en $p_0$ bij $t = 0$;
+- in Opgave 5 het teken van de nieuwe impuls (momentum), $P > 0$, de functie van $P$ die de genererende functie vrij laat (zo vastgelegd dat $F_2 = 0$ in het keerpunt), en het schrijven van de beweging met $P$ en het tijdstip $t_0$ waarop het deeltje omkeert;
+- in Opgave 6 de assen ($x$ horizontaal, $y$ omhoog, allebei vanaf het lanceerpunt), de verdeling van de punten over drie onderdelen, en de getallen in onderdeel (b).
+
+Sommige vakken zijn onze toevoegingen, elk gemarkeerd waar ze staan: de genererende functie voor één voorbeeld in Opgave 1(c), één haakje onderweg in Opgave 3, drie voorbeeldcomponenten in Opgave 4(a), het haakje $\{p_1, H\}$ in Opgave 4(b), de richting en grootte van de Laplace-Runge-Lenzvector bij een elliptische baan (orbit) in Opgave 4(c), de impuls $\partial F_2/\partial x$ in Opgave 5(a), de scheidingsconstante (separation constant) in Opgave 6(a), de worpafstand (range) van een projectiel in Opgave 6(b), en elk keuzevak.
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier. Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie (tolerance) die ernaast staat, in de eenheid die de vraag noemt. Een formulevak neemt gewone tekst aan, bijvoorbeeld `q0*cos(omega*t)`, en accepteert elke juiste schrijfwijze van het antwoord. Het behandelt zijn letters als onafhankelijk, dus elke vraag zegt welke letters je typt: bijvoorbeeld `omega` voor $\omega$, `mu` voor $\mu$, `theta` voor $\theta$, `v0` voor $v_0$, `x1` voor $x_1$. Typ `exp(x)` voor $e^x$, `log` voor de natuurlijke logaritme (natural logarithm), en `asinh`, `cosh`, `tanh` voor de hyperbolische functies (hyperbolic functions).
+
+Geef een getalantwoord in 3 significante cijfers (significant figures) en reken in tussenstappen met 4; een antwoord met maar 2 significante cijfers wordt misschien geaccepteerd, misschien niet. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+De punten per opgave zijn die van MIT; hun verdeling over de onderdelen van de Opgaven 1, 2, 4 en 5 is ook van MIT. Opgave 6 is op het blad één vraag; haar verdeling in drie onderdelen is van ons. In een aantal onderdelen moet je iets laten zien. Die onderdelen hebben geen vak, of alleen een klein vak: open de uitwerking en beoordeel jezelf. Kom je vast te zitten, open dan de hints één voor één. Elk onderdeel eindigt met de volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De afspraken zijn die van de aantekeningen en de lessen. Het Poissonhaakje is
+
+<Formula label="Het Poissonhaakje" tex="\{u, v\} = \sum_i\left(\frac{\partial u}{\partial q_i}\frac{\partial v}{\partial p_i} - \frac{\partial v}{\partial q_i}\frac{\partial u}{\partial p_i}\right)" cite="reading1" at="Section 4.2, eq. (4.43), p. 66" />
+
+zodat $\{q_i, p_j\} = \delta_{ij}$. Een genererende functie van het tweede type, $F_2(q, P, t)$, geeft de transformatie via
+
+<Formula label="De regels van een genererende functie van type 2" tex="p_i = \frac{\partial F_2}{\partial q_i}, \qquad Q_i = \frac{\partial F_2}{\partial P_i}, \qquad K = H + \frac{\partial F_2}{\partial t}" cite="reading1" at="Section 4.1, eq. (4.25), p. 63" />
+
+en de andere drie typen via de regels in de tabel van de aantekeningen (pagina 64) en van de [les](/courses/8-09/canonical-transformations-generating-functions). Een punt boven een symbool betekent $d/dt$.
+
+## Opgave 1
+
+<Exercise id="p1" title="Kanonieke transformaties" points={12} mit="Problem 1">
+
+Deze opgave oefent transformaties van $(q, p)$ naar $(Q, P)$ en de vier typen genererende functie: $F_1(q, Q, t)$, $F_2(q, P, t)$, $F_3(p, Q, t)$ en $F_4(p, P, t)$. De regels voor $F_1$, die onderdeel (b) en onderdeel (c) nodig hebben, zijn
+
+<Formula label="De regels van een genererende functie van type 1" tex="p_i = \frac{\partial F_1}{\partial q_i}, \qquad P_i = -\frac{\partial F_1}{\partial Q_i}, \qquad K = H + \frac{\partial F_1}{\partial t}" cite="reading1" at="Section 4.1, eq. (4.13), p. 62" />
+
+(Vergelijking (4.13) van de aantekeningen drukt in de eerste regel $\partial F_1/\partial Q_i$ af, een drukfout; de tabel op pagina 64 heeft $\partial F_1/\partial q_i$.)
+
+en voor $F_3$ zijn ze $q_i = -\partial F_3/\partial p_i$, $P_i = -\partial F_3/\partial Q_i$ (aantekeningen, tabel op pagina 64).
+
+<Part label="a" points={2}>
+
+Zoek twee genererende functies, van twee verschillende typen, voor de identieke transformatie (identity transformation), $Q_i = q_i$ en $P_i = p_i$. Het vak vraagt naar die van type 3, $F_3(p, Q)$, bij één vrijheidsgraad, getypt met `p` en `Q`.
+
+<Hint>
+
+Een genererende functie moet afhangen van één oude en één nieuwe variabele die onafhankelijk van elkaar zijn. Is $Q$ bij de identieke transformatie onafhankelijk van $q$?
+
+</Hint>
+
+<Hint>
+
+De functie van type 2 staat in de tabel van de aantekeningen. Probeer voor type 3 een product van $p$ en $Q$ en leg het teken vast met $q = -\partial F_3/\partial p$.
+
+</Hint>
+
+<Answer id="p1a-f3" label="$F_3(p, Q) =$" expr="-p*Q"
+  vars={{ p: [0.5, 2], Q: [0.5, 2] }}
+  mistakes={[
+    { expr: "p*Q", hint: "Met F₃ = pQ geven de regels q = −∂F₃/∂p en P = −∂F₃/∂Q de uitkomst Q = −q en P = −p: een tekenwisseling van allebei, niet de identieke transformatie." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bij de identieke transformatie is $Q = q$ en $P = p$, dus een paar $(q, Q)$ of $(p, P)$ is niet onafhankelijk en kan niet de variabelen van een genererende functie zijn. Dat sluit $F_1(q, Q)$ en $F_4(p, P)$ uit en laat $F_2(q, P)$ en $F_3(p, Q)$ over.
+
+<Step title="Type 2">
+
+Neem $F_2 = \sum_i q_i P_i$. Dan is $p_i = \partial F_2/\partial q_i = P_i$ en $Q_i = \partial F_2/\partial P_i = q_i$, en $K = H$. Dit is het eenvoudigste geval in de tabel van de aantekeningen.
+
+</Step>
+
+<Step title="Type 3">
+
+Neem
+
+<Formula label="Opgave 1(a): een identieke transformatie van type 3" tex="F_3(p, Q) = -\sum_i p_i Q_i" cite="mit" at="Problem 1(a), p. 2 (our own solution)" />
+
+Dan is $q_i = -\partial F_3/\partial p_i = Q_i$ en $P_i = -\partial F_3/\partial Q_i = p_i$. Het eenvoudigste geval van de tabel, $F_3 = p_iQ_i$, geeft in plaats daarvan $Q = -q$ en $P = -p$; het minteken maakt er de identieke transformatie van.
+
+</Step>
+
+<Step title="Controle">
+
+Geen van beide functies hangt van de tijd af, dus allebei geven ze $K = H$, zoals het bij de identieke transformatie hoort. Een poging met de uitgesloten typen bevestigt het idee: $F_1(q, Q)$ zou vereisen dat $p = \partial F_1/\partial q$ alleen een functie van $q$ en $Q = q$ is, en dat kan niet voor elke $p$ gelden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={2}>
+
+Zoek een genererende functie $F_1(q, Q, t)$ voor de transformatie
+
+<Formula label="Opgave 1(b): de transformatie" tex="Q = \frac{p}{t}, \qquad P = -q\,t" cite="mit" at="Problem 1(b), p. 2" />
+
+Typ haar met `q`, `Q` en `t`.
+
+<Hint>
+
+Schrijf $p$ uit in $q$, $Q$ en $t$, en integreer $p = \partial F_1/\partial q$ naar $q$. De integratieconstante (constant of integration) mag van $Q$ en $t$ afhangen.
+
+</Hint>
+
+<Answer id="p1b-f1" label="$F_1(q, Q, t) =$" expr="q*Q*t"
+  vars={{ q: [0.5, 2], Q: [0.5, 2], t: [0.5, 2] }}
+  mistakes={[
+    { expr: "-q*Q*t", hint: "Controleer het teken met p = ∂F₁/∂q: dit geeft p = −Qt, maar Q = p/t betekent p = +Qt." },
+    { expr: "q*Q/t", hint: "Dit geeft p = ∂F₁/∂q = Q/t, dus Q = pt, niet p/t." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Los de eerste betrekking op naar $p$, integreer naar $q$, en leg met de tweede betrekking vast wat de integratie vrij laat.
+
+<Step title="Integreren">
+
+$p = Qt$, dus $F_1 = qQt + g(Q, t)$ met een functie $g$. Dan is $P = -\partial F_1/\partial Q = -qt - \partial g/\partial Q$, en dat is alleen gelijk aan $-qt$ als $\partial g/\partial Q = 0$. Een functie van alleen $t$ verandert niets aan de transformatie, dus neem $g = 0$:
+
+<Formula label="Opgave 1(b): de genererende functie" tex="F_1(q, Q, t) = q\,Q\,t" cite="mit" at="Problem 1(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Poissonhaakjes geven een onafhankelijke toets: $\{Q, P\} = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q} = 0 - \frac{1}{t}(-t) = 1$. De functie hangt van de tijd af, dus de nieuwe hamiltoniaan is $K = H + \partial F_1/\partial t = H + qQ = H - QP/t$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Voor welke waarden van de vier constanten $k$, $\ell$, $m$, $n$ bestaat er een genererende functie $F_1(q, Q)$ voor de transformatie hieronder?
+
+<Formula label="Opgave 1(c): de transformatie" tex="Q = q^k p^\ell, \qquad P = q^m p^n" cite="mit" at="Problem 1(c), p. 2" />
+
+Neem $q > 0$ en $p > 0$ (onze keuze). Geef $\ell$, $m$ en $n$ uitgedrukt in $k$ (typ `k`), en zeg welke waarde van $k$ uitgesloten moet worden. Zoek daarna (onze toevoeging) $F_1(q, Q)$ voor $k = 3$, getypt met `q` en `Q`.
+
+<Hint>
+
+De transformatie bevat geen tijd, dus ze is kanoniek precies als $\{Q, P\} = 1$. Werk het haakje uit: het is een getal maal een macht van $q$ maal een macht van $p$.
+
+</Hint>
+
+<Hint>
+
+Het haakje is alleen voor alle $q$ en $p$ gelijk aan 1 als beide machten nul zijn en het getal 1 is. Dat geeft drie voorwaarden voor vier constanten. Vraag je daarna af wanneer $q$ en $Q$ onafhankelijk zijn, zoals $F_1(q, Q)$ nodig heeft.
+
+</Hint>
+
+<Hint>
+
+Los voor $k = 3$ de betrekking $Q = q^3p^2$ op naar $p$ en integreer $p = \partial F_1/\partial q$ naar $q$.
+
+</Hint>
+
+<Answer id="p1c-l" label="$\ell =$" expr="k-1" vars={{ k: [2, 4] }} />
+
+<Answer id="p1c-m" label="$m =$" expr="1-k" vars={{ k: [2, 4] }} />
+
+<Answer id="p1c-n" label="$n =$" expr="2-k" vars={{ k: [2, 4] }} />
+
+<Answer id="p1c-excluded" label="De waarde van $k$ die uitgesloten moet worden:" choices={["k = 0", "k = 2", "k = 1", "geen: elke k werkt"]} answer={2} />
+
+<Answer id="p1c-k3" label="Voor $k = 3$ is $F_1(q, Q) =$" expr="-2*sqrt(Q/q)"
+  vars={{ q: [0.5, 2], Q: [0.5, 2] }}
+  mistakes={[
+    { expr: "2*sqrt(Q/q)", hint: "Dit geeft p = ∂F₁/∂q = −√Q q^(−3/2), en dat is negatief; uit Q = q³p² met p > 0 volgt p = +√Q q^(−3/2)." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Gebruik de toets met Poissonhaakjes voor een kanonieke transformatie, en daarna de voorwaarde dat $F_1$ onafhankelijke $q$ en $Q$ nodig heeft.
+
+<Step title="Het haakje">
+
+<Formula label="Opgave 1(c): het haakje" tex="\{Q, P\} = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q} = (kn - \ell m)\,q^{k+m-1}\,p^{\ell+n-1}" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+De toets van de aantekeningen (vergelijking (4.52), pagina 66) eist $\{Q, P\} = 1$ in elk punt, dus $k + m = 1$, $\ell + n = 1$ en $kn - \ell m = 1$. Vul de eerste twee in de derde in: $k(1 - \ell) - \ell(1 - k) = k - \ell = 1$. Dus
+
+<Formula label="Opgave 1(c): de exponenten" tex="\ell = k - 1, \qquad m = 1 - k, \qquad n = 2 - k" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Welke $k$">
+
+$F_1(q, Q)$ heeft onafhankelijke $q$ en $Q$ nodig, dat wil zeggen: $Q$ moet van $p$ afhangen, $\ell \neq 0$. Dus $k = 1$ valt af. Daar is de transformatie $Q = q$, $P = p$, de identieke transformatie, en onderdeel (a) liet zien dat die geen $F_1$ heeft. Elke andere $k$ werkt.
+
+</Step>
+
+<Step title="De genererende functie">
+
+Voor elke $k \neq 1$ is $p = (Q q^{-k})^{1/(k-1)}$, en integreren naar $q$ geeft $F_1 = (1 - k)(Q/q)^{1/(k-1)}$ (er is geen toegevoegde functie van $Q$ nodig: controleer $P = -\partial F_1/\partial Q$). Voor $k = 2$ is dit $F_1 = -Q/q$, het voorbeeld van de vergelijkingen (4.15)–(4.17) in de aantekeningen (pagina 62). Voor $k = 3$:
+
+<Formula label="Opgave 1(c): ons voorbeeld" tex="Q = q^3p^2, \quad P = q^{-2}p^{-1}, \qquad F_1(q, Q) = -2\sqrt{\frac{Q}{q}}" cite="mit" at="Problem 1(c), p. 2 (our own example)" />
+
+</Step>
+
+<Step title="Controle">
+
+Voor $k = 3$: $p = \partial F_1/\partial q = \sqrt{Q}\,q^{-3/2}$, dus $p^2 = Q/q^3$, en dat is $Q = q^3p^2$. En $P = -\partial F_1/\partial Q = 1/\sqrt{Qq} = 1/(q^2 p)$, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Een deeltje met lading (charge) $q$ en massa $m$ beweegt in een elektromagnetisch veld (electromagnetic field). (In dit onderdeel is $q$ de lading; de coördinaten zijn $x_i$ en de impulsen $p_i$, kanoniek.) Zijn hamiltoniaan is
+
+<Formula label="Opgave 1(d): een lading in een veld" tex="H = \frac{1}{2m}\left(\vec p - q\vec A\right)^2 + q\phi" cite="mit" at="Problem 1(d), p. 2, eq. (1)" />
+
+met de vectorpotentiaal (vector potential) $\vec A(\vec x, t)$ en de scalaire potentiaal (scalar potential) $\phi(\vec x, t)$. Een ijktransformatie verandert de potentialen met een functie $f(\vec x, t)$,
+
+<Formula label="Opgave 1(d): de ijktransformatie" tex="\vec A \to \vec A\,' = \vec A + \vec\nabla f(\vec x, t), \qquad \phi \to \phi' = \phi - \frac{\partial f(\vec x, t)}{\partial t}" cite="mit" at="Problem 1(d), p. 2" />
+
+terwijl $\vec p - q\vec A$ hetzelfde blijft. Laat zien dat de bijbehorende verandering van de coördinaten en impulsen een kanonieke transformatie is, en zoek er een genererende functie $F_2(\vec x, \vec P, t)$ voor. Geef haar in het vak in één dimensie, getypt met `x`, `P`, `q` en `f` (voor $f(x, t)$). Zeg daarna (onze toevoeging) wat de nieuwe hamiltoniaan $K$ is.
+
+<Hint>
+
+De coördinaten veranderen niet. Wat moet de nieuwe impuls $\vec P$ zijn, als $\vec P - q\vec A\,' = \vec p - q\vec A$?
+
+</Hint>
+
+<Hint>
+
+Begin bij de identieke transformatie $F_2 = \vec x\cdot\vec P$ en tel er een functie van $\vec x$ en $t$ bij op die de impuls over de juiste hoeveelheid verschuift. Bepaal daarna $K = H + \partial F_2/\partial t$.
+
+</Hint>
+
+<Answer id="p1d-f2" label="In één dimensie is $F_2(x, P, t) =$" expr="x*P - q*f"
+  vars={{ x: [0.5, 2], P: [0.5, 2], q: [0.5, 2], f: [0.5, 2] }}
+  mistakes={[
+    { expr: "x*P + q*f", hint: "Dit geeft p = ∂F₂/∂x = P + q ∂f/∂x, dus P = p − q ∂f/∂x: de impuls verschuift de verkeerde kant op, en P − qA′ zou verschillen van p − qA." },
+    { expr: "x*P", hint: "Dit is de identieke transformatie, P = p. Dan is P − qA′ = p − qA − q∇f, en dat is niet hetzelfde als p − qA." }
+  ]} />
+
+<Answer id="p1d-k" label="De nieuwe hamiltoniaan $K$ is:" choices={["(P − qA′)²/2m + qφ′", "H zelf, met ongewijzigde waarde", "(P − qA)²/2m + qφ", "(P − qA′)²/2m + qφ"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Houd de coördinaten, verschuif de impuls over $q\vec\nabla f$, en zoek de genererende functie die dat doet. Een transformatie met een genererende functie is kanoniek.
+
+<Step title="De transformatie">
+
+De coördinaten veranderen niet. Uit $\vec P - q\vec A\,' = \vec p - q\vec A$ volgt de nieuwe impuls $\vec P = \vec p + q\vec\nabla f$. De toets van de aantekeningen bevestigt dat de transformatie kanoniek is: de coördinaten houden hun haakjes; $\{x_i, P_j\} = \delta_{ij}$, omdat de extra term alleen van de coördinaten afhangt; en $\{P_i, P_j\}$ is $q$ maal de tweede afgeleide van $f$ naar $x_i$ en $x_j$, genomen in de twee volgorden en van elkaar afgetrokken, en dat is nul.
+
+</Step>
+
+<Step title="De genererende functie">
+
+<Formula label="Opgave 1(d): de genererende functie" tex="F_2(\vec x, \vec P, t) = \vec x\cdot\vec P - q\,f(\vec x, t)" cite="mit" at="Problem 1(d), p. 2 (our own solution)" />
+
+Dan is $p_i = \partial F_2/\partial x_i = P_i - q\,\partial f/\partial x_i$, en $\partial F_2/\partial P_i = x_i$ zegt dat de coördinaten hetzelfde blijven, zoals vereist.
+
+</Step>
+
+<Step title="De nieuwe hamiltoniaan">
+
+<Formula label="Opgave 1(d): de nieuwe hamiltoniaan" tex="K = H + \frac{\partial F_2}{\partial t} = \frac{1}{2m}\left(\vec P - q\vec A\,'\right)^2 + q\phi - q\frac{\partial f}{\partial t} = \frac{1}{2m}\left(\vec P - q\vec A\,'\right)^2 + q\phi'" cite="mit" at="Problem 1(d), p. 2 (our own solution)" />
+
+met $\vec p - q\vec A = \vec P - q\vec A\,'$. De nieuwe hamiltoniaan heeft dezelfde vorm als de oude, met de nieuwe potentialen: een ijktransformatie van de potentialen is een kanonieke transformatie van de variabelen van het deeltje.
+
+</Step>
+
+<Step title="Controle">
+
+Met $f = 0$ is de genererende functie $\vec x\cdot\vec P$, de identieke transformatie, zoals het moet. De snelheid (velocity), $\partial K/\partial\vec P = (\vec P - q\vec A\,')/m$, is dezelfde als eerst, $(\vec p - q\vec A)/m$: het deeltje beweegt op dezelfde manier, zoals het bij een andere ijk hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Harmonische oscillator" points={7} mit="Problem 2">
+
+Laat $a$ een constante zijn en $(q, p)$ kanonieke variabelen (canonical variables). Bekijk de transformatie
+
+<Formula label="Opgave 2: een complexe transformatie" tex="Q = p + iaq, \qquad P = \frac{p - iaq}{2ia}" cite="mit" at="Problem 2(a), p. 2" />
+
+<Part label="a" points={2}>
+
+Laat zien dat deze transformatie kanoniek is, met de stelling die haar met Poissonhaakjes toetst.
+
+<Hint>
+
+Bij één vrijheidsgraad zijn $\{Q, Q\}$ en $\{P, P\}$ hoe dan ook nul. Alleen $\{Q, P\}$ vraagt werk.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** De stelling van de aantekeningen: een transformatie is kanoniek precies als de nieuwe variabelen de fundamentele haakjes hebben,
+
+<Formula label="Opgave 2(a): de toets" tex="\{Q_i, Q_j\} = \{P_i, P_j\} = 0, \qquad \{Q_i, P_j\} = \delta_{ij}" cite="reading1" at="Section 4.2, eq. (4.52), p. 66" />
+
+<Step title="Het haakje">
+
+<Formula label="Opgave 2(a): het haakje" tex="\{Q, P\} = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q} = ia\cdot\frac{1}{2ia} - 1\cdot\frac{-ia}{2ia} = \frac12 + \frac12 = 1" cite="mit" at="Problem 2(a), p. 2 (our own solution)" />
+
+Bij één vrijheidsgraad gelden $\{Q, Q\} = \{P, P\} = 0$ voor alle functies. Dus de transformatie is kanoniek, voor elke $a \neq 0$.
+
+</Step>
+
+<Step title="Controle">
+
+Het haakje hangt niet van $a$ af, en de factor $1/(2ia)$ in $P$ is precies wat het gelijk aan 1 maakt: zonder die factor zou $\{Q, P\}$ gelijk zijn aan $2ia$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={5}>
+
+De oscillator heeft $H = p^2/(2m) + m\omega^2q^2/2$. Kies $a$ zo dat de nieuwe hamiltoniaan $K(Q, P)$ eenvoudig is; neem de positieve keuze (onze keuze). Bepaal $K$, los zijn bewegingsvergelijkingen (equations of motion) op voor $Q(t)$ en $P(t)$, en bepaal daaruit $q(t)$ en $p(t)$. Schrijf die met de waarden $q_0$ en $p_0$ bij $t = 0$ (onze keuze), getypt als `q0`, `p0`, `m`, `omega` en `t`; typ $a$ met `m` en `omega`.
+
+<Hint>
+
+Keer de transformatie om: tel de twee betrekkingen op en trek ze van elkaar af om $p$ en $q$ uit te drukken in $Q$ en $P$. Vul die in $H$ in. De transformatie bevat geen tijd, dus $K = H$.
+
+</Hint>
+
+<Hint>
+
+In $H$ krijg je termen in $Q^2$, $P^2$ en $QP$. De termen in $Q^2$ en $P^2$ vallen weg bij één keuze van $a^2$.
+
+</Hint>
+
+<Hint>
+
+De vergelijkingen van Hamilton (Hamilton's equations) met $K$ zijn $\dot Q = \partial K/\partial P$, $\dot P = -\partial K/\partial Q$: elk is een vergelijking van de eerste orde met een exponentiële oplossing.
+
+</Hint>
+
+<Answer id="p2b-a" label="$a =$" expr="m*omega"
+  vars={{ m: [1.5, 3], omega: [1, 2] }} names={{ omega: "\\omega" }}
+  mistakes={[
+    { expr: "m*omega^2", hint: "De termen in Q² en P² vallen alleen weg als a² = m²ω²; met a = mω² gebeurt dat niet." },
+    { expr: "omega", hint: "De termen in Q² en P² vallen alleen weg als a² = m²ω²; a = ω doet dat alleen voor m = 1." }
+  ]} />
+
+<Answer id="p2b-k" label="Met die $a$ is $K(Q, P) =$" choices={["ωQP", "ω(Q² + P²)/2", "−iωQP", "iωQP"]} answer={3} />
+
+<Answer id="p2b-q" label="$q(t) =$" expr="q0*cos(omega*t) + p0/(m*omega)*sin(omega*t)"
+  vars={{ q0: [0.5, 2], p0: [0.5, 2], m: [1.5, 3], omega: [1, 2], t: [0.1, 1] }} names={{ omega: "\\omega", q0: "q_0", p0: "p_0" }}
+  mistakes={[
+    { expr: "q0*cos(omega*t) - p0/(m*omega)*sin(omega*t)", hint: "Controleer bij t = 0: q̇ = p/m, dus q moet beginnen te groeien als p₀ > 0. Deze formule begint te dalen." }
+  ]} />
+
+<Answer id="p2b-p" label="$p(t) =$" expr="p0*cos(omega*t) - m*omega*q0*sin(omega*t)"
+  vars={{ q0: [0.5, 2], p0: [0.5, 2], m: [1.5, 3], omega: [1, 2], t: [0.1, 1] }} names={{ omega: "\\omega", q0: "q_0", p0: "p_0" }}
+  mistakes={[
+    { expr: "p0*cos(omega*t) - q0/(m*omega)*sin(omega*t)", hint: "q₀/(mω) is geen impuls. Bij t = 0 is ṗ = −mω²q₀, dus de coëfficiënt van sin ωt is mωq₀." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De transformatie mengt $q$ en $p$ tot twee complexe combinaties. Bij de juiste $a$ zijn dat de combinaties waarin de oscillator alleen zijn fase verdraait, dus de nieuwe hamiltoniaan is een product $QP$.
+
+<Step title="Omkeren">
+
+Optellen van $Q = p + iaq$ en $2iaP = p - iaq$ geeft $p = (Q + 2iaP)/2$; aftrekken geeft $q = (Q - 2iaP)/(2ia)$.
+
+</Step>
+
+<Step title="De nieuwe hamiltoniaan">
+
+$K = H$, omdat de transformatie niet van de tijd afhangt (vergelijking (4.29) van de aantekeningen, pagina 64). Dan is
+
+<Formula label="Opgave 2(b): de hamiltoniaan in de nieuwe variabelen" tex="K = \frac{(Q + 2iaP)^2}{8m} - \frac{m\omega^2}{8a^2}\left(Q - 2iaP\right)^2" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+Met $a^2 = m^2\omega^2$ zijn de twee voorfactoren gelijk, vallen de termen in $Q^2$ en $P^2$ weg, en tellen de kruistermen (cross terms) op: $K = \frac{1}{8m}\cdot 8iaQP$. Met $a = m\omega$ is
+
+<Formula label="Opgave 2(b): de nieuwe hamiltoniaan" tex="a = m\omega, \qquad K = i\omega\,QP" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="De nieuwe beweging">
+
+$\dot Q = \partial K/\partial P = i\omega Q$ en $\dot P = -\partial K/\partial Q = -i\omega P$, dus $Q = Q_0e^{i\omega t}$ en $P = P_0e^{-i\omega t}$, met $Q_0 = p_0 + im\omega q_0$ en $P_0 = (p_0 - im\omega q_0)/(2im\omega)$ uit de transformatie bij $t = 0$.
+
+</Step>
+
+<Step title="Terug naar $q$ en $p$">
+
+<Formula label="Opgave 2(b): de beweging" tex="q(t) = \frac{Q - 2im\omega P}{2im\omega} = q_0\cos\omega t + \frac{p_0}{m\omega}\sin\omega t, \qquad p(t) = \frac{Q + 2im\omega P}{2} = p_0\cos\omega t - m\omega q_0\sin\omega t" cite="mit" at="Problem 2(b), p. 2 (our own solution)" />
+
+Voor $q$: $Q - 2im\omega P = (p_0 + im\omega q_0)e^{i\omega t} - (p_0 - im\omega q_0)e^{-i\omega t} = 2ip_0\sin\omega t + 2im\omega q_0\cos\omega t$; deel door $2im\omega$. Voor $p$ geeft de som $2p_0\cos\omega t - 2m\omega q_0\sin\omega t$.
+
+</Step>
+
+<Step title="Controle">
+
+$\dot q = -\omega q_0\sin\omega t + (p_0/m)\cos\omega t = p/m$, zoals de vergelijking van Hamilton $\dot q = \partial H/\partial p$ zegt. $K = i\omega QP = i\omega Q_0P_0$ is constant, en $i\omega Q_0P_0 = \frac{1}{2m}(p_0^2 + m^2\omega^2q_0^2)$ is de energie: reëel, zoals het moet. Het andere teken, $a = -m\omega$, geeft $K = -i\omega QP$ en dezelfde $q(t)$ en $p(t)$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Poissonhaakjes en behouden grootheden" points={4} mit="Problem 3">
+
+Een systeem met twee vrijheidsgraden heeft de hamiltoniaan
+
+<Formula label="Opgave 3: de hamiltoniaan" tex="H = q_1p_1 - q_2p_2 + aq_1^2 + bq_2^2" cite="mit" at="Problem 3, p. 3" />
+
+met constanten $a$ en $b$. Laat zien dat
+
+<Formula label="Opgave 3: twee grootheden" tex="u_1 = \frac{p_1 + aq_1}{q_2}, \qquad u_2 = q_1q_2" cite="mit" at="Problem 3, p. 3" />
+
+bewegingsconstanten zijn. Bepaal onderweg (onze toevoeging) het haakje $\{p_1 + aq_1, H\}$, getypt met `p1`, `q1` en `a`.
+
+<Hint>
+
+Geen van beide grootheden hangt expliciet van de tijd af, dus elk is behouden precies als haar haakje met $H$ nul is.
+
+</Hint>
+
+<Hint>
+
+Werk eerst de vier eenvoudige haakjes uit: $\{q_1, H\} = \partial H/\partial p_1$, $\{p_1, H\} = -\partial H/\partial q_1$, en hetzelfde voor $q_2$, $p_2$. Gebruik daarna de productregel (product rule) voor $u_2$, en voor $u_1$ het haakje van een product met $1/q_2$.
+
+</Hint>
+
+<Answer id="p3-bracket" label="$\{p_1 + aq_1, H\} =$" expr="-(p1 + a*q1)"
+  vars={{ p1: [0.5, 2], q1: [0.5, 2], a: [0.5, 2] }} names={{ p1: "p_1", q1: "q_1" }}
+  mistakes={[
+    { expr: "-(p1 + 2*a*q1)", hint: "Dat is alleen {p₁, H}. De term aq₁ verandert ook: {aq₁, H} = a ∂H/∂p₁ = aq₁." },
+    { expr: "p1 + a*q1", hint: "Controleer het teken van {p₁, H} = −∂H/∂q₁ = −p₁ − 2aq₁: het is negatief." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Een grootheid zonder expliciete tijdafhankelijkheid verandert volgens $\dot u = \{u, H\}$ (vergelijking (4.78) van de aantekeningen, pagina 69), dus ze is behouden als het haakje nul is (vergelijking (4.84), pagina 70).
+
+<Formula label="Opgave 3: de regel" tex="\dot u = \{u, H\} + \frac{\partial u}{\partial t}" cite="reading1" at="Section 4.3, eq. (4.78), p. 69" />
+
+<Step title="De eenvoudige haakjes">
+
+$\{q_1, H\} = \partial H/\partial p_1 = q_1$, $\{p_1, H\} = -\partial H/\partial q_1 = -p_1 - 2aq_1$, $\{q_2, H\} = \partial H/\partial p_2 = -q_2$, $\{p_2, H\} = -\partial H/\partial q_2 = p_2 - 2bq_2$.
+
+</Step>
+
+<Step title="$u_2$">
+
+Volgens de productregel is $\{q_1q_2, H\} = q_1\{q_2, H\} + \{q_1, H\}q_2 = -q_1q_2 + q_1q_2 = 0$.
+
+</Step>
+
+<Step title="$u_1$">
+
+Eerst $\{p_1 + aq_1, H\} = -p_1 - 2aq_1 + aq_1 = -(p_1 + aq_1)$. En $\{1/q_2, H\} = -\{q_2, H\}/q_2^2 = 1/q_2$. Dus
+
+<Formula label="Opgave 3: het haakje van $u_1$" tex="\{u_1, H\} = \frac{\{p_1 + aq_1, H\}}{q_2} + (p_1 + aq_1)\left\{\frac{1}{q_2}, H\right\} = -\frac{p_1 + aq_1}{q_2} + \frac{p_1 + aq_1}{q_2} = 0" cite="mit" at="Problem 3, p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+De bewegingsvergelijkingen zijn op te lossen: $q_1 = q_1(0)e^t$ en $q_2 = q_2(0)e^{-t}$, dus $q_1q_2$ is duidelijk constant. En $\{p_1 + aq_1, H\} = -(p_1 + aq_1)$ zegt dat $p_1 + aq_1$ afneemt als $e^{-t}$, net als $q_2$, dus hun verhouding is constant. De constante $b$ speelt in geen van beide een rol.
+
+</Step>
+
+</Solution>
+
+</Exercise>
+
+## Opgave 4
+
+<Exercise id="p4" title="Het impulsmoment en de Laplace-Runge-Lenzvector" points={13} mit="Problem 4">
+
+Het impulsmoment van een deeltje met kanonieke variabelen $x_i$, $p_j$ in drie dimensies is $\vec L = \vec x\times\vec p$. In componenten, met een sommatie over herhaalde indices,
+
+<Formula label="Opgave 4: het impulsmoment in componenten" tex="L_i = \epsilon_{ijk}\,x_j\,p_k" cite="mit" at="Problem 4, p. 3" />
+
+waarin het Levi-Civitasymbool (Levi-Civita symbol) $\epsilon_{ijk}$ gelijk is aan $+1$ als $ijk$ gelijk is aan $123$, $231$ of $312$, aan $-1$ als het $321$, $213$ of $132$ is, en anders aan $0$; het schrijft elk uitproduct (cross product) op dezelfde manier in componenten. Nuttige feiten, van het blad: $\epsilon_{ijk} = \epsilon_{jki}$, $\epsilon_{jik} = -\epsilon_{ijk}$, en
+
+<Formula label="Opgave 4: het product van twee Levi-Civitasymbolen" tex="\sum_k \epsilon_{ijk}\,\epsilon_{lmk} = \delta_{il}\,\delta_{jm} - \delta_{im}\,\delta_{jl}" cite="mit" at="Problem 4, p. 3" />
+
+<Part label="a" points={4}>
+
+Bepaal als opwarmoefening de Poissonhaakjes $\{x_i, L_j\}$, $\{p_i, L_j\}$, $\{L_i, L_j\}$ en $\{L_i, \vec L^2\}$. Schrijf daarna (onze toevoeging) drie voorbeeldcomponenten uit: $\{x_1, L_2\}$, getypt met `x1` en `x3`; $\{p_3, L_1\}$, getypt met `p2`; en $\{L_1, L_2\}$, getypt met `L3`.
+
+<Hint>
+
+$\{x_i, u\} = \partial u/\partial p_i$ en $\{p_i, u\} = -\partial u/\partial x_i$. Differentieer $L_j$, uitgeschreven met het Levi-Civitasymbool zoals hierboven.
+
+</Hint>
+
+<Hint>
+
+Werk voor $\{L_i, L_j\}$ één paar uit, zoals $\{L_1, L_2\}$, term voor term met de productregel; de andere paren volgen door de assen een andere naam te geven. (De identiteit voor twee $\epsilon$'s geeft het algemene geval in één keer.) Gebruik voor $\{L_i, \vec L^2\}$ de productregel op $\vec L^2 = L_jL_j$ en de antisymmetrie van $\epsilon_{ijk}$.
+
+</Hint>
+
+<Answer id="p4a-x" label="$\{x_1, L_2\} =$" expr="x3"
+  vars={{ x1: [0.5, 2], x3: [0.5, 2] }} names={{ x1: "x_1", x3: "x_3" }}
+  mistakes={[
+    { expr: "-x3", hint: "{x₁, L₂} = ∂L₂/∂p₁, en L₂ = x₃p₁ − x₁p₃ bevat +x₃p₁." },
+    { expr: "x1", hint: "x₁ kan niet voorkomen: de enige term van L₂ = x₃p₁ − x₁p₃ waarin p₁ staat, is x₃p₁." }
+  ]} />
+
+<Answer id="p4a-p" label="$\{p_3, L_1\} =$" expr="p2"
+  vars={{ p2: [0.5, 2] }} names={{ p2: "p_2" }}
+  mistakes={[
+    { expr: "-p2", hint: "{p₃, L₁} = −∂L₁/∂x₃, en L₁ = x₂p₃ − x₃p₂ bevat −x₃p₂: de twee mintekens heffen elkaar op." }
+  ]} />
+
+<Answer id="p4a-l" label="$\{L_1, L_2\} =$" expr="L3"
+  vars={{ L3: [0.5, 2] }} names={{ L3: "L_3" }}
+  mistakes={[
+    { expr: "-L3", hint: "Controleer de volgorde: de uitkomst is ε₁₂₃L₃, en ε₁₂₃ = +1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Elk haakje met $x_i$ of $p_i$ is één afgeleide van $L_j$; de andere volgen daaruit met de productregel.
+
+<Step title="Haakjes met $x$ en $p$">
+
+Alleen de termen van $L_j$ waarin $p_i$ staat, tellen mee in $\{x_i, L_j\} = \partial L_j/\partial p_i$, en dat geeft $\epsilon_{jki}x_k = \epsilon_{ijk}x_k$ (een cyclische verwisseling van de volgorde). Op dezelfde manier is $\{p_i, L_j\} = -\partial L_j/\partial x_i = -\epsilon_{jik}p_k = \epsilon_{ijk}p_k$. Dus
+
+<Formula label="Opgave 4(a): haakjes met $x$ en $p$" tex="\{x_i, L_j\} = \epsilon_{ijk}\,x_k, \qquad \{p_i, L_j\} = \epsilon_{ijk}\,p_k" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Twee componenten van $\vec L$">
+
+Neem één paar en gebruik de productregel term voor term. In $\{L_1, L_2\} = \{x_2p_3 - x_3p_2,\; x_3p_1 - x_1p_3\}$ hebben maar twee termen een coördinaat en haar eigen impuls aan verschillende kanten: $\{x_2p_3, x_3p_1\} = x_2p_1\{p_3, x_3\} = -x_2p_1$ en $\{x_3p_2, x_1p_3\} = x_1p_2\{x_3, p_3\} = x_1p_2$. Dus $\{L_1, L_2\} = x_1p_2 - x_2p_1 = L_3$. De assen in cyclische volgorde een andere naam geven levert de andere paren, en het verwisselen van de twee plaatsen verandert het teken, dus in het algemeen
+
+<Formula label="Opgave 4(a): haakjes van $L$" tex="\{L_i, L_j\} = \epsilon_{ijk}\,L_k, \qquad \{L_i, \vec L^2\} = 2L_j\{L_i, L_j\} = 2\epsilon_{ijk}L_jL_k = 0" cite="mit" at="Problem 4(a), p. 3 (our own solution)" />
+
+Het laatste is nul omdat $\epsilon_{ijk}$ antisymmetrisch is in $j$ en $k$, terwijl $L_jL_k$ symmetrisch is.
+
+</Step>
+
+<Step title="De voorbeelden">
+
+$\{x_1, L_2\} = x_3$ en $\{L_1, L_2\} = L_3$, allebei met $\epsilon_{123} = +1$; $\{p_3, L_1\} = p_2$, omdat $312$ een cyclische volgorde van $123$ is.
+
+</Step>
+
+<Step title="Controle">
+
+$\{x_i, L_j\} = \epsilon_{ijk}x_k$ zegt dat $L_j$ draaiingen om de $j$-as genereert: een kleine draaiing over $\delta\theta$, gegenereerd door $L_3$, verplaatst $x_1$ over $\delta\theta\,\{x_1, L_3\} = -x_2\,\delta\theta$ en $x_2$ over $x_1\,\delta\theta$, de rotatie van vergelijking (4.94) van de aantekeningen (pagina 71). En $\{L_1, L_2\} = L_3$ is de klassieke vorm van de commutatierelatie (commutation rule) uit de quantummechanica voor de componenten van het impulsmoment.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={7}>
+
+Nu trekken twee deeltjes elkaar aan met de potentiaal $V(r) = -k/r$, waarin $r = |\vec r|$ hun afstand is. Met de oorsprong in het massamiddelpunt (centre of mass) is de hamiltoniaan
+
+<Formula label="Opgave 4(b): de hamiltoniaan van Kepler" tex="H = \frac{\vec p^{\,2}}{2\mu} - \frac{k}{r}" cite="mit" at="Problem 4, p. 3" />
+
+met de gereduceerde massa (reduced mass) $\mu$ en kanonieke variabelen $r_i$, $p_j$. Het impulsmoment $\vec L = \vec r\times\vec p$ is behouden, $\{L_i, H\} = 0$; dat mag je als gegeven aannemen. Laat zien dat de Laplace-Runge-Lenzvector
+
+<Formula label="Opgave 4(b): de Laplace-Runge-Lenzvector" tex="\vec A = \vec p\times\vec L - \mu k\,\frac{\vec r}{r}" cite="mit" at="Problem 4(b), p. 3" />
+
+behouden is. Bepaal onderweg (onze toevoeging) $\{p_1, H\}$, getypt met `k`, `x1` (voor $r_1$) en `r`.
+
+<Hint>
+
+$\vec A$ hangt niet expliciet van de tijd af, dus laat zien dat $\{A_i, H\} = 0$. Neem de twee termen van $\vec A$ apart.
+
+</Hint>
+
+<Hint>
+
+Voor de eerste term is $\{(\vec p\times\vec L)_i, H\} = \epsilon_{ijk}\{p_j, H\}L_k$, omdat $\{L_k, H\} = 0$. Voor de tweede bevat $\{f(\vec r), H\}$ alleen het kinetische deel van $H$: $\{f, \vec p^{\,2}/2\mu\} = (p_j/\mu)\,\partial f/\partial r_j$.
+
+</Hint>
+
+<Hint>
+
+Schrijf beide uitkomsten als vectoren en vergelijk ze met $\vec r\times(\vec r\times\vec p) = \vec r\,(\vec r\cdot\vec p) - \vec p\,r^2$.
+
+</Hint>
+
+<Answer id="p4b-pdot" label="$\{p_1, H\} =$" expr="-k*x1/r^3"
+  vars={{ k: [0.5, 2], x1: [0.5, 2], r: [2.5, 4] }} names={{ x1: "r_1" }}
+  mistakes={[
+    { expr: "k*x1/r^3", hint: "{p₁, H} = −∂H/∂r₁, en ∂(−k/r)/∂r₁ = +k r₁/r³; dus het haakje is negatief: de kracht is aantrekkend." },
+    { expr: "-k/r^2", hint: "−k/r² is de component van de kracht langs de lijn tussen de deeltjes. Haar eerste component draagt de extra factor r₁/r." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De eerste term van $\vec A$ verandert doordat $\vec p$ verandert (de kracht); de tweede doordat de richting $\vec r/r$ verandert (de beweging). Voor $V = -k/r$ zijn deze twee veranderingen gelijk en heffen ze elkaar op.
+
+<Step title="De eerste term">
+
+$\{p_j, H\} = -\partial H/\partial r_j = -k\,r_j/r^3$, en dat is voor $j = 1$ het vak. Met $\{L_k, H\} = 0$ is
+
+<Formula label="Opgave 4(b): verandering van de eerste term" tex="\left\{(\vec p\times\vec L)_i, H\right\} = \epsilon_{ijk}\{p_j, H\}L_k = -\frac{k}{r^3}\left(\vec r\times\vec L\right)_i = -\frac{k}{r^3}\left(\vec r\,(\vec r\cdot\vec p) - \vec p\,r^2\right)_i" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De tweede term">
+
+De richting $r_i/r$ hangt alleen van $\vec r$ af, dus haar haakje met $H$ komt van de kinetische term: $\{r_i/r, H\} = \frac{p_j}{\mu}\frac{\partial}{\partial r_j}\frac{r_i}{r} = \frac{1}{\mu}\left(\frac{p_i}{r} - \frac{r_i(\vec r\cdot\vec p)}{r^3}\right)$. Maal $\mu k$:
+
+<Formula label="Opgave 4(b): verandering van de tweede term" tex="\left\{\mu k\,\frac{r_i}{r}, H\right\} = \frac{k}{r^3}\left(\vec p\,r^2 - \vec r\,(\vec r\cdot\vec p)\right)_i" cite="mit" at="Problem 4(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Samen">
+
+$\{A_i, H\}$ is de eerste uitkomst min de tweede: $-\frac{k}{r^3}\left(\vec r(\vec r\cdot\vec p) - \vec p r^2\right) - \frac{k}{r^3}\left(\vec p r^2 - \vec r(\vec r\cdot\vec p)\right) = 0$. Zonder expliciete tijdafhankelijkheid is $\vec A$ constant (vergelijking (4.84) van de aantekeningen, pagina 70).
+
+</Step>
+
+<Step title="Controle">
+
+Het wegvallen vereist dat de kracht afneemt als $1/r^2$: bij een andere potentiaal $V(r)$ zou de eerste term de helling $dV/dr$ gedeeld door $r$ bevatten in plaats van $k/r^3$, en de twee termen vallen alleen tegen elkaar weg als die helling gelijk is aan $k/r^2$. Daarom hoort een behouden vector van deze vorm bij de $1/r$-potentiaal. Zijn banen sluiten zich, zoals de les over [werking-hoekvariabelen voor het Keplerprobleem](/courses/8-09/action-angle-variables-kepler) op een andere manier vindt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={2}>
+
+Het blad telt: $H$, $\vec L$ en $\vec A$ vormen samen 7 bewegingsconstanten, maar twee deeltjes hebben hoogstens 6 constanten uit het integreren van de bewegingsvergelijkingen, en minstens één daarvan moet naar een begintijdstip verwijzen, wat geen van $H$, $\vec L$, $\vec A$ doet. Dus er zijn minstens twee betrekkingen tussen deze 7. Eén is $\vec L\cdot\vec A = 0$. Laat zien dat de andere luidt
+
+<Formula label="Opgave 4(c): de tweede betrekking" tex="\vec A^2 = \mu^2k^2 + 2\mu H\,\vec L^2" cite="mit" at="Problem 4(c), p. 3" />
+
+Pas haar daarna (onze toevoeging) toe op een gebonden baan (bound orbit) die een ellips is maar geen cirkel. Zeg waar $\vec A$ naartoe wijst, en geef zijn lengte uitgedrukt in de excentriciteit (eccentricity) $\varepsilon$ van de baan, getypt met `mu`, `k` en `eps`. De excentriciteit is $\varepsilon = \sqrt{1 + 2E\ell^2/(\mu k^2)}$ met $\ell = |\vec L|$ en $E$ de energie; de aantekeningen en de les over paragraaf 4.5 schrijven $m$ voor de gereduceerde massa:
+
+<Formula label="Opgave 4(c): de excentriciteit" tex="\varepsilon = \sqrt{1 + \frac{2E\ell^2}{mk^2}}" cite="reading1" at="Section 4.5, eq. (4.156), p. 81" />
+
+<Hint>
+
+Kwadrateer $\vec A$. Omdat $\vec p$ en $\vec L$ loodrecht op elkaar staan, is $|\vec p\times\vec L|^2 = p^2L^2$. Gebruik voor de kruisterm $(\vec p\times\vec L)\cdot\vec r = \vec L\cdot(\vec r\times\vec p)$.
+
+</Hint>
+
+<Hint>
+
+Kijk voor de richting naar het dichtstbijzijnde punt van de baan, waar $\vec p$ loodrecht op $\vec r$ staat. Welke kant wijst $\vec p\times\vec L$ daar op?
+
+</Hint>
+
+<Answer id="p4c-dir" label="Bij een ellips wijst $\vec A$ vanuit het massamiddelpunt:" choices={["langs het impulsmoment", "langs de impuls in het dichtstbijzijnde punt", "naar het dichtstbijzijnde punt van de baan", "naar het verste punt van de baan"]} answer={2} />
+
+<Answer id="p4c-mag" label="$|\vec A| =$" expr="mu*k*eps"
+  vars={{ mu: [0.5, 2], k: [0.5, 2], eps: [0.1, 0.9] }} names={{ mu: "\\mu", eps: "\\varepsilon" }}
+  mistakes={[
+    { expr: "mu*k*eps^2", hint: "De betrekking geeft A² = μ²k²(1 + 2Eℓ²/μk²) = μ²k²ε², dus |A| bevat de eerste macht van ε." },
+    { expr: "k*eps", hint: "A² begint met μ²k², dus |A| bevat de gereduceerde massa: vergelijk de eenheden van μk met die van p × L." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Kwadrateer $\vec A$ en herken de energie in wat overblijft.
+
+<Step title="Kwadrateren">
+
+$\vec A^2 = |\vec p\times\vec L|^2 - 2\mu k\,(\vec p\times\vec L)\cdot\vec r/r + \mu^2k^2$. Omdat $\vec L = \vec r\times\vec p$ loodrecht op $\vec p$ staat, is $|\vec p\times\vec L|^2 = p^2L^2$. En $(\vec p\times\vec L)\cdot\vec r = \vec L\cdot(\vec r\times\vec p) = L^2$. Dus
+
+<Formula label="Opgave 4(c): het kwadraat" tex="\vec A^2 = p^2L^2 - \frac{2\mu k}{r}L^2 + \mu^2k^2 = 2\mu L^2\left(\frac{p^2}{2\mu} - \frac{k}{r}\right) + \mu^2k^2 = \mu^2k^2 + 2\mu H\,\vec L^2" cite="mit" at="Problem 4(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Lengte en richting">
+
+Met $H = E$ en $L = \ell$ is $\vec A^2 = \mu^2k^2\left(1 + 2E\ell^2/(\mu k^2)\right) = \mu^2k^2\varepsilon^2$, dus $|\vec A| = \mu k\varepsilon$. In het dichtstbijzijnde punt staat $\vec p$ loodrecht op $\vec r$ en is $|\vec p\times\vec L| = p\ell$, langs $+\vec r$ (omdat daar $\vec p\times(\vec r\times\vec p) = \vec r\,p^2$). Dus daar is $\vec A = (p\ell - \mu k)\,\vec r/r$. In dat punt is $p = \ell/r$, en de baanvergelijking van paragraaf 4.5 geeft $1/r = \mu k(1 + \varepsilon)/\ell^2$, dus $p\ell - \mu k = \mu k\varepsilon > 0$: $\vec A$ wijst naar het dichtstbijzijnde punt. Omdat hij constant is, blijft hij daarheen wijzen: de baan draait niet in haar vlak.
+
+</Step>
+
+<Step title="Controle">
+
+Een cirkel heeft $\varepsilon = 0$ en dus $\vec A = 0$: er is geen dichtstbijzijnd punt om naar te wijzen. De betrekking $\vec A^2 = \mu^2k^2 + 2\mu H\vec L^2$ vereist $H \geq -\mu k^2/(2L^2)$, de bodem van de effectieve potentiaal (effective potential): de laagste energie die een baan met impulsmoment $L$ kan hebben.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 5
+
+<Exercise id="p5" title="Een exponentiële potentiaal" points={13} mit="Problem 5">
+
+Een deeltje met massa $m = \frac12$ beweegt langs de $x$-as in de potentiaal $V(x) = e^x$, dus zijn hamiltoniaan is
+
+<Formula label="Opgave 5: de hamiltoniaan" tex="H = p^2 + e^x" cite="mit" at="Problem 5, p. 4" />
+
+Je mag $p > 0$ aannemen. Het blad stelt voor de uitkomsten te controleren met een computeralgebraprogramma (computer algebra program); elk zulk programma is goed.
+
+<Part label="a" points={6}>
+
+Zoek een genererende functie $F_2(x, P)$ die de nieuwe hamiltoniaan $K = P^2$ geeft. Neem $P > 0$ (onze keuze). De integraal laat een functie van $P$ vrij; leg die zo vast dat $F_2 = 0$ in het keerpunt (turning point) $e^x = P^2$ (onze keuze). Geef eerst de impuls $p = \partial F_2/\partial x$ als functie van $x$ en $P$ (onze toevoeging), en daarna $F_2$ zelf, allebei getypt met `x` en `P`.
+
+<Hint>
+
+$F_2$ bevat geen tijd, dus $K = H$. Vul $p = \partial F_2/\partial x$ in $H = K$ in.
+
+</Hint>
+
+<Hint>
+
+De integraal $\int\sqrt{P^2 - e^x}\,dx$ wordt de integraal van een rationale functie met de nieuwe variabele $u = \sqrt{P^2 - e^x}$: dan is $e^x = P^2 - u^2$ en $dx = -2u\,du/(P^2 - u^2)$.
+
+</Hint>
+
+<Hint>
+
+Splits $u^2/(P^2 - u^2) = -1 + P^2/(P^2 - u^2)$, en gebruik breuksplitsing (partial fractions) voor het laatste stuk.
+
+</Hint>
+
+<Answer id="p5a-p" label="$p = \partial F_2/\partial x =$" expr="sqrt(P^2 - exp(x))"
+  vars={{ x: [-1, 0.5], P: [2, 3] }}
+  mistakes={[
+    { expr: "sqrt(P - exp(x))", hint: "K = P² en K = H, dus het is P², niet P, dat gelijk is aan p² + eˣ." }
+  ]} />
+
+<Answer id="p5a-f2" label="$F_2(x, P) =$" expr="2*sqrt(P^2 - exp(x)) - 2*P*log(P + sqrt(P^2 - exp(x))) + P*x"
+  vars={{ x: [-1, 0.5], P: [2, 3] }}
+  mistakes={[
+    { expr: "2*sqrt(P^2 - exp(x))", hint: "Dat is maar één stuk: zijn afgeleide naar x is −eˣ/√(P² − eˣ), niet √(P² − eˣ). De logaritme ontbreekt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Zonder tijd in $F_2$ is $K = H$, dus $P^2 = p^2 + e^x$: de nieuwe impuls is $\sqrt{H}$. Dan is $F_2 = \int p\,dx$ bij vaste $P$.
+
+<Step title="De impuls">
+
+$p = \partial F_2/\partial x = \sqrt{P^2 - e^x}$ (de positieve wortel, omdat $p > 0$).
+
+</Step>
+
+<Step title="De integraal">
+
+Met $u = \sqrt{P^2 - e^x}$ is
+
+<Formula label="Opgave 5(a): de integraal" tex="\int\sqrt{P^2 - e^x}\,dx = -2\int\frac{u^2}{P^2 - u^2}\,du = 2u - P\ln\frac{P + u}{P - u} + g(P)" cite="mit" at="Problem 5(a), p. 4 (our own solution)" />
+
+Omdat $(P + u)(P - u) = e^x$, is de logaritme gelijk aan $2\ln(P + u) - x$. In het keerpunt $u = 0$ is de eerste vorm nul, dus onze keuze geeft $g = 0$:
+
+<Formula label="Opgave 5(a): de genererende functie" tex="F_2(x, P) = 2\sqrt{P^2 - e^x} - 2P\ln\left(P + \sqrt{P^2 - e^x}\right) + Px" cite="mit" at="Problem 5(a), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+$\partial F_2/\partial x = -\frac{e^x}{u} - \frac{2P}{P + u}\cdot\frac{-e^x}{2u} + P = -\frac{e^x}{u}\cdot\frac{u}{P + u} + P = \frac{-e^x + P^2 + Pu}{P + u} = \frac{u^2 + Pu}{P + u} = u$. Ons rekenbestand controleert het ook numeriek.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={3}>
+
+Wat zijn de transformatievergelijkingen $P = P(x, p)$ en $Q = Q(x, p)$? Typ ze allebei met `x` en `p`.
+
+<Hint>
+
+$P$ volgt uit $K = H$. Voor $Q = \partial F_2/\partial P$: differentieer, vereenvoudig, en vul daarna $\sqrt{P^2 - e^x} = p$ in.
+
+</Hint>
+
+<Hint>
+
+De uitkomst is te schrijven met $\ln\left(p + \sqrt{p^2 + e^x}\right)$, of netter met de inverse sinus hyperbolicus (inverse hyperbolic sine), $\operatorname{arsinh} y = \ln\left(y + \sqrt{y^2 + 1}\right)$.
+
+</Hint>
+
+<Answer id="p5b-p" label="$P(x, p) =$" expr="sqrt(p^2 + exp(x))"
+  vars={{ x: [-1, 1], p: [0.5, 2] }}
+  mistakes={[
+    { expr: "p^2 + exp(x)", hint: "Dat is H, en die is gelijk aan K = P². P is de wortel daaruit (met onze keuze P > 0)." }
+  ]} />
+
+<Answer id="p5b-q" label="$Q(x, p) =$" expr="-2*asinh(p*exp(-x/2))"
+  vars={{ x: [-1, 1], p: [0.5, 2] }}
+  mistakes={[
+    { expr: "2*asinh(p*exp(-x/2))", hint: "Controleer het teken met Q̇ = ∂K/∂P = 2P > 0: Q moet groeien, terwijl p e^(−x/2) afneemt als het deeltje stijgt en vertraagt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Differentieer $F_2$ naar $P$; de termen met $u$ in een noemer vallen tegen elkaar weg.
+
+<Step title="$P$">
+
+$P = \sqrt{p^2 + e^x} = \sqrt{H}$.
+
+</Step>
+
+<Step title="$Q$">
+
+Met $\partial u/\partial P = P/u$:
+
+<Formula label="Opgave 5(b): de nieuwe coördinaat" tex="Q = \frac{\partial F_2}{\partial P} = \frac{2P}{u} - 2\ln(P + u) - \frac{2P}{P + u}\left(1 + \frac{P}{u}\right) + x = x - 2\ln(P + u)" cite="mit" at="Problem 5(b), p. 4 (our own solution)" />
+
+Met $u = p$ en $P = \sqrt{p^2 + e^x}$: $Q = x - 2\ln\left(p + \sqrt{p^2 + e^x}\right) = -2\ln\left(pe^{-x/2} + \sqrt{p^2e^{-x} + 1}\right)$, dat wil zeggen
+
+<Formula label="Opgave 5(b): de transformatie" tex="P = \sqrt{p^2 + e^x}, \qquad Q = -2\operatorname{arsinh}\left(p\,e^{-x/2}\right)" cite="mit" at="Problem 5(b), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Het Poissonhaakje: met $y = pe^{-x/2}$ is $\partial Q/\partial x = y/\sqrt{1 + y^2}$ en $\partial Q/\partial p = -2e^{-x/2}/\sqrt{1 + y^2}$, terwijl $\partial P/\partial p = p/P$ en $\partial P/\partial x = e^x/(2P)$. Dan is $\{Q, P\} = \frac{y}{\sqrt{1 + y^2}}\frac{p}{P} + \frac{2e^{-x/2}}{\sqrt{1 + y^2}}\frac{e^x}{2P} = \frac{pe^{-x/2}\,p + e^{x/2}}{P\sqrt{1 + y^2}}$, en omdat $P\sqrt{1 + y^2} = P\cdot Pe^{-x/2}$, is dit $\frac{(p^2 + e^x)e^{-x/2}}{P^2e^{-x/2}} = 1$. Onze keuze van de vrije functie geeft $Q = 0$ bij $p = 0$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={4}>
+
+Bepaal $x(t)$ en $p(t)$. Schrijf ze met $P$ en het tijdstip $t_0$ waarop het deeltje stilstaat en omkeert (onze keuze), getypt met `P`, `t` en `t0`. De vakken gaan uit van tijden vóór het omkeren, $t < t_0$, waarbij $p > 0$.
+
+Het blad voegt een vraag zonder punten toe: hoe zou de analyse veranderen als $p < 0$?
+
+<Hint>
+
+Met $K = P^2$ geven de vergelijkingen van Hamilton een constante $P$ en een $Q$ die in een constant tempo groeit. Keer daarna onderdeel (b) om.
+
+</Hint>
+
+<Hint>
+
+Uit $Q = -2\operatorname{arsinh}(pe^{-x/2})$ volgt $pe^{-x/2} = -\sinh(Q/2)$. Kwadrateer, tel 1 op, en gebruik $p^2 + e^x = P^2$ om $e^x$ te vinden.
+
+</Hint>
+
+<Answer id="p5c-x" label="$x(t) =$" expr="2*log(P/cosh(P*(t - t0)))"
+  vars={{ P: [2, 3], t: [-0.3, -0.1], t0: [0, 0.1] }} names={{ t0: "t_0" }}
+  mistakes={[
+    { expr: "log(P/cosh(P*(t - t0)))", hint: "Hier is eˣ = P²/cosh²(P(t − t₀)), dus x is tweemaal de logaritme van P/cosh." }
+  ]} />
+
+<Answer id="p5c-p" label="$p(t) =$" expr="-P*tanh(P*(t - t0))"
+  vars={{ P: [2, 3], t: [-0.3, -0.1], t0: [0, 0.1] }} names={{ t0: "t_0" }}
+  mistakes={[
+    { expr: "P*tanh(P*(t - t0))", hint: "Vóór het omkeren, t < t₀, beweegt het deeltje naar de wand, dus p > 0; tanh(P(t − t₀)) is daar negatief." }
+  ]} />
+
+<Solution>
+
+**Het idee.** In de nieuwe variabelen is de beweging vrij: $P$ is constant en $Q$ groeit lineair. Keer de transformatie van onderdeel (b) om.
+
+<Step title="De nieuwe beweging">
+
+$\dot P = -\partial K/\partial Q = 0$ en $\dot Q = \partial K/\partial P = 2P$, dus $Q = 2P(t - t_0)$: onze keuze van de vrije functie maakt $Q = 0$ waar $p = 0$, bij het omkeren, $t = t_0$.
+
+</Step>
+
+<Step title="Terug naar $x$ en $p$">
+
+$pe^{-x/2} = -\sinh(Q/2) = -\sinh\left(P(t - t_0)\right)$. Dan is $P^2 = p^2 + e^x = e^x\left(1 + \sinh^2\right) = e^x\cosh^2\left(P(t - t_0)\right)$, dus
+
+<Formula label="Opgave 5(c): de beweging" tex="x(t) = 2\ln\frac{P}{\cosh\left(P(t - t_0)\right)}, \qquad p(t) = -P\tanh\left(P(t - t_0)\right)" cite="mit" at="Problem 5(c), p. 4 (our own solution)" />
+
+met $P = \sqrt{E}$.
+
+</Step>
+
+<Step title="Controle">
+
+$\dot x = -2P\tanh\left(P(t - t_0)\right) = 2p = \partial H/\partial p$, zoals het moet bij $m = \frac12$. Bij $t = t_0$ staat het deeltje stil in $x = 2\ln P = \ln E$, waar $e^x = E$. Lang ervoor en lang erna gaat $p \to \pm P$: het komt binnen en gaat weg met de volle snelheid die bij de energie $E$ hoort.
+
+</Step>
+
+<Step title="De vraag zonder punten">
+
+Voor $p < 0$ is de wortel in onderdeel (a) gelijk aan $p = -\sqrt{P^2 - e^x}$, en $F_2$ is dezelfde uitdrukking met $\sqrt{P^2 - e^x}$ vervangen door $-\sqrt{P^2 - e^x}$. Onderdeel (b) geeft dan $Q = x - 2\ln(P + p)$ met de negatieve $p$: dezelfde functie van $x$ en $p$ als eerst. Dus $Q = -2\operatorname{arsinh}(pe^{-x/2})$ geldt voor beide tekens, en het verloopt glad door $p = 0$; de controle met het haakje gebruikte het teken van $p$ niet. Dus de beweging van onderdeel (c) geldt voor alle $t$: voor $t > t_0$ geeft ze $p < 0$, en het deeltje gaat terug langs de weg waarlangs het kwam.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 6
+
+<Exercise id="p6" title="Een projectiel met de methode van Hamilton en Jacobi" points={11} mit="Problem 6">
+
+Los de beweging van een puntvormig projectiel met massa $m$ in een verticaal vlak op met de methode van Hamilton en Jacobi: bepaal zowel de vergelijking van zijn baan als de manier waarop zijn coördinaten van de tijd afhangen. Het wordt bij $t = 0$ afgeschoten vanuit de oorsprong met snelheid $v_0$, onder een hoek $\theta$ boven de horizontaal. We nemen $x$ horizontaal en $y$ omhoog (onze keuze), zodat
+
+<Formula label="Opgave 6: de hamiltoniaan" tex="H = \frac{p_x^2 + p_y^2}{2m} + mgy" cite="mit" at="Problem 6, p. 4 (our own set-up)" />
+
+De verdeling van de opgave in drie onderdelen, en van haar punten, is van ons.
+
+<Part label="a" points={4}>
+
+Schrijf de vergelijking van Hamilton en Jacobi (Hamilton-Jacobi equation) op en los haar op door de variabelen te scheiden. Noem de scheidingsconstanten $\alpha_x = p_x$ en $E$, en geef $\alpha_x$ uitgedrukt in de lanceergegevens, getypt met `m`, `v0` en `theta`.
+
+<Hint>
+
+$H$ hangt niet van de tijd af, dus $S = W(x, y) - Et$ (vergelijking (4.129) van de aantekeningen). $x$ is cyclisch (cyclic), dus $W = \alpha_x x + W_y(y)$.
+
+</Hint>
+
+<Hint>
+
+De vergelijking voor $W_y$ is $\left(\alpha_x^2 + (dW_y/dy)^2\right)/(2m) + mgy = E$. Los haar op naar $dW_y/dy$ en integreer: de integrand is een wortel uit een lineaire functie van $y$.
+
+</Hint>
+
+<Answer id="p6a-alpha" label="$\alpha_x =$" expr="m*v0*cos(theta)"
+  vars={{ m: [0.5, 2], v0: [2, 5], theta: [0.2, 0.7] }} names={{ v0: "v_0", theta: "\\theta" }}
+  mistakes={[
+    { expr: "m*v0*sin(theta)", hint: "θ wordt gemeten vanaf de horizontaal, dus de horizontale impuls is m v₀ cos θ." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Bij een hamiltoniaan zonder tijd valt de hoofdfunctie (principal function) uiteen in $W - Et$, en de cyclische coördinaat $x$ laat zich afscheiden als $\alpha_x x$.
+
+<Step title="De vergelijking">
+
+Met $p_x = \partial S/\partial x$ en $p_y = \partial S/\partial y$ luidt de vergelijking van Hamilton en Jacobi, $H + \partial S/\partial t = 0$ (vergelijking (4.104) van de aantekeningen, pagina 73), hier:
+
+<Formula label="Opgave 6(a): de vergelijking van Hamilton en Jacobi" tex="\frac{1}{2m}\left[\left(\frac{\partial S}{\partial x}\right)^2 + \left(\frac{\partial S}{\partial y}\right)^2\right] + mgy + \frac{\partial S}{\partial t} = 0" cite="mit" at="Problem 6, p. 4 (our own solution)" />
+
+De vorm van de aantekeningen voor een hamiltoniaan zonder tijd is
+
+<Formula label="Opgave 6(a): de tijd afscheiden" tex="S(q, \alpha, t) = W(q, \alpha) - \alpha_1 t" cite="reading1" at="Section 4.4, eq. (4.129), p. 76" />
+
+met hier $\alpha_1 = E$.
+
+</Step>
+
+<Step title="Scheiden">
+
+Met $S = \alpha_x x + W_y(y) - Et$ is $dW_y/dy = \sqrt{2mE - \alpha_x^2 - 2m^2gy}$, en
+
+<Formula label="Opgave 6(a): de hoofdfunctie" tex="S = \alpha_x x - \frac{\left(2mE - \alpha_x^2 - 2m^2gy\right)^{3/2}}{3m^2g} - Et" cite="mit" at="Problem 6, p. 4 (our own solution)" />
+
+Bij de lancering is $p_x = m v_0\cos\theta$, en $p_x = \partial S/\partial x = \alpha_x$ is constant, dus $\alpha_x = mv_0\cos\theta$; en $E = \frac12mv_0^2$.
+
+</Step>
+
+<Step title="Controle">
+
+$\partial S/\partial y = \sqrt{2mE - \alpha_x^2 - 2m^2gy}$, en $(\partial S/\partial x)^2 + (\partial S/\partial y)^2 = 2mE - 2m^2gy$: met de term $mgy$ erbij is $H = E$. Bij $y = 0$ is $p_y = \sqrt{m^2v_0^2 - m^2v_0^2\cos^2\theta} = mv_0\sin\theta$, de verticale impuls bij de lancering.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+Bepaal de vergelijking van de baan, $y(x)$, uit de constante $\beta_x = \partial S/\partial\alpha_x$, getypt met `x`, `g`, `v0` en `theta`. Bepaal daarna (onze toevoeging, onze getallen) hoe ver het projectiel vliegt voordat het terug is op de lanceerhoogte, voor $v_0 = 20$ m/s, $\theta = 30°$ en $g = 9.81$ m/s². Geef de afstand in meter (tolerantie 1%).
+
+<Hint>
+
+$\beta_x = x + \frac{\alpha_x}{m^2g}\sqrt{2mE - \alpha_x^2 - 2m^2gy}$ bevat de tijd niet. Leg $\beta_x$ vast met de lancering vanuit de oorsprong, en los daarna op naar $y$.
+
+</Hint>
+
+<Hint>
+
+Kwadrateer $x - \beta_x$. Met $2mE - \alpha_x^2 = m^2v_0^2\sin^2\theta$ is de uitkomst een parabool in $x$.
+
+</Hint>
+
+<Answer id="p6b-path" label="$y(x) =$" expr="x*tan(theta) - g*x^2/(2*v0^2*cos(theta)^2)"
+  vars={{ x: [0.5, 2], g: [9, 10], v0: [4, 8], theta: [0.2, 0.7] }} names={{ v0: "v_0", theta: "\\theta" }}
+  mistakes={[
+    { expr: "x*tan(theta) - g*x^2/(2*v0^2)", hint: "De horizontale snelheid is v₀ cos θ, dus de tijd om x te bereiken is x/(v₀ cos θ); het kwadraat daarvan brengt de factor cos²θ mee." }
+  ]} />
+
+<Answer id="p6b-range" label="Horizontale afstand tot de terugkeer op de lanceerhoogte:" value="35.3" unit="m" tolerance="1%" calc="p6b-range" />
+
+<Solution>
+
+**Het idee.** $\beta_x = \partial S/\partial\alpha_x$ is een van de nieuwe constante coördinaten, en ze bevat de tijd niet: haar constant stellen geeft direct de vorm van de baan.
+
+<Step title="De constante">
+
+<Formula label="Opgave 6(b): de eerste nieuwe coördinaat" tex="\beta_x = \frac{\partial S}{\partial\alpha_x} = x + \frac{\alpha_x}{m^2g}\sqrt{2mE - \alpha_x^2 - 2m^2gy}" cite="mit" at="Problem 6, p. 4 (our own solution)" />
+
+Bij de lancering is $x = y = 0$ en is de wortel gelijk aan $mv_0\sin\theta$, dus $\beta_x = v_0^2\sin\theta\cos\theta/g$. (Zolang het projectiel stijgt, is de wortel $+p_y$; na het hoogste punt is hij $-p_y$. In de gekwadrateerde vorm hieronder valt het teken weg.)
+
+</Step>
+
+<Step title="De baan">
+
+Kwadrateren geeft $(x - \beta_x)^2 = \frac{\alpha_x^2}{m^4g^2}\left(m^2v_0^2\sin^2\theta - 2m^2gy\right)$, dus $y = \frac{v_0^2\sin^2\theta}{2g} - \frac{g(x - \beta_x)^2}{2v_0^2\cos^2\theta}$. Uitgewerkt:
+
+<Formula label="Opgave 6(b): de baan" tex="y = x\tan\theta - \frac{g\,x^2}{2v_0^2\cos^2\theta}" cite="mit" at="Problem 6, p. 4 (our own solution)" />
+
+een parabool met haar top bij $x = \beta_x$, op hoogte $v_0^2\sin^2\theta/(2g)$.
+
+</Step>
+
+<Step title="De worpafstand">
+
+$y = 0$ opnieuw bij $x = 2\beta_x = v_0^2\sin 2\theta/g = (400 \times 0.8660)/9.81 = 35.3$ m.
+
+</Step>
+
+<Step title="Controle">
+
+Bij $\theta = 45°$ is de worpafstand $v_0^2/g$ het grootst, zoals het hoort; voor $\theta \to 0$ is de baan dicht bij de oorsprong de horizontale lijn $y = 0$. Wie $\sin\theta$ gebruikt in plaats van $\sin 2\theta$, krijgt 20,4 m, een veelgemaakte fout.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={3}>
+
+Bepaal $x(t)$ en $y(t)$ uit de tweede constante, $\beta_E = \partial S/\partial E$. Typ ze met `v0`, `theta`, `g` en `t`.
+
+<Hint>
+
+$\beta_E = -t - \frac{1}{mg}\sqrt{2mE - \alpha_x^2 - 2m^2gy}$. De wortel is $p_y$ (met zijn teken), dus dit zegt dat $p_y$ een lineaire functie van de tijd is.
+
+</Hint>
+
+<Answer id="p6c-x" label="$x(t) =$" expr="v0*cos(theta)*t"
+  vars={{ v0: [4, 8], theta: [0.2, 0.7], t: [0.1, 1] }} names={{ v0: "v_0", theta: "\\theta" }}
+  mistakes={[
+    { expr: "v0*sin(theta)*t", hint: "θ is de hoek boven de horizontaal: de horizontale snelheid is v₀ cos θ." }
+  ]} />
+
+<Answer id="p6c-y" label="$y(t) =$" expr="v0*sin(theta)*t - g*t^2/2"
+  vars={{ v0: [4, 8], theta: [0.2, 0.7], g: [9, 10], t: [0.1, 1] }} names={{ v0: "v_0", theta: "\\theta" }}
+  mistakes={[
+    { expr: "v0*sin(theta)*t - g*t^2", hint: "De methode geeft p_y = mv₀ sin θ − mgt; integreren van ẏ = p_y/m geeft ½gt², niet gt²." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De tweede nieuwe coördinaat, geconjugeerd aan $E$, bevat de tijd; haar constant stellen geeft $p_y(t)$, en met de baan van onderdeel (b) de coördinaten.
+
+<Step title="De tijd">
+
+<Formula label="Opgave 6(c): de tweede nieuwe coördinaat" tex="\beta_E = \frac{\partial S}{\partial E} = -t - \frac{1}{mg}\sqrt{2mE - \alpha_x^2 - 2m^2gy}" cite="mit" at="Problem 6, p. 4 (our own solution)" />
+
+Met de wortel gelijk aan $p_y$: $p_y = -mg(t + \beta_E)$. Bij $t = 0$ is $p_y = mv_0\sin\theta$, dus $\beta_E = -v_0\sin\theta/g$ en $p_y = mv_0\sin\theta - mgt$.
+
+</Step>
+
+<Step title="De coördinaten">
+
+De wortel in het kwadraat is $p_y^2 = m^2v_0^2\sin^2\theta - 2m^2gy$, dus $y = \left(m^2v_0^2\sin^2\theta - p_y^2\right)/(2m^2g)$; en uit onderdeel (b) volgt $x = \beta_x - \frac{\alpha_x}{m^2g}p_y$. Invullen van $p_y(t)$ geeft
+
+<Formula label="Opgave 6(c): de beweging" tex="x(t) = v_0\cos\theta\;t, \qquad y(t) = v_0\sin\theta\;t - \tfrac12 g\,t^2" cite="mit" at="Problem 6, p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="Controle">
+
+Dit zijn de bekende uitkomsten van de elementaire mechanica, zoals het blad beloofde. Elimineren van $t = x/(v_0\cos\theta)$ geeft de baan van onderdeel (b) terug. Het projectiel is weer op $y = 0$ bij $t = 2v_0\sin\theta/g$, waar $x = v_0^2\sin2\theta/g$, de worpafstand die daar gevonden is.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>

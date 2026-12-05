@@ -283,6 +283,11 @@ for (const page of site.pages)
 for (const page of site.pages)
   for (const e of mathTextErrors(page.body))
     err(page.file, `<${e.component} ${e.attribute}> has maths KaTeX cannot typeset: $${e.tex}$ (${e.error})`);
+// Summaries may hold inline maths too (lib/summary.ts): it must typeset.
+for (const page of site.pages)
+  for (const m of (page.summary ?? "").matchAll(/\$([^$]+)\$/g))
+    if (mathTextErrors(`<Formula label="$${m[1]}$" />`).length)
+      err(page.file, `summary has maths KaTeX cannot typeset: $${m[1]}$`);
 
 // Read-aloud and the "In words" panels say every formula in words (lib/speech.ts). Warn about any part of a formula
 // the converter cannot put into words, so it is not silently skipped.

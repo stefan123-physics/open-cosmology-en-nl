@@ -35,6 +35,7 @@ import { pageCapitals, texToSpeech } from "../lib/speech";
 import { pageSpoken, symbolsOnPage } from "../lib/symbols";
 import { glossaryHref, loadGlossary } from "../lib/glossary";
 import { pageTex } from "../lib/tex-scan";
+import { summaryPlain } from "../lib/summary";
 
 const OUT: Record<Lang, string> = { en: path.join("public", "pagefind"), nl: path.join("public", "pagefind-nl") };
 
@@ -126,7 +127,7 @@ function lessonHtml(page: Page, parse: (s: string) => Node, lang: Lang = "en"): 
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(page.title)}</title></head><body>
 <main data-pagefind-body data-pagefind-meta="where:${esc(page.course)} · ${esc(String(page.lecture))}">
 <h1 data-pagefind-meta="title">${esc(page.title)}</h1>
-${page.summary ? `<p>${esc(page.summary)}</p>` : ""}
+${page.summary ? `<p>${esc(summaryPlain(page.summary, lang))}</p>` : ""}
 ${body}
 ${names.length ? `<p data-pagefind-weight="0.5">Symbols: ${names.join(", ")}.</p>` : ""}
 </main></body></html>`;
