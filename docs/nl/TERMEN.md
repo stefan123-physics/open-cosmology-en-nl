@@ -3866,7 +3866,7 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 | angular momentum barrier | de centrifugaalbarrière | | 8-05-problem-set-11 |
 | bump; node theorem; turning points | de bult; de knopenstelling; de keerpunten | | 8-05-problem-set-11 |
 | hyperfine coupling; field term, ladder terms, flip term | de hyperfijnkoppeling; de veldterm, de laddertermen, de omklapterm | | 8-05-problem-set-11 |
-| off-diagonal entry; Gaussian units | het element buiten de diagonaal; Gaussische eenheden | | 8-05-problem-set-11 |
+| off-diagonal entry; Gaussian units | het element buiten de diagonaal; Gausseenheden | as row "Gaussian units" (not "Gaussische eenheden") | 8-05-problem-set-11 |
 | nuclear charge; beta decay; Yukawa potential | de kernlading; het bètaverval; de Yukawapotentiaal (hij) | | 8-05-problem-set-11 |
 | spot check / died out | ter controle / weggevallen | never "steekproef" / "uitgestorven" | 8-05-problem-set-11 |
 | perturbation theory (non-degenerate / degenerate) | de (niet-)ontaarde storingstheorie | 8.06 | nondegenerate-perturbation-theory |
