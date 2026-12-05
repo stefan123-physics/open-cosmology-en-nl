@@ -85,3 +85,11 @@ The physics is correct throughout. I checked every sign and factor (Christoffel 
 - #5: standard sirens now need a host-galaxy redshift. GW170817 (2017) is named as a later development, with its own calcs fact entry.
 - Info: kept as they are. The cross curve sits on the circle until h× is raised, which is intended.
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- The summary: every formula and symbol ($z$, $t - z$, $h_+ = h^{\text{TT}}_{xx} = -h^{\text{TT}}_{yy}$, $h_\times = h^{\text{TT}}_{xy}$, $h^{\text{TT}}_{xx}$, $d^2\xi^j/dt^2 = \frac12\ddot h^{\text{TT}}_{jk}\,\xi^k$ and the quadrupole formula $h^{\text{TT}}_{ij} = (2G/r)(P_{ik}P_{jl} - \frac12 P_{ij}P_{kl})\ddot I_{kl}(t - r)$) is now TeX between dollar signs instead of Unicode text.
+- Formula labels "A plane gravitational wave travelling along z", "Light along x in the wave" and "Projection onto the plane transverse to n" now have $z$, $x$ and $\hat n$.
+- Plot caption: "along z", "h of order 10⁻²¹", "h₊" and "h×" are now $z$, $h$ of order $10^{-21}$, $h_+$ and $h_\times$.
+- calcs/8.962/gravitational-waves-quadrupole-formula.yaml: the `where:` lines of `light-expansion` and `projector-kills-n` quote the new labels, and the `shown:` line of `facts` quotes the new caption text ("real waves have $h$ of order $10^{-21}$").
