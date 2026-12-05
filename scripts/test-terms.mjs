@@ -11,6 +11,7 @@
 //   npm run build && npm run start          (or any running copy of the site)
 //   npm run test:terms                      (BASE_URL=http://localhost:3000 by default; BROWSER=path to chrome/edge)
 //   PAGES=vectors,homogeneous-expansion npm run test:terms     only those lessons; ONLY=1,3 only those sizes
+//   PAGES=/nl/highschool/hs-1/relative-velocity npm run test:terms   an address as it is (Dutch or High School pages)
 //
 // Exits with code 1 if any check fails.
 import { spawn } from "node:child_process";
@@ -54,7 +55,8 @@ if (!browserPath) {
 const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text().catch(() => "");
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 const slugs = process.env.PAGES ? process.env.PAGES.split(",") : DEFAULT_PAGES;
-const pages = slugs.map((s) => urls.find((u) => u.startsWith("/courses/") && u.endsWith(`/${s}`))).filter(Boolean);
+// A slug finds the English lesson; an address (starting with "/", e.g. /nl/highschool/hs-1/relative-velocity) is used as it is.
+const pages = slugs.map((s) => (s.startsWith("/") ? s : urls.find((u) => u.startsWith("/courses/") && u.endsWith(`/${s}`)))).filter(Boolean);
 if (!pages.length) {
   console.error(`None of the lessons found at ${BASE} (is the site running?)`);
   process.exit(2);
