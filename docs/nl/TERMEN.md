@@ -4909,3 +4909,22 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | torque density | de krachtmomentdichtheid | |
 | wind tunnel | de windtunnel | |
 | very nearly incompressible | vrijwel onsamendrukbaar | |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 6.4 to 6.6)
+
+| English | Dutch | Note |
+|---|---|---|
+| rigid rotation (on a page that also has curl) | de starre draaiing | "de rotatie" is then kept for curl; elsewhere "de starre rotatie" stays |
+| velocity potential | de snelheidspotentiaal | |
+| d'Alembert's paradox | de paradox van d'Alembert | |
+| disturbance (flow, sound) | de verstoring | |
+| Mach cone | de Machkegel | |
+| shock cone | de schokkegel | |
+| half-angle of a cone | de halve tophoek | |
+| shear rate | de afschuifsnelheid | |
+| traceless / trace | spoorloos / het spoor | as in Dutch 8.07 |
+| internal friction | de inwendige wrijving | |
+| entropy production | de entropieproductie | |
+| photon-baryon fluid | de vloeistof van fotonen en baryonen | as on the Dutch 8.902 pages |
+| wake(s) | het zog | |
+| random walk | de toevalsbeweging | |
