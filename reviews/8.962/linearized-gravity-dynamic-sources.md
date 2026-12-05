@@ -72,3 +72,11 @@ Summary: physics, signs and factors are all correct, every number and quiz answe
 - W3: the callout now credits Bardeen's gauge-invariant formalism and says Hughes credits Bertschinger as the inspiration.
 - Info: the reference and all citations now point to Sec. 2.2. The EM formula is marked as the page's own version of the p. 6 example. "Conservation of pain" is attributed to Hughes. The tautological calcs entry `green-static` is removed. "About 16 years" is left as Hughes's own figure.
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- The summary: every formula and symbol ($\Box\bar h_{\mu\nu} = -16\pi G\,T_{\mu\nu}$, the retarded solution $\bar h_{\mu\nu}(t, \vec x) = 4G\int d^3x'\,T_{\mu\nu}(t - |\vec x - \vec x'|, \vec x')/|\vec x - \vec x'|$, $h_{\mu\nu}$, $T_{\mu\nu}$, $h^{\text{TT}}_{ij}$, $\Box h^{\text{TT}}_{ij} = -16\pi G\,\sigma_{ij}$) is now TeX between dollar signs instead of Unicode text.
+- leadsTo: "h^TT_ij" in the Lecture 16 and 17 entries is now $h^{\text{TT}}_{ij}$, and "Φ" in the 8.902 entry is now $\Phi$.
+- WorkedExample title "Checking that Φ is gauge invariant" now has $\Phi$; Step title "Why φ alone is not physical" now has $\phi$.
+- The `where:` line of `Phi-invariant` in calcs/8.962/linearized-gravity-dynamic-sources.yaml now quotes the new title (no `shown:` line quoted the changed text).
