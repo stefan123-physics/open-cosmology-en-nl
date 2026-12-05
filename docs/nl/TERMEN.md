@@ -737,7 +737,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | weak equivalence principle | het zwakke equivalentieprincipe |  | `weak-equivalence-principle` |
 | wavelength | de golflengte |  | `wavelength` |
 | 4-potential | de vierpotentiaal | ook: de 4-potentiaal | `four-potential` |
-| current 4-vector | de vierstroom | ? ook: de 4-stroomvector, de stroomviervector | `four-current` |
+| current 4-vector | de stroom-4-vector | as on the 8.033 pages; ook: de 4-stroom | `four-current` |
 | Lorentz matrix | de Lorentzmatrix |  | `lorentz-matrix` |
 | boost | de boost | ? Engels gebruikt; ook: de Lorentz-boost | `boost` |
 | aether drag | het meeslepen van de ether | ? ook: de ethermeesleping | `aether-drag` |
@@ -961,7 +961,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | Casimir operator | de Casimiroperator |  | `casimir-operator` |
 | Parseval's theorem | de stelling van Parseval |  | `parsevals-theorem` |
 | momentum space | de impulsruimte |  | `momentum-space` |
-| Gaussian | de Gaussfunctie | ? ook: de gaussiaan, de klokkromme | `gaussian` |
+| Gaussian | de Gaussische functie | ook: de Gaussfunctie | `gaussian` |
 | Gaussian units | de Gausseenheden | ook: het Gauss-stelsel, het cgs-stelsel | `gaussian-units` |
 | polarizer | het polarisatiefilter | ook: de polarisator | `polarizer` |
 | photon | het foton |  | `photon` |
@@ -1009,7 +1009,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | statistically independent | statistisch onafhankelijk |  | `statistically-independent` |
 | convolution | de convolutie |  | `convolution` |
 | central limit theorem | de centrale limietstelling |  | `central-limit-theorem` |
-| Lorentzian | de Lorentzkromme | ? ook: de lorentziaan, het Lorentz-profiel | `lorentzian` |
+| Lorentzian | de Lorentzverdeling | as on the pages; ook: de Cauchyverdeling | `lorentzian` |
 | Johnson noise | de Johnsonruis | ook: thermische ruis | `johnson-noise` |
 | shot noise | de hagelruis | ? ook: "shot noise" (Engels, vaak gebruikt) | `shot-noise` |
 | random process | het stochastische proces |  | `random-process` |
@@ -1023,7 +1023,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | quasi-static | quasistatisch |  | `quasi-static` |
 | isotherm | de isotherm |  | `isotherm` |
 | adiabat | de adiabaat |  | `adiabat` |
-| diathermic | diatherm | ? ook: warmtedoorlatend | `diathermic` |
+| diathermic | diatherm | (warmtedoorlatend) | `diathermic` |
 | zeroth law | de nulde hoofdwet |  | `zeroth-law-of-thermodynamics` |
 | first law of thermodynamics | de eerste hoofdwet van de thermodynamica |  | `first-law-of-thermodynamics` |
 | second law of thermodynamics | de tweede hoofdwet van de thermodynamica |  | `second-law-of-thermodynamics` |
@@ -1035,7 +1035,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | Carnot cycle | de Carnotkringloop | ? ook: het Carnot-proces, de Carnot-cyclus | `carnot-cycle` |
 | thermodynamic potential | de thermodynamische potentiaal |  | `thermodynamic-potential` |
 | Helmholtz free energy | de vrije energie van Helmholtz | ook: de Helmholtz-vrije energie | `helmholtz-free-energy` |
-| Gibbs free energy | de vrije enthalpie van Gibbs | ? ook: de vrije energie van Gibbs, de Gibbs-energie | `gibbs-free-energy` |
+| Gibbs free energy | de vrije enthalpie van Gibbs | ook: de vrije energie van Gibbs, de Gibbsfunctie | `gibbs-free-energy` |
 | enthalpy | de enthalpie |  | `enthalpy` |
 | natural variables | de natuurlijke variabelen |  | `natural-variables` |
 | Maxwell relations | de relaties van Maxwell | ook: de Maxwell-relaties | `maxwell-relations` |
@@ -1141,7 +1141,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | Schwarz inequality | de ongelijkheid van Cauchy-Schwarz | ? ook: de ongelijkheid van Schwarz (zoals in het Engels) | `schwarz-inequality` |
 | singlet | het singlet | ook: de singlettoestand | `singlet` |
 | spherical Bessel function | de sferische Besselfunctie |  | `spherical-bessel-function` |
-| spin-½ | spin-½ |  | `spin-half` |
+| spin-½ | spin ½ | with a hyphen in compounds: spin-½-deeltje | `spin-half` |
 | squeezed state | de geknepen toestand | ? ook: "squeezed state" (Engels, vaak gebruikt) | `squeezed-state` |
 | Stern–Gerlach experiment | het experiment van Stern en Gerlach | ook: het Stern-Gerlach-experiment | `stern-gerlach-experiment` |
 | surjective | surjectief |  | `surjective` |
@@ -1295,7 +1295,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | cosmic string | de kosmische snaar |  | `cosmic-strings` |
 | cosmic time | de kosmische tijd |  | `cosmic-time` |
 | cosmological constant | de kosmologische constante |  | `cosmological-constant` |
-| cosmological no-hair theorem | het kosmologische no-hairtheorema | ? ook: de kosmologische "geen haar"-stelling | `cosmological-no-hair` |
+| cosmological no-hair theorem | het kosmologische no-hairvermoeden | the word on the 8.286 page (it is a conjecture, not a proven theorem) | `cosmological-no-hair` |
 | de Sitter space | de De Sitter-ruimte | ? spelling ook: de-Sitterruimte, de ruimte van De Sitter | `de-sitter-space` |
 | development angle | de ontwikkelingshoek | ? Guths eigen term; geen Nederlandse traditie; ook: de parameterhoek | `development-angle` |
 | Dirac mass | de Diracmassa |  | `dirac-mass` |
@@ -1314,7 +1314,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | exponential expansion | de exponentiële uitdijing |  | `exponential-expansion` |
 | fine tuning | de fijnafstemming | ? ook: de fine-tuning (Engels, veel gebruikt) | `fine-tuning` |
 | firewall | de firewall | ? ook: de vuurmuur; Engels woord gebruikelijk | `firewall` |
-| flat | vlak |  | `flat` |
+| flat | vlak; als begrip: de vlakheid | glossary word "vlakheid" (forms vlakke, vlakker): bare "vlak" also matches "vlak na" and "het vlak" | `flat` |
 | flat universe | het vlakke heelal |  | `flat-universe` |
 | flatness problem | het vlakheidsprobleem |  | `flatness-problem` |
 | flavour | de smaak | ook: de flavour (Engels, veel gebruikt) | `flavour` |
@@ -1525,7 +1525,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | second virial coefficient | de tweede viriaalcoëfficiënt |  | `second-virial-coefficient` |
 | additive | additief |  | `additive` |
 | antiferromagnet | de antiferromagneet |  | `antiferromagnet` |
-| band | de energieband | ook: de band | `energy-band` |
+| band | de band | as on the 8.08 pages; ook: de energieband | `energy-band` |
 | Brillouin zone | de Brillouinzone |  | `brillouin-zone` |
 | conduction band | de geleidingsband |  | `conduction-band` |
 | valence band | de valentieband |  | `valence-band` |
@@ -1575,7 +1575,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | fractional statistics | de fractionele statistiek |  | `fractional-statistics` |
 | free energy | de vrije energie |  | `free-energy` |
 | gapless | zonder energiekloof | ? ook: "gapless" (Engels, vaak gebruikt), kloofloos | `gapless` |
-| Gross–Pitaevskii equation | de Gross-Pitaevskiivergelijking | ? spelling ook: Gross-Pitaevskii-vergelijking | `gross-pitaevskii-equation` |
+| Gross–Pitaevskii equation | de vergelijking van Gross en Pitaevskii | as on the 8.08 pages (decision 2 style) | `gross-pitaevskii-equation` |
 | Hall effect | het Halleffect |  | `hall-effect` |
 | Hall resistivity | de soortelijke Hallweerstand | Hall resistance V_H/I: de Hallweerstand (A, 2026-12-04) | `hall-resistivity` |
 | heat conduction | de warmtegeleiding |  | `heat-conduction` |
@@ -1836,7 +1836,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | spectral energy distribution | de spectrale energieverdeling | ook: SED | `spectral-energy-distribution` |
 | stellar population synthesis | de sterpopulatiesynthese | ? ook: de synthese van sterpopulaties | `stellar-population-synthesis` |
 | stellar population | de sterpopulatie |  | `stellar-population` |
-| coeval | even oud | ook: gelijktijdig ontstaan | `coeval` |
+| coeval | even oud; een even oude (ster)populatie | glossary term "even oude populatie" | `coeval` |
 | star formation rate | de stervormingssnelheid | ook: het stervormingstempo | `star-formation-rate` |
 | initial mass function | de initiële massafunctie | ook: IMF | `initial-mass-function` |
 | Salpeter IMF | de Salpeter-IMF |  | `salpeter-imf` |
@@ -1986,7 +1986,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | galaxy | het sterrenstelsel | besluit 12 (Claude, eigenaar controleert) | `galaxy` |
 | supernova | de supernova |  | `supernova` |
 | modified Newtonian dynamics | de gewijzigde newtoniaanse dynamica | afkorting MOND blijft | `mond` |
-| short-ward | kortgolvig | ? ook: aan de kortegolflengtekant | `short-ward` |
+| short-ward | aan de kortegolfkant | ook: aan de blauwe kant | `short-ward` |
 
 ### Ferreras
 
@@ -5099,3 +5099,4 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | monopole; scatter; renormalization; traceless symmetric part (glossary 8.07, Account B) | de monopool (multipole sense; English `monopole` now skips 8.07 Problem Sets 7 and 10, where it means a magnetic monopole); verstrooien, verstrooit (no participles, as the English forms); renormalisatie with the form "opnieuw genormeerde" only ("opnieuw genormeerd" caught 8.04 Set 7); het spoorloze symmetrische deel. Change request for A: on 8.03 electromagnetic-waves, hs-6 magnetic-fields-and-force and 8.07 magnetic-dipole-force-torque-maxwell write "magnetische monopool" where a magnetic monopole is meant (the English pages do not use "monopole" there, so the glossary cannot skip them) | review finding | glossary 8.07 |
 | Gross–Pitaevskii equation; Einstein relation; effective mass; Euler's equation (fluid); energy band (glossary 8.08, Account B) | de vergelijking van Gross en Pitaevskii (as on the pages); English scopes (texts and keys unchanged): `einstein-relation` to 8.08 ("relatie van Einstein" is the A/B relation on 8.06), `effective-mass` to 8.044 and 8.08, `eulers-equation-fluid` to 8.08 ("vergelijking van Euler" is mostly the rigid-body or Euler–Lagrange equation elsewhere; the 8.09 fluid pages stay unmarked); de band for an energy band (as on the 8.08 pages, forms energieband(en)); de vergelijking van Van der Waals. Change request for A: main-list rows `gross-pitaevskii-equation` and `energy-band` to match | review finding | glossary 8.08 |
 | Euler's equation(s); spiral; Bernoulli; isotherm; mass flux density (glossary 8.09, Account B) | de vergelijking van Euler (fluid, 8.09 `euler-equation`, marked) and de vergelijkingen van Euler (rigid body, 8.09 `eulers-equations`, scoped in English to the four rigid-body pages); 8.08's `eulers-equation-fluid` gave up both forms ("mark": false); the 8.09 spiral words and "wet van Bernoulli" are "mark": false because Account A's 18.03 words own "stabiele/instabiele spiraal" and "vergelijking van Bernoulli"; English scopes: 8.044 `isotherm` to the pages that use the curve, `principal-axes` to 8.09 and 8.044, `mass-flux-density` to 8.08, 8.09 and 8.962; English mass-flux-density long text corrected (the divergence equals the rate at which density falls). Change request for A: scope the English 18.03 `bernoulli-equation` meaning (e.g. `pages: ["substitution-methods"]`), it marks 9 fluid uses on 8.09 | review finding | glossary 8.09 |
+| steady state (8.03) vs stationary state (8.04) | de stationaire toestand (8.03 `steady-state`) vs de stationaire quantumtoestand (8.04 `stationary-state`, "mark": false) | English `steady-state` general meaning scoped to the courses whose pages use the classical sense, so quantum pages are not given it; main-list rows above aligned with the glossary terms (issues #3, #4, #5) | Account B, 2026-12-05 | glossary 8.03 / 8.04 |
