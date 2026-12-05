@@ -61,3 +61,5 @@ Every `<Formula>` was compared with the rendered notes pages (printed p. = PDF p
 - Info 3: the summary now says the symmetry axis precesses about L at the constant tilt θ₀ and ω goes round with it.
 - Info 4: the third root is now "at or above u = 1 (exactly at 1 only when p_phi = p_psi)".
 - Info 5: calcs entries `ex-phidot-avg` and `ex-period` now cite eq. (2.90), p. 48, marked as the page's own fast-top estimate.
+
+Later fix (2026-12-05, Account A): summary's list of motions corrected (steady precession named once, wavy precession added).

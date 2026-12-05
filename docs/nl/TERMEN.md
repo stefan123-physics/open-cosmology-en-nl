@@ -4802,3 +4802,22 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | joint (double pendulum) | het scharnier | |
 | bounce / swing / rock (modes) | op en neer veren / zwaaien / wippen (de wipbeweging) | |
 | T̂ as weight (orthogonality) | met T̂ als gewichtsmatrix | avoids "gewicht" = weight (decision 24) |
+
+## Additions (Account A, 2026-12-05, 8.09 Sections 2.5, 4.3 and 4.4)
+
+| English | Dutch | Note |
+|---|---|---|
+| wavy precession / loops / cusps | de golvende precessie / de lussen / de spitsen | |
+| prolate / oblate | langgerekt / afgeplat | |
+| instantaneous rotation axis | de momentane draaias | |
+| nodding (nutation) | het knikken | |
+| rate of turning (φ̇, ψ̇, Ω) | de hoeksnelheid, "in een constant tempo" | never a bare "snelheid" |
+| wobble | de schommelbeweging | as on euler-equations-rigid-body |
+| observable | de observabele | the main-list row, never "waarneembare grootheid" |
+| explicit time dependence | de expliciete tijdafhankelijkheid | |
+| H-J equation | de HJ-vergelijking, after "(kort: de HJ-vergelijking)" | |
+| complete solution (H-J) | de volledige oplossing | |
+| leading term (WKB) | de hoofdterm | |
+| test case | het proefgeval | |
+| branch | de tak | |
+| "in its own right" | zelfstandig | not "op zichzelf" |
