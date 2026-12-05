@@ -58,3 +58,7 @@ No error-level differences found. Definition (present proper/physical distance, 
 
 ## Status
 - Marked `reviewed` on 2026-11-14: the owner decided that review against MIT's notes, slides and transcripts (with all findings resolved) is sufficient; the lecture videos are not compared.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

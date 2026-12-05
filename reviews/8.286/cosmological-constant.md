@@ -66,3 +66,7 @@ Recomputed with a Python script (G = 6.674e-11, c = 2.998e8, Mpc = 3.0857e22 m, 
 - Info (1916): reworded. Guth dates general relativity to 1916, and a bracketed note gives the November 1915 field equations and the 1916 full paper.
 - Info (plot domain): widened to [−1.6, 1], so the Big Bang stays on screen up to Ω_vac = 0.95 (age 1.49/H₀).
 - Info items left as they are: "Lecture 15" for the energy equation (consistent with the site), and the omitted remark about laws of physics changing.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

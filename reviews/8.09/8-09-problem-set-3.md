@@ -123,3 +123,7 @@ COUNTS: errors=1 warnings=2 info=5
 - Info (5(c)): the statement now says "The sheet calls them body axes, but they turn with the line of contact, not with the cone".
 - Info (lesson rotating-frames-coriolis-force): no change needed; after fix 1 the set and the lesson agree.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

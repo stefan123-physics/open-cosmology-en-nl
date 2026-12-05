@@ -68,3 +68,7 @@ All recomputed with Python/SymPy:
 9. Expected; resolves with Section 6.8.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

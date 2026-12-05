@@ -130,3 +130,7 @@ COUNTS: errors=0 warnings=1 info=3
 - `status: reviewed`.
 
 Later fix (2026-12-04, Account A, found by the Dutch translation): Problem 3(a), Step "The Lagrangian": "The speed in spherical coordinates is" became "The squared speed in spherical coordinates is" (the expression is v²).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

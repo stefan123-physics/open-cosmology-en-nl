@@ -66,3 +66,7 @@ Compared with Stewart's typed 8.09 notes, Chapter 7, Section 7.3 (7.3.1 "Motion 
 3. The frontmatter summary now says ∇·f = 0 "guarantees" such an E.
 4. The `at=` of eq. (7.50) now reads "adapted (see below)".
 5–8. No change needed. The rabbits-and-sheep sentence is rephrased in our own structure.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

@@ -143,3 +143,7 @@ COUNTS: errors=0 warnings=1 info=4
 - Info 4: the Problem 2(a) mistake hint now says the diagonal entries are twice the coefficients of the squares.
 - Info 5: Problem 1(b) check now says |ω|² is constant "since Ω, θ and ω₃ are".
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

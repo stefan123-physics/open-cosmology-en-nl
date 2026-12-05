@@ -96,3 +96,7 @@ COUNTS: errors=0 warnings=2 info=4
 - Warning 2: Problem 3's statement now says that E is 1 divided by a time squared with a(t_i) = 1 a pure number, as in this set; the parenthesis in the 3(a) check is reworded as the alternative in Guth's notch convention.
 - Info notes: no change needed.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

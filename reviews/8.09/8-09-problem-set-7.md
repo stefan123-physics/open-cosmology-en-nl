@@ -133,3 +133,7 @@ COUNTS: errors=2 warnings=1 info=6
 - Warning 1: the second reading's title now says "pp. 104–141".
 - Infos: no change (the isolated meeting points of three listed mistakes cannot affect the five-point checker, as the review shows).
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

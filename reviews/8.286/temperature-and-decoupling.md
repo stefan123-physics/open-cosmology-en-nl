@@ -84,3 +84,7 @@ These were recomputed with a Python script (CODATA ħ, c, G, k_B, MeV).
 ## Later change (2026-11-15, from the calculation audit, reviews/calc-audit.md)
 
 - Added a bracket after the formula "With g = 10¾": computed exactly, the formula gives 0.859 MeV and 9.97 × 10⁹ K; the lecture rounds them to 0.860 MeV and 9.98 × 10⁹ K, which the page keeps using. (The plot caption already noted the 0.859.) No other text or value changed. New calcs entries `kT-1s-exact-note` and `T-1s-exact-note` check the two exact values.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

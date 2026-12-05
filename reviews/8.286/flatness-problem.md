@@ -57,3 +57,7 @@ All values were recomputed with python3 (1 yr = 3.156 × 10^7 s).
 - Warning 2: added a bracket noting the transcript's "0.1 and 0.2" and that a range of about 0.1 to 2 is probably meant.
 - Warning 3: the later-developments callout now gives the Planck 2018 value as a 68% bound and calls it a modest tightening, without claiming it is a few times sharper.
 - Info: Dicke and Peebles are now credited as Guth credits them ("whose 1979 discussion he credits with introducing the problem"). The sign-convention bracket and the silent use of 0.0076 are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary, quiz and flashcards

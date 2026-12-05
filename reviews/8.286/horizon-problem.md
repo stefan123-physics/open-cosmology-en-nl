@@ -64,3 +64,7 @@ Recomputed with Python:
 
 - Warning: removed the uncited parenthesis about the Lecture 20 student question.
 - Info: "impossible to account for" changed to "very hard to account for", as Guth says it; the 23-horizon-distance sentence now says the distance is measured at decoupling, from the spot that would become our location; the worked example names 67.7 km/s/Mpc as a Planck-like value.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

@@ -133,3 +133,7 @@ COUNTS: errors=0 warnings=4 info=3
 - Info (4(a) wording): the right choice now reads "rope can be drawn from or returned to the heaps, whose energy is zero, so the span's length is free".
 - Other infos: no change.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

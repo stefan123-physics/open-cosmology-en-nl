@@ -69,3 +69,7 @@ verdict: needs-changes
 - Error: the plot point and caption now use 64.5 e-folds (28 ln 10) and −56.0 for a 10²⁸ expansion.
 - Warning: the Lecture 23 slides are now listed as a reading, labelled as © Science and not reproduced.
 - Info: flashcard 2 now says |Ω − 1| is reduced by a factor ~10⁵⁶; the "causally connected past" sentence is reworded; the callout gives n_s = 0.965 ± 0.004 and notes Planck 2013 had already found about 0.96.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary, quiz and flashcards

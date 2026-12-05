@@ -66,3 +66,7 @@ No differences found in the formulas (see below), the definitions, or the attrib
 - Info 3: added a bracket for the "turned out to be the case" slip.
 - Info 4: summary now says "at least about a Hubble length across".
 - Info 5: the quiz distractor is now "It produced too few monopoles".
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the quiz

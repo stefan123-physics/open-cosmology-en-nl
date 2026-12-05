@@ -87,3 +87,7 @@ I recomputed everything with a Python script (midpoint rule, 200,000 steps) and 
 - Errors (worked example): $d_L$ corrected to 2358 Mpc (A) and 2833 Mpc (B), using $c/H_0 = 4282.7$ Mpc (the earlier figures had used $c = 3\times10^5$ km/s).
 - Warning (later developments): the callout now says supernova samples on their own give roughly two-thirds of the critical density (about 65–70%), and mentions the 2024–25 DESI hint of evolving dark energy as an open question.
 - Info: the flashcard now writes $\Omega_{\text{rad},0}$, matching the page. The ψ_d / ψ_s labels are left as Guth uses them. The Lecture 20 slides are not added as a source here; they will be read when Lecture 20 is written.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

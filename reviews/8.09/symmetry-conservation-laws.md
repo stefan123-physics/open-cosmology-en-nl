@@ -87,3 +87,7 @@ Formula citations checked one by one against the page images:
 - Warning (symbols): the page-scoped meaning of r now covers both uses: a position in a continuous body (ρ(r), d³r) and, in the worked example, the bead's distance from the axis.
 - Info: the page now says that it writes the internal force of i on j as F_{i→j}; the angular-momentum paragraph now says "about the centre of mass"; the cart paragraph now says that the H = T + V argument of the previous page still applies when V depends explicitly on t (ẋp = 2T).
 - Other info notes: no change. `npm run content:check` and `npm run calc:test` pass.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

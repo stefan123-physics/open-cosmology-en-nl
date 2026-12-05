@@ -63,3 +63,7 @@ Formula citations checked against the page images: (6.52) p. 115, (6.53) p. 115,
 9. Expected; resolves when Section 6.4 is added.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

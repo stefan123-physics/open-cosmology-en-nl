@@ -132,3 +132,7 @@ COUNTS: errors=3 warnings=5 info=5
 - Warning 7: the intro now says "an angular frequency" and Problem 1(b) "at each fixed point whose eigenvalues are complex", so neither tells the reader how many spirals there are.
 - Warning 8: calcs `p5b-r2` and `p5c-p` now cite our own solution, not the notes.
 - Info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

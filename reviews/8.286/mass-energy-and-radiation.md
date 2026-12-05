@@ -73,3 +73,7 @@ All values were recomputed with a script (c = 2.99792458e8 m/s, year = 8766 h).
 - "The latest year Guth found figures for" now reads "the latest year Wikipedia had figures for when Guth looked".
 - Added that two-photon pair creation has a rather small cross section.
 - Added Guth's p. 12 remark that classical Maxwell theory gives the same 1/a⁴ result, with more work.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

@@ -137,3 +137,7 @@ COUNTS: errors=1 warnings=3 info=7
 - Warning 3 (Problem 3(c) check): now adds all three eigenvalues, $11.83 + (-22.83) + (-2.67) = -13.67$, the rate of (a); new calcs entry `p3c-trace`, `p3c-minus` quote updated.
 - Warning 4 (symbols): page-scoped meanings for η and x now cover η⃗ = x⃗ − x⃗* and the phase-space point x⃗ of the introduction.
 - Info: the Lyapunov exponent is now cited to Section 7.6.1; the introduction says the coarse sweep and part (c) discard 300 periods. Other info items left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

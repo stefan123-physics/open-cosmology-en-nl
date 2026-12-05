@@ -78,3 +78,7 @@ All values were recomputed with a script (CODATA k, ħ, c, e; ζ(3) summed numer
 - Warning (60% vs 68%): reworded to "photons are about 60% of the radiation; the neutrinos add another 68% of the photon value (1.68 = 1 + 0.68)".
 - Warning (callout): added the Planck 2018 reference for Σm_ν < 0.12 eV. Fixsen 2009 is now cited where the worked example uses T₀ and is gone from the "later developments" callout.
 - Info: "first topic" became "first new topic" for Lecture 17, and the page notes Guth's 2000 vs 1990 dates. No note added for the p. 21 per-degree-of-freedom wording, since the page already states the correct physics.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and flashcards

@@ -100,3 +100,7 @@ Everything else checked agrees with the source:
 - Errors fixed: citations corrected to transcript p. 8 (ψ form), pp. 17–18 (imaginary angle, argued in words; formula worked out on the page) and p. 21 (proper radius).
 - sin²ψ → −sinh²χ sign flip now mentioned; Guth's homogeneity claim described as an expectation; Weinberg theorem tied to transcript p. 19; plot caption notes the northern hemisphere.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and flashcards

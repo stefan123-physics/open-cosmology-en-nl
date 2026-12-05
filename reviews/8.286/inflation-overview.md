@@ -86,3 +86,7 @@ Formula citations (all checked against the slides PDF):
 ## Correction (2026-11-20)
 
 The calcs entries `doublings`, `doublings-guth` and `duration` cited slide 10 for Guth's inflation figures; slide 10 is about Ω. Checked in the Lecture 1 slides PDF: the patch of 10⁻²⁸ cm and the doubling time of 10⁻³⁷ s are on slide 4, and the factor of at least 10²⁸ (about 100 doublings), the 10⁻³⁵ s and the marble on slide 5. The entries now cite slides 4–5 and say that the 10⁻²⁶ cm, 3 cm and 5 × 10⁻³⁷ s inputs are the page's own variant. The page itself was correct (its Ω formula rightly cites slide 10). Found by the review of High School lesson 0.9; fixed with the owner's approval.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the quiz and flashcards

@@ -53,3 +53,7 @@ All 19 `<Formula>` blocks were compared with the rendered notes pages (printed p
 - Warning (physical explanation of the drifts): reworded in terms of conservation of angular momentum about the Earth's axis: rising, the ball's eastward speed drops while keeping pace with the ground would need more; falling, the stone's eastward speed grows.
 - Info ("the two middle terms"): now "the third and fourth terms on the right", which are the two equal terms ω × d_R r/dt and ω × v_R.
 - Other info items: no change needed (the 73 cm distractor stays as the value of the notes' misprinted formula).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

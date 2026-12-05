@@ -123,3 +123,7 @@ COUNTS: errors=0 warnings=3 info=5
 - Info 4: the Ω₀ range of the Problem 3 boxes is now [1.2, 6].
 - Extra: `cosmological-redshift` added to `prerequisites`.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

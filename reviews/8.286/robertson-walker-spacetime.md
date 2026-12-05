@@ -81,3 +81,7 @@ All formula citations were checked:
 ## Update (2026-11-26, attribution check)
 
 - The remark that Ryden's textbook discusses the Einstein elevator is now attributed to Guth (transcript p. 11).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

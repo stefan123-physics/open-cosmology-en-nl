@@ -113,3 +113,7 @@ I recomputed everything with a Python script (midpoint rule with the substitutio
 ## Correction (2026-11-15, found by the calculation tests)
 
 In the worked example, step "(c) Age at z = 1", √(Ω_vac/Ω_m)·x^(3/2) = √(0.69/0.31) × 0.5^(3/2) = 0.52747 was printed as 0.5274; it rounds to 0.5275 (and 1.492 × 0.3536 = 0.5276). Both occurrences now say 0.5275. The next results (sinh⁻¹ = 0.5056, t = 5.84 billion years) were already right.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary, quiz and flashcards

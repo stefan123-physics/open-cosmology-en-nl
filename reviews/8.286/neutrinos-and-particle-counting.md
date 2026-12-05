@@ -87,3 +87,7 @@ Added: the FD/BE spectrum plot and the "neutrino sea" worked example. Both are l
 - Warning 1: the page now separates the two claims. Slide 5 says entropy is conserved except during inflation; the claim that today's entropy came from the end of inflation is Guth speaking (transcript p. 4).
 - Warning 2: the later-developments callout is now dated "as of 2026", cites KamLAND-Zen (PRL 130, 051801, arXiv:2203.02139) and Planck 2018, and adds the indirect evidence N_eff = 2.99 ± 0.17.
 - Info: "slides 2–5" (slide 1 is the title slide). The plot caption says the lecture argues only from counting states. "Hundreds pass through every cm³" became "about 336 are present in every cm³". The two omissions (the p. 11 energy equation and the p. 15 Dirac Q&A) are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

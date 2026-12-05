@@ -92,3 +92,7 @@ The Rees/Linde/Weinberg anecdote is paraphrased in indirect speech and does not 
 - Warning 1: the landscape-counting formula now cites "slide 6".
 - Warning 2: the Q&A section now says the questions came in two batches (during the review of Lecture 1 and after the anecdote) and are gathered there.
 - Info: the slide 9 sentence is reworded and slide 8's other anthropic targets (Higgs and top masses, density ripples) added; "nearby stars" slip bracketed; the geodesic-observer view attributed to Guth; the long-lived (~10^10 yr) and longer-lived-vacuum answers added; the callout now says the WMAP search is the one Guth mentions, with later analyses also null.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the quiz

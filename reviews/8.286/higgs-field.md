@@ -65,3 +65,7 @@ verdict: pass-with-notes
 - Warning 3: added a bracket that the mass–non-Abelian link is loose (gluons are non-Abelian and massless; W and Z masses come from symmetry breaking).
 - Warning 4: reworded to "one unbroken symmetry" as the lecturer's picture, and the bracket now says the electroweak symmetry above ~100 GeV is still SU(2) × U(1), with a single group only at grand unification; it also notes the Z is a mixture.
 - Info: citation changed to pp. 7–8; the electrostatics analogy reworded; the muon/tau remark now reflects the lecturer's "very confident" on p. 12; the monopole consequence now says "in grand unified theories"; the neutrino-mass callout notes the ΛCDM assumption and the ~0.06 eV oscillation minimum. The p. 13 question stays where it fits the topic.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the quiz

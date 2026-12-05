@@ -130,3 +130,7 @@ COUNTS: errors=0 warnings=0 info=5
 - Info 4: the p2c statement now says K is "typed with `h` (and `R` if needed)".
 - Infos 1–3 and 5: no change (recorded only).
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices (the word "drag" in the Problem 6(a) choices is now the page's own symbol $F_D$)
