@@ -90,3 +90,7 @@ COUNTS: errors=0 warnings=1 info=4
 - Warning 1: the Problem 3(b) statement now marks both values as ours ("with g = 9.81 m/s² and k_B = 1.381 × 10⁻²³ J/K (our values)").
 - Info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

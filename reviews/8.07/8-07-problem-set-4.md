@@ -110,3 +110,7 @@ COUNTS: errors=0 warnings=0 info=4
 - No errors or warnings. The info items are optional and kept as they are.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

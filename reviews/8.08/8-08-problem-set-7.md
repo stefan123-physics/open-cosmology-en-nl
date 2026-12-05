@@ -112,3 +112,7 @@ COUNTS: errors=0 warnings=6 info=13
 - W6: the uncited rubidium remark in Problem 1(a) is replaced by the notes' own example (p. 61: sodium at 10¹⁴ cm⁻³ condenses near 1.5 μK), with a calcs entry.
 - Info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

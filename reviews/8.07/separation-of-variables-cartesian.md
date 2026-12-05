@@ -99,3 +99,7 @@ Recomputed independently in Python (scratch script). The 16-term sum was compare
 - Finding 10: the frontmatter summary is now one sentence.
 - Findings 3, 4, 7, 8: no change. Symbol note on V (generic unknown in the classification): left as "The electric potential", since the page's classification is introduced for the potential.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and the quiz

@@ -96,3 +96,7 @@ Recomputed by hand and in Python.
 6. Info (Press–Schechter): the callout now says "(up to a famous factor of 2)".
 
 No numbers changed, so the calcs file is unchanged. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

@@ -59,3 +59,7 @@ Lecture Notes 2 are typed, three content pages (printed "p. 2", "p. 3" running h
 - Licensing: the two closest paraphrases are reworded further ("picturing a turning object comes more naturally than picturing your own head going round"; "fine for something rigid but much less clear for something that flows, such as running water").
 - The Lecture 3 leadsTo was checked against the LN3 page images (p. 1: integral form of E = −∇V, V as a line integral, ∇·E = ρ/ε₀ and ∇×E = 0; the energy topics later in the notes): it fits.
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

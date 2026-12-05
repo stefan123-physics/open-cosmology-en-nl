@@ -126,3 +126,7 @@ COUNTS: errors=1 warnings=2 info=4
 - Info: `p2-axis` now has `z: [0.5, 3]`. Set 7's intro is left as it is (its wording "on this site it" already describes the link). Other info items need no change.
 - `status: reviewed`.
 - The calcs entry `p5-hend` quotes the new caption text ("from −0.510 just inside").
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and the Answer choices

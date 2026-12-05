@@ -81,3 +81,7 @@ Recomputed in plE|a|² = E(X² + P²)/2 = P²/2M + KX²/2in Python (k_B = 1.3806
 - Info 6: "Mexican hat" no longer in quotation marks ("what is often called a Mexican-hat shape").
 - Info 7: "Wen shows" changed to "His problems ask the reader to show" (also for the §4.9 problems).
 - Info 8: the explicit-breaking term in §4.9 is now "a term proportional to ∫(φ + φ*)", so g keeps one meaning.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

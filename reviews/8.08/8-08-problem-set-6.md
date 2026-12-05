@@ -111,3 +111,7 @@ COUNTS: errors=0 warnings=4 info=5
 - I1: the Problem 4(d) solution now uses s = 1000 from then to now.
 - Other info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

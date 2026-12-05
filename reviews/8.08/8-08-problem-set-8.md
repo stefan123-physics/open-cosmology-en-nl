@@ -93,3 +93,7 @@ COUNTS: errors=1 warnings=4 info=2
 - Warning 4: 1(c) now says the density profile uses our illustrative numbers in place of the textbook's measured one.
 - Warning 5: the vortex core is described by its radius.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

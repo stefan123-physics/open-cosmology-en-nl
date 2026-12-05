@@ -80,3 +80,7 @@ Guth's proof is presented correctly and fairly: (i) rotational invariance makes 
 - Intro (info): "second semester of electromagnetism" is now "second, intermediate course in electromagnetism, after 8.02".
 - Findings 4, 6, 7, 8 and the prerequisites note: no change (the review found them correct or acceptable).
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

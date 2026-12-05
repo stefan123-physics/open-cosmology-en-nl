@@ -134,3 +134,7 @@ COUNTS: errors=0 warnings=3 info=7
 - W3: `order: 91`, so the set follows Set 9 (both `lecture: 8`). The same tie in 8.07 Sets 9 and 10 (both lecture 14) is fixed in the same way on the run branch.
 - Info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

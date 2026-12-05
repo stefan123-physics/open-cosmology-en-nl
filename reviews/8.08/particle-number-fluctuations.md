@@ -87,3 +87,7 @@ Verdict: **pass-with-notes**. Fix #1 (maximum of S) and #2 (8.902 lecture attrib
 - Info, p. 43 slips: the bracket now says plainly that the notes write ∂²A/∂N² = −v²/(VK_T) and the box drops that minus sign, two slips that cancel.
 - Info, conditions on the four exponentials: now marked as our gloss.
 - Info, p. 42 "N ~ 1/2", P(0) = 1 − P(1), the "PV ≈ k_BNT" label: left as they are (the page already treats the peak as an order of magnitude; the other two need no comment).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

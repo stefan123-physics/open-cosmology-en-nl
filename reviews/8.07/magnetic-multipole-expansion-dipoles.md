@@ -85,3 +85,7 @@ Formula by formula (label, `at=`, verdict). All 29 match the notes, at the cited
 - Prerequisites: rotations-index-notation added.
 - Calcs: the "Griffiths Problem 5.59" attribution in the sphere-integral entry replaced by "a standard result, e.g. Jackson, Classical Electrodynamics, eq. (5.62)".
 - Status set to reviewed. content:check, calc:test and build re-run.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

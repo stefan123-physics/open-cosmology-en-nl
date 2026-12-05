@@ -91,3 +91,7 @@ Independent check of eqs. (39) and (41) (own derivation by numbers, not from a t
 - Prerequisites: `ideal-magnetic-dipole-current` dropped (it is still linked from the companion page); the page now lists `potentials-gauges-retarded-solutions` and `maxwell-equations-four-potential`.
 
 `status: reviewed`. content:check, calc:test and build rerun.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

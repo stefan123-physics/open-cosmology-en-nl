@@ -76,3 +76,7 @@ Recomputed with mpmath (ħc = 1.054571817 × 10⁻³⁴ × 299792458 = 3.16153 �
 - Info: added a bracket that the notes start with bosons of mass m but then use ε = c|k|; "Wen's problems show" changed to "ask the reader to show"; the callout now marks both the gravity remark and the cut-off link as ours; the mit8286-l1 reference location gives transcript pp. 26–27; the "dynamical medium … materials science" sentence rewritten. The (4.8.2) citation for the commutator and the unmentioned Problems 4.8.3–4.8.4 are left as they are.
 
 Later fix (2026-12-04, Dutch translation): the sum Σ n e^(−nx) is the derivative of a geometric series, so 'is geometric' became 'follows from a geometric series'.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

@@ -116,3 +116,7 @@ I recomputed all of these in Python with exact SI constants and CODATA 2018 valu
 12. Info (closeness of paraphrase in Section 1.1): the opening paragraph, the question about one state at a time and both bullet points (ensemble and time readings) were rewritten in new sentence structures.
 
 Status set to reviewed; `npm run content:check` and `npm run calc:test` pass.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

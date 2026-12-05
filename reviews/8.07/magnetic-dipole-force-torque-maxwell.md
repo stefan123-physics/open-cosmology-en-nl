@@ -85,3 +85,7 @@ Worked example (wire on the z axis, I = 10 A along +z; magnet at (s, 0, 0), s = 
 - Summary: "a sideways force of 1.6 × 10⁻⁴ N" instead of "of the same size".
 
 `status: reviewed`. content:check, calc:test and build rerun.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

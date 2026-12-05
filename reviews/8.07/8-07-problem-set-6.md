@@ -121,3 +121,7 @@ COUNTS: errors=2 warnings=3 info=5
 - Warning 3: `magnetic-dipole-force-torque-maxwell` added to `prerequisites`.
 - Info: "never a worry" is now "not a worry for laboratory fields". Other info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

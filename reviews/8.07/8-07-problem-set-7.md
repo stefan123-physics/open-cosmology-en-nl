@@ -104,3 +104,7 @@ COUNTS: errors=0 warnings=4 info=3
 - Warning 4: Part 7(e) now marks its choice box "(our addition)".
 - Info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and the Answer choices

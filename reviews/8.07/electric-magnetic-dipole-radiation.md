@@ -96,3 +96,7 @@ No errors found in the physics, the citations or the equation numbers.
 8. (info) "the five slides with diagrams" is now "the four slides here with diagrams".
 - Symbols: `E` on this page now has unit V/m (page-scoped meaning shared with larmor-formula-radiation-reaction); `r` has its own meaning without "of the current" (see the companion review).
 - Status set to `reviewed`. content:check (0 errors, no warnings for this page), calc:test and build rerun after the changes.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

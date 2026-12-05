@@ -83,3 +83,7 @@ COUNTS: errors=0 warnings=2 info=5
 - Warning 2: the Formula "Equilibrium constant" in Problem 1(a) now cites Wen's Chapter IV (reading1), p. 34, point ④ⓒ (boxed).
 - Info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

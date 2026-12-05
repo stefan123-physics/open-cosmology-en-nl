@@ -73,3 +73,7 @@ Slips claimed by the page, checked against the images:
 - Warning (worked example too close to Fig. 4.3): replaced by an original state, two bosons at n = −2 and one at n = 5 (9 units, 5.58 × 10⁻⁴ eV; momentum h/L = 3.31 × 10⁻³² kg m/s); quiz 1, calcs and the worked-example symbol entries (κ₋₂, κ₅ and their occupation numbers and operators) updated.
 - Info: §4.2 Hamiltonian now said to be for non-relativistic particles of mass m; "advanced aside" replaced by "which Wen marks with two asterisks"; "a book Wen was writing in 2005" softened to "a typed draft chapter of a book by Wen"; the field-algebra citation now reads "eqn (4.5.1) and the line below it"; the "identical" sentence, the "classical field theory" sentence and the closing Ĥₙ versus Ĥ₀ sentence rewritten in our own structure.
 - Info items on omissions (photon and hydrogen examples, the 2π jump of Θ, Fig. 4.4, Problems 4.2.2 and 4.4.1) left as they are: minor, and the page covers the physics of each section.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

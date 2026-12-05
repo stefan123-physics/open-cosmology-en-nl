@@ -153,3 +153,7 @@ COUNTS: errors=1 warnings=3 info=6
 - Info: the 5(c) solution sentence "where r is replaced by nothing" is removed. Other info items kept as they are.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

@@ -106,3 +106,7 @@ COUNTS: errors=2 warnings=1 info=5
 - Warning 1: the Problem 4 intro now says in brackets that MIT's eq. (4.9) as printed has 2^m for 2^|m| and lacks (−1)^m, with the standard convention (the harmonic of −m is (−1)^m times the complex conjugate of the harmonic of m).
 - Info: the second hint of Problem 4(b) now says "the (2ℓ)! that stands under the square root".
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

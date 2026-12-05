@@ -76,3 +76,7 @@ All recomputed independently in Python with CODATA 2018 constants (ε₀ = 8.854
 ## Later correction (2026-11-18)
 
 - The pointer to Lecture Notes 16 for the runaway solution said "p. 22"; the notes are numbered slides and the solution is on slide 23, eqs. (38)–(40). The text now cites slide 23 and links to the new 8.07 page `larmor-formula-radiation-reaction`, which covers those slides. (Slide 22, the "not proven / inconclusive" discussion, was not cited separately.)
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

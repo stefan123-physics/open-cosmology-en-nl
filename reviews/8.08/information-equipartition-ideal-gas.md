@@ -79,3 +79,7 @@ I recomputed all of these independently in Python (k_B and h exact, u from CODAT
 7. Info: no change needed.
 
 content:check (0 errors) and calc:test pass after the changes. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

@@ -83,3 +83,7 @@ All recomputed independently in Python (k_B = 8.617333262 × 10⁻⁵ eV/K).
 4. Info: "heat capacity" now notes that Wen calls it the specific heat; the plot caption now says the mean is (N + 1)k_BT, close to the peak Ē = Nk_BT. The other info notes need no change (the Huang notation remark stands: Huang is the course text named in the course file, and Q and A are his symbols).
 
 content:check (0 errors) and calc:test pass after the changes. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

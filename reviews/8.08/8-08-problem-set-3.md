@@ -99,3 +99,7 @@ COUNTS: errors=0 warnings=1 info=5
 - Info 6: the choice in `p1-exact` now reads "4J/(3k_B)".
 - Other info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

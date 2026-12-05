@@ -104,3 +104,7 @@ COUNTS: errors=0 warnings=2 info=3
 - Warning 2: the check of Problem 5(b) now says that slide 12 of Lecture Notes 14 writes ½ε₀E₀², which is the average energy density, and that the energy flux is c times that.
 - Info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

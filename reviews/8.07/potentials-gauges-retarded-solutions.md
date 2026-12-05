@@ -88,3 +88,7 @@ The lecturer slips and notes the page attributes, each checked:
 - Notes: the intro and the Lorenz-gauge section now say "previous notes" for Lecture Notes 14; "last notes" is kept only for Notes 16 in `leadsTo`.
 
 `status: reviewed`. content:check, calc:test and build rerun.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

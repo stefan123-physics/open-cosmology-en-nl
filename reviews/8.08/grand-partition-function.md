@@ -96,3 +96,7 @@ All citations (page and point) are correct. Every display equation is a `<Formul
 8. No change needed.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

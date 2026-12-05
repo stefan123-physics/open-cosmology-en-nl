@@ -98,3 +98,7 @@ All page and point citations are right. p. 13 is point 1 and p. 14 is point 2. T
 - Info (the slip notes are accurate): no change needed.
 
 Status set to `reviewed`. `npm run content:check` reports 0 errors and no warnings for the page, and `npm run calc:test` passes.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the flashcards

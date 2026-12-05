@@ -137,3 +137,7 @@ COUNTS: errors=0 warnings=5 info=9
 - Warnings 4 and 5: page-scoped meanings added in `data/symbols.json` for θ (the angle from the z axis; the step function θ(x) in Problem 8) and G (G[φ] of Problem 8(f)).
 - Info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

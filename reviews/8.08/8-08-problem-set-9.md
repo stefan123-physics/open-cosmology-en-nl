@@ -113,3 +113,7 @@ COUNTS: errors=0 warnings=1 info=8
 - I5: the Problem 2(d) check now says "about 1.6% of the shift" and "mostly the term of order T⁴".
 - Other info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the Answer choices

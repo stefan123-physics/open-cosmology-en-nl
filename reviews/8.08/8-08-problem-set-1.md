@@ -116,3 +116,7 @@ COUNTS: errors=0 warnings=2 info=4
 - Warning 2: the intro no longer says the choice boxes of Problems 3(a) and 3(d) are marked where they stand; it says they are also ours.
 - Info items left as they are.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and the Answer choices
