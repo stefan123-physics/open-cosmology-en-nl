@@ -4991,3 +4991,68 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | control parameter | de regelparameter | |
 | run (of a computation) | de berekening | not English "run" |
 | Lyapunov exponent | de Lyapunovexponent (hij) | |
+## Additions (Account B, 2026-12-05, 8.962 Problem Sets 3 to 5)
+
+8.962 Problem Sets 3 to 5. Translator and reviewer choices, binding for later 8.962 pages, together with "Additions (Account B, 2026-12-04, 8.962)" above.
+
+| English | Nederlands | Note | Pages |
+|---|---|---|---|
+| wedge product; Hodge dual; box (□, where the English says "box") | het wigproduct (never "uitproduct", which is the cross product); de Hodge-duale; de box ("de d'alembertiaan" only where the English says "d'Alembertian") | | 8-962-problem-set-3 |
+| unit sphere (the surface) | het boloppervlak met straal één (never "eenheidsbol", which is the solid ball) | review finding | 8-962-problem-set-3 |
+| rotation (the motion) on a page that also uses curl | de draaiing, de draaiingsmatrix; "de rotatie" only for curl there; rigid rotation = de starre draaiing | review finding | 8-962-problem-set-3 |
+| light travel time; arrival time; flash; null line | de reistijd van het licht (never "looptijd"); de aankomsttijd; de lichtflits; de lichtachtige lijn | review finding | 8-962-problem-set-3 |
+| Rindler horizon; causally disconnected; isotropic stress; even permutation | de Rindlerhorizon; causaal losgekoppeld; de isotrope spanning; de even permutatie | | 8-962-problem-set-3 |
+| (a field) grows by a factor γ | "wordt een factor γ groter" (never "groeit met γ", which reads as an amount) | review finding | 8-962-problem-set-3 |
+| Rindler spacetime; Rindler metric; Rindler coordinates | de Rindlerruimtetijd; de Rindlermetriek; Rindlercoördinaten (decision 1) | | 8-962-problem-set-4 |
+| relativistic Euler equation; fluid element; pressure gradient; density profile; equation of equilibrium; scale height; power law | de relativistische vergelijking van Euler; het vloeistofelement; de drukgradiënt; het dichtheidsprofiel; de evenwichtsvergelijking; de schaalhoogte; de machtswet | | 8-962-problem-set-4 |
+| stiff / stiffer (fluid, equation of state) | stijf / stijver ("een stijvere vloeistof"; never "stug") | review finding | 8-962-problem-set-4 |
+| hint sheet; pure number; mean molecular weight; atomic mass constant; sign convention | het hintblad; een onbenoemd getal; het gemiddelde molecuulgewicht; de atomaire massaconstante; de tekenafspraak | | 8-962-problem-set-4 |
+| Killing vector field; time translation; force law; angular rates; inertia term | het Killingvectorveld; de tijdtranslatie; de krachtwet; hoeksnelheden; de traagheidsterm | | 8-962-problem-set-4 |
+| "the comparison" (as a step title) | "Het vergelijken" (avoids "de vergelijking", the equation) | | 8-962-problem-set-4 |
+| (the equation of motion) stays the same | "blijft ongewijzigd" (never "blijft behouden" on a page about conservation) | review finding | 8-962-problem-set-4 |
+| "(transcript of Lecture N, p. M)" on a set that cites several lectures | "(transcript van college N, pagina M)" | | 8-962-problem-set-4 |
+| space garbage; bag of garbage; space shuttle; orbital frequency | het ruimteafval; de zak afval; de spaceshuttle / de shuttle; de baanfrequentie | | 8-962-problem-set-5 |
+| tide; tidal equations; stretching/squeezing rate (tidal) | de getijdenwerking (never "het getij" for the effect); de getijdenvergelijkingen; de sterkte (van de uitrekking), as "de getijdensterkte" | | 8-962-problem-set-5 |
+| sideways kick; kicks; bending angle; bending of light; eclipse | de zijwaartse duw; de duwtjes; de afbuigingshoek; de afbuiging van licht; de zonsverduistering | | 8-962-problem-set-5 |
+| cap; loop; turning angle; three-term symmetry; simply connected | de bolkap; de lus; de draaihoek; de symmetrie met drie termen; enkelvoudig samenhangend | | 8-962-problem-set-5 |
+| sense (of rotation or of a loop) | de draairichting (every use, as the 2026-12-04 decision; never "zin" or "draaizin") | review finding | 8-962-problem-set-5 |
+| rotation on a page without curl | "de rotatie" is fine; "de draaiing" only where the page also uses curl, or for "turn" | | 8-962-problem-set-5 |
+| wedge (geometry); proper acceleration; uniformly accelerated observers; connection coefficients | de wig; de eigenversnelling; eenparig versnelde waarnemers; de connectiecoëfficiënten ("De connectiecoëfficiënten, ofwel Christoffelsymbolen (Christoffel symbols)") | | 8-962-problem-set-5 |
+| only (two kinds, a few terms) | "slechts" (never "maar" where it can read as "but") | review finding | 8-962-problem-set-5 |
+| tedious | omslachtig (never "langdradig", which is long-winded) | review finding (twice) | linearized-gravity-static-limit |
+| metric perturbation; trace-reversed perturbation; nearly Lorentz coordinates; nearly flat | de storing (van de metriek); de storing met omgekeerd spoor; de bijna-Lorentzcoördinaten; bijna vlak | | linearized-gravity-static-limit |
+| pure gauge; gauge generators; infinitesimal coordinate shift; Lorenz gauge (Hughes: "Lorentz gauge") | zuiver ijk / een zuivere ijk; de ijkgeneratoren; de infinitesimale coördinatenverschuiving; de Lorenzijk (de Lorentzijk where Hughes says it) | | linearized-gravity-static-limit |
+| weak-field metric; retarded Green's function; grazing ray; gravito-electric / gravitomagnetic | de metriek van een zwak veld; de vertraagde Greenfunctie; een scherende lichtstraal; gravito-elektrisch / gravitomagnetisch | | linearized-gravity-static-limit |
+| spherical-like coordinates; (a geodesic) feels | coördinaten van het type bolcoördinaten; "voelt" (never "merkt") | review finding | linearized-gravity-static-limit |
+| radiative / non-radiative; retarded (radiative) Green's function | stralend / niet-stralend (hyphen only before a noun); de vertraagde (stralende) Greenfunctie | | linearized-gravity-dynamic-sources |
+| (the delta function) collapses the integral; integrating against | "maakt de integraal triviaal" (never "valt weg", which says it is zero); "met … vermenigvuldigen en integreren" | review error | linearized-gravity-dynamic-sources |
+| blip; source point; field point; scalar-vector-tensor split; transverse-traceless | de piek ("één enkele piek"); het bronpunt; het veldpunt; de opsplitsing in scalars, vectoren en tensoren; transversaal-spoorloos | | linearized-gravity-dynamic-sources |
+| anisotropic stress; isotropic pressure; gauge-dependent; trace condition; divergence condition; conservation of pain | de anisotrope spanning; de isotrope druk; ijkafhankelijk; de spoorvoorwaarde; de divergentievoorwaarde; behoud van pijn | | linearized-gravity-dynamic-sources |
+| evaluated at (a time) | "geëvalueerd bij $t - r/c$" (STIJL §4, never "op") | review finding | linearized-gravity-dynamic-sources |
+| constraint(s), constraint equation (initial-value sense); evolution equation; starting data | de nevenvoorwaarde(n) (never "dwangvoorwaarde" here); de evolutievergelijking; de begingegevens | | 8-962-problem-set-6 |
+| tetrad; conformally flat; conformal transformation; geometrized units; four-force | de tetrade; conform vlak; de conforme transformatie; gegeometriseerde eenheden (owner may prefer "geometrische eenheden"); de 4-kracht | | 8-962-problem-set-6 |
+| coordinate velocity; inverse area; boundary term; three sets of basis vectors | de coördinaatsnelheid; één gedeeld door een oppervlakte; de randterm; "drie keuzes van basisvectoren" (never "stelsels", which are reference frames) | review finding | 8-962-problem-set-6 |
+| Gaussian units (8.962) | Gausseenheden, as the main list, Account A's 8.033 row and the Dutch 8.962 pages (Account B's 8.05/8.06 pages have "Gaussische eenheden": for the owner to settle site-wide) | | 8-962-problem-set-6 |
+| "No" answering a negative question ("Do they then do nothing? No: …") | "Jawel: …" (never "Nee", which agrees with the negative question) | review error | gravitational-waves-quadrupole-formula |
+| plus / cross polarization; plane gravitational wave; ring of test masses; round-trip time | de pluspolarisatie / de kruispolarisatie; de vlakke zwaartekrachtgolf; de ring van testmassa's; de reistijd heen en terug | | gravitational-waves-quadrupole-formula |
+| trace-free part (beside "traceless"); tracelessness; transverse condition; leading multipole; prefactor | het spoorvrije deel; de spoorloosheid; de transversaliteitsvoorwaarde; de leidende multipool; de voorfactor | | gravitational-waves-quadrupole-formula |
+| host galaxy; face-on; distance ladder; neutron-star merger; waveform templates; Easter egg; "in his LIGO hat" | het moederstelsel (never "gaststelsel" where "stelsel" is also a reference frame); recht van voren gezien; de afstandsladder; de samensmelting van (twee) neutronensterren; sjablonen van golfvormen; het "paasei"; "met zijn LIGO-pet op" | review finding | gravitational-waves-quadrupole-formula |
+| separation of scales; averaging; curvature coupling; curvature length; proper four-volume; weighting function | de scheiding van schalen; het middelen / uitmiddelen; de krommingskoppeling; de krommingslengte; het eigenviervolume; de weegfunctie | | gravitational-wave-energy-isaacson |
+| curved / vacuum background; generalized gauge freedom; generalized Lorenz gauge; covariant wave operator | de gekromde achtergrond / de vacuümachtergrond (hij: "zijn Riemanntensor"); de gegeneraliseerde ijkvrijheid; de gegeneraliseerde Lorenzijk; de covariante golfoperator | review finding (pronoun) | gravitational-wave-energy-isaacson |
+| Isaacson stress-energy tensor; trace-free quadrupole moment; chirp mass; binary inspirals; merger; machinery | de energie-impulstensor van Isaacson (de Isaacsontensor); het spoorvrije quadrupoolmoment; de chirpmassa; dubbelsystemen die naar elkaar toe spiralen; de samensmelting; die techniek (never "dat apparaat") | | gravitational-wave-energy-isaacson |
+| chirp | *chirp* in italics with the gloss "Engels voor 'getjilp': een signaal waarvan de frequentie steeds sneller oploopt" at its first use in the body (decision 21); plain elsewhere | | gravitational-wave-energy-isaacson |
+| curl equation; Lorenz gauge condition; spin angular momentum; trace reversal; trace function | de rotatievergelijking; de voorwaarde van de Lorenzijk; het spinimpulsmoment; het omkeren van het spoor (its own bracket beside "het spoor (trace)"); de spoorfunctie | | 8-962-problem-set-7 |
+| three-vectors; mass current; source points; second moment; test body | drievectoren (3-vector where the English has the digit); de massastroom; de bronpunten; het tweede moment; het testdeeltje | | 8-962-problem-set-7 |
+| (indices) go up and down with η | "worden met η verhoogd en verlaagd" | review finding | 8-962-problem-set-7 |
+| antipode; species; dipole anisotropy; growth laws; local energy conservation; observables | het tegenoverliggende punt (never "tegenpunt", which reads as counterpoint); de soort (deeltjessoort); de dipoolanisotropie; de groeiwetten; het lokale energiebehoud; de waarneembare grootheden | review finding | frw-cosmology-from-symmetry |
+| pressure gravitates; the jury is still out; bookkeeping device; Virgo Cluster; flowing along (Killing directions) | "druk wekt zwaartekracht op"; "het oordeel is nog niet geveld"; het boekhoudkundig hulpmiddel; de Virgocluster; "meestromen langs die richtingen" | | frw-cosmology-from-symmetry |
+| 3-sphere (English digit) | de 3-sfeer with the bracket "(three-sphere)" (parity counts the digit, as for four-vector) | | frw-cosmology-from-symmetry |
+| observable stand-ins; dilution law; instantaneous physical distance; Hubble flow; isotropic emitter; peak brightness | waarneembare plaatsvervangers; de verdunningswet; de momentane fysische afstand; de Hubblestroming; de isotrope bron; de maximale helderheid | | frw-redshift-distances |
+| standardisable; gravitational-wave luminosity; knobs; smoking gun; set of measure zero; light curve | *standaardiseerbaar*; de lichtkracht in zwaartekrachtgolven; de instelknoppen; het doorslaggevende bewijs; een verzameling van maat nul; de lichtcurve (it "daalt", never "dooft uit") | | frw-redshift-distances |
+| equivalent to | gelijkwaardig aan (never "met") | review finding | frw-redshift-distances |
+| (energy) reduced by the factor a (a < 1, i.e. multiplied) | "een energie die a keer zo groot is"; never "met de factor a verlaagd" (reads as a subtraction or division) | review finding (English reworded too) | frw-redshift-distances |
+| radiation era; matter era | het stralingstijdperk; het materietijdperk (brackets at first use on 8.962 pages too) | | frw-redshift-distances |
+| traceless quadrupole tensor; multipole order; spin weight; circularly polarized; pair symmetry; cyclic identity | de spoorloze quadrupooltensor; de multipoolorde; het spingewicht; circulair gepolariseerd; de paarsymmetrie; de cyclische identiteit | | 8-962-problem-set-8 |
+| past light cone; nearly inertial coordinates; TT gauge; two-body problem; pure plus / cross wave; random coefficients | de lichtkegel naar het verleden; bijna-inertiaalcoördinaten; de TT-ijk; het tweelichamenprobleem; de zuivere plusgolf / kruisgolf; willekeurig gekozen coëfficiënten (never "toevallig") | review finding | 8-962-problem-set-8 |
+| leading order | "(van) laagste orde" on the problem sets; "leidende orde" stays where a lesson already has it | | 8-962-problem-set-8 |
+| both sides (of an equation); only (weakly) | in beide leden (never "aan beide kanten"); slechts | review finding | 8-962-problem-set-8 |

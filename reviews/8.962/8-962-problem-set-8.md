@@ -132,3 +132,13 @@ COUNTS: errors=0 warnings=2 info=3
 - Info 2: the Lecture 16 p. 18 pointer now says only that Hughes remarks the TT definition involves more than one notion of trace.
 - Info 3: no change needed.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Formula label "Problem 3(c): the z index is minus the 0 index" is now "Problem 3(c): the $z$ index is minus the $0$ index".
+- Step titles "Divergence-free: z becomes 0" and "The Bianchi identity: no xy pair" are now "Divergence-free: $z$ becomes $0$" and "The Bianchi identity: no $xy$ pair".
+- No `shown:` or `where:` line of calcs/8.962/8-962-problem-set-8.yaml quotes these labels or titles, so the calcs file is unchanged.
+- Problem 2(a), mistake note on `8*G^2*mu*M/(r*a)`: "The trace in the plane has to be removed: ..." is now "That is twice the answer: the xx component of the bracket acting on the second derivative is (Ï_xx − Ï_yy)/2, not Ï_xx − Ï_yy (here Ï_xx + Ï_yy = 0, so it equals Ï_xx)." Here the trace in the plane is zero, so removing it changes nothing; the factor 2 comes from dropping the ½ (finding 1 of the Dutch review).
+- Problem 2(b), "Check the result": the calcs comparison is now described as it is done: "with $(G/5)(2\Omega)^2$ times the sum of squares of numerical second derivatives of the quadrupole components, which are built from the bodies' positions" (was "... of numerical second derivatives of the bodies' positions"; finding 3 of the Dutch review).
+- No `shown:` or `where:` line of the calcs file quotes either sentence (only comments describe the comparison, already correctly); calcs unchanged.

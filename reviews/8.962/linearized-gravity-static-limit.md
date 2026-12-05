@@ -92,3 +92,11 @@ Recomputed independently (Python, GM☉ = 1.32712440018×10²⁰ m³ s⁻², c =
 - #3: 1919 is now "the value the 1919 eclipse expeditions set out to test (their rough results favoured it; later radio measurements confirm it to better than 0.1%)". It has its own calcs fact entry with a reference (origin later-data) and is no longer cited to the transcript.
 - Info: the p. 12 note now spells out both signs that cancel. The other info items are kept as they are.
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- The summary: every formula and symbol ($g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$, $|h_{\mu\nu}| \ll 1$, $h$, $\eta$, $\eta^{\mu\nu} - h^{\mu\nu}$, $-\partial_\mu\xi_\nu - \partial_\nu\xi_\mu$, $\bar h_{\mu\nu}$, $\partial^\mu\bar h_{\mu\nu} = 0$, $\Box\bar h_{\mu\nu} = -16\pi G\,T_{\mu\nu}$ and the line element $ds^2$) is now TeX between dollar signs instead of Unicode text.
+- Formula label "The static 00 equation" is now "The static $00$ equation".
+- WorkedExample title "How big is h at the surface of the Sun, and why light sees twice as much" now has $h$.
+- The `where:` lines of `static-hbar00` and `sun-phi` in calcs/8.962/linearized-gravity-static-limit.yaml changed to match (no `shown:` line quoted the changed text).

@@ -113,3 +113,15 @@ COUNTS: errors=0 warnings=2 info=4
 - Info 4: no change. The 2(a) solution already restricts to fields that do not change in time (Γ^t_tt vanishes only then).
 - Infos 5 and 6: no change.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Formula label "Problem 2(b): the equation for β" is now "Problem 2(b): the equation for $\beta_i$".
+- Formula label "Problem 2(b): the curl of H" is now "Problem 2(b): the curl of $\vec H$".
+- Formula label "Problem 5(c): radiative degrees of freedom in n dimensions" is now "... in $n$ dimensions".
+- Step titles "The divergence of g", "The curl of H" and "Θ and Ξ" are now "The divergence of $\vec g$", "The curl of $\vec H$" and "$\Theta$ and $\Xi_i$".
+- No `shown:` or `where:` line of calcs/8.962/8-962-problem-set-7.yaml quotes these labels or titles, so the calcs file is unchanged.
+- Problem 2(c), step "The factor 4": the first sentence now writes both equations with $T_{\mu\nu}$ ("... $= -16\pi G\,T_{00} = -16\pi G\rho$ and ... $= -16\pi G\,T_{0i} = 16\pi G J_i$: the same coefficient, $-16\pi G$, in front of $T_{\mu\nu}$ for both (in terms of $J_i$ the sign differs only because lowering the index 0 gives $T_{0i} = -J_i$)"), so "the same coefficient" is visibly true (finding 13 of the Dutch review).
+- Problem 3(a), second hint: "Work out the derivative of each of the four products and take $\partial_\gamma$ of it. Three of the results are symmetric ..." (was "... products. Three of them are symmetric ..."): the derivative of the first product is symmetric only after $\partial_\gamma$ (finding 14 of the Dutch review).
+- No `shown:` or `where:` line of the calcs file quotes either sentence; calcs unchanged.
