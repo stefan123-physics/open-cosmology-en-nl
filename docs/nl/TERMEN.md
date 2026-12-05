@@ -4821,3 +4821,15 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | test case | het proefgeval | |
 | branch | de tak | |
 | "in its own right" | zelfstandig | not "op zichzelf" |
+
+## Additions (Account A, 2026-12-05, 8.09 Problem Set 5)
+
+| English | Dutch | Note |
+|---|---|---|
+| Laplace-Runge-Lenz vector | de Laplace-Runge-Lenzvector | |
+| range (of a projectile) | de worpafstand | "dracht" stays for the range of a potential |
+| launch point / launch height | het lanceerpunt / de lanceerhoogte | |
+| commutation rule / relation | de commutatierelatie | |
+| warm-up | de opwarmoefening ("als opwarmoefening") | existing row |
+| partial fractions | breuksplitsing | |
+| a common slip (by a student) | een veelgemaakte fout | "verschrijving" is for slips in the notes |
