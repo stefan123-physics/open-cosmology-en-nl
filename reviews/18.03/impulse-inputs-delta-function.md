@@ -88,3 +88,7 @@ The 2026-11-16 resolution above had not reached the page (it was still `status: 
 - The electromagnet sentence now cites pp. 1–2.
 - A bracket after the weight-function definition says the rest conditions hold just before the kick (right after it the velocity is 1) and that this is why the lecture kicked the spring at π/2 (p. 8). Written in words rather than as w′(0⁺) to avoid a new symbol entry.
 - Status set to `reviewed`. All listed changes could be made; the calcs file needed no change.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

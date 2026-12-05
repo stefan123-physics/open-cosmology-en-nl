@@ -103,3 +103,7 @@ COUNTS: errors=0 warnings=1 info=6
 3. The other info items need no change (the 22(d) argument is marked as our own and stated as a sketch).
 
 `status` is now `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints and answer choices (words unchanged).

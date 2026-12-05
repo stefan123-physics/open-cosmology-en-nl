@@ -104,3 +104,7 @@ COUNTS: errors=1 warnings=1 info=5
 3. Info: the Part I table now says "MIT's Part I, item 20" and "item 21", so they are not confused with Part II Problems 20 and 21. The other info items need no change.
 
 `status` is now `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the answer choices and mistake hints (words unchanged).

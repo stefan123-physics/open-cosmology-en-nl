@@ -79,3 +79,7 @@ Lecturer slips and transcript garbles checked:
    - The calcs file adds the (1, 1) eigenvector and both velocity checks behind "counterclockwise" and "clockwise".
 
 The letter clashes come from the lecture and are left as they are. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

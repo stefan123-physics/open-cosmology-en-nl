@@ -73,3 +73,7 @@ Every formula and every prose page reference was checked against its cited locat
 
 - Warning: the boat graph now uses θ from −3 to 1.4 in a window x ∈ [−1, 2], y ∈ [−0.5, 4.5], and the caption says the axes are not to the same scale, so the 45° angle looks distorted.
 - Info: the polar step now says x > 0; worked example (a) notes that dividing by y² loses y = 0. Other info items: no change (the page repeats none of the lecturer's slips).
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary and flashcards (words unchanged).

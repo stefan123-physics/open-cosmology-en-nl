@@ -75,3 +75,7 @@ Lecturer slips and transcript garbles checked (none repeated on the page):
 2. Info: L(u) = 1/s now says s > 0; "last serious topic" is attributed to the lecture; the textbook's name for the formula is noted; the lost-information argument cites pp. 5–6; example (c) now says it goes beyond the lecture and links Lecture 20.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary, quiz explanations, quiz questions and flashcards (words unchanged). The flashcard front "t-axis translation formula" keeps its card id through `key:`.

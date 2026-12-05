@@ -75,3 +75,7 @@ No lecturer slip is repeated. Checked:
 6. Worked example (c) now adds the constant $C$. The quiz reusing the lecture's division and the combined cube-root check are left as they are.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

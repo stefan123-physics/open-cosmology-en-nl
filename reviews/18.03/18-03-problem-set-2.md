@@ -125,3 +125,7 @@ COUNTS: errors=1 warnings=4 info=3
 - #5 (warning, Part I 6(b)): now "A cos(ωt − φ)".
 - The "ours" mark on the ż box of 4(b): the page carries none, so nothing to remove (MIT asks for it).
 - Info items: no change. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints and answer choices (words unchanged).

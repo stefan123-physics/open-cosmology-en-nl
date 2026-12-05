@@ -75,3 +75,7 @@ All five info notes applied:
 The calcs file adds the second component of the λ = −1 eigenvector check and the y′ equation of the worked example.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

@@ -109,3 +109,7 @@ COUNTS: errors=0 warnings=1 info=4
 - Info 2 taken: the 33(a) solution now notes MIT's "3(c)" as a slip for 32(c).
 - Info 3 and 4: no change needed.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the answer choices and mistake hints (words unchanged).

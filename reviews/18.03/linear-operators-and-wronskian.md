@@ -76,3 +76,7 @@ Further lecturer slips checked and not repeated:
 4. Example (c)'s check now includes y(0) = 3 cosh 0 and the 6 sinh 0 term; the opening links both Lecture 9 and Lecture 10.
 
 The remaining notes (Abel's recognition as the lecture tells it, the trivial calcs gaps) are left as they are. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

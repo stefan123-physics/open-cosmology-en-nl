@@ -79,3 +79,7 @@ Lecturer slips and transcript garbles checked:
    - "Closed orbits" is now qualified as holding for 2 × 2 systems.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary and quiz choices (words unchanged).

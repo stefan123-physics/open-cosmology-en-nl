@@ -77,3 +77,7 @@ Lecturer slips and transcript garbles checked:
    - A sentence notes that the curves show direction but not speed (p. 16).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

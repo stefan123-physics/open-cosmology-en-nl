@@ -79,3 +79,7 @@ The 2026-11-16 resolution above had not reached the page (it was still `status: 
 - Warning 2: the higher-root remark now gives the pattern in words (x raised to the multiplicity times e^(ax), over the matching derivative of p at a) and explains that the lecture's factorial appears only when the denominator is written with the remaining factor of p, since the derivative already contains it. Written in words to avoid new symbols (p^(k), q) on the page.
 - "This lecture and the next" became "the next two weeks" (p. 1).
 - Status set to `reviewed`. All listed changes could be made; the calcs file needed no change.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

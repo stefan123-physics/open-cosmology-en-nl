@@ -79,3 +79,7 @@ Lecturer slips checked:
 4. Info: the slips now say what was meant; the Tacoma note is marked as the page's own; p′ = 2D cites p. 6.
 
 The coverage omissions are left as they are. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

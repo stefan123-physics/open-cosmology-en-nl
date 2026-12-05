@@ -77,3 +77,7 @@ Lecturer slips and transcript garbles checked:
 4. Info: the caption now says "full swing there and back", and the pendulum Jacobian cites pp. 11–12.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

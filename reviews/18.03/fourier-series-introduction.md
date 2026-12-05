@@ -71,3 +71,7 @@ Lecturer slips checked:
 2. Worked example (a) was the sawtooth t, which is Lecture 16's own example. It is replaced by the half-wave (0 then 1), solved from the square wave and checked directly; the calcs entry is replaced to match.
 
 The info notes are left as they are; the midpoint at jumps is covered on the Lecture 16 page. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

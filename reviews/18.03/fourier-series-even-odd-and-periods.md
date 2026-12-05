@@ -73,3 +73,7 @@ The page and calcs file were set aside briefly while Lecture 15 was committed. T
 3. Info notes: the half-period remark now cites p. 15 only; t² on [0, 1] now cites pp. 15–16; the odd extension now reflects f through the origin.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

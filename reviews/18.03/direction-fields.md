@@ -74,3 +74,7 @@ Prose page references checked against the transcript:
 - Info 2–3: "rule rather than the exception" cites pp. 1–2, and the lecture's opening pair (y′ = y − x² solvable, y′ = x − y² not) is now mentioned.
 - Info 7: the existence statement now says the solution exists on some interval around x₀.
 - Info 4–6: no change.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

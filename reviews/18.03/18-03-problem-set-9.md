@@ -123,3 +123,7 @@ COUNTS: errors=0 warnings=2 info=3
 - Info 3 taken: the 34(a)(iii) caption now says "scaled copies of this spiral".
 - Info 4 and 5: no change in this pass (optional).
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the answer choices and mistake hints (words unchanged).

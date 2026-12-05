@@ -92,3 +92,7 @@ COUNTS: errors=0 warnings=2 info=2
 4. Info 4: the 26(c) dashed curve now starts at s = 0.15, so it stays inside the graph.
 
 `status` is now `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary, answer choices and mistake hints (words unchanged).

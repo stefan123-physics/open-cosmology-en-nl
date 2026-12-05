@@ -85,3 +85,7 @@ Lecturer slips and transcript garbles checked:
    - The Eliot line is attributed.
 
 The worked example uses the page's own numbers; no textbook match was found. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

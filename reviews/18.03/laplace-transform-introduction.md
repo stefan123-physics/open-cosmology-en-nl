@@ -68,3 +68,7 @@ Lecturer slips and transcript garbles checked:
 2. Info: the complex-exponent transform now states s > a; the opening now says the page follows the Fourier series lectures.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

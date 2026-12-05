@@ -77,3 +77,7 @@ Ice-cube tray set-up: p. 1 "This is one and this is two ... this one has twice t
    - The n × n remark is added.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

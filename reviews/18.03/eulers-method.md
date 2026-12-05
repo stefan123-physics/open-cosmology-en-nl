@@ -81,3 +81,7 @@ Every formula and every prose page reference was checked against its cited locat
 - Info 2: RK4 now draws the curves in "the course's computer visuals".
 - Info 3: added that separation of variables misses y = 0 and that pitfall number one was left to the problem set.
 - Info 4: no change.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

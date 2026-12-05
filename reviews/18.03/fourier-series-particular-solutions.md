@@ -83,3 +83,7 @@ Lecturer slips checked:
 3. Info: flashcard 2 and the summary now say "when ω₀ is close to one of the ωₙ"; the response formula notes that no ωₙ may equal ω₀; the undamped equation cites pp. 5, 8.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

@@ -121,3 +121,7 @@ COUNTS: errors=0 warnings=2 info=5
 3. Info: the `p16-d-gain` ranges are tightened to k in [2, 9], b in [0.2, 0.8], so every listed mistake differs from the answer everywhere. The other info items are left as they are.
 
 `status` is now `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints and answer choices (words unchanged). The hints of Problem 15 use the page's own notation ($\dot x$, $\ddot x$, $\dot u$, $\ddot u$, $\frac{d^3x}{dt^3}$) in place of primes.

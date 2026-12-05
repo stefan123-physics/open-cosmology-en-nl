@@ -80,3 +80,7 @@ Further slips checked and not repeated:
 3. The calcs entry `euler-backwards`, which compared an expression with itself, is replaced by `real-form-solves`: it checks that e^(at)(2C cos bt − 2d sin bt) solves the equation with roots a ± bi.
 
 The other notes (the p. 14 self-correction, critical damping in the worked example) need no change. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

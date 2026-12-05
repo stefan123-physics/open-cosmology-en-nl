@@ -121,3 +121,7 @@ COUNTS: errors=0 warnings=3 info=3
 4. Info items: no change needed.
 
 `status` is now `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the mistake hints and answer choices (words unchanged).

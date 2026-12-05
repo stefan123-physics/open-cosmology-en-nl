@@ -80,3 +80,7 @@ Further slips checked and not repeated:
 5. "Returns slowly" became "in the long run it just returns".
 
 The coverage omissions listed in the review are left as they are. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

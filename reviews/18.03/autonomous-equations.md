@@ -64,3 +64,7 @@ Prose page references checked against the transcript:
 - leadsTo: 18.03 Lecture 6 is "Complex Numbers and Complex Exponentials" in `_course.json`; "needed for oscillating solutions" is a fair description of why the course turns to them next (they are used for the second-order constant-coefficient equations in Lectures 7–10). No cosmology callout or cosmology claim on the page, so nothing to check there.
 - Prerequisite `substitution-methods` exists (Lecture 4, untracked new file in this run). The inline link `/courses/18-03/direction-fields` points to an existing page whose "Integral curves cannot cross or touch" section supports the claim.
 - Possible enrichment, not required: by uniqueness (stated on the direction-fields page), solutions approach a/b but never reach it in finite time, which explains the asymptotic curves in the plot.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).

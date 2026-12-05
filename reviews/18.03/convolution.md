@@ -81,3 +81,7 @@ The 2026-11-16 resolution above had not reached the page (it was still `status: 
 - Example (b) now evaluates at t = 10 explicitly: "At t = 10: (3 ∗ e^(−0.1t))(10) = …" (the number 19.0 and the calcs file are unchanged).
 - The chicks grow linearly "early in life".
 - Status set to `reviewed`. All listed changes could be made.
+
+## Later fix (2026-12-05, Account B)
+
+Plain maths put in $…$ in the summary (words unchanged).
