@@ -130,3 +130,7 @@ Maths that stood as plain text put in `$...$` (found while translating the page 
 - Problem 4(d), step "The angle": the last sentence is now "Less than one e-folding beyond the minimum puts the whole sky inside one horizon." (was "A few more e-foldings than the minimum put ..."; $\ln 2 = 0.69$ is enough; finding 1 of the Dutch review).
 - Problem 3(c), "Check the result": the last sentence is now "... the sheet's model treats the era between $z_\text{eq}$ and $z_r$ as dominated by radiation, although matter already dominated it, and it leaves out neutrinos and the cosmological constant." (was "leaves out the era between ..."; finding 2 of the Dutch review).
 - No `shown:` or `where:` line of the calcs file quotes either sentence; calcs unchanged for these two.
+
+## Later fix (2026-12-05, Account A)
+
+- Problem 4(d), last choice of `p4d-theta`: the backslash of `$\ln 2$` is now doubled (`$\ln 2$`), in both languages. The choices are a JavaScript string, where a single `\l` became the letter l, so the page showed italic "ln" instead of the function ln. Found by Account B; it could only be fixed after `pageTex` (lib/tex-scan.ts) learned to read maths inside JavaScript strings unescaped, which this change does too.

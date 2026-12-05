@@ -18,16 +18,20 @@ export const LAYOUT_COMMANDS = new Set([
 /** Every piece of TeX on a page: display formulas, inline maths, plot labels, quiz and flashcard text. */
 export function pageTex(page: Page): string[] {
   const out: string[] = [];
-  // <Formula tex="…"> (single backslashes in JSX string attributes)
-  for (const m of page.body.matchAll(/\btex="([^"]*)"/g)) out.push(m[1]);
-  // Inline $…$ in the body (the site uses $ only for maths)
-  for (const m of page.body.matchAll(/\$([^$\n]+)\$/g)) out.push(m[1]);
-  // TeX inside JS expressions (plot labels): backslashes are doubled there
-  for (const m of page.body.matchAll(/label:\s*"([^"]*\\\\[^"]*)"/g)) out.push(m[1].replace(/\\\\/g, "\\"));
   const inline = (s?: string) => {
     if (!s) return;
     for (const m of s.matchAll(/\$([^$]+)\$/g)) out.push(m[1]);
   };
+  // Maths inside JS strings of JSX expressions (Answer choices, mistakes, …): JavaScript unescapes
+  // those strings, so "$\\le$" is the TeX \le. Read them unescaped, and hide them from the body scan.
+  const { strings, masked } = jsxExpressionStrings(page.body);
+  for (const s of strings) inline(s);
+  // <Formula tex="…"> (single backslashes in JSX string attributes)
+  for (const m of masked.matchAll(/\btex="([^"]*)"/g)) out.push(m[1]);
+  // Inline $…$ in the body (the site uses $ only for maths)
+  for (const m of masked.matchAll(/\$([^$\n]+)\$/g)) out.push(m[1]);
+  // TeX without dollars inside JS expressions (plot labels): backslashes are doubled there
+  for (const m of page.body.matchAll(/label:\s*"([^"$]*\\\\[^"$]*)"/g)) out.push(m[1].replace(/\\\\/g, "\\"));
   for (const q of page.quiz) {
     inline(q.question);
     q.choices.forEach(inline);
@@ -38,6 +42,34 @@ export function pageTex(page: Page): string[] {
     inline(c.back);
   }
   return out;
+}
+
+/**
+ * The string literals inside JSX expression attributes (`name={…}`), unescaped as JavaScript reads
+ * them, and the body with those expressions blanked out (same length, newlines kept).
+ */
+export function jsxExpressionStrings(body: string): { strings: string[]; masked: string } {
+  const strings: string[] = [];
+  const chars = body.split("");
+  const unescape = (s: string) =>
+    s.replace(/\\(.)/gs, (_, c: string) => ({ n: "\n", t: "\t", r: "\r" } as Record<string, string>)[c] ?? c);
+  for (const m of body.matchAll(/(?<=\s[A-Za-z]\w*)=\{/g)) {
+    const start = m.index! + 1;
+    let depth = 0;
+    let i = start;
+    for (; i < body.length; i++) {
+      const c = body[i];
+      if (c === '"' || c === "'" || c === "`") {
+        let j = i + 1;
+        while (j < body.length && body[j] !== c) j += body[j] === "\\" ? 2 : 1;
+        strings.push(unescape(body.slice(i + 1, j)));
+        i = j;
+      } else if (c === "{") depth++;
+      else if (c === "}" && --depth === 0) break;
+    }
+    for (let k = start; k <= i && k < body.length; k++) if (chars[k] !== "\n") chars[k] = " ";
+  }
+  return { strings, masked: chars.join("") };
 }
 
 /** Names of the TeX commands used in a piece of TeX, without layout commands. "\frac{\rho}{3}" → ["rho"]. */
