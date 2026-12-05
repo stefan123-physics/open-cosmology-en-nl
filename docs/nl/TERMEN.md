@@ -4833,3 +4833,18 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | warm-up | de opwarmoefening ("als opwarmoefening") | existing row |
 | partial fractions | breuksplitsing | |
 | a common slip (by a student) | een veelgemaakte fout | "verschrijving" is for slips in the notes |
+
+## Additions (Account A, 2026-12-05, 8.09 Sections 4.5 and 4.6)
+
+| English | Dutch | Note |
+|---|---|---|
+| two-body problem (classical) | het tweelichamenprobleem | "tweedeeltjesprobleem" is the quantum wording |
+| perigee / apogee | het perigeum / het apogeum | |
+| conic section | de kegelsnede | |
+| inverse-square force | de omgekeerd kwadratische kracht / de kracht die omgekeerd evenredig is met het kwadraat van de afstand | never "de potentiaal met het omgekeerde kwadraat" |
+| libration / to librate | de libratie / libreren | |
+| action-angle constants | de werking-hoekconstanten | |
+| drift (of orbital constants) | langzaam verschuiven | never "verlopen" |
+| period (general periodic motion) | de periode | "trillingstijd" only for a pure oscillation |
+| pure number | een zuiver getal | not "onbenoemd getal" |
+| dashed (curve) | gestreept | never "gestippeld" (that is dotted) |
