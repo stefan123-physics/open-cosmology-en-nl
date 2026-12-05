@@ -92,3 +92,7 @@ COUNTS: errors=0 warnings=1 info=4
 - Info (p3-prod): the `vars` range is now v in [1.5, 4], so the listed mistakes 1 and 1/2 never equal the answer.
 - Info (Figure 1 redrawn, Feynman remark): no change needed.
 - Checks after the changes: content:check 0 errors, calc:test for this page passed (128), test:answers passed. Status set to reviewed.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

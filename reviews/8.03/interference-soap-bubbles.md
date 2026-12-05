@@ -79,3 +79,7 @@ verdict: pass-with-notes
 1. Added "(the notes round it to 3.8%)" after the 3.7%.
 2. Visible light now "from about 400 nm to about 700 nm, with red around 650 nm"; the 600 nm film is called orange-red.
 Info: "the transcript has '5000'"; the bubble-making description follows the transcript. The summary's missing cnε₀ factor is not changed (it describes the shape). Others not changed.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

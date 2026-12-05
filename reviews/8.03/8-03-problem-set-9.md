@@ -116,3 +116,7 @@ COUNTS: errors=1 warnings=1 info=3
 - Warning 2 taken: `covers` is now [13, 17, 18, 19], so the dispersion lesson gets a "Practise" link to this set.
 - Info items: no change needed.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

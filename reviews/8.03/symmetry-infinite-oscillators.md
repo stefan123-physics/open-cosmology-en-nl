@@ -79,3 +79,7 @@ Prose citations checked against the transcript: "So, I'm back" and previous lect
 7. Translation-symmetry sentence now cites notes, pp. 3–4.
 8. Dispersion relation cited at p. 4 (page and calcs).
 9. Not changed: LC circuits are left to a later lecture.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

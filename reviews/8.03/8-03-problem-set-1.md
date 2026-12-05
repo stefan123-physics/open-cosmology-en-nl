@@ -96,3 +96,7 @@ COUNTS: errors=3 warnings=2 info=6
 4. Info: the p4-b-b mistake `sqrt(-80*E0/(m*a^2))` (NaN everywhere) is replaced by `sqrt(16*E0/(m*a^2))`, with a hint that it uses the curvature at the maximum x = 0. The P5 statement now says "positive on the side you choose". The other info items are left as they are (the page already states them).
 
 `status` is now `reviewed`.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

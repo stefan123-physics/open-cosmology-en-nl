@@ -71,3 +71,7 @@ Warnings:
 4. Added a note that Lee says "refract" for the reflected wave (pp. 3, 13–17).
 5. Worked example (b) now uses n = 1.60 (θc ≈ 38.7°); calcs updated, with a separate entry for the quiz's 41.8°.
 Info: the Einstein citation is now pp. 18–19; "neither 0 nor I₀/2"; "to probability" removed; "as Lee puts it, quoting Feynman". Others not changed.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

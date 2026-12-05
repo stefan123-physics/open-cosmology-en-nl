@@ -80,3 +80,7 @@ Attribution: substitute Prof. Boleslaw ("Bolek") Wyslouch for Prof. Lee, "who is
 7. "Waves" is now outside the p. 2 citation.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).
