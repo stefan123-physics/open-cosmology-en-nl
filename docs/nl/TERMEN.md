@@ -4928,3 +4928,23 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | photon-baryon fluid | de vloeistof van fotonen en baryonen | as on the Dutch 8.902 pages |
 | wake(s) | het zog | |
 | random walk | de toevalsbeweging | |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 6.7 and 6.8 and Problem Set 8)
+
+| English | Dutch | Note |
+|---|---|---|
+| Poiseuille profile | het Poiseuilleprofiel | |
+| parabolic profile | het paraboolvormige profiel | |
+| scale model | het schaalmodel | |
+| similarity (of flows) | de gelijkvormigheid | |
+| Stokes' drag / formula | de weerstandskracht van Stokes / de formule van Stokes | |
+| Stokes flow | de Stokesstroming | |
+| Stokes regime | het Stokesgebied | |
+| vortex shedding | het loslaten van vortices | |
+| stream function | de stroomfunctie | |
+| vector Laplacian | de vectorlaplaciaan | |
+| buoyancy | de opwaartse kracht | |
+| spin rate / spin ratio | de draaisnelheid / de spinverhouding | |
+| Strouhal number | het getal van Strouhal | as "het getal van Reynolds" |
+| downstream | stroomafwaarts | not "de buis af" |
+| golf drive | de afslag bij golf | "golfslag" is the beating of waves |
