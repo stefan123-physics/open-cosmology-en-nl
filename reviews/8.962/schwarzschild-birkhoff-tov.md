@@ -76,3 +76,11 @@ Recomputed with G = 6.674e-11, M_sun = 1.98847e30 kg, c = 299792458 m/s:
 8. Buchdahl: checked, Lecture 21 (pp. 4–5) derives Buchdahl's limit, so the leadsTo stands.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Formula labels "Combining tt and rr", "The θθ equation outside", "Separating Φ", "The tt component of the Einstein tensor" and "The rr component" now have $tt$, $rr$, $\theta\theta$ and $\Phi$ in maths.
+- Flashcard "Birkhoff's theorem": "outside a star ($r > 2GM$)".
+- Section "Birkhoff's theorem": "The proof (pp. 10–11)" (was "p."; Dutch review finding 9); no calcs line quoted it.
+- calcs/8.962/schwarzschild-birkhoff-tov.yaml: the `where:` lines that quote these labels follow; no `shown:` line quoted the changed text.
