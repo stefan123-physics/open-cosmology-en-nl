@@ -126,3 +126,7 @@ COUNTS: errors=1 warnings=6 info=4
 11. Finding 11 (info): the dollar signs are removed from the `at` string of the P5(d) formula.
 
 `status` is now `reviewed`.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

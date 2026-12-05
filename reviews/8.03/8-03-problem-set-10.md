@@ -110,3 +110,7 @@ COUNTS: errors=0 warnings=0 info=6
 - No errors or warnings. Info items I1–I3 and I5–I6: no change needed.
 - Info I4 (two very small bumps in 5(b) not mentioned) not taken in this pass: optional, the count of 5 is unaffected.
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

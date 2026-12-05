@@ -88,3 +88,7 @@ Prose citations checked: examples of coupled oscillators (pp. 1–2), arbitrary 
 11. No change (the summary follows the length of the other pages in these runs).
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

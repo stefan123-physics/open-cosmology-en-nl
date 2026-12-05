@@ -107,3 +107,7 @@ COUNTS: errors=0 warnings=1 info=2
 3. Info 3: the notation paragraph now says ψ in Problems 1 and 4 (and, our choice, in Problem 2).
 
 `status` is now `reviewed`.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

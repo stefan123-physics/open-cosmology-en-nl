@@ -82,3 +82,7 @@ All 6 formulas, every page citation in the prose, every number and all quiz and 
 4. Not changed: the audio-analyser example and the full normal-mode solution are left to the notes.
 5. The 8.286 Lecture 16 "why" now speaks of counting standing waves and frozen-out modes.
 Info: the board-slip wording now says Lee noticed and a student showed where the sign went. Others not changed.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

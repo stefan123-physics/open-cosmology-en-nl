@@ -74,3 +74,7 @@ Prose citations checked against the transcript: review of driven oscillators (p.
 7. No change.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

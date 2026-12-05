@@ -95,3 +95,7 @@ COUNTS: errors=1 warnings=2 info=2
 4. Info: the intro now also says not to replace 1/c by k/ω. The phase reading of Problem 4 needed no change.
 
 `status` is now `reviewed`.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

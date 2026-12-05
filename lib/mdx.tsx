@@ -104,6 +104,11 @@ function componentsFor(page: Page, lang: Lang, dutch: boolean) {
         labelHtml={props.label ? renderInlineTex(props.label, { dutch }) : undefined}
         choicesHtml={props.choices?.map((c) => renderInlineTex(c, { dutch }))}
         namesHtml={props.names && Object.fromEntries(Object.entries(props.names).map(([k, tex]) => [k, renderInlineTex(`$${tex}$`, { dutch })]))}
+        textsHtml={Object.fromEntries(
+          [...(props.mistakes ?? []).map((m) => m.hint), ...(props.alsoAccept ?? []).map((a) => a.note ?? "")]
+            .filter((x) => x.includes("$"))
+            .map((x) => [x, renderInlineTex(x, { dutch })]),
+        )}
       />
     ),
     h2: SectionHeading,

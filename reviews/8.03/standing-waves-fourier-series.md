@@ -105,3 +105,7 @@ The transcript citations in the prose also check out:
 4. Not changed: the page's formulas follow the notes; the spoken slips do not affect any statement on the page.
 5. Not changed (citation correct).
 6. Not changed.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

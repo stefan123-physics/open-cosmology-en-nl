@@ -90,3 +90,7 @@ COUNTS: errors=0 warnings=0 info=7
 No errors or warnings. Info 1: Problem 4(b) now adds "(or −π/2, which only flips the sign of A_m)". Info 2: the Problem 4(c) check now adds that the coefficients of m = 8, 12, … are zero too. The other info items need no change.
 
 `status` is now `reviewed`.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

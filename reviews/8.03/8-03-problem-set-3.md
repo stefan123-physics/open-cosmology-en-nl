@@ -118,3 +118,7 @@ COUNTS: errors=0 warnings=2 info=6
 5. Info 4, 5 and 6: left as they are (the wording is our own; the back-substitution entries give the independent check).
 
 `status` is now `reviewed`.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

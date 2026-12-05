@@ -83,3 +83,7 @@ Prose citations checked against the transcript: office-hours reminder (pp. 1–2
 8. Calcs: `ex-omega0` cites notes p. 2; `ex-period` marked as the page's own step.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).

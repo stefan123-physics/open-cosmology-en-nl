@@ -87,3 +87,7 @@ COUNTS: errors=0 warnings=0 info=4
 - Info 3: no change needed.
 - Info 4 taken: "This is about the size of the spread in MIT's statement".
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account A)
+
+Plain maths in summary/quiz/choices/flashcards put in $…$ (words unchanged).
