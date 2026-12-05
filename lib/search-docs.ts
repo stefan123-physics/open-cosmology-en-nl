@@ -5,25 +5,31 @@ import { type SearchDoc } from "@/lib/search";
 import { summaryPlain } from "@/lib/summary";
 import { glossary } from "@/lib/symbols";
 import { glossaryHref, KIND_LABEL, loadGlossary } from "@/lib/glossary";
+import { localCourse } from "@/lib/course-nl";
+import { dictionary, fill, localUnit, localYearName } from "@/lib/i18n/dict";
 
 /**
  * The rows of the title search (components/Search.tsx) in one language. On /nl every address is a Dutch one, and a
- * lesson with a Dutch translation has its Dutch title and summary; everything else is still English.
+ * lesson with a Dutch translation has its Dutch title and summary, and courses their Dutch texts (lib/course-nl.ts).
  */
 export function searchDocs(lang: Lang): SearchDoc[] {
   const site = getSite();
   const dutch = lang === "nl" ? getDutch(site) : null;
+  const t = dictionary(lang);
+  const local = new Map(site.courses.map((c) => [c.id, localCourse(c, lang)]));
+  /** "Lecture 3" / "College 3" */
+  const unitN = (unit: string, n: string | number) => `${lang === "en" ? unit : localUnit(unit, lang).replace(/^./, (x) => x.toUpperCase())} ${n}`;
   const docs: SearchDoc[] = [
     ...site.pages.map((p) => {
-      const course = site.courseById.get(p.course)!;
+      const course = local.get(p.course)!;
       return {
         kind: "page" as const,
         title: dutch?.bySlug.get(p.slug)?.fm.title ?? p.title,
         href: p.href,
         meta:
           course.kind === "highschool"
-            ? `High School · ${course.ocwNumber} ${course.title} · ${course.unit} ${course.block}.${p.lecture}`
-            : `${course.ocwNumber} ${course.title} · ${course.unit} ${p.lecture}`,
+            ? `${fill(t["search.hsCourseMeta"], { course: `${course.ocwNumber} ${course.title}` })} · ${unitN(course.unit, `${course.block}.${p.lecture}`)}`
+            : `${course.ocwNumber} ${course.title} · ${unitN(course.unit, p.lecture)}`,
         summary: summaryPlain(dutch?.bySlug.get(p.slug)?.fm.summary ?? p.summary, dutch?.bySlug.has(p.slug) ? "nl" : "en"),
         // The lesson text is searched by the full-text index (public/pagefind, scripts/build-search.mts).
         headings: [],
@@ -31,11 +37,11 @@ export function searchDocs(lang: Lang): SearchDoc[] {
         role: course.role,
       };
     }),
-    ...site.courses.map((c) => ({
+    ...[...local.values()].map((c) => ({
       kind: "course" as const,
       title: c.kind === "highschool" ? `${c.ocwNumber}: ${c.title}` : `${c.ocwNumber} ${c.title}`,
       href: c.href,
-      meta: c.kind === "highschool" ? "High School · before Year I" : `Year ${c.year} · ${c.term} · ${c.instructors.join(", ")}`,
+      meta: c.kind === "highschool" ? t["search.hsMeta"] : `${localYearName(c.year, lang)} · ${c.term} · ${c.instructors.join(", ")}`,
       summary: c.description,
       headings: [],
       body: [c.description, c.cosmologyNeeds ?? "", ...c.syllabus.map((s) => s.title), ...c.themes.map((t) => `${t.title}. ${t.blurb}`)].join(" "),

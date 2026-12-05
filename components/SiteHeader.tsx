@@ -17,9 +17,10 @@ import type { DictKey } from "@/lib/i18n/en";
  * of the menu on phones. Two copies would mean two search shortcuts and two reading-option panels.
  */
 
-/** `short`: the year's one-line subtitle (English content). `href`: the phone menu's target; `rowHref`: the link
- *  row's. Both are English addresses; the header puts them under /nl on Dutch pages. */
-export type NavYear = { number: number; short: string; href: string; rowHref: string };
+/** `short`: the year's one-line subtitle, `shortNl` its Dutch version where translated (lib/course-nl.ts). `href`: the
+ *  phone menu's target; `rowHref`: the link row's. Both are English addresses; the header puts them under /nl on Dutch
+ *  pages. */
+export type NavYear = { number: number; short: string; shortNl?: string; href: string; rowHref: string };
 /** `id`: the tool's dictionary key ("tool.reading"), for its label in the phone menu. */
 export type Tool = { id: DictKey; node: ReactNode };
 
@@ -243,8 +244,8 @@ export function SiteHeader({ years, tools }: { years: NavYear[]; tools: Tool[] }
               <li key={y.number}>
                 <Link href={here(y.href)} className="menu-item menu-year" aria-current={current(here(y.href))} onClick={onLink}>
                   <span>{yearLabel(y.number)}</span>
-                  <span className="menu-sub" lang={enLang}>
-                    {y.short}
+                  <span className="menu-sub" lang={lang === "nl" && y.shortNl ? undefined : enLang}>
+                    {lang === "nl" && y.shortNl ? y.shortNl : y.short}
                   </span>
                 </Link>
               </li>

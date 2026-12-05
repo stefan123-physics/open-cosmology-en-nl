@@ -6,6 +6,7 @@ import { glossary, symbolYearPath } from "@/lib/symbols";
 import { entriesByLetter } from "@/lib/glossary-site";
 import { dutchLetterLists, dutchLetters } from "@/lib/glossary-nl";
 import { localHref } from "@/lib/i18n/lang";
+import { localCourse } from "@/lib/course-nl";
 
 /**
  * What the reader can save for offline use (docs/PLAN.md §5), built once at build time as a static file.
@@ -44,6 +45,8 @@ export function GET() {
     return {
       id: c.id,
       title: `${c.ocwNumber} ${c.title}`,
+      // Its Dutch title where translated (lib/course-nl.ts).
+      titleNl: `${c.ocwNumber} ${localCourse(c, "nl").title}`,
       href: c.href,
       urls: [c.href, ...pages],
       // The same pages at /nl (docs/DUTCH-PLAN.md §3.9): "Save this course" on a Dutch course page saves these.

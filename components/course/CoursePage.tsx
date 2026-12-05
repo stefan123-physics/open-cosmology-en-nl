@@ -10,6 +10,7 @@ import { CourseIntro } from "@/components/course/CourseIntro";
 import { ChapterNav, type ChapterLink } from "@/components/course/ChapterNav";
 import { WrittenOnlyToggle } from "@/components/course/WrittenOnlyToggle";
 import { getDutch } from "@/lib/content-nl";
+import { langMark, localCourse } from "@/lib/course-nl";
 import { localHref, type Lang } from "@/lib/i18n/lang";
 import { MathText } from "@/components/MathText";
 import { summaryHtml } from "@/lib/summary";
@@ -17,22 +18,25 @@ import { dictionary, fill, localLabel, localUnit, localYearName } from "@/lib/i1
 import type { DictKey } from "@/lib/i18n/en";
 
 
-/** Metadata of a course page in one language (the course texts themselves are English until they are translated). */
+/** Metadata of a course page in one language, with its Dutch texts where they exist (lib/course-nl.ts). */
 export function courseMetadata(slug: string, lang: Lang): Metadata {
-  const c = getSite().courseBySlug.get(slug);
-  if (!c) return {};
+  const english = getSite().courseBySlug.get(slug);
+  if (!english) return {};
+  const c = localCourse(english, lang);
   const title =
     c.kind === "highschool" ? `${c.ocwNumber}: ${c.title} (High School)` : c.kind === "textbook" ? `${c.title} (${c.ocwNumber})` : `${c.ocwNumber} ${c.title}`;
+  // Indexed in Dutch only once every course text is Dutch (docs/FINISH-PLAN.md 1c); then both addresses name each other.
+  const dutch = localCourse(english, "nl").complete;
   return {
     title,
     description: c.description,
     ...shareMetadata(title, c.description),
-    // Until course texts have a Dutch version, the /nl course page is English text: not indexed (docs/DUTCH-PLAN.md §3.3).
-    ...(lang === "en" ? {} : { robots: { index: false } }),
+    ...(dutch ? { alternates: { languages: { en: english.href, nl: localHref(english.href, "nl") } } } : {}),
+    ...(lang === "en" || dutch ? {} : { robots: { index: false } }),
   };
 }
 
-type Row = { n: number; title?: string; url?: string; label?: string; coveredBy: string[] };
+type Row = { n: number; title?: string; titleLang?: Lang; url?: string; label?: string; coveredBy: string[] };
 /** A page listed once per chapter, with every section of the chapter it covers. */
 type Item = { page: Page; own: boolean; rows: Row[] };
 
@@ -42,8 +46,11 @@ const secId = (n: number) => `sec-${String(n).replace(".", "-")}`;
 /** A course (or High School block) page in one language: app/courses/…, app/highschool/… and app/nl/… call it. */
 export function renderCourse(slug: string, lang: Lang) {
   const site = getSite();
-  const course = site.courseBySlug.get(slug);
-  if (!course) notFound();
+  const english = site.courseBySlug.get(slug);
+  if (!english) notFound();
+  // The course's texts in the page's language (lib/course-nl.ts): Dutch where translated, else English, marked so.
+  const course = localCourse(english, lang);
+  const mark = (l: Lang) => langMark(lang, l);
   /** Links stay in the reader's language; a lesson with a Dutch file shows its Dutch title and summary. */
   const href = (h: string) => localHref(h, lang);
   const t = dictionary(lang);
@@ -51,7 +58,7 @@ export function renderCourse(slug: string, lang: Lang) {
   const unitWord = (u: string) => localUnit(u, lang).toLowerCase();
   const unitsWord = (u: string) => (`units.${u}` in t ? t[`units.${u}` as DictKey] : `${u.toLowerCase()}s`);
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-  // On /nl the labels are Dutch but the course texts (titles, description, syllabus) are still English: marked so.
+  // On /nl an untranslated lesson title or summary is English: marked so.
   const en = lang === "en" ? undefined : "en";
   const nlTag = lang === "en" ? undefined : "nl";
   const dutch = lang === "nl" ? getDutch(site) : null;
@@ -74,7 +81,7 @@ export function renderCourse(slug: string, lang: Lang) {
 
   // Merge MIT's syllabus with the pages that exist; pages for lectures not in the syllabus are listed too.
   const byNumber = new Map<number, Row>();
-  for (const s of course.syllabus) byNumber.set(s.lecture, { n: s.lecture, title: s.title, url: s.url, label: s.label, coveredBy: s.coveredBy });
+  for (const s of course.syllabus) byNumber.set(s.lecture, { n: s.lecture, title: s.title, titleLang: course.textLang.syllabus.get(s.lecture), url: s.url, label: s.label, coveredBy: s.coveredBy });
   // Problem sets are not lessons: they get rows of their own at the end of their chapter.
   const lessons = course.pages.filter(isLesson);
   const sets = course.pages.filter((p) => !isLesson(p)).sort((a, b) => a.lecture - b.lecture || a.order - b.order);
@@ -92,6 +99,7 @@ export function renderCourse(slug: string, lang: Lang) {
 
   // Chapters (book chapters, MIT weeks or units, or topics); without any, one group with no heading.
   const groups = (course.chapters.length ? course.chapters : [{ label: "", title: "", from: -Infinity }]).map((ch, i, all) => {
+    const titleLang = course.textLang.chapters.get(ch.from) ?? lang;
     const next = all[i + 1]?.from ?? Infinity;
     const chRows = rows.filter((r) => r.n >= ch.from && r.n < next);
     const items = new Map<string, Item>();
@@ -105,6 +113,7 @@ export function renderCourse(slug: string, lang: Lang) {
       id: course.chapters.length ? `chapter-${i + 1}` : "",
       label: ch.label,
       title: ch.title,
+      titleLang,
       rows: chRows,
       items: [...items.values()],
       sets: sets.filter((p) => p.lecture >= ch.from && p.lecture < next),
@@ -113,7 +122,7 @@ export function renderCourse(slug: string, lang: Lang) {
   });
   const chapterLinks: ChapterLink[] = groups
     .filter((g) => g.id)
-    .map((g) => ({ id: g.id, label: g.label, title: g.title, empty: g.items.length === 0 }));
+    .map((g) => ({ id: g.id, label: g.label, title: g.title, titleLang: mark(g.titleLang), empty: g.items.length === 0 }));
   // Contents row: "Chapter 1 … Chapter 8" becomes "Chapters 1 2 … 8" to stay short on phones.
   const firstWords = chapterLinks.map((c) => c.label.split(" ")[0]);
   const prefix = firstWords.find((w) => firstWords.filter((x) => x === w).length > chapterLinks.length / 2);
@@ -180,9 +189,9 @@ export function renderCourse(slug: string, lang: Lang) {
           {localYearName(course.year, lang)}
           {course.level === "graduate" && t["course.graduate"]}
         </div>
-        <h1 lang={en}>{course.kind === "mit" ? `${course.ocwNumber} ${course.title}` : course.title}</h1>
+        <h1 lang={mark(course.textLang.title)}>{course.kind === "mit" ? `${course.ocwNumber} ${course.title}` : course.title}</h1>
         <CourseIntro
-          lead={<p className="lead" lang={en}>{course.description}</p>}
+          lead={<p className="lead" lang={mark(course.textLang.description)}>{course.description}</p>}
           more={
             <>
               {textbook && (
@@ -200,7 +209,7 @@ export function renderCourse(slug: string, lang: Lang) {
               {course.cosmologyNeeds && (
                 <aside className="callout callout-cosmology">
                   <div className="callout-title">{highschool ? t["course.needsBlock"] : t["course.needsCourse"]}</div>
-                  <div className="callout-body" lang={en}>{course.cosmologyNeeds}</div>
+                  <div className="callout-body" lang={mark(course.textLang.cosmologyNeeds)}>{course.cosmologyNeeds}</div>
                 </aside>
               )}
             </>
@@ -250,7 +259,7 @@ export function renderCourse(slug: string, lang: Lang) {
                 <a href={`#${c.id}`} title={`${localLabel(c.label, lang)}: ${c.title}`} className="course-contents-chapter">
                   <span aria-hidden="true">{shortLabel(c.label)}</span>
                   <span className="sr-only">
-                    {localLabel(c.label, lang)}: <span lang={en}>{c.title}</span>
+                    {localLabel(c.label, lang)}: <span lang={c.titleLang}>{c.title}</span>
                   </span>
                 </a>
               </li>
@@ -262,21 +271,21 @@ export function renderCourse(slug: string, lang: Lang) {
       {course.themes.length > 0 && (
         <section id="themes" aria-labelledby="themes-h">
           <h2 id="themes-h">{t["course.themes"]}</h2>
-          <ul className="theme-links" lang={en}>
-            {course.themes.map((t) => {
-              const target = themeTarget(t.lectures, t.pages);
+          <ul className="theme-links">
+            {course.themes.map((th, i) => {
+              const target = themeTarget(th.lectures, th.pages);
               const body = (
                 <>
-                  <span className="theme-link-title">{t.title}</span>
-                  <span className="theme-link-blurb">{t.blurb}</span>
-                  {target && <span className="sr-only"> (go to {target.where})</span>}
+                  <span className="theme-link-title" lang={mark(course.textLang.themes[i].title)}>{th.title}</span>
+                  <span className="theme-link-blurb" lang={mark(course.textLang.themes[i].blurb)}>{th.blurb}</span>
+                  {target && <span className="sr-only"> ({fill(t["course.goTo"], { where: target.where })})</span>}
                   <span className="link-bar-arrow" aria-hidden="true">
                     {target?.href.startsWith("#") ? "↓" : "→"}
                   </span>
                 </>
               );
               return (
-                <li key={t.title}>
+                <li key={i}>
                   {target ? (
                     target.href.startsWith("#") ? (
                       <a className="theme-link" href={target.href}>
@@ -313,7 +322,7 @@ export function renderCourse(slug: string, lang: Lang) {
         </div>
         {sets.length > 0 && <CourseTotals lessons={lessons.map((p) => p.slug)} sets={sets.map((p) => p.slug)} />}
         <div className={chapterLinks.length ? "course-sections-layout" : undefined}>
-          {chapterLinks.length > 0 && <ChapterNav chapters={chapterLinks.map((c) => ({ ...c, label: localLabel(c.label, lang) }))} titleLang={en} />}
+          {chapterLinks.length > 0 && <ChapterNav chapters={chapterLinks.map((c) => ({ ...c, label: localLabel(c.label, lang) }))} />}
           <div className="chapters">
             {groups.map((g) => (
               <section
@@ -326,7 +335,7 @@ export function renderCourse(slug: string, lang: Lang) {
                 {g.id && (
                   <header className="chapter-head">
                     <span className="chapter-label">{localLabel(g.label, lang)}</span>
-                    <h3 id={`${g.id}-h`} lang={en}>{g.title}</h3>
+                    <h3 id={`${g.id}-h`} lang={mark(g.titleLang)}>{g.title}</h3>
                     <p className="chapter-meta">
                       {g.rows.length === 1 ? fill(t["course.oneUnit"], { n: 1, unit: unitWord(course.unit) }) : fill(t["course.manyUnits"], { n: g.rows.length, units: unitsWord(course.unit) })}
                       {g.items.length > 0 && (g.items.length === 1 ? t["course.onePage"] : fill(t["course.manyPages"], { n: g.items.length }))}
@@ -359,7 +368,7 @@ export function renderCourse(slug: string, lang: Lang) {
                           <ul className="lesson-covers" aria-label={t["course.covers"]}>
                             {it.rows.map((r) => (
                               <li key={r.n}>
-                                <span className="sec-num">{rowLabel(r)}</span> {r.title ? <span lang={en}>{r.title}</span> : titleOf(it.page)}
+                                <span className="sec-num">{rowLabel(r)}</span> {r.title ? <span lang={mark(r.titleLang ?? "en")}>{r.title}</span> : titleOf(it.page)}
                                 {r.url && (
                                   <>
                                     {" "}
@@ -410,7 +419,7 @@ export function renderCourse(slug: string, lang: Lang) {
                       {g.unwritten.map((r) => (
                         <li key={r.n}>
                           {anchorsFor([r])}
-                          <span className="sec-num">{rowLabel(r)}</span> <span lang={en}>{r.title}</span>
+                          <span className="sec-num">{rowLabel(r)}</span> <span lang={mark(r.titleLang ?? "en")}>{r.title}</span>
                           {r.url && (
                             <>
                               {" "}
@@ -428,7 +437,20 @@ export function renderCourse(slug: string, lang: Lang) {
             ))}
           </div>
         </div>
-        {course.notes && <p className="muted small">{fill(t["course.note"], { note: course.notes })}</p>}
+        {course.notes && (
+          <p className="muted small">
+            {(() => {
+              const [before, after] = t["course.note"].split("{note}");
+              return (
+                <>
+                  {before}
+                  <span lang={mark(course.textLang.notes)}>{course.notes}</span>
+                  {after}
+                </>
+              );
+            })()}
+          </p>
+        )}
       </section>
     </div>
   );

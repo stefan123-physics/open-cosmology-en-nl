@@ -24,11 +24,14 @@ export type Page = PageFrontmatter & {
 
 export type Course = CourseMeta & {
   year: number;
+  /** Folder relative to the repo root, e.g. "content/year-4/8.286" (its Dutch texts: lib/course-nl.ts) */
+  dir: string;
   href: string;
   pages: Page[];
 };
 
-export type Year = YearMeta & { courses: Course[] };
+/** `dir`: folder relative to the repo root, e.g. "content/year-4" (its Dutch texts: lib/course-nl.ts) */
+export type Year = YearMeta & { dir: string; courses: Course[] };
 
 export type Site = {
   years: Year[];
@@ -96,7 +99,7 @@ export function loadSite(contentDir = CONTENT_DIR): Site {
       problems.push({ level: "error", file: rel(yearFile), message: formatZod(yearParsed.error) });
       continue;
     }
-    const year: Year = { ...yearParsed.data, courses: [] };
+    const year: Year = { ...yearParsed.data, dir: rel(yearDir).split(path.sep).join("/"), courses: [] };
 
     const courseDirs = fs
       .readdirSync(yearDir, { withFileTypes: true })
@@ -117,6 +120,7 @@ export function loadSite(contentDir = CONTENT_DIR): Site {
       const course: Course = {
         ...courseParsed.data,
         year: year.number,
+        dir: rel(courseDir).split(path.sep).join("/"),
         href: courseHref(courseParsed.data.slug, year.number),
         pages: [],
       };

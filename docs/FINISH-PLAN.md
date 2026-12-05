@@ -34,7 +34,7 @@ One window.
     "translatedFrom": "<hash of the English file's texts>",
     "title": "…", "description": "…", "notes": "…",
     "syllabus": { "<lecture>": "<Dutch title>" },
-    "chapters": ["<Dutch title>", "…"],
+    "chapters": { "<English chapter `from`>": "<Dutch title>" },
     "themes": [{ "title": "…", "blurb": "…" }]
   }
   ```

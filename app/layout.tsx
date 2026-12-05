@@ -17,6 +17,7 @@ import { SiteFooter, SiteTopBand } from "@/components/SiteChrome";
 import { RegisterSW } from "@/components/offline/RegisterSW";
 import { UpdateNotice } from "@/components/offline/UpdateNotice";
 import { getSite, yearHref } from "@/lib/content";
+import { localYear } from "@/lib/course-nl";
 import { ReadingOptions } from "@/components/a11y/ReadingOptions";
 import { READING_OPTIONS_SCRIPT } from "@/lib/reading-options";
 import { Shortcuts } from "@/components/a11y/Shortcuts";
@@ -92,6 +93,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             years={site.years.map((y) => ({
               number: y.number,
               short: y.short ?? y.title,
+              // The Dutch subtitle where it is translated (lib/course-nl.ts); the header picks by the page's address.
+              shortNl: (() => {
+                const nl = localYear(y, "nl");
+                const lang = y.short !== undefined ? nl.textLang.short : nl.textLang.title;
+                return lang === "nl" ? (nl.short ?? nl.title) : undefined;
+              })(),
               // A year with a single course (Year IV: 8.286) links straight to that course.
               href: y.courses.length === 1 ? y.courses[0].href : yearHref(y.number),
               rowHref: yearHref(y.number),
@@ -113,7 +120,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Shortcuts />
           <RegisterSW />
           <UpdateNotice />
-          <SiteFooter years={site.years.map((y) => ({ number: y.number, title: y.title, href: yearHref(y.number) }))} />
+          <SiteFooter
+            years={site.years.map((y) => {
+              const nl = localYear(y, "nl");
+              return { number: y.number, title: y.title, titleNl: nl.textLang.title === "nl" ? nl.title : undefined, href: yearHref(y.number) };
+            })}
+          />
         </SpeechProvider>
       </body>
     </html>

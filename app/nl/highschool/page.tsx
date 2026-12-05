@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import { shareMetadata } from "@/lib/share";
-import { HighSchoolView, highSchoolDescription as description, highSchoolTitle as title } from "@/components/pages/HighSchoolView";
+import { getSite } from "@/lib/content";
+import { overviewMetadata } from "@/lib/course-nl";
+import { HighSchoolView, highSchoolDescription, highSchoolTitle } from "@/components/pages/HighSchoolView";
 
-/** The High School at /nl/highschool; English text until the dictionaries exist, so not indexed yet. */
-export const metadata: Metadata = { title, description, ...shareMetadata(title, description), robots: { index: false } };
+/** The High School at /nl/highschool. Indexed once every block and the year's texts are Dutch (lib/course-nl.ts). */
+export function generateMetadata(): Metadata {
+  const title = highSchoolTitle("nl");
+  const description = highSchoolDescription("nl");
+  return { title, description, ...shareMetadata(title, description), ...overviewMetadata(getSite(), "/highschool", "nl") };
+}
 
 export default function DutchHighSchool() {
   return <HighSchoolView lang="nl" />;

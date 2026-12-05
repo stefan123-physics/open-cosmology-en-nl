@@ -7,7 +7,7 @@ export const SAVED = "oc-saved-v1";
 export const VISITED = "oc-visited-v1";
 export const ASSETS = "oc-assets-v1";
 
-export type OfflineCourse = { id: string; title: string; href: string; urls: string[]; urlsNl?: string[]; phet: string[]; mb: number };
+export type OfflineCourse = { id: string; title: string; titleNl?: string; href: string; urls: string[]; urlsNl?: string[]; phet: string[]; mb: number };
 export type OfflineManifest = { version: string; shell: string[]; shellNl?: string[]; courses: OfflineCourse[]; assets: string[]; sharedMb: number; totalMb: number };
 
 /** Offline saving works only where a service worker controls the page (production builds, supporting browsers). */

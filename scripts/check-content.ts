@@ -8,6 +8,7 @@ import path from "node:path";
 import { comparePages, HIGHSCHOOL_YEAR, loadSite, type Problem } from "../lib/content";
 import { loadDutch } from "../lib/content-nl";
 import { checkParity } from "../lib/nl-parity";
+import { checkCourseOverlays } from "../lib/course-nl";
 import { checkSymbolsNl } from "../lib/symbols-nl-meanings";
 import rawSymbolsForNl from "../data/symbols.json";
 import { resolveCiteKeys } from "./cite-keys";
@@ -28,6 +29,9 @@ const site = loadSite();
 // Dutch files (docs/DUTCH-PLAN.md §3.3): place, allowed fields, quiz/flashcard/leadsTo counts, translatedFrom.
 const dutch = loadDutch(site);
 const problems: Problem[] = [...site.problems, ...dutch.problems];
+// Dutch course and year texts (content-nl/**/_course.json, _year.json; lib/course-nl.ts): known lectures, chapters and
+// themes, same maths in titles, no em dash; a missing file or text and a stale translatedFrom are warnings.
+problems.push(...checkCourseOverlays(site));
 // data/symbols-nl.json: known ids, and no Dutch meaning whose English text has changed (docs/DUTCH-PLAN.md §3.7).
 for (const p of checkSymbolsNl(rawSymbolsForNl as { id: string; meanings: { text: string }[] }[])) problems.push({ ...p, file: "data/symbols-nl.json" });
 const err = (file: string, message: string) => problems.push({ level: "error", file, message });

@@ -2,7 +2,8 @@
 import { useT } from "@/lib/i18n/use-lang";
 import { useEffect, useRef, useState } from "react";
 
-export type ChapterLink = { id: string; label: string; title: string; empty: boolean };
+/** `titleLang`: the title's language where it differs from the page's (an English title on a Dutch page). */
+export type ChapterLink = { id: string; label: string; title: string; titleLang?: string; empty: boolean };
 
 /**
  * Chapter navigation for a course page. Desktop (≥ 1000px): a sticky list beside the sections. Narrower: a sticky,
@@ -10,8 +11,7 @@ export type ChapterLink = { id: string; label: string; title: string; empty: boo
  * put with reduced motion). The chapter in view is marked with aria-current. Plain anchor links, so it also works
  * without JavaScript and offline.
  */
-/** `titleLang` marks the chapter titles' language where it differs from the page's (English titles on a Dutch page). */
-export function ChapterNav({ chapters, titleLang }: { chapters: ChapterLink[]; titleLang?: string }) {
+export function ChapterNav({ chapters }: { chapters: ChapterLink[] }) {
   const t = useT();
   const [active, setActive] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
@@ -64,7 +64,7 @@ export function ChapterNav({ chapters, titleLang }: { chapters: ChapterLink[]; t
           <li key={c.id} data-empty={c.empty ? "" : undefined}>
             <a href={`#${c.id}`} aria-current={active === c.id ? "location" : undefined} onFocus={() => setHidden(false)}>
               <span className="chapter-nav-label">{c.label}</span>
-              <span className="chapter-nav-title" lang={titleLang}>{c.title}</span>
+              <span className="chapter-nav-title" lang={c.titleLang}>{c.title}</span>
             </a>
           </li>
         ))}

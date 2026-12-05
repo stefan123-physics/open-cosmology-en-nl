@@ -1879,7 +1879,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | NFW profile | het NFW-profiel | afkorting blijft (Navarro, Frenk, White) | `nfw-profile` |
 | concentration | de concentratie |  | `concentration` |
 | core | de kern |  | `core` |
-| core–cusp problem | het kern-pieprobleem | ? ook: het core-cuspprobleem (Engels, veel gebruikt) | `core-cusp-problem` |
+| core–cusp problem | het kern-piekprobleem | ? ook: het core-cuspprobleem (Engels, veel gebruikt) | `core-cusp-problem` |
 | missing satellites problem | het probleem van de ontbrekende satellieten |  | `missing-satellites-problem` |
 | too big to fail | het "too big to fail"-probleem | ? Engelse term gebruikelijk; ook: te groot om te falen | `too-big-to-fail` |
 | diversity of shapes | de diversiteit van vormen | ook: het diversiteitsprobleem | `diversity-problem` |
@@ -4250,7 +4250,7 @@ Bracket rules confirmed this window: "kans (probability)" and "energieniveau/gro
 | violent relaxation; Maxwellian distribution | de heftige relaxatie; de Maxwellverdeling | | relaxation-times |
 | "globular clusters are shaped by encounters" | de structuur van bolhopen wordt bepaald door ontmoetingen | never "gevormd door" (= created) | relaxation-times |
 | scale radius; satellite galaxies; subhalos; stellar streams | de schaalstraal; de satellietstelsels; de subhalo's; de sterrenstromen | | potential-density-pairs |
-| core–cusp problem; cusp | het kern-pieprobleem; de piek (cusp) | | potential-density-pairs |
+| core–cusp problem; cusp | het kern-piekprobleem; de piek (cusp) | | potential-density-pairs |
 | log–log axes; one-parameter family | dubbellogaritmische assen; de familie met één parameter | | potential-density-pairs |
 | "by mistake" | bij vergissing | never "per vergissing" | all |
 | integral of motion; circular frequency (Ω = v_c/r); epicycle frequency; guiding centre | de bewegingsconstante; de omloopfrequentie (never "cirkelfrequentie", which is ω); de epicykelfrequentie; het gidscentrum | | orbits-and-epicycles |
@@ -5100,3 +5100,28 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | Gross–Pitaevskii equation; Einstein relation; effective mass; Euler's equation (fluid); energy band (glossary 8.08, Account B) | de vergelijking van Gross en Pitaevskii (as on the pages); English scopes (texts and keys unchanged): `einstein-relation` to 8.08 ("relatie van Einstein" is the A/B relation on 8.06), `effective-mass` to 8.044 and 8.08, `eulers-equation-fluid` to 8.08 ("vergelijking van Euler" is mostly the rigid-body or Euler–Lagrange equation elsewhere; the 8.09 fluid pages stay unmarked); de band for an energy band (as on the 8.08 pages, forms energieband(en)); de vergelijking van Van der Waals. Change request for A: main-list rows `gross-pitaevskii-equation` and `energy-band` to match | review finding | glossary 8.08 |
 | Euler's equation(s); spiral; Bernoulli; isotherm; mass flux density (glossary 8.09, Account B) | de vergelijking van Euler (fluid, 8.09 `euler-equation`, marked) and de vergelijkingen van Euler (rigid body, 8.09 `eulers-equations`, scoped in English to the four rigid-body pages); 8.08's `eulers-equation-fluid` gave up both forms ("mark": false); the 8.09 spiral words and "wet van Bernoulli" are "mark": false because Account A's 18.03 words own "stabiele/instabiele spiraal" and "vergelijking van Bernoulli"; English scopes: 8.044 `isotherm` to the pages that use the curve, `principal-axes` to 8.09 and 8.044, `mass-flux-density` to 8.08, 8.09 and 8.962; English mass-flux-density long text corrected (the divergence equals the rate at which density falls). Change request for A: scope the English 18.03 `bernoulli-equation` meaning (e.g. `pages: ["substitution-methods"]`), it marks 9 fluid uses on 8.09 | review finding | glossary 8.09 |
 | steady state (8.03) vs stationary state (8.04) | de stationaire toestand (8.03 `steady-state`) vs de stationaire quantumtoestand (8.04 `stationary-state`, "mark": false) | English `steady-state` general meaning scoped to the courses whose pages use the classical sense, so quantum pages are not given it; main-list rows above aligned with the glossary terms (issues #3, #4, #5) | Account B, 2026-12-05 | glossary 8.03 / 8.04 |
+
+## Additions (Account B, 2026-12-05, course texts)
+
+Terms chosen for the Dutch course and year texts (`content-nl/<year>/<course>/_course.json`, `content-nl/<year>/_year.json`), after the course-text reviews in `reviews-nl/courses/`.
+
+| English | Dutch | note | where |
+|---|---|---|---|
+| Problem Solving Session N (MIT 8.02) | Werkcollege N | as "recitation" (het werkcollege) | 8.02 syllabus |
+| Quiz N (an MIT exam) | Tussentoets N | as "midterm" (de tussentoets); "Quiz N review" is "Herhaling voor tussentoets N" | 8.033, 18.06 syllabus |
+| Exam review; Exam N review | Herhaling voor het tentamen; Herhaling voor tentamen N | | 18.01, 18.02, 8.02 and other syllabi |
+| Final review | Herhaling voor het eindtentamen | "(cont.)" gives "(vervolg)" | 18.01, 18.02 and other syllabi |
+| (cont.) | (vervolg) | in every syllabus title | all courses |
+| lecture notes | het collegedictaat (typed notes of a course); de collegeaantekeningen (handwritten notes) | "aantekeningen 12" for one numbered notes file | 8.05, 8.07, 8.08 notes |
+| Single Variable Calculus; Multivariable Calculus | Analyse in één variabele; Analyse in meer variabelen | course titles 18.01 and 18.02; "calculus" is "analyse" | 18.01, 18.02, years 1 and 4 |
+| course names | Klassieke mechanica (III); Elektriciteit en magnetisme; Elektromagnetisme II; Natuurkunde III: trillingen en golven; Differentiaalvergelijkingen; Lineaire algebra; Relativiteitstheorie; Quantumfysica I, II, III; Statistische fysica I, II; Het vroege heelal; Astrofysica II; Algemene relativiteitstheorie | the Ferreras course keeps the book's English title *Fundamentals of Dark Matter* (a source title, STIJL §3) | every course title |
+| special / general relativity | de speciale / algemene relativiteitstheorie | in full everywhere, also in titles (decision 2026-12-05); only a year `short` that would pass 40 characters keeps "relativiteit" (years 2 and 5) | all course and year texts |
+| transient phenomena | de inschakelverschijnselen | as the main-list row `transient` (8.03 circuits) | 8.03 syllabus 9 |
+| compatible observables | de verenigbare observabelen | | 8.05 notes, syllabus 10 and 11 |
+| core–cusp problem | het kern-piekprobleem | the earlier rows' spelling "kern-pieprobleem" was a typo, corrected 2026-12-05 | Ferreras syllabus 3.4 |
+| halo occupation distribution | de halobezettingsverdeling (HOD) | | Ferreras syllabus 4.6 |
+| abundance matching | de abundantiekoppeling | | Ferreras syllabus 4.7 |
+| Hubble friction | de Hubblewrijving | as the main-list row `hubble-drag` | 8.09 cosmologyNeeds |
+| Lyman-alpha forest | het Lyman-α-woud | as the main-list row, also in course texts (never "Lyman-alfawoud") | 8.902 syllabus 21, theme 4 |
+| CMB in titles | "CMB" where the English title writes CMB; "de kosmische achtergrondstraling" where the English title spells it out | titles = course, syllabus, chapter and theme titles; prose fields (description, cosmologyNeeds, notes, blurbs) may spell it out | 8.902, 8.286, hs-8 |
+| before university; pre-university | vóór de universiteit (title); ter voorbereiding op de universiteit (description) | never "voor de universiteit", which reads as "for university" | year 0 |

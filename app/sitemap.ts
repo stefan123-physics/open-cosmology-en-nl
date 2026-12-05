@@ -6,34 +6,39 @@ import { getDutch } from "@/lib/content-nl";
 import { localHref } from "@/lib/i18n/lang";
 import { LETTERS } from "@/lib/glossary-site";
 import { dutchLetterLists } from "@/lib/glossary-nl";
+import { localCourse, overviewPages } from "@/lib/course-nl";
 
 /** Small pages with a Dutch text of their own under /nl (the others there are English copies, noindex). */
 export const TRANSLATED_PAGES = ["/about", "/accessibility", "/privacy", "/review", "/glossary"];
 
 
+/** An address in both languages, each naming the other (hreflang). */
+const pair = (h: string): MetadataRoute.Sitemap => {
+  const languages = { en: BASE + (h === "/" ? "" : h), nl: BASE + localHref(h, "nl") };
+  return [
+    { url: languages.en, alternates: { languages } },
+    { url: languages.nl, alternates: { languages } },
+  ];
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = getSite();
   const dutch = getDutch(site);
   return [
-    { url: BASE },
-    { url: `${BASE}/courses` },
-    { url: `${BASE}/highschool` },
+    // The homepage, programme and High School: in Dutch too once every course and year text they show is Dutch
+    // (lib/course-nl.ts, docs/FINISH-PLAN.md 1c).
+    ...overviewPages(site).flatMap((o) => (o.dutch ? pair(o.href) : [{ url: BASE + (o.href === "/" ? "" : o.href) }])),
     { url: `${BASE}/symbols` },
     ...[...new Set(glossary(site).flatMap((e) => e.pages.map((p) => p.yearNumber)))].sort((a, b) => a - b).map((y) => ({ url: BASE + symbolYearPath(y) })),
     { url: `${BASE}/wonder` },
     // Small pages that are translated: both languages, each naming the other.
-    ...TRANSLATED_PAGES.flatMap((h) => {
-      const languages = { en: BASE + h, nl: BASE + localHref(h, "nl") };
-      return [
-        { url: languages.en, alternates: { languages } },
-        { url: languages.nl, alternates: { languages } },
-      ];
-    }),
+    ...TRANSLATED_PAGES.flatMap(pair),
     // Glossary letters: a Dutch letter page lists the words by their Dutch spelling, so it is no translation of the
     // English page with the same letter (no alternates). Dutch letters with no word are left out.
     ...LETTERS.map((l) => ({ url: `${BASE}/glossary/${l}` })),
     ...[...dutchLetterLists().counts].filter(([, n]) => n > 0).map(([l]) => ({ url: `${BASE}/nl/glossary/${l}` })),
-    ...site.courses.map((c) => ({ url: BASE + c.href })),
+    // A course page: in Dutch too once all its texts are Dutch.
+    ...site.courses.flatMap((c) => (localCourse(c, "nl").complete ? pair(c.href) : [{ url: BASE + c.href }])),
     // A lesson with a Dutch translation is listed in both languages, each naming the other (docs/DUTCH-PLAN.md §3.3).
     // Dutch addresses without a translation are noindex and left out.
     ...site.pages.flatMap((p) => {

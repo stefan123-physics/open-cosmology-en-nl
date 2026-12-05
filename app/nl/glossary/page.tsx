@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localCourse, localYear } from "@/lib/course-nl";
 import Link from "@/components/ui/Link";
 import { getSite } from "@/lib/content";
 import { glossaryHref, loadGlossary } from "@/lib/glossary";
@@ -37,8 +38,9 @@ export default function DutchGlossaryPage() {
     const d = dutch.get(e.id);
     return d ? { id: e.id, term: d.term, href: glossaryHref(d, "nl"), lang: d.lang } : { id: e.id, term: e.term, href: `/nl${glossaryHref(e)}`, lang: "en" };
   });
-  const years = site.years.map((y) => ({ number: y.number, label: `${localYearName(y.number, "nl")}: ${y.title}` }));
-  const courses = site.courses.map((c) => ({ id: c.id, label: `${c.ocwNumber} ${c.title}`, year: c.year }));
+  // Year and course names in Dutch where translated (lib/course-nl.ts).
+  const years = site.years.map((y) => ({ number: y.number, label: `${localYearName(y.number, "nl")}: ${localYear(y, "nl").title}` }));
+  const courses = site.courses.map((c) => ({ id: c.id, label: `${c.ocwNumber} ${localCourse(c, "nl").title}`, year: c.year }));
   const n = (x: number) => x.toLocaleString("nl-NL");
 
   return (

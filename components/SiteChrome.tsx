@@ -39,8 +39,9 @@ export function SiteTopBand() {
   );
 }
 
-/** `title`: the year's title from its _year.json (English content); `href`: its English address. */
-export type FooterYear = { number: number; title: string; href: string };
+/** `title`: the year's title from its _year.json, `titleNl` its Dutch version where translated (lib/course-nl.ts);
+ *  `href`: its English address. */
+export type FooterYear = { number: number; title: string; titleNl?: string; href: string };
 
 export function SiteFooter({ years }: { years: FooterYear[] }) {
   const { lang, t, here } = usePageLang();
@@ -61,7 +62,8 @@ export function SiteFooter({ years }: { years: FooterYear[] }) {
             {years.map((y) => (
               <li key={y.number}>
                 <Link href={here(y.href)}>
-                  {localYearName(y.number, lang)} · <span lang={enLang}>{y.title}</span>
+                  {localYearName(y.number, lang)} ·{" "}
+                  <span lang={lang === "nl" && y.titleNl ? undefined : enLang}>{lang === "nl" && y.titleNl ? y.titleNl : y.title}</span>
                 </Link>
               </li>
             ))}

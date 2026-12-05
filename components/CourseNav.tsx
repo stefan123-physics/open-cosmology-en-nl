@@ -5,22 +5,26 @@ import { CollapseOnMobile } from "./CollapseOnMobile";
 import { dictionary, fill, localUnit, localYearName } from "@/lib/i18n/dict";
 import { ProgressTick } from "./progress/ProgressTick";
 import { localPage } from "@/lib/content-nl";
+import { localCourse } from "@/lib/course-nl";
 
 /** Sidebar generated from the content folder: every page in the course, grouped by lecture. */
-export function CourseNav({ site, course, current, lang = "en" }: { site: Site; course: Course; current?: string; lang?: Lang }) {
+export function CourseNav({ site, course: english, current, lang = "en" }: { site: Site; course: Course; current?: string; lang?: Lang }) {
+  // Course texts in the page's language (lib/course-nl.ts). The nav may sit inside an untranslated (lang="en") lesson,
+  // so on a Dutch page every course text names its language.
+  const course = localCourse(english, lang);
   const href = (h: string) => localHref(h, lang);
   const groups = new Map<number, typeof course.pages>();
   for (const p of course.pages) groups.set(p.lecture, [...(groups.get(p.lecture) ?? []), p]);
   const year = site.years.find((y) => y.number === course.year);
   const t = dictionary(lang);
-  // On a Dutch page the unit word is Dutch ("Hoofdstuk 1"); the syllabus titles are still English and marked so.
+  // On a Dutch page the unit word is Dutch ("Hoofdstuk 1").
   const unitWord = lang === "en" ? course.unit : localUnit(course.unit, lang).replace(/^./, (c) => c.toUpperCase());
-  const enMark = lang === "en" ? undefined : "en";
+  const mark = (l: Lang | undefined) => (lang === "en" ? undefined : (l ?? "en"));
   return (
     <nav className="course-nav" aria-label={fill(t["cnav.label"], { course: course.id })}>
       <details data-collapse-mobile>
         <summary>
-          <span className="cn-course">{course.ocwNumber}</span> <span lang={enMark}>{course.title}</span>{" "}
+          <span className="cn-course">{course.ocwNumber}</span> <span lang={mark(course.textLang.title)}>{course.title}</span>{" "}
           <span className="cn-mobile-label">· {fill(t["cnav.count"], { n: course.pages.length })}</span>
         </summary>
         <ol>
@@ -32,7 +36,7 @@ export function CourseNav({ site, course, current, lang = "en" }: { site: Site; 
                   {unitWord} {lecture}
                   {entry && (
                     <>
-                      : <span lang={enMark}>{entry.title}</span>
+                      : <span lang={mark(course.textLang.syllabus.get(entry.lecture))}>{entry.title}</span>
                     </>
                   )}
                 </div>
@@ -46,7 +50,7 @@ export function CourseNav({ site, course, current, lang = "en" }: { site: Site; 
                         <Link
                           href={href(p.href)}
                           aria-current={p.slug === current ? "page" : undefined}
-                          lang={local && !local.translated ? "en" : undefined}
+                          lang={local ? local.lang : undefined}
                         >
                           {title}
                           <ProgressTick slug={p.slug} />
@@ -68,10 +72,10 @@ export function CourseNav({ site, course, current, lang = "en" }: { site: Site; 
         <div className="cn-year">
           <div className="cn-year-title">{localYearName(year.number, lang)}</div>
           <ul>
-            {year.courses.map((c) => (
+            {year.courses.map((y) => localCourse(y, lang)).map((c) => (
               <li key={c.id}>
                 <Link href={href(c.href)} aria-current={c.id === course.id ? "true" : undefined}>
-                  {c.ocwNumber} <span lang={enMark}>{c.title}</span>
+                  {c.ocwNumber} <span lang={mark(c.textLang.title)}>{c.title}</span>
                 </Link>
               </li>
             ))}

@@ -28,6 +28,7 @@ import { TermPanel } from "@/components/terms/TermPanel";
 import { PageTerms } from "@/components/PageTerms";
 import { SITE_URL } from "@/lib/site-url";
 import { getDutch, localPage } from "@/lib/content-nl";
+import { localCourse } from "@/lib/course-nl";
 import { localHref, type Lang } from "@/lib/i18n/lang";
 import { dictionary, fill, localUnit, localYearName } from "@/lib/i18n/dict";
 
@@ -79,6 +80,18 @@ export async function renderLesson(params: Params, lang: Lang) {
   const t = dictionary(lang);
   /** The course's unit as a word: "Lecture" in English, "college" in Dutch. */
   const unit = (u: string) => localUnit(u, lang);
+  /** A course's title in the page's language (lib/course-nl.ts), with the language of the text: the lesson around it
+   *  may be an untranslated (lang="en") one, so on a Dutch page it is always named. */
+  const courseTitle = (c: typeof course) => {
+    const l = localCourse(c, lang);
+    return { title: l.title, lang: lang === "en" ? undefined : l.textLang.title };
+  };
+  /** A syllabus entry's title in the page's language, marked with its language on a Dutch page. */
+  const entryTitle = (c: typeof course, lecture: number) => {
+    const l = localCourse(c, lang);
+    const text = l.syllabus.find((e) => e.lecture === lecture)?.title ?? "";
+    return <span lang={lang === "en" ? undefined : (l.textLang.syllabus.get(lecture) ?? "en")}>{text}</span>;
+  };
   const setLabel = (p: Page) => (p.kind === "problems" && p.set !== undefined ? fill(t["set.name"], { n: p.set }) : titleOf(p));
 
   const fullPath = readingPath(site, page.slug);
@@ -107,13 +120,13 @@ What is wrong (and, if you know, what it should be):
 
   // Written prerequisites link to their page; a planned one (named in a lesson list, not written yet: possible while
   // two people write different blocks, docs/TWO-PC-WORKFLOW.md) links to its row on the block page, marked "coming".
-  const prerequisites = page.prerequisites.flatMap((s) => {
+  const prerequisites = page.prerequisites.flatMap((s): { slug: string; href: string; title: React.ReactNode; sub: string }[] => {
     const p = site.pageBySlug.get(s);
     if (p) return [{ slug: p.slug, href: href(p.href), title: titleOf(p), sub: where(p) }];
     const pl = site.planned.get(s);
     if (!pl) return [];
     const label = pl.course.kind === "highschool" ? `${pl.course.block}.${pl.entry.lecture}` : `${pl.entry.lecture}`;
-    return [{ slug: s, href: href(`${pl.course.href}#sec-${String(pl.entry.lecture).replace(".", "-")}`), title: pl.entry.title, sub: fill(t["lesson.planned"], { where: `${pl.course.ocwNumber} · ${unit(pl.course.unit)} ${label}` }) }];
+    return [{ slug: s, href: href(`${pl.course.href}#sec-${String(pl.entry.lecture).replace(".", "-")}`), title: entryTitle(pl.course, pl.entry.lecture), sub: fill(t["lesson.planned"], { where: `${pl.course.ocwNumber} · ${unit(pl.course.unit)} ${label}` }) }];
   });
 
   const nlTex = { dutch: local.lang === "nl" };
@@ -143,7 +156,10 @@ What is wrong (and, if you know, what it should be):
 
       <article className="topic" data-read-root data-path={page.href} data-next-href={next && href(next.href)} data-spoken={spokenJson}>
         <nav className="breadcrumbs" aria-label={t["lesson.breadcrumb"]} data-noread>
-          <Link href={href("/courses")}>{t["nav.programme"]}</Link> › <Link href={yearHref(course.year, lang)}>{localYearName(course.year, lang)}</Link> › <Link href={href(course.href)}>{course.ocwNumber} {course.title}</Link> ›{" "}
+          <Link href={href("/courses")}>{t["nav.programme"]}</Link> › <Link href={yearHref(course.year, lang)}>{localYearName(course.year, lang)}</Link> › <Link href={href(course.href)}>
+            {course.ocwNumber} <span lang={courseTitle(course).lang}>{courseTitle(course).title}</span>
+          </Link>{" "}
+          ›{" "}
           <span>
             {lang === "en" ? course.unit : localUnit(course.unit, lang).replace(/^./, (c) => c.toUpperCase())} {course.kind === "highschool" ? `${course.block}.${page.lecture}` : page.lecture}
           </span>
@@ -268,7 +284,12 @@ What is wrong (and, if you know, what it should be):
                       <li key={i}>
                         <LinkBar
                           href={href(l.course.href)}
-                          title={`${l.course.id} ${unit(l.course.unit)} ${l.entry.lecture}: ${l.entry.title}`}
+                          title={
+                            <>
+                              {`${l.course.id} ${unit(l.course.unit)} ${l.entry.lecture}: `}
+                              {entryTitle(l.course, l.entry.lecture)}
+                            </>
+                          }
                           sub={l.why ? fill(t["lesson.pagePlannedWhy"], { why: l.why }) : t["lesson.pagePlanned"]}
                         />
                       </li>
