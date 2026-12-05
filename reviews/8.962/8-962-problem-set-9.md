@@ -119,3 +119,14 @@ COUNTS: errors=0 warnings=3 info=2
 - Warning 3: the Problem 3 join (density as a⁻⁴ then a⁻³, no jump) is now marked as our choice in the statement, with the 4/3 factor of the time-matched join, and is listed among our additions in the introduction.
 - Infos: no change.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Formula label "FRW line element with χ" is now "FRW line element with $\chi$" (as in the lesson frw-redshift-distances).
+- Formula labels "Problem 5(a): Ω − 1 without the expansion rate", "Problem 5(a): the growth of Ω − 1", "Problem 5(b): Ω − 1 at an early time", "Problem 5(c): Ω − 1 during inflation" and "Problem 5(d): Ω − 1 today and at the start of inflation" now write $\Omega - 1$.
+- Step title "The Friedmann equation in terms of Ω" is now "... in terms of $\Omega$".
+- Problem 4(d), last choice of `p4d-theta`: "60 degrees for exactly this $N_e$, and the whole sky once $N_e$ is larger by $\ln 2$" (was plain N_e and ln 2; choices are rendered with KaTeX). The `shown:` line of `p4d-theta` in calcs/8.962/8-962-problem-set-9.yaml now quotes "60 degrees for exactly this $N_e$". No other `shown:` or `where:` line quotes these texts.
+- Problem 4(d), step "The angle": the last sentence is now "Less than one e-folding beyond the minimum puts the whole sky inside one horizon." (was "A few more e-foldings than the minimum put ..."; $\ln 2 = 0.69$ is enough; finding 1 of the Dutch review).
+- Problem 3(c), "Check the result": the last sentence is now "... the sheet's model treats the era between $z_\text{eq}$ and $z_r$ as dominated by radiation, although matter already dominated it, and it leaves out neutrinos and the cosmological constant." (was "leaves out the era between ..."; finding 2 of the Dutch review).
+- No `shown:` or `where:` line of the calcs file quotes either sentence; calcs unchanged for these two.
