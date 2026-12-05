@@ -2,7 +2,23 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { z } from "zod";
-import { SHORT_MAX_WORDS, type TermEntry, type TermMeaning } from "./glossary";
+import {
+  SHORT_MAX_WORDS,
+  buildMatcher,
+  glossaryHref,
+  introductionOf,
+  letterOf,
+  loadGlossary,
+  proseOf,
+  termMeaningFor,
+  type Matcher,
+  type MoreData,
+  type PageTerm,
+  type TermEntry,
+  type TermMeaning,
+} from "./glossary";
+import type { Page, Site } from "./content";
+import { localPage } from "./content-nl";
 
 /**
  * The Dutch glossary (docs/DUTCH-PLAN.md §3.8): data/glossary-nl/*.json. Server only.
@@ -200,3 +216,102 @@ export function checkGlossaryNl(entries: TermEntry[], load = loadGlossaryNl()): 
   }
   return out;
 }
+
+/* ------------------------------------------------------------------ Dutch lessons */
+
+let entriesCache: TermEntry[] | null = null;
+let matcherCache: Matcher | null = null;
+/** Every word with a Dutch version (Dutch term, forms and translated meanings), sorted by the Dutch word. */
+export function dutchEntries(): TermEntry[] {
+  if (!entriesCache) entriesCache = dutchGlossary(loadGlossary().entries);
+  return entriesCache;
+}
+function dutchMatcher(): Matcher {
+  if (!matcherCache) matcherCache = buildMatcher(dutchEntries());
+  return matcherCache;
+}
+
+/**
+ * The words of a Dutch lesson (its Dutch text): what pageTerms in lib/glossary.ts gives for English. The meaning is
+ * chosen on the **English** entry (so a page- or course-scoped meaning is never replaced by the general one), and the
+ * word is left out when that meaning has no Dutch text yet. `sense` is the index in the English entry, as in English.
+ */
+export function dutchPageTerms(site: Site, page: Page): PageTerm[] {
+  const english = new Map(loadGlossary().entries.map((e) => [e.id, e]));
+  const dutch = new Map(dutchEntries().map((e) => [e.id, e]));
+  const { terms } = loadGlossaryNl();
+  const seen = new Set<string>();
+  const out: PageTerm[] = [];
+  for (const { entry: nl } of dutchMatcher().find(proseOf(page))) {
+    if (seen.has(nl.id)) continue;
+    seen.add(nl.id);
+    const en = english.get(nl.id)!;
+    const m = termMeaningFor(en, page);
+    const t = m && terms.get(nl.id)?.meanings[termMeaningKey(m)];
+    if (!m || !t) continue;
+    const intro = introductionOf(site, en, m);
+    const introNl = intro && intro.slug !== page.slug ? localPage(site, intro, "nl").page : undefined;
+    out.push({
+      id: nl.id,
+      term: nl.term,
+      kind: nl.kind,
+      say: nl.say,
+      spoken: nl.spoken,
+      origin: nl.origin,
+      lang: nl.lang,
+      everyday: nl.everyday,
+      short: t.short,
+      long: t.long,
+      here: t.here,
+      example: t.example,
+      href: glossaryHref(nl, "nl"),
+      introduced: introNl ? { title: introNl.title, href: introNl.href } : undefined,
+      newHere: intro?.slug === page.slug,
+      related: en.related.flatMap((r) => {
+        const x = dutch.get(r);
+        return x ? [{ id: x.id, term: x.term, href: glossaryHref(x, "nl") }] : [];
+      }),
+      sense: en.meanings.indexOf(m),
+    });
+  }
+  return out;
+}
+
+/** The Dutch entries a Dutch lesson's marks are made from (those dutchPageTerms lists). */
+export function dutchPageEntries(ids: string[]): TermEntry[] {
+  const set = new Set(ids);
+  return dutchEntries().filter((e) => set.has(e.id));
+}
+
+/**
+ * /nl/glossary-more/<letter>: the "More" text of the Dutch words listed under that letter (by the Dutch word), in the
+ * shape of moreData in lib/glossary.ts. `m` follows the **English** meanings, so the panel's `sense` index fits;
+ * a meaning without Dutch text is empty.
+ */
+export function dutchMoreData(letter: string): MoreData {
+  const english = new Map(loadGlossary().entries.map((e) => [e.id, e]));
+  const dutch = new Map(dutchEntries().map((e) => [e.id, e]));
+  const { terms } = loadGlossaryNl();
+  const out: MoreData = {};
+  for (const nl of dutch.values()) {
+    if (letterOf(nl) !== letter) continue;
+    const en = english.get(nl.id)!;
+    const t = terms.get(nl.id)!;
+    const r = en.related.flatMap((id): [string, string, string][] => {
+      const x = dutch.get(id);
+      return x ? [[x.id, x.term, glossaryHref(x, "nl")]] : [];
+    });
+    out[nl.id] = {
+      o: nl.origin,
+      r: r.length ? r : undefined,
+      m: en.meanings.map((m): [string?, string?] => {
+        const d = t.meanings[termMeaningKey(m)];
+        return d?.example ? [d.long, d.example] : d?.long ? [d.long] : [];
+      }),
+    };
+  }
+  return out;
+}
+
+/** The letters that have Dutch words, for /nl/glossary-more/<letter>. */
+export const dutchLetters = () => [...new Set(dutchEntries().map((e) => letterOf(e)))].sort();

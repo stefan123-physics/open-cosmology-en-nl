@@ -10,6 +10,7 @@ import { remarkDutchNumbers } from "./remark-dutch-numbers";
 import { getSite } from "./content";
 import { pageTerms } from "./glossary";
 import { pageEntries, termRank } from "./glossary-site";
+import { dutchPageEntries, dutchPageTerms } from "./glossary-nl";
 import { SectionHeading } from "@/components/SectionHeading";
 import type { Page } from "./content";
 import type { Reference } from "./schema";
@@ -112,11 +113,15 @@ function componentsFor(page: Page, lang: Lang, dutch: boolean) {
 
 export async function renderPage(page: Page, { terms = true, lang = "en", dutch = false }: { terms?: boolean; lang?: Lang; dutch?: boolean } = {}) {
   // Glossary words with a meaning on this page are marked in the prose (lib/rehype-terms.ts, docs/GLOSSARY-PLAN.md).
-  // `terms: false` for a Dutch text, until the Dutch glossary exists (docs/DUTCH-PLAN.md). `lang` is the language of
+  // A Dutch text is marked with the Dutch glossary (data/glossary-nl/, lib/glossary-nl.ts). `lang` is the language of
   // the address (an untranslated lesson at /nl is English text whose links still go to /nl pages). `dutch`: the text is
   // Dutch, so its maths is drawn with decimal commas (lib/tex.ts dutchNumbers, docs/DUTCH-PLAN.md §3.5).
   const site = getSite();
-  const entries = terms ? pageEntries(pageTerms(site, page).map((t) => t.id)) : [];
+  const entries = !terms
+    ? []
+    : dutch
+      ? dutchPageEntries(dutchPageTerms(site, page).map((t) => t.id))
+      : pageEntries(pageTerms(site, page).map((t) => t.id));
   const { default: Content } = await evaluate(page.body, {
     ...(runtime as any),
     remarkPlugins: [remarkGfm, remarkMath, ...(dutch ? [remarkDutchNumbers] : [])],
@@ -125,7 +130,7 @@ export async function renderPage(page: Page, { terms = true, lang = "en", dutch 
       [rehypeMaths, { dutch }],
       rehypeNoTranslate,
       [rehypeSections, { introLabel: dutch ? "Inleiding" : "Introduction" }],
-      [rehypeTerms, { entries, rank: (e: (typeof entries)[number]) => termRank(site, e) }],
+      [rehypeTerms, { entries, rank: (e: (typeof entries)[number]) => termRank(site, e), lang: dutch ? "nl" : "en" }],
       rehypeMathsJsx, // last: the drawn formulas become <MathHtml>
     ],
     development: false,

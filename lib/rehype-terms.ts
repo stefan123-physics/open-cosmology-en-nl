@@ -46,6 +46,8 @@ export type RehypeTermsOptions = {
   entries: TermEntry[];
   /** Lower ranks win under the density limit */
   rank: (entry: TermEntry) => number;
+  /** "nl": the entries are Dutch (lib/glossary-nl.ts) and the links go to /nl/glossary */
+  lang?: "en" | "nl";
 };
 
 export default function rehypeTerms(options: RehypeTermsOptions) {
@@ -104,7 +106,7 @@ export default function rehypeTerms(options: RehypeTermsOptions) {
         if (h.index > at) out.push({ type: "text", value: value.slice(at, h.index) });
         const properties: Record<string, unknown> = {
           className: ["term"],
-          href: glossaryHref(h.entry),
+          href: glossaryHref(h.entry, options.lang),
           dataTerm: h.entry.id,
           dataKind: h.entry.kind,
           tabIndex: -1,

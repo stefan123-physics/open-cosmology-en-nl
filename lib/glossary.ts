@@ -327,7 +327,9 @@ export function letterOf(entry: Pick<TermEntry, "term">): string {
   return /[a-z]/.test(c) ? c : "0-9";
 }
 
-export const glossaryHref = (entry: Pick<TermEntry, "id" | "term">) => `/glossary/${letterOf(entry)}#${entry.id}`;
+/** A word's place in the glossary; with lang "nl" the Dutch glossary (`entry` is then the Dutch entry, lib/glossary-nl.ts). */
+export const glossaryHref = (entry: Pick<TermEntry, "id" | "term">, lang: "en" | "nl" = "en") =>
+  `${lang === "nl" ? "/nl" : ""}/glossary/${letterOf(entry)}#${entry.id}`;
 
 /** A word as one page shows it: the entry and the meaning that applies there. */
 export type PageTerm = {

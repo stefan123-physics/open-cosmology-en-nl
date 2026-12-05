@@ -1,4 +1,7 @@
 "use client";
+
+import { useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
@@ -24,7 +27,6 @@ import { SpeakerIcon, useSpeech } from "@/components/speech/SpeechProvider";
  * Focus returns to the word (or list button) that opened it. One panel at a time. Related words open in the same
  * panel with a Back button.
  */
-const KIND_LABEL: Record<TermKind, string> = { physics: "Physics", maths: "Maths", academic: "Academic", abbreviation: "Abbreviation", named: "Named" };
 const PHONE = "(max-width: 699.98px)";
 const FOCUSABLE = 'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
@@ -46,15 +48,17 @@ function fromList(t: PanelTerm): FullView | null {
 /** /glossary-more/<letter>, loaded once per letter when "More" is opened. */
 const moreCache = new Map<string, Promise<MoreData>>();
 function loadMore(href: string): Promise<MoreData> {
-  const letter = /^\/glossary\/([^/#]+)/.exec(href)?.[1] ?? "";
-  let p = moreCache.get(letter);
+  // A Dutch word links to /nl/glossary/<letter>: its text comes from /nl/glossary-more/<letter>.
+  const [, prefix = "", letter = ""] = /^(\/nl)?\/glossary\/([^/#]+)/.exec(href) ?? [];
+  const key = prefix + letter;
+  let p = moreCache.get(key);
   if (!p) {
-    p = fetch(`/glossary-more/${letter}`).then((r) => {
+    p = fetch(`${prefix}/glossary-more/${letter}`).then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json() as Promise<MoreData>;
     });
-    p.catch(() => moreCache.delete(letter)); // allow a retry (offline, say)
-    moreCache.set(letter, p);
+    p.catch(() => moreCache.delete(key)); // allow a retry (offline, say)
+    moreCache.set(key, p);
   }
   return p;
 }
@@ -63,6 +67,7 @@ type More = { long?: string; example?: string; origin?: string; related: [string
 /** `lookup`: words that are not in `terms` are looked up in /glossary-usage.json and shown by their general meaning
  *  (the glossary pages, which carry no definitions of their own for the panel). */
 export function TermPanel({ terms, lookup = false }: { terms: PanelTerm[]; lookup?: boolean }) {
+  const tr = useT();
   const [stack, setStack] = useState<View[]>([]);
   const [phone, setPhone] = useState(false);
   const anchor = useRef<HTMLElement | null>(null);
@@ -241,6 +246,9 @@ export function TermPanel({ terms, lookup = false }: { terms: PanelTerm[]; looku
     const p = terms.find((x) => x.id === id);
     const t = p && fromList(p);
     if (t) return setStack((s) => [...s, t]);
+    // The short meanings of words not on the page exist in English only (/glossary-usage.json): a Dutch word opens
+    // its entry in the Dutch glossary instead.
+    if (href.startsWith("/nl/")) return location.assign(href);
     loadGlossaryData()
       .then((d) => {
         const w = d.words[id];
@@ -282,7 +290,7 @@ export function TermPanel({ terms, lookup = false }: { terms: PanelTerm[]; looku
       {phone && <div className="tp-grip" aria-hidden="true" />}
       {back && (
         <button type="button" className="tp-back linklike" onClick={() => setStack((s) => s.slice(0, -1))}>
-          ← Back<span className="sr-only"> to {back.term}</span>
+          {tr["tp.back"]}<span className="sr-only">{fill(tr["tp.backTo"], { term: back.term })}</span>
         </button>
       )}
       <div className="tp-top">
@@ -299,62 +307,62 @@ export function TermPanel({ terms, lookup = false }: { terms: PanelTerm[]; looku
             )}
             <span className="tp-kind" data-noread>
               <span className="sr-only">, </span>
-              {KIND_LABEL[view.kind]}
+              {tr[`tp.kind.${view.kind}`]}
             </span>
           </p>
           {(full?.say || speech?.supported) && (
             <div className="tp-say">
               {full?.say && (
                 <span>
-                  <span className="sr-only">Say it: </span>
+                  <span className="sr-only">{tr["tp.sayIt"]}</span>
                   {full.say}
                 </span>
               )}
               {speech?.supported && (
                 <button type="button" className="tp-listen secondary small" onClick={() => speakRef.current && speech.readRegion(speakRef.current, view.term)}>
-                  <SpeakerIcon /> Listen
+                  <SpeakerIcon /> {tr["tp.listen"]}
                 </button>
               )}
             </div>
           )}
           <p className="tp-short">{view.short}</p>
         </div>
-        <button type="button" className="tp-close" aria-label="Close" onClick={() => close()}>
+        <button type="button" className="tp-close" aria-label={tr["tp.close"]} onClick={() => close()}>
           <span aria-hidden="true">✕</span>
         </button>
       </div>
 
       {full?.here && (
         <p className="tp-here">
-          <span className="tp-label">Here:</span> {full.here}
+          <span className="tp-label">{tr["tp.here"]}</span> {full.here}
         </p>
       )}
       {full?.everyday && (
         <p className="tp-everyday">
-          <span className="tp-label">Not the everyday meaning:</span> {full.everyday}
+          <span className="tp-label">{tr["tp.everyday"]}</span> {full.everyday}
         </p>
       )}
       {full?.more && (
         // keyed by word, so it starts closed for each word
         <details className="tp-more" key={full.id} onToggle={onMoreToggle}>
-          <summary>More</summary>
+          <summary>{tr["tp.more"]}</summary>
           <MoreText data={more?.id === full.id ? more.data : null} href={full.href} openRelated={openRelated} />
         </details>
       )}
-      {!full && !lookup && <p className="muted small">This word is not used in this lesson; its general meaning is shown.</p>}
+      {!full && !lookup && <p className="muted small">{tr["tp.notHere"]}</p>}
 
       {full?.introduced ? (
         <div className="tp-intro">
-          <LinkBar href={full.introduced.href} kicker="First explained in" title={full.introduced.title} sub="Opens that lesson" />
+          <LinkBar href={full.introduced.href} kicker={tr["tp.firstExplained"]} title={full.introduced.title} sub={tr["tp.opensLesson"]} />
         </div>
       ) : full?.newHere ? (
-        <p className="tp-intro-here muted">Explained on this page.</p>
+        <p className="tp-intro-here muted">{tr["tp.explainedHere"]}</p>
       ) : null}
 
       <div className="tp-actions">
         <SaveWord id={view.id} term={view.term} />
         <a href={view.href} className="tp-all">
-          All meanings <span aria-hidden="true">→</span>
+          {tr["tp.allMeanings"]} <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
@@ -373,16 +381,17 @@ export function TermPanel({ terms, lookup = false }: { terms: PanelTerm[]; looku
 
 /** The text under "More": the fuller meaning, an example, related words and the origin, once loaded. */
 function MoreText({ data, href, openRelated }: { data: More | null | "error"; href: string; openRelated: (id: string, href: string) => void }) {
+  const tr = useT();
   if (data === "error")
     return (
       <p className="muted small" role="status">
-        Could not load the rest (offline?). <a href={href}>Open the glossary entry</a>.
+        {tr["tp.loadFailed"]} <a href={href}>{tr["tp.openEntry"]}</a>.
       </p>
     );
   if (!data)
     return (
       <p className="muted small" role="status">
-        Loading…
+        {tr["tp.loading"]}
       </p>
     );
   return (
@@ -390,12 +399,12 @@ function MoreText({ data, href, openRelated }: { data: More | null | "error"; hr
       {data.long && <p>{data.long}</p>}
       {data.example && (
         <p>
-          <span className="tp-label">Example:</span> {data.example}
+          <span className="tp-label">{tr["tp.example"]}</span> {data.example}
         </p>
       )}
       {data.related.length > 0 && (
         <p className="tp-related">
-          <span className="tp-label">Related:</span>{" "}
+          <span className="tp-label">{tr["tp.related"]}</span>{" "}
           {data.related.map(([id, term, to], i) => (
             <span key={id}>
               {i > 0 && ", "}
@@ -408,7 +417,7 @@ function MoreText({ data, href, openRelated }: { data: More | null | "error"; hr
       )}
       {data.origin && (
         <p>
-          <span className="tp-label">Origin:</span> {data.origin}
+          <span className="tp-label">{tr["tp.origin"]}</span> {data.origin}
         </p>
       )}
     </>

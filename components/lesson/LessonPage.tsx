@@ -23,6 +23,7 @@ import { PageSymbols } from "@/components/PageSymbols";
 import { SymbolPopups } from "@/components/SymbolPopups";
 import { pageSpoken, symbolHref, symbolsOnPage } from "@/lib/symbols";
 import { pageTerms, panelTerms } from "@/lib/glossary";
+import { dutchPageTerms } from "@/lib/glossary-nl";
 import { TermPanel } from "@/components/terms/TermPanel";
 import { PageTerms } from "@/components/PageTerms";
 import { SITE_URL } from "@/lib/site-url";
@@ -124,12 +125,12 @@ What is wrong (and, if you know, what it should be):
   }));
   const cards = pageCards(page, local.lang === "nl" ? { english: found.page } : undefined);
 
-  // Glossary marks only where the text is English: the Dutch glossary (data/glossary-nl/) is not there yet.
-  const content = await renderPage(page, { terms: local.lang === "en", lang, dutch: local.lang === "nl" });
+  // Glossary marks in the language of the text: a Dutch text uses the Dutch glossary (data/glossary-nl/).
+  const content = await renderPage(page, { lang, dutch: local.lang === "nl" });
   const headings = extractHeadings(page.body);
   const symbols = symbolsOnPage(page, (id) => href(symbolHref(id, page.yearNumber)));
   // Glossary words with a meaning here (docs/GLOSSARY-PLAN.md): marked in the prose by lib/rehype-terms.ts.
-  const terms = local.lang === "en" ? pageTerms(site, page) : [];
+  const terms = local.lang === "nl" ? dutchPageTerms(site, page) : pageTerms(site, page);
   // Spoken names that differ on this page ("v initial"): read-aloud reads them from data-spoken (lib/read-text.ts).
   const spokenNames = pageSpoken(page, local.lang);
   const spokenJson = Object.keys(spokenNames).length ? JSON.stringify(spokenNames) : undefined;
@@ -245,7 +246,7 @@ What is wrong (and, if you know, what it should be):
         </div>
 
         <PageSymbols symbols={symbols} indexHref={href("/symbols")} lang={lang} />
-        <PageTerms terms={terms} />
+        <PageTerms terms={terms} lang={lang} />
         <SymbolPopups symbols={symbols} />
         {terms.length > 0 && <TermPanel terms={panelTerms(terms)} />}
 
