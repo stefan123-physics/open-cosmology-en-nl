@@ -81,9 +81,7 @@ export default function DutchPrivacy() {
           Studievoortgang: &ldquo;Wis mijn voortgang&rdquo; op de <Link href="/nl">startpagina</Link>.
         </li>
         <li>
-          Voortgang met flashcards: &ldquo;Reset flashcard progress&rdquo; op <Link href="/nl/review">Herhalen</Link> (die
-          pagina is nog Engels). Op
-          dezelfde pagina kun je je voortgang naar een bestand exporteren en weer importeren; het bestand wordt in je browser
+          Voortgang met flashcards: &ldquo;Voortgang van flitskaarten wissen&rdquo; op <Link href="/nl/review">Herhalen</Link>. Op dezelfde pagina kun je je voortgang naar een bestand exporteren en weer importeren; het bestand wordt in je browser
           gemaakt en gelezen en nooit geüpload.
         </li>
         <li>

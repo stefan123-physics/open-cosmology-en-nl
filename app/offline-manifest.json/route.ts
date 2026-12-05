@@ -30,6 +30,7 @@ export function GET() {
   const shellNl = [
     ...shell.map((u) => (u === "/wonder" || /\.(json|webmanifest)$/.test(u) || u.startsWith("/glossary-more/") ? u : localHref(u, "nl"))),
     "/nl/search-index.json",
+    "/nl/flashcards.json",
     // The Dutch glossary (lib/glossary-nl.ts): its data with Dutch words and lesson titles, the "More" text of the Dutch
     // words by their Dutch letter, and any letter that only a Dutch word starts with.
     "/nl/glossary-usage.json",

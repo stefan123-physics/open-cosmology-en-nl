@@ -14,7 +14,8 @@ import { fill } from "@/lib/i18n/dict";
 const KINDS = ["all", "physics", "maths", "academic", "abbreviation"] as const;
 const SHOWN = 60;
 
-type Row = { id: string; term: string; short: string; href: string; kind: TermKind; names: string[]; courses: string[] };
+/** `en`: a word without a Dutch version on the Dutch page, so its term and meaning are English (lang="en" for screen readers) */
+type Row = { id: string; term: string; short: string; href: string; kind: TermKind; names: string[]; courses: string[]; en: boolean };
 
 export function GlossaryIndex({
   total,
@@ -46,7 +47,7 @@ export function GlossaryIndex({
   const rows: Row[] = useMemo(
     () =>
       data
-        ? Object.entries(data.words).map(([id, [term, short, href, k, forms, cs]]) => ({
+        ? Object.entries(data.words).map(([id, [term, short, href, k, forms, cs, en]]) => ({
             id,
             term,
             short,
@@ -54,6 +55,7 @@ export function GlossaryIndex({
             kind: k,
             names: [term, ...forms].map(fold),
             courses: cs,
+            en: !!en,
           }))
         : [],
     [data]
@@ -176,11 +178,13 @@ export function GlossaryIndex({
         <ul className="gl-results" id={ids.results}>
           {shown.map((r) => (
             <li key={r.id}>
-              <a href={r.href} data-open-term={r.id} className="gl-result-term">
+              <a href={r.href} data-open-term={r.id} className="gl-result-term" lang={r.en ? "en" : undefined}>
                 {r.term}
               </a>{" "}
               <span className="gl-kind">{t[`tp.kind.${r.kind}`]}</span>
-              <span className="gl-result-short">{r.short}</span>
+              <span className="gl-result-short" lang={r.en ? "en" : undefined}>
+                {r.short}
+              </span>
             </li>
           ))}
         </ul>

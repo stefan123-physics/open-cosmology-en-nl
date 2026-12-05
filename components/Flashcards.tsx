@@ -5,7 +5,8 @@ import { useT } from "@/lib/i18n/use-lang";
 import { fill } from "@/lib/i18n/dict";
 import type { DictKey } from "@/lib/i18n/en";
 
-export type Card = { id: string; front: string; back: string; source?: { title: string; href: string } };
+/** `lang`: the language of the card's text when it differs from the page's (an untranslated lesson's card on /nl/review). */
+export type Card = { id: string; front: string; back: string; lang?: string; source?: { title: string; href: string } };
 
 const RATINGS: { r: Rating; label: DictKey }[] = [
   { r: "again", label: "fc.again" },
@@ -101,7 +102,7 @@ export function Flashcards({
         aria-label={flipped ? t["fc.showQuestion"] : t["fc.showAnswer"]}
       >
         <span className="fc-side">{flipped ? t["fc.answer"] : t["fc.question"]}</span>
-        <span className="fc-text" aria-live="polite" dangerouslySetInnerHTML={{ __html: flipped ? card.back : card.front }} />
+        <span className="fc-text" aria-live="polite" lang={card.lang} dangerouslySetInnerHTML={{ __html: flipped ? card.back : card.front }} />
         <span className="fc-hint">{flipped ? t["fc.clickQuestion"] : t["fc.clickAnswer"]}</span>
       </button>
       {card.source && (

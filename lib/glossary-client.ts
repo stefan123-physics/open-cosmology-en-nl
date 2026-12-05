@@ -5,8 +5,9 @@
  */
 import type { TermKind } from "./glossary";
 
-/** [term, short meaning (the general one, else the first), href, kind, other forms, course ids that use it] */
-export type WordInfo = [string, string, string, TermKind, string[], string[]];
+/** [term, short meaning (the general one, else the first), href, kind, other forms, course ids that use it, and in the
+ *  Dutch data 1 for a word that has no Dutch version yet (its term and meaning are English: mark them lang="en")] */
+export type WordInfo = [string, string, string, TermKind, string[], string[], 1?];
 export type GlossaryData = {
   /** [href, title, course, year] */
   lessons: [string, string, string, number][];

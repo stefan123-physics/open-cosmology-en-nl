@@ -149,3 +149,24 @@ All findings were applied to `data/glossary-nl/academic.json`, with the replacem
 - Forms 1 to 11: to-first-order (9 forms added), vice-versa ("en omgekeerd", "en andersom"), dominate (overheersen forms), benchmark, blow-up, imprint, argument, likewise (forms removed), well-behaved (new term and forms), on-the-nose ("precies goed"), conventional ("conventioneel").
 
 Not applied: none.
+
+## Later review (2026-12-05, Account B change: significant figures, bookkeeper, on paper)
+
+Checked with `git diff`, grep over `content/` and `content-nl/`, and `npx tsx scripts/.gloss-check-b.mts academic` (0 error(s), 0 warning(s)). Matching in `lib/glossary.ts` ignores case unless `caseSensitive`, so "Significante cijfers" and "Significant figures" at a sentence start are caught.
+
+| # | Level | Finding | Suggestion |
+|---|---|---|---|
+| 1 | OK | `significant-figures`: English 244 + 5 + 3 uses ("significant figures", "Significant figures", "significant figure"), Dutch 253 + 4 + 3 ("significante cijfers", "Significante cijfers", "significant cijfer"). All covered by the term and the one extra form. English and Dutch meanings say the same ("digits that carry real information about the value"; the 3.14 example is identical). Dutch is natural, no em dash. The old scoped meaning (two pages) is gone, so the 'large enough to matter' meaning of `significant` is no longer applied to "significant figures". | None. |
+| 2 | Minor | English "significant digits" (4 uses in content/) is not a form of `significant-figures`, so there the word "significant" gets the 'large enough to matter' meaning, which is wrong in that phrase. | Add "significant digits" and "significant digit" to the English forms (Dutch has no "significante cijfers" variant with another word in the pages). |
+| 3 | OK | `bookkeeping`: "bookkeeper" / "boekhouder" removed. Remaining "bookkeeper" uses are in 8.033 (lorentz-transformation, Problem Set 9, schwarzschild-orbits-perihelion) and mean the far-away observer; 32 Dutch "boekhouder" uses are the same. No other page uses "bookkeeper" in the careful-tracking sense. The now unneeded English `skipPages` for schwarzschild-orbits-perihelion was removed with it. Dutch had no skipPages, so nothing was left over. | None. |
+| 4 | OK | `on-paper` scoped to `8-033-problem-set-7` and `8-02-problem-set-6`. Read both: 8.033 PS7 line 143 "the antineutrino was found on paper first" (by theory, before experiment) and 8.02 PS6 line 805 "Floating a wire in the Earth's field is possible on paper only" (in theory, not in reality) are figurative. All other 209 English uses are literal ("work each problem on paper", "check on paper", "carefully on paper"); the other 8.02, 8.03, 8.044, 8.902 and 18.03 hits and the 8.286 "papers" hit are literal or a different word. No figurative use missed. | None. |
+| 5 | Minor | Dutch `on-paper` ("op papier") has `mark: false` and no page scope, while the English one is now scoped. Harmless (it is never marked in Dutch, the two figurative Dutch sentences are the same two pages), but the two files differ in how they restrict it. | Optional: leave as is, or note in the TERMEN list that Dutch stays unmarked because "op papier" is mostly literal. |
+
+Counts: 0 errors, 2 minor.
+
+### Resolution (2026-12-05, by the author)
+
+| # | what changed |
+|---|---|
+| 1 | "significant digits" and "significant digit" added as English forms of `significant-figures`. |
+| 2 | No change: the Dutch `on-paper` is not marked, so its scope does not matter. |

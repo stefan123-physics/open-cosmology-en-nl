@@ -29,7 +29,9 @@ export function glossaryUsageData(lang: "en" | "nl"): GlossaryData {
     const dm = d && (d.meanings.find((x) => !x.pages && !x.courses) ?? d.meanings[0]);
     words[e.id] = d
       ? [d.term, dm?.short ?? "", glossaryHref(d, "nl"), e.kind, d.allForms.filter((f) => f !== d.term), courses]
-      : [e.term, m?.short ?? "", (lang === "nl" ? "/nl" : "") + glossaryHref(e), e.kind, e.allForms.filter((f) => f !== e.term), courses];
+      : lang === "nl"
+        ? [e.term, m?.short ?? "", "/nl" + glossaryHref(e), e.kind, e.allForms.filter((f) => f !== e.term), courses, 1]
+        : [e.term, m?.short ?? "", glossaryHref(e), e.kind, e.allForms.filter((f) => f !== e.term), courses];
     senses[e.id] = e.meanings.map((_, i) => (u?.senses.get(i) ?? []).map((s) => lessonIndex.get(s)!));
   }
   return { lessons, words, senses };

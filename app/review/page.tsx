@@ -8,6 +8,7 @@ const DESCRIPTION = "Review the flashcards that are due today from every lesson,
 export const metadata: Metadata = {
   title: "Review",
   description: DESCRIPTION,
+  alternates: { languages: { en: "/review", nl: "/nl/review" } },
   ...shareMetadata("Review", DESCRIPTION, "website"),
 };
 

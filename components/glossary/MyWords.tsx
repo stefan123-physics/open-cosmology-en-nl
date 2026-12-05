@@ -47,10 +47,12 @@ export function MyWords() {
               const term = w?.[0] ?? id.replace(/-/g, " ");
               return (
                 <li key={id}>
-                  <a href={w?.[2] ?? localHref("/glossary", lang)} data-open-term={id}>
+                  <a href={w?.[2] ?? localHref("/glossary", lang)} data-open-term={id} lang={w?.[6] ? "en" : undefined}>
                     {term}
                   </a>
-                  <span className="gl-mw-short">{w ? w[1] : ""}</span>
+                  <span className="gl-mw-short" lang={w?.[6] ? "en" : undefined}>
+                    {w ? w[1] : ""}
+                  </span>
                   <span className="muted small">{fill(t["mw.saved"], { at })}</span>
                   <button
                     type="button"
