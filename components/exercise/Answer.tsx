@@ -5,6 +5,7 @@ import { recordAnswer } from "@/lib/progress";
 import { useProgress } from "@/components/progress/useProgress";
 import { usePageSlug } from "./usePageSlug";
 import { noTranslate } from "@/lib/katex-html";
+import { MathText } from "@/components/MathText";
 import { useLang } from "@/lib/i18n/use-lang";
 import { dictionary, fill } from "@/lib/i18n/dict";
 
@@ -42,7 +43,8 @@ export type AnswerProps = {
 };
 
 /** Filled in on the server (lib/mdx.tsx): the label, choices and symbol names rendered by KaTeX. */
-type Rendered = { labelHtml?: string; choicesHtml?: string[]; namesHtml?: Record<string, string> };
+/** textsHtml: mistake hints and alsoAccept notes that hold $…$, keyed by their source text (issue #6). */
+type Rendered = { labelHtml?: string; choicesHtml?: string[]; namesHtml?: Record<string, string>; textsHtml?: Record<string, string> };
 
 type Lib = typeof import("@/lib/answers");
 type Preview = { html: string; words: string } | { error: string } | null;
@@ -243,14 +245,14 @@ export function Answer(props: AnswerProps & Rendered) {
           {verdict?.status === "correct" && (
             <p>
               <span className="answer-icon" aria-hidden="true">✓</span> <strong>{t["ans.correct"]}</strong>
-              {verdict.note && ` ${verdict.note}`}
+              {verdict.note && <> <MathText text={verdict.note} html={props.textsHtml?.[verdict.note]} /></>}
               {saved?.revealed && t["ans.revealed"]}
             </p>
           )}
           {verdict?.status === "wrong" && (
             <>
               <p>
-                <span className="answer-icon" aria-hidden="true">✗</span> <strong>{t["ans.notYet"]}</strong> {verdict.hint}
+                <span className="answer-icon" aria-hidden="true">✗</span> <strong>{t["ans.notYet"]}</strong> {verdict.hint && <MathText text={verdict.hint} html={props.textsHtml?.[verdict.hint]} />}
               </p>
               {nextHint > 0 && (
                 <p>
