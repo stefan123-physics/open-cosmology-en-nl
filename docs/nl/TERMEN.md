@@ -3692,7 +3692,7 @@ Decimals inside maths keep the English point (the site shows a comma); `{,}` ins
 
 | English | Dutch | Note | First page |
 |---|---|---|---|
-| target (scattering) | de trefplaat | never "het doel" | phase-shifts-time-delay |
+| target (scattering) | de trefplaat | never "het doel". Decision 2026-12-05: 8.04 and 8.044 say "de trefplaat", 8.033 and 8.06 say "het doelwit" (27 uses); both are right, keep each course as it is | phase-shifts-time-delay |
 | free transit time; time delay | de vrije doorlooptijd; de tijdvertraging | | phase-shifts-time-delay |
 | finite range; canonical solution | de eindige dracht; de kanonieke oplossing | | phase-shifts-time-delay |
 | well strength | de sterkte van de put | | 8-04-problem-set-9 |
