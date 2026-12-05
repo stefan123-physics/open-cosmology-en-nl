@@ -4777,3 +4777,28 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | quartic term | de vierdemachtsterm | as for Ginzburg-Landau |
 | slip (in the notes) | de verschrijving | not "vergissing" |
 | in step (oscillations) | in fase | never "in de pas" (8.03 row) |
+
+## Additions (Account A, 2026-12-05, 8.09 Sections 4.1 and 4.2 and Problem Set 4)
+
+| English | Dutch | Note |
+|---|---|---|
+| extended / restricted canonical (transformation) | uitgebreid kanoniek / beperkt kanoniek | |
+| identity transformation | de identieke transformatie | |
+| total time derivative | de totale tijdafgeleide | |
+| canonical quantization | de kanonieke quantisatie | |
+| fundamental Poisson brackets | de fundamentele Poissonhaakjes | |
+| Jacobi identity | de identiteit van Jacobi | already on many Dutch pages |
+| Jacobian determinant | de jacobiaandeterminant | |
+| subscript (variable label of a bracket) | de onderindex | benedenindex stays for tensor indices |
+| canonical invariants | kanonieke invarianten | |
+| if and only if | dan en slechts dan als | |
+| at the steady rate ω | in het constante tempo ω | a rate, so not "eenparig" |
+| steady precession | de eenparige precessie | |
+| heavy symmetric top | de zware symmetrische tol | |
+| tip (of a top) | de punt | |
+| leading term (of a polynomial) | de hoogstegraadsterm | "de hoofdterm" is the dominant term of an expansion |
+| simple pendulum | de mathematische slinger | as in TERMEN and 8.09 Set 1, never "enkelvoudige slinger" |
+| pattern matrix | de patroonmatrix | |
+| joint (double pendulum) | het scharnier | |
+| bounce / swing / rock (modes) | op en neer veren / zwaaien / wippen (de wipbeweging) | |
+| T̂ as weight (orthogonality) | met T̂ als gewichtsmatrix | avoids "gewicht" = weight (decision 24) |
