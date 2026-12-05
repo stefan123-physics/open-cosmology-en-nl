@@ -4,6 +4,9 @@ import Link from "@/components/ui/Link";
 import { removeWord, useSavedWords } from "@/lib/saved-words";
 import { loadGlossaryData, type GlossaryData } from "@/lib/glossary-client";
 import { showToast } from "@/components/ui/Toast";
+import { useLang, useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
+import { localHref } from "@/lib/i18n/lang";
 
 /**
  * "My words" on /glossary: the words saved with ☆ (lib/saved-words.ts, only in this browser), newest first, each
@@ -11,29 +14,32 @@ import { showToast } from "@/components/ui/Toast";
  */
 export function MyWords() {
   const saved = useSavedWords();
+  const t = useT();
+  const lang = useLang();
+  const review = localHref("/review", lang);
   const [words, setWords] = useState<GlossaryData["words"] | null>(null);
   useEffect(() => {
     if (saved.length && !words)
-      loadGlossaryData()
+      loadGlossaryData(lang)
         .then((d) => setWords(d.words))
         .catch(() => {});
-  }, [saved.length, words]);
+  }, [saved.length, words, lang]);
 
   return (
     <section className="gl-mywords" aria-labelledby="my-words-title" data-noread>
       <h2 id="my-words-title" tabIndex={-1}>
-        My words
+        {t["mw.title"]}
       </h2>
       {saved.length === 0 ? (
         <p className="muted">
-          No saved words yet. Press ☆ next to a word, here or in a lesson, to keep it in this list and review it as a flashcard
-          on <Link href="/review">Review</Link>. The list is kept only in this browser.
+          {t["mw.emptyBefore"]} <Link href={review}>{t["mw.review"]}</Link>
+          {t["mw.emptyAfter"]}
         </p>
       ) : (
         <>
           <p className="muted">
-            {saved.length} saved {saved.length === 1 ? "word" : "words"}, reviewed as flashcards on <Link href="/review">Review</Link>.
-            Kept only in this browser.
+            {saved.length === 1 ? t["mw.countOne"] : fill(t["mw.countMany"], { n: saved.length })} <Link href={review}>{t["mw.review"]}</Link>
+            {t["mw.kept"]}
           </p>
           <ul>
             {[...saved].reverse().map(({ id, at }) => {
@@ -41,21 +47,21 @@ export function MyWords() {
               const term = w?.[0] ?? id.replace(/-/g, " ");
               return (
                 <li key={id}>
-                  <a href={w?.[2] ?? "/glossary"} data-open-term={id}>
+                  <a href={w?.[2] ?? localHref("/glossary", lang)} data-open-term={id}>
                     {term}
                   </a>
                   <span className="gl-mw-short">{w ? w[1] : ""}</span>
-                  <span className="muted small">saved {at}</span>
+                  <span className="muted small">{fill(t["mw.saved"], { at })}</span>
                   <button
                     type="button"
                     className="secondary small"
                     onClick={() => {
                       removeWord(id);
-                      showToast(`“${term}” removed from My words.`);
+                      showToast(fill(t["sw.toastOff"], { term }));
                       document.getElementById("my-words-title")?.focus();
                     }}
                   >
-                    Remove<span className="sr-only"> {term}</span>
+                    {t["mw.remove"]}<span className="sr-only"> {term}</span>
                   </button>
                 </li>
               );

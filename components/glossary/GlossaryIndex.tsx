@@ -2,6 +2,8 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { distance, fold, loadGlossaryData, type GlossaryData } from "@/lib/glossary-client";
 import type { TermKind } from "@/lib/glossary";
+import { useLang, useT } from "@/lib/i18n/use-lang";
+import { fill } from "@/lib/i18n/dict";
 
 /**
  * Search and filters of /glossary (docs/GLOSSARY-PLAN.md §7). The words come from /glossary-usage.json, loaded when
@@ -9,14 +11,7 @@ import type { TermKind } from "@/lib/glossary";
  * suggests the nearest word when nothing matches. Each result opens the word panel (data-open-term), or without
  * JavaScript links to the entry.
  */
-const KINDS: { id: "all" | TermKind; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "physics", label: "Physics" },
-  { id: "maths", label: "Maths" },
-  { id: "academic", label: "Academic" },
-  { id: "abbreviation", label: "Abbreviations and names" },
-];
-const KIND_LABEL: Record<TermKind, string> = { physics: "Physics", maths: "Maths", academic: "Academic", abbreviation: "Abbreviation", named: "Named" };
+const KINDS = ["all", "physics", "maths", "academic", "abbreviation"] as const;
 const SHOWN = 60;
 
 type Row = { id: string; term: string; short: string; href: string; kind: TermKind; names: string[]; courses: string[] };
@@ -30,6 +25,8 @@ export function GlossaryIndex({
   years: { number: number; label: string }[];
   courses: { id: string; label: string; year: number }[];
 }) {
+  const t = useT();
+  const lang = useLang();
   const [data, setData] = useState<GlossaryData | null>(null);
   const [failed, setFailed] = useState(false);
   const [q, setQ] = useState("");
@@ -40,10 +37,10 @@ export function GlossaryIndex({
   const ids = { results: useId(), status: useId(), year: useId(), course: useId() };
 
   useEffect(() => {
-    loadGlossaryData()
+    loadGlossaryData(lang)
       .then(setData)
       .catch(() => setFailed(true));
-  }, []);
+  }, [lang]);
   useEffect(() => setAll(false), [q, kind, year, course]);
 
   const rows: Row[] = useMemo(
@@ -77,7 +74,7 @@ export function GlossaryIndex({
       const inside = r.names.some((n) => n.includes(` ${query}`) || n.includes(`-${query}`));
       return exact ? [{ r, score: 0 }] : start ? [{ r, score: 1 }] : inside ? [{ r, score: 2 }] : [];
     });
-    return scored.sort((a, b) => a.score - b.score || a.r.term.localeCompare(b.r.term, "en", { sensitivity: "base" })).map((x) => x.r);
+    return scored.sort((a, b) => a.score - b.score || a.r.term.localeCompare(b.r.term, lang, { sensitivity: "base" })).map((x) => x.r);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows, query, kind, year, course]);
 
@@ -95,17 +92,17 @@ export function GlossaryIndex({
 
   const shown = all ? hits : hits.slice(0, SHOWN);
   return (
-    <section className="gl-search" aria-label="Search the glossary" data-noread>
+    <section className="gl-search" aria-label={t["gi.search"]} data-noread>
       <div className="gl-field">
         <label htmlFor={ids.results + "-q"} className="sr-only">
-          Search the glossary
+          {t["gi.search"]}
         </label>
         <input
           id={ids.results + "-q"}
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={`Search ${total.toLocaleString("en-GB")} words…`}
+          placeholder={fill(t["gi.placeholder"], { n: total.toLocaleString(lang === "nl" ? "nl-NL" : "en-GB") })}
           aria-controls={ids.results}
           aria-describedby={ids.status}
           autoComplete="off"
@@ -113,15 +110,15 @@ export function GlossaryIndex({
         />
       </div>
       <div className="gl-filters">
-        <div className="gl-chips" role="group" aria-label="Kind of word">
+        <div className="gl-chips" role="group" aria-label={t["gi.kindGroup"]}>
           {KINDS.map((k) => (
-            <button key={k.id} type="button" className={`ro-choice ${kind === k.id ? "on" : ""}`} aria-pressed={kind === k.id} onClick={() => setKind(k.id)}>
-              {k.label}
+            <button key={k} type="button" className={`ro-choice ${kind === k ? "on" : ""}`} aria-pressed={kind === k} onClick={() => setKind(k)}>
+              {t[`gi.kind.${k}`]}
             </button>
           ))}
         </div>
         <div className="gl-selects">
-          <label htmlFor={ids.year}>Year</label>
+          <label htmlFor={ids.year}>{t["gi.year"]}</label>
           <select
             id={ids.year}
             value={year}
@@ -130,16 +127,16 @@ export function GlossaryIndex({
               setCourse("");
             }}
           >
-            <option value={0}>All</option>
+            <option value={0}>{t["gi.all"]}</option>
             {years.map((y) => (
               <option key={y.number} value={y.number}>
                 {y.label}
               </option>
             ))}
           </select>
-          <label htmlFor={ids.course}>Course</label>
+          <label htmlFor={ids.course}>{t["gi.course"]}</label>
           <select id={ids.course} value={course} onChange={(e) => setCourse(e.target.value)}>
-            <option value="">All</option>
+            <option value="">{t["gi.all"]}</option>
             {courses
               .filter((c) => !year || c.year === year)
               .map((c) => (
@@ -153,20 +150,22 @@ export function GlossaryIndex({
 
       <p id={ids.status} className="gl-status muted" role="status" aria-live="polite">
         {failed
-          ? "The words could not be loaded. Check your connection and reload the page; the letters below still work."
+          ? t["gi.failed"]
           : !data
             ? active
-              ? "Loading the words…"
+              ? t["gi.loading"]
               : ""
             : !active
               ? ""
               : hits.length
-                ? `${hits.length} ${hits.length === 1 ? "word" : "words"}`
-                : "No words match."}
+                ? hits.length === 1
+                  ? t["gi.one"]
+                  : fill(t["gi.many"], { n: hits.length })
+                : t["gi.none"]}
       </p>
       {suggestion && (
         <p className="gl-suggest">
-          Did you mean{" "}
+          {t["gi.didYouMean"]}{" "}
           <button type="button" className="linklike" onClick={() => setQ(suggestion.term)}>
             {suggestion.term}
           </button>
@@ -180,7 +179,7 @@ export function GlossaryIndex({
               <a href={r.href} data-open-term={r.id} className="gl-result-term">
                 {r.term}
               </a>{" "}
-              <span className="gl-kind">{KIND_LABEL[r.kind]}</span>
+              <span className="gl-kind">{t[`tp.kind.${r.kind}`]}</span>
               <span className="gl-result-short">{r.short}</span>
             </li>
           ))}
@@ -189,7 +188,7 @@ export function GlossaryIndex({
       {hits.length > shown.length && (
         <p>
           <button type="button" className="secondary small" onClick={() => setAll(true)}>
-            Show all {hits.length} words
+            {fill(t["gi.showAll"], { n: hits.length })}
           </button>
         </p>
       )}

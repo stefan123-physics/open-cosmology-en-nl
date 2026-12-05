@@ -19,6 +19,7 @@ import {
 } from "./glossary";
 import { pageHref, type Page, type Site } from "./content";
 import { getDutch } from "./content-nl";
+import { LETTERS } from "./glossary-site";
 
 /**
  * The Dutch glossary (docs/DUTCH-PLAN.md §3.8): data/glossary-nl/*.json. Server only.
@@ -318,3 +319,16 @@ export function dutchMoreData(letter: string): MoreData {
 
 /** The letters that have Dutch words, for /nl/glossary-more/<letter>. */
 export const dutchLetters = () => [...new Set(dutchEntries().map((e) => letterOf(e)))].sort();
+
+/** The words of each letter on the Dutch pages: Dutch words by their Dutch letter, untranslated words by the English one. */
+export function dutchLetterLists() {
+  const english = loadGlossary().entries;
+  const dutch = dutchEntries();
+  const translated = new Set(dutch.map((e) => e.id));
+  const nl = new Map<string, typeof dutch>();
+  for (const e of dutch) nl.set(letterOf(e), [...(nl.get(letterOf(e)) ?? []), e]);
+  const en = new Map<string, typeof english>();
+  for (const e of english) if (!translated.has(e.id)) en.set(letterOf(e), [...(en.get(letterOf(e)) ?? []), e]);
+  const counts = new Map(LETTERS.map((l) => [l, (nl.get(l)?.length ?? 0) + (en.get(l)?.length ?? 0)]));
+  return { nl, en, counts, english, dutch };
+}

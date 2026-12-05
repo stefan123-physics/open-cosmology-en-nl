@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSite } from "@/lib/content";
-import { glossaryHref, letterOf, loadGlossary } from "@/lib/glossary";
+import { glossaryHref } from "@/lib/glossary";
 import { LETTERS } from "@/lib/glossary-site";
-import { dutchEntries } from "@/lib/glossary-nl";
+import { dutchLetterLists } from "@/lib/glossary-nl";
 import { shareMetadata } from "@/lib/share";
 import { LetterBar } from "@/components/glossary/LetterBar";
 import { dutchItem, englishItem, LetterEntries } from "@/components/glossary/LetterEntries";
@@ -27,19 +27,6 @@ export function generateStaticParams(): Params[] {
 
 const show = (l: string) => (l === "0-9" ? "0–9" : l.toUpperCase());
 
-/** The words of each letter on the Dutch pages: Dutch words by their Dutch letter, untranslated words by the English one. */
-function dutchLetters() {
-  const english = loadGlossary().entries;
-  const dutch = dutchEntries();
-  const translated = new Set(dutch.map((e) => e.id));
-  const nl = new Map<string, typeof dutch>();
-  for (const e of dutch) nl.set(letterOf(e), [...(nl.get(letterOf(e)) ?? []), e]);
-  const en = new Map<string, typeof english>();
-  for (const e of english) if (!translated.has(e.id)) en.set(letterOf(e), [...(en.get(letterOf(e)) ?? []), e]);
-  const counts = new Map(LETTERS.map((l) => [l, (nl.get(l)?.length ?? 0) + (en.get(l)?.length ?? 0)]));
-  return { nl, en, counts, english, dutch };
-}
-
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const l = (await params).letter;
   if (!LETTERS.includes(l)) return {};
@@ -52,7 +39,7 @@ export default async function DutchGlossaryLetterPage({ params }: { params: Prom
   const letter = (await params).letter;
   if (!LETTERS.includes(letter)) notFound();
   const site = getSite();
-  const { nl, en, counts, english, dutch } = dutchLetters();
+  const { nl, en, counts, english, dutch } = dutchLetterLists();
   const englishById = new Map(english.map((e) => [e.id, e]));
   const dutchById = new Map(dutch.map((e) => [e.id, e]));
   const nlItems = (nl.get(letter) ?? []).map((d) => dutchItem(site, englishById.get(d.id)!, d, dutchById, englishById));
