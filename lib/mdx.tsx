@@ -58,7 +58,7 @@ function componentsFor(page: Page, lang: Lang, dutch: boolean) {
   // Capitals said "capital R" on this page, the same as read-aloud and the symbol popups (lib/speech.ts).
   const capitals = pageCapitals(pageTex(page));
   // Spoken names that differ on this page ("v initial"), the same as read-aloud (lib/symbols.ts pageSpoken).
-  const spoken = pageSpoken(page);
+  const spoken = pageSpoken(page, dutch ? "nl" : "en");
   // Captions, titles and labels may hold inline maths ("computed from $a = F_\text{net}/m$"), rendered here like quiz
   // text, so the reader sees typeset maths and read-aloud reads it from TeX. `words` is the same text with the maths
   // in words, for places that take plain text only (aria labels, the "Read" buttons, the table of values).

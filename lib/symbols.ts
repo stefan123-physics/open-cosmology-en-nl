@@ -290,9 +290,10 @@ export function pageSpoken(page: Pick<Page, "slug" | "course">, lang: Lang = "en
   const out: Record<string, string> = {};
   for (const s of loadSymbols()) {
     const m = meaningFor(s, page);
-    // Dutch (docs/DUTCH-PLAN.md §3.7 point 4): only a Dutch meaning's own spoken name; the general Dutch names come
-    // from data/symbols-nl.json inside the speech code (lib/speech-nl.ts).
-    const spoken = lang === "en" ? m?.spoken : m && dutchMeaning(s.id, m.text)?.spoken;
+    // Dutch (docs/DUTCH-PLAN.md §3.7 point 4): a Dutch meaning's own spoken name, else the English meaning's own one
+    // put into Dutch word by word ("t initial" → "t begin"), so t_i is not read as "t index i"; the general Dutch
+    // names come from data/symbols-nl.json inside the speech code (lib/speech-nl.ts).
+    const spoken = lang === "en" ? m?.spoken : m && (dutchMeaning(s.id, m.text)?.spoken ?? (m.spoken ? dutchName(m.spoken) : undefined));
     if (spoken) for (const f of s.forms ?? []) out[f] = spoken;
   }
   return out;
