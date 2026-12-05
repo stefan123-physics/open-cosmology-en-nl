@@ -4792,7 +4792,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | subscript (variable label of a bracket) | de onderindex | benedenindex stays for tensor indices |
 | canonical invariants | kanonieke invarianten | |
 | if and only if | dan en slechts dan als | |
-| at the steady rate ω | in het constante tempo ω | a rate, so not "eenparig" |
+| at the steady rate ω | met de constante hoeksnelheid ω (or "met de constante snelheid ω" when ω is not an angular velocity) | a rate, so not "eenparig"; never "tempo" (owner decision 2026-12-05) |
 | steady precession | de eenparige precessie | |
 | heavy symmetric top | de zware symmetrische tol | |
 | tip (of a top) | de punt | |
@@ -4811,7 +4811,7 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | prolate / oblate | langgerekt / afgeplat | |
 | instantaneous rotation axis | de momentane draaias | |
 | nodding (nutation) | het knikken | |
-| rate of turning (φ̇, ψ̇, Ω) | de hoeksnelheid, "in een constant tempo" | never a bare "snelheid" |
+| rate of turning (φ̇, ψ̇, Ω) | de hoeksnelheid, "met een constante hoeksnelheid" | never a bare "snelheid"; never "tempo" (owner decision 2026-12-05) |
 | wobble | de schommelbeweging | as on euler-equations-rigid-body |
 | observable | de observabele | the main-list row, never "waarneembare grootheid" |
 | explicit time dependence | de expliciete tijdafhankelijkheid | |
