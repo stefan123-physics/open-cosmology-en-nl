@@ -4755,3 +4755,25 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | metric compatible; torsion-free; Christoffel connection; Palatini variation; extrinsic curvature; slice; Gibbons–Hawking–York term | metriekcompatibel (settles the main-list "?" row); torsievrij; de Christoffelconnectie; de Palatinivariatie; de extrinsieke kromming; de doorsnede; de term van Gibbons, Hawking en York | | einstein-hilbert-action |
 | modified gravity; scalar-tensor theories; quantum gravity; Planck length / curvature; effective theory; numerical relativity | gewijzigde zwaartekracht (as Ferreras; never "gemodificeerde"); scalair-tensortheorieën; de quantumzwaartekracht; de Plancklengte / Planckkromming; de effectieve theorie; de numerieke relativiteit | | einstein-hilbert-action |
 | (a frame) cannot remove the curvature; collaborators; tension; knob; glib | "zo'n stelsel kan de kromming niet wegwerken" (review error: the order was reversed); coauteurs; de trekspanning; de instelknop; "te gemakkelijk" | review error / finding | einstein-hilbert-action |
+
+## Additions (Account A, 2026-12-05, 8.09 Sections 3.1 and 3.2)
+
+| English | Dutch | Note |
+|---|---|---|
+| normal mode frequency | de eigenfrequentie | as on the Dutch 8.03 pages |
+| mode shape | de trillingsvorm | see the 8.03 row "de vorm (van de eigentrilling)" |
+| kinetic matrix / potential matrix | de kinetische matrix / de potentiaalmatrix | T and V of small oscillations; not Chapter 1's "snelheidsmatrix" |
+| mode vector / mode matrix | de modevector / de modematrix | |
+| generalised eigenvalue problem | het gegeneraliseerde eigenwaardeprobleem | |
+| weight (of an inner product) | het gewicht | maths, not decision 24's force |
+| orthogonality relation | de orthogonaliteitsrelatie | |
+| normalised / normalisation | genormeerd / de normering | |
+| displacement (about a minimum) | de uitwijking | as on 8.03 and 8.08 |
+| unit matrix | de eenheidsmatrix | bracket "(unit matrix)" where the English says so; 18.06 has "identity matrix" |
+| symmetric / antisymmetric stretch | de symmetrische / antisymmetrische strektrilling | as on Dutch 8.06 Set 5 |
+| bending mode / bending stiffness | de buigtrilling / de buigstijfheid | |
+| bond length / bond angle | de bindingslengte / de bindingshoek | |
+| reflection symmetry | de spiegelsymmetrie | |
+| quartic term | de vierdemachtsterm | as for Ginzburg-Landau |
+| slip (in the notes) | de verschrijving | not "vergissing" |
+| in step (oscillations) | in fase | never "in de pas" (8.03 row) |
