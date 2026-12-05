@@ -37,6 +37,8 @@ import { LETTERS } from "./glossary-site";
  * - `meanings` is keyed by the first 8 hex of the SHA-1 of the English meaning's texts (`termMeaningKey`), so a changed
  *   English meaning shows up as stale (a warning) instead of pointing at the wrong Dutch text. Scope (pages, courses,
  *   introducedIn) is not repeated: it comes from the English meaning. `npm run glossary:nl -- <file>` prints the keys.
+ * - `"mark": false` (with "term"): the word is in the Dutch glossary but is not marked in lesson text, for a Dutch
+ *   equivalent that is everyday language ("dus", "duidelijk"), where marking every use would be noise.
  * - Kind, case sensitivity, related words, symbols and skipped pages come from English. `lang` too (a Latin phrase
  *   stays Latin).
  * - Text rules as in English: plain text with Unicode symbols, no TeX, no em dash, short meaning at most 25 words.
@@ -81,6 +83,8 @@ const DutchRecord = z
     spoken: plain.optional(),
     origin: plain.optional(),
     everyday: plain.optional(),
+    /** false: listed in the glossary but never marked in lesson text (a Dutch word that is everyday language, such as "dus") */
+    mark: z.literal(false).optional(),
     meanings: z.record(z.string().regex(/^[0-9a-f]{8}$/, "a meaning key is 8 hex characters (termMeaningKey)"), DutchMeaning).default({}),
   })
   .strict();
@@ -96,6 +100,8 @@ export type DutchTerm = {
   spoken?: string;
   origin?: string;
   everyday?: string;
+  /** false: not marked in lesson text */
+  mark?: false;
   /** English meaning key → Dutch meaning, from every file */
   meanings: Record<string, DutchTermMeaning & { file: string }>;
 };
@@ -132,9 +138,9 @@ export function loadGlossaryNl(dir = GLOSSARY_NL_DIR): GlossaryNlLoad {
       const t = terms.get(d.id) ?? { id: d.id, forms: [], meanings: {} };
       if (d.term !== undefined) {
         if (t.term !== undefined) errors.push({ file, message: `${d.id}: Dutch word already given in ${t.file}` });
-        else Object.assign(t, { file, term: d.term, forms: d.forms, say: d.say, spoken: d.spoken, origin: d.origin, everyday: d.everyday });
-      } else if (d.forms.length || d.say || d.spoken || d.origin || d.everyday)
-        errors.push({ file, message: `${d.id}: forms, say, spoken, origin and everyday belong with "term", in the file of the English header` });
+        else Object.assign(t, { file, term: d.term, forms: d.forms, say: d.say, spoken: d.spoken, origin: d.origin, everyday: d.everyday, mark: d.mark });
+      } else if (d.forms.length || d.say || d.spoken || d.origin || d.everyday || d.mark !== undefined)
+        errors.push({ file, message: `${d.id}: forms, say, spoken, origin, everyday and mark belong with "term", in the file of the English header` });
       for (const [k, m] of Object.entries(d.meanings)) {
         if (t.meanings[k]) errors.push({ file, message: `${d.id}: meaning ${k} already translated in ${t.meanings[k].file}` });
         else t.meanings[k] = { ...m, file };
@@ -228,7 +234,11 @@ export function dutchEntries(): TermEntry[] {
   return entriesCache;
 }
 function dutchMatcher(): Matcher {
-  if (!matcherCache) matcherCache = buildMatcher(dutchEntries());
+  // Words with "mark": false stay in the glossary pages but are never marked in a lesson.
+  if (!matcherCache) {
+    const { terms } = loadGlossaryNl();
+    matcherCache = buildMatcher(dutchEntries().filter((e) => terms.get(e.id)?.mark !== false));
+  }
   return matcherCache;
 }
 
