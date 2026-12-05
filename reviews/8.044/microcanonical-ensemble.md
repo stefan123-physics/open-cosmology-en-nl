@@ -62,3 +62,7 @@ Formulas checked and found correct (content and citation): Liouville's theorem (
 - Warning 1: the postulate of equal a priori probabilities is now named, as the basis of statistical mechanics.
 - Warning 2: the sentence about the number of fixed quantities is rewritten in the page's own words.
 - Info: the redundant "expectation value of H" aside is removed; ε is noted as a script E on the slides; the plot's axis now says "fractional energy depth"; ⟨p_x²⟩ has its unit (kg² m²/s²); the calcs entry for ln 100! now recomputes it from the full Stirling series. The double use of ρ follows the source and is left as it is.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary, quiz and flashcards

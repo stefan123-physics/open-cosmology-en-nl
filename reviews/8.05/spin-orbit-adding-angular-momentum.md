@@ -65,3 +65,7 @@ All other citations were checked and are correct:
 - Error 2: the total-angular-momentum formula cites notes eqs. (1.3) and (1.7).
 - Warning: the proof cites notes (1.4)–(1.7), and (1.8)–(1.9) moved to the sentence on uniqueness.
 - Info: "he thought Feynman had found it as an undergraduate"; the remark on the j = 1/2 signs names the Condon–Shortley convention. The other info items (the word "lemma", finer page citations, dividing by e²/a0 as in the lecture, spin–orbit as one part of the fine structure) are left as they are. The page and calcs files were only moved aside briefly while the Lecture 23 commit was made; they are back.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

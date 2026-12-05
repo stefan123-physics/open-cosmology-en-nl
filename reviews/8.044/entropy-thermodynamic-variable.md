@@ -79,3 +79,7 @@ Formulas checked and found correct (content and citation):
 - Warning 1: the slide 8b labels now match MIT: 60 ways to seat three people, 10 ways to choose the chairs for three place settings.
 - Info 2: the three examples of slide 10 (surface molecules, ions in a double well, lowest-lying states) are now listed separately.
 - Info 3–6: no change needed (the shared L for wire length and N₁ is covered by the page's symbol meaning; the E dP term is left out on purpose, since E is the energy here; "rises with T" is kept).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and flashcards

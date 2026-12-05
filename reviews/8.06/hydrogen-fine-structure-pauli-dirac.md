@@ -75,3 +75,7 @@ Info:
 - Shankar and recitation: softened to "Zwiebach points to a textbook and possibly a recitation".
 - The state counts in `states-n2` and `states-n3` now cite the diagram after eq. (2.1.20).
 - The order of the e⁴ remark is left as it is.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

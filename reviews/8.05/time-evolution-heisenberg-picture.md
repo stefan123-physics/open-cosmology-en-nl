@@ -65,3 +65,7 @@ Recomputed by hand:
 - Warning 1: the time-ordered exponential now cites eq. (2.52).
 - Warning 2: the expectation-value result is now attributed to Lecture 10, with a link to that page.
 - Info: the evolution equation cites eqs. (2.36)–(2.37); the t = 0 bullet cites (3.3)–(3.4); Ṙ cites transcript p. 5 (the student's question p. 7); the question about T cites p. 8; the 8.06 remark cites p. 7; the transcript range is pp. 1–21; the H_H = H_S check also cites notes eq. (3.49); the opening line mentions that notes section 3.3 has two further examples left to recitation. The student's remark is kept as written.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

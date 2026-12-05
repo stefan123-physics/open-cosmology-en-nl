@@ -78,3 +78,7 @@ Slide numbering (checked on the images): PDF page n = slide L18Bn for n = 1 … 
 - Error 1: the wrong "script G" remark is removed, both on the page and in the symbol meaning. The page now says that the slides also write Φ_G, and that most slides write N̄ where the page writes ⟨N⟩.
 - Warning 2: a cosmology callout now covers occupations in the early universe (μ ≈ 0, the 7/8 factor), with a `leadsTo` to 8.286 Lecture 17.
 - Info: the adsorbed density now cites slides 8–9 and the grand potential slides 20–21. Slide 7 is described with N atoms on the area. The N = 1 start of the grand sum is noted. Slide 1's list of phases is complete. The Bose–Einstein curve now starts at x = 0.45, where its value (about 1.76) stays inside the graph.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and quiz

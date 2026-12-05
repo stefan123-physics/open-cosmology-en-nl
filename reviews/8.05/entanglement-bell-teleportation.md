@@ -63,3 +63,7 @@ Recomputed with NumPy/SciPy (script in the reviewer's scratch folder, not the re
 
 - Warning: the faster-than-light sentence is now marked as the page's own remark, tied to transcript p. 17, and gives the full reason (without the two bits Bob's particle is an equal mixture of ψ, σ₁ψ, σ₂ψ, σ₃ψ, the same for every ψ); the summary bullet says that without the two bits Bob learns nothing.
 - Info: the slip remark says "the rest of the passage and the notes"; the probability ¼ cites notes (3.66) and (4.75); the Pauli exponential notes that the notes write it for any σᵢ; "may take some work" cites transcript pp. 5–6. The two facts follow the lecture, so partial measurement (notes (3.60)–(3.66)) stays out; the order of (1.26) and (1.28) is kept. The weak calcs entries stay as arithmetic checks; the Bell states, inversions and identity were verified numerically by the reviewer.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

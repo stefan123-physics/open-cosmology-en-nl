@@ -78,3 +78,7 @@ Verified as correct and correctly cited (equation number and printed page):
 
 - Warning: the opening now says 8.286's dynamics assumed a smooth universe and explained where the ripples come from, not how they grow.
 - Info: eq. (377) described correctly (p/c² in continuity and momentum); the sign-slip bracket now covers eq. (377) too; "Some cautions"; the opening says the notes start mid-way through the overview; the explicit λ_J form is marked as the page's own step and the Jeans mass cited to p. 85; source.url now points to the OCW lecture-notes page. Term names such as "Hubble drag" stay as the page's own explanation.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, a quiz question and explanations, and a flashcard front (key added) (English and Dutch; no change of meaning).

@@ -81,3 +81,7 @@ What slides 1–6 show (images, no text): B1 Fermi–Dirac and Bose–Einstein �
   - The μ argument now cites slides 1–6 and mentions slide 2's Fermi-gas contrast.
   - grand-canonical-ensemble and free-fermi-gas are added as prerequisites.
   - The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and quiz

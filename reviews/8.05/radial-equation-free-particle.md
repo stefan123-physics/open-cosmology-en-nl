@@ -70,3 +70,7 @@ All other citations were checked and are correct:
 - Error: the leadsTo reason now names what Lecture 23 contains (the infinite spherical well, the 3D oscillator, hydrogen and the Runge–Lenz vector).
 - Warning: worked example (b) is new: the radius at which the centrifugal barrier equals 13.6 eV for l = 1 and 2 (0.75 Å and 1.30 Å), compared with the Bohr radius; the calcs file follows.
 - Info: example (a) no longer assumes four distinct energies. The other info items (phase-shift sign rule from the transcript only, the delta-potential remark attributed to the lecture, slips already written correctly, quiz 1 wording) are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

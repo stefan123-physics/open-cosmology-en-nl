@@ -86,3 +86,7 @@ Slide numbering (checked on the images): PDF page 1 = L16B1, page 2 = L16B2a, pa
 - Warning 2: the demagnetization paragraph now separates the two cases. If the lattice and sample hold little entropy, H/T stays fixed. If they hold much, the spins end near Nk ln(2J + 1) with kT ≫ gμ_BH (slide 24). Worked example (c) states its assumption.
 - Warning 3: "The model" now says the slides use Gaussian units, with μ_B = eħ/2m_e c, and that in SI H should be read as μ₀H.
 - Info: the two brackets of the U = 0 argument are now shown separately; CMN's J = 5/2 is mentioned. The sponge answer stays as the page's own explanation; quiz 2 is unchanged.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and quiz

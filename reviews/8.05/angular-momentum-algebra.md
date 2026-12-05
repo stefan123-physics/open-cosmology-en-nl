@@ -66,3 +66,7 @@ All other citations were checked and are correct:
 - Warning 1: the hidden-angular-momentum formula now cites transcript p. 25 only, and the text says the lecture left the constant in J± to the students and that the factor ħ is this page's own step, forced by [J+, J−] = 2ħJ_z.
 - Warning 2: the hidden symmetry is now "credited by Zwiebach to a famous paper by Julian Schwinger".
 - Info: the sign remark says "in the lecture"; brief notes on the lecture's "0, 1, 2, 4" and "J equals n"; the Laplacian sentence now says the angular part is −L²/ħ²r²; the stray text in the ladder-norm calcs quote is fixed. Exercises 3–5 and the term "Casimir" stay out, as in the lecture.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

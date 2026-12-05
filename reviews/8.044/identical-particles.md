@@ -67,3 +67,7 @@ Slide numbering (checked on the images): PDF page n = slide L17Bn for n = 1 … 
 - Warning 2: the boson normalization now gives 1/√N! and 1/√(n_α!) per state, and the two-particle formula is marked as normalized only for α ≠ β.
 - Warning 3: `leadsTo` now includes 8.286 Lecture 17 (counting species, the 7/8 factor for fermions).
 - Info: the slide 18 wording now says that the restriction blocks swapping the sum and the product; the notation change α(1) → ψ_α(1) is stated; the intro mentions Lecture 15's quantum radiation modes; the slide 7 sentence is reworded. The tritium row and example (b) stay as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary, quiz and flashcards

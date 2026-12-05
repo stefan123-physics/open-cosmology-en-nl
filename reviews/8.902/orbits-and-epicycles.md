@@ -76,3 +76,7 @@ Derivations checked: (115) gives $F = -L^2u^2u'' - L^2u^3$, hence (116); (121) $
 5–7: no change needed.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

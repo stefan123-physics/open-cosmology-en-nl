@@ -70,3 +70,7 @@ Recomputed by hand and in Python:
   - The notes' name d for d₀ is mentioned.
   - The `ex-rotation-re` entry now computes the real part of (1 + 2i)(−i).
   - The Lecture 15 `leadsTo` now reads "Squeezed states, with photon states previewed."
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

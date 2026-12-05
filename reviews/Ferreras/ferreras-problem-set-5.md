@@ -146,3 +146,7 @@ Status set to `reviewed`.
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 - Plain-text maths put in maths: the step titles "The equation for $x$", "The quadratic in $x$ squared" and "Solve for $a_0$", the Exercise 8.1 title "… equation of state $w$ dilutes" and the last word of the summary. The Dutch page has the same change. No number changed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).

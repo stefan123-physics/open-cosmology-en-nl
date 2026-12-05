@@ -98,3 +98,7 @@ Slide numbering (checked on the images and with `pdftotext` per page): the PDF h
 - Warning 3: the callout now mentions, in words, the COBE spectrum shown in the lecture.
 - Warnings 4–5: the flux and pressure averages now say that directions are weighted over the whole sphere with only the half reaching the wall counted, and that cos θ alone would give 1/6 before the reflection factor 2.
 - Info: the f(t) note now says the slides write E(t) (renamed to keep E for the energy); the page states it uses ω where slides 2–15 use ν; the dA/A mix is gone; the callout's last sentence now includes T ∝ 1/a. The stray `$` in a calcs `shown` string is part of the page text and stays.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and quiz

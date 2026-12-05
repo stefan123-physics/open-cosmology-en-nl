@@ -67,3 +67,7 @@ Recomputed by hand and in Python:
 - "Following Feynman's lectures, call it $\mu$": transcript p. 9 says the Feynman Lectures use $\mu$; correctly attributed.
 - "$\Delta N\,\Delta\phi$ of order $\tfrac12$": the transcript states $\ge \tfrac12$, saturated for coherent states; "of order" is a fair simplification.
 - Verdict is `needs-changes` only because of the page citation in finding 1 (page and calcs); the physics, signs and numbers on the page are all correct.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -87,3 +87,7 @@ The page's account of Zwiebach writing c_b(0)δ(t) and then retracting it is acc
 6. Fixed: the 8.286 Lecture 17 `leadsTo` now says the transitions "help set the details of recombination, when the CMB was released".
 
 No numbers changed, so the calcs file is unchanged. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

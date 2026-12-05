@@ -88,3 +88,7 @@ Info:
 - Example (b) now writes ħc κ.
 - The worked example's prefactor (about 4) is not quoted as a number; the sentence that WKB gets the exponent but not the prefactor stands.
 - The arrow-rule citation and C = 1/2π are left as they are (the review found both acceptable).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

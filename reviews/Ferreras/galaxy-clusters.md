@@ -66,3 +66,7 @@ Every cited equation was compared with the book's printed page, rendered with Po
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 - Plain-text maths put in maths: the step title "Solve for $\alpha$", the flashcard "$\alpha$ of order one ($\alpha = 3$ …, $\sigma$ the one-dimensional dispersion)" and "the global $\alpha = 3$" in the cluster example. The Dutch page has the same change. No number changed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the quiz choices (English and Dutch; no change of meaning).

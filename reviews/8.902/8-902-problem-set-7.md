@@ -121,3 +121,7 @@ Status set to `reviewed`.
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 Problem 4(A), solution, "The idea": the sentence said a galaxy in equilibrium "has twice as much kinetic energy as minus its potential energy", which reverses the virial theorem (2T + U = 0 gives −U = 2T). It now reads "In a galaxy in equilibrium, minus the potential energy is twice the kinetic energy". The formulas and the answer were already right.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).

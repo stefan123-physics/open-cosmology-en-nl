@@ -130,3 +130,7 @@ COUNTS: errors=0 warnings=0 info=6
 ## Resolution (2026-11-26, by the page author)
 
 No errors or warnings to fix. The six info notes need no change: the two MIT slips are already noted on the page, and the other notes confirm the page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the answer choices

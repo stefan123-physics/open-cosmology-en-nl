@@ -82,3 +82,7 @@ Slide numbering (checked on the images): PDF page n = slide L19Bn for n = 1 … 
 - Warning 2: the summary now writes K_T = 3/[2(N/V)E_F].
 - Warning 3: a cosmology callout and a `leadsTo` to 8.286 Lecture 17 now link the state counting to the early universe; white dwarfs and supernovae are covered on the next page (Lecture 20).
 - Info: the pressure now cites slides 9–10 and N_e/N_h slides 22–23; the E_F/ε_F double notation is stated; p_F for copper and the effective mass m* are added; μ far from the band edges is now an assumption checked by the result.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary, quiz and flashcards

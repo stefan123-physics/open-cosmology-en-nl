@@ -106,3 +106,7 @@ COUNTS: errors=0 warnings=2 info=3
 - Warning 1: `p1-logtau` tolerance is now 0.03% (±4.4), which rejects both listed slips (14624.3 and 14601.2) and still accepts 14607.2 and 14608.7.
 - Warning 2: choice 0 of `p2-cond` now reads "the pulse is long compared with ħ/|v|, whatever its area", which is plainly not sufficient.
 - Info: Problem 3 now says α is "taken real here (our assumption)". The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

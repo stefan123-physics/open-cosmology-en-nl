@@ -79,3 +79,7 @@ As in earlier reviews: whether a transcript slip is spoken or a transcription er
 - Row 7: not added (optional; the intensity and λ/a₀ ~ 1700 remarks are not in the lecture).
 - Notes, callout: "(Lectures 16 and 18)" added after "In 8.286".
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -81,3 +81,4 @@ Formula-by-formula check (all `cite="reading1"`):
 - Formula label "… a density of weight $-2$" sets the number as maths.
 - Flashcard front "The 'party trick' contracted Christoffel symbol" read awkwardly; now "The contracted Christoffel symbol by the 'party trick'".
 - "take the trace in the tensorial way, by contracting the two indices with the metric": the trace of $M^{-1}\delta M$ contracts the indices of $\delta g_{\beta\mu}$ with the inverse metric $g^{\mu\beta}$, as the next formula shows; the sentence now says so.
+- Flashcard id kept (2026-12-05, Account B): `key:` with the old front text added under the front changed to put its maths in $…$, so readers keep their saved schedule (lib/page-cards.ts).

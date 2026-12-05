@@ -72,3 +72,7 @@ Other derivations checked: (238)–(240) from (235)–(236) with ψ(t − τ) �
 5–8. No change needed (the worked example states its 0.1 M☉ limit).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

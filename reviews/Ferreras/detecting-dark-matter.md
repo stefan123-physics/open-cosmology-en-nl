@@ -67,3 +67,7 @@ Every cited equation was compared with the book's printed page, rendered with Po
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 - Plain-text maths put in maths: the step title "Speed in units of $c$", "$\mu$" and "$\mu \approx 55$ GeV" in quiz 4, "$\sigma$" and "$\omega = 2\pi$/yr" in flashcards. The Dutch page has the same change. No number changed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the a flashcard back (English and Dutch; no change of meaning).

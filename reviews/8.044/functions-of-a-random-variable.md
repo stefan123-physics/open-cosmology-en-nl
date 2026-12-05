@@ -67,3 +67,7 @@ All prose page citations were checked and are correct: notes p. 35 / slide 2 (th
 6. The quiz 2 explanation now says the corresponding values of I crowd together at small I.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary

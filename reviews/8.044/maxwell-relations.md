@@ -74,3 +74,7 @@ Formulas checked and found correct (content and citation):
 - Warning 1: added γ − 1 = TVα²/(κ_T C_V) as a formula citing slide 6.
 - Warning 2: the magic square is now shown as a table, the trip round it is rewritten in the page's own order (either direction allowed), and slide 15's Gibbs example is worked through step by step.
 - Info: "never negative" now gives its reason (κ_T > 0 for a stable system); the Lecture 11 leadsTo mentions the elastic rod before heat engines; nitrogen's a now carries "per mole squared"; water's molar volume is 1.805 × 10⁻⁵ m³ (20 °C), and the result is unchanged at 0.494 J/K per mole. The other info items need no change.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary, quiz and flashcards

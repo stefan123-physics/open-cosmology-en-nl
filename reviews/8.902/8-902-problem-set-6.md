@@ -96,3 +96,7 @@ Status set to `reviewed`.
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 - The step title "Our addition: the mass above M_*" in the Problem 2(A) solution had its symbol as plain text; it is now "$M_*$", as AGENTS.md asks for maths in titles.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).

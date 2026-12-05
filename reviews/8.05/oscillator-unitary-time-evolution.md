@@ -59,3 +59,7 @@ Recomputed by hand:
 
 - Warning 1: part (a) of the worked example is replaced by an original problem: ⟨x⟩ and Δx in the superposition (ψ₀ + ψ₁)/√2, which turns out to be displaced but to have the ground-state Δx. The calcs entries were replaced to match; `ex-H-from-U` now checks the derivative.
 - Info: the answer to the VV question is now attributed to the sandwich argument (transcript pp. 3–4); the bound ⟨H⟩ ≥ E₀ cites transcript p. 4 and notes (1.5)–(1.7); the lowering bullets cite pp. 10–13; the normalisation N₀ = (mω/πħ)^{1/4} is given; the intro says sections 2.1–2.2 "up to eq. (2.27)". The notes' shorter non-integer argument is not added.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

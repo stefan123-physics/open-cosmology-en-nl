@@ -83,3 +83,7 @@ Verdict: pass-with-notes. No errors in physics, numbers, citations of substance,
 7. Wald's convention: left as Hughes states it (a brief pointer to check each book's conventions); no change.
 8. Quiz 2 now says that Δt̄ is Ō's time component Δx^0̄.
 9. Added Carroll pp. 54–62 as Hughes's suggested rigorous reading on manifolds.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

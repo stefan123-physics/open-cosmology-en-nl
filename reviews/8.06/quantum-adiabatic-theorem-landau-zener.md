@@ -73,3 +73,7 @@ Specific checks requested:
 - Symbols note: the page-scoped `H_kn` meaning now reads "H_kn = ⟨ψ_k|H|ψ_n⟩: the matrix element of H between two instantaneous eigenstates"; the dotted Ḣ_kn keeps its own entry (`H-dot-kn`).
 - Calcs: `toy-phase-integral` now shows the page's whole formula, including 1/iħ, and checks (1/ħ)∫₀ᵗ αt′/2 dt′ = αt²/4ħ (the factor 1/i = −i is common to both sides).
 - Items 3–6 needed no change. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

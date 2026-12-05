@@ -86,3 +86,7 @@ Recomputed independently (Python, CODATA values):
 6. Frontmatter summary now reads "A spin one-half that stays up along a field whose direction traces a loop picks up minus half the solid angle." (Also restored "R_N" in the plain-text summary, where an earlier edit had left "R_{N}".)
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -68,3 +68,7 @@ All recomputed independently (Python, the example's constants):
 - #6: example (d) now adds that 10 T itself is not allowed on the 1 μm torus and that the nearest allowed field (n = 2418) is about 100,010 G; calcs entry `ex-torus-nearest`.
 - Notes: the previous page's callout and its 8.286 Lecture 22 `leadsTo` were corrected the same way, and its promise about Wilson-loop constants reworded (see that page's review, "Later correction").
 - Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -88,3 +88,7 @@ The claims also match the book:
 Every cited equation was compared with the book's printed page, rendered with Poppler (pdftoppm), now that the text extraction's garbled maths could be checked directly.
 
 - HE 1104−1805's stellar mass is an upper limit in the book (log M ≲ 11.5); the page now says so. In the printed Eq. 7.12 the matter term is blank; the page keeps the standard Bekenstein–Milgrom form, with a note.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the a flashcard back (English and Dutch; no change of meaning).

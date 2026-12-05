@@ -73,3 +73,7 @@ Recomputed by hand; calcs suite run (`pytest tests/calc -k photon-states`: 9 pas
   - The answer about uncountably many modes now gives Zwiebach's integrals and delta-normalisation answer, cites pp. 11–12, and presents the big box as the second suggestion.
   - Page ranges are corrected: "30 years" pp. 6–7, classical picture pp. 17–18, "no coincidence" pp. 18–19.
   - Notes (3.35) and chapter 6 (4.99) are cited.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

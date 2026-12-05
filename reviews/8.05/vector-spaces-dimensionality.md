@@ -69,3 +69,7 @@ Recomputed with NumPy:
   - The direct-sum example now says "two different lines".
   - The calcs entry for (3.60) now tests a real consequence, and the eigenvalue 4 has its own entry.
   - The summaries keep their short form.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -120,3 +120,7 @@ COUNTS: errors=0 warnings=6 info=5
 - 11 (info, one plot): no change, as the review suggests.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).

@@ -99,3 +99,7 @@ Status set to `reviewed`.
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 Problem 3(a), "Check" step: the prose had "13\,491 Mpc" (a TeX thin space outside maths, which renders as a stray backslash-comma and which the Dutch parity check reads as "13"). It now reads "13,491 Mpc"; the calcs `shown` quote in calcs/8.902/8-902-problem-set-4.yaml was changed to match. The value is unchanged.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).

@@ -159,3 +159,7 @@ COUNTS: errors=0 warnings=2 info=9
 - Warning 1 (4(e), form of f): the statement now fixes the form, "write f in the form f = αP/(1 + αP), with a parameter α that depends on the temperature only", so the boxes no longer reject an equivalent convention.
 - Warning 2 (Δ meaning): the page-scoped meaning in data/symbols.json now reads "The energy of the excited single-particle state in Problem 2, and in Problem 1 the energy gap (for the fermions Δ = ε₃ − ε₂)."
 - Info items: no change (optional wording).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and answer choices

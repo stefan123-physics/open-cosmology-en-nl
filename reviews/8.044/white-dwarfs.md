@@ -78,3 +78,7 @@ Slide numbering: the PDF interleaves astronomical photographs (APOD, Chandra, Wi
 - Warning 4: the slide 6 slip, (M/m_α)^{2/3} for (M/m_α)^{5/3}, is noted.
 - Warning 5: the supernova callout is hedged: there is no complete theory of the brightness, which is calibrated empirically from the light-curve shape, as on the 8.286 page.
 - Info: the radiation-pressure claim and the neutron-star 15 km are attributed to the slides; the "realistic profile" remark is now explicit about what the slide leaves out.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary and quiz

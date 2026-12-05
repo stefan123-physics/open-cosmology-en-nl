@@ -66,3 +66,7 @@ Formulas checked and found correct (content and citation): entropy $S \equiv k\l
 - Warning 2: the Lecture 9 `leadsTo` now gives dE ≤ T dS + δW, with equality for reversible changes.
 - Warning 3: the second-law statement is rewritten in the page's own words.
 - Info: the equilibrium energy Ē₁ is noted as starred in the sources; the missing k on slide 9's ln term is noted in brackets; the two close paraphrases (the equilibrium condition, the heat bath) are rewritten; the sharpness of p(E₁) is marked as the page's own remark.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary, quiz and flashcards

@@ -112,3 +112,7 @@ COUNTS: errors=0 warnings=5 info=3
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 - Plain-text maths put in maths: the Problem 3C Formula label now reads "Size after a sudden loss of a fraction $f$". The Dutch page has the same change. No number changed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the answer-box choices (English and Dutch; no change of meaning).

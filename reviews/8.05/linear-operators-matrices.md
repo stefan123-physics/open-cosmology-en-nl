@@ -67,3 +67,7 @@ Recomputed by hand and with NumPy:
 - Warning 3: the corner matrix is now explicitly the 2 × 2 one.
 - Warning 4: the symmetric-functions remark is attributed to Harrow as a suggestion, with the corner matrix versus the zero matrix (same eigenvalues, different rank) as a counterexample.
 - Info: trace and determinant independence now cites notes eqs. (2.47)–(2.48); the matrix formula cites eqs. (2.25)–(2.26); the notes' convention of counting 0 as an eigenvector is mentioned; the intro cites "section 2 and the start of section 3". The optional extra calcs component was not added.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -71,3 +71,4 @@ Every cited equation was compared with the book's printed page, rendered with Po
 ## Later fix (2026-12-04, Account B, from the Dutch translation)
 
 - Plain-text maths put in maths: the flashcard "Mass inside radius $r$ …" and the step title "A convenient value of $G$". The Dutch page has the same change. No number changed.
+- Flashcard id kept (2026-12-05, Account B): `key:` with the old front text added under the front changed to put its maths in $…$, so readers keep their saved schedule (lib/page-cards.ts).

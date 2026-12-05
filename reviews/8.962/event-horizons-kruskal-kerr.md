@@ -84,3 +84,4 @@ Maths that stood as plain text put in `$...$` (found while translating the page 
 - Section "Eddington–Finkelstein coordinates": "At $r = 2GM$ only an outgoing light ray stays on the surface, and every timelike path already moves to smaller $r$" (was "the best one can do is skim along the surface at nearly the speed of light", which suggested a massive body can travel along $r = 2GM$; Dutch review finding 2).
 - Summary bullet 1: "Light from a static emitter at $r$ arrives far away with its energy multiplied by $\sqrt{1 - 2GM/r}$" (was "is redshifted by $\sqrt{1 - 2GM/r}$ as seen far away"; the redshift factor $1 + z$ is the inverse; Dutch review finding 3).
 - calcs: no `shown:` or `where:` line quotes these sentences; every `shown:` string still occurs exactly once on the page.
+- Flashcard id kept (2026-12-05, Account B): `key:` with the old front text added under the front changed to put its maths in $…$, so readers keep their saved schedule (lib/page-cards.ts).

@@ -67,3 +67,7 @@ Info:
 - The example title is now "An electron climbing a slowly rising potential".
 - Calcs `one-wavelength` now cites L6.5 p. 2 (λ compared with the length scale).
 - Jeffreys' first name and 1923 (as in the source), the loose sign in "the time derivatives are the energy" (the page states the correct −E), and the close phrase are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -101,3 +101,7 @@ Remaining notes (info only, no change required):
 - Added the bracket "[the transcript says the total lifetime itself is that sum]" after the partial-lifetimes sentence (L13.3 p. 2), with a calcs entry `lifetime-sum-slip`.
 - "go sideways in energy order, to 2p" now reads "go to 2p, sideways on an energy diagram".
 - The garbled "Bab squared" in L13.3 p. 1 is not noted (the page states the correct formula).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

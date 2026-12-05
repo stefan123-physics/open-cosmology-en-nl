@@ -105,3 +105,7 @@ All transcript citations on the page were rechecked page by page with `pdftotext
 Symbols: the unit of I in `data/symbols.json` is now J·s².
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

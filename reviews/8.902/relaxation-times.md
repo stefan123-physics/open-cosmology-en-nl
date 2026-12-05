@@ -65,3 +65,7 @@ Every Formula checked against the rendered PDF; equation numbers and printed pag
 Info: the b_min bracket now also notes the notes' 2R/v_* and GM/b² slips. The formula keeps the notes' ≈ 10⁻¹⁰ kpc, with the bracket giving 2 × 10⁻¹⁰. Other info items need no change.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

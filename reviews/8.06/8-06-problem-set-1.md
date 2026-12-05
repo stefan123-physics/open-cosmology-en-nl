@@ -123,3 +123,7 @@ COUNTS: errors=0 warnings=3 info=4
 - Warning 2: the 4(c) statement now says where φ is measured from (back hydrogen exactly behind a front one), so that b > 0 for ethane.
 - Warning 3: the second hint of 5(d) no longer prints part (b)'s result; it asks how the fraction depends on a₀ and how a₀ depends on the mass.
 - Info 4 to 7 left as they are (optional; for info 5 the lesson's operator K has no symbol meaning on this page, so the wording stays).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

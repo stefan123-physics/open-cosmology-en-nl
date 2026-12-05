@@ -69,3 +69,7 @@ Bracketed slip notes, all checked and all real:
 7–8. No change needed.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch; no change of meaning).

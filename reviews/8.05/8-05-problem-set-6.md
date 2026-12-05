@@ -111,3 +111,7 @@ COUNTS: errors=0 warnings=1 info=6
 - Info 2 to 6: kept as they are (no change needed, as the review says).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

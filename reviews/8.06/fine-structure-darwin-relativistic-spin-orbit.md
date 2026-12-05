@@ -80,3 +80,7 @@ Info:
 - The Lamb-shift remark now says that it separates 2S1/2 from 2P1/2, and links the 8.05 hyperfine page.
 - "3 + 2n f" follows the notes. The transcript's "3 plus n" is not noted as a slip, because the video was not compared.
 - The optional omissions (2.4.49)–(2.4.50), the Runge–Lenz remark and (2.4.65) are left out; the table stands in for the level diagram.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

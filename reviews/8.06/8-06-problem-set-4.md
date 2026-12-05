@@ -109,3 +109,7 @@ COUNTS: errors=0 warnings=0 info=6
 ## Resolution (2026-11-26, by the page author)
 
 No errors or warnings. Info 1: the `at=` of "Even state inside the barrier" now says that MIT's κ/ħ is the page's κ. The other info items are left as they are (optional).
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

@@ -66,3 +66,7 @@ Recomputed by hand and in Python:
 - Warning 1: quiz 3 now asks about "a state with ΔA ≠ 0", so the eigenstate distractor is clearly wrong.
 - Warning 2: the substitution now reads ⟨[H, Q]⟩ = (ħ/i) d⟨Q⟩/dt.
 - Info: the bracket says the transcript's relative-width figure (of order 10⁻⁸) appears garbled; the lifetime is given as about 3.5 × 10¹⁴ s, noting that the notes round it to 3.4 × 10¹⁴ s (calcs `shown` updated); the use of ħ/τ for the hyperfine estimate is explained; the conservation formula cites eqs. (3.45)–(3.47); the precise relation is credited to Mandelstam and Tamm, as in the notes.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards

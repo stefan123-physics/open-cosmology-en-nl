@@ -93,3 +93,7 @@ All permutation results were recomputed by a script using the notes' convention 
 - Finding 4 (info): the Hamiltonian remark is now marked as the page's own, with what the lecture actually says.
 - Finding 5 (info): the theorem now says "for N ≥ 2".
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- plain maths put in $…$ in the summary / choices / flashcards
