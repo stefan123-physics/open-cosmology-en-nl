@@ -32,7 +32,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 11. **event horizon**: "de waarnemingshorizon".
 12. **galaxy**: "het sterrenstelsel"; galaxy cluster "de cluster van sterrenstelsels".
 13. **distances**: angular diameter distance "de hoekdiameterafstand", luminosity distance "de lichtkrachtafstand", proper distance "de eigenafstand".
-14. **spacetime words**: timelike "tijdachtig", null "lichtachtig", connection "de connectie", one-form "de 1-vorm".
+14. **spacetime words**: timelike "tijdachtig", null "lichtachtig", connection "de connectie", one-form "de één-vorm" (owner, 2026-12-04; was "de 1-vorm": the number check counts the digit; "1-vorm" only where the English writes "1-form").
 15. **degenerate**: "ontaard", "de ontaarding".
 16. **Hubble rate**: "de Hubbleparameter" for H(t); H₀ "de constante van Hubble" (decision 1).
 17. **Big Bang and Big Crunch** (owner): "de oerknal"; "de Big Crunch" stays English.
@@ -118,7 +118,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | contact force | de contactkracht |  | `contact-force` |
 | normal force | de normaalkracht |  | `normal-force` |
 | static friction | de statische wrijving | ook: de statische wrijvingskracht | `static-friction` |
-| kinetic friction | de dynamische wrijving | ? ook: de kinetische wrijving, de glijwrijving | `kinetic-friction` |
+| kinetic friction | de kinetische wrijving | ook: de glijwrijving; "de dynamische wrijving" is dynamical friction (8.902). Change request of Account B, applied 2026-12-05; 18 High School and 8.01 pages still say "de dynamische wrijving" for kinetic friction: for the owner to decide whether they change | `kinetic-friction` |
 | coefficient of friction | de wrijvingscoëfficiënt |  | `coefficient-of-friction` |
 | frictionless | wrijvingsloos |  | `frictionless` |
 | constraint force | de dwangkracht |  | `constraint-force` |
@@ -1165,16 +1165,16 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | adiabatic theorem | de adiabatische stelling | ? ook: het adiabatisch theorema | `adiabatic-theorem` |
 | Airy function | de Airyfunctie |  | `airy-function` |
 | anharmonic | anharmonisch |  | `anharmonic` |
-| antisymmetrizer | de antisymmetrisator | ? ook: de antisymmetrisatieoperator | `antisymmetrizer` |
+| antisymmetrizer | de antisymmetrisator | ook: de antisymmetrisatieoperator | `antisymmetrizer` |
 | anyon | het anyon | Engels woord, ook in het Nederlands gebruikt | `anyon` |
 | asymptotic expansion | de asymptotische ontwikkeling | ook: de asymptotische reeks | `asymptotic-expansion` |
 | Auger effect | het Augereffect |  | `auger-effect` |
 | Berry connection | de Berryconnectie | ? ook: de connectie van Berry | `berry-connection` |
 | Berry curvature | de Berrykromming |  | `berry-curvature` |
 | Berry phase | de Berryfase |  | `berry-phase` |
-| Born approximation | de Bornbenadering | ook: de benadering van Born | `born-approximation` |
+| Born approximation | de benadering van Born | als de benadering van Born en Oppenheimer (besluit 2); in eerste / tweede orde: de benadering van Born in eerste / tweede orde | `born-approximation` |
 | Born series | de reeks van Born |  | `born-series` |
-| Born–Oppenheimer approximation | de Born-Oppenheimerbenadering | ? spelling ook: Born-Oppenheimer-benadering, de benadering van Born en Oppenheimer | `born-oppenheimer-approximation` |
+| Born–Oppenheimer approximation | de benadering van Born en Oppenheimer | besluit 2 | `born-oppenheimer-approximation` |
 | canonical momentum | de kanonieke impuls | ook: de gegeneraliseerde impuls | `canonical-momentum` |
 | configuration space | de configuratieruimte |  | `configuration-space` |
 | connection formula | de aansluitformule | ? ook: de verbindingsformule, de overgangsformule | `connection-formula` |
@@ -1200,10 +1200,10 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | gauge transformation | de ijktransformatie |  | `gauge-transformation` |
 | geometric phase | de geometrische fase |  | `geometric-phase` |
 | good basis | de goede basis |  | `good-basis` |
-| Green's function | de Greenfunctie | ? ook: de functie van Green, de greense functie | `greens-function` |
+| Green's function | de Greenfunctie | ook: de functie van Green | `greens-function` |
 | Hamilton's equations | de vergelijkingen van Hamilton |  | `hamiltons-equations` |
 | identical particles | de identieke deeltjes |  | `identical-particles` |
-| impact parameter | de botsingsparameter | ? ook: de impactparameter | `impact-parameter` |
+| impact parameter | de botsingsparameter | ook: de impactparameter | `impact-parameter` |
 | incoherent | incoherent |  | `incoherent` |
 | instantaneous eigenstate | de momentane eigentoestand |  | `instantaneous-eigenstate` |
 | integral equation | de integraalvergelijking |  | `integral-equation` |
@@ -1249,9 +1249,9 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | stimulated emission | de gestimuleerde emissie |  | `stimulated-emission` |
 | symmetric group | de symmetrische groep |  | `symmetric-group` |
 | symmetrization postulate | het symmetrisatiepostulaat |  | `symmetrization-postulate` |
-| symmetrizer | de symmetrisator | ? ook: de symmetrisatieoperator | `symmetrizer` |
+| symmetrizer | de symmetrisator | ook: de symmetrisatieoperator | `symmetrizer` |
 | total cross section | de totale werkzame doorsnede |  | `total-cross-section` |
-| transition rate | de overgangssnelheid | ? ook: de overgangswaarschijnlijkheid per tijdseenheid | `transition-rate` |
+| transition rate | de overgangskans per tijdseenheid | een kans per tijdseenheid, geen snelheid (Account B, 2026-12-04) | `transition-rate` |
 | transposition | de transpositie |  | `transposition` |
 | two-level system | het tweeniveausysteem |  | `two-level-system` |
 | van der Waals | vanderwaals- | ? als in "de vanderwaalskracht", "de vanderwaalswisselwerking"; ook: Van der Waals-kracht | `van-der-waals` |
@@ -1589,7 +1589,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | mean-field theory | de gemiddeldeveldtheorie | ? ook: de mean-field-theorie (Engels, veel gebruikt), de molecuulveldbenadering | `mean-field-theory` |
 | mean free path | de gemiddelde vrije weglengte |  | `mean-free-path` |
 | mobility | de beweeglijkheid | ook: de mobiliteit | `mobility` |
-| Nambu–Goldstone mode | de Nambu-Goldstonemode | ? ook: het Nambu-Goldstoneboson | `nambu-goldstone-mode` |
+| Nambu–Goldstone mode | de bosonen van Nambu en Goldstone | besluit 2 | `nambu-goldstone-mode` |
 | noise | de ruis |  | `noise` |
 | normal ordering | de normaalordening |  | `normal-ordering` |
 | Pauli susceptibility | de Paulisusceptibiliteit |  | `pauli-susceptibility` |
@@ -1887,12 +1887,12 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | hot dark matter | de hete donkere materie |  | `hot-dark-matter` |
 | warm dark matter | de warme donkere materie |  | `warm-dark-matter` |
 | self-interacting dark matter | de zelfwisselwerkende donkere materie | ? ook: de zelfinteragerende donkere materie | `self-interacting-dark-matter` |
-| free-streaming | het vrij stromen | ? ook: "free streaming" (Engels, vaak gebruikt) | `free-streaming` |
+| free-streaming | *free-streaming* | besluit 21; cursief, bij het eerste gebruik uitgelegd ("het vrij wegstromen van snelle deeltjes") | `free-streaming` |
 | top-down | top-down | ook: van groot naar klein | `top-down` |
 | bottom-up | bottom-up | ook: van klein naar groot | `bottom-up` |
 | hierarchical | hiërarchisch |  | `hierarchical` |
 | freeze out | uitvriezen |  | `freeze-out` |
-| relic abundance | de relictdichtheid | ? ook: de overgebleven hoeveelheid, de relictabundantie | `relic-abundance` |
+| relic abundance | de relictabundantie | ook: de relictdichtheid | `relic-abundance` |
 | relic | het relict | ook: het overblijfsel | `relic` |
 | WIMP | WIMP (zwak wisselwerkend zwaar deeltje) |  | `wimp` |
 | WIMP miracle | het WIMP-wonder |  | `wimp-miracle` |
@@ -1905,7 +1905,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | positron | het positron |  | `positron` |
 | halo | de halo |  | `halo` |
 | turnaround | het keerpunt | ? ook: de turnaround (Engels) | `turnaround` |
-| spherical collapse model | het model van bolsymmetrische ineenstorting | ? ook: het sferische-instortingsmodel | `spherical-collapse-model` |
+| spherical collapse model | het model van bolsymmetrische ineenstorting | ook: het sferische-instortingsmodel | `spherical-collapse-model` |
 | density contrast | het dichtheidscontrast |  | `density-contrast` |
 | linear perturbation theory | de lineaire storingstheorie |  | `linear-perturbation-theory` |
 | growing mode | de groeiende mode |  | `growing-mode` |
@@ -1921,13 +1921,13 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | speed of sound | de geluidssnelheid |  | `speed-of-sound` |
 | Toomre criterion | het criterium van Toomre |  | `toomre-criterion` |
 | Press–Schechter | Press-Schechter | als in "de Press-Schechtermethode" | `press-schechter` |
-| extended Press–Schechter | het uitgebreide Press-Schechterformalisme | ? ook: extended Press-Schechter (Engels) | `extended-press-schechter` |
+| extended Press–Schechter | het uitgebreide Press-Schechterformalisme | ook: extended Press-Schechter (Engels) | `extended-press-schechter` |
 | cloud-in-cloud problem | het wolk-in-wolkprobleem |  | `cloud-in-cloud-problem` |
 | halo mass function | de halomassafunctie |  | `halo-mass-function` |
-| Gaussian random field | het gaussische stochastische veld | ? ook: het gaussisch toevalsveld | `gaussian-random-field` |
+| Gaussian random field | het Gaussische stochastische veld | ook: het Gaussische toevalsveld | `gaussian-random-field` |
 | two-point correlation function | de tweepuntscorrelatiefunctie |  | `two-point-correlation-function` |
-| bias | de bias | ? ook: de voorkeur, de vertekening; Engels "bias" vaak gebruikt | `galaxy-bias` |
-| Harrison–Zel'dovich spectrum | het Harrison-Zel'dovichspectrum | ? spelling ook: Harrison-Zel'dovich-spectrum | `harrison-zeldovich-spectrum` |
+| bias | de *bias* | besluit 21; cursief, bij het eerste gebruik uitgelegd (vertekening) | `galaxy-bias` |
+| Harrison–Zel'dovich spectrum | het spectrum van Harrison en Zel'dovich | besluit 2 | `harrison-zeldovich-spectrum` |
 | primordial | primordiaal | ook: oorspronkelijk, oer- | `primordial` |
 | angular power spectrum | het hoekvermogensspectrum |  | `angular-power-spectrum` |
 | anisotropy | de anisotropie |  | `anisotropy` |
@@ -1942,7 +1942,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | baryon acoustic oscillations | de baryonische akoestische oscillaties | ook: BAO | `baryon-acoustic-oscillations` |
 | acoustic peak | de akoestische piek |  | `acoustic-peak` |
 | sound horizon | de geluidshorizon |  | `sound-horizon` |
-| baryon loading | de baryonbelasting | ? ook: "baryon loading" (Engels) | `baryon-loading` |
+| baryon loading | de baryonbelasting | ook: "baryon loading" (Engels) | `baryon-loading` |
 | radiation pressure | de stralingsdruk |  | `radiation-pressure` |
 | potential well | de potentiaalput |  | `potential-well` |
 | gravitational redshift | de gravitationele roodverschuiving |  | `gravitational-redshift` |
@@ -1960,7 +1960,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | photoionization | de foto-ionisatie |  | `photoionization` |
 | ultraviolet background | de ultraviolette achtergrond | ook: de uv-achtergrond | `ultraviolet-background` |
 | reionization | de reïonisatie |  | `reionization` |
-| Gunn–Peterson trough | de Gunn-Petersontrog | ? spelling ook: Gunn-Peterson-trog | `gunn-peterson-trough` |
+| Gunn–Peterson trough | de trog van Gunn en Peterson | besluit 2 | `gunn-peterson-trough` |
 | quasar | de quasar |  | `quasar` |
 | active galactic nucleus | de actieve galactische kern | ook: AGN, de actieve sterrenstelselkern | `active-galactic-nucleus` |
 | supermassive black hole | het superzware zwarte gat |  | `supermassive-black-hole` |
@@ -1969,12 +1969,12 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | innermost stable circular orbit | de binnenste stabiele cirkelbaan | ook: ISCO | `innermost-stable-circular-orbit` |
 | Eddington luminosity | de Eddingtonlichtkracht |  | `eddington-luminosity` |
 | Eddington accretion rate | de Eddingtonaccretiesnelheid |  | `eddington-accretion-rate` |
-| unified model | het eenheidsmodel | ? ook: het geünificeerde model | `unified-model` |
+| unified model | het geünificeerde model |  | `unified-model` |
 | dusty torus | de stoftorus |  | `dusty-torus` |
 | broad-line region | het brede-lijnengebied | ? ook: "broad-line region" (Engels) | `broad-line-region` |
 | jet | de jet |  | `jet` |
 | radio galaxy | het radiostelsel |  | `radio-galaxy` |
-| Seyfert galaxy | het seyfertstelsel | ? ook: het Seyfert-stelsel | `seyfert-galaxy` |
+| Seyfert galaxy | het Seyfertstelsel | besluit 1 | `seyfert-galaxy` |
 | BL Lac object | het BL Lac-object | ? spelling ook: BL Lacertae-object | `bl-lac-object` |
 | synchrotron radiation | de synchrotronstraling |  | `synchrotron-radiation` |
 | baryon-to-photon ratio | de baryon-fotonverhouding |  | `baryon-to-photon-ratio` |
@@ -2010,12 +2010,12 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | logarithmic slope | de logaritmische helling |  | `logarithmic-slope` |
 | scale radius | de schaalstraal |  | `scale-radius` |
 | effective radius | de effectieve straal |  | `effective-radius` |
-| splashback radius | de splashbackstraal | ? ook: de terugspatstraal; Engels "splashback" gebruikelijk | `splashback-radius` |
-| backsplash galaxy | het backsplashstelsel | ? ook: het terugkaatsstelsel; Engelse term gebruikelijk | `backsplash-galaxy` |
+| splashback radius | de *splashback*-straal | besluit 21; cursief | `splashback-radius` |
+| backsplash galaxy | het *backsplash*-stelsel | besluit 21; cursief (meervoud: de *backsplash*-stelsels) | `backsplash-galaxy` |
 | triaxial | triaxiaal |  | `triaxial` |
 | spin parameter | de spinparameter |  | `spin-parameter` |
 | cosmic web | het kosmische web |  | `cosmic-web` |
-| assembly bias | de assemblagebias | ? ook: "assembly bias" (Engels, gebruikelijk) | `assembly-bias` |
+| assembly bias | de *assembly bias* | besluit 21; cursief, bij het eerste gebruik uitgelegd ("een vertekening door de opbouwgeschiedenis") | `assembly-bias` |
 | subhalo | de subhalo |  | `subhalo` |
 | substructure | de substructuur |  | `substructure` |
 | satellite galaxy | het satellietstelsel |  | `satellite-galaxy` |
@@ -2034,7 +2034,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | feedback | de terugkoppeling | ook: de feedback (Engels, veel gebruikt) | `feedback` |
 | overcooling problem | het overkoelingsprobleem |  | `overcooling-problem` |
 | hot-mode accretion | de accretie in de hete modus | ? ook: hete accretie, "hot-mode"-accretie | `hot-mode-accretion` |
-| smooth accretion | de gelijkmatige accretie | ? ook: de gladde accretie | `smooth-accretion` |
+| smooth accretion | de gelijkmatige accretie | ook: de gladde accretie | `smooth-accretion` |
 | Bondi accretion | de Bondi-accretie |  | `bondi-accretion` |
 | radius of influence | de invloedsstraal |  | `radius-of-influence` |
 | coevolution | de co-evolutie |  | `coevolution` |
@@ -2063,14 +2063,14 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | convergence | de convergentie |  | `convergence-lensing` |
 | shear | de afschuiving | ook: de shear (Engels, veel gebruikt) | `shear` |
 | magnification | de vergroting |  | `magnification` |
-| caustic | de caustica | ? ook: de brandlijn | `caustic` |
+| caustic | de caustica | meervoud: de caustica's; ook: de brandlijn | `caustic` |
 | achromatic | achromatisch |  | `achromatic` |
 | MACHO | MACHO (zwaar compact halo-object) |  | `macho` |
 | primordial black hole | het primordiale zwarte gat | ook: het oer-zwarte gat | `primordial-black-hole` |
 | planetary nebula | de planetaire nevel |  | `planetary-nebula` |
 | red giant | de rode reus |  | `red-giant` |
 | long-slit spectroscopy | de langespleetspectroscopie | ? ook: de spectroscopie met lange spleet | `long-slit-spectroscopy` |
-| integral field unit | de integralveldspectrograaf | ? ook: "integral field unit" (Engels), IFU | `integral-field-unit` |
+| integral field unit | de integraalveldspectrograaf | ? ook: "integral field unit" (Engels), IFU | `integral-field-unit` |
 | in quadrature | kwadratisch opgeteld |  | `in-quadrature` |
 | baryonic Tully–Fisher relation | de baryonische Tully-Fisherrelatie | ? spelling ook: Tully-Fisher-relatie | `baryonic-tully-fisher-relation` |
 | radial acceleration relation | de radiale-versnellingsrelatie |  | `radial-acceleration-relation` |
@@ -2083,7 +2083,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | baryogenesis | de baryogenese |  | `baryogenesis` |
 | CP symmetry | de CP-symmetrie |  | `cp-symmetry` |
 | axion | het axion |  | `axion` |
-| Nambu–Goldstone mode | de Nambu-Goldstonemode | ? ook: het Nambu-Goldstoneboson | `nambu-goldstone-mode` |
+| Nambu–Goldstone mode | de bosonen van Nambu en Goldstone | besluit 2 | `nambu-goldstone-mode` |
 | neutralino | het neutralino |  | `neutralino` |
 | lightest supersymmetric particle | het lichtste supersymmetrische deeltje | ook: LSP | `lightest-supersymmetric-particle` |
 | R-parity | de R-pariteit |  | `r-parity` |
@@ -2099,8 +2099,8 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | missing energy | de ontbrekende energie |  | `missing-energy` |
 | luminosity | de lichtkracht |  | `luminosity` |
 | polytrope | de polytroop |  | `polytrope` |
-| Lane–Emden equation | de Lane-Emdenvergelijking | ? spelling ook: Lane-Emden-vergelijking | `lane-emden-equation` |
-| fuzzy dark matter | de vage donkere materie | ? ook: "fuzzy dark matter" (Engels, gebruikelijk) | `fuzzy-dark-matter` |
+| Lane–Emden equation | de vergelijking van Lane en Emden | besluit 2 | `lane-emden-equation` |
+| fuzzy dark matter | *fuzzy dark matter* | besluit 21; cursief, bij het eerste gebruik uitgelegd ("wazige donkere materie") | `fuzzy-dark-matter` |
 | dark galaxy | het donkere stelsel |  | `dark-galaxy` |
 | galaxy formation | de vorming van sterrenstelsels | ook: de stelselvorming | `galaxy-formation` |
 | matter power spectrum | het materievermogensspectrum |  | `matter-power-spectrum` |
@@ -2115,8 +2115,8 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | English | Nederlands | Note | id |
 |---|---|---|---|
 | tensor | de tensor |  | `tensor` |
-| one-form | de 1-vorm | besluit 14 (Claude, eigenaar controleert) | `one-form` |
-| gradient one-form | de gradiënt-één-vorm | ? ook: de gradiënt als 1-vorm | `gradient-one-form` |
+| one-form | de één-vorm | besluit 14 (eigenaar, 2026-12-04) | `one-form` |
+| gradient one-form | de gradiënt-één-vorm | besluit 14 | `gradient-one-form` |
 | manifold | de variëteit |  | `manifold` |
 | four-velocity | de viersnelheid |  | `four-velocity` |
 | four-momentum | de vierimpuls |  | `four-momentum` |
@@ -2140,7 +2140,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | minimal coupling principle | het principe van minimale koppeling |  | `minimal-coupling-principle` |
 | covariant derivative | de covariante afgeleide |  | `covariant-derivative` |
 | connection | de connectie | besluit 14 (Claude, eigenaar controleert) | `connection` |
-| metric compatible | metriekcompatibel | ? ook: verenigbaar met de metriek | `metric-compatible` |
+| metric compatible | metriekcompatibel | ook: verenigbaar met de metriek | `metric-compatible` |
 | tensor density | de tensordichtheid |  | `tensor-density` |
 | Levi-Civita symbol | het Levi-Civitasymbool |  | `levi-civita-symbol` |
 | Levi-Civita tensor | de Levi-Civitatensor |  | `levi-civita-tensor` |
@@ -2157,11 +2157,11 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | Einstein tensor | de Einsteintensor |  | `einstein-tensor` |
 | Weyl tensor | de Weyltensor |  | `weyl-tensor` |
 | Bianchi identity | de Bianchi-identiteit |  | `bianchi-identity` |
-| geodesic deviation | de geodetische deviatie | ? ook: de geodetische afwijking | `geodesic-deviation` |
-| trace-reversed | spoor-omgekeerd | ? geen vaste term; ook: met omgekeerd spoor | `trace-reversed` |
+| geodesic deviation | de geodetische deviatie | ook: de geodetische afwijking | `geodesic-deviation` |
+| trace-reversed | met omgekeerd spoor | nooit "spoor-omgekeerd"; werkwoord: het spoor omkeren | `trace-reversed` |
 | Riemann normal coordinates | de Riemann-normaalcoördinaten |  | `riemann-normal-coordinates` |
 | Fermi normal coordinates | de Ferminormaalcoördinaten |  | `fermi-normal-coordinates` |
-| Einstein–Hilbert action | de Einstein-Hilbertwerking | ? spelling ook: Einstein-Hilbert-actie, de werking van Einstein en Hilbert | `einstein-hilbert-action` |
+| Einstein–Hilbert action | de werking van Einstein en Hilbert | besluit 2, 9 | `einstein-hilbert-action` |
 | Palatini variation | de Palatinivariatie |  | `palatini-variation` |
 | scalar-tensor theory | de scalair-tensortheorie |  | `scalar-tensor-theory` |
 | Klein–Gordon equation | de Klein-Gordonvergelijking | ? spelling ook: Klein-Gordon-vergelijking | `klein-gordon-equation` |
@@ -2210,7 +2210,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | FRW | FRW (Friedmann-Robertson-Walker) | als in "het FRW-heelal", "de FRW-metriek" | `frw` |
 | dipole | de dipool |  | `dipole` |
 | curvature density | de krommingsdichtheid |  | `curvature-density` |
-| standard ruler | de standaardmaatlat | ? ook: de standaardliniaal | `standard-ruler` |
+| standard ruler | de standaardmaatlat | ook: de standaardliniaal | `standard-ruler` |
 | angular diameter distance | de hoekdiameterafstand | besluit 13 (Claude, eigenaar controleert) | `angular-diameter-distance` |
 | proper-motion distance | de eigenbewegingsafstand |  | `proper-motion-distance` |
 | Einstein synchronisation | de Einsteinsynchronisatie |  | `einstein-synchronisation` |
@@ -2485,7 +2485,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | to first order | in eerste orde |  | `to-first-order` |
 | to within | tot op | als in "tot op 1 procent"; ook: op ... na | `to-within` |
 | toolkit | de gereedschapskist |  | `toolkit` |
-| toy model | het speelgoedmodel | ? ook: Engels "toy model", het vereenvoudigde model | `toy-model` |
+| toy model | het speelgoedmodel | ook: Engels "toy model", het vereenvoudigde model | `toy-model` |
 | trade-off | de afweging | ook: het compromis | `trade-off` |
 | transcript | het transcript | ook: de uitgeschreven tekst | `transcript` |
 | treatise | de verhandeling |  | `treatise` |
