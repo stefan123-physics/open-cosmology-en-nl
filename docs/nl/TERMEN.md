@@ -4948,3 +4948,26 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | Strouhal number | het getal van Strouhal | as "het getal van Reynolds" |
 | downstream | stroomafwaarts | not "de buis af" |
 | golf drive | de afslag bij golf | "golfslag" is the beating of waves |
+
+### Additions (Account A, 2026-12-05, 8.09 Sections 7.1 to 7.3)
+
+| English | Dutch | Note |
+|---|---|---|
+| unstable fixed point / branch | labiel | the fixed compounds "instabiele knoop", "instabiele spiraal", "instabiele variëteit" stay |
+| half-stable | halfstabiel | |
+| degenerate node | de ontaarde knoop | |
+| star (fixed point) | de ster | |
+| centre (fixed point) | het centrum | |
+| phase portrait | het fasebeeld | as Dutch 18.03 |
+| trace–determinant diagram | het spoor-determinantdiagram | |
+| normal form | de normaalvorm | |
+| Jacobian matrix | de Jacobimatrix | |
+| growth rate | de groeisnelheid | as Dutch 18.03 |
+| phase lag | de faseachterstand | |
+| transient | het inschakelverschijnsel | as Dutch 8.03 |
+| topological mixing | de topologische menging | |
+| damped driven pendulum | de gedempte, aangedreven slinger | |
+| bead on a spinning hoop | de kraal op een ronddraaiende hoepel | |
+| predator–prey | roofdier en prooi | |
+| forecast horizon | de voorspellingshorizon | |
+| \text{} in a subscript or limit of Formula tex | stays English | content:check fails otherwise |
