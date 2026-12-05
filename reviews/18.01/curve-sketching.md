@@ -70,3 +70,7 @@ All Formula citations checked:
 - **Warning 2:** the page now uses MIT's definition (f″ = 0) throughout, in the body, the flashcard and the Summary, with a bracketed note that x⁴ has f″(0) = 0 without an inflection and that many books require a change of sign.
 - **Warning 3:** the callout now says "for a universe of matter (ordinary and dark) or radiation ä < 0" and that dark energy makes ä > 0 "once it dominates".
 - Info: the section title now says "three examples". Other info notes (1998 vs later measurements of the switch, a second leadsTo, small omissions, extra calcs, quiz 3 wording) left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, quiz and flashcards (English and Dutch).

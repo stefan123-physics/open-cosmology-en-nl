@@ -102,3 +102,7 @@ Recomputed independently in Python; `npm run calc:test -k "the-big-bang or the-f
 12. Fixed: quiz 3 says "Start from the freeze-out ratio, one neutron for every 6 protons (one in every 7 nucleons)."
 
 Checks: npm run calc:test -- -k the-first-elements: 44 passed. npm run content:check: 0 error(s) for this page (whole site 0 error(s), 28 warning(s), none for this page). Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

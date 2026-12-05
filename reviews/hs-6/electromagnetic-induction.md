@@ -89,3 +89,7 @@ Recomputed independently:
 Optional notes: "(P = VI, lesson 6.8)" added after the power balance. The phone-charger example is now "a doorbell circuit or an old-style mains adapter". The `origin: mit` convention for `mains-frequency` is kept (file header defines it). The suggested dashed flux curve in the plot was not added.
 
 Checks: `npm run calc:test -- -k electromagnetic-induction`: 30 passed. `npm run content:check`: 0 error(s); the only warning for this page is the expected "conservation-of-energy is planned but not written yet". No symbol changes were needed. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

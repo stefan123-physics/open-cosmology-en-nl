@@ -84,3 +84,7 @@ Slides 17, 19 and 20 of the Lecture 3 PDF were checked again (rendered as images
 6. No change: no year is given, since no permitted source read here dates the experiment.
 
 Checks: `npm run calc:test -- -k special-relativity-postulates` 26 passed; `npm run content:check` 0 error(s), no message for this page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

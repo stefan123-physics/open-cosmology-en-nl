@@ -91,3 +91,7 @@ Recomputed every number; `npm run calc:test -k hs-8 and fission-and-fusion` pass
 9. No change (as the review allows).
 
 No symbol changes. Checks: `npm run calc:test -- -k fission-and-fusion` all pass; `npm run content:check`: 0 errors, for this page only the planned-prerequisite warning (kinetic-theory). Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

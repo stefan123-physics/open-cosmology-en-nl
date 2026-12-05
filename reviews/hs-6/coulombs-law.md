@@ -80,3 +80,7 @@ Recomputed with the page's constants (k = 8.99 × 10⁹, e = 1.602 × 10⁻¹⁹
 7. (info) Done: a short worked example "Two forces at right angles" with own numbers (+4.0 μC and −3.0 μC each 0.30 m from +2.0 μC: 0.80 N right, 0.60 N up, net 1.0 N at tan⁻¹(0.60/0.80) = 37° above the right-hand direction), with calcs right-angle-a, -c, -net, -angle.
 
 Checks: `npm run calc:test -- -k coulombs` 33 passed. `npm run content:check`: no errors for coulombs-law (only the four "planned prerequisite" warnings; the remaining errors in the run belong to other Block 6 pages being written in parallel).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

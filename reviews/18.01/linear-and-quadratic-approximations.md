@@ -71,3 +71,7 @@ All formula citations were checked against the sources:
 - **Quadratic list (warning 1):** the sentence before the list now says the lecture works out the first three entries and saves the rest for next time (transcript, pp. 10–11), and that the ln(1 + x) and (1 + x)ʳ entries are from the notes (p. 5).
 - **Cosmology callout (warning 2):** now refers to the 8.286 page on the Doppler effect, not the lecture.
 - Info notes (moved student question, notes' Example 3 and footnote, the combined GPS offset, the two weaker calcs checks, the Lecture 10 link) left as they are; the reviewer confirmed the claims by hand.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

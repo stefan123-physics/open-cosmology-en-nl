@@ -100,3 +100,7 @@ No errors or warnings. Info items:
 4. Done: the solutions now link the lessons on linear and quadratic approximations (twice) and on curve sketching.
 
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints and answer choices (English and Dutch).

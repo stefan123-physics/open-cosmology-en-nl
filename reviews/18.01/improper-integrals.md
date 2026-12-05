@@ -77,3 +77,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 
 - **Error 1:** the e^(−x²) comparison now cites the transcript (pp. 10–11) and says that the notes make the same comparison for e^(−x³) (Example 8, p. 5).
 - Info: the ordinary comparison principle is now stated (notes, p. 4); Example 10 is described as limit comparison; the cosmology callout and leadsTo now say "flat" matter-dominated universe; the `horizon` calcs entry names the rule it relies on. The de Moivre story stays out of the page; the other omissions are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, quiz and flashcards (English and Dutch).

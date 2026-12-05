@@ -94,3 +94,7 @@ COUNTS: errors=0 warnings=1 info=5
 - **4 (info, `covers`):** kept as `[1, 2, 3, 4]`, with `lecture: 4`. No scored problem needs Lecture 4, but the set is MIT's assignment for Lectures 1 to 4, its Part I list on this page has a row of Lecture 4 exercises (chain rule and higher derivatives) with MIT's solutions, and the check of Problem 2(a) uses the chain rule. So the "Practise" link on the chain-rule lesson leads to real practice for it.
 - **5 (info, near-identical task sentences):** left as they are: single short task sentences with no other natural wording.
 - Checks after the changes: `content:check` 0 errors, `calc:test -k 18-01-problem-set-1` and `test:answers` pass. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

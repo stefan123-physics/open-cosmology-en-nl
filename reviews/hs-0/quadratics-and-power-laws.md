@@ -98,3 +98,7 @@ Recomputed by hand:
 - Info: "power rule" is now "the laws of exponents of lesson 0.1"; "a power 1/n is a root"; the x-axis is glossed as the horizontal axis; quiz 2 now uses x² + 4x + 5 (discriminant −4), away from Stitz–Zeager's x² − 2x + 5; a calcs entry now checks the root x = 2 of quiz 1. Vertex of a general parabola and straightening power-law data: left out at this level (the second may come with logarithms in 0.9).
 
 `npm run calc:test` (18 entries for this page) and `npm run content:check` pass.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

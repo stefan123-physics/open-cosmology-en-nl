@@ -90,3 +90,7 @@ All recomputed independently (Python); `pytest tests/calc -k free-fall`: 47 pass
 - Calcs loose ends: `plot-half-g` `where` now names the cliff example it is shown in; unused `inputs` of `cliff-time` removed; new entry `moon-check-ratio` for the 6.06 in the Moon check.
 - Coverage (optional): added a short "Throwing it down" paragraph (pebble thrown down at 5.0 m/s from a 20 m bridge: 20.4 m/s after 1.57 s, against 2.02 s and 19.8 m/s when dropped), with calcs entries `down-vf`, `down-time`, `down-dropped-time`, `down-dropped-speed`. A measurement of g is left for a practical, not added.
 - Checks: `pytest tests/calc -k free-fall` 53 passed; `content:check` reports no error or warning for this page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and a quiz question (English and Dutch).

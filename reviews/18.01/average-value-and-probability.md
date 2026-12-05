@@ -81,3 +81,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 - **Warning 1:** the share-price example and quiz 3 now use the page's own prices (12, 18 and 30 dollars; average 18.00 dollars); calcs updated.
 - **Warning 2:** the `y` meaning now covers the Gaussian volume's second horizontal coordinate.
 - Info: the page says the lecture has no "work" despite its OCW title; "Lecture 21" is now a link. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

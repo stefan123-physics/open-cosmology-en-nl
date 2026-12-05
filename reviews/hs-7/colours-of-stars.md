@@ -88,3 +88,7 @@ Recomputed independently (Python):
 Summary note (exoplanet reading): its location now includes that red dwarfs (M stars) make up about 73 % of the Milky Way's stars, supporting "Most stars in our galaxy are small, cool M stars".
 Status set to reviewed.
 Checks: npm run calc:test -- -k colours-of-stars: 47 passed. npm run content:check: no error or warning for this page (the 4 errors in the run are symbol scopes of the-nucleus, another lesson being fixed in parallel).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

@@ -83,3 +83,7 @@ All of these were also written on the board in the lecture (transcript pp. 1, 5,
 - Info (plot range): y-range widened to −0.8.
 - Info (callout wording): now "a one-sided infinite limit", with the 8.286 page's caveat that the singularity marks where the model stops being trustworthy.
 - Not changed: the two-formula example follows the lecture, not the notes, as the review notes is fine.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the quiz and flashcards (English and Dutch).

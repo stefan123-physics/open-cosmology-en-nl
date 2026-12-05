@@ -86,3 +86,7 @@ I recomputed every number by hand, and `npm run calc:test -- -k light-as-an` pas
 5. Fixed. calcs `sun-distance` now has `at: 'Example 13.1(b), p. 17'` (checked: R = 1.50 × 10¹¹ m is in part (b) on printed p. 17).
 
 Checks: `npm run calc:test -- -k light-as-an` 22 passed; `npm run content:check` 0 error(s), no message for this page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

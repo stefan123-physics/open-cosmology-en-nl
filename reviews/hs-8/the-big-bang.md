@@ -97,3 +97,7 @@ Recomputed independently in Python; `npm run calc:test -k "the-big-bang or the-f
 10. Fixed: quiz 3 explanation and flashcard 5 now write the unit inside the maths, $10^{-5}\ \text{s}$; calcs quark-era-time updated.
 
 Checks: `npm run calc:test -- -k the-big-bang`: 41 passed. `npm run content:check`: 0 errors overall; for this page only the two expected warnings for the planned prerequisites `towards-the-universe-cooling` and `kinetic-theory`. No symbol changes needed. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

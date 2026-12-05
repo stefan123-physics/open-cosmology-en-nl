@@ -99,3 +99,7 @@ Checked against lessons 0.9, 0.10, 3.1, 3.4, 4.1–4.7 and lesson 4.9 (written, 
 - Warning (engines): added that a cycle is a closed loop on a p–V diagram and its net work is the enclosed area.
 - Info: quasi-static condition added to "work = area" (8.044 Lecture 5 slide 18); sim label written "Volume (V)". The 75 J distractor and thermal vs internal energy left as they are. Adding gas-properties to the §4 row of docs/HIGHSCHOOL-PLAN.md is left for the owner (plan changes only on main).
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

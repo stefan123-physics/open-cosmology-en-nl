@@ -107,3 +107,7 @@ Checked in the bodies of the prerequisite lessons:
 6. Callout now says "Every real cloud of gas in space turns at least a little."
 7. No change (the estimate is labelled as the page's own).
 Other notes: "heat" in the skater paragraph is now "thermal energy (lesson 3.4)"; "must pull harder than that" is now "must pull at least that hard (a little harder to start them moving)"; calcs `roundabout-torque` no longer points to Ch. 17 (now "with the torque of a force at right angles to the radius"). Checks: `pytest tests/calc -k angular_momentum` 120 passed; `content:check` 0 errors, nothing reported for this page.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

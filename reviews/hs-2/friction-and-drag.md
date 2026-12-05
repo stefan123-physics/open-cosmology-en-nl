@@ -92,3 +92,7 @@ Recomputed independently (Python, g = 9.81 m/s²); `calc:test` for this page pas
 7. No change (reviewer: fine).
 8. No change (own example, correctly computed).
 9. Reworded the third-law pair example to a box sliding across a floor, to move further from Siyavula's book-on-table sentence. Also added one sentence on rolling resistance (Coverage note) after the anti-lock braking sentence.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the quiz question (English and Dutch).

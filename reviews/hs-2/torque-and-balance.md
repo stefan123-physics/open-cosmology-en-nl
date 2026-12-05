@@ -91,3 +91,7 @@ Recomputed independently (g = 9.81 m/s²). `pytest -k torque` on the calcs suite
 7. Partly: the page now states that at the limit the person's centre of gravity is straight above the lower foot, the same rule as the box; MIT's formula d = 2h tan α itself is not quoted, to keep the section short.
 8. Fixed: "Lessons 2.1 to 2.9".
 9. Fixed with row 1.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

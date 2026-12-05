@@ -117,3 +117,7 @@ Every term used appears in the Block 0 lesson named (all eleven lessons are writ
 - Info: two more listed mistakes in p4-a, (x + x₀)/t and x − x₀/t. The 6(b) hint and the optional status of Problem 11 are kept.
 
 `npm run calc:test`, `npm run test:answers` and `npm run content:check` pass.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

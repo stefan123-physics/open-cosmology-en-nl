@@ -85,3 +85,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 - **Warnings 2 and 3:** the cosmology callout now states the scaled tangent substitution u = √(Ω_m,0/Ω_vac,0) tan θ, keeps the 1/√Ω_vac,0 prefactor, defines w, and says that at x = 1 the result equals the inverse hyperbolic tangent in Lecture 19's age formula (instead of claiming the sinh⁻¹ form appears there).
 - **Warning 4:** the page-scoped meaning of `c` now also covers the constant term of x² + bx + c (and θ and w have page meanings).
 - Info: the cancellation to ∫sec θ dθ cites pp. 10–11; the calcs entries `example-b` and `age-substitution` now cite the transcript pages that hold their methods (pp. 3–4 and pp. 8–9). The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

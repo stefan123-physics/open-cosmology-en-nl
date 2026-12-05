@@ -81,3 +81,7 @@ The three requested slip notes are supported:
 - **Warning 2:** the ∫dx/(x ln x) paragraph now says it needs x > 1, that the notes write x > 0, and that the lecture mentions ln|ln x|.
 - **Warning 3:** that paragraph now comes after the sin x cos x section, in MIT's order.
 - Info: the definition cites transcript p. 3 and notes p. 2; the plot caption is reworded; the `flat-universe` calcs entry's source now says it uses the power rule. The Leibniz/Newton claim stays attributed to the lecturer as it is.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

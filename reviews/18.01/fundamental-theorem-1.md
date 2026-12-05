@@ -75,3 +75,7 @@ Citation convention checked: transcript pages are PDF pages (the transcript has 
 - **Warning 2:** the page now says MIT writes the difference with a vertical bar (notes p. 1) and that this site uses square brackets so read-aloud can say them.
 - **Warning 3:** the 8.286 Lecture 8 leadsTo now names the horizon distance; a new leadsTo for 8.286 Lecture 19 names the age as an integral of da/ȧ.
 - Info: x¹⁰⁰ is now cited to pp. 2–3. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

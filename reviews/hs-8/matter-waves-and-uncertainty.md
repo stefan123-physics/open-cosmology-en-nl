@@ -103,3 +103,7 @@ Recomputed independently (Python); `pytest -k "matter-waves"` on the calcs passe
 14. (leadsTo 8.04 lecture 3) Not changed: optional; the two existing links match.
 
 Checks: `npm run calc:test -- -k matter-waves-and-uncertainty`: 35 passed. `npm run content:check`: 0 error(s), no warnings for this page. No numbers changed, so the calcs file is unchanged. No symbol changes needed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

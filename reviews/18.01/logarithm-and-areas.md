@@ -84,3 +84,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 
 - **Warning 1:** "from the product rule" is now "from the rule L(ab) = L(a) + L(b)".
 - Info: L(1/x) = −L(x) is credited to the notes, with the homework remark credited to the transcript (p. 3); the notes' slip bracket now also mentions "subtract the right curve from the left one" and the dx for dy; "(pp. 8" corrected to "(p. 8"; the notes are described as introducing L as the missing antiderivative of 1/x; the callout uses "e-folds" and mentions Guth's sample numbers (about 65). Calcs sources and the quiz are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, quiz and flashcards (English and Dutch).

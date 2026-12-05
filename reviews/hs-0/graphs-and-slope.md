@@ -92,3 +92,7 @@ Recomputed independently:
 - Info items: no change.
 
 `npm run calc:test` and `npm run content:check` pass.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

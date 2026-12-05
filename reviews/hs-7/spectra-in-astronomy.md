@@ -76,3 +76,7 @@ Coverage note: the "Rules 2 and 3 belong together" paragraph shortened to a back
 Plot note: domain now starts at 390 nm, so the 410.2 nm dip stays visible at v = −9000 km/s (397.9 nm).
 Status set to reviewed.
 Checks: npm run calc:test -- -k spectra-in-astronomy: 30 passed. npm run content:check: no error or warning for this page (the 4 errors in the run are symbol scopes of the-nucleus, another lesson being fixed in parallel).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

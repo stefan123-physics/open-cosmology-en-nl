@@ -176,3 +176,7 @@ The page and I agree on every answer. `npm run calc:test` for this file: 69 pass
 10. (info, notes) "but it is safe" dropped from the p10 check; it now ends "That is about 1.5 times g."
 
 Blind-solve note: changed answers are p5-a → −1.5, p5-b → 9 (9.0 m), p5-c → 15, p9-a → 36.9 (degrees upstream), p9-b → 20 (s). All other answers are unchanged. Checks: `pytest tests/calc -k hs-1-practice` 72 passed; `content:check` 0 errors, no warning for this page; `test:answers` 65 passed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

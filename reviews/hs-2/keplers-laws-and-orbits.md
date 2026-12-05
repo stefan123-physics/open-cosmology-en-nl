@@ -106,3 +106,7 @@ All recomputed independently (Python):
 8. No change (standard statements, attributed).
 9. Changed to "He could not explain **why** they hold."
 Calcs: added `tycho-twenty-years`, `tycho-arcminutes`, `kepler-thousand-pages`, `geo-five-radii`, `s02-millions`, `iss-period-min` (92.8 min); NASA Sun Fact Sheet added to `references` as `sunfact` and cited by `jupiter-mass-ratio`; `card-geo-radius` is now `origin: mit` from MIT's 4.22 × 10⁷ m, matching `geo-mit`. `pytest tests/calc -k keplers`: 89 passed; `content:check`: no message for this page, 0 errors.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

@@ -138,3 +138,7 @@ No errors found.
 - I1: Problem 13(a) check now says "about 0.74 of the Sun's mass: an ordinary star, a little lighter than the Sun"; new calcs entry `p13-a-sun` (Sun's mass 1.989 × 10³⁰ kg, as in lesson 2.13).
 - I2: p5-c `vars` narrowed to m1 [2, 5], m2 [0.1, 1.9], so m₁ > m₂ and the `m2*g` hint is always true.
 - I3: Problem 11(b) hint softened to "How must $r$ change for the field to fall to half its value?"
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

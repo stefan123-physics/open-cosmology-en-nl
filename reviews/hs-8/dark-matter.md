@@ -90,3 +90,7 @@ Recomputed independently in Python; `npm run calc:test`: every entry of this pag
 8-11. Rows 8 (no change needed), 9, 10, 11 handled under 7 above.
 
 Checks: `npm run calc:test -- -k dark-matter`: 152 passed. `npm run content:check`: 0 error(s), no error or warning for this page.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

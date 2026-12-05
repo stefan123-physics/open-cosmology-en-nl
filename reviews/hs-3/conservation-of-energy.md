@@ -94,3 +94,7 @@ All recomputed independently in Python (g = 9.81 m/s²):
 7. Flashcard now adds "(+ ½kx² on each side when a spring is involved)".
 8. No change needed (standard wording of the law).
 Other notes: calcs entry `hang-rest` now cites Hooke's law as written just before Eq. (14.8) of Sec. 14.4.2, not Eq. (14.8) itself; "molecules" is now explained on first use ("the tiny particles a substance is made of (Block 4)"); prerequisite 3.3 `gravitational-potential-energy` has since been reviewed. Checks: calc tests 41 passed; content:check shows no error or warning for this page.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the flashcards (English and Dutch).

@@ -114,3 +114,7 @@ Citations changed:
 - calcs/hs-3/power.yaml: `horsepower` and `stairs-hp` → nist811 (B.9, horsepower = 745.7 W, about 750 W); `stairs-work` → mit Sec. 13.7, Example 13.8, Eq. (13.7.6) (work of gravity); `lift-force` → mit Sec. 13.7, Eq. (13.7.3) with mg of Example 13.8, Eq. (13.7.8); 8 entries "P = Fv" → mit Sec. 13.7, Eq. (13.7.3); 5 entries "P = W/t" → mit Sec. 13.7, Eq. (13.7.2); 8 entries "Power (ESCMJ)" → mit Sec. 13.7, Eq. (13.7.2); 8 entries "Textbook Exercise 5.4" → openlearn 2.1 (the kilowatt-hour as 1 kW for one hour); 11 entries reading1 → mit (same locations); header comment updated.
 
 No other explanation, number, quiz or worked example changed. `content:check` 0 errors; `pytest tests/calc -k "kinetic-energy or power or hs-3-practice"` passes.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

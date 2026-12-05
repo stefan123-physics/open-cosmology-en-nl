@@ -98,3 +98,7 @@ Recomputed independently; `npm run calc:test -k "black-holes or cosmic-distances
 11. Fixed: reading3 is now cited in "Type Ia supernovae": the supernovae are much brighter than Cepheids and serve as mileposts for farther galaxies (NASA's page "Hubble Constant and Tension"; wording checked on the page today and reworded).
 
 Checks: npm run calc:test -- -k cosmic-distances: 28 passed. npm run content:check: no error or warning for cosmic-distances. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

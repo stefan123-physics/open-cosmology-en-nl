@@ -99,3 +99,7 @@ Arithmetic notes: the FM example now reads "(3.00 × 10⁸)/(96.0 × 10⁶) ≈ 
 Notes, PhET: applied, "(the simulation calls them photons)" added after "small packets" in Try it. The other notes need no change.
 
 Checks: `npm run calc:test -- -k electromagnetic-spectrum`: 31 passed. `npm run content:check`: 0 error(s); the only warning for this page is the planned prerequisite `powers-of-ten` (shown as "coming"). No symbol changes were needed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

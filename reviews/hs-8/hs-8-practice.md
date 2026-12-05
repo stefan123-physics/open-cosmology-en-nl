@@ -146,3 +146,7 @@ Not changed: the 9(f) "(the horizon distance)" note and the calcs origin note (i
 Symbols: M_vis is no longer used on this page; pc2-handover/work/sym-hs-8-practice-fix.json asks to remove hs-8-practice from the M-vis meaning (the only content:check error until applied).
 
 Checks: npm run calc:test -- -k hs-8-practice: 143 passed. npm run test:answers: 65 passed. npm run content:check: 1 error, the M-vis symbol scope above (cleared by the fix file); no other error or warning for this page. No em dashes.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

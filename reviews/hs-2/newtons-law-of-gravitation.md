@@ -109,3 +109,7 @@ Recomputed independently (Python), and `pytest -k newtons-law-of-gravitation`: 6
 11. No change (standard and correct).
 Calcs `earth-density` and `earth-density-water` now cite `earthfact` instead of Persson. Optional `leadsTo` 8.286 Lecture 7 (`friedmann-equation`, checked) added; the Lecture 6 reason no longer says "scale factor".
 Checks: `pytest -k newtons-law-of-gravitation` 66 passed; `content:check` has no error or warning for this page.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, quiz and flashcards (English and Dutch).

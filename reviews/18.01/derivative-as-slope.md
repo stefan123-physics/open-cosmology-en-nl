@@ -78,3 +78,7 @@ No formula on the page has the wrong physics, notation or citation. The checks:
 - Info: the average-velocity sentence now says its size, distance over time, is the average speed.
 - Info (secant with Q on P): components/Plot.tsx now draws the tangent (the secant's limit) when the two points coincide, instead of a horizontal line.
 - Not changed: source.title keeps the notes' fuller title, which names all four topics of the lecture; the OCW page title "Rate of Change" is the syllabus entry.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

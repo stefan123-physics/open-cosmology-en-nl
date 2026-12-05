@@ -82,3 +82,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 - **Warning 2:** example (c) now explains the check directly: each strip has length √(4 − y²) ≤ 2.
 - **Warning 3:** the page-scoped meaning of `x` now covers the angle, the strip length and the cosmology note's shifted scale factor.
 - Info: the substitution now cites notes p. 5 only; the page mentions that y = a cos θ works as well (transcript, p. 9). The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, quiz and flashcards (English and Dutch).

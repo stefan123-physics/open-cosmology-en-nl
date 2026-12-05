@@ -75,3 +75,7 @@ Checked and correct (no finding):
 - **Exponent rules:** the sentence before the formula now says the lecture deduces the fourth rule from the first three.
 - **Citation detail:** the u = aˣ check now cites pp. 8–9.
 - Other info notes (χ vs H in the callout, extra leadsTo, sine/degrees parallel, notes typo, hyperbolic functions, extra calcs) left as they are; none is an error.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, quiz and flashcards (English and Dutch).

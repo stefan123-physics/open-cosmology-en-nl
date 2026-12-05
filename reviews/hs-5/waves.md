@@ -126,3 +126,7 @@ I recomputed every number independently with Python:
 6. **Info:** the page now says that at university "the wave equation" means a deeper equation for the whole wave; the calcs entry `ripple-wavelength-m` cites Sec. 8.4–8.5. Phase difference is left for later lessons.
 
 `npm run content:check`: 0 errors; `npm run calc:test -- -k hs-5/waves`: all pass.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

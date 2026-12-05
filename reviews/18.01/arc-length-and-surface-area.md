@@ -86,3 +86,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 - **Warning 1:** the trumpet integral now cites the transcript (pp. 7–8) alone, with a bracket saying the notes revolve x = t², y = t³ instead.
 - **Warning 2:** the dashed comparison circle is removed from the Plot (the component has no equal-aspect setting), and the caption says the axes may be drawn at different scales. An equal-aspect option for Plot would be a site-code change for the owner.
 - Info: the notes' x = t², y = t³ is now called parametric; the sphere's ds cites pp. 8–9; "every slice of the same width has the same area" now reads as a conclusion from the formula. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

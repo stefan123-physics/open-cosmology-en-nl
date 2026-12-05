@@ -142,3 +142,7 @@ COUNTS: errors=0 warnings=3 info=5
 - Item 8 (info): left as is. Lectures 5 and 9 stay prerequisites and are not added to `covers`.
 - Checks after the changes: `check-content.ts` 0 errors, `calc:test -k 18-01-problem-set-3` passed, `test:answers` passed. The calcs file needed no change (no number or formula answer changed).
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints and answer choices (English and Dutch).

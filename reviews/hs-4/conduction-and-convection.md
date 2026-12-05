@@ -90,3 +90,7 @@ Recomputed independently; `pytest -k "heat-and-specific-heat or conduction-and-c
 - Row 9: quiz 1 now says "the temperatures of the two faces of the insulation".
 - Coverage: "Dutch textbooks write it as λ" added after the thermal conductivity.
 - Rows 6, 7, 10: no change, as the review advises. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

@@ -135,3 +135,7 @@ Citations changed:
 - calcs/hs-3/kinetic-energy.yaml: 8 entries mit "Work-energy theorem (ESCMD)" → mit "Sec. 13.6, Eq. (13.6.1)"; 10 entries mit "Worked example 7: Work-energy theorem 2" → mit "Sec. 13.3.1, Eq. (13.3.7) and Sec. 13.6, Eq. (13.6.1): negative work slows the object"; 12 entries reading2 → mit (same locations); header comment updated.
 
 No explanation, number, quiz or worked example changed. `content:check` 0 errors; `pytest tests/calc -k "kinetic-energy or power or hs-3-practice"` passes.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the flashcards (English and Dutch).

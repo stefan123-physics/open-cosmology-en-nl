@@ -105,3 +105,7 @@ Calcs note: the `quiz: 0` tag on `quiz-ice` was tried and not kept: the harness 
 Symbols: the page now uses U, so a new meaning scoped to "temperature" is needed (written to pc2-handover/work/sym-temperature-fix.json); until it is merged, content:check reports that one symbol error for this page.
 
 Checks: `npm run calc:test -- -k temperature`: 88 passed (with density-and-pressure: 134 passed). `npm run content:check`: for this page only the U symbol error that the fix file clears; no warnings. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

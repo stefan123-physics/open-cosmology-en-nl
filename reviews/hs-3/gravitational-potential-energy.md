@@ -95,3 +95,7 @@ All terms are introduced in earlier lessons or on this page:
 8. Not changed: the ramp example stays, because this lesson's point is naming the stored energy and comparing the ramp with lifting straight up; the staircase is already discussed in prose. Lesson 3.1's crate is a different set of numbers.
 Notes: added "while the spring is stretched" to the hanging-mass sentence; added `newtons-first-law` to `prerequisites` (the text cites lesson 2.2); added a one-line pointer "Lesson 3.4 gives forces with this property a name" after the path-independence paragraph (3.4 introduces "conservative force" and ½kx² fully; this lesson only previews them). No PhET added (3.4 uses Energy Skate Park).
 Checks: `pytest tests/calc -k gravitational-potential`: 44 passed; `npm run content:check`: 0 errors, no warning for this page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the flashcards (English and Dutch).

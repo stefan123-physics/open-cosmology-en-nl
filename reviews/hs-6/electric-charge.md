@@ -80,3 +80,7 @@ All recomputed independently with e = 1.6 × 10⁻¹⁹ C:
 Notes on quarks and symbols: no change needed, as the review says.
 
 Checks: `npm run calc:test -- -k electric-charge`: 18 passed. `npm run content:check`: 0 error(s); the page's only warnings are the five planned-but-unwritten High School prerequisites (shown as "coming").
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

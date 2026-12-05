@@ -94,3 +94,7 @@ Recomputed every number by hand/Python; `npm run calc:test -k hs-8 and mass-and-
 7. No change needed (relativistic momentum is left to university, as the leadsTo says).
 
 No symbol changes. Checks: `npm run calc:test -- -k mass-and-energy` all pass; `npm run content:check`: 0 errors, for this page only the planned-prerequisite warning (heat-and-specific-heat). Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

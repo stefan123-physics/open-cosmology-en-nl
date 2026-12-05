@@ -102,3 +102,7 @@ Every other formula citation was checked and is correct:
 - **Calcs:** the `sine-fourth-derivative` entry quotes `u^{(3)} = -\cos x,\quad u^{(4)} = \sin x` instead of text ending in a stray attribute.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

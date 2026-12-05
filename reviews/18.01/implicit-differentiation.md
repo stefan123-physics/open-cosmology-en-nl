@@ -88,3 +88,7 @@ All formula citations were checked against the PDF pages:
 - Info items: the branch ranges are kept (marked as standard choices in the text); f(f⁻¹(x)) = x is not added; the lecturer's slip about x → ∞ is not repeated.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

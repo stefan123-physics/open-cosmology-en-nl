@@ -78,3 +78,7 @@ No formula, definition or claim besides finding 1 was found that contradicts the
 - **Error 1:** the plot caption now says the curve bulges above its chord on the left half and dips slightly below it on the right, with the larger left shortfall making 0.775 an underestimate.
 - **Warning 2:** not fixed on this page. The shared `y-i` entry's spoken name "y initial" is right for the 8.01 pages that use it, and a spoken name belongs to the entry, not the meaning; changing it would need a site-wide decision (noted for the owner in the run log).
 - Info: the "wiggle" sentence now says a small piece has no inflection point; the parabola-area and brother formulas cite pp. 11–12 and pp. 7–8. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and quiz (English and Dutch).

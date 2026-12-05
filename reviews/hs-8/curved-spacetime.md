@@ -108,3 +108,7 @@ Info notes not acted on: black holes forward pointer and "metric" left as they a
 Extra: quiz 1 explanation now explains the distractor 2.2 x 10^-12 (height in centimetres), with calcs entry `quiz-200m-distractor-cm`.
 
 Checks: `npm run calc:test -- -k curved-spacetime`: 34 passed. `npm run content:check`: 0 error(s), no message for curved-spacetime. No em dashes on the page.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

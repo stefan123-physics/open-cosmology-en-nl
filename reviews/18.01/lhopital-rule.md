@@ -74,3 +74,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 
 - **Warning 1:** the f′(a)/g′(a) formula is now labelled "The rule from difference quotients", and the text says that it is the notes (p. 1) that call it the easy version, while the lecture's "Version 1" is the general f′/g′ form.
 - Info: the crutch expression is marked as reconstructed from the lecture's working; a sentence from p. 5 says that f′(a), f(a) and g(a) need not exist; the summary states p > 0. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, quiz and flashcards (English and Dutch).

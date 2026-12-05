@@ -96,3 +96,7 @@ The derivations themselves are correct: the regroupings for sine and cosine, the
 - Info items: "18.02 (multivariable calculus)"; the rectangle picture is located at notes PDF p. 4; the notes' start of the quotient-rule proof (PDF p. 5) is mentioned; the cosmology callout now says the expansion rate "starts from" these derivatives, with the chain rule of the next lecture; the 8.01 link now names the acceleration of circular motion and the chain rule.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the quiz and flashcards (English and Dutch).

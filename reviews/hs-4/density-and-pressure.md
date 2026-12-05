@@ -98,3 +98,7 @@ Arithmetic notes: added calcs entries `quiz-lake-atm` (3.46 atm, "about three an
 Not changed: the optional Pascal's principle note (coverage, info).
 
 Checks: `npm run calc:test -- -k density-and-pressure`: 45 passed. `npm run content:check`: no error or warning for this page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

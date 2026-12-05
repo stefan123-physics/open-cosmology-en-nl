@@ -93,3 +93,7 @@ Sources re-checked in the local Lecture 8 and Lecture 4 transcripts (pdftotext, 
 11. (info) Done: Lecture 19 why now "about 13.7 to 13.8 billion years".
 
 Checks: `npm run calc:test -- -k how-old-is-the-universe`: 35 passed. `npm run content:check`: 0 error(s), no warning for this page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

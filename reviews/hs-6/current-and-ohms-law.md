@@ -108,3 +108,7 @@ docs/siyavula-licences.tsv marks Siyavula Gr 10 17.2 (Current), 17.3 (Resistance
 - Calcs sources: Sec. 17.2 entries now mit Eq. (6.1.1); elementary-charge and bulb-electrons now reading1 Eq. (2.1.1) (MIT gives 1.602e-19 C, the page uses the block's 1.6e-19 C); the Sec. 11.2 entries now mit Eq. (6.2.6); lamp-model-low/high now mit Sec. 6.2, Fig. 6.2.2 and Eq. (6.2.11) (non-ohmic curve, resistivity grows with temperature; model is the page's own); lamp-ratios now mit Fig. 6.2.2; all reading3 entries now mit. The fact superconductor-record (Siyavula 17.3, -140 C) was deleted.
 - Text rephrased where it followed the ARR pages: the Franklin paragraph (conventional current now stated as in MIT Sec. 6.1); the definition of resistance ("measures how strongly it opposes a current"); the cause of resistance (the phone charger, white-hot filament and thick-leads examples of Siyavula 17.3 replaced by collisions and mean free path as in MIT Sec. 6.1, with a toaster/heater and house wiring as examples); the Ohm's law statement; the lamp paragraph (Siyavula 11.2's "room temperature to about 1000 C" removed, now based on MIT Eq. (6.2.11), resistivity grows with temperature); the superconductor sentence no longer names a record or the Siyavula text.
 - Checks: npm run calc:test -- -k current-and-ohms-law: 36 passed. npm run content:check: 0 error(s), no message for this page.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

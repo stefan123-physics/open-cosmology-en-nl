@@ -181,3 +181,6 @@ COUNTS: errors=0 warnings=1 info=6
 - **4 and 5 (info).** No change needed.
 - Checks: `content:check` 0 errors, `calc:test -k 18-01-problem-set-2` and `test:answers` pass. Status set to `reviewed`.
 
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

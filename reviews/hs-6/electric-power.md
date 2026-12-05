@@ -126,3 +126,7 @@ Siyavula Physical Sciences Grade 12, 5.5 Power may contain examples taken from O
 ## Source note (2026-11-21)
 
 Siyavula Gr 12 5.5 Power (listed above among the sources read) contains OpenStax material; the page itself and calcs/hs-6/electric-power.yaml no longer cite it (checked with grep on 2026-11-21, after the follow-up of 2026-11-20), so nothing changes.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

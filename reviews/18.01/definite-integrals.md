@@ -73,3 +73,7 @@ No errors found. Every formula matches its cited location:
 - **Warning 1:** the loan example now uses the page's own numbers, \$9000 per year at 4%: \$9180 with simple interest, about \$9182 compounded continuously (calcs and the `r` meaning updated).
 - **Warning 2:** the Archimedes remark is now kept inside the lecturer's view, with a bracket that Cavalieri and Fermat had the rule for xⁿ in the 1630s.
 - Info: the two easy examples cite transcript pp. 6–7 and say the notes do f(x) = x with a sum; the notes' monthly steps are mentioned; "grows by a factor of"; the `sum-of-squares-bounds` calcs entry now describes what it checks. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

@@ -78,3 +78,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 - **Warning 1:** the summary, the flashcard and Summary bullet 1 now say that N blocks on a table can lean past its edge by H_N half-lengths.
 - **Warning 2:** the Moon figure is now marked as the lecture's rough estimate, with the sharper estimate (S_N ≈ ln N + 0.577: about 1.5 × 10¹⁰ blocks, 4.5 × 10⁸ m) in the text and in calcs (`sharper-stack`, `sharper-n`); the 24 units are explained as 26 − 2.
 - Info: a bracket notes the transcript's "S_N < S_N + 1" slip; the sine series is credited to differentiating the cosine series, as the notes do. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

@@ -168,3 +168,7 @@ I solved the problems from the statements alone, with every `<Hint>`, `<Solution
 
 Checks: `pytest -k hs-4-practice` 133 passed; `npm run test:answers` 65 passed; content check 0 error(s), no message for this page. Status set to reviewed. The new 8(d) and 10(a), (b), (d) numbers were recomputed independently in the calcs file but have not had a second blind solve.
 - Second check of the changed parts (by the coordinator, 2026-11-21): 8(d) W = +45 J, Q = −18 J, ΔU = +27 J; 10(a) 3.375^(2/3) = 2.25, 290 × 2.25 = 652.5 → 653 K; 10(b) (3/2)(0.0020)(8.31)(362.5) = 9.04 J; 10(d) 60/2.725 = 22.02, z = 21.0. All agree with the page and calcs.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

@@ -108,3 +108,7 @@ Recomputed independently (Python); `npm run calc:test` passes, `content:check` 0
 Other info notes: quiz 3 explanation reworded away from Guth's phrasing ("So whenever a neutrino is made or absorbed, the weak force is at work."); `radiation-and-health` added to prerequisites.
 
 Checks: `npm run calc:test -- -k particles-and-forces`: 46 passed. `npm run content:check`: 0 error(s); the only warning for this page is the planned prerequisite kinetic-theory.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

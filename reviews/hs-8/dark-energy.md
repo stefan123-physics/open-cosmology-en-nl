@@ -113,3 +113,7 @@ Where this leads: added 8.286 lecture 19 (age-with-vacuum-energy; checked: its s
 Status set to reviewed.
 
 Checks: npm run calc:test -- -k dark-energy: 40 passed. npm run content:check: 0 error(s), no message for this page.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

@@ -123,3 +123,7 @@ COUNTS: errors=1 warnings=3 info=4
 5. Info items left as they are (number boxes take no listed mistakes in this run's pages; hint 3 of b1e is the last hint; the soap-film sentence is short and attributed).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints and answer choices (English and Dutch).

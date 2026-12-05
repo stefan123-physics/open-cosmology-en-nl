@@ -94,3 +94,7 @@ COUNTS: errors=0 warnings=1 info=3
 - Finding 1 (warning): fixed. Problem 4(b) now ends with "Type the estimate itself, not the exact drop." and Problem 4(c) says "Type the linear estimate, not the exact value of part (b)." The other three boxes now say how exact they are: Problem 2 asks for the exact value (`p2-const`), Problem 5(b) says the box wants the exact value (`p5-b`), and Problem 4(c) says the Mount Everest box wants its value within 1% (`p4-c-everest`). No number, tolerance or answer changed, so the calcs file is unchanged.
 - Findings 2 to 4 (info): no change needed.
 - Checks after the fixes: `content:check` 0 errors, `calc:test -k 18-01-problem-set-4` passed, `test:answers` passed. Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

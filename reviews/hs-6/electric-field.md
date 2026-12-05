@@ -89,3 +89,7 @@ All recomputed independently (Python):
 9. Handled on lesson 6.2 (coulombs-law), not on this page.
 
 Checks: `npm run calc:test -- -k electric-field`: 22 passed. `npm run content:check`: no errors and no new warnings for this page (only the "planned, coming" prerequisite warnings for Blocks 0 to 2); the remaining errors in the run belong to other Block 6 lessons still being written.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

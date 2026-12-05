@@ -82,3 +82,7 @@ All recomputed independently; `pytest -k position-time` on the calcs file: 27 pa
 5. Reworded to "Its slope (rise over run: how far the position changed, divided by how long that took)".
 Coverage note: added a paragraph on distance–time graphs (never going down) versus position–time graphs. Calcs note: `walk-distance` source `at` now says honestly that adding the legs follows lesson 1.1 and is not in 21.6. Secant slider note: not changed; `components/Plot.tsx` already uses the tangent slope when t₁ = t₂, and t₁ > t₂ still draws the right secant.
 Checks: `pytest -k position-time` 27 passed; `content:check` shows no error for this page.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the flashcards (English and Dutch).

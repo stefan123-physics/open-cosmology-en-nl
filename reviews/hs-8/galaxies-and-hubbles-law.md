@@ -104,3 +104,7 @@ Page numbers re-checked against the transcript PDF (pdftotext per page) and the 
 11. Fixed: `colours-of-stars` added to `prerequisites`.
 
 Checks: `npm run calc:test -- -k galaxies-and-hubbles-law` 44 passed; `npm run content:check` 0 error(s), no warning for this page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

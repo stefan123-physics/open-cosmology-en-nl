@@ -79,3 +79,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 
 - **Warning 1:** the 8.286 Lecture 16 "why" now says the integral "can be evaluated by integrating by parts".
 - Info: "Step 3" is marked as the previous lecture's step numbering; the sign correction is cited as pp. 11 and 12; the calcs entries `photon-integral` and `photon-term` say the numbers are the page's own. The other info items are left as they are. (The symbols check that failed during the review was a transient state of the working tree while another lesson was being committed; `content:check` passes for this page.)
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

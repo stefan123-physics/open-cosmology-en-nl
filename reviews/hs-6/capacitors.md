@@ -102,3 +102,7 @@ Recomputed independently:
 Notes (not findings): the read-aloud of Q²/(2C) is fine, no change. The read-aloud of "1 F = 1 C/V" ("1 F ... 1 coulombs per volt") is a unit rule in lib/speech.ts, not a page error; left for a change to lib/speech.ts outside this lesson.
 
 Checks: `npm run calc:test -- -k capacitors`: 51 passed. `npm run content:check`: no error for the page itself; the only capacitors error left is in data/symbols.json (x scoped to "capacitors", which no longer uses it), cleared once x loses this page; warnings only for the planned prerequisites "work" and "power" (other PC's block).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

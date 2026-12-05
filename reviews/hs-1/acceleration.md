@@ -85,3 +85,7 @@ All recomputed by hand; `calcs/hs-1/acceleration.yaml` has 27 entries, all passi
 4. No change (same physics, as noted).
 5. No change (numbers and direction differ from Siyavula's exercise).
 6. `car-kmh` and `car-a` now say in `at` that the 1/3.6 factor is from lesson 1.2 (Siyavula 21.3), not 21.4.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

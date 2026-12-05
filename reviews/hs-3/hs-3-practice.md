@@ -239,3 +239,7 @@ Citations changed:
 - calcs/hs-3/hs-3-practice.yaml: 3 entries mit "Work-energy theorem (ESCMD) …" → mit "Sec. 13.6, Eq. (13.6.1) …"; 6 entries reading4 → mit "Sec. 13.7, Eq. (13.7.2)" (problem) or "Sec. 13.7" (checks and numbers); every reading5 to reading15 renumbered as above.
 
 No problem, hint, solution, answer or number changed. `content:check` 0 errors; `pytest tests/calc -k "kinetic-energy or power or hs-3-practice"` passes.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

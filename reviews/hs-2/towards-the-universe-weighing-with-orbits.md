@@ -96,3 +96,7 @@ All recomputed independently (Python):
 7. Rewritten: "Lesson 2.12 found this rule for the planets round the Sun: the closest planet, Mercury, moves fastest, and the farthest, Neptune, slowest." The lesson is credited only for the rule.
 - Overlap note: quiz 3 replaced by a new question (same orbit radius, twice the period, so a quarter of the central mass: M ∝ 1/T²), with calcs entry `quiz-period-twice`. `G-school` origin changed from `later-data` to `mit` (it is the main source's value).
 - Checks: calc test 44 passed; `content:check` reports nothing for this page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

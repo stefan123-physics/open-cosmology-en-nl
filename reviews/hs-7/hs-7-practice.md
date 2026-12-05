@@ -136,3 +136,7 @@ Also: every unit written as plain text right after an inline number now sits in 
 New symbol E_5 (energy of level 5 of hydrogen): meaning in the scratch file sym-hs-7-practice-fix.json for the coordinator to apply to data/symbols.json.
 
 Checks: npm run calc:test -k hs-7: 524 passed. npm run test:answers: 65 passed. npm run content:check: no warnings for hs-7; one error for this page, the missing symbol E_5, which the sym fix file clears. The plain-unit scan of content/year-0/hs-7 finds nothing.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

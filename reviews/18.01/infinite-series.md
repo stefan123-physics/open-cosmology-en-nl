@@ -73,3 +73,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 - **Warning 1:** the a = 2 remark is now attributed to the lecturer and names the 2-adic numbers, without the "no negative numbers" phrasing.
 - **Warning 2:** the irrationality of Σ1/n³ is now dated (Apéry, 1978), with "recent" attributed to the 2006 lecture and notes.
 - Info: the integral-comparison formula no longer adds a lower bound to the formula itself (the text says the difference is positive); the p. 9 slip note moved next to the Σ1/n², Σ1/n³ sentences; the harmonic bound is stated for N ≥ 2; the `zeta3` calcs entry now cites transcript p. 9. The optional omissions are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, quiz and flashcards (English and Dutch).

@@ -109,3 +109,7 @@ Recomputed by hand and in Python; `npm run calc:test -- -k "dark-energy or infla
 9. (info) Calcs `speed-of-light` now cites the block constant (Block 6–8 value c = 3.00e8 m/s, as in lessons 7.x and 8.1) with origin page-own, not reading1.
 Licensing notes: worked example 1 now uses a factor of 10²² (73.1, so 74 doublings, 7.4 × 10⁻³⁶ s, still less than a billionth of a proton light-crossing time; worked example 2 follows: 2¹⁴⁸ = 3.6 × 10⁴⁴, |Ω − 1| = 2.8 × 10⁻⁴⁶), clearly different from the 8.286 inflation-overview example; calcs updated (the plot does not depend on it). The summary phrase repeating horizon-problem now reads "so no signal could ever have passed between them", and the ripples paragraph no longer repeats inflation-solutions ("feared it would give a universe without any lumps at all, and so nothing for galaxies to grow from").
 Checks: `npm run calc:test -- -k inflation`: 60 passed. `npm run content:check`: 0 error(s), no message for this page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the choices, an explanation and flashcard backs (English and Dutch).

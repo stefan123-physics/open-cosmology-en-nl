@@ -94,3 +94,7 @@ All recomputed independently (Python):
 7. (info) First graph's y-label is now "force on spring (N)", so F keeps one meaning (the spring's signed force).
 - Coverage, Young's modulus (warning, uncertain): left for the owner to check against the VWO syllabus; not added here. Elastic energy ½kx²: planned for Block 3 (lesson 3.4, conservation of energy, spring energy), which Block 5 relies on; not added to this page.
 - Where this leads (info): the callout now cites MIT 8.01SC Sec. 23.7 (added to reading1's location) for the roughly linear restoring force near a stable position, and the MIT 8.902 Lecture 17 notes (new reference `mit902`) for the acoustic oscillations; it also says the gravity was mostly that of dark matter. A second `leadsTo` entry points to 8.902 Lecture 17 (this site's Year V lesson "Ripples in the CMB: anisotropies and the acoustic peaks").
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

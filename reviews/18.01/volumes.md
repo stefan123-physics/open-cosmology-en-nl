@@ -86,3 +86,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 - **Warning 3:** a `volumes`-scoped meaning of ° as degrees Celsius is added.
 - **Warning 4:** the disk volume πx² dy = πy dy is now cited to the notes (pp. 1 and 3).
 - Info: the ball formula cites pp. 3–4 and the shells formula pp. 6–7; the units paradox cites notes p. 2; the "(8 − y)" note calls it a transcription slip; a sentence on washers (transcript p. 5) is added; `x` and `y` meanings no longer carry a unit. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and quiz (English and Dutch).

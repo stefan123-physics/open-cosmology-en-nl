@@ -87,3 +87,7 @@ All recomputed independently (c = 3.00 × 10⁸ m/s); `npm run calc:test -k …`
 Where this leads: the `why` now says the course "uses the relativity of simultaneity (lesson 8.1) to show why the two effects do not contradict each other", instead of "adds".
 
 Checks: `npm run calc:test -- -k time-dilation-and-length-contraction` 42 passed; `npm run content:check` 0 error(s), no message for this page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

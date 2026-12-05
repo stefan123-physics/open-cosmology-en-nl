@@ -98,3 +98,7 @@ All recomputed by hand:
 - Siyavula licences: all four Siyavula pages the lesson cites (Gr 10 15.2, 15.3, 15.4; Gr 12 11.2) are CCBY rows in docs/siyavula-licences.tsv.
 
 Checks: `npm run calc:test -- -k magnetic-fields-and-force`: 34 passed. `npm run content:check`: 0 error(s); for this page only the expected "planned but not written yet" prerequisite warnings (Blocks 1 to 3, other PC).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

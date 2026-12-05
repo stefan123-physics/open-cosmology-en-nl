@@ -101,3 +101,7 @@ All recomputed by hand; `npm run calc:test -- -k fields-from-currents`: 20 passe
 Calcs metadata note (origin: mit on oersted-year and ampere-years): origin marks "taken from a cited source" in the Block 5 and 6 calcs files (see the file header), so left as is.
 Siyavula licence: the only Siyavula URL cited (10-electromagnetism-02, 10.2 Magnetic field associated with a current) is a CCBY row in docs/siyavula-licences.tsv.
 Checks: npm run calc:test -- -k fields-from-currents: 22 passed. npm run content:check: 0 error(s), no warnings for this page.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

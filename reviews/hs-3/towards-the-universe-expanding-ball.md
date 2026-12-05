@@ -141,3 +141,7 @@ All recomputed by hand and with Python, independently of calcs:
 ## Change (2026-11-28, by Account A, from reader feedback)
 
 The sentence introducing $H$ now calls it the Hubble parameter (the same for every galaxy at a given moment, but changing as the universe expands) and its value today the Hubble constant. No number changed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the flashcards (English and Dutch).

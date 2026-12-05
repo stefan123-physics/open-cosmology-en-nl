@@ -94,3 +94,7 @@ All recomputed independently in Python (G = 6.674 × 10⁻¹¹, M = 5.9722 × 10
 6. The rocket sentence now reads "the energy the spacecraft itself must gain is the same (the fuel burns much more)".
 
 Checks: `pytest tests/calc -k escape-speed` 79 passed; `content:check` reports no error or warning for this page (its one error is in collisions.mdx, another lesson). Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the flashcards (English and Dutch).

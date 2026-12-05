@@ -71,3 +71,7 @@ Citation convention checked: transcript pages are PDF pages (the transcript has 
 - **Warning 1:** the page now gives the notes' rounding of ln t to 500 and their result ≈ 10¹⁹⁸, with 1.8 × 10¹⁹⁸ as the more precise value.
 - **Warning 2:** quiz 3's choice "0 and π" is replaced by "2 and 3".
 - Info: the discrete average cites p. 2; "the underpinning of all calculus" is now attributed to the fact that functions with the same derivative differ by a constant; the sin/cos slip bracket also mentions p. 3; the callout notes that 8.286's physical horizon distance is a(t) times ℓ_c; the `c` meaning is reworded. The other info items are left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, quiz and flashcards (English and Dutch).

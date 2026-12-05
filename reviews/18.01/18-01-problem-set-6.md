@@ -72,3 +72,7 @@ COUNTS: errors=0 warnings=0 info=4
 ## Resolution (2026-11-21, by the page author)
 
 No errors or warnings; the four info items need no change (the reviewer confirmed the Problem 5 slip note independently). Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

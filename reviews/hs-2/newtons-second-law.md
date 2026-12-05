@@ -100,3 +100,7 @@ I recomputed every number independently. All are correct:
 8. Quiz 3 now uses 30°: 40 cos 30° ≈ 34.6 N, a ≈ 6.9 m/s² (answer index 2); distractors 8.0 (whole force), 4.0 (sine), 0.14 (inverted). Calcs updated (new entry `quiz-sledge-component`).
 Info (origin labels): `g-standard` (NIST) and `g-moon` (NASA) now have `origin: later-data`.
 Info (Notes, optional a-against-F graph and the PhET crate check): not changed; the table shows the proportion, and the sim wording ("double the mass") is kept.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the quiz question and flashcards (English and Dutch).

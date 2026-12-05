@@ -58,3 +58,7 @@ No errors found. Every formula, citation, number, quiz answer and the cosmology 
 - **Warning 1:** the language note is rephrased in the page's own words ("'what is the maximum?' is answered by 1/e, not by e …").
 - **Warning 2:** now says the notes work two problems, the first set out in numbered steps, condensed here.
 - Info: "dip below 1 on the right" is now "cross the level 1 and come back"; θ now has a page-scoped meaning (the development angle). Other info notes left as they are.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

@@ -135,3 +135,7 @@ A later review (reviews/hs-6/hs-6-practice.md, finding 2) noted that the correct
 - p10-c: correct option moved from 1st to 3rd (answer 0 -> 2); the distractor "20 W/m²" became "20 W/m², half of what reaches the last filter" so the options are of similar length.
 
 Correct positions are now 2, 3, 4, 4, 3 (indices 1, 2, 3, 3, 2). No calcs entry refers to a choice index, so calcs/hs-5/hs-5-practice.yaml is unchanged. calc:test (-k hs-5-practice), test:answers and content:check pass with 0 errors.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

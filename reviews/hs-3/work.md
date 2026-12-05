@@ -84,3 +84,7 @@ Everything was recomputed independently (Python):
 5. Area section: "For an object moving forwards, area below the horizontal axis ... counts as negative work."
 Calcs info items: `ramp-angle` now computes θ = asin(0.5) = 30° directly; new entry `quiz-rope-divide` for the quiz 1 distractor "12 J". The quiz 5 "10 J" distractor stays described in a `where` only (cheap to add later, not a result). The MIT 13.4.14 citation for W = −μ_k F_N Δx was not added: 13.4.5 with the stated F_N = mg note is correct.
 Checks: `pytest tests/calc -k work` all pass; `content:check` reports no error for this page (the one error is in conservation-of-energy, a different lesson).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

@@ -95,3 +95,7 @@ CMB callout info: fixed, the promise about polarization is gone; it now says "Bl
 Only-earlier-terms info (inverse cosine in lesson 0.7): left for the writer of 0.7; no change here.
 
 Checks: `npm run calc:test -- -k polarization`: 36 passed. `npm run content:check`: 0 error(s); for this page only the two "planned but not written yet" prerequisite warnings (angles-and-trigonometry, introducing-vectors).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

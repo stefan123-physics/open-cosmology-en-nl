@@ -95,3 +95,7 @@ All checked against the prerequisites and block order:
 - Prerequisites: `inclined-planes` added (Only earlier terms note).
 - Callout: dark-matter claim now cites NASA's page (reference `nasa-dm`, "Dark Matter - NASA Science", https://science.nasa.gov/dark-matter/, fetched 2026-11-20, HTTP 200): Vera Rubin's 1970s observations of stars on the outer edges of spiral galaxies, stated in our own words and named by page title (no "according to NASA").
 - Checks: `pytest -k centripetal` 46 passed; `content:check` no error for this page. Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and a quiz question (English and Dutch).

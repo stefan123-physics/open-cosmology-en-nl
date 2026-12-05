@@ -85,3 +85,7 @@ COUNTS: errors=0 warnings=1 info=6
 6. Not added: the number box keeps no listed mistakes (optional).
 7. Done: the calcs `shown` string of p4-a-derivative now ends at \sec x.
 Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the mistake hints (English and Dutch).

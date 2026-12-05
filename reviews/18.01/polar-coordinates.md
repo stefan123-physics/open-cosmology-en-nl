@@ -78,3 +78,7 @@ No formula, definition or claim was found that contradicts the MIT source.
 
 - **Warning 1:** the notation sentence now shows the expression: the square of a derivative is written (dx/dt)², never with the square moved inside onto dx and dt; d²x/dt² is a different, legitimate notation.
 - Info: the r = a circle cites notes pp. 5–6; the off-centre circle now says the origin is reached at the ends of the range, θ = ±π/2. The other info items are left as they are (the ranges and numbering are consistent with the site's lecture numbers).
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary, quiz and flashcards (English and Dutch).

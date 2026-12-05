@@ -97,3 +97,7 @@ Recomputed independently; `pytest -k "heat-and-specific-heat or conduction-and-c
 - Coverage gap: added a paragraph on the heat capacity C of a calorimeter, Q = (C + mc)ΔT, and the worked example "A calorimeter that takes its share" (80 J/K cup, 37.3 °C, 38.8 °C without the cup), with calcs entries.
 - PhET: "cooler water" and "tick Energy Symbols" in Try it.
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary and flashcards (English and Dutch).

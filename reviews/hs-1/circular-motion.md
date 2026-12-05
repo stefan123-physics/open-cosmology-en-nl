@@ -101,3 +101,7 @@ Recomputed independently (Python):
 9. Callout now says "mainly the pull of everything inside the orbit". Also added the half-sentence from "Only earlier terms": the tangent is "a line here, not the tangent of an angle from lesson 0.7".
 
 Checks: `pytest tests/calc -k circular-motion` 161 passed; `npm run content:check` 0 errors, no warnings for this page.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).

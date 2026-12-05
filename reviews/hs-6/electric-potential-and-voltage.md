@@ -108,3 +108,7 @@ The main source, Siyavula Physical Sciences Grade 10, 17.1 "Potential difference
 - The only Siyavula URL left on the page is the 12.2 photoelectric effect section, a CCBY row.
 
 Checks: `npm run calc:test -- -k electric-potential-and-voltage` 31 passed; `npm run content:check` 0 error(s), the page has only the four "planned prerequisite" warnings. Status stays reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+- Plain maths put in $…$ in the summary (English and Dutch).
