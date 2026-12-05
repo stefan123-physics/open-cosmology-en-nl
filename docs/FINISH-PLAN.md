@@ -95,6 +95,12 @@ One window.
   - a new tool `npm run -s symbols:nl -- <course>` lists the meanings still to translate with their keys, as `glossary:nl` does.
 
 **2c. Translate, course by course, in reading order.**
+
+**Progress (Account B, 2026-12-05):** done, each with an independent review in `reviews-nl/symbols/<course>.md` (findings fixed): High School (hs-0 to hs-8), Year I (8.01, 18.01, 8.02, 18.02), Year II (8.03, 18.03, 8.033, 18.06, 8.04), Year III (8.044, 8.05, 8.06), Year IV 8.286, 8.07, 8.08, and `general.json`: about 19,600 of 25,992 meanings. **Left:** 8.09 (2,562), 8.902 (1,039), 8.962 (2,240), Ferreras (747). Method that worked: the briefs in docs/nl/SYMBOLS-BRIEFS.md (their rules are summed up in "Shared choices" below); one Opus translator per course, then one Opus reviewer who fixes through `--write`; about 0.5 % of the weekly limit per course.
+
+**Shared choices settled by the reviews** (use them for the rest; the reviews have the details): "the cosmology note" = "het kosmologiekader"; speed = "snelheid", "baansnelheid" only where the Dutch lesson of that page says it; weight = "zwaartekracht"; −GMm/r = "gravitatie-energie", mgh = "zwaarte-energie"; Hubble's law = "de wet van Hubble"; "bij t = 0"; rate of change = "de veranderingssnelheid", a 1/s decay or growth rate = "de vervalconstante" / "groeiconstante", spatial fall-off = "de afnameconstante", "tempo" only in "uitdijingstempo" and TERMEN's own "-tempo" rows; "het magnetisch veld" (never "magneetveld"); "de azimutale hoek" (never "azimuthoek"); "vierdemachts-" (never "kwartisch"); "de elektrische / magnetische veldconstante"; "Gausseenheden"; quiz distractor = "een verkeerd antwoord in de quiz"; "zonder pijl zijn grootte" for a vector letter written alone; kick = "de tik"; "Dirachaakjes"; "de linker / rechter singuliere vector"; target = "trefplaat" (8.04, 8.044) or "doelwit" (8.033, 8.06); statistics rms = "de wortel uit het gemiddelde kwadraat (rms)", AC rms = "effectief (rms)".
+
+**Found and fixed on the way:** five 8.03 English meanings had been cut off at a "|" (lambda, psi, Gamma, I-1-loop, I-2-loop), restored; Dutch read-aloud fell back to "t index i" for t_i: `pageSpoken(page, "nl")` now puts the English per-page spoken name into Dutch ("t begin"), and the "In woorden" panels pass the language.
 1. High School.
 2. Year I (8.01, 18.01, 8.02, 18.02).
 3. Year II.
