@@ -870,6 +870,7 @@ The owner decided 1 to 6 and 17 on 2026-11-30. Claude (Account B) settled the re
 | singular value decomposition | de singulierewaardenontbinding | ? spelling ook: singuliere-waardenontbinding; afkorting SVD wordt ook gebruikt | `singular-value-decomposition` |
 | SVD | SVD (singulierewaardenontbinding) |  | `svd` |
 | singular value | de singuliere waarde |  | `singular-value` |
+| left / right singular vector | de linker / rechter singuliere vector | as linkernulruimte, linkerinverse (symbol review 18.06, 2026-12-05) | `singular-vector` |
 | standard basis | de standaardbasis |  | `standard-basis` |
 | thresholding | het afkappen | ? ook: het drempelen | `thresholding` |
 | vector space | de vectorruimte |  | `vector-space` |
