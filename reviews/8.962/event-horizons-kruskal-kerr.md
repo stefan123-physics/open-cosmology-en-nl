@@ -72,3 +72,15 @@ All recomputed independently:
 5. Info: Reissner–Nordström units note now says Hughes's spoken q²/r² uses q = √G Q; the dt/dr bracket now says "the transcript says". The no-hair assumptions are left as stated.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Summary: "$r = 2GM$" (three times), "$\sqrt{1 - 2GM/r}$" and "$r = 0$".
+- Flashcard 1 front: "Redshift from a static emitter at $r$" (the card's stored schedule resets once; accepted).
+- Formula label: "Radial light in $(v, r)$".
+- calcs/8.962/event-horizons-kruskal-kerr.yaml: the `where:` line of `ef-outgoing` names the label as "Radial light in $(v, r)$"; no `shown:` line needed a change.
+- Summary, sentence 1: "Light sent out by a static emitter near $r = 2GM$ reaches distant observers with its energy multiplied by $\sqrt{1 - 2GM/r}$" (was "Light sent out from near $r = 2GM$ … with its energy reduced by …": "reduced by" read as a subtraction, and the factor holds for a static emitter; Dutch review finding 1).
+- Section "Eddington–Finkelstein coordinates": "At $r = 2GM$ only an outgoing light ray stays on the surface, and every timelike path already moves to smaller $r$" (was "the best one can do is skim along the surface at nearly the speed of light", which suggested a massive body can travel along $r = 2GM$; Dutch review finding 2).
+- Summary bullet 1: "Light from a static emitter at $r$ arrives far away with its energy multiplied by $\sqrt{1 - 2GM/r}$" (was "is redshifted by $\sqrt{1 - 2GM/r}$ as seen far away"; the redshift factor $1 + z$ is the inverse; Dutch review finding 3).
+- calcs: no `shown:` or `where:` line quotes these sentences; every `shown:` string still occurs exactly once on the page.

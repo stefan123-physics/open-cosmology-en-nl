@@ -1,0 +1,211 @@
+---
+translatedFrom: "1f04c9fac828"
+status: reviewed
+title: "Sterren met constante dichtheid, de limiet van Buchdahl en de raadsels van de Schwarzschildruimtetijd"
+summary: "Een ster met constante dichtheid is exact op te lossen, en haar centrale druk (central pressure) wordt oneindig zodra $GM/r_\\star$ de waarde $4/9$ bereikt: geen statische ster kan kleiner zijn dan $9/4$ van $GM/c^2$ (Buchdahl). Echte sterren hebben een toestandsvergelijking (equation of state) nodig; neutronensterren (neutron stars) zijn koud, en een polytroop (polytrope), geschreven in termen van de rustmassadichtheid (rest-mass density), geeft een bruikbaar model met $\\rho = \\rho_0 + P/(\\Gamma - 1)$. Daarna bekijkt Hughes de Schwarzschildruimtetijd (Schwarzschild spacetime) helemaal zonder ster: overal vacuüm (vacuum) en toch met massa, een krommingsinvariant (curvature invariant) die eindig is bij $r = 2GM$ maar oneindig bij $r = 0$, en een vallend lichaam dat het centrum in een eindige eigentijd (proper time) bereikt, maar in de Schwarzschildtijd (Schwarzschild time) nooit $r = 2GM$ passeert."
+quiz:
+  - question: "Wat is volgens de stelling van Buchdahl de kleinste oppervlaktestraal die een stabiele, statische ster van 1,4 zonsmassa's kan hebben? ($GM_\\odot/c^2 = 1477$ m)"
+    choices: ["$2GM/c^2 = 4.14$ km", "$9GM/(4c^2) = 4.65$ km", "$3GM/c^2 = 6.20$ km", "Er is geen grens"]
+    explanation: "$GM/c^2 = 1.4 \\times 1477 = 2068$ m, en $9/4$ daarvan is 4,65 km, iets buiten de $2GM/c^2$ van een zwart gat met dezelfde massa."
+  - question: "Een polytroop heeft $P = K\\rho_0^\\Gamma$, met $\\rho_0$ de rustmassadichtheid. Wat is de energiedichtheid $\\rho$ die in de TOV-vergelijkingen staat?"
+    choices: ["$\\rho = \\rho_0$", "$\\rho = \\rho_0 + P/(\\Gamma - 1)$", "$\\rho = \\rho_0 - P/(\\Gamma - 1)$", "$\\rho = \\Gamma\\rho_0$"]
+    explanation: "De eerste hoofdwet telt de compressiearbeid op bij de rustenergie; de integratieconstante wordt bepaald door $\\rho \\to \\rho_0$ als $P \\to 0$."
+  - question: "De Kretschmannscalar van de Schwarzschildruimtetijd is $I = 48G^2M^2/r^6$. Wat zegt hij over $r = 2GM$?"
+    choices: ["De kromming is daar oneindig", "Daar gebeurt niets bijzonders: $I$ is eindig en glad, dus elk probleem bij $r = 2GM$ komt van de coördinaten", "De ruimtetijd houdt daar op", "Daar wordt $I$ nul"]
+    explanation: "$I(2GM) = 3/(4G^4M^4)$ is eindig. Alleen $r = 0$, waar $I$ oneindig wordt, is een echte krommingssingulariteit."
+  - question: "Een steen wordt vanuit rust losgelaten bij $r_0 = 10GM$. Welke bewering klopt?"
+    choices: ["Volgens zijn eigen klok bereikt hij $r = 2GM$ nooit", "Zijn eigen klok geeft een eindige tijd aan bij het bereiken van $r = 0$, terwijl de Schwarzschildtijd $t$ naar oneindig gaat als hij $r = 2GM$ nadert", "Beide klokken geven oneindige tijden", "Beide klokken geven dezelfde eindige tijd"]
+    explanation: "De eigentijd tot het centrum is $\\pi\\sqrt{r_0^3/8GM} \\approx 35\\,GM$; de coördinatentijd bevat een logaritme die oneindig wordt bij $r = 2GM$."
+flashcards:
+  - front: "Stelling van Buchdahl"
+    back: "Geen stabiele, statische, bolvormige vloeistofster heeft een oppervlaktestraal kleiner dan $9GM/(4c^2)$. Bij constante dichtheid wordt de centrale druk precies bij $GM/r_\\star = 4/9$ oneindig."
+  - front: "Ster met constante dichtheid: druk"
+    back: "$\\dfrac{\\rho + P}{\\rho + 3P} = \\dfrac{\\rho + P_c}{\\rho + 3P_c}\\,\\dfrac{1}{\\sqrt{1 - 8\\pi G\\rho r^2/3}}$"
+  - front: "Polytroop in de algemene relativiteitstheorie"
+    back: "$P = K\\rho_0^\\Gamma$ in termen van de rustmassadichtheid $\\rho_0$; de energiedichtheid is $\\rho = \\rho_0 + P/(\\Gamma - 1)$."
+  - front: "Kretschmannscalar van de Schwarzschildmetriek"
+    back: "$I = R_{\\alpha\\beta\\gamma\\delta}R^{\\alpha\\beta\\gamma\\delta} = 48G^2M^2/r^6$: eindig bij $r = 2GM$, oneindig bij $r = 0$. $\\sqrt I$ is een maat voor de sterkte van de getijden."
+  - front: "Schwarzschildtijd $t$"
+    back: "De tijd van verre waarnemers (klokken ver weg, gesynchroniseerd volgens Einstein). Een vallend lichaam bereikt $r = 2GM$ nooit in $t$, maar bereikt $r = 0$ in een eindige eigentijd."
+leadsTo:
+  - "Licht in de Schwarzschildruimtetijd, coördinaten die $r = 2GM$ overschrijden, en de waarnemingshorizon van een zwart gat."
+---
+
+College 21 rondt de sterren af en begint daarna aan zwarte gaten (black holes). Het herhaalt de TOV-vergelijkingen (TOV equations) uit [college 20](/courses/8-962/schwarzschild-birkhoff-tov), lost ze op voor een geïdealiseerde ster, legt uit hoe echte sterren worden gemodelleerd, en vraagt daarna wat de Schwarzschildmetriek (Schwarzschild metric) betekent als er helemaal geen ster is. Net als eerder is $c = 1$, behalve waar getallen in SI-eenheden worden gegeven, en is de signatuur (signature) $(-,+,+,+)$.
+
+## Terugblik en recept
+
+In de ster is $ds^2 = -e^{2\Phi}dt^2 + dr^2/(1 - 2Gm(r)/r) + r^2(d\theta^2 + \sin^2\theta\,d\phi^2)$, waarbij $\rho(r)$ en $P(r)$ nul zijn voorbij het oppervlak (surface) $r_\star$. De massafunctie (mass function), de potentiaal (potential) en het relativistische hydrostatische evenwicht (relativistic hydrostatic equilibrium), samen de TOV-vergelijkingen, bepalen het inwendige (interior); buiten de ster geldt $e^{2\Phi} = 1 - 2GM/r$ met $M = m(r_\star)$. De integraal voor $m$ loopt niet over het eigenvolume (proper volume), wat een grotere massa zou geven; het verschil is een maat voor de binding (transcript, pagina's 1–2). Het oplossen gaat zo: kies een toestandsvergelijking en een centrale dichtheid (central density), integreer naar buiten tot $P = 0$, wat het oppervlak is, en pas de constante in $\Phi$ aan om aan te sluiten op het uitwendige (exterior).
+
+## De ster met constante dichtheid
+
+Neem, als onrealistisch maar leerzaam geval, $\rho$ constant. Zulke materie is helemaal niet samen te drukken: ze is oneindig stijf (stiff), met een oneindige geluidssnelheid (speed of sound), $c_s^2 = dP/d\rho \to \infty$, en dat verbiedt de causaliteit (causality). Toch wordt de massafunctie triviaal (pagina's 2–3):
+
+<Formula label="Massafunctie van een homogene ster" tex="m(r) = \frac{4\pi}{3}\rho\,r^3 \ \ (r \le r_\star), \qquad M = \frac{4\pi}{3}\rho\,r_\star^3" cite="reading1" at="transcript p. 3" />
+
+[Het transcript geeft de geluidssnelheid als $dP/d\rho$; dat is haar kwadraat, $c_s^2 = dP/d\rho$.] Als je dit invult in het hydrostatisch evenwicht en de gemeenschappelijke factoren wegdeelt, blijft over
+
+<Formula label="TOV voor constante dichtheid" tex="\frac{dP}{dr} = -\frac{4\pi G}{3}\,r\,\frac{(\rho + P)(\rho + 3P)}{1 - 8\pi G\rho r^2/3}" cite="reading1" at="transcript p. 3" />
+
+Hier "spannen de natuur en de analyse samen en gebeurt er een wonder", in de woorden van Hughes: de vergelijking is exact te integreren. Als je $1/[(\rho + P)(\rho + 3P)]$ met breuksplitsing (partial fractions) uit elkaar haalt, krijg je, met $P_c$ de centrale druk,
+
+<Formula label="Drukprofiel van een homogene ster" tex="\frac{\rho + P}{\rho + 3P} = \frac{\rho + P_c}{\rho + 3P_c}\,\frac{1}{\sqrt{1 - 8\pi G\rho r^2/3}}" cite="reading1" at="transcript p. 3" />
+
+(Hughes schrijft de oplossing uit voor $P(r)$; deze gelijkwaardige vorm leest makkelijker.) Het oppervlak ligt waar $P = 0$, waar het linkerlid gelijk is aan 1, dus bij een gekozen dichtheid bepaalt de centrale druk de straal en omgekeerd: een familie met één parameter (one-parameter family). Met $8\pi G\rho r_\star^2/3 = 2GM/r_\star$ wordt de voorwaarde aan het oppervlak $(\rho + P_c)/(\rho + 3P_c) = \sqrt{1 - 2GM/r_\star}$, dus
+
+<Formula label="Centrale druk en straal" tex="P_c = \rho\,\frac{1 - \sqrt{1 - 2GM/r_\star}}{3\sqrt{1 - 2GM/r_\star} - 1}" cite="reading1" at="transcript pp. 3–4" />
+
+## De limiet van Buchdahl
+
+De centrale druk wordt oneindig als de noemer nul wordt:
+
+<Formula label="Maximale compactheid" tex="3\sqrt{1 - \frac{2GM}{r_\star}} = 1 \quad\Longrightarrow\quad \frac{GM}{r_\star} = \frac{4}{9}, \qquad r_\star > \frac{9}{4}\,GM" cite="reading1" at="transcript p. 4" />
+
+Zelfs de stijfste vloeistof (fluid) die denkbaar is, stijver dan de natuurkunde toestaat, kan dus niet worden gedragen als ze compacter is dan dat: het centrum zou een oneindige druk nodig hebben. Elke echte vloeistof doet het slechter. Precies geformuleerd is dit de **stelling van Buchdahl** (Buchdahl's theorem): geen stabiele, statische, bolvormige vloeistofconfiguratie heeft een oppervlaktestraal (areal radius) kleiner dan $9GM/(4c^2)$ (met $c$ weer ingevoerd). De stelling geldt algemeen, onder milde aannames (een isotrope vloeistof waarvan de dichtheid naar buiten toe niet toeneemt, en een druk die nergens singulier is); Hughes verwijst voor het bewijs naar paragraaf 11.6 van het leerboek van Weinberg (pagina's 4–5).
+
+Wat als je een ster bouwt met een straal van bijvoorbeeld $10GM/(4c^2)$ en die samendrukt? Het woord waar het om gaat is **stabiel** (stable). De hele analyse ging uit van een statische ster en ruimtetijd; als de ster voorbij de limiet wordt samengedrukt, kan ze niet statisch blijven. Ze stort ineen, en de ruimtetijd wordt iets anders, een onderwerp voor latere colleges (pagina 5).
+
+<Plot
+  variable="x"
+  domain={[0, 1]}
+  range={[0, 6]}
+  xLabel="r / r⋆"
+  yLabel="P / ρ"
+  curves={[
+    { expr: "(sqrt(1 - 2*C*x^2) - sqrt(1 - 2*C))/(3*sqrt(1 - 2*C) - sqrt(1 - 2*C*x^2))", label: "GM/r⋆ = C (schuifregelaar)" },
+    { expr: "(sqrt(1 - 0.2*x^2) - sqrt(0.8))/(3*sqrt(0.8) - sqrt(1 - 0.2*x^2))", label: "GM/r⋆ = 0,1", dash: true }
+  ]}
+  params={{ C: { value: 0.3, min: 0.05, max: 0.43, step: 0.01, label: "C" } }}
+  caption="Druk in een ster met constante dichtheid, berekend uit de exacte oplossing, voor de compactheid (compactness) $C = GM/r_\star$. Bij $C = 0.1$ is de centrale druk slechts $0.063\rho$; bij $C = 0.3$ is ze $0.41\rho$; als $C$ naar $4/9 = 0.444$ gaat, groeit ze onbegrensd ($16.7\rho$ al bij $C = 0.44$)."
+/>
+
+<WorkedExample title="Hoe klein kan een neutronenster zijn?">
+<Problem>
+Bepaal met $GM_\odot/c^2 = 1477$ m de minimale straal van Buchdahl voor sterren van 1,4 en 2,0 zonsmassa's (solar masses), en vergelijk die met $2GM/c^2$.
+</Problem>
+<Step title="1,4 zonsmassa's">
+$GM/c^2 = 2068$ m, dus $r_\star > 9/4 \times 2068 = 4653$ m $\approx 4.65$ km, tegenover $2GM/c^2 = 4.14$ km.
+</Step>
+<Step title="2,0 zonsmassa's">
+$GM/c^2 = 2954$ m, dus $r_\star > 6.65$ km, tegenover $5.91$ km.
+</Step>
+<Step title="Het resultaat interpreteren">
+Als latere ontwikkeling (röntgentijdmetingen en metingen van zwaartekrachtgolven sinds 2017) blijken neutronensterren van deze massa's stralen van ruwweg 11 tot 13 km te hebben, twee tot drie keer de grens bij 1,4 zonsmassa's en tot twee keer de grens bij 2,0 zonsmassa's: echte kernmaterie (nuclear matter) is veel zachter dan de onsamendrukbare vloeistof (incompressible fluid). De limiet van Buchdahl ligt slechts 12,5% buiten $2GM/c^2$, omdat $9/4 = 1.125 \times 2$.
+</Step>
+</WorkedExample>
+
+## Echte sterren: koude toestandsvergelijkingen
+
+Bij echte sterren hangt $P$ af van $\rho$, en in het algemeen ook van de entropie (entropy) $s$: de eerste hoofdwet (first law), met de term $T\,ds$ erbij, mengt ze. Voor de sterren waarin de algemene relativiteitstheorie (general relativity) ertoe doet, vooral **neutronensterren**, is de vloeistof koud genoeg om die term weg te laten (pagina's 5–6). "Koud" vraagt om een schaal. De vloeistof bestaat uit fermionen (fermions), dus de schaal is de **Fermitemperatuur** (Fermi temperature), de Fermi-energie (Fermi energy) gedeeld door de constante van Boltzmann (Boltzmann's constant):
+
+<Formula label="Fermitemperatuur" tex="T_F = \frac{E_F}{k_B}" cite="reading1" at="transcript p. 6" />
+
+Hughes schat $T_F$ voor materie in neutronensterren op ongeveer $10^{13}$ K (een Fermi-energie van tientallen tot een paar honderd MeV geeft eerder $10^{12}$ K), terwijl waargenomen neutronensterren een temperatuur van $10^6$ tot $10^9$ K hebben, $10^4$ tot $10^7$ keer zo laag. Zelfs bij een miljard kelvin zijn ze koud, dus gelden **koude toestandsvergelijkingen** (cold equations of state), met alleen $P(\rho)$. Kernfysici berekenen die uit QCD en effectieve veldentheorieën (effective field theories); het resultaat is zelden een formule, vaker een tabel van de druk tegen de dichtheid, waarin je tussen de waarden moet interpoleren (pagina's 6–7).
+
+## Polytropen en de rustmassadichtheid
+
+Voor tests en onderwijs gebruik je een zuivere machtswet (power law), een **polytroop**:
+
+<Formula label="Polytroop" tex="P = K\rho_0^{\Gamma}" cite="reading1" at="transcript p. 7" />
+
+met constanten $K$ en $\Gamma$. Hughes wijst hier op een valkuil (belangrijk voor het huiswerk): $\rho_0$ is de **rustmassadichtheid**, niet de energiedichtheid (energy density) $\rho$ in de TOV-vergelijkingen. Druk een emmer nucleaire vloeistof samen, en de dichtheid ervan stijgt om twee redenen: dezelfde deeltjes nemen minder volume in, en de arbeid die tegen de druk in wordt verricht, voegt energie toe. Alle energie wekt zwaartekracht op, dus de TOV-vergelijkingen hebben $\rho$ nodig, terwijl de kernfysica van nature $P(\rho_0)$ geeft.
+
+De omrekening gebruikt de eerste hoofdwet, $dU = -P\,dV$, per deeltje met rustmassa $m_\text{rest}$. De energie per deeltje is $m_\text{rest}\,\rho/\rho_0$ en het volume per deeltje is $m_\text{rest}/\rho_0$, dus
+
+<Formula label="Eerste hoofdwet per deeltje" tex="d\!\left(\frac{\rho}{\rho_0}\right) = -P\,d\!\left(\frac{1}{\rho_0}\right) = K\rho_0^{\Gamma - 2}\,d\rho_0" cite="reading1" at="transcript p. 8" />
+
+Integreren geeft $\rho/\rho_0 = K\rho_0^{\Gamma - 1}/(\Gamma - 1) + C$, dat wil zeggen $\rho = C\rho_0 + P/(\Gamma - 1)$ (de constante wordt met $\rho_0$ vermenigvuldigd; Hughes zegt "plus een constante"). Als de druk nul wordt, moet de energiedichtheid gelijk worden aan de rustmassadichtheid, dus $C = 1$:
+
+<Formula label="Energiedichtheid van een polytroop" tex="\rho = \rho_0 + \frac{P}{\Gamma - 1}" cite="reading1" at="transcript pp. 8–9" />
+
+[Hughes komt op dit resultaat uit, maar zegt in het college dat hij één tussenstap uit zijn aantekeningen niet kan reconstrueren; de stap hierboven, $P = K\rho_0^\Gamma$ invullen vóór het integreren, is van ons.]
+
+## Een stermodel bouwen
+
+Het recept voor de opgavenset (pagina's 9–10):
+
+1. Kies, bij de gegeven toestandsvergelijking, $\rho_0$ bij $r = 0$; dat geeft daar $\rho$ en $P$. Neem $m(0) = 0$ (met enige zorg in het centrum).
+2. Integreer de vergelijkingen voor $P$ en $m$ numeriek naar buiten; analytische oplossingen zijn, merkt Hughes op, meestal juist de onfysische. Integreer ook $d\Phi/dr$, vanuit een voorlopige startwaarde $\Phi(0) = 0$.
+3. Waar $P = 0$ heb je het oppervlak $r_\star$ bereikt, met massa $M = m(r_\star)$. Vlak daarbij is de drukgradiënt (pressure gradient) steil en kan de integrator met een foutmelding stoppen; tegen die tijd is het antwoord doorgaans tot op een miljoenste nauwkeurig.
+4. Volgens de stelling van Birkhoff (Birkhoff's theorem) heeft het uitwendige de Schwarzschildmetriek, dus $\Phi(r_\star) = \tfrac12\ln(1 - 2GM/r_\star)$. Verschuif de voorlopige $\Phi$ met een constante zodat hij daarop aansluit.
+
+## Overal Schwarzschild: vacuüm met massa
+
+Nu een zijpad: stel dat de Schwarzschildvorm voor **alle** $r$ geldt, zonder ster. De Einsteintensor (Einstein tensor) van deze metriek is identiek nul, dus overal is $T_{\mu\nu} = 0$, en toch vallen radiale geodeten (radial geodesics) ver weg alsof ze naar een massa $M$ toe vallen. Overal niets, en dat niets heeft massa $M$ (pagina 11).
+
+De elektrostatica (electrostatics) kent dezelfde puzzel. Het veld van een puntlading (point charge) is
+
+<Formula label="Veld van een puntlading" tex="\vec E = \frac{q\,\vec r}{r^3}, \qquad \nabla\cdot\vec E = 0 \ \ (r \neq 0)" cite="reading1" at="transcript p. 11" />
+
+nergens een ladingsdichtheid (charge density), en toch een totale lading $q$: de lading zit in een singulier punt, $r = 0$ (in de taal van 8.07 een deltafunctie). De Schwarzschildmetriek doet iets vergelijkbaars voor de zwaartekracht, en omdat de zwaartekracht niet-lineair is, kan wat er bij $r = 0$ gebeurt "echt raar" zijn (pagina's 11–12).
+
+## Welke stralen zijn singulier?
+
+De metriek zelf gedraagt zich slecht bij $r = 0$ en bij $r = 2GM$, waar $g_{tt}$ nul wordt en $g_{rr}$ oneindig groot. Maar de gelineariseerde zwaartekracht (linearised gravity) leerde dat coördinaten kunnen misleiden. Om bij de fysica te komen bouw je een **invariant** van de kromming. De Riccitensor (Ricci tensor) is hier nul, dus gebruik je de Riemanntensor (Riemann tensor), gecontraheerd met zichzelf: de **Kretschmannscalar** (Kretschmann scalar),
+
+<Formula label="Kretschmannscalar van de Schwarzschildruimtetijd" tex="I = R_{\alpha\beta\gamma\delta}R^{\alpha\beta\gamma\delta} = \frac{48\,G^2M^2}{r^6}" cite="reading1" at="transcript pp. 12–13" />
+
+Ruwweg meet $\sqrt I$ de getijdenkrachten (tidal forces), een invariante versie van wat de vergelijking van de geodetische deviatie (geodesic-deviation equation) zegt. Bij $r = 2GM$ gebeurt er niets: $I$ verandert glad als $r$ van $2.001GM$ naar $1.999GM$ gaat. Bij $r = 0$ wordt hij oneindig: de getijdenkrachten worden oneindig. Dus $r = 0$ is een echte singulariteit (singularity); voor $r = 2GM$ is een andere verklaring nodig (pagina 13).
+
+<WorkedExample title="Getijden bij $r = 2GM$">
+<Problem>
+Schat de getijdenschaal $c^2\sqrt I = \sqrt{48}\,GM/r^3$ bij $r = 2GM/c^2$ voor een zwart gat van 10 zonsmassa's en voor een van $4\times10^6$ zonsmassa's (zoals dat in het centrum van onze Melkweg). Gebruik $GM_\odot = 1.327\times10^{20}$ m³/s².
+</Problem>
+<Step title="10 zonsmassa's">
+$r = 2GM/c^2 = 29.5$ km, en $\sqrt{48}\,GM/r^3 = 3.6\times10^8$ s⁻². Over een lichaam van 2 m is dat een verschil in versnelling van enkele keren $10^8$ m/s²: dodelijk, lang vóór $r = 0$.
+</Step>
+<Step title="Vier miljoen zonsmassa's">
+$r = 1.18\times10^{10}$ m en $\sqrt{48}\,GM/r^3 = 2.2\times10^{-3}$ s⁻²: over 2 m een paar millimeter per seconde in het kwadraat, onmerkbaar.
+</Step>
+<Step title="De schaling">
+Bij $r = 2GM$ is $\sqrt I \propto M/M^3 = 1/M^2$: hoe groter het zwarte gat, hoe zachter de getijden bij die straal, en tussen deze twee scheelt dat een factor $(4\times10^5)^2 = 1.6\times10^{11}$. Lokaal is er niets wat $r = 2GM$ markeert.
+</Step>
+</WorkedExample>
+
+## Een coördinaatsingulariteit
+
+Teken een cirkel met oppervlaktestraal $r$ in het equatorvlak (equatorial plane) en laat hem in de Schwarzschildtijd vooruit bewegen, zodat hij een buis in de ruimtetijd beschrijft. De eigenoppervlakte (proper area) van die buis is
+
+<Formula label="Oppervlakte van de wereldbuis" tex="A = \int_{t_1}^{t_2}\!\!\int_0^{2\pi}\sqrt{-g_{tt}\,g_{\phi\phi}}\;d\phi\,dt = 2\pi r\sqrt{1 - \frac{2GM}{r}}\;\Delta t" cite="reading1" at="transcript pp. 13–14" />
+
+[In het equatorvlak is $g_{\phi\phi} = r^2$; het transcript zegt "gewoon $r$" en bedoelt daarmee $\sqrt{g_{\phi\phi}}$, en noemt $g_{tt}$ op dezelfde manier "de wortel uit $1 - 2GM/r$", waarmee $\sqrt{-g_{tt}}$ bedoeld is.] Als $r \to 2GM$ gaat de oppervlakte naar nul, en daarbinnen heeft de integraal geen betekenis, terwijl je zo'n buis toch gewoon kunt tekenen. De tijdcoördinaat (time coordinate) is de boosdoener: dit is een **coördinaatsingulariteit** (coordinate singularity). De analogie van Hughes is een wereldkaart, getekend op een rechthoek van $\theta$ en $\phi$: de boven- en onderrand zijn in werkelijkheid elk één punt, de polen, en de tekening smeert ze uit (zoals platte kaarten Groenland opblazen). Op dezelfde manier zal blijken dat alle waarden van $t$ op één enkel boloppervlak bij $r = 2GM$ worden afgebeeld (pagina's 14–15).
+
+## Naar binnen vallen: twee klokken
+
+Laat een steen vanuit rust vallen bij een $r_0$ die niet in het zwakke veld (weak field) ligt, zeg $r_0 = 4GM$, en volg hem met twee begrippen van tijd (pagina's 15–16). Volgens zijn eigen klok schrijf je de oplossing het eenvoudigst als een cycloïde (cycloid), met een parameter $\eta$ die loopt van $0$ bij het loslaten tot $\pi$ in het centrum:
+
+<Formula label="Radiale val in eigentijd" tex="r = \frac{r_0}{2}\left(1 + \cos\eta\right), \qquad \tau = \sqrt{\frac{r_0^3}{8GM}}\left(\eta + \sin\eta\right)" cite="mtw" at="section 25.5 (standard result; Hughes writes τ as a function of r on the board, transcript pp. 15–16)" />
+
+Hij bereikt $r = 0$ na de eindige eigentijd $\pi\sqrt{r_0^3/8GM}$, terwijl de getijdenkrachten onderweg oneindig worden. (8.286 kwam dit resultaat tegen in [In een zwart gat vallen](/courses/8-286/falling-into-a-black-hole).) In de Schwarzschildtijd is de uitdrukking langer, en bevat ze een logaritme,
+
+<Formula label="Radiale val in Schwarzschildtijd" tex="\frac{t}{2GM} = \ln\left|\frac{\sqrt{r_0/2GM - 1} + \tan(\eta/2)}{\sqrt{r_0/2GM - 1} - \tan(\eta/2)}\right| + \sqrt{\frac{r_0}{2GM} - 1}\left[\eta + \frac{r_0}{4GM}\left(\eta + \sin\eta\right)\right]" cite="mtw" at="section 25.5 (standard result, used to check the statement on transcript p. 16)" />
+
+en die logaritme wordt oneindig als $\tan(\eta/2) = \sqrt{r_0/2GM - 1}$, precies waar $r = 2GM$. Dus $r$ nadert $2GM$ pas in de limiet $t \to \infty$.
+
+<Plot
+  variable="x"
+  domain={[0, 60]}
+  range={[0, 10]}
+  xLabel="tijd (eenheden van GM)"
+  yLabel="r (eenheden van GM)"
+  curves={[
+    { x: "sqrt(125)*(s + sin(s))", y: "5*(1 + cos(s))", range: [0, 3.1416], label: "eigentijd τ" },
+    { x: "2*log((2 + tan(s/2))/(2 - tan(s/2))) + 4*(s + 2.5*(s + sin(s)))", y: "5*(1 + cos(s))", range: [0, 2.2], label: "Schwarzschildtijd t" },
+    { expr: "2", label: "r = 2GM", dash: true }
+  ]}
+  caption="Een steen die vanuit rust wordt losgelaten bij $r_0 = 10GM$, berekend uit de twee formules hierboven. Volgens zijn eigen klok bereikt hij $r = 0$ na $\pi\sqrt{125} = 35.1\,GM$; in de Schwarzschildtijd kruipt hij naar $r = 2GM$ toe en komt er nooit aan (de kromme is getekend tot $r = 2.06GM$, dat bereikt wordt bij $t = 48.3GM$)."
+/>
+
+Wat meet $t$? Ver weg, bij $r \gg 2GM$, gaat de metriek over in de vlakke ruimtetijd in bolcoördinaten (spherical coordinates): de ruimtetijd is **asymptotisch vlak** (asymptotically flat). Dus $t$ is de tijd van verre waarnemers, terwijl $\tau$ de tijd van het vallende lichaam is. De Schwarzschildtijd erft van de speciale relativiteitstheorie (special relativity) de Einsteinsynchronisatie (Einstein synchronisation), waarbij klokken met lichtsignalen gelijk worden gezet; het vreemde gedrag moet dus voortkomen uit de manier waarop licht zich bij $r = 2GM$ voortbeweegt. Daar begint college 22 (pagina's 16–17).
+
+<Callout kind="cosmology" title="Waar compacte objecten de kosmologie ontmoeten">
+Het Schwarzschilduitwendige en de stelling van Birkhoff liggen ook ten grondslag aan de newtoniaanse vereenvoudigingen van de kosmologie: een overdichte bol (overdense sphere) in een uitdijend heelal ontwikkelt zich los van de rest, zoals op de 8.902-pagina over [bolsymmetrische ineenstorting](/courses/8-902/spherical-collapse), en de zware halo's die zich daar vormen, herbergen de superzware zwarte gaten (supermassive black holes) waarvan de getijden, zoals het uitgewerkte voorbeeld laat zien, bij $r = 2GM$ verrassend zacht zijn.
+</Callout>
+
+## Samenvatting
+
+- Een ster met constante dichtheid heeft $m = \tfrac{4}{3}\pi\rho r^3$ en een exact drukprofiel; haar centrale druk wordt oneindig bij $GM/r_\star = 4/9$.
+- De stelling van Buchdahl: geen stabiele, statische vloeistofster is kleiner dan $9GM/(4c^2)$, slechts 12,5% buiten $2GM/c^2$.
+- Materie in neutronensterren is koud vergeleken met haar Fermitemperatuur (ongeveer $10^{13}$ K volgens de schatting van Hughes; tientallen tot een paar honderd MeV geven ongeveer $10^{12}$ K), dus $P = P(\rho)$. Voor een polytroop $P = K\rho_0^\Gamma$ in de rustmassadichtheid geldt $\rho = \rho_0 + P/(\Gamma - 1)$. Modellen worden numeriek vanuit het centrum geïntegreerd en aan het oppervlak aangesloten op de Schwarzschildmetriek.
+- Overal Schwarzschild is vacuüm met massa, zoals een puntlading. De Kretschmannscalar $48G^2M^2/r^6$ is eindig bij $r = 2GM$ en oneindig bij $r = 0$: alleen $r = 0$ is een krommingssingulariteit (curvature singularity).
+- Een vallend lichaam bereikt $r = 0$ in een eindige eigentijd, maar in de Schwarzschildtijd (de tijd van verre waarnemers) bereikt het $r = 2GM$ nooit, een teken van een coördinaatsingulariteit.

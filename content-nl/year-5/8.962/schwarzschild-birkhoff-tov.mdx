@@ -1,0 +1,191 @@
+---
+translatedFrom: "0f47e23911f7"
+status: reviewed
+title: "Bolvormige sterren: de Schwarzschildmetriek, de stelling van Birkhoff en de TOV-vergelijkingen"
+summary: "Een statisch, bolsymmetrisch (spherically symmetric) lichaam met vacuüm eromheen heeft een metriek (metric) met twee functies van de straal. Als je de Riccitensor (Ricci tensor) buiten het lichaam nul stelt, krijg je de Schwarzschildmetriek (Schwarzschild metric), waarvan de constante wordt bepaald door de newtoniaanse limiet (Newtonian limit), en de stelling van Birkhoff (Birkhoff's theorem) zegt dat die metriek geldt buiten elk bolvormig lichaam, zelfs buiten een pulserend lichaam. Binnenin maakt een perfecte vloeistof (perfect fluid) van de vergelijking van Einstein (Einstein's equation) de vergelijkingen van Tolman, Oppenheimer en Volkoff (Tolman–Oppenheimer–Volkoff equations): een massafunctie (mass function), een vergelijking voor de metrische potentiaal (metric potential) en het relativistische hydrostatische evenwicht (relativistic hydrostatic equilibrium), waarin de druk (pressure) zelf zwaartekracht opwekt."
+quiz:
+  - question: "Buiten een bolvormig lichaam geeft het nul zijn van de Riccitensor $e^{2\\Phi} = 1 + a/r$. Wat bepaalt de constante $a$?"
+    choices: ["De straal van het oppervlak van het lichaam", "De radiale vrije val ver weg laten aansluiten op de wet van Newton, wat $a = -2GM$ geeft", "De eis $a = 0$, zodat de ruimtetijd vlak is", "De kosmologische constante"]
+    explanation: "Voor grote $r$ heeft een langzaam vallend lichaam $d^2r/dt^2 \\approx a/(2r^2)$; Newton zegt $-GM/r^2$, dus $a = -2GM$."
+  - question: "Een ster pulseert radiaal en blijft daarbij precies bolvormig. Wat zegt de stelling van Birkhoff over de ruimtetijd buiten de ster?"
+    choices: ["Ze oscilleert en zendt zwaartekrachtgolven uit", "Ze heeft de statische Schwarzschildmetriek, zonder zwaartekrachtgolven", "Ze hangt af van het dichtheidsprofiel van de ster", "Ze is vlak"]
+    explanation: "Elk bolsymmetrisch vacuümgebied heeft de Schwarzschildmetriek. Een bolsymmetrische beweging heeft geen quadrupoolmoment dat met de tijd verandert, dus ze straalt geen zwaartekrachtgolven uit."
+  - question: "Hoe verhoudt de massa $m$ die in de metriek staat zich tot $m_b$, de som van de rustmassa's van de deeltjes van de ster?"
+    choices: ["Precies $m = m_b$", "$m < m_b$; het verschil is de gravitationele bindingsenergie", "$m > m_b$, omdat druk massa toevoegt", "Ze zijn niet te vergelijken"]
+    explanation: "$m_b$ is een integraal over het eigenvolume, en daarin staat een extra factor $1/\\sqrt{1 - 2Gm/r} > 1$. Door de binding komt de ster in een toestand met lagere energie, dus de massa die zwaartekracht opwekt, is kleiner."
+  - question: "In de TOV-vergelijking wordt de newtoniaanse $Gm/r^2$ vervangen door $G(m + 4\\pi r^3P)/[r(r - 2Gm)]$. Wat drukt de term $4\\pi r^3P$ uit?"
+    choices: ["De kromming van de ruimte", "Dat druk, de arbeid die is verricht om de vloeistof samen te persen, ook zwaartekracht opwekt", "De rotatie van de ster", "De kosmologische constante"]
+    explanation: "Druk slaat energie op, en energie wekt zwaartekracht op. De $r - 2Gm$ in de noemer corrigeert daarentegen voor de niet-euclidische meetkunde."
+flashcards:
+  - front: "Schwarzschildmetriek ($c = 1$)"
+    back: "$ds^2 = -\\left(1 - \\dfrac{2GM}{r}\\right)dt^2 + \\dfrac{dr^2}{1 - 2GM/r} + r^2\\left(d\\theta^2 + \\sin^2\\theta\\,d\\phi^2\\right)$"
+  - front: "De stelling van Birkhoff"
+    back: "Het vacuüm buiten elk bolsymmetrisch lichaam, statisch of niet, is de Schwarzschildruimtetijd. Een bolsymmetrische beweging zendt dus geen zwaartekrachtgolven uit, en buiten een ster ($r > 2GM$) is er een tijdachtige Killingvector."
+  - front: "Oppervlaktestraal"
+    back: "De $r$ van Schwarzschild: de bol bij $r$ heeft oppervlakte $4\\pi r^2$. De radiale eigenafstand tussen twee bollen is niet het verschil van hun $r$."
+  - front: "TOV-vergelijkingen"
+    back: "$\\dfrac{dm}{dr} = 4\\pi r^2\\rho$, $\\dfrac{d\\Phi}{dr} = \\dfrac{G(m + 4\\pi r^3P)}{r(r - 2Gm)}$, $\\dfrac{dP}{dr} = -(\\rho + P)\\dfrac{d\\Phi}{dr}$, plus een toestandsvergelijking."
+  - front: "Gravitationele tegenover baryonische massa"
+    back: "$m = \\int 4\\pi r^2\\rho\\,dr$ is de massa die zwaartekracht opwekt; integreren over het eigenvolume, $\\int 4\\pi r^2\\rho\\,dr/\\sqrt{1 - 2Gm/r}$, geeft meer. Het verschil is de bindingsenergie."
+leadsTo:
+  - "De TOV-vergelijkingen oplossen: de ster met constante dichtheid, de limiet van Buchdahl en realistische toestandsvergelijkingen voor neutronensterren."
+  - "De Schwarzschildruimtetijd als zwart gat: banen, horizonnen en coördinaten die over die horizonnen heen lopen."
+---
+
+Nu de kosmologie af is, gaan de laatste colleges van 8.962 over **compacte lichamen** (compact bodies): een bron (source) die een eindig gebied inneemt, met een oppervlak en vacuüm daarbuiten ($T_{\mu\nu} = 0$). College 20 bouwt de ruimtetijd (spacetime) op van zo'n statisch, bolvormig lichaam, dat Hughes kortweg een "ster" noemt. Net als eerder is $c = 1$ en is de signatuur (signature) $(-,+,+,+)$. De pagina van 8.033 [De Schwarzschildmetriek en zwarte gaten](/courses/8-033/schwarzschild-black-holes) introduceerde de metriek die hieruit volgt en haar coördinaten; hier wordt ze afgeleid.
+
+## De meest algemene statische, bolsymmetrische metriek
+
+Bolsymmetrie (spherical symmetry) betekent dat de functies in de metriek alleen van de straal kunnen afhangen. De meest algemene statische vorm is
+
+<Formula label="Statische, bolsymmetrische metriek" tex="ds^2 = -e^{2\Phi(r)}\,dt^2 + e^{2\Lambda(r)}\,dr^2 + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)" cite="reading1" at="transcript pp. 1–2" />
+
+Hierin zitten twee keuzes verborgen:
+
+- Er zou een kruisterm (cross term) $dt\,dr$ kunnen staan, maar een coördinatentransformatie (coordinate transformation) haalt hem weg: dat komt neer op het kiezen van een goede tijdcoördinaat (time coordinate).
+- Voor het hoekdeel (angular part) zou elke functie van $r$ kunnen staan; door die gelijk te kiezen aan $r^2$ wordt $r$ een **oppervlaktestraal** (areal radius): de bol met label $r$ heeft oppervlakte $4\pi r^2$. Dat maakt van $r$ nog geen radiale afstand. De eigenafstand (proper distance) tussen de bollen bij $r_1$ en $r_2$ is $\int e^{\Lambda}dr$, en die is alleen gelijk aan $r_2 - r_1$ als $\Lambda = 0$, wat in het algemeen niet zo is.
+
+Dit zijn **Schwarzschildcoördinaten** (Schwarzschild coordinates). Een andere nuttige keuze, **isotrope coördinaten** (isotropic coordinates), gebruikt een straal $\bar r$ die de drie ruimtelijke richtingen gelijk behandelt:
+
+<Formula label="Isotrope coördinaten" tex="ds^2 = -e^{2\Phi}\,dt^2 + e^{2\mu}\left[d\bar r^2 + \bar r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)\right]" cite="reading1" at="transcript p. 3" />
+
+Daarmee gaat de betekenis van de straal als oppervlaktestraal verloren. De metriek van een zwak veld (weak-field metric) uit de gelineariseerde theorie (linearised theory), $-(1 + 2\Phi)dt^2 + (1 - 2\Phi)(dx^2 + dy^2 + dz^2)$ met $\Phi$ de newtoniaanse potentiaal (Newtonian potential), heeft tot op eerste orde in $\Phi$ deze vorm, met $\mu = -\Phi$: ze stond al die tijd in isotrope coördinaten (transcript, pagina 3).
+
+## Kromming en bron
+
+Als de metriek bekend is, is de kromming (curvature) een kwestie van algebraïsch uithoudingsvermogen (of van een notebook met computeralgebra; Carroll geeft de componenten in een andere notatie). Met $'$ voor $d/dr$ zijn de componenten van de Riccitensor die niet nul zijn
+
+<Formula label="Riccitensor van de statische, bolsymmetrische metriek" tex="R_{tt} = e^{2(\Phi - \Lambda)}\left[\Phi'' + \Phi'^2 - \Phi'\Lambda' + \frac{2}{r}\Phi'\right], \qquad R_{rr} = -\Phi'' - \Phi'^2 + \Phi'\Lambda' + \frac{2}{r}\Lambda'" cite="reading1" at="transcript p. 4" />
+
+<Formula label="Hoekcomponenten" tex="R_{\theta\theta} = e^{-2\Lambda}\left[r\left(\Lambda' - \Phi'\right) - 1\right] + 1, \qquad R_{\phi\phi} = \sin^2\theta\,R_{\theta\theta}" cite="reading1" at="transcript pp. 4, 6" />
+
+De producten $\Phi'^2$ en $\Phi'\Lambda'$ zijn de niet-lineaire termen (nonlinear terms) die berekeningen voor een zwak veld weglieten.
+
+De bron is een perfecte vloeistof met $\rho(r)$ en $P(r)$, in rust: alleen $U^t$ is niet nul, en als je normeert zodat $U_\mu U^\mu = -1$, krijg je
+
+<Formula label="Viersnelheid van de stilstaande vloeistof" tex="U^t = e^{-\Phi}, \qquad U_t = -e^{\Phi}" cite="reading1" at="transcript p. 5" />
+
+De ster heeft een oppervlak bij $r = r_\star$: $\rho = P = 0$ voor $r \ge r_\star$. [Hughes zegt $e^{\phi}$ en verbetert zichzelf dan tot $e^{-\phi}$ voor $U^t$.]
+
+## Buiten: de Schwarzschildmetriek
+
+Buiten is $T_{\mu\nu} = 0$, dus de vergelijking van Einstein wordt $R_{\mu\nu} = 0$, en elke combinatie van de componenten is nul. Als je $R_{tt}$ vermenigvuldigt met $e^{-2(\Phi - \Lambda)}$ en er $R_{rr}$ bij optelt, vallen de niet-lineaire termen tegen elkaar weg:
+
+<Formula label="$tt$ en $rr$ combineren" tex="e^{-2(\Phi - \Lambda)}R_{tt} + R_{rr} = \frac{2}{r}\left(\Phi' + \Lambda'\right) = 0 \quad\Longrightarrow\quad \Phi = -\Lambda + \text{constante}" cite="reading1" at="transcript pp. 5–6" />
+
+De constante herschaalt alleen de tijdcoördinaat, dus ze heeft geen fysische betekenis; stel haar gelijk aan nul. De hoekvergelijking is lineair; met $\Lambda = -\Phi$ wordt ze
+
+<Formula label="De $\theta\theta$-vergelijking buiten" tex="e^{2\Phi}\left(-2r\Phi' - 1\right) + 1 = 0 \quad\Longleftrightarrow\quad \frac{d}{dr}\left(r\,e^{2\Phi}\right) = 1 \quad\Longrightarrow\quad \Phi = \frac{1}{2}\ln\left(1 + \frac{a}{r}\right)" cite="reading1" at="transcript p. 6" />
+
+met $a$ een integratieconstante (constant of integration) met de dimensie van een lengte.
+
+**$a$ bepalen met de newtoniaanse limiet.** Bekijk een langzame radiale vrije val (radial free fall) ver weg, $r \gg |a|$, met $dt/d\tau \gg dr/d\tau$. De geodetische vergelijking (geodesic equation) geeft $d^2r/d\tau^2 = -\Gamma^r{}_{tt}(dt/d\tau)^2$, en uit de Christoffelsymbolen (Christoffel symbols) volgt
+
+<Formula label="Radiale vrije val ver weg" tex="\Gamma^r{}_{tt} = e^{2(\Phi - \Lambda)}\Phi' = -\frac{a}{2r^2}\left(1 + \frac{a}{r}\right) \approx -\frac{a}{2r^2} \quad\Longrightarrow\quad \frac{d^2r}{dt^2} \approx \frac{a}{2r^2}" cite="reading1" at="transcript p. 7" />
+
+Newton zegt $d^2r/dt^2 = -GM/r^2$, dus $a = -2GM$. Het resultaat is de **Schwarzschildmetriek**:
+
+<Formula label="Schwarzschildmetriek" tex="ds^2 = -\left(1 - \frac{2GM}{r}\right)dt^2 + \frac{dr^2}{1 - 2GM/r} + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right)" cite="reading1" at="transcript p. 7" />
+
+Hughes vertelt de geschiedenis ervan. De veldvergelijkingen (field equations) van Einstein verschenen in november 1915. Karl Schwarzschild, een hoogleraar die als artillerieofficier aan het Oostfront diende, vond deze exacte oplossing en publiceerde haar begin 1916 (Hughes vertelt het als werk dat hij deed terwijl hij ziek was en herstelde); de oplossing verbaasde Einstein, die geen zo eenvoudige exacte oplossing had verwacht. Schwarzschild overleed een paar maanden later. [Hughes beschrijft zijn ziekte als een longinfectie die hij in de loopgraven had opgelopen, en zijn dood als enkele weken na de oplossing; in werkelijkheid leed Schwarzschild aan pemfigus, een auto-immuunziekte van de huid, en overleed hij in mei 1916 (biografie in MacTutor).] Hughes voegt eraan toe, sprekend tijdens de lockdown van 2020, dat het verhaal hem helpt om 's ochtends uit bed te komen.
+
+<Plot
+  variable="x"
+  domain={[2, 20]}
+  range={[0, 4]}
+  xLabel="r (in eenheden GM)"
+  yLabel="metriekfactor"
+  curves={[
+    { expr: "1 - 2/x", label: "−g_tt = 1 − 2GM/r" },
+    { expr: "1/(1 - 2/x)", label: "g_rr = 1/(1 − 2GM/r)", dash: true }
+  ]}
+  points={[{ x: 5.80, y: 0.655, label: "oppervlak neutronenster" }]}
+  caption="De twee functies in de metriek van de uitwendige Schwarzschildruimtetijd, berekend uit de metriek hierboven. Ver weg naderen beide tot 1 (vlakke ruimtetijd); naar $r = 2GM$ toe daalt $-g_{tt}$ tot nul en groeit $g_{rr}$ onbegrensd. Het punt markeert het oppervlak van een neutronenster (neutron star) van 1,4 zonsmassa's met een straal van 12 km, bij $r = 5.80\,GM$, waar $1 - 2GM/r = 0.655$."
+/>
+
+<WorkedExample title="Hoe relativistisch is het oppervlak van een neutronenster?">
+<Problem>
+Een neutronenster heeft $M = 1.4\,M_\odot$ en oppervlaktestraal $r_\star = 12$ km. Bepaal met $GM_\odot/c^2 = 1477$ m de waarde van $2GM/(r_\star c^2)$ daar, vergelijk die met het oppervlak van de Zon ($r = 6.96\times10^8$ m), en bepaal de roodverschuiving (redshift) van licht dat de neutronenster verlaat.
+</Problem>
+<Step title="De neutronenster">
+$GM/c^2 = 1.4 \times 1477 = 2068$ m, dus $2GM/(r_\star c^2) = 4136/12\,000 = 0.345$. Correcties van die grootte zijn niet klein.
+</Step>
+<Step title="De Zon">
+$2 \times 1477/(6.96\times10^8) = 4.24\times10^{-6}$: een zwak veld, zoals de gelineariseerde theorie aannam.
+</Step>
+<Step title="Roodverschuiving">
+Een stilstaande klok aan het oppervlak tikt met $\sqrt{-g_{tt}} = \sqrt{1 - 0.345} = 0.810$ keer het tempo van een klok ver weg, dus licht dat naar buiten klimt, krijgt een roodverschuiving van $1/0.810 - 1 = 0.235$.
+</Step>
+</WorkedExample>
+
+## De stelling van Birkhoff
+
+De Schwarzschildmetriek is zo belangrijk door de **stelling van Birkhoff**: het vacuüm buiten *elk* bolsymmetrisch lichaam heeft de Schwarzschildmetriek, ook als het lichaam met de tijd verandert, zolang het bolvormig blijft, bijvoorbeeld bij radiale pulsaties (radial pulsations). Een bolsymmetrische beweging heeft geen quadrupoolmoment (quadrupole moment) dat met de tijd verandert, dus ze zendt geen zwaartekrachtgolven (gravitational waves) uit. Buiten leer je niets over hoe de materie over de straal is verdeeld, alleen haar massa $M$ en jouw $r$, net zoals een bolsymmetrische ladingsverdeling (charge distribution) door de wet van Gauss (Gauss's law) op een puntlading (point charge) lijkt (pagina's 9–10).
+
+Het bewijs (pagina's 10–11) laat de functies in de metriek van de tijd afhangen, $\Phi(t, r)$ en $\Lambda(t, r)$. Er verschijnt een nieuwe component van de Riccitensor:
+
+<Formula label="De nieuwe component van de Riccitensor" tex="R_{tr} = \frac{2}{r}\,\frac{\partial\Lambda}{\partial t} = 0 \quad\Longrightarrow\quad \Lambda = \Lambda(r)" cite="reading1" at="transcript p. 10" />
+
+De component $R_{\theta\theta}$ houdt haar statische vorm, dus de eerdere analyse blijft geldig. Bovendien moet haar tijdafgeleide nul zijn, en dat vereist
+
+<Formula label="$\Phi$ splitsen" tex="\frac{\partial^2\Phi}{\partial t\,\partial r} = 0 \quad\Longrightarrow\quad \Phi(t, r) = \Phi_1(r) + \Phi_2(t)" cite="reading1" at="transcript pp. 10–11" />
+
+Het deel $\Phi_2(t)$ vermenigvuldigt $dt^2$ met $e^{2\Phi_2(t)}$, en een nieuwe tijdcoördinaat $dt' = e^{\Phi_2(t)}dt$ neemt die factor op, waarna de Schwarzschildvorm terugkeert. Dus heeft, zoals Hughes het zegt, een bolsymmetrische vacuümruimtetijd een Killingvector (Killing vector) $\partial_t$, die tijdachtig (timelike) is overal waar $r > 2GM$ (in het bijzonder overal buiten een ster). Die vector geeft een behouden energie voor banen, wat in de volgende colleges van pas komt.
+
+## Binnenin: de massafunctie
+
+Binnenin heeft de perfecte vloeistof $T^{\mu}{}_{\nu} = \mathrm{diag}(-\rho, P, P, P)$, dus het is handig om de vergelijking van Einstein met één index boven te schrijven. De $tt$-component hangt alleen van $\Lambda$ af:
+
+<Formula label="De $tt$-component van de Einsteintensor" tex="G^{t}{}_{t} = -\frac{1}{r^2}\,\frac{d}{dr}\left[r\left(1 - e^{-2\Lambda}\right)\right] = -8\pi G\rho" cite="reading1" at="transcript pp. 11–12" />
+
+Definieer een **massafunctie** $m(r)$ door $e^{-2\Lambda} = 1 - 2Gm(r)/r$, zo gekozen dat ze aansluit op de uitwendige oplossing. Dan is $r(1 - e^{-2\Lambda}) = 2Gm$, en
+
+<Formula label="De massafunctie" tex="\frac{dm}{dr} = 4\pi r^2\rho \quad\Longrightarrow\quad m(r) = \int_0^r 4\pi r'^2\rho(r')\,dr'" cite="reading1" at="transcript p. 12" />
+
+Ze lijkt de voor de hand liggende massa binnen de straal $r$, maar twee opmerkingen laten zien dat ze niet triviaal is:
+
+- De randvoorwaarde (boundary condition) $m(0) = 0$ is opgelegd. Zwarte gaten (black holes), waarschuwt Hughes, zijn oplossingen die deze randvoorwaarde schenden.
+- $4\pi r^2dr$ is het euclidische volume-element (volume element). Het eigenvolume-element (proper volume element) heeft hier de extra factor $e^{\Lambda}$, dus integreren over het eigenvolume geeft een ander, groter getal:
+
+<Formula label="Massa uit het eigenvolume" tex="m_b = \int_0^r \frac{4\pi r'^2\rho(r')}{\sqrt{1 - 2Gm(r')/r'}}\,dr' \;>\; m(r)" cite="reading1" at="transcript pp. 12–13" />
+
+Hughes noemt $m_b$ de **baryonische massa** (baryonic mass): ze telt de rustenergie (rest energy) van elk deeltje op (een opgavenset onderzoekt hoe $m_b$ zich verhoudt tot $m$; strikt genomen gebruik je voor het tellen van baryonen de rustmassadichtheid in plaats van $\rho$, een onderscheid dat college 21 invoert). De massa $m$ die zwaartekracht opwekt, is kleiner. Er gaat niets verloren: door de binding komt de ster in een toestand met lagere energie, en het verschil meet hoe stevig de zwaartekracht haar bijeenhoudt.
+
+## Binnenin: de potentiaal en het hydrostatisch evenwicht
+
+De $rr$-component geeft de druk:
+
+<Formula label="De $rr$-component" tex="G^{r}{}_{r} = e^{-2\Lambda}\left(\frac{2}{r}\,\frac{d\Phi}{dr} + \frac{1}{r^2}\right) - \frac{1}{r^2} = 8\pi G P" cite="reading1" at="transcript pp. 13–14" />
+
+Met de massafunctie laat deze vergelijking zich herschrijven tot een vergelijking voor de metrische potentiaal:
+
+<Formula label="De metrische potentiaal" tex="\frac{d\Phi}{dr} = \frac{G\left(m + 4\pi r^3P\right)}{r\left(r - 2Gm\right)}" cite="reading1" at="transcript p. 14" />
+
+Vergelijk dit met de newtoniaanse $d\Phi/dr = Gm/r^2$. Er veranderen twee dingen. In de teller (numerator) **telt de druk op bij de massa**: druk is arbeid die is verricht om het lichaam samen te persen, arbeid voegt energie toe, en energie wekt zwaartekracht op. In de noemer (denominator) corrigeert $r - 2Gm$ voor de niet-euclidische meetkunde (non-Euclidean geometry).
+
+Ten slotte koppelt het lokale behoud van energie en impuls (local conservation of stress-energy) voor een statische perfecte vloeistof (een resultaat uit een opgavenset) de drukgradiënt (pressure gradient) aan de vierversnelling (four-acceleration) van de vloeistofelementen (fluid elements). Met alleen $U^t$ ongelijk aan nul en $\Phi = \Phi(r)$ gaat dit over in $(\rho + P)\,\Gamma^r{}_{tt}(U^t)^2 g_{rr} = -dP/dr$, dat wil zeggen
+
+<Formula label="Relativistisch hydrostatisch evenwicht" tex="\frac{dP}{dr} = -\left(\rho + P\right)\frac{d\Phi}{dr} = -\left(\rho + P\right)\frac{G\left(m + 4\pi r^3P\right)}{r\left(r - 2Gm\right)}" cite="reading1" at="transcript pp. 14–15" />
+
+## De TOV-vergelijkingen
+
+Samen vormen de massafunctie, de potentiaal en het hydrostatisch evenwicht de **vergelijkingen van Tolman, Oppenheimer en Volkoff (TOV-vergelijkingen)**: zo worden statische, bolvormige vloeistoflichamen in de algemene relativiteitstheorie (general relativity) opgebouwd (pagina 15). Het recept:
+
+1. Kies een toestandsvergelijking (equation of state) die $P$ en $\rho$ met elkaar verbindt.
+2. Kies een centrale dichtheid (central density) $\rho(0)$, met $m(0) = 0$.
+3. Integreer naar buiten tot de druk nul wordt: dat is het oppervlak $r_\star$, met totale massa $M = m(r_\star)$.
+4. $\Phi$ is bekend op een constante na; bepaal die door aan te sluiten op de uitwendige oplossing, $e^{2\Phi(r_\star)} = 1 - 2GM/r_\star$.
+
+Zo modelleren professionals sterren (vooral neutronensterren), en in een favoriete opgavenset van Hughes doen studenten dat numeriek. College 21 lost een eenvoudig, zij het onfysisch, speciaal geval op en bespreekt realistische toestandsvergelijkingen.
+
+<Callout kind="cosmology" title="De stelling van Birkhoff in de kosmologie">
+De stelling van Birkhoff heeft ook een kosmologische toepassing: een bolvormig gebied dat uit een uniform heelal is gesneden, ontwikkelt zich alsof de rest er niet is. Daarom geven de newtoniaanse uitdijende bol in 8.286 ([de vergelijking van Friedmann](/courses/8-286/friedmann-equation)) en de uniforme bol van 8.902 ([het kosmologisch principe en het uitdijende heelal](/courses/8-902/cosmological-principle-expansion)) het juiste antwoord, en daarom kan het [model van bolsymmetrische ineenstorting](/courses/8-902/spherical-collapse) uit 8.902 een overdicht gebied (overdense region) behandelen als een klein gesloten heelal (closed universe).
+</Callout>
+
+## Samenvatting
+
+- Een statische, bolsymmetrische ruimtetijd is $-e^{2\Phi}dt^2 + e^{2\Lambda}dr^2 + r^2(d\theta^2 + \sin^2\theta\,d\phi^2)$ in Schwarzschildcoördinaten, waarin $r$ een oppervlaktestraal is en geen afstand; isotrope coördinaten zijn een alternatief, en de metriek van een zwak veld heeft die vorm.
+- Buiten geeft $R_{\mu\nu} = 0$ de uitkomsten $\Phi = -\Lambda$ en $e^{2\Phi} = 1 + a/r$, en de newtoniaanse limiet legt $a = -2GM$ vast: de Schwarzschildmetriek (1916).
+- De stelling van Birkhoff: elk bolsymmetrisch vacuümgebied heeft de Schwarzschildmetriek, ook rond een pulserend lichaam; een bolsymmetrische beweging straalt geen zwaartekrachtgolven uit, en buiten een ster is er een tijdachtige Killingvector.
+- Binnenin is $e^{-2\Lambda} = 1 - 2Gm/r$ met $dm/dr = 4\pi r^2\rho$; de massa die zwaartekracht opwekt, is kleiner dan de massa uit het eigenvolume (de baryonische massa), en het verschil is de bindingsenergie (binding energy).
+- De TOV-vergelijkingen, $d\Phi/dr = G(m + 4\pi r^3P)/[r(r - 2Gm)]$ en $dP/dr = -(\rho + P)\,d\Phi/dr$, bouwen samen met een toestandsvergelijking en een centrale dichtheid relativistische sterren op.

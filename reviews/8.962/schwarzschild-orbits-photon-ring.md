@@ -75,3 +75,16 @@ I recomputed all of these independently in Python. G = 6.674e-11, M_sun = 1.989e
 Info items: added a bracket on the ring "twice the critical impact parameter" slip; the cosmology callout now says Lecture 19 used a close relative of the method (a Killing tensor); the photon-plot slider starts at b = 4.5GM so the 1/b² line stays on the plot; Hughes's "algebraic smoke clears" and "sneezes on" are in quotation marks. Quiz 3's mention of t is kept (correct physics).
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Summary: "$(dr/d\tau)^2 = \hat E^2 - V_\text{eff}(r)$", "$6GM$", "$b = L/E$", "$b < 3\sqrt3\,GM$" and "$3GM$".
+- Caption of the photon-potential plot: "its peak $1/27 = 0.037$ at $r = 3GM$".
+- calcs/8.962/schwarzschild-orbits-photon-ring.yaml: `photon-peak-decimal` `shown:` follows the new caption; no other `shown:` or `where:` line quotes the changed text.
+- Section "Reading the effective potential", bullet $\hat E > 1$: the body turns back only if $\hat E^2$ stays below the peak of $V_\text{eff}$; above the peak it falls into the hole (Dutch review finding 1).
+- Same section, bullet $\hat E < 1$: "a body in the well of $V_\text{eff}$, outside its peak, is trapped …" (Dutch review finding 1).
+- Summary bullet 2: "$\hat E > 1$ with $\hat E^2$ below the peak of $V_\text{eff}$: scattering; $\hat E < 1$ in the well: bound …; $\hat E^2$ above the peak: capture; …" (Dutch review finding 1).
+- Section "Circular orbits", two remarks: "For $r > 4GM$, $\hat E < 1$ …", plus "At $r = 4GM$, $\hat E = 1$, and the unstable circular orbits between $3GM$ and $4GM$ have $\hat E > 1$." (Dutch review finding 2).
+- Section "Photon orbits", third case: a photon slightly off the photon orbit "then escapes or falls in" (was "then leaves"; Dutch review, optional point).
+- calcs: new entry `circular-E-4` ($(1 - 2/4)/\sqrt{1 - 3/4} = 1$, shown 'At $r = 4GM$, $\hat E = 1$'). Every `shown:` string of the file occurs exactly once on the page (checked).
