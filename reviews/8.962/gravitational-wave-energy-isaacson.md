@@ -81,3 +81,9 @@ Board equations are almost never read aloud in this lecture, so most formulas on
 - #4: the callout is reworded. It now notes that the cosmological background is not a vacuum, and that primordial waves fit the picture only after they re-enter the horizon.
 - Info: the introduction now says the flat analysis carries over for the solar system and galaxies. The Earth radius 6,371 km is added. The citations for the Isaacson tensor and the wave equation now read pp. 18–19 and pp. 12–13. The EM dipole formula is marked as the page's addition, in Gaussian units. The ε² point is left as it is.
 - Status set to reviewed.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- The summary: $\lambda$, $\tau$, $L$, $T$, the Isaacson tensor $T^{\text{GW}}_{\mu\nu} = \frac{1}{32\pi G}\langle\hat\nabla_{\mu} h^{\text{TT}}_{\alpha\beta}\hat\nabla_{\nu} h_{\text{TT}}^{\alpha\beta}\rangle$ and the power $P = \frac{G}{5}\langle (d^3Q_{ij}/dt^3)^2\rangle$ are now TeX between dollar signs instead of Unicode text, written as in the page's own Summary section (with the background hats on $\hat\nabla$).
+- calcs/8.962/gravitational-wave-energy-isaacson.yaml: no `shown:` or `where:` line quoted the changed text, so it is unchanged.
