@@ -64,3 +64,12 @@ The transcript has no slides; every equation was written on the board, so each `
 5. Killing tensors: added that a Killing vector is a Killing tensor of rank one.
 
 Status set to `reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Found while translating the page into Dutch: maths that stood as plain text put in `$...$` (no change of meaning), and two imprecise sentences made exact (the Dutch review's findings 1 and 2):
+- Summary: "falls as $1/a$", "measures $a$ directly: $a = 1/(1 + z)$" and "powers of $1 + z$".
+- Formula labels "FRW line element with χ" and "R₀ from the curvature parameter" now have $\chi$ and $R_0$.
+- Summary: "proper, luminosity, angular-diameter and proper-motion distances differ, the last three by powers of $1 + z$" (the proper distance differs from $d_M$ by $S_k(\chi)/\chi$, not by a power of $1 + z$; Dutch review finding 1).
+- Section "The Killing tensor of FRW spacetime": light "arrives with its energy multiplied by $a_\text{em}$" (was "reduced by the factor", which reads as a division; Dutch review finding 2).
+- calcs/8.962/frw-redshift-distances.yaml: the `where:` line of the $R_0$ check quotes the new label; no `shown:` line quoted the changed text.
