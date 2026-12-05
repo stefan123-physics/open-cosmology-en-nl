@@ -134,6 +134,7 @@ export const nl: Dict = {
   "symbols.show": "Toon de {n} symbolen die hier voorkomen",
   "symbols.showOne": "Toon het ene symbool dat hier voorkomt",
   "symbols.unit": "Eenheid: {unit}.",
+  "symbols.unitLabel": "Eenheid:",
   "symbols.sayIt": "Uitspraak:",
   "symbols.soundsLike": "klinkt als",
   "symbols.tapBefore": "Tik of klik op een symbool in een formule voor dezelfde uitleg. Alle symbolen:",

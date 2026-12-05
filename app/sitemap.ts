@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getSite } from "@/lib/content";
 import { SITE_URL as BASE } from "@/lib/site-url";
-import { glossary, symbolYearPath } from "@/lib/symbols";
+import { dutchSymbolPages, symbolYearPath } from "@/lib/symbols";
 import { getDutch } from "@/lib/content-nl";
 import { localHref } from "@/lib/i18n/lang";
 import { LETTERS } from "@/lib/glossary-site";
@@ -24,12 +24,14 @@ const pair = (h: string): MetadataRoute.Sitemap => {
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = getSite();
   const dutch = getDutch(site);
+  const symbolPages = dutchSymbolPages(site);
   return [
     // The homepage, programme and High School: in Dutch too once every course and year text they show is Dutch
     // (lib/course-nl.ts, docs/FINISH-PLAN.md 1c).
     ...overviewPages(site).flatMap((o) => (o.dutch ? pair(o.href) : [{ url: BASE + (o.href === "/" ? "" : o.href) }])),
-    { url: `${BASE}/symbols` },
-    ...[...new Set(glossary(site).flatMap((e) => e.pages.map((p) => p.yearNumber)))].sort((a, b) => a - b).map((y) => ({ url: BASE + symbolYearPath(y) })),
+    // The symbol pages: in Dutch too once their meanings are (lib/symbols.ts dutchSymbolPages, docs/FINISH-PLAN.md 2e).
+    ...(symbolPages.complete ? pair("/symbols") : [{ url: `${BASE}/symbols` }]),
+    ...symbolPages.years.flatMap(({ year, complete }) => (complete ? pair(symbolYearPath(year)) : [{ url: BASE + symbolYearPath(year) }])),
     { url: `${BASE}/wonder` },
     // Small pages that are translated: both languages, each naming the other.
     ...TRANSLATED_PAGES.flatMap(pair),

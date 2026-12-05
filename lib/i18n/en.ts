@@ -139,6 +139,7 @@ export const en = {
   "symbols.show": "Show the {n} symbols used here",
   "symbols.showOne": "Show the 1 symbol used here",
   "symbols.unit": "Unit: {unit}.",
+  "symbols.unitLabel": "Unit:",
   "symbols.sayIt": "Say it:",
   "symbols.soundsLike": "sounds like",
   "symbols.tapBefore": "Tap or click a symbol in a formula to see the same explanation. All symbols:",

@@ -73,6 +73,7 @@ One window.
 **Size:** about 25,600 different meaning texts, about 322,000 words. Most are short and many are near repeats (the same letter scoped to many pages). This is the largest job left: estimate 4 to 6 windows.
 
 **2a. Format first (code, before any translation).**
+- [x] **Done 2026-12-05.** `data/symbols-nl.json` holds only `name`/`spoken`; meanings in `data/symbols-nl/<course>.json` (`general.json` for unscoped ones), read by `lib/symbols-nl-meanings.ts`; an optional Dutch `unit` where the English unit has words. Shape in DUTCH-PLAN.md §3.7 point 4. `data/symbols-nl/` is in `outputFileTracingIncludes` (next.config.ts), since Dutch symbol pages are built on first visit.
 - `lib/symbols-nl.ts` imports `data/symbols-nl.json` into the browser bundle (for the spoken names). With 25,000 meanings in the same file the bundle would grow by several MB.
 - So split the file:
   - `data/symbols-nl.json` keeps only `name` and `spoken` per entry (browser);
@@ -82,6 +83,9 @@ One window.
 - Update the shape in DUTCH-PLAN.md §3.7 point 4.
 
 **2b. Wire it up (code).**
+- [x] **Done 2026-12-05.** Lessons ("Symbols on this page", popups, unit line) use `symbolsOnPage(page, href, lang)` (`localSymbolText` in `lib/symbols.ts`): Dutch meaning, name, unit and spoken name where translated, else English marked `lang="en"`. `/nl/symbols` and `/nl/symbols/year-N` are Dutch pages (`components/symbols/SymbolsIndexView.tsx`, `SymbolsYearView.tsx`, `SymbolCard`, `GreekPrimer` and `UsedIn` take `lang`) with a progress note; their lesson lists load `/nl/symbols-usage.json` (Dutch titles, /nl addresses). `content:check` (`checkSymbolsNl`): stale key warning; wrong file, unknown id or field, TeX/`$`/backslash/em dash errors.
+- **The tool:** `npm run -s symbols:nl -- <course>` (still to translate, tab-separated with key, English text, unit, name, spoken), `-- --all` (counts per file: 25,992 meanings in 29 files on 2026-12-05) and `-- --write <course> <tsv>` (merges `<entry id> TAB <key> TAB <Dutch text> [TAB <unit> [TAB <name> [TAB <spoken>]]]`, refuses the whole file on any wrong line, writes sorted, one meaning per line).
+- **2e is automatic:** `/nl/symbols/year-N` is `noindex`, out of the sitemap and disallowed in robots.txt until every meaning on it is complete (`dutchYearProgress`), then indexed with an hreflang pair; `/nl/symbols` follows once all years are (`dutchSymbolPages`). Only left for 2e: consider prerendering the Dutch year pages once they are Dutch (`generateStaticParams` in `app/nl/symbols/[year]/page.tsx` returns none today).
 - `components/PageSymbols.tsx`, the symbol popups (`lib/symbols.ts`), the `unit` line and `/nl/symbols` (+ `[year]`) use the Dutch meaning where there is one.
 - They show the English one, marked `lang="en"`, where there is none.
 - `/symbols-usage.json` gets a Dutch twin like `/nl/glossary-usage.json` if the year pages need Dutch lesson titles.

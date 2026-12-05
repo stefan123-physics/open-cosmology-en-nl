@@ -141,7 +141,8 @@ What is wrong (and, if you know, what it should be):
   // Glossary marks in the language of the text: a Dutch text uses the Dutch glossary (data/glossary-nl/).
   const content = await renderPage(page, { lang, dutch: local.lang === "nl" });
   const headings = extractHeadings(page.body);
-  const symbols = symbolsOnPage(page, (id) => href(symbolHref(id, page.yearNumber)));
+  // In the page's language: Dutch meanings and names where translated, else English marked lang="en" (lib/symbols.ts).
+  const symbols = symbolsOnPage(page, (id) => href(symbolHref(id, page.yearNumber)), lang);
   // Glossary words with a meaning here (docs/GLOSSARY-PLAN.md): marked in the prose by lib/rehype-terms.ts.
   const terms = local.lang === "nl" ? dutchPageTerms(site, page) : pageTerms(site, page);
   // Spoken names that differ on this page ("v initial"): read-aloud reads them from data-spoken (lib/read-text.ts).

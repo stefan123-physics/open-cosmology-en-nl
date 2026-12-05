@@ -138,13 +138,25 @@ export function SymbolPopups({ symbols }: { symbols: PageSymbol[] }) {
     >
       <p className="sym-pop-title" id="sym-pop-title">
         <span className="sym-pop-glyph" aria-hidden="true" dangerouslySetInnerHTML={{ __html: sym.displayHtml }} />{" "}
-        {sym.name}
+        <span lang={sym.nameLang}>{sym.name}</span>
       </p>
-      <p className="sym-pop-meaning">{sym.meaning}</p>
-      {sym.unit && <p className="sym-pop-unit">Unit: {sym.unit}</p>}
+      {/* In the page's language; a meaning, name or unit not yet translated is English, marked so (lib/symbols.ts). */}
+      <p className="sym-pop-meaning" lang={sym.meaningLang}>
+        {sym.meaning}
+      </p>
+      {sym.unit && (
+        <p className="sym-pop-unit">
+          {t["symbols.unitLabel"]} <span lang={sym.unitLang}>{sym.unit}</span>
+        </p>
+      )}
       <p className="sym-pop-say">
-        Say it: <q data-maths-words="">{sym.spoken}</q>
-        {sym.sounds && <> (sounds like “{sym.sounds}”)</>}
+        {t["symbols.sayIt"]} <q data-maths-words="">{sym.spoken}</q>
+        {sym.sounds && (
+          <>
+            {" "}
+            ({t["symbols.soundsLike"]} “{sym.sounds}”)
+          </>
+        )}
       </p>
       <p className="sym-pop-links">
         <a href={sym.href}>{t["popup.all"]}</a>

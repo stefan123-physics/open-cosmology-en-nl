@@ -35,6 +35,8 @@ export function GET() {
     // The Dutch glossary (lib/glossary-nl.ts): its data with Dutch words and lesson titles, the "More" text of the Dutch
     // words by their Dutch letter, and any letter that only a Dutch word starts with.
     "/nl/glossary-usage.json",
+    // The lessons of each symbol with Dutch titles and /nl addresses (components/symbols/UsedIn.tsx).
+    "/nl/symbols-usage.json",
     ...dutchLetters().map((l) => `/nl/glossary-more/${l}`),
     ...[...dutchLetterLists().counts].filter(([l, n]) => n > 0 && !entriesByLetter().has(l)).map(([l]) => `/nl/glossary/${l}`),
   ];

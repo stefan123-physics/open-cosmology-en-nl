@@ -1,4 +1,5 @@
 import type { GlossaryEntry } from "@/lib/symbols";
+import type { Lang } from "@/lib/i18n/lang";
 
 /**
  * The Greek alphabet and look-alike symbols, for the /symbols page (docs/SYMBOLS_PLAN.md, items 9–10).
@@ -47,30 +48,94 @@ const LOOK_ALIKES: [string, string][] = [
   ["ħ and h", "ħ (h-bar) is Planck's constant divided by 2π."],
 ];
 
-export function GreekPrimer({ entries, hrefOf }: { entries: GlossaryEntry[]; hrefOf: (id: string) => string }) {
+/** The Dutch table: the letters' Dutch names (as lib/speech-nl.ts says them) and a Dutch guide to saying them. */
+const GREEK_NL: [string, string][] = [
+  ["alfa", "AL-fa"],
+  ["bèta", "BÈ-ta"],
+  ["gamma", "GAM-ma"],
+  ["delta", "DEL-ta"],
+  ["epsilon", "EP-sie-lon"],
+  ["zèta", "ZÈ-ta"],
+  ["èta", "È-ta"],
+  ["thèta", "TÈ-ta"],
+  ["jota", "JO-ta"],
+  ["kappa", "KAP-pa"],
+  ["lambda", "LAMB-da"],
+  ["mu", "MU"],
+  ["nu", "NU"],
+  ["ksi", "KSIE"],
+  ["omikron", "O-mie-kron"],
+  ["pi", "PIE"],
+  ["rho", "RO"],
+  ["sigma", "SIG-ma"],
+  ["tau", "TAU (rijmt op dauw)"],
+  ["ypsilon", "IP-sie-lon"],
+  ["fi", "FIE"],
+  ["chi", "CHIE (met de g van gaan)"],
+  ["psi", "PSIE"],
+  ["omega", "O-me-ga"],
+];
+
+const LOOK_ALIKES_NL: [string, string][] = [
+  ["ν en v", "ν is de Griekse letter nu (een frequentie, of een neutrino); v is de Latijnse letter v (een snelheid). De nu loopt onderaan in een punt uit."],
+  ["ρ en p", "ρ (rho) is een dichtheid; p is een druk. Beide staan in ρ + 3p/c². De rho heeft een staart onder de regel."],
+  ["κ en k", "κ (kappa) en k (kromming) staan zelfs samen: voor een open heelal is κ = −k."],
+  ["χ en x", "χ (chi) heeft een lange haal onder de regel; x niet."],
+  ["ω en w", "ω (omega) is onderaan rond; w is puntig."],
+  ["ξ en ζ", "ξ (ksi) heeft drie bogen boven elkaar; ζ (zèta) is één krul."],
+  ["ϕ en φ; ε en ϵ", "Twee manieren om dezelfde letter te schrijven (fi; epsilon). Ze betekenen hetzelfde."],
+  ["∝ en α", "∝ betekent “is evenredig met” en staat op de regel zoals =; α is de letter alfa."],
+  ["ℓ, l en 1", "ℓ is een schrijfletter l, gebruikt voor lengtes zodat hij niet met het getal 1 wordt verward."],
+  ["≈, ∼, ≃ en ∝", "≈ en ≃: dicht bij elkaar in waarde. ∼: dezelfde orde van grootte (binnen een factor van een paar). ∝: dezelfde vorm, op een constante factor na."],
+  ["Δ en ∇", "Δ (hoofdletter delta) betekent “een verandering in”; ∇ (nabla, ondersteboven) is de vectorafgeleide “del”."],
+  ["d, ∂ en δ", "d: een gewone afgeleide of een kleine stap (dx). ∂: een partiële afgeleide, met de andere variabelen vast. δ: een kleine variatie, of het dichtheidscontrast in 8.902."],
+  ["ħ en h", "ħ (h streep) is de constante van Planck gedeeld door 2π."],
+];
+
+const TEXT = {
+  en: {
+    greek: "The Greek alphabet",
+    intro:
+      "Physics borrows Greek letters when it runs out of Latin ones. Here are all 24, with a guide to saying them (where two are given, both are common). Letters used on the site link to their entry in the glossary.",
+    cols: ["Capital", "Small", "Name", "Say it"],
+    lookalike: "Symbols that look alike",
+  },
+  nl: {
+    greek: "Het Griekse alfabet",
+    intro:
+      "De natuurkunde leent Griekse letters als de Latijnse op zijn. Hier staan ze alle 24, met hoe je ze in het Nederlands uitspreekt. Letters die op de site voorkomen, linken naar hun kaart in de symbolenlijst.",
+    cols: ["Hoofdletter", "Kleine letter", "Naam", "Uitspraak"],
+    lookalike: "Symbolen die op elkaar lijken",
+  },
+};
+
+export function GreekPrimer({ entries, hrefOf, lang = "en" }: { entries: GlossaryEntry[]; hrefOf: (id: string) => string; lang?: Lang }) {
+  const t = TEXT[lang];
+  const rows = GREEK.map(([cap, small, name, say], i): [string, string, string, string] =>
+    lang === "en" ? [cap, small, name, say] : [cap, small, GREEK_NL[i][0], GREEK_NL[i][1]]
+  );
+  const lookAlikes = lang === "en" ? LOOK_ALIKES : LOOK_ALIKES_NL;
   const usedGlyph = new Map<string, string>();
   for (const e of entries) for (const g of e.glyphs) usedGlyph.set(g, e.id);
   const linkFor = (chars: string) => chars.split(", ").map((c) => usedGlyph.get(c)).find(Boolean);
   return (
     <>
       <section aria-labelledby="greek-title">
-        <h2 id="greek-title">The Greek alphabet</h2>
-        <p>
-          Physics borrows Greek letters when it runs out of Latin ones. Here are all 24, with a guide to saying them (where two
-          are given, both are common). Letters used on the site link to their entry in the glossary.
-        </p>
+        <h2 id="greek-title">{t.greek}</h2>
+        <p>{t.intro}</p>
         <div>
           <table className="greek-table">
             <thead>
               <tr>
-                <th scope="col">Capital</th>
-                <th scope="col">Small</th>
-                <th scope="col">Name</th>
-                <th scope="col">Say it</th>
+                {t.cols.map((c) => (
+                  <th key={c} scope="col">
+                    {c}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
-              {GREEK.map(([cap, small, name, say]) => {
+              {rows.map(([cap, small, name, say]) => {
                 const id = linkFor(small) ?? linkFor(cap);
                 return (
                   <tr key={name}>
@@ -87,9 +152,9 @@ export function GreekPrimer({ entries, hrefOf }: { entries: GlossaryEntry[]; hre
       </section>
 
       <section aria-labelledby="lookalike-title">
-        <h2 id="lookalike-title">Symbols that look alike</h2>
+        <h2 id="lookalike-title">{t.lookalike}</h2>
         <dl className="lookalikes">
-          {LOOK_ALIKES.map(([pair, text]) => (
+          {lookAlikes.map(([pair, text]) => (
             <div key={pair}>
               <dt>{pair}</dt>
               <dd>{text}</dd>

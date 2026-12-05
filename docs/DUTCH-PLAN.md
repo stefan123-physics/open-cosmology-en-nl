@@ -146,6 +146,11 @@ With this check, a translator can change words but cannot change physics. It als
        }
        ```
        Account A writes the loader (`lib/symbols-nl.ts`: lookup by id and English meaning, and the stale check in `content:check`) and a first file with the `spoken` names of the Greek letters and the 50 most used symbols, so B has real data to test with. Until then B may test with a local copy of that shape.
+       **Changed 2026-12-05 (docs/FINISH-PLAN.md 2a, Account B): the file is split.** With some 26,000 meanings in it, the one file would have added several MB to the browser bundle (`lib/symbols-nl.ts` imports it for the spoken names). Now:
+       - `data/symbols-nl.json` keeps only `name` and `spoken` per entry: `{ "<entry id>": { "name": "…", "spoken": "…" } }` (browser; `lib/symbols-nl.ts`).
+       - The meanings are in `data/symbols-nl/<course id>.json` (server only; `lib/symbols-nl-meanings.ts`, which reads every file): `{ "<entry id>": { "<key>": { "text": "…", "spoken"?: "…", "name"?: "…", "unit"?: "…" } } }`, the key still the first 8 hex of the SHA-1 of the English meaning text. A meaning with `pages` goes in the file of its first page's course, one with `courses` in its first course's file, an unscoped one in `general.json`. `unit` only where the English unit has words ("m (here pc)"); a unit of symbols only ("m/s²") is shown as it is.
+       - `content:check`: a stale key is a warning; a meaning in the wrong file, an unknown id or field, and Dutch text with TeX, `$`, a backslash or an em dash are errors.
+       - Tool: `npm run -s symbols:nl -- <course>` lists what is still to translate (`<entry id> TAB <key> TAB <English text> TAB <unit or -> TAB <name> TAB <spoken>`), `-- --all` gives the counts per file, and `-- --write <course> <tsv>` merges translated lines (`<entry id> TAB <key> TAB <Dutch text> [TAB <Dutch unit> [TAB <name> [TAB <spoken>]]]`) into the file, sorted, one meaning per line, so nobody edits the JSON by hand.
 - Dutch rules: "H nul", "a punt", "x twee punt", "gedeeld door", "de grootheid …, alles in het kwadraat", "wortel uit …, einde wortel", units written out in Dutch ("kilometer per seconde").
 - Dutch `spoken` names go in `data/symbols-nl.json` (§3.8), never in `data/symbols.json`.
 - `lib/voices.ts` prefers `nl-NL` and then `nl-BE` voices on Dutch pages (today it prefers `en-US`/`en-GB`).
@@ -155,7 +160,7 @@ With this check, a translator can change words but cannot change physics. It als
 
 ### 3.8 Glossary and symbols
 - `data/glossary-nl/*.json`: the same word ids as English (so saved words and their flashcards keep working), with the Dutch word, its forms for marking in the text, a short meaning and the "More" text. `lib/rehype-terms.ts` marks Dutch words on Dutch pages. `/nl/glossary/<letter>` is sorted by the Dutch word. Since 2026-12-05 every English word has a Dutch version, so `/nl/glossary` and its letter pages are indexed (no `noindex`) and in the sitemap; the overview names `/glossary` as its English alternate, the letter pages none (their words differ). `/nl/review` is in Dutch too: its texts are `rv.*` in the dictionaries, its cards come from `/nl/flashcards.json` (`app/nl/flashcards.json/route.ts`, Dutch cards with the English card ids).
-- Symbols: a separate file `data/symbols-nl.json`, keyed by the English entry id and meaning, holding the Dutch meaning and spoken name. A separate file keeps the very large `symbols.json` free of merge conflicts between the two accounts.
+- Symbols: separate files, `data/symbols-nl.json` (Dutch names and spoken names, keyed by the English entry id) and `data/symbols-nl/<course>.json` (Dutch meanings, keyed by entry id and a hash of the English meaning; §3.7 point 4). Separate files keep the very large `symbols.json` free of merge conflicts, and the meanings out of the browser bundle.
 
 ### 3.9 Search, offline, flashcards, progress
 - Search: `scripts/build-search.mts` already indexes the MDX sources; it indexes `content-nl/` as a second language, and the search dialog searches only the current language.

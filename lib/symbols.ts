@@ -5,7 +5,9 @@ import rawSymbols from "../data/symbols.json";
 import type { Page, Site } from "./content";
 import { pageNotation, pageTex } from "./tex-scan";
 import { pageCapitals, spokenOnPage } from "./speech";
-import { dutchMeaning } from "./symbols-nl-meanings";
+import { dutchMeaning, meaningComplete, unitNeedsDutch } from "./symbols-nl-meanings";
+import { dutchSymbol } from "./symbols-nl";
+import { dutchName } from "./speech-nl";
 import type { Lang } from "./i18n/lang";
 
 /**
@@ -190,7 +192,40 @@ export type PageSymbol = {
   unit?: string;
   /** Where the symbol's glossary card is: its year page on /symbols (see symbolHrefs) */
   href: string;
+  /** On a Dutch page: "en" for a name, meaning or unit still in English (shown with lang="en"); absent when in the
+   *  page's language. */
+  nameLang?: "en";
+  meaningLang?: "en";
+  unitLang?: "en";
 };
+
+/**
+ * One symbol's name, meaning, unit and spoken name in a language (docs/FINISH-PLAN.md 2b). Dutch: the Dutch meaning of
+ * data/symbols-nl/<course>.json where there is one, else the English text marked "en"; the Dutch name of
+ * data/symbols-nl.json where there is one; the unit in Dutch where the English one has words (lib/symbols-nl-meanings.ts).
+ * The spoken name is what Dutch read-aloud says: a meaning's own Dutch spoken name, else the entry's, else the English
+ * one put into Dutch word by word (lib/speech-nl.ts dutchName), as the speech code does.
+ */
+/** A symbol name that reads the same in Dutch: letters and two-letter labels, "max" and "min" ("x max", "H", "t0"). */
+export const neutralName = (name: string) => name.split(/\s+/).every((w) => w.length <= 2 || w === "max" || w === "min");
+
+export function localSymbolText(s: Pick<RawSymbol, "id" | "name" | "spoken">, m: SymbolMeaning, lang: Lang) {
+  if (lang === "en") return { name: m.name ?? s.name, meaning: m.text, unit: m.unit, spoken: m.spoken ?? s.spoken };
+  const d = dutchMeaning(s.id, m.text);
+  const ds = dutchSymbol(s.id);
+  // A name of letters only ("a", "x max", "H") is the same in Dutch; any other English name is marked English.
+  const name = d?.name ?? (m.name ? undefined : ds?.name) ?? (neutralName(m.name ?? s.name) ? (m.name ?? s.name) : undefined);
+  const unit = m.unit ? (d?.unit ?? m.unit) : undefined;
+  return {
+    name: name ?? m.name ?? s.name,
+    ...(name ? {} : { nameLang: "en" as const }),
+    meaning: d?.text ?? m.text,
+    ...(d?.text ? {} : { meaningLang: "en" as const }),
+    unit,
+    ...(m.unit && !d?.unit && unitNeedsDutch(m.unit) ? { unitLang: "en" as const } : {}),
+    spoken: d?.spoken ?? (m.spoken ? dutchName(m.spoken) : (ds?.spoken ?? dutchName(s.spoken))),
+  };
+}
 
 /**
  * The glossary is split into one page per year (/symbols/year-N): a single page with every symbol grew past Vercel's
@@ -201,6 +236,32 @@ export const symbolYearPath = (year: number) => `/symbols/year-${year}`;
 
 /** Link to a symbol's card on a year page. */
 export const symbolHref = (id: string, year: number) => `${symbolYearPath(year)}#sym-${id}`;
+
+/**
+ * Whether every meaning shown on a year's symbol page is in Dutch (text, and unit where the English one has words):
+ * /nl/symbols/year-N is noindex and out of the sitemap until it is (docs/FINISH-PLAN.md 2e), as a course page is
+ * until its texts are (lib/course-nl.ts `complete`). Returns the counts too, for the page's progress note.
+ */
+export function dutchYearProgress(site: Site, year: number): { done: number; total: number; complete: boolean } {
+  let done = 0;
+  let total = 0;
+  for (const e of glossary(site)) {
+    if (!e.pages.some((p) => p.yearNumber === year)) continue;
+    for (const m of meaningsInYear(e, year).meanings) {
+      total++;
+      if (meaningComplete(dutchMeaning(e.id, m.text), m.unit)) done++;
+    }
+  }
+  return { done, total, complete: done === total };
+}
+
+/** The years that have a symbol page, and whether all of them are in Dutch (then /nl/symbols is indexed too). */
+export function dutchSymbolPages(site: Site): { years: { year: number; complete: boolean }[]; complete: boolean } {
+  const years = [...new Set(glossary(site).flatMap((e) => e.pages.map((p) => p.yearNumber)))]
+    .sort((a, b) => a - b)
+    .map((year) => ({ year, complete: dutchYearProgress(site, year).complete }));
+  return { years, complete: years.every((y) => y.complete) };
+}
 
 const hrefCache = new WeakMap<Site, Map<string, string>>();
 /** Link to each symbol's card on the page of the year it is first used (for the /symbols index). */
@@ -238,7 +299,7 @@ export function pageSpoken(page: Pick<Page, "slug" | "course">, lang: Lang = "en
 }
 
 /** Symbols used on a page that have a meaning there, in the order of the glossary. */
-export function symbolsOnPage(page: Page, hrefOf: (id: string) => string = (id) => `/symbols#sym-${id}`): PageSymbol[] {
+export function symbolsOnPage(page: Page, hrefOf: (id: string) => string = (id) => `/symbols#sym-${id}`, lang: Lang = "en"): PageSymbol[] {
   const used = pageNotation(page);
   // "Say it" as read-aloud says it on this page: "capital R" where the page also uses r (lib/speech.ts).
   const capitals = pageCapitals(pageTex(page));
@@ -246,21 +307,22 @@ export function symbolsOnPage(page: Page, hrefOf: (id: string) => string = (id) 
   for (const s of loadSymbols()) {
     if (!usesSymbol(s, used)) continue;
     const m = meaningFor(s, page);
-    if (m)
-      out.push({
-        id: s.id,
-        display: s.display,
-        displayHtml: noTranslate(katex.renderToString(s.display, { output: "html", throwOnError: false })),
-        glyphs: s.glyphs,
-        compounds: s.compounds,
-        kind: s.kind,
-        name: m.name ?? s.name,
-        spoken: spokenOnPage(m.spoken ?? s.spoken, s.keys.find((k) => used.has(k)) ?? s.keys[0], capitals),
-        sounds: s.sounds,
-        meaning: m.text,
-        ...(m.unit ? { unit: m.unit } : {}),
-        href: hrefOf(s.id),
-      });
+    if (!m) continue;
+    const { spoken, unit, ...local } = localSymbolText(s, m, lang);
+    out.push({
+      id: s.id,
+      display: s.display,
+      displayHtml: noTranslate(katex.renderToString(s.display, { output: "html", throwOnError: false })),
+      glyphs: s.glyphs,
+      compounds: s.compounds,
+      kind: s.kind,
+      ...local,
+      spoken: spokenOnPage(spoken, s.keys.find((k) => used.has(k)) ?? s.keys[0], capitals, lang),
+      // "Sounds like" is an English pronunciation hint ("fye"): English pages only.
+      ...(lang === "en" && s.sounds ? { sounds: s.sounds } : {}),
+      ...(unit ? { unit } : {}),
+      href: hrefOf(s.id),
+    });
   }
   return out;
 }
@@ -272,8 +334,11 @@ export type GlossaryEntry = SymbolEntry & {
   pages: Page[];
 };
 
-/** Every glossary symbol that the site actually uses, with the lessons where it appears. */
+const glossaryCache = new WeakMap<Site, GlossaryEntry[]>();
+/** Every glossary symbol that the site actually uses, with the lessons where it appears (once per site object). */
 export function glossary(site: Site): GlossaryEntry[] {
+  const hit = glossaryCache.get(site);
+  if (hit) return hit;
   const notation = new Map(site.pages.map((p) => [p.slug, pageNotation(p)]));
   const out: GlossaryEntry[] = [];
   for (const s of loadSymbols()) {
@@ -281,5 +346,6 @@ export function glossary(site: Site): GlossaryEntry[] {
     if (!pages.length) continue;
     out.push({ ...s, pages, firstYear: Math.min(...pages.map((p) => p.yearNumber)) });
   }
+  glossaryCache.set(site, out);
   return out;
 }

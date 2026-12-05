@@ -11,6 +11,7 @@ import { checkParity } from "../lib/nl-parity";
 import { checkCourseOverlays } from "../lib/course-nl";
 import { checkSymbolsNl } from "../lib/symbols-nl-meanings";
 import rawSymbolsForNl from "../data/symbols.json";
+import rawSymbolsNlBrowser from "../data/symbols-nl.json";
 import { resolveCiteKeys } from "./cite-keys";
 import { loadSymbols, meaningFor, pageSpoken, usesSymbol } from "../lib/symbols";
 import { buildMatcher, loadGlossary, proseOf, termMeaningFor } from "../lib/glossary";
@@ -32,8 +33,16 @@ const problems: Problem[] = [...site.problems, ...dutch.problems];
 // Dutch course and year texts (content-nl/**/_course.json, _year.json; lib/course-nl.ts): known lectures, chapters and
 // themes, same maths in titles, no em dash; a missing file or text and a stale translatedFrom are warnings.
 problems.push(...checkCourseOverlays(site));
-// data/symbols-nl.json: known ids, and no Dutch meaning whose English text has changed (docs/DUTCH-PLAN.md §3.7).
-for (const p of checkSymbolsNl(rawSymbolsForNl as { id: string; meanings: { text: string }[] }[])) problems.push({ ...p, file: "data/symbols-nl.json" });
+// Dutch symbols (docs/DUTCH-PLAN.md §3.7 point 4, docs/FINISH-PLAN.md 2a): data/symbols-nl.json (names, spoken names)
+// and data/symbols-nl/<course>.json (meanings): known ids, plain text, each meaning in its course's file, and no
+// Dutch meaning whose English text has changed (a warning).
+problems.push(
+  ...checkSymbolsNl(
+    rawSymbolsForNl as Parameters<typeof checkSymbolsNl>[0],
+    (slug) => site.pageBySlug.get(slug)?.course,
+    rawSymbolsNlBrowser as Record<string, unknown>
+  )
+);
 const err = (file: string, message: string) => problems.push({ level: "error", file, message });
 const warn = (file: string, message: string) => problems.push({ level: "warning", file, message });
 

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site-url";
+import { getSite } from "@/lib/content";
+import { dutchSymbolPages, symbolYearPath } from "@/lib/symbols";
 
 /**
  * /robots.txt (docs/VERCEL-USAGE.md). Every lesson stays open to every crawler. Kept out are only addresses that no
@@ -20,6 +22,7 @@ export default function robots(): MetadataRoute.Robots {
           "/nl/search-index.json",
           "/glossary-usage.json",
           "/symbols-usage.json",
+          "/nl/symbols-usage.json",
           "/set-units.json",
           "/offline-manifest.json",
           "/version.json",
@@ -27,7 +30,11 @@ export default function robots(): MetadataRoute.Robots {
           "/pagefind/",
           "/pagefind-nl/",
           "/phet/",
-          "/nl/symbols/",
+          // Dutch symbol pages whose meanings are not all Dutch yet (lib/symbols.ts dutchSymbolPages): open by
+          // themselves once they are (docs/FINISH-PLAN.md 2e).
+          ...dutchSymbolPages(getSite())
+            .years.filter((y) => !y.complete)
+            .map((y) => `/nl${symbolYearPath(y.year)}`),
           "/nl/glossary/",
         ],
       },
