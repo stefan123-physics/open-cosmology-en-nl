@@ -7,6 +7,8 @@ import { renderInlineTex } from "@/lib/tex";
 import { shareMetadata } from "@/lib/share";
 import { CourseNav } from "@/components/CourseNav";
 import { Credit } from "@/components/Credit";
+import { MathText } from "@/components/MathText";
+import { summaryHtml, summaryPlain } from "@/lib/summary";
 import { LinkBar, LinkBars } from "@/components/LinkBar";
 import { Quiz } from "@/components/Quiz";
 import { Flashcards } from "@/components/Flashcards";
@@ -54,8 +56,8 @@ export function lessonMetadata(params: Params, lang: Lang): Metadata {
   const alternates = hasDutch ? { alternates: { languages: { en: found.page.href, nl: localHref(found.page.href, "nl") } } } : {};
   return {
     title,
-    description: page.summary,
-    ...shareMetadata(title, page.summary, "article"),
+    description: summaryPlain(page.summary, translated ? lang : "en"),
+    ...shareMetadata(title, summaryPlain(page.summary, translated ? lang : "en"), "article"),
     ...alternates,
     ...(translated ? {} : { robots: { index: false } }),
   };
@@ -163,7 +165,11 @@ What is wrong (and, if you know, what it should be):
 
         <header className="topic-header">
           <h1>{page.title}</h1>
-          {page.summary && <p className="topic-summary">{page.summary}</p>}
+          {page.summary && (
+            <p className="topic-summary">
+              <MathText text={page.summary} html={summaryHtml(page.summary, { dutch: local.lang === "nl" })} />
+            </p>
+          )}
           <div className="topic-source" data-noread>
             <LinkBar
               href={page.source.url}
@@ -301,7 +307,7 @@ What is wrong (and, if you know, what it should be):
             <LinkBars>
               {practice.map((p) => (
                 <li key={p.slug}>
-                  <LinkBar href={href(p.href)} title={fill(t["lesson.practiseSet"], { set: setLabel(p) })} sub={dutch?.bySlug.get(p.slug)?.fm.summary ?? p.summary} />
+                  <LinkBar href={href(p.href)} title={fill(t["lesson.practiseSet"], { set: setLabel(p) })} sub={summaryPlain(dutch?.bySlug.get(p.slug)?.fm.summary ?? p.summary, dutch?.bySlug.has(p.slug) ? "nl" : "en")} />
                 </li>
               ))}
             </LinkBars>
@@ -330,7 +336,7 @@ What is wrong (and, if you know, what it should be):
           <>
             {/* The credits are the English page's, word for word (licences, sources); docs/nl/STIJL.md §7 adds one line. */}
             <div className="lang-wrap" lang="en">
-              <Credit page={page} course={course} />
+              <Credit page={page} course={course} heading={<span lang="nl">{t["credit.heading"]}</span>} />
             </div>
             <p className="credit-translation muted small" data-noread>
               {t["credit.translated"]}{" "}

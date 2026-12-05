@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useT } from "@/lib/i18n/use-lang";
 
 export function ThemeToggle() {
+  const t = useT();
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
   useEffect(() => {
     let saved: string | null = null;
@@ -21,7 +23,7 @@ export function ThemeToggle() {
   return (
     <button
       className="theme-toggle"
-      aria-label={`Switch to ${next} mode`}
+      aria-label={next === "dark" ? t["theme.toDark"] : t["theme.toLight"]}
       onClick={() => {
         document.documentElement.setAttribute("data-theme", next);
         try {

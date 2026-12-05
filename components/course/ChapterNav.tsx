@@ -10,7 +10,8 @@ export type ChapterLink = { id: string; label: string; title: string; empty: boo
  * put with reduced motion). The chapter in view is marked with aria-current. Plain anchor links, so it also works
  * without JavaScript and offline.
  */
-export function ChapterNav({ chapters }: { chapters: ChapterLink[] }) {
+/** `titleLang` marks the chapter titles' language where it differs from the page's (English titles on a Dutch page). */
+export function ChapterNav({ chapters, titleLang }: { chapters: ChapterLink[]; titleLang?: string }) {
   const t = useT();
   const [active, setActive] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
@@ -63,7 +64,7 @@ export function ChapterNav({ chapters }: { chapters: ChapterLink[] }) {
           <li key={c.id} data-empty={c.empty ? "" : undefined}>
             <a href={`#${c.id}`} aria-current={active === c.id ? "location" : undefined} onFocus={() => setHidden(false)}>
               <span className="chapter-nav-label">{c.label}</span>
-              <span className="chapter-nav-title">{c.title}</span>
+              <span className="chapter-nav-title" lang={titleLang}>{c.title}</span>
             </a>
           </li>
         ))}
