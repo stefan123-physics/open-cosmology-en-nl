@@ -4848,3 +4848,18 @@ Ferreras, *Fundamentals of Dark Matter* (Year V, open textbook), All sections wi
 | period (general periodic motion) | de periode | "trillingstijd" only for a pure oscillation |
 | pure number | een zuiver getal | not "onbenoemd getal" |
 | dashed (curve) | gestreept | never "gestippeld" (that is dotted) |
+
+## Additions (Account A, 2026-12-05, 8.09 Section 5.1 and Problem Set 6)
+
+| English | Dutch | Note |
+|---|---|---|
+| polar action (J_θ) | de werking van de poolhoek | as on the Kepler page; not "polaire werking" |
+| additive constant | de additieve constante | not "optelconstante" |
+| signed distance | een afstand met teken | |
+| cyclotron frequency | de cyclotronfrequentie | |
+| rosette (orbit) | de rozet | |
+| key observation | het belangrijkste inzicht | |
+| variation of constants | variatie van constanten | existing row |
+| partial sums | de partiële sommen | |
+| celestial mechanics | de hemelmechanica | |
+| period τ = dJ/dE (non-harmonic) | de periode | "trillingstijd" only for a harmonic oscillation |
