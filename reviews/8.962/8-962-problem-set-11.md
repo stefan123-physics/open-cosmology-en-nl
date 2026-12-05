@@ -125,3 +125,16 @@ COUNTS: errors=3 warnings=2 info=3
 - Info (3(b)): "about 2.2 turns" becomes "about 2.25 turns" (2.245 by our run, 2.25 by the reviewer's); the calcs fact entry is updated to match.
 - Info (3(e), 37 e-foldings and about 110 GM): no change needed. The page uses ln(2Δ/ε) with Δ = 1, ε = 10⁻¹⁶, which gives 109.9 GM.
 - `status: reviewed`.
+
+## Later fix (2026-12-05, Account B)
+
+Maths that stood as plain text put in `$...$` (found while translating the page into Dutch; no change of meaning):
+- Summary: "before the surface reaches $r = 2GM$".
+- Formula label "Problem 1(d): the integrand in terms of $\eta$".
+- Formula label "Problem 1(f): the interior metric with $\eta$ as time".
+- Problem 3(e), caption of the second graph: "has the height $9/7 = 1.286$".
+- Problem 2(a): Step titles "The $tt$ equation" and "The $rr$ equation", Formula labels "The $tt$ field equation" and "The $rr$ field equation" (as the lesson schwarzschild-birkhoff-tov writes them).
+- Answer choices (rendered with KaTeX): `p1b-end` ($a$ four times, $r = 0$), `p2e-q` first choice ($z$), `p3b-lim` and `p3c-lim` ($6GM$, $4GM$, $2GM$, $3GM$, $\hat E = 1$, $\hat E$, $\hat L$), `p3e-both` ($3GM < r \le 4GM$, $\hat E \ge 1$, $4GM < r < 6GM$, $\hat E < 1$, $3GM < r < 6GM$).
+- Problem 1(e), step "Check the result": "the proper volume of the curved interior is larger, and $\rho_0$ times the difference is the binding energy." (was "and the difference is the binding energy": a difference of volumes is not an energy; Dutch review finding 1). No `shown:` line quotes this sentence.
+- calcs/8.962/8-962-problem-set-11.yaml: the `shown:` line of `p3e-graph` now quotes "Its peak at $r = 3.5$ has the height $9/7 = 1.286$"; no other `shown:` line quotes these texts, and every `shown:` string still occurs exactly once on the page. The `where:` lines describe the steps in their own words and are unchanged.
+- Orchestrator (2026-12-05): in the choices of p3b-lim, p3c-lim and p3e-both the hatted symbols and inequalities are plain Unicode again (Ê, L̂, ≤, ≥, as before the plain-maths pass), in both languages; $a$, $z$, $r = 0$ and $NGM$ stay in maths. Reason: `pageTex` (lib/tex-scan.ts) reads `$…$` inside JS strings with the backslashes still doubled, so `\\hat`, `\\le`, `\\ge` became stray letters h, l, g, which failed the symbols check and the read-aloud case check (l against L, g against G).

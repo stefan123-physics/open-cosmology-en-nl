@@ -1,0 +1,1078 @@
+---
+translatedFrom: "67be4a46de3e"
+status: reviewed
+title: "Opgavenset 11: een ster stort ineen tot een zwart gat, een sterrenhoop met cirkelbanen, en banen rond een zwart gat, numeriek berekend"
+summary: "Drie opgaven over zwarte gaten (black holes) en compacte lichamen (compact bodies). Een bol van drukloos stof (pressureless dust) stort ineen: binnen is hij een stuk van een gesloten heelal (closed universe) met de metriek (metric) van Robertson en Walker, buiten is het de Schwarzschildruimtetijd (Schwarzschild spacetime), en door de twee op elkaar aan te sluiten zie je wanneer en waar de waarnemingshorizon (event horizon) ontstaat, nog voordat het oppervlak $r = 2GM$ bereikt. Een statische sterrenhoop (star cluster) met sterren op cirkelbanen (circular orbits): veldvergelijkingen (field equations) zoals de TOV-vergelijkingen (TOV equations), maar zonder radiale druk (radial pressure), een effectieve potentiaal (effective potential), de stabiliteit (stability) van de banen, en de grootste roodverschuiving (redshift) die zo'n sterrenhoop kan geven. Tot slot de banen van een testdeeltje (test body) rond een zwart gat van Schwarzschild (Schwarzschild black hole), numeriek geïntegreerd: eenheden voor een gat van tien zonsmassa's (solar masses), een langsvlucht (fly-by), een precesserende gebonden baan (bound orbit), en stabiele en instabiele cirkelbanen."
+---
+
+Deze set oefent vijf lessen: [de metriek van Robertson en Walker en de vergelijkingen van Friedmann](/courses/8-962/frw-cosmology-from-symmetry), [de Schwarzschildmetriek en de TOV-vergelijkingen](/courses/8-962/schwarzschild-birkhoff-tov), [sterren met constante dichtheid en radiale val](/courses/8-962/buchdahl-equations-of-state-schwarzschild), [de waarnemingshorizon en Kruskalcoördinaten](/courses/8-962/event-horizons-kruskal-kerr) en [banen rond een zwart gat](/courses/8-962/schwarzschild-orbits-photon-ring). De opgaven volgen Problem Set 11 van MIT, in onze eigen woorden. MIT publiceert geen uitwerkingen bij de opgavensets van deze cursus, dus de hints en de uitwerkingen hier zijn van ons.
+
+Een paar dingen die je over de bron moet weten. Bovenaan het blad staat "8.962 Spring 2006": voor de cursus van 2020 gebruikte MIT een ouder blad opnieuw, en onze bron is de pagina die de cursus van 2020 daarvoor heeft. Het blad heeft gedrukte paginanummers, die hieronder als "p. 1" tot en met "p. 4" voorkomen. De transcripten van de colleges hebben geen gedrukte paginanummers, dus een transcriptpagina hieronder is een pagina van de pdf. Een transcript legt vast wat er gezegd is, niet wat er op het bord geschreven is, dus een formule die naar een transcriptpagina verwijst, staat hier in de vorm van de les bij dat college. Het blad heeft geen figuur. Opgave 1(g) vraagt om een schets; wij geven in plaats daarvan een grafiek die uit de formules is berekend.
+
+Een paar details van het blad worden als volgt behandeld. Het blad schrijft de energie en het impulsmoment (angular momentum) per massa-eenheid als $E$ in Opgave 1 en als $\hat E$, $\hat L$ in Opgaven 2 en 3; wij schrijven overal $\hat E$ en $\hat L$, zoals de les bij college 23 doet. Opgave 1(d) van het blad verwijst naar het verband tussen $E$ en $R$ dat "in (b) gevonden" is; het werd gevonden in onderdeel (c). In Opgaven 1 en 2 laten we $G$ overal staan, zoals het blad doet; Opgave 3 neemt $GM = 1$, zoals het blad vraagt.
+
+Sommige keuzes zijn van ons, elk gemarkeerd waar ze voorkomen:
+
+- de vorm van de effectieve potentiaal in Opgave 2(b) (het blad vraagt ons er een te definiëren);
+- in Opgave 2(c) de exacte lokale voorwaarde, met de dichtheidsterm; de voldoende voorwaarde $Gm/r < 1/6$, die nodig is overal waar geen materie is, wordt in de uitwerking besproken;
+- in Opgave 2(d) de lezing van "alle banen stabiel" waarin ook een ster meetelt die aan de uiterste rand van de sterrenhoop staat en een klein beetje naar buiten wordt geduwd, de lege ruimte rond de sterrenhoop in;
+- in Opgave 2(e) de roodverschuiving van licht van een bron die in de sterrenhoop in rust is: de gravitationele roodverschuiving (gravitational redshift); als controle komt er een opmerking over de beweging van de sterren bij;
+- in Opgave 3 elke baan die we construeren: $\hat E = 1.1$ voor de langsvlucht van onderdeel (b), de keerpunten (turning points) $10\,GM$ en $50\,GM$ voor de gebonden baan van onderdeel (c), $r = 10\,GM$ voor de stabiele cirkelbaan van onderdeel (d) en $r = 3.5\,GM$ voor de instabiele van onderdeel (e);
+- in Opgave 3 de manier waarop we integreren: de tweedeordevergelijking van onderdeel (a), opgelost met `solve_ivp` van SciPy (methode RK45, relatieve en absolute tolerantie $10^{-12}$). De tabellen met numerieke uitkomsten komen uit die berekeningen.
+
+Sommige vakken zijn onze toevoeging, elk gemarkeerd waar het staat: het vak voor de ineenstortingstijd (collapse time) in Opgave 1(d), het vak van Opgave 1(b), de vertrekparameter in Opgave 1(f), en elk vak van Opgave 3 behalve de eenheden van onderdeel (a).
+
+## Zo geef je antwoord
+
+Werk elke opgave eerst uit op papier (of, voor Opgave 3, op je computer). Typ daarna je uitkomst in het antwoordvak en druk op Controleren. Een getalvak accepteert elke waarde binnen de tolerantie die ernaast staat, in de eenheid die de vraag noemt. Een formulevak neemt gewone tekst aan, bijvoorbeeld `2*G*M/r^2`, en accepteert elke juiste schrijfwijze van het antwoord. Het behandelt zijn letters als onafhankelijk, dus elke vraag zegt welke letters je typt: `Rstar` voor $R_*$, `R0` voor $R_0$, `rho0` voor $\rho_0$, `rho` voor $\rho$, `E` voor $\hat E$, `L` voor $\hat L$ en `Phi` voor $\Phi$.
+
+Geef een getalantwoord in 3 significante cijfers (significant figures) en houd er 4 aan in tussenstappen; een antwoord met maar 2 significante cijfers wordt misschien wel, misschien niet geaccepteerd. Waar een vak meer cijfers nodig heeft, zegt zijn label dat.
+
+Het blad van MIT geeft geen punten. De punten hier, en hun verdeling over de onderdelen, zijn van ons. Verschillende onderdelen vragen je iets te laten zien. Die onderdelen hebben geen vak, of alleen een klein vak: open de uitwerking en beoordeel jezelf. Als je vastzit, open dan de hints één voor één. Elk onderdeel eindigt met zijn volledige uitwerking. Probeer het eerst zelf voordat je die opent: een antwoord dat je geeft nadat je de uitwerking hebt geopend, levert geen punten op. Je score wordt alleen in deze browser bewaard.
+
+De conventies zijn die van de lessen. De lichtsnelheid (speed of light) is 1, de metriek heeft de signatuur (signature) $(-,+,+,+)$, en $d\Omega^2 = d\theta^2 + \sin^2\theta\,d\phi^2$. Een punt boven een grootheid staat voor een afgeleide naar de tijd die de opgave noemt.
+
+## Opgave 1
+
+<Exercise id="p1" title="Het ontstaan van een zwart gat" points={40} mit="Problem 1">
+
+Het zwarte gat van Schwarzschild uit de colleges bestaat voor alle tijden. Hier zien we hoe er een kan ontstaan uit iets gewoons: een bolvormige ster van drukloos stof die ineenstort. De ster begint in rust met straal $R_*$ en massa $M$, en haar stof is gelijkmatig verdeeld. Volgens de stelling van Birkhoff (Birkhoff's theorem) is de ruimtetijd buiten de ster de Schwarzschildruimtetijd:
+
+<Formula label="Opgave 1: het uitwendige" tex="ds^2 = -\left(1 - \frac{2GM}{r}\right)dt^2 + \frac{dr^2}{1 - 2GM/r} + r^2\,d\Omega^2 \qquad (r > R_*)" cite="mit" at="Problem 1, p. 1" />
+
+Binnen ziet het stof er overal en in elke richting hetzelfde uit, dus een metriek van Robertson en Walker (Robertson–Walker metric) beschrijft het. De ster moet onder haar eigen zwaartekracht invallen, dus we nemen de gesloten metriek:
+
+<Formula label="Opgave 1: het inwendige" tex="ds^2 = -d\tau^2 + a^2(\tau)\,R_0^2\left(d\chi^2 + \sin^2\chi\,d\Omega^2\right) \qquad (r < R_*)" cite="mit" at="Problem 1, p. 1" />
+
+Er komen twee verschillende tijden voor. Buiten is $t$ de Schwarzschildtijd (Schwarzschild time), de tijd van verre waarnemers. Binnen is $\tau$ de eigentijd (proper time) van elk stofdeeltje.
+
+<Part label="a" points={6}>
+
+Voor een gesloten ruimtetijd van Robertson en Walker, gevuld met drukloos stof, heeft de schaalfactor (scale factor) een oplossing in gesloten vorm (closed-form solution), gegeven met een parameter $\eta$:
+
+<Formula label="Opgave 1(a): de parametrische oplossing" tex="a = \frac{a_{\text{max}}}{2}\left(1 + \cos\eta\right), \qquad \tau = \frac{a_{\text{max}}R_0}{2}\left(\eta + \sin\eta\right), \qquad 0 \le \eta \le \pi" cite="mit" at="Problem 1(a), p. 1" />
+
+Laat zien dat ze de vergelijkingen van Friedmann (Friedmann equations) voor $k = 1$ met stof oplost. Omdat $a$ altijd vermenigvuldigd met $R_0$ voorkomt, mag je $a_{\text{max}} = 1$ nemen. Bepaal daarna de dichtheid $\rho_0$ aan het begin, $\eta = 0$, in termen van $R_0$ (typ `R0` en `G`).
+
+<Hint>
+
+Met het lijnelement (line element) hierboven is de krommingsterm (curvature term) van de eerste vergelijking van Friedmann $1/(a^2R_0^2)$. Stof houdt $\rho a^3$ constant, dus $\rho = \rho_0/a^3$ met $a_{\text{max}} = 1$.
+
+</Hint>
+
+<Hint>
+
+Bereken $da/d\tau$ als $(da/d\eta)/(d\tau/d\eta)$, en schrijf $\sin^2\eta$ als $(1 - \cos\eta)(1 + \cos\eta)$.
+
+</Hint>
+
+<Answer id="p1a-rho0" label="$\rho_0 =$" expr="3/(8*pi*G*R0^2)"
+  vars={{ G: [0.5, 2], R0: [1, 10] }} names={{ R0: "R_0" }}
+  mistakes={[
+    { expr: "1/(8*pi*G*R0^2)", hint: "De eerste vergelijking van Friedmann bevat 8πGρ/3: de factor 3 van de noemer is onderweg verloren gegaan." },
+    { expr: "sqrt(3/(8*pi*G))/R0", hint: "Dat is de wortel uit het antwoord: ρ₀ gaat als 1/R₀², omdat Gρ de eenheid 1/tijd² heeft, en dat is 1/lengte² met c = 1." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Vul de parametrische $a$ en $da/d\tau$ in de eerste vergelijking van Friedmann in. Elke term varieert dan als $1/a$ of is constant, en beide soorten kloppen alleen als $\rho_0$ en $R_0$ aan elkaar gekoppeld zijn.
+
+<Step title="De vergelijkingen van Friedmann">
+
+Voor de gesloten metriek, geschreven met $R_0$, luiden de vergelijkingen van de les
+
+<Formula label="De vergelijkingen van Friedmann" tex="\left(\frac{\dot a}{a}\right)^2 = \frac{8\pi G}{3}\,\rho - \frac{1}{a^2R_0^2}, \qquad \frac{\ddot a}{a} = -\frac{4\pi G}{3}\left(\rho + 3P\right)" cite="reading1" at="transcript p. 13" />
+
+met $P = 0$ voor stof en $\rho = \rho_0/a^3$. (De les schrijft de krommingsterm als $\kappa/a^2$; hier is $\kappa = 1/R_0^2$.)
+
+</Step>
+
+<Step title="De eerste vergelijking">
+
+$da/d\eta = -\frac12\sin\eta$ en $d\tau/d\eta = \frac{R_0}{2}(1 + \cos\eta) = R_0\,a$, dus $\dot a = -\sin\eta/(2R_0a)$. Met $\sin^2\eta = (1 - \cos\eta)(1 + \cos\eta) = 2a(1 - \cos\eta)$ en $1 - \cos\eta = 2 - 2a$:
+
+<Formula label="Opgave 1(a): het linkerlid" tex="\dot a^2 = \frac{\sin^2\eta}{4R_0^2a^2} = \frac{1 - a}{R_0^2\,a} = \frac{1}{R_0^2\,a} - \frac{1}{R_0^2}" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+De vergelijking van Friedmann maal $a^2$ is $\dot a^2 = \frac{8\pi G\rho_0}{3a} - \frac{1}{R_0^2}$. De constante termen kloppen; de termen met $1/a$ kloppen als
+
+<Formula label="Opgave 1(a): dichtheid en lengteschaal" tex="\frac{8\pi G\rho_0}{3} = \frac{1}{R_0^2} \qquad\Longleftrightarrow\qquad \rho_0 = \frac{3}{8\pi G R_0^2}" cite="mit" at="Problem 1(a), p. 1 (our own solution)" />
+
+</Step>
+
+<Step title="De tweede vergelijking">
+
+Voor stof volgt de tweede vergelijking uit de eerste (differentieer die en gebruik $\dot\rho = -3\rho\,\dot a/a$), maar je kunt haar ook direct controleren. Omdat $\dot a = -\tan(\eta/2)/R_0$ en $\cos^2(\eta/2) = a$, is $\ddot a = \frac{d\dot a/d\eta}{d\tau/d\eta} = -\frac{1}{2R_0 a}\cdot\frac{1}{R_0 a} = -\frac{1}{2R_0^2a^2}$, en $-\frac{4\pi G}{3}\rho\,a = -\frac{4\pi G\rho_0}{3a^2} = -\frac{1}{2R_0^2a^2}$. Ze komen overeen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: met $c = 1$ is $G\rho$ 1 gedeeld door een tijd in het kwadraat, en dat is 1 gedeeld door een lengte in het kwadraat, net als $1/R_0^2$. Bij $\eta = 0$ is het stof in rust ($\dot a = 0$), zoals de opgave vereist, en de kromtestraal (curvature radius) $R_0$ is de straal waarbij een gesloten heelal met dichtheid $\rho_0$ daar net ophoudt met uitdijen. In ons rekenbestand wordt het verband bij andere waarden van $\eta$ gecontroleerd met numerieke afgeleiden van de parametrische oplossing.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={4}>
+
+De oplossing voor de inwendige tijd geldt alleen tot $\tau = \pi R_0/2$. Wat gebeurt er daarna met het inwendige? Het vak is onze toevoeging.
+
+<Hint>
+
+Kijk naar $a$ bij $\eta = \pi$, en naar wat dat doet met $\rho = \rho_0/a^3$.
+
+</Hint>
+
+<Answer id="p1b-end" label="Bij $\tau = \pi R_0/2$:" choices={["$a$ gaat vloeiend door nul, en het stof stroomt door het centrum naar buiten om aan de andere kant weer uit te dijen", "$a$ houdt op met krimpen bij een kleine maar eindige grootte, bepaald door hoe snel het stof viel, en de ster komt daar tot rust", "$a$ bereikt nul: al het stof komt tegelijk aan bij $r = 0$, en dichtheid en kromming worden oneindig", "$a$ blijft krimpen maar bereikt nooit nul, want dat kost een oneindige eigentijd van het stof"]} answer={2} />
+
+<Solution>
+
+**Het idee.** Bij $\eta = \pi$ bereikt de schaalfactor nul, op dezelfde eigentijd voor elk stofdeeltje.
+
+<Step title="De totale ineenstorting">
+
+$\eta = \pi$ geeft $\tau = \pi R_0/2$ en $a = 0$. De eigengrootte van de ster, $a R_0 \sin\chi$ als omtrek gedeeld door $2\pi$, is dan nul: al het stof is tegelijk bij $r = 0$, en $\rho = \rho_0/a^3$ is oneindig. De kromming van een ruimtetijd van Robertson en Walker groeit met $\rho$, dus dit is een echte singulariteit (singularity), zoals de Big Crunch van een gesloten heelal. De geodeten (geodesics) van het stof eindigen daar; de metriek heeft geen voortzetting, en de formule van de cycloïde (cycloid) voor $\eta > \pi$ (een nieuwe uitdijing) beschrijft niets fysisch.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De eigentijd tot de totale ineenstorting, $\pi R_0/2$, is eindig: het stof komt er in zijn eigen tijd aan. Onderdeel (d) vindt dezelfde tijd van buitenaf, voor de stofdeeltjes aan het oppervlak.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+Nu kijken we van buitenaf naar het oppervlak van de ster.
+
+<Part label="c" points={5}>
+
+Neem een zuiver radiale baan in de Schwarzschildruimtetijd ($\hat L = 0$) met energie per massa-eenheid $\hat E$. Bepaal de straal $R$ waar de radiale snelheid (radial velocity) nul is, in termen van $G$, $M$ en $\hat E$ (typ `E`). Dit bepaalt de energie van een stofdeeltje aan het oppervlak van de ster op het moment dat het begint te vallen.
+
+<Hint>
+
+De radiale vergelijking van de les bij college 23 geldt voor elke $\hat L$. Neem $\hat L = 0$ en $dr/d\tau = 0$.
+
+</Hint>
+
+<Answer id="p1c-turn" label="$R =$" expr="2*G*M/(1 - E^2)"
+  vars={{ G: [0.5, 2], M: [1, 2], E: [0.2, 0.9] }} names={{ E: "\\hat E" }}
+  mistakes={[
+    { expr: "2*G*M/(1 - E)", hint: "De radiale vergelijking bevat het kwadraat van de energie: het keerpunt ligt waar 1 − 2GM/R gelijk is aan Ê²." },
+    { expr: "2*G*M*(1 - E^2)", hint: "Los 1 − 2GM/R = Ê² op naar R: 2GM wordt gedeeld door 1 − Ê², niet ermee vermenigvuldigd." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Met $\hat L = 0$ is de effectieve potentiaal $1 - 2GM/r$, en het lichaam keert om waar die gelijk is aan $\hat E^2$.
+
+<Step title="De radiale vergelijking">
+
+De les geeft
+
+<Formula label="Radiale vergelijking van een Schwarzschildgeodeet" tex="\left(\frac{dr}{d\tau}\right)^2 = \hat E^2 - V_\text{eff}(r), \qquad V_\text{eff} = \left(1 - \frac{2GM}{r}\right)\left(1 + \frac{\hat L^2}{r^2}\right)" cite="reading4" at="transcript p. 5" />
+
+</Step>
+
+<Step title="Het keerpunt">
+
+Met $\hat L = 0$ is $dr/d\tau = 0$ waar $1 - 2GM/R = \hat E^2$:
+
+<Formula label="Opgave 1(c): de straal van rust" tex="R = \frac{2GM}{1 - \hat E^2}, \qquad \hat E^2 = 1 - \frac{2GM}{R}" cite="mit" at="Problem 1(c), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$\hat E < 1$ geeft $R > 2GM$: een gebonden lichaam dat buiten de horizon vanuit rust valt. Als $\hat E \to 1$, gaat $R \to \infty$: een lichaam dat vanuit rust op oneindig valt, heeft $\hat E = 1$. Ver weg zegt $\hat E^2 \approx 1 - 2GM/R$ dat $\hat E \approx 1 - GM/R$: de rustenergie (rest energy) plus de newtoniaanse potentiële energie (potential energy) per massa-eenheid.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={7}>
+
+Gebruik de radiale vergelijking en het verband van onderdeel (c), met $R = R_*$, om de eigentijd $\tau$ op te schrijven die een stofdeeltje aan het oppervlak nodig heeft om van $R_*$ naar $r$ te vallen. Je zou moeten vinden
+
+<Formula label="Opgave 1(d): de eigentijd als integraal" tex="\tau = -\int_{R_*}^{r}\frac{dr'}{\sqrt{2GM/r' - 2GM/R_*}}" cite="mit" at="Problem 1(d), p. 2" />
+
+(het minteken omdat het oppervlak naar binnen beweegt). Laat met $r = \frac{R_*}{2}(1 + \cos\eta)$, $0 \le \eta \le \pi$, zien dat
+
+<Formula label="Opgave 1(d): de eigentijd in gesloten vorm" tex="\tau = \sqrt{\frac{R_*^3}{8GM}}\left(\eta + \sin\eta\right)" cite="mit" at="Problem 1(d), p. 2" />
+
+Ons vak vraagt naar de eigentijd die het oppervlak nodig heeft om $r = 0$ te bereiken (typ `Rstar` voor $R_*$).
+
+<Hint>
+
+Druk $2GM/r - 2GM/R_*$ uit in $\eta$: het is $2GM/R_*$ maal een functie van $\eta$ die met de halvehoekformules (half-angle formulas) eenvoudig wordt.
+
+</Hint>
+
+<Hint>
+
+$1 + \cos\eta = 2\cos^2(\eta/2)$, $1 - \cos\eta = 2\sin^2(\eta/2)$ en $\sin\eta = 2\sin(\eta/2)\cos(\eta/2)$.
+
+</Hint>
+
+<Answer id="p1d-tc" label="Eigentijd van $R_*$ tot $r = 0$:" expr="pi*sqrt(Rstar^3/(8*G*M))"
+  vars={{ G: [0.5, 2], M: [1, 2], Rstar: [5, 20] }} names={{ Rstar: "R_*" }}
+  mistakes={[
+    { expr: "pi/2*sqrt(Rstar^3/(8*G*M))", hint: "De factor is η + sin η bij η = π, en dat is π, niet π/2: het oppervlak bereikt r = 0 bij η = π." },
+    { expr: "sqrt(Rstar^3/(8*G*M))", hint: "Bij r = 0 is de parameter η = π, dus η + sin η = π: de factor π ontbreekt." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Voor $\hat L = 0$ geeft de radiale vergelijking $dr/d\tau$ direct. De parameter van de cycloïde maakt van de integrand $\cos^2(\eta/2)$.
+
+<Step title="De integraal">
+
+Met $\hat E^2 = 1 - 2GM/R_*$ uit onderdeel (c) is de radiale vergelijking met $\hat L = 0$ gelijk aan $(dr/d\tau)^2 = 2GM/r - 2GM/R_*$. Het oppervlak valt, dus $dr/d\tau$ is de negatieve wortel, en $d\tau = -dr/\sqrt{2GM/r - 2GM/R_*}$; integreren geeft de formule uit de opgave.
+
+</Step>
+
+<Step title="De substitutie">
+
+Met $r = \frac{R_*}{2}(1 + \cos\eta)$:
+
+<Formula label="Opgave 1(d): de integrand in termen van $\eta$" tex="\frac{2GM}{r} - \frac{2GM}{R_*} = \frac{2GM}{R_*}\cdot\frac{1 - \cos\eta}{1 + \cos\eta} = \frac{2GM}{R_*}\tan^2\frac{\eta}{2}, \qquad dr = -R_*\sin\frac{\eta}{2}\cos\frac{\eta}{2}\,d\eta" cite="mit" at="Problem 1(d), p. 2 (our own solution)" />
+
+Dus $d\tau = \sqrt{\frac{R_*}{2GM}}\,R_*\cos^2\frac{\eta}{2}\,d\eta = \sqrt{\frac{R_*^3}{2GM}}\cdot\frac{1 + \cos\eta}{2}\,d\eta$, en integreren vanaf $\eta = 0$ (waar $r = R_*$) geeft $\tau = \sqrt{R_*^3/(8GM)}\,(\eta + \sin\eta)$.
+
+</Step>
+
+<Step title="De ineenstortingstijd">
+
+Het oppervlak bereikt $r = 0$ bij $\eta = \pi$:
+
+<Formula label="Opgave 1(d): de tijd tot de ineenstorting" tex="\tau = \pi\sqrt{\frac{R_*^3}{8GM}} \quad \text{bij } r = 0" cite="mit" at="Problem 1(d), p. 2 (our own addition)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Dit is precies de newtoniaanse vrijevaltijd (free-fall time) van een homogene bol, $\frac{\pi}{2}\sqrt{R_*^3/(2GM)}$. Gemeten door het vallende stof verandert de relativiteit niets aan deze tijd; het verschil zie je in de Schwarzschildtijd $t$, waarin het oppervlak $r = 2GM$ nooit helemaal bereikt (de les bij college 21 tekent beide). Dezelfde parametervorm komt in die les voor bij een steen die vanuit rust wordt losgelaten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+Sluit nu het inwendige (interior) en het uitwendige (exterior) op elkaar aan. Er zijn twee voorwaarden: de omtrek van de ster moet in beide beschrijvingen voor elke $\eta$ dezelfde zijn, en de twee uitdrukkingen voor de eigentijd van een stofdeeltje aan het oppervlak moeten voor elke $\eta$ overeenkomen.
+
+<Part label="e" points={7}>
+
+Bepaal uit deze twee voorwaarden de lengteschaal (length scale) $R_0$ en de straal $\chi_s$ van het oppervlak van de ster in de coördinaten van Robertson en Walker, in termen van $G$, $M$ en $R_*$ (typ `Rstar`).
+
+<Hint>
+
+De inwendige omtrek aan het oppervlak is $2\pi\,a(\eta)\,R_0\sin\chi_s$; de uitwendige is $2\pi r$, met de $r(\eta)$ van onderdeel (d).
+
+</Hint>
+
+<Answer id="p1e-r0" label="$R_0 =$" expr="sqrt(Rstar^3/(2*G*M))"
+  vars={{ G: [0.5, 2], M: [1, 2], Rstar: [10, 20] }} names={{ Rstar: "R_*" }}
+  mistakes={[
+    { expr: "sqrt(Rstar^3/(8*G*M))", hint: "Dat is de factor voor (η + sin η) buiten. Binnen is de factor R₀/2, dus R₀ is twee keer zo groot." },
+    { expr: "Rstar", hint: "R₀ sin χ, niet R₀ zelf, is gelijk aan R*: de ster is maar een deel van de gesloten ruimte, en de voorwaarde voor de eigentijd bepaalt R₀." }
+  ]} />
+
+<Answer id="p1e-chi" label="$\chi_s =$" expr="asin(sqrt(2*G*M/Rstar))"
+  vars={{ G: [0.5, 2], M: [1, 2], Rstar: [10, 20] }} names={{ Rstar: "R_*" }}
+  mistakes={[
+    { expr: "asin(2*G*M/Rstar)", hint: "sin χ is R*/R₀, en R*/R₀ is de wortel uit 2GM/R*." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De eigentijden zijn allebei een constante maal $(\eta + \sin\eta)$, en dat bepaalt $R_0$. De omtrekken zijn allebei een constante maal $(1 + \cos\eta)$, en dat bepaalt daarna $\sin\chi_s$.
+
+<Step title="Eigentijd">
+
+Binnen is $\tau = \frac{R_0}{2}(\eta + \sin\eta)$; buiten is $\tau = \sqrt{R_*^3/(8GM)}\,(\eta + \sin\eta)$. Gelijk voor alle $\eta$:
+
+<Formula label="Opgave 1(e): de lengteschaal" tex="R_0 = 2\sqrt{\frac{R_*^3}{8GM}} = \sqrt{\frac{R_*^3}{2GM}}" cite="mit" at="Problem 1(e), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Omtrek">
+
+Binnen is de omtrek bij $\chi_s$ gelijk aan $2\pi\cdot\frac{1 + \cos\eta}{2}\,R_0\sin\chi_s$; buiten is hij $2\pi\cdot\frac{R_*}{2}(1 + \cos\eta)$. Gelijk voor alle $\eta$: $R_0\sin\chi_s = R_*$, dus
+
+<Formula label="Opgave 1(e): de straal van de ster in de inwendige coördinaten" tex="\sin\chi_s = \frac{R_*}{R_0} = \sqrt{\frac{2GM}{R_*}}, \qquad \chi_s = \arcsin\sqrt{\frac{2GM}{R_*}}" cite="mit" at="Problem 1(e), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Onderdeel (a) geeft de dichtheid: $\rho_0 = \frac{3}{8\pi G R_0^2} = \frac{3}{8\pi G}\cdot\frac{2GM}{R_*^3} = \frac{3M}{4\pi R_*^3}$, de massa gedeeld door $\frac{4\pi}{3}R_*^3$. Dat is het volume geteld met de oppervlaktestraal (areal radius), zoals $m(r)$ in de les bij college 20; het eigenvolume (proper volume) van het gekromde inwendige is groter, en $\rho_0$ maal het verschil is de bindingsenergie (binding energy). $\sin\chi_s < 1$ vereist $R_* > 2GM$: de ster begint buiten haar eigen horizon. Voor $R_* \gg GM$ is $\chi_s$ klein en is de ster een kleine bolkap van de gesloten ruimte.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+Neem voor de rest van de opgave $R_* = 5\,GM$. De horizon van een zwart gat van Schwarzschild is een lichtachtig oppervlak (null surface), opgebouwd uit lichtstralen (light rays) die bij $r = 2GM$ blijven. De horizon van een gat dat bij een ineenstorting ontstaat, wordt gevormd door de uitgaande lichtstraal (outgoing light ray) die het centrum van de ster op precies het juiste moment verlaat om het oppervlak te bereiken als dat oppervlak $r = 2GM$ passeert. Vanaf dan blijft de lichtstraal, volgens de stelling van Birkhoff, bij $r = 2GM$.
+
+<Part label="f" points={8}>
+
+Bepaal de eigentijd $\tau$ (van het stof) waarop deze lichtstraal het centrum van de ster verlaat, in eenheden van $GM$. De hint van het blad: met de parametrische oplossing is de inwendige metriek
+
+<Formula label="Opgave 1(f): de inwendige metriek met $\eta$ als tijd" tex="ds^2 = a(\eta)^2R_0^2\left(-d\eta^2 + d\chi^2 + \sin^2\chi\,d\Omega^2\right)" cite="mit" at="Problem 1(f), p. 2" />
+
+dus een uitgaande radiale lichtstraal heeft $d\chi/d\eta = 1$. Integreer terug van het moment waarop het oppervlak $r = 2GM$ kruist tot het centrum, en reken daarna om naar $\tau$. Het vak voor $\eta$ op dat moment is onze toevoeging.
+
+<Hint>
+
+Bepaal eerst $\eta$ waar het oppervlak $r = 2GM$ kruist, uit $r = \frac{R_*}{2}(1 + \cos\eta)$, en $\chi_s$ voor $R_* = 5\,GM$.
+
+</Hint>
+
+<Hint>
+
+De lichtstraal legt de coördinaatafstand $\chi_s$ af van het centrum tot het oppervlak, en langs de lichtstraal is $d\chi = d\eta$.
+
+</Hint>
+
+<Answer id="p1f-eta" label="$\eta$ als de lichtstraal het centrum verlaat (in radialen, als decimaal getal):" value="1.087" tolerance="1%" calc="p1f-eta" />
+
+<Answer id="p1f-tau" label="$\tau$ als de lichtstraal het centrum verlaat, in eenheden van $GM$:" value="7.80" unit="GM" tolerance="1%" calc="p1f-tau" />
+
+<Solution>
+
+**Het idee.** In $(\eta, \chi)$ is het inwendige conform vlak (conformally flat), dus radiaal licht beweegt onder 45°. De lichtstraal bereikt $\chi_s$ bij de parameter van die kruising; hij verliet het centrum een parameterinterval $\chi_s$ eerder.
+
+<Step title="De getallen van de ster">
+
+Voor $R_* = 5\,GM$: $R_0 = \sqrt{125/2}\,GM = 7.906\,GM$ en $\chi_s = \arcsin\sqrt{2/5} = 0.6847$. Het oppervlak is bij $r = 2GM$ als $1 + \cos\eta = 4/5$:
+
+<Formula label="Opgave 1(f): het oppervlak kruist $r = 2GM$" tex="\cos\eta_h = -\frac{1}{5}, \qquad \eta_h = 1.7722" cite="mit" at="Problem 1(f), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Terug langs de lichtstraal">
+
+$d\chi/d\eta = 1$ van $\chi = 0$ tot $\chi = \chi_s$ geeft de vertrekparameter $\eta_e = \eta_h - \chi_s = 1.7722 - 0.6847 = 1.0874$, en
+
+<Formula label="Opgave 1(f): wanneer de horizon begint" tex="\tau_e = \frac{R_0}{2}\left(\eta_e + \sin\eta_e\right) = 3.9528 \times \left(1.0874 + 0.8854\right)GM = 7.80\,GM" cite="mit" at="Problem 1(f), p. 2 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het oppervlak zelf kruist $r = 2GM$ bij $\tau_h = 3.9528\times(1.7722 + 0.9798)\,GM = 10.88\,GM$ en bereikt $r = 0$ bij $\tau = \pi R_0/2 = 12.42\,GM$. De horizon ontstaat dus in het centrum $3.08\,GM$ aan eigentijd voordat het oppervlak $r = 2GM$ bereikt, terwijl de ster nog ruim buiten haar Schwarzschildstraal (Schwarzschild radius) is (bij $\eta_e$ ligt het oppervlak bij $r = 2.5\,(1 + \cos\eta_e)\,GM = 3.66\,GM$). Controle aan het oppervlak: de oppervlaktestraal van de lichtstraal daar, $R_0\sin\chi_s\,a(\eta_h) = R_*\,a(\eta_h) = 5 \times 0.4\,GM$, is $2GM$, zoals het hoort.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="g" points={3}>
+
+Schets in een ruimtetijddiagram (spacetime diagram) hoe het oppervlak van de ster en de waarnemingshorizon zich ontwikkelen. Beoordeel jezelf.
+
+<Hint>
+
+Binnen de ster heeft een stofdeeltje met vaste $\chi$ de oppervlaktestraal $r = R_0\,a(\eta)\sin\chi$. Zet $r$ horizontaal en $\tau$ verticaal, en teken beide krommen met $\eta$ als parameter.
+
+</Hint>
+
+<Solution>
+
+**Het idee.** Zet de oppervlaktestraal $r$ horizontaal en de eigentijd $\tau$ van het stof verticaal. Het oppervlak volgt $r = R_*\,a(\eta)$; de horizongenerator (horizon generator) volgt $\chi = \eta - \eta_e$, dus $r = R_0\,a(\eta)\sin(\eta - \eta_e)$.
+
+<Step title="Het diagram">
+
+<Plot variable="x" domain={[0, 6]} range={[0, 16]} xLabel="r (in eenheden van GM)" yLabel="τ (in eenheden van GM)"
+  curves={[
+    { x: "2.5*(1 + cos(s))", y: "3.952847*(s + sin(s))", range: [0, 3.14159], label: "oppervlak" },
+    { x: "3.952847*sin(s - 1.087435)*(1 + cos(s))", y: "3.952847*(s + sin(s))", range: [1.087435, 1.772154], label: "horizon" },
+    { x: "2 + 0*s", y: "s", range: [10.878, 16], label: "r = 2GM", dash: true }
+  ]}
+  caption="De ineenstorting van een stofster die in rust begint met $R_* = 5GM$, berekend uit de parametrische formules: horizontaal de oppervlaktestraal $r$, verticaal de eigentijd $\tau$ van het stof. Het oppervlak valt vanaf $r = 5GM$ en bereikt $r = 0$ bij $\tau = 12.42GM$. De waarnemingshorizon verlaat het centrum bij $\tau = 7.80GM$ en groeit tot hij het oppervlak ontmoet bij $r = 2GM$, bij $\tau = 10.88GM$. Daarna ligt de horizon buiten de ster en blijft hij bij $r = 2GM$; daar is $\tau$ geen tijdcoördinaat meer, dus de gestreepte lijn markeert alleen die straal." />
+
+Buiten de horizonkromme kan licht van het ineenstortende stof nog een tijdje ontsnappen (tot het oppervlak de kromme kruist); elke gebeurtenis (event) binnen het gebied dat de kromme begrenst, zit gevangen. De horizon vormt zich eerst in het centrum, waar plaatselijk nog niets gebeurd is: de dichtheid is daar nog eindig en niets markeert de gebeurtenis. Of een gebeurtenis binnen de horizon ligt, hangt af van de hele toekomst van de ruimtetijd, en daarom is de horizon een globaal begrip (global notion).
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De horizonkromme begint bij $r = 0$ en eindigt op het oppervlak bij precies $r = 2GM$ (zie onderdeel (f)). Ze gaat nooit sneller dan het licht: in de conform vlakke vorm in $(\eta, \chi)$ is ze een lijn onder 45°.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 2
+
+<Exercise id="p2" title="Een sterrenhoop waarin elke ster op een cirkelbaan beweegt" points={30} mit="Problem 2">
+
+Een statische, bolvormige sterrenhoop, waarin elke ster op een cirkelbaan beweegt. De sterren botsen niet: behandel ze als stof zonder wisselwerking (non-interacting dust), en neem hun aantal zo groot dat een continue dichtheid $\rho(r)$ ze beschrijft. Gebruik coördinaten van het Schwarzschildtype met $r = 0$ in het centrum, en schrijf de metriek als
+
+<Formula label="Opgave 2: de metriek van de sterrenhoop" tex="ds^2 = -e^{2\Phi}dt^2 + e^{2\Lambda}dr^2 + r^2\,d\Omega^2, \qquad \Phi = \Phi(r), \quad \Lambda = \Lambda(r)" cite="mit" at="Problem 2, p. 3" />
+
+met de massafunctie (mass function)
+
+<Formula label="Opgave 2: de massafunctie" tex="m(r) = \int_0^r 4\pi\rho\,r'^2\,dr'" cite="mit" at="Problem 2(a), p. 3" />
+
+<Part label="a" points={6}>
+
+Bepaal $e^{2\Lambda}$ en $d\Phi/dr$ in termen van $m$ en $r$. De hint van het blad: de uitkomst lijkt op de TOV-vergelijkingen, met één cruciaal verschil.
+
+<Hint>
+
+Voor de $tt$- en $rr$-veldvergelijkingen van de les bij college 20 maakt het niet uit of de materie een vloeistof (fluid) is. Wat ze nodig hebben, is $T^t{}_t$ en $T^r{}_r$. Wat is de radiale druk van sterren die allemaal op cirkels bewegen?
+
+</Hint>
+
+<Answer id="p2a-e2l" label="$e^{2\Lambda} =$" expr="1/(1 - 2*G*m/r)"
+  vars={{ G: [0.5, 1], m: [0.5, 1], r: [10, 20] }}
+  mistakes={[
+    { expr: "1 - 2*G*m/r", hint: "Dat is e^(−2Λ). Het vak vraagt naar e^(2Λ), het omgekeerde ervan." }
+  ]} />
+
+<Answer id="p2a-dphi" label="$d\Phi/dr =$" expr="G*m/(r*(r - 2*G*m))"
+  vars={{ G: [0.5, 1], m: [0.5, 1], r: [10, 20], rho: [0.001, 0.01] }} names={{ rho: "\\rho" }}
+  mistakes={[
+    { expr: "G*m/r^2", hint: "Dat is het newtoniaanse veld. De rr-veldvergelijking voegt de factor 1/(1 − 2Gm/r) toe." },
+    { expr: "G*(m + 4*pi*r^3*rho)/(r*(r - 2*G*m))", hint: "Dat is de TOV-vorm met de dichtheid in plaats van de druk. De rr-veldvergelijking bevat de radiale druk, en sterren op cirkels hebben die niet." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De $tt$-vergelijking bepaalt $\Lambda$ via $m$, precies zoals bij een ster. De $rr$-vergelijking bevat de radiale druk, die hier nul is, omdat geen ster radiaal beweegt. De druk is volledig tangentieel.
+
+<Step title="De $tt$-vergelijking">
+
+De $tt$-vergelijking van de les, met $T^t{}_t = -\rho$, waarbij $\rho$ de energiedichtheid (energy density) is die een statische waarnemer (static observer) meet, inclusief de kinetische energie van de sterren:
+
+<Formula label="De $tt$-veldvergelijking" tex="G^{t}{}_{t} = -\frac{1}{r^2}\,\frac{d}{dr}\left[r\left(1 - e^{-2\Lambda}\right)\right] = -8\pi G\rho" cite="reading2" at="transcript pp. 11–12" />
+
+Integreren vanaf $r = 0$: $r(1 - e^{-2\Lambda}) = 2Gm$, dus $e^{2\Lambda} = \left(1 - 2Gm/r\right)^{-1}$.
+
+</Step>
+
+<Step title="De $rr$-vergelijking">
+
+De $rr$-vergelijking van de les bevat de radiale druk $P_r = T^r{}_r$:
+
+<Formula label="De $rr$-veldvergelijking" tex="G^{r}{}_{r} = e^{-2\Lambda}\left(\frac{2}{r}\,\frac{d\Phi}{dr} + \frac{1}{r^2}\right) - \frac{1}{r^2} = 8\pi G P_r" cite="reading2" at="transcript pp. 13–14" />
+
+Elke ster beweegt langs $\phi$ (in een eigen vlak), nooit langs $r$, dus de stroom van radiale impuls is nul: $P_r = 0$. Dan
+
+<Formula label="Opgave 2(a): de veldvergelijkingen van de sterrenhoop" tex="e^{2\Lambda} = \frac{1}{1 - 2Gm/r}, \qquad \frac{d\Phi}{dr} = \frac{Gm}{r\left(r - 2Gm\right)}" cite="mit" at="Problem 2(a), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Het cruciale verschil">
+
+De TOV-vergelijking voor $d\Phi/dr$ bevat $m + 4\pi r^3P$; hier is de drukterm verdwenen. En er is geen vergelijking $dP/dr = -(\rho + P)\,d\Phi/dr$ van hydrostatisch evenwicht (hydrostatic equilibrium). Wat de sterrenhoop overeind houdt, is geen drukgradiënt (pressure gradient) maar de baanbeweging: een tangentiële spanning (tangential stress) $P_t$. Het radiale deel van $\nabla_\mu T^{\mu\nu} = 0$ voor een anisotrope spanning (anisotropic stress) luidt $dP_r/dr = -(\rho + P_r)\Phi' + 2(P_t - P_r)/r$, en met $P_r = 0$ geeft dat $P_t = \frac12\rho\,r\,\Phi'$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Buiten de sterrenhoop is $m = M$ en geven de twee uitkomsten de Schwarzschildmetriek: $\frac{d}{dr}\left[\frac12\ln\left(1 - \frac{2GM}{r}\right)\right] = \frac{GM}{r(r - 2GM)}$. Ver van sterke velden is $d\Phi/dr \approx Gm/r^2$, het veld van Newton.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="b" points={8}>
+
+Definieer een geschikte effectieve potentiaal $V_\text{eff}(r)$ en gebruik die om de energie per massa-eenheid $\hat E$ en het impulsmoment per massa-eenheid $\hat L$ van een ster in de sterrenhoop te bepalen, in termen van $r$, $m(r)$ en $\Phi(r)$. Bepaal daarna de baanfrequentie (orbital frequency) $\Omega \equiv d\phi/dt = (d\phi/d\tau)/(dt/d\tau)$. Typ `Phi` voor $\Phi$; geef $\hat L$ als positief getal.
+
+<Hint>
+
+De metriek hangt niet af van $t$ of $\phi$, dus $\hat E = e^{2\Phi}\,dt/d\tau$ en $\hat L = r^2\,d\phi/d\tau$ zijn behouden. Vul ze in de normering (normalization) van de viersnelheid (four-velocity) in, in het vlak $\theta = \pi/2$.
+
+</Hint>
+
+<Hint>
+
+Een cirkelbaan ligt waar de effectieve potentiaal vlak is en gelijk is aan $\hat E^2$. Gebruik onderdeel (a) voor $d\Phi/dr$.
+
+</Hint>
+
+<Answer id="p2b-ang" label="$\hat L =$" expr="r*sqrt(G*m/(r - 3*G*m))"
+  vars={{ G: [0.5, 1], m: [0.5, 1], r: [10, 20] }}
+  mistakes={[
+    { expr: "sqrt(G*m*r)", hint: "Dat is het newtoniaanse impulsmoment. De relativistische waarde heeft de extra factor 1/√(1 − 3Gm/r)." }
+  ]} />
+
+<Answer id="p2b-en" label="$\hat E =$" expr="exp(Phi)*sqrt((r - 2*G*m)/(r - 3*G*m))"
+  vars={{ G: [0.5, 1], m: [0.5, 1], r: [10, 20], Phi: [-0.5, -0.2] }} names={{ Phi: "\\Phi" }}
+  mistakes={[
+    { expr: "sqrt((r - 2*G*m)/(r - 3*G*m))", hint: "De factor e^Φ ontbreekt: Ê² is gelijk aan de effectieve potentiaal, en die bevat e^(2Φ)." },
+    { expr: "(1 - 2*G*m/r)/sqrt(1 - 3*G*m/r)", hint: "Dat is de uitkomst voor Schwarzschild; daar is e^(2Φ) = 1 − 2Gm/r. Binnen de sterrenhoop wordt Φ niet bepaald door m bij dezelfde straal." }
+  ]} />
+
+<Answer id="p2b-om" label="$\Omega =$" expr="exp(Phi)*sqrt(G*m/(r^2*(r - 2*G*m)))"
+  vars={{ G: [0.5, 1], m: [0.5, 1], r: [10, 20], Phi: [-0.5, -0.2] }} names={{ Phi: "\\Phi" }}
+  mistakes={[
+    { expr: "sqrt(G*m/r^3)", hint: "Dat is de wet van Kepler; buiten de sterrenhoop is dat ook de uitkomst voor Schwarzschild. Binnen verschilt e^(2Φ) van 1 − 2Gm/r." }
+  ]} />
+
+<Solution>
+
+**Het idee.** Net als bij Schwarzschild maken de behouden $\hat E$ en $\hat L$ van de normering van de viersnelheid een energievergelijking voor $r$. Cirkelbanen liggen waar de potentiaal vlak is.
+
+<Step title="De effectieve potentiaal">
+
+In het vlak $\theta = \pi/2$ geldt $-e^{2\Phi}\dot t^2 + e^{2\Lambda}\dot r^2 + r^2\dot\phi^2 = -1$ (punten zijn $d/d\tau$). Met $\dot t = \hat E e^{-2\Phi}$ en $\dot\phi = \hat L/r^2$, vermenigvuldigd met $e^{2\Phi}$:
+
+<Formula label="Opgave 2(b): de radiale vergelijking en onze effectieve potentiaal" tex="e^{2(\Phi + \Lambda)}\left(\frac{dr}{d\tau}\right)^2 = \hat E^2 - V_\text{eff}(r), \qquad V_\text{eff} = e^{2\Phi}\left(1 + \frac{\hat L^2}{r^2}\right)" cite="mit" at="Problem 2(b), p. 3 (our own solution)" />
+
+Deze vorm is onze keuze: buiten de sterrenhoop gaat ze over in de potentiaal van de les bij college 23, en de factor vóór $(dr/d\tau)^2$ is positief, dus de ster kan alleen bewegen waar $V_\text{eff} \le \hat E^2$.
+
+</Step>
+
+<Step title="Cirkelbanen">
+
+$dV_\text{eff}/dr = e^{2\Phi}\left[2\Phi'\left(1 + \hat L^2/r^2\right) - 2\hat L^2/r^3\right] = 0$ geeft $\hat L^2 = r^3\Phi'/(1 - r\Phi')$. Met $r\Phi' = Gm/(r - 2Gm)$ uit onderdeel (a) is $1 - r\Phi' = (r - 3Gm)/(r - 2Gm)$, en
+
+<Formula label="Opgave 2(b): impulsmoment en energie" tex="\hat L^2 = \frac{Gm\,r^2}{r - 3Gm}, \qquad \hat E^2 = V_\text{eff} = e^{2\Phi}\,\frac{r - 2Gm}{r - 3Gm}" cite="mit" at="Problem 2(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De frequentie">
+
+$\Omega = \frac{\hat L/r^2}{\hat E e^{-2\Phi}}$, en de factoren $\sqrt{r - 3Gm}$ heffen elkaar op:
+
+<Formula label="Opgave 2(b): de baanfrequentie" tex="\Omega = e^{\Phi}\sqrt{\frac{Gm}{r^2\left(r - 2Gm\right)}}, \qquad \Omega^2 = \frac{e^{2\Phi}}{r}\,\frac{d\Phi}{dr}" cite="mit" at="Problem 2(b), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Buiten de sterrenhoop is $e^{2\Phi} = 1 - 2GM/r$, en deze uitdrukkingen worden de uitkomsten van de les:
+
+<Formula label="Cirkelbanen van Schwarzschild" tex="\hat L = \frac{\sqrt{GMr}}{\sqrt{1 - 3GM/r}}, \qquad \hat E = \frac{1 - 2GM/r}{\sqrt{1 - 3GM/r}}, \qquad \Omega = \sqrt{\frac{GM}{r^3}}" cite="reading4" at="transcript pp. 8–10" />
+
+Een statische waarnemer ziet de ster passeren met de snelheid $v = r\,e^{-\Phi}\,\Omega$, dus $v^2 = r\Phi' = Gm/(r - 2Gm)$. Dat is alleen kleiner dan 1 als $r > 3Gm$, en dat is ook waar $\hat L$ eindig is: een sterrenhoop met ergens $Gm/r \ge 1/3$ kan niet uit sterren op cirkelbanen bestaan. De tangentiële spanning van onderdeel (a), $P_t = \frac12\rho v^2$, is wat je verwacht: de helft van de beweging van de sterren is langs elk van de twee richtingen dwars op $\hat r$.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={6}>
+
+Gebruik $V_\text{eff}$ om de stabiliteit van de banen van afzonderlijke sterren te onderzoeken. De cirkelbanen bij $r$ blijken stabiel te zijn als $Gm/r < \frac{1}{6}(1 + X)$. Geef $X$ in termen van $r$, $m$ en $\rho$ (typ `rho`).
+
+<Hint>
+
+Een baan is stabiel als $V_\text{eff}$ daar een minimum heeft. Differentieer $V_\text{eff}$ twee keer bij vaste $\hat L$, gebruik $\Phi'$ uit onderdeel (a), en bedenk dat $m$ van $r$ afhangt: $dm/dr = 4\pi r^2\rho$.
+
+</Hint>
+
+<Hint>
+
+Vul bij de cirkelbaan de $\hat L^2$ van onderdeel (b) in. Het teken van $V_\text{eff}''$ is dan het teken van een eenvoudige veelterm (polynomial) in $m$, $r$ en $\rho$, zolang $r > 3Gm$.
+
+</Hint>
+
+<Answer id="p2c-bound" label="$X =$" expr="4*pi*r^3*rho/m"
+  vars={{ m: [0.5, 1], r: [10, 20], rho: [0.0001, 0.001] }} names={{ rho: "\\rho" }}
+  mistakes={[
+    { expr: "0", hint: "Dat geeft de grens 1/6, die geldt waar de dichtheid nul is. Binnen de sterrenhoop heeft een ster die naar buiten is verplaatst, meer massa binnen haar baan, en dat voegt een term met ρ toe." }
+  ]} />
+
+<Solution>
+
+**Het idee.** De tweede afgeleide van $V_\text{eff}$ bij de cirkelbaan heeft twee delen: het deel van Schwarzschild, dat van teken wisselt bij $Gm/r = 1/6$, en een deel door de dichtheid, dat helpt.
+
+<Step title="De tweede afgeleide">
+
+Twee keer differentiëren, met $\Phi'' = d\Phi'/dr$ uit onderdeel (a) (waarin $dm/dr = 4\pi r^2\rho$ meedoet) en $\hat L^2$ uit onderdeel (b):
+
+<Formula label="Opgave 2(c): de kromming van de potentiaal bij een cirkelbaan" tex="\frac{d^2V_\text{eff}}{dr^2} = \frac{2G\,e^{2\Phi}\left(m\,r - 6Gm^2 + 4\pi r^4\rho\right)}{r^2\left(r - 2Gm\right)\left(r - 3Gm\right)}" cite="mit" at="Problem 2(c), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="De voorwaarde">
+
+Voor $r > 3Gm$ is de noemer positief, dus de baan is stabiel als $m r - 6Gm^2 + 4\pi r^4\rho > 0$. Gedeeld door $6mr$:
+
+<Formula label="Opgave 2(c): stabiliteit" tex="\frac{Gm}{r} < \frac{1}{6}\left(1 + \frac{4\pi r^3\rho}{m}\right) = \frac{1}{6}\left(1 + \frac{d\ln m}{d\ln r}\right)" cite="mit" at="Problem 2(c), p. 3 (our own solution)" />
+
+Dus $X = 4\pi r^3\rho/m$. Omdat $m$ gelijk is aan $r/G$ maal $Gm/r$, kun je de voorwaarde ook naar $Gm/r$ oplossen: met $x = Gm/r$ luidt ze $6x^2 - x - 4\pi G\rho r^2 < 0$, dat wil zeggen $x < \left(1 + \sqrt{1 + 96\pi G\rho r^2}\right)/12$. Omdat $\rho \ge 0$, is $Gm/r < 1/6$ overal voldoende; waar de dichtheid nul is, is het ook nodig.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Met $\rho = 0$ is de voorwaarde $r > 6Gm$: de binnenste stabiele cirkelbaan (innermost stable circular orbit) van de les bij college 23, $r_\text{ms} = 6GM$ (transcript, pagina 11). De dichtheidsterm is logisch: een ster die naar buiten wordt geduwd, heeft meer massa binnen haar baan, dus de terugtrekkende kracht wordt groter. In ons rekenbestand wordt de formule voor $d^2V_\text{eff}/dr^2$ vergeleken met een numerieke tweede afgeleide van $V_\text{eff}$ voor de homogene sterrenhoop van onderdeel (d).
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={5}>
+
+Pas dit toe op een homogene sterrenhoop met totale massa $M$ en straal $R$: $\rho$ constant, dus $m(r) = M(r/R)^3$ voor $r \le R$. Los $\Phi(r)$ binnenin op, en geef $e^{2\Phi(r)}$ in termen van $G$, $M$, $R$ en $r$. Bepaal daarna de grootste $GM/R$ waarvoor alle banen stabiel zijn, als decimaal getal. Onze lezing (onze keuze): de sterren aan de uiterste rand tellen ook mee, inclusief hun reactie op een klein duwtje naar buiten, de lege ruimte rond de sterrenhoop in.
+
+<Hint>
+
+Integreer $d\Phi/dr$ van onderdeel (a) van $r$ tot $R$, en gebruik de Schwarzschildwaarde van $\Phi$ bij $R$, waar het inwendige op het uitwendige aansluit.
+
+</Hint>
+
+<Hint>
+
+Binnenin is $4\pi r^3\rho/m = 3$. Net buiten de rand is $\rho = 0$.
+
+</Hint>
+
+<Answer id="p2d-e2phi" label="$e^{2\Phi(r)} =$" expr="(1 - 2*G*M/R)^(3/2)/sqrt(1 - 2*G*M*r^2/R^3)"
+  vars={{ G: [0.5, 1], M: [1, 2], R: [20, 40], r: [1, 15] }}
+  mistakes={[
+    { expr: "1 - 2*G*M*r^2/R^3", hint: "Dat is e^(−2Λ), en dat is 1 − 2Gm/r. Binnen de materie is Φ niet gelijk aan −Λ: het moet geïntegreerd worden." },
+    { expr: "(1 - 2*G*M/R)^(1/2)/sqrt(1 - 2*G*M*r^2/R^3)", hint: "Controleer de waarde bij r = R: die moet 1 − 2GM/R zijn, en dit geeft de wortel daaruit." }
+  ]} />
+
+<Answer id="p2d-max" label="Grootste $GM/R$ (als decimaal getal):" value="0.1667" tolerance="1%" calc="p2d-max" />
+
+<Solution>
+
+**Het idee.** Binnen de homogene sterrenhoop maakt de dichtheidsterm van onderdeel (c) elke baan die bestaat, stabiel. De grens komt van de rand, waar buiten de materie de voorwaarde van Schwarzschild geldt.
+
+<Step title="De potentiaal">
+
+Met $m = Mr^3/R^3$ is $\frac{d\Phi}{dr} = \frac{GMr/R^3}{1 - 2GMr^2/R^3}$, en dat geeft na integratie $-\frac14\ln\left(1 - 2GMr^2/R^3\right)$ plus een constante. Bij $r = R$ is $e^{2\Phi} = 1 - 2GM/R$ (het uitwendige), dus
+
+<Formula label="Opgave 2(d): de potentiaal binnen de homogene sterrenhoop" tex="e^{2\Phi(r)} = \frac{\left(1 - 2GM/R\right)^{3/2}}{\sqrt{1 - 2GMr^2/R^3}}" cite="mit" at="Problem 2(d), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Stabiliteit binnenin">
+
+Binnenin is $4\pi r^3\rho/m = 3$, dus onderdeel (c) vraagt $Gm/r < 2/3$. Maar cirkelbanen bestaan alleen voor $Gm/r < 1/3$ (onderdeel (b)), dus elke baan die binnenin bestaat, is stabiel.
+
+</Step>
+
+<Step title="Stabiliteit aan de rand">
+
+Een ster bij $r = R$ die een klein beetje naar buiten wordt geduwd, komt in lege ruimte, waar $\rho = 0$, en de voorwaarde van onderdeel (c) wordt die van Schwarzschild, $GM/R < 1/6$. (Naar binnen geduwd komt ze de dichtheidsterm tegen en wordt ze vastgehouden.) Alle banen zijn dus alleen stabiel als
+
+<Formula label="Opgave 2(d): de compactste stabiele sterrenhoop" tex="\frac{GM}{R} < \frac{1}{6}, \qquad R > 6GM" cite="mit" at="Problem 2(d), p. 3 (our own solution)" />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Het oppervlak van de compactste sterrenhoop ligt bij de binnenste stabiele cirkelbaan van zijn eigen uitwendige, en dat is redelijk: een ster net daarbuiten zit op een Schwarzschildbaan. $Gm/r = GMr^2/R^3$ groeit naar buiten toe, dus de rand is ook de plek waar de sterrenhoop het compactst is. Zonder de voorwaarde aan de rand zou de grens de bestaansgrens $GM/R < 1/3$ zijn.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={5}>
+
+Bepaal voor de sterrenhoop met de grootste $GM/R$ de roodverschuiving $z$ van licht dat aan het oppervlak en in het centrum wordt uitgezonden (onze keuze: door een bron die daar in rust is, zodat de roodverschuiving de gravitationele is). Toen quasars werden ontdekt, was hun typische roodverschuiving ongeveer $z \sim 0.3$. Zou een sterrenhoop als deze dat kunnen verklaren? Het blad voegt eraan toe dat quasars nu worden gezien met roodverschuivingen van ongeveer 6,5: hoe goed verklaart de sterrenhoop die?
+
+<Hint>
+
+Voor een statische bron en een statische waarnemer ver weg geldt $1 + z = e^{-\Phi}$ bij de bron, zoals in de les bij college 22. Je hebt $\Phi$ nodig bij $r = R$ en bij $r = 0$ voor $GM/R = 1/6$.
+
+</Hint>
+
+<Answer id="p2e-zs" label="$z$ vanaf het oppervlak:" value="0.225" tolerance="1%" calc="p2e-zs" />
+
+<Answer id="p2e-zc" label="$z$ vanuit het centrum:" value="0.355" tolerance="1%" calc="p2e-zc" />
+
+<Answer id="p2e-q" label="Roodverschuivingen van quasars:" choices={["geen van beide: zelfs het centrum geeft een $z$ ver onder 0,3", "ongeveer 0,3 is haalbaar voor licht van diep binnenin, ongeveer 6,5 is ver buiten bereik", "beide: een sterrenhoop die iets compacter is dan de grens, geeft elke roodverschuiving", "ongeveer 6,5 is haalbaar voor licht uit het centrum, ongeveer 0,3 alleen vanaf het oppervlak"]} answer={1} />
+
+<Solution>
+
+**Het idee.** De roodverschuiving naar oneindig is $e^{-\Phi}$ bij de bron. Onderdeel (d) geeft $\Phi$ aan het oppervlak en in het centrum.
+
+<Step title="De formule voor de roodverschuiving">
+
+De les bij college 22 geeft, voor Schwarzschild,
+
+<Formula label="Roodverschuiving naar oneindig" tex="\frac{E_\infty}{E_r} = \sqrt{1 - \frac{2GM}{r}}" cite="reading3" at="transcript pp. 4–5" />
+
+en dat is $e^{\Phi(r)}$. Dezelfde redenering (een behouden $p_t$ voor het foton, een statische bron met $U^t = e^{-\Phi}$) geeft $1 + z = e^{-\Phi}$ voor elke statische metriek.
+
+</Step>
+
+<Step title="De getallen">
+
+Met $2GM/R = 1/3$: aan het oppervlak is $e^{2\Phi} = 2/3$; in het centrum is $e^{2\Phi} = (2/3)^{3/2}$. Dus
+
+<Formula label="Opgave 2(e): de grootste roodverschuivingen" tex="\text{oppervlak: } 1 + z = \left(\tfrac{2}{3}\right)^{-1/2} = 1.225, \qquad \text{centrum: } 1 + z = \left(\tfrac{2}{3}\right)^{-3/4} = 1.355" cite="mit" at="Problem 2(e), p. 3 (our own solution)" />
+
+$z = 0.225$ aan het oppervlak en $0.355$ in het centrum.
+
+</Step>
+
+<Step title="Quasars">
+
+Een roodverschuiving van ongeveer 0,3 vraagt om licht van diep binnen de compactste stabiele sterrenhoop: mogelijk, maar alleen precies op de grens van stabiliteit en voor licht uit het binnenste deel. Een roodverschuiving van ongeveer 6,5 ligt ver buiten het bereik van zo'n sterrenhoop: zelfs zonder de stabiliteitsgrens vragen cirkelbanen $GM/R < 1/3$, en de roodverschuiving blijft van de orde één. Roodverschuivingen van quasars zijn kosmologisch, zoals de lessen over de metriek van Robertson en Walker beschrijven.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De sterren zelf bewegen. Licht dat naar ons wordt gestuurd door een ster die onze gezichtslijn (line of sight) kruist, wordt verder verschoven door de tijddilatatie (time dilation) van haar beweging: $1 + z = \hat E\,e^{-2\Phi}$, wat aan het oppervlak $\sqrt{3/2}\cdot\sqrt{4/3} = \sqrt2$ is, dus $z = 0.414$ (onze toevoeging). Dit verandert de conclusie niet.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
+
+## Opgave 3
+
+<Exercise id="p3" title="Banen rond een zwart gat, numeriek berekend" points={30} mit="Problem 3">
+
+De les bij college 23 liet zien dat een testdeeltje rond een zwart gat van Schwarzschild voldoet aan
+
+<Formula label="Opgave 3: de bewegingsvergelijkingen" tex="\left(\frac{dr}{d\tau}\right)^2 = \hat E^2 - V_\text{eff}(r), \qquad V_\text{eff} = \left(1 - \frac{2GM}{r}\right)\left(1 + \frac{\hat L^2}{r^2}\right), \qquad \frac{d\phi}{d\tau} = \frac{\hat L}{r^2}, \qquad \frac{dt}{d\tau} = \frac{\hat E}{1 - 2GM/r}" cite="mit" at="Problem 3, p. 4" />
+
+Hier integreer je deze vergelijkingen op een computer. De vergelijking voor $r$ heeft een lastige eigenschap: bij een keerpunt wisselt $dr/d\tau$ van teken, en zou de wortel van tak moeten wisselen. Het advies van het blad: neem van beide leden nog een afgeleide. Gebruik eenheden met $GM = 1$, dat wil zeggen: meet $r$, $t$ en $\tau$ in eenheden van $GM$ en $\hat L$ in eenheden van $GM$ (met $c = 1$).
+
+<Part label="a" points={5}>
+
+Wat zijn in deze eenheden de tijdseenheid en de lengte-eenheid als $M = 10$ zonsmassa's? Gebruik $GM_\odot = 1.32712\times 10^{20}$ m³/s² (de Sun Fact Sheet van NASA) en $c = 299\,792\,458$ m/s (exact, CODATA 2018). Geef de tijdseenheid in microseconden en de lengte-eenheid in kilometers.
+
+Ons vak: de tweedeordevergelijking voor $r$ waartoe de afgeleide leidt, met $GM = 1$ (typ `L` voor $\hat L$).
+
+<Hint>
+
+De eenheden zijn $GM/c^3$ en $GM/c^2$.
+
+</Hint>
+
+<Hint>
+
+Differentieer $(dr/d\tau)^2 = \hat E^2 - V_\text{eff}$ naar $\tau$, en deel door $dr/d\tau$.
+
+</Hint>
+
+<Answer id="p3a-t" label="Tijdseenheid:" value="49.25" unit="μs" tolerance="1%" calc="p3a-t" />
+
+<Answer id="p3a-l" label="Lengte-eenheid:" value="14.77" unit="km" tolerance="1%" calc="p3a-l" />
+
+<Answer id="p3a-rdd" label="$d^2r/d\tau^2 =$" expr="-1/r^2 + L^2/r^3 - 3*L^2/r^4"
+  vars={{ r: [5, 20], L: [3, 6] }} names={{ L: "\\hat L" }}
+  mistakes={[
+    { expr: "-2/r^2 + 2*L^2/r^3 - 6*L^2/r^4", hint: "Dat is −dV_eff/dr. De afgeleide van (dr/dτ)² is 2(dr/dτ)(d²r/dτ²): deel door 2." },
+    { expr: "-1/r^2 + L^2/r^3", hint: "Dat is de vergelijking van Newton. De term −2L̂²/r³ van V_eff (met GM = 1) voegt −3L̂²/r⁴ toe." }
+  ]} />
+
+<Solution>
+
+**Het idee.** $GM$ heeft de eenheid m³/s²; delen door $c^3$ of $c^2$ maakt er een tijd of een lengte van. Differentiëren van de energievergelijking haalt de wortel weg.
+
+<Step title="De eenheden">
+
+$GM = 10\times 1.32712\times 10^{20}$ m³/s², dus
+
+<Formula label="Opgave 3(a): de eenheden voor een gat van tien zonsmassa's" tex="\frac{GM}{c^3} = \frac{1.32712\times 10^{21}\ \text{m}^3/\text{s}^2}{\left(2.99792458\times 10^{8}\ \text{m/s}\right)^3} = 4.925\times 10^{-5}\ \text{s}, \qquad \frac{GM}{c^2} = 1.4766\times 10^{4}\ \text{m}" cite="nasasun" at="GM of the Sun; c from the CODATA 2018 values (our own arithmetic)" />
+
+dat wil zeggen 49,25 μs en 14,77 km.
+
+</Step>
+
+<Step title="De tweedeordevergelijking">
+
+$\frac{d}{d\tau}\left(\dot r^2\right) = 2\dot r\ddot r = -V_\text{eff}'(r)\,\dot r$, dus $\ddot r = -\frac12 V_\text{eff}'$. Met $V_\text{eff} = 1 - \frac{2}{r} + \frac{\hat L^2}{r^2} - \frac{2\hat L^2}{r^3}$:
+
+<Formula label="Opgave 3(a): de vergelijking die we integreren" tex="\frac{d^2r}{d\tau^2} = -\frac{1}{r^2} + \frac{\hat L^2}{r^3} - \frac{3\hat L^2}{r^4}, \qquad \frac{d\phi}{d\tau} = \frac{\hat L}{r^2}, \qquad \frac{dt}{d\tau} = \frac{\hat E}{1 - 2/r}" cite="mit" at="Problem 3, p. 4 (our own solution)" />
+
+Deze vergelijking heeft geen wortel en gaat vloeiend door keerpunten heen. $\hat E$ speelt nu alleen nog een rol via de beginwaarde van $dr/d\tau$, $\pm\sqrt{\hat E^2 - V_\text{eff}(r_0)}$, en de energievergelijking wordt een controle op de nauwkeurigheid: $\dot r^2 + V_\text{eff}$ moet gelijk blijven aan $\hat E^2$.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+De horizonstraal $2GM$ is 29,5 km, zoals het hoort voor tien zonsmassa's (ongeveer 2,95 km per zonsmassa). De eerste twee termen zijn de zwaartekracht van Newton plus de centrifugaalterm (centrifugal term); de derde is de relativistische term die de val in het gat (plunge) mogelijk maakt.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+Maak nu voorbeelden van de volgende soorten banen.
+
+<Part label="b" points={7}>
+
+Een ongebonden baan (unbound orbit): ze komt van oneindig binnen, gaat dicht langs het gat en gaat weer naar buiten. Hoe dichtbij kan ze komen zonder te worden ingevangen? De getallen zijn van ons: neem $\hat E = 1.1$, en geef de grootste $\hat L$ die tot invangen (capture) leidt en de kleinste straal die een ontsnappend lichaam kan bereiken, allebei in eenheden van $GM$. Het keuzevak is onze toevoeging.
+
+<Hint>
+
+Het lichaam wordt ingevangen als $\hat E^2$ boven de top van $V_\text{eff}$ ligt. In het grensgeval ligt de top precies op $\hat E^2$, en de top is een instabiele cirkelbaan.
+
+</Hint>
+
+<Hint>
+
+Op een instabiele cirkelbaan wordt $\hat E$ als functie van $r$ gegeven door de formule van de les bij college 23. Los haar op naar $r$ met $\hat E = 1.1$.
+
+</Hint>
+
+<Answer id="p3b-lc" label="Kritieke $\hat L$:" value="4.725" unit="GM" tolerance="1%" calc="p3b-lc" />
+
+<Answer id="p3b-r" label="Kleinste straal zonder invangen:" value="3.571" unit="GM" tolerance="1%" calc="p3b-r" />
+
+<Answer id="p3b-lim" label="Bij steeds grotere $\hat E$ nadert de kleinste straal zonder invangen:" choices={["$6GM$, de binnenste stabiele cirkelbaan", "$4GM$, de instabiele baan van een lichaam met Ê = 1", "$2GM$, de horizon zelf", "$3GM$, de cirkelbaan van licht"]} answer={3} />
+
+<Solution>
+
+**Het idee.** Invangen of ontsnappen wordt beslist door de top van $V_\text{eff}$. In het grensgeval spiraalt het lichaam rond de instabiele cirkelbaan bij de top, dus de straal van de top is het kleinste periastron (periapsis).
+
+<Step title="De grensbaan">
+
+De energie van een cirkelbaan uit de les is $\hat E^2 = (1 - 2/r)^2/(1 - 3/r)$ (met $GM = 1$). Gelijkstellen aan $1.21$ geeft een kwadratische vergelijking (quadratic), $(r - 2)^2 = 1.21\,r(r - 3)$, met als wortel boven $3$: $r = 25/7 = 3.571$. Daar is
+
+<Formula label="Opgave 3(b): het kritieke impulsmoment" tex="\hat L_c^2 = \frac{r^2}{r - 3} = \frac{(25/7)^2}{4/7} = \frac{625}{28}, \qquad \hat L_c = 4.725" cite="mit" at="Problem 3(b), p. 4 (our own solution)" />
+
+</Step>
+
+<Step title="De potentiaal">
+
+<Plot variable="x" domain={[2.5, 20]} range={[0.85, 1.3]} xLabel="r (in eenheden van GM)" yLabel="V_eff"
+  curves={[
+    { expr: "(1 - 2/x)*(1 + 22.3214/x^2)", label: "V_eff bij de kritieke L" },
+    { expr: "1.21", label: "Ê² = 1,21", dash: true }
+  ]}
+  points={[{ x: 3.5714, y: 1.21, label: "top, r = 25/7" }]}
+  caption="De effectieve potentiaal $(1 - 2/r)(1 + \hat L^2/r^2)$ voor het kritieke impulsmoment $\hat L^2 = 625/28 = 22.32$, berekend uit de formule, met $GM = 1$. De top raakt de lijn $\hat E^2 = 1.21$ bij $r = 25/7 = 3.571$. Met een iets grotere $\hat L$ komt de top boven de lijn uit en keert een lichaam dat van rechts binnenkomt net daarbuiten om; met een kleinere $\hat L$ gaat het lichaam over de top heen en valt het in het gat." />
+
+</Step>
+
+<Step title="Onze numerieke berekeningen">
+
+We begonnen elke berekening bij $r = 200$, naar binnen bewegend, met $\hat E = 1.1$:
+
+| $\hat L/\hat L_c$ | uitkomst | kleinste $r$ (in eenheden van $GM$) |
+|---|---|---|
+| 1,01 | ontsnapt | 4,029 |
+| 1,001 | ontsnapt | 3,705 |
+| 1,0001 | ontsnapt | 3,613 |
+| 0,9999 | ingevangen | (kruist $r = 2.05$) |
+
+Hoe dichter $\hat L$ bij $\hat L_c$ ligt, hoe dichter het lichaam bij $25/7$ komt en hoe vaker het eerst om het gat heen draait (ongeveer 2,25 omlopen voor $1.0001\,\hat L_c$). Elke kleinste $r$ komt overeen met het keerpunt dat je vindt door $\hat E^2 = V_\text{eff}(r)$ direct op te lossen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Als $\hat E \to 1$, gaat de grensstraal naar $4GM$; als $\hat E \to \infty$, gedraagt het lichaam zich als licht, en gaat de top naar $3GM$, de fotonring (photon ring) van de les. Een ongebonden lichaam kan dus nooit dichter dan $3GM$ langs het gat gaan en terugkomen, en onze waarde ligt tussen de twee limieten.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="c" points={7}>
+
+Een gebonden "elliptische" baan. Je zult al snel zien dat zulke banen geen gesloten ellipsen zijn, zoals in de theorie van Newton, maar op zijn best precesserende ellipsen. Probeer een baan te maken waarvan de binnenste en de buitenste straal zo ver mogelijk uit elkaar liggen. Ons voorbeeld: keerpunten bij $r = 10\,GM$ en $r = 50\,GM$. Geef $\hat E$, $\hat L$ (in eenheden van $GM$) en de hoek, in graden, waarover het binnenste punt in één radiale cyclus (radial cycle) naar voren schuift. Het keuzevak is onze toevoeging.
+
+<Hint>
+
+Bij beide keerpunten is $V_\text{eff}(r) = \hat E^2$. Twee vergelijkingen, twee onbekenden; door ze van elkaar af te trekken vind je eerst $\hat L^2$.
+
+</Hint>
+
+<Hint>
+
+De totale hoek die van het ene binnenste punt naar het volgende wordt doorlopen, is $2\int \frac{\hat L}{r^2}\,\frac{dr}{\sqrt{\hat E^2 - V_\text{eff}}}$ tussen de keerpunten. Je integrator geeft hem direct; de integraal ook, na een substitutie die de wortelsingulariteiten aan de uiteinden weghaalt.
+
+</Hint>
+
+<Answer id="p3c-en" label="$\hat E$:" value="0.9839" tolerance="0.1%" calc="p3c-en" />
+
+<Answer id="p3c-ang" label="$\hat L$:" value="4.583" unit="GM" tolerance="1%" calc="p3c-ang" />
+
+<Answer id="p3c-adv" label="Verschuiving per radiale cyclus:" value="91.3" unit="graden" tolerance="1%" calc="p3c-adv" />
+
+<Answer id="p3c-lim" label="Bij gebonden banen kan het binnenste punt het gat naderen tot:" choices={["$6GM$, omdat een gebonden baan niet binnen de binnenste stabiele cirkelbaan kan komen", "$3GM$, de cirkelbaan van licht", "$4GM$, benaderd als Ê naar 1 gaat en het buitenste punt wegschuift", "$2GM$, de horizon, benaderd als L̂ naar nul gaat"]} answer={2} />
+
+<Solution>
+
+**Het idee.** De twee keerpunten bepalen $\hat E$ en $\hat L$. De hoek per radiale cyclus is meer dan $360°$, omdat de relativistische term het lichaam bij het binnenste punt naar binnen trekt.
+
+<Step title="Energie en impulsmoment">
+
+Met $p$ en $e$ gedefinieerd door $r_p = p/(1 + e)$, $r_a = p/(1 - e)$ (hier $p = 50/3$, $e = 2/3$), geven de twee voorwaarden, met $GM = 1$,
+
+<Formula label="Opgave 3(c): energie en impulsmoment van een gebonden baan" tex="\hat L^2 = \frac{p^2}{p - 3 - e^2}, \qquad \hat E^2 = \frac{(p - 2)^2 - 4e^2}{p\left(p - 3 - e^2\right)}" cite="mit" at="Problem 3(c), p. 4 (our own solution)" />
+
+dus $\hat L = 4.583$ en $\hat E = 0.9839$. (Een directe controle: $V_\text{eff}(10) = V_\text{eff}(50) = 0.96807 = \hat E^2$.)
+
+</Step>
+
+<Step title="De verschuiving">
+
+Met $u = 1/r = (1 + e\cos\chi)/p$ wordt de baanvergelijking $d\phi/d\chi = \sqrt{p/(p - 6 - 2e\cos\chi)}$, glad bij de keerpunten ($\chi = 0$ en $\pi$). Eén radiale cyclus is $\chi$ van $0$ tot $2\pi$:
+
+<Formula label="Opgave 3(c): de hoek per radiale cyclus" tex="\Delta\phi = \int_0^{2\pi}\sqrt{\frac{p}{p - 6 - 2e\cos\chi}}\;d\chi = 451.3^\circ, \qquad \Delta\phi - 360^\circ = 91.3^\circ" cite="mit" at="Problem 3(c), p. 4 (our own solution)" />
+
+Onze numerieke berekening (gestart bij $r = 10$ met $dr/d\tau = 0$) geeft dezelfde verschuiving, $91.33°$ per cyclus, cyclus na cyclus, met keerpunten bij 10 en 50 tot op acht cijfers. Eén radiale cyclus duurt $1106\,GM$ aan eigentijd.
+
+</Step>
+
+<Step title="Zo ver mogelijk uit elkaar">
+
+Het buitenste punt kan zo ver naar buiten worden geschoven als je wilt, door $\hat E$ dichter bij 1 te nemen. Het binnenste punt is begrensd: voor een gebonden baan ($\hat E < 1$) moet de top van $V_\text{eff}$ boven $\hat E^2$ blijven, en de top met hoogte 1 ligt bij $r = 4GM$ ($\hat L = 4GM$). De binnenste straal kan $4GM$ dus naderen, maar niet bereiken, terwijl de buitenste naar oneindig gaat.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Voor een wijde baan is de verschuiving in een zwak veld $6\pi GM/p$ per cyclus, hier $64.8°$. Onze baan komt binnen tot $10\,GM$, waar de formule voor een zwak veld te laag uitkomt: de exacte $91.3°$ is groter, zoals te verwachten is in een sterk veld.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="d" points={4}>
+
+Een stabiele cirkelbaan. Ons voorbeeld: $r = 10\,GM$. Geef $\hat L$ (in eenheden van $GM$), $\hat E$, en de omlooptijd zoals die van ver weg gezien wordt, in milliseconden, voor $M = 10$ zonsmassa's.
+
+<Hint>
+
+Gebruik de formules voor cirkelbanen van de les bij college 23, en de tijdseenheid van onderdeel (a). De omlooptijd ver weg is $2\pi/\Omega$.
+
+</Hint>
+
+<Answer id="p3d-ang" label="$\hat L$:" value="3.780" unit="GM" tolerance="1%" calc="p3d-ang" />
+
+<Answer id="p3d-en" label="$\hat E$:" value="0.9562" tolerance="0.1%" calc="p3d-en" />
+
+<Answer id="p3d-period" label="Omlooptijd ver weg:" value="9.79" unit="ms" tolerance="1%" calc="p3d-period" />
+
+<Solution>
+
+**Het idee.** Op een cirkelbaan is $V_\text{eff}' = 0$ en $\hat E^2 = V_\text{eff}$. Met deze beginwaarden zou de integrator $r$ constant moeten houden.
+
+<Step title="De getallen">
+
+Met $GM = 1$ en $r = 10$: $\hat L = \sqrt{r^2/(r - 3)} = \sqrt{100/7} = 3.780$, $\hat E = (1 - 2/r)/\sqrt{1 - 3/r} = 0.8/\sqrt{0.7} = 0.9562$, en $\Omega = r^{-3/2}$, dus de omlooptijd is $2\pi\cdot 10^{3/2} = 198.7$ tijdseenheden, dat wil zeggen $198.7\times 49.25$ μs $= 9.79$ ms.
+
+</Step>
+
+<Step title="Onze numerieke berekening">
+
+Gestart bij $r = 10$ met $dr/d\tau = 0$ hield onze integrator $r$ tien omlopen lang op 10; de berekende versnelling is daar op afronding na nul, en de baan is stabiel, dus kleine fouten laten $r$ alleen een beetje rond 10 schommelen.
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+$r = 10\,GM$ ligt buiten de binnenste stabiele baan bij $6\,GM$, dus de baan is stabiel. Haar frequentie volgt precies de wet van Kepler $\Omega^2 = GM/r^3$, in de Schwarzschildtijd.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+<Part label="e" points={7}>
+
+Een instabiele cirkelbaan. Hoe lang kan je integrator haar op vaste $r$ houden? Als hij haar lang vasthoudt, verstoor dan de energie of het impulsmoment een klein beetje en kijk wat er gebeurt. Kun je haar naar beide uitkomsten van de instabiliteit sturen, een val in het gat en een ontsnapping naar oneindig? Ons voorbeeld: $r = 3.5\,GM$. Geef $\hat E$, en de tijd waarin een kleine verplaatsing $e$ keer zo groot wordt, in eenheden van $GM$ aan eigentijd. Het keuzevak is onze toevoeging.
+
+<Hint>
+
+Dicht bij de cirkelbaan is $d^2r/d\tau^2 \approx -\frac12 V_\text{eff}''(r)\,\delta r$. Met $V_\text{eff}'' < 0$ groeit de verplaatsing exponentieel.
+
+</Hint>
+
+<Hint>
+
+Ontsnappen naar oneindig vraagt $\hat E \ge 1$. Vergelijk $\hat E$ van cirkelbanen met 1.
+
+</Hint>
+
+<Answer id="p3e-en" label="$\hat E$:" value="1.134" tolerance="0.5%" calc="p3e-en" />
+
+<Answer id="p3e-tau" label="Groeitijd (factor $e$):" value="2.93" unit="GM" tolerance="1%" calc="p3e-tau" />
+
+<Answer id="p3e-both" label="Zowel een val in het gat als een ontsnapping zijn mogelijk vanuit de instabiele cirkelbanen met:" choices={["3GM < r ≤ 4GM, die met Ê ≥ 1", "$4GM < r < 6GM$, waar Ê < 1", "elke instabiele straal, $3GM < r < 6GM$", "geen enkele straal: een instabiele baan valt altijd in het gat"]} answer={0} />
+
+<Solution>
+
+**Het idee.** Bij de top van $V_\text{eff}$ heeft de gelineariseerde vergelijking een exponentieel groeiende oplossing. Welke kant het lichaam op gaat, hangt af van het teken van het duwtje; of het oneindig kan bereiken, hangt ervan af of $\hat E \ge 1$.
+
+<Step title="Energie en impulsmoment">
+
+Bij $r = 3.5$: $\hat L^2 = r^2/(r - 3) = 24.5$, $\hat L = 4.950$, en $\hat E = (1 - 2/3.5)/\sqrt{1 - 3/3.5} = 1.134$. Omdat $\hat E > 1$, heeft een lichaam dat naar buiten vertrekt, genoeg energie om oneindig te bereiken.
+
+</Step>
+
+<Step title="De groeitijd">
+
+$V_\text{eff}'' = -\frac{4}{r^3} + \frac{6\hat L^2}{r^4} - \frac{24\hat L^2}{r^5} = -0.2332$ bij $r = 3.5$, dus $\delta\ddot r = \lambda^2\delta r$ met
+
+<Formula label="Opgave 3(e): het groeitempo bij de instabiele baan" tex="\lambda = \sqrt{-\tfrac{1}{2}V_\text{eff}''} = 0.3415, \qquad \frac{1}{\lambda} = 2.93\,GM" cite="mit" at="Problem 3(e), p. 4 (our own solution)" />
+
+Een verplaatsing $\epsilon$ vanuit rust groeit als $\epsilon\cosh\lambda\tau$, dus ze bereikt een grootte $\Delta$ na ongeveer $\ln(2\Delta/\epsilon)/\lambda$. Afrondingsfouten van $10^{-16}$ in dubbele precisie zouden in ongeveer $37$ e-voudigingen (e-foldings) tot de orde één groeien, ruwweg $110\,GM$ aan eigentijd.
+
+</Step>
+
+<Step title="Onze numerieke berekeningen">
+
+Exact gestart bij $r = 3.5$ met $dr/d\tau = 0$ hield onze integrator de baan de hele berekening vast ($\tau = 400$): de berekende versnelling in het beginpunt was nul, dus er was niets om te groeien. Met het beginpunt $\pm 10^{-6}$ verschoven (wat $\hat E$ heel licht verandert):
+
+| begin | uitkomst | $\tau$ waarbij $|r - 3.5|$ voorbij 0,1 gaat |
+|---|---|---|
+| $3.5 + 10^{-6}$ | ontsnapt (bereikt $r = 100$) | 35,9 |
+| $3.5 - 10^{-6}$ | valt in het gat (kruist $r = 2.05$) | 35,6 |
+
+De schatting $\ln(2\times 0.1/10^{-6})/\lambda = 35.7$ klopt hiermee.
+
+</Step>
+
+<Step title="Welke banen beide uitkomsten toelaten">
+
+Instabiele cirkelbanen liggen tussen $3GM$ en $6GM$. Hun $\hat E$ is 1 bij $r = 4GM$, groter dan 1 binnen die straal en kleiner dan 1 erbuiten. Vanuit $3GM < r \le 4GM$ leidt een duwtje naar buiten dus tot ontsnapping (bij precies $r = 4GM$ maar net) en een duwtje naar binnen tot een val in het gat. Vanuit $4GM < r < 6GM$ leidt een duwtje naar binnen nog steeds tot een val in het gat, maar een duwtje naar buiten kan niet tot ontsnapping leiden: het lichaam maakt een gebonden uitstap en komt terug naar de top (of het dan invalt, hangt ervan af of het duwtje zijn $\hat E^2$ boven of onder de top liet).
+
+<Plot variable="x" domain={[2.5, 25]} range={[0.85, 1.35]} xLabel="r (in eenheden van GM)" yLabel="V_eff"
+  curves={[
+    { expr: "(1 - 2/x)*(1 + 24.5/x^2)", label: "V_eff, L̂² = 24,5" },
+    { expr: "1.285714", label: "Ê² = 9/7", dash: true }
+  ]}
+  caption="De effectieve potentiaal $(1 - 2/r)(1 + \hat L^2/r^2)$ met $\hat L^2 = 24.5$ en $GM = 1$, berekend uit de formule. De top bij $r = 3.5$ heeft de hoogte $9/7 = 1.286$, de $\hat E^2$ van de instabiele cirkelbaan daar; die lijn ligt boven 1, de waarde van de potentiaal ver weg, dus het lichaam kan ontsnappen. Het minimum bij $r = 21$ is de stabiele cirkelbaan met dezelfde $\hat L$." />
+
+</Step>
+
+<Step title="Controleer de uitkomst">
+
+Eenheden: $\lambda$ is een tempo per eenheid eigentijd; voor $M = 10$ zonsmassa's is $1/\lambda = 2.93\times 49.25$ μs $= 0.144$ ms. De instabiliteit is snel: één omloop bij $r = 3.5$ duurt $2\pi r^2/\hat L = 15.6\,GM$ aan eigentijd, ongeveer vijf groeitijden.
+
+</Step>
+
+</Solution>
+
+</Part>
+
+</Exercise>
