@@ -34,7 +34,7 @@ export default function DutchPrivacy() {
       <ul>
         <li>
           <strong>Je studievoortgang</strong>: welke lessen je als bestudeerd hebt gemarkeerd, je beste quizscores en de laatste
-          les die je opende (voor &ldquo;Ga verder waar je gebleven was&rdquo;). Bij opgavenreeksen houdt hetzelfde overzicht
+          les die je opende (voor &ldquo;Ga verder waar je gebleven was&rdquo;). Bij opgavensets houdt hetzelfde overzicht
           per antwoordvak ook bij hoe vaak je het probeerde, of je antwoord goed was, of je eerst de uitwerking opende en hoe je
           je eigen werk beoordeelde; samen geeft dat je score. De antwoorden die je typt, worden zelf niet bewaard.
         </li>

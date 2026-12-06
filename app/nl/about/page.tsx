@@ -30,10 +30,10 @@ export default function DutchAbout() {
 
       <h2 id="highschool">De High School</h2>
       <p>
-        Voor Jaar I komt de <Link href="/nl/highschool">High School</Link>: een cursus natuurkunde voor de universiteit, op
+        Vóór Jaar I komt de <Link href="/nl/highschool">High School</Link>: een cursus natuurkunde vóór de universiteit, op
         ongeveer het niveau van de bovenbouw van het vwo, voor wie helemaal bij nul begint. De negen blokken lopen van een
         wiskundige gereedschapskist tot de oerknal, de kosmische achtergrondstraling en donkere materie, en elk blok eindigt met
-        &ldquo;Towards the universe&rdquo; (op weg naar het heelal). De pagina&apos;s hebben eigen kleuren (een schoolschrift in de lichte weergave,
+        &ldquo;Op weg naar het heelal&rdquo;. De pagina&apos;s hebben eigen kleuren (een schoolschrift in de lichte weergave,
         aubergine in de donkere), zodat je ziet in welk deel van de site je bent; al het andere, ook je voortgang en
         instellingen, deel je met de universitaire jaren.
       </p>
@@ -96,10 +96,10 @@ export default function DutchAbout() {
         doorheen glippen: vind je er een, gebruik dan de link &ldquo;Meld een fout op deze pagina&rdquo; onderaan de les.
       </p>
       <p>
-        Opgavenreeksen hebben antwoordvakken die je werk in je eigen browser controleren. De site heeft geen server die de
+        Opgavensets hebben antwoordvakken die je werk in je eigen browser controleren. De site heeft geen server die de
         antwoorden geheim kan houden, dus ze staan in de code van de pagina voor wie gaat kijken. Voor zelfstudie is dat geen
-        probleem: de score is alleen voor jou, en een reeks heeft het meeste nut als je elke opgave probeert voordat je de
-        uitwerking opent. Voor sommige opgavenreeksen publiceert MIT geen uitwerkingen; daar zijn de hints en uitwerkingen van
+        probleem: de score is alleen voor jou, en een set heeft het meeste nut als je elke opgave probeert voordat je de
+        uitwerking opent. Voor sommige opgavensets publiceert MIT geen uitwerkingen; daar zijn de hints en uitwerkingen van
         onszelf, en ze worden gecontroleerd door elke opgave een tweede keer op te lossen zonder ernaar te kijken.
       </p>
 
@@ -125,8 +125,7 @@ export default function DutchAbout() {
         </li>
         <li>
           <strong>Moeilijke woorden</strong>: in lessen legt een woord met een gestippelde onderstreping zichzelf uit als je erop
-          tikt, in eenvoudige taal en met de betekenis die het in die les heeft (voorlopig alleen in het Engels, op lessen die nog
-          niet vertaald zijn). Elk woord staat ook in de <Link href="/nl/glossary">woordenlijst</Link>. In de leesopties kun je
+          tikt, in eenvoudige taal en met de betekenis die het in die les heeft. Elk woord staat ook in de <Link href="/nl/glossary">woordenlijst</Link>. In de leesopties kun je
           minder woorden laten markeren of de markering uitzetten.
         </li>
         <li>

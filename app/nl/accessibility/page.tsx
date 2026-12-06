@@ -162,15 +162,15 @@ export default function DutchAccessibility() {
       <p>
         De gemarkeerde woorden zitten niet in de <kbd>Tab</kbd>-volgorde, dus een alinea vol termen kost niet veel toetsaanslagen:
         druk op <kbd>w</kbd> voor het volgende gemarkeerde woord en <kbd>Shift</kbd> + <kbd>W</kbd> voor het vorige, en dan op{" "}
-        <kbd>Enter</kbd>. Elke les noemt haar woorden ook aan het eind, onder &ldquo;Words on this page&rdquo;, met een eigen
+        <kbd>Enter</kbd>. Elke les noemt haar woorden ook aan het eind, onder &ldquo;Woorden op deze pagina&rdquo;, met een eigen
         luisterknop; het voorlezen van een pagina stopt nooit om definities voor te lezen. Schermlezers vinden dezelfde woorden
         als links naar de <Link href="/nl/glossary">woordenlijst</Link>, waar elk woord een definitie is met al zijn
-        betekenissen. Deze uitleg is er voorlopig alleen in het Engels, op lessen die nog niet vertaald zijn.
+        betekenissen.
       </p>
       <p>
         <strong>Uitzetten</strong>: kies onder &ldquo;Moeilijke woorden uitleggen&rdquo; in de leesopties het eerste gebruik op
         elke pagina (de standaard), elk gebruik, alleen woorden van academisch Engels, of <strong>Uit</strong>. Met Uit worden
-        geen woorden gemarkeerd; &ldquo;Words on this page&rdquo; blijft. Druk op ☆ om een woord bij &ldquo;My words&rdquo; te
+        geen woorden gemarkeerd; &ldquo;Woorden op deze pagina&rdquo; blijft. Druk op ☆ om een woord bij &ldquo;Mijn woorden&rdquo; te
         bewaren: bewaarde woorden komen terug als flitskaarten op <Link href="/nl/review">Herhalen</Link> en blijven alleen in
         deze browser.
       </p>
@@ -185,12 +185,12 @@ export default function DutchAccessibility() {
         importeren (voor een andere browser of een ander apparaat), of terugzetten.
       </p>
 
-      <h2 id="answer-boxes">Antwoordvakken bij opgavenreeksen</h2>
+      <h2 id="answer-boxes">Antwoordvakken bij opgavensets</h2>
       <p>
-        Een opgavenreeks heeft vakken die je antwoord controleren: een getal, een formule in gewone tekst zoals{" "}
+        Een opgavenset heeft vakken die je antwoord controleren: een getal, een formule in gewone tekst zoals{" "}
         <code>(a + b)/c</code>, of een keuze. Elk vak heeft een zichtbaar label en noemt de namen die je mag typen. Terwijl je
         een formule typt, laat de site zien wat hij als wiskunde heeft begrepen en hoe die <strong>in woorden</strong> klinkt,
-        zodat je hem kunt horen voordat je op Controleer drukt. De uitslag staat er als tekst met een teken (niet alleen met
+        zodat je hem kunt horen voordat je op Controleren drukt. De uitslag staat er als tekst met een teken (niet alleen met
         kleur) en wordt rustig door een schermlezer voorgelezen. Er is geen tijdslimiet. Hints en uitwerkingen zijn gewone
         uitklapblokken: ze openen met Enter of Spatie, werken met zoeken op de pagina, en voorlezen leest ze pas als je ze hebt
         geopend. Waar een onderdeel geen vak heeft, beoordeel je je eigen werk na het lezen van de uitwerking: Goed, Deels of
