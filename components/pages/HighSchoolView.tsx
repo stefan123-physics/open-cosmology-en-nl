@@ -75,7 +75,7 @@ export function HighSchoolView({ lang }: { lang: Lang }) {
         <h2>{t["hs.nineBlocks"]}</h2>
         <p className="muted">
           {fill(t["hs.inOrder"], { n: lessonCount })}
-          {written === 0 ? t["hs.beingWritten"] : fill(t["hs.writtenSoFar"], { n: written })}
+          {written === 0 ? t["hs.beingWritten"] : written < lessonCount ? fill(t["hs.writtenSoFar"], { n: written }) : null}
           {t["hs.eachLesson"]}
         </p>
         <ol className="block-list">

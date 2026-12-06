@@ -30,9 +30,9 @@ export default function About() {
         university years.
       </p>
       <p>
-        The High School&apos;s lesson lists are in place and its lessons are being written. Its first lessons were based on
-        OpenStax textbooks; they were taken down on 20 November 2026, because OpenStax does not allow its books to be read by AI
-        tools without its permission, and will be written again from other sources.
+        The High School&apos;s first lessons were based on OpenStax textbooks; they were taken down on 20 November 2026,
+        because OpenStax does not allow its books to be read by AI tools without its permission. All its lessons have since
+        been written again from other open sources, which each lesson lists.
       </p>
 
       <h2 id="sources">Sources</h2>

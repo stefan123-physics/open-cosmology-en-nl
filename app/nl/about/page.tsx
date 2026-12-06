@@ -38,9 +38,9 @@ export default function DutchAbout() {
         instellingen, deel je met de universitaire jaren.
       </p>
       <p>
-        De lessenlijsten van de High School staan klaar en de lessen worden geschreven. De eerste lessen waren gebaseerd op
-        studieboeken van OpenStax; die zijn op 20 november 2026 offline gehaald, omdat OpenStax niet toestaat dat AI-hulpmiddelen
-        zijn boeken lezen zonder zijn toestemming, en ze worden opnieuw geschreven vanuit andere bronnen.
+        De eerste lessen van de High School waren gebaseerd op studieboeken van OpenStax; die zijn op 20 november 2026 offline
+        gehaald, omdat OpenStax niet toestaat dat AI-hulpmiddelen zijn boeken lezen zonder zijn toestemming. Alle lessen zijn
+        daarna opnieuw geschreven vanuit andere open bronnen, die elke les noemt.
       </p>
 
       <h2 id="sources">Bronnen</h2>
