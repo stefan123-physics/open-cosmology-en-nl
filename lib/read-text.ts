@@ -46,6 +46,8 @@ export function speakableText(el: Element): string {
   return (clone.textContent ?? "")
     .replace(ROMAN_AFTER, (_, word: string, a: string, sep = "", b?: string) =>
       `${word} ${ROMAN[a]}${b ? sep + ROMAN[b] : ""}`) // "Year I", "Jaar I–IV", "Chapter IX": numbers, not the word "I"
+    // Dutch "les" was read as the French article ("lé") by some Dutch voices; "less" is said as the Dutch word.
+    .replace(lang === "nl" ? /(?<![\p{L}\d])([Ll])es(?![\p{L}\d])/gu : /(?!)/, "$1ess")
     .replace(SUPERSCRIPTS, (run) => superscriptWords(run, lang)) // typed powers in text: m/s², 10⁻¹⁸, 10ⁿ
     .replace(/(\d)\s*[–—]\s*(?=\d)/g, `$1 ${words.to} `) // ranges in text: 3–5 Mpc is "3 to 5 Mpc"
     .replace(/(^|[\s(])−\s*(?=\d)/g, `$1${words.minus} `) // a typeset minus sign before a number
