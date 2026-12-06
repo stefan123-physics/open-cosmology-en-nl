@@ -1,5 +1,5 @@
-/** The site's own domain: the live site for now (owner, 2026-12-03); it moves to open-cosmology.eu when the site is finished. */
-export const SITE_DOMAIN = "https://open-cosmology-en-nl.vercel.app";
+/** The site's own domain (owner, 2026-12-06): open-cosmology.eu, connected to the Vercel project open-cosmology-en-nl. */
+export const SITE_DOMAIN = "https://open-cosmology.eu";
 
 /**
  * Absolute site URL, used for share images, the sitemap and "Report a mistake" links.
