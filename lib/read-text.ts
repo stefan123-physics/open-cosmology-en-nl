@@ -44,12 +44,26 @@ export function speakableText(el: Element): string {
   clone.querySelectorAll(".formula-label").forEach((l) => l.append(". "));
   const words = speechWords(lang).w;
   return (clone.textContent ?? "")
+    .replace(ROMAN_AFTER, (_, word: string, a: string, sep = "", b?: string) =>
+      `${word} ${ROMAN[a]}${b ? sep + ROMAN[b] : ""}`) // "Year I", "Jaar I–IV", "Chapter IX": numbers, not the word "I"
     .replace(SUPERSCRIPTS, (run) => superscriptWords(run, lang)) // typed powers in text: m/s², 10⁻¹⁸, 10ⁿ
     .replace(/(\d)\s*[–—]\s*(?=\d)/g, `$1 ${words.to} `) // ranges in text: 3–5 Mpc is "3 to 5 Mpc"
     .replace(/(^|[\s(])−\s*(?=\d)/g, `$1${words.minus} `) // a typeset minus sign before a number
     .replace(/\s+/g, " ")
     .trim();
 }
+
+/**
+ * Roman numerals after a word that numbers something (years, chapters, blocks, parts): engines read a lone "I" as the
+ * pronoun or the letter, so "Year I" and "Jaar I" were heard wrongly. They become digits ("Year 1", "Jaar 1–4").
+ */
+const ROMAN: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
+const NUMERAL = "(X|IX|IV|VI{0,3}|I{1,3})(?![A-Za-z])";
+const ROMAN_AFTER = new RegExp(
+  `\\b([Yy]ears?|[Jj]aar|[Jj]aren|[Cc]hapters?|[Hh]oofdstuk(?:ken)?|[Bb]lock|[Bb]lok|[Pp]art|[Dd]eel)\\s+${NUMERAL}` +
+    `(?:(\\s*[–-]\\s*|\\s+(?:to|tot|and|en|t/m)\\s+)${NUMERAL})?`,
+  "g"
+);
 
 /**
  * Superscript characters typed in text (not KaTeX, which is read from its TeX): engines drop them or run them into
