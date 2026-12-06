@@ -32,6 +32,8 @@ export function pageTex(page: Page): string[] {
   for (const m of masked.matchAll(/\$([^$\n]+)\$/g)) out.push(m[1]);
   // TeX without dollars inside JS expressions (plot labels): backslashes are doubled there
   for (const m of page.body.matchAll(/label:\s*"([^"$]*\\\\[^"$]*)"/g)) out.push(m[1].replace(/\\\\/g, "\\"));
+  // The summary is typeset on the lesson and course pages (lib/summary.ts), so its symbols need meanings too.
+  inline(page.summary);
   for (const q of page.quiz) {
     inline(q.question);
     q.choices.forEach(inline);

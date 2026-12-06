@@ -39,13 +39,13 @@ export default function DutchPrivacy() {
           je eigen werk beoordeelde; samen geeft dat je score. De antwoorden die je typt, worden zelf niet bewaard.
         </li>
         <li>
-          <strong>Je voortgang met flashcards</strong>: voor elke flashcard die je hebt beoordeeld, wanneer hij weer aan de
+          <strong>Je voortgang met flitskaarten</strong>: voor elke flitskaart die je hebt beoordeeld, wanneer hij weer aan de
           beurt is en hoe goed je hem kende (voor het gespreide herhalen op <Link href="/nl/review">Herhalen</Link>).
         </li>
         <li>
           <strong>Mijn woorden</strong>: de woorden uit de woordenlijst die je hebt bewaard met de ster ☆ (&ldquo;Save to
           my words&rdquo; in Engelse lessen), elk met de datum waarop je het bewaarde. Ze staan op de pagina{" "}
-          <Link href="/nl/glossary">Woordenlijst</Link> en als flashcards op <Link href="/nl/review">Herhalen</Link>. Welke
+          <Link href="/nl/glossary">Woordenlijst</Link> en als flitskaarten op <Link href="/nl/review">Herhalen</Link>. Welke
           woorden je opzoekt, wordt nergens vastgelegd.
         </li>
         <li>
@@ -81,7 +81,7 @@ export default function DutchPrivacy() {
           Studievoortgang: &ldquo;Wis mijn voortgang&rdquo; op de <Link href="/nl">startpagina</Link>.
         </li>
         <li>
-          Voortgang met flashcards: &ldquo;Voortgang van flitskaarten wissen&rdquo; op <Link href="/nl/review">Herhalen</Link>. Op dezelfde pagina kun je je voortgang naar een bestand exporteren en weer importeren; het bestand wordt in je browser
+          Voortgang met flitskaarten: &ldquo;Voortgang van flitskaarten wissen&rdquo; op <Link href="/nl/review">Herhalen</Link>. Op dezelfde pagina kun je je voortgang naar een bestand exporteren en weer importeren; het bestand wordt in je browser
           gemaakt en gelezen en nooit geüpload.
         </li>
         <li>

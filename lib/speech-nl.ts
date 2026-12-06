@@ -195,7 +195,7 @@ export const NL_WORDS: SpeechWords = {
   },
   fraction: (n, d) => (n === 1 ? `een ${PARTS[d]}` : d === 2 ? `${NUMBERS[n]} halve` : `${NUMBERS[n]} ${PARTS[d]}`),
   w: {
-    script: "schrijfletter", minOver: "het minimum over", maxOver: "het maximum over", of: "van", dagger: "dagger",
+    script: "schrijfletter", minOver: "het minimum over", maxOver: "het maximum over", of: "van", dagger: "dagger", transpose: "getransponeerd",
     choose: "boven", matrixElement: "het matrixelement van", between: "tussen", and: "en", innerProduct: "het inproduct van",
     ket: "ket", bra: "bra", to: "tot", or: "of", when: "als", evaluatedAt: "geëvalueerd in", absOf: "de absolute waarde van",
     normOf: "de norm van", fromRight: "van rechts", fromLeft: "van links", plus: "plus", minus: "min", star: "ster",

@@ -3,7 +3,7 @@ import Link from "@/components/ui/Link";
 import { shareMetadata } from "@/lib/share";
 
 const DESCRIPTION =
-  "Hoe Open Cosmology werkt met schermlezers, het toetsenbord, voorlezen, de focusmodus, grafieken die je kunt horen, uitleg bij symbolen en flashcards met gespreid herhalen, en hoe je elk ervan uitzet.";
+  "Hoe Open Cosmology werkt met schermlezers, het toetsenbord, voorlezen, de focusmodus, grafieken die je kunt horen, uitleg bij symbolen en flitskaarten met gespreid herhalen, en hoe je elk ervan uitzet.";
 
 export const metadata: Metadata = {
   title: "Toegankelijkheid",
@@ -42,7 +42,7 @@ export default function DutchAccessibility() {
         schuift bovenaan een smalle balk met zoeken en de leesopties (&ldquo;Aa&rdquo;) in beeld, zodat ze altijd binnen bereik
         zijn. Op elke pagina verdwijnen de menu&apos;s, zijbalken en voettekst, wordt je lichte of donkere thema iets rustiger
         en beweegt er niets; een balk onderaan heeft <strong>Focus uit</strong>. Op lessen en op leespagina&apos;s zoals deze
-        wordt één deel tegelijk getoond (elke sectie, en in een les ook de quiz en de flashcards), en de balk krijgt{" "}
+        wordt één deel tegelijk getoond (elke sectie, en in een les ook de quiz en de flitskaarten), en de balk krijgt{" "}
         <strong>Vorige</strong>, <strong>Volgende</strong> en een lijst van alle delen; met sneltoetsen met één toets aan gaan{" "}
         <kbd>j</kbd> en <kbd>k</kbd> naar het volgende en vorige deel.
       </p>
@@ -77,7 +77,7 @@ export default function DutchAccessibility() {
         de voorleesspeler.
       </p>
       <p>
-        <strong>Bevestigingen</strong> (voortgang importeren, flashcards terugzetten, je voortgang wissen) openen het eigen
+        <strong>Bevestigingen</strong> (voortgang importeren, flitskaarten terugzetten, je voortgang wissen) openen het eigen
         venster van de site, nooit een pop-up van de browser. De focus gaat naar &ldquo;Annuleren&rdquo;, de veilige keuze, en
         blijft in het venster; <kbd>Esc</kbd> of &ldquo;Annuleren&rdquo; sluit het en brengt je terug naar de knop die je
         indrukte. Handelingen die iets verwijderen hebben een rode knop. Een korte melding bevestigt wat er is gedaan, en
@@ -171,13 +171,13 @@ export default function DutchAccessibility() {
         <strong>Uitzetten</strong>: kies onder &ldquo;Moeilijke woorden uitleggen&rdquo; in de leesopties het eerste gebruik op
         elke pagina (de standaard), elk gebruik, alleen woorden van academisch Engels, of <strong>Uit</strong>. Met Uit worden
         geen woorden gemarkeerd; &ldquo;Words on this page&rdquo; blijft. Druk op ☆ om een woord bij &ldquo;My words&rdquo; te
-        bewaren: bewaarde woorden komen terug als flashcards op <Link href="/nl/review">Herhalen</Link> en blijven alleen in
+        bewaren: bewaarde woorden komen terug als flitskaarten op <Link href="/nl/review">Herhalen</Link> en blijven alleen in
         deze browser.
       </p>
 
-      <h2 id="flashcards">Flashcards met gespreid herhalen</h2>
+      <h2 id="flashcards">Flitskaarten met gespreid herhalen</h2>
       <p>
-        Aan het eind van elke les, en op <Link href="/nl/review">Herhalen</Link> voor alle lessen samen, helpen flashcards je
+        Aan het eind van elke les, en op <Link href="/nl/review">Herhalen</Link> voor alle lessen samen, helpen flitskaarten je
         om dingen te onthouden. Beoordeel een kaart nadat je hem hebt omgedraaid: <strong>Opnieuw</strong> brengt hem later
         vandaag terug, en <strong>Moeilijk</strong>, <strong>Goed</strong> en <strong>Makkelijk</strong> na een groeiend aantal
         dagen.
@@ -212,7 +212,7 @@ export default function DutchAccessibility() {
 
       <h2 id="privacy">Wat er wordt opgeslagen</h2>
       <p>
-        Leesopties (ook de focusmodus en de sneltoetsen), studievoortgang en voortgang met flashcards worden alleen in deze
+        Leesopties (ook de focusmodus en de sneltoetsen), studievoortgang en voortgang met flitskaarten worden alleen in deze
         browser bewaard. Er wordt niets verstuurd; zie <Link href="/nl/privacy">Privacy</Link> voor de volledige lijst en hoe je
         alles verwijdert.
       </p>

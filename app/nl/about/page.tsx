@@ -106,7 +106,7 @@ export default function DutchAbout() {
       <h2 id="accessibility">Toegankelijkheid</h2>
       <p>
         De site wil voldoen aan de Web Content Accessibility Guidelines (WCAG) 2.2 op niveau AA, en waar het kan verder gaan. In
-        het kort (de volledige beschrijving, met de focusmodus, grafieken die je kunt horen en flashcards met gespreid
+        het kort (de volledige beschrijving, met de focusmodus, grafieken die je kunt horen en flitskaarten met gespreid
         herhalen, staat op de <Link href="/nl/accessibility">pagina over toegankelijkheid</Link>):
       </p>
       <ul>

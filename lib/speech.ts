@@ -49,6 +49,9 @@ function braKets(tex: string, W: SpeechWords): string {
     .replace(/\\mathcal\s*\{?([A-Za-z])\}?/g, (_, l) => `${w(t.script)} ${l}`)
     .replace(/\\(min|max)\s*_(\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)/g, (_, op, v) => `${w(op === "min" ? t.minOver : t.maxOver)} ${v.replace(/^\{|\}$/g, "")} ${w(t.of)}`)
     .replace(/\^\s*(?:\{\\dagger\}|\\dagger(?![A-Za-z]))/g, w(t.dagger))
+    // A transpose: ^T, ^{\mathsf T}, ^\top (never ^{T} in braces, which 8.05 uses for "total", nor integral or sum limits and
+    // evaluation bars: \int_0^T, \Big|_0^T)
+    .replace(/(?<!(?:\\(?:int|oint|sum|prod)|\||\]|\\right\.)\s*_\s*(?:\{[^{}]*\}|\\?\w+)\s*)\^\s*(?:T|\{\s*\\mathsf\s*\{?\s*T\s*\}?\s*\}|\\mathsf\s*\{?\s*T\s*\}?|\\top(?![A-Za-z])|\{\s*\\top\s*\})/g, w(t.transpose))
     .replace(/\\binom\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (_, n, k) => ` ${n} ${w(t.choose)} ${k} `);
   // Only formulas with an angle bracket can hold a bra or a ket.
   if (!out.includes("\\langle") && !out.includes("\\rangle")) return out;
@@ -283,7 +286,7 @@ function nameSymbols(tex: string, names: string[], capitals: Set<string>, onPage
       }
     }
     // A base (letter or command) with primes and/or a subscript that the registry names.
-    m = /^(\\[A-Za-z]+|[A-Za-z])('{1,2})?/.exec(rest);
+    m = /^(\\[A-Za-z]+|[A-Za-z])('{1,3})?/.exec(rest);
     if (m && !(m[1].startsWith("\\") && !SPOKEN[m[1].slice(1)] && !/^\\[A-Za-z]+$/.test(m[1]))) {
       const base = m[1];
       const primes = m[2] ?? "";
@@ -753,7 +756,7 @@ export type SpeechWords = {
   /** A number fraction in words, numerator 1–9 and denominator 2–10 ("two thirds"). */
   fraction: (n: number, d: number) => string;
   w: Record<
-    | "script" | "minOver" | "maxOver" | "of" | "dagger" | "choose" | "matrixElement" | "between" | "and" | "innerProduct"
+    | "script" | "minOver" | "maxOver" | "of" | "dagger" | "transpose" | "choose" | "matrixElement" | "between" | "and" | "innerProduct"
     | "ket" | "bra" | "to" | "or" | "when" | "evaluatedAt" | "absOf" | "normOf" | "fromRight" | "fromLeft" | "plus" | "minus"
     | "star" | "over" | "given" | "doubleFactorial" | "factorial" | "reals" | "complexes" | "blackboard" | "scriptLetter"
     | "sqrtOf" | "intOp" | "prodOp" | "sumOp" | "from" | "upTo" | "overRegion" | "inverse" | "degrees" | "dotProduct"
@@ -782,7 +785,7 @@ const EN_WORDS: SpeechWords = {
   spelled: SPELLED,
   fraction: (n, d) => `${NUMBER_WORDS[n]} ${n === 1 ? PARTS[d] : d === 2 ? "halves" : `${PARTS[d]}s`}`,
   w: {
-    script: "script", minOver: "the minimum over", maxOver: "the maximum over", of: "of", dagger: "dagger", choose: "choose",
+    script: "script", minOver: "the minimum over", maxOver: "the maximum over", of: "of", dagger: "dagger", transpose: "transpose", choose: "choose",
     matrixElement: "the matrix element of", between: "between", and: "and", innerProduct: "the inner product of", ket: "ket",
     bra: "bra", to: "to", or: "or", when: "when", evaluatedAt: "evaluated at", absOf: "the absolute value of",
     normOf: "the norm of", fromRight: "from the right", fromLeft: "from the left", plus: "plus", minus: "minus", star: "star",
@@ -879,9 +882,9 @@ export function texToSpeech(tex: string, options: SpeechOptions | ((command: str
     // A single bar left over is "given", as in P(N | M)
     .replace(/\\,?\|\\,?/g, ` ${t.given} `)
     // Double factorials first (5!!, (2l+1)!!), then single ones; after a spoken group the bracket is already ", ".
-    .replace(/(\d+|[A-Za-z]|\))\s*!!/g, `$1 ${t.doubleFactorial} `)
+    .replace(/(\d+|\\[A-Za-z]+|[A-Za-z]|\))\s*!!/g, `$1 ${t.doubleFactorial} `)
     .replace(/,\s*!!/g, `, ${t.doubleFactorial} `)
-    .replace(/(\d+|[A-Za-z])!/g, ` $1 ${t.factorial} `)
+    .replace(/(\d+|\\[A-Za-z]+|[A-Za-z])!/g, ` $1 ${t.factorial} `)
     .replace(/\)\s*!/g, ` ) ${t.factorial} `)
     .replace(/,\s*!/g, `, ${t.factorial} `)
     .replace(/(\\grpClose(?:All)?\s*)!/g, `$1 ${t.factorial} `)

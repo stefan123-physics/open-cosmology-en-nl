@@ -44,7 +44,7 @@ const Meaning = z.object({
 });
 
 /** A letter or command with optional primes and subscript: "a", "H_0", "\\rho_c", "f'". */
-const PLAIN_FORM = /^(\\[A-Za-z]+|[A-Za-z])('{1,2})?(?:_(.+))?$/;
+const PLAIN_FORM = /^(\\[A-Za-z]+|[A-Za-z])('{1,3})?(?:_(.+))?$/;
 /**
  * A symbol under an accent that makes it a symbol of its own (lib/tex-scan.ts): unit vectors "\\hat i", time
  * derivatives "\\dot a", "\\ddot\\hat\\delta", "\\dot\\tilde a", with an optional subscript "\\dot\\rho_\\star".
