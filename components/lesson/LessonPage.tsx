@@ -276,10 +276,13 @@ What is wrong (and, if you know, what it should be):
                 {(() => {
                   // Foundation pages can feed dozens of cosmology pages: show the first few, the rest on request.
                   const SHOWN = 5;
+                  // A leadsTo "why" may hold $…$ maths, typeset as in the summary.
+                  const maths = (text: string) =>
+                    text.includes("$") ? <MathText text={text} html={summaryHtml(text, { dutch: local.lang === "nl" })} /> : text;
                   const bar = (l: (typeof cosmology)[number], i: number) =>
                     l.kind === "page" ? (
                       <li key={i}>
-                        <LinkBar href={href(l.page.href)} title={titleOf(l.page)} sub={l.why ?? where(l.page)} />
+                        <LinkBar href={href(l.page.href)} title={titleOf(l.page)} sub={l.why ? maths(l.why) : where(l.page)} />
                       </li>
                     ) : (
                       <li key={i}>
@@ -291,7 +294,7 @@ What is wrong (and, if you know, what it should be):
                               {entryTitle(l.course, l.entry.lecture)}
                             </>
                           }
-                          sub={l.why ? fill(t["lesson.pagePlannedWhy"], { why: l.why }) : t["lesson.pagePlanned"]}
+                          sub={l.why ? maths(fill(t["lesson.pagePlannedWhy"], { why: l.why })) : t["lesson.pagePlanned"]}
                         />
                       </li>
                     );
