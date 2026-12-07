@@ -37,7 +37,11 @@ export function rehypeMaths({ dutch = false }: { dutch?: boolean } = {}) {
       if (!kids) return;
       for (let i = 0; i < kids.length; i++) {
         const child = kids[i];
-        if (child.type !== "element") continue;
+        // MDX components (<WorkedExample>, <Step>, <Callout> …) are mdxJsx nodes, not elements: their maths is drawn too.
+        if (child.type !== "element") {
+          visit(child);
+          continue;
+        }
         let scope = child;
         let cls = classes(child);
         let display = cls.includes("math-display");
