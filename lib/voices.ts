@@ -62,9 +62,36 @@ function quality(v: SpeechSynthesisVoice, lang: string): number {
   else if ((PREFERRED[lang.split("-")[0].toLowerCase()] ?? PREFERRED.en).some((p) => v.lang.toLowerCase().replace("_", "-").startsWith(p))) q += 10;
   if (v.default) q += 5;
   if (v.localService) q += 3; // works offline and starts faster
-  // Novelty voices on Apple devices
-  if (/bells|boing|bubbles|cellos|whisper|zarvox|trinoids|bad news|good news|organ|jester|superstar|wobble|albert|grandma|grandpa|rocko|eddy|flo|reed|sandy|shelley/.test(n)) q -= 100;
   return q;
+}
+
+/**
+ * Apple's novelty and robotic voices (Bells, Bubbles, Cellos, Fred, Junior, Kathy, Organ, Superstar …, and the
+ * "Eloquence" voices Eddy, Flo, Grandma …). An iPhone lists them for every English page, under names translated into
+ * the phone's language ("Bellen", "Goed nieuws", "Nar", "Superster" on a Dutch iPhone), so they are recognised by their
+ * voiceURI, which is not translated (com.apple.speech.synthesis.voice.Bells, com.apple.eloquence.en-US.Eddy), and by
+ * their English names where a browser reports no such URI (Chrome on a Mac). They are never offered or chosen.
+ */
+const NOVELTY =
+  "albert badnews bahh bells boing bubbles cellos deranged fred goodnews hysterical jester junior kathy organ princess " +
+  "ralph superstar trinoids whisper wobble zarvox";
+const NOVELTY_SET = new Set(NOVELTY.split(" "));
+const ELOQUENCE = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)(\s*\(|$)/i;
+
+export function isNoveltyVoice(v: SpeechSynthesisVoice): boolean {
+  const uri = v.voiceURI ?? "";
+  if (/com\.apple\.eloquence\./i.test(uri)) return true;
+  const m = /com\.apple\.speech\.synthesis\.voice\.([a-z]+)/i.exec(uri);
+  if (m && NOVELTY_SET.has(m[1].toLowerCase())) return true;
+  const name = v.name.trim().toLowerCase();
+  if (NOVELTY_SET.has(name.replace(/\s+/g, "")) || ELOQUENCE.test(name)) return true;
+  return false;
+}
+
+/** The voices worth offering: novelty voices left out, unless a device has nothing else. */
+function normalVoices(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice[] {
+  const normal = voices.filter((v) => !isNoveltyVoice(v));
+  return normal.length ? normal : voices;
 }
 
 export type VoiceChoice = {
@@ -76,9 +103,7 @@ export type VoiceChoice = {
 
 export function languageVoices(voices: SpeechSynthesisVoice[], lang: string): SpeechSynthesisVoice[] {
   const base = lang.split("-")[0].toLowerCase();
-  return voices
-    .filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith(base))
-    .sort((a, b) => quality(b, lang) - quality(a, lang));
+  return normalVoices(voices.filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith(base))).sort((a, b) => quality(b, lang) - quality(a, lang));
 }
 
 /** Does this device have at least one female and one male voice for the language? */
@@ -97,8 +122,8 @@ export function chooseVoice(
   if (exactURI) {
     // A voice the reader chose is kept only in its own language: on a Dutch page an English voice chosen earlier would
     // read Dutch text with an English accent, so the best Dutch voice is used instead (the choice is kept for English).
-    const base = lang.split("-")[0].toLowerCase();
-    const v = voices.find((x) => x.voiceURI === exactURI && x.lang.toLowerCase().replace("_", "-").startsWith(base));
+    // A novelty voice saved before they were left out is ignored too: list holds only normal voices.
+    const v = list.find((x) => x.voiceURI === exactURI);
     if (v) return { voice: v, pitch: 1, genderMatched: true };
   }
   const want: Gender = style === "a" ? "female" : "male";
