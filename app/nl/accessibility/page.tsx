@@ -118,6 +118,11 @@ export default function DutchAccessibility() {
           er anders een toe in de spraakinstellingen van het apparaat). Lessen die nog niet vertaald zijn, worden in het Engels
           voorgelezen. Een vertaling door de browser verandert formules nooit.
         </li>
+        <li>
+          <strong>Zinnen in andere talen</strong>, zoals de Franse naam van de SI-eenheden (<span lang="fr">Système
+          international d&apos;unités</span>), zijn gemarkeerd met hun taal, zodat schermlezers en voorlezen ze in die taal
+          uitspreken. Voorlezen gebruikt een stem van die taal als je apparaat er een heeft, en anders de stem van de tekst eromheen.
+        </li>
       </ul>
 
       <h2 id="graphs">Grafieken</h2>

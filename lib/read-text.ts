@@ -10,16 +10,56 @@ export function pageSpeechLang(): SpeechLang {
   return typeof document !== "undefined" && /^nl\b/i.test(document.documentElement.lang) ? "nl" : "en";
 }
 
-/** One piece of speech, tied to the element on screen it comes from (for highlighting). */
-export type Chunk = { el: HTMLElement; text: string };
+/**
+ * One piece of speech, tied to the element on screen it comes from (for highlighting). lang is set for a phrase in
+ * another language inside it (`<span lang="fr">Système international d'unités</span>`), which gets a voice of its own
+ * language where the device has one (WCAG 3.1.2, Language of Parts).
+ */
+export type Chunk = { el: HTMLElement; text: string; lang?: string };
 
 const BLOCKS = "h1,h2,h3,h4,p,li,figcaption,.formula-label,.formula-body,blockquote,td,th,.callout-title,.flashcard .fc-text,.ps-row,.pt-row";
 const SKIP = "[data-noread],script,style,button,iframe,svg,select,input,.js-plotly-plot,.katex-mathml";
 
 /** Text of one element: maths read from its TeX source, controls and citations removed. */
 export function speakableText(el: Element): string {
+  return finishText(rawText(el, false), pageSpeechLang());
+}
+
+// A foreign phrase in the raw text: \u0001 lang \u0002 text \u0003 (control characters no rule below touches).
+const FOREIGN = /\u0001([^\u0002]*)\u0002([^\u0003]*)\u0003/g;
+const primary = (lang: string | null | undefined) => (lang ?? "").split("-")[0].toLowerCase();
+
+/**
+ * The text of one element in parts: the element's own language, and each phrase marked with another language
+ * (`<span lang="fr">`, `<span lang="de">`), which is spoken as written, by a voice of that language. The rules for
+ * English and Dutch (numbers, Dutch "les" …) are not applied to the foreign phrases.
+ */
+export function speakableParts(el: Element, contextLang?: string): { text: string; lang?: string }[] {
+  const lang = pageSpeechLang();
+  const raw = rawText(el, true, contextLang);
+  const parts: { text: string; lang?: string }[] = [];
+  let last = 0;
+  for (const m of raw.matchAll(FOREIGN)) {
+    parts.push({ text: finishText(raw.slice(last, m.index), lang) });
+    parts.push({ text: m[2].replace(/\s+/g, " ").trim(), lang: m[1] });
+    last = m.index! + m[0].length;
+  }
+  parts.push({ text: finishText(raw.slice(last), lang) });
+  return parts.filter((p) => /[\p{L}\d]/u.test(p.text));
+}
+
+function rawText(el: Element, markForeign: boolean, contextLang?: string): string {
   const clone = el.cloneNode(true) as HTMLElement;
   const lang = pageSpeechLang();
+  if (markForeign) {
+    // Language of the element itself: its own lang or an ancestor's (an English lesson inside a Dutch page has lang="en");
+    // a selection, copied out of the page, passes the language of where it was taken from.
+    const own = primary(contextLang ?? el.closest("[lang]")?.getAttribute("lang") ?? lang);
+    clone.querySelectorAll<HTMLElement>("[lang]").forEach((f) => {
+      const l = f.getAttribute("lang") ?? "";
+      if (primary(l) !== own && !f.closest(SKIP)) f.replaceWith(document.createTextNode(` \u0001${l}\u0002${f.textContent ?? ""}\u0003 `));
+    });
+  }
   const capitals = documentCapitals();
   const spoken = documentSpoken(lang);
   clone.querySelectorAll(".katex").forEach((k) => {
@@ -42,12 +82,19 @@ export function speakableText(el: Element): string {
   );
   // A formula's name ends before the formula, with a pause (a selection can hold both).
   clone.querySelectorAll(".formula-label").forEach((l) => l.append(". "));
+  return clone.textContent ?? "";
+}
+
+/** The English or Dutch reading rules, on text without foreign phrases. */
+function finishText(text: string, lang: SpeechLang): string {
   const words = speechWords(lang).w;
-  return (clone.textContent ?? "")
+  return text
     .replace(ROMAN_AFTER, (_, word: string, a: string, sep = "", b?: string) =>
       `${word} ${ROMAN[a]}${b ? sep + ROMAN[b] : ""}`) // "Year I", "Jaar I–IV", "Chapter IX": numbers, not the word "I"
     // Dutch "les" was read as the French article ("lé") by some Dutch voices; "less" is said as the Dutch word.
     .replace(lang === "nl" ? /(?<![\p{L}\d])([Ll])es(?![\p{L}\d])/gu : /(?!)/, "$1ess")
+    // Loanwords spelled with foreign letters, which English voices stumble over: said as English speakers say them.
+    .replace(lang === "en" ? /smörgåsbord/gi : /(?!)/, (w) => (w[0] === "S" ? "Smorgasbord" : "smorgasbord"))
     .replace(SUPERSCRIPTS, (run) => superscriptWords(run, lang)) // typed powers in text: m/s², 10⁻¹⁸, 10ⁿ
     .replace(/(\d)\s*[–—]\s*(?=\d)/g, `$1 ${words.to} `) // ranges in text: 3–5 Mpc is "3 to 5 Mpc"
     .replace(/(^|[\s(])−\s*(?=\d)/g, `$1${words.minus} `) // a typeset minus sign before a number
@@ -173,9 +220,8 @@ export function collectChunks(root: Element): Chunk[] {
     // A container whose children are blocks is read through those children.
     if (el !== root && el.querySelector("p,li,h2,h3,h4,blockquote,.formula-body")) continue;
     // Formula bodies are read inside their figure; skip katex inside a formula label etc.
-    const text = speakableText(el);
-    if (!text) continue;
-    for (const part of splitSentences(text)) chunks.push({ el, text: part });
+    for (const { text, lang } of speakableParts(el))
+      for (const part of splitSentences(text)) chunks.push(lang ? { el, text: part, lang } : { el, text: part });
   }
   return chunks;
 }
@@ -218,11 +264,12 @@ export function selectionChunks(): Chunk[] | null {
     // Keep the visual copy only when the TeX source was not part of the selection.
     if (h.parentElement?.querySelector('annotation[encoding="application/x-tex"]')) h.remove();
   });
-  const text = speakableText(box);
-  if (text.length < 2) return null;
   const node = range.commonAncestorContainer;
   const el = (node.nodeType === 1 ? (node as HTMLElement) : node.parentElement) ?? document.body;
-  return splitSentences(text).map((t) => ({ el, text: t }));
+  const parts = speakableParts(box, el.closest("[lang]")?.getAttribute("lang") ?? pageSpeechLang());
+  if (parts.map((p) => p.text).join(" ").length < 2) return null;
+  // A selection inside a foreign phrase has the phrase as its element, whose lang the player uses.
+  return parts.flatMap(({ text, lang }) => splitSentences(text).map((t) => (lang ? { el, text: t, lang } : { el, text: t })));
 }
 
 /** A short label for a region, used in the player bar ("Coordinate systems", "Worked example: …"). */

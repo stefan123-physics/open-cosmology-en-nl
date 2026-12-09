@@ -164,8 +164,15 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
       // The language of the text being read: English text on a Dutch page (an untranslated lesson at /nl, credits,
       // symbol meanings) sits inside lang="en" and gets an English voice. A browser translation changes <html lang>
       // only, which is what closest() finds on pages without an inner lang.
-      const chunkLang = c.el.closest("[lang]")?.getAttribute("lang") || lang;
-      const choice = chooseVoice(voicesRef.current, chunkLang, st.style, st.voiceURI);
+      const elementLang = c.el.closest("[lang]")?.getAttribute("lang") || lang;
+      // A phrase marked with another language (Système international d'unités) gets a voice of that language; a
+      // device without one reads it with the voice of the text around it, as before.
+      let chunkLang = c.lang || elementLang;
+      let choice = chooseVoice(voicesRef.current, chunkLang, st.style, st.voiceURI);
+      if (c.lang && !choice.voice) {
+        chunkLang = elementLang;
+        choice = chooseVoice(voicesRef.current, chunkLang, st.style, st.voiceURI);
+      }
       const u = new SpeechSynthesisUtterance(c.text);
       if (choice.voice) {
         u.voice = choice.voice;

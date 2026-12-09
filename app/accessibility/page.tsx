@@ -110,6 +110,11 @@ export default function Accessibility() {
           for this (most phones and computers have one; otherwise add it in the device&apos;s speech settings). Formulas are
           never changed by a browser translation.
         </li>
+        <li>
+          <strong>Phrases in other languages</strong>, such as the French name of the SI units (<span lang="fr">Système
+          international d&apos;unités</span>), are marked with their language, so screen readers and read-aloud say them in that
+          language. Read-aloud uses a voice of that language if your device has one, and otherwise the voice of the text around it.
+        </li>
       </ul>
 
       <h2 id="graphs">Graphs</h2>
