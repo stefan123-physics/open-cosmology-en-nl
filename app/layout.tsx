@@ -58,6 +58,32 @@ const superscripts = localFont({
   adjustFontFallback: false,
   declarations: [{ prop: "unicode-range", value: "U+2070-209F" }],
 });
+// The same for the sans reading fonts: Atkinson Hyperlegible has only ¹ ² ³ ⁴ and Lexend no ⁺ ⁻ ⁼, brackets or
+// letters, and Google's "latin" files leave out U+2070-209F. Each keeps its own superscripts where it has them; the
+// rest are drawn from its own full-size glyphs, matched in size and weight to its ¹ ² ³ ⁴. Built by
+// scripts/build-sans-superscripts.py; listed right after each reading font in globals.css.
+const superscriptsLegible = localFont({
+  src: [
+    { path: "./fonts/OCSuperscriptsLegible-400.woff2", weight: "400" },
+    { path: "./fonts/OCSuperscriptsLegible-700.woff2", weight: "700" },
+  ],
+  variable: "--font-superscripts-legible",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+2070-209F" }],
+});
+const superscriptsDyslexia = localFont({
+  src: [
+    { path: "./fonts/OCSuperscriptsDyslexia-400.woff2", weight: "400" },
+    { path: "./fonts/OCSuperscriptsDyslexia-700.woff2", weight: "700" },
+  ],
+  variable: "--font-superscripts-dyslexia",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+2070-209F" }],
+});
 
 const description =
   "A free, open path to modern cosmology, from a High School course for beginners through a university programme rewritten from MIT OpenCourseWare: from vectors and motion to the expanding universe, the CMB, inflation, dark matter and dark energy.";
@@ -95,7 +121,7 @@ const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const site = getSite();
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${hyperlegible.variable} ${lexend.variable} ${mathFallback.variable} ${superscripts.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable} ${hyperlegible.variable} ${lexend.variable} ${mathFallback.variable} ${superscripts.variable} ${superscriptsLegible.variable} ${superscriptsDyslexia.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript + SITE_SECTION_SCRIPT + READING_OPTIONS_SCRIPT }} />
       </head>
