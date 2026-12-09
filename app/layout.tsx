@@ -45,6 +45,19 @@ const mathFallback = localFont({
   adjustFontFallback: false,
   declarations: [{ prop: "unicode-range", value: "U+2200-22FF, U+27C0-27EF, U+2980-29FF, U+2A00-2AFF" }],
 });
+// Superscripts and subscripts typed in text (m·s⁻¹, 10⁻¹⁸, H₀): Google serves Source Serif 4 only up to U+206F, so
+// these came from a fallback font beside Source Serif's own ¹ ² ³. OC Superscripts is Source Serif 4's U+2070-209F
+// block, variable 200-900, with ⁺ ⁻ ⁼ ₊ ₋ ₌ (which the font lacks) derived from its own + − =; built by
+// scripts/build-superscript-font.py (app/fonts/README.md). Listed right after the serif text fonts in globals.css.
+const superscripts = localFont({
+  src: "./fonts/OCSuperscripts.woff2",
+  variable: "--font-superscripts",
+  weight: "200 900",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+2070-209F" }],
+});
 
 const description =
   "A free, open path to modern cosmology, from a High School course for beginners through a university programme rewritten from MIT OpenCourseWare: from vectors and motion to the expanding universe, the CMB, inflation, dark matter and dark energy.";
@@ -82,7 +95,7 @@ const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const site = getSite();
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${hyperlegible.variable} ${lexend.variable} ${mathFallback.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable} ${hyperlegible.variable} ${lexend.variable} ${mathFallback.variable} ${superscripts.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript + SITE_SECTION_SCRIPT + READING_OPTIONS_SCRIPT }} />
       </head>
