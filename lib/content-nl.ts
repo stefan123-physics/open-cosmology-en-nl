@@ -5,6 +5,7 @@ import matter from "gray-matter";
 import { z } from "zod";
 import { pageHref, type Page, type Problem, type Site } from "./content";
 import type { Lang } from "./i18n/lang";
+import { rereadContent } from "./reload";
 
 /**
  * Dutch lesson files (docs/DUTCH-PLAN.md §3.3): content-nl/<year>/<course>/<slug>.mdx, one per English page, holding
@@ -104,7 +105,7 @@ export function loadDutch(site: Site, dir = CONTENT_NL_DIR): DutchSite {
 let cached: DutchSite | null = null;
 
 export function getDutch(site: Site): DutchSite {
-  if (cached && process.env.NODE_ENV === "production") return cached;
+  if (cached && !rereadContent()) return cached;
   const dutch = loadDutch(site);
   const errors = dutch.problems.filter((p) => p.level === "error");
   if (errors.length)

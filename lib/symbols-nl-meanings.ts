@@ -14,6 +14,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { rereadContent } from "./reload";
 
 export type DutchMeaning = { text: string; spoken?: string; name?: string; unit?: string };
 /** One file: entry id → meaning key → Dutch meaning */
@@ -64,9 +65,9 @@ export function readMeaningFiles(dir = SYMBOLS_NL_DIR): { files: Map<string, Mea
 }
 
 let merged: Map<string, Map<string, DutchMeaning>> | null = null;
-/** All files merged: entry id → key → meaning. Cached in production; reread in development so edits show at once. */
+/** All files merged: entry id → key → meaning. Read once; reread on every call under next dev so edits show at once (lib/reload.ts). */
 function allMeanings(): Map<string, Map<string, DutchMeaning>> {
-  if (merged && process.env.NODE_ENV === "production") return merged;
+  if (merged && !rereadContent()) return merged;
   const out = new Map<string, Map<string, DutchMeaning>>();
   for (const f of readMeaningFiles().files.values())
     for (const [id, byKey] of Object.entries(f)) {

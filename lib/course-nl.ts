@@ -6,6 +6,7 @@ import type { Course, Problem, Site, Year } from "./content";
 import type { CourseMeta, YearMeta } from "./schema";
 import { localHref, type Lang } from "./i18n/lang";
 import type { Metadata } from "next";
+import { rereadContent } from "./reload";
 
 /**
  * Dutch course and year texts (docs/FINISH-PLAN.md Phase 1, docs/DUTCH-PLAN.md §3.3a). Next to each English
@@ -118,7 +119,7 @@ export type LocalYear = Year & { textLang: YearTextLangs; translated: boolean; c
 
 const courseCache = new Map<string, CourseOverlay | null>();
 const yearCache = new Map<string, YearOverlay | null>();
-const useCache = () => process.env.NODE_ENV === "production";
+const useCache = () => !rereadContent();
 
 function overlay<T>(cache: Map<string, T | null>, file: string, schema: z.ZodType<T>): T | null {
   if (useCache() && cache.has(file)) return cache.get(file)!;

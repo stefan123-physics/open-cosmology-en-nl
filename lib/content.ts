@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { CourseMeta, PageFrontmatter, YearMeta, type SyllabusEntry } from "./schema";
 import { localHref, type Lang } from "./i18n/lang";
+import { rereadContent } from "./reload";
 
 /**
  * Reads /content and builds the whole site model: years → courses → pages,
@@ -278,7 +279,7 @@ let cached: Site | null = null;
 
 /** Site model for the app. Throws on content errors so a broken page never ships. */
 export function getSite(): Site {
-  if (cached && process.env.NODE_ENV === "production") return cached;
+  if (cached && !rereadContent()) return cached;
   const site = loadSite();
   const errors = site.problems.filter((p) => p.level === "error");
   if (errors.length) {
