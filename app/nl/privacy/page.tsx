@@ -131,7 +131,7 @@ export default function DutchPrivacy() {
       <h2 id="feedback">Fouten melden en andere feedback</h2>
       <p>
         Fouten en suggesties worden verzameld als issues op{" "}
-        <a href="https://github.com/stefan123-physics/open-cosmology/issues">GitHub</a>. Issues daar zijn openbaar en vragen
+        <a href="https://github.com/stefan123-physics/open-cosmology-en-nl/issues">GitHub</a>. Issues daar zijn openbaar en vragen
         een GitHub-account; het privacybeleid van GitHub zelf is van toepassing. Zet alsjeblieft geen persoonlijke gegevens in
         een issue.
       </p>

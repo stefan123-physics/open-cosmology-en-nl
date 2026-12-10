@@ -104,7 +104,7 @@ export async function renderLesson(params: Params, lang: Lang) {
   const next = ordered[idx + 1];
   // "Report a mistake": a GitHub issue with the page named. Only page details go in the link, never anything about the reader.
   const reportUrl =
-    "https://github.com/stefan123-physics/open-cosmology/issues/new?" +
+    "https://github.com/stefan123-physics/open-cosmology-en-nl/issues/new?" +
     new URLSearchParams({
       title: `Mistake: ${page.title} (${course.id})`,
       body: `Page: ${SITE_URL}${page.href}${lang === "en" ? "" : ` (English text: ${SITE_URL}${englishHref})`}

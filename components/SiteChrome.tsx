@@ -124,7 +124,7 @@ export function SiteFooter({ years }: { years: FooterYear[] }) {
         ) : (
           <>
             {t["footer.version"]}{" "}
-            <a href={`https://github.com/stefan123-physics/open-cosmology/commit/${BUILD_VERSION}`}>
+            <a href={`https://github.com/stefan123-physics/open-cosmology-en-nl/commit/${BUILD_VERSION}`}>
               <code>{BUILD_VERSION.slice(0, 7)}</code>
             </a>
           </>

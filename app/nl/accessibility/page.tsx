@@ -227,7 +227,7 @@ export default function DutchAccessibility() {
         De site wordt getest met alleen het toetsenbord, in lichte en donkere weergave, met minder beweging en op schermen vanaf
         320 pixels breed, en er is een controlelijst om met de schermlezers NVDA en Orca te testen. Is iets voor jou moeilijk te
         gebruiken, meld het dan als issue op{" "}
-        <a href="https://github.com/stefan123-physics/open-cosmology/issues">GitHub</a>, zodat het kan worden verbeterd.
+        <a href="https://github.com/stefan123-physics/open-cosmology-en-nl/issues">GitHub</a>, zodat het kan worden verbeterd.
       </p>
     </div>
   );

@@ -150,7 +150,7 @@ export default function DutchAbout() {
       </ul>
       <p>
         Is iets voor jou moeilijk te gebruiken, meld het dan als issue op{" "}
-        <a href="https://github.com/stefan123-physics/open-cosmology/issues">GitHub</a>, zodat het kan worden verbeterd.
+        <a href="https://github.com/stefan123-physics/open-cosmology-en-nl/issues">GitHub</a>, zodat het kan worden verbeterd.
       </p>
 
       <h2 id="privacy">Privacy</h2>
@@ -168,7 +168,7 @@ export default function DutchAbout() {
         </a>
         , zoals de licentie van MIT vereist. Je mag de inhoud delen en bewerken voor niet-commerciële doeleinden, met
         naamsvermelding en onder dezelfde licentie. De software die de site bouwt, wordt uitgegeven onder de{" "}
-        <a href="https://github.com/stefan123-physics/open-cosmology/blob/main/LICENSE">MIT License</a>, zodat iedereen haar
+        <a href="https://github.com/stefan123-physics/open-cosmology-en-nl/blob/main/LICENSE">MIT License</a>, zodat iedereen haar
         mag hergebruiken. Er zijn geen betaalde functies bij inhoud die op MIT is gebaseerd. MIT en de docenten van de vakken
         onderschrijven deze site niet.
       </p>
