@@ -4,11 +4,13 @@ Things only you can do — accounts, devices, decisions. Everything else (writin
 
 Tick the boxes as you go.
 
-**Where things stand (updated 2026-11-18).** 414 lessons, all reviewed, and 1 problem set (a draft, see §11); 8.286 is complete, and so are 8.01, 18.03, 8.044, 8.05, 8.06 and 8.902. Open items for you, in order of usefulness:
-1. **The installed app on your phones** (section 4e): the iPhone status-bar fix and the Android update check.
-2. **Test the accessibility features** on your devices (sections 4b and 4d: read-aloud, graph sound and search need your ears).
-3. **Run the screen-reader checklist** once, with NVDA on Windows (section 4c).
-4. **Decisions** in sections 6 and 7 (exam-review pages; people, portraits, and which university extras come first), whenever you like.
+**Where things stand (updated 2026-12-10).** 835 pages in English and Dutch, all reviewed: 639 lessons (High School and Years I to V) and 196 problem and practice sets. The Dutch site is complete: lessons, course and year texts, the glossary and all 25,992 symbol meanings (docs/FINISH-PLAN.md). New today: the People page (`/people`, `/nl/people`, 35 people). Pushes to `main` do not deploy on their own: **you deploy by hand** in Vercel.
+
+Open items for you, in order of usefulness:
+1. **Deploy `main`** (section 17): the People page and the work since your last deploy are not live until you do.
+2. **Listen on real devices** (sections 4b, 4d, 16 and 17): read-aloud in English and with a Dutch voice, graph sound, focus mode, flashcards, the glossary panel.
+3. **The installed app on your phones** (section 4e) and **the screen-reader checklist** once with NVDA (section 4c).
+4. **Decisions**, whenever you like: exam-review pages (section 6), Siyavula (section 6), Dutch first-visit speed (section 14), practice-set name and 18.01 Set 7 (section 13), and what comes after the People page (section 7).
 5. **Social-media preview** (section 3) and the optional GitHub details (sections 2E and 8).
 
 What *I* will work on next, and everything already done, is in [docs/PLAN.md](docs/PLAN.md) (programme status and order of work) and "Current state and next steps" in [AGENTS.md](AGENTS.md). Ask "what's left to do?" any time and I'll answer from this file and those two.
@@ -22,7 +24,7 @@ What *I* will work on next, and everything already done, is in [docs/PLAN.md](do
 - [x] Leave every setting as it is (Vercel detects Next.js automatically) and click **Deploy**.
 - [x] Wait for the build to finish (a few minutes), then open the link Vercel gives you, e.g. `open-cosmology.vercel.app`.
 
-From now on, **every push to `main` updates the site automatically**.
+(Since 2026-12-03 the live site is the Vercel project **open-cosmology-en-nl**, and a push to `main` no longer deploys on its own: you deploy `main` by hand, in Vercel → Deployments.)
 
 If the build fails, open the build log in Vercel. The build first runs the content check (`npm run content:check`); its error message names the file and the problem.
 
@@ -99,8 +101,8 @@ On a phone and on a computer:
 - [ ] **Listen to this graph**: on a lesson with a graph (e.g. 8.01 Contact forces), press it: three seconds of rising/falling tone, and the button turns into *Stop*.
 - [ ] **Flashcards**: at the end of a lesson, turn a card over and rate it; then open **Review** in the menu and check the card is listed when due. Try *Export progress* once (it saves a small file) and *Import progress* with that file.
 - [ ] **Symbol popups** now show a unit for physical quantities (tap a ρ or H in a cosmology formula).
-- [ ] Social icons in the footer on a real phone: tapping one briefly shows its brand colour (couldn't be checked without a touch screen).
-- [ ] Your phone's or computer's own **reduce motion** setting: the footer icon wave and other animations should stay still.
+- [x] ~~Social icons in the footer on a real phone~~: no longer needed, the social icons were removed on 2026-11-20.
+- [ ] Your phone's or computer's own **reduce motion** setting: animations (the slide-in bar, panels opening) should stay still.
 
 ### 4d. Read-aloud, graph sound and search (added 2026-11-15, evening)
 I can check what the site sends to the speech engine, but not hear it. Please listen on **Chrome, Edge and Firefox** on the computer, **Chrome on Android** and **Safari on iPhone**:
@@ -140,7 +142,8 @@ I can check what the site sends to the speech engine, but not hear it. Please li
 - [x] **AI terms of the other sources** — checked 2026-11-20 (table in `AGENTS.md`, Writing rules 11). MIT OCW allows AI use (non-commercial); the Ferreras book's copyright page (CC BY-NC 4.0) has no AI clause; ACS, Springer Nature, OUP, IOP/AAS and APS restrict feeding their articles into AI, so those papers stay cited only (they were never read in full).
 - [x] **IAEA terms of use** — checked 2026-11-20 by the owner: no AI or text-mining clause; reuse for teaching allowed with the IAEA credited and no implied endorsement; NDS data free for educational use. The one citing page (8.033 atoms-photons-nuclei) now names the IAEA; no IAEA logo is used.
 - [x] **Sent 2026-11-28 by the owner** (automatic receipt the same day; keep the reply in `docs/licences/`, personal addresses removed). **Optional: tell UCL Press** that the site teaches a course from Ferreras, *Fundamentals of Dark Matter*. The book asks teachers to notify uclpresspublishing@ucl.ac.uk so UCL Press can track how its open textbooks are used. Not required by the licence.
-- [ ] **Siyavula section pages** (raised 2026-11-20 by the Block 6 reviews): Siyavula's contents pages say the textbook content is CC BY 3.0, but some section pages, opened logged out, show only the footer "closed copyright license … All rights reserved" (for example Grade 10 section 17.1 and Grade 11 section 11.3). Confirm once with Siyavula (an email draft is in the PC 2 session of 2026-11-20; evidence and rules in docs/licences/siyavula.md) that the section pages fall under the CC BY 3.0 statement, and keep the reply in docs/licences/. Until then the lessons keep using it: our credits now say "From siyavula.com", CC BY 3.0, rewritten.
+- [ ] **Exam-review and exam lectures:** should they get a short page each (for example 18.01 Lectures 7 and 8), or stay out? Most courses not marked complete lack only these. (Moved here from "Next session", 2026-12-10.)
+- [ ] **Siyavula section pages** (raised 2026-11-20 by the Block 6 reviews; the same question as §13 "Siyavula licence footers", which has the full scan): Siyavula's contents pages say the textbook content is CC BY 3.0, but some section pages, opened logged out, show only the footer "closed copyright license … All rights reserved" (for example Grade 10 section 17.1 and Grade 11 section 11.3). Confirm once with Siyavula (an email draft is in the PC 2 session of 2026-11-20; evidence and rules in docs/licences/siyavula.md) that the section pages fall under the CC BY 3.0 statement, and keep the reply in docs/licences/. Until then the lessons keep using it: our credits now say "From siyavula.com", CC BY 3.0, rewritten.
 - [ ] **Other Siyavula books** (2026-11-20): lesson 6.8 uses Siyavula *Natural Sciences* Grade 7 (section 15.1) for the idea of efficiency. The source lists in docs/HIGHSCHOOL-PLAN.md §2.0 and AGENTS.md (Writing rules 11) name only *Everything Science* / *Everything Maths* Grades 10–12. Recommended (Grade 7 carries the same CC BY statement): change both to "Siyavula open textbooks read online (CC BY 3.0), except the closed-copyright IT and CAT books", on `main`.
 - [x] **Homepage photographs** (2026-11-23): both are ESA/Hubble images under CC BY 4.0 (esahubble.org/copyright: credit clearly, note changes after the credit). University: Hubble eXtreme Deep Field, heic1214a. High School: "A slice of Sagittarius", potw1703a (credit "ESA/Hubble & NASA"); originals from esahubble.org in `brand/photos/` (named by their ESA/Hubble id); the earlier uncredited copy from desi.lbl.gov was replaced. Both credits on the pages say "cropped".
 - [x] **"Draft" labels** — decided 2026-11-14: review against MIT's notes, slides and transcripts is enough. Pages are marked `reviewed` once their review findings are resolved.
@@ -149,7 +152,8 @@ I can check what the site sends to the speech engine, but not hear it. Please li
 
 The roadmap for turning the site into a complete programme — more lessons, problem sets with solutions, practice exams and lab work — is in [ROADMAP.md](ROADMAP.md). Decisions you may want to make there:
 
-- [ ] Start exercises now (problem sets per course), or finish more lessons first?
+- [x] Start exercises now (problem sets per course), or finish more lessons first? Done: the lessons came first, and 196 problem and practice sets now exist.
+- [ ] Exam mode (docs/PROBLEM-SETS-DESIGN.md §6): you decided on 2026-11-28 that no exams are made. Say if that changes.
 - [ ] Which datasets to use for the cosmology real-data labs (each needs its licence checked).
 - [ ] Recommending a phone app (e.g. phyphox) for home experiments.
 
@@ -159,6 +163,7 @@ People, history and other university extras (plan in [docs/PLAN.md](docs/PLAN.md
 - [x] **Portraits:** photos, only public-domain or CC-licensed ones with credit, downloaded and served from this site (owner, 2026-12-10).
 - [x] **Living people:** included with their professional work only and a drawn initial, never a photo (owner, 2026-12-10).
 - [ ] **Computation notebooks:** JavaScript in the page (small, works offline) or Python in the browser (what students use, but about 10 MB to download)? PLAN.md §8 suggests starting with JavaScript.
+- [ ] **After the first People page:** a timeline, more people, or a card popup in lessons (lessons already link each person's first mention to `/people`)?
 - [ ] Which extras after that: "How we know" pages, common misconceptions, open questions, further reading, learning outcomes, concept map, estimation problems, computation notebooks, capstone project, careers?
 
 ## 8. Nice to have (optional)
@@ -170,17 +175,20 @@ People, history and other university extras (plan in [docs/PLAN.md](docs/PLAN.md
 
 Where we stopped: seven lessons runs are merged (361 pages); the symbols glossary is split per year; read-aloud says Dirac notation; the installed app fits the iPhone status bar; CI is fast again.
 
+(Kept as a record; checked 2026-12-10. What is still open from here is in sections 4, 6 and 9.)
+
 - [ ] **You, on your phones:** section 4e.
-- [ ] **Decide:** should exam-review and exam lectures (for example 18.01 Lectures 7 and 8) get a short page each, or stay out? Most courses not marked complete lack only these.
+- [x] **Decide on exam-review pages:** moved to section 6.
 - [x] 8.05 Lectures 18–26 written and reviewed on branch `lessons-run-8` (2026-11-17): 8.05 is complete.
 - [x] 8.902 Lectures 1–12, 17, 18, 20, 21 written and reviewed on branch `lessons-run-9` (2026-11-18): 8.902 is complete.
 - [x] **Review and merge** the three run-9 pull requests, in order (CMB and early universe, then cosmology, then galaxies); each later one is based on the one before.
 - [x] 8.06 lecture list and Lectures 1–8 written, reviewed and merged (runs 10 and 11, 2026-11-18; run 11 is PRs #64–#66).
 - [x] 8.06 Lectures 9–14 written, reviewed and merged (run 12, 2026-11-18, PRs #68–#70; Lecture 13 has two pages).
 - [x] 8.06 Lectures 15–24 written, reviewed and merged (run 13, 2026-11-18, PRs #73–#75; Lecture 22 has two pages): 8.06 is complete.
-- [ ] **Next lessons:** the Year IV courses 8.07, 8.08 and 8.09 (docs/YEAR-IV-PLAN.md; their course files and lecture lists come first), then 8.962. Use the prompts in section 10 with a new branch name (for example `lessons-run-14`).
-- [ ] **Small decisions from run 13** (docs/RUN-lessons-run-13.md): rename the shared `r-e` symbol entry (now "effective radius", from the galaxy pages) to something neutral, so a page can use r_e for the classical electron radius; and start chapter 8 at Lecture 22 in `content/year-3/8.06/_course.json`, so the Lecture 22 identical-particles page shows under chapter 8.
-- [ ] **Small follow-up for me (optional):** the axis numbers and titles on Plot graphs do not yet grow with the text size (the point labels do).
+- [x] **Next lessons:** 8.07, 8.08, 8.09 and 8.962 were written in runs 14 to 16 (2026-11-18 and 19).
+- [x] **`r-e` symbol:** no rename needed; the entry now has page-scoped meanings for both the effective radius and the classical electron radius.
+- [ ] **8.06 chapter 8** (small, I can do it if you agree): the "Identical particles" chapter in `content/year-3/8.06/_course.json` starts at Lecture 23, so the Lecture 22 identical-particles page shows under chapter 7. Start it at 22?
+- [ ] **Small follow-up for me (optional, moved to section 9):** the axis numbers and titles on Plot graphs do not yet grow with the text size (the point labels do).
 - [ ] Still open from earlier: the device tests in 4b and 4d, and the screen-reader session in 4c.
 
 ## 9. Ideas to ask me for later
@@ -188,6 +196,9 @@ Where we stopped: seven lessons runs are merged (361 pages); the symbols glossar
 Copy a line into the chat when you want it done.
 
 - [ ] "On the graphs, add a short instruction next to the Listen button" (what the tone means: higher pitch is a higher value, silence where the curve has no value).
+- [ ] "Let the axis numbers and titles on graphs grow with the text size" (the point labels already do).
+- [ ] "Write pages for the lectures that have none": the 8.02 problem-solving sessions and 8.07 notes 12, 13 and 17 (and the exam lectures, if you decide so in section 6).
+- [ ] "Start the 'How we know' pages" or "Start the common misconceptions" (docs/PLAN.md §8).
 
 ## 10. Prompts for an unattended lessons run
 
@@ -227,29 +238,30 @@ Copy each prompt into the chat at the right moment. The first run (2026-11-15) u
 ## 12. Glossary of difficult words (plan, 2026-11-19)
 
 - [x] Read [docs/GLOSSARY-PLAN.md](docs/GLOSSARY-PLAN.md) and answer its §12 (answered 2026-11-19) (default marking, pronunciation, origins, hover preview, "My words", pilot course, spot-check size, translations). Then the pilot (8.286) can be built.
-- [ ] Glossary: spot-check 20 words of each batch of about 150 once batches arrive (decision 7).
+- [ ] Glossary: spot-check 20 words of each batch of about 150 once batches arrive (decision 7). All batches have arrived (English and Dutch, each independently reviewed in `reviews/` and `reviews/nl/glossary/`); a spot check of 20 words on `/glossary` and `/nl/glossary` is still welcome.
 
 ## 11. Problem sets (pilot, 2026-11-18)
 
-- [ ] Start the blind-solve review of `content/year-4/8.286/8-286-problem-set-1.mdx` in a new chat (reviewer file: `.claude/agents/mit-lecture-reviewer.md`, section "Problem sets"): hand over the statements without hints, solutions and answer boxes. The page stays "Draft" until its findings are resolved.
-- [ ] Try the set on a phone and with a screen reader: type a formula, hear "In words", open a hint and a solution, check that the score and the tick on the 8.286 course page follow.
-- [ ] Decide what comes next: exam mode (design §6) or more problem sets.
+- [x] Blind-solve review of `content/year-4/8.286/8-286-problem-set-1.mdx`: done (`reviews/8.286/8-286-problem-set-1.md`, status reviewed).
+- [ ] Try a set on a phone and with a screen reader: type a formula, hear "In words", open a hint and a solution, check that the score and the tick on the course page follow.
+- [x] Decide what comes next: more problem sets (196 now); no exam mode (owner, 2026-11-28).
 
 ## What I can keep doing without you
 
-- Write the next lessons from MIT's lecture notes and transcripts, year by year (next: the Year IV courses, starting with 8.07), each with its calculation tests, symbols and an independent review.
+- Every course now has its lectures written; what is left without pages is listed in section 9.
+- The extras of docs/PLAN.md §8 (People timeline, "How we know", misconceptions …) once you choose in section 7.
 - Fix anything you report from the device and screen-reader tests above.
 
-Just say **"continue writing content"** whenever you want more pages.
+Just say **"continue writing content"**, or copy a line from section 9, whenever you want more.
 
 ## 13. High School, PC 1 (Blocks 0–4), added 2026-11-20
 
-- [ ] **Siyavula licence footers.** 98 of Siyavula's 560 section pages show only "this site is covered by a closed copyright license. All rights reserved" in their footer, while the others say "released under … Creative Commons Attribution"; Siyavula's terms say only material clearly marked with a Creative Commons licence may be reused. The scan of every section page is in `docs/siyavula-licences.tsv`. Affected chapters: Maths equations and inequalities (Gr 10, 11), probability (Gr 10–12); Physical Sciences classification of matter, electric circuits (Gr 10–12), longitudinal waves, quantitative aspects of chemical change, the lithosphere. Until you decide, PC 1 cites only pages with the CC BY footer. (PC 2 mentions the same check as OWNER-TODO §6 on its side; merge the two items when both are on main.)
+- [ ] **Siyavula licence footers** (same decision as §6 "Siyavula section pages"; one reply from Siyavula settles both). 98 of Siyavula's 560 section pages show only "this site is covered by a closed copyright license. All rights reserved" in their footer, while the others say "released under … Creative Commons Attribution"; Siyavula's terms say only material clearly marked with a Creative Commons licence may be reused. The scan of every section page is in `docs/siyavula-licences.tsv`. Affected chapters: Maths equations and inequalities (Gr 10, 11), probability (Gr 10–12); Physical Sciences classification of matter, electric circuits (Gr 10–12), longitudinal waves, quantitative aspects of chemical change, the lithosphere. Until you decide, PC 1 cites only pages with the CC BY footer. (PC 2 mentions the same check as OWNER-TODO §6 on its side; merge the two items when both are on main.)
 - [x] **University page with a wrong slide number** (fixed 2026-11-20): `calcs/8.286/inflation-overview.yaml` (`doublings`, `doublings-guth`) cites slide 10 of 8.286 Lecture 1; the figures are on slides 4–5 (found by the review of lesson 0.9). Say if PC 1 may fix it on main.
 - [ ] **Practice-set label:** the content check requires a `set:` number on every problem set, so the High School practice sets have `set: 1` and some lists may call them "Problem Set 1". Decide whether High School sets should be named "Practice set" instead (a small change in `lib/content.ts`, `setName`).
 - [x] **OpenStax inside a Siyavula page.** Decided 2026-11-21: lessons 3.2, 3.5 and the Block 3 practice set no longer cite Gr 12 sections 5.3 and 5.5, and `content:check` now rejects 5.3–5.5 and every "All rights reserved" Siyavula page. The 99 cited pages were archived on web.archive.org on 2026-11-21 (docs/licences/siyavula-archive.tsv). Original note: Siyavula's Physical Sciences Gr 12 section 5.3 (work-energy theorem, `05-work-energy-and-power-03`) contains a worked example credited to OpenStax College. Lesson 3.2 `kinetic-energy` cites that page (its own text and numbers, not that example), and the reviewer's fetch of the page brought a summary of it into the AI session before this was known. Writing rule 10 says no OpenStax text may enter an AI session. Section 5.4 (conservation of energy, `-04`) also mentions OpenStax; no lesson cites it. Since then no agent fetches either page; the other 41 Siyavula pages cited in Blocks 0–3 were checked (no OpenStax mention). The writer of lesson 3.5 `power` (which cites section 5.5) noticed that two worked examples there (a stair climb and a borehole pump) look like OpenStax College Physics examples, though the page credits no one; the lesson reuses none of their numbers or wording. Decide whether lesson 3.2 may keep citing 5.3 and lesson 3.5 section 5.5, and whether to add a check for OpenStax credits inside other sources.
 - [ ] **Try Block 0 on a phone:** `/highschool/hs-0` and its practice set (answer boxes, hints, the score), in the High School colours, light and dark.
-- [ ] **Block 3 and Block 4 finished (2026-11-21, branch `hs-block-4`)**: lessons 4.1–4.10, lesson 3.12 and both practice sets are written and reviewed, and `npm run build` shows 0 errors. Push the branch and open a pull request into `main` when the remote exists. The Block 3 set gained a counted Problem 12 on lesson 3.12 (exercise id `p13`); the optional meteoroid problem keeps id `p12` and is now headed Problem 13, so readers' saved answers stay with the right problem.
+- [x] **Block 3 and Block 4 finished (2026-11-21, branch `hs-block-4`)**, merged into `main` long since: lessons 4.1–4.10, lesson 3.12 and both practice sets are written and reviewed, and `npm run build` shows 0 errors. Push the branch and open a pull request into `main` when the remote exists. The Block 3 set gained a counted Problem 12 on lesson 3.12 (exercise id `p13`); the optional meteoroid problem keeps id `p12` and is now headed Problem 13, so readers' saved answers stay with the right problem.
 - [ ] **Plan row 4.8 (on `main`):** lesson 4.8 uses the PhET sim `gas-properties`; docs/HIGHSCHOOL-PLAN.md §4 lists none for it. Lesson 4.10 uses it too. Say whether to add it to the plan.
 - [ ] **Block 4 sources:** lessons 4.8, 4.9 and 4.10 rest on MIT OCW (8.044, 8.21, 8.286) and NASA Glenn, not Siyavula, which has no first law, entropy or adiabatic processes at this level. Reviewers accepted this under §2.0.
 
@@ -260,7 +272,7 @@ Just say **"continue writing content"** whenever you want more pages.
 - [ ] **18.01 Set 7, Problem 1** repeats Set 6 Problem 2 (MIT marks it "from PS6"); kept in full, so readers can score it twice. Say if you prefer a short pointer instead.
 
 ## 14. Dutch translation: the D8 test needs one preview deployment (added 2026-11-30 by Account A)
-- [ ] **Make one preview deployment of branch `d8/test`.** The new Vercel project (open-cosmology-en-nl) has preview deployments switched off, so pushing the branch built nothing, and Account A has no Vercel login on this PC (and should not use yours). In the Vercel dashboard either (a) open the project → **Deployments** → **Create Deployment**, choose branch `d8/test`, or (b) Settings → Git: allow preview deployments for a moment, then tell Account A to push the branch again, and switch them off afterwards. If the preview asks for a Vercel login (Deployment Protection), either switch protection off for this one preview or give Account A a **shareable link** for it (Vercel's "Share" button). Then tell Account A the preview address: it measures the function size, the first visit of a Dutch lesson and of the heaviest pages, and the cached second visit (DUTCH-PLAN.md §3.10), and asks you to delete the preview afterwards (storage).
+- [x] ~~**Make one preview deployment of branch `d8/test`.**~~ Not needed: measured on production instead (next item). The new Vercel project (open-cosmology-en-nl) has preview deployments switched off, so pushing the branch built nothing, and Account A has no Vercel login on this PC (and should not use yours). In the Vercel dashboard either (a) open the project → **Deployments** → **Create Deployment**, choose branch `d8/test`, or (b) Settings → Git: allow preview deployments for a moment, then tell Account A to push the branch again, and switch them off afterwards. If the preview asks for a Vercel login (Deployment Protection), either switch protection off for this one preview or give Account A a **shareable link** for it (Vercel's "Share" button). Then tell Account A the preview address: it measures the function size, the first visit of a Dutch lesson and of the heaviest pages, and the cached second visit (DUTCH-PLAN.md §3.10), and asks you to delete the preview afterwards (storage).
 
 - [ ] **Measured on the production deploy instead (2026-11-30, Account A), so the preview may not be needed:** the owner deployed `main` (cbbb387) to https://open-cosmology-en-nl.vercel.app. Dutch lessons are built on their first visit, as planned: the **first visit took 7 s** (High School 1.2) **and 17 s** (8.286 friedmann-equation), a repeat visit about 1 s; every new deploy empties that cache. **Decision for you:** accept this, or let Account A prebuild some Dutch pages at build time (for example the High School and the first 8.286 lectures; each prebuilt page adds about 1 MB to every deployment, DUTCH-PLAN.md §3.10). If the production numbers are enough, the `d8/test` preview above can be skipped; the function size can be read from the deployment's details in the Vercel dashboard (Functions tab).
 ## 15. Dutch terms to decide (added 2026-12-04 by Account A)
@@ -269,4 +281,11 @@ Just say **"continue writing content"** whenever you want more pages.
 ## 16. Dutch site: checks on a real device (added 2026-12-05 by Account B)
 - [ ] **/nl/review** (now in Dutch): on your phone, open a Dutch lesson, rate a flashcard, then open *Herhalen* and check the card shows in Dutch when due; save a word in the Dutch glossary (☆) and check it shows as a card too. Export and import progress once (the messages are Dutch now).
 - [ ] **/nl/glossary** is now open to search engines (no more `noindex`): after the next deploy, check in Google Search Console (if you use it) that `/nl/glossary` is picked up from the sitemap.
+
+## 17. After the next deploy (added 2026-12-10)
+- [ ] **Deploy `main`** in Vercel (project open-cosmology-en-nl → Deployments). Not yet live, as far as I know: the People page (`/people`, `/nl/people`) with links from lessons, the superscript fonts, Dutch read-aloud of foreign phrases, and the Dutch symbol pages. Tell me when it is done and I will check https://opencosmology.eu.
+- [ ] **Dutch pages on a phone and a laptop:** open `/nl` and two Dutch course pages; nothing English should be left in the menu or the course lists. Tap a symbol on a Dutch lesson: its meaning should be Dutch.
+- [ ] **Dutch read-aloud with a real Dutch voice** (Windows "Frank", macOS or iOS "Xander" or "Claire") on three lessons with many formulas, for example `/nl/courses/8-286/friedmann-equation`. Note anything that sounds English or wrong. Then the screen-reader checklist (docs/SCREEN_READER_TESTS.md) once in Dutch.
+- [ ] **People page** on a phone: search, topic filters, the folded lesson lists, and a portrait credit line.
+- [ ] **About, English and Dutch:** both still say the High School lessons "are being written" (there are 113 lessons). Say if I may change that sentence.
 
