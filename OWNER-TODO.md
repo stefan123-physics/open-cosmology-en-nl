@@ -155,9 +155,9 @@ The roadmap for turning the site into a complete programme — more lessons, pro
 
 People, history and other university extras (plan in [docs/PLAN.md](docs/PLAN.md) §8, added 2026-11-17):
 
-- [ ] Start the **People** feature (short biographies, cards in lessons, `/people`, a timeline)? It is the suggested first step.
-- [ ] **Portraits:** only public-domain or CC-licensed photos with credit, or no photos at all (a drawn initial for everyone)?
-- [ ] **Living people** (lecturers such as Guth and Zwiebach, scientists such as Peebles and Penrose): include them with their professional work only, or leave them out of `/people`?
+- [x] Start the **People** feature: yes (owner, 2026-12-10). First a `/people` page with photos, about 30 key people; build plan in docs/PLAN.md §8 "People page, first version".
+- [x] **Portraits:** photos, only public-domain or CC-licensed ones with credit, downloaded and served from this site (owner, 2026-12-10).
+- [x] **Living people:** included with their professional work only and a drawn initial, never a photo (owner, 2026-12-10).
 - [ ] **Computation notebooks:** JavaScript in the page (small, works offline) or Python in the browser (what students use, but about 10 MB to download)? PLAN.md §8 suggests starting with JavaScript.
 - [ ] Which extras after that: "How we know" pages, common misconceptions, open questions, further reading, learning outcomes, concept map, estimation problems, computation notebooks, capstone project, careers?
 
