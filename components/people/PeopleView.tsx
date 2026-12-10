@@ -17,10 +17,10 @@ const TEXT = {
     lead: "The people behind the ideas in this programme, from Newton to the discovery of dark energy.",
     intro: (n: number) =>
       `Each card gives a short account of what the person found, written for this site, and the lessons that mention them. The list starts with ${n} people and will grow.`,
-    eras: { early: "Before 1850", classic: "Born 1850 to 1899", modern: "Born in 1900 or later", living: "Living scientists" },
-    living: "Living",
+    eras: { early: "Before 1850", classic: "Born 1850 to 1899", modern: "Born in 1900 or later", living: "Scientists of today" },
     livingNote:
-      "For living people we describe only their published, professional work. They are shown with an initial, not a photograph, and without dates of birth.",
+      "For present-day scientists we describe only their published, professional work. They are shown with an initial, not a photograph, and without dates or personal details.",
+    request: { before: "If you are listed here and would like something corrected or removed, please ", link: "open an issue on GitHub", after: "; we will act on it." },
     mentioned: (n: number) => (n === 1 ? "Mentioned in 1 lesson" : `Mentioned in ${n} lessons`),
     notMentioned: "Not yet mentioned in a lesson.",
     photo: "Picture",
@@ -58,10 +58,10 @@ const TEXT = {
     lead: "De mensen achter de ideeën in dit programma, van Newton tot de ontdekking van donkere energie.",
     intro: (n: number) =>
       `Elke kaart vertelt kort wat iemand ontdekte, geschreven voor deze site, met de lessen waarin die persoon voorkomt. De lijst begint met ${n} mensen en wordt nog langer.`,
-    eras: { early: "Vóór 1850", classic: "Geboren tussen 1850 en 1899", modern: "Geboren in 1900 of later", living: "Levende wetenschappers" },
-    living: "Levend",
+    eras: { early: "Vóór 1850", classic: "Geboren tussen 1850 en 1899", modern: "Geboren in 1900 of later", living: "Wetenschappers van nu" },
     livingNote:
-      "Over levende mensen beschrijven we alleen hun gepubliceerde, professionele werk. Ze staan er met een initiaal, zonder foto en zonder geboortedatum.",
+      "Over wetenschappers van nu beschrijven we alleen hun gepubliceerde, professionele werk. Ze staan er met een initiaal, zonder foto en zonder jaartallen of persoonlijke gegevens.",
+    request: { before: "Sta je hier zelf en wil je iets laten verbeteren of weghalen? ", link: "Meld het op GitHub", after: "; we passen het aan." },
     mentioned: (n: number) => (n === 1 ? "Komt voor in 1 les" : `Komt voor in ${n} lessen`),
     notMentioned: "Komt nog in geen enkele les voor.",
     photo: "Afbeelding",
@@ -109,6 +109,19 @@ function Monogram({ name }: { name: string }) {
   );
 }
 
+/** How a listed person asks for a correction or removal (no form, no e-mail address collected here). */
+function Request({ t }: { t: (typeof TEXT)[Lang] }) {
+  return (
+    <>
+      {t.request.before}
+      <a href="https://github.com/stefan123-physics/open-cosmology-en-nl/issues/new" rel="noopener">
+        {t.request.link}
+      </a>
+      {t.request.after}
+    </>
+  );
+}
+
 export function PeopleView({ lang }: { lang: Lang }) {
   const t = TEXT[lang];
   const site = getSite();
@@ -135,7 +148,11 @@ export function PeopleView({ lang }: { lang: Lang }) {
       {eras.map(({ era, list }) => (
         <section key={era} className="people-era" aria-labelledby={`era-${era}`}>
           <h2 id={`era-${era}`}>{t.eras[era]}</h2>
-          {era === "living" && <p className="muted">{t.livingNote}</p>}
+          {era === "living" && (
+            <p className="muted">
+              {t.livingNote} <Request t={t} />
+            </p>
+          )}
           {list.map((p) => {
             const lessons = lessonsMentioning(site, p);
             const work = lang === "nl" ? p.portrait?.workNl : p.portrait?.work;
@@ -169,8 +186,12 @@ export function PeopleView({ lang }: { lang: Lang }) {
                 <div className="person-text">
                   <h3 id={`${p.id}-name`}>{p.name}</h3>
                   <p className="person-meta">
-                    <span className="person-years">{lifespan(p) ?? t.living}</span>
-                    <span aria-hidden="true"> · </span>
+                    {!p.living && (
+                      <>
+                        <span className="person-years">{lifespan(p)}</span>
+                        <span aria-hidden="true"> · </span>
+                      </>
+                    )}
                     <span>{lang === "nl" ? p.fieldNl : p.field}</span>
                   </p>
                   <p>{lang === "nl" ? p.bioNl : p.bio}</p>
@@ -233,6 +254,9 @@ export function PeopleView({ lang }: { lang: Lang }) {
         <p key={s}>{s}</p>
       ))}
       <p>{t.biographies}</p>
+      <p>
+        <Request t={t} />
+      </p>
     </div>
   );
 }

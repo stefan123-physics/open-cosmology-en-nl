@@ -131,7 +131,7 @@ export function searchDocs(lang: Lang): SearchDoc[] {
         kind: "page" as const,
         title: p.name,
         href: `/people#${p.id}`,
-        meta: `${lang === "nl" ? "Persoon" : "Person"} · ${lifespan(p) ?? (lang === "nl" ? "levend" : "living")} · ${lang === "nl" ? p.fieldNl : p.field}`,
+        meta: `${lang === "nl" ? "Persoon" : "Person"} · ${lifespan(p) ?? (lang === "nl" ? "wetenschapper van nu" : "present-day scientist")} · ${lang === "nl" ? p.fieldNl : p.field}`,
         summary: bio.split(/(?<=\.)\s/)[0],
         headings: [],
         body: bio,
