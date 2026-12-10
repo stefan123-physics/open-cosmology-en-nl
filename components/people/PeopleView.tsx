@@ -2,7 +2,9 @@ import Link from "@/components/ui/Link";
 import { getSite } from "@/lib/content";
 import { getDutch } from "@/lib/content-nl";
 import { localHref, type Lang } from "@/lib/i18n/lang";
-import { lessonsMentioning, lifespan, loadPeople, type Person } from "@/lib/people";
+import { lessonsMentioning, lifespan, loadPeople, TOPICS, type Person, type Topic } from "@/lib/people";
+import { normalizeSearch } from "@/lib/people-search";
+import { PeopleFilter } from "@/components/people/PeopleFilter";
 
 /**
  * /people and /nl/people (docs/PLAN.md §8, owner decisions 2026-12-10). Server-rendered only: no script, nothing
@@ -31,6 +33,25 @@ const TEXT = {
       "The pictures are copies kept on this site, so opening this page does not contact Wikimedia or any other site. Nothing about your visit is stored.",
     ],
     biographies: "The texts are our own and are licensed with the rest of the site under CC BY-NC-SA 4.0. Dates were checked against Wikidata.",
+    filter: {
+      label: "Search people",
+      placeholder: "A name, or what they found: Cepheids, dark matter…",
+      topicsLabel: "Topics",
+      all: "All",
+      clear: "Clear",
+      count: "{shown} of {total} people",
+      none: "No one matches. Try another word or topic.",
+    },
+    topics: {
+      expansion: "Expanding universe",
+      "early-universe": "Big Bang and early universe",
+      "dark-matter": "Dark matter",
+      gravity: "Gravity and relativity",
+      "stars-galaxies": "Stars and galaxies",
+      "light-heat": "Light and heat",
+      quantum: "Quantum physics",
+    } satisfies Record<Topic, string>,
+    topicsOf: "Topics",
   },
   nl: {
     title: "Mensen",
@@ -53,6 +74,25 @@ const TEXT = {
       "De afbeeldingen zijn kopieën op deze site, dus deze pagina openen maakt geen contact met Wikimedia of een andere site. Er wordt niets over je bezoek bewaard.",
     ],
     biographies: "De teksten zijn van onszelf en vallen met de rest van de site onder CC BY-NC-SA 4.0. De jaartallen zijn gecontroleerd met Wikidata.",
+    filter: {
+      label: "Zoek mensen",
+      placeholder: "Een naam, of wat ze ontdekten: cepheïden, donkere materie…",
+      topicsLabel: "Onderwerpen",
+      all: "Alles",
+      clear: "Wissen",
+      count: "{shown} van {total} mensen",
+      none: "Niemand gevonden. Probeer een ander woord of onderwerp.",
+    },
+    topics: {
+      expansion: "Uitdijend heelal",
+      "early-universe": "Oerknal en vroeg heelal",
+      "dark-matter": "Donkere materie",
+      gravity: "Zwaartekracht en relativiteit",
+      "stars-galaxies": "Sterren en sterrenstelsels",
+      "light-heat": "Licht en warmte",
+      quantum: "Kwantumfysica",
+    } satisfies Record<Topic, string>,
+    topicsOf: "Onderwerpen",
   },
 } as const;
 
@@ -81,6 +121,7 @@ export function PeopleView({ lang }: { lang: Lang }) {
       <h1>{t.title}</h1>
       <p className="lead">{t.lead}</p>
       <p>{t.intro(people.length)}</p>
+      <PeopleFilter text={t.filter} topics={TOPICS.map((id) => ({ id, label: t.topics[id] }))} />
       <nav className="people-index" aria-label={t.title}>
         <ul>
           {people.map((p) => (
@@ -92,14 +133,23 @@ export function PeopleView({ lang }: { lang: Lang }) {
       </nav>
 
       {eras.map(({ era, list }) => (
-        <section key={era} aria-labelledby={`era-${era}`}>
+        <section key={era} className="people-era" aria-labelledby={`era-${era}`}>
           <h2 id={`era-${era}`}>{t.eras[era]}</h2>
           {era === "living" && <p className="muted">{t.livingNote}</p>}
           {list.map((p) => {
             const lessons = lessonsMentioning(site, p);
             const work = lang === "nl" ? p.portrait?.workNl : p.portrait?.work;
             return (
-              <article key={p.id} id={p.id} className="person-card" aria-labelledby={`${p.id}-name`}>
+              <article
+                key={p.id}
+                id={p.id}
+                className="person-card"
+                aria-labelledby={`${p.id}-name`}
+                data-topics={p.topics.join(" ")}
+                data-search={normalizeSearch(
+                  [p.name, ...p.match, lang === "nl" ? p.fieldNl : p.field, lang === "nl" ? p.bioNl : p.bio, ...p.topics.map((x) => t.topics[x])].join(" "),
+                )}
+              >
                 <div className="person-picture">
                   {p.portrait ? (
                     <img
@@ -124,6 +174,15 @@ export function PeopleView({ lang }: { lang: Lang }) {
                     <span>{lang === "nl" ? p.fieldNl : p.field}</span>
                   </p>
                   <p>{lang === "nl" ? p.bioNl : p.bio}</p>
+                  <p className="person-topics">
+                    <span className="sr-only">{t.topicsOf}: </span>
+                    {p.topics.map((x, i) => (
+                      <span key={x} className="person-topic">
+                        {t.topics[x]}
+                        {i < p.topics.length - 1 && <span className="sr-only">, </span>}
+                      </span>
+                    ))}
+                  </p>
                   {lessons.length ? (
                     <details className="person-lessons">
                       <summary>{t.mentioned(lessons.length)}</summary>

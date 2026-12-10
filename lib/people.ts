@@ -8,6 +8,10 @@ import { isLesson, type Site } from "@/lib/content";
  * no portrait (professional work only); a portrait is a public-domain or CC-licensed file, cropped and resized into
  * public/people/<id>-240.webp and -480.webp and served from this site, so no reader's browser contacts another host.
  */
+/** Topics for the filter on /people, in the order the buttons show them; labels in components/people/PeopleView.tsx. */
+export const TOPICS = ["expansion", "early-universe", "dark-matter", "gravity", "stars-galaxies", "light-heat", "quantum"] as const;
+export type Topic = (typeof TOPICS)[number];
+
 const Portrait = z.object({
   source: z.string().url().startsWith("https://commons.wikimedia.org/wiki/File:"),
   work: z.string().min(1),
@@ -29,6 +33,7 @@ const Person = z
     bio: z.string().min(1),
     bioNl: z.string().min(1),
     match: z.array(z.string().min(2)).min(1),
+    topics: z.array(z.enum(TOPICS)).min(1),
     portrait: Portrait.optional(),
   })
   .superRefine((p, ctx) => {

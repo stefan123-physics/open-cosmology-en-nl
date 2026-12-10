@@ -7,6 +7,7 @@ import { glossary } from "@/lib/symbols";
 import { glossaryHref, KIND_LABEL, loadGlossary } from "@/lib/glossary";
 import { localCourse } from "@/lib/course-nl";
 import { dictionary, fill, localUnit, localYearName } from "@/lib/i18n/dict";
+import { lifespan, loadPeople } from "@/lib/people";
 
 /**
  * The rows of the title search (components/Search.tsx) in one language. On /nl every address is a Dutch one, and a
@@ -113,6 +114,30 @@ export function searchDocs(lang: Lang): SearchDoc[] {
       body: "accessibility screen reader keyboard shortcuts focus mode read aloud listen to graph sound MathML reading options dyslexia font contrast text size",
       role: "foundation",
     },
+    {
+      kind: "page" as const,
+      title: lang === "nl" ? "Mensen" : "People",
+      href: "/people",
+      meta: lang === "nl" ? "De mensen achter de ideeën" : "The people behind the ideas",
+      summary: lang === "nl" ? "Korte levensbeschrijvingen met portretten, en de lessen waarin elk persoon voorkomt." : "Short biographies with portraits, and the lessons that mention each person.",
+      headings: [],
+      body: `people scientists biographies history portraits mensen wetenschappers ${loadPeople().map((p) => p.name).join(" ")}`,
+      role: "foundation",
+    },
+    // Every person on /people (lib/people.ts): found by name, field or what they are known for.
+    ...loadPeople().map((p) => {
+      const bio = lang === "nl" ? p.bioNl : p.bio;
+      return {
+        kind: "page" as const,
+        title: p.name,
+        href: `/people#${p.id}`,
+        meta: `${lang === "nl" ? "Persoon" : "Person"} · ${lifespan(p) ?? (lang === "nl" ? "levend" : "living")} · ${lang === "nl" ? p.fieldNl : p.field}`,
+        summary: bio.split(/(?<=\.)\s/)[0],
+        headings: [],
+        body: bio,
+        role: "foundation",
+      };
+    }),
   ];
   // Addresses in the reader's language (localHref leaves English ones as they are).
   return docs.map((d) => ({ ...d, href: localHref(d.href, lang) }));
