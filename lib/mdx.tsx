@@ -6,6 +6,8 @@ import { MathHtml, rehypeMaths, rehypeMathsJsx } from "./rehype-maths";
 import rehypeSections from "./rehype-sections";
 import rehypeNoTranslate from "./rehype-no-translate";
 import rehypeTerms from "./rehype-terms";
+import rehypePeople from "./rehype-people";
+import { loadPeople } from "./people";
 import { remarkDutchNumbers } from "./remark-dutch-numbers";
 import { getSite } from "./content";
 import { pageTerms } from "./glossary";
@@ -135,6 +137,9 @@ export async function renderPage(page: Page, { terms = true, lang = "en", dutch 
       [rehypeMaths, { dutch }],
       rehypeNoTranslate,
       [rehypeSections, { introLabel: dutch ? "Inleiding" : "Introduction" }],
+      // The first mention of each person of /people links to their card (lib/rehype-people.ts); before the glossary
+      // marks, which leave links alone.
+      [rehypePeople, { people: loadPeople(), href: (p: { id: string }) => localHref(`/people#${p.id}`, lang) }],
       [rehypeTerms, { entries, rank: (e: (typeof entries)[number]) => termRank(site, e), lang: dutch ? "nl" : "en" }],
       rehypeMathsJsx, // last: the drawn formulas become <MathHtml>
     ],

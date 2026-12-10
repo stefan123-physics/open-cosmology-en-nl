@@ -34,6 +34,9 @@ const Person = z
     bioNl: z.string().min(1),
     match: z.array(z.string().min(2)).min(1),
     topics: z.array(z.enum(TOPICS)).min(1),
+    /** Names linked in lessons (lib/rehype-people.ts) when the short name often means a thing (Hubble, Planck);
+     *  else the names in `match` */
+    link: z.array(z.string().min(2)).optional(),
     portrait: Portrait.optional(),
   })
   .superRefine((p, ctx) => {
