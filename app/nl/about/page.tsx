@@ -75,6 +75,12 @@ export default function DutchAbout() {
           CC BY-NC 4.0 (alleen niet-commercieel gebruik), en worden vermeld waar ze staan. Ze draaien vanaf deze site als
           onveranderde kopieën van de eigen bestanden van PhET, met de versie bij elke simulatie.
         </li>
+        <li>
+          De portretten op de pagina <Link href="/nl/people">Mensen</Link> zijn afbeeldingen uit Wikimedia Commons die publiek
+          domein zijn of een open licentie hebben, elk gecontroleerd op de eigen bestandspagina en onder de afbeelding vermeld
+          met hun licentie. Levende mensen staan er met een initiaal in plaats van een foto. De korte levensbeschrijvingen daar
+          zijn van onszelf.
+        </li>
       </ul>
 
       <h2 id="offline">Offline gebruiken</h2>

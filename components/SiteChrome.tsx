@@ -82,6 +82,9 @@ export function SiteFooter({ years }: { years: FooterYear[] }) {
               <Link href={here("/glossary")}>{t["footer.glossary"]}</Link>
             </li>
             <li>
+              <Link href={here("/people")}>{t["footer.people"]}</Link>
+            </li>
+            <li>
               <Link href="/wonder">{t["footer.wonder"]}</Link>
             </li>
             <li>

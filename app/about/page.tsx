@@ -67,6 +67,11 @@ export default function About() {
           and are credited where they appear. They run from this site as unmodified copies of PhET&apos;s own files, with the
           version given on each simulation.
         </li>
+        <li>
+          The portraits on the <Link href="/people">People</Link> page are public-domain or openly licensed pictures from
+          Wikimedia Commons, each checked on its own file page and credited with its licence under the picture. Living people
+          are shown with an initial instead of a photograph. The short biographies there are our own.
+        </li>
       </ul>
 
       <h2 id="offline">Offline use</h2>

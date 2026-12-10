@@ -236,7 +236,7 @@ The lessons already name about **210 real people** (counted 2026-11-17 against a
 
   A Wikimedia Commons file is used only when its own page says public domain or names a CC licence, and that licence is recorded in the data (as for PhET in §5). Otherwise a drawn initial is shown instead of a photo.
 
-### People page, first version (owner decisions 2026-12-10, not built yet)
+### People page, first version (owner decisions 2026-12-10, built the same day)
 
 - **Scope:** `/people` and `/nl/people` with about 30 key people first; more in later batches. Cards in lessons and the timeline come later.
 - **Photos:** for people who are no longer living, a portrait whose own Wikimedia Commons file page (or NASA page) says public domain or a CC licence, checked per file; otherwise a drawn initial. **Living people:** professional work only, a drawn initial, never a photo, and no birth year (no private details).

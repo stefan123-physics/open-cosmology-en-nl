@@ -96,8 +96,10 @@ export default function DutchPrivacy() {
 
       <h2 id="nothing-else">Niets van andere sites geladen</h2>
       <p>
-        Lettertypen, formules, grafieken, zoeken en de PhET-simulaties komen allemaal van deze site zelf, dus het openen van een
-        pagina neemt geen contact op met een ander bedrijf. Links naar andere sites (MIT OpenCourseWare, PhET, arXiv, GitHub en
+        Lettertypen, formules, grafieken, zoeken, de PhET-simulaties en de portretten op de pagina Mensen komen allemaal van
+        deze site zelf, dus het openen van een pagina neemt geen contact op met een ander bedrijf. De portretten zijn kopieën
+        van afbeeldingen uit Wikimedia Commons die publiek domein zijn of een open licentie hebben, bewaard op deze site; de
+        pagina linkt naar de bron van elke afbeelding, maar je browser gaat daar alleen heen als je klikt. Links naar andere sites (MIT OpenCourseWare, PhET, arXiv, GitHub en
         andere) worden alleen gevolgd als je erop klikt, en ze openen in een nieuw tabblad zonder de andere site te vertellen
         van welke pagina je kwam; voor die sites gelden dan hun eigen privacyregels.
       </p>

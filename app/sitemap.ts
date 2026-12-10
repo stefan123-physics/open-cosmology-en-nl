@@ -9,7 +9,7 @@ import { dutchLetterLists } from "@/lib/glossary-nl";
 import { localCourse, overviewPages } from "@/lib/course-nl";
 
 /** Small pages with a Dutch text of their own under /nl (the others there are English copies, noindex). */
-export const TRANSLATED_PAGES = ["/about", "/accessibility", "/privacy", "/review", "/glossary"];
+export const TRANSLATED_PAGES = ["/about", "/accessibility", "/privacy", "/review", "/glossary", "/people"];
 
 
 /** An address in both languages, each naming the other (hreflang). */

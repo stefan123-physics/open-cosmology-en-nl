@@ -25,7 +25,7 @@ export function GET() {
   const glossaryLetters = [...entriesByLetter().keys()].sort().map((l) => `/glossary/${l}`);
   // The panel's "More" text, one file per letter (app/glossary-more/[letter]/route.ts).
   const glossaryMore = [...entriesByLetter().keys()].sort().map((l) => `/glossary-more/${l}`);
-  const shell = ["/", "/courses", "/highschool", "/symbols", ...symbolYears, "/symbols-usage.json", "/glossary", ...glossaryLetters, "/glossary-usage.json", ...glossaryMore, "/review", "/about", "/accessibility", "/wonder", "/offline", "/search-index.json", "/flashcards.json", "/set-units.json", "/manifest.webmanifest"];
+  const shell = ["/", "/courses", "/highschool", "/symbols", ...symbolYears, "/symbols-usage.json", "/glossary", ...glossaryLetters, "/glossary-usage.json", ...glossaryMore, "/review", "/people", "/about", "/accessibility", "/wonder", "/offline", "/search-index.json", "/flashcards.json", "/set-units.json", "/manifest.webmanifest"];
   // The same shell for a Dutch reader: every page that has a /nl address there, the data files as they are, and the
   // Dutch title search. /wonder has no Dutch page (D13); /offline becomes /nl/offline, the fallback for /nl addresses.
   const shellNl = [

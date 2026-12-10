@@ -87,8 +87,10 @@ export default function Privacy() {
 
       <h2 id="nothing-else">Nothing loaded from other sites</h2>
       <p>
-        Fonts, formulas, graphs, search, the PhET simulations are all served from this
-        site itself, so opening a page does not contact any other company. Links to other sites (MIT OpenCourseWare, PhET, arXiv,
+        Fonts, formulas, graphs, search, the PhET simulations and the portraits on the People page are all served from this
+        site itself, so opening a page does not contact any other company. The portraits are copies of public-domain and
+        openly licensed pictures from Wikimedia Commons, kept on this site; the page links to each picture&apos;s source, but
+        your browser only goes there if you click. Links to other sites (MIT OpenCourseWare, PhET, arXiv,
         GitHub and others) are only followed when you click them, and they open in a new
         tab without telling the other site which page you came from; those sites then have their own privacy policies.
       </p>

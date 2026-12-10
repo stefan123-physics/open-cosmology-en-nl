@@ -50,8 +50,11 @@ const ROW_AFTER: NavLink[] = [
   { href: "/wonder", key: "nav.wonder" },
 ];
 // The phone menu has no separate "Cosmology" item: Year IV is the cosmology course and links straight to it.
-// Accessibility is in the phone menu and the footer; the desktop link row has no room left for it on one line.
-const MENU_AFTER = [...ROW_AFTER.filter((l) => l.href !== "/courses/8-286"), { href: "/accessibility", key: "nav.accessibility" as DictKey }];
+// Accessibility and People are in the phone menu and the footer; the desktop link row has no room left for them on one line.
+const MENU_AFTER = [
+  ...ROW_AFTER.filter((l) => l.href !== "/courses/8-286").flatMap((l) => (l.href === "/glossary" ? [l, { href: "/people", key: "nav.people" as DictKey }] : [l])),
+  { href: "/accessibility", key: "nav.accessibility" as DictKey },
+];
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, [tabindex]:not([tabindex="-1"])';
 

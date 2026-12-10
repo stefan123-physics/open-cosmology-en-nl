@@ -22,6 +22,7 @@ export const nl: Dict = {
   "nav.cosmology": "Kosmologie",
   "nav.symbols": "Symbolen",
   "nav.glossary": "Woordenlijst",
+  "nav.people": "Mensen",
   "nav.review": "Herhalen",
   "nav.about": "Over",
   "nav.wonder": "Wonder", // the page has no Dutch version (D13): its English name, marked lang="en"
@@ -48,6 +49,7 @@ export const nl: Dict = {
   "footer.aboutProgramme": "Over het programma",
   "footer.symbols": "Symbolen en notatie",
   "footer.glossary": "Woordenlijst met moeilijke woorden",
+  "footer.people": "Mensen achter de ideeën",
   "footer.wonder": "Wonder (Engelstalig)",
   "footer.sources": "Bronnen en controle",
   "footer.licence": "Licentie",
