@@ -173,8 +173,10 @@ export default function DutchAbout() {
         onderschrijven deze site niet.
       </p>
       <p>
-        Ander materiaal met een eigen licentie: de PhET-simulaties (CC BY-NC 4.0, zie Bronnen hierboven) en het open studieboek
-        voor het vak over donkere materie (CC BY-NC 4.0, zie Bronnen hierboven).
+        Ander materiaal met een eigen licentie: de PhET-simulaties (CC BY-NC 4.0, zie Bronnen hierboven) , het open studieboek
+        voor het vak over donkere materie (CC BY-NC 4.0, zie Bronnen hierboven) en de pictogrammen van LinkedIn, X en GitHub in de
+        voettekst, getekend naar <a href="https://fontawesome.com">Font Awesome</a> Free 6 van Fonticons, Inc., met de licentie{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> en opgenomen als inline SVG.
       </p>
       <p>
         <Link href="/nl/courses">Naar het programma →</Link>

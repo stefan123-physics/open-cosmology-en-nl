@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Crest } from "./Crest";
 import { ShortcutsButton } from "./a11y/Shortcuts";
 import { langOfPath, localHref } from "@/lib/i18n/lang";
+import { SocialIcons } from "@/components/SocialIcons";
 import { dictionary, localYearName } from "@/lib/i18n/dict";
 import { BUILD_VERSION } from "@/lib/offline";
 
@@ -55,6 +56,7 @@ export function SiteFooter({ years }: { years: FooterYear[] }) {
             <span>Open Cosmology</span>
           </div>
           <p>{t["footer.about"]}</p>
+          <SocialIcons lang={lang} />
         </div>
         <div className="footer-col">
           <h2>{t["footer.programme"]}</h2>

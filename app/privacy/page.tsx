@@ -91,7 +91,7 @@ export default function Privacy() {
         site itself, so opening a page does not contact any other company. The portraits are copies of public-domain and
         openly licensed pictures from Wikimedia Commons, kept on this site; the page links to each picture&apos;s source, but
         your browser only goes there if you click. Links to other sites (MIT OpenCourseWare, PhET, arXiv,
-        GitHub and others) are only followed when you click them, and they open in a new
+        GitHub, the LinkedIn, X and GitHub profiles in the footer and others) are only followed when you click them, and they open in a new
         tab without telling the other site which page you came from; those sites then have their own privacy policies.
       </p>
       <p>
