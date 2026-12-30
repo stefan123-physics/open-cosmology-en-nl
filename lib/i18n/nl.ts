@@ -42,6 +42,7 @@ export const nl: Dict = {
   "lang.otherName": "English",
   "lang.otherLabel": "This page in English",
 
+  "footer.madeBy": "Gemaakt door",
   "footer.about":
     "Een gratis programma zonder winstoogmerk in natuurkunde, op weg naar kosmologie: een High School-cursus voor beginners, vier bachelorjaren en een masterjaar, de universitaire jaren herschreven naar de colleges van MIT OpenCourseWare.",
   "footer.programme": "Het programma",

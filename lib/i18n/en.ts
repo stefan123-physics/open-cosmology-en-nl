@@ -44,6 +44,7 @@ export const en = {
   "lang.otherLabel": "Deze pagina in het Nederlands",
 
   // Footer
+  "footer.madeBy": "Made by",
   "footer.about":
     "A free, non-commercial programme in physics leading to cosmology: a High School course for beginners, four undergraduate years and a graduate year, the university years rewritten from the lectures of MIT OpenCourseWare.",
   "footer.programme": "The Programme",
